@@ -758,8 +758,10 @@ a compliance view). Details in `docs/history.md`.
     force-writes `snapshot.json` and `countries.json` to branch `countries-data` (public official statistics only); the
     Countries tab reads countries.json, no database. First run 28 Nov 11:52 UTC: 553 of 567; RBNZ, Philippine sources,
     StatCan advance GDP and CBO refuse cloud fetches (last good value kept, marked "kept"). No swaps, CDS or Redbook
-    (no free source passed). OPEN: confirm the 05:40 SGT schedule fires on Sun 29 Nov (workflow runs list); if not,
-    dispatch it daily from the Haiku feeder thread. Gemini Themes (owner's ask, 28 Nov evening): 60 seconds first
+    (no free source passed). 28 Nov evening (owner's ask, PR #158): Credit and housing block, 7 BIS
+    quarterly lines per economy (`mod/bis_credit.py`), and a 1y/2y/5y/10y percentile switch; 679 of 692 lines live.
+    OPEN: the 05:40 SGT schedule did NOT fire on Sun 29 Nov (no `schedule` run by 06:15 SGT; dispatched by hand);
+    re-check 30 Nov 07:00 SGT, then a no-secret fallback dispatch if it still does not fire. Gemini Themes (owner's ask, 28 Nov evening): 60 seconds first
     (Neon's TOP LINE stands in), one card per theme split on the edition's "THEME n"/"Theme X" headings with the Lean
     (Carbon), Transmission (Neon) or What happened (Pipeline Neon) line open, synthesis and open questions open, the
     trade book last.
