@@ -91,6 +91,7 @@
       .cty-row .d { font-size: 12px; color: var(--muted); }
       .cty-row .chg { font-family: var(--mono); font-size: 12px; white-space: nowrap; }
       .cty-row.kept .v { color: var(--muted); }
+      .lagtag { display: block; font-size: 10.5px; color: var(--warn); }
       .cty-row.stale .d { color: var(--warn); }
       .pctbar { position: relative; height: 8px; border-radius: 4px; background: var(--line); }
       .pctbar i { position: absolute; top: -3px; width: 4px; height: 14px; border-radius: 2px; background: var(--accent); margin-left: -2px; }
@@ -187,7 +188,7 @@
     return `<div class="cty-row${kept ? ' kept' : ''}${stale ? ' stale' : ''}" data-k="${esc(r.c + '|' + r.i)}">
       <div>${name}</div>
       <div class="v">${esc(fmt(r.v))}<span class="u">${esc(r.u)}</span></div>
-      <div class="d">${esc(ddate(r.d))}${kept ? ' · kept' : ''}</div>
+      <div class="d">${esc(ddate(r.d))}${kept ? ' · kept' : ''}${r.lag ? `<span class="lagtag" title="The publisher has released a newer period than this line shows">newer print out: ${esc(r.lag)}</span>` : ''}</div>
       <div class="chg ${r.dir === 'up' ? 'pos' : r.dir === 'down' ? 'neg' : ''}">${esc(chg)}</div>
       <div class="pc">${pc}</div></div>`;
   }
@@ -258,7 +259,7 @@
       box.innerHTML = `<div class="hist-tools"><div class="seg">${WINS.map((w) => `<button data-hw="${w}" class="${w === histWin ? 'active' : ''}">${w}y</button>`).join('')}</div>
         <button class="hcsv">Download CSV</button></div>
         ${p.length > 1 ? chartSvg(p) : '<div class="muted">Too few points in this window.</div>'}
-        <div class="small muted">${p.length} observations · ${esc(h.u)}${Date.parse(first) > cut.getTime() + 45 * 864e5 ? ` · history starts ${esc(ddate(first))}` : ''}</div>
+        <div class="small muted">${p.length} observations · ${esc(h.u)}${r.sj ? ` · publisher's own release from ${esc(ddate(r.sj))}, aggregator before` : ''}${Date.parse(first) > cut.getTime() + 45 * 864e5 ? ` · history starts ${esc(ddate(first))}` : ''}</div>
         <div class="htable"><table><thead><tr><th>Date</th><th>Value</th></tr></thead><tbody>
         ${p.slice().reverse().slice(0, 600).map((x) => `<tr><td>${esc(x[0])}</td><td>${esc(fmt(x[1]))}</td></tr>`).join('')}</tbody></table>
         ${p.length > 600 ? `<div class="small muted">Table shows the latest 600; the CSV has all ${p.length}.</div>` : ''}</div>`;

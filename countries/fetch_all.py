@@ -127,6 +127,42 @@ def write_history(snapshot, hist_dir, prev_dir=None, years=20):
             if i not in cur and (c + '/' + i) in snapshot['series']:
                 cur[i] = h
         (hist_dir / f'{slug}.json').write_text(json.dumps(cur, separators=(',', ':')))
+def _close(a, b, unit):
+    """Do two prints of the same period agree? Rates and % changes within 0.15 pt, levels within 0.5%."""
+    if not all(isinstance(x, (int, float)) for x in (a, b)): return a == b
+    if any(t in (unit or '').lower() for t in ('%', 'percent', 'pp', 'bp', 'y/y', 'balance')): return abs(a - b) <= 0.15
+    return abs(a - b) <= 0.005 * max(abs(a), abs(b), 1e-9)
+def splice(rows, output, pts, cutoff):
+    """Publisher feeds (owner's ask 29 Nov 2026: every line live from its publisher). A map row with `splice_into` = X
+    reads the publisher's own release; line X keeps its aggregator history and takes the publisher's newer prints on
+    top, and shows the publisher as its source. Where both have the same period they must agree (`_close`), else the
+    splice is refused for the day and X stays as the aggregator gives it. The feed row itself is not shown."""
+    for r in rows:
+        tgt = r.get('splice_into')
+        if not tgt: continue
+        c = r['country']; fk = (c, r['indicator']); tk = (c, tgt)
+        feed = output.pop(c + '/' + r['indicator'], None)
+        base = output.get(c + '/' + tgt)
+        if not base: continue
+        info = {'feed_state': (feed or {}).get('state'), 'feed_url': (feed or {}).get('source_url'), 'feed_error': (feed or {}).get('error')}
+        hist = pts.get(tk) or []; new = pts.get(fk) or []
+        if not hist or base.get('state') != 'ok':
+            base['publisher'] = {**info, 'used': False, 'why': 'aggregator line failed today'}; continue
+        if not new or (feed or {}).get('state') != 'ok':
+            base['publisher'] = {**info, 'used': False, 'why': 'publisher feed failed today'}; continue
+        hd = dict(hist); bad = [d for d, v in new if d in hd and not _close(v, hd[d], base.get('unit'))]
+        if bad:
+            base['publisher'] = {**info, 'used': False, 'why': f'publisher and aggregator disagree on {bad[-1]}'}; continue
+        last = hist[-1][0] if hist else ''
+        add = [(d, v) for d, v in new if d > last]
+        if not add:
+            base['publisher'] = {**info, 'used': False, 'why': 'aggregator already as fresh'}; continue
+        merged = hist + add; pts[tk] = merged
+        row = next(x for x in rows if x['country'] == c and x['indicator'] == tgt)
+        m = metrics(merged, row)
+        base.update(m); base.update(state='ok', source_url=feed.get('source_url'), last_success_utc=feed.get('last_success_utc'),
+                    observation_age_days=(date.fromisoformat(cutoff) - date.fromisoformat(m['observation_date'])).days,
+                    splice_date=add[0][0], publisher={**info, 'used': True, 'added': len(add)})
 def read_map(path=None):
     with (path or ROOT/'source_map.csv').open(encoding='utf-8',newline='') as f:
         rows=[r for r in csv.DictReader(f) if r['status']=='PASS']
@@ -254,7 +290,7 @@ def refresh(rows,previous,cutoff,workers,raw,requested_on):
                 if d in points and points[d]!=v:raise ValueError('Conflicting observations on '+d)
                 points[d]=v
             if not points: raise ValueError('No valid observation at or before '+cutoff)
-            series,unit=derive.apply(sorted(points.items()),r)
+            series,unit=derive.apply(sorted(points.items()),{**r,'indicator':r.get('splice_into') or r['indicator']})
             pts[k]=series
             out=metrics(series,r); out['unit']=unit
             if last.get('observation_date','')>out['observation_date']:
@@ -269,6 +305,7 @@ def refresh(rows,previous,cutoff,workers,raw,requested_on):
                    observation_age_days=(date.fromisoformat(cutoff)-date.fromisoformat(out['observation_date'])).days if out.get('observation_date') else None,
                    last_attempt_utc=meta['fetch_utc'],evidence_sha256=meta.get('sha256'),http=meta['http'],source_url=(finals.get(k) or resolved.get(k) or spec(r))[1])
         output[code]=out
+    splice(rows,output,pts,cutoff)
     # Desk lines computed from the lines above (29 Nov 2026 review); a line that cannot be computed today keeps its last value.
     adjustments={(r['country'],r['indicator']):r.get('adjustment','') for r in rows}
     made=derive.derive(pts,sorted({r['country'] for r in rows}),adjustments)

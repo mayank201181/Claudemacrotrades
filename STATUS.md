@@ -818,6 +818,17 @@ a compliance view). Details in `docs/history.md`.
     and percentile of what it updates, link to the publisher calendar); each country's top read shows the next policy
     decision and what is due in 14 days. Many publishers give a date only (time shown as a dash); the Fed, RBA, RBNZ,
     BCB, ECB, BoE and BoJ rows carry the local date only. Files are static: top them up from Astra before 25 Mar 2027.
+    (l) PUBLISHER FIRST FOR LATEST PRINTS (29 Nov, owner's "every single data point linked to the publishing
+    source"): 725 PASS lines take their latest value from an aggregator (IMF, OECD, World Bank, ILO), which republishes
+    days to weeks late. Built: (1) splice in fetch_all.py: a map row with `splice_into=<indicator>` (indicator
+    `<target>__pub`) appends the publisher's points dated after the aggregator's last date; any overlap must agree
+    within 0.15 pts (rates, % changes) or 0.5% (levels), else that day's splice is refused and the aggregator line
+    stands; the page shows "publisher's own release from <date>" in the history panel. (2) Lag check in slim.py: a
+    line whose period is older than a release in calendar.csv that has already happened gets `lag` and an amber
+    "newer print out" tag. (3) Astra A35 (pasted 29 Nov in the A29/A30 chat, prompt in project files
+    astra_tasks/A35_publisher_feeds.md): publisher readers for the 725 lines, Tier 1 first, delivered as
+    astra_A35_publisher_feeds.zip (or astra_A35_tier1.zip) on Drive root. OPEN: verify A35 and add its rows with the
+    `splice_into` column to source_map.csv.
     (i) GROK SHARE LINK (29 Nov, owner's ask): `/?view=grok&k=<same key as Themes>`, Grok feed family only, no Gmail id.
     `024_share_grok.sql` pasted by the owner 29 Nov 08:40 UTC (key_ok and grok_ok true); link tested live at phone width
     (ChatGPT, Crowding check and Grok Bot sources, every date, no sign-in). Rotating `share_themes_key` revokes Themes and Grok links together.

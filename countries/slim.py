@@ -7,6 +7,8 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 import derive
 snap = json.loads(Path(sys.argv[1]).read_text())
+_all = list(csv.DictReader((ROOT / 'source_map.csv').open(encoding='utf-8')))
+pub_ag = {(r['country'], r['splice_into']): r['agency'] for r in _all if r.get('splice_into') and r['status'] == 'PASS'}
 meta = {(r['country'], r['indicator']): r for r in csv.DictReader((ROOT / 'source_map.csv').open(encoding='utf-8'))}
 rows = []
 skipped = 0
@@ -24,7 +26,9 @@ for code, s in sorted(snap['series'].items()):
         'c': s['country'], 'b': m.get('block', ''), 'i': s['indicator'], 'v': v, 'u': s.get('unit') or '',
         'd': s.get('observation_date'), 'age': s.get('observation_age_days'), 'dir': s.get('three_month_direction'),
         'chg': round(chg, 4) if isinstance(chg, float) else chg, 'pct': s.get('percentile_10y'), 'pcts': s.get('percentile') or {}, 'n10': s.get('n_10y'),
-        'st': s.get('state'), 'f': s.get('frequency') or '', 'ag': m.get('agency', ''), 'src': m.get('fallback') or s.get('source_url', ''),
+        'st': s.get('state'), 'f': s.get('frequency') or '', 'ag': (pub_ag.get((s['country'], s['indicator'])) if s.get('splice_date') else None) or m.get('agency', ''),
+        'src': s.get('source_url', '') if s.get('splice_date') else (m.get('fallback') or s.get('source_url', '')),
+        'sj': s.get('splice_date'),
         'note': (m.get('notes') or '')[:220],
     })
 # Calendar (Astra A30, 29 Nov 2026): data releases and central bank decisions, next 120 days, times in SGT.
@@ -67,8 +71,64 @@ for r in csv.DictReader((ROOT / 'cb_meetings.csv').open(encoding='utf-8')):
         continue
     groups[(r['country'], d, 'cb')] = {'c': r['country'], 'd': d.isoformat(), 't': t, 'k': 'cb', 'ev': r['event'] or 'Policy decision',
                                        'per': '', 'i': ['policy_rate'], 'src': r['source_url']}
+# Lag check (29 Nov 2026): a release dated before today whose period is newer than the line shows means our feed
+# is behind its publisher; the page flags it on the line ("newer print out").
+import re
+MON = {m: i + 1 for i, m in enumerate(['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'])}
+ORD = {'first': 1, 'second': 2, 'third': 3, 'fourth': 4, '1st': 1, '2nd': 2, '3rd': 3, '4th': 4}
+
+
+def period_end(t):
+    """(year, month) a published period ends in, or None."""
+    t = (t or '').lower().replace('.', '')
+    if not t:
+        return None
+    m = re.search(r'q([1-4]),? fy (\d{4})', t)                    # India: Q3, FY 2026-27 = Oct-Dec 2026
+    if m:
+        q, y = int(m.group(1)), int(m.group(2))
+        return (y, 3 * q + 3) if q < 4 else (y + 1, 3)
+    m = re.search(r'q([1-4])\s*/\s*(\d{2,4})|(\d{4})\s*q([1-4])|q([1-4])\s+(\d{4})', t)
+    if m:
+        q, y = (m.group(1), m.group(2)) if m.group(1) else (m.group(4), m.group(3)) if m.group(3) else (m.group(5), m.group(6))
+        y = int(y); y = y + 2000 if y < 100 else y
+        return (y, 3 * int(q))
+    m = re.search(r'(first|second|third|fourth|1st|2nd|3rd|4th|[1-4](?:st|nd|rd|th)?) quarter(?: and year)? (\d{4})', t)
+    if m:
+        k = m.group(1); q = ORD.get(k) or int(k[0])
+        return (int(m.group(2)), 3 * q)
+    m = re.search(r'(\d{4})-(\d{2})$', t)
+    if m:
+        return (int(m.group(1)), int(m.group(2)))
+    ms = re.findall(r'(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*', t)
+    ys = re.findall(r'(\d{4})|/(\d{2})\b', t)
+    if ms and ys:
+        y = [int(a or ('20' + b)) for a, b in ys][-1]
+        return (y, MON[ms[-1]])
+    return None
+
+
+def obs_end(d, f):
+    x = date.fromisoformat(d)
+    if 'quarter' in (f or '').lower():
+        return (x.year, 3 * ((x.month - 1) // 3 + 1))
+    return (x.year, x.month)
+
+
+lag = {}
+for r in csv.DictReader((ROOT / 'calendar.csv').open(encoding='utf-8')):
+    if not r['release_date'] or r['release_date'] >= today.isoformat():
+        continue
+    pe = period_end(r['period_covered'])
+    s = snap['series'].get(r['country'] + '/' + r['indicator'])
+    if not pe or not s or not s.get('observation_date'):
+        continue
+    if obs_end(s['observation_date'], s.get('frequency')) < pe:
+        lag[(r['country'], r['indicator'])] = f"{r['period_covered']} out {r['release_date']}"
+for row in rows:
+    if (row['c'], row['i']) in lag:
+        row['lag'] = lag[(row['c'], row['i'])]
 cal = sorted(groups.values(), key=lambda g: (g['d'], g['t'] or '99', g['c']))
 out = {'as_of': snap.get('as_of'), 'cal': cal, 'fetch_utc': snap.get('fetch_utc'), 'rows': rows,
        'ok': sum(r['st'] == 'ok' for r in rows), 'total': len(rows)}
 Path(sys.argv[2]).write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')) + '\n')
-print(f"{out['ok']} of {out['total']} ok, {skipped} raw levels without a year-ago base left out, {len(json.dumps(out))} bytes")
+print(f"{len(lag)} lines behind their publisher; {out['ok']} of {out['total']} ok, {skipped} raw levels without a year-ago base left out, {len(json.dumps(out))} bytes")
