@@ -12,7 +12,30 @@ LEVEL_TRANSFORMS = {
     'employment': 'yoy', 'industrial_production': 'yoy', 'retail_sales': 'yoy', 'exports': 'yoy',
     'ppi': 'yoy', 'wages': 'yoy', 'cb_balance_sheet': 'yoy', 'fast_tracker': 'yoy', 'fx_reserves': 'pct3m',
 }
-UNIT_TEXT = {'yoy': '% y/y', 'pct3m': '% change over 3 months'}
+# A30 lines (29 Nov 2026): every trending level becomes % y/y. Signed flows (current account, trade balance, portfolio
+# and TIC flows, fiscal balance), rates, survey balances and real exchange rates stay as they are and are read
+# against their own 10-year history; a percentile of REER/NEER is the valuation read itself.
+for _i in ('air_passengers capital_goods_output car_sales construction_output container_throughput electricity_demand '
+           'electricity_generation electricity_supply factory_orders household_electricity_demand inventories '
+           'machinery_investment machinery_orders motor_trade_turnover motor_vehicle_registrations port_cargo '
+           'private_construction_investment private_investment_index rail_freight services_output '
+           'card_spending consumer_credit debit_card_spending household_consumption nominal_retail_sales '
+           'private_consumption_index real_retail_sales electricity_consumption energy_commodities_electricity_generation '
+           'fao_food_price_index gas_storage oil_stocks retail_diesel_price retail_electricity_tariff retail_fuel_price '
+           'retail_gas_tariff retail_petrol_price retail_power_price retail_subsidised_petrol_price '
+           'domestic_electricity_tariff_monthly gross_external_debt_usd short_term_external_debt_usd terms_of_trade '
+           'travel_receipts_bop_usd building_permits house_prices_monthly house_prices_quarterly house_sales '
+           'housing_starts mortgage_approvals mortgage_credit_stock compensation_per_employee hourly_earnings '
+           'hourly_earnings_all median_monthly_wages monthly_earnings unit_labour_costs vacancies equity_index '
+           'gdp_usd gdp_per_capita_usd population dram_exports_monthly exports_to_asean_monthly exports_to_china_monthly '
+           'exports_to_eu_monthly exports_to_us_monthly imports_from_asean_monthly imports_from_eu_monthly '
+           'imports_from_us_monthly semiconductor_exports semiconductor_exports_monthly capital_goods_output').split():
+    LEVEL_TRANSFORMS.setdefault(_i, 'yoy')
+# Daily vessel estimates are too noisy on a 7-day mean (see port_cargo_yoy): 28-observation mean vs a year earlier.
+LEVEL_TRANSFORMS.update(port_throughput='yoy28', seaborne_freight_estimate='yoy28')
+# Korea's 10- and 20-day cumulative exports: same cut-off date a year earlier (two prints a month).
+LEVEL_TRANSFORMS.update(early_exports_10d='yoyd', early_exports_20d='yoyd')
+UNIT_TEXT = {'yoy': '% y/y', 'yoy28': '% y/y, 28-day mean', 'yoyd': '% y/y, same cut-off date', 'pct3m': '% change over 3 months'}
 
 
 def is_level(unit):
@@ -40,7 +63,7 @@ def _near(points_by_date, target, tol):
     return best
 
 
-def yoy(points, frequency):
+def yoy(points, frequency, window=7, by_date=False):
     """% change on the same period a year earlier. Monthly/quarterly/annual match on calendar month;
     weekly matches 52 weeks back (±3 days); daily is smoothed to a 7-observation mean first."""
     f = frequency.lower()
@@ -48,10 +71,17 @@ def yoy(points, frequency):
     if not pts:
         return []
     out = []
+    if by_date:
+        by = dict(pts)
+        for d, v in pts:
+            b = _near(by, d - timedelta(365), 5)
+            if b:
+                out.append((d.isoformat(), round(100 * (v / b - 1), 4)))
+        return out
     if any(t in f for t in ('daily', 'business day', 'trading day')) and 'week' not in f.split(';')[0]:
         sm = []
-        for i in range(6, len(pts)):
-            sm.append((pts[i][0], sum(v for _, v in pts[i - 6:i + 1]) / 7))
+        for i in range(window - 1, len(pts)):
+            sm.append((pts[i][0], sum(v for _, v in pts[i - window + 1:i + 1]) / window))
         by = dict(sm)
         for d, v in sm:
             b = _near(by, d - timedelta(364), 3)
@@ -90,7 +120,10 @@ def apply(points, row):
     t = planned(row)
     if not t:
         return points, row['unit']
-    new = (yoy if t == 'yoy' else pct3m)(points, row['frequency'])
+    if t == 'pct3m':
+        new = pct3m(points, row['frequency'])
+    else:
+        new = yoy(points, row['frequency'], window=28 if t == 'yoy28' else 7, by_date=t == 'yoyd')
     if not new:
         return points, row['unit']
     return new, f"{UNIT_TEXT[t]} (from {row['unit']})"
@@ -110,6 +143,30 @@ def _asof(series, d, max_gap):
     if best is None or (d - series[best][0]).days > max_gap:
         return None
     return series[best][1]
+
+
+def _monthly(series):
+    """True when a series prints about once a month (an OECD/Eurostat monthly average, not a daily close)."""
+    if len(series) < 3:
+        return False
+    span = (series[-1][0] - series[0][0]).days
+    return span / (len(series) - 1) > 20
+
+
+def _mmean(series):
+    acc = {}
+    for d, v in series:
+        acc.setdefault((d.year, d.month), []).append(v)
+    return {k: sum(x) / len(x) for k, x in acc.items()}
+
+
+def _spread(y, base):
+    """y less base in bp: a daily line on the same date (base up to 7 days earlier); a monthly-average line against
+    the base's mean over the same calendar month, so an average is never set against a single day."""
+    if _monthly(y) and not _monthly(base):
+        mm = _mmean(base)
+        return [(d.isoformat(), round(100 * (v - mm[(d.year, d.month)]), 2)) for d, v in y if (d.year, d.month) in mm]
+    return [(d.isoformat(), round(100 * (v - b), 2)) for d, v in y if (b := _asof(base, d, 7)) is not None]
 
 
 def _ser(points):
@@ -142,18 +199,25 @@ DERIVED = [
     ('curve_2s10s', 'markets', 'daily', 'bp, 10y less 2y',
      'Government curve slope. Computed by the desk from the 2y and 10y lines on this page (same date, or the 2y up to 7 days earlier).'),
     ('spread_10y_ust', 'markets', 'daily', 'bp, 10y less US 10y',
-     '10y government yield less the US 10y on the same date (US value up to 7 days earlier). Computed by the desk.'),
+     '10y government yield less the US 10y on the same date (US value up to 7 days earlier); where this country\'s 10y is a monthly average, against the US monthly average. Computed by the desk.'),
+    ('spread_10y_bund', 'markets', 'daily', 'bp, 10y less German 10y',
+     '10y government yield less the German 10y; a monthly-average 10y is set against the German monthly average. Computed by the desk.'),
     ('core_cpi_3m_ann', 'inflation', 'monthly', '% 3m annualised, core CPI',
      'Last three core CPI m/m prints compounded and annualised. Where the official m/m is not seasonally adjusted, the desk removes each month\'s average seasonal excess over the prior five years first.'),
 ]
+
+
+EURO = {'Germany', 'France', 'Italy', 'Spain'}
 
 
 def derive(pts, countries, adjustments):
     """pts: {(country, indicator): [(iso_date, value)]} after transforms. Returns {(country, indicator): points}."""
     out = {}
     us10 = _ser(pts.get(('United States', 'yield_10y'), []))
+    de10 = _ser(pts.get(('Germany', 'yield_10y'), []))
     for c in countries:
-        pol = _ser(pts.get((c, 'policy_rate'), []))
+        # Euro members run on the ECB rate.
+        pol = _ser(pts.get((c, 'policy_rate'), [])) or (_ser(pts.get(('Euro area', 'policy_rate'), [])) if c in EURO else [])
         core = _ser(pts.get((c, 'core_cpi_yoy'), [])) or _ser(pts.get((c, 'cpi_yoy'), []))
         y2 = _ser(pts.get((c, 'yield_2y'), []))
         y10 = _ser(pts.get((c, 'yield_10y'), []))
@@ -170,9 +234,13 @@ def derive(pts, countries, adjustments):
             if r:
                 out[(c, 'curve_2s10s')] = r
         if c != 'United States' and us10 and y10:
-            r = [(d.isoformat(), round(100 * (v - b), 2)) for d, v in y10 if (b := _asof(us10, d, 7)) is not None]
+            r = _spread(y10, us10)
             if r:
                 out[(c, 'spread_10y_ust')] = r
+        if c in EURO and c != 'Germany' and de10 and y10:
+            r = _spread(y10, de10)
+            if r:
+                out[(c, 'spread_10y_bund')] = r
         mom = pts.get((c, 'core_cpi_mom'), [])
         if mom:
             adj = (adjustments.get((c, 'core_cpi_mom')) or '').upper()

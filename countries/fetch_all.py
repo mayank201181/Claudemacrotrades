@@ -21,6 +21,12 @@ from threading import Lock
 from urllib.parse import urlsplit, urlunsplit
 from zoneinfo import ZoneInfo
 import requests
+from http.cookiejar import DefaultCookiePolicy
+class NoCookies(DefaultCookiePolicy):
+    def set_ok(self, cookie, request):
+        return False
+    def return_ok(self, cookie, request):
+        return False
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / 'mod'))
@@ -28,7 +34,11 @@ sys.path.insert(0, str(ROOT))
 import derive
 # FRED times out when sixteen of its CSVs are asked for at once (28 Nov 2026, 39 rows lost): at most two at a time.
 from threading import BoundedSemaphore
-HOST_LIMIT = {'fred.stlouisfed.org': BoundedSemaphore(2)}
+HOST_LIMIT = {host: BoundedSemaphore(limit) for host, limit in {
+    'fred.stlouisfed.org': 2, 'stats.bis.org': 4, 'api.imf.org': 5,
+    'comtradeapi.un.org': 1, 'sdmx.oecd.org': 3, 'eng.stat.gov.tw': 2,
+    'wits.worldbank.org': 4, 'ec.europa.eu': 5, 'api.worldbank.org': 4,
+}.items()}
 # FRED's CSV endpoint stalls any custom or browser User-Agent but answers the requests default in 0.3 s (28 Nov 2026).
 PLAIN_UA = {'fred.stlouisfed.org'}
 class _Free:
@@ -45,7 +55,7 @@ def metrics(points, row):
     out = dict(value=value, observation_date=latest.isoformat(), three_month_direction=None,
                three_month_change=None, comparison_date=None, percentile_10y=None, n_10y=0,
                history_observed_from=dates[0].isoformat())
-    if not isinstance(value,(float,int)) or row['indicator'] in ('next_meeting','last_rate_change','budget_forecast_gdp','nowcast','nyfed_nowcast','advance_monthly_gdp'):
+    if not isinstance(value,(float,int)) or row.get('percentile_eligible')=='false' or (row.get('parser_indicator') or row['indicator']) in ('next_meeting','last_rate_change','budget_forecast_gdp','nowcast','nyfed_nowcast','advance_monthly_gdp'):
         return out
     target = shift_months(latest,-3)
     f = row['frequency'].lower()
@@ -77,8 +87,8 @@ def metrics(points, row):
     out['percentile']=pct
     out['percentile_10y']=pct.get('10')
     return out
-def read_map():
-    with (ROOT/'source_map.csv').open(encoding='utf-8',newline='') as f:
+def read_map(path=None):
+    with (path or ROOT/'source_map.csv').open(encoding='utf-8',newline='') as f:
         rows=[r for r in csv.DictReader(f) if r['status']=='PASS']
     for r in rows:
         for k,default in [('params',{}),('headers',{}),('payload',None),('discover',False),('discover_second',False),('detail_headers',{})]:
@@ -92,14 +102,33 @@ def read_map():
     return rows
 def spec(row, url=None):
     return (row.get('method') or 'GET',url or row['url'],json.dumps(row.get('headers') or {},sort_keys=True),json.dumps(row.get('payload'),sort_keys=True))
+def accepted_date_correction(code,previous,updated,source):
+    rule=DATE_CORRECTIONS.get(code)
+    return bool(rule and previous.get('observation_date')==rule['old_date']
+                and updated['observation_date']==rule['correct_date']
+                and previous.get('value')==updated['value']==rule['value']
+                and previous.get('source_url')==source==rule['source_url'])
+DATE_CORRECTIONS=json.loads((ROOT/'mod/date_corrections.json').read_text())
 def utc():
     return datetime.now(timezone.utc).isoformat(timespec='seconds')
 def request_body(key, raw=None):
     method,url,header_string,payload_string=key
     headers=json.loads(header_string); payload=json.loads(payload_string)
+    headers={k:v for k,v in headers.items() if k.lower() not in ('user-agent','cookie','authorization','referer')}
     try:
         with HOST_LIMIT.get(urlsplit(url).netloc) or _Free():
-          response=requests.request(method,url,headers=headers if urlsplit(url).netloc in PLAIN_UA else {'User-Agent':'Macro dashboard source verification / A29',**headers},json=payload if isinstance(payload,(dict,list)) else None,data=payload if isinstance(payload,str) else None,timeout=(14,40))
+          with requests.Session() as session:
+            session.cookies.set_policy(NoCookies())
+            # Disable automatic cookie replay even if a redirect establishes one.
+            target=url
+            for hop in range(8):
+                resp=session.request(method,target,headers=headers if urlsplit(target).netloc in PLAIN_UA else {'User-Agent':'country-dashboard/2.0',**headers},json=payload if isinstance(payload,(dict,list)) else None,data=payload if isinstance(payload,str) else None,timeout=(8,30),allow_redirects=False)
+                if resp.status_code not in (301,302,303,307,308) or not resp.headers.get('Location'):break
+                from urllib.parse import urljoin
+                target=urljoin(resp.url,resp.headers['Location'])
+                if resp.status_code==303 or (resp.status_code in (301,302) and method=='POST'):
+                    method,payload='GET',None
+            response=resp
         body=response.content
         info=dict(http=response.status_code,url=response.url,sha256=hashlib.sha256(body).hexdigest(),fetch_utc=utc())
         if raw:
@@ -114,7 +143,10 @@ def request_body(key, raw=None):
     except requests.RequestException as e:
         return b'',dict(http=None,url=url,error=str(e),fetch_utc=utc())
 def get_batches(keys, workers, raw):
-    unique=sorted(set(keys))
+    # Round-robin hosts before submitting to avoid a slow host monopolising the worker pool.
+    groups=defaultdict(list)
+    for key in sorted(set(keys)):groups[urlsplit(key[1]).netloc].append(key)
+    unique=[group[i] for i in range(max(map(len,groups.values()),default=0)) for group in groups.values() if i<len(group)]
     with ThreadPoolExecutor(max_workers=workers) as pool:
         out=dict(zip(unique,pool.map(lambda k:request_body(k,raw),unique)))
         for attempt in range(2):
@@ -165,14 +197,14 @@ def refresh(rows,previous,cutoff,workers,raw,requested_on):
             finals[k]=('GET',dest,json.dumps(r.get('detail_headers') or r.get('headers') or {},sort_keys=True),'null')
         except Exception as e:errors[k]=str(e)
     known={**base,**details};last_batch=get_batches(set(finals.values())-set(known),workers,raw);known.update(last_batch)
-    output={}; prior=previous.get('series',{}); pts={}
-    for r in rows:
+    output={}; pts={}; prior=previous.get('series',{})
+    for r in sorted(rows,key=spec):
         k=(r['country'],r['indicator']); code='/'.join(k)
         body,meta=known[finals.get(k) or resolved.get(k) or spec(r)]
         last=prior.get(code) or {}
         try:
             if k in errors or meta.get('error'):raise ValueError(errors.get(k) or meta['error'])
-            data=modules[r['module']].parse(body,r)
+            data=modules[r['module']].parse(body,{**r,'indicator':r.get('parser_indicator') or r['indicator']})
             points={}
             for d,v in data:
                 d=str(d); date.fromisoformat(d)
@@ -184,14 +216,17 @@ def refresh(rows,previous,cutoff,workers,raw,requested_on):
             series,unit=derive.apply(sorted(points.items()),r)
             pts[k]=series
             out=metrics(series,r); out['unit']=unit
-            if last.get('observation_date','')>out['observation_date']:raise ValueError('Upstream observation date went backwards')
+            if last.get('observation_date','')>out['observation_date']:
+                source=(finals.get(k) or resolved.get(k) or spec(r))[1]
+                if not accepted_date_correction(code,last,out,source):
+                    raise ValueError('Upstream observation date went backwards')
             out.update(state='ok',last_success_utc=meta['fetch_utc'])
         except Exception as e:
             out=dict(last);out.update(state='retained' if last.get('observation_date') else 'unavailable',error=str(e))
         # A retained line keeps the unit it was computed in, so an old raw level is never shown under a new y/y unit.
         out.update(country=r['country'],indicator=r['indicator'],unit=out.get('unit') or r['unit'],frequency=r['frequency'],as_of=cutoff,
                    observation_age_days=(date.fromisoformat(cutoff)-date.fromisoformat(out['observation_date'])).days if out.get('observation_date') else None,
-                   last_attempt_utc=meta['fetch_utc'],http=meta['http'],source_url=(finals.get(k) or resolved.get(k) or spec(r))[1])
+                   last_attempt_utc=meta['fetch_utc'],evidence_sha256=meta.get('sha256'),http=meta['http'],source_url=(finals.get(k) or resolved.get(k) or spec(r))[1])
         output[code]=out
     # Desk lines computed from the lines above (29 Nov 2026 review); a line that cannot be computed today keeps its last value.
     adjustments={(r['country'],r['indicator']):r.get('adjustment','') for r in rows}
@@ -219,6 +254,7 @@ def main():
     p.add_argument('--as-of',default=datetime.now(ZoneInfo('Asia/Singapore')).date().isoformat(),help='Observation ceiling on current vintage; does not reconstruct historical vintages')
     p.add_argument('--capture',type=Path,help='Save HTTP entities by hash and request metadata for reproducibility')
     p.add_argument('--previous',type=Path,help='Optional previous snapshot; defaults to existing --out')
+    p.add_argument('--map',type=Path,default=ROOT/'source_map.csv')
     a=p.parse_args();date.fromisoformat(a.as_of);prior_path=a.previous or a.out
     # Serialize writers sharing an output so a slower overlapping run cannot undo a newer one.
     import fcntl
@@ -227,7 +263,7 @@ def main():
         fcntl.flock(lock,fcntl.LOCK_EX)
         old=json.loads(prior_path.read_text()) if prior_path.exists() else {}
         started=monotonic()
-        snapshot,attempts=refresh(read_map(),old,a.as_of,a.workers,a.capture,utc())
+        snapshot,attempts=refresh(read_map(a.map),old,a.as_of,a.workers,a.capture,utc())
         atomic_write(a.out,snapshot)
         from collections import Counter
         print(json.dumps({'seconds':round(monotonic()-started,3),'requests':attempts,'unique_requests':snapshot['requests'],'states':dict(Counter(i['state'] for i in snapshot['series'].values()))}))
