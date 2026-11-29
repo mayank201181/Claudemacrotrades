@@ -835,6 +835,15 @@ a compliance view). Details in `docs/history.md`.
     real_policy_rate are withheld via `countries/withheld.csv` (slim.py drops them). A35 addendum sent: publisher wins
     on a mismatch, replacement rows with full publisher history, and mismatch_a35.csv (veracity verdict for every
     one of the 725 aggregator lines). Remove a withheld line only when its replacement passes.
+    (n) A35 TIER 1 MERGED (29 Nov, astra_A35_tier1.zip): 87 rows (60 publisher splices `<ind>__pub`, 27 full-history
+    replacements with column `replaces`, incl. India CPI from MoSPI 2012 base linked to 2024 base; Canada core CPI,
+    retail, trade; UK retail; PH broad money) and 40 modules (countries/mod/*35*.py, pub_*.py). Desk check: India
+    cpi_yoy now equals MoSPI every month 2025 (API) and Jul/Sep/Oct 2026 (press releases, 6.09% Oct); withheld.csv
+    emptied. Mini run from the cloud container: 84 of 87 ok; StatCan download URLs and BSP give 403 from the container
+    (aggregator line stands that day). Astra's veracity ledger: 141 same series, 28 different definition, 13 base/SA,
+    1 aggregator error (IMF euro-area broad money March 2025), 81 unresolved, 460 not compared; the "review" items
+    (e.g. EA survey EA20 vs current composition, UK wages = manufacturing hourly earnings, US IMF broad money) are not
+    yet acted on. Tier 2 and the rest of the audit still running in Astra.
     (i) GROK SHARE LINK (29 Nov, owner's ask): `/?view=grok&k=<same key as Themes>`, Grok feed family only, no Gmail id.
     `024_share_grok.sql` pasted by the owner 29 Nov 08:40 UTC (key_ok and grok_ok true); link tested live at phone width
     (ChatGPT, Crowding check and Grok Bot sources, every date, no sign-in). Rotating `share_themes_key` revokes Themes and Grok links together.
