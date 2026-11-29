@@ -808,7 +808,9 @@ a compliance view). Details in `docs/history.md`.
     other mail reached every edition only through the ChatGPT and Gemini Email Digests, as summaries. Now a 06:02 SGT
     task reads every received email directly and writes the macro content to Drive `inbox_sweep_latest`; R49 (in force
     early) makes it the Claude copy of the Email feed for Fable and Opus with a late-mail check; Gemini Carbon and Neon
-    prompts carry a NEW INPUT paragraph; Pipeline Neon reads it (macro-pipeline-digest PR #6). OPEN: check Mon 30 Nov
+    prompts carry a NEW INPUT paragraph; Pipeline Neon reads it (macro-pipeline-digest PR #6). Test 29 Nov 12:42 SGT:
+    107 received mails in 25 h scanned in 19 sliced searches (none still at the cap), 16 with market content, about 5 min,
+    no private content (the first, unsliced test saw only 22: the connector gives 50 threads a search and no page token). OPEN: check Mon 30 Nov
     the file landed before 06:33 with the slices under 50, the five footers name it, Fable lands by 08:15, and no private
     mail appears. Review 27 Dec (R49 revert_if).
 
