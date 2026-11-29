@@ -9,7 +9,7 @@
   // Share links: ?view=countries (public data, no sign-in) and ?view=themes&k=<key> (themes only, key-gated RPCs).
   // Both run this same file, so every change to those tabs shows on the share links too.
   const qs = new URLSearchParams(location.search);
-  const SHARE = ['countries', 'themes'].includes(qs.get('view')) ? qs.get('view') : null;
+  const SHARE = ['countries', 'themes', 'grok'].includes(qs.get('view')) ? qs.get('view') : null;
   const shareKey = qs.get('k') || '';
   const state = { tab: SHARE || store('tab') || 'themes', model: store('model') || 'fable', sub: store('sub') || 'entered', index: null, date: null, trades: {}, open: new Set() };
 
@@ -27,7 +27,7 @@
   const dirTxt = (d) => (d == null ? '—' : Number(d) > 0 ? 'Long' : 'Short');
   const dayLabel = (d) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
   const ago = (ts) => { if (!ts) return ''; const m = Math.round((Date.now() - new Date(ts).getTime()) / 60000); return m < 60 ? `${m}m ago` : m < 2880 ? `${Math.round(m / 60)}h ago` : `${Math.round(m / 1440)}d ago`; };
-  const SHARE_RPC = { dash_index: 'dash_share_index', dash_digest: 'dash_share_digest' };
+  const SHARE_RPC = { dash_index: 'dash_share_index', dash_digest: 'dash_share_digest', dash_feed_index: 'dash_share_feed_index', dash_feed: 'dash_share_feed' };
   const rpc = async (fn, args) => {
     if (SHARE) { if (!SHARE_RPC[fn]) throw new Error('not shared'); fn = SHARE_RPC[fn]; args = { p_k: shareKey, ...(args || {}) }; }
     const { data, error } = await sb.rpc(fn, args); if (error) throw error; return data;

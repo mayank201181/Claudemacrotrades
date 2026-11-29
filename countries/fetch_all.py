@@ -36,9 +36,21 @@ import derive
 from threading import BoundedSemaphore
 HOST_LIMIT = {host: BoundedSemaphore(limit) for host, limit in {
     'fred.stlouisfed.org': 2, 'stats.bis.org': 4, 'api.imf.org': 5,
-    'comtradeapi.un.org': 1, 'sdmx.oecd.org': 3, 'eng.stat.gov.tw': 2,
+    'comtradeapi.un.org': 1, 'sdmx.oecd.org': 1, 'eng.stat.gov.tw': 2,
     'wits.worldbank.org': 4, 'ec.europa.eu': 5, 'api.worldbank.org': 4,
 }.items()}
+# OECD answers 429 from GitHub's runners above about 20 calls a minute (29 Nov 2026, 211 lines lost): one at a time,
+# 3.2 s apart; a 429 anywhere is retried once after a minute.
+MIN_GAP = {'sdmx.oecd.org': 3.2}
+_last_call = {}
+_gap_lock = Lock()
+def _space(host):
+    gap = MIN_GAP.get(host)
+    if not gap: return
+    with _gap_lock:
+        wait = _last_call.get(host, 0) + gap - monotonic()
+        if wait > 0: sleep(wait)
+        _last_call[host] = monotonic()
 # FRED's CSV endpoint stalls any custom or browser User-Agent but answers the requests default in 0.3 s (28 Nov 2026).
 PLAIN_UA = {'fred.stlouisfed.org'}
 class _Free:
@@ -117,6 +129,7 @@ def request_body(key, raw=None):
     headers={k:v for k,v in headers.items() if k.lower() not in ('user-agent','cookie','authorization','referer')}
     try:
         with HOST_LIMIT.get(urlsplit(url).netloc) or _Free():
+          _space(urlsplit(url).netloc)
           with requests.Session() as session:
             session.cookies.set_policy(NoCookies())
             # Disable automatic cookie replay even if a redirect establishes one.
@@ -150,9 +163,9 @@ def get_batches(keys, workers, raw):
     with ThreadPoolExecutor(max_workers=workers) as pool:
         out=dict(zip(unique,pool.map(lambda k:request_body(k,raw),unique)))
         for attempt in range(2):
-            retry=[k for k,(_,meta) in out.items() if meta.get('retryable') or meta.get('http') in (None,408,500,502,503,504)]
+            retry=[k for k,(_,meta) in out.items() if meta.get('retryable') or meta.get('http') in (None,408,429,500,502,503,504)]
             if not retry:break
-            sleep(1+attempt)
+            sleep(61 if any(out[k][1].get('http')==429 for k in retry) else 1+attempt)
             def retry_one(k):
                 u=urlsplit(k[1])
                 if u.netloc=='customs.go.kr':
