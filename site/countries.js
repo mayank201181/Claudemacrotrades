@@ -11,6 +11,19 @@
     Switzerland: 'CH', China: 'CN', 'South Korea': 'KR', Taiwan: 'TW', India: 'IN', Indonesia: 'ID', Philippines: 'PH', Malaysia: 'MY',
     Singapore: 'SG', Thailand: 'TH', Brazil: 'BR', Mexico: 'MX', 'South Africa': 'ZA' };
   const LAST = new Set(['port_cargo_yoy']);
+  // Order inside each block: what a PM reads first comes first (29 Nov 2026 review); anything unlisted follows, noisy proxies last.
+  const ORDER = ['nowcast', 'nyfed_nowcast', 'fed_wei', 'jobless_claims', 'advance_monthly_gdp', 'early_exports_10d', 'early_exports_20d', 'fast_tracker',
+    'real_gdp_yoy', 'real_gdp_qoq', 'pmi', 'industrial_production', 'retail_sales', 'unemployment', 'employment', 'exports', 'business_confidence', 'consumer_confidence',
+    'core_cpi_yoy', 'core_cpi_3m_ann', 'cpi_yoy', 'core_cpi_mom', 'cpi_mom', 'biweekly_cpi_yoy', 'biweekly_core_cpi_yoy', 'inflation_expectations', 'wages', 'ppi',
+    'policy_rate', 'real_policy_rate', 'next_meeting', 'last_rate_change', 'cb_balance_sheet',
+    'yield_2y', 'y2_less_policy', 'yield_10y', 'curve_2s10s', 'spread_10y_ust', 'fx_usd', 'equity_index',
+    'current_account_gdp', 'current_account', 'trade_balance', 'fx_reserves', 'portfolio_bop', 'foreign_equity_flow', 'foreign_bond_flow',
+    'budget_balance_gdp', 'monthly_fiscal', 'budget_forecast_gdp', 'government_debt_gdp',
+    'private_credit_yoy', 'house_price_yoy', 'house_price_real_yoy', 'private_credit_gdp', 'household_credit_gdp', 'credit_gap', 'debt_service_ratio'];
+  const rank = (i) => (LAST.has(i) ? 1e4 : ORDER.includes(i) ? ORDER.indexOf(i) : 5e3);
+  // The five-line read at the top of each country (29 Nov 2026 review): first line found in each list wins.
+  const GLANCE = [['Growth', ['real_gdp_yoy']], ['Inflation', ['core_cpi_3m_ann', 'core_cpi_yoy', 'cpi_yoy']], ['Real policy rate', ['real_policy_rate']],
+    ['Priced path', ['y2_less_policy']], ['External', ['current_account_gdp']], ['Fiscal', ['budget_balance_gdp']]];
   const BLOCKS = [['growth_fast', 'Growth, fast'], ['growth_slow', 'Growth'], ['inflation', 'Inflation'], ['policy', 'Policy'], ['credit', 'Credit and housing'],
     ['fiscal', 'Fiscal'], ['external', 'External and flows'], ['markets', 'Markets']];
   const LABEL = {
@@ -27,6 +40,8 @@
     trade_balance: 'Trade balance', fx_reserves: 'FX reserves', portfolio_bop: 'Portfolio inflows (BoP)', foreign_equity_flow: 'Foreign equity flow',
     foreign_bond_flow: 'Foreign bond flow', private_credit_gdp: 'Private credit, % GDP', household_credit_gdp: 'Household credit, % GDP',
     private_credit_yoy: 'Private credit growth y/y', credit_gap: 'Credit-to-GDP gap', debt_service_ratio: 'Debt service ratio',
+    real_policy_rate: 'Real policy rate', y2_less_policy: '2y less policy rate', curve_2s10s: '2s10s curve', spread_10y_ust: '10y spread to UST',
+    core_cpi_3m_ann: 'Core CPI, 3m annualised',
     house_price_real_yoy: 'House prices y/y, real', house_price_yoy: 'House prices y/y, nominal', yield_2y: '2y yield', yield_10y: '10y yield', equity_index: 'Equity index', fx_usd: 'FX per USD',
   };
   const ord = (n) => n + ((n % 100 >= 11 && n % 100 <= 13) ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
@@ -59,6 +74,13 @@
       .pctbar { position: relative; height: 8px; border-radius: 4px; background: var(--line); }
       .pctbar i { position: absolute; top: -3px; width: 4px; height: 14px; border-radius: 2px; background: var(--accent); margin-left: -2px; }
       .pctbar.hi i { background: var(--neg); } .pctbar.lo i { background: var(--pos); }
+      .cty-glance { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px 14px; margin-bottom: 12px; }
+      .cty-glance .gl { display: flex; flex-direction: column; gap: 1px; }
+      .cty-glance .gl b { font-size: 11px; text-transform: uppercase; letter-spacing: .4px; color: var(--muted); font-weight: 600; }
+      .cty-glance .gl .v { font-size: 18px; font-weight: 600; font-family: var(--mono); }
+      .cty-glance .gl .u, .cty-glance .gl .w { font-size: 11.5px; color: var(--muted); }
+      .cty-glance .gl .w.neg { color: var(--neg); } .cty-glance .gl .w.pos { color: var(--pos); }
+      .cty-glance .gl-new { grid-column: 1 / -1; font-size: 12.5px; border-top: 1px solid var(--line); padding-top: 8px; }
       .pcttxt { font-size: 11px; color: var(--muted); font-family: var(--mono); }
       .cty-more { grid-column: 1 / -1; font-size: 12px; color: var(--muted); background: var(--panel-2); border-radius: 6px; padding: 8px 10px; cursor: auto; }
       .cty-head { display: grid; grid-template-columns: minmax(130px, 1.4fr) minmax(110px, 1fr) 92px 96px 110px; gap: 8px; padding: 0 8px 4px;
@@ -99,6 +121,28 @@
       <div class="chg ${r.dir === 'up' ? 'pos' : r.dir === 'down' ? 'neg' : ''}">${esc(chg)}</div>
       <div class="pc">${pc}</div></div>`;
   }
+  // Top read: one line per area with where it sits in its own history, then what was released in the last 7 days.
+  const word = (p) => (p == null ? '' : p >= 90 ? 'very high' : p >= 70 ? 'high' : p > 30 ? 'middle' : p > 10 ? 'low' : 'very low');
+  function glanceHtml(rows, esc) {
+    const items = GLANCE.map(([name, ids]) => {
+      const r = ids.map((i) => rows.find((x) => x.i === i)).find(Boolean);
+      if (!r) return '';
+      const p = pctOf(r);
+      const arrow = r.dir === 'up' ? '▲' : r.dir === 'down' ? '▼' : '';
+      return `<div class="gl"><b>${esc(name)}</b><span class="v">${esc(fmt(r.v))}</span><span class="u">${esc(shortUnit(r))}</span>
+        <span class="w ${p >= 90 ? 'neg' : p <= 10 ? 'pos' : ''}">${p == null ? '' : `${esc(word(p))}, ${ord(Math.round(p))} pct ${win}y`} ${arrow}</span></div>`;
+    }).join('');
+    const fresh = rows.filter((r) => r.age != null && r.age <= 7 && r.st === 'ok' && !/daily|business|trading/i.test(r.f) && !['next_meeting', 'last_rate_change'].includes(r.i))
+      .sort((a, b) => rank(a.i) - rank(b.i));
+    return `<div class="card cty-glance">${items}
+      ${fresh.length ? `<div class="gl-new"><b>Released in the last 7 days:</b> ${fresh.map((r) => `${esc(lbl(r.i))} ${esc(fmt(r.v))}`).join(' · ')}</div>` : ''}</div>`;
+  }
+  const shortUnit = (r) => {
+    const u = r.u || '';
+    if (/^pp/.test(u)) return 'pp'; if (/^bp/.test(u)) return 'bp';
+    if (/3m annualised/.test(u)) return '% 3m ann.'; if (/GDP/i.test(u)) return '% GDP'; if (/y\/y|yoy|% \(|%/.test(u)) return '% y/y';
+    return u.slice(0, 18);
+  };
   const moreHtml = (r, esc) => `<div class="cty-more">${esc(r.ag)} · ${esc(r.f)}${r.st !== 'ok' ? ' · last fetch failed, value kept from the last good run' : ''}
     ${r.note ? `<br>${esc(r.note)}` : ''}${r.src ? `<br><a href="${esc(r.src)}" target="_blank" rel="noopener">source</a>` : ''}</div>`;
 
@@ -134,9 +178,9 @@
       if (view === 'country') {
         const rows = d.rows.filter((r) => r.c === sel);
         body = `<div class="cty-chips">${COUNTRIES.map((c) => `<button data-c="${esc(c)}" class="${c === sel ? 'on' : ''}" title="${esc(c)}">${esc(CODE[c])}</button>`).join('')}</div>
-          <h2 class="sec">${esc(sel)}</h2>` + BLOCKS.map(([b, n]) => {
+          <h2 class="sec">${esc(sel)}</h2>` + glanceHtml(rows, esc) + BLOCKS.map(([b, n]) => {
           // Noisy proxies sit at the bottom of their block (owner's ask, 29 Nov: port cargo is not the first thing anyone sees).
-          const rs = rows.filter((r) => r.b === b).sort((x, y) => LAST.has(x.i) - LAST.has(y.i));
+          const rs = rows.filter((r) => r.b === b).sort((x, y) => rank(x.i) - rank(y.i));
           return rs.length ? `<div class="card cty-block"><h3>${esc(n)}</h3>${colHead('Indicator')}${rs.map((r) => rowHtml(r, esc, false)).join('')}</div>` : '';
         }).join('');
       } else {
