@@ -31,6 +31,23 @@ def sg_series(body,table,label,unit):
     return out
 
 def discover(body,row):
+    if row['params'].get('kind')=='my_debt_fx':
+        ids={'EXD00_total'} if row['params']['measure']=='gross_external_debt_usd' else {'EXD00_general_government_short_term','EXD00_banks_short_term','EXD00_other_sectors_short_term'};values={}
+        for x in csv.DictReader(io.StringIO(body.decode('utf-8-sig'))):
+            if (x['MEASURE'],x['FREQ'],x['UNIT_MEASURE'],x['UNIT_MULT'])!=('VALUE','Q','MYR','6') or x['INDICATOR'] not in ids:continue
+            t=x['TIME_PERIOD'];values.setdefault(eom(int(t[:4]),3*int(t[-1])),{})[x['INDICATOR']]=float(x['OBS_VALUE'])
+        row['_my_debt']={k:sum(v.values()) for k,v in values.items() if v.keys()==ids}
+        if not row['_my_debt']:raise ValueError('No Malaysian original-maturity stock')
+        return row['params']['fx']
+    if row['params'].get('kind')=='th_lfs_employment':
+        found=[]
+        for li in re.findall(r'<li\b[^>]*>(.*?)</li>',body.decode('utf-8','replace'),re.I|re.S):
+            txt=flat(li);m=re.match(r'Excel File\s+([A-Za-z]+)\s*\[\s*\d+\s+[A-Za-z]+\s+(20\d\d)\s*\]',txt,re.I)
+            if not m or m[1].title() not in calendar.month_name[1:]:continue
+            h=re.search(r'href=["\x27]([^"\x27]+\.xlsx)["\x27]',li,re.I)
+            if h:found.append((int(m[2]),list(calendar.month_name).index(m[1].title()),urljoin(row['url'],h[1])))
+        if not found:raise ValueError('NSO monthly labour survey workbook not found')
+        return max(found)[2]
     if row['params'].get('kind')=='sea_quarter_fx':
         import json
         account=row['params']['measure'];local={}
@@ -223,6 +240,27 @@ def parse(body,row):
             if not re.fullmatch('20[0-9]{2}',t) or not re.fullmatch(r'[\d.,]+',rr[k]):continue
             mo=months[k].split()[0] if months[k].split() else 'Dec'
             if mo in list(calendar.month_abbr):points[eom(int(t),list(calendar.month_abbr).index(mo))]=float(rr[k].replace(',',''))*1e6
+    elif kind=='th_lfs_employment':
+        from xml.etree import ElementTree as ET
+        from zipfile import ZipFile
+        with ZipFile(io.BytesIO(body)) as z:
+            sheets=[node.get('name') for node in ET.fromstring(z.read('xl/workbook.xml')).iter() if node.tag.endswith('}sheet')]
+        sh=next(x for x in sheets if x.startswith('T1_') and 'ช-ญ' in x);tab=rows(body,sh)
+        if not any(r.get('C')=='ผู้มีงานทำ' for r in tab) or not any('000' in r.get('C','') for r in tab):raise ValueError('NSO employment unit or column changed')
+        months='ม.ค. ก.พ. มี.ค. เม.ย. พ.ค. มิ.ย. ก.ค. ส.ค. ก.ย. ต.ค. พ.ย. ธ.ค.'.split();level={}
+        for r in tab:
+            a=r.get('A','').strip()
+            if re.fullmatch(r'25\d{2}',a):year=int(a)-543
+            elif a in months and r.get('C','') and re.fullmatch(r'\d+(?:\.\d+)?',r['C']):level[eom(year,months.index(a)+1)]=float(r['C'])*1000
+        for d,value in level.items():
+            dt=date.fromisoformat(d);y,mo=divmod(dt.year*12+dt.month-2,12);prior=eom(y,mo+1)
+            if prior in level:points[d]=value-level[prior]
+    elif kind=='thai_port':
+        table=bsp_table(body);head=next(r for r in table if sum(bool(re.match(r'Q[1-4]/20\d\d',v)) for v in r)>3)
+        line=next(r for r in table if len(r)>2 and r[1]=='2. Portfolio investment')
+        for t,val in zip(head,line):
+            qm=re.match(r'Q([1-4])/(20\d\d)',t)
+            if qm and re.fullmatch(r'-?[\d,]+(?:\.\d+)?',val):points[eom(int(qm[2]),int(qm[1])*3)]=float(val.replace(',',''))/1000
     elif kind=='thai_cpi':
         # TPSO national headline, all items; first 12 month columns follow the Buddhist calendar year.
         tab=rows(body,'Index (ของเดือน)')
@@ -259,6 +297,16 @@ def parse(body,row):
             if r and r[0] in months:
                 for k,v in enumerate(r[1:],1):
                     if k<len(head) and head[k].isdigit() and re.fullmatch(r'[-+]?\d+(?:[,.]\d+)?',v):points[eom(int(head[k]),months.index(r[0])+1)]=float(v.replace(',','.'))
+    elif kind=='my_debt_fx':
+        quotes={};debt=row['_my_debt']
+        for x in csv.DictReader(io.StringIO(body.decode('utf-8-sig'))):
+            if x['rate_type']!='middle' or not x['USD']:continue
+            dt=date.fromisoformat(x['date'])
+            if dt.month%3:continue
+            q=eom(dt.year,dt.month)
+            if dt.day>=23 and (q not in quotes or dt>quotes[q][0]):quotes[q]=(dt,float(x['USD']))
+        points={d:v*1e6/quotes[d][1] for d,v in debt.items() if d in quotes and quotes[d][1]>0}
+        if not points or max(points)!=max(debt):raise ValueError('Latest Malaysian quarter-end FX quote is missing')
     elif kind=='sea_quarter_fx':
         import statistics
         local=row['_local_bop'];groups={};months={}
@@ -320,6 +368,17 @@ def parse(body,row):
             if yr.get(c,'').isdigit():year=int(yr[c])
             if re.fullmatch(r'Q[1-4][* ]*',q) and selected[0].get(c,'') not in ('','-'):
                 points[eom(year,3*int(q[1]))]=float(selected[0][c])*p['scale']
+        if p['sheet']=='External Debt 2006-NOW' and p['label']=='GROSS EXTERNAL DEBT':
+            legacy=rows(body,'External  Debt 2003-2005')
+            head=next(i for i,r in enumerate(legacy) if sum(bool(re.fullmatch(r'20\d\d',v)) for v in r.values())>2)
+            years,quarters=legacy[head:head+2]
+            total=next(r for r in legacy if r.get('B','').startswith('TOTAL GROSS EXTERNAL DEBT'))
+            for col,q in quarters.items():
+                if years.get(col,'').isdigit():year=int(years[col])
+                if re.fullmatch(r'Q[1-4]',q) and re.fullmatch(r'\d+(?:\.\d+)?',total.get(col,'')):
+                    d=eom(year,3*int(q[1]))
+                    if d in points:raise ValueError('Overlapping historical national external-debt definitions')
+                    points[d]=float(total[col])*p['scale']
     else:raise ValueError(kind)
     if p.get('growth'):points=growth(points,p['growth'])
     return sorted(points.items())

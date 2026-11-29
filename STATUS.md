@@ -844,6 +844,13 @@ a compliance view). Details in `docs/history.md`.
     1 aggregator error (IMF euro-area broad money March 2025), 81 unresolved, 460 not compared; the "review" items
     (e.g. EA survey EA20 vs current composition, UK wages = manufacturing hourly earnings, US IMF broad money) are not
     yet acted on. Tier 2 and the rest of the audit still running in Astra.
+    (o) A35 FULL MERGED (30 Nov 00:30 SGT, astra_A35_publisher_feeds.zip): 289 publisher rows offered (149 splices,
+    140 replacements); 276 merged, 13 replacements held on the existing source in `countries/a35_held.csv` (NSA
+    q/q or change lines that would replace SA ones; unresolved gaps of 9-15 pts: AU permits/construction, MX real
+    retail; CA IP different concept; EA/ES employment change). Astra veracity (725 lines): 192 same series, 3 timing,
+    73 different definition, 31 base/SA, 1 aggregator error, 147 unresolved, 278 not compared; ledger in
+    astra_results/A35_mismatch.csv. 41 flagged lines still on the aggregator await a national replacement. Container
+    test: 275 of 291 ok; NZ Stats, StatCan downloads, BSP and a few others refuse cloud clients.
     (i) GROK SHARE LINK (29 Nov, owner's ask): `/?view=grok&k=<same key as Themes>`, Grok feed family only, no Gmail id.
     `024_share_grok.sql` pasted by the owner 29 Nov 08:40 UTC (key_ok and grok_ok true); link tested live at phone width
     (ChatGPT, Crowding check and Grok Bot sources, every date, no sign-in). Rotating `share_themes_key` revokes Themes and Grok links together.

@@ -100,6 +100,17 @@ def parse(body,row):
    if not mn:continue
    try:pts[end(year,mn)]=(float(cells[5])+float(cells[18]))/1000
    except ValueError:continue
+ elif typ=='in_trade':
+  ix=p.pop('_india_trade_year');press=p.pop('_india_trade_print')
+  data=json.loads(body)
+  if not isinstance(data,list) or len(data)!=3 or len({len(c) for c in data})!=1:raise ValueError('Unexpected Commerce monthly trade chart')
+  for month,x,m in zip(*data):
+   mo=list(calendar.month_name).index(month['label']);yr=ix[0]+int(ix[1] and mo<4)
+   pts[end(yr,mo)]=(float(x['value'])-(float(m['value']) if p['measure']=='trade_balance' else 0))/1000
+  latest=max(press)
+  # Retain the precise detailed agency values for historical observations; the current headline takes precedence.
+  for d,v in press.items():
+   if d not in pts or d==latest:pts[d]=v
  elif typ=='in_iip':
   data=json.loads(body);rows=data['data']
   if len(rows)!=int(data['meta_data']['totalRecords']):raise ValueError('Incomplete MoSPI all-vintages IIP download')
@@ -161,6 +172,14 @@ def parse(body,row):
  return sorted(pts.items())
 def discover(body,row):
  p=row['params']
+ if p['kind']=='in_trade':
+  # PIB's rendered first page lists the newest matches first.
+  matches=[a for a,title in links(body) if 'PRID=' in a and re.search(r'(?:total|cumulative) exports\s*\(merchandise',title,re.I) and re.search(r'services',title,re.I)]
+  if not matches:raise ValueError('No official Commerce monthly merchandise and services release')
+  from urllib.parse import urlsplit,parse_qs
+  number=parse_qs(urlsplit(matches[0]).query)['PRID'][0]
+  if not number.isdigit():raise ValueError('Unexpected PIB release ID')
+  return 'https://www.pib.gov.in/PressReleasepage.aspx?PRID='+number+'&lang=1&reg=3'
  if p['kind']=='in_gdp':
   p['_old_accounts']=_india_gdp(body,p['series'],p['base_old'])
   return p['live_url']
@@ -200,6 +219,15 @@ def discover(body,row):
   return urljoin(row['url'],next(a for a,t in links(body) if 'gdemenuea.html' in a and 'Time series table' in t))
  raise ValueError('Unknown publisher discovery')
 def discover_second(body,row):
+ if row['params']['kind']=='in_trade':
+  from urllib.parse import urlencode
+  p=row['params'];statements=_india_trade_tables(body,p['measure'])
+  latest=max(statements);year,month=map(int,latest[:7].split('-'))
+  fiscal=month<=5
+  annualyear=year-1 if fiscal else year
+  label=f'{annualyear}-{(annualyear+1)%100:02d}' if fiscal else str(annualyear)
+  p['_india_trade_year']=[annualyear,fiscal];p['_india_trade_print']=statements
+  return p['chart_url']+'?'+urlencode({'year':label,'type':'Export','currency':'USD','option':'petroleum'})
  if row['params']['kind']=='cn_prelim':
   import national_china as cn
   return cn.discover(body,{'url':row['params']['prelim_url'],'params':{'table':'Total Export & Import Values (in USD)'}})
@@ -256,3 +284,23 @@ def _india_gdp(body,series,base):
   if d in values and values[d]!=v:raise ValueError('Conflicting MoSPI expenditure vintage')
   values[d]=v
  return values
+
+def _india_trade_tables(body,measure):
+ import national_china as cn
+ monthly={};fiscal={}
+ month_rx='|'.join(calendar.month_name[1:])
+ for table in re.findall(r'<table\b.*?</table>',body.decode('utf8','replace'),re.I|re.S):
+  tab=cn.table_rows(table.encode())
+  if len(tab)<3 or tab[1][:2]!=['Merchandise','Exports'] or tab[2][0]!='Imports':continue
+  for at,label in enumerate(tab[0][-2:]):
+   if 'Billion' not in label or ('US$' not in label and 'USD' not in label):continue
+   m=re.search('('+month_rx+r')\s*(20\d{2})',label,re.I)
+   if not m:continue
+   mo=list(calendar.month_name).index(m[1].title());yr=int(m[2]);d=end(yr,mo)
+   x=float(tab[1][2+at].replace(',',''));im=float(tab[2][1+at].replace(',',''))
+   target=fiscal if re.search(r'April\s*[-–]',label,re.I) else monthly
+   target[d]=x-im if measure=='trade_balance' else x
+ if not monthly:raise ValueError('No matching Commerce single-month merchandise table')
+ for d,v in list(monthly.items()):
+  if d[5:7]=='05' and d in fiscal:monthly[offset(d,-1)]=fiscal[d]-v
+ return monthly
