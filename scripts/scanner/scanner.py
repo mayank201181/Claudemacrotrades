@@ -58,6 +58,7 @@ ASSETS = [
     ("USDTWD", "TWD=X", "px", "AsiaFX"), ("USDINR", "INR=X", "px", "AsiaFX"), ("USDSGD", "SGD=X", "px", "AsiaFX"),
     ("USDIDR", "IDR=X", "px", "AsiaFX"), ("USDPHP", "PHP=X", "px", "AsiaFX"), ("USDTHB", "THB=X", "px", "AsiaFX"),
     ("USDMYR", "MYR=X", "px", "AsiaFX"),
+    ("USDBRL", "BRL=X", "px", "EMFX"), ("USDMXN", "MXN=X", "px", "EMFX"), ("USDZAR", "ZAR=X", "px", "EMFX"),  # R50, 29 Nov 2026
     ("UST2Y", "FRED:DGS2", "yld", "Rates"), ("UST5Y", "^FVX", "yld", "Rates"), ("UST10Y", "^TNX", "yld", "Rates"),
     ("UST30Y", "^TYX", "yld", "Rates"), ("UST10 fut", "ZN=F", "px", "Rates"),
     ("Brent", "BZ=F", "px", "Energy"), ("WTI", "CL=F", "px", "Energy"), ("HenryHub", "NG=F", "px", "Energy"),
@@ -68,6 +69,7 @@ ASSETS = [
     ("N225", "^N225", "px", "APAC eq"), ("KOSPI", "^KS11", "px", "APAC eq"), ("TAIEX", "^TWII", "px", "APAC eq"),
     ("HSI", "^HSI", "px", "APAC eq"), ("HSCEI", "^HSCE", "px", "APAC eq"), ("CSI300", "000300.SS|000001.SS", "px", "APAC eq"),
     ("NIFTY", "^NSEI", "px", "APAC eq"), ("ASX200", "^AXJO", "px", "APAC eq"), ("STI", "^STI", "px", "APAC eq"),
+    ("IBOV", "^BVSP", "px", "EM eq"), ("MEXBOL", "^MXX", "px", "EM eq"), ("JSE ALSI", "^J203.JO", "px", "EM eq"),  # R50
     ("VIX", "^VIX", "px", "Vol"), ("MOVE", "^MOVE", "px", "Vol"),
 ]
 
@@ -88,7 +90,8 @@ CFTC = [
     ("EUR (lev funds)", TFF, "099741", "lev_money", "EURUSD", 1), ("JPY (lev funds)", TFF, "097741", "lev_money", "USDJPY", -1),
     ("GBP (lev funds)", TFF, "096742", "lev_money", "GBPUSD", 1), ("AUD (lev funds)", TFF, "232741", "lev_money", "AUDUSD", 1),
     ("NZD (lev funds)", TFF, "112741", "lev_money", "NZDUSD", 1), ("CAD (lev funds)", TFF, "090741", "lev_money", "USDCAD", -1),
-    ("CHF (lev funds)", TFF, "092741", "lev_money", "USDCHF", -1), ("DXY (lev funds)", TFF, "098662", "lev_money", "DXY", 1),
+    ("CHF (lev funds)", TFF, "092741", "lev_money", "USDCHF", -1), ("MXN (lev funds)", TFF, "095741", "lev_money", "USDMXN", -1),
+    ("BRL (lev funds)", TFF, "102741", "lev_money", "USDBRL", -1), ("ZAR (lev funds)", TFF, "122741", "lev_money", "USDZAR", -1), ("DXY (lev funds)", TFF, "098662", "lev_money", "DXY", 1),
     ("UST 2y (lev funds)", TFF, "042601", "lev_money", "UST2Y", -1), ("UST 10y (lev funds)", TFF, "043602", "lev_money", "UST10Y", -1),
     ("UST 10y (asset mgrs)", TFF, "043602", "asset_mgr", "UST10Y", -1), ("UST bond (lev funds)", TFF, "020601", "lev_money", "UST30Y", -1),
     ("S&P 500 (lev funds)", TFF, "13874+", "lev_money", "SPX", 1), ("S&P 500 (asset mgrs)", TFF, "13874+", "asset_mgr", "SPX", 1),
@@ -587,13 +590,23 @@ def cftc_fetch(outdir):
         if have:
             last = max(max(v.keys()) for k, v in cache.items() if k.startswith(ds + ":") and v)
             since = (dt.date.fromisoformat(last) - dt.timedelta(days=21)).isoformat()
-        where = "cftc_contract_market_code in(" + ",".join(f"'{c}'" for c in codes) + f") and report_date_as_yyyy_mm_dd>'{since}'"
-        url = (f"https://publicreporting.cftc.gov/resource/{ds}.json?$select=" + ",".join(cols) +
-               "&$where=" + urllib.parse.quote(where) + "&$limit=50000")
-        try:
-            data = json.loads(get(url, timeout=120, tries=2))
-        except Exception as e:      # noqa
-            note(f"CFTC {ds}: {type(e).__name__}, cache used")
+        # A contract added to CFTC after the cache was built has no history yet: fetch it from 2006 on its own.
+        new_codes = [c for c in codes
+                     if max([len(v) for k, v in cache.items() if k.startswith(f"{ds}:{c}:")] or [0]) < 52] if have else []
+        batches = [(sorted(set(codes) - set(new_codes)), since)] + ([(new_codes, "2006-01-01")] if new_codes else [])
+        data, failed = [], False
+        for bcodes, bsince in batches:
+            if not bcodes:
+                continue
+            where = "cftc_contract_market_code in(" + ",".join(f"'{c}'" for c in bcodes) + f") and report_date_as_yyyy_mm_dd>'{bsince}'"
+            url = (f"https://publicreporting.cftc.gov/resource/{ds}.json?$select=" + ",".join(cols) +
+                   "&$where=" + urllib.parse.quote(where) + "&$limit=50000")
+            try:
+                data += json.loads(get(url, timeout=120, tries=2))
+            except Exception as e:      # noqa
+                note(f"CFTC {ds}: {type(e).__name__}, cache used")
+                failed = True
+        if failed and not data:
             continue
         for r in data:
             code, d = r["cftc_contract_market_code"], r["report_date_as_yyyy_mm_dd"][:10]

@@ -64,6 +64,7 @@ ASSETS = [
     ("USDTWD", "TWD=X", "px"), ("USDINR", "INR=X", "px"), ("USDSGD", "SGD=X", "px"),
     ("USDIDR", "IDR=X", "px"), ("USDPHP", "PHP=X", "px"), ("USDTHB", "THB=X", "px"),
     ("USDMYR", "MYR=X", "px"),
+    ("USDBRL", "BRL=X", "px"), ("USDMXN", "MXN=X", "px"), ("USDZAR", "ZAR=X", "px"),  # LatAm/SA, 29 Nov 2026 (R50)
     ("UST5Y", "^FVX", "yld"), ("UST10Y", "^TNX", "yld"), ("UST30Y", "^TYX", "yld"),
     ("UST2 fut", "ZT=F", "px"), ("UST10 fut", "ZN=F", "px"),
     ("Brent", "BZ=F", "px"), ("WTI", "CL=F", "px"), ("HenryHub", "NG=F", "px"), ("TTF", "TTF=F", "px"),
@@ -72,6 +73,7 @@ ASSETS = [
     ("SX5E", "^STOXX50E", "px"), ("DAX", "^GDAXI", "px"), ("N225", "^N225", "px"), ("KOSPI", "^KS11", "px"),
     ("TAIEX", "^TWII", "px"), ("HSI", "^HSI", "px"), ("HSCEI", "^HSCE", "px"), ("CSI300", "000300.SS|000001.SS", "px"),
     ("NIFTY", "^NSEI", "px"), ("ASX200", "^AXJO", "px"), ("STI", "^STI", "px"),
+    ("IBOV", "^BVSP", "px"), ("MEXBOL", "^MXX", "px"), ("JSE ALSI", "^J203.JO", "px"),  # R50
     ("VIX", "^VIX", "px"), ("VIX3M", "^VIX3M", "px"), ("VXN", "^VXN", "px"), ("MOVE", "^MOVE", "px"),
     ("OVX", "^OVX", "px"), ("GVZ", "^GVZ", "px"), ("BTC", "BTC-USD", "px"),
 ]
