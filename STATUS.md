@@ -851,6 +851,10 @@ a compliance view). Details in `docs/history.md`.
     73 different definition, 31 base/SA, 1 aggregator error, 147 unresolved, 278 not compared; ledger in
     astra_results/A35_mismatch.csv. 41 flagged lines still on the aggregator await a national replacement. Container
     test: 275 of 291 ok; NZ Stats, StatCan downloads, BSP and a few others refuse cloud clients.
+    (p) SCHEDULE CHECK (30 Nov 07:00 SGT): the 21:40Z cron fired once, on 28 Nov, but GitHub started it at 02:36Z
+    (10:36 SGT, 5 h late); the 29 Nov 21:40Z run had not started by 23:00Z. Two backup crons added (22:52Z, 00:13Z);
+    each run force-writes countries-data, so a duplicate is harmless. No pg_cron/feeder fallback built (not needed
+    while one of three fires by 08:15 SGT). Check the run list once more if lines look stale.
     (i) GROK SHARE LINK (29 Nov, owner's ask): `/?view=grok&k=<same key as Themes>`, Grok feed family only, no Gmail id.
     `024_share_grok.sql` pasted by the owner 29 Nov 08:40 UTC (key_ok and grok_ok true); link tested live at phone width
     (ChatGPT, Crowding check and Grok Bot sources, every date, no sign-in). Rotating `share_themes_key` revokes Themes and Grok links together.

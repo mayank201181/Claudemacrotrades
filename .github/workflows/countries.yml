@@ -5,6 +5,8 @@ name: countries
 on:
   schedule:
     - cron: '40 21 * * *'   # 05:40 SGT
+    - cron: '52 22 * * *'   # 06:52 SGT backup: GitHub delayed the 28 Nov 21:40Z run by 5 h
+    - cron: '13 0 * * *'    # 08:13 SGT backup
   workflow_dispatch:
 permissions:
   contents: write
