@@ -8,7 +8,7 @@ snap = json.loads(Path(sys.argv[1]).read_text())
 meta = {(r['country'], r['indicator']): r for r in csv.DictReader((ROOT / 'source_map.csv').open(encoding='utf-8'))}
 rows = []
 for code, s in sorted(snap['series'].items()):
-    m = meta.get((s['country'], s['indicator']), {})
+    m = meta.get((s['country'], s['indicator'])) or s.get('meta') or {}
     v = s.get('value')
     if isinstance(v, float):
         v = round(v, 4 if abs(v) < 10 else 2)

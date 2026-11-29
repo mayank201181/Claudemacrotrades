@@ -24,6 +24,8 @@ import requests
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / 'mod'))
+sys.path.insert(0, str(ROOT))
+import derive
 # FRED times out when sixteen of its CSVs are asked for at once (28 Nov 2026, 39 rows lost): at most two at a time.
 from threading import BoundedSemaphore
 HOST_LIMIT = {'fred.stlouisfed.org': BoundedSemaphore(2)}
@@ -163,7 +165,7 @@ def refresh(rows,previous,cutoff,workers,raw,requested_on):
             finals[k]=('GET',dest,json.dumps(r.get('detail_headers') or r.get('headers') or {},sort_keys=True),'null')
         except Exception as e:errors[k]=str(e)
     known={**base,**details};last_batch=get_batches(set(finals.values())-set(known),workers,raw);known.update(last_batch)
-    output={}; prior=previous.get('series',{})
+    output={}; prior=previous.get('series',{}); pts={}
     for r in rows:
         k=(r['country'],r['indicator']); code='/'.join(k)
         body,meta=known[finals.get(k) or resolved.get(k) or spec(r)]
@@ -179,15 +181,35 @@ def refresh(rows,previous,cutoff,workers,raw,requested_on):
                 if d in points and points[d]!=v:raise ValueError('Conflicting observations on '+d)
                 points[d]=v
             if not points: raise ValueError('No valid observation at or before '+cutoff)
-            out=metrics(sorted(points.items()),r)
+            series,unit=derive.apply(sorted(points.items()),r)
+            pts[k]=series
+            out=metrics(series,r); out['unit']=unit
             if last.get('observation_date','')>out['observation_date']:raise ValueError('Upstream observation date went backwards')
             out.update(state='ok',last_success_utc=meta['fetch_utc'])
         except Exception as e:
             out=dict(last);out.update(state='retained' if last.get('observation_date') else 'unavailable',error=str(e))
-        out.update(country=r['country'],indicator=r['indicator'],unit=r['unit'],frequency=r['frequency'],as_of=cutoff,
+        # A retained line keeps the unit it was computed in, so an old raw level is never shown under a new y/y unit.
+        out.update(country=r['country'],indicator=r['indicator'],unit=out.get('unit') or r['unit'],frequency=r['frequency'],as_of=cutoff,
                    observation_age_days=(date.fromisoformat(cutoff)-date.fromisoformat(out['observation_date'])).days if out.get('observation_date') else None,
                    last_attempt_utc=meta['fetch_utc'],http=meta['http'],source_url=(finals.get(k) or resolved.get(k) or spec(r))[1])
         output[code]=out
+    # Desk lines computed from the lines above (29 Nov 2026 review); a line that cannot be computed today keeps its last value.
+    adjustments={(r['country'],r['indicator']):r.get('adjustment','') for r in rows}
+    made=derive.derive(pts,sorted({r['country'] for r in rows}),adjustments)
+    for c in sorted({r['country'] for r in rows}):
+        for ind,block,freq,unit,note in derive.DERIVED:
+            code=c+'/'+ind; last=prior.get(code) or {}
+            row=dict(country=c,indicator=ind,frequency=freq,unit=unit)
+            if (c,ind) in made:
+                out=metrics(made[(c,ind)],row); out.update(state='ok',last_success_utc=requested_on)
+            elif last.get('observation_date'):
+                out=dict(last); out.update(state='retained',error='inputs missing today')
+            else:
+                continue
+            out.update(country=c,indicator=ind,unit=unit,frequency=freq,as_of=cutoff,
+                       observation_age_days=(date.fromisoformat(cutoff)-date.fromisoformat(out['observation_date'])).days,
+                       last_attempt_utc=requested_on,http=None,source_url='',meta=dict(block=block,agency='Desk calculation',notes=note))
+            output[code]=out
     if raw:
         atomic_write(raw/'requests.json',[{'method':k[0],'request_url':k[1],'headers':json.loads(k[2]),'payload':json.loads(k[3]),**m} for k,(_,m) in known.items()])
     return dict(as_of=cutoff,fetch_utc=requested_on,requests=len(known),series=output),len(known)+sum(len(m.get('previous_attempts',[])) for _,m in known.values())

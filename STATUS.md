@@ -771,6 +771,16 @@ a compliance view). Details in `docs/history.md`.
     trade book last.
     (e) The owner's ask to drop bare Qxx ids from "the last 24h in 60 seconds" in all five Takeaways went to its own
     thread.
+    (g) INDICATOR REVIEW BUILT (29 Nov, owner's "start the build"; review in project file
+    countries/indicator_review_29nov2026.md): `countries/derive.py` turns raw levels into % y/y (employment, IP,
+    retail, exports, PPI, wages, CB balance sheet, UK flights, China rail) or % over 3 months (FX reserves) wherever the
+    unit is a level (114 lines), and computes 58 desk lines from fetched ones: real policy rate, 2y less policy, 2s10s,
+    10y spread to UST, core CPI 3m annualised (SA by us from 5-year same-month means where the official m/m is NSA).
+    Each country opens on a six-item read (growth, inflation, real policy rate, priced path, external, fiscal, each
+    against its own history) plus "released in the last 7 days"; lines ordered PM-first inside each block; port cargo
+    last (PR #167). A retained line keeps the unit it was computed in. Still raw: Korea 10/20-day exports (latest
+    bulletin only), trade balance and current account in USD (balances). The 05:40 SGT schedule DID fire on 29 Nov,
+    at 02:36 UTC (about 5 h late, GitHub delay); re-check 30 Nov stands.
     (f) SHARE LINKS (29 Nov, owner's ask; same app.js, so every change to those tabs shows on both): Countries only
     at `/?view=countries` (public data, no sign-in, live on merge). Themes only at `/?view=themes&k=<key>` (Fable
     and Opus; 60 seconds, themes, radar, tape, ledger, synthesis, stances, odds board; never the trade block or book;
