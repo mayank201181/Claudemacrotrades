@@ -10,6 +10,7 @@ import importlib
 import json
 import math
 import os
+import re
 import sys
 import tempfile
 from collections import defaultdict
@@ -89,7 +90,7 @@ def metrics(points, row):
     elif 'annual' in f or 'yearly' in f: per_year,gap=1,32
     else: return out
     pct={}
-    for years in (1,2,5,10):
+    for years in (1,2,5,10,20):
         start=shift_months(latest,-12*years)
         values=[v for (s,v),d in zip(points,dates) if d>start]
         if years==10: out['n_10y']=len(values)
@@ -99,6 +100,33 @@ def metrics(points, row):
     out['percentile']=pct
     out['percentile_10y']=pct.get('10')
     return out
+# Series as shown on the page (after transforms), kept for the history files (owner's ask 29 Nov 2026: tap a line for
+# its last 20 years as a table, chart and CSV).
+HIST = {}
+def write_history(snapshot, hist_dir, prev_dir=None, years=20):
+    """One file per economy: {indicator: {u, f, p: [[date, value], ...]}} for the last `years` years. A line that failed
+    today keeps the history from the previous file, so a bad fetch never blanks a chart."""
+    hist_dir.mkdir(parents=True, exist_ok=True)
+    by = defaultdict(dict)
+    for (c, i), pts in HIST.items():
+        s = snapshot['series'].get(c + '/' + i)
+        if not s or not pts or s.get('state') != 'ok':
+            continue
+        last = date.fromisoformat(pts[-1][0]); start = shift_months(last, -12 * years)
+        p = [[d, v] for d, v in pts if isinstance(v, (int, float)) and date.fromisoformat(d) > start]
+        if p:
+            by[c][i] = {'u': s.get('unit') or '', 'f': s.get('frequency') or '', 'p': p}
+    for c in sorted({s['country'] for s in snapshot['series'].values()}):
+        slug = re.sub(r'[^a-z]+', '_', c.lower()).strip('_')
+        old = {}
+        if prev_dir and (prev_dir / f'{slug}.json').exists():
+            try: old = json.loads((prev_dir / f'{slug}.json').read_text())
+            except Exception: old = {}
+        cur = by.get(c, {})
+        for i, h in old.items():
+            if i not in cur and (c + '/' + i) in snapshot['series']:
+                cur[i] = h
+        (hist_dir / f'{slug}.json').write_text(json.dumps(cur, separators=(',', ':')))
 def read_map(path=None):
     with (path or ROOT/'source_map.csv').open(encoding='utf-8',newline='') as f:
         rows=[r for r in csv.DictReader(f) if r['status']=='PASS']
@@ -244,6 +272,7 @@ def refresh(rows,previous,cutoff,workers,raw,requested_on):
     # Desk lines computed from the lines above (29 Nov 2026 review); a line that cannot be computed today keeps its last value.
     adjustments={(r['country'],r['indicator']):r.get('adjustment','') for r in rows}
     made=derive.derive(pts,sorted({r['country'] for r in rows}),adjustments)
+    HIST.clear(); HIST.update(pts); HIST.update(made)
     for c in sorted({r['country'] for r in rows}):
         for ind,block,freq,unit,note in derive.DERIVED:
             code=c+'/'+ind; last=prior.get(code) or {}
@@ -268,6 +297,8 @@ def main():
     p.add_argument('--capture',type=Path,help='Save HTTP entities by hash and request metadata for reproducibility')
     p.add_argument('--previous',type=Path,help='Optional previous snapshot; defaults to existing --out')
     p.add_argument('--map',type=Path,default=ROOT/'source_map.csv')
+    p.add_argument('--hist-dir',type=Path,help='Write per-economy 20-year history files here')
+    p.add_argument('--prev-hist-dir',type=Path,help='Previous history files, kept for lines that fail today')
     a=p.parse_args();date.fromisoformat(a.as_of);prior_path=a.previous or a.out
     # Serialize writers sharing an output so a slower overlapping run cannot undo a newer one.
     import fcntl
@@ -278,6 +309,7 @@ def main():
         started=monotonic()
         snapshot,attempts=refresh(read_map(a.map),old,a.as_of,a.workers,a.capture,utc())
         atomic_write(a.out,snapshot)
+        if a.hist_dir: write_history(snapshot,a.hist_dir,a.prev_hist_dir)
         from collections import Counter
         print(json.dumps({'seconds':round(monotonic()-started,3),'requests':attempts,'unique_requests':snapshot['requests'],'states':dict(Counter(i['state'] for i in snapshot['series'].values()))}))
 if __name__=='__main__': main()
