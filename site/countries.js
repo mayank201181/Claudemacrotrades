@@ -10,6 +10,7 @@
   const CODE = { 'United States': 'US', 'Euro area': 'EA', 'United Kingdom': 'UK', Japan: 'JP', Canada: 'CA', Australia: 'AU', 'New Zealand': 'NZ',
     Switzerland: 'CH', China: 'CN', 'South Korea': 'KR', Taiwan: 'TW', India: 'IN', Indonesia: 'ID', Philippines: 'PH', Malaysia: 'MY',
     Singapore: 'SG', Thailand: 'TH', Brazil: 'BR', Mexico: 'MX', 'South Africa': 'ZA' };
+  const LAST = new Set(['port_cargo_yoy']);
   const BLOCKS = [['growth_fast', 'Growth, fast'], ['growth_slow', 'Growth'], ['inflation', 'Inflation'], ['policy', 'Policy'], ['credit', 'Credit and housing'],
     ['fiscal', 'Fiscal'], ['external', 'External and flows'], ['markets', 'Markets']];
   const LABEL = {
@@ -134,7 +135,8 @@
         const rows = d.rows.filter((r) => r.c === sel);
         body = `<div class="cty-chips">${COUNTRIES.map((c) => `<button data-c="${esc(c)}" class="${c === sel ? 'on' : ''}" title="${esc(c)}">${esc(CODE[c])}</button>`).join('')}</div>
           <h2 class="sec">${esc(sel)}</h2>` + BLOCKS.map(([b, n]) => {
-          const rs = rows.filter((r) => r.b === b);
+          // Noisy proxies sit at the bottom of their block (owner's ask, 29 Nov: port cargo is not the first thing anyone sees).
+          const rs = rows.filter((r) => r.b === b).sort((x, y) => LAST.has(x.i) - LAST.has(y.i));
           return rs.length ? `<div class="card cty-block"><h3>${esc(n)}</h3>${colHead('Indicator')}${rs.map((r) => rowHtml(r, esc, false)).join('')}</div>` : '';
         }).join('');
       } else {
