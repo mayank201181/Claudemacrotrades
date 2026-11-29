@@ -4,11 +4,18 @@ import csv, json, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT))
+import derive
 snap = json.loads(Path(sys.argv[1]).read_text())
 meta = {(r['country'], r['indicator']): r for r in csv.DictReader((ROOT / 'source_map.csv').open(encoding='utf-8'))}
 rows = []
+skipped = 0
 for code, s in sorted(snap['series'].items()):
     m = meta.get((s['country'], s['indicator'])) or s.get('meta') or {}
+    # Owner's rule (29 Nov 2026): a trending level whose source gives no year-ago value is not shown at all.
+    if meta.get((s['country'], s['indicator'])) and derive.planned(m) and '(from' not in (s.get('unit') or ''):
+        skipped += 1
+        continue
     v = s.get('value')
     if isinstance(v, float):
         v = round(v, 4 if abs(v) < 10 else 2)
@@ -23,4 +30,4 @@ for code, s in sorted(snap['series'].items()):
 out = {'as_of': snap.get('as_of'), 'fetch_utc': snap.get('fetch_utc'), 'rows': rows,
        'ok': sum(r['st'] == 'ok' for r in rows), 'total': len(rows)}
 Path(sys.argv[2]).write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')) + '\n')
-print(f"{out['ok']} of {out['total']} ok, {len(json.dumps(out))} bytes")
+print(f"{out['ok']} of {out['total']} ok, {skipped} raw levels without a year-ago base left out, {len(json.dumps(out))} bytes")

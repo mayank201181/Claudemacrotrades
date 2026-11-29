@@ -6,26 +6,37 @@
 (() => {
   const URL = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/countries-data/countries.json';
   const COUNTRIES = ['United States', 'Euro area', 'United Kingdom', 'Japan', 'Canada', 'Australia', 'New Zealand', 'Switzerland',
-    'China', 'South Korea', 'Taiwan', 'India', 'Indonesia', 'Philippines', 'Malaysia', 'Singapore', 'Thailand', 'Brazil', 'Mexico', 'South Africa'];
+    'China', 'South Korea', 'Taiwan', 'India', 'Indonesia', 'Philippines', 'Malaysia', 'Singapore', 'Thailand', 'Brazil', 'Mexico', 'South Africa',
+    'Germany', 'France', 'Italy', 'Spain'];
   const CODE = { 'United States': 'US', 'Euro area': 'EA', 'United Kingdom': 'UK', Japan: 'JP', Canada: 'CA', Australia: 'AU', 'New Zealand': 'NZ',
     Switzerland: 'CH', China: 'CN', 'South Korea': 'KR', Taiwan: 'TW', India: 'IN', Indonesia: 'ID', Philippines: 'PH', Malaysia: 'MY',
-    Singapore: 'SG', Thailand: 'TH', Brazil: 'BR', Mexico: 'MX', 'South Africa': 'ZA' };
+    Singapore: 'SG', Thailand: 'TH', Brazil: 'BR', Mexico: 'MX', 'South Africa': 'ZA', Germany: 'DE', France: 'FR', Italy: 'IT', Spain: 'ES' };
+  // Lines that repeat another block's line (Astra A30 carries them for its own checks): not shown.
+  const HIDE = new Set(['rates_curve_policy_rate', 'rates_curve_yield_2y', 'rates_curve_yield_10y', 'slope_2s10s']);
   const LAST = new Set(['port_cargo_yoy']);
   // Order inside each block: what a PM reads first comes first (29 Nov 2026 review); anything unlisted follows, noisy proxies last.
   const ORDER = ['nowcast', 'nyfed_nowcast', 'fed_wei', 'jobless_claims', 'advance_monthly_gdp', 'early_exports_10d', 'early_exports_20d', 'fast_tracker',
     'real_gdp_yoy', 'real_gdp_qoq', 'pmi', 'industrial_production', 'retail_sales', 'unemployment', 'employment', 'exports', 'business_confidence', 'consumer_confidence',
     'core_cpi_yoy', 'core_cpi_3m_ann', 'cpi_yoy', 'core_cpi_mom', 'cpi_mom', 'biweekly_cpi_yoy', 'biweekly_core_cpi_yoy', 'inflation_expectations', 'wages', 'ppi',
     'policy_rate', 'real_policy_rate', 'next_meeting', 'last_rate_change', 'cb_balance_sheet',
-    'yield_2y', 'y2_less_policy', 'yield_10y', 'curve_2s10s', 'spread_10y_ust', 'fx_usd', 'equity_index',
+    'yield_2y', 'y2_less_policy', 'yield_10y', 'curve_2s10s', 'spread_10y_ust', 'spread_10y_bund', 'fx_usd', 'equity_index',
     'current_account_gdp', 'current_account', 'trade_balance', 'fx_reserves', 'portfolio_bop', 'foreign_equity_flow', 'foreign_bond_flow',
     'budget_balance_gdp', 'monthly_fiscal', 'budget_forecast_gdp', 'government_debt_gdp',
     'private_credit_yoy', 'house_price_yoy', 'house_price_real_yoy', 'private_credit_gdp', 'household_credit_gdp', 'credit_gap', 'debt_service_ratio'];
   const rank = (i) => (LAST.has(i) ? 1e4 : ORDER.includes(i) ? ORDER.indexOf(i) : 5e3);
   // The five-line read at the top of each country (29 Nov 2026 review): first line found in each list wins.
   const GLANCE = [['Growth', ['real_gdp_yoy']], ['Inflation', ['core_cpi_3m_ann', 'core_cpi_yoy', 'cpi_yoy']], ['Real policy rate', ['real_policy_rate']],
-    ['Priced path', ['y2_less_policy']], ['External', ['current_account_gdp']], ['Fiscal', ['budget_balance_gdp']]];
+    ['Priced path', ['y2_less_policy']], ['Jobs', ['unemployment']], ['External', ['current_account_gdp']], ['Fiscal', ['budget_balance_gdp']],
+    ['Real FX (REER)', ['reer_monthly']]];
+  // The eight core blocks are open; the A30 detail blocks (29 Nov 2026) start closed and remember being opened.
   const BLOCKS = [['growth_fast', 'Growth, fast'], ['growth_slow', 'Growth'], ['inflation', 'Inflation'], ['policy', 'Policy'], ['credit', 'Credit and housing'],
-    ['fiscal', 'Fiscal'], ['external', 'External and flows'], ['markets', 'Markets']];
+    ['fiscal', 'Fiscal'], ['external', 'External and flows'], ['markets', 'Markets'],
+    ['labour', 'Labour', 1], ['activity_detail', 'Activity detail', 1], ['consumer', 'Consumer', 1], ['housing', 'Housing', 1],
+    ['money_banking', 'Money and banking', 1], ['rates_curve', 'Rates curve', 1], ['fx_detail', 'FX detail', 1],
+    ['financial_conditions', 'Financial conditions', 1], ['external_vulnerability', 'External vulnerability', 1], ['trade_detail', 'Trade detail', 1],
+    ['fiscal_detail', 'Fiscal detail and IMF forecasts', 1], ['energy_commodities', 'Energy and commodities', 1], ['structure', 'Structure', 1]];
+  let openBlocks = new Set();
+  try { openBlocks = new Set(JSON.parse(localStorage.getItem('md.cty.open') || '[]')); } catch (_) {}
   const LABEL = {
     fast_tracker: 'Weekly activity tracker', port_cargo_yoy: 'Port cargo volume, 4 wk y/y', nowcast: 'Official nowcast', nyfed_nowcast: 'NY Fed nowcast', jobless_claims: 'Initial jobless claims',
     fed_wei: 'Weekly economic index', advance_monthly_gdp: 'Advance monthly GDP', early_exports_10d: 'Exports, first 10 days',
@@ -40,12 +51,22 @@
     trade_balance: 'Trade balance', fx_reserves: 'FX reserves', portfolio_bop: 'Portfolio inflows (BoP)', foreign_equity_flow: 'Foreign equity flow',
     foreign_bond_flow: 'Foreign bond flow', private_credit_gdp: 'Private credit, % GDP', household_credit_gdp: 'Household credit, % GDP',
     private_credit_yoy: 'Private credit growth y/y', credit_gap: 'Credit-to-GDP gap', debt_service_ratio: 'Debt service ratio',
-    real_policy_rate: 'Real policy rate', y2_less_policy: '2y less policy rate', curve_2s10s: '2s10s curve', spread_10y_ust: '10y spread to UST',
+    real_policy_rate: 'Real policy rate', y2_less_policy: '2y less policy rate', curve_2s10s: '2s10s curve', spread_10y_ust: '10y spread to UST', spread_10y_bund: '10y spread to Bund',
     core_cpi_3m_ann: 'Core CPI, 3m annualised',
+    reer_monthly: 'Real effective FX (REER)', neer_monthly: 'Nominal effective FX, monthly', neer_daily: 'Nominal effective FX, daily',
+    exports_top5_partners_monthly: 'Top export markets, latest month', imports_top5_partners_monthly: 'Top import sources, latest month',
+    exports_top5_partners: 'Top export markets, year', imports_top5_partners: 'Top import sources, year', exports_top5_products: 'Top exports, year',
+    imports_top5_products: 'Top imports, year', main_commodity_export: 'Main commodity export', auction_calendar: 'Next bond auction',
+    ois_meeting_1: 'OIS, next meeting', ois_meeting_2: 'OIS, 2nd meeting', ois_meeting_3: 'OIS, 3rd meeting', ois_meeting_4: 'OIS, 4th meeting',
+    imf_ara_ratio: 'IMF reserve adequacy (ARA)', reserve_import_months: 'Reserves, months of imports', credit_spread: 'Credit spread',
+    china_customs_by_partner_preliminary: 'Customs by partner, preliminary',
     house_price_real_yoy: 'House prices y/y, real', house_price_yoy: 'House prices y/y, nominal', yield_2y: '2y yield', yield_10y: '10y yield', equity_index: 'Equity index', fx_usd: 'FX per USD',
   };
   const ord = (n) => n + ((n % 100 >= 11 && n % 100 <= 13) ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
-  const lbl = (i) => LABEL[i] || i.replace(/_/g, ' ');
+  const ACR = { gdp: 'GDP', cpi: 'CPI', pmi: 'PMI', imf: 'IMF', fx: 'FX', npl: 'NPL', tic: 'TIC', ois: 'OIS', neer: 'NEER', reer: 'REER', fao: 'FAO', bop: 'BoP',
+    ara: 'ARA', dram: 'DRAM', rmb: 'RMB', nfc: 'NFC', usd: 'USD', us: 'US', eu: 'EU', asean: 'ASEAN', yoy: 'y/y', m1: 'M1', m2: 'M2', m3: 'M3', '3m': '3m',
+    '10y': '10y', '2y': '2y', '5y': '5y', '30y': '30y', '10d': '10d', '20d': '20d', fdi: 'FDI', niip: 'NIIP', hs6: 'HS6' };
+  const lbl = (i) => LABEL[i] || i.split('_').map((w, n) => ACR[w] || (n ? w : w[0].toUpperCase() + w.slice(1))).join(' ');
   let data = null, loading = null, gen = 0, win = '10';
   try { win = localStorage.getItem('md.cty.win') || win; } catch (_) {}
   const WINS = ['1', '2', '5', '10'];
@@ -82,6 +103,10 @@
       .cty-glance .gl .w.neg { color: var(--neg); } .cty-glance .gl .w.pos { color: var(--pos); }
       .cty-glance .gl-new { grid-column: 1 / -1; font-size: 12.5px; border-top: 1px solid var(--line); padding-top: 8px; }
       .pcttxt { font-size: 11px; color: var(--muted); font-family: var(--mono); }
+      .cty-row .v.txt { grid-column: 2 / -1; font-family: var(--sans); font-size: 12.5px; white-space: normal; }
+      details.cty-block > summary { margin-top: 0; }
+      details.cty-block > summary h3 { display: inline; } details.cty-block > summary .n { font-size: 11.5px; color: var(--muted); margin-left: 6px; }
+      details.cty-block[open] > summary { margin-bottom: 6px; }
       .cty-more { grid-column: 1 / -1; font-size: 12px; color: var(--muted); background: var(--panel-2); border-radius: 6px; padding: 8px 10px; cursor: auto; }
       .cty-head { display: grid; grid-template-columns: minmax(130px, 1.4fr) minmax(110px, 1fr) 92px 96px 110px; gap: 8px; padding: 0 8px 4px;
         font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .4px; }
@@ -90,6 +115,9 @@
         .cty-head { display: none; }
         .cty-row .d { grid-column: 1; } .cty-row .chg { grid-column: 2; text-align: right; }
         .cty-row .pc { grid-column: 1 / -1; }
+        .cty-row .v.txt { grid-column: 1 / -1; max-width: none; text-align: left; }
+        .cty-row > div { min-width: 0; }
+        .cty-row .v { max-width: 52vw; text-align: right; }
       }`;
     document.head.appendChild(s);
   }
@@ -101,6 +129,23 @@
     const dp = a >= 1000 ? 0 : a >= 100 ? 1 : 2;
     return v.toLocaleString('en-US', { minimumFractionDigits: dp, maximumFractionDigits: dp });
   };
+  // Rankings and compositions (top partners, top products) arrive as JSON text: shown as names with shares, or USD bn.
+  const short = (n) => String(n).replace(/, People's Republic of|, Republic of| Special Administrative Region.*|, Rep\.$/g, '').replace(/^(\d+) /, '');
+  const clip = (t) => (t.length > 38 ? t.slice(0, 36).replace(/\s+\S*$/, '') + '…' : t);
+  const bn = (x, k) => (k === 'usd' ? x / 1e9 : k === 'usd_thousands' ? x / 1e6 : x / 1e3);
+  function compo(v) {
+    if (typeof v !== 'string' || !/^[\[{]/.test(v)) return null;
+    let j; try { j = JSON.parse(v); } catch (_) { return null; }
+    const one = (o) => {
+      const name = clip(short(o.partner || o.product || o.name || ''));
+      if (o.share_pct != null) return `${name} ${o.share_pct.toFixed(1)}%`;
+      const k = ['usd', 'usd_thousands', 'usd_millions', 'usd_million'].find((x) => o[x] != null);
+      return k ? `${name} ${bn(o[k], k).toFixed(1)} bn` : name;
+    };
+    if (Array.isArray(j)) return j.slice(0, 5).map(one).join(' · ');
+    if (j.product || j.partner || j.name) return one(j);
+    return Object.entries(j).slice(0, 5).map(([k, o]) => `${short(k)} ${o && o.exports_usd_million != null ? `exp ${(o.exports_usd_million / 1e3).toFixed(1)} / imp ${((o.imports_usd_million || 0) / 1e3).toFixed(1)} bn` : ''}`).join(' · ');
+  }
   const ddate = (d) => (d ? new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: '2-digit', timeZone: 'UTC' }) : '—');
   // A line is old for its frequency when it is well past its next expected print.
   const staleDays = (f) => (/week/i.test(f) ? 21 : /daily|business|trading/i.test(f) ? 7 : /month/i.test(f) ? 75 : /quarter/i.test(f) ? 200 : 500);
@@ -114,6 +159,9 @@
     const kept = r.st !== 'ok';
     const stale = r.age != null && r.age > (r.b === 'credit' ? 300 : staleDays(r.f)); // BIS credit and property prints lag about six months
     const name = withCountry ? `${esc(CODE[r.c] || r.c)} · ${esc(r.c)}` : esc(lbl(r.i));
+    const cp = compo(r.v);
+    if (cp != null) return `<div class="cty-row cty-txt${kept ? ' kept' : ''}" data-k="${esc(r.c + '|' + r.i)}"><div>${name}</div>
+      <div class="v txt">${esc(cp)}<span class="u">${esc(r.u)} · ${esc(ddate(r.d))}</span></div></div>`;
     return `<div class="cty-row${kept ? ' kept' : ''}${stale ? ' stale' : ''}" data-k="${esc(r.c + '|' + r.i)}">
       <div>${name}</div>
       <div class="v">${esc(fmt(r.v))}<span class="u">${esc(r.u)}</span></div>
@@ -134,13 +182,14 @@
     }).join('');
     const fresh = rows.filter((r) => r.age != null && r.age <= 7 && r.st === 'ok' && !/daily|business|trading/i.test(r.f) && !['next_meeting', 'last_rate_change'].includes(r.i))
       .sort((a, b) => rank(a.i) - rank(b.i));
+    if (!items && !fresh.length) return '';
     return `<div class="card cty-glance">${items}
       ${fresh.length ? `<div class="gl-new"><b>Released in the last 7 days:</b> ${fresh.map((r) => `${esc(lbl(r.i))} ${esc(fmt(r.v))}`).join(' · ')}</div>` : ''}</div>`;
   }
   const shortUnit = (r) => {
     const u = r.u || '';
     if (/^pp/.test(u)) return 'pp'; if (/^bp/.test(u)) return 'bp';
-    if (/3m annualised/.test(u)) return '% 3m ann.'; if (/GDP/i.test(u)) return '% GDP'; if (/y\/y|yoy|% \(|%/.test(u)) return '% y/y';
+    if (/3m annualised/.test(u)) return '% 3m ann.'; if (/GDP/i.test(u)) return '% GDP'; if (/y\/y|yoy/.test(u)) return '% y/y'; if (/%|labour force/i.test(u)) return '%';
     return u.slice(0, 18);
   };
   const moreHtml = (r, esc) => `<div class="cty-more">${esc(r.ag)} · ${esc(r.f)}${r.st !== 'ok' ? ' · last fetch failed, value kept from the last good run' : ''}
@@ -169,19 +218,23 @@
     const draw = () => {
       const head = `<div class="toolbar"><div class="seg" id="ctyView"><button data-v="country" class="${view === 'country' ? 'active' : ''}">By country</button>
         <button data-v="indicator" class="${view === 'indicator' ? 'active' : ''}">By indicator</button></div>
-        ${view === 'indicator' ? `<select id="ctyInd">${BLOCKS.map(([b, n]) => `<optgroup label="${esc(n)}">${indicators.filter((i) => d.rows.some((r) => r.i === i && r.b === b))
+        ${view === 'indicator' ? `<select id="ctyInd">${BLOCKS.map(([b, n]) => `<optgroup label="${esc(n)}">${indicators.filter((i) => !HIDE.has(i) && d.rows.some((r) => r.i === i && r.b === b))
           .map((i) => `<option value="${esc(i)}"${i === ind ? ' selected' : ''}>${esc(lbl(i))}</option>`).join('')}</optgroup>`).join('')}</select>` : ''}
         <div class="seg" id="ctyWin" title="Percentile window">${WINS.map((w) => `<button data-w="${w}" class="${w === win ? 'active' : ''}">${w}y</button>`).join('')}</div>
         <span class="small muted">as of ${esc(d.as_of)} · ${d.ok} of ${d.total} lines fresh today · free official sources</span></div>`;
       const colHead = (first) => `<div class="cty-head"><div>${first}</div><div>Latest</div><div>Date</div><div>3m change</div><div>${win}y range</div></div>`;
       let body;
       if (view === 'country') {
-        const rows = d.rows.filter((r) => r.c === sel);
+        const rows = d.rows.filter((r) => r.c === sel && !HIDE.has(r.i));
         body = `<div class="cty-chips">${COUNTRIES.map((c) => `<button data-c="${esc(c)}" class="${c === sel ? 'on' : ''}" title="${esc(c)}">${esc(CODE[c])}</button>`).join('')}</div>
           <h2 class="sec">${esc(sel)}</h2>` + glanceHtml(rows, esc) + BLOCKS.map(([b, n]) => {
           // Noisy proxies sit at the bottom of their block (owner's ask, 29 Nov: port cargo is not the first thing anyone sees).
           const rs = rows.filter((r) => r.b === b).sort((x, y) => rank(x.i) - rank(y.i));
-          return rs.length ? `<div class="card cty-block"><h3>${esc(n)}</h3>${colHead('Indicator')}${rs.map((r) => rowHtml(r, esc, false)).join('')}</div>` : '';
+          if (!rs.length) return '';
+          const inner = colHead('Indicator') + rs.map((r) => rowHtml(r, esc, false)).join('');
+          return BLOCKS.find((x) => x[0] === b)[2]
+            ? `<details class="card cty-block" data-b="${esc(b)}"${openBlocks.has(b) ? ' open' : ''}><summary><h3>${esc(n)}</h3><span class="n">${rs.length} line${rs.length === 1 ? '' : 's'}</span></summary>${inner}</details>`
+            : `<div class="card cty-block"><h3>${esc(n)}</h3>${inner}</div>`;
         }).join('');
       } else {
         const rs = COUNTRIES.map((c) => d.rows.find((r) => r.c === c && r.i === ind)).filter(Boolean);
@@ -194,6 +247,10 @@
       el.querySelectorAll('#ctyWin button').forEach((b) => (b.onclick = () => { win = b.dataset.w; try { localStorage.setItem('md.cty.win', win); } catch (_) {} draw(); }));
       el.querySelectorAll('.cty-chips button').forEach((b) => (b.onclick = () => { sel = b.dataset.c; try { localStorage.setItem('md.cty.sel', sel); } catch (_) {} draw(); }));
       const s = el.querySelector('#ctyInd'); if (s) s.onchange = () => { ind = s.value; try { localStorage.setItem('md.cty.ind', ind); } catch (_) {} draw(); };
+      el.querySelectorAll('details.cty-block').forEach((x) => x.addEventListener('toggle', () => {
+        if (x.open) openBlocks.add(x.dataset.b); else openBlocks.delete(x.dataset.b);
+        try { localStorage.setItem('md.cty.open', JSON.stringify([...openBlocks])); } catch (_) {}
+      }));
       el.querySelectorAll('.cty-row').forEach((row) => (row.onclick = () => {
         const nx = row.nextElementSibling;
         if (nx && nx.classList.contains('cty-more')) { nx.remove(); return; }
