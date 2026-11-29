@@ -6,7 +6,12 @@
   const $ = (s) => document.querySelector(s);
   const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch { return null; } };
 
-  const state = { tab: store('tab') || 'themes', model: store('model') || 'fable', sub: store('sub') || 'entered', index: null, date: null, trades: {}, open: new Set() };
+  // Share links: ?view=countries (public data, no sign-in) and ?view=themes&k=<key> (themes only, key-gated RPCs).
+  // Both run this same file, so every change to those tabs shows on the share links too.
+  const qs = new URLSearchParams(location.search);
+  const SHARE = ['countries', 'themes'].includes(qs.get('view')) ? qs.get('view') : null;
+  const shareKey = qs.get('k') || '';
+  const state = { tab: SHARE || store('tab') || 'themes', model: store('model') || 'fable', sub: store('sub') || 'entered', index: null, date: null, trades: {}, open: new Set() };
 
   // ---------- helpers ----------
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -22,7 +27,11 @@
   const dirTxt = (d) => (d == null ? '—' : Number(d) > 0 ? 'Long' : 'Short');
   const dayLabel = (d) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
   const ago = (ts) => { if (!ts) return ''; const m = Math.round((Date.now() - new Date(ts).getTime()) / 60000); return m < 60 ? `${m}m ago` : m < 2880 ? `${Math.round(m / 60)}h ago` : `${Math.round(m / 1440)}d ago`; };
-  const rpc = async (fn, args) => { const { data, error } = await sb.rpc(fn, args); if (error) throw error; return data; };
+  const SHARE_RPC = { dash_index: 'dash_share_index', dash_digest: 'dash_share_digest' };
+  const rpc = async (fn, args) => {
+    if (SHARE) { if (!SHARE_RPC[fn]) throw new Error('not shared'); fn = SHARE_RPC[fn]; args = { p_k: shareKey, ...(args || {}) }; }
+    const { data, error } = await sb.rpc(fn, args); if (error) throw error; return data;
+  };
 
   // ---------- theme (light/dark) ----------
   const isDark = () => { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; };
@@ -84,6 +93,7 @@
 
   // ---------- auth ----------
   async function boot() {
+    if (SHARE) return bootShare();
     const { data } = await sb.auth.getSession();
     if (!data.session) { $('#login').hidden = false; $('#app').hidden = true; return; }
     $('#login').hidden = true; $('#app').hidden = false;
@@ -92,6 +102,20 @@
     } catch (e) {
       $('#themesBody').innerHTML = `<div class="card empty">Signed in as ${esc(data.session.user.email)}, but this account is not on the allow-list.</div>`;
       return;
+    }
+    syncChrome(); render();
+  }
+  async function bootShare() {
+    $('#login').hidden = true; $('#app').hidden = false;
+    document.body.classList.add('share');
+    document.querySelectorAll('#mainTabs button').forEach((b) => { b.hidden = b.dataset.tab !== SHARE; });
+    document.querySelectorAll('#modelSeg button').forEach((b) => { if (b.dataset.model === 'gemini') b.hidden = true; });
+    $('#signout').hidden = true;
+    if (state.model === 'gemini') state.model = 'fable';
+    if (SHARE === 'themes') {
+      try { state.index = await rpc('dash_index'); indexAt = Date.now(); } catch (e) {
+        $('#themesBody').innerHTML = '<div class="card empty">This link is not active.</div>'; return;
+      }
     }
     syncChrome(); render();
   }
@@ -144,11 +168,11 @@
     $('#modelSeg').hidden = !!FEEDS[state.tab] || ['voices', 'review', 'positioning', 'trend', 'drivers', 'countries'].includes(state.tab);
     const bk = state.index?.book?.[state.model];
     $('#freshness').textContent = bk ? `book ${bk.updated || ''} · synced ${ago(bk.ingested_at)}` : '';
-    const al = digestAlert(state.index, Date.now());
+    const al = SHARE ? '' : digestAlert(state.index, Date.now());
     $('#alertBar').hidden = !al; $('#alertBar').textContent = al;
   }
   document.querySelectorAll('#mainTabs button').forEach((b) => (b.onclick = () => { state.tab = b.dataset.tab; store('tab', state.tab); syncChrome(); render(); }));
-  document.querySelectorAll('#modelSeg button').forEach((b) => (b.onclick = () => { state.model = b.dataset.model; store('model', state.model); state.date = null; state.open.clear(); syncChrome(); render(); }));
+  document.querySelectorAll('#modelSeg button').forEach((b) => (b.onclick = () => { state.model = b.dataset.model; if (!SHARE) store('model', state.model); state.date = null; state.open.clear(); syncChrome(); render(); }));
   document.querySelectorAll('#tradeSeg button').forEach((b) => (b.onclick = () => { state.sub = b.dataset.sub; store('sub', state.sub); state.open.clear(); syncChrome(); render(); }));
 
   function render() {
