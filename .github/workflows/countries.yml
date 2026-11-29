@@ -24,6 +24,7 @@ jobs:
           mkdir -p out
           if git fetch --depth 1 origin countries-data 2>/dev/null && git show FETCH_HEAD:snapshot.json > out/prev.json; then
             echo "previous from countries-data"
+            mkdir -p prevhist && (git archive FETCH_HEAD hist | tar -x -C prevhist --strip-components=1) 2>/dev/null || echo "no previous history files"
           else
             cp countries/seed_snapshot.json out/prev.json; echo "previous from the seed"
           fi
@@ -36,12 +37,12 @@ jobs:
           json.dump(p, open('out/prev.json', 'w')); print(len(n), 'lines from the seed')
           PY
       - name: fetch
-        run: python3 countries/fetch_all.py --out out/snapshot.json --previous out/prev.json
+        run: python3 countries/fetch_all.py --out out/snapshot.json --previous out/prev.json --hist-dir out/hist --prev-hist-dir prevhist
       - name: slim
         run: python3 countries/slim.py out/snapshot.json out/countries.json
       - name: publish
         run: |
           cd out && rm prev.json snapshot.json.lock 2>/dev/null; ls -la
-          git init -q -b countries-data && git add snapshot.json countries.json
+          git init -q -b countries-data && git add snapshot.json countries.json hist
           git -c user.name='countries bot' -c user.email='actions@users.noreply.github.com' commit -q -m "countries data $(date -u +%FT%TZ)"
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:countries-data

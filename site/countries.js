@@ -69,7 +69,7 @@
   const lbl = (i) => LABEL[i] || i.split('_').map((w, n) => ACR[w] || (n ? w : w[0].toUpperCase() + w.slice(1))).join(' ');
   let data = null, loading = null, gen = 0, win = '10';
   try { win = localStorage.getItem('md.cty.win') || win; } catch (_) {}
-  const WINS = ['1', '2', '5', '10'];
+  const WINS = ['1', '2', '5', '10', '20'];
   // Percentile in the chosen window; older files carry only the 10-year one.
   const pctOf = (r) => (r.pcts && Object.keys(r.pcts).length ? r.pcts[win] : win === '10' ? r.pct : null);
 
@@ -118,6 +118,17 @@
       .cal-ev .now { grid-column: 3; font-size: 11.5px; color: var(--muted); }
       .cal-ev a { color: inherit; }
       .cal-tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+      .hist { margin-top: 8px; color: var(--ink); }
+      .hist-tools { display: flex; gap: 8px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-bottom: 6px; }
+      .hist-tools .seg button { padding: 3px 8px; font-size: 12px; }
+      .hcsv { font-size: 12px; padding: 3px 9px; }
+      .hchart { width: 100%; max-width: 720px; height: auto; display: block; }
+      .hchart text { font-size: 10px; fill: var(--muted); font-family: var(--mono); }
+      .htable { max-height: 240px; overflow-y: auto; margin-top: 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+      .htable table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 12px; }
+      .htable th { position: sticky; top: 0; background: var(--panel-2); text-align: left; padding: 4px 8px; font-family: var(--sans); font-weight: 600; }
+      .htable td { padding: 3px 8px; border-top: 1px solid var(--line); }
+      .htable td:last-child, .htable th:last-child { text-align: right; }
       .cty-more { grid-column: 1 / -1; font-size: 12px; color: var(--muted); background: var(--panel-2); border-radius: 6px; padding: 8px 10px; cursor: auto; }
       .cty-head { display: grid; grid-template-columns: minmax(130px, 1.4fr) minmax(110px, 1fr) 92px 96px 110px; gap: 8px; padding: 0 8px 4px;
         font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .4px; }
@@ -210,7 +221,58 @@
     return u.slice(0, 18);
   };
   const moreHtml = (r, esc) => `<div class="cty-more">${esc(r.ag)} · ${esc(r.f)}${r.st !== 'ok' ? ' · last fetch failed, value kept from the last good run' : ''}
-    ${r.note ? `<br>${esc(r.note)}` : ''}${r.src ? `<br><a href="${esc(r.src)}" target="_blank" rel="noopener">source</a>` : ''}</div>`;
+    ${r.note ? `<br>${esc(r.note)}` : ''}${r.src ? `<br><a href="${esc(r.src)}" target="_blank" rel="noopener">source</a>` : ''}
+    ${typeof r.v === 'number' ? '<div class="hist"><span class="muted">Loading history…</span></div>' : ''}</div>`;
+  // ---------- history panel (owner's ask 29 Nov 2026): last 1-20 years as a chart, a table and a CSV ----------
+  const HIST_URL = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/countries-data/hist/';
+  const histCache = {};
+  const slug = (c) => c.toLowerCase().replace(/[^a-z]+/g, '_').replace(/^_|_$/g, '');
+  const loadHist = (c) => (histCache[c] ||= fetch(HIST_URL + slug(c) + '.json', { cache: 'no-cache' })
+    .then((x) => { if (!x.ok) throw new Error(`HTTP ${x.status}`); return x.json(); }).catch((e) => { delete histCache[c]; throw e; }));
+  let histWin = '10';
+  try { histWin = localStorage.getItem('md.cty.hwin') || histWin; } catch (_) {}
+  function chartSvg(p) {
+    const W = 360, H = 150, L = 40, R = 6, T = 8, B = 18;
+    const xs = p.map((x) => Date.parse(x[0])), ys = p.map((x) => x[1]);
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    const sx = (x) => L + ((x - x0) / ((x1 - x0) || 1)) * (W - L - R), sy = (y) => T + (1 - (y - y0) / ((y1 - y0) || 1)) * (H - T - B);
+    const step = Math.max(1, Math.floor(p.length / 800));
+    const pts = p.filter((_, i) => i % step === 0 || i === p.length - 1).map((x) => `${sx(Date.parse(x[0])).toFixed(1)},${sy(x[1]).toFixed(1)}`).join(' ');
+    const zero = y0 < 0 && y1 > 0 ? `<line x1="${L}" x2="${W - R}" y1="${sy(0)}" y2="${sy(0)}" stroke="var(--line)" stroke-dasharray="3 3"/>` : '';
+    const yr0 = new Date(x0).getUTCFullYear(), yr1 = new Date(x1).getUTCFullYear(), every = Math.max(1, Math.ceil((yr1 - yr0 + 1) / 6));
+    const ticks = []; for (let y = yr0 + 1; y <= yr1; y += every) ticks.push(y);
+    return `<svg viewBox="0 0 ${W} ${H}" class="hchart" role="img">
+      <line x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}" stroke="var(--line)"/>${zero}
+      ${[y1, (y0 + y1) / 2, y0].map((v) => `<text x="${L - 4}" y="${sy(v) + 4}" text-anchor="end">${fmt(v)}</text>`).join('')}
+      ${ticks.map((y) => { const x = sx(Date.UTC(y, 0, 1)); return `<line x1="${x}" x2="${x}" y1="${H - B}" y2="${H - B + 4}" stroke="var(--muted)"/><text x="${x}" y="${H - 4}" text-anchor="middle">${y}</text>`; }).join('')}
+      <polyline points="${pts}" fill="none" stroke="var(--accent)" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>`;
+  }
+  async function histPanel(box, r, esc) {
+    let h;
+    try { h = (await loadHist(r.c))[r.i]; } catch (e) { box.innerHTML = `<span class="muted">History not available yet (${esc(String(e.message || e))}).</span>`; return; }
+    if (!h || !h.p || h.p.length < 2) { box.innerHTML = '<span class="muted">No history kept for this line yet.</span>'; return; }
+    const draw = () => {
+      const last = h.p[h.p.length - 1][0], cut = new Date(last + 'T00:00:00Z'); cut.setUTCFullYear(cut.getUTCFullYear() - +histWin);
+      const p = h.p.filter((x) => Date.parse(x[0]) > cut.getTime());
+      const first = h.p[0][0];
+      box.innerHTML = `<div class="hist-tools"><div class="seg">${WINS.map((w) => `<button data-hw="${w}" class="${w === histWin ? 'active' : ''}">${w}y</button>`).join('')}</div>
+        <button class="hcsv">Download CSV</button></div>
+        ${p.length > 1 ? chartSvg(p) : '<div class="muted">Too few points in this window.</div>'}
+        <div class="small muted">${p.length} observations · ${esc(h.u)}${Date.parse(first) > cut.getTime() + 45 * 864e5 ? ` · history starts ${esc(ddate(first))}` : ''}</div>
+        <div class="htable"><table><thead><tr><th>Date</th><th>Value</th></tr></thead><tbody>
+        ${p.slice().reverse().slice(0, 600).map((x) => `<tr><td>${esc(x[0])}</td><td>${esc(fmt(x[1]))}</td></tr>`).join('')}</tbody></table>
+        ${p.length > 600 ? `<div class="small muted">Table shows the latest 600; the CSV has all ${p.length}.</div>` : ''}</div>`;
+      box.querySelectorAll('[data-hw]').forEach((b) => (b.onclick = (ev) => { ev.stopPropagation(); histWin = b.dataset.hw; try { localStorage.setItem('md.cty.hwin', histWin); } catch (_) {} draw(); }));
+      box.querySelector('.hcsv').onclick = (ev) => {
+        ev.stopPropagation();
+        const csv = `date,${r.i} (${(h.u || '').replace(/[,\n]/g, ' ')})\n` + p.map((x) => `${x[0]},${x[1]}`).join('\n') + '\n';
+        const a = document.createElement('a');
+        a.href = window.URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+        a.download = `${slug(r.c)}_${r.i}_${histWin}y.csv`; document.body.appendChild(a); a.click(); a.remove();
+      };
+    };
+    draw();
+  }
 
   // ---------- calendar (Astra A30 release and central bank dates; times in SGT, a blank time means the publisher gives a date only) ----------
   let calData = null, calC = 'All', calN = 14;
@@ -293,7 +355,7 @@
         body = `<div class="card cty-block"><h3>${esc(lbl(ind))}</h3>${colHead('Economy')}${rs.map((r) => rowHtml(r, esc, true)).join('')}
           ${missing.length ? `<p class="note">No free official series: ${missing.map((c) => esc(CODE[c])).join(', ')}.</p>` : ''}</div>`;
       }
-      el.innerHTML = head + body + `<p class="note">Percentile is the latest value's place in its own history over the chosen window (1, 2, 5 or 10 years; shown only when the series covers the whole window, a quarterly series has just 4 points in 1 year, annual series only 5 and 10 years; red at 90th and above, green at 10th and below, whatever the indicator). "kept" means today's fetch failed and the last good value is shown. Dates in amber are older than the series' usual release gap. Tap a line for its source.</p>`;
+      el.innerHTML = head + body + `<p class="note">Percentile is the latest value's place in its own history over the chosen window (1, 2, 5, 10 or 20 years; shown only when the series covers the whole window, a quarterly series has just 4 points in 1 year, annual series only 5 and 10 years; red at 90th and above, green at 10th and below, whatever the indicator). "kept" means today's fetch failed and the last good value is shown. Dates in amber are older than the series' usual release gap. Tap a line for its source and up to 20 years of history (chart, table, CSV).</p>`;
       el.querySelectorAll('#ctyView button').forEach((b) => (b.onclick = () => { view = b.dataset.v; try { localStorage.setItem('md.cty.view', view); } catch (_) {} draw(); }));
       el.querySelectorAll('#ctyWin button').forEach((b) => (b.onclick = () => { win = b.dataset.w; try { localStorage.setItem('md.cty.win', win); } catch (_) {} draw(); }));
       el.querySelectorAll('.cty-chips button').forEach((b) => (b.onclick = () => { sel = b.dataset.c; try { localStorage.setItem('md.cty.sel', sel); } catch (_) {} draw(); }));
@@ -309,7 +371,10 @@
         if (nx && nx.classList.contains('cty-more')) { nx.remove(); return; }
         const [c, i] = row.dataset.k.split('|');
         const r = d.rows.find((x) => x.c === c && x.i === i);
-        if (r) row.insertAdjacentHTML('afterend', moreHtml(r, esc));
+        if (!r) return;
+        row.insertAdjacentHTML('afterend', moreHtml(r, esc));
+        const box = row.nextElementSibling.querySelector('.hist');
+        if (box) histPanel(box, r, esc);
       }));
     };
     draw();
