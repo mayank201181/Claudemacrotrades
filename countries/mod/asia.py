@@ -97,6 +97,20 @@ def parse(body,row):
  if k=='twse':
   j=json.loads(body);assert j['stat']=='OK' and j['fields'][-1]=='Difference' and j['params']['type']=='day'
   a=next(r for r in j['data'] if 'Foreign Investors include' in r[0] and 'excluded' in r[0]);return [(dt.datetime.strptime(j['date'],'%Y%m%d').date().isoformat(),num(a[-1]))]
+ if k=='pw7':
+  # 28-day sum of port cargo volume (imports + exports, tonnes) vs the same 28 days 364 days earlier (weekday-aligned).
+  # A 7-day window was tried first: too noisy (Mexico -33% on 7 days vs +3.5% on 28 days, 20 Nov 2026).
+  n=int(p.get('days',28))
+  j=json.loads(body);v={}
+  for e in j['features']:
+   r=e['attributes']
+   if r['ISO3']==p['iso'] and r['import'] is not None and r['export'] is not None:
+    d=r['date'];d=dt.date.fromisoformat(d) if isinstance(d,str) else dt.datetime.utcfromtimestamp(d/1000).date();v[d]=float(r['import'])+float(r['export'])
+  out=[]
+  for d in sorted(v):
+   w=[d-dt.timedelta(i) for i in range(n)];b=[x-dt.timedelta(364) for x in w]
+   if all(x in v for x in w+b) and sum(v[x] for x in b)>0:out.append((d.isoformat(),round(100*(sum(v[x] for x in w)/sum(v[x] for x in b)-1),3)))
+  return out
  if k=='pw':
   j=json.loads(body)
   return [(r['date'],r['portcalls']) for e in j['features'] if (r:=e['attributes'])['ISO3']==p['iso'] and r['portcalls'] is not None]

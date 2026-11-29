@@ -13,7 +13,7 @@
   const BLOCKS = [['growth_fast', 'Growth, fast'], ['growth_slow', 'Growth'], ['inflation', 'Inflation'], ['policy', 'Policy'], ['credit', 'Credit and housing'],
     ['fiscal', 'Fiscal'], ['external', 'External and flows'], ['markets', 'Markets']];
   const LABEL = {
-    fast_tracker: 'Port calls (PortWatch)', nowcast: 'Official nowcast', nyfed_nowcast: 'NY Fed nowcast', jobless_claims: 'Initial jobless claims',
+    fast_tracker: 'Weekly activity tracker', port_cargo_yoy: 'Port cargo volume, 4 wk y/y', nowcast: 'Official nowcast', nyfed_nowcast: 'NY Fed nowcast', jobless_claims: 'Initial jobless claims',
     fed_wei: 'Weekly economic index', advance_monthly_gdp: 'Advance monthly GDP', early_exports_10d: 'Exports, first 10 days',
     early_exports_20d: 'Exports, first 20 days', real_gdp_qoq: 'Real GDP q/q', real_gdp_yoy: 'Real GDP y/y', industrial_production: 'Industrial production',
     retail_sales: 'Retail sales', unemployment: 'Unemployment rate', employment: 'Employment', exports: 'Exports', pmi: 'Manufacturing PMI',
