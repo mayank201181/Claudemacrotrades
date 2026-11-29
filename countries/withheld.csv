@@ -1,0 +1,4 @@
+country,indicator,since,reason
+India,cpi_yoy,2026-11-29,"OECD KEI India CPI is not MoSPI's all-India CPI (Combined): Oct 2025 OECD 2.21% vs MoSPI 0.25%, gaps up to 2 pts through 2025; withheld until a MoSPI feed replaces it"
+India,cpi_mom,2026-11-29,"Same OECD series as cpi_yoy (not MoSPI's all-India CPI Combined); withheld until a MoSPI feed replaces it"
+India,real_policy_rate,2026-11-29,"Built from the withheld OECD India CPI; withheld until the MoSPI feed replaces it"

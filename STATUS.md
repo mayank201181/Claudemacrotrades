@@ -829,6 +829,12 @@ a compliance view). Details in `docs/history.md`.
     astra_tasks/A35_publisher_feeds.md): publisher readers for the 725 lines, Tier 1 first, delivered as
     astra_A35_publisher_feeds.zip (or astra_A35_tier1.zip) on Drive root. OPEN: verify A35 and add its rows with the
     `splice_into` column to source_map.csv.
+    (m) WRONG SERIES WITHHELD (29 Nov, owner's "we definitely don't want wrong numbers"): OECD KEI India CPI is not
+    MoSPI's all-India CPI (Combined): MoSPI y/y Oct 2025 0.25% vs OECD 2.21%, gaps up to about 2 pts through 2025;
+    2026 prints closer (Sep 5.54 vs 5.57) but OECD lags (MoSPI Oct 2026 6.09% out 12 Nov). India cpi_yoy, cpi_mom and
+    real_policy_rate are withheld via `countries/withheld.csv` (slim.py drops them). A35 addendum sent: publisher wins
+    on a mismatch, replacement rows with full publisher history, and mismatch_a35.csv (veracity verdict for every
+    one of the 725 aggregator lines). Remove a withheld line only when its replacement passes.
     (i) GROK SHARE LINK (29 Nov, owner's ask): `/?view=grok&k=<same key as Themes>`, Grok feed family only, no Gmail id.
     `024_share_grok.sql` pasted by the owner 29 Nov 08:40 UTC (key_ok and grok_ok true); link tested live at phone width
     (ChatGPT, Crowding check and Grok Bot sources, every date, no sign-in). Rotating `share_themes_key` revokes Themes and Grok links together.
