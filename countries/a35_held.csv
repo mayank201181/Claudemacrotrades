@@ -1,0 +1,14 @@
+country,indicator,reason_kept_on_existing_source
+Indonesia,real_gdp_qoq,NSA q/q would replace SA q/q
+Indonesia,capex,NSA q/q would replace SA
+Indonesia,household_consumption,NSA would replace SA
+Mexico,employment_change,NSA quarterly change would replace SA
+South Africa,employment_change,NSA quarterly change would replace SA
+Mexico,current_account_gdp,NSA would replace SA
+Switzerland,current_account_gdp,NSA would replace SA
+Australia,building_permits,unresolved gap up to 9 pts
+Australia,construction_output,unresolved gap up to 11 pts
+Mexico,real_retail_sales,unresolved gap up to 15 pts
+Canada,industrial_production,"different concept (GDP by industry at annual rates), gap 3.5"
+Euro area,employment_change,"fixed EA21 vs aggregator, gap 136k persons"
+Spain,employment_change,unresolved gap 37k persons
