@@ -10,9 +10,17 @@ snap = json.loads(Path(sys.argv[1]).read_text())
 _all = list(csv.DictReader((ROOT / 'source_map.csv').open(encoding='utf-8')))
 pub_ag = {(r['country'], r['splice_into']): r['agency'] for r in _all if r.get('splice_into') and r['status'] == 'PASS'}
 meta = {(r['country'], r['indicator']): r for r in csv.DictReader((ROOT / 'source_map.csv').open(encoding='utf-8'))}
+# Lines found to carry the wrong series (e.g. a different index than the publisher's headline) are withheld
+# until a verified publisher feed replaces them; reasons in withheld.csv.
+_wf = ROOT / 'withheld.csv'
+withheld = {(r['country'], r['indicator']): r['reason'] for r in csv.DictReader(_wf.open(encoding='utf-8'))} if _wf.exists() else {}
 rows = []
 skipped = 0
+held = 0
 for code, s in sorted(snap['series'].items()):
+    if (s['country'], s['indicator']) in withheld:
+        held += 1
+        continue
     m = meta.get((s['country'], s['indicator'])) or s.get('meta') or {}
     # Owner's rule (29 Nov 2026): a trending level whose source gives no year-ago value is not shown at all.
     if meta.get((s['country'], s['indicator'])) and derive.planned(m) and '(from' not in (s.get('unit') or ''):
@@ -131,4 +139,4 @@ cal = sorted(groups.values(), key=lambda g: (g['d'], g['t'] or '99', g['c']))
 out = {'as_of': snap.get('as_of'), 'cal': cal, 'fetch_utc': snap.get('fetch_utc'), 'rows': rows,
        'ok': sum(r['st'] == 'ok' for r in rows), 'total': len(rows)}
 Path(sys.argv[2]).write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')) + '\n')
-print(f"{len(lag)} lines behind their publisher; {out['ok']} of {out['total']} ok, {skipped} raw levels without a year-ago base left out, {len(json.dumps(out))} bytes")
+print(f"{len(lag)} lines behind their publisher; {out['ok']} of {out['total']} ok, {skipped} raw levels without a year-ago base left out, {held} withheld (wrong series), {len(json.dumps(out))} bytes")
