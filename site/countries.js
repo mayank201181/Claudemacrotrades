@@ -107,6 +107,17 @@
       details.cty-block > summary { margin-top: 0; }
       details.cty-block > summary h3 { display: inline; } details.cty-block > summary .n { font-size: 11.5px; color: var(--muted); margin-left: 6px; }
       details.cty-block[open] > summary { margin-bottom: 6px; }
+      .cal-day { margin-bottom: 12px; }
+      .cal-day h3 { margin: 0 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: .5px; color: var(--muted); }
+      .cal-ev { display: grid; grid-template-columns: 56px 34px 1fr; gap: 2px 8px; padding: 6px 8px; border-top: 1px solid var(--line); font-size: 13px; }
+      .cal-ev:first-of-type { border-top: none; }
+      .cal-ev .t { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+      .cal-ev .c { font-weight: 600; }
+      .cal-ev.cb { background: var(--panel-2); border-radius: 6px; }
+      .cal-ev.cb .e { font-weight: 600; }
+      .cal-ev .now { grid-column: 3; font-size: 11.5px; color: var(--muted); }
+      .cal-ev a { color: inherit; }
+      .cal-tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
       .cty-more { grid-column: 1 / -1; font-size: 12px; color: var(--muted); background: var(--panel-2); border-radius: 6px; padding: 8px 10px; cursor: auto; }
       .cty-head { display: grid; grid-template-columns: minmax(130px, 1.4fr) minmax(110px, 1fr) 92px 96px 110px; gap: 8px; padding: 0 8px 4px;
         font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .4px; }
@@ -182,8 +193,14 @@
     }).join('');
     const fresh = rows.filter((r) => r.age != null && r.age <= 7 && r.st === 'ok' && !/daily|business|trading/i.test(r.f) && !['next_meeting', 'last_rate_change'].includes(r.i))
       .sort((a, b) => rank(a.i) - rank(b.i));
-    if (!items && !fresh.length) return '';
-    return `<div class="card cty-glance">${items}
+    const c = rows[0] && rows[0].c;
+    const cal = (calData || []).filter((e) => e.c === c && e.d >= todaySgt());
+    const cb = cal.find((e) => e.k === 'cb');
+    const soon = cal.filter((e) => e.k === 'data' && daysTo(e.d) <= 14).slice(0, 6);
+    const ahead = (cb ? `<div class="gl-new"><b>Next policy decision:</b> ${esc(dayName(cb.d))}${cb.t ? ` ${esc(cb.t)} SGT` : ''} (in ${daysTo(cb.d)} days)</div>` : '')
+      + (soon.length ? `<div class="gl-new"><b>Due in the next 14 days:</b> ${soon.map((e) => `${esc(dayName(e.d))} ${esc(shortEv(e))}`).join(' · ')}</div>` : '');
+    if (!items && !fresh.length && !ahead) return '';
+    return `<div class="card cty-glance">${items}${ahead}
       ${fresh.length ? `<div class="gl-new"><b>Released in the last 7 days:</b> ${fresh.map((r) => `${esc(lbl(r.i))} ${esc(fmt(r.v))}`).join(' · ')}</div>` : ''}</div>`;
   }
   const shortUnit = (r) => {
@@ -195,10 +212,41 @@
   const moreHtml = (r, esc) => `<div class="cty-more">${esc(r.ag)} · ${esc(r.f)}${r.st !== 'ok' ? ' · last fetch failed, value kept from the last good run' : ''}
     ${r.note ? `<br>${esc(r.note)}` : ''}${r.src ? `<br><a href="${esc(r.src)}" target="_blank" rel="noopener">source</a>` : ''}</div>`;
 
+  // ---------- calendar (Astra A30 release and central bank dates; times in SGT, a blank time means the publisher gives a date only) ----------
+  let calData = null, calC = 'All', calN = 14;
+  try { calC = localStorage.getItem('md.cal.c') || calC; calN = +(localStorage.getItem('md.cal.n') || calN); } catch (_) {}
+  const todaySgt = () => new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
+  const daysTo = (d) => Math.round((Date.parse(d + 'T00:00:00Z') - Date.parse(todaySgt() + 'T00:00:00Z')) / 864e5);
+  const dayName = (d) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
+  const shortEv = (e) => (e.k === 'cb' ? 'policy decision' : e.i.map(lbl).slice(0, 2).join(', ') + (e.i.length > 2 ? ' +' + (e.i.length - 2) : ''));
+  function nowLine(d, e, esc) {
+    const parts = e.i.filter((i) => !HIDE.has(i)).slice(0, 3).map((i) => {
+      const r = d.rows.find((x) => x.c === e.c && x.i === i);
+      if (!r || compo(r.v) != null || typeof r.v !== 'number') return '';
+      const p = pctOf(r);
+      return `${lbl(i)} ${fmt(r.v)} ${shortUnit(r)}${p == null ? '' : `, ${ord(Math.round(p))} pct`}`;
+    }).filter(Boolean);
+    return parts.length ? `<div class="now">Now: ${esc(parts.join(' · '))}</div>` : '';
+  }
+  function calendarHtml(d, esc) {
+    const t0 = todaySgt();
+    const evs = (d.cal || []).filter((e) => e.d >= t0 && daysTo(e.d) <= calN && (calC === 'All' || e.c === calC || (calC === 'Central banks' && e.k === 'cb')));
+    const tools = `<div class="cal-tools"><select id="calC">${['All', 'Central banks', ...COUNTRIES].map((c) => `<option${c === calC ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select>
+      <div class="seg" id="calN">${[7, 14, 30, 90].map((n) => `<button data-n="${n}" class="${n === calN ? 'active' : ''}">${n}d</button>`).join('')}</div>
+      <span class="small muted">${evs.length} events · times SGT</span></div>`;
+    if (!d.cal) return tools + '<div class="card empty">The calendar arrives with the next daily run.</div>';
+    if (!evs.length) return tools + '<div class="card empty">Nothing scheduled in this window.</div>';
+    const days = [...new Set(evs.map((e) => e.d))];
+    return tools + days.map((day) => `<div class="card cal-day"><h3>${esc(dayName(day))}${day === t0 ? ' · today' : daysTo(day) === 1 ? ' · tomorrow' : ''}</h3>
+      ${evs.filter((e) => e.d === day).map((e) => `<div class="cal-ev${e.k === 'cb' ? ' cb' : ''}"><span class="t">${esc(e.t || '—')}</span><span class="c">${esc(CODE[e.c] || e.c)}</span>
+        <span class="e">${e.src ? `<a href="${esc(e.src)}" target="_blank" rel="noopener">${esc(e.ev)}</a>` : esc(e.ev)}${e.per ? ` <span class="muted">(${esc(e.per)})</span>` : ''}</span>
+        ${nowLine(d, e, esc)}</div>`).join('')}</div>`).join('');
+  }
+
   async function load() {
     if (data) return data;
     if (!loading) loading = fetch(URL, { cache: 'no-cache' }).then((x) => { if (!x.ok) throw new Error(`HTTP ${x.status}`); return x.json(); })
-      .then((j) => (data = j)).finally(() => { loading = null; });
+      .then((j) => { calData = j.cal || null; return (data = j); }).finally(() => { loading = null; });
     return loading;
   }
 
@@ -217,7 +265,8 @@
     const indicators = [...new Set(d.rows.map((r) => r.i))];
     const draw = () => {
       const head = `<div class="toolbar"><div class="seg" id="ctyView"><button data-v="country" class="${view === 'country' ? 'active' : ''}">By country</button>
-        <button data-v="indicator" class="${view === 'indicator' ? 'active' : ''}">By indicator</button></div>
+        <button data-v="indicator" class="${view === 'indicator' ? 'active' : ''}">By indicator</button>
+        <button data-v="calendar" class="${view === 'calendar' ? 'active' : ''}">Calendar</button></div>
         ${view === 'indicator' ? `<select id="ctyInd">${BLOCKS.map(([b, n]) => `<optgroup label="${esc(n)}">${indicators.filter((i) => !HIDE.has(i) && d.rows.some((r) => r.i === i && r.b === b))
           .map((i) => `<option value="${esc(i)}"${i === ind ? ' selected' : ''}>${esc(lbl(i))}</option>`).join('')}</optgroup>`).join('')}</select>` : ''}
         <div class="seg" id="ctyWin" title="Percentile window">${WINS.map((w) => `<button data-w="${w}" class="${w === win ? 'active' : ''}">${w}y</button>`).join('')}</div>
@@ -236,6 +285,8 @@
             ? `<details class="card cty-block" data-b="${esc(b)}"${openBlocks.has(b) ? ' open' : ''}><summary><h3>${esc(n)}</h3><span class="n">${rs.length} line${rs.length === 1 ? '' : 's'}</span></summary>${inner}</details>`
             : `<div class="card cty-block"><h3>${esc(n)}</h3>${inner}</div>`;
         }).join('');
+      } else if (view === 'calendar') {
+        body = calendarHtml(d, esc);
       } else {
         const rs = COUNTRIES.map((c) => d.rows.find((r) => r.c === c && r.i === ind)).filter(Boolean);
         const missing = COUNTRIES.filter((c) => !rs.some((r) => r.c === c));
@@ -246,6 +297,8 @@
       el.querySelectorAll('#ctyView button').forEach((b) => (b.onclick = () => { view = b.dataset.v; try { localStorage.setItem('md.cty.view', view); } catch (_) {} draw(); }));
       el.querySelectorAll('#ctyWin button').forEach((b) => (b.onclick = () => { win = b.dataset.w; try { localStorage.setItem('md.cty.win', win); } catch (_) {} draw(); }));
       el.querySelectorAll('.cty-chips button').forEach((b) => (b.onclick = () => { sel = b.dataset.c; try { localStorage.setItem('md.cty.sel', sel); } catch (_) {} draw(); }));
+      const cc = el.querySelector('#calC'); if (cc) cc.onchange = () => { calC = cc.value; try { localStorage.setItem('md.cal.c', calC); } catch (_) {} draw(); };
+      el.querySelectorAll('#calN button').forEach((b) => (b.onclick = () => { calN = +b.dataset.n; try { localStorage.setItem('md.cal.n', calN); } catch (_) {} draw(); }));
       const s = el.querySelector('#ctyInd'); if (s) s.onchange = () => { ind = s.value; try { localStorage.setItem('md.cty.ind', ind); } catch (_) {} draw(); };
       el.querySelectorAll('details.cty-block').forEach((x) => x.addEventListener('toggle', () => {
         if (x.open) openBlocks.add(x.dataset.b); else openBlocks.delete(x.dataset.b);
