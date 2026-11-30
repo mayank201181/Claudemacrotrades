@@ -12,7 +12,7 @@
   const qs = new URLSearchParams(location.search);
   const SHARE = ['countries', 'themes', 'grok', 'trades'].includes(qs.get('view')) ? qs.get('view') : null;
   const shareKey = qs.get('k') || '';
-  const state = { tab: SHARE || store('tab') || 'themes', model: store('model') || 'fable', sub: store('sub') || 'entered', tfilter: store('tfilter') || 'all', index: null, date: null, trades: {}, open: new Set() };
+  const state = { tab: SHARE || store('tab') || 'themes', model: store('model') || 'fable', sub: store('sub') || 'entered', tfilter: store('tfilter') || 'all', asof: null, index: null, date: null, trades: {}, open: new Set() };
 
   // ---------- helpers ----------
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -462,10 +462,46 @@
   async function renderTrades() {
     $('#tradesBody').innerHTML = '<div class="muted">Loading…</div>';
     const my = ++seq;
-    const data = await loadTrades(state.model);
+    const full = await loadTrades(state.model);
     if (my !== seq || state.tab !== 'trades') return;
+    const days = bookDays(full);
+    if (state.asof && !days.includes(state.asof)) state.asof = null;
+    $('#tradeDate').innerHTML = days.map((d, i) => `<option value="${i ? d : ''}" ${(i ? d : null) === state.asof ? 'selected' : ''}>${dayLabel(d)}${i ? '' : ' · latest'}</option>`).join('');
+    const data = state.asof ? bookAsOf(full, state.asof) : full;
     renderAnalytics(data);
     if (state.sub === 'entered') renderEntered(data); else renderTested(data);
+  }
+  $('#tradeDate').onchange = (e) => { state.asof = e.target.value || null; state.open.clear(); renderTrades(); };
+
+  // ---------- the book as it stood on a past day (owner's ask, 1 Dec 2026) ----------
+  // Rebuilt from the dates every card carries (opened, filled, closed; Gemini: first and last seen) and the daily
+  // marks up to that day. Levels are as carded (they change only by a logged roll); an hourly live mark is today's only.
+  const d10 = (x) => String(x || '').slice(0, 10);
+  const sgtToday = () => new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10);
+  const startOf = (t) => d10(t.opened) || d10(t.first_seen);
+  const isFinal = (t) => !/^(open|pending)$/.test(t.status || '');
+  const endOf = (t) => (isFinal(t) ? d10(t.closed) || d10(t.last_seen) : '');
+  function bookDays(data) {
+    const set = new Set([sgtToday()]);
+    for (const t of data.trades || []) {
+      [startOf(t), endOf(t), d10(t.filled)].forEach((d) => d && set.add(d));
+      for (const m of t.marks || []) if (m.d) set.add(d10(m.d));
+    }
+    for (const x of data.tested || []) if (x.d) set.add(d10(x.d));
+    return [...set].filter((d) => d >= '2026-09-01' && d <= sgtToday()).sort().reverse().slice(0, 120);
+  }
+  function bookAsOf(data, D) {
+    const trades = [];
+    for (const t of data.trades || []) {
+      const st = startOf(t);
+      if (!st || st > D) continue;
+      const marks = (t.marks || []).filter((m) => d10(m.d) <= D);
+      const end = endOf(t);
+      if (isFinal(t) && end && end <= D) { trades.push({ ...t, marks, live: isConvex(t) ? t.live : null }); continue; }
+      const filled = d10(t.filled) && d10(t.filled) <= D;
+      trades.push({ ...t, marks, status: filled ? 'open' : 'pending', closed: null, result_r: null, exit_reason: null, live: null, asofOpen: true });
+    }
+    return { ...data, trades, tested: (data.tested || []).filter((x) => d10(x.d) <= D), book: null, asof: D };
   }
 
   const isClosed = (t) => /^closed/.test(t.status || '');
@@ -602,7 +638,7 @@
     $('#analytics').innerHTML = [
       stat('Closed', `${closed.length}`, `${wins} win${wins === 1 ? '' : 's'} · ${missed.length} missed`),
       stat('Realised', fmtR(cum), `sum of closed ${cx ? 'linear ' : ''}trades, 1R each`, cls(cum)),
-      stat('Open', `${open.length}${pending.length ? ` +${pending.length}p` : ''}`, unmarked ? `${unmarked} of ${open.length} not marked yet` : `marked ${fmtR(openR)} now`, cls(openR)),
+      stat('Open', `${open.length}${pending.length ? ` +${pending.length}p` : ''}`, unmarked ? `${unmarked} of ${open.length} not marked yet` : `marked ${fmtR(openR)} ${data.asof ? 'at that day\'s marks' : 'now'}`, cls(openR)),
       cx ? stat('Convexity', fmtR(cx.cum), `${cx.html} · 1R = premium, never summed with linear R`, cls(cx.cum)) : '',
       tw ? stat('FX option twins', tw.n ? `${fmtR(tw.twin)} vs ${fmtR(tw.card)}` : '—', `average R of the option against its card, ${tw.n} finished pair${tw.n === 1 ? '' : 's'} · ${tw.running} running · R18 trial, outside the book`) : '',
       dur.length ? (() => {
@@ -621,8 +657,11 @@
   }
 
   // Status filter on the Entered list (owner's ask, 1 Dec 2026). Won and lost go by booked R; durable is the 3-month class.
+  const viewDay = () => state.asof || sgtToday();
   const TFILTERS = {
     all: { label: 'All', test: () => true },
+    newday: { label: 'New today', test: (t) => startOf(t) === viewDay() },
+    closedday: { label: 'Closed today', test: (t) => isFinal(t) && endOf(t) === viewDay() },
     open: { label: 'Open', test: (t) => t.status === 'open' },
     pending: { label: 'Pending', test: (t) => t.status === 'pending' },
     won: { label: 'Won', test: (t) => isClosed(t) && n(t.result_r) > 0 },
@@ -637,8 +676,8 @@
     if (!all.length) { $('#tradesBody').innerHTML = '<div class="card empty">No trades in the book yet.</div>'; return; }
     const f = TFILTERS[state.tfilter] ? state.tfilter : 'all';
     const counts = Object.fromEntries(Object.entries(TFILTERS).map(([k, v]) => [k, all.filter(v.test).length]));
-    const chips = `<div class="seg filterseg" id="tfilterSeg">${Object.entries(TFILTERS).map(([k, v]) => counts[k] || k === 'all' || k === f
-      ? `<button data-f="${k}" class="${k === f ? 'active' : ''}">${v.label} <span class="muted small">${counts[k]}</span></button>` : '').join('')}</div>`;
+    const chips = `<div class="seg filterseg" id="tfilterSeg">${Object.entries(TFILTERS).map(([k, v]) => counts[k] || ['all', 'newday', 'closedday'].includes(k) || k === f
+      ? `<button data-f="${k}" class="${k === f ? 'active' : ''}">${state.asof && /day$/.test(k) ? v.label.replace('today', 'on ' + dMon(state.asof)) : v.label} <span class="muted small">${counts[k]}</span></button>` : '').join('')}</div>`;
     const trades = all.filter(TFILTERS[f].test);
     // Open and pending first (newest first), then closed (latest close first), then missed, void and vetoed.
     const rank = (t) => (isActive(t) ? 0 : isClosed(t) ? 1 : 2);
@@ -662,11 +701,12 @@
           <td class="num">${lvl(t.entry)}</td><td class="num">${lvl(t.stop)}</td><td class="num">${lvl(t.target)}</td>
           <td class="num hide-sm">${fmt(t.rr)}</td>
           <td class="num hide-sm">${t.p != null ? `${fmt(t.p, 0)}%` : '—'} / ${fmtR(t.ev)}${thinTag(t)}</td>
-          <td class="num">${t.status === 'open' && lv ? px(lv.price) : isClosed(t) ? 'closed' : '—'}<div class="muted small">${t.status === 'open' && lv ? ago(lv.as_of) : esc((t.closed || '').slice(0, 10))}</div></td>
+          <td class="num">${t.status === 'open' && lv ? px(lv.price) : isClosed(t) ? 'closed' : t.asofOpen && t.marks?.length ? lvl(t.marks[t.marks.length - 1].mark) : '—'}<div class="muted small">${t.status === 'open' && lv ? ago(lv.as_of) : t.asofOpen && t.marks?.length ? 'mark ' + esc(d10(t.marks[t.marks.length - 1].d)) : esc((t.closed || '').slice(0, 10))}</div></td>
           <td class="num ${cls(r)}"><b>${fmtR(r)}</b></td>
         </tr>${isOpen ? `<tr class="detail"><td colspan="11">${tradeDetail(t)}</td></tr>` : ''}`;
     }).join('');
-    $('#tradesBody').innerHTML = `${chips}${trades.length ? '' : '<div class="card empty">No trades in this group.</div>'}<div class="tablewrap" ${trades.length ? '' : 'hidden'}><table class="grid"><thead><tr>
+    const asofNote = data.asof ? `<div class="card asof-note"><b>Book as it stood on ${dayLabel(data.asof)}</b> <span class="muted small">· rebuilt from each card's opened, filled and closed dates and the daily marks up to that day; open R is the last daily mark on or before it. Pick "latest" above to return.</span></div>` : '';
+    $('#tradesBody').innerHTML = `${asofNote}${chips}${trades.length ? '' : '<div class="card empty">No trades in this group.</div>'}<div class="tablewrap" ${trades.length ? '' : 'hidden'}><table class="grid"><thead><tr>
       <th>P</th><th>Trade</th><th>Status</th><th class="hide-sm">Opened</th><th>Entry</th><th>Stop</th><th>Target</th><th class="hide-sm">R:R</th><th class="hide-sm">p / EV</th><th>Mark</th><th>R</th>
       </tr></thead><tbody>${rows}</tbody></table></div>
       ${state.model === 'gemini' ? '<p class="note">Gemini book (Pxx tactical, Sxx 3-month structural), lifted from the Carbon edition each morning. Open trades: Gemini\'s levels (forwards and NDFs shifted to spot by the card\'s spot ref), R marked hourly with our own prices, not Gemini\'s. Closed P01-P18, S01 and S05: R as Gemini booked them. A trade the book stops listing for three days is closed at our last mark.</p>' : ''}
