@@ -227,9 +227,10 @@ def get_batches(keys, workers, raw):
     with ThreadPoolExecutor(max_workers=workers) as pool:
         out=dict(zip(unique,pool.map(lambda k:request_body(k,raw),unique)))
         for attempt in range(2):
-            retry=[k for k,(_,meta) in out.items() if meta.get('retryable') or meta.get('http') in (None,408,429,500,502,503,504)]
+            retry=[k for k,(_,meta) in out.items() if meta.get('retryable') or meta.get('http') in (None,403,408,429,500,502,503,504)]
             if not retry:break
-            sleep(61 if any(out[k][1].get('http')==429 for k in retry) else 1+attempt)
+            # A 403 from a publisher is often a short block on the runner's address (IMF, RBNZ, PSA on 30 Nov 2026): wait and ask again.
+            sleep(61 if any(out[k][1].get('http')==429 for k in retry) else 20 if any(out[k][1].get('http')==403 for k in retry) else 1+attempt)
             def retry_one(k):
                 u=urlsplit(k[1])
                 if u.netloc=='customs.go.kr':
