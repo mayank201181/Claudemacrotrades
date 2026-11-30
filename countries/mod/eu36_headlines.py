@@ -29,6 +29,7 @@ def parse(b,row):
   r=next(r for r in ([obj] if isinstance(obj,dict) else obj) if r['COD']==p['series'])
   for x in r['Data']:
    y=x['Anyo'];m=int(x['T3_Periodo'][1:])*3;o[y*12+m]=(end(y,m),float(x['Valor']))
+  if p.get('level'):return sorted(o.values())
   return [(dt,round(v,1)) for dt,v in diff(o,3,'diff')]
  if kind=='eurostat':
   obj=json.loads(b);dims=obj['dimension']

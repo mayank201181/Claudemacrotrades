@@ -25,6 +25,13 @@ def parse(data,row):
         for x in chart['Serie']['Obs']:
             if not x['CurrentValue']:continue
             y,q=map(int,x['TimePeriod'].split('/'));values[y*12+q*3-1]=float(x['CurrentValue'])
+    elif kind=='banxico_m4':
+        from am35 import mexican_table
+        prices=dict(mexican_table(data,p['deflator']))
+        for day,amount in mexican_table(data,p['money']):
+            if day not in prices:continue
+            y,m,_=map(int,day.split('-'));values[y*12+m-1]=amount/prices[day]
+        p={**p,'lag':12}
     elif kind=='bise_m':
         chart=json.loads(data)[0]['Data'][0]
         meta=chart['MetaData']
@@ -32,6 +39,18 @@ def parse(data,row):
         for x in chart['Serie']['Obs']:
             if not x['CurrentValue']:continue
             y,m=map(int,x['TimePeriod'].split('/'));values[y*12+m-1]=float(x['CurrentValue'])
+    elif kind=='infolaboral':
+        chart=json.loads(data)
+        dims={d['code']:d['label'] for d in chart['stub']}
+        if dims!={'Indicador':[p['label']],'Área geográfica':['Nacional'],'Sexo':['Total'],'Tipo de dato':['Valores absolutos']} or chart['rowCount']!=1:
+            raise ValueError('Unexpected national employment survey dimensions')
+        periods=chart['heading'][0]['label']
+        if len(periods)!=len(chart['data']):raise ValueError('Incomplete quarterly employment history')
+        for period,obs in zip(periods,chart['data']):
+            y,q=period.split()
+            try:v=float(obs['value'])
+            except (TypeError, ValueError):continue
+            values[int(y)*12+int(q.rstrip('T'))*3-1]=v
     elif kind=='boc_q':
         for x in json.loads(data)['observations']:
             if p['code'] not in x:continue

@@ -32,12 +32,14 @@ def configure(directory=None, replay=False):
     with _lock:
         _recent.clear()
 
-def request(method,url,*,headers=None,data=None,json_body=None):
+def request(method,url,*,headers=None,data=None,json_body=None,use_requests_default_ua=False):
     method=method.upper()
     if method not in ('GET','POST') or urlsplit(url).scheme not in ('http','https'):
         raise ValueError('Expected an HTTP GET or a public data form POST')
     hdr={k:v for k,v in (headers or {}).items() if k.lower() not in ('user-agent','cookie','authorization','referer')}
     spec=dict(method=method,url=url,headers=hdr,form=data,json_body=json_body)
+    if use_requests_default_ua:
+        spec["user_agent"]=requests.utils.default_user_agent()
     key=hashlib.sha256(json.dumps(spec,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
     directory=_location if _location is not None else (Path(os.environ['A35_AUX_CAPTURE']) if os.environ.get('A35_AUX_CAPTURE') else None)
     context=(str(directory),key)
@@ -60,7 +62,7 @@ def request(method,url,*,headers=None,data=None,json_body=None):
         meta=dict(request=spec,started_utc=datetime.now(timezone.utc).isoformat(),redirects=[])
         try:
             with requests.Session() as sess:
-                sess.cookies.set_policy(RejectCookies());sess.headers.update({'User-Agent':'country-dashboard/2.0'})
+                sess.cookies.set_policy(RejectCookies());sess.headers.update({'User-Agent':spec.get('user_agent','country-dashboard/2.0')})
                 dest=url;verb=method
                 for _ in range(8):
                     for attempt in range(3):
