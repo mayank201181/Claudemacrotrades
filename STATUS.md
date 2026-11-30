@@ -918,6 +918,15 @@ a compliance view). Details in `docs/history.md`.
     (v) TRADES SHARE LINK (30 Nov, owner's ask, PR #193): `/?view=trades&k=<key>`, own key `share_trades_key` in
     dash.config. Name box, then a 4-letter code only the owner sees (email by `scripts/apps_script/Access.gs`, and
     "Trades link access" under the Countries tab, with Revoke). The device is approved server side
+    (w) DURABLE TRADES AND STATUS FILTER IN THE TRADES TAB (1 Dec, owner's ask, PR #196): the three-month sleeve
+    (Mnn) lived only in Drive `macro_sleeve_current`. `scripts/apps_script/Sleeve.gs` (in his Apps Script project
+    "Macro Desk Spec Edits", hourly trigger `syncSleeve`, set up 1 Dec 07:39 SGT through his Chrome) parses the newest
+    copy and calls `dash_sleeve_upsert` (028, pasted by him 1 Dec), which writes Fable rows tclass `macro` with
+    entry, stop, target, rr, p, p0, ev, result_r, thesis, signposts, and the sleeve's weekly mark in trade_marks.
+    Open cards with a Yahoo symbol get the hourly dash-mark. Site: durable = macro + Gemini `structural`, out of the
+    daily figures with a "Durable (3-month)" box; filter chips All/Open/Pending/Won/Lost/Missed-void/Durable; open
+    first. Loaded live: M01 open, M02 closed stop, M03 closed target. A change to the sleeve file's card layout
+    needs `parseSleeve_` checked (node test against the file).
     (`dash.trade_access`, md5 of the device token), checked on every `dash_share_trades` call; five wrong tries
     lock. `dash_trades` now returns `dash.trades_payload`, shared with the link. LIVE 30 Nov 19:04 SGT: he pasted 027 (19:00 SGT); Access.gs added to his Apps Script project
     "Macro Desk Spec Edits" through his Chrome and `setupTradeCodes` run (every-minute trigger, no new permission);
