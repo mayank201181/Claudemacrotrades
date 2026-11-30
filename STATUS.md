@@ -855,6 +855,11 @@ a compliance view). Details in `docs/history.md`.
     (10:36 SGT, 5 h late); the 29 Nov 21:40Z run had not started by 23:00Z. Two backup crons added (22:52Z, 00:13Z);
     each run force-writes countries-data, so a duplicate is harmless. No pg_cron/feeder fallback built (not needed
     while one of three fires by 08:15 SGT). Check the run list once more if lines look stale.
+    (q) NAME BOX ON THE COUNTRIES LINK (30 Nov, owner's ask): /?view=countries asks once per device for a name (no
+    password), shows it top left and logs each open (30-minute dedupe) via public.dash_country_visit into
+    dash.country_visitors (025_country_visitors.sql, pasted by the owner). Owner sees "Who opened the share link" under
+    the Countries tab in his signed-in app (dash_country_visitors, allow-listed only). Not security: names are
+    self-typed; clearing the browser asks again.
     (i) GROK SHARE LINK (29 Nov, owner's ask): `/?view=grok&k=<same key as Themes>`, Grok feed family only, no Gmail id.
     `024_share_grok.sql` pasted by the owner 29 Nov 08:40 UTC (key_ok and grok_ok true); link tested live at phone width
     (ChatGPT, Crowding check and Grok Bot sources, every date, no sign-in). Rotating `share_themes_key` revokes Themes and Grok links together.
