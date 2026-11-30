@@ -8,8 +8,9 @@
 
   // Share links: ?view=countries (public data, no sign-in) and ?view=themes&k=<key> (themes only, key-gated RPCs).
   // Both run this same file, so every change to those tabs shows on the share links too.
+  // ?view=trades&k=<key> (own key) also needs a 4-letter code from the owner once per device (tradesGate).
   const qs = new URLSearchParams(location.search);
-  const SHARE = ['countries', 'themes', 'grok'].includes(qs.get('view')) ? qs.get('view') : null;
+  const SHARE = ['countries', 'themes', 'grok', 'trades'].includes(qs.get('view')) ? qs.get('view') : null;
   const shareKey = qs.get('k') || '';
   const state = { tab: SHARE || store('tab') || 'themes', model: store('model') || 'fable', sub: store('sub') || 'entered', index: null, date: null, trades: {}, open: new Set() };
 
@@ -27,9 +28,11 @@
   const dirTxt = (d) => (d == null ? '—' : Number(d) > 0 ? 'Long' : 'Short');
   const dayLabel = (d) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
   const ago = (ts) => { if (!ts) return ''; const m = Math.round((Date.now() - new Date(ts).getTime()) / 60000); return m < 60 ? `${m}m ago` : m < 2880 ? `${Math.round(m / 60)}h ago` : `${Math.round(m / 1440)}d ago`; };
-  const SHARE_RPC = { dash_index: 'dash_share_index', dash_digest: 'dash_share_digest', dash_feed_index: 'dash_share_feed_index', dash_feed: 'dash_share_feed' };
+  const SHARE_RPC = SHARE === 'trades' ? { dash_trades: 'dash_share_trades' }
+    : { dash_index: 'dash_share_index', dash_digest: 'dash_share_digest', dash_feed_index: 'dash_share_feed_index', dash_feed: 'dash_share_feed' };
+  let tradesDevice = '';
   const rpc = async (fn, args) => {
-    if (SHARE) { if (!SHARE_RPC[fn]) throw new Error('not shared'); fn = SHARE_RPC[fn]; args = { p_k: shareKey, ...(args || {}) }; }
+    if (SHARE) { if (!SHARE_RPC[fn]) throw new Error('not shared'); fn = SHARE_RPC[fn]; args = { p_k: shareKey, ...(SHARE === 'trades' ? { p_device: tradesDevice } : {}), ...(args || {}) }; }
     const { data, error } = await sb.rpc(fn, args); if (error) throw error; return data;
   };
 
@@ -133,9 +136,55 @@
       };
     });
   }
+  // Trades share link: name once, then a 4-letter code that only the owner receives (by email and in his
+  // visitor list). The server approves this device when the code matches; every later open is checked there.
+  async function tradesGate() {
+    tradesDevice = store('tradesDevice') || '';
+    if (tradesDevice.length < 24) {
+      tradesDevice = (window.crypto?.randomUUID ? crypto.randomUUID() + crypto.randomUUID() : `${Math.random()}${Math.random()}${Math.random()}`).replace(/[^0-9a-z]/gi, '').slice(0, 48);
+      store('tradesDevice', tradesDevice);
+    }
+    const call = (fn, extra) => sb.rpc(fn, { p_k: shareKey, p_device: tradesDevice, ...extra }).then((r) => { if (r.error) throw r.error; return r.data; });
+    const stop = (msg) => { $('#app').hidden = true; $('#nameGate').hidden = true; $('#codeGate').hidden = false; $('#codeForm').innerHTML = `<h1>Macro Desk</h1><p class="muted">${msg}</p>`; return false; };
+    const DEAD = { locked: 'Too many wrong codes. Ask Mayank for a new link.', revoked: 'This link is no longer active for you.', busy: 'Too many requests right now. Try again in an hour.' };
+    let name = (store('visitorName') || '').trim(), st;
+    try { st = await call('dash_trades_access', { p_name: name }); } catch { return stop('This link is not active.'); }
+    if (st === 'name') {
+      $('#app').hidden = true; $('#nameGate').hidden = false;
+      setTimeout(() => $('#visitorName').focus(), 50);
+      st = await new Promise((resolve) => {
+        $('#nameForm').onsubmit = async (e) => {
+          e.preventDefault();
+          name = $('#visitorName').value.replace(/\s+/g, ' ').trim().slice(0, 60);
+          if (!name) return;
+          try { const r = await call('dash_trades_access', { p_name: name }); store('visitorName', name); $('#nameGate').hidden = true; resolve(r); } catch { resolve('error'); }
+        };
+      });
+    }
+    if (st === 'pending') {
+      $('#app').hidden = true; $('#codeGate').hidden = false;
+      setTimeout(() => $('#visitorCode').focus(), 50);
+      st = await new Promise((resolve) => {
+        $('#codeForm').onsubmit = async (e) => {
+          e.preventDefault();
+          const code = $('#visitorCode').value.replace(/[^a-z]/gi, '').toUpperCase();
+          if (code.length !== 4) { $('#codeMsg').textContent = 'The code is 4 letters.'; return; }
+          try {
+            const r = await call('dash_trades_unlock', { p_code: code });
+            if (r === 'pending') { $('#codeMsg').textContent = 'That code did not match. Check with Mayank and try again.'; $('#visitorCode').value = ''; return; }
+            resolve(r);
+          } catch { resolve('error'); }
+        };
+      });
+    }
+    if (st !== 'approved') return stop(DEAD[st] || 'This link is not active.');
+    $('#codeGate').hidden = true; $('#app').hidden = false;
+    const t = $('#visitorTag'); t.textContent = name || 'Guest'; t.hidden = false;
+    return true;
+  }
   async function bootShare() {
     $('#login').hidden = true; $('#app').hidden = false;
-    await nameGate();
+    if (SHARE === 'trades') { if (!(await tradesGate())) return; } else await nameGate();
     document.body.classList.add('share');
     document.querySelectorAll('#mainTabs button').forEach((b) => { b.hidden = b.dataset.tab !== SHARE; });
     document.querySelectorAll('#modelSeg button').forEach((b) => { if (b.dataset.model === 'gemini') b.hidden = true; });
@@ -215,7 +264,22 @@
     const split = (nm) => { const m = String(nm).match(/^(.*) · (Themes|Grok)$/); return m ? [m[1], m[2]] : [nm, 'Countries']; };
     box.innerHTML = `<details class="card visitors"><summary>Who opened the share links <span class="muted small">(${list.length} ${list.length === 1 ? 'entry' : 'entries'})</span></summary>
       ${list.length ? `<table class="visitors-t"><thead><tr><th>Name</th><th>Link</th><th>Last opened</th><th>First</th><th>Visits</th></tr></thead><tbody>${list.map((v) => { const [nm, ln] = split(v.name); return `<tr><td>${esc(nm)}</td><td>${ln}</td><td>${when(v.last)}</td><td>${when(v.first)}</td><td>${v.visits}</td></tr>`; }).join('')}</tbody></table>` : '<p class="muted small">Nobody yet.</p>'}
-      <p class="muted small">Names are typed by visitors, not checked. Covers the Countries, Themes and Grok share links.</p></details>`;
+      <p class="muted small">Names are typed by visitors, not checked. Covers the Countries, Themes and Grok share links.</p></details><div id="tradeAccessBox"></div>`;
+    tradeAccess();
+  }
+  // Owner view only: who asked for the Trades share link, the code to give them, and a Revoke button.
+  async function tradeAccess() {
+    let list;
+    try { list = await sb.rpc('dash_trade_access_list').then((r) => { if (r.error) throw r.error; return r.data; }); } catch { return; }
+    const box = $('#tradeAccessBox'); if (!box || state.tab !== 'countries') return;
+    const when = (t) => new Date(t).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+    const waiting = list.filter((v) => v.state === 'pending').length;
+    const status = (v) => v.state === 'pending' ? `waiting · code <b class="mono">${esc(v.code)}</b>${v.tries ? ` · ${v.tries} wrong` : ''}` : esc(v.state);
+    const act = (v) => v.state === 'approved' ? `<button class="link" data-acc="${esc(v.id)}" data-to="revoked">Revoke</button>` : v.state === 'revoked' || v.state === 'locked' ? `<button class="link" data-acc="${esc(v.id)}" data-to="approved">Allow</button>` : '';
+    box.innerHTML = `<details class="card visitors" ${waiting ? 'open' : ''}><summary>Trades link access <span class="muted small">(${list.length} ${list.length === 1 ? 'person' : 'people'}${waiting ? `, ${waiting} waiting for a code` : ''})</span></summary>
+      ${list.length ? `<div class="tablewrap"><table class="visitors-t"><thead><tr><th>Name</th><th>Status</th><th>Asked</th><th>Last opened</th><th>Visits</th><th></th></tr></thead><tbody>${list.map((v) => `<tr><td>${esc(v.name)}</td><td>${status(v)}</td><td>${when(v.requested)}</td><td>${v.visits ? when(v.last) : '—'}</td><td>${v.visits}</td><td>${act(v)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="muted small">Nobody has asked yet.</p>'}
+      <p class="muted small">Give the code only to the person you expect. A device opens the Trades link only after its code is typed in; Revoke cuts it off.</p></details>`;
+    box.querySelectorAll('button[data-acc]').forEach((b) => (b.onclick = async () => { b.disabled = true; await sb.rpc('dash_trade_access_set', { p_id: b.dataset.acc, p_state: b.dataset.to }); tradeAccess(); }));
   }
   function render() {
     if (state.tab !== 'countries') $('#visitorsBox').innerHTML = '';

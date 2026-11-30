@@ -34,6 +34,16 @@
   </form>
 </div>
 
+<div id="codeGate" class="login" hidden>
+  <form id="codeForm" class="card login-card">
+    <h1>Macro Desk</h1>
+    <p class="muted">Your request has gone to Mayank. Enter the 4-letter code he gives you. You'll only be asked once on this device.</p>
+    <label>Code <input id="visitorCode" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" required style="letter-spacing:.3em;text-transform:uppercase"></label>
+    <div id="codeMsg" class="muted small"></div>
+    <div class="row"><button type="submit" class="primary">Open</button></div>
+  </form>
+</div>
+
 <div id="app" hidden>
   <header class="topbar">
     <div id="alertBar" class="alertbar" role="alert" hidden></div>
