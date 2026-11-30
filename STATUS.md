@@ -919,9 +919,9 @@ a compliance view). Details in `docs/history.md`.
     dash.config. Name box, then a 4-letter code only the owner sees (email by `scripts/apps_script/Access.gs`, and
     "Trades link access" under the Countries tab, with Revoke). The device is approved server side
     (`dash.trade_access`, md5 of the device token), checked on every `dash_share_trades` call; five wrong tries
-    lock. `dash_trades` now returns `dash.trades_payload`, shared with the link. NEEDS `027_share_trades.sql`
-    pasted by the owner (sent 30 Nov 19:10 SGT); then Access.gs added to his Apps Script project with
-    `setupTradeCodes` run once.
+    lock. `dash_trades` now returns `dash.trades_payload`, shared with the link. LIVE 30 Nov 19:04 SGT: he pasted 027 (19:00 SGT); Access.gs added to his Apps Script project
+    "Macro Desk Spec Edits" through his Chrome and `setupTradeCodes` run (every-minute trigger, no new permission);
+    his own test request was emailed and approved end to end.
     (i) GROK SHARE LINK (29 Nov, owner's ask): `/?view=grok&k=<same key as Themes>`, Grok feed family only, no Gmail id.
     `024_share_grok.sql` pasted by the owner 29 Nov 08:40 UTC (key_ok and grok_ok true); link tested live at phone width
     (ChatGPT, Crowding check and Grok Bot sources, every date, no sign-in). Rotating `share_themes_key` revokes Themes and Grok links together.
