@@ -14,12 +14,57 @@ meta = {(r['country'], r['indicator']): r for r in csv.DictReader((ROOT / 'sourc
 # until a verified publisher feed replaces them; reasons in withheld.csv.
 _wf = ROOT / 'withheld.csv'
 withheld = {(r['country'], r['indicator']): r['reason'] for r in csv.DictReader(_wf.open(encoding='utf-8'))} if _wf.exists() else {}
+# Unit text corrected line by line (audit, 30 Nov 2026): unit_overrides.csv, then the general rules in unit_text().
+_uf = ROOT / 'unit_overrides.csv'
+unit_fix = {(r['country'], r['indicator']): r['unit'] for r in csv.DictReader(_uf.open(encoding='utf-8'))} if _uf.exists() else {}
+
+
+def unit_text(country, ind, unit, agency):
+    """The unit the page prints. The map's unit is wrong or bare on some aggregator lines."""
+    if (country, ind) in unit_fix:
+        return unit_fix[(country, ind)]
+    u = (unit or '').strip()
+    oecd = (agency or '').startswith('OECD')
+    if ind == 'capacity_utilisation' and u.startswith('OECD unit'):
+        return '% of capacity (national business survey, via OECD)'
+    if ind in ('consumer_confidence', 'business_confidence', 'manufacturing_confidence') and oecd and u.lower() == 'percentage balance':
+        return 'national survey reading via OECD (a balance or an index, by country)'
+    if ind == 'participation_rate' and u.startswith('Percentage of working age population'):
+        return '% of population aged 15 to 64 (OECD definition; national headlines often use 15+)'
+    if ind in ('yield_10y', 'rates_curve_yield_10y') and oecd:
+        return '% p.a., monthly average'
+    if u.lower() in ('%', 'percent', 'per cent'):
+        if ind == 'real_gdp_qoq':
+            return '% q/q (unannualised)'
+        if ind.endswith('_yoy'):
+            return '% y/y'
+        if ind.endswith('_mom'):
+            return '% m/m'
+        if ind == 'unemployment':
+            return '% of labour force'
+    return u
+
+
+def too_old(s):
+    """A number far older than its own frequency allows is a dead feed, not a reading (audit, 30 Nov 2026):
+    daily, weekly and monthly lines older than nine months and quarterly lines older than 500 days are left out."""
+    f = (s.get('frequency') or '').lower().split(';')[0]
+    age = s.get('observation_age_days')
+    if age is None or not isinstance(s.get('value'), (int, float)) or any(t in f for t in ('annual', 'semi', 'trienn', 'irregular')):
+        return False
+    return age > 270 if any(t in f for t in ('dai', 'week', 'month')) else age > 500 if 'quarter' in f else False
+
+
 rows = []
 skipped = 0
 held = 0
+stale = 0
 for code, s in sorted(snap['series'].items()):
     if (s['country'], s['indicator']) in withheld:
         held += 1
+        continue
+    if too_old(s):
+        stale += 1
         continue
     m = meta.get((s['country'], s['indicator'])) or s.get('meta') or {}
     # Owner's rule (29 Nov 2026): a trending level whose source gives no year-ago value is not shown at all.
@@ -31,11 +76,12 @@ for code, s in sorted(snap['series'].items()):
         v = round(v, 4 if abs(v) < 10 else 2)
     chg = s.get('three_month_change')
     rows.append({
-        'c': s['country'], 'b': m.get('block', ''), 'i': s['indicator'], 'v': v, 'u': s.get('unit') or '',
+        'c': s['country'], 'b': m.get('block', ''), 'i': s['indicator'], 'v': v, 'u': unit_text(s['country'], s['indicator'], s.get('unit'), m.get('agency', '')),
         'd': s.get('observation_date'), 'age': s.get('observation_age_days'), 'dir': s.get('three_month_direction'),
         'chg': round(chg, 4) if isinstance(chg, float) else chg, 'pct': s.get('percentile_10y'), 'pcts': s.get('percentile') or {}, 'n10': s.get('n_10y'),
         'st': s.get('state'), 'f': s.get('frequency') or '', 'ag': (pub_ag.get((s['country'], s['indicator'])) if s.get('splice_date') else None) or m.get('agency', ''),
-        'src': s.get('source_url', '') if s.get('splice_date') else (m.get('fallback') or s.get('source_url', '')),
+        # The map's fallback column is a readable page on some rows and plain text on others: only a URL makes a link.
+        'src': s.get('source_url', '') if s.get('splice_date') or not (m.get('fallback') or '').startswith('http') else m['fallback'],
         'sj': s.get('splice_date'),
         'note': (m.get('notes') or '')[:220],
     })
@@ -139,4 +185,4 @@ cal = sorted(groups.values(), key=lambda g: (g['d'], g['t'] or '99', g['c']))
 out = {'as_of': snap.get('as_of'), 'cal': cal, 'fetch_utc': snap.get('fetch_utc'), 'rows': rows,
        'ok': sum(r['st'] == 'ok' for r in rows), 'total': len(rows)}
 Path(sys.argv[2]).write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')) + '\n')
-print(f"{len(lag)} lines behind their publisher; {out['ok']} of {out['total']} ok, {skipped} raw levels without a year-ago base left out, {held} withheld (wrong series), {len(json.dumps(out))} bytes")
+print(f"{len(lag)} lines behind their publisher; {out['ok']} of {out['total']} ok, {skipped} raw levels without a year-ago base left out, {held} withheld (wrong or unverified series), {stale} left out as too old, {len(json.dumps(out))} bytes")

@@ -865,6 +865,24 @@ a compliance view). Details in `docs/history.md`.
     30 Nov (his ask): the same name box now guards the Themes and Grok share links too (asked once per device for all
     three); those opens log as "<name> · Themes" / "<name> · Grok" on their own row (device id prefixed t/g), so no new
     SQL. The owner list shows a Link column.
+    (r) FULL AUDIT (30 Nov, owner's ask; detail in `astra_results/audit_30nov2026.md`): all 2,563 lines put through
+    automatic checks, 864 values for the 24 economies compared with a second source (Trading Economics page text),
+    Astra's A35 ledger re-read. Headline GDP, CPI, core, unemployment and policy rate agree almost everywhere.
+    Found and fixed: (1) % y/y computed on series that change sign (change in inventories, Singapore net employment
+    change) gave nonsense such as -13,380%: `derive.yoy` now refuses any series that is not always above zero and the
+    line is left out; (2) 118 lines in `countries/withheld.csv` (wrong or unverified series: OECD lines on a different
+    definition from the national headline, e.g. New Zealand and Swiss GDP, Australia "core" that is not the trimmed
+    mean, manufacturing-only "wages", OECD composite confidence, UK goods balance from the IMF); withheld lines feed
+    no desk line and get no history file; (3) dead feeds (monthly lines older than nine months, quarterly older than
+    500 days) are left out by `slim.py`; (4) unit text corrected (`countries/unit_overrides.csv` and rules in
+    `slim.unit_text`): capacity utilisation, OECD confidence, US GDP q/q is unannualised, US policy rate is the range
+    midpoint, euro-area policy rate is the deposit rate, OECD 10y yields are monthly averages, real policy rate says
+    when it uses headline CPI; (5) the "source" link pointed at plain text on about 390 lines, now the request URL.
+    A "same series" verdict in the A35 ledger means the identity was assumed, not that the values agree (New Zealand
+    GDP was "same series" with an 8-point gap): do not read it as verified.
+    STILL OPEN: national feeds for the withheld headline lines (New Zealand and Swiss GDP, Australian trimmed mean,
+    wages for Australia, Canada, Japan, South Korea, Mexico, New Zealand); the Themes share link shows theme text that
+    in about one theme in ten names a book card with entry, stop and target (owner to say whether to strip).
     (i) GROK SHARE LINK (29 Nov, owner's ask): `/?view=grok&k=<same key as Themes>`, Grok feed family only, no Gmail id.
     `024_share_grok.sql` pasted by the owner 29 Nov 08:40 UTC (key_ok and grok_ok true); link tested live at phone width
     (ChatGPT, Crowding check and Grok Bot sources, every date, no sign-in). Rotating `share_themes_key` revokes Themes and Grok links together.
