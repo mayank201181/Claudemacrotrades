@@ -899,8 +899,29 @@ a compliance view). Details in `docs/history.md`.
     date went backwards", kept on purpose. ASTRA A36 (`astra_tasks/A36_national_feeds_for_withheld_lines.md`, sent
     30 Nov 15:48 SGT in the A29 chat): national publisher feeds for the 118 withheld lines, Tier 1 the headline
     ones, Tier 3 other official endpoints for the refusing hosts; a feed passes only if its last three values match
-    the publisher's release page. OPEN: verify and merge A36 when it lands (zip `astra_A36_national_feeds.zip` or
+    the publisher's release page. A36 landed and is merged, see (u) (zip `astra_A36_national_feeds.zip` or
     `astra_A36_tier1.zip` on Drive).
+    (u) A36 MERGED (30 Nov, PRs #190 #191 #192): Astra returned 87 national publisher feeds for the 118 withheld
+    lines. 78 installed and un-withheld (`withheld.csv` 106 to 42), each reproduced from the cloud container and
+    headline lines checked against a second source. 9 stay withheld because the publisher refuses the GitHub runner
+    (Brazil business and manufacturing confidence, Canada current account and three wage lines, New Zealand lending
+    rate and manufacturing confidence, Thailand monthly earnings). Live run 46401897110: 77 of 78 ok and equal to
+    the tested values; Brazil trade balance blank (www.gov.br times out on the runner). LESSON, now in code: a line
+    whose source is replaced must not inherit the old snapshot entry. Five lines showed the old aggregator value
+    for about an hour as `retained` (date guard, timeout). `countries/source_changed.csv` (country, indicator,
+    since_utc) plus the `module` field in the snapshot make `fetch_all.py` drop the prior entry, so a failure is
+    blank. Add a row there whenever a feed is swapped. OPEN: (1) Astra's `host_alternatives.csv` (other official
+    addresses for psa.gov.ph 12 lines, ndc.gov.tw 8, cbo, bsp, nso.go.th, bps) needs readers written, not done;
+    those lines show the last good value with its age. (2) Seven Tier 1 gaps with no feed: monthly IP Australia and
+    New Zealand, Japan real retail sales, French hourly earnings, Mexican wages, Swiss exports and trade balance.
+    (3) Australia monthly trimmed mean (short history) not shown; the core CPI lines are the quarterly series.
+    (v) TRADES SHARE LINK (30 Nov, owner's ask, PR #193): `/?view=trades&k=<key>`, own key `share_trades_key` in
+    dash.config. Name box, then a 4-letter code only the owner sees (email by `scripts/apps_script/Access.gs`, and
+    "Trades link access" under the Countries tab, with Revoke). The device is approved server side
+    (`dash.trade_access`, md5 of the device token), checked on every `dash_share_trades` call; five wrong tries
+    lock. `dash_trades` now returns `dash.trades_payload`, shared with the link. NEEDS `027_share_trades.sql`
+    pasted by the owner (sent 30 Nov 19:10 SGT); then Access.gs added to his Apps Script project with
+    `setupTradeCodes` run once.
     (i) GROK SHARE LINK (29 Nov, owner's ask): `/?view=grok&k=<same key as Themes>`, Grok feed family only, no Gmail id.
     `024_share_grok.sql` pasted by the owner 29 Nov 08:40 UTC (key_ok and grok_ok true); link tested live at phone width
     (ChatGPT, Crowding check and Grok Bot sources, every date, no sign-in). Rotating `share_themes_key` revokes Themes and Grok links together.
