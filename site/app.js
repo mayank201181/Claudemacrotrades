@@ -12,7 +12,7 @@
   const qs = new URLSearchParams(location.search);
   const SHARE = ['countries', 'themes', 'grok', 'trades'].includes(qs.get('view')) ? qs.get('view') : null;
   const shareKey = qs.get('k') || '';
-  const state = { tab: SHARE || store('tab') || 'themes', model: store('model') || 'fable', sub: store('sub') || 'entered', index: null, date: null, trades: {}, open: new Set() };
+  const state = { tab: SHARE || store('tab') || 'themes', model: store('model') || 'fable', sub: store('sub') || 'entered', tfilter: store('tfilter') || 'all', index: null, date: null, trades: {}, open: new Set() };
 
   // ---------- helpers ----------
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -478,6 +478,9 @@
 
   // ---------- convexity cards (rule R01): 1R = the premium, R = the model value; never summed with linear R ----------
   const isConvex = (t) => t.tclass === 'convexity';
+  // Durable: the three-month sleeve (Fable Mnn, class macro) and Gemini's Sxx structural book. Kept out of the daily
+  // book's figures, with their own score box (the sleeve's rule: never in the daily book's cum R).
+  const isDurable = (t) => t.tclass === 'macro' || t.tclass === 'structural';
   const isActive = (t) => t.status === 'open' || t.status === 'pending';
   const cmeta = (t) => t.meta || {};
   const isSpreadCard = (t) => /^(cs|ps)$/.test(cmeta(t).struct || '');
@@ -578,7 +581,8 @@
   function renderAnalytics(data) {
     const all = data.trades || [], tested = data.tested || [];
     // Every linear figure leaves convexity out (R01 item 8); it gets its own stat below.
-    const trades = all.filter((t) => !isConvex(t));
+    const trades = all.filter((t) => !isConvex(t) && !isDurable(t));
+    const dur = all.filter(isDurable);
     const closed = trades.filter(isClosed), open = trades.filter((t) => t.status === 'open'), pending = trades.filter((t) => t.status === 'pending');
     const missed = trades.filter((t) => /missed|void|vetoed/.test(t.status || ''));
     const cx = convexityStat(all);
@@ -592,7 +596,7 @@
     const near = priced.filter((x) => n(x.ev) != null && n(x.ev) >= 0.15), far = priced.filter((x) => n(x.ev) != null && n(x.ev) < 0.15);
     const dayset = new Set(tested.map((x) => x.d));
     const ideaDays = dayset.size;
-    const proposed = all.filter((t) => t.opened && dayset.has(String(t.opened).slice(0, 10))).length;
+    const proposed = all.filter((t) => !isDurable(t) && t.opened && dayset.has(String(t.opened).slice(0, 10))).length;
     const passRate = proposed + notCarded.length ? (100 * proposed) / (proposed + notCarded.length) : null;
     const stat = (k, v, s, c = '') => `<div class="stat"><div class="k">${k}</div><div class="v ${c}">${v}</div><div class="s">${s}</div></div>`;
     $('#analytics').innerHTML = [
@@ -601,6 +605,13 @@
       stat('Open', `${open.length}${pending.length ? ` +${pending.length}p` : ''}`, unmarked ? `${unmarked} of ${open.length} not marked yet` : `marked ${fmtR(openR)} now`, cls(openR)),
       cx ? stat('Convexity', fmtR(cx.cum), `${cx.html} · 1R = premium, never summed with linear R`, cls(cx.cum)) : '',
       tw ? stat('FX option twins', tw.n ? `${fmtR(tw.twin)} vs ${fmtR(tw.card)}` : '—', `average R of the option against its card, ${tw.n} finished pair${tw.n === 1 ? '' : 's'} · ${tw.running} running · R18 trial, outside the book`) : '',
+      dur.length ? (() => {
+        const dc = dur.filter(isClosed), dop = dur.filter((t) => t.status === 'open'), dpe = dur.filter((t) => t.status === 'pending');
+        const dcum = dc.reduce((a, t) => a + (n(t.result_r) || 0), 0);
+        const dun = dop.filter((t) => curR(t) == null).length;
+        const dopen = dun ? null : dop.reduce((a, t) => a + curR(t), 0);
+        return stat('Durable (3-month)', fmtR(dcum), `${dc.length} closed, ${dc.filter((t) => n(t.result_r) > 0).length} won · ${dop.length} open${dpe.length ? ` +${dpe.length}p` : ''}${dop.length ? `, marked ${fmtR(dopen)}` : ''} · not in the figures beside it`, cls(dcum));
+      })() : '',
       stat('Gate pass rate', passRate == null ? '—' : `${passRate.toFixed(0)}%`, `${proposed} carded vs ${notCarded.length} rejected (${ideaDays} days)`),
       stat('Rejected ideas, +5d', avg(priced, (x) => n(x.outcome.ret5)) == null ? '—' : `${fmt(avg(priced, (x) => n(x.outcome.ret5)))} ATR`, `n=${priced.length} · ${priced.filter((x) => n(x.outcome.ret5) > 0).length} moved their way`),
       stat('Near-misses (EV ≥ +0.15R)', avg(near, (x) => n(x.outcome.ret5)) == null ? '—' : `${fmt(avg(near, (x) => n(x.outcome.ret5)))} ATR`, `n=${near.length} vs rest ${avg(far, (x) => n(x.outcome.ret5)) == null ? '—' : fmt(avg(far, (x) => n(x.outcome.ret5)))} ATR (n=${far.length})`),
@@ -609,12 +620,31 @@
     $('#tradeMeta').textContent = bk?.scorecard ? `Book scorecard: ${bk.scorecard}` : '';
   }
 
+  // Status filter on the Entered list (owner's ask, 1 Dec 2026). Won and lost go by booked R; durable is the 3-month class.
+  const TFILTERS = {
+    all: { label: 'All', test: () => true },
+    open: { label: 'Open', test: (t) => t.status === 'open' },
+    pending: { label: 'Pending', test: (t) => t.status === 'pending' },
+    won: { label: 'Won', test: (t) => isClosed(t) && n(t.result_r) > 0 },
+    lost: { label: 'Lost', test: (t) => isClosed(t) && n(t.result_r) != null && n(t.result_r) <= 0 },
+    missed: { label: 'Missed / void', test: (t) => /missed|void|vetoed/.test(t.status || '') },
+    durable: { label: 'Durable (3-month)', test: (t) => isDurable(t) },
+  };
   function statusPill(t) { const s = t.status || ''; const c = s === 'open' || s === 'pending' ? 'open' : /missed|void|vetoed/.test(s) ? 'missed' : 'closed'; return `<span class="pill ${c}">${esc(s || '—')}</span>`; }
 
   function renderEntered(data) {
-    const trades = data.trades || [];
-    if (!trades.length) { $('#tradesBody').innerHTML = '<div class="card empty">No trades in the book yet.</div>'; return; }
-    // OPEN AND PENDING (R01 item 7): convexity rows come after the linear rows; a book without one keeps its order.
+    const all = data.trades || [];
+    if (!all.length) { $('#tradesBody').innerHTML = '<div class="card empty">No trades in the book yet.</div>'; return; }
+    const f = TFILTERS[state.tfilter] ? state.tfilter : 'all';
+    const counts = Object.fromEntries(Object.entries(TFILTERS).map(([k, v]) => [k, all.filter(v.test).length]));
+    const chips = `<div class="seg filterseg" id="tfilterSeg">${Object.entries(TFILTERS).map(([k, v]) => counts[k] || k === 'all' || k === f
+      ? `<button data-f="${k}" class="${k === f ? 'active' : ''}">${v.label} <span class="muted small">${counts[k]}</span></button>` : '').join('')}</div>`;
+    const trades = all.filter(TFILTERS[f].test);
+    // Open and pending first (newest first), then closed (latest close first), then missed, void and vetoed.
+    const rank = (t) => (isActive(t) ? 0 : isClosed(t) ? 1 : 2);
+    const when = (t) => String((isClosed(t) ? t.closed : null) || t.opened || t.first_seen || '').slice(0, 10);
+    trades.sort((a, b) => rank(a) - rank(b) || when(b).localeCompare(when(a)) || String(b.pid).localeCompare(String(a.pid)));
+    // OPEN AND PENDING (R01 item 7): convexity rows come after the linear rows.
     const anyCx = trades.some(isConvex);
     const ordered = trades.some((t) => isConvex(t) && isActive(t))
       ? [...trades.filter((t) => isActive(t) && !isConvex(t)), ...trades.filter((t) => isActive(t) && isConvex(t)), ...trades.filter((t) => !isActive(t))]
@@ -626,7 +656,7 @@
       const id = `${t.model}-${t.pid}`; const isOpen = state.open.has(id);
       return `<tr class="click" data-id="${id}">
           <td class="mono">${esc(t.pid)}</td>
-          <td><b>${esc(t.title)}</b><div class="muted small">${esc(t.asset_class || '')} · ${esc(t.tclass || '')}${flags ? ' · ' + flags : ''}</div></td>
+          <td><b>${esc(t.title)}</b><div class="muted small">${esc(t.asset_class || '')} · ${isDurable(t) ? '<b>durable</b> (3-month' + (t.meta?.horizon ? ', to ' + esc(t.meta.horizon) : '') + ')' : esc(t.tclass || '')}${flags ? ' · ' + flags : ''}</div></td>
           <td>${statusPill(t)}</td>
           <td class="num hide-sm">${esc((t.opened || '').slice(0, 10))}</td>
           <td class="num">${lvl(t.entry)}</td><td class="num">${lvl(t.stop)}</td><td class="num">${lvl(t.target)}</td>
@@ -636,12 +666,14 @@
           <td class="num ${cls(r)}"><b>${fmtR(r)}</b></td>
         </tr>${isOpen ? `<tr class="detail"><td colspan="11">${tradeDetail(t)}</td></tr>` : ''}`;
     }).join('');
-    $('#tradesBody').innerHTML = `<div class="tablewrap"><table class="grid"><thead><tr>
+    $('#tradesBody').innerHTML = `${chips}${trades.length ? '' : '<div class="card empty">No trades in this group.</div>'}<div class="tablewrap" ${trades.length ? '' : 'hidden'}><table class="grid"><thead><tr>
       <th>P</th><th>Trade</th><th>Status</th><th class="hide-sm">Opened</th><th>Entry</th><th>Stop</th><th>Target</th><th class="hide-sm">R:R</th><th class="hide-sm">p / EV</th><th>Mark</th><th>R</th>
       </tr></thead><tbody>${rows}</tbody></table></div>
       ${state.model === 'gemini' ? '<p class="note">Gemini book (Pxx tactical, Sxx 3-month structural), lifted from the Carbon edition each morning. Open trades: Gemini\'s levels (forwards and NDFs shifted to spot by the card\'s spot ref), R marked hourly with our own prices, not Gemini\'s. Closed P01-P18, S01 and S05: R as Gemini booked them. A trade the book stops listing for three days is closed at our last mark.</p>' : ''}
+      ${all.some((t) => t.tclass === 'macro') ? '<p class="note">Durable (Mnn): the three-month sleeve, carded by the Sunday task from the fundamentals base and loaded each week from its Drive file. Stop and target are judged on daily closes; R is the hourly mark where a Yahoo price exists, else the sleeve\'s own weekly mark. Never in the daily book\'s totals.</p>' : ''}
       <p class="note">Levels are exactly as carded and never edited except by a logged roll. R on open trades is the latest hourly mark; the book's official exits use daily closes (trade_book_spec), so an intraday touch is flagged, not booked.${anyCx ? ' · convexity: 1R = premium, R = model value' : ''}</p>`;
     bindRows();
+    document.querySelectorAll('#tfilterSeg button').forEach((b) => (b.onclick = () => { state.tfilter = b.dataset.f; store('tfilter', state.tfilter); state.open.clear(); renderEntered(data); }));
   }
 
   // A convexity row: Stop —, Target = strike or barrier and its distance, R = the model mark, next = cut · left n.
@@ -682,6 +714,9 @@
     return `<div class="dgrid">
       <div><h4>Why — thesis</h4><div>${esc(t.thesis || '—')}</div>
         <h4 style="margin-top:10px">Invalidation</h4><div>${esc(t.invalidation || '—')}</div>
+        ${t.tclass === 'macro' && meta.catalyst ? `<h4 style="margin-top:10px">Catalysts</h4><div>${esc(meta.catalyst)}</div>` : ''}
+        ${t.tclass === 'macro' && meta.why ? `<h4 style="margin-top:10px">How it closed</h4><div>${esc(meta.why)}</div>` : ''}
+        ${t.tclass === 'macro' && meta.against_daily ? `<h4 style="margin-top:10px">Against the daily book</h4><div>${esc(meta.against_daily)}</div>` : ''}
         ${t.structure ? `<h4 style="margin-top:10px">Real structure (unscored)</h4><div>${esc(t.structure)}</div>` : ''}
         ${twinHtml(t)}</div>
       <div><h4>Card</h4><div class="kv">

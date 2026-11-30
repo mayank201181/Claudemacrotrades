@@ -118,3 +118,4 @@ tr.detail td { background: var(--panel-2); }
 .visitors-t { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; }
 .visitors-t th, .visitors-t td { text-align: left; padding: 4px 8px; border-bottom: 1px solid var(--line); }
 button.link { background: none; border: 0; padding: 0; color: var(--accent, #2563eb); cursor: pointer; font: inherit; text-decoration: underline; }
+.filterseg { flex-wrap: wrap; margin: 0 0 10px; }
