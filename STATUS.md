@@ -889,8 +889,8 @@ a compliance view). Details in `docs/history.md`.
     M0.), an R multiple, a tested EV, entry/stop/target levels, or "the book", "carded", "the sleeve"; tags are kept so
     the HTML stays balanced; the signed-in view and `dash.digests` are untouched. Tested on a local Postgres and
     read-only on every stored Fable and Opus edition: 592 items carried a card id before, none after; about 3% of theme
-    text and 15-20% of lean text goes. WAITS ON THE OWNER: one paste of 026 in the SQL editor (sent 30 Nov); until then
-    the shared link still shows the cards. A new card-id prefix needs adding to the function.
+    text and 15-20% of lean text goes. LIVE: 026 pasted by the owner 30 Nov 02:51 UTC; checked on the live function for 27-30 Nov, both models: no card id,
+    R multiple or "the book" left, theme and 60-second counts unchanged. A new card-id prefix needs adding to the function.
     (i) GROK SHARE LINK (29 Nov, owner's ask): `/?view=grok&k=<same key as Themes>`, Grok feed family only, no Gmail id.
     `024_share_grok.sql` pasted by the owner 29 Nov 08:40 UTC (key_ok and grok_ok true); link tested live at phone width
     (ChatGPT, Crowding check and Grok Bot sources, every date, no sign-in). Rotating `share_themes_key` revokes Themes and Grok links together.
