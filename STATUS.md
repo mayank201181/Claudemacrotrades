@@ -860,6 +860,9 @@ a compliance view). Details in `docs/history.md`.
     dash.country_visitors (025_country_visitors.sql, pasted by the owner). Owner sees "Who opened the share link" under
     the Countries tab in his signed-in app (dash_country_visitors, allow-listed only). Not security: names are
     self-typed; clearing the browser asks again.
+    30 Nov (his ask): the same name box now guards the Themes and Grok share links too (asked once per device for all
+    three); those opens log as "<name> · Themes" / "<name> · Grok" on their own row (device id prefixed t/g), so no new
+    SQL. The owner list shows a Link column.
     (i) GROK SHARE LINK (29 Nov, owner's ask): `/?view=grok&k=<same key as Themes>`, Grok feed family only, no Gmail id.
     `024_share_grok.sql` pasted by the owner 29 Nov 08:40 UTC (key_ok and grok_ok true); link tested live at phone width
     (ChatGPT, Crowding check and Grok Bot sources, every date, no sign-in). Rotating `share_themes_key` revokes Themes and Grok links together.

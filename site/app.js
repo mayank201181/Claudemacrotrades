@@ -113,7 +113,10 @@
       dev = (window.crypto?.randomUUID ? crypto.randomUUID() : `${Math.random()}${Math.random()}`).replace(/[^0-9a-z]/gi, '').slice(0, 32);
       store('visitorDevice', dev);
     }
-    const log = (name) => sb.rpc('dash_country_visit', { p_name: name, p_device: dev }).then(() => {}, () => {});
+    // One log for all three share links: Countries rows keep the bare name; Themes and Grok opens are tagged
+    // " · Themes" / " · Grok" on their own row (device id prefixed), so no new table is needed.
+    const tag = SHARE === 'countries' ? '' : ` · ${SHARE === 'themes' ? 'Themes' : 'Grok'}`;
+    const log = (name) => sb.rpc('dash_country_visit', { p_name: name.slice(0, 50) + tag, p_device: (tag ? SHARE[0] : '') + dev }).then(() => {}, () => {});
     const show = (name) => { const t = $('#visitorTag'); t.textContent = name; t.title = `Opened as ${name}`; t.hidden = false; };
     const saved = (store('visitorName') || '').trim();
     if (saved) { show(saved); log(saved); return Promise.resolve(); }
@@ -132,7 +135,7 @@
   }
   async function bootShare() {
     $('#login').hidden = true; $('#app').hidden = false;
-    if (SHARE === 'countries') await nameGate();
+    await nameGate();
     document.body.classList.add('share');
     document.querySelectorAll('#mainTabs button').forEach((b) => { b.hidden = b.dataset.tab !== SHARE; });
     document.querySelectorAll('#modelSeg button').forEach((b) => { if (b.dataset.model === 'gemini') b.hidden = true; });
@@ -209,9 +212,10 @@
     try { list = await sb.rpc('dash_country_visitors').then((r) => { if (r.error) throw r.error; return r.data; }); } catch { box.innerHTML = ''; return; }
     if (state.tab !== 'countries') return;
     const when = (t) => new Date(t).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
-    box.innerHTML = `<details class="card visitors"><summary>Who opened the share link <span class="muted small">(${list.length} ${list.length === 1 ? 'name' : 'names'})</span></summary>
-      ${list.length ? `<table class="visitors-t"><thead><tr><th>Name</th><th>Last opened</th><th>First</th><th>Visits</th></tr></thead><tbody>${list.map((v) => `<tr><td>${esc(v.name)}</td><td>${when(v.last)}</td><td>${when(v.first)}</td><td>${v.visits}</td></tr>`).join('')}</tbody></table>` : '<p class="muted small">Nobody yet.</p>'}
-      <p class="muted small">Names are typed by visitors, not checked. Link: ${esc(location.origin)}/?view=countries</p></details>`;
+    const split = (nm) => { const m = String(nm).match(/^(.*) · (Themes|Grok)$/); return m ? [m[1], m[2]] : [nm, 'Countries']; };
+    box.innerHTML = `<details class="card visitors"><summary>Who opened the share links <span class="muted small">(${list.length} ${list.length === 1 ? 'entry' : 'entries'})</span></summary>
+      ${list.length ? `<table class="visitors-t"><thead><tr><th>Name</th><th>Link</th><th>Last opened</th><th>First</th><th>Visits</th></tr></thead><tbody>${list.map((v) => { const [nm, ln] = split(v.name); return `<tr><td>${esc(nm)}</td><td>${ln}</td><td>${when(v.last)}</td><td>${when(v.first)}</td><td>${v.visits}</td></tr>`; }).join('')}</tbody></table>` : '<p class="muted small">Nobody yet.</p>'}
+      <p class="muted small">Names are typed by visitors, not checked. Covers the Countries, Themes and Grok share links.</p></details>`;
   }
   function render() {
     if (state.tab !== 'countries') $('#visitorsBox').innerHTML = '';
