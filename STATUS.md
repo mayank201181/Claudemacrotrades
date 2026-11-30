@@ -891,6 +891,16 @@ a compliance view). Details in `docs/history.md`.
     read-only on every stored Fable and Opus edition: 592 items carried a card id before, none after; about 3% of theme
     text and 15-20% of lean text goes. LIVE: 026 pasted by the owner 30 Nov 02:51 UTC; checked on the live function for 27-30 Nov, both models: no card id,
     R multiple or "the book" left, theme and 60-second counts unchanged. A new card-id prefix needs adding to the function.
+    (t) REFRESH TIMING AND A36 (30 Nov, owner's ask): GitHub fired one scheduled `countries` run a day on 29 and 30 Nov,
+    about 5 hours late (page refreshed near 11:00 SGT, not 05:40). PR #187 adds entries at 01:17, 12:23 and 16:47 SGT
+    and asks a 403 again after 20 s. The 16:04 SGT scheduled run did fire. The in-run 403 retry did NOT help: the same
+    hosts refuse the GitHub runner all day on some days (www.imf.org 80 lines, all low-frequency; psa.gov.ph 12,
+    rbnz 16, ndc.gov.tw 8, bsp 4, statcan 8, krx 2); they answered on 29 Nov. About 33 retained lines are "upstream
+    date went backwards", kept on purpose. ASTRA A36 (`astra_tasks/A36_national_feeds_for_withheld_lines.md`, sent
+    30 Nov 15:48 SGT in the A29 chat): national publisher feeds for the 118 withheld lines, Tier 1 the headline
+    ones, Tier 3 other official endpoints for the refusing hosts; a feed passes only if its last three values match
+    the publisher's release page. OPEN: verify and merge A36 when it lands (zip `astra_A36_national_feeds.zip` or
+    `astra_A36_tier1.zip` on Drive).
     (i) GROK SHARE LINK (29 Nov, owner's ask): `/?view=grok&k=<same key as Themes>`, Grok feed family only, no Gmail id.
     `024_share_grok.sql` pasted by the owner 29 Nov 08:40 UTC (key_ok and grok_ok true); link tested live at phone width
     (ChatGPT, Crowding check and Grok Bot sources, every date, no sign-in). Rotating `share_themes_key` revokes Themes and Grok links together.
