@@ -276,10 +276,15 @@ def refresh(rows,previous,cutoff,workers,raw,requested_on):
         except Exception as e:errors[k]=str(e)
     known={**base,**details};last_batch=get_batches(set(finals.values())-set(known),workers,raw);known.update(last_batch)
     output={}; pts={}; prior=previous.get('series',{})
+    cf=ROOT/'source_changed.csv'
+    changed={(w['country'],w['indicator']):w['since_utc'] for w in csv.DictReader(cf.open(encoding='utf-8'))} if cf.exists() else {}
     for r in sorted(rows,key=spec):
         k=(r['country'],r['indicator']); code='/'.join(k)
         body,meta=known[finals.get(k) or resolved.get(k) or spec(r)]
         last=prior.get(code) or {}
+        # A line whose source was replaced starts clean: the old source's value is never carried under the new one,
+        # and its date never blocks the new one (30 Nov 2026: five A36 lines showed the old aggregator value).
+        if (last.get('module') and last['module']!=r['module']) or last.get('last_success_utc','')<changed.get(k,''): last={}
         try:
             if k in errors or meta.get('error'):raise ValueError(errors.get(k) or meta['error'])
             data=modules[r['module']].parse(body,{**r,'indicator':r.get('parser_indicator') or r['indicator']})
@@ -298,7 +303,7 @@ def refresh(rows,previous,cutoff,workers,raw,requested_on):
                 source=(finals.get(k) or resolved.get(k) or spec(r))[1]
                 if not accepted_date_correction(code,last,out,source):
                     raise ValueError('Upstream observation date went backwards')
-            out.update(state='ok',last_success_utc=meta['fetch_utc'])
+            out.update(state='ok',last_success_utc=meta['fetch_utc'],module=r['module'])
         except Exception as e:
             out=dict(last);out.update(state='retained' if last.get('observation_date') else 'unavailable',error=str(e))
         # A retained line keeps the unit it was computed in, so an old raw level is never shown under a new y/y unit.
