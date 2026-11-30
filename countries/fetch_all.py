@@ -308,11 +308,16 @@ def refresh(rows,previous,cutoff,workers,raw,requested_on):
     splice(rows,output,pts,cutoff)
     # Desk lines computed from the lines above (29 Nov 2026 review); a line that cannot be computed today keeps its last value.
     adjustments={(r['country'],r['indicator']):r.get('adjustment','') for r in rows}
-    made=derive.derive(pts,sorted({r['country'] for r in rows}),adjustments)
-    HIST.clear(); HIST.update(pts); HIST.update(made)
+    # Withheld lines (withheld.csv: wrong or unverified series) feed no desk line and get no public history file.
+    wf=ROOT/'withheld.csv'
+    held={(w['country'],w['indicator']) for w in csv.DictReader(wf.open(encoding='utf-8'))} if wf.exists() else set()
+    shown={k:v for k,v in pts.items() if k not in held}
+    made=derive.derive(shown,sorted({r['country'] for r in rows}),adjustments)
+    HIST.clear(); HIST.update(shown); HIST.update(made)
     for c in sorted({r['country'] for r in rows}):
         for ind,block,freq,unit,note in derive.DERIVED:
             code=c+'/'+ind; last=prior.get(code) or {}
+            unit=derive.UNITS.get((c,ind),unit)
             row=dict(country=c,indicator=ind,frequency=freq,unit=unit)
             if (c,ind) in made:
                 out=metrics(made[(c,ind)],row); out.update(state='ok',last_success_utc=requested_on)

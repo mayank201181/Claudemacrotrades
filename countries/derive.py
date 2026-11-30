@@ -35,6 +35,8 @@ for _i in ('air_passengers capital_goods_output car_sales construction_output co
 LEVEL_TRANSFORMS.update(port_throughput='yoy28', seaborne_freight_estimate='yoy28')
 # Korea's 10- and 20-day cumulative exports: same cut-off date a year earlier (two prints a month).
 LEVEL_TRANSFORMS.update(early_exports_10d='yoyd', early_exports_20d='yoyd')
+# Audit 30 Nov 2026: investment in currency units and total hours worked are trending levels too.
+LEVEL_TRANSFORMS.update(capex='yoy', hours_worked='yoy')
 UNIT_TEXT = {'yoy': '% y/y', 'yoy28': '% y/y, 28-day mean', 'yoyd': '% y/y, same cut-off date', 'pct3m': '% change over 3 months'}
 
 
@@ -46,6 +48,8 @@ def is_level(unit):
 def planned(row):
     """The transform this row will get, or None."""
     t = LEVEL_TRANSFORMS.get(row['indicator'])
+    if row['indicator'] == 'hours_worked' and 'weekly' in (row['unit'] or '').lower():
+        return None  # mean weekly hours per person is a rate, not a trending total
     return t if t and is_level(row['unit']) else None
 
 
@@ -63,12 +67,19 @@ def _near(points_by_date, target, tol):
     return best
 
 
+def _positive(pts):
+    """A % change only means something on a series that is always above zero. A flow that changes sign (change in
+    inventories, net employment change) gave -13,380% y/y on the page (audit, 30 Nov 2026): such a series gets no
+    transform, and slim.py then leaves the raw level out."""
+    return all(v > 0 for _, v in pts)
+
+
 def yoy(points, frequency, window=7, by_date=False):
     """% change on the same period a year earlier. Monthly/quarterly/annual match on calendar month;
     weekly matches 52 weeks back (±3 days); daily is smoothed to a 7-observation mean first."""
     f = frequency.lower()
     pts = [(_d(d), float(v)) for d, v in points if isinstance(v, (int, float))]
-    if not pts:
+    if not pts or not _positive(pts):
         return []
     out = []
     if by_date:
@@ -105,6 +116,8 @@ def yoy(points, frequency, window=7, by_date=False):
 
 def pct3m(points, frequency):
     pts = [(_d(d), float(v)) for d, v in points if isinstance(v, (int, float))]
+    if not _positive(pts):
+        return []
     by = {(d.year, d.month): v for d, v in pts}
     out = []
     for d, v in pts:
@@ -208,6 +221,8 @@ DERIVED = [
 
 
 EURO = {'Germany', 'France', 'Italy', 'Spain'}
+# Unit text for a derived line that differs from the DERIVED default, filled by derive() (e.g. headline CPI used).
+UNITS = {}
 
 
 def derive(pts, countries, adjustments):
@@ -218,7 +233,12 @@ def derive(pts, countries, adjustments):
     for c in countries:
         # Euro members run on the ECB rate.
         pol = _ser(pts.get((c, 'policy_rate'), [])) or (_ser(pts.get(('Euro area', 'policy_rate'), [])) if c in EURO else [])
-        core = _ser(pts.get((c, 'core_cpi_yoy'), [])) or _ser(pts.get((c, 'cpi_yoy'), []))
+        core = _ser(pts.get((c, 'core_cpi_yoy'), []))
+        if not core:
+            core = _ser(pts.get((c, 'cpi_yoy'), []))
+            UNITS[(c, 'real_policy_rate')] = 'pp, policy rate less headline CPI y/y (no core series)'
+        else:
+            UNITS.pop((c, 'real_policy_rate'), None)
         y2 = _ser(pts.get((c, 'yield_2y'), []))
         y10 = _ser(pts.get((c, 'yield_10y'), []))
         if pol and core:

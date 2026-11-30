@@ -1,1 +1,119 @@
 country,indicator,since,reason
+Australia,building_permits,2026-11-30,Publisher check (A35): aggregator and national publisher disagree by more than rounding and the gap is unexplained
+Australia,business_confidence,2026-11-30,Audit 30 Nov 2026: OECD composite confidence reading could not be matched to the national survey headline
+Australia,capacity_utilisation,2026-11-30,"Audit 30 Nov 2026: OECD series is a survey balance (-10), not a capacity utilisation rate (76%)"
+Australia,construction_output,2026-11-30,Publisher check (A35): aggregator and national publisher disagree by more than rounding and the gap is unexplained
+Australia,core_cpi_mom,2026-11-30,Publisher check (A35): the aggregator carries a different definition from the national headline; no verified national feed yet
+Australia,core_cpi_yoy,2026-11-30,Publisher check (A35): the aggregator carries a different definition from the national headline; no verified national feed yet
+Australia,hourly_earnings,2026-11-30,Publisher check (A35): the aggregator carries a different definition from the national headline; no verified national feed yet
+Australia,industrial_production,2026-11-30,Publisher check (A35): the aggregator carries a different definition from the national headline; no verified national feed yet
+Australia,manufacturing_confidence,2026-11-30,Audit 30 Nov 2026: OECD composite confidence reading could not be matched to the national survey headline
+Australia,narrow_money_yoy,2026-11-30,Publisher check (A35): aggregator and national publisher disagree by more than rounding and the gap is unexplained
+Australia,oecd_broad_money_yoy,2026-11-30,Publisher check (A35): aggregator and national publisher disagree by more than rounding and the gap is unexplained
+Australia,short_term_external_debt_usd,2026-11-30,Publisher check (A35): aggregator and national publisher disagree by more than rounding and the gap is unexplained
+Australia,wages,2026-11-30,Publisher check (A35): the aggregator carries a different definition from the national headline; no verified national feed yet
+Brazil,broad_money_yoy,2026-11-30,Publisher check (A35): the aggregator carries a different definition from the national headline; no verified national feed yet
+Brazil,business_confidence,2026-11-30,Audit 30 Nov 2026: OECD composite confidence reading could not be matched to the national survey headline
+Brazil,manufacturing_confidence,2026-11-30,Audit 30 Nov 2026: OECD composite confidence reading could not be matched to the national survey headline
+Brazil,narrow_money_yoy,2026-11-30,Publisher check (A35): aggregator and national publisher disagree by more than rounding and the gap is unexplained
+Brazil,npl_ratio,2026-11-30,Publisher check (A35): aggregator and national publisher disagree by more than rounding and the gap is unexplained
+Brazil,oecd_broad_money_yoy,2026-11-30,Publisher check (A35): aggregator and national publisher disagree by more than rounding and the gap is unexplained
+Brazil,portfolio_bop,2026-11-30,Publisher check (A35): aggregator and national publisher disagree by more than rounding and the gap is unexplained
+Brazil,trade_balance,2026-11-30,Publisher check (A35): the aggregator carries a different definition from the national headline; no verified national feed yet
+Canada,business_confidence,2026-11-30,Audit 30 Nov 2026: OECD composite confidence reading could not be matched to the national survey headline
+Canada,current_account,2026-11-30,Publisher check (A35): aggregator and national publisher disagree by more than rounding and the gap is unexplained
+Canada,hourly_earnings,2026-11-30,"Audit 30 Nov 2026: OECD manufacturing hourly earnings (0.3% y/y), not economy-wide wage growth (3.3%)"
+Canada,hourly_earnings_all,2026-11-30,Publisher check (A35): the aggregator carries a different definition from the national headline; no verified national feed yet
+Canada,industrial_production,2026-11-30,Publisher check (A35): aggregator and national publisher disagree by more than rounding and the gap is unexplained
+Canada,manufacturing_confidence,2026-11-30,Audit 30 Nov 2026: OECD composite confidence reading could not be matched to the national survey headline
+Canada,wages,2026-11-30,"Audit 30 Nov 2026: manufacturing hourly earnings index (-0.1% y/y), not economy-wide wage growth (3.3%)"
+China,business_confidence,2026-11-30,Audit 30 Nov 2026: OECD composite confidence reading could not be matched to the national survey headline
+China,construction_output,2026-11-30,Audit 30 Nov 2026: OECD index shows -38% y/y; no national series found that matches it
+China,manufacturing_confidence,2026-11-30,Audit 30 Nov 2026: OECD composite confidence reading could not be matched to the national survey headline
+China,narrow_money_yoy,2026-11-30,Publisher check (A35): the aggregator carries a different definition from the national headline; no verified national feed yet
+China,oecd_broad_money_yoy,2026-11-30,Publisher check (A35): the aggregator carries a different definition from the national headline; no verified national feed yet
+Euro area,capacity_utilisation,2026-11-30,Publisher check (A35): the aggregator carries a different definition from the national headline; no verified national feed yet
+Euro area,employment_change,2026-11-30,Publisher check (A35): aggregator and national publisher disagree by more than rounding and the gap is unexplained
+France,hourly_earnings,2026-11-30,Audit 30 Nov 2026: OECD hourly earnings 0.7% y/y (Q1) against 1.7% published; eight months old
+France,hours_worked,2026-11-30,Publisher check (A35): the aggregator carries a different definition from the national headline; no verified national feed yet
+France,npl_ratio,2026-11-30,Publisher check (A35): aggregator and national publisher disagree by more than rounding and the gap is unexplained
+Germany,employment_change,2026-11-30,Publisher check (A35): the aggregator carries a different definition from the national headline; no verified national feed yet
+India,business_confidence,2026-11-30,Audit 30 Nov 2026: OECD composite confidence reading could not be matched to the national survey headline
+India,capacity_utilisation,2026-11-30,"Audit 30 Nov 2026: OECD series is a survey balance (19.7), not the RBI capacity utilisation rate (75%)"
+India,capex,2026-11-30,"Publisher check (A35): aggregator series is not on the national seasonal-adjustment basis, so the period change is not the published one"
+India,consumer_confidence,2026-11-30,Audit 30 Nov 2026: OECD reading 32 cannot be matched to the RBI survey (96.5)
+India,household_consumption,2026-11-30,"Publisher check (A35): aggregator series is not on the national seasonal-adjustment basis, so the period change is not the published one"
+India,inventories,2026-11-30,"Publisher check (A35): aggregator series is not on the national seasonal-adjustment basis, so the period change is not the published one"
+India,manufacturing_confidence,2026-11-30,Audit 30 Nov 2026: OECD composite confidence reading could not be matched to the national survey headline
+India,narrow_money_yoy,2026-11-30,Publisher check (A35): aggregator and national publisher disagree by more than rounding and the gap is unexplained
+India,oecd_broad_money_yoy,2026-11-30,Publisher check (A35): the aggregator carries a different definition from the national headline; no verified national feed yet
+Indonesia,business_confidence,2026-11-30,Audit 30 Nov 2026: OECD composite confidence reading could not be matched to the national survey headline
+Indonesia,capex,2026-11-30,"Publisher check (A35): aggregator series is not on the national seasonal-adjustment basis, so the period change is not the published one"
+Indonesia,household_consumption,2026-11-30,"Publisher check (A35): aggregator series is not on the national seasonal-adjustment basis, so the period change is not the published one"
+Indonesia,manufacturing_confidence,2026-11-30,Audit 30 Nov 2026: OECD composite confidence reading could not be matched to the national survey headline
+Indonesia,short_term_external_debt_usd,2026-11-30,Publisher check (A35): aggregator and national publisher disagree by more than rounding and the gap is unexplained
+Italy,employment_change,2026-11-30,Publisher check (A35): aggregator and national publisher disagree by more than rounding and the gap is unexplained
+Japan,broad_money_yoy,2026-11-30,Publisher check (A35): aggregator and national publisher disagree by more than rounding and the gap is unexplained
+Japan,business_confidence,2026-11-30,Audit 30 Nov 2026: OECD composite confidence reading could not be matched to the national survey headline
+Japan,capacity_utilisation,2026-11-30,"Audit 30 Nov 2026: OECD series is a survey balance (4), not a capacity utilisation rate"
+Japan,hourly_earnings,2026-11-30,Publisher check (A35): the aggregator carries a different definition from the national headline; no verified national feed yet
+Japan,hourly_earnings_all,2026-11-30,Publisher check (A35): the aggregator carries a different definition from the national headline; no verified national feed yet
+Japan,manufacturing_confidence,2026-11-30,Audit 30 Nov 2026: OECD composite confidence reading could not be matched to the national survey headline
+Japan,real_retail_sales,2026-11-30,Publisher check (A35): the aggregator carries a different definition from the national headline; no verified national feed yet
+Japan,retail_sales,2026-11-30,Publisher check (A35): the aggregator carries a different definition from the national headline; no verified national feed yet
+Japan,wages,2026-11-30,Publisher check (A35): the aggregator carries a different definition from the national headline; no verified national feed yet
+Mexico,broad_money_yoy,2026-11-30,Publisher check (A35): the aggregator carries a different definition from the national headline; no verified national feed yet
+Mexico,employment_change,2026-11-30,"Publisher check (A35): aggregator series is not on the national seasonal-adjustment basis, so the period change is not the published one"
+Mexico,hourly_earnings,2026-11-30,Publisher check (A35): the aggregator carries a different definition from the national headline; no verified national feed yet
+Mexico,manufacturing_confidence,2026-11-30,Audit 30 Nov 2026: OECD composite confidence reading could not be matched to the national survey headline
+Mexico,real_retail_sales,2026-11-30,Publisher check (A35): aggregator and national publisher disagree by more than rounding and the gap is unexplained
+Mexico,wages,2026-11-30,Publisher check (A35): the aggregator carries a different definition from the national headline; no verified national feed yet
+New Zealand,business_confidence,2026-11-30,Audit 30 Nov 2026: OECD composite confidence reading could not be matched to the national survey headline
+New Zealand,compensation_per_employee,2026-11-30,Publisher check (A35): the aggregator carries a different definition from the national headline; no verified national feed yet
+New Zealand,hourly_earnings,2026-11-30,Publisher check (A35): aggregator and national publisher disagree by more than rounding and the gap is unexplained
+New Zealand,hourly_earnings_all,2026-11-30,Publisher check (A35): the aggregator carries a different definition from the national headline; no verified national feed yet
+New Zealand,industrial_production,2026-11-30,Publisher check (A35): the aggregator carries a different definition from the national headline; no verified national feed yet
+New Zealand,lending_rate,2026-11-30,Audit 30 Nov 2026: IMF series shows 0.0 and stopped in May 2025
+New Zealand,manufacturing_confidence,2026-11-30,Audit 30 Nov 2026: OECD composite confidence reading could not be matched to the national survey headline
+New Zealand,real_gdp_qoq,2026-11-30,Audit 30 Nov 2026: OECD line 0.36% q/q against Stats NZ headline 0.2% (Q2 2026); OECD carries a different GDP measure
+New Zealand,real_gdp_yoy,2026-11-30,Audit 30 Nov 2026: OECD line 3.0% y/y against Stats NZ headline 2.6% (Q2 2026); OECD carries a different GDP measure
+New Zealand,unit_labour_costs,2026-11-30,Publisher check (A35): the aggregator carries a different definition from the national headline; no verified national feed yet
+New Zealand,wages,2026-11-30,Audit 30 Nov 2026: OECD hourly earnings 2.9% y/y against Stats NZ labour cost index 2.0%
+South Africa,current_account,2026-11-30,Publisher check (A35): aggregator and national publisher disagree by more than rounding and the gap is unexplained
+South Africa,employment_change,2026-11-30,"Publisher check (A35): aggregator series is not on the national seasonal-adjustment basis, so the period change is not the published one"
+South Korea,broad_money_yoy,2026-11-30,Publisher check (A35): the aggregator carries a different definition from the national headline; no verified national feed yet
+South Korea,business_confidence,2026-11-30,Audit 30 Nov 2026: OECD composite confidence reading could not be matched to the national survey headline
+South Korea,capex,2026-11-30,Publisher check (A35): aggregator and national publisher disagree by more than rounding and the gap is unexplained
+South Korea,employment_change,2026-11-30,Publisher check (A35): aggregator and national publisher disagree by more than rounding and the gap is unexplained
+South Korea,hourly_earnings,2026-11-30,"Audit 30 Nov 2026: OECD manufacturing hourly earnings, eight months old and -2.8% y/y; not the national wage series"
+South Korea,household_consumption,2026-11-30,Publisher check (A35): aggregator and national publisher disagree by more than rounding and the gap is unexplained
+South Korea,manufacturing_confidence,2026-11-30,Audit 30 Nov 2026: OECD composite confidence reading could not be matched to the national survey headline
+South Korea,narrow_money_yoy,2026-11-30,Publisher check (A35): aggregator and national publisher disagree by more than rounding and the gap is unexplained
+South Korea,oecd_broad_money_yoy,2026-11-30,Publisher check (A35): aggregator and national publisher disagree by more than rounding and the gap is unexplained
+South Korea,wages,2026-11-30,"Audit 30 Nov 2026: OECD manufacturing hourly earnings, eight months old and -2.8% y/y; not the national wage series"
+Spain,employment_change,2026-11-30,Publisher check (A35): aggregator and national publisher disagree by more than rounding and the gap is unexplained
+Spain,hours_worked,2026-11-30,Publisher check (A35): the aggregator carries a different definition from the national headline; no verified national feed yet
+Switzerland,business_confidence,2026-11-30,Audit 30 Nov 2026: OECD composite confidence reading could not be matched to the national survey headline
+Switzerland,employment,2026-11-30,Publisher check (A35): the aggregator carries a different definition from the national headline; no verified national feed yet
+Switzerland,employment_change,2026-11-30,Publisher check (A35): the aggregator carries a different definition from the national headline; no verified national feed yet
+Switzerland,exports,2026-11-30,Publisher check (A35): the aggregator carries a different definition from the national headline; no verified national feed yet
+Switzerland,industrial_production,2026-11-30,Audit 30 Nov 2026: -4.3% y/y here against +0.8% published for Q3 2026
+Switzerland,manufacturing_confidence,2026-11-30,Audit 30 Nov 2026: OECD composite confidence reading could not be matched to the national survey headline
+Switzerland,real_gdp_qoq,2026-11-30,"Audit 30 Nov 2026: OECD line is not adjusted for sport events; SECO headline is (Q3 2026: -0.02% here, +0.2% headline)"
+Switzerland,real_gdp_yoy,2026-11-30,"Audit 30 Nov 2026: OECD line is not adjusted for sport events; SECO headline is (Q2 2026: 2.6% here, 2.3% headline)"
+Switzerland,trade_balance,2026-11-30,Publisher check (A35): aggregator and national publisher disagree by more than rounding and the gap is unexplained
+Taiwan,imf_budget_balance_next_year,2026-11-30,Audit 30 Nov 2026: the IMF file repeats the 2025 figure for every later year; not a forecast
+Taiwan,imf_budget_balance_this_year,2026-11-30,Audit 30 Nov 2026: the IMF file repeats the 2025 figure for every later year; not a forecast
+Thailand,exports_to_china_share,2026-11-30,Publisher check (A35): aggregator and national publisher disagree by more than rounding and the gap is unexplained
+Thailand,hours_worked,2026-11-30,Publisher check (A35): aggregator and national publisher disagree by more than rounding and the gap is unexplained
+Thailand,monthly_earnings,2026-11-30,Publisher check (A35): aggregator and national publisher disagree by more than rounding and the gap is unexplained
+Thailand,short_term_external_debt_usd,2026-11-30,Publisher check (A35): aggregator and national publisher disagree by more than rounding and the gap is unexplained
+United Kingdom,business_confidence,2026-11-30,Audit 30 Nov 2026: OECD composite confidence reading could not be matched to the national survey headline
+United Kingdom,consumer_confidence,2026-11-30,Audit 30 Nov 2026: OECD reading -17.75 against GfK -24 for October; different survey
+United Kingdom,fx_reserves,2026-11-30,Publisher check (A35): aggregator and national publisher disagree by more than rounding and the gap is unexplained
+United Kingdom,hourly_earnings,2026-11-30,Audit 30 Nov 2026: OECD manufacturing hourly earnings 2.4% y/y against ONS average weekly earnings 3.6% (shown as wages)
+United Kingdom,hours_worked,2026-11-30,Publisher check (A35): aggregator and national publisher disagree by more than rounding and the gap is unexplained
+United Kingdom,manufacturing_confidence,2026-11-30,Audit 30 Nov 2026: OECD composite confidence reading could not be matched to the national survey headline
+United Kingdom,trade_balance,2026-11-30,Audit 30 Nov 2026: IMF customs goods balance (exports f.o.b. less imports c.i.f.) of -USD 50bn a month is not the ONS trade balance (-GBP 5bn)
+United States,capex,2026-11-30,Publisher check (A35): aggregator and national publisher disagree by more than rounding and the gap is unexplained
+United States,consumer_confidence,2026-11-30,Audit 30 Nov 2026: OECD reading 51.65 dated October against University of Michigan 48 for October; dating or definition unclear

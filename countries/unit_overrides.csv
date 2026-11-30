@@ -1,0 +1,20 @@
+country,indicator,unit
+Canada,trade_balance,"USD, customs basis (the Statistics Canada headline is on a balance-of-payments basis)"
+Switzerland,unemployment,"% of labour force, ILO definition (the SECO registered rate is lower)"
+United States,policy_rate,"% p.a., midpoint of the target range"
+United States,rates_curve_policy_rate,"% p.a., midpoint of the target range"
+Euro area,policy_rate,"% p.a., ECB deposit facility rate"
+Euro area,rates_curve_policy_rate,"% p.a., ECB deposit facility rate"
+Euro area,yield_10y,"% p.a., ECB AAA-rated euro area curve"
+Euro area,rates_curve_yield_10y,"% p.a., ECB AAA-rated euro area curve"
+China,pmi,"NBS official manufacturing PMI, diffusion index"
+China,consumer_confidence,index (NBS consumer confidence)
+Brazil,consumer_confidence,index (FGV consumer confidence)
+New Zealand,consumer_confidence,index (Westpac consumer confidence)
+Japan,consumer_confidence,index (Cabinet Office consumer confidence)
+Australia,consumer_confidence,index less 100 (Westpac-Melbourne Institute)
+South Korea,consumer_confidence,index less 100 (Bank of Korea CCSI)
+South Africa,business_confidence,"index, 0 to 100 (BER business confidence)"
+South Africa,manufacturing_confidence,"index, 0 to 100 (BER business confidence)"
+United States,business_confidence,ISM manufacturing PMI as a balance (2 x (PMI - 50))
+United States,manufacturing_confidence,ISM manufacturing PMI as a balance (2 x (PMI - 50))
