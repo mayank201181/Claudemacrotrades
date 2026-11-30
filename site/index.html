@@ -25,10 +25,20 @@
   </form>
 </div>
 
+<div id="nameGate" class="login" hidden>
+  <form id="nameForm" class="card login-card">
+    <h1>Macro Desk · Countries</h1>
+    <p class="muted">Enter your name to open the dashboard. You'll only be asked once on this device.</p>
+    <label>Your name <input id="visitorName" maxlength="60" autocomplete="name" required></label>
+    <div class="row"><button type="submit" class="primary">Open</button></div>
+  </form>
+</div>
+
 <div id="app" hidden>
   <header class="topbar">
     <div id="alertBar" class="alertbar" role="alert" hidden></div>
     <div class="brand">Macro Desk</div>
+    <span id="visitorTag" class="visitor-tag" hidden></span>
     <nav class="tabs" id="mainTabs">
       <button data-tab="themes" class="active">Themes</button>
       <button data-tab="trades">Trades</button>
@@ -79,6 +89,7 @@
 
     <section id="view-scores" hidden>
       <div id="scoresBody"></div>
+      <div id="visitorsBox"></div>
     </section>
 
     <section id="view-trades" hidden>

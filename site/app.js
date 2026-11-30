@@ -105,8 +105,34 @@
     }
     syncChrome(); render();
   }
+  // Countries share link: a visitor types a name once per device (no password); the name shows top left
+  // and each open is logged for the owner (dash_country_visit). Not security, just who is looking.
+  function nameGate() {
+    let dev = store('visitorDevice');
+    if (!dev || dev.length < 16) {
+      dev = (window.crypto?.randomUUID ? crypto.randomUUID() : `${Math.random()}${Math.random()}`).replace(/[^0-9a-z]/gi, '').slice(0, 32);
+      store('visitorDevice', dev);
+    }
+    const log = (name) => sb.rpc('dash_country_visit', { p_name: name, p_device: dev }).then(() => {}, () => {});
+    const show = (name) => { const t = $('#visitorTag'); t.textContent = name; t.title = `Opened as ${name}`; t.hidden = false; };
+    const saved = (store('visitorName') || '').trim();
+    if (saved) { show(saved); log(saved); return Promise.resolve(); }
+    $('#app').hidden = true; $('#nameGate').hidden = false;
+    setTimeout(() => $('#visitorName').focus(), 50);
+    return new Promise((resolve) => {
+      $('#nameForm').onsubmit = (e) => {
+        e.preventDefault();
+        const name = $('#visitorName').value.replace(/\s+/g, ' ').trim().slice(0, 60);
+        if (!name) return;
+        store('visitorName', name);
+        $('#nameGate').hidden = true; $('#app').hidden = false;
+        show(name); log(name); resolve();
+      };
+    });
+  }
   async function bootShare() {
     $('#login').hidden = true; $('#app').hidden = false;
+    if (SHARE === 'countries') await nameGate();
     document.body.classList.add('share');
     document.querySelectorAll('#mainTabs button').forEach((b) => { b.hidden = b.dataset.tab !== SHARE; });
     document.querySelectorAll('#modelSeg button').forEach((b) => { if (b.dataset.model === 'gemini') b.hidden = true; });
@@ -175,7 +201,20 @@
   document.querySelectorAll('#modelSeg button').forEach((b) => (b.onclick = () => { state.model = b.dataset.model; if (!SHARE) store('model', state.model); state.date = null; state.open.clear(); syncChrome(); render(); }));
   document.querySelectorAll('#tradeSeg button').forEach((b) => (b.onclick = () => { state.sub = b.dataset.sub; store('sub', state.sub); state.open.clear(); syncChrome(); render(); }));
 
+  // Owner view only: who opened the Countries share link (names typed at the name box, newest first).
+  async function visitors() {
+    const box = $('#visitorsBox');
+    if (SHARE) { box.innerHTML = ''; return; }
+    let list;
+    try { list = await sb.rpc('dash_country_visitors').then((r) => { if (r.error) throw r.error; return r.data; }); } catch { box.innerHTML = ''; return; }
+    if (state.tab !== 'countries') return;
+    const when = (t) => new Date(t).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+    box.innerHTML = `<details class="card visitors"><summary>Who opened the share link <span class="muted small">(${list.length} ${list.length === 1 ? 'name' : 'names'})</span></summary>
+      ${list.length ? `<table class="visitors-t"><thead><tr><th>Name</th><th>Last opened</th><th>First</th><th>Visits</th></tr></thead><tbody>${list.map((v) => `<tr><td>${esc(v.name)}</td><td>${when(v.last)}</td><td>${when(v.first)}</td><td>${v.visits}</td></tr>`).join('')}</tbody></table>` : '<p class="muted small">Nobody yet.</p>'}
+      <p class="muted small">Names are typed by visitors, not checked. Link: ${esc(location.origin)}/?view=countries</p></details>`;
+  }
   function render() {
+    if (state.tab !== 'countries') $('#visitorsBox').innerHTML = '';
     const ft = feedTab();
     if (ft) return renderFeed(ft);
     if (SCORES[state.tab]) return renderScores(state.tab);
@@ -186,7 +225,7 @@
     // Drivers lives in drivers.js and draws into the same panel.
     if (state.tab === 'drivers') return window.MacroDeskDrivers.render($('#scoresBody'), { rpc, esc, store, active: () => state.tab === 'drivers' });
     // Countries lives in countries.js (public official data from the countries-data branch, no database call).
-    if (state.tab === 'countries') return window.MacroDeskCountries.render($('#scoresBody'), { esc, store, active: () => state.tab === 'countries' });
+    if (state.tab === 'countries') { visitors(); return window.MacroDeskCountries.render($('#scoresBody'), { esc, store, active: () => state.tab === 'countries' }); }
     return state.tab === 'themes' ? renderThemes() : renderTrades();
   }
 
