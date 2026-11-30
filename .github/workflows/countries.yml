@@ -1,4 +1,4 @@
-# Countries page data: Astra A29's fetch of free official sources for 20 economies, once a day.
+# Countries page data: Astra A29's fetch of free official sources for 20 economies, each morning with same-day retries.
 # Writes snapshot.json (full state, the next run's --previous) and countries.json (what the app shows) to the
 # branch countries-data, replaced each run (one commit, no history). The app reads countries.json from raw.githubusercontent.com.
 name: countries
@@ -7,6 +7,11 @@ on:
     - cron: '40 21 * * *'   # 05:40 SGT
     - cron: '52 22 * * *'   # 06:52 SGT backup: GitHub delayed the 28 Nov 21:40Z run by 5 h
     - cron: '13 0 * * *'    # 08:13 SGT backup
+    # GitHub fired only one scheduled run a day on 29 and 30 Nov 2026, about 5 hours late (10:36 and 10:55 SGT).
+    # An early entry so a late start still lands before the morning, and two same-day retries for sources that refused.
+    - cron: '17 17 * * *'   # 01:17 SGT early entry
+    - cron: '23 4 * * *'    # 12:23 SGT retry
+    - cron: '47 8 * * *'    # 16:47 SGT retry
   workflow_dispatch:
 permissions:
   contents: write
