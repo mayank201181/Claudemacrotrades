@@ -927,6 +927,9 @@ a compliance view). Details in `docs/history.md`.
     daily figures with a "Durable (3-month)" box; filter chips All/Open/Pending/Won/Lost/Missed-void/Durable; open
     first. Loaded live: M01 open, M02 closed stop, M03 closed target. A change to the sleeve file's card layout
     needs `parseSleeve_` checked (node test against the file).
+    Same day (PR #198): a date picker beside Entered shows the book as it stood on any past day, rebuilt on the page
+    from each card's opened/filled/closed dates (Gemini: first/last seen) and daily marks up to that day (no
+    snapshot table); New today and Closed today buttons follow the day in view.
     (`dash.trade_access`, md5 of the device token), checked on every `dash_share_trades` call; five wrong tries
     lock. `dash_trades` now returns `dash.trades_payload`, shared with the link. LIVE 30 Nov 19:04 SGT: he pasted 027 (19:00 SGT); Access.gs added to his Apps Script project
     "Macro Desk Spec Edits" through his Chrome and `setupTradeCodes` run (every-minute trigger, no new permission);
