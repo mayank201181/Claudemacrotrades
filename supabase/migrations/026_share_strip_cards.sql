@@ -43,7 +43,7 @@ end $$;
 revoke all on function dash.share_strip(text) from public, anon, authenticated;
 grant execute on function public.dash_share_digest(text, text, date) to anon, authenticated;
 
--- Self-check: both numbers in the second column should be 0 (card ids left in the shared view, last 14 days).
+-- Self-check: the last column should be 0 on both rows (card ids left in the shared view, last 14 days).
 select g.model, count(*) editions,
        sum((public.dash_share_digest((select value #>> '{}' from dash.config where key = 'share_themes_key'), g.model, g.d)::text
             ~ '\m(P[0-9]{1,3}|M0[0-9])\M')::int) editions_with_a_card_id_left
