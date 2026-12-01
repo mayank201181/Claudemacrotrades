@@ -187,9 +187,10 @@
     if (SHARE === 'trades') { if (!(await tradesGate())) return; } else await nameGate();
     document.body.classList.add('share');
     document.querySelectorAll('#mainTabs button').forEach((b) => { b.hidden = b.dataset.tab !== SHARE; });
-    document.querySelectorAll('#modelSeg button').forEach((b) => { if (b.dataset.model === 'gemini') b.hidden = true; });
+    // The Trades link shows all three books (Gemini added 1 Dec 2026); the other links have no Gemini view.
+    if (SHARE !== 'trades') document.querySelectorAll('#modelSeg button').forEach((b) => { if (b.dataset.model === 'gemini') b.hidden = true; });
     $('#signout').hidden = true;
-    if (state.model === 'gemini') state.model = 'fable';
+    if (state.model === 'gemini' && SHARE !== 'trades') state.model = 'fable';
     if (SHARE === 'themes') {
       try { state.index = await rpc('dash_index'); indexAt = Date.now(); } catch (e) {
         $('#themesBody').innerHTML = '<div class="card empty">This link is not active.</div>'; return;
