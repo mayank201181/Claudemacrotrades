@@ -937,6 +937,8 @@ a compliance view). Details in `docs/history.md`.
     snapshot table); New today and Closed today buttons follow the day in view.
     Same day: every row shows its entry and exit dates under the status ("in 24 Nov · out 28 Nov"), so they show
     on a phone, where the Opened column is hidden; the detail panel lists Opened and closed dates too.
+    Same day: the Trades share link shows the Gemini book too (migration 029, his paste; site shows the Gemini
+    button on the trades link only). He chose to keep codes once per browser (no expiry).
     (`dash.trade_access`, md5 of the device token), checked on every `dash_share_trades` call; five wrong tries
     lock. `dash_trades` now returns `dash.trades_payload`, shared with the link. LIVE 30 Nov 19:04 SGT: he pasted 027 (19:00 SGT); Access.gs added to his Apps Script project
     "Macro Desk Spec Edits" through his Chrome and `setupTradeCodes` run (every-minute trigger, no new permission);
