@@ -669,6 +669,8 @@
     missed: { label: 'Missed / void', test: (t) => /missed|void|vetoed/.test(t.status || '') },
     durable: { label: 'Durable (3-month)', test: (t) => isDurable(t) },
   };
+  // Entry and exit dates under the status, so they show on a phone too (his ask 1 Dec 2026).
+  const datesTxt = (t) => { const a = startOf(t), b = endOf(t); return a ? `in ${dMon(a)}${b ? ' · out ' + dMon(b) : ''}` : (b ? `out ${dMon(b)}` : ''); };
   function statusPill(t) { const s = t.status || ''; const c = s === 'open' || s === 'pending' ? 'open' : /missed|void|vetoed/.test(s) ? 'missed' : 'closed'; return `<span class="pill ${c}">${esc(s || '—')}</span>`; }
 
   function renderEntered(data) {
@@ -696,8 +698,8 @@
       return `<tr class="click" data-id="${id}">
           <td class="mono">${esc(t.pid)}</td>
           <td><b>${esc(t.title)}</b><div class="muted small">${esc(t.asset_class || '')} · ${isDurable(t) ? '<b>durable</b> (3-month' + (t.meta?.horizon ? ', to ' + esc(t.meta.horizon) : '') + ')' : esc(t.tclass || '')}${flags ? ' · ' + flags : ''}</div></td>
-          <td>${statusPill(t)}</td>
-          <td class="num hide-sm">${esc((t.opened || '').slice(0, 10))}</td>
+          <td>${statusPill(t)}${datesTxt(t) ? `<div class="muted small nowrap">${esc(datesTxt(t))}</div>` : ''}</td>
+          <td class="num hide-sm">${esc(startOf(t))}</td>
           <td class="num">${lvl(t.entry)}</td><td class="num">${lvl(t.stop)}</td><td class="num">${lvl(t.target)}</td>
           <td class="num hide-sm">${fmt(t.rr)}</td>
           <td class="num hide-sm">${t.p != null ? `${fmt(t.p, 0)}%` : '—'} / ${fmtR(t.ev)}${thinTag(t)}</td>
@@ -735,8 +737,8 @@
     return `<tr class="click" data-id="${id}">
         <td class="mono">${esc(t.pid)}</td>
         <td><b>${esc(t.title)}</b><div class="muted small">C · ${esc(g.factor || '—')}${flags ? ' · ' + flags : ''}</div></td>
-        <td>${statusPill(t)}<div class="muted small">cut ${esc(dMon(cutDate(t)))}${left}</div></td>
-        <td class="num hide-sm">${esc((t.opened || '').slice(0, 10))}</td>
+        <td>${statusPill(t)}<div class="muted small">cut ${esc(dMon(cutDate(t)))}${left}</div>${datesTxt(t) ? `<div class="muted small nowrap">${esc(datesTxt(t))}</div>` : ''}</td>
+        <td class="num hide-sm">${esc(startOf(t))}</td>
         <td class="num">${lvl(t.entry)}</td><td class="num">—</td>
         <td class="num">${esc(g.strike || '—')}${mark != null ? `<div class="muted small">(${esc(awayTxt(t, mark))})</div>` : ''}</td>
         <td class="num hide-sm">${fmt(t.rr)}</td>
@@ -761,6 +763,7 @@
         ${twinHtml(t)}</div>
       <div><h4>Card</h4><div class="kv">
         <div>Direction</div><div>${dirTxt(t.direction)}</div><div>Proxy</div><div class="mono">${esc(t.proxy || '—')}</div>
+        <div>Opened</div><div>${esc(startOf(t) || '—')}${endOf(t) ? ' · closed ' + esc(endOf(t)) : ''}</div>
         <div>Ref / entry</div><div class="mono">${lvl(t.ref)} / ${lvl(t.entry)}</div><div>Filled</div><div>${esc(t.filled || '—')}</div>
         <div>p vs p0</div><div>${t.p != null ? fmt(t.p, isConvex(t) && isSpreadCard(t) ? 1 : 0) + '%' : '—'} vs ${t.p0 != null ? fmt(t.p0, isConvex(t) ? 1 : 0) + '%' : '—'}</div>
         ${isConvex(t) ? convexDetail(t) : ''}
