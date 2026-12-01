@@ -50,6 +50,9 @@ jobs:
       - name: publish
         run: |
           cd out && rm prev.json snapshot.json.lock 2>/dev/null; ls -la
-          git init -q -b countries-data && git add snapshot.json countries.json hist
+          # Data-only branch: Vercel's root directory is site/, so a push here used to fail a preview build and email the
+          # owner (28 Nov - 1 Dec 2026). site/vercel.json turns Vercel deployments off for this branch only.
+          mkdir -p site && echo '{"git":{"deploymentEnabled":false}}' > site/vercel.json
+          git init -q -b countries-data && git add snapshot.json countries.json hist site/vercel.json
           git -c user.name='countries bot' -c user.email='actions@users.noreply.github.com' commit -q -m "countries data $(date -u +%FT%TZ)"
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:countries-data
