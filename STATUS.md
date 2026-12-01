@@ -930,6 +930,8 @@ a compliance view). Details in `docs/history.md`.
     Same day (PR #198): a date picker beside Entered shows the book as it stood on any past day, rebuilt on the page
     from each card's opened/filled/closed dates (Gemini: first/last seen) and daily marks up to that day (no
     snapshot table); New today and Closed today buttons follow the day in view.
+    Same day: every row shows its entry and exit dates under the status ("in 24 Nov · out 28 Nov"), so they show
+    on a phone, where the Opened column is hidden; the detail panel lists Opened and closed dates too.
     (`dash.trade_access`, md5 of the device token), checked on every `dash_share_trades` call; five wrong tries
     lock. `dash_trades` now returns `dash.trades_payload`, shared with the link. LIVE 30 Nov 19:04 SGT: he pasted 027 (19:00 SGT); Access.gs added to his Apps Script project
     "Macro Desk Spec Edits" through his Chrome and `setupTradeCodes` run (every-minute trigger, no new permission);
