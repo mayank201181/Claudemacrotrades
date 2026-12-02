@@ -25,7 +25,7 @@ function fixture(html,url='https://example.test/') {
     const base='/mayank201181/Claudemacrotrades/hybrid-data/';
     assert.equal(u.origin,'https://raw.githubusercontent.com');assert.ok(u.pathname.startsWith(base));
     const rel=decodeURIComponent(u.pathname.slice(base.length));
-    assert.match(rel,/^(?:hybrid|evolving|implied|implied\/rank_[1-9]\d*|(?:anchors|implied|evolving)\/[A-Za-z0-9_.^-]+_(?:up|down)|(?:pairs|evolving\/charts)\/[A-Za-z0-9_.^-]+__[A-Za-z0-9_.^-]+|evolving\/ranks\/(?:21|63|126)_(?:2Y|1Y|6M|3M)_(?:lift|conditional))\.json$/);
+    assert.match(rel,/^(?:hybrid|evolving|implied|implied\/rank_[1-9]\d*|(?:anchors|implied|evolving)\/[A-Za-z0-9_.^-]+_(?:up|down)|(?:pairs|evolving\/charts)\/[A-Za-z0-9_.^-]+__[A-Za-z0-9_.^-]+|evolving\/ranks\/(?:21|63|126)_(?:2Y|1Y|6M|3M)_(?:lift|conditional|excess))\.json$/);
     assert.equal(options.credentials,'omit');loads.push(rel);
     if(missingIndex&&rel==='hybrid.json')return new Response(null,{status:503});
     if(missingAnchorOnce&&rel==='anchors/AUDUSD_up.json'){missingAnchorOnce=false;return new Response(null,{status:404});}
