@@ -1,0 +1,92 @@
+name: Hybrid pairs
+on:
+  schedule:
+    - cron: '10 21 * * *' # 05:10 Asia/Singapore the next day
+    - cron: '20 22 * * *' # 06:20 Asia/Singapore the next day
+    - cron: '40 4 * * *'  # 12:40 Asia/Singapore
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: hybrid-data
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OPENBLAS_NUM_THREADS: 1
+      MKL_NUM_THREADS: 1
+      OMP_NUM_THREADS: 1
+      PYTHONUNBUFFERED: 1
+    steps:
+      - run: echo "PRIVATE_CACHE=$RUNNER_TEMP/hybrid-history" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: hybrid/requirements.txt
+      - run: python -m pip install -r hybrid/requirements.txt
+      - name: Check encrypted-cache configuration
+        id: config
+        env:
+          HYBRID_CACHE_KEY: ${{ secrets.HYBRID_CACHE_KEY }}
+        run: |
+          if python -m hybrid.cache_vault validate-key --cache "$PRIVATE_CACHE" --archive "$RUNNER_TEMP/hybrid-vault/history.aes" 2>/dev/null; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Private cache disabled. Set HYBRID_CACHE_KEY to base64 of 32 random bytes for incremental runs."
+          fi
+      - uses: actions/cache/restore@v4
+        continue-on-error: true
+        if: steps.config.outputs.enabled == 'true'
+        with:
+          path: ${{ runner.temp }}/hybrid-vault/history.aes
+          key: hybrid-sealed-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: hybrid-sealed-v1-
+      - name: Restore private inputs
+        if: steps.config.outputs.enabled == 'true'
+        env:
+          HYBRID_CACHE_KEY: ${{ secrets.HYBRID_CACHE_KEY }}
+        run: |
+          if test -s "$RUNNER_TEMP/hybrid-vault/history.aes"; then
+            python -m hybrid.cache_vault unseal --cache "$PRIVATE_CACHE" --archive "$RUNNER_TEMP/hybrid-vault/history.aes" || echo "::warning::Cache unavailable or rotated. Using cold backfill."
+          fi
+      - name: Read last published statistics
+        run: |
+          mkdir -p "$RUNNER_TEMP/hybrid-previous"
+          if git ls-remote --exit-code origin refs/heads/hybrid-data >/dev/null; then
+            git fetch --no-tags --depth=1 origin refs/heads/hybrid-data
+            git archive FETCH_HEAD | tar -x -C "$RUNNER_TEMP/hybrid-previous"
+          else
+            rc=$?
+            test "$rc" = 2 || exit "$rc"
+            echo "First publication."
+          fi
+      - name: Refresh quotes and derive dashboard
+        run: python -m hybrid.daily --cache "$PRIVATE_CACHE" --previous "$RUNNER_TEMP/hybrid-previous" --out out --workers 3
+      - name: Seal refreshed history
+        id: seal
+        continue-on-error: true
+        if: steps.config.outputs.enabled == 'true'
+        env:
+          HYBRID_CACHE_KEY: ${{ secrets.HYBRID_CACHE_KEY }}
+        run: python -m hybrid.cache_vault seal --cache "$PRIVATE_CACHE" --archive "$RUNNER_TEMP/hybrid-vault/history.aes"
+      - uses: actions/cache/save@v4
+        continue-on-error: true
+        if: steps.config.outputs.enabled == 'true' && steps.seal.outcome == 'success'
+        with:
+          path: ${{ runner.temp }}/hybrid-vault/history.aes
+          key: hybrid-sealed-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Publish derived data as one commit
+        env:
+          PUBLISH_TOKEN: ${{ github.token }}
+        run: |
+          python -m hybrid.audit_output out
+          cd out
+          git init -q -b hybrid-data
+          git add -- hybrid.json brief.json anchors pairs site/vercel.json
+          git -c user.name='hybrid-data bot' -c user.email='actions@users.noreply.github.com' commit -q -m "Hybrid pair statistics $(date -u +%FT%TZ)"
+          git push -q --force "https://x-access-token:${PUBLISH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/hybrid-data

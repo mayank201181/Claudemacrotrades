@@ -1,0 +1,104 @@
+"""Shared keyless HTTP scheduler. Limits apply across all feed adapters in the job."""
+from __future__ import annotations
+import email.utils
+import threading
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import datetime, timezone
+
+UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/130.0.0.0 Safari/537.36"
+
+
+class Transport:
+    def __init__(self, opener=None, monotonic=None, sleep=None):
+        self.opener = opener or urllib.request.urlopen
+        self.clock = monotonic or time.monotonic
+        self.sleep = sleep or time.sleep
+        self.lock = threading.Lock()
+        self.hosts = {}
+        self.next = {}
+        self.unavailable = {}
+        self.deadline = None
+
+    def remaining(self):
+        return float("inf") if self.deadline is None else self.deadline - self.clock()
+
+    def pause(self, seconds):
+        if seconds >= self.remaining():
+            raise TimeoutError("HTTP retry exceeds refresh deadline")
+        if seconds > 0:
+            self.sleep(seconds)
+
+    def slot(self, group):
+        while True:
+            with self.lock:
+                now = self.clock()
+                wait = self.next.get(group, now) - now
+                if wait <= 0:
+                    if group == "yahoo-finance":
+                        self.next[group] = now + 2
+                    return
+            self.pause(wait)
+
+    def fetch(self, url, *, headers=None, timeout=60):
+        host = urllib.parse.urlsplit(url).hostname
+        group = "yahoo-finance" if host and host.endswith(".finance.yahoo.com") else host
+        with self.lock:
+            seats = self.hosts.setdefault(host, threading.BoundedSemaphore(2))
+        request = urllib.request.Request(url, headers={"User-Agent": UA, **(headers or {})})
+        for attempt in range(3):
+            budget = self.remaining()
+            if budget <= 0 or not seats.acquire(timeout=min(budget, threading.TIMEOUT_MAX)):
+                raise TimeoutError("HTTP refresh deadline")
+            try:
+                with self.lock:
+                    cooldown=self.unavailable.get(group,0)-self.clock()
+                if cooldown>0:
+                    raise RuntimeError(f"{host} cooling down after repeated source failures ({cooldown:.0f}s)")
+                self.slot(group)
+                budget = self.remaining()
+                if budget <= 0:
+                    raise TimeoutError("HTTP refresh deadline")
+                with self.opener(request, timeout=min(timeout, budget)) as response:
+                    return response.read()
+            except urllib.error.HTTPError as exc:
+                retry = exc.code in (403,408,425,429,500,502,503,504)
+                after = exc.headers and exc.headers.get("Retry-After")
+                delay = max(2**attempt, retry_seconds(after))
+                if after or exc.code == 429:
+                    with self.lock:
+                        self.next[group] = max(self.next.get(group,0), self.clock()+delay)
+                if not retry or attempt == 2:
+                    if exc.code in (429,503,504):
+                        with self.lock:self.unavailable[group]=self.clock()+max(60,delay)
+                    raise
+            except (TimeoutError, ConnectionError, urllib.error.URLError, OSError):
+                if attempt == 2:
+                    with self.lock:self.unavailable[group]=self.clock()+90
+                    raise
+                delay = 2**attempt
+            finally:
+                seats.release()
+            self.pause(delay)
+
+
+def retry_seconds(value):
+    if not value:
+        return 0
+    try:
+        return max(0,float(value))
+    except ValueError:
+        try:
+            timestamp = email.utils.parsedate_to_datetime(value)
+            return max(0,(timestamp - datetime.now(timezone.utc)).total_seconds())
+        except (ValueError, TypeError, OverflowError):
+            return 0
+
+
+SHARED = Transport()
+
+
+def get_bytes(url, *, headers=None, timeout=60):
+    return SHARED.fetch(url, headers=headers, timeout=timeout)

@@ -10,7 +10,7 @@
   // Both run this same file, so every change to those tabs shows on the share links too.
   // ?view=trades&k=<key> (own key) also needs a 4-letter code from the owner once per device (tradesGate).
   const qs = new URLSearchParams(location.search);
-  const SHARE = ['countries', 'themes', 'grok', 'trades'].includes(qs.get('view')) ? qs.get('view') : null;
+  const SHARE = ['countries', 'hybrid', 'themes', 'grok', 'trades'].includes(qs.get('view')) ? qs.get('view') : null;
   const shareKey = qs.get('k') || '';
   const state = { tab: SHARE || store('tab') || 'themes', model: store('model') || 'fable', sub: store('sub') || 'entered', tfilter: store('tfilter') || 'all', asof: null, index: null, date: null, trades: {}, open: new Set() };
 
@@ -136,7 +136,7 @@
     }
     // One log for all three share links: Countries rows keep the bare name; Themes and Grok opens are tagged
     // " · Themes" / " · Grok" on their own row (device id prefixed), so no new table is needed.
-    const tag = SHARE === 'countries' ? '' : ` · ${SHARE === 'themes' ? 'Themes' : 'Grok'}`;
+    const tag = SHARE === 'countries' ? '' : ` · ${{ themes: 'Themes', hybrid: 'Hybrid' }[SHARE] || 'Grok'}`;
     const log = (name) => sb.rpc('dash_country_visit', { p_name: name.slice(0, 50) + tag, p_device: (tag ? SHARE[0] : '') + dev }).then(() => {}, () => {});
     const show = (name) => { const t = $('#visitorTag'); t.textContent = name; t.title = `Opened as ${name}`; t.hidden = false; };
     const saved = (store('visitorName') || '').trim();
@@ -260,9 +260,9 @@
     const ft = feedTab();
     $('#view-themes').hidden = state.tab !== 'themes' || !!ft;
     $('#view-trades').hidden = state.tab !== 'trades';
-    $('#view-scores').hidden = !!ft || (!SCORES[state.tab] && !['positioning', 'trend', 'drivers', 'countries'].includes(state.tab));
+    $('#view-scores').hidden = !!ft || (!SCORES[state.tab] && !['positioning', 'trend', 'drivers', 'countries', 'hybrid'].includes(state.tab));
     $('#view-feed').hidden = !ft;
-    $('#modelSeg').hidden = !!FEEDS[state.tab] || ['voices', 'review', 'positioning', 'trend', 'drivers', 'countries'].includes(state.tab);
+    $('#modelSeg').hidden = !!FEEDS[state.tab] || ['voices', 'review', 'positioning', 'trend', 'drivers', 'countries', 'hybrid'].includes(state.tab);
     const bk = state.index?.book?.[state.model];
     $('#freshness').textContent = bk ? `book ${bk.updated || ''} · synced ${ago(bk.ingested_at)}` : '';
     const al = SHARE ? '' : digestAlert(state.index, Date.now());
@@ -311,6 +311,7 @@
     if (state.tab === 'trend') return window.MacroDeskTrend.render($('#scoresBody'), { rpc, esc, store, active: () => state.tab === 'trend' });
     // Drivers lives in drivers.js and draws into the same panel.
     if (state.tab === 'drivers') return window.MacroDeskDrivers.render($('#scoresBody'), { rpc, esc, store, active: () => state.tab === 'drivers' });
+    if (state.tab === 'hybrid') return window.MacroDeskHybrid.render($('#scoresBody'), { esc, store, active: () => state.tab === 'hybrid' });
     // Countries lives in countries.js (public official data from the countries-data branch, no database call).
     if (state.tab === 'countries') { visitors(); return window.MacroDeskCountries.render($('#scoresBody'), { esc, store, active: () => state.tab === 'countries' }); }
     return state.tab === 'themes' ? renderThemes() : renderTrades();
