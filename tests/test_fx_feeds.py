@@ -149,3 +149,20 @@ def test_host_cooldown_does_not_block_fallback():
     with pytest.raises(RuntimeError,match="cooling down"):client.fetch("https://fred.stlouisfed.org/two")
     assert client.fetch("https://home.treasury.gov/chart")==b"fallback"
     assert attempts.count("fred.stlouisfed.org")==3
+
+
+def test_fred_gets_plain_user_agent():
+    from hybrid.transport import Transport
+    seen = {}
+    class Resp:
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+        def read(self): return b"ok"
+    def opener(request, timeout):
+        seen[request.full_url.split("/")[2]] = request.get_header("User-agent")
+        return Resp()
+    t = Transport(opener=opener)
+    t.fetch("https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXUSEU")
+    t.fetch("https://www.federalreserve.gov/releases/h10/current/")
+    assert seen["fred.stlouisfed.org"].startswith("python-requests/")
+    assert seen["www.federalreserve.gov"].startswith("Mozilla/")

@@ -9,6 +9,9 @@ import urllib.request
 from datetime import datetime, timezone
 
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/130.0.0.0 Safari/537.36"
+# FRED's CSV endpoint stalls or drops any browser User-Agent but answers the plain requests default at once
+# (countries/fetch_all.py, 28 Nov 2026; first Hybrid run 2 Dec 2026 lost all 64 FX series to it).
+PLAIN_UA_HOSTS = {"fred.stlouisfed.org": "python-requests/2.32.3"}
 
 
 class Transport:
@@ -47,7 +50,7 @@ class Transport:
         group = "yahoo-finance" if host and host.endswith(".finance.yahoo.com") else host
         with self.lock:
             seats = self.hosts.setdefault(host, threading.BoundedSemaphore(2))
-        request = urllib.request.Request(url, headers={"User-Agent": UA, **(headers or {})})
+        request = urllib.request.Request(url, headers={"User-Agent": PLAIN_UA_HOSTS.get(host, UA), **(headers or {})})
         for attempt in range(3):
             budget = self.remaining()
             if budget <= 0 or not seats.acquire(timeout=min(budget, threading.TIMEOUT_MAX)):
