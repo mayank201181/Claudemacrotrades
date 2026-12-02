@@ -178,7 +178,7 @@ def refresh(root, as_of, hybrid_cache=None, now=None, workers=6, offline=False, 
         if (old_meta.get("source_version")!=2 or (sym=="USDCNH" and old_meta.get("fixing")!=b.NY_FIX)) and old_meta.get("provider")=="Dukascopy":since=b.START
         ref=legacy.read_prices(hybrid,sym) if sym!="COPPER" else {}
         notices=[];rows={};info={};part=None;dropped=0;accepted=False;local_finish=local_keep;partial_error=None
-        recheck=sym in fx|METALS and old_meta.get("ohlc_rows",0)==0 and (not old_meta.get("last_native_attempt") or (as_of-date.fromisoformat(old_meta["last_native_attempt"])).days>=7)
+        recheck=sym in fx|METALS and old_meta.get("ohlc_rows",0)==0 and (not old_meta.get("last_native_attempt") or (as_of-date.fromisoformat(old_meta["last_native_attempt"])).days>=1)
         attempt=old_meta.get("last_native_attempt")
         providers=[]
         already_verified=bool(old) and old_meta.get("status")=="ok" and old_meta.get("as_of")==str(as_of) and since>b.START
