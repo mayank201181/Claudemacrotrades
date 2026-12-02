@@ -1070,9 +1070,8 @@ a compliance view). Details in `docs/history.md`.
     significance, monthly charts), Implied vs realised on DTCC vol triangles (6 fresh one-month USD triangles only).
     85/85 pytest, render test on all views. R58 proposed (extends R55 with the strengthening, breaking-down and
     implied-gap lists, significant rows only), applies Sun 6 Dec 20:00 SGT; text supabase/rules/R58_hybrid_brief_evolving.sql.
-    KNOWN ISSUE: without the HYBRID_CACHE_KEY secret every run is cold, and on the 08:40 and 08:50 UTC runs Dukascopy
-    returned CNH only from Jul 2026 (the 06:13 run had 2014 on), so CNH pairs and the CNH patterns read "insufficient";
-    the secret (repo Settings, Secrets, Actions, base64 of 32 random bytes) lets the history persist. Evolving's top
+    FIXED 2 Dec: he saved the HYBRID_CACHE_KEY secret; the 09:00 UTC run restored and saved the encrypted cache and
+    USDCNH and the CNH crosses now run from 27 Jun 2012, no "insufficient" patterns left. Evolving's top
     rows are partly rare-strike effects (US30Y/EU10Y lift interval +2 to +220): read the n_eff and partner base rate.
     OPEN: first scheduled runs Thu 3 Dec; first Takeaways footer Mon 7 Dec.
 
