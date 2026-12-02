@@ -1085,7 +1085,9 @@ a compliance view). Details in `docs/history.md`.
     because the 05:10 SGT Hybrid cron had not fired): with_range 651 (was 463), Dukascopy 80 pairs, with_iv 112.
     OPEN: no range for USDSGD, USDTRY, USDZAR, and the 17 Yahoo cross-asset series (indices, ETFs, DXY) whose daily
     bars come back without high/low; H.10 synthetic crosses (AUDTWD, KRWJPY...) have none by design.
-    "Ratio" = range / implied expected range is our definition; his own dashboard's Ratio definition is unknown.
+    RATIO = HIS DEFINITION (3 Dec, PRs #234/#235): ATM straddle cost at current IV (IV*sqrt(T/252)*0.8) / high-low
+    range over the tenor just past; ~0.5 is fair, lower = gamma cheap. Percentile history adds 10Y (Full = ~2005 on;
+    FX IV-based columns only have ~2Y of DTCC history, so their Full/10Y/5Y percentiles equal 2Y).
     OPEN: first scheduled runs Thu 3 Dec; first Takeaways footer Mon 7 Dec.
 
 39. **Why new trades dried up (thread "Diagnose why new trades dried up", 2 Dec).** Diagnosis, no trade figures here
