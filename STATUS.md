@@ -1036,7 +1036,8 @@ a compliance view). Details in `docs/history.md`.
     than random on first pick (A40), Yahoo FX highs/lows not touch-grade (A39), and 8 crosses computed inverted in the
     app (CADJPY CADCHF CHFJPY NOKJPY SEKJPY NOKSEK SGDJPY SGDCNH; A37 and our read of assets.ts agree). Goal: a
     "Hybrid pair selection" tab in the Macro Desk app on the A41 database, readable by the Takeaways workflow.
-    OPEN: A41b results; then the app tab build.
+    A41b landed 09:30 SGT and checked: 299 series 2005 to 1 Dec 2026, covers 101/101 old EODHD exposures, Yahoo
+    vendor tier labelled (CNH at NY 17:00). OPEN: the app tab build; vendor data stays out of this public repo.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
