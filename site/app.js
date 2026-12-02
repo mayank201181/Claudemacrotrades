@@ -9,10 +9,13 @@
   // Share links: ?view=countries (public data, no sign-in) and ?view=themes&k=<key> (themes only, key-gated RPCs).
   // Both run this same file, so every change to those tabs shows on the share links too.
   // ?view=trades&k=<key> (own key) also needs a 4-letter code from the owner once per device (tradesGate).
+  // ?view=all&k=<key> (own key, 2 Dec 2026): every tab, read only, behind the same name + code gate; each read goes
+  // through dash_share_all, which only calls the read functions it names (no owner list, no writes).
   const qs = new URLSearchParams(location.search);
-  const SHARE = ['countries', 'hybrid', 'themes', 'grok', 'trades'].includes(qs.get('view')) ? qs.get('view') : null;
+  const SHARE = ['countries', 'hybrid', 'themes', 'grok', 'trades', 'all'].includes(qs.get('view')) ? qs.get('view') : null;
   const shareKey = qs.get('k') || '';
-  const state = { tab: SHARE || store('tab') || 'themes', model: store('model') || 'fable', sub: store('sub') || 'entered', tfilter: store('tfilter') || 'all', asof: null, index: null, date: null, trades: {}, open: new Set() };
+  const ALL = SHARE === 'all';
+  const state = { tab: (ALL ? null : SHARE) || store('tab') || 'themes', model: store('model') || 'fable', sub: store('sub') || 'entered', tfilter: store('tfilter') || 'all', asof: null, index: null, date: null, trades: {}, open: new Set() };
 
   // ---------- helpers ----------
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -32,6 +35,7 @@
     : { dash_index: 'dash_share_index', dash_digest: 'dash_share_digest', dash_feed_index: 'dash_share_feed_index', dash_feed: 'dash_share_feed' };
   let tradesDevice = '';
   const rpc = async (fn, args) => {
+    if (ALL) { const { data, error } = await sb.rpc('dash_share_all', { p_k: shareKey, p_device: tradesDevice, p_fn: fn, p_args: args || {} }); if (error) throw error; return data; }
     if (SHARE) { if (!SHARE_RPC[fn]) throw new Error('not shared'); fn = SHARE_RPC[fn]; args = { p_k: shareKey, ...(SHARE === 'trades' ? { p_device: tradesDevice } : {}), ...(args || {}) }; }
     const { data, error } = await sb.rpc(fn, args); if (error) throw error; return data;
   };
@@ -157,6 +161,7 @@
   // Trades share link: name once, then a 4-letter code that only the owner receives (by email and in his
   // visitor list). The server approves this device when the code matches; every later open is checked there.
   async function tradesGate() {
+    const ACC = ALL ? 'dash_all_access' : 'dash_trades_access', UNL = ALL ? 'dash_all_unlock' : 'dash_trades_unlock';
     tradesDevice = store('tradesDevice') || '';
     if (tradesDevice.length < 24) {
       tradesDevice = (window.crypto?.randomUUID ? crypto.randomUUID() + crypto.randomUUID() : `${Math.random()}${Math.random()}${Math.random()}`).replace(/[^0-9a-z]/gi, '').slice(0, 48);
@@ -166,7 +171,7 @@
     const stop = (msg) => { $('#app').hidden = true; $('#nameGate').hidden = true; $('#codeGate').hidden = false; $('#codeForm').innerHTML = `<h1>Macro Desk</h1><p class="muted">${msg}</p>`; return false; };
     const DEAD = { locked: 'Too many wrong codes. Ask Mayank for a new link.', revoked: 'This link is no longer active for you.', busy: 'Too many requests right now. Try again in an hour.' };
     let name = (store('visitorName') || '').trim(), st;
-    try { st = await call('dash_trades_access', { p_name: name }); } catch { return stop('This link is not active.'); }
+    try { st = await call(ACC, { p_name: name }); } catch { return stop('This link is not active.'); }
     if (st === 'name') {
       $('#app').hidden = true; $('#nameGate').hidden = false;
       setTimeout(() => $('#visitorName').focus(), 50);
@@ -175,7 +180,7 @@
           e.preventDefault();
           name = $('#visitorName').value.replace(/\s+/g, ' ').trim().slice(0, 60);
           if (!name) return;
-          try { const r = await call('dash_trades_access', { p_name: name }); store('visitorName', name); $('#nameGate').hidden = true; resolve(r); } catch { resolve('error'); }
+          try { const r = await call(ACC, { p_name: name }); store('visitorName', name); $('#nameGate').hidden = true; resolve(r); } catch { resolve('error'); }
         };
       });
     }
@@ -188,7 +193,7 @@
           const code = $('#visitorCode').value.replace(/[^a-z]/gi, '').toUpperCase();
           if (code.length !== 4) { $('#codeMsg').textContent = 'The code is 4 letters.'; return; }
           try {
-            const r = await call('dash_trades_unlock', { p_code: code });
+            const r = await call(UNL, { p_code: code });
             if (r === 'pending') { $('#codeMsg').textContent = 'That code did not match. Check with Mayank and try again.'; $('#visitorCode').value = ''; return; }
             resolve(r);
           } catch { resolve('error'); }
@@ -202,8 +207,15 @@
   }
   async function bootShare() {
     $('#login').hidden = true; $('#app').hidden = false;
-    if (SHARE === 'trades') { if (!(await tradesGate())) return; } else await nameGate();
+    if (SHARE === 'trades' || ALL) { if (!(await tradesGate())) return; } else await nameGate();
     document.body.classList.add('share');
+    $('#signout').hidden = true;
+    if (ALL) {
+      try { state.index = await rpc('dash_index'); indexAt = Date.now(); } catch (e) {
+        $('#themesBody').innerHTML = '<div class="card empty">This link is not active.</div>'; return;
+      }
+      syncChrome(); render(); return;
+    }
     document.querySelectorAll('#mainTabs button').forEach((b) => { b.hidden = b.dataset.tab !== SHARE; });
     // The Trades link shows all three books (Gemini added 1 Dec 2026); the other links have no Gemini view.
     if (SHARE !== 'trades') document.querySelectorAll('#modelSeg button').forEach((b) => { if (b.dataset.model === 'gemini') b.hidden = true; });
