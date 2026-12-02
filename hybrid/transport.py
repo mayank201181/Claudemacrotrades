@@ -11,7 +11,9 @@ from datetime import datetime, timezone
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/130.0.0.0 Safari/537.36"
 # FRED's CSV endpoint stalls or drops any browser User-Agent but answers the plain requests default at once
 # (countries/fetch_all.py, 28 Nov 2026; first Hybrid run 2 Dec 2026 lost all 64 FX series to it).
-PLAIN_UA_HOSTS = {"fred.stlouisfed.org": "python-requests/2.32.3"}
+PLAIN_UA_HOSTS = {"fred.stlouisfed.org": "python-requests/2.32.3",
+                  # Yahoo answers 429 to full browser UAs from cloud IPs but serves a bare one (2 Dec 2026).
+                  "query1.finance.yahoo.com": "Mozilla/5.0", "query2.finance.yahoo.com": "Mozilla/5.0"}
 
 
 class Transport:
