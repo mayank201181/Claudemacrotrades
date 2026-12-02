@@ -1028,6 +1028,15 @@ a compliance view). Details in `docs/history.md`.
     A37 rebuild and audit in Python, A38 dual digital price vs historical joint HR, A39 path hybrids and lead-lag,
     A40 conditioning OOS and ranker. Prompts and chat links in project files `astra_tasks/` (README round 11). OPEN:
     pick up the four zips from Drive root, verify per the README, then decide what to port into the app.
+    UPDATE 2 Dec 09:20 SGT: owner's clarification: analysis tool, keep overlapping windows and spot strikes, let Astra
+    do the stats and decide later; EODHD subscription ended (closes sometimes wrong). Added A41 free multi-source
+    close database + updater and A42 directional co-movement monitor; A41b follow-up asks a labelled Yahoo/Stooq
+    vendor tier for CNH, DXY, indices, commodities, vol. A37-A42 landed and checked
+    (`astra_results/VERIFICATION_round11_2dec2026.md`): no OOS pricing edge on dual digitals (A38), regime lift worse
+    than random on first pick (A40), Yahoo FX highs/lows not touch-grade (A39), and 8 crosses computed inverted in the
+    app (CADJPY CADCHF CHFJPY NOKJPY SEKJPY NOKSEK SGDJPY SGDCNH; A37 and our read of assets.ts agree). Goal: a
+    "Hybrid pair selection" tab in the Macro Desk app on the A41 database, readable by the Takeaways workflow.
+    OPEN: A41b results; then the app tab build.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
