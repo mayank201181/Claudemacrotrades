@@ -71,6 +71,8 @@ if(g){
  assert.ok(tapped.textContent.includes('Daily ρ')&&tapped.textContent.includes('n_eff'));
  check('real aggregate monthly joint, conditional, correlation charts and cohort table');
 }
+select('evMetric','excess');await until(()=>el.textContent.includes('Change in excess joint'),'excess evolution');
+assert.ok(el.textContent.includes(' pp'));check('excess joint ranking');
 select('evMetric','conditional');await until(()=>el.textContent.includes('Change in conditional hit rate'),'conditional evolution');
 const rankedIds=()=>[...doc.querySelectorAll('[data-evrow]')].map(x=>x.dataset.evrow.split('|'));
 assert.ok(rankedIds().every(([a,,b])=>!excluded(a,b)));

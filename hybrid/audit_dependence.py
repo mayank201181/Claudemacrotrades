@@ -17,8 +17,8 @@ from .mechanical import REASONS
 
 COHORTS = ['full', '2Y', '1Y', '6M', '3M']
 TENORS = [21, 63, 126]
-METRICS = ['lift', 'conditional']
-EV_COLS = 'ci ti si side move target end n a c j effJ effC rho nr dlift dcond liftlo lifthi condlo condhi stale'.split()
+METRICS = ['lift', 'conditional', 'excess']
+EV_COLS = 'ci ti si side move target end n a c j effJ effC rho nr dlift dcond liftlo lifthi condlo condhi dexc exclo exchi stale'.split()
 CHART_COLS = 'ord side ti month n a c j rho nr'.split()
 RANK = 'a adir b bdir amove bmove tenor cohort metric full recent delta lo hi sig n neff end related reading'.split()
 IMPLIED = ('a adir b bdir tenor amove bmove status reason quote_date expiry cross age_days iv_a iv_b iv_cross '

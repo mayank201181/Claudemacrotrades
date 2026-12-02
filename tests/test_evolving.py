@@ -33,7 +33,7 @@ def independent_boot(a,b,cut,t):
             j=uint()%n
             out.extend(lo+(j+k)%n for k in range(min(t,n-len(out))))
         return np.asarray(out)
-    cond,lift=[],[]
+    cond,lift,exc=[],[],[]
     for _ in range(ev.DRAW_COUNT):
         old,new=sample(0,cut),sample(cut,len(a))
         both=np.r_[old,new]
@@ -43,7 +43,10 @@ def independent_boot(a,b,cut,t):
         lf,cf=metric(both);lr,cr=metric(new)
         if cr is not None and cf is not None: cond.append(cr-cf)
         if lr is not None and lf is not None: lift.append(lr-lf)
-    return np.r_[np.quantile(lift,[.025,.975]),np.quantile(cond,[.025,.975])]
+        if sum(a[new]):
+            ex=lambda idx:sum((a*b)[idx])/len(idx)-(sum(a[idx])/len(idx))*(sum(b[idx])/len(idx))
+            exc.append(ex(new)-ex(both))
+    return np.r_[np.quantile(lift,[.025,.975]),np.quantile(cond,[.025,.975]),np.quantile(exc,[.025,.975])]
 
 
 def test_nested_bootstrap_both_strata_and_seed():
@@ -66,6 +69,7 @@ def test_native_calendar_return_and_constant_marginal():
     expected=np.corrcoef(np.diff(x)[use]/x[:-1][use],np.diff(y)[use]/y[:-1][use])[0,1]
     assert n[0]==3 and rho[0]==pytest.approx(expected)
     assert ev._metrics(40,0,12,0)==(None,None)
+    assert ev._excess(100,50,60,45)==pytest.approx(.15)
 
 
 def test_matured_starts_fixed_contract_monthly_counts_and_carry(tmp_path):
