@@ -1,5 +1,6 @@
 """Private Vol price collection. Output bars never mix a fixing-only close with another provider's range."""
 from __future__ import annotations
+import sys
 
 from concurrent.futures import ThreadPoolExecutor
 import csv
@@ -175,6 +176,8 @@ def refresh(root, as_of, hybrid_cache=None, now=None, workers=6, offline=False, 
         old={k:v for k,v in bars_at(root,sym).items() if k<=str(as_of) or (k==verified_local and v[1] is not None)}
         local_keep=verified_local if verified_local in old and verified_local>str(as_of) else None
         since=max(b.START,date.fromisoformat(max(old))-2*WEEK) if old else b.START
+        # A cross-asset series cached from the Hybrid close file has no high/low: reload its native bars in full.
+        if sym in MARKETS and old_meta.get("range_source")==NO_RANGE:since=b.START
         if (old_meta.get("source_version")!=2 or (sym=="USDCNH" and old_meta.get("fixing")!=b.NY_FIX)) and old_meta.get("provider")=="Dukascopy":since=b.START
         ref=legacy.read_prices(hybrid,sym) if sym!="COPPER" else {}
         notices=[];rows={};info={};part=None;dropped=0;accepted=False;local_finish=local_keep;partial_error=None
@@ -250,6 +253,7 @@ def refresh(root, as_of, hybrid_cache=None, now=None, workers=6, offline=False, 
               "status":"missing" if not days else "carried" if not accepted else "ok" if fresh else "stale",
               "reason":None if ranges and accepted else info.get("range_source",NO_RANGE) if days and accepted else " | ".join(notices)[:250] or "No accepted market observation.",
               "provisional_as_of":part["as_of_utc"] if part else None,"identity_quarantined":dropped,"source_attempts":notices,"source_version":2,"last_native_attempt":attempt,"latest_local_closed_date":local_finish,"local_close_verified":bool(local_finish),"provisional_error":partial_error}
+        if sym in MARKETS and not ranges:print(f"vol sources: {sym} has no high/low; attempts: {notices}",file=sys.stderr,flush=True)
         if accepted and rows:write_bars(root,sym,rows)
         ip=root/"intraday"/(sym+".json")
         if part:write_json(ip,part)
