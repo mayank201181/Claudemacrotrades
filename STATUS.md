@@ -1081,8 +1081,10 @@ a compliance view). Details in `docs/history.md`.
     ?view=vol share link. 136 instruments x 7 tenors; FX IV from DTCC prints (2Y backfill complete 2 Dec, 119 cells
     with IV), equity/commodity IV from CBOE. Our changes: IV/RV on close-to-close RV (Astra's single-window terminal
     RV gave 100-200x); bare "Mozilla/5.0" UA for Yahoo (429 on full browser UAs from cloud IPs; also in Hybrid);
-    native Dukascopy ranges retried daily. OPEN: the majors (EURUSD, USDJPY...) show no high-low range until the
-    first run with as_of 2 Dec (Thu 3 Dec 05:10 SGT) retries Dukascopy; check with_range rises from 463 toward ~800.
+    native Dukascopy ranges retried daily. Majors' ranges FILLED (run as_of 2 Dec, dispatched by hand 3 Dec early SGT
+    because the 05:10 SGT Hybrid cron had not fired): with_range 651 (was 463), Dukascopy 80 pairs, with_iv 112.
+    OPEN: no range for USDSGD, USDTRY, USDZAR, and the 17 Yahoo cross-asset series (indices, ETFs, DXY) whose daily
+    bars come back without high/low; H.10 synthetic crosses (AUDTWD, KRWJPY...) have none by design.
     "Ratio" = range / implied expected range is our definition; his own dashboard's Ratio definition is unknown.
     OPEN: first scheduled runs Thu 3 Dec; first Takeaways footer Mon 7 Dec.
 
