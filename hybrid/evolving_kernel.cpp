@@ -48,7 +48,7 @@ extern "C" void cohort_stats(const uint8_t* a,const uint8_t* b,int n,const int* 
     for (int i=0;i<ncohort;++i) {
         int begin=starts[i],nr=n-begin;
         int aa=sums[n][0]-sums[begin][0], bb=sums[n][1]-sums[begin][1],jj=sums[n][2]-sums[begin][2];
-        double* row=result+i*12;
+        double* row=result+i*14;
         row[0]=nr;row[1]=aa;row[2]=bb;row[3]=jj;
         if (nr>=2*tenor && jj>0 && jj<nr) {
             double p=double(jj)/nr, c=double(jj)/aa, wj=0,wc=0;
@@ -63,7 +63,7 @@ extern "C" void cohort_stats(const uint8_t* a,const uint8_t* b,int n,const int* 
         }
         if (begin<2*tenor || nr<2*tenor || aa==0 || bb==0) continue;
         Generator rng{seed^(uint64_t(n)<<32)^(uint64_t(nr)<<12)^uint64_t(tenor)};
-        std::vector<double> lift,cond,excess;
+        std::vector<double> lift,cond,excess,joint;
         for (int d=0;d<draws;++d) {
             Counts old=draw(sums,0,begin,tenor,rng), tail=draw(sums,begin,n,tenor,rng);
             const int a_old=old[0], b_old=old[1], j_old=old[2];
@@ -73,11 +73,12 @@ extern "C" void cohort_stats(const uint8_t* a,const uint8_t* b,int n,const int* 
             cond.push_back(c1-cf);
             if (b_new) lift.push_back(c1*nr/b_new-cf*n/(b_new+b_old));
             // Excess joint (joint HR minus the independence product), in probability units.
+            joint.push_back(double(j_new)/nr-double(j_new+j_old)/n);
             excess.push_back(double(j_new)/nr-(double(a_new)/nr)*(double(b_new)/nr)
                              -(double(j_new+j_old)/n-(double(a_new+a_old)/n)*(double(b_new+b_old)/n)));
         }
         int index=6;
-        for (auto* v : {&lift,&cond,&excess}) {
+        for (auto* v : {&lift,&cond,&excess,&joint}) {
             if (v->size()>=.80*draws) {
                 std::sort(v->begin(),v->end());
                 if (v->front()!=v->back()) {
