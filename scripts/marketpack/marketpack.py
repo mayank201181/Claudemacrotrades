@@ -1297,8 +1297,12 @@ def section_h(outdir):
 # What is driving USD, every morning: 2y rate differentials and how much of the move they explain, USD's sign on
 # equity down days, the "sell America" signature, Asia exporter FX against SOX, CFTC and DTCC positioning, and a
 # mechanical tag. The digest makes the regime call itself; the tag is a starting point, never the call.
-TREASURY_CSV = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/"
-                "{y}/all?type=daily_treasury_yield_curve&field_tdr_date_value={y}&page&_format=csv")
+# Treasury retired the daily-treasury-rates.csv/{year}/all link (404 from 1 Dec 2026); the year archive and the
+# current-month file below are what its TextView page now downloads.
+TREASURY_YEAR = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/"
+                 "daily-treasury-rate-archives/par-yield-curve-rates-{y}.csv")
+TREASURY_MONTH = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/"
+                  "current-month/par-yield-curve/csv/current-month.csv")
 ECB_2Y = "https://data-api.ecb.europa.eu/service/data/YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_2Y?format=csvdata&startPeriod={s}"
 MOF_CUR = "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv"
 MOF_ALL = "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/historical/jgbcme_all.csv"
@@ -1312,8 +1316,14 @@ BARS = {}  # label -> Yahoo daily rows, filled by section A
 
 def _ust2y():
     out = {}
-    for y in (NOW.year - 1, NOW.year):
-        t = get(TREASURY_CSV.format(y=y), timeout=40).decode("utf-8", "replace").splitlines()
+    urls = [TREASURY_YEAR.format(y=y) for y in (NOW.year - 1, NOW.year)] + [TREASURY_MONTH]
+    for u in urls:
+        try:
+            t = get(u, timeout=40).decode("utf-8", "replace").splitlines()
+        except Exception:  # noqa: BLE001
+            if u == TREASURY_MONTH:
+                continue
+            raise
         hdr = [h.strip('"') for h in t[0].split(",")]
         i = hdr.index("2 Yr")
         for ln in t[1:]:
