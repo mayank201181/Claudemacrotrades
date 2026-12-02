@@ -11,6 +11,8 @@ from .engine import TENORS
 
 HIST=('full','10Y','5Y','2Y','1Y')
 FIELDS=('ratio','range','iv','rv','iv_rv')
+# The RV column shows close-to-close RV over the window (the same RV that IV/RV divides by).
+SRC={'rv':'classic_rv'}
 EPOCHS=('2Y','1Y','6M','3M')
 METRICS=('range','terminal_abs','terminal_hit','touch_up','touch_down','touch_either','no_touch',
          'touch_up_1_5','touch_down_1_5','touch_either_1_5','no_touch_1_5')
@@ -44,16 +46,16 @@ def write_views(out:Path,metadata:list[dict],result:dict)->dict:
                 curr=d.get(k)
                 if not curr:continue
                 pct=d.get(pk) or {}
-                hist=[[(pct.get(f) or {}).get(h) or {} for f in FIELDS] for h in HIST]
+                hist=[[(pct.get(SRC.get(f,f)) or {}).get(h) or {} for f in FIELDS] for h in HIST]
                 snaps[t].append([symbol,mark,curr.get('start'),curr.get('end'),curr.get('observed_at'),curr.get('iv_date'),
                                 curr.get('entry_iv_date'),curr.get('iv_n'),iv.get('history_start'),iv.get('history_n'),iv.get('status'),curr.get('ratio_now'),
-                                [curr.get(f) for f in FIELDS],*[[[r.get(attr) for r in row] for row in hist] for attr in ('p','n','first')]])
+                                [curr.get(SRC.get(f,f)) for f in FIELDS],*[[[r.get(attr) for r in row] for row in hist] for attr in ('p','n','first')]])
         for name,ts in GROUPS.items():
             levels=[]
             for t in ts:
                 d=detail['tenors'].get(str(t),{});curr=d.get('current') or {};p=d.get('percentiles') or {}
-                levels.append([curr.get('iv'),curr.get('rv'),curr.get('iv_rv'),curr.get('iv_date'),curr.get('end'),
-                               [[((p.get(k) or {}).get(h) or {}).get('p') for k in ('iv','rv','iv_rv')] for h in HIST]])
+                levels.append([curr.get('iv'),curr.get('classic_rv'),curr.get('iv_rv'),curr.get('iv_date'),curr.get('end'),
+                               [[((p.get(k) or {}).get(h) or {}).get('p') for k in ('iv','classic_rv','iv_rv')] for h in HIST]])
             slopes=[]
             for l in detail.get('slopes',[]):
                 if l['group']==name:
