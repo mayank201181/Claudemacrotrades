@@ -171,3 +171,24 @@ button.link { background: none; border: 0; padding: 0; color: var(--accent, #256
   .hy .hy-metrics { margin: 0; }
   .hy .hy-row .hy-meta { grid-column: 1 / -1; }
 }
+
+/* Hybrid: six-view navigation, common ranking filters and monthly aggregate charts. */
+.hy nav { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
+.hy nav button { min-height: 42px; white-space: normal; }
+.hy .hy-filterbar { display: flex; justify-content: space-between; align-items: center; gap: .5rem; margin: -.45rem 0 .2rem; }
+.hy label.hy-switch { display: inline-flex; align-items: center; gap: .48rem; min-height: 38px; cursor: pointer; }
+.hy label.hy-switch input { width: 17px; min-height: 17px; height: 17px; accent-color: var(--accent); }
+.hy .hy-rel-note { display: inline; color: var(--warn); overflow-wrap: anywhere; font-size: .82rem; }
+.hy .hy-rel-note code, .hy .hy-section td code { font-family: var(--mono); font-size: .72rem; }
+.hy .hy-plots { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(230px,100%),1fr)); gap: .5rem; }
+.hy .hy-plot { border: 1px solid var(--line); border-radius: 7px; margin: 0; padding: .45rem; background: var(--panel); }
+.hy .hy-plot figcaption { font-size: .86rem; font-weight: 600; }
+.hy .hy-plot svg { display:block; width:100%; color:var(--hy-trace,var(--accent)); }
+.hy .hy-plot text { font: 9px var(--sans); fill: var(--muted); }
+.hy .hy-gridline { stroke: var(--line); stroke-width: 1; }
+.hy .hy-history { margin: .6rem 0; }
+.hy .hy-history .hy-wrap { max-height: 18rem; }
+.hy .hy-row { min-width: 0; }
+@media(min-width: 700px) { .hy nav { display:flex; max-width:100%; } .hy nav button { min-width:95px; } }
+
+.hy .hy-scenario { display: block; margin: .5rem 0; font-weight: 600; }

@@ -65,6 +65,8 @@ jobs:
             test "$rc" = 2 || exit "$rc"
             echo "First publication."
           fi
+      - name: Refresh public traded-vol inputs when due
+        run: python -m hybrid.dtcc_weekly --cache "$PRIVATE_CACHE" --as-of "$(python -c 'from hybrid.daily import completed_date; print(completed_date())')"
       - name: Refresh quotes and derive dashboard
         run: python -m hybrid.daily --cache "$PRIVATE_CACHE" --previous "$RUNNER_TEMP/hybrid-previous" --out out --workers 3
       - name: Seal refreshed history
@@ -84,9 +86,9 @@ jobs:
         env:
           PUBLISH_TOKEN: ${{ github.token }}
         run: |
-          python -m hybrid.audit_output out
+          # hybrid.daily performs the full decoded publication audit before moving out into place.
           cd out
           git init -q -b hybrid-data
-          git add -- hybrid.json brief.json anchors pairs site/vercel.json
+          git add -- hybrid.json brief.json anchors pairs evolving.json evolving implied.json implied site/vercel.json
           git -c user.name='hybrid-data bot' -c user.email='actions@users.noreply.github.com' commit -q -m "Hybrid pair statistics $(date -u +%FT%TZ)"
           git push -q --force "https://x-access-token:${PUBLISH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/hybrid-data

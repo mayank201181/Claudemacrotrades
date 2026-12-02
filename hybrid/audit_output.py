@@ -103,6 +103,9 @@ def symbols(arr):
 def index_document(doc):
     keys='schema build_id as_of universe monitor_universe today best_partners unusual_now patterns settings'
     nested='universe monitor_universe today best_partners unusual_now patterns settings'.split()
+    if doc.get('schema')==2:
+        extra=['related','evolving','implied','best_partners_related','unusual_now_related']
+        keys+=' '+' '.join(extra);nested+=extra
     fields(doc,keys,keys.split(),nested)
     universe=[]
     for asset in bounded_list(doc['universe'],500):
@@ -122,12 +125,31 @@ def index_document(doc):
     settings=doc['settings']
     fields(settings,'flat_z pattern_months state_order',nested=['pattern_months','state_order'])
     require(settings['pattern_months']==[1,3] and settings['state_order']==['down','flat','up'],'invalid pattern grid')
+    if doc['schema']==2:
+        from . import audit_dependence as dep
+        dep.related(doc['related'],set(universe))
+        rows(doc['best_partners_related'],PARTNER,120)
+        rows(doc['unusual_now_related'],UNUSUAL,30)
+        ev=doc['evolving']
+        fields(ev,'path coverage defaults strengthening breaking_down',['path','coverage','defaults','strengthening','breaking_down'],['coverage','defaults','strengthening','breaking_down'])
+        require(ev['path']=='evolving.json','invalid evolving endpoint')
+        dep.aggregate_coverage(ev['coverage']);fields(ev['defaults'],'tenor cohort metric related')
+        for k in ('strengthening','breaking_down'):dep.ranks(ev[k],30,set(universe))
+        opt=doc['implied'];fields(opt,'path coverage',['path','coverage'],['coverage'])
+        require(opt['path']=='implied.json','invalid implied endpoint');dep.aggregate_coverage(opt['coverage'])
     return set(universe),set(doc['monitor_universe'])
 
 
 def brief_document(doc,idx):
     keys='as_of build_id stale_series anchors unusual_now patterns'
-    fields(doc,keys,keys.split(),['anchors','stale_series','unusual_now','patterns'])
+    extra=['strengthening','breaking_down','implied_gaps'] if idx.get('schema')==2 else []
+    keys+=' '+' '.join(extra)
+    fields(doc,keys,keys.split(),['anchors','stale_series','unusual_now','patterns',*extra])
+    if extra:
+        from . import audit_dependence as dep
+        assets={a['symbol'] for a in idx['universe']}
+        for key in ('strengthening','breaking_down'):dep.ranks(doc[key],10,assets,compact=True)
+        dep.implied_items(doc['implied_gaps'],10,assets,compact=True)
     require(doc['build_id']==idx['build_id'] and doc['as_of']==idx['as_of'], 'brief and index come from different runs')
     for asset in bounded_list(doc['stale_series'],500):
         if type(asset) is str:
@@ -207,18 +229,35 @@ def audit_output(path,sample=False):
         rel=item.relative_to(path).as_posix()
         require(not item.is_symlink(),'symlink in branch output')
         if item.is_dir():
-            require(rel in ('anchors','pairs','site'),'unknown publication directory'); continue
+            require(rel in ('anchors','pairs','site','evolving','evolving/charts','evolving/ranks','implied'),'unknown publication directory'); continue
         require(item.is_file() and (item.stat().st_mode & 0o111)==0,'unexpected non-data file')
         by_name[rel]=item
     require({'hybrid.json','brief.json'}<=by_name.keys(),'missing dashboard index/brief')
     idx=read_json(by_name['hybrid.json'],INDEX_LIMIT); assets,monitor=index_document(idx)
     brief_document(read_json(by_name['brief.json'],BRIEF_LIMIT),idx)
+    from . import audit_dependence as dep
     seen_a=set(); seen_p=set(); rr=0; largest=0
+    new=set();evolution_cells=0;rolling_months=0;largest_lazy=0
+    generation=idx.get('schema')==2
     for rel,item in by_name.items():
         if rel in ('hybrid.json','brief.json'): continue
         if rel=='site/vercel.json':
             require(read_json(item,1000)=={'git':{'deploymentEnabled':False}},'invalid Vercel branch configuration'); continue
-        parent=item.parent.name; stem=item.stem
+        stem=item.stem
+        if generation and (rel in ('evolving.json','implied.json') or rel.startswith(('evolving/','implied/'))):
+            record=read_json(item,ANCHOR_LIMIT)
+            require(item.suffix=='.json' and record.get('as_of')==idx['as_of'] and record.get('build_id')==idx['build_id'],'mismatched dependence generation')
+            if rel=='evolving.json':dep.ev_index(record,assets)
+            elif rel=='implied.json':dep.implied_index(record,assets)
+            elif rel.startswith('evolving/charts/'):rolling_months+=dep.chart_doc(record,stem,assets)
+            elif rel.startswith('evolving/ranks/'):dep.rank_doc(record,stem,assets)
+            elif re.fullmatch(r'implied/rank_[1-9][0-9]*\.json',rel):
+                fields(record,'v as_of build_id rows',['rows'],['rows']);dep.implied_items(record['rows'],100,assets)
+            elif rel.startswith('implied/'):dep.implied_shard(record,stem,assets)
+            else:evolution_cells+=dep.cell_doc(record,stem,assets)
+            new.add(rel);largest_lazy=max(largest_lazy,item.stat().st_size)
+            continue
+        parent=item.parent.name;
         require(item.suffix=='.json' and parent in ('anchors','pairs'),'unknown data-branch file')
         if parent=='anchors':
             a,d=stem.rsplit('_',1); require(a in assets and d in ('up','down'),'unknown anchor path')
@@ -237,7 +276,20 @@ def audit_output(path,sample=False):
         require('site/vercel.json' in by_name,'missing data-branch Vercel control')
         require(seen_a==set(itertools.product(assets,('up','down'))),'incomplete anchor set')
         require(seen_p==set(itertools.combinations(sorted(monitor),2)),'incomplete pair set')
-    return {'files':len(by_name),'anchor_files':len(seen_a),'pair_files':len(seen_p),'decoded_rows':rr,
+        if generation:
+            all_new={'evolving.json','implied.json'}
+            for a,d in seen_a:all_new.add(f'evolving/{a}_{d}.json')
+            for a,b in seen_p:all_new.add(f'evolving/charts/{a}__{b}.json')
+            for t in dep.TENORS:
+                for cohort in (dep.COHORTS[1:] if t==21 else dep.COHORTS[1:3]):
+                    for metric in dep.METRICS:all_new.add(f'evolving/ranks/{t}_{cohort}_{metric}.json')
+            options=read_json(by_name['implied.json'],ANCHOR_LIMIT)
+            all_new.update(options.get('eligible_pages',[]));usd=options['usd_symbols']
+            for a in usd:
+                for d in ('up','down'):all_new.add(f'implied/{a}_{d}.json')
+            require(all_new==new,'incomplete or extra A44 publication paths')
+    return {'evolving_cells':evolution_cells,'rolling_month_rows':rolling_months,
+            'largest_lazy_bytes':max(largest,largest_lazy),'files':len(by_name),'anchor_files':len(seen_a),'pair_files':len(seen_p),'decoded_rows':rr,
             'index_bytes':by_name['hybrid.json'].stat().st_size,'largest_anchor_bytes':largest,'brief_bytes':by_name['brief.json'].stat().st_size}
 
 
