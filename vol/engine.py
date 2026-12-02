@@ -20,7 +20,7 @@ import numpy as np
 import pandas as pd
 
 TENORS=(5,10,21,42,63,126,252)
-LOOKBACKS={"full":None,"5Y":60,"2Y":24,"1Y":12}
+LOOKBACKS={"full":None,"10Y":120,"5Y":60,"2Y":24,"1Y":12}
 EPOCHS={"full":None,"2Y":24,"1Y":12,"6M":6,"3M":3}
 HIT_PERIODS={"full":None,"2Y":24,"1Y":12}
 HITS=("terminal","up_1","down_1","either_1","inside_1","up_1_5","down_1_5","either_1_5","inside_1_5")
@@ -260,7 +260,10 @@ def _ratios(o,book,t,publication_lag=0):
     ent,ie=_match(book,o["start"]);at,endix=_match(book,o["end"],publication_lag)
     with np.errstate(invalid="ignore",divide="ignore"):
         ivrv=np.where(o["classic_rv"]>0,at/o["classic_rv"],np.nan)
-        rat=o["range"]/(ent*math.sqrt(t/252)*math.sqrt(8/math.pi))
+        # Ratio (PM definition, 3 Dec 2026): cost of an ATM straddle priced at the IV known at the window end,
+        # sigma*sqrt(T/252)*sqrt(2/pi) in %, divided by the range the instrument travelled over those same T days.
+        # Low = gamma cheap versus recently delivered travel; high = expensive.
+        rat=np.where(o["range"]>0,at*math.sqrt(t/252)*math.sqrt(2/math.pi)/o["range"],np.nan)
     return ent,ie,ivrv,rat
 
 
@@ -283,17 +286,23 @@ def _snapshot(o,history,book,t,cut,asof,threshold,known_on):
              fixed=threshold,entry_iv=num(ent[-1]) if len(ent) else None,
              entry_iv_date=iso(qd[ix[-1]]) if len(ix) and ix[-1]>=0 else None,
              ratio=num(ratio[-1]) if len(ratio) else None)
+    # Current Ratio prices the straddle at today's IV (the same quote the IV column shows).
+    straddle=current*math.sqrt(t/252)*math.sqrt(2/math.pi) if current is not None and np.isfinite(current) else np.nan
+    ratio_cur=(straddle/o["range"][-1] if len(o["range"]) and o["range"][-1]>0 and np.isfinite(straddle) else np.nan)
+    x["ratio"]=num(ratio_cur)
     x["iv_rv"]=safe_div(current,o["classic_rv"][-1]) if len(o["classic_rv"]) else None
     x["entry_iv_rv"]=safe_div(ent[-1],o["classic_rv"][-1]) if len(ent) else None
-    expected=current*math.sqrt(t/252)*math.sqrt(8/math.pi)
+    # ratio_now keeps the old A45 reading: range delivered / range implied at the window START (entry IV).
+    expected=(ent[-1]*math.sqrt(t/252)*math.sqrt(8/math.pi)) if len(ent) else np.nan
     ratio_now=(o["range"][-1]/expected if len(o["range"]) and expected>0 else np.nan)
     x["ratio_now"]=num(ratio_now)
-    hist_iv,_=_match(book,history["end"],publication_lag)
-    ratio_now_hist=history["range"]/(hist_iv*math.sqrt(t/252)*math.sqrt(8/math.pi))
+    with np.errstate(invalid="ignore",divide="ignore"):
+        ent_hist,_=_match(book,history["start"])
+        ratio_now_hist=history["range"]/(ent_hist*math.sqrt(t/252)*math.sqrt(8/math.pi))
     # Rank unrounded values so that data with genuine repeated zeros/ties keep
     # their midrank; presentation rounding is a final step.
     rawv={k:(o[k][-1] if len(o[k]) else None) for k in ("terminal_abs","range","rv","classic_rv","parkinson")}
-    rawv.update(ratio=ratio[-1] if len(ratio) else None,
+    rawv.update(ratio=ratio_cur,
                 iv_rv=(current/o["classic_rv"][-1] if len(o["classic_rv"]) and o["classic_rv"][-1]>0 else None),ratio_now=ratio_now)
     distributions=dict(**{k:history[k] for k in ("terminal_abs","range","rv","classic_rv","parkinson")},
                        iv_rv=ivrv_hist,ratio=ratio_hist,ratio_now=ratio_now_hist)

@@ -33,5 +33,5 @@ def test_snapshot_rejects_unlabelled_array():
     cols=list(SNAP_COLS);rows=[['SPX','completed',None,None,None,None,None,0,None,0,'missing',None,
         [1,2,3,4,5,6],[[None]*5]*4,[[0]*5]*4,[[None]*5]*4]]
     doc={**compressed(cols,rows),'v':1,'as_of':'2026-12-01','build_id':'a'*20,'tenor':21,
-         'histories':['full','5Y','2Y','1Y'],'fields':['ratio','range','iv','rv','iv_rv']}
+         'histories':['full','10Y','5Y','2Y','1Y'],'fields':['ratio','range','iv','rv','iv_rv']}
     with pytest.raises(ValueError):view(doc,'snap','21',{'SPX'})
