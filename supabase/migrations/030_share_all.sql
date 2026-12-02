@@ -106,7 +106,8 @@ grant execute on function public.dash_all_access(text, text, text) to anon, auth
 grant execute on function public.dash_all_unlock(text, text, text) to anon, authenticated;
 grant execute on function public.dash_share_all(text, text, text, jsonb) to anon, authenticated;
 
--- Check: one row, key_ok true, functions 4, owner gate still closed for anon (allowed false).
-select dash.all_key_ok((select value #>> '{}' from dash.config where key = 'share_all_key')) as key_ok,
+-- Check: one row, key_ok true, functions 4, owner gate still closed (allowed false), and the link to send your friend.
+select 'https://macro-desk-lake.vercel.app/?view=all&k=' || (select value #>> '{}' from dash.config where key = 'share_all_key') as link,
+       dash.all_key_ok((select value #>> '{}' from dash.config where key = 'share_all_key')) as key_ok,
        (select count(*) from pg_proc where proname in ('all_key_ok', 'dash_all_access', 'dash_all_unlock', 'dash_share_all')) as functions,
        dash.allowed() as allowed_without_link;
