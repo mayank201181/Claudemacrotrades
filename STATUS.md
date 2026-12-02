@@ -1073,6 +1073,10 @@ a compliance view). Details in `docs/history.md`.
     FIXED 2 Dec: he saved the HYBRID_CACHE_KEY secret; the 09:00 UTC run restored and saved the encrypted cache and
     USDCNH and the CNH crosses now run from 27 Jun 2012, no "insufficient" patterns left. Evolving's top
     rows are partly rare-strike effects (US30Y/EU10Y lift interval +2 to +220): read the n_eff and partner base rate.
+    EXCESS JOINT 2 Dec evening (his ask, PRs #226/#227): Evolving ranks by Δ excess joint (joint HR minus the
+    independence product, his "correlation component") by default, plus Δ joint HR, Δ conditional, Δ lift, each with
+    a block-bootstrap 95% interval; brief.json strengthening/breaking_down now come from the excess ranking.
+    VOL TAB: Astra A45 pasted 2 Dec 19:10 SGT (astra_tasks/A45_vol_tab_build.md), not yet landed.
     OPEN: first scheduled runs Thu 3 Dec; first Takeaways footer Mon 7 Dec.
 
 39. **Why new trades dried up (thread "Diagnose why new trades dried up", 2 Dec).** Diagnosis, no trade figures here
