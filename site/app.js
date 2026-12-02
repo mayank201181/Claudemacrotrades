@@ -63,7 +63,7 @@
     if (el.dataset.s0 === undefined) el.dataset.s0 = el.getAttribute('style') || '';
     el.setAttribute('style', el.dataset.s0);
     el.classList.remove('hl');
-    if (!isDark()) return;
+    if (!isDark()) { lightFix(el); return; }
     const bg = el.style.backgroundColor || el.style.background;
     const c = bg && rgbOf(bg);
     if (c) {
@@ -85,6 +85,24 @@
       const [h, s, l] = hsl(fg);
       if (l < 0.6) el.style.color = s < 0.15 ? (l < 0.35 ? '' : `hsl(0, 0%, ${Math.round((1 - l) * 100)}%)`) : `hsl(${h.toFixed(0)}, ${Math.round(s * 100)}%, 72%)`;
     }
+  }
+  // The reverse, on the light theme (2 Dec 2026: Gemini Neon printed a dark-theme email, body text #e2e8f0, links
+  // #38bdf8, faint on white). Text too light for a white page is darkened: a near-white grey takes the page ink, a
+  // light hue keeps its hue at 32% lightness. Mid greys (Fable's #999 quiet lines) and light text on a dark inline
+  // background (header bars, badges) are left as sent.
+  const bgOf = (e) => { const st = e.dataset?.s0 ?? e.getAttribute?.('style') ?? ''; const m = st.match(/background(?:-color)?\s*:\s*([^;]+)/i); return m && rgbOf(m[1]); };
+  function lightFix(el) {
+    // A dark panel stays dark; text it would inherit from the page (near-black) is set light.
+    const b0 = bgOf(el);
+    if (b0 && hsl(b0)[2] < 0.3 && !el.style.color) el.style.color = '#e5e7eb';
+    const fg = el.style.color && rgbOf(el.style.color);
+    if (!fg) return;
+    const [h, s, l] = hsl(fg);
+    if (!(s < 0.25 ? l > 0.7 : l > 0.55)) return;
+    for (let e = el; e && e.nodeType === 1 && !e.classList.contains('card'); e = e.parentElement) {
+      const b = bgOf(e); if (b) { if (hsl(b)[2] < 0.5) return; break; }
+    }
+    el.style.color = s < 0.25 ? 'inherit' : `hsl(${h.toFixed(0)}, ${Math.round(Math.min(s, 0.85) * 100)}%, 32%)`;
   }
   const SEL = '[style*="background"], [style*="color"]';
   const adaptIn = (root) => { if (root.matches?.(SEL)) adapt(root); root.querySelectorAll?.(SEL).forEach(adapt); };
