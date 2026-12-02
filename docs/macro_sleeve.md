@@ -81,11 +81,17 @@ fundamentals base, and see how they do. He said "go for all eight" to the design
   `trig_01MR4enDHt1kp4AGfTKUcshd` (same name and schedule); the old `trig_01KqhJzihoFqnGDo7tWb2qi4` is switched off.
   The new one has no model set, so it runs on the project default until the owner picks Fable 5.2 high on its page.
 
+- **2 Dec 2026 fix (his yes).** The flat p0 = 1/(1 + r/r) gave EV = 0 by construction, and no-chase rejected every
+  extended trend, so nothing was carded on 22 or 29 Nov. p now starts at the own-history base rate
+  (`scripts/macro_sleeve/base_rate.sql`) for the asset, direction and trend state, moved at most 10 points; an extended
+  candidate becomes a PENDING LIMIT 1 ATR(20) back, valid 10 sessions. Task re-created as `trig_011rFypozS4Ppn2wXDZVnYwR`.
+
 ## Files
 
 | File | What |
 |---|---|
 | `scripts/macro_sleeve/task_prompt.txt` | the task's prompt, as stored (no keys) |
+| `scripts/macro_sleeve/base_rate.sql` | the base-rate query the task runs each Sunday (read-only) |
 | `scripts/macro_sleeve/replay.sql` | the three-month replay of tested views (read-only, counts and R only) |
 | `scripts/fundpack/fundpack.py` | section 1b regime scorecard (`scorecard()`), HOW TO USE item 6 |
 | `supabase/rules/R24_macro_sleeve.sql` | the first daily read-and-print rule, replaced by R27 before it went in force |
