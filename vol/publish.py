@@ -1,0 +1,81 @@
+"""Construct a compact, price-free inventory and morning briefing."""
+from __future__ import annotations
+
+from collections import Counter
+from datetime import date, timedelta
+import json
+from pathlib import Path
+
+from .engine import TENORS, dump
+
+MATURITY = dict(zip(TENORS, ('1W','2W','1M','2M','3M','6M','1Y')))
+META = ('symbol name unit asset_class provider source fixing first_date last_date stale status '
+        'range_source range_first range_last ohlc_rows latest_local_closed_date provisional_as_of range_first_date range_last_date highlow_source highlow_first_date highlow_last_date '
+        'range_status range_reason reason aliases chips groups rows hl_rows range_rows expected_lag_days').split()
+TRAVEL = ('symbol tenor cohort full recent delta change_pct lo hi sig n neff end unit reading').split()
+
+
+def brief_and_coverage(out, metadata, result, as_of):
+    by_symbol = {m['symbol']: m for m in metadata}
+    coverage = Counter(universe=len(metadata), series_tenors=0, with_outcome=0, with_range=0,
+                       with_iv=0, with_both=0, with_neither=0, provisional=0, provisional_ranges=0,
+                       entry_priced_ranges=0, variance_pnl=0)
+    universe, extremes = [], {'iv': [], 'iv_rv': []}
+    first, last = None, None
+    for asset in result['assets']:
+        symbol = asset['symbol']
+        detail = json.loads((out/'assets'/(symbol+'.json')).read_text())
+        row = {k:v for k,v in by_symbol[symbol].items() if k in META}
+        row.update(symbol=symbol, unit=asset['unit'], stale=asset['stale'], status=asset['status'],
+                   last_date=asset['date'])
+        universe.append(row)
+        date0 = row.get('first_date')
+        if date0: first = min(first or date0, date0)
+        if asset['date']: last = max(last or asset['date'],asset['date'])
+        for tenor, d in detail['tenors'].items():
+            t=int(tenor)
+            cur=d['current']
+            realised=cur.get('terminal_abs') is not None
+            iv=cur.get('iv') is not None
+            coverage.update(series_tenors=1, with_outcome=int(realised), with_range=int(cur['range'] is not None),
+                            with_iv=int(iv),with_both=int(realised and iv), with_neither=int(not realised and not iv),
+                            provisional=int(d.get('provisional') is not None),
+                            provisional_ranges=int((d.get('provisional') or {}).get('range') is not None),
+                            entry_priced_ranges=int(cur.get('ratio') is not None), variance_pnl=int(d['swap']['n']>0))
+            if asset['stale'] or not iv: continue
+            for field in extremes:
+                info=d['percentiles'][field]['full']
+                p,n=info['p'],info['n']
+                if cur.get(field) is None or p is None or n<1: continue
+                # Ranking IV/RV combines two marks. Preserve their dates in the reading.
+                label=f"{cur['iv']:.2f}% IV" if field=='iv' else f"{cur['iv_rv']:.2f}× IV / terminal RV"
+                close_date=cur['iv_date'] if field=='iv' else cur['end']
+                base=f"{symbol} {MATURITY[t]} {label} ranks at the {p:.1f} percentile over {n:,} prior observations."
+                if field=='iv_rv' and cur['iv_date']!=close_date:
+                    base+=f" IV {cur['iv_date']}, realised through {close_date}."
+                extremes[field].append(dict(symbol=symbol,tenor=t,metric=field,value=cur[field],p=p,n=n,
+                                            date=close_date,reading=base))
+    brief=dict(as_of=as_of)
+    for field,rows in extremes.items():
+        # Wide historical support breaks percentile ties; symbol then tenor keeps the feed stable.
+        for side,sign in [('high',-1),('low',1)]:
+            brief[field+'_'+side]=sorted(rows,key=lambda r:(sign*r['p'],-r['n'],r['symbol'],r['tenor']))[:10]
+    changes=[r for r in result['evolving'] if (r['metric'],r['tenor'],r['cohort'])==('range',21,'1Y')]
+    for label,more in [('travelling_more',True),('travelling_less',False)]:
+        subset=[r for r in changes if r['delta']>0] if more else [r for r in changes if r['delta']<0]
+        subset.sort(key=lambda r:((-1 if more else 1)*r['change_pct'],r['symbol']))
+        brief[label]=[{k:r[k] for k in TRAVEL} for r in subset[:10]]
+    return universe,{**coverage,'first_date':first,'last_date':last},brief
+
+
+def cboe_rows(marks, coverage):
+    source={(r['symbol'],r['session_tenor']):r for r in coverage if r['session_tenor']}
+    return [dict(symbol=key[0],tenor=key[1],iv=iv*100.,date=day,n=None,
+                 available_date=(date.fromisoformat(day)+timedelta(days=1)).isoformat(),
+                 provider='Cboe '+source[key]['index'],timing='Published daily option-strip index')
+            for key, days in marks.items() for day,iv in sorted(days.items())]
+
+
+def public_cboe(rows):
+    # The native volatility figure is a single current derived option-strip volatility (%).
+    return [{**r,'last_iv':None if r['last_iv'] is None else r['last_iv']*100} for r in rows]

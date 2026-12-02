@@ -1,0 +1,103 @@
+import json
+import math
+from datetime import date,datetime,timedelta,timezone
+from pathlib import Path
+from urllib.parse import parse_qs,urlsplit
+import struct,lzma,calendar
+from vol import source_bars as bars,sources
+UTC=timezone.utc
+BAR=(1.,1.3,.9,1.2)
+
+def test_sunday_contributes_to_monday_without_inventing_a_session():
+    sun=datetime(2026,11,29,tzinfo=UTC);mon=sun+timedelta(days=1)
+    path={sun:(1,2,.7,1.2),mon:(1.2,1.3,.9,1.1)}
+    assert bars.from_daily(path,sun.date(),mon.date())=={str(mon.date()):(1,2,.7,1.1)}
+    assert bars.from_daily({sun:BAR},sun.date(),mon.date())=={}
+
+def test_incomplete_daily_path_never_masquerades_as_full_partial():
+    start=datetime(2026,12,2,tzinfo=UTC)
+    series={start+timedelta(hours=i):BAR for i in (0,2,3)}
+    now=start+timedelta(hours=4,minutes=16)
+    assert bars.intraday(series,date(2026,12,1),now) is None
+    series[start+timedelta(hours=1)]=BAR
+    x=bars.intraday(series,date(2026,12,1),now)
+    assert x['as_of_utc'].startswith('2026-12-02T04:00') and x['high']==1.3
+    assert bars.intraday(series,date(2026,12,1),now+timedelta(hours=4)) is None
+
+def test_ny_close_dst_and_gap_invalidate_only_range():
+    for day,hour in [(date(2026,7,1),21),(date(2026,12,2),22)]:
+        end=datetime.combine(day,datetime.min.time(),UTC)+timedelta(hours=hour)
+        rec={end-timedelta(hours=i):BAR for i in range(1,25)}
+        rec[end-timedelta(hours=24)]=(1.1,2.,.8,1.2)
+        assert bars.ny_daily(rec,day,day)[str(day)]==(1.1,2.,.8,1.2)
+        del rec[end-timedelta(hours=3)]
+        assert bars.ny_daily(rec,day,day)[str(day)]==(None,None,None,BAR[3])
+        del rec[end-timedelta(hours=1)]
+        assert str(day) not in bars.ny_daily(rec,day,day)
+
+def test_daily_backfill_keeps_overlapping_older_bucket(monkeypatch):
+    ends=[]
+    def read(sym,iv,end,limit):
+        ends.append(end)
+        when=(2014,2,28) if end.year==2026 else (2005,1,3)
+        return {datetime(*when,tzinfo=UTC):BAR}
+    monkeypatch.setattr(bars,'duka',read)
+    got=bars.daily_history('EURUSD',date(2005,1,1),date(2026,12,1))
+    assert min(got)=='2005-01-03' and len(ends)==2
+
+def test_noon_derived_cross_touches_are_missing(monkeypatch,tmp_path):
+    from hybrid import cache
+    for s,v in [('USDJPY',150.),('USDKRW',1500.)]:
+        cache.store_series(tmp_path,s,{'2025-02-10':v})
+        cache.save_meta(tmp_path,s,{'fixing':'12:00 America/New_York'})
+    q,meta=sources.noon_cross('KRWJPY',tmp_path,date(2025,1,1),date(2025,12,31))
+    assert q['2025-02-10'][:3]==(None,None,None) and math.isclose(q['2025-02-10'][3],.1)
+    assert 'H.10' in meta['provider']
+
+def test_never_join_source_identity_or_venue_cut():
+    original={'2012-06-26':BAR};new={'2014-01-02':BAR}
+    one={'provider':'Dukascopy','fixing':'UTC'}
+    two={'provider':'Dukascopy','fixing':'NY17'}
+    assert sources.merge_cache(original,one,new,two)==new
+    assert sources.merge_cache(original,one,new,one)==original|new
+
+def test_unconfirmed_flat_is_a_close_only_record():
+    rows={'1':BAR,'2':(1.2,1.2,1.2,1.2),'3':BAR}
+    assert sources.clear_unconfirmed_ranges(rows)==1
+    assert rows['2']==(None,None,None,1.2) and rows['1']==BAR
+
+def test_g10_one_orientation_per_pair():
+    from itertools import combinations
+    syms=sources.fx_universe()
+    for a,c in combinations(sources.G10,2):assert int(a+c in syms)+int(c+a in syms)==1
+
+def test_reject_spurious_intraday_end_tick_and_delayed_quotes(monkeypatch):
+    base=datetime(2026,12,2,8,tzinfo=UTC);sec=int(base.timestamp())
+    def payload(*_,**__):
+        vals={k:[v]*3 for k,v in zip(('open','high','low','close'),BAR)}
+        return json.dumps({'chart':{'result':[{'meta':{'symbol':'DI','exchangeTimezoneName':'UTC',
+             'currentTradingPeriod':{'regular':{'start':sec,'end':sec+8*3600}}},
+             'timestamp':[sec,sec+300,sec+397],'indicators':{'quote':[vals]}}]}}).encode()
+    monkeypatch.setattr(bars,'get_bytes',payload)
+    live,closed=bars.yahoo_open('DI',date(2026,12,1),base+timedelta(minutes=15))
+    assert closed is None and live['completed_5min_count']==2
+    assert live['as_of_utc'].startswith('2026-12-02T08:10:')
+    assert bars.yahoo_open('DI',date(2026,12,1),base+timedelta(hours=2))==(None,None)
+
+def test_local_cash_completion_requires_verified_native_daily_symbol_and_cut(monkeypatch):
+    when=datetime(2026,12,2,11,tzinfo=UTC)
+    info={'ticker':'^N225','fixing':'Tokyo exchange date'}
+    monkeypatch.setattr(bars,'yahoo_open',lambda *args:(None,'2026-12-02'))
+    monkeypatch.setattr(bars,'yahoo',lambda *args:({'2026-12-02':BAR},info))
+    assert sources.completed_local('N225',info,date(2026,12,1),when)==(None,{'2026-12-02':BAR},'2026-12-02')
+    assert sources.completed_local('N225',info,date(2026,12,1),when,'2026-12-02')==(None,{},'2026-12-02')
+    monkeypatch.setattr(bars,'yahoo',lambda *args:({'2026-12-02':BAR},{'ticker':'WRONG','fixing':info['fixing']}))
+    assert sources.completed_local('N225',info,date(2026,12,1),when)==(None,{},None)
+    monkeypatch.setattr(bars,'yahoo',lambda *args:({'2026-12-02':(None,None,None,10.)},info))
+    assert sources.completed_local('N225',info,date(2026,12,1),when)==(None,{},None)
+
+def test_same_cut_reread_without_highs_keeps_verified_path_but_only_at_identical_close():
+    meta={'provider':'Dukascopy','fixing':'NY'}
+    old={'d':(1,1.2,.9,1.1)}
+    assert sources.merge_cache(old,meta,{'d':(None,None,None,1.1)},meta)==old
+    assert sources.merge_cache(old,meta,{'d':(None,None,None,1.11)},meta)=={'d':(None,None,None,1.11)}
