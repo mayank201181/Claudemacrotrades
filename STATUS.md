@@ -1063,6 +1063,17 @@ a compliance view). Details in `docs/history.md`.
     R55 HYBRID BRIEF proposed (both Takeaways read brief.json; at most 3 lines, only where a theme's expression is
     two-leg or on one of the 8 anchors; footer "Hybrid brief: ..."), applies Sun 6 Dec 20:00 SGT unless opposed; text
     `supabase/rules/R55_hybrid_brief.sql`. A41b seed DB (177 MB) stays on Drive only (not needed by the job).
+    V2 2 Dec evening (owner's feedback: AUDCNH vs AUDUSD is mechanical, base rates needed, wants co-movement that
+    is strengthening or breaking down and implied vs realised; Astra A44, prompt astra_tasks/A44_evolving_correlation.md,
+    PR #220): mechanical pairs hidden by default with reason codes (5,611 of 6,105 pairs kept), every row shows
+    P(anchor), P(partner), joint, independence and lift (default rank), new Evolving view (1Y/2Y/6M/3M vs full, bootstrap
+    significance, monthly charts), Implied vs realised on DTCC vol triangles (6 fresh one-month USD triangles only).
+    85/85 pytest, render test on all views. R58 proposed (extends R55 with the strengthening, breaking-down and
+    implied-gap lists, significant rows only), applies Sun 6 Dec 20:00 SGT; text supabase/rules/R58_hybrid_brief_evolving.sql.
+    KNOWN ISSUE: without the HYBRID_CACHE_KEY secret every run is cold, and on the 08:40 and 08:50 UTC runs Dukascopy
+    returned CNH only from Jul 2026 (the 06:13 run had 2014 on), so CNH pairs and the CNH patterns read "insufficient";
+    the secret (repo Settings, Secrets, Actions, base64 of 32 random bytes) lets the history persist. Evolving's top
+    rows are partly rare-strike effects (US30Y/EU10Y lift interval +2 to +220): read the n_eff and partner base rate.
     OPEN: first scheduled runs Thu 3 Dec; first Takeaways footer Mon 7 Dec.
 
 39. **Why new trades dried up (thread "Diagnose why new trades dried up", 2 Dec).** Diagnosis, no trade figures here
