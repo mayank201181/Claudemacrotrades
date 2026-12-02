@@ -1076,7 +1076,14 @@ a compliance view). Details in `docs/history.md`.
     EXCESS JOINT 2 Dec evening (his ask, PRs #226/#227): Evolving ranks by Δ excess joint (joint HR minus the
     independence product, his "correlation component") by default, plus Δ joint HR, Δ conditional, Δ lift, each with
     a block-bootstrap 95% interval; brief.json strengthening/breaking_down now come from the excess ranking.
-    VOL TAB: Astra A45 pasted 2 Dec 19:10 SGT (astra_tasks/A45_vol_tab_build.md), not yet landed.
+    VOL TAB LIVE 2 Dec 21:55 SGT (Astra A45, PRs #229-#231; his ask + his pro-forma screenshot): vol/ job,
+    workflow "Vol outcomes" runs after each Hybrid run, publishes derived stats to branch vol-data; site/vol.js,
+    ?view=vol share link. 136 instruments x 7 tenors; FX IV from DTCC prints (2Y backfill complete 2 Dec, 119 cells
+    with IV), equity/commodity IV from CBOE. Our changes: IV/RV on close-to-close RV (Astra's single-window terminal
+    RV gave 100-200x); bare "Mozilla/5.0" UA for Yahoo (429 on full browser UAs from cloud IPs; also in Hybrid);
+    native Dukascopy ranges retried daily. OPEN: the majors (EURUSD, USDJPY...) show no high-low range until the
+    first run with as_of 2 Dec (Thu 3 Dec 05:10 SGT) retries Dukascopy; check with_range rises from 463 toward ~800.
+    "Ratio" = range / implied expected range is our definition; his own dashboard's Ratio definition is unknown.
     OPEN: first scheduled runs Thu 3 Dec; first Takeaways footer Mon 7 Dec.
 
 39. **Why new trades dried up (thread "Diagnose why new trades dried up", 2 Dec).** Diagnosis, no trade figures here
