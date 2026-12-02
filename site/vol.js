@@ -36,7 +36,7 @@
     const button=(name,label,attr='')=>'<button type="button" data-act="'+name+'" '+attr+'>'+label+'</button>';
     const tenors=()=>Object.entries(TENORS);
     const tenorControl=()=>select('tenor','Tenor',tenors());
-    const lookControl=()=>select('look','Percentile history',[['full','Full'],['5Y','5Y'],['2Y','2Y'],['1Y','1Y']]);
+    const lookControl=()=>select('look','Percentile history',[['full','Full'],['10Y','10Y'],['5Y','5Y'],['2Y','2Y'],['1Y','1Y']]);
     const markControl=()=>select('mark','Window',[['completed','Latest completed'],['provisional','In progress']]);
     const controls=(...xs)=>'<div class="vd-controls">'+xs.join('')+'</div>';
     const assetName=s=>assets.get(s)?.name||s;
@@ -86,8 +86,8 @@
       try{return await task;}catch(ex){cache.delete(url);throw ex;}
     }
     const FIELDS={ratio:'ratio',range:'range',iv:'iv',rv:'classic_rv',ivrv:'iv_rv'};
-    const otherFields={terminal_abs:'Absolute terminal move',range:'Range',rv:'Outcome RV (annual)',parkinson:'Parkinson RV (annual)',classic_rv:'Close-to-close RV (annual)',iv:'IV (annual)',iv_rv:'IV / close-to-close RV',entry_iv_rv:'Entry IV / close-to-close RV',ratio:'Range / entry-implied range',ratio_now:'Range / current-implied range'};
-    const eraLabel={full:'Full', '5Y':'5Y', '2Y':'2Y','1Y':'1Y','6M':'6M','3M':'3M'};
+    const otherFields={terminal_abs:'Absolute terminal move',range:'Range',rv:'Outcome RV (annual)',parkinson:'Parkinson RV (annual)',classic_rv:'Close-to-close RV (annual)',iv:'IV (annual)',iv_rv:'IV / close-to-close RV',entry_iv_rv:'Entry IV / close-to-close RV',ratio:'Straddle cost / range (Ratio)',ratio_now:'Range / entry-implied range'};
+    const eraLabel={full:'Full','10Y':'10Y','5Y':'5Y', '2Y':'2Y','1Y':'1Y','6M':'6M','3M':'3M'};
     const evNames={range:'Median range',terminal_abs:'Median terminal move',terminal_hit:'Terminal hit',touch_up:'Up touch · 1×',touch_down:'Down touch · 1×',touch_either:'Either touch · 1×',no_touch:'Inside · 1×',touch_up_1_5:'Up touch · 1.5×',touch_down_1_5:'Down touch · 1.5×',touch_either_1_5:'Either touch · 1.5×',no_touch_1_5:'Inside · 1.5×'};
     const hitNames={terminal:'Straddle breakeven',up_1:'Up touch · 1×',down_1:'Down touch · 1×',either_1:'Either touch · 1×',inside_1:'Inside · 1×',up_1_5:'Up touch · 1.5×',down_1_5:'Down touch · 1.5×',either_1_5:'Either touch · 1.5×',inside_1_5:'Inside · 1.5×'};
     const sizeFmt=(v,unit)=>!valid(v)?'—':unit==='bp'?num(v,1)+' bp':percent(v,2);
@@ -157,11 +157,11 @@
           if(ranked&&k==='iv'&&valid(x))return z+sub('n '+num(r.counts?.[hist]?.[ix('iv')],0)+' · from '+e(r.firsts?.[hist]?.[ix('iv')]||'—'));return z;},
         r=>ranked?p(r,k):r.values?.[ix(k)],{percentile:r=>p(r,k),tip:r=>{
           const rank='Percentile '+num(p(r,k),1)+' · n '+num(r.counts?.[hist]?.[ix(k)],0)+' · from '+(r.firsts?.[hist]?.[ix(k)]||'—');
-          if(k==='ratio')return 'Entry-priced implied range · entry IV '+(r.entry_iv_date||'—')+' · ratio at current IV '+valueFmt(r.ratio_now,'ratio',uv(r.symbol))+' · '+rank;
+          if(k==='ratio'){const iv=r.values?.[ix('iv')],st=valid(iv)?iv*Math.sqrt(Number(state.tenor)/252)*Math.sqrt(2/Math.PI):null;return 'ATM straddle at current IV ≈ '+sizeFmt(st,uv(r.symbol))+' ÷ range over the last '+e(state.tenor)+' sessions · below 1 = gamma cheap vs delivered travel · range ÷ entry-implied range '+valueFmt(r.ratio_now,'ratio',uv(r.symbol))+' · '+rank;}
           return (k==='iv'?'IV mark '+(r.iv_date||'—')+' · history begins '+(r.iv_first||'—')+' · ':'')+rank;}});
       })];
       const s=scope?'Cross-asset snapshot':'FX & metals snapshot';
-      return controls(tenorControl(),lookControl(),markControl())+(scope?'':groups())+preferences()+'<div class="vd-title"><h2>'+s+'</h2><span>'+num(rows.length,0)+' instruments</span></div>'+note('Ratio uses entry IV. RV is annualised terminal-move volatility. IV/RV uses current IV. '+(state.mark==='provisional'?'Provisional marks use the latest observed partial session. ':'')+'Green marks lower historical percentiles and red marks higher ones. Tap an instrument for dates, both ratio bases and hit rates.')+table(scope?'cross':'snap',s,columns,rows,p);
+      return controls(tenorControl(),lookControl(),markControl())+(scope?'':groups())+preferences()+'<div class="vd-title"><h2>'+s+'</h2><span>'+num(rows.length,0)+' instruments</span></div>'+note('Ratio = cost of an ATM straddle at current IV (IV·√(T/252)·0.8) ÷ high-low range over the same tenor just past; low = gamma cheap vs what was delivered. RV is close-to-close. IV/RV uses current IV. '+(state.mark==='provisional'?'Provisional marks use the latest observed partial session. ':'')+'Green marks lower historical percentiles and red marks higher ones. Tap an instrument for dates, both ratio bases and hit rates.')+table(scope?'cross':'snap',s,columns,rows,p);
     }
     const scopeControl=()=>select('scope','Universe',[['all','All assets'],['fx','FX & metals'],['cross','Cross-asset']]);
     function scoped(r){const c=assets.get(r.symbol)?.asset_class;return state.scope==='all'||(state.scope==='cross'?c!=='fx':(['fx','metals'].includes(c)&&groupMatch(r.symbol)));}
@@ -200,7 +200,7 @@
     const notices=new Set();
     async function route(v){
       const version=idx.build_id;
-      if(!['full','5Y','2Y','1Y'].includes(state.look))state.look='full';
+      if(!['full','10Y','5Y','2Y','1Y'].includes(state.look))state.look='full';
       const detail=()=>read('assets/'+encodeURIComponent(state.asset)+'.json',version);
       if(v==='snapshot'||v==='cross')return snapshot(await read('snap/'+state.tenor+'.json',version));
       if(v==='signals')return swaps(await read('swap/'+state.tenor+'.json',version));

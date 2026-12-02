@@ -102,7 +102,7 @@ def _anniversary(day, years):
 def _ranks(rows, day):
     value = rows[day]
     d = date.fromisoformat(day)
-    windows = {"full": None, **{f"{y}Y": _anniversary(d,y).isoformat() for y in (5,2,1)}}
+    windows = {"full": None, **{f"{y}Y": _anniversary(d,y).isoformat() for y in (10,5,2,1)}}
     ranks = {}
     for window, start in windows.items():
         # Midrank against preceding observed closes; the mark itself is held out.
@@ -138,7 +138,7 @@ def _one(cache, spec, as_of, refresh):
     last = max(values, default=None)
     age = (date.fromisoformat(as_of) - date.fromisoformat(last)).days if last else None
     status = "missing" if last is None else "stale" if age > 5 else "current"
-    ranks = _ranks(values, last) if last else dict.fromkeys(("full","5Y","2Y","1Y"))
+    ranks = _ranks(values, last) if last else dict.fromkeys(("full","10Y","5Y","2Y","1Y"))
     coverage = dict(index=spec.ticker, symbol=spec.symbol, name=spec.name,
                     calendar_days=spec.days, session_tenor=spec.sessions,
                     first_date=min(values,default=None), last_date=last, last_iv=values.get(last),

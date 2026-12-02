@@ -280,7 +280,7 @@ def analyze(cache,out,rows,known_on=None,selected=None):
             v=current[k];add("latest completed",k,str(v) if type(v) is date else v,cur[k],
                              "Actual native session close endpoints; range from subsequent bars and the entry close.")
         for k in ("terminal_abs","range"):
-            for cohort in ("full","5Y","2Y","1Y"):
+            for cohort in ("full","10Y","5Y","2Y","1Y"):
                 hist=[r[k] for r in h if cut(cutoff,cohort)<=r["end"]<cutoff and r[k] is not None]
                 cell=d["percentiles"][k][cohort]
                 add(cohort,k+" percentile",midrank(hist,current[k]),cell["p"],"Strictly earlier completed observations; ties receive half weight.")
@@ -288,12 +288,12 @@ def analyze(cache,out,rows,known_on=None,selected=None):
         init=known(marks,current["start"])
         availability_lag=(known_on or global_cut+timedelta(days=1))-global_cut
         now=known(marks,global_cut,global_cut+availability_lag)
-        rr=current["range"]/(init[1]*math.sqrt(T/252)*math.sqrt(8/math.pi)) if current["range"] is not None and init else None
+        rr=(now[1]*math.sqrt(T/252)*math.sqrt(2/math.pi)/current["range"]) if current["range"] and now else None
         expected_ratios={"entry_iv":init[1] if init else None,"entry_iv_date":str(init[0]) if init else None,
                          "iv":now[1] if now else None,"iv_date":str(now[0]) if now else None,"ratio":rr,
                          "iv_rv":now[1]/current["rv"] if now and current["rv"] else None,
                          "entry_iv_rv":init[1]/current["rv"] if init and current["rv"] else None,
-                         "ratio_now":current["range"]/(now[1]*math.sqrt(T/252)*math.sqrt(8/math.pi)) if now and current["range"] is not None else None}
+                         "ratio_now":current["range"]/(init[1]*math.sqrt(T/252)*math.sqrt(8/math.pi)) if init and current["range"] is not None else None}
         for k,v in expected_ratios.items():add("matched timestamps",k,v,cur[k],"Current quote uses publication cutoff. Entry quote uses window start.")
         if sym in ("SPX","AUDUSD") and T==21:
             for field,x in (("iv_rv",expected_ratios["iv_rv"]),("ratio",rr),("iv",expected_ratios["iv"])):
@@ -308,9 +308,9 @@ def analyze(cache,out,rows,known_on=None,selected=None):
                         if field=="iv_rv" and r["rv"]:
                             q=known(marks,r["end"],r["end"]+availability_lag)
                             if q:val=q[1]/r["rv"]
-                        elif field=="ratio" and r["range"] is not None:
-                            q=known(marks,r["start"])
-                            if q:val=r["range"]/(q[1]*math.sqrt(T/252)*math.sqrt(8/math.pi))
+                        elif field=="ratio" and r["range"]:
+                            q=known(marks,r["end"],r["end"]+availability_lag)
+                            if q:val=q[1]*math.sqrt(T/252)*math.sqrt(2/math.pi)/r["range"]
                         if val is not None:records.append((r["end"],val))
                 for group in ("full","1Y"):
                     hist=[val for when,val in records if when>=cut(day0,group)]

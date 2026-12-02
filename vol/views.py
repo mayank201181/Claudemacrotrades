@@ -9,7 +9,7 @@ from pathlib import Path
 
 from .engine import TENORS
 
-HIST=('full','5Y','2Y','1Y')
+HIST=('full','10Y','5Y','2Y','1Y')
 FIELDS=('ratio','range','iv','rv','iv_rv')
 EPOCHS=('2Y','1Y','6M','3M')
 METRICS=('range','terminal_abs','terminal_hit','touch_up','touch_down','touch_either','no_touch',
