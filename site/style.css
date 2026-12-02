@@ -121,3 +121,53 @@ button.link { background: none; border: 0; padding: 0; color: var(--accent, #256
 .filterseg { flex-wrap: wrap; margin: 0 0 10px; }
 .asof-note { margin: 0 0 10px; padding: 10px 12px; }
 .nowrap { white-space: nowrap; }
+
+/* Hybrid — parent site supplies typography, theme and colour tokens. */
+.hy { max-width: 1080px; margin-inline: auto; min-width: 0; }
+.hy h1 { font-size: clamp(1.45rem, 3vw, 1.9rem); line-height: 1.15; margin: 0; letter-spacing: -.035em; }
+.hy h2 { font-size: 1.12rem; line-height: 1.3; margin: 0; }
+.hy h3 { font-size: 1rem; margin: 0; }
+.hy p { margin: .35rem 0; }
+.hy header, .hy .hy-section-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .35rem .8rem; }
+.hy nav { display: flex; gap: .18rem; padding: .2rem; margin: 1rem 0; background: var(--panel-2); border-radius: 8px; }
+.hy nav button { flex: 1; border: 0; background: transparent; color: var(--muted); padding: .55rem .2rem; font-size: .9rem; white-space: nowrap; }
+.hy nav [aria-pressed="true"] { color: var(--ink); background: var(--panel); font-weight: 650; box-shadow: 0 1px 2px #0002; }
+.hy .hy-controls { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .6rem .75rem; margin-block: .75rem; }
+.hy label { display: grid; gap: .18rem; color: var(--muted); font-size: .81rem; font-weight: 550; min-width: 0; }
+.hy select, .hy input { width: 100%; min-width: 0; min-height: 42px; font: inherit; font-size: 16px; font-weight: 500; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: .35rem .5rem; }
+.hy button:focus-visible, .hy summary:focus-visible, .hy select:focus-visible, .hy input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hy .hy-meta { color: var(--muted); font-size: .86rem; }
+.hy .hy-warn { color: var(--warn); }
+.hy .hy-note { border-left: 3px solid var(--accent); padding: .35rem .7rem; background: var(--accent-soft); }
+.hy .hy-error { border-left: 3px solid var(--warn); padding: .45rem .75rem; }
+.hy .hy-section { margin: 1rem 0; }
+.hy .hy-list { border-top: 1px solid var(--line); margin: .4rem 0; }
+.hy .hy-row { border-bottom: 1px solid var(--line); padding: 0; }
+.hy .hy-row > summary { display: block; color: var(--ink); font-size: inherit; margin: 0; padding: .52rem 0; }
+.hy .hy-row > summary::before { content: none; }
+.hy .hy-row summary .hy-name::after { content: ' ▸'; color: var(--muted); font-size: .9em; }
+.hy .hy-row[open] summary .hy-name::after { content: ' ▾'; }
+.hy .hy-head { display: flex; align-items: baseline; gap: .45rem; overflow-wrap: anywhere; }
+.hy .hy-rank { color: var(--muted); font-variant-numeric: tabular-nums; font-size: .8rem; }
+.hy .hy-name { font-weight: 680; }
+.hy .hy-metrics { display: grid; grid-template-columns: repeat(auto-fit,minmax(62px,1fr)); gap: .45rem .7rem; margin: .29rem 0; }
+.hy .hy-metrics div { min-width: 0; }
+.hy dt { color: var(--muted); font-size: .75rem; }
+.hy dd { margin: 0; font-variant-numeric: tabular-nums; }
+.hy .hy-wrap { overflow-x: auto; max-width: 100%; margin: .45rem 0 .7rem; }
+.hy table { border-collapse: collapse; width: 100%; font-size: .86rem; font-variant-numeric: tabular-nums; }
+.hy th,.hy td { text-align: left; padding: .38rem .48rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.hy th { color: var(--muted); font-weight: 550; }
+.hy .hy-wrap caption { text-align: left; padding: .32rem .48rem; font-weight: 600; }
+.hy .hy-sources { overflow-wrap: anywhere; }
+.hy .hy-brief { margin: .4rem 0; padding: 0 0 0 1.5rem; }
+.hy .hy-brief li { padding: .3rem 0; border-bottom: 1px solid var(--line); }
+.hy .hy-next { min-height: 42px; margin-block: .5rem; }
+@media (min-width: 700px) {
+  .hy nav { width: max-content; }
+  .hy nav button { min-width: 105px; padding: .55rem .8rem; }
+  .hy .hy-controls { grid-template-columns: repeat(auto-fit,minmax(110px,1fr)); }
+  .hy .hy-row > summary { display: grid; grid-template-columns: minmax(145px, .7fr) 2.3fr; align-items: center; gap: 1rem; }
+  .hy .hy-metrics { margin: 0; }
+  .hy .hy-row .hy-meta { grid-column: 1 / -1; }
+}

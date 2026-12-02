@@ -1,0 +1,104 @@
+id,display,asset_class,category,snapshot_ticker,snapshot_note,compute_method,leg1,leg2,identity
+EURUSD,EUR/USD,fx,G10,EURUSD.FOREX,,,,,May public snapshot
+GBPUSD,GBP/USD,fx,G10,GBPUSD.FOREX,,,,,May public snapshot
+AUDUSD,AUD/USD,fx,G10,AUDUSD.FOREX,,,,,May public snapshot
+NZDUSD,NZD/USD,fx,G10,NZDUSD.FOREX,,,,,May public snapshot
+USDCAD,USD/CAD,fx,G10,USDCAD.FOREX,,,,,May public snapshot
+USDJPY,USD/JPY,fx,G10,USDJPY.FOREX,,,,,May public snapshot
+USDCHF,USD/CHF,fx,G10,USDCHF.FOREX,,,,,May public snapshot
+USDSEK,USD/SEK,fx,G10,USDSEK.FOREX,,,,,May public snapshot
+USDNOK,USD/NOK,fx,G10,USDNOK.FOREX,,,,,May public snapshot
+USDCNH,USD/CNH,fx,EM Asia,USDCNH.FOREX,,,,,May public snapshot
+USDMXN,USD/MXN,fx,EM LatAm,USDMXN.FOREX,,,,,May public snapshot
+USDBRL,USD/BRL,fx,EM LatAm,USDBRL.FOREX,,,,,May public snapshot
+USDZAR,USD/ZAR,fx,EM EMEA,USDZAR.FOREX,,,,,May public snapshot
+USDSGD,USD/SGD,fx,EM Asia,USDSGD.FOREX,,,,,May public snapshot
+USDTHB,USD/THB,fx,EM Asia,USDTHB.FOREX,,,,,May public snapshot
+USDINR,USD/INR,fx,EM Asia,USDINR.FOREX,,,,,May public snapshot
+USDKRW,USD/KRW,fx,EM Asia,USDKRW.FOREX,,,,,May public snapshot
+USDPHP,USD/PHP,fx,EM Asia,USDPHP.FOREX,,,,,May public snapshot
+USDIDR,USD/IDR,fx,EM Asia,USDIDR.FOREX,,,,,May public snapshot
+USDTWD,USD/TWD,fx,EM Asia,USDTWD.FOREX,,,,,May public snapshot
+USDTRY,USD/TRY,fx,EM EMEA,USDTRY.FOREX,,,,,May public snapshot
+EURJPY,EUR/JPY,fx,G10 Cross,COMPUTED,,multiply,EURUSD,USDJPY,May public snapshot
+EURGBP,EUR/GBP,fx,G10 Cross,COMPUTED,,divide,EURUSD,GBPUSD,May public snapshot
+EURAUD,EUR/AUD,fx,G10 Cross,COMPUTED,,divide,EURUSD,AUDUSD,May public snapshot
+EURNZD,EUR/NZD,fx,G10 Cross,COMPUTED,,divide,EURUSD,NZDUSD,May public snapshot
+EURCHF,EUR/CHF,fx,G10 Cross,COMPUTED,,multiply,EURUSD,USDCHF,May public snapshot
+EURCAD,EUR/CAD,fx,G10 Cross,COMPUTED,,multiply,EURUSD,USDCAD,May public snapshot
+EURSEK,EUR/SEK,fx,G10 Cross,COMPUTED,,multiply,EURUSD,USDSEK,May public snapshot
+EURNOK,EUR/NOK,fx,G10 Cross,COMPUTED,,multiply,EURUSD,USDNOK,May public snapshot
+GBPJPY,GBP/JPY,fx,G10 Cross,COMPUTED,,multiply,GBPUSD,USDJPY,May public snapshot
+GBPAUD,GBP/AUD,fx,G10 Cross,COMPUTED,,divide,GBPUSD,AUDUSD,May public snapshot
+GBPNZD,GBP/NZD,fx,G10 Cross,COMPUTED,,divide,GBPUSD,NZDUSD,May public snapshot
+GBPCHF,GBP/CHF,fx,G10 Cross,COMPUTED,,multiply,GBPUSD,USDCHF,May public snapshot
+GBPCAD,GBP/CAD,fx,G10 Cross,COMPUTED,,multiply,GBPUSD,USDCAD,May public snapshot
+AUDJPY,AUD/JPY,fx,G10 Cross,COMPUTED,,multiply,AUDUSD,USDJPY,May public snapshot
+AUDNZD,AUD/NZD,fx,G10 Cross,COMPUTED,,divide,AUDUSD,NZDUSD,May public snapshot
+AUDCAD,AUD/CAD,fx,G10 Cross,COMPUTED,,multiply,AUDUSD,USDCAD,May public snapshot
+AUDCHF,AUD/CHF,fx,G10 Cross,COMPUTED,,multiply,AUDUSD,USDCHF,May public snapshot
+NZDJPY,NZD/JPY,fx,G10 Cross,COMPUTED,,multiply,NZDUSD,USDJPY,May public snapshot
+NZDCAD,NZD/CAD,fx,G10 Cross,COMPUTED,,multiply,NZDUSD,USDCAD,May public snapshot
+NZDCHF,NZD/CHF,fx,G10 Cross,COMPUTED,,multiply,NZDUSD,USDCHF,May public snapshot
+CADJPY,CAD/JPY,fx,G10 Cross,COMPUTED,USDJPY / USDCAD,divide,USDCAD,USDJPY,May public snapshot
+CADCHF,CAD/CHF,fx,G10 Cross,COMPUTED,USDCHF / USDCAD,divide,USDCAD,USDCHF,May public snapshot
+CHFJPY,CHF/JPY,fx,G10 Cross,COMPUTED,USDJPY / USDCHF,divide,USDCHF,USDJPY,May public snapshot
+NOKJPY,NOK/JPY,fx,G10 Cross,COMPUTED,USDJPY / USDNOK,divide,USDNOK,USDJPY,May public snapshot
+SEKJPY,SEK/JPY,fx,G10 Cross,COMPUTED,USDJPY / USDSEK,divide,USDSEK,USDJPY,May public snapshot
+NOKSEK,NOK/SEK,fx,G10 Cross,COMPUTED,USDSEK / USDNOK,divide,USDNOK,USDSEK,May public snapshot
+EURCNH,EUR/CNH,fx,EM Cross,COMPUTED,,multiply,EURUSD,USDCNH,May public snapshot
+EURMXN,EUR/MXN,fx,EM Cross,COMPUTED,,multiply,EURUSD,USDMXN,May public snapshot
+EURBRL,EUR/BRL,fx,EM Cross,COMPUTED,,multiply,EURUSD,USDBRL,May public snapshot
+EURZAR,EUR/ZAR,fx,EM Cross,COMPUTED,,multiply,EURUSD,USDZAR,May public snapshot
+EURSGD,EUR/SGD,fx,EM Cross,COMPUTED,,multiply,EURUSD,USDSGD,May public snapshot
+EURKRW,EUR/KRW,fx,EM Cross,COMPUTED,,multiply,EURUSD,USDKRW,May public snapshot
+EURINR,EUR/INR,fx,EM Cross,COMPUTED,,multiply,EURUSD,USDINR,May public snapshot
+GBPSGD,GBP/SGD,fx,EM Cross,COMPUTED,,multiply,GBPUSD,USDSGD,May public snapshot
+GBPZAR,GBP/ZAR,fx,EM Cross,COMPUTED,,multiply,GBPUSD,USDZAR,May public snapshot
+AUDSGD,AUD/SGD,fx,EM Cross,COMPUTED,,multiply,AUDUSD,USDSGD,May public snapshot
+AUDCNH,AUD/CNH,fx,EM Cross,COMPUTED,,multiply,AUDUSD,USDCNH,May public snapshot
+SGDJPY,SGD/JPY,fx,EM Cross,COMPUTED,USDJPY / USDSGD,divide,USDSGD,USDJPY,May public snapshot
+SGDCNH,SGD/CNH,fx,EM Cross,COMPUTED,USDCNH / USDSGD,divide,USDSGD,USDCNH,May public snapshot
+SPX,S&P 500,equities,US,GSPC.INDX,,,,,May public snapshot
+NASDAQ,Nasdaq 100,equities,US,NDX.INDX,,,,,May public snapshot
+RTY,Russell 2000,equities,US,IWM.US,IWM ETF proxy,,,,May public snapshot
+SX5E,Euro Stoxx 50,equities,Europe,STOXX50E.INDX,,,,,May public snapshot
+KOSPI,KOSPI,equities,Asia,KS11.INDX,,,,,May public snapshot
+NIKKEI,Nikkei 225,equities,Asia,N225.INDX,,,,,May public snapshot
+SET,SET Index,equities,Asia,SET.INDX,,,,,May public snapshot
+STI,STI (Singapore),equities,Asia,EWS.US,EWS ETF proxy,,,,May public snapshot
+HSI,Hang Seng,equities,China/HK,HSI.INDX,,,,,May public snapshot
+HSCEI,HSCEI (H-shares),equities,China/HK,HSCE.INDX,,,,,May public snapshot
+HSTECH,HS TECH,equities,China/HK,HSTECH.INDX,,,,,May public snapshot
+CSI300,CSI 300,equities,China/HK,CSI300.INDX,,,,,May public snapshot
+FTXIN9,FTSE China A50,equities,China/HK,FTXIN9.INDX,,,,,May public snapshot
+BOVESPA,Bovespa,equities,LatAm,BVSP.INDX,,,,,May public snapshot
+EWZ,EWZ (Brazil ETF),equities,LatAm,EWZ.US,iShares MSCI Brazil,,,,May public snapshot
+DAX,DAX,equities,Europe,GDAXI.INDX,,,,,May public snapshot
+FTSE100,FTSE 100,equities,Europe,FTSE.INDX,,,,,May public snapshot
+NIFTY50,Nifty 50,equities,Asia,NIFTY100.INDX,NIFTY100 proxy,,,,May public snapshot
+TLT,TLT (20Y+ Treasury),equities,ETF,TLT.US,iShares 20+ Year Treasury Bond,,,,May public snapshot
+GLD,GLD (Gold ETF),equities,ETF,GLD.US,SPDR Gold Shares,,,,May public snapshot
+USO,USO (Oil ETF),equities,ETF,USO.US,United States Oil Fund,,,,May public snapshot
+GOLD,Gold,commodities,Precious,XAUUSD.FOREX,,,,,May public snapshot
+SILVER,Silver,commodities,Precious,XAGUSD.FOREX,,,,,May public snapshot
+COPPER,Copper,commodities,Base Metals,CPER.US,CPER ETF proxy,,,,May public snapshot
+BRENT,Brent Crude,commodities,Energy,BNO.US,BNO ETF proxy,,,,May public snapshot
+WTI,WTI Crude,commodities,Energy,USO.US,USO ETF proxy,,,,May public snapshot
+NATGAS,Natural Gas,commodities,Energy,UNG.US,UNG ETF proxy,,,,May public snapshot
+DXY,DXY (Dollar Index),fx,Regime,DXY.INDX,Regime proxy — USD strength,,,,May public snapshot
+VIX,VIX,equities,Regime,VIX.INDX,Regime proxy — Risk/Volatility,,,,May public snapshot
+US10Y,US 10Y Yield,rates,US,US10Y.GBOND,,,,,May public snapshot
+US2Y,US 2Y Yield,rates,US,US2Y.GBOND,,,,,May public snapshot
+US5Y,US 5Y Yield,rates,US,US5Y.GBOND,,,,,May public snapshot
+US30Y,US 30Y Yield,rates,US,US30Y.GBOND,,,,,May public snapshot
+EU10Y,EU 10Y Yield,rates,EU,DE10Y.GBOND,Germany as proxy,,,,May public snapshot
+EU2Y,EU 2Y Yield,rates,EU,DE2Y.GBOND,Germany as proxy,,,,May public snapshot
+JP10Y,JP 10Y Yield,rates,JP,JP10Y.GBOND,,,,,May public snapshot
+UK10Y,UK 10Y Yield,rates,UK,UK10Y.GBOND,,,,,May public snapshot
+AU10Y,AU 10Y Yield,rates,AU,AU10Y.GBOND,,,,,May public snapshot
+US2Y10Y,US 2Y-10Y Spread,rates,US,COMPUTED,,spread,US10Y,US2Y,May public snapshot
+US5Y30Y,US 5Y-30Y Spread,rates,US,COMPUTED,,spread,US30Y,US5Y,May public snapshot
+US2Y30Y,US 2Y-30Y Spread,rates,US,COMPUTED,,spread,US30Y,US2Y,May public snapshot
+USDHUF,USD/HUF,fx,EM EMEA,,,,,,USDHUF explicit in brief
+EURHUF,EUR/HUF,fx,EM Cross,,,multiply,EURUSD,USDHUF,EURHUF inferred from second HUF pair; confirm private symbol
