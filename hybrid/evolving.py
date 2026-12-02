@@ -27,7 +27,7 @@ COHORTS = ("full","2Y","1Y","6M","3M")
 MONTH_SPANS = (None,24,12,6,3)
 DRAW_COUNT = 199
 SEED = 20261202
-COLS = "ci ti si side move target end n a c j effJ effC rho nr dlift dcond liftlo lifthi condlo condhi stale".split()
+COLS = "ci ti si side move target end n a c j effJ effC rho nr dlift dcond liftlo lifthi condlo condhi dexc exclo exchi stale".split()
 CHART_COLS = "ord side ti month n a c j rho nr".split()
 CTX = {}
 
@@ -49,13 +49,13 @@ def _kernel():
 def cohort_stats(a,c,starts,t,seed=SEED):
     a,c = (np.ascontiguousarray(v,dtype=np.uint8) for v in (a,c))
     indices = np.ascontiguousarray(starts,dtype=np.int32)
-    result = np.full((len(indices),10),np.nan)
+    result = np.full((len(indices),12),np.nan)
     _kernel()(a,c,len(a),indices,len(indices),t,seed,DRAW_COUNT,result)
     return result
 
 
 def _block_intervals(a,c,first_recent,t,seed=SEED):
-    """Return lift lo/hi and conditional lo/hi for independent reproducibility checks."""
+    """Return lift lo/hi, conditional lo/hi and excess-joint lo/hi for reproducibility checks."""
     return cohort_stats(a,c,[first_recent],t,seed)[0,6:]
 
 
@@ -132,6 +132,11 @@ def _metrics(n,a,c,j):
     return (j*n/(a*c) if a and c else None, j/a if a else None)
 
 
+def _excess(n,a,c,j):
+    """Joint hit rate minus the independence product (the 'correlation component')."""
+    return j/n-(a/n)*(c/n) if n else None
+
+
 def _fresh(a,b):
     s=CTX["assets"]
     left,right=s.get(a),s.get(b)
@@ -194,16 +199,18 @@ def _fresh(a,b):
                 aevent=adir*legs[0]>=cut
                 cevent=side*legs[1]>=(strike/100 if israte[oi] else strike)
                 stats=cohort_stats(aevent,cevent,first,t)
-                lf,cf=_metrics(*stats[0,:4])
+                lf,cf=_metrics(*stats[0,:4]);ef=_excess(*stats[0,:4])
                 cid=CTX["ci"][anchor][syms[oi]]
                 for si,row in enumerate(stats):
                     nw,na,nb,nj=map(int,row[:4])
                     l,c=_metrics(nw,na,nb,nj)
                     dl=l-lf if si and l is not None and lf is not None else math.nan
                     dc=c-cf if si and c is not None and cf is not None else math.nan
+                    e=_excess(nw,na,nb,nj)
+                    de=e-ef if si and e is not None and ef is not None else math.nan
                     out[(anchor,adir)].append([cid,ti,si,side,strike,_float(target),end,nw,na,nb,nj,
                         _float(row[4]),_float(row[5]),_float(rh[si]),int(nn[si]),_float(dl),_float(dc),
-                        *[_float(v) for v in row[6:]],stale])
+                        *[_float(v) for v in row[6:10]],_float(de),*[_float(v) for v in row[10:12]],stale])
                 # Prefix counts produce actual trailing-year matured cohorts for every month.
                 ax,cx,jx=(np.r_[0,v.cumsum(dtype=np.int32)] for v in (aevent,cevent,aevent&cevent))
                 chart.extend(zip(itertools.repeat(order),itertools.repeat(adir),itertools.repeat(ti),
@@ -281,21 +288,25 @@ def _process(pair):
 
 def _ranking_object(anchor,adir,b,row,full,metric,related):
     si,ti=row[2],row[1]
-    conditional=metric=="conditional"
+    conditional=metric=="conditional";excess=metric=="excess"
     ne=12 if conditional else 11
     if row[-1] or full[-1] or not row[7] or not full[7]: return None
     if row[10]/row[7]<.03 or full[10]/full[7]<.03: return None
     if min(row[ne] or 0,full[ne] or 0)<8: return None
-    delta,lo,hi=(row[16],row[19],row[20]) if conditional else (row[15],row[17],row[18])
+    delta,lo,hi=((row[16],row[19],row[20]) if conditional else (row[21],row[22],row[23]) if excess
+                 else (row[15],row[17],row[18]))
     if delta is None or not delta or lo is None or hi is None: return None
     l0,c0=_metrics(*full[7:11]);l1,c1=_metrics(*row[7:11])
     if c0 is None or c1 is None: return None
-    f1,f2=(c0,c1) if conditional else (l0,l1)
+    e0,e1=_excess(*full[7:11]),_excess(*row[7:11])
+    f1,f2=(c0,c1) if conditional else (e0,e1) if excess else (l0,l1)
     sig = lo>0 or hi<0
     ad="up" if adir==1 else "down";bd="up" if row[3]==1 else "down"
     direction="strengthening" if delta>0 else "breaking down"
     # The direction describes change in the selected ranking statistic.
-    change = f"Conditional HR {direction}" if conditional else f"Lift {l0:.2f}× to {l1:.2f}×, {direction}"
+    change = (f"Conditional HR {direction}" if conditional else
+              f"Excess joint {e0*100:+.1f}pp to {e1*100:+.1f}pp, {direction}" if excess else
+              f"Lift {l0:.2f}× to {l1:.2f}×, {direction}")
     reading=(f"{anchor} {ad} with {b} {bd}. Conditional {c0:.1%} full, {c1:.1%} last {COHORTS[si]}. "
              f"{change}, {'significant' if sig else 'not significant'} at 95%.")
     amove=25 if CTX["meta"][anchor]["unit"]=="bp" else 5
@@ -362,7 +373,7 @@ def build(raw,meta,as_of,stage,mechanical,workers=2,previous=None):
                 full={r[1]:r for r in records if r[2]==0}
                 for r in records:
                     if r[2]==0:continue
-                    for metric in ("lift","conditional"):
+                    for metric in ("lift","conditional","excess"):
                         hit=_ranking_object(anchor,ad,bname,r,full[r[1]],metric,related)
                         if hit is None:continue
                         value,key=hit
@@ -388,14 +399,14 @@ def build(raw,meta,as_of,stage,mechanical,workers=2,previous=None):
             dump(stage/"evolving"/f"{anchor}_{direction}.json",doc)
     for ti,t in enumerate(TENORS):
         for si in range(1,5 if t==21 else 3):
-            for metric in ("lift","conditional"):
+            for metric in ("lift","conditional","excess"):
                 c=COHORTS[si]
                 doc=dict(v=1,as_of=as_of,tenor=t,cohort=c,metric=metric,
                          **{mode:_rank_lists(ranks,t,c,metric,mode) for mode in ("unrelated","all")})
                 dump(stage/"evolving"/"ranks"/f"{t}_{c}_{metric}.json",doc)
     coverage=dict(symbols=len(syms),unordered_pairs=len(allpairs),pairs_with_stats=pair_count,
                   current_pairs=fresh_count,related_pairs=len(mechanical),cells=cell_count)
-    summary=dict(v=1,as_of=as_of,tenors=list(TENORS),cohorts=list(COHORTS),metrics=["lift","conditional"],
+    summary=dict(v=1,as_of=as_of,tenors=list(TENORS),cohorts=list(COHORTS),metrics=["lift","conditional","excess"],
                  defaults=dict(tenor=21,cohort="1Y",metric="lift",related=False),draws=DRAW_COUNT,seed=SEED,
                  coverage=coverage,**_rank_lists(ranks,21,"1Y","lift","unrelated"))
     dump(stage/"evolving.json",summary)

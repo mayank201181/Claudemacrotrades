@@ -29,7 +29,7 @@ def test_circular_paired_difference_independent_seed():
     first=150;t=21
     reference=independent_ci(a,b,first,t)
     replica=evolving._block_intervals(a,b,first,t)
-    assert np.allclose(reference,replica,rtol=1e-12,atol=1e-12)
+    assert np.allclose(reference,replica[:4],rtol=1e-12,atol=1e-12)
     assert reference==independent_ci(a,b,first,t)
     assert reference!=independent_ci(a,b,first,t,seed=20261203)
     eff=hac_neff(a[first:].astype(float),b[first:].astype(float),t)

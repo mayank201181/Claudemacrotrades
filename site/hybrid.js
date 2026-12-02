@@ -89,7 +89,7 @@
     function bases(r) {
       const a=ratio(r.a,r.n),b=ratio(r.c,r.n),joint=ratio(r.j,r.n);
       const independent=a===null||b===null?null:a*b;
-      return {a,b,joint,independent,lift:independent>0?joint/independent:null,conditional:ratio(r.j,r.a)};
+      return {a,b,joint,independent,lift:independent>0?joint/independent:null,conditional:ratio(r.j,r.a),excess:joint===null||independent===null?null:joint-independent};
     }
     function relatedControl() {
       return meta(fmt(Object.keys(index.related?.pairs||{}).length,0)+' related pairs in universe')+'<label class="hy-switch"><input type="checkbox" data-key="related"'+(state.related==='show'?' checked':'')+'>Show related</label>';
@@ -188,8 +188,8 @@
     const fileSymbol=s=>encodeURIComponent(s);
     const cohortOrder=['full','2Y','1Y','6M','3M'];
     const evTenorLabel=t=>({21:'1M',63:'3M',126:'6M'}[t]||String(t));
-    const deltaFmt=(v,m)=>Number.isFinite(v)?(m==='conditional'?points(v*100):(v>0?'+':'')+fmt(v,2)+'×'):'—';
-    const metricFmt=(v,m)=>m==='conditional'?fraction(v):times(v);
+    const deltaFmt=(v,m)=>Number.isFinite(v)?(m==='conditional'||m==='excess'?points(v*100):(v>0?'+':'')+fmt(v,2)+'×'):'—';
+    const metricFmt=(v,m)=>m==='conditional'?fraction(v):m==='excess'?points(v*100):times(v);
     const band=(lo,hi,m)=>Number.isFinite(lo)&&Number.isFinite(hi)?deltaFmt(lo,m)+' to '+deltaFmt(hi,m):'Unavailable';
     function evControls() {
       const short=state.evTenor==='21';
@@ -198,9 +198,9 @@
       return '<div class="hy-controls">'+select('evScope','Scope',[['global','All anchors'],['anchor','One anchor']])+
         (state.evScope==='anchor'?search('evAnchor','Anchor','hy-ev-assets')+select('evDir','Anchor direction',directions):'')+
         select('evTenor','Tenor',[[21,'1M'],[63,'3M'],[126,'6M']])+select('evSpan','Compare',spans)+
-        select('evMetric','Rank change',[['lift','Δ lift'],['conditional','Δ conditional']])+'</div>'+
+        select('evMetric','Rank change',[['lift','Δ lift'],['conditional','Δ conditional'],['excess','Δ excess joint']])+'</div>'+
         (state.evScope==='anchor'?inputList('hy-ev-assets',[...assets.keys()]):'')+
-        '<p class="hy-meta">Cohorts use entry dates and matured expiries. Short 3M and 6M cohorts use the 1M tenor to retain enough distinct expiry windows.</p>';
+        '<p class="hy-meta">Excess joint = joint hit rate minus the product of the two individual hit rates (what independence would give): the correlation component, in points. Cohorts use entry dates and matured expiries. Short 3M and 6M cohorts use the 1M tenor to retain enough distinct expiry windows.</p>';
     }
     function checked(doc) {
       if((doc.build_id&&doc.build_id!==index.build_id)||(doc.as_of&&doc.as_of!==index.as_of))
@@ -210,13 +210,14 @@
     async function aggregate(file,version) {return checked(await request(file,version,nonce));}
     function evTable(sh,r) {
       const all=sh.rows.filter(x=>sh.candidates[x.ci]===r.b && sh.tenors[x.ti]===+r.tenor).sort((a,b)=>a.si-b.si);
-      const headers=['Entry cohort','Joint','Conditional','Lift','Daily ρ','Windows / n_eff','Anchor hits / n_eff','Return days','Δ lift · 95% CI','Δ conditional · 95% CI'];
+      const headers=['Entry cohort','Joint','Independent','Excess joint','Conditional','Lift','Daily ρ','Windows / n_eff','Anchor hits / n_eff','Return days','Δ lift · 95% CI','Δ conditional · 95% CI','Δ excess · 95% CI'];
       return table('Matched samples · fixed strikes',headers,all.map(x=>{
         const b=bases(x);
-        return [text(sh.cohorts[x.si]),fraction(b.joint),fraction(b.conditional),times(b.lift),fmt(x.rho,2),
+        return [text(sh.cohorts[x.si]),fraction(b.joint),fraction(b.independent),points(Number.isFinite(b.excess)?b.excess*100:NaN),fraction(b.conditional),times(b.lift),fmt(x.rho,2),
           fmt(x.n,0)+' / '+fmt(x.effJ),fmt(x.a,0)+' / '+fmt(x.effC),fmt(x.nr,0),
           x.si===0?'—':deltaFmt(x.dlift,'lift')+' · '+band(x.liftlo,x.lifthi,'lift'),
-          x.si===0?'—':deltaFmt(x.dcond,'conditional')+' · '+band(x.condlo,x.condhi,'conditional')];
+          x.si===0?'—':deltaFmt(x.dcond,'conditional')+' · '+band(x.condlo,x.condhi,'conditional'),
+          x.si===0?'—':deltaFmt(x.dexc,'excess')+' · '+band(x.exclo,x.exchi,'excess')];
       }));
     }
     function lineFigure(label,values,min,max,format,months,color) {
@@ -276,10 +277,10 @@
         if(c.ti!==t||c.si!==s)continue;
         const a=sh.anchor,b=sh.candidates[c.ci],f=full.get(c.ci);
         if(!f||!keep(a,b))continue;
-        const fb=bases(f),rb=bases(c),dl=m==='lift'?c.dlift:c.dcond,lo=m==='lift'?c.liftlo:c.condlo,hi=m==='lift'?c.lifthi:c.condhi;
+        const fb=bases(f),rb=bases(c),pick={lift:['dlift','liftlo','lifthi'],conditional:['dcond','condlo','condhi'],excess:['dexc','exclo','exchi']}[m],dl=c[pick[0]],lo=c[pick[1]],hi=c[pick[2]];
         const sig=Number.isFinite(lo)&&Number.isFinite(hi)?(lo>0||hi<0?'significant':'not significant'):'interval unavailable';
         rows.push({a,adir:sh.direction,b,bdir:side(c.side),bmove:c.move,cohort:state.evSpan,tenor:+state.evTenor,full:fb[m],recent:rb[m],delta:dl,
-          lo,hi,n:m==='lift'?c.n:c.a,neff:m==='lift'?c.effJ:c.effC,end:day(c.end),
+          lo,hi,n:m==='conditional'?c.a:c.n,neff:m==='conditional'?c.effC:c.effJ,end:day(c.end),
           reading:'Conditional '+fraction(fb.conditional)+' full, '+fraction(rb.conditional)+' recent · '+sig+(c.stale?' · stale input':'')});
       }
       const order=(a,b)=>b.delta-a.delta||a.b.localeCompare(b.b);
@@ -303,7 +304,7 @@
       }
       if(!current())return;
       const pos=result.strengthening||[],neg=result.breaking_down||[],other=result.other||[];
-      const title=m==='lift'?'Change in lift':'Change in conditional hit rate';
+      const title={lift:'Change in lift',conditional:'Change in conditional hit rate',excess:'Change in excess joint (correlation component)'}[m];
       const context=scope==='anchor'?'All available candidates, including thin samples.':
         'Top 30 in each direction. Both cohorts need joint HR ≥ 3%, n_eff ≥ 8 and a block interval.';
       body.innerHTML=controls+'<div class="hy-section-head"><h2>'+title+'</h2>'+meta(evTenorLabel(+t)+' tenor · '+s+' minus full')+'</div>'+
