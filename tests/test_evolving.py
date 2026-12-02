@@ -33,7 +33,7 @@ def independent_boot(a,b,cut,t):
             j=uint()%n
             out.extend(lo+(j+k)%n for k in range(min(t,n-len(out))))
         return np.asarray(out)
-    cond,lift,exc=[],[],[]
+    cond,lift,exc,jt=[],[],[],[]
     for _ in range(ev.DRAW_COUNT):
         old,new=sample(0,cut),sample(cut,len(a))
         both=np.r_[old,new]
@@ -46,7 +46,8 @@ def independent_boot(a,b,cut,t):
         if sum(a[new]):
             ex=lambda idx:sum((a*b)[idx])/len(idx)-(sum(a[idx])/len(idx))*(sum(b[idx])/len(idx))
             exc.append(ex(new)-ex(both))
-    return np.r_[np.quantile(lift,[.025,.975]),np.quantile(cond,[.025,.975]),np.quantile(exc,[.025,.975])]
+            jt.append(sum((a*b)[new])/len(new)-sum((a*b)[both])/len(both))
+    return np.r_[np.quantile(lift,[.025,.975]),np.quantile(cond,[.025,.975]),np.quantile(exc,[.025,.975]),np.quantile(jt,[.025,.975])]
 
 
 def test_nested_bootstrap_both_strata_and_seed():
