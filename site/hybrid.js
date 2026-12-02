@@ -3,7 +3,7 @@
   'use strict';
   const BASE = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/hybrid-data/';
   const TENOR = {21:'1M',42:'2M',63:'3M',126:'6M',252:'1Y'};
-  const SECTIONS = {co:'Co-Movers', cond:'Cond Prob', directional:'Directional', method:'Method'};
+  const SECTIONS = {evolving:'Evolving',co:'Co-Movers', cond:'Cond Prob', directional:'Directional', implied:'Implied gaps', method:'Method'};
   const stateOrder = ['down','flat','up'];
   const fmt = (n, places=1) => Number.isFinite(n) ? n.toLocaleString('en-GB',{minimumFractionDigits:places,maximumFractionDigits:places}) : '—';
   const pct = n => Number.isFinite(n) ? fmt(n)+'%' : '—';
@@ -49,16 +49,17 @@
     const token=++visit;
     const alive=()=>token===visit && active();
     const text=x=>esc(String(x ?? ''));
-    const initial={view:'co',anchor:'AUDUSD',direction:'down',tenor:'63',strike:'',target:'match',method:'app',
+    const initial={view:'evolving',rank:'lift',related:'hide',evScope:'global',evTenor:'21',evSpan:'1Y',evMetric:'lift',evAnchor:'AUDUSD',evDir:'down',imTenor:'all',imPeriod:'full',imBasis:'spot',imShow:'ranked',imAnchor:'AUDUSD',imDir:'down',imOrder:'high',anchor:'AUDUSD',direction:'down',tenor:'63',strike:'',target:'match',method:'app',
       group:'USDCNH|up',pa:'AUDUSD',pb:'USDCNH',sa:'down',sb:'flat',period:'1'};
     let saved={};
-    try {saved=JSON.parse(store('hybrid.filters.v1') || '{}') || {};} catch {}
+    try {saved=JSON.parse(store('hybrid.filters.v2') || '{}') || {};} catch {}
     const state=Object.assign({},initial,...Object.keys(initial).filter(k=>typeof saved[k]==='string').map(k=>({[k]:saved[k]})));
-    if (!Object.hasOwn(SECTIONS,state.view)) state.view='co';
+    if (!Object.hasOwn(SECTIONS,state.view)) state.view='evolving';
     if (!['up','down'].includes(state.direction)) state.direction='down';
     if (!['app','fix'].includes(state.method)) state.method='app';
-    let seq=0, nonce=0, index, assets, shard, shardKey='', visible=15, expanded='', pattern;
-    const save=()=>store('hybrid.filters.v1', JSON.stringify(state));
+    let seq=0, nonce=0, index, assets, shard, shardKey='', visible=15, expanded='', pattern, impliedSummary;
+    const scenarioRows=new Map();
+    const save=()=>store('hybrid.filters.v2', JSON.stringify(state));
     const options=(xs,current)=>xs.map(([value,label])=>'<option value="'+text(value)+'"'+(String(value)===String(current)?' selected':'')+'>'+text(label)+'</option>').join('');
     const select=(key,label,items)=>'<label>'+text(label)+'<select data-key="'+key+'">'+options(items,state[key])+'</select></label>';
     const search=(key,label,list)=>'<label>'+label+'<input type="search" data-key="'+key+'" list="'+list+'" value="'+text(state[key])+'" spellcheck="false" autocapitalize="characters" autocomplete="off"></label>';
@@ -78,16 +79,30 @@
     function errorBox(message) {
       return '<div class="hy-error" role="status"><p>'+text(message)+'</p><button type="button" data-action="retry">Retry</button></div>';
     }
+    const fraction=n=>Number.isFinite(n)?pct(n*100):'—';
+    const times=n=>Number.isFinite(n)?fmt(n,2)+'×':'—';
+    const pairKey=(a,b)=>[a,b].sort().join('__');
+    const reasons=(a,b)=>index.related?.pairs?.[pairKey(a,b)]||[];
+    const reasonText=(a,b)=>reasons(a,b).map(code=>text(index.related?.reasons?.[code]||code)+' <code>'+text(code)+'</code>').join(' · ');
+    const keep=(a,b)=>state.related==='show'||!reasons(a,b).length;
+    const reasonNote=(a,b)=>reasons(a,b).length ? '<span class="hy-rel-note">'+reasonText(a,b)+'</span>':'';
+    function bases(r) {
+      const a=ratio(r.a,r.n),b=ratio(r.c,r.n),joint=ratio(r.j,r.n);
+      const independent=a===null||b===null?null:a*b;
+      return {a,b,joint,independent,lift:independent>0?joint/independent:null,conditional:ratio(r.j,r.a)};
+    }
+    function relatedControl() {
+      return meta(fmt(Object.keys(index.related?.pairs||{}).length,0)+' related pairs in universe')+'<label class="hy-switch"><input type="checkbox" data-key="related"'+(state.related==='show'?' checked':'')+'>Show related</label>';
+    }
     function pages() {
       return '<nav aria-label="Hybrid views">'+Object.entries(SECTIONS).map(([key,label])=>'<button type="button" data-view="'+key+'" aria-pressed="'+(state.view===key)+'">'+label+'</button>').join('')+'</nav>';
     }
     function shell() {
-      el.innerHTML='<article class="hy" aria-label="Hybrid pair analysis"><header><h1>Hybrid</h1>'+meta('Data as of '+text(index.as_of))+'</header>'+pages()+'<section class="hy-body" aria-label="'+SECTIONS[state.view]+'"></section></article>';
+      el.innerHTML='<article class="hy" aria-label="Hybrid pair analysis"><header><h1>Hybrid</h1>'+meta('Data as of '+text(index.as_of))+'</header>'+pages()+(state.view==='method'?'':'<div class="hy-filterbar">'+relatedControl()+'</div>')+'<section class="hy-body" aria-label="'+SECTIONS[state.view]+'"></section></article>';
       return el.querySelector('.hy-body');
     }
-    function rating(r,conditional) {
-      const d=conditional?r.a:r.n;
-      return d>=1 ? r.j/d : null;
+    function rating(row) {
+      return bases(row)[state.rank];
     }
     function selection(s,k,key,def){
       const values=s[k].map(String);
@@ -104,7 +119,7 @@
         select('direction','Anchor direction',directions)+select('tenor','Tenor',s.tenors.map(x=>[x,TENOR[x]||x+' sessions']))+
         select('strike','Anchor move',s.thresholds.map(x=>[x,fmt(x,Number.isInteger(x)?0:1)+' '+s.unit]))+
         (state.view==='cond'?select('target','Candidate target HR',s.targets.map(x=>[x,x==='match'?'Match anchor':pct(100*x)])):'')+
-        select('method','Inference',[['app','App method · Wilson'],['fix','With fixes · block CI']])+'</div>'+inputList('hy-assets',[...assets.keys()]);
+        select('rank','Rank by',[['lift','Lift'],['conditional','Conditional HR'],['joint','Joint HR']])+select('method','Inference',[['app','App method · Wilson'],['fix','With fixes · block CI']])+'</div>'+inputList('hy-assets',[...assets.keys()]);
     }
     function interval(r,conditional) {
       const bounds=state.method==='app' ? wilson(r.j,conditional?r.a:r.n) : conditional?[r.clo,r.chi]:[r.jlo,r.jhi];
@@ -115,27 +130,23 @@
       if(n>minimum) return rate(count,n);
       return state.method==='app' ? rate(r.j,r.n)+' '+meta('(full HR fallback)') : '—';
     }
-    function sampleLabel(conditional) {
-      const name=conditional?'Anchor hits / n_eff':'n / n_eff';
-      return state.method==='fix' ? '<span title="Bartlett HAC effective sample size with autocorrelation through tenor minus one">'+name+' (HAC)</span>' : name;
-    }
     function summary(r,cand,rank,conditional) {
-      const pA=ratio(r.a,r.n),pB=ratio(r.c,r.n),independence=100*pA*pB;
+      const b=bases(r);
       const status=shard.candidate_status?.[r.ci], faded=assets.get(cand)?.stale || status?.stale;
       const extra=conditional ? [['1Y conditional',rate(r.j1,r.a1)],['Fitted move',fmt(r.move,2)+' '+text(unit(cand))]] :
         [['Past 1Y',subsetRate(r,'recent')],['Regime',subsetRate(r,'regime')]];
       return '<div class="hy-head"><span class="hy-rank">'+rank+'</span><span class="hy-name">'+text(cand)+' '+side(r.side)+'</span></div>'+
-        metrics([[conditional?'Conditional HR':'Joint HR','<strong>'+rate(r.j,conditional?r.a:r.n)+'</strong>'],...extra,
-                 [sampleLabel(conditional),fmt(conditional?r.a:r.n,0)+' / '+fmt(conditional?r.neffC:r.neffJ)],
-                 ['95% CI',interval(r,conditional)]])+
+        metrics([['P(anchor)',fraction(b.a)],['P(partner)',fraction(b.b)],['Joint',fraction(b.joint)],['Independent',fraction(b.independent)],
+                 ['Lift','<strong>'+times(b.lift)+'</strong>'],['Conditional',fraction(b.conditional)],...extra,
+                 [conditional?'Anchor hits / n_eff':'Windows / n_eff',fmt(conditional?r.a:r.n,0)+' / '+fmt(conditional?r.neffC:r.neffJ)],['95% CI',interval(r,conditional)]])+
         '<div class="hy-meta">Pair through '+day(r.last)+(faded?' · '+warn(status?.status==='carried_prior'?'carried statistics through '+text(status.statistics_as_of||'unavailable')+' · regime date '+text(status.regime_date||'unavailable'):'stale input'):'')+
-          (conditional?' · target '+pct(100*r.target)+' · '+fmt(r.n,0)+' matched windows':
-            ' · independent '+pct(independence)+' · gain '+points(100*rating(r,false)-independence))+'</div>';
+        (conditional?' · '+fmt(r.n,0)+' matched windows · target '+fraction(r.target):' · gain '+points(100*(b.joint-b.independent)))+
+        (state.method==='fix'?' · HAC effective n':'')+' '+reasonNote(state.anchor,cand)+'</div>';
     }
     function details(r,s,conditional) {
       const c=s.candidates[r.ci], other=s.rows.filter(v=>v.ci===r.ci&&v.ki===r.ki&&v.hi===r.hi&&v.n>=50&&(!conditional||v.a>=10)).sort((a,b)=>a.ti-b.ti);
-      const bits=[['Tenor','Partner side','Fitted move',conditional?'Conditional':'Joint','n','n_eff','95% CI'],
-        other.map(v=>[text(TENOR[s.tenors[v.ti]]),side(v.side),fmt(v.move,2)+' '+text(unit(c)),rate(v.j,conditional?v.a:v.n),fmt(conditional?v.a:v.n,0),fmt(conditional?v.neffC:v.neffJ),interval(v,conditional)])];
+      const bits=[['Tenor','Partner side','Fitted move','P(anchor)','P(partner)','Joint','Independent','Lift','Conditional','n','n_eff','95% CI'],
+        other.map(v=>{const b=bases(v);return [text(TENOR[s.tenors[v.ti]]),side(v.side),fmt(v.move,2)+' '+text(unit(c)),fraction(b.a),fraction(b.b),fraction(b.joint),fraction(b.independent),times(b.lift),fraction(b.conditional),fmt(v.n,0),fmt(conditional?v.neffC:v.neffJ),interval(v,conditional)];})];
       let out=table('All tenors at the selected anchor move · partner refitted by tenor',...bits);
       if(conditional) {
         out+=table('Candidate move on anchor-hit windows ('+unit(c)+')',['25th percentile','Median','75th percentile'],[[fmt(r.q25,2),fmt(r.q50,2),fmt(r.q75,2)]]);
@@ -150,12 +161,13 @@
     }
     function scanBody(body) {
       const s=shard, cond=state.view==='cond', f=criteria(s);
-      const rows=s.rows.filter(r=>r.ti===f.ti&&r.ki===f.ki&&r.hi===f.hi&&r.n>=50&&(!cond||r.a>=10)&&rating(r,cond)!=null)
-        .sort((a,b)=>rating(b,cond)-rating(a,cond)||s.candidates[a.ci].localeCompare(s.candidates[b.ci]));
+      const rows=s.rows.filter(r=>r.ti===f.ti&&r.ki===f.ki&&r.hi===f.hi&&r.n>=50&&(!cond||r.a>=10)&&keep(state.anchor,s.candidates[r.ci])&&rating(r)!=null&&
+        (state.rank!=='lift'||((cond?r.neffC:r.neffJ)>=8&&r.j/r.n>=0.03)))
+        .sort((a,b)=>rating(b)-rating(a)||s.candidates[a.ci].localeCompare(s.candidates[b.ci]));
       const st=assets.get(state.anchor);
       body.innerHTML=scannerControls(s)+'<div class="hy-section-head"><h2>'+ (cond?'Conditional hit rates':'Joint hit rates')+'</h2>'+
         meta(fmt(rows.length,0)+' candidates · history from '+text(s.history_start||'unavailable'))+'</div>'+
-        '<p class="hy-meta">Anchor '+text(symbol(state.anchor))+' through '+text(s.observation_date || st?.last_date || 'unavailable')+
+        '<p class="hy-meta">'+(state.rank==='lift'?'Lift ranking requires n_eff ≥ 8 and joint HR ≥ 3%. ':'')+'Anchor '+text(symbol(state.anchor))+' through '+text(s.observation_date || st?.last_date || 'unavailable')+
         (st?.stale||s.anchor_status?.stale?' · '+warn('stale'):'')+' · regime snapshot '+text(s.regime_date||'unavailable')+
         ((Date.parse(index.as_of)-Date.parse(s.regime_date))/86400000>7?' · '+warn('stale regime snapshot'):'')+'</p>'+
         (rows.length ? '<div class="hy-list">'+rows.slice(0,visible).map((r,i)=>{
@@ -172,6 +184,134 @@
           } else if(expanded===d.dataset.candidate) expanded='';
         };
       });
+    }
+    const fileSymbol=s=>encodeURIComponent(s);
+    const cohortOrder=['full','2Y','1Y','6M','3M'];
+    const evTenorLabel=t=>({21:'1M',63:'3M',126:'6M'}[t]||String(t));
+    const deltaFmt=(v,m)=>Number.isFinite(v)?(m==='conditional'?points(v*100):(v>0?'+':'')+fmt(v,2)+'×'):'—';
+    const metricFmt=(v,m)=>m==='conditional'?fraction(v):times(v);
+    const band=(lo,hi,m)=>Number.isFinite(lo)&&Number.isFinite(hi)?deltaFmt(lo,m)+' to '+deltaFmt(hi,m):'Unavailable';
+    function evControls() {
+      const short=state.evTenor==='21';
+      if(!short&&['6M','3M'].includes(state.evSpan))state.evSpan='1Y';
+      const spans=(short?cohortOrder.slice(1):['2Y','1Y']).map(x=>[x,x+' vs full']);
+      return '<div class="hy-controls">'+select('evScope','Scope',[['global','All anchors'],['anchor','One anchor']])+
+        (state.evScope==='anchor'?search('evAnchor','Anchor','hy-ev-assets')+select('evDir','Anchor direction',directions):'')+
+        select('evTenor','Tenor',[[21,'1M'],[63,'3M'],[126,'6M']])+select('evSpan','Compare',spans)+
+        select('evMetric','Rank change',[['lift','Δ lift'],['conditional','Δ conditional']])+'</div>'+
+        (state.evScope==='anchor'?inputList('hy-ev-assets',[...assets.keys()]):'')+
+        '<p class="hy-meta">Cohorts use entry dates and matured expiries. Short 3M and 6M cohorts use the 1M tenor to retain enough distinct expiry windows.</p>';
+    }
+    function checked(doc) {
+      if((doc.build_id&&doc.build_id!==index.build_id)||(doc.as_of&&doc.as_of!==index.as_of))
+        throw new SnapshotChanged('Data publication is in progress. Retry in a moment.');
+      return doc;
+    }
+    async function aggregate(file,version) {return checked(await request(file,version,nonce));}
+    function evTable(sh,r) {
+      const all=sh.rows.filter(x=>sh.candidates[x.ci]===r.b && sh.tenors[x.ti]===+r.tenor).sort((a,b)=>a.si-b.si);
+      const headers=['Entry cohort','Joint','Conditional','Lift','Daily ρ','Windows / n_eff','Anchor hits / n_eff','Return days','Δ lift · 95% CI','Δ conditional · 95% CI'];
+      return table('Matched samples · fixed strikes',headers,all.map(x=>{
+        const b=bases(x);
+        return [text(sh.cohorts[x.si]),fraction(b.joint),fraction(b.conditional),times(b.lift),fmt(x.rho,2),
+          fmt(x.n,0)+' / '+fmt(x.effJ),fmt(x.a,0)+' / '+fmt(x.effC),fmt(x.nr,0),
+          x.si===0?'—':deltaFmt(x.dlift,'lift')+' · '+band(x.liftlo,x.lifthi,'lift'),
+          x.si===0?'—':deltaFmt(x.dcond,'conditional')+' · '+band(x.condlo,x.condhi,'conditional')];
+      }));
+    }
+    function lineFigure(label,values,min,max,format,months,color) {
+      const serial=m=>Math.floor(m/100)*12+m%100;
+      const span=Math.max(serial(months.at(-1))-serial(months[0]),1);
+      const W=310,H=78,L=38,R=8,T=9,B=20, px=i=>L+(W-L-R)*(serial(months[i])-serial(months[0]))/span,py=v=>T+(H-T-B)*(max-v)/(max-min);
+      const segments=[];let stroke='';
+      for(let i=0;i<values.length;i++) {
+        const value=values[i], prev=months[i-1],cur=months[i];
+        if(i&&serial(cur)-serial(prev)>1){if(stroke)segments.push(stroke);stroke='';}
+        if(Number.isFinite(value)) stroke+=(stroke?' L':'M')+px(i).toFixed(2)+' '+py(value).toFixed(2);
+        else if(stroke){segments.push(stroke);stroke='';}
+      }
+      if(stroke)segments.push(stroke);
+      const dots=segments.filter(s=>!s.includes('L')).map(s=>{const [x,y]=s.slice(1).split(' ');return '<circle cx="'+x+'" cy="'+y+'" r="2" fill="currentColor"/>';}).join('');
+      const xm=m=>String(m).slice(0,4)+'-'+String(m).slice(4);
+      return '<figure class="hy-plot"><figcaption>'+text(label)+'</figcaption><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+text(label)+' from '+xm(months[0])+' to '+xm(months.at(-1))+'" style="--hy-trace:var('+color+')">'+
+        [max,(min+max)/2,min].map(v=>'<line class="hy-gridline" x1="'+L+'" x2="'+(W-R)+'" y1="'+py(v)+'" y2="'+py(v)+'"/><text x="'+(L-4)+'" y="'+(py(v)+3)+'" text-anchor="end">'+text(format(v))+'</text>').join('')+
+        segments.map(s=>'<path d="'+s+'" fill="none" stroke="currentColor" stroke-width="1.8"/>').join('')+dots+
+        '<text x="'+L+'" y="'+(H-3)+'">'+xm(months[0])+'</text><text x="'+(W-R)+'" y="'+(H-3)+'" text-anchor="end">'+xm(months.at(-1))+'</text></svg></figure>';
+    }
+    function charts(doc,r) {
+      const order=doc.a===r.a?0:1, sideVal=r.adir==='up'?1:-1;
+      const rows=doc.rows.filter(x=>x.ord===order&&x.side===sideVal&&doc.tenors[x.ti]===+r.tenor).sort((a,b)=>a.month-b.month);
+      if(!rows.length)return '<p class="hy-meta">Monthly history unavailable for this tenor.</p>';
+      const months=rows.map(x=>x.month), joint=rows.map(x=>ratio(x.j,x.n)), conditional=rows.map(x=>ratio(x.j,x.a)),rho=rows.map(x=>x.rho);
+      const axis=v=>Math.round(v*100)+'%';
+      const figs=lineFigure('Joint hit rate',joint,0,1,axis,months,'--accent')+lineFigure('Conditional hit rate',conditional,0,1,axis,months,'--pos')+
+        lineFigure('Daily return correlation',rho,-1,1,v=>fmt(v,1),months,'--warn');
+      return '<p class="hy-meta">Rolling 1Y · monthly steps. Full-sample strikes held fixed across history.</p><div class="hy-plots">'+figs+'</div>'+
+        '<details class="hy-history"><summary>Monthly chart values</summary>'+table('Rolling one-year windows',['Month','Joint HR','Conditional HR','Daily ρ','Windows','Anchor hits'],
+          rows.map((x,i)=>[String(x.month).slice(0,4)+'-'+String(x.month).slice(4),fraction(joint[i]),fraction(conditional[i]),fmt(rho[i],2),fmt(x.n,0),fmt(x.a,0)]))+'</details>';
+    }
+    async function evDetail(target,r,current,version) {
+      target.innerHTML='<p role="status">Loading cohorts and chart…</p>';
+      const key=pairKey(r.a,r.b), paths=['evolving/'+fileSymbol(r.a)+'_'+r.adir+'.json','evolving/charts/'+fileSymbol(key)+'.json'];
+      const result=await Promise.allSettled(paths.map(p=>aggregate(p,version)));
+      if(!current()||!target.isConnected)return;
+      const mismatch=result.find(x=>x.status==='rejected'&&x.reason instanceof SnapshotChanged);
+      if(mismatch){await recover(mismatch.reason,!nonce,e=>{target.innerHTML=errorBox(e.message);});return;}
+      target.innerHTML=(result[0].status==='fulfilled'?'<p class="hy-meta">Fixed strikes · '+text(r.a)+' '+fmt(result[0].value.anchor_move,2)+' '+text(unit(r.a))+' '+text(r.adir)+' · '+text(r.b)+' '+fmt(r.bmove,2)+' '+text(unit(r.b))+' '+text(r.bdir)+'</p>'+evTable(result[0].value,r):errorBox('Cohort history unavailable. '+result[0].reason.message))+
+        (result[1].status==='fulfilled'?charts(result[1].value,r):errorBox('Chart unavailable. '+result[1].reason.message));
+    }
+    function evList(label,rows,metric) {
+      return '<section class="hy-section"><div class="hy-section-head"><h2>'+label+'</h2>'+meta(fmt(rows.length,0)+' pairs')+'</div>'+
+        (rows.length?'<div class="hy-list">'+rows.map((r,i)=>'<details class="hy-row" data-evrow="'+text(r.a+'|'+r.adir+'|'+r.b)+'">'+
+          '<summary><span class="hy-head"><span class="hy-rank">'+(i+1)+'</span><span class="hy-name">'+text(r.a)+' '+text(r.adir)+' / '+text(r.b)+' '+text(r.bdir)+'</span></span>'+
+          metrics([['Full',metricFmt(r.full,metric)],[text(r.cohort),metricFmt(r.recent,metric)],['Change','<strong>'+deltaFmt(r.delta,metric)+'</strong>'],['n / n_eff',fmt(r.n,0)+' / '+fmt(r.neff)]])+
+          '<span class="hy-meta">'+text(r.reading||'')+' · through '+text(r.end||'—')+' · 95% change interval '+band(r.lo,r.hi,metric)+' '+reasonNote(r.a,r.b)+'</span></summary><div data-evdetail></div></details>').join('')+'</div>':
+          '<p class="hy-meta">No qualifying pairs.</p>')+'</section>';
+    }
+    function perAnchor(sh) {
+      const t=sh.tenors.indexOf(+state.evTenor), s=sh.cohorts.indexOf(state.evSpan), m=state.evMetric;
+      const full=new Map(sh.rows.filter(x=>x.ti===t&&x.si===0).map(x=>[x.ci,x]));
+      const rows=[];
+      for(const c of sh.rows) {
+        if(c.ti!==t||c.si!==s)continue;
+        const a=sh.anchor,b=sh.candidates[c.ci],f=full.get(c.ci);
+        if(!f||!keep(a,b))continue;
+        const fb=bases(f),rb=bases(c),dl=m==='lift'?c.dlift:c.dcond,lo=m==='lift'?c.liftlo:c.condlo,hi=m==='lift'?c.lifthi:c.condhi;
+        const sig=Number.isFinite(lo)&&Number.isFinite(hi)?(lo>0||hi<0?'significant':'not significant'):'interval unavailable';
+        rows.push({a,adir:sh.direction,b,bdir:side(c.side),bmove:c.move,cohort:state.evSpan,tenor:+state.evTenor,full:fb[m],recent:rb[m],delta:dl,
+          lo,hi,n:m==='lift'?c.n:c.a,neff:m==='lift'?c.effJ:c.effC,end:day(c.end),
+          reading:'Conditional '+fraction(fb.conditional)+' full, '+fraction(rb.conditional)+' recent · '+sig+(c.stale?' · stale input':'')});
+      }
+      const order=(a,b)=>b.delta-a.delta||a.b.localeCompare(b.b);
+      const positive=rows.filter(r=>r.delta>0).sort(order),negative=rows.filter(r=>r.delta<0).sort((a,b)=>a.delta-b.delta||a.b.localeCompare(b.b));
+      const other=rows.filter(r=>r.delta===0||!Number.isFinite(r.delta)).sort((a,b)=>a.b.localeCompare(b.b));
+      return {strengthening:positive,breaking_down:negative,other};
+    }
+    async function evolving(body,current,version) {
+      const controls=evControls();body.innerHTML=controls+'<p role="status">Loading dependence changes…</p>';
+      const {evScope:scope,evTenor:t,evSpan:s,evMetric:m}=state;
+      let result;
+      if(scope==='anchor') {
+        const sh=await aggregate('evolving/'+fileSymbol(state.evAnchor)+'_'+state.evDir+'.json',version);
+        if(!current())return;
+        result=perAnchor(sh);
+      } else if(t==='21'&&s==='1Y'&&m==='lift'&&state.related==='hide') {
+        result=Array.isArray(index.evolving?.strengthening)?index.evolving:await aggregate('evolving.json',version);
+      } else {
+        const ranks=await aggregate('evolving/ranks/'+t+'_'+s+'_'+m+'.json',version);
+        result=state.related==='show'?ranks.all:ranks.unrelated;
+      }
+      if(!current())return;
+      const pos=result.strengthening||[],neg=result.breaking_down||[],other=result.other||[];
+      const title=m==='lift'?'Change in lift':'Change in conditional hit rate';
+      const context=scope==='anchor'?'All available candidates, including thin samples.':
+        'Top 30 in each direction. Both cohorts need joint HR ≥ 3%, n_eff ≥ 8 and a block interval.';
+      body.innerHTML=controls+'<div class="hy-section-head"><h2>'+title+'</h2>'+meta(evTenorLabel(+t)+' tenor · '+s+' minus full')+'</div>'+
+        '<p class="hy-meta">'+context+'</p>'+evList('Strengthening',pos,m)+evList('Breaking down',neg,m)+(other.length?evList('Unchanged or unavailable',other,m):'');
+      const byKey=new Map([...pos,...neg,...other].map(r=>[r.a+'|'+r.adir+'|'+r.b,r]));
+      body.querySelectorAll('details[data-evrow]').forEach(d=>{d.ontoggle=()=>{if(d.open&&current()&&d.isConnected&&!d.dataset.loaded){
+        d.dataset.loaded='1';evDetail(d.querySelector('[data-evdetail]'),byKey.get(d.dataset.evrow),current,version);
+      }};});
     }
     function patternControls() {
       const opts=stateOrder.map(x=>[x,x[0].toUpperCase()+x.slice(1)]);
@@ -195,14 +335,14 @@
         '<p>'+text(state.pa)+' '+aNow+' ('+fmt(w['move_'+a],2)+' '+text(unit(state.pa))+') and '+text(state.pb)+' '+bNow+
         ' ('+fmt(w['move_'+b],2)+' '+text(unit(state.pb))+') through '+text(w.end)+'. '+
         (aNow===state.sa&&bNow===state.sb?'The latest window matches.':'The latest window differs from the selected pattern.')+
-        (w.stale?' '+warn('Stale observation.'):'')+'</p><p class="hy-meta">'+fmt(count,0)+' of '+fmt(w.n,0)+' matched windows. Flat means |move| ≤ '+fmt(flat,2)+' window σ. Rarity ranks the latest observed moves.</p></div>';
+        (w.stale?' '+warn('Stale observation.'):'')+'</p><p class="hy-meta">'+fmt(count,0)+' of '+fmt(w.n,0)+' matched windows. Flat means |move| ≤ '+fmt(flat,2)+' window σ. Rarity ranks the latest observed moves. '+reasonNote(state.pa,state.pb)+'</p></div>';
     }
     function directional(body) {
-      const best=index.best_partners||[];
+      const best=state.related==='show'?(index.best_partners_related||index.best_partners||[]):(index.best_partners||[]);
       const groups=[...new Set([...(index.patterns||[]),...best].map(r=>r.anchor+'|'+r.anchor_direction))];
       if(!groups.includes(state.group)) state.group=groups[0]||'';
       const partners=best.filter(r=>r.anchor+'|'+r.anchor_direction===state.group).sort((a,b)=>a.rank-b.rank);
-      const unusual=index.unusual_now||[];
+      const unusual=state.related==='show'?(index.unusual_now_related||index.unusual_now||[]):(index.unusual_now||[]);
       const today=index.today;
       body.innerHTML=(today?.headline?'<div class="hy-section"><h2>'+text(today.headline)+'</h2><p>'+text(today.reading||'')+'</p>'+(today.coverage?'<div class="hy-meta">'+text(today.coverage)+'</div>':'')+'</div>':'')+
         '<section class="hy-section"><h2>Pattern lookup</h2>'+patternControls()+'<div data-pattern-result aria-live="polite">'+
@@ -210,17 +350,112 @@
         '<section class="hy-section"><div class="hy-section-head"><h2>Best partners</h2>'+meta('3M · 1σ on each leg')+'</div>'+
         '<div class="hy-controls">'+select('group','Anchor & direction',groups.map(k=>[k,k.split('|').join(' ')]))+'</div>'+
         (partners.length?'<div class="hy-list">'+partners.map(r=>
-          '<details class="hy-row"><summary><div class="hy-head"><span class="hy-rank">'+fmt(r.rank,0)+'</span><span class="hy-name">'+text(r.partner)+' '+text(r.partner_direction)+'</span></div>'+
+          '<details class="hy-row"><summary><div class="hy-head"><span class="hy-rank">'+fmt(r.rank,0)+'</span><span class="hy-name">'+text(r.partner)+' '+text(r.partner_direction)+'</span></div>'+reasonNote(r.anchor,r.partner)+
           metrics([['Full joint','<strong>'+pct(r.joint_full_pct)+'</strong>'],['Independent',pct(r.independent_full_pct)],['Gain',points(r.gain_full_pp)],['3Y joint',pct(r.joint_3y_pct)],['n / n_eff',fmt(r.n_full,0)+' / '+fmt(r.n_eff)]])+'</summary>'+
           table('Same direction in both samples',['Sample','Joint','Independent','Gain','Windows'],[
             ['Full',pct(r.joint_full_pct),pct(r.independent_full_pct),points(r.gain_full_pp),fmt(r.n_full,0)],
             ['3Y',pct(r.joint_3y_pct),pct(r.independent_3y_pct),points(r.gain_3y_pp),fmt(r.n_3y,0)]])+
           '<p class="hy-meta">Pair through '+text(r.pair_end||'unavailable')+(r.stale?' · '+warn('stale'):'')+'</p></details>').join('')+'</div>' :'<p class="hy-meta">No eligible anchor rankings.</p>')+'</section>'+
-        '<section class="hy-section"><h2>Unusual now</h2>'+(unusual.length?'<ol class="hy-brief">'+unusual.map(r=>'<li><b>'+text(r.a)+' / '+text(r.b)+'</b> · '+text(r.reading)+' '+meta('Rarity '+fmt(r.rarity_pct)+' percentile · '+text(r.end))+'</li>').join('')+'</ol>':'<p class="hy-meta">No current pair met the rarity cutoff.</p>')+'</section>';
+        '<section class="hy-section"><h2>Unusual now</h2>'+(unusual.length?'<ol class="hy-brief">'+unusual.map(r=>'<li><b>'+text(r.a)+' / '+text(r.b)+'</b> · '+text(r.reading)+' '+meta('Rarity '+fmt(r.rarity_pct)+' percentile · '+text(r.end))+' '+reasonNote(r.a,r.b)+'</li>').join('')+'</ol>':'<p class="hy-meta">No current pair met the rarity cutoff.</p>')+'</section>';
+    }
+    // Plackett's bivariate-normal identity, integrated in angular coordinates.
+    function scenarioJoint(row,fa,fb) {
+      const cdf=z=>{
+        const t=1/(1+.2316419*Math.abs(z));
+        const tail=Math.exp(-z*z/2)/Math.sqrt(2*Math.PI)*t*(.319381530+t*(-.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));
+        return z>=0?1-tail:tail;
+      };
+      function bound(direction,move,vol,forward){
+        const sign=direction==='up'?1:-1, scale=vol*Math.sqrt(row.t_years);
+        return -sign*(Math.log1p(sign*move/100)-Math.log(forward)+scale*scale/2)/scale;
+      }
+      const x=bound(row.adir,row.amove,row.iv_a,fa),y=bound(row.bdir,row.bmove,row.iv_b,fb);
+      const rho=row.adir===row.bdir?row.rho:-row.rho;
+      if(rho>=1-1e-12)return cdf(Math.min(x,y));
+      if(rho<=-1+1e-12)return Math.max(0,cdf(x)-cdf(-y));
+      const steps=192,step=Math.asin(rho)/steps;
+      let sum=0;
+      for(let i=0;i<=steps;i++){
+        const theta=i*step,z=(x-y*Math.sin(theta))/Math.cos(theta);
+        sum+=(i===0||i===steps?1:i%2?4:2)*Math.exp(-.5*(z*z+y*y));
+      }
+      return Math.max(0,Math.min(cdf(x),cdf(y),cdf(x)*cdf(y)+step*sum/(6*Math.PI)));
+    }
+    function scenarioInputs(r){
+      const input=(key,s)=>'<label>'+text(s)+' F/S<input type="number" data-forward="'+key+'" step="any" min="0" placeholder="1.00000" inputmode="decimal" required></label>';
+      return '<div class="hy-controls">'+input('a',r.a)+input('b',r.b)+'</div><button type="button" data-action="scenario">Calculate scenario</button><output class="hy-scenario" aria-live="polite"></output>';
+    }
+    function impliedControls(doc) {
+      return '<div class="hy-controls">'+select('imShow','Universe',[['ranked','Ranked FX pairs'],['anchor','One USD leg · coverage']])+
+        (state.imShow==='anchor'?select('imAnchor','USD pair',doc.usd_symbols.map(s=>[s,s]))+select('imDir','Anchor direction',directions):'')+
+        select('imBasis','Model basis',[['spot','Spot · zero drift'],['forward','Forward · observed F/S'],['manual','Scenario · manual F/S']])+
+        select('imPeriod','Realised comparison',[['full','Full history'],['2y','Last 2Y'],['1y','Last 1Y']])+
+        (state.imBasis==='manual'?'':select('imOrder','Rank by',[['high','Largest implied premium'],['low','Largest implied discount']]))+
+        select('imTenor','Tenor',[['all','All tenors'],[21,'1M'],[63,'3M'],[126,'6M']])+'</div>';
+    }
+    async function implied(body,current,version) {
+      const doc=await aggregate('implied.json',version);
+      if(!current())return;
+      impliedSummary=doc;
+      if(!doc.usd_symbols.includes(state.imAnchor))state.imAnchor=doc.usd_symbols[0]||'';
+      const controls=impliedControls(doc), one=state.imShow==='anchor';
+      let source=doc.eligible||doc.top||[];
+      if(one&&state.imAnchor)source=(await aggregate('implied/'+fileSymbol(state.imAnchor)+'_'+state.imDir+'.json',version)).rows;
+      else if((doc.eligible_pages||[]).length){
+        const paths=doc.eligible_pages;
+        if(paths.some(p=>!/^implied\/rank_[1-9]\d*\.json$/.test(p)))throw Error('Invalid implied rank path.');
+        const parts=await Promise.all(paths.map(p=>aggregate(p,version)));
+        source=source.concat(...parts.map(p=>p.rows));
+      }
+      if(!current())return;
+      const quoted=(source||[]).filter(r=>state.imTenor==='all'||r.tenor===+state.imTenor);
+      const manual=state.imBasis==='manual';
+      const model=r=>state.imBasis==='spot'?r.implied_joint:manual?null:r.forward_joint;
+      const hist=r=>r['realised_'+state.imPeriod];
+      const gap=r=>Number.isFinite(model(r))&&Number.isFinite(hist(r))?model(r)-hist(r):null;
+      const priceable=r=>r.status==='ok'&&Number.isFinite(gap(r));
+      const candidates=quoted.filter(r=>keep(r.a,r.b));
+      const rows=candidates.filter(r=>one||(manual?r.status==='ok':priceable(r))).sort((a,b)=>{
+        if(priceable(a)!==priceable(b))return priceable(a)?-1:1;
+        if(priceable(a)&&gap(a)!==gap(b))return (state.imOrder==='high'?-1:1)*(gap(a)-gap(b));
+        return (a.a+a.b+a.adir+a.bdir).localeCompare(b.a+b.b+b.adir+b.bdir)||a.tenor-b.tenor;
+      });
+      const eligible=doc.eligible||doc.top||[];
+      const count=doc.coverage?.eligible_rows??eligible.filter(r=>r.status==='ok'&&Number.isFinite(r.implied_joint)).length;
+      scenarioRows.clear();
+      const id=r=>[r.a,r.adir,r.b,r.tenor].join('|');
+      if(manual)for(const r of rows)if(r.status==='ok')scenarioRows.set(id(r),r);
+      const c=doc.coverage||{};
+      const notes=Object.entries(c).filter(([key,v])=>['number','string'].includes(typeof v)&&!['reason','note'].includes(key))
+        .map(([key,v])=>'<span>'+text(key.replace(/_/g,' '))+' '+text(v)+'</span>').join(' · ');
+      body.innerHTML=controls+'<div class="hy-section-head"><h2>Implied minus realised joint HR</h2>'+meta(fmt(count,0)+' priced directional cells · '+text(index.as_of))+'</div>'+
+        '<p class="hy-meta">Matched ATM FX option triangles from DTCC SDR. Negative gaps mean the model assigns a lower joint probability than the historical frequency.</p>'+
+        (notes?'<details class="hy-history"><summary>Quote coverage</summary><p class="hy-meta">'+notes+'</p></details>':'')+
+        (manual?'<p class="hy-note">Hypothetical F/S scenario. Open a priced pair and enter both forward-to-spot ratios. Results stay in this row and are excluded from market rankings.</p>':'')+
+        (state.imBasis==='forward'?'<p class="hy-note">Forward basis requires matched F/S ratios for both legs. Missing forwards leave this model unavailable.</p>':'')+
+        (rows.length?'<div class="hy-list">'+rows.slice(0,visible).map((r,i)=>{
+          const h=hist(r),im=model(r),activeQuote=r.status==='ok';
+          const bad=!activeQuote?text(r.status==='stale'?'Stale triangle':'No implied'):(manual?'Enter scenario ratios':im==null?'No forward basis':'');
+          const latest=r.realised_end||r.end||null;
+          return '<details class="hy-row" data-imrow="'+text(id(r))+'"><summary><span class="hy-head"><span class="hy-rank">'+(i+1)+'</span><span class="hy-name">'+text(r.a)+' '+text(r.adir)+' / '+text(r.b)+' '+text(r.bdir||'—')+' · '+evTenorLabel(r.tenor)+'</span></span>'+
+            metrics([['Implied',activeQuote?fraction(im):'—'],['Realised',fraction(h)],['Gap',priceable(r)?deltaFmt(gap(r),'conditional'):'—'],['Implied ρ',activeQuote?fmt(r.rho,2):'—']])+
+            '<span class="hy-meta">'+(bad?warn(bad)+' · ':'')+'Option date '+text(r.quote_date||'—')+' · expiry '+text(r.expiry||'—')+' · realised through '+text(latest||'unavailable')+
+            ' '+reasonNote(r.a,r.b)+'</span></summary>'+
+            (r.reason?'<p class="hy-meta">'+text(r.reason)+'</p>':'')+
+            table('Realised comparison',['Full','2Y','1Y'],[[fraction(r.realised_full),fraction(r.realised_2y),fraction(r.realised_1y)]])+
+            table('Matched ATM volatility marks',['Leg','Annual IV','Prints'],[[text(r.a),fraction(r.iv_a),fmt(r.n_a,0)],[text(r.b),fraction(r.iv_b),fmt(r.n_b,0)],[text(r.cross||'—'),fraction(r.iv_cross),fmt(r.n_cross,0)]])+
+            '<p class="hy-meta">Thresholds '+text(r.a)+' '+fmt(r.amove,2)+'%, '+text(r.b)+' '+fmt(r.bmove,2)+'%. Spot convention '+text(r.spot_timing||'unavailable')+' · value date '+text(r.value_date||'—')+'. '+(state.imBasis==='forward'?'F/S ratios '+fmt(r.forward_ratio_a,5)+' and '+fmt(r.forward_ratio_b,5)+'.':manual?'Model uses forward ratios you enter.':'Spot basis sets each expected terminal spot ratio to 1.')+'</p>'+(manual&&activeQuote?scenarioInputs(r):'')+'</details>';
+        }).join('')+'</div>'+(rows.length>visible?'<button class="hy-next" type="button" data-action="more">Show next '+Math.min(15,rows.length-visible)+'</button>':''):
+        '<p class="hy-note" role="status">No current priced gaps for these filters. Choose “One USD leg · coverage” to inspect missing or stale inputs.</p>');
     }
     function method(body) {
       const sources=[...assets.values()], stale=sources.filter(x=>x.stale).length;
+      const catalog=index.related?.reasons||{}, related=index.related?.pairs||{};
+      const universePairs=sources.length*(sources.length-1)/2;
       const about=[
+        ['Lift','Joint HR divided by the product of the two marginal hit rates on the same windows. A lift of 1 matches independence. Default scanner ranks require joint HR ≥ 3% and n_eff ≥ 8.'],
+        ['Evolving','Changes in lift or conditional HR compare recent entry cohorts to full history at fixed full-sample thresholds. The circular moving-block intervals resample paired observations in tenor-length blocks. A change is significant when its interval excludes zero.'],
+        ['Implied gaps','ATM traded FX volatilities in original quote directions and a matched cross determine correlation, subject to the triangle inequalities. The model is bivariate lognormal at the displayed strikes. Spot uses expected S(T)/S(0) = 1. Forward uses observed F/S for each leg when available. Manual F/S explicitly labels a local hypothetical result. Dates and print counts appear on expansion.'],
         ['Joint HR','Both strikes hit at expiry, divided by matched windows. Independence multiplies the two matched marginal hit rates. Gain is their difference in percentage points.'],
         ['Conditional HR','Joint hits divided by anchor hits. The candidate side follows its more frequent marginal direction; a binary search calibrates its strike to a target hit rate in the same lookback. Expand a row for signed candidate outcomes and the separate past-year fit.'],
         ['Samples','n counts overlapping windows (anchor-hit windows for conditional HR). n_eff estimates independent information with serial correlation through tenor minus one.'],
@@ -231,6 +466,8 @@
         ['Rarity','The percentile of the latest point’s distance to its nearest historical neighbours. A high reading means that combination was sparsely observed.']
       ];
       body.innerHTML='<h2>Method & coverage</h2>'+table('Reading the results',['Measure','Definition'],about)+
+        '<section class="hy-section"><h2>Related pairs</h2><p>'+fmt(universePairs-Object.keys(related).length,0)+' of '+fmt(universePairs,0)+' distinct pairs remain in the default universe after the following screens. Remaining pairs have no flagged shared exposure or correlation threshold breach. Shared USD on opposite sides can remain eligible.</p>'+
+        table('Excluded pairs by reason · a pair can have several reasons',['Reason','Distinct pairs'],Object.entries(catalog).map(([code,name])=>[text(name)+' <code>'+text(code)+'</code>',fmt(Object.values(related).filter(x=>x.includes(code)).length,0)]))+'</section>'+
         '<div class="hy-section-head"><h2>Source dates</h2>'+meta(fmt(sources.length,0)+' instruments · '+(stale?warn(fmt(stale,0)+' stale'):'0 stale'))+'</div>'+
         '<div class="hy-sources">'+table('Latest observation for each instrument',['Asset','Source / fixing','Observation dates','Status'],sources.map(r=>[
           text(r.symbol),text(r.provider||'Unavailable')+(r.fixing?'<div class="hy-meta">'+text(r.fixing)+'</div>':''),
@@ -244,7 +481,7 @@
     }
     async function recover(err,refreshAllowed,onError) {
       if(err instanceof SnapshotChanged) {
-        cache.clear();shard=null;shardKey='';nonce=Date.now();
+        cache.clear();shard=null;shardKey='';impliedSummary=null;nonce=Date.now();
         if(refreshAllowed){await start(false);return;}
       }
       onError(err);
@@ -254,6 +491,17 @@
       const revision=++seq, current=()=>alive()&&revision===seq, body=shell();
       if (state.view==='method') {method(body);return;}
       const version=index.build_id||index.as_of;
+      if(state.view==='evolving'||state.view==='implied') {
+        try {
+          if(state.view==='evolving') await evolving(body,current,version);
+          else await implied(body,current,version);
+        } catch(err) {
+          if(current())await recover(err,refreshAllowed,e=>{
+            body.innerHTML=(state.view==='evolving'?evControls():impliedSummary?impliedControls(impliedSummary):'')+errorBox('Analysis unavailable. '+e.message);
+          });
+        }
+        return;
+      }
       if(state.view==='directional') {
         if(!index.monitor_universe.includes(state.pa)) state.pa=index.monitor_universe[0]||'';
         if(!index.monitor_universe.includes(state.pb)) state.pb=index.monitor_universe.find(s=>s!==state.pa)||'';
@@ -285,9 +533,9 @@
     function change(event) {
       const control=event.target, key=control.dataset.key;
       if(!key || !Object.hasOwn(initial,key)) return;
-      let value=control.value;
-      if(['anchor','pa','pb'].includes(key)) {
-        value=findAsset(value,key==='anchor'?[...assets.keys()]:index.monitor_universe);
+      let value=control.type==='checkbox'?(control.checked?'show':'hide'):control.value;
+      if(['anchor','evAnchor','pa','pb'].includes(key)) {
+        value=findAsset(value,['anchor','evAnchor'].includes(key)?[...assets.keys()]:index.monitor_universe);
         if(!value) {
           control.setCustomValidity('Choose an asset from the listed symbols.');control.reportValidity();return;
         }
@@ -301,6 +549,13 @@
       if(!button||!el.contains(button))return;
       if(button.dataset.view && Object.hasOwn(SECTIONS,button.dataset.view)){
         state.view=button.dataset.view;visible=15;expanded='';save();paint();
+      } else if(button.dataset.action==='scenario') {
+        const d=button.closest('[data-imrow]'),r=scenarioRows.get(d?.dataset.imrow),out=d?.querySelector('output');
+        if(!r||!out)return;
+        const fx=[...d.querySelectorAll('[data-forward]')].map(x=>x.valueAsNumber);
+        if(fx.length!==2||fx.some(x=>!Number.isFinite(x)||x<=0)){out.textContent='Enter a positive finite F/S ratio for each leg.';return;}
+        const prob=scenarioJoint(r,...fx),real=r['realised_'+state.imPeriod];
+        out.textContent='Hypothetical joint HR '+fraction(prob)+' · gap versus realised '+deltaFmt(Number.isFinite(real)?prob-real:null,'conditional');
       } else if(button.dataset.action==='retry') {
         if(index) paint();else start();
       } else if(button.dataset.action==='more'){visible+=15;paint();}

@@ -39,28 +39,41 @@ def public_metadata(raw):
     return sorted(rows,key=lambda r:r["symbol"])
 
 
-def build_summary(out,raw_meta,as_of,best,unusual,patterns):
+def build_summary(out,raw_meta,as_of,best,unusual,patterns,extension=None):
     public=public_metadata(raw_meta)
     stale=[dict(symbol=r["symbol"],last_date=r["last_date"],status=r["status"]) for r in public if r["stale"]]
     available=sum(bool(r["last_date"]) for r in public)
     coverage=f"{available} of {len(public)} instruments have observations. {len(stale)} marked stale or unavailable."
     headline=(unusual[0]["reading"] if unusual else "No eligible pair reached the unusual-move threshold.")
+    if extension:
+        evolution, option_summary, relation, original = extension
+        if evolution['strengthening']:
+            headline=evolution['strengthening'][0]['reading']
     h=hashlib.sha256()
     # Include all published scanner and pattern values when identifying a generation.
-    for p in sorted([*out.glob("anchors/*.json"),*out.glob("pairs/*.json")]):
-        h.update(p.name.encode());h.update(p.read_bytes())
+    artifacts=sorted(out.rglob("*.json"))
+    for p in artifacts:
+        h.update(str(p.relative_to(out)).encode());h.update(p.read_bytes())
+    if extension:
+        h.update(json.dumps(relation,sort_keys=True).encode())
     h.update(json.dumps([public,as_of],sort_keys=True).encode())
     build_id=h.hexdigest()[:20]
-    for sub in ("anchors","pairs"):
-        for path in (out/sub).glob("*.json"):
-            doc=monitor.load(path); doc["build_id"]=build_id
-            monitor.dump(path,doc)
+    for path in artifacts:
+        doc=monitor.load(path); doc["build_id"]=build_id
+        monitor.dump(path,doc)
     top=dict(schema=1,as_of=as_of,build_id=build_id,universe=public,
              monitor_universe=[r["symbol"] for r in public],today=dict(headline=headline,
              reading=(f"Joint rarity {unusual[0]['rarity_pct']:.1f} percentile through {unusual[0]['end']}."
                       if unusual else "Check individual coverage dates."),coverage=coverage),
              settings=dict(flat_z=0.25,pattern_months=[1,3],state_order=["down","flat","up"]),
              best_partners=best,unusual_now=unusual,patterns=patterns)
+    if extension:
+        top.update(schema=2,related=relation,best_partners_related=original['best_partners_related'],
+                   unusual_now_related=original['unusual_now_related'],
+                   evolving={k:evolution[k] for k in ('coverage','defaults','strengthening','breaking_down')},
+                   implied={'path':'implied.json','coverage':option_summary['coverage']})
+        top['evolving']['path']='evolving.json'
+        top['today']['reading']='Full-history contracts, with changes measured on matured entry windows.'
     monitor.dump(out/"hybrid.json",top)
     brief_anchors=[]
     for a,d in monitor.a42.ANCHORS:
@@ -70,13 +83,21 @@ def build_summary(out,raw_meta,as_of,best,unusual,patterns):
         brief_anchors.append(dict(anchor=a,direction=d,partners=partners))
     compact_alerts=[{k:r[k] for k in ("a","b","months","end","rarity_pct","reading")} for r in unusual[:15]]
     brief=dict(as_of=as_of,build_id=build_id,stale_series=stale,anchors=brief_anchors,unusual_now=compact_alerts,patterns=patterns)
+    if extension:
+        ev_keys=('a','adir','b','bdir','tenor','cohort','metric','delta','sig','reading')
+        for name in ('strengthening','breaking_down'):
+            brief[name]=[{k:r[k] for k in ev_keys} for r in evolution[name][:10]]
+        ranked=option_summary.get('top_abs',sorted((r for r in option_summary.get('eligible',option_summary['top'])
+                    if not r.get('related') and r.get('gap_full') is not None),key=lambda r:-abs(r['gap_full'])))[:10]
+        gap_keys=('a','adir','b','bdir','tenor','status','quote_date','expiry','rho','implied_joint',
+                  'realised_full','realised_2y','realised_1y','gap_full','gap_2y','gap_1y')
+        brief['implied_gaps']=[{k:r.get(k) for k in gap_keys} for r in ranked]
     monitor.dump(out/"brief.json",brief)
     monitor.dump(out/"site"/"vercel.json",{"git":{"deploymentEnabled":False}})
     return dict(available=available,universe=len(public),stale=len(stale),status_counts=dict(Counter(r['status'] for r in public)))
 
 
 def run(cache, previous, out, as_of, workers, fetch_budget, timing=None):
-    from .audit_output import audit_output
     from .collect import collect
     from .scanner import scan_all
     t0=time.monotonic()
@@ -96,14 +117,26 @@ def run(cache, previous, out, as_of, workers, fetch_budget, timing=None):
         print(f"Built scanner shards in {t2-t1:.1f}s.",flush=True)
         best,unusual,patterns=monitor.build(raw,meta,as_of,stage,previous,workers)
         t3=time.monotonic()
-        status=build_summary(stage,meta,as_of,best,unusual,patterns)
+        from . import mechanical, evolving
+        related=mechanical.build(raw,meta,as_of,previous=before.get('related',{}).get('pairs'))
+        relation={'pairs':related,'reasons':mechanical.REASONS}
+        ranked=mechanical.rerank_monitor(stage,meta,related)
+        evolution=evolving.build(raw,meta,as_of,stage,related,workers=workers,previous=previous)
+        t4=time.monotonic()
+        print(f"Built related filter and Evolving in {t4-t3:.1f}s.",flush=True)
+        from . import implied
+        option_summary=implied.build(as_of,stage,cache,previous=previous,mechanical=related)
+        t5=time.monotonic()
+        status=build_summary(stage,meta,as_of,ranked['best_partners'],ranked['unusual_now'],patterns,
+                             (evolution,option_summary,relation,ranked))
+        from .audit_output import audit_output
         audit_output(stage)
         if out.exists():
             out.rmdir()
         os.replace(stage,out)
     elapsed=time.monotonic()
     stats=dict(as_of=as_of,workers=workers,fetch_s=round(t1-t0,3),scanner_s=round(t2-t1,3),
-               monitor_s=round(t3-t2,3),total_s=round(elapsed-t0,3),**status)
+               monitor_s=round(t3-t2,3),evolving_s=round(t4-t3,3),implied_s=round(t5-t4,3),audit_publish_s=round(elapsed-t5,3),total_s=round(elapsed-t0,3),**status)
     if timing:
         monitor.dump(timing,stats)
     print(json.dumps(stats),flush=True)
