@@ -22,6 +22,11 @@
     'yield_2y', 'y2_less_policy', 'yield_10y', 'curve_2s10s', 'spread_10y_ust', 'spread_10y_bund', 'fx_usd', 'equity_index',
     'current_account_gdp', 'current_account', 'trade_balance', 'fx_reserves', 'portfolio_bop', 'foreign_equity_flow', 'foreign_bond_flow',
     'budget_balance_gdp', 'monthly_fiscal', 'budget_forecast_gdp', 'government_debt_gdp',
+    'broad_money_headline_yoy', 'broad_money_3m_ann', 'real_broad_money_yoy', 'excess_money_growth', 'broad_money_gdp', 'broad_money_gdp_chg12m',
+    'monetary_base_yoy', 'monetary_base_3m_ann', 'monetary_base_gdp', 'monetary_base_gdp_chg12m', 'base_less_broad', 'cb_balance_sheet_yoy', 'cb_assets_3m_ann', 'cb_assets_gdp',
+    'private_credit_yoy_monthly', 'private_credit_3m_ann', 'credit_impulse', 'private_credit_stock_gdp', 'private_credit_gdp_chg12m',
+    'credit_households_yoy', 'credit_households_3m_ann', 'credit_nfc_yoy', 'credit_nfc_3m_ann',
+    'm1_yoy', 'm1_3m_ann', 'real_m1_yoy', 'narrow_less_broad', 'm2_yoy', 'm2_3m_ann', 'm3_yoy', 'm3_3m_ann',
     'private_credit_yoy', 'house_price_yoy', 'house_price_real_yoy', 'private_credit_gdp', 'household_credit_gdp', 'credit_gap', 'debt_service_ratio'];
   const rank = (i) => (LAST.has(i) ? 1e4 : ORDER.includes(i) ? ORDER.indexOf(i) : 5e3);
   // The five-line read at the top of each country (29 Nov 2026 review): first line found in each list wins.
@@ -60,6 +65,16 @@
     ois_meeting_1: 'OIS, next meeting', ois_meeting_2: 'OIS, 2nd meeting', ois_meeting_3: 'OIS, 3rd meeting', ois_meeting_4: 'OIS, 4th meeting',
     imf_ara_ratio: 'IMF reserve adequacy (ARA)', reserve_import_months: 'Reserves, months of imports', credit_spread: 'Credit spread',
     china_customs_by_partner_preliminary: 'Customs by partner, preliminary',
+    broad_money_headline_yoy: 'Broad money y/y (CB headline)', broad_money_3m_ann: 'Broad money, 3m annualised', broad_money_gdp: 'Broad money, % GDP',
+    broad_money_gdp_chg12m: 'Broad money % GDP, 12m change (pp)', real_broad_money_yoy: 'Real broad money y/y', excess_money_growth: 'Broad money less nominal GDP growth',
+    monetary_base_yoy: 'Monetary base y/y', monetary_base_3m_ann: 'Monetary base, 3m annualised', monetary_base_gdp: 'Monetary base, % GDP',
+    monetary_base_gdp_chg12m: 'Monetary base % GDP, 12m change (pp)', base_less_broad: 'Base less broad money growth',
+    cb_balance_sheet_yoy: 'CB total assets y/y', cb_assets_3m_ann: 'CB total assets, 3m annualised', cb_assets_gdp: 'CB total assets, % GDP',
+    m1_yoy: 'M1 y/y', m1_3m_ann: 'M1, 3m annualised', real_m1_yoy: 'Real M1 y/y', narrow_less_broad: 'M1 less broad money growth',
+    m2_yoy: 'M2 y/y', m2_3m_ann: 'M2, 3m annualised', m3_yoy: 'M3 y/y', m3_3m_ann: 'M3, 3m annualised',
+    private_credit_yoy_monthly: 'Private credit y/y, monthly', private_credit_3m_ann: 'Private credit, 3m annualised', credit_impulse: 'Credit impulse, % GDP',
+    private_credit_stock_gdp: 'Private credit stock, % GDP', private_credit_gdp_chg12m: 'Private credit % GDP, 12m change (pp)',
+    credit_households_yoy: 'Household credit y/y', credit_households_3m_ann: 'Household credit, 3m annualised', credit_nfc_yoy: 'Company credit y/y', credit_nfc_3m_ann: 'Company credit, 3m annualised',
     house_price_real_yoy: 'House prices y/y, real', house_price_yoy: 'House prices y/y, nominal', yield_2y: '2y yield', yield_10y: '10y yield', equity_index: 'Equity index', fx_usd: 'FX per USD',
   };
   const ord = (n) => n + ((n % 100 >= 11 && n % 100 <= 13) ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
