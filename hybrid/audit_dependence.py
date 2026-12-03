@@ -118,7 +118,18 @@ def rank_doc(doc,stem,assets):
     require(doc['tenor']==21 or doc['cohort'] not in ['6M','3M'],'underpowered tenor/span')
     for tag in ('unrelated','all'):
         group=doc[tag];fields(group,'strengthening breaking_down',['strengthening','breaking_down'],['strengthening','breaking_down'])
-        for k,rows in group.items():ranks(rows,30,assets)
+        for k,rows in group.items():ranks(rows,50,assets)
+
+
+def corr_shift_doc(doc,assets):
+    fields(doc,'v as_of build_id recent base pairs significant unrelated all',['unrelated','all'],['unrelated','all'])
+    require(doc['recent']==20 and doc['base']==250 and type(doc['pairs']) is int,'invalid correlation shift header')
+    for tag in ('unrelated','all'):
+        for r in bounded_list(doc[tag],50):
+            fields(r,'a b r250 r20 delta p sig n20 n250 end related',[],[])
+            require(r['a'] in assets and r['b'] in assets and r['a']<r['b'],'unknown correlation shift symbols')
+            require(all(numeric(r[k]) and -1<=r[k]<=1 for k in ('r250','r20','p')) and abs(r['delta'])<=2,'invalid correlation shift value')
+            require(type(r['sig']) is bool and type(r['related']) is bool and type(r['n20']) is int and type(r['n250']) is int,'invalid correlation shift flag')
 
 
 def aggregate_coverage(doc):
@@ -140,7 +151,7 @@ def ev_index(doc,assets):
     require(doc['tenors']==TENORS and doc['cohorts']==COHORTS and doc['metrics']==METRICS,'invalid Evolving settings')
     fields(doc['defaults'],'tenor cohort metric related')
     aggregate_coverage(doc['coverage'])
-    for group in ['strengthening','breaking_down']:ranks(doc[group],30,assets)
+    for group in ['strengthening','breaking_down']:ranks(doc[group],50,assets)
 
 
 def implied_items(items,limit,assets,compact=False):

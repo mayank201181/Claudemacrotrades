@@ -307,7 +307,7 @@
       const pos=result.strengthening||[],neg=result.breaking_down||[],other=result.other||[];
       const title={lift:'Change in lift',conditional:'Change in conditional hit rate',excess:'Change in excess joint (correlation component)',joint:'Change in joint hit rate'}[m];
       const context=scope==='anchor'?'All available candidates, including thin samples.':
-        'Top 30 in each direction. Both cohorts need joint HR ≥ 3%, n_eff ≥ 8 and a block interval.';
+        'Top 50 in each direction. Both cohorts need joint HR ≥ 3%, n_eff ≥ 8 and a block interval.';
       body.innerHTML=controls+'<div class="hy-section-head"><h2>'+title+'</h2>'+meta(evTenorLabel(+t)+' tenor · '+s+' minus full')+'</div>'+
         '<p class="hy-meta">'+context+'</p>'+evList('Strengthening',pos,m)+evList('Breaking down',neg,m)+(other.length?evList('Unchanged or unavailable',other,m):'');
       const byKey=new Map([...pos,...neg,...other].map(r=>[r.a+'|'+r.adir+'|'+r.b,r]));

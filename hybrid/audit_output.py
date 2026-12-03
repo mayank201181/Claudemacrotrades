@@ -134,7 +134,7 @@ def index_document(doc):
         fields(ev,'path coverage defaults strengthening breaking_down',['path','coverage','defaults','strengthening','breaking_down'],['coverage','defaults','strengthening','breaking_down'])
         require(ev['path']=='evolving.json','invalid evolving endpoint')
         dep.aggregate_coverage(ev['coverage']);fields(ev['defaults'],'tenor cohort metric related')
-        for k in ('strengthening','breaking_down'):dep.ranks(ev[k],30,set(universe))
+        for k in ('strengthening','breaking_down'):dep.ranks(ev[k],50,set(universe))
         opt=doc['implied'];fields(opt,'path coverage',['path','coverage'],['coverage'])
         require(opt['path']=='implied.json','invalid implied endpoint');dep.aggregate_coverage(opt['coverage'])
     return set(universe),set(doc['monitor_universe'])
@@ -251,6 +251,7 @@ def audit_output(path,sample=False):
             elif rel=='implied.json':dep.implied_index(record,assets)
             elif rel.startswith('evolving/charts/'):rolling_months+=dep.chart_doc(record,stem,assets)
             elif rel.startswith('evolving/ranks/'):dep.rank_doc(record,stem,assets)
+            elif rel=='evolving/corr_shift.json':dep.corr_shift_doc(record,assets)
             elif re.fullmatch(r'implied/rank_[1-9][0-9]*\.json',rel):
                 fields(record,'v as_of build_id rows',['rows'],['rows']);dep.implied_items(record['rows'],100,assets)
             elif rel.startswith('implied/'):dep.implied_shard(record,stem,assets)
@@ -283,6 +284,7 @@ def audit_output(path,sample=False):
             for t in dep.TENORS:
                 for cohort in (dep.COHORTS[1:] if t==21 else dep.COHORTS[1:3]):
                     for metric in dep.METRICS:all_new.add(f'evolving/ranks/{t}_{cohort}_{metric}.json')
+            all_new.add('evolving/corr_shift.json')
             options=read_json(by_name['implied.json'],ANCHOR_LIMIT)
             all_new.update(options.get('eligible_pages',[]));usd=options['usd_symbols']
             for a in usd:

@@ -122,6 +122,8 @@ def run(cache, previous, out, as_of, workers, fetch_budget, timing=None):
         relation={'pairs':related,'reasons':mechanical.REASONS}
         ranked=mechanical.rerank_monitor(stage,meta,related)
         evolution=evolving.build(raw,meta,as_of,stage,related,workers=workers,previous=previous)
+        from . import corr_shift
+        monitor.dump(stage/"evolving"/"corr_shift.json",corr_shift.build(related))
         t4=time.monotonic()
         print(f"Built related filter and Evolving in {t4-t3:.1f}s.",flush=True)
         from . import implied
