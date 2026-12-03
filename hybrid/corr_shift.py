@@ -56,3 +56,58 @@ def build(mechanical):
     return dict(v=1, as_of=evolving.CTX["as_of"], recent=RECENT, base=BASE, pairs=len(rows),
                 significant=sum(r["sig"] for r in unrelated),
                 unrelated=unrelated[:TOP], all=rows[:TOP])
+
+
+EMAIL_TOP = 25
+
+
+def _pp(v):
+    return f"{100 * v:+.1f}pp"
+
+
+def _pct(v):
+    return f"{100 * v:.0f}%"
+
+
+def _rank_rows(stage, name):
+    import json
+    from pathlib import Path
+    p = Path(stage) / "evolving" / "ranks" / f"{name}.json"
+    doc = json.loads(p.read_text()) if p.exists() else {}
+    side = doc.get("unrelated", {})
+    rows = side.get("strengthening", []) + side.get("breaking_down", [])
+    return sorted(rows, key=lambda r: (-abs(r["delta"]), r["a"], r["b"]))
+
+
+def _one_per_pair(rows):
+    seen, out = set(), []
+    for r in rows:
+        key = tuple(sorted((r["a"], r["b"])))
+        if key in seen:
+            continue
+        seen.add(key); out.append(r)
+    return out
+
+
+def email(stage, shift):
+    """Ready-to-send plain lines for the daily EVOLVING CORRELATIONS email (copied verbatim by the sender)."""
+    sig = lambda r: "significant" if r["sig"] else "not significant"
+    s1 = [f"{r['a']} / {r['b']}: rho {r['r250']:+.2f} (250d) to {r['r20']:+.2f} (last 20d), change {r['delta']:+.2f}, p {r['p']:.3f}"
+          for r in [x for x in shift["unrelated"] if x["sig"]][:EMAIL_TOP]]
+    def evo(name, metric, dedupe):
+        rows = _rank_rows(stage, name)
+        rows = _one_per_pair(rows) if dedupe else rows
+        out = []
+        for r in rows[:EMAIL_TOP]:
+            move = f"{r['a']} {r['adir']} {r['amove']:g} with {r['b']} {r['bdir']} {r['bmove']:g}"
+            if metric == "joint":
+                out.append(f"{move}: joint HR {_pct(r['full'])} full to {_pct(r['recent'])} recent ({_pp(r['delta'])}), {sig(r)}")
+            else:
+                out.append(f"{move}: excess joint {_pp(r['full'])} full to {_pp(r['recent'])} recent ({_pp(r['delta'])}), {sig(r)}")
+        return out
+    return [
+        dict(title="1. Daily correlation, last 20 sessions vs the 250 before (significant shifts, largest first)", lines=s1),
+        dict(title="2. Correlation component (excess joint = joint HR minus independence), 1M tenor, last 3M vs full history, one line per pair", lines=evo("21_3M_excess", "excess", True)),
+        dict(title="3. Joint hit rate, 1M tenor, last 3M vs full history", lines=evo("21_3M_joint", "joint", False)),
+        dict(title="4. Correlation component, 1M tenor, last 1Y vs full history (slower regime shifts), one line per pair", lines=evo("21_1Y_excess", "excess", True)),
+    ]
