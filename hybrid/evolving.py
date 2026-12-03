@@ -27,6 +27,7 @@ COHORTS = ("full","2Y","1Y","6M","3M")
 MONTH_SPANS = (None,24,12,6,3)
 DRAW_COUNT = 199
 SEED = 20261202
+RANK_TOP = 50  # rows kept per ranked list (his ask 3 Dec 2026: top 50)
 COLS = "ci ti si side move target end n a c j effJ effC rho nr dlift dcond liftlo lifthi condlo condhi dexc exclo exchi djoint jointlo jointhi stale".split()
 CHART_COLS = "ord side ti month n a c j rho nr".split()
 CTX = {}
@@ -326,7 +327,7 @@ def _offer(bucket,record,key):
     """Keep deterministic top rows, suppressing equal reversed payoffs for symmetric lift."""
     order=(-abs(record["delta"]),record["a"],record["adir"],record["b"])
     if key in bucket and bucket[key][0]<=order: return
-    if len(bucket)>=30 and key not in bucket:
+    if len(bucket)>=RANK_TOP and key not in bucket:
         worst=max(bucket,key=lambda k:bucket[k][0])
         if bucket[worst][0]<=order: return
         del bucket[worst]
