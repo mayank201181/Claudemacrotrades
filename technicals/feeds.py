@@ -1,0 +1,446 @@
+"""Source-native, private A49 downloads. Raw responses never enter the dashboard branch."""
+
+from __future__ import annotations
+import gzip
+import json
+import os
+from urllib.parse import quote, urlencode
+from itertools import combinations
+from datetime import timezone, datetime, timedelta
+import pandas as pd
+from hybrid import collect, market_sources, transport
+from vol import source_bars
+
+UTC = timezone.utc
+OHLC = ["open", "high", "low", "close"]
+G10 = set("USD EUR GBP JPY CHF CAD AUD NZD NOK SEK".split())
+FX_METALS = {"XAUUSD", "XAGUSD"}
+SLOPES = set(market_sources.SLOPES)
+CASH_ENERGY = {key + "_SPOT": value for key, value in market_sources.ENERGY.items()}
+ECB_CURVE = {"EU2Y": "SR_2Y", "EU10Y": "SR_10Y"}
+FUTURES = dict(
+    WTI="CL=F",
+    BRENT="BZ=F",
+    NATGAS="NG=F",
+    COPPER="HG=F",
+    GOLD_FUT="GC=F",
+    SILVER_FUT="SI=F",
+)
+YAHOO = (
+    {k: v[1] for k, v in market_sources.INDEX.items()}
+    | {k: v[1] for k, v in market_sources.FUNDS.items()}
+    | {"CPER": "CPER"}
+    | FUTURES
+    | {s: "^" + s for s in ("VIX", "VXN", "OVX")}
+)
+
+
+def assets():
+    inv = collect.inventory()
+    for sym in ECB_CURVE:
+        inv[sym]["name"] = f"Euro area AAA {sym[2:]} zero-coupon yield"
+    for s in ("USDHKD", "USDMYR"):
+        inv.setdefault(s, dict(name=s, asset_class="fx"))
+    # Complete G10 pairs, retaining Hybrid's existing quote orientation.
+    for a, b in combinations("EUR GBP AUD NZD USD CAD CHF NOK SEK JPY".split(), 2):
+        if b + a not in inv:
+            inv.setdefault(a + b, dict(name=a + b, asset_class="fx"))
+    for s in ("GOLD_FUT", "SILVER_FUT"):
+        inv[s] = dict(name=s.replace("_FUT", " futures"), asset_class="commodities")
+    inv["CPER"] = dict(
+        name="United States Copper Index Fund", asset_class="commodities"
+    )
+    for symbol, source in CASH_ENERGY.items():
+        inv[symbol] = dict(name=source[0], asset_class="commodities")
+    out = {}
+    for s, i in inv.items():
+        g = i["asset_class"]
+        klass = (
+            "Metals"
+            if s in FX_METALS
+            else "FX G10"
+            if g == "fx" and (s == "DXY" or {s[:3], s[3:]} <= G10)
+            else "FX Asia/EM"
+            if g == "fx"
+            else "Rates"
+            if g == "rates"
+            else "Commodities"
+            if g == "commodities"
+            else "Indices"
+        )
+        klass = {"GLD": "Metals", "USO": "Commodities", "TLT": "Rates"}.get(s, klass)
+        out[s] = (klass, i["name"])
+    return out
+
+
+def rawsave(file, data):
+    file.parent.mkdir(parents=True, exist_ok=True)
+    temp = file.with_suffix(file.suffix + f".{os.getpid()}.tmp")
+    temp.write_bytes(gzip.compress(data, compresslevel=3, mtime=0))
+    os.replace(temp, file)
+
+
+def fetch(url, file, headers=None):
+    data = transport.get_bytes(url, timeout=18, headers=headers or {})
+    # Never promote an error envelope to a valid private-cache window.
+    try:
+        if url.startswith(source_bars.DUKA):
+            blob = data.strip()
+            if not (blob.startswith(b"a45(") and blob.endswith(b");")):
+                raise ValueError("Invalid Dukascopy chart envelope")
+            obj = json.loads(blob[4:-2])
+            if obj is not None and not isinstance(obj, list):
+                raise ValueError("Missing Dukascopy candle list")
+        elif url.startswith(market_sources.YAHOO):
+            result = json.loads(data)["chart"]["result"]
+            if not result or not result[0].get("timestamp"):
+                raise ValueError("Missing Yahoo candle list")
+            if not yahoo_matches(file.parent.name, result[0]["meta"]):
+                raise ValueError("Yahoo instrument mismatch")
+        elif url.startswith(market_sources.INVESTING):
+            obj = json.loads(data)
+            if (
+                "data" not in obj
+                or obj["data"] is not None
+                and not isinstance(obj["data"], list)
+            ):
+                raise ValueError("Missing Investing candle list")
+    except (KeyError, ValueError, TypeError, IndexError) as exc:
+        failed = file.with_suffix(".failed")
+        rawsave(failed, data)
+        failed.with_suffix(".failed.url").write_text(url + "\n")
+        raise ValueError(f"Rejected {file.parent.name} source response: {exc}") from exc
+    rawsave(file, data)
+    file.with_suffix("").with_suffix(".url").write_text(url + "\n")
+    return data
+
+
+def recent_window(s, root, now):
+    """Allow a runner returning after downtime to repair older missing sessions."""
+    barfile = root / "bars" / (s + ".csv")
+    if not barfile.exists():
+        return 2100, False
+    dates = pd.read_csv(barfile, usecols=["date"])["date"]
+    if dates.empty:
+        return 2100, False
+    last = pd.Timestamp(dates.iloc[-1], tz="UTC")
+    return max(25, min(10000, (now - last).days + 16)), True
+
+
+def week_file(now):
+    return (
+        "warm_"
+        + (now - pd.Timedelta(days=now.weekday())).strftime("%Y%m%d")
+        + ".json.gz"
+    )
+
+
+def duka_request(s, root, cut, limit, bucket=None):
+    q = dict(
+        path="chart/json3",
+        instrument=s[:3] + "/" + s[3:],
+        offer_side="BID",
+        interval="1HOUR",
+        time_direction="P",
+        last_update=int(cut) * 1000,
+        limit=limit,
+        splits="true",
+        stocks="true",
+        jsonp="a45",
+    )
+    f = root / "raw" / "duka" / s / (str(int(cut)) + "_" + str(limit) + ".json.gz")
+    url = source_bars.DUKA + urlencode(q)
+    if bucket:
+        f = f.with_name(bucket)
+    url_file = f.with_suffix("").with_suffix(".url")
+    reuse = f.exists() and (
+        not bucket or url_file.exists() and url_file.read_text().strip() == url
+    )
+    data = (
+        gzip.decompress(f.read_bytes())
+        if reuse
+        else fetch(
+            source_bars.DUKA + urlencode(q),
+            f,
+            {"Referer": "https://freeserv.dukascopy.com/"},
+        )
+    )
+    if not data.startswith(b"a45(") or not data.strip().endswith(b");"):
+        raise ValueError("Dukascopy chart envelope mismatch")
+    return [
+        r
+        for r in json.loads(data.strip()[4:-2]) or []
+        if isinstance(r, list) and len(r) == 6
+    ]
+
+
+def fetch_duka(s, root, now, mode):
+    # Volume-zero placeholders are never treated as observations. Server caps replies even when more are requested.
+    backfill = mode == "backfill"
+    days, existing = recent_window(s, root, now)
+    start = (
+        pd.Timestamp("2000-01-01", tz="UTC")
+        if backfill
+        else now - pd.Timedelta(days=days)
+    )
+    cut = int(now.floor("h").timestamp()) - 3600
+    num = 30000 if backfill or not existing else min(30000, days * 24 + 24)
+    earliest = None
+    for _ in range(35):
+        bucket = (
+            week_file(now)
+            if mode == "refresh" and existing and days <= 35 and earliest is None
+            else None
+        )
+        rec = duka_request(s, root, cut, num, bucket)
+        if not rec:
+            break
+        stamp = min(int(r[0]) for r in rec) // 1000
+        if earliest is not None and stamp >= earliest:
+            raise ValueError("Dukascopy cursor did not advance")
+        earliest = stamp
+        if stamp <= int(start.timestamp()):
+            break
+        cut = stamp - 1
+    return earliest
+
+
+def yahoo_ticker(s):
+    return ({"USDCNH": "CNH=X"}.get(s, s + "=X")) if s not in YAHOO else YAHOO[s]
+
+
+def yahoo_matches(s, meta):
+    got = meta["symbol"].upper()
+    if got == yahoo_ticker(s).upper():
+        return True
+    return (
+        s.startswith("USD")
+        and len(s) == 6
+        and got == s[3:] + "=X"
+        and (
+            meta.get("shortName", "").replace("/", "") == s
+            or meta.get("longName", "").replace("/", "") == s
+        )
+    )
+
+
+def fetch_yahoo(s, root, now, mode, hourly):
+    days, existing = recent_window(s, root, now)
+    q = (
+        {
+            "interval": "60m",
+            "range": "730d"
+            if mode == "backfill" or not existing or days > 30
+            else "1mo",
+        }
+        if hourly
+        else {
+            "interval": "1d",
+            "period1": int(
+                (
+                    pd.Timestamp("2000-01-01", tz="UTC")
+                    if mode == "backfill"
+                    else now - pd.Timedelta(days=days)
+                ).timestamp()
+            ),
+            "period2": int((now + pd.Timedelta(days=1)).normalize().timestamp()),
+        }
+    )
+    ticker = yahoo_ticker(s)
+    g = "yahoo_hour" if hourly else "yahoo_day"
+    url = market_sources.YAHOO + quote(ticker, safe="") + "?" + urlencode(q)
+    f = root / "raw" / g / s / (now.strftime("%Y%m%dT%H%M") + "_" + mode + ".json.gz")
+    warm = mode == "refresh" and existing and days <= 30
+    if warm:
+        f = f.with_name(week_file(now))
+    if warm or not f.exists():
+        fetch(url, f, {"User-Agent": "Mozilla/5.0"})
+    r = json.loads(gzip.decompress(f.read_bytes()))["chart"]["result"][0]
+    if not yahoo_matches(s, r["meta"]):
+        raise ValueError("Yahoo ticker mismatch")
+    return len(r.get("timestamp", []))
+
+
+def yahoo_frame(s, root, hourly):
+    files = sorted(
+        (root / "raw" / ("yahoo_hour" if hourly else "yahoo_day") / s).glob("*.gz")
+    )
+    frames = []
+    zone = None
+    for f in files:
+        r = json.loads(gzip.decompress(f.read_bytes()))["chart"]["result"][0]
+        if not yahoo_matches(s, r["meta"]):
+            raise ValueError("Yahoo instrument mismatch")
+        zone = r["meta"]["exchangeTimezoneName"]
+        idx = pd.to_datetime(r["timestamp"], unit="s", utc=True)
+        if not hourly:
+            idx = idx.tz_convert(zone).tz_localize(None).normalize()
+        frames.append(
+            pd.DataFrame({k: r["indicators"]["quote"][0][k] for k in OHLC}, index=idx)
+        )
+    if not frames:
+        raise ValueError("No Yahoo raw response")
+    frame = pd.concat(frames)
+    return frame[~frame.index.duplicated(keep="last")].sort_index(), zone
+
+
+def duka_frame(s, root):
+    frames = []
+    for f in sorted((root / "raw" / "duka" / s).glob("*.json.gz")):
+        blob = gzip.decompress(f.read_bytes()).strip()
+        if not blob.startswith(b"a45(") or not blob.endswith(b");"):
+            raise ValueError("Invalid historical chart envelope")
+        rows = [
+            r
+            for r in json.loads(blob[4:-2]) or []
+            if isinstance(r, list) and len(r) == 6
+        ]
+        if rows:
+            frame = pd.DataFrame(rows, columns=["stamp", *OHLC, "volume"])
+            # Preserve source timestamps with an explicit invalid bar for non-active records.
+            frame.loc[frame.volume.le(0), OHLC] = float("nan")
+            frame.index = pd.to_datetime(frame.pop("stamp"), unit="ms", utc=True)
+            frames.append(frame[OHLC])
+    if not frames:
+        raise ValueError("No positive Dukascopy chart history")
+    f = pd.concat(frames)
+    return f[~f.index.duplicated(keep="last")].sort_index()
+
+
+def spot_metals(s, root, mode, now):
+    """Native OTC spot instrument, distinct from COMEX front-contract futures."""
+    code = market_sources.METALS[s][1]
+    dir = root / "raw" / "metal" / s
+    days, existing = recent_window(s, root, now)
+    cutoff = now.date()
+    start = (
+        pd.Timestamp("2000-01-01").date()
+        if mode == "backfill"
+        else cutoff - timedelta(days=days)
+    )
+    if mode != "replay":
+        for y in range(start.year, cutoff.year + 1, 4):
+            lo = max(start, datetime(y, 1, 1).date())
+            hi = min(cutoff, datetime(y + 3, 12, 31).date())
+            file = dir / (f"{lo}_{hi}.json.gz")
+            if mode == "refresh" and existing and days <= 30:
+                file = file.with_name(week_file(now))
+            if file.exists() and hi < cutoff:
+                continue
+            u = (
+                market_sources.INVESTING
+                + code
+                + "?"
+                + urlencode({"start-date": lo, "end-date": hi, "time-frame": "Daily"})
+            )
+            fetch(u, file, source_bars.HEADERS)
+    frames = []
+    for file in sorted(dir.glob("*.gz")):
+        r = json.loads(gzip.decompress(file.read_bytes()))["data"]
+        if not r:
+            continue
+        data = pd.DataFrame(r)
+        f = pd.DataFrame(index=pd.to_datetime(data.rowDateTimestamp.str[:10]).values)
+        for tar, col in zip(
+            OHLC, ["last_openRaw", "last_maxRaw", "last_minRaw", "last_closeRaw"]
+        ):
+            f[tar] = pd.to_numeric(data[col], errors="coerce").values
+        frames.append(f)
+    if not frames:
+        raise ValueError("Native spot-metal OHLC could not be retrieved")
+    f = pd.concat(frames)
+    return f[~f.index.duplicated(keep="last")].sort_index()
+
+
+def investing_index(s, root, now, mode):
+    """Cash index fallback only when Yahoo's exact listing returns no usable history."""
+    code = market_sources.INDEX[s][2]
+    dir = root / "raw" / "invest_idx" / s
+    cutoff = now.date()
+    days, existing = recent_window(s, root, now)
+    start = (
+        datetime(2000, 1, 1).date()
+        if mode == "backfill"
+        else cutoff - timedelta(days=days)
+    )
+    if mode != "replay":
+        for y in range(start.year, cutoff.year + 1, 4):
+            lo = max(start, datetime(y, 1, 1).date())
+            hi = min(cutoff, datetime(y + 3, 12, 31).date())
+            file = dir / f"{lo}_{hi}.json.gz"
+            if mode == "refresh" and existing and days <= 30:
+                file = file.with_name(week_file(now))
+            if file.exists() and hi < cutoff:
+                continue
+            fetch(
+                market_sources.INVESTING
+                + code
+                + "?"
+                + urlencode({"start-date": lo, "end-date": hi, "time-frame": "Daily"}),
+                file,
+                source_bars.HEADERS,
+            )
+    frames = []
+    for file in sorted(dir.glob("*.gz")):
+        rows = json.loads(gzip.decompress(file.read_bytes()))["data"]
+        if not rows:
+            continue
+        r = pd.DataFrame(rows)
+        v = r[["last_openRaw", "last_maxRaw", "last_minRaw", "last_closeRaw"]].apply(
+            pd.to_numeric, errors="coerce"
+        )
+        v.columns = OHLC
+        v.index = pd.to_datetime(r.rowDateTimestamp.str[:10])
+        frames.append(v)
+    if not frames:
+        raise ValueError("No Investing cash-index OHLC")
+    f = pd.concat(frames)
+    return f[~f.index.duplicated(keep="last")].sort_index()
+
+
+def verified_last_close(s, root, target, mode, as_of=None):
+    """Supply a missing Yahoo D1 close only with the same ticker's latest cash-index quote,
+    its actual local session date and a separate same-day cash-index closing print."""
+    if s not in market_sources.INDEX:
+        return None
+    file = root / "raw" / "verify_close" / s / f"{target.date()}.json.gz"
+    if not file.exists():
+        if mode == "replay":
+            return None
+        code = market_sources.INDEX[s][2]
+        dt = target.date()
+        fetch(
+            market_sources.INVESTING
+            + code
+            + "?"
+            + urlencode({"start-date": dt, "end-date": dt, "time-frame": "Daily"}),
+            file,
+            source_bars.HEADERS,
+        )
+    rows = json.loads(gzip.decompress(file.read_bytes()))["data"] or []
+    independent = next(
+        (
+            float(row["last_closeRaw"])
+            for row in rows
+            if row["rowDateTimestamp"][:10] == str(target.date())
+        ),
+        None,
+    )
+    if independent is None:
+        return None
+    for file in reversed(sorted((root / "raw" / "yahoo_day" / s).glob("*.gz"))):
+        r = json.loads(gzip.decompress(file.read_bytes()))["chart"]["result"][0]
+        meta = r["meta"]
+        dt = pd.Timestamp(meta["regularMarketTime"], unit="s", tz="UTC").tz_convert(
+            meta["exchangeTimezoneName"]
+        )
+        if (
+            not yahoo_matches(s, meta)
+            or dt.date() != target.date()
+            or (as_of is not None and dt > as_of)
+        ):
+            continue
+        value = float(meta["regularMarketPrice"])
+        if abs(value / independent - 1) <= 0.00005:
+            return value
+    return None
