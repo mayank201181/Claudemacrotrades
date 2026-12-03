@@ -47,7 +47,9 @@ export const cleanText = (html: string) => stripTags(html.replace(/</g, ' <')).r
 
 export function parseGeminiTrades(sectionHtml: string): GeminiTrade[] {
   const text = cleanText(sectionHtml);
-  const starts = [...text.matchAll(/\b([PS]\d{2})\s*:?\s*(LONG|SHORT)\s*([A-Za-z][A-Za-z0-9/ .&-]{0,50}?)(?=\s*(?:\(|Size\b|Entry\b|\||\$|\d[\d,]*\.\d))/gi)];
+  // The id and side may be split by a colon or a middot ("Snn · SHORT ...", Carbon 30 Nov 2026): a missed separator let
+  // the line before run on into this card's levels, on a different instrument.
+  const starts = [...text.matchAll(/\b([PS]\d{2})\s*[:·]?\s*(LONG|SHORT)\s*([A-Za-z][A-Za-z0-9/ .&-]{0,50}?)(?=\s*(?:\(|Size\b|Entry\b|\||\$|\d[\d,]*\.\d))/gi)];
   const out = new Map<string, GeminiTrade>();
   starts.forEach((m, i) => {
     const pid = m[1].toUpperCase();
@@ -61,6 +63,11 @@ export function parseGeminiTrades(sectionHtml: string): GeminiTrade[] {
     if (entry == null || stop == null || entry === stop) return; // a mention in prose, not the trade line
     const instrument = m[3].trim().replace(/[\s:|-]+$/, '');
     const dir = m[2].toUpperCase() === 'LONG' ? 1 : -1;
+    // Levels must sit the right way round for the side (a long's stop below entry, target above); otherwise they
+    // belong to another line, and marking them would print nonsense R (seen 3 Dec 2026).
+    if ((stop - entry) * dir >= 0 || (target != null && (target - entry) * dir <= 0)) return;
+    // A vetoed or cancelled card is not an open trade.
+    if (/\bVETOED\b|\bCANCELL?ED\b/i.test(seg.slice(0, 300))) return;
     const size = num(seg.match(/(?:Size:?\s*|\(|·\s*)(\d(?:\.\d+)?)R\b(?!\s*=)/)?.[1]);
     const opened = seg.match(/opened:?\s*(\d{4}-\d{2}-\d{2})/i)?.[1] ?? null;
     const spotRef = num(seg.match(new RegExp(String.raw`Spot ref:?\s*` + N, 'i'))?.[1]);

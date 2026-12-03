@@ -109,8 +109,12 @@ async function writeThread(sql: Db, data: Json): Promise<string[]> {
           subject = excluded.subject, sent_at = excluded.sent_at, intro = excluded.intro, sections = excluded.sections,
           stances = excluded.stances, parsed_at = now()`;
       out.push(`feed ${fd.family}/${fd.source} ${fd.d}: ${fd.sections.length} sections`);
-      // The Gemini book comes from the Carbon edition only (it prints each card's spot ref for forwards and NDFs).
-      if (fd.family === 'takeaways' && fd.source === 'carbon') out.push(await writeGeminiBook(sql, fd.d, fd.sent_at, fd.sections));
+      // The Gemini book comes from the Carbon edition (it prints each card's spot ref for forwards and NDFs) and, since
+      // Carbon stopped printing its book section on 1 Dec 2026, from the Pipeline Neon edition too. Levels already held
+      // are never replaced, so a Carbon spot-ref shift stands; a new forward first seen in Pipeline Neon is marked as printed.
+      if (fd.family === 'takeaways' && (fd.source === 'carbon' || fd.source === 'pipeline_neon')) {
+        out.push(await writeGeminiBook(sql, fd.d, fd.sent_at, fd.sections));
+      }
       continue;
     }
     await sql`insert into dash.raw (kind, model, d, source_id, payload)
@@ -147,6 +151,8 @@ async function writeThread(sql: Db, data: Json): Promise<string[]> {
 async function writeGeminiBook(sql: Db, d: string, sentAt: string, sections: { title: string; html: string }[]): Promise<string> {
   const book = sections.filter((s) => isBookSection(s.title));
   const trades = parseGeminiTrades(book.map((s) => s.html).join(' '));
+  // An edition with no book cards leaves the book alone (Carbon has printed none since 1 Dec 2026).
+  if (!trades.length) return 'gemini book: no cards in this edition, book left as held';
   const stamp = new Date(new Date(sentAt).getTime() + 8 * 3600000).toISOString().slice(0, 16).replace('T', ' ') + ' SGT';
   const [held] = await sql`select updated from dash.book_state where model = 'gemini'`;
   const newer = !held?.updated || stamp >= held.updated;
@@ -164,7 +170,7 @@ async function writeGeminiBook(sql: Db, d: string, sentAt: string, sections: { t
           proxy = coalesce(dash.trades.proxy, excluded.proxy), entry = coalesce(dash.trades.entry, excluded.entry),
           ref = coalesce(dash.trades.ref, excluded.ref), stop = coalesce(dash.trades.stop, excluded.stop),
           target = coalesce(dash.trades.target, excluded.target), structure = coalesce(dash.trades.structure, excluded.structure),
-          meta = dash.trades.meta || excluded.meta, last_seen = excluded.last_seen, updated_at = now()
+          meta = dash.trades.meta || jsonb_strip_nulls(excluded.meta), last_seen = excluded.last_seen, updated_at = now()
         where dash.trades.status = 'open'`;
     } else {
       await sql`insert into dash.trades ${sql(row as Json)} on conflict (model, pid) do nothing`;

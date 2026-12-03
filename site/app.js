@@ -671,7 +671,15 @@
     $('#analytics').innerHTML = [
       stat('Closed', `${closed.length}`, `${wins} win${wins === 1 ? '' : 's'} · ${missed.length} missed`),
       stat('Realised', fmtR(cum), `sum of closed ${cx ? 'linear ' : ''}trades, 1R each`, cls(cum)),
-      stat('Open', `${open.length}${pending.length ? ` +${pending.length}p` : ''}`, unmarked ? `${unmarked} of ${open.length} not marked yet` : `marked ${fmtR(openR)} ${data.asof ? 'at that day\'s marks' : 'now'}`, cls(openR)),
+      // The count is every open trade, as the Open chip below counts them; durable and convexity ones are named in
+      // brackets and kept out of the marked R, which is the daily linear book's (his ask, 3 Dec 2026).
+      (() => {
+        const dOpen = dur.filter((t) => t.status === 'open').length, cOpen = all.filter((t) => isConvex(t) && t.status === 'open').length;
+        const inner = [dOpen ? `${dOpen} durable` : '', cOpen ? `${cOpen} convexity` : ''].filter(Boolean).join(', ');
+        const v = `${open.length + dOpen + cOpen}${inner ? ` <span class="small">(${inner})</span>` : ''}${pending.length ? ` +${pending.length}p` : ''}`;
+        const what = inner ? `the other ${open.length}` : '';
+        return stat('Open', v, !open.length ? (inner ? 'no daily trade open' : 'none open') : unmarked ? `${unmarked} of ${open.length} not marked yet` : `${what ? what + ' ' : ''}marked ${fmtR(openR)} ${data.asof ? 'at that day\'s marks' : 'now'}`, cls(openR));
+      })(),
       cx ? stat('Convexity', fmtR(cx.cum), `${cx.html} · 1R = premium, never summed with linear R`, cls(cx.cum)) : '',
       tw ? stat('FX option twins', tw.n ? `${fmtR(tw.twin)} vs ${fmtR(tw.card)}` : '—', `average R of the option against its card, ${tw.n} finished pair${tw.n === 1 ? '' : 's'} · ${tw.running} running · R18 trial, outside the book`) : '',
       dur.length ? (() => {

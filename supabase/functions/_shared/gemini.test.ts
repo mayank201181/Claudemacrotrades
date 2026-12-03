@@ -60,3 +60,16 @@ test('an edition splits on its numbered bold headings and drops the admin block'
   assert.equal(f.family, 'takeaways'); assert.equal(f.source, 'carbon'); assert.equal(f.d, '2026-11-28');
   assert.deepEqual(f.sections.map((s) => s.title), ['1. TRADE BOOK [Gemini] — BOOK', '2. THE LAST 24H IN 60 SECONDS', '9. OPEN QUESTIONS (Qxx) TRACKER']);
 });
+
+test('a vetoed line with no levels never takes the next card\'s levels (layout seen 30 Nov 2026, made-up levels)', () => {
+  const html = `<p><b>Veto Lock:</b> <code>P45 Long USD/XYZ 1M 120.00/125.00 Call Spread</code> remains <code>VETOED BY USER (0.00R)</code>.</p>
+    <p>• <b><code>S13</code> · SHORT ABC/USD Spot (0.5R)</b> · Entry <code>0.5000</code> (Opened 2026-11-01) · wStop <code>0.5200</code> / Target <code>0.4600</code> (<code>1R = 0.0200</code>)</p>`;
+  const t = parseGeminiTrades(html);
+  assert.deepEqual(t.map((x) => x.pid), ['S13']);
+  assert.equal(t[0].entry, 0.5); assert.equal(t[0].stop, 0.52); assert.equal(t[0].direction, -1);
+});
+
+test('levels on the wrong side for the direction are refused', () => {
+  assert.deepEqual(parseGeminiTrades('<p>P46: Long USD/XYZ Entry: 0.5000 | Stop: 0.5200 | Target: 0.4600</p>'), []);
+  assert.equal(parseGeminiTrades('<p>P47: Long USD/XYZ Entry: 100.00 | Stop: 98.00 | Target: 104.00</p>').length, 1);
+});
