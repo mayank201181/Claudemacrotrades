@@ -46,11 +46,15 @@ def parse(body, row):
                 year = None
             elif re.fullmatch(r'\d{4}', label):
                 year = int(label)
-            elif col and year and label[:3] in calendar.month_abbr and x.get(col):
-                try:
-                    values[eom(year, list(calendar.month_abbr).index(label[:3]))] = float(x[col])
-                except (ValueError,IndexError):
-                    continue
+            elif col and year and x.get(col):
+                # Some historic BI sheets retain Indonesian month labels within the English table.
+                abbr = {'Okt': 'Oct', 'Agu': 'Aug', 'Ags': 'Aug', 'Mei': 'May',
+                        'Des': 'Dec'}.get(label[:3].title(), label[:3].title())
+                if abbr in calendar.month_abbr[1:]:
+                    try:
+                        values[eom(year, list(calendar.month_abbr).index(abbr))] = float(x[col])
+                    except (ValueError, IndexError):
+                        continue
     elif p['feed'] == 'bnm':
         for x in csv.DictReader(io.StringIO(body.decode('utf-8-sig'))):
             if not all(x[k] == v for k,v in p['filters'].items()):

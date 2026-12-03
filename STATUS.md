@@ -961,8 +961,12 @@ a compliance view). Details in `docs/history.md`.
     astra_tasks/A46_money_and_credit_block.md): one national line per concept (monetary base, M1/M2/M3, CB-headline
     broad money, monthly private credit, HH/NFC credit) as y/y + 3m ann, % of GDP with 12m change (his ask), derived
     real money, excess money vs nominal GDP, credit impulse, narrow-less-broad, base-less-broad; keep/replace/retire for
-    existing rows; prior research first. OPEN: zip astra_A46_money_credit.zip on Drive root; verify per A36 checks,
-    merge into countries/, add replaced lines to source_changed.csv.
+    existing rows; prior research first. LANDED 3 Dec 11:35 SGT (1h41m), verified and MERGED (project files
+    astra_results/VERIFICATION_A46_3dec2026.md): money_banking lines 138 -> 471; 0 value diffs vs Astra; US/EA/BR/CA
+    checked against FRED/ECB/BCB/BoC by our own code. Coverage: broad money 22/24, monetary base 18/24, monthly credit
+    15/24, % of GDP with 12m change for 13. OPEN: Philippines (BSP) and France broad money unavailable from our cloud,
+    check on the GitHub runner; NZ no feed (RBNZ 403); Singapore base/credit need a MAS API key; Mexico lines are
+    real y/y (Banxico headline).
     (i) GROK SHARE LINK (29 Nov, owner's ask): `/?view=grok&k=<same key as Themes>`, Grok feed family only, no Gmail id.
     `024_share_grok.sql` pasted by the owner 29 Nov 08:40 UTC (key_ok and grok_ok true); link tested live at phone width
     (ChatGPT, Crowding check and Grok Bot sources, every date, no sign-in). Rotating `share_themes_key` revokes Themes and Grok links together.

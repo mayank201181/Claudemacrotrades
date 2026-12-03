@@ -53,7 +53,7 @@ def _space(host):
         if wait > 0: sleep(wait)
         _last_call[host] = monotonic()
 # FRED's CSV endpoint stalls any custom or browser User-Agent but answers the requests default in 0.3 s (28 Nov 2026).
-PLAIN_UA = {'fred.stlouisfed.org'}
+PLAIN_UA = {'fred.stlouisfed.org', 'data.bnm.gov.my'}
 class _Free:
     def __enter__(self): pass
     def __exit__(self, *a): pass
@@ -124,6 +124,8 @@ def write_history(snapshot, hist_dir, prev_dir=None, years=20):
             except Exception: old = {}
         cur = by.get(c, {})
         for i, h in old.items():
+            if i.startswith(derive.money.PREFIX):
+                continue
             if i not in cur and (c + '/' + i) in snapshot['series']:
                 cur[i] = h
         (hist_dir / f'{slug}.json').write_text(json.dumps(cur, separators=(',', ':')))
@@ -318,12 +320,50 @@ def refresh(rows,previous,cutoff,workers,raw,requested_on):
     wf=ROOT/'withheld.csv'
     held={(w['country'],w['indicator']) for w in csv.DictReader(wf.open(encoding='utf-8'))} if wf.exists() else set()
     shown={k:v for k,v in pts.items() if k not in held}
-    made=derive.derive(shown,sorted({r['country'] for r in rows}),adjustments)
-    HIST.clear(); HIST.update(shown); HIST.update(made)
+    row_by_key={(r['country'],r['indicator']):r for r in rows}
+    money_pts={k:v for k,v in shown.items() if output.get('/'.join(k),{}).get('state')=='ok'}
+    made=derive.derive(shown,sorted({r['country'] for r in rows}),adjustments,money_pts,row_by_key)
+    # A directly certified publisher calculation takes precedence over an equivalent derived name.
+    direct_money={k for k,row in row_by_key.items() if k[1] in derive.money.DERIVED_NAMES and derive.money.verified(row)}
+    for k in direct_money:
+        made.pop(k,None)
+    # Optional release allow-list: omit both members of a ratio pair unless both were approved.
+    allow_file=ROOT/'a46_derived.csv'
+    if allow_file.exists():
+        with allow_file.open(encoding='utf-8-sig',newline='') as stream:
+            approved={(w['country'],w['indicator']) for w in csv.DictReader(stream)}
+        for c in {r['country'] for r in rows}:
+            for ratio,change in derive.money.RATIO_PAIRS.items():
+                if not {(c,ratio),(c,change)} <= approved:
+                    approved.difference_update(((c,ratio),(c,change)))
+            for ind in derive.money.DERIVED_NAMES:
+                if (c,ind) not in approved:
+                    held.add((c,ind))
+                    made.pop((c,ind),None)
+    if raw and any(derive.money.verified(r) for r in rows):
+        # Recovery proof only. These raw inputs are never written to countries.json or hist-dir.
+        import gzip
+        raw.mkdir(parents=True,exist_ok=True)
+        audit_inputs={'/'.join(k):{'points':v,'a46':derive.money.options(row_by_key[k]),'unit':row_by_key[k]['unit']} for k,v in money_pts.items()
+                      if derive.money.verified(row_by_key[k]) or k[1]=='cpi_yoy'}
+        audit_derived={'/'.join(k):v for k,v in made.items() if k[1] in derive.money.DERIVED_NAMES}
+        with gzip.open(raw/'a46_calc_inputs.json.gz','wt',encoding='utf-8') as f:
+            json.dump({'inputs':audit_inputs,'derived':audit_derived},f,separators=(',',':'),allow_nan=False)
+    # Raw money, credit and GDP inputs never reach the published snapshot or chart archives.
+    for k in row_by_key:
+        if k[1].startswith(derive.money.PREFIX):
+            output.pop('/'.join(k),None)
+    HIST.clear(); HIST.update({k:v for k,v in shown.items() if not k[1].startswith(derive.money.PREFIX)}); HIST.update(made)
     for c in sorted({r['country'] for r in rows}):
         for ind,block,freq,unit,note in derive.DERIVED:
+            if (c,ind) in direct_money:continue
             code=c+'/'+ind; last=prior.get(code) or {}
+            # A disabled or newly substituted input cannot acquire a value from an old calculation.
+            if ind in derive.money.DERIVED_NAMES:
+                if (c,ind) in held or last.get('last_success_utc','')<changed.get((c,ind),''):last={}
+                if (c,ind) not in made and not derive.money.configured(c,ind,row_by_key,held):continue
             unit=derive.UNITS.get((c,ind),unit)
+            note=derive.NOTES.get((c,ind),last.get('meta',{}).get('notes',note) if (c,ind) not in made else note)
             row=dict(country=c,indicator=ind,frequency=freq,unit=unit)
             if (c,ind) in made:
                 out=metrics(made[(c,ind)],row); out.update(state='ok',last_success_utc=requested_on)

@@ -6,6 +6,7 @@ Derived lines (29 Nov 2026 indicator review): real policy rate, 2y less policy, 
 core CPI 3-month annualised. Standard library only.
 """
 from datetime import date, timedelta
+from mod import a46_money_calc as money
 
 # Indicator -> transform, applied only when the row's own unit is a level (no %, percent, y/y in it).
 LEVEL_TRANSFORMS = {
@@ -223,9 +224,11 @@ DERIVED = [
 EURO = {'Germany', 'France', 'Italy', 'Spain'}
 # Unit text for a derived line that differs from the DERIVED default, filled by derive() (e.g. headline CPI used).
 UNITS = {}
+NOTES = {}
+DERIVED.extend(money.DEFINITIONS)
 
 
-def derive(pts, countries, adjustments):
+def derive(pts, countries, adjustments, money_pts=None, money_rows=None):
     """pts: {(country, indicator): [(iso_date, value)]} after transforms. Returns {(country, indicator): points}."""
     out = {}
     us10 = _ser(pts.get(('United States', 'yield_10y'), []))
@@ -276,4 +279,12 @@ def derive(pts, countries, adjustments):
                 r.append((d2.isoformat(), round(100 * (g ** 4 - 1), 4)))
             if r:
                 out[(c, 'core_cpi_3m_ann')] = r
+    # Money calculations can use internal stock series. Only the fetcher's successful,
+    # unwithheld national histories enter here; retained snapshots supply no denominator.
+    if money_rows:
+        calculated, units, notes = money.calculate(money_pts or {}, countries, money_rows)
+        out.update(calculated)
+        UNITS.update(units)
+        NOTES.clear()
+        NOTES.update(notes)
     return out
