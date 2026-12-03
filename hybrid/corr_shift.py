@@ -59,6 +59,24 @@ def build(mechanical):
 
 
 EMAIL_TOP = 25
+PER_SYMBOL = 3   # no symbol on more than 3 lines of a section, so one cluster cannot fill a list
+
+
+def _vol(sym):
+    return (evolving.CTX.get("meta", {}).get(sym) or {}).get("asset_class") == "vol"
+
+
+def _spread(rows, skip_vol):
+    """Drop vol-index legs (a 5% move in a vol index is noise) where asked; cap repeats per symbol."""
+    count, out = {}, []
+    for r in rows:
+        if skip_vol and (_vol(r["a"]) or _vol(r["b"])):
+            continue
+        if count.get(r["a"], 0) >= PER_SYMBOL or count.get(r["b"], 0) >= PER_SYMBOL:
+            continue
+        count[r["a"]] = count.get(r["a"], 0) + 1; count[r["b"]] = count.get(r["b"], 0) + 1
+        out.append(r)
+    return out
 
 
 def _pp(v):
@@ -93,10 +111,10 @@ def email(stage, shift):
     """Ready-to-send plain lines for the daily EVOLVING CORRELATIONS email (copied verbatim by the sender)."""
     sig = lambda r: "significant" if r["sig"] else "not significant"
     s1 = [f"{r['a']} / {r['b']}: rho {r['r250']:+.2f} (250d) to {r['r20']:+.2f} (last 20d), change {r['delta']:+.2f}, p {r['p']:.3f}"
-          for r in [x for x in shift["unrelated"] if x["sig"]][:EMAIL_TOP]]
+          for r in _spread([x for x in shift["unrelated"] if x["sig"]], False)[:EMAIL_TOP]]
     def evo(name, metric, dedupe):
         rows = _rank_rows(stage, name)
-        rows = _one_per_pair(rows) if dedupe else rows
+        rows = _spread(_one_per_pair(rows) if dedupe else rows, True)
         out = []
         for r in rows[:EMAIL_TOP]:
             move = f"{r['a']} {r['adir']} {r['amove']:g} with {r['b']} {r['bdir']} {r['bmove']:g}"
@@ -106,8 +124,8 @@ def email(stage, shift):
                 out.append(f"{move}: excess joint {_pp(r['full'])} full to {_pp(r['recent'])} recent ({_pp(r['delta'])}), {sig(r)}")
         return out
     return [
-        dict(title="1. Daily correlation, last 20 sessions vs the 250 before (significant shifts, largest first)", lines=s1),
+        dict(title="1. Daily correlation, last 20 sessions vs the 250 before (significant shifts, largest first, at most 3 lines per asset)", lines=s1),
         dict(title="2. Correlation component (excess joint = joint HR minus independence), 1M tenor, last 3M vs full history, one line per pair", lines=evo("21_3M_excess", "excess", True)),
-        dict(title="3. Joint hit rate, 1M tenor, last 3M vs full history", lines=evo("21_3M_joint", "joint", False)),
+        dict(title="3. Joint hit rate, 1M tenor, last 3M vs full history (a trending leg inflates these; section 2 corrects for it)", lines=evo("21_3M_joint", "joint", False)),
         dict(title="4. Correlation component, 1M tenor, last 1Y vs full history (slower regime shifts), one line per pair", lines=evo("21_1Y_excess", "excess", True)),
     ]
