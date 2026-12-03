@@ -1,0 +1,299 @@
+country,indicator
+Australia,base_less_broad
+Australia,broad_money_3m_ann
+Australia,broad_money_gdp
+Australia,broad_money_gdp_chg12m
+Australia,cb_assets_3m_ann
+Australia,cb_assets_gdp
+Australia,credit_nfc_3m_ann
+Australia,excess_money_growth
+Australia,m1_3m_ann
+Australia,m3_3m_ann
+Australia,monetary_base_gdp
+Australia,monetary_base_gdp_chg12m
+Australia,narrow_less_broad
+Australia,private_credit_3m_ann
+Brazil,base_less_broad
+Brazil,broad_money_3m_ann
+Brazil,broad_money_gdp
+Brazil,broad_money_gdp_chg12m
+Brazil,credit_households_3m_ann
+Brazil,credit_impulse
+Brazil,credit_nfc_3m_ann
+Brazil,excess_money_growth
+Brazil,m1_3m_ann
+Brazil,m2_3m_ann
+Brazil,m3_3m_ann
+Brazil,monetary_base_3m_ann
+Brazil,monetary_base_gdp
+Brazil,monetary_base_gdp_chg12m
+Brazil,narrow_less_broad
+Brazil,private_credit_3m_ann
+Brazil,private_credit_gdp_chg12m
+Brazil,private_credit_stock_gdp
+Brazil,real_broad_money_yoy
+Brazil,real_m1_yoy
+Canada,base_less_broad
+Canada,broad_money_3m_ann
+Canada,broad_money_gdp
+Canada,broad_money_gdp_chg12m
+Canada,cb_assets_3m_ann
+Canada,cb_assets_gdp
+Canada,credit_households_3m_ann
+Canada,credit_impulse
+Canada,credit_nfc_3m_ann
+Canada,excess_money_growth
+Canada,m1_3m_ann
+Canada,m2_3m_ann
+Canada,m3_3m_ann
+Canada,monetary_base_3m_ann
+Canada,monetary_base_gdp
+Canada,monetary_base_gdp_chg12m
+Canada,narrow_less_broad
+Canada,private_credit_3m_ann
+Canada,private_credit_gdp_chg12m
+Canada,private_credit_stock_gdp
+Canada,real_broad_money_yoy
+Canada,real_m1_yoy
+China,base_less_broad
+China,broad_money_gdp
+China,broad_money_gdp_chg12m
+China,cb_assets_gdp
+China,excess_money_growth
+China,monetary_base_gdp
+China,monetary_base_gdp_chg12m
+China,narrow_less_broad
+China,private_credit_gdp_chg12m
+China,private_credit_stock_gdp
+Euro area,base_less_broad
+Euro area,broad_money_gdp
+Euro area,broad_money_gdp_chg12m
+Euro area,cb_assets_3m_ann
+Euro area,cb_assets_gdp
+Euro area,credit_impulse
+Euro area,excess_money_growth
+Euro area,monetary_base_3m_ann
+Euro area,monetary_base_gdp
+Euro area,monetary_base_gdp_chg12m
+Euro area,narrow_less_broad
+Euro area,private_credit_gdp_chg12m
+Euro area,private_credit_stock_gdp
+Euro area,real_broad_money_yoy
+Euro area,real_m1_yoy
+France,excess_money_growth
+Germany,broad_money_gdp
+Germany,broad_money_gdp_chg12m
+Germany,credit_impulse
+Germany,private_credit_gdp_chg12m
+Germany,private_credit_stock_gdp
+India,base_less_broad
+India,broad_money_gdp
+India,broad_money_gdp_chg12m
+India,credit_impulse
+India,excess_money_growth
+India,monetary_base_3m_ann
+India,monetary_base_gdp
+India,monetary_base_gdp_chg12m
+India,private_credit_gdp_chg12m
+India,private_credit_stock_gdp
+India,real_broad_money_yoy
+Indonesia,base_less_broad
+Indonesia,broad_money_3m_ann
+Indonesia,broad_money_gdp
+Indonesia,broad_money_gdp_chg12m
+Indonesia,excess_money_growth
+Indonesia,m1_3m_ann
+Indonesia,m2_3m_ann
+Indonesia,monetary_base_gdp
+Indonesia,monetary_base_gdp_chg12m
+Indonesia,narrow_less_broad
+Italy,broad_money_3m_ann
+Italy,broad_money_gdp
+Italy,broad_money_gdp_chg12m
+Italy,excess_money_growth
+Italy,m1_3m_ann
+Italy,m2_3m_ann
+Italy,m3_3m_ann
+Italy,narrow_less_broad
+Japan,base_less_broad
+Japan,broad_money_3m_ann
+Japan,broad_money_gdp
+Japan,broad_money_gdp_chg12m
+Japan,cb_assets_gdp
+Japan,credit_impulse
+Japan,excess_money_growth
+Japan,m1_3m_ann
+Japan,m2_3m_ann
+Japan,m3_3m_ann
+Japan,monetary_base_3m_ann
+Japan,monetary_base_gdp
+Japan,monetary_base_gdp_chg12m
+Japan,narrow_less_broad
+Japan,private_credit_3m_ann
+Japan,private_credit_gdp_chg12m
+Japan,private_credit_stock_gdp
+Japan,real_broad_money_yoy
+Japan,real_m1_yoy
+Malaysia,base_less_broad
+Malaysia,broad_money_3m_ann
+Malaysia,cb_assets_3m_ann
+Malaysia,cb_assets_gdp
+Malaysia,excess_money_growth
+Malaysia,m1_3m_ann
+Malaysia,m2_3m_ann
+Malaysia,m3_3m_ann
+Malaysia,monetary_base_3m_ann
+Malaysia,narrow_less_broad
+Malaysia,real_broad_money_yoy
+Malaysia,real_m1_yoy
+Mexico,base_less_broad
+Mexico,broad_money_gdp
+Mexico,broad_money_gdp_chg12m
+Mexico,credit_impulse
+Mexico,monetary_base_gdp
+Mexico,monetary_base_gdp_chg12m
+Mexico,narrow_less_broad
+Mexico,private_credit_gdp_chg12m
+Mexico,private_credit_stock_gdp
+New Zealand,cb_assets_3m_ann
+New Zealand,cb_assets_gdp
+Philippines,base_less_broad
+Philippines,broad_money_3m_ann
+Philippines,broad_money_gdp
+Philippines,broad_money_gdp_chg12m
+Philippines,cb_assets_3m_ann
+Philippines,cb_assets_gdp
+Philippines,credit_impulse
+Philippines,excess_money_growth
+Philippines,m1_3m_ann
+Philippines,m2_3m_ann
+Philippines,m3_3m_ann
+Philippines,monetary_base_3m_ann
+Philippines,monetary_base_gdp
+Philippines,monetary_base_gdp_chg12m
+Philippines,narrow_less_broad
+Philippines,private_credit_3m_ann
+Philippines,private_credit_gdp_chg12m
+Philippines,private_credit_stock_gdp
+Singapore,broad_money_3m_ann
+Singapore,broad_money_gdp
+Singapore,broad_money_gdp_chg12m
+Singapore,excess_money_growth
+Singapore,m1_3m_ann
+Singapore,m2_3m_ann
+Singapore,m3_3m_ann
+Singapore,narrow_less_broad
+Singapore,real_broad_money_yoy
+Singapore,real_m1_yoy
+South Africa,base_less_broad
+South Africa,broad_money_3m_ann
+South Africa,broad_money_gdp
+South Africa,broad_money_gdp_chg12m
+South Africa,cb_assets_3m_ann
+South Africa,cb_assets_gdp
+South Africa,credit_households_3m_ann
+South Africa,credit_impulse
+South Africa,excess_money_growth
+South Africa,m1_3m_ann
+South Africa,m2_3m_ann
+South Africa,m3_3m_ann
+South Africa,monetary_base_3m_ann
+South Africa,monetary_base_gdp
+South Africa,monetary_base_gdp_chg12m
+South Africa,narrow_less_broad
+South Africa,private_credit_3m_ann
+South Africa,private_credit_gdp_chg12m
+South Africa,private_credit_stock_gdp
+South Korea,base_less_broad
+South Korea,broad_money_3m_ann
+South Korea,broad_money_gdp
+South Korea,broad_money_gdp_chg12m
+South Korea,excess_money_growth
+South Korea,m1_3m_ann
+South Korea,m2_3m_ann
+South Korea,monetary_base_3m_ann
+South Korea,monetary_base_gdp
+South Korea,monetary_base_gdp_chg12m
+South Korea,narrow_less_broad
+Spain,broad_money_3m_ann
+Spain,broad_money_gdp
+Spain,broad_money_gdp_chg12m
+Spain,excess_money_growth
+Spain,m3_3m_ann
+Spain,narrow_less_broad
+Switzerland,base_less_broad
+Switzerland,broad_money_3m_ann
+Switzerland,broad_money_gdp
+Switzerland,broad_money_gdp_chg12m
+Switzerland,cb_assets_3m_ann
+Switzerland,cb_assets_gdp
+Switzerland,excess_money_growth
+Switzerland,m1_3m_ann
+Switzerland,m2_3m_ann
+Switzerland,m3_3m_ann
+Switzerland,monetary_base_gdp
+Switzerland,monetary_base_gdp_chg12m
+Switzerland,narrow_less_broad
+Taiwan,base_less_broad
+Taiwan,broad_money_3m_ann
+Taiwan,broad_money_gdp
+Taiwan,broad_money_gdp_chg12m
+Taiwan,credit_impulse
+Taiwan,excess_money_growth
+Taiwan,m1_3m_ann
+Taiwan,m2_3m_ann
+Taiwan,monetary_base_3m_ann
+Taiwan,monetary_base_gdp
+Taiwan,monetary_base_gdp_chg12m
+Taiwan,narrow_less_broad
+Taiwan,private_credit_3m_ann
+Taiwan,private_credit_gdp_chg12m
+Taiwan,private_credit_stock_gdp
+Taiwan,real_broad_money_yoy
+Taiwan,real_m1_yoy
+Thailand,base_less_broad
+Thailand,broad_money_3m_ann
+Thailand,broad_money_gdp
+Thailand,broad_money_gdp_chg12m
+Thailand,credit_impulse
+Thailand,excess_money_growth
+Thailand,m1_3m_ann
+Thailand,monetary_base_3m_ann
+Thailand,monetary_base_gdp
+Thailand,monetary_base_gdp_chg12m
+Thailand,narrow_less_broad
+Thailand,private_credit_gdp_chg12m
+Thailand,private_credit_stock_gdp
+United Kingdom,base_less_broad
+United Kingdom,broad_money_gdp
+United Kingdom,broad_money_gdp_chg12m
+United Kingdom,credit_households_3m_ann
+United Kingdom,credit_impulse
+United Kingdom,credit_nfc_3m_ann
+United Kingdom,excess_money_growth
+United Kingdom,m3_3m_ann
+United Kingdom,monetary_base_3m_ann
+United Kingdom,monetary_base_gdp
+United Kingdom,monetary_base_gdp_chg12m
+United Kingdom,private_credit_gdp_chg12m
+United Kingdom,private_credit_stock_gdp
+United Kingdom,real_broad_money_yoy
+United States,base_less_broad
+United States,broad_money_3m_ann
+United States,broad_money_gdp
+United States,broad_money_gdp_chg12m
+United States,cb_assets_3m_ann
+United States,cb_assets_gdp
+United States,credit_impulse
+United States,excess_money_growth
+United States,m1_3m_ann
+United States,m2_3m_ann
+United States,monetary_base_3m_ann
+United States,monetary_base_gdp
+United States,monetary_base_gdp_chg12m
+United States,narrow_less_broad
+United States,private_credit_3m_ann
+United States,private_credit_gdp_chg12m
+United States,private_credit_stock_gdp
+United States,real_broad_money_yoy
+United States,real_m1_yoy

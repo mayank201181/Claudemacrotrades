@@ -12,7 +12,7 @@ United States,capex,2026-11-30T10:37:20+00:00,A36 national publisher feed replac
 Canada,business_confidence,2026-11-30T10:37:20+00:00,A36 national publisher feed replaced the aggregator row
 Mexico,manufacturing_confidence,2026-11-30T10:37:20+00:00,A36 national publisher feed replaced the aggregator row
 Brazil,portfolio_bop,2026-11-30T10:37:20+00:00,A36 national publisher feed replaced the aggregator row
-Mexico,broad_money_yoy,2026-11-30T10:37:20+00:00,A36 national publisher feed replaced the aggregator row
+Mexico,broad_money_yoy,2026-12-03T02:58:48+00:00,A46 One verified national canonical row supersedes the older display route. Canonical ID broad_money_headline_yoy
 New Zealand,business_confidence,2026-11-30T10:37:20+00:00,A36 national publisher feed replaced the aggregator row
 Indonesia,capex,2026-11-30T10:37:20+00:00,A36 national publisher feed replaced the aggregator row
 Indonesia,household_consumption,2026-11-30T10:37:20+00:00,A36 national publisher feed replaced the aggregator row
@@ -27,9 +27,9 @@ Indonesia,manufacturing_confidence,2026-11-30T10:37:20+00:00,A36 national publis
 Indonesia,business_confidence,2026-11-30T10:37:20+00:00,A36 national publisher feed replaced the aggregator row
 Thailand,monthly_earnings,2026-11-30T10:37:20+00:00,A36 national publisher feed replaced the aggregator row
 Thailand,short_term_external_debt_usd,2026-11-30T10:37:20+00:00,A36 national publisher feed replaced the aggregator row
-South Korea,broad_money_yoy,2026-11-30T10:37:20+00:00,A36 national publisher feed replaced the aggregator row
-South Korea,oecd_broad_money_yoy,2026-11-30T10:37:20+00:00,A36 national publisher feed replaced the aggregator row
-South Korea,narrow_money_yoy,2026-11-30T10:37:20+00:00,A36 national publisher feed replaced the aggregator row
+South Korea,broad_money_yoy,2026-12-03T02:58:48+00:00,A46 One verified national canonical row supersedes the older display route. Canonical ID broad_money_headline_yoy
+South Korea,oecd_broad_money_yoy,2026-12-03T02:58:48+00:00,A46 One verified national canonical row supersedes the older display route. Canonical ID broad_money_headline_yoy
+South Korea,narrow_money_yoy,2026-12-03T02:58:48+00:00,A46 One verified national canonical row supersedes the older display route. Canonical ID m1_yoy
 Brazil,trade_balance,2026-11-30T10:37:20+00:00,A36 national publisher feed replaced the aggregator row
 Switzerland,real_gdp_qoq,2026-11-30T10:37:20+00:00,A36 national publisher feed replaced the aggregator row
 Switzerland,real_gdp_yoy,2026-11-30T10:37:20+00:00,A36 national publisher feed replaced the aggregator row
@@ -50,15 +50,15 @@ South Korea,capex,2026-11-30T10:37:20+00:00,A36 national publisher feed replaced
 South Korea,business_confidence,2026-11-30T10:37:20+00:00,A36 national publisher feed replaced the aggregator row
 South Korea,manufacturing_confidence,2026-11-30T10:37:20+00:00,A36 national publisher feed replaced the aggregator row
 Japan,capacity_utilisation,2026-11-30T10:37:20+00:00,A36 national publisher feed replaced the aggregator row
-China,narrow_money_yoy,2026-11-30T10:37:20+00:00,A36 national publisher feed replaced the aggregator row
-China,oecd_broad_money_yoy,2026-11-30T10:37:20+00:00,A36 national publisher feed replaced the aggregator row
+China,narrow_money_yoy,2026-12-03T02:58:48+00:00,A46 One verified national canonical row supersedes the older display route. Canonical ID m1_yoy
+China,oecd_broad_money_yoy,2026-12-03T02:58:48+00:00,A46 One verified national canonical row supersedes the older display route. Canonical ID broad_money_headline_yoy
 Japan,wages,2026-11-30T10:37:20+00:00,A36 national publisher feed replaced the aggregator row
 Japan,hourly_earnings,2026-11-30T10:37:20+00:00,A36 national publisher feed replaced the aggregator row
 Japan,hourly_earnings_all,2026-11-30T10:37:20+00:00,A36 national publisher feed replaced the aggregator row
 Japan,retail_sales,2026-11-30T10:37:20+00:00,A36 national publisher feed replaced the aggregator row
 Japan,manufacturing_confidence,2026-11-30T10:37:20+00:00,A36 national publisher feed replaced the aggregator row
 Japan,business_confidence,2026-11-30T10:37:20+00:00,A36 national publisher feed replaced the aggregator row
-Japan,broad_money_yoy,2026-11-30T10:37:20+00:00,A36 national publisher feed replaced the aggregator row
+Japan,broad_money_yoy,2026-12-03T02:58:48+00:00,A46 One verified national canonical row supersedes the older display route. Canonical ID broad_money_headline_yoy
 South Korea,employment_change,2026-11-30T10:37:20+00:00,A36 national publisher feed replaced the aggregator row
 South Korea,wages,2026-11-30T10:37:20+00:00,A36 national publisher feed replaced the aggregator row
 South Korea,hourly_earnings,2026-11-30T10:37:20+00:00,A36 national publisher feed replaced the aggregator row
@@ -75,10 +75,10 @@ Australia,wages,2026-11-30T10:37:20+00:00,A36 national publisher feed replaced t
 Australia,hourly_earnings,2026-11-30T10:37:20+00:00,A36 national publisher feed replaced the aggregator row
 Australia,building_permits,2026-11-30T10:37:20+00:00,A36 national publisher feed replaced the aggregator row
 Australia,construction_output,2026-11-30T10:37:20+00:00,A36 national publisher feed replaced the aggregator row
-Australia,oecd_broad_money_yoy,2026-11-30T10:37:20+00:00,A36 national publisher feed replaced the aggregator row
+Australia,oecd_broad_money_yoy,2026-12-03T02:58:48+00:00,A46 One verified national canonical row supersedes the older display route. Canonical ID broad_money_headline_yoy
 New Zealand,lending_rate,2026-11-30T10:37:20+00:00,A36 national publisher feed replaced the aggregator row
 New Zealand,manufacturing_confidence,2026-11-30T10:37:20+00:00,A36 national publisher feed replaced the aggregator row
-India,oecd_broad_money_yoy,2026-11-30T10:37:20+00:00,A36 national publisher feed replaced the aggregator row
+India,oecd_broad_money_yoy,2026-12-03T02:58:48+00:00,A46 One verified national canonical row supersedes the older display route. Canonical ID broad_money_headline_yoy
 United Kingdom,hourly_earnings,2026-11-30T10:37:20+00:00,A36 national publisher feed replaced the aggregator row
 United Kingdom,regular_pay_yoy,2026-11-30T10:37:20+00:00,A36 national publisher feed replaced the aggregator row
 United Kingdom,trade_balance,2026-11-30T10:37:20+00:00,A36 national publisher feed replaced the aggregator row
@@ -86,3 +86,452 @@ United Kingdom,hours_worked,2026-11-30T10:37:20+00:00,A36 national publisher fee
 South Africa,current_account,2026-11-30T10:37:20+00:00,A36 national publisher feed replaced the aggregator row
 South Africa,employment_change,2026-11-30T10:37:20+00:00,A36 national publisher feed replaced the aggregator row
 United Kingdom,fx_reserves,2026-11-30T10:37:20+00:00,A36 national publisher feed replaced the aggregator row
+Japan,m1_yoy,2026-12-03T02:58:48+00:00,A46 Checked canonical national source supersedes this map key. Canonical ID m1_yoy
+Singapore,m1_yoy,2026-12-03T02:58:48+00:00,A46 Checked canonical national source supersedes this map key. Canonical ID m1_yoy
+Malaysia,m1_yoy,2026-12-03T02:58:48+00:00,A46 Checked canonical national source supersedes this map key. Canonical ID m1_yoy
+Indonesia,m1_yoy,2026-12-03T02:58:48+00:00,A46 Checked canonical national source supersedes this map key. Canonical ID m1_yoy
+Japan,m2_yoy,2026-12-03T02:58:48+00:00,A46 Checked canonical national source supersedes this map key. Canonical ID m2_yoy
+Singapore,m2_yoy,2026-12-03T02:58:48+00:00,A46 Checked canonical national source supersedes this map key. Canonical ID m2_yoy
+Malaysia,m2_yoy,2026-12-03T02:58:48+00:00,A46 Checked canonical national source supersedes this map key. Canonical ID m2_yoy
+Indonesia,m2_yoy,2026-12-03T02:58:48+00:00,A46 Checked canonical national source supersedes this map key. Canonical ID m2_yoy
+Japan,m3_yoy,2026-12-03T02:58:48+00:00,A46 Checked canonical national source supersedes this map key. Canonical ID m3_yoy
+Singapore,m3_yoy,2026-12-03T02:58:48+00:00,A46 Checked canonical national source supersedes this map key. Canonical ID m3_yoy
+Malaysia,m3_yoy,2026-12-03T02:58:48+00:00,A46 Checked canonical national source supersedes this map key. Canonical ID m3_yoy
+India,m3_yoy,2026-12-03T02:58:48+00:00,A46 Checked canonical national source supersedes this map key. Canonical ID m3_yoy
+China,m1_yoy,2026-12-03T02:58:48+00:00,A46 Checked canonical national source supersedes this map key. Canonical ID m1_yoy
+China,m2_yoy,2026-12-03T02:58:48+00:00,A46 Checked canonical national source supersedes this map key. Canonical ID m2_yoy
+Taiwan,m1_yoy,2026-12-03T02:58:48+00:00,A46 Checked canonical national source supersedes this map key. Canonical ID m1_yoy
+Taiwan,m2_yoy,2026-12-03T02:58:48+00:00,A46 Checked canonical national source supersedes this map key. Canonical ID m2_yoy
+Canada,lending_standards,2026-12-03T02:58:48+00:00,A46 The retained national business-lending survey has identical source parameters and the entire dated history agrees. Canonical ID bank_lending_survey
+United Kingdom,lending_standards,2026-12-03T02:58:48+00:00,A46 The retained national business-lending survey has identical source parameters and the entire dated history agrees. Canonical ID bank_lending_survey
+United States,m1_yoy,2026-12-03T02:58:48+00:00,A46 Checked canonical national source supersedes this map key. Canonical ID m1_yoy
+United States,broad_money_yoy,2026-12-03T02:58:48+00:00,A46 One verified national canonical row supersedes the older display route. Canonical ID broad_money_headline_yoy
+Euro area,m1_yoy,2026-12-03T02:58:48+00:00,A46 Checked canonical national source supersedes this map key. Canonical ID m1_yoy
+Euro area,broad_money_yoy,2026-12-03T02:58:48+00:00,A46 One verified national canonical row supersedes the older display route. Canonical ID broad_money_headline_yoy
+United Kingdom,broad_money_yoy,2026-12-03T02:58:48+00:00,A46 One verified national canonical row supersedes the older display route. Canonical ID broad_money_headline_yoy
+Canada,m1_yoy,2026-12-03T02:58:48+00:00,A46 Checked canonical national source supersedes this map key. Canonical ID m1_yoy
+Canada,broad_money_yoy,2026-12-03T02:58:48+00:00,A46 One verified national canonical row supersedes the older display route. Canonical ID broad_money_headline_yoy
+Australia,m1_yoy,2026-12-03T02:58:48+00:00,A46 Checked canonical national source supersedes this map key. Canonical ID m1_yoy
+Australia,broad_money_yoy,2026-12-03T02:58:48+00:00,A46 One verified national canonical row supersedes the older display route. Canonical ID broad_money_headline_yoy
+Switzerland,m1_yoy,2026-12-03T02:58:48+00:00,A46 Checked canonical national source supersedes this map key. Canonical ID m1_yoy
+Switzerland,broad_money_yoy,2026-12-03T02:58:48+00:00,A46 One verified national canonical row supersedes the older display route. Canonical ID broad_money_headline_yoy
+China,broad_money_yoy,2026-12-03T02:58:48+00:00,A46 One verified national canonical row supersedes the older display route. Canonical ID broad_money_headline_yoy
+South Korea,m1_yoy,2026-12-03T02:58:48+00:00,A46 Checked canonical national source supersedes this map key. Canonical ID m1_yoy
+Taiwan,broad_money_yoy,2026-12-03T02:58:48+00:00,A46 One verified national canonical row supersedes the older display route. Canonical ID broad_money_headline_yoy
+India,broad_money_yoy,2026-12-03T02:58:48+00:00,A46 One verified national canonical row supersedes the older display route. Canonical ID broad_money_headline_yoy
+Indonesia,broad_money_yoy,2026-12-03T02:58:48+00:00,A46 One verified national canonical row supersedes the older display route. Canonical ID broad_money_headline_yoy
+Philippines,m1_yoy,2026-12-03T02:58:48+00:00,A46 Checked canonical national source supersedes this map key. Canonical ID m1_yoy
+Philippines,broad_money_yoy,2026-12-03T02:58:48+00:00,A46 One verified national canonical row supersedes the older display route. Canonical ID broad_money_headline_yoy
+Malaysia,broad_money_yoy,2026-12-03T02:58:48+00:00,A46 One verified national canonical row supersedes the older display route. Canonical ID broad_money_headline_yoy
+Singapore,broad_money_yoy,2026-12-03T02:58:48+00:00,A46 One verified national canonical row supersedes the older display route. Canonical ID broad_money_headline_yoy
+Thailand,m1_yoy,2026-12-03T02:58:48+00:00,A46 Checked canonical national source supersedes this map key. Canonical ID m1_yoy
+Thailand,broad_money_yoy,2026-12-03T02:58:48+00:00,A46 One verified national canonical row supersedes the older display route. Canonical ID broad_money_headline_yoy
+Brazil,m1_yoy,2026-12-03T02:58:48+00:00,A46 Checked canonical national source supersedes this map key. Canonical ID m1_yoy
+Brazil,broad_money_yoy,2026-12-03T02:58:48+00:00,A46 One verified national canonical row supersedes the older display route. Canonical ID broad_money_headline_yoy
+Mexico,m1_yoy,2026-12-03T02:58:48+00:00,A46 Checked canonical national source supersedes this map key. Canonical ID m1_yoy
+South Africa,m1_yoy,2026-12-03T02:58:48+00:00,A46 Checked canonical national source supersedes this map key. Canonical ID m1_yoy
+South Africa,broad_money_yoy,2026-12-03T02:58:48+00:00,A46 One verified national canonical row supersedes the older display route. Canonical ID broad_money_headline_yoy
+France,broad_money_yoy,2026-12-03T02:58:48+00:00,A46 One verified national canonical row supersedes the older display route. Canonical ID broad_money_headline_yoy
+Italy,m1_yoy,2026-12-03T02:58:48+00:00,A46 Checked canonical national source supersedes this map key. Canonical ID m1_yoy
+Italy,broad_money_yoy,2026-12-03T02:58:48+00:00,A46 One verified national canonical row supersedes the older display route. Canonical ID broad_money_headline_yoy
+Spain,m1_yoy,2026-12-03T02:58:48+00:00,A46 Checked canonical national source supersedes this map key. Canonical ID m1_yoy
+Spain,broad_money_yoy,2026-12-03T02:58:48+00:00,A46 One verified national canonical row supersedes the older display route. Canonical ID broad_money_headline_yoy
+Euro area,bank_loans_nfc_yoy,2026-12-03T02:58:48+00:00,A46 One verified national canonical row supersedes the older display route. Canonical ID credit_nfc_yoy
+United Kingdom,bank_loans_nfc_yoy,2026-12-03T02:58:48+00:00,A46 One verified national canonical row supersedes the older display route. Canonical ID credit_nfc_yoy
+Canada,bank_loans_nfc_yoy,2026-12-03T02:58:48+00:00,A46 One verified national canonical row supersedes the older display route. Canonical ID credit_nfc_yoy
+Australia,bank_loans_nfc_yoy,2026-12-03T02:58:48+00:00,A46 One verified national canonical row supersedes the older display route. Canonical ID credit_nfc_yoy
+Thailand,bank_loans_nfc_yoy,2026-12-03T02:58:48+00:00,A46 One verified national canonical row supersedes the older display route. Canonical ID credit_nfc_yoy
+Brazil,bank_loans_nfc_yoy,2026-12-03T02:58:48+00:00,A46 One verified national canonical row supersedes the older display route. Canonical ID credit_nfc_yoy
+Mexico,bank_loans_nfc_yoy,2026-12-03T02:58:48+00:00,A46 One verified national canonical row supersedes the older display route. Canonical ID credit_nfc_yoy
+Italy,bank_loans_nfc_yoy,2026-12-03T02:58:48+00:00,A46 One verified national canonical row supersedes the older display route. Canonical ID credit_nfc_yoy
+United States,narrow_money_yoy,2026-12-03T02:58:48+00:00,A46 One verified national canonical row supersedes the older display route. Canonical ID m1_yoy
+United States,oecd_broad_money_yoy,2026-12-03T02:58:48+00:00,A46 One verified national canonical row supersedes the older display route. Canonical ID broad_money_headline_yoy
+Euro area,narrow_money_yoy,2026-12-03T02:58:48+00:00,A46 One verified national canonical row supersedes the older display route. Canonical ID m1_yoy
+Euro area,oecd_broad_money_yoy,2026-12-03T02:58:48+00:00,A46 One verified national canonical row supersedes the older display route. Canonical ID broad_money_headline_yoy
+United Kingdom,oecd_broad_money_yoy,2026-12-03T02:58:48+00:00,A46 One verified national canonical row supersedes the older display route. Canonical ID broad_money_headline_yoy
+Japan,narrow_money_yoy,2026-12-03T02:58:48+00:00,A46 One verified national canonical row supersedes the older display route. Canonical ID m1_yoy
+Japan,oecd_broad_money_yoy,2026-12-03T02:58:48+00:00,A46 One verified national canonical row supersedes the older display route. Canonical ID broad_money_headline_yoy
+Canada,narrow_money_yoy,2026-12-03T02:58:48+00:00,A46 One verified national canonical row supersedes the older display route. Canonical ID m1_yoy
+Canada,oecd_broad_money_yoy,2026-12-03T02:58:48+00:00,A46 One verified national canonical row supersedes the older display route. Canonical ID broad_money_headline_yoy
+Australia,narrow_money_yoy,2026-12-03T02:58:48+00:00,A46 One verified national canonical row supersedes the older display route. Canonical ID m1_yoy
+Switzerland,narrow_money_yoy,2026-12-03T02:58:48+00:00,A46 One verified national canonical row supersedes the older display route. Canonical ID m1_yoy
+Switzerland,oecd_broad_money_yoy,2026-12-03T02:58:48+00:00,A46 One verified national canonical row supersedes the older display route. Canonical ID broad_money_headline_yoy
+Indonesia,narrow_money_yoy,2026-12-03T02:58:48+00:00,A46 One verified national canonical row supersedes the older display route. Canonical ID m1_yoy
+Indonesia,oecd_broad_money_yoy,2026-12-03T02:58:48+00:00,A46 One verified national canonical row supersedes the older display route. Canonical ID broad_money_headline_yoy
+Brazil,narrow_money_yoy,2026-12-03T02:58:48+00:00,A46 One verified national canonical row supersedes the older display route. Canonical ID m1_yoy
+Brazil,oecd_broad_money_yoy,2026-12-03T02:58:48+00:00,A46 One verified national canonical row supersedes the older display route. Canonical ID broad_money_headline_yoy
+Mexico,narrow_money_yoy,2026-12-03T02:58:48+00:00,A46 One verified national canonical row supersedes the older display route. Canonical ID m1_yoy
+Mexico,oecd_broad_money_yoy,2026-12-03T02:58:48+00:00,A46 One verified national canonical row supersedes the older display route. Canonical ID broad_money_headline_yoy
+South Africa,narrow_money_yoy,2026-12-03T02:58:48+00:00,A46 One verified national canonical row supersedes the older display route. Canonical ID m1_yoy
+South Africa,oecd_broad_money_yoy,2026-12-03T02:58:48+00:00,A46 One verified national canonical row supersedes the older display route. Canonical ID broad_money_headline_yoy
+Euro area,bank_loans_households_yoy,2026-12-03T02:58:48+00:00,A46 One verified national canonical row supersedes the older display route. Canonical ID credit_households_yoy
+Italy,bank_loans_households_yoy,2026-12-03T02:58:48+00:00,A46 One verified national canonical row supersedes the older display route. Canonical ID credit_households_yoy
+Euro area,m2_yoy,2026-12-03T02:58:48+00:00,A46 Checked canonical national source supersedes this map key. Canonical ID m2_yoy
+Euro area,m3_yoy,2026-12-03T02:58:48+00:00,A46 Checked canonical national source supersedes this map key. Canonical ID m3_yoy
+United States,m2_yoy,2026-12-03T02:58:48+00:00,A46 Checked canonical national source supersedes this map key. Canonical ID m2_yoy
+United Kingdom,m3_yoy,2026-12-03T02:58:48+00:00,A46 Checked canonical national source supersedes this map key. Canonical ID m3_yoy
+United Kingdom,bank_loans_households_yoy,2026-12-03T02:58:48+00:00,A46 One verified national canonical row supersedes the older display route. Canonical ID credit_households_yoy
+Canada,m2_yoy,2026-12-03T02:58:48+00:00,A46 Checked canonical national source supersedes this map key. Canonical ID m2_yoy
+Canada,m3_yoy,2026-12-03T02:58:48+00:00,A46 Checked canonical national source supersedes this map key. Canonical ID m3_yoy
+Canada,bank_loans_households_yoy,2026-12-03T02:58:48+00:00,A46 One verified national canonical row supersedes the older display route. Canonical ID credit_households_yoy
+Australia,m3_yoy,2026-12-03T02:58:48+00:00,A46 Checked canonical national source supersedes this map key. Canonical ID m3_yoy
+Switzerland,m2_yoy,2026-12-03T02:58:48+00:00,A46 Checked canonical national source supersedes this map key. Canonical ID m2_yoy
+Switzerland,m3_yoy,2026-12-03T02:58:48+00:00,A46 Checked canonical national source supersedes this map key. Canonical ID m3_yoy
+South Korea,m2_yoy,2026-12-03T02:58:48+00:00,A46 Checked canonical national source supersedes this map key. Canonical ID m2_yoy
+Philippines,m2_yoy,2026-12-03T02:58:48+00:00,A46 Checked canonical national source supersedes this map key. Canonical ID m2_yoy
+Philippines,m3_yoy,2026-12-03T02:58:48+00:00,A46 Checked canonical national source supersedes this map key. Canonical ID m3_yoy
+Philippines,bank_loans_households_yoy,2026-12-03T02:58:48+00:00,A46 One verified national canonical row supersedes the older display route. Canonical ID credit_households_yoy
+Thailand,bank_loans_households_yoy,2026-12-03T02:58:48+00:00,A46 One verified national canonical row supersedes the older display route. Canonical ID credit_households_yoy
+Brazil,m2_yoy,2026-12-03T02:58:48+00:00,A46 Checked canonical national source supersedes this map key. Canonical ID m2_yoy
+Brazil,m3_yoy,2026-12-03T02:58:48+00:00,A46 Checked canonical national source supersedes this map key. Canonical ID m3_yoy
+Brazil,bank_loans_households_yoy,2026-12-03T02:58:48+00:00,A46 One verified national canonical row supersedes the older display route. Canonical ID credit_households_yoy
+Mexico,m2_yoy,2026-12-03T02:58:48+00:00,A46 Checked canonical national source supersedes this map key. Canonical ID m2_yoy
+Mexico,m3_yoy,2026-12-03T02:58:48+00:00,A46 Checked canonical national source supersedes this map key. Canonical ID m3_yoy
+South Africa,m2_yoy,2026-12-03T02:58:48+00:00,A46 Checked canonical national source supersedes this map key. Canonical ID m2_yoy
+South Africa,m3_yoy,2026-12-03T02:58:48+00:00,A46 Checked canonical national source supersedes this map key. Canonical ID m3_yoy
+South Africa,bank_loans_households_yoy,2026-12-03T02:58:48+00:00,A46 One verified national canonical row supersedes the older display route. Canonical ID credit_households_yoy
+Canada,narrow_money_yoy__pub,2026-12-03T02:58:48+00:00,A46 Retired splice covered by the national canonical replacement. Canonical ID m1_yoy
+Canada,oecd_broad_money_yoy__pub,2026-12-03T02:58:48+00:00,A46 Retired splice covered by the national canonical replacement. Canonical ID broad_money_headline_yoy
+Indonesia,broad_money_yoy__pub,2026-12-03T02:58:48+00:00,A46 Retired splice covered by the national canonical replacement. Canonical ID broad_money_headline_yoy
+Japan,narrow_money_yoy__pub,2026-12-03T02:58:48+00:00,A46 Retired splice covered by the national canonical replacement. Canonical ID m1_yoy
+Japan,oecd_broad_money_yoy__pub,2026-12-03T02:58:48+00:00,A46 Retired splice covered by the national canonical replacement. Canonical ID broad_money_headline_yoy
+Mexico,narrow_money_yoy__pub,2026-12-03T02:58:48+00:00,A46 Retired splice covered by the national canonical replacement. Canonical ID m1_yoy
+Mexico,oecd_broad_money_yoy__pub,2026-12-03T02:58:48+00:00,A46 Retired splice covered by the national canonical replacement. Canonical ID broad_money_headline_yoy
+Thailand,broad_money_yoy__pub,2026-12-03T02:58:48+00:00,A46 Retired splice covered by the national canonical replacement. Canonical ID broad_money_headline_yoy
+United States,oecd_broad_money_yoy__pub,2026-12-03T02:58:48+00:00,A46 Retired splice covered by the national canonical replacement. Canonical ID broad_money_headline_yoy
+Japan,broad_money_headline_yoy,2026-12-03T02:58:48+00:00,A46 verified national definition; discard prior retained value.
+Taiwan,broad_money_headline_yoy,2026-12-03T02:58:48+00:00,A46 verified national definition; discard prior retained value.
+South Korea,broad_money_headline_yoy,2026-12-03T02:58:48+00:00,A46 verified national definition; discard prior retained value.
+China,broad_money_headline_yoy,2026-12-03T02:58:48+00:00,A46 verified national definition; discard prior retained value.
+India,broad_money_headline_yoy,2026-12-03T02:58:48+00:00,A46 verified national definition; discard prior retained value.
+United States,broad_money_headline_yoy,2026-12-03T02:58:48+00:00,A46 verified national definition; discard prior retained value.
+Canada,broad_money_headline_yoy,2026-12-03T02:58:48+00:00,A46 verified national definition; discard prior retained value.
+Mexico,broad_money_headline_yoy,2026-12-03T02:58:48+00:00,A46 verified national definition; discard prior retained value.
+Brazil,broad_money_headline_yoy,2026-12-03T02:58:48+00:00,A46 verified national definition; discard prior retained value.
+Brazil,credit_households_yoy,2026-12-03T02:58:48+00:00,A46 verified national definition; discard prior retained value.
+Brazil,credit_nfc_yoy,2026-12-03T02:58:48+00:00,A46 verified national definition; discard prior retained value.
+Mexico,credit_nfc_yoy,2026-12-03T02:58:48+00:00,A46 verified national definition; discard prior retained value.
+Canada,credit_households_yoy,2026-12-03T02:58:48+00:00,A46 verified national definition; discard prior retained value.
+Canada,credit_nfc_yoy,2026-12-03T02:58:48+00:00,A46 verified national definition; discard prior retained value.
+Philippines,broad_money_headline_yoy,2026-12-03T02:58:48+00:00,A46 verified national definition; discard prior retained value.
+Malaysia,broad_money_headline_yoy,2026-12-03T02:58:48+00:00,A46 verified national definition; discard prior retained value.
+Indonesia,broad_money_headline_yoy,2026-12-03T02:58:48+00:00,A46 verified national definition; discard prior retained value.
+Philippines,credit_households_yoy,2026-12-03T02:58:48+00:00,A46 verified national definition; discard prior retained value.
+Thailand,broad_money_headline_yoy,2026-12-03T02:58:48+00:00,A46 verified national definition; discard prior retained value.
+Thailand,credit_nfc_yoy,2026-12-03T02:58:48+00:00,A46 verified national definition; discard prior retained value.
+Thailand,credit_households_yoy,2026-12-03T02:58:48+00:00,A46 verified national definition; discard prior retained value.
+Euro area,broad_money_headline_yoy,2026-12-03T02:58:48+00:00,A46 verified national definition; discard prior retained value.
+Euro area,credit_households_yoy,2026-12-03T02:58:48+00:00,A46 verified national definition; discard prior retained value.
+Euro area,credit_nfc_yoy,2026-12-03T02:58:48+00:00,A46 verified national definition; discard prior retained value.
+United Kingdom,broad_money_headline_yoy,2026-12-03T02:58:48+00:00,A46 verified national definition; discard prior retained value.
+United Kingdom,credit_households_yoy,2026-12-03T02:58:48+00:00,A46 verified national definition; discard prior retained value.
+United Kingdom,credit_nfc_yoy,2026-12-03T02:58:48+00:00,A46 verified national definition; discard prior retained value.
+Switzerland,broad_money_headline_yoy,2026-12-03T02:58:48+00:00,A46 verified national definition; discard prior retained value.
+Spain,broad_money_headline_yoy,2026-12-03T02:58:48+00:00,A46 verified national definition; discard prior retained value.
+Italy,credit_households_yoy,2026-12-03T02:58:48+00:00,A46 verified national definition; discard prior retained value.
+Italy,credit_nfc_yoy,2026-12-03T02:58:48+00:00,A46 verified national definition; discard prior retained value.
+Italy,broad_money_headline_yoy,2026-12-03T02:58:48+00:00,A46 verified national definition; discard prior retained value.
+France,broad_money_headline_yoy,2026-12-03T02:58:48+00:00,A46 verified national definition; discard prior retained value.
+Australia,broad_money_headline_yoy,2026-12-03T02:58:48+00:00,A46 verified national definition; discard prior retained value.
+Australia,credit_nfc_yoy,2026-12-03T02:58:48+00:00,A46 verified national definition; discard prior retained value.
+South Africa,broad_money_headline_yoy,2026-12-03T02:58:48+00:00,A46 verified national definition; discard prior retained value.
+South Africa,credit_households_yoy,2026-12-03T02:58:48+00:00,A46 verified national definition; discard prior retained value.
+Singapore,broad_money_headline_yoy,2026-12-03T02:58:48+00:00,A46 verified national definition; discard prior retained value.
+Australia,broad_money_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Australia,cb_assets_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Australia,cb_assets_gdp,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Australia,credit_nfc_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Australia,excess_money_growth,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Australia,m3_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Australia,private_credit_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Brazil,base_less_broad,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Brazil,broad_money_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Brazil,broad_money_gdp,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Brazil,broad_money_gdp_chg12m,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Brazil,credit_households_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Brazil,credit_impulse,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Brazil,credit_nfc_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Brazil,excess_money_growth,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Brazil,m1_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Brazil,m2_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Brazil,m3_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Brazil,monetary_base_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Brazil,monetary_base_gdp,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Brazil,monetary_base_gdp_chg12m,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Brazil,narrow_less_broad,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Brazil,private_credit_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Brazil,private_credit_gdp_chg12m,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Brazil,private_credit_stock_gdp,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Brazil,real_broad_money_yoy,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Brazil,real_m1_yoy,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Canada,base_less_broad,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Canada,broad_money_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Canada,broad_money_gdp,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Canada,broad_money_gdp_chg12m,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Canada,cb_assets_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Canada,cb_assets_gdp,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Canada,credit_households_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Canada,credit_impulse,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Canada,credit_nfc_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Canada,excess_money_growth,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Canada,m1_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Canada,m2_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Canada,m3_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Canada,monetary_base_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Canada,monetary_base_gdp,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Canada,monetary_base_gdp_chg12m,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Canada,narrow_less_broad,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Canada,private_credit_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Canada,private_credit_gdp_chg12m,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Canada,private_credit_stock_gdp,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Canada,real_broad_money_yoy,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Canada,real_m1_yoy,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+China,base_less_broad,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+China,cb_assets_gdp,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+China,excess_money_growth,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+China,monetary_base_gdp,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+China,monetary_base_gdp_chg12m,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+China,narrow_less_broad,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Euro area,base_less_broad,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Euro area,broad_money_gdp,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Euro area,broad_money_gdp_chg12m,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Euro area,cb_assets_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Euro area,cb_assets_gdp,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Euro area,credit_impulse,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Euro area,excess_money_growth,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Euro area,monetary_base_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Euro area,monetary_base_gdp,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Euro area,monetary_base_gdp_chg12m,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Euro area,narrow_less_broad,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Euro area,private_credit_gdp_chg12m,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Euro area,private_credit_stock_gdp,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Euro area,real_broad_money_yoy,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Euro area,real_m1_yoy,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+France,excess_money_growth,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Germany,broad_money_gdp,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Germany,broad_money_gdp_chg12m,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Germany,credit_impulse,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Germany,private_credit_gdp_chg12m,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Germany,private_credit_stock_gdp,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+India,excess_money_growth,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+India,monetary_base_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+India,real_broad_money_yoy,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Indonesia,base_less_broad,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Indonesia,broad_money_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Indonesia,broad_money_gdp,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Indonesia,broad_money_gdp_chg12m,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Indonesia,excess_money_growth,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Indonesia,m1_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Indonesia,m2_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Indonesia,monetary_base_gdp,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Indonesia,monetary_base_gdp_chg12m,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Indonesia,narrow_less_broad,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Italy,broad_money_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Italy,broad_money_gdp,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Italy,broad_money_gdp_chg12m,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Italy,excess_money_growth,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Italy,m1_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Italy,m2_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Italy,m3_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Italy,narrow_less_broad,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Japan,base_less_broad,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Japan,broad_money_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Japan,broad_money_gdp,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Japan,broad_money_gdp_chg12m,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Japan,cb_assets_gdp,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Japan,credit_impulse,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Japan,excess_money_growth,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Japan,m1_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Japan,m2_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Japan,m3_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Japan,monetary_base_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Japan,monetary_base_gdp,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Japan,monetary_base_gdp_chg12m,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Japan,narrow_less_broad,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Japan,private_credit_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Japan,private_credit_gdp_chg12m,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Japan,private_credit_stock_gdp,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Japan,real_broad_money_yoy,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Japan,real_m1_yoy,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Malaysia,base_less_broad,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Malaysia,broad_money_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Malaysia,cb_assets_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Malaysia,cb_assets_gdp,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Malaysia,excess_money_growth,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Malaysia,m1_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Malaysia,m2_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Malaysia,m3_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Malaysia,monetary_base_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Malaysia,narrow_less_broad,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Malaysia,real_broad_money_yoy,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Malaysia,real_m1_yoy,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Mexico,base_less_broad,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Mexico,broad_money_gdp,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Mexico,broad_money_gdp_chg12m,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Mexico,monetary_base_gdp,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Mexico,monetary_base_gdp_chg12m,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Mexico,narrow_less_broad,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Mexico,private_credit_gdp_chg12m,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Mexico,private_credit_stock_gdp,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+New Zealand,cb_assets_gdp,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Philippines,base_less_broad,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Philippines,broad_money_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Philippines,broad_money_gdp,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Philippines,broad_money_gdp_chg12m,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Philippines,cb_assets_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Philippines,cb_assets_gdp,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Philippines,credit_impulse,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Philippines,excess_money_growth,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Philippines,m1_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Philippines,m2_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Philippines,m3_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Philippines,monetary_base_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Philippines,monetary_base_gdp,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Philippines,monetary_base_gdp_chg12m,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Philippines,narrow_less_broad,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Philippines,private_credit_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Philippines,private_credit_gdp_chg12m,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Philippines,private_credit_stock_gdp,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Singapore,broad_money_gdp,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Singapore,broad_money_gdp_chg12m,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Singapore,excess_money_growth,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Singapore,narrow_less_broad,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Singapore,real_broad_money_yoy,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Singapore,real_m1_yoy,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+South Africa,base_less_broad,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+South Africa,broad_money_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+South Africa,broad_money_gdp,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+South Africa,broad_money_gdp_chg12m,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+South Africa,cb_assets_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+South Africa,cb_assets_gdp,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+South Africa,credit_households_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+South Africa,credit_impulse,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+South Africa,excess_money_growth,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+South Africa,m1_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+South Africa,m2_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+South Africa,m3_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+South Africa,monetary_base_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+South Africa,monetary_base_gdp,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+South Africa,monetary_base_gdp_chg12m,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+South Africa,narrow_less_broad,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+South Africa,private_credit_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+South Africa,private_credit_gdp_chg12m,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+South Africa,private_credit_stock_gdp,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+South Korea,base_less_broad,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+South Korea,broad_money_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+South Korea,broad_money_gdp,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+South Korea,broad_money_gdp_chg12m,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+South Korea,excess_money_growth,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+South Korea,m1_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+South Korea,m2_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+South Korea,monetary_base_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+South Korea,monetary_base_gdp,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+South Korea,monetary_base_gdp_chg12m,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+South Korea,narrow_less_broad,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Spain,broad_money_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Spain,broad_money_gdp,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Spain,broad_money_gdp_chg12m,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Spain,excess_money_growth,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Spain,m3_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Spain,narrow_less_broad,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Switzerland,base_less_broad,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Switzerland,broad_money_gdp,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Switzerland,broad_money_gdp_chg12m,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Switzerland,cb_assets_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Switzerland,cb_assets_gdp,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Switzerland,excess_money_growth,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Switzerland,m2_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Switzerland,monetary_base_gdp,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Switzerland,monetary_base_gdp_chg12m,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Switzerland,narrow_less_broad,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Taiwan,base_less_broad,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Taiwan,broad_money_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Taiwan,broad_money_gdp,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Taiwan,broad_money_gdp_chg12m,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Taiwan,credit_impulse,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Taiwan,excess_money_growth,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Taiwan,m1_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Taiwan,m2_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Taiwan,monetary_base_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Taiwan,monetary_base_gdp,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Taiwan,monetary_base_gdp_chg12m,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Taiwan,narrow_less_broad,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Taiwan,private_credit_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Taiwan,private_credit_gdp_chg12m,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Taiwan,private_credit_stock_gdp,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Taiwan,real_broad_money_yoy,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Taiwan,real_m1_yoy,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Thailand,base_less_broad,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Thailand,broad_money_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Thailand,broad_money_gdp,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Thailand,broad_money_gdp_chg12m,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Thailand,excess_money_growth,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Thailand,m1_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Thailand,monetary_base_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Thailand,monetary_base_gdp,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Thailand,monetary_base_gdp_chg12m,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Thailand,narrow_less_broad,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+United Kingdom,base_less_broad,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+United Kingdom,broad_money_gdp,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+United Kingdom,broad_money_gdp_chg12m,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+United Kingdom,credit_households_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+United Kingdom,credit_impulse,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+United Kingdom,credit_nfc_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+United Kingdom,excess_money_growth,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+United Kingdom,m3_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+United Kingdom,monetary_base_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+United Kingdom,monetary_base_gdp,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+United Kingdom,monetary_base_gdp_chg12m,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+United Kingdom,private_credit_gdp_chg12m,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+United Kingdom,private_credit_stock_gdp,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+United Kingdom,real_broad_money_yoy,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+United States,base_less_broad,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+United States,broad_money_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+United States,broad_money_gdp,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+United States,broad_money_gdp_chg12m,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+United States,cb_assets_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+United States,cb_assets_gdp,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+United States,credit_impulse,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+United States,excess_money_growth,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+United States,m1_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+United States,m2_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+United States,monetary_base_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+United States,monetary_base_gdp,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+United States,monetary_base_gdp_chg12m,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+United States,narrow_less_broad,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+United States,private_credit_3m_ann,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+United States,private_credit_gdp_chg12m,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+United States,private_credit_stock_gdp,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+United States,real_broad_money_yoy,2026-12-03T03:25:33+00:00,A46 derived series uses certified national inputs; reset prior derived value.
+Australia,base_less_broad,2026-12-03T03:28:20+00:00,A46 comparison from verified national inputs. Preserve legitimate history gaps and reset prior cached derivatives.
+Australia,broad_money_gdp,2026-12-03T03:28:20+00:00,A46 comparison from verified national inputs. Preserve legitimate history gaps and reset prior cached derivatives.
+Australia,broad_money_gdp_chg12m,2026-12-03T03:28:20+00:00,A46 comparison from verified national inputs. Preserve legitimate history gaps and reset prior cached derivatives.
+Australia,m1_3m_ann,2026-12-03T03:28:20+00:00,A46 comparison from verified national inputs. Preserve legitimate history gaps and reset prior cached derivatives.
+Australia,monetary_base_gdp,2026-12-03T03:28:20+00:00,A46 comparison from verified national inputs. Preserve legitimate history gaps and reset prior cached derivatives.
+Australia,monetary_base_gdp_chg12m,2026-12-03T03:28:20+00:00,A46 comparison from verified national inputs. Preserve legitimate history gaps and reset prior cached derivatives.
+Australia,narrow_less_broad,2026-12-03T03:28:20+00:00,A46 comparison from verified national inputs. Preserve legitimate history gaps and reset prior cached derivatives.
+China,broad_money_gdp,2026-12-03T03:28:20+00:00,A46 comparison from verified national inputs. Preserve legitimate history gaps and reset prior cached derivatives.
+China,broad_money_gdp_chg12m,2026-12-03T03:28:20+00:00,A46 comparison from verified national inputs. Preserve legitimate history gaps and reset prior cached derivatives.
+China,private_credit_gdp_chg12m,2026-12-03T03:28:20+00:00,A46 comparison from verified national inputs. Preserve legitimate history gaps and reset prior cached derivatives.
+China,private_credit_stock_gdp,2026-12-03T03:28:20+00:00,A46 comparison from verified national inputs. Preserve legitimate history gaps and reset prior cached derivatives.
+India,base_less_broad,2026-12-03T03:28:20+00:00,A46 comparison from verified national inputs. Preserve legitimate history gaps and reset prior cached derivatives.
+India,broad_money_gdp,2026-12-03T03:28:20+00:00,A46 comparison from verified national inputs. Preserve legitimate history gaps and reset prior cached derivatives.
+India,broad_money_gdp_chg12m,2026-12-03T03:28:20+00:00,A46 comparison from verified national inputs. Preserve legitimate history gaps and reset prior cached derivatives.
+India,credit_impulse,2026-12-03T03:28:20+00:00,A46 comparison from verified national inputs. Preserve legitimate history gaps and reset prior cached derivatives.
+India,monetary_base_gdp,2026-12-03T03:28:20+00:00,A46 comparison from verified national inputs. Preserve legitimate history gaps and reset prior cached derivatives.
+India,monetary_base_gdp_chg12m,2026-12-03T03:28:20+00:00,A46 comparison from verified national inputs. Preserve legitimate history gaps and reset prior cached derivatives.
+India,private_credit_gdp_chg12m,2026-12-03T03:28:20+00:00,A46 comparison from verified national inputs. Preserve legitimate history gaps and reset prior cached derivatives.
+India,private_credit_stock_gdp,2026-12-03T03:28:20+00:00,A46 comparison from verified national inputs. Preserve legitimate history gaps and reset prior cached derivatives.
+Mexico,credit_impulse,2026-12-03T03:28:20+00:00,A46 comparison from verified national inputs. Preserve legitimate history gaps and reset prior cached derivatives.
+New Zealand,cb_assets_3m_ann,2026-12-03T03:28:20+00:00,A46 comparison from verified national inputs. Preserve legitimate history gaps and reset prior cached derivatives.
+Singapore,broad_money_3m_ann,2026-12-03T03:28:20+00:00,A46 comparison from verified national inputs. Preserve legitimate history gaps and reset prior cached derivatives.
+Singapore,m1_3m_ann,2026-12-03T03:28:20+00:00,A46 comparison from verified national inputs. Preserve legitimate history gaps and reset prior cached derivatives.
+Singapore,m2_3m_ann,2026-12-03T03:28:20+00:00,A46 comparison from verified national inputs. Preserve legitimate history gaps and reset prior cached derivatives.
+Singapore,m3_3m_ann,2026-12-03T03:28:20+00:00,A46 comparison from verified national inputs. Preserve legitimate history gaps and reset prior cached derivatives.
+Switzerland,broad_money_3m_ann,2026-12-03T03:28:20+00:00,A46 comparison from verified national inputs. Preserve legitimate history gaps and reset prior cached derivatives.
+Switzerland,m1_3m_ann,2026-12-03T03:28:20+00:00,A46 comparison from verified national inputs. Preserve legitimate history gaps and reset prior cached derivatives.
+Switzerland,m3_3m_ann,2026-12-03T03:28:20+00:00,A46 comparison from verified national inputs. Preserve legitimate history gaps and reset prior cached derivatives.
+Thailand,credit_impulse,2026-12-03T03:28:20+00:00,A46 comparison from verified national inputs. Preserve legitimate history gaps and reset prior cached derivatives.
+Thailand,private_credit_gdp_chg12m,2026-12-03T03:28:20+00:00,A46 comparison from verified national inputs. Preserve legitimate history gaps and reset prior cached derivatives.
+Thailand,private_credit_stock_gdp,2026-12-03T03:28:20+00:00,A46 comparison from verified national inputs. Preserve legitimate history gaps and reset prior cached derivatives.
+United States,real_m1_yoy,2026-12-03T03:28:20+00:00,A46 comparison from verified national inputs. Preserve legitimate history gaps and reset prior cached derivatives.

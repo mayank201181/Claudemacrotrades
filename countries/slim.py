@@ -55,11 +55,60 @@ def too_old(s):
     return age > 270 if any(t in f for t in ('dai', 'week', 'month')) else age > 500 if 'quarter' in f else False
 
 
+def national_config(row):
+    params = row.get('params') or '{}'
+    return derive.money.options({'params':json.loads(params)}) if isinstance(params,str) else derive.money.options(row)
+
+
+def prepare_money_rows(rows):
+    """A national aggregate with two roles has one display row; paired stock/GDP rows need a common period."""
+    records={(r['c'],r['i']):r for r in rows}
+    missing=set()
+    for (c,ind), row in records.items():
+        if ind in derive.money.RATIO_PAIRS:
+            other=derive.money.RATIO_PAIRS[ind]
+            change=records.get((c,other))
+            if not change or row['d']!=change['d'] or any(r['v'] is None for r in (row,change)):
+                missing.update(((c,ind),(c,other)))
+        elif ind in derive.money.RATIO_PAIRS.values():
+            base=next(k for k,v in derive.money.RATIO_PAIRS.items() if v==ind)
+            if (c,base) not in records:missing.add((c,ind))
+    for (c,ind), row in records.items():
+        if ind not in derive.money.GROWTH.values() or ind=='broad_money_headline_yoy':continue
+        headline=records.get((c,'broad_money_headline_yoy'))
+        if not headline or headline['v'] is None:continue
+        opts=national_config(meta.get((c,ind),{}))
+        equivalent=national_config(meta.get((c,'broad_money_headline_yoy'),{})).get('concept')
+        # Suppress only an explicitly certified identity. Two coincident printed values prove nothing.
+        if equivalent and equivalent==opts.get('concept'):
+            missing.add((c,ind))
+            family=next(k for k,v in derive.money.GROWTH.items() if v==ind)
+            if (c,'broad_money_3m_ann') in records:missing.add((c,family+'_3m_ann'))
+    # The legacy NZ “OECD” key actually carries the national RBNZ C50 rate.
+    # Use its newer dated reading once; retain the older IMF series for history.
+    legacy_national=records.get(('New Zealand','oecd_broad_money_yoy'))
+    legacy_imf=records.get(('New Zealand','broad_money_yoy'))
+    if (legacy_national and legacy_imf and legacy_national.get('ag')=='Reserve Bank of New Zealand'
+            and legacy_national.get('v') is not None and legacy_national.get('d','')>=legacy_imf.get('d','')):
+        missing.add(('New Zealand','broad_money_yoy'))
+    rows=[r for r in rows if (r['c'],r['i']) not in missing]
+    # Respect the relative order of existing rows outside the money block.
+    by_country={}
+    for r in rows:
+        if r['b']=='money_banking':by_country.setdefault(r['c'],[]).append(r)
+    for group in by_country.values():
+        group.sort(key=lambda r: r['i']!='broad_money_headline_yoy')
+    groups={c:iter(group) for c,group in by_country.items()}
+    return [next(groups[r['c']]) if r['b']=='money_banking' else r for r in rows]
+
+
 rows = []
 skipped = 0
 held = 0
 stale = 0
 for code, s in sorted(snap['series'].items()):
+    if s['indicator'].startswith(derive.money.PREFIX):
+        continue
     if (s['country'], s['indicator']) in withheld:
         held += 1
         continue
@@ -76,7 +125,7 @@ for code, s in sorted(snap['series'].items()):
         v = round(v, 4 if abs(v) < 10 else 2)
     chg = s.get('three_month_change')
     rows.append({
-        'c': s['country'], 'b': m.get('block', ''), 'i': s['indicator'], 'v': v, 'u': unit_text(s['country'], s['indicator'], s.get('unit'), m.get('agency', '')),
+        'c': s['country'], 'b': m.get('block', ''), 'i': s['indicator'], 'v': v, 'u': (m.get('unit_text') if str(m.get('row_origin','')).upper().startswith('A46') else '') or unit_text(s['country'], s['indicator'], s.get('unit'), m.get('agency', '')),
         'd': s.get('observation_date'), 'age': s.get('observation_age_days'), 'dir': s.get('three_month_direction'),
         'chg': round(chg, 4) if isinstance(chg, float) else chg, 'pct': s.get('percentile_10y'), 'pcts': s.get('percentile') or {}, 'n10': s.get('n_10y'),
         'st': s.get('state'), 'f': s.get('frequency') or '', 'ag': (pub_ag.get((s['country'], s['indicator'])) if s.get('splice_date') else None) or m.get('agency', ''),
@@ -85,6 +134,7 @@ for code, s in sorted(snap['series'].items()):
         'sj': s.get('splice_date'),
         'note': (m.get('notes') or '')[:220],
     })
+rows=prepare_money_rows(rows)
 # Calendar (Astra A30, 29 Nov 2026): data releases and central bank decisions, next 120 days, times in SGT.
 from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
