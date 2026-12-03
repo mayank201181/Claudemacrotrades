@@ -14,3 +14,13 @@ def test_window_corr_matches_numpy():
 
 def test_p_value():
     assert abs(corr_shift._p_two_sided(1.959964)-.05)<1e-4
+
+
+def test_pegged_and_managed_fx_excluded():
+    from hybrid import corr_shift as c
+    for s in ("USDTRY", "USDHKD", "EURTRY", "USDSAR", "USDAED", "EURDKK", "USDCNY"):
+        assert c.excluded(s), s
+    for s in ("USDCNH", "USDKRW", "AUDJPY", "KOSPI", "EU2Y", "DXY", "USDIDR"):
+        assert not c.excluded(s), s
+    rows = [dict(a="USDTRY", b="KOSPI"), dict(a="USDKRW", b="KOSPI")]
+    assert [r["a"] for r in c._spread(rows, False)] == ["USDKRW"]

@@ -15,6 +15,17 @@ from . import evolving
 RECENT, BASE, TOP = 20, 250, 50
 STALE_DAYS = 10
 
+# His ask 3 Dec 2026: leave out pegged and managed-trend currencies (USDTRY, USDHKD and the like); a peg or a
+# managed crawl turns any co-move into noise. CNY onshore is fixing-managed; CNH stays in.
+PEGGED = {"TRY", "HKD", "SAR", "AED", "QAR", "BHD", "OMR", "KWD", "DKK", "BGN", "ARS", "EGP", "NGN"}
+EXCLUDE = {"USDCNY"}
+
+
+def excluded(sym):
+    """True for a pegged or managed FX leg (6-letter pair code containing a listed currency, or listed itself)."""
+    s = str(sym).upper()
+    return s in EXCLUDE or (len(s) == 6 and s.isalpha() and (s[:3] in PEGGED or s[3:] in PEGGED))
+
 
 def _window_corr(prefix, lo, hi):
     n = hi - lo
@@ -31,7 +42,7 @@ def build(mechanical):
     """Rank pairs by |rho_20 - rho_250| after evolving.build has filled evolving.CTX."""
     books, endday = evolving.CTX["assets"], evolving.CTX["endday"]
     rows = []
-    for a, b in itertools.combinations(sorted(books), 2):
+    for a, b in itertools.combinations(sorted(s for s in books if not excluded(s)), 2):
         left, right = books[a], books[b]
         days, ia, ib = np.intersect1d(left[0], right[0], assume_unique=True, return_indices=True)
         if len(days) < RECENT + BASE + 5:
@@ -70,6 +81,8 @@ def _spread(rows, skip_vol):
     """Drop vol-index legs (a 5% move in a vol index is noise) where asked; cap repeats per symbol."""
     count, out = {}, []
     for r in rows:
+        if excluded(r["a"]) or excluded(r["b"]):
+            continue
         if skip_vol and (_vol(r["a"]) or _vol(r["b"])):
             continue
         if count.get(r["a"], 0) >= PER_SYMBOL or count.get(r["b"], 0) >= PER_SYMBOL:
