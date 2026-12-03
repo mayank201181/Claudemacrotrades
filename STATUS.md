@@ -1087,6 +1087,15 @@ a compliance view). Details in `docs/history.md`.
     early Yahoo 429; a fixing-only cache now forces a full native reload (PR #237): with_range 770. RV column now shows
     close-to-close RV (was single-window terminal RV; PR #238). OPEN: no range for USDSGD, USDTRY, USDZAR; H.10
     synthetic crosses (AUDTWD, KRWJPY...) have none by design.
+    EVOLVING CORRELATIONS (3 Dec, his ask): the "correlation comparison" he saw is Pipeline Neon's Live Corr (Gemini's
+    repo macro-pipeline-digest; 20d vs prior-60d flip test, 250d vs 60d for joint odds); Fable and Opus do not read it;
+    left unchanged because Gemini's R01 sleeve entries and upstream-doc audit key off the 60d base. Built instead in
+    the Hybrid job (PRs #240-#242): evolving/corr_shift.json on hybrid-data = daily-return rho, last 20 sessions vs the
+    250 before, Fisher z, top 50 over the whole universe (6,105 pairs, 660 significant on 2 Dec), plus email-ready
+    lines (20d vs 250d; excess joint 1M tenor 3M vs full; joint HR 3M vs full; excess 1Y vs full; 25 lines each, vol
+    indices out of the hit-rate sections, max 3 lines per asset). Evolving lists keep 50 per side (was 30). R59
+    proposed (applies Sun 6 Dec 20:00 SGT): 4-line block in both Takeaways, separate daily "EVOLVING CORRELATIONS"
+    email from the Fable run. OPEN: first email Mon 7 Dec; check it copies the lines verbatim.
     RATIO = HIS DEFINITION (3 Dec, PRs #234/#235): ATM straddle cost at current IV (IV*sqrt(T/252)*0.8) / high-low
     range over the tenor just past; ~0.5 is fair, lower = gamma cheap. Percentile history adds 10Y (Full = ~2005 on;
     FX IV-based columns only have ~2Y of DTCC history, so their Full/10Y/5Y percentiles equal 2Y).
