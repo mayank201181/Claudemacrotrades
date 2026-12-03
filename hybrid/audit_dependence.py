@@ -122,7 +122,10 @@ def rank_doc(doc,stem,assets):
 
 
 def corr_shift_doc(doc,assets):
-    fields(doc,'v as_of build_id recent base pairs significant unrelated all',['unrelated','all'],['unrelated','all'])
+    fields(doc,'v as_of build_id recent base pairs significant unrelated all email',['unrelated','all'],['unrelated','all','email'])
+    for sec in bounded_list(doc.get('email',[]),6):
+        fields(sec,'title lines',['title','lines'],['lines'])
+        for line in bounded_list(sec['lines'],50):check_string(line)
     require(doc['recent']==20 and doc['base']==250 and type(doc['pairs']) is int,'invalid correlation shift header')
     for tag in ('unrelated','all'):
         for r in bounded_list(doc[tag],50):
