@@ -216,3 +216,71 @@ button.link { background: none; border: 0; padding: 0; color: var(--accent, #256
 .vd .vd-stats { margin:0;display:flex;gap:.55rem 1rem;flex-wrap:wrap; }.vd .vd-stats dt { color:var(--muted);font-size:.78rem; }.vd .vd-stats dd { margin:0;font-weight:600; }
 .vd .vd-plots { display:grid;grid-template-columns:repeat(auto-fit,minmax(min(275px,100%),1fr));gap:.5rem; }.vd .vd-plot { background:var(--panel);border:1px solid var(--line);border-radius:6px;margin:0;padding:.4rem; }.vd .vd-plot svg { display:block;width:100%; }.vd .vd-plot figcaption { font-weight:600; }.vd .vd-plot text { font:9px var(--sans);fill:var(--muted); }.vd .vd-plot line { stroke:var(--line); }.vd .vd-line path { stroke:currentColor;fill:none;stroke-width:2; }.vd .vd-line circle { fill:currentColor; }.vd .vd-plot .vd-baseline { stroke-dasharray:4 3;stroke-width:1; }.vd .vd-line-0 { color:var(--accent); }.vd .vd-line-1 { color:var(--warn); }.vd .vd-legend { display:flex;gap:.7rem;flex-wrap:wrap;font-size:.76rem; }
 @media(max-width:560px){.vd .vd-nav { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.22rem; }.vd .vd-nav button { font-size:.78rem;padding:.24rem;min-height:42px; }.vd .vd-asof {white-space:normal;text-align:right;}.vd .vd-head p { max-width:26ch; }.vd .vd-controls {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));}.vd select,.vd input[type=search] { width:100%; }.vd th,.vd td {padding:.35rem .48rem;}.vd .vd-chips {gap:.2rem;}.vd .vd-chips button {font-size:.8rem;padding:.2rem .43rem;}}
+
+/* Technicals, including the shared link. Colours follow the desk's theme. */
+.te { color: var(--ink); min-width: 0; padding-bottom: 1rem; }
+.te h1, .te h2, .te p { margin: 0; }
+.te h1 { font-size: clamp(22px, 3vw, 30px); line-height: 1.2; }
+.te h2 { font-size: 17px; line-height: 1.3; }
+.te-head, .te-sec-head, .te-asset-head, .te-sort, .te-sub { display: flex; align-items: center; gap: .55rem; }
+.te-head { justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 1rem; }
+.te-dateline, .te-picker, .te-sort, .te-sub, .te-asset-head > span, .te-sec-head > span { color: var(--muted); font-size: .84rem; }
+.te-picker { display: grid; gap: .2rem; max-width: 100%; }
+.te-picker select, .te-sort select { max-width: 100%; min-height: 36px; }
+.te-filters { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; }
+.te-chips { display: flex; flex-wrap: wrap; gap: .3rem; }
+.te-chips button { color: var(--muted); border-radius: 1rem; padding: .34rem .7rem; }
+.te-chips button[aria-pressed=true] { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+.te-coverage { margin-top: .8rem; color: var(--muted); }
+.te-coverage ul { margin: .35rem 0; padding-left: 1.2rem; }
+.te section, .te-asset-head { margin-top: 1.3rem; }
+.te-sec-head { margin-bottom: .55rem; }
+.te-empty, .te-note, .te-issue { border: 1px solid var(--line); background: var(--panel-2); padding: .8rem; border-radius: 8px; color: var(--muted); }
+.te p.te-note { margin: .7rem 0; }
+.te-issue button { margin-top: .5rem; }
+.te-scroll { max-width: 100%; overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+.te-table, .te-state table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.te-table th, .te-table td, .te-state th, .te-state td { border-bottom: 1px solid var(--line); padding: .5rem .55rem; text-align: right; font-variant-numeric: tabular-nums; vertical-align: middle; }
+.te-table thead th, .te-state thead th { font-weight: 500; background: var(--panel-2); color: var(--muted); white-space: nowrap; }
+.te-table thead button { border: none; padding: 0; background: transparent; white-space: nowrap; }
+.te-table .te-id, .te-table th:first-child, .te-state th { text-align: left; }
+.te-table td { white-space: nowrap; }
+.te-table tbody tr:last-child > *, .te-state tbody tr:last-child > * { border-bottom: 0; }
+.te-name, .te-link { border: 0; padding: 0; background: transparent; border-radius: 2px; text-align: left; }
+.te-name { color: var(--ink); text-decoration-line: underline; text-decoration-style: dotted; text-decoration-color: var(--muted); text-underline-offset: .22em; font-weight: 600; }
+.te-link { color: var(--accent); font-size: inherit; }
+.te-name:hover, .te-link:hover { color: var(--accent); text-decoration: underline; }
+.te-sub { margin-top: .15rem; flex-wrap: wrap; gap: .2rem; font-weight: 400; }
+.te-label, .te-mark { display: inline-block; border-radius: .25rem; font-size: .74rem; padding: .08rem .32rem; white-space: nowrap; line-height: 1.45; }
+.te-label { border: 1px solid currentColor; }
+.te-pass { color: var(--pos); }
+.te-watch { color: var(--warn); }
+.te-neutral { color: var(--muted); }
+.te-mark.new { color: var(--accent); background: var(--accent-soft); }
+.te-mark.ended { color: var(--muted); background: var(--panel-2); }
+.te-sort { display: none; }
+.te-state { max-width: 640px; }
+.te-state table { margin-top: .55rem; }
+.te-state td, .te-state th { padding: .32rem .65rem; }
+.te-state tbody th { color: var(--muted); font-weight: 400; }
+.te-next { margin-top: .45rem; }
+.te-help { width: min(29rem, calc(100% - 2rem)); padding: 1rem; background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; }
+.te-help::backdrop { background: rgba(0, 0, 0, .45); }
+.te-help p { margin: .75rem 0 1rem; }
+.te button:focus-visible, .te select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 680px) {
+  .te-head { align-items: stretch; flex-direction: column; gap: .5rem; }
+  .te-chips button { min-height: 36px; }
+  .te-filters { display: grid; }
+  .te-sort { display: flex; flex-wrap: wrap; margin-bottom: .55rem; }
+  .te-scroll { overflow: visible; border: 0; }
+  .te-table, .te-table tbody { display: block; }
+  .te-table thead { display: none; }
+  .te-table tbody tr { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; gap: .45rem .2rem; padding: .7rem .55rem; margin-bottom: .4rem; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+  .te-table tbody th, .te-table tbody td { display: block; text-align: left; padding: 0; border: 0; white-space: normal; }
+  .te-table tbody .te-id { grid-column: 1 / -1; }
+  .te-table .te-id .te-name { min-height: 25px; }
+  .te-table .te-id .te-sub { margin-top: 0; }
+  .te-table tbody td::before { content: attr(data-caption); display: block; color: var(--muted); font-size: .74rem; }
+  .te-state th, .te-state td { padding: .32rem .4rem; }
+}

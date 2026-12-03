@@ -1,0 +1,37 @@
+asset_class,family,cells,IS_tested,OOS_positive_after_costs_n30,PASS,WATCH
+Commodities,bar,1024,378,215,0,0
+Commodities,contraction,768,328,189,0,0
+Commodities,oscillator,896,273,176,0,0
+Commodities,stretch,256,107,50,0,0
+Commodities,trend,832,194,108,0,0
+Commodities,tsmom,640,470,272,0,0
+FX Asia/EM,bar,3584,446,214,0,0
+FX Asia/EM,contraction,2688,353,186,0,0
+FX Asia/EM,oscillator,3136,266,144,0,0
+FX Asia/EM,stretch,896,87,68,0,0
+FX Asia/EM,trend,2912,176,115,0,0
+FX Asia/EM,tsmom,2240,578,266,0,0
+FX G10,bar,5888,1767,1070,0,0
+FX G10,contraction,4416,1467,861,0,0
+FX G10,oscillator,5152,1138,691,0,0
+FX G10,stretch,1472,431,246,0,0
+FX G10,trend,4784,826,432,0,0
+FX G10,tsmom,3680,2280,952,0,0
+Indices,bar,3072,1512,629,0,0
+Indices,contraction,2304,1241,506,0,0
+Indices,oscillator,2688,1044,417,0,0
+Indices,stretch,768,405,131,0,0
+Indices,trend,2496,778,322,0,0
+Indices,tsmom,1920,1630,620,0,0
+Metals,bar,384,211,113,0,0
+Metals,contraction,288,183,84,0,0
+Metals,oscillator,336,140,56,0,0
+Metals,stretch,96,60,15,0,0
+Metals,trend,312,111,57,0,0
+Metals,tsmom,240,226,110,0,0
+Rates,bar,1280,300,235,0,0
+Rates,contraction,960,267,197,0,0
+Rates,oscillator,1120,216,168,0,0
+Rates,stretch,320,85,49,0,0
+Rates,trend,1040,160,124,0,0
+Rates,tsmom,800,376,302,0,0

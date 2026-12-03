@@ -1,0 +1,9 @@
+{
+  "task": "A49",
+  "seed": 20261204,
+  "upstream_sha": "31ca423a00e0da24233432d2b41f016c3d974310",
+  "definitions_sha256": "1a82e1b58844b9f21bf344a9764e22f0edd90630f8a188fa4b0858e5d5e0d97e",
+  "definitions_frozen_utc": "2026-12-03T16:09:50.671544+00:00",
+  "prior_scan_completed_before_freeze": true,
+  "prior_research_initial_sha256": "d9d58d310652f744bea9c49e3facfeaaf45904dcf39c0b3431e025688da10ca1"
+}

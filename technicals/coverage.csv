@@ -1,0 +1,130 @@
+asset,asset_class,name,source,first,last,rows,status,reason,expected,last_week,instrument_type,unit,bar_type,state_first,state_last,state_rows
+ASX200,Indices,ASX200,Yahoo chart | ^AXJO exchange daily OHLC,2000-04-03,2026-12-03,6738,fresh,,2026-12-03,2026-11-27,index,index points,ohlc,2000-04-03,2026-12-03,6738
+AU10Y,Rates,AU 10Y Yield,"Investing.com benchmark yield OHLC, id 23878, bp",2012-04-25,2026-12-03,3655,fresh,,2026-12-03,2026-11-27,yield,bp,ohlc,2012-04-25,2026-12-03,3655
+AUDCAD,FX G10,AUD/CAD,Dukascopy BID hourly -> 17:00 America/New_York,2010-01-04,2026-12-02,4344,fresh,,2026-12-02,2026-11-27,spot_fx,CAD/AUD,ohlc,2010-01-04,2026-12-02,4344
+AUDCHF,FX G10,AUD/CHF,Dukascopy BID hourly -> 17:00 America/New_York,2006-03-02,2026-12-02,5332,fresh,,2026-12-02,2026-11-27,spot_fx,CHF/AUD,ohlc,2006-03-02,2026-12-02,5332
+AUDCNH,FX Asia/EM,AUD/CNH,Dukascopy BID hourly -> 17:00 America/New_York,2024-05-09,2026-12-02,659,fresh,,2026-12-02,2026-11-27,spot_fx,CNH/AUD,ohlc,2024-05-09,2026-12-02,659
+AUDJPY,FX G10,AUD/JPY,Dukascopy BID hourly -> 17:00 America/New_York,2003-12-01,2026-12-02,5966,fresh,,2026-12-02,2026-11-27,spot_fx,JPY/AUD,ohlc,2003-12-01,2026-12-02,5966
+AUDNOK,FX G10,AUDNOK,Dukascopy BID hourly -> 17:00 America/New_York,2024-04-25,2026-12-02,640,fresh,,2026-12-02,2026-11-27,spot_fx,NOK/AUD,ohlc,2024-04-25,2026-12-02,640
+AUDNZD,FX G10,AUD/NZD,Dukascopy BID hourly -> 17:00 America/New_York,2006-12-13,2026-12-02,4900,fresh,,2026-12-02,2026-11-27,spot_fx,NZD/AUD,ohlc,2006-12-13,2026-12-02,4900
+AUDSEK,FX G10,AUDSEK,Dukascopy BID hourly -> 17:00 America/New_York,2024-04-25,2026-12-02,654,fresh,,2026-12-02,2026-11-27,spot_fx,SEK/AUD,ohlc,2024-04-25,2026-12-02,654
+AUDSGD,FX Asia/EM,AUD/SGD,Dukascopy BID hourly -> 17:00 America/New_York,2007-03-14,2026-12-02,4958,fresh,,2026-12-02,2026-11-27,spot_fx,SGD/AUD,ohlc,2007-03-14,2026-12-02,4958
+AUDUSD,FX G10,AUD/USD,Dukascopy BID hourly -> 17:00 America/New_York,2003-08-04,2026-12-02,6003,fresh,,2026-12-02,2026-11-27,spot_fx,USD/AUD,ohlc,2003-08-04,2026-12-02,6003
+BOVESPA,Indices,Bovespa,Yahoo chart | ^BVSP exchange daily OHLC,2000-01-03,2026-12-02,6670,fresh,,2026-12-02,2026-11-27,index,index points,ohlc,2000-01-03,2026-12-02,6670
+BRENT,Commodities,Brent Crude,Yahoo chart | BZ=F exchange daily OHLC,2007-07-30,2026-12-02,4658,fresh,,2026-12-02,2026-11-27,continuous_front_future,USD/bbl,ohlc,2007-07-30,2026-12-02,4658
+BRENT_SPOT,Commodities,"Brent Europe FOB spot, USD/barrel","EIA RBRTE, Brent Europe FOB spot, USD/barrel, daily physical spot assessment; close only",2000-01-04,2026-12-01,6521,stale,"Only observed daily closes are available. ATR, candle patterns and intrabar trade outcomes require a true OHLC range.; observed 2026-12-01, expected weekday 2026-12-02 (holidays can also explain gaps)",2026-12-02,2026-11-27,spot_fixing,USD/bbl,close-only,2000-01-04,2026-12-01,6521
+CADCHF,FX G10,CAD/CHF,Dukascopy BID hourly -> 17:00 America/New_York,2006-01-03,2026-12-02,5363,fresh,,2026-12-02,2026-11-27,spot_fx,CHF/CAD,ohlc,2006-01-03,2026-12-02,5363
+CADJPY,FX G10,CAD/JPY,Dukascopy BID hourly -> 17:00 America/New_York,2004-10-26,2026-12-02,5484,fresh,,2026-12-02,2026-11-27,spot_fx,JPY/CAD,ohlc,2004-10-26,2026-12-02,5484
+CADNOK,FX G10,CADNOK,Dukascopy BID hourly -> 17:00 America/New_York,2024-05-16,2026-12-02,619,fresh,,2026-12-02,2026-11-27,spot_fx,NOK/CAD,ohlc,2024-05-16,2026-12-02,619
+CADSEK,FX G10,CADSEK,Dukascopy BID hourly -> 17:00 America/New_York,2024-05-16,2026-12-02,638,fresh,,2026-12-02,2026-11-27,spot_fx,SEK/CAD,ohlc,2024-05-16,2026-12-02,638
+CHFJPY,FX G10,CHF/JPY,Dukascopy BID hourly -> 17:00 America/New_York,2003-08-04,2026-12-02,6040,fresh,,2026-12-02,2026-11-27,spot_fx,JPY/CHF,ohlc,2003-08-04,2026-12-02,6040
+CHFNOK,FX G10,CHFNOK,Dukascopy BID hourly -> 17:00 America/New_York,2024-05-16,2026-12-02,620,fresh,,2026-12-02,2026-11-27,spot_fx,NOK/CHF,ohlc,2024-05-16,2026-12-02,620
+CHFSEK,FX G10,CHFSEK,Dukascopy BID hourly -> 17:00 America/New_York,2024-05-16,2026-12-02,636,fresh,,2026-12-02,2026-11-27,spot_fx,SEK/CHF,ohlc,2024-05-16,2026-12-02,636
+COPPER,Commodities,Copper,Yahoo chart | HG=F exchange daily OHLC,2000-08-30,2026-12-02,6167,fresh,,2026-12-02,2026-11-27,continuous_front_future,USD/lb,ohlc,2000-08-30,2026-12-02,6167
+CPER,Commodities,United States Copper Index Fund,Yahoo chart | CPER exchange daily OHLC,2011-11-15,2026-12-02,3188,fresh,,2026-12-02,2026-11-27,etf,USD/share,ohlc,2011-11-15,2026-12-02,3188
+CSI300,Indices,CSI 300,Investing.com | 940801 native cash-index OHLC,2005-04-08,2026-12-03,5262,fresh,,2026-12-03,2026-11-27,index,index points,ohlc,2005-04-08,2026-12-03,5262
+DAX,Indices,DAX,Yahoo chart | ^GDAXI exchange daily OHLC,2000-01-03,2026-12-02,6837,fresh,,2026-12-02,2026-11-27,index,index points,ohlc,2000-01-03,2026-12-02,6837
+DE10Y,Rates,DE10Y,"Investing.com benchmark yield OHLC, id 23693, bp",2012-10-24,2026-12-02,3606,fresh,,2026-12-02,2026-11-27,yield,bp,ohlc,2012-10-24,2026-12-02,3606
+DE2Y,Rates,DE2Y,"Investing.com benchmark yield OHLC, id 23685, bp",2012-04-06,2026-12-02,3587,fresh,,2026-12-02,2026-11-27,yield,bp,ohlc,2012-04-06,2026-12-02,3587
+DXY,FX G10,DXY (Dollar Index),Yahoo chart | DX-Y.NYB exchange daily OHLC,2000-01-03,2026-12-02,6793,fresh,,2026-12-02,2026-11-27,index,index points,ohlc,2000-01-03,2026-12-02,6793
+EU10Y,Rates,Euro area AAA 10Y zero-coupon yield,"ECB YC.B.U2.EUR.4F.G_N_A.SV_C_YM.SR_10Y, euro-area AAA continuously compounded spot yield in bp; close only",2004-09-06,2026-12-02,5687,stale,"Only observed daily closes are available. ATR, candle patterns and intrabar trade outcomes require a true OHLC range.; observed 2026-12-02, expected weekday 2026-12-03 (holidays can also explain gaps)",2026-12-03,2026-11-27,fitted_yield,bp,close-only,2004-09-06,2026-12-02,5687
+EU2Y,Rates,Euro area AAA 2Y zero-coupon yield,"ECB YC.B.U2.EUR.4F.G_N_A.SV_C_YM.SR_2Y, euro-area AAA continuously compounded spot yield in bp; close only",2004-09-06,2026-12-02,5687,stale,"Only observed daily closes are available. ATR, candle patterns and intrabar trade outcomes require a true OHLC range.; observed 2026-12-02, expected weekday 2026-12-03 (holidays can also explain gaps)",2026-12-03,2026-11-27,fitted_yield,bp,close-only,2004-09-06,2026-12-02,5687
+EURAUD,FX G10,EUR/AUD,Dukascopy BID hourly -> 17:00 America/New_York,2005-10-11,2026-12-02,5120,fresh,,2026-12-02,2026-11-27,spot_fx,AUD/EUR,ohlc,2005-10-11,2026-12-02,5120
+EURBRL,FX Asia/EM,EUR/BRL,Yahoo chart 60m -> 17:00 America/New_York,2026-12-01,2026-12-02,2,fresh,,2026-12-02,2026-11-27,spot_fx,BRL/EUR,ohlc,2026-12-01,2026-12-02,2
+EURCAD,FX G10,EUR/CAD,Dukascopy BID hourly -> 17:00 America/New_York,2004-10-26,2026-12-02,5658,fresh,,2026-12-02,2026-11-27,spot_fx,CAD/EUR,ohlc,2004-10-26,2026-12-02,5658
+EURCHF,FX G10,EUR/CHF,Dukascopy BID hourly -> 17:00 America/New_York,2003-08-04,2026-12-02,6051,fresh,,2026-12-02,2026-11-27,spot_fx,CHF/EUR,ohlc,2003-08-04,2026-12-02,6051
+EURCNH,FX Asia/EM,EUR/CNH,Dukascopy BID hourly -> 17:00 America/New_York,2024-05-16,2026-12-02,651,fresh,,2026-12-02,2026-11-27,spot_fx,CNH/EUR,ohlc,2024-05-16,2026-12-02,651
+EURGBP,FX G10,EUR/GBP,Dukascopy BID hourly -> 17:00 America/New_York,2003-08-04,2026-12-02,6049,fresh,,2026-12-02,2026-11-27,spot_fx,GBP/EUR,ohlc,2003-08-04,2026-12-02,6049
+EURHUF,FX Asia/EM,EUR/HUF,Yahoo chart 60m -> 17:00 America/New_York,2024-12-04,2026-12-02,409,fresh,native Dukascopy path ends 2017-10-06; using continuous single-source Yahoo history,2026-12-02,2026-11-27,spot_fx,HUF/EUR,ohlc,2024-12-04,2026-12-02,409
+EURINR,FX Asia/EM,EUR/INR,Yahoo chart 60m -> 17:00 America/New_York,2024-12-04,2026-05-05,48,stale,"observed 2026-05-05, expected weekday 2026-12-02 (holidays can also explain gaps)",2026-12-02,2026-05-01,spot_fx,INR/EUR,ohlc,2024-12-04,2026-05-05,48
+EURJPY,FX G10,EUR/JPY,Dukascopy BID hourly -> 17:00 America/New_York,2003-08-04,2026-12-02,6051,fresh,,2026-12-02,2026-11-27,spot_fx,JPY/EUR,ohlc,2003-08-04,2026-12-02,6051
+EURKRW,FX Asia/EM,EUR/KRW,Yahoo chart 60m -> 17:00 America/New_York,2024-12-04,2026-12-01,193,stale,"observed 2026-12-01, expected weekday 2026-12-02 (holidays can also explain gaps)",2026-12-02,2026-11-27,spot_fx,KRW/EUR,ohlc,2024-12-04,2026-12-01,193
+EURMXN,FX Asia/EM,EUR/MXN,Dukascopy BID hourly -> 17:00 America/New_York,2007-03-14,2026-12-02,2728,fresh,,2026-12-02,2026-11-27,spot_fx,MXN/EUR,ohlc,2007-03-14,2026-12-02,2728
+EURNOK,FX G10,EUR/NOK,Dukascopy BID hourly -> 17:00 America/New_York,2004-10-26,2026-12-02,4364,fresh,,2026-12-02,2026-11-27,spot_fx,NOK/EUR,ohlc,2004-10-26,2026-12-02,4364
+EURNZD,FX G10,EUR/NZD,Dukascopy BID hourly -> 17:00 America/New_York,2006-01-03,2026-12-02,5369,fresh,,2026-12-02,2026-11-27,spot_fx,NZD/EUR,ohlc,2006-01-03,2026-12-02,5369
+EURSEK,FX G10,EUR/SEK,Dukascopy BID hourly -> 17:00 America/New_York,2004-10-28,2026-12-02,5685,fresh,,2026-12-02,2026-11-27,spot_fx,SEK/EUR,ohlc,2004-10-28,2026-12-02,5685
+EURSGD,FX Asia/EM,EUR/SGD,Dukascopy BID hourly -> 17:00 America/New_York,2007-03-14,2026-12-02,5022,fresh,,2026-12-02,2026-11-27,spot_fx,SGD/EUR,ohlc,2007-03-14,2026-12-02,5022
+EURUSD,FX G10,EUR/USD,Dukascopy BID hourly -> 17:00 America/New_York,2003-05-05,2026-12-02,6115,fresh,,2026-12-02,2026-11-27,spot_fx,USD/EUR,ohlc,2003-05-05,2026-12-02,6115
+EURZAR,FX Asia/EM,EUR/ZAR,Dukascopy BID hourly -> 17:00 America/New_York,2007-03-14,2026-12-02,2648,fresh,,2026-12-02,2026-11-27,spot_fx,ZAR/EUR,ohlc,2007-03-14,2026-12-02,2648
+EWZ,Indices,EWZ (Brazil ETF),Yahoo chart | EWZ exchange daily OHLC,2000-07-14,2026-12-02,6537,fresh,,2026-12-02,2026-11-27,etf,USD/share,ohlc,2000-07-14,2026-12-02,6537
+FTSE,Indices,FTSE 100,Yahoo chart | ^FTSE exchange daily OHLC,2000-01-04,2026-12-02,6801,fresh,,2026-12-02,2026-11-27,index,index points,ohlc,2000-01-04,2026-12-02,6801
+FTXIN9,Indices,FTSE China A50,Investing.com | 28930 native cash-index OHLC,2004-03-05,2026-12-03,5508,fresh,,2026-12-03,2026-11-27,index,index points,ohlc,2004-03-05,2026-12-03,5508
+GBPAUD,FX G10,GBP/AUD,Dukascopy BID hourly -> 17:00 America/New_York,2006-03-23,2026-12-02,5313,fresh,,2026-12-02,2026-11-27,spot_fx,AUD/GBP,ohlc,2006-03-23,2026-12-02,5313
+GBPCAD,FX G10,GBP/CAD,Dukascopy BID hourly -> 17:00 America/New_York,2010-10-04,2026-12-02,4123,fresh,,2026-12-02,2026-11-27,spot_fx,CAD/GBP,ohlc,2010-10-04,2026-12-02,4123
+GBPCHF,FX G10,GBP/CHF,Dukascopy BID hourly -> 17:00 America/New_York,2003-08-18,2026-12-02,6037,fresh,,2026-12-02,2026-11-27,spot_fx,CHF/GBP,ohlc,2003-08-18,2026-12-02,6037
+GBPJPY,FX G10,GBP/JPY,Dukascopy BID hourly -> 17:00 America/New_York,2003-08-04,2026-12-02,4747,fresh,,2026-12-02,2026-11-27,spot_fx,JPY/GBP,ohlc,2003-08-04,2026-12-02,4747
+GBPNOK,FX G10,GBPNOK,Dukascopy BID hourly -> 17:00 America/New_York,2024-05-16,2026-12-02,614,fresh,,2026-12-02,2026-11-27,spot_fx,NOK/GBP,ohlc,2024-05-16,2026-12-02,614
+GBPNZD,FX G10,GBP/NZD,Dukascopy BID hourly -> 17:00 America/New_York,2006-01-03,2026-12-02,5114,fresh,,2026-12-02,2026-11-27,spot_fx,NZD/GBP,ohlc,2006-01-03,2026-12-02,5114
+GBPSEK,FX G10,GBPSEK,Dukascopy BID hourly -> 17:00 America/New_York,2024-05-16,2026-12-02,634,fresh,,2026-12-02,2026-11-27,spot_fx,SEK/GBP,ohlc,2024-05-16,2026-12-02,634
+GBPSGD,FX Asia/EM,GBP/SGD,Dukascopy BID hourly -> 17:00 America/New_York,2024-05-16,2026-12-02,645,fresh,,2026-12-02,2026-11-27,spot_fx,SGD/GBP,ohlc,2024-05-16,2026-12-02,645
+GBPUSD,FX G10,GBP/USD,Dukascopy BID hourly -> 17:00 America/New_York,2003-05-05,2026-12-02,6112,fresh,,2026-12-02,2026-11-27,spot_fx,USD/GBP,ohlc,2003-05-05,2026-12-02,6112
+GBPZAR,FX Asia/EM,GBP/ZAR,Dukascopy BID hourly -> 17:00 America/New_York,2024-05-16,2026-12-02,634,fresh,,2026-12-02,2026-11-27,spot_fx,ZAR/GBP,ohlc,2024-05-16,2026-12-02,634
+GLD,Metals,GLD (Gold ETF),Yahoo chart | GLD exchange daily OHLC,2004-11-18,2026-12-02,5544,fresh,,2026-12-02,2026-11-27,etf,USD/share,ohlc,2004-11-18,2026-12-02,5544
+GOLD_FUT,Commodities,GOLD futures,Yahoo chart | GC=F exchange daily OHLC,2000-08-31,2026-12-02,5398,fresh,,2026-12-02,2026-11-27,continuous_front_future,USD/troy oz,ohlc,2000-08-31,2026-12-02,5398
+HSCEI,Indices,HSCEI (H-shares),Yahoo chart | ^HSCE exchange daily OHLC; last cash quote verified vs same-date Investing close,2000-01-03,2026-12-03,6634,fresh,,2026-12-03,2026-11-27,index,index points,ohlc,2000-01-03,2026-12-03,6634
+HSI,Indices,Hang Seng,Yahoo chart | ^HSI exchange daily OHLC; last cash quote verified vs same-date Investing close,2000-01-03,2026-12-03,6634,fresh,,2026-12-03,2026-11-27,index,index points,ohlc,2000-01-03,2026-12-03,6634
+HSTECH,Indices,HS TECH,Investing.com | 1164092 native cash-index OHLC,2020-07-27,2026-12-03,1565,fresh,,2026-12-03,2026-11-27,index,index points,ohlc,2020-07-27,2026-12-03,1565
+JP10Y,Rates,JP 10Y Yield,"Investing.com benchmark yield OHLC, id 23901, bp",2006-02-07,2026-12-03,5083,fresh,,2026-12-03,2026-11-27,yield,bp,ohlc,2006-02-07,2026-12-03,5083
+KOSPI,Indices,KOSPI,Yahoo chart | ^KS11 exchange daily OHLC; last cash quote verified vs same-date Investing close,2000-01-04,2026-12-03,6627,fresh,,2026-12-03,2026-11-27,index,index points,ohlc,2000-01-04,2026-12-03,6627
+MOVE,Indices,MOVE,Investing.com | 1164091 native cash-index OHLC,2026-09-29,2026-12-02,44,fresh,,2026-12-02,2026-11-27,volatility_index,index points,ohlc,2002-11-13,2026-12-02,5960
+N225,Indices,Nikkei 225,Yahoo chart | ^N225 exchange daily OHLC; last cash quote verified vs same-date Investing close,2000-01-04,2026-12-03,6591,fresh,,2026-12-03,2026-11-27,index,index points,ohlc,2000-01-04,2026-12-03,6591
+NATGAS,Commodities,Natural Gas,Yahoo chart | NG=F exchange daily OHLC,2000-08-30,2026-12-02,6562,fresh,,2026-12-02,2026-11-27,continuous_front_future,USD/MMBtu,ohlc,2000-08-30,2026-12-02,6562
+NATGAS_SPOT,Commodities,"Henry Hub natural gas spot, USD/MMBtu","EIA RNGWHHD, Henry Hub natural gas spot, USD/MMBtu, daily physical spot assessment; close only",2000-01-10,2026-12-01,5446,stale,"Only observed daily closes are available. ATR, candle patterns and intrabar trade outcomes require a true OHLC range.; observed 2026-12-01, expected weekday 2026-12-02 (holidays can also explain gaps)",2026-12-02,2026-11-27,spot_fixing,USD/MMBtu,close-only,2000-01-10,2026-12-01,5446
+NDX,Indices,Nasdaq 100,Yahoo chart | ^NDX exchange daily OHLC,2000-01-03,2026-12-02,6770,fresh,,2026-12-02,2026-11-27,index,index points,ohlc,2000-01-03,2026-12-02,6770
+NIFTY,Indices,Nifty 50,Yahoo chart | ^NSEI exchange daily OHLC,2007-09-17,2026-12-03,4712,fresh,,2026-12-03,2026-11-27,index,index points,ohlc,2007-09-17,2026-12-03,4712
+NOKJPY,FX G10,NOK/JPY,Dukascopy BID hourly -> 17:00 America/New_York,2024-05-16,2026-12-02,613,fresh,,2026-12-02,2026-11-27,spot_fx,JPY/NOK,ohlc,2024-05-16,2026-12-02,613
+NOKSEK,FX G10,NOK/SEK,Dukascopy BID hourly -> 17:00 America/New_York,2024-05-16,2026-12-02,616,fresh,,2026-12-02,2026-11-27,spot_fx,SEK/NOK,ohlc,2024-05-16,2026-12-02,616
+NZDCAD,FX G10,NZD/CAD,Dukascopy BID hourly -> 17:00 America/New_York,2006-01-03,2026-12-02,5374,fresh,,2026-12-02,2026-11-27,spot_fx,CAD/NZD,ohlc,2006-01-03,2026-12-02,5374
+NZDCHF,FX G10,NZD/CHF,Dukascopy BID hourly -> 17:00 America/New_York,2006-01-03,2026-12-02,5370,fresh,,2026-12-02,2026-11-27,spot_fx,CHF/NZD,ohlc,2006-01-03,2026-12-02,5370
+NZDJPY,FX G10,NZD/JPY,Dukascopy BID hourly -> 17:00 America/New_York,2006-01-03,2026-12-02,5378,fresh,,2026-12-02,2026-11-27,spot_fx,JPY/NZD,ohlc,2006-01-03,2026-12-02,5378
+NZDNOK,FX G10,NZDNOK,Dukascopy BID hourly -> 17:00 America/New_York,2024-05-16,2026-12-02,621,fresh,,2026-12-02,2026-11-27,spot_fx,NOK/NZD,ohlc,2024-05-16,2026-12-02,621
+NZDSEK,FX G10,NZDSEK,Dukascopy BID hourly -> 17:00 America/New_York,2024-05-16,2026-12-02,623,fresh,,2026-12-02,2026-11-27,spot_fx,SEK/NZD,ohlc,2024-05-16,2026-12-02,623
+NZDUSD,FX G10,NZD/USD,Dukascopy BID hourly -> 17:00 America/New_York,2003-08-04,2026-12-02,4742,fresh,,2026-12-02,2026-11-27,spot_fx,USD/NZD,ohlc,2003-08-04,2026-12-02,4742
+OVX,Indices,OVX,Yahoo chart | ^OVX exchange daily OHLC,2008-07-16,2026-12-02,4609,fresh,,2026-12-02,2026-11-27,volatility_index,index points,ohlc,2008-07-16,2026-12-02,4609
+RTY,Indices,Russell 2000,Yahoo chart | ^RUT exchange daily OHLC,2000-01-03,2026-12-02,6770,fresh,,2026-12-02,2026-11-27,index,index points,ohlc,2000-01-03,2026-12-02,6770
+SEKJPY,FX G10,SEK/JPY,Dukascopy BID hourly -> 17:00 America/New_York,2024-05-16,2026-12-02,623,fresh,,2026-12-02,2026-11-27,spot_fx,JPY/SEK,ohlc,2024-05-16,2026-12-02,623
+SET,Indices,SET Index,Investing.com | 38015 native cash-index OHLC,2000-01-04,2026-12-03,6571,fresh,,2026-12-03,2026-11-27,index,index points,ohlc,2000-01-04,2026-12-03,6571
+SGDCNH,FX Asia/EM,SGD/CNH,Dukascopy BID hourly -> 17:00 America/New_York,2024-09-18,2026-12-02,564,fresh,,2026-12-02,2026-11-27,spot_fx,CNH/SGD,ohlc,2024-09-18,2026-12-02,564
+SGDJPY,FX Asia/EM,SGD/JPY,Dukascopy BID hourly -> 17:00 America/New_York,2007-03-14,2026-12-02,5048,fresh,,2026-12-02,2026-11-27,spot_fx,JPY/SGD,ohlc,2007-03-14,2026-12-02,5048
+SILVER_FUT,Commodities,SILVER futures,Yahoo chart | SI=F exchange daily OHLC,2000-08-30,2026-12-02,4667,fresh,,2026-12-02,2026-11-27,continuous_front_future,USD/troy oz,ohlc,2000-08-30,2026-12-02,4667
+SPX,Indices,S&P 500,Yahoo chart | ^GSPC exchange daily OHLC,2000-01-03,2026-12-02,6770,fresh,,2026-12-02,2026-11-27,index,index points,ohlc,2000-01-03,2026-12-02,6770
+STI,Indices,STI (Singapore),Yahoo chart | ^STI exchange daily OHLC; last cash quote verified vs same-date Investing close,2000-01-03,2026-12-03,6736,fresh,,2026-12-03,2026-11-27,index,index points,ohlc,2000-01-03,2026-12-03,6736
+SX5E,Indices,Euro Stoxx 50,Yahoo chart | ^STOXX50E exchange daily OHLC,2007-03-30,2026-12-02,4926,fresh,,2026-12-02,2026-11-27,index,index points,ohlc,2007-03-30,2026-12-02,4926
+TAIEX,Indices,TAIEX,Yahoo chart | ^TWII exchange daily OHLC; last cash quote verified vs same-date Investing close,2000-01-04,2026-12-03,6600,fresh,,2026-12-03,2026-11-27,index,index points,ohlc,2000-01-04,2026-12-03,6600
+TLT,Rates,TLT (20Y+ Treasury),Yahoo chart | TLT exchange daily OHLC,2002-07-30,2026-12-02,6126,fresh,,2026-12-02,2026-11-27,etf,USD/share,ohlc,2002-07-30,2026-12-02,6126
+UK10Y,Rates,UK 10Y Yield,"Investing.com benchmark yield OHLC, id 23673, bp",2012-08-27,2026-12-02,2744,fresh,,2026-12-02,2026-11-27,yield,bp,ohlc,2012-08-27,2026-12-02,2744
+US10Y,Rates,US 10Y Yield,"Investing.com benchmark yield OHLC, id 23705, bp",2000-01-04,2026-12-02,6540,fresh,,2026-12-02,2026-11-27,yield,bp,ohlc,2000-01-04,2026-12-02,6540
+US2Y,Rates,US 2Y Yield,"Investing.com benchmark yield OHLC, id 23701, bp",2012-10-26,2026-12-02,3506,fresh,,2026-12-02,2026-11-27,yield,bp,ohlc,2012-10-26,2026-12-02,3506
+US2Y10Y,Rates,US 2Y-10Y Spread,"US Treasury same-date par curve 10 yr minus 2 yr, bp; close only",2000-01-03,2026-12-02,6732,fresh,"Only observed daily closes are available. ATR, candle patterns and intrabar trade outcomes require a true OHLC range.",2026-12-02,2026-11-27,curve_spread,bp,close-only,2000-01-03,2026-12-02,6732
+US2Y30Y,Rates,US 2Y-30Y Spread,"US Treasury same-date par curve 30 yr minus 2 yr, bp; close only",2000-01-03,2026-12-02,5738,fresh,"Only observed daily closes are available. ATR, candle patterns and intrabar trade outcomes require a true OHLC range.",2026-12-02,2026-11-27,curve_spread,bp,close-only,2000-01-03,2026-12-02,5738
+US30Y,Rates,US 30Y Yield,"Investing.com benchmark yield OHLC, id 23706, bp",2000-01-03,2026-12-02,6555,fresh,,2026-12-02,2026-11-27,yield,bp,ohlc,2000-01-03,2026-12-02,6555
+US5Y,Rates,US 5Y Yield,"Investing.com benchmark yield OHLC, id 23703, bp",2000-01-04,2026-12-02,6372,fresh,,2026-12-02,2026-11-27,yield,bp,ohlc,2000-01-04,2026-12-02,6372
+US5Y30Y,Rates,US 5Y-30Y Spread,"US Treasury same-date par curve 30 yr minus 5 yr, bp; close only",2000-01-03,2026-12-02,5738,fresh,"Only observed daily closes are available. ATR, candle patterns and intrabar trade outcomes require a true OHLC range.",2026-12-02,2026-11-27,curve_spread,bp,close-only,2000-01-03,2026-12-02,5738
+USDBRL,FX Asia/EM,USD/BRL,Yahoo chart 60m -> 17:00 America/New_York,2026-12-02,2026-12-02,1,fresh,native Dukascopy path ends 2012-12-27; using continuous single-source Yahoo history,2026-12-02,2026-11-27,spot_fx,BRL/USD,ohlc,2026-12-02,2026-12-02,1
+USDCAD,FX G10,USD/CAD,Dukascopy BID hourly -> 17:00 America/New_York,2003-08-04,2026-12-02,6048,fresh,,2026-12-02,2026-11-27,spot_fx,CAD/USD,ohlc,2003-08-04,2026-12-02,6048
+USDCHF,FX G10,USD/CHF,Dukascopy BID hourly -> 17:00 America/New_York,2003-05-05,2026-12-02,6115,fresh,,2026-12-02,2026-11-27,spot_fx,CHF/USD,ohlc,2003-05-05,2026-12-02,6115
+USDCNH,FX Asia/EM,USD/CNH,Dukascopy BID hourly -> 17:00 America/New_York,2014-04-23,2026-12-02,3027,fresh,,2026-12-02,2026-11-27,spot_fx,CNH/USD,ohlc,2014-04-23,2026-12-02,3027
+USDCNY,FX Asia/EM,USDCNY,Yahoo chart 60m -> 17:00 America/New_York,2026-01-29,2026-12-01,22,stale,"observed 2026-12-01, expected weekday 2026-12-02 (holidays can also explain gaps)",2026-12-02,2026-11-27,spot_fx,CNY/USD,ohlc,2026-01-29,2026-12-01,22
+USDHKD,FX Asia/EM,USDHKD,Dukascopy BID hourly -> 17:00 America/New_York,2007-03-14,2026-12-02,4969,fresh,,2026-12-02,2026-11-27,spot_fx,HKD/USD,ohlc,2007-03-14,2026-12-02,4969
+USDHUF,FX Asia/EM,USD/HUF,Yahoo chart 60m -> 17:00 America/New_York,2024-12-04,2026-12-02,410,fresh,native Dukascopy path ends 2017-10-09; using continuous single-source Yahoo history,2026-12-02,2026-11-27,spot_fx,HUF/USD,ohlc,2024-12-04,2026-12-02,410
+USDIDR,FX Asia/EM,USD/IDR,Yahoo chart 60m -> 17:00 America/New_York,,,0,unavailable,Neither native Dukascopy nor Yahoo 60m supplied a complete 24-hour NY-roll session with usable OHLC,2026-12-02,2026-11-27,spot_fx,IDR/USD,unavailable,,,0
+USDINR,FX Asia/EM,USD/INR,Yahoo chart 60m -> 17:00 America/New_York,2024-12-10,2026-03-06,23,stale,"observed 2026-03-06, expected weekday 2026-12-02 (holidays can also explain gaps)",2026-12-02,2026-03-06,spot_fx,INR/USD,ohlc,2024-12-10,2026-03-06,23
+USDJPY,FX G10,USD/JPY,Dukascopy BID hourly -> 17:00 America/New_York,2003-05-05,2026-12-02,5891,fresh,,2026-12-02,2026-11-27,spot_fx,JPY/USD,ohlc,2003-05-05,2026-12-02,5891
+USDKRW,FX Asia/EM,USD/KRW,Yahoo chart 60m -> 17:00 America/New_York,2024-12-04,2026-12-01,174,stale,"observed 2026-12-01, expected weekday 2026-12-02 (holidays can also explain gaps)",2026-12-02,2026-11-27,spot_fx,KRW/USD,ohlc,2024-12-04,2026-12-01,174
+USDMXN,FX Asia/EM,USD/MXN,Dukascopy BID hourly -> 17:00 America/New_York,2007-03-20,2026-12-02,4506,fresh,,2026-12-02,2026-11-27,spot_fx,MXN/USD,ohlc,2007-03-20,2026-12-02,4506
+USDMYR,FX Asia/EM,USDMYR,Yahoo chart 60m -> 17:00 America/New_York,,,0,unavailable,Neither native Dukascopy nor Yahoo 60m supplied a complete 24-hour NY-roll session with usable OHLC,2026-12-02,2026-11-27,spot_fx,MYR/USD,unavailable,,,0
+USDNOK,FX G10,USD/NOK,Dukascopy BID hourly -> 17:00 America/New_York,2003-08-04,2026-12-02,5981,fresh,,2026-12-02,2026-11-27,spot_fx,NOK/USD,ohlc,2003-08-04,2026-12-02,5981
+USDPHP,FX Asia/EM,USD/PHP,Yahoo chart 60m -> 17:00 America/New_York,2024-12-04,2026-08-27,159,stale,"observed 2026-08-27, expected weekday 2026-12-02 (holidays can also explain gaps)",2026-12-02,2026-08-21,spot_fx,PHP/USD,ohlc,2024-12-04,2026-08-27,159
+USDSEK,FX G10,USD/SEK,Dukascopy BID hourly -> 17:00 America/New_York,2003-08-04,2026-12-02,5997,fresh,,2026-12-02,2026-11-27,spot_fx,SEK/USD,ohlc,2003-08-04,2026-12-02,5997
+USDSGD,FX Asia/EM,USD/SGD,Dukascopy BID hourly -> 17:00 America/New_York,2004-11-17,2026-12-02,5685,fresh,,2026-12-02,2026-11-27,spot_fx,SGD/USD,ohlc,2004-11-17,2026-12-02,5685
+USDTHB,FX Asia/EM,USD/THB,Yahoo chart 60m -> 17:00 America/New_York,2024-12-04,2026-12-01,367,stale,"native Dukascopy path ends 2017-09-28; using continuous single-source Yahoo history; observed 2026-12-01, expected weekday 2026-12-02 (holidays can also explain gaps)",2026-12-02,2026-11-27,spot_fx,THB/USD,ohlc,2024-12-04,2026-12-01,367
+USDTRY,FX Asia/EM,USD/TRY,Dukascopy BID hourly -> 17:00 America/New_York,2010-01-04,2026-12-02,3440,fresh,,2026-12-02,2026-11-27,spot_fx,TRY/USD,ohlc,2010-01-04,2026-12-02,3440
+USDTWD,FX Asia/EM,USD/TWD,Yahoo chart 60m -> 17:00 America/New_York,2024-12-04,2026-12-01,302,stale,"observed 2026-12-01, expected weekday 2026-12-02 (holidays can also explain gaps)",2026-12-02,2026-11-27,spot_fx,TWD/USD,ohlc,2024-12-04,2026-12-01,302
+USDZAR,FX Asia/EM,USD/ZAR,Dukascopy BID hourly -> 17:00 America/New_York,2004-11-19,2026-12-02,5500,fresh,,2026-12-02,2026-11-27,spot_fx,ZAR/USD,ohlc,2004-11-19,2026-12-02,5500
+USO,Commodities,USO (Oil ETF),Yahoo chart | USO exchange daily OHLC,2006-04-10,2026-12-02,5195,fresh,,2026-12-02,2026-11-27,etf,USD/share,ohlc,2006-04-10,2026-12-02,5195
+VIX,Indices,VIX,Yahoo chart | ^VIX exchange daily OHLC,2000-01-03,2026-12-02,6772,fresh,,2026-12-02,2026-11-27,volatility_index,index points,ohlc,2000-01-03,2026-12-02,6772
+VXN,Indices,VXN,Yahoo chart | ^VXN exchange daily OHLC,2001-01-23,2026-12-02,6499,fresh,,2026-12-02,2026-11-27,volatility_index,index points,ohlc,2001-01-23,2026-12-02,6499
+WTI,Commodities,WTI Crude,Yahoo chart | CL=F exchange daily OHLC,2000-08-23,2026-12-02,6591,fresh,,2026-12-02,2026-11-27,continuous_front_future,USD/bbl,ohlc,2000-08-23,2026-12-02,6591
+WTI_SPOT,Commodities,"Cushing WTI spot, USD/barrel","EIA RWTC, Cushing WTI spot, USD/barrel, daily physical spot assessment; close only",2000-01-04,2026-12-01,6371,stale,"Only observed daily closes are available. ATR, candle patterns and intrabar trade outcomes require a true OHLC range.; observed 2026-12-01, expected weekday 2026-12-02 (holidays can also explain gaps)",2026-12-02,2026-11-27,spot_fixing,USD/bbl,close-only,2000-01-04,2026-12-01,6371
+XAGUSD,Metals,Silver,Investing.com native OTC spot metal daily OHLC,2000-01-03,2026-12-02,6957,fresh,,2026-12-02,2026-11-27,spot_metal,USD/troy oz,ohlc,2000-01-03,2026-12-02,6957
+XAUUSD,Metals,Gold,Investing.com native OTC spot metal daily OHLC,2000-01-03,2026-12-02,6983,fresh,,2026-12-02,2026-11-27,spot_metal,USD/troy oz,ohlc,2000-01-03,2026-12-02,6983
