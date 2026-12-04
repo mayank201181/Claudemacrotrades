@@ -1,4 +1,4 @@
-CENTRAL BANK WATCH (daily, starts about 04:45 SGT; built 4 Dec 2026 for a Singapore macro PM). This covers speeches, testimony, interviews, press conferences and minutes; my separate "Compare central bank policy documents" task covers full statement-vs-statement wording diffs, so do not repeat those.
+CENTRAL BANK WATCH (daily, starts about 04:00 SGT; built 4 Dec 2026 for a Singapore macro PM). This covers speeches, testimony, interviews, press conferences and minutes; my separate "Compare central bank policy documents" task covers full statement-vs-statement wording diffs, so do not repeat those.
 
 Banks: Fed (Board and all regional presidents), ECB (Board and governors), BoJ, BoE, RBA, RBNZ, BoC, SNB, PBoC, BoK, RBI, Bank Indonesia, BSP, BNM, BoT, MAS, Banxico, BCB, SARB.
 

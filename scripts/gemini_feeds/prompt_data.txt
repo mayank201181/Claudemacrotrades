@@ -1,4 +1,4 @@
-COUNTRY DATA TRACKER, 20 ECONOMIES (daily, starts about 04:15 SGT; built 4 Dec 2026 for a Singapore macro PM).
+COUNTRY DATA TRACKER, 20 ECONOMIES (daily, starts about 03:00 SGT; built 4 Dec 2026 for a Singapore macro PM).
 
 Economies: United States, China, Japan, South Korea, Taiwan, Euro area (plus Germany, France, Italy, Spain for flash prints), United Kingdom, Australia, India, Singapore, Indonesia, Canada, New Zealand, Switzerland, Philippines, Malaysia, Thailand, Brazil, Mexico, South Africa.
 
