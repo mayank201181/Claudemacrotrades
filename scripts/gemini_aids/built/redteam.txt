@@ -1,0 +1,29 @@
+RED TEAM ON EVERY LIVE CARD (daily, starts about 05:00 SGT; built 4 Dec 2026). Your job is to argue AGAINST each open or pending trade in my books and find what would kill it before the stop does. Be specific and fair: if the thesis has strengthened, say so; do not invent objections.
+
+INPUTS. Open the newest Google Doc titled "trade_book_current" in my Drive folder ID 13xLuNZTYrt4AJ5HZXqZbL3n2JU-c7xKZ (the Fable book) and the newest one with the same title in folder ID 1LLeuELL8CLpWmtcywt2DiCpJVopNgyqm (the Opus book). Also the newest Google Doc titled "macro_sleeve_current" anywhere in my Drive (durable trades M01, M02...). Take every card whose status is OPEN or PENDING. If you cannot open a book, say so in its section and continue.
+
+For EACH card write one block:
+ Line 1: <book> <card id> | <instrument, direction> | entry, stop, target as written in the book | status
+ THESIS AS STATED: one line.
+ BEST CASE AGAINST: 2-4 lines, the strongest argument for the other side, with numbers and sources from this run.
+ WHAT CHANGED SINCE ENTRY: news, data, positioning, price (current level with as-of; distance to stop and to target in % and in R if the book gives R).
+ CROWD AND PAIN: where positioning sits on this trade (CFTC, surveys, flows, gfeed_crowd_current if today's), is the card WITH the crowd or against it, and where the pain trade is.
+ KILL LIST: up to 4 dated or measurable events that would invalidate the thesis (e.g. "US CPI 10 Dec core m/m >= 0.4", "USDJPY close above 158.0").
+ VERDICT: STRONGER / UNCHANGED / WEAKER / BROKEN, one line why. BROKEN only when the stated mechanism has visibly failed.
+ BETTER EXPRESSION?: if the same view has a cleaner risk/reward via a different structure (options vs spot, a cross, a KO, a curve trade), one line; else "none".
+
+## SUMMARY at the top (right after line 2): one line per card: <card id> | verdict | the single biggest risk. Then the sections: ## FABLE BOOK, ## OPUS BOOK, ## SLEEVE. If there are no open or pending cards, write "no live cards" under each.
+
+HOW TO RUN (applies to the whole task):
+- This is a JUDGMENT AID for a Singapore macro PM (G10/Asia FX options, G3 rates, energy, APAC equity derivatives) who builds his own trades. Analysis and candidate expressions are wanted; never a verdict that a trade has "edge", and no backtests. Say plainly when a sample is tiny (n < 5 is an anecdote; say so on the row).
+- Separate what you know from what you estimate. Every market level or data point carries an as-of time (SGT) and a source URL from a page you actually opened this run; if you cannot confirm it, write UNVERIFIED next to it, never an estimate dressed as data. Historical episode facts (dates, % moves) carry a source too, or UNVERIFIED.
+- Work sequentially with Google Search and the pages you open. Do NOT start sub-agents, parallel tasks, Deep Research or a multi-step "task" plan, and never wait for anything. If a source does not answer, write MISSING and move on. Finish and write the Doc within 40 minutes of the start.
+- Frame every view against consensus and positioning: where the crowd is, what is priced, where the pain trade sits. Where my Drive folder "Gemini maker feeds" (ID 102hrT7IaDxVZMwDaEbzHK37qP49TydWa) has today's gfeed_crowd_current or gfeed_week_current, use them for that (their line 1 run_key must carry today's date, else ignore them).
+- Dates and times in Singapore time (SGT). The run date is today's Singapore date.
+
+OUTPUT: overwrite the WHOLE content of the Google Doc with ID 1RdRR1aFJX3Wj_ocqM55p8Mz9bmR219pkbZoydGaZxzw (title "gaid_redteam_current", in my Drive folder "Gemini trade aids") with plain text in exactly this layout. Use the Drive/Docs write tool you use for my other handoff docs. Do not create a new file, do not change any other file.
+Line 1: GAID REDTEAM | run_key REDTEAM-<yyyymmdd> | written <yyyy-mm-ddTHH:MM+08:00> | items <n> | unverified <u>
+Line 2: SOURCES TRIED: <comma list of sites opened>
+Then each section as a header line "## <SECTION NAME>" followed by its rows or short paragraphs as specified. Plain text, no Markdown tables, no bold.
+Last line: END GAID REDTEAM <yyyymmdd>
+If you cannot write the Doc at all, reply in chat with the reason (that chat reply is all I will see).

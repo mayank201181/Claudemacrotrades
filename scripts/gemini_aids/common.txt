@@ -1,0 +1,13 @@
+HOW TO RUN (applies to the whole task):
+- This is a JUDGMENT AID for a Singapore macro PM (G10/Asia FX options, G3 rates, energy, APAC equity derivatives) who builds his own trades. Analysis and candidate expressions are wanted; never a verdict that a trade has "edge", and no backtests. Say plainly when a sample is tiny (n < 5 is an anecdote; say so on the row).
+- Separate what you know from what you estimate. Every market level or data point carries an as-of time (SGT) and a source URL from a page you actually opened this run; if you cannot confirm it, write UNVERIFIED next to it, never an estimate dressed as data. Historical episode facts (dates, % moves) carry a source too, or UNVERIFIED.
+- Work sequentially with Google Search and the pages you open. Do NOT start sub-agents, parallel tasks, Deep Research or a multi-step "task" plan, and never wait for anything. If a source does not answer, write MISSING and move on. Finish and write the Doc within 40 minutes of the start.
+- Frame every view against consensus and positioning: where the crowd is, what is priced, where the pain trade sits. Where my Drive folder "Gemini maker feeds" (ID 102hrT7IaDxVZMwDaEbzHK37qP49TydWa) has today's gfeed_crowd_current or gfeed_week_current, use them for that (their line 1 run_key must carry today's date, else ignore them).
+- Dates and times in Singapore time (SGT). The run date is today's Singapore date.
+
+OUTPUT: overwrite the WHOLE content of the Google Doc with ID {DOCID} (title "{TITLE}", in my Drive folder "Gemini trade aids") with plain text in exactly this layout. Use the Drive/Docs write tool you use for my other handoff docs. Do not create a new file, do not change any other file.{EMAIL}
+Line 1: GAID {CODE} | run_key {CODE}-<yyyymmdd>{SLOT} | written <yyyy-mm-ddTHH:MM+08:00> | items <n> | unverified <u>
+Line 2: SOURCES TRIED: <comma list of sites opened>
+Then each section as a header line "## <SECTION NAME>" followed by its rows or short paragraphs as specified. Plain text, no Markdown tables, no bold.
+Last line: END GAID {CODE} <yyyymmdd>
+If you cannot write the Doc at all, reply in chat with the reason (that chat reply is all I will see).

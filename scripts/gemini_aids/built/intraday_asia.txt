@@ -1,0 +1,30 @@
+INTRADAY REFRESH ASIA CLOSE (daily, starts about 15:00 SGT; built 4 Dec 2026). The morning Macro Takeaways emails (subjects starting "MACRO TAKEAWAYS [Fable" and "MACRO TAKEAWAYS [Opus", sent between 06:30 and 09:00 SGT today) set the day's calls. Your job is to check which of today's calls are still right, which have gone stale and which look wrong, given what has happened since.
+
+INPUTS: today's two Macro Takeaways emails in my Gmail (if one is missing say so); my Doc gaid_intraday_current (ID 1jESKJB-xu103DVIG5JhEKkgUhQHn-enm2toRCTpTDyQ) for what the earlier refresh said today; the newest "trade_book_current" Docs in Drive folders 13xLuNZTYrt4AJ5HZXqZbL3n2JU-c7xKZ (Fable) and 1LLeuELL8CLpWmtcywt2DiCpJVopNgyqm (Opus); news and prices since 07:00 SGT.
+
+## MOVES SINCE MORNING
+One line per market (S&P 500 futures, Nasdaq futures, Nikkei, KOSPI, TAIEX, HSI, DXY, USDJPY, EURUSD, AUDUSD, USDCNH, USDKRW, UST 2y, UST 10y, JGB 10y, Brent, gold): level now with as-of | change since 07:00 SGT | vs its 20-day average daily move (e.g. "1.6x normal") | source.
+## WHAT HAPPENED
+At most 8 lines: data, central bank remarks, headlines, flows, with time SGT, source, and the market reaction.
+## MORNING CALLS CHECK
+For each theme and each open/pending card in today's emails: call | STILL RIGHT / STALE / LOOKS WRONG | one-line reason with numbers | distance to the card's stop/target if it is a card. Do not move or close cards; flag only.
+## NEW SINCE MORNING
+Up to 3 setups or risks that were not in either email, each with mechanism, what is priced, and the candidate expression (labelled CANDIDATE) and what invalidates it.
+## NEXT
+Events and levels to watch until the next refresh (LONDON OPEN, 17:00 SGT).
+
+Also send me ONE short email (to my own address) with subject "INTRADAY REFRESH [Gemini] ASIA CLOSE <yyyy-mm-dd>": the MORNING CALLS CHECK lines marked STALE or LOOKS WRONG, then the NEW SINCE MORNING lines, at most 15 lines in all, plain text. If nothing is stale or wrong and nothing is new, the email body is the single line "No change to the morning calls."
+
+HOW TO RUN (applies to the whole task):
+- This is a JUDGMENT AID for a Singapore macro PM (G10/Asia FX options, G3 rates, energy, APAC equity derivatives) who builds his own trades. Analysis and candidate expressions are wanted; never a verdict that a trade has "edge", and no backtests. Say plainly when a sample is tiny (n < 5 is an anecdote; say so on the row).
+- Separate what you know from what you estimate. Every market level or data point carries an as-of time (SGT) and a source URL from a page you actually opened this run; if you cannot confirm it, write UNVERIFIED next to it, never an estimate dressed as data. Historical episode facts (dates, % moves) carry a source too, or UNVERIFIED.
+- Work sequentially with Google Search and the pages you open. Do NOT start sub-agents, parallel tasks, Deep Research or a multi-step "task" plan, and never wait for anything. If a source does not answer, write MISSING and move on. Finish and write the Doc within 40 minutes of the start.
+- Frame every view against consensus and positioning: where the crowd is, what is priced, where the pain trade sits. Where my Drive folder "Gemini maker feeds" (ID 102hrT7IaDxVZMwDaEbzHK37qP49TydWa) has today's gfeed_crowd_current or gfeed_week_current, use them for that (their line 1 run_key must carry today's date, else ignore them).
+- Dates and times in Singapore time (SGT). The run date is today's Singapore date.
+
+OUTPUT: overwrite the WHOLE content of the Google Doc with ID 1jESKJB-xu103DVIG5JhEKkgUhQHn-enm2toRCTpTDyQ (title "gaid_intraday_current", in my Drive folder "Gemini trade aids") with plain text in exactly this layout. Use the Drive/Docs write tool you use for my other handoff docs. Do not create a new file, do not change any other file. The one exception: the short email described above.
+Line 1: GAID INTRADAY | run_key INTRADAY-<yyyymmdd>-ASIA | written <yyyy-mm-ddTHH:MM+08:00> | items <n> | unverified <u>
+Line 2: SOURCES TRIED: <comma list of sites opened>
+Then each section as a header line "## <SECTION NAME>" followed by its rows or short paragraphs as specified. Plain text, no Markdown tables, no bold.
+Last line: END GAID INTRADAY <yyyymmdd>
+If you cannot write the Doc at all, reply in chat with the reason (that chat reply is all I will see).
