@@ -1221,7 +1221,10 @@ a compliance view). Details in `docs/history.md`.
     SGT (Gemini offers whole hours only), no sub-agents. Checker `trig_01GqDCSFNjqGMhNtgfnAjRym` 06:12 SGT writes
     `gfeed_check_latest` (PASS / FLAGGED / FAIL / MISSING per feed). Ids and schemas: `docs/gemini_feeds.md`. Read by both Takeaways
     through R62 point 10 (Open items 43, thread "Consolidate inputs into both Takeaways") from Mon 7 Dec. Overlapping Gemini tasks (central bank document diffs, event preview) left running. FLOWS test-run 4 Dec
-    evening. CHECK Sat 5 Dec: all five Docs carry run_key 20261205 by 06:00 and the check file landed by 06:28.
+    20:14 SGT: Doc written in about 20 min, layout right, 57 rows, 15 MISSING; many rows from press or aggregators; its
+    CFTC JPY figure was wrong (press +139,718 vs CFTC API: TFF leveraged -7,682, asset managers +90,546, 24 Nov), so the
+    FLOWS plan now takes CFTC only from the CFTC API (saved in Gemini and in the repo prompt). Watch the MISSING share in
+    the first week of check files and tighten sources per feed from the checker's NOTES. CHECK Sat 5 Dec: all five Docs carry run_key 20261205 by 06:00 and the check file landed by 06:28.
 
 45. **AI insights section (4 Dec; owner's ask, thread "Add daily AI insights section").** AI is treated as a core macro
     driver (capex, hyperscaler and semis earnings, OpenAI/Anthropic revenue and ARR, Asian supply chain, power) with the
