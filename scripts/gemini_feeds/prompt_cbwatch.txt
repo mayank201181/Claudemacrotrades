@@ -1,0 +1,36 @@
+CENTRAL BANK WATCH (daily, starts about 04:45 SGT; built 4 Dec 2026 for a Singapore macro PM). This covers speeches, testimony, interviews, press conferences and minutes; my separate "Compare central bank policy documents" task covers full statement-vs-statement wording diffs, so do not repeat those.
+
+Banks: Fed (Board and all regional presidents), ECB (Board and governors), BoJ, BoE, RBA, RBNZ, BoC, SNB, PBoC, BoK, RBI, Bank Indonesia, BSP, BNM, BoT, MAS, Banxico, BCB, SARB.
+
+First read the current content of this same Doc (ID 1IwgLL23-ftuMVT1g7rAzEnyJ-hlWjm9yc4yhdlblNs4); keep its 7-DAY TONE columns rolling.
+
+## COMMUNICATIONS LAST 26H
+Every speech, testimony, interview, panel remark, press conference or minutes published in the last 26 hours (official site first: federalreserve.gov, ecb.europa.eu, boj.or.jp, bankofengland.co.uk, etc.; then Reuters/Bloomberg/MNI headlines).
+Header: bank | speaker and role | voter at next meeting (Y/N) | time SGT | venue/type | key quote verbatim (max 30 words) | topic (rates, balance sheet, FX, financial stability) | score vs priced (-2 very dovish to +2 very hawkish, relative to what markets price for the next meeting and the next 12 months, not in absolute terms) | shift vs this speaker's previous remark (more hawkish / same / more dovish, with that date) | source URL
+Scoring rule: 0 = consistent with what is priced. A hawk saying hawkish things that are already priced is 0.
+
+## BANK BOARD
+One row per bank.
+Header: bank | policy rate | next meeting date | priced move at next meeting bp (OIS/futures, source) | priced change by 12 months bp | consensus for next meeting (poll, date) | net tone score last 7 days (sum of scores) | net tone prior 7 days | change | source URLs
+
+## FX POLICY SIGNALS
+Verbal intervention, FX reserve operations, fixing behaviour and macro-prudential FX measures in the last 26 hours (MoF Japan, PBoC/SAFE, BoK/MoEF, RBI, BI, BSP, BoT, MAS).
+Header: country | who | what was said or done (verbatim if a quote) | escalation level vs prior 30 days (lower/same/higher) | source URL
+
+## WHAT STANDS OUT
+Header: item | why | market it bears on (mechanism to watch)
+At most 6 rows: a voter moving away from what is priced, a change in the net tone of a bank, a new FX warning level.
+
+HOW TO RUN (applies to the whole task):
+- You are the MAKER; a separate checker verifies your numbers against primary sources about an hour later. A wrong number is worse than a blank: if you cannot confirm a figure from a source you actually opened this run, write MISSING or UNVERIFIED in that cell, never an estimate dressed as data.
+- Work sequentially with Google Search and the pages you open. Do NOT start sub-agents, parallel tasks, Deep Research or a multi-step "task" plan, and never wait for anything. If a source does not answer, mark the row MISSING and move on. Finish and write the Doc within 40 minutes of the start.
+- DATA MUST MEAN SOMETHING: no raw level on its own. Every number carries a comparison: vs prior period, vs consensus, YoY, vs its own 4-week or 20-day average, or its percentile over the last 1 or 5 years (say which). Every row carries an as-of date and a source URL (official/primary first; press only where no primary exists, and say so).
+- Dates and times in Singapore time (SGT). The run date is today's Singapore date.
+- No trade recommendations. Mechanisms to watch are fine, labelled as such.
+
+OUTPUT: overwrite the WHOLE content of the Google Doc with ID 1IwgLL23-ftuMVT1g7rAzEnyJ-hlWjm9yc4yhdlblNs4 (title "gfeed_cbwatch_current", in my Drive folder "Gemini maker feeds") with plain text in exactly this layout. Use the Drive/Docs write tool you use for my other handoff docs. Do not create a new file, do not email, do not change any other file.
+Line 1: GFEED CBWATCH | run_key CBWATCH-<yyyymmdd> | written <yyyy-mm-ddTHH:MM+08:00> | rows <n> | missing <m>
+Line 2: SOURCES TRIED: <comma list of sites opened>
+Then each section as a header line "## <SECTION NAME>" followed by one header row and data rows, fields separated by " | " (space, pipe, space), one row per line, no Markdown tables, no bold, no bullets inside tables.
+Last line: END GFEED CBWATCH <yyyymmdd>
+If you cannot write the Doc at all, reply in chat with the reason (that chat reply is all I will see).

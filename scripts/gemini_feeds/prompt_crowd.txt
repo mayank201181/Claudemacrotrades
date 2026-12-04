@@ -1,0 +1,37 @@
+CROWD AND PAIN-TRADE LOG (daily, starts about 04:30 SGT; built 4 Dec 2026 for a Singapore macro PM who frames every view against consensus and positioning).
+
+## CONSENSUS AND PRICED
+For each line, what markets price and what forecasters expect, from sources opened this run.
+Header: item | what is priced (market measure, value, as-of) | priced 1 week ago | economists' consensus (survey, date) | gap priced vs consensus | source URLs
+Items: Fed next meeting and end-2027 (CME FedWatch / SOFR futures); ECB; BoJ; BoE; RBA; BoC; PBoC (LPR/RRR expectations, CNH 3m implied yield); BoK; RBI; USDJPY 3-month forecast median vs spot; EURUSD; USDCNH; AUDUSD; UST 10y year-end forecast vs spot; Brent forecast median vs spot; gold; S&P 500 year-end strategist median vs spot; Nikkei; KOSPI.
+
+## CROWDED-TRADE MENTIONS (LAST 24H)
+Every place in the last 24 hours where a bank, fund-manager survey, positioning note or major outlet called a trade crowded, consensus, or the pain trade.
+Header: date | who (bank/outlet, author if named) | trade named | side | evidence they cite (survey, CFTC, flows, options) | quote (max 20 words) | source URL
+Sources: BofA Global Fund Manager Survey (monthly), JPMorgan Treasury client survey (weekly), Bloomberg, Reuters, FT, WSJ, Nikkei Asia, sell-side notes quoted in press, investingLive.
+
+## SENTIMENT AND POSITIONING GAUGES
+Header: gauge | latest | prior | percentile vs 5y | as-of | source URL
+AAII bull-bear spread, CNN Fear & Greed, BofA FMS cash level and most crowded trade, JPM Treasury client net longs, Put/Call ratios (CBOE equity), VIX vs 1y, 25-delta risk reversals for USDJPY, EURUSD, AUDUSD 1m where press or CME/DTCC show them, CFTC leveraged-fund net JPY and UST 10y percentile (latest Tuesday).
+
+## PAIN TRADE BY ASSET
+One row per asset: USD broad, USDJPY, EURUSD, AUDUSD, USDCNH, USDKRW, UST 10y, UST 2s10s, Bund 10y, JGB 10y, Brent, gold, S&P 500, Nikkei, KOSPI, HSI.
+Header: asset | where the crowd is (side and evidence, with percentile) | what is priced | move that hurts most (direction, rough size) | what would trigger it (dated catalyst if any) | confidence (low/med/high)
+
+## WHAT CHANGED SINCE YESTERDAY
+Read the current content of this same Doc (ID 1uI_p2KPrgU8ihSioTgVG51V74v6cJzSfoRNPmlhYKFk) before overwriting it. Header: item | yesterday | today | why
+At most 8 rows.
+
+HOW TO RUN (applies to the whole task):
+- You are the MAKER; a separate checker verifies your numbers against primary sources about an hour later. A wrong number is worse than a blank: if you cannot confirm a figure from a source you actually opened this run, write MISSING or UNVERIFIED in that cell, never an estimate dressed as data.
+- Work sequentially with Google Search and the pages you open. Do NOT start sub-agents, parallel tasks, Deep Research or a multi-step "task" plan, and never wait for anything. If a source does not answer, mark the row MISSING and move on. Finish and write the Doc within 40 minutes of the start.
+- DATA MUST MEAN SOMETHING: no raw level on its own. Every number carries a comparison: vs prior period, vs consensus, YoY, vs its own 4-week or 20-day average, or its percentile over the last 1 or 5 years (say which). Every row carries an as-of date and a source URL (official/primary first; press only where no primary exists, and say so).
+- Dates and times in Singapore time (SGT). The run date is today's Singapore date.
+- No trade recommendations. Mechanisms to watch are fine, labelled as such.
+
+OUTPUT: overwrite the WHOLE content of the Google Doc with ID 1uI_p2KPrgU8ihSioTgVG51V74v6cJzSfoRNPmlhYKFk (title "gfeed_crowd_current", in my Drive folder "Gemini maker feeds") with plain text in exactly this layout. Use the Drive/Docs write tool you use for my other handoff docs. Do not create a new file, do not email, do not change any other file.
+Line 1: GFEED CROWD | run_key CROWD-<yyyymmdd> | written <yyyy-mm-ddTHH:MM+08:00> | rows <n> | missing <m>
+Line 2: SOURCES TRIED: <comma list of sites opened>
+Then each section as a header line "## <SECTION NAME>" followed by one header row and data rows, fields separated by " | " (space, pipe, space), one row per line, no Markdown tables, no bold, no bullets inside tables.
+Last line: END GFEED CROWD <yyyymmdd>
+If you cannot write the Doc at all, reply in chat with the reason (that chat reply is all I will see).
