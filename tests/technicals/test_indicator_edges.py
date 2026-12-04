@@ -18,7 +18,7 @@ def bars(closes, spread=0.25):
 
 class IndicatorEdges(unittest.TestCase):
     def test_countdown_cannot_bridge_an_unobserved_candle(self):
-        frame = bars(np.r_[np.arange(8), np.arange(6, -32, -1)])
+        frame = bars(np.r_[np.arange(8), np.arange(6, -32, -1) - 0.125])
         baseline, _ = evaluate(frame, "D")
         gap = np.flatnonzero(baseline["td_count_buy"].to_numpy() == 5)[0]
         frame.loc[frame.index[gap], ["high", "low"]] = np.nan
