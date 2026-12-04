@@ -96,15 +96,21 @@ def audit_state(state):
                 finite_or_none(value, 0)
 
 
-def audit_output(root):
+def audit_output(root, *, allow_legacy=False):
     root = Path(root)
     require(root.is_dir() and not root.is_symlink(), "invalid publication root")
+    # Legacy-only directories are accepted only when migrating a previously published release.
+    has_indicators = (root / "indicators.json").is_file()
+    require(has_indicators or allow_legacy, "missing indicator index")
+    directories = {"assets", "site"}
+    if has_indicators:
+        directories.update(("indicator-assets", "indicator-studies"))
     paths = set()
     for item in root.rglob("*"):
         rel = item.relative_to(root).as_posix()
         require(not item.is_symlink(), "unexpected symlink")
         if item.is_dir():
-            require(rel in ("assets", "site"), "unexpected output directory")
+            require(rel in directories, "unexpected output directory")
         else:
             require(
                 item.is_file() and (item.stat().st_mode & 0o111) == 0,
@@ -281,12 +287,16 @@ def audit_output(root):
             if marker == "ended":
                 ended.append(summary)
     require(assets, "empty output universe")
-    require(
-        paths
-        == {"index.json", "brief.json", "site/vercel.json"}
-        | {"assets/" + a + ".json" for a in assets},
-        "unexpected or missing publication file",
-    )
+    expected_paths = {"index.json", "brief.json", "site/vercel.json"} | {f"assets/{a}.json" for a in assets}
+    indicator_report = {}
+    if has_indicators:
+        from .indicator_audit import audit_indicator_output, output_paths
+
+        expected_paths.update(output_paths(assets))
+        require(paths == expected_paths, "unexpected or missing publication file")
+        indicator_report = audit_indicator_output(root, idx)
+    else:
+        require(paths == expected_paths, "unexpected or missing publication file")
     require(
         read_json(root / "site/vercel.json", 300)
         == {"git": {"deploymentEnabled": False}},
@@ -310,6 +320,7 @@ def audit_output(root):
         "index_bytes": (root / "index.json").stat().st_size,
         "brief_bytes": (root / "brief.json").stat().st_size,
         "largest_asset_bytes": largest,
+        **indicator_report,
     }
 
 

@@ -1,0 +1,128 @@
+"""Validate the strict, derived-only schema and both views of the indicator cube."""
+
+from datetime import date, timedelta
+import re
+
+from hybrid.audit_output import fields, numeric, read_json, require
+from .feeds import assets as inventory
+from .indicators import CATALOG, format_reading
+from .indicator_publish import LIMIT, META_KEYS, build_token, confluence, leaders
+from .publish import TIMEFRAMES, encoded
+
+
+def output_paths(assets):
+    return {"indicators.json"} | {f"indicator-assets/{asset}.json" for asset in assets} | {
+        f"indicator-studies/{study['id']}.json" for study in CATALOG
+    }
+
+
+def integer(value, minimum=0):
+    return type(value) is int and minimum <= value <= 1_000_000
+
+
+def audit_cell(cell, study, observed):
+    require(type(cell) is list and len(cell) == 6, "indicator cell length")
+    reading, state, flags, ages, text, duration = cell
+    require(state in (None, "bull", "bear", "neutral"), "indicator state")
+    if reading is not None:
+        low, high = study["bounds"]
+        require(numeric(reading) and abs(reading) <= 1_000_000, "indicator reading must be a finite derived scalar")
+        require(reading == round(reading, 6), "indicator reading exceeds published precision")
+        require((low is None or reading >= low) and (high is None or reading <= high), "indicator reading out of bounds")
+    require(type(ages) is list and len(ages) == len(study["flags"]), "indicator flag-age schema")
+    require(all(a is None or integer(a) for a in ages), "indicator flag age")
+    names = list(study["flags"])
+    age_map = dict(zip(names, ages))
+    require(type(flags) is list and all(type(f) is str and f in names for f in flags), "unknown indicator flag")
+    require(len(flags) == len(set(flags)) and set(flags) == {f for f in names if age_map[f] == 0},
+            "current flags disagree with event ages")
+    require(duration is None if state is None else integer(duration, 1), "invalid indicator state duration")
+    if not observed:
+        require(state is None and reading is None and not flags and all(n is None for n in ages),
+                "reading or flags without an observed bar")
+    expected = format_reading(study["id"], reading, state, flags, age_map, duration)
+    require(type(text) is str and text == expected, "indicator text differs from the canonical derived fields")
+
+
+def audit_indicator_output(root, legacy):
+    path = root / "indicators.json"
+    idx = read_json(path, LIMIT)
+    fields(idx, "schema build_id as_of snapshot_utc studies assets confluence leaders",
+           "schema build_id as_of snapshot_utc studies assets confluence leaders".split(),
+           ("studies", "assets", "confluence", "leaders"))
+    require(type(idx["schema"]) is int and idx["schema"] == 1 and isinstance(idx["build_id"], str)
+            and re.fullmatch(r"[a-f0-9]{20}", idx["build_id"]), "indicator index schema or generation")
+    require(idx["as_of"] == legacy["as_of"] and idx["snapshot_utc"] == legacy.get("snapshot_utc"),
+            "indicator snapshot differs from legacy release")
+    # Compare encoded catalogue to check flag key order, which defines each age vector.
+    require(encoded(idx["studies"]) == encoded(CATALOG), "invalid indicator catalogue")
+    require(type(idx["assets"]) is list and len(idx["assets"]) == len(legacy["assets"]), "indicator asset coverage")
+    definitions = inventory()
+    cells = {}
+    sizes = []
+    for meta, original in zip(idx["assets"], legacy["assets"]):
+        asset = original["id"]
+        require(type(meta) is dict and set(meta) - {"historyWarning"} == {*META_KEYS, "weeklySession"},
+                "indicator asset metadata")
+        if "historyWarning" in meta:
+            require(asset == "USDCNH" and meta["historyWarning"] is True, "invalid history warning")
+        require(all(meta[key] == original.get(key) for key in META_KEYS), "indicator asset metadata differs")
+        require(asset in definitions and meta["group"] == definitions[asset][0]
+                and meta["name"] in (asset, definitions[asset][1]), "unrecognized indicator asset metadata")
+        if meta["weekly"] is None:
+            require(meta["weeklySession"] is None, "weekly session without a bar")
+        else:
+            week, actual = date.fromisoformat(meta["weekly"]), date.fromisoformat(meta["weeklySession"])
+            require(week - timedelta(days=6) <= actual <= week and actual <= date.fromisoformat(meta["daily"]),
+                    "actual weekly closing session is outside its completed bar")
+        card = root / "indicator-assets" / f"{asset}.json"
+        shard = read_json(card, LIMIT)
+        sizes.append(card.stat().st_size)
+        fields(shard, "schema build_id asset rows", "schema build_id asset rows".split(), ("rows",))
+        require(type(shard["schema"]) is int and shard["schema"] == 1 and shard["build_id"] == idx["build_id"]
+                and shard["asset"] == asset, "indicator card identity")
+        rows = shard["rows"]
+        require(type(rows) is dict and set(rows) == {s["id"] for s in CATALOG}, "indicator card coverage")
+        for study in CATALOG:
+            pair = rows[study["id"]]
+            require(type(pair) is dict and set(pair) == set(TIMEFRAMES), "indicator timeframes")
+            audit_cell(pair["D"], study, meta["daily"] is not None)
+            audit_cell(pair["W"], study, meta["weekly"] is not None)
+        cells[asset] = rows
+
+    for study in CATALOG:
+        sid = study["id"]
+        file = root / "indicator-studies" / (sid + ".json")
+        shard = read_json(file, LIMIT)
+        sizes.append(file.stat().st_size)
+        fields(shard, "schema build_id study rows", "schema build_id study rows".split(), ("rows",))
+        require(type(shard["schema"]) is int and shard["schema"] == 1 and shard["build_id"] == idx["build_id"]
+                and shard["study"] == sid, "indicator study identity")
+        expected = {a: rows[sid] for a, rows in cells.items()}
+        require(encoded(shard["rows"]) == encoded(expected), "study shard differs from asset cards")
+    for key in ("confluence", "leaders"):
+        require(type(idx[key]) is dict and set(idx[key]) == set(TIMEFRAMES), "confluence timeframes")
+    coverage, current = {}, {}
+    for tf in TIMEFRAMES:
+        counts = {a: confluence(rows, tf) for a, rows in cells.items()}
+        require(encoded(idx["confluence"][tf]) == encoded(counts), "invalid family tally")
+        require(encoded(idx["leaders"][tf]) == encoded(leaders(idx["assets"], counts, tf)), "invalid indicator leaders")
+        coverage[tf] = sum(c["available"] for c in counts.values())
+        status = "status" if tf == "D" else "weeklyStatus"
+        live_assets = [a["id"] for a in idx["assets"] if a[status] == "fresh"]
+        current[tf] = {
+            "fresh_assets": len(live_assets),
+            "stale_assets": sum(a[status] == "stale" for a in idx["assets"]),
+            "unavailable_assets": sum(a[status] == "unavailable" for a in idx["assets"]),
+            "available_cells": sum(counts[a]["available"] for a in live_assets),
+            "sortable_cells": sum(rows[tf][0] is not None for a in live_assets for rows in cells[a].values()),
+            "flagging_cells": sum(len(counts[a]["fresh_studies"]) for a in live_assets),
+        }
+    require(build_token(idx, cells) == idx["build_id"], "indicator content hash mismatch")
+    return {
+        "indicator_studies": len(CATALOG),
+        "indicator_cells_available": coverage,
+        "indicator_fresh_coverage": current,
+        "indicator_index_bytes": path.stat().st_size,
+        "largest_indicator_shard_bytes": max(sizes),
+    }

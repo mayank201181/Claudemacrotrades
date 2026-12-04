@@ -199,14 +199,15 @@ def load_frames(root, row):
     return frames
 
 
-def generate_shard(root, row, catalog, stats, as_of):
+def generate_shard(root, row, catalog, stats, as_of, frames=None):
     asset = row["asset"]
     session = row.get("state_last") or row["last"]
     status = row["status"]
     if session and session == row["expected"] and status != "unavailable":
         status = "fresh"
     fresh = status == "fresh"
-    frames = load_frames(root, row)
+    if frames is None:
+        frames = load_frames(root, row)
     indicators, flags, ready, state = {}, {}, {}, {}
     for timeframe, frame in frames.items():
         if frame is None or frame.empty:
@@ -378,13 +379,16 @@ def make_brief(index):
     return result
 
 
-def publish(root, out, rates_path, as_of, snapshot_utc=None):
+def publish(root, out, rates_path, as_of, snapshot_utc=None, *, expected_assets=None):
     from .audit import audit_output
+    from .indicator_publish import completed_asset, write_indicator_files
 
     with (root / "coverage.csv").open(newline="", encoding="utf-8") as handle:
         coverage = sorted(csv.DictReader(handle), key=lambda row: row["asset"])
     if not coverage:
         raise ValueError("Source coverage manifest is empty")
+    if expected_assets is not None and [r["asset"] for r in coverage] != sorted(expected_assets):
+        raise ValueError("On-disk coverage differs from the expected live universe")
     stats = rates_lookup(rates_path)
     catalog, internal = signal_catalog()
     index = {
@@ -405,9 +409,12 @@ def publish(root, out, rates_path, as_of, snapshot_utc=None):
             "Private cache and public release must occupy separate directories"
         )
     previous = None
+    previous_indicators = None
     if out.exists() and any(out.iterdir()):
         # Only replace a known Technicals output, never arbitrary existing files.
-        audit_output(out)
+        audit_output(out, allow_legacy=True)
+        if (out / "indicators.json").is_file():
+            previous_indicators = json.loads((out / "indicators.json").read_bytes())["build_id"]
         previous = json.loads((out / "index.json").read_bytes())
         if previous["as_of"] > as_of:
             raise ValueError(
@@ -417,6 +424,7 @@ def publish(root, out, rates_path, as_of, snapshot_utc=None):
         stage = Path(td) / "out"
         (stage / "assets").mkdir(parents=True)
         digest = hashlib.sha256()
+        indicator_assets, cards = [], {}
         for row in coverage:
             if not SYMBOL.fullmatch(row["asset"]) or row["asset_class"] not in GROUPS:
                 raise ValueError("Unexpected asset ID or group")
@@ -424,7 +432,11 @@ def publish(root, out, rates_path, as_of, snapshot_utc=None):
                 row.get("state_last") or row["last"]
             ) > as_of:
                 raise ValueError("Future observation in source coverage")
-            meta, shard, live, ended = generate_shard(root, row, internal, stats, as_of)
+            frames = load_frames(root, row)
+            meta, shard, live, ended = generate_shard(root, row, internal, stats, as_of, frames)
+            asset_meta, card = completed_asset(meta, frames)
+            indicator_assets.append(asset_meta)
+            cards[meta["id"]] = card
             payload = encoded(shard)
             digest.update(payload)
             (stage / "assets" / (meta["id"] + ".json")).write_bytes(payload)
@@ -445,8 +457,9 @@ def publish(root, out, rates_path, as_of, snapshot_utc=None):
         (stage / "site" / "vercel.json").write_bytes(
             encoded({"git": {"deploymentEnabled": False}})
         )
+        indicator_build = write_indicator_files(stage, index, indicator_assets, cards)
         report = audit_output(stage)
-        if previous and previous["build_id"] == index["build_id"]:
+        if previous and previous["build_id"] == index["build_id"] and previous_indicators == indicator_build:
             return report
         old = Path(td) / "previous"
         if out.exists():

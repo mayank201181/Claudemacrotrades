@@ -1,0 +1,157 @@
+{
+  "EURUSD": {
+    "session": "2026-12-03",
+    "symbol": "OANDA:EURUSD",
+    "url": "https://www.tradingview.com/chart/?symbol=OANDA%3AEURUSD",
+    "technicals_url": "https://www.tradingview.com/symbols/OANDA-EURUSD/technicals/",
+    "bar_open_utc": "2026-12-02T22:00:00+00:00",
+    "chart_retrieved_utc": "2026-12-04T12:44:29.713000+00:00",
+    "screener_retrieved_utc": "2026-12-04T12:38:46+00:00",
+    "scanner_completed_bar_offset": 1,
+    "screener_sha256": "5f58c4bfd47d6b199266622095cb08ec535f38da8c995f7c459ceae5ac0fc114",
+    "chart_sha256": "819dcb381f0f3b0a1428f485b3bb688b64999e212503f99b52d06b9f12d54e4d",
+    "warmup_including_session": 799,
+    "first_session": "2023-11-03",
+    "completed_ohlc_sha256": "7d3133ef5afb754f993d51f30e0bb2fbbd568376ac265f5d76f2b186d0ad1b91",
+    "readings": {
+      "rsi": 24.974196536771387,
+      "macd": -1,
+      "bollinger": 0.0949661328626513,
+      "sma50200": -1,
+      "ichimoku": -1
+    },
+    "method": {
+      "rsi": "TradingView published screener indicators",
+      "macd": "TradingView published screener indicators",
+      "bollinger": "TradingView published screener indicators",
+      "sma50200": "TradingView published screener indicators",
+      "ichimoku": "TradingView published spans lagged one more bar, checked against exact t-26 chart calculation"
+    },
+    "tradingview_displayed_cloud": -1,
+    "convention": "Dukascopy bid vs OANDA dealer quote; both roll 17:00 New York."
+  },
+  "USDJPY": {
+    "session": "2026-12-03",
+    "symbol": "OANDA:USDJPY",
+    "url": "https://www.tradingview.com/chart/?symbol=OANDA%3AUSDJPY",
+    "technicals_url": "https://www.tradingview.com/symbols/OANDA-USDJPY/technicals/",
+    "bar_open_utc": "2026-12-02T22:00:00+00:00",
+    "chart_retrieved_utc": "2026-12-04T12:45:05.978000+00:00",
+    "screener_retrieved_utc": "2026-12-04T12:38:46+00:00",
+    "scanner_completed_bar_offset": 1,
+    "screener_sha256": "2f6799bf4b8a9d8ad36dfd0461e33cb60909f858e6d31ae9ea456b84c5c7ee80",
+    "chart_sha256": "89c7bee61ea0691019557871e8fdbd34f29f8a813c666ed320aa3d439d66fc81",
+    "warmup_including_session": 799,
+    "first_session": "2023-11-03",
+    "completed_ohlc_sha256": "da7a8c98d290c3e9357cbfca85ff3cfe4154a9bf44994a64b48f076cdc97a29a",
+    "readings": {
+      "rsi": 67.19831712101212,
+      "macd": 1,
+      "bollinger": 0.9675117581508912,
+      "sma50200": -1,
+      "ichimoku": 1
+    },
+    "method": {
+      "rsi": "TradingView published screener indicators",
+      "macd": "TradingView published screener indicators",
+      "bollinger": "TradingView published screener indicators",
+      "sma50200": "TradingView published screener indicators",
+      "ichimoku": "TradingView published spans lagged one more bar, checked against exact t-26 chart calculation"
+    },
+    "tradingview_displayed_cloud": 1,
+    "convention": "Dukascopy bid vs OANDA dealer quote; both roll 17:00 New York."
+  },
+  "XAUUSD": {
+    "session": "2026-12-03",
+    "symbol": "OANDA:XAUUSD",
+    "url": "https://www.tradingview.com/chart/?symbol=OANDA%3AXAUUSD",
+    "technicals_url": "https://www.tradingview.com/symbols/OANDA-XAUUSD/technicals/",
+    "bar_open_utc": "2026-12-02T22:00:00+00:00",
+    "chart_retrieved_utc": "2026-12-04T12:45:11.904000+00:00",
+    "screener_retrieved_utc": "2026-12-04T12:38:46+00:00",
+    "scanner_completed_bar_offset": 1,
+    "screener_sha256": "4b9c8579609aa44647825f7d4b0ce5f7d01f069e3712fbfb1acefc39aa535f87",
+    "chart_sha256": "6ee2e07f6042a1ac9fdcd3332683cff0b0b522dbb9f3888fcdfeaa0547088ea3",
+    "warmup_including_session": 799,
+    "first_session": "2023-10-31",
+    "completed_ohlc_sha256": "ef01255b885d207fb24a07de70cffb589a18974963a06499ffe44be1f0236f62",
+    "readings": {
+      "rsi": 45.86922253681251,
+      "macd": 1,
+      "bollinger": 0.4627505527968168,
+      "sma50200": -1,
+      "ichimoku": -1
+    },
+    "method": {
+      "rsi": "TradingView published screener indicators",
+      "macd": "TradingView published screener indicators",
+      "bollinger": "TradingView published screener indicators",
+      "sma50200": "TradingView published screener indicators",
+      "ichimoku": "TradingView published spans lagged one more bar, checked against exact t-26 chart calculation"
+    },
+    "tradingview_displayed_cloud": -1,
+    "convention": "Investing.com spot gold daily OHLC vs OANDA OTC gold; OANDA rolls at 17:00 New York."
+  },
+  "SPX": {
+    "session": "2026-12-03",
+    "symbol": "SP:SPX",
+    "url": "https://www.tradingview.com/chart/?symbol=SP%3ASPX",
+    "technicals_url": "https://www.tradingview.com/symbols/SP-SPX/technicals/",
+    "bar_open_utc": "2026-12-03T14:30:00+00:00",
+    "chart_retrieved_utc": "2026-12-04T12:45:18.180000+00:00",
+    "screener_retrieved_utc": "2026-12-04T12:38:46+00:00",
+    "scanner_completed_bar_offset": 0,
+    "screener_sha256": "8a4b45c28c0f7adefdc18ac56f3a468aafd5178f6f3225941896f74da1df1b31",
+    "chart_sha256": "5d3a3fde2d6fe538fb0b67ae1e4a5acb2c2d30af2bb2f1a5e38893f308d21f00",
+    "warmup_including_session": 800,
+    "first_session": "2023-09-27",
+    "completed_ohlc_sha256": "6cc196d8164a47b8b2531bd6a6829fbd9a03793d4dd989ee3be7ed5a6d1c59cf",
+    "readings": {
+      "rsi": 49.45996982785735,
+      "macd": 1,
+      "bollinger": 0.5682619928710253,
+      "sma50200": 1,
+      "ichimoku": -1
+    },
+    "method": {
+      "rsi": "TradingView published screener indicators",
+      "macd": "TradingView published screener indicators",
+      "bollinger": "TradingView published screener indicators",
+      "sma50200": "TradingView published screener indicators",
+      "ichimoku": "TradingView published spans lagged one more bar, checked against exact t-26 chart calculation"
+    },
+    "tradingview_displayed_cloud": -1,
+    "convention": "Cash S&P 500 regular session, A49 Yahoo ^GSPC vs TradingView SP:SPX."
+  },
+  "US10Y": {
+    "session": "2026-12-03",
+    "symbol": "TVC:US10Y",
+    "url": "https://www.tradingview.com/chart/?symbol=TVC%3AUS10Y",
+    "technicals_url": "https://www.tradingview.com/symbols/TVC-US10Y/technicals/",
+    "bar_open_utc": "2026-12-03T00:00:00+00:00",
+    "chart_retrieved_utc": "2026-12-04T12:45:24.146000+00:00",
+    "screener_retrieved_utc": "2026-12-04T12:38:46+00:00",
+    "scanner_completed_bar_offset": 1,
+    "screener_sha256": "e00e0b45c232d02f03e18dff69d613557a54444ecc7f4c3b6aa801d69fda602f",
+    "chart_sha256": "9109d8db0d008a7e3557b196fed502cdb92297cd888ad1ce0cc6312a97ea4b07",
+    "warmup_including_session": 799,
+    "first_session": "2023-09-21",
+    "completed_ohlc_sha256": "915c88e7d56f7055e5959ea12ec1243e8db3315fb824dd5b09562ab0b99036ea",
+    "readings": {
+      "rsi": 57.3211658696923,
+      "macd": 1,
+      "bollinger": 0.7463153232100975,
+      "sma50200": 1,
+      "ichimoku": 0
+    },
+    "method": {
+      "rsi": "TradingView public chart daily candles, independent calculation",
+      "macd": "TradingView public chart daily candles, independent calculation",
+      "bollinger": "TradingView public chart daily candles, independent calculation",
+      "sma50200": "TradingView public chart daily candles, independent calculation",
+      "ichimoku": "TradingView public chart daily candles, independent calculation"
+    },
+    "tradingview_displayed_cloud": 0,
+    "convention": "Investing.com benchmark yield in bp vs TradingView TVC cash yield in percent; all five metrics are scale invariant. Quote contributors and close can differ."
+  }
+}
