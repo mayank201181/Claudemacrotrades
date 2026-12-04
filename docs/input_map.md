@@ -1,0 +1,62 @@
+# Input map: every input of the Macro Takeaways, its one writer and its readers
+
+Set up 4 Dec 2026 on the owner's yes (thread "Consolidate inputs into both Takeaways"). The rule of this file: **every
+stored input has exactly one writer**. The Takeaways runs never write an input; Gemini writes only its own Drive
+folder; Claude feeders write only their own titles. A new input gets a row here before any Takeaways reads it.
+Times are SGT. "Both" = the Fable and Opus Takeaways (every rule in force is scope `both`).
+
+| Input | Single writer | Lands | Where | Read by | Through |
+|---|---|---|---|---|---|
+| Slack digest | Claude task `trig_01H1iRyyynLEybfv6E8JwVEZ` | 04:03 | Drive `slack_digest_latest` (+ pointer email) | both | R34, loader 3c |
+| Transcripts | Claude feeder `trig_011ybXd1mZjsDPYWFyu7VtX6` (Haiku thread) | 04:20 | Drive `transcripts_index_latest` + parts | Opus YouTube and Podcast digests | their prompts |
+| YouTube / Podcast digests | Opus tasks `trig_0194QEVw…`, `trig_01MQsXTV…`; Gemini copies | 05:00-06:30 | email | both | spec 1.1-1.2 |
+| Countries data | GitHub workflow `countries.yml` (Astra A29-A46) | 05:40 (backups 06:52, 08:13) | branch `countries-data` | both | R62 desk pack, section 1 |
+| GDELT attention | Claude feeder `trig_01LpdVu1…` | 05:45 | Drive `gdelt_attention_latest` | both | R04 |
+| Exa sweep | Claude task `trig_01SZVyo7…` | 05:51 | Drive `exa_sweep_latest` | both | R40 |
+| Bloomberg headlines | Claude task `trig_01Dxx6Vy…` | 05:56 | Drive `bloomberg_headlines_latest` | both | R61 (from Sun 6 Dec) |
+| Inbox sweep | Claude task `trig_01MHVCje…` | 06:02 | Drive `inbox_sweep_latest` | all five Takeaways | R49, Gemini prompts, Pipeline Neon |
+| Extremes scanner | Claude feeder `trig_015XKVVp…` | 06:10 | Drive `extremes_latest` | both | R25 |
+| Hybrid brief, correlation shifts | GitHub workflow `hybrid.yml` (Astra A43-A44) | 05:10 / 06:20 | branch `hybrid-data` | both | R55, R58, R59 (from Sun 6 Dec) |
+| Vol tab | GitHub workflow `vol.yml` (Astra A45), after Hybrid | ~06:30 | branch `vol-data` (`brief.json`) | both | R62 desk pack, section 2 |
+| Technicals | GitHub workflow `technicals.yml` (Astra A49) | 06:15, 18:45 | branch `technicals-data` | nobody, on purpose (owner's rule: information only until a signal passes out of sample) | R62 shows freshness only |
+| Astra study base rates | `scripts/deskpack/build_reference.py` from `astra_results/VERIFICATION_*.md` (re-run when a new Astra result is verified) | static | `scripts/deskpack/desk_reference.md` on `main` | both | R62 desk pack, section R |
+| Prediction markets | Claude feeder `trig_019jXUYg…` | 06:20 | Drive `predmkt_latest` | both | R12 |
+| MSD brief | Claude task `trig_01RrYqBa…` | 06:30 | email | both | spec 1.11 |
+| Market pack | Claude feeder `trig_01TLpx3Z…` | 06:38 | Drive `market_pack_latest` | both | spec 2.1, R53 last look |
+| Grok consolidated, crowding, finds | Grok Bot (outside Claude) | 04:42-06:50 | email | both | spec 1.1 feed 5, 1.6, R47 |
+| Email digests | Gemini, ChatGPT (Claude copy off) | 05:32-07:34 | email | both | spec 1.1 feed 4 |
+| DESK INPUT emails | Gemini, ChatGPT, Grok, each its own kind | 06:15-08:10 | email (+ Gemini handoff docs) | both | spec 1.3, loader carry-over step |
+| Peer Takeaways | Gemini Carbon 07:05, Neon 07:20, Pipeline Neon ~06:45; ChatGPT Work | 06:45-07:30 | email | both, second reads | spec 1.3 |
+| Gemini books (brief state, tactical, structural) | Gemini task "Mark macro book and tape" only | 06:10 | Gemini Drive folder | Gemini editions; the Claude books see them only as peer emails | - |
+| Gemini country briefs | Gemini chats (4 Dec 2026), one Doc per country | ad hoc | Google Docs "Country brief <country> Dec 2026" | both, at most two a run | R62 point 7 |
+| Gemini maker feeds: FLOWS, DATA, CROWD, CBWATCH, WEEK | Gemini tasks (thread "Build Gemini daily maker feeds"), one Doc each, overwritten in place | 03:00-04:00 start, land by ~05:30 | Drive folder `102hrT7IaDxVZMwDaEbzHK37qP49TydWa`, `gfeed_*_current` | both | R62 point 10, gated by the checker |
+| Gemini feed checker | Claude task `trig_01GqDCSFNjqGMhNtgfnAjRym` | 06:12 | same folder, new file daily `gfeed_check_latest` | both | R62 point 10 (PASS use, FLAGGED minus flagged rows, else skip) |
+| Macro sleeve | Claude task `trig_011rFypo…` | Sun 19:31 | Drive `macro_sleeve_current` | both | R27 |
+| Fundamentals pack | Claude task `trig_019siN4t…` | Sun 18:41 | market pack section G | both | spec 2.1 |
+| Supabase reads (positioning, event library, quadrants, Carver, trend, stance ledger) | edge functions and pg_cron | overnight | schema `dash`, `stance` | both | spec 1.7, 1.12 |
+
+## The desk pack (R62)
+
+`scripts/deskpack/deskpack.py` runs inside each Takeaways run at the evidence step (no scheduled task, no stored
+file), reads the public derived files above and prints: 0 INDEX (data-branch freshness), 1 COUNTRIES (releases due
+yesterday or today with the page's latest value, 10-year macro extremes, central bank and data calendar), 2 VOL (IV,
+IV/RV and range extremes with at least 60 prior observations), 3 HYBRID and CORRELATIONS (freshness), 4 TECHNICALS
+(freshness, never cited), R DESK REFERENCE. Because the run itself builds it, nothing is written twice and nothing
+waits on a clock. Test locally with `python3 -I scripts/deskpack/deskpack.py`.
+
+To refresh the reference card after a new Astra verification note lands in project files:
+`python3 -I scripts/deskpack/build_reference.py /mnt/project-files/astra_results > scripts/deskpack/desk_reference.md`,
+read the diff, merge.
+
+## Overlaps kept on purpose, and dead pieces
+
+- The Gemini "central bank docs" and "event preview" DESK INPUT tasks keep running beside CBWATCH and WEEK (they
+  cover document diffs and prose previews; the feeds are structured tables); the runs treat the same story as one item.
+- Four news sweeps (Exa, Bloomberg, inbox sweep, Gemini Fed & Asia wire) overlap; all kept (owner: keep every
+  input); the runs dedupe by story under spec 1.2.
+- Pipeline Neon's 60-day Live Corr and our `corr_shift` (R59): Neon's serves Neon only.
+- Dead or paused: drivers snapshot (2024, parked), ChatGPT YouTube and Podcast digests (stopped 23 Nov), ChatGPT
+  Slack copy (being retired), paused Fable YouTube, Podcast and Email tasks, old Fable task `trig_01QdRhfb…`
+  (rollback only).
+- Later (owner's yes, about 14 Dec after a clean week): the Gemini Carbon, Neon and Pipeline Neon editions read the
+  same pack; that needs a Drive copy written by the Haiku feeder thread, which then becomes the pack's one writer.
