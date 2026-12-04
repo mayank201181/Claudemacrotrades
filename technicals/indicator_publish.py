@@ -1,0 +1,141 @@
+"""Build the indicator-first release from the same completed frames as the A49 job."""
+
+from __future__ import annotations
+
+import hashlib
+
+import pandas as pd
+
+from .indicators import CATALOG, latest
+from .publish import TIMEFRAMES, encoded
+
+LIMIT = 300_000
+META_KEYS = ("id", "name", "group", "daily", "weekly", "status", "weeklyStatus", "barType")
+
+
+def pack_cell(study, cell):
+    return [
+        cell["reading"],
+        cell["state"],
+        cell["flags"],
+        [cell["ages"][key] for key in study["flags"]],
+        cell["text"],
+        cell["duration"],
+    ]
+
+
+def has_history_warning(asset, day):
+    """Identify the independently verified USDCNH vendor-high anomaly until it ages out."""
+    if asset != "USDCNH" or day is None or day.empty:
+        return False
+    start, end = pd.Timestamp("2025-12-15"), pd.Timestamp("2026-01-07")
+    before = day.loc[day.index < start, "close"]
+    prior = before[(before > 0) & (before < float("inf"))].tail(20)
+    if len(prior) != 20:
+        return False
+    cutoff = max(start, day.index[-1] - pd.Timedelta(weeks=250))
+    highs = day.loc[(day.index >= cutoff) & (day.index <= end), "high"]
+    return bool(((highs > 3 * prior.median()) & (highs < float("inf"))).any())
+
+
+def completed_asset(meta, frames):
+    """Keep dates and private input access common to both published views."""
+    cells = {}
+    for timeframe in TIMEFRAMES:
+        bars = frames[timeframe]
+        readings = latest(bars, timeframe)
+        for study in CATALOG:
+            sid = study["id"]
+            cells.setdefault(sid, {})[timeframe] = pack_cell(study, readings[sid])
+    public = {key: meta[key] for key in META_KEYS}
+    if has_history_warning(meta["id"], frames["D"]):
+        public["historyWarning"] = True
+    public["weeklySession"] = None
+    if meta["weekly"]:
+        friday = pd.Timestamp(meta["weekly"])
+        session_dates = frames["D"].index
+        dates = session_dates[(session_dates > friday - pd.Timedelta(days=7)) & (session_dates <= friday)]
+        if dates.empty:
+            raise ValueError("Weekly bar has no observed closing session")
+        public["weeklySession"] = dates[-1].date().isoformat()
+    return public, cells
+
+
+def confluence(cells, timeframe):
+    """Each family gets one vote per side. Preserve every contributing study's name."""
+    groups = {"bull": set(), "bear": set(), "fresh": set()}
+    studies = {"bull": [], "bear": [], "fresh": []}
+    available = 0
+    for study in CATALOG:
+        sid = study["id"]
+        reading, state, flags, *_ = cells[sid][timeframe]
+        available += int(reading is not None or state is not None or bool(flags))
+        sides = {study["flags"][flag]["side"] for flag in flags}
+        if flags:
+            sides.add("fresh")
+        sides.add(state)
+        for side in groups:
+            if side in sides:
+                groups[side].add(study["family"])
+                studies[side].append(sid)
+    return {
+        "net": len(groups["bull"]) - len(groups["bear"]),
+        **{k: len(v) for k, v in groups.items()},
+        **{k + "_studies": v for k, v in studies.items()},
+        "available": available,
+    }
+
+
+def leaders(assets, counts, timeframe):
+    status = "status" if timeframe == "D" else "weeklyStatus"
+    current = [item["id"] for item in assets if item[status] == "fresh"]
+    out = {}
+    for side in ("bull", "bear", "fresh"):
+        def score(asset):
+            row = counts[asset]
+            return row["fresh"] if side == "fresh" else row["net"] * (1 if side == "bull" else -1)
+
+        selected = [asset for asset in current if score(asset) > 0]
+        out[side] = sorted(selected, key=lambda a: (-score(a), -counts[a]["fresh"], -abs(counts[a]["net"]), a))[:20]
+    return out
+
+
+def build_token(index, cards):
+    """Bind both transposed orientations of the cube to one new generation."""
+    canonical = {k: v for k, v in index.items() if k != "build_id"}
+    digest = hashlib.sha256(encoded(canonical))
+    for asset in sorted(cards):
+        digest.update(encoded([asset, cards[asset]]))
+    return digest.hexdigest()[:20]
+
+
+def write_indicator_files(stage, legacy, assets, cards):
+    idx = {
+        "schema": 1,
+        "as_of": legacy["as_of"],
+        "snapshot_utc": legacy["snapshot_utc"],
+        "studies": CATALOG,
+        "assets": assets,
+        "confluence": {},
+        "leaders": {},
+    }
+    for timeframe in TIMEFRAMES:
+        counts = {a: confluence(rows, timeframe) for a, rows in cards.items()}
+        idx["confluence"][timeframe] = counts
+        idx["leaders"][timeframe] = leaders(assets, counts, timeframe)
+    idx["build_id"] = build_token(idx, cards)
+    header = {"schema": 1, "build_id": idx["build_id"]}
+    (stage / "indicator-assets").mkdir()
+    (stage / "indicator-studies").mkdir()
+    for asset, rows in cards.items():
+        (stage / "indicator-assets" / f"{asset}.json").write_bytes(
+            encoded({**header, "asset": asset, "rows": rows})
+        )
+    for study in CATALOG:
+        sid = study["id"]
+        rows = {asset: cells[sid] for asset, cells in cards.items()}
+        (stage / "indicator-studies" / f"{sid}.json").write_bytes(
+            encoded({**header, "study": sid, "rows": rows})
+        )
+    (stage / "indicators.json").write_bytes(encoded(idx))
+    return idx["build_id"]

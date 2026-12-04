@@ -1,0 +1,137 @@
+"""Exercise the public boundary with fabricated, offline inputs."""
+import json
+from pathlib import Path
+import shutil
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import pandas as pd
+
+from technicals.audit import audit_output
+from technicals.indicator_publish import confluence, has_history_warning, leaders
+from technicals.indicators import CATALOG
+from technicals.publish import encoded, publish
+
+
+class IndicatorPublication(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        path = Path(temporary.name)
+        self.private, self.out = path / "private", path / "out"
+        self.private.mkdir()
+        (self.private / "coverage.csv").write_text(
+            "asset,asset_class,source,first,last,rows,status,reason,expected,last_week\n"
+            "EURUSD,FX G10,,,,0,unavailable,timeout,2025-01-07,\n"
+        )
+        self.rates = Path(__file__).resolve().parents[2] / "technicals/base_rates.csv"
+        self.run_publisher()
+
+    def run_publisher(self, **kwargs):
+        return publish(self.private, self.out, self.rates, "2025-01-07", **kwargs)
+
+    def load(self, name):
+        return json.loads((self.out / name).read_bytes())
+
+    def save(self, name, obj):
+        (self.out / name).write_bytes(encoded(obj))
+
+    def test_migration_preserves_legacy_bytes_and_never_accepts_incomplete_new_output(self):
+        legacy = {name: (self.out / name).read_bytes() for name in (
+            "index.json", "assets/EURUSD.json", "brief.json", "site/vercel.json"
+        )}
+        (self.out / "indicators.json").unlink()
+        with self.assertRaises(ValueError):
+            audit_output(self.out, allow_legacy=True)
+        for directory in ("indicator-studies", "indicator-assets"):
+            shutil.rmtree(self.out / directory)
+        audit_output(self.out, allow_legacy=True)
+        with self.assertRaises(ValueError):
+            audit_output(self.out)
+        self.run_publisher()
+        audit_output(self.out)
+        self.assertEqual(legacy, {name: (self.out / name).read_bytes() for name in legacy})
+
+    def test_hidden_level_series_flags_and_age_bounds(self):
+        name = "indicator-assets/EURUSD.json"
+        for offset, value in (
+            (0, [1.0, 1.1]), (0, 101), (0, True), (1, "high"),
+            (2, ["made-up"]), (2, ["above70"]), (3, [0, None]), (4, "Last price 123.45"),
+            (3, [1_000_001, None]), (5, 1),
+        ):
+            with self.subTest(offset=offset, value=value):
+                card = self.load(name)
+                previous = card["rows"]["rsi"]["D"][offset]
+                card["rows"]["rsi"]["D"][offset] = value
+                self.save(name, card)
+                with self.assertRaises(ValueError):
+                    audit_output(self.out)
+                card["rows"]["rsi"]["D"][offset] = previous
+                self.save(name, card)
+
+    def test_transposition_and_generation_are_checked(self):
+        name = "indicator-studies/rsi.json"
+        file = self.load(name)
+        for key, value in (("build_id", "00000000000000000000"), ("rows", {}), ("close", 1.0)):
+            with self.subTest(key=key):
+                self.save(name, {**file, key: value})
+                with self.assertRaises(ValueError):
+                    audit_output(self.out)
+        self.save(name, file)
+        idx = self.load("indicators.json")
+        idx["confluence"]["D"]["EURUSD"]["net"] = 1
+        self.save("indicators.json", idx)
+        with self.assertRaises(ValueError):
+            audit_output(self.out)
+
+    def test_specific_vendor_history_warning_requires_actual_evidence(self):
+        ds = pd.bdate_range(end="2025-12-16", periods=23)
+        bars = pd.DataFrame({"close": 4.0, "high": 4.0}, index=ds)
+        self.assertFalse(has_history_warning("USDCNH", bars))
+        bars.loc["2025-12-15", "high"] = 13.0
+        self.assertTrue(has_history_warning("USDCNH", bars))
+        self.assertFalse(has_history_warning("USDHKD", bars))
+        self.assertFalse(has_history_warning("USDCNH", bars.tail(3)))
+        self.assertFalse(has_history_warning("USDCNH", None))
+        bars.loc[pd.Timestamp("2031-01-02")] = [4.0, 4.0]
+        self.assertFalse(has_history_warning("USDCNH", bars))
+        for invalid in (True, 1, "true"):
+            idx = self.load("indicators.json")
+            idx["assets"][0]["historyWarning"] = invalid
+            self.save("indicators.json", idx)
+            with self.assertRaisesRegex(ValueError, "invalid history warning"):
+                audit_output(self.out)
+
+    def test_failed_audit_retains_previous_build(self):
+        previous = {p: p.read_bytes() for p in self.out.rglob("*.json")}
+        with patch("technicals.indicator_publish.write_indicator_files", return_value="not-a-release"):
+            with self.assertRaises(ValueError):
+                self.run_publisher()
+        self.assertEqual(previous, {p: p.read_bytes() for p in self.out.rglob("*.json")})
+        with self.assertRaisesRegex(ValueError, "expected live universe"):
+            self.run_publisher(expected_assets={"EURUSD", "USDJPY"})
+
+    def test_family_cap_and_opposing_evidence_and_stale_exclusion(self):
+        rows = self.load("indicator-assets/EURUSD.json")["rows"]
+        trend = [s for s in CATALOG if s["family"] == "trend"]
+        first, second = trend[:2]
+        first_cell, second_cell = rows[first["id"]]["D"], rows[second["id"]]["D"]
+        first_cell[1] = second_cell[1] = "bull"
+        flag = next(f for f, spec in first["flags"].items() if spec["side"] == "bear")
+        first_cell[2] = [flag]
+        counts = confluence(rows, "D")
+        self.assertEqual((counts["net"], counts["bull"], counts["bear"], counts["fresh"]), (0, 1, 1, 1))
+        self.assertEqual(counts["bull_studies"], [first["id"], second["id"]])
+        self.assertEqual(counts["bear_studies"], [first["id"]])
+        current_and_stale = [
+            {"id": "EURUSD", "status": "fresh", "weeklyStatus": "stale"},
+            {"id": "USDJPY", "status": "stale", "weeklyStatus": "fresh"},
+        ]
+        tied = {asset["id"]: dict(counts, net=1) for asset in current_and_stale}
+        self.assertEqual(leaders(current_and_stale, tied, "D")["bull"], ["EURUSD"])
+        self.assertEqual(leaders(current_and_stale, tied, "W")["fresh"], ["USDJPY"])
+
+
+if __name__ == "__main__":
+    unittest.main()

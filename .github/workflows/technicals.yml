@@ -1,5 +1,16 @@
 name: Technicals
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'technicals/indicators.py'
+      - 'technicals/indicators.md'
+      - 'technicals/indicator_publish.py'
+      - 'technicals/indicator_audit.py'
+      - 'technicals/publish.py'
+      - 'technicals/audit.py'
+      - 'technicals/daily.py'
+      - '.github/workflows/technicals.yml'
   schedule:
     - cron: '15 22 * * 1-5'   # 17:15 New York in winter, 18:15 in summer
     - cron: '45 10 * * 1-5'   # after the covered Asia cash closes, including India
@@ -81,6 +92,6 @@ jobs:
         run: |
           cd out
           git init -q -b technicals-data
-          git add -- index.json brief.json assets site/vercel.json
+          git add -- index.json brief.json assets indicators.json indicator-assets indicator-studies site/vercel.json
           git -c user.name='technicals-data bot' -c user.email='actions@users.noreply.github.com' commit -q -m "Technicals statistics $(date -u +%FT%TZ)"
           git push -q --force "https://x-access-token:${PUBLISH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/technicals-data

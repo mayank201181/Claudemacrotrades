@@ -1,4 +1,4 @@
-"""Refresh the private NY-roll/session cache, resolve current signals, and audit one release."""
+"""Refresh A49 completed sessions and publish the audited legacy and indicator views together."""
 
 import argparse
 import json
@@ -36,7 +36,9 @@ def run(root, out, rates, now, workers=6):
         )
     acquired = time.monotonic()
     utc = now.tz_convert("UTC")
-    result = publish(root, out, rates, utc.date().isoformat(), utc.isoformat())
+    result = publish(
+        root, out, rates, utc.date().isoformat(), utc.isoformat(), expected_assets=expected
+    )
     result.update(
         snapshot_utc=now.isoformat(),
         fresh=fresh,
