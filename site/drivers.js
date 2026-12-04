@@ -1,164 +1,159 @@
-/* Macro Desk — Drivers tab. Reads public.dash_drivers: the latest (or a chosen) snapshot of the FX
-   drivers engine (the drivers pack: 21 USD pairs against their macro driver groups), loaded through
-   dash.put_drivers. Only the parts whose holdout verdict passed are shown; the rest are listed with
-   their verdict. Every number is the engine's own; this page only formats it.
+/* Macro Desk, Drivers tab (live since 4 Dec 2026).
+   What is driving the dollar and the main FX, gold and equity markets now: rolling 20- and 60-session correlations,
+   betas and a small regression per market, each read against its own five-year history. Descriptive context only:
+   no backtest, no edge verdict, nothing here gates a card. Data: drivers.json on the public drivers-data branch,
+   rebuilt by the "Drivers live" GitHub job (drivers_live/build.py) after the New York close and after the Asia close.
+   The October 2026 drivers engine snapshot (dash_drivers, all parts failed holdout) is no longer shown.
    app.js calls MacroDeskDrivers.render(el, deps). */
 (() => {
-  const PARTS = ['driving_now', 'rich_cheap', 'waking_up', 'levels', 'tactical'];
-  const PART_NAME = { driving_now: "What's driving now", rich_cheap: 'Rich / cheap', waking_up: 'Waking up (alerts)', levels: 'Chart levels', tactical: 'Tactical signals' };
-  const cache = {}; let gen = 0; let openPair = null;
+  'use strict';
+  const URL = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/drivers-data/drivers.json';
+  const GROUPS = [['all', 'All'], ['usd', 'Dollar'], ['g10', 'G10'], ['asia', 'Asia'], ['other', 'Gold & equities']];
+  let gen = 0, cache = null, openKey = null;
 
-  const num = (x) => (x == null || x === '' || !Number.isFinite(Number(x)) ? null : Number(x));
-  const fnum = (x, dp) => { const v = num(x); return v == null ? 'NA' : v.toFixed(dp); };
-  const sgn = (x, dp) => { const v = num(x); return v == null ? 'NA' : (v > 0 ? '+' : '') + v.toFixed(dp); };
-  const pct = (x) => { const v = num(x); return v == null ? 'NA' : `${Math.round(Math.abs(v) <= 1.5 ? v * 100 : v)}%`; };
-  const flag = (x) => x === true || ['1', '1.0', 'true', 't', 'y', 'yes'].includes(String(x ?? '').toLowerCase());
-  const sign = (x) => { const s = String(x ?? '').toLowerCase(); return ['1', '1.0', '+1', '+', 'pos', 'positive'].includes(s) ? '+' : ['-1', '-1.0', '-', 'neg', 'negative'].includes(s) ? '−' : (x == null ? '' : String(x)); };
-  const list = (x) => { if (Array.isArray(x)) return x; if (x == null || x === '') return []; try { const v = JSON.parse(x); return Array.isArray(v) ? v : [String(v)]; } catch { return [String(x)]; } };
+  const ok = (x) => typeof x === 'number' && Number.isFinite(x);
+  const f = (x, dp = 2) => (ok(x) ? x.toFixed(dp) : '—');
+  const s = (x, dp = 2) => (ok(x) ? (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x).toFixed(dp) : '—');
+  const mv = (x, unit, dp) => (ok(x) ? s(x, dp ?? (unit === '%' ? 2 : 1)) + (unit === '%' ? '%' : unit ? ' ' + unit : '') : '—');
+  const ord = (p) => (ok(p) ? `${p}${p % 10 === 1 && p !== 11 ? 'st' : p % 10 === 2 && p !== 12 ? 'nd' : p % 10 === 3 && p !== 13 ? 'rd' : 'th'} pct` : '—');
   const sgt = (ts) => (ts ? new Date(ts).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Singapore' }) + ' SGT' : '—');
+  const tone = (x) => (ok(x) && x > 0 ? 'dv-pos' : ok(x) && x < 0 ? 'dv-neg' : '');
+  const usual = (p) => (!ok(p) ? '' : p >= 80 ? '<span class="dv-hi">stronger than usual</span>' : p <= 20 ? '<span class="dv-lo">weaker than usual</span>' : '<span class="muted">about usual</span>');
 
   function injectStyle() {
     if (document.getElementById('drivers-css')) return;
-    const s = document.createElement('style');
-    s.id = 'drivers-css';
-    s.textContent = `
-      .dv-parts { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 6px; font-size: 12.5px; }
-      .dv-parts .pill.pass { color: var(--pos); border-color: var(--pos); }
-      .dv-parts .pill.fail { color: var(--neg); border-color: var(--neg); }
-      tr.dv-grey td { color: var(--muted); }
-      tr.dv-grey td b { color: var(--muted); font-weight: 500; }
-      .dv-drv { display: inline-block; margin: 1px 6px 1px 0; white-space: nowrap; }
-      .dv-drv .sh { font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+    const st = document.createElement('style');
+    st.id = 'drivers-css';
+    st.textContent = `
       .dv-pos { color: var(--pos); } .dv-neg { color: var(--neg); }
-      .dv-detail { background: var(--panel-2); }
+      .dv-hi { color: var(--warn); font-weight: 600; } .dv-lo { color: var(--muted); font-style: italic; }
+      .dv-box { border-left: 3px solid var(--accent); }
+      .dv-tag { font-weight: 600; font-size: 15px; margin: 2px 0 8px; }
+      .dv-lines { margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.55; }
+      .dv-lines li { margin: 3px 0; }
+      .dv-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
+      .dv-chips button { font: inherit; font-size: 12.5px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
+      .dv-chips button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+      .dv-cell { display: block; white-space: nowrap; }
+      .dv-cell .muted { font-size: 11.5px; }
+      .dv-detail td { background: var(--panel-2); }
       .dv-detail table.grid { font-size: 12.5px; } .dv-detail table.grid th { position: static; }
-      .dv-alert { color: var(--warn); font-weight: 600; }
-      .dv-line { font-family: var(--mono); font-size: 12px; white-space: pre-wrap; margin: 0; }`;
-    document.head.appendChild(s);
+      .dv-bar { display: inline-block; height: 9px; vertical-align: middle; border-radius: 2px; }
+      .dv-spark { vertical-align: middle; }
+      .dv-sec { margin: 18px 0 6px; }`;
+    document.head.appendChild(st);
   }
 
-  const verdictPill = (p, esc) => {
-    const v = String(p.verdict || '').toUpperCase();
-    return `<span class="pill ${v === 'PASS' ? 'pass' : v === 'FAIL' ? 'fail' : 'closed'}" title="${esc(p.note || '')}">${esc(p.verdict || 'NA')}</span>`;
-  };
-  const drv = (name, s, share, pips, esc) => {
-    if (!name) return '<span class="muted">—</span>';
-    const sg = sign(s);
-    return `<span class="dv-drv" title="${esc(`${name}: share of explained variance ${pct(share)}, contribution to the 20-session move ${sgn(pips, 0)} pips`)}"><span class="${sg === '+' ? 'dv-pos' : sg === '−' ? 'dv-neg' : ''}">${esc(sg)}</span> ${esc(name)} <span class="sh">${esc(pct(share))}</span></span>`;
-  };
+  // Inline sparkline; zero line when the series crosses zero.
+  function spark(xs, w = 90, h = 22) {
+    const v = (xs || []).filter(ok);
+    if (v.length < 3) return '';
+    const lo = Math.min(...v, 0 < Math.min(...v) ? Math.min(...v) : 0), hi = Math.max(...v, Math.max(...v) < 0 ? 0 : Math.max(...v));
+    const rng = hi - lo || 1, X = (i) => (i * (w - 2)) / (v.length - 1) + 1, Y = (y) => h - 2 - ((y - lo) * (h - 4)) / rng;
+    const zero = lo < 0 && hi > 0 ? `<line x1="1" x2="${w - 1}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--line)" stroke-width="1"/>` : '';
+    return `<svg class="dv-spark" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true">${zero}<polyline fill="none" stroke="var(--accent)" stroke-width="1.4" points="${v.map((y, i) => `${X(i).toFixed(1)},${Y(y).toFixed(1)}`).join(' ')}"/><circle cx="${X(v.length - 1)}" cy="${Y(v[v.length - 1])}" r="2" fill="var(--accent)"/></svg>`;
+  }
 
-  function pairDetail(r, drivers, esc) {
-    const rows = (src) => drivers.filter((d) => d.pair_id === r.pair_id && d.source === src)
-      .sort((a, b) => (num(a.rank) ?? 99) - (num(b.rank) ?? 99) || (num(b.share) ?? 0) - (num(a.share) ?? 0));
-    const table = (src, label) => {
-      const xs = rows(src);
-      if (!xs.length) return `<p class="note" style="margin:4px 0">${esc(label)}: no driver rows.</p>`;
-      return `<div style="margin:6px 0"><b class="small">${esc(label)}</b>${xs[0].r2_window != null ? ` <span class="muted small">window R² ${esc(fnum(xs[0].r2_window, 2))}${xs[0].method ? ` · ${esc(xs[0].method)}` : ''}</span>` : ''}
-        <div class="tablewrap"><table class="grid"><thead><tr><th>#</th><th>Driver</th><th>Sign</th><th class="num" title="share of the explained variance">Share</th><th class="num" title="beta in natural units">Beta</th><th class="num" title="the driver's own move over 20 sessions, natural units">Driver 20d</th><th class="num" title="contribution to the pair's 20-session move">Pips 20d</th><th>Core</th></tr></thead><tbody>
-        ${xs.map((d) => `<tr><td class="num">${esc(String(d.rank ?? ''))}</td><td><b>${esc(d.name || d.group_id)}</b>${d.name ? ` <span class="muted small">${esc(d.group_id)}</span>` : ''}</td>
-          <td class="${sign(d.sign) === '+' ? 'dv-pos' : sign(d.sign) === '−' ? 'dv-neg' : ''}">${esc(sign(d.sign))}</td><td class="num">${esc(pct(d.share))}</td>
-          <td class="num">${esc(fnum(d.beta_nat, 1))}${d.nat_unit ? ` <span class="muted small">${esc(d.nat_unit)}</span>` : ''}</td><td class="num">${esc(sgn(d.driver_chg20_nat, 2))}</td>
-          <td class="num">${esc(sgn(d.contribution_pips20, 0))}</td><td>${flag(d.in_core) ? 'core' : ''}</td></tr>`).join('')}</tbody></table></div></div>`;
-    };
-    const labels = list(r.labels_json), greys = list(r.grey_reasons_json);
-    return `<tr class="dv-detail"><td colspan="9">
-      ${labels.length ? `<div class="small" style="margin-bottom:4px">Labels: ${labels.map((l) => `<span class="pill closed">${esc(String(l))}</span>`).join(' ')}</div>` : ''}
-      ${greys.length ? `<div class="small" style="margin-bottom:4px">Greyed: ${esc(greys.join(', '))}</div>` : ''}
-      ${table('3m', 'Last 3 months (daily data)')}${table('1y', 'Last year')}
-      ${r.digest_line ? `<p class="dv-line" style="margin-top:6px">${esc(r.digest_line)}</p>` : ''}
-    </td></tr>`;
+  function dollarBox(d, t, esc) {
+    const D = d.dollar || {}, R = D.regime || {}, L = [];
+    const dxy = (d.targets || []).find((x) => x.key === 'DXY');
+    if (dxy) L.push(`<b>DXY</b> 1d ${mv(dxy.moves['1d'], '%')} · 1w ${mv(dxy.moves['1w'], '%')} · 1m ${mv(dxy.moves['1m'], '%')} · 3m ${mv(dxy.moves['3m'], '%')} <span class="muted small">to ${esc(dxy.last_date)}</span>`);
+    for (const r of D.rates || []) {
+      L.push(`<b>2y USD−${esc(r.ccy)}</b> ${f(r.diff_bp, 0)}bp <span class="muted small">(US ${f(r.us_2y)}%, ${esc(r.ccy)} ${f(r.other_2y)}% ${esc(r.source || '')}, to ${esc(r.as_of)})</span> · 1d ${s(r.chg_1d, 0)} · 1w ${s(r.chg_1w, 0)} · 1m ${s(r.chg_1m, 0)}bp · ${ord(r.pct_1y)} of 1y ${spark(r.spark, 70, 18)}`
+        + `<br><span class="small">USD vs ${esc(r.ccy)} 1m ${mv(r.usd_1m, '%')}, of which the rate model explains ${mv(r.rate_model_1m, '%')} <span class="muted">(daily fit over 120 sessions, corr ${f(r.corr120)})</span>${ok(r.usd_1m) && ok(r.rate_model_1m) && Math.abs(r.usd_1m) >= 0.3 ? (Math.sign(r.usd_1m) === Math.sign(r.rate_model_1m) && Math.abs(r.rate_model_1m) >= Math.abs(r.usd_1m) / 2 ? ' · <b>rates explain most of it</b>' : ' · <b>most of the move is not rates</b>') : ''}</span>`);
+    }
+    const rk = D.risk || {};
+    if (ok(rk.hedge60) || ok(rk.hedge20)) L.push(`<b>Haven test</b>: DXY per −1% S&P on S&P down days ${s(rk.hedge20)}% (20d), ${s(rk.hedge60)}% (60d) <span class="muted small">· 60d is the ${ord(rk.hedge60_pct5y)} of 5y, 5y median ${s(rk.hedge60_med5y)}% · + = dollar acts as a haven</span>`);
+    const sa = D.sell_america;
+    if (sa) L.push(`<b>Sell-America days</b> (S&P −0.5% or worse, UST 10y yield up, DXY down) in the last 20 sessions: ${sa.count20}${sa.dates?.length ? ` <span class="muted small">(${esc(sa.dates.join(', '))})</span>` : ''} <span class="muted small">· 5y average ${f(sa.avg5y, 1)}, ${ord(sa.pct5y)}</span>`);
+    const cf = D.cftc || {};
+    for (const [k, nm] of [['lev', 'leveraged funds'], ['am', 'asset managers']]) {
+      const c = cf[k]; if (!c) continue;
+      L.push(`<b>CFTC net USD</b>, ${nm}: ${s(c.usd_bn, 1)}bn <span class="muted small">(${esc(c.as_of)}, 7 G10 futures)</span> · 1w ${s(c.chg_1w, 1)} · 4w ${s(c.chg_4w, 1)}bn · ${ord(c.pct_3y)} of 3y ${spark(c.spark, 70, 18)}`);
+    }
+    return `<div class="card dv-box" style="margin-bottom:12px">
+      <div class="row"><b>What's driving the dollar</b> <span class="muted small">data to ${esc(d.as_of || '—')} · built ${esc(sgt(d.built_at))}</span></div>
+      <div class="dv-tag">${esc(R.tag || '—')}</div>
+      <ul class="dv-lines">${L.map((x) => `<li>${x}</li>`).join('')}</ul>
+      <p class="note" style="margin:8px 0 0">Tag is mechanical, same bars as the Takeaways' DOLLAR DRIVERS block (R37): rates-led = the 2y differential moved with USD over 1m (USD move 0.3% or more); risk-off hedge = DXY up 0.10% or more per −1% S&P over 60 sessions; hedge broken = down 0.10% or more over 20; sell-America 3 or more of 20; CFTC extreme = 3y 10th or 90th percentile.</p>
+    </div>`;
+  }
+
+  function cell(r, esc) {
+    if (!r) return '<span class="muted">—</span>';
+    return `<span class="dv-cell"><b>${esc(r.name)}</b> <span class="${tone(r.corr60)}">${s(r.corr60)}</span></span><span class="dv-cell">${usual(r.strength_pct5y)} <span class="muted">5y med ${s(r.corr60_med5y)}</span></span>`;
+  }
+
+  function detail(t, esc) {
+    const rows = t.drivers.map((r) => `<tr><td><b>${esc(r.name)}</b></td>
+      <td class="num ${tone(r.corr20)}">${s(r.corr20)}</td><td class="num ${tone(r.corr60)}"><b>${s(r.corr60)}</b></td>
+      <td class="num">${s(r.corr60_1m_ago)}</td><td class="num">${s(r.corr60_med5y)}</td>
+      <td class="num">${ord(r.strength_pct5y)}<div class="small">${usual(r.strength_pct5y)}</div></td>
+      <td class="num">${ok(r.beta60) ? s(r.beta60, Math.abs(r.beta60) < 0.1 ? 3 : 2) : '—'} <span class="muted small">${esc(t.unit)}/${esc(r.unit)}</span></td>
+      <td class="num">${mv(r.driver_1m, r.unit)}</td><td>${spark(r.spark)}</td></tr>`).join('');
+    const m = t.model;
+    let model = '';
+    if (m) {
+      const parts = m.parts.concat([{ name: 'Not explained (residual)', contrib: m.resid_1m, unit: '' }]);
+      const big = Math.max(0.01, Math.abs(m.act_1m || 0), ...parts.map((p) => Math.abs(p.contrib || 0)));
+      const bar = (x) => (ok(x) ? `<span class="dv-bar" style="width:${Math.max(2, Math.round((Math.abs(x) / big) * 110))}px;background:var(${x >= 0 ? '--pos' : '--neg'})"></span>` : '');
+      model = `<div class="dv-sec"><b class="small">What explained the last ${m.sessions} sessions</b> <span class="muted small">(60-session regression on ${esc(m.parts.map((p) => p.name).join(', '))}, to ${esc(m.to)}; R² ${f(m.r2_60)}, ${ord(m.r2_pct5y)} of 5y, 5y median ${f(m.r2_med5y)}) ${spark(m.r2_spark, 70, 18)}</span>
+        <div class="tablewrap"><table class="grid" style="margin-top:4px"><thead><tr><th>Piece</th><th class="num">Driver move</th><th class="num">Beta</th><th class="num">Contribution</th><th></th></tr></thead><tbody>
+        <tr><td><b>Actual ${esc(t.name)} move</b></td><td></td><td></td><td class="num"><b>${mv(m.act_1m, t.unit)}</b></td><td>${bar(m.act_1m)}</td></tr>
+        ${parts.map((p) => `<tr><td>${esc(p.name)}</td><td class="num">${p.unit !== '' ? mv(p.driver_move, p.unit) : ''}</td><td class="num">${p.unit !== '' && ok(p.beta) ? s(p.beta, 3) : ''}</td><td class="num">${mv(p.contrib, t.unit)}</td><td>${bar(p.contrib)}</td></tr>`).join('')}
+        </tbody></table></div></div>`;
+    }
+    return `<tr class="dv-detail"><td colspan="6">
+      <div class="tablewrap"><table class="grid"><thead><tr><th>Driver</th><th class="num" title="correlation of daily changes, last 20 sessions">Corr 20d</th><th class="num" title="last 60 sessions">Corr 60d</th><th class="num" title="the 60d correlation a month ago">1m ago</th><th class="num" title="median 60d correlation over five years">5y median</th><th class="num" title="where today's strength (corr²) sits in its five-year history">Strength vs 5y</th><th class="num" title="60d beta: % (or bp) move of the market per unit move of the driver">Beta 60d</th><th class="num">Driver 1m</th><th title="60d correlation, weekly, last year">1y path</th></tr></thead><tbody>${rows}</tbody></table></div>
+      ${model}</td></tr>`;
+  }
+
+  function draw(el, d, deps) {
+    const { esc, store } = deps;
+    const grp = store('drivers.group') || 'all';
+    const ts = (d.targets || []).filter((t) => grp === 'all' || t.group === grp);
+    const chips = `<div class="dv-chips">${GROUPS.map(([k, l]) => `<button type="button" data-g="${k}" aria-pressed="${k === grp}">${l}</button>`).join('')}</div>`;
+    const rows = ts.map((t) => {
+      const on = openKey === t.key, m = t.model;
+      return `<tr class="click${on ? ' on' : ''}" data-k="${esc(t.key)}" title="tap for every driver and the 1m attribution">
+        <td><b>${esc(t.name)}</b><div class="muted small">to ${esc(t.last_date)}</div></td>
+        <td class="num">${mv(t.moves['1m'], t.unit)}<div class="muted small">1w ${mv(t.moves['1w'], t.unit)}</div></td>
+        <td>${cell(t.drivers[0], esc)}</td><td>${cell(t.drivers[1], esc)}</td>
+        <td class="hide-sm">${cell(t.drivers[2], esc)}</td>
+        <td class="num">${m ? `${f(m.r2_60)}<div class="muted small">5y med ${f(m.r2_med5y)}</div>` : '—'}</td></tr>${on ? detail(t, esc) : ''}`;
+    }).join('');
+    const fails = (d.failures || []).length ? `<p class="note" style="color:var(--warn)">Not loaded this run: ${esc(d.failures.join('; '))}. Rows that need it are left out.</p>` : '';
+    el.innerHTML = `<div class="toolbar"><h2 class="sec" style="margin:0">Drivers</h2><button id="dvRefresh" class="ghost small">Refresh</button></div>
+      ${dollarBox(d, null, esc)}
+      <h2 class="sec dv-sec">What's moving each market</h2>
+      <p class="note" style="margin:0 0 6px">The three drivers most correlated with each market over the last 60 sessions (daily changes), with the sign, and whether that link is stronger or weaker than its own five-year history (80th percentile or above, 20th or below). FX is quoted as the pair: + means the pair rises when the driver rises. Model R² = how much of the daily moves a small regression explains now, against its 5y median. Tap a row for every driver and what explained the last month.</p>
+      ${chips}
+      <div class="tablewrap"><table class="grid"><thead><tr><th>Market</th><th class="num">1m move</th><th>Driver 1 (corr 60d)</th><th>Driver 2</th><th class="hide-sm">Driver 3</th><th class="num" title="R² of the 60-session regression">Model R²</th></tr></thead>
+      <tbody>${rows || '<tr><td colspan="6" class="muted">No rows.</td></tr>'}</tbody></table></div>
+      ${fails}
+      <details style="margin-top:10px"><summary class="small">How this is built</summary><ul class="small" style="margin:6px 0 0;padding-left:18px">
+        <li>Descriptive only: correlations, betas and regressions of daily changes, nothing tested for edge and nothing here moves a card.</li>
+        <li>Windows ${d.windows?.short ?? 20} and ${d.windows?.long ?? 60} sessions; every 60d read is compared with the same statistic over the last ${d.windows?.history_years ?? 5} years.</li>
+        <li>FX closes are taken at about 00:00 GMT (Yahoo's daily snapshot, two hours after the New York close) and dated to the session they close; equities, gold, oil, VIX and the UST 10y are their own exchange closes. Asian equity closes are earlier than the US ones, so links between them are understated.</li>
+        <li>Rates: US 2y from the US Treasury par curve (FRED DGS2 for history), EUR 2y from the ECB AAA curve, JPY 2y from Japan's MOF; each leg is carried from its own last print. USDCNY is Yahoo's onshore series (no daily CNH history there).</li>
+        <li>CFTC: net USD of leveraged funds and asset managers against seven G10 futures, USD bn at weekly spot.</li>
+        <li>Rebuilt by a GitHub job after the New York close (about 06:40 SGT) and after the Asia close (about 18:40 SGT). The October 2026 drivers engine snapshot that failed its holdout is retired.</li>
+      </ul></details>`;
+    el.querySelectorAll('tr.click[data-k]').forEach((tr) => (tr.onclick = () => { openKey = openKey === tr.dataset.k ? null : tr.dataset.k; draw(el, d, deps); }));
+    el.querySelectorAll('.dv-chips button').forEach((b) => (b.onclick = () => { store('drivers.group', b.dataset.g); draw(el, d, deps); }));
+    el.querySelector('#dvRefresh').onclick = () => { cache = null; render(el, deps); };
   }
 
   function render(el, deps) {
-    // deps: rpc(fn, args), esc(s), store(k, v), active() — true while this tab is still showing.
-    const { rpc, esc, store, active } = deps;
+    const { esc, active } = deps;
     injectStyle();
-    const my = ++gen;
-    const live = () => gen === my && active();
-    const want = store('driversdate') || ''; // '' = the latest snapshot
-    const draw = (d) => {
-      if (!live()) return;
-      const run = d.run, parts = d.parts || [], pairs = d.pairs || [], drivers = d.drivers || [], items = d.items || [], dates = d.dates || [];
-      const toolbar = `<div class="toolbar"><h2 class="sec" style="margin:0">Drivers</h2>
-        <select id="dvDate" style="font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)">
-          <option value="">Latest</option>${dates.map((x) => `<option value="${esc(x)}"${x === (want || run?.as_of) ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select>
-        <button id="dvRefresh" class="ghost small">Refresh</button></div>`;
-      if (!run) {
-        el.innerHTML = toolbar + `<div class="card empty">${want ? `No drivers snapshot stored for ${esc(want)}.` : 'No drivers snapshot loaded yet. The engine runs on the owner\'s Mac; its output is loaded here per as-of date.'}</div>`;
-        return wire(d);
-      }
-      const shown = (p) => parts.some((x) => x.part === p && x.show);
-      const partsHtml = `<div class="dv-parts">${PARTS.map((p) => { const x = parts.find((y) => y.part === p); return `<span>${esc(PART_NAME[p])} ${x ? verdictPill(x, esc) : '<span class="pill closed">no verdict</span>'}${x?.show ? '' : ' <span class="muted small">hidden</span>'}</span>`; }).join('')}</div>`;
-      const hidden = parts.filter((x) => !x.show);
-      const stat = (k, v, s) => `<div class="stat"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
-      const head = `<div class="card" style="margin-bottom:12px">
-        <div class="row"><b>Data as of ${esc(run.as_of)}</b> <span class="muted small">run ${esc(run.run_id)}${run.version ? ` · ${esc(run.version)}` : ''}${run.source ? ` · ${esc(run.source)}` : ''} · loaded ${esc(sgt(run.loaded_at))}</span></div>
-        ${partsHtml}
-        ${hidden.length ? `<p class="note">Not shown (holdout verdict): ${hidden.map((x) => `${esc(PART_NAME[x.part] || x.part)} ${esc(x.verdict)}${x.note ? ` (${esc(x.note)})` : ''}`).join('; ')}.</p>` : ''}
-        ${run.meta && Object.keys(run.meta).length ? `<details><summary class="small">Run notes</summary><ul class="small" style="margin:6px 0 0;padding-left:18px">${Object.entries(run.meta).map(([k, v]) => `<li><b>${esc(k)}</b> ${esc(typeof v === 'string' ? v : JSON.stringify(v))}</li>`).join('')}</ul></details>` : ''}
-      </div>`;
-
-      let body = '';
-      if (shown('driving_now')) {
-        const rc = shown('rich_cheap'), wk = shown('waking_up');
-        const greyN = pairs.filter((r) => r.grey).length, infoN = pairs.filter((r) => !r.grey && flag(r.informative_3m)).length;
-        const alerts = wk ? pairs.filter((r) => r.alert_kind && r.alert_kind !== 'none') : [];
-        const stats = `<div class="analytics">
-          ${stat('Pairs', `${pairs.length - greyN}/${pairs.length}`, greyN ? `greyed: ${esc(pairs.filter((r) => r.grey).map((r) => r.pair_id).join(', '))}` : 'no pair greyed')}
-          ${stat('Informative 3m', `${infoN}`, 'fits that beat the noise null')}
-          ${wk ? stat('Alerts', `${alerts.length}`, alerts.length ? esc(alerts.map((r) => `${r.pair_id} ${r.alert_group || ''}`.trim()).slice(0, 4).join(', ')) : 'no driver waking up') : ''}
-        </div>`;
-        const rows = pairs.map((r) => {
-          const on = openPair === r.pair_id;
-          const greys = list(r.grey_reasons_json);
-          return `<tr class="click${r.grey ? ' dv-grey' : ''}${on ? ' on' : ''}" data-p="${esc(r.pair_id)}" title="${esc(r.grey ? `no read: ${greys.join(', ') || 'greyed'}` : 'tap for the driver rows')}">
-            <td><b>${esc(r.pair_id)}</b>${r.grey ? '<div class="muted small">no read</div>' : ''}${r.top_source ? `<div class="muted small">${esc(r.top_source)}</div>` : ''}</td>
-            <td class="num">${esc(sgn(r.pips20, 0))}<div class="muted small">z ${esc(sgn(r.z20, 1))}</div></td>
-            <td>${drv(r.top1_name || r.top1_group, r.top1_sign, r.top1_share, r.top1_pips20, esc)}</td>
-            <td>${drv(r.top2_name || r.top2_group, r.top2_sign, r.top2_share, r.top2_pips20, esc)}</td>
-            <td>${drv(r.top3_name || r.top3_group, r.top3_sign, r.top3_share, r.top3_pips20, esc)}</td>
-            <td class="num">${esc(fnum(r.r2_3m, 2))}${flag(r.informative_3m) ? '*' : ''}</td>
-            <td class="num hide-sm">${esc(fnum(r.oos_r2_1y, 2))}</td>
-            <td class="num hide-sm">${rc ? `${esc(sgn(r.z60, 1))}${r.methodB_label ? `<div class="muted small">${esc(r.methodB_label)}</div>` : ''}` : '<span class="muted">—</span>'}</td>
-            <td>${wk ? (r.alert_kind && r.alert_kind !== 'none' ? `<span class="dv-alert" title="${esc(r.alert_sentence || '')}">${esc(String(r.alert_kind).toUpperCase())}</span> ${esc(r.alert_group || '')}${r.alert_first_date ? `<div class="muted small">since ${esc(r.alert_first_date)}</div>` : ''}` : '<span class="muted">none</span>') : '<span class="muted">—</span>'}${r.trend_state_noon ? `<div class="muted small">trend ${esc(r.trend_state_noon)}${r.trend_age != null ? ` ${esc(String(r.trend_age))}` : ''}</div>` : ''}</td>
-          </tr>${on ? pairDetail(r, drivers, esc) : ''}`;
-        }).join('');
-        body += stats + `<h2 class="sec">What's driving now</h2>
-          <p class="note" style="margin:0 0 8px">Per pair, the macro driver groups explaining its moves over the last 3 months (daily data) and 1 year. Share = share of the explained variance; sign = how the pair moves when the driver rises; R² 3m with * beat a noise null. Greyed pairs have no informative fit (managed or thin): the engine has no read for them. Tap a row for all its drivers, both windows.</p>
-          <div class="tablewrap"><table class="grid"><thead><tr><th>Pair</th><th class="num" title="the pair's move over the last 20 sessions, pips, and its z-score">20d pips</th><th>Driver 1</th><th>Driver 2</th><th>Driver 3</th><th class="num" title="R² of the 3-month window; * = informative against a noise null">R² 3m</th><th class="num hide-sm" title="out-of-sample R² of the 1-year window">oos R² 1y</th><th class="num hide-sm" title="rich/cheap: z-score of the 60-session residual">Rich/cheap z60</th><th>Alert · trend</th></tr></thead>
-          <tbody>${rows || '<tr><td colspan="9" class="muted">No pair rows in this snapshot.</td></tr>'}</tbody></table></div>`;
-        const lines = pairs.filter((r) => r.digest_line).map((r) => `${r.pair_id}: ${r.digest_line}`);
-        if (lines.length) body += `<details style="margin-top:10px"><summary>Digest lines (${lines.length})</summary><pre class="dv-line" style="margin-top:6px">${esc(lines.join('\n'))}</pre></details>`;
-      } else {
-        body += `<div class="card empty">The "what's driving now" part is not shown for this snapshot${parts.find((x) => x.part === 'driving_now') ? ` (verdict ${esc(parts.find((x) => x.part === 'driving_now').verdict)})` : ''}.</div>`;
-      }
-      // Levels and tactical rows, when their parts are shown: a generic table of the columns present.
-      for (const p of ['levels', 'tactical']) {
-        if (!shown(p)) continue;
-        const xs = items.filter((x) => x.part === p);
-        const pref = p === 'levels'
-          ? ['asset_id', 'level_kind', 'level_px', 'side', 'dist_pips', 'dist_atrc', 'verdict', 'confidence', 'relation_if_triggered', 'trigger_px', 'stop_px_if_triggered', 'instrument_hint']
-          : ['asset_id', 'rule_id', 'label', 'relation', 'side', 'verdict', 'confidence', 'horizon_sessions', 'stop_atr', 'instrument_hint', 'show_mode', 'note'];
-        const cols = xs.length ? pref.filter((c) => xs.some((x) => x[c] != null && x[c] !== '')) : [];
-        body += `<h2 class="sec" style="margin-top:16px">${esc(PART_NAME[p])} (${xs.length})</h2>` + (xs.length
-          ? `<div class="tablewrap"><table class="grid"><thead><tr>${cols.map((c) => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${xs.map((x) => `<tr>${cols.map((c) => `<td class="${typeof x[c] === 'number' ? 'num' : ''}">${esc(x[c] == null ? '' : typeof x[c] === 'number' ? String(Math.round(x[c] * 1000) / 1000) : String(x[c]))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
-          : '<div class="card empty">Part shown, but no rows loaded for it yet.</div>');
-      }
-      el.innerHTML = toolbar + head + body;
-      el.querySelectorAll('tr.click[data-p]').forEach((tr) => (tr.onclick = () => { openPair = openPair === tr.dataset.p ? null : tr.dataset.p; draw(d); }));
-      wire(d);
-    };
-    const wire = () => {
-      const sel = el.querySelector('#dvDate');
-      if (sel) sel.onchange = () => { store('driversdate', sel.value || ''); render(el, deps); };
-      el.querySelector('#dvRefresh').onclick = () => { delete cache[want || 'latest']; render(el, deps); };
-    };
-    // A snapshot is loaded once a day at most; keep it for 30 minutes.
-    const key = want || 'latest', hit = cache[key];
-    if (hit && Date.now() - hit.at < 30 * 60 * 1000) return draw(hit.d);
+    const my = ++gen, live = () => gen === my && active();
+    if (cache && Date.now() - cache.at < 15 * 60 * 1000) return draw(el, cache.d, deps);
     el.innerHTML = '<div class="muted">Loading…</div>';
-    rpc('dash_drivers', { p_as_of: want || null }).then((d) => { cache[key] = { d, at: Date.now() }; draw(d); })
-      .catch((e) => { if (live()) el.innerHTML = `<div class="card empty">Could not load: ${esc(e.message || e)}</div>`; });
+    fetch(URL + '?t=' + Math.floor(Date.now() / 300000), { credentials: 'omit', cache: 'no-cache' })
+      .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then((d) => { cache = { d, at: Date.now() }; if (live()) draw(el, d, deps); })
+      .catch((e) => { if (live()) el.innerHTML = `<div class="card empty">Could not load the live drivers: ${esc(e.message || e)}</div>`; });
   }
 
   window.MacroDeskDrivers = { render };
