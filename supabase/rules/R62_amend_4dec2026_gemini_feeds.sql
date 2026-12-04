@@ -1,0 +1,7 @@
+-- R62 amendment, 4 Dec 2026 (same thread, while R62 was still proposed): appends point 10, the five Gemini maker
+-- feeds and their 06:12 SGT Claude checker (built by the thread "Build Gemini daily maker feeds"). Single statement;
+-- read back: body length 5550 after. The exact appended text is in dash.rules (rid R62); point 10 in short: read
+-- gfeed_check_latest (folder 102hrT7IaDxVZMwDaEbzHK37qP49TydWa, run key GCHECK-<today>), use PASS feeds, FLAGGED
+-- minus flagged rows, skip the rest; FLOWS beside R16/positioning, DATA vs R42 PRINTS, CROWD beside R02 below CFTC,
+-- CBWATCH as central bank leads, WEEK vs R42 RADAR; all second reads, claims until checked; footer "gfeed: ...".
+-- update dash.rules set body = body || $p$ ... 10. GEMINI MAKER FEEDS ... $p$ where rid = 'R62' and status = 'proposed';

@@ -29,7 +29,8 @@ Times are SGT. "Both" = the Fable and Opus Takeaways (every rule in force is sco
 | Peer Takeaways | Gemini Carbon 07:05, Neon 07:20, Pipeline Neon ~06:45; ChatGPT Work | 06:45-07:30 | email | both, second reads | spec 1.3 |
 | Gemini books (brief state, tactical, structural) | Gemini task "Mark macro book and tape" only | 06:10 | Gemini Drive folder | Gemini editions; the Claude books see them only as peer emails | - |
 | Gemini country briefs | Gemini chats (4 Dec 2026), one Doc per country | ad hoc | Google Docs "Country brief <country> Dec 2026" | both, at most two a run | R62 point 7 |
-| Gemini maker feeds (flows, country tracker, crowd log, CB watch, event sheet) + Claude checker 06:15 | being built 4 Dec (thread "Build Gemini daily maker feeds") | ~06:00-06:15 | Gemini Drive folder | not yet | join the desk pack by amendment; each replaces its DESK INPUT twin |
+| Gemini maker feeds: FLOWS, DATA, CROWD, CBWATCH, WEEK | Gemini tasks (thread "Build Gemini daily maker feeds"), one Doc each, overwritten in place | 03:00-04:00 start, land by ~05:30 | Drive folder `102hrT7IaDxVZMwDaEbzHK37qP49TydWa`, `gfeed_*_current` | both | R62 point 10, gated by the checker |
+| Gemini feed checker | Claude task `trig_01GqDCSFNjqGMhNtgfnAjRym` | 06:12 | same folder, new file daily `gfeed_check_latest` | both | R62 point 10 (PASS use, FLAGGED minus flagged rows, else skip) |
 | Macro sleeve | Claude task `trig_011rFypo…` | Sun 19:31 | Drive `macro_sleeve_current` | both | R27 |
 | Fundamentals pack | Claude task `trig_019siN4t…` | Sun 18:41 | market pack section G | both | spec 2.1 |
 | Supabase reads (positioning, event library, quadrants, Carver, trend, stance ledger) | edge functions and pg_cron | overnight | schema `dash`, `stance` | both | spec 1.7, 1.12 |
@@ -49,6 +50,8 @@ read the diff, merge.
 
 ## Overlaps kept on purpose, and dead pieces
 
+- The Gemini "central bank docs" and "event preview" DESK INPUT tasks keep running beside CBWATCH and WEEK (they
+  cover document diffs and prose previews; the feeds are structured tables); the runs treat the same story as one item.
 - Four news sweeps (Exa, Bloomberg, inbox sweep, Gemini Fed & Asia wire) overlap; all kept (owner: keep every
   input); the runs dedupe by story under spec 1.2.
 - Pipeline Neon's 60-day Live Corr and our `corr_shift` (R59): Neon's serves Neon only.
