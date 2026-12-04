@@ -7,6 +7,8 @@ from hybrid.audit_output import fields, numeric, read_json, require
 from .feeds import assets as inventory
 from .indicators import CATALOG, format_reading
 from .indicator_publish import LIMIT, META_KEYS, build_token, confluence, leaders
+from .indicator_retention import date_bounds
+from .yield_feed import BONDS
 from .publish import TIMEFRAMES, encoded
 
 
@@ -44,6 +46,15 @@ def audit_cell(cell, study, observed):
     require(type(text) is str and text == expected, "indicator text differs from the canonical derived fields")
 
 
+def audit_rows(rows, meta):
+    require(type(rows) is dict and set(rows) == {s["id"] for s in CATALOG}, "indicator card coverage")
+    for study in CATALOG:
+        pair = rows[study["id"]]
+        require(type(pair) is dict and set(pair) == set(TIMEFRAMES), "indicator timeframes")
+        audit_cell(pair["D"], study, meta["daily"] is not None)
+        audit_cell(pair["W"], study, meta["weekly"] is not None)
+
+
 def audit_indicator_output(root, legacy):
     path = root / "indicators.json"
     idx = read_json(path, LIMIT)
@@ -62,11 +73,19 @@ def audit_indicator_output(root, legacy):
     sizes = []
     for meta, original in zip(idx["assets"], legacy["assets"]):
         asset = original["id"]
-        require(type(meta) is dict and set(meta) - {"historyWarning"} == {*META_KEYS, "weeklySession"},
+        require(type(meta) is dict and set(meta) - {"historyWarning", "retained"} == {*META_KEYS, "weeklySession"},
                 "indicator asset metadata")
         if "historyWarning" in meta:
             require(asset in ("USDCNH", "AUDCNH") and meta["historyWarning"] is True, "invalid history warning")
-        require(all(meta[key] == original.get(key) for key in META_KEYS), "indicator asset metadata differs")
+        if "retained" in meta:
+            require(asset in BONDS and meta["retained"] is True and original["status"] == "unavailable"
+                    and original["barType"] == "unavailable" and original["daily"] is None and original["weekly"] is None
+                    and meta["status"] == "stale" and meta["barType"] == "ohlc" and original["expected"]
+                    and all(meta[k] == original[k] for k in ("id", "name", "group")), "invalid retained asset")
+            date_bounds(meta, date.fromisoformat(original["expected"]))
+            require(meta["weeklyStatus"] == ("stale" if meta["weekly"] else "unavailable"), "retained week claimed fresh")
+        else:
+            require(all(meta[key] == original.get(key) for key in META_KEYS), "indicator asset metadata differs")
         require(asset in definitions and meta["group"] == definitions[asset][0]
                 and meta["name"] in (asset, definitions[asset][1]), "unrecognized indicator asset metadata")
         if meta["weekly"] is None:
@@ -82,12 +101,7 @@ def audit_indicator_output(root, legacy):
         require(type(shard["schema"]) is int and shard["schema"] == 1 and shard["build_id"] == idx["build_id"]
                 and shard["asset"] == asset, "indicator card identity")
         rows = shard["rows"]
-        require(type(rows) is dict and set(rows) == {s["id"] for s in CATALOG}, "indicator card coverage")
-        for study in CATALOG:
-            pair = rows[study["id"]]
-            require(type(pair) is dict and set(pair) == set(TIMEFRAMES), "indicator timeframes")
-            audit_cell(pair["D"], study, meta["daily"] is not None)
-            audit_cell(pair["W"], study, meta["weekly"] is not None)
+        audit_rows(rows, meta)
         cells[asset] = rows
 
     for study in CATALOG:

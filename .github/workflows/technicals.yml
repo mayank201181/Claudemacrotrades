@@ -6,6 +6,7 @@ on:
       - 'technicals/indicators.py'
       - 'technicals/indicators.md'
       - 'technicals/indicator_publish.py'
+      - 'technicals/indicator_retention.py'
       - 'technicals/indicator_audit.py'
       - 'technicals/publish.py'
       - 'technicals/audit.py'
