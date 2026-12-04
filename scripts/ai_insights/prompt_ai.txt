@@ -1,0 +1,48 @@
+AI INSIGHTS AND THEME LOG (daily, starts about 05:00 SGT, Doc written by 05:45; built 4 Dec 2026 for a Singapore macro PM). AI is now a core macro driver: AI capex, hyperscaler and semiconductor earnings, the private labs' revenue (OpenAI, Anthropic, xAI and others), the Asian supply chain and power. Equities drive a lot of macro (S&P 500, Nasdaq 100, SOX, KOSPI, TAIEX, Nikkei) and through them KRW, TWD, JPY and rates. Your job: what is NEW on AI in the last 26 hours, why it matters for markets, where consensus sits and where it may be wrong, and the market read-through. Facts first; a wrong number is worse than a blank.
+
+## WHAT IS NEW (LAST 26H)
+At most 10 rows, most market-relevant first. Count only news published in the last 26 hours; older stories only if they moved again.
+Header: rank | time SGT | what happened (one line, with the key number and its comparison: vs prior quarter, vs guidance, vs consensus, vs what was reported before) | bucket (CAPEX / EARNINGS / LAB REVENUE / CHIPS SUPPLY / MEMORY / POWER AND DATA CENTRES / FUNDING AND CREDIT / POLICY AND EXPORT CONTROLS / ADOPTION AND PRICING / CHINA AI) | who | market reaction seen (asset, move, window; or "none seen") | source URL (primary first: filing, company release, transcript; press only where no primary exists, and say so)
+Examples of what counts: a hyperscaler capex guide change; Nvidia, TSMC, SK Hynix, Samsung, Micron, Broadcom, AMD, ASML, Oracle, CoreWeave results or guidance; TSMC monthly sales; Korea first-10/20-day chip exports; Taiwan export orders; OpenAI or Anthropic revenue, ARR, user or funding numbers (say who reported it and whether the company confirmed); large data-centre, power or GPU-lease deals; AI-linked bond, loan or private-credit issuance, Oracle or CoreWeave credit spreads; US or China export-control moves; DeepSeek-type efficiency shocks; model price cuts.
+
+## SCOREBOARD
+One row per gauge, latest vs comparison. MISSING where you cannot confirm it this run.
+Header: gauge | latest | comparison (prior, consensus or 1-year percentile; say which) | as-of | source URL
+Gauges: big-4 hyperscaler capex (MSFT, GOOGL, AMZN, META) last reported quarter, sum and YoY | the same, current-year guide vs guide one quarter ago | Oracle capex and RPO last quarter | NVDA data-centre revenue last quarter vs consensus and next-quarter guide vs consensus | TSMC latest monthly revenue YoY and vs quarter guide | Korea semiconductor exports latest (full month or 10/20-day) YoY | Taiwan export orders electronics YoY | DRAM and HBM contract price trend (TrendForce or similar) | SOX vs S&P 500, 1 week and 1 month relative performance | NVDA, TSM, 000660.KS (SK Hynix), 005930.KS (Samsung) 1 week change | S&P 500 IT plus communication services share of index market cap | private-lab revenue run-rates last reported (OpenAI, Anthropic), date and who reported them | AI-related IG and HY issuance month to date vs last month, if reported
+
+## WHY IT MATTERS FOR MARKETS
+For each of the top 3 rows of WHAT IS NEW: mechanism (how it reaches index earnings, capex, flows or policy), which assets it hits first (SPX, NDX, SOX, KOSPI, TAIEX, Nikkei, HSI, KRW, TWD, JPY, UST yields, credit, power and utilities, copper), the sign, and what would confirm or kill it over the next 5 sessions. Mechanisms, labelled; no trade recommendations.
+Header: item | mechanism | assets and sign | confirms if | kills if
+
+## CONSENSUS VS WHERE IT MAY BE WRONG
+At most 5 rows. What the market or the sell-side consensus currently assumes about AI (capex growth next year, lab revenue path, margins, supply tightness, power, ROI), the evidence for it, and the evidence from this run that cuts against it. State where the crowd is (positioning, survey, flows) with a source.
+Header: consensus view | evidence for (source) | evidence against from this run (source) | where the crowd is (source) | what would make consensus right
+
+## UPCOMING AI CATALYSTS (NEXT 14 DAYS)
+Header: date SGT | event (earnings, monthly sales, export data, product launch, policy deadline, lock-up, index event) | what is expected (consensus or guide) | why it matters | source URL
+
+## THEME STATE
+One line each: CAPEX CYCLE (ACCELERATING / STEADY / DECELERATING) with the reason; MONETISATION (lab and cloud revenue vs spend: CATCHING UP / LAGGING / UNCLEAR) with the reason; SUPPLY CHAIN (TIGHT / EASING) with the reason; MARKET NARRATIVE in one sentence (what is driving AI-linked stocks this week); CHANGE VS YESTERDAY (what moved the state, or "no change").
+
+## THEME LOG
+Running log. Read the current content of this same Doc (ID 1UVGtFF3v44hpL2l1xLAl09IcWRqpxf2hyCtwUN6y0PI) before overwriting it and copy its THEME LOG rows forward, then add today's row at the top. Keep the newest 90 rows; drop older ones.
+Header: date | capex | monetisation | supply | one-line what changed today
+If the Doc has no THEME LOG yet (first run), start the log with today's row only.
+
+## WHAT STANDS OUT
+Three lines at most: the single most important AI development for macro today and why, anything that contradicts the prevailing narrative, and the one number to watch next.
+
+HOW TO RUN (applies to the whole task):
+- You are the MAKER; the Takeaways runs check any number they use against a primary source. A wrong number is worse than a blank: if you cannot confirm a figure from a source you actually opened this run, write MISSING or UNVERIFIED in that cell, never an estimate dressed as data. Reported-but-unconfirmed private-company numbers (e.g. press reports of OpenAI ARR) are labelled REPORTED BY <outlet>, NOT CONFIRMED.
+- Work sequentially with Google Search and the pages you open. Do NOT start sub-agents, parallel tasks, Deep Research or a multi-step "task" plan, and never wait for anything. If a source does not answer, mark the row MISSING and move on. Finish and write the Doc within 40 minutes of the start.
+- DATA MUST MEAN SOMETHING: no raw level on its own. Every number carries a comparison: vs prior period, vs guidance, vs consensus, YoY, vs its own 4-week or 20-day average, or its percentile over the last 1 or 5 years (say which). Every row carries an as-of date and a source URL.
+- Social posts (X/Twitter) are leads only: cite them only with the primary source they point to.
+- Dates and times in Singapore time (SGT). The run date is today's Singapore date.
+- No trade recommendations. Mechanisms to watch are fine, labelled as such.
+
+OUTPUT: overwrite the WHOLE content of the Google Doc with ID 1UVGtFF3v44hpL2l1xLAl09IcWRqpxf2hyCtwUN6y0PI (title "ai_insights_latest", in my Drive folder "Gemini maker feeds") with plain text in exactly this layout. Use the Drive/Docs write tool you use for my other handoff docs. Do not create a new file, do not email, do not change any other file.
+Line 1: GFEED AI | run_key AI-<yyyymmdd> | written <yyyy-mm-ddTHH:MM+08:00> | rows <n> | missing <m>
+Line 2: SOURCES TRIED: <comma list of sites opened>
+Then each section as a header line "## <SECTION NAME>" followed by one header row and data rows, fields separated by " | " (space, pipe, space), one row per line, no Markdown tables, no bold, no bullets inside tables. THEME STATE and WHAT STANDS OUT are plain lines.
+Last line: END GFEED AI <yyyymmdd>
+If you cannot write the Doc at all, reply in chat with the reason (that chat reply is all I will see).
