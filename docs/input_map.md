@@ -30,6 +30,7 @@ Times are SGT. "Both" = the Fable and Opus Takeaways (every rule in force is sco
 | Gemini books (brief state, tactical, structural) | Gemini task "Mark macro book and tape" only | 06:10 | Gemini Drive folder | Gemini editions; the Claude books see them only as peer emails | - |
 | Gemini country briefs | Gemini chats (4 Dec 2026), one Doc per country | ad hoc | Google Docs "Country brief <country> Dec 2026" | both, at most two a run | R62 point 7 |
 | Gemini maker feeds: FLOWS, DATA, CROWD, CBWATCH, WEEK | Gemini tasks (thread "Build Gemini daily maker feeds"), one Doc each, overwritten in place | 03:00-04:00 start, land by ~05:30 | Drive folder `102hrT7IaDxVZMwDaEbzHK37qP49TydWa`, `gfeed_*_current` | both | R62 point 10, gated by the checker |
+| Gemini AI insights + theme log | Gemini task "GFEED AI insights and theme log" (thread "Add daily AI insights section"), one Doc overwritten in place, theme log carried forward | 05:00 start, lands by ~05:45 | Drive folder `102hrT7IaDxVZMwDaEbzHK37qP49TydWa`, `ai_insights_latest` (`1UVGtFF3v44hpL2l1xLAl09IcWRqpxf2hyCtwUN6y0PI`) | both | R63 (not gated by the checker; numbers checked under 2.7/R32) |
 | Gemini feed checker | Claude task `trig_01GqDCSFNjqGMhNtgfnAjRym` | 06:12 | same folder, new file daily `gfeed_check_latest` | both | R62 point 10 (PASS use, FLAGGED minus flagged rows, else skip) |
 | Macro sleeve | Claude task `trig_011rFypo…` | Sun 19:31 | Drive `macro_sleeve_current` | both | R27 |
 | Fundamentals pack | Claude task `trig_019siN4t…` | Sun 18:41 | market pack section G | both | spec 2.1 |
