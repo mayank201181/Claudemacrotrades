@@ -1178,6 +1178,12 @@ a compliance view). Details in `docs/history.md`.
     close but never take the target; R14 no re-card while open; scorecard counts limit fills. Body md5 8c98ae35, text
     `supabase/rules/R60_resting_limit_at_ref.sql`. CHECK Mon 7 Dec: both footers print the R60 line; any missed card
     names the limit test. Review 31 Jan 2027 (revert if limit fills average <= -0.3R over 15).
+    A50 FOLLOW-UP (4 Dec, his "Astra free, go ahead"; chat https://chatgpt.com/c/6b1228cb-5e0c-83ec-9457-1b616960eb21,
+    zip astra_A50_trend_confluence.zip): diversified vol-scaled trend portfolio on 106 clean instruments, 0/10 variants
+    pass (12M daily sleeve OOS Sharpe 0.36, CI spans zero); trend-score confluence filter 0 PASS / 0 WATCH over 4,598
+    event cells; Q3 base rates info only (rates show 63-day continuation after extreme scores). Asia/EM FX sleeve looked
+    strong but USDTRY carried 85% of it before carry. Checks: independent rebuild exact, SG Trend Index sign match 21/24
+    years (r 0.54). No code shipped, no Takeaways rule. Conclusion: technicals stay info-only on the tab.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
