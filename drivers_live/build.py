@@ -1,0 +1,477 @@
+"""Drivers tab, live (4 Dec 2026, owner's ask: the tab should show what is driving the dollar and other assets now).
+
+Descriptive only: rolling correlations, betas and a small regression per target, each compared with its own
+five-year history. No backtest, no edge verdict, nothing here moves a card. Published as derived statistics only
+(moves, correlations, betas, percentiles); raw price series are not published.
+
+Sources: Yahoo daily closes (FX, DXY, equities, oil, gold, VIX, UST 10y), US Treasury par curve (US 2y, with FRED
+DGS2 for history), ECB AAA curve 2y (EUR), Japan MOF JGB 2y (JPY), CFTC TFF (net USD vs 7 G10 futures).
+
+Run: python -m drivers_live.build --out out
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import io
+import json
+import math
+import re
+import sys
+import time
+import urllib.parse
+import urllib.request
+from datetime import date, datetime, timedelta, timezone
+
+import numpy as np
+import pandas as pd
+
+NOW = datetime.now(timezone.utc)
+HIST_YEARS = 5          # comparison window for percentiles
+SHORT, LONG = 20, 60    # rolling windows (sessions)
+UA_PLAIN = {"query1.finance.yahoo.com": "Mozilla/5.0", "query2.finance.yahoo.com": "Mozilla/5.0",
+            "fred.stlouisfed.org": "python-requests/2.32.3"}
+UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/130.0.0.0 Safari/537.36"
+
+# key: (label, yahoo symbol, kind)  kind px = % change, yld = change in bp (Yahoo quotes ^TNX in %), lvl = point change
+YAHOO = {
+    "DXY": ("DXY", "DX-Y.NYB", "px"), "EURUSD": ("EURUSD", "EURUSD=X", "px"), "USDJPY": ("USDJPY", "JPY=X", "px"),
+    "GBPUSD": ("GBPUSD", "GBPUSD=X", "px"), "AUDUSD": ("AUDUSD", "AUDUSD=X", "px"), "USDCAD": ("USDCAD", "CAD=X", "px"),
+    "USDCNY": ("USDCNY", "CNY=X", "px"), "USDKRW": ("USDKRW", "KRW=X", "px"), "USDTWD": ("USDTWD", "TWD=X", "px"),
+    "USDSGD": ("USDSGD", "SGD=X", "px"), "USDINR": ("USDINR", "INR=X", "px"), "USDIDR": ("USDIDR", "IDR=X", "px"),
+    "GOLD": ("Gold", "GC=F", "px"), "SPX": ("S&P 500", "^GSPC", "px"), "SOX": ("SOX semis", "^SOX", "px"),
+    "NKY": ("Nikkei 225", "^N225", "px"),
+    "BRENT": ("Brent", "BZ=F", "px"), "VIX": ("VIX", "^VIX", "lvl"), "UST10": ("UST 10y", "^TNX", "yld"),
+    "COPPER": ("Copper", "HG=F", "px"),
+}
+
+# Targets shown on the tab. usd_up: +1 when a rise in the quote is USD up (or the asset up for non-FX).
+TARGETS = [
+    ("DXY", "Dollar index", "usd"), ("EURUSD", "EURUSD", "g10"), ("USDJPY", "USDJPY", "g10"),
+    ("GBPUSD", "GBPUSD", "g10"), ("AUDUSD", "AUDUSD", "g10"), ("USDCAD", "USDCAD", "g10"),
+    ("USDCNY", "USDCNY", "asia"), ("USDKRW", "USDKRW", "asia"), ("USDTWD", "USDTWD", "asia"),
+    ("USDSGD", "USDSGD", "asia"), ("USDINR", "USDINR", "asia"), ("USDIDR", "USDIDR", "asia"),
+    ("GOLD", "Gold", "other"), ("SPX", "S&P 500", "other"), ("NKY", "Nikkei 225", "other"),
+]
+# Drivers per target (keys into the driver table). "DIFF_EUR"/"DIFF_JPY" are the 2y USD minus EUR/JPY differentials.
+BASE_DRIVERS = ["US2Y", "UST10", "SPX", "SOX", "VIX", "BRENT", "GOLD", "COPPER"]
+EXTRA = {
+    "DXY": ["DIFF_EUR", "DIFF_JPY"], "EURUSD": ["DIFF_EUR"], "USDJPY": ["DIFF_JPY", "NKY"],
+    "USDCNY": ["DXY"], "USDKRW": ["DXY", "USDCNY"], "USDTWD": ["DXY", "USDCNY"], "USDSGD": ["DXY", "USDCNY"],
+    "USDINR": ["DXY"], "USDIDR": ["DXY", "USDCNY"], "AUDUSD": ["USDCNY"], "GBPUSD": [], "USDCAD": [],
+    "GOLD": ["DXY"], "SPX": ["DXY"], "NKY": ["USDJPY"],
+}
+# Small multivariate model per target for the 1m attribution: rates leg, equities, oil, plus CNY for Asia.
+# "A|B" = use A, or B when A did not load today.
+MODEL = {
+    "DXY": ["DIFF_EUR|US2Y", "SPX", "BRENT"], "EURUSD": ["DIFF_EUR|US2Y", "SPX", "BRENT"], "USDJPY": ["DIFF_JPY|US2Y", "SPX", "BRENT"],
+    "GBPUSD": ["US2Y", "SPX", "BRENT"], "AUDUSD": ["US2Y", "SPX", "COPPER", "USDCNY"], "USDCAD": ["US2Y", "SPX", "BRENT"],
+    "USDCNY": ["US2Y", "SPX", "DXY"], "USDKRW": ["SOX", "USDCNY", "DXY"], "USDTWD": ["SOX", "USDCNY", "DXY"],
+    "USDSGD": ["USDCNY", "DXY", "SPX"], "USDINR": ["DXY", "BRENT", "SPX"], "USDIDR": ["DXY", "USDCNY", "SPX"],
+    "GOLD": ["UST10", "DXY", "SPX"], "SPX": ["UST10", "VIX", "BRENT"], "NKY": ["USDJPY", "SPX", "SOX"],
+}
+DRIVER_NAME = {"US2Y": "US 2y", "DIFF_EUR": "2y USD-EUR diff", "DIFF_JPY": "2y USD-JPY diff"}
+DRIVER_UNIT = {"px": "%", "yld": "bp", "lvl": "pt", "bp": "bp"}
+
+
+def log(*a):
+    print(*a, file=sys.stderr, flush=True)
+
+
+def get(url, timeout=60, tries=3):
+    host = urllib.parse.urlsplit(url).hostname or ""
+    last = None
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA_PLAIN.get(host, UA), "Accept": "*/*"})
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read()
+        except Exception as e:  # noqa: BLE001
+            last = e
+            time.sleep(3.0 * (i + 1))
+    raise last
+
+
+# ------------------------------------------------------------------ fetchers
+def yahoo(sym):
+    path = f"/v8/finance/chart/{urllib.parse.quote(sym)}?range=10y&interval=1d&includePrePost=false"
+    try:
+        j = json.loads(get("https://query1.finance.yahoo.com" + path))
+    except Exception:  # noqa: BLE001
+        j = json.loads(get("https://query2.finance.yahoo.com" + path))
+    res = j["chart"]["result"][0]
+    tz = res["meta"].get("exchangeTimezoneName") or "UTC"
+    q = res["indicators"]["quote"][0]
+    ts, cl, op = res.get("timestamp", []), q["close"], q["open"]
+    idx = pd.to_datetime(ts, unit="s", utc=True).tz_convert(tz).date
+    if sym.endswith("=X"):
+        # Yahoo's completed FX daily bars are a snapshot at 00:00 GMT (open == close), i.e. about two hours after the
+        # New York close of the previous session; only the live bar's close moves. So the previous session's close is
+        # the next bar's open, and the live bar's close is today's price so far. Without this shift FX lagged every
+        # US series by a day (EURUSD vs the 2y USD-EUR differential: corr 0.02 daily, -0.37 shifted, 2021-2026).
+        vals = list(op[1:]) + [cl[-1]]
+        s = pd.Series(vals, index=pd.Index(idx, name="date"), dtype="float64").dropna()
+    else:
+        s = pd.Series(cl, index=pd.Index(idx, name="date"), dtype="float64").dropna()
+    s = s[~s.index.duplicated(keep="last")]
+    return s.sort_index()
+
+
+def ust2y():
+    out = {}
+    try:
+        for ln in get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2&cosd={NOW.year - HIST_YEARS - 1}-01-01").decode().splitlines()[1:]:
+            d, _, v = ln.partition(",")
+            try:
+                out[date.fromisoformat(d)] = float(v)
+            except ValueError:
+                pass
+    except Exception as e:  # noqa: BLE001
+        log("FRED DGS2 failed", e)
+    urls = [("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/"
+             f"par-yield-curve-rates-{y}.csv") for y in (NOW.year - 1, NOW.year)]
+    urls.append("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/current-month/par-yield-curve/csv/current-month.csv")
+    for u in urls:
+        try:
+            t = get(u, timeout=40, tries=2).decode("utf-8", "replace").splitlines()
+        except Exception as e:  # noqa: BLE001
+            log("Treasury", u, e)
+            continue
+        hdr = [h.strip('"') for h in t[0].split(",")]
+        if "2 Yr" not in hdr:
+            continue
+        i = hdr.index("2 Yr")
+        for ln in t[1:]:
+            c = ln.split(",")
+            try:
+                m, dd, yy = c[0].strip('"').split("/")
+                out[date(int(yy), int(m), int(dd))] = float(c[i])
+            except (ValueError, IndexError):
+                continue
+    return pd.Series(out, dtype="float64").sort_index()
+
+
+def ecb2y():
+    s = f"{NOW.year - HIST_YEARS - 1}-01-01"
+    path = f"/service/data/YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_2Y?format=csvdata&startPeriod={s}"
+    try:
+        raw = get("https://data-api.ecb.europa.eu" + path, timeout=90, tries=4)
+    except Exception:  # noqa: BLE001  (the ECB API answers 503 now and then; the old host still serves the same data)
+        raw = get("https://sdw-wsrest.ecb.europa.eu" + path, timeout=90, tries=3)
+    rd = csv.DictReader(io.StringIO(raw.decode()))
+    return pd.Series({date.fromisoformat(r["TIME_PERIOD"]): float(r["OBS_VALUE"]) for r in rd if r.get("OBS_VALUE")}, dtype="float64").sort_index()
+
+
+def jgb2y():
+    out = {}
+
+    def parse(raw):
+        for ln in raw.decode("shift_jis", "replace").splitlines():
+            c = ln.split(",")
+            m = re.match(r"(\d{4})/(\d{1,2})/(\d{1,2})$", c[0].strip())
+            if m and len(c) > 2:
+                try:
+                    out[date(int(m[1]), int(m[2]), int(m[3]))] = float(c[2])
+                except ValueError:
+                    pass
+    parse(get("https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/historical/jgbcme_all.csv", timeout=120))
+    parse(get("https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv"))
+    s = pd.Series(out, dtype="float64").sort_index()
+    return s[s.index >= date(NOW.year - HIST_YEARS - 1, 1, 1)]
+
+
+CFTC_FX = [("EUR", "099741", 125000, "EURUSD", True), ("JPY", "097741", 12500000, "USDJPY", False),
+           ("GBP", "096742", 62500, "GBPUSD", True), ("AUD", "232741", 100000, "AUDUSD", True),
+           ("CAD", "090741", 100000, "USDCAD", False), ("CHF", "092741", 125000, None, False),
+           ("NZD", "112741", 100000, None, True)]
+
+
+def cftc_usd(px):
+    """Net USD of leveraged funds and asset managers vs the 7 G10 futures, USD bn at weekly spot (as market pack I)."""
+    extra = {"CHF": yahoo("CHF=X"), "NZD": yahoo("NZDUSD=X")}
+    since = (NOW - timedelta(days=3 * 365 + 60)).strftime("%Y-%m-%d")
+    codes = ",".join(f"'{c}'" for _, c, _, _, _ in CFTC_FX)
+    cols = ("cftc_contract_market_code,report_date_as_yyyy_mm_dd,lev_money_positions_long,lev_money_positions_short,"
+            "asset_mgr_positions_long,asset_mgr_positions_short")
+    where = urllib.parse.quote(f"cftc_contract_market_code in({codes}) and report_date_as_yyyy_mm_dd>'{since}'")
+    data = json.loads(get(f"https://publicreporting.cftc.gov/resource/gpe5-46if.json?$select={cols}&$where={where}&$limit=20000", timeout=120, tries=2))
+    meta = {c: (ccy, size, key, xxxusd) for ccy, c, size, key, xxxusd in CFTC_FX}
+    agg = {}
+    for r in data:
+        ccy, size, key, xxxusd = meta[r["cftc_contract_market_code"]]
+        s = (px[key] if key else extra[ccy]).dropna()
+        d = date.fromisoformat(r["report_date_as_yyyy_mm_dd"][:10])
+        s = s[s.index <= d]
+        if s.empty or any(r.get(f) in (None, "") for f in cols.split(",")[2:]):
+            continue
+        usd_per = float(s.iloc[-1]) if xxxusd else 1.0 / float(s.iloc[-1])
+        a = agg.setdefault(d, {"lev": 0.0, "am": 0.0, "n": 0})
+        a["n"] += 1
+        for k, lc, sc in (("lev", "lev_money_positions_long", "lev_money_positions_short"),
+                          ("am", "asset_mgr_positions_long", "asset_mgr_positions_short")):
+            a[k] -= (float(r[lc]) - float(r[sc])) * size * usd_per / 1e9
+    rows = [(d, agg[d]) for d in sorted(agg) if agg[d]["n"] == len(CFTC_FX)]
+    out = {}
+    for k in ("lev", "am"):
+        xs = [v[k] for _, v in rows]
+        if len(xs) < 10:
+            continue
+        last = xs[-1]
+        out[k] = {"as_of": rows[-1][0].isoformat(), "usd_bn": round(last, 1),
+                  "chg_1w": round(last - xs[-2], 1), "chg_4w": round(last - xs[-5], 1),
+                  "pct_3y": round(100.0 * sum(1 for v in xs if v <= last) / len(xs)),
+                  "spark": [round(v, 1) for v in xs[-52:]]}
+    return out
+
+
+# ------------------------------------------------------------------ maths
+def changes(s, kind):
+    """Daily change on the series' own calendar: % for prices, bp for yields (Yahoo ^TNX is in %), points for levels."""
+    if kind == "px":
+        return (s / s.shift(1) - 1) * 100
+    if kind == "yld":
+        return (s - s.shift(1)) * 100
+    if kind == "bp":
+        return s - s.shift(1)
+    return s - s.shift(1)
+
+
+def window_move(s, kind, n):
+    s = s.dropna()
+    if len(s) <= n:
+        return None
+    a, b = float(s.iloc[-1 - n]), float(s.iloc[-1])
+    v = (b / a - 1) * 100 if kind == "px" else (b - a) * (100 if kind == "yld" else 1)
+    return round(v, 3)
+
+
+def pct_rank(hist, x):
+    h = np.asarray([v for v in hist if np.isfinite(v)])
+    if not len(h) or x is None or not np.isfinite(x):
+        return None
+    return int(round(100.0 * (h <= x).sum() / len(h)))
+
+
+def rnd(x, p=3):
+    return None if x is None or not np.isfinite(x) else round(float(x), p)
+
+
+def aligned(levels, kinds, keys):
+    """Daily changes over the dates where every series has a print (changes between consecutive common dates)."""
+    df = pd.DataFrame({k: levels[k] for k in keys}).dropna()
+    return pd.DataFrame({k: changes(df[k], kinds[k]) for k in keys}).dropna()
+
+
+def weekly_spark(series, n_weeks=52):
+    s = series.dropna()
+    if s.empty:
+        return []
+    pts = s.iloc[::-5][:n_weeks][::-1]
+    return [rnd(v, 2) for v in pts.values]
+
+
+# ------------------------------------------------------------------ build
+def build(out_dir):
+    levels, kinds, names, failures = {}, {}, {}, []
+    for key, (label, sym, kind) in YAHOO.items():
+        try:
+            s = yahoo(sym)
+            levels[key], kinds[key], names[key] = s, kind, label
+            log("ok", key, len(s), s.index[-1])
+        except Exception as e:  # noqa: BLE001
+            failures.append(f"{label} ({sym}): {type(e).__name__}")
+            log("fail", key, e)
+        time.sleep(0.6)
+    # Rates
+    rates_note = []
+    try:
+        us = ust2y()
+        levels["US2Y"], kinds["US2Y"], names["US2Y"] = us, "yld", "US 2y"
+    except Exception as e:  # noqa: BLE001
+        us = None
+        failures.append(f"US 2y: {type(e).__name__}")
+    for key, fn, src in (("DIFF_EUR", ecb2y, "ECB AAA"), ("DIFF_JPY", jgb2y, "Japan MOF")):
+        if us is None or us.empty:
+            break
+        try:
+            o = fn()
+            cal = sorted(set(us.index) | set(o.index))
+            cal = [d for d in cal if d >= max(us.index[0], o.index[0])]
+            a = us.reindex(cal).ffill()
+            b = o.reindex(cal).ffill()
+            diff = ((a - b) * 100).dropna()  # bp, each leg carried from its own last print
+            levels[key], kinds[key], names[key] = diff, "bp", DRIVER_NAME[key]
+            rates_note.append({"pair": key[-3:], "source": src, "us_last": us.index[-1].isoformat(), "other_last": o.index[-1].isoformat(),
+                               "us_2y": rnd(us.iloc[-1], 3), "other_2y": rnd(o.iloc[-1], 3)})
+        except Exception as e:  # noqa: BLE001
+            failures.append(f"{DRIVER_NAME[key]} ({src}): {type(e).__name__}")
+            log("fail", key, e)
+
+    hist_start = (NOW - timedelta(days=365 * HIST_YEARS)).date()
+    targets_out = []
+    for tkey, tname, group in TARGETS:
+        if tkey not in levels:
+            continue
+        drv_keys = [k for k in BASE_DRIVERS + EXTRA.get(tkey, []) if k in levels and k != tkey]
+        tmoves = {n: window_move(levels[tkey], kinds[tkey], k) for n, k in (("1d", 1), ("1w", 5), ("1m", 21), ("3m", 63))}
+        rows = []
+        for dk in drv_keys:
+            ch = aligned(levels, kinds, [tkey, dk])
+            if len(ch) < LONG + 30:
+                continue
+            y, x = ch[tkey], ch[dk]
+            c20, c60 = y.rolling(SHORT).corr(x), y.rolling(LONG).corr(x)
+            b60 = y.rolling(LONG).cov(x) / x.rolling(LONG).var()
+            h = c60[c60.index >= hist_start]
+            last_c60, last_c20 = float(c60.iloc[-1]), float(c20.iloc[-1])
+            c60_1m = float(c60.iloc[-22]) if len(c60) > 22 else None
+            r2_hist = (h ** 2)
+            rows.append({
+                "key": dk, "name": names[dk], "unit": DRIVER_UNIT[kinds[dk]],
+                "corr20": rnd(last_c20, 2), "corr60": rnd(last_c60, 2), "corr60_1m_ago": rnd(c60_1m, 2),
+                "corr60_med5y": rnd(float(h.median()), 2) if len(h) else None,
+                "corr60_pct5y": pct_rank(h.values, last_c60),
+                "strength_pct5y": pct_rank(r2_hist.values, last_c60 ** 2),
+                "beta60": rnd(float(b60.iloc[-1]), 4),
+                "driver_1w": window_move(levels[dk], kinds[dk], 5), "driver_1m": window_move(levels[dk], kinds[dk], 21),
+                "spark": weekly_spark(c60),
+                "last_common": ch.index[-1].isoformat(),
+            })
+        rows.sort(key=lambda r: -(abs(r["corr60"] or 0)))
+        # multivariate 60d model and 1m attribution
+        model = None
+        mk = []
+        for alt in MODEL.get(tkey, []):
+            k = next((a for a in alt.split("|") if a in levels and a != tkey), None)
+            if k:
+                mk.append(k)
+        if mk:
+            ch = aligned(levels, kinds, [tkey] + mk)
+            if len(ch) >= LONG + 300:
+                Y, X = ch[tkey].values, ch[mk].values
+                r2s, idx = [], ch.index
+                betas_last = None
+                # rolling R2 every 5 sessions over the history window (cheap), plus the last day exactly
+                pos = [i for i in range(LONG, len(ch) + 1, 5) if idx[i - 1] >= hist_start] + [len(ch)]
+                for i in sorted(set(pos)):
+                    xx = np.column_stack([np.ones(LONG), X[i - LONG:i]])
+                    yy = Y[i - LONG:i]
+                    b, *_ = np.linalg.lstsq(xx, yy, rcond=None)
+                    res = yy - xx @ b
+                    tss = ((yy - yy.mean()) ** 2).sum()
+                    r2s.append(1 - (res ** 2).sum() / tss if tss > 0 else np.nan)
+                    if i == len(ch):
+                        betas_last = b
+                r2_last = r2s[-1]
+                # attribution over the last 21 common sessions: beta x summed driver changes
+                n = min(21, len(ch))
+                parts = []
+                for j, k in enumerate(mk):
+                    dx = float(ch[k].iloc[-n:].sum())
+                    parts.append({"key": k, "name": names[k], "unit": DRIVER_UNIT[kinds[k]], "driver_move": rnd(dx, 3),
+                                  "beta": rnd(float(betas_last[j + 1]), 4), "contrib": rnd(float(betas_last[j + 1]) * dx, 3)})
+                act = float(ch[tkey].iloc[-n:].sum())
+                fit = sum(p["contrib"] or 0 for p in parts)
+                model = {"drivers": mk, "r2_60": rnd(r2_last, 2), "r2_pct5y": pct_rank(r2s[:-1], r2_last),
+                         "r2_med5y": rnd(float(np.nanmedian(r2s[:-1])), 2), "act_1m": rnd(act, 3), "fit_1m": rnd(fit, 3),
+                         "resid_1m": rnd(act - fit, 3), "parts": parts, "sessions": n, "to": ch.index[-1].isoformat(),
+                         "r2_spark": [rnd(v, 2) for v in r2s[-53:-1]]}
+        targets_out.append({"key": tkey, "name": tname, "group": group, "unit": DRIVER_UNIT[kinds[tkey]],
+                            "last_date": levels[tkey].index[-1].isoformat(), "moves": tmoves, "drivers": rows, "model": model})
+
+    dollar = dollar_block(levels, kinds, rates_note, hist_start)
+    try:
+        dollar["cftc"] = cftc_usd(levels)
+    except Exception as e:  # noqa: BLE001
+        failures.append(f"CFTC: {type(e).__name__}")
+    dollar["regime"] = regime(dollar)
+
+    doc = {"schema": 1, "built_at": NOW.isoformat(timespec="seconds"), "as_of": max(t["last_date"] for t in targets_out) if targets_out else None,
+           "windows": {"short": SHORT, "long": LONG, "history_years": HIST_YEARS},
+           "dollar": dollar, "targets": targets_out, "failures": failures}
+    import os
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "drivers.json"), "w") as f:
+        json.dump(doc, f, separators=(",", ":"), allow_nan=False, default=lambda o: None)
+    log("wrote", len(targets_out), "targets;", "failures:", failures)
+    return doc
+
+
+def dollar_block(levels, kinds, rates_note, hist_start):
+    out = {"rates": [], "risk": {}, "sell_america": None}
+    for key, pair, usd_base in (("DIFF_EUR", "EURUSD", False), ("DIFF_JPY", "USDJPY", True)):
+        if key not in levels or pair not in levels:
+            continue
+        d = levels[key]
+        h = d[d.index >= (NOW - timedelta(days=365)).date()]
+        ch = aligned(levels, kinds, [pair, key])
+        y = ch[pair] * (1 if usd_base else -1)
+        x = ch[key]
+        b = (y.rolling(120).cov(x) / x.rolling(120).var())
+        c = y.rolling(120).corr(x)
+        n = 21
+        fit = float(b.iloc[-1]) * float(x.iloc[-n:].sum())
+        act = float(y.iloc[-n:].sum())
+        note = next((r for r in rates_note if r["pair"] == key[-3:]), {})
+        out["rates"].append({"ccy": key[-3:], "diff_bp": rnd(float(d.iloc[-1]), 1), "as_of": d.index[-1].isoformat(),
+                             "chg_1d": window_move(d, "bp", 1), "chg_1w": window_move(d, "bp", 5), "chg_1m": window_move(d, "bp", 21),
+                             "pct_1y": pct_rank(h.values, float(d.iloc[-1])),
+                             "usd_1m": rnd(act, 2), "rate_model_1m": rnd(fit, 2), "corr120": rnd(float(c.iloc[-1]), 2), **note,
+                             "spark": weekly_spark(d)})
+    # DXY on SPX down days, 20d and 60d, with 5y percentile of the 60d read
+    if "DXY" in levels and "SPX" in levels:
+        ch = aligned(levels, kinds, ["DXY", "SPX"])
+        def hedge(win, end):
+            w = ch.iloc[max(0, end - win):end]
+            dn = w[w["SPX"] < 0]
+            if len(dn) < 6 or dn["SPX"].var() == 0:
+                return None
+            return -float(np.cov(dn["SPX"], dn["DXY"])[0, 1] / dn["SPX"].var())
+        h20, h60 = hedge(20, len(ch)), hedge(60, len(ch))
+        hist = [hedge(60, i) for i in range(60, len(ch), 5) if ch.index[i - 1] >= hist_start]
+        out["risk"] = {"hedge20": rnd(h20, 3), "hedge60": rnd(h60, 3), "hedge60_pct5y": pct_rank([v for v in hist if v is not None], h60),
+                       "hedge60_med5y": rnd(float(np.median([v for v in hist if v is not None])), 3) if hist else None,
+                       "to": ch.index[-1].isoformat()}
+    if all(k in levels for k in ("DXY", "SPX", "UST10")):
+        df = pd.DataFrame({k: levels[k] for k in ("DXY", "SPX", "UST10")}).dropna()
+        sa = (df["SPX"] < df["SPX"].shift(1) * 0.995) & (df["UST10"] > df["UST10"].shift(1)) & (df["DXY"] < df["DXY"].shift(1))
+        cnt = sa.rolling(20).sum()
+        h = cnt[cnt.index >= hist_start]
+        out["sell_america"] = {"count20": int(cnt.iloc[-1]), "dates": [d.isoformat() for d in sa.iloc[-20:][sa.iloc[-20:]].index],
+                               "pct5y": pct_rank(h.values, float(cnt.iloc[-1])), "avg5y": rnd(float(h.mean()), 1)}
+    return out
+
+
+def regime(d):
+    """Mechanical tag, same bars as market pack section I / R37. A starting point, never the call."""
+    bits = []
+    for r in d.get("rates", []):
+        if r.get("chg_1m") is None or r.get("usd_1m") is None or abs(r["usd_1m"]) < 0.3:
+            continue
+        bits.append(("rates-led vs " if r["chg_1m"] * r["usd_1m"] > 0 else "against rates vs ") + r["ccy"])
+    rk = d.get("risk", {})
+    if (rk.get("hedge60") or 0) >= 0.10:
+        bits.append("risk-off hedge (60d)")
+    if (rk.get("hedge20") or 0) <= -0.10:
+        bits.append("hedge broken (20d)")
+    sa = d.get("sell_america") or {}
+    if (sa.get("count20") or 0) >= 3:
+        bits.append(f"sell-America days {sa['count20']}")
+    lev = (d.get("cftc") or {}).get("lev")
+    if lev and (lev["pct_3y"] >= 90 or lev["pct_3y"] <= 10):
+        bits.append(f"CFTC USD {'long' if lev['pct_3y'] >= 90 else 'short'} extreme (lev funds pct {lev['pct_3y']})")
+    return {"tag": "; ".join(bits) or "no driver clears its bar", "bits": bits}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default="out")
+    a = ap.parse_args()
+    doc = build(a.out)
+    if not doc["targets"] or len(doc["targets"]) < 8:
+        log("too few targets, refusing to publish")
+        sys.exit(2)
+
+
+if __name__ == "__main__":
+    main()
