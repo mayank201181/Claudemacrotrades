@@ -26,6 +26,7 @@ dtcc_strikes.csv, dtcc_iv_obs.csv, shorts_history.csv) in --out. Every section f
 import argparse, bisect, concurrent.futures, csv, datetime as dt, email.utils, gzip, html, io, json, math, os, re, sys
 import time, urllib.error, urllib.parse, urllib.request, http.cookiejar, zipfile
 from xml.etree import ElementTree as ET
+from zoneinfo import ZoneInfo
 
 SGT = dt.timezone(dt.timedelta(hours=8))
 UA = {"User-Agent": "Mozilla/5.0"}  # Yahoo answers 429 to fuller browser strings and to curl/python defaults
@@ -1423,6 +1424,15 @@ def _bars(label, sym):
     rows = BARS.get(label)
     if not rows:
         _, rows = yahoo_chart(sym)
+    if sym.endswith("=X"):
+        # Yahoo's completed FX daily bars are a snapshot at 00:00 London (open == close), about two hours after the New
+        # York close of the previous session; only the live bar's close moves. So session D's close is the open of the
+        # bar after D, dated by the London date, and the live bar keeps its own close. Unshifted, FX lagged every US
+        # series by a day in winter (EURUSD vs the 2y USD-EUR diff: corr 0.02 daily, -0.37 shifted, 2021-2026; fixed
+        # 4 Dec 2026, same fix as drivers_live/build.py).
+        ldn = ZoneInfo("Europe/London")
+        days = [dt.datetime.fromtimestamp(r[0], ldn).strftime("%Y-%m-%d") for r in rows]
+        return {d: (rows[i + 1][1] if i + 1 < len(rows) else rows[i][4]) for i, d in enumerate(days)}
     return {dt.datetime.fromtimestamp(r[0], dt.timezone.utc).strftime("%Y-%m-%d"): r[4] for r in rows}
 
 
