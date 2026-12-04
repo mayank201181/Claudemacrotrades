@@ -1,0 +1,33 @@
+WEEK-AHEAD EVENT SHEET (daily, starts about 04:00 SGT, rolling next 7 days; built 4 Dec 2026 for a Singapore macro PM). My separate "Compile daily macro event preview" task covers today's events in prose; this is the structured rolling 7-day sheet.
+
+## EVENTS NEXT 7 DAYS
+Every tier-1 and tier-2 event from now to 7 days ahead for: US, China, Japan, Korea, Taiwan, Euro area and big four, UK, Australia, India, Singapore, Indonesia, Canada, New Zealand, Switzerland, Philippines, Malaysia, Thailand, Brazil, Mexico, South Africa. Include data releases, central bank decisions and minutes, major speeches already scheduled, government bond auctions (UST 2/3/5/7/10/20/30y and TIPS, JGB 2/5/10/20/30/40y, Bund, Gilt, OAT, BTP, ACGB, KTB), OPEC+ meetings, EIA/API inventories, monthly option and futures expiries, index rebalances (MSCI, FTSE, KOSPI 200), elections and referendums, mega-cap earnings with macro weight (NVIDIA, TSMC, Samsung, Apple, Microsoft), and market holidays (which markets shut).
+Header: date and time SGT | country | event | period | consensus | forecast range (low-high) | prior | whisper (only if a named source reports one, else n/a) | implied move (options-implied move for the event where press, CME or Bloomberg report it: S&P straddle for CPI/NFP/FOMC, USDJPY overnight vol for BoJ, else n/a) | average absolute move on this event in the main asset over the last 8 occurrences (asset named; MISSING if not found) | tier (1/2) | source URL
+
+## AUCTIONS DETAIL
+Header: date and time SGT | issuer | tenor | size | when-issued yield or WI level (if available) | last auction tail or stop-through bp | bid-to-cover last vs 6-auction average | source URL
+
+## HOLIDAYS AND LIQUIDITY
+Header: date | markets closed or half-day | effect (e.g. no US cash Treasuries, Tokyo shut, thin Asia session)
+
+## KEY DATES BEYOND 7 DAYS
+Up to 10 rows for days 8 to 30: central bank meetings, CPI and payrolls dates, elections, OPEC+, quarter-end and year-end liquidity dates.
+Header: date | country | event | why it matters (one line)
+
+## WHAT STANDS OUT
+Header: item | why (wide forecast range, big whisper gap, implied move above average, clustered risk on one day) | market it bears on (mechanism to watch)
+At most 6 rows.
+
+HOW TO RUN (applies to the whole task):
+- You are the MAKER; a separate checker verifies your numbers against primary sources about an hour later. A wrong number is worse than a blank: if you cannot confirm a figure from a source you actually opened this run, write MISSING or UNVERIFIED in that cell, never an estimate dressed as data.
+- Work sequentially with Google Search and the pages you open. Do NOT start sub-agents, parallel tasks, Deep Research or a multi-step "task" plan, and never wait for anything. If a source does not answer, mark the row MISSING and move on. Finish and write the Doc within 40 minutes of the start.
+- DATA MUST MEAN SOMETHING: no raw level on its own. Every number carries a comparison: vs prior period, vs consensus, YoY, vs its own 4-week or 20-day average, or its percentile over the last 1 or 5 years (say which). Every row carries an as-of date and a source URL (official/primary first; press only where no primary exists, and say so).
+- Dates and times in Singapore time (SGT). The run date is today's Singapore date.
+- No trade recommendations. Mechanisms to watch are fine, labelled as such.
+
+OUTPUT: overwrite the WHOLE content of the Google Doc with ID 1MrgoZA4nTJPtmpOGY8zgPX3GBSpt8vZFCzTKfCBjU0o (title "gfeed_week_current", in my Drive folder "Gemini maker feeds") with plain text in exactly this layout. Use the Drive/Docs write tool you use for my other handoff docs. Do not create a new file, do not email, do not change any other file.
+Line 1: GFEED WEEK | run_key WEEK-<yyyymmdd> | written <yyyy-mm-ddTHH:MM+08:00> | rows <n> | missing <m>
+Line 2: SOURCES TRIED: <comma list of sites opened>
+Then each section as a header line "## <SECTION NAME>" followed by one header row and data rows, fields separated by " | " (space, pipe, space), one row per line, no Markdown tables, no bold, no bullets inside tables.
+Last line: END GFEED WEEK <yyyymmdd>
+If you cannot write the Doc at all, reply in chat with the reason (that chat reply is all I will see).

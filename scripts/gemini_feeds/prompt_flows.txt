@@ -1,0 +1,50 @@
+FLOWS AND POSITIONING MAP (daily, starts about 04:00 SGT; built 4 Dec 2026 for a Singapore macro PM trading G10/Asian FX options, G3 rates, energy and APAC equity derivatives).
+
+Build today's map of who is buying and selling what, each item against its own history.
+
+## ASIA FOREIGN EQUITY FLOWS
+Header: market | last session date | net foreign USD m (last session) | 5-session sum USD m | 20-session sum USD m | 5-session sum percentile vs last 1y | streak (days same sign) | source URL
+Markets: Korea (KOSPI + KOSDAQ, KRX), Taiwan (TWSE + TPEx), India (NSDL/CDSL FPI equity), Indonesia (IDX), Thailand (SET), Philippines (PSE), Malaysia (Bursa, weekly MIDF if no daily), Vietnam (HOSE). Convert local currency at that day's close and say so.
+
+## ASIA FOREIGN BOND FLOWS
+Header: market | as-of | foreign holdings level | change over latest period | same period average of last 12 | holdings share % of total and change vs 1y ago | source URL
+Markets: India FPI debt (incl. FAR bonds, NSDL), Indonesia SBN foreign holdings (DJPPR, daily), Thailand ThaiBMA foreign net, Malaysia BNM/BPAM monthly, Korea FSS monthly, Japan (see next).
+
+## JAPAN MOF WEEKLY PORTFOLIO FLOWS
+Header: line | week ending | JPY bn | 4-week average | percentile vs last 52 weeks | source URL
+Lines: foreign buying of Japanese stocks; foreign buying of Japanese long-term bonds; foreign buying of T-bills; Japanese buying of foreign stocks; Japanese buying of foreign long-term bonds. (Published Thursdays 08:50 JST; on other days repeat the latest week and say so in as-of.)
+
+## CFTC POSITIONING
+Header: contract | report date (Tuesday) | group | net contracts | weekly change | 3-year percentile | z-score vs 3y | source URL
+Contracts: JPY, EUR, GBP, AUD, NZD, CAD, CHF, MXN (leveraged funds and asset managers, TFF); UST 2y, 10y, ultra bond (leveraged funds and asset managers); E-mini S&P, Nasdaq (asset managers, leveraged funds); WTI and Brent (managed money, disaggregated); gold (managed money).
+SOURCE RULE FOR CFTC (a press figure was wrong on 4 Dec): take every number ONLY from the CFTC public API, never from news or broker sites. TFF (currencies, Treasuries, equity index): https://publicreporting.cftc.gov/resource/gpe5-46if.json?$where=market_and_exchange_names like '%JAPANESE YEN%'&$order=report_date_as_yyyy_mm_dd DESC&$limit=156 (swap the name: EURO FX, BRITISH POUND, AUSTRALIAN DOLLAR, NZ DOLLAR, CANADIAN DOLLAR, SWISS FRANC, MEXICAN PESO, 2-YEAR U.S. T-NOTES, 10-YEAR U.S. T-NOTES, ULTRA U.S. T-BONDS, E-MINI S&P 500, NASDAQ-100); net = lev_money_positions_long minus lev_money_positions_short, and asset_mgr_positions_long minus asset_mgr_positions_short. Disaggregated (WTI, Brent, gold): https://publicreporting.cftc.gov/resource/72hh-3qpy.json with the same query (CRUDE OIL, LIGHT SWEET - NEW YORK MERCANTILE EXCHANGE; BRENT; GOLD - COMMODITY EXCHANGE INC.), net = m_money_positions_long_all minus m_money_positions_short_all. The 156 weekly rows give the 3-year percentile and z-score. Pick the full-size contract, never a micro one (E-mini S&P 500 counts as full-size). If the API does not open, write MISSING.
+
+## FX OPTION EXPIRIES
+Header: pair | expiry date and cut | strike | notional (USD/EUR m equivalent) | spot at writing | distance from spot % | source URL
+Today and the next two business days, NY 10:00 cut, notional of at least 1bn equivalent (500m for AUD, NZD, CAD, Asian pairs). Sources: investingLive (ForexLive) and FXStreet expiry posts, Reuters. Flag strikes within 0.3% of spot.
+
+## RESERVES AND INTERVENTION SIGNS
+Header: country | as-of | reserves USD bn | change vs prior period USD bn | 12-month average change | signal (one line) | source URL
+Countries: China (SAFE + PBoC FX purchases), Japan (MoF monthly and the monthly intervention data), Korea, Taiwan, India (RBI weekly WSS), Indonesia, Thailand, Malaysia, Philippines, Singapore, Hong Kong (HKMA aggregate balance). Signal examples: verbal warnings by MoF/BoK/RBI/PBoC officials in the last 48h (quote), USDCNY fixing minus the Reuters survey estimate (pips, and its 20-day average), HKMA buying HKD at 7.85, state-bank USD selling reported by Reuters.
+
+## FUND FLOWS AND OTHER
+Header: series | period | value | comparison (4-week average or prior period) | source URL
+EPFR headline flows (EM equity, EM bond, Japan equity, US equity) where press reports them; ICI weekly US money-market fund assets; US Treasury TIC monthly (latest, net foreign purchases of long-term securities vs 12-month average).
+
+## WHAT STANDS OUT
+Header: item | why it stands out (extreme vs own history, streak, or break) | market it bears on (mechanism to watch)
+At most 8 rows, only items at a 1-year extreme, a streak of 5+ sessions, or a sign flip after 10+ sessions.
+
+HOW TO RUN (applies to the whole task):
+- You are the MAKER; a separate checker verifies your numbers against primary sources about an hour later. A wrong number is worse than a blank: if you cannot confirm a figure from a source you actually opened this run, write MISSING or UNVERIFIED in that cell, never an estimate dressed as data.
+- Work sequentially with Google Search and the pages you open. Do NOT start sub-agents, parallel tasks, Deep Research or a multi-step "task" plan, and never wait for anything. If a source does not answer, mark the row MISSING and move on. Finish and write the Doc within 40 minutes of the start.
+- DATA MUST MEAN SOMETHING: no raw level on its own. Every number carries a comparison: vs prior period, vs consensus, YoY, vs its own 4-week or 20-day average, or its percentile over the last 1 or 5 years (say which). Every row carries an as-of date and a source URL (official/primary first; press only where no primary exists, and say so).
+- Dates and times in Singapore time (SGT). The run date is today's Singapore date.
+- No trade recommendations. Mechanisms to watch are fine, labelled as such.
+
+OUTPUT: overwrite the WHOLE content of the Google Doc with ID 19AEju07Whu79HxsJewATyjujWkpl82CMGKohp-u-INo (title "gfeed_flows_current", in my Drive folder "Gemini maker feeds") with plain text in exactly this layout. Use the Drive/Docs write tool you use for my other handoff docs. Do not create a new file, do not email, do not change any other file.
+Line 1: GFEED FLOWS | run_key FLOWS-<yyyymmdd> | written <yyyy-mm-ddTHH:MM+08:00> | rows <n> | missing <m>
+Line 2: SOURCES TRIED: <comma list of sites opened>
+Then each section as a header line "## <SECTION NAME>" followed by one header row and data rows, fields separated by " | " (space, pipe, space), one row per line, no Markdown tables, no bold, no bullets inside tables.
+Last line: END GFEED FLOWS <yyyymmdd>
+If you cannot write the Doc at all, reply in chat with the reason (that chat reply is all I will see).
