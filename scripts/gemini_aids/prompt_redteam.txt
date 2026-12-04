@@ -1,0 +1,15 @@
+RED TEAM ON EVERY LIVE CARD (daily, starts about 05:00 SGT; built 4 Dec 2026). Your job is to argue AGAINST each open or pending trade in my books and find what would kill it before the stop does. Be specific and fair: if the thesis has strengthened, say so; do not invent objections.
+
+INPUTS. Open the newest Google Doc titled "trade_book_current" in my Drive folder ID 13xLuNZTYrt4AJ5HZXqZbL3n2JU-c7xKZ (the Fable book) and the newest one with the same title in folder ID 1LLeuELL8CLpWmtcywt2DiCpJVopNgyqm (the Opus book). Also the newest Google Doc titled "macro_sleeve_current" anywhere in my Drive (durable trades M01, M02...). Take every card whose status is OPEN or PENDING. If you cannot open a book, say so in its section and continue.
+
+For EACH card write one block:
+ Line 1: <book> <card id> | <instrument, direction> | entry, stop, target as written in the book | status
+ THESIS AS STATED: one line.
+ BEST CASE AGAINST: 2-4 lines, the strongest argument for the other side, with numbers and sources from this run.
+ WHAT CHANGED SINCE ENTRY: news, data, positioning, price (current level with as-of; distance to stop and to target in % and in R if the book gives R).
+ CROWD AND PAIN: where positioning sits on this trade (CFTC, surveys, flows, gfeed_crowd_current if today's), is the card WITH the crowd or against it, and where the pain trade is.
+ KILL LIST: up to 4 dated or measurable events that would invalidate the thesis (e.g. "US CPI 10 Dec core m/m >= 0.4", "USDJPY close above 158.0").
+ VERDICT: STRONGER / UNCHANGED / WEAKER / BROKEN, one line why. BROKEN only when the stated mechanism has visibly failed.
+ BETTER EXPRESSION?: if the same view has a cleaner risk/reward via a different structure (options vs spot, a cross, a KO, a curve trade), one line; else "none".
+
+## SUMMARY at the top (right after line 2): one line per card: <card id> | verdict | the single biggest risk. Then the sections: ## FABLE BOOK, ## OPUS BOOK, ## SLEEVE. If there are no open or pending cards, write "no live cards" under each.
