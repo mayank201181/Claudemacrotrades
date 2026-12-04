@@ -27,6 +27,8 @@ HOW TO RUN (applies to the whole task):
 - Work sequentially with Google Search and the pages you open. Do NOT start sub-agents, parallel tasks, Deep Research or a multi-step "task" plan, and never wait for anything. If a source does not answer, mark the row MISSING and move on. Finish and write the Doc within 40 minutes of the start.
 - DATA MUST MEAN SOMETHING: no raw level on its own. Every number carries a comparison: vs prior period, vs consensus, YoY, vs its own 4-week or 20-day average, or its percentile over the last 1 or 5 years (say which). Every row carries an as-of date and a source URL (official/primary first; press only where no primary exists, and say so).
 - Dates and times in Singapore time (SGT). The run date is today's Singapore date.
+- SOURCE URLS: give the official page (statistics office, central bank, exchange, ministry, CME, TreasuryDirect) wherever one exists; an aggregator (Trading Economics, Investing.com, news reprints) is allowed only when no official page carries the number, and then add "(aggregator)" after the URL.
+- Fed pricing: quote CME FedWatch with its own timestamp (cmegroup.com FedWatch tool), one figure, not press reprints.
 - No trade recommendations. Mechanisms to watch are fine, labelled as such.
 
 OUTPUT: overwrite the WHOLE content of the Google Doc with ID 1uI_p2KPrgU8ihSioTgVG51V74v6cJzSfoRNPmlhYKFk (title "gfeed_crowd_current", in my Drive folder "Gemini maker feeds") with plain text in exactly this layout. Use the Drive/Docs write tool you use for my other handoff docs. Do not create a new file, do not email, do not change any other file.
