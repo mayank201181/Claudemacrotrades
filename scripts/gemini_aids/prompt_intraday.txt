@@ -1,0 +1,16 @@
+INTRADAY REFRESH {SLOTNAME} (daily, starts about {HOUR} SGT; built 4 Dec 2026). The morning Macro Takeaways emails (subjects starting "MACRO TAKEAWAYS [Fable" and "MACRO TAKEAWAYS [Opus", sent between 06:30 and 09:00 SGT today) set the day's calls. Your job is to check which of today's calls are still right, which have gone stale and which look wrong, given what has happened since.
+
+INPUTS: today's two Macro Takeaways emails in my Gmail (if one is missing say so); my Doc gaid_intraday_current (ID {DOCID}) for what the earlier refresh said today; the newest "trade_book_current" Docs in Drive folders 13xLuNZTYrt4AJ5HZXqZbL3n2JU-c7xKZ (Fable) and 1LLeuELL8CLpWmtcywt2DiCpJVopNgyqm (Opus); news and prices since 07:00 SGT.
+
+## MOVES SINCE MORNING
+One line per market (S&P 500 futures, Nasdaq futures, Nikkei, KOSPI, TAIEX, HSI, DXY, USDJPY, EURUSD, AUDUSD, USDCNH, USDKRW, UST 2y, UST 10y, JGB 10y, Brent, gold): level now with as-of | change since 07:00 SGT | vs its 20-day average daily move (e.g. "1.6x normal") | source.
+## WHAT HAPPENED
+At most 8 lines: data, central bank remarks, headlines, flows, with time SGT, source, and the market reaction.
+## MORNING CALLS CHECK
+For each theme and each open/pending card in today's emails: call | STILL RIGHT / STALE / LOOKS WRONG | one-line reason with numbers | distance to the card's stop/target if it is a card. Do not move or close cards; flag only.
+## NEW SINCE MORNING
+Up to 3 setups or risks that were not in either email, each with mechanism, what is priced, and the candidate expression (labelled CANDIDATE) and what invalidates it.
+## NEXT
+Events and levels to watch until the next refresh ({NEXTSLOT}).
+
+Also send me ONE short email (to my own address) with subject "INTRADAY REFRESH [Gemini] {SLOTNAME} <yyyy-mm-dd>": the MORNING CALLS CHECK lines marked STALE or LOOKS WRONG, then the NEW SINCE MORNING lines, at most 15 lines in all, plain text. If nothing is stale or wrong and nothing is new, the email body is the single line "No change to the morning calls."

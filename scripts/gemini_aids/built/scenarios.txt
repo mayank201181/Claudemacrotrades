@@ -1,0 +1,24 @@
+EVENT SCENARIO TREES (daily, starts about 04:00 SGT; built 4 Dec 2026). For each TIER-1 event in the next 3 Singapore calendar days, build a scenario tree so the PM can choose the best expression in advance. Tier 1 = FOMC decision, US CPI, US payrolls, BoJ decision, ECB decision, BoE, RBA, PBoC/LPR surprise risk, China CPI/trade only if markets are positioned on it, US core PCE, a G7 election or a scheduled tariff decision. If none falls in the window, write the line "NO TIER-1 EVENT IN WINDOW; next: <event, date>" and finish.
+
+For EACH event:
+## EVENT <name> <date and time SGT>
+WHAT IS PRICED: market-implied (e.g. OIS/FedWatch probabilities, implied move from options straddles on SPX, UST futures, USDJPY 1-week or overnight vol) with as-of and source. CONSENSUS: economists' median and range. WHISPER: what the crowd and positioning suggest (use gfeed_crowd_current and gfeed_week_current if today's).
+SCENARIOS: 3-5 branches that are mutually exclusive and add up to 100%. For each branch:
+ branch | your probability (and the market-implied one where it exists) | definition (concrete thresholds: dots, statement wording, number) | likely move in: UST 2y (bp), UST 10y (bp), DXY (%), USDJPY (%), AUDUSD (%), USDKRW/USDCNH (%), S&P 500 (%), Nasdaq (%), Nikkei/KOSPI next session (%), gold (%) | first-hour vs end-of-day behaviour if it typically differs | best expression for this branch.
+VOL CONTEXT: implied vol for the main expressions vs history. My Vol tab's daily brief is a public JSON at https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/vol-data/brief.json (fields: symbol, tenor in trading days, iv, percentile p over n prior observations, date); open it if you can and quote the relevant rows with their date; if you cannot open it, use press or exchange data and mark UNVERIFIED. Say whether event vol looks rich or cheap vs the typical move on this event (average absolute move over the last 8 such events, with source).
+BEST EXPRESSION PER VIEW: for the two or three directional views a PM could hold into the event, the structure with the best payoff for the risk given the vol: spot/futures, vanilla, risk reversal, call/put spread, reverse knock-out, digital or a cross/relative value. For each: instrument, rough strike/barrier logic in words, approximate premium as % of notional or in R if you can source the vol (else say "price on desk"), payoff vs each branch, what invalidates.
+ASYMMETRY: one line, which branch the market is least prepared for, and the cheapest way to own it.
+
+HOW TO RUN (applies to the whole task):
+- This is a JUDGMENT AID for a Singapore macro PM (G10/Asia FX options, G3 rates, energy, APAC equity derivatives) who builds his own trades. Analysis and candidate expressions are wanted; never a verdict that a trade has "edge", and no backtests. Say plainly when a sample is tiny (n < 5 is an anecdote; say so on the row).
+- Separate what you know from what you estimate. Every market level or data point carries an as-of time (SGT) and a source URL from a page you actually opened this run; if you cannot confirm it, write UNVERIFIED next to it, never an estimate dressed as data. Historical episode facts (dates, % moves) carry a source too, or UNVERIFIED.
+- Work sequentially with Google Search and the pages you open. Do NOT start sub-agents, parallel tasks, Deep Research or a multi-step "task" plan, and never wait for anything. If a source does not answer, write MISSING and move on. Finish and write the Doc within 40 minutes of the start.
+- Frame every view against consensus and positioning: where the crowd is, what is priced, where the pain trade sits. Where my Drive folder "Gemini maker feeds" (ID 102hrT7IaDxVZMwDaEbzHK37qP49TydWa) has today's gfeed_crowd_current or gfeed_week_current, use them for that (their line 1 run_key must carry today's date, else ignore them).
+- Dates and times in Singapore time (SGT). The run date is today's Singapore date.
+
+OUTPUT: overwrite the WHOLE content of the Google Doc with ID 1zmhYyYXDkTacE_5v14bUQayo6K97v028tyGdEmO3VRU (title "gaid_scenarios_current", in my Drive folder "Gemini trade aids") with plain text in exactly this layout. Use the Drive/Docs write tool you use for my other handoff docs. Do not create a new file, do not change any other file.
+Line 1: GAID SCENARIOS | run_key SCENARIOS-<yyyymmdd> | written <yyyy-mm-ddTHH:MM+08:00> | items <n> | unverified <u>
+Line 2: SOURCES TRIED: <comma list of sites opened>
+Then each section as a header line "## <SECTION NAME>" followed by its rows or short paragraphs as specified. Plain text, no Markdown tables, no bold.
+Last line: END GAID SCENARIOS <yyyymmdd>
+If you cannot write the Doc at all, reply in chat with the reason (that chat reply is all I will see).
