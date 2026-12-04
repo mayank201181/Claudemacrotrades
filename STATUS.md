@@ -1245,7 +1245,12 @@ a compliance view). Details in `docs/history.md`.
     20:14 SGT: Doc written in about 20 min, layout right, 57 rows, 15 MISSING; many rows from press or aggregators; its
     CFTC JPY figure was wrong (press +139,718 vs CFTC API: TFF leveraged -7,682, asset managers +90,546, 24 Nov), so the
     FLOWS plan now takes CFTC only from the CFTC API (saved in Gemini and in the repo prompt). Watch the MISSING share in
-    the first week of check files and tighten sources per feed from the checker's NOTES. CHECK Sat 5 Dec: all five Docs carry run_key 20261205 by 06:00 and the check file landed by 06:28.
+    the first week of check files and tighten sources per feed from the checker's NOTES. FIRST LIVE MORNING Sat 5 Dec PASSED: all five Docs landed 03:09-04:32 SGT, check file 06:15 SGT: DATA, CROWD, WEEK
+    PASS, FLOWS and CBWATCH FLAGGED, no WRONG in 25 spot-checks. Gaps: Gemini cannot open the CFTC API (FLOWS CFTC section
+    empty), aggregator URLs where official pages exist, FedWatch odds differ between CROWD and CBWATCH, US auction sizes
+    missed. Repo prompts fixed 5 Dec (CFTC weekly report pages, official-URL rule, one dated FedWatch figure,
+    TreasuryDirect JSON); PENDING: paste the same edits into the five Gemini tasks when his Mac is reachable (built-in
+    browser offline at 06:40 SGT 5 Dec).
 
 45. **AI insights section (4 Dec; owner's ask, thread "Add daily AI insights section").** AI is treated as a core macro
     driver (capex, hyperscaler and semis earnings, OpenAI/Anthropic revenue and ARR, Asian supply chain, power) with the

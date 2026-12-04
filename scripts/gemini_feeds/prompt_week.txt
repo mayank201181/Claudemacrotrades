@@ -5,6 +5,7 @@ Every tier-1 and tier-2 event from now to 7 days ahead for: US, China, Japan, Ko
 Header: date and time SGT | country | event | period | consensus | forecast range (low-high) | prior | whisper (only if a named source reports one, else n/a) | implied move (options-implied move for the event where press, CME or Bloomberg report it: S&P straddle for CPI/NFP/FOMC, USDJPY overnight vol for BoJ, else n/a) | average absolute move on this event in the main asset over the last 8 occurrences (asset named; MISSING if not found) | tier (1/2) | source URL
 
 ## AUCTIONS DETAIL
+US sizes and dates from https://www.treasurydirect.gov/TA_WS/securities/upcoming?format=json (announced auctions).
 Header: date and time SGT | issuer | tenor | size | when-issued yield or WI level (if available) | last auction tail or stop-through bp | bid-to-cover last vs 6-auction average | source URL
 
 ## HOLIDAYS AND LIQUIDITY
@@ -23,6 +24,7 @@ HOW TO RUN (applies to the whole task):
 - Work sequentially with Google Search and the pages you open. Do NOT start sub-agents, parallel tasks, Deep Research or a multi-step "task" plan, and never wait for anything. If a source does not answer, mark the row MISSING and move on. Finish and write the Doc within 40 minutes of the start.
 - DATA MUST MEAN SOMETHING: no raw level on its own. Every number carries a comparison: vs prior period, vs consensus, YoY, vs its own 4-week or 20-day average, or its percentile over the last 1 or 5 years (say which). Every row carries an as-of date and a source URL (official/primary first; press only where no primary exists, and say so).
 - Dates and times in Singapore time (SGT). The run date is today's Singapore date.
+- SOURCE URLS: give the official page (statistics office, central bank, exchange, ministry, CME, TreasuryDirect) wherever one exists; an aggregator (Trading Economics, Investing.com, news reprints) is allowed only when no official page carries the number, and then add "(aggregator)" after the URL.
 - No trade recommendations. Mechanisms to watch are fine, labelled as such.
 
 OUTPUT: overwrite the WHOLE content of the Google Doc with ID 1MrgoZA4nTJPtmpOGY8zgPX3GBSpt8vZFCzTKfCBjU0o (title "gfeed_week_current", in my Drive folder "Gemini maker feeds") with plain text in exactly this layout. Use the Drive/Docs write tool you use for my other handoff docs. Do not create a new file, do not email, do not change any other file.
