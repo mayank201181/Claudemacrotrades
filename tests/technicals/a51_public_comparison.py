@@ -1,11 +1,11 @@
-"""A51(f), offline comparison and optional refresh using public TradingView D bars.
+"""A51(f): public TradingView and StockCharts daily readings, captured or replayed.
 
 Replay: python tests/technicals/a51_public_comparison.py --release sample_out --out checks_public.csv
 Capture: add --capture PRIVATE_DIR --asof YYYY-MM-DD --reference OUTPUT.json.
 Capture writes only normalized readings and evidence hashes to the reference; all
 source bars and original screener replies stay in PRIVATE_DIR. Run capture near
 the requested close: the public screener retains only its most recent two lags.
-Historical dates can still use TradingView chart candles for all five fields.
+StockCharts EOD summary also rolls. Use the frozen reference for exact dated replay.
 Only capture needs websockets, Inkscape and Tesseract. The daily job does not import this file.
 """
 

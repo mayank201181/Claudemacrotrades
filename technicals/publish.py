@@ -382,6 +382,7 @@ def make_brief(index):
 def publish(root, out, rates_path, as_of, snapshot_utc=None, *, expected_assets=None):
     from .audit import audit_output
     from .indicator_publish import completed_asset, write_indicator_files
+    from .indicator_retention import remember, retained_card
 
     with (root / "coverage.csv").open(newline="", encoding="utf-8") as handle:
         coverage = sorted(csv.DictReader(handle), key=lambda row: row["asset"])
@@ -434,7 +435,8 @@ def publish(root, out, rates_path, as_of, snapshot_utc=None, *, expected_assets=
                 raise ValueError("Future observation in source coverage")
             frames = load_frames(root, row)
             meta, shard, live, ended = generate_shard(root, row, internal, stats, as_of, frames)
-            asset_meta, card = completed_asset(meta, frames)
+            recovered = retained_card(private, meta, as_of, snapshot_utc)
+            asset_meta, card = recovered if recovered is not None else completed_asset(meta, frames)
             indicator_assets.append(asset_meta)
             cards[meta["id"]] = card
             payload = encoded(shard)
@@ -459,17 +461,18 @@ def publish(root, out, rates_path, as_of, snapshot_utc=None, *, expected_assets=
         )
         indicator_build = write_indicator_files(stage, index, indicator_assets, cards)
         report = audit_output(stage)
-        if previous and previous["build_id"] == index["build_id"] and previous_indicators == indicator_build:
-            return report
-        old = Path(td) / "previous"
-        if out.exists():
-            out.rename(old)
-        try:
-            stage.rename(out)
-        except OSError:
-            if old.exists():
-                old.rename(out)
-            raise
+        unchanged = previous and previous["build_id"] == index["build_id"] and previous_indicators == indicator_build
+        if not unchanged:
+            old = Path(td) / "previous"
+            if out.exists():
+                out.rename(old)
+            try:
+                stage.rename(out)
+            except OSError:
+                if old.exists():
+                    old.rename(out)
+                raise
+    report["indicator_rate_cards_saved"] = remember(private, as_of, snapshot_utc, indicator_assets, cards)
     return report
 
 
