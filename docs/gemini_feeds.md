@@ -1,8 +1,9 @@
 # Gemini maker feeds and the Claude checker
 
 Owner's yes, 4 Dec 2026 (thread "Build Gemini daily maker feeds"): Gemini Ultra does the daily scanning and data
-gathering (maker), a Claude task verifies it (checker). No backtests. Not wired into either Takeaways here: the
-consolidation thread ("Consolidate inputs into both Takeaways") owns that.
+gathering (maker), a Claude task verifies it (checker). No backtests. Both Takeaways read them through R62 point 10
+(proposed 4 Dec, applies Sun 6 Dec; `docs/input_map.md`, owned by the consolidation thread). Tell that rule's owner if a
+doc id, title or the check line format changes.
 
 ## Makers: five Gemini app scheduled tasks (gemini.google.com/scheduled, his Google account)
 
