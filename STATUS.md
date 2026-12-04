@@ -1187,6 +1187,9 @@ a compliance view). Details in `docs/history.md`.
     chips, D/W, class chips, asset picker, Highest/Lowest/Flagging today and the Confluence boards. Notes: Confluence
     net is by five families so it tops out at +/-5 and ties are common; USDTRY sits at the top of RSI most days. Rule
     going forward: Astra merges to main on its own, so check main after every Astra build task.
+    PEGGED PAIRS OUT (owner, 4 Dec 21:24 SGT): USDTRY and USDHKD are filtered out of every study ranking, Confluence board
+    and the asset picker in site/technicals.js (PEGGED set; boards now sorted client-side for All too). The data branch
+    still carries them. USDCNY kept (managed band, not a peg); add ids to PEGGED to drop more.
 
 41. **Resting limit at REF for cards that fail NO-CHASE (4 Dec; owner's ask, thread "Explain why USDJPY short
     didn't fill earlier").** Fable carded one USDJPY short view three times (2, 3, 4 Dec); the first two were missed
