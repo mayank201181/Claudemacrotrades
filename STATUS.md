@@ -734,13 +734,14 @@ a compliance view). Details in `docs/history.md`.
     ratio. Fix: R41 and R42 in force early 27 Nov for both books (first edition Sat 28 Nov); R40 adds the Exa sweep
     from Sun 29 Nov. Daily check 27 Nov and 30 Nov to 4 Dec done (`gaps_d*.tsv`, `daily_log.md`); VERDICT 4 Dec
     (`fable_gap_review/verdict_4dec2026.md`): Fable can stand alone; recommended pausing the Opus Takeaways from Mon 7 Dec
-    (his call). Material Fable gaps in the week: Korea IP (R42 covers it), and the market pack landing after Fable's reads
+    (he kept both one more week). Material Fable gaps in the week: Korea IP (R42 covers it), and the market pack landing after Fable's reads
     on 2 and 4 Dec (R53 last look in force 2 Dec did not catch a 9-minute-old file on 4 Dec, so the pack feeder
     trig_01TLpx3Z2fHb3vxvebpFFASG moved 06:52 -> 06:38 SGT on 4 Dec). Fixed on the way: section I rates down 1-2 Dec
     (Treasury retired its CSV link, PR #212). Proposed for Sun 6 Dec: R54 digitals priced only with the smile, R56 Yahoo
     price fallback (Opus had no marks 1-2 Dec: yfinance not installed in its run; `R56_in_force_now.sql` makes it early).
     Comparison task switched off 4 Dec. OPEN: (a) Mon 7 Dec: check the pack lands before ~06:45 and Fable prints DOLLAR
-    DRIVERS and ASIA RATES; (b) his decision on pausing the Opus Takeaways (trig_01CWYwDisnMpHgVryxcx8ZDy).
+    DRIVERS and ASIA RATES; (b) he chose 4 Dec to keep both Takeaways one more week; decide again Fri 11 Dec on pausing the Opus Takeaways
+    (trig_01CWYwDisnMpHgVryxcx8ZDy), after a quick 7-11 Dec comparison by this thread.
 
 31. **Astra A16 re-audit fixed (27 Nov evening; thread "Fix Astra re-audit findings", PR #143).** A16 re-audited `main` at
     58906f5: 54 of 73 A14 fixes complete, 19 partial, 32 new or residual findings (the 19 map onto them). 30 fixed, each
