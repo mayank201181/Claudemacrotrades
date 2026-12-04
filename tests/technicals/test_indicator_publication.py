@@ -96,6 +96,13 @@ class IndicatorPublication(unittest.TestCase):
         self.assertFalse(has_history_warning("USDCNH", None))
         bars.loc[pd.Timestamp("2031-01-02")] = [4.0, 4.0]
         self.assertFalse(has_history_warning("USDCNH", bars))
+        dates = pd.to_datetime(["2025-03-03", "2025-08-26"])
+        aud = pd.DataFrame({"open": [4.0, 4.0], "high": [4.1, 4.2]}, index=dates)
+        self.assertFalse(has_history_warning("AUDCNH", aud))
+        aud.iloc[0, 1] = 13.0
+        self.assertTrue(has_history_warning("AUDCNH", aud))
+        aud.loc[pd.Timestamp("2031-01-02")] = [4.0, 4.0]
+        self.assertFalse(has_history_warning("AUDCNH", aud))
         for invalid in (True, 1, "true"):
             idx = self.load("indicators.json")
             idx["assets"][0]["historyWarning"] = invalid

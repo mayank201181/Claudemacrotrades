@@ -1,205 +1,285 @@
-/* Run from the repo with jsdom pinned in tests/package-lock.json.
- * node tests/technicals_render.cjs [sample_out] [patched site directory]
- */
+// npm ci --prefix tests; node tests/technicals_render.cjs [sample_out] [repo/site]
 'use strict';
+const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const assert = require('node:assert/strict');
 const {JSDOM, VirtualConsole} = require('jsdom');
+const [sample, siteArg] = process.argv.slice(2);
+const site = path.resolve(siteArg || path.join(__dirname, '../site'));
+const script = fs.readFileSync(path.join(site, 'technicals.js'), 'utf8');
+const groups = ['All', 'FX G10', 'FX Asia/EM', 'Metals', 'Indices', 'Commodities', 'Rates'];
+const safe = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const sides = ['bull','bear','fresh'];
+const labels = {bull:'Bullish',bear:'Bearish',neutral:'Neutral'};
+const errors = [], report = [];
+const shown = n => n == null ? '—' : String(Number(n.toFixed(n && Math.abs(n)<0.001 ? 6 : 3)));
+const compareId = (a,b) => a < b ? -1 : a > b ? 1 : 0;
+const stamp = (a,t) => (t === 'D' ? a.daily : (a.weeklySession || a.weekly)) || '—';
+const fresh = (a,t) => (t === 'D' ? a.status : a.weeklyStatus) === 'fresh';
 
-const root = path.resolve(__dirname, '..');
-const source = fs.readFileSync(path.join(root, 'site/technicals.js'), 'utf8');
-const css = fs.readFileSync(path.join(root, 'site/style.css'), 'utf8');
-const sample = process.argv[2], patchedSite = process.argv[3];
-const notes = [];
-const errors = [];
-const BASE = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/technicals-data/';
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
-function controls() {
-  // These are fixed UI branch controls, never research or market observations.
-  const assets = [['EURUSD', 'FX G10'], ['SPX', 'Indices'], ['UST10Y', 'Rates']]
-    .map(([id, group]) => ({id, group, name: id, status: 'ok', daily: '2020-01-10', weekly: '2020-01-10'}));
-  const catalog = [['A', 'D', 'long'], ['B', 'W', 'short'], ['C', 'D', 'short'], ['D', 'D', 'long']]
-    .map(([name, timeframe, direction], id) => ({id,name,timeframe,direction,definition:'Frozen control ' + name + ' < & >.'}));
-  const columns = ['asset','id','bars','n','hit','mean','label','stop','target','marker'];
-  const live = [['EURUSD', 0, 0, 40, .55, .21, 'WATCH', 1, 2, 'new'],
-                ['SPX', 1, 1, 80, .59, .32, 'PASS', 1, 2, null],
-                ['UST10Y', 2, 0, 4, .25, -.36, 'NO EDGE', 1, 2, 'new']];
-  const ended = [['EURUSD',3,1,25,.40,-.22,'NO EDGE',1,2,'ended']];
-  const index = {schema:1,as_of:'2020-01-10',build_id:'fixture',assets,catalog,columns,live,ended};
-  const responses = {'index.json':index};
-  const rowCols = ['id','live','bars','is_n','is_hit','is_mean','q','n','hit','mean','label','stop','target','marker'];
-  for (const a of assets) {
-    const rows = catalog.map(({id}) => {
-      const r = [...live,...ended].find(r=>r[0]===a.id && r[1]===id);
-      return [id,r ? r[9] !== 'ended' : false,r?.[2] ?? null,45,.53,.08,.11,r?.[3] ?? 0,
-        r?.[4] ?? null,r?.[5] ?? null,r?.[6] ?? 'NO EDGE',1,2,r?.[9] ?? null];
-    });
-    responses['assets/'+a.id+'.json'] = {asset:a.id,as_of:index.as_of,build_id:index.build_id,
-      state:{D:{bb_pct:77.5,high52_atr:2.4},W:{tsmom12:'Positive'}},columns:rowCols,rows};
-  }
-  return responses;
-}
-
-function setup(snapshot, theme, html='<main></main>', url='https://desk.test/') {
-  const vc = new VirtualConsole();
-  vc.on('jsdomError', error=>errors.push(String(error)));
-  const dom = new JSDOM(html, {url, runScripts:'outside-only', virtualConsole:vc, pretendToBeVisual:true});
-  const w=dom.window, doc=w.document;
-  Object.defineProperty(w,'innerWidth',{value:390});
-  Object.defineProperty(w,'innerHeight',{value:844});
-  w.matchMedia=()=>({matches:false,addEventListener(){}});
-  doc.documentElement.dataset.theme=theme;
-  const style = doc.createElement('style');
-  style.textContent=css;doc.head.append(style);
-  const requests = [];
-  w.fetch=async(address,opts)=>{
-    assert.equal(opts.credentials,'omit'); assert.equal(opts.cache,'no-cache');
-    assert.ok(address.startsWith(BASE),address);
-    const rel=decodeURIComponent(address.slice(BASE.length).split('?')[0]);
-    assert.match(rel,/^(?:index\.json|assets\/[\w.=-]+\.json)$/);
-    requests.push(rel);
-    const result=await snapshot(rel);
-    return result==null ? {ok:false,status:404} : {ok:true,json:async()=>structuredClone(result)};
+function expectedBoard(idx,t,group,side) {
+  const rank = id => {
+    const v = idx.confluence[t][id];
+    return [side === 'bull' ? -v.net : side === 'bear' ? v.net : -v.fresh, -v.fresh, -Math.abs(v.net)];
   };
-  w.eval(source);
-  return {w,doc,dom,requests,host:doc.querySelector('main')};
+  return idx.assets.filter(a => {
+    const v = idx.confluence[t][a.id];
+    return (group === 'All' || a.group === group) && fresh(a,t) && v.available &&
+      (side === 'fresh' ? v.fresh > 0 : side === 'bull' ? v.net > 0 : v.net < 0);
+  }).map(a => a.id).sort((a,b) => {
+    const x = rank(a), y = rank(b);
+    return x[0]-y[0] || x[1]-y[1] || x[2]-y[2] || compareId(a,b);
+  }).slice(0,20);
 }
 
-const until = async (fn, name) => {
-  for (let i=0;i<180;i++) {
-    if(fn()) return;
-    await new Promise(resolve=>setTimeout(resolve,12));
-  }
-  throw Error('Timed out waiting for '+name);
-};
-const table = (fixture, name) => fixture.host.querySelector('table[aria-label="'+name+'"]');
-const tableIds = (fixture,name) => [...(table(fixture,name)?.querySelectorAll('tbody tr')||[])].map(r=>Number(r.dataset.id));
-async function pick(f,id) {
-  const select=f.host.querySelector('[data-picker]');
-  select.value=id; select.dispatchEvent(new f.w.Event('change',{bubbles:true}));
-  if (id) await until(()=>table(f,'Signal catalogue') || f.host.querySelector('.te-issue'),id);
-}
-const click = (f,selector) => {
-  const el=f.host.querySelector(selector);assert.ok(el,selector);el.click();return el;
-};
-const makeDeps = () => ({esc,store:()=>null,active:()=>true});
-
-async function controlChecks(theme) {
-  const responses=controls(), f=setup(rel=>responses[rel], theme);
-  await f.w.MacroDeskTechnicals.render(f.host,makeDeps());
-  assert.equal(f.w.innerWidth,390);assert.equal(f.doc.documentElement.dataset.theme,theme);
-  assert.deepEqual(f.requests,['index.json']);
-  assert.equal(f.host.querySelector('[data-label][aria-pressed=true]').textContent,'All labels');
-  assert.deepEqual(tableIds(f,'Today'),[1,0]);
-  assert.deepEqual(tableIds(f,'Also live today'),[2]);assert.deepEqual(tableIds(f,'Ended today'),[3]);
-  assert.ok(!table(f,'Also live today').closest('details'));
-  assert.equal(table(f,'Today').querySelector('tbody [data-field="hit"]').textContent,'59.0%');
-  assert.match(f.host.textContent,/New today/);assert.match(f.host.textContent,/Ended today/);
-  click(f,'[data-group="Rates"]');assert.equal(table(f,'Today'),null);assert.deepEqual(tableIds(f,'Also live today'),[2]);
-  click(f,'[data-group="All"]');click(f,'[data-label="PASS only"]');
-  assert.deepEqual(tableIds(f,'Today'),[1]);assert.equal(table(f,'Also live today'),null);
-  [...f.host.querySelectorAll('[data-label]')].find(b=>b.dataset.label==='PASS + WATCH').click();assert.deepEqual(tableIds(f,'Today'),[1,0]);
-  click(f,'[data-label="All labels"]');
-  for (const id of ['EURUSD','SPX','UST10Y']) {
-    await pick(f,id);assert.ok(f.requests.includes('assets/'+id+'.json'));
-    assert.equal(tableIds(f,'Signal catalogue').length,4);
-    assert.match(f.host.querySelector('.te-state').textContent,/77\.5%/);
-    assert.match(f.host.querySelector('.te-state').textContent,/2\.40 ATR/);
-    click(f,'button[data-sort="name"]');assert.deepEqual(tableIds(f,'Signal catalogue'),[0,1,2,3]);
-    click(f,'button[data-sort="name"]');assert.deepEqual(tableIds(f,'Signal catalogue'),[3,2,1,0]);
-    const sort=f.host.querySelector('[data-sort-select]');sort.value='mean';sort.dispatchEvent(new f.w.Event('change',{bubbles:true}));
-    assert.ok(table(f,'Signal catalogue').querySelector('th[aria-sort="descending"] button[data-sort="mean"]'));
-    const help=click(f,'button[data-help="2"]');const dialog=f.host.querySelector('dialog[open]');
-    assert.ok(dialog);assert.equal(dialog.querySelector('p').textContent,'Frozen control C < & >.');
-    dialog.dispatchEvent(new f.w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
-    assert.ok(!dialog.open);assert.equal(f.doc.activeElement,help);
-  }
-  click(f,'[data-group="Indices"]');assert.equal(f.host.querySelector('[data-picker]').value,'');
-  assert.deepEqual(tableIds(f,'Today'),[1]);
-  f.dom.window.close();notes.push(theme+' 390×844: all chips/labels, two open live tables, ranks, new/ended, FX/index/rate panels, sorts and accessible help');
-}
-
-async function failureCases() {
-  const responses=controls(); let mismatch=true, failedIndex=true;
-  const f=setup(rel=>{
-    if(rel==='index.json'&&failedIndex)return null;
-    const data=responses[rel];
-    return data?.asset==='SPX'&&mismatch ? {...data,build_id:'stale-build'} : data;
-  },'dark');
-  await f.w.MacroDeskTechnicals.render(f.host,makeDeps());assert.match(f.host.textContent,/404/);
-  failedIndex=false;click(f,'[data-retry=index]');await until(()=>table(f,'Today'),'recovered snapshot');
-  await pick(f,'SPX');assert.match(f.host.textContent,/publication changed/);assert.equal(table(f,'Signal catalogue'),null);
-  mismatch=false;click(f,'[data-retry=asset]');await until(()=>table(f,'Signal catalogue'),'recovered shard');
-  assert.equal(f.requests.filter(x=>x==='index.json').length,3);f.dom.window.close();
-  notes.push('404 retry and mixed-build shard rejection/recovery');
-}
-
-async function actualSample() {
-  if (!sample) return;
-  const read = f=>JSON.parse(fs.readFileSync(path.join(sample,f),'utf8'));
-  const idx=read('index.json');const groups=['FX G10','Indices','Rates'];
-  for (const theme of ['light','dark']) {
-    const f=setup(read,theme);await f.w.MacroDeskTechnicals.render(f.host,makeDeps());
-    assert.match(f.host.textContent,new RegExp(idx.as_of));assert.deepEqual(f.requests,['index.json']);
-    const pos=Object.fromEntries(idx.columns.map((key,i)=>[key,i]));
-    for(const [caption,records] of [
-      ['Today',idx.live.filter(r=>['PASS','WATCH'].includes(r[pos.label]))],
-      ['Also live today',idx.live.filter(r=>!['PASS','WATCH'].includes(r[pos.label]))],
-      ['Ended today',idx.ended]]) {
-      const t=table(f,caption);
-      if(!records.length){assert.equal(t,null);continue;}
-      assert.ok(t && !t.closest('details'),caption+' must be expanded');
-      const button=t.closest('section').querySelector('[data-next]');
-      if(theme==='light'){
-        while(!button.hidden) button.click();
-        const all=[...t.tBodies[0].rows].map(tr=>tr.querySelector('button[data-asset]').dataset.asset+'|'+tr.dataset.id);
-        const expected=records.map(r=>r[pos.asset]+'|'+r[pos.id]);
-        assert.deepEqual(all.sort(),expected.sort(),caption+' omitted/duplicated a published row');
+// Deterministic UI-only cases for clocks, ties, empty/null rows and stale flags.
+function fixture() {
+  const ids = [['EURUSD','FX G10'],['SPX','Indices'],['US10Y','Rates'],['STALE','Rates'],['NEW','Rates'],['USDCNH','FX Asia/EM'],['AUDCNH','FX Asia/EM'],
+    ...Array.from({length:26},(_,i) => ['F'+String(i).padStart(2,'0'),'FX G10'])];
+  const studies = [['rsi','RSI (14)'],['ichimoku','Ichimoku (9,26,52)'],['outside','Outside reversal bar']]
+    .map(([id,name]) => ({id,name,help:'Definition for '+name,unit:'Test unit',family:id,flags:{
+      up:{label:'Crossed up',side:'bull'},inside:{label:'Contracted',side:'neutral'},down:{label:'Crossed down',side:'bear'}}}));
+  const assets = ids.map(([id,group],i) => ({id,group,name:'Test '+id,
+    daily:i===3?'2001-11-16':i===4?null:'2001-11-23',weekly:'2001-11-23',weeklySession:'2001-11-22',
+    ...(['USDCNH','AUDCNH'].includes(id)?{historyWarning:true}:{}),status:i===3?'stale':i===4?'unavailable':'fresh',weeklyStatus:i===3?'stale':'fresh'}));
+  const idx={schema:1,build_id:'synthetic',as_of:'2001-11-23',studies,assets,confluence:{D:{},W:{}},leaders:{D:{},W:{}}};
+  const files={'indicators.json':idx};
+  for (const s of studies) files['indicator-studies/'+s.id+'.json']={schema:1,build_id:idx.build_id,study:s.id,rows:{}};
+  for (const [i,a] of assets.entries()) {
+    const card={schema:1,build_id:idx.build_id,asset:a.id,rows:{}};
+    files['indicator-assets/'+a.id+'.json']=card;
+    for (const [j,s] of studies.entries()) {
+      const cells={};
+      for (const [off,t] of ['D','W'].entries()) {
+        const code=(i+j+off)%7, fs=code===0?['up','inside']:code===1||i===3?['down']:code===4?['inside']:[];
+        const reading=i===4&&t==='D'?null:(i%13)+j+off/2;
+        const ages=Object.keys(s.flags).map((k,n)=>fs.includes(k)?0:n===1?null:code+n+1);
+        cells[t]=[reading,reading==null?null:['bull','bear','neutral'][code%3],fs,ages,'Test reading '+a.id+' '+s.id+' '+t,1];
       }
+      card.rows[s.id]=cells;
+      files['indicator-studies/'+s.id+'.json'].rows[a.id]=cells;
     }
-    for (const group of groups) {
-      const preferred={'FX G10':'EURUSD',Indices:'SPX',Rates:'US10Y'}[group];
-      const a=idx.assets.find(a=>a.id===preferred)||
-        idx.assets.find(a=>a.group===group && a.daily && (group!=='FX G10'||a.id.length===6));
-      assert.ok(a?.daily,'No dated published asset of the required class '+group);
-      await pick(f,a.id);assert.ok(!f.host.querySelector('.te-issue'));
-      const s=read('assets/'+a.id+'.json');
-      assert.ok(Object.values(s.state.D||{}).some(v=>v!=null),a.id+' has no observed daily state');
-      let grow;while((grow=f.host.querySelector('[data-next]:not([hidden])')))grow.click();
-      assert.equal(tableIds(f,'Signal catalogue').length,s.rows.length);
-      if(s.rows.length) {click(f,'[data-help]');assert.ok(f.host.querySelector('dialog[open] p').textContent);click(f,'[data-close]');}
+    for (const t of ['D','W']) {
+      const v={bull_studies:[],bear_studies:[],fresh_studies:[],available:0};
+      for (const s of studies) {
+        const c=card.rows[s.id][t];
+        if (c[1] != null) v.available++;
+        for (const dir of ['bull','bear']) if(c[1]===dir || c[2].some(k=>s.flags[k].side===dir)) v[dir+'_studies'].push(s.id);
+        if(c[2].length) v.fresh_studies.push(s.id);
+      }
+      for (const dir of sides) v[dir]=v[dir+'_studies'].length;
+      v.net=v.bull-v.bear;
+      idx.confluence[t][a.id]=v;
     }
-    f.dom.window.close();
   }
-  notes.push('Published snapshot '+idx.as_of+' ('+idx.assets.length+' assets): all Today/Also live/Ended rows, both themes, complete FX/index/rate catalogue row count and tips');
+  for (const t of ['D','W']) for(const side of sides) idx.leaders[t][side]=expectedBoard(idx,t,'All',side);
+  return files;
 }
 
-async function shareTest() {
-  if(!patchedSite)return;
-  const site=path.resolve(patchedSite);
+function setup(read,theme,html='<main></main>',url='https://desk.test/') {
+  const vc = new VirtualConsole();
+  vc.on('jsdomError',e=>errors.push(String(e)));
+  const dom = new JSDOM(html,{url,runScripts:'outside-only',pretendToBeVisual:true,virtualConsole:vc});
+  const w=dom.window, d=w.document, requests=[];
+  Object.defineProperties(w,{innerWidth:{value:390},innerHeight:{value:844}});
+  w.matchMedia=()=>({matches:false,addEventListener(){}});
+  w.scrollTo=()=>{};
+  d.documentElement.dataset.theme=theme;
+  w.fetch=async(raw,options)=>{
+    const uri=new URL(raw), prefix='/mayank201181/Claudemacrotrades/technicals-data/';
+    assert.equal(uri.origin,'https://raw.githubusercontent.com');
+    assert.ok(uri.pathname.startsWith(prefix));
+    assert.equal(options.credentials,'omit');
+    const key=decodeURIComponent(uri.pathname.slice(prefix.length));
+    requests.push(key);
+    const item=await read(key);
+    return item ? {ok:true,json:async()=>item} : {ok:false,status:404};
+  };
+  w.eval(script);
+  return {dom,w,d,requests,host:d.querySelector('main')};
+}
+async function until(fn,label) {
+  for(let i=0;i<300;i++) {
+    if(fn()) return;
+    await new Promise(resolve=>setTimeout(resolve,5));
+  }
+  throw Error('Timed out waiting for '+label);
+}
+const q=(ctx,s)=>ctx.host.querySelector(s);
+const all=(ctx,s)=>[...ctx.host.querySelectorAll(s)];
+function click(ctx,s){const el=q(ctx,s);assert.ok(el,s);el.click();}
+function compareStamp(tr,asset,t){assert.equal(tr.querySelector('time').textContent,stamp(asset,t));
+  if(tr.matches('tr')) assert.equal(Boolean(tr.querySelector('.ti-warning')),Boolean(asset.historyWarning && (asset.id!=='AUDCNH' || t==='W')));}
+function board(ctx,idx,t,group) {
+  for (const side of sides) {
+    const expected=expectedBoard(idx,t,group,side), rows=all(ctx,'[data-block="'+side+'"] tr[data-row]');
+    assert.deepEqual(rows.map(r=>r.dataset.row),expected,group+' '+t+' '+side+' leaders');
+    for(const tr of rows) {
+      const id=tr.dataset.row,v=idx.confluence[t][id],a=idx.assets.find(a=>a.id===id);
+      assert.deepEqual(Array.from(tr.cells).slice(1,5).map(td=>Number(td.textContent)),[v.net,v.bull,v.bear,v.fresh]);
+      assert.equal(tr.querySelector('.ti-class').textContent,a.group);
+      compareStamp(tr,a,t);
+      assert.equal(tr.cells[5].textContent,v[side+'_studies'].map(id=>idx.studies.find(s=>s.id===id).name).join(' · ')||'—');
+    }
+  }
+}
+function studyView(ctx,read,idx,id,t,group,expandHigh=false) {
+  const s=idx.studies.find(s=>s.id===id), shard=read('indicator-studies/'+id+'.json');
+  assert.equal(q(ctx,'.ti-intro h2').textContent,s.name);
+  assert.equal(q(ctx,'.ti-intro p').textContent,s.help);
+  const assets=idx.assets.filter(a=>group==='All'||a.group===group);
+  const tradable=assets.filter(a=>fresh(a,t));
+  const numbers=tradable.filter(a=>Number.isFinite(shard.rows[a.id][t][0]) && shard.rows[a.id][t][1] != null);
+  for(const [side,dir] of [['high',-1],['low',1]]) {
+    const ordered=numbers.slice().sort((a,b)=>dir*(shard.rows[a.id][t][0]-shard.rows[b.id][t][0])||compareId(a.id,b.id));
+    const want=side==='high'&&expandHigh?ordered:ordered.slice(0,15);
+    const rows=all(ctx,'[data-block="'+side+'"] tr[data-row]');
+    assert.deepEqual(rows.map(tr=>tr.dataset.row),want.map(a=>a.id),s.name+' '+side);
+    for (const [i,tr] of rows.entries()) {
+      const a=want[i], c=shard.rows[a.id][t];
+      assert.equal(tr.cells[1].textContent,shown(c[0]));
+      assert.equal(tr.cells[1].title,String(c[0]));
+      assert.equal(tr.cells[2].textContent,labels[c[1]]||'Unavailable');
+      assert.equal(tr.cells[3].textContent,c[2].map(id=>s.flags[id].label).join(' · ')||'—');
+      if(c[3].some(Number.isInteger)) {
+        const min=Math.min(...c[3].filter(Number.isInteger));
+        assert.equal(tr.cells[4].querySelector('small').textContent,min===0?'This bar':min+(min===1?' bar ago':' bars ago'));
+      } else assert.equal(tr.cells[4].textContent,'—');
+      compareStamp(tr,a,t);
+    }
+  }
+  for (const dir of Object.keys(labels)) {
+    const expected=tradable.filter(a=>shard.rows[a.id][t][2].some(k=>s.flags[k].side===dir)).map(a=>a.id).sort();
+    assert.deepEqual(all(ctx,'[data-side="'+dir+'"] tr[data-row]').map(tr=>tr.dataset.row),expected,id+' '+t+' flags '+dir);
+  }
+  const stale=assets.filter(a=>!fresh(a,t)).map(a=>a.id).sort();
+  assert.deepEqual(all(ctx,'details.ti-coverage tr.ti-stale').map(el=>el.dataset.row).sort(),stale);
+}
+async function page(ctx,selector,expected) {
+  click(ctx,selector);
+  await until(()=>q(ctx,'.ti-intro h2')?.textContent===expected,'view '+expected);
+}
+async function pick(ctx,id) {
+  const select=q(ctx,'[data-picker]');
+  select.value=id;select.dispatchEvent(new ctx.w.Event('change',{bubbles:true}));
+  await until(()=>q(ctx,'[data-card-title]')?.textContent.split(' · ')[0]===id,'card '+id);
+}
+function testCard(ctx,read,idx,id) {
+  const asset=idx.assets.find(a=>a.id===id),shard=read('indicator-assets/'+id+'.json');
+  const tallies=all(ctx,'.ti-tally'),rows=all(ctx,'.ti-card-table tbody tr');
+  assert.equal(rows.length,idx.studies.length);
+  assert.ok(all(ctx,'[data-frame]').every(button=>button.disabled && button.getAttribute('aria-pressed')==='true'));
+  assert.equal(Boolean(q(ctx,'.ti-intro [role="note"]')),Boolean(asset.historyWarning));
+  if(asset.historyWarning) assert.match(q(ctx,'.ti-intro [role="note"]').textContent,asset.id==='AUDCNH'?/ADX\/DMI state/:/15 Dec 2025 to 7 Jan 2026/);
+  for(const [i,t] of ['D','W'].entries()) {
+    const v=idx.confluence[t][id],tag=tallies[i];
+    compareStamp(tag,asset,t);
+    assert.equal(tag.classList.contains('ti-stale'),!fresh(asset,t));
+    assert.equal(tag.querySelector('p').textContent,'Net '+(v.available?(v.net>0?'+':'')+v.net:'—')+' · Bull '+v.bull+' · Bear '+v.bear+' · Fresh '+v.fresh);
+    for(const [j,s] of idx.studies.entries()) {
+      const cell=rows[j].cells[i+1], actual=shard.rows[s.id][t];
+      assert.equal(rows[j].cells[0].childNodes[0].textContent,s.name);
+      compareStamp(cell,asset,t);
+      assert.equal(cell.querySelector('.ti-number').textContent,shown(actual[0]));
+      assert.equal(cell.querySelector('.ti-badge,.ti-muted').textContent,labels[actual[1]]||'Unavailable');
+      assert.equal(cell.querySelector('.ti-card-text').textContent,actual[4]);
+      assert.equal(cell.querySelector('.ti-card-flags')?.textContent||'',actual[2].map(k=>s.flags[k].label).join(' · '));
+      assert.deepEqual([...cell.querySelectorAll('dt')].map(x=>x.textContent),Object.values(s.flags).map(f=>f.label));
+      assert.deepEqual([...cell.querySelectorAll('dd')].map(x=>x.textContent),actual[3].map(n=>n==null?'—':n+(n===1?' bar':' bars')));
+    }
+  }
+}
+
+async function runData(read,label) {
+  const idx=read('indicators.json'), name=id=>idx.studies.find(s=>s.id===id).name;
+  for(const theme of ['light','dark']) {
+    const ctx=setup(read,theme);
+    await ctx.w.MacroDeskTechnicals.render(ctx.host,{esc:safe,active:()=>true});
+    assert.equal(ctx.d.documentElement.dataset.theme,theme);
+    assert.equal(ctx.w.innerWidth,390);assert.equal(ctx.w.innerHeight,844);
+    assert.deepEqual(ctx.requests,['indicators.json']);
+    assert.deepEqual(all(ctx,'[data-study]').map(b=>b.textContent),['Confluence',...idx.studies.map(s=>s.name)]);
+    assert.deepEqual(all(ctx,'[data-group]').map(b=>b.textContent),groups);
+    assert.deepEqual(all(ctx,'[data-picker] option').slice(1).map(op=>op.value).sort(),idx.assets.map(a=>a.id).sort());
+    assert.equal(q(ctx,'[data-frame="D"]').getAttribute('aria-pressed'),'true');
+    board(ctx,idx,'D','All');
+    await page(ctx,'[data-group="FX G10"]','Confluence');board(ctx,idx,'D','FX G10');
+    await page(ctx,'[data-frame="W"]','Confluence');board(ctx,idx,'W','FX G10');
+    await page(ctx,'[data-group="All"]','Confluence');board(ctx,idx,'W','All');
+    await page(ctx,'[data-frame="D"]','Confluence');
+    await page(ctx,'[data-study="rsi"]',name('rsi'));studyView(ctx,read,idx,'rsi','D','All');
+    if(q(ctx,'[data-more="high"]')) {
+      click(ctx,'[data-more="high"]');await until(()=>q(ctx,'[data-more="high"]')?.getAttribute('aria-expanded')==='true','show all');
+      studyView(ctx,read,idx,'rsi','D','All',true);
+    }
+    await page(ctx,'[data-group="FX G10"]',name('rsi'));studyView(ctx,read,idx,'rsi','D','FX G10');
+    const first=q(ctx,'[data-block="high"] tr[data-row]');
+    assert.ok(first,'RSI needs a ranked FX observation');first.cells[1].click();
+    await until(()=>q(ctx,'[data-card-title]'),'row opens card');
+    testCard(ctx,read,idx,first.dataset.row);await page(ctx,'[data-back]',name('rsi'));
+    assert.equal(q(ctx,'[data-group="FX G10"]').getAttribute('aria-pressed'),'true');
+    await page(ctx,'[data-group="All"]',name('rsi'));
+    await page(ctx,'[data-study="ichimoku"]',name('ichimoku'));studyView(ctx,read,idx,'ichimoku','D','All');
+    await page(ctx,'[data-frame="W"]',name('ichimoku'));
+    await page(ctx,'[data-study="outside"]',name('outside'));studyView(ctx,read,idx,'outside','W','All');
+    for(const id of ['EURUSD','SPX','US10Y']) {await pick(ctx,id);testCard(ctx,read,idx,id);}
+    for(const a of idx.assets.filter(a=>a.historyWarning)) {await pick(ctx,a.id);testCard(ctx,read,idx,a.id);}
+    const stale=idx.assets.find(a=>a.status==='stale');
+    if(stale) {await pick(ctx,stale.id);testCard(ctx,read,idx,stale.id);}
+    assert.doesNotMatch(ctx.host.textContent,/NO EDGE|OOS hit|Also live today|Stop ATR/);
+    assert.equal(ctx.requests.filter(k=>k==='indicators.json').length,1);
+    assert.equal(ctx.requests.filter(k=>k==='indicator-studies/rsi.json').length,1);
+    ctx.dom.window.close();
+    report.push(label+' '+idx.as_of+' / '+idx.build_id+' ('+idx.assets.length+' assets × '+idx.studies.length+' studies) '+theme+' 390×844: both confluence timeframes, all/class rankings, RSI high/low, flag splits and ages, Ichimoku, weekly outside bars, row link and three picker cards');
+  }
+}
+
+async function failurePaths(files) {
+  let outage=true, mixed=true, release, hold=true;
+  const ctx=setup(async key=>{
+    if(outage && key==='indicators.json') return null;
+    if(mixed && key==='indicator-studies/rsi.json') return {...files[key],build_id:'another-build'};
+    if(hold && key==='indicator-studies/ichimoku.json') await new Promise(resolve=>{release=resolve;});
+    return files[key];
+  },'light');
+  await ctx.w.MacroDeskTechnicals.render(ctx.host,{esc:safe,active:()=>true});
+  assert.ok(q(ctx,'[data-retry="index"]'));outage=false;
+  await page(ctx,'[data-retry="index"]','Confluence');
+  click(ctx,'[data-study="rsi"]');await until(()=>q(ctx,'[data-retry="page"]'),'reject mixed builds');
+  assert.equal(ctx.requests.filter(f=>f==='indicators.json').length,3);
+  mixed=false;await page(ctx,'[data-retry="page"]','RSI (14)');
+  click(ctx,'[data-study="ichimoku"]');await until(()=>release,'slow shard request');
+  await page(ctx,'[data-study="outside"]','Outside reversal bar');
+  hold=false;release();
+  await new Promise(resolve=>setTimeout(resolve,10));
+  assert.equal(q(ctx,'.ti-intro h2').textContent,'Outside reversal bar');
+  ctx.dom.window.close();report.push('Failed index retry, generation mismatch rejection and recovery, slow request supersession');
+}
+
+async function shareGate(files) {
+  if (!fs.existsSync(path.join(site,'app.js'))) return;
   const html=fs.readFileSync(path.join(site,'index.html'),'utf8');
-  assert.match(html,/data-tab="vol">Vol<\/button>\s*<button data-tab="technicals"/);
-  assert.match(html,/src="technicals\.js"/);
-  const samples=controls(),f=setup(rel=>samples[rel],'light',html,'https://desk.test/?view=technicals');
-  const {w,doc}=f;const calls=[];
+  const ctx=setup(key=>files[key],'light',html,'https://desk.test/?view=technicals');
+  const {w,d}=ctx,calls=[];
   w.HTMLCanvasElement.prototype.getContext=()=>({fillStyle:'#000'});
-  w.supabase={createClient:()=>({rpc:async(name,args)=>{calls.push([name,args]);return {data:null,error:null};},
-    auth:{onAuthStateChange(){},getSession:async()=>({data:{session:null}})}})};
   w.DASH_CONFIG={supabaseUrl:'https://example.test',supabaseKey:'test'};
+  w.supabase={createClient:()=>({rpc:async(k,v)=>{calls.push([k,v]);return {data:null,error:null};},auth:{onAuthStateChange(){},getSession:async()=>({data:{session:null}})}})};
   w.eval(fs.readFileSync(path.join(site,'app.js'),'utf8'));
-  await until(()=>!doc.querySelector('#nameGate').hidden,'name gate');assert.deepEqual(f.requests,[]);
-  doc.querySelector('#visitorName').value='Desk Reader';
-  doc.querySelector('#nameForm').dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));
-  await until(()=>doc.querySelector('.te table'),'share link open');
-  assert.equal(doc.querySelector('#modelSeg').hidden,true);assert.equal(doc.querySelector('#view-scores').hidden,false);
-  assert.deepEqual([...doc.querySelectorAll('#mainTabs button:not([hidden])')].map(b=>b.dataset.tab),['technicals']);
-  assert.ok(calls.some(([k,v])=>k==='dash_country_visit' && v.p_name.endsWith(' · Technicals')&&v.p_device.startsWith('ta-')));
-  f.dom.window.close();notes.push('Patched app and index route ?view=technicals through existing name gate before any data fetch; isolated tab and independent visitor key');
+  await until(()=>!d.querySelector('#nameGate').hidden,'name gate');
+  assert.deepEqual(ctx.requests,[]);
+  d.querySelector('#visitorName').value='Desk Reader';
+  d.querySelector('#nameForm').dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));
+  await until(()=>d.querySelector('#scoresBody .ti [data-block="bull"]'),'share route');
+  assert.deepEqual([...d.querySelectorAll('#mainTabs button:not([hidden])')].map(b=>b.dataset.tab),['technicals']);
+  assert.ok(calls.some(([k,v])=>k==='dash_country_visit' && v.p_name.endsWith(' · Technicals') && v.p_device.startsWith('ta-')));
+  ctx.dom.window.close();report.push('Share route gated before first data request, visitor attribution and single-tab scope preserved');
 }
 
 (async()=>{
-  await controlChecks('light');await controlChecks('dark');await failureCases();await actualSample();await shareTest();
-  assert.deepEqual(errors,[]);console.log(JSON.stringify({engine:'jsdom',result:'PASS',checks:notes},null,2));
-})().catch(e=>{console.error(e);process.exitCode=1;});
+  const files=fixture();
+  await runData(k=>files[k],'synthetic');
+  await failurePaths(files);await shareGate(files);
+  if(sample) await runData(k=>JSON.parse(fs.readFileSync(path.join(sample,k),'utf8')),'published snapshot');
+  assert.deepEqual(errors,[]);
+  console.log(JSON.stringify({engine:'jsdom',result:'PASS',checks:report},null,2));
+})().catch(err=>{console.error(err);process.exitCode=1;});

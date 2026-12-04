@@ -25,15 +25,20 @@ def pack_cell(study, cell):
 
 
 def has_history_warning(asset, day):
-    """Identify the independently verified USDCNH vendor-high anomaly until it ages out."""
-    if asset != "USDCNH" or day is None or day.empty:
+    """Flag documented, still-present vendor highs within the last 250 calendar weeks."""
+    if day is None or day.empty or asset not in ("USDCNH", "AUDCNH"):
         return False
+    earliest = day.index[-1] - pd.Timedelta(weeks=250)
+    if asset == "AUDCNH":
+        dates = pd.to_datetime(["2025-03-03", "2025-08-26"])
+        bars = day.loc[day.index.isin(dates) & (day.index >= earliest)]
+        return bool(((bars["open"] > 0) & (bars.high > 3 * bars["open"]) & (bars.high < float("inf"))).any())
     start, end = pd.Timestamp("2025-12-15"), pd.Timestamp("2026-01-07")
     before = day.loc[day.index < start, "close"]
     prior = before[(before > 0) & (before < float("inf"))].tail(20)
     if len(prior) != 20:
         return False
-    cutoff = max(start, day.index[-1] - pd.Timedelta(weeks=250))
+    cutoff = max(start, earliest)
     highs = day.loc[(day.index >= cutoff) & (day.index <= end), "high"]
     return bool(((highs > 3 * prior.median()) & (highs < float("inf"))).any())
 

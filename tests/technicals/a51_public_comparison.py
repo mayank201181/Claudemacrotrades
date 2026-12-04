@@ -6,18 +6,18 @@ Capture writes only normalized readings and evidence hashes to the reference; al
 source bars and original screener replies stay in PRIVATE_DIR. Run capture near
 the requested close: the public screener retains only its most recent two lags.
 Historical dates can still use TradingView chart candles for all five fields.
-Only capture needs the 'websockets' package. The daily job does not import this file.
+Only capture needs websockets, Inkscape and Tesseract. The daily job does not import this file.
 """
 
 import argparse
 import asyncio
 import csv
-from datetime import date, datetime, timezone, timedelta
+import json
+import re
+from datetime import UTC, date, datetime, timedelta
 from email.utils import parsedate_to_datetime
 from hashlib import sha256
-import json
 from pathlib import Path
-import re
 from urllib.parse import quote, urlencode
 from urllib.request import Request, urlopen
 from uuid import uuid4
@@ -25,6 +25,7 @@ from zoneinfo import ZoneInfo
 
 import numpy as np
 import pandas as pd
+from a51_stockcharts import extract as stockcharts_reference
 
 SOURCES = {
     "EURUSD": "OANDA:EURUSD",
@@ -34,15 +35,34 @@ SOURCES = {
     "US10Y": "TVC:US10Y",
 }
 STUDIES = ("rsi", "macd", "bollinger", "sma50200", "ichimoku")
-TITLES = ("RSI14", "MACD histogram sign", "Bollinger %B", "SMA50 minus SMA200 sign", "Close versus plotted cloud")
+TITLES = (
+    "RSI14",
+    "MACD histogram sign",
+    "Bollinger %B",
+    "SMA50 minus SMA200 sign",
+    "Close versus plotted cloud",
+)
 NY = ZoneInfo("America/New_York")
-FIELDS = "time time_close close RSI MACD.macd MACD.signal BB.upper BB.lower SMA50 SMA200 Ichimoku.Lead1 Ichimoku.Lead2".split()
+FIELDS = [
+    "time",
+    "time_close",
+    "close",
+    "RSI",
+    "MACD.macd",
+    "MACD.signal",
+    "BB.upper",
+    "BB.lower",
+    "SMA50",
+    "SMA200",
+    "Ichimoku.Lead1",
+    "Ichimoku.Lead2",
+]
 CONVENTIONS = {
     "EURUSD": "Dukascopy bid vs OANDA dealer quote; both roll 17:00 New York.",
     "USDJPY": "Dukascopy bid vs OANDA dealer quote; both roll 17:00 New York.",
     "XAUUSD": "Investing.com spot gold daily OHLC vs OANDA OTC gold; OANDA rolls at 17:00 New York.",
     "SPX": "Cash S&P 500 regular session, A49 Yahoo ^GSPC vs TradingView SP:SPX.",
-    "US10Y": "Investing.com benchmark yield in bp vs TradingView TVC cash yield in percent; all five metrics are scale invariant. Quote contributors and close can differ.",
+    "US10Y": "Investing.com benchmark yield in bp vs StockCharts EOD 10Y US Treasury yield in percent. All five metrics are scale invariant. Quote contributors and close can differ.",
 }
 SIGN = {"macd", "sma50200", "ichimoku"}
 
@@ -54,7 +74,9 @@ def field(name, lag):
 def scanner_url(symbol):
     fields = [field(k, lag) for lag in range(4) for k in FIELDS]
     fields += ["exchange", "description", "timezone", "type", "currency"]
-    return "https://scanner.tradingview.com/symbol?" + urlencode({"symbol": symbol, "fields": ",".join(fields)})
+    return "https://scanner.tradingview.com/symbol?" + urlencode(
+        {"symbol": symbol, "fields": ",".join(fields)}
+    )
 
 
 def sessions(asset, times):
@@ -70,15 +92,26 @@ async def fetch_chart(symbol, dest):
     import websockets
 
     session = "cs_" + uuid4().hex[:12]
+
     def frame(payload):
         return f"~m~{len(payload)}~m~{payload}"
 
-    async with websockets.connect("wss://data.tradingview.com/socket.io/websocket",
-                                  origin="https://www.tradingview.com", open_timeout=25, close_timeout=2) as ws:
+    async with websockets.connect(
+        "wss://data.tradingview.com/socket.io/websocket",
+        origin="https://www.tradingview.com",
+        open_timeout=25,
+        close_timeout=2,
+    ) as ws:
+
         async def send(method, params):
-            await ws.send(frame(json.dumps({"m": method, "p": params}, separators=(",", ":"))))
+            await ws.send(
+                frame(json.dumps({"m": method, "p": params}, separators=(",", ":")))
+            )
+
         await send("chart_create_session", [session, ""])
-        ident = "=" + json.dumps({"symbol": symbol, "session": "regular", "adjustment": "splits"})
+        ident = "=" + json.dumps(
+            {"symbol": symbol, "session": "regular", "adjustment": "splits"}
+        )
         await send("resolve_symbol", [session, "symbol_1", ident])
         await send("create_series", [session, "s1", "s1", "symbol_1", "1D", 800, ""])
         async with asyncio.timeout(30):
@@ -89,7 +122,9 @@ async def fetch_chart(symbol, dest):
                     if not segment.startswith("{"):
                         continue
                     msg = json.loads(segment)
-                    if msg.get("m") == "timescale_update" and msg["p"][1].get("s1", {}).get("s"):
+                    if msg.get("m") == "timescale_update" and msg["p"][1].get(
+                        "s1", {}
+                    ).get("s"):
                         dest.write_text(json.dumps(msg))
                         return
     raise RuntimeError(f"No cash daily bars for {symbol}")
@@ -102,8 +137,13 @@ def read_raw(directory, asset):
     if not chart_file.exists():
         asyncio.run(fetch_chart(symbol, chart_file))
     if not scan_file.exists():
-        with urlopen(Request(scanner_url(symbol), headers={"User-Agent": "Mozilla/5.0"}), timeout=25) as res:
-            scan_file.write_text(json.dumps({"data": json.load(res), "http_utc": res.headers["Date"]}))
+        with urlopen(
+            Request(scanner_url(symbol), headers={"User-Agent": "Mozilla/5.0"}),
+            timeout=25,
+        ) as res:
+            scan_file.write_text(
+                json.dumps({"data": json.load(res), "http_utc": res.headers["Date"]})
+            )
     return chart_file, scan_file
 
 
@@ -126,9 +166,11 @@ def normalized(frame, displacement):
     mid = c.iloc[-20:].mean()
     vol = c.iloc[-20:].std(ddof=0)
     cloud_base = frame.iloc[:-displacement]
+
     def midpoint(n):
         bars = cloud_base.iloc[-n:]
         return (bars.high.max() + bars.low.min()) / 2
+
     span_a = (midpoint(9) + midpoint(26)) / 2
     span_b = midpoint(52)
     return {
@@ -150,8 +192,11 @@ def extract(directory, asset, asof):
     scan = json.loads(scan_file.read_text())
     sc = scan["data"]
     bars = [r["v"] for r in chart["p"][1]["s1"]["s"]]
-    df = pd.DataFrame([r[1:5] for r in bars], columns=["open", "high", "low", "close"],
-                      index=sessions(asset, [r[0] for r in bars]))
+    df = pd.DataFrame(
+        [r[1:5] for r in bars],
+        columns=["open", "high", "low", "close"],
+        index=sessions(asset, [r[0] for r in bars]),
+    )
     if not df.index.is_unique or not df.index.is_monotonic_increasing:
         raise ValueError(f"Unordered TradingView sessions: {asset}")
     if asof not in df.index:
@@ -162,15 +207,23 @@ def extract(directory, asset, asof):
     ref, cloud26 = normalized(frame, 26)
     chart_display, cloud25 = normalized(frame, 25)
     lag = next((l for l in range(3) if sc.get(field("time", l)) == chart_open), None)
-    methods = {k: "TradingView public chart daily candles, independent calculation" for k in STUDIES}
+    methods = {
+        k: "TradingView public chart daily candles, independent calculation"
+        for k in STUDIES
+    }
     public_display = chart_display["ichimoku"]
     if lag is not None and sc.get(field("RSI", lag)) is not None:
+
         def get(k, offset=0):
             return sc.get(field(k, lag + offset))
+
         close, lo, hi = get("close"), get("BB.lower"), get("BB.upper")
-        direct = {"rsi": get("RSI"), "macd": int(np.sign(get("MACD.macd") - get("MACD.signal"))),
-                  "bollinger": (close - lo) / (hi - lo),
-                  "sma50200": int(np.sign(get("SMA50") - get("SMA200")))}
+        direct = {
+            "rsi": get("RSI"),
+            "macd": int(np.sign(get("MACD.macd") - get("MACD.signal"))),
+            "bollinger": (close - lo) / (hi - lo),
+            "sma50200": int(np.sign(get("SMA50") - get("SMA200"))),
+        }
         # Check every directly reported numeric component against candles from
         # this exact TradingView symbol. FX can retain one quote of rounding.
         for k, val in direct.items():
@@ -180,33 +233,50 @@ def extract(directory, asset, asof):
         for k in direct:
             methods[k] = "TradingView published screener indicators"
         displayed = (get("Ichimoku.Lead1"), get("Ichimoku.Lead2"))
-        if any(v is None for v in displayed) or not np.allclose(displayed, cloud25, rtol=1e-7, atol=1e-7):
+        if any(v is None for v in displayed) or not np.allclose(
+            displayed, cloud25, rtol=1e-7, atol=1e-7
+        ):
             raise AssertionError(f"{asset}: check vendor plotted-cloud convention")
         public_display = position(close, *displayed)
         previous = (get("Ichimoku.Lead1", 1), get("Ichimoku.Lead2", 1))
         if all(v is not None for v in previous):
             if not np.allclose(previous, cloud26, rtol=1e-7, atol=1e-7):
-                raise AssertionError(f"{asset}: shifted published spans disagree with exact t-26 construction")
+                raise AssertionError(
+                    f"{asset}: shifted published spans disagree with exact t-26 construction"
+                )
             ref["ichimoku"] = position(close, *previous)
-            methods["ichimoku"] = "TradingView published spans lagged one more bar, checked against exact t-26 chart calculation"
+            methods["ichimoku"] = (
+                "TradingView published spans lagged one more bar, checked against exact t-26 chart calculation"
+            )
     symbol = SOURCES[asset]
-    return {
+    snapshot = {
         "session": asof.isoformat(),
         "symbol": symbol,
         "url": "https://www.tradingview.com/chart/?symbol=" + quote(symbol, safe=""),
-        "technicals_url": "https://www.tradingview.com/symbols/" + symbol.replace(":", "-") + "/technicals/",
-        "bar_open_utc": datetime.fromtimestamp(chart_open, timezone.utc).isoformat(),
-        "chart_retrieved_utc": datetime.fromtimestamp(chart["t_ms"] / 1000, timezone.utc).isoformat(),
+        "technicals_url": "https://www.tradingview.com/symbols/"
+        + symbol.replace(":", "-")
+        + "/technicals/",
+        "bar_open_utc": datetime.fromtimestamp(chart_open, UTC).isoformat(),
+        "chart_retrieved_utc": datetime.fromtimestamp(
+            chart["t_ms"] / 1000, UTC
+        ).isoformat(),
         "screener_retrieved_utc": parsedate_to_datetime(scan["http_utc"]).isoformat(),
         "scanner_completed_bar_offset": lag,
         "screener_sha256": sha256(scan_file.read_bytes()).hexdigest(),
         "chart_sha256": sha256(chart_file.read_bytes()).hexdigest(),
         "warmup_including_session": len(frame),
         "first_session": frame.index[0].isoformat(),
-        "completed_ohlc_sha256": sha256(frame.to_csv(float_format="%.12g", lineterminator="\n").encode()).hexdigest(),
-        "readings": ref, "method": methods, "tradingview_displayed_cloud": public_display,
+        "completed_ohlc_sha256": sha256(
+            frame.to_csv(float_format="%.12g", lineterminator="\n").encode()
+        ).hexdigest(),
+        "readings": ref,
+        "method": methods,
+        "tradingview_displayed_cloud": public_display,
         "convention": CONVENTIONS[asset],
     }
+    if asset == "US10Y":
+        snapshot["stockcharts"] = stockcharts_reference(directory, asof)
+    return snapshot
 
 
 def display(k, value):
@@ -234,18 +304,55 @@ def compare(reference, release, out):
             if value is None:
                 raise ValueError(f"{asset} {k}: no published comparison")
             internal = int(np.sign(value)) if k in SIGN else value
-            public = ext["readings"][k]
-            records.append({
-                "asset": asset, "session_date": observed, "study": title, "a51": display(k, internal),
-                "external_same_convention": display(k, public),
-                "a51_minus_external": "" if k in SIGN else f"{internal - public:.8f}",
-                "direction_agrees": ("yes" if internal == public else "no") if k in SIGN else "",
-                "vendor_default_cloud": display("ichimoku", ext["tradingview_displayed_cloud"]) if k == "ichimoku" else "",
-                "source": ext["symbol"], "method": ext["method"][k], "technical_page": ext["technicals_url"],
-                "dated_chart": ext["url"], "source_bar_open_utc": ext["bar_open_utc"],
-                "retrieved_utc": ext["chart_retrieved_utc"] if "independent calculation" in ext["method"][k] else ext["screener_retrieved_utc"],
-                "convention": ext["convention"] + (" Desk uses t-26; TradingView display includes bar one (t-25)." if k == "ichimoku" else ""),
-            })
+            sc = ext.get("stockcharts")
+            public = sc["readings"][k] if sc else ext["readings"][k]
+            method = sc["method"][k] if sc else ext["method"][k]
+            source = sc["source"] if sc else ext["symbol"]
+            url = sc["url"][k] if sc else ext["url"]
+            technical_page = sc["summary"] if sc else ext["technicals_url"]
+            retrieved = sc["retrieved"][k] if sc else ext["screener_retrieved_utc"]
+            if not sc and "independent calculation" in method:
+                retrieved = ext["chart_retrieved_utc"]
+            cloud_note = (
+                " StockCharts displayed span endpoints extend 26 native bars. Compared with today's plotted cloud."
+                if sc
+                else " Desk uses t-26; TradingView display includes bar one (t-25)."
+            )
+            records.append(
+                {
+                    "asset": asset,
+                    "session_date": observed,
+                    "study": title,
+                    "a51": display(k, internal),
+                    "external_same_convention": display(k, public),
+                    "a51_minus_external": ""
+                    if k in SIGN
+                    else f"{internal - public:.8f}",
+                    "direction_agrees": ("yes" if internal == public else "no")
+                    if k in SIGN
+                    else "",
+                    "vendor_default_cloud": display(
+                        "ichimoku",
+                        sc["readings"][k] if sc else ext["tradingview_displayed_cloud"],
+                    )
+                    if k == "ichimoku"
+                    else "",
+                    "source": source,
+                    "method": method,
+                    "technical_page": technical_page,
+                    "dated_chart": url,
+                    "source_bar_open_utc": "" if sc else ext["bar_open_utc"],
+                    "source_eod_label": sc["last_bar"] + " New York" if sc else "",
+                    "retrieved_utc": retrieved,
+                    "extra_tradingview_cash_yield_reconstruction": display(
+                        k, ext["readings"][k]
+                    )
+                    if sc
+                    else "",
+                    "convention": ext["convention"]
+                    + (cloud_note if k == "ichimoku" else ""),
+                }
+            )
     with out.open("w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=records[0].keys())
         writer.writeheader()
@@ -255,9 +362,21 @@ def compare(reference, release, out):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--reference", type=Path, default=Path(__file__).with_name("a51_public_reference.json"))
-    parser.add_argument("--capture", type=Path, help="private directory for unredistributed vendor responses")
-    parser.add_argument("--asof", type=date.fromisoformat, help="completed session date in all five markets")
+    parser.add_argument(
+        "--reference",
+        type=Path,
+        default=Path(__file__).with_name("a51_public_reference.json"),
+    )
+    parser.add_argument(
+        "--capture",
+        type=Path,
+        help="private directory for unredistributed vendor responses",
+    )
+    parser.add_argument(
+        "--asof",
+        type=date.fromisoformat,
+        help="completed session date in all five markets",
+    )
     parser.add_argument("--release", type=Path)
     parser.add_argument("--out", type=Path, default=Path("a51_public_comparison.csv"))
     args = parser.parse_args()
@@ -268,7 +387,11 @@ if __name__ == "__main__":
         refs = {a: extract(args.capture, a, args.asof) for a in SOURCES}
         args.reference.write_text(json.dumps(refs, indent=2, allow_nan=False) + "\n")
     if args.release:
-        comparisons = compare(json.loads(args.reference.read_text()), args.release, args.out)
-        print(f"{len(comparisons)} date-matched pairs, {sum(x['direction_agrees'] == 'yes' for x in comparisons)} of 15 directions agree")
+        comparisons = compare(
+            json.loads(args.reference.read_text()), args.release, args.out
+        )
+        print(
+            f"{len(comparisons)} date-matched pairs, {sum(x['direction_agrees'] == 'yes' for x in comparisons)} of 15 directions agree"
+        )
     elif not args.capture:
         parser.error("supply --release and/or --capture")
