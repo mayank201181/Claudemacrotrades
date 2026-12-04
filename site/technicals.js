@@ -32,6 +32,9 @@
     return response.json();
   }
 
+  // Pegged or tightly managed pairs: left out of every ranking, board and picker (owner, 4 Dec 2026).
+  const PEGGED = new Set(['USDTRY', 'USDHKD']);
+
   function sortBoard(rows, side) {
     return rows.filter(({vote}) => side === 'fresh' ? vote.fresh > 0 :
       (side === 'bull' ? vote.net > 0 : vote.net < 0)).sort((a, b) => {
@@ -117,8 +120,7 @@
       const rows = index.assets.filter(a => status(a,tf) === 'fresh' && (group === 'All' || a.group === group))
         .map(asset => ({asset, vote:index.confluence[tf][asset.id]})).filter(r => r.vote.available > 0);
       const sections = Object.entries(TITLES).map(([side,title]) => {
-        const leaders = group === 'All' ? index.leaders[tf][side].map(id =>
-          ({asset:assets.get(id), vote:index.confluence[tf][id]})) : sortBoard(rows, side);
+        const leaders = sortBoard(rows, side);
         const body = leaders.map(({asset,vote}) => {
           const agreeing = (side === 'bull' ? vote.bull_studies : side === 'bear' ? vote.bear_studies : vote.fresh_studies);
           const names = agreeing.map(id => safe(studies.get(id).name)).join(' · ');
@@ -198,7 +200,7 @@
         throw Error('Unsupported snapshot');
       }
       if (!stillCurrent()) return;
-      index = snapshot;
+      index = {...snapshot, assets: snapshot.assets.filter(a => !PEGGED.has(a.id))};
       assets = new Map(index.assets.map(a => [a.id,a]));
       studies = new Map(index.studies.map(s => [s.id,s]));
       cache = new Map();
