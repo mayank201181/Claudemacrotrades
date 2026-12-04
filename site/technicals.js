@@ -1,359 +1,295 @@
-/* Macro Desk Technicals. All readings and statistics come from the published snapshot. */
+/* Indicator-first Technicals. All values and rankings refer to completed bars. */
 (() => {
   'use strict';
 
   const BASE = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/technicals-data/';
-  const GROUPS = ['FX G10', 'FX Asia/EM', 'Metals', 'Indices', 'Commodities', 'Rates'];
-  const LABELS = ['All labels', 'PASS + WATCH', 'PASS only'];
-  const INSTRUMENTS = {spot_fx: 'Spot FX', etf: 'ETF', continuous_front_future: 'Continuous front future',
-    fitted_yield: 'Fitted yield', curve_spread: 'Curve spread', spot_fixing: 'Spot fixing',
-    spot_metal: 'Spot metal', volatility_index: 'Volatility index', index: 'Index', yield: 'Yield'};
+  const GROUPS = ['All', 'FX G10', 'FX Asia/EM', 'Metals', 'Indices', 'Commodities', 'Rates'];
+  const FRAMES = {D: 'Daily', W: 'Weekly'};
+  const SIDES = {bull: 'Bullish', bear: 'Bearish', neutral: 'Neutral'};
+  const TITLES = {bull: 'Top bullish', bear: 'Top bearish', fresh: 'Most flagged today'};
   const DASH = '—';
-  const batchSize = 80;
-  const numeric = Number.isFinite;
-  const fixed = (x, places) => numeric(x) ? x.toFixed(places) : DASH;
-  const percent = x => numeric(x) ? (x * 100).toFixed(1) + '%' : DASH;
-  const meanR = x => numeric(x) ? (x > 0 ? '+' : '') + x.toFixed(2) + 'R' : DASH;
-  const titleCase = x => x === 'short' ? 'Short' : x === 'long' ? 'Long' : DASH;
-  const stateFields = [
-    ['above50', 'Close vs SMA 50'], ['above200', 'Close vs SMA 200'],
-    ['tsmom12', '12M momentum'], ['adx14', 'ADX (14)'], ['adx_dir', 'DI direction'],
-    ['rsi14', 'RSI (14)'], ['macd', 'MACD vs signal'], ['nr4', 'NR4'],
-    ['nr7', 'NR7'], ['inside', 'Inside bar'], ['bb_pct', 'Bandwidth percentile'],
-    ['atr_pct', 'ATR percentile'], ['high52_atr', 'Distance to 52W high'],
-    ['low52_atr', 'Distance to 52W low']
-  ];
-  const commonColumns = [
-    ['name', 'Signal'], ['mean', 'OOS mean R'], ['label', 'Label'],
-    ['n', 'OOS n'], ['hit', 'OOS hit'], ['bars', 'Bars since'],
-    ['stop', 'Stop (ATR)'], ['target', 'Target (ATR)']
-  ];
-  const assetColumns = [...commonColumns, ['is_n', 'IS n'], ['is_hit', 'IS hit'],
-    ['is_mean', 'IS mean R'], ['q', 'IS q'], ['live', 'Status']];
-  let visit = 0;
-
-  function unpack(columns, rows) {
-    if (!Array.isArray(columns) || !Array.isArray(rows)) throw Error('Missing snapshot columns or rows.');
-    return rows.map(values => Object.fromEntries(columns.map((key, i) => [key, values[i]])));
+  const HISTORY_NOTES = {
+    USDCNH: 'The source retains anomalous USD/CNH bars from 15 Dec 2025 to 7 Jan 2026. These ranges can distort annual extremes and longer weekly readings.',
+    AUDCNH: 'The source retains two anomalous highs in March and August 2025. Weekly ATR-based readings and the ADX/DMI state are sensitive to those bars.'
+  };
+  function historyNote(asset, frame) {
+    if (!asset.historyWarning || (asset.id === 'AUDCNH' && frame === 'D')) return '';
+    return HISTORY_NOTES[asset.id] || '';
   }
+  const signed = value => value > 0 ? '+' + value : String(value);
+  const compareId = (left, right) => left < right ? -1 : left > right ? 1 : 0;
+  const reading = value => {
+    if (!Number.isFinite(value)) return DASH;
+    return String(Number(value.toFixed(value !== 0 && Math.abs(value) < 0.001 ? 6 : 3)));
+  };
+  const frameDate = (asset, tf) => tf === 'D' ? asset.daily : (asset.weeklySession || asset.weekly);
+  const status = (asset, tf) => tf === 'D' ? asset.status : asset.weeklyStatus;
 
-  async function request(path, version) {
-    const query = version ? '?v=' + encodeURIComponent(version) : '';
-    const response = await fetch(BASE + path + query, {cache: 'no-cache', credentials: 'omit'});
+  async function fetchFile(path, build) {
+    const url = BASE + path + (build ? '?v=' + encodeURIComponent(build) : '');
+    const response = await fetch(url, {cache: 'no-cache', credentials: 'omit'});
     if (!response.ok) throw Error('HTTP ' + response.status);
     return response.json();
   }
 
-  function compare(a, b, key, desc) {
-    const left = a[key], right = b[key];
-    if (left == null || right == null) return Number(left == null) - Number(right == null);
-    const labels = ['PASS', 'WATCH', 'NO EDGE'];
-    const order = key === 'label' ? labels.indexOf(left) - labels.indexOf(right)
-      : typeof left === 'string' ? left.localeCompare(right) : Number(left) - Number(right);
-    return (desc ? -order : order) || a.name.localeCompare(b.name)
-      || a.asset.localeCompare(b.asset) || a.timeframe.localeCompare(b.timeframe)
-      || a.direction.localeCompare(b.direction);
-  }
-
-  function formatStat(key, value) {
-    if (key === 'mean' || key === 'is_mean') return meanR(value);
-    if (key === 'hit' || key === 'is_hit') return percent(value);
-    if (key === 'stop' || key === 'target') return fixed(value, 2);
-    if (key === 'q') return fixed(value, 3);
-    if (key === 'live') return value == null ? 'Unavailable' : value ? 'Live' : 'Inactive';
-    return value ?? DASH;
-  }
-
-  function stateReading(key, value) {
-    if (value == null) return DASH;
-    if (typeof value === 'boolean') return value ? 'Yes' : 'No';
-    if (!numeric(value)) return String(value);
-    if (key.endsWith('_pct')) return fixed(value, 1) + '%';
-    if (key.endsWith('_atr')) return fixed(value, 2) + ' ATR';
-    return Number(value.toFixed(1)).toString();
+  function sortBoard(rows, side) {
+    return rows.filter(({vote}) => side === 'fresh' ? vote.fresh > 0 :
+      (side === 'bull' ? vote.net > 0 : vote.net < 0)).sort((a, b) => {
+      const primary = side === 'fresh' ? b.vote.fresh - a.vote.fresh :
+        (side === 'bull' ? b.vote.net - a.vote.net : a.vote.net - b.vote.net);
+      return primary || b.vote.fresh - a.vote.fresh ||
+        Math.abs(b.vote.net) - Math.abs(a.vote.net) || compareId(a.asset.id, b.asset.id);
+    }).slice(0, 20);
   }
 
   async function render(el, {esc, active}) {
-    const token = ++visit;
     const host = document.createElement('article');
-    host.className = 'te';
+    host.className = 'ti';
+    host.innerHTML = '<p role="status">Loading technical studies…</p>';
     el.replaceChildren(host);
-    const current = () => token === visit && active() && el.contains(host);
-    const text = value => esc(String(value ?? ''));
-    const chip = (key, value, activeValue) => '<button type="button" data-' + key + '="' +
-      text(value) + '" aria-pressed="' + (activeValue === value) + '">' + text(value) + '</button>';
-    let index, catalog, assets, liveRows, endedRows, observer, requestId = 0;
-    let asset = '', group = 'All', label = 'All labels', sortKey = 'mean', descending = true;
-    let shard = null, helpTrigger = null;
-    const assetCache = new Map();
-    let sections = [];
+    const here = () => el.contains(host) && active();
+    const safe = value => esc(String(value ?? ''));
+    let index, studies, assets, currentStudy = '', assetId = '', tf = 'D', group = 'All';
+    let version = 0, cache = new Map(), restoreRow = '', restoreScroll = 0;
+    const expanded = new Set();
 
-    function enrich(row) {
-      const spec = catalog.get(row.id);
-      if (!spec || !assets.has(row.asset)) throw Error('A signal refers to an unknown catalogue entry or asset.');
-      return {...row, name: spec.name, direction: spec.direction, timeframe: spec.timeframe};
+    const chips = (kind, choices, selected) => choices.map(([id, label]) =>
+      `<button type="button" data-${kind}="${safe(id)}" aria-pressed="${selected === id}">${safe(label)}</button>`
+    ).join('');
+    const picker = () => '<label class="ti-picker"><span>Asset card</span><select data-picker>' +
+      '<option value="">Choose an asset</option>' + GROUPS.slice(1).map(g =>
+        `<optgroup label="${safe(g)}">${index.assets.filter(a => a.group === g).map(a =>
+          `<option value="${safe(a.id)}"${a.id === assetId ? ' selected' : ''}>${safe(a.id)}${a.name && a.name !== a.id ? ' · ' + safe(a.name) : ''}</option>`
+        ).join('')}</optgroup>`).join('') + '</select></label>';
+
+    function controls() {
+      const studyChoices = [['', 'Confluence'], ...index.studies.map(s => [s.id, s.name])];
+      return `<header class="ti-heading"><h1>Technicals</h1><p class="ti-asof">Snapshot <time>${safe(index.snapshot_utc ? index.snapshot_utc.slice(0, 16).replace('T', ' ') + ' UTC' : index.as_of)}</time></p></header>
+        <div class="ti-nav"><div class="ti-rail" role="group" aria-label="Study">${chips('study', studyChoices, currentStudy)}</div>
+        <div class="ti-frames" role="group" aria-label="Timeframe">${Object.entries(FRAMES).map(([id, name]) =>
+          `<button type="button" data-frame="${id}" title="${assetId ? 'Asset cards show both timeframes' : name}" aria-label="${name}" aria-pressed="${Boolean(assetId) || id === tf}"${assetId ? ' disabled' : ''}>${id}</button>`).join('')}</div></div>
+        <div class="ti-filters">${assetId ? '' : `<div class="ti-groups" role="group" aria-label="Asset class">${chips('group', GROUPS.map(g => [g,g]), group)}</div>`}${picker()}</div>`;
     }
 
-    function matches(row) {
-      return (group === 'All' || assets.get(row.asset).group === group)
-        && (label === 'All labels' || row.label === 'PASS'
-          || (label === 'PASS + WATCH' && row.label === 'WATCH'));
+    function barStamp(asset, timeframe) {
+      const s = status(asset, timeframe);
+      return `<small class="ti-stamp"><time>${safe(frameDate(asset, timeframe) || DASH)}</time>${s !== 'fresh' ? ' · ' + safe(s || 'unavailable') : ''}</small>`;
     }
-
-    function picker() {
-      const groups = group === 'All' ? GROUPS : [group];
-      const options = groups.map(g => {
-        const rows = [...assets.values()].filter(a => a.group === g);
-        if (!rows.length) return '';
-        const opts = rows.map(a => '<option value="' + text(a.id) + '"' +
-          (a.id === asset ? ' selected' : '') + '>' + text(a.name === a.id || !a.name
-            ? a.id : a.id + ' · ' + a.name) + '</option>').join('');
-        return '<optgroup label="' + text(g) + '">' + opts + '</optgroup>';
-      }).join('');
-      return '<label class="te-picker">Asset<select data-picker><option value="">Today · all matching assets</option>' +
-        options + '</select></label>';
+    function assetLabel(a, timeframe) {
+      const note = historyNote(a,timeframe);
+      const warning = note ? '<small class="ti-warning" title="' + safe(note) + '">History caution</small>' : '';
+      return `<button type="button" class="ti-open" data-open="${safe(a.id)}" aria-label="Open ${safe(a.id)} asset card">${safe(a.id)}</button>${barStamp(a,timeframe)}${warning}`;
     }
-
-    function header() {
-      return '<header class="te-head"><div><h1>Technicals</h1><span class="te-dateline">Snapshot ' +
-        text(index.snapshot_utc ? index.snapshot_utc.slice(0, 16).replace('T', ' ') + ' UTC' : index.as_of) + '</span></div>' + picker() + '</header>' +
-        '<div class="te-filters"><div class="te-chips" role="group" aria-label="Asset class">' +
-        ['All', ...GROUPS].map(g => chip('group', g, group)).join('') + '</div>' +
-        '<div class="te-chips" role="group" aria-label="Test label">' +
-        LABELS.map(l => chip('label', l, label)).join('') + '</div></div>';
+    function badge(state) {
+      return state && SIDES[state] ? `<span class="ti-badge ti-${safe(state)}">${SIDES[state]}</span>` : '<span class="ti-muted">Unavailable</span>';
     }
-
+    function flagText(study, ids) {
+      return ids.length ? ids.map(id => safe(study.flags[id].label)).join(' · ') : DASH;
+    }
+    function ages(study, cell) {
+      return Object.entries(study.flags).map(([id, def], i) => [id, def.label, cell[3][i]]);
+    }
+    function lastFlag(study, cell) {
+      const previous = ages(study,cell).filter(([, , age]) => Number.isInteger(age));
+      if (!previous.length) return DASH;
+      const recent = Math.min(...previous.map(([, ,age]) => age));
+      return `<span>${safe(previous.filter(([, ,age]) => age === recent).map(([,label]) => label).join(' · '))}</span>
+        <small>${recent === 0 ? 'This bar' : recent + (recent === 1 ? ' bar ago' : ' bars ago')}</small>`;
+    }
     function coverage() {
-      const issues = [...assets.values()].filter(a => (group === 'All' || a.group === group) &&
-        (a.statusDetail || (a.weeklyStatus && a.weeklyStatus !== 'fresh') ||
-        (a.status && !['fresh', 'ok', 'current', 'complete', 'available'].includes(String(a.status).toLowerCase()))));
-      if (!issues.length) return '';
-      return '<details class="te-coverage"><summary>Coverage notes (' + issues.length + ')</summary><ul>' +
-        issues.map(a => '<li><button class="te-link" data-asset="' + text(a.id) + '">' +
-        text(a.id) + '</button> · ' + text(a.statusDetail || ('Weekly ' + (a.weeklyStatus || a.status))) + '</li>').join('') + '</ul></details>';
+      const affected = index.assets.filter(a => (group === 'All' || a.group === group) && status(a,tf) !== 'fresh');
+      if (!affected.length) return '';
+      return `<details class="ti-coverage"><summary>Stale or unavailable · ${affected.length}</summary><ul>${affected.map(a =>
+        `<li>${assetLabel(a,tf)}</li>`).join('')}</ul></details>`;
     }
-
-    function statePanel() {
-      const state = shard.state || {};
-      const format = (key, frame) => text(stateReading(key, state[frame]?.[key]));
-      const rows = stateFields.map(([key, name]) => '<tr><th scope="row">' + name +
-        '</th><td>' + format(key, 'D') + '</td><td>' + format(key, 'W') + '</td></tr>').join('');
-      return '<section class="te-state"><h2>Current state</h2><table><thead><tr><th>Indicator</th><th>Daily</th><th>Weekly</th>' +
-        '</tr></thead><tbody>' + rows + '</tbody></table></section>';
+    function jumpLinks(items) {
+      return '<nav class="ti-jumps" aria-label="Jump to section">' + items.map(([id,title]) =>
+        `<button type="button" data-jump="${id}">${safe(title)}</button>`).join('') + '</nav>';
     }
-
-    function optionHTML(key, value) {
-      return '<option value="' + key + '"' + (sortKey === key ? ' selected' : '') + '>' + value + '</option>';
+    function block(id, title, body) {
+      return `<section class="ti-block" data-block="${id}"><h3 tabindex="-1">${safe(title)}</h3>${body}</section>`;
     }
-
-    function sortControls() {
-      return '<div class="te-sort"><label>Sort by <select data-sort-select>' +
-        assetColumns.map(([k, name]) => optionHTML(k, name)).join('') +
-        '</select></label><button type="button" data-order aria-label="Reverse sort direction">' +
-        (descending ? 'Descending ↓' : 'Ascending ↑') + '</button></div>';
+    function makeTable(className, title, names, rows) {
+      return `<table class="${className}" aria-label="${safe(title)}"><thead><tr>${names.map(n =>
+        `<th scope="col">${safe(n)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>`;
     }
-
-    function addTable(title, rows, isAsset, empty) {
-      const slot = sections.length, columns = isAsset ? assetColumns : commonColumns;
-      sections.push({rows, columns, loaded: 0, isAsset});
-      const heads = columns.map(([key, name]) => {
-        if (!isAsset) return '<th scope="col">' + name + '</th>';
-        const sorted = key === sortKey;
-        return '<th scope="col"' + (sorted ? ' aria-sort="' + (descending ? 'descending' : 'ascending') + '"' : '') +
-          '><button type="button" data-sort="' + key + '">' + name +
-          (sorted ? (descending ? ' ↓' : ' ↑') : '') + '</button></th>';
+    function boards() {
+      const rows = index.assets.filter(a => status(a,tf) === 'fresh' && (group === 'All' || a.group === group))
+        .map(asset => ({asset, vote:index.confluence[tf][asset.id]})).filter(r => r.vote.available > 0);
+      const sections = Object.entries(TITLES).map(([side,title]) => {
+        const leaders = group === 'All' ? index.leaders[tf][side].map(id =>
+          ({asset:assets.get(id), vote:index.confluence[tf][id]})) : sortBoard(rows, side);
+        const body = leaders.map(({asset,vote}) => {
+          const agreeing = (side === 'bull' ? vote.bull_studies : side === 'bear' ? vote.bear_studies : vote.fresh_studies);
+          const names = agreeing.map(id => safe(studies.get(id).name)).join(' · ');
+          return `<tr data-row="${safe(asset.id)}"><th scope="row">${assetLabel(asset,tf)}<small class="ti-class">${safe(asset.group)}</small></th>
+            <td class="ti-net">${signed(vote.net)}</td><td>${vote.bull}</td><td>${vote.bear}</td><td>${vote.fresh}</td><td class="ti-agree">${names || DASH}</td></tr>`;
+        }).join('');
+        return block(side, title, body ? makeTable('ti-leaders',title,['Asset','Net','Bull','Bear','Fresh',side === 'fresh' ? 'New flags by study' : 'Agreeing studies'],body) : '<p class="ti-empty">No qualifying assets in this selection.</p>');
       }).join('');
-      return '<section data-section="' + slot + '"><div class="te-sec-head"><h2>' + title + '</h2><span>' +
-        rows.length.toLocaleString('en-GB') + '</span></div>' + (isAsset ? sortControls() : '') +
-        (rows.length ? '<div class="te-scroll"><table class="te-table" aria-label="' + title +
-          '"><thead><tr>' + heads + '</tr></thead><tbody></tbody></table></div>' +
-          '<button type="button" class="te-next" data-next="' + slot + '">Show more rows</button>'
-          : '<p class="te-empty">' + empty + '</p>') + '</section>';
+      return `<div class="ti-intro"><h2>Confluence</h2><p>Bullish families minus bearish families. Each family counts once per side. Fresh counts families with a new flag on the latest completed bar, including neutral flags.</p></div>
+        ${jumpLinks(Object.entries(TITLES))}${sections}${coverage()}`;
     }
-
-    function rowHTML(row, section) {
-      const name = '<button class="te-name" type="button" data-help="' + text(row.id) +
-        '" aria-haspopup="dialog" title="' + text(catalog.get(row.id).definition) + '">' + text(row.name) + '</button>';
-      const symbol = section.isAsset ? '' : '<button type="button" class="te-link" data-asset="' +
-        text(row.asset) + '">' + text(row.asset) + '</button><span> · </span>';
-      const marker = ['new', 'ended'].includes(row.marker) ? '<span class="te-mark ' +
-        row.marker + '">' + (row.marker === 'new' ? 'New today' : 'Ended today') + '</span>' : '';
-      const identity = name + '<div class="te-sub">' + symbol + text(row.timeframe) + ' · ' +
-        titleCase(row.direction) + (marker ? ' ' + marker : '') + '</div>';
-      const cells = section.columns.map(([key, label]) => {
-        if (key === 'name') return '<th scope="row" class="te-id">' + identity + '</th>';
-        const value = text(formatStat(key, row[key]));
-        const content = key === 'label' ? '<span class="te-label ' +
-          (value === 'PASS' ? 'te-pass' : value === 'WATCH' ? 'te-watch' : 'te-neutral') +
-          '">' + value + '</span>' : value;
-        return '<td data-field="' + key + '" data-caption="' + label + '">' + content + '</td>';
+    function studyRows(entries, study, title) {
+      if (!entries.length) return '<p class="ti-empty">No matching assets.</p>';
+      return makeTable('ti-ranks',title,['Asset','Reading · ' + study.unit,'State','Latest-bar flags','Last flag'],entries.map(({asset,cell}) =>
+        `<tr data-row="${safe(asset.id)}" class="${status(asset,tf) === 'fresh' ? '' : 'ti-stale'}"><th scope="row">${assetLabel(asset,tf)}</th>
+          <td class="ti-number" title="${safe(cell[0])}">${reading(cell[0])}</td><td>${badge(cell[1])}</td><td class="ti-flag">${flagText(study,cell[2])}</td><td class="ti-last">${lastFlag(study,cell)}</td></tr>`
+      ).join(''));
+    }
+    function ranking(entries, study, side, direction) {
+      const title = side === 'high' ? 'Highest' : 'Lowest';
+      const ordered = entries.slice().sort((a,b) => direction * (a.cell[0] - b.cell[0]) || compareId(a.asset.id,b.asset.id));
+      const all = expanded.has(side);
+      const more = ordered.length > 15 ? `<button type="button" class="ti-more" data-more="${side}" aria-expanded="${all}">${all ? 'Show 15' : 'Show all ' + ordered.length}</button>` : '';
+      return block(side, title, studyRows(all ? ordered : ordered.slice(0,15), study, title) + more);
+    }
+    function studyView(shard) {
+      const study = studies.get(currentStudy);
+      const entries = index.assets.filter(a => group === 'All' || a.group === group)
+        .map(asset => ({asset,cell:shard.rows[asset.id][tf]}));
+      const fresh = entries.filter(e => status(e.asset,tf) === 'fresh');
+      const ranked = e => status(e.asset,tf) === 'fresh' && Number.isFinite(e.cell[0]) && e.cell[1] != null;
+      const usable = entries.filter(ranked);
+      const unranked = entries.filter(e => !ranked(e));
+      const directions = Object.keys(SIDES).map(side => {
+        const matches = fresh.filter(({cell}) => cell[2].some(id => study.flags[id].side === side))
+          .sort((a,b) => compareId(a.asset.id,b.asset.id));
+        if (side === 'neutral' && !matches.length) return '';
+        return `<div class="ti-flag-section" data-side="${side}"><h4>${SIDES[side]} <span>${matches.length}</span></h4>${studyRows(matches,study,SIDES[side] + ' flags')}</div>`;
       }).join('');
-      return '<tr data-id="' + text(row.id) + '">' + cells + '</tr>';
+      return `<div class="ti-intro"><h2>${safe(study.name)}</h2><p>${safe(study.help)}</p></div>
+        ${jumpLinks([['high','Highest'],['low','Lowest'],['flags','Flagging today']])}
+        ${ranking(usable,study,'high',-1)}${ranking(usable,study,'low',1)}${block('flags','Flagging today',directions)}
+        ${unranked.length ? `<details class="ti-coverage"><summary>Stale or unranked · ${unranked.length}</summary>${studyRows(unranked,study,'Stale or unranked')}</details>` : ''}`;
     }
 
-    function loadRows(slot) {
-      const section = sections[slot];
-      const target = host.querySelector('[data-section="' + slot + '"]');
-      const tbody = target?.querySelector('tbody'), button = target?.querySelector('[data-next]');
-      if (!section || !tbody || !button) return;
-      const end = Math.min(section.loaded + batchSize, section.rows.length);
-      tbody.insertAdjacentHTML('beforeend', section.rows.slice(section.loaded, end).map(r => rowHTML(r, section)).join(''));
-      section.loaded = end;
-      button.hidden = end === section.rows.length;
-      if (button.hidden) observer?.unobserve(button);
-      else {
-        button.textContent = 'Show next ' + Math.min(batchSize, section.rows.length - end) + ' of ' +
-          (section.rows.length - end).toLocaleString('en-GB') + ' remaining';
-        observer?.observe(button);
+    function assetCard(shard) {
+      const asset = assets.get(assetId), note = historyNote(asset);
+      const totals = Object.keys(FRAMES).map(frame => {
+        const vote = index.confluence[frame][asset.id];
+        return `<div class="ti-tally ${status(asset,frame) === 'fresh' ? '' : 'ti-stale'}"><strong>${FRAMES[frame]}</strong> ${barStamp(asset,frame)}
+          <p>Net <b>${vote.available ? signed(vote.net) : DASH}</b> · Bull ${vote.bull} · Bear ${vote.bear} · Fresh ${vote.fresh}</p></div>`;
+      }).join('');
+      function detail(study, frame) {
+        const cell = shard.rows[study.id][frame];
+        const flags = cell[2].length ? `<div class="ti-card-flags">${flagText(study,cell[2])}</div>` : '';
+        const history = ages(study,cell);
+        return `<td class="${status(asset,frame) === 'fresh' ? '' : 'ti-stale'}">
+          <b class="ti-number" title="${safe(cell[0])}">${reading(cell[0])}</b> ${badge(cell[1])}${barStamp(asset,frame)}<div class="ti-card-text">${safe(cell[4])}</div>${flags}
+          ${history.length ? `<details class="ti-history"><summary>Flag ages</summary><dl>${history.map(([,label,age]) =>
+            `<dt>${safe(label)}</dt><dd>${Number.isInteger(age) ? age + (age === 1 ? ' bar' : ' bars') : '—'}</dd>`).join('')}</dl></details>` : ''}</td>`;
       }
+      const rows = index.studies.map(study => `<tr><th scope="row">${safe(study.name)}<small>${safe(study.unit)}</small></th>${detail(study,'D')}${detail(study,'W')}</tr>`).join('');
+      return `<button type="button" class="ti-back" data-back>← Back to ${safe(studies.get(currentStudy)?.name || 'Confluence')}</button><div class="ti-intro">
+        <h2 tabindex="-1" data-card-title>${safe(asset.id)}${asset.name && asset.name !== asset.id ? ' · ' + safe(asset.name) : ''}</h2><p>${safe(asset.group)}</p>${note ? '<p class="ti-warning" role="note"><strong>History caution.</strong> ' + safe(note) + '</p>' : ''}</div>
+        <div class="ti-tallies">${totals}</div>${makeTable('ti-card-table',asset.id + ' studies',['Study','Daily','Weekly'],rows)}`;
     }
 
-    function issue(message, action) {
-      return '<div class="te-issue" role="status"><p>' + text(message) +
-        '</p><button type="button" data-retry="' + action + '">Retry</button></div>';
+    function body(html) {
+      host.querySelector('[data-content]').innerHTML = html;
     }
-
-    function paint() {
-      observer?.disconnect();
-      sections = [];
-      const byRank = (a, b) => compare(a, b, 'mean', true);
-      let body = '';
-      if (!asset) {
-        const rows = liveRows.filter(matches).sort(byRank);
-        body = coverage() + addTable('Today', rows.filter(r => ['PASS', 'WATCH'].includes(r.label)), false,
-          'No matching PASS or WATCH signals are live on the latest completed bars.') +
-          addTable('Also live today', rows.filter(r => !['PASS', 'WATCH'].includes(r.label)), false,
-            'No other live signals match the filters.');
-        const ended = endedRows.filter(matches).sort(byRank);
-        if (ended.length) body += addTable('Ended today', ended, false, '');
-      } else {
-        const a = assets.get(asset);
-        body = '<div class="te-asset-head"><h2>' + text(a.name || a.id) + '</h2><span>' + text(a.id) +
-          ' · ' + text([a.group, INSTRUMENTS[a.instrumentType] || a.instrumentType, a.unit, a.barType === 'close-only' ? 'Close only' : ''].filter(Boolean).join(' · ')) + '</span></div><p class="te-dateline">Completed bars · Daily ' +
-          text(a.daily || DASH) + ' · Week ending ' + text(a.weekly || DASH) +
-          (a.weeklyStatus && a.weeklyStatus !== 'fresh' ? ' (' + text(a.weeklyStatus) + ')' : '') + '</p>' +
-          (a.statusDetail ? '<p class="te-note">' + text(a.statusDetail) + '</p>' : '');
-        if (shard?.error) body += issue(shard.error, 'asset');
-        else if (!shard) body += '<p role="status">Loading asset readings…</p>';
-        else {
-          const rows = shard.rows.filter(matches).sort((a, b) => compare(a, b, sortKey, descending));
-          body += statePanel() + addTable('Signal catalogue', rows, true, 'No signals match the selected label.');
-        }
+    function errorPanel(message, retry) {
+      return `<div class="ti-error" role="status"><p>${safe(message)}</p><button type="button" data-retry="${retry}">Retry</button></div>`;
+    }
+    async function loadIndex(stillCurrent) {
+      const snapshot = await fetchFile('indicators.json');
+      if (snapshot.schema !== 1 || !snapshot.build_id || !Array.isArray(snapshot.assets) || !Array.isArray(snapshot.studies)) {
+        throw Error('Unsupported snapshot');
       }
-      host.innerHTML = header() + body +
-        '<dialog class="te-help" aria-labelledby="te-help-title"><h2 id="te-help-title"></h2><p></p>' +
-        '<button type="button" data-close>Close</button></dialog>';
-      sections.forEach((_, i) => loadRows(i));
+      if (!stillCurrent()) return;
+      index = snapshot;
+      assets = new Map(index.assets.map(a => [a.id,a]));
+      studies = new Map(index.studies.map(s => [s.id,s]));
+      cache = new Map();
+      if (!studies.has(currentStudy)) currentStudy = '';
+      if (!assets.has(assetId)) assetId = '';
     }
-
-    async function selectAsset(id) {
-      if (id && !assets.has(id)) return;
-      const revision = ++requestId;
-      asset = id;
-      shard = assetCache.get(id) || null;
-      paint();
-      if (!id || shard) return;
+    async function draw(refreshed = false) {
+      const ticket = ++version;
+      const isCurrent = () => ticket === version && here();
+      const railOffset = host.querySelector('.ti-rail')?.scrollLeft || 0;
+      host.innerHTML = controls() + '<div data-content aria-live="off"></div>';
+      host.querySelector('.ti-rail').scrollLeft = railOffset;
+      if (!assetId && !currentStudy) { body(boards()); return; }
+      const id = assetId || currentStudy, type = assetId ? 'asset' : 'study';
+      const path = (assetId ? 'indicator-assets/' : 'indicator-studies/') + encodeURIComponent(id) + '.json';
+      body('<p class="ti-empty" role="status">Loading readings…</p>');
       try {
-        const result = await request('assets/' + encodeURIComponent(id) + '.json', index.build_id || index.as_of);
-        if (!current() || revision !== requestId) return;
-        if (result.as_of !== index.as_of || (index.build_id && result.build_id !== index.build_id)) {
-          throw Error('The publication changed while loading this asset. Reload the snapshot.');
+        if (!cache.has(path)) cache.set(path, fetchFile(path,index.build_id));
+        const shard = await cache.get(path);
+        if (!isCurrent()) return;
+        if (shard.build_id !== index.build_id) {
+          if (refreshed) throw Error('Generation changed');
+          await loadIndex(isCurrent);
+          if (isCurrent()) await draw(true);
+          return;
         }
-        if (result.asset !== id) throw Error('Asset identifier mismatch.');
-        result.rows = unpack(result.columns, result.rows).map(r => enrich({...r, asset: id}));
-        shard = result;
-        assetCache.set(id, result);
+        if (shard.schema !== 1 || shard[type] !== id || !shard.rows) throw Error('Incompatible shard');
+        body(assetId ? assetCard(shard) : studyView(shard));
       } catch (err) {
-        if (!current() || revision !== requestId) return;
-        shard = {error: err.message};
-      }
-      paint();
-    }
-
-    async function start(wantedAsset = '') {
-      const revision = ++requestId;
-      observer?.disconnect();
-      host.innerHTML = '<h1>Technicals</h1><p role="status">Loading technicals snapshot…</p>';
-      assetCache.clear();
-      try {
-        const next = await request('index.json');
-        if (!current() || revision !== requestId) return;
-        if (next.schema !== 1 || !next.as_of || !Array.isArray(next.catalog) || !Array.isArray(next.assets)) {
-          throw Error('Unsupported technicals snapshot.');
-        }
-        index = next;
-        catalog = new Map(index.catalog.map(s => [s.id, s]));
-        assets = new Map(index.assets.map(a => [a.id, a]));
-        liveRows = unpack(index.columns, index.live).map(enrich);
-        endedRows = unpack(index.columns, index.ended).map(enrich);
-        await selectAsset(assets.has(wantedAsset) ? wantedAsset : '');
-      } catch (err) {
-        if (current()) host.innerHTML = '<h1>Technicals</h1>' + issue('Snapshot unavailable. ' + err.message, 'index');
+        cache.delete(path);
+        if (isCurrent()) body(errorPanel('This snapshot could not be loaded.','page'));
       }
     }
 
-    function setSort(key, reverse) {
-      if (!assetColumns.some(([k]) => k === key)) return;
-      descending = reverse ? !descending : !['name', 'label', 'q'].includes(key);
-      sortKey = key;
-      paint();
+    async function start() {
+      const ticket = ++version;
+      const isCurrent = () => ticket === version && here();
+      try { await loadIndex(isCurrent); if (isCurrent()) await draw(); }
+      catch (err) { if (isCurrent()) host.innerHTML = errorPanel('The technicals snapshot is unavailable.','index'); }
     }
-
-    function closeHelp() {
-      const dialog = host.querySelector('dialog');
-      if (dialog?.open && typeof dialog.close === 'function') dialog.close();
-      else dialog?.removeAttribute('open');
-      helpTrigger?.focus();
-      helpTrigger = null;
+    async function openCard(id, origin) {
+      if (!assets.has(id)) return;
+      if (!assetId) {
+        restoreScroll = window.scrollY;
+        restoreRow = origin || '';
+      }
+      assetId = id;
+      await draw();
+      if (assetId === id && here()) host.querySelector('[data-card-title]')?.focus();
     }
-
-    host.addEventListener('click', event => {
+    host.addEventListener('click', async event => {
       const button = event.target.closest('button');
-      if (!button) return;
-      const d = button.dataset;
-      if ('help' in d) {
-        const spec = catalog.get(Number(d.help));
-        if (!spec) return;
-        const dialog = host.querySelector('dialog');
-        dialog.querySelector('h2').textContent = spec.name + ' · ' + spec.timeframe + ' · ' + titleCase(spec.direction);
-        dialog.querySelector('p').textContent = spec.definition;
-        helpTrigger = button;
-        if (typeof dialog.showModal === 'function') dialog.showModal();
-        else dialog.setAttribute('open', '');
-        dialog.querySelector('button').focus();
-      } else if ('close' in d) closeHelp();
-      else if ('asset' in d) selectAsset(d.asset);
-      else if ('group' in d) {
-        group = d.group;
-        if (asset && group !== 'All' && assets.get(asset).group !== group) selectAsset('');
-        else paint();
-      } else if ('label' in d) {
-        label = d.label;
-        paint();
-      } else if ('sort' in d) setSort(d.sort, d.sort === sortKey);
-      else if ('order' in d) setSort(sortKey, true);
-      else if ('next' in d) loadRows(Number(d.next));
-      else if ('retry' in d) start(d.retry === 'asset' ? asset : '');
+      if (!button) {
+        const row = event.target.closest('tr[data-row]');
+        if (row) await openCard(row.dataset.row,row.dataset.row);
+        return;
+      }
+      const data = button.dataset;
+      if ('open' in data) { await openCard(data.open,data.open); return; }
+      if ('back' in data) {
+        assetId = '';
+        await draw();
+        const focus = [...host.querySelectorAll('[data-open]')].find(btn => btn.dataset.open === restoreRow) || host.querySelector('[data-picker]');
+        focus?.focus({preventScroll:true});
+        window.scrollTo(0,restoreScroll);
+        return;
+      }
+      if ('jump' in data) {
+        const heading = host.querySelector('[data-block="' + data.jump + '"] h3');
+        heading?.focus({preventScroll:true});
+        heading?.scrollIntoView?.({block:'start'});
+        return;
+      }
+      if ('retry' in data) { await start(); return; }
+      if ('more' in data) {
+        if (expanded.has(data.more)) expanded.delete(data.more); else expanded.add(data.more);
+      } else if ('group' in data) { group = data.group; expanded.clear(); }
+      else if ('study' in data) { currentStudy = data.study; assetId = ''; expanded.clear(); }
+      else if ('frame' in data) { tf = data.frame; assetId = ''; expanded.clear(); }
+      else return;
+      const key = ['more','group','study','frame'].find(k => k in data);
+      await draw();
+      const next = [...host.querySelectorAll('[data-' + key + ']')].find(b => b.dataset[key] === data[key]);
+      next?.focus({preventScroll:true});
     });
     host.addEventListener('change', event => {
-      if (event.target.matches('[data-picker]')) selectAsset(event.target.value);
-      else if (event.target.matches('[data-sort-select]')) setSort(event.target.value, false);
-    });
-    host.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && host.querySelector('dialog[open]')) {
-        event.preventDefault();
-        closeHelp();
+      if (event.target.matches('[data-picker]')) {
+        if (event.target.value) openCard(event.target.value,'');
+        else if (assetId) { assetId = ''; draw(); }
       }
     });
-    if (typeof IntersectionObserver !== 'undefined') {
-      observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting && current() && host.contains(entry.target)) {
-            loadRows(Number(entry.target.dataset.next));
-          }
-        });
-      }, {rootMargin: '400px'});
-    }
     await start();
   }
 

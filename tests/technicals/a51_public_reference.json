@@ -152,6 +152,62 @@
       "ichimoku": "TradingView public chart daily candles, independent calculation"
     },
     "tradingview_displayed_cloud": 0,
-    "convention": "Investing.com benchmark yield in bp vs TradingView TVC cash yield in percent; all five metrics are scale invariant. Quote contributors and close can differ."
+    "convention": "Investing.com benchmark yield in bp vs StockCharts EOD 10Y US Treasury yield in percent. All five metrics are scale invariant. Quote contributors and close can differ.",
+    "stockcharts": {
+      "source": "StockCharts:$UST10Y",
+      "summary": "https://stockcharts.com/freecharts/symbolsummary.html?sym=%24UST10Y",
+      "last_bar": "2026-12-03 16:00",
+      "session": "2026-12-03",
+      "readings": {
+        "rsi": 56.53,
+        "sma50200": 1,
+        "macd": 1,
+        "bollinger": 0.74,
+        "ichimoku": 0
+      },
+      "url": {
+        "rsi": "https://stockcharts.com/freecharts/symbolsummary.html?sym=%24UST10Y",
+        "sma50200": "https://stockcharts.com/freecharts/symbolsummary.html?sym=%24UST10Y",
+        "macd": "https://stockcharts.com/c-sc/sc?s=%24UST10Y&w=850&i=p59749230423&v=svg&p=D&ed=2026-12-03",
+        "bollinger": "https://stockcharts.com/c-sc/sc?s=%24UST10Y&w=850&i=p62195116429&v=svg&p=D&ed=2026-12-03",
+        "ichimoku": "https://stockcharts.com/c-sc/sc?s=%24UST10Y&w=850&i=p17629306858&v=svg&p=D&ed=2026-12-03"
+      },
+      "method": {
+        "rsi": "StockCharts published EOD Symbol Summary",
+        "sma50200": "StockCharts published EOD Symbol Summary",
+        "macd": "StockCharts published SharpChart indicator legend",
+        "bollinger": "StockCharts published SharpChart indicator legend",
+        "ichimoku": "StockCharts published SharpChart, latest close tick vs plotted cloud (26 sessions)"
+      },
+      "receipts": {
+        "summary": {
+          "url": "https://stockcharts.com/json/data?cmd=get-symbol-data&symbols=%24UST10Y&optionalFields=symbolsummary&src=freecharts-symbol-summary",
+          "utc": "2026-12-04T12:53:00+00:00",
+          "sha256": "73a835253bb403a89830fcc5b96d3b1f3766be613935d875fe12ef6c79a4613f"
+        },
+        "macd": {
+          "url": "https://stockcharts.com/c-sc/sc?s=%24UST10Y&w=850&i=p59749230423&v=svg&p=D&ed=2026-12-03",
+          "utc": "2026-12-04T12:53:05+00:00",
+          "sha256": "62abfbc0783a5a4f09dea430013c8c2cc7166763e29476cb01f5a2be2c747489"
+        },
+        "bollinger": {
+          "url": "https://stockcharts.com/c-sc/sc?s=%24UST10Y&w=850&i=p62195116429&v=svg&p=D&ed=2026-12-03",
+          "utc": "2026-12-04T12:53:05+00:00",
+          "sha256": "ad71294e594de39ea7e7ada53cb5c013f962914e31ef21c7d6d4fe67e63a834c"
+        },
+        "ichimoku": {
+          "url": "https://stockcharts.com/c-sc/sc?s=%24UST10Y&w=850&i=p17629306858&v=svg&p=D&ed=2026-12-03",
+          "utc": "2026-12-04T12:53:05+00:00",
+          "sha256": "1c8a342e21776361e95e8adccdeea9a195d39317570e118b08d14837e9afb1d8"
+        }
+      },
+      "retrieved": {
+        "rsi": "2026-12-04T12:53:00+00:00",
+        "sma50200": "2026-12-04T12:53:00+00:00",
+        "macd": "2026-12-04T12:53:05+00:00",
+        "bollinger": "2026-12-04T12:53:05+00:00",
+        "ichimoku": "2026-12-04T12:53:05+00:00"
+      }
+    }
   }
 }

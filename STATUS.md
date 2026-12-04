@@ -1169,6 +1169,9 @@ a compliance view). Details in `docs/history.md`.
     vs Yahoo mid, a few incomplete sessions) and (f) 33 of 2,089 asset-years with no fires (FX history gaps) are
     disclosed, labels unchanged. Our checks: patches apply on main, jsdom render PASS, 11 Python tests PASS, an own
     SPX above-200SMA 2R recompute close to theirs (IS +0.11 vs +0.14R, OOS +0.18 vs +0.15R, looser non-overlap).
+    A51 (4 Dec) replaces the default view with 23 descriptive studies on daily and weekly bars, sorted within each study.
+    Confluence counts five families. Each family can contribute once on each side. The original job continues to produce
+    the A49 desk-pack brief alongside the indicator files. Definitions and flag conventions are in `technicals/indicators.md`.
 
 41. **Resting limit at REF for cards that fail NO-CHASE (4 Dec; owner's ask, thread "Explain why USDJPY short
     didn't fill earlier").** Fable carded one USDJPY short view three times (2, 3, 4 Dec); the first two were missed

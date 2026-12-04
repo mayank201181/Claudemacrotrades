@@ -89,34 +89,25 @@ class Comparator:
         self.rows = []
         self.events = []
 
-    def numbers(self, tag, family, field, expected, actual, target, also_history=False):
+    def numbers(self, tag, family, field, expected, actual, target):
         expected = np.asarray(expected, dtype=np.float64)
         actual = np.asarray(actual, dtype=np.float64)
         left = expected[: target + 1]
         right = actual[: target + 1]
         history = np.isclose(left, right, rtol=1e-8, atol=1e-10, equal_nan=True)
-        at_target = bool(
-            np.isclose(
-                expected[target], actual[target], rtol=1e-8, atol=1e-10, equal_nan=True
-            )
-        )
-        if also_history:
-            ok = at_target and history.all()
-        else:
-            ok = at_target
         self.rows.append(
             dict(
                 **tag,
                 study=family,
                 comparison=field,
-                passed=bool(ok),
-                target_pass=at_target,
-                history_tested=len(history) if also_history else 0,
-                history_mismatches=int((~history).sum()) if also_history else 0,
+                passed=bool(history.all()),
+                target_pass=bool(history[-1]),
+                history_tested=len(history),
+                history_mismatches=int((~history).sum()),
             )
         )
 
-    def flags(self, tag, family, actual, expected, t, mask=None):
+    def flags(self, tag, family, actual, expected, t):
         if set(actual) != set(expected):
             raise ValueError(
                 f"{family} catalogue differs: {set(actual) ^ set(expected)}"
@@ -124,12 +115,7 @@ class Comparator:
         for key in expected:
             left = np.asarray(expected[key], dtype=bool)[: t + 1]
             right = np.asarray(actual[key], dtype=bool)[: t + 1]
-            live = (
-                np.ones(len(left), bool)
-                if mask is None
-                else np.asarray(mask, dtype=bool)[: t + 1]
-            )
-            diff = (left != right) & live
+            diff = left != right
             self.rows.append(
                 dict(
                     **tag,
@@ -137,18 +123,18 @@ class Comparator:
                     comparison=key,
                     passed=bool(not diff.any()),
                     target_pass=bool(left[t] == right[t]),
-                    history_tested=int(live.sum()),
+                    history_tested=len(left),
                     history_mismatches=int(diff.sum()),
                 )
             )
-            positive = np.flatnonzero(left & live)
+            positive = np.flatnonzero(left)
             self.events.append(
                 dict(
                     **tag,
                     study=family,
                     event=key,
                     expected=len(positive),
-                    observed=int(np.sum(right & live)),
+                    observed=int(np.sum(right)),
                     last_expected_age=int(t - positive[-1]) if len(positive) else None,
                 )
             )
@@ -288,12 +274,12 @@ def independent_draw(com, tag, bars, target, parts, tapes):
 
     def validate(study, reading, state, flags):
         tape = tapes[study]
-        com.numbers(tag, study, "reading", reading, tape.reading, target, True)
-        com.numbers(tag, study, "state", state, tape.state, target, True)
+        com.numbers(tag, study, "reading", reading, tape.reading, target)
+        com.numbers(tag, study, "state", state, tape.state, target)
         com.flags(tag, study, tape.flags, flags, target)
 
     def component(study, name, values):
-        com.numbers(tag, study, name, values, parts[name], target, True)
+        com.numbers(tag, study, name, values, parts[name], target)
 
     for name, values in lines.items():
         component("ichimoku", name, values)

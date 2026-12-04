@@ -1,4 +1,5 @@
 """Regression tests for unavailable and degenerate candle inputs."""
+
 import unittest
 
 import numpy as np

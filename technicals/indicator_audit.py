@@ -65,7 +65,7 @@ def audit_indicator_output(root, legacy):
         require(type(meta) is dict and set(meta) - {"historyWarning"} == {*META_KEYS, "weeklySession"},
                 "indicator asset metadata")
         if "historyWarning" in meta:
-            require(asset == "USDCNH" and meta["historyWarning"] is True, "invalid history warning")
+            require(asset in ("USDCNH", "AUDCNH") and meta["historyWarning"] is True, "invalid history warning")
         require(all(meta[key] == original.get(key) for key in META_KEYS), "indicator asset metadata differs")
         require(asset in definitions and meta["group"] == definitions[asset][0]
                 and meta["name"] in (asset, definitions[asset][1]), "unrecognized indicator asset metadata")
