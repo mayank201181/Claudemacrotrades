@@ -198,7 +198,7 @@ async function runData(read,label) {
     assert.equal(ctx.d.documentElement.dataset.theme,theme);
     assert.equal(ctx.w.innerWidth,390);assert.equal(ctx.w.innerHeight,844);
     assert.deepEqual(ctx.requests,['indicators.json']);
-    assert.deepEqual(all(ctx,'[data-study]').map(b=>b.textContent),['Confluence',...idx.studies.map(s=>s.name)]);
+    assert.deepEqual(all(ctx,'[data-study]').map(b=>b.title||b.textContent),['Confluence',...idx.studies.map(s=>s.name)]);
     assert.deepEqual(all(ctx,'[data-group]').map(b=>b.textContent),groups);
     assert.deepEqual(all(ctx,'[data-picker] option').slice(1).map(op=>op.value).sort(),idx.assets.map(a=>a.id).sort());
     assert.equal(q(ctx,'[data-frame="D"]').getAttribute('aria-pressed'),'true');
