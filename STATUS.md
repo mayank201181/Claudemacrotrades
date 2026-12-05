@@ -1166,7 +1166,11 @@ a compliance view). Details in `docs/history.md`.
     stops, nearby targets); closed-card calibration does not support raising p. Leaks already fixed from Sun 6 / Mon 7 Dec:
     NO-CHASE misses -> R60; Yahoo failures -> R56; unread inputs (hybrid, Countries, Vol, Astra base rates, analogs,
     Gemini feeds) -> R55/R58/R59/R62/R64. R09 crowd haircut kept (his rule). CHECK Mon 7-Tue 8 Dec: desk pack footer
-    and R60 fills in both editions. Both old and new tasks have no model set (project default), as before.
+    and R60 fills in both editions.
+    R65 TARGET BY JUDGMENT proposed 5 Dec on his ask (applies Sun 6 Dec 20:00 SGT, Mon 7 Dec editions): stop stays at
+    least 2 ATR(20) (all linear cards); the target is the run's judgment of how far the move can run, not the nearest
+    level; p must match the target chosen; near and judged targets both shown on the TESTED line; a far-target thematic
+    card may plan a hold up to 60 sessions (R31) over the spec's 20-session cap. Both old and new tasks have no model set (project default), as before.
 
 40. **Technicals tab, built by Astra A49 (3-4 Dec; owner's ask, thread "Build a Technicals tab with Astra").** Prompt
     `astra_tasks/A49` (project files); chat https://chatgpt.com/c/6b1192b9-ac48-83ec-be08-2a615834aac7. Package
