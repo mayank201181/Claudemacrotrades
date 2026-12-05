@@ -325,8 +325,8 @@ button.link { background: none; border: 0; padding: 0; color: var(--accent, #256
 .ti-flag-section h4 span { font-weight:400; color:var(--muted); }
 .ti-empty,.ti-error { padding:.8rem; background:var(--panel-2); border-radius:.4rem; }
 .ti-error button { margin-top:.5rem; }
-.ti table { width:100%; table-layout:fixed; border-spacing:0; border-collapse:collapse; background:var(--panel); font-size:.88rem; }
-.ti table th,.ti table td { text-align:left; vertical-align:top; padding:.49rem .48rem; border-bottom:1px solid var(--line); overflow-wrap:anywhere; }
+.ti table:where(.ti-ranks,.ti-leaders,.ti-card-table) { width:100%; table-layout:fixed; border-spacing:0; border-collapse:collapse; background:var(--panel); font-size:.88rem; }
+.ti table:where(.ti-ranks,.ti-leaders,.ti-card-table) :is(th,td) { text-align:left; vertical-align:top; padding:.49rem .48rem; border-bottom:1px solid var(--line); overflow-wrap:anywhere; }
 .ti thead th { font-size:.8rem; color:var(--muted); font-weight:500; background:var(--panel-2); }
 .ti tbody tr[data-row] { cursor:pointer; }
 .ti tbody tr[data-row]:hover { background:var(--accent-soft); }
@@ -373,7 +373,7 @@ button.link { background: none; border: 0; padding: 0; color: var(--accent, #256
   .ti-nav { gap:.3rem; }
   .ti-groups button,.ti-jumps button { min-height:36px; }
   .ti-intro { margin:.85rem 0 .35rem; }
-  .ti table { font-size:.85rem; }
+  .ti table:where(.ti-ranks,.ti-leaders,.ti-card-table) { font-size:.85rem; }
   .ti-ranks,.ti-leaders,.ti-ranks thead,.ti-ranks tbody,.ti-leaders thead,.ti-leaders tbody { display:block; }
   .ti-ranks tr,.ti-leaders tr { display:grid; align-items:start; padding:.38rem .45rem; gap:.12rem .4rem; border-bottom:1px solid var(--line); }
   .ti-ranks tr { grid-template-columns:minmax(6rem,1.2fr) minmax(4.7rem,1fr) minmax(4.2rem,.9fr); }

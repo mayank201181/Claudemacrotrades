@@ -247,7 +247,9 @@
       const visible = first >= 0 ? bars.slice(first) : [];
       if (!visible.length) {
         root.dataset.state = 'empty';
-        textStatus('No completed bars are available for this interval.'); updateControls(); return;
+        textStatus(asset.retained ? 'Matching private chart history is unavailable for this saved reading.'
+          : 'No completed bars are available for this interval.');
+        updateControls(); return;
       }
       dates = visible.map(row => row[0]);
       const candle = row => row.slice(1,4).every(finite);
