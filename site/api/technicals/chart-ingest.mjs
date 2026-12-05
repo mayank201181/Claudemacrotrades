@@ -4,17 +4,25 @@ import {activateRelease, ArchiveInputError, checkRelease, pruneArchive, stageSha
 
 const issuer = 'https://token.actions.githubusercontent.com';
 const keys = createRemoteJWKSet(new URL(issuer + '/.well-known/jwks'));
-const repo = 'mayank201181/Claudemacrotrades';
+const owner = 'mayank201181', ownerId = '266407286';
+const repository = 'Claudemacrotrades', repositoryId = '1405340550';
+const repo = owner + '/' + repository;
+const ref = 'refs/heads/main';
+// This repository uses GitHub's immutable OIDC subject format.
+const subject = `repo:${owner}@${ownerId}/${repository}@${repositoryId}:ref:${ref}`;
+
+export function matchesWorkflow(payload) {
+  return payload.repository_id === repositoryId && payload.repository_owner_id === ownerId
+    && payload.repository === repo && payload.ref === ref && payload.sub === subject
+    && payload.workflow_ref === repo + '/.github/workflows/technicals.yml@' + ref
+    && ['push','schedule','workflow_dispatch'].includes(payload.event_name);
+}
 
 export async function verifyWorkflow(token) {
   const {payload} = await jwtVerify(token, keys, {
     issuer, audience:'macro-desk:a52-charts:write', algorithms:['RS256'], requiredClaims:['exp','nbf','iat']
   });
-  return payload.repository_id === '1405340550' && payload.repository_owner_id === '266407286'
-    && payload.repository === repo && payload.ref === 'refs/heads/main'
-    && payload.sub === 'repo:' + repo + ':ref:refs/heads/main'
-    && payload.workflow_ref === repo + '/.github/workflows/technicals.yml@refs/heads/main'
-    && ['push','schedule','workflow_dispatch'].includes(payload.event_name);
+  return matchesWorkflow(payload);
 }
 
 function reply(status) {
