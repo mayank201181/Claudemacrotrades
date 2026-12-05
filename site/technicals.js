@@ -52,7 +52,7 @@
     }).slice(0, 20);
   }
 
-  async function render(el, {esc, active}) {
+  async function render(el, {esc, active, loadChart}) {
     const host = document.createElement('article');
     host.className = 'ti';
     host.innerHTML = '<p role="status">Loading technical studies…</p>';
@@ -61,6 +61,7 @@
     const safe = value => esc(String(value ?? ''));
     let index, studies, assets, currentStudy = '', assetId = '', tf = 'D', group = 'All';
     let version = 0, cache = new Map(), restoreRow = '', restoreScroll = 0;
+    let disposeChart;
     const expanded = new Set();
 
     const chips = (kind, choices, selected) => choices.map(([id, label]) =>
@@ -85,10 +86,13 @@
       const s = status(asset, timeframe);
       return `<small class="ti-stamp"><time>${safe(frameDate(asset, timeframe) || DASH)}</time>${s !== 'fresh' ? ' · ' + safe(s || 'unavailable') : ''}</small>`;
     }
+    function chartButton(asset) {
+      return `<button type="button" class="ti-chart-button" data-chart="${safe(asset.id)}" aria-label="Open ${safe(asset.id)} chart" title="Open chart"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 3v4m0 6v5m7-13v6m0 5v5m7-19v5m0 5v6"/><path d="M3 7h4v6H3zM10 11h4v5h-4zM17 7h4v5h-4z"/></svg></button>`;
+    }
     function assetLabel(a, timeframe) {
       const note = historyNote(a,timeframe);
       const warning = note ? '<small class="ti-warning" title="' + safe(note) + '">History caution</small>' : '';
-      return `<button type="button" class="ti-open" data-open="${safe(a.id)}" aria-label="Open ${safe(a.id)} asset card">${safe(a.id)}</button>${barStamp(a,timeframe)}${warning}`;
+      return `<button type="button" class="ti-open" data-open="${safe(a.id)}" aria-label="Open ${safe(a.id)} asset card">${safe(a.id)}</button>${chartButton(a)}${barStamp(a,timeframe)}${warning}`;
     }
     function badge(state) {
       return state && SIDES[state] ? `<span class="ti-badge ti-${safe(state)}">${SIDES[state]}</span>` : '<span class="ti-muted">Unavailable</span>';
@@ -191,8 +195,8 @@
       }
       const rows = index.studies.map(study => `<tr><th scope="row">${safe(study.name)}<small>${safe(study.unit)}</small></th>${detail(study,'D')}${detail(study,'W')}</tr>`).join('');
       return `<button type="button" class="ti-back" data-back>← Back to ${safe(studies.get(currentStudy)?.name || 'Confluence')}</button><div class="ti-intro">
-        <h2 tabindex="-1" data-card-title>${safe(asset.id)}${asset.name && asset.name !== asset.id ? ' · ' + safe(asset.name) : ''}</h2><p>${safe(asset.group)}</p>${note ? '<p class="ti-warning" role="note"><strong>History caution.</strong> ' + safe(note) + '</p>' : ''}</div>
-        <div class="ti-tallies">${totals}</div>${makeTable('ti-card-table',asset.id + ' studies',['Study','Daily','Weekly'],rows)}`;
+        <h2 tabindex="-1" data-card-title>${safe(asset.id)}${asset.name && asset.name !== asset.id ? ' · ' + safe(asset.name) : ''}</h2>${chartButton(asset)}<p>${safe(asset.group)}</p>${note ? '<p class="ti-warning" role="note"><strong>History caution.</strong> ' + safe(note) + '</p>' : ''}</div>
+        <div data-asset-chart></div><div class="ti-tallies">${totals}</div>${makeTable('ti-card-table',asset.id + ' studies',['Study','Daily','Weekly'],rows)}`;
     }
 
     function body(html) {
@@ -218,6 +222,8 @@
       const ticket = ++version;
       const isCurrent = () => ticket === version && here();
       const railOffset = host.querySelector('.ti-rail')?.scrollLeft || 0;
+      disposeChart?.();
+      disposeChart = undefined;
       host.innerHTML = controls() + '<div data-content aria-live="off"></div>';
       host.querySelector('.ti-rail').scrollLeft = railOffset;
       if (!assetId && !currentStudy) { body(boards()); return; }
@@ -236,6 +242,10 @@
         }
         if (shard.schema !== 1 || shard[type] !== id || !shard.rows) throw Error('Incompatible shard');
         body(assetId ? assetCard(shard) : studyView(shard));
+        if (assetId && window.MacroDeskCharts) {
+          disposeChart = window.MacroDeskCharts.mount(host.querySelector('[data-asset-chart]'), assets.get(assetId),
+            {load:loadChart, build:index.build_id, owner:host, historyNote: frame => historyNote(assets.get(id), frame)});
+        }
       } catch (err) {
         cache.delete(path);
         if (isCurrent()) body(errorPanel('This snapshot could not be loaded.','page'));
@@ -266,6 +276,11 @@
         return;
       }
       const data = button.dataset;
+      if ('chart' in data) {
+        const asset = assets.get(data.chart);
+        if (asset) window.MacroDeskCharts?.open(asset, {load:loadChart, build:index.build_id, owner:host, trigger:button, historyNote: frame => historyNote(asset, frame)});
+        return;
+      }
       if ('open' in data) { await openCard(data.open,data.open); return; }
       if ('back' in data) {
         assetId = '';
