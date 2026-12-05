@@ -310,6 +310,8 @@
         if (err?.status === 401 || err?.status === 403) {
           const link = document.createElement('a'); link.href = '/'; link.textContent = 'Open desk sign-in';
           textStatus('A desk session is required for chart history. ', link);
+        } else if (err?.status === 409) {
+          textStatus('Chart history is unavailable for this indicator update. ', button('Refresh Technicals','tcReload',''));
         } else {
           textStatus('Chart history could not be loaded. ', button('Retry','tcRetry',''));
         }
@@ -330,6 +332,7 @@
         if (enable) selected.add(kind); else selected.delete(kind);
         toggleOverlay(kind,enable); b.setAttribute('aria-pressed', String(enable));
       } else if (b.hasAttribute('data-tc-retry')) refresh();
+      else if (b.hasAttribute('data-tc-reload')) window.location.reload();
     });
     const theme = new MutationObserver(onTheme);
     theme.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});

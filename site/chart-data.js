@@ -16,7 +16,7 @@
       if (shareKey && device) body.share = {key: shareKey, device};
       const response = await fetch('/api/technicals/candles', {
         method: 'POST', headers, body: JSON.stringify(body), cache: 'no-store',
-        credentials: 'omit', referrerPolicy: 'no-referrer', signal,
+        credentials: 'same-origin', referrerPolicy: 'no-referrer', signal,
       });
       if (!response.ok) {
         const detail = await response.json().catch(() => ({}));

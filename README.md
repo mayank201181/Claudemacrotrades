@@ -73,3 +73,8 @@ proposed and in force, weekly lessons).
   behind it, newest first, and summaries of work that never reached `main` as its own pull request.
 
 No trade or theme data lives in this repository (it is public); it all sits in Supabase behind the login.
+
+### Technicals asset charts
+
+The chart preview uses the vendored TradingView Lightweight Charts 5.3.0 (Apache-2.0, 62,346 bytes gzipped) for candlesticks, touch zoom and drag. Apache ECharts also supported both gestures at 368,202 bytes. uPlot needs extra candle and gesture code, and Plotly Finance panned without scaling in the pinch test.
+The daily Technicals job prepares private, build-matched history for the chart endpoint. The endpoint checks the desk session or an approved whole-dashboard share device before serving a requested window. The display-name gate alone cannot read chart history.
