@@ -26,7 +26,7 @@ function generateShard() {
 }
 
 function fixture(environment = {}, reader) {
-  const state = {identity:{...member}, userStatus:200, deskStatus:200, shareStatus:403,
+  const state = {identity:{...member}, userStatus:200, deskStatus:200, shareStatus:403, scanStatus:400,
     userCalls:0, deskCalls:0, shareCalls:0, loads:0};
   const paths = [];
   const gate = async (url, options) => {
@@ -47,6 +47,11 @@ function fixture(environment = {}, reader) {
       assert.deepEqual(body, {p_family:'__chart_access__'});
       ++state.deskCalls;
       return Response.json([], {status:state.deskStatus});
+    }
+    if (path === '/rest/v1/rpc/dash_scan_ok') {
+      assert.equal(options.headers.Authorization, undefined);
+      assert.deepEqual(Object.keys(body).sort(), ['p_device','p_k']);
+      return Response.json(true, {status:body.p_k===share.key && body.p_device===share.device ? state.scanStatus : 400});
     }
     assert.equal(path, '/rest/v1/rpc/dash_share_all');
     assert.equal(options.headers.Authorization, undefined);
@@ -85,6 +90,18 @@ test('requires a confirmed authenticated Supabase user and current desk RPC acce
   assert.equal(state.loads,2);
   assert.equal(state.userCalls,7);
   assert.equal(state.deskCalls,7);
+});
+
+test('approved Technicals scan link/device reads charts without session and stops on revocation', async () => {
+  const {state,call} = fixture();
+  assert.equal((await call({share},{})).status,403);
+  state.scanStatus=200;
+  assert.equal((await call({share},{})).status,200);
+  assert.equal((await call({share:{...share,device:'x'.repeat(32)}},{})).status,403);
+  state.scanStatus=400;
+  assert.equal((await call({share},{})).status,403);
+  state.scanStatus=503;
+  assert.equal((await call({share},{})).status,503);
 });
 
 test('existing approved whole-desk link/device works without session and stops on revocation', async () => {

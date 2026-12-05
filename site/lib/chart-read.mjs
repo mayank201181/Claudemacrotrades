@@ -95,12 +95,18 @@ export function createAuthorizer(config, request = fetch, environment = {}) {
     const validShare = typeof share?.key === 'string' && share.key.length >= 24 && share.key.length <= 256
       && typeof share?.device === 'string' && share.device.length >= 24 && share.device.length <= 64;
     if (!token && !validShare) return 401;
-    const checkShare = async () => {
-      const response = await call('/rest/v1/rpc/dash_share_all', null, {
-        p_k: share.key, p_device: share.device, p_fn: 'dash_feed_index', p_args: args
-      });
+    // A whole-dashboard device (dash_share_all) or a Technicals scan device (dash_scan_ok, 6 Dec 2026) may read charts.
+    const checkOne = async (path, body) => {
+      const response = await call(path, null, body);
       await response.body?.cancel();
       return response.ok ? 200 : deniedOrUnavailable(response);
+    };
+    const checkShare = async () => {
+      const [all, scan] = await Promise.all([
+        checkOne('/rest/v1/rpc/dash_share_all', {p_k: share.key, p_device: share.device, p_fn: 'dash_feed_index', p_args: args}),
+        checkOne('/rest/v1/rpc/dash_scan_ok', {p_k: share.key, p_device: share.device}),
+      ]);
+      return all === 200 || scan === 200 ? 200 : all === 503 || scan === 503 ? 503 : 403;
     };
     const checkUser = async () => {
       const [user, desk] = await Promise.all([

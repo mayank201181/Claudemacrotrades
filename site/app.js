@@ -12,10 +12,12 @@
   // ?view=all&k=<key> (own key, 2 Dec 2026): every tab, read only, behind the same name + code gate; each read goes
   // through dash_share_all, which only calls the read functions it names (no owner list, no writes).
   const qs = new URLSearchParams(location.search);
-  const SHARE = ['countries', 'hybrid', 'vol', 'technicals', 'themes', 'grok', 'trades', 'all'].includes(qs.get('view')) ? qs.get('view') : null;
+  // ?view=scan&k=<key> (own key, 6 Dec 2026): "Technicals scan", the Technicals tab alone behind the name + 4-digit code gate.
+  const SHARE = ['countries', 'hybrid', 'vol', 'technicals', 'themes', 'grok', 'trades', 'all', 'scan'].includes(qs.get('view')) ? qs.get('view') : null;
   const shareKey = qs.get('k') || '';
   const ALL = SHARE === 'all';
-  const state = { tab: (ALL ? null : SHARE) || store('tab') || 'themes', model: store('model') || 'fable', sub: store('sub') || 'entered', tfilter: store('tfilter') || 'all', asof: null, index: null, date: null, trades: {}, open: new Set() };
+  const SCAN = SHARE === 'scan';
+  const state = { tab: (ALL ? null : SCAN ? 'technicals' : SHARE) || store('tab') || 'themes', model: store('model') || 'fable', sub: store('sub') || 'entered', tfilter: store('tfilter') || 'all', asof: null, index: null, date: null, trades: {}, open: new Set() };
 
   // ---------- helpers ----------
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -161,7 +163,7 @@
   // Trades share link: name once, then a 4-letter code that only the owner receives (by email and in his
   // visitor list). The server approves this device when the code matches; every later open is checked there.
   async function tradesGate() {
-    const ACC = ALL ? 'dash_all_access' : 'dash_trades_access', UNL = ALL ? 'dash_all_unlock' : 'dash_trades_unlock';
+    const ACC = ALL ? 'dash_all_access' : SCAN ? 'dash_scan_access' : 'dash_trades_access', UNL = ALL ? 'dash_all_unlock' : SCAN ? 'dash_scan_unlock' : 'dash_trades_unlock';
     tradesDevice = store('tradesDevice') || '';
     if (tradesDevice.length < 24) {
       tradesDevice = (window.crypto?.randomUUID ? crypto.randomUUID() + crypto.randomUUID() : `${Math.random()}${Math.random()}${Math.random()}`).replace(/[^0-9a-z]/gi, '').slice(0, 48);
@@ -185,13 +187,14 @@
       });
     }
     if (st === 'pending') {
+      if (SCAN) { $('#codeForm p').textContent = "Your request has gone to Mayank. Enter the 4-digit code he gives you. You'll only be asked once on this device."; $('#visitorCode').inputMode = 'numeric'; }
       $('#app').hidden = true; $('#codeGate').hidden = false;
       setTimeout(() => $('#visitorCode').focus(), 50);
       st = await new Promise((resolve) => {
         $('#codeForm').onsubmit = async (e) => {
           e.preventDefault();
-          const code = $('#visitorCode').value.replace(/[^a-z]/gi, '').toUpperCase();
-          if (code.length !== 4) { $('#codeMsg').textContent = 'The code is 4 letters.'; return; }
+          const code = SCAN ? $('#visitorCode').value.replace(/\D/g, '') : $('#visitorCode').value.replace(/[^a-z]/gi, '').toUpperCase();
+          if (code.length !== 4) { $('#codeMsg').textContent = `The code is 4 ${SCAN ? 'digits' : 'letters'}.`; return; }
           try {
             const r = await call(UNL, { p_code: code });
             if (r === 'pending') { $('#codeMsg').textContent = 'That code did not match. Check with Mayank and try again.'; $('#visitorCode').value = ''; return; }
@@ -207,7 +210,10 @@
   }
   async function bootShare() {
     $('#login').hidden = true; $('#app').hidden = false;
-    if (SHARE === 'trades' || ALL) { if (!(await tradesGate())) return; } else await nameGate();
+    if (SCAN) { document.title = 'Technicals scan'; document.querySelectorAll('.login-card h1, .brand').forEach((h) => (h.textContent = 'Technicals scan')); }
+    if (SHARE === 'trades' || ALL || SCAN) { if (!(await tradesGate())) return; } else await nameGate();
+    // The scan link also logs each open in the visitor list under the Countries tab, like the name-gated links.
+    if (SCAN) sb.rpc('dash_country_visit', { p_name: (store('visitorName') || 'Guest').slice(0, 42) + ' · Technicals scan', p_device: 'ts-' + tradesDevice.slice(0, 40) }).then(() => {}, () => {});
     document.body.classList.add('share');
     $('#signout').hidden = true;
     if (ALL) {
@@ -216,7 +222,7 @@
       }
       syncChrome(); render(); return;
     }
-    document.querySelectorAll('#mainTabs button').forEach((b) => { b.hidden = b.dataset.tab !== SHARE; });
+    document.querySelectorAll('#mainTabs button').forEach((b) => { b.hidden = b.dataset.tab !== (SCAN ? 'technicals' : SHARE); });
     // The Trades link shows all three books (Gemini added 1 Dec 2026); the other links have no Gemini view.
     if (SHARE !== 'trades') document.querySelectorAll('#modelSeg button').forEach((b) => { if (b.dataset.model === 'gemini') b.hidden = true; });
     $('#signout').hidden = true;
@@ -292,7 +298,7 @@
     try { list = await sb.rpc('dash_country_visitors').then((r) => { if (r.error) throw r.error; return r.data; }); } catch { box.innerHTML = ''; return; }
     if (state.tab !== 'countries') return;
     const when = (t) => new Date(t).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
-    const split = (nm) => { const m = String(nm).match(/^(.*) · (Themes|Grok|Hybrid|Vol|Technicals)$/); return m ? [m[1], m[2]] : [nm, 'Countries']; };
+    const split = (nm) => { const m = String(nm).match(/^(.*) · (Themes|Grok|Hybrid|Vol|Technicals scan|Technicals)$/); return m ? [m[1], m[2]] : [nm, 'Countries']; };
     box.innerHTML = `<details class="card visitors"><summary>Who opened the share links <span class="muted small">(${list.length} ${list.length === 1 ? 'entry' : 'entries'})</span></summary>
       ${list.length ? `<table class="visitors-t"><thead><tr><th>Name</th><th>Link</th><th>Last opened</th><th>First</th><th>Visits</th></tr></thead><tbody>${list.map((v) => { const [nm, ln] = split(v.name); return `<tr><td>${esc(nm)}</td><td>${ln}</td><td>${when(v.last)}</td><td>${when(v.first)}</td><td>${v.visits}</td></tr>`; }).join('')}</tbody></table>` : '<p class="muted small">Nobody yet.</p>'}
       <p class="muted small">Names are typed by visitors, not checked. Includes visits to name-gated share links.</p></details><div id="tradeAccessBox"></div>`;
@@ -307,9 +313,9 @@
     const waiting = list.filter((v) => v.state === 'pending').length;
     const status = (v) => v.state === 'pending' ? `waiting · code <b class="mono">${esc(v.code)}</b>${v.tries ? ` · ${v.tries} wrong` : ''}` : esc(v.state);
     const act = (v) => v.state === 'approved' ? `<button class="link" data-acc="${esc(v.id)}" data-to="revoked">Revoke</button>` : v.state === 'revoked' || v.state === 'locked' ? `<button class="link" data-acc="${esc(v.id)}" data-to="approved">Allow</button>` : '';
-    box.innerHTML = `<details class="card visitors" ${waiting ? 'open' : ''}><summary>Trades link access <span class="muted small">(${list.length} ${list.length === 1 ? 'person' : 'people'}${waiting ? `, ${waiting} waiting for a code` : ''})</span></summary>
+    box.innerHTML = `<details class="card visitors" ${waiting ? 'open' : ''}><summary>Code link access <span class="muted small">(${list.length} ${list.length === 1 ? 'person' : 'people'}${waiting ? `, ${waiting} waiting for a code` : ''})</span></summary>
       ${list.length ? `<div class="tablewrap"><table class="visitors-t"><thead><tr><th>Name</th><th>Status</th><th>Asked</th><th>Last opened</th><th>Visits</th><th></th></tr></thead><tbody>${list.map((v) => `<tr><td>${esc(v.name)}</td><td>${status(v)}</td><td>${when(v.requested)}</td><td>${v.visits ? when(v.last) : '—'}</td><td>${v.visits}</td><td>${act(v)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="muted small">Nobody has asked yet.</p>'}
-      <p class="muted small">Give the code only to the person you expect. A device opens the Trades link only after its code is typed in; Revoke cuts it off.</p></details>`;
+      <p class="muted small">Give the code only to the person you expect. A device opens a Trades, whole-dashboard or Technicals scan link only after its code is typed in; Revoke cuts it off.</p></details>`;
     box.querySelectorAll('button[data-acc]').forEach((b) => (b.onclick = async () => { b.disabled = true; await sb.rpc('dash_trade_access_set', { p_id: b.dataset.acc, p_state: b.dataset.to }); tradeAccess(); }));
   }
   function render() {
@@ -324,7 +330,7 @@
     // Drivers lives in drivers.js and draws into the same panel.
     if (state.tab === 'drivers') return window.MacroDeskDrivers.render($('#scoresBody'), { rpc, esc, store, active: () => state.tab === 'drivers' });
     if (state.tab === 'technicals') {
-      window.MacroDeskChartData?.configure(sb, cfg, {shareKey: ALL ? shareKey : '', device: ALL ? tradesDevice : ''});
+      window.MacroDeskChartData?.configure(sb, cfg, {shareKey: ALL || SCAN ? shareKey : '', device: ALL || SCAN ? tradesDevice : ''});
       return window.MacroDeskTechnicals.render($('#scoresBody'), { esc, store, active: () => state.tab === 'technicals' });
     }
     if (state.tab === 'vol') return window.MacroDeskVol.render($('#scoresBody'), { esc, store, active: () => state.tab === 'vol' });
