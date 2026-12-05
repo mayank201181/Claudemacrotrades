@@ -1203,6 +1203,10 @@ a compliance view). Details in `docs/history.md`.
     A52 charts, 5 Dec, PR #276. On 18 Feb 2026 the USD/SEK opening bid and low differed from OANDA midquotes
     by 0.2016% and 0.1131% at the New York roll, above the 0.10% tolerance. The chart matches the A51 inputs
     exactly. The PM approved this exception and will verify the signed-in chart on his phone after merge.
+    A52 private chart refresh, 5 Dec. Main workflow run 47491084222 published indicators but received HTTP 403
+    from chart ingest. GitHub uses an immutable OIDC subject containing both IDs for this repository. The ingest
+    trust check now matches that exact subject, main ref and Technicals workflow. Changes to the ingest handler
+    also trigger the Technicals job so the private generation is refreshed with the public snapshot.
     A52 ROUTE AND CHECKS (Claude, 5 Dec 14:58 SGT): Lightweight Charts 5.3.0 vendored in site/vendor; candles in
     private Vercel Blob (Singapore), served by site/api/technicals/candles.mjs only to a valid Supabase session or an
     approved share device; anonymous POST returns 401 on production (checked). No OHLC on any public branch (guard
