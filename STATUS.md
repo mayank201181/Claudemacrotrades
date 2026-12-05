@@ -1200,9 +1200,9 @@ a compliance view). Details in `docs/history.md`.
     PEGGED PAIRS OUT (owner, 4 Dec 21:24 SGT): USDTRY and USDHKD are filtered out of every study ranking, Confluence board
     and the asset picker in site/technicals.js (PEGGED set; boards now sorted client-side for All too). The data branch
     still carries them. USDCNY kept (managed band, not a peg); add ids to PEGGED to drop more.
-    A52 chart preview, 5 Dec, PR #276. The independent ten-date check found the USD/SEK opening bid and low
-    on 18 Feb outside the 0.10% tolerance against OANDA midquotes. The draft is held under the requested merge gate.
-    The snapshot and quote-side comparison use the same New York closing convention.
+    A52 charts, 5 Dec, PR #276. On 18 Feb 2026 the USD/SEK opening bid and low differed from OANDA midquotes
+    by 0.2016% and 0.1131% at the New York roll, above the 0.10% tolerance. The chart matches the A51 inputs
+    exactly. The PM approved this exception and will verify the signed-in chart on his phone after merge.
     STUDY CHIPS WRAP (owner, 5 Dec 12:15 SGT): the study chips no longer scroll sideways; short labels (SHORT map in
     site/technicals.js, full name as tooltip) in a wrapping grid, 5 rows at 390 px, D/W toggle on its own line above.
 
