@@ -1200,6 +1200,8 @@ a compliance view). Details in `docs/history.md`.
     PEGGED PAIRS OUT (owner, 4 Dec 21:24 SGT): USDTRY and USDHKD are filtered out of every study ranking, Confluence board
     and the asset picker in site/technicals.js (PEGGED set; boards now sorted client-side for All too). The data branch
     still carries them. USDCNY kept (managed band, not a peg); add ids to PEGGED to drop more.
+    STUDY CHIPS WRAP (owner, 5 Dec 12:15 SGT): the study chips no longer scroll sideways; short labels (SHORT map in
+    site/technicals.js, full name as tooltip) in a wrapping grid, 5 rows at 390 px, D/W toggle on its own line above.
 
 41. **Resting limit at REF for cards that fail NO-CHASE (4 Dec; owner's ask, thread "Explain why USDJPY short
     didn't fill earlier").** Fable carded one USDJPY short view three times (2, 3, 4 Dec); the first two were missed

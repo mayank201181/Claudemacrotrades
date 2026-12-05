@@ -32,6 +32,13 @@
     return response.json();
   }
 
+  // Short chip labels so every study fits on a phone in a few wrapped rows (owner, 5 Dec 2026); full name in the title.
+  const SHORT = {rsi:'RSI', macd:'MACD', bollinger:'Bollinger', donchian20:'Donchian 20', donchian55:'Donchian 55',
+    sma50200:'50/200', sma535:'5/35', ichimoku:'Ichimoku', outside:'Outside bar', stochastic:'Stochastic',
+    adx:'ADX/DMI', td:'DeMark 9/13', sar:'SAR', supertrend:'Supertrend', ema2050:'EMA 20/50', stretch200:'vs 200d',
+    highlow52:'52w hi/lo', keltner:'Keltner', cci:'CCI', willr:'Williams %R', contraction:'Inside/NR',
+    reversal:'Key reversal', momentum12:'12m mom'};
+
   // Pegged or tightly managed pairs: left out of every ranking, board and picker (owner, 4 Dec 2026).
   const PEGGED = new Set(['USDTRY', 'USDHKD']);
 
@@ -57,7 +64,7 @@
     const expanded = new Set();
 
     const chips = (kind, choices, selected) => choices.map(([id, label]) =>
-      `<button type="button" data-${kind}="${safe(id)}" aria-pressed="${selected === id}">${safe(label)}</button>`
+      `<button type="button" data-${kind}="${safe(id)}" aria-pressed="${selected === id}"${kind === 'study' && studies.has(id) ? ` title="${safe(studies.get(id).name)}"` : ''}>${safe(label)}</button>`
     ).join('');
     const picker = () => '<label class="ti-picker"><span>Asset card</span><select data-picker>' +
       '<option value="">Choose an asset</option>' + GROUPS.slice(1).map(g =>
@@ -66,7 +73,7 @@
         ).join('')}</optgroup>`).join('') + '</select></label>';
 
     function controls() {
-      const studyChoices = [['', 'Confluence'], ...index.studies.map(s => [s.id, s.name])];
+      const studyChoices = [['', 'Confluence'], ...index.studies.map(s => [s.id, SHORT[s.id] || s.name])];
       return `<header class="ti-heading"><h1>Technicals</h1><p class="ti-asof">Snapshot <time>${safe(index.snapshot_utc ? index.snapshot_utc.slice(0, 16).replace('T', ' ') + ' UTC' : index.as_of)}</time></p></header>
         <div class="ti-nav"><div class="ti-rail" role="group" aria-label="Study">${chips('study', studyChoices, currentStudy)}</div>
         <div class="ti-frames" role="group" aria-label="Timeframe">${Object.entries(FRAMES).map(([id, name]) =>

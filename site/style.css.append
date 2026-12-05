@@ -11,9 +11,12 @@
 .ti-picker span { white-space:nowrap; }
 .ti-picker select { width:12rem; max-width:100%; min-width:0; min-height:40px; padding:.3rem .5rem; background:var(--panel); border:1px solid var(--line); border-radius:.45rem; color:var(--ink); }
 .ti-nav { display:flex; align-items:center; gap:.65rem; margin:0 0 .55rem; }
-.ti-rail { display:flex; min-width:0; flex:1; gap:.3rem; overflow-x:auto; padding:.25rem .1rem .45rem; scrollbar-width:thin; }
+.ti-nav { flex-wrap:wrap; align-items:flex-start; }
+.ti-rail { display:grid; grid-template-columns:repeat(auto-fill,minmax(64px,1fr)); min-width:0; flex:1 1 100%; gap:.3rem; padding:.25rem 0 .2rem; }
+.ti-rail button { white-space:normal; line-height:1.15; font-size:.78rem; padding:.25rem .3rem; }
+.ti-frames { order:-1; }
 .ti-rail button,.ti-groups button { white-space:nowrap; border-radius:1.1rem; }
-.ti-rail button { min-height:40px; }
+.ti-rail button { min-height:36px; }
 .ti-frames { display:flex; flex:none; border:1px solid var(--line); border-radius:7px; overflow:hidden; }
 .ti-frames button { border:0; border-radius:0; min-width:35px; min-height:38px; }
 .ti-frames button+button { border-left:1px solid var(--line); }
