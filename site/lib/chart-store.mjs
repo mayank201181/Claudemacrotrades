@@ -3,6 +3,7 @@
 import { BlobNotFoundError, del, get, head, list, put } from '@vercel/blob';
 import { createHash } from 'node:crypto';
 import { gunzipSync } from 'node:zlib';
+import chartAssets from './chart-assets.json' with {type:'json'};
 
 const prefix = 'technicals/v1/';
 const releases = prefix + 'releases/';
@@ -13,6 +14,7 @@ const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const buildPattern = /^[a-f0-9]{20}$/;
 const assetPattern = /^[A-Z0-9_]{1,32}$/;
 const hashPattern = /^[a-f0-9]{64}$/;
+const releaseAssets = new Set(chartAssets);
 const manifestPath = build => releases + build + '/manifest.json';
 const objectPath = hash => objects + hash + '.gz';
 const stagingPath = (build,snapshot) => staging + build + '/' + sha(snapshot).slice(0,16) + '/';
@@ -90,7 +92,7 @@ function studyHashes(shard) {
 
 export async function stageShard(build, snapshot, asset, compressed, expectedHash = null, isStudy = false) {
   checkRelease(build, snapshot);
-  requireInput(typeof asset === 'string' && assetPattern.test(asset));
+  requireInput(releaseAssets.has(asset));
   const bytes = Buffer.from(compressed);
   requireInput(bytes.length >= 16 && bytes.length <= 1_500_000);
   let shard;
@@ -116,10 +118,11 @@ export async function stageShard(build, snapshot, asset, compressed, expectedHas
   return hash;
 }
 
-function canonicalManifest(build, snapshot, assets, parts) {
+export function canonicalManifest(build, snapshot, assets, parts) {
   requireInput(assets && typeof assets === 'object' && !Array.isArray(assets));
   const pairs = Object.entries(assets).sort(([a],[b]) => a < b ? -1 : a > b ? 1 : 0);
-  requireInput(pairs.length === 129 && pairs.every(([asset,hash]) => assetPattern.test(asset) && typeof hash === 'string' && hashPattern.test(hash)));
+  requireInput(pairs.length === releaseAssets.size && pairs.every(([asset,hash]) =>
+    releaseAssets.has(asset) && typeof hash === 'string' && hashPattern.test(hash)));
   const manifest = {build,snapshot,assets:Object.fromEntries(pairs)};
   if (parts !== undefined) {
     requireInput(record(parts) && Object.keys(parts).length === pairs.length);
@@ -203,6 +206,7 @@ async function loadObject(digest, cacheMap, limit) {
   return cache(cacheMap,digest,decode(raw),limit);
 }
 export async function loadShard(build, asset, study, frame) {
+  // Readers use the requested build's own manifest, including pre-expansion releases.
   if (!buildPattern.test(build) || !assetPattern.test(asset)) return null;
   let manifest = manifests.get(build);
   if (!manifest) {

@@ -53,6 +53,10 @@ def test_close_only_preserves_ma_lines_and_crosses_when_reading_is_missing():
     assert ma["lines"]["sma35"][-1] == pytest.approx(frame.close.iloc[-35:].mean())
     assert ma["events"]["cross_up"]
     assert all(value is None for value in studies["sar"]["lines"]["sar"])
+    assert all(all(v is None for v in line) for line in studies["keltner"]["lines"].values())
+    assert studies["ema2050"]["lines"]["ema20"][-1] is not None
+    assert studies["td"]["events"]["buy9"] and studies["td"]["events"]["sell9"]
+    assert not studies["td"]["events"]["buy13"] and not studies["td"]["events"]["sell13"]
     empty = build_chart_studies(None, "D")
     for key, data in studies.items():
         assert empty[key] == {"reading": [], "lines": {k: [] for k in data["lines"]},

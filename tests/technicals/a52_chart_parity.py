@@ -11,6 +11,7 @@ from pathlib import Path
 import numpy as np
 
 from technicals.publish import load_frames
+from technicals.feeds import assets
 
 SEED = 20261205
 
@@ -19,7 +20,7 @@ def verify(root, release):
     manifest = json.loads((release / "manifest.json").read_bytes())
     with (root / "coverage.csv").open() as handle:
         rows = {r["asset"]: r for r in csv.DictReader(handle)}
-    assert sorted(manifest["assets"]) == sorted(rows) and len(rows) == 129
+    assert set(manifest["assets"]) == set(rows) == set(assets())
     rng = random.Random(SEED)
     candidates = {"D": {}, "W": {}}
     matched_rows = 0

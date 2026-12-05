@@ -7,6 +7,7 @@ import {test} from 'node:test';
 import {gzipSync, gunzipSync} from 'node:zlib';
 import {createAuthorizer, createHandler} from '../../site/lib/chart-read.mjs';
 import {loadShard} from '../../site/lib/chart-store.mjs';
+import chartAssets from '../../site/lib/chart-assets.json' with {type:'json'};
 
 const build = 'e'.repeat(20);
 const token = 'fixture-access-token';
@@ -154,25 +155,29 @@ test('production archive cache deduplicates reads by exact build and digest, ret
     await agent.close();
   });
   const pool=agent.get('https://fixture.private.blob.vercel-storage.com');
-  const bytes=gzipSync(JSON.stringify(generateShard()));
+  const asset='CADSEK';
+  const bytes=gzipSync(JSON.stringify({...generateShard(),asset}));
   const digest=createHash('sha256').update(bytes).digest('hex');
   const prefix='/technicals/v1/';
   const last='a'.repeat(20), missing='b'.repeat(20);
   for (const id of [build,last]) {
-    const manifest={build:id,snapshot:'2001-03-05T12:00:00Z',assets:{SYNTH:digest}};
+    const ids = id === last ? chartAssets.filter(s => s !== 'HUF5YIRS') : chartAssets;
+    const assets = Object.fromEntries(ids.map(s => [s, s === asset ? digest : 'f'.repeat(64)]));
+    const manifest={build:id,snapshot:'2001-03-05T12:00:00Z',assets};
     pool.intercept({path:prefix+'releases/'+id+'/manifest.json'}).reply(200,JSON.stringify(manifest));
   }
   pool.intercept({path:prefix+'objects/'+digest+'.gz'}).reply(200,bytes);
   pool.intercept({path:prefix+'releases/'+missing+'/manifest.json'}).reply(404);
   const {state,call}=fixture({},loadShard);
-  assert.equal((await call()).status,200);
-  assert.equal((await call()).status,200);
-  assert.equal((await (await call({build:last})).json()).build,last);
-  assert.equal((await call({build:missing})).status,409);
+  assert.equal((await call({asset})).status,200);
+  assert.equal((await call({asset})).status,200);
+  assert.equal((await (await call({asset,build:last})).json()).build,last);
+  assert.equal((await call({asset:'HUF5YIRS',build:last})).status,409);
+  assert.equal((await call({asset,build:missing})).status,409);
   state.deskStatus=403;
   assert.equal((await call()).status,403);
-  assert.equal(state.loads,4);
-  assert.equal(state.userCalls,5);
+  assert.equal(state.loads,5);
+  assert.equal(state.userCalls,6);
   agent.assertNoPendingInterceptors();
 });
 

@@ -10,3 +10,15 @@ The frozen study uses the Hybrid inventory with its original names. NKY is N225,
 * **Calendar** uses the conservative local close from the source map and exchange holiday dates where supported. A weekly exchange bar requires every scheduled session of the week, including the last session, to have usable OHLC. A left-censored starting week is excluded. Where no matching historical exchange calendar exists, all five weekdays are required. This can suppress otherwise valid holiday-shortened OTC weeks. OHLC gaps can suppress signals or bridge calendar days, affecting interpretation of nominal bar horizons. Displayed state dates are the actual last qualifying bar, not a substitute for source freshness. The observed first and last dates, source, counts and any dropped instruments are in the coverage ledger.
 
 The private archive holds raw source responses and comparison evidence. After placing its raw directory under the private root, run the replay with the manifest snapshot clock and the repository root on PYTHONPATH. Use the cached live refresh to update recent observations, or backfill for a new historical archive. Historical responses are required to reproduce the frozen study exactly. Upstream data can be corrected after its compilation.
+
+## Five-year interest rate swaps
+
+The source inventory in [swap_sources.csv](swap_sources.csv) covers each desk currency, including offshore CNH separately. A source qualifies when it provides a genuine spot five-year par rate, usable daily observations, terms that support the application, and a comparison with a second source on ten dates. Sampled executions are identified by venue, benchmark, settlement currency, effective date and maturity. Exchange futures starting on their delivery dates, government yields, overnight fixings and unmatched swap tenors do not qualify. The A2 archive also includes IMM starts. A3 covers government bonds.
+
+Magyar Nemzeti Bank (MNB) publishes Hungary’s **11:00 Budapest BIRS fixing** against six-month BUBOR. The chart displays the published five-year fixing in bp, with one line point per observation. Gaps stay missing. The workbook includes Hungarian working Saturdays. Rates moving up count as a positive direction. [BIRS methodology](https://www.mnb.hu/letoltes/birs-regulation-en.pdf) · [Daily workbook](https://www.mnb.hu/letoltes/birs.xls) · [MNB attribution terms](https://www.mnb.hu/en/the-central-bank/practical-issues/disclaimer)
+
+| Available with closing fixings | Unavailable without intraday highs and lows |
+|---|---|
+| RSI, Bollinger Bands, 12-month momentum and DeMark Setup 9. SMA 50/200, SMA 5/35, EMA 20/50, price versus SMA 200 and MACD retain their close-based components and states. | ATR-normalized magnitudes, Donchian channels, Ichimoku, outside bars, Stochastic, ADX/DMI, Parabolic SAR, Supertrend, 52-week high/low, Keltner, CCI, Williams %R, inside/NR4/NR7 bars, key reversals and DeMark Countdown 13. |
+
+A49 has no tested bracket-trade base rates for the swap. Rate observations and component lines use the private chart route. Public indicator cards carry the same derived fields as the other Rates assets.

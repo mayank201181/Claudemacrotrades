@@ -98,8 +98,8 @@ def check_public(cell, tape, spec, pos, label):
 def chart_component(components, study, line):
     if study in ("donchian20", "donchian55"):
         return components[("hi" if line == "upper" else "lo") + study[8:]].iloc[-2]
-    if line in ("keltner_lower", "keltner_upper"):
-        side = 1 if line == "keltner_upper" else -1
+    if study == "keltner":
+        side = {"keltner_lower": -1, "ema20": 0, "keltner_upper": 1}[line]
         return components["ema20"].iloc[-1] + side * 2 * components["atr10"].iloc[-1]
     return components[line].iloc[-1]
 

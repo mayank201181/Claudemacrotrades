@@ -203,8 +203,9 @@ def prepare(root, public, output):
     sources = {r["asset"]: r for r in source_rows}
     assets = {a["id"]: a for a in index["assets"]}
     universe = set(feeds.assets())
-    if len(universe) != 129 or len(source_rows) != len(universe) or len(index["assets"]) != len(universe) or set(sources) != universe or set(assets) != universe:
-        raise ValueError("Chart release must match all 129 A51 assets")
+    if (len(source_rows) != len(universe) or len(index["assets"]) != len(universe)
+            or set(sources) != universe or set(assets) != universe):
+        raise ValueError("Chart release must match the full Technicals asset universe")
     manifest = {"build": build, "snapshot": index["snapshot_utc"], "assets": {}, "parts": {}}
     with tempfile.TemporaryDirectory(dir=output) as scratch:
         stage = Path(scratch) / build
@@ -277,7 +278,8 @@ def upload(public, output):
     manifest = json.loads((release / "manifest.json").read_bytes())
     hashes = manifest["assets"]
     if (manifest["build"] != build or manifest["snapshot"] != index["snapshot_utc"] or
-            set(hashes) != {a["id"] for a in index["assets"]} or set(hashes) != set(feeds.assets()) or len(hashes) != 129):
+            len(hashes) != len(index["assets"]) or set(hashes) != {a["id"] for a in index["assets"]}
+            or set(hashes) != set(feeds.assets())):
         raise ValueError("Refusing an incomplete or mismatched chart generation")
     parts = manifest.get("parts")
     if parts is not None and (set(parts) != set(hashes) or not all(

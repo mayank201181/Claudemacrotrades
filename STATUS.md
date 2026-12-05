@@ -1215,6 +1215,8 @@ a compliance view). Details in `docs/history.md`.
     owner confirmed the signed-in charts work on his phone after the OIDC fix in PR #278.
     A53 chart studies: charts opened from a study carry its indicator and timeframe. The study picker, event markers
     and shared oscillator pane use build-matched private A51 history.
+    A54 five-year swaps: Rates includes HUF5YIRS, MNB’s 11:00 Budapest BIRS fixing against six-month BUBOR.
+    The 26-currency source review and exclusions are in `technicals/swap_sources.csv`.
     STUDY CHIPS WRAP (owner, 5 Dec 12:15 SGT): the study chips no longer scroll sideways; short labels (SHORT map in
     site/technicals.js, full name as tooltip) in a wrapping grid, 5 rows at 390 px, D/W toggle on its own line above.
 
