@@ -57,6 +57,8 @@ export function selectWindow(shard, envelope, frame, requested) {
     frame, horizon, asOf: envelope.snapshot, build: envelope.build,
     status: shard.status[frame], available: shard.available, visibleFrom,
     bars: horizon ? shard.bars[frame].slice(Math.max(0, index - 199)) : [],
+    ...(shard.printSessions ? {printSessions: horizon
+      ? shard.printSessions[frame].filter(row => row[0] >= visibleFrom) : []} : {}),
   };
 }
 

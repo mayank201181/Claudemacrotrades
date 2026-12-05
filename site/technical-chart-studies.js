@@ -64,7 +64,7 @@
 
   // A chart and its native panes have a single time scale and crosshair. Each
   // entry owns only its series. All event studies share one candle marker layer.
-  function renderer(chart, api, base, dates, format, catalog, color, cloudFill, markerSeriesFor) {
+  function renderer(chart, api, base, dates, format, catalog, color, cloudFill, markerSeriesFor, breaksAfter) {
     const entries = new Map(), lookup = new Map(dates.map((date, i) => [date, i]));
     const markerLayers = new Map();
     const lineColor = i => color('tc-line-' + ((i % 4) + 1));
@@ -145,7 +145,8 @@
         const points = dates.map((time, i) => {
           const value = values[i];
           if (!Number.isFinite(value)) return {time};
-          return histogram ? {time, value, color:value < 0 ? down : up} : {time, value};
+          if (histogram) return {time, value, color:value < 0 ? down : up};
+          return breaksAfter?.has(time) && id !== 'sar' ? {time, value, color:'transparent'} : {time, value};
         });
         series.setData(points);
         entry.series.push({series, index, histogram, points});

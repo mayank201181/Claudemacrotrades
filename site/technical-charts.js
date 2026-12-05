@@ -115,8 +115,38 @@
     return {paneViews: () => [view]};
   }
 
+  // Native range glyph. Its first (left) and median (right) ticks may lie
+  // outside the unweighted interdecile range. All four values affect scaling.
+  function printSeries(api) {
+    let data, options;
+    const renderer = {draw(target, y) {
+      if (!data?.visibleRange) return;
+      target.useMediaCoordinateSpace(({context: ctx}) => {
+        const width = Math.max(.7, Math.min(7, data.barSpacing * .4));
+        const segment = (x1, y1, x2, y2, ink, weight) => {
+          ctx.strokeStyle = ink; ctx.lineWidth = weight;
+          ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+        };
+        for (let i = data.visibleRange.from; i < data.visibleRange.to; i++) {
+          const {x, originalData: point} = data.bars[i];
+          if (!finite(point.value)) continue;
+          segment(x, y(point.p10), x, y(point.p90), options.rangeColor, 1.5);
+          segment(x - width, y(point.first), x, y(point.first), options.rangeColor, 1.5);
+          segment(x, y(point.value), x + width, y(point.value), options.color, 2.1);
+        }
+      });
+    }};
+    return {
+      renderer: () => renderer,
+      update(next, style) { data = next; options = style; },
+      isWhitespace: p => !finite(p.value),
+      priceValueBuilder: p => [p.p10, p.p90, p.first, p.value],
+      defaultOptions: () => ({...api.customSeriesDefaultOptions, rangeColor:'#77828b'}),
+    };
+  }
+
   function priceFormat(rows, unit, group) {
-    const last = Math.abs(rows.at(-1)[4]);
+    const last = Math.abs(rows.at(-1)?.[4]);
     let precision = 2;
     if (group?.startsWith('FX')) precision = last >= 50 ? 3 : 5;
     if (last > 0 && last < 1 && unit !== 'bp') precision = Math.max(precision, Math.min(8, 4 - Math.floor(Math.log10(last))));
@@ -146,6 +176,7 @@
     const plot = find('.tc-plot'), quote = find('.tc-quote'), message = find('.tc-message');
     let frame = options.frame === 'W' ? 'W' : 'D', horizon = '6M', feed, chart, base, api, first = 0, lineMode = false, mixed;
     let request = 0, controller, disposed = false, dates = [], studyChart, overlays = new Map();
+    const breaksAfter = new Set();
     const selected = new Set(studies.has(options.study) ? [options.study] : []);
     const loaded = new Map(), pending = new Map(), errors = new Set(), localBands = new Set();
     const load = options.load || (q => window.MacroDeskChartData.load(q.asset,q.frame,q.horizon,q.signal,q.build,q.study));
@@ -156,11 +187,12 @@
     const reset = find('[data-tc-reset]');
     const color = name => getComputedStyle(root).getPropertyValue('--' + name).trim();
     const quoteEl = document.createElement('time');
-    const quoteNums = ['O','H','L','C'].map(label => {
+    const quoteNums = ['O','H','L','C','Prints'].map(label => {
       const item = document.createElement('span');
       const n = document.createElement('b');
-      item.append(label + ' ', n);
-      return {item,n};
+      const caption = document.createTextNode(label + ' ');
+      item.append(caption, n);
+      return {item,n,caption};
     });
     function showStudyQuote() {
       if (!lastReadout || !studyChart) return;
@@ -177,12 +209,17 @@
       if (!row || lastReadout === row) return;
       lastReadout = row;
       quoteEl.dateTime = row[0]; quoteEl.textContent = row[0];
-      quoteNums.forEach(({n}, i) => {
+      const labels = feed.printSessions ? (frame === 'W'
+        ? ['First','Max P90','Min P10','Last median','Prints in valid days']
+        : ['First','P90','P10','Median','Prints']) : ['O','H','L','C'];
+      const fields = quoteNums.slice(0, labels.length);
+      fields.forEach(({caption,n}, i) => {
+        caption.textContent = labels[i] + ' ';
         const value = row[i + 1];
-        n.textContent = finite(value) ? value.toFixed(precision) : '—';
+        n.textContent = finite(value) ? (i === 4 ? String(value) : value.toFixed(precision)) : '—';
         n.title = finite(value) ? String(value) : '';
       });
-      if (quote.firstChild !== quoteEl) quote.replaceChildren(quoteEl, ...quoteNums.map(c => c.item));
+      if (quote.firstChild !== quoteEl) quote.replaceChildren(quoteEl, ...fields.map(c => c.item));
       showStudyQuote();
     }
     function updateControls() {
@@ -234,7 +271,7 @@
       chart = base = studyChart = undefined; unsubscribeRange = unsubscribeCrosshair = undefined;
       for (const c of pending.values()) c.abort();
       pending.clear(); loaded.clear(); errors.clear(); localBands.clear();
-      overlays = new Map(); dates = []; quote.replaceChildren(); studyQuote.replaceChildren(); lastReadout = null;
+      overlays = new Map(); dates = []; breaksAfter.clear(); quote.replaceChildren(); studyQuote.replaceChildren(); lastReadout = null;
       find('.tc-window').textContent = ''; find('.tc-unit').textContent = '';
     }
     function textStatus(text, action) {
@@ -250,7 +287,8 @@
         rightPriceScale:{borderColor:color('line')}, timeScale:{borderColor:color('line')},
         crosshair:{vertLine:{color:color('muted'),labelBackgroundColor:color('muted')},horzLine:{color:color('muted'),labelBackgroundColor:color('muted')}}
       });
-      if (lineMode) base.applyOptions({color:color('accent')});
+      if (feed?.printSessions) base.applyOptions({color:color('accent'),rangeColor:color('muted')});
+      else if (lineMode) base.applyOptions({color:color('accent')});
       else base.applyOptions({upColor:color('pos'),downColor:color('neg'),wickUpColor:color('pos'),wickDownColor:color('neg')});
       if (mixed) mixed.applyOptions({color:color('accent')});
       studyChart?.theme();
@@ -269,7 +307,10 @@
       for (let i = 0; i < rows.length; i++) {
         sum += rows[i][4];
         if (i >= n) sum -= rows[i - n][4];
-        if (i >= first) points.push(i + 1 < n ? {time:rows[i][0]} : {time:rows[i][0],value:sum / n});
+        if (i < first) continue;
+        const time = rows[i][0];
+        points.push(i + 1 < n ? {time} : {time,value:sum / n,
+          ...(breaksAfter.has(time) ? {color:'transparent'} : {})});
       }
       series.setData(points); overlays.set(id,{series, values:new Map(points.map(p => [p.time, p.value]))});
     }
@@ -318,8 +359,15 @@
       feed = data; frame = data.frame; horizon = data.horizon;
       const bars = data.bars;
       first = data.visibleFrom ? bars.findIndex(r => r[0] >= data.visibleFrom) : 0;
-      const visible = first >= 0 ? bars.slice(first) : [];
-      if (!visible.length) {
+      if (first < 0) first = bars.length;
+      const visible = bars.slice(first);
+      const timeline = data.printSessions || visible;
+      // Lightweight Charts colors the outgoing line segment from each point.
+      // Preserve contiguous study lines and hide only segments crossing a gap.
+      if (data.printSessions) timeline.forEach((row, i) => {
+        if (i > 0 && row[4] === null && finite(timeline[i-1][4])) breaksAfter.add(timeline[i-1][0]);
+      });
+      if (!timeline.length) {
         root.dataset.state = 'empty';
         textStatus(asset.retained ? 'Matching private chart history is unavailable for this saved reading.'
           : 'No completed bars are available for this interval.');
@@ -340,33 +388,39 @@
         handleScale:{mouseWheel:true,pinch:true,axisDoubleClickReset:true,axisPressedMouseMove:true}
       });
       const style = {priceLineVisible:false,lastValueVisible:true,priceFormat:format};
-      base = lineMode ? chart.addSeries(api.LineSeries,{...style,lineWidth:2}) :
+      base = data.printSessions ? chart.addCustomSeries(printSeries(api), {...style, color:color('accent')}) :
+        lineMode ? chart.addSeries(api.LineSeries,{...style,lineWidth:2}) :
         chart.addSeries(api.CandlestickSeries,{...style,borderVisible:false});
       mixed = undefined;
-      base.setData(visible.map(row => lineMode ? {time:row[0], value:row[4]} : candle(row) ?
+      if (data.printSessions) {
+        base.setData(timeline.map(([time,first,p90,p10,value]) =>
+          finite(value) ? {time,first,p90,p10,value} : {time}));
+      } else base.setData(visible.map(row => lineMode ? {time:row[0], value:row[4]} : candle(row) ?
         {time:row[0],open:row[1],high:row[2],low:row[3],close:row[4]} : {time:row[0]}));
-      if (!lineMode && !visible.every(candle)) {
+      if (!data.printSessions && !lineMode && !visible.every(candle)) {
         mixed = chart.addSeries(api.LineSeries,{...style,lineVisible:false,pointMarkersVisible:true,pointMarkersRadius:2,lastValueVisible:false});
         mixed.setData(visible.map(row => candle(row) ? {time:row[0]} : {time:row[0],value:row[4]}));
       }
       studyChart = studies.renderer(chart, api, base, dates, format, catalog, color, cloudFill,
-        i => mixed && !candle(visible[i]) ? mixed : base);
+        i => mixed && !candle(visible[i]) ? mixed : base, breaksAfter);
       onTheme();
       selected.forEach(addStudy);
-      const rowsByDate = new Map(visible.map(row => [row[0],row]));
-      unsubscribeCrosshair = e => showQuote(rowsByDate.get(iso(e.time)) || visible.at(-1));
+      const rowsByDate = new Map(timeline.map(row => [row[0],row]));
+      unsubscribeCrosshair = e => showQuote(rowsByDate.get(iso(e.time)) || timeline.at(-1));
       chart.subscribeCrosshairMove(unsubscribeCrosshair);
       unsubscribeRange = range => {
-        if (!range || !dates.length) return;
-        const left = dates[Math.max(0,Math.min(dates.length - 1, Math.ceil(range.from)))];
-        const right = dates[Math.max(0,Math.min(dates.length - 1, Math.floor(range.to)))];
+        if (!range) return;
+        const left = timeline[Math.max(0,Math.min(timeline.length - 1, Math.ceil(range.from)))][0];
+        const right = timeline[Math.max(0,Math.min(timeline.length - 1, Math.floor(range.to)))][0];
         find('.tc-window').textContent = left === right ? left : left + ' – ' + right;
       };
       chart.timeScale().subscribeVisibleLogicalRangeChange(unsubscribeRange);
-      find('.tc-unit').textContent = [lineMode ? 'Close only' : mixed ? 'Candles + close-only points' : 'OHLC', data.unit, data.status && data.status !== 'fresh' ? data.status : ''].filter(Boolean).join(' · ');
+      const distributionLabel = frame === 'D' ? 'P10–P90 range, first left, median right'
+        : 'Weekly range of daily P10–P90, first left, last median right';
+      find('.tc-unit').textContent = [data.printSessions ? 'DTCC 5Y print median, not a dealer close · ' + distributionLabel : lineMode ? 'Close only' : mixed ? 'Candles + close-only points' : 'OHLC', data.unit, data.status && data.status !== 'fresh' ? data.status : ''].filter(Boolean).join(' · ');
       textStatus(''); updateControls(); chart.timeScale().fitContent();
       unsubscribeRange(chart.timeScale().getVisibleLogicalRange());
-      showQuote(visible.at(-1));
+      showQuote(timeline.at(-1));
       root.dataset.state = 'ready';
     }
     async function refresh() {

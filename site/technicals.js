@@ -179,6 +179,10 @@
 
     function assetCard(shard) {
       const asset = assets.get(assetId), note = historyNote(asset);
+      const printMedian = (asset.name || '').includes('DTCC 5Y print median');
+      const dataNote = printMedian
+        ? 'Studies use the volume-weighted median. The chart shows the first print and the 10th–90th percentile range. Fewer than three trades leaves a gap. Swaps on the same local index can settle locally or in USD, or have undisclosed settlement.'
+        : asset.barType === 'close-only' ? 'Close-only history. Moving averages and crossovers use observed closes. Studies that require a high or low show a dash.' : '';
       const totals = Object.keys(FRAMES).map(frame => {
         const vote = index.confluence[frame][asset.id];
         return `<div class="ti-tally ${status(asset,frame) === 'fresh' ? '' : 'ti-stale'}"><strong>${FRAMES[frame]}</strong> ${barStamp(asset,frame)}
@@ -195,7 +199,7 @@
       }
       const rows = index.studies.map(study => `<tr><th scope="row">${safe(study.name)}<small>${safe(study.unit)}</small></th>${detail(study,'D')}${detail(study,'W')}</tr>`).join('');
       return `<button type="button" class="ti-back" data-back>← Back to ${safe(studies.get(currentStudy)?.name || 'Confluence')}</button><div class="ti-intro">
-        <h2 tabindex="-1" data-card-title>${safe(asset.id)}${asset.name && asset.name !== asset.id ? ' · ' + safe(asset.name) : ''}</h2>${chartButton(asset)}<p>${safe(asset.group)}</p>${asset.barType === 'close-only' ? '<p>Close-only history. Moving averages and crossovers use observed closes. Studies that require a high or low show a dash.</p>' : ''}${note ? '<p class="ti-warning" role="note"><strong>History caution.</strong> ' + safe(note) + '</p>' : ''}</div>
+        <h2 tabindex="-1" data-card-title>${safe(asset.id)}${asset.name && asset.name !== asset.id ? ' · ' + safe(asset.name) : ''}</h2>${chartButton(asset)}<p>${safe(asset.group)}</p>${dataNote ? '<p>' + safe(dataNote) + '</p>' : ''}${note ? '<p class="ti-warning" role="note"><strong>History caution.</strong> ' + safe(note) + '</p>' : ''}</div>
         <div data-asset-chart></div><div class="ti-tallies">${totals}</div>${makeTable('ti-card-table',asset.id + ' studies',['Study','Daily','Weekly'],rows)}`;
     }
 

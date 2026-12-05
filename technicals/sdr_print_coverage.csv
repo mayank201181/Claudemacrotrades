@@ -1,0 +1,38 @@
+series,currency,settlement,name,calendar,history_coverage_from,first_three_print_day,window_start,window_end,business_days,three_print_days,zero_print_days,one_or_two_print_days,median_prints_per_business_day,three_print_fraction,total_window_prints,settlement_native,settlement_usd,settlement_undeclared,depth_pass
+AUDAONIA,AUD,native / USD / undeclared,AONIA,Australia settlement,2024-12-04,,2025-12-05,2026-12-04,252,0,235,17,0.0,0.0,19,6,0,13,no
+AUDBBSW3M,AUD,native / USD / undeclared,3M BBSW,Australia settlement,2024-12-04,2025-04-08,2025-12-05,2026-12-04,252,32,92,128,1.0,0.126984,291,47,0,244,no
+AUDBBSW6M,AUD,native / USD / undeclared,6M BBSW,Australia settlement,2024-12-04,2024-12-04,2025-12-05,2026-12-04,252,175,6,71,3.0,0.694444,960,581,0,379,no
+BRLCDI,BRL,native / USD / undeclared,DI (CDI),Brazil,2024-12-03,2024-12-17,2025-12-04,2026-12-03,249,110,118,21,1,0.441767,1290,79,1209,2,no
+CADCORRA,CAD,native / USD / undeclared,CORRA,Canada,2024-12-03,2024-12-03,2025-12-04,2026-12-03,249,200,9,40,5,0.803213,1402,513,0,889,yes
+CHFSARON,CHF,native / USD / undeclared,SARON,Switzerland,2024-12-04,2024-12-12,2025-12-05,2026-12-04,252,111,22,119,2.0,0.440476,668,421,0,247,no
+CLPICP,CLP,native / USD / undeclared,ICP,Santiago Stock Exchange,2024-12-03,2024-12-03,2025-12-04,2026-12-03,250,241,3,6,17.0,0.964,4676,2402,1218,1056,yes
+CNHHIBOR3M,CNH,native / USD / undeclared,3M CNH HIBOR,Hong Kong stock exchange,2024-12-04,,2025-12-05,2026-12-04,246,0,246,0,0.0,0.0,0,0,0,0,no
+CNYFR007,CNY,native / USD / undeclared,7D repo,China inter bank market,2024-12-04,2024-12-04,2025-12-05,2026-12-04,248,232,10,6,9.0,0.935484,2530,5,2081,444,yes
+COPIBR,COP,native / USD / undeclared,IBR,Colombia national banking weekdays,2024-12-03,2024-12-03,2025-12-04,2026-12-03,242,226,7,9,11.0,0.933884,2972,966,1284,722,yes
+CZKPRIBOR6M,CZK,native / USD / undeclared,6M PRIBOR,Prague stock exchange,2024-12-04,2024-12-04,2025-12-05,2026-12-04,249,188,8,53,4,0.75502,1208,483,0,725,no
+DKKCIBOR6M,DKK,native / USD / undeclared,6M CIBOR,Denmark,2024-12-04,,2025-12-05,2026-12-04,249,0,245,4,0,0.0,5,0,0,5,no
+EURESTR,EUR,native / USD / undeclared,€STR,TARGET,2024-12-04,2024-12-04,2025-12-05,2026-12-04,255,236,3,16,7,0.92549,2023,841,0,1182,yes
+EUREURIBOR6M,EUR,native / USD / undeclared,6M EURIBOR,TARGET,2024-12-04,2024-12-04,2025-12-05,2026-12-04,255,253,2,0,39,0.992157,10388,4863,0,5525,yes
+GBPSONIA,GBP,native / USD / undeclared,SONIA,UK settlement,2024-12-03,2024-12-03,2025-12-05,2026-12-04,253,252,0,1,14,0.996047,3923,2224,0,1699,yes
+HKDHIBOR3M,HKD,native / USD / undeclared,3M HIBOR,Hong Kong stock exchange,2024-12-04,2024-12-13,2025-12-05,2026-12-04,246,58,98,90,1.0,0.235772,401,63,0,338,no
+HUFBUBOR6M,HUF,native / USD / undeclared,6M BUBOR,MNB VIBER,2024-12-04,2024-12-12,2025-12-05,2026-12-04,252,148,22,82,3.0,0.587302,968,575,0,393,no
+IDRINDONIA,IDR,native / USD / undeclared,IndONIA,Jakarta stock exchange,2024-12-04,,2025-12-05,2026-12-04,239,0,239,0,0,0.0,0,0,0,0,no
+ILSSHIR,ILS,native / USD / undeclared,SHIR,Tel Aviv stock exchange,2024-12-04,2025-05-19,2025-12-05,2026-12-04,250,98,63,89,2.0,0.392,625,33,0,592,no
+ILSTELBOR3M,ILS,native / USD / undeclared,3M TELBOR,Tel Aviv stock exchange,2024-12-04,2024-12-05,2025-12-05,2026-12-04,250,0,250,0,0.0,0.0,0,0,0,0,no
+INRMIBOR,INR,native / USD / undeclared,MIBOR,National Stock Exchange of India,2024-12-04,2024-12-04,2025-12-05,2026-12-04,241,237,1,3,16,0.983402,3947,394,2381,1172,yes
+JPYTONA,JPY,native / USD / undeclared,TONA,Japan,2024-12-04,2024-12-04,2025-12-05,2026-12-04,242,239,1,2,15.0,0.987603,4018,1921,0,2097,yes
+KRWCD91D,KRW,native / USD / undeclared,91D CD,South-Korean settlement,2024-12-04,2024-12-05,2025-12-05,2026-12-04,247,227,7,13,7,0.919028,1940,57,1172,711,yes
+MXNFTIIE,MXN,native / USD / undeclared,Fondeo TIIE,Mexican stock exchange,2024-12-03,2024-12-03,2025-12-04,2026-12-03,250,241,4,5,37.5,0.964,9634,673,0,8961,yes
+MYRKLIBOR3M,MYR,native / USD / undeclared,3M KLIBOR,Kuala Lumpur / BNM replacement holidays,2024-12-04,2024-12-05,2025-12-05,2026-12-04,245,196,19,30,5,0.8,1332,772,397,163,yes
+NOKNIBOR6M,NOK,native / USD / undeclared,6M NIBOR,Norway,2024-12-04,2024-12-11,2025-12-05,2026-12-04,251,88,31,132,2,0.350598,575,482,0,93,no
+NZDBKBM3M,NZD,native / USD / undeclared,3M BKBM,New Zealand (Wellington),2024-12-04,2024-12-12,2025-12-05,2026-12-04,249,112,40,97,2,0.449799,670,394,0,276,no
+PHPORR,PHP,native / USD / undeclared,ORR,Philippine stock exchange,2024-12-04,,2025-12-05,2026-12-04,243,0,243,0,0,0.0,0,0,0,0,no
+PLNWIBOR6M,PLN,native / USD / undeclared,6M WIBOR,Poland Settlement,2024-12-04,2024-12-05,2025-12-05,2026-12-04,253,230,8,15,7,0.909091,1832,613,0,1219,yes
+SEKSTIBOR3M,SEK,native / USD / undeclared,3M STIBOR,Sweden,2024-12-04,2024-12-04,2025-12-05,2026-12-04,250,148,18,84,3.0,0.592,832,609,0,223,no
+SGDSORA,SGD,native / USD / undeclared,SORA,Singapore exchange,2024-12-04,2024-12-04,2025-12-05,2026-12-04,250,247,0,3,11.0,0.988,3033,970,0,2063,yes
+THBTHOR,THB,native / USD / undeclared,THOR,Thailand stock exchange,2024-12-04,2024-12-04,2025-12-05,2026-12-04,246,224,7,15,8.0,0.910569,2211,79,1675,457,yes
+TRYTLREF,TRY,native / USD / undeclared,TLREF,Turkey,2024-12-04,2025-04-15,2025-12-05,2026-12-04,250,9,206,35,0.0,0.036,86,6,0,80,no
+TWDTAIBOR3M,TWD,native / USD / undeclared,3M TAIBOR,Taiwan stock exchange,2024-12-04,2024-12-05,2025-12-05,2026-12-04,246,205,9,32,5.0,0.833333,1395,37,732,626,yes
+USDSOFR,USD,native / USD / undeclared,SOFR,SOFR fixing calendar,2024-12-03,2024-12-03,2025-12-04,2026-12-03,249,249,0,0,90,1.0,23121,9399,0,13722,yes
+ZARJIBAR3M,ZAR,native / USD / undeclared,3M JIBAR,South Africa,2024-12-04,2024-12-04,2025-12-05,2026-12-04,249,148,59,42,4,0.594378,1339,261,0,1078,no
+ZARZARONIA,ZAR,native / USD / undeclared,ZARONIA,South Africa,2024-12-04,2026-04-29,2025-12-05,2026-12-04,249,100,101,48,2,0.401606,729,346,0,383,no

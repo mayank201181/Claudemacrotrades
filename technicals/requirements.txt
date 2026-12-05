@@ -1,2 +1,4 @@
 requests>=2.32,<3
 exchange-calendars==4.13.4
+QuantLib==1.44
+holidays==0.110
