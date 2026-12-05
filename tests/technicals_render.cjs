@@ -35,7 +35,7 @@ function expectedBoard(idx,t,group,side) {
 // Deterministic UI-only cases for clocks, ties, empty/null rows and stale flags.
 function fixture() {
   const ids = [['EURUSD','FX G10'],['SPX','Indices'],['US10Y','Rates'],['STALE','Rates'],['NEW','Rates'],['USDCNH','FX Asia/EM'],['AUDCNH','FX Asia/EM'],
-    ...Array.from({length:26},(_,i) => ['F'+String(i).padStart(2,'0'),'FX G10'])];
+    ['USDHKD','FX Asia/EM'],['USDTRY','FX Asia/EM'], ...Array.from({length:26},(_,i) => ['F'+String(i).padStart(2,'0'),'FX G10'])];
   const studies = [['rsi','RSI (14)'],['ichimoku','Ichimoku (9,26,52)'],['outside','Outside reversal bar']]
     .map(([id,name]) => ({id,name,help:'Definition for '+name,unit:'Test unit',family:id,flags:{
       up:{label:'Crossed up',side:'bull'},inside:{label:'Contracted',side:'neutral'},down:{label:'Crossed down',side:'bear'}}}));
@@ -191,7 +191,10 @@ function testCard(ctx,read,idx,id) {
 }
 
 async function runData(read,label) {
-  const idx=read('indicators.json'), name=id=>idx.studies.find(s=>s.id===id).name;
+  const published=read('indicators.json');
+  // The desk excludes these managed pairs from the rankings, boards and picker.
+  const idx={...published,assets:published.assets.filter(a=>!['USDHKD','USDTRY'].includes(a.id))};
+  const name=id=>idx.studies.find(s=>s.id===id).name;
   for(const theme of ['light','dark']) {
     const ctx=setup(read,theme);
     await ctx.w.MacroDeskTechnicals.render(ctx.host,{esc:safe,active:()=>true});

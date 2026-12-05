@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "api/technicals/*.mjs": {
+      "regions": ["sin1"]
+    }
+  }
+}

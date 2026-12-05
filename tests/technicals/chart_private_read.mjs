@@ -1,0 +1,193 @@
+// Run npm ci --prefix site, then node --test tests/technicals/chart_private_read.mjs.
+// All identity responses and generated bars stay inside this process.
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {createRequire} from 'node:module';
+import {test} from 'node:test';
+import {gzipSync, gunzipSync} from 'node:zlib';
+import {createAuthorizer, createHandler} from '../../site/lib/chart-read.mjs';
+import {loadShard} from '../../site/lib/chart-store.mjs';
+
+const build = 'e'.repeat(20);
+const token = 'fixture-access-token';
+const member = {id:'fixture-reader', aud:'authenticated', email_confirmed_at:'2001-03-05T12:00:00Z'};
+const share = {key:'k'.repeat(32), device:'d'.repeat(32)};
+const config = {supabaseUrl:'https://desk.invalid', supabaseKey:'fixture-anon-key'};
+const bearer = {Authorization:'Bearer ' + token};
+const query = {asset:'SYNTH', build, frame:'D', horizon:'6M'};
+
+function generateShard() {
+  const bars = Array.from({length:300}, (_,i) =>
+    [new Date(Date.UTC(2019,0,i+1)).toISOString().slice(0,10), i+2, i+4, i+1, i+3]);
+  return {asset:query.asset, name:'Synthetic asset', unit:'test', barType:'ohlc',
+    status:{D:'OK',W:'EMPTY'}, bars:{D:bars,W:[]}, available:{D:['1M'],W:[]},
+    starts:{D:{'1M':[250,bars[250][0]]},W:{}}};
+}
+
+function fixture(environment = {}, reader) {
+  const state = {identity:{...member}, userStatus:200, deskStatus:200, shareStatus:403,
+    userCalls:0, deskCalls:0, shareCalls:0, loads:0};
+  const paths = [];
+  const gate = async (url, options) => {
+    assert.equal(new URL(url).origin, config.supabaseUrl);
+    assert.equal(options.headers.apikey, config.supabaseKey);
+    const path = new URL(url).pathname;
+    paths.push(path);
+    if (path === '/auth/v1/user') {
+      assert.equal(options.method, 'GET');
+      assert.equal(options.headers.Authorization, bearer.Authorization);
+      ++state.userCalls;
+      return Response.json(state.identity, {status:state.userStatus});
+    }
+    assert.equal(options.method,'POST');
+    const body = JSON.parse(options.body);
+    if (path === '/rest/v1/rpc/dash_feed_index') {
+      assert.equal(options.headers.Authorization, bearer.Authorization);
+      assert.deepEqual(body, {p_family:'__chart_access__'});
+      ++state.deskCalls;
+      return Response.json([], {status:state.deskStatus});
+    }
+    assert.equal(path, '/rest/v1/rpc/dash_share_all');
+    assert.equal(options.headers.Authorization, undefined);
+    assert.equal(body.p_fn, 'dash_feed_index');
+    assert.deepEqual(body.p_args, {p_family:'__chart_access__'});
+    ++state.shareCalls;
+    return Response.json([], {status:body.p_k===share.key && body.p_device===share.device ? state.shareStatus : 403});
+  };
+  const envelope = {build, snapshot:'2001-03-05T12:00:00Z', shard:generateShard()};
+  const handler = createHandler(createAuthorizer(config,gate,environment), async (asked,id) => {
+    ++state.loads;
+    return reader ? reader(asked,id) : asked===build && id===query.asset ? envelope : null;
+  });
+  const call = (overrides={}, headers=bearer) => handler(new Request('https://chart.invalid/api/technicals/candles', {
+    method:'POST', headers:{'Content-Type':'application/json', ...headers}, body:JSON.stringify({...query,...overrides})
+  }));
+  return {call, state, paths, handler};
+}
+
+test('requires a confirmed authenticated Supabase user and current desk RPC access on every read', async () => {
+  const {state,call,paths} = fixture();
+  assert.equal((await call({},{})).status,401);
+  assert.deepEqual(paths,[]);
+  assert.equal((await call()).status,200);
+  assert.equal((await call()).status,200);
+  state.deskStatus=400; // PostgREST exception from the existing dash.allowed() gate.
+  assert.equal((await call()).status,403);
+  state.userStatus=401;
+  state.deskStatus=200;
+  assert.equal((await call()).status,401);
+  state.userStatus=200;
+  for (const identity of [{...member,aud:'anon'}, {...member,email_confirmed_at:null}, {...member,id:null}]) {
+    state.identity=identity;
+    assert.equal((await call()).status,401);
+  }
+  assert.equal(state.loads,2);
+  assert.equal(state.userCalls,7);
+  assert.equal(state.deskCalls,7);
+});
+
+test('existing approved whole-desk link/device works without session and stops on revocation', async () => {
+  const {state,call} = fixture();
+  assert.equal((await call({share},{})).status,403);
+  state.shareStatus=200;
+  assert.equal((await call({share},{})).status,200);
+  assert.equal((await call({share:{...share,device:'x'.repeat(32)}},{})).status,403);
+  state.userStatus=401;
+  assert.equal((await call({share})).status,200);
+  state.shareStatus=403;
+  assert.equal((await call({share})).status,403);
+  assert.equal((await call({share:{key:share.key,device:'short'},approved:true},{})).status,401);
+  assert.equal(state.loads,2);
+});
+
+test('temporary preview reader requires matching confirmed user, preview deployment and unexpired grant', async () => {
+  const expiry = Date.now() + 60_000;
+  const preview = {VERCEL_ENV:'preview',A52_PREVIEW_READER_SUB:member.id,
+    A52_PREVIEW_READER_UNTIL:new Date(expiry).toISOString()};
+  for (const [environment, expected] of [[preview,200], [{...preview,VERCEL_ENV:'production'},403],
+      [{...preview,VERCEL_ENV:'development'},403], [{...preview,A52_PREVIEW_READER_SUB:'different'},403],
+      [{...preview,A52_PREVIEW_READER_UNTIL:new Date(expiry-120000).toISOString()},403]]) {
+    const {call,state} = fixture(environment);
+    state.deskStatus=403;
+    assert.equal((await call()).status,expected);
+    state.userStatus=401;
+    assert.equal((await call()).status,401);
+    assert.equal((await call({},{})).status,401);
+  }
+});
+
+test('private gzip window carries exact build, horizon fallback and 199 overlay warm-up bars', async () => {
+  const {call} = fixture();
+  const compressed=await call({},{...bearer,'Accept-Encoding':'br, gzip'});
+  assert.equal(compressed.status,200);
+  assert.match(compressed.headers.get('cache-control'),/private, no-store/);
+  for(const key of ['CDN-Cache-Control','Vercel-CDN-Cache-Control']) assert.equal(compressed.headers.get(key),'no-store');
+  assert.equal(compressed.headers.get('Content-Encoding'),'gzip');
+  const bytes=Buffer.from(await compressed.arrayBuffer());
+  assert.ok(bytes.length<300000);
+  const data=JSON.parse(gunzipSync(bytes));
+  assert.equal(data.build,build);
+  assert.equal(data.horizon,'1M');
+  assert.equal(data.bars.findIndex(row => row[0]===data.visibleFrom),199);
+  const plain=await call({},{...bearer,'Accept-Encoding':'gzip;q=0, br'});
+  assert.equal(plain.headers.get('content-encoding'),null);
+  assert.deepEqual(await plain.json(),data);
+  const empty=await (await call({frame:'W'})).json();
+  assert.deepEqual(empty.bars,[]); assert.equal(empty.horizon,null);
+});
+
+test('production archive cache deduplicates reads by exact build and digest, retaining per-request access', async t => {
+  // Use the Blob SDK's own HTTP mock transport. The real production loader owns both caches.
+  const {MockAgent,getGlobalDispatcher,setGlobalDispatcher} =
+    createRequire(new URL('../../site/package.json',import.meta.url))('undici');
+  const agent=new MockAgent();
+  agent.disableNetConnect();
+  const previous=getGlobalDispatcher();
+  setGlobalDispatcher(agent);
+  const keys=['BLOB_READ_WRITE_TOKEN','BLOB_STORE_ID','VERCEL_OIDC_TOKEN'];
+  const saved = Object.fromEntries(keys.map(k=>[k,process.env[k]]));
+  for (const k of keys) delete process.env[k];
+  process.env.BLOB_READ_WRITE_TOKEN='vercel_blob_rw_fixture_fake';
+  t.after(async ()=>{
+    setGlobalDispatcher(previous);
+    for (const k of keys) if (saved[k]===undefined) delete process.env[k]; else process.env[k]=saved[k];
+    await agent.close();
+  });
+  const pool=agent.get('https://fixture.private.blob.vercel-storage.com');
+  const bytes=gzipSync(JSON.stringify(generateShard()));
+  const digest=createHash('sha256').update(bytes).digest('hex');
+  const prefix='/technicals/v1/';
+  const last='a'.repeat(20), missing='b'.repeat(20);
+  for (const id of [build,last]) {
+    const manifest={build:id,snapshot:'2001-03-05T12:00:00Z',assets:{SYNTH:digest}};
+    pool.intercept({path:prefix+'releases/'+id+'/manifest.json'}).reply(200,JSON.stringify(manifest));
+  }
+  pool.intercept({path:prefix+'objects/'+digest+'.gz'}).reply(200,bytes);
+  pool.intercept({path:prefix+'releases/'+missing+'/manifest.json'}).reply(404);
+  const {state,call}=fixture({},loadShard);
+  assert.equal((await call()).status,200);
+  assert.equal((await call()).status,200);
+  assert.equal((await (await call({build:last})).json()).build,last);
+  assert.equal((await call({build:missing})).status,409);
+  state.deskStatus=403;
+  assert.equal((await call()).status,403);
+  assert.equal(state.loads,4);
+  assert.equal(state.userCalls,5);
+  agent.assertNoPendingInterceptors();
+});
+
+test('unavailable services and wrong generation fail closed and request errors avoid private reads', async () => {
+  const {state,call,handler}=fixture();
+  state.userStatus=503; assert.equal((await call()).status,503); state.userStatus=200;
+  state.deskStatus=429; assert.equal((await call()).status,503); state.deskStatus=200;
+  assert.equal((await call({asset:'x'.repeat(5000)})).status,413);
+  assert.equal((await call({frame:'hourly'})).status,400);
+  assert.equal((await call({build:'latest'})).status,400);
+  assert.equal((await handler(new Request('https://chart.invalid'))).status,405);
+  assert.equal(state.loads,0);
+  for (const envelope of [{build:'f'.repeat(20),shard:generateShard()},
+      {build,shard:{...generateShard(),asset:'DIFFERENT'}}]) {
+    const wrong=fixture({},()=>envelope);
+    assert.equal((await wrong.call()).status,503);
+  }
+});
