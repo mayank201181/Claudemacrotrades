@@ -1,0 +1,8 @@
+{
+  "name": "macro-desk-site",
+  "private": true,
+  "dependencies": {
+    "@vercel/blob": "2.9.0",
+    "jose": "6.2.19"
+  }
+}

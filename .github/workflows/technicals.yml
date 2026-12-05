@@ -11,6 +11,7 @@ on:
       - 'technicals/publish.py'
       - 'technicals/audit.py'
       - 'technicals/daily.py'
+      - 'technicals/chart_archive.py'
       - '.github/workflows/technicals.yml'
   schedule:
     - cron: '15 22 * * 1-5'   # 17:15 New York in winter, 18:15 in summer
@@ -18,6 +19,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  id-token: write
 concurrency:
   group: technicals-data
   cancel-in-progress: false
@@ -25,7 +27,7 @@ jobs:
   refresh:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     env:
       OPENBLAS_NUM_THREADS: 1
       MKL_NUM_THREADS: 1
@@ -74,6 +76,11 @@ jobs:
       - name: Refresh completed sessions and audit the release
         run: |
           python -m technicals.daily --root "$PRIVATE_ROOT" --out out --timing "$RUNNER_TEMP/technicals-timing.json"
+      # The public A51 release remains independent of chart availability.
+      - name: Prepare private native chart files outside the checkout
+        id: charts
+        continue-on-error: true
+        run: python -m technicals.chart_archive prepare --root "$PRIVATE_ROOT" --public out --out "$RUNNER_TEMP/chart-upload"
       - name: Seal updated history
         id: seal
         if: steps.vault.outputs.enabled == 'true'
@@ -96,3 +103,11 @@ jobs:
           git add -- index.json brief.json assets indicators.json indicator-assets indicator-studies site/vercel.json
           git -c user.name='technicals-data bot' -c user.email='actions@users.noreply.github.com' commit -q -m "Technicals statistics $(date -u +%FT%TZ)"
           git push -q --force "https://x-access-token:${PUBLISH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/technicals-data
+      - name: Upload and activate the matching private chart release
+        if: steps.charts.outcome == 'success'
+        run: python -m technicals.chart_archive upload --public out --out "$RUNNER_TEMP/chart-upload"
+      - name: Report a failed chart export after publishing public statistics
+        if: steps.charts.outcome == 'failure'
+        run: |
+          echo "::error::The indicator release was published. Its private chart generation could not be prepared."
+          exit 1

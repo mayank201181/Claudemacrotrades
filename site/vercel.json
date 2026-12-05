@@ -1,8 +1,7 @@
 {
-  "rewrites": [
-    {
-      "source": "/api/technicals/candles",
-      "destination": "https://diiwqbxyhtgvozhncoef.supabase.co/functions/v1/a52-candles"
+  "functions": {
+    "api/technicals/*.mjs": {
+      "regions": ["sin1"]
     }
-  ]
+  }
 }
