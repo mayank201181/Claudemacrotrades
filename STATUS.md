@@ -1221,6 +1221,10 @@ a compliance view). Details in `docs/history.md`.
     uses eligible daily print medians and the private chart shows their count and percentile range.
     Sixteen series across fifteen currencies passed depth and reference checks. CNY cleared depth but missed the
     3 bp onshore check. See `technicals/sdr_print_coverage.csv` and `technicals/sdr_print_checks.csv`.
+    CAVEAT (Claude, 5 Dec): JPY TONA print median matched JSCC within 0.5 bp median but missed by 50-75 bp on two
+    dates; treat single-day JPY spikes as stray prints. Built by Astra A52-A54 in chat
+    https://chatgpt.com/c/6b1228cb-5e0c-83ec-9457-1b616960eb21 (PRs #276, #278-#281); owner denied a destructive
+    Supabase migration Astra asked for on 5 Dec; no SQL was applied.
     STUDY CHIPS WRAP (owner, 5 Dec 12:15 SGT): the study chips no longer scroll sideways; short labels (SHORT map in
     site/technicals.js, full name as tooltip) in a wrapping grid, 5 rows at 390 px, D/W toggle on its own line above.
 
