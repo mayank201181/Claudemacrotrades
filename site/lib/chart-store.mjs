@@ -90,6 +90,32 @@ function studyHashes(shard) {
   return unique(groups.flatMap(g => Object.values(g)));
 }
 
+export function validatePrintSessions(shard) {
+  if (shard.printSessions === undefined) return; // Earlier releases and standard chart instruments.
+  requireInput(record(shard.printSessions));
+  for (const frame of ['D','W']) {
+    const native = shard.bars[frame], sessions = shard.printSessions[frame];
+    requireInput(Array.isArray(sessions));
+    let pos = 0, previous = '';
+    for (const row of sessions) {
+      requireInput(Array.isArray(row) && row.length === 6);
+      const [date,first,p90,p10,median,n] = row;
+      requireInput(typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date) && date > previous
+        && Number.isSafeInteger(n) && n >= 0);
+      previous = date;
+      if (median === null) {
+        requireInput(first === null && p90 === null && p10 === null && (frame === 'W' || n < 3));
+      } else {
+        requireInput([first,p90,p10,median].every(Number.isFinite) && n >= 3 && p90 >= p10);
+        const bar = native[pos++];
+        requireInput(Array.isArray(bar) && bar[0] === date && Number.isFinite(bar[4])
+          && Math.abs(bar[4] - median) <= 1e-9 && bar.slice(1,4).every(v => v === null));
+      }
+    }
+    requireInput(pos === native.length);
+  }
+}
+
 export async function stageShard(build, snapshot, asset, compressed, expectedHash = null, isStudy = false) {
   checkRelease(build, snapshot);
   requireInput(releaseAssets.has(asset));
@@ -109,6 +135,7 @@ export async function stageShard(build, snapshot, asset, compressed, expectedHas
     }
   } else {
     requireInput(['D','W'].every(f => Array.isArray(shard.bars?.[f]) && Array.isArray(shard.available?.[f]) && shard.starts?.[f]));
+    validatePrintSessions(shard);
   }
   const hash = sha(bytes);
   requireInput(expectedHash === null || expectedHash === hash);

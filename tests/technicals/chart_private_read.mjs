@@ -6,7 +6,7 @@ import {createRequire} from 'node:module';
 import {test} from 'node:test';
 import {gzipSync, gunzipSync} from 'node:zlib';
 import {createAuthorizer, createHandler} from '../../site/lib/chart-read.mjs';
-import {loadShard} from '../../site/lib/chart-store.mjs';
+import {loadShard, validatePrintSessions} from '../../site/lib/chart-store.mjs';
 import chartAssets from '../../site/lib/chart-assets.json' with {type:'json'};
 
 const build = 'e'.repeat(20);
@@ -253,4 +253,28 @@ test('selected study is separately authorized, SHA-verified, and cut to visible 
   const legacy = fixture();
   assert.equal((await legacy.call()).status,200);
   assert.equal((await legacy.call({study:'macd'})).status,409);
+});
+
+test('private print windows include actual counts on gap days and preserve both outside ticks', async () => {
+  const dates = ['2001-03-06','2001-03-07','2001-03-08'];
+  const native = [[dates[0],null,null,null,-1],[dates[2],null,null,null,3]];
+  const sessions = [[dates[0],5,4,1,-1,4],[dates[1],null,null,null,null,2],[dates[2],1,2,1,3,8]];
+  const shard = {asset:'TEST',name:'Test',unit:'bp',barType:'close-only',
+    status:{D:'fresh',W:'unavailable'},available:{D:['ALL'],W:[]},
+    bars:{D:native,W:[]},starts:{D:{ALL:[0,dates[0]]},W:{}},printSessions:{D:sessions,W:[]}};
+  validatePrintSessions(shard);
+  const envelope = {snapshot:'2001-03-08T21:00:00Z',build:'f'.repeat(20)};
+  const {call,state} = fixture({}, async () => ({...envelope,shard}));
+  const input = {asset:'TEST',build:envelope.build,horizon:'ALL'};
+  assert.equal((await call(input,{})).status,401);
+  assert.equal(state.loads,0);
+  const response = await call(input);
+  assert.equal(response.status,200);
+  assert.match(response.headers.get('cache-control'), /private, no-store/);
+  const data = await response.json();
+  assert.deepEqual(data.printSessions,sessions);
+  assert.deepEqual(data.bars,native);
+  const malformed = structuredClone(shard);
+  malformed.printSessions.D[1][4] = 1;
+  assert.throws(() => validatePrintSessions(malformed));
 });

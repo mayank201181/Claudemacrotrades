@@ -13,6 +13,8 @@ on:
       - 'technicals/daily.py'
       - 'technicals/data.py'
       - 'technicals/feeds.py'
+      - 'technicals/sdr_*.py'
+      - 'technicals/requirements.txt'
       - 'technicals/swap_feed.py'
       - 'technicals/swap_calendar.py'
       - 'technicals/mnb_viber_calendar.csv'

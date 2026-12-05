@@ -1217,6 +1217,10 @@ a compliance view). Details in `docs/history.md`.
     and shared oscillator pane use build-matched private A51 history.
     A54 five-year swaps: Rates includes HUF5YIRS, MNB’s 11:00 Budapest BIRS fixing against six-month BUBOR.
     The 26-currency source review and exclusions are in `technicals/swap_sources.csv`.
+    The DTCC follow-up screens local five-year swap markets for sufficient trade counts. The Rates tab
+    uses eligible daily print medians and the private chart shows their count and percentile range.
+    Sixteen series across fifteen currencies passed depth and reference checks. CNY cleared depth but missed the
+    3 bp onshore check. See `technicals/sdr_print_coverage.csv` and `technicals/sdr_print_checks.csv`.
     STUDY CHIPS WRAP (owner, 5 Dec 12:15 SGT): the study chips no longer scroll sideways; short labels (SHORT map in
     site/technicals.js, full name as tooltip) in a wrapping grid, 5 rows at 390 px, D/W toggle on its own line above.
 

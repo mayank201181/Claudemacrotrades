@@ -87,6 +87,63 @@ def window_dates(rows):
     return windows or {"ALL": [0, dates[0]]}
 
 
+def print_sessions(directory, symbol, bars, last_week):
+    """Join private print statistics to the exact close-only A51 history.
+
+    The first execution and notional-weighted median can both lie outside P10/P90.
+    An absent A51 weekly close also stays blank, even if earlier days had prints.
+    """
+    path = directory / "sdr-chart" / (symbol + ".csv")
+    if not bars["D"]:
+        return {"D": [], "W": []}
+    daily = pd.read_csv(path, parse_dates=["date"], index_col="date", float_precision="round_trip")
+    columns = ["open", "high", "low", "close"]
+    if (list(daily.columns) != [*columns, "prints"] or daily.index.has_duplicates or
+            not daily.index.is_monotonic_increasing or daily.index.hasnans or
+            not daily["prints"].map(lambda n: math.isfinite(n) and n >= 0 and n == int(n)).all()):
+        raise ValueError(f"{symbol}: invalid private SDR session table")
+    valid = daily["prints"] >= 3
+    if (not daily.loc[valid, columns].map(math.isfinite).all().all()
+            or not daily.loc[~valid, columns].isna().all().all()
+            or (daily.loc[valid, "low"] > daily.loc[valid, "high"]).any()):
+        raise ValueError(f"{symbol}: invalid counts, percentiles or gap")
+    observed = daily[valid]
+    if (observed.index.strftime("%Y-%m-%d").tolist() != [bar[0] for bar in bars["D"]]
+            or any(not math.isclose(a, b[4], rel_tol=0, abs_tol=1e-9)
+                   for a, b in zip(observed.close, bars["D"]))):
+        raise ValueError(f"{symbol}: private trade medians differ from A51")
+    if observed.empty:
+        return {"D": [], "W": []}
+    daily = daily.loc[observed.index[0]:]
+    def rows(frame):
+        return [[stamp.date().isoformat(), *(float(v) if pd.notna(v) else None for v in values[:4]), int(values[4])]
+                for stamp, *values in frame[[*columns, "prints"]].itertuples(name=None)]
+    # Aggregate only the threshold-qualified sessions represented by the weekly
+    # envelope. A weekly count is the sum of prints in those plotted sessions.
+    weekly = daily[columns].resample("W-FRI").agg(dict(open="first", high="max", low="min", close="last"))
+    weekly["prints"] = daily["prints"].where(daily.close.notna(), 0).resample("W-FRI").sum()
+    weekly = weekly.loc[:last_week] if last_week else weekly.iloc[:0]
+    native = {bar[0]: bar[4] for bar in bars["W"]}
+    actual = set(weekly.index.strftime("%Y-%m-%d"))
+    if not set(native) <= actual:
+        raise ValueError(f"{symbol}: missing weekly SDR sessions")
+    for stamp, close in native.items():
+        if not math.isclose(weekly.at[pd.Timestamp(stamp), "close"], close, rel_tol=0, abs_tol=1e-9):
+            raise ValueError(f"{symbol}: private weekly close differs from A51")
+    weekly.loc[~weekly.index.isin(pd.to_datetime(list(native))), columns] = float("nan")
+    return {"D": rows(daily), "W": rows(weekly)}
+
+
+def print_windows(native, sessions):
+    """Anchor horizon ends to the last evaluated day, including a trailing gap."""
+    if not native:
+        return {}
+    dates = [row[0] for row in native]
+    visible = [row for row in sessions if row[0] >= dates[0]]
+    return {key: [bisect.bisect_left(dates, start), start]
+            for key, (_, start) in window_dates(visible).items()}
+
+
 def retained_fingerprint(public, meta):
     card = json.loads((public / "indicator-assets" / (meta["id"] + ".json")).read_bytes())
     key = [spec_hash(), meta["id"], meta["barType"], meta["daily"], meta["weekly"], meta["weeklySession"], card["rows"]]
@@ -134,7 +191,12 @@ def make_shard(root, public, row, meta):
         record = {"proof": proof, "bars": bars, "sha256": digest(json_bytes(bars))}
         atomic_bytes(retention, gzip.compress(json_bytes(record), mtime=0))
     starts = {f: window_dates(rows) for f, rows in bars.items()}
-    return {"schema": 1, "asset": symbol, "name": meta["name"], "barType": meta["barType"],
+    extra = {}
+    if row.get("instrument_type") == "sdr_print_median":
+        sessions = print_sessions(root, symbol, bars, row["last_week"])
+        starts = {f: print_windows(bars[f], sessions[f]) for f in bars}
+        extra["printSessions"] = sessions
+    return {**extra, "schema": 1, "asset": symbol, "name": meta["name"], "barType": meta["barType"],
             "unit": row["unit"], "status": status, "available": {f: list(w) for f, w in starts.items()},
             "starts": starts, "bars": bars}
 

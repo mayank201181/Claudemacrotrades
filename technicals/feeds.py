@@ -10,6 +10,7 @@ from datetime import timezone, datetime, timedelta
 import pandas as pd
 from hybrid import collect, market_sources, transport
 from vol import source_bars
+from . import sdr_feed
 from .swap_feed import SWAPS
 
 UTC = timezone.utc
@@ -53,6 +54,8 @@ def assets():
     )
     for symbol, source in CASH_ENERGY.items():
         inv[symbol] = dict(name=source[0], asset_class="commodities")
+    for symbol in sdr_feed.ASSETS:
+        inv[symbol] = dict(name=sdr_feed.name(symbol), asset_class="rates")
     for symbol, name in SWAPS.items():
         inv[symbol] = dict(name=name, asset_class="rates")
     out = {}

@@ -13,7 +13,7 @@ import exchange_calendars as xc
 import numpy as np
 import pandas as pd
 from . import feeds as f
-from . import swap_calendar, swap_feed, yield_feed
+from . import sdr_feed, swap_calendar, swap_feed, yield_feed
 
 OHLC = f.OHLC
 CLOCKS = {
@@ -81,6 +81,8 @@ def exchange_calendar(name, year):
 
 
 def clock(s, now):
+    if s in sdr_feed.ASSETS:
+        return sdr_feed.clock(s, now)
     if s in swap_feed.CLOCKS:
         return swap_calendar.fixing_clock(now, *swap_feed.CLOCKS[s])
     if s in yield_feed.BONDS:
@@ -135,6 +137,8 @@ WEEK_CALENDARS = {
 def scheduled_dates(name, first_year, last_year):
     first = pd.Timestamp(year=first_year, month=1, day=1) - pd.Timedelta(days=7)
     last = pd.Timestamp(year=last_year, month=12, day=31)
+    if name and name.startswith("SDR:"):
+        return pd.DatetimeIndex(sdr_feed.sdr_calendars.business_dates(name[4:], first.date(), last.date()))
     if name == "MNB_VIBER":
         return swap_calendar.sessions(first, last)
     if name:
@@ -172,8 +176,12 @@ def weekly_bars(daily_df, last_week):
         return bars.iloc[:0].copy()
     # Missing any scheduled session suppresses the week: a Thursday observation cannot become
     # the weekly close on a week when Friday traded. True holiday-shortened weeks are usable.
+    symbol = daily_df.attrs.get("asset")
+    calendar = WEEK_CALENDARS.get(symbol)
+    if symbol in sdr_feed.ASSETS:
+        calendar = "SDR:" + sdr_feed.currency(symbol)
     expected = scheduled_dates(
-        WEEK_CALENDARS.get(daily_df.attrs.get("asset")),
+        calendar,
         daily.index.min().year,
         daily.index.max().year,
     )
@@ -305,14 +313,20 @@ def get(s, root, now, mode):
     cat, name = f.assets()[s]
     target, week = clock(s, now)
     swap = s in swap_feed.SWAPS
-    fixing_only = swap or s in f.ECB_CURVE or s in f.CASH_ENERGY or s in f.SLOPES
+    prints = s in sdr_feed.ASSETS
+    fixing_only = prints or swap or s in f.ECB_CURVE or s in f.CASH_ENERGY or s in f.SLOPES
     state_start = state_last = ""
     state_rows = 0
     try:
         if fixing_only:
             from .fixing_feed import get_closes
 
-            loader = swap_feed.get_closes if swap else get_closes
+            if prints:
+                loader = sdr_feed.get_closes
+            elif swap:
+                loader = swap_feed.get_closes
+            else:
+                loader = get_closes
             closes, src = loader(s, root, now, mode)
             daily = (
                 pd.to_numeric(closes, errors="coerce")
@@ -320,7 +334,10 @@ def get(s, root, now, mode):
                 .to_frame()
                 .reindex(columns=OHLC)
             )
-            reason = "Only observed daily closes are available. ATR, candle patterns and intrabar trade outcomes require a true OHLC range."
+            if prints:
+                reason = "Indicators use qualifying daily print medians. ATR and candle studies require observed intraday extrema."
+            else:
+                reason = "Only observed daily closes are available. ATR, candle patterns and intrabar trade outcomes require a true OHLC range."
         elif s in yield_feed.BONDS:
             daily, src = yield_feed.get_bars(s, root, now, mode)
         elif s in f.FX_METALS:
@@ -423,6 +440,10 @@ def get(s, root, now, mode):
         ]
         if fixing_only:
             sessions = swap_calendar.observed_sessions(daily.index) if swap else daily.index.weekday < 5
+            if prints:
+                # The source adapter has already restricted these observations to
+                # its underlying currency's business calendar, including work weekends.
+                sessions = np.ones(len(daily), dtype=bool)
             d = (
                 daily.loc[np.isfinite(daily.close) & sessions]
                 .sort_index()
@@ -442,7 +463,13 @@ def get(s, root, now, mode):
             )
         status = "fresh" if d.index[-1] == target else "stale"
         if status == "stale":
-            reason += f"; observed {d.index[-1].date()}, expected weekday {target.date()} (holidays can also explain gaps)"
+            if prints:
+                if closes.attrs["covered_day"] < target:
+                    reason += f" UTC report coverage ends {closes.attrs['last_report']}. No full local report for {target.date()}."
+                else:
+                    reason += f" Qualifying print count on {target.date()} was {closes.attrs['latest_count']}. Three are required."
+            else:
+                reason += f"; observed {d.index[-1].date()}, expected weekday {target.date()} (holidays can also explain gaps)"
         path = root / ("states" if fixing_only else "bars") / (s + ".csv")
         atomic_csv(d, path, index=True)
         if s == "MOVE":
@@ -468,7 +495,7 @@ def get(s, root, now, mode):
         # Track weekly eligibility independently of daily; holidays may end on Thursday.
         eligible = (
             str(week.date())
-            if swap or d.index[-1] >= week - pd.Timedelta(days=3)
+            if prints or swap or d.index[-1] >= week - pd.Timedelta(days=3)
             else str(
                 (
                     d.index[-1] - pd.Timedelta(days=(d.index[-1].weekday() - 4) % 7)
@@ -515,7 +542,9 @@ def get(s, root, now, mode):
             expected=str(target.date()),
             last_week=str(week.date()),
         )
-    if swap:
+    if prints:
+        kind, unit = "sdr_print_median", "bp"
+    elif swap:
         kind, unit = "par_swap_rate", "bp"
     elif s in yield_feed.BONDS:
         kind, unit = "yield", "bp"
@@ -566,10 +595,27 @@ def run(root, now, mode, symbols=None, workers=6):
     symbols = symbols or sorted(f.assets())
     logs = []
     rows = []
-    with ThreadPoolExecutor(workers) as pool:
-        for row, log in pool.map(lambda s: get(s, root, now, mode), symbols):
-            rows.append(row)
-            logs.extend(log)
+    prints = [s for s in symbols if s in sdr_feed.ASSETS]
+    refresh = bool(prints and mode != "replay")
+    with ThreadPoolExecutor(workers + int(refresh)) as pool:
+        # Fetch new cumulative reports just once while the independent assets refresh.
+        warming = pool.submit(sdr_feed.prepare, root, now, mode=mode) if refresh else None
+
+        def collect(symbol):
+            if symbol not in sdr_feed.ASSETS or warming is None:
+                return get(symbol, root, now, mode)
+            error = warming.exception()
+            row, log = get(symbol, root, now, "replay")
+            if error is not None:
+                row["reason"] = f"DTCC refresh failed ({type(error).__name__}); " + row["reason"]
+            return row, log
+
+        ordered = [s for s in symbols if s not in sdr_feed.ASSETS] + prints
+        results = dict(zip(ordered, pool.map(collect, ordered)))
+    for symbol in symbols:
+        row, log = results[symbol]
+        rows.append(row)
+        logs.extend(log)
     prefix = "" if set(symbols) == set(f.assets()) else "partial_"
     atomic_csv(pd.DataFrame(rows), root / (prefix + "coverage.csv"))
     atomic_csv(
