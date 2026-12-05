@@ -5,7 +5,6 @@ import {activateRelease, ArchiveInputError, checkRelease, pruneArchive, stageSha
 const issuer = 'https://token.actions.githubusercontent.com';
 const keys = createRemoteJWKSet(new URL(issuer + '/.well-known/jwks'));
 const repo = 'mayank201181/Claudemacrotrades';
-export const maxDuration = 110;
 
 export async function verifyWorkflow(token) {
   const {payload} = await jwtVerify(token, keys, {
@@ -18,37 +17,43 @@ export async function verifyWorkflow(token) {
     && ['push','schedule','workflow_dispatch'].includes(payload.event_name);
 }
 
-async function boundedBody(req, limit) {
-  const length = req.headers['content-length'];
-  if (length && (!/^\d+$/.test(length) || Number(length) > limit)) throw new RangeError();
-  const parts = [];
-  let total = 0;
-  for await (const part of req) {
-    const bytes = Buffer.from(part);
-    total += bytes.length;
-    if (total > limit) throw new RangeError();
-    parts.push(bytes);
-  }
-  return Buffer.concat(parts, total);
+function reply(status) {
+  return new Response(null,{status,headers:{'Cache-Control':'private, no-store'}});
 }
 
-export default async function handler(req, res) {
-  res.setHeader('Cache-Control','private, no-store');
-  if (req.method !== 'POST') { res.setHeader('Allow','POST'); return res.status(405).end(); }
-  const bearer = req.headers.authorization?.match(/^Bearer (\S+)$/)?.[1];
-  if (!bearer) return res.status(401).end();
+async function boundedBody(req, limit) {
+  const length = req.headers.get('content-length');
+  if (length && (!/^\d+$/.test(length) || Number(length) > limit)) throw new RangeError();
+  const reader = req.body?.getReader();
+  if (!reader) return Buffer.alloc(0);
+  let total = 0;
+  const parts = [];
+  for (;;) {
+    const {value,done} = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > limit) { await reader.cancel(); throw new RangeError(); }
+    parts.push(value);
+  }
+  return Buffer.concat(parts,total);
+}
+
+export async function handler(req) {
+  if (req.method !== 'POST') return reply(405);
+  const bearer = req.headers.get('authorization')?.match(/^Bearer (\S+)$/)?.[1];
+  if (!bearer) return reply(401);
   try {
-    if (!await verifyWorkflow(bearer)) return res.status(403).end();
-  } catch { return res.status(401).end(); }
-  const query = new URL(req.url,'https://localhost').searchParams;
+    if (!await verifyWorkflow(bearer)) return reply(403);
+  } catch { return reply(401); }
+  const query = new URL(req.url).searchParams;
   const build = query.get('build'), snapshot = query.get('snapshot');
   try {
     checkRelease(build,snapshot);
     switch (query.get('op')) {
       case 'stage': {
         const bytes = await boundedBody(req,1_500_000);
-        await stageShard(build,snapshot,query.get('asset'),bytes);
-        return res.status(204).end();
+        await stageShard(build,snapshot,query.get('asset'),bytes,query.get('sha256'));
+        return reply(204);
       }
       case 'activate': {
         const bytes = await boundedBody(req,16_384);
@@ -59,13 +64,15 @@ export default async function handler(req, res) {
         // Activation already succeeded. A transient cleanup error is retried by the next run.
         try { await pruneArchive(); }
         catch { console.warn('Private chart archive cleanup deferred'); }
-        return res.status(204).end();
+        return reply(204);
       }
-      default: return res.status(400).end();
+      default: return reply(400);
     }
   } catch (err) {
-    if (err instanceof RangeError) return res.status(413).end();
-    if (err instanceof ArchiveInputError) return res.status(400).end();
-    return res.status(503).end();
+    if (err instanceof RangeError) return reply(413);
+    if (err instanceof ArchiveInputError) return reply(400);
+    return reply(503);
   }
 }
+
+export default {fetch:handler};

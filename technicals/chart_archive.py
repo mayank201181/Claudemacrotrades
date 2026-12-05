@@ -10,6 +10,7 @@ import os
 import re
 import tempfile
 import time
+import zlib
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from pathlib import Path
@@ -39,7 +40,8 @@ def digest(data):
 
 def private_dir(path):
     path = path.resolve()
-    if any((p / ".git").exists() for p in (path, *path.parents)):
+    markers = [parent / ".git" for parent in (path, *path.parents)]
+    if any(marker.is_file() or (marker / "HEAD").is_file() for marker in markers):
         raise ValueError("Chart history must be written outside Git")
     path.mkdir(parents=True, exist_ok=True, mode=0o700)
     return path
@@ -92,9 +94,11 @@ def restore_native(path, fingerprint):
     try:
         record = json.loads(gzip.decompress(path.read_bytes()))
         bars = record["bars"]
-        if record["proof"] == fingerprint and record["sha256"] == digest(json_bytes(bars)):
+        if (isinstance(bars, dict) and set(bars) == {"D", "W"}
+                and all(isinstance(bars[f], list) for f in ("D", "W"))
+                and record["proof"] == fingerprint and record["sha256"] == digest(json_bytes(bars))):
             return bars
-    except (OSError, ValueError, KeyError, TypeError, EOFError):
+    except (OSError, ValueError, KeyError, TypeError, EOFError, zlib.error):
         pass
     return {"D": [], "W": []}
 
@@ -173,6 +177,10 @@ def prepare(root, public, output):
         except OSError:
             if not destination.is_dir() or (destination / "manifest.json").read_bytes() != encoded:
                 raise
+            for symbol, expected in manifest["assets"].items():
+                path = destination / (symbol + ".json.gz")
+                if not path.is_file() or digest(path.read_bytes()) != expected:
+                    os.replace(stage / path.name, path)
     return {"build": build, "assets": len(assets), "archive_bytes": bytes_total,
             "export_seconds": round(time.monotonic() - started, 3)}
 

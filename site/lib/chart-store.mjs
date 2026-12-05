@@ -73,7 +73,7 @@ function decode(bytes) {
   return JSON.parse(gunzipSync(bytes, {maxOutputLength:3_000_000}).toString('utf8'));
 }
 
-export async function stageShard(build, snapshot, asset, compressed) {
+export async function stageShard(build, snapshot, asset, compressed, expectedHash = null) {
   checkRelease(build, snapshot);
   requireInput(typeof asset === 'string' && assetPattern.test(asset));
   const bytes = Buffer.from(compressed);
@@ -83,6 +83,7 @@ export async function stageShard(build, snapshot, asset, compressed) {
   requireInput(shard.asset === asset && ['D','W'].every(f =>
     Array.isArray(shard.bars?.[f]) && Array.isArray(shard.available?.[f]) && shard.starts?.[f]));
   const hash = sha(bytes);
+  requireInput(expectedHash === null || expectedHash === hash);
   await immutable(objectPath(hash), bytes, 'application/octet-stream');
   await immutable(stagingPath(build,snapshot) + asset + '.' + hash, Buffer.from(snapshot), 'text/plain');
   return hash;
