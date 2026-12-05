@@ -12,7 +12,9 @@ on:
       - 'technicals/audit.py'
       - 'technicals/daily.py'
       - 'technicals/chart_archive.py'
+      - 'technicals/chart_studies.py'
       - 'site/api/technicals/chart-ingest.mjs'
+      - 'site/lib/chart-store.mjs'
       - '.github/workflows/technicals.yml'
   schedule:
     - cron: '15 22 * * 1-5'   # 17:15 New York in winter, 18:15 in summer
@@ -81,7 +83,9 @@ jobs:
       - name: Prepare private native chart files outside the checkout
         id: charts
         continue-on-error: true
-        run: python -m technicals.chart_archive prepare --root "$PRIVATE_ROOT" --public out --out "$RUNNER_TEMP/chart-upload"
+        run: |
+          python -m technicals.chart_archive prepare --root "$PRIVATE_ROOT" --public out --out "$RUNNER_TEMP/chart-upload"
+          PYTHONPATH=. python tests/technicals/a53_chart_parity.py --release "$RUNNER_TEMP/chart-upload" --public out
       - name: Seal updated history
         id: seal
         if: steps.vault.outputs.enabled == 'true'
@@ -95,6 +99,11 @@ jobs:
         with:
           path: ${{ runner.temp }}/technicals-vault/history.aes
           key: technicals-sealed-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Upload and activate the matching private chart release
+        id: activate
+        if: steps.charts.outcome == 'success'
+        continue-on-error: true
+        run: python -m technicals.chart_archive upload --public out --out "$RUNNER_TEMP/chart-upload"
       - name: Publish audited derived statistics in one commit
         env:
           PUBLISH_TOKEN: ${{ github.token }}
@@ -104,11 +113,8 @@ jobs:
           git add -- index.json brief.json assets indicators.json indicator-assets indicator-studies site/vercel.json
           git -c user.name='technicals-data bot' -c user.email='actions@users.noreply.github.com' commit -q -m "Technicals statistics $(date -u +%FT%TZ)"
           git push -q --force "https://x-access-token:${PUBLISH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/technicals-data
-      - name: Upload and activate the matching private chart release
-        if: steps.charts.outcome == 'success'
-        run: python -m technicals.chart_archive upload --public out --out "$RUNNER_TEMP/chart-upload"
-      - name: Report a failed chart export after publishing public statistics
-        if: steps.charts.outcome == 'failure'
+      - name: Report a failed private release after publishing public statistics
+        if: steps.charts.outcome == 'failure' || steps.activate.outcome == 'failure'
         run: |
-          echo "::error::The indicator release was published. Its private chart generation could not be prepared."
+          echo "::error::The indicator release was published. Its private chart release failed."
           exit 1

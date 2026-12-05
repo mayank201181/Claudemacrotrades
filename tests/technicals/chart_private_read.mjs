@@ -55,9 +55,9 @@ function fixture(environment = {}, reader) {
     return Response.json([], {status:body.p_k===share.key && body.p_device===share.device ? state.shareStatus : 403});
   };
   const envelope = {build, snapshot:'2001-03-05T12:00:00Z', shard:generateShard()};
-  const handler = createHandler(createAuthorizer(config,gate,environment), async (asked,id) => {
+  const handler = createHandler(createAuthorizer(config,gate,environment), async (asked,id,study,frame) => {
     ++state.loads;
-    return reader ? reader(asked,id) : asked===build && id===query.asset ? envelope : null;
+    return reader ? reader(asked,id,study,frame) : asked===build && id===query.asset ? envelope : null;
   });
   const call = (overrides={}, headers=bearer) => handler(new Request('https://chart.invalid/api/technicals/candles', {
     method:'POST', headers:{'Content-Type':'application/json', ...headers}, body:JSON.stringify({...query,...overrides})
@@ -190,4 +190,62 @@ test('unavailable services and wrong generation fail closed and request errors a
     const wrong=fixture({},()=>envelope);
     assert.equal((await wrong.call()).status,503);
   }
+});
+
+test('selected study is separately authorized, SHA-verified, and cut to visible candle dates', async t => {
+  const {MockAgent,getGlobalDispatcher,setGlobalDispatcher} =
+    createRequire(new URL('../../site/package.json',import.meta.url))('undici');
+  const agent = new MockAgent();
+  agent.disableNetConnect();
+  const previous = getGlobalDispatcher(), previousToken = process.env.BLOB_READ_WRITE_TOKEN;
+  setGlobalDispatcher(agent);
+  process.env.BLOB_READ_WRITE_TOKEN = 'vercel_blob_rw_fixture_fake';
+  t.after(async () => {
+    setGlobalDispatcher(previous);
+    if (previousToken === undefined) delete process.env.BLOB_READ_WRITE_TOKEN;
+    else process.env.BLOB_READ_WRITE_TOKEN = previousToken;
+    await agent.close();
+  });
+
+  const pool = agent.get('https://fixture.private.blob.vercel-storage.com');
+  const version = '8'.repeat(20), root = generateShard(), length = root.bars.D.length;
+  const reading = Array.from({length},(_,i) => i / 17);
+  const tape = {reading,lines:{signal:reading.map(n => n-1)},events:{cross:[7,249,250,294]}};
+  const part = gzipSync(JSON.stringify({asset:query.asset,frame:'D',studies:{macd:tape,other:tape}}));
+  const digest = data => createHash('sha256').update(data).digest('hex');
+  const h = digest(part);
+  root.studyParts = {D:{macd:h,other:h},W:{}};
+  const bytes = gzipSync(JSON.stringify(root)), rootHash = digest(bytes);
+  const manifest = {build:version,snapshot:'2001-03-05T12:00:00Z',assets:{SYNTH:rootHash},parts:{SYNTH:[h]}};
+  const prefix = '/technicals/v1/';
+  pool.intercept({path:prefix+'releases/'+version+'/manifest.json'}).reply(200,JSON.stringify(manifest));
+  pool.intercept({path:prefix+'objects/'+rootHash+'.gz'}).reply(200,bytes);
+  pool.intercept({path:prefix+'objects/'+h+'.gz'}).reply(200,part);
+  // The same real archive reader is used on every request, including cache hits.
+  const {call,state} = fixture({}, loadShard);
+  assert.equal((await call({build:version,study:'macd'},{})).status,401);
+  assert.equal(state.loads,0);
+  assert.equal((await call({build:version,study:'toString'})).status,400);
+  const blank = await (await call({build:version})).json();
+  assert.ok(!Object.hasOwn(blank,'reading'));
+  const selected = {build:version,study:'macd'};
+  const result = await call(selected);
+  assert.equal(result.status,200);
+  const data = await result.json();
+  assert.equal(data.build,version); assert.equal(data.horizon,'1M');
+  assert.equal(data.study,'macd'); assert.equal(data.asset,root.asset); assert.equal(data.frame,'D');
+  assert.deepEqual(data.dates,root.bars.D.slice(250).map(r=>r[0]));
+  assert.deepEqual(data.reading,reading.slice(250));
+  assert.deepEqual(data.lines.signal,tape.lines.signal.slice(250));
+  assert.deepEqual(data.events.cross,[0,44]);
+  assert.ok(!Object.hasOwn(data,'bars') && !Object.hasOwn(data,'other'));
+  assert.equal((await call({build:version,study:'unknown'})).status,400);
+  assert.equal((await call(selected)).status,200);
+  state.deskStatus=403;
+  assert.equal((await call(selected)).status,403);
+  agent.assertNoPendingInterceptors();
+
+  const legacy = fixture();
+  assert.equal((await legacy.call()).status,200);
+  assert.equal((await legacy.call({study:'macd'})).status,409);
 });

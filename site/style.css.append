@@ -151,3 +151,26 @@
   .tc-quote { gap:0 .48rem; }
 }
 @media (max-height:520px) and (orientation:landscape) { .tc-expanded .tc-plot { height:57dvh; } }
+
+/* Studies share the candle chart's native time scale, including its lower pane. */
+.tc-chart { --tc-line-1:#2769a6; --tc-line-2:#af651c; --tc-line-3:#7353a6; --tc-line-4:#16816d; }
+:root[data-theme="dark"] .tc-chart { --tc-line-1:#72ade8; --tc-line-2:#f1b466; --tc-line-3:#b7a0ea; --tc-line-4:#60c5b1; }
+@media (prefers-color-scheme:dark) {
+  :root:not([data-theme="light"]) .tc-chart { --tc-line-1:#72ade8; --tc-line-2:#f1b466; --tc-line-3:#b7a0ea; --tc-line-4:#60c5b1; }
+}
+.tc-tools { position:relative; }
+.tc-study-picker > summary { display:flex; align-items:center; gap:.22rem; margin:0; padding:.25rem .65rem; min-height:36px; border:1px solid var(--line); border-radius:6px; color:var(--ink); font-size:.85rem; }
+.tc-study-picker[open] > summary { color:var(--accent); border-color:var(--accent); }
+.tc-study-list { position:absolute; z-index:4; inset-inline:0; top:calc(100% + 3px); max-height:min(57dvh,27rem); overflow-y:auto; overscroll-behavior:contain; padding:.45rem .6rem .65rem; border:1px solid var(--line); border-radius:8px; box-shadow:0 3px 14px rgb(0 0 0 / .13); background:var(--panel); }
+.tc-study-list fieldset { min-width:0; display:flex; flex-wrap:wrap; gap:.24rem; margin:.15rem 0 .45rem; border:0; padding:0; }
+.tc-study-list legend { padding:.2rem 0 .3rem; font-weight:600; font-size:.84rem; color:var(--muted); }
+.tc-study-list button { font-size:.81rem; padding:.24rem .5rem; }
+.tc-study-quote { max-height:7.5rem; overflow-y:auto; font: .76rem/1.4 var(--mono); color:var(--muted); }
+.tc-study-quote > div { display:flex; align-items:baseline; flex-wrap:wrap; gap:.1rem .6rem; margin-bottom:.3rem; }
+.tc-study-quote strong { color:var(--ink); }
+.tc-component,.tc-event { white-space:nowrap; }
+.tc-component::before { content:''; display:inline-block; vertical-align:middle; width:.65rem; height:2px; margin-right:.25rem; background:var(--tc-swatch); }
+.tc-event { color:var(--accent); }
+.tc-study-status { font-size:.81rem; color:var(--muted); }
+.tc-study-status button { min-height:28px; margin:.1rem 0; padding:.1rem .45rem; }
+.tc-inline:not([data-tc-pane=""]) .tc-plot { min-height:280px; }

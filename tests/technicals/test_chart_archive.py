@@ -90,3 +90,41 @@ class ChartArchiveTests(TestCase):
                 with self.assertRaises(ValueError):
                     charts.upload(public, output)
                 self.assertTrue(all(call.args[0]["op"] != "activate" for call in send.call_args_list))
+
+
+    def test_study_parts_are_staged_by_digest_before_activation(self):
+        with TemporaryDirectory() as directory:
+            public, output = (Path(directory) / p for p in ("public", "private"))
+            public.mkdir()
+            build, snapshot = "a" * 20, "2026-12-04T20:00:00+00:00"
+            release = output / build
+            (release / "parts").mkdir(parents=True)
+            assets = sorted(charts.feeds.assets())
+            index = {"schema": 1, "build_id": build, "snapshot_utc": snapshot, "assets": [{"id": a} for a in assets]}
+            (public / "indicators.json").write_text(json.dumps(index))
+            body = b"generated study fixture"
+            fingerprint = charts.digest(body)
+            hashes, parts = {}, {}
+            for asset in assets:
+                encoded = gzip.compress(asset.encode())
+                (release / (asset + ".json.gz")).write_bytes(encoded)
+                hashes[asset] = charts.digest(encoded)
+                parts[asset] = [fingerprint]
+            study_file = release / "parts" / (fingerprint + ".gz")
+            study_file.write_bytes(body)
+            (release / "manifest.json").write_text(json.dumps({
+                "build": build, "snapshot": snapshot, "assets": hashes, "parts": parts,
+            }))
+            with mock.patch.object(charts, "oidc_token", return_value="fixture"), mock.patch.object(charts, "send") as send:
+                charts.upload(public, output)
+                self.assertEqual(len(send.call_args_list), len(assets) * 2 + 1)
+                self.assertEqual(send.call_args_list[-1].args[0]["op"], "activate")
+                self.assertEqual(json.loads(send.call_args_list[-1].args[2])["parts"], parts)
+                for asset in assets:
+                    ops = [call.args[0]["op"] for call in send.call_args_list if call.args[0].get("asset") == asset]
+                    self.assertEqual(ops, ["stage-study", "stage"])
+                study_file.write_bytes(b"corrupt")
+                send.reset_mock()
+                with self.assertRaisesRegex(ValueError, "Study object failed integrity"):
+                    charts.upload(public, output)
+                self.assertFalse(send.called)

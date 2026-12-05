@@ -78,3 +78,5 @@ No trade or theme data lives in this repository (it is public); it all sits in S
 
 The chart uses the vendored TradingView Lightweight Charts 5.3.0 (Apache-2.0, 62,346 bytes gzipped) for candlesticks, touch zoom and drag. Apache ECharts also supported both gestures at 368,202 bytes. uPlot needs extra candle and gesture code, and Plotly Finance panned without scaling in the pinch test.
 The daily Technicals job writes build-matched history to private Vercel Blob storage. A Vercel function reads the cache after checking access through the existing Supabase Auth and desk endpoints. The endpoint checks the desk session or an approved whole-dashboard share device before serving a requested window. The display-name gate alone cannot read chart history.
+
+Open the chart beside an asset in a study ranking or in Flagging today to see that study on its daily or weekly bars. Confluence and asset cards open with price only. The Studies picker adds price overlays and event markers, or an oscillator in a lower pane that shares the price chart’s time axis. The crosshair shows the A51 reading for the selected bar.

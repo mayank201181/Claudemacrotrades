@@ -199,6 +199,10 @@
         <div data-asset-chart></div><div class="ti-tallies">${totals}</div>${makeTable('ti-card-table',asset.id + ' studies',['Study','Daily','Weekly'],rows)}`;
     }
 
+    function chartOptions(asset) {
+      return {load:loadChart, build:index.build_id, owner:host, catalog:index.studies,
+        historyNote: frame => historyNote(asset, frame)};
+    }
     function body(html) {
       host.querySelector('[data-content]').innerHTML = html;
     }
@@ -243,8 +247,8 @@
         if (shard.schema !== 1 || shard[type] !== id || !shard.rows) throw Error('Incompatible shard');
         body(assetId ? assetCard(shard) : studyView(shard));
         if (assetId && window.MacroDeskCharts) {
-          disposeChart = window.MacroDeskCharts.mount(host.querySelector('[data-asset-chart]'), assets.get(assetId),
-            {load:loadChart, build:index.build_id, owner:host, historyNote: frame => historyNote(assets.get(id), frame)});
+          const asset = assets.get(assetId);
+          disposeChart = window.MacroDeskCharts.mount(host.querySelector('[data-asset-chart]'), asset, chartOptions(asset));
         }
       } catch (err) {
         cache.delete(path);
@@ -278,7 +282,10 @@
       const data = button.dataset;
       if ('chart' in data) {
         const asset = assets.get(data.chart);
-        if (asset) window.MacroDeskCharts?.open(asset, {load:loadChart, build:index.build_id, owner:host, trigger:button, historyNote: frame => historyNote(asset, frame)});
+        if (asset) {
+          const origin = !assetId && currentStudy ? {study:currentStudy, frame:tf} : {};
+          window.MacroDeskCharts?.open(asset, {...chartOptions(asset), ...origin, trigger:button});
+        }
         return;
       }
       if ('open' in data) { await openCard(data.open,data.open); return; }
