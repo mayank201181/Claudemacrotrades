@@ -13,7 +13,7 @@ import exchange_calendars as xc
 import numpy as np
 import pandas as pd
 from . import feeds as f
-from . import yield_feed
+from . import swap_calendar, swap_feed, yield_feed
 
 OHLC = f.OHLC
 CLOCKS = {
@@ -81,6 +81,8 @@ def exchange_calendar(name, year):
 
 
 def clock(s, now):
+    if s in swap_feed.CLOCKS:
+        return swap_calendar.fixing_clock(now, *swap_feed.CLOCKS[s])
     if s in yield_feed.BONDS:
         _, zone, hour = yield_feed.BONDS[s]
         minute = 0
@@ -125,6 +127,7 @@ WEEK_CALENDARS = {
     **{s: "CMES" for s in f.FUTURES if s != "BRENT"},
     "BRENT": "ICE",
     "DXY": "ICE",
+    "HUF5YIRS": "MNB_VIBER",
 }
 
 
@@ -132,6 +135,8 @@ WEEK_CALENDARS = {
 def scheduled_dates(name, first_year, last_year):
     first = pd.Timestamp(year=first_year, month=1, day=1) - pd.Timedelta(days=7)
     last = pd.Timestamp(year=last_year, month=12, day=31)
+    if name == "MNB_VIBER":
+        return swap_calendar.sessions(first, last)
     if name:
         try:
             return xc.get_calendar(name, start=first, end=last).sessions
@@ -299,14 +304,16 @@ def get(s, root, now, mode):
     reason = ""
     cat, name = f.assets()[s]
     target, week = clock(s, now)
-    fixing_only = s in f.ECB_CURVE or s in f.CASH_ENERGY or s in f.SLOPES
+    swap = s in swap_feed.SWAPS
+    fixing_only = swap or s in f.ECB_CURVE or s in f.CASH_ENERGY or s in f.SLOPES
     state_start = state_last = ""
     state_rows = 0
     try:
         if fixing_only:
             from .fixing_feed import get_closes
 
-            closes, src = get_closes(s, root, now, mode)
+            loader = swap_feed.get_closes if swap else get_closes
+            closes, src = loader(s, root, now, mode)
             daily = (
                 pd.to_numeric(closes, errors="coerce")
                 .rename("close")
@@ -415,8 +422,9 @@ def get(s, root, now, mode):
             (daily.index <= target) & (daily.index >= pd.Timestamp("2000-01-01"))
         ]
         if fixing_only:
+            sessions = swap_calendar.observed_sessions(daily.index) if swap else daily.index.weekday < 5
             d = (
-                daily.loc[np.isfinite(daily.close) & (daily.index.weekday < 5)]
+                daily.loc[np.isfinite(daily.close) & sessions]
                 .sort_index()
                 .rename_axis("date")
             )
@@ -460,7 +468,7 @@ def get(s, root, now, mode):
         # Track weekly eligibility independently of daily; holidays may end on Thursday.
         eligible = (
             str(week.date())
-            if d.index[-1] >= week - pd.Timedelta(days=3)
+            if swap or d.index[-1] >= week - pd.Timedelta(days=3)
             else str(
                 (
                     d.index[-1] - pd.Timedelta(days=(d.index[-1].weekday() - 4) % 7)
@@ -507,7 +515,9 @@ def get(s, root, now, mode):
             expected=str(target.date()),
             last_week=str(week.date()),
         )
-    if s in yield_feed.BONDS:
+    if swap:
+        kind, unit = "par_swap_rate", "bp"
+    elif s in yield_feed.BONDS:
         kind, unit = "yield", "bp"
     elif s in f.SLOPES:
         kind, unit = "curve_spread", "bp"

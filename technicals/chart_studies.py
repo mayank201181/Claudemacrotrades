@@ -75,6 +75,10 @@ def build_chart_studies(frame, timeframe):
             lines["lower"] = _levels(components["lo" + period].shift())
         else:
             lines = {name: _levels(components[name]) for name in LINES[study]}
+        if study == "keltner":
+            # A close-only EMA is available to the EMA study. The channel itself
+            # has no center to draw until its true-range bands are available.
+            lines["ema20"] = _levels(components["ema20"].where(components["atr10"].notna()))
         studies[study] = {
             "reading": _readings(tape.reading),
             "lines": lines,

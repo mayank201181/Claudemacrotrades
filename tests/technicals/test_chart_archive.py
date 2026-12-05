@@ -11,6 +11,10 @@ from technicals import chart_archive as charts
 
 
 class ChartArchiveTests(TestCase):
+    def test_server_manifest_allowlist_matches_the_data_catalogue(self):
+        path = Path(__file__).resolve().parents[2] / "site" / "lib" / "chart-assets.json"
+        self.assertEqual(json.loads(path.read_text()), sorted(charts.feeds.assets()))
+
     def test_export_refuses_real_checkouts_including_data_only_branches(self):
         with TemporaryDirectory() as directory:
             base = Path(directory)
@@ -81,8 +85,8 @@ class ChartArchiveTests(TestCase):
                 (generation / (asset + ".json.gz")).write_bytes(body)
             (generation / "manifest.json").write_text(json.dumps({"build": build, "snapshot": snapshot, "assets": hashes}))
             with mock.patch.object(charts, "oidc_token", return_value="fixture"), mock.patch.object(charts, "send") as send:
-                self.assertEqual(charts.upload(public, output)["assets"], 129)
-                self.assertEqual(send.call_count, 130)
+                self.assertEqual(charts.upload(public, output)["assets"], len(assets))
+                self.assertEqual(send.call_count, len(assets) + 1)
                 self.assertEqual(send.call_args_list[-1].args[0]["op"], "activate")
                 self.assertEqual(json.loads(send.call_args_list[-1].args[2]), {"assets": hashes})
                 send.reset_mock()

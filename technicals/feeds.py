@@ -10,6 +10,7 @@ from datetime import timezone, datetime, timedelta
 import pandas as pd
 from hybrid import collect, market_sources, transport
 from vol import source_bars
+from .swap_feed import SWAPS
 
 UTC = timezone.utc
 OHLC = ["open", "high", "low", "close"]
@@ -52,6 +53,8 @@ def assets():
     )
     for symbol, source in CASH_ENERGY.items():
         inv[symbol] = dict(name=source[0], asset_class="commodities")
+    for symbol, name in SWAPS.items():
+        inv[symbol] = dict(name=name, asset_class="rates")
     out = {}
     for s, i in inv.items():
         g = i["asset_class"]

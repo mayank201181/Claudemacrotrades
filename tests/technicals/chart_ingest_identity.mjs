@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {createHash} from 'node:crypto';
-import {ArchiveInputError, verifyReceipts} from '../../site/lib/chart-store.mjs';
+import {ArchiveInputError, canonicalManifest, verifyReceipts} from '../../site/lib/chart-store.mjs';
+import chartAssets from '../../site/lib/chart-assets.json' with {type:'json'};
 import {matchesWorkflow} from '../../site/api/technicals/chart-ingest.mjs';
 
 const repo = 'mayank201181/Claudemacrotrades';
@@ -42,4 +43,16 @@ test('activation requires the root and its exact set of private study groups in 
   assert.throws(() => verifyReceipts({assets:manifest.assets},receipts),ArchiveInputError);
   verifyReceipts({assets:manifest.assets},new Set(['CADSEK.' + root]));
   assert.throws(() => verifyReceipts({assets:{CADSEK:groups[0]}},receipts),ArchiveInputError);
+});
+
+test('activation requires every configured symbol including the five-year swap', () => {
+  const build = 'a'.repeat(20), snapshot = '2026-12-05T00:00:00Z', digest = 'b'.repeat(64);
+  const assets = Object.fromEntries(chartAssets.map(asset => [asset,digest]));
+  assert.deepEqual(canonicalManifest(build,snapshot,assets).assets, assets);
+  for (const omitted of ['HUF5YIRS','CADSEK']) {
+    const incomplete = {...assets};
+    delete incomplete[omitted];
+    assert.throws(() => canonicalManifest(build,snapshot,incomplete),ArchiveInputError);
+    assert.throws(() => canonicalManifest(build,snapshot,{...incomplete,FOREIGN:digest}),ArchiveInputError);
+  }
 });
