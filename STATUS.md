@@ -1160,7 +1160,13 @@ a compliance view). Details in `docs/history.md`.
     (`scripts/macro_sleeve/base_rate.sql`: per asset, direction and trend state, share of 2018-on starts where +6 ATR(20)
     printed before -3 ATR(20) within 75 sessions; 152 cells, base_p 10-60%), moved at most 10 points with named reasons;
     gate raw EV > 0 (R52). No-chase (ext beyond 2 ATR) becomes a PENDING LIMIT 1 ATR back, valid 10 sessions. CHECK the
-    Sun 6 Dec file: base line on every TESTED row. Both old and new tasks have no model set (project default), as before.
+    Sun 6 Dec file: base line on every TESTED row.
+    5 DEC CHECK (his ask: are Fable and Opus failing to produce trades?): no broken step found; figures in the private
+    project note trades_dried_up_2dec2026.md. Most leans die because the stated p sits below the random-walk p0 (2 ATR
+    stops, nearby targets); closed-card calibration does not support raising p. Leaks already fixed from Sun 6 / Mon 7 Dec:
+    NO-CHASE misses -> R60; Yahoo failures -> R56; unread inputs (hybrid, Countries, Vol, Astra base rates, analogs,
+    Gemini feeds) -> R55/R58/R59/R62/R64. R09 crowd haircut kept (his rule). CHECK Mon 7-Tue 8 Dec: desk pack footer
+    and R60 fills in both editions. Both old and new tasks have no model set (project default), as before.
 
 40. **Technicals tab, built by Astra A49 (3-4 Dec; owner's ask, thread "Build a Technicals tab with Astra").** Prompt
     `astra_tasks/A49` (project files); chat https://chatgpt.com/c/6b1192b9-ac48-83ec-be08-2a615834aac7. Package
