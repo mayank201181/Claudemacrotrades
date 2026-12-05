@@ -41,18 +41,36 @@ async function readRequest(req) {
   }
 }
 
-export function selectWindow(shard, envelope, frame, requested) {
+function windowSelection(shard, frame, requested) {
   const options = shard.available[frame];
   const eligible = HORIZONS.indexOf(requested);
   const horizon = options.includes(requested) ? requested
     : HORIZONS.slice(0, eligible + 1).reverse().find(h => options.includes(h)) || options[0] || null;
   const [index, visibleFrom] = horizon ? shard.starts[frame][horizon] : [0, null];
+  return {horizon, index, visibleFrom};
+}
+
+export function selectWindow(shard, envelope, frame, requested) {
+  const {horizon, index, visibleFrom} = windowSelection(shard, frame, requested);
   return {
     asset: shard.asset, name: shard.name, unit: shard.unit, barType: shard.barType,
     frame, horizon, asOf: envelope.snapshot, build: envelope.build,
     status: shard.status[frame], available: shard.available, visibleFrom,
     bars: horizon ? shard.bars[frame].slice(Math.max(0, index - 199)) : [],
   };
+}
+
+// Studies were seeded on the entire native history during the private export.
+export function selectStudyWindow(shard, envelope, frame, requested, study, tape) {
+  const {horizon, index} = windowSelection(shard, frame, requested);
+  const bars = shard.bars[frame];
+  if (tape.reading.length !== bars.length) throw new Error('Chart study length mismatch');
+  const dates = horizon ? bars.slice(index).map(bar => bar[0]) : [];
+  const cut = values => horizon ? values.slice(index) : [];
+  const lines = Object.fromEntries(Object.entries(tape.lines).map(([id,values]) => [id,cut(values)]));
+  const events = Object.fromEntries(Object.entries(tape.events).map(([flag,positions]) =>
+    [flag,horizon ? positions.filter(i => i >= index).map(i => i-index) : []]));
+  return {asset:shard.asset, frame, horizon, build:envelope.build, study, dates, reading:cut(tape.reading), lines, events};
 }
 
 // The existing feed-index RPC checks desk membership before looking up the family.
@@ -123,13 +141,22 @@ export function createHandler(authorize, loadShard) {
       if (typeof asset !== 'string' || !/^[A-Z0-9_]{1,32}$/.test(asset) || typeof build !== 'string' ||
           !/^[a-f0-9]{20}$/.test(build) || !['D','W'].includes(frame) || ![...HORIZONS,'ALL'].includes(horizon))
         return reply(400, {error:'Invalid chart selection.'});
-      const data = await loadShard(build, asset);
+      const {study} = q;
+      if (study !== undefined && (typeof study !== 'string' || !/^[a-z][a-z0-9]{0,31}$/.test(study)))
+        return reply(400, {error:'Invalid chart study.'});
+      const data = await loadShard(build, asset, study, frame);
       if (!data) return reply(409, {error:'History is unavailable for this indicator snapshot.'});
       if (data.build !== build || data.shard.asset !== asset) throw Error('Inconsistent chart archive');
       const gzip = (req.headers.get('accept-encoding') || '').split(',').some(t => {
         const [name, quality = ''] = t.trim().toLowerCase().split(';');
         return name === 'gzip' && !/^\s*q=0(?:\.0*)?\s*$/.test(quality);
       });
+      if (study) {
+        if (!data.shard.studyParts) return reply(409, {error:'Studies are unavailable for this indicator snapshot.'});
+        if (!Object.hasOwn(data.shard.studyParts[frame],study)) return reply(400, {error:'Unknown chart study.'});
+        if (!data.studyData) throw new Error('Missing private study data');
+        return chartReply(selectStudyWindow(data.shard,data,frame,horizon,study,data.studyData), gzip);
+      }
       return chartReply(selectWindow(data.shard, data, frame, horizon), gzip);
     } catch {
       return reply(503, {error:'The private chart service is temporarily unavailable.'});

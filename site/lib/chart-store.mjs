@@ -73,32 +73,78 @@ function decode(bytes) {
   return JSON.parse(gunzipSync(bytes, {maxOutputLength:3_000_000}).toString('utf8'));
 }
 
-export async function stageShard(build, snapshot, asset, compressed, expectedHash = null) {
+const record = x => x !== null && typeof x === 'object' && !Array.isArray(x);
+const unique = values => [...new Set(values)].sort();
+const studyId = /^[a-z][a-z0-9]{0,31}$/;
+function rootReceipt(asset, rootHash, hashes) {
+  return hashes.length ? asset + '.' + sha(hashes.join(',')).slice(0,32) + '.' + rootHash : asset + '.' + rootHash;
+}
+function studyHashes(shard) {
+  if (shard.studyParts === undefined) return []; // Prior A52 release.
+  const groups = ['D','W'].map(f => shard.studyParts?.[f]);
+  requireInput(groups.every(g => record(g) && Object.keys(g).length > 0 &&
+    Object.entries(g).every(([study,h]) => studyId.test(study) && typeof h === 'string' && hashPattern.test(h))));
+  requireInput(Object.keys(groups[0]).sort().join(',') === Object.keys(groups[1]).sort().join(','));
+  return unique(groups.flatMap(g => Object.values(g)));
+}
+
+export async function stageShard(build, snapshot, asset, compressed, expectedHash = null, isStudy = false) {
   checkRelease(build, snapshot);
   requireInput(typeof asset === 'string' && assetPattern.test(asset));
   const bytes = Buffer.from(compressed);
   requireInput(bytes.length >= 16 && bytes.length <= 1_500_000);
   let shard;
   try { shard = decode(bytes); } catch { throw new ArchiveInputError('Unusable chart archive'); }
-  requireInput(shard.asset === asset && ['D','W'].every(f =>
-    Array.isArray(shard.bars?.[f]) && Array.isArray(shard.available?.[f]) && shard.starts?.[f]));
+  requireInput(shard.asset === asset);
+  if (isStudy) {
+    requireInput(['D','W'].includes(shard.frame) && record(shard.studies) && Object.keys(shard.studies).length > 0);
+    for (const [id, tape] of Object.entries(shard.studies)) {
+      requireInput(studyId.test(id) && Array.isArray(tape?.reading) && record(tape.lines) && record(tape.events));
+      const n = tape.reading.length;
+      requireInput(Object.values(tape.lines).every(v => Array.isArray(v) && v.length === n));
+      requireInput(Object.values(tape.events).every(v => Array.isArray(v) &&
+        v.every((i,j) => Number.isInteger(i) && i >= 0 && i < n && (!j || i > v[j-1]))));
+    }
+  } else {
+    requireInput(['D','W'].every(f => Array.isArray(shard.bars?.[f]) && Array.isArray(shard.available?.[f]) && shard.starts?.[f]));
+  }
   const hash = sha(bytes);
   requireInput(expectedHash === null || expectedHash === hash);
+  const receipt = isStudy ? asset + '.study.' + hash : rootReceipt(asset,hash,studyHashes(shard));
   await immutable(objectPath(hash), bytes, 'application/octet-stream');
-  await immutable(stagingPath(build,snapshot) + asset + '.' + hash, Buffer.from(snapshot), 'text/plain');
+  await immutable(stagingPath(build,snapshot) + receipt, Buffer.from(snapshot), 'text/plain');
   return hash;
 }
 
-function canonicalManifest(build, snapshot, assets) {
+function canonicalManifest(build, snapshot, assets, parts) {
   requireInput(assets && typeof assets === 'object' && !Array.isArray(assets));
   const pairs = Object.entries(assets).sort(([a],[b]) => a < b ? -1 : a > b ? 1 : 0);
   requireInput(pairs.length === 129 && pairs.every(([asset,hash]) => assetPattern.test(asset) && typeof hash === 'string' && hashPattern.test(hash)));
-  return {build,snapshot,assets:Object.fromEntries(pairs)};
+  const manifest = {build,snapshot,assets:Object.fromEntries(pairs)};
+  if (parts !== undefined) {
+    requireInput(record(parts) && Object.keys(parts).length === pairs.length);
+    manifest.parts = Object.fromEntries(pairs.map(([asset]) => {
+      const group = parts[asset];
+      requireInput(Array.isArray(group) && group.length > 0 && group.length <= 64 &&
+        group.every(h => typeof h === 'string' && hashPattern.test(h)) && new Set(group).size === group.length);
+      return [asset,[...group].sort()];
+    }));
+  }
+  return manifest;
 }
 
-export async function activateRelease(build, snapshot, assets) {
+// Bind the exact set of private groups referenced by each root to its staging
+// receipt. Objects reused from previous releases still require this build's receipt.
+export function verifyReceipts(manifest, receipts) {
+  requireInput(Object.entries(manifest.assets).every(([id,digest]) => {
+    const hashes = manifest.parts?.[id] || [];
+    return receipts.has(rootReceipt(id,digest,hashes)) && hashes.every(h => receipts.has(id + '.study.' + h));
+  }));
+}
+
+export async function activateRelease(build, snapshot, assets, parts) {
   checkRelease(build, snapshot);
-  const manifest = canonicalManifest(build, snapshot, assets);
+  const manifest = canonicalManifest(build, snapshot, assets, parts);
   const payload = Buffer.from(JSON.stringify(manifest));
   const destination = manifestPath(build);
   const old = await bytesAt(destination);
@@ -108,7 +154,7 @@ export async function activateRelease(build, snapshot, assets) {
   }
   const directory = stagingPath(build,snapshot);
   const receipts = new Set((await entries(directory)).map(r => r.pathname.slice(directory.length)));
-  requireInput(Object.entries(manifest.assets).every(([id,digest]) => receipts.has(id + '.' + digest)));
+  verifyReceipts(manifest,receipts);
   await immutable(destination, payload, 'application/json');
 }
 
@@ -128,6 +174,7 @@ export async function pruneArchive() {
   for (const [i, {blob,manifest}] of manifests.entries()) {
     if (i < 2 || +new Date(blob.uploadedAt) > cutoff) {
       for (const hash of Object.values(manifest.assets)) keep.add(hash);
+      for (const group of Object.values(manifest.parts || {})) for (const hash of group) keep.add(hash);
     } else expired.push(blob.url);
   }
   for (const receipt of await entries(staging)) {
@@ -143,13 +190,19 @@ export async function pruneArchive() {
 }
 
 // Only call after the app's session has been checked for this request.
-const manifests = new Map(), decoded = new Map();
+const manifests = new Map(), decoded = new Map(), studyGroups = new Map();
 function cache(map, key, value, limit) {
   if (map.size >= limit) map.delete(map.keys().next().value);
   map.set(key, value);
   return value;
 }
-export async function loadShard(build, asset) {
+async function loadObject(digest, cacheMap, limit) {
+  if (cacheMap.has(digest)) return cacheMap.get(digest);
+  const raw = await bytesAt(objectPath(digest));
+  if (!raw || sha(raw) !== digest) throw new Error('Chart archive integrity check failed');
+  return cache(cacheMap,digest,decode(raw),limit);
+}
+export async function loadShard(build, asset, study, frame) {
   if (!buildPattern.test(build) || !assetPattern.test(asset)) return null;
   let manifest = manifests.get(build);
   if (!manifest) {
@@ -161,13 +214,18 @@ export async function loadShard(build, asset) {
   }
   const digest = manifest.assets[asset];
   if (!hashPattern.test(digest)) return null;
-  let shard = decoded.get(digest);
-  if (!shard) {
-    const raw = await bytesAt(objectPath(digest));
-    if (!raw || sha(raw) !== digest) throw new Error('Chart archive integrity check failed');
-    shard = decode(raw);
-    if (shard.asset !== asset) throw new Error('Chart archive asset mismatch');
-    cache(decoded, digest, shard, 10);
+  const shard = await loadObject(digest,decoded,10);
+  if (shard.asset !== asset) throw new Error('Chart archive asset mismatch');
+  const result = {build,snapshot:manifest.snapshot,shard};
+  if (study) {
+    const refs = shard.studyParts?.[frame];
+    if (!refs || !Object.hasOwn(refs,study)) return result;
+    const part = refs[study];
+    if (!manifest.parts?.[asset]?.includes(part)) throw new Error('Unlisted chart study group');
+    const group = await loadObject(part,studyGroups,6);
+    if (group.asset !== asset || group.frame !== frame || !Object.hasOwn(group.studies,study))
+      throw new Error('Chart study identity mismatch');
+    result.studyData = group.studies[study];
   }
-  return {build,snapshot:manifest.snapshot,shard};
+  return result;
 }

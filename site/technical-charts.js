@@ -40,46 +40,38 @@
     return el;
   }
 
-  // A51 Bollinger uses population dispersion, and its cloud at t was calculated at t−26.
-  // The source prepends up to 199 native bars to each visible selection for these windows.
-  function overlayValues(rows, first, kind) {
-    const values = [];
-    function mean(end, n) {
-      if (end + 1 < n) return null;
-      let sum = 0;
-      for (let i = end + 1 - n; i <= end; i++) sum += rows[i][4];
-      return sum / n;
-    }
+  // Legacy releases have candles and warm-up bars but no saved A51 readings.
+  // Keep the original finite-window overlays available while authoritative
+  // readings load. The unobserved A51 reading remains null.
+  function candleBands(id, bars, first) {
+    const dates = [], reading = [];
+    const lines = id === 'bollinger' ? {bb_lower:[], bb_mid:[], bb_upper:[]} :
+      {tenkan:[], kijun:[], cloud_a:[], cloud_b:[]};
     function midpoint(end, n) {
       if (end + 1 < n) return null;
       let high = -Infinity, low = Infinity;
       for (let i = end + 1 - n; i <= end; i++) {
-        if (!finite(rows[i][2]) || !finite(rows[i][3])) return null;
-        high = Math.max(high, rows[i][2]);
-        low = Math.min(low, rows[i][3]);
+        if (!finite(bars[i][2]) || !finite(bars[i][3])) return null;
+        high = Math.max(high, bars[i][2]); low = Math.min(low, bars[i][3]);
       }
       return (high + low) / 2;
     }
-    for (let i = first; i < rows.length; i++) {
-      const time = rows[i][0];
-      if (kind === 'ichimoku') {
-        const base = i - 26;
-        const fast = midpoint(base, 9), slow = midpoint(base, 26);
-        values.push({time, a: fast == null || slow == null ? null : (fast + slow) / 2, b: midpoint(base, 52)});
-      } else if (kind === 'bollinger') {
-        const mid = mean(i, 20);
-        let spread = null;
-        if (mid != null) {
-          let variance = 0;
-          for (let j = i - 19; j <= i; j++) variance += (rows[j][4] - mid) ** 2;
-          spread = 2 * Math.sqrt(variance / 20);
-        }
-        values.push({time, mid, hi: mid == null ? null : mid + spread, lo: mid == null ? null : mid - spread});
+    for (let i = first; i < bars.length; i++) {
+      dates.push(bars[i][0]); reading.push(null);
+      if (id === 'bollinger') {
+        const closes = i >= 19 ? bars.slice(i - 19, i + 1).map(row => row[4]) : [];
+        const mid = closes.length ? closes.reduce((sum,c) => sum + c, 0) / 20 : null;
+        const spread = mid == null ? null : 2 * Math.sqrt(closes.reduce((sum,c) => sum + (c - mid) ** 2, 0) / 20);
+        lines.bb_mid.push(mid); lines.bb_lower.push(mid == null ? null : mid - spread);
+        lines.bb_upper.push(mid == null ? null : mid + spread);
       } else {
-        values.push({time, value:mean(i, kind === 'sma50' ? 50 : 200)});
+        const fast = midpoint(i - 26, 9), slow = midpoint(i - 26, 26);
+        lines.tenkan.push(midpoint(i, 9)); lines.kijun.push(midpoint(i, 26));
+        lines.cloud_a.push(fast == null || slow == null ? null : (fast + slow) / 2);
+        lines.cloud_b.push(midpoint(i - 26, 52));
       }
     }
-    return values;
+    return {dates, reading, lines, events:{}};
   }
 
   function cloudFill(points, scale, price, colors) {
@@ -132,13 +124,18 @@
   }
 
   function mount(host, asset, options = {}) {
+    const studies = window.MacroDeskChartStudies;
+    const catalog = new Map((options.catalog || []).map(study => [study.id, study]));
     const root = document.createElement('section');
     root.className = 'tc-chart ' + (host.closest('.tc-sheet') ? 'tc-expanded' : 'tc-inline');
     root.setAttribute('aria-label', 'Price chart for ' + asset.id);
     root.innerHTML = '<div class="tc-tools"><div data-frames role="group" aria-label="Candle interval"></div>' +
+      '<details class="tc-study-picker"><summary>Studies</summary><div class="tc-study-list" role="group" aria-label="Chart studies"></div></details>' +
       '<button type="button" data-tc-reset>Reset zoom</button></div>' +
       '<div class="tc-horizons" role="group" aria-label="Chart horizon"></div>' +
       '<div class="tc-quote" aria-label="Selected observation"></div>' +
+      '<div class="tc-study-quote" aria-label="Selected study readings"></div>' +
+      '<div class="tc-study-status" role="status" hidden></div>' +
       '<div class="tc-stage"><div class="tc-plot" aria-label="Interactive chart"></div><div class="tc-message" role="status"></div></div>' +
       '<div class="tc-meta"><span class="tc-window"></span><span class="tc-unit"></span></div>' +
       '<div class="tc-overlay" role="group" aria-label="Chart overlays"></div>' +
@@ -147,8 +144,13 @@
     host.replaceChildren(root);
     const find = s => root.querySelector(s);
     const plot = find('.tc-plot'), quote = find('.tc-quote'), message = find('.tc-message');
-    let frame = 'D', horizon = '6M', feed, chart, base, api, first = 0, lineMode = false, mixed;
-    let request = 0, controller, disposed = false, dates = [], selected = new Set(), overlays = new Map();
+    let frame = options.frame === 'W' ? 'W' : 'D', horizon = '6M', feed, chart, base, api, first = 0, lineMode = false, mixed;
+    let request = 0, controller, disposed = false, dates = [], studyChart, overlays = new Map();
+    const selected = new Set(studies.has(options.study) ? [options.study] : []);
+    const loaded = new Map(), pending = new Map(), errors = new Set(), localBands = new Set();
+    const load = options.load || (q => window.MacroDeskChartData.load(q.asset,q.frame,q.horizon,q.signal,q.build,q.study));
+    const picker = find('.tc-study-picker'), studyQuote = find('.tc-study-quote'), studyStatus = find('.tc-study-status');
+    studies.populatePicker(find('.tc-study-list'));
     let unsubscribeRange, unsubscribeCrosshair, lastReadout = null, precision = 2;
     const frames = find('[data-frames]'), horizons = find('.tc-horizons'), overlayGroup = find('.tc-overlay');
     const reset = find('[data-tc-reset]');
@@ -160,6 +162,17 @@
       item.append(label + ' ', n);
       return {item,n};
     });
+    function showStudyQuote() {
+      if (!lastReadout || !studyChart) return;
+      const date = lastReadout[0];
+      studyChart.readout(studyQuote,date);
+      for (const [id, overlay] of overlays) {
+        const row = document.createElement('div'), name = document.createElement('strong');
+        const value = overlay.values.get(date);
+        name.textContent = OVERLAYS[id] + ' · ' + (finite(value) ? value.toFixed(precision) : '—');
+        row.dataset.quoteStudy = id; row.append(name); studyQuote.append(row);
+      }
+    }
     function showQuote(row) {
       if (!row || lastReadout === row) return;
       lastReadout = row;
@@ -170,6 +183,7 @@
         n.title = finite(value) ? String(value) : '';
       });
       if (quote.firstChild !== quoteEl) quote.replaceChildren(quoteEl, ...quoteNums.map(c => c.item));
+      showStudyQuote();
     }
     function updateControls() {
       const available = feed?.available;
@@ -185,9 +199,31 @@
         button(h === 'ALL' ? 'All' : h, 'tcHorizon', h, h === horizon)));
       overlayGroup.replaceChildren(...Object.entries(OVERLAYS).map(([k, label]) => {
         const b = button(label, 'tcOverlay', k, selected.has(k));
-        b.disabled = !chart || (k === 'ichimoku' && lineMode); return b;
+        b.disabled = !chart; return b;
       }));
+      updateStudyControls();
       reset.disabled = !chart;
+    }
+
+    function updateStudyControls() {
+      for (const b of picker.querySelectorAll('[data-tc-study]')) {
+        b.setAttribute('aria-pressed',String(selected.has(b.dataset.tcStudy)));
+        b.disabled = !chart;
+      }
+      for (const b of overlayGroup.children) b.setAttribute('aria-pressed',String(selected.has(b.dataset.tcOverlay)));
+      picker.querySelector('summary').textContent = selected.size ? 'Studies (' + selected.size + ')' : 'Studies';
+      root.dataset.tcPane = Array.from(selected).find(studies.isLower) || '';
+      root.dataset.studiesReady = String(Boolean(chart) && !pending.size && !errors.size);
+      studyStatus.replaceChildren();
+      if (errors.size) {
+        const names = Array.from(errors, studies.label).join(', ');
+        const note = Array.from(errors).some(id => localBands.has(id)) ? ' Candle-based bands shown.' : '';
+        studyStatus.append(names + ' study history unavailable.' + note + ' ', button('Retry','tcStudyRetry',''));
+      } else if (pending.size) {
+        studyStatus.textContent = 'Loading ' + Array.from(pending.keys(), studies.label).join(', ') + '…';
+      }
+      studyStatus.hidden = !studyStatus.hasChildNodes();
+      showStudyQuote();
     }
     function clearChart() {
       if (chart) {
@@ -195,8 +231,10 @@
         if (unsubscribeCrosshair) chart.unsubscribeCrosshairMove(unsubscribeCrosshair);
         chart.remove();
       }
-      chart = base = undefined; unsubscribeRange = unsubscribeCrosshair = undefined;
-      overlays = new Map(); dates = []; quote.replaceChildren(); lastReadout = null;
+      chart = base = studyChart = undefined; unsubscribeRange = unsubscribeCrosshair = undefined;
+      for (const c of pending.values()) c.abort();
+      pending.clear(); loaded.clear(); errors.clear(); localBands.clear();
+      overlays = new Map(); dates = []; quote.replaceChildren(); studyQuote.replaceChildren(); lastReadout = null;
       find('.tc-window').textContent = ''; find('.tc-unit').textContent = '';
     }
     function textStatus(text, action) {
@@ -215,29 +253,65 @@
       if (lineMode) base.applyOptions({color:color('accent')});
       else base.applyOptions({upColor:color('pos'),downColor:color('neg'),wickUpColor:color('pos'),wickDownColor:color('neg')});
       if (mixed) mixed.applyOptions({color:color('accent')});
+      studyChart?.theme();
+      showStudyQuote();
     }
-    function toggleOverlay(kind, enable) {
-      if (!enable) {
-        const old = overlays.get(kind);
-        if (old?.primitive) base.detachPrimitive(old.primitive);
-        old?.lines.forEach(line => chart.removeSeries(line));
-        overlays.delete(kind); return;
+    // The two standalone A52 SMA toggles only need the existing 199-bar candle
+    // warm-up. A51 study selections always use the engine's full-history result.
+    function standalone(id) { return id === 'sma50' || id === 'sma200'; }
+    function addStandalone(id) {
+      const n = id === 'sma50' ? 50 : 200, rows = feed.bars;
+      const series = chart.addSeries(api.LineSeries, {color:id === 'sma50' ? '#b77e2b' : '#9878bc',
+        lineWidth:1, priceLineVisible:false, lastValueVisible:false, crosshairMarkerVisible:false,
+        priceFormat:priceFormat(rows, feed.unit, asset.group)});
+      let sum = 0;
+      const points = [];
+      for (let i = 0; i < rows.length; i++) {
+        sum += rows[i][4];
+        if (i >= n) sum -= rows[i - n][4];
+        if (i >= first) points.push(i + 1 < n ? {time:rows[i][0]} : {time:rows[i][0],value:sum / n});
       }
-      const points = overlayValues(feed.bars, first, kind);
-      const entry = {lines:[]};
-      const fields = kind === 'ichimoku' ? [['a','#278c74'],['b','#b96c68']] :
-        kind === 'bollinger' ? [['hi','#647ab4'],['mid','#818ca7'],['lo','#647ab4']] :
-        [['value',kind === 'sma50' ? '#ba7c26' : '#8a70ba']];
-      fields.forEach(([field, tint]) => {
-        const series = chart.addSeries(api.LineSeries, {color:tint,lineWidth:1,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false,priceFormat:priceFormat(feed.bars, feed.unit, asset.group)});
-        series.setData(points.map(p => p[field] == null ? {time:p.time} : {time:p.time,value:p[field]}));
-        entry.lines.push(series);
-      });
-      if (kind === 'ichimoku') {
-        entry.primitive = cloudFill(points, chart.timeScale(), base, ['rgba(206,89,84,.19)','rgba(39,151,115,.20)']);
-        base.attachPrimitive(entry.primitive);
+      series.setData(points); overlays.set(id,{series, values:new Map(points.map(p => [p.time, p.value]))});
+    }
+    async function addStudy(id) {
+      if (standalone(id)) { addStandalone(id); return; }
+      const c = new AbortController();
+      pending.set(id,c); errors.delete(id); updateStudyControls();
+      try {
+        if ((id === 'bollinger' || id === 'ichimoku') && !loaded.has(id) && !localBands.has(id)) {
+          studyChart.add(id, candleBands(id, feed.bars, first));
+          localBands.add(id);
+          showStudyQuote();
+        }
+        const data = loaded.get(id) || await load({asset:asset.id, frame, horizon,
+          build:options.build, study:id, signal:c.signal});
+        if (c.signal.aborted || pending.get(id) !== c) return;
+        if (data.asset !== asset.id || data.frame !== frame || data.horizon !== horizon ||
+            data.build !== options.build || data.study !== id) throw Error('Mismatched study response');
+        if (localBands.delete(id)) studyChart.remove(id);
+        studyChart.add(id, data);
+        loaded.set(id, data);
+      } catch (err) {
+        if (c.signal.aborted) return;
+        if (!localBands.has(id)) studyChart?.remove(id);
+        loaded.delete(id); errors.add(id);
+      } finally {
+        if (pending.get(id) === c) { pending.delete(id); updateStudyControls(); }
       }
-      overlays.set(kind,entry);
+    }
+    function removeStudy(id) {
+      selected.delete(id); errors.delete(id); localBands.delete(id);
+      pending.get(id)?.abort(); pending.delete(id);
+      if (overlays.has(id)) { chart.removeSeries(overlays.get(id).series); overlays.delete(id); }
+      else studyChart?.remove(id);
+    }
+    function selectStudy(id) {
+      if (selected.has(id)) removeStudy(id);
+      else {
+        if (studies.isLower(id)) for (const other of selected) if (studies.isLower(other)) removeStudy(other);
+        selected.add(id); addStudy(id);
+      }
+      updateStudyControls();
     }
     function show(data) {
       clearChart();
@@ -254,7 +328,6 @@
       dates = visible.map(row => row[0]);
       const candle = row => row.slice(1,4).every(finite);
       lineMode = !visible.some(candle);
-      if (lineMode) selected.delete('ichimoku');
       const format = priceFormat(bars, data.unit, asset.group);
       precision = format.precision;
       chart = api.createChart(plot,{
@@ -276,8 +349,10 @@
         mixed = chart.addSeries(api.LineSeries,{...style,lineVisible:false,pointMarkersVisible:true,pointMarkersRadius:2,lastValueVisible:false});
         mixed.setData(visible.map(row => candle(row) ? {time:row[0]} : {time:row[0],value:row[4]}));
       }
+      studyChart = studies.renderer(chart, api, base, dates, format, catalog, color, cloudFill,
+        i => mixed && !candle(visible[i]) ? mixed : base);
       onTheme();
-      selected.forEach(k => toggleOverlay(k,true));
+      selected.forEach(addStudy);
       const rowsByDate = new Map(visible.map(row => [row[0],row]));
       unsubscribeCrosshair = e => showQuote(rowsByDate.get(iso(e.time)) || visible.at(-1));
       chart.subscribeCrosshairMove(unsubscribeCrosshair);
@@ -300,7 +375,6 @@
       clearChart(); root.dataset.state = 'loading'; textStatus('Loading chart…'); updateControls();
       try {
         const query = {asset:asset.id,frame,horizon,build:options.build,signal:controller.signal};
-        const load = options.load || (q => window.MacroDeskChartData.load(q.asset,q.frame,q.horizon,q.signal,q.build));
         const [kit,data] = await Promise.all([library(),load(query)]);
         if (disposed || sequence !== request) return;
         api = kit;
@@ -324,18 +398,26 @@
       if (!b || b.disabled) return;
       event.stopPropagation();
       if (b.hasAttribute('data-tc-reset')) {
-        chart?.priceScale('right').applyOptions({autoScale:true}); chart?.timeScale().fitContent();
+        chart?.panes().forEach(p => p.priceScale('right').applyOptions({autoScale:true}));
+        chart?.timeScale().fitContent();
       } else if (b.dataset.tcFrame) {
         if (frame !== b.dataset.tcFrame) { frame = b.dataset.tcFrame; refresh(); }
       } else if (b.dataset.tcHorizon) {
         if (horizon !== b.dataset.tcHorizon) { horizon = b.dataset.tcHorizon; refresh(); }
-      } else if (b.dataset.tcOverlay) {
-        const kind = b.dataset.tcOverlay, enable = !selected.has(kind);
-        if (enable) selected.add(kind); else selected.delete(kind);
-        toggleOverlay(kind,enable); b.setAttribute('aria-pressed', String(enable));
-      } else if (b.hasAttribute('data-tc-retry')) refresh();
+      } else if (b.dataset.tcStudy || b.dataset.tcOverlay) {
+        selectStudy(b.dataset.tcStudy || b.dataset.tcOverlay);
+        if (b.dataset.tcStudy) { picker.open = false; picker.querySelector('summary').focus({preventScroll:true}); }
+      } else if (b.hasAttribute('data-tc-study-retry')) Array.from(errors).forEach(addStudy);
+      else if (b.hasAttribute('data-tc-retry')) refresh();
       else if (b.hasAttribute('data-tc-reload')) window.location.reload();
     });
+    root.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && picker.open) {
+        event.preventDefault(); event.stopPropagation(); picker.open = false;
+        picker.querySelector('summary').focus();
+      }
+    });
+    root.addEventListener('pointerdown', event => { if (!picker.contains(event.target)) picker.open = false; });
     const theme = new MutationObserver(onTheme);
     theme.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
     const preference = window.matchMedia('(prefers-color-scheme: dark)');

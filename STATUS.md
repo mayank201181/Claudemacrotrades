@@ -1212,7 +1212,9 @@ a compliance view). Details in `docs/history.md`.
     approved share device; anonymous POST returns 401 on production (checked). No OHLC on any public branch (guard
     rejects candles). The owner DENIED a destructive Supabase migration Astra asked for (card 5 Dec 14:28 SGT); no
     SQL was applied. Astra's own hosted signed-in check was skipped (it wanted a QA email identity, refused); the
-    owner's phone is the signed-in check. OPEN: owner opens one chart on the phone to confirm.
+    owner confirmed the signed-in charts work on his phone after the OIDC fix in PR #278.
+    A53 chart studies: charts opened from a study carry its indicator and timeframe. The study picker, event markers
+    and shared oscillator pane use build-matched private A51 history.
     STUDY CHIPS WRAP (owner, 5 Dec 12:15 SGT): the study chips no longer scroll sideways; short labels (SHORT map in
     site/technicals.js, full name as tooltip) in a wrapping grid, 5 rows at 390 px, D/W toggle on its own line above.
 

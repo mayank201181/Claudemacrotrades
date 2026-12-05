@@ -9,6 +9,7 @@ import math
 import os
 import re
 import tempfile
+import threading
 import time
 import zlib
 from concurrent.futures import ThreadPoolExecutor
@@ -22,6 +23,7 @@ import pandas as pd
 
 from . import feeds
 from .audit import audit_output
+from .chart_studies import build_chart_studies, validate_published_frame
 from .indicator_retention import spec_hash
 from .publish import load_frames
 from .yield_feed import BONDS
@@ -137,6 +139,49 @@ def make_shard(root, public, row, meta):
             "starts": starts, "bars": bars}
 
 
+def write_study_parts(directory, shard, row, cards):
+    """Partition by study, after computing full history on the exact archived bars.
+
+    A signed-in chart reads just the immutable group containing its selected
+    study. Keep each group comfortably inside the existing ingest size limit.
+    """
+    parts = set()
+    checked = 0
+    shard["studyParts"] = {"D": {}, "W": {}}
+    for timeframe, bars in shard["bars"].items():
+        frame = pd.DataFrame(bars, columns=("date", "open", "high", "low", "close")).set_index("date").astype(float)
+        frame.index = pd.to_datetime(frame.index)
+        asset = shard["asset"]
+        frame.attrs.update(asset=asset, asset_class="ETF" if asset == "TLT" else row["asset_class"])
+        tapes = build_chart_studies(frame, timeframe)
+        checked += validate_published_frame(tapes, cards, timeframe, asset)
+        group = {}
+        size = 0
+
+        def flush():
+            if not group:
+                return
+            content = json_bytes({"asset": asset, "frame": timeframe, "studies": group})
+            compressed = gzip.compress(content, compresslevel=6, mtime=0)
+            if len(content) > 3_000_000 or len(compressed) > 1_500_000:
+                raise ValueError(f"{asset} {timeframe}: study group exceeds ingest limit")
+            fingerprint = digest(compressed)
+            atomic_bytes(directory / (fingerprint + ".gz"), compressed)
+            parts.add(fingerprint)
+            for study in group:
+                shard["studyParts"][timeframe][study] = fingerprint
+
+        for study, tape in sorted(tapes.items()):
+            study_size = len(json_bytes(tape))
+            if size + study_size > 1_300_000:
+                flush()
+                group, size = {}, 0
+            group[study] = tape
+            size += study_size
+        flush()
+    return sorted(parts), checked
+
+
 def metadata(public):
     index = json.loads((public / "indicators.json").read_bytes())
     if index.get("schema") != 1 or not re.fullmatch(r"[a-f0-9]{20}", index.get("build_id", "")) or not index.get("snapshot_utc"):
@@ -160,17 +205,23 @@ def prepare(root, public, output):
     universe = set(feeds.assets())
     if len(universe) != 129 or len(source_rows) != len(universe) or len(index["assets"]) != len(universe) or set(sources) != universe or set(assets) != universe:
         raise ValueError("Chart release must match all 129 A51 assets")
-    manifest = {"build": build, "snapshot": index["snapshot_utc"], "assets": {}}
+    manifest = {"build": build, "snapshot": index["snapshot_utc"], "assets": {}, "parts": {}}
     with tempfile.TemporaryDirectory(dir=output) as scratch:
         stage = Path(scratch) / build
         stage.mkdir(mode=0o700)
+        (stage / "parts").mkdir()
         bytes_total = 0
+        cells_checked = 0
         for symbol, meta in sorted(assets.items()):
             shard = make_shard(root, public, sources[symbol], meta)
+            cards = json.loads((public / "indicator-assets" / (symbol + ".json")).read_bytes())["rows"]
+            manifest["parts"][symbol], checked = write_study_parts(stage / "parts", shard, sources[symbol], cards)
+            cells_checked += checked
             body = gzip.compress(json_bytes(shard), compresslevel=6, mtime=0)
             atomic_bytes(stage / (symbol + ".json.gz"), body)
             manifest["assets"][symbol] = digest(body)
             bytes_total += len(body)
+        bytes_total += sum(p.stat().st_size for p in (stage / "parts").iterdir())
         encoded = json_bytes(manifest)
         atomic_bytes(stage / "manifest.json", encoded)
         destination = output / build
@@ -179,11 +230,13 @@ def prepare(root, public, output):
         except OSError:
             if not destination.is_dir() or (destination / "manifest.json").read_bytes() != encoded:
                 raise
-            for symbol, expected in manifest["assets"].items():
-                path = destination / (symbol + ".json.gz")
+            files = [(Path(s + ".json.gz"), h) for s, h in manifest["assets"].items()]
+            files.extend((Path("parts") / (h + ".gz"), h) for group in manifest["parts"].values() for h in group)
+            for relative, expected in files:
+                path = destination / relative
                 if not path.is_file() or digest(path.read_bytes()) != expected:
-                    os.replace(stage / path.name, path)
-    return {"build": build, "assets": len(assets), "archive_bytes": bytes_total,
+                    os.replace(stage / relative, path)
+    return {"build": build, "assets": len(assets), "archive_bytes": bytes_total, "matched_published_cells": cells_checked,
             "export_seconds": round(time.monotonic() - started, 3)}
 
 
@@ -226,16 +279,38 @@ def upload(public, output):
     if (manifest["build"] != build or manifest["snapshot"] != index["snapshot_utc"] or
             set(hashes) != {a["id"] for a in index["assets"]} or set(hashes) != set(feeds.assets()) or len(hashes) != 129):
         raise ValueError("Refusing an incomplete or mismatched chart generation")
-    token = oidc_token()
+    parts = manifest.get("parts")
+    if parts is not None and (set(parts) != set(hashes) or not all(
+            isinstance(group, list) and group and len(group) == len(set(group)) and
+            all(re.fullmatch(r"[a-f0-9]{64}", h) for h in group) for group in parts.values())):
+        raise ValueError("Invalid private study manifest")
+    lock = threading.Lock()
+    token, issued = None, 0
+
+    def current_token():
+        nonlocal token, issued
+        with lock:
+            if token is None or time.monotonic() - issued > 150:
+                token, issued = oidc_token(), time.monotonic()
+            return token
+
     params = {"build": build, "snapshot": manifest["snapshot"]}
     def stage(symbol):
+        for fingerprint in (parts or {}).get(symbol, []):
+            data = (release / "parts" / (fingerprint + ".gz")).read_bytes()
+            if digest(data) != fingerprint:
+                raise ValueError(f"Study object failed integrity check for {symbol}")
+            send(dict(params, op="stage-study", asset=symbol, sha256=fingerprint), current_token(), data, "application/gzip")
         data = (release / (symbol + ".json.gz")).read_bytes()
         if digest(data) != hashes[symbol]:
             raise ValueError(f"Chart object failed integrity check for {symbol}")
-        send(dict(params, op="stage", asset=symbol, sha256=hashes[symbol]), token, data, "application/gzip")
+        send(dict(params, op="stage", asset=symbol, sha256=hashes[symbol]), current_token(), data, "application/gzip")
     with ThreadPoolExecutor(max_workers=8) as pool:
         list(pool.map(stage, sorted(hashes)))
-    send(dict(params, op="activate"), oidc_token(), json_bytes({"assets": hashes}), "application/json")
+    activation = {"assets": hashes}
+    if parts is not None:
+        activation["parts"] = parts
+    send(dict(params, op="activate"), oidc_token(), json_bytes(activation), "application/json")
     return {"build": build, "assets": len(hashes), "upload_seconds": round(time.monotonic() - started, 3)}
 
 

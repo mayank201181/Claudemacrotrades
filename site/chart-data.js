@@ -6,13 +6,14 @@
       client = supabaseClient;
       getShare = typeof share === 'function' ? share : () => share;
     },
-    async load(asset, frame, horizon, signal, build) {
+    async load(asset, frame, horizon, signal, build, study) {
       const {data} = client ? await client.auth.getSession() : {data: {}};
       const token = data.session?.access_token;
       const {shareKey, device} = getShare?.() || {};
       const headers = {'Content-Type': 'application/json'};
       if (token) headers.Authorization = 'Bearer ' + token;
       const body = {asset, frame, horizon, build};
+      if (study !== undefined) body.study = study;
       if (shareKey && device) body.share = {key: shareKey, device};
       const response = await fetch('/api/technicals/candles', {
         method: 'POST', headers, body: JSON.stringify(body), cache: 'no-store',

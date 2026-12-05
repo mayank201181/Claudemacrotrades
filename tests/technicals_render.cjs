@@ -237,6 +237,36 @@ async function runData(read,label) {
   }
 }
 
+async function chartOrigins(files) {
+  const ctx=setup(key=>files[key],'light');
+  let opened, mounted;
+  ctx.w.MacroDeskCharts={
+    open:(_asset,opts)=>{opened=opts;},
+    mount:(_host,_asset,opts)=>{mounted=opts;return ()=>{};}
+  };
+  await ctx.w.MacroDeskTechnicals.render(ctx.host,{esc:safe,active:()=>true});
+  const origin=(selector,study,frame)=>{
+    opened=undefined;
+    click(ctx,selector);
+    assert.ok(opened,selector);
+    assert.equal(opened.study,study);
+    assert.equal(opened.frame,frame);
+    assert.equal(opened.build,files['indicators.json'].build_id);
+    assert.equal(opened.catalog,files['indicators.json'].studies);
+  };
+  origin('.ti-leaders [data-chart]');
+  await page(ctx,'[data-study="rsi"]','RSI (14)');
+  origin('[data-block="high"] [data-chart]','rsi','D');
+  await page(ctx,'[data-frame="W"]','RSI (14)');
+  origin('[data-block="flags"] [data-chart]','rsi','W');
+  click(ctx,'[data-block="high"] [data-open]');
+  await until(()=>mounted,'inline asset chart');
+  assert.equal(mounted.study,undefined);
+  origin('.ti-intro [data-chart]');
+  ctx.dom.window.close();
+  report.push('Chart defaults match daily rankings and weekly flags. Confluence and both asset-card charts open price only.');
+}
+
 async function failurePaths(files) {
   let outage=true, mixed=true, release, hold=true;
   const ctx=setup(async key=>{
@@ -281,7 +311,7 @@ async function shareGate(files) {
 (async()=>{
   const files=fixture();
   await runData(k=>files[k],'synthetic');
-  await failurePaths(files);await shareGate(files);
+  await chartOrigins(files);await failurePaths(files);await shareGate(files);
   if(sample) await runData(k=>JSON.parse(fs.readFileSync(path.join(sample,k),'utf8')),'published snapshot');
   assert.deepEqual(errors,[]);
   console.log(JSON.stringify({engine:'jsdom',result:'PASS',checks:report},null,2));

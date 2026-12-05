@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import {createHash} from 'node:crypto';
+import {ArchiveInputError, verifyReceipts} from '../../site/lib/chart-store.mjs';
 import {matchesWorkflow} from '../../site/api/technicals/chart-ingest.mjs';
 
 const repo = 'mayank201181/Claudemacrotrades';
@@ -26,4 +28,18 @@ test('the signed claims must all bind to the configured main-branch workflow', (
   ]) {
     assert.equal(matchesWorkflow({...claims, [field]:value}), false, field);
   }
+});
+
+test('activation requires the root and its exact set of private study groups in the same build', () => {
+  const root = 'a'.repeat(64), groups = ['b'.repeat(64),'c'.repeat(64)];
+  const bound = createHash('sha256').update(groups.join(',')).digest('hex').slice(0,32);
+  const receipts = new Set(['CADSEK.' + bound + '.' + root, ...groups.map(h => 'CADSEK.study.' + h)]);
+  const manifest = {assets:{CADSEK:root},parts:{CADSEK:groups}};
+  verifyReceipts(manifest,receipts);
+  for (const missing of receipts)
+    assert.throws(() => verifyReceipts(manifest,new Set([...receipts].filter(x => x !== missing))),ArchiveInputError);
+  assert.throws(() => verifyReceipts({...manifest,parts:{CADSEK:groups.slice(1)}},receipts),ArchiveInputError);
+  assert.throws(() => verifyReceipts({assets:manifest.assets},receipts),ArchiveInputError);
+  verifyReceipts({assets:manifest.assets},new Set(['CADSEK.' + root]));
+  assert.throws(() => verifyReceipts({assets:{CADSEK:groups[0]}},receipts),ArchiveInputError);
 });

@@ -58,17 +58,18 @@ export async function handler(req) {
   try {
     checkRelease(build,snapshot);
     switch (query.get('op')) {
-      case 'stage': {
+      case 'stage':
+      case 'stage-study': {
         const bytes = await boundedBody(req,1_500_000);
-        await stageShard(build,snapshot,query.get('asset'),bytes,query.get('sha256'));
+        await stageShard(build,snapshot,query.get('asset'),bytes,query.get('sha256'),query.get('op') === 'stage-study');
         return reply(204);
       }
       case 'activate': {
-        const bytes = await boundedBody(req,16_384);
+        const bytes = await boundedBody(req,524_288);
         let manifest;
         try { manifest = JSON.parse(bytes.toString('utf8')); }
         catch { throw new ArchiveInputError('Invalid manifest'); }
-        await activateRelease(build,snapshot,manifest?.assets);
+        await activateRelease(build,snapshot,manifest?.assets,manifest?.parts);
         // Activation already succeeded. A transient cleanup error is retried by the next run.
         try { await pruneArchive(); }
         catch { console.warn('Private chart archive cleanup deferred'); }
