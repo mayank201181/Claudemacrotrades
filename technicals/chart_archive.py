@@ -21,6 +21,7 @@ from urllib.request import Request, urlopen
 import pandas as pd
 
 from . import feeds
+from .audit import audit_output
 from .indicator_retention import spec_hash
 from .publish import load_frames
 from .yield_feed import BONDS
@@ -148,6 +149,7 @@ def prepare(root, public, output):
     root, public, output = root.resolve(), public.resolve(), output.resolve()
     if any(a.is_relative_to(b) or b.is_relative_to(a) for a, b in [(root, public), (public, output)]):
         raise ValueError("Keep the chart archive and all private inputs outside the public release")
+    audit_output(public)
     private_dir(root)
     private_dir(output)
     index, build = metadata(public)

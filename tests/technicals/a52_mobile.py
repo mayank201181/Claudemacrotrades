@@ -169,6 +169,22 @@ def check_theme(page, cdp, args, theme):
     page.locator('[data-picker]').select_option(args.asset)
     card = page.locator('[data-asset-chart]')
     ready(card.locator('.tc-inline'))
+    layout = card.locator('.tc-plot').evaluate('''plot => {
+      const cells = [...plot.querySelectorAll('table td')];
+      const box = plot.getBoundingClientRect();
+      const canvas = [...plot.querySelectorAll('canvas')].map(c => c.getBoundingClientRect())
+                       .filter(b => b.width && b.height);
+      return {
+        cellCount:cells.length,
+        maxCellPadding:Math.max(...cells.flatMap(cell => {
+          const s = getComputedStyle(cell);
+          return [s.paddingTop,s.paddingRight,s.paddingBottom,s.paddingLeft].map(parseFloat);
+        })),
+        rightOverflow:Math.max(...canvas.map(b => b.right - box.right)),
+      };
+    }''')
+    assert layout['cellCount'] > 0 and layout['maxCellPadding'] == 0, 'Indicator CSS padded a vendor chart cell'
+    assert layout['rightOverflow'] <= 1, 'Inline chart price-scale canvas is clipped'
     assert card.evaluate("c => c.nextElementSibling.classList.contains('ti-tallies')")
     page.locator('[data-card-title]').evaluate("e => e.scrollIntoView({block:'start'})")
     screenshot(page, args.output, theme + '-card')
@@ -199,7 +215,7 @@ def check_theme(page, cdp, args, theme):
         b.tap()
         expect(b).to_have_attribute('aria-pressed', 'false')
     close_sheet(page)
-    return dict(theme=theme, entry_points=['confluence', 'RSI', 'card'], flag_rows=flag_count,
+    return dict(theme=theme, entry_points=['confluence', 'RSI', 'card'], flag_rows=flag_count, inline_canvas_layout=layout,
                 frames=2, horizons_per_frame=len(HORIZONS), overlays=len(OVERLAYS), wire=sizes, **probe)
 
 

@@ -4,6 +4,7 @@ import csv
 import gzip
 import hashlib
 import json
+import os
 import random
 from pathlib import Path
 
@@ -60,9 +61,44 @@ def verify(root, release):
             "max_abs_error": max_error, "sample": sample}
 
 
+def compare_http(report, root, page_url, storage, chromium):
+    from playwright.sync_api import sync_playwright
+
+    with (root / "coverage.csv").open() as handle:
+        rows = {r["asset"]: r for r in csv.DictReader(handle)}
+    with sync_playwright() as tools:
+        browser = tools.chromium.launch(executable_path=chromium)
+        context = browser.new_context(storage_state=str(storage))
+        page = context.new_page()
+        page.goto(page_url, wait_until="domcontentloaded", timeout=60_000)
+        page.wait_for_function("!!window.MacroDeskChartData && !!document.querySelector('#app:not([hidden])')")
+        for sample in report["sample"]:
+            selected = page.evaluate("""async ({sample, build}) => {
+              const result = await window.MacroDeskChartData.load(sample.asset, sample.frame, sample.horizon, undefined, build);
+              if (result.build !== build || result.frame !== sample.frame || result.horizon !== sample.horizon) {
+                throw Error('The hosted chart selected a different release, interval, or horizon');
+              }
+              return result.bars.find(row => row[0] === sample.date)?.slice(1);
+            }""", {"sample": sample, "build": report["build"]})
+            src = load_frames(root, rows[sample["asset"]])[sample["frame"]].loc[sample["date"]]
+            expected = src[["open", "high", "low", "close"]].to_numpy(dtype=float)
+            np.testing.assert_allclose(selected, expected, rtol=0, atol=1e-9)
+            sample["http_max_abs_ohlc_error"] = float(np.abs(np.asarray(selected) - expected).max())
+        browser.close()
+    report["hosted_observations_checked"] = len(report["sample"])
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--release", type=Path, required=True)
+    parser.add_argument("--page", help="Optional signed-in app URL for testing the hosted reader")
+    parser.add_argument("--storage-state", type=Path, help="Private Playwright storage state for --page")
+    parser.add_argument("--chromium", default=os.getenv("CHROMIUM"))
     args = parser.parse_args()
-    print(json.dumps(verify(args.root, args.release), indent=2))
+    report = verify(args.root, args.release)
+    if args.page:
+        if not args.storage_state:
+            parser.error("--page requires --storage-state")
+        compare_http(report, args.root, args.page, args.storage_state, args.chromium)
+    print(json.dumps(report, indent=2))
