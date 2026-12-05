@@ -1203,6 +1203,12 @@ a compliance view). Details in `docs/history.md`.
     A52 charts, 5 Dec, PR #276. On 18 Feb 2026 the USD/SEK opening bid and low differed from OANDA midquotes
     by 0.2016% and 0.1131% at the New York roll, above the 0.10% tolerance. The chart matches the A51 inputs
     exactly. The PM approved this exception and will verify the signed-in chart on his phone after merge.
+    A52 ROUTE AND CHECKS (Claude, 5 Dec 14:58 SGT): Lightweight Charts 5.3.0 vendored in site/vendor; candles in
+    private Vercel Blob (Singapore), served by site/api/technicals/candles.mjs only to a valid Supabase session or an
+    approved share device; anonymous POST returns 401 on production (checked). No OHLC on any public branch (guard
+    rejects candles). The owner DENIED a destructive Supabase migration Astra asked for (card 5 Dec 14:28 SGT); no
+    SQL was applied. Astra's own hosted signed-in check was skipped (it wanted a QA email identity, refused); the
+    owner's phone is the signed-in check. OPEN: owner opens one chart on the phone to confirm.
     STUDY CHIPS WRAP (owner, 5 Dec 12:15 SGT): the study chips no longer scroll sideways; short labels (SHORT map in
     site/technicals.js, full name as tooltip) in a wrapping grid, 5 rows at 390 px, D/W toggle on its own line above.
 
