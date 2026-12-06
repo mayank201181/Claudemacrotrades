@@ -11,6 +11,7 @@ const dataRoot=path.resolve(process.argv[2]||path.join(root,'sample_out'));
 const siteRoot=process.argv[3] ? path.resolve(process.argv[3]) : null;
 const data=JSON.parse(await fs.readFile(path.join(dataRoot,'hybrid.json'),'utf8'));
 const source=await fs.readFile(path.join(root,'site','hybrid.js'),'utf8');
+const lag=await fs.readFile(path.join(root,'site','lag.js'),'utf8');
 const errors=[], loads=[], checks=[],mobile_states=[];
 let missingIndex=false, mismatchOnce=false, missingAnchorOnce=false;
 function fixture(html,url='https://example.test/') {
@@ -39,7 +40,7 @@ function fixture(html,url='https://example.test/') {
     }
     catch{return new Response(null,{status:404});}
   };
-  w.eval(source);
+  w.eval(lag); w.eval(source);
   return dom;
 }
 async function until(test,msg) {
@@ -184,6 +185,15 @@ select('period',3);await until(()=>doc.querySelector('[data-pattern-result] dd')
 assert.equal(doc.querySelector('[data-pattern-result] dd').textContent,expectedRate(pair.windows['3'].counts[1],pair.windows['3'].n));check('eight anchor tables, pattern frequencies, orientation, 3M window');
 click('[data-view="method"]');assert.ok(el.textContent.includes('Source dates'));assert.ok(el.textContent.includes('Fixes'));
 assert.ok(el.textContent.includes('Wilson'));assert.ok(el.textContent.includes('block-bootstrap'));
+const sourceRows=Array.from(doc.querySelectorAll('.hy-sources tbody tr'));
+for(const meta of data.universe){
+  const row=sourceRows.find(r=>r.cells[0].textContent===meta.symbol);
+  assert.ok(row,'source row '+meta.symbol);
+  assert.equal(!!row.cells[2].querySelector('.md-fixing-note'),!!meta.bridge_dates?.includes(meta.last_date));
+}
+assert.equal(w.MacroDeskBridgeLabel('2026-01-05',{bridge_dates:['2026-01-04']}),'');
+assert.match(w.MacroDeskBridgeLabel('2026-01-05',{}, {bridge_dates:['2026-01-05']}),/NY noon bridge/);
+check('bridge label matches source dates and clears on replacement');
 for(const s of data.universe.filter(x=>x.last_date&&x.first_date).slice(0,3)){assert.ok(el.textContent.includes(s.last_date));assert.ok(el.textContent.includes('From '+s.first_date));}
 for(const s of data.universe.filter(x=>!x.stale&&x.error).slice(0,2))assert.ok(el.textContent.includes('History check · '+s.error));check('method and dated source coverage');
 assert.ok(el.textContent.includes('Related pairs'));for(const code of Object.keys(data.related.reasons))assert.ok(el.textContent.includes(code));

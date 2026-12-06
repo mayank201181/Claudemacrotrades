@@ -11,7 +11,7 @@ from pathlib import Path
 import re
 
 from hybrid.audit_output import (ANCHOR_LIMIT, BRIEF_LIMIT, INDEX_LIMIT, RAW_KEY, SYMBOL, bounded_list,
-                                 check_string, fields, numeric, read_json, require)
+                                 check_string, fields, numeric, read_json, require, validate_bridge_dates)
 from . import views
 from .cboe import HISTORY, INDICES
 from .engine import CHART_COLS, E_METRICS, HITS, PERCENT_FIELDS, TENORS
@@ -187,7 +187,8 @@ def catalog(index):
     require(index['schema']==1,'unknown index version')
     symbols=set()
     for row in bounded_list(index['universe'],2000):
-        record(row,META,('symbol','unit','stale','status'),('aliases','chips','groups'))
+        record(row,META,('symbol','unit','stale','status'),('aliases','chips','groups','bridge_dates'))
+        validate_bridge_dates(row)
         sym=row['symbol'];require(isinstance(sym,str) and SYMBOL.fullmatch(sym) and sym not in symbols,"duplicate or invalid symbol")
         symbols.add(sym)
         for k in ('chips','aliases','groups'):
@@ -308,10 +309,14 @@ def audit(out,sample=False):
     require(public['build_id']==generation and {k:v for k,v in public.items() if k!='build_id'}==index['brief'],'inconsistent brief')
     names={p.relative_to(root).as_posix() for p in root.rglob('*.json')}
     expected=expected_paths(syms)
+    if 'freshness.json' in names:
+        from scripts.freshness import validate_report
+        validate_report(read_json(root/'freshness.json', INDEX_LIMIT), 'vol')
+        expected.add('freshness.json')
     require(names<=expected and (sample or names==expected),'missing or unexpected public files')
     nrows=0; month_rows=0;largest=0
     totals=Counter();audited_assets=set()
-    for rel in sorted(names-{'vol.json','brief.json'}):
+    for rel in sorted(names-{'vol.json','brief.json','freshness.json'}):
         file=root/rel;largest=max(largest,file.stat().st_size)
         doc=read_json(file,ANCHOR_LIMIT)
         if rel=='site/vercel.json':

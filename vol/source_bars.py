@@ -8,6 +8,7 @@ import math
 import re
 from urllib.parse import quote, urlencode
 from zoneinfo import ZoneInfo
+from hybrid.market_sources import ENERGY_FUTURES
 from hybrid.transport import get_bytes
 
 UTC = timezone.utc
@@ -29,13 +30,14 @@ INV_IDS = {"USDINR":"160","USDKRW":"650","USDTWD":"2206","USDIDR":"2138","USDPHP
 def stamp(day):
     return int(datetime.combine(day,time(),UTC).timestamp())
 
-def valid(op,hi,lo,cl):
-    return all(x is not None and math.isfinite(float(x)) for x in (op,hi,lo,cl)) and 0 < lo <= min(op,cl) <= max(op,cl) <= hi
+def valid(op,hi,lo,cl,*,allow_nonpositive=False):
+    return (all(x is not None and math.isfinite(float(x)) for x in (op,hi,lo,cl))
+            and (allow_nonpositive or lo > 0) and lo <= min(op,cl) <= max(op,cl) <= hi)
 
-def bar(op,hi,lo,cl):
-    if cl is None or not math.isfinite(float(cl)) or cl <= 0:
+def bar(op,hi,lo,cl,*,allow_nonpositive=False):
+    if cl is None or not math.isfinite(float(cl)) or (cl <= 0 and not allow_nonpositive):
         return None
-    if not valid(op,hi,lo,cl):
+    if not valid(op,hi,lo,cl,allow_nonpositive=allow_nonpositive):
         return (None,None,None,float(cl))
     return tuple(float(x) for x in (op,hi,lo,cl))
 
@@ -136,9 +138,11 @@ def yahoo(symbol,ticker,lo,hi):
     for i,t in enumerate(result["timestamp"]):
         d=datetime.fromtimestamp(t,zone).date()
         if lo<=d<=hi and d.weekday()<5:
-            values=bar(*(quotes[k][i] for k in ("open","high","low","close")))
+            values=bar(*(quotes[k][i] for k in ("open","high","low","close")),
+                       allow_nonpositive=symbol in ENERGY_FUTURES)
             if values:out[str(d)]=values
-    return out,{"provider":"Yahoo Finance","fixing":"Vendor cash index/fund Close on exchange date "+str(zone),
+    close_type = "Unadjusted vendor-rolled front future" if symbol in ENERGY_FUTURES else "Vendor cash index/fund Close"
+    return out,{"provider":"Yahoo Finance","fixing":close_type+" on exchange date "+str(zone),
                 "range_source":"Native unadjusted daily High/Low on same exchange session","url":YAHOO+quote(ticker,safe=""),"ticker":ticker}
 
 def investing(symbol,lo,hi):

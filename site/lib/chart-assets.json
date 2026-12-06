@@ -12,7 +12,6 @@
   "AUDUSD",
   "BOVESPA",
   "BRENT",
-  "BRENT_SPOT",
   "CAD5YCORRA",
   "CADCHF",
   "CADJPY",
@@ -80,7 +79,6 @@
   "MYR5YKLIBOR3M",
   "N225",
   "NATGAS",
-  "NATGAS_SPOT",
   "NDX",
   "NIFTY",
   "NOKJPY",
@@ -141,7 +139,6 @@
   "VIX",
   "VXN",
   "WTI",
-  "WTI_SPOT",
   "XAGUSD",
   "XAUUSD"
 ]

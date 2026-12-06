@@ -10,7 +10,7 @@ from .engine import TENORS, dump
 
 MATURITY = dict(zip(TENORS, ('1W','2W','1M','2M','3M','6M','1Y')))
 META = ('symbol name unit asset_class provider source fixing first_date last_date stale status '
-        'range_source range_first range_last ohlc_rows latest_local_closed_date provisional_as_of range_first_date range_last_date highlow_source highlow_first_date highlow_last_date '
+        'bridge_dates bridge_status range_source range_first range_last ohlc_rows latest_local_closed_date provisional_as_of range_first_date range_last_date highlow_source highlow_first_date highlow_last_date '
         'range_status range_reason reason aliases chips groups rows hl_rows range_rows expected_lag_days').split()
 TRAVEL = ('symbol tenor cohort full recent delta change_pct lo hi sig n neff end unit reading').split()
 

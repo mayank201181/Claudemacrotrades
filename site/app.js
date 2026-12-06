@@ -336,7 +336,11 @@
     if (state.tab === 'vol') return window.MacroDeskVol.render($('#scoresBody'), { esc, store, active: () => state.tab === 'vol' });
     if (state.tab === 'hybrid') return window.MacroDeskHybrid.render($('#scoresBody'), { esc, store, active: () => state.tab === 'hybrid' });
     // Countries lives in countries.js (public official data from the countries-data branch, no database call).
-    if (state.tab === 'countries') { visitors(); return window.MacroDeskCountries.render($('#scoresBody'), { esc, store, active: () => state.tab === 'countries' }); }
+    if (state.tab === 'countries') {
+      visitors();
+      window.MacroDeskChartData?.configure(sb, cfg, {shareKey: ALL ? shareKey : '', device: ALL ? tradesDevice : ''});
+      return window.MacroDeskCountries.render($('#scoresBody'), { esc, store, active: () => state.tab === 'countries' });
+    }
     return state.tab === 'themes' ? renderThemes() : renderTrades();
   }
 

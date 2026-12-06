@@ -49,6 +49,12 @@ CBOE = {"VIX": "VIXCLS", "VXN": "VXNCLS", "OVX": "OVXCLS"}
 ENERGY = {"WTI": ("Cushing WTI spot, USD/barrel", "pet", "RWTC", "DCOILWTICO"),
           "BRENT": ("Brent Europe FOB spot, USD/barrel", "pet", "RBRTE", "DCOILBRENTEU"),
           "NATGAS": ("Henry Hub natural gas spot, USD/MMBtu", "ng", "RNGWHHD", "DHHNGSP")}
+# Keep separate symbols and caches for rolled front contracts and the archived EIA spots.
+ENERGY_FUTURES = {
+    "WTI_FUT": ("WTI crude front future", "CL=F"),
+    "BRENT_FUT": ("Brent last-day financial front future", "BZ=F"),
+    "NATGAS_FUT": ("Henry Hub natural gas front future", "NG=F"),
+}
 METALS = {"XAUUSD": ("Gold spot, USD per troy ounce", "68", "xauusd"),
           "XAGUSD": ("Silver spot, USD per troy ounce", "69", "xagusd")}
 MOF = "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/"
@@ -314,6 +320,8 @@ def candidates(sym,s,e):
             options.append(lambda:_metal_chart(inv,s,e))
         options.append(lambda:_stooq(stooq,s,e))
         return options
+    if sym in ENERGY_FUTURES:
+        return [lambda:_yahoo(ENERGY_FUTURES[sym][1],s,e)]
     if sym in ENERGY:
         _,sector,ticker,fred=ENERGY[sym]
         options=[lambda:_eia(ticker,sector,s,e),lambda:_fred(fred,s,e)]
@@ -336,6 +344,10 @@ def asset_info(sym):
         return dict(name=FUNDS[sym][0],asset_class="commodities" if sym=="COPPER" else "equities",unit="pct",ticker=FUNDS[sym][1],provider="Yahoo Finance",url=YAHOO+FUNDS[sym][1],fixing="US ETF closing price")
     if sym in METALS:
         return dict(name=METALS[sym][0],asset_class="commodities",unit="pct",provider="Investing.com",ticker=METALS[sym][1],url=INVESTING+METALS[sym][1],fixing="Vendor session label; intraday cut unverified")
+    if sym in ENERGY_FUTURES:
+        name,ticker=ENERGY_FUTURES[sym]
+        return dict(name=name,asset_class="commodities",unit="pct",ticker=ticker,provider="Yahoo Finance",
+                    url=YAHOO+quote(ticker,safe=""),fixing="Unadjusted vendor-rolled front future on exchange date")
     if sym in ENERGY:
         name,sec,tick,_=ENERGY[sym]
         return dict(name=name,asset_class="commodities",unit="pct",provider="EIA",ticker=tick,url=f"https://www.eia.gov/dnav/{sec}/hist_xls/{tick}d.xls",fixing="EIA daily physical spot assessment",expected_lag_days=7)
@@ -426,7 +438,7 @@ def collect_symbol(raw_dir,sym,as_of):
 
 def fetch_markets(raw_dir,as_of):
     as_of=date.fromisoformat(str(as_of))
-    syms=list(INDEX)+list(FUNDS)+list(CBOE)+list(ENERGY)+list(METALS)+["US2Y","US5Y","US10Y","US30Y","EU2Y","EU10Y","DE2Y","DE10Y","JP10Y","UK10Y","AU10Y"]
+    syms=list(INDEX)+list(FUNDS)+list(CBOE)+list(ENERGY_FUTURES)+list(METALS)+["US2Y","US5Y","US10Y","US30Y","EU2Y","EU10Y","DE2Y","DE10Y","JP10Y","UK10Y","AU10Y"]
     with ThreadPoolExecutor(max_workers=12) as pool: results=list(pool.map(lambda x:collect_symbol(raw_dir,x,as_of),syms))
     metadata={r["symbol"]:r for r in results}
     for sym,(long,short) in SLOPES.items():

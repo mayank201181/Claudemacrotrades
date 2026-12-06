@@ -54,6 +54,8 @@ def _curve_grid(symbols):
 
 def _underlyings(metadata):
     result=dict(UNDERLYINGS)
+    if "WTI_FUT" in metadata:
+        result["USO"]="WTI_FUT"
     for symbol,row in metadata.items():
         # New futures/ETF legs can declare their canonical reference instrument.
         kind=str(row.get("instrument_type","")).lower()

@@ -65,3 +65,27 @@ def test_diagnostics_are_categorised():
     assert public_error('TimeoutError body follows')=='timeout'
     assert public_error('HTTP Error 429: vendor sample was censored')=='rate limited (HTTP 429)'
     assert public_error('ValueError: unexpected provider payload')=='invalid provider response'
+
+
+def test_no_prices_in_freshness_or_bridge_date_metadata(branch):
+    path = branch / 'hybrid.json'
+    index = json.loads(path.read_bytes())
+    asset = index['universe'][0]
+    asset.update(last_date='2026-12-02', bridge_dates=['2026-12-01', '2026-12-02'])
+    save(path, index)
+    ledger = {'schema': 1, 'branch': 'hybrid', 'as_of': '2026-12-03', 'series': [{
+        'id': 'EURUSD', 'last': '2026-12-02', 'expected': '2026-12-02',
+        'calendar': 'XFED', 'cadence': 'daily', 'lag_sessions': 0,
+        'status': 'fresh', 'reason': 'bridge',
+    }]}
+    save(branch / 'freshness.json', ledger)
+    audit_output(branch, sample=True)
+    ledger['series'][0]['levels'] = [1, 2]
+    save(branch / 'freshness.json', ledger)
+    with pytest.raises(ValueError):
+        audit_output(branch, sample=True)
+    (branch / 'freshness.json').unlink()
+    asset['bridge_dates'] = [['2026-12-01', 1], ['2026-12-02', 2]]
+    save(path, index)
+    with pytest.raises(ValueError):
+        audit_output(branch, sample=True)

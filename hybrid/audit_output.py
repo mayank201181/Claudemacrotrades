@@ -7,6 +7,7 @@ import gzip
 import io
 import itertools
 import json
+from datetime import date
 import math
 from pathlib import Path
 import re
@@ -26,7 +27,7 @@ UNUSUAL = 'a b months end age_days n rarity_pct move_a move_b z_a z_b reading ra
 PATTERN = ('anchor anchor_direction partner partner_state months end n frequency_pct conditional_pct '
            'rarity_pct matches reading stale')
 ASSET = ('symbol name asset_class unit provider fixing first_date last_date stale status error aliases '
-         'history_sufficient rows')
+         'history_sufficient rows bridge_dates bridge_status')
 ERROR_TEXT = {'timeout','rate limited (HTTP 429)','source returned no observations','source unavailable',
               'invalid provider response','incomplete history','source request failed','missing upstream input',
               'provider refresh failed'}
@@ -95,6 +96,20 @@ def rows(items, keys, limit):
         fields(row,keys)
 
 
+def validate_bridge_dates(row):
+    if 'bridge_status' in row:
+        require(row['bridge_status'] in ('not_enabled', 'no_quote', 'source_error'), 'invalid FX bridge status')
+    if 'bridge_dates' not in row:
+        return
+    days = bounded_list(row['bridge_dates'], 90)
+    for day in days:
+        require(isinstance(day, str) and date.fromisoformat(day).isoformat() == day,
+                'invalid FX bridge observation date')
+        require(isinstance(row.get('last_date'), str) and day <= row['last_date'],
+                'FX bridge date exceeds latest observation')
+    require(days == sorted(set(days)), 'unordered or repeated FX bridge dates')
+
+
 def symbols(arr):
     require(all(isinstance(x,str) and SYMBOL.fullmatch(x) for x in bounded_list(arr,500)), 'invalid asset symbols')
     require(len(set(arr))==len(arr),'repeated asset symbols')
@@ -109,7 +124,8 @@ def index_document(doc):
     fields(doc,keys,keys.split(),nested)
     universe=[]
     for asset in bounded_list(doc['universe'],500):
-        fields(asset,ASSET,['symbol'],['aliases'])
+        fields(asset,ASSET,['symbol'],['aliases','bridge_dates'])
+        validate_bridge_dates(asset)
         universe.append(asset['symbol'])
         for text in bounded_list(asset.get('aliases',[]),12):
             require(isinstance(text,str),'invalid alias'); check_string(text)
@@ -241,6 +257,10 @@ def audit_output(path,sample=False):
     generation=idx.get('schema')==2
     for rel,item in by_name.items():
         if rel in ('hybrid.json','brief.json'): continue
+        if rel=='freshness.json':
+            from scripts.freshness import validate_report
+            validate_report(read_json(item, INDEX_LIMIT), 'hybrid')
+            continue
         if rel=='site/vercel.json':
             require(read_json(item,1000)=={'git':{'deploymentEnabled':False}},'invalid Vercel branch configuration'); continue
         stem=item.stem

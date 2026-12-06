@@ -288,13 +288,17 @@ def audit_output(root, *, allow_legacy=False):
                 ended.append(summary)
     require(assets, "empty output universe")
     expected_paths = {"index.json", "brief.json", "site/vercel.json"} | {f"assets/{a}.json" for a in assets}
+    if "freshness.json" in paths:
+        from scripts.freshness import validate_report
+        validate_report(read_json(root / "freshness.json", 2_000_000), "technicals")
+        expected_paths.add("freshness.json")
     indicator_report = {}
     if has_indicators:
         from .indicator_audit import audit_indicator_output, output_paths
 
         expected_paths.update(output_paths(assets))
         require(paths == expected_paths, "unexpected or missing publication file")
-        indicator_report = audit_indicator_output(root, idx)
+        indicator_report = audit_indicator_output(root, idx, allow_legacy=allow_legacy)
     else:
         require(paths == expected_paths, "unexpected or missing publication file")
     require(

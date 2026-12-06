@@ -22,6 +22,7 @@ import time
 import urllib.parse
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 
 import numpy as np
 import pandas as pd
@@ -93,28 +94,57 @@ def get(url, timeout=60, tries=3):
 
 
 # ------------------------------------------------------------------ fetchers
-def yahoo(sym):
-    path = f"/v8/finance/chart/{urllib.parse.quote(sym)}?range=10y&interval=1d&includePrePost=false"
+def yahoo_chart(sym, query, *, timeout=60, tries=3):
+    path = f"/v8/finance/chart/{urllib.parse.quote(sym)}?{query}&includePrePost=false"
     try:
-        j = json.loads(get("https://query1.finance.yahoo.com" + path))
-    except Exception:  # noqa: BLE001
-        j = json.loads(get("https://query2.finance.yahoo.com" + path))
-    res = j["chart"]["result"][0]
-    tz = res["meta"].get("exchangeTimezoneName") or "UTC"
-    q = res["indicators"]["quote"][0]
-    ts, cl, op = res.get("timestamp", []), q["close"], q["open"]
-    idx = pd.to_datetime(ts, unit="s", utc=True).tz_convert(tz).date
+        body = get("https://query1.finance.yahoo.com" + path, timeout=timeout, tries=tries)
+    except Exception:
+        body = get("https://query2.finance.yahoo.com" + path, timeout=timeout, tries=tries)
+    return json.loads(body)["chart"]["result"][0]
+
+
+def completed_fx_series(daily, hourly, now):
+    zone = ZoneInfo("America/New_York")
+    # The older daily history retains the existing next-weekday open convention.
+    # A weekend or live timestamp is never itself a completed trading-day label.
+    q = daily["indicators"]["quote"][0]
+    days = pd.to_datetime(daily["timestamp"], unit="s", utc=True).tz_convert(
+        daily["meta"].get("exchangeTimezoneName") or "UTC"
+    ).date
+    opens = pd.Series(q["open"], index=pd.Index(days, name="date"), dtype="float64")
+    opens = opens[[d.weekday() < 5 for d in days]]
+    opens = opens[~opens.index.duplicated(keep="first")].sort_index()
+    historical = opens.shift(-1).dropna()
+    # Ten calendar days are requested at hourly resolution. The last six
+    # complete calendar dates are wholly inside that request in both DST regimes.
+    first = now.astimezone(zone).date() - timedelta(days=6)
+    historical = historical[historical.index < first]
+    closes = {}
+    quote = hourly.get("indicators", {}).get("quote", [{}])[0]
+    for ts, close in zip(hourly.get("timestamp", []), quote.get("close", []), strict=True):
+        start = datetime.fromtimestamp(ts, timezone.utc).astimezone(zone)
+        closing_hour = (start.hour, start.minute, start.second) == (16, 0, 0)
+        finished = start + timedelta(hours=1) <= now
+        if (closing_hour and finished and start.weekday() < 5 and start.date() >= first
+                and close is not None and np.isfinite(close)):
+            closes[start.date()] = close
+    observed = pd.Series(closes, dtype="float64", name="close").rename_axis("date")
+    return pd.concat([historical, observed]).sort_index()
+
+
+def yahoo(sym):
+    res = yahoo_chart(sym, "range=10y&interval=1d")
     if sym.endswith("=X"):
-        # Yahoo's completed FX daily bars are a snapshot at 00:00 GMT (open == close), i.e. about two hours after the
-        # New York close of the previous session; only the live bar's close moves. So the previous session's close is
-        # the next bar's open, and the live bar's close is today's price so far. Without this shift FX lagged every
-        # US series by a day (EURUSD vs the 2y USD-EUR differential: corr 0.02 daily, -0.37 shifted, 2021-2026).
-        vals = list(op[1:]) + [cl[-1]]
-        s = pd.Series(vals, index=pd.Index(idx, name="date"), dtype="float64").dropna()
-    else:
-        s = pd.Series(cl, index=pd.Index(idx, name="date"), dtype="float64").dropna()
-    s = s[~s.index.duplicated(keep="last")]
-    return s.sort_index()
+        try:
+            hourly = yahoo_chart(sym, "range=10d&interval=60m", timeout=12, tries=1)
+        except Exception as error:
+            log("No verified recent 17:00 New York hourly FX close", sym, type(error).__name__)
+            hourly = {}
+        return completed_fx_series(res, hourly, NOW)
+    tz = res["meta"].get("exchangeTimezoneName") or "UTC"
+    idx = pd.to_datetime(res.get("timestamp", []), unit="s", utc=True).tz_convert(tz).date
+    s = pd.Series(res["indicators"]["quote"][0]["close"], index=pd.Index(idx, name="date"), dtype="float64").dropna()
+    return s[~s.index.duplicated(keep="last")].sort_index()
 
 
 def ust2y():
@@ -388,7 +418,8 @@ def build(out_dir):
 
     doc = {"schema": 1, "built_at": NOW.isoformat(timespec="seconds"), "as_of": max(t["last_date"] for t in targets_out) if targets_out else None,
            "windows": {"short": SHORT, "long": LONG, "history_years": HIST_YEARS},
-           "dollar": dollar, "targets": targets_out, "failures": failures}
+           "dollar": dollar, "targets": targets_out, "failures": failures,
+           "input_dates": {k: values.index[-1].isoformat() for k, values in levels.items() if len(values)}}
     import os
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "drivers.json"), "w") as f:
@@ -413,11 +444,14 @@ def dollar_block(levels, kinds, rates_note, hist_start):
         fit = float(b.iloc[-1]) * float(x.iloc[-n:].sum())
         act = float(y.iloc[-n:].sum())
         note = next((r for r in rates_note if r["pair"] == key[-3:]), {})
+        dated_spread = d.copy()
+        dated_spread.index = pd.to_datetime(dated_spread.index)
+        spread_percentiles = dated_spread.rolling("365D", min_periods=20).rank(method="max", pct=True) * 100
         out["rates"].append({"ccy": key[-3:], "diff_bp": rnd(float(d.iloc[-1]), 1), "as_of": d.index[-1].isoformat(),
                              "chg_1d": window_move(d, "bp", 1), "chg_1w": window_move(d, "bp", 5), "chg_1m": window_move(d, "bp", 21),
                              "pct_1y": pct_rank(h.values, float(d.iloc[-1])),
                              "usd_1m": rnd(act, 2), "rate_model_1m": rnd(fit, 2), "corr120": rnd(float(c.iloc[-1]), 2), **note,
-                             "spark": weekly_spark(d)})
+                             "spread_pct_spark": weekly_spark(spread_percentiles)})
     # DXY on SPX down days, 20d and 60d, with 5y percentile of the 60d read
     if "DXY" in levels and "SPX" in levels:
         ch = aligned(levels, kinds, ["DXY", "SPX"])
@@ -437,7 +471,7 @@ def dollar_block(levels, kinds, rates_note, hist_start):
         sa = (df["SPX"] < df["SPX"].shift(1) * 0.995) & (df["UST10"] > df["UST10"].shift(1)) & (df["DXY"] < df["DXY"].shift(1))
         cnt = sa.rolling(20).sum()
         h = cnt[cnt.index >= hist_start]
-        out["sell_america"] = {"count20": int(cnt.iloc[-1]), "dates": [d.isoformat() for d in sa.iloc[-20:][sa.iloc[-20:]].index],
+        out["sell_america"] = {"count20": int(cnt.iloc[-1]), "to": cnt.index[-1].isoformat(), "dates": [d.isoformat() for d in sa.iloc[-20:][sa.iloc[-20:]].index],
                                "pct5y": pct_rank(h.values, float(cnt.iloc[-1])), "avg5y": rnd(float(h.mean()), 1)}
     return out
 

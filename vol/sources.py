@@ -30,12 +30,12 @@ MARKETS={
     "FXI":("iShares China Large-Cap ETF","FXI"),"GLD":("SPDR Gold Shares","GLD"),"USO":("United States Oil Fund","USO"),
     "TLT":("iShares 20+ Year Treasury Bond ETF","TLT"),"DXY":("ICE U.S. Dollar Index","DX-Y.NYB")}
 ETF={"EEM","EWZ","FXI","GLD","USO","TLT"}
-ENERGY={"WTI","BRENT","NATGAS"}
+MARKETS.update(market_sources.ENERGY_FUTURES)
 RATES={"US2Y","US10Y","DE10Y","JP10Y"}
 METALS={"XAUUSD","XAGUSD"}
 ALIASES={"TAIEX":["TWSE"],"N225":["NKY","NIKKEI"],"NIFTY":["NIFTY50"],"XAUUSD":["GOLD"],
          "XAGUSD":["SILVER"],"US2Y":["UST2Y"],"US10Y":["UST10Y"],"DE10Y":["BUND10Y"],"JP10Y":["JGB10Y"]}
-FRED_ADD={"USDMYR":"DEXMAUS","USDHKD":"DEXHKUS","USDDKK":"DEXDNUS"}
+FRED_ADD=fx_sources.H10_EXTRA
 NO_RANGE="Publisher supplies a fixing, settlement or yield without a daily trading range."
 WEEK=timedelta(days=7)
 def fx_universe():
@@ -55,10 +55,11 @@ def groups(s):
 def spec(s):
     if s in METALS:
         name=("Gold" if s=="XAUUSD" else "Silver")+" spot, USD per troy ounce";group="metals"
+    elif s in market_sources.ENERGY_FUTURES:
+        name=MARKETS[s][0];group="commodities"
     elif s in MARKETS:
         name=MARKETS[s][0];group="etf" if s in ETF else "fx_index" if s=="DXY" else "equities"
     elif s in RATES: name={"US2Y":"US Treasury 2Y","US10Y":"US Treasury 10Y","DE10Y":"German Bund 10Y","JP10Y":"JGB 10Y"}[s];group="rates"
-    elif s in ENERGY: name=market_sources.ENERGY[s][0];group="commodities"
     elif s=="COPPER":name="LME Copper cash settlement";group="commodities"
     else:name=s[:3]+"/"+s[3:];group="fx"
     return dict(symbol=s,name=name,asset_class=group,unit="bp" if s in RATES else "%",
@@ -103,7 +104,9 @@ def from_fixing(hybrid,sym,lo,hi):
         raise ValueError("Cross legs have different observation cuts")
     if not p or not meta.get("provider"):raise ValueError("No matched independently verified fixing")
     data={d:(None,None,None,x) for d,x in p.items() if str(lo)<=d<=str(hi)}
-    return data,{k:meta.get(k) for k in ("provider","fixing","url","ticker","backfill_gap","incomplete_history","expected_lag_days")}|{"range_source":NO_RANGE}
+    info = {k:meta[k] for k in ("provider","fixing","url","ticker","backfill_gap","incomplete_history",
+                                  "expected_lag_days","bridge_status") if k in meta}
+    return data,dict(info, range_source=NO_RANGE, bridge_dates=[d for d in meta.get("bridge_dates") or [] if d in data])
 
 def clear_unconfirmed_ranges(rows):
     # An unchanged single-price vendor bar has no evidence of intraday trading.
@@ -118,21 +121,30 @@ def clear_unconfirmed_ranges(rows):
 
 def noon_cross(symbol,hybrid,lo,hi):
     # Qualify both quote conventions against their own Federal Reserve H.10 noon cut.
-    legs={}
+    legs={}; provisional=set(); metadata=[]
     for c in (symbol[:3],symbol[3:]):
         key=c+"USD" if c+"USD" in fx_sources.H10 else "USD"+c
         info=legacy.read_meta(hybrid,key)
         if key not in fx_sources.H10 or info.get("fixing")!="12:00 America/New_York":
             raise ValueError("No common H.10 fixing for both dollar legs")
         legs[key]=legacy.read_prices(hybrid,key)
+        provisional.update(info.get("bridge_dates") or ())
+        metadata.append(info)
     quote,left,right=fx_sources.cross(symbol,legs)
-    return {d:(None,None,None,v) for d,v in quote.items() if str(lo)<=d<=str(hi)},dict(
+    data = {d:(None,None,None,v) for d,v in quote.items() if str(lo)<=d<=str(hi)}
+    status = fx_sources.fx_bridge.cross_status(*metadata)
+    return data, dict(
         provider="Calculated Federal Reserve H.10 cross",fixing="12:00 America/New_York",
         ticker=left+" and "+right,url=fx_sources.FRED+"id="+fx_sources.H10[left]+","+fx_sources.H10[right],
-        range_source="Synchronous noon USD fixes; no observed intraday cross range",expected_lag_days=9)
+        range_source="Synchronous noon USD fixes; no observed intraday cross range",expected_lag_days=3,
+        bridge_dates=sorted(provisional & data.keys()), **({"bridge_status":status} if status else {}))
 
 def merge_cache(old,old_meta,new,info):
     # A new source or session convention gets its own complete history, never an old-source tail.
+    if info.get("fixing")==fx_sources.fx_bridge.NOON and "bridge_dates" in info:
+        # Both fixing loaders return the complete matched history; official ND
+        # rows must delete a formerly bridged point instead of reviving it.
+        return new
     if old_meta.get("provider")==info.get("provider") and old_meta.get("fixing")==info.get("fixing"):
         merged={**old,**new}
         for d,v in new.items():
@@ -164,7 +176,7 @@ def refresh(root, as_of, hybrid_cache=None, now=None, workers=6, offline=False, 
     now=(now or datetime.now(timezone.utc)).astimezone(timezone.utc)
     hybrid=Path(hybrid_cache or root.parent)
     fx=fx_universe()
-    symbols=sorted(fx|RATES|ENERGY|METALS|set(MARKETS)|{"COPPER"})
+    symbols=sorted(fx|RATES|METALS|set(MARKETS)|{"COPPER"})
     prior={s:read(root/"metadata"/(s+".json")) for s in symbols}
     def priority(s):
         r=prior[s]
@@ -185,7 +197,7 @@ def refresh(root, as_of, hybrid_cache=None, now=None, workers=6, offline=False, 
         attempt=old_meta.get("last_native_attempt")
         providers=[]
         already_verified=bool(old) and old_meta.get("status")=="ok" and old_meta.get("as_of")==str(as_of) and since>b.START
-        if already_verified and not recheck:
+        if already_verified and not recheck and old_meta.get("fixing")!=fx_sources.fx_bridge.NOON:
             providers.append(lambda:(old,old_meta))
         def allow(name):
             # On warm runs retain source identity. A brief transport failure cannot replace history.

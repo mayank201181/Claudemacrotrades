@@ -186,12 +186,17 @@ def make_shard(root, public, row, meta):
             raise ValueError(f"{symbol} {f}: unordered native observations")
         if f == "W" and any(date.fromisoformat(r[0]).weekday() != 4 for r in rows):
             raise ValueError(f"{symbol}: invalid weekly date")
-    if proof and not meta.get("retained") and bars["D"]:
+    if proof and not meta.get("retained") and meta["barType"] == "ohlc" and bars["D"]:
         private_dir(retention.parent)
         record = {"proof": proof, "bars": bars, "sha256": digest(json_bytes(bars))}
         atomic_bytes(retention, gzip.compress(json_bytes(record), mtime=0))
     starts = {f: window_dates(rows) for f, rows in bars.items()}
     extra = {}
+    if symbol in BONDS and not meta.get("retained"):
+        from .sovereign_tail import source_changes
+        changes = source_changes(root, symbol, bars)
+        if changes:
+            extra["yieldSources"] = changes
     if row.get("instrument_type") == "sdr_print_median":
         sessions = print_sessions(root, symbol, bars, row["last_week"])
         starts = {f: print_windows(bars[f], sessions[f]) for f in bars}

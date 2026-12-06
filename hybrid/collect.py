@@ -13,7 +13,9 @@ ALIASES={"NASDAQ":"NDX","NIKKEI":"N225","NIFTY50":"NIFTY","FTSE100":"FTSE","GOLD
 def inventory():
     with fx_sources.CATALOG.open() as file:
         rows=[r for r in csv.DictReader(file) if r["asset_class"]]
-    assets={ALIASES.get(r["id"],r["id"]):{"name":r["display"],"asset_class":r["asset_class"]} for r in rows}
+    assets={ALIASES.get(r["id"],r["id"]):{"name":r["display"],"asset_class":r["asset_class"]} for r in rows if r["id"] not in market_sources.ENERGY}
+    for symbol,(name,_) in market_sources.ENERGY_FUTURES.items():
+        assets[symbol]={"name":name,"asset_class":"commodities"}
     for code in ["USDCNY","TAIEX","ASX200","DE2Y","DE10Y","VXN","OVX","MOVE"]:
         group="fx" if code=="USDCNY" else "rates" if code.startswith("DE") else "equities" if code in {"ASX200","TAIEX"} else "vol"
         assets.setdefault(code,{"name":code,"asset_class":group})

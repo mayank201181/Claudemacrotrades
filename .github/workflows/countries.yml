@@ -3,6 +3,9 @@
 # branch countries-data, replaced each run (one commit, no history). The app reads countries.json from raw.githubusercontent.com.
 name: countries
 on:
+  push:
+    branches: [main]
+    paths: ['countries/**', 'scripts/*freshness*', '.github/workflows/countries.yml']
   schedule:
     - cron: '40 21 * * *'   # 05:40 SGT
     - cron: '52 22 * * *'   # 06:52 SGT backup: GitHub delayed the 28 Nov 21:40Z run by 5 h
@@ -15,24 +18,35 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  id-token: write
 concurrency: countries
 jobs:
   fetch:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.13'
-      - run: pip install requests==2.32.3
+          python-version: '3.12'
+      - run: pip install requests==2.32.3 cryptography==46.0.3 pandas==2.2.3 -r scripts/freshness_requirements.txt
       - name: previous snapshot
+        id: previous
         run: |
           mkdir -p out
-          if git fetch --depth 1 origin countries-data 2>/dev/null && git show FETCH_HEAD:snapshot.json > out/prev.json; then
+          if git ls-remote --exit-code origin refs/heads/countries-data >/dev/null; then
+            git fetch --depth=1 --no-tags origin refs/heads/countries-data
+            git show FETCH_HEAD:snapshot.json > out/prev.json
+            git show FETCH_HEAD:countries.json > "$RUNNER_TEMP/prior-countries.json"
+            echo "snapshot=$(git rev-parse FETCH_HEAD:snapshot.json)" >> "$GITHUB_OUTPUT"
             echo "previous from countries-data"
-            mkdir -p prevhist && (git archive FETCH_HEAD hist | tar -x -C prevhist --strip-components=1) 2>/dev/null || echo "no previous history files"
+            mkdir -p prevhist
+            if git cat-file -e FETCH_HEAD:hist; then
+              git archive FETCH_HEAD hist | tar -x -C prevhist --strip-components=1
+            fi
           else
+            rc=$?; test "$rc" = 2 || exit "$rc"
             cp countries/seed_snapshot.json out/prev.json; echo "previous from the seed"
           fi
           # A line new to the map (A30, 29 Nov 2026) takes its last value from the seed until it has its own.
@@ -43,16 +57,66 @@ jobs:
           for k in n: p['series'][k] = s['series'][k]
           json.dump(p, open('out/prev.json', 'w')); print(len(n), 'lines from the seed')
           PY
+      - uses: actions/cache/restore@v4
+        if: steps.previous.outputs.snapshot
+        with:
+          path: ${{ runner.temp }}/countries-vault/history.aes
+          key: countries-history-v1-${{ steps.previous.outputs.snapshot }}
+      - name: Restore private market history
+        env:
+          HYBRID_CACHE_KEY: ${{ secrets.HYBRID_CACHE_KEY }}
+        run: |
+          if test -s "$RUNNER_TEMP/countries-vault/history.aes" &&
+              python -m hybrid.cache_vault unseal --cache prevhist --archive "$RUNNER_TEMP/countries-vault/history.aes"; then
+            echo "Restored sealed country history."
+          elif test -s "$RUNNER_TEMP/prior-countries.json"; then
+            python -m countries.market_history restore --out prevhist --previous "$RUNNER_TEMP/prior-countries.json"
+          fi
       - name: fetch
         run: python3 countries/fetch_all.py --out out/snapshot.json --previous out/prev.json --hist-dir out/hist --prev-hist-dir prevhist
       - name: slim
         run: python3 countries/slim.py out/snapshot.json out/countries.json
+      - name: Seal the complete country history for failed-source recovery
+        id: seal
+        env:
+          HYBRID_CACHE_KEY: ${{ secrets.HYBRID_CACHE_KEY }}
+        run: |
+          python -m hybrid.cache_vault seal --cache out/hist --archive "$RUNNER_TEMP/countries-vault/history.aes"
+          echo "snapshot=$(git hash-object out/snapshot.json)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/countries-vault/history.aes
+          key: countries-history-v1-${{ steps.seal.outputs.snapshot }}
+      - name: Wait for the production country-history route
+        run: |
+          endpoint=$(python -c 'from countries.market_history import ENDPOINT; print(ENDPOINT)')
+          for attempt in {1..24}; do
+            status=$(curl --silent --show-error --max-time 8 --output "$RUNNER_TEMP/country-auth-check.json" \
+              --write-out '%{http_code}' --header 'Content-Type: application/json' --data '{}' "$endpoint") || status=000
+            if [[ "$status" == 401 ]] && jq -e '.error | type == "string"' "$RUNNER_TEMP/country-auth-check.json" >/dev/null; then
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::The production country-history route did not return the expected unsigned 401."
+          exit 1
+      - name: Publish private market histories and audit the public remainder
+        run: |
+          python -m countries.market_history publish --out out
+          python -m countries.market_history audit --out out
+      - name: Record market-session freshness
+        run: |
+          cutoff=$(date -u +%FT%TZ)
+          echo "FRESHNESS_AS_OF=$cutoff" >> "$GITHUB_ENV"
+          python -m scripts.freshness --branch countries --root out --as-of "$cutoff" --out out/freshness.json
       - name: publish
         run: |
           cd out && rm prev.json snapshot.json.lock 2>/dev/null; ls -la
           # Data-only branch: Vercel's root directory is site/, so a push here used to fail a preview build and email the
           # owner (28 Nov - 1 Dec 2026). site/vercel.json turns Vercel deployments off for this branch only.
           mkdir -p site && echo '{"git":{"deploymentEnabled":false}}' > site/vercel.json
-          git init -q -b countries-data && git add snapshot.json countries.json hist site/vercel.json
+          git init -q -b countries-data && git add freshness.json snapshot.json countries.json hist site/vercel.json
           git -c user.name='countries bot' -c user.email='actions@users.noreply.github.com' commit -q -m "countries data $(date -u +%FT%TZ)"
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:countries-data
+      - name: Verify published market-session freshness
+        run: python -m scripts.published_freshness countries out "$FRESHNESS_AS_OF"

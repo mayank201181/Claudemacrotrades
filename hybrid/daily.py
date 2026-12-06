@@ -30,7 +30,9 @@ def public_metadata(raw):
     for r in raw:
         sym=r["symbol"]
         unit="bp" if r.get("unit") in ("bp","bps") else "%"
-        rows.append({"symbol":sym,"name":r.get("name") or sym,"unit":unit,
+        rows.append({**({"bridge_dates":r["bridge_dates"]} if r.get("bridge_dates") else {}),
+                     **({"bridge_status":r["bridge_status"]} if r.get("bridge_status") else {}),
+                     "symbol":sym,"name":r.get("name") or sym,"unit":unit,
                      "asset_class":r.get("asset_class","unknown"),"provider":r.get("provider") or "unavailable",
                      "fixing":r.get("fixing") or "unverified","first_date":r.get("first_date") or None,
                      "last_date":r.get("last_date") or None,"stale":bool(r.get("stale",True)),

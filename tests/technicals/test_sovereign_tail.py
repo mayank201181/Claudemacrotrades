@@ -1,0 +1,49 @@
+from pathlib import Path
+from unittest.mock import patch
+
+import pandas as pd
+
+from technicals import chart_archive, data, sovereign_tail
+
+STAMP = pd.Timestamp("2026-12-06T02:00Z")
+ASSET = "US10Y"
+
+
+def sample(root, latest="2026-12-03"):
+    (root / "bars").mkdir(exist_ok=True)
+    d = pd.bdate_range(end=latest, periods=12)
+    frame = pd.DataFrame([[201,205,199,203]] * len(d),columns=data.OHLC,index=d)
+    frame.index.name = "date"
+    frame.to_csv(root / "bars" / (ASSET + ".csv"))
+    return {"asset":ASSET,"expected":"2026-12-04","last":latest,"status":"stale","reason":""}
+
+
+def test_missing_extrema_and_native_replacement(tmp_path):
+    row = sample(tmp_path)
+    marks = {"2026-12-03":8.1,"2026-12-04":2.1,"2026-12-07":2.2}
+    with patch.object(sovereign_tail,"_observed",return_value=(marks,{"provider":"US Treasury"})):
+        sovereign_tail.complete([row],tmp_path,STAMP)
+    panel = sovereign_tail._read_panel(tmp_path / "states" / (ASSET + ".csv"))
+    assert panel.index[-1] == pd.Timestamp("2026-12-04")
+    assert panel.close.iloc[-2:].tolist() == [203,210]
+    assert panel.iloc[-1][["open","high","low"]].isna().all()
+    assert row["status"] == "fresh" and row["source"] == "US Treasury"
+    week = data.weekly_bars(panel[data.OHLC],row["last_week"])
+    assert week.iloc[-1][["open","high","low"]].isna().all()
+    changes = sovereign_tail.source_changes(tmp_path,ASSET,{"D":chart_archive.native_rows(panel[data.OHLC]), "W":chart_archive.native_rows(week)})
+    assert changes["D"][-1] == changes["W"][-1] == ["2026-12-04", "US Treasury"]
+    replacement = sample(tmp_path,"2026-12-04")
+    with patch.object(sovereign_tail,"_observed",side_effect=AssertionError):
+        sovereign_tail.complete([replacement],tmp_path,STAMP)
+    replaced = sovereign_tail._read_panel(tmp_path / "states" / (ASSET + ".csv"))
+    assert replaced.iloc[-1]["source"] == sovereign_tail.NATIVE
+    assert replaced.iloc[-1]["high"] == 205
+    assert replacement["bar_type"] == "ohlc"
+
+
+def test_unpublished_official_date_does_not_advance_clock(tmp_path):
+    row = sample(tmp_path)
+    with patch.object(sovereign_tail,"_observed",return_value=({"2026-12-03":2.5},{"provider":"US Treasury"})):
+        sovereign_tail.complete([row],tmp_path,STAMP)
+    assert row["status"] == "stale"
+    assert not (tmp_path / "states" / (ASSET+".csv")).exists()

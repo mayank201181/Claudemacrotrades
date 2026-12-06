@@ -8,7 +8,7 @@ const HEADERS = {
   'Vary': 'Authorization, Accept-Encoding',
 };
 
-function reply(status, body) {
+export function reply(status, body) {
   return new Response(JSON.stringify(body), {status, headers: HEADERS});
 }
 
@@ -23,7 +23,7 @@ export async function chartReply(payload, acceptsGzip) {
     : new Response(json, {headers: HEADERS});
 }
 
-async function readRequest(req) {
+export async function readRequest(req) {
   if (Number(req.headers.get('content-length')) > 4096) return null;
   const reader = req.body?.getReader();
   if (!reader) return '';
@@ -57,6 +57,7 @@ export function selectWindow(shard, envelope, frame, requested) {
     frame, horizon, asOf: envelope.snapshot, build: envelope.build,
     status: shard.status[frame], available: shard.available, visibleFrom,
     bars: horizon ? shard.bars[frame].slice(Math.max(0, index - 199)) : [],
+    ...(shard.yieldSources ? {yieldSources: shard.yieldSources[frame]} : {}),
     ...(shard.printSessions ? {printSessions: horizon
       ? shard.printSessions[frame].filter(row => row[0] >= visibleFrom) : []} : {}),
   };
@@ -78,7 +79,7 @@ export function selectStudyWindow(shard, envelope, frame, requested, study, tape
 // The existing feed-index RPC checks desk membership before looking up the family.
 // The reserved family yields no feed data. Whole-dashboard links use the same gate
 // as the app. Never trust a display name or a client-side approval flag.
-export function createAuthorizer(config, request = fetch, environment = {}) {
+export function createAuthorizer(config, request = fetch, environment = {}, allowScan = true) {
   const {supabaseUrl, supabaseKey} = config;
   async function call(path, bearer, body) {
     const headers = {apikey: supabaseKey};
@@ -104,7 +105,7 @@ export function createAuthorizer(config, request = fetch, environment = {}) {
     const checkShare = async () => {
       const [all, scan] = await Promise.all([
         checkOne('/rest/v1/rpc/dash_share_all', {p_k: share.key, p_device: share.device, p_fn: 'dash_feed_index', p_args: args}),
-        checkOne('/rest/v1/rpc/dash_scan_ok', {p_k: share.key, p_device: share.device}),
+        allowScan ? checkOne('/rest/v1/rpc/dash_scan_ok', {p_k: share.key, p_device: share.device}) : 403,
       ]);
       return all === 200 || scan === 200 ? 200 : all === 503 || scan === 503 ? 503 : 403;
     };
