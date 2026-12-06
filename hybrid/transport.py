@@ -1,6 +1,7 @@
 """Shared keyless HTTP scheduler. Limits apply across all feed adapters in the job."""
 from __future__ import annotations
 import email.utils
+import http.client
 import threading
 import time
 import urllib.error
@@ -79,9 +80,15 @@ class Transport:
                     if exc.code in (429,503,504):
                         with self.lock:self.unavailable[group]=self.clock()+max(60,delay)
                     raise
-            except (TimeoutError, ConnectionError, urllib.error.URLError, OSError):
+            except (OSError, http.client.HTTPException) as exc:
                 if attempt == 2:
                     with self.lock:self.unavailable[group]=self.clock()+90
+                    if isinstance(exc, http.client.HTTPException):
+                        # IncompleteRead and malformed HTTP responses do not
+                        # necessarily inherit OSError. All feed adapters need
+                        # the same failure signal before choosing a backup.
+                        raise OSError(f"{host} returned an incomplete or invalid HTTP response "
+                                      f"after 3 attempts ({type(exc).__name__})") from exc
                     raise
                 delay = 2**attempt
             finally:

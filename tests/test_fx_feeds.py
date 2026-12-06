@@ -1,5 +1,6 @@
 """Quote convention and real transport/carried-stat regression tests. No network."""
 from datetime import date, timedelta
+import http.client
 import io
 import urllib.error
 import pytest
@@ -166,3 +167,40 @@ def test_fred_gets_plain_user_agent():
     t.fetch("https://www.federalreserve.gov/releases/h10/current/")
     assert seen["fred.stlouisfed.org"].startswith("python-requests/")
     assert seen["www.federalreserve.gov"].startswith("Mozilla/")
+
+
+@pytest.mark.parametrize("failure", [http.client.IncompleteRead(b"a45([", 200),
+                                     http.client.BadStatusLine("malformed response")])
+@pytest.mark.parametrize("recovers", [True, False])
+def test_protocol_error_retries_before_any_cache_write(tmp_path, monkeypatch, failure, recovers):
+    import gzip
+    from technicals import feeds
+
+    clock, attempts = Clock(), []
+    class BrokenResponse(io.BytesIO):
+        def read(self):
+            raise failure
+
+    def open_reply(request, timeout):
+        attempts.append(clock.now())
+        if len(attempts) == 2 and recovers:
+            return io.BytesIO(b"a45([]);")
+        return BrokenResponse()
+
+    monkeypatch.setattr(feeds.transport, "SHARED", Transport(open_reply, clock.now, clock.sleep))
+    path = tmp_path / "raw" / "duka" / "EURUSD" / "warm.json.gz"
+    old = b"a45([[0,1,2,1,2,1]]);"
+    feeds.rawsave(path, old)
+    initial = path.read_bytes()
+    url = feeds.source_bars.DUKA + "instrument=EUR%2FUSD"
+    if recovers:
+        assert feeds.fetch(url, path) == b"a45([]);"
+        assert gzip.decompress(path.read_bytes()) == b"a45([]);"
+        assert attempts == [0, 1]
+    else:
+        with pytest.raises(OSError, match="after 3 attempts") as err:
+            feeds.fetch(url, path)
+        assert err.value.__cause__ is failure
+        assert attempts == [0, 1, 3]
+        assert path.read_bytes() == initial
+        assert list(path.parent.iterdir()) == [path]
