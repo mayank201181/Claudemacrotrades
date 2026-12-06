@@ -129,3 +129,30 @@ def test_bridge_sources_never_accept_observations_or_ambiguous_dates(branch, gro
     save(path, doc)
     with pytest.raises(ValueError):
         audit_output(branch, sample=True)
+
+
+def test_ny_close_source_audit_rejects_ambiguous_or_price_bearing_dates(branch):
+    idx = json.loads((branch / 'hybrid.json').read_bytes())
+    row = idx['universe'][0]
+    first, last = '2000-01-07', '2000-01-11'
+    coverage = dict(rows=3, ny17_rows=1, h10_rows=2, ny17_pct=33.3333,
+                    source_counts={'ny17-dukascopy': 1, 'h10-noon': 2},
+                    first_date=first, last_date=last, latest_source='ny17-dukascopy',
+                    h10_ranges=[[first, '2000-01-10']])
+    row.update(asset_class='fx', fx_history='ny17-v1', first_date=first,
+               last_date=last, source='ny17-dukascopy', fx_coverage=coverage)
+    idx['settings']['fx_history'] = 'ny17-v1'
+    save(branch / 'hybrid.json', idx)
+    audit_output(branch, sample=True)
+
+    for changed in (
+        dict(h10_ranges=[[first, last]]), dict(h10_ranges=[[first, 1.5]]),
+        dict(h10_ranges=[['2000-01-08', '2000-01-10']]),
+        dict(h10_ranges=[[first, first], [first, first]]), dict(rows=4), dict(ny17_pct=95),
+        dict(source_counts={'ny17-dukascopy': True, 'h10-noon': 2}),
+        dict(source_counts={'2000-01-07': 3}), dict(latest_source='h10-noon'),
+    ):
+        row['fx_coverage'] = {**coverage, **changed}
+        save(branch / 'hybrid.json', idx)
+        with pytest.raises(ValueError):
+            audit_output(branch, sample=True)

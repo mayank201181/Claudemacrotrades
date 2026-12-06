@@ -1,13 +1,12 @@
-"""Fed H.10, ECB reference-rate crosses and the Dukascopy USD/CNH NY cut."""
+"""Hybrid FX production inputs and the reproducible legacy H.10 study."""
 from __future__ import annotations
-import csv, io, re, threading
+import csv, io, json, os, re
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date,datetime,timedelta
 from pathlib import Path
 from urllib.parse import urlencode
-from .cache import refresh_one,read_prices,read_meta,save_meta,store_series
+from .cache import atomic_text,refresh_one,read_prices,read_meta,save_meta,store_series
 from . import fx_bridge
-from .cnh import fetch_cnh, CHART as DUKA_URL
 from .transport import get_bytes
 
 H10=dict(EURUSD="DEXUSEU",GBPUSD="DEXUSUK",AUDUSD="DEXUSAL",NZDUSD="DEXUSNZ",
@@ -140,49 +139,100 @@ def refresh_h10(raw_dir, symbol, as_of, fetch, info):
                        complete_snapshot=True, replace_snapshot=True)
 
 
-def fetch_fx(raw_dir,as_of):
-    memo={};locks={};guard=threading.Lock()
-    def once(key,loader):
-        with guard: lock=locks.setdefault(key,threading.Lock())
-        with lock:
-            if key not in memo:
-                try:memo[key]=loader()
-                except Exception as e:memo[key]=e
-            val=memo[key]
-        if isinstance(val,Exception):raise val
-        return val
-    def base(sym):
-        if sym=="USDCNH":
-            info=meta(sym,"Dukascopy","USDCNH BID hourly",DUKA_URL,"17:00 America/New_York, last tradeable bid in preceding hour")
-            return refresh_one(raw_dir,sym,as_of,lambda a,b:fetch_cnh(raw_dir,a,b),info)
-        if sym[3:] in ECBCODES:
-            return refresh_one(raw_dir,sym,as_of,lambda a,b:once(("ecb",a,b),lambda:ecb_all(a,b))[sym[3:]],
-                    meta(sym,"ECB reference rates",sym[3:]+"/USD",ECB,"ECB common EUR reference; concertation ~14:10 Frankfurt"))
-        ticker=(H10 | H10_EXTRA)[sym];url=FRED+"id="+ticker
-        info=meta(sym,"Federal Reserve H.10",ticker,url,"12:00 America/New_York")
-        def fetch(start,end):
+FX_HISTORY = "ny17-v1"
+
+
+def official_history(cache_dir, as_of):
+    """Refresh genuine Fed observations in a store separate from legacy bridge quotes."""
+    official_dir = Path(cache_dir) / "h10_official"
+    tickers = H10 | H10_EXTRA
+    try:
+        week, through = board_release()
+    except (OSError, ValueError, KeyError, RuntimeError, TypeError, AttributeError, IndexError):
+        week, through = {}, ""
+    first_release_day = (date.fromisoformat(through) - timedelta(days=4)).isoformat() if through else ""
+
+    def base(symbol):
+        ticker = tickers[symbol]
+        url = FRED + "id=" + ticker
+        info = meta(symbol, "Federal Reserve H.10", ticker, url, "12:00 America/New_York")
+        weekly = week.get(COUNTRIES[symbol])
+
+        def fetch(start, end):
             try:
-                prices=fred_one(ticker,start,end)
-                if not prices:raise ValueError("no FRED H.10 rows")
-                through = max(prices)
-                try:
-                    weekly, covered = once("board_release", board_release)
-                    prices.update(weekly.get(COUNTRIES[sym], {}))
-                    through = max(through, covered)
-                except Exception:pass
-                return prices,dict(provider="Federal Reserve H.10 (FRED / Board weekly release)",url=url+" | "+BOARD,official_through=through)
-            except Exception as cause:
-                if (end-start).days<60:
-                    weekly,through=once("board_release",board_release)
-                    obs=weekly.get(COUNTRIES[sym],{})
-                    source=BOARD
+                prices = fred_one(ticker, start, end)
+                if not prices:
+                    raise ValueError("No H.10 observations in release window")
+            except (OSError, ValueError, KeyError, RuntimeError):
+                if (end - start).days >= 60 or not weekly:
+                    prices = archive(symbol, start, end)
                 else:
-                    obs=archive(sym,start,end);source=HIST.format(CODES[sym]);through=max(obs,default="")
-                return obs,dict(provider="Federal Reserve Board H.10",url=source,official_through=through,backup_reason=str(cause)[:180])
-        return refresh_h10(raw_dir,sym,as_of,fetch,info)
-    syms=["USDCNH",*H10,*H10_EXTRA,*("USD"+cc for cc in ECBCODES)]
-    with ThreadPoolExecutor(8) as pool: rows=list(pool.map(base,syms))
-    return [*rows,*build_crosses(raw_dir,as_of,rows)]
+                    prices = {}
+            prices.update(weekly or {})
+            return prices, {"official_through": through or max(prices, default="")}
+
+        refresh_one(official_dir, symbol, as_of, fetch, info)
+        prices = read_prices(official_dir, symbol)
+        if weekly is not None:
+            # ND in the latest official weekly table retracts an earlier
+            # observation, even if the FRED mirror still reports the old rate.
+            withdrawn = [day for day in prices if first_release_day <= day <= through and day not in weekly]
+            if withdrawn:
+                for day in withdrawn:
+                    del prices[day]
+                store_series(official_dir, symbol, prices)
+        return symbol, prices
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        return dict(pool.map(base, tickers))
+
+
+class FXHistoryError(RuntimeError):
+    """A partially merged or unverified private FX panel cannot be published."""
+
+
+def fetch_fx(raw_dir, as_of):
+    try:
+        return _build_fx(raw_dir, as_of)
+    except Exception as exc:
+        raise FXHistoryError("FX history could not be assembled and verified") from exc
+
+
+def _build_fx(raw_dir, as_of):
+    """Build one complete daily clock for Hybrid and Vol before either engine runs."""
+    from . import ny_fx
+    from vol.sources import fx_universe
+
+    root = Path(raw_dir)
+    technicals_root = Path(os.environ.get("NY17_TECHNICALS_ROOT") or root / "ny17-technicals")
+    symbols = sorted(fx_universe())
+    official = official_history(root, as_of)
+    panels = ny_fx.build(root, technicals_root, symbols, as_of, official)
+    if set(panels) != set(symbols):
+        raise ValueError("Incomplete NY-close FX panel inventory")
+    summaries = {symbol: ny_fx.coverage(bars) for symbol, bars in panels.items()}
+    if not any(s["ny17_rows"] for s in summaries.values()):
+        raise ValueError("No native NY-close FX history was recovered")
+    cutoff = str(as_of)
+    rows = []
+    for symbol in symbols:
+        bars, coverage = panels[symbol], summaries[symbol]
+        last = coverage["last_date"]
+        info = meta(symbol, "Technicals FX / Federal Reserve H.10", symbol, "",
+                    "17:00 America/New_York; H.10 noon only on otherwise missing pair-days")
+        info.update(fx_history=FX_HISTORY, fx_coverage=coverage, source=coverage["latest_source"],
+                    first_date=coverage["first_date"], last_date=last, data_through=last,
+                    rows=coverage["rows"], history_sufficient=len(bars) >= 252, as_of=cutoff,
+                    expected_lag_days=0, stale=last != cutoff,
+                    status=("missing" if not bars else "ok" if last == cutoff else "stale"),
+                    error="" if bars else "No qualifying NY-close or official H.10 observation")
+        # Replace the entire private input, including corrections, fallback removals
+        # and an intentionally empty symbol; a legacy noon CSV can never survive.
+        store_series(root, symbol, {day: bar.close for day, bar in bars.items()})
+        rows.append(save_meta(root, symbol, info))
+    receipt = {"as_of": cutoff, "fx_history": FX_HISTORY, "symbols": symbols}
+    atomic_text(root / "ny17" / "manifest.json", lambda f: json.dump(receipt, f, sort_keys=True))
+    return rows
 
 
 def build_crosses(raw_dir,as_of,base_rows):

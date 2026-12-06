@@ -69,7 +69,7 @@
     const table=(caption,heads,rows)=>'<div class="hy-wrap"><table><caption>'+text(caption)+'</caption><thead><tr>'+heads.map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
     const symbol=s=>assets.get(s)?.name || s;
     const unit=s=>assets.get(s)?.unit || '%';
-    const bridge=(date,...symbols)=>window.MacroDeskBridgeLabel?.(date,...symbols.map(s=>assets.get(s))) || '';
+    const fixingLabel=(date,...symbols)=>window.MacroDeskFxCloseLabel?.(date,...symbols.map(s=>assets.get(s))) || '';
     function findAsset(input,allow) {
       const norm=x=>String(x).trim().toUpperCase().replace(/[\s/]/g,'');
       return allow.find(s=>[s,symbol(s),...(assets.get(s)?.aliases||[])].some(v=>norm(v)===norm(input)));
@@ -140,7 +140,7 @@
         metrics([['P(anchor)',fraction(b.a)],['P(partner)',fraction(b.b)],['Joint',fraction(b.joint)],['Independent',fraction(b.independent)],
                  ['Lift','<strong>'+times(b.lift)+'</strong>'],['Conditional',fraction(b.conditional)],...extra,
                  [conditional?'Anchor hits / n_eff':'Windows / n_eff',fmt(conditional?r.a:r.n,0)+' / '+fmt(conditional?r.neffC:r.neffJ)],['95% CI',interval(r,conditional)]])+
-        '<div class="hy-meta">Pair through '+day(r.last)+bridge(day(r.last),state.anchor,cand)+(window.MacroDeskLagLabel?.(day(r.last))?' · '+window.MacroDeskLagLabel(day(r.last)):'')+(faded?' · '+warn(status?.status==='carried_prior'?'carried statistics through '+text(status.statistics_as_of||'unavailable')+' · regime date '+text(status.regime_date||'unavailable'):'stale input'):'')+
+        '<div class="hy-meta">Pair through '+day(r.last)+fixingLabel(day(r.last),state.anchor,cand)+(window.MacroDeskLagLabel?.(day(r.last))?' · '+window.MacroDeskLagLabel(day(r.last)):'')+(faded?' · '+warn(status?.status==='carried_prior'?'carried statistics through '+text(status.statistics_as_of||'unavailable')+' · regime date '+text(status.regime_date||'unavailable'):'stale input'):'')+
         (conditional?' · '+fmt(r.n,0)+' matched windows · target '+fraction(r.target):' · gain '+points(100*(b.joint-b.independent)))+
         (state.method==='fix'?' · HAC effective n':'')+' '+reasonNote(state.anchor,cand)+'</div>';
     }
@@ -168,7 +168,7 @@
       const st=assets.get(state.anchor);
       body.innerHTML=scannerControls(s)+'<div class="hy-section-head"><h2>'+ (cond?'Conditional hit rates':'Joint hit rates')+'</h2>'+
         meta(fmt(rows.length,0)+' candidates · history from '+text(s.history_start||'unavailable'))+'</div>'+
-        '<p class="hy-meta">'+(state.rank==='lift'?'Lift ranking requires n_eff ≥ 8 and joint HR ≥ 3%. ':'')+'Anchor '+text(symbol(state.anchor))+' through '+text(s.observation_date || st?.last_date || 'unavailable')+bridge(s.observation_date || st?.last_date,state.anchor)+(window.MacroDeskLagLabel?.(s.observation_date || st?.last_date)?' · '+window.MacroDeskLagLabel(s.observation_date || st?.last_date):'')+
+        '<p class="hy-meta">'+(state.rank==='lift'?'Lift ranking requires n_eff ≥ 8 and joint HR ≥ 3%. ':'')+'Anchor '+text(symbol(state.anchor))+' through '+text(s.observation_date || st?.last_date || 'unavailable')+fixingLabel(s.observation_date || st?.last_date,state.anchor)+(window.MacroDeskLagLabel?.(s.observation_date || st?.last_date)?' · '+window.MacroDeskLagLabel(s.observation_date || st?.last_date):'')+
         (st?.stale||s.anchor_status?.stale?' · '+warn('stale'):'')+' · regime snapshot '+text(s.regime_date||'unavailable')+
         ((Date.parse(index.as_of)-Date.parse(s.regime_date))/86400000>7?' · '+warn('stale regime snapshot'):'')+'</p>'+
         (rows.length ? '<div class="hy-list">'+rows.slice(0,visible).map((r,i)=>{
@@ -268,7 +268,7 @@
         (rows.length?'<div class="hy-list">'+rows.map((r,i)=>'<details class="hy-row" data-evrow="'+text(r.a+'|'+r.adir+'|'+r.b)+'">'+
           '<summary><span class="hy-head"><span class="hy-rank">'+(i+1)+'</span><span class="hy-name">'+text(r.a)+' '+text(r.adir)+' / '+text(r.b)+' '+text(r.bdir)+'</span></span>'+
           metrics([['Full',metricFmt(r.full,metric)],[text(r.cohort),metricFmt(r.recent,metric)],['Change','<strong>'+deltaFmt(r.delta,metric)+'</strong>'],['n / n_eff',fmt(r.n,0)+' / '+fmt(r.neff)]])+
-          '<span class="hy-meta">'+text(r.reading||'')+' · through '+text(r.end||'—')+bridge(r.end,r.a,r.b)+' · 95% change interval '+band(r.lo,r.hi,metric)+' '+reasonNote(r.a,r.b)+'</span></summary><div data-evdetail></div></details>').join('')+'</div>':
+          '<span class="hy-meta">'+text(r.reading||'')+' · through '+text(r.end||'—')+fixingLabel(r.end,r.a,r.b)+' · 95% change interval '+band(r.lo,r.hi,metric)+' '+reasonNote(r.a,r.b)+'</span></summary><div data-evdetail></div></details>').join('')+'</div>':
           '<p class="hy-meta">No qualifying pairs.</p>')+'</section>';
     }
     function perAnchor(sh) {
@@ -336,7 +336,7 @@
       return '<div class="hy-note">'+metrics([['Full joint frequency',rate(count,w.n)],['Conditional on first leg',rate(count,denominator)],
         ['Past 3Y joint',rate(count3,w.n_3y)],['Current rarity percentile',fmt(w.rarity_pct)]])+
         '<p>'+text(state.pa)+' '+aNow+' ('+fmt(w['move_'+a],2)+' '+text(unit(state.pa))+') and '+text(state.pb)+' '+bNow+
-        ' ('+fmt(w['move_'+b],2)+' '+text(unit(state.pb))+') through '+text(w.end)+bridge(w.end,state.pa,state.pb)+'. '+
+        ' ('+fmt(w['move_'+b],2)+' '+text(unit(state.pb))+') through '+text(w.end)+fixingLabel(w.end,state.pa,state.pb)+'. '+
         (aNow===state.sa&&bNow===state.sb?'The latest window matches.':'The latest window differs from the selected pattern.')+
         (w.stale?' '+warn('Stale observation.'):'')+'</p><p class="hy-meta">'+fmt(count,0)+' of '+fmt(w.n,0)+' matched windows. Flat means |move| ≤ '+fmt(flat,2)+' window σ. Rarity ranks the latest observed moves. '+reasonNote(state.pa,state.pb)+'</p></div>';
     }
@@ -358,8 +358,8 @@
           table('Same direction in both samples',['Sample','Joint','Independent','Gain','Windows'],[
             ['Full',pct(r.joint_full_pct),pct(r.independent_full_pct),points(r.gain_full_pp),fmt(r.n_full,0)],
             ['3Y',pct(r.joint_3y_pct),pct(r.independent_3y_pct),points(r.gain_3y_pp),fmt(r.n_3y,0)]])+
-          '<p class="hy-meta">Pair through '+text(r.pair_end||'unavailable')+bridge(r.pair_end,r.anchor,r.partner)+(r.stale?' · '+warn('stale'):'')+'</p></details>').join('')+'</div>' :'<p class="hy-meta">No eligible anchor rankings.</p>')+'</section>'+
-        '<section class="hy-section"><h2>Unusual now</h2>'+(unusual.length?'<ol class="hy-brief">'+unusual.map(r=>'<li><b>'+text(r.a)+' / '+text(r.b)+'</b> · '+text(r.reading)+' '+meta('Rarity '+fmt(r.rarity_pct)+' percentile · '+text(r.end))+bridge(r.end,r.a,r.b)+' '+reasonNote(r.a,r.b)+'</li>').join('')+'</ol>':'<p class="hy-meta">No current pair met the rarity cutoff.</p>')+'</section>';
+          '<p class="hy-meta">Pair through '+text(r.pair_end||'unavailable')+fixingLabel(r.pair_end,r.anchor,r.partner)+(r.stale?' · '+warn('stale'):'')+'</p></details>').join('')+'</div>' :'<p class="hy-meta">No eligible anchor rankings.</p>')+'</section>'+
+        '<section class="hy-section"><h2>Unusual now</h2>'+(unusual.length?'<ol class="hy-brief">'+unusual.map(r=>'<li><b>'+text(r.a)+' / '+text(r.b)+'</b> · '+text(r.reading)+' '+meta('Rarity '+fmt(r.rarity_pct)+' percentile · '+text(r.end))+fixingLabel(r.end,r.a,r.b)+' '+reasonNote(r.a,r.b)+'</li>').join('')+'</ol>':'<p class="hy-meta">No current pair met the rarity cutoff.</p>')+'</section>';
     }
     // Plackett's bivariate-normal identity, integrated in angular coordinates.
     function scenarioJoint(row,fa,fb) {
@@ -442,7 +442,7 @@
           const latest=r.realised_end||r.end||null;
           return '<details class="hy-row" data-imrow="'+text(id(r))+'"><summary><span class="hy-head"><span class="hy-rank">'+(i+1)+'</span><span class="hy-name">'+text(r.a)+' '+text(r.adir)+' / '+text(r.b)+' '+text(r.bdir||'—')+' · '+evTenorLabel(r.tenor)+'</span></span>'+
             metrics([['Implied',activeQuote?fraction(im):'—'],['Realised',fraction(h)],['Gap',priceable(r)?deltaFmt(gap(r),'conditional'):'—'],['Implied ρ',activeQuote?fmt(r.rho,2):'—']])+
-            '<span class="hy-meta">'+(bad?warn(bad)+' · ':'')+'Option date '+text(r.quote_date||'—')+' · expiry '+text(r.expiry||'—')+' · realised through '+text(latest||'unavailable')+bridge(latest,r.a,r.b)+
+            '<span class="hy-meta">'+(bad?warn(bad)+' · ':'')+'Option date '+text(r.quote_date||'—')+' · expiry '+text(r.expiry||'—')+' · realised through '+text(latest||'unavailable')+fixingLabel(latest,r.a,r.b)+
             ' '+reasonNote(r.a,r.b)+'</span></summary>'+
             (r.reason?'<p class="hy-meta">'+text(r.reason)+'</p>':'')+
             table('Realised comparison',['Full','2Y','1Y'],[[fraction(r.realised_full),fraction(r.realised_2y),fraction(r.realised_1y)]])+
@@ -473,8 +473,9 @@
         table('Excluded pairs by reason · a pair can have several reasons',['Reason','Distinct pairs'],Object.entries(catalog).map(([code,name])=>[text(name)+' <code>'+text(code)+'</code>',fmt(Object.values(related).filter(x=>x.includes(code)).length,0)]))+'</section>'+
         '<div class="hy-section-head"><h2>Source dates</h2>'+meta(fmt(sources.length,0)+' instruments · '+(stale?warn(fmt(stale,0)+' stale'):'0 stale'))+'</div>'+
         '<div class="hy-sources">'+table('Latest observation for each instrument',['Asset','Source / fixing','Observation dates','Status'],sources.map(r=>[
-          text(r.symbol),text(r.provider||'Unavailable')+(r.fixing?'<div class="hy-meta">'+text(r.fixing)+'</div>':''),
-          text(r.last_date||'—')+bridge(r.last_date,r.symbol)+(window.MacroDeskLagLabel?.(r.last_date)?' · '+window.MacroDeskLagLabel(r.last_date):'')+(r.first_date?'<div class="hy-meta">From '+text(r.first_date)+'</div>':''),
+          text(r.symbol),text(r.provider||'Unavailable')+(r.fixing?'<div class="hy-meta">'+text(r.fixing)+'</div>':'')+
+          (r.fx_coverage?.rows?'<div class="hy-meta">'+text(window.MacroDeskFxCoverage?.(r) || '')+'</div>':''),
+          text(r.last_date||'—')+fixingLabel(r.last_date,r.symbol)+(window.MacroDeskLagLabel?.(r.last_date)?' · '+window.MacroDeskLagLabel(r.last_date):'')+(r.first_date?'<div class="hy-meta">From '+text(r.first_date)+'</div>':''),
           (r.stale?warn('Stale'+(r.status&&r.status!=='stale'?' · '+text(r.status):'')):text(r.status||'current'))+
           (r.error?'<div class="hy-meta">'+(r.stale?'Source note':'History check')+' · '+text(r.error)+'</div>':'')]))+'</div>';
     }

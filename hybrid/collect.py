@@ -5,7 +5,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from pathlib import Path
 from . import fx_sources,market_sources,transport
-from .cache import read_meta, read_prices
+from .cache import read_meta
 
 ALIASES={"NASDAQ":"NDX","NIKKEI":"N225","NIFTY50":"NIFTY","FTSE100":"FTSE","GOLD":"XAUUSD","SILVER":"XAGUSD"}
 
@@ -54,7 +54,15 @@ def load_catalog(cache_dir,as_of,previous_index=None,issues=None):
                   "history_sufficient":False,"error":(issues or {}).get(sym,"No source received")}
         elif meta.get("as_of")!=str(as_of):
             meta.update(stale=True,status="carried",error=(issues or {}).get(sym,"Refresh incomplete; prior observation retained"))
-        meta=merge_previous(meta,previous.get(sym))
+        prior = previous.get(sym)
+        meta=merge_previous(meta,prior)
+        if info["asset_class"] == "fx" and sym != "DXY" and not meta.get("rows"):
+            from .ny_fx import coverage
+            retained = prior.get("fx_coverage") if prior and prior.get("fx_history") == fx_sources.FX_HISTORY else None
+            fx_coverage = retained or coverage({})
+            meta.update(fx_history=fx_sources.FX_HISTORY, fx_coverage=fx_coverage,
+                        first_date=fx_coverage["first_date"], last_date=fx_coverage["last_date"],
+                        source=fx_coverage["latest_source"])
         meta["aliases"]=[x for x,y in ALIASES.items() if y==sym]
         if meta["asset_class"]=="rates": meta["unit"]="bp"
         else:meta["unit"]="%"
@@ -74,6 +82,8 @@ def collect(cache_dir,as_of,previous_index=None,deadline=None):
                   [(fx_sources.fetch_fx,"fx"),(market_sources.fetch_markets,"markets")]}
             for job,group in jobs.items():
                 try:job.result()
+                except fx_sources.FXHistoryError:
+                    raise
                 except Exception as e:
                     for sym,info in inventory().items():
                         if (info["asset_class"]=="fx" and sym!="DXY")==(group=="fx"):

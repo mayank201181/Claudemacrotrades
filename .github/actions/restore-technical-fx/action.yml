@@ -1,0 +1,33 @@
+name: Restore native FX histories
+description: Open the latest trusted main Technicals vault into runner-temporary storage.
+inputs:
+  encryption-key:
+    description: Existing encryption key for the private research vault
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Set the native FX root
+      shell: bash
+      run: echo "NY17_TECHNICALS_ROOT=$RUNNER_TEMP/technicals-history" >> "$GITHUB_ENV"
+    - name: Restore sealed Technicals inputs
+      if: inputs.encryption-key != ''
+      uses: actions/cache/restore@v4
+      with:
+        # Cache path and prefix must match the writer in technicals.yml.
+        path: ${{ runner.temp }}/technicals-vault/history.aes
+        key: technicals-sealed-v1-${{ github.run_id }}-${{ github.run_attempt }}
+        restore-keys: technicals-sealed-v1-
+    - name: Open native histories outside the checkout
+      shell: bash
+      env:
+        HYBRID_CACHE_KEY: ${{ inputs.encryption-key }}
+      run: |
+        umask 077
+        mkdir -p "$NY17_TECHNICALS_ROOT"
+        archive="$RUNNER_TEMP/technicals-vault/history.aes"
+        if test -s "$archive"; then
+          python -m hybrid.cache_vault unseal --cache "$NY17_TECHNICALS_ROOT" --archive "$archive"
+        else
+          echo "::notice::No sealed Technicals archive found. The native loader will recover available history."
+        fi

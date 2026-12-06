@@ -17,7 +17,9 @@ def test_dated_cache_reused_without_network(tmp_path,monkeypatch):
     def forbidden(*args,**kwargs):
         raise AssertionError('unexpected Hybrid refresh')
     monkeypatch.setattr('hybrid.collect.collect',forbidden)
-    dump(tmp_path/'metadata/EURUSD.json',{'as_of':'2026-12-01'})
+    monkeypatch.setattr('vol.sources.fx_universe', lambda: {'EURUSD'})
+    dump(tmp_path/'ny17/manifest.json', dict(as_of='2026-12-01', fx_history='ny17-v1', symbols=['EURUSD']))
+    (tmp_path/'ny17/EURUSD.csv').touch()
     assert rebuild_hybrid_if_needed(tmp_path,'2026-12-01',1)=='restored'
 
 

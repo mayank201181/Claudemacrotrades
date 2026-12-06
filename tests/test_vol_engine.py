@@ -103,6 +103,12 @@ def test_provisional_and_failed_cache_carry(tmp_path):
     carried=json.loads((out2/"assets/EURUSD.json").read_text())
     assert carried["stale"] and carried["date"]=="2026-11-27" and carried["statistics_as_of"]=="2026-11-27"
     assert carried["tenors"]["5"]["provisional"] is None
+    engine.build(tmp_path,[{**row,"status":"missing","fx_history":"ny17-v1"}],[],"2026-11-30",out2,
+                 workers=1,previous=out1)
+    migrated=json.loads((out2/"assets/EURUSD.json").read_text())
+    assert migrated["date"] is None and migrated["status"]=="missing"
+    assert migrated["tenors"]["5"]["current"]["rv"] is None
+
 
 
 def test_local_official_close_has_separate_iv_clock_and_dtcc_provenance(tmp_path):

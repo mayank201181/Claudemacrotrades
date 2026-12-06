@@ -19,6 +19,8 @@ from functools import lru_cache
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from hybrid.audit_output import FX_CLOSE_SOURCES
+
 BRANCHES = ("technicals", "hybrid", "vol", "drivers", "countries")
 PRIMARY = dict(
     technicals="indicators.json",
@@ -152,6 +154,7 @@ REASONS = {
     "partial_or_unavailable",
     "published_after_previous_close",
     "missing_noon_observation",
+    "no_new_fx_observation",
     "noon_bridge_not_enabled",
     "noon_source_unavailable",
 }
@@ -276,6 +279,8 @@ def load(root, name):
 
 def bridge_source(a):
     day = a.get("last_date")
+    if a.get("fx_history") == "ny17-v1":
+        return a.get("fx_coverage", {}).get("latest_source") if day else None
     if day:
         for source, dates in (a.get("bridge_sources") or {}).items():
             if day in dates:
@@ -287,7 +292,7 @@ def bridge_source(a):
 
 def spot_row(day, a, branch):
     symbol = a["symbol"]
-    cal = symbol_calendar(symbol, branch, a.get("fixing") or "")
+    cal = symbol_calendar(symbol, branch, "" if a.get("fx_history") == "ny17-v1" else a.get("fixing") or "")
     result = row(day, symbol, a["last_date"], cal, reason=spot_reason(a, symbol))
     # A newer missing quote explains the lag. Keep the actual origin of the
     # last observed date independently, including Yahoo-backed cross legs.
@@ -298,6 +303,8 @@ def spot_row(day, a, branch):
 
 
 def spot_reason(a, symbol):
+    if a.get("fx_history") == "ny17-v1":
+        return "no_new_fx_observation"
     bridge_status = a.get("bridge_status")
     if bridge_status:
         return {
@@ -458,7 +465,7 @@ def validate_report(report, branch=None):
             not isinstance(r, dict)
             or set(r) - {"source"} != fields
             or ("source" in r and (branch or report["branch"]) not in ("hybrid", "vol"))
-            or ("source" in r and (r["source"] not in ("bridge-yahoo", "bridge-dukascopy") or not r["last"]))
+            or ("source" in r and (r["source"] not in FX_CLOSE_SOURCES | {"bridge-yahoo", "bridge-dukascopy"} or not r["last"]))
             or not isinstance(r["id"], str)
             or not re.fullmatch(r"[A-Za-z][A-Za-z0-9_ /-]{0,134}", r["id"])
             or r["id"] in ids

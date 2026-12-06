@@ -1,3 +1,9 @@
+## New York FX close for Hybrid and Vol
+
+The 6 December decision replaces the interim noon bridge. Recompute the full FX history from the private Technicals daily OHLC and the same hourly collectors, 17:00 America/New_York session roll, cleaning and quiet-hour rules. Where two USD legs have a same-session close, they can supply a cross close. An actual same-date H.10 observation, or cross of two official H.10 legs, supplies a labelled noon close only on dates still missing. Neither constructed crosses nor noon fills supply an intraday high or low. Elapsed-time gaps remain visible. Published outputs contain statistics, counts and date-only provenance. The comparison script pairs the last published pre-change dashboard with the first new one at the same cutoff. That baseline included H.10, vendor-session FX and UTC candles.
+
+## Historical noon-bridge and sovereign checks
+
 # Reproducing the A55 feed comparisons
 
 The FX sample spans 5 December 2024 to 4 December 2026. The official archive contained data through 27 November 2026 when the inputs were frozen. Each spot comparison uses a quote dated 12:00 New York on the federal calendar, in the same base/quote direction as the Federal Reserve H.10 series. For each of the 15 admitted instruments the daily bridge requires positive-volume hourly bid and ask opens on the actual New York noon candle. For each missing primary date, Yahoo can supply the opening observation of the actual 12:00 New York minute in an active noon hour; this fallback applies to every H.10 pair, including INR and MYR. Missing or frozen quotes leave that date absent. The measure is the absolute difference in basis points of spot, computed as 10,000 × |bridge / H.10 − 1|. Pooled quantiles give each matched currency-day equal weight.

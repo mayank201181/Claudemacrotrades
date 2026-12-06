@@ -1,4 +1,4 @@
-"""Independent public H1 re-read versus stored native D1 FX range, with aligned UTC bounds."""
+"""Independent public H1 re-read versus stored native ranges, aligned to the recorded session."""
 from __future__ import annotations
 import argparse
 import csv
@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 from statistics import median
 from urllib.parse import urlencode
+from zoneinfo import ZoneInfo
 
 from hybrid.transport import get_bytes
 
@@ -17,6 +18,9 @@ def compare(cache,as_of,fetch=get_bytes):
     result=[]
     end=datetime.combine(as_of+timedelta(days=1),time(),timezone.utc)
     for symbol in SYMBOLS:
+        meta = Path(cache) / "metadata" / (symbol + ".json")
+        uses_ny = meta.is_file() and json.loads(meta.read_text()).get("fx_history") == "ny17-v1"
+        zone = ZoneInfo("America/New_York") if uses_ny else timezone.utc
         q=urlencode(dict(path="chart/json3",instrument=symbol[:3]+"/"+symbol[3:],offer_side="BID",interval="1HOUR",
             time_direction="P",last_update=int(end.timestamp()*1000),limit=5000,splits="true",stocks="true",jsonp="hourcheck"))
         url="https://freeserv.dukascopy.com/2.0/index.php?"+q
@@ -26,8 +30,11 @@ def compare(cache,as_of,fetch=get_bytes):
         for tick in json.loads(script[len("hourcheck("):-2]):
             if not tick:continue
             stamp,op,hi,lo,cl,volume=tick;t=datetime.fromtimestamp(stamp/1000,timezone.utc)
-            if volume>0 and 0<lo<=min(op,cl)<=max(op,cl)<=hi and t.weekday() in (1,2,3) and t.minute==0:
-                byday[t.date()][t.hour]=(hi,lo,cl)
+            local = t.astimezone(zone)
+            session = (local + timedelta(hours=7)).date() if uses_ny else local.date()
+            if volume>0 and 0<lo<=min(op,cl)<=max(op,cl)<=hi and session.weekday() in (1,2,3) and t.minute==0:
+                byday[session][local.hour]=(hi,lo,cl)
+        session_name = "17:00 New York" if uses_ny else "UTC"
         previous=None;samples=[]
         with (Path(cache)/"ohlc"/(symbol+".csv")).open() as f:
             for row in csv.DictReader(f):
@@ -49,7 +56,7 @@ def compare(cache,as_of,fetch=get_bytes):
             result.append(dict(component="Dukascopy daily/hourly",cell=symbol,measure=measure,observed=observed,
                 n=len(samples),first=str(samples[0][0]),last=str(samples[-1][0]),status="PASS" if condition else "FAIL",
                 threshold="n>=30 and median absolute same-day range gap <0.05% of prior spot",
-                evidence="Native D1 cache vs separately fetched 5,000 positive-volume-capable H1 BID candles; Tue–Thu full 24 distinct UTC hours only; gap=(D1 range−H1 range)/prior D1 close × 100.",
+                evidence=f"Native D1 cache vs independently fetched H1 BID candles, Tue–Thu sessions with 24 distinct hours on the {session_name} cut. Range gap is in percent of the prior close.",
                 source=url))
     return result
 

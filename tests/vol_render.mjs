@@ -38,7 +38,9 @@ for(const record of rows){
  if(tr){
   const meta=symbols.get(record.symbol),date=record.observed_at||record.end||meta.last_date;
   const sources=meta.bridge_sources||{};
-  const source=sources['bridge-yahoo']?.includes(date)?'bridge-yahoo'
+  const c=meta.fx_coverage, weekday=new Date(date+'T00:00:00Z').getUTCDay();
+  const actualNY=c && (date===c.last_date ? c.latest_source : weekday>0 && weekday<6 && c.h10_ranges.some(([lo,hi])=>lo<=date&&date<=hi) ? 'h10-noon' : undefined);
+  const source=meta.fx_history==='ny17-v1'?actualNY||undefined:sources['bridge-yahoo']?.includes(date)?'bridge-yahoo'
     : (sources['bridge-dukascopy']?.includes(date)||meta.bridge_dates?.includes(date))?'bridge-dukascopy':undefined;
   assert.equal(tr.cells[0].querySelector('.md-fixing-note')?.dataset.source,source);
  }

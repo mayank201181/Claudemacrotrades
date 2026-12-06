@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import argparse
-from collections import Counter
 import csv
 from datetime import date, datetime, timezone, timedelta
 import hashlib
@@ -41,20 +40,12 @@ def generation(directory, index, brief):
 
 def rebuild_hybrid_if_needed(directory, as_of, budget):
     from hybrid.collect import collect
-    from hybrid import fx_bridge, fx_sources
-    metadata=directory/'metadata'
-    observed = []
-    recheck = False
-    for path in metadata.glob('*.json'):
-        try: meta = load_json(path)
-        except (OSError,ValueError): continue
-        observed.append(meta.get('as_of'))
-        symbol = path.stem
-        if (symbol in fx_sources.H10 or symbol in fx_sources.H10_EXTRA) and meta.get("fixing") == fx_bridge.NOON:
-            recheck |= "bridge_yahoo_dates" not in meta or meta.get("bridge_status") == "not_enabled"
-    if not recheck and observed and Counter(observed).most_common(1)[0][0]==as_of:
+    from .sources import ny_generation_ready
+    if ny_generation_ready(directory, as_of):
         return 'restored'
     collect(directory,as_of,deadline=time.monotonic()+budget)
+    if not ny_generation_ready(directory, as_of):
+        raise ValueError("Hybrid refresh did not complete the matching private NY FX generation")
     return 'refreshed'
 
 
@@ -73,8 +64,7 @@ def run(cache,hybrid_cache,previous,out,as_of,workers,offline=False,timing=None,
     hstatus='offline' if offline else rebuild_hybrid_if_needed(hybrid_cache,as_of,150)
     stamp('hybrid_ready_s')
     if offline:
-        metadata=load_json(private/'catalog.json')
-        if metadata is None: raise ValueError('No private Vol catalogue for offline rebuild')
+        metadata=sources.offline_catalog(private, as_of)
     else:
         metadata=sources.refresh(private,as_of,hybrid_cache=hybrid_cache)
         engine.dump(private/'catalog.json',metadata)
@@ -111,7 +101,7 @@ def run(cache,hybrid_cache,previous,out,as_of,workers,offline=False,timing=None,
         universe,coverage,brief=publish.brief_and_coverage(stage,metadata,result,as_of,previous=previous)
         if not coverage['with_outcome']:raise ValueError('No completed window was available for publication')
         extra=write_views(stage,metadata,result)
-        idx=dict(schema=1,as_of=as_of,universe=universe,coverage=coverage,cboe=publish.public_cboe(cb_rows),
+        idx=dict(schema=1,as_of=as_of,fx_history="ny17-v1",universe=universe,coverage=coverage,cboe=publish.public_cboe(cb_rows),
                  dtcc=cvr,brief=brief,**extra)
         generation(stage,idx,brief)
         checked=audit(stage)
