@@ -111,12 +111,24 @@ def test_vol_reopens_legacy_noon_cache(tmp_path, monkeypatch):
     from vol.daily import rebuild_hybrid_if_needed
     day = "2025-03-10"
     row = dict(as_of=day, fixing=fx_bridge.NOON, official_through="2025-03-07", bridge_dates=[day])
-    monkeypatch.setattr("hybrid.collect.collect", lambda *args, **kwargs: None)
-    cache.save_meta(tmp_path, "USDCNY", row)
-    assert rebuild_hybrid_if_needed(tmp_path, day, 1) == "refreshed"
-    row.update(bridge_yahoo_dates=[day])
-    cache.save_meta(tmp_path, "USDCNY", row)
-    assert rebuild_hybrid_if_needed(tmp_path, day, 1) == "restored"
+    from vol.sources import write_json
+    monkeypatch.setattr("vol.sources.fx_universe", lambda: {"USDCNY"})
+    calls = []
+
+    def rebuild(root, as_of, **kwargs):
+        calls.append(as_of)
+        (root / "ny17").mkdir(exist_ok=True)
+        (root / "ny17/USDCNY.csv").touch()
+        write_json(root / "ny17/manifest.json",
+                   dict(as_of=as_of, fx_history="ny17-v1", symbols=["USDCNY"]))
+
+    monkeypatch.setattr("hybrid.collect.collect", rebuild)
+    for bridge in ({}, {"bridge_yahoo_dates": [day]}):
+        (tmp_path / "ny17/manifest.json").unlink(missing_ok=True)
+        cache.save_meta(tmp_path, "USDCNY", {**row, **bridge})
+        assert rebuild_hybrid_if_needed(tmp_path, day, 1) == "refreshed"
+        assert rebuild_hybrid_if_needed(tmp_path, day, 1) == "restored"
+    assert calls == [day, day]
 
 
 def test_official_withdrawal_scrubs_cached_fallback_and_vol_cross(tmp_path,monkeypatch):

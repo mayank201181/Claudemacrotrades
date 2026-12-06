@@ -27,7 +27,7 @@ UNUSUAL = 'a b months end age_days n rarity_pct move_a move_b z_a z_b reading ra
 PATTERN = ('anchor anchor_direction partner partner_state months end n frequency_pct conditional_pct '
            'rarity_pct matches reading stale')
 ASSET = ('symbol name asset_class unit provider fixing first_date last_date stale status error aliases '
-         'history_sufficient rows bridge_dates bridge_sources bridge_status')
+         'history_sufficient rows bridge_dates bridge_sources bridge_status source fx_history fx_coverage')
 ERROR_TEXT = {'timeout','rate limited (HTTP 429)','source returned no observations','source unavailable',
               'invalid provider response','incomplete history','source request failed','missing upstream input',
               'provider refresh failed'}
@@ -127,6 +127,60 @@ def validate_bridge_dates(row):
     require(len(seen) <= 90, 'too many FX bridge dates')
 
 
+FX_CLOSE_SOURCES = frozenset(('ny17-dukascopy', 'ny17-yahoo', 'ny17-cross', 'ny17-technicals', 'h10-noon'))
+
+
+def _iso_day(value):
+    require(isinstance(value, str) and re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}', value),
+            'invalid FX coverage date')
+    return date.fromisoformat(value)
+
+
+def validate_fx_coverage(row):
+    """Dates and aggregate counts only. No market observations may occur in this structure."""
+    if 'fx_history' not in row and 'fx_coverage' not in row:
+        return
+    require(row.get('fx_history') == 'ny17-v1' and row.get('asset_class') == 'fx',
+            'unexpected FX history version or asset class')
+    require(not {'bridge_dates', 'bridge_sources', 'bridge_status'}.intersection(row),
+            'NY close history cannot include legacy noon bridge metadata')
+    coverage = row.get('fx_coverage')
+    names = 'rows ny17_rows h10_rows ny17_pct source_counts first_date last_date latest_source h10_ranges'
+    fields(coverage, names, names.split(), ('source_counts', 'h10_ranges'))
+    n, ny, h10 = (coverage[k] for k in ('rows', 'ny17_rows', 'h10_rows'))
+    counts = coverage['source_counts']
+    require(type(counts) is dict and set(counts) <= FX_CLOSE_SOURCES,
+            'unexpected FX close source counts')
+    require(all(type(v) is int and 0 <= v <= 100_000 for v in (n, ny, h10, *counts.values())),
+            'invalid FX coverage counts')
+    require(n == ny + h10 == sum(counts.values()) and h10 == counts.get('h10-noon', 0),
+            'inconsistent FX coverage counts')
+    require('rows' not in row or (type(row['rows']) is int and row['rows'] == n),
+            'inconsistent published observation count')
+    pct = coverage['ny17_pct']
+    require((numeric(pct) and 0 <= pct <= 100 and abs(pct - 100 * ny / n) < 0.01) if n else pct is None,
+            'inconsistent NY close percentage')
+    first, last, src = (coverage[k] for k in ('first_date', 'last_date', 'latest_source'))
+    require((row.get('first_date'), row.get('last_date'), row.get('source')) == (first, last, src),
+            'inconsistent latest FX observation')
+    spans = bounded_list(coverage['h10_ranges'], h10)
+    if not n:
+        require(first is None and last is None and src is None and not spans, 'unexpected empty FX history metadata')
+        return
+    require(_iso_day(first) <= _iso_day(last) and counts.get(src, 0) > 0, 'invalid FX observation endpoints')
+    previous, observed = None, 0
+    for span in spans:
+        require(type(span) is list and len(span) == 2, 'invalid H.10 fill span')
+        start, end = map(_iso_day, span)
+        require(start.weekday() < 5 and end.weekday() < 5 and first <= span[0] <= span[1] <= last
+                and (previous is None or start > previous), 'unordered or out-of-bounds H.10 fill span')
+        weeks, extra = divmod((end - start).days + 1, 7)
+        observed += weeks * 5 + sum((start.weekday() + i) % 7 < 5 for i in range(extra))
+        previous = end
+    require(observed == h10 and (bool(spans) and spans[-1][1] == last) == (src == 'h10-noon'),
+            'H.10 fill dates disagree with coverage')
+
+
 def symbols(arr):
     require(all(isinstance(x,str) and SYMBOL.fullmatch(x) for x in bounded_list(arr,500)), 'invalid asset symbols')
     require(len(set(arr))==len(arr),'repeated asset symbols')
@@ -141,8 +195,9 @@ def index_document(doc):
     fields(doc,keys,keys.split(),nested)
     universe=[]
     for asset in bounded_list(doc['universe'],500):
-        fields(asset,ASSET,['symbol'],['aliases','bridge_dates','bridge_sources'])
+        fields(asset,ASSET,['symbol'],['aliases','bridge_dates','bridge_sources','fx_coverage'])
         validate_bridge_dates(asset)
+        validate_fx_coverage(asset)
         universe.append(asset['symbol'])
         for text in bounded_list(asset.get('aliases',[]),12):
             require(isinstance(text,str),'invalid alias'); check_string(text)
@@ -156,7 +211,11 @@ def index_document(doc):
     rows(doc['unusual_now'],UNUSUAL,30)
     rows(doc['patterns'],PATTERN,8)
     settings=doc['settings']
-    fields(settings,'flat_z pattern_months state_order',nested=['pattern_months','state_order'])
+    fields(settings,'flat_z pattern_months state_order fx_history',nested=['pattern_months','state_order'])
+    if 'fx_history' in settings:
+        require(settings['fx_history'] == 'ny17-v1', 'unknown Hybrid FX history contract')
+        require(all(a.get('fx_history') == settings['fx_history'] for a in doc['universe']
+                    if a.get('asset_class') == 'fx' and a.get('symbol') != 'DXY'), 'mixed FX conventions in Hybrid universe')
     require(settings['pattern_months']==[1,3] and settings['state_order']==['down','flat','up'],'invalid pattern grid')
     if doc['schema']==2:
         from . import audit_dependence as dep

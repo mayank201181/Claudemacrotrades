@@ -11,7 +11,7 @@ from pathlib import Path
 import re
 
 from hybrid.audit_output import (ANCHOR_LIMIT, BRIEF_LIMIT, INDEX_LIMIT, RAW_KEY, SYMBOL, bounded_list,
-                                 check_string, fields, numeric, read_json, require, validate_bridge_dates)
+                                 check_string, fields, numeric, read_json, require, validate_bridge_dates, validate_fx_coverage)
 from . import views
 from .cboe import HISTORY, INDICES
 from .engine import CHART_COLS, E_METRICS, HITS, PERCENT_FIELDS, TENORS
@@ -183,12 +183,16 @@ def brief(doc,universe,stamped):
 
 def catalog(index):
     nested=('universe','coverage','cboe','dtcc','brief','views')
-    record(index,['schema','as_of','build_id',*nested],nested,nested)
+    record(index,['schema','as_of','build_id','fx_history',*nested],nested,nested)
+    require(index.get('fx_history') in (None, 'ny17-v1'), 'unknown FX history convention')
     require(index['schema']==1,'unknown index version')
     symbols=set()
     for row in bounded_list(index['universe'],2000):
-        record(row,META,('symbol','unit','stale','status'),('aliases','chips','groups','bridge_dates','bridge_sources'))
+        record(row,META,('symbol','unit','stale','status'),('aliases','chips','groups','bridge_dates','bridge_sources','fx_coverage'))
         validate_bridge_dates(row)
+        if row.get('asset_class') == 'fx':
+            require(row.get('fx_history') == index.get('fx_history'), 'mixed FX history conventions')
+        validate_fx_coverage(row)
         sym=row['symbol'];require(isinstance(sym,str) and SYMBOL.fullmatch(sym) and sym not in symbols,"duplicate or invalid symbol")
         symbols.add(sym)
         for k in ('chips','aliases','groups'):

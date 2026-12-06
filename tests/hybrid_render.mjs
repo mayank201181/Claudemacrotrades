@@ -190,7 +190,7 @@ for(const meta of data.universe){
   const row=sourceRows.find(r=>r.cells[0].textContent===meta.symbol);
   assert.ok(row,'source row '+meta.symbol);
   const sources=meta.bridge_sources||{};
-  const source=sources['bridge-yahoo']?.includes(meta.last_date)?'bridge-yahoo'
+  const source = meta.fx_history==='ny17-v1' ? meta.fx_coverage.latest_source || undefined : sources['bridge-yahoo']?.includes(meta.last_date)?'bridge-yahoo'
     : (sources['bridge-dukascopy']?.includes(meta.last_date)||meta.bridge_dates?.includes(meta.last_date))?'bridge-dukascopy':undefined;
   assert.equal(row.cells[2].querySelector('.md-fixing-note')?.dataset.source,source);
 }
@@ -201,6 +201,13 @@ assert.equal(w.MacroDeskBridgeLabel(fixingDay,{}),'');
 assert.match(w.MacroDeskBridgeLabel(fixingDay,oldFix),/Dukascopy bid\/ask opening midpoint/);
 assert.match(w.MacroDeskBridgeLabel(fixingDay,oldFix,yahooFix),/data-source="bridge-yahoo"/);
 check('bridge label matches source dates and clears on replacement');
+const closeMeta={fx_history:'ny17-v1',fx_coverage:{first_date:'2000-01-03',last_date:'2000-01-12',latest_source:'ny17-yahoo',h10_ranges:[['2000-01-07','2000-01-10']],rows:8,ny17_rows:6,ny17_pct:75,h10_rows:2}};
+assert.match(w.MacroDeskFxCloseLabel('2000-01-10',closeMeta),/data-source="h10-noon"/);
+assert.equal(w.MacroDeskFxCloseLabel('2000-01-08',closeMeta),'');
+assert.equal(w.MacroDeskFxCloseLabel('2000-01-06',closeMeta),'');
+assert.match(w.MacroDeskFxCloseLabel('2000-01-12',closeMeta),/17:00 NY · Yahoo/);
+assert.match(w.MacroDeskFxCoverage(closeMeta),/75% at 17:00 NY · 2 H.10 noon fills \/ 8 observations/);
+check('NY close, Yahoo-hourly provenance and dated H.10 exception intervals');
 for(const s of data.universe.filter(x=>x.last_date&&x.first_date).slice(0,3)){assert.ok(el.textContent.includes(s.last_date));assert.ok(el.textContent.includes('From '+s.first_date));}
 for(const s of data.universe.filter(x=>!x.stale&&x.error).slice(0,2))assert.ok(el.textContent.includes('History check · '+s.error));check('method and dated source coverage');
 assert.ok(el.textContent.includes('Related pairs'));for(const code of Object.keys(data.related.reasons))assert.ok(el.textContent.includes(code));

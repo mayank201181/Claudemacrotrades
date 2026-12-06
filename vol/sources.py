@@ -170,14 +170,78 @@ def completed_local(sym,native,as_of,now,previous=None):
         return part,{},previous
     return part,{ended:value},ended
 
+def ny_generation_ready(hybrid, as_of):
+    manifest = read(hybrid / "ny17" / "manifest.json")
+    if manifest.get("as_of") != str(as_of) or manifest.get("fx_history") != "ny17-v1":
+        return False
+    symbols = fx_universe()
+    return (symbols.issubset(manifest.get("symbols") or ()) and
+            all((hybrid / "ny17" / (s + ".csv")).is_file() for s in symbols))
+
+
+def offline_catalog(root, as_of):
+    rows = read(root / "catalog.json")
+    fx = {r["symbol"] for r in rows if r.get("asset_class") == "fx" and
+          r.get("as_of") == str(as_of) and r.get("fx_history") == "ny17-v1"}
+    if fx != fx_universe():
+        raise ValueError("Offline Vol requires a complete private 17:00 New York FX generation for its as-of date")
+    return rows
+
+
+def refresh_ny_fx(root, hybrid, symbol, as_of, now):
+    from hybrid import ny_fx
+    panel = ny_fx.read_panel(hybrid, symbol)
+    coverage = ny_fx.coverage(panel)
+    proof = legacy.read_meta(hybrid, symbol)
+    if (proof.get("fx_history") != "ny17-v1" or proof.get("as_of") != str(as_of)
+            or proof.get("fx_coverage") != coverage or (coverage["last_date"] or "") > str(as_of)):
+        raise ValueError(f"{symbol} has inconsistent private 17:00 NY history and coverage")
+    rows = {d: (bar.open, bar.high, bar.low, bar.close) for d, bar in panel.items()}
+    ranges = sorted(d for d, row in rows.items() if row[1] is not None and row[2] is not None)
+    days = [date.fromisoformat(d) for d in sorted(panel)]
+    epoch = date(1970, 1, 1)
+    breaks = [(right - epoch).days for left, right in zip(days, days[1:]) if (right - left).days > 20]
+    fresh = coverage["last_date"] == str(as_of)
+    source = coverage["latest_source"]
+    part = error = None
+    live_session = b.ny_label(now)
+    if fresh and source == "ny17-dukascopy" and live_session and as_of < live_session <= as_of + timedelta(days=4):
+        try:
+            part = b.ny_partial(b.duka(symbol, "1HOUR", now, 100), as_of, now)
+        except (KeyError, IndexError, OSError, ValueError, TypeError, RuntimeError) as exc:
+            error = f"{type(exc).__name__}: {str(exc)[:120]}"
+    meta = dict(spec(symbol), as_of=str(as_of), fx_history="ny17-v1", fx_coverage=coverage,
+                source=source, provider="Technicals NY close / Federal Reserve H.10",
+                fixing="17:00 America/New_York; labelled Federal Reserve fills use noon New York",
+                range_source="Native Technicals session highs and lows where available",
+                first_date=coverage["first_date"], last_date=coverage["last_date"], rows=len(rows),
+                range_first=ranges[0] if ranges else None, range_last=ranges[-1] if ranges else None,
+                ohlc_rows=len(ranges), coverage_breaks=breaks, stale=not fresh,
+                status="ok" if fresh else "stale" if rows else "missing",
+                reason=None if ranges else "No observed daily range" if rows else "No qualified FX observations",
+                provisional_as_of=part["as_of_utc"] if part else None, provisional_error=error)
+    # Replace the complete panel, including withdrawals and source reclassifications.
+    # Neither UTC vendor highs/lows nor old noon-only closes can cross a migration.
+    write_bars(root, symbol, rows)
+    intraday = root / "intraday" / (symbol + ".json")
+    if part:
+        write_json(intraday, part)
+    else:
+        intraday.unlink(missing_ok=True)
+    write_json(root / "metadata" / (symbol + ".json"), meta)
+    return meta
+
+
 def refresh(root, as_of, hybrid_cache=None, now=None, workers=6, offline=False, budget=540):
     root=Path(root);catalog=root/"catalog.json"
     if offline:
         if not catalog.exists():raise FileNotFoundError(catalog)
-        return read(catalog)
+        return offline_catalog(root, as_of)
     as_of=date.fromisoformat(str(as_of))
     now=(now or datetime.now(timezone.utc)).astimezone(timezone.utc)
     hybrid=Path(hybrid_cache or root.parent)
+    if not ny_generation_ready(hybrid, as_of):
+        raise ValueError("Vol requires the complete matching private Hybrid NY FX panel")
     fx=fx_universe()
     symbols=sorted(fx|RATES|METALS|set(MARKETS)|{"COPPER"})
     prior={s:read(root/"metadata"/(s+".json")) for s in symbols}
@@ -186,6 +250,8 @@ def refresh(root, as_of, hybrid_cache=None, now=None, workers=6, offline=False, 
         return (0 if r and r.get("status") in ("missing","carried","stale") else
                 1 if not r or r.get("as_of")!=str(as_of) else 2 if s in MARKETS else 3,s)
     def one(sym):
+        if sym in fx:
+            return refresh_ny_fx(root, hybrid, sym, as_of, now)
         old_meta=prior[sym]
         verified_local=old_meta.get("latest_local_closed_date") if old_meta.get("local_close_verified") and old_meta.get("provider")=="Yahoo Finance" and old_meta.get("as_of")==str(as_of) else None
         old={k:v for k,v in bars_at(root,sym).items() if k<=str(as_of) or (k==verified_local and v[1] is not None)}
@@ -193,41 +259,31 @@ def refresh(root, as_of, hybrid_cache=None, now=None, workers=6, offline=False, 
         since=max(b.START,date.fromisoformat(max(old))-2*WEEK) if old else b.START
         # A cross-asset series cached from the Hybrid close file has no high/low: reload its native bars in full.
         if sym in MARKETS and old_meta.get("range_source")==NO_RANGE:since=b.START
-        if (old_meta.get("source_version")!=2 or (sym=="USDCNH" and old_meta.get("fixing")!=b.NY_FIX)) and old_meta.get("provider")=="Dukascopy":since=b.START
+        if old_meta.get("source_version")!=2 and old_meta.get("provider")=="Dukascopy":since=b.START
         ref=legacy.read_prices(hybrid,sym) if sym!="COPPER" else {}
         notices=[];rows={};info={};part=None;dropped=0;accepted=False;local_finish=local_keep;partial_error=None
-        recheck=sym in fx|METALS and old_meta.get("ohlc_rows",0)==0 and (not old_meta.get("last_native_attempt") or (as_of-date.fromisoformat(old_meta["last_native_attempt"])).days>=1)
+        recheck=sym in METALS and old_meta.get("ohlc_rows",0)==0 and (not old_meta.get("last_native_attempt") or (as_of-date.fromisoformat(old_meta["last_native_attempt"])).days>=1)
         attempt=old_meta.get("last_native_attempt")
         providers=[]
         already_verified=bool(old) and old_meta.get("status")=="ok" and old_meta.get("as_of")==str(as_of) and since>b.START
-        if already_verified and not recheck and old_meta.get("fixing")!=fx_sources.fx_bridge.NOON:
+        if already_verified and not recheck:
             providers.append(lambda:(old,old_meta))
         def allow(name):
             # On warm runs retain source identity. A brief transport failure cannot replace history.
             return not old or old_meta.get("provider")==name or recheck
-        if sym in fx|METALS and allow("Dukascopy"):
+        if sym in METALS and allow("Dukascopy"):
             def native():
                 nonlocal attempt
                 attempt=str(as_of)
                 native_since=since if old_meta.get("provider")=="Dukascopy" else b.START
-                if sym=="USDCNH":
-                    # The old CNH D1 chart contained a misidentified historic instrument block.
-                    # Use independently assembled, internally complete H1 BID paths at this cut.
-                    prices=b.cnh_history(native_since,as_of,ref)
-                    rsource="Complete hourly Dukascopy BID OHLC aggregated to the trading day"
-                else:
-                    prices=b.daily_history(sym,native_since,as_of,native_since>b.START)
-                    rsource="Native positive-volume Dukascopy BID daily High/Low"
+                prices=b.daily_history(sym,native_since,as_of,native_since>b.START)
+                rsource="Native positive-volume Dukascopy BID daily High/Low"
                 if not prices:raise ValueError("no native trading sessions")
                 if (as_of-date.fromisoformat(max(prices))).days>10:raise ValueError("native history has stopped updating")
-                return prices,dict(provider="Dukascopy",ticker=sym,fixing=b.NY_FIX if sym=="USDCNH" else b.DUKA_FIX,range_source=rsource,url=b.DUKA.rstrip("?"))
+                return prices,dict(provider="Dukascopy",ticker=sym,fixing=b.DUKA_FIX,range_source=rsource,url=b.DUKA.rstrip("?"))
             providers.append(native)
-        if sym in b.INV_IDS and allow("Investing.com spot FX"):
-            providers.append(lambda:b.investing(sym,since if old_meta.get("provider")=="Investing.com spot FX" else b.START,as_of))
         if sym in MARKETS and allow("Yahoo Finance"):
             providers.append(lambda:b.yahoo(sym,MARKETS[sym][1],since if old_meta.get("provider")=="Yahoo Finance" else b.START,as_of))
-        if sym in SYNTH_FX and allow("Calculated Federal Reserve H.10 cross"):
-            providers.append(lambda:noon_cross(sym,hybrid,b.START,as_of))
         if sym=="COPPER":
             providers.append(lambda:b.copper(since,as_of))
         if sym not in {"COPPER"} and (not old or old_meta.get("range_source")==NO_RANGE):
@@ -236,7 +292,7 @@ def refresh(root, as_of, hybrid_cache=None, now=None, workers=6, offline=False, 
             try:
                 candidate,details=loader()
                 if not candidate:raise ValueError("no observations")
-                if sym in fx|METALS:candidate,dropped=independent_screen(candidate,ref)
+                if sym in METALS:candidate,dropped=independent_screen(candidate,ref)
                 if not candidate:raise ValueError("no observations pass identity checks")
                 rows=merge_cache(old,old_meta,candidate,details)
                 info=details;accepted=True;break
@@ -246,14 +302,14 @@ def refresh(root, as_of, hybrid_cache=None, now=None, workers=6, offline=False, 
         if accepted and 0<(now.date()-as_of).days<=4:
             try:
                 if info.get("provider")=="Dukascopy":
-                    part=(b.ny_partial if sym=="USDCNH" else b.intraday)(b.duka(sym,"1HOUR",now,100),as_of,now)
+                    part=b.intraday(b.duka(sym,"1HOUR",now,100),as_of,now)
                 elif info.get("provider")=="Yahoo Finance" and sym in MARKETS:
                     if not local_keep:
                         part,new_local,local_finish=completed_local(sym,info,as_of,now,local_keep)
                         rows.update(new_local)
             except (KeyError,IndexError,OSError,ValueError,TypeError,RuntimeError) as exc:
                 partial_error=type(exc).__name__+": "+str(exc)[:120]
-        if info.get("provider") in ("Yahoo Finance","Investing.com spot FX"):
+        if info.get("provider")=="Yahoo Finance":
             clear_unconfirmed_ranges(rows)
         days=sorted(rows);ranges=[d for d in days if rows[d][1] is not None and rows[d][2] is not None]
         # Mark substantial source gaps for the analysis engine, never bridge an outage in a window.

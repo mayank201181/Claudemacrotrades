@@ -4,7 +4,7 @@ import json
 import numpy as np
 import pandas as pd
 
-from hybrid import collect, daily, scanner
+from hybrid import collect, daily, scanner, fx_sources
 from hybrid.audit_output import audit_output
 from hybrid.cache import refresh_one
 
@@ -35,9 +35,14 @@ def test_stale_publication_after_total_outage(tmp_path, monkeypatch):
     def feed(group):
         def collect_group(cache, as_of):
             for symbol in group:
-                refresh_one(cache, symbol, as_of, lambda a,b: observations[symbol],
-                            dict(provider='synthetic fixture', fixing='17:00', expected_lag_days=2,
-                                 **assets[symbol]))
+                info = dict(provider='synthetic fixture', fixing='17:00', expected_lag_days=2, **assets[symbol])
+                if info['asset_class'] == 'fx':
+                    info['fx_history'] = fx_sources.FX_HISTORY
+                    info['fx_coverage'] = dict(rows=len(dates), ny17_rows=len(dates), h10_rows=0,
+                                               ny17_pct=100, source_counts={'ny17-dukascopy':len(dates)},
+                                               latest_source='ny17-dukascopy', first_date=dates[0], last_date=dates[-1],
+                                               h10_ranges=[])
+                refresh_one(cache, symbol, as_of, lambda a,b: observations[symbol], info)
         return collect_group
 
     monkeypatch.setattr(collect.fx_sources, 'fetch_fx', feed(['AUDUSD','USDCNH']))

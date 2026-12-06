@@ -11,7 +11,7 @@ from .engine import TENORS, dump
 
 MATURITY = dict(zip(TENORS, ('1W','2W','1M','2M','3M','6M','1Y')))
 META = ('symbol name unit asset_class provider source fixing first_date last_date stale status '
-        'bridge_dates bridge_sources bridge_status range_source range_first range_last ohlc_rows latest_local_closed_date provisional_as_of range_first_date range_last_date highlow_source highlow_first_date highlow_last_date '
+        'fx_history fx_coverage bridge_dates bridge_sources bridge_status range_source range_first range_last ohlc_rows latest_local_closed_date provisional_as_of range_first_date range_last_date highlow_source highlow_first_date highlow_last_date '
         'range_status range_reason reason aliases chips groups rows hl_rows range_rows expected_lag_days').split()
 TRAVEL = ('symbol tenor cohort full recent delta change_pct lo hi sig n neff end unit reading').split()
 
@@ -31,10 +31,10 @@ def brief_and_coverage(out, metadata, result, as_of, previous=None):
         detail = json.loads((out/'assets'/(symbol+'.json')).read_text())
         meta = by_symbol[symbol]
         row = {k:v for k,v in meta.items() if k in META and k not in ('bridge_dates', 'bridge_sources')}
-        if asset['status'] == 'carried':
+        if asset['status'] == 'carried' and not meta.get('fx_history'):
             older = prior.get(symbol, {})
             row.update({k: older[k] for k in ('bridge_dates', 'bridge_sources') if k in older})
-        else:
+        elif not meta.get('fx_history'):
             row.update(public_bridge_sources(meta))
         row.update(symbol=symbol, unit=asset['unit'], stale=asset['stale'], status=asset['status'],
                    last_date=asset['date'])

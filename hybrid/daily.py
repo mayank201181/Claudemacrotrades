@@ -14,6 +14,7 @@ from datetime import datetime,timedelta
 from zoneinfo import ZoneInfo
 
 from . import monitor
+from .fx_sources import FX_HISTORY
 
 
 def completed_date(now=None):
@@ -30,7 +31,10 @@ def public_metadata(raw):
     for r in raw:
         sym=r["symbol"]
         unit="bp" if r.get("unit") in ("bp","bps") else "%"
-        rows.append({**public_bridge_sources(r),
+        fx = {}
+        if r.get("fx_history") == FX_HISTORY and "fx_coverage" in r:
+            fx = {"fx_history": FX_HISTORY, "fx_coverage": r["fx_coverage"], "source": r["fx_coverage"]["latest_source"]}
+        rows.append({**public_bridge_sources(r), **fx,
                      **({"bridge_status":r["bridge_status"]} if r.get("bridge_status") else {}),
                      "symbol":sym,"name":r.get("name") or sym,"unit":unit,
                      "asset_class":r.get("asset_class","unknown"),"provider":r.get("provider") or "unavailable",
@@ -67,7 +71,7 @@ def build_summary(out,raw_meta,as_of,best,unusual,patterns,extension=None):
              monitor_universe=[r["symbol"] for r in public],today=dict(headline=headline,
              reading=(f"Joint rarity {unusual[0]['rarity_pct']:.1f} percentile through {unusual[0]['end']}."
                       if unusual else "Check individual coverage dates."),coverage=coverage),
-             settings=dict(flat_z=0.25,pattern_months=[1,3],state_order=["down","flat","up"]),
+             settings=dict(fx_history=FX_HISTORY,flat_z=0.25,pattern_months=[1,3],state_order=["down","flat","up"]),
              best_partners=best,unusual_now=unusual,patterns=patterns)
     if extension:
         top.update(schema=2,related=relation,best_partners_related=original['best_partners_related'],
@@ -106,6 +110,10 @@ def run(cache, previous, out, as_of, workers, fetch_budget, timing=None):
     before=monitor.load(previous/"hybrid.json",{}) if previous else {}
     if before.get("as_of", "") > as_of:
         raise ValueError("Previous publication is later than the requested as-of date")
+    # A noon-era anchor, quantile or pair table has different inputs even when
+    # its date and sample length match today's. Recompute every such dependency.
+    if before.get("settings", {}).get("fx_history") != FX_HISTORY:
+        previous, before = None, {}
     raw,meta=collect(cache,as_of,before,deadline=t0+fetch_budget)
     t1=time.monotonic()
     print(f"Fetched {len(meta)} catalog records in {t1-t0:.1f}s.",flush=True)

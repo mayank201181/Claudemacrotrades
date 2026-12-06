@@ -496,7 +496,9 @@ def _one(row):
         invalid=True;native=asof
         f=pd.DataFrame(columns=["close","high","low"],index=pd.DatetimeIndex([]))
     failed=row.get("status") in {"missing","error","carried","previous_stats","invalid_input","failed"}
-    if not len(f) or failed:
+    # Canonical FX panels are authoritative even when a series was withdrawn.
+    # A retained outcome from a different fixing has no place in this generation.
+    if (not len(f) or failed) and not row.get("fx_history"):
         old=_carried(sym)
         if old is not None:return old
     last=day(f.index[-1]) if len(f) else None;stale=bool(row.get("stale") or failed or last is None or asof-last>max(7,int(row.get("expected_lag_days") or 0)))
@@ -506,7 +508,7 @@ def _one(row):
     elif last is None and not failed:status="unavailable"
     top=dict(symbol=sym,unit=unit,date=iso(last),stale=stale,status=status,tenors={})
     doc=dict(v=1,as_of=iso(asof),statistics_as_of=iso(native),symbol=sym,name=row.get("name") or sym,unit=unit,date=iso(last),stale=stale,status=status,
-             source=row.get("provider") or row.get("source"),fixing=row.get("fixing") or None,tenors={})
+             source=(row.get("source") if row.get("fx_history") else row.get("provider") or row.get("source")),fixing=row.get("fixing") or None,tenors={})
     partial=None if stale else _partial(root,sym,f,asof,CTX["clock"])
     ranks=[];chart=[];obs_by={};books={}
     for t in TENORS:

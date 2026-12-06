@@ -101,3 +101,78 @@ def test_same_cut_reread_without_highs_keeps_verified_path_but_only_at_identical
     old={'d':(1,1.2,.9,1.1)}
     assert sources.merge_cache(old,meta,{'d':(None,None,None,1.1)},meta)==old
     assert sources.merge_cache(old,meta,{'d':(None,None,None,1.11)},meta)=={'d':(None,None,None,1.11)}
+
+
+def test_authoritative_fx_panel_replaces_old_values_and_preserves_missing_ranges(tmp_path, monkeypatch):
+    from hybrid import cache, ny_fx
+    from hybrid.audit_output import validate_fx_coverage
+    from vol import engine
+    import numpy as np
+    import pandas as pd
+
+    pair = "EURUSD"
+    hybrid, vol = tmp_path / "hybrid", tmp_path / "vol"
+    days = pd.bdate_range("2025-01-06", periods=10).strftime("%Y-%m-%d").tolist()
+    panel = {}
+    for i, day in enumerate(days):
+        close = 1 + i / 1000
+        src = ny_fx.H10 if i == 3 else ny_fx.CROSS if i == 6 else ny_fx.DUKA
+        ohl = (None,) * 3 if src in (ny_fx.CROSS, ny_fx.H10) else (close, close + .02, close - .02)
+        panel[day] = ny_fx.Bar(*ohl, close, src)
+    ny_fx._write_panel(hybrid, pair, panel)
+    coverage = ny_fx.coverage(panel)
+    cache.save_meta(hybrid, pair, dict(as_of=days[-1], fx_history="ny17-v1", fx_coverage=coverage))
+    symbols = {pair}
+    monkeypatch.setattr(sources, "fx_universe", lambda: symbols)
+    monkeypatch.setattr(sources, "MARKETS", {})
+    monkeypatch.setattr(sources, "RATES", set())
+    monkeypatch.setattr(sources, "METALS", set())
+    monkeypatch.setattr(bars, "copper", lambda *args: ({days[-1]: BAR}, {"provider":"test"}))
+    sources.write_json(hybrid/"ny17/manifest.json", dict(as_of=days[-1], fx_history="ny17-v1", symbols=list(symbols)))
+    sources.write_bars(vol, pair, {"1999-01-05":BAR, **dict.fromkeys(days, BAR)})
+    # Saturday, so no live session or external provisional request.
+    now = datetime.fromisoformat(days[-1]).replace(tzinfo=UTC) + timedelta(days=1)
+    rows = sources.refresh(vol, days[-1], hybrid_cache=hybrid, now=now, workers=1)
+    meta = next(r for r in rows if r["symbol"] == pair)
+    validate_fx_coverage(meta)
+    got = sources.bars_at(vol, pair)
+    assert got == {d: tuple(bar[:4]) for d, bar in panel.items()}
+    assert meta["fx_coverage"] == coverage and meta["ohlc_rows"] == len(days) - 2
+    assert meta["fx_coverage"]["h10_ranges"] == [[days[3], days[3]]]
+    assert meta["fixing"].startswith("17:00") and not meta["stale"]
+    assert sources.offline_catalog(vol, days[-1]) == rows
+    f = engine._book(vol, meta, engine.day(days[-1]))
+    windows = engine.outcomes(f, meta, 2)
+    assert np.isfinite(windows["classic_rv"]).all()
+    assert (~np.isfinite(windows["range"])).tolist() == [
+        bool({days[3], days[6]} & set(days[i+1:i+3])) for i in range(len(days)-2)]
+
+
+def test_independent_range_check_uses_recorded_ny_cut_across_dst(tmp_path, monkeypatch):
+    from collections import defaultdict
+    from zoneinfo import ZoneInfo
+    from vol import verify_ohlc
+
+    pair = "EURUSD"
+    ny = ZoneInfo("America/New_York")
+    start = datetime(2025, 2, 24, tzinfo=UTC)
+    records, daily = [], defaultdict(list)
+    for i in range(24 * 85):
+        stamp = start + timedelta(hours=i)
+        local = stamp.astimezone(ny)
+        label = local.date() + timedelta(days=local.hour >= 17)
+        if label.weekday() > 4:
+            continue
+        close = 1 + i / 10000
+        high, low = close * (1 + (i % 11) / 100), close * (1 - (i % 13) / 100)
+        records.append((stamp.timestamp()*1000, close, high, low, close, 1))
+        daily[label].append((close, high, low, close))
+    monkeypatch.setattr(verify_ohlc, "SYMBOLS", (pair,))
+    tape = ("hourcheck(" + json.dumps(records) + ");").encode()
+    bars_by_day = {str(d):(path[0][0], max(v[1] for v in path), min(v[2] for v in path), path[-1][3])
+                   for d, path in daily.items()}
+    sources.write_bars(tmp_path, pair, bars_by_day)
+    sources.write_json(tmp_path/"metadata"/(pair+".json"), {"fx_history":"ny17-v1"})
+    checks = verify_ohlc.compare(tmp_path, max(daily), fetch=lambda *a, **kw: tape)
+    assert all(row["status"] == "PASS" for row in checks)
+    assert next(r for r in checks if r["measure"]=="maximum_absolute_range_gap_pct_of_prior_spot")["observed"] == 0

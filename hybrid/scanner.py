@@ -23,6 +23,7 @@ import numpy as np
 import pandas as pd
 
 from .audit_output import public_error
+from .fx_sources import FX_HISTORY
 from .a42.series import read_series
 from .market_sources import ENERGY_FUTURES
 
@@ -106,7 +107,7 @@ def _load_input(raw_dir, metadata, as_of, previous_meta=None):
     prices = {}
     previous_meta = previous_meta or {}
     for sym, row in sorted(by_id.items()):
-        if row.get("input_invalid"):
+        if row.get("input_invalid") or (row.get("fx_history") == FX_HISTORY and not row.get("rows")):
             continue
         path = base/(sym+".csv")
         if not path.is_file() and not row.get("rows"):
@@ -118,6 +119,10 @@ def _load_input(raw_dir, metadata, as_of, previous_meta=None):
             # the bad file. Only a previous successful publication can attest its dates.
             prior = previous_meta.get(sym,{})
             # A retained statistic inherits the last audited fixing provenance.
+            if row.get("fx_history") == FX_HISTORY:
+                from .ny_fx import coverage
+                fx_coverage = prior.get("fx_coverage") or coverage({})
+                row.update(fx_coverage=fx_coverage, source=fx_coverage["latest_source"])
             groups = prior.get("bridge_sources") or {}
             yahoo = groups.get("bridge-yahoo", [])
             row["bridge_yahoo_dates"] = list(yahoo)

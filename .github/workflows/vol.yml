@@ -18,7 +18,9 @@ jobs:
     if: >-
       github.ref == 'refs/heads/main' &&
       (github.event_name == 'workflow_dispatch' ||
-       github.event.workflow_run.head_repository.full_name == github.repository)
+       (github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.head_branch == 'main' &&
+        github.event.workflow_run.head_repository.full_name == github.repository))
     env:
       OPENBLAS_NUM_THREADS: 1
       OMP_NUM_THREADS: 1
@@ -27,14 +29,22 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
           cache: pip
-          cache-dependency-path: hybrid/requirements.txt
-      - run: python -m pip install -r hybrid/requirements.txt -r scripts/freshness_requirements.txt
+          cache-dependency-path: |
+            hybrid/requirements.txt
+            technicals/requirements.txt
+            scripts/freshness_requirements.txt
+      - run: python -m pip install -r hybrid/requirements.txt -r technicals/requirements.txt -r scripts/freshness_requirements.txt
+      - name: Restore native FX inputs for manual cold recovery
+        if: github.event_name == 'workflow_dispatch'
+        uses: ./.github/actions/restore-technical-fx
+        with:
+          encryption-key: ${{ secrets.HYBRID_CACHE_KEY }}
       - name: Check cache key
         id: config
         env:
@@ -43,16 +53,21 @@ jobs:
           if python -m hybrid.cache_vault validate-key --cache "$RUNNER_TEMP/vol-history" --archive "$RUNNER_TEMP/vol-vault/history.aes" 2>/dev/null; then
             echo 'enabled=true' >> "$GITHUB_OUTPUT"
           else
+            if test "$GITHUB_EVENT_NAME" = workflow_run; then
+              echo "::error::Cannot open the matching Hybrid run's encrypted inputs."
+              exit 1
+            fi
             echo 'enabled=false' >> "$GITHUB_OUTPUT"
             echo '::warning::Encrypted history unavailable. Only transient source data will be used.'
           fi
       - uses: actions/cache/restore@v4
         if: steps.config.outputs.enabled == 'true'
-        continue-on-error: true
         with:
+          fail-on-cache-miss: ${{ github.event_name == 'workflow_run' }}
           path: ${{ runner.temp }}/hybrid-vault/history.aes
-          key: hybrid-sealed-v1-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: hybrid-sealed-v1-
+          # A workflow_run uses the exact upstream producer. Manual runs use the newest sealed panel.
+          key: hybrid-sealed-v1-${{ github.event.workflow_run.id || github.run_id }}-${{ github.event.workflow_run.run_attempt || github.run_attempt }}
+          restore-keys: ${{ github.event_name == 'workflow_dispatch' && 'hybrid-sealed-v1-' || '' }}
       - uses: actions/cache/restore@v4
         if: steps.config.outputs.enabled == 'true'
         continue-on-error: true
@@ -68,7 +83,10 @@ jobs:
           for desk in hybrid vol; do
             archive="$RUNNER_TEMP/$desk-vault/history.aes"
             if test -s "$archive"; then
-              python -m hybrid.cache_vault unseal --cache "$RUNNER_TEMP/$desk-history" --archive "$archive" || echo "::warning::$desk history could not be opened."
+              if ! python -m hybrid.cache_vault unseal --cache "$RUNNER_TEMP/$desk-history" --archive "$archive"; then
+                if test "$GITHUB_EVENT_NAME" = workflow_run && test "$desk" = hybrid; then exit 1; fi
+                echo "::warning::$desk history could not be opened."
+              fi
             fi
           done
       - name: Read previous derived results
@@ -83,7 +101,12 @@ jobs:
           fi
       - name: Build and audit the Vol tables
         run: |
-          python -m vol.daily --cache "$RUNNER_TEMP/vol-history" --hybrid-cache "$RUNNER_TEMP/hybrid-history" --previous "$RUNNER_TEMP/vol-previous" --out out --workers 3
+          args=()
+          if test "$GITHUB_EVENT_NAME" = workflow_run; then
+            as_of=$(jq -er '.as_of' "$RUNNER_TEMP/hybrid-history/ny17/manifest.json")
+            args+=(--as-of "$as_of")
+          fi
+          python -m vol.daily "${args[@]}" --cache "$RUNNER_TEMP/vol-history" --hybrid-cache "$RUNNER_TEMP/hybrid-history" --previous "$RUNNER_TEMP/vol-previous" --out out --workers 3
       - name: Seal private Vol inputs
         id: seal
         if: steps.config.outputs.enabled == 'true'
@@ -108,7 +131,7 @@ jobs:
         run: |
           cd out
           git init -q -b vol-data
-          git add -- .
+          git add -- vol.json brief.json freshness.json assets ranks snap swap term site/vercel.json
           git -c user.name='vol-data bot' -c user.email='actions@users.noreply.github.com' commit -q -m "Vol outcomes $(date -u +%FT%TZ)"
           git push -q --force "https://x-access-token:${PUBLISH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/vol-data
       - name: Verify published market-session freshness
