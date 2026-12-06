@@ -65,3 +65,67 @@ def test_diagnostics_are_categorised():
     assert public_error('TimeoutError body follows')=='timeout'
     assert public_error('HTTP Error 429: vendor sample was censored')=='rate limited (HTTP 429)'
     assert public_error('ValueError: unexpected provider payload')=='invalid provider response'
+
+
+def test_no_prices_in_freshness_or_bridge_date_metadata(branch):
+    path = branch / 'hybrid.json'
+    index = json.loads(path.read_bytes())
+    asset = index['universe'][0]
+    asset.update(last_date='2026-12-02', bridge_dates=['2026-12-01', '2026-12-02'])
+    save(path, index)
+    ledger = {'schema': 1, 'branch': 'hybrid', 'as_of': '2026-12-03', 'series': [{
+        'id': 'EURUSD', 'last': '2026-12-02', 'expected': '2026-12-02',
+        'calendar': 'XFED', 'cadence': 'daily', 'lag_sessions': 0,
+        'status': 'fresh', 'reason': 'bridge',
+    }]}
+    save(branch / 'freshness.json', ledger)
+    audit_output(branch, sample=True)
+    ledger['series'][0]['levels'] = [1, 2]
+    save(branch / 'freshness.json', ledger)
+    with pytest.raises(ValueError):
+        audit_output(branch, sample=True)
+    (branch / 'freshness.json').unlink()
+    asset['bridge_dates'] = [['2026-12-01', 1], ['2026-12-02', 2]]
+    save(path, index)
+    with pytest.raises(ValueError):
+        audit_output(branch, sample=True)
+
+
+def test_noon_source_groups_through_both_public_indexes(tmp_path):
+    from hybrid.audit_output import validate_bridge_dates
+    from hybrid.daily import public_metadata
+    from vol.publish import brief_and_coverage
+
+    d1, d2 = '2026-12-01', '2026-12-02'
+    raw = dict(symbol='EURJPY', last_date=d2, bridge_dates=[d1, d2], bridge_yahoo_dates=[d2])
+    groups = {'bridge-dukascopy': [d1], 'bridge-yahoo': [d2]}
+    save(tmp_path / 'assets/EURJPY.json', {'tenors': {}})
+    result = {'assets': [dict(symbol='EURJPY', unit='%', status='ok', date=d2, stale=False)], 'evolving': []}
+
+    def vol(previous=None):
+        return brief_and_coverage(tmp_path, [raw], result, d2, previous=previous)[0][0]
+
+    for asset in (public_metadata([raw])[0], vol()):
+        assert asset['bridge_sources'] == groups and 'bridge_dates' not in asset
+        validate_bridge_dates(asset)
+    # Publication after H.10 replaces the private tail carries no provisional labels.
+    raw.update(bridge_dates=[], bridge_yahoo_dates=[])
+    assert all('bridge_sources' not in asset for asset in (public_metadata([raw])[0], vol()))
+    # A carried statistic must keep its own prior source.
+    save(tmp_path / 'prior/vol.json', {'universe': [dict(symbol='EURJPY', bridge_sources=groups)]})
+    result['assets'][0]['status'] = 'carried'
+    assert vol(tmp_path / 'prior')['bridge_sources'] == groups
+
+
+@pytest.mark.parametrize('groups', [
+    {'bridge-yahoo': [['2026-12-01', 1.2]]}, {'close': ['2026-12-01']},
+    {'bridge-yahoo': ['2026-12-01'], 'bridge-dukascopy': ['2026-12-01']},
+    {'bridge-yahoo': ['2026-12-03']}, {'bridge-yahoo': ['2026-12-02', '2026-12-01']},
+])
+def test_bridge_sources_never_accept_observations_or_ambiguous_dates(branch, groups):
+    path = branch / 'hybrid.json'
+    doc = json.loads(path.read_text())
+    doc['universe'][0].update(last_date='2026-12-02', bridge_sources=groups)
+    save(path, doc)
+    with pytest.raises(ValueError):
+        audit_output(branch, sample=True)

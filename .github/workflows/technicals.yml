@@ -13,6 +13,10 @@ on:
       - 'technicals/daily.py'
       - 'technicals/data.py'
       - 'technicals/feeds.py'
+      - 'technicals/yield_feed.py'
+      - 'technicals/sovereign_tail.py'
+      - 'technicals/treasury_note.py'
+      - 'scripts/*freshness*'
       - 'technicals/sdr_*.py'
       - 'technicals/requirements.txt'
       - 'technicals/swap_feed.py'
@@ -112,15 +116,22 @@ jobs:
         if: steps.charts.outcome == 'success'
         continue-on-error: true
         run: python -m technicals.chart_archive upload --public out --out "$RUNNER_TEMP/chart-upload"
+      - name: Record market-session freshness
+        run: |
+          cutoff=$(date -u +%FT%TZ)
+          echo "FRESHNESS_AS_OF=$cutoff" >> "$GITHUB_ENV"
+          python -m scripts.freshness --branch technicals --root out --as-of "$cutoff" --out out/freshness.json
       - name: Publish audited derived statistics in one commit
         env:
           PUBLISH_TOKEN: ${{ github.token }}
         run: |
           cd out
           git init -q -b technicals-data
-          git add -- index.json brief.json assets indicators.json indicator-assets indicator-studies site/vercel.json
+          git add -- freshness.json index.json brief.json assets indicators.json indicator-assets indicator-studies site/vercel.json
           git -c user.name='technicals-data bot' -c user.email='actions@users.noreply.github.com' commit -q -m "Technicals statistics $(date -u +%FT%TZ)"
           git push -q --force "https://x-access-token:${PUBLISH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/technicals-data
+      - name: Verify published market-session freshness
+        run: python -m scripts.published_freshness technicals out "$FRESHNESS_AS_OF"
       - name: Report a failed private release after publishing public statistics
         if: steps.charts.outcome == 'failure' || steps.activate.outcome == 'failure'
         run: |

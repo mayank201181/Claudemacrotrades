@@ -1,5 +1,8 @@
 name: Hybrid pairs
 on:
+  push:
+    branches: [main]
+    paths: ['hybrid/**', 'scripts/*freshness*', '.github/workflows/hybrid.yml']
   schedule:
     - cron: '10 21 * * *' # 05:10 Asia/Singapore the next day
     - cron: '20 22 * * *' # 06:20 Asia/Singapore the next day
@@ -12,6 +15,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   refresh:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
@@ -27,7 +31,7 @@ jobs:
           python-version: '3.12'
           cache: pip
           cache-dependency-path: hybrid/requirements.txt
-      - run: python -m pip install -r hybrid/requirements.txt
+      - run: python -m pip install -r hybrid/requirements.txt -r scripts/freshness_requirements.txt
       - name: Check encrypted-cache configuration
         id: config
         env:
@@ -82,6 +86,11 @@ jobs:
         with:
           path: ${{ runner.temp }}/hybrid-vault/history.aes
           key: hybrid-sealed-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Record market-session freshness
+        run: |
+          cutoff=$(date -u +%FT%TZ)
+          echo "FRESHNESS_AS_OF=$cutoff" >> "$GITHUB_ENV"
+          python -m scripts.freshness --branch hybrid --root out --as-of "$cutoff" --out out/freshness.json
       - name: Publish derived data as one commit
         env:
           PUBLISH_TOKEN: ${{ github.token }}
@@ -89,6 +98,8 @@ jobs:
           # hybrid.daily performs the full decoded publication audit before moving out into place.
           cd out
           git init -q -b hybrid-data
-          git add -- hybrid.json brief.json anchors pairs evolving.json evolving implied.json implied site/vercel.json
+          git add -- freshness.json hybrid.json brief.json anchors pairs evolving.json evolving implied.json implied site/vercel.json
           git -c user.name='hybrid-data bot' -c user.email='actions@users.noreply.github.com' commit -q -m "Hybrid pair statistics $(date -u +%FT%TZ)"
           git push -q --force "https://x-access-token:${PUBLISH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/hybrid-data
+      - name: Verify published market-session freshness
+        run: python -m scripts.published_freshness hybrid out "$FRESHNESS_AS_OF"

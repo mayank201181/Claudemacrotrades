@@ -4,7 +4,7 @@ from datetime import date, timedelta
 import re
 
 from hybrid.audit_output import fields, numeric, read_json, require
-from .feeds import assets as inventory
+from .feeds import CASH_ENERGY, assets as inventory
 from .indicators import CATALOG, format_reading
 from .indicator_publish import LIMIT, META_KEYS, build_token, confluence, leaders
 from .indicator_retention import date_bounds
@@ -55,7 +55,7 @@ def audit_rows(rows, meta):
         audit_cell(pair["W"], study, meta["weekly"] is not None)
 
 
-def audit_indicator_output(root, legacy):
+def audit_indicator_output(root, legacy, *, allow_legacy=False):
     path = root / "indicators.json"
     idx = read_json(path, LIMIT)
     fields(idx, "schema build_id as_of snapshot_utc studies assets confluence leaders",
@@ -69,6 +69,12 @@ def audit_indicator_output(root, legacy):
     require(encoded(idx["studies"]) == encoded(CATALOG), "invalid indicator catalogue")
     require(type(idx["assets"]) is list and len(idx["assets"]) == len(legacy["assets"]), "indicator asset coverage")
     definitions = inventory()
+    # Existing output may be audited before replacement. Only the old energy
+    # IDs and their exact old display names are eligible in that read path.
+    historical_names = {}
+    if allow_legacy:
+        definitions.update({sym: ("Commodities", info[0]) for sym,info in CASH_ENERGY.items()})
+        historical_names = {"WTI": "WTI Crude", "BRENT": "Brent Crude", "NATGAS": "Natural Gas"}
     cells = {}
     sizes = []
     for meta, original in zip(idx["assets"], legacy["assets"]):
@@ -87,7 +93,7 @@ def audit_indicator_output(root, legacy):
         else:
             require(all(meta[key] == original.get(key) for key in META_KEYS), "indicator asset metadata differs")
         require(asset in definitions and meta["group"] == definitions[asset][0]
-                and meta["name"] in (asset, definitions[asset][1]), "unrecognized indicator asset metadata")
+                and meta["name"] in (asset, definitions[asset][1], historical_names.get(asset, asset)), "unrecognized indicator asset metadata")
         if meta["weekly"] is None:
             require(meta["weeklySession"] is None, "weekly session without a bar")
         else:

@@ -39,6 +39,9 @@ YAHOO = (
 
 def assets():
     inv = collect.inventory()
+    # Technicals already uses the plain symbols for these same front contracts.
+    for symbol in market_sources.ENERGY_FUTURES:
+        inv[symbol.removesuffix("_FUT")] = inv.pop(symbol)
     for sym in ECB_CURVE:
         inv[sym]["name"] = f"Euro area AAA {sym[2:]} zero-coupon yield"
     for s in ("USDHKD", "USDMYR"):
@@ -52,8 +55,6 @@ def assets():
     inv["CPER"] = dict(
         name="United States Copper Index Fund", asset_class="commodities"
     )
-    for symbol, source in CASH_ENERGY.items():
-        inv[symbol] = dict(name=source[0], asset_class="commodities")
     for symbol in sdr_feed.ASSETS:
         inv[symbol] = dict(name=sdr_feed.name(symbol), asset_class="rates")
     for symbol, name in SWAPS.items():

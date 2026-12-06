@@ -58,7 +58,7 @@ def store_series(raw_dir,symbol,observations):
     atomic_text(Path(raw_dir)/"series"/(symbol+".csv"),emit)
 
 
-def refresh_one(raw_dir,symbol,as_of,fetch,metadata,start="2005-01-01", *, complete_snapshot=False):
+def refresh_one(raw_dir,symbol,as_of,fetch,metadata,start="2005-01-01", *, complete_snapshot=False, replace_snapshot=False):
     as_of = date.fromisoformat(str(as_of))
     old_meta = read_meta(raw_dir,symbol)
     prices = read_prices(raw_dir,symbol)
@@ -90,6 +90,10 @@ def refresh_one(raw_dir,symbol,as_of,fetch,metadata,start="2005-01-01", *, compl
                 values[day.isoformat()] = v
         if not values:
             raise ValueError("no valid dates returned for request")
+        if replace_snapshot:
+            if not complete_snapshot:
+                raise ValueError("Replacing a source requires a complete snapshot")
+            prices = {d:p for d,p in prices.items() if d > as_of.isoformat()}
         prices.update(values)
         store_series(raw_dir,symbol,prices)
         meta.update(overrides)
