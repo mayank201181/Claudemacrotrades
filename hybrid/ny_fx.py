@@ -155,7 +155,7 @@ def _direct(symbol, cache_root, root, now, end, row, canonical, refresh):
     # These are the candles that this generation of the Technicals tab used.
     # An independent Hybrid fetch may add dates but cannot revise that release.
     restored = current
-    if not canonical and saved and max(saved) == end:
+    if not canonical and end in saved and saved[end].source == DUKA:
         return symbol, saved
     if canonical and refresh and max(current, default="") < end:
         # Keep the existing audited file's history as well as a successful

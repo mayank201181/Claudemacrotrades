@@ -123,3 +123,21 @@ def test_refresh_preserves_the_released_ohlc_until_next_technicals_release(tmp_p
     # On the next run the matching newly restored release is authoritative.
     updated = ny_fx.build(cache, root, [symbol], wed, {}, refresh=False)[symbol]
     assert {d: b.close for d, b in updated.items()} == {mon: 4., wed: 6.}
+
+
+def test_non_technicals_pair_retries_primary_after_a_same_day_yahoo_close(tmp_path, monkeypatch):
+    symbol, day = "USDDKK", "2026-12-04"
+    assert symbol not in feeds.assets()
+    root, cache = tmp_path / "technicals", tmp_path / "hybrid"
+    backup = ny_fx.Bar(7., 8., 6., 7., ny_fx.YAHOO)
+    primary = ny_fx.Bar(7., 9., 6., 8., ny_fx.DUKA)
+    ny_fx._write_panel(cache, symbol, {day: backup})
+    calls = []
+    monkeypatch.setattr(feeds, "fetch_duka", lambda *a: calls.append("primary"))
+    monkeypatch.setattr(feeds, "fetch_yahoo", lambda *a: None)
+    monkeypatch.setattr(ny_fx, "_hourly_panels", lambda *a, **k: ({day: primary}, False))
+    result = ny_fx.build(cache, root, [symbol], day, {})
+    assert calls == ["primary"] and result[symbol][day] == primary
+    # Once the primary has arrived the same-day replay needs no requests.
+    second = ny_fx.build(cache, root, [symbol], day, {})
+    assert calls == ["primary"] and second == result
