@@ -1338,7 +1338,8 @@ a compliance view). Details in `docs/history.md`.
     reads every pending dash.trade_access row; subject still says "Trades link", name tagged " · Technicals scan") and
     sees in his Countries tab list (now "Code link access", with Revoke/Allow). Each open is also logged in the visitor
     list via dash_country_visit. Charts work on the link: chart-read accepts an approved scan device via dash_scan_ok.
-    SQL supabase/migrations/031_share_scan.sql (additive; tested on local Postgres 16): OPEN until the owner pastes it.
+    SQL supabase/migrations/031_share_scan.sql pasted by the owner 6 Dec 08:11 SGT; LIVE, tested end to end (name, code,
+    page, a 200 chart read); test row "Claude test · Technicals scan" approved (he can Revoke).
     The old name-only ?view=technicals link is unchanged.
 
 
