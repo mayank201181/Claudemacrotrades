@@ -132,6 +132,16 @@ class IndicatorPublication(unittest.TestCase):
         self.assertEqual((counts["fresh"], counts["fresh_studies"]), (1, [study["id"]]))
         cell[3][0] = 2
         self.assertEqual(confluence(rows, "D")["fresh"], 0)
+        directional = next(s for s in CATALOG if len({f["side"] for f in s["flags"].values()} & {"bull", "bear"}) == 2)
+        kinds = list(directional["flags"])
+        bull = kinds.index(next(k for k in kinds if directional["flags"][k]["side"] == "bull"))
+        cell[3][0] = None
+        d = rows[directional["id"]]["D"]
+        d[3][bull] = 1
+        d[1] = "bull"
+        self.assertEqual(confluence(rows, "D")["fresh"], 1)
+        d[1] = "bear"  # reversed: now in the opposite state
+        self.assertEqual(confluence(rows, "D")["fresh"], 0)
 
     def test_family_cap_and_opposing_evidence_and_stale_exclusion(self):
         rows = self.load("indicator-assets/EURUSD.json")["rows"]

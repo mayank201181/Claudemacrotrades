@@ -1344,6 +1344,8 @@ a compliance view). Details in `docs/history.md`.
     FRESH = 2 BARS (owner, 6 Dec 08:56 SGT): the Confluence Fresh count and "Most flagged" board count a family if a
     flag fired on the latest bar or the one before (FRESH_BARS in technicals/indicator_publish.py; D and W). Bull/bear
     votes still use the latest bar. indicators.md left untouched on purpose: it is hashed into the retained-card spec.
+    Owner follow-up 09:00 SGT: a flag from the previous bar drops out once reversed (study now in the opposite state or
+    an opposite flag fired on the latest bar); neutral flags carry over (_still_live).
 
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)

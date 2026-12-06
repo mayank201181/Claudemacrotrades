@@ -67,8 +67,21 @@ def completed_asset(meta, frames):
 
 
 # Fresh looks back this many completed bars (owner's ask, 6 Dec 2026): a flag stays fresh on the bar it fired and the
-# next one, so a signal can be seen over two sessions (two weeks on W). Bull/bear votes still use the latest bar.
+# next one, so a signal can be seen over two sessions (two weeks on W), unless it has reversed (see _still_live).
+# Bull/bear votes still use the latest bar.
 FRESH_BARS = 2
+
+
+def _still_live(study, kind, age, state, today):
+    """A flag from an earlier bar in the window stays fresh only if it has not reversed: the study is not now in the
+    opposite state and no opposite-side flag fired on the latest bar. Neutral flags (inside bar, NR4/NR7) carry over."""
+    if age is None or age >= FRESH_BARS:
+        return False
+    side = study["flags"][kind]["side"]
+    if side not in ("bull", "bear"):
+        return True
+    other = "bear" if side == "bull" else "bull"
+    return state != other and all(study["flags"][f]["side"] != other for f in today)
 
 
 def confluence(cells, timeframe):
@@ -81,7 +94,7 @@ def confluence(cells, timeframe):
         reading, state, flags, ages, *_ = cells[sid][timeframe]
         available += int(reading is not None or state is not None or bool(flags))
         sides = {study["flags"][flag]["side"] for flag in flags}
-        if flags or any(age is not None and age < FRESH_BARS for age in ages):
+        if flags or any(_still_live(study, kind, age, state, flags) for kind, age in zip(study["flags"], ages)):
             sides.add("fresh")
         sides.add(state)
         for side in groups:

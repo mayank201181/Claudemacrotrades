@@ -140,7 +140,7 @@
         }).join('');
         return block(side, title, body ? makeTable('ti-leaders',title,['Asset','Net','Bull','Bear','Fresh',side === 'fresh' ? 'New flags by study (2 bars)' : 'Agreeing studies'],body) : '<p class="ti-empty">No qualifying assets in this selection.</p>');
       }).join('');
-      return `<div class="ti-intro"><h2>Confluence</h2><p>Bullish families minus bearish families. Each family counts once per side. Fresh counts families with a new flag on the latest two completed bars, including neutral flags.</p></div>
+      return `<div class="ti-intro"><h2>Confluence</h2><p>Bullish families minus bearish families. Each family counts once per side. Fresh counts families with a new flag on the latest two completed bars, including neutral flags; a flag from the bar before drops out once it has reversed.</p></div>
         ${jumpLinks(Object.entries(TITLES))}${sections}${coverage()}`;
     }
     function studyRows(entries, study, title) {
