@@ -6,7 +6,7 @@ import postgres from 'npm:postgres@3.4.4';
 import { isOlderBook, parseDigest, parseEmailTested, parseTradeBook, setPrivateTerms, type Tested } from '../_shared/parse.ts';
 import { parseFeed, privacyFilter, type Family, type FeedSection } from '../_shared/feeds.ts';
 import { extractQuestions, parseBriefState, type StateQuestion } from '../_shared/questions.ts';
-import { cleanText, isBookSection, parseGeminiTrades } from '../_shared/gemini.ts';
+import { cleanText, isBookSection, parseGeminiProposals, parseGeminiTrades } from '../_shared/gemini.ts';
 
 const sql = postgres(Deno.env.get('SUPABASE_DB_URL')!, { max: 1, prepare: false });
 
@@ -153,6 +153,18 @@ async function writeGeminiBook(sql: Db, d: string, sentAt: string, sections: { t
   const trades = parseGeminiTrades(book.map((s) => s.html).join(' '));
   // An edition with no book cards leaves the book alone (Carbon has printed none since 1 Dec 2026).
   if (!trades.length) return 'gemini book: no cards in this edition, book left as held';
+  // R66: a booked card with no WHY takes the reason of the newest Neon/Carbon/Pipeline Neon proposal on the same proxy
+  // and side from the last 10 days (the Marker books a proposal a day later without its reason).
+  if (trades.some((t) => !t.thesis && t.proxy)) {
+    const recent = await sql`select sections from dash.feeds where family = 'takeaways' and source in ('neon', 'carbon', 'pipeline_neon')
+        and d >= (${d}::date - 10) order by sent_at desc`;
+    const props = recent.flatMap((r) => parseGeminiProposals(((r.sections ?? []) as { html?: string }[]).map((x) => x.html ?? '').join(' ')));
+    for (const t of trades) {
+      if (t.thesis || !t.proxy) continue;
+      const p = props.find((x) => x.proxy === t.proxy && x.direction === t.direction);
+      if (p) { t.thesis = p.why; t.invalidation = t.invalidation ?? p.kill; }
+    }
+  }
   const stamp = new Date(new Date(sentAt).getTime() + 8 * 3600000).toISOString().slice(0, 16).replace('T', ' ') + ' SGT';
   const [held] = await sql`select updated from dash.book_state where model = 'gemini'`;
   const newer = !held?.updated || stamp >= held.updated;
@@ -161,6 +173,7 @@ async function writeGeminiBook(sql: Db, d: string, sentAt: string, sections: { t
       model: 'gemini', pid: t.pid, title: t.title, status: t.status, asset_class: t.asset_class, direction: t.direction, tclass: t.tclass,
       proxy: t.proxy, opened: t.opened, filled: t.filled, ref: t.ref, entry: t.entry, stop: t.stop, target: t.target,
       closed: t.status === 'open' ? null : d, exit_reason: t.status === 'open' ? null : 'view', structure: t.structure,
+      thesis: t.thesis, invalidation: t.invalidation,
       meta: sql.json({ ...t.meta, last_listed: d } as Json), first_seen: d, last_seen: d,
     };
     if (newer) {
@@ -170,6 +183,8 @@ async function writeGeminiBook(sql: Db, d: string, sentAt: string, sections: { t
           proxy = coalesce(dash.trades.proxy, excluded.proxy), entry = coalesce(dash.trades.entry, excluded.entry),
           ref = coalesce(dash.trades.ref, excluded.ref), stop = coalesce(dash.trades.stop, excluded.stop),
           target = coalesce(dash.trades.target, excluded.target), structure = coalesce(dash.trades.structure, excluded.structure),
+          thesis = coalesce(nullif(dash.trades.thesis, ''), excluded.thesis),
+          invalidation = coalesce(nullif(dash.trades.invalidation, ''), excluded.invalidation),
           meta = dash.trades.meta || jsonb_strip_nulls(excluded.meta), last_seen = excluded.last_seen, updated_at = now()
         where dash.trades.status = 'open'`;
     } else {

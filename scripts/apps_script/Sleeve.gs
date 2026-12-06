@@ -26,6 +26,11 @@ function slvNum_(s) {
   return m ? Number(m[0]) : null;
 }
 
+// A level only when the field starts with a number ("4.792 (limit)"); "Mon 7 Dec close" is a fill rule, not a level.
+function slvLevel_(s) {
+  return /^\s*[-+−]?\d/.test(String(s == null ? '' : s)) ? slvNum_(s) : null;
+}
+
 function slvStatus_(s) {
   const w = String(s || '').trim().toLowerCase().split(/\s+/);
   if (w[0] === 'open' || w[0] === 'pending' || w[0] === 'void') return w[0];
@@ -49,13 +54,15 @@ function parseSleeve_(text) {
   const lines = String(text).replace(/\r/g, '').split('\n').map(function (l) { return l.replace(/\s+$/, ''); });
   const cards = [];
   let section = '', card = null;
-  const FIELDS = { THESIS: 'thesis', PRICED: 'priced', CATALYST: 'catalyst', SIGNPOSTS: 'signposts', REVIEW: 'review', 'AGAINST DAILY': 'against_daily', WHY: 'why' };
+  const FIELDS = { RATIONALE: 'rationale', THESIS: 'thesis', PRICED: 'priced', CATALYST: 'catalyst', SIGNPOSTS: 'signposts', REVIEW: 'review', 'AGAINST DAILY': 'against_daily', WHY: 'why' };
   lines.forEach(function (l) {
     if (/^OPEN AND PENDING\b/.test(l)) { section = 'book'; card = null; return; }
     if (/^CLOSED\b/.test(l)) { section = 'book'; card = null; return; }
     if (/^[A-Z][A-Z ]{3,}$/.test(l) || /^(GEMINI THEMES|TESTED|LOG|SCORECARD|REGIME TABLE)\b/.test(l)) { section = ''; card = null; return; }
     if (section !== 'book') return;
-    const h = l.match(/^(M\d{2,})\s+(.+?)\s+·\s+(open|pending|void|closed\b.*)$/i);
+    // "pending limit" (a pullback entry, 6 Dec 2026) is pending: before this fix the header was not seen and the next
+    // cards' META and THESIS lines overwrote the card above them (M04 took M06's HSI levels and thesis).
+    const h = l.match(/^(M\d{2,})\s+(.+?)\s+·\s+(open|pending(?:\s+limit)?|void|closed\b.*)$/i);
     if (h) {
       const title = h[2].trim();
       const dirs = title.match(/\b(long|short)\b/gi) || [];
@@ -64,8 +71,9 @@ function parseSleeve_(text) {
       return;
     }
     if (!card) return;
-    const f = l.match(/^(META|THESIS|PRICED|CATALYST|SIGNPOSTS|REVIEW|AGAINST DAILY|WHY):\s*(.*)$/);
+    const f = l.match(/^(META|RATIONALE|THESIS|PRICED|CATALYST|SIGNPOSTS|REVIEW|AGAINST DAILY|WHY):\s*(.*)$/);
     if (!f) return;
+    if (f[1] === 'META' && card.meta != null) return; // never let a second META line overwrite the card's own
     if (f[1] === 'META') card.meta = f[2]; else card.text[FIELDS[f[1]]] = f[2];
   });
   return cards.map(function (c) {
@@ -85,15 +93,17 @@ function parseSleeve_(text) {
       asset_class: asset ? slvAssetClass_(asset) : null,
       proxy: asset && (status === 'open' || status === 'pending') ? (SLV_YAHOO[asset] || null) : null,
       opened: val('opened'), filled: val('filled'), closed: val('closed'),
-      ref: slvNum_(val('ref')), entry: slvNum_(val('entry')), stop: slvNum_(val('stop')), target: slvNum_(val('target')),
+      ref: slvNum_(val('ref')), entry: slvLevel_(val('entry')), stop: slvNum_(val('stop')), target: slvNum_(val('target')),
       rr: slvNum_(val('rr')), p: slvNum_(val('p')), p0: slvNum_(val('p0')), ev: slvNum_(val('ev')),
       result_r: exit ? slvNum_(res) : null, exit_reason: exit,
-      review: c.text.review || null, thesis: c.text.thesis || null, invalidation: c.text.signposts || null,
+      review: c.text.review || null,
+      // R66 (7 Dec 2026): the one-line RATIONALE leads the thesis so the Trades row shows it; older cards keep THESIS.
+      thesis: c.text.rationale ? c.text.rationale + (c.text.thesis ? ' — ' + c.text.thesis : '') : (c.text.thesis || null), invalidation: c.text.signposts || null,
       mark_r: status === 'open' ? slvNum_(mark) : null, mark_d: status === 'open' && markAt ? markAt[1] : null,
       meta: {
         sleeve: true, asset: asset, horizon: val('horizon'), trend: val('trend'), rr_text: val('rr'), ev_text: val('ev'),
         mark: mark, result: res, catalyst: c.text.catalyst || null, priced: c.text.priced || null,
-        against_daily: c.text.against_daily || null, why: c.text.why || null,
+        against_daily: c.text.against_daily || null, why: c.text.why || null, rationale: c.text.rationale || null,
       },
     };
   });
@@ -127,6 +137,14 @@ function syncSleeve() {
   const todo = last ? [newest] : files;
   for (let i = 0; i < todo.length; i++) if (!slvSend_(todo[i].getBlob().getDataAsString('UTF-8'))) return;
   props.setProperty('SLEEVE_SEEN', seen);
+}
+
+// Run once by hand after a parser fix: sends the newest copy again (the upsert is idempotent).
+function resendSleeve() {
+  const it = DriveApp.getFolderById(SLV_FOLDER).getFilesByName('macro_sleeve_current');
+  let newest = null;
+  while (it.hasNext()) { const f = it.next(); if (!newest || f.getLastUpdated() > newest.getLastUpdated()) newest = f; }
+  if (newest) console.log('resend ' + slvSend_(newest.getBlob().getDataAsString('UTF-8')));
 }
 
 function setupSleeve() {

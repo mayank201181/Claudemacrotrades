@@ -2,7 +2,7 @@
 // Run: npx -y tsx --test supabase/functions/_shared/gemini.test.ts
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { geminiProxy, parseGeminiTrades } from './gemini.ts';
+import { geminiProxy, parseGeminiProposals, parseGeminiTrades } from './gemini.ts';
 import { feedFamily, feedSource, parseFeed } from './feeds.ts';
 import { setPrivateTerms } from './parse.ts';
 
@@ -72,4 +72,29 @@ test('a vetoed line with no levels never takes the next card\'s levels (layout s
 test('levels on the wrong side for the direction are refused', () => {
   assert.deepEqual(parseGeminiTrades('<p>P46: Long USD/XYZ Entry: 0.5000 | Stop: 0.5200 | Target: 0.4600</p>'), []);
   assert.equal(parseGeminiTrades('<p>P47: Long USD/XYZ Entry: 100.00 | Stop: 98.00 | Target: 104.00</p>').length, 1);
+});
+
+test('the last card of a table stays open when closed-ledger prose follows it (S08, 7 Dec 2026)', () => {
+  const html = '<table><tr><td><b>S09</b> · LONG USD/XYZ 3M Fwd<br>(0.5R · long-vol)</td><td>Entry 10.00 spot · wStop 9.50 · Tgt 11.00</td>'
+    + '<td>0.00R<br>OPEN — NEW</td></tr></table><p><b>Locked Closed Ledger (P01–P18):</b> 9W / 7L. TIME-STOP REACHED on another card.</p>';
+  const [t] = parseGeminiTrades(html);
+  assert.equal(t.pid, 'S09');
+  assert.equal(t.status, 'open');
+});
+
+test('WHY and KILL are read into thesis and invalidation (R66)', () => {
+  const [t] = parseGeminiTrades('<p>P48 · Short USD/XYZ Spot (1.0R) · Entry 1.5000 · Stop 1.5200 · Target 1.4600 · WHY: made-up policy gap, central bank hikes Wed · KILL: daily close above 1.5200 or the hike is skipped · OPEN — NEW</p>');
+  assert.equal(t.thesis, 'made-up policy gap, central bank hikes Wed');
+  assert.equal(t.invalidation, 'daily close above 1.5200 or the hike is skipped');
+  const [u] = parseGeminiTrades('<p>S10 · LONG XYZ/ABC Spot (0.5R) · Entry 2.00 · wStop 1.90 · Target 2.30 · SIGNPOSTS Dec 19 (made-up meeting) — OPEN — HOLD</p>');
+  assert.equal(u.thesis, null);
+  assert.equal(u.invalidation, 'Dec 19 (made-up meeting)');
+});
+
+test('Neon ENTRY PROPOSALS rows give the reason and the kill (R66)', () => {
+  const p = parseGeminiProposals('<p>ENTRY PROPOSALS (for the 06:10 Marker)<br>PROPOSAL | Short USD/XYZ Spot | USDXYZ=X | 1.4241 (made-up close) | 1.4385 | 1.3980 | 56% | 1.81 | +0.57R | 1.0R | made-up central bank hikes Wed | Daily close above 1.4385<br>PROPOSAL | Long Made-up Crude | ABCG27.NYM | 95.33 | 91.40 | 102.50 | 55% | 1.82 | +0.55R | 0.5R | made-up supply shock | settle below 91.40</p><p>Cross-Asset Correlation stuff</p>');
+  assert.equal(p.length, 2);
+  assert.deepEqual(p[0], { proxy: 'XYZ=X', direction: -1, why: 'made-up central bank hikes Wed', kill: 'Daily close above 1.4385' });
+  assert.equal(p[1].proxy, 'ABCG27.NYM');
+  assert.equal(p[1].kill, 'settle below 91.40');
 });

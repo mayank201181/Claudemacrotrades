@@ -9,6 +9,20 @@ export interface GeminiTrade {
   pid: string; title: string; status: string; direction: number; tclass: string; asset_class: string | null;
   proxy: string | null; opened: string | null; filled: string | null; entry: number | null; ref: number | null;
   stop: number | null; target: number | null; structure: string; meta: Record<string, unknown>;
+  thesis: string | null; invalidation: string | null;
+}
+
+// R66 (7 Dec 2026, owner's ask): every Gemini card carries "WHY: <one line> · KILL: <what invalidates it>". Read them
+// when printed; structural lines from the Marker carry "SIGNPOSTS ..." which stands in for KILL.
+const clip = (s: string | undefined) => {
+  const v = (s ?? '').replace(/\s+/g, ' ').trim().replace(/[\s·|—-]+$/, '');
+  return v ? v.slice(0, 400) : null;
+};
+export function geminiRationale(seg: string): { thesis: string | null; invalidation: string | null } {
+  const why = seg.match(/\b(?:WHY|RATIONALE|THESIS)\s*:\s*(.+?)(?=\s*(?:·|\||\bKILL\s*:|\bINVALIDATION\s*:|\bSIGNPOSTS\b|\bOPEN\b\s*[—-]|$))/i)?.[1];
+  const kill = seg.match(/\b(?:KILL|INVALIDATION|INVALIDATED IF)\s*:\s*(.+?)(?=\s*(?:·|\||\bOPEN\b\s*[—-]|\bWHY\s*:|$))/i)?.[1]
+    ?? seg.match(/\bSIGNPOSTS\s*:?\s*(.+?)(?=\s*(?:—\s*OPEN\b|\|)|$)/i)?.[1];
+  return { thesis: clip(why), invalidation: clip(kill) };
 }
 
 const num = (s: string | undefined): number | null => {
@@ -54,7 +68,11 @@ export function parseGeminiTrades(sectionHtml: string): GeminiTrade[] {
   starts.forEach((m, i) => {
     const pid = m[1].toUpperCase();
     if (out.has(pid)) return;
-    const seg = text.slice(m.index!, Math.min(i + 1 < starts.length ? starts[i + 1].index! : text.length, m.index! + 900));
+    let seg = text.slice(m.index!, Math.min(i + 1 < starts.length ? starts[i + 1].index! : text.length, m.index! + 900));
+    // The last card of a table runs on into the prose under it ("Locked Closed Ledger ...", "TIME-STOP REACHED" of a
+    // card below): cut there, or that prose closes a new card on its first day (S08, 7 Dec 2026).
+    const tail = seg.slice(20).search(/\b(?:Locked Closed|Closed Ledger|Tested (?:&|and) Skipped|Shadow Book|ENTRY PROPOSALS|Realized Closed)\b/i);
+    if (tail >= 0) seg = seg.slice(0, tail + 20);
     let entry = num(seg.match(new RegExp(String.raw`\bEntry:?\s*` + N, 'i'))?.[1]);
     let stop = num(seg.match(new RegExp(String.raw`\b(?:wStop|Hard Stop|Stop)(?:\s*\(1R[^)]*\))?:?\s*` + N, 'i'))?.[1]);
     let target = num(seg.match(new RegExp(String.raw`\b(?:Target|Tgt)(?:\s*\(\+?[\d.]+R\))?:?\s*` + N, 'i'))?.[1]);
@@ -71,7 +89,11 @@ export function parseGeminiTrades(sectionHtml: string): GeminiTrade[] {
     const size = num(seg.match(/(?:Size:?\s*|\(|·\s*)(\d(?:\.\d+)?)R\b(?!\s*=)/)?.[1]);
     const opened = seg.match(/opened:?\s*(\d{4}-\d{2}-\d{2})/i)?.[1] ?? null;
     const spotRef = num(seg.match(new RegExp(String.raw`Spot ref:?\s*` + N, 'i'))?.[1]);
-    const closed = /\bCLOSED\b|TIME-STOP EXECUTED|STOPPED OUT|TARGET HIT/i.test(seg) && !/\bHOLD\b/i.test(seg);
+    // Closed only when a closed marker comes before any OPEN status word in the card's own text.
+    const cIdx = seg.search(/\bCLOSED\b|TIME-STOP EXECUTED|STOPPED OUT|TARGET HIT/i);
+    const oIdx = seg.search(/\bOPEN\b/);
+    const closed = cIdx >= 0 && (oIdx < 0 || cIdx < oIdx) && !/\bHOLD\b/i.test(seg);
+    const { thesis, invalidation } = geminiRationale(seg);
     const { proxy, asset_class } = geminiProxy(instrument);
     // A forward or NDF entry is marked on spot: shift entry, stop and target by the card's own spot-minus-forward basis.
     const basis = spotRef != null && /NDF|Forward|Fwd/i.test(instrument) ? spotRef - entry : 0;
@@ -81,6 +103,7 @@ export function parseGeminiTrades(sectionHtml: string): GeminiTrade[] {
       status: closed ? 'closed-view' : 'open', direction: dir, tclass: pid.startsWith('S') ? 'structural' : 'tactical', asset_class,
       proxy, opened, filled: opened, entry: sh(entry), ref: sh(entry), stop: sh(stop), target: sh(target),
       structure: `${instrument}${size != null ? ` · ${size}R` : ''}${basis ? ` · Gemini levels ${entry} / ${stop} / ${target} are on the forward, shifted by its spot ref ${spotRef} to mark on spot` : ''} · levels as printed by Gemini; R in the app is marked with our prices`,
+      thesis, invalidation,
       meta: { source: 'gemini', size_r: size, gemini_entry: entry, gemini_stop: stop, gemini_target: target, spot_ref: spotRef,
         gemini_mark: num(seg.match(new RegExp(String.raw`\bMark:?\s*` + N, 'i'))?.[1]) },
     });
@@ -90,3 +113,22 @@ export function parseGeminiTrades(sectionHtml: string): GeminiTrade[] {
 
 // The section that carries the book in each edition.
 export const isBookSection = (title: string) => /TRADE BOOK|POSITIONS|PORTFOLIO/i.test(title);
+
+// Neon's ENTRY PROPOSALS rows (since 3 Dec 2026): "PROPOSAL | Short EUR/USD Spot | EURUSD=X | ref | stop | target | p | rr |
+// EV | size | catalyst and reason | invalidation". The 06:10 Marker books a proposal a day later under a new Pxx id and
+// drops the reason, so dash-ingest gives a booked card without a WHY the reason of the newest proposal on the same
+// proxy and side (R66, 7 Dec 2026).
+export interface GeminiProposal { proxy: string; direction: number; why: string | null; kill: string | null }
+export function parseGeminiProposals(sectionHtml: string): GeminiProposal[] {
+  const text = cleanText(sectionHtml);
+  const out: GeminiProposal[] = [];
+  for (const m of text.matchAll(/\bPROPOSAL\s*\|([^\n]*?)(?=\bPROPOSAL\s*\||Cross-Asset|$)/g)) {
+    const f = m[1].split('|').map((s) => s.trim());
+    const side = f[0]?.match(/^(Long|Short)\b/i)?.[1];
+    const proxy = f[1]?.match(/^([A-Z0-9^=.\-]{2,20})$/)?.[1];
+    if (!side || !proxy || f.length < 11) continue;
+    // Yahoo names USD-base pairs both ways (USDCAD=X, CAD=X); the book's proxy is the short form.
+    out.push({ proxy: proxy.replace(/^USD([A-Z]{3}=X)$/, '$1'), direction: /long/i.test(side) ? 1 : -1, why: f[9] ? f[9].slice(0, 400) : null, kill: f[10] ? f[10].slice(0, 250) : null });
+  }
+  return out;
+}
