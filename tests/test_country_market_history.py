@@ -33,6 +33,14 @@ def test_country_history_is_private_and_recoverable(tmp_path, monkeypatch):
     assert "yield_10y" not in json.loads((hist / "japan.json").read_text())
     assert list(json.loads(gzip.decompress(objects[receipt["sha"]]))) == ["yield_10y"]
     archive.audit(out)
+    public = json.loads((hist / "japan.json").read_text())
+    for changed in ({**sample, "market_history": sample["p"]},
+                    {**sample, "f": sample["p"]},
+                    {**sample, "p": [["2000-01-03", sample["p"]]]}):
+        (hist / "japan.json").write_text(json.dumps({"unemployment": changed}))
+        with pytest.raises(ValueError):
+            archive.audit(out)
+    (hist / "japan.json").write_text(json.dumps(public))
     import io
     monkeypatch.setattr(archive,"token",lambda:"dummy")
     monkeypatch.setattr(archive,"urlopen",lambda req,timeout:io.BytesIO(objects[receipt["sha"]]))

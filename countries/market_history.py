@@ -2,9 +2,11 @@
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import csv
+from datetime import date
 import gzip
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -90,6 +92,22 @@ def audit(out):
     for path, hist in histories(out):
         if not isinstance(hist, dict) or any((path.stem, key) not in allowed for key in hist):
             raise ValueError(f"Market or unknown history in public file {path.name}")
+        for key, record in hist.items():
+            location = f"{path.name}/{key}"
+            if not isinstance(record, dict) or set(record) != {"u", "f", "p"}:
+                raise ValueError(f"Unexpected public macro history fields at {location}")
+            for label in (record["u"], record["f"]):
+                if not isinstance(label, str) or len(label) > 250 or not label.isprintable():
+                    raise ValueError(f"Invalid public macro label at {location}")
+            if not isinstance(record["p"], list):
+                raise ValueError(f"Invalid public macro observations at {location}")
+            previous = ""
+            for row in record["p"]:
+                if (not isinstance(row, list) or len(row) != 2 or not isinstance(row[0], str)
+                        or date.fromisoformat(row[0]).isoformat() != row[0] or row[0] <= previous
+                        or type(row[1]) not in (int, float) or not math.isfinite(row[1])):
+                    raise ValueError(f"Invalid public macro observation at {location}")
+                previous = row[0]
     # Both public indexes are snapshots. No dated level history may be nested
     # under a latest-value field or project-specific metadata.
     def inspect(value):

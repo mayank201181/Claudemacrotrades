@@ -46,7 +46,14 @@ def read_private(folder, symbol, start, end):
             result.update(quotes)
         observed[side] = result
     prices = observed['Y'] if sides == ['Y'] else fx_bridge.bid_ask(observed['BID'], observed['ASK'])
-    return official, prices
+    minutes = {}
+    if symbol in fx_bridge.YAHOO_PAIRS:
+        files = sorted((folder / 'minute').glob(f'{symbol}_*.json'))
+        if not files:
+            raise ValueError(f'Missing recent noon minute evidence for {symbol}')
+        for file in files:
+            minutes.update(json.loads(file.read_bytes()))
+    return official, prices, minutes
 
 
 def read_live(symbol, start, end):
@@ -60,16 +67,27 @@ def read_live(symbol, start, end):
         until = min(end, since + timedelta(days=145))
         prices.update(fetch(symbol, since, until))
         since = until + ONE_DAY
-    return official, prices
+    minutes = {}
+    if symbol in fx_bridge.YAHOO_PAIRS:
+        # The final four weeks of the A55 comparison cover 9 Nov to 4 Dec.
+        since = max(start, end - timedelta(days=end.weekday() + 21))
+        while since <= end:
+            until = min(end, since + timedelta(days=6))
+            minutes.update(fx_bridge.yahoo(symbol, since, until, minute=True))
+            since = until + ONE_DAY
+    return official, prices, minutes
 
 
 def compute(symbol, reader, start, end):
-    official, prices = reader(symbol, start, end)
+    official, prices, minutes = reader(symbol, start, end)
     if not official:
         raise ValueError(f'Missing official data for {symbol}')
     common = sorted(prices.keys() & official.keys())
     gaps = {d: 10_000 * abs(prices[d] / official[d] - 1) for d in common}
     median, p99 = np.quantile(list(gaps.values()), (.5, .99)) if gaps else (None, None)
+    actual = gaps
+    if symbol in fx_bridge.YAHOO_PAIRS:
+        actual = {d: 10_000 * abs(minutes[d] / official[d] - 1) for d in common if d in minutes}
     return {
         'symbol': symbol,
         'official_n': len(official),
@@ -79,7 +97,7 @@ def compute(symbol, reader, start, end):
         'first_match': min(common, default=None),
         'last_match': max(common, default=None),
         'last_seen': max(prices, default=None),
-    }, gaps
+    }, gaps, actual
 
 
 def write_csv(file, data):
@@ -96,6 +114,13 @@ def run(args):
     operation = partial(compute, reader=reader, start=args.start, end=args.end)
     with ThreadPoolExecutor(max_workers=2) as executor:
         results = list(executor.map(operation, H10 | H10_EXTRA))
+    args.output.mkdir(parents=True, exist_ok=True)
+    write_csv(args.output / 'fx_summary.csv', [row for row, _, _ in results])
+    report_sample([(row, hourly) for row, hourly, _ in results], 'hourly', args.output)
+    report_sample([(row, confirmed) for row, _, confirmed in results], 'confirmed', args.output)
+
+
+def report_sample(results, dataset, folder):
     by_day = defaultdict(list)
     for summary, gaps in results:
         for day, gap in gaps.items():
@@ -107,12 +132,20 @@ def run(args):
         symbol, gap = rng.choice(sorted(by_day[day]))
         sample.append({'symbol': symbol, 'date': day, 'abs_gap_bp': gap})
     pooled = [gap for _, gaps in results for gap in gaps.values()]
-    print('Matched observations', len(pooled))
+    print(dataset, 'matched observations', len(pooled))
     print('Pooled median/P99 bp', np.quantile(pooled, (.5, .99)))
     print('Ten distinct dates median/P99 bp', np.quantile([r['abs_gap_bp'] for r in sample], (.5, .99)))
-    args.output.mkdir(parents=True, exist_ok=True)
-    write_csv(args.output / 'fx_summary.csv', [row for row, _ in results])
-    write_csv(args.output / 'fx_sample.csv', [dict(r, abs_gap_bp=round(r['abs_gap_bp'], 4)) for r in sample])
+    write_csv(folder / f'fx_sample_{dataset}.csv', [dict(r, abs_gap_bp=round(r['abs_gap_bp'], 4)) for r in sample])
+    coverage = []
+    for meta, gaps in results:
+        median, p99 = np.quantile(list(gaps.values()), (.5, .99)) if gaps else (None, None)
+        coverage.append({
+            'symbol': meta['symbol'], 'matched': len(gaps),
+            'first_match': min(gaps, default=None), 'last_match': max(gaps, default=None),
+            'median_abs_spot_bp': round(median, 4) if median is not None else None,
+            'p99_abs_spot_bp': round(p99, 4) if p99 is not None else None,
+        })
+    write_csv(folder / f'fx_coverage_{dataset}.csv', coverage)
 
 
 if __name__ == '__main__':
