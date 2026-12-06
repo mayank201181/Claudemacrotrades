@@ -465,4 +465,5 @@ button.link { background: none; border: 0; padding: 0; color: var(--accent, #256
 .ti-lag{color:#b42318;font-weight:600}
 .tc-unit.tc-lag{color:#b42318;font-weight:600}
 [data-theme="dark"] .ti-lag,[data-theme="dark"] .tc-unit.tc-lag{color:#ff8a80}
+.tc-quote .tc-quote-source { white-space:normal; overflow-wrap:anywhere; }
 .md-fixing-note { color:var(--muted); font-size:.78rem; font-weight:400; }

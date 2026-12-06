@@ -96,3 +96,20 @@ def test_yahoo_tail_requires_actual_noon_minute(monkeypatch):
     monkeypatch.setenv("H10_BRIDGE_SOURCES", "yahoo")
     monkeypatch.setattr(fx_bridge, "yahoo", quotes)
     assert fx_bridge.tail(symbol, official, "2025-03-07", date(2025,3,11)) == {"2025-03-11":30.31}
+
+
+def test_vol_reopens_current_cache_when_source_permission_changes(tmp_path, monkeypatch):
+    from vol.daily import rebuild_hybrid_if_needed
+    symbol = "EURUSD"
+    row = dict(as_of="2025-03-10", fixing=fx_bridge.NOON, official_through="2025-03-07",
+               bridge_dates=["2025-03-10"])
+    called = []
+    monkeypatch.setattr("hybrid.collect.collect", lambda *args, **kwargs: called.append(args))
+    monkeypatch.delenv("H10_BRIDGE_SOURCES", raising=False)
+    cache.save_meta(tmp_path, symbol, row)
+    assert rebuild_hybrid_if_needed(tmp_path, row["as_of"], 1) == "refreshed"
+    row.update(bridge_status="not_enabled", bridge_dates=[])
+    cache.save_meta(tmp_path, symbol, row)
+    monkeypatch.setenv("H10_BRIDGE_SOURCES", "dukascopy")
+    assert rebuild_hybrid_if_needed(tmp_path, row["as_of"], 1) == "refreshed"
+    assert len(called) == 2

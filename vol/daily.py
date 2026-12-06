@@ -41,12 +41,21 @@ def generation(directory, index, brief):
 
 def rebuild_hybrid_if_needed(directory, as_of, budget):
     from hybrid.collect import collect
+    from hybrid import fx_bridge, fx_sources
     metadata=directory/'metadata'
     observed = []
+    recheck = False
     for path in metadata.glob('*.json'):
-        try: observed.append(load_json(path).get('as_of'))
+        try: meta = load_json(path)
         except (OSError,ValueError): continue
-    if observed and Counter(observed).most_common(1)[0][0]==as_of:
+        observed.append(meta.get('as_of'))
+        symbol = path.stem
+        if (symbol in fx_sources.H10 or symbol in fx_sources.H10_EXTRA) and meta.get("fixing") == fx_bridge.NOON:
+            if fx_bridge.enabled(symbol):
+                recheck |= "official_through" not in meta or meta.get("bridge_status") == "not_enabled"
+            else:
+                recheck |= bool(meta.get("bridge_dates"))
+    if not recheck and observed and Counter(observed).most_common(1)[0][0]==as_of:
         return 'restored'
     collect(directory,as_of,deadline=time.monotonic()+budget)
     return 'refreshed'
