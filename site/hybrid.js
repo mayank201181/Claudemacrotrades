@@ -139,7 +139,7 @@
         metrics([['P(anchor)',fraction(b.a)],['P(partner)',fraction(b.b)],['Joint',fraction(b.joint)],['Independent',fraction(b.independent)],
                  ['Lift','<strong>'+times(b.lift)+'</strong>'],['Conditional',fraction(b.conditional)],...extra,
                  [conditional?'Anchor hits / n_eff':'Windows / n_eff',fmt(conditional?r.a:r.n,0)+' / '+fmt(conditional?r.neffC:r.neffJ)],['95% CI',interval(r,conditional)]])+
-        '<div class="hy-meta">Pair through '+day(r.last)+(faded?' · '+warn(status?.status==='carried_prior'?'carried statistics through '+text(status.statistics_as_of||'unavailable')+' · regime date '+text(status.regime_date||'unavailable'):'stale input'):'')+
+        '<div class="hy-meta">Pair through '+day(r.last)+(window.MacroDeskLagLabel?.(day(r.last))?' · '+window.MacroDeskLagLabel(day(r.last)):'')+(faded?' · '+warn(status?.status==='carried_prior'?'carried statistics through '+text(status.statistics_as_of||'unavailable')+' · regime date '+text(status.regime_date||'unavailable'):'stale input'):'')+
         (conditional?' · '+fmt(r.n,0)+' matched windows · target '+fraction(r.target):' · gain '+points(100*(b.joint-b.independent)))+
         (state.method==='fix'?' · HAC effective n':'')+' '+reasonNote(state.anchor,cand)+'</div>';
     }
@@ -167,7 +167,7 @@
       const st=assets.get(state.anchor);
       body.innerHTML=scannerControls(s)+'<div class="hy-section-head"><h2>'+ (cond?'Conditional hit rates':'Joint hit rates')+'</h2>'+
         meta(fmt(rows.length,0)+' candidates · history from '+text(s.history_start||'unavailable'))+'</div>'+
-        '<p class="hy-meta">'+(state.rank==='lift'?'Lift ranking requires n_eff ≥ 8 and joint HR ≥ 3%. ':'')+'Anchor '+text(symbol(state.anchor))+' through '+text(s.observation_date || st?.last_date || 'unavailable')+
+        '<p class="hy-meta">'+(state.rank==='lift'?'Lift ranking requires n_eff ≥ 8 and joint HR ≥ 3%. ':'')+'Anchor '+text(symbol(state.anchor))+' through '+text(s.observation_date || st?.last_date || 'unavailable')+(window.MacroDeskLagLabel?.(s.observation_date || st?.last_date)?' · '+window.MacroDeskLagLabel(s.observation_date || st?.last_date):'')+
         (st?.stale||s.anchor_status?.stale?' · '+warn('stale'):'')+' · regime snapshot '+text(s.regime_date||'unavailable')+
         ((Date.parse(index.as_of)-Date.parse(s.regime_date))/86400000>7?' · '+warn('stale regime snapshot'):'')+'</p>'+
         (rows.length ? '<div class="hy-list">'+rows.slice(0,visible).map((r,i)=>{
@@ -473,7 +473,7 @@
         '<div class="hy-section-head"><h2>Source dates</h2>'+meta(fmt(sources.length,0)+' instruments · '+(stale?warn(fmt(stale,0)+' stale'):'0 stale'))+'</div>'+
         '<div class="hy-sources">'+table('Latest observation for each instrument',['Asset','Source / fixing','Observation dates','Status'],sources.map(r=>[
           text(r.symbol),text(r.provider||'Unavailable')+(r.fixing?'<div class="hy-meta">'+text(r.fixing)+'</div>':''),
-          text(r.last_date||'—')+(r.first_date?'<div class="hy-meta">From '+text(r.first_date)+'</div>':''),
+          text(r.last_date||'—')+(window.MacroDeskLagLabel?.(r.last_date)?' · '+window.MacroDeskLagLabel(r.last_date):'')+(r.first_date?'<div class="hy-meta">From '+text(r.first_date)+'</div>':''),
           (r.stale?warn('Stale'+(r.status&&r.status!=='stale'?' · '+text(r.status):'')):text(r.status||'current'))+
           (r.error?'<div class="hy-meta">'+(r.stale?'Source note':'History check')+' · '+text(r.error)+'</div>':'')]))+'</div>';
     }

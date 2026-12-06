@@ -57,7 +57,7 @@
   function dollarBox(d, t, esc) {
     const D = d.dollar || {}, R = D.regime || {}, L = [];
     const dxy = (d.targets || []).find((x) => x.key === 'DXY');
-    if (dxy) L.push(`<b>DXY</b> 1d ${mv(dxy.moves['1d'], '%')} · 1w ${mv(dxy.moves['1w'], '%')} · 1m ${mv(dxy.moves['1m'], '%')} · 3m ${mv(dxy.moves['3m'], '%')} <span class="muted small">to ${esc(dxy.last_date)}</span>`);
+    if (dxy) L.push(`<b>DXY</b> 1d ${mv(dxy.moves['1d'], '%')} · 1w ${mv(dxy.moves['1w'], '%')} · 1m ${mv(dxy.moves['1m'], '%')} · 3m ${mv(dxy.moves['3m'], '%')} <span class="muted small">to ${esc(dxy.last_date)}</span> ${window.MacroDeskLagLabel?.(dxy.last_date) || ''}`);
     for (const r of D.rates || []) {
       L.push(`<b>2y USD−${esc(r.ccy)}</b> ${f(r.diff_bp, 0)}bp <span class="muted small">(US ${f(r.us_2y)}%, ${esc(r.ccy)} ${f(r.other_2y)}% ${esc(r.source || '')}, to ${esc(r.as_of)})</span> · 1d ${s(r.chg_1d, 0)} · 1w ${s(r.chg_1w, 0)} · 1m ${s(r.chg_1m, 0)}bp · ${ord(r.pct_1y)} of 1y ${spark(r.spark, 70, 18)}`
         + `<br><span class="small">USD vs ${esc(r.ccy)} 1m ${mv(r.usd_1m, '%')}, of which the rate model explains ${mv(r.rate_model_1m, '%')} <span class="muted">(daily fit over 120 sessions, corr ${f(r.corr120)})</span>${ok(r.usd_1m) && ok(r.rate_model_1m) && Math.abs(r.usd_1m) >= 0.3 ? (Math.sign(r.usd_1m) === Math.sign(r.rate_model_1m) && Math.abs(r.rate_model_1m) >= Math.abs(r.usd_1m) / 2 ? ' · <b>rates explain most of it</b>' : ' · <b>most of the move is not rates</b>') : ''}</span>`);
@@ -116,7 +116,7 @@
     const rows = ts.map((t) => {
       const on = openKey === t.key, m = t.model;
       return `<tr class="click${on ? ' on' : ''}" data-k="${esc(t.key)}" title="tap for every driver and the 1m attribution">
-        <td><b>${esc(t.name)}</b><div class="muted small">to ${esc(t.last_date)}</div></td>
+        <td><b>${esc(t.name)}</b><div class="muted small">to ${esc(t.last_date)} ${window.MacroDeskLagLabel?.(t.last_date) || ''}</div></td>
         <td class="num">${mv(t.moves['1m'], t.unit)}<div class="muted small">1w ${mv(t.moves['1w'], t.unit)}</div></td>
         <td>${cell(t.drivers[0], esc)}</td><td>${cell(t.drivers[1], esc)}</td>
         <td class="hide-sm">${cell(t.drivers[2], esc)}</td>

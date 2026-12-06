@@ -205,6 +205,13 @@ of an hourly high or low, stop on an hourly close (v15, from 26 Oct). Retention:
 60,000 characters (v16). A rule in force wins over the spec on the point it covers.
 
 ## Open items
+0. **TIMELINESS RULE (owner, 6 Dec 2026, after USDPHP sat at 27 Aug on the Technicals chart).** Accuracy, timeliness and
+   macro nuance are separate tests. Every daily series on every tab must be as of the previous weekday's close; anything
+   older is labelled on screen "stale by N trading days" (site/lag.js; Technicals rows and charts, Hybrid, Vol, Drivers)
+   and is a bug to fix, not a footnote. Fixed 6 Dec: Asia/EM FX on Technicals (PR #291, empty Yahoo hours). Known lags at
+   6 Dec: Hybrid and Vol FX use the Fed H.10 weekly release (through 27 Nov); Technicals sovereign yields (Investing.com
+   403 from the runner, retained 3 Dec); EIA spot energy (published with a lag, futures are current); ECB AAA curve
+   (published next day); thin DTCC 5Y prints (e.g. CAD).
 
 1. **Takeaways workflow review (10 Nov): all eleven decisions approved and built that day by the thread "Improve
    macro takeaways workflow for trades". What is left:**
