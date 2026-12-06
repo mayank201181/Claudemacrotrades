@@ -1346,6 +1346,9 @@ a compliance view). Details in `docs/history.md`.
     votes still use the latest bar. indicators.md left untouched on purpose: it is hashed into the retained-card spec.
     Owner follow-up 09:00 SGT: a flag from the previous bar drops out once reversed (study now in the opposite state or
     an opposite flag fired on the latest bar); neutral flags carry over (_still_live).
+    MIXED-BUILD FIX (PR #289, 6 Dec): raw.githubusercontent caches files 5 min and ignores query strings, so right after
+    a publish a stale indicators.json met newer study files and every study showed an error (a friend on the scan link);
+    site/technicals.js now renders the newer study file after one index retry.
 
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
