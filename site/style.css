@@ -460,3 +460,8 @@ button.link { background: none; border: 0; padding: 0; color: var(--accent, #256
 .tc-study-status { font-size:.81rem; color:var(--muted); }
 .tc-study-status button { min-height:28px; margin:.1rem 0; padding:.1rem .45rem; }
 .tc-inline:not([data-tc-pane=""]) .tc-plot { min-height:280px; }
+
+/* Timeliness labels (6 Dec 2026): stale series are called out in red. */
+.ti-lag{color:#b42318;font-weight:600}
+.tc-unit.tc-lag{color:#b42318;font-weight:600}
+[data-theme="dark"] .ti-lag,[data-theme="dark"] .tc-unit.tc-lag{color:#ff8a80}
