@@ -2,6 +2,9 @@
 import argparse
 import json
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
+from hashlib import sha256
+from unittest.mock import patch
 from datetime import date, datetime, time, timedelta
 from pathlib import Path
 import re
@@ -11,6 +14,33 @@ from hybrid import collect, fx_bridge, fx_sources
 from hybrid.daily import completed_date
 from hybrid.transport import get_bytes
 from vol import sources as vol
+
+
+@contextmanager
+def replay_inputs(folder, offline):
+    """Archive exact HTTP response bytes privately; an offline replay never queries a provider."""
+    if not folder:
+        if offline:
+            raise ValueError("--offline requires --private-inputs")
+        yield
+        return
+    folder = folder.resolve()
+    repo = Path(__file__).resolve().parents[2]
+    if folder.is_relative_to(repo):
+        raise ValueError("Store private HTTP inputs outside the repository")
+    folder.mkdir(parents=True, exist_ok=True)
+    original = get_bytes
+    def capture(url, **options):
+        path = folder / sha256(url.encode()).hexdigest()
+        if path.exists():
+            return path.read_bytes()
+        if offline:
+            raise ValueError("Missing private replay input")
+        body = original(url, **options)
+        path.write_bytes(body)
+        return body
+    with patch.object(fx_bridge, 'get_bytes', capture), patch(__name__ + '.get_bytes', capture):
+        yield
 
 
 def releases(as_of, count=5):
@@ -109,5 +139,9 @@ if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--as-of',type=datetime.fromisoformat,default=datetime.fromisoformat('2026-12-02T07:45:00+08:00'))
     cli.add_argument('--output',type=Path,required=True,help='Date and provider metadata only')
+    cli.add_argument('--private-inputs',type=Path,help='Optional immutable HTTP archive outside Git')
+    cli.add_argument('--offline',action='store_true',help='Disallow all network requests when replaying a captured archive')
     args=cli.parse_args()
-    args.output.write_text(json.dumps(run(args.as_of),indent=2)+'\n')
+    with replay_inputs(args.private_inputs,args.offline):
+        result=run(args.as_of)
+    args.output.write_text(json.dumps(result,indent=2)+'\n')

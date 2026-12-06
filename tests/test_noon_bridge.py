@@ -117,3 +117,25 @@ def test_vol_reopens_legacy_noon_cache(tmp_path, monkeypatch):
     row.update(bridge_yahoo_dates=[day])
     cache.save_meta(tmp_path, "USDCNY", row)
     assert rebuild_hybrid_if_needed(tmp_path, day, 1) == "restored"
+
+
+def test_official_withdrawal_scrubs_cached_fallback_and_vol_cross(tmp_path,monkeypatch):
+    from vol.sources import noon_cross
+    end = date(2025,3,11)
+    history = {"2025-03-05":1.2,"2025-03-06":1.21,"2025-03-07":1.20}
+    fixing = lambda symbol: fx_sources.meta(symbol,"Federal Reserve H.10",symbol,"fed",fx_bridge.NOON)
+    cutoff = "2025-03-07"
+    for sym in ("GBPUSD","USDINR"):
+        monkeypatch.setattr(fx_bridge,"dukascopy", lambda *args: {**history,"2025-03-10":1.21,"2025-03-11":1.22})
+        monkeypatch.setattr(fx_bridge,"yahoo", lambda *args, **kw: {**history,"2025-03-10":1.20,"2025-03-11":1.20})
+        fx_sources.refresh_h10(tmp_path,sym,end,lambda *args:(history,{"official_through":cutoff}),fixing(sym))
+    bars,info = noon_cross("GBPINR",tmp_path,date(2025,3,5),end)
+    assert info["bridge_yahoo_dates"] == ["2025-03-10","2025-03-11"]
+    official = {**history,"2025-03-10":1.17}
+    row = fx_sources.refresh_h10(tmp_path,"USDINR",end,
+                                 lambda *args:(official,{"official_through":"2025-03-11"}),fixing("USDINR"))
+    assert row["last_date"] == "2025-03-10" and row["bridge_dates"] == row["bridge_yahoo_dates"] == []
+    assert cache.read_prices(tmp_path,"USDINR")==official
+    bars,info = noon_cross("GBPINR",tmp_path,date(2025,3,5),end)
+    assert "2025-03-11" not in bars and info["bridge_yahoo_dates"] == []
+    assert info["bridge_dates"] == ["2025-03-10"]  # The other leg still uses Dukascopy.
