@@ -213,6 +213,11 @@ of an hourly high or low, stop on an hourly close (v15, from 26 Oct). Retention:
    futures. Sovereign benchmark retrieval, next-day publication of the ECB AAA curve and the minimum DTCC print count
    can still delay individual series. The date-only freshness ledger shows the observed and expected session for daily
    feeds. A pair/tenor DTCC IV mark records its last qualifying trade date and has no daily publication schedule.
+   Owner 6 Dec: 5pm New York close for everything (Astra A55, PRs #293 #295-#298, Dukascopy approved, Yahoo backup).
+   Labelled and waiting on publishers at 6 Dec: DE2Y/DE10Y (no official end-of-day source), UK10Y (BoE Mon), AU10Y
+   (RBA weekly), JP10Y in Hybrid/Vol (MOF Mon), EU2Y/EU10Y (ECB Mon), CAD5YCORRA (fewer than 3 prints).
+   OPEN, NOT MERGED: PR #294 moves Countries market histories and Drivers yield-spread charts off the public data
+   branches (they publish historical levels today); review before merging, it changes what those tabs load.
 
 1. **Takeaways workflow review (10 Nov): all eleven decisions approved and built that day by the thread "Improve
    macro takeaways workflow for trades". What is left:**
