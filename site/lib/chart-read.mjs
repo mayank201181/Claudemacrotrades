@@ -123,7 +123,7 @@ export function createAuthorizer(config, request = fetch, environment = {}, allo
       if (desk.ok) return 200;
       // A protected preview can exercise its chart with a short-lived, chart-only
       // test identity. Production always requires the existing desk entitlement.
-      if (environment.VERCEL_ENV === 'preview' && identity.id === environment.A52_PREVIEW_READER_SUB
+      if (allowScan && environment.VERCEL_ENV === 'preview' && identity.id === environment.A52_PREVIEW_READER_SUB
           && Date.parse(environment.A52_PREVIEW_READER_UNTIL || '') > Date.now()) return 200;
       return deniedOrUnavailable(desk);
     };

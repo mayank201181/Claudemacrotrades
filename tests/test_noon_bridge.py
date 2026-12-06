@@ -46,3 +46,53 @@ def test_opt_in_is_provider_specific(monkeypatch):
     assert not fx_bridge.enabled("USDJPY") and not fx_bridge.enabled("USDTWD")
     monkeypatch.setenv("H10_BRIDGE_SOURCES"," yahoo ")
     assert fx_bridge.enabled("USDTWD") and not fx_bridge.enabled("USDJPY")
+
+
+def test_stale_status_distinguishes_rights_and_missing_noon(tmp_path, monkeypatch):
+    symbol = "USDINR"
+    end = date(2025, 3, 10)
+    history = {"2025-03-07":85.0}
+    info = fx_sources.meta(symbol, "Federal Reserve H.10", "DEXINUS", "fed", fx_bridge.NOON)
+    def official(start, stop):
+        return history, {"official_through":"2025-03-07"}
+
+    monkeypatch.delenv("H10_BRIDGE_SOURCES", raising=False)
+    row = fx_sources.refresh_h10(tmp_path, symbol, end, official, info)
+    assert row["bridge_status"] == "not_enabled"
+    monkeypatch.setenv("H10_BRIDGE_SOURCES","yahoo")
+    monkeypatch.setattr(fx_bridge, "yahoo", lambda *args: {})
+    row = fx_sources.refresh_h10(tmp_path, symbol, end, official, info)
+    assert row["bridge_status"] == "no_quote" and row["last_date"] == "2025-03-07"
+
+    def unavailable(*args):
+        raise OSError("unavailable")
+    monkeypatch.setattr(fx_bridge, "yahoo", unavailable)
+    row = fx_sources.refresh_h10(tmp_path, symbol, end, official, info)
+    assert row["bridge_status"] == "source_error"
+    assert fx_bridge.expected_session(date(2025, 2, 17)) == "2025-02-14"
+
+
+def test_yahoo_open_rejects_inactive_reciprocal_and_offshore():
+    import pytest
+    start, end = date(2025, 3, 7), date(2025, 3, 10)
+    row = dict(meta=dict(symbol="CNY=X",currency="CNY",instrumentType="CURRENCY",longName="USD/CNY"),
+               timestamp=[int(datetime(2025, 3, day, hour, tzinfo=timezone.utc).timestamp())
+                          for day, hour in ((7,17),(10,16))],
+               indicators={"quote":[dict(open=[7,7], high=[7.1,7],low=[6.9,7],close=[7.05,7])]})
+    assert fx_bridge.yahoo_open("USDCNY", row, start, end) == {"2025-03-07":7}
+    for name in ("CNY/USD","USD/CNH"):
+        row["meta"]["longName"] = name
+        with pytest.raises(ValueError, match="quotation direction"):
+            fx_bridge.yahoo_open("USDCNY", row, start, end)
+
+
+def test_yahoo_tail_requires_actual_noon_minute(monkeypatch):
+    symbol = "USDTWD"
+    official = {"2025-03-05":30, "2025-03-06":30.1, "2025-03-07":30.2}
+    active_hours = {**official, "2025-03-10":30.2, "2025-03-11":30.3}
+    def quotes(pair, start, end, *, minute=False):
+        assert pair == symbol
+        return {"2025-03-11":30.31} if minute else active_hours
+    monkeypatch.setenv("H10_BRIDGE_SOURCES", "yahoo")
+    monkeypatch.setattr(fx_bridge, "yahoo", quotes)
+    assert fx_bridge.tail(symbol, official, "2025-03-07", date(2025,3,11)) == {"2025-03-11":30.31}

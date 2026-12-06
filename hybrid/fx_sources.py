@@ -123,7 +123,7 @@ def refresh_h10(raw_dir, symbol, as_of, fetch, info):
             provisional.update(fx_bridge.tail(symbol, official, cutoff, end))
         except (OSError, KeyError, IndexError, TypeError, ValueError, RuntimeError) as exc:
             bridge_error = type(exc).__name__ + ": " + str(exc)[:140]
-        source = "Yahoo indicative hourly open" if symbol in fx_bridge.YAHOO_PAIRS else "Dukascopy hourly bid/ask opening midpoint"
+        source = "Yahoo indicative 12:00 minute open, active noon hour" if symbol in fx_bridge.YAHOO_PAIRS else "Dukascopy hourly bid/ask opening midpoint"
         note = {k:report[k] for k in ("provider", "url", "incomplete_history", "backfill_gap") if k in report}
         note.update(bridge_dates=sorted(provisional), bridge_provider=source, official_through=cutoff,
                     bridge_error=bridge_error, expected_lag_days=3)

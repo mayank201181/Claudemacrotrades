@@ -82,7 +82,7 @@ def dukascopy(symbol, start, end):
     return bid_ask(side("BID"), side("ASK"))
 
 
-def yahoo_open(symbol, result, start, end):
+def yahoo_open(symbol, result, start, end, *, minute=False):
     meta = result["meta"]
     pair = symbol[:3] + "/" + symbol[3:]
     accepted = {symbol + "=X", symbol[3:] + "=X"} if symbol.startswith("USD") else {symbol + "=X"}
@@ -99,18 +99,18 @@ def yahoo_open(symbol, result, start, end):
         op, high, low, close = (q[k][i] for k in ("open", "high", "low", "close"))
         # Volume is unavailable for this indicative FX tape. Require price movement
         # within this hour instead of treating a frozen local fixing as a noon quote.
-        if valid((op, high, low, close)) and low < high and low <= min(op,close) <= max(op,close) <= high:
+        if valid((op, high, low, close)) and (minute or low < high) and low <= min(op,close) <= max(op,close) <= high:
             out[day] = op
     return out
 
 
-def yahoo(symbol, start, end):
+def yahoo(symbol, start, end, *, minute=False):
     def epoch(d):
         return int(datetime.combine(d, time(), timezone.utc).timestamp())
-    query = urlencode(dict(interval="60m", period1=epoch(start), period2=epoch(end + DAY)))
+    query = urlencode(dict(interval="1m" if minute else "60m", period1=epoch(start), period2=epoch(end + DAY)))
     url = "https://query1.finance.yahoo.com/v8/finance/chart/" + symbol + "=X?" + query
     obj = json.loads(get_bytes(url, timeout=15))
-    return yahoo_open(symbol, obj["chart"]["result"][0], start, end)
+    return yahoo_open(symbol, obj["chart"]["result"][0], start, end, minute=minute)
 
 
 def validated_tail(official, cutoff, fetched, end):
@@ -139,4 +139,16 @@ def tail(symbol, official, cutoff, end):
     fetched = load(symbol, start, end)
     if not any(cutoff < d <= end.isoformat() for d in fetched):
         return {}
-    return validated_tail(official, cutoff, fetched, end)
+    admitted = validated_tail(official, cutoff, fetched, end)
+    if symbol not in YAHOO_PAIRS:
+        return admitted
+    # An active hourly candle can still start several minutes after noon.
+    # Confirm the provisional tail against its 12:00 minute. Yahoo serves
+    # recent one-minute history in windows of at most seven calendar days.
+    minute_quotes = {}
+    start = max(boundary + DAY, end - 27 * DAY)
+    while start <= end:
+        stop = min(start + 6 * DAY, end)
+        minute_quotes.update(yahoo(symbol, start, stop, minute=True))
+        start = stop + DAY
+    return {d: minute_quotes[d] for d in admitted if d in minute_quotes}

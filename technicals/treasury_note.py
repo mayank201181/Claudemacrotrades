@@ -1,14 +1,18 @@
 """TreasuryDirect five-year on-the-run note. Private source, one EOD clean price per day."""
+
 import json
 import re
+import time
 from calendar import monthrange
-from datetime import date, datetime, timedelta
+from datetime import datetime, timedelta
 from xml.etree import ElementTree as ET
 
 import QuantLib as ql
 import requests
 from dateutil.relativedelta import relativedelta
 from scipy.optimize import brentq
+
+from hybrid.transport import SHARED
 
 from .chart_archive import atomic_bytes, private_dir
 
@@ -31,7 +35,9 @@ def _coupon_yield(rate, maturity, settlement, price):
         k += 1
         previous = maturity - relativedelta(months=6 * k)
         if eom:
-            previous = previous.replace(day=monthrange(previous.year, previous.month)[1])
+            previous = previous.replace(
+                day=monthrange(previous.year, previous.month)[1]
+            )
     if following is None or price <= 0:
         raise ValueError("Invalid note price or payment schedule")
     fraction = (following - settlement).days / (following - previous).days
@@ -39,34 +45,63 @@ def _coupon_yield(rate, maturity, settlement, price):
 
     def residual(yield_pct):
         period = 1 + yield_pct / 200
-        return sum(coupon / period ** (fraction + i) for i in range(k)) + 100 / period ** (fraction + k - 1) - dirty
+        return (
+            sum(coupon / period ** (fraction + i) for i in range(k))
+            + 100 / period ** (fraction + k - 1)
+            - dirty
+        )
 
     return brentq(residual, -10, 50)
 
 
-def _price(session, day, issue, calendar):
-    r = session.get(BASE + "selectSecurityPriceDate", timeout=(10, 15))
+def _timeout(deadline):
+    budget = min(SHARED.remaining(), deadline - time.monotonic())
+    if budget < 1:
+        raise TimeoutError("TreasuryDirect source budget expired")
+    return min(10, budget / 2), min(18, budget / 2)
+
+
+def _price(session, day, issue, calendar, deadline):
+    r = session.get(BASE + "selectSecurityPriceDate", timeout=_timeout(deadline))
     r.raise_for_status()
     csrf = re.search(r'name="_csrf"\s+value="([^"]+)"', r.text)
     if not csrf:
         raise ValueError("Missing TreasuryDirect price request form")
-    r = session.post(BASE + "securityPriceDetail", data={
-        "priceDateDay":day.day, "priceDateMonth":day.month, "priceDateYear":day.year,
-        "fileType":"xml", "xml":"XML FORMAT", "_csrf":csrf[1]
-    }, headers={"Referer":r.url}, timeout=(10, 18))
+    r = session.post(
+        BASE + "securityPriceDetail",
+        data={
+            "priceDateDay": day.day,
+            "priceDateMonth": day.month,
+            "priceDateYear": day.year,
+            "fileType": "xml",
+            "xml": "XML FORMAT",
+            "_csrf": csrf[1],
+        },
+        headers={"Referer": r.url},
+        timeout=_timeout(deadline),
+    )
     r.raise_for_status()
     if len(r.content) > 2_000_000 or not r.content.lstrip().startswith(b"<?xml"):
         raise ValueError("Unexpected TreasuryDirect response")
-    matches = [s for s in ET.fromstring(r.content).findall(".//Security")
-               if s.findtext("Cusip") == issue["cusip"] and s.findtext("PriceDate") == day.isoformat()
-               and s.findtext("SecurityType") == "MARKET BASED NOTE"]
+    matches = [
+        s
+        for s in ET.fromstring(r.content).findall(".//Security")
+        if s.findtext("Cusip") == issue["cusip"]
+        and s.findtext("PriceDate") == day.isoformat()
+        and s.findtext("SecurityType") == "MARKET BASED NOTE"
+    ]
     if len(matches) != 1:
         raise ValueError("Missing unique dated TreasuryDirect note")
     security = matches[0]
     maturity = datetime.strptime(security.findtext("MaturityDate"), "%m/%d/%Y").date()
     rate = float(security.findtext("Rate"))
-    if maturity.isoformat() != issue["maturityDate"][:10] or abs(rate*100 - float(issue["interestRate"])) > 1e-7:
-        raise ValueError("TreasuryDirect auction and pricing files disagree on note identity")
+    if (
+        maturity.isoformat() != issue["maturityDate"][:10]
+        or abs(rate * 100 - float(issue["interestRate"])) > 1e-7
+    ):
+        raise ValueError(
+            "TreasuryDirect auction and pricing files disagree on note identity"
+        )
     settled = calendar.advance(ql.Date.from_date(day), 1, ql.Days).to_date()
     return _coupon_yield(rate, maturity, settled, float(security.findtext("EODPrice")))
 
@@ -74,38 +109,74 @@ def _price(session, day, issue, calendar):
 def observed(root, start, end):
     # A cold chart can begin with the available recent dates. Do not substitute
     # fitted par-history for this individual security or download years of XML per run.
+    if end < start:
+        return {}, {"provider": LABEL}
+    deadline = time.monotonic() + 55
     first = max(start, end - timedelta(days=21))
     calendar = ql.UnitedStates(ql.UnitedStates.GovernmentBond)
     directory = private_dir(root / "raw" / "fed-invest")
     stamped = directory / "five-year-nominal.json"
     values = json.loads(stamped.read_bytes()) if stamped.is_file() else {}
-    days = [d.to_date() for d in calendar.businessDayList(ql.Date.from_date(first),ql.Date.from_date(end))]
+    days = [
+        d.to_date()
+        for d in calendar.businessDayList(
+            ql.Date.from_date(first), ql.Date.from_date(end)
+        )
+    ]
     todo = [d for d in days if d.isoformat() not in values or d == end]
     if todo:
         with requests.Session() as session:
-            params = {"format": "json", "type": "Note", "reopening": "No", "dateFieldName": "issueDate",
-                      "startDate": (first - timedelta(days=45)).strftime("%m/%d/%Y"),
-                      "endDate": end.strftime("%m/%d/%Y"), "pagesize": 100, "pagenum": 0}
-            res = session.get(AUCTIONS, params=params, timeout=(10, 18))
+            params = {
+                "format": "json",
+                "type": "Note",
+                "reopening": "No",
+                "dateFieldName": "issueDate",
+                "startDate": (first - timedelta(days=45)).strftime("%m/%d/%Y"),
+                "endDate": end.strftime("%m/%d/%Y"),
+                "pagesize": 100,
+                "pagenum": 0,
+            }
+            res = session.get(AUCTIONS, params=params, timeout=_timeout(deadline))
             res.raise_for_status()
             payload = res.json()
             if not isinstance(payload, list) or len(payload) >= params["pagesize"]:
                 raise ValueError("Incomplete TreasuryDirect five-year auction lookup")
-            notes = [s for s in payload if s["securityType"] == "Note" and s["originalSecurityTerm"] == "5-Year"
-                     and s["securityTerm"] == "5-Year" and s["floatingRate"] == "No"
-                     and s["inflationProtected"] == "No" and s["reopening"] == "No" and s["interestRate"]]
-            for day in todo:
+            notes = [
+                s
+                for s in payload
+                if s["securityType"] == "Note"
+                and s["originalSecurityTerm"] == "5-Year"
+                and s["securityTerm"] == "5-Year"
+                and s["floatingRate"] == "No"
+                and s["inflationProtected"] == "No"
+                and s["reopening"] == "No"
+                and s["interestRate"]
+            ]
+            for day in reversed(todo):
+                if min(SHARED.remaining(), deadline - time.monotonic()) < 1:
+                    break
                 # Five-year nominal notes issue monthly. Do not take an old CUSIP
                 # when an auction response has stopped updating.
                 floor = (day - timedelta(days=34)).isoformat()
-                eligible = [s for s in notes if floor <= s["issueDate"][:10] <= day.isoformat()]
+                eligible = [
+                    s for s in notes if floor <= s["issueDate"][:10] <= day.isoformat()
+                ]
                 if eligible:
                     issue = max(eligible, key=lambda s: s["issueDate"])
                     try:
-                        value = _price(session, day, issue, calendar)
+                        value = _price(session, day, issue, calendar, deadline)
                     except (requests.RequestException, ValueError, ET.ParseError):
                         continue
-                    values[day.isoformat()] = {"cusip":issue["cusip"], "percent":value}
+                    values[day.isoformat()] = {
+                        "cusip": issue["cusip"],
+                        "percent": value,
+                    }
         if values:
-            atomic_bytes(stamped, json.dumps(values,allow_nan=False,sort_keys=True).encode())
-    return {d:row["percent"] for d,row in values.items() if start.isoformat() <= d <= end.isoformat()}, {"provider":LABEL}
+            atomic_bytes(
+                stamped, json.dumps(values, allow_nan=False, sort_keys=True).encode()
+            )
+    return {
+        d: row["percent"]
+        for d, row in values.items()
+        if start.isoformat() <= d <= end.isoformat()
+    }, {"provider": LABEL}

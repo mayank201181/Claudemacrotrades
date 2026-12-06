@@ -192,9 +192,9 @@ def make_shard(root, public, row, meta):
         atomic_bytes(retention, gzip.compress(json_bytes(record), mtime=0))
     starts = {f: window_dates(rows) for f, rows in bars.items()}
     extra = {}
-    if symbol in BONDS and not meta.get("retained"):
+    if symbol in BONDS:
         from .sovereign_tail import source_changes
-        changes = source_changes(root, symbol, bars)
+        changes = source_changes(root, symbol, bars, retained=meta.get("retained", False))
         if changes:
             extra["yieldSources"] = changes
     if row.get("instrument_type") == "sdr_print_median":
