@@ -1332,6 +1332,14 @@ a compliance view). Details in `docs/history.md`.
     diff corr 0.02 daily, -0.37 shifted). Yahoo has no daily CNH history, so USDCNY is used. The ECB API answers 503
     at times; the row then drops the EUR diff and the regression falls back to US 2y. Not wired into the Takeaways
     (they keep market pack section I). CHECK Sat 5 Dec: drivers-data rebuilt by the 06:40 SGT run.
+48. **Technicals scan share link (6 Dec; owner's ask, thread "Redesign Technicals tab indicator-first").**
+    /?view=scan&k=<share_scan_key in dash.config, never in repo>: the Technicals tab alone, titled "Technicals scan",
+    behind the Trades-style gate: name once, then a 4-DIGIT code that only the owner gets (Access.gs email, unchanged,
+    reads every pending dash.trade_access row; subject still says "Trades link", name tagged " · Technicals scan") and
+    sees in his Countries tab list (now "Code link access", with Revoke/Allow). Each open is also logged in the visitor
+    list via dash_country_visit. Charts work on the link: chart-read accepts an approved scan device via dash_scan_ok.
+    SQL supabase/migrations/031_share_scan.sql (additive; tested on local Postgres 16): OPEN until the owner pastes it.
+    The old name-only ?view=technicals link is unchanged.
 
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
