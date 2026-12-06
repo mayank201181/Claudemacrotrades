@@ -10,7 +10,7 @@ from pathlib import Path
 import pandas as pd
 from hybrid.transport import SHARED
 
-from . import data, sovereign_tail
+from . import data, fx_tail, sovereign_tail
 from .publish import publish
 
 
@@ -24,6 +24,7 @@ def run(root, out, rates, now, workers=6):
     )
     try:
         coverage = data.run(root, now, "refresh", workers=workers)
+        fx_supplement = fx_tail.complete(coverage, root, now)
         sovereign_tail.complete(coverage, root, now)
         par_spreads = sovereign_tail.verify_par_spreads(coverage, root)
     finally:
@@ -45,6 +46,7 @@ def run(root, out, rates, now, workers=6):
         snapshot_utc=now.isoformat(),
         fresh=fresh,
         treasury_par_spreads=par_spreads,
+        fx_supplement=fx_supplement,
         stale=sum(r["status"] == "stale" for r in coverage),
         unavailable=sum(r["status"] == "unavailable" for r in coverage),
         acquisition_seconds=round(acquired - started, 2),

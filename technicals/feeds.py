@@ -268,7 +268,7 @@ def fetch_yahoo(s, root, now, mode, hourly):
     return len(r.get("timestamp", []))
 
 
-def yahoo_frame(s, root, hourly):
+def yahoo_frame(s, root, hourly, *, carry_quiet=True):
     files = sorted(
         (root / "raw" / ("yahoo_hour" if hourly else "yahoo_day") / s).glob("*.gz")
     )
@@ -289,7 +289,7 @@ def yahoo_frame(s, root, hourly):
         raise ValueError("No Yahoo raw response")
     frame = pd.concat(frames)
     frame = frame[~frame.index.duplicated(keep="last")].sort_index()
-    if hourly:
+    if hourly and carry_quiet:
         frame = fill_quiet_hours(frame)
     return frame, zone
 

@@ -110,26 +110,42 @@ def _canonical_rows(path, cutoff, row):
     return result
 
 
-def _hourly_panels(symbol, root, now, wanted, ignore_duka=False):
+def _hourly_panels(symbol, root, now, wanted, ignore_duka=False, *, observed_session=None):
     """Apply the frozen session/cleaning routines to additional private hourly observations."""
     from technicals import data, feeds
 
     parts = {}
+    until = None
+    if observed_session is not None:
+        until = (pd.Timestamp(observed_session) + pd.Timedelta(hours=17)).tz_localize(NY).tz_convert("UTC")
+        if until > now:
+            return {}, False
     try:
-        y = feeds.yahoo_frame(symbol, root, True)[0].loc[now - pd.Timedelta(days=730):now]
+        y = feeds.yahoo_frame(symbol, root, True, carry_quiet=until is None)[0].loc[now - pd.Timedelta(days=730):now]
     except (OSError, ValueError, KeyError, TypeError, IndexError):
         y = None
-    if DUKA in wanted and not ignore_duka:
+    if (DUKA in wanted or until is not None) and not ignore_duka:
         try:
             d = feeds.duka_frame(symbol, root)
             if y is not None and not y.empty:
                 overlap = pd.concat([d.close, y.close], axis=1, join="inner").dropna()
+                if until is not None:
+                    # A clean prior history cannot validate a bad quote today.
+                    hours = pd.date_range(end=until, periods=25, freq="h")[:-1]
+                    overlap = overlap.reindex(hours).dropna()
+                    overlap = overlap[np.isfinite(overlap).all(axis=1) & overlap.gt(0).all(axis=1)]
+                    if len(overlap) < 20:
+                        return {}, False
                 if len(overlap) >= 20 and (overlap.iloc[:, 0] / overlap.iloc[:, 1] - 1).abs().median() > .01:
                     ignore_duka = True
                     d = d.iloc[:0]
-            parts[DUKA] = d
+            if DUKA in wanted:
+                parts[DUKA] = d
         except (OSError, ValueError, KeyError, TypeError, IndexError):
-            pass
+            if until is not None:
+                return {}, False
+    if until is not None and ignore_duka:
+        return {}, True
     if YAHOO in wanted and y is not None:
         parts[YAHOO] = y
     # A single-source roll always uses the provider's own hourly OHLC.
@@ -140,6 +156,8 @@ def _hourly_panels(symbol, root, now, wanted, ignore_duka=False):
             continue
         log = []
         frame = data.clean(data.ny_daily(parts[source], symbol, now, log), symbol, log)
+        if observed_session is not None:
+            frame = frame.loc[observed_session:observed_session]
         for stamp, op, hi, lo, cl in frame.itertuples():
             result[stamp.date().isoformat()] = Bar(op, hi, lo, cl, source)
     return result, ignore_duka
