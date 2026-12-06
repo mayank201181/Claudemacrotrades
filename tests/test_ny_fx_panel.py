@@ -102,3 +102,24 @@ def test_native_withdrawal_and_temporary_shorter_file(tmp_path):
     assert [corrected[d].source for d in days] == [
         ny_fx.DUKA, ny_fx.DUKA, ny_fx.H10, ny_fx.DUKA, ny_fx.DUKA]
     assert corrected[days[3]].close == 5.
+
+
+def test_refresh_preserves_the_released_ohlc_until_next_technicals_release(tmp_path, monkeypatch):
+    root, cache = tmp_path / "technicals", tmp_path / "hybrid"
+    symbol, source = "EURUSD", "Dukascopy BID hourly -> 17:00 America/New_York"
+    mon, tue, wed = "2005-01-03", "2005-01-04", "2005-01-05"
+    native(root, symbol, {mon: 2., tue: 3.}, source)
+
+    def provider_refresh(symbol, root, now, mode):
+        assert mode == "refresh"
+        # A revision, a withdrawal and a new qualifying bar in one fetch.
+        native(root, symbol, {mon: 4., wed: 6.}, source)
+        with (root / "coverage.csv").open() as f:
+            return list(csv.DictReader(f))[-1], []
+
+    monkeypatch.setattr(data, "get", provider_refresh)
+    result = ny_fx.build(cache, root, [symbol], wed, {})[symbol]
+    assert {d: b.close for d, b in result.items()} == {mon: 2., tue: 3., wed: 6.}
+    # On the next run the matching newly restored release is authoritative.
+    updated = ny_fx.build(cache, root, [symbol], wed, {}, refresh=False)[symbol]
+    assert {d: b.close for d, b in updated.items()} == {mon: 4., wed: 6.}

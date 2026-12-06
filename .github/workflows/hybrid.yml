@@ -2,7 +2,7 @@ name: Hybrid pairs
 on:
   push:
     branches: [main]
-    paths: ['hybrid/**', 'technicals/data.py', 'technicals/feeds.py', '.github/actions/restore-technical-fx/**', 'scripts/*freshness*', 'scripts/ny17_parity.py', '.github/workflows/hybrid.yml']
+    paths: ['hybrid/**', 'technicals/data.py', 'technicals/feeds.py', '.github/actions/restore-technical-fx/**', 'scripts/*freshness*', 'scripts/ny17_*.py', '.github/workflows/hybrid.yml']
   schedule:
     - cron: '10 21 * * *' # 05:10 Asia/Singapore the next day
     - cron: '20 22 * * *' # 06:20 Asia/Singapore the next day
@@ -41,6 +41,30 @@ jobs:
         uses: ./.github/actions/restore-technical-fx
         with:
           encryption-key: ${{ secrets.HYBRID_CACHE_KEY }}
+      - name: Preserve the original retained FX bars for independent parity
+        run: |
+          python - <<'PYREF'
+          import os
+          import subprocess
+          from pathlib import Path
+          from vol.sources import fx_universe
+
+          native = Path(os.environ["NY17_TECHNICALS_ROOT"])
+          original = Path(os.environ["RUNNER_TEMP"]) / "ny17-original-technicals"
+          archive = Path(os.environ["RUNNER_TEMP"]) / "technicals-vault" / "history.aes"
+          bars = [native / "bars" / (symbol + ".csv") for symbol in sorted(fx_universe())]
+          files = [path for path in bars if path.is_file() and path.stat().st_size]
+          if archive.is_file() and files:
+              (original / "bars").mkdir(parents=True)
+              # Copy only daily FX bars. Never hard-link to the working files the collector may rewrite.
+              subprocess.run(["cp", "--reflink=auto", "--", *files, original / "bars"], check=True)
+              root, kind = original, "restored"
+          else:
+              root, kind = native, "acquired"
+          with open(os.environ["GITHUB_ENV"], "a") as out:
+              print(f"NY17_PARITY_ROOT={root}", file=out)
+              print(f"NY17_REFERENCE_KIND={kind}", file=out)
+          PYREF
       - name: Verify the encryption key needed for the Hybrid to Vol handoff
         env:
           HYBRID_CACHE_KEY: ${{ secrets.HYBRID_CACHE_KEY }}
@@ -85,7 +109,7 @@ jobs:
         run: python -m hybrid.daily --cache "$PRIVATE_CACHE" --previous "$RUNNER_TEMP/hybrid-previous" --out out --workers 3
       - name: Verify the 17:00 FX panel before activating these statistics
         run: |
-          python -m scripts.ny17_parity --technicals "$NY17_TECHNICALS_ROOT" --cache "$PRIVATE_CACHE" --out "$RUNNER_TEMP/ny17-parity.json"
+          python -m scripts.ny17_parity --technicals "$NY17_PARITY_ROOT" --reference-kind "$NY17_REFERENCE_KIND" --cache "$PRIVATE_CACHE" --out "$RUNNER_TEMP/ny17-parity.json"
       - uses: actions/upload-artifact@v4
         with:
           name: ny17-parity-${{ github.run_id }}-${{ github.run_attempt }}

@@ -65,7 +65,7 @@ def check_symbol(symbol, bars, native_csv, as_of):
     }
 
 
-def verify(technicals, cache):
+def verify(technicals, cache, reference_kind="restored"):
     manifest = json.loads((cache / "ny17" / "manifest.json").read_bytes())
     as_of = manifest["as_of"]
     date.fromisoformat(as_of)
@@ -92,6 +92,7 @@ def verify(technicals, cache):
         raise ValueError("Could not verify any native Technicals OHLC observations")
     return {
         "as_of": as_of,
+        "reference_kind": reference_kind,
         "replay_as_of": REPLAY_TIME.isoformat(),
         "replay_session": completed_date(REPLAY_TIME),
         "replay_h10_through": REPLAY_H10_THROUGH,
@@ -107,7 +108,8 @@ if __name__ == "__main__":
     parser.add_argument("--technicals", type=Path, required=True)
     parser.add_argument("--cache", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--reference-kind", choices=("restored", "acquired"), default="restored")
     args = parser.parse_args()
-    report = verify(args.technicals, args.cache)
+    report = verify(args.technicals, args.cache, args.reference_kind)
     args.out.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
     print(f"Verified {report['native_rows_matched']} native bars across {report['native_pairs_matched']} FX pairs")

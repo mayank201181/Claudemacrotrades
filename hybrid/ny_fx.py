@@ -152,6 +152,9 @@ def _direct(symbol, cache_root, root, now, end, row, canonical, refresh):
              if START <= d <= end and b.source in (DUKA, YAHOO, NATIVE)}
     bar_file = root / "bars" / (symbol + ".csv")
     current = _canonical_rows(bar_file, end, row) if canonical else {}
+    # These are the candles that this generation of the Technicals tab used.
+    # An independent Hybrid fetch may add dates but cannot revise that release.
+    restored = current
     if not canonical and saved and max(saved) == end:
         return symbol, saved
     if canonical and refresh and max(current, default="") < end:
@@ -205,11 +208,12 @@ def _direct(symbol, cache_root, root, now, end, row, canonical, refresh):
                       and d not in current and b.source in (vendor, NATIVE)]:
                 del old[d]
     # Previously measured Dukascopy bars outrank independent Yahoo gap fills.
-    # The current authoritative A51 file supersedes both, including revisions.
+    # The restored Technicals release wins all overlapping dates.
     for d,b in extra.items():
         if START <= d <= end and (b.source == DUKA or d not in saved or saved[d].source == YAHOO):
             saved[d] = b
     saved.update(current)
+    saved.update(restored)
     return symbol, saved
 
 
