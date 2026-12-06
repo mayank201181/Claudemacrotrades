@@ -25,6 +25,18 @@
   const frameDate = (asset, tf) => tf === 'D' ? asset.daily : (asset.weeklySession || asset.weekly);
   const status = (asset, tf) => tf === 'D' ? asset.status : asset.weeklyStatus;
 
+  // Timeliness rule (owner, 6 Dec 2026): every daily series should be as of the previous weekday's close; anything
+  // older is labelled with how many weekdays it is behind.
+  window.MacroDeskLag = window.MacroDeskLag || (date => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date || '')) return null;
+    const day = 86400000, last = Date.parse(date + 'T00:00:00Z');
+    const now = new Date(), today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    let n = 0;
+    for (let t = last + day; t < today; t += day) { const w = new Date(t).getUTCDay(); if (w && w < 6) n++; }
+    return n;
+  });
+  const lagText = date => { const n = window.MacroDeskLag(date); return n ? `stale by ${n} trading day${n === 1 ? '' : 's'}` : 'stale'; };
+
   async function fetchFile(path, build) {
     const url = BASE + path + (build ? '?v=' + encodeURIComponent(build) : '');
     const response = await fetch(url, {cache: 'no-cache', credentials: 'omit'});
@@ -84,7 +96,8 @@
 
     function barStamp(asset, timeframe) {
       const s = status(asset, timeframe);
-      return `<small class="ti-stamp"><time>${safe(frameDate(asset, timeframe) || DASH)}</time>${s !== 'fresh' ? ' · ' + safe(s || 'unavailable') : ''}</small>`;
+      const label = s === 'fresh' ? '' : s === 'stale' ? lagText(frameDate(asset, timeframe)) : (s || 'unavailable');
+      return `<small class="ti-stamp"><time>${safe(frameDate(asset, timeframe) || DASH)}</time>${label ? ' · <b class="ti-lag">' + safe(label) + '</b>' : ''}</small>`;
     }
     function chartButton(asset) {
       return `<button type="button" class="ti-chart-button" data-chart="${safe(asset.id)}" aria-label="Open ${safe(asset.id)} chart" title="Open chart"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 3v4m0 6v5m7-13v6m0 5v5m7-19v5m0 5v6"/><path d="M3 7h4v6H3zM10 11h4v5h-4zM17 7h4v5h-4z"/></svg></button>`;

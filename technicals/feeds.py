@@ -287,7 +287,32 @@ def yahoo_frame(s, root, hourly):
     if not frames:
         raise ValueError("No Yahoo raw response")
     frame = pd.concat(frames)
-    return frame[~frame.index.duplicated(keep="last")].sort_index(), zone
+    frame = frame[~frame.index.duplicated(keep="last")].sort_index()
+    if hourly:
+        frame = fill_quiet_hours(frame)
+    return frame, zone
+
+
+# Yahoo's 60m series for onshore-traded Asia/EM pairs (PHP, INR, IDR, MYR, CNY, BRL) returns the hour with no OHLC when
+# no quote printed. The 17:00 New York roll needs all 24 hours, so every session failed and USDPHP froze on 27 Aug 2026
+# (owner, 6 Dec 2026). A quiet hour is carried flat at the previous hour's close, at most QUIET_HOURS in a row; an
+# hour that never had a quote before it stays empty, so a session still needs a real print near its start.
+QUIET_HOURS = 16
+
+
+def fill_quiet_hours(frame):
+    on_hour = (frame.index.minute == 0) & (frame.index.second == 0)
+    empty = frame[OHLC].isna().all(axis=1) & on_hour
+    if not empty.any():
+        return frame
+    hours = frame[on_hour]
+    carried = hours.close.where(~empty[on_hour]).ffill(limit=QUIET_HOURS)
+    out = frame.copy()
+    out[OHLC] = out[OHLC].astype(float)
+    fill = empty[on_hour] & carried.notna()
+    for column in OHLC:
+        out.loc[fill[fill].index, column] = carried[fill]
+    return out
 
 
 def duka_frame(s, root):
