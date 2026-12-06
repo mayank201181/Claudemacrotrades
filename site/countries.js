@@ -265,7 +265,13 @@
   }
   async function histPanel(box, r, esc) {
     let h;
-    try { h = (await loadHist(r.c))[r.i]; } catch (e) { box.innerHTML = `<span class="muted">History not available yet (${esc(String(e.message || e))}).</span>`; return; }
+    try {
+      const country = slug(r.c);
+      const receipt = data?.privateHistory?.[country];
+      h = receipt?.keys.includes(r.i)
+        ? await window.MacroDeskChartData.loadCountry(country, r.i, receipt.sha)
+        : (await loadHist(r.c))[r.i];
+    } catch (e) { box.innerHTML = `<span class="muted">History not available yet (${esc(String(e.message || e))}).</span>`; return; }
     if (!h || !h.p || h.p.length < 2) { box.innerHTML = '<span class="muted">No history kept for this line yet.</span>'; return; }
     const draw = () => {
       const last = h.p[h.p.length - 1][0], cut = new Date(last + 'T00:00:00Z'); cut.setUTCFullYear(cut.getUTCFullYear() - +histWin);

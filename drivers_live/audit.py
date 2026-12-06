@@ -1,0 +1,79 @@
+"""Validate the public, derived-only Drivers document before git publication."""
+import argparse
+from datetime import date
+from pathlib import Path
+
+from hybrid.audit_output import bounded_list, check_string, fields, numeric, read_json, require
+
+
+def spark(values, low=None, high=None):
+    for value in bounded_list(values, 52):
+        require(value is None or (numeric(value) and (low is None or value >= low)
+                                  and (high is None or value <= high)), 'invalid derived sparkline')
+
+
+def labels(values, limit):
+    for label in bounded_list(values, limit):
+        require(isinstance(label, str), 'invalid driver label')
+        check_string(label)
+
+
+def audit(path):
+    require(path.is_file() and not path.is_symlink(), 'expected drivers document')
+    doc = read_json(path, 4_000_000)
+    fields(doc, 'schema built_at as_of windows dollar targets failures input_dates',
+           ('schema', 'as_of', 'windows', 'dollar', 'targets', 'failures'), ('windows', 'dollar', 'targets', 'failures', 'input_dates'))
+    require(doc['schema'] == 1, 'unknown Drivers schema')
+    if 'input_dates' in doc:
+        from .build import DRIVER_NAME, YAHOO
+        inputs = doc['input_dates']
+        fields(inputs, set(YAHOO) | set(DRIVER_NAME))
+        for day in inputs.values():
+            require(isinstance(day, str) and date.fromisoformat(day).isoformat() == day,
+                    'invalid Drivers input date')
+    fields(doc['windows'], 'short long history_years')
+    labels(doc['failures'], 120)
+    dollar = doc['dollar']
+    sections = ('rates', 'risk', 'sell_america', 'cftc', 'regime')
+    fields(dollar, sections, ('rates', 'risk', 'regime'), sections)
+    for row in bounded_list(dollar['rates'], 2):
+        fields(row, 'ccy diff_bp as_of chg_1d chg_1w chg_1m pct_1y usd_1m rate_model_1m '
+                    'corr120 pair source us_last other_last us_2y other_2y spread_pct_spark',
+               ('ccy', 'as_of', 'spread_pct_spark'), ('spread_pct_spark',))
+        spark(row['spread_pct_spark'], 0, 100)
+    fields(dollar['risk'], 'hedge20 hedge60 hedge60_pct5y hedge60_med5y to')
+    if dollar.get('sell_america') is not None:
+        sell = dollar['sell_america']
+        fields(sell, 'count20 dates pct5y avg5y to', ('dates',), ('dates',))
+        for day in bounded_list(sell['dates'], 20):
+            require(isinstance(day, str) and date.fromisoformat(day).isoformat() == day, 'invalid event date')
+    cftc = dollar.get('cftc', {})
+    fields(cftc, ('am', 'lev'), nested=('am', 'lev'))
+    for group in cftc.values():
+        fields(group, 'as_of usd_bn chg_1w chg_4w pct_3y spark', ('spark',), ('spark',))
+        spark(group['spark'])
+    fields(dollar['regime'], 'tag bits', ('bits',), ('bits',))
+    labels(dollar['regime']['bits'], 12)
+    for target in bounded_list(doc['targets'], 100):
+        fields(target, 'key name group unit last_date moves drivers model', ('key', 'drivers', 'moves'),
+               ('moves', 'drivers', 'model'))
+        fields(target['moves'], '1d 1w 1m 3m')
+        for driver in bounded_list(target['drivers'], 100):
+            fields(driver, 'key name unit corr20 corr60 corr60_1m_ago corr60_med5y corr60_pct5y strength_pct5y '
+                           'beta60 driver_1w driver_1m spark last_common', ('spark',), ('spark',))
+            spark(driver['spark'], -1, 1)
+        model = target.get('model')
+        if model is not None:
+            fields(model, 'drivers r2_60 r2_pct5y r2_med5y act_1m fit_1m resid_1m sessions to parts r2_spark',
+                   ('drivers', 'parts', 'r2_spark'), ('drivers', 'parts', 'r2_spark'))
+            labels(model['drivers'], 15)
+            for part in bounded_list(model['parts'], 15):
+                fields(part, 'key name unit driver_move beta contrib')
+            spark(model['r2_spark'], 0, 1)
+    return len(doc['targets'])
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('document', type=Path)
+    print(f"Audited {audit(parser.parse_args().document)} driver targets")

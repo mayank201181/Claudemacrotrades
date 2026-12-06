@@ -1,5 +1,6 @@
 {
   "functions": {
+    "api/countries/*.mjs": {"regions": ["sin1"]},
     "api/technicals/*.mjs": {
       "regions": ["sin1"]
     }
