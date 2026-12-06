@@ -160,7 +160,7 @@
     function studyView(shard) {
       const study = studies.get(currentStudy);
       const entries = index.assets.filter(a => group === 'All' || a.group === group)
-        .map(asset => ({asset,cell:shard.rows[asset.id][tf]}));
+        .filter(asset => shard.rows[asset.id]).map(asset => ({asset,cell:shard.rows[asset.id][tf]}));
       const fresh = entries.filter(e => status(e.asset,tf) === 'fresh');
       const ranked = e => status(e.asset,tf) === 'fresh' && Number.isFinite(e.cell[0]) && e.cell[1] != null;
       const usable = entries.filter(ranked);
@@ -242,8 +242,10 @@
         if (!cache.has(path)) cache.set(path, fetchFile(path,index.build_id));
         const shard = await cache.get(path);
         if (!isCurrent()) return;
-        if (shard.build_id !== index.build_id) {
-          if (refreshed) throw Error('Generation changed');
+        // raw.githubusercontent caches each file for 5 minutes and ignores query strings, so for a few minutes after
+        // a publish the index and a study file can come from different builds. Try the index once more; if it is
+        // still behind, show the newer file against it rather than an error (6 Dec 2026: every study failed).
+        if (shard.build_id !== index.build_id && !refreshed) {
           await loadIndex(isCurrent);
           if (isCurrent()) await draw(true);
           return;
