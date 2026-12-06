@@ -187,6 +187,8 @@
     const reset = find('[data-tc-reset]');
     const color = name => getComputedStyle(root).getPropertyValue('--' + name).trim();
     const quoteEl = document.createElement('time');
+    const sourceEl = document.createElement('span');
+    sourceEl.className = 'tc-quote-source';
     const quoteNums = ['O','H','L','C','Prints'].map(label => {
       const item = document.createElement('span');
       const n = document.createElement('b');
@@ -219,7 +221,10 @@
         n.textContent = finite(value) ? (i === 4 ? String(value) : value.toFixed(precision)) : '—';
         n.title = finite(value) ? String(value) : '';
       });
-      if (quote.firstChild !== quoteEl) quote.replaceChildren(quoteEl, ...fields.map(c => c.item));
+      if (quote.firstChild !== quoteEl) quote.replaceChildren(quoteEl, ...fields.map(c => c.item), sourceEl);
+      const source = feed.yieldSources?.findLast(([from]) => from <= row[0])?.[1];
+      sourceEl.hidden = !source;
+      sourceEl.textContent = source ? 'Close source · ' + source : '';
       showStudyQuote();
     }
     function updateControls() {

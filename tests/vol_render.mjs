@@ -8,6 +8,7 @@ import {JSDOM,VirtualConsole} from 'jsdom';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const out=path.resolve(process.argv[2]||path.join(root,'sample_out')),site=process.argv[3];
 const program=await fs.readFile(path.join(root,'site/vol.js'),'utf8');
+const lag=await fs.readFile(path.join(root,'site/lag.js'),'utf8');
 const get=async f=>JSON.parse(await fs.readFile(path.join(out,f),'utf8'));
 const index=await get('vol.json'), errors=[],checks=[],mobile_states=[],requests=[];
 const symbols=new Map(index.universe.map(m=>[m.symbol,m]));
@@ -18,7 +19,7 @@ function fixture(html,url){const vc=new VirtualConsole();for(const k of ['jsdomE
  w.fetch=async (address,opt)=>{const u=new URL(address),prefix='/mayank201181/Claudemacrotrades/vol-data/';assert.equal(u.origin,'https://raw.githubusercontent.com');assert.ok(u.pathname.startsWith(prefix));assert.equal(opt.credentials,'omit');const rel=u.pathname.slice(prefix.length);
   assert.match(rel,/^(vol\.json|assets\/[A-Z0-9_^.=-]+\.json|(?:snap|swap)\/(?:5|10|21|42|63|126|252)\.json|term\/(?:short|gamma|vega)\.json|ranks\/(?:5|10|21|42|63|126|252)_(?:2Y|1Y|6M|3M)\.json)$/);requests.push(rel);if(failIndex&&rel==='vol.json')return new Response(null,{status:503});
   try{const d=await get(rel);if(changed&&rel==='term/gamma.json'){d.build_id='other-generation';changed=false;}return new Response(JSON.stringify(d));}catch{return new Response(null,{status:404});}};
- w.eval(program);return dom;}
+ w.eval(lag); w.eval(program);return dom;}
 const dom=fixture('<main></main>'),w=dom.window,doc=w.document,main=doc.querySelector('main');
 const deps={esc:x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),store:(k,v)=>v===undefined?w.localStorage.getItem(k):w.localStorage.setItem(k,v),active:()=>true};
 async function until(fn,label){for(let i=0;i<1500;i++){if(fn())return;await new Promise(r=>setTimeout(r,8));}throw Error('Timed out '+label+' '+main.textContent.slice(0,420));}
@@ -32,6 +33,17 @@ await w.MacroDeskVol.render(main,deps);await ready();assert.equal(main.querySele
 assert.ok(main.textContent.includes('NY desk date '+index.as_of));assert.deepEqual(requests,['vol.json','snap/21.json']);assert.deepEqual([...main.querySelectorAll('table[data-table="snap"] th button')].map(b=>b.dataset.sort),['symbol','ratio','ratio_p','range','range_p','iv','iv_p','rv','rv_p','ivrv','ivrv_p']);checks.push('default column order and aggregate-only lazy requests');
 await click('[data-chip="usd"]');await click('[data-chip="asia"]');const filtered=rowSymbols('snap');assert.ok(filtered.length);assert.ok(filtered.every(s=>['usd','asia'].every(k=>symbols.get(s).groups.includes(k))));
 await click('[data-chip="all"]');await set('look','2Y');const src=await get('snap/21.json'),rows=unpack(src).filter(r=>r.mark==='completed'&&['fx','metals'].includes(symbols.get(r.symbol)?.asset_class));
+for(const record of rows){
+ const tr=main.querySelector('tr[data-symbol="'+record.symbol+'"]');
+ if(tr){
+  const meta=symbols.get(record.symbol),date=record.observed_at||record.end||meta.last_date;
+  const sources=meta.bridge_sources||{};
+  const source=sources['bridge-yahoo']?.includes(date)?'bridge-yahoo'
+    : (sources['bridge-dukascopy']?.includes(date)||meta.bridge_dates?.includes(date))?'bridge-dukascopy':undefined;
+  assert.equal(tr.cells[0].querySelector('.md-fixing-note')?.dataset.source,source);
+ }
+}
+checks.push('completed snapshot uses actual fixing source for the row date');
 const withIv=rows.find(r=>r.values[src.fields.indexOf('iv')]!=null);if(withIv){const tr=main.querySelector('tr[data-symbol="'+withIv.symbol+'"]'),p=withIv.ranks[src.histories.indexOf('2Y')][src.fields.indexOf('iv')];assert.ok(tr.cells[6].textContent.startsWith(decimal(p)));assert.ok(tr.cells[5].textContent.includes(withIv.iv_date));}
 await click('[data-table-id="snap"][data-sort="range"]');let numRows=rowSymbols('snap').map(s=>rows.find(r=>r.symbol===s)?.values[src.fields.indexOf('range')]).filter(x=>x!=null);assert.deepEqual(numRows,[...numRows].sort((a,b)=>b-a));
 await click('[data-table-id="snap"][data-sort="range"]');assert.equal(main.querySelector('[aria-sort="ascending"] button').dataset.sort,'range');checks.push('combined currency chips, period ranks and ascending/descending numerical sort');

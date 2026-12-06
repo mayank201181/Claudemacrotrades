@@ -24,6 +24,7 @@ import pandas as pd
 
 from .audit_output import public_error
 from .a42.series import read_series
+from .market_sources import ENERGY_FUTURES
 
 TENORS = (21, 42, 63, 126, 252)
 TARGETS = ("match", .25)
@@ -72,6 +73,12 @@ def _coverage_breaks(prices,row):
     """Observation dates after a declared archive hole, in Unix days."""
     days = prices.index.to_numpy("datetime64[D]").astype(np.int32)
     boundaries = set()
+    if row.get("symbol") in ENERGY_FUTURES:
+        # A percentage change starting from or passing through nonpositive oil
+        # is undefined for the scanner. Keep both adjacent observations in cache.
+        invalid = np.flatnonzero(prices.to_numpy() <= 0)
+        boundaries.update(int(days[i]) for i in invalid)
+        boundaries.update(int(days[i+1]) for i in invalid if i+1 < len(days))
     gap = row.get("backfill_gap")
     if isinstance(gap,(list,tuple)) and len(gap)==2:
         end = int(np.datetime64(gap[1],"D").astype(int))
@@ -110,6 +117,12 @@ def _load_input(raw_dir, metadata, as_of, previous_meta=None):
             # Downstream consumers receive the same flag and must avoid reopening
             # the bad file. Only a previous successful publication can attest its dates.
             prior = previous_meta.get(sym,{})
+            # A retained statistic inherits the last audited fixing provenance.
+            groups = prior.get("bridge_sources") or {}
+            yahoo = groups.get("bridge-yahoo", [])
+            row["bridge_yahoo_dates"] = list(yahoo)
+            row["bridge_dates"] = sorted(set(prior.get("bridge_dates", []))
+                                         | set(groups.get("bridge-dukascopy", [])) | set(yahoo))
             row.update(input_invalid=True, status="invalid_input", stale=True,
                        rows=0, history_sufficient=False, error="invalid provider response",
                        first_date=prior.get("first_date"),last_date=prior.get("last_date"),

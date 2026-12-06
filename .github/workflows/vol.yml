@@ -34,7 +34,7 @@ jobs:
           python-version: '3.12'
           cache: pip
           cache-dependency-path: hybrid/requirements.txt
-      - run: python -m pip install -r hybrid/requirements.txt
+      - run: python -m pip install -r hybrid/requirements.txt -r scripts/freshness_requirements.txt
       - name: Check cache key
         id: config
         env:
@@ -97,6 +97,11 @@ jobs:
         with:
           path: ${{ runner.temp }}/vol-vault/history.aes
           key: vol-sealed-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Record market-session freshness
+        run: |
+          cutoff=$(date -u +%FT%TZ)
+          echo "FRESHNESS_AS_OF=$cutoff" >> "$GITHUB_ENV"
+          python -m scripts.freshness --branch vol --root out --as-of "$cutoff" --out out/freshness.json
       - name: Publish the audited statistics
         env:
           PUBLISH_TOKEN: ${{ github.token }}
@@ -106,3 +111,5 @@ jobs:
           git add -- .
           git -c user.name='vol-data bot' -c user.email='actions@users.noreply.github.com' commit -q -m "Vol outcomes $(date -u +%FT%TZ)"
           git push -q --force "https://x-access-token:${PUBLISH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/vol-data
+      - name: Verify published market-session freshness
+        run: python -m scripts.published_freshness vol out "$FRESHNESS_AS_OF"

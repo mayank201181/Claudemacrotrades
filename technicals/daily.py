@@ -10,7 +10,7 @@ from pathlib import Path
 import pandas as pd
 from hybrid.transport import SHARED
 
-from . import data
+from . import data, sovereign_tail
 from .publish import publish
 
 
@@ -24,6 +24,7 @@ def run(root, out, rates, now, workers=6):
     )
     try:
         coverage = data.run(root, now, "refresh", workers=workers)
+        sovereign_tail.complete(coverage, root, now)
     finally:
         SHARED.deadline = previous_deadline
     expected = set(data.f.assets())

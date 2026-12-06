@@ -5,7 +5,7 @@ name: countries
 on:
   push:
     branches: [main]
-    paths: ['countries/**', '.github/workflows/countries.yml']
+    paths: ['countries/**', 'scripts/*freshness*', '.github/workflows/freshness-report.yml', '.github/workflows/countries.yml']
   schedule:
     - cron: '40 21 * * *'   # 05:40 SGT
     - cron: '52 22 * * *'   # 06:52 SGT backup: GitHub delayed the 28 Nov 21:40Z run by 5 h
@@ -21,8 +21,32 @@ permissions:
   id-token: write
 concurrency: countries
 jobs:
+  push_scope:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    outputs:
+      collect: ${{ steps.scope.outputs.collect }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: scope
+        name: Select the published-date check or the normal Countries rebuild
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          git fetch --quiet --depth=1 --no-tags origin "$BEFORE"
+          collect=false
+          # Bootstrap the sidecar from the existing data branch. Subsequent Countries
+          # changes retain the existing push-triggered build.
+          if git cat-file -e "$BEFORE:.github/workflows/freshness-report.yml" &&
+              ! git diff --quiet "$BEFORE" HEAD -- countries .github/workflows/countries.yml; then
+            collect=true
+          fi
+          echo "collect=$collect" >> "$GITHUB_OUTPUT"
   fetch:
-    if: github.ref == 'refs/heads/main'
+    needs: push_scope
+    if: >-
+      !cancelled() && github.ref == 'refs/heads/main' &&
+      (github.event_name != 'push' || needs.push_scope.outputs.collect == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -30,7 +54,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install requests==2.32.3 cryptography==46.0.3 pandas==2.2.3
+      - run: pip install requests==2.32.3 cryptography==46.0.3 pandas==2.2.3 -r scripts/freshness_requirements.txt
       - name: previous snapshot
         id: previous
         run: |
@@ -113,3 +137,12 @@ jobs:
           git init -q -b countries-data && git add snapshot.json countries.json hist site/vercel.json
           git -c user.name='countries bot' -c user.email='actions@users.noreply.github.com' commit -q -m "countries data $(date -u +%FT%TZ)"
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:countries-data
+  freshness:
+    needs: [push_scope, fetch]
+    if: >-
+      !cancelled() && github.ref == 'refs/heads/main' &&
+      (needs.fetch.result == 'success' ||
+       (github.event_name == 'push' && needs.push_scope.outputs.collect == 'false'))
+    uses: ./.github/workflows/freshness-report.yml
+    with:
+      branch: countries
