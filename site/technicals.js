@@ -6,7 +6,7 @@
   const GROUPS = ['All', 'FX G10', 'FX Asia/EM', 'Metals', 'Indices', 'Commodities', 'Rates'];
   const FRAMES = {D: 'Daily', W: 'Weekly'};
   const SIDES = {bull: 'Bullish', bear: 'Bearish', neutral: 'Neutral'};
-  const TITLES = {bull: 'Top bullish', bear: 'Top bearish', fresh: 'Most flagged today'};
+  const TITLES = {bull: 'Top bullish', bear: 'Top bearish', fresh: 'Most flagged, last 2 bars'};
   const DASH = '—';
   const HISTORY_NOTES = {
     USDCNH: 'The source retains anomalous USD/CNH bars from 15 Dec 2025 to 7 Jan 2026. These ranges can distort annual extremes and longer weekly readings.',
@@ -138,9 +138,9 @@
           return `<tr data-row="${safe(asset.id)}"><th scope="row">${assetLabel(asset,tf)}<small class="ti-class">${safe(asset.group)}</small></th>
             <td class="ti-net">${signed(vote.net)}</td><td>${vote.bull}</td><td>${vote.bear}</td><td>${vote.fresh}</td><td class="ti-agree">${names || DASH}</td></tr>`;
         }).join('');
-        return block(side, title, body ? makeTable('ti-leaders',title,['Asset','Net','Bull','Bear','Fresh',side === 'fresh' ? 'New flags by study' : 'Agreeing studies'],body) : '<p class="ti-empty">No qualifying assets in this selection.</p>');
+        return block(side, title, body ? makeTable('ti-leaders',title,['Asset','Net','Bull','Bear','Fresh',side === 'fresh' ? 'New flags by study (2 bars)' : 'Agreeing studies'],body) : '<p class="ti-empty">No qualifying assets in this selection.</p>');
       }).join('');
-      return `<div class="ti-intro"><h2>Confluence</h2><p>Bullish families minus bearish families. Each family counts once per side. Fresh counts families with a new flag on the latest completed bar, including neutral flags.</p></div>
+      return `<div class="ti-intro"><h2>Confluence</h2><p>Bullish families minus bearish families. Each family counts once per side. Fresh counts families with a new flag on the latest two completed bars, including neutral flags.</p></div>
         ${jumpLinks(Object.entries(TITLES))}${sections}${coverage()}`;
     }
     function studyRows(entries, study, title) {
