@@ -266,7 +266,9 @@ def refresh(root, as_of, hybrid_cache=None, now=None, workers=6, offline=False, 
         attempt=old_meta.get("last_native_attempt")
         providers=[]
         already_verified=bool(old) and old_meta.get("status")=="ok" and old_meta.get("as_of")==str(as_of) and since>b.START
-        if already_verified and not recheck:
+        # A matching Hybrid generation can carry a newly posted or corrected
+        # official curve even when this Vol cache has the same service date.
+        if already_verified and not recheck and sym not in RATES:
             providers.append(lambda:(old,old_meta))
         def allow(name):
             # On warm runs retain source identity. A brief transport failure cannot replace history.
@@ -286,7 +288,7 @@ def refresh(root, as_of, hybrid_cache=None, now=None, workers=6, offline=False, 
             providers.append(lambda:b.yahoo(sym,MARKETS[sym][1],since if old_meta.get("provider")=="Yahoo Finance" else b.START,as_of))
         if sym=="COPPER":
             providers.append(lambda:b.copper(since,as_of))
-        if sym not in {"COPPER"} and (not old or old_meta.get("range_source")==NO_RANGE):
+        if sym in RATES or (sym != "COPPER" and (not old or old_meta.get("range_source")==NO_RANGE)):
             providers.append(lambda:from_fixing(hybrid,sym,b.START,as_of))
         for loader in providers:
             try:
@@ -294,7 +296,7 @@ def refresh(root, as_of, hybrid_cache=None, now=None, workers=6, offline=False, 
                 if not candidate:raise ValueError("no observations")
                 if sym in METALS:candidate,dropped=independent_screen(candidate,ref)
                 if not candidate:raise ValueError("no observations pass identity checks")
-                rows=merge_cache(old,old_meta,candidate,details)
+                rows=candidate if sym in RATES else merge_cache(old,old_meta,candidate,details)
                 info=details;accepted=True;break
             except (KeyError,IndexError,OSError,ValueError,TypeError,RuntimeError) as exc:
                 part=None;notices.append(f"{type(exc).__name__}: {str(exc)[:105]}")

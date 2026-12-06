@@ -17,7 +17,7 @@ from pathlib import Path
 import numpy as np
 
 from hybrid import market_sources
-from technicals import sovereign_tail, treasury_note, yield_feed
+from technicals import treasury_note, yield_feed
 from technicals.chart_archive import atomic_bytes, private_dir
 
 SEED = 20261206
@@ -155,8 +155,13 @@ def eligible_report(folder, original, draw_only=False):
                 candidate_within_1bp=candidate_error is not None
                 and candidate_error <= 1,
             )
-            if symbol in sovereign_tail.FALLBACK:
-                published, meta = sovereign_tail._observed(folder, symbol, q, q)
+            # This script reproduces the original #293 screen, which used
+            # FedInvest issued-note closes for US5Y/10Y.
+            if symbol in {"AU10Y", "US5Y", "US10Y", "US30Y"}:
+                if symbol in {"US5Y", "US10Y"}:
+                    published, meta = treasury_note.observed(folder, q, q, tenor=int(symbol[2:-1]))
+                else:
+                    published, meta = market_sources.candidates(symbol, q, q)[0]()
                 error = (
                     abs(native[day] - published[day]) * 100
                     if day in published

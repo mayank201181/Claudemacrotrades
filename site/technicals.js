@@ -8,6 +8,7 @@
   const SIDES = {bull: 'Bullish', bear: 'Bearish', neutral: 'Neutral'};
   const TITLES = {bull: 'Top bullish', bear: 'Top bearish', fresh: 'Most flagged, last 2 bars'};
   const DASH = '—';
+  const US_CURVE_LEGS = {US2Y10Y: '10Y minus 2Y', US5Y30Y: '30Y minus 5Y', US2Y30Y: '30Y minus 2Y'};
   const HISTORY_NOTES = {
     USDCNH: 'The source retains anomalous USD/CNH bars from 15 Dec 2025 to 7 Jan 2026. These ranges can distort annual extremes and longer weekly readings.',
     AUDCNH: 'The source retains two anomalous highs in March and August 2025. Weekly ATR-based readings and the ADX/DMI state are sensitive to those bars.'
@@ -195,7 +196,8 @@
       const printMedian = (asset.name || '').includes('DTCC 5Y print median');
       const dataNote = printMedian
         ? 'Studies use the volume-weighted median. The chart shows the first print and the 10th–90th percentile range. Fewer than three trades leaves a gap. Swaps on the same local index can settle locally or in USD, or have undisclosed settlement.'
-        : asset.barType === 'close-only' ? 'Close-only history. Moving averages and crossovers use observed closes. Studies that require a high or low show a dash.' : '';
+        : US_CURVE_LEGS[asset.id] ? 'US Treasury par curve, ' + US_CURVE_LEGS[asset.id] + ' in bp. Both yields come from the same dated Treasury observation.'
+        : asset.barType === 'close-only' ? 'The latest observation is close-only. Moving averages and crossovers use observed closes. Studies that need a high or low show a dash.' : '';
       const totals = Object.keys(FRAMES).map(frame => {
         const vote = index.confluence[frame][asset.id];
         return `<div class="ti-tally ${status(asset,frame) === 'fresh' ? '' : 'ti-stale'}"><strong>${FRAMES[frame]}</strong> ${barStamp(asset,frame)}

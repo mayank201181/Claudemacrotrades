@@ -12,6 +12,7 @@ import hashlib
 import io
 import os
 import threading
+from functools import lru_cache
 from pathlib import Path
 from urllib.parse import urlencode
 
@@ -46,19 +47,49 @@ def _snapshot(directory, stem, url, mode, window, *, fixed=False):
             if not candidates:
                 raise FileNotFoundError("Missing frozen official response: " + name)
             return gzip.decompress(candidates[-1].read_bytes())
-        payload = transport.get_bytes(
-            url, timeout=35, headers={"User-Agent": "Mozilla/5.0"}
-        )
-        if payload.lstrip().lower().startswith((b"<!doctype", b"<html")):
-            raise ValueError("HTML instead of official observations: " + stem)
-        temp = path.with_suffix(".tmp")
-        temp.write_bytes(gzip.compress(payload, compresslevel=5, mtime=0))
-        os.replace(temp, path)
-        path.with_suffix(".url").write_text(url + "\n")
-        path.with_suffix(".sha256").write_text(
-            hashlib.sha256(payload).hexdigest() + "\n"
-        )
+        payload = _download(url, stem)
+        _save_snapshot(path, url, payload)
         return payload
+
+
+def _download(url, stem):
+    payload = transport.get_bytes(url, timeout=35, headers={"User-Agent": "Mozilla/5.0"})
+    if payload.lstrip().lower().startswith((b"<!doctype", b"<html")):
+        raise ValueError("HTML instead of official observations: " + stem)
+    return payload
+
+
+def _save_snapshot(path, url, payload):
+    temp = path.with_suffix(".tmp")
+    temp.write_bytes(gzip.compress(payload, compresslevel=5, mtime=0))
+    os.replace(temp, path)
+    path.with_suffix(".url").write_text(url + "\n")
+    path.with_suffix(".sha256").write_text(hashlib.sha256(payload).hexdigest() + "\n")
+
+
+@lru_cache(maxsize=4)
+def _current_us_curve(directory, stem, url, revision):
+    # Called under the Treasury lock. A new run rechecks the publisher even
+    # within the same half-day. Keep a new disk vintage only for changed bytes.
+    directory.mkdir(parents=True, exist_ok=True)
+    eligible = sorted(p for p in directory.glob(stem + "_*.gz") if p.stem.rsplit("_", 1)[-1] <= revision)
+    previous = gzip.decompress(eligible[-1].read_bytes()) if eligible else None
+    try:
+        body = _download(url, stem)
+        frame = pd.read_csv(io.BytesIO(body), encoding="utf-8-sig")
+        frame.columns = [str(col).lower().strip() for col in frame]
+        tenors = ["2 yr", "5 yr", "10 yr", "30 yr"]
+        if (frame.empty or not {"date", *tenors}.issubset(frame)
+                or not frame[tenors].apply(pd.to_numeric, errors="coerce").notna().any().any()):
+            raise ValueError("Empty or invalid Treasury curve response")
+        pd.to_datetime(frame["date"], format="%m/%d/%Y", errors="raise")
+    except (OSError, ValueError, RuntimeError):
+        # Cache the failed attempt for this acquisition clock too. Each leg
+        # observes the same last valid file, or the same unavailable result.
+        return previous
+    if body != previous:
+        _save_snapshot(directory / f"{stem}_{revision}.gz", url, body)
+    return body
 
 
 def _energy(symbol, directory, now, mode, window):
@@ -110,34 +141,54 @@ def _ecb(symbol, directory, now, mode, window):
     )
 
 
-def _treasury(symbol, directory, now, mode, window):
-    long_code, short_code = SLOPES[symbol]
-    columns = [v[2:-1] + " yr" for v in (long_code, short_code)]
+def _treasury(symbol, directory, now, mode, window, *, start_year=1990, end_year=None):
+    # The straight tenors and the spreads read identical columns of identical
+    # private Treasury snapshots. A blank leg can never produce a dated spread.
+    codes = SLOPES.get(symbol, (symbol,))
+    columns = [v[2:-1] + " yr" for v in codes]
     pieces = []
     # All legs must exist on the same publisher row. The discontinued 30-year
     # observations in 2002–06 stay absent, without interpolation or proxies.
-    for segment in ["1990-2023", *range(2024, now.year + 1)]:
+    last_year = min(now.year, end_year or now.year)
+    segments = ["1990-2023"] if start_year <= 2023 else []
+    for segment in [*segments, *range(max(2024, start_year), last_year + 1)]:
         url = market_sources.TREASURY + "par-yield-curve-rates-" + str(segment) + ".csv"
-        data = _snapshot(
-            directory,
-            "ust" + str(segment),
-            url,
-            mode,
-            window,
-            fixed=(segment != now.year),
-        )
+        stem = "ust" + str(segment)
+        if segment == now.year:
+            revision = window + "-" + now.strftime("%H%M%S%f")
+            if mode == "replay":
+                data = _snapshot(directory, stem, url, mode, revision)
+            else:
+                with _LOCKS["Treasury"]:
+                    data = _current_us_curve(directory, stem, url, revision)
+                if data is None:
+                    raise ValueError("No valid current-year Treasury snapshot")
+        else:
+            data = _snapshot(directory, stem, url, mode, window, fixed=True)
         frame = pd.read_csv(io.BytesIO(data), encoding="utf-8-sig")
         frame.columns = [c.lower().strip() for c in frame]
         if not {"date", *columns}.issubset(frame):
             raise ValueError("Treasury archive lacks requested dates/tenors")
         legs = frame[columns].apply(pd.to_numeric, errors="coerce")
-        spread = (legs.iloc[:, 0] - legs.iloc[:, 1]) * 100
-        spread.index = pd.to_datetime(frame["date"], format="%m/%d/%Y")
-        pieces.append(spread)
-    return (
-        pd.concat(pieces),
-        f"US Treasury same-date par curve {columns[0]} minus {columns[1]}, bp; close only",
-    )
+        values = legs.iloc[:, 0] if len(codes) == 1 else legs.iloc[:, 0] - legs.iloc[:, 1]
+        values = values * 100
+        values.index = pd.to_datetime(frame["date"], format="%m/%d/%Y")
+        pieces.append(values)
+    return pd.concat(pieces), f"US Treasury same-date par curve {' minus '.join(columns)}, bp; close only"
+
+
+def treasury_leg(symbol, root, now, start, end):
+    from hybrid.official_yields import TREASURY_PROVIDER
+
+    now = pd.Timestamp(now).tz_convert("UTC")
+    window = now.strftime("%Y%m%d") + ("a" if now.hour < 18 else "b")
+    values, _ = _treasury(symbol, Path(root) / "raw" / "fixings", now, "refresh", window,
+                          start_year=start.year, end_year=end.year)
+    values = values.sort_index().loc[str(start):str(end)].dropna()
+    if values.index.has_duplicates:
+        raise ValueError(f"Duplicate US Treasury session for {symbol}")
+    # The official-close interface shared with Hybrid returns percent.
+    return {stamp.date().isoformat(): value / 100 for stamp, value in values.items()}, {"provider": TREASURY_PROVIDER}
 
 
 def get_closes(symbol, root, now, mode):

@@ -188,7 +188,14 @@ def catalog(index):
     require(index['schema']==1,'unknown index version')
     symbols=set()
     for row in bounded_list(index['universe'],2000):
-        record(row,META,('symbol','unit','stale','status'),('aliases','chips','groups','bridge_dates','bridge_sources','fx_coverage'))
+        record(row,[*META,'dtcc_last_print'],('symbol','unit','stale','status'),('aliases','chips','groups','bridge_dates','bridge_sources','fx_coverage','dtcc_last_print'))
+        if 'dtcc_last_print' in row:
+            marks = row['dtcc_last_print']
+            require(row.get('asset_class') == 'fx' and isinstance(marks, dict)
+                    and set(marks) <= {str(t) for t in TENORS}, 'invalid DTCC tenor metadata')
+            for stamp in marks.values():
+                valid_date(stamp)
+                require(stamp is not None and stamp <= index['as_of'], 'invalid DTCC print date')
         validate_bridge_dates(row)
         if row.get('asset_class') == 'fx':
             require(row.get('fx_history') == index.get('fx_history'), 'mixed FX history conventions')

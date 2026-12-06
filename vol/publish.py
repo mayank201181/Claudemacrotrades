@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 
 from hybrid.audit_output import public_bridge_sources
+from .dtcc import SOURCE as DTCC_FX_SOURCE
 from .engine import TENORS, dump
 
 MATURITY = dict(zip(TENORS, ('1W','2W','1M','2M','3M','6M','1Y')))
@@ -44,6 +45,11 @@ def brief_and_coverage(out, metadata, result, as_of, previous=None):
         if asset['date']: last = max(last or asset['date'],asset['date'])
         for tenor, d in detail['tenors'].items():
             t=int(tenor)
+            iv_info = d.get('iv_info') or {}
+            if iv_info.get('provider') == DTCC_FX_SOURCE:
+                last_print = iv_info.get('history_end') or iv_info.get('date')
+                if last_print:
+                    row.setdefault('dtcc_last_print', {})[tenor] = last_print
             cur=d['current']
             realised=cur.get('terminal_abs') is not None
             iv=cur.get('iv') is not None

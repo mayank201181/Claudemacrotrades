@@ -224,7 +224,7 @@
       if (quote.firstChild !== quoteEl) quote.replaceChildren(quoteEl, ...fields.map(c => c.item), sourceEl);
       const source = feed.yieldSources?.findLast(([from]) => from <= row[0])?.[1];
       sourceEl.hidden = !source;
-      sourceEl.textContent = source ? 'Close source · ' + source : '';
+      sourceEl.textContent = source ? (row[1] == null ? 'Close-only source · ' : 'Close source · ') + source : '';
       showStudyQuote();
     }
     function updateControls() {

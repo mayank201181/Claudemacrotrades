@@ -137,3 +137,44 @@ def test_index_prefix_is_rejected_when_vendor_benchmarks_disagree(monkeypatch):
     meta={"provider":"Yahoo Finance"}
     markets._index_prefix("SX5E",original,start,meta)
     assert "2005-01-03" not in original and meta["history_extension_pending"]
+
+
+def test_spread_dates_follow_the_current_intersection_even_after_a_withdrawal(tmp_path):
+    legs = ("US10Y", "US2Y")
+    state = {leg: {"stale": False} for leg in legs}
+    cutoff = date(2026, 12, 4)
+    for leg, levels in zip(legs, [(3., 4.), (1., 2.)]):
+        cache.store_series(tmp_path, leg, dict(zip(("2026-12-03", "2026-12-04"), levels)))
+    make = lambda: markets.collect_spread(tmp_path, "US2Y10Y", legs, cutoff, state)
+    assert make()["last_date"] == "2026-12-04"
+
+    cache.store_series(tmp_path, "US2Y", {"2026-12-03": 1., "2026-12-07": 2.})
+    assert make()["last_date"] == "2026-12-03"
+    assert cache.read_prices(tmp_path, "US2Y10Y") == {"2026-12-03": 2.}
+
+    cache.store_series(tmp_path, "US2Y", {})
+    missing = make()
+    assert missing["status"] == "missing"
+    assert cache.read_prices(tmp_path, "US2Y10Y") == {}
+    from hybrid.collect import merge_previous
+    assert merge_previous(missing, {"last_date": str(cutoff)})["last_date"] is None
+
+
+def test_hybrid_preserves_uk_provenance_and_applies_official_revisions(tmp_path, monkeypatch):
+    from hybrid import official_yields
+    dates = [d.isoformat() for d in DAYS]
+    early, old_tail, new_tail = "2024-11-01", dates[-2], dates[-1]
+    prior = dict(provider=official_yields.BOE_FITTED, fixing="fitted curve",
+                 last_date=old_tail, observation_sources={early: "fitted curve", old_tail: "fitted curve"})
+    prior_dates = [(END - timedelta(days=i)).isoformat() for i in range(1, 30)]
+    cache.store_series(tmp_path, "UK10Y", {early: 3., **dict.fromkeys(prior_dates, 3.)})
+    cache.save_meta(tmp_path, "UK10Y", prior)
+    def read(symbol, lo, hi):
+        assert symbol == "UK10Y"
+        return dict.fromkeys(dates, 4.), {"provider": official_yields.BOE_FITTED, "fixing": "fitted curve",
+                                          "observation_sources": {new_tail: "fitted curve"}}
+    monkeypatch.setattr(official_yields, "observed", read)
+    result = markets.collect_symbol(tmp_path, "UK10Y", END)
+    assert result["last_date"] == new_tail
+    assert result["observation_sources"] == {early: "fitted curve", new_tail: "fitted curve"}
+    assert cache.read_prices(tmp_path, "UK10Y")[old_tail] == 4.

@@ -33,6 +33,9 @@ def previous_map(index):
 
 def merge_previous(meta,prev):
     """Retain published cutoff when the raw cache was lost and refresh failed."""
+    if meta.get("symbol") in market_sources.SLOPES and meta.get("provider") == "Same-date subtraction":
+        # A freshly computed empty intersection is authoritative for the spread.
+        return meta
     if not meta.get("rows") and prev and prev.get("last_date"):
         meta={**prev,**meta,"first_date":prev.get("first_date"),"last_date":prev.get("last_date"),
               "data_through":prev.get("last_date"),"stale":True,"status":"previous_stats",
