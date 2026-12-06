@@ -278,15 +278,16 @@ async function failurePaths(files) {
   await ctx.w.MacroDeskTechnicals.render(ctx.host,{esc:safe,active:()=>true});
   assert.ok(q(ctx,'[data-retry="index"]'));outage=false;
   await page(ctx,'[data-retry="index"]','Confluence');
-  click(ctx,'[data-study="rsi"]');await until(()=>q(ctx,'[data-retry="page"]'),'reject mixed builds');
+  // A study file from a newer build than a CDN-stale index: one index retry, then render rather than fail (6 Dec 2026).
+  await page(ctx,'[data-study="rsi"]','RSI (14)');
   assert.equal(ctx.requests.filter(f=>f==='indicators.json').length,3);
-  mixed=false;await page(ctx,'[data-retry="page"]','RSI (14)');
+  mixed=false;
   click(ctx,'[data-study="ichimoku"]');await until(()=>release,'slow shard request');
   await page(ctx,'[data-study="outside"]','Outside reversal bar');
   hold=false;release();
   await new Promise(resolve=>setTimeout(resolve,10));
   assert.equal(q(ctx,'.ti-intro h2').textContent,'Outside reversal bar');
-  ctx.dom.window.close();report.push('Failed index retry, generation mismatch rejection and recovery, slow request supersession');
+  ctx.dom.window.close();report.push('Failed index retry, generation mismatch tolerated after one index retry, slow request supersession');
 }
 
 async function shareGate(files) {
