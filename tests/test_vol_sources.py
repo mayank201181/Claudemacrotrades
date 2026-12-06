@@ -176,3 +176,30 @@ def test_independent_range_check_uses_recorded_ny_cut_across_dst(tmp_path, monke
     checks = verify_ohlc.compare(tmp_path, max(daily), fetch=lambda *a, **kw: tape)
     assert all(row["status"] == "PASS" for row in checks)
     assert next(r for r in checks if r["measure"]=="maximum_absolute_range_gap_pct_of_prior_spot")["observed"] == 0
+
+
+def test_republication_of_same_service_date_reads_current_official_rate_snapshot(tmp_path, monkeypatch):
+    from hybrid import cache
+    hybrid, vol = tmp_path / "hybrid", tmp_path / "vol"
+    symbol, cutoff = "JP10Y", "2026-12-04"
+    monkeypatch.setattr(sources, "fx_universe", lambda: set())
+    monkeypatch.setattr(sources, "RATES", {symbol})
+    monkeypatch.setattr(sources, "MARKETS", {})
+    monkeypatch.setattr(sources, "METALS", set())
+    monkeypatch.setattr(bars, "copper", lambda *args: ({cutoff: BAR}, {"provider": "fixture", "fixing": "fixture"}))
+    sources.write_json(hybrid / "ny17" / "manifest.json", {"as_of": cutoff, "fx_history": "ny17-v1", "symbols": []})
+    meta = {"provider": "Japan Ministry of Finance", "fixing": "Official 15:00 Tokyo", "last_date": cutoff}
+    cache.save_meta(hybrid, symbol, meta)
+    cache.store_series(hybrid, symbol, {"2026-12-03": 1., cutoff: 2., "2026-12-07": 3.})
+    sources.write_bars(vol, symbol, {"2026-12-03": (None,None,None,1.)})
+    sources.write_json(vol / "metadata" / (symbol + ".json"), dict(meta, as_of=cutoff, status="ok",
+                       last_date="2026-12-03", range_source=sources.NO_RANGE))
+    def update():
+        rows = sources.refresh(vol, cutoff, hybrid, now=datetime(2026,12,6,tzinfo=UTC), workers=1)
+        return next(row for row in rows if row["symbol"] == symbol)
+    result = update()
+    assert result["last_date"] == cutoff and result["provider"] == meta["provider"]
+    assert sources.bars_at(vol,symbol)[cutoff] == (None,None,None,2.)
+    cache.store_series(hybrid,symbol,{"2026-12-03": 1.1})
+    assert update()["last_date"] == "2026-12-03"
+    assert sources.bars_at(vol,symbol) == {"2026-12-03": (None,None,None,1.1)}

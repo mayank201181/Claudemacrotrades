@@ -103,3 +103,35 @@ def test_bridge_labels_follow_public_provider_status():
         assert reason == expected
         assert f.row(date(2026, 12, 6), "EURUSD", "2026-11-27", "XFED", reason=reason)["reason"] == expected
     assert f.spot_reason({"last_date": "2026-12-04", "bridge_dates": ["2026-12-04"]}, "EURUSD") == "bridge-dukascopy"
+
+
+def test_dtcc_iv_is_trade_driven_while_tape_and_cboe_remain_daily(tmp_path):
+    day = date(2026, 12, 6)
+    old = "2025-04-10"
+    symbols = ["EURUSD", "SPX"]
+    index = {
+        "as_of": "2026-12-04",
+        "universe": [dict(symbol=s, last_date=old, range_first=None, range_last=None, ohlc_rows=0) for s in symbols],
+        "cboe": [],
+        "dtcc": {"last_report": "2026-12-03"},
+    }
+    sources = {"EURUSD": "DTCC CFTC FX cumulative", "SPX": "Cboe VIX"}
+    (tmp_path / "vol.json").write_text(json.dumps(index))
+    (tmp_path / "assets").mkdir()
+    for symbol in symbols:
+        info = dict(history_start=old, date=old, history_end=old, provider=sources[symbol])
+        tenors = {"21": {"iv_info": info}}
+        if symbol == "EURUSD":
+            tenors["10"] = {"iv_info": dict(info, history_start=None, date=None, history_end=None)}
+        (tmp_path / f"assets/{symbol}.json").write_text(json.dumps(dict(as_of=index["as_of"], symbol=symbol, tenors=tenors)))
+    report = f.build("vol", tmp_path, day)
+    rows = {r["id"]: r for r in report["series"]}
+    dtcc = rows["EURUSD/IV/21"]
+    assert (dtcc["cadence"], dtcc["status"], dtcc["last"]) == ("trade-driven", "last_print", old)
+    assert dtcc["expected"] is None and dtcc["lag_sessions"] is None
+    assert rows["EURUSD/IV/10"]["status"] == "unavailable"
+    for key in ("EURUSD", "SPX/IV/21", "DTCC/reports"):
+        assert (rows[key]["cadence"], rows[key]["status"]) == ("daily", "stale")
+    dtcc["expected"] = "2026-12-04"
+    with pytest.raises(ValueError):
+        f.validate_report(report)

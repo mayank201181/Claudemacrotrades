@@ -46,6 +46,17 @@ for(const record of rows){
  }
 }
 checks.push('completed snapshot uses actual fixing source for the row date');
+for(const record of rows){
+ const cell=main.querySelector('tr[data-symbol="'+record.symbol+'"]')?.cells[5];
+ if(!cell)continue;
+ const last=symbols.get(record.symbol)?.dtcc_last_print?.['21'];
+ if(last){
+  assert.ok(cell.textContent.includes('last DTCC print '+last),record.symbol);
+  assert.equal(cell.querySelector('.ti-lag'),null);
+  if(record.values[src.fields.indexOf('iv')]==null)assert.ok(cell.textContent.startsWith('—'),record.symbol);
+ }else assert.ok(!cell.textContent.includes('last DTCC print'),record.symbol);
+}
+checks.push('snapshot shows last DTCC print even when too old to price current IV');
 const withIv=rows.find(r=>r.values[src.fields.indexOf('iv')]!=null);if(withIv){const tr=main.querySelector('tr[data-symbol="'+withIv.symbol+'"]'),p=withIv.ranks[src.histories.indexOf('2Y')][src.fields.indexOf('iv')];assert.ok(tr.cells[6].textContent.startsWith(decimal(p)));assert.ok(tr.cells[5].textContent.includes(withIv.iv_date));}
 await click('[data-table-id="snap"][data-sort="range"]');let numRows=rowSymbols('snap').map(s=>rows.find(r=>r.symbol===s)?.values[src.fields.indexOf('range')]).filter(x=>x!=null);assert.deepEqual(numRows,[...numRows].sort((a,b)=>b-a));
 await click('[data-table-id="snap"][data-sort="range"]');assert.equal(main.querySelector('[aria-sort="ascending"] button').dataset.sort,'range');checks.push('combined currency chips, period ranks and ascending/descending numerical sort');
@@ -54,8 +65,21 @@ main.querySelector('[data-field="colour"][value="cells"]').click();await ready()
 main.querySelector('[data-disclosure="columns"]').open=true;await click('[data-act="right"][data-col="ratio"]');assert.equal(main.querySelector('table thead th:nth-child(2) button').dataset.sort,'ratio_p');await click('[data-act="resetcols"]');checks.push('per-cell/whole-row percentile shading and persisted configurable column order');
 await set('mark','provisional');const partial=unpack(src).filter(r=>r.mark==='provisional'&&['fx','metals'].includes(symbols.get(r.symbol)?.asset_class));assert.equal(rowSymbols('snap').length,partial.length);await set('mark','completed');await set('tenor','5');assert.ok(requests.includes('snap/5.json'));await set('tenor','21');checks.push('provisional selection uses separately published observations and all maturity controls');
 await click('[data-view="cross"]');assert.ok(rowSymbols('cross').every(s=>symbols.get(s).asset_class!=='fx'));assert.ok(rowSymbols('cross').some(s=>symbols.get(s).unit==='bp'));checks.push('cross-asset includes yield basis-point units');
-changed=true;await click('[data-view="gamma"]');assert.equal(requests.filter(x=>x==='vol.json').length,2);assert.ok(main.textContent.includes('Short minus long slopes'));await click('[data-view="short"]');if(index.cboe.some(x=>x.index==='VIX9D'))assert.ok(main.textContent.includes('9-calendar-day'));checks.push('mixed build is reloaded once, term slopes and native short-date IV shown');
-await click('[data-view="outcomes"]');await set('asset','EUR/USD');assert.equal(main.querySelector('[data-field="asset"]').value,'EURUSD');const eur=await get('assets/EURUSD.json'),cell=eur.tenors['21'].hits.cohorts.full.terminal;assert.ok(main.querySelector('[data-table="hits"] tbody tr td:nth-child(2)').textContent.includes(decimal(cell.p*100)+'%'));assert.ok(main.textContent.includes('n_eff'));assert.ok(main.textContent.includes('Parkinson'));assert.ok(main.textContent.includes('Straddle cost / range (Ratio)'));assert.ok(main.textContent.includes(symbols.get('EURUSD').range_source));if(eur.tenors['21'].iv_info.provider?.includes('DTCC'))assert.ok(main.textContent.includes('Unit discount factor'));if(Number.isFinite(eur.tenors['21'].iv_info.n_forward))assert.ok(main.textContent.includes('earlier-executed matched-tenor forwards'));checks.push('outcome definitions, both range bases, exact OHLC provenance, DTCC forward status and independently read hit n/n_eff');
+changed=true;await click('[data-view="gamma"]');assert.equal(requests.filter(x=>x==='vol.json').length,2);assert.ok(main.textContent.includes('Short minus long slopes'));
+for(const a of index.universe){
+ const row=main.querySelector('table[data-table="term_gamma"] tr[data-symbol="'+a.symbol+'"]');
+ if(!row)continue;
+ for(const [i,t] of [21,42,63].entries()){
+  const cell=row.cells[1+3*i],last=a.dtcc_last_print?.[t];
+  if(last)assert.ok(cell.textContent.includes('last DTCC print '+last),a.symbol);
+  else assert.ok(!cell.textContent.includes('last DTCC print'),a.symbol);
+ }
+}
+await click('[data-view="short"]');if(index.cboe.some(x=>x.index==='VIX9D'))assert.ok(main.textContent.includes('9-calendar-day'));checks.push('mixed build is reloaded once, term slopes and native short-date IV shown');
+await click('[data-view="outcomes"]');await set('asset','EUR/USD');assert.equal(main.querySelector('[data-field="asset"]').value,'EURUSD');const eur=await get('assets/EURUSD.json'),cell=eur.tenors['21'].hits.cohorts.full.terminal;assert.ok(main.querySelector('[data-table="hits"] tbody tr td:nth-child(2)').textContent.includes(decimal(cell.p*100)+'%'));assert.ok(main.textContent.includes('n_eff'));assert.ok(main.textContent.includes('Parkinson'));assert.ok(main.textContent.includes('Straddle cost / range (Ratio)'));assert.ok(main.textContent.includes(symbols.get('EURUSD').range_source));if(eur.tenors['21'].iv_info.provider?.includes('DTCC')){
+ assert.ok(main.textContent.includes('Unit discount factor'));
+ assert.ok(main.textContent.includes('last DTCC print '+eur.tenors['21'].iv_info.history_end));
+}if(Number.isFinite(eur.tenors['21'].iv_info.n_forward))assert.ok(main.textContent.includes('earlier-executed matched-tenor forwards'));checks.push('outcome definitions, both range bases, exact OHLC provenance, DTCC forward status and independently read hit n/n_eff');
 await click('[data-view="signals"]');assert.ok(main.textContent.includes('sold entry IV²'));await click('[data-view="evolving"]');assert.ok(main.textContent.includes('Travelling more')&&main.textContent.includes('Travelling less'));const pick=main.querySelector('[data-table="ev_more"] tbody [data-act="asset"]');if(pick){const sym=pick.dataset.symbol;pick.click();await ready();assert.ok(main.textContent.includes(sym));assert.ok(main.querySelector('svg[role="img"]'));assert.ok(main.textContent.includes('full')&&main.textContent.includes('Monthly values'));}
 await set('evUniverse','asset');await set('asset','EURUSD');await set('tenor','63');assert.deepEqual([...main.querySelector('[data-field="evSpan"]').options].map(o=>o.value),['2Y','1Y']);await set('tenor','21');await set('evSpan','3M');await set('evMetric','touch_down');assert.ok(main.textContent.includes('Down touch'));await set('evMetric','range');await set('evSpan','1Y');await set('evUniverse','all');checks.push('global travel rankings, monthly charts, full-history lines, hit metrics, span restrictions');
 for(const theme of ['light','dark']){doc.documentElement.dataset.theme=theme;for(const [view,heading] of Object.entries({snapshot:'FX & metals snapshot',cross:'Cross-asset snapshot',signals:'Vol-swap signals',short:'Short-dated term structure',gamma:'Gamma term structure',vega:'Vega term structure',outcomes:'EURUSD',evolving:'Changing travel'})){

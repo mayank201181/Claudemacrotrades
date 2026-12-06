@@ -97,6 +97,8 @@
     const sub=x=>'<small>'+x+'</small>';
     const stats=(x)=>'<dl class="vd-stats">'+x.map(([k,v])=>'<div><dt>'+e(k)+'</dt><dd>'+v+'</dd></div>').join('')+'</dl>';
     const uv=(s,x)=>{const a=assets.get(s);return x?.unit||a?.unit||'%';};
+    const dtccPrint=(symbol,tenor)=>assets.get(symbol)?.dtcc_last_print?.[tenor];
+    const printLabel=date=>'last DTCC print '+date;
     const measuredDate=x=>Number.isInteger(x)?new Date(x*86400000).toISOString().slice(0,10):typeof x==='string'?x:null;
     function outcomeControls(){return controls(assetSelect(),tenorControl(),markControl(),lookControl());}
     function outcomes(a){
@@ -110,8 +112,9 @@
       result+=rec?stats([['Window',e(rec.start||'—')+' to '+e(rec.end||'—')],['Status',tag(provisional?'Provisional':'Completed',provisional)],['Range data',e(assets.get(a.symbol)?.range_source||'High/low unavailable')],['IV mark',e(rec.iv_date||'—')]]) :empty('No in-progress observation is available for this tenor.');
       if(rec&&provisional)result+=note('Provisional as of '+e(rec.observed_at||rec.end||'—')+' · '+e(rec.source||'source unavailable')+'. Ranks use completed historical windows.');
       if(rec)result+=table('dist','Outcome distribution · '+eraLabel[state.look], [descriptor('label','Measure',e),descriptor('value','Latest',(x,r)=>valueFmt(x,r.k,unit)),descriptor('p','Percentile',x=>num(x,1)),descriptor('n','History n',x=>num(x,0)),descriptor('first','History from',x=>e(x||'—')),descriptor('last','History through',x=>e(x||'—'))],rows);
-      result+='<h3>Implied coverage</h3>'+stats([['Source',e(iv.provider||'—')],['Mark date',e(iv.date||'—')],['Available date',e(iv.available_date||'—')],['Prints in mark',num(iv.n,0)],['History n',num(iv.history_n,0)],['History from',e(iv.history_start||'—')],['History through',e(iv.history_end||'—')]])+note(e(iv.status||'No implied history')+(assets.get(a.symbol)?.asset_class==='fx'?' · FX reference window: 2Y history.':''));
-      if((iv.provider||'').toUpperCase().includes('DTCC')){
+      const tradeDate=iv.provider==='DTCC CFTC FX cumulative'?(iv.history_end||iv.date):null;
+      result+='<h3>Implied coverage</h3>'+stats([['Source',e(iv.provider||'—')],['Mark date',e(iv.date||'—')],['Available date',e(iv.available_date||'—')],['Prints in mark',num(iv.n,0)],['History n',num(iv.history_n,0)],['History from',e(iv.history_start||'—')],['History through',e(iv.history_end||'—')]])+note(e(tradeDate?printLabel(tradeDate):iv.status||'No implied history')+(assets.get(a.symbol)?.asset_class==='fx'?' · FX reference window: 2Y history.':''));
+      if(tradeDate){
         const f=iv.n_forward,n=iv.n;
         result+=note('DTCC ATM estimate · '+(valid(f)&&valid(n)?num(f,0)+' of '+num(n,0)+' prints used earlier-executed matched-tenor forwards. '+num(Math.max(0,n-f),0)+' used execution-time spot as forward.':'Forward provenance count unavailable. Remaining estimates use execution-time spot as forward.')+' Unit discount factor.'+(valid(iv.pool_sessions)?' Pool: '+num(iv.pool_sessions,0)+' report sessions.':'')+(valid(iv.n_ndo)?' NDO prints: '+num(iv.n_ndo,0)+'.':''));
       }
@@ -156,7 +159,14 @@
       const columns=[assetCol(),...state.column.map(col=>{
         const ranked=col.endsWith('_p'),k=col.replace('_p',''),label=METRICS[k]+(ranked?' %ile':k==='range'?' % / bp':'');
         return descriptor(col,label,(x,r)=>{const z=ranked?num(x,1):valueFmt(x,FIELDS[k],uv(r.symbol));
-          if(!ranked&&k==='iv'&&valid(x))return z+sub((valid(r.iv_n)?num(r.iv_n,0)+' prints · ':'')+e(r.iv_date||'—'));
+          if(!ranked&&k==='iv'){
+            const last=dtccPrint(r.symbol,state.tenor);
+            if(last){
+              const used=valid(x)&&r.iv_date&&r.iv_date!==last?' · mark used '+r.iv_date:'';
+              return z+sub((valid(x)&&valid(r.iv_n)?num(r.iv_n,0)+' prints · ':'')+e(printLabel(last)+used));
+            }
+            if(valid(x))return z+sub((valid(r.iv_n)?num(r.iv_n,0)+' prints · ':'')+e(r.iv_date||'—'));
+          }
           if(ranked&&k==='iv'&&valid(x))return z+sub('n '+num(r.counts?.[hist]?.[ix('iv')],0)+' · from '+e(r.firsts?.[hist]?.[ix('iv')]||'—'));return z;},
         r=>ranked?p(r,k):r.values?.[ix(k)],{percentile:r=>p(r,k),tip:r=>{
           const rank='Percentile '+num(p(r,k),1)+' · n '+num(r.counts?.[hist]?.[ix(k)],0)+' · from '+(r.firsts?.[hist]?.[ix(k)]||'—');
@@ -172,7 +182,10 @@
       const hi=d.histories.indexOf(state.look),rs=d.rows.filter(scoped),names={short:'Short-dated',gamma:'Gamma',vega:'Vega'};
       const cols=[assetCol()];d.tenors.forEach((t,i)=>{['IV','RV','IV/RV'].forEach((name,j)=>{
         const val=r=>r.levels?.[i]?.[j],p=r=>r.levels?.[i]?.[5]?.[hi]?.[j];
-        cols.push(descriptor(t+'_'+j,TENORS[t]+' '+name,(v,r)=>valueFmt(v,j===2?'iv_rv':'rv',uv(r.symbol))+sub('p '+num(p(r),1)),val,{percentile:p,tip:r=>'IV date '+(r.levels[i][3]||'—')+' · RV through '+(r.levels[i][4]||'—')}));
+        cols.push(descriptor(t+'_'+j,TENORS[t]+' '+name,(v,r)=>{
+          const last=j===0&&dtccPrint(r.symbol,t);
+          return valueFmt(v,j===2?'iv_rv':'rv',uv(r.symbol))+sub('p '+num(p(r),1))+(last?sub(e(printLabel(last))):'');
+        },val,{percentile:p,tip:r=>'IV date '+(r.levels[i][3]||'—')+' · RV through '+(r.levels[i][4]||'—')}));
       });});
       const slopes=[];for(const r of rs)for(const [short,long,metric,value,date,ps] of r.slopes)slopes.push({symbol:r.symbol,structure:TENORS[short]+' − '+TENORS[long],metric:metric.toUpperCase(),value,date,p:ps[hi]});
       let content=controls(scopeControl(),lookControl())+(state.scope==='fx'?groups():'')+'<h2>'+names[d.group]+' term structure</h2>'+table('term_'+d.group,'Annual IV, outcome RV and IV/RV · own historical percentile',cols,rs)+'<h3>Short minus long slopes</h3>'+table('slope_'+d.group,'Matched-date annual volatility slopes',[assetCol(),descriptor('structure','Tenors',e),descriptor('metric','Measure',e),descriptor('value','Slope',(x,r)=>sizeFmt(x,uv(r.symbol)),undefined,{percentile:r=>r.p}),descriptor('p','Slope %ile',x=>num(x,1),undefined,{percentile:r=>r.p}),descriptor('date','Through',x=>e(x||'—'))],slopes);

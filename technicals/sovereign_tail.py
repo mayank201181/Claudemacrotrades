@@ -12,14 +12,15 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from hybrid import market_sources
+from hybrid import official_yields
 
 from . import data
 from .yield_feed import BONDS
 
 NATIVE = "Investing.com benchmark"
-# Remaining candidates missed the desk’s one-basis-point validation gate.
-FALLBACK = {"US5Y", "US10Y", "US30Y", "AU10Y"}
+# Official end-of-day curve observations qualify as source-labelled, close-only
+# substitutes. The Bundesbank noon-reference quotations remain excluded.
+FALLBACK = BONDS.keys() & official_yields.SUPPORTED
 
 
 def _read_panel(path):
@@ -68,12 +69,11 @@ def _retained(root, symbol, now):
     return frame
 
 
-def _observed(root, symbol, start, end):
-    if symbol in {"US5Y", "US10Y"}:
-        from . import treasury_note
-
-        return treasury_note.observed(root, start, end, tenor=int(symbol[2:-1]))
-    return market_sources.candidates(symbol, start, end)[0]()
+def _observed(root, symbol, start, end, now):
+    if symbol.startswith("US"):
+        from .fixing_feed import treasury_leg
+        return treasury_leg(symbol, root, now, start, end)
+    return official_yields.observed(symbol, start, end)
 
 
 def _extend(row, root, now):
@@ -110,7 +110,7 @@ def _extend(row, root, now):
         else:
             start = max(end - timedelta(days=21), panel.index[0].date())
         try:
-            observations, meta = _observed(root, symbol, start, end)
+            observations, meta = _observed(root, symbol, start, end, now)
             fallback = (
                 pd.Series(observations, dtype=float, name="close").dropna().mul(100)
             )
@@ -121,7 +121,10 @@ def _extend(row, root, now):
             fallback = fallback[np.isfinite(fallback)]
             if not fallback.empty:
                 addition = fallback.to_frame().reindex(columns=data.OHLC)
-                addition["source"] = meta["provider"]
+                dated_sources = meta.get("observation_sources", {})
+                default_source = meta.get("default_source", meta["provider"])
+                addition["source"] = [dated_sources.get(d.date().isoformat(), default_source)
+                                      for d in addition.index]
                 panel = pd.concat(
                     [panel.drop(index=addition.index, errors="ignore"), addition]
                 ).sort_index()
@@ -166,6 +169,39 @@ def complete(coverage, root, now):
             list(pool.map(lambda row: _extend(row, root, now), bonds))
         data.atomic_csv(pd.DataFrame(coverage), root / "coverage.csv")
     return coverage
+
+
+def verify_par_spreads(coverage, root):
+    """Verify comparable private leg and spread closes before publishing. Return dates only."""
+    from .fixing_feed import SLOPES
+
+    rows = {row["asset"]: row for row in coverage}
+    closes = {}
+    verified = {}
+
+    def close(symbol, session):
+        if symbol not in closes:
+            path = Path(root) / "states" / f"{symbol}.csv"
+            last = pd.read_csv(path, usecols=["date", "close"], float_precision="round_trip").iloc[-1]
+            if last["date"] != session:
+                raise ValueError(f"{symbol}: private Treasury date disagrees with coverage")
+            closes[symbol] = float(last["close"])
+        return closes[symbol]
+
+    for spread, (long, short) in SLOPES.items():
+        mark = rows.get(spread, {})
+        session = mark.get("state_last") or mark.get("last")
+        if not session or any(rows.get(leg, {}).get("source") != official_yields.TREASURY_PROVIDER
+                              for leg in (long, short)):
+            continue
+        if any((rows[leg].get("state_last") or rows[leg].get("last")) != session
+               for leg in (long, short)):
+            continue
+        error = abs(close(spread, session) - (close(long, session) - close(short, session)))
+        if not error <= 1e-8:
+            raise ValueError(f"{spread}: same-date Treasury par legs disagree with the curve spread")
+        verified[spread] = session
+    return {"count": len(verified), "dates": verified}
 
 
 def source_changes(root, asset, bars, *, retained=False):

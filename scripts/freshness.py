@@ -134,9 +134,10 @@ COUNTRY_EXTRA = {
     "external": {"foreign_equity_flow", "foreign_bond_flow", "equity_flows", "bond_flows"},
     "inflation": {"inflation_expectations"},
 }
-CADENCES = {"daily", "weekly", "source_schedule"}
+CADENCES = {"daily", "weekly", "source_schedule", "trade-driven"}
 REASONS = {
     "source_scheduled",
+    "last_dtcc_print",
     "not_reported",
     "source_lag",
     "ecb_curve_publication",
@@ -238,7 +239,7 @@ def iso(value):
 
 
 def row(day, key, last, calendar, *, cadence="daily", reason=None):
-    expected = prior_close(day, calendar, cadence)
+    expected = None if cadence == "trade-driven" else prior_close(day, calendar, cadence)
     observed = iso(last)
     behind = None
     if observed is None:
@@ -247,6 +248,8 @@ def row(day, key, last, calendar, *, cadence="daily", reason=None):
         status, reason = "source_schedule", reason or "source_scheduled"
     elif observed > day:
         status, reason = "future", "future_date"
+    elif cadence == "trade-driven":
+        status, reason = "last_print", "last_dtcc_print"
     elif not is_session(calendar, observed):
         status, reason = "off_calendar", "off_calendar"
     else:
@@ -263,7 +266,7 @@ def row(day, key, last, calendar, *, cadence="daily", reason=None):
     return dict(
         id=key,
         last=last,
-        expected=expected.isoformat(),
+        expected=expected.isoformat() if expected else None,
         calendar=calendar,
         cadence=cadence,
         lag_sessions=behind,
@@ -350,6 +353,8 @@ def hybrid(doc, root, day):
 
 
 def vol(doc, root, day):
+    from vol.dtcc import SOURCE as DTCC_FX_SOURCE
+
     for a in doc["universe"]:
         symbol = a["symbol"]
         yield spot_row(day, a, "vol")
@@ -367,7 +372,9 @@ def vol(doc, root, day):
             raise ValueError("Vol asset shard identity or date mismatch")
         for tenor, outcome in detail["tenors"].items():
             info = outcome["iv_info"]
-            if info["history_start"] or info["date"]:
+            if info["provider"] == DTCC_FX_SOURCE:
+                yield row(day, f"{symbol}/IV/{int(tenor)}", info["history_end"] or info["date"], "FX", cadence="trade-driven")
+            elif info["history_start"] or info["date"]:
                 last = info["history_end"] or info["date"]
                 calendar = "XNYS" if (info["provider"] or "").lower().startswith("cboe") else "FX"
                 yield row(day, f"{symbol}/IV/{int(tenor)}", last, calendar)
@@ -473,7 +480,7 @@ def validate_report(report, branch=None):
             raise ValueError("Duplicate or invalid freshness identity")
         ids.add(r["id"])
         if (
-            not iso(r["expected"])
+            (iso(r["expected"]) is None) != (r["cadence"] == "trade-driven")
             or r["cadence"] not in CADENCES
             or r["reason"] not in REASONS
             or not set(r["calendar"].split("+")) <= markets
@@ -482,7 +489,15 @@ def validate_report(report, branch=None):
         state = r["status"]
         last = iso(r["last"])
         n = r["lag_sessions"]
-        if state not in ("unavailable", "source_schedule", "stale", "fresh", "off_calendar", "future") or (
+        if r["cadence"] == "trade-driven":
+            if (report["branch"] != "vol" or not re.fullmatch(r"[A-Z]{6}/IV/(5|10|21|42|63|126|252)", r["id"])
+                    or r["calendar"] != "FX" or "source" in r):
+                raise ValueError("Invalid trade-driven IV identity")
+            if (state, r["reason"]) not in (("last_print", "last_dtcc_print"), ("unavailable", "not_reported"), ("future", "future_date")):
+                raise ValueError("Invalid trade-driven IV status")
+        elif state == "last_print" or r["reason"] == "last_dtcc_print":
+            raise ValueError("Unexpected trade-driven IV status")
+        if state not in ("unavailable", "source_schedule", "stale", "fresh", "off_calendar", "future", "last_print") or (
             state == "unavailable"
         ) != (last is None):
             raise ValueError("Invalid freshness status")

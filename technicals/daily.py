@@ -25,6 +25,7 @@ def run(root, out, rates, now, workers=6):
     try:
         coverage = data.run(root, now, "refresh", workers=workers)
         sovereign_tail.complete(coverage, root, now)
+        par_spreads = sovereign_tail.verify_par_spreads(coverage, root)
     finally:
         SHARED.deadline = previous_deadline
     expected = set(data.f.assets())
@@ -43,6 +44,7 @@ def run(root, out, rates, now, workers=6):
     result.update(
         snapshot_utc=now.isoformat(),
         fresh=fresh,
+        treasury_par_spreads=par_spreads,
         stale=sum(r["status"] == "stale" for r in coverage),
         unavailable=sum(r["status"] == "unavailable" for r in coverage),
         acquisition_seconds=round(acquired - started, 2),

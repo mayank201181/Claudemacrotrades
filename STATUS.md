@@ -211,7 +211,8 @@ of an hourly high or low, stop on an hourly close (v15, from 26 Oct). Retention:
    and needs investigation. Technicals, Hybrid and Vol use the 17:00 New York FX session with the PR #291 quiet-hour
    rule. Hybrid and Vol label same-date H.10 noon fills and disclose their share of history by pair. Energy uses front
    futures. Sovereign benchmark retrieval, next-day publication of the ECB AAA curve and the minimum DTCC print count
-   can still delay individual series. The date-only freshness ledger shows the observed and expected session for each.
+   can still delay individual series. The date-only freshness ledger shows the observed and expected session for daily
+   feeds. A pair/tenor DTCC IV mark records its last qualifying trade date and has no daily publication schedule.
 
 1. **Takeaways workflow review (10 Nov): all eleven decisions approved and built that day by the thread "Improve
    macro takeaways workflow for trades". What is left:**

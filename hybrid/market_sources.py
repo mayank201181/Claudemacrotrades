@@ -287,7 +287,7 @@ def _bund(code,start,end):
     url="https://api.statistiken.bundesbank.de/rest/data/BBSSY/"+ticker+"?"+urlencode(dict(format="csv",startPeriod=start,endPeriod=end))
     lines=csv.reader(io.StringIO(transport.get_bytes(url,timeout=20).decode("utf-8-sig")),delimiter=";")
     rows={r[0]:float(r[1].replace(",",".")) for r in lines if len(r)>1 and r[0][:1].isdigit() and r[1] not in ("",".")}
-    return rows,_meta("Deutsche Bundesbank",ticker,url,"Yield of current German federal benchmark in percent")
+    return rows,_meta("Deutsche Bundesbank",ticker,url,"Current federal benchmark yield at the Bundesbank Frankfurt midday reference, percent")
 
 
 def candidates(sym,s,e):
@@ -328,9 +328,10 @@ def candidates(sym,s,e):
         return options if (e-s).days>50 else options[::-1]
     if sym in ("US2Y","US5Y","US10Y","US30Y"):
         return [lambda:_treasury(sym,s,e),lambda:_fred("DGS"+sym[2:-1],s,e)]
-    return {"EU10Y":[lambda:_ecb(sym,s,e)],"EU2Y":[lambda:_ecb(sym,s,e)],
-            "DE2Y":[lambda:_bund(sym,s,e)],"DE10Y":[lambda:_bund(sym,s,e)],
-            "JP10Y":[lambda:_mof(s,e)],"UK10Y":[lambda:_boe(s,e)],"AU10Y":[lambda:_rba(s,e)]}[sym]
+    if sym in ("DE2Y","DE10Y"):
+        return [lambda:_bund(sym,s,e)]
+    from .official_yields import observed
+    return [lambda:observed(sym,s,e)]
 
 
 def asset_info(sym):
@@ -422,6 +423,17 @@ def collect_symbol(raw_dir,sym,as_of):
                 if not rows or ((end-start).days>730 and len(rows)<250) or ((end-start).days>12 and len(rows)<3):
                     raise ValueError(f"insufficient published history ({len(rows)} observations)")
                 _index_prefix(sym,rows,start,meta)
+                if sym == "UK10Y":
+                    # Preserve workbook provenance outside this refresh window.
+                    # A later observed IADB fixing removes that day's override.
+                    sources = {d: source for d, source in prior.get("observation_sources", {}).items()
+                               if d not in rows}
+                    sources.update(meta.get("observation_sources", {}))
+                    meta["observation_sources"] = sources
+                    if max(rows) < (prior.get("last_date") or "") <= end.isoformat():
+                        for field in ("provider", "fixing", "ticker", "url"):
+                            if field in prior:
+                                meta[field] = prior[field]
                 meta['fallback_errors']=errors
                 return rows,meta
             except Exception as exc:
@@ -441,10 +453,24 @@ def fetch_markets(raw_dir,as_of):
     syms=list(INDEX)+list(FUNDS)+list(CBOE)+list(ENERGY_FUTURES)+list(METALS)+["US2Y","US5Y","US10Y","US30Y","EU2Y","EU10Y","DE2Y","DE10Y","JP10Y","UK10Y","AU10Y"]
     with ThreadPoolExecutor(max_workers=12) as pool: results=list(pool.map(lambda x:collect_symbol(raw_dir,x,as_of),syms))
     metadata={r["symbol"]:r for r in results}
-    for sym,(long,short) in SLOPES.items():
-        a,b=(cache.read_prices(raw_dir,i) for i in (long,short))
-        notes=[metadata[i].get("error") for i in (long,short) if metadata[i].get("error")]
-        meta=dict(name=f"US Treasury {long[2:]} minus {short[2:]}",unit="percent",asset_class="rates",ticker=sym,
-                  provider="Same-date subtraction",url="",fixing="US Treasury par curve",upstream_stale=any(metadata[i]["stale"] for i in (long,short)),upstream_error="; ".join(notes))
-        results.append(cache.refresh_one(raw_dir,sym,as_of,lambda s,e:{d:a[d]-b[d] for d in a.keys()&b.keys()},meta,start=START,complete_snapshot=True))
+    for sym, legs in SLOPES.items():
+        results.append(collect_spread(raw_dir, sym, legs, as_of, metadata))
     return results
+
+
+def collect_spread(raw_dir, symbol, legs, as_of, metadata):
+    """Replace the dated curve with the intersection of its two published legs."""
+    long, short = legs
+    a, b = (cache.read_prices(raw_dir, leg) for leg in legs)
+    common = {d: a[d] - b[d] for d in a.keys() & b.keys() if str(START) <= d <= str(as_of)}
+    errors = [metadata[leg]["error"] for leg in legs if metadata[leg].get("error")]
+    info = dict(name=f"US Treasury {long[2:]} minus {short[2:]}", unit="percent", asset_class="rates",
+                ticker=symbol, provider="Same-date subtraction", url="", fixing="US Treasury par curve",
+                upstream_stale=any(metadata[leg]["stale"] for leg in legs), upstream_error="; ".join(errors))
+    if not common:
+        cache.store_series(raw_dir, symbol, {})
+        return cache.save_meta(raw_dir, symbol, dict(info, symbol=symbol, first_date=None, last_date=None,
+                               as_of=str(as_of), data_through=None, rows=0, status="missing", stale=True,
+                               history_sufficient=False, error="No common dated Treasury observations"))
+    return cache.refresh_one(raw_dir, symbol, as_of, lambda start,end: common, info, start=START,
+                             complete_snapshot=True, replace_snapshot=True)

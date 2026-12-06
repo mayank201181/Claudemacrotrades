@@ -31,9 +31,13 @@ def test_stale_derived_stats_excluded_from_morning_ranks(tmp_path):
     symbols=['EURUSD','AUDUSD']
     top=[{'symbol':s,'date':'2026-11-27','unit':'%','status':'carried' if i else 'ok','stale':bool(i)}
          for i,s in enumerate(symbols)]
-    for s in symbols: dump(tmp_path/'assets'/(s+'.json'),{'tenors':{'21':d}})
-    _,coverage,brief=brief_and_coverage(tmp_path,[{'symbol':s} for s in symbols],
+    for s in symbols:
+        info = {'provider': 'DTCC CFTC FX cumulative', 'history_end': '2026-11-27'} if s == 'EURUSD' else {'provider': None}
+        dump(tmp_path/'assets'/(s+'.json'),{'tenors':{'21':{**d,'iv_info':info}}})
+    universe,coverage,brief=brief_and_coverage(tmp_path,[{'symbol':s} for s in symbols],
             {'assets':top,'evolving':[]},'2026-12-01')
+    assert universe[0]['dtcc_last_print'] == {'21':'2026-11-27'}
+    assert 'dtcc_last_print' not in universe[1]
     assert coverage['with_outcome']==2
     assert all(r['symbol']=='EURUSD' for r in brief['iv_high'])
 

@@ -1,3 +1,11 @@
+## Official closing yields and trade-driven IV
+
+On 6 December the desk approved official end-of-day yield conventions for missing sovereign benchmarks. The earlier 1 bp comparisons remain historical diagnostics. The German Frankfurt midday substitutions remain excluded from the Technicals end-of-day fallback. For the US, a missing native session can use the corresponding US Treasury par-curve point. A spread uses both maturities from the same dated Treasury row. An official close has a source label and empty open, high and low fields. The original observed native ranges stay in private history.
+
+For UK10Y, the Bank of England’s published nominal par series IUDMNPY supersedes any provisional calculation. When the official closing spot curve is newer, its 20 half-yearly discount factors give a semiannual 10Y par yield, identified as calculated from the BoE curve. The two series are distinct observations. Other curves retain their market conventions and actual publication dates. Source schedules appear in prior_research.csv.
+
+An observed DTCC pair/tenor IV has trade-driven cadence and carries the date of its last qualifying print. Cboe daily marks, underlying closes and delivery of the daily DTCC report have separate freshness checks.
+
 ## New York FX close for Hybrid and Vol
 
 The 6 December decision replaces the interim noon bridge. Recompute the full FX history from the private Technicals daily OHLC and the same hourly collectors, 17:00 America/New_York session roll, cleaning and quiet-hour rules. Where two USD legs have a same-session close, they can supply a cross close. An actual same-date H.10 observation, or cross of two official H.10 legs, supplies a labelled noon close only on dates still missing. Neither constructed crosses nor noon fills supply an intraday high or low. Elapsed-time gaps remain visible. Published outputs contain statistics, counts and date-only provenance. The comparison script pairs the last published pre-change dashboard with the first new one at the same cutoff. That baseline included H.10, vendor-session FX and UTC candles.
