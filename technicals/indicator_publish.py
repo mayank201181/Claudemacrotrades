@@ -66,6 +66,11 @@ def completed_asset(meta, frames):
     return public, cells
 
 
+# Fresh looks back this many completed bars (owner's ask, 6 Dec 2026): a flag stays fresh on the bar it fired and the
+# next one, so a signal can be seen over two sessions (two weeks on W). Bull/bear votes still use the latest bar.
+FRESH_BARS = 2
+
+
 def confluence(cells, timeframe):
     """Each family gets one vote per side. Preserve every contributing study's name."""
     groups = {"bull": set(), "bear": set(), "fresh": set()}
@@ -73,10 +78,10 @@ def confluence(cells, timeframe):
     available = 0
     for study in CATALOG:
         sid = study["id"]
-        reading, state, flags, *_ = cells[sid][timeframe]
+        reading, state, flags, ages, *_ = cells[sid][timeframe]
         available += int(reading is not None or state is not None or bool(flags))
         sides = {study["flags"][flag]["side"] for flag in flags}
-        if flags:
+        if flags or any(age is not None and age < FRESH_BARS for age in ages):
             sides.add("fresh")
         sides.add(state)
         for side in groups:

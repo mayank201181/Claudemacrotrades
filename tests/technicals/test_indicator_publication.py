@@ -119,6 +119,20 @@ class IndicatorPublication(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "expected live universe"):
             self.run_publisher(expected_assets={"EURUSD", "USDJPY"})
 
+    def test_fresh_window_counts_flags_from_the_previous_bar_only(self):
+        rows = self.load("indicator-assets/EURUSD.json")["rows"]
+        for sid in rows:
+            for tf in ("D", "W"):
+                rows[sid][tf][2] = []
+                rows[sid][tf][3] = [None] * len(rows[sid][tf][3])
+        study = next(s for s in CATALOG if s["flags"])
+        cell = rows[study["id"]]["D"]
+        cell[3][0] = 1
+        counts = confluence(rows, "D")
+        self.assertEqual((counts["fresh"], counts["fresh_studies"]), (1, [study["id"]]))
+        cell[3][0] = 2
+        self.assertEqual(confluence(rows, "D")["fresh"], 0)
+
     def test_family_cap_and_opposing_evidence_and_stale_exclusion(self):
         rows = self.load("indicator-assets/EURUSD.json")["rows"]
         trend = [s for s in CATALOG if s["family"] == "trend"]
