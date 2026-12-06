@@ -748,7 +748,7 @@
       const id = `${t.model}-${t.pid}`; const isOpen = state.open.has(id);
       return `<tr class="click" data-id="${id}">
           <td class="mono">${esc(t.pid)}</td>
-          <td><b>${esc(t.title)}</b><div class="muted small">${esc(t.asset_class || '')} · ${isDurable(t) ? '<b>durable</b> (3-month' + (t.meta?.horizon ? ', to ' + esc(t.meta.horizon) : '') + ')' : esc(t.tclass || '')}${flags ? ' · ' + flags : ''}</div></td>
+          <td><b>${esc(t.title)}</b><div class="muted small">${esc(t.asset_class || '')} · ${isDurable(t) ? '<b>durable</b> (3-month' + (t.meta?.horizon ? ', to ' + esc(t.meta.horizon) : '') + ')' : esc(t.tclass || '')}${flags ? ' · ' + flags : ''}</div>${whyLine(t)}</td>
           <td>${statusPill(t)}${datesTxt(t) ? `<div class="muted small nowrap">${esc(datesTxt(t))}</div>` : ''}</td>
           <td class="num hide-sm">${esc(startOf(t))}</td>
           <td class="num">${lvl(t.entry)}</td><td class="num">${lvl(t.stop)}</td><td class="num">${lvl(t.target)}</td>
@@ -787,7 +787,7 @@
     const id = `${t.model}-${t.pid}`; const isOpen = state.open.has(id);
     return `<tr class="click" data-id="${id}">
         <td class="mono">${esc(t.pid)}</td>
-        <td><b>${esc(t.title)}</b><div class="muted small">C · ${esc(g.factor || '—')}${flags ? ' · ' + flags : ''}</div></td>
+        <td><b>${esc(t.title)}</b><div class="muted small">C · ${esc(g.factor || '—')}${flags ? ' · ' + flags : ''}</div>${whyLine(t)}</td>
         <td>${statusPill(t)}<div class="muted small">cut ${esc(dMon(cutDate(t)))}${left}</div>${datesTxt(t) ? `<div class="muted small nowrap">${esc(datesTxt(t))}</div>` : ''}</td>
         <td class="num hide-sm">${esc(startOf(t))}</td>
         <td class="num">${lvl(t.entry)}</td><td class="num">—</td>
@@ -797,6 +797,14 @@
         <td class="num">${live ? px(lv.price) : isClosed(t) ? 'closed' : '—'}<div class="muted small">${live ? `${ago(lv.as_of)}${lv.v != null ? ` · V ${(n(lv.v) * 100).toFixed(1)}%` : ''}` : esc((t.closed || '').slice(0, 10))}</div></td>
         <td class="num ${cls(r)}"><b>${fmtR(r)}</b></td>
       </tr>${isOpen ? `<tr class="detail"><td colspan="11">${tradeDetail(t)}</td></tr>` : ''}`;
+  }
+
+  // R66 (7 Dec 2026, owner's ask): the one-line reason for the trade shows on the row itself; a live card without one
+  // is flagged, since it cannot be evaluated later.
+  function whyLine(t) {
+    const why = String(t.thesis || '').trim();
+    if (why) return `<div class="small why" title="${esc(why)}"><b>Why:</b> ${esc(why.length > 140 ? why.slice(0, 137) + '…' : why)}</div>`;
+    return isClosed(t) ? '' : '<div class="small neg"><b>No rationale recorded</b></div>';
   }
 
   function tradeDetail(t) {
