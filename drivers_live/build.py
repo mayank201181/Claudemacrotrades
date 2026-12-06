@@ -444,14 +444,11 @@ def dollar_block(levels, kinds, rates_note, hist_start):
         fit = float(b.iloc[-1]) * float(x.iloc[-n:].sum())
         act = float(y.iloc[-n:].sum())
         note = next((r for r in rates_note if r["pair"] == key[-3:]), {})
-        dated_spread = d.copy()
-        dated_spread.index = pd.to_datetime(dated_spread.index)
-        spread_percentiles = dated_spread.rolling("365D", min_periods=20).rank(method="max", pct=True) * 100
         out["rates"].append({"ccy": key[-3:], "diff_bp": rnd(float(d.iloc[-1]), 1), "as_of": d.index[-1].isoformat(),
                              "chg_1d": window_move(d, "bp", 1), "chg_1w": window_move(d, "bp", 5), "chg_1m": window_move(d, "bp", 21),
                              "pct_1y": pct_rank(h.values, float(d.iloc[-1])),
                              "usd_1m": rnd(act, 2), "rate_model_1m": rnd(fit, 2), "corr120": rnd(float(c.iloc[-1]), 2), **note,
-                             "spread_pct_spark": weekly_spark(spread_percentiles)})
+                             "spark": weekly_spark(d)})
     # DXY on SPX down days, 20d and 60d, with 5y percentile of the 60d read
     if "DXY" in levels and "SPX" in levels:
         ch = aligned(levels, kinds, ["DXY", "SPX"])

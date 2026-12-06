@@ -23,7 +23,6 @@ jobs:
       MKL_NUM_THREADS: 1
       OMP_NUM_THREADS: 1
       PYTHONUNBUFFERED: 1
-      H10_BRIDGE_SOURCES: ${{ vars.H10_BRIDGE_SOURCES }}
     steps:
       - run: echo "PRIVATE_CACHE=$RUNNER_TEMP/hybrid-history" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4

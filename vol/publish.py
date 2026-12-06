@@ -6,17 +6,21 @@ from datetime import date, timedelta
 import json
 from pathlib import Path
 
+from hybrid.audit_output import public_bridge_sources
 from .engine import TENORS, dump
 
 MATURITY = dict(zip(TENORS, ('1W','2W','1M','2M','3M','6M','1Y')))
 META = ('symbol name unit asset_class provider source fixing first_date last_date stale status '
-        'bridge_dates bridge_status range_source range_first range_last ohlc_rows latest_local_closed_date provisional_as_of range_first_date range_last_date highlow_source highlow_first_date highlow_last_date '
+        'bridge_dates bridge_sources bridge_status range_source range_first range_last ohlc_rows latest_local_closed_date provisional_as_of range_first_date range_last_date highlow_source highlow_first_date highlow_last_date '
         'range_status range_reason reason aliases chips groups rows hl_rows range_rows expected_lag_days').split()
 TRAVEL = ('symbol tenor cohort full recent delta change_pct lo hi sig n neff end unit reading').split()
 
 
-def brief_and_coverage(out, metadata, result, as_of):
+def brief_and_coverage(out, metadata, result, as_of, previous=None):
     by_symbol = {m['symbol']: m for m in metadata}
+    prior = {}
+    if previous and (previous/'vol.json').is_file():
+        prior = {m['symbol']: m for m in json.loads((previous/'vol.json').read_text())['universe']}
     coverage = Counter(universe=len(metadata), series_tenors=0, with_outcome=0, with_range=0,
                        with_iv=0, with_both=0, with_neither=0, provisional=0, provisional_ranges=0,
                        entry_priced_ranges=0, variance_pnl=0)
@@ -25,7 +29,13 @@ def brief_and_coverage(out, metadata, result, as_of):
     for asset in result['assets']:
         symbol = asset['symbol']
         detail = json.loads((out/'assets'/(symbol+'.json')).read_text())
-        row = {k:v for k,v in by_symbol[symbol].items() if k in META}
+        meta = by_symbol[symbol]
+        row = {k:v for k,v in meta.items() if k in META and k not in ('bridge_dates', 'bridge_sources')}
+        if asset['status'] == 'carried':
+            older = prior.get(symbol, {})
+            row.update({k: older[k] for k in ('bridge_dates', 'bridge_sources') if k in older})
+        else:
+            row.update(public_bridge_sources(meta))
         row.update(symbol=symbol, unit=asset['unit'], stale=asset['stale'], status=asset['status'],
                    last_date=asset['date'])
         universe.append(row)

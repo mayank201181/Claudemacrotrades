@@ -102,4 +102,4 @@ def test_bridge_labels_follow_public_provider_status():
         reason = f.spot_reason({"bridge_status": status}, "EURUSD")
         assert reason == expected
         assert f.row(date(2026, 12, 6), "EURUSD", "2026-11-27", "XFED", reason=reason)["reason"] == expected
-    assert f.spot_reason({"last_date": "2026-12-04", "bridge_dates": ["2026-12-04"]}, "EURUSD") == "bridge"
+    assert f.spot_reason({"last_date": "2026-12-04", "bridge_dates": ["2026-12-04"]}, "EURUSD") == "bridge-dukascopy"

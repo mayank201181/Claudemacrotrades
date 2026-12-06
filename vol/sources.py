@@ -106,7 +106,9 @@ def from_fixing(hybrid,sym,lo,hi):
     data={d:(None,None,None,x) for d,x in p.items() if str(lo)<=d<=str(hi)}
     info = {k:meta[k] for k in ("provider","fixing","url","ticker","backfill_gap","incomplete_history",
                                   "expected_lag_days","bridge_status") if k in meta}
-    return data,dict(info, range_source=NO_RANGE, bridge_dates=[d for d in meta.get("bridge_dates") or [] if d in data])
+    return data,dict(info, range_source=NO_RANGE,
+                     bridge_dates=[d for d in meta.get("bridge_dates") or [] if d in data],
+                     bridge_yahoo_dates=[d for d in meta.get("bridge_yahoo_dates") or [] if d in data])
 
 def clear_unconfirmed_ranges(rows):
     # An unchanged single-price vendor bar has no evidence of intraday trading.
@@ -121,7 +123,7 @@ def clear_unconfirmed_ranges(rows):
 
 def noon_cross(symbol,hybrid,lo,hi):
     # Qualify both quote conventions against their own Federal Reserve H.10 noon cut.
-    legs={}; provisional=set(); metadata=[]
+    legs={}; provisional=set(); yahoo_days=set(); metadata=[]
     for c in (symbol[:3],symbol[3:]):
         key=c+"USD" if c+"USD" in fx_sources.H10 else "USD"+c
         info=legacy.read_meta(hybrid,key)
@@ -129,6 +131,7 @@ def noon_cross(symbol,hybrid,lo,hi):
             raise ValueError("No common H.10 fixing for both dollar legs")
         legs[key]=legacy.read_prices(hybrid,key)
         provisional.update(info.get("bridge_dates") or ())
+        yahoo_days.update(info.get("bridge_yahoo_dates") or ())
         metadata.append(info)
     quote,left,right=fx_sources.cross(symbol,legs)
     data = {d:(None,None,None,v) for d,v in quote.items() if str(lo)<=d<=str(hi)}
@@ -137,7 +140,7 @@ def noon_cross(symbol,hybrid,lo,hi):
         provider="Calculated Federal Reserve H.10 cross",fixing="12:00 America/New_York",
         ticker=left+" and "+right,url=fx_sources.FRED+"id="+fx_sources.H10[left]+","+fx_sources.H10[right],
         range_source="Synchronous noon USD fixes; no observed intraday cross range",expected_lag_days=3,
-        bridge_dates=sorted(provisional & data.keys()), **({"bridge_status":status} if status else {}))
+        bridge_dates=sorted(provisional & data.keys()), bridge_yahoo_dates=sorted(yahoo_days & data.keys()), **({"bridge_status":status} if status else {}))
 
 def merge_cache(old,old_meta,new,info):
     # A new source or session convention gets its own complete history, never an old-source tail.

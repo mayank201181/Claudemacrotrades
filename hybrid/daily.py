@@ -25,12 +25,12 @@ def completed_date(now=None):
 
 
 def public_metadata(raw):
-    from .audit_output import public_error
+    from .audit_output import public_bridge_sources, public_error
     rows=[]
     for r in raw:
         sym=r["symbol"]
         unit="bp" if r.get("unit") in ("bp","bps") else "%"
-        rows.append({**({"bridge_dates":r["bridge_dates"]} if r.get("bridge_dates") else {}),
+        rows.append({**public_bridge_sources(r),
                      **({"bridge_status":r["bridge_status"]} if r.get("bridge_status") else {}),
                      "symbol":sym,"name":r.get("name") or sym,"unit":unit,
                      "asset_class":r.get("asset_class","unknown"),"provider":r.get("provider") or "unavailable",

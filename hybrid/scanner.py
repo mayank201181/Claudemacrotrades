@@ -117,6 +117,12 @@ def _load_input(raw_dir, metadata, as_of, previous_meta=None):
             # Downstream consumers receive the same flag and must avoid reopening
             # the bad file. Only a previous successful publication can attest its dates.
             prior = previous_meta.get(sym,{})
+            # A retained statistic inherits the last audited fixing provenance.
+            groups = prior.get("bridge_sources") or {}
+            yahoo = groups.get("bridge-yahoo", [])
+            row["bridge_yahoo_dates"] = list(yahoo)
+            row["bridge_dates"] = sorted(set(prior.get("bridge_dates", []))
+                                         | set(groups.get("bridge-dukascopy", [])) | set(yahoo))
             row.update(input_invalid=True, status="invalid_input", stale=True,
                        rows=0, history_sufficient=False, error="invalid provider response",
                        first_date=prior.get("first_date"),last_date=prior.get("last_date"),

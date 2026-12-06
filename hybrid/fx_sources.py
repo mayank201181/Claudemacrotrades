@@ -35,8 +35,9 @@ def meta(sym,provider,ticker,url,fix):
                 ticker=ticker,url=url,fixing=fix,expected_lag_days=9 if "H.10" in provider else 5)
 
 
-def board_release():
-    page = get_bytes(BOARD).decode()
+def board_release(page=None):
+    if page is None:
+        page = get_bytes(BOARD).decode()
     stamp = re.search(r"Release Date:\s*([A-Za-z]+ \d+, \d{4})", page)
     release = datetime.strptime(stamp[1], "%B %d, %Y").date()
     header = re.search(r'COUNTRY</th>(.*?)</thead>', page, re.S)[1]
@@ -117,22 +118,23 @@ def refresh_h10(raw_dir, symbol, as_of, fetch, info):
         if not official:
             raise ValueError("No official H.10 history available")
         cutoff = min(end.isoformat(), max(max(official), report.get("official_through") or ""))
-        provisional = {d:earlier[d] for d in marked if fx_bridge.enabled(symbol) and d in earlier and cutoff < d <= end.isoformat()}
-        bridge_error = ""
-        try:
-            provisional.update(fx_bridge.tail(symbol, official, cutoff, end))
-        except (OSError, KeyError, IndexError, TypeError, ValueError, RuntimeError) as exc:
-            bridge_error = type(exc).__name__ + ": " + str(exc)[:140]
-        source = "Yahoo indicative 12:00 minute open, active noon hour" if symbol in fx_bridge.YAHOO_PAIRS else "Dukascopy hourly bid/ask opening midpoint"
+        cached = {d:earlier[d] for d in marked if d in earlier and cutoff < d <= end.isoformat()}
+        # Migrate previously explicit single-vendor provenance from an encrypted vault.
+        if "bridge_yahoo_dates" in previous:
+            old_yahoo = previous["bridge_yahoo_dates"]
+        elif (previous.get("bridge_provider") or "").startswith("Yahoo"):
+            old_yahoo = list(cached)
+        elif previous.get("bridge_provider") == fx_bridge.PROVIDER:
+            old_yahoo = []
+        else:
+            cached, old_yahoo = {}, []
+        provisional, yahoo_days, bridge_error = fx_bridge.tail(symbol, official, cutoff, end, cached, old_yahoo)
         note = {k:report[k] for k in ("provider", "url", "incomplete_history", "backfill_gap") if k in report}
-        note.update(bridge_dates=sorted(provisional), bridge_provider=source, official_through=cutoff,
-                    bridge_error=bridge_error, expected_lag_days=3)
+        note.update(bridge_dates=sorted(provisional), bridge_yahoo_dates=sorted(yahoo_days),
+                    official_through=cutoff, bridge_error=bridge_error, expected_lag_days=3)
         latest = fx_bridge.expected_session(end)
         if cutoff < latest and latest not in provisional:
-            if not fx_bridge.enabled(symbol):
-                note["bridge_status"] = "not_enabled"
-            else:
-                note["bridge_status"] = "source_error" if bridge_error else "no_quote"
+            note["bridge_status"] = "source_error" if bridge_error else "no_quote"
         return {**official, **provisional}, note
     return refresh_one(raw_dir, symbol, end, snapshot, {**info, "expected_lag_days":3},
                        complete_snapshot=True, replace_snapshot=True)
@@ -198,6 +200,7 @@ def build_crosses(raw_dir,as_of,base_rows):
         info.update(legs=[left,right],upstream_stale=a["stale"] or b["stale"],
                     upstream_error=" | ".join(filter(None,(a["error"],b["error"]))),expected_lag_days=max(a["expected_lag_days"],b["expected_lag_days"]))
         info["bridge_dates"] = sorted((set(a.get("bridge_dates", ())) | set(b.get("bridge_dates", ()))) & vals.keys())
+        info["bridge_yahoo_dates"] = sorted((set(a.get("bridge_yahoo_dates", ())) | set(b.get("bridge_yahoo_dates", ()))) & vals.keys())
         status = fx_bridge.cross_status(a,b)
         if status:
             info["bridge_status"] = status

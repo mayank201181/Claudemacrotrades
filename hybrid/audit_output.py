@@ -27,7 +27,7 @@ UNUSUAL = 'a b months end age_days n rarity_pct move_a move_b z_a z_b reading ra
 PATTERN = ('anchor anchor_direction partner partner_state months end n frequency_pct conditional_pct '
            'rarity_pct matches reading stale')
 ASSET = ('symbol name asset_class unit provider fixing first_date last_date stale status error aliases '
-         'history_sufficient rows bridge_dates bridge_status')
+         'history_sufficient rows bridge_dates bridge_sources bridge_status')
 ERROR_TEXT = {'timeout','rate limited (HTTP 429)','source returned no observations','source unavailable',
               'invalid provider response','incomplete history','source request failed','missing upstream input',
               'provider refresh failed'}
@@ -96,18 +96,35 @@ def rows(items, keys, limit):
         fields(row,keys)
 
 
+def public_bridge_sources(raw):
+    """Encode dated non-price provenance once per provisional session."""
+    days = set(raw.get('bridge_dates') or ())
+    yahoo = set(raw.get('bridge_yahoo_dates') or ())
+    require(yahoo <= days, 'Yahoo dates outside provisional observations')
+    groups = {source: sorted(dates) for source, dates in (
+        ('bridge-dukascopy', days - yahoo), ('bridge-yahoo', yahoo)) if dates}
+    return {'bridge_sources': groups} if groups else {}
+
+
 def validate_bridge_dates(row):
     if 'bridge_status' in row:
         require(row['bridge_status'] in ('not_enabled', 'no_quote', 'source_error'), 'invalid FX bridge status')
-    if 'bridge_dates' not in row:
-        return
-    days = bounded_list(row['bridge_dates'], 90)
-    for day in days:
-        require(isinstance(day, str) and date.fromisoformat(day).isoformat() == day,
-                'invalid FX bridge observation date')
-        require(isinstance(row.get('last_date'), str) and day <= row['last_date'],
-                'FX bridge date exceeds latest observation')
-    require(days == sorted(set(days)), 'unordered or repeated FX bridge dates')
+    groups = row.get('bridge_sources', {})
+    require(type(groups) is dict and not (groups.keys() - {'bridge-dukascopy', 'bridge-yahoo'}),
+            'unknown FX bridge source')
+    require('bridge_dates' not in row or not groups, 'conflicting FX bridge formats')
+    lists = [row['bridge_dates']] if 'bridge_dates' in row else list(groups.values())
+    seen = set()
+    for dates in lists:
+        days = bounded_list(dates, 90)
+        for day in days:
+            require(isinstance(day, str) and date.fromisoformat(day).isoformat() == day,
+                    'invalid FX bridge observation date')
+            require(isinstance(row.get('last_date'), str) and day <= row['last_date'],
+                    'FX bridge date exceeds latest observation')
+        require(days == sorted(set(days)) and seen.isdisjoint(days), 'repeated or unordered FX bridge dates')
+        seen.update(days)
+    require(len(seen) <= 90, 'too many FX bridge dates')
 
 
 def symbols(arr):
@@ -124,7 +141,7 @@ def index_document(doc):
     fields(doc,keys,keys.split(),nested)
     universe=[]
     for asset in bounded_list(doc['universe'],500):
-        fields(asset,ASSET,['symbol'],['aliases','bridge_dates'])
+        fields(asset,ASSET,['symbol'],['aliases','bridge_dates','bridge_sources'])
         validate_bridge_dates(asset)
         universe.append(asset['symbol'])
         for text in bounded_list(asset.get('aliases',[]),12):

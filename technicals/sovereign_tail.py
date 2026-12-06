@@ -18,9 +18,8 @@ from . import data
 from .yield_feed import BONDS
 
 NATIVE = "Investing.com benchmark"
-# The German noon reference exceeded the frozen one-bp screen. The UK fitted
-# par curve has a >2bp median basis. Retain the native primary in both markets.
-FALLBACK = {"US2Y", "US5Y", "US10Y", "US30Y", "AU10Y", "JP10Y"}
+# Remaining candidates missed the desk’s one-basis-point validation gate.
+FALLBACK = {"US5Y", "US10Y", "US30Y", "AU10Y"}
 
 
 def _read_panel(path):
@@ -70,10 +69,10 @@ def _retained(root, symbol, now):
 
 
 def _observed(root, symbol, start, end):
-    if symbol == "US5Y":
+    if symbol in {"US5Y", "US10Y"}:
         from . import treasury_note
 
-        return treasury_note.observed(root, start, end)
+        return treasury_note.observed(root, start, end, tenor=int(symbol[2:-1]))
     return market_sources.candidates(symbol, start, end)[0]()
 
 

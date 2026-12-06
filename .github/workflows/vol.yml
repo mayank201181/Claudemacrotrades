@@ -24,7 +24,6 @@ jobs:
       OMP_NUM_THREADS: 1
       MKL_NUM_THREADS: 1
       PYTHONUNBUFFERED: 1
-      H10_BRIDGE_SOURCES: ${{ vars.H10_BRIDGE_SOURCES }}
     steps:
       - uses: actions/checkout@v4
         with:

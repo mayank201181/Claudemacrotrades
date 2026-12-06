@@ -11,25 +11,25 @@ const ref = 'refs/heads/main';
 // This repository uses GitHub's immutable OIDC subject format.
 const subject = `repo:${owner}@${ownerId}/${repository}@${repositoryId}:ref:${ref}`;
 
-export function matchesWorkflow(payload, workflow = 'technicals') {
+export function matchesWorkflow(payload) {
   return payload.repository_id === repositoryId && payload.repository_owner_id === ownerId
     && payload.repository === repo && payload.ref === ref && payload.sub === subject
-    && payload.workflow_ref === repo + '/.github/workflows/' + workflow + '.yml@' + ref
+    && payload.workflow_ref === repo + '/.github/workflows/technicals.yml@' + ref
     && ['push','schedule','workflow_dispatch'].includes(payload.event_name);
 }
 
-export async function verifyWorkflow(token, workflow = 'technicals', audience = 'macro-desk:a52-charts:write') {
+export async function verifyWorkflow(token) {
   const {payload} = await jwtVerify(token, keys, {
-    issuer, audience, algorithms:['RS256'], requiredClaims:['exp','nbf','iat']
+    issuer, audience:'macro-desk:a52-charts:write', algorithms:['RS256'], requiredClaims:['exp','nbf','iat']
   });
-  return matchesWorkflow(payload, workflow);
+  return matchesWorkflow(payload);
 }
 
 function reply(status) {
   return new Response(null,{status,headers:{'Cache-Control':'private, no-store'}});
 }
 
-export async function boundedBody(req, limit) {
+async function boundedBody(req, limit) {
   const length = req.headers.get('content-length');
   if (length && (!/^\d+$/.test(length) || Number(length) > limit)) throw new RangeError();
   const reader = req.body?.getReader();

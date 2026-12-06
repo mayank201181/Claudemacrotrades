@@ -21,77 +21,73 @@ ONE_DAY = timedelta(days=1)
 def read_private(folder, symbol, start, end):
     official = json.loads((folder / 'official' / (symbol + '.json')).read_bytes())
     official = {d: value for d, value in official.items() if str(start) <= d <= str(end)}
-    sides = ['Y'] if symbol in fx_bridge.YAHOO_PAIRS else ['BID', 'ASK']
-    observed = {}
-    for side in sides:
-        result = {}
+    sides = {}
+    for side in ('BID','ASK') if symbol in fx_bridge.DUKASCOPY_PAIRS else ():
         files = sorted((folder / 'quotes').glob(f'{symbol}_{side}_*.json'))
         if not files:
             raise ValueError(f'Missing private inputs for {symbol} {side}')
+        prices = {}
         for file in files:
             payload = json.loads(file.read_bytes())
-            if side == 'Y':
-                rows = [r for r in payload['rows'] if r]
-                frame = {
-                    'meta': payload['meta'],
-                    'timestamp': [r[0] / 1000 for r in rows],
-                    'indicators': {'quote': [{
-                        name: [r[i] for r in rows]
-                        for i, name in enumerate(('open', 'high', 'low', 'close'), start=1)
-                    }]},
-                }
-                quotes = fx_bridge.yahoo_open(symbol, frame, start, end)
-            else:
-                quotes = fx_bridge.duka_open(payload['rows'], start, end)
-            result.update(quotes)
-        observed[side] = result
-    prices = observed['Y'] if sides == ['Y'] else fx_bridge.bid_ask(observed['BID'], observed['ASK'])
-    minutes = {}
-    if symbol in fx_bridge.YAHOO_PAIRS:
-        files = sorted((folder / 'minute').glob(f'{symbol}_*.json'))
-        if not files:
-            raise ValueError(f'Missing recent noon minute evidence for {symbol}')
-        for file in files:
+            prices.update(fx_bridge.duka_open(payload['rows'], start, end))
+        sides[side] = prices
+    primary = fx_bridge.bid_ask(sides.get('BID',{}), sides.get('ASK',{}))
+    hourly, minutes = {}, {}
+    if official.keys() - primary.keys():
+        for file in sorted((folder / 'quotes').glob(f'{symbol}_Y_*.json')):
+            payload = json.loads(file.read_bytes())
+            rows = [r for r in payload['rows'] if r]
+            frame = dict(meta=payload['meta'], timestamp=[r[0]/1000 for r in rows], indicators={'quote':[{
+                k:[r[i] for r in rows] for i,k in enumerate(('open','high','low','close'),1)}]})
+            hourly.update(fx_bridge.yahoo_open(symbol, frame, start, end))
+        for file in sorted((folder / 'minute').glob(f'{symbol}_*.json')):
             minutes.update(json.loads(file.read_bytes()))
-    return official, prices, minutes
+    return official, primary, hourly, minutes
 
 
 def read_live(symbol, start, end):
-    if not fx_bridge.enabled(symbol):
-        raise ValueError(f'Input permission is not configured for {symbol}')
     official = archive(symbol, start, end)
-    fetch = fx_bridge.yahoo if symbol in fx_bridge.YAHOO_PAIRS else fx_bridge.dukascopy
-    prices = {}
-    since = start
-    while since <= end:
-        until = min(end, since + timedelta(days=145))
-        prices.update(fetch(symbol, since, until))
-        since = until + ONE_DAY
-    minutes = {}
-    if symbol in fx_bridge.YAHOO_PAIRS:
-        # The final four weeks of the A55 comparison cover 9 Nov to 4 Dec.
-        since = max(start, end - timedelta(days=end.weekday() + 21))
+    primary, hourly, minutes = {}, {}, {}
+    if symbol in fx_bridge.DUKASCOPY_PAIRS:
+        since = start
+        while since <= end:
+            until = min(end, since + timedelta(days=145))
+            primary.update(fx_bridge.dukascopy(symbol, since, until))
+            since = until + ONE_DAY
+    missing = official.keys() - primary.keys()
+    if missing:
+        since = max(start, date.today() - timedelta(days=727))
+        while since <= end:
+            until = min(end, since + timedelta(days=145))
+            if any(str(since) <= d <= str(until) for d in missing):
+                hourly.update(fx_bridge.yahoo(symbol, since, until))
+            since = until + ONE_DAY
+        since = max(start, end - timedelta(days=end.weekday() + 21), date.today() - timedelta(days=27))
         while since <= end:
             until = min(end, since + timedelta(days=6))
-            minutes.update(fx_bridge.yahoo(symbol, since, until, minute=True))
+            if any(str(since) <= d <= str(until) for d in missing & hourly.keys()):
+                minutes.update(fx_bridge.yahoo(symbol, since, until, minute=True))
             since = until + ONE_DAY
-    return official, prices, minutes
+    return official, primary, hourly, minutes
 
 
 def compute(symbol, reader, start, end):
-    official, prices, minutes = reader(symbol, start, end)
+    official, primary, hourly, minutes = reader(symbol, start, end)
     if not official:
         raise ValueError(f'Missing official data for {symbol}')
+    # Dict precedence matches the production flow for every individual date.
+    prices = {**hourly, **primary}
     common = sorted(prices.keys() & official.keys())
     gaps = {d: 10_000 * abs(prices[d] / official[d] - 1) for d in common}
     median, p99 = np.quantile(list(gaps.values()), (.5, .99)) if gaps else (None, None)
-    actual = gaps
-    if symbol in fx_bridge.YAHOO_PAIRS:
-        actual = {d: 10_000 * abs(minutes[d] / official[d] - 1) for d in common if d in minutes}
+    confirmed = {**{d:minutes[d] for d in hourly.keys() & minutes.keys()}, **primary}
+    actual = {d:10_000 * abs(confirmed[d] / official[d] - 1) for d in confirmed.keys() & official.keys()}
     return {
         'symbol': symbol,
         'official_n': len(official),
         'matched_n': len(common),
+        'matched_primary_n': len(primary.keys() & official.keys()),
+        'matched_yahoo_minute_n': len(actual.keys() - primary.keys()),
         'median_abs_spot_bp': round(median, 4) if median is not None else None,
         'p99_abs_spot_bp': round(p99, 4) if p99 is not None else None,
         'first_match': min(common, default=None),

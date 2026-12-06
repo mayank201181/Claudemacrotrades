@@ -8,7 +8,7 @@ const HEADERS = {
   'Vary': 'Authorization, Accept-Encoding',
 };
 
-export function reply(status, body) {
+function reply(status, body) {
   return new Response(JSON.stringify(body), {status, headers: HEADERS});
 }
 
@@ -23,7 +23,7 @@ export async function chartReply(payload, acceptsGzip) {
     : new Response(json, {headers: HEADERS});
 }
 
-export async function readRequest(req) {
+async function readRequest(req) {
   if (Number(req.headers.get('content-length')) > 4096) return null;
   const reader = req.body?.getReader();
   if (!reader) return '';
@@ -79,7 +79,7 @@ export function selectStudyWindow(shard, envelope, frame, requested, study, tape
 // The existing feed-index RPC checks desk membership before looking up the family.
 // The reserved family yields no feed data. Whole-dashboard links use the same gate
 // as the app. Never trust a display name or a client-side approval flag.
-export function createAuthorizer(config, request = fetch, environment = {}, allowScan = true) {
+export function createAuthorizer(config, request = fetch, environment = {}) {
   const {supabaseUrl, supabaseKey} = config;
   async function call(path, bearer, body) {
     const headers = {apikey: supabaseKey};
@@ -105,7 +105,7 @@ export function createAuthorizer(config, request = fetch, environment = {}, allo
     const checkShare = async () => {
       const [all, scan] = await Promise.all([
         checkOne('/rest/v1/rpc/dash_share_all', {p_k: share.key, p_device: share.device, p_fn: 'dash_feed_index', p_args: args}),
-        allowScan ? checkOne('/rest/v1/rpc/dash_scan_ok', {p_k: share.key, p_device: share.device}) : 403,
+        checkOne('/rest/v1/rpc/dash_scan_ok', {p_k: share.key, p_device: share.device}),
       ]);
       return all === 200 || scan === 200 ? 200 : all === 503 || scan === 503 ? 503 : 403;
     };
@@ -123,7 +123,7 @@ export function createAuthorizer(config, request = fetch, environment = {}, allo
       if (desk.ok) return 200;
       // A protected preview can exercise its chart with a short-lived, chart-only
       // test identity. Production always requires the existing desk entitlement.
-      if (allowScan && environment.VERCEL_ENV === 'preview' && identity.id === environment.A52_PREVIEW_READER_SUB
+      if (environment.VERCEL_ENV === 'preview' && identity.id === environment.A52_PREVIEW_READER_SUB
           && Date.parse(environment.A52_PREVIEW_READER_UNTIL || '') > Date.now()) return 200;
       return deniedOrUnavailable(desk);
     };

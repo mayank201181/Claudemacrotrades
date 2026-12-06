@@ -1,0 +1,46 @@
+# Append a dates-only ledger to the existing Countries or Drivers data commit.
+name: Published snapshot freshness
+on:
+  workflow_call:
+    inputs:
+      branch:
+        required: true
+        type: string
+permissions:
+  contents: write
+jobs:
+  report:
+    if: inputs.branch == 'countries' || inputs.branch == 'drivers'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: scripts/freshness_requirements.txt
+      - run: python -m pip install pandas==2.2.3 -r scripts/freshness_requirements.txt
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.branch }}-data
+          path: published
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /${{ inputs.branch }}.json
+            /freshness.json
+      - name: Publish and verify the dates-only update
+        env:
+          BRANCH: ${{ inputs.branch }}
+        run: |
+          cutoff=$(date -u +%FT%TZ)
+          python -m scripts.freshness --branch "$BRANCH" --root published --out published/freshness.json --as-of "$cutoff"
+          git -C published add -- freshness.json
+          if ! git -C published diff --cached --quiet; then
+            test "$(git -C published diff --cached --name-only)" = freshness.json
+            git -C published -c user.name='freshness bot' -c user.email='actions@users.noreply.github.com' commit -qm 'Update market-session dates'
+            git -C published push origin "HEAD:refs/heads/$BRANCH-data"
+          fi
+          python -m scripts.published_freshness "$BRANCH" published "$cutoff"

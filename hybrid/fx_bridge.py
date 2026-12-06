@@ -2,7 +2,6 @@
 from datetime import date, datetime, time, timedelta, timezone
 from functools import lru_cache
 import json
-import os
 from math import isfinite
 from statistics import median
 from urllib.parse import urlencode
@@ -15,8 +14,12 @@ from .transport import get_bytes
 
 NY = ZoneInfo("America/New_York")
 DAY = timedelta(days=1)
-# These onshore pairs have no active two-sided Dukascopy noon quote.
-YAHOO_PAIRS = frozenset(("USDBRL", "USDCNY", "USDINR", "USDKRW", "USDMYR", "USDTWD"))
+# Verified two-sided OTC spot instruments, quoted in the H.10 series direction.
+DUKASCOPY_PAIRS = frozenset("""
+    EURUSD GBPUSD AUDUSD NZDUSD USDJPY USDCAD USDCHF USDSEK USDNOK USDMXN
+    USDZAR USDSGD USDTHB USDHKD USDDKK
+""".split())
+PROVIDER = "Dukascopy hourly bid/ask opening midpoint"
 NOON = "12:00 America/New_York"
 
 
@@ -122,33 +125,56 @@ def validated_tail(official, cutoff, fetched, end):
     return {d:v for d,v in fetched.items() if cutoff < d <= end.isoformat()}
 
 
-def enabled(symbol):
-    source = "yahoo" if symbol in YAHOO_PAIRS else "dukascopy"
-    permitted = {entry.strip().lower() for entry in os.environ.get("H10_BRIDGE_SOURCES", "").split(",")}
-    return source in permitted
-
-
-def tail(symbol, official, cutoff, end):
-    if not enabled(symbol) or not official or not cutoff or date.fromisoformat(cutoff) >= end:
-        return {}
+def tail(symbol, official, cutoff, end, cached=None, cached_yahoo=()):
+    """Return observed levels, the subset supplied by Yahoo, and any provider error."""
+    values = dict(cached or {})
+    yahoo_days = set(cached_yahoo) & values.keys()
     boundary = date.fromisoformat(cutoff)
+    if not official or boundary >= end:
+        return values, yahoo_days, ""
     if (end - boundary).days > 35:
-        raise ValueError("Official H.10 history unavailable for five weeks")
+        return values, yahoo_days, "Official H.10 history unavailable for five weeks"
+    sessions = set()
+    current = boundary + DAY
+    while current <= end:
+        if current.weekday() < 5 and current not in holidays(current.year):
+            sessions.add(current.isoformat())
+        current += DAY
     start = boundary - 21 * DAY
-    load = yahoo if symbol in YAHOO_PAIRS else dukascopy
-    fetched = load(symbol, start, end)
-    if not any(cutoff < d <= end.isoformat() for d in fetched):
-        return {}
-    admitted = validated_tail(official, cutoff, fetched, end)
-    if symbol not in YAHOO_PAIRS:
-        return admitted
-    # An active hourly candle can still start several minutes after noon.
-    # Confirm the provisional tail against its 12:00 minute. Yahoo serves
-    # recent one-minute history in windows of at most seven calendar days.
-    minute_quotes = {}
-    start = max(boundary + DAY, end - 27 * DAY)
-    while start <= end:
-        stop = min(start + 6 * DAY, end)
-        minute_quotes.update(yahoo(symbol, start, stop, minute=True))
-        start = stop + DAY
-    return {d: minute_quotes[d] for d in admitted if d in minute_quotes}
+    errors = []
+    feed_errors = (OSError, KeyError, IndexError, TypeError, ValueError, RuntimeError)
+    if symbol in DUKASCOPY_PAIRS and sessions:
+        try:
+            quotes = dukascopy(symbol, start, end)
+            if sessions & quotes.keys():
+                primary = validated_tail(official, cutoff, quotes, end)
+                values.update(primary)
+                yahoo_days.difference_update(primary)
+        except feed_errors as exc:
+            errors.append("Dukascopy: " + type(exc).__name__)
+    missing_primary = sessions - (values.keys() - yahoo_days)
+    if missing_primary:
+        try:
+            hourly = yahoo(symbol, start, end)
+            candidates = missing_primary & hourly.keys()
+            if candidates:
+                # Yahoo independently labels the currency pair and quotation direction.
+                # Apply the overlap identity check where three official matches exist.
+                if len(official.keys() & hourly.keys()) >= 3:
+                    validated_tail(official, cutoff, hourly, end)
+                # A noon hourly candle may have started late. A separate actual noon
+                # minute must exist, and cannot be replaced by an adjacent minute.
+                days = sorted(date.fromisoformat(d) for d in candidates)
+                i = 0
+                while i < len(days):
+                    first = days[i]
+                    while i + 1 < len(days) and days[i + 1] <= first + 6 * DAY:
+                        i += 1
+                    minutes = yahoo(symbol, first, days[i], minute=True)
+                    for day in candidates & minutes.keys():
+                        values[day] = minutes[day]
+                        yahoo_days.add(day)
+                    i += 1
+        except feed_errors as exc:
+            errors.append("Yahoo: " + type(exc).__name__)
+    return values, yahoo_days, " | ".join(errors)

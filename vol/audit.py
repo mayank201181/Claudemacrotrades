@@ -187,7 +187,7 @@ def catalog(index):
     require(index['schema']==1,'unknown index version')
     symbols=set()
     for row in bounded_list(index['universe'],2000):
-        record(row,META,('symbol','unit','stale','status'),('aliases','chips','groups','bridge_dates'))
+        record(row,META,('symbol','unit','stale','status'),('aliases','chips','groups','bridge_dates','bridge_sources'))
         validate_bridge_dates(row)
         sym=row['symbol'];require(isinstance(sym,str) and SYMBOL.fullmatch(sym) and sym not in symbols,"duplicate or invalid symbol")
         symbols.add(sym)

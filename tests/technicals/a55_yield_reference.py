@@ -17,7 +17,7 @@ from pathlib import Path
 import numpy as np
 
 from hybrid import market_sources
-from technicals import treasury_note, yield_feed
+from technicals import sovereign_tail, treasury_note, yield_feed
 from technicals.chart_archive import atomic_bytes, private_dir
 
 SEED = 20261206
@@ -68,7 +68,7 @@ def compare(folder):
             # Test actual issued security on exactly the frozen par-candidate date.
             # Never replace an unavailable EOD quote with a different price field.
             quoted = date.fromisoformat(day)
-            note, _ = treasury_note.observed(folder, quoted, quoted)
+            note, _ = treasury_note.observed(folder, quoted, quoted, tenor=5)
             final_error = abs(native[day] - note[day]) * 100 if day in note else None
         sample.append(
             {
@@ -102,6 +102,87 @@ def compare(folder):
     return result
 
 
+def eligible_report(folder, original, draw_only=False):
+    """Six eligible markets once each and four without-replacement extra markets.
+
+    Select ten different dates, none from the initial sample, using only the
+    original overlap date keys. Then re-read the actual deployed fallback on
+    each selected date. The ten slots stay fixed, including any missing quote.
+    """
+    symbols = [
+        "AU10Y",
+        "JP10Y",
+        "US10Y",
+        "US2Y",
+        "US30Y",
+        "US5Y",
+    ]  # Frozen before the holdout.
+    rng = random.Random("A55 eligible fallback holdout 20261206")
+    initial = original["preselected_dates"]
+    excluded_dates = {row["date"] for row in initial}
+    held_out = []
+    for symbol in symbols + rng.sample(symbols, 10 - len(symbols)):
+        native = json.loads((folder / f"investing-{symbol}.json").read_bytes())
+        official = json.loads((folder / f"official-{symbol}.json").read_bytes())
+        dates = sorted((native.keys() & official.keys()) - excluded_dates)
+        day = rng.choice(dates)
+        excluded_dates.add(day)
+        held_out.append({"symbol": symbol, "date": day})
+    if draw_only:
+        return {
+            "eligible_original": [r for r in initial if r["symbol"] in symbols],
+            "eligible_held_out": held_out,
+        }
+    verified = []
+    eligible = [r for r in initial if r["symbol"] in symbols]
+    for stage, slots in (("original", eligible), ("holdout", held_out)):
+        for row in slots:
+            symbol, day = row["symbol"], row["date"]
+            q = date.fromisoformat(day)
+            native = json.loads((folder / f"investing-{symbol}.json").read_bytes())
+            # For long-past dates use the source's already downloaded official
+            # historical archive. In particular MoF's recent file omits old dates.
+            source = json.loads((folder / f"official-{symbol}.json").read_bytes())
+            if symbol == "US5Y":
+                source, _ = treasury_note.observed(folder, q, q, tenor=5)
+            candidate_error = (
+                abs(native[day] - source[day]) * 100 if day in source else None
+            )
+            row.update(
+                candidate_abs_bp=round(candidate_error, 6)
+                if candidate_error is not None
+                else None,
+                candidate_within_1bp=candidate_error is not None
+                and candidate_error <= 1,
+            )
+            if symbol in sovereign_tail.FALLBACK:
+                published, meta = sovereign_tail._observed(folder, symbol, q, q)
+                error = (
+                    abs(native[day] - published[day]) * 100
+                    if day in published
+                    else None
+                )
+                verified.append(
+                    {
+                        "stage": stage,
+                        "symbol": symbol,
+                        "date": day,
+                        "provider": meta["provider"],
+                        "absolute_bp": round(error, 6) if error is not None else None,
+                        "within_1bp": error is not None and error <= 1,
+                    }
+                )
+    if len({r["date"] for r in verified}) != len(verified):
+        raise ValueError("Duplicate date in deployed source validation")
+    return {
+        "original_six_candidates": eligible,
+        "original_six_heldout": held_out,
+        "deployed_observations": verified,
+        "deployed_within_1bp": sum(r["within_1bp"] for r in verified),
+        "deployed_n": len(verified),
+    }
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--private", type=Path, required=True)
@@ -110,8 +191,22 @@ if __name__ == "__main__":
         action="store_true",
         help="collect the frozen A51 and first-pass official inputs",
     )
+    parser.add_argument(
+        "--eligible",
+        action="store_true",
+        help="check the sources eligible for production",
+    )
+    parser.add_argument(
+        "--draw-only",
+        action="store_true",
+        help="print eligible sample dates before reading their quotes",
+    )
     args = parser.parse_args()
     folder = private_dir(args.private)
     if args.collect:
         collect(folder)
-    print(json.dumps(compare(folder), allow_nan=False, indent=2))
+    original = compare(folder)
+    report = (
+        eligible_report(folder, original, args.draw_only) if args.eligible else original
+    )
+    print(json.dumps(report, allow_nan=False, indent=2))

@@ -79,3 +79,23 @@ def test_treasury_note_par_and_missing_close():
     )
     with pytest.raises(ValueError, match="Invalid note price"):
         _coupon_yield(0.0425, maturity, coupon_date, 0)
+
+
+@pytest.mark.parametrize("symbol", ["US2Y", "JP10Y", "UK10Y", "DE2Y", "DE10Y"])
+def test_failed_source_never_replaces_native(symbol, tmp_path):
+    row = dict(sample(tmp_path), asset=symbol)
+    with patch.object(sovereign_tail, "_observed", side_effect=AssertionError):
+        sovereign_tail.complete([row], tmp_path, STAMP)
+    assert row["status"] == "stale"
+    assert not (tmp_path / "states" / f"{symbol}.csv").exists()
+
+
+def test_issued_note_archive_cannot_cross_tenors(tmp_path):
+    from technicals import treasury_note
+
+    directory = tmp_path / "raw" / "fed-invest"
+    directory.mkdir(parents=True)
+    (directory / "nominal-10y-eod-v1.json").write_text('{"tenor":5,"dates":{}}')
+    day = date(2026, 12, 3)
+    with pytest.raises(ValueError, match="inconsistent note identity"):
+        treasury_note.observed(tmp_path, day, day, tenor=10)

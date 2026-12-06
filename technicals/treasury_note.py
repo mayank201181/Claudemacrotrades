@@ -1,4 +1,4 @@
-"""TreasuryDirect five-year on-the-run note. Private source, one EOD clean price per day."""
+"""US Treasury five- and ten-year on-the-run notes from dated FedInvest EOD clean prices."""
 
 import json
 import re
@@ -18,7 +18,7 @@ from .chart_archive import atomic_bytes, private_dir
 
 BASE = "https://www.treasurydirect.gov/GA-FI/FedInvest/"
 AUCTIONS = "https://www.treasurydirect.gov/TA_WS/securities/search"
-LABEL = "US Treasury FedInvest on-the-run 5Y note"
+MAX_ISSUE_AGE = {5: 34, 10: 100}  # Monthly 5Y and quarterly 10Y original issues.
 
 
 def _coupon_yield(rate, maturity, settlement, price):
@@ -106,17 +106,25 @@ def _price(session, day, issue, calendar, deadline):
     return _coupon_yield(rate, maturity, settled, float(security.findtext("EODPrice")))
 
 
-def observed(root, start, end):
+def observed(root, start, end, *, tenor):
+    maximum_age = MAX_ISSUE_AGE[tenor]
+    label = f"US Treasury FedInvest on-the-run {tenor}Y note"
+    term = f"{tenor}-Year"
     # A cold chart can begin with the available recent dates. Do not substitute
     # fitted par-history for this individual security or download years of XML per run.
     if end < start:
-        return {}, {"provider": LABEL}
+        return {}, {"provider": label}
     deadline = time.monotonic() + 55
     first = max(start, end - timedelta(days=21))
     calendar = ql.UnitedStates(ql.UnitedStates.GovernmentBond)
     directory = private_dir(root / "raw" / "fed-invest")
-    stamped = directory / "five-year-nominal.json"
-    values = json.loads(stamped.read_bytes()) if stamped.is_file() else {}
+    stamped = directory / f"nominal-{tenor}y-eod-v1.json"
+    values = {}
+    if stamped.is_file():
+        cached = json.loads(stamped.read_bytes())
+        if cached.get("tenor") != tenor or not isinstance(cached.get("dates"), dict):
+            raise ValueError("FedInvest private archive has inconsistent note identity")
+        values = cached["dates"]
     days = [
         d.to_date()
         for d in calendar.businessDayList(
@@ -131,7 +139,9 @@ def observed(root, start, end):
                 "type": "Note",
                 "reopening": "No",
                 "dateFieldName": "issueDate",
-                "startDate": (first - timedelta(days=45)).strftime("%m/%d/%Y"),
+                "startDate": (first - timedelta(days=maximum_age + 7)).strftime(
+                    "%m/%d/%Y"
+                ),
                 "endDate": end.strftime("%m/%d/%Y"),
                 "pagesize": 100,
                 "pagenum": 0,
@@ -140,13 +150,15 @@ def observed(root, start, end):
             res.raise_for_status()
             payload = res.json()
             if not isinstance(payload, list) or len(payload) >= params["pagesize"]:
-                raise ValueError("Incomplete TreasuryDirect five-year auction lookup")
+                raise ValueError(
+                    "Incomplete TreasuryDirect nominal-note auction lookup"
+                )
             notes = [
                 s
                 for s in payload
                 if s["securityType"] == "Note"
-                and s["originalSecurityTerm"] == "5-Year"
-                and s["securityTerm"] == "5-Year"
+                and s["originalSecurityTerm"] == term
+                and s["securityTerm"] == term
                 and s["floatingRate"] == "No"
                 and s["inflationProtected"] == "No"
                 and s["reopening"] == "No"
@@ -155,9 +167,9 @@ def observed(root, start, end):
             for day in reversed(todo):
                 if min(SHARED.remaining(), deadline - time.monotonic()) < 1:
                     break
-                # Five-year nominal notes issue monthly. Do not take an old CUSIP
+                # Do not take an old monthly / quarterly CUSIP
                 # when an auction response has stopped updating.
-                floor = (day - timedelta(days=34)).isoformat()
+                floor = (day - timedelta(days=maximum_age)).isoformat()
                 eligible = [
                     s for s in notes if floor <= s["issueDate"][:10] <= day.isoformat()
                 ]
@@ -173,10 +185,13 @@ def observed(root, start, end):
                     }
         if values:
             atomic_bytes(
-                stamped, json.dumps(values, allow_nan=False, sort_keys=True).encode()
+                stamped,
+                json.dumps(
+                    {"tenor": tenor, "dates": values}, allow_nan=False, sort_keys=True
+                ).encode(),
             )
     return {
         d: row["percent"]
         for d, row in values.items()
         if start.isoformat() <= d <= end.isoformat()
-    }, {"provider": LABEL}
+    }, {"provider": label}

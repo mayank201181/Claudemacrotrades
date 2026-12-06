@@ -51,10 +51,7 @@ def rebuild_hybrid_if_needed(directory, as_of, budget):
         observed.append(meta.get('as_of'))
         symbol = path.stem
         if (symbol in fx_sources.H10 or symbol in fx_sources.H10_EXTRA) and meta.get("fixing") == fx_bridge.NOON:
-            if fx_bridge.enabled(symbol):
-                recheck |= "official_through" not in meta or meta.get("bridge_status") == "not_enabled"
-            else:
-                recheck |= bool(meta.get("bridge_dates"))
+            recheck |= "bridge_yahoo_dates" not in meta or meta.get("bridge_status") == "not_enabled"
     if not recheck and observed and Counter(observed).most_common(1)[0][0]==as_of:
         return 'restored'
     collect(directory,as_of,deadline=time.monotonic()+budget)
@@ -111,7 +108,7 @@ def run(cache,hybrid_cache,previous,out,as_of,workers,offline=False,timing=None,
         stage=Path(temp)/'publication'
         result=engine.build(private,metadata,ivs,as_of,stage,workers=workers,previous=previous,known_on=known_on)
         stamp('statistics_ready_s')
-        universe,coverage,brief=publish.brief_and_coverage(stage,metadata,result,as_of)
+        universe,coverage,brief=publish.brief_and_coverage(stage,metadata,result,as_of,previous=previous)
         if not coverage['with_outcome']:raise ValueError('No completed window was available for publication')
         extra=write_views(stage,metadata,result)
         idx=dict(schema=1,as_of=as_of,universe=universe,coverage=coverage,cboe=publish.public_cboe(cb_rows),

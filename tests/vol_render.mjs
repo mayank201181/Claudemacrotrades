@@ -37,7 +37,10 @@ for(const record of rows){
  const tr=main.querySelector('tr[data-symbol="'+record.symbol+'"]');
  if(tr){
   const meta=symbols.get(record.symbol),date=record.observed_at||record.end||meta.last_date;
-  assert.equal(!!tr.cells[0].querySelector('.md-fixing-note'),!!meta.bridge_dates?.includes(date));
+  const sources=meta.bridge_sources||{};
+  const source=sources['bridge-yahoo']?.includes(date)?'bridge-yahoo'
+    : (sources['bridge-dukascopy']?.includes(date)||meta.bridge_dates?.includes(date))?'bridge-dukascopy':undefined;
+  assert.equal(tr.cells[0].querySelector('.md-fixing-note')?.dataset.source,source);
  }
 }
 checks.push('completed snapshot uses actual fixing source for the row date');

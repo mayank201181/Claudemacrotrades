@@ -89,3 +89,43 @@ def test_no_prices_in_freshness_or_bridge_date_metadata(branch):
     save(path, index)
     with pytest.raises(ValueError):
         audit_output(branch, sample=True)
+
+
+def test_noon_source_groups_through_both_public_indexes(tmp_path):
+    from hybrid.audit_output import validate_bridge_dates
+    from hybrid.daily import public_metadata
+    from vol.publish import brief_and_coverage
+
+    d1, d2 = '2026-12-01', '2026-12-02'
+    raw = dict(symbol='EURJPY', last_date=d2, bridge_dates=[d1, d2], bridge_yahoo_dates=[d2])
+    groups = {'bridge-dukascopy': [d1], 'bridge-yahoo': [d2]}
+    save(tmp_path / 'assets/EURJPY.json', {'tenors': {}})
+    result = {'assets': [dict(symbol='EURJPY', unit='%', status='ok', date=d2, stale=False)], 'evolving': []}
+
+    def vol(previous=None):
+        return brief_and_coverage(tmp_path, [raw], result, d2, previous=previous)[0][0]
+
+    for asset in (public_metadata([raw])[0], vol()):
+        assert asset['bridge_sources'] == groups and 'bridge_dates' not in asset
+        validate_bridge_dates(asset)
+    # Publication after H.10 replaces the private tail carries no provisional labels.
+    raw.update(bridge_dates=[], bridge_yahoo_dates=[])
+    assert all('bridge_sources' not in asset for asset in (public_metadata([raw])[0], vol()))
+    # A carried statistic must keep its own prior source.
+    save(tmp_path / 'prior/vol.json', {'universe': [dict(symbol='EURJPY', bridge_sources=groups)]})
+    result['assets'][0]['status'] = 'carried'
+    assert vol(tmp_path / 'prior')['bridge_sources'] == groups
+
+
+@pytest.mark.parametrize('groups', [
+    {'bridge-yahoo': [['2026-12-01', 1.2]]}, {'close': ['2026-12-01']},
+    {'bridge-yahoo': ['2026-12-01'], 'bridge-dukascopy': ['2026-12-01']},
+    {'bridge-yahoo': ['2026-12-03']}, {'bridge-yahoo': ['2026-12-02', '2026-12-01']},
+])
+def test_bridge_sources_never_accept_observations_or_ambiguous_dates(branch, groups):
+    path = branch / 'hybrid.json'
+    doc = json.loads(path.read_text())
+    doc['universe'][0].update(last_date='2026-12-02', bridge_sources=groups)
+    save(path, doc)
+    with pytest.raises(ValueError):
+        audit_output(branch, sample=True)

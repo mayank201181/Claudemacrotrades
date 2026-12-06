@@ -147,6 +147,8 @@ REASONS = {
     "previous_close",
     "weekly_close",
     "bridge",
+    "bridge-yahoo",
+    "bridge-dukascopy",
     "partial_or_unavailable",
     "published_after_previous_close",
     "missing_noon_observation",
@@ -249,7 +251,7 @@ def row(day, key, last, calendar, *, cadence="daily", reason=None):
         status = "stale" if behind else "fresh"
         if behind:
             reason = reason or "source_lag"
-        elif reason != "bridge":
+        elif reason not in ("bridge", "bridge-yahoo", "bridge-dukascopy"):
             reason = (
                 "published_after_previous_close"
                 if observed > expected
@@ -272,6 +274,29 @@ def load(root, name):
         return json.load(f)
 
 
+def bridge_source(a):
+    day = a.get("last_date")
+    if day:
+        for source, dates in (a.get("bridge_sources") or {}).items():
+            if day in dates:
+                return source
+        if day in (a.get("bridge_dates") or []):  # Legacy Dukascopy-only metadata.
+            return "bridge-dukascopy"
+    return None
+
+
+def spot_row(day, a, branch):
+    symbol = a["symbol"]
+    cal = symbol_calendar(symbol, branch, a.get("fixing") or "")
+    result = row(day, symbol, a["last_date"], cal, reason=spot_reason(a, symbol))
+    # A newer missing quote explains the lag. Keep the actual origin of the
+    # last observed date independently, including Yahoo-backed cross legs.
+    source = bridge_source(a)
+    if source:
+        result["source"] = source
+    return result
+
+
 def spot_reason(a, symbol):
     bridge_status = a.get("bridge_status")
     if bridge_status:
@@ -280,8 +305,9 @@ def spot_reason(a, symbol):
             "no_quote": "missing_noon_observation",
             "source_error": "noon_source_unavailable",
         }[bridge_status]
-    if a.get("last_date") in (a.get("bridge_dates") or []):
-        return "bridge"
+    source = bridge_source(a)
+    if source:
+        return source
     if symbol in ("EU2Y", "EU10Y"):
         return "ecb_curve_publication"
     if symbol.endswith("_SPOT") or (
@@ -311,14 +337,7 @@ def technicals(doc, root, day):
 
 def hybrid(doc, root, day):
     for a in doc["universe"]:
-        symbol = a["symbol"]
-        yield row(
-            day,
-            symbol,
-            a["last_date"],
-            symbol_calendar(symbol, "hybrid", a.get("fixing") or ""),
-            reason=spot_reason(a, symbol),
-        )
+        yield spot_row(day, a, "hybrid")
     if doc.get("implied", {}).get("coverage"):
         yield row(day, "DTCC/option_marks", doc["implied"]["coverage"]["marks_last"], "FX")
 
@@ -326,8 +345,7 @@ def hybrid(doc, root, day):
 def vol(doc, root, day):
     for a in doc["universe"]:
         symbol = a["symbol"]
-        cal = symbol_calendar(symbol, "vol", a.get("fixing") or "")
-        yield row(day, symbol, a["last_date"], cal, reason=spot_reason(a, symbol))
+        yield spot_row(day, a, "vol")
         if a["range_first"] or a["range_last"] or a["ohlc_rows"]:
             yield row(day, symbol + "/range", a["range_last"], symbol_calendar(symbol, "vol"))
     for a in doc["cboe"]:
@@ -438,7 +456,9 @@ def validate_report(report, branch=None):
     for r in report["series"]:
         if (
             not isinstance(r, dict)
-            or set(r) != fields
+            or set(r) - {"source"} != fields
+            or ("source" in r and (branch or report["branch"]) not in ("hybrid", "vol"))
+            or ("source" in r and (r["source"] not in ("bridge-yahoo", "bridge-dukascopy") or not r["last"]))
             or not isinstance(r["id"], str)
             or not re.fullmatch(r"[A-Za-z][A-Za-z0-9_ /-]{0,134}", r["id"])
             or r["id"] in ids

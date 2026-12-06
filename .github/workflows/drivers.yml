@@ -5,7 +5,7 @@ on:
     - cron: '40 10 * * 1-5'   # 18:40 Asia/Singapore, after the Asia closes
   push:
     branches: [main]
-    paths: ['drivers_live/**', 'scripts/*freshness*', '.github/workflows/drivers.yml']
+    paths: ['drivers_live/**', 'scripts/*freshness*', '.github/workflows/freshness-report.yml', '.github/workflows/drivers.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -13,8 +13,32 @@ concurrency:
   group: drivers-data
   cancel-in-progress: false
 jobs:
+  push_scope:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    outputs:
+      collect: ${{ steps.scope.outputs.collect }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: scope
+        name: Select the published-date check or the normal Drivers rebuild
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          git fetch --quiet --depth=1 --no-tags origin "$BEFORE"
+          collect=false
+          # Bootstrap the sidecar from the existing data branch. Subsequent Drivers
+          # changes retain the existing push-triggered build.
+          if git cat-file -e "$BEFORE:.github/workflows/freshness-report.yml" &&
+              ! git diff --quiet "$BEFORE" HEAD -- drivers_live .github/workflows/drivers.yml; then
+            collect=true
+          fi
+          echo "collect=$collect" >> "$GITHUB_OUTPUT"
   refresh:
-    if: github.ref == 'refs/heads/main'
+    needs: push_scope
+    if: >-
+      !cancelled() && github.ref == 'refs/heads/main' &&
+      (github.event_name != 'push' || needs.push_scope.outputs.collect == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
@@ -28,16 +52,9 @@ jobs:
           python-version: '3.12'
           cache: pip
           cache-dependency-path: hybrid/requirements.txt
-      - run: python -m pip install numpy==2.3.5 pandas==2.2.3 -r scripts/freshness_requirements.txt
+      - run: python -m pip install numpy==2.3.5 pandas==2.2.3
       - name: Build drivers.json (derived statistics only)
         run: python -m drivers_live.build --out out
-      - name: Audit Drivers statistics
-        run: python -m drivers_live.audit out/drivers.json
-      - name: Record market-session freshness
-        run: |
-          cutoff=$(date -u +%FT%TZ)
-          echo "FRESHNESS_AS_OF=$cutoff" >> "$GITHUB_ENV"
-          python -m scripts.freshness --branch drivers --root out --as-of "$cutoff" --out out/freshness.json
       - name: Publish to drivers-data
         env:
           PUBLISH_TOKEN: ${{ github.token }}
@@ -46,8 +63,16 @@ jobs:
           # site/vercel.json turns Vercel deployments off for this data branch (as countries-data, hybrid-data).
           mkdir -p site && echo '{"git":{"deploymentEnabled":false}}' > site/vercel.json
           git init -q -b drivers-data
-          git add -- freshness.json drivers.json site/vercel.json
+          git add -- drivers.json site/vercel.json
           git -c user.name='drivers-data bot' -c user.email='actions@users.noreply.github.com' commit -q -m "Drivers live $(date -u +%FT%TZ)"
           git push -q --force "https://x-access-token:${PUBLISH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/drivers-data
-      - name: Verify published market-session freshness
-        run: python -m scripts.published_freshness drivers out "$FRESHNESS_AS_OF"
+
+  freshness:
+    needs: [push_scope, refresh]
+    if: >-
+      !cancelled() && github.ref == 'refs/heads/main' &&
+      (needs.refresh.result == 'success' ||
+       (github.event_name == 'push' && needs.push_scope.outputs.collect == 'false'))
+    uses: ./.github/workflows/freshness-report.yml
+    with:
+      branch: drivers
