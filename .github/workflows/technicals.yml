@@ -13,6 +13,8 @@ on:
       - 'technicals/daily.py'
       - 'technicals/data.py'
       - 'technicals/feeds.py'
+      - 'technicals/fx_tail.py'
+      - 'hybrid/ny_fx.py'
       - 'technicals/fixing_feed.py'
       - 'hybrid/official_yields.py'
       - 'hybrid/market_sources.py'

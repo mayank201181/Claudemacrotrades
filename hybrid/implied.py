@@ -155,10 +155,10 @@ def build(as_of,stage,cache,previous=None,mechanical=None):
                                         value_date=row.get('value_date'),forward_ratio=fr)
     statepath=cache/'dtcc'/'state.json'
     state=json.loads(statepath.read_text()) if statepath.exists() else {}
-    if state.get('complete'):
-        # A corrected cumulative file can withdraw a previously published group.
-        replaced=set(state.get('covered_days',[]))
-        records={k:r for k,r in records.items() if k[0] not in replaced}
+    # A later outage must not reinstate marks withdrawn by a verified report.
+    replaced=set(state.get('verified_days', state.get('covered_days',[]) if state.get('complete') else []))
+    gaps=state.get('withdrawal_gaps', {})
+    records={k:r for k,r in records.items() if k[0] not in replaced or k[2] in gaps.get(k[0], ())}
     records.update(read_marks(cache/'dtcc'/'marks.csv'))
     marks=index_marks(records,as_of)
     with (PACKAGE/'original_catalog.csv').open() as f:
