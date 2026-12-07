@@ -170,6 +170,15 @@ def kalshi():
                 row["median"] = implied_median(ladder)
                 row["ladder"] = True
                 row["outcomes"] = ladder
+                # Goel (2026, IREF 105577): the implied IQR tracks surprise MAGNITUDE (not direction);
+                # its 10-90 band covered only ~2/3 of CPI prints 2022-26. Kept for our own calibration log.
+                q = {k: implied_quantile(ladder, k) for k in (0.10, 0.25, 0.75, 0.90)}
+                if q[0.25] is not None and q[0.75] is not None:
+                    row["iqr"] = q[0.75] - q[0.25]
+                if q[0.10] is not None and q[0.90] is not None:
+                    row["w1090"] = q[0.90] - q[0.10]
+                if s in ROUNDED_PRINT_SERIES:
+                    row["prints"] = print_odds(ladder)
             else:
                 outs.sort(key=lambda o: -o["p"])
             rows.append(row)
@@ -185,6 +194,30 @@ def implied_median(ladder):
         if a["p"] >= 0.5 > b["p"]:
             return a["strike"] + (a["p"] - 0.5) / max(a["p"] - b["p"], 1e-9) * (b["strike"] - a["strike"])
     return None
+
+
+# Series that resolve on a figure published to one decimal: "above 0.2" pays only on a print of 0.3 or more,
+# so the interpolated median understates the odds of the next print up. Show the odds of each print instead.
+ROUNDED_PRINT_SERIES = {"KXCPI", "KXCPICORE", "KXCPIYOY", "KXCPICOREYOY", "KXU3"}
+
+
+def implied_quantile(ladder, t):
+    """Value x with P(outcome <= x) = t, read off the 'Above X' ladder by linear interpolation (paper method)."""
+    target = 1 - t
+    for a, b in zip(ladder, ladder[1:]):
+        if a["p"] >= target > b["p"]:
+            return a["strike"] + (a["p"] - target) / max(a["p"] - b["p"], 1e-9) * (b["strike"] - a["strike"])
+    return None
+
+
+def print_odds(ladder):
+    """[(label, p)] for each published print: 'above a' minus 'above a+0.1' = P(print = a+0.1); ends open."""
+    out = [(f"<={ladder[0]['strike']:.1f}", 1 - ladder[0]["p"])]
+    for a, b in zip(ladder, ladder[1:]):
+        lab = f"{b['strike']:.1f}" if abs(b["strike"] - a["strike"] - 0.1) < 1e-6 else f"{a['strike']:.1f}-{b['strike']:.1f}"
+        out.append((lab, max(a["p"] - b["p"], 0.0)))
+    out.append((f">={ladder[-1]['strike'] + 0.1:.1f}", ladder[-1]["p"]))
+    return out
 
 
 def pct(x):
@@ -213,7 +246,9 @@ def render(rows, stamp):
              "Polymarket + Kalshi, public APIs. p = mid (or last) YES price = crowd-implied probability; "
              "d1/d7 = change in pp over 1 day / 7 days (Kalshi: d1 only). Polymarket volume and liquidity are USD; "
              "Kalshi volume and open interest are contracts. Ranked by volume within venue. Ladders ('Above X') show P(above) per strike "
-             "and the implied median. Contracts with p under 3% or over 97% are hidden unless they are the "
+             "and the implied median; CPI/unemployment ladders also show IQR, 10-90 width and the odds of each published "
+             "print (the figure is rounded to 0.1, so 'above 0.2' means a print of 0.3 or more). Width speaks to the size of a "
+             "surprise, not its sign, and Kalshi's 10-90 band has been too narrow (covered ~2/3 of CPI prints 2022-26). Contracts with p under 3% or over 97% are hidden unless they are the "
              "leading outcome. Evidence of what the crowd prices, not a view.", ""]
     for b in order:
         rs = [r for r in rows if r["bucket"] == b]
@@ -232,6 +267,10 @@ def render(rows, stamp):
                 live = [o for o in r["outcomes"] if 0.03 <= o["p"] <= 0.97]
                 med = r.get("median")
                 head += f" implied median {num(med)}" if med is not None else ""
+                if r.get("iqr") is not None:
+                    head += f", IQR {r['iqr']:.2f}" + (f", 10-90 width {r['w1090']:.2f}" if r.get("w1090") is not None else "")
+                if r.get("prints"):
+                    head += " | print odds " + " · ".join(f"{lab} {pct(p)}" for lab, p in r["prints"] if p >= 0.03)
                 body = "; ".join(f">{num(o['strike'])} {pct(o['p'])}{(' ' + chg(o['d1'])) if chg(o['d1']) else ''}"
                                  for o in live[:8])
             else:
