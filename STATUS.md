@@ -1386,7 +1386,13 @@ a compliance view). Details in `docs/history.md`.
     meta.rationale_source says where each came from. Note from the backfill: P21's own kill condition (US Nov payrolls
     under 50K) was met on 4 Dec (-6K) and Gemini still holds it. Tests: gemini.test.ts 10/10, tests/sleeve_parse.test.cjs
     2/2; gemini_db.test.ts not run (no deno here). Deployed 7 Dec: PR #302 merged, dash-ingest v15 (boots, answers), site live
-    with the Why line. NEXT CHECK Tue 8 Dec: Gemini editions print WHY/KILL; Fable/Opus new cards open with a basis tag.
+    with the Why line. Owner follow-up 7 Dec 08:06 SGT: the Gemini prompts themselves now carry it (built-in browser, each save read back):
+    "Mark macro book and tape" item 6 (reads rules doc s12, books WHY/KILL, adds them to open cards, OWN KILL CHECK: a
+    fired kill closes the card or prints "KILL FIRED, HELD BECAUSE: <new reason>"), Neon and Carbon (print WHY/KILL on
+    every row, flag KILL FIRED), weekly "Update structural macro book" (WHY/KILL on new Snn, kill test at review). P21
+    named explicitly: its kill (Nov NFP under 50K) fired on 4 Dec (-6K); he is fine with a hold if Gemini states a new
+    reason (e.g. hawkish FOMC or hotter CPI). NEXT CHECK Tue 8 Dec 08:30 SGT: WHY/KILL on Gemini rows, P21 closed or
+    held with a reason; Fable/Opus new cards open with a basis tag.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
