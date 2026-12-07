@@ -1185,6 +1185,10 @@ a compliance view). Details in `docs/history.md`.
     least 2 ATR(20) (all linear cards); the target is the run's judgment of how far the move can run, not the nearest
     level; p must match the target chosen; near and judged targets both shown on the TESTED line; a far-target thematic
     card may plan a hold up to 60 sessions (R31) over the spec's 20-session cap. Both old and new tasks have no model set (project default), as before.
+    7 Dec CHECK: sleeve base-rate run and Gemini structural raw EV gate both passed. Two Gemini Marker faults fixed on
+    his card yes (7 Dec): the Marker applied an EV floor above 0 when booking Neon proposals, and left a trade that hit
+    its 20-day time stop listed as open. Marker task prompt item 7 added (raw EV > 0 is the only gate; a time stop
+    closes the card into the closed ledger); saved and verified by reopening. CHECK Tue 8 Dec Marker run.
 
 40. **Technicals tab, built by Astra A49 (3-4 Dec; owner's ask, thread "Build a Technicals tab with Astra").** Prompt
     `astra_tasks/A49` (project files); chat https://chatgpt.com/c/6b1192b9-ac48-83ec-be08-2a615834aac7. Package
