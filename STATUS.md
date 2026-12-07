@@ -221,8 +221,8 @@ of an hourly high or low, stop on an hourly close (v15, from 26 Oct). Retention:
    incl. spec_hash, three renderers and three publication guards pass on live branches; freshness.json on all five.
    OPEN, NOT MERGED: PR #294 moves Countries market histories and Drivers yield-spread charts off the public data
    branches (countries-data hist/*.json publishes dated FX and yield histories today, checked 7 Dec); review before
-   merging, it changes what those tabs load. Drivers data was last rebuilt 5 Dec with pre-#293 code (11 FX rows
-   dated Saturday); the next weekday Drivers schedule rebuilds it with the A55 code.
+   merging, it changes what those tabs load. Drivers was rebuilt with the A55 code on 7 Dec 18:48 SGT (hand
+   dispatch; before that 11 FX rows were dated Saturday from the pre-#293 build).
 
 1. **Takeaways workflow review (10 Nov): all eleven decisions approved and built that day by the thread "Improve
    macro takeaways workflow for trades". What is left:**
