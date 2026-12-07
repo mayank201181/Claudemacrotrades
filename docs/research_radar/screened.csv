@@ -1,0 +1,27 @@
+radar_date,pick,verdict,reason
+2026-12-07,Goel Kalshi dispersion,done,R67
+2026-12-07,NIFTY VRP (Angarkhe),SKIP,not in book; A18
+2026-12-06,Kaebi equity-vol curve -> FX risk,LOOK,"own check: +3-12% next-week FX RV, OOS R2 <=0.6%"
+2026-12-06,econfutures Kalshi distributions,LOOK,backup source for predmkt/R67; no licence
+2026-12-05,faros-insights KOSPI-KRW,LOOK,descriptive; R16 review 15 Dec
+2026-12-05,Crowded Carry (also noted),ACT,R09: own CFTC test shows no with-crowd asymmetry
+2026-12-02,MaRCo@BIS,SKIP,workflow template
+2026-11-30,central-bank-fx-vol,LOOK,agrees with A5
+2026-11-29,rnproj,SKIP,A38 no dual-digital edge
+2026-11-29,Hadal COT null (also noted),ACT,R09 evidence
+2026-11-27,IMF WPFXI,SKIP,monthly lagged; A27
+2026-11-23,Prospect theory FX,SKIP,monthly cross-section
+2026-11-22,Maleki joint RN,SKIP,A38
+2026-11-22,Following the Stars carry*,SKIP,monthly factor
+2026-11-22,Breaking Even FX vol,SKIP,needs surface history
+2026-11-21,Breaking Parity,ACT,R09 evidence
+2026-11-21,openbb-cftc,SKIP,DTCC already archived
+2026-11-12,BIS Bulletin 124,LOOK,positioning conditions CB reaction size; R09 context
+2026-11-10,Higgins double Heston,SKIP,model-vs-model
+2026-11-04,De Vries projection,SKIP,A38
+2026-11-03,regimelib,SKIP,A40
+2026-11-01,Japan MP database,LOOK,"context, lagged"
+2026-10-31,USMPD,done,R11 study
+2026-10-29,AI models remember,SKIP,live cards post-cutoff
+2026-10-27,Jawboning the Fed,SKIP,"1bp, no corpus"
+2026-10-25,BIS WP 1383,SKIP,proprietary flows
