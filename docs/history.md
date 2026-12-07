@@ -6,6 +6,8 @@ STATUS entries that sat in pull requests which were never merged. New dated entr
 
 ## Part 0 — entries since 10 Nov 2026 (newest first)
 
+**7 Dec 2026: PR #294 merged on the owner's yes.** Countries market, FX and sovereign histories moved from the public countries-data branch to private Blob storage behind sign-in; Drivers' two yield-spread sparklines became percentile ranks. Brought up to date with main and tested first (283 Python tests, three renderers); after the Countries and Drivers runs the public branch holds no FX or yield history and the history route refuses anonymous requests.
+
 **7 Dec 2026: Astra A52 and A55 verified.** Both jobs had finished (A52 on 5 Dec, A55 on 6 Dec with PRs #293 and #295-#298) and their zips are on Drive. Claude reran 282 Python tests including the spec_hash test, the Technicals, Hybrid and Vol renderers and the three publication guards on the live data branches: all pass. Production refuses an anonymous candle request (401). freshness.json is live on all five branches; the remaining stale daily series are labelled sovereign yields waiting on publishers, the ECB AAA curve and CAD5YCORRA. Two items stay open: draft #294 (countries-data still publishes dated FX and yield histories) and a Drivers rebuild with the A55 code.
 
 **7 Dec 2026: Gemini podcast digest layout.** The owner read both podcast digests in the app and preferred the Opus one, which goes straight to the podcasts; the Gemini copy opened with a summary and live tape and grouped episodes under PART 1 / PART 2. The Gemini task plan and its Drive spec now put each episode first under its own heading, with the take, stance shifts, matrix, blotter, tape and accuracy gate after the last episode. Layout only; no input or check removed. STATUS Open items 50.
