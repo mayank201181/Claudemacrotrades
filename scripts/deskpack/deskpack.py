@@ -106,13 +106,13 @@ def countries(today, out, index):
         if p >= 97.5 or p <= 2.5:
             ext.append((abs(p - 50), r))
     ext.sort(key=lambda t: -t[0])
-    for _, r in ext[:30]:
+    for _, r in ext[:12]:
         out.append(f"- {r['c']} {r['i']} {fmt(r.get('v'))} [{r.get('u', '')[:60]}] period {r.get('d')}: 10y pct {fmt(pct10(r), 0)}, "
                    f"change {fmt(r.get('chg'))} ({r.get('dir')})")
     if not ext:
         out.append("- none")
-    elif len(ext) > 30:
-        out.append(f"- ({len(ext) - 30} more on the Countries page)")
+    elif len(ext) > 12:
+        out.append(f"- ({len(ext) - 12} more on the Countries page)")
 
     out.append("")
     out.append("1c CALENDAR, next 7 days (SGT dates as on the page): every central bank decision; data releases for the next 3 days.")
@@ -123,12 +123,12 @@ def countries(today, out, index):
             continue
         if c.get("k") == "cb" or ad >= -3:
             k += 1
-            if k > 60:
+            if k > 25:
                 continue
             out.append(f"- {c.get('d')} {c.get('t') or '--:--'} {c.get('c')}: {c.get('ev')} {c.get('per') or ''}"
                        + ("  [CB]" if c.get("k") == "cb" else ""))
-    if k > 60:
-        out.append(f"- ({k - 60} more on the Countries calendar view)")
+    if k > 25:
+        out.append(f"- ({k - 25} more on the Countries calendar view)")
     if not k:
         out.append("- none")
 
@@ -145,10 +145,10 @@ def vol(today, out, index):
     out.append("Only rankings over at least 60 prior observations. Percentiles are the asset's own history; IV from DTCC "
                "or the listed index, RV realised. Use beside the pricer and R18 twins; never a trade by itself.")
     for key, title in (("iv_high", "IV HIGH"), ("iv_low", "IV LOW"), ("iv_rv_high", "IV/RV RICH"), ("iv_rv_low", "IV/RV CHEAP")):
-        items = [x for x in v.get(key) or [] if (x.get("n") or 0) >= 60][:6]
+        items = [x for x in v.get(key) or [] if (x.get("n") or 0) >= 60][:4]
         out.append(f"{title}: " + ("; ".join(x.get("reading", "") for x in items) if items else "none"))
     for key, title in (("travelling_more", "RANGES WIDER THAN USUAL"), ("travelling_less", "RANGES NARROWER THAN USUAL")):
-        items = [x for x in v.get(key) or [] if x.get("sig")][:6]
+        items = [x for x in v.get(key) or [] if x.get("sig")][:4]
         out.append(f"{title}: " + ("; ".join(f"{x.get('symbol')} {x.get('tenor')}d median range {fmt(x.get('recent'))}{x.get('unit', '')} "
                                              f"vs {fmt(x.get('full'))} ({x.get('cohort')})" for x in items) if items else "none"))
 
@@ -199,7 +199,13 @@ def main():
     print("4 TECHNICALS")
     print("\n".join("- " + x for x in sec4))
     print()
-    print("R " + ref.strip())
+    heads = [l[3:].split(":")[0].split(" (")[0] for l in ref.splitlines() if l.startswith("## ")]
+    print("R DESK REFERENCE (Astra base rates): " + "; ".join(heads) + ".")
+    print("  Full lines only when a theme or card falls in a study's scope: grep -A6 '<study id>' /tmp/mt/desk_reference.md")
+    try:
+        open("/tmp/mt/desk_reference.md", "w").write(ref)
+    except Exception:
+        pass
     print()
     print("END OF DESK PACK")
 
