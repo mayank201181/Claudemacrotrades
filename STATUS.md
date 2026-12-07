@@ -1420,8 +1420,8 @@ a compliance view). Details in `docs/history.md`.
     beneath, then THE TAKE, stance shifts, debate matrix, desk blotter, live tape and ACCURACY GATE & SCOUT SEEDS
     (STANCES block unchanged). Saved in the built-in browser, reload read-back byte-identical (4,596 chars). Same
     override as a paragraph at the top of Drive spec `podcast_digest_v3_4_spec_gemini`. The app splits feeds on h2
-    (`_shared/feeds.ts`), so each episode becomes its own card; no code change. NEXT CHECK Tue 8 Dec ~06:30 SGT: the
-    Podcast tab's Gemini copy starts with episode cards and still carries the stance table.
+    (`_shared/feeds.ts`), so each episode becomes its own card; no code change. CHECKED 8 Dec 06:30 SGT, PASS: the
+    Gemini edition opens with a one-line header, then six episode cards, then the take and tables. CLOSED.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
