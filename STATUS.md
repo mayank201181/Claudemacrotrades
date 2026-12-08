@@ -1409,8 +1409,12 @@ a compliance view). Details in `docs/history.md`.
     fired kill closes the card or prints "KILL FIRED, HELD BECAUSE: <new reason>"), Neon and Carbon (print WHY/KILL on
     every row, flag KILL FIRED), weekly "Update structural macro book" (WHY/KILL on new Snn, kill test at review). P21
     named explicitly: its kill (Nov NFP under 50K) fired on 4 Dec (-6K); he is fine with a hold if Gemini states a new
-    reason (e.g. hawkish FOMC or hotter CPI). NEXT CHECK Tue 8 Dec 08:30 SGT: WHY/KILL on Gemini rows, P21 closed or
-    held with a reason; Fable/Opus new cards open with a basis tag.
+    reason (e.g. hawkish FOMC or hotter CPI). CHECK PASSED Tue 8 Dec 08:30 SGT: Neon and Carbon
+    print WHY/KILL on every Gemini row (P22, S02-S04, S08); the Marker's own-kill check closed P21 VIEW CHANGED at the
+    7 Dec NY close 1.0872 (-0.37R, "KILL FIRED"). Pipeline Neon 8 Dec FAILED (Stage 0/1 ingestion, 729-byte edition), so
+    the app's Gemini book missed the close: P21 and P19 (+0.89R) synced by one UPDATE from the Neon/Carbon text
+    (meta.close_source). No Fable/Opus card opened since R66 went in force (Opus P23 on 7 Dec predates it), so the basis
+    tag on Claude cards is still untested; the first new card will show it.
 
 50. **Gemini Podcast Digest layout like the Opus one (7 Dec; owner's ask, thread "Simplify Gemini podcast digest layout").**
     Reading it in the app he found the Gemini copy opened with a summary and a live tape and grouped the episodes
