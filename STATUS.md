@@ -1203,6 +1203,13 @@ a compliance view). Details in `docs/history.md`.
     his card yes (7 Dec): the Marker applied an EV floor above 0 when booking Neon proposals, and left a trade that hit
     its 20-day time stop listed as open. Marker task prompt item 7 added (raw EV > 0 is the only gate; a time stop
     closes the card into the closed ledger); saved and verified by reopening. CHECK Tue 8 Dec Marker run.
+    8-9 Dec: Marker fix worked (P19 closed; P21 closed by its own kill check). The no-floor EV gate is still untested:
+    Neon made no proposals 7-8 Dec; check the first proposal with raw EV 0 to +0.30R is booked at 0.5R. Desk-pack
+    data (Hybrid, Vol, Drivers, Technicals) was stale because GitHub schedules fire hours late; a 05:15 SGT dispatch
+    task (his yes 8 Dec) is owned by the thread "Start desk data jobs 05:15 SGT". Opus Takeaways skipped R62/R60 and
+    other inputs "for time" (runs ~9 min); fix only if he keeps Opus at the Fri 11 Dec decision. Podwise monthly
+    credits ran out 8 Dec (27 YouTube items headline-only); he added 300 permanent credits, Podwise read again 9 Dec.
+    OPEN OFFER: route the YouTube digest's index misses through Supadata (spare credits) instead of Podwise; no answer.
 
 40. **Technicals tab, built by Astra A49 (3-4 Dec; owner's ask, thread "Build a Technicals tab with Astra").** Prompt
     `astra_tasks/A49` (project files); chat https://chatgpt.com/c/6b1192b9-ac48-83ec-be08-2a615834aac7. Package
