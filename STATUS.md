@@ -265,14 +265,18 @@ of an hourly high or low, stop on an hourly close (v15, from 26 Oct). Retention:
    07:50; R70 proposed for Sun 13 Dec (judged p beside model odds; 07:45 for the old landing times).
    CHECK Thu 10 Dec: the 06:38 pack (section A one-day moves against the previous pack, no SELF-CHECK FAIL), the
    06:10 scanner, both editions' footers ("Must run" line, spec build stamp on Opus), the 05:15 desk data dispatch.
-   WAITS ON THE OWNER, one visit: paste `notes/desk_review_9dec2026/desk_review_paste.sql` (migrations 019 and 020);
-   in the Apps Script project replace `Alert.gs` and `Sleeve.gs`, add `FeedCheck.gs`, run `setupTakeawaysAlert`,
-   `setupSleeve` and `setupFeedCheck` once.
+   OWNER DECISIONS 9 Dec 20:51 SGT ("yes yes"): a bar with both target and stop books R at the stop (tagged
+   indeterminate, out of the p calibration only); R65's 1.5 ATR floor applies to washout cards (spec 4.11 stop
+   1.0 to 1.5 ATR). Both written into new Drive spec copies (20:52 SGT) and proposed as R71 for Sun 13 Dec; until
+   then R65's "washout unchanged" sentence still outranks the spec.
+   Migrations 019 (bounded) and 020 PASTED by the owner 9 Dec 20:50 SGT (read-back closed_recent 2, ls_left 0).
+   WAITS ON THE OWNER: in the Apps Script project "Macro Desk Spec Edits" replace `Alert.gs` and `Sleeve.gs`, add
+   `FeedCheck.gs`, run `setupTakeawaysAlert`, `setupSleeve` and `setupFeedCheck` once (offered to do it through
+   his Chrome).
    NOT DONE: rulebook consolidation (Astra A48 draft; 60 rules, about 200 KB); 2027 event calendar load
    (`dash.event_cal` ends 8 Jan; the A1 CSV needs validating first); scorer faults of 10 Nov; central bank pages
    through Exa or RSS; hourly fill of pending sleeve limits; twin terms equal to the printed structure; share-code
-   length; delete of the orphan `a52-candles` function; anon grants on `msd` (not provable unused); same-bar stop and
-   target scored two ways (spec 4.4 against R43, owner to pick); R65 floor against the washout construction; eight
+   length; delete of the orphan `a52-candles` function; anon grants on `msd` (not provable unused); eight
    rules past review (R04-R10, R12); held Gemini rows with a wrong proxy or stop are not repaired by the new parser.
 0b. **R09 vs CFTC evidence (7 Dec 2026, Research Radar back-screen).** Own test, `scripts/research_radar/crowd.py` and
    `crowd2.py`: 14 CFTC futures 2009-2026 at 3-year positioning extremes, next 20/40 sessions in the crowd's direction win
