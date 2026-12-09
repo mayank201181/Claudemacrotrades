@@ -19,7 +19,7 @@ test('the three Gemini editions are takeaways feeds with their own source', () =
 
 test('Carbon layout: table cells glued, forward shifted to spot by its spot ref, prose mention skipped', () => {
   const html = `<div>Banner: HOLD across P41 and S12. Tactical P41 Short ABC (+0.50R / +0.50R sized).</div>
-    <table><tr><td>P41: Short ABC (Some Fund ETF) Size: 1.0R | Opened: 2026-11-02</td><td>Entry: $50.00 | Mark: $49.00</td>
+    <table><tr><td>P41: Short Some Fund ETF (ABC) Size: 1.0R | Opened: 2026-11-02</td><td>Entry: $50.00 | Mark: $49.00</td>
     <td>Stop: $51.00 (1h close) | Target: $47.00</td><td>OPEN — HOLD</td></tr>
     <tr><td>S12: Long USD/XYZ 3M Outright Fwd (0.5R, opened 2026-11-03) thesis words</td><td>Entry: 100.00 (Spot ref 101.00) | Mark: 102.00</td>
     <td>Fri wStop: 96.00 | Target: 110.00</td><td>OPEN — HOLD</td></tr></table>`;
@@ -97,4 +97,97 @@ test('Neon ENTRY PROPOSALS rows give the reason and the kill (R66)', () => {
   assert.deepEqual(p[0], { proxy: 'XYZ=X', direction: -1, why: 'made-up central bank hikes Wed', kill: 'Daily close above 1.4385' });
   assert.equal(p[1].proxy, 'ABCG27.NYM');
   assert.equal(p[1].kill, 'settle below 91.40');
+});
+
+// ---- 9 Dec 2026 review fixes (made-up cards and levels throughout) ----
+
+test('A1: a card with no printed open date takes the edition date as opened and filled, flagged', () => {
+  const line = 'P61 Long USD/XYZ Spot (1.0R) Entry 100.00 | Stop 98.00 | Target 104.00 | OPEN — NEW';
+  const [t] = parseGeminiTrades(line, '2026-12-03');
+  assert.equal(t.opened, '2026-12-03'); assert.equal(t.filled, '2026-12-03'); assert.equal(t.meta.filled_basis, 'edition date');
+  const [p] = parseGeminiTrades(line.replace('(1.0R)', '(1.0R, opened 2026-12-01)'), '2026-12-03');
+  assert.equal(p.filled, '2026-12-01'); assert.equal(p.meta.filled_basis, null);
+  const [n] = parseGeminiTrades(line); // no edition date known: as before
+  assert.equal(n.filled, null); assert.equal(n.meta.filled_basis, null);
+});
+
+test('A2: a time-stop is never the price stop; a stop over 50% from entry skips the card with a warning', () => {
+  const [a] = parseGeminiTrades('P62 Long USD/XYZ Spot (1.0R) Entry 100.00 · Time-Stop 10 sessions · Stop 98.00 · Target 104.00 · OPEN');
+  assert.equal(a.stop, 98);
+  const [b] = parseGeminiTrades('P63 Long USD/XYZ Spot (1.0R) Entry 100.00 · Time-stop: 2026-12-19 · Hard Stop: 97.00 · Target 104.00 · OPEN');
+  assert.equal(b.stop, 97);
+  const [c] = parseGeminiTrades('P64 Short USD/XYZ Spot (1.0R) Entry 100.00 · TIME STOP 12 sessions · wStop 103.00 · Tgt 95.00 · OPEN');
+  assert.equal(c.stop, 103);
+  // only a time-stop: no price stop, so no card (it used to be a card with stop 10)
+  assert.deepEqual(parseGeminiTrades('P65 Long USD/XYZ Spot Entry 100.00 · Time-Stop 10 sessions · Target 104.00 · OPEN'), []);
+  assert.deepEqual(parseGeminiTrades('P65 Short USD/XYZ Spot Entry 100.00 · Stop: 2026-12-19 · Target 90.00 · OPEN'), []);
+  const w: string[] = [];
+  assert.deepEqual(parseGeminiTrades('P66 Long USD/XYZ Spot Entry 100.00 · Stop 10.00 · Target 104.00 · OPEN', null, w), []);
+  assert.equal(w.length, 1); assert.match(w[0], /^P66: stop 10 is more than 50% from entry 100/);
+  const w2: string[] = [];
+  assert.equal(parseGeminiTrades('P67 Long USD/XYZ Spot Entry 100.00 · Stop 51.00 · Target 104.00 · OPEN', null, w2).length, 1);
+  assert.deepEqual(w2, []);
+});
+
+test('A3: an explicit symbol in parentheses wins; names map through the allow-list; an unknown name gets no proxy', () => {
+  const one = (s: string) => parseGeminiTrades(s)[0];
+  assert.equal(one('P68 Long WTI Crude (CL=F) (0.5R) Entry 70.00 | Stop 66.00 | Target 78.00 | OPEN').proxy, 'CL=F');
+  assert.equal(one('P68 Long Made-up Index (^MADE) Entry 70.00 | Stop 66.00 | Target 78.00 | OPEN').proxy, '^MADE');
+  const u = one('P69 Long Zzqq Holdings (0.5R) Entry 70.00 | Stop 66.00 | Target 78.00 | OPEN');
+  assert.equal(u.proxy, null); assert.equal(u.meta.proxy_unmapped, true); assert.equal(u.title, 'long Zzqq Holdings');
+  const m = one('P69 Long HYG (0.5R) Entry 70.00 | Stop 66.00 | Target 78.00 | OPEN');
+  assert.equal(m.proxy, 'HYG'); assert.equal(m.meta.proxy_unmapped, null);
+  const px = (s: string, e?: number) => geminiProxy(s, e).proxy;
+  assert.equal(px('WTI Crude'), 'CL=F'); assert.equal(px('Brent'), 'BZ=F'); assert.equal(px('Gold'), 'GC=F'); assert.equal(px('Copper'), 'HG=F');
+  assert.equal(px('SPX'), '^GSPC'); assert.equal(px('S&P 500'), '^GSPC'); assert.equal(px('Nikkei 225'), '^N225'); assert.equal(px('Hang Seng'), '^HSI');
+  assert.equal(px('KOSPI'), '^KS11'); assert.equal(px('DXY'), 'DX-Y.NYB'); assert.equal(px('HYG'), 'HYG');
+  assert.equal(px('EUR/USD Spot'), 'EURUSD=X'); assert.equal(px('USD/JPY'), 'JPY=X'); assert.equal(px('USD/KRW 1M NDF'), 'KRW=X');
+  assert.equal(geminiProxy('USD/KRW').asset_class, 'Asia FX'); assert.equal(geminiProxy('AUD/USD').asset_class, 'G10 FX');
+  // the old first-capitalised-word guess is gone
+  assert.equal(px('WTI'), 'CL=F'); assert.notEqual(px('US 10Y Note'), 'US'); assert.equal(px('ZZQQ'), null); assert.equal(px('Some Fund (ETF)'), null);
+  // rates: the wording and the card's level must agree; no Yahoo series -> unmapped
+  assert.equal(px('US 10Y Note', 110.5), 'ZN=F'); assert.equal(px('UST 10Y yield', 4.2), '^TNX'); assert.equal(px('UST 10Y', 4.2), '^TNX');
+  assert.equal(px('UST 30Y yield', 4.6), '^TYX'); assert.equal(px('UST 5Y Note Fut', 108), 'ZF=F');
+  assert.equal(px('US 10Y Note', 4.2), null); assert.equal(px('UST 10Y'), null); assert.equal(px('UST 2Y yield', 3.9), null);
+  assert.equal(geminiProxy('JGB 10Y yield', 1.9).unmapped, true); assert.equal(px('Bund Fut', 130), null);
+  // a name inside another instrument is not that instrument
+  assert.equal(px('Gold Miners'), null); assert.equal(px('SPX put spread'), null); assert.equal(px('XAU/USD'), null);
+});
+
+test('A4: a pending or resting card is pending with no fill; an OPEN word first keeps it open', () => {
+  const lv = 'Entry 100.00 · Stop 98.00 · Target 104.00';
+  for (const w of ['PENDING', 'RESTING LIMIT', 'NOT FILLED', 'LIMIT AT 100.00']) {
+    const [t] = parseGeminiTrades(`P70 Long USD/XYZ Spot (1.0R) ${lv} · ${w}`, '2026-12-03');
+    assert.equal(t.status, 'pending', w); assert.equal(t.filled, null, w); assert.equal(t.meta.filled_basis, null, w);
+  }
+  const [o] = parseGeminiTrades(`P71 Long USD/XYZ Spot (1.0R) ${lv} · OPEN — HOLD · add-on RESTING LIMIT below`, '2026-12-03');
+  assert.equal(o.status, 'open'); assert.equal(o.filled, '2026-12-03');
+  // the later edition prints it OPEN: open, filled on that edition's date
+  const [p] = parseGeminiTrades(`P70 Long USD/XYZ Spot (1.0R) ${lv} · OPEN — NEW`, '2026-12-04');
+  assert.equal(p.status, 'open'); assert.equal(p.filled, '2026-12-04');
+  // lower-case prose ("pending the meeting") is not a status
+  const [q] = parseGeminiTrades(`P72 Long USD/XYZ Spot (1.0R) ${lv} · WHY: made-up, pending the meeting · OPEN — NEW`);
+  assert.equal(q.status, 'open');
+});
+
+test('A5: a middot straight after the instrument, with no size in brackets, is still a card', () => {
+  const [t] = parseGeminiTrades('P73 · LONG EUR/USD Spot · Entry 1.0800 · Stop 1.0700 · Target 1.1000');
+  assert.equal(t.pid, 'P73'); assert.equal(t.proxy, 'EURUSD=X'); assert.equal(t.entry, 1.08); assert.equal(t.stop, 1.07); assert.equal(t.target, 1.1);
+});
+
+test('A6: rr is |target - entry| / |entry - stop| on the printed levels; null without a target', () => {
+  const [t] = parseGeminiTrades('P74 · LONG EUR/USD Spot · Entry 1.0800 · Stop 1.0700 · Target 1.1000');
+  assert.equal(t.rr, 2);
+  const [f] = parseGeminiTrades('S22: Long USD/XYZ 3M NDF (0.5R) Entry: 100.00 (Spot ref 99.00) | Fri wStop: 96.00 | Target: 110.00 | HOLD');
+  assert.equal(f.rr, 2.5); assert.equal(f.entry, 99);
+  const [n] = parseGeminiTrades('P75 Long USD/XYZ Spot Entry 100.00 | Stop 98.00 | OPEN');
+  assert.equal(n.rr, null);
+});
+
+test('A7: a card printed closed says on what basis and carries no result', () => {
+  const [c] = parseGeminiTrades('P76 Long USD/XYZ (0.5R) Entry 1.3000 | Stop 1.2900 | Target 1.3200 | CLOSED — TIME-STOP EXECUTED', '2026-12-03');
+  assert.equal(c.status, 'closed-view'); assert.match(String(c.meta.close_basis), /no exit price/);
+  assert.equal('result_r' in c, false);
+  const [o] = parseGeminiTrades('P77 Long USD/XYZ (0.5R) Entry 1.3000 | Stop 1.2900 | Target 1.3200 | OPEN');
+  assert.equal(o.meta.close_basis, null);
 });

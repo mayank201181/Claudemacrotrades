@@ -440,9 +440,19 @@ export function parseTradeBook(docText: string): TradeBook {
         const toks = l.slice(5).split(/\s+·\s+/).map((t) => t.trim());
         cur.status = toks[0];
         const free: string[] = [];
+        // The card's size (R31 item 3 "META size", R45: 1 at full edge, 0.5 at a thin edge or under the book brake),
+        // as a number under meta.size; null when the card prints none. Every stored R stays per unit: nothing reads
+        // this yet (9 Dec 2026 review; the token used to be dropped).
+        (cur.meta as Record<string, unknown>).size = null;
         for (const t of toks.slice(1)) {
           const sp = t.indexOf(' ');
           const k = sp > 0 ? t.slice(0, sp) : t;
+          if (k === 'size') {
+            const v = sp > 0 ? t.slice(sp + 1).trim().match(/^(\d+(?:\.\d+)?)\s*R?(?![\w.%])/i) : null;
+            const n = v ? Number(v[1]) : NaN;
+            if (Number.isFinite(n) && n > 0) (cur.meta as Record<string, unknown>).size = n;
+            continue;
+          }
           if (META_KEYS.has(k) && sp > 0) cur.meta[k] = t.slice(sp + 1).trim();
           else free.push(t);
         }

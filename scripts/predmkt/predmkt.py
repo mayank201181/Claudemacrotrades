@@ -83,17 +83,44 @@ def bucket(text):
     return "Other macro"
 
 
-def pm_price(m):
+def pm_quote(m):
+    """-> (price, wide). wide: bid and ask are more than 10c apart, so the price is the last trade, not a mid."""
     bid, ask = f(m.get("bestBid")), f(m.get("bestAsk"))
     if bid is not None and ask is not None and 0 < ask - bid <= 0.10:
-        return (bid + ask) / 2
+        return (bid + ask) / 2, False
+    wide = bid is not None and ask is not None and ask - bid > 0.10
     lt = f(m.get("lastTradePrice"))
     if lt is not None and lt > 0:
-        return lt
+        return lt, wide
     try:
-        return float(json.loads(m.get("outcomePrices") or "[]")[0])
+        return float(json.loads(m.get("outcomePrices") or "[]")[0]), wide
     except (ValueError, IndexError, TypeError):
-        return None
+        return None, wide
+
+
+def pm_price(m):
+    return pm_quote(m)[0]
+
+
+def past(end, now_iso=None):
+    """True when a sub-market's end date or time is already behind us (a date alone counts through its own day)."""
+    now_iso = now_iso or NOW_ISO
+    end = (end or "").strip()
+    if not end:
+        return False
+    return end < now_iso if len(end) > 10 else end < now_iso[:10]
+
+
+def kalshi_quote(m):
+    """-> (price, wide), as pm_quote."""
+    bid, ask, last = f(m.get("yes_bid_dollars")), f(m.get("yes_ask_dollars")), f(m.get("last_price_dollars"))
+    if bid is not None and ask and ask - bid <= 0.10:
+        return (bid + ask) / 2, False
+    return last, bool(bid is not None and ask and ask - bid > 0.10)
+
+
+def tag(o):
+    return " (last, wide)" if o.get("wide") else ""
 
 
 def polymarket():
@@ -115,11 +142,13 @@ def polymarket():
             for m in e.get("markets") or []:
                 if m.get("closed") or not m.get("active", True):
                     continue
-                p = pm_price(m)
+                if past(m.get("endDate")):  # a dated sub-market whose day is over, still listed as open
+                    continue
+                p, wide = pm_quote(m)
                 if p is None:
                     continue
                 label = m.get("groupItemTitle") or m.get("question") or ""
-                outs.append({"label": label.strip(), "p": p, "d1": f(m.get("oneDayPriceChange")),
+                outs.append({"label": label.strip(), "p": p, "wide": wide, "d1": f(m.get("oneDayPriceChange")),
                              "d7": f(m.get("oneWeekPriceChange")), "end": (m.get("endDate") or "")[:10],
                              "id": f"pm:{m.get('id')}"})
             if not outs:
@@ -149,13 +178,13 @@ def kalshi():
             for m in ms:
                 if (m.get("close_time") or "9") < NOW_ISO:  # already past its close, not yet settled
                     continue
-                bid, ask, last = f(m.get("yes_bid_dollars")), f(m.get("yes_ask_dollars")), f(m.get("last_price_dollars"))
-                p = (bid + ask) / 2 if bid is not None and ask and ask - bid <= 0.10 else last
+                last = f(m.get("last_price_dollars"))
+                p, wide = kalshi_quote(m)
                 if p is None:
                     continue
                 prev = f(m.get("previous_price_dollars"))
                 outs.append({"label": (m.get("yes_sub_title") or m.get("subtitle") or m["ticker"]).strip(),
-                             "p": p, "d1": (p - prev) if prev is not None and last else None, "d7": None,
+                             "p": p, "wide": wide, "d1": (p - prev) if prev is not None and last else None, "d7": None,
                              "strike": f(m.get("floor_strike")), "type": m.get("strike_type"),
                              "end": (m.get("close_time") or "")[:10], "id": f"k:{m['ticker']}"})
             if not outs:
@@ -271,12 +300,12 @@ def render(rows, stamp):
                     head += f", IQR {r['iqr']:.2f}" + (f", 10-90 width {r['w1090']:.2f}" if r.get("w1090") is not None else "")
                 if r.get("prints"):
                     head += " | print odds " + " · ".join(f"{lab} {pct(p)}" for lab, p in r["prints"] if p >= 0.03)
-                body = "; ".join(f">{num(o['strike'])} {pct(o['p'])}{(' ' + chg(o['d1'])) if chg(o['d1']) else ''}"
+                body = "; ".join(f">{num(o['strike'])} {pct(o['p'])}{tag(o)}{(' ' + chg(o['d1'])) if chg(o['d1']) else ''}"
                                  for o in live[:8])
             else:
                 live = [o for i, o in enumerate(r["outcomes"]) if i == 0 or 0.03 <= o["p"] <= 0.97][:6]
                 single = len(r["outcomes"]) == 1
-                body = "; ".join(("YES" if single else o['label'][:60]) + f" {pct(o['p'])}" + moves(o) for o in live)
+                body = "; ".join(("YES" if single else o['label'][:60]) + f" {pct(o['p'])}{tag(o)}" + moves(o) for o in live)
             lines.append(head + (": " + body if body else ""))
         lines.append("")
     return "\n".join(lines)

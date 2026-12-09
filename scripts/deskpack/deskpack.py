@@ -41,6 +41,25 @@ def age_days(iso, today):
         return None
 
 
+def fresh_label(iso, today):
+    """FRESH only when as_of is the previous weekday or later (owner rule, 6 Dec 2026); otherwise how many weekdays
+    behind that it is. The old test (up to 3 calendar days) called a Monday file FRESH on Thursday."""
+    try:
+        d = dt.date.fromisoformat(str(iso)[:10])
+    except Exception:
+        return "STALE (no as-of date)"
+    exp = today - dt.timedelta(days=1)
+    while exp.weekday() >= 5:
+        exp -= dt.timedelta(days=1)
+    if d >= exp:
+        return "FRESH"
+    n = 0
+    while d < exp:
+        d += dt.timedelta(days=1)
+        n += d.weekday() < 5
+    return f"STALE by {n} weekday{'s' if n != 1 else ''}"
+
+
 def fmt(x, nd=2):
     if x is None:
         return "n/a"
@@ -140,8 +159,7 @@ def vol(today, out, index):
         out.append(f"VOL: unavailable ({type(e).__name__})")
         index.append("vol-data/brief.json: FAILED")
         return
-    a = age_days(v.get("as_of"), today)
-    index.append(f"vol-data/brief.json: as of {v.get('as_of')} ({'FRESH' if a is not None and a <= 3 else 'STALE'})")
+    index.append(f"vol-data/brief.json: as of {v.get('as_of')} ({fresh_label(v.get('as_of'), today)})")
     out.append("Only rankings over at least 60 prior observations. Percentiles are the asset's own history; IV from DTCC "
                "or the listed index, RV realised. Use beside the pricer and R18 twins; never a trade by itself.")
     for key, title in (("iv_high", "IV HIGH"), ("iv_low", "IV LOW"), ("iv_rv_high", "IV/RV RICH"), ("iv_rv_low", "IV/RV CHEAP")):
@@ -156,8 +174,7 @@ def vol(today, out, index):
 def freshness(path, label, today, index, out, note):
     try:
         d = get(path)
-        a = age_days(d.get("as_of"), today)
-        index.append(f"{path}: as of {d.get('as_of')} ({'FRESH' if a is not None and a <= 3 else 'STALE'})")
+        index.append(f"{path}: as of {d.get('as_of')} ({fresh_label(d.get('as_of'), today)})")
         out.append(f"{label}: as of {d.get('as_of')}. {note}")
     except Exception as e:
         index.append(f"{path}: FAILED ({type(e).__name__})")

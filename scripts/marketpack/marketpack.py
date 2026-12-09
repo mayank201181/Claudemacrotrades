@@ -80,7 +80,8 @@ ASSETS = [
 ]
 
 
-def yahoo_chart(sym, rng="1y", interval="1d"):
+def yahoo_chart(sym, rng="1y", interval="1d", raw=False):
+    """-> (meta, rows). raw=True keeps rows whose close is null (close None) so a caller can see a gap."""
     path = (f"/v8/finance/chart/{urllib.parse.quote(sym)}?range={rng}&interval={interval}&includePrePost=false")
     try:
         j = json.loads(get("https://query1.finance.yahoo.com" + path))
@@ -92,6 +93,8 @@ def yahoo_chart(sym, rng="1y", interval="1d"):
     rows = []
     for t, o, h, l, c, v in zip(res.get("timestamp", []), q["open"], q["high"], q["low"], q["close"], q["volume"]):
         if c is None:
+            if raw:
+                rows.append((t, o, h, l, None, v or 0))
             continue
         rows.append((t, o if o is not None else c, h if h is not None else c, l if l is not None else c, c, v or 0))
     return meta, rows
@@ -192,47 +195,347 @@ def fmt_level(x):
     return f"{x:,.{d}f}"
 
 
+# ---- section A session construction (9 Dec 2026 audit: fixes 1-5; tests in test_marketpack_sessions.py)
+NY = ZoneInfo("America/New_York")
+A_FUT = {"UST2 fut": "ZT", "UST10 fut": "ZN", "Brent": "BZ", "WTI": "CL", "HenryHub": "NG", "HeatOil": "HO",
+         "Gold": "GC", "Silver": "SI", "Copper": "HG"}  # section A label -> futures root (contract picked as in B)
+A_FUT_EXTRA = {"HO": ("NYM", "FGHJKMNQUVXZ")}  # roots in A that section B does not carry
+FXNY = {}       # label -> {NY session date: 17:00 New York close}, filled by section A, read by section I
+A_CHECK = []    # (label, kind, symbol, basis, last date, previous date, 1d) for the self-check
+FUT_Q = {}      # futures quotes fetched once (sections A and B share them)
+SELF_TOL = {"px": 0.03, "yld": 0.3}  # self-check tolerance: % points for prices, bp for yields
+
+
+def _tz(meta):
+    try:
+        return ZoneInfo(meta.get("exchangeTimezoneName") or "UTC")
+    except Exception:  # noqa: BLE001
+        return dt.timezone.utc
+
+
+def prev_weekday(d):
+    d -= dt.timedelta(days=1)
+    while d.weekday() >= 5:
+        d -= dt.timedelta(days=1)
+    return d
+
+
+def weekdays_between(a, b):
+    """Number of weekdays after a, up to and including b (0 when b <= a)."""
+    n, d = 0, a
+    while d < b:
+        d += dt.timedelta(days=1)
+        n += d.weekday() < 5
+    return n
+
+
+def _ny_cut(d):
+    return dt.datetime(d.year, d.month, d.day, 17, tzinfo=NY).timestamp()
+
+
+def expected_session(now_ts, tz, ny_cut=False, end_ts=None):
+    """The session date a row should be showing: the previous weekday in the venue's time zone, or, for series on the
+    17:00 New York clock (FX, CME futures), the latest weekday whose 17:00 New York has passed. Holidays are not
+    known here, so an older bar is labelled 'stale by N d', never guessed away."""
+    if ny_cut:
+        d = dt.datetime.fromtimestamp(now_ts, NY).date()
+        while d.weekday() >= 5 or _ny_cut(d) > now_ts:
+            d -= dt.timedelta(days=1)
+        return d
+    today = dt.datetime.fromtimestamp(now_ts, tz).date()
+    if end_ts and end_ts <= now_ts and dt.datetime.fromtimestamp(end_ts, tz).date() == today and today.weekday() < 5:
+        return today  # today's regular session has already ended (end_ts: Yahoo's currentTradingPeriod)
+    return prev_weekday(today)
+
+
+def session_bars(meta, raw, now_ts, ny_cut=False, keep_live=False):
+    """Yahoo daily rows, nulls included -> (dates, rows, info) holding COMPLETED sessions only, keyed by the session
+    date in the exchange's own time zone.
+
+    Why (bug of 8 and 9 Dec 2026, Asian indices' 1d was a two-session move): the old code dropped every null-close row
+    and then overwrote the last remaining close with the live quote. Before the next open Yahoo can serve the latest
+    session without a usable bar (a null placeholder, or no row yet) while meta.regularMarketPrice already holds that
+    session's close; the overwrite then replaced the session BEFORE it, so 1d printed close(D) / close(D-2).
+    Here: rows sharing a session date are merged (Yahoo sends a null placeholder plus a live row); a trailing null
+    is dropped and the quote, when dated after the last bar, is APPENDED as its own session; an interior null is
+    reported in info['gaps'], never skipped silently; a session still trading is taken out (info['forming'])
+    unless keep_live (24-hour markets)."""
+    tz = _tz(meta)
+    by, nulls = {}, set()
+    for t, o, h, l, c, v in raw:
+        d = dt.datetime.fromtimestamp(t, tz).date()
+        if c is None or c != c:
+            nulls.add(d)
+            continue
+        o, h, l = (o if o is not None else c), (h if h is not None else c), (l if l is not None else c)
+        b = by.get(d)
+        by[d] = (t, o, h, l, c, v or 0) if b is None else (b[0], b[1], max(b[2], h), min(b[3], l), c, max(b[5], v or 0))
+    nulls -= set(by)
+    info = {"gaps": [], "forming": None, "appended": False, "trailing_null": None, "tz": tz}
+    last = max(by) if by else None
+    recent = sorted(by)[-23:][0] if by else None  # only a gap inside the printed windows (1d, 1w, 1m) matters
+    for d in sorted(nulls):
+        if last is None or d > last:
+            info["trailing_null"] = d
+        elif d.weekday() < 5 and d > recent:  # Yahoo also sends null rows for weekends and old holidays
+            info["gaps"].append(d)
+    px, qt = meta.get("regularMarketPrice"), meta.get("regularMarketTime")
+    if px is not None and qt and last is not None:
+        qd = dt.datetime.fromtimestamp(qt, tz).date()
+        if qd > last:
+            by[qd] = (qt, px, px, px, px, 0)
+            info["appended"] = True
+    dates = sorted(by)
+    if dates:
+        d = dates[-1]
+        if ny_cut:
+            forming = _ny_cut(d) > now_ts
+        else:
+            reg = (meta.get("currentTradingPeriod") or {}).get("regular") or {}
+            end = reg.get("end")
+            if end and dt.datetime.fromtimestamp(end, tz).date() == d:
+                forming = now_ts < end
+            else:  # no session clock for this bar: forming only if it is today's and the quote is still ticking
+                forming = d >= dt.datetime.fromtimestamp(now_ts, tz).date() and bool(qt) and now_ts - qt < 1800
+        if forming and not keep_live:
+            info["forming"] = (d, by[d][4], by[d][0])
+            dates = dates[:-1]
+        elif forming:
+            info["live_bar"] = d
+    return dates, [by[d] for d in dates], info
+
+
+def fx_ny_sessions(rows, now_ts):
+    """Hourly Yahoo FX rows -> (dates, rows, forming) of 17:00 New York sessions (owner's convention, 6 Dec 2026: FX
+    closes at 17:00 New York everywhere). A bar belongs to the session that ends at the next 17:00 New York; Sunday
+    evening trading belongs to Monday. Only sessions whose 17:00 has passed are returned; the one still trading comes
+    back separately as (date, last price)."""
+    by = {}
+    for t, o, h, l, c, v in rows:
+        if c is None or c != c or c <= 0:
+            continue
+        d = (dt.datetime.fromtimestamp(t, NY) + dt.timedelta(hours=7)).date()
+        if d.weekday() == 5:
+            continue
+        if d.weekday() == 6:
+            d += dt.timedelta(days=1)
+        o, h, l = (o if o is not None else c), (h if h is not None else c), (l if l is not None else c)
+        b = by.get(d)
+        by[d] = [o, h, l, c] if b is None else [b[0], max(b[1], h), min(b[2], l), c]
+    done = [d for d in sorted(by) if _ny_cut(d) <= now_ts]
+    live = [d for d in sorted(by) if _ny_cut(d) > now_ts]
+    out = [(int(_ny_cut(d)), by[d][0], by[d][1], by[d][2], by[d][3], 0) for d in done]
+    return done, out, ((live[-1], by[live[-1]][3]) if live else None)
+
+
+def fx_london_shift(rows):
+    """Fallback when hourly bars are missing: Yahoo's completed FX daily bar is a 00:00 London snapshot, so session
+    D's close is the open of the bar after D (see _bars). The live bar is left out."""
+    ldn = ZoneInfo("Europe/London")
+    days = [dt.datetime.fromtimestamp(r[0], ldn).date() for r in rows]
+    out = [(rows[i][0], rows[i][1], max(rows[i][2], rows[i + 1][1]), min(rows[i][3], rows[i + 1][1]), rows[i + 1][1], 0)
+           for i in range(len(rows) - 1)]
+    return days[:-1], out
+
+
+def fut_quotes():
+    """Quotes for every candidate contract, fetched once (None when Yahoo refuses; A then keeps the continuous series)."""
+    if "q" not in FUT_Q:
+        syms = [s for root, suf, mo, _ in ROOTS for s in candidates(root, suf, mo)]
+        syms += [s for root, (suf, mo) in A_FUT_EXTRA.items() for s in candidates(root, suf, mo)]
+        try:
+            FUT_Q["q"] = yahoo_quotes(syms)
+        except Exception:  # noqa: BLE001
+            FUT_Q["q"] = None
+    return FUT_Q["q"]
+
+
+def fut_contract(root):
+    """The most-held contract of a root, the same pick as section B; None when it cannot be told."""
+    q = fut_quotes()
+    if not q:
+        return None
+    spec = {r: (suf, mo) for r, suf, mo, _ in ROOTS}
+    spec.update(A_FUT_EXTRA)
+    if root not in spec:
+        return None
+    cands = [q.get(s) for s in candidates(root, *spec[root])]
+    cands = [c for c in cands if c and c.get("openInterest")]
+    return max(cands, key=lambda x: x.get("openInterest") or 0)["symbol"] if cands else None
+
+
+def mask_gaps(st, dates, gaps):
+    """A null bar between the last two sessions (a holiday or a bar Yahoo has not filled: not knowable here) makes
+    '1d' a two-session move, so 1d prints n/a and the move goes into the flags under its true dates."""
+    if len(dates) > 1 and any(g > dates[-2] for g in gaps):
+        st["flags"].insert(0, f"1d n/a: {fmt(st['d1'], 2)} is the move since {dates[-2].isoformat()}")
+        st["d1"] = st["z1"] = float("nan")
+
+
+def a_series(label, sym, kind, now_ts):
+    """One section A row's completed-session series -> dict(dates, rows, flags, basis, symbol, live, name) or None."""
+    flags, live, name = [], None, label
+    if sym.endswith("=X"):
+        meta, hr = yahoo_chart(sym, rng="2y", interval="60m")
+        dates, rows, forming = fx_ny_sessions(hr, now_ts)
+        basis = "fx60"
+        if len(dates) < 60:  # hourly history missing: the documented daily-bar shift, flagged
+            meta, raw = yahoo_chart(sym)
+            dates, rows = fx_london_shift(raw)
+            basis, forming = "fxday", None
+            flags.append("00:00 London basis (no hourly bars)")
+        gaps, ny_cut = [], True
+        px, qt = meta.get("regularMarketPrice"), meta.get("regularMarketTime")
+        if px is not None and qt and dates and qt > _ny_cut(dates[-1]):
+            live = (px, qt)
+    else:
+        fut = sym.endswith("=F")
+        use = sym
+        if fut:
+            con = fut_contract(A_FUT.get(label, ""))
+            if con:
+                use = con
+        meta, raw = yahoo_chart(use, raw=True)
+        dates, rows, info = session_bars(meta, raw, now_ts, ny_cut=fut, keep_live=sym.endswith("-USD"))
+        if fut and use != sym and len(dates) < 30:  # a contract too young for the statistics
+            use = sym
+            meta, raw = yahoo_chart(use, raw=True)
+            dates, rows, info = session_bars(meta, raw, now_ts, ny_cut=True)
+        if fut and use != sym:
+            name = f"{label} ({use.split('.')[0]})"
+        elif fut:
+            flags.append("continuous series, contract not identified: moves may span a roll")
+        basis, gaps, ny_cut = ("fut" if fut else "day"), info["gaps"], fut
+        sym = use
+        if info["forming"]:
+            live = (info["forming"][1], meta.get("regularMarketTime") or info["forming"][2])
+        if info.get("live_bar"):
+            flags.append("live bar (24h market)")
+        for g in gaps:
+            flags.append(f"BAR GAP {g.isoformat()} (null bar: holiday or missing; 1w/1m count sessions)")
+    if not dates:
+        return None
+    exp = expected_session(now_ts, _tz(meta), ny_cut, ((meta.get("currentTradingPeriod") or {}).get("regular") or {}).get("end"))
+    if dates[-1] < exp:
+        flags.insert(0, f"stale by {weekdays_between(dates[-1], exp)} d (last bar {dates[-1].isoformat()}; holiday or late data)")
+    if len(dates) > 1 and dates[-2] != prev_weekday(dates[-1]) and not sym.endswith("-USD"):
+        flags.append(f"1d vs {dates[-2].isoformat()} (no bar between: holiday or missing)")
+    if kind == "yld" and len(rows) > 1 and rows[-1][4] == rows[-2][4]:
+        flags.append("UNCHANGED BAR, check")
+    return dict(dates=dates, rows=rows, flags=flags, basis=basis, symbol=sym, live=live, name=name, gaps=gaps,
+                qt=meta.get("regularMarketTime"))
+
+
 def section_a():
     out, ok, bad = [], 0, []
-    out.append("## A. PRICE ACTION (Yahoo Finance, delayed; daily bars, last = latest quote)")
-    out.append("Columns: asset | last | quote time SGT | 1d | 1w | 1m (moves in %, yields in bp; [sigma] = move / "
+    now_ts = NOW.timestamp()
+    out.append("## A. PRICE ACTION (Yahoo Finance, delayed; completed sessions only: last = close of the last completed "
+               "session, FX at 17:00 New York from hourly bars, futures on the contract section B picks)")
+    out.append("Columns: asset | last close | close time SGT | 1d | 1w | 1m (moves in %, yields in bp; [sigma] = move / "
                "daily sigma(60d) x sqrt(days)) | trend vs MA50/MA200 | ext = (last - MA20)/ATR20 | z10 | run "
-               "(+up/-down closes of last 10) | rv10/rv60 | flags")
+               "(+up/-down closes of last 10) | rv10/rv60 | flags (stale by N d = the last bar is older than the "
+               "previous weekday; live = a quote after that close, not in the moves)")
     for label, sym, kind in ASSETS:
         try:
-            st, used = None, None
+            st, used, s = None, None, None
             for alt in sym.split("|"):  # Yahoo sometimes serves a single bar for a symbol; fall back
-                meta, rows = yahoo_chart(alt)
-                px = meta.get("regularMarketPrice")
-                st = price_stats(kind, rows, px)
+                s = a_series(label, alt, kind, now_ts)
+                st = price_stats(kind, s["rows"], None) if s else None
                 if st:
                     used = alt; break
             if not st:
                 bad.append(label); continue
+            st["flags"] = s["flags"] + st["flags"]
+            mask_gaps(st, s["dates"], s["gaps"])
             if used != sym.split("|")[0]:
                 st["flags"].insert(0, f"bars from {used}")
-            t = meta.get("regularMarketTime")
-            ts = dt.datetime.fromtimestamp(t, SGT).strftime("%d %b %H:%M") if t else "n/a"
-            if t and (NOW.timestamp() - t) > 4 * 86400:
-                st["flags"].insert(0, "STALE QUOTE")
+            t = s["rows"][-1][0]
+            if s["basis"] in ("fx60", "fxday", "fut"):
+                ts = dt.datetime.fromtimestamp(_ny_cut(s["dates"][-1]), SGT).strftime("%d %b %H:%M")
+            elif any(x.startswith("live bar") for x in s["flags"]) and s.get("qt"):
+                ts = dt.datetime.fromtimestamp(s["qt"], SGT).strftime("%d %b %H:%M")
+            else:
+                ts = s["dates"][-1].strftime("%d %b") + " close"
+            if s["live"]:
+                st["flags"].append(f"live {fmt_level(s['live'][0])} at {dt.datetime.fromtimestamp(s['live'][1], SGT):%d %b %H:%M} SGT")
             u = "bp" if kind == "yld" else "%"
             d = 1 if kind == "yld" else 2
             out.append(" | ".join([
-                label, fmt_level(st["last"]), ts,
+                s["name"], fmt_level(st["last"]), ts,
                 f"1d {fmt(st['d1'], d)}{u} [{fmt(st['z1'], 1)}]",
                 f"1w {fmt(st['w1'], d)}{u} [{fmt(st['z5'], 1)}]",
                 f"1m {fmt(st['m1'], d)}{u} [{fmt(st['z21'], 1)}]",
                 st["trend"], f"ext {fmt(st['ext'], 1)}", f"z10 {fmt(st['z10'], 1)}", f"run {st['run']:+d}",
                 f"rv {fmt(st['rvr'], 2, False)}", ", ".join(st["flags"]) or "-"]))
-            SPOT[label] = st["last"]
-            BARS[label] = rows
+            SPOT[label] = s["live"][0] if s["live"] else st["last"]
+            if s["basis"] in ("fx60", "fxday"):
+                FXNY[label] = {dd.isoformat(): r[4] for dd, r in zip(s["dates"], s["rows"])}
+            else:
+                BARS[label] = s["rows"]
             RVOL[label] = st["rv20"]
+            if not any(x.startswith("live bar") for x in s["flags"]):  # a bar still trading moves between two fetches
+                A_CHECK.append((label, kind, s["symbol"], s["basis"], s["dates"][-1],
+                                s["dates"][-2], st["d1"], s["rows"][-1][4], s["rows"][-2][4]))
             ok += 1
         except Exception as e:  # noqa: BLE001
             bad.append(f"{label} ({type(e).__name__})")
         time.sleep(0.15)
     out.append(f"A status: {ok}/{len(ASSETS)} assets" + (f" · failed: {', '.join(bad)}" if bad else ""))
     return out, ok
+
+
+def recheck_1d(kind, basis, meta, raw, now_ts, last_date):
+    """The self-check's own short path to a 1d move: closes keyed by session date from a second fetch (range=5d), the
+    two most recent at or before the row's last session. -> (1d, last date, previous date) or None."""
+    if basis in ("fx60", "fxday"):
+        dates, rows, _ = fx_ny_sessions(raw, now_ts)
+        closes = {d: r[4] for d, r in zip(dates, rows)}
+    else:
+        tz, closes = _tz(meta), {}
+        for t, o, h, l, c, v in raw:
+            if c is not None and c == c:
+                closes[dt.datetime.fromtimestamp(t, tz).date()] = c
+        px, qt = meta.get("regularMarketPrice"), meta.get("regularMarketTime")
+        if px is not None and qt and closes and dt.datetime.fromtimestamp(qt, tz).date() > max(closes):
+            closes[dt.datetime.fromtimestamp(qt, tz).date()] = px
+    ds = [d for d in sorted(closes) if d <= last_date]
+    if len(ds) < 2:
+        return None
+    a, b = closes[ds[-1]], closes[ds[-2]]
+    return ((a - b) * 100 if kind == "yld" else (a / b - 1) * 100), ds[-1], ds[-2]
+
+
+def self_check(fetch=None, now_ts=None):
+    """Recompute every section A row's 1d from an independent 5-day fetch; -> (FAIL lines, rows checked). Never raises."""
+    now_ts = now_ts or NOW.timestamp()
+
+    def one(item):
+        label, kind, sym, basis, d_last, d_prev, d1 = item[:7]
+        try:
+            if basis == "fxday":
+                return None  # the fallback basis has no second path
+            meta, raw = (fetch or yahoo_chart)(sym, rng="5d", interval="60m" if basis == "fx60" else "1d", raw=True)
+            r = recheck_1d(kind, basis, meta, raw, now_ts, d_last)
+            if r is None:
+                return f"SELF-CHECK FAIL {label}: the 5-day fetch has fewer than two closes up to {d_last}"
+            v, a, b = r
+            u = "bp" if kind == "yld" else "%"
+            if (a, b) != (d_last, d_prev):
+                if d1 != d1 and b != d_prev:
+                    return None  # the row already prints n/a for a flagged BAR GAP
+                return (f"SELF-CHECK FAIL {label}: row measures {d_last} vs {d_prev}, the 5-day fetch has {a} vs {b} "
+                        f"(1d {fmt(d1, 2)}{u} vs {fmt(v, 2)}{u})")
+            if d1 != d1 or abs(v - d1) > SELF_TOL[kind]:
+                return f"SELF-CHECK FAIL {label}: 1d {fmt(d1, 2)}{u} in the row, {fmt(v, 2)}{u} from the 5-day fetch ({a} vs {b})"
+            return ""
+        except Exception as e:  # noqa: BLE001
+            return f"SELF-CHECK n/a {label}: second fetch failed ({type(e).__name__})"
+    try:
+        with concurrent.futures.ThreadPoolExecutor(4) as ex:
+            res = [r for r in ex.map(one, list(A_CHECK)) if r is not None]
+    except Exception as e:  # noqa: BLE001
+        return [f"SELF-CHECK n/a: {type(e).__name__}"], 0
+    return [r for r in res if r], len(res)
 
 
 # ---------------------------------------------------------------- B. futures participation
@@ -293,7 +596,7 @@ def section_b(outdir):
         for wait in (0, 30, 60):  # Yahoo 429s this batch call now and then; it clears within a minute
             time.sleep(wait)
             try:
-                quotes = yahoo_quotes(allsyms)
+                quotes = FUT_Q.get("q") or yahoo_quotes(allsyms)  # section A may already hold them
                 break
             except Exception as e2:  # noqa: BLE001
                 err = e2
@@ -1421,6 +1724,8 @@ def _ffill_diff(us, o2):
 
 
 def _bars(label, sym):
+    if sym.endswith("=X") and FXNY.get(label):
+        return dict(FXNY[label])  # section A's 17:00 New York closes (hourly bars), so A and I measure the same move
     rows = BARS.get(label)
     if not rows:
         _, rows = yahoo_chart(sym)
@@ -2259,7 +2564,7 @@ def section_j(outdir):
 
 # ---------------------------------------------------------------- assemble
 HOW_TO = """HOW TO USE (Macro Takeaways; part of STEP 2 item 1, added 1 Nov 2026 at Mayank's request; this file is data from a pre-run script, its numbers carry their sources)
-1. TAPE: take the TAPE strip levels from section A with the quote times printed there; web-search only a level that is missing here or flagged STALE QUOTE (a closed market's last close is not stale). Reconcile source-quoted levels against A as before.
+1. TAPE: take the TAPE strip levels from section A with the quote times printed there; web-search only a level that is missing here or flagged "stale by N d" or SELF-CHECK FAIL (a closed market's last close is not stale). Reconcile source-quoted levels against A as before.
 2. PRICE ACTION: every theme and every trade card names its main proxy's line from A in one clause: trend (vs MA50/MA200), the 1w move in sigma, ext, and any flag, e.g. "price: above 50/200, 1w +1.8 sigma, ext +1.9, 20d HIGH". A BUILD-UP flag is the trade_book_spec washout screen's test on the same bars; price alone is never crowding.
 3. POSITIONING BUILD-UP: undo Drive's backslash escapes in the section C query (\\_ to _, \\* to *, and so on: the query itself has no backslash), then run it with execute_sql (project diiwqbxyhtgvozhncoef) in the same pass as R02. In each theme's Positioning line cite the series for its market whose 4-week change |d4| is 25 points or more, as "<series>: 3y pct <pct> (4w <d4>)". A build-up is not an extreme: R02 alone decides HARD POSITIONING and R09's crowd field.
 4. PARTICIPATION: from section B cite, in the Positioning line of a theme or on a card whose proxy is one of these futures, the price/OI read and volume vs its 20-day average. A move on falling OI (short covering, long liquidation) is weaker evidence of conviction than one on rising OI.
@@ -2315,6 +2620,11 @@ def main():
             f"B {status.get('B', 0)} futures · D {status.get('D') or 'n/a'} · E {status.get('E', 0)} headlines · F {status.get('F', 0)} short names · G {status.get('G') or 'n/a'} · H {status.get('H') or 'n/a'} · I {status.get('I') or 'n/a'} · J {status.get('J') or 'n/a'}",
             "Sources: Yahoo Finance (delayed quotes and daily bars), DTCC public swap data (CFTC FX), public RSS, QuiVad (JFSA/ASIC short registers), fundamentals pack (IMF, OECD, Eurostat, BIS, FRED; weekly), FRED daily (HY OAS, Fed target, EFFR), US Treasury, ECB and Japan MOF 2y yields, CFTC TFF; Asia rates from Japan MOF, Bank of Korea ECOS, ChinaMoney, Trading Economics, DTCC rates prints, BOJ/RBI/ING RSS and Google News. "
             "Built by scripts/marketpack/marketpack.py in mayank201181/Claudemacrotrades.", "", HOW_TO]
+    if "A" not in skip:  # fix 5: every 1d in A against an independent 5-day fetch; failures go to the top of the pack
+        fails, n = self_check()
+        head[2:2] = fails
+        parts[1:1] = [f"A self-check: {n - len([x for x in fails if 'FAIL' in x])}/{n} rows' 1d agree with an independent 5-day fetch"
+                      + (f" · {len(fails)} line(s) at the top of the pack" if fails else "")]
     text = "\n".join(head + parts) + "\n"
     path = os.path.join(a.out, "market_pack_latest.md")
     with open(path, "w") as f:

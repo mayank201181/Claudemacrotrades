@@ -8,7 +8,7 @@ import { stripTags } from './parse.ts';
 export interface GeminiTrade {
   pid: string; title: string; status: string; direction: number; tclass: string; asset_class: string | null;
   proxy: string | null; opened: string | null; filled: string | null; entry: number | null; ref: number | null;
-  stop: number | null; target: number | null; structure: string; meta: Record<string, unknown>;
+  stop: number | null; target: number | null; rr: number | null; structure: string; meta: Record<string, unknown>;
   thesis: string | null; invalidation: string | null;
 }
 
@@ -32,21 +32,72 @@ const num = (s: string | undefined): number | null => {
 };
 
 // Yahoo symbol for the instrument as Gemini names it; null when we cannot mark it (a pair trade, an unknown name).
-export function geminiProxy(instrument: string): { proxy: string | null; asset_class: string | null } {
+// 9 Dec 2026 review: the old fallback took the first capitalised word as a US ticker ("WTI Crude" -> the equity WTI,
+// "US 10Y Note" -> US, "SPX" -> SPX). Now, in this order: (1) a symbol the card prints in parentheses wins; (2) a
+// currency pair; (3) the explicit allow-list below; anything else gets NO proxy and `unmapped: true`, never a guess.
+// `entry` (the card's printed level) settles a rates name that could be a yield or a futures price.
+type Px = { proxy: string | null; asset_class: string | null; unmapped?: boolean };
+// Words in parentheses that are never a ticker.
+const NOT_TICKER = /^(ETF|ETN|ADR|USD|EUR|JPY|GBP|AUD|NZD|CAD|CHF|CNH|CNY|SGD|HKD|KRW|INR|TWD|IDR|MYR|THB|PHP|UST|JGB|OIS|NDF|FWD|OTC|ATM|OTM|ITM|FX|NEW|OPEN|HOLD|LONG|SHORT|CALL|PUT|SPOT|CASH|FUT|TBD|NA|EM|DM|US|UK|EU|ECB|FED|BOJ|BOE|PBOC|RBA|CPI|GDP|PMI|NFP|WHY|KILL)$/;
+// ETFs the Gemini book prints as a bare ticker; each marks as itself.
+const ETFS = new Set(['HYG', 'LQD', 'JNK', 'EMB', 'TLT', 'IEF', 'SHY', 'TIP', 'SPY', 'QQQ', 'IWM', 'DIA', 'EEM', 'EFA', 'FXI', 'KWEB', 'MCHI', 'EWJ',
+  'EWY', 'EWT', 'EWZ', 'EWW', 'EWG', 'EWU', 'EWA', 'EWH', 'EWS', 'INDA', 'GLD', 'SLV', 'USO', 'BNO', 'UNG', 'CPER', 'GDX', 'XLE', 'XLF', 'XLK',
+  'XLU', 'XLV', 'XLI', 'XLP', 'XLY', 'XLB', 'SMH', 'SOXX', 'KRE', 'XBI', 'UUP', 'VXX']);
+// Name -> symbol. Commodities are the front futures (the card's levels are futures prices, not ETF prices).
+const NAMED: [RegExp, string, string][] = [
+  [/\bbrent\b/i, 'BZ=F', 'commodities'], [/\bWTI\b|\bcrude\b/i, 'CL=F', 'commodities'],
+  [/\b(?:nat(?:ural)?\.?\s*gas|natgas)\b/i, 'NG=F', 'commodities'], [/\bgold\b|\bXAU\b/i, 'GC=F', 'commodities'],
+  [/\bsilver\b|\bXAG\b/i, 'SI=F', 'commodities'], [/\bcopper\b/i, 'HG=F', 'commodities'],
+  [/\b(?:DXY|dollar index)\b/i, 'DX-Y.NYB', 'G10 FX'],
+  [/\b(?:E-?mini S&P|S&P 500 (?:e-?mini|fut\w*)|SPX fut\w*)/i, 'ES=F', 'equities'], [/\b(?:E-?mini Nasdaq|Nasdaq 100 fut\w*|NDX fut\w*)/i, 'NQ=F', 'equities'],
+  [/\b(?:SPX|S&P ?500)\b/i, '^GSPC', 'equities'], [/\b(?:NDX|Nasdaq[- ]?100)\b/i, '^NDX', 'equities'],
+  [/\b(?:DJIA|Dow Jones)\b/i, '^DJI', 'equities'], [/\b(?:RUT|Russell 2000)\b/i, '^RUT', 'equities'], [/\bVIX\b/, '^VIX', 'equities'],
+  [/\b(?:SX5E|Euro ?Stoxx 50)\b/i, '^STOXX50E', 'equities'], [/\bDAX\b/, '^GDAXI', 'equities'], [/\bFTSE 100\b/i, '^FTSE', 'equities'],
+  [/\bCAC 40\b/i, '^FCHI', 'equities'], [/\b(?:NKY|Nikkei(?: 225)?)\b/i, '^N225', 'equities'], [/\bTOPIX\b/i, '^TPX', 'equities'],
+  [/\b(?:HSCEI)\b/, '^HSCE', 'equities'], [/\b(?:HSI|Hang Seng)\b/i, '^HSI', 'equities'], [/\bKOSPI\b/i, '^KS11', 'equities'],
+  [/\b(?:TWSE|TAIEX)\b/i, '^TWII', 'equities'], [/\b(?:AS51|ASX 200)\b/i, '^AXJO', 'equities'], [/\bNifty(?: 50)?\b/i, '^NSEI', 'equities'],
+  [/\bCSI ?300\b/i, '000300.SS', 'equities'], [/\b(?:STI|Straits Times)\b/, '^STI', 'equities'],
+];
+// US Treasury tenor -> [yield index, future]. Yahoo has no 2Y yield series, and none for JGB or Bund yields or
+// futures, so those stay unmapped (as in scripts/apps_script/Sleeve.gs).
+const UST: Record<string, [string | null, string]> = { '2': [null, 'ZT=F'], '5': ['^FVX', 'ZF=F'], '10': ['^TNX', 'ZN=F'], '30': ['^TYX', 'ZB=F'] };
+function ratesProxy(s: string, entry: number | null | undefined): Px | null {
+  if (/\b(?:JGB|Bund|Gilt|OAT|BTP|ACGB|KTB)s?\b/i.test(s)) return { proxy: null, asset_class: 'rates', unmapped: true };
+  const m = s.match(/\b(?:UST|US|U\.S\.|Treasury|T-?Note|T-?Bond)\b[^0-9]{0,12}(2|5|10|30)\s*-?\s*(?:Y|yr|year)\b/i) ?? s.match(/\b(2|5|10|30)\s*-?\s*(?:Y|yr|year)\b[^0-9]{0,12}\b(?:UST|Treasury|T-?Note|T-?Bond)\b/i);
+  if (!m) return null;
+  const [yld, fut] = UST[m[1]];
+  const wordY = /\byields?\b/i.test(s), wordF = /\b(?:fut\w*|note|bond)\b/i.test(s);
+  // A yield prints below 20, a Treasury future above 50: the card's own level must agree with its wording.
+  const lvl = entry == null ? null : entry < 20 ? 'y' : entry > 50 ? 'f' : 'x';
+  const kind = wordY && !wordF ? 'y' : wordF && !wordY ? 'f' : lvl;
+  if (kind == null || kind === 'x' || (lvl != null && lvl !== kind)) return { proxy: null, asset_class: 'rates', unmapped: true };
+  const proxy = kind === 'y' ? yld : fut;
+  return proxy ? { proxy, asset_class: 'rates' } : { proxy: null, asset_class: 'rates', unmapped: true };
+}
+export function geminiProxy(instrument: string, entry?: number | null): Px {
   const s = instrument.trim();
   const fut = s.match(/\(([A-Z0-9]{2,6}[FGHJKMNQUVXZ]\d{2}\.(?:NYM|CMX|CBT|CME|NYB))\)/);
   if (fut) return { proxy: fut[1], asset_class: /CMX|NYM/.test(fut[1]) ? 'commodities' : /CBT/.test(fut[1]) ? 'rates' : 'equities' };
-  const yh = s.match(/\(([A-Z]{3,6}=X|\^[A-Z0-9]+|[A-Z]{2,5})\)/);
-  if (yh) return { proxy: yh[1], asset_class: /=X$/.test(yh[1]) ? 'FX' : 'equities' };
+  for (const yh of s.matchAll(/\(([A-Z]{3,6}=X|[A-Z]{1,3}=F|\^[A-Z0-9]+|[A-Z]{2,5})\)/g)) {
+    if (NOT_TICKER.test(yh[1])) continue;
+    return { proxy: yh[1], asset_class: /=X$/.test(yh[1]) ? 'FX' : /=F$/.test(yh[1]) ? 'commodities' : 'equities' };
+  }
   if (/\/.*\b(?:LONG|SHORT)\b|\bvs\b/i.test(s)) return { proxy: null, asset_class: null };
   const fx = s.match(/\b([A-Z]{3})\/([A-Z]{3})\b/);
   if (fx) {
+    // Yahoo has no dependable spot metal pair, and a future is not spot: no guess.
+    if (/XAU|XAG|XPT|XPD/.test(fx[1] + fx[2])) return { proxy: null, asset_class: 'commodities', unmapped: true };
     const asia = /CNH|CNY|KRW|TWD|INR|IDR|SGD|MYR|PHP|THB|HKD/.test(fx[1] + fx[2]);
     return { proxy: fx[1] === 'USD' ? `${fx[2]}=X` : `${fx[1]}${fx[2]}=X`, asset_class: asia ? 'Asia FX' : 'G10 FX' };
   }
+  // A name inside something else ("Gold Miners", "SPX put spread", "10Y curve steepener") is not that instrument.
+  if (/\b(?:miners?|equit\w*|stocks?|ETF|basket|calls?|puts?|spread|option\w*|straddle|strangle|vol|variance|curve|steepener|flattener|ratio|breakeven|swap\w*)\b/i.test(s)) return { proxy: null, asset_class: null, unmapped: true };
+  const rates = ratesProxy(s, entry);
+  if (rates) return rates;
+  for (const [re, proxy, ac] of NAMED) if (re.test(s)) return { proxy, asset_class: ac };
   const tk = s.match(/^([A-Z]{2,5})\b/);
-  if (tk && !/^(USD|EUR|JPY|GBP|AUD|NZD|CAD|CHF|UST|JGB|OIS|NDF)$/.test(tk[1])) return { proxy: tk[1], asset_class: 'equities' };
-  return { proxy: null, asset_class: null };
+  if (tk && ETFS.has(tk[1])) return { proxy: tk[1], asset_class: 'equities' };
+  return { proxy: null, asset_class: null, unmapped: true };
 }
 
 // One trade per Pxx/Sxx in the book section text. The three editions lay it out differently and Gemini changes the
@@ -59,11 +110,14 @@ const EXTRA: Record<string, string> = { middot: '·', ndash: '–', mdash: '—'
 // Table cells and inline tags glue words together once stripped ("callEntry:", "P19SHORTHYG"): space every tag first.
 export const cleanText = (html: string) => stripTags(html.replace(/</g, ' <')).replace(/&([a-z]+);/gi, (m, n) => EXTRA[n.toLowerCase()] ?? m).replace(/\s+/g, ' ');
 
-export function parseGeminiTrades(sectionHtml: string): GeminiTrade[] {
+// `editionDate`: the edition's digest date (Singapore), the opened/filled fallback for a card that prints no
+// "opened: YYYY-MM-DD" (without a fill, marks.ts can flag no stop or target). `warnings` collects cards refused on a
+// sanity bound, for the ingest log.
+export function parseGeminiTrades(sectionHtml: string, editionDate?: string | null, warnings?: string[]): GeminiTrade[] {
   const text = cleanText(sectionHtml);
   // The id and side may be split by a colon or a middot ("Snn · SHORT ...", Carbon 30 Nov 2026): a missed separator let
   // the line before run on into this card's levels, on a different instrument.
-  const starts = [...text.matchAll(/\b([PS]\d{2})\s*[:·]?\s*(LONG|SHORT)\s*([A-Za-z][A-Za-z0-9/ .&-]{0,50}?)(?=\s*(?:\(|Size\b|Entry\b|\||\$|\d[\d,]*\.\d))/gi)];
+  const starts = [...text.matchAll(/\b([PS]\d{2})\s*[:·]?\s*(LONG|SHORT)\s*([A-Za-z][A-Za-z0-9/ .&-]{0,50}?)(?=\s*(?:\(|·|Size\b|Entry\b|\||\$|\d[\d,]*\.\d))/gi)];
   const out = new Map<string, GeminiTrade>();
   starts.forEach((m, i) => {
     const pid = m[1].toUpperCase();
@@ -74,7 +128,8 @@ export function parseGeminiTrades(sectionHtml: string): GeminiTrade[] {
     const tail = seg.slice(20).search(/\b(?:Locked Closed|Closed Ledger|Tested (?:&|and) Skipped|Shadow Book|ENTRY PROPOSALS|Realized Closed)\b/i);
     if (tail >= 0) seg = seg.slice(0, tail + 20);
     let entry = num(seg.match(new RegExp(String.raw`\bEntry:?\s*` + N, 'i'))?.[1]);
-    let stop = num(seg.match(new RegExp(String.raw`\b(?:wStop|Hard Stop|Stop)(?:\s*\(1R[^)]*\))?:?\s*` + N, 'i'))?.[1]);
+    // "Time-Stop 10 sessions" / "Time-stop: 2026-12-19" is not a price stop (it gave stop 10 or 2026); a date is never a level.
+    let stop = num(seg.match(new RegExp(String.raw`(?<!\btime[-\s]?)\b(?:wStop|Hard Stop|Stop)(?:\s*\(1R[^)]*\))?:?\s*(?!\d{4}-\d{2}-\d{2})` + N, 'i'))?.[1]);
     let target = num(seg.match(new RegExp(String.raw`\b(?:Target|Tgt)(?:\s*\(\+?[\d.]+R\))?:?\s*` + N, 'i'))?.[1]);
     const tri = seg.match(new RegExp(N + String.raw`\s*/\s*` + N + String.raw`\s*/\s*` + N + String.raw`\s*\(1R`, 'i'));
     if ((entry == null || stop == null) && tri) [entry, stop, target] = [num(tri[1]), num(tri[2]), num(tri[3])];
@@ -84,28 +139,49 @@ export function parseGeminiTrades(sectionHtml: string): GeminiTrade[] {
     // Levels must sit the right way round for the side (a long's stop below entry, target above); otherwise they
     // belong to another line, and marking them would print nonsense R (seen 3 Dec 2026).
     if ((stop - entry) * dir >= 0 || (target != null && (target - entry) * dir <= 0)) return;
+    // A stop more than half the entry away is a misread number, not a level: refuse the card and say so.
+    if (Math.abs(stop - entry) / Math.abs(entry) > 0.5) {
+      warnings?.push(`${pid}: stop ${stop} is more than 50% from entry ${entry}, card skipped`);
+      return;
+    }
     // A vetoed or cancelled card is not an open trade.
     if (/\bVETOED\b|\bCANCELL?ED\b/i.test(seg.slice(0, 300))) return;
     const size = num(seg.match(/(?:Size:?\s*|\(|·\s*)(\d(?:\.\d+)?)R\b(?!\s*=)/)?.[1]);
-    const opened = seg.match(/opened:?\s*(\d{4}-\d{2}-\d{2})/i)?.[1] ?? null;
+    const printed = seg.match(/opened:?\s*(\d{4}-\d{2}-\d{2})/i)?.[1] ?? null;
     const spotRef = num(seg.match(new RegExp(String.raw`Spot ref:?\s*` + N, 'i'))?.[1]);
     // Closed only when a closed marker comes before any OPEN status word in the card's own text.
     const cIdx = seg.search(/\bCLOSED\b|TIME-STOP EXECUTED|STOPPED OUT|TARGET HIT/i);
     const oIdx = seg.search(/\bOPEN\b/);
     const closed = cIdx >= 0 && (oIdx < 0 || cIdx < oIdx) && !/\bHOLD\b/i.test(seg);
+    // A resting order is not a position: pending when its (upper-case) status word comes before any OPEN word.
+    const pIdx = seg.search(/\bPENDING\b|\bRESTING LIMIT\b|\bNOT FILLED\b|\bLIMIT AT\b/);
+    const pending = !closed && pIdx >= 0 && (oIdx < 0 || pIdx < oIdx);
+    const status = closed ? 'closed-view' : pending ? 'pending' : 'open';
+    // No printed open date: the edition's date stands in (flagged). A pending card has no fill at all.
+    const opened = printed ?? editionDate ?? null;
+    const filled = pending ? null : opened;
     const { thesis, invalidation } = geminiRationale(seg);
-    const { proxy, asset_class } = geminiProxy(instrument);
+    // The symbol may sit in parentheses straight after the name ("WTI Crude (CL=F) (0.5R)"), which the name capture stops at.
+    const parens = text.slice(m.index! + m[0].length, m.index! + m[0].length + 80).match(/^(?:\s*\([^()]{1,40}\)){1,2}/)?.[0] ?? '';
+    const { proxy, asset_class, unmapped } = geminiProxy(`${instrument}${parens}`, entry);
     // A forward or NDF entry is marked on spot: shift entry, stop and target by the card's own spot-minus-forward basis.
     const basis = spotRef != null && /NDF|Forward|Fwd/i.test(instrument) ? spotRef - entry : 0;
     const sh = (v: number | null) => (v == null ? null : Math.round((v + basis) * 1e6) / 1e6);
     out.set(pid, {
       pid, title: `${dir > 0 ? 'long' : 'short'} ${instrument}${proxy ? ` via ${proxy}` : ''}`,
-      status: closed ? 'closed-view' : 'open', direction: dir, tclass: pid.startsWith('S') ? 'structural' : 'tactical', asset_class,
-      proxy, opened, filled: opened, entry: sh(entry), ref: sh(entry), stop: sh(stop), target: sh(target),
+      status, direction: dir, tclass: pid.startsWith('S') ? 'structural' : 'tactical', asset_class,
+      proxy, opened, filled, entry: sh(entry), ref: sh(entry), stop: sh(stop), target: sh(target),
+      // Reward to risk on the levels as printed (a basis shift moves all three alike).
+      rr: target != null ? Math.round((Math.abs(target - entry) / Math.abs(entry - stop)) * 100) / 100 : null,
       structure: `${instrument}${size != null ? ` · ${size}R` : ''}${basis ? ` · Gemini levels ${entry} / ${stop} / ${target} are on the forward, shifted by its spot ref ${spotRef} to mark on spot` : ''} · levels as printed by Gemini; R in the app is marked with our prices`,
       thesis, invalidation,
       meta: { source: 'gemini', size_r: size, gemini_entry: entry, gemini_stop: stop, gemini_target: target, spot_ref: spotRef,
-        gemini_mark: num(seg.match(new RegExp(String.raw`\bMark:?\s*` + N, 'i'))?.[1]) },
+        gemini_mark: num(seg.match(new RegExp(String.raw`\bMark:?\s*` + N, 'i'))?.[1]),
+        // null keys are stripped on write, so these appear only when they apply.
+        filled_basis: !pending && !printed && editionDate ? 'edition date' : null,
+        proxy_unmapped: unmapped ? true : null,
+        // Gemini prints no machine-readable exit, so a card it prints as closed carries no result_r.
+        close_basis: closed ? 'printed closed by Gemini; no exit price, result_r not set' : null },
     });
   });
   return [...out.values()];

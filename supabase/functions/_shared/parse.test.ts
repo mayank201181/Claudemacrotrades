@@ -127,3 +127,29 @@ test('sanitize keeps colspan on table cells (the digest\'s full-width Next row) 
   const html = '<table><tr><td colspan="7" style="font-size:12px;color:#555555" onclick="x()">next</td><th colspan="x">h</th></tr></table>';
   assert.equal(sanitize(html), '<table><tr><td colspan="7" style="color:#555555">next</td><th>h</th></tr></table>');
 });
+
+test('the card size (R31 "META size") is read into meta.size as a number; absent is null; nothing else moves', () => {
+  const meta = (size: string) => `META: open · opened 2026-11-16 07:40 SGT · filled 2026-11-16 09:00 SGT · closed - · equities · long · class tactical · boundary - · proxy ^KS11 · expires - · ref 100.00 · entry 99.20 · stop 97.50 · target 104.00 · horizon 2 · review - · rr 1.60 · p 45% · p0 38% · ev +0.17R · pgate no · factor sample · linked - · conviction - · crowd none · priced n/a · result - · exit -${size} · risk 2.50`;
+  const book = (size: string) => `TRADE BOOK — Macro Takeaways [Fable 5.2] (single writer)
+Last updated: 2026-11-16 08:00 SGT · open: 1 · pending: 0 · closed: 0 · factors: 1 · next P: 12
+RULES: …
+SCORECARD: closed 0
+SECTION TRADES
+## P11 — long sample index
+${meta(size)}
+SECTION LOG
+`;
+  const none = parseTradeBook(book('')).trades[0];
+  assert.equal(none.meta.size, null);
+  const sized = (s: string) => parseTradeBook(book(` · size ${s}`)).trades[0];
+  assert.equal(sized('0.5').meta.size, 0.5);
+  assert.equal(sized('1').meta.size, 1);
+  assert.equal(sized('1.0R').meta.size, 1);
+  assert.equal(sized('0.5R (brake)').meta.size, 0.5);
+  assert.equal(sized('-').meta.size, null);
+  assert.equal(sized('half').meta.size, null);
+  // every other parsed field is identical with and without the size token
+  const strip = (t: object) => JSON.stringify({ ...t, meta: { ...(t as { meta: object }).meta, size: undefined } });
+  assert.equal(strip(sized('0.5')), strip(none));
+  assert.equal(sized('0.5').meta.risk, '2.50'); assert.equal(sized('0.5').asset_class, 'equities'); assert.equal(sized('0.5').stop, 97.5);
+});

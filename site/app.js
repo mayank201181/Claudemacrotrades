@@ -250,16 +250,18 @@
   $('#signout').onclick = async () => { await sb.auth.signOut(); location.reload(); };
 
   // ---------- missing-digest banner ----------
-  // The day's Fable Macro Takeaways is due by 08:15 Singapore time. If its row is still absent at 08:20, every tab
-  // says so: the scheduled task can die without sending anything (8 to 10 Nov 2026).
+  // The day's Fable and Opus Macro Takeaways are both due by 07:45 Singapore time (hard deadline since 7 Dec 2026).
+  // If either row is still absent at 07:50, every tab says which: the scheduled task can die without sending
+  // anything (8 to 10 Nov 2026).
   function digestAlert(index, nowMs) {
     const sgt = new Date(nowMs + 8 * 3600000);
     const today = sgt.toISOString().slice(0, 10);
-    if (sgt.getUTCHours() * 60 + sgt.getUTCMinutes() < 8 * 60 + 20) return '';
-    const ds = (index?.digests || []).filter((x) => x.model === 'fable').map((x) => String(x.d).slice(0, 10)).sort();
-    if (ds.includes(today)) return '';
-    const last = ds[ds.length - 1];
-    return `No Fable Macro Takeaways for ${dayLabel(today)} in the dashboard (checked ${sgt.toISOString().slice(11, 16)} SGT). Latest: ${last ? dayLabel(last) : 'none'}.`;
+    if (sgt.getUTCHours() * 60 + sgt.getUTCMinutes() < 7 * 60 + 50) return '';
+    const days = (m) => (index?.digests || []).filter((x) => x.model === m).map((x) => String(x.d).slice(0, 10)).sort();
+    const missing = [['fable', 'Fable'], ['opus', 'Opus']].filter(([m]) => !days(m).includes(today));
+    if (!missing.length) return '';
+    const latest = missing.map(([m, name]) => { const ds = days(m); return `${missing.length > 1 ? name + ' ' : ''}${ds.length ? dayLabel(ds[ds.length - 1]) : 'none'}`; }).join(', ');
+    return `No ${missing.map(([, name]) => name).join(' or ')} Macro Takeaways for ${dayLabel(today)} in the dashboard (checked ${sgt.toISOString().slice(11, 16)} SGT). Latest: ${latest}.`;
   }
   // A page left open keeps the index it loaded: reload it every ten minutes while the tab is in view.
   let indexAt = 0;
@@ -559,6 +561,36 @@
     return t.marks?.length ? n(t.marks[t.marks.length - 1].r) : null;
   };
 
+  // ---------- stale hourly marks (owner's ask, 9 Dec 2026) ----------
+  // Market time leaves out the weekend, Saturday 05:00 to Monday 05:00 Singapore time (the New York close to the
+  // Asia open). A mark is stale once it is 2 or more market hours old; nothing is called stale during the weekend.
+  const mktMs = (ms) => { const w = ms + 3 * 3600000 - 4 * 86400000, k = Math.floor(w / (7 * 86400000)); return k * 5 * 86400000 + Math.min(w - k * 7 * 86400000, 5 * 86400000); };
+  const mktShut = (ms) => { const w = ms + 3 * 3600000 - 4 * 86400000; return w - Math.floor(w / (7 * 86400000)) * 7 * 86400000 >= 5 * 86400000; };
+  function markAgeLabel(asOfMs, nowMs) {
+    if (!Number.isFinite(asOfMs) || !Number.isFinite(nowMs) || mktShut(nowMs)) return '';
+    const h = (mktMs(nowMs) - mktMs(asOfMs)) / 3600000;
+    return h < 2 ? '' : `stale by ${Math.floor(h)} h`;
+  }
+  // The hourly mark of an open trade in the latest book; a frozen convexity mark (touched or settled) does not age.
+  const liveAsOf = (t) => (t.status === 'open' && t.live?.as_of && t.live.touched_at == null && t.live.settled_px == null ? new Date(t.live.as_of).getTime() : NaN);
+  const staleTxt = (t) => markAgeLabel(liveAsOf(t), Date.now());
+  const staleTag = (t) => { const s = staleTxt(t); return s ? ` <b class="ti-lag" title="Hourly mark of ${esc(sgtTime(t.live.as_of))}; expected within the last 2 market hours">${s}</b>` : ''; };
+  function staleBanner(data) {
+    if (data.asof) return '';
+    const at = (data.trades || []).map(liveAsOf).filter(Number.isFinite);
+    const s = at.length ? markAgeLabel(Math.max(...at), Date.now()) : '';
+    return s ? `<div class="ti-lag stale-marks" role="alert" style="grid-column:1/-1">Hourly marks are ${s}: the newest mark on any open trade is ${esc(sgtTime(Math.max(...at)))}. Open R below is not current.</div>` : '';
+  }
+  // Sized R (meta.size, e.g. 0.5; absent, null or 1 = one unit): r × size, shown beside the unit R, never instead of it.
+  const sizeOf = (t) => { const s = t.meta?.size; return s == null || s === '' || !Number.isFinite(Number(s)) || Number(s) < 0 || Number(s) === 1 ? null : Number(s); };
+  const sizedR = (t, r) => (n(r) == null ? null : n(r) * (sizeOf(t) ?? 1));
+  const sizedTag = (t, r) => (sizeOf(t) == null || n(r) == null ? '' : ` <span class="muted small">(size ${sizeOf(t)}: ${fmtR(sizedR(t, r))})</span>`);
+  // Sized total of a set, only when a trade in it carries a size: "" keeps an unsized book exactly as it was.
+  const sizedSum = (set, f) => (set.some((t) => sizeOf(t) != null) ? ` · sized ${fmtR(set.reduce((a, t) => a + (sizedR(t, f(t)) || 0), 0))}` : '');
+  // A closed trade with no booked result (some Gemini closes) is "no result": never summed as 0R, never counted.
+  const noResult = (t) => isClosed(t) && n(t.result_r) == null;
+  const rCell = (t, r) => (noResult(t) ? '<span class="muted">no result</span>' : `<b>${fmtR(r)}</b>${sizedTag(t, r)}`);
+
   // ---------- convexity cards (rule R01): 1R = the premium, R = the model value; never summed with linear R ----------
   const isConvex = (t) => t.tclass === 'convexity';
   // Durable: the three-month sleeve (Fable Mnn, class macro) and Gemini's Sxx structural book. Kept out of the daily
@@ -670,10 +702,13 @@
     const missed = trades.filter((t) => /missed|void|vetoed/.test(t.status || ''));
     const cx = convexityStat(all);
     const tw = twinStat(trades);
-    const wins = closed.filter((t) => n(t.result_r) > 0).length;
-    const cum = closed.reduce((a, t) => a + (n(t.result_r) || 0), 0);
+    const scored = closed.filter((t) => !noResult(t)), noRes = closed.length - scored.length;
+    const wins = scored.filter((t) => n(t.result_r) > 0).length;
+    const cum = scored.reduce((a, t) => a + n(t.result_r), 0);
     const unmarked = open.filter((t) => curR(t) == null).length; // A14 SITE-01: never read as +0.00R
-    const openR = unmarked ? null : open.reduce((a, t) => a + curR(t), 0);
+    // A stale hourly mark is left out of the "now" total and counted beside it.
+    const fresh = data.asof ? open : open.filter((t) => !staleTxt(t)), nStale = open.length - fresh.length;
+    const openR = unmarked || !fresh.length ? null : fresh.reduce((a, t) => a + curR(t), 0);
     const notCarded = tested.filter((x) => x.verdict === 'not carded');
     const priced = notCarded.filter((x) => x.outcome && n(x.outcome.ret5) != null);
     const near = priced.filter((x) => n(x.ev) != null && n(x.ev) >= 0.15), far = priced.filter((x) => n(x.ev) != null && n(x.ev) < 0.15);
@@ -683,8 +718,9 @@
     const passRate = proposed + notCarded.length ? (100 * proposed) / (proposed + notCarded.length) : null;
     const stat = (k, v, s, c = '') => `<div class="stat"><div class="k">${k}</div><div class="v ${c}">${v}</div><div class="s">${s}</div></div>`;
     $('#analytics').innerHTML = [
-      stat('Closed', `${closed.length}`, `${wins} win${wins === 1 ? '' : 's'} · ${missed.length} missed`),
-      stat('Realised', fmtR(cum), `sum of closed ${cx ? 'linear ' : ''}trades, 1R each`, cls(cum)),
+      staleBanner(data),
+      stat('Closed', `${scored.length}`, `${wins} win${wins === 1 ? '' : 's'} · ${missed.length} missed${noRes ? ` · ${noRes} no result, not counted` : ''}`),
+      stat('Realised', fmtR(cum), `sum of closed ${cx ? 'linear ' : ''}trades, 1R each${sizedSum(scored, (t) => t.result_r)}`, cls(cum)),
       // The count is every open trade, as the Open chip below counts them; durable and convexity ones are named in
       // brackets and kept out of the marked R, which is the daily linear book's (his ask, 3 Dec 2026).
       (() => {
@@ -692,16 +728,17 @@
         const inner = [dOpen ? `${dOpen} durable` : '', cOpen ? `${cOpen} convexity` : ''].filter(Boolean).join(', ');
         const v = `${open.length + dOpen + cOpen}${inner ? ` <span class="small">(${inner})</span>` : ''}${pending.length ? ` +${pending.length}p` : ''}`;
         const what = inner ? `the other ${open.length}` : '';
-        return stat('Open', v, !open.length ? (inner ? 'no daily trade open' : 'none open') : unmarked ? `${unmarked} of ${open.length} not marked yet` : `${what ? what + ' ' : ''}marked ${fmtR(openR)} ${data.asof ? 'at that day\'s marks' : 'now'}`, cls(openR));
+        return stat('Open', v, !open.length ? (inner ? 'no daily trade open' : 'none open') : unmarked ? `${unmarked} of ${open.length} not marked yet` : `${what ? what + ' ' : ''}marked ${fmtR(openR)} ${data.asof ? 'at that day\'s marks' : 'now'}${nStale ? ` <b class="ti-lag">(${nStale} stale excluded)</b>` : ''}${unmarked ? '' : sizedSum(fresh, curR)}`, cls(openR));
       })(),
       cx ? stat('Convexity', fmtR(cx.cum), `${cx.html} · 1R = premium, never summed with linear R`, cls(cx.cum)) : '',
       tw ? stat('FX option twins', tw.n ? `${fmtR(tw.twin)} vs ${fmtR(tw.card)}` : '—', `average R of the option against its card, ${tw.n} finished pair${tw.n === 1 ? '' : 's'} · ${tw.running} running · R18 trial, outside the book`) : '',
       dur.length ? (() => {
         const dc = dur.filter(isClosed), dop = dur.filter((t) => t.status === 'open'), dpe = dur.filter((t) => t.status === 'pending');
-        const dcum = dc.reduce((a, t) => a + (n(t.result_r) || 0), 0);
+        const ds = dc.filter((t) => !noResult(t)), dno = dc.length - ds.length;
+        const dcum = ds.reduce((a, t) => a + n(t.result_r), 0);
         const dun = dop.filter((t) => curR(t) == null).length;
         const dopen = dun ? null : dop.reduce((a, t) => a + curR(t), 0);
-        return stat('Durable (3-month)', fmtR(dcum), `${dc.length} closed, ${dc.filter((t) => n(t.result_r) > 0).length} won · ${dop.length} open${dpe.length ? ` +${dpe.length}p` : ''}${dop.length ? `, marked ${fmtR(dopen)}` : ''} · not in the figures beside it`, cls(dcum));
+        return stat('Durable (3-month)', fmtR(dcum), `${ds.length} closed, ${ds.filter((t) => n(t.result_r) > 0).length} won${dno ? ` · ${dno} no result, not counted` : ''}${sizedSum(ds, (t) => t.result_r) && sizedSum(ds, (t) => t.result_r) + ' realised'} · ${dop.length} open${dpe.length ? ` +${dpe.length}p` : ''}${dop.length ? `, marked ${fmtR(dopen)}` : ''} · not in the figures beside it`, cls(dcum));
       })() : '',
       stat('Gate pass rate', passRate == null ? '—' : `${passRate.toFixed(0)}%`, `${proposed} carded vs ${notCarded.length} rejected (${ideaDays} days)`),
       stat('Rejected ideas, +5d', avg(priced, (x) => n(x.outcome.ret5)) == null ? '—' : `${fmt(avg(priced, (x) => n(x.outcome.ret5)))} ATR`, `n=${priced.length} · ${priced.filter((x) => n(x.outcome.ret5) > 0).length} moved their way`),
@@ -758,8 +795,8 @@
           <td class="num">${lvl(t.entry)}</td><td class="num">${lvl(t.stop)}</td><td class="num">${lvl(t.target)}</td>
           <td class="num hide-sm">${fmt(t.rr)}</td>
           <td class="num hide-sm">${t.p != null ? `${fmt(t.p, 0)}%` : '—'} / ${fmtR(t.ev)}${thinTag(t)}</td>
-          <td class="num">${t.status === 'open' && lv ? px(lv.price) : isClosed(t) ? 'closed' : t.asofOpen && t.marks?.length ? lvl(t.marks[t.marks.length - 1].mark) : '—'}<div class="muted small">${t.status === 'open' && lv ? ago(lv.as_of) : t.asofOpen && t.marks?.length ? 'mark ' + esc(d10(t.marks[t.marks.length - 1].d)) : esc((t.closed || '').slice(0, 10))}</div></td>
-          <td class="num ${cls(r)}"><b>${fmtR(r)}</b></td>
+          <td class="num">${t.status === 'open' && lv ? px(lv.price) : isClosed(t) ? 'closed' : t.asofOpen && t.marks?.length ? lvl(t.marks[t.marks.length - 1].mark) : '—'}<div class="muted small">${t.status === 'open' && lv ? ago(lv.as_of) + staleTag(t) : t.asofOpen && t.marks?.length ? 'mark ' + esc(d10(t.marks[t.marks.length - 1].d)) : esc((t.closed || '').slice(0, 10))}</div></td>
+          <td class="num ${cls(r)}">${rCell(t, r)}</td>
         </tr>${isOpen ? `<tr class="detail"><td colspan="11">${tradeDetail(t)}</td></tr>` : ''}`;
     }).join('');
     const asofNote = data.asof ? `<div class="card asof-note"><b>Book as it stood on ${dayLabel(data.asof)}</b> <span class="muted small">· rebuilt from each card's opened, filled and closed dates and the daily marks up to that day; open R is the last daily mark on or before it. Pick "latest" above to return.</span></div>` : '';
@@ -798,8 +835,8 @@
         <td class="num">${esc(g.strike || '—')}${mark != null ? `<div class="muted small">(${esc(awayTxt(t, mark))})</div>` : ''}</td>
         <td class="num hide-sm">${fmt(t.rr)}</td>
         <td class="num hide-sm">${pTxt} / ${fmtR(t.ev)}${thinTag(t)}</td>
-        <td class="num">${live ? px(lv.price) : isClosed(t) ? 'closed' : '—'}<div class="muted small">${live ? `${ago(lv.as_of)}${lv.v != null ? ` · V ${(n(lv.v) * 100).toFixed(1)}%` : ''}` : esc((t.closed || '').slice(0, 10))}</div></td>
-        <td class="num ${cls(r)}"><b>${fmtR(r)}</b></td>
+        <td class="num">${live ? px(lv.price) : isClosed(t) ? 'closed' : '—'}<div class="muted small">${live ? `${ago(lv.as_of)}${staleTag(t)}${lv.v != null ? ` · V ${(n(lv.v) * 100).toFixed(1)}%` : ''}` : esc((t.closed || '').slice(0, 10))}</div></td>
+        <td class="num ${cls(r)}">${rCell(t, r)}</td>
       </tr>${isOpen ? `<tr class="detail"><td colspan="11">${tradeDetail(t)}</td></tr>` : ''}`;
   }
 
@@ -832,7 +869,7 @@
         ${isConvex(t) ? convexDetail(t) : ''}
         <div>Factor</div><div>${esc(meta.factor || '—')}</div><div>Crowd / priced</div><div>${esc(meta.crowd || '—')} / ${esc(meta.priced || '—')}</div>
         <div>Review</div><div>${esc(t.review || '—')}</div><div>Linked</div><div>${esc(meta.linked || '—')}</div>
-        ${isClosed(t) ? `<div>Exit</div><div>${esc(t.exit_reason || '—')} · ${fmtR(t.result_r)}</div>` : ''}
+        ${isClosed(t) ? `<div>Exit</div><div>${esc(t.exit_reason || '—')} · ${noResult(t) ? 'no result' : fmtR(t.result_r) + sizedTag(t, t.result_r)}</div>` : ''}
         ${lv && isConvex(t) ? `<div>${t.status === 'open' ? 'Live' : 'Final mark'}</div><div class="mono">${px(lv.price)} (${ago(lv.as_of)}) · V ${lv.v != null ? (n(lv.v) * 100).toFixed(1) + '%' : '—'} = ${fmtR(lv.r)} · daily ${px(lv.daily_close)} on ${esc(lv.daily_close_d || '')} · V ${lv.daily_v != null ? (n(lv.daily_v) * 100).toFixed(1) + '%' : '—'} = ${fmtR(lv.daily_r)}</div>
         ${lv.touched_at ? `<div>Touched</div><div class="mono">${esc(sgtTime(lv.touched_at))} at ${px(lv.touched_px)} · frozen at ${fmtR(lv.r)}</div>` : ''}
         ${lv.settled_px != null ? `<div>Settled</div><div class="mono">${px(lv.settled_px)} · paid ${(n(lv.paid) * 100).toFixed(1)}% = ${fmtR(lv.r)}</div>` : ''}
@@ -1224,6 +1261,7 @@
     }));
   }
 
+  window.MacroDeskAppPure = { digestAlert, markAgeLabel }; // pure functions, read by tests/trades_render.cjs
   sb.auth.onAuthStateChange((ev) => { if (ev === 'SIGNED_OUT') location.reload(); });
   boot();
 })();

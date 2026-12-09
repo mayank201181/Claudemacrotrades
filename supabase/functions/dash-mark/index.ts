@@ -17,6 +17,7 @@ import postgres from 'npm:postgres@3.4.4';
 import { type Bar, barDate, completeDaily as completeDailyAt, fxNySessions, HOUR, ideaRef, markLinear, markLive, oneR as planned1R, stampDaily } from '../_shared/marks.ts';
 import { cardFromMeta, fxBase, liveSinceFill, markConvexity } from '../_shared/convexity.ts';
 import { scoreTwin } from '../_shared/twin.ts';
+import { fetchYahooChart, newBreaker, staleReason } from '../_shared/yahoo.ts';
 
 const sql = postgres(Deno.env.get('SUPABASE_DB_URL')!, { max: 1, prepare: false });
 
@@ -26,11 +27,16 @@ function legs(proxy: string): { legs: string[]; op: '' | '-' | '/' } {
   return { legs: [proxy], op: '' };
 }
 
+// Download failures of this run, by symbol (an 8 s timeout and one retry on the second host: _shared/yahoo.ts).
+// A symbol here leaves its trades' old live_marks rows in place; the response lists those trades under `stale`.
+let fetchErr = new Map<string, string>();
+let breaker = newBreaker();
 async function yahoo(symbol: string, interval: '60m' | '1d', range: string): Promise<Bar[]> {
-  const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?interval=${interval}&range=${range}`;
-  const r = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0' } });
-  if (!r.ok) return [];
-  const j = await r.json();
+  const got = await fetchYahooChart(symbol, interval, range, { breaker });
+  if (got.reason && !fetchErr.has(symbol)) fetchErr.set(symbol, `${interval} ${range}: ${got.reason}`);
+  // deno-lint-ignore no-explicit-any
+  const j = got.json as any;
+  if (!j) return [];
   const res = j?.chart?.result?.[0];
   const q = res?.indicators?.quote?.[0];
   if (!res?.timestamp || !q) return [];
@@ -95,6 +101,8 @@ Deno.serve(async (req) => {
     if (body?.token !== value) return new Response('forbidden', { status: 403 });
     // {dry: true}: compute everything, write nothing, and return the rows that would have been written.
     const dry = body?.dry === true;
+    fetchErr = new Map(); breaker = newBreaker();
+    const stale: { model: string; pid: string; reason: string }[] = [];
     const would: Record<string, unknown[]> = { live_marks: [], twin_meta: [], idea_outcomes: [] };
 
     const trades = await sql`select model, pid, status, tclass, proxy, direction, ref, entry, stop, target, filled, meta from dash.trades
@@ -173,7 +181,11 @@ Deno.serve(async (req) => {
       const lb = ls.map((s) => liveSinceFill(hourlyRaw.get(s) ?? [], fillTs, fxBase(s) != null));
       const h = op ? combine(lb[0], lb[1], op, false) : lb[0];
       const m = markConvexity(card, h, completeDaily(series(t.proxy, true)), fillTs, now, true); // A16 TS01: the live feed
-      if (!m) { convexSkipped.push(`${t.model} ${t.pid}: no live hourly bars`); return false; }
+      if (!m) {
+        convexSkipped.push(`${t.model} ${t.pid}: no live hourly bars`);
+        stale.push({ model: t.model, pid: t.pid, reason: staleReason(ls, fetchErr, 'no live hourly bars') });
+        return false;
+      }
       const row = {
         model: t.model, pid: t.pid, as_of: new Date(m.as_of), price: m.price, r: m.r,
         hi_since_fill: m.hi_since_fill, lo_since_fill: m.lo_since_fill, stop_touched: m.stop_touched, target_touched: m.target_touched,
@@ -204,7 +216,8 @@ Deno.serve(async (req) => {
       // Spec v15: the stop fires on an hourly CLOSE at or beyond the level (a wick through it does not).
       const m = markLinear(series(t.proxy, false), completeDaily(series(t.proxy, true)),
         { dir, entry, stop, target, oneR, fillTs: parseFill(t.filled) }, now);
-      if (!m) continue;
+      // No fresh mark: the old live_marks row is left as it is and the trade is listed as stale.
+      if (!m) { stale.push({ model: t.model, pid: t.pid, reason: staleReason(legs(t.proxy).legs, fetchErr, oneR ? 'no hourly bars' : 'one R is zero') }); continue; }
       const row = {
         model: t.model, pid: t.pid, ...m, as_of: new Date(m.as_of),
         stop_closed_h_at: m.stop_closed_h_at == null ? null : new Date(m.stop_closed_h_at),
@@ -278,7 +291,7 @@ Deno.serve(async (req) => {
         last_d = excluded.last_d, ret_last = excluded.ret_last, updated_at = excluded.updated_at, ref_v = excluded.ref_v`;
     }
     return new Response(JSON.stringify({ ok: true, symbols: symbols.size, live: nLive, convexity: nConvex, convexity_skipped: convexSkipped,
-      twins: nTwin, twins_skipped: twinSkipped, outcomes: nOut,
+      twins: nTwin, twins_skipped: twinSkipped, outcomes: nOut, stale, stale_count: stale.length,
       empty: [...symbols].filter((s) => !(daily.get(s)?.length)), ...(dry ? { dry: true, would } : {}) }), { headers: { 'Content-Type': 'application/json' } });
   } catch (e) {
     return new Response(JSON.stringify({ ok: false, error: String(e) }), { status: 500 });

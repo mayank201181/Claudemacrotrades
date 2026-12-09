@@ -3,7 +3,11 @@
 // reads the newest copy, turns each card under OPEN AND PENDING and CLOSED into a row and sends them to the dashboard,
 // where they show in the Fable Trades tab as class "macro", outside the daily book's totals.
 // It sends only when the newest file changed (script property SLEEVE_SEEN), and uses the TOKEN constant in Code.gs and
-// only Drive and UrlFetch, which Code.gs already uses, so it asks for no new permission.
+// Drive and UrlFetch, which Code.gs already uses.
+// Since 9 Dec 2026 it also mails the account that runs it (MailApp, at most one mail a day) when a file gives no
+// cards, the upsert is refused, or a card has a problem (unknown status, no proxy, a direction that contradicts its
+// yield note). MailApp and Session.getEffectiveUser need the owner to approve two more permissions: run
+// `setupSleeve` once by hand after pasting this file and accept the prompt.
 // Setup: add this file to the same Apps Script project as Code.gs, then run `setupSleeve` once.
 
 const SLV_FOLDER = '1LLeuELL8CLpWmtcywt2DiCpJVopNgyqm';
@@ -50,7 +54,11 @@ function slvAssetClass_(a) {
 }
 
 // The cards in one sleeve file, as rows for dash_sleeve_upsert. Pure: no Apps Script calls, tested in node.
-function parseSleeve_(text) {
+function parseSleeve_(text) { return parseSleeveReport_(text).cards; }
+
+// The same, with the list of problems a reader should hear about (one line each).
+function parseSleeveReport_(text) {
+  const problems = [];
   const lines = String(text).replace(/\r/g, '').split('\n').map(function (l) { return l.replace(/\s+$/, ''); });
   const cards = [];
   let section = '', card = null;
@@ -62,11 +70,16 @@ function parseSleeve_(text) {
     if (section !== 'book') return;
     // "pending limit" (a pullback entry, 6 Dec 2026) is pending: before this fix the header was not seen and the next
     // cards' META and THESIS lines overwrote the card above them (M04 took M06's HSI levels and thesis).
-    const h = l.match(/^(M\d{2,})\s+(.+?)\s+·\s+(open|pending(?:\s+limit)?|void|closed\b.*)$/i);
+    // 9 Dec 2026: any "Mnn <title> · <status>" line starts a card, also when the status word is not one of these
+    // (the card was dropped and its THESIS and SIGNPOSTS lines overwrote the card above). Its last "·" field is
+    // then kept as the raw status and the card is loaded as pending, with a problem line.
+    const h = l.match(/^(M\d{2,})\s+(.+?)\s+·\s+(open|pending(?:\s+limit)?|void|closed\b.*)$/i)
+      || l.match(/^(M\d{2,})\s+(.+)\s+·\s+([^·]*\S)\s*$/);
     if (h) {
       const title = h[2].trim();
+      // The FIRST long/short word is the card's side ("long gold, short dollar hedge" is long; it read as short).
       const dirs = title.match(/\b(long|short)\b/gi) || [];
-      card = { pid: h[1], title: title, header_status: h[3], direction: dirs.length ? (dirs[dirs.length - 1].toLowerCase() === 'long' ? 1 : -1) : null, text: {} };
+      card = { pid: h[1], title: title, header_status: h[3], direction: dirs.length ? (dirs[0].toLowerCase() === 'long' ? 1 : -1) : null, text: {} };
       cards.push(card);
       return;
     }
@@ -76,22 +89,47 @@ function parseSleeve_(text) {
     if (f[1] === 'META' && card.meta != null) return; // never let a second META line overwrite the card's own
     if (f[1] === 'META') card.meta = f[2]; else card.text[FIELDS[f[1]]] = f[2];
   });
-  return cards.map(function (c) {
+  const rows = cards.map(function (c) {
     const kv = {}, parts = String(c.meta || '').split(/\s+·\s+/);
     parts.slice(1).forEach(function (p) {
       const m = p.match(/^(\S+)\s+(.*)$/);
       if (m && !(m[1] in kv)) kv[m[1]] = m[2].trim();
     });
     const val = function (k) { const v = kv[k]; return v == null || v === '-' ? null : v; };
-    const status = slvStatus_(parts[0] || c.header_status);
+    const rawStatus = String(parts[0] || c.header_status || '').trim();
+    let status = slvStatus_(rawStatus), statusRaw = null;
+    if (!(status === 'open' || status === 'pending' || status === 'void' || (status && status.indexOf('closed-') === 0))) {
+      statusRaw = rawStatus || null;
+      status = 'pending';
+      problems.push(c.pid + ': status "' + rawStatus + '" is not open, pending, void or closed; loaded as pending');
+    }
+    // A yield card: the stored direction is the side of the YIELD, because the hourly marker reads a yield series
+    // (^TNX and the like) and scores direction x (yield - entry). "long (yield up)" is +1 and gains when the yield
+    // rises, which is a paid position, not long bonds. Only the title changes; the direction is stored as before.
+    let title = c.title, titleRaw = null;
+    const y = c.title.match(/(\S+)\s+(long|short)\s*\(yield (up|down)\)/i);
+    if (y) {
+      const side = y[2].toLowerCase(), way = y[3].toLowerCase();
+      if ((side === 'long') === (way === 'up')) {
+        titleRaw = c.title;
+        title = c.title.replace(y[0], (side === 'long' ? 'pay ' : 'receive ') + y[1] + ' (yield ' + way + ')');
+      } else {
+        problems.push(c.pid + ': "' + y[0] + '" contradicts itself (the direction is stored on the yield); title and direction left as printed, check the card');
+      }
+    }
     const asset = val('proxy');
     const mark = val('mark'), res = val('R');
     const markAt = (mark || res || '').match(/at (\d{4}-\d{2}-\d{2})/);
     const exit = status && status.indexOf('closed-') === 0 ? status.slice(7) : null;
+    const live = status === 'open' || status === 'pending';
+    const proxy = asset && live ? (SLV_YAHOO[asset] || null) : null;
+    // No proxy: the hourly marker cannot see the card, so it shows only the sleeve's own weekly mark.
+    if (live && !proxy) problems.push(c.pid + ': no proxy (' + (asset ? 'asset ' + asset + ' has no Yahoo series' : 'the META line names none') + '); not marked hourly');
+    if (live && c.direction == null) problems.push(c.pid + ': no long or short word in the title; no direction');
     return {
-      pid: c.pid, title: c.title, status: status, direction: c.direction,
+      pid: c.pid, title: title, status: status, direction: c.direction,
       asset_class: asset ? slvAssetClass_(asset) : null,
-      proxy: asset && (status === 'open' || status === 'pending') ? (SLV_YAHOO[asset] || null) : null,
+      proxy: proxy,
       opened: val('opened'), filled: val('filled'), closed: val('closed'),
       ref: slvNum_(val('ref')), entry: slvLevel_(val('entry')), stop: slvNum_(val('stop')), target: slvNum_(val('target')),
       rr: slvNum_(val('rr')), p: slvNum_(val('p')), p0: slvNum_(val('p0')), ev: slvNum_(val('ev')),
@@ -104,21 +142,43 @@ function parseSleeve_(text) {
         sleeve: true, asset: asset, horizon: val('horizon'), trend: val('trend'), rr_text: val('rr'), ev_text: val('ev'),
         mark: mark, result: res, catalyst: c.text.catalyst || null, priced: c.text.priced || null,
         against_daily: c.text.against_daily || null, why: c.text.why || null, rationale: c.text.rationale || null,
+        status_raw: statusRaw, title_raw: titleRaw,
       },
     };
   });
+  return { cards: rows, problems: problems };
+}
+
+// One alert mail a day at most (script property SLEEVE_ALERT_DAY). Never throws: a failed mail must not stop the load.
+function slvAlert_(lines) {
+  try {
+    const props = PropertiesService.getScriptProperties();
+    const today = new Date().toISOString().slice(0, 10);
+    if (props.getProperty('SLEEVE_ALERT_DAY') === today) return false;
+    MailApp.sendEmail(Session.getEffectiveUser().getEmail(), 'Macro sleeve loader: ' + lines.length + ' problem' + (lines.length === 1 ? '' : 's'),
+      'The hourly sleeve loader (Sleeve.gs) found:\n\n- ' + lines.join('\n- ') + '\n\nAt most one of these mails is sent per day.');
+    props.setProperty('SLEEVE_ALERT_DAY', today);
+    return true;
+  } catch (e) {
+    console.log('sleeve alert failed: ' + e);
+    return false;
+  }
 }
 
 function slvSend_(text) {
-  const cards = parseSleeve_(text);
-  if (!cards.length) return true;
+  const rep = parseSleeveReport_(text);
+  const cards = rep.cards;
+  if (!cards.length) { slvAlert_(['no cards parsed from macro_sleeve_current (' + String(text).length + ' characters)']); return true; }
   const r = UrlFetchApp.fetch(SLV_RPC, {
     method: 'post', contentType: 'application/json', muteHttpExceptions: true,
     headers: { apikey: SLV_KEY, Authorization: 'Bearer ' + SLV_KEY },
     payload: JSON.stringify({ p_token: TOKEN, p_cards: cards }),
   });
-  if (r.getResponseCode() !== 200) console.log('sleeve upsert ' + r.getResponseCode() + ' ' + r.getContentText().slice(0, 300));
-  return r.getResponseCode() === 200;
+  const code = r.getResponseCode();
+  if (code !== 200) console.log('sleeve upsert ' + code + ' ' + r.getContentText().slice(0, 300));
+  const lines = (code !== 200 ? ['upsert refused: HTTP ' + code + ' ' + r.getContentText().slice(0, 200)] : []).concat(rep.problems);
+  if (lines.length) slvAlert_(lines);
+  return code === 200;
 }
 
 // First run: every weekly copy, oldest first, so a card that has since closed keeps the thesis and signposts its
@@ -155,4 +215,4 @@ function setupSleeve() {
   syncSleeve();
 }
 
-if (typeof module !== 'undefined') module.exports = { parseSleeve_: parseSleeve_ };
+if (typeof module !== 'undefined') module.exports = { parseSleeve_: parseSleeve_, parseSleeveReport_: parseSleeveReport_, slvSend_: slvSend_, slvAlert_: slvAlert_ };
