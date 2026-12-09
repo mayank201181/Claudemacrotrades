@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns="http://purl.org/rss/1.0/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cb="http://www.cbwiki.net/wiki/index.php/Specification_1.2/">
+<channel rdf:about="https://www.rba.gov.au/rss/sample.xml"><title>SAMPLE Media Releases</title></channel>
+<item rdf:about="https://www.rba.gov.au/media-releases/2026/sample-mr.html">
+<title>Sample Synthetic Media Release</title>
+<link>https://www.rba.gov.au/media-releases/2026/sample-mr.html</link>
+<description>BODY TEXT THAT MUST NEVER BE PRINTED</description>
+<dc:date>2026-12-09T11:30+11:00</dc:date>
+<cb:news><cb:simpleTitle>Sample</cb:simpleTitle></cb:news>
+</item>
+</rdf:RDF>

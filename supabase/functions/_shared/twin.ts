@@ -18,7 +18,28 @@
 // to eight, and the 25-delta vol on the structure's own side by up to seven. It is a model's mid, not a
 // dealer's quote. Without rr the twin is priced flat at the at-the-money vol.
 // carry is the terms-currency rate less the base-currency rate, a year (the forward drift the market pack prints).
-import { type Bar, HOUR } from './marks.ts';
+//
+// THE TERMS PRICED ARE THE TERMS PRINTED (9 Dec 2026 desk review, "twin terms equal to the printed structure").
+// Until then a line that left a term out, or wrote one in a form this file did not expect, was priced on a
+// default with nothing said: no carry was a flat forward, no pay on a touch or a digital was a terms-currency
+// payout, "iv 1M 7.8" was a 1% vol and "strike 1M 156.50" a strike of 1 (the first number in the field), a cut
+// written "10:00 NY" was read as 10:00 Singapore, a second "strike" replaced the first, and a term under another
+// name ("barrier", "expiry", "tenor") was dropped. Now every term the line prints must be read whole or the twin
+// is skipped with the reason (twins_skipped, and twin_state "skipped: ..." on the dashboard):
+//   - strike, cut, iv and carry are required on every twin, pay on a touch or a digital (a spread has none);
+//   - a number is the field's first word (after an optional K, H, Kn or Kf label, or "~" on a vol), never a
+//     number picked out of other text;
+//   - a cut with a clock time names SGT or New York; a Tokyo or London cut is refused, since only the 10:00 New
+//     York cut and a stated time are priced;
+//   - a term given twice, a term this file does not know and a field with no value are refused ("barrier" is
+//     read as strike and "expiry" as cut, each only when the other is not also printed).
+// What R18 lets a line leave unprinted is still priced, and is said in `notes` (twins_notes): no rr is a flat
+// at-the-money vol, no bf with an rr is a zero butterfly, "pay -" on a touch or a digital is the terms currency.
+// The terms are those of the card's first priced line (twin_terms): R18 writes the line once, so a book copy
+// that later prints another line does not re-strike the twin, and that too is a note. structureNotes compares
+// the terms with the card's STRUCTURE line, which R18 does not make equal (a spread twin is struck REF/target
+// with a 21- or 10-weekday cut whatever tenor and strikes STRUCTURE prefers): a difference is reported, not fixed.
+import { type Bar, HOUR, zonedTime } from './marks.ts';
 import {
   call, type ConvexCard, digital, earlyCloseR, forward, isBinary, liveSinceFill, markConvexity, normPdf, nyClose, oneTouch, parseSgt, premium, scoreR,
   type Struct, valueAtTime,
@@ -53,17 +74,46 @@ export function twinTier(proxy: string): 1 | 2 {
   return p && G10.has(p[0]) && G10.has(p[1]) ? 1 : 2;
 }
 
+const TERMS = new Set(['strike', 'cut', 'pay', 'iv', 'rr', 'bf', 'carry']);
+const ALIAS: Record<string, string> = { barrier: 'strike', expiry: 'cut' };
+
 // The terms line as a key/value record (its "TWIN:" label is optional); an error string when it cannot be read.
+// Every field after the struct is "<term> <value>" with a term this file prices; nothing printed is dropped.
 export function parseTwin(line: string): Record<string, string> | string {
   const toks = (line ?? '').replace(/^\s*TWIN:\s*/i, '').split(/\s+·\s+/).map((t) => t.trim()).filter(Boolean);
   if (!toks.length) return 'empty';
   const out: Record<string, string> = { struct: toks[0].toLowerCase() };
   for (const t of toks.slice(1)) {
-    const sp = t.indexOf(' ');
-    if (sp > 0) out[t.slice(0, sp).toLowerCase()] = t.slice(sp + 1).trim();
+    const sp = t.search(/\s/);
+    const word = (sp > 0 ? t.slice(0, sp) : t).toLowerCase(), key = ALIAS[word] ?? word;
+    if (!TERMS.has(key)) return `term "${word.slice(0, 20)}" not read`;
+    if (sp <= 0) return `${key} has no value`;
+    if (key in out) return `${key} given twice`;
+    out[key] = t.slice(sp + 1).trim();
   }
-  for (const k of ['strike', 'cut', 'iv']) if (!out[k]) return `${k} missing`;
+  for (const k of ['strike', 'cut', 'iv', 'carry']) if (!out[k]) return `${k} missing`;
   return out;
+}
+
+// The number a field starts with (a typographic minus and thousands commas allowed), or null: a number further
+// into the field is never taken ("iv 1M 7.8" is not a 1% vol).
+const NUM_HEAD = /^[+\-−–]?(?:\d[\d,]*(?:\.\d*)?|\.\d+)(?=\s|%|$)/;
+const head = (s: string | undefined | null): number | null => {
+  const m = (s ?? '').trim().match(NUM_HEAD);
+  return m ? num(m[0]) : null;
+};
+
+// The cut in ms UTC, or null. A date alone is the 10:00 New York cut of that weekday; with a clock time the
+// field must name SGT or New York (NY, ET, EST, EDT). Another named cut (Tokyo, London) is not priced.
+function twinCut(s: string): number | null {
+  if (/\b(tokyo|tky|london|ldn)\b/i.test(s)) return null;
+  const tm = s.match(/(\d{4}-\d{2}-\d{2})\D{1,3}(\d{1,2}):(\d{2})/);
+  if (!tm) return /\d{1,2}:\d{2}/.test(s) ? null : nyCut(s);
+  if (/\bSGT\b/i.test(s)) return parseSgt(s);
+  if (!/\b(NY|New York|ET|EST|EDT)\b/i.test(s)) return null;
+  const day = Date.parse(tm[1] + 'T00:00:00Z'), hh = Number(tm[2]), mm = Number(tm[3]);
+  if (!Number.isFinite(day) || new Date(day).toISOString().slice(0, 10) !== tm[1] || hh > 23 || mm > 59) return null;
+  return zonedTime(tm[1], hh, mm, 'America/New_York');
 }
 
 // 10:00 New York on a weekday date, in ms UTC.
@@ -140,7 +190,8 @@ export function twinValue(c: TwinCard, spot: number, t0: number): { v: number; t
 
 // The twin as a convexity card, before its premium is known (markTwin sets p0fill from the fill).
 // `direction` is the linear card's: +1 long the proxy's own number, −1 short.
-export function twinCard(proxy: string, line: string, direction: number): TwinCard | string {
+// `notes`, when given, collects what the line left unprinted and the value priced in its place.
+export function twinCard(proxy: string, line: string, direction: number, notes: string[] = []): TwinCard | string {
   const pair = fxPair(proxy);
   if (!pair) return 'a twin needs a single FX proxy';
   const kv = parseTwin(line);
@@ -150,26 +201,32 @@ export function twinCard(proxy: string, line: string, direction: number): TwinCa
   if (direction !== 0 && UP.has(struct) !== direction > 0) return `struct ${struct} on a ${direction > 0 ? 'long' : 'short'} card`;
   if (struct.startsWith('ot') && pair.some((c) => NDF.has(c))) return `struct ${struct}: the bars cannot see an offshore touch on ${pair.join('')}`;
   const spread = struct === 'cs' || struct === 'ps';
-  const ks = kv.strike.split('/').map((x) => num(x));
+  // Each strike is a number alone, after an optional K, H, Kn or Kf label.
+  const ks = kv.strike.split('/').map((x) => { const m = x.trim().match(/^(?:(?:K|H|Kn|Kf)\s*=?\s*)?([\d.,]+)$/i); return m ? num(m[1]) : null; });
   if (ks.length !== (spread ? 2 : 1) || ks.some((x) => x == null || !(x > 0))) return `strike ${kv.strike}`;
   const [k, kf] = ks as number[];
   if (spread && (struct === 'cs' ? !(k < kf) : !(k > kf))) return `strike ${kv.strike}: Kn is the strike nearer the spot`;
-  const cut = /\d{1,2}:\d{2}/.test(kv.cut) ? parseSgt(kv.cut) : nyCut(kv.cut);
+  const cut = twinCut(kv.cut);
   if (cut == null) return `cut ${kv.cut}`;
-  const iv = num((kv.iv.match(/[\d.,]+\s*%/) ?? [kv.iv])[0]);
+  const iv = head(kv.iv.replace(/^\s*~\s*/, ''));
   if (iv == null || !(iv >= 0.5 && iv <= 80)) return `iv ${kv.iv}`;
   const blank = (x: string | undefined) => x == null || /^(-|n\/a)?$/i.test(x.trim());
-  const rr = blank(kv.rr) ? null : num(kv.rr), bf = blank(kv.bf) ? 0 : num(kv.bf);
+  const rr = blank(kv.rr) ? null : head(kv.rr), bf = blank(kv.bf) ? 0 : head(kv.bf);
+  if (kv.rr == null) notes.push('rr not printed: priced flat at the at-the-money vol');
+  else if (rr != null && kv.bf == null) notes.push('bf not printed: priced with a zero butterfly');
   if (!blank(kv.rr) && (rr == null || !(Math.abs(rr) <= 15))) return `rr ${kv.rr}`;
   if (bf == null || !(bf >= -1 && bf <= 5)) return `bf ${kv.bf}`;
   // The 25-delta vols; a wing under a quarter of the at-the-money vol is a misprint, not a smile.
   const wc = rr == null ? iv : iv + bf + rr / 2, wp = rr == null ? iv : iv + bf - rr / 2;
   if (!(Math.min(wc, wp) >= iv / 4)) return `rr ${kv.rr} against iv ${kv.iv}`;
   const perSession = (annualPct: number) => annualPct / 100 / Math.sqrt(252);
-  const cy = kv.carry == null || kv.carry === '-' ? 0 : num(kv.carry);
+  const cy = head(kv.carry); // "carry -" is not a rate: the forward drift is a term of the twin
   if (cy == null || !(Math.abs(cy) <= 25)) return `carry ${kv.carry}`;
-  const pay = ((kv.pay ?? '-').toUpperCase().match(/[A-Z]{3}|-/) ?? ['?'])[0];
+  // A touch or a digital pays in a currency the line must name; a spread has no payout currency.
+  if (!spread && kv.pay == null) return 'pay missing';
+  const pay = ((kv.pay ?? '-').trim().toUpperCase().match(/^(?:[A-Z]{3}|-)(?=\s|$)/) ?? ['?'])[0];
   if (pay !== '-' && !pair.includes(pay)) return `pay ${kv.pay}`;
+  if (!spread && pay === '-') notes.push(`pay -: paid in the terms currency (${pair[1]})`);
   return {
     struct, k, kf: spread ? kf : null, model: 'lognormal', fx: true, basePay: pay === pair[0], carry: cy / 100, cut,
     vol: perSession(iv), p0: null, p0fill: 0, wings: rr == null ? null : { c: perSession(wc), p: perSession(wp) },
@@ -273,14 +330,27 @@ export function twinFrozen(meta: Record<string, string>): { p0fill: number; fill
 // One card's twin, from the trade row to what dash-mark stores. `raw` is the proxy's hourly history (6 months),
 // `closing` the book's closing mark when the card closed on a changed view or a reader's close (a spot price).
 // A twin that already holds a mark keeps it through a failure (a Yahoo outage, say): `meta` is then null.
-export interface TwinTrade { proxy: string; direction: number | string | null; status: string; filled: string | null; closed: string | null; meta: Record<string, string> | null }
-export function scoreTwin(t: TwinTrade, raw: Bar[], closing: number | null, now: number, liveSnapshot = false): { meta: Record<string, string> | null; skipped: string | null } {
+// `notes` (dash-mark's twins_notes) never changes the mark: see the head of this file.
+export interface TwinTrade {
+  proxy: string; direction: number | string | null; status: string; filled: string | null; closed: string | null;
+  meta: Record<string, string> | null; structure?: string | null;
+}
+const sameLine = (a: string, b: string) => a.replace(/^\s*TWIN:\s*/i, '').replace(/\s+/g, ' ').trim() === b.replace(/^\s*TWIN:\s*/i, '').replace(/\s+/g, ' ').trim();
+export function scoreTwin(t: TwinTrade, raw: Bar[], closing: number | null, now: number, liveSnapshot = false): { meta: Record<string, string> | null; skipped: string | null; notes: string[] } {
   const meta = t.meta ?? {};
   const line = meta.twin_terms ?? meta.twin ?? '';
   const frozen = twinFrozen(meta);
-  const fail = (why: string) => ({ meta: frozen ? null : twinMeta(why, line), skipped: why });
-  const card = twinCard(t.proxy, line, Number(t.direction ?? 0));
+  const notes: string[] = [];
+  const fail = (why: string) => ({ meta: frozen ? null : twinMeta(why, line), skipped: why, notes });
+  if (meta.twin_terms && meta.twin && !sameLine(meta.twin, meta.twin_terms)) {
+    notes.push('the book now prints another TWIN line; the twin stays on the terms it was first priced on (R18: written once)');
+  }
+  // The struct must point the card's way, so a card with no side cannot carry a twin.
+  const dir = Number(t.direction ?? 0);
+  if (dir !== 1 && dir !== -1) return fail('the card has no direction');
+  const card = twinCard(t.proxy, line, dir, notes);
   if (typeof card === 'string') return fail(card);
+  notes.push(...structureNotes(t.structure, card));
   const fillTs = parseSgt(t.filled ?? undefined);
   if (fillTs == null) return fail('no fill time');
   const h = liveSinceFill(raw, fillTs, true);
@@ -292,5 +362,36 @@ export function scoreTwin(t: TwinTrade, raw: Bar[], closing: number | null, now:
     early = { ts: exitBar(h, d, closing) ?? Date.parse(d + 'T01:00:00Z'), px: closing };
   }
   const m = markTwin(card, h, fillTs, now, twinTier(t.proxy), { early, frozen, liveSnapshot });
-  return typeof m === 'string' ? fail(m) : { meta: twinMeta(m, line), skipped: null };
+  return typeof m === 'string' ? fail(m) : { meta: twinMeta(m, line), skipped: null, notes };
+}
+
+// Where the twin's terms differ from the card's STRUCTURE line, as far as that prose can be read: the kind of
+// structure, a spread's two strikes or the level beside "one-touch" or "digital", and a "cut" or "exp" day.
+// Nothing found in the prose gives no note. R18 strikes a twin on the card's own REF and target and sets its
+// cut by weekday count, so a difference here is the rule at work, reported so that it is seen.
+const MON = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+export function structureNotes(structure: string | null | undefined, card: Pick<TwinCard, 'struct' | 'k' | 'kf' | 'cut'>): string[] {
+  const s = structure ?? '', out: string[] = [];
+  if (!s.trim()) return out;
+  const kind = /\bput spread\b/i.test(s) ? 'ps' : /\bcall spread\b/i.test(s) ? 'cs' : /\bone[- ]touch\b/i.test(s) ? 'ot' : /\bdigital\b/i.test(s) ? 'dig' : null;
+  const mine = card.struct.replace(/-(up|dn)$/, '');
+  if (kind && kind !== mine) out.push(`STRUCTURE names a ${kind}, the twin is a ${card.struct}`);
+  const same = (a: number, b: number) => Math.abs(a - b) <= 1e-9 * Math.max(Math.abs(a), Math.abs(b), 1);
+  if (kind === mine && card.kf != null) {
+    const m = s.match(/(\d[\d,]*(?:\.\d+)?)\s*\/\s*(\d[\d,]*(?:\.\d+)?)\s+(?:put|call) spread/i);
+    const a = m ? num(m[1]) : null, b = m ? num(m[2]) : null;
+    if (a != null && b != null && !(same(a, card.k) && same(b, card.kf))) out.push(`STRUCTURE strikes ${m![1]}/${m![2]}, the twin's are ${card.k}/${card.kf}`);
+  } else if (kind === mine) {
+    const m = s.match(/(\d[\d,]*(?:\.\d+)?)\s+(?:one[- ]touch|digital)/i) ?? s.match(/(?:one[- ]touch|digital)\D{0,12}?(\d[\d,]*(?:\.\d+)?)/i);
+    const a = m ? num(m[1]) : null;
+    if (a != null && !same(a, card.k)) out.push(`STRUCTURE level ${m![1]}, the twin's is ${card.k}`);
+  }
+  const d = s.match(/\b(?:cut|exp(?:iry|ires)?)\.?\s+(\d{1,2})\s+([A-Za-z]{3})/i);
+  const mo = d ? MON.indexOf(d[2].toLowerCase()) : -1;
+  if (d && mo >= 0) {
+    // the twin's cut as a New York calendar day (the cut is 10:00 New York, or a stated time)
+    const ny = new Date(card.cut - 5 * HOUR);
+    if (ny.getUTCDate() !== Number(d[1]) || ny.getUTCMonth() !== mo) out.push(`STRUCTURE says ${d[0].trim()}, the twin's cut is ${ny.toISOString().slice(0, 10)}`);
+  }
+  return out;
 }

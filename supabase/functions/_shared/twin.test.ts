@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { type Bar, HOUR } from './marks.ts';
 import { digital, earlyCloseR, liveSinceFill, oneTouch, premium, type Struct, valueAtTime } from './convexity.ts';
 import {
-  exitBar, fxPair, markTwin, parseTwin, scoreTwin, smileShare, type TwinCard, twinCard, twinFrozen, twinMeta, type TwinMark, twinTier, type TwinTrade, twinValue, vvCall,
+  exitBar, fxPair, markTwin, parseTwin, scoreTwin, smileShare, structureNotes, type TwinCard, twinCard, twinFrozen, twinMeta, type TwinMark, twinTier, type TwinTrade, twinValue, vvCall,
 } from './twin.ts';
 
 const DAY = 24 * HOUR;
@@ -51,14 +51,16 @@ test('the terms line', () => {
   // terms pay unless the base currency is named; a spread ignores it
   assert.equal(ok<TwinCard>(twinCard('JPY=X', LINE.replace('pay USD', 'pay -'), -1)).basePay, false);
   assert.equal(ok<TwinCard>(twinCard('JPY=X', LINE.replace('pay USD', 'pay JPY (terms)'), -1)).basePay, false);
-  assert.equal(ok<TwinCard>(twinCard('JPY=X', LINE.replace(' · pay USD', ''), -1)).basePay, false);
+  // 9 Dec 2026 review: a touch or a digital that prints no pay is skipped (it was priced as a terms-currency payout)
+  err(twinCard('JPY=X', LINE.replace(' · pay USD', ''), -1), /^pay missing/);
   // spreads: Kn is the strike nearer the spot; thousands separators and a typographic minus are read
   const ps = ok<TwinCard>(twinCard('KRW=X', 'ps · strike 1,335/1,310 · cut 2026-11-25 · pay - · iv 10.4% DTCC 2026-11-09 [5d] · carry −1.30%', -1));
   assert.equal(ps.k, 1335); assert.equal(ps.kf, 1310); near(ps.carry, -0.013);
   const cs = ok<TwinCard>(twinCard('EURUSD=X', 'cs · strike 1.1650/1.1850 · cut 2026-12-01 · pay - · iv 5.7% · carry +1.40%', 1));
   assert.equal(cs.k, 1.165); assert.equal(cs.kf, 1.185); near(cs.carry, 0.014);
-  assert.equal(ok<TwinCard>(twinCard('KRW=X', 'dig-dn · strike 1,320 · cut 2026-11-25 · iv 10.4%', -1)).k, 1320);
-  near(ok<TwinCard>(twinCard('JPY=X', LINE.replace(' · carry -2.90%', ''), -1)).carry, 0);
+  assert.equal(ok<TwinCard>(twinCard('KRW=X', 'dig-dn · strike 1,320 · cut 2026-11-25 · pay USD · iv 10.4% · carry -1.30%', -1)).k, 1320);
+  // 9 Dec 2026 review: a line that prints no carry is skipped (it was priced on a flat forward)
+  err(twinCard('JPY=X', LINE.replace(' · carry -2.90%', ''), -1), /^carry missing/);
 
   // the smile: vol stays the at-the-money vol; a risk reversal adds the two 25-delta vols, annual per cent ÷ √252
   const ann = (x: number) => x * Math.sqrt(252) * 100;
@@ -76,7 +78,7 @@ test('the terms line', () => {
   near(nb[0], 6.7 - 0.975, 1e-9); near(nb[1], 6.7 + 0.975, 1e-9);
   const kw = wings('cs · strike 1,350/1,380 · cut 2026-11-25 · iv 10.4% · rr +0.75 · bf 0.30 · carry -1.30%', 'KRW=X', 1)!;
   near(kw[0], 10.4 + 0.3 + 0.375, 1e-9); near(kw[1], 10.4 + 0.3 - 0.375, 1e-9);
-  const eu = wings('dig-up · strike 1.1650 · cut 2026-12-01 · iv 5.7% · rr −0.33 · bf 0.16', 'EURUSD=X', 1)!; // a typographic minus
+  const eu = wings('dig-up · strike 1.1650 · cut 2026-12-01 · pay USD · iv 5.7% · rr −0.33 · bf 0.16 · carry +1.40%', 'EURUSD=X', 1)!; // a typographic minus
   near(eu[0], 5.7 + 0.16 - 0.165, 1e-9); near(eu[1], 5.7 + 0.16 + 0.165, 1e-9);
   err(twinCard('JPY=X', LINE.replace(' · carry', ' · rr skewed · carry'), -1), /^rr/);
   err(twinCard('JPY=X', LINE.replace(' · carry', ' · rr -19.5 · carry'), -1), /^rr/);
@@ -84,11 +86,11 @@ test('the terms line', () => {
   err(twinCard('JPY=X', LINE.replace(' · carry', ' · rr +11.5 · carry'), -1), /^rr \+11.5 against iv/); // a put wing of 0.95 on a 6.7 vol
 
   err(twinCard('JPY=X', LINE, 1), /ot-dn on a long card/);
-  err(twinCard('EURUSD=X', 'ps · strike 1.15/1.13 · cut 2026-12-01 · iv 5.7%', 1), /ps on a long card/);
-  err(twinCard('KRW=X', 'ot-dn · strike 1,320 · cut 2026-11-25 · iv 10.4%', -1), /offshore touch on USDKRW/);
-  err(twinCard('EURUSD=X', 'cs · strike 1.1850/1.1650 · cut 2026-12-01 · iv 5.7%', 1), /Kn is the strike nearer/);
-  err(twinCard('EURUSD=X', 'ps · strike 1.15/1.15 · cut 2026-12-01 · iv 5.7%', -1), /Kn is the strike nearer/);
-  err(twinCard('EURUSD=X', 'cs · strike 1.1650 · cut 2026-12-01 · iv 5.7%', 1), /^strike/);
+  err(twinCard('EURUSD=X', 'ps · strike 1.15/1.13 · cut 2026-12-01 · iv 5.7% · carry +1.40%', 1), /ps on a long card/);
+  err(twinCard('KRW=X', 'ot-dn · strike 1,320 · cut 2026-11-25 · pay USD · iv 10.4% · carry -1.30%', -1), /offshore touch on USDKRW/);
+  err(twinCard('EURUSD=X', 'cs · strike 1.1850/1.1650 · cut 2026-12-01 · iv 5.7% · carry +1.40%', 1), /Kn is the strike nearer/);
+  err(twinCard('EURUSD=X', 'ps · strike 1.15/1.15 · cut 2026-12-01 · iv 5.7% · carry +1.40%', -1), /Kn is the strike nearer/);
+  err(twinCard('EURUSD=X', 'cs · strike 1.1650 · cut 2026-12-01 · iv 5.7% · carry +1.40%', 1), /^strike/);
   err(twinCard('JPY=X', LINE.replace('155.50', '157.00/155.00'), -1), /^strike/);
   err(twinCard('JPY=X', LINE.replace('2026-11-25', '2026-11-28'), -1), /^cut/); // a Saturday
   err(twinCard('JPY=X', LINE.replace('2026-11-25', 'in two weeks'), -1), /^cut/);
@@ -346,4 +348,119 @@ test('one trade row through to its stored keys', () => {
   const out = scoreTwin(row({ meta: stored }), [], null, now);
   assert.match(out.skipped!, /no live hourly bars/); assert.equal(out.meta, null);
   assert.match(scoreTwin(row({ meta: {} }), raw, null, now).skipped!, /empty/);
+});
+
+// ---------- 9 Dec 2026 desk review: the terms priced are the terms printed ----------
+
+const FULL = 'ps · strike 158.00/155.00 · cut 2026-11-25 · pay - · iv 6.7% DTCC 2026-11-09 · rr -1.95 · bf 0.23 · carry -2.90%';
+
+test('review: a complete line is priced exactly as printed, with nothing assumed', () => {
+  const notes: string[] = [];
+  const c = ok<TwinCard>(twinCard('JPY=X', FULL, -1, notes));
+  assert.deepEqual(notes, []);
+  assert.equal(c.struct, 'ps'); assert.equal(c.k, 158); assert.equal(c.kf, 155);
+  assert.equal(c.cut, Date.UTC(2026, 10, 25, 15)); // 10:00 New York in winter
+  near(c.vol, 0.067 / Math.sqrt(252)); near(c.carry, -0.029);
+  near(c.wings!.c * Math.sqrt(252) * 100, 6.7 + 0.23 - 0.975, 1e-9); near(c.wings!.p * Math.sqrt(252) * 100, 6.7 + 0.23 + 0.975, 1e-9);
+  // labelled levels and "barrier" / "expiry" are the same terms under their other names
+  assert.deepEqual(twinCard('JPY=X', FULL.replace('158.00/155.00', 'Kn 158.00/Kf 155.00'), -1), c);
+  assert.deepEqual(twinCard('JPY=X', FULL.replace('cut 2026', 'expiry 2026'), -1), c);
+  const ot = ok<TwinCard>(twinCard('JPY=X', LINE.replace('strike 155.50', 'barrier H 155.50'), -1));
+  assert.equal(ot.k, 155.5);
+  assert.equal(ok<TwinCard>(twinCard('JPY=X', FULL.replace('iv 6.7%', 'iv ~6.7%'), -1)).vol, c.vol); // a five-day pool figure
+});
+
+test('review: each default the old parser took in silence is now a skip with its reason', () => {
+  const bad = (line: string, re: RegExp, proxy = 'JPY=X', dir = -1) => err(twinCard(proxy, line, dir), re);
+  // a term left out
+  bad(FULL.replace(' · carry -2.90%', ''), /^carry missing/);          // was a flat forward
+  bad(FULL.replace('carry -2.90%', 'carry -'), /^carry -/);            // was a flat forward
+  bad(LINE.replace(' · pay USD', ''), /^pay missing/);                 // was a terms-currency payout
+  // a number picked out of other text
+  bad(FULL.replace('iv 6.7%', 'iv 1M 6.7%'), /^iv 1M/);                // was a 1% vol
+  bad(LINE.replace('strike 155.50', 'strike 1M 155.50'), /^strike 1M/); // was a strike of 1
+  bad(LINE.replace('strike 155.50', 'strike 155.50 (target 154.00)'), /^strike/);
+  bad(FULL.replace('158.00/155.00', '158.00-155.00'), /^strike/);
+  bad(FULL.replace('rr -1.95', 'rr 25d -1.95'), /^rr 25d/);
+  bad(FULL.replace('bf 0.23', 'bf smile 0.23'), /^bf smile/);
+  bad(FULL.replace('carry -2.90%', 'carry fwd -2.90%'), /^carry fwd/);
+  bad(LINE.replace('pay USD', 'pay in USD'), /^pay in USD/);
+  // a term given twice, under another name, or with no value
+  bad(LINE + ' · strike 150.00', /^strike given twice/);               // the second replaced the first
+  bad(LINE.replace('cut 2026-11-25', 'cut 2026-11-25 · expiry 2026-12-21'), /^cut given twice/);
+  bad(LINE + ' · tenor 1M', /^term "tenor" not read/);                 // was dropped
+  bad(LINE + ' · knock-out 150', /^term "knock-out" not read/);
+  bad(LINE + ' · 5d', /^term "5d" not read/);
+  bad(LINE.replace('iv 6.7% DTCC 2026-11-09', 'iv'), /^iv has no value/);
+  // the cut: a clock time names its zone; a Tokyo or London cut is not the one priced
+  bad(LINE.replace('2026-11-25', '2026-11-25 10:00'), /^cut/);         // was read as 10:00 Singapore
+  bad(LINE.replace('2026-11-25', '2026-11-25 15:00 Tokyo'), /^cut/);   // was read as 15:00 Singapore
+  bad(LINE.replace('2026-11-25', '2026-11-25 Tokyo cut'), /^cut/);     // was priced at 10:00 New York
+  bad(LINE.replace('2026-11-25', '2026-11-25 25:00 NY'), /^cut/);
+  bad(LINE.replace('2026-11-25', '25 Nov'), /^cut/);
+});
+
+test('review: a cut with a New York time is that time in New York, in winter and in summer', () => {
+  const at = (cut: string) => ok<TwinCard>(twinCard('JPY=X', LINE.replace('2026-11-25', cut), -1)).cut;
+  assert.equal(at('2026-11-25 10:00 NY'), Date.UTC(2026, 10, 25, 15));  // was 02:00 UTC, thirteen hours early
+  assert.equal(at('2026-11-25 10:00 New York'), at('2026-11-25'));
+  assert.equal(at('2026-11-25 (10:00 NY cut)'), at('2026-11-25'));
+  assert.equal(at('2026-10-20 10:00 NY'), Date.UTC(2026, 9, 20, 14));   // EDT
+  assert.equal(at('2026-11-25 23:00 SGT'), Date.UTC(2026, 10, 25, 15)); // SGT as written, unchanged
+});
+
+test('review: what R18 lets a line leave unprinted is priced as before and said in the notes', () => {
+  const run = (line: string, proxy = 'JPY=X', dir = -1) => { const notes: string[] = []; return { c: ok<TwinCard>(twinCard(proxy, line, dir, notes)), notes }; };
+  const noRr = run(LINE);
+  assert.equal(noRr.c.wings, null); assert.deepEqual(noRr.notes, ['rr not printed: priced flat at the at-the-money vol']);
+  assert.deepEqual(run(LINE.replace(' · carry', ' · rr - · bf - · carry')).notes, []);       // "-" is the line's own word for no smile
+  assert.deepEqual(run(LINE.replace(' · carry', ' · rr -1.95 · carry')).notes, ['bf not printed: priced with a zero butterfly']);
+  const dash = run(LINE.replace('pay USD', 'pay -').replace(' · carry', ' · rr - · bf - · carry'));
+  assert.equal(dash.c.basePay, false); assert.deepEqual(dash.notes, ['pay -: paid in the terms currency (JPY)']);
+  assert.deepEqual(run(FULL.replace(' · pay -', '')).notes, []);                             // a spread has no payout currency
+});
+
+test('review: scoreTwin reports notes, keeps the first priced line, and refuses a card with no side', () => {
+  const now = Date.UTC(2026, 10, 12, 12);
+  const raw = hourly(H0, now, () => 158);
+  const row = (o: Partial<TwinTrade> = {}): TwinTrade => ({
+    proxy: 'JPY=X', direction: -1, status: 'open', filled: '2026-11-02 09:00 SGT', closed: null, meta: { twin: FULL }, ...o,
+  });
+  const first = scoreTwin(row(), raw, null, now);
+  assert.equal(first.skipped, null); assert.deepEqual(first.notes, []); assert.equal(first.meta!.twin_terms, FULL);
+  // the book later prints another line: the twin stays on its first terms and the response says so
+  const stored = { ...first.meta!, twin: FULL.replace('158.00/155.00', '157.00/154.00') };
+  const again = scoreTwin(row({ meta: stored }), raw, null, now);
+  assert.equal(again.meta!.twin_terms, FULL); assert.equal(again.meta!.twin_p0, first.meta!.twin_p0);
+  assert.equal(again.notes.length, 1); assert.match(again.notes[0], /another TWIN line/);
+  // the same line with its label and other spacing is not a change
+  assert.deepEqual(scoreTwin(row({ meta: { ...first.meta!, twin: 'TWIN:  ' + FULL.replace(/ · /g, '  ·  ') } }), raw, null, now).notes, []);
+  // a card with no side: the struct cannot be checked against it (it was priced unchecked)
+  for (const direction of [null, 0, '']) {
+    const r = scoreTwin(row({ direction }), raw, null, now);
+    assert.match(r.skipped!, /no direction/); assert.deepEqual(r.meta, { twin_state: 'skipped: the card has no direction' });
+  }
+  // a skip of a line never priced is stored with its reason; nothing is priced on a default
+  const bad = scoreTwin(row({ meta: { twin: FULL.replace(' · carry -2.90%', '') } }), raw, null, now);
+  assert.deepEqual(bad.meta, { twin_state: 'skipped: carry missing' });
+});
+
+test('review: the terms against the card\'s STRUCTURE line', () => {
+  const c = ok<TwinCard>(twinCard('JPY=X', FULL, -1));
+  assert.deepEqual(structureNotes(null, c), []);
+  assert.deepEqual(structureNotes('linear; he structures the option himself', c), []);
+  assert.deepEqual(structureNotes('158.00/155.00 put spread, cut 25 Nov NY 10:00', c), []);
+  // a made-up card whose prose prefers other strikes and an earlier expiry than its twin
+  assert.deepEqual(structureNotes('157/154 put spread exp 18 Nov (cut NY 10:00), the preferred form', c),
+    ['STRUCTURE strikes 157/154, the twin\'s are 158/155', 'STRUCTURE says exp 18 Nov, the twin\'s cut is 2026-11-25']);
+  assert.deepEqual(structureNotes('1M 157.00 one-touch, USD pay', c), ['STRUCTURE names a ot, the twin is a ps']);
+  const ot = ok<TwinCard>(twinCard('JPY=X', LINE, -1));
+  assert.deepEqual(structureNotes('USDJPY 155.50 one-touch, USD pay, cut 25 Nov (the twin)', ot), []);
+  assert.deepEqual(structureNotes('USDJPY 154.00 one-touch, USD pay', ot), ['STRUCTURE level 154.00, the twin\'s is 155.5']);
+  assert.deepEqual(structureNotes('one-touch at 154.00', ot), ['STRUCTURE level 154.00, the twin\'s is 155.5']);
+  // through scoreTwin the row's structure column feeds the notes and never the mark
+  const now = Date.UTC(2026, 10, 12, 12), raw = hourly(H0, now, () => 158);
+  const base: TwinTrade = { proxy: 'JPY=X', direction: -1, status: 'open', filled: '2026-11-02 09:00 SGT', closed: null, meta: { twin: FULL } };
+  const a = scoreTwin(base, raw, null, now), b = scoreTwin({ ...base, structure: '157/154 put spread exp 18 Nov' }, raw, null, now);
+  assert.deepEqual(b.meta, a.meta); assert.equal(b.notes.length, 2);
 });

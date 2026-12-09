@@ -1,0 +1,5 @@
+<?xml version="1.0"?><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns="http://purl.org/rss/1.0/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cb="http://www.cbwiki.net/wiki/index.php/Specification_1.1">
+<channel rdf:about="https://www.rba.gov.au/"><title>SAMPLE</title></channel>
+<item rdf:about="https://www.rba.gov.au/speeches/2026/sample-sp.html"><title>Speech: Sample synthetic speech</title><link>https://www.rba.gov.au/speeches/2026/sample-sp.html</link><dc:date>2026-12-09T09:45:00+00:00</dc:date><dc:language>en</dc:language></item>
+<item rdf:about="https://www.rba.gov.au/speeches/2027/sample-future.html"><title>Speech: Sample synthetic item dated a year ahead</title><link>https://www.rba.gov.au/speeches/2027/sample-future.html</link><dc:date>2027-12-22T13:30:13+00:00</dc:date></item>
+</rdf:RDF>

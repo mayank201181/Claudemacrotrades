@@ -1,0 +1,118 @@
+// Hourly fill of a resting limit on a macro-sleeve card (9 Dec 2026 desk review, "hourly fill of pending sleeve
+// limits"). Kept apart from dash-mark so it can be tested.
+//
+// The Sunday sleeve task writes a card it will not chase as "pending limit": entry = the limit (a pullback level),
+// valid 10 sessions. Until now nothing looked at the limit between two Sunday runs, so a card whose limit traded on
+// Monday stayed pending all week and took its fill from the next weekly file. dash-mark now gives it the treatment
+// rule R60 gives a daily-book card resting at its REF: the first complete hourly bar that reaches the limit fills
+// it, at the limit, at that bar's start.
+//
+//   long  (direction +1): a bar's low  <= limit
+//   short (direction -1): a bar's high >= limit
+//   entry = the limit, never better (a bar that opens through the limit still fills at the limit)
+//   filled = that bar's start, "YYYY-MM-DD HH:MM SGT"
+//
+// A card is a resting limit when it is class macro, pending, not filled, and carries a numeric entry: Sleeve.gs
+// stores an entry only when the META field starts with a number ("4.792 (limit)"); a plain pending card prints a
+// fill rule there ("Mon 7 Dec close") and keeps entry null, so it is left to the Sunday task.
+import { type Bar, HOUR, isLive } from './marks.ts';
+
+const SGT = 8 * HOUR;
+const DAY = 24 * HOUR;
+
+export interface SleeveRow {
+  model: string; pid: string; status: string | null; tclass: string | null; proxy: string | null;
+  direction: number | string | null; opened: string | null; filled: string | null;
+  ref: number | string | null; entry: number | string | null; stop: number | string | null;
+  meta: Record<string, unknown> | null;
+}
+
+export type SleeveVerdict =
+  // The limit traded: what dash-mark writes to the row.
+  | { kind: 'fill'; entry: number; filled: string; barTs: number; meta: Record<string, string> }
+  // Priceable, and the limit has not traded (or the card is not a limit, or its 10 sessions are over).
+  | { kind: 'waiting'; reason: string }
+  // Cannot be judged on hourly bars: no Yahoo proxy, no bars, or the proxy is not the card's own series.
+  | { kind: 'unpriced'; reason: string };
+
+export interface SleeveOpts {
+  validSessions?: number; // the limit's life in weekday sessions from its open date (the sleeve task: 10)
+  refBand?: number;       // the proxy must trade within this share of the card's REF when the window opens
+}
+
+const fin = (x: unknown): number | null => {
+  if (x == null || x === '') return null;
+  const v = Number(x);
+  return Number.isFinite(v) ? v : null;
+};
+const ymd = (t: number) => new Date(t).toISOString().slice(0, 10);
+
+// The bar's start as the book writes a fill time.
+export function sgtStamp(ts: number): string {
+  const s = new Date(ts + SGT).toISOString();
+  return `${s.slice(0, 10)} ${s.slice(11, 16)} SGT`;
+}
+
+// The n-th weekday counted from `date` itself (n = 1 is the first weekday on or after it), as YYYY-MM-DD.
+export function nthWeekday(date: string, n: number): string | null {
+  let t = Date.parse(date + 'T00:00:00Z');
+  if (!Number.isFinite(t) || ymd(t) !== date || !(n >= 1)) return null;
+  for (let k = 0; ; t += DAY) {
+    const wd = new Date(t).getUTCDay();
+    if (wd !== 0 && wd !== 6 && ++k >= n) return ymd(t);
+  }
+}
+
+// One pending sleeve card against its proxy's hourly bars (stamped at their start, `live` set by markLive; a
+// two-leg proxy's bars carry h = l = c, so such a card fills on an hourly close).
+// The window opens at 00:00 SGT on the card's open date (the sleeve fills "on or after its open date") and takes
+// complete bars only: a fill is written once and never recomputed, so a bar still running is left to the next run.
+export function sleeveLimitFill(t: SleeveRow, hourly: Bar[], now: number, opts: SleeveOpts = {}): SleeveVerdict {
+  const validSessions = opts.validSessions ?? 10, refBand = opts.refBand ?? 0.1;
+  const asset = typeof t.meta?.asset === 'string' && t.meta.asset ? ` (asset ${t.meta.asset})` : '';
+  if (!t.proxy) return { kind: 'unpriced', reason: `no Yahoo proxy${asset}` };
+  const limit = fin(t.entry);
+  if (limit == null) return { kind: 'waiting', reason: 'no numeric limit: fills on the Sunday task\'s own rule' };
+  const dir = fin(t.direction);
+  if (dir !== 1 && dir !== -1) return { kind: 'unpriced', reason: 'no direction' };
+  const stop = fin(t.stop);
+  // A limit on the wrong side of its stop is a misread card, not an order.
+  if (stop != null && !(dir > 0 ? stop < limit : stop > limit)) return { kind: 'unpriced', reason: `stop ${stop} is on the wrong side of the limit ${limit}` };
+  const od = (t.opened ?? '').match(/\d{4}-\d{2}-\d{2}/)?.[0];
+  const start = od ? Date.parse(od + 'T00:00:00Z') - SGT : NaN;
+  const lastDay = od ? nthWeekday(od, validSessions) : null;
+  if (!od || !Number.isFinite(start) || !lastDay) return { kind: 'unpriced', reason: `open date ${t.opened ?? '-'} not read` };
+  if (!hourly.length) return { kind: 'unpriced', reason: `no hourly bars for ${t.proxy}` };
+  if (hourly[0].ts > start) return { kind: 'unpriced', reason: `hourly bars for ${t.proxy} start after the card's open date` };
+
+  // The proxy must be the card's own series: the last price before the window (else the window's first open)
+  // has to sit near the card's REF. A card whose levels are on another scale would fill at once and wrongly.
+  const ref = fin(t.ref) ?? limit;
+  const before = hourly.filter((b) => b.ts + HOUR <= start).pop();
+  const window = hourly.filter((b) => b.ts >= start && now - b.ts >= HOUR && isLive(b));
+  const at = before?.c ?? window[0]?.o;
+  if (at == null) return { kind: 'waiting', reason: `limit ${limit} resting: no complete hourly bar since ${od}` };
+  if (!(ref > 0) || !(at > 0) || Math.abs(at / ref - 1) > refBand) {
+    return { kind: 'unpriced', reason: `${t.proxy} trades at ${+at.toPrecision(7)}, the card's REF is ${ref}: not the same series` };
+  }
+
+  for (const b of window) {
+    // The limit lives `validSessions` weekdays; a bar dated after the last of them cannot fill it.
+    if (ymd(b.ts) > lastDay) return { kind: 'waiting', reason: `limit ${limit} lapsed after ${validSessions} sessions (${lastDay}): the Sunday task closes it` };
+    if (dir > 0 ? b.l <= limit : b.h >= limit) {
+      const touched = dir > 0 ? b.l : b.h;
+      return {
+        kind: 'fill', entry: limit, filled: sgtStamp(b.ts), barTs: b.ts,
+        meta: {
+          filled_by: 'dash-mark',
+          fill_basis: `limit ${limit} touched on the hourly bar starting ${sgtStamp(b.ts)} (${dir > 0 ? 'low' : 'high'} ${+touched.toPrecision(8)}); filled at the limit`,
+        },
+      };
+    }
+  }
+  const last = window[window.length - 1];
+  if (ymd(now - HOUR) > lastDay) {
+    return { kind: 'waiting', reason: `limit ${limit} lapsed after ${validSessions} sessions (${lastDay}): the Sunday task closes it` };
+  }
+  return { kind: 'waiting', reason: `limit ${limit} not touched to ${last ? sgtStamp(last.ts + HOUR) : od}` };
+}
