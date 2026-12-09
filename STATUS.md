@@ -1510,7 +1510,11 @@ a compliance view). Details in `docs/history.md`.
     one supported angle (Finfluencers, Kakhbod et al. 2023). Our stance ledger is too thin to score voices (96
     speakers with 10+ entries). PROPOSED, waiting on his card: a one-off Gemini study of 30-40 top voices over 3 years
     (drift-adjusted tilt, trend-following beta, 20/60d hit rate, consensus extremes); a STANCES tag rule only if skill
-    varies. Nothing built.
+    varies. HIS YES 9 Dec 22:18 SGT. Design: Gemini Deep Research (4 batches, 36 voices from the ledger, 1 Dec
+    2023 to 8 Dec 2026, GOLD/OIL/USD/UST10Y/SPX) only extracts dated calls with quotes and URLs; Claude scores them
+    with project file author_sentiment/score_calls.py (Yahoo prices, drift-adjusted 20/60d hits, trend-following
+    corr, date-shuffle placebo, consensus terciles). Prompts in project files author_sentiment/. Waiting for his Mac
+    (built-in browser) to submit the batches; outcome numbers stay out of the repo.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
