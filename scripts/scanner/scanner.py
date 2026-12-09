@@ -7,6 +7,8 @@
 What it does, every morning, over the market pack's price universe (Yahoo daily bars, up to 16 years, cached) and the
 CFTC Traders in Financial Futures / Disaggregated reports (public Socrata API, weekly since 2006):
 
+  FX series ("=X") are built on the 17:00 New York session (see fx_bars); tests in test_scanner_fx.py.
+
   1. flags today's extremes: closes outside the 20-day Bollinger band for 4+ sessions, stretch from the 20-day mean
      of 2.5 ATR or more, RSI(14) at 75/25, a 20-day move of 2 sigma or more against its own 3-year distribution,
      a cross-asset pair whose legs have diverged by 2.2 sigma while still correlated, and a CFTC net position at or
@@ -140,8 +142,7 @@ def yahoo_bars(sym, rng):
     regular = res.get("meta", {}).get("currentTradingPeriod", {}).get("regular", {})
     session_end = regular.get("end")
     # A16 PY02: the session date is the stamp's date in the venue's own time zone (Yahoo stamps Tokyo and Sydney
-    # bars at local midnight, the previous UTC day). FX keeps Yahoo's London-day bar (00:00 to 00:00 London): the
-    # scanner's multi-year base rates need its 15-year history, and hourly bars (17:00 New York) go back 730 days only.
+    # bars at local midnight, the previous UTC day). FX ("=X") no longer comes through here: see fx_bars below.
     try:
         vtz = ZoneInfo(res.get("meta", {}).get("exchangeTimezoneName") or "UTC")
     except Exception:
@@ -192,6 +193,128 @@ def fred_bars(sid, rng):
     return out
 
 
+# ---------------------------------------------------------------- FX on the 17:00 New York session
+# Bug of 9 Dec 2026: the scanner kept Yahoo's FX daily bar under its London date. A completed Yahoo FX daily bar is a
+# snapshot at 00:00 London (open == close), so the bar dated D holds the close of the session BEFORE D, and with the
+# bar of the running day left out the file printed "EURUSD ... 1.0822 (2026-12-07)": the close of Fri 4 Dec plus the
+# weekend gap, two sessions behind a spot near 1.087. The owner's convention is FX closes at 17:00 New York everywhere.
+# Construction, the same as scripts/marketpack/marketpack.py (fx_ny_sessions, fx_london_shift, expected_session),
+# copied here because this file runs as a standalone copy:
+#   - the last 730 days: hourly bars cut at 17:00 New York (a bar belongs to the session ending at the next 17:00);
+#   - before that (hourly bars do not go further back): the daily bar shifted, close of session D := open of the bar
+#     after D, the last bar used for its open only. Both parts carry the New York session date, so no bar is a day off.
+# The cache for these series is a new file, history/<label>.ny17.csv: it never holds a London-dated row, and the old
+# <label>.csv is neither read nor written, so the first run after this change rebuilds each FX series by itself.
+NY = ZoneInfo("America/New_York")
+LDN = ZoneInfo("Europe/London")
+FX_BASIS = "ny17"       # cache version key for FX series, part of the file name
+FX_HOURLY_MIN = 60      # completed hourly sessions needed before the hourly part is trusted on a full build
+
+
+def now_ts():
+    return time.time()
+
+
+def is_fx(syms):
+    return all(sym.endswith("=X") for sym in syms.split("|"))
+
+
+def _ny_cut(d):
+    return dt.datetime(d.year, d.month, d.day, 17, tzinfo=NY).timestamp()
+
+
+def weekdays_between(a, b):
+    """Number of weekdays after a, up to and including b (0 when b <= a)."""
+    n, d = 0, a
+    while d < b:
+        d += dt.timedelta(days=1)
+        n += d.weekday() < 5
+    return n
+
+
+def expected_fx_session(now):
+    """The session an FX row should be showing: the latest weekday whose 17:00 New York has passed. Holidays are
+    not known here, so an older bar is labelled 'stale by N d', never guessed away."""
+    d = dt.datetime.fromtimestamp(now, NY).date()
+    while d.weekday() >= 5 or _ny_cut(d) > now:
+        d -= dt.timedelta(days=1)
+    return d
+
+
+def stale_tag(date_iso, now):
+    """', stale by N d' when the last completed 17:00 New York session in the data is older than the expected one."""
+    last, exp = dt.date.fromisoformat(date_iso), expected_fx_session(now)
+    return f", stale by {weekdays_between(last, exp)} d" if last < exp else ""
+
+
+def yahoo_raw(sym, rng, interval):
+    """Yahoo chart rows as (timestamp, open, high, low, close), nulls included."""
+    path = f"/v8/finance/chart/{urllib.parse.quote(sym)}?range={rng}&interval={interval}&includePrePost=false"
+    try:
+        j = json.loads(get("https://query1.finance.yahoo.com" + path))
+    except Exception:
+        j = json.loads(get("https://query2.finance.yahoo.com" + path))
+    res = j["chart"]["result"][0]
+    q = res["indicators"]["quote"][0]
+    return list(zip(res.get("timestamp") or [], q["open"], q["high"], q["low"], q["close"]))
+
+
+def fx_ny_sessions(rows, now):
+    """Hourly Yahoo FX rows -> [(session date, close, high, low)] of COMPLETED 17:00 New York sessions. A bar belongs
+    to the session that ends at the next 17:00 New York; Sunday evening trading belongs to Monday. The session still
+    trading (its 17:00 has not passed) is left out."""
+    by = {}
+    for t, o, h, l, c in rows:
+        if c is None or c != c or c <= 0:
+            continue
+        d = (dt.datetime.fromtimestamp(t, NY) + dt.timedelta(hours=7)).date()
+        if d.weekday() == 5:
+            continue
+        if d.weekday() == 6:
+            d += dt.timedelta(days=1)
+        h, l = (h if h else c), (l if l else c)
+        b = by.get(d)
+        by[d] = [c, h, l] if b is None else [c, max(b[1], h), min(b[2], l)]
+    return [(d.isoformat(), float(by[d][0]), float(by[d][1]), float(by[d][2])) for d in sorted(by) if _ny_cut(d) <= now]
+
+
+def fx_london_shift(rows):
+    """Daily Yahoo FX rows -> [(session date, close, high, low)]: a completed daily bar is a 00:00 London snapshot, so
+    session D's close is the open of the bar after D. The last bar (the running day) gives its open only."""
+    ok = [r for r in rows if r[1] and r[4] and r[1] == r[1] and r[4] == r[4] and r[1] > 0 and r[4] > 0]
+    out = []
+    for i in range(len(ok) - 1):
+        d = dt.datetime.fromtimestamp(ok[i][0], LDN).date()
+        if d.weekday() >= 5:
+            continue
+        c = float(ok[i + 1][1])
+        h, l = float(ok[i][2] or c), float(ok[i][3] or c)
+        out.append((d.isoformat(), c, max(h, c), min(l, c)))
+    return out
+
+
+def fx_bars(sym, full, now, probe_daily=False):
+    """One FX symbol on the 17:00 New York session -> (rows, basis). full: 15 years (shifted daily bars up to the first
+    whole hourly session, hourly sessions after); otherwise a 3-month hourly top-up. basis 'fx60' when the newest rows
+    come from hourly bars, 'fxday' when hourly bars are missing and every row is the shifted daily bar (those end one
+    session earlier and print 'stale by 1 d'). The first hourly session of a pull is partial and is dropped.
+    probe_daily: a symbol with no usable daily series (CNH=X) is refused on a top-up too, as on a full build, so a
+    label's history is never continued with another symbol."""
+    try:
+        sess = fx_ny_sessions(yahoo_raw(sym, "730d" if full else "3mo", "60m"), now)[1:]
+    except Exception:      # noqa
+        sess = []
+    if not full and len(sess) > 20 and not probe_daily:
+        return sess, "fx60"
+    time.sleep(0.7)
+    day = fx_london_shift(yahoo_raw(sym, "15y" if full else "3mo", "1d"))
+    if len(day) <= (200 if full else 20):
+        return [], "fxday"
+    if len(sess) < (FX_HOURLY_MIN if full else 20):
+        return day, "fxday"
+    return ([r for r in day if r[0] < sess[0][0]] if full else []) + sess, "fx60"
+
+
 def cache_path(outdir, label):
     return os.path.join(outdir, "history", label.replace(" ", "_").replace("/", "_") + ".csv")
 
@@ -225,6 +348,40 @@ def merge(old, new):
     return [r for r in rows if r[0] < today or (r[0] == today and today_seen)]
 
 
+def load_fx(outdir, label, syms, fetch, now):
+    """An FX series on the 17:00 New York session from its own cache file (history/<label>.ny17.csv). A missing or
+    short file is built whole (15 years); otherwise the last 3 months of hourly sessions are merged in. Rows from
+    the old London-dated cache (history/<label>.csv) are never read, so the two bases cannot meet in one series."""
+    path = cache_path(outdir, f"{label}.{FX_BASIS}")
+    rows = read_cache(path)
+    if not fetch:
+        return rows
+    full = len(rows) < 500
+    got, basis = [], ""
+    alts = syms.split("|")
+    for sym in alts:
+        try:
+            got, basis = fx_bars(sym, full, now, probe_daily=len(alts) > 1)
+            if len(got) > (200 if full else 20):
+                break
+            got = []
+        except Exception as e:      # noqa
+            got = []
+            note(f"{label}: {sym} {type(e).__name__}")
+        time.sleep(0.7)
+    if not got:
+        note(f"{label}: no bars fetched, cache of {len(rows)} used")
+    elif basis == "fxday":
+        if not full:    # never overwrite hourly sessions already cached with the shifted daily bar
+            got = [r for r in got if r[0] > rows[-1][0]]
+        note(f"{label}: no hourly bars, shifted daily bars used (00:00 London snapshot, one session behind)")
+    if got:
+        rows = merge(rows, got)
+        write_cache(path, rows)
+    time.sleep(0.7)
+    return rows
+
+
 VENUE_DATES_MARK = "venue_dates_v1"  # A16 PY02: caches written before venue-dated bars are rebuilt once
 
 
@@ -233,7 +390,15 @@ def load_history(outdir, fetch=True):
     mark = os.path.join(outdir, "history", VENUE_DATES_MARK)
     rebuild = fetch and not os.path.exists(mark)
     rebuild_failed = False
+    now = now_ts()
     for label, syms, kind, group in ASSETS:
+        if is_fx(syms):
+            rows = load_fx(outdir, label, syms, fetch, now)
+            if len(rows) >= 300:
+                series[label] = {"kind": kind, "group": group, "rows": rows, "fx": True}
+            else:
+                note(f"{label}: only {len(rows)} bars, skipped")
+            continue
         path = cache_path(outdir, label)
         rows = [] if rebuild else read_cache(path)
         if fetch:
@@ -755,9 +920,10 @@ def fmt_level(x):
 
 
 def build(outdir, fetch):
-    now = dt.datetime.now(SGT)
+    now = dt.datetime.fromtimestamp(now_ts(), SGT)
     today = now.date()
     series = load_history(outdir, fetch)
+    fx_labels = {label for label, s in series.items() if s.get("fx")}
     flags, tests = [], 0
     per_asset_lines = []
     for label, s in series.items():
@@ -810,14 +976,16 @@ def build(outdir, fetch):
     L.append("")
     L.append("## A. TODAY'S EXTREMES (one line per asset and signal; direction = side of the extreme; base rate = how often the move reverted "
              "over 5 / 10 / 20 sessions after the same extreme in this series, against the unconditional rate; med = median forward move, signed)")
-    L.append("Columns: asset | signal | reading | last close (bar date) | 5d / 10d / 20d reversion rate vs baseline (n, median move, p) | verdict")
+    L.append("Columns: asset | signal | reading | last close (bar date; FX: the 17:00 New York close and its New York session date, "
+             "'stale by N d' when that session is older than the latest completed one) | 5d / 10d / 20d reversion rate vs baseline (n, median move, p) | verdict")
     if not flags:
         L.append("none today")
     for f in flags:
         side = "UP extreme" if f["dir"] > 0 else "DOWN extreme"
         if f["signal"] == "PAIR_DIV":
             side = "leg a rich" if f["dir"] > 0 else "leg a cheap"
-        L.append(f"{f['asset']} | {f['signal']} {side} | {f['read']} | {fmt_level(f['close'])} ({f['date']}) | {fmt_br(f['br'], f['kind'])} | {f['verdict']}")
+        stale = stale_tag(f["date"], now.timestamp()) if fx_labels & set(f["asset"].split(" vs ")) else ""
+        L.append(f"{f['asset']} | {f['signal']} {side} | {f['read']} | {fmt_level(f['close'])} ({f['date']}{stale}) | {fmt_br(f['br'], f['kind'])} | {f['verdict']}")
     L.append("")
     L.append("## B. SEASONAL WINDOWS OPENING NOW (the next 20 sessions from today's calendar date in each past year; only windows with a hit rate "
              "of 70% or more over 10+ years are listed; placebo = share of all start dates in this series passing the same rule)")
@@ -875,6 +1043,9 @@ def build(outdir, fetch):
              "percentile). It is what a fade had to sit through, a guide to stop width, not a stop. 'last' = the three most recent past events.")
     L.append("- Seasonality uses calendar start dates, 20 sessions forward, one observation per year; it says nothing about why, and the placebo rate "
              "shows how often such a window appears by chance in the same series.")
+    L.append("- FX (every '=X' series; DXY is an index and keeps its own bar): sessions close at 17:00 New York. The last 730 days are hourly bars "
+             "cut at 17:00 New York; older history is Yahoo's daily bar moved to the session it closes (a 00:00 London snapshot, about two hours "
+             "after the cut, and after the weekend for a Friday). Dates are New York session dates throughout.")
     L.append("- Not covered: intraday extremes, option skew, single stocks, anything needing a paid source. Positioning here is "
              "US futures only; the database's 83 positioning series stay under R02.")
     if NOTES:
