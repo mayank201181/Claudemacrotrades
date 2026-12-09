@@ -1503,6 +1503,14 @@ a compliance view). Details in `docs/history.md`.
     override as a paragraph at the top of Drive spec `podcast_digest_v3_4_spec_gemini`. The app splits feeds on h2
     (`_shared/feeds.ts`), so each episode becomes its own card; no code change. CHECKED 8 Dec 06:30 SGT, PASS: the
     Gemini edition opens with a one-line header, then six episode cards, then the take and tables. CLOSED.
+51. **Author-sentiment heatmap (9 Dec; owner's ask, thread "Assess author-sentiment heatmap for the desk").**
+    He saw a sentimentviz.com per-author gold/commodities bias heatmap. Verdict: not worth buying (invite-only, no
+    API or pricing, evidence is hand-picked turns). Published work finds crowd/newsletter sentiment levels do not
+    predict returns (trend-following, continuation at extremes), matching R09/R68; per-author skill dispersion is the
+    one supported angle (Finfluencers, Kakhbod et al. 2023). Our stance ledger is too thin to score voices (96
+    speakers with 10+ entries). PROPOSED, waiting on his card: a one-off Gemini study of 30-40 top voices over 3 years
+    (drift-adjusted tilt, trend-following beta, 20/60d hit rate, consensus extremes); a STANCES tag rule only if skill
+    varies. Nothing built.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
