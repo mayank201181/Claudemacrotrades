@@ -150,9 +150,12 @@ async function writeThread(sql: Db, data: Json): Promise<string[]> {
 // book has not listed for three days is closed as dropped (Gemini's own exit is not machine-readable).
 async function writeGeminiBook(sql: Db, d: string, sentAt: string, sections: { title: string; html: string }[]): Promise<string> {
   const book = sections.filter((s) => isBookSection(s.title));
-  const trades = parseGeminiTrades(book.map((s) => s.html).join(' '));
+  // `d` is the edition's digest date in Singapore time: the opened/filled fallback for a card that prints no open date.
+  const warnings: string[] = [];
+  const trades = parseGeminiTrades(book.map((s) => s.html).join(' '), d, warnings);
+  const warn = warnings.length ? `; WARNINGS: ${warnings.join('; ')}` : '';
   // An edition with no book cards leaves the book alone (Carbon has printed none since 1 Dec 2026).
-  if (!trades.length) return 'gemini book: no cards in this edition, book left as held';
+  if (!trades.length) return `gemini book: no cards in this edition, book left as held${warn}`;
   // R66: a booked card with no WHY takes the reason of the newest Neon/Carbon/Pipeline Neon proposal on the same proxy
   // and side from the last 10 days (the Marker books a proposal a day later without its reason).
   if (trades.some((t) => !t.thesis && t.proxy)) {
@@ -169,38 +172,55 @@ async function writeGeminiBook(sql: Db, d: string, sentAt: string, sections: { t
   const [held] = await sql`select updated from dash.book_state where model = 'gemini'`;
   const newer = !held?.updated || stamp >= held.updated;
   for (const t of trades) {
+    const live = t.status === 'open' || t.status === 'pending';
+    // The three flags added 9 Dec 2026 are written only when they apply (a JSON null would read as "set" to a key test).
+    const meta: Json = { ...t.meta, last_listed: d };
+    for (const k of ['filled_basis', 'proxy_unmapped', 'close_basis']) if (meta[k] == null) delete meta[k];
     const row = {
       model: 'gemini', pid: t.pid, title: t.title, status: t.status, asset_class: t.asset_class, direction: t.direction, tclass: t.tclass,
-      proxy: t.proxy, opened: t.opened, filled: t.filled, ref: t.ref, entry: t.entry, stop: t.stop, target: t.target,
-      closed: t.status === 'open' ? null : d, exit_reason: t.status === 'open' ? null : 'view', structure: t.structure,
+      proxy: t.proxy, opened: t.opened, filled: t.filled, ref: t.ref, entry: t.entry, stop: t.stop, target: t.target, rr: t.rr,
+      // A card Gemini prints as closed has no machine-readable exit: result_r is written as null (never 0) and
+      // meta.close_basis says why. dash.trades.result_r is not touched on a re-ingest either.
+      closed: live ? null : d, exit_reason: live ? null : 'view', result_r: null, structure: t.structure,
       thesis: t.thesis, invalidation: t.invalidation,
-      meta: sql.json({ ...t.meta, last_listed: d } as Json), first_seen: d, last_seen: d,
+      meta: sql.json(meta), first_seen: d, last_seen: d,
     };
     if (newer) {
+      // A held open date or fill is never replaced, and a held null is filled (a pending card gets its fill from the
+      // edition that first prints it OPEN). filled_basis is kept only when this write is what sets the fill.
       await sql`insert into dash.trades ${sql(row as Json)} on conflict (model, pid) do update set
           status = excluded.status, closed = excluded.closed, exit_reason = excluded.exit_reason,
           opened = coalesce(dash.trades.opened, excluded.opened), filled = coalesce(dash.trades.filled, excluded.filled),
           proxy = coalesce(dash.trades.proxy, excluded.proxy), entry = coalesce(dash.trades.entry, excluded.entry),
           ref = coalesce(dash.trades.ref, excluded.ref), stop = coalesce(dash.trades.stop, excluded.stop),
-          target = coalesce(dash.trades.target, excluded.target), structure = coalesce(dash.trades.structure, excluded.structure),
+          target = coalesce(dash.trades.target, excluded.target), rr = coalesce(dash.trades.rr, excluded.rr),
+          structure = coalesce(dash.trades.structure, excluded.structure),
           thesis = coalesce(nullif(dash.trades.thesis, ''), excluded.thesis),
           invalidation = coalesce(nullif(dash.trades.invalidation, ''), excluded.invalidation),
-          meta = dash.trades.meta || jsonb_strip_nulls(excluded.meta), last_seen = excluded.last_seen, updated_at = now()
-        where dash.trades.status = 'open'`;
+          meta = dash.trades.meta || (jsonb_strip_nulls(excluded.meta)
+            - (case when dash.trades.filled is not null then array['filled_basis'] else array[]::text[] end)
+            - (case when dash.trades.proxy is not null then array['proxy_unmapped'] else array[]::text[] end)),
+          last_seen = excluded.last_seen, updated_at = now()
+        where dash.trades.status in ('open', 'pending')`;
     } else {
       await sql`insert into dash.trades ${sql(row as Json)} on conflict (model, pid) do nothing`;
     }
   }
-  if (!newer) return `gemini book ${stamp}: older than ${held.updated}, ${trades.length} trades added if new`;
+  if (!newer) return `gemini book ${stamp}: older than ${held.updated}, ${trades.length} trades added if new${warn}`;
   const dropped = trades.length ? await sql`update dash.trades t set status = 'closed-view', closed = ${d}, exit_reason = 'view',
       result_r = (select lm.r from dash.live_marks lm where lm.model = t.model and lm.pid = t.pid),
-      meta = t.meta || '{"exit_note": "dropped from the Gemini book; closed at our last mark"}'::jsonb, updated_at = now()
+      meta = t.meta || '{"exit_note": "dropped from the Gemini book; closed at our last mark", "close_basis": "dropped from the Gemini book; our last mark"}'::jsonb, updated_at = now()
     where t.model = 'gemini' and t.status = 'open' and coalesce(t.meta->>'last_listed', t.first_seen::text) < (${d}::date - 3)::text
+    returning t.pid` : [];
+  // A resting order the book stops listing was never a position: void, with no result.
+  const lapsed = trades.length ? await sql`update dash.trades t set status = 'void', closed = ${d},
+      meta = t.meta || '{"exit_note": "pending card dropped from the Gemini book; never filled"}'::jsonb, updated_at = now()
+    where t.model = 'gemini' and t.status = 'pending' and coalesce(t.meta->>'last_listed', t.first_seen::text) < (${d}::date - 3)::text
     returning t.pid` : [];
   await sql`insert into dash.book_state (model, updated, scorecard, rules, ingested_at)
     values ('gemini', ${stamp}, ${book.map((s) => cleanText(s.html)).join(' ').slice(0, 700)}, null, now())
     on conflict (model) do update set updated = excluded.updated, scorecard = excluded.scorecard, ingested_at = now()`;
-  return `gemini book ${stamp}: ${trades.length} trades${dropped.length ? `, closed as dropped ${dropped.map((r) => r.pid).join(' ')}` : ''}`;
+  return `gemini book ${stamp}: ${trades.length} trades${dropped.length ? `, closed as dropped ${dropped.map((r) => r.pid).join(' ')}` : ''}${lapsed.length ? `, pending void as dropped ${lapsed.map((r) => r.pid).join(' ')}` : ''}${warn}`;
 }
 
 const ingestBook = (data: Json | string, fileId?: string) => atomically((tx) => writeBook(tx, data, fileId));
@@ -234,7 +254,11 @@ async function writeBook(sql: Db, data: Json | string, fileId?: string): Promise
       review: t.review, thesis: t.thesis, invalidation: t.invalidation, structure: t.structure,
     };
     // A compressed block (closed trade older than 7 days) can lose thesis lines: never overwrite text with null.
-    await sql`insert into dash.trades ${sql({ ...row, meta: sql.json(t.meta), first_seen: today, last_seen: today } as Json)}
+    // meta.size (the card's size) is null when the META line prints none: a null is not written, so a later
+    // compressed block cannot erase a size already held (meta is merged key by key).
+    const tmeta: Json = { ...t.meta };
+    if (tmeta.size == null) delete tmeta.size;
+    await sql`insert into dash.trades ${sql({ ...row, meta: sql.json(tmeta), first_seen: today, last_seen: today } as Json)}
       on conflict (model, pid) do update set title = excluded.title, status = excluded.status,
         asset_class = coalesce(excluded.asset_class, dash.trades.asset_class), direction = coalesce(excluded.direction, dash.trades.direction),
         tclass = coalesce(excluded.tclass, dash.trades.tclass), proxy = coalesce(excluded.proxy, dash.trades.proxy),

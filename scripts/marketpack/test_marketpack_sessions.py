@@ -1,0 +1,197 @@
+"""Checks section A's session construction in marketpack.py (audit of 9 Dec 2026) on synthetic Yahoo rows:
+a trailing null bar with the close only in the quote (the two-session '1d' of 8 and 9 Dec), a missing last bar,
+a null interior bar, a forming bar, a placeholder plus live row, a futures roll, the 17:00 New York FX cut,
+stale labelling and the self-check. Standard library only, no network. Run: python3 -I test_marketpack_sessions.py
+OLD_1D below is the construction the pack used until 9 Dec; each bug case asserts that it gives the wrong number
+and that the new code gives the right one."""
+import calendar, datetime as dt, math, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import marketpack as mp
+
+fails = []
+
+
+def check(name, got, want, tol=None):
+    ok = (got == want) if tol is None else (got is not None and got == got and abs(got - want) <= tol)
+    if not ok:
+        fails.append(f"{name}: got {got!r}, want {want!r}")
+
+
+def utc(y, m, d, hh=0, mm=0):
+    return calendar.timegm((y, m, d, hh, mm, 0))
+
+
+def old_1d(raw, last_px):
+    """The pack's construction until 9 Dec 2026: drop null closes, overwrite the last close with the quote."""
+    closes = [r[4] for r in raw if r[4] is not None]
+    closes[-1] = last_px
+    return (closes[-1] / closes[-2] - 1) * 100
+
+
+def weekdays(end, n):
+    out, d = [], end
+    while len(out) < n:
+        if d.weekday() < 5:
+            out.append(d)
+        d -= dt.timedelta(days=1)
+    return out[::-1]
+
+
+# TAIEX around 8 Dec 2026 (exchange closes): bars are stamped 01:00 UTC = 09:00 Taipei
+DAYS = weekdays(dt.date(2026, 12, 8), 45)
+CLOSE = {d: 40000.0 + 10 * i for i, d in enumerate(DAYS)}
+CLOSE[dt.date(2026, 12, 4)], CLOSE[dt.date(2026, 12, 7)], CLOSE[dt.date(2026, 12, 8)] = 40963.46, 38886.28, 38976.81
+TPE = {"exchangeTimezoneName": "Asia/Taipei"}
+
+
+def bar(d, c, hh=1):
+    return (utc(d.year, d.month, d.day, hh), c, c, c, c, 1000) if c is not None else (utc(d.year, d.month, d.day, hh), None, None, None, None, 0)
+
+
+def d1(dates, rows):
+    return (rows[-1][4] / rows[-2][4] - 1) * 100
+
+
+NOW = utc(2026, 12, 8, 22, 38)  # the build: 06:38 SGT on 9 Dec, Taipei shut since 05:30 UTC
+META = dict(TPE, regularMarketPrice=38976.81, regularMarketTime=utc(2026, 12, 8, 5, 33),
+            currentTradingPeriod={"regular": {"start": utc(2026, 12, 9, 1), "end": utc(2026, 12, 9, 5, 30)}})
+TRUE = (38976.81 / 38886.28 - 1) * 100   # +0.23%
+WRONG = (38976.81 / 40963.46 - 1) * 100  # -4.85%, what the 9 Dec pack printed
+
+# 1. the last session's bar is a null placeholder; its close is only in the quote
+raw = [bar(d, CLOSE[d]) for d in DAYS[:-1]] + [bar(DAYS[-1], None)]
+check("1 old construction reproduces the printed -4.85%", old_1d(raw, 38976.81), WRONG, 1e-6)
+dates, rows, info = mp.session_bars(META, raw, NOW)
+check("1 last two sessions", dates[-2:], [dt.date(2026, 12, 7), dt.date(2026, 12, 8)])
+check("1 1d is 8 Dec vs 7 Dec", d1(dates, rows), TRUE, 1e-6)
+check("1 quote appended as its own session", info["appended"], True)
+check("1 no gap reported for a trailing null", info["gaps"], [])
+st = mp.price_stats("px", rows, None)
+check("1 price_stats 1d", st["d1"], TRUE, 1e-6)
+
+# 2. the last session has no row at all
+raw = [bar(d, CLOSE[d]) for d in DAYS[:-1]]
+check("2 old construction is wrong", old_1d(raw, 38976.81), WRONG, 1e-6)
+dates, rows, info = mp.session_bars(META, raw, NOW)
+check("2 1d is 8 Dec vs 7 Dec", d1(dates, rows), TRUE, 1e-6)
+
+# 3. a null INTERIOR bar (7 Dec): never skipped silently
+raw = [bar(d, None if d == dt.date(2026, 12, 7) else CLOSE[d]) for d in DAYS]
+check("3 old construction prints the two-session move as 1d", old_1d(raw, 38976.81), WRONG, 1e-6)
+dates, rows, info = mp.session_bars(META, raw, NOW)
+check("3 gap reported", info["gaps"], [dt.date(2026, 12, 7)])
+st = mp.price_stats("px", rows, None)
+mp.mask_gaps(st, dates, info["gaps"])
+check("3 1d prints n/a", st["d1"] != st["d1"], True)
+check("3 the move is labelled with its true start date", "since 2026-12-04" in st["flags"][0], True)
+# an old holiday null and a weekend null are not gaps
+raw = [bar(d, None if d == DAYS[3] else CLOSE[d]) for d in DAYS] + [bar(dt.date(2026, 12, 6), None)]
+check("3 old or weekend nulls ignored", mp.session_bars(META, sorted(raw), NOW)[2]["gaps"], [])
+
+# 4. a trailing forming bar (market open): moves come from completed sessions only
+now4 = utc(2026, 12, 9, 3)
+meta4 = dict(TPE, regularMarketPrice=38700.0, regularMarketTime=now4 - 60,
+             currentTradingPeriod={"regular": {"start": utc(2026, 12, 9, 1), "end": utc(2026, 12, 9, 5, 30)}})
+raw = [bar(d, CLOSE[d]) for d in DAYS] + [bar(dt.date(2026, 12, 9), 38700.0)]
+check("4 old construction measures the live price", old_1d(raw, 38700.0), (38700.0 / 38976.81 - 1) * 100, 1e-6)
+dates, rows, info = mp.session_bars(meta4, raw, now4)
+check("4 forming bar taken out", (dates[-1], info["forming"][0]), (dt.date(2026, 12, 8), dt.date(2026, 12, 9)))
+check("4 1d is the last completed session", d1(dates, rows), TRUE, 1e-6)
+dates, rows, info = mp.session_bars(meta4, raw, utc(2026, 12, 9, 6))  # after the close the same bar counts
+check("4 completed after the close", dates[-1], dt.date(2026, 12, 9))
+
+# 5. a null placeholder plus a live row on the same session date (Sydney after the close) merge into one session
+SYD = {"exchangeTimezoneName": "Australia/Sydney", "regularMarketPrice": 9084.4, "regularMarketTime": utc(2026, 12, 9, 6, 14),
+       "currentTradingPeriod": {"regular": {"start": utc(2026, 12, 8, 23), "end": utc(2026, 12, 9, 5)}}}
+raw = [(utc(2026, 12, 6, 23), 1, 1, 1, 9142.1, 0), (utc(2026, 12, 7, 23), 1, 1, 1, 9135.8, 0)]
+raw = [(utc(2026, 10, 1, 23) + 86400 * i, 9000.0, 9000.0, 9000.0, 9000.0, 0) for i in range(5)] + raw
+raw += [(utc(2026, 12, 8, 23), 9135.8, None, None, None, 0), (utc(2026, 12, 9, 6, 14), 9135.8, 9140.0, 9080.0, 9084.4, 0)]
+dates, rows, info = mp.session_bars(SYD, raw, utc(2026, 12, 9, 12))
+check("5 dates", dates[-3:], [dt.date(2026, 12, 7), dt.date(2026, 12, 8), dt.date(2026, 12, 9)])
+check("5 1d", d1(dates, rows), (9084.4 / 9135.8 - 1) * 100, 1e-9)
+
+# 6. FX: hourly bars cut at 17:00 New York (22:00 UTC in winter); Sunday evening belongs to Monday
+hr, t, px = [], utc(2026, 11, 1, 22), 1.0800
+while t < utc(2026, 12, 9, 12):
+    ny = dt.datetime.fromtimestamp(t, mp.NY)
+    closed = (ny.weekday() == 4 and ny.hour >= 17) or ny.weekday() == 5 or (ny.weekday() == 6 and ny.hour < 17)
+    if not closed:
+        px = round(px + 0.0001, 4)
+        hr.append((t, px, px, px, px, 0))
+    t += 3600
+at = {r[0]: r[4] for r in hr}
+dates, rows, live = mp.fx_ny_sessions(hr, utc(2026, 12, 9, 12))
+check("6 last completed session", dates[-1], dt.date(2026, 12, 8))
+check("6 its close is the bar ending 17:00 NY", rows[-1][4], at[utc(2026, 12, 8, 21)])
+check("6 previous close", rows[-2][4], at[utc(2026, 12, 7, 21)])
+check("6 Friday close then Monday (no weekend session)", dates[-3:-1], [dt.date(2026, 12, 4), dt.date(2026, 12, 7)])
+check("6 Monday opens with Sunday evening", rows[-2][1], at[utc(2026, 12, 6, 22)])
+check("6 forming session kept apart", live[0], dt.date(2026, 12, 9))
+check("6 at 17:38 NY the session just ended is complete", mp.fx_ny_sessions(hr, utc(2026, 12, 8, 22, 38))[0][-1], dt.date(2026, 12, 8))
+check("6 at 16:59 NY it is not", mp.fx_ny_sessions(hr, utc(2026, 12, 8, 21, 59))[0][-1], dt.date(2026, 12, 7))
+# the daily-bar fallback: session D's close is the open of the bar after D
+dd = [(utc(2026, 12, 7), 1.0820, 1.09, 1.08, 1.0821, 0), (utc(2026, 12, 8), 1.0873, 1.09, 1.08, 1.0871, 0), (utc(2026, 12, 9), 1.0868, 1.09, 1.08, 1.0873, 0)]
+fd, fr = mp.fx_london_shift(dd)
+check("6 fallback shift", [(d.isoformat(), r[4]) for d, r in zip(fd, fr)], [("2026-12-07", 1.0873), ("2026-12-08", 1.0868)])
+
+# 7. stale labelling: previous weekday, or the latest 17:00 New York that has passed
+tok = mp.ZoneInfo("Asia/Tokyo")
+check("7 Wednesday morning expects Tuesday", mp.expected_session(utc(2026, 12, 8, 22, 38), tok), dt.date(2026, 12, 8))
+check("7 Monday morning expects Friday", mp.expected_session(utc(2026, 12, 6, 22, 38), tok), dt.date(2026, 12, 4))
+check("7 NY clock after 17:00", mp.expected_session(utc(2026, 12, 8, 22, 38), mp.NY, True), dt.date(2026, 12, 8))
+check("7 NY clock before 17:00", mp.expected_session(utc(2026, 12, 8, 21, 0), mp.NY, True), dt.date(2026, 12, 7))
+check("7 NY clock on Sunday", mp.expected_session(utc(2026, 12, 6, 23, 0), mp.NY, True), dt.date(2026, 12, 4))
+check("7 after today's close the row must show today", mp.expected_session(utc(2026, 12, 8, 22, 38), mp.NY, False, utc(2026, 12, 8, 21)), dt.date(2026, 12, 8))
+check("7 before today's close it must show the previous weekday", mp.expected_session(utc(2026, 12, 8, 20), mp.NY, False, utc(2026, 12, 8, 21)), dt.date(2026, 12, 7))
+check("7 weekdays between Fri and Tue", mp.weekdays_between(dt.date(2026, 12, 4), dt.date(2026, 12, 8)), 2)
+check("7 one weekday", mp.weekdays_between(dt.date(2026, 12, 7), dt.date(2026, 12, 8)), 1)
+
+# 8. rows through a_series with a made-up chart: stale flag, unchanged yield bar, futures roll
+CHART = {}
+mp.yahoo_chart = lambda sym, rng="1y", interval="1d", raw=False: CHART[(sym, interval)]
+NYM = {"exchangeTimezoneName": "America/New_York"}
+old = [bar(d, CLOSE[d], 14) for d in DAYS[:-3]]  # last bar 3 Dec, three weekdays behind the 8 Dec the row should show
+CHART[("^OLD", "1d")] = (dict(NYM, regularMarketPrice=CLOSE[DAYS[-4]], regularMarketTime=utc(2026, 12, 3, 21)), old)
+s = mp.a_series("OLD", "^OLD", "px", NOW)
+check("8 stale by N d", s["flags"][0].startswith("stale by 2 d (last bar 2026-12-03"), True)
+# (expected session for a New York venue at 17:38 on 8 Dec is the previous weekday, 7 Dec: 4 Dec and 7 Dec are missing)
+yl = [(utc(d.year, d.month, d.day, 13, 20), 5.0, 5.0, 5.0, 5.0 + 0.001 * i, 0) for i, d in enumerate(DAYS)]
+yl[-1] = yl[-1][:4] + (yl[-2][4], 0)
+CHART[("^Y", "1d")] = (dict(NYM, regularMarketPrice=yl[-1][4], regularMarketTime=utc(2026, 12, 8, 20)), yl)
+s = mp.a_series("Y", "^Y", "yld", NOW)
+check("8 unchanged yield bar flagged", "UNCHANGED BAR, check" in s["flags"], True)
+check("8 fresh row has no stale flag", any(f.startswith("stale") for f in s["flags"]), False)
+# roll week: the continuous series' bars are the expiring contract, its quote is the next one
+front = {d: 101.90 + 0.001 * i for i, d in enumerate(DAYS)}
+nxt = {d: v - 0.15 for d, v in front.items()}
+nxt[DAYS[-1]] = nxt[DAYS[-2]] - 0.07
+cont = [bar(d, front[d], 5) for d in DAYS[:-1]] + [bar(DAYS[-1], None, 5)]
+mq = dict(NYM, regularMarketPrice=nxt[DAYS[-1]], regularMarketTime=utc(2026, 12, 8, 21, 59))
+CHART[("ZT=F", "1d")] = (mq, cont)
+CHART[("ZTH27.CBT", "1d")] = (mq, [bar(d, nxt[d], 5) for d in DAYS])
+true_roll = (nxt[DAYS[-1]] / nxt[DAYS[-2]] - 1) * 100
+check("8 old construction mixes contracts", abs(old_1d(cont, nxt[DAYS[-1]]) - true_roll) > 0.1, True)
+mp.FUT_Q["q"] = {"ZTZ26.CBT": {"symbol": "ZTZ26.CBT", "openInterest": 900}, "ZTH27.CBT": {"symbol": "ZTH27.CBT", "openInterest": 3900000}}
+mp.candidates = lambda root, suf, mo, k=3: [f"{root}Z26.{suf}", f"{root}H27.{suf}"]
+s = mp.a_series("UST2 fut", "ZT=F", "px", NOW)
+check("8 explicit contract in the label", s["name"], "UST2 fut (ZTH27)")
+check("8 1d on one contract", d1(s["dates"], s["rows"]), true_roll, 1e-9)
+mp.FUT_Q["q"] = None  # quotes refused: the continuous series, flagged, bars only
+CHART[("ZT=F", "1d")] = (mq, [bar(d, front[d], 5) for d in DAYS])
+s = mp.a_series("UST2 fut", "ZT=F", "px", NOW)
+check("8 unknown contract is flagged", any("contract not identified" in f for f in s["flags"]), True)
+check("8 bars only, quote not mixed in", d1(s["dates"], s["rows"]), (front[DAYS[-1]] / front[DAYS[-2]] - 1) * 100, 1e-9)
+
+# 9. self-check: a row whose 1d disagrees with the independent fetch is reported; an agreeing one is not
+five = [bar(d, CLOSE[d]) for d in DAYS[-5:]]
+mp.A_CHECK[:] = [("TAIEX", "px", "^TWII", "day", DAYS[-1], DAYS[-2], WRONG), ("TAIEX ok", "px", "^TWII", "day", DAYS[-1], DAYS[-2], TRUE)]
+lines, n = mp.self_check(fetch=lambda sym, rng, interval, raw: (META, five), now_ts=NOW)
+check("9 rows checked", n, 2)
+check("9 one failure", len(lines), 1)
+check("9 failure names the row", lines[0].startswith("SELF-CHECK FAIL TAIEX: 1d -4.85% in the row, +0.23%"), True)
+# the second fetch in the bug state (last bar null, close in the quote) still recomputes the right move
+lines, n = mp.self_check(fetch=lambda sym, rng, interval, raw: (META, five[:-1] + [bar(DAYS[-1], None)]), now_ts=NOW)
+check("9 same verdict from a fetch with a null last bar", len(lines), 1)
+
+print("FAILED: " + "; ".join(fails) if fails else "test_marketpack_sessions: all checks passed")
+sys.exit(1 if fails else 0)

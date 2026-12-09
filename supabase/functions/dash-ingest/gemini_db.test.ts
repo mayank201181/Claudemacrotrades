@@ -57,5 +57,19 @@ Deno.test({ name: 'gemini editions against local PostgreSQL', ignore: !url, sani
   const s2 = await trade('S21');
   ok(s2.status === 'closed-view' && Number(s2.result_r) === 0.4 && s2.closed === '2026-11-29', `S21 dropped at our mark: ${JSON.stringify(s2)}`);
   ok((await trade('P51')).status === 'closed-view', 'a closed trade stays closed when printed again');
+
+  // 9 Dec 2026 review (NOT yet run: needs deno and PG_TEST_URL). A card printed closed has no result; a pending card
+  // has no fill and is promoted, filled on the edition date, by the edition that prints it OPEN; a held fill stands.
+  const p51 = await trade('P51');
+  ok(p51.result_r === null && /no exit price/.test(p51.meta.close_basis ?? ''), `P51 closed with no result: ${JSON.stringify(p51)}`);
+  const P4 = 'P54: Long USD/XYZ Entry: 10.00 | Stop: 9.00 | Target: 12.00 |';
+  r = await post({ kind: 'gmail_thread', data: { messages: [msg('c30', '30', '2026-11-29T23:40:00Z', `${P1} ${P4} PENDING`)] } });
+  let p54 = await trade('P54');
+  ok(p54.status === 'pending' && p54.filled === null && p54.closed === null && Number(p54.rr) === 2 && !('filled_basis' in p54.meta), `P54 pending: ${JSON.stringify(p54)}`);
+  r = await post({ kind: 'gmail_thread', data: { messages: [msg('c30b', '30', '2026-11-29T23:50:00Z', `${P1} ${P4} OPEN — NEW`)] } });
+  p54 = await trade('P54');
+  ok(p54.status === 'open' && p54.filled === '2026-11-30' && p54.meta.filled_basis === 'edition date', `P54 promoted: ${JSON.stringify(p54)}`);
+  r = await post({ kind: 'gmail_thread', data: { messages: [msg('c30c', '30', '2026-11-29T23:55:00Z', `${P1} ${P4.replace('Entry:', '(opened 2026-11-12) Entry:')} OPEN — HOLD`)] } });
+  ok((await trade('P54')).filled === '2026-11-30', 'a held fill is never replaced');
   await db.end();
 } });
