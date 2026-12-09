@@ -270,9 +270,10 @@ of an hourly high or low, stop on an hourly close (v15, from 26 Oct). Retention:
    1.0 to 1.5 ATR). Both written into new Drive spec copies (20:52 SGT) and proposed as R71 for Sun 13 Dec; until
    then R65's "washout unchanged" sentence still outranks the spec.
    Migrations 019 (bounded) and 020 PASTED by the owner 9 Dec 20:50 SGT (read-back closed_recent 2, ls_left 0).
-   WAITS ON THE OWNER: in the Apps Script project "Macro Desk Spec Edits" replace `Alert.gs` and `Sleeve.gs`, add
-   `FeedCheck.gs`, run `setupTakeawaysAlert`, `setupSleeve` and `setupFeedCheck` once (offered to do it through
-   his Chrome).
+   APPS SCRIPT INSTALLED 9 Dec 21:02 SGT (project "Macro Desk Spec Edits", through the owner's Chrome on his card
+   yes; he allowed the Google permission): `alert.gs` and `Sleeve.gs` replaced, `FeedCheck.gs` added, each equal to
+   the repo copy at 6a317cb; the three setups ran; triggers `checkTakeaways`, `syncSleeve`, `FC_checkFeeds` listed.
+   Nothing from this review waits on the owner.
    NOT DONE: rulebook consolidation (Astra A48 draft; 60 rules, about 200 KB); 2027 event calendar load
    (`dash.event_cal` ends 8 Jan; the A1 CSV needs validating first); scorer faults of 10 Nov; central bank pages
    through Exa or RSS; hourly fill of pending sleeve limits; twin terms equal to the printed structure; share-code
