@@ -1520,8 +1520,8 @@ a compliance view). Details in `docs/history.md`.
     merge_forecasters.py, summarise.py, score_officials.py). Findings (qualitative; numbers stay in project files):
     forecasters are trend-followers with no drift-adjusted edge, and per-voice hit rates do NOT persist between the
     first and second half of the sample, so no STANCES tag rule is proposed; Fed speakers' hawk/dove signals do lead
-    the 3m bill; consensus tercile reads are too few months to act on. Open: Grok X-account rows (Sheet
-    author_calls_grok) to be scored; then close.
+    the 3m bill; consensus tercile reads are too few months to act on. X accounts (Grok, Sheet author_calls_grok):
+    too few explicit calls to rank. CLOSED 10 Dec; no rule.
 
 52. **RSI dip-buy rules, Astra A56 (10 Dec; owner's ask, thread "Test RSI and moving-average rules with Astra").**
     He shared the QuantifiedStrategies Triple RSI card (RSI(5) dip with close above SMA200, exit RSI(5) > 50, "90%
