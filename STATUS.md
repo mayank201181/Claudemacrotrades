@@ -6,7 +6,7 @@ verified) goes at the top of `docs/history.md`, one paragraph per event, and her
 tables or lists below. Before a session ends, merge its STATUS change; a STATUS pull request left open is how this
 file went stale between 8 Oct and 10 Nov 2026.
 
-_Last updated: 2026-12-09, evening (WHOLE-DESK REVIEW before the January restart, read-only: 25 ranked findings await the owner's yes or no; Open items 0c). Earlier: 2026-12-09 (GITHUB ACTIONS QUOTA: December free minutes spent on 8 Dec by one-off sitcom renders; Pipeline Neon and its accuracy gate failed at start on 9 Dec; owner set the Actions budget to $50, both rerun and delivered; this repo is public and unaffected; docs/history.md). Earlier entries: `docs/history.md`. Scheduled tasks, rules and edge-function versions were read from the live systems on 9 Dec 2026._
+_Last updated: 2026-12-10, morning (RSI DIP-BUY RULES: Astra A56 prompt written, native-exit retest of Triple RSI / RSI(2) that A49 tested only under a fixed payoff; waiting on his yes to paste; Open items 52). Earlier: 2026-12-09, evening (WHOLE-DESK REVIEW before the January restart, read-only: 25 ranked findings await the owner's yes or no; Open items 0c). Earlier: 2026-12-09 (GITHUB ACTIONS QUOTA: December free minutes spent on 8 Dec by one-off sitcom renders; Pipeline Neon and its accuracy gate failed at start on 9 Dec; owner set the Actions budget to $50, both rerun and delivered; this repo is public and unaffected; docs/history.md). Earlier entries: `docs/history.md`. Scheduled tasks, rules and edge-function versions were read from the live systems on 9 Dec 2026._
 
 ## Where things are
 
@@ -1515,6 +1515,15 @@ a compliance view). Details in `docs/history.md`.
     with project file author_sentiment/score_calls.py (Yahoo prices, drift-adjusted 20/60d hits, trend-following
     corr, date-shuffle placebo, consensus terciles). Prompts in project files author_sentiment/. Waiting for his Mac
     (built-in browser) to submit the batches; outcome numbers stay out of the repo.
+
+52. **RSI dip-buy rules, Astra A56 (10 Dec; owner's ask, thread "Test RSI and moving-average rules with Astra").**
+    He shared the QuantifiedStrategies Triple RSI card (RSI(5) dip with close above SMA200, exit RSI(5) > 50, "90%
+    winners"). A49 already tested rsi2 and rsi14 but only under one fixed payoff (1-ATR stop, 2R target, 10 bars),
+    which is the wrong test for oscillator-exit mean reversion. A56 (project files astra_tasks/A56_rsi_dip_rules_native_exit.md)
+    replicates Triple RSI and Connors RSI(2) as published plus a frozen 81-cell RSI x MA-filter x exit grid, native
+    exits, close and next-open fills, A33 costs, EV in R with a 2 x ATR20 catastrophe stop, exposure-matched placebo,
+    Romano-Wolf, SPA, deflated Sharpe; IS 2000-2014, OOS 2015+; indices are the fit set, commodities/FX/rates the
+    holdout. Astra may not open PRs or merge. Waiting on his yes to paste (Claude pastes via the Mac built-in browser).
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
