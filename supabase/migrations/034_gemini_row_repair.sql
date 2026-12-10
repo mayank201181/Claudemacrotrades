@@ -1,0 +1,15 @@
+-- 034_gemini_row_repair.sql
+--
+-- One-off repair of Gemini book rows (dash.trades, model 'gemini') written by the parser as it stood before the
+-- 9 Dec 2026 fixes in supabase/functions/_shared/gemini.ts (STATUS.md Open items 0c): a missing open date or fill
+-- and a missing reward-to-risk, recomputed from the editions stored in dash.feeds.
+--
+-- This repository is public, so the statements are NOT here: they name trades and levels. The data-bearing file
+-- is in the project files:
+--
+--   notes/desk_review_9dec2026/round2/gemini/034_gemini_row_repair.sql
+--
+-- It is one transaction of UPDATEs keyed by (model, pid) with a guard on each old value, so it cannot overwrite a
+-- row that has changed since it was written and a second run changes nothing; it ends with a read-back SELECT.
+-- This file is deliberately a no-op.
+select 1 where false;

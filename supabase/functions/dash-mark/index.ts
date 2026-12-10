@@ -11,12 +11,18 @@
 //     after the 08:00 SGT digest (see ideaRef: a gap over a market closure is not credited);
 //   - option twins (rule R18): for a cash FX card whose block carries a TWIN line, the premium of that structure
 //     at the card's fill, its hourly mark, a touch, the settlement at the cut or an early close with the card.
-// Invoked by pg_cron with the ingest token; read-only towards trades, except the twin_* keys it adds to a
-// card's meta (the book never writes those keys, and ingest merges meta, so neither side overwrites the other).
+//   - resting sleeve limits (9 Dec 2026 review): a pending macro-sleeve card (pid Mnn) with a numeric entry rests as a
+//     limit; the first complete hourly bar that reaches it fills the card at the limit (_shared/sleeve.ts), and
+//     the card is open and marked from that run on. Cards that cannot be judged are listed, never guessed.
+// Invoked by pg_cron with the ingest token; read-only towards trades, except (1) the twin_* keys it adds to a
+// card's meta (the book never writes those keys, and ingest merges meta, so neither side overwrites the other) and
+// (2) a sleeve limit fill: status pending -> open, filled, entry and the meta keys filled_by and fill_basis, written
+// only while the row is still pending and unfilled. Migration 033 keeps dash_sleeve_upsert from undoing that fill.
 import postgres from 'npm:postgres@3.4.4';
 import { type Bar, barDate, completeDaily as completeDailyAt, fxNySessions, HOUR, ideaRef, markLinear, markLive, oneR as planned1R, stampDaily } from '../_shared/marks.ts';
 import { cardFromMeta, fxBase, liveSinceFill, markConvexity } from '../_shared/convexity.ts';
 import { scoreTwin } from '../_shared/twin.ts';
+import { sleeveLimitFill, type SleeveRow } from '../_shared/sleeve.ts';
 import { fetchYahooChart, newBreaker, staleReason } from '../_shared/yahoo.ts';
 
 const sql = postgres(Deno.env.get('SUPABASE_DB_URL')!, { max: 1, prepare: false });
@@ -103,7 +109,7 @@ Deno.serve(async (req) => {
     const dry = body?.dry === true;
     fetchErr = new Map(); breaker = newBreaker();
     const stale: { model: string; pid: string; reason: string }[] = [];
-    const would: Record<string, unknown[]> = { live_marks: [], twin_meta: [], idea_outcomes: [] };
+    const would: Record<string, unknown[]> = { live_marks: [], twin_meta: [], idea_outcomes: [], sleeve_fills: [] };
 
     const trades = await sql`select model, pid, status, tclass, proxy, direction, ref, entry, stop, target, filled, meta from dash.trades
       where proxy is not null and status = 'open'`;
@@ -116,10 +122,15 @@ Deno.serve(async (req) => {
     const ideas = await sql`select model, d::text d, idea, proxy, direction from dash.tested
       where proxy is not null and direction is not null and d >= current_date - 120`;
     // Twins still running: the card is open, or closed with its twin not yet touched, settled or closed with it.
-    const twins = await sql`select model, pid, status, proxy, direction, filled, closed, meta from dash.trades
+    const twins = await sql`select model, pid, status, proxy, direction, filled, closed, structure, meta from dash.trades
       where jsonb_exists(meta, 'twin') and filled is not null and proxy is not null and (status = 'open' or status like 'closed-%')
         and coalesce(meta->>'twin_state', 'open') not in ('touch', 'expiry', 'view') and first_seen >= current_date - 200`;
-    const proxies = new Set<string>([...trades.map((t) => t.proxy), ...ideas.map((i) => i.proxy), ...twins.map((t) => t.proxy)]);
+    // Sleeve cards still pending (the weekly file is their only other writer). One without a proxy is fetched too,
+    // so that the response can say it is not priced.
+    const resting = await sql`select model, pid, status, tclass, proxy, direction, ref, entry, stop, target, opened, filled, meta from dash.trades
+      where tclass = 'macro' and status = 'pending' and filled is null and pid ~ '^M[0-9]+$'`;
+    const proxies = new Set<string>([...trades.map((t) => t.proxy), ...ideas.map((i) => i.proxy), ...twins.map((t) => t.proxy),
+      ...resting.filter((t) => t.proxy).map((t) => t.proxy)]);
     const symbols = new Set<string>();
     for (const p of proxies) for (const l of legs(p).legs) symbols.add(l);
 
@@ -203,8 +214,33 @@ Deno.serve(async (req) => {
       return true;
     };
 
+    // Resting sleeve limits, before the marks: a card filled here is open and is marked below in this same run.
+    const sleeveFilled: string[] = [], sleeveUnpriced: string[] = [], sleeveWaiting: string[] = [];
+    const nowOpen: typeof trades[number][] = [];
+    for (const t of resting) {
+      const tag = `${t.model} ${t.pid}`;
+      try {
+        const v = sleeveLimitFill(t as unknown as SleeveRow, t.proxy ? series(t.proxy, false) : [], now);
+        if (v.kind === 'unpriced') {
+          sleeveUnpriced.push(`${tag}: ${t.proxy ? staleReason(legs(t.proxy).legs, fetchErr, v.reason) : v.reason}`);
+          continue;
+        }
+        if (v.kind === 'waiting') { sleeveWaiting.push(`${tag}: ${v.reason}`); continue; }
+        if (dry) would.sleeve_fills.push({ model: t.model, pid: t.pid, status: 'open', entry: v.entry, filled: v.filled, ...v.meta });
+        else {
+          // Only a row that is still pending and unfilled is written: a weekly file that got there first wins.
+          const done = await sql`update dash.trades set status = 'open', filled = ${v.filled}, entry = ${v.entry},
+            meta = coalesce(meta, '{}'::jsonb) || ${sql.json(v.meta)}::jsonb, updated_at = now()
+            where model = ${t.model} and pid = ${t.pid} and tclass = 'macro' and status = 'pending' and filled is null returning pid`;
+          if (!done.length) { sleeveWaiting.push(`${tag}: no longer pending when the fill was written`); continue; }
+        }
+        sleeveFilled.push(`${tag}: filled (limit) at ${v.entry} ${v.filled}`);
+        nowOpen.push({ ...t, status: 'open', entry: v.entry, filled: v.filled, meta: { ...(t.meta ?? {}), ...v.meta } } as typeof trades[number]);
+      } catch (e) { sleeveUnpriced.push(`${tag}: ${String(e)}`); }
+    }
+
     let nLive = 0, nConvex = 0;
-    for (const t of trades) {
+    for (const t of [...trades, ...nowOpen]) {
       // A convexity card has no stop or target ('stop -'); it must never reach the linear R below.
       if (t.tclass === 'convexity') {
         try { if (await markConvex(t)) nConvex++; } catch (e) { convexSkipped.push(`${t.model} ${t.pid}: ${String(e)}`); }
@@ -232,7 +268,10 @@ Deno.serve(async (req) => {
     }
 
     // Option twins. A view or reader close of the card closes its twin at the book's closing mark (a spot bar close).
-    const twinSkipped: string[] = [];
+    // twins_notes: what a priced twin's terms did not print (a missing rr is priced flat), a book line that now
+    // differs from the terms priced, and where the terms differ from the card's STRUCTURE line. Nothing is skipped
+    // for a note; a term that cannot be read skips the twin instead (twins_skipped).
+    const twinSkipped: string[] = [], twinNotes: string[] = [];
     let nTwin = 0;
     if (twins.length) {
       const closing = new Map<string, number>();
@@ -244,6 +283,7 @@ Deno.serve(async (req) => {
         try {
           const res = scoreTwin(t as never, hourlyRaw.get(t.proxy) ?? [], closing.get(`${t.model}|${t.pid}`) ?? null, now, true);
           if (res.skipped) twinSkipped.push(`${t.model} ${t.pid}: ${res.skipped}`); else nTwin++;
+          for (const note of res.notes) twinNotes.push(`${t.model} ${t.pid}: ${note}`);
           if (res.meta && dry) would.twin_meta.push({ model: t.model, pid: t.pid, ...res.meta });
           else if (res.meta) await sql`update dash.trades set meta = meta || ${sql.json(res.meta)}::jsonb where model = ${t.model} and pid = ${t.pid}`;
         } catch (e) { twinSkipped.push(`${t.model} ${t.pid}: ${String(e)}`); }
@@ -291,7 +331,9 @@ Deno.serve(async (req) => {
         last_d = excluded.last_d, ret_last = excluded.ret_last, updated_at = excluded.updated_at, ref_v = excluded.ref_v`;
     }
     return new Response(JSON.stringify({ ok: true, symbols: symbols.size, live: nLive, convexity: nConvex, convexity_skipped: convexSkipped,
-      twins: nTwin, twins_skipped: twinSkipped, outcomes: nOut, stale, stale_count: stale.length,
+      twins: nTwin, twins_skipped: twinSkipped, twins_notes: twinNotes,
+      sleeve_filled: sleeveFilled, sleeve_pending_unpriced: sleeveUnpriced, sleeve_pending_waiting: sleeveWaiting,
+      outcomes: nOut, stale, stale_count: stale.length,
       empty: [...symbols].filter((s) => !(daily.get(s)?.length)), ...(dry ? { dry: true, would } : {}) }), { headers: { 'Content-Type': 'application/json' } });
   } catch (e) {
     return new Response(JSON.stringify({ ok: false, error: String(e) }), { status: 500 });

@@ -8,11 +8,11 @@
 
   // Share links: ?view=countries (public data, no sign-in) and ?view=themes&k=<key> (themes only, key-gated RPCs).
   // Both run this same file, so every change to those tabs shows on the share links too.
-  // ?view=trades&k=<key> (own key) also needs a 4-letter code from the owner once per device (tradesGate).
+  // ?view=trades&k=<key> (own key) also needs an 8-character code from the owner once per device (tradesGate).
   // ?view=all&k=<key> (own key, 2 Dec 2026): every tab, read only, behind the same name + code gate; each read goes
   // through dash_share_all, which only calls the read functions it names (no owner list, no writes).
   const qs = new URLSearchParams(location.search);
-  // ?view=scan&k=<key> (own key, 6 Dec 2026): "Technicals scan", the Technicals tab alone behind the name + 4-digit code gate.
+  // ?view=scan&k=<key> (own key, 6 Dec 2026): "Technicals scan", the Technicals tab alone behind the same name + code gate.
   const SHARE = ['countries', 'hybrid', 'vol', 'technicals', 'themes', 'grok', 'trades', 'all', 'scan'].includes(qs.get('view')) ? qs.get('view') : null;
   const shareKey = qs.get('k') || '';
   const ALL = SHARE === 'all';
@@ -160,7 +160,7 @@
       };
     });
   }
-  // Trades share link: name once, then a 4-letter code that only the owner receives (by email and in his
+  // Trades share link: name once, then an 8-character code that only the owner receives (by email and in his
   // visitor list). The server approves this device when the code matches; every later open is checked there.
   async function tradesGate() {
     const ACC = ALL ? 'dash_all_access' : SCAN ? 'dash_scan_access' : 'dash_trades_access', UNL = ALL ? 'dash_all_unlock' : SCAN ? 'dash_scan_unlock' : 'dash_trades_unlock';
@@ -187,14 +187,16 @@
       });
     }
     if (st === 'pending') {
-      if (SCAN) { $('#codeForm p').textContent = "Your request has gone to Mayank. Enter the 4-digit code he gives you. You'll only be asked once on this device."; $('#visitorCode').inputMode = 'numeric'; }
       $('#app').hidden = true; $('#codeGate').hidden = false;
       setTimeout(() => $('#visitorCode').focus(), 50);
       st = await new Promise((resolve) => {
         $('#codeForm').onsubmit = async (e) => {
           e.preventDefault();
-          const code = SCAN ? $('#visitorCode').value.replace(/\D/g, '') : $('#visitorCode').value.replace(/[^a-z]/gi, '').toUpperCase();
-          if (code.length !== 4) { $('#codeMsg').textContent = `The code is 4 ${SCAN ? 'digits' : 'letters'}.`; return; }
+          // Codes are 8 characters from A-Z and 2-9 without I, L, O (migration 035), the same on all three links.
+          // Spaces and hyphens are dropped; a code that cannot be right is stopped here and does not use up a try.
+          const code = $('#visitorCode').value.replace(/[^a-z0-9]/gi, '').toUpperCase();
+          if (code.length !== 8) { $('#codeMsg').textContent = 'The code is 8 characters.'; return; }
+          if (/[01ILO]/.test(code)) { $('#codeMsg').textContent = 'The code has no 0, O, 1, I or L. Check it and try again.'; return; }
           try {
             const r = await call(UNL, { p_code: code });
             if (r === 'pending') { $('#codeMsg').textContent = 'That code did not match. Check with Mayank and try again.'; $('#visitorCode').value = ''; return; }

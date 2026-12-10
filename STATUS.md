@@ -274,11 +274,34 @@ of an hourly high or low, stop on an hourly close (v15, from 26 Oct). Retention:
    yes; he allowed the Google permission): `alert.gs` and `Sleeve.gs` replaced, `FeedCheck.gs` added, each equal to
    the repo copy at 6a317cb; the three setups ran; triggers `checkTakeaways`, `syncSleeve`, `FC_checkFeeds` listed.
    Nothing from this review waits on the owner.
-   NOT DONE: rulebook consolidation (Astra A48 draft; 60 rules, about 200 KB); 2027 event calendar load
-   (`dash.event_cal` ends 8 Jan; the A1 CSV needs validating first); scorer faults of 10 Nov; central bank pages
-   through Exa or RSS; hourly fill of pending sleeve limits; twin terms equal to the printed structure; share-code
-   length; delete of the orphan `a52-candles` function; anon grants on `msd` (not provable unused); eight
-   rules past review (R04-R10, R12); held Gemini rows with a wrong proxy or stop are not repaired by the new parser.
+   CHECKED Thu 10 Dec 08:10 SGT, passed: scanner 06:13, pack 06:41 (self-check 59/59 rows, no stale flag on a
+   traded market, Asian index one-day moves on completed sessions), Fable sent 07:11 and Opus 07:15, both footers
+   carry the "Must run" line, Opus themes parsed (6; 0 on 9 Dec), `dash-mark` 200 with stale_count 0 on every
+   stored overnight run, 05:15 dispatch fired (Hybrid, Drivers, Technicals). NOT FIXED: Opus still printed
+   "NOT RUN" for the open-position sweep (R41) and the market pack last look (R53) and dropped two sweeps "for run
+   capacity"; it now says so instead of staying silent. Not verifiable from the stored row: the Opus build stamp.
+   No new card on either book, so LIVE ORDER is untested.
+   ROUND 2, 9 Dec night (PR #324, OPEN: it carries the site change for 8-character share codes, which goes live on
+   merge, so it is merged in the same sitting as the paste). Built and tested, NOT LIVE until the owner pastes
+   project file `notes/desk_review_9dec2026/round2/round2_paste.sql` (033 sleeve fill guard, 036 scorer, 034 Gemini
+   row repair, 032 calendar 2027, 035 share codes, R04 and R06 revisions proposed, six review dates moved):
+   2027 calendar, 315 rows to 29 Dec 2027, 290 checked against the issuers' pages (not loaded: FOMC 26-27 Oct 2027,
+   which the Fed page lists as a strategy meeting; agencies with no 2027 schedule yet; live row US_ISM_MFG_20270104
+   looks a day early); pending sleeve limits filled by `dash-mark` from hourly bars at the limit (cards without a
+   Yahoo proxy stay pending and are listed); twin terms never defaulted (skip with a reason; New York cut read as
+   New York); scorer: void is not a miss, win threshold, SGT dates, same-bar cards out of the calibration only;
+   central bank primary feeds script `scripts/exa_sweep/cb_feeds.py` (17 feeds answered on the dry run).
+   AFTER THE PASTE: merge #324, redeploy `dash-mark` pinned to the merge commit and call it with dry true, refresh
+   `Access.gs` in the Apps Script project, rebuild and store the weekly review prompt, STATUS rules table.
+   NEEDS THE OWNER'S WORD: storing the new sweep prompt on the Exa sweep task (text in project files
+   `round2/scorer/sweep_prompt_new.txt`) and the rebuilt weekly review prompt; the `msd` anon REVOKE
+   (`round2/gemini/msd_grants.md`: grants exist, unreachable today); the Sunday sleeve task should adopt the
+   marker's fill; R18 amendment if the twin must equal the printed structure (today's difference is R18's own
+   construction, reported hourly in `twins_notes`).
+   STILL NOT DONE: rulebook consolidation (Astra A48 draft); delete of the orphan `a52-candles` function (owner,
+   dashboard); `dash.bars` duplicate daily rows and three malformed `dash.tested` rows; four Gemini parser faults
+   found in the replay (long-vol tag read as a pair, USDCAD=X against CAD=X, "ETF" exclusion, closed-ledger lines).
+   Rule reviews: project file `round2/rules/rule_reviews_R04_R12.md`.
 0b. **R09 vs CFTC evidence (7 Dec 2026, Research Radar back-screen).** Own test, `scripts/research_radar/crowd.py` and
    `crowd2.py`: 14 CFTC futures 2009-2026 at 3-year positioning extremes, next 20/40 sessions in the crowd's direction win
    49-50%, win/loss 0.97-1.11, 5th percentile no worse than unconditional; R09 prices x0.75 / x1.5. Two Radar nulls agree

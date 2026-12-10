@@ -1,0 +1,5 @@
+<rss xmlns:a10="http://www.w3.org/2005/Atom" version="2.0"><channel><title>SAMPLE News</title>
+<item><guid isPermaLink="false">{S1}</guid><link>https://www.rbnz.govt.nz/news-and-events/news/2026/12/sample-today</link><title>Sample synthetic decision, dated today in Wellington</title><pubDate>Wed, 09 Dec 2026 00:00:00 +1300</pubDate></item>
+<item><guid isPermaLink="false">{S2}</guid><link>https://www.rbnz.govt.nz/news-and-events/news/2026/12/sample-old</link><title>Sample synthetic item, three days old</title><pubDate>Sun, 06 Dec 2026 00:00:00 +1300</pubDate></item>
+<item><guid isPermaLink="false">{S3}</guid><link>https://www.rbnz.govt.nz/news-and-events/news/2026/12/sample-tomorrow</link><title>Sample synthetic item dated the day after tomorrow</title><pubDate>Fri, 11 Dec 2026 00:00:00 +1300</pubDate></item>
+</channel></rss>
