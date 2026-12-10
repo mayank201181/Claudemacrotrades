@@ -6,7 +6,7 @@ verified) goes at the top of `docs/history.md`, one paragraph per event, and her
 tables or lists below. Before a session ends, merge its STATUS change; a STATUS pull request left open is how this
 file went stale between 8 Oct and 10 Nov 2026.
 
-_Last updated: 2026-12-10, morning (RSI DIP-BUY RULES: Astra A56 prompt written, native-exit retest of Triple RSI / RSI(2) that A49 tested only under a fixed payoff; pasted 10 Dec 08:45 SGT, running; Open items 52). Earlier: 2026-12-09, evening (WHOLE-DESK REVIEW before the January restart, read-only: 25 ranked findings await the owner's yes or no; Open items 0c). Earlier: 2026-12-09 (GITHUB ACTIONS QUOTA: December free minutes spent on 8 Dec by one-off sitcom renders; Pipeline Neon and its accuracy gate failed at start on 9 Dec; owner set the Actions budget to $50, both rerun and delivered; this repo is public and unaffected; docs/history.md). Earlier entries: `docs/history.md`. Scheduled tasks, rules and edge-function versions were read from the live systems on 9 Dec 2026._
+_Last updated: 2026-12-10, morning (RSI DIP-BUY RULES: Astra A56 prompt written, native-exit retest of Triple RSI / RSI(2) that A49 tested only under a fixed payoff; verified: thin, real long-dip timing effect in indices, published rules WATCH only, no rule; Open items 52). Earlier: 2026-12-09, evening (WHOLE-DESK REVIEW before the January restart, read-only: 25 ranked findings await the owner's yes or no; Open items 0c). Earlier: 2026-12-09 (GITHUB ACTIONS QUOTA: December free minutes spent on 8 Dec by one-off sitcom renders; Pipeline Neon and its accuracy gate failed at start on 9 Dec; owner set the Actions budget to $50, both rerun and delivered; this repo is public and unaffected; docs/history.md). Earlier entries: `docs/history.md`. Scheduled tasks, rules and edge-function versions were read from the live systems on 9 Dec 2026._
 
 ## Where things are
 
@@ -1552,7 +1552,10 @@ a compliance view). Details in `docs/history.md`.
     replicates Triple RSI and Connors RSI(2) as published plus a frozen 81-cell RSI x MA-filter x exit grid, native
     exits, close and next-open fills, A33 costs, EV in R with a 2 x ATR20 catastrophe stop, exposure-matched placebo,
     Romano-Wolf, SPA, deflated Sharpe; IS 2000-2014, OOS 2015+; indices are the fit set, commodities/FX/rates the
-    holdout. Astra may not open PRs or merge. PASTED 10 Dec 08:45 SGT (his yes), chat https://chatgpt.com/c/6b19f5e7-014c-83ec-bfbe-5dc14a811104; zip astra_A56_rsi_dip_rules.zip on Drive root, then verify.
+    holdout. Astra may not open PRs or merge. PASTED 10 Dec 08:45 SGT (his yes), chat https://chatgpt.com/c/6b19f5e7-014c-83ec-bfbe-5dc14a811104. RESULT verified 10 Dec ~12:00 SGT
+    (project files astra_results/VERIFICATION_A56_10dec2026.md; SPY P1/P2 dates and the P2 OOS trade list match our own
+    script): published Triple RSI and RSI(2) are WATCH only (deflated Sharpe ~0); long-dip grid in indices broadly
+    beats the matched placebo but at about +0.04R a trade (thin edge); selling rips fails. Information only, no rule.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
