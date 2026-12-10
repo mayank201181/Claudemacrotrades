@@ -1513,8 +1513,15 @@ a compliance view). Details in `docs/history.md`.
     varies. HIS YES 9 Dec 22:18 SGT. Design: Gemini Deep Research (4 batches, 36 voices from the ledger, 1 Dec
     2023 to 8 Dec 2026, GOLD/OIL/USD/UST10Y/SPX) only extracts dated calls with quotes and URLs; Claude scores them
     with project file author_sentiment/score_calls.py (Yahoo prices, drift-adjusted 20/60d hits, trend-following
-    corr, date-shuffle placebo, consensus terciles). Prompts in project files author_sentiment/. Waiting for his Mac
-    (built-in browser) to submit the batches; outcome numbers stay out of the repo.
+    corr, date-shuffle placebo, consensus terciles). Prompts in project files author_sentiment/.
+    Widened on his asks 9 Dec: 433 forecasters (Gemini Task mode in the Mac built-in browser, no visit), 36
+    officials/reporters (POLICY rows scored against front-end rates or the currency), 63 X handles (Grok Bot app,
+    emailed). DONE 10 Dec: all Sheets collected and scored (project files author_sentiment/results/, scripts
+    merge_forecasters.py, summarise.py, score_officials.py). Findings (qualitative; numbers stay in project files):
+    forecasters are trend-followers with no drift-adjusted edge, and per-voice hit rates do NOT persist between the
+    first and second half of the sample, so no STANCES tag rule is proposed; Fed speakers' hawk/dove signals do lead
+    the 3m bill; consensus tercile reads are too few months to act on. Open: Grok X-account rows (Sheet
+    author_calls_grok) to be scored; then close.
 
 52. **RSI dip-buy rules, Astra A56 (10 Dec; owner's ask, thread "Test RSI and moving-average rules with Astra").**
     He shared the QuantifiedStrategies Triple RSI card (RSI(5) dip with close above SMA200, exit RSI(5) > 50, "90%
