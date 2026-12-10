@@ -274,6 +274,13 @@ of an hourly high or low, stop on an hourly close (v15, from 26 Oct). Retention:
    yes; he allowed the Google permission): `alert.gs` and `Sleeve.gs` replaced, `FeedCheck.gs` added, each equal to
    the repo copy at 6a317cb; the three setups ran; triggers `checkTakeaways`, `syncSleeve`, `FC_checkFeeds` listed.
    Nothing from this review waits on the owner.
+   CHECKED Thu 10 Dec 08:10 SGT, passed: scanner 06:13, pack 06:41 (self-check 59/59 rows, no stale flag on a
+   traded market, Asian index one-day moves on completed sessions), Fable sent 07:11 and Opus 07:15, both footers
+   carry the "Must run" line, Opus themes parsed (6; 0 on 9 Dec), `dash-mark` 200 with stale_count 0 on every
+   stored overnight run, 05:15 dispatch fired (Hybrid, Drivers, Technicals). NOT FIXED: Opus still printed
+   "NOT RUN" for the open-position sweep (R41) and the market pack last look (R53) and dropped two sweeps "for run
+   capacity"; it now says so instead of staying silent. Not verifiable from the stored row: the Opus build stamp.
+   No new card on either book, so LIVE ORDER is untested.
    ROUND 2, 9 Dec night (PR #324, OPEN: it carries the site change for 8-character share codes, which goes live on
    merge, so it is merged in the same sitting as the paste). Built and tested, NOT LIVE until the owner pastes
    project file `notes/desk_review_9dec2026/round2/round2_paste.sql` (033 sleeve fill guard, 036 scorer, 034 Gemini
