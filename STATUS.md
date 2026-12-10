@@ -281,18 +281,17 @@ of an hourly high or low, stop on an hourly close (v15, from 26 Oct). Retention:
    "NOT RUN" for the open-position sweep (R41) and the market pack last look (R53) and dropped two sweeps "for run
    capacity"; it now says so instead of staying silent. Not verifiable from the stored row: the Opus build stamp.
    No new card on either book, so LIVE ORDER is untested.
-   ROUND 2, 9 Dec night (PR #324, OPEN: it carries the site change for 8-character share codes, which goes live on
-   merge, so it is merged in the same sitting as the paste). Built and tested, NOT LIVE until the owner pastes
-   project file `notes/desk_review_9dec2026/round2/round2_paste.sql` (033 sleeve fill guard, 036 scorer, 034 Gemini
-   row repair, 032 calendar 2027, 035 share codes, R04 and R06 revisions proposed, six review dates moved):
-   2027 calendar, 315 rows to 29 Dec 2027, 290 checked against the issuers' pages (not loaded: FOMC 26-27 Oct 2027,
-   which the Fed page lists as a strategy meeting; agencies with no 2027 schedule yet; live row US_ISM_MFG_20270104
-   looks a day early); pending sleeve limits filled by `dash-mark` from hourly bars at the limit (cards without a
-   Yahoo proxy stay pending and are listed); twin terms never defaulted (skip with a reason; New York cut read as
-   New York); scorer: void is not a miss, win threshold, SGT dates, same-bar cards out of the calibration only;
-   central bank primary feeds script `scripts/exa_sweep/cb_feeds.py` (17 feeds answered on the dry run).
-   AFTER THE PASTE: merge #324, redeploy `dash-mark` pinned to the merge commit and call it with dry true, refresh
-   `Access.gs` in the Apps Script project, rebuild and store the weekly review prompt, STATUS rules table.
+   ROUND 2 LIVE 10 Dec 11:35 SGT: the owner pasted `round2_paste.sql` (read-back: 534 calendar rows to
+   29 Dec 2027, R72 and R73 proposed for Sun 13 Dec as the R04 and R06 revisions, six review dates moved, no
+   unfilled open Gemini card, 8-character share codes) and said merge; PR #324 merged at f7a3c93; `dash-mark` v12
+   pinned to f7a3c93 (rollback d784944), dry call 200: two sleeve cards without a Yahoo proxy listed as unpriced,
+   one waiting on its limit, twin priced with two notes, no stale marks; site live with the 8-character gate;
+   `Access.gs` refreshed in the Apps Script project. In this round: 2027 calendar (290 of 315 rows checked against
+   the issuers' pages; NOT loaded: FOMC 26-27 Oct 2027, listed by the Fed as a strategy meeting, and agencies with
+   no 2027 schedule yet; live row US_ISM_MFG_20270104 looks a day early); pending sleeve limits filled hourly at the
+   limit; twin terms never defaulted; scorer (void is not a miss, win threshold, SGT dates, same-bar cards out of
+   the calibration only); Gemini held rows repaired; `scripts/exa_sweep/cb_feeds.py` built but NOT wired in.
+   STILL TO DO BY A THREAD: rebuild and store the weekly review prompt (its text describes the 036 keys).
    NEEDS THE OWNER'S WORD: storing the new sweep prompt on the Exa sweep task (text in project files
    `round2/scorer/sweep_prompt_new.txt`) and the rebuilt weekly review prompt; the `msd` anon REVOKE
    (`round2/gemini/msd_grants.md`: grants exist, unreachable today); the Sunday sleeve task should adopt the
