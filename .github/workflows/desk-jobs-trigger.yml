@@ -1,0 +1,37 @@
+# Starts the desk data jobs on main when the 05:15 SGT Claude task pushes to the
+# marker branch `desk-jobs-trigger` (owner's choice, 11 Dec 2026). GitHub's own
+# schedules in this repo fire hours late; a push event starts within a minute.
+# The marker branch only adds trigger/last.txt; the jobs always run on main.
+name: desk-jobs-trigger
+on:
+  push:
+    branches: [desk-jobs-trigger]
+  workflow_dispatch:
+permissions:
+  actions: write
+  contents: read
+concurrency:
+  group: desk-jobs-trigger
+  cancel-in-progress: false
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Start hybrid, drivers and technicals on main (Vol follows Hybrid)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          fail=0
+          for w in hybrid.yml drivers.yml technicals.yml; do
+            ok=0
+            for i in 1 2 3 4; do
+              if gh api -X POST "repos/$REPO/actions/workflows/$w/dispatches" -f ref=main; then
+                echo "$w dispatched"; ok=1; break
+              fi
+              sleep 20
+            done
+            [ "$ok" = 1 ] || { echo "::error::$w failed to dispatch"; fail=1; }
+          done
+          exit $fail
