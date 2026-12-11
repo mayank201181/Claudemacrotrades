@@ -1573,6 +1573,7 @@ a compliance view). Details in `docs/history.md`.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
+- 11 Dec: 2027 sell-side outlook consensus mapped from the owner's 18 free outlooks (15 houses; Fidelity, State Street, Invesco and Amundi give headlines only). House forecast table on Drive `sell_side_2027_consensus` (desk folder `1LLeu…`, reference for both Takeaways, never a gate); report in a private artifact. Wiring it into the Takeaways loaders is not done: it needs a rule if wanted.
 - 7 Dec: Research Radar screen set up (owner's ask): daily task recommends a pick only on an ACT; all 41 past emails screened (`docs/research_radar/screen.md`): one ACT (R09 evidence), LOOK econfutures, Kaebi equity-vol curve (own check: +3-12% next-week FX RV, OOS R2 <= 0.6%), central-bank-fx-vol, faros KRW, Japan MP DB; the rest SKIP.
 - 7 Dec: Goel (2026) Kalshi implied dispersion read: not a gate (N 45, slope nil 2024-26, no asset-move test); print odds, thin-tail haircut and CPI-only expression as R67, proposed for Sun 13 Dec.
 - 2 Dec: Gemini Neon printed a dark-theme email (body `#e2e8f0`, links `#38bdf8`), near-invisible on the light Themes page. `site/app.js` `lightFix` now darkens inline text too light for white (light greys take the page ink, light hues go to 32% lightness); `#999` quiet lines and light text on dark inline backgrounds stay as sent (PR #208, live).
