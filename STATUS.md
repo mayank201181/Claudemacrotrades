@@ -79,7 +79,7 @@ then weekly, monthly, one-shots, and switched-off tasks last.
 | Research Radar screen [Claude] | `trig_01B654g11ANV1KckeDog9J5V` | 20:07 daily | not set | fresh | on | judges each pick against `docs/research_radar/screen.md` |
 | Macro Desk weekly review | `trig_013JmK7MsEHmNzi84F33zbBx` | Sat 09:53 | claude-opus-5-5 | fresh | on | `docs/weekly_review.md`; its prompt still treats the Opus book as stopped |
 | Weekly fundamentals pack | `trig_019siN4tMsZfsPNPCiLUqvYr` | Sun 18:41 | not set | thread | on | market pack section G |
-| Desk study weekly: analogs, turns, studies | `trig_01Pu941C4edezCUgfm9mH8YH` | Sun 16:43 | not set | fresh | on | created 11 Dec, first run 13 Dec; analogs + study sweep + ACCELERATE/EXHAUSTING/TURN map, emails "DESK STUDY" only when it clears the bar; `docs/desk_study.md` (replaces `trig_01VbBcUNT3bY82kWiZwskZCw`, off) |
+| Desk study weekly: analogs, turns, studies | `trig_0146pwxQhowGrQJZpm2xk5Se` | Sun 16:43 | not set | fresh | on | created 11 Dec, first run 13 Dec; analogs + study sweep + ACCELERATE/EXHAUSTING/TURN map, emails "DESK STUDY" only when it clears the bar; `docs/desk_study.md` and posts in its own project thread (replaces `trig_01VbBcUN…` and `trig_01Pu941C…`, both off) |
 | Macro sleeve weekly | `trig_011rFypozS4Ppn2wXDZVnYwR` | Sun 19:31 | not set | fresh | on | `docs/macro_sleeve.md`; writes Drive `macro_sleeve_current` (R27) |
 | Macro Desk apply rules | `trig_01VB1CtVFkpuJDeq1Ym8qMfx` | Sun 20:10 | claude-sonnet-5-5 | fresh | on | puts unopposed proposals in force |
 | Weekly STATUS digest | `trig_01MYWHLQohf1qjDVYepNpfEd` | Mon 08:45 | not set | thread | on | reads this file |
@@ -1568,7 +1568,7 @@ a compliance view). Details in `docs/history.md`.
     year-end extrapolation replicated on 75 assets (project files `amfx_style/`): holds but weaker than published
     (18/25 years, t 4.2 on yearly means). His card: weekly Claude task, Astra only on escalation. Scope widened the
     same afternoon on his words (analogs, others' studies, what accelerates/exhausts/turns/breaks; no weekly
-    compulsion): task `trig_01Pu941C4edezCUgfm9mH8YH` Sun 16:43 SGT (first version off), scripts `scripts/desk_study/`, design `docs/desk_study.md`.
+    compulsion): task `trig_0146pwxQhowGrQJZpm2xk5Se` Sun 16:43 SGT (first version off), scripts `scripts/desk_study/`, design `docs/desk_study.md`.
     Check the first email on Sun 13 Dec. He can queue a study by emailing himself "STUDY: ...".
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)

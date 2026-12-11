@@ -15,8 +15,9 @@ per market, with catalyst, what is priced, pain trade, what breaks it, candidate
 scored the following weeks. It emails only when something clears the bar (analogs clearly differ from unconditional, a
 study survives, or a published finding changes the read); otherwise it logs "no email" and stays silent.
 
-- Task: `trig_01Pu941C4edezCUgfm9mH8YH`, Sundays 16:43 SGT, fresh session, project default model (Opus 5.5 high).
-  The first version `trig_01VbBcUNT3bY82kWiZwskZCw` (single AMFX-style study) is switched off.
+- Task: `trig_0146pwxQhowGrQJZpm2xk5Se`, Sundays 16:43 SGT, fresh session, project default model (Opus 5.5 high).
+  Earlier versions `trig_01VbBcUNT3bY82kWiZwskZCw` and `trig_01Pu941C4edezCUgfm9mH8YH` are switched off.
+- Each run is a project thread: it also posts the map (or "no desk study this week") in its own thread (his ask, 11 Dec).
   The prompt lives in the task; this file and `scripts/desk_study/` are what it reads.
 - Kill tests for the one proper test: years as observations (never only a pooled t), placebo dates, dose-response, split
   halves and last 10 years, by asset class, 2x costs, the following window. Verdict TRADEABLE / WATCH / DEAD.
