@@ -869,6 +869,9 @@ a compliance view). Details in `docs/history.md`.
     Comparison task switched off 4 Dec. OPEN: (a) Mon 7 Dec: check the pack lands before ~06:45 and Fable prints DOLLAR
     DRIVERS and ASIA RATES; (b) he chose 4 Dec to keep both Takeaways one more week; decide again Fri 11 Dec on pausing the Opus Takeaways
     (trig_01CWYwDisnMpHgVryxcx8ZDy), after a quick 7-11 Dec comparison by this thread.
+    11 Dec re-check: pack landed 06:40-06:42 SGT every day 7-11 Dec (check (a) passed). One material Fable miss: 8 Dec
+    Nvidia GC transcript filed as echo; R69 (new primary document in a running story is news) proposed, applies Sun 13 Dec.
+    9-11 Dec only minor Opus-only items. Pause question put to him again 11 Dec (recommended yes).
 
 31. **Astra A16 re-audit fixed (27 Nov evening; thread "Fix Astra re-audit findings", PR #143).** A16 re-audited `main` at
     58906f5: 54 of 73 A14 fixes complete, 19 partial, 32 new or residual findings (the 19 map onto them). 30 fixed, each
