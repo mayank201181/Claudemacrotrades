@@ -56,7 +56,8 @@ then weekly, monthly, one-shots, and switched-off tasks last.
 | Slack Daily Digest [Claude] | `trig_01H1iRyyynLEybfv6E8JwVEZ` | 04:03 daily | claude-opus-5-5 | fresh | on | uploads Drive `slack_digest_latest` before emailing |
 | Feeder: podcast transcripts | `trig_011ybXd1mZjsDPYWFyu7VtX6` | 04:20 daily | not set | thread | on | transcripts the Podcast and YouTube digests read first |
 | Daily YouTube Digest | `trig_0194QEVwffX6ozu7t2WvhJmz` | 05:00 daily | claude-opus-5-5 | fresh | on | feed for the Takeaways |
-| Start desk data jobs 05:15 SGT | `trig_01UCgWjy8KyZv85dkaQbJavC` | 05:15 daily | not set | fresh | on | since 11 Dec pushes `trigger/last.txt` to branch `desk-jobs-trigger`; workflow `desk-jobs-trigger.yml` then dispatches hybrid, drivers, technicals on main (owner's card yes 11 Dec; direct dispatch was blocked by the safety check on 9 and 10 Dec) |
+| Start desk data jobs 05:15 SGT | `trig_01Er6ziLL2yyZurkzWGBJQNZ` | 05:15 daily | not set | fresh | on | created 11 Dec, first run 12 Dec; pushes `trigger/last.txt` to branch `desk-jobs-trigger`; workflow `desk-jobs-trigger.yml` then dispatches hybrid, drivers, technicals on main (owner's card yes 11 Dec; direct dispatch was blocked by the safety check on 9 and 10 Dec) |
+| Start desk data jobs 05:15 SGT (second copy, direct dispatch, blocked 10 Dec) | `trig_01UCgWjy8KyZv85dkaQbJavC` | 05:15 daily | not set | fresh | off | switched off 11 Dec |
 | Start desk data jobs 05:15 SGT (first copy) | `trig_01ByuedrSN4CT95FvSN5AMJy` | 05:15 daily | not set | fresh | off | last ran 9 Dec 05:15 |
 | Feeder: media attention table | `trig_01LpdVu1akXy9sHddyah3j6n` | 05:45 daily | not set | thread | on | writes Drive `gdelt_attention_latest` (R04); the feeders wake one thread, `docs/feeders.md` |
 | Exa sweep: overnight official announcements | `trig_01SZVyo7MymHk7FFPX6Wd3rx` | 05:51 daily | not set | fresh | on | `docs/exa_sweep.md` (R40) |
