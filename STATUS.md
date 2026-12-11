@@ -6,7 +6,7 @@ verified) goes at the top of `docs/history.md`, one paragraph per event, and her
 tables or lists below. Before a session ends, merge its STATUS change; a STATUS pull request left open is how this
 file went stale between 8 Oct and 10 Nov 2026.
 
-_Last updated: 2026-12-11 (05:15 DESK JOBS PUSH ROUTE: the classifier blocks a Claude task's direct workflow_dispatch, so the task now pushes to branch `desk-jobs-trigger` and `desk-jobs-trigger.yml` dispatches the three jobs; owner's yes 11 Dec). Earlier: 2026-12-10, morning (RSI DIP-BUY RULES: Astra A56 prompt written, native-exit retest of Triple RSI / RSI(2) that A49 tested only under a fixed payoff; verified: thin, real long-dip timing effect in indices, published rules WATCH only, no rule; Open items 52). Earlier: 2026-12-09, evening (WHOLE-DESK REVIEW before the January restart, read-only: 25 ranked findings await the owner's yes or no; Open items 0c). Earlier: 2026-12-09 (GITHUB ACTIONS QUOTA: December free minutes spent on 8 Dec by one-off sitcom renders; Pipeline Neon and its accuracy gate failed at start on 9 Dec; owner set the Actions budget to $50, both rerun and delivered; this repo is public and unaffected; docs/history.md). Earlier entries: `docs/history.md`. Scheduled tasks, rules and edge-function versions were read from the live systems on 9 Dec 2026._
+_Last updated: 2026-12-11, midday (WEEKLY DESK STUDY: AMFX-style tested idea every Sunday 16:43 SGT, task `trig_01VbBcUNT3bY82kWiZwskZCw`, `docs/desk_study.md`; owner's card yes 11 Dec; Open items 53). Earlier: 2026-12-11 (05:15 DESK JOBS PUSH ROUTE: the classifier blocks a Claude task's direct workflow_dispatch, so the task now pushes to branch `desk-jobs-trigger` and `desk-jobs-trigger.yml` dispatches the three jobs; owner's yes 11 Dec). Earlier: 2026-12-10, morning (RSI DIP-BUY RULES: Astra A56 prompt written, native-exit retest of Triple RSI / RSI(2) that A49 tested only under a fixed payoff; verified: thin, real long-dip timing effect in indices, published rules WATCH only, no rule; Open items 52). Earlier: 2026-12-09, evening (WHOLE-DESK REVIEW before the January restart, read-only: 25 ranked findings await the owner's yes or no; Open items 0c). Earlier: 2026-12-09 (GITHUB ACTIONS QUOTA: December free minutes spent on 8 Dec by one-off sitcom renders; Pipeline Neon and its accuracy gate failed at start on 9 Dec; owner set the Actions budget to $50, both rerun and delivered; this repo is public and unaffected; docs/history.md). Earlier entries: `docs/history.md`. Scheduled tasks, rules and edge-function versions were read from the live systems on 9 Dec 2026._
 
 ## Where things are
 
@@ -79,6 +79,7 @@ then weekly, monthly, one-shots, and switched-off tasks last.
 | Research Radar screen [Claude] | `trig_01B654g11ANV1KckeDog9J5V` | 20:07 daily | not set | fresh | on | judges each pick against `docs/research_radar/screen.md` |
 | Macro Desk weekly review | `trig_013JmK7MsEHmNzi84F33zbBx` | Sat 09:53 | claude-opus-5-5 | fresh | on | `docs/weekly_review.md`; its prompt still treats the Opus book as stopped |
 | Weekly fundamentals pack | `trig_019siN4tMsZfsPNPCiLUqvYr` | Sun 18:41 | not set | thread | on | market pack section G |
+| Desk study weekly | `trig_01VbBcUNT3bY82kWiZwskZCw` | Sun 16:43 | not set | fresh | on | created 11 Dec, first run 13 Dec; one AMFX-style tested idea, emails "DESK STUDY"; `docs/desk_study.md` |
 | Macro sleeve weekly | `trig_011rFypozS4Ppn2wXDZVnYwR` | Sun 19:31 | not set | fresh | on | `docs/macro_sleeve.md`; writes Drive `macro_sleeve_current` (R27) |
 | Macro Desk apply rules | `trig_01VB1CtVFkpuJDeq1Ym8qMfx` | Sun 20:10 | claude-sonnet-5-5 | fresh | on | puts unopposed proposals in force |
 | Weekly STATUS digest | `trig_01MYWHLQohf1qjDVYepNpfEd` | Mon 08:45 | not set | thread | on | reads this file |
@@ -1561,6 +1562,13 @@ a compliance view). Details in `docs/history.md`.
     (project files astra_results/VERIFICATION_A56_10dec2026.md; SPY P1/P2 dates and the P2 OOS trade list match our own
     script): published Triple RSI and RSI(2) are WATCH only (deflated Sharpe ~0); long-dip grid in indices broadly
     beats the matched placebo but at about +0.04R a trade (thin edge); selling rips fails. Information only, no rule.
+
+53. **Weekly desk study, AMFX style (11 Dec; owner's ask, thread "Produce AMFX-style strategy analysis regularly").**
+    He shared Donnelly's AMFX "Cool strategy, bro" (10 Dec) as the analysis that adds value. Worked example: the
+    year-end extrapolation replicated on 75 assets (project files `amfx_style/`): holds but weaker than published
+    (18/25 years, t 4.2 on yearly means). His card: weekly Claude task, Astra only on escalation. Task
+    `trig_01VbBcUNT3bY82kWiZwskZCw` Sun 16:43 SGT, scripts `scripts/desk_study/`, design `docs/desk_study.md`.
+    Check the first email on Sun 13 Dec. He can queue a study by emailing himself "STUDY: ...".
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
