@@ -3,16 +3,24 @@
 Set up 11 Dec 2026 on the owner's yes ("Yes: weekly Claude, Astra if needed"), after he shared Brent Donnelly's AMFX
 note of 10 Dec 2026 ("Cool strategy, bro") as the kind of analysis that adds value.
 
-What it is: one idea a week, tested properly, with a trading implication. A flow or behavioural mechanism (who must
-trade, why, when), one rule fixed before the results, a broad universe over 20+ years, kill tests, then today's list.
+SCOPE WIDENED the same day (his words): not a copy of AMFX every week and no compulsion to produce something new;
+a process of studies, scanning web/GitHub/X for others' studies, analogs, and what can accelerate, exhaust, turn or
+break in the coming weeks.
 
-- Task: `trig_01VbBcUNT3bY82kWiZwskZCw`, Sundays 16:43 SGT, fresh session, project default model (Opus 5.5 high).
+What it does each Sunday: current state of 75 assets (trend in sd, extension, vol percentile) plus the desk's own reads
+(extremes_latest, market pack, Gemini gaid_analogs_current); a sweep of the week's published studies, Research Radar
+and his "STUDY:" emails; nearest-neighbour analogs for the 4-6 markets that matter, with 2/4/6-week outcomes against
+the unconditional base rate; at most one AMFX-style proper test; then a map: ACCELERATE / EXHAUSTING / TURN / NO READ
+per market, with catalyst, what is priced, pain trade, what breaks it, candidate expression. Calls are logged and
+scored the following weeks. It emails only when something clears the bar (analogs clearly differ from unconditional, a
+study survives, or a published finding changes the read); otherwise it logs "no email" and stays silent.
+
+- Task: `trig_01Pu941C4edezCUgfm9mH8YH`, Sundays 16:43 SGT, fresh session, project default model (Opus 5.5 high).
+  The first version `trig_01VbBcUNT3bY82kWiZwskZCw` (single AMFX-style study) is switched off.
   The prompt lives in the task; this file and `scripts/desk_study/` are what it reads.
-- Idea order: his "STUDY:" emails, then a forced-flow calendar window 2-5 weeks out, then the week's Fable theme.
-  Prior research first (his 28 Nov rule).
-- Kill tests (all mandatory): years as observations (never only a pooled t), placebo dates, dose-response, split
+- Kill tests for the one proper test: years as observations (never only a pooled t), placebo dates, dose-response, split
   halves and last 10 years, by asset class, 2x costs, the following window. Verdict TRADEABLE / WATCH / DEAD.
-- Output: email "DESK STUDY — <title> [Opus 5.5]" to him; note, charts and `desk_study_log` in the desk Drive folder.
+- Output: email "DESK STUDY — <headline> [Opus 5.5]" to him when it clears the bar; note, charts and `desk_study_log` in the desk Drive folder.
   Analysis only: no trade cards, no database writes.
 - Astra only on escalation (data beyond daily Yahoo/FRED or >30 min compute): the note ends with a paste-ready
   ASTRA CANDIDATE prompt, at most one a week. ChatGPT credits are scarce.
