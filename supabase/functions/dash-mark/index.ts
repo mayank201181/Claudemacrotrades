@@ -256,7 +256,8 @@ Deno.serve(async (req) => {
       const oneR = planned1R(entry, stop, t.meta?.risk); // R17: the card's planned risk when it carries one
       // Spec v15: the stop fires on an hourly CLOSE at or beyond the level (a wick through it does not).
       const m = markLinear(series(t.proxy, false), completeDaily(series(t.proxy, true)),
-        { dir, entry, stop, target, oneR, fillTs: parseFill(t.filled) }, now);
+        { dir, entry, stop, target, oneR, fillTs: parseFill(t.filled),
+          restingLimit: t.tclass === 'macro' && t.meta?.filled_by === 'dash-mark' }, now);
       // No fresh mark: the old live_marks row is left as it is and the trade is listed as stale.
       if (!m) { stale.push({ model: t.model, pid: t.pid, reason: staleReason(legs(t.proxy).legs, fetchErr, oneR ? 'no hourly bars' : 'one R is zero') }); continue; }
       const row = {

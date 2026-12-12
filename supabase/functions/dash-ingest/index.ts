@@ -159,13 +159,25 @@ async function writeGeminiBook(sql: Db, d: string, sentAt: string, sections: { t
   // R66: a booked card with no WHY takes the reason of the newest Neon/Carbon/Pipeline Neon proposal on the same proxy
   // and side from the last 10 days (the Marker books a proposal a day later without its reason).
   if (trades.some((t) => !t.thesis && t.proxy)) {
-    const recent = await sql`select sections from dash.feeds where family = 'takeaways' and source in ('neon', 'carbon', 'pipeline_neon')
-        and d >= (${d}::date - 10) order by sent_at desc`;
-    const props = recent.flatMap((r) => parseGeminiProposals(((r.sections ?? []) as { html?: string }[]).map((x) => x.html ?? '').join(' ')));
+    const recent = await sql`select sections, source, sent_at from dash.feeds where family = 'takeaways' and source in ('neon', 'carbon', 'pipeline_neon')
+        and d >= (${d}::date - 10) and d <= ${d}::date
+        and sent_at <= ${sentAt}::timestamptz order by sent_at desc, gmail_id desc`;
+    const props = recent.flatMap((r) => {
+      const parts = (r.sections ?? []) as { html?: string }[];
+      return parseGeminiProposals(parts.map((x) => x.html ?? '').join(' '))
+        .map((p) => ({ ...p, sent: new Date(String(r.sent_at)).getTime(), source: String(r.source) }));
+    });
     for (const t of trades) {
       if (t.thesis || !t.proxy) continue;
-      const p = props.find((x) => x.proxy === t.proxy && x.direction === t.direction);
-      if (p) { t.thesis = p.why; t.invalidation = t.invalidation ?? p.kill; }
+      // A57-031. A replay may also be the first listing we see of an earlier fill.
+      const clock = t.filled?.match(/ (\d{2}:\d{2}) SGT$/)?.[1] ?? '23:59:59.999';
+      const until = Date.parse((t.opened ?? d) + 'T' + clock + '+08:00');
+      const p = props.find((x) => x.proxy === t.proxy && x.direction === t.direction && x.sent <= until);
+      if (p) {
+        t.thesis = p.why;
+        t.invalidation = t.invalidation ?? p.kill;
+        t.meta.proposal_basis = p.source + ' ' + new Date(p.sent).toISOString();
+      }
     }
   }
   const stamp = new Date(new Date(sentAt).getTime() + 8 * 3600000).toISOString().slice(0, 16).replace('T', ' ') + ' SGT';
@@ -198,6 +210,7 @@ async function writeGeminiBook(sql: Db, d: string, sentAt: string, sections: { t
           thesis = coalesce(nullif(dash.trades.thesis, ''), excluded.thesis),
           invalidation = coalesce(nullif(dash.trades.invalidation, ''), excluded.invalidation),
           meta = dash.trades.meta || (jsonb_strip_nulls(excluded.meta)
+            - (case when nullif(dash.trades.thesis, '') is not null then array['proposal_basis'] else array[]::text[] end)
             - (case when dash.trades.filled is not null then array['filled_basis'] else array[]::text[] end)
             - (case when dash.trades.proxy is not null then array['proxy_unmapped'] else array[]::text[] end)),
           last_seen = excluded.last_seen, updated_at = now()

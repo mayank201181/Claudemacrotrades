@@ -207,7 +207,7 @@ export interface LinearMark {
 // after the fill (a bar the fill sits inside also traded before it). The hourly-close stop (spec v15) counts every
 // complete bar whose close came after the fill, including the bar the fill sits inside (EDGE-002).
 export function markLinear(
-  h: Bar[], d: Bar[], t: { dir: number; entry: number; stop: number; target: number | null; oneR: number; fillTs: number | null }, now: number,
+  h: Bar[], d: Bar[], t: { dir: number; entry: number; stop: number; target: number | null; oneR: number; fillTs: number | null; restingLimit?: boolean }, now: number,
 ): LinearMark | null {
   const { dir, entry, stop, target, oneR, fillTs } = t;
   if (!h.length || !oneR) return null;
@@ -234,6 +234,20 @@ export function markLinear(
     stop_closed_h: closedH.length ? stopBarH != null : null, stop_closed_h_px: stopBarH?.c ?? null,
     stop_closed_h_at: stopBarH ? stopBarH.ts + HOUR : null,
   };
+  // A57-029. Resting orders are timestamped at the start of the fill bar.
+  // If the open was not executable we cannot order the favourable extreme
+  // relative to entry. A completed close or later bar can still prove a hit.
+  const fill = since[0];
+  if (t.restingLimit && fill && fill.ts === fillTs && dir * (fill.o - entry) > 0) {
+    const extreme = dir > 0 ? 'h' : 'l';
+    const certain = (level: number) => (now - fill.ts >= HOUR && dir * (fill.c - level) >= 0) ||
+      since.some((b, i) => i > 0 && dir * (b[extreme] - level) >= 0);
+    if (target != null && out.target_touched && !certain(target)) out.target_touched = null;
+    if (!certain(fill[extreme])) {
+      if (dir > 0) out.hi_since_fill = null;
+      else out.lo_since_fill = null;
+    }
+  }
   if (cutH) {
     out.hi_since_fill = out.lo_since_fill = null;
     out.stop_touched = known(out.stop_touched, true); out.target_touched = known(out.target_touched, true);
