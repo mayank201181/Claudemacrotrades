@@ -187,6 +187,13 @@ def _ser(points):
     return [(_d(d), float(v)) for d, v in points if isinstance(v, (int, float))]
 
 
+def _spacing(series):
+    """Median days between the last 13 observations (about 1 daily, 30 monthly)."""
+    t = [d for d, _ in series[-13:]]
+    gaps = sorted((b - a).days for a, b in zip(t, t[1:]))
+    return gaps[len(gaps) // 2] if gaps else 0
+
+
 def _sa_mom(points):
     """Crude seasonal adjustment of an NSA m/m series: remove each calendar month's mean excess over the
     prior five years. Used only for the 3-month annualised core line where no SA series is published."""
@@ -211,7 +218,7 @@ DERIVED = [
     ('y2_less_policy', 'markets', 'daily', 'bp, 2y yield less policy rate',
      'What the 2y prices beyond today\'s policy rate: negative = cuts priced, positive = hikes or term premium. Computed by the desk.'),
     ('curve_2s10s', 'markets', 'daily', 'bp, 10y less 2y',
-     'Government curve slope. Computed by the desk from the 2y and 10y lines on this page (same date, or the 2y up to 7 days earlier).'),
+     'Government curve slope: the publisher\'s own matched-date 10y less 2y where it prints one; else computed by the desk from the 2y and 10y lines on this page (same date, or the 2y up to 7 days earlier; a monthly-average 10y against the same month\'s mean 2y, monthly).'),
     ('spread_10y_ust', 'markets', 'daily', 'bp, 10y less US 10y',
      '10y government yield less the US 10y on the same date (US value up to 7 days earlier); where this country\'s 10y is a monthly average, against the US monthly average. Computed by the desk.'),
     ('spread_10y_bund', 'markets', 'daily', 'bp, 10y less German 10y',
@@ -252,8 +259,19 @@ def derive(pts, countries, adjustments, money_pts=None, money_rows=None):
             r = [(d.isoformat(), round(100 * (v - p), 2)) for d, v in y2 if (p := _asof(pol, d, 4000)) is not None]
             if r:
                 out[(c, 'y2_less_policy')] = r
-        if y2 and y10:
-            r = [(d.isoformat(), round(100 * (v - b), 2)) for d, v in y10 if (b := _asof(y2, d, 7)) is not None]
+        # A57-018: a publisher's matched-date 2s10s (slope_2s10s, bp) wins; else a monthly 10y (AU: OECD average) is
+        # set against the same month's mean 2y and keeps its monthly cadence; else matched dates within 7 days.
+        slope = _ser(pts.get((c, 'slope_2s10s'), []))
+        if slope:
+            out[(c, 'curve_2s10s')] = [(d.isoformat(), round(v, 2)) for d, v in slope]
+        elif y2 and y10:
+            if _spacing(y10) > 20 and _spacing(y2) < 10:
+                months = {}
+                for d, v in y2:
+                    months.setdefault((d.year, d.month), []).append(v)
+                r = [(d.isoformat(), round(100 * (v - sum(m) / len(m)), 2)) for d, v in y10 if (m := months.get((d.year, d.month)))]
+            else:
+                r = [(d.isoformat(), round(100 * (v - b), 2)) for d, v in y10 if (b := _asof(y2, d, 7)) is not None]
             if r:
                 out[(c, 'curve_2s10s')] = r
         if c != 'United States' and us10 and y10:
