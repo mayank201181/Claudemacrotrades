@@ -224,6 +224,7 @@ def catalog(index):
         seen.add(spec.ticker)
         exact_keys(c['percentiles'],views.HIST)
         for x in c['percentiles'].values():number(x,0,100)
+    require(seen == set(cboe_refs), "incomplete Cboe inventory")
     dtcc=index['dtcc']
     record(dtcc,DTCC)
     for name,v in dtcc.items():

@@ -61,6 +61,17 @@ def main():
     doc=json.loads(args.publication.read_bytes())
     rows=doc["cboe"] if isinstance(doc,dict) else doc
     if isinstance(rows,dict):rows=rows.get("indices",rows.get("rows",rows.get("series")))
+    if not rows:
+        raise SystemExit("No Cboe series supplied for verification")
+    if isinstance(doc, dict):
+        # Full releases must enumerate every contract. Explicit pre-publication
+        # lists can still request an independent check of just a subset.
+        if not __package__:
+            import sys
+            sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+        from vol.cboe import INDICES
+        if sorted(r["index"] for r in rows) != sorted(spec.ticker for spec in INDICES):
+            raise SystemExit("Incomplete or duplicate Cboe index set")
     with ThreadPoolExecutor(max_workers=10) as pool:
         result=list(pool.map(lambda r:verify(r,args.as_of,isinstance(doc,dict)),rows))
     with args.output.open("w",newline="") as f:
