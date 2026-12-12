@@ -1,0 +1,58 @@
+# Trend labels TL1 (spec v1, 12 Dec 2026): scripts/trendlabels/trendlabels.py, standard library only.
+# Publishes labels.json and report.txt to the branch `trend-data`, which the Trend tab and both Macro
+# Takeaways (rule "Reversals today") read. GitHub's schedules in this repo fire late, so several slots
+# follow the New York close; the Takeaways run computes the block itself when the file is older than
+# the latest session. Each run takes about a minute.
+name: Trend labels
+on:
+  schedule:
+    - cron: '7 22 * * 1-5'    # 06:07 SGT, after the 17:00 New York FX roll (21:00/22:00 UTC)
+    - cron: '22 22 * * 1-5'
+    - cron: '41 22 * * 1-5'
+    - cron: '13 23 * * 1-5'   # catches a late Treasury or MOF file
+    - cron: '17 10 * * 1-5'   # 18:17 SGT, after the Asia cash closes
+  push:
+    branches: [main]
+    paths: ['scripts/trendlabels/**', '.github/workflows/trendlabels.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: trend-data
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONUNBUFFERED: 1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Rule checks
+        run: python -m pip install -q pytest && python -m pytest -q scripts/trendlabels
+      - name: Build labels.json (derived labels and levels only)
+        run: |
+          python -I scripts/trendlabels/trendlabels.py --out out
+          python - <<'EOF'
+          import json, sys
+          d = json.load(open('out/labels.json'))
+          print(d['n_rows'], 'rows,', d['n_stale'], 'behind, errors:', d['errors'])
+          sys.exit(0 if d['n_rows'] >= 30 else 1)
+          EOF
+          cat out/report.txt
+      - name: Publish to trend-data
+        env:
+          PUBLISH_TOKEN: ${{ github.token }}
+        run: |
+          cd out
+          mkdir -p site && echo '{"git":{"deploymentEnabled":false}}' > site/vercel.json
+          git init -q -b trend-data
+          git add -- labels.json report.txt site/vercel.json
+          git -c user.name='trend-data bot' -c user.email='actions@users.noreply.github.com' commit -q -m "Trend labels $(date -u +%FT%TZ)"
+          git push -q --force "https://x-access-token:${PUBLISH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/trend-data
