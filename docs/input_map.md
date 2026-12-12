@@ -33,7 +33,7 @@ Times are SGT. "Both" = the Fable and Opus Takeaways (every rule in force is sco
 | Gemini AI insights + theme log | Gemini task "GFEED AI insights and theme log" (thread "Add daily AI insights section"), one Doc overwritten in place, theme log carried forward | 05:00 start, lands by ~05:45 | Drive folder `102hrT7IaDxVZMwDaEbzHK37qP49TydWa`, `ai_insights_latest` (`1UVGtFF3v44hpL2l1xLAl09IcWRqpxf2hyCtwUN6y0PI`) | both | R63 (not gated by the checker; numbers checked under 2.7/R32) |
 | Gemini trade aids: ANALOGS, SCENARIOS, REDTEAM, INTRADAY | Gemini tasks "GAID ..." (thread "Build historical analog engine and trade aids"), one Doc each overwritten in place; INTRADAY written three times a day | 04:00-05:00 start (INTRADAY 15:00, 17:00, 23:00 the day before) | Drive folder `1mJfyA8RCWI_kw-2Dy7Pj9Z9OiZLLn_RF`, `gaid_*_current` (ids in `docs/gemini_aids.md`) | both | R64 (narrative aids: never move p or the gate; numbers checked under R32) |
 | Gemini feed checker | Claude task `trig_01GqDCSFNjqGMhNtgfnAjRym` | 06:12 | same folder, new file daily `gfeed_check_latest` | both | R62 point 10 (PASS use, FLAGGED minus flagged rows, else skip) |
-| Macro sleeve | Claude task `trig_011rFypo…` | Sun 19:31 | Drive `macro_sleeve_current` | both | R27 |
+| Macro sleeve | Claude task `trig_01K5vJhf…` | Sun 19:31 | Drive `macro_sleeve_current` | both | R27 |
 | Fundamentals pack | Claude task `trig_019siN4t…` | Sun 18:41 | market pack section G | both | spec 2.1 |
 | Supabase reads (positioning, event library, quadrants, Carver, trend, stance ledger) | edge functions and pg_cron | overnight | schema `dash`, `stance` | both | spec 1.7, 1.12 |
 

@@ -89,6 +89,10 @@ fundamentals base, and see how they do. He said "go for all eight" to the design
   trades at it (migration 033). Step 2 of the prompt now reads the sleeve's rows in `dash.trades` and takes a marker
   fill as it stands (entry, fill date) instead of judging the limit on daily closes or closing it unfilled. Task
   re-created as `trig_018u1evujjN77ETrN9npBoxM`; the previous one is off.
+- **12 Dec 2026 (A57 audit, his "Yes, fix them today"): short-R sign.** Step 2 marked R = direction x (close - entry) /
+  (entry - stop), which flips a short's sign (the denominator is negative for a short). It now divides by
+  abs(entry - stop); a short at 100, stop 110, close 95 marks +0.50R. Task re-created as
+  `trig_01K5vJhfwCsYykiDwAnEWSgb`; the previous one is off.
 
 ## Files
 
