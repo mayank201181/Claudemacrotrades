@@ -1665,7 +1665,12 @@ a compliance view). Details in `docs/history.md`.
     new rows in `supabase/migrations/039_event_cal_2027_gapfill.sql` (insert only), WAITS ON THE OWNER'S PASTE;
     CN CPI/GDP/trade, BI, KR CPI, BSP, MAS, CBC, JP GDP/Tankan, RBI still unpublished (22 Dec one-shot). A61: no
     signal passes BH and placebo, info only. A59: 24 draft PRs #356-#379, none merged by Astra; #357 carries
-    migration 038; #365/#366/#367 touch edge functions. OPEN: review and merge A59 PRs one by one.
+    migration 038; #365/#366/#367 touch edge functions. PASTE DONE 21:39 SGT, read back 54 | 366 | 2027-12-31.
+    A59 MERGED 12 Dec ~22:00 SGT after diff review and every new test passing on main: 23 of 24 PRs (all but #357);
+    site redeployed (no console errors). Stubs repointed to 998017b: dash-ingest v18, dash-history v5, dash-trend v11
+    (rollbacks 076647d, ccee59a, 076647d). dash-mark deploy was blocked by auto mode: still at 076647d, owner card
+    pending; main's dash-mark code (PRs #365/#366) is NOT live until then. #357 (migration 038, share projections)
+    open, needs an owner paste.
 59. **Asia coverage: Asia sweep + ASIA RADAR (12 Dec; owner's ask, thread "Improve Asia coverage in Takeaways").**
     Gemini caught Thai PM Anutin's 11 Dec confidence vote; Opus left it out and Fable buried it, though our Bloomberg
     pull had it (R48's three-source test kept it off the front page); Japan CGPI, PBoC gold and other Asia data were in
