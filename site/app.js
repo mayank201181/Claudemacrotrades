@@ -1,6 +1,17 @@
 /* Macro Desk — reads only the email-gated dash_* RPCs. Everything shown is what the
    routines wrote at the time; live marks come from the hourly dash-mark job. */
-(() => {
+(function start(query) {
+  // Run first in the head. Keep the existing RPC argument only in this closure.
+  const qs = query || new URLSearchParams(location.search);
+  if (!query && qs.has('k')) {
+    const clean = new URL(location.href);
+    clean.searchParams.delete('k');
+    history.replaceState(history.state, '', clean.href);
+  }
+  if (document.readyState === 'loading' && !document.body) {
+    document.addEventListener('DOMContentLoaded', () => start(qs), { once: true });
+    return;
+  }
   const cfg = window.DASH_CONFIG;
   const sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseKey, { auth: { persistSession: true } });
   const $ = (s) => document.querySelector(s);
@@ -11,11 +22,11 @@
   // ?view=trades&k=<key> (own key) also needs an 8-character code from the owner once per device (tradesGate).
   // ?view=all&k=<key> (own key, 2 Dec 2026): every tab, read only, behind the same name + code gate; each read goes
   // through dash_share_all, which only calls the read functions it names (no owner list, no writes).
-  const qs = new URLSearchParams(location.search);
   // ?view=cftc (12 Dec 2026): the CFTC tab alone, name-gated like Vol and Hybrid (public CFTC data, no key needed).
   // ?view=scan&k=<key> (own key, 6 Dec 2026): "Technicals scan", the Technicals tab alone behind the same name + code gate.
   const SHARE = ['countries', 'hybrid', 'vol', 'technicals', 'cftc', 'themes', 'grok', 'trades', 'all', 'scan'].includes(qs.get('view')) ? qs.get('view') : null;
   const shareKey = qs.get('k') || '';
+  qs.delete('k');
   const ALL = SHARE === 'all';
   const SCAN = SHARE === 'scan';
   const state = { tab: (ALL ? null : SCAN ? 'technicals' : SHARE) || store('tab') || 'themes', model: store('model') || 'fable', sub: store('sub') || 'entered', tfilter: store('tfilter') || 'all', asof: null, index: null, date: null, trades: {}, open: new Set() };
@@ -212,6 +223,12 @@
     return true;
   }
   async function bootShare() {
+    if (['themes', 'grok', 'trades', 'all', 'scan'].includes(SHARE) && !shareKey) {
+      $('#login').hidden = true; $('#app').hidden = true;
+      $('#codeForm').textContent = 'Reopen the original link to refresh this shared view.';
+      $('#codeGate').hidden = false;
+      return;
+    }
     $('#login').hidden = true; $('#app').hidden = false;
     if (SCAN) { document.title = 'Technicals scan'; document.querySelectorAll('.login-card h1, .brand').forEach((h) => (h.textContent = 'Technicals scan')); }
     if (SHARE === 'trades' || ALL || SCAN) { if (!(await tradesGate())) return; } else await nameGate();
