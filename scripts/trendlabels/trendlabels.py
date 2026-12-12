@@ -474,18 +474,35 @@ def build(now_utc=None):
                 rows=rows, reversals=reversals(rows))
 
 
-def reversals(rows):
+def reversals(rows, with_level=True):
     """REVERSALS TODAY lines: rows whose latest session changed, fresh or one session behind; fading first."""
     out = []
     for r in rows:
         if not r["changes"] or r["sessions_behind"] > 1:
             continue
-        lvl = fmt(r["level"], r["dp"]) + ("%" if r["cls"] == "rates" else "")
+        lvl = (" " + fmt(r["level"], r["dp"]) + ("%" if r["cls"] == "rates" else "")) if with_level else ""
         when = "" if r["sessions_behind"] == 0 else f" (as of {r['last_date']}, 1 session behind)"
         out.append(dict(asset=r["asset"], fading=r["read"].startswith("Counter-trend move fading"),
-                        line=f"{r['asset']} {lvl}{when}: {'; '.join(r['changes'])}. {r['read']}. "
+                        line=f"{r['asset']}{lvl}{when}: {'; '.join(r['changes'])}. {r['read']}. "
                              f"(Up = {r['up_means']}.)"))
     out.sort(key=lambda x: (not x["fading"], x["asset"]))
+    return out
+
+
+# Fields in price units (levels, averages, extremes, ATR, close history). The repo and its data branches are
+# public: these stay out of labels.json, report.txt and the Actions log (Astra A57, 12 Dec 2026). The public file
+# keeps labels, dates, staleness and unit-free ratios (spread in ATR, efficiency ratio).
+PRICE_FIELDS = ("level", "atr20", "ma5", "ma35", "ma20", "ma100", "prior5_high", "prior5_low")
+
+
+def public_view(doc):
+    rows = []
+    for r in doc["rows"]:
+        q = {k: v for k, v in r.items() if k not in PRICE_FIELDS and k != "history"}
+        q["history"] = [{k: v for k, v in h.items() if k != "c"} for h in r.get("history", [])]
+        rows.append(q)
+    out = dict(doc, rows=rows, public=True)
+    out["reversals"] = reversals(doc["rows"], with_level=False)
     return out
 
 
@@ -505,7 +522,7 @@ def reversal_block(doc):
 def table(doc):
     out = [f"TREND LABELS {doc['version']} run_date {doc['run_date']} generated {doc['generated_utc']}"]
     for r in doc["rows"]:
-        lvl = fmt(r["level"], r["dp"])
+        lvl = fmt(r.get("level"), r["dp"]) if "level" in r else "-"
         out.append(f"{r['asset']:<10} {lvl:>12} {r['last_date']}{'*' if r['stale'] else ' '} "
                    f"primary {r['primary']:<4} | {r['short']:<10} {r['short_days']:>3}d | {r['momentum']:<18} | {r['read']}")
     if doc["errors"]:
@@ -518,6 +535,7 @@ def main():
     ap.add_argument("--out")
     ap.add_argument("--reversals", action="store_true")
     ap.add_argument("--table", action="store_true")
+    ap.add_argument("--private", action="store_true", help="keep levels in --out files (never for the public branch)")
     ap.add_argument("--now", help="ISO time with zone, for a replay of the session cut (data is still live)")
     args = ap.parse_args()
     now = dt.datetime.fromisoformat(args.now).astimezone(UTC) if args.now else None
@@ -526,8 +544,9 @@ def main():
         import pathlib
         p = pathlib.Path(args.out)
         p.mkdir(parents=True, exist_ok=True)
-        (p / "labels.json").write_text(json.dumps(doc, default=str, separators=(",", ":")) + "\n")
-        (p / "report.txt").write_text(table(doc) + "\n\n" + reversal_block(doc) + "\n")
+        pub = doc if args.private else public_view(doc)
+        (p / "labels.json").write_text(json.dumps(pub, default=str, separators=(",", ":")) + "\n")
+        (p / "report.txt").write_text(table(pub) + "\n\n" + reversal_block(pub) + "\n")
     if args.reversals:
         print(reversal_block(doc))
     if args.table or not (args.out or args.reversals):

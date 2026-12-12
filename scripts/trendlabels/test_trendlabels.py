@@ -72,3 +72,16 @@ def test_expected_session_and_behind():
     assert tl.expected_session(a, now) == dt.date(2026, 12, 11)
     assert tl.sessions_behind(a, dt.date(2026, 12, 10), dt.date(2026, 12, 11)) == 1
     assert tl.sessions_behind(a, dt.date(2026, 11, 25), dt.date(2026, 11, 27)) == 1  # Thanksgiving skipped
+
+
+def test_public_view_has_no_price_fields():
+    from trendlabels import public_view, PRICE_FIELDS
+    row = dict(asset="EURAUD", cls="fx", dp=4, up_means="EUR up", level=1.6123, atr20=0.01, ma5=1.6, ma35=1.59,
+               ma20=1.6, ma100=1.58, prior5_high=1.62, prior5_low=1.6, spread_atr=0.7, last_date="2026-12-11",
+               sessions_behind=0, stale=False, read="Pullback", changes=["short trend flipped up"],
+               history=[dict(d="2026-12-11", c=1.6123, p=1, s=1, m=0)])
+    pub = public_view(dict(rows=[row], reversals=[]))
+    txt = repr(pub)
+    assert all(k not in pub["rows"][0] for k in PRICE_FIELDS)
+    assert "c" not in pub["rows"][0]["history"][0]
+    assert "1.6123" not in txt and pub["reversals"][0]["line"].startswith("EURAUD:")
