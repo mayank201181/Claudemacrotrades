@@ -12,7 +12,7 @@ Times are SGT. "Both" = the Fable and Opus Takeaways (every rule in force is sco
 | YouTube / Podcast digests | Opus tasks `trig_0194QEVw…`, `trig_01MQsXTV…`; Gemini copies | 05:00-06:30 | email | both | spec 1.1-1.2 |
 | Countries data | GitHub workflow `countries.yml` (Astra A29-A46) | 05:40 (backups 06:52, 08:13) | branch `countries-data` | both | R62 desk pack, section 1 |
 | GDELT attention | Claude feeder `trig_01LpdVu1…` | 05:45 | Drive `gdelt_attention_latest` | both | R04 |
-| Exa sweep | Claude task `trig_01SZVyo7…` | 05:51 | Drive `exa_sweep_latest` | both | R40 |
+| Exa sweep | Claude task `trig_01GdJdKD…` | 05:51 | Drive `exa_sweep_latest` | both | R40 |
 | Bloomberg headlines | Claude task `trig_01Dxx6Vy…` | 05:56 | Drive `bloomberg_headlines_latest` | both | R61 (from Sun 6 Dec) |
 | Inbox sweep | Claude task `trig_01MHVCje…` | 06:02 | Drive `inbox_sweep_latest` | all five Takeaways | R49, Gemini prompts, Pipeline Neon |
 | Extremes scanner | Claude feeder `trig_015XKVVp…` | 06:10 | Drive `extremes_latest` | both | R25 |
