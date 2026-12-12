@@ -5,17 +5,25 @@
 -- aggregates only; never paste the per-card rows into the public repo.
 with c as (
   select t.pid, t.tclass, t.direction, t.status, t.result_r, t.first_seen::date d, t.meta,
-    case t.proxy
-      when '^KS11' then 'KOSPI' when 'EWY' then 'KOSPI' when 'EWT' then 'TWSE' when 'FXI' then 'HSCEI'
-      when 'ESZ26.CME' then 'SPX' when 'ESH27.CME' then 'SPX' when 'NQZ26.CME' then 'NDX' when 'NQH27.CME' then 'NDX'
-      when 'EURUSD=X' then 'EURUSD' when 'IDR=X' then 'USDIDR' when 'INR=X' then 'USDINR' when 'JPY=X' then 'USDJPY'
-      when 'KRW=X' then 'USDKRW' when 'CNH=X' then 'USDCNH' when 'GBPUSD=X' then 'GBPUSD' when 'AUDUSD=X' then 'AUDUSD'
-      when 'GCZ26.CMX' then 'GOLD' when 'GCG27.CMX' then 'GOLD' when 'SIZ26.CMX' then 'SILVER' when 'SIH27.CMX' then 'SILVER'
-      when 'NGZ26.NYM' then 'NATGAS' when 'NGF27.NYM' then 'NATGAS' when 'BZZ26.NYM' then 'BRENT' when 'BZF27.NYM' then 'BRENT'
-      when 'CLZ26.NYM' then 'WTI' when 'CLF27.NYM' then 'WTI'
-      when 'ZTZ26.CBT' then 'UST2Y' when 'ZTH27.CBT' then 'UST2Y' when 'ZFZ26.CBT' then 'UST5Y' when 'ZFH27.CBT' then 'UST5Y'
-      when 'ZNZ26.CBT' then 'UST10Y' when 'ZNH27.CBT' then 'UST10Y' when 'ZBZ26.CBT' then 'UST30Y' when 'ZBH27.CBT' then 'UST30Y'
-      when '^FVX' then 'UST5Y' when '^TNX' then 'UST10Y' when '^TYX' then 'UST30Y'
+    case
+      -- Same month-code sets as marketpack. Match the venue and two-digit year.
+      when t.proxy ~ '^ES[HMUZ][0-9]{2}[.]CME$' then 'SPX'
+      when t.proxy ~ '^NQ[HMUZ][0-9]{2}[.]CME$' then 'NDX'
+      when t.proxy ~ '^GC[GJMQVZ][0-9]{2}[.]CMX$' then 'GOLD'
+      when t.proxy ~ '^SI[HKNUZ][0-9]{2}[.]CMX$' then 'SILVER'
+      when t.proxy ~ '^NG[FGHJKMNQUVXZ][0-9]{2}[.]NYM$' then 'NATGAS'
+      when t.proxy ~ '^BZ[FGHJKMNQUVXZ][0-9]{2}[.]NYM$' then 'BRENT'
+      when t.proxy ~ '^CL[FGHJKMNQUVXZ][0-9]{2}[.]NYM$' then 'WTI'
+      when t.proxy ~ '^ZT[HMUZ][0-9]{2}[.]CBT$' then 'UST2Y'
+      when t.proxy ~ '^ZF[HMUZ][0-9]{2}[.]CBT$' then 'UST5Y'
+      when t.proxy ~ '^ZN[HMUZ][0-9]{2}[.]CBT$' then 'UST10Y'
+      when t.proxy ~ '^ZB[HMUZ][0-9]{2}[.]CBT$' then 'UST30Y'
+      else case t.proxy
+        when '^KS11' then 'KOSPI' when 'EWY' then 'KOSPI' when 'EWT' then 'TWSE' when 'FXI' then 'HSCEI'
+        when 'EURUSD=X' then 'EURUSD' when 'IDR=X' then 'USDIDR' when 'INR=X' then 'USDINR' when 'JPY=X' then 'USDJPY'
+        when 'KRW=X' then 'USDKRW' when 'CNH=X' then 'USDCNH' when 'GBPUSD=X' then 'GBPUSD' when 'AUDUSD=X' then 'AUDUSD'
+        when '^FVX' then 'UST5Y' when '^TNX' then 'UST10Y' when '^TYX' then 'UST30Y'
+      end
     end asset,
     case when t.proxy ~ '^Z[TFNB]' then -1 else 1 end sgn
   from dash.trades t
