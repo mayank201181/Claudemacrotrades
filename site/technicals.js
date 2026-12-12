@@ -28,19 +28,33 @@
     return String(Number(value.toFixed(value !== 0 && Math.abs(value) < 0.001 ? 6 : 3)));
   };
   const frameDate = (asset, tf) => tf === 'D' ? asset.daily : (asset.weeklySession || asset.weekly);
-  const status = (asset, tf) => tf === 'D' ? asset.status : asset.weeklyStatus;
-
-  // Timeliness rule (owner, 6 Dec 2026): every daily series should be as of the previous weekday's close; anything
-  // older is labelled with how many weekdays it is behind.
-  window.MacroDeskLag = window.MacroDeskLag || (date => {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(date || '')) return null;
-    const day = 86400000, last = Date.parse(date + 'T00:00:00Z');
-    const now = new Date(), today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  const DAY = 86400000;
+  const sgtToday = () => Math.floor((Date.now() + 8 * 3600000) / DAY) * DAY;
+  const iso = t => new Date(t).toISOString().slice(0, 10);
+  const fxHoliday = t => ['01-01', '12-25'].includes(iso(t).slice(5));
+  function sessionLag(asset, frame) {
+    const date = frameDate(asset, frame);
+    if (!date) return null;
+    const fx = asset.group?.startsWith('FX') && asset.id !== 'DXY';
+    let due = sgtToday() - DAY;
+    if (frame === 'W') {
+      due -= ((new Date(due).getUTCDay() + 2) % 7) * DAY;
+      while (fx && [0,1,2,3,4].some(i => fxHoliday(due - i * DAY))) due -= 7 * DAY;
+    }
+    if (window.MacroDeskLag?.calendar) {
+      // Difference through the Friday label counts the actual last session
+      // for each venue, including weeks with a Thursday close.
+      const lag = d => window.MacroDeskLag(d, asset.id);
+      return Math.max(0, lag(date) - lag(iso(due)));
+    }
+    // Standalone or rolling deployment with an older shared helper.
     let n = 0;
-    for (let t = last + day; t < today; t += day) { const w = new Date(t).getUTCDay(); if (w && w < 6) n++; }
+    for (let t = Date.parse(date) + DAY; t <= due; t += DAY) {
+      const w = new Date(t).getUTCDay();
+      if (w && w < 6 && !(fx && fxHoliday(t))) n++;
+    }
     return n;
-  });
-  const lagText = date => { const n = window.MacroDeskLag(date); return n ? `stale by ${n} trading day${n === 1 ? '' : 's'}` : 'stale'; };
+  }
 
   async function fetchFile(path, build) {
     const url = BASE + path + (build ? '?v=' + encodeURIComponent(build) : '');
@@ -80,6 +94,13 @@
     let version = 0, cache = new Map(), restoreRow = '', restoreScroll = 0;
     let disposeChart;
     const expanded = new Set();
+    function status(asset, frame) {
+      const state = frame === 'D' ? asset.status : asset.weeklyStatus;
+      // Offline snapshots without the dashboard clock retain their as-of ranking.
+      if (state !== 'fresh' || !index.snapshot_utc || !window.MacroDeskLag) return state;
+      const n = sessionLag(asset, frame);
+      return n === null ? 'unavailable' : n ? 'stale' : 'fresh';
+    }
 
     const chips = (kind, choices, selected) => choices.map(([id, label]) =>
       `<button type="button" data-${kind}="${safe(id)}" aria-pressed="${selected === id}"${kind === 'study' && studies.has(id) ? ` title="${safe(studies.get(id).name)}"` : ''}>${safe(label)}</button>`
@@ -101,7 +122,8 @@
 
     function barStamp(asset, timeframe) {
       const s = status(asset, timeframe);
-      const label = s === 'fresh' ? '' : s === 'stale' ? lagText(frameDate(asset, timeframe)) : (s || 'unavailable');
+      const n = s === 'stale' && sessionLag(asset, timeframe);
+      const label = s === 'fresh' ? '' : n ? `stale by ${n} trading day${n === 1 ? '' : 's'}` : (s || 'unavailable');
       return `<small class="ti-stamp"><time>${safe(frameDate(asset, timeframe) || DASH)}</time>${label ? ' · <b class="ti-lag">' + safe(label) + '</b>' : ''}</small>`;
     }
     function chartButton(asset) {
@@ -355,6 +377,15 @@
         else if (assetId) { assetId = ''; draw(); }
       }
     });
+    let checked = sgtToday();
+    function resume() {
+      if (!here()) document.removeEventListener('visibilitychange', resume);
+      else if (!document.hidden && index && checked !== sgtToday()) {
+        checked = sgtToday();
+        draw();
+      }
+    }
+    document.addEventListener('visibilitychange', resume);
     await start();
   }
 

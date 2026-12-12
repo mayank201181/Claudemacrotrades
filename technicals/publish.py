@@ -9,7 +9,7 @@ import json
 import math
 import re
 import tempfile
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from pathlib import Path
 
 import numpy as np
@@ -201,6 +201,18 @@ def load_frames(root, row):
 
 def generate_shard(root, row, catalog, stats, as_of, frames=None):
     asset = row["asset"]
+    # The raw coverage clock supplies prior weekdays. Resolve known holidays
+    # for ranking without changing the frozen bar-construction kernel.
+    from scripts.freshness import DAY, ISO, prior_close, technical_fx_week
+    from hybrid.market_sources import SLOPES
+
+    fx = asset[:3] in ISO and asset[3:] in ISO
+    row = dict(row)
+    if (fx or asset in SLOPES) and row.get("expected"):
+        cutoff = date.fromisoformat(row["expected"]) + DAY
+        row["expected"] = prior_close(cutoff, "FX" if fx else "XSIF", "daily").isoformat()
+    if fx and row.get("last_week"):
+        row["last_week"] = technical_fx_week(date.fromisoformat(row["last_week"])).isoformat()
     session = row.get("state_last") or row["last"]
     status = row["status"]
     if session and session == row["expected"] and status != "unavailable":

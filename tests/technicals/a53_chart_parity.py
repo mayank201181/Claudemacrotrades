@@ -19,6 +19,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from technicals.chart_studies import LINES
 from technicals.indicators import evaluate, latest
 
 SEED = 20261205
@@ -113,6 +114,8 @@ def check_archive(public, archive):
         raise ValueError("Public and private builds differ")
     metadata = {a["id"]: a for a in index["assets"]}
     specs = {s["id"]: s for s in index["studies"]}
+    if specs.keys() != LINES.keys() or len(specs) != len(index["studies"]):
+        raise ValueError("Unexpected chart study catalogue")
     cards = {symbol: read(public / "indicator-assets" / (symbol + ".json")) for symbol in metadata}
     rng = random.Random(SEED)
     draws = []
@@ -130,6 +133,11 @@ def check_archive(public, archive):
             for sid, tape in part["studies"].items():
                 assert parts[sid] == fingerprint
                 studies[sid] = tape
+        if studies.keys() != specs.keys():
+            raise ValueError(f"Decoded studies differ from declaration for {symbol} {tf}")
+        for sid, tape in studies.items():
+            if set(tape["lines"]) != set(LINES[sid]) or set(tape["events"]) != set(specs[sid]["flags"]):
+                raise ValueError(f"Decoded lines or events differ for {symbol} {tf} {sid}")
         asof = metadata[symbol]["daily" if tf == "D" else "weekly"]
         assert bars.index[-1].date().isoformat() == asof
         pos = rng.choice(positions)
@@ -159,6 +167,8 @@ def check_archive(public, archive):
                 error = check_number(values[pos], chart_component(components, sid, line), f"{label} {line}")
                 row["components"] += 1
                 row["max_component_error"] = max(row["max_component_error"], error)
+    if len(draws) != 10 or any(r["historical"] != 10 or r["published"] != 10 for r in report.values()):
+        raise ValueError("Expected ten published and historical comparisons for each study")
     return {"build": build, "seed": SEED, "draws": draws, "studies": report}
 
 

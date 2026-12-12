@@ -150,11 +150,17 @@ def _treasury(symbol, directory, now, mode, window, *, start_year=1990, end_year
     # All legs must exist on the same publisher row. The discontinued 30-year
     # observations in 2002–06 stay absent, without interpolation or proxies.
     last_year = min(now.year, end_year or now.year)
+    if symbol in SLOPES and end_year is None:
+        from scripts.freshness import DAY, prior_close
+        from .data import clock
+
+        # Revalidate December until the first close of the new year falls due.
+        last_year = prior_close(clock(symbol, now)[0].date() + DAY, "XSIF", "daily").year
     segments = ["1990-2023"] if start_year <= 2023 else []
     for segment in [*segments, *range(max(2024, start_year), last_year + 1)]:
         url = market_sources.TREASURY + "par-yield-curve-rates-" + str(segment) + ".csv"
         stem = "ust" + str(segment)
-        if segment == now.year:
+        if segment == now.year or (symbol in SLOPES and segment == last_year and end_year is None):
             revision = window + "-" + now.strftime("%H%M%S%f")
             if mode == "replay":
                 data = _snapshot(directory, stem, url, mode, revision)

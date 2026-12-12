@@ -149,6 +149,7 @@ REASONS = {
     "legacy_energy_spot_publication",
     "previous_close",
     "weekly_close",
+    "short_fx_week",
     "bridge",
     "bridge-yahoo",
     "bridge-dukascopy",
@@ -224,6 +225,14 @@ def prior_close(sgt_day, calendar, cadence):
     return d
 
 
+def technical_fx_week(friday):
+    # NY-roll studies require five sessions. Local quiet hours can carry, so
+    # only a scheduled global FX closure disqualifies a week here.
+    while any(not is_session("FX", friday - i * DAY) for i in range(5)):
+        friday -= 7 * DAY
+    return friday
+
+
 def lag(calendar, start, end):
     if start >= end:
         return 0
@@ -238,8 +247,8 @@ def iso(value):
     return date.fromisoformat(value)
 
 
-def row(day, key, last, calendar, *, cadence="daily", reason=None):
-    expected = None if cadence == "trade-driven" else prior_close(day, calendar, cadence)
+def row(day, key, last, calendar, *, cadence="daily", reason=None, cutoff=None):
+    expected = None if cadence == "trade-driven" else prior_close(cutoff or day, calendar, cadence)
     observed = iso(last)
     behind = None
     if observed is None:
@@ -340,7 +349,15 @@ def technicals(doc, root, day):
         cal = symbol_calendar(key, "technicals")
         reason = spot_reason(a, key)
         yield row(day, key, a["daily"], cal, reason=reason)
-        yield row(day, key + "/weekly", a.get("weeklySession"), cal, cadence="weekly", reason=reason)
+        cutoff = day
+        if key[:3] in ISO and key[3:] in ISO:
+            friday = day - DAY
+            friday -= ((friday.weekday() - 4) % 7) * DAY
+            cutoff -= friday - technical_fx_week(friday)
+        weekly = row(day, key + "/weekly", a.get("weeklySession"), cal, cadence="weekly", reason=reason, cutoff=cutoff)
+        if day != cutoff and weekly["status"] == "fresh":
+            weekly["reason"] = "short_fx_week"
+        yield weekly
         if base[key]["daily"] != a["daily"]:  # retained dashboard and native input dates can differ
             yield row(day, key + "/native", base[key]["daily"], cal, reason="partial_or_unavailable")
 
