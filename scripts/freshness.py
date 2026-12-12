@@ -431,11 +431,10 @@ def drivers(doc, root, day):
         yield row(day, "dollar/risk", d["risk"]["to"], "XNYS")
     if d.get("sell_america") is not None:
         yield row(day, "dollar/sell_america", d["sell_america"].get("to"), "XNYS+XSIF")
-    for k, v in (d.get("cftc") or {}).items():
-        if isinstance(v, dict):
-            yield row(
-                day, "dollar/CFTC/" + k, v.get("as_of"), "XFED", cadence="source_schedule", reason="cftc_weekly"
-            )
+    for k in ("lev", "am"):
+        v = (d.get("cftc") or {}).get(k) or {}
+        yield row(day, "dollar/CFTC/" + k, v.get("as_of"), "XFED",
+                  cadence="source_schedule", reason="cftc_weekly")
 
 
 def countries(doc, root, day):

@@ -48,9 +48,12 @@ def audit(path):
         for day in bounded_list(sell['dates'], 20):
             require(isinstance(day, str) and date.fromisoformat(day).isoformat() == day, 'invalid event date')
     cftc = dollar.get('cftc', {})
-    fields(cftc, ('am', 'lev'), nested=('am', 'lev'))
+    fields(cftc, ('am', 'lev'), required=('am', 'lev'), nested=('am', 'lev'))
     for group in cftc.values():
-        fields(group, 'as_of usd_bn chg_1w chg_4w pct_3y spark', ('spark',), ('spark',))
+        if group is None:
+            require(any(s.startswith('CFTC:') for s in doc['failures']), 'silent CFTC omission')
+            continue
+        fields(group, 'as_of usd_bn chg_1w chg_4w pct_3y spark', ('as_of', 'usd_bn', 'spark'), ('spark',))
         spark(group['spark'])
     fields(dollar['regime'], 'tag bits', ('bits',), ('bits',))
     labels(dollar['regime']['bits'], 12)
