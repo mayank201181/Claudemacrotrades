@@ -443,6 +443,10 @@ test('markConvexity: model mark, touch on live bars only, settlement', () => {
   assert.equal(st.settled_px, 143.8); assert.equal(st.paid, 1); eq4(st.r, 2.2258, 'settled win'); assert.equal(st.target_closed, true);
   const sl = markConvexity({ ...d, k: 143 }, liveSinceFill(sb, fill, true), [], fill, Date.UTC(2026, 10, 13, 20))!;
   assert.equal(sl.paid, 0); assert.equal(sl.r, -1); assert.equal(sl.stop_closed, true);
+  // A57-004: with the cut bar missing, a day later an earlier close never settles the digital
+  const gap = sb.filter((b) => b.ts !== cut - HOUR);
+  const gs = markConvexity(d, liveSinceFill(gap, fill, true), [], fill, cut + 24 * HOUR)!;
+  assert.equal(gs.settled_px ?? null, null); assert.notEqual(gs.target_closed, true); assert.notEqual(gs.stop_closed, true);
   // an untouched no-touch at the cut pays
   const ntS = markConvexity({ ...d, struct: 'nt-dn', k: 140 }, liveSinceFill(sb, fill, true), [], fill, Date.UTC(2026, 10, 13, 20))!;
   assert.equal(ntS.paid, 1);

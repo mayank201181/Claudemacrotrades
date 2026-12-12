@@ -147,7 +147,11 @@ export function parseGeminiTrades(sectionHtml: string, editionDate?: string | nu
     // A vetoed or cancelled card is not an open trade.
     if (/\bVETOED\b|\bCANCELL?ED\b/i.test(seg.slice(0, 300))) return;
     const size = num(seg.match(/(?:Size:?\s*|\(|·\s*)(\d(?:\.\d+)?)R\b(?!\s*=)/)?.[1]);
-    const printed = seg.match(/opened:?\s*(\d{4}-\d{2}-\d{2})/i)?.[1] ?? null;
+    const om = seg.match(/opened:?\s*(\d{4}-\d{2}-\d{2})(?:[ T,]+(\d{1,2}):(\d{2})\s*SGT)?/i);
+    const printed = om?.[1] ?? null;
+    // A57-009: keep a printed SGT clock on the fill ("2026-12-11 08:15 SGT"); dash-mark reads a date-only fill as
+    // the end of that day and would miss an intraday stop after an 08:15 entry.
+    const printedTime = om?.[2] ? `${om[2].padStart(2, '0')}:${om[3]} SGT` : null;
     const spotRef = num(seg.match(new RegExp(String.raw`Spot ref:?\s*` + N, 'i'))?.[1]);
     // Closed only when a closed marker comes before any OPEN status word in the card's own text.
     const cIdx = seg.search(/\bCLOSED\b|TIME-STOP EXECUTED|STOPPED OUT|TARGET HIT/i);
@@ -159,13 +163,16 @@ export function parseGeminiTrades(sectionHtml: string, editionDate?: string | nu
     const status = closed ? 'closed-view' : pending ? 'pending' : 'open';
     // No printed open date: the edition's date stands in (flagged). A pending card has no fill at all.
     const opened = printed ?? editionDate ?? null;
-    const filled = pending ? null : opened;
+    const filled = pending ? null : printed && printedTime ? `${printed} ${printedTime}` : opened;
     const { thesis, invalidation } = geminiRationale(seg);
     // The symbol may sit in parentheses straight after the name ("WTI Crude (CL=F) (0.5R)"), which the name capture stops at.
     const parens = text.slice(m.index! + m[0].length, m.index! + m[0].length + 80).match(/^(?:\s*\([^()]{1,40}\)){1,2}/)?.[0] ?? '';
     const { proxy, asset_class, unmapped } = geminiProxy(`${instrument}${parens}`, entry);
     // A forward or NDF entry is marked on spot: shift entry, stop and target by the card's own spot-minus-forward basis.
-    const basis = spotRef != null && /NDF|Forward|Fwd/i.test(instrument) ? spotRef - entry : 0;
+    // A57-002: the qualifier can sit in the parentheses ("USDINR (1M NDF)"); test the same text the proxy lookup saw.
+    const fwd = /NDF|Forward|Fwd/i.test(`${instrument}${parens}`);
+    if (fwd && spotRef == null && proxy) warnings?.push(`${pid}: forward/NDF levels with no spot ref, marked on spot unshifted`);
+    const basis = spotRef != null && fwd ? spotRef - entry : 0;
     const sh = (v: number | null) => (v == null ? null : Math.round((v + basis) * 1e6) / 1e6);
     out.set(pid, {
       pid, title: `${dir > 0 ? 'long' : 'short'} ${instrument}${proxy ? ` via ${proxy}` : ''}`,

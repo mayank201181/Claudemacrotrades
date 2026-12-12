@@ -191,3 +191,14 @@ test('A7: a card printed closed says on what basis and carries no result', () =>
   const [o] = parseGeminiTrades('P77 Long USD/XYZ (0.5R) Entry 1.3000 | Stop 1.2900 | Target 1.3200 | OPEN');
   assert.equal(o.meta.close_basis, null);
 });
+
+test('A57-002: an NDF qualifier in parentheses still shifts the levels to spot', () => {
+  const t = parseGeminiTrades('<tr><td>S13: Long USD/INR (3M NDF) (0.5R, opened 2026-12-02)</td><td>Entry: 90.00 (Spot ref 89.50)</td><td>Stop: 89.00 | Target: 92.00</td><td>OPEN — HOLD</td></tr>');
+  assert.equal(t[0].proxy, 'INR=X');
+  assert.equal(t[0].entry, 89.5); assert.equal(t[0].stop, 88.5); assert.equal(t[0].target, 91.5);
+});
+
+test('A57-009: a printed SGT entry time is kept on the fill', () => {
+  const t = parseGeminiTrades('<tr><td>P50: Long ABC Size: 1.0R | Opened: 2026-12-11 08:15 SGT</td><td>Entry: $50.00</td><td>Stop: $49.00 | Target: $53.00</td><td>OPEN</td></tr>');
+  assert.equal(t[0].opened, '2026-12-11'); assert.equal(t[0].filled, '2026-12-11 08:15 SGT');
+});

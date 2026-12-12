@@ -166,7 +166,9 @@ export function parseYahooHourly(j: any): { bars: Bar[]; last_bar_utc: string | 
 // close, of the latest bar starting from 12:00 New York that has one. New York's UTC offset is looked
 // up once per UTC day at 12:00 UTC (the clocks change at 06:00 / 07:00 UTC on a Sunday, when FX is
 // shut). last_bar_utc as parseYahoo.
-export function parseYahooHourlyNy(j: any): { bars: Bar[]; last_bar_utc: string | null } {
+// A57-012: the latest date counts only once its bar starting 16:00 New York has finished; an earlier hour
+// (as early as noon) or a still-forming bar is held back, the prior verified session stays last, and held names it.
+export function parseYahooHourlyNy(j: any, nowSec = Date.now() / 1000): { bars: Bar[]; last_bar_utc: string | null; held?: string } {
   const res = j?.chart?.result?.[0];
   if (!res) throw new Error(j?.chart?.error?.description || 'yahoo: no result');
   const ts: number[] = res.timestamp ?? [];
@@ -174,7 +176,7 @@ export function parseYahooHourlyNy(j: any): { bars: Bar[]; last_bar_utc: string 
   if (!ts.length || !src) throw new Error('yahoo: no bars');
   const hourFmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'America/New_York', hour: '2-digit', hourCycle: 'h23' });
   const offset = new Map<number, number>();
-  const best = new Map<string, { h: number; v: number }>();
+  const best = new Map<string, { h: number; v: number; t: number }>();
   ts.forEach((t, i) => {
     const v = src[i];
     if (typeof v !== 'number' || !Number.isFinite(v)) return;
@@ -186,11 +188,17 @@ export function parseYahooHourlyNy(j: any): { bars: Bar[]; last_bar_utc: string 
     const loc = t + off * 3600, day = Math.floor(loc / 86400), wd = (day + 4) % 7, h = Math.floor((loc - day * 86400) / 3600);
     if (wd === 0 || wd === 6 || h < 12 || h > 16) return;
     const date = isoDate(day * 86400000), b = best.get(date);
-    if (!b || h >= b.h) best.set(date, { h, v });
+    if (!b || h >= b.h) best.set(date, { h, v, t });
   });
   const bars = [...best].map(([date, b]) => ({ date, value: b.v })).sort((a, b) => (a.date < b.date ? -1 : 1));
+  let held: string | undefined;
+  const lb = bars.length ? best.get(bars[bars.length - 1].date)! : null;
+  if (lb && (lb.h < 16 || lb.t + 3600 > nowSec)) {
+    const d = bars.pop()!.date;
+    held = `${d} held back: its 17:00 New York close is not complete (last hour ${lb.h}:00 New York${lb.t + 3600 > nowSec ? ', still forming' : ''})`;
+  }
   const last = ts[ts.length - 1];
-  return { bars, last_bar_utc: Number.isFinite(last) ? new Date(last * 1000).toISOString().replace(/\.\d{3}Z$/, 'Z') : null };
+  return { bars, last_bar_utc: Number.isFinite(last) ? new Date(last * 1000).toISOString().replace(/\.\d{3}Z$/, 'Z') : null, held };
 }
 
 // TM1.1 (D6): a finished Yahoo FX daily bar dated D carries about the 01:00 London price on D, which
@@ -336,7 +344,7 @@ async function fetchYahooNy(conf: string, p1: number, p2: number, deadline: numb
     bars = [...re.filter((b) => b.date < firstH), ...bars];
   }
   if (bars.length < MIN_BARS) throw new Error(`only ${bars.length} daily bars`);
-  return { bars, last_bar_utc: h.last_bar_utc, symbol: `${sym}@ny17`, hourly: h.bars, re };
+  return { bars, last_bar_utc: h.last_bar_utc, symbol: `${sym}@ny17`, hourly: h.bars, re, ...(h.held ? { note: h.held } : {}) };
 }
 
 async function fetchYahoo(a: AssetDef, symbols: string[], p1: number, p2: number, deadline: number): Promise<Got> {

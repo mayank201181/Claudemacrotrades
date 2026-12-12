@@ -59,6 +59,10 @@ test('the terms line', () => {
   const cs = ok<TwinCard>(twinCard('EURUSD=X', 'cs · strike 1.1650/1.1850 · cut 2026-12-01 · pay - · iv 5.7% · carry +1.40%', 1));
   assert.equal(cs.k, 1.165); assert.equal(cs.kf, 1.185); near(cs.carry, 0.014);
   assert.equal(ok<TwinCard>(twinCard('KRW=X', 'dig-dn · strike 1,320 · cut 2026-11-25 · pay USD · iv 10.4% · carry -1.30%', -1)).k, 1320);
+  // A57-006: carry in bp converts; a bare number is refused, never read as percent
+  near(ok<TwinCard>(twinCard('JPY=X', LINE.replace('carry -2.90%', 'carry -10bp'), -1)).carry, -0.001);
+  near(ok<TwinCard>(twinCard('JPY=X', LINE.replace('carry -2.90%', 'carry +12 bps'), -1)).carry, 0.0012);
+  err(twinCard('JPY=X', LINE.replace('carry -2.90%', 'carry 10'), -1), /^carry 10/);
   // 9 Dec 2026 review: a line that prints no carry is skipped (it was priced on a flat forward)
   err(twinCard('JPY=X', LINE.replace(' · carry -2.90%', ''), -1), /^carry missing/);
 
