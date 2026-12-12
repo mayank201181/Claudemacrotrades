@@ -95,7 +95,7 @@ def parse_row(r,day,lookup):
 def extract_day(path,day,lookup):
     """Return private aggregate inputs ([iv %, DTE, is NDO, matched forward]) per ATM print."""
     fwds=defaultdict(list);options=[];seen=set();raw=0
-    for r in tape._rows(path):
+    for r in tape.report_rows(path):
         raw+=1
         try:
             if r is not None and r['id'] in seen:continue

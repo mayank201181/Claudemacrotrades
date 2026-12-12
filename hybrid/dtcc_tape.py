@@ -408,6 +408,21 @@ def _parse(row, spot_lookup, references, seen, audit, exact):
                 value_date=row["value_date"][:10] if family=="Vanilla" and row["value_date"][:10]>=expiry.isoformat() else "")
 
 
+def report_rows(path):
+    """Require evidence of a real report before accepting even a zero-ATM result.
+
+    Keep malformed-row accounting. Corrections and unsupported instruments still
+    establish report presence. A holiday cannot be inferred from an empty CSV.
+    """
+    seen = False
+    for row in _rows(path):
+        if row and row["id"].upper() not in MISSING and row["action"].upper() not in MISSING:
+            seen = True
+        yield row
+    if not seen:
+        raise ValueError("DTCC FX report contains no usable source records")
+
+
 def process_zip(path, spot_lookup, audit=None):
     """Return (print records, mutually exclusive exclusion counts, original row count)."""
     counts, candidates, kept = Counter(), [], []
@@ -415,7 +430,7 @@ def process_zip(path, spot_lookup, audit=None):
     seen = set()
     exact = defaultdict(list)
     total = 0
-    for row in _rows(path):
+    for row in report_rows(path):
         total += 1
         try:
             candidates.append(_parse(row, spot_lookup, references, seen, audit, exact))
