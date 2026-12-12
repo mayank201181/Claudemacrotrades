@@ -119,6 +119,8 @@ def fetch(url, file, headers=None):
         raise ValueError(f"Rejected {file.parent.name} source response: {exc}") from exc
     rawsave(file, data)
     file.with_suffix("").with_suffix(".url").write_text(url + "\n")
+    # A57-016: when the response was taken, so a candle fetched before its session closed is never read as a close.
+    file.with_suffix("").with_suffix(".fetched").write_text(str(int(datetime.now(timezone.utc).timestamp())) + "\n")
     return data
 
 
@@ -268,6 +270,17 @@ def fetch_yahoo(s, root, now, mode, hourly):
     return len(r.get("timestamp", []))
 
 
+def forming_day(meta, zone, fetched):
+    """The session date (naive, exchange time) whose regular session had not closed when this Yahoo response was
+    fetched (epoch seconds, from the .fetched sidecar), or None. Without a fetch time nothing is dropped: Yahoo's own
+    last trade time can sit before the session end after the close (HSI, futures), so it cannot decide this."""
+    reg = ((meta or {}).get("currentTradingPeriod") or {}).get("regular") or {}
+    end, start = reg.get("end"), reg.get("start")
+    if not (fetched and end and start) or fetched >= end:
+        return None
+    return pd.Timestamp(start, unit="s", tz="UTC").tz_convert(zone).tz_localize(None).normalize()
+
+
 def yahoo_frame(s, root, hourly, *, carry_quiet=True):
     files = sorted(
         (root / "raw" / ("yahoo_hour" if hourly else "yahoo_day") / s).glob("*.gz")
@@ -282,9 +295,12 @@ def yahoo_frame(s, root, hourly, *, carry_quiet=True):
         idx = pd.to_datetime(r["timestamp"], unit="s", utc=True)
         if not hourly:
             idx = idx.tz_convert(zone).tz_localize(None).normalize()
-        frames.append(
-            pd.DataFrame({k: r["indicators"]["quote"][0][k] for k in OHLC}, index=idx)
-        )
+        one = pd.DataFrame({k: r["indicators"]["quote"][0][k] for k in OHLC}, index=idx)
+        stamp = f.with_suffix("").with_suffix(".fetched")
+        fetched = int(stamp.read_text().strip() or 0) if stamp.exists() else None
+        if not hourly and len(one) and forming_day(r["meta"], zone, fetched) == one.index[-1]:
+            one = one.iloc[:-1]  # A57-016: a candle still trading when fetched is never archived as a close
+        frames.append(one)
     if not frames:
         raise ValueError("No Yahoo raw response")
     frame = pd.concat(frames)
@@ -298,6 +314,10 @@ def yahoo_frame(s, root, hourly, *, carry_quiet=True):
 # no quote printed. The 17:00 New York roll needs all 24 hours, so every session failed and USDPHP froze on 27 Aug 2026
 # (owner, 6 Dec 2026). A quiet hour is carried flat at the previous hour's close, at most QUIET_HOURS in a row; an
 # hour that never had a quote before it stays empty, so a session still needs a real print near its start.
+# A57-019 (12 Dec 2026, judged, kept): the row limit lets a quote-less Sunday open carry Friday's close. That is the
+# last traded price, and bounding the carry by elapsed hours would leave every Monday session of the onshore pairs
+# (no print before ~20:30 New York) incomplete, the 27 Aug freeze again. The cost is a Monday range that can include
+# Friday's close.
 QUIET_HOURS = 16
 
 

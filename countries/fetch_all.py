@@ -299,12 +299,12 @@ def refresh(rows,previous,cutoff,workers,raw,requested_on):
                 points[d]=v
             if not points: raise ValueError('No valid observation at or before '+cutoff)
             series,unit=derive.apply(sorted(points.items()),{**r,'indicator':r.get('splice_into') or r['indicator']})
-            pts[k]=series
             out=metrics(series,r); out['unit']=unit
             if last.get('observation_date','')>out['observation_date']:
                 source=(finals.get(k) or resolved.get(k) or spec(r))[1]
                 if not accepted_date_correction(code,last,out,source):
                     raise ValueError('Upstream observation date went backwards')
+            pts[k]=series  # A57-017: only a series that passed its checks feeds the derived lines
             out.update(state='ok',last_success_utc=meta['fetch_utc'],module=r['module'])
         except Exception as e:
             out=dict(last);out.update(state='retained' if last.get('observation_date') else 'unavailable',error=str(e))

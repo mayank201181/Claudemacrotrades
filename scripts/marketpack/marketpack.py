@@ -233,6 +233,16 @@ def _ny_cut(d):
     return dt.datetime(d.year, d.month, d.day, 17, tzinfo=NY).timestamp()
 
 
+def _partial_session(done, last_t):
+    """A57-011: is the latest elapsed 17:00 New York session cut short? Its last hourly bar must start within 2 hours
+    of the cut, or, for a pair whose quotes routinely stop earlier (onshore Asia), no more than 2 hours earlier than
+    its usual stop over the previous 10 sessions."""
+    gap = lambda d: _ny_cut(d) - last_t[d]
+    prior = sorted(gap(d) for d in done[-11:-1])
+    usual = prior[len(prior) // 2] if prior else 0
+    return gap(done[-1]) > max(2 * 3600, usual + 2 * 3600)
+
+
 def expected_session(now_ts, tz, ny_cut=False, end_ts=None):
     """The session date a row should be showing: the previous weekday in the venue's time zone, or, for series on the
     17:00 New York clock (FX, CME futures), the latest weekday whose 17:00 New York has passed. Holidays are not
@@ -310,7 +320,7 @@ def fx_ny_sessions(rows, now_ts):
     closes at 17:00 New York everywhere). A bar belongs to the session that ends at the next 17:00 New York; Sunday
     evening trading belongs to Monday. Only sessions whose 17:00 has passed are returned; the one still trading comes
     back separately as (date, last price)."""
-    by = {}
+    by, last_t = {}, {}
     for t, o, h, l, c, v in rows:
         if c is None or c != c or c <= 0:
             continue
@@ -322,7 +332,12 @@ def fx_ny_sessions(rows, now_ts):
         o, h, l = (o if o is not None else c), (h if h is not None else c), (l if l is not None else c)
         b = by.get(d)
         by[d] = [o, h, l, c] if b is None else [b[0], max(b[1], h), min(b[2], l), c]
+        last_t[d] = max(last_t.get(d, t), t)
     done = [d for d in sorted(by) if _ny_cut(d) <= now_ts]
+    # A57-011 (_partial_session): a latest elapsed session whose quotes stopped early is left out, so the stale
+    # checks see it instead of a mid-session price stamped with the cut.
+    if done and _partial_session(done, last_t):
+        done = done[:-1]
     live = [d for d in sorted(by) if _ny_cut(d) > now_ts]
     out = [(int(_ny_cut(d)), by[d][0], by[d][1], by[d][2], by[d][3], 0) for d in done]
     return done, out, ((live[-1], by[live[-1]][3]) if live else None)

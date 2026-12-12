@@ -223,6 +223,16 @@ def _ny_cut(d):
     return dt.datetime(d.year, d.month, d.day, 17, tzinfo=NY).timestamp()
 
 
+def _partial_session(done, last_t):
+    """A57-011: is the latest elapsed 17:00 New York session cut short? Its last hourly bar must start within 2 hours
+    of the cut, or, for a pair whose quotes routinely stop earlier (onshore Asia), no more than 2 hours earlier than
+    its usual stop over the previous 10 sessions."""
+    gap = lambda d: _ny_cut(d) - last_t[d]
+    prior = sorted(gap(d) for d in done[-11:-1])
+    usual = prior[len(prior) // 2] if prior else 0
+    return gap(done[-1]) > max(2 * 3600, usual + 2 * 3600)
+
+
 def weekdays_between(a, b):
     """Number of weekdays after a, up to and including b (0 when b <= a)."""
     n, d = 0, a
@@ -263,7 +273,7 @@ def fx_ny_sessions(rows, now):
     """Hourly Yahoo FX rows -> [(session date, close, high, low)] of COMPLETED 17:00 New York sessions. A bar belongs
     to the session that ends at the next 17:00 New York; Sunday evening trading belongs to Monday. The session still
     trading (its 17:00 has not passed) is left out."""
-    by = {}
+    by, last_t = {}, {}
     for t, o, h, l, c in rows:
         if c is None or c != c or c <= 0:
             continue
@@ -275,7 +285,12 @@ def fx_ny_sessions(rows, now):
         h, l = (h if h else c), (l if l else c)
         b = by.get(d)
         by[d] = [c, h, l] if b is None else [c, max(b[1], h), min(b[2], l)]
-    return [(d.isoformat(), float(by[d][0]), float(by[d][1]), float(by[d][2])) for d in sorted(by) if _ny_cut(d) <= now]
+        last_t[d] = max(last_t.get(d, t), t)
+    done = [d for d in sorted(by) if _ny_cut(d) <= now]
+    # A57-011 (as marketpack.fx_ny_sessions): a latest session whose last bar starts over 2 hours before the cut is partial.
+    if done and _partial_session(done, last_t):
+        done = done[:-1]
+    return [(d.isoformat(), float(by[d][0]), float(by[d][1]), float(by[d][2])) for d in done]
 
 
 def fx_london_shift(rows):
