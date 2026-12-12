@@ -29,7 +29,7 @@ def discover_second(body,row):
 def parse(body,row):
  p=row['params'];s=body.decode(errors='replace');k=p['kind']
  if k=='india':
-  rr=list(table_rows(s));i=next(i for i,x in enumerate(rr) if x[0].startswith('Table 3: Household Inflation Expectations') and len(x)==1)
+  rr=list(table_rows(s));i=next(i for i,x in enumerate(rr) if len(x)==1 and x[0].startswith('Table 3: Household Inflation Expectations'))
   out=[]
   for x in rr[i+1:]:
    if len(x)==1 and out:break
