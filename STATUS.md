@@ -57,7 +57,7 @@ then weekly, monthly, one-shots, and switched-off tasks last.
 | Slack Daily Digest [Claude] | `trig_01H1iRyyynLEybfv6E8JwVEZ` | 04:03 daily | claude-opus-5-5 | fresh | on | uploads Drive `slack_digest_latest` before emailing |
 | Feeder: podcast transcripts | `trig_011ybXd1mZjsDPYWFyu7VtX6` | 04:20 daily | not set | thread | on | transcripts the Podcast and YouTube digests read first |
 | Daily YouTube Digest | `trig_0194QEVwffX6ozu7t2WvhJmz` | 05:00 daily | claude-opus-5-5 | fresh | on | feed for the Takeaways |
-| Start desk data jobs 05:15 SGT | `trig_01Er6ziLL2yyZurkzWGBJQNZ` | 05:15 daily | not set | fresh | on | created 11 Dec, first run 12 Dec; pushes `trigger/last.txt` to branch `desk-jobs-trigger`; workflow `desk-jobs-trigger.yml` then dispatches hybrid, drivers, technicals on main (owner's card yes 11 Dec; direct dispatch was blocked by the safety check on 9 and 10 Dec) |
+| Start desk data jobs 06:07 SGT | `trig_01WRhW7hhGuJtqCWk52udXST` | 06:07 daily (was 05:15 `trig_01Er6ziLL2yyZurkzWGBJQNZ`, off 12 Dec: it ran before the NY close) | not set | fresh | on | created 11 Dec, first run 12 Dec; pushes `trigger/last.txt` to branch `desk-jobs-trigger`; workflow `desk-jobs-trigger.yml` then dispatches hybrid, drivers, technicals on main (owner's card yes 11 Dec; direct dispatch was blocked by the safety check on 9 and 10 Dec) |
 | Start desk data jobs 05:15 SGT (second copy, direct dispatch, blocked 10 Dec) | `trig_01UCgWjy8KyZv85dkaQbJavC` | 05:15 daily | not set | fresh | off | switched off 11 Dec |
 | Start desk data jobs 05:15 SGT (first copy) | `trig_01ByuedrSN4CT95FvSN5AMJy` | 05:15 daily | not set | fresh | off | last ran 9 Dec 05:15 |
 | Feeder: media attention table | `trig_01LpdVu1akXy9sHddyah3j6n` | 05:45 daily | not set | thread | on | writes Drive `gdelt_attention_latest` (R04); the feeders wake one thread, `docs/feeders.md` |
@@ -1594,6 +1594,12 @@ a compliance view). Details in `docs/history.md`.
     PASTED 12 Dec ~08:20 SGT by Claude (Mac built-in browser, Work mode, GPT-6.3 Astra Ultra, text verified by sha256):
     A57 https://chatgpt.com/c/6b1c919a-8464-83ec-909a-4391f0e2a38c, A58 https://chatgpt.com/c/6b1c922e-ab04-83ec-afc7-65c9666da259.
     If he gets Duet's output, paste it into the A58 chat as a follow-up.
+    RESULTS 12 Dec ~10:20 SGT (project files `astra_results/VERIFICATION_A57_A58_12dec2026.md`): A58 no tradable edge
+    (info only, no rule). A57 95 findings (19 critical on fixtures), no PRs (suite already red: Exa assertion, A16 feeder
+    timeout). Confirmed root cause of the stale data: the 05:15 SGT dispatch ran before the 17:00 NY close and the
+    after-close GitHub crons do not fire; dispatch task replaced at 06:07 SGT `trig_01WRhW7hhGuJtqCWk52udXST`
+    (old `trig_01Er6ziLL2yyZurkzWGBJQNZ` off). OPEN: fix the criticals; privacy A57-020 (38 FX values on countries-data)
+    and the trend branch from PR #341 (levels and historical closes public).
 
 55. **Trend labels rebuilt to spec v1 (12 Dec; owner-approved spec https://claude.ai/artifact/CLMHW2Z7NeV8gvwjax3wr3).**
     Built as TL1 beside TM1 rather than in `dash.trend_state`: R10, R21 and the macro sleeve read TM1's `all_ens`, so
