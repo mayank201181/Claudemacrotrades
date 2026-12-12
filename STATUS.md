@@ -6,7 +6,7 @@ verified) goes at the top of `docs/history.md`, one paragraph per event, and her
 tables or lists below. Before a session ends, merge its STATUS change; a STATUS pull request left open is how this
 file went stale between 8 Oct and 10 Nov 2026.
 
-_Last updated: 2026-12-12 (DESK REVIEW ANSWERS applied: sweep feeds block, weekly review prompt, sleeve task adopts marker fills, R74 proposed, one paste 037 waits on the owner; Open items 0c). Earlier the same day (ASTRA 6.3 ULTRA: A57 dashboard code audit and A58 trend + momentum study prompts, Open items 54). Earlier: 2026-12-11, midday (WEEKLY DESK STUDY: AMFX-style tested idea every Sunday 16:43 SGT, task `trig_01VbBcUNT3bY82kWiZwskZCw`, `docs/desk_study.md`; owner's card yes 11 Dec; Open items 53). Earlier: 2026-12-11 (05:15 DESK JOBS PUSH ROUTE: the classifier blocks a Claude task's direct workflow_dispatch, so the task now pushes to branch `desk-jobs-trigger` and `desk-jobs-trigger.yml` dispatches the three jobs; owner's yes 11 Dec). Earlier: 2026-12-10, morning (RSI DIP-BUY RULES: Astra A56 prompt written, native-exit retest of Triple RSI / RSI(2) that A49 tested only under a fixed payoff; verified: thin, real long-dip timing effect in indices, published rules WATCH only, no rule; Open items 52). Earlier: 2026-12-09, evening (WHOLE-DESK REVIEW before the January restart, read-only: 25 ranked findings await the owner's yes or no; Open items 0c). Earlier: 2026-12-09 (GITHUB ACTIONS QUOTA: December free minutes spent on 8 Dec by one-off sitcom renders; Pipeline Neon and its accuracy gate failed at start on 9 Dec; owner set the Actions budget to $50, both rerun and delivered; this repo is public and unaffected; docs/history.md). Earlier entries: `docs/history.md`. Scheduled tasks, rules and edge-function versions were read from the live systems on 9 Dec 2026._
+_Last updated: 2026-12-12 (DESK REVIEW ANSWERS applied: sweep feeds block, weekly review prompt, sleeve task adopts marker fills, R74 proposed, one paste 037 waits on the owner; Open items 0c). Earlier the same morning (TREND LABELS TL1: new primary/short/momentum labels and read tag per approved spec v1, GitHub job `trendlabels.yml` to branch `trend-data`, Trend tab table above TM1, R75 Reversals today proposed; TM1 kept for R10/R21/sleeve; Open items 55). Earlier: 2026-12-12 (ASTRA 6.3 ULTRA: A57 dashboard code audit and A58 trend + momentum study prompts, Open items 54). Earlier: 2026-12-11, midday (WEEKLY DESK STUDY: AMFX-style tested idea every Sunday 16:43 SGT, task `trig_01VbBcUNT3bY82kWiZwskZCw`, `docs/desk_study.md`; owner's card yes 11 Dec; Open items 53). Earlier: 2026-12-11 (05:15 DESK JOBS PUSH ROUTE: the classifier blocks a Claude task's direct workflow_dispatch, so the task now pushes to branch `desk-jobs-trigger` and `desk-jobs-trigger.yml` dispatches the three jobs; owner's yes 11 Dec). Earlier: 2026-12-10, morning (RSI DIP-BUY RULES: Astra A56 prompt written, native-exit retest of Triple RSI / RSI(2) that A49 tested only under a fixed payoff; verified: thin, real long-dip timing effect in indices, published rules WATCH only, no rule; Open items 52). Earlier: 2026-12-09, evening (WHOLE-DESK REVIEW before the January restart, read-only: 25 ranked findings await the owner's yes or no; Open items 0c). Earlier: 2026-12-09 (GITHUB ACTIONS QUOTA: December free minutes spent on 8 Dec by one-off sitcom renders; Pipeline Neon and its accuracy gate failed at start on 9 Dec; owner set the Actions budget to $50, both rerun and delivered; this repo is public and unaffected; docs/history.md). Earlier entries: `docs/history.md`. Scheduled tasks, rules and edge-function versions were read from the live systems on 9 Dec 2026._
 
 ## Where things are
 
@@ -39,6 +39,7 @@ _Last updated: 2026-12-12 (DESK REVIEW ANSWERS applied: sweep feeds block, weekl
 | `dash.refresh_scores()` | Voices scoring v2, crowding, rule inputs | pg_cron `40 22 * * *` UTC |
 | `dash-trend` (v9, TM1) | 38-asset trend monitor, events, FX one-touch board, Carver forecast block (R10). FX closes at 17:00 New York since 10 Nov (all pairs but USDCNH, USDINR, USDIDR). The deployed function is a stub importing this repo at `main` commit 3ac3126 (PR #111, 22 Nov: CPU cut under the 2 s cap); rollback is the same stub pinned to d334277 | pg_cron 00:30 UTC Tue-Sat |
 | `dash-history`, `dash-gdelt` | research relays (Yahoo bars, GDELT DOC API); `dash-history` is a stub at ccee59a since 27 Nov evening (bad start dates refused, missing volume and adjusted closes blank; A16: a stock with no adjusted series gets a blank Adj Close, a venue with no time zone is refused; rollback 47825f3). `dash-probe` is a retired stub that answers 410 | on call |
+| Trend labels TL1 (`scripts/trendlabels/trendlabels.py`, `site/trend.js`) | LIVE 12 Dec 2026 (spec v1, owner-approved): per asset primary trend (MA20 vs MA100), short trend (MA5 vs MA35, ATR20 hysteresis 0.5 FX / 0.25 others, days in state), momentum state machine (prior 5-day low/high = turned, MA5 band = softening) and a read tag; futures for commodities, index levels, FX on the 17:00 New York roll from Yahoo hourly bars, UST from the Treasury par curve, JGB from MOF 10Y, CSI300 index (history from 510300.SS scaled). Every row carries its last-bar date and sessions behind (greyed). Standard library only; published to `trend-data` (labels.json, report.txt); shown above the TM1 board with TM1's state beside each row | GitHub cron 22:07, 22:22, 22:41, 23:13 and 10:17 UTC Mon-Fri, and on push |
 | Drivers tab (`site/drivers.js`, `drivers_live/build.py`) | LIVE since 4 Dec 2026: what is driving the dollar and 15 FX, gold and equity markets, rolling 20/60-session correlations, betas and a small regression each, every read against its own 5y history; derived statistics only, published to the `drivers-data` branch by the "Drivers live" GitHub job. The October engine snapshot (`dash.put_drivers`, all parts failed holdout) is no longer shown | GitHub cron 22:40 and 10:40 UTC Mon-Fri, and on push |
 | event library (`016_event_library.sql`) | `dash.event_brief()` and `dash.event_lookup()` for the digests (R05); calendar ends 8 Jan 2027 | loaded by hand |
 | `msd-*` functions and jobs, `chatgpt_macro` job | the macro-state database's own pipelines, not part of this repo | pg_cron |
@@ -203,6 +204,7 @@ review date and marked: R04, R05, R06, R07, R08, R09, R10, R12.
 | R65 | TARGET BY JUDGMENT, STOP FLOOR 1.5 OR 2 ATR BY HOLD | 6 Dec | none |
 | R66 | RATIONALE LINE ON EVERY NEW CARD | 7 Dec | none |
 
+- Proposed 12 Dec: R75 REVERSALS TODAY from the trend labels (both books; applies Sun 13 Dec 20:00 SGT; review 28 Feb 2027).
 - Proposed, all apply Sun 13 Dec 2026 unless opposed: R67 (release-day ladder; review 30 Jun 2027), R68 (R09 carve-out for CFTC positioning; review 31 Mar 2027), R69 (a new primary document in a running story is news, not echo; no review date).
 - Reverted: R03 (FX drivers engine; 1 Nov), R13 (question hunt, scope `opus`; 10 Nov).
 - Superseded: R24 (by R27), R30 (by R31).
@@ -1592,6 +1594,18 @@ a compliance view). Details in `docs/history.md`.
     PASTED 12 Dec ~08:20 SGT by Claude (Mac built-in browser, Work mode, GPT-6.3 Astra Ultra, text verified by sha256):
     A57 https://chatgpt.com/c/6b1c919a-8464-83ec-909a-4391f0e2a38c, A58 https://chatgpt.com/c/6b1c922e-ab04-83ec-afc7-65c9666da259.
     If he gets Duet's output, paste it into the A58 chat as a follow-up.
+
+55. **Trend labels rebuilt to spec v1 (12 Dec; owner-approved spec https://claude.ai/artifact/CLMHW2Z7NeV8gvwjax3wr3).**
+    Built as TL1 beside TM1 rather than in `dash.trend_state`: R10, R21 and the macro sleeve read TM1's `all_ens`, so
+    replacing it would change live rules; retiring TM1 is a later yes/no. No database change, no Mac visit. Data
+    findings: UST2Y and UST5Y were both 4.78 on 9 and 10 Dec at the source (Treasury par curve agrees; not a bug);
+    TM1's equities ran a day late because Yahoo leaves the latest daily bar's close empty while `meta` carries it
+    (TL1 fills that bar from `meta`; TM1 not changed); TM1's UST lag is FRED's (TL1 reads Treasury directly);
+    MOF's 10Y column was already right, MOF posts a day late, so JGB10Y reads one session behind each morning.
+    IBKR is not reachable from the cloud, so FX uses the 17:00 New York roll from Yahoo hourly bars (USDCNH 6.6841
+    vs IBKR 6.6854 on 11 Dec); USDINR and USDIDR hourly quotes are thin. GitHub schedules fire late, so R75 has the
+    Takeaways compute the block in the run when the file is older than the last New York close. Open: retire or keep
+    TM1; port the Yahoo empty-close fix to `dash-trend` if TM1 stays.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
