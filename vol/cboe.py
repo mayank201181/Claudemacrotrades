@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 import csv
 import gzip
 import io
@@ -112,6 +112,14 @@ def _ranks(rows, day):
     return ranks
 
 
+def overdue(mark, as_of):
+    """Use the same completed XNYS session as the daily freshness ledger."""
+    from scripts.freshness import prior_close
+
+    tomorrow = date.fromisoformat(as_of) + timedelta(days=1)
+    return not mark or mark < prior_close(tomorrow, "XNYS", "daily").isoformat()
+
+
 def _one(cache, spec, as_of, refresh):
     path = cache / "vol" / "iv" / "cboe" / (spec.ticker + ".csv.gz")
     url = HISTORY.format(spec.ticker)
@@ -137,7 +145,7 @@ def _one(cache, spec, as_of, refresh):
     values = {d:v for d,v in values.items() if d <= as_of}
     last = max(values, default=None)
     age = (date.fromisoformat(as_of) - date.fromisoformat(last)).days if last else None
-    status = "missing" if last is None else "stale" if age > 5 else "current"
+    status = "missing" if last is None else "stale" if overdue(last, as_of) else "current"
     ranks = _ranks(values, last) if last else dict.fromkeys(("full","10Y","5Y","2Y","1Y"))
     coverage = dict(index=spec.ticker, symbol=spec.symbol, name=spec.name,
                     calendar_days=spec.days, session_tenor=spec.sessions,

@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 
 from hybrid.audit_output import public_bridge_sources
+from .cboe import overdue
 from .dtcc import SOURCE as DTCC_FX_SOURCE
 from .engine import TENORS, dump
 
@@ -59,6 +60,11 @@ def brief_and_coverage(out, metadata, result, as_of, previous=None):
                             provisional_ranges=int((d.get('provisional') or {}).get('range') is not None),
                             entry_priced_ranges=int(cur.get('ratio') is not None), variance_pnl=int(d['swap']['n']>0))
             if asset['stale'] or not iv: continue
+            # Even when spot is fresh, neither IV nor IV/RV is current if the
+            # daily fixing is late. Leave report-based last prints unchanged.
+            provider = cur.get('iv_source') or iv_info.get('provider') or ''
+            if provider.startswith('Cboe ') and overdue(cur.get('iv_date'), as_of):
+                continue
             for field in extremes:
                 info=d['percentiles'][field]['full']
                 p,n=info['p'],info['n']

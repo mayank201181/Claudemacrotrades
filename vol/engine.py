@@ -454,9 +454,13 @@ def _iv_info(book,asof,known_on):
         try:
             v=int(r[field]);counts[field]=v if v>=0 else None
         except (KeyError,TypeError,ValueError):pass
+    late = asof - qd[i] > MAX_IV_DAYS
+    if (r.get("provider") or "").startswith("Cboe "):
+        from .cboe import overdue
+        late = overdue(iso(qd[i]), iso(asof))
     return dict(date=iso(qd[i]),n=n,**counts,history_start=iso(qd[eligible].min()),history_end=iso(qd[eligible].max()),
                 history_n=len(eligible),provider=r.get("provider") or None,available_date=iso(av[i]),
-                status="current" if asof-qd[i]<=MAX_IV_DAYS else "stale")
+                status="stale" if late else "current")
 
 
 def _carried(symbol):
