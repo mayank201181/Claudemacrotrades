@@ -23,7 +23,7 @@ export function dailyCsv(res: any, symbol: string): { csv: string; rows: number;
   let last = '';
   res.timestamp.forEach((t: number, i: number) => {
     const c = q.close?.[i];
-    if (typeof c !== 'number') return;
+    if (!Number.isFinite(c) || !Number.isFinite(t) || !Number.isFinite(new Date(t * 1000).getTime())) return;
     const d = day.format(new Date(t * 1000));
     if (d === last) lines.pop(); // a same-day duplicate (today's live bar) replaces the earlier row
     last = d;

@@ -23,6 +23,8 @@ import { type Bar, barDate, completeDaily as completeDailyAt, fxNySessions, HOUR
 import { cardFromMeta, fxBase, liveSinceFill, markConvexity } from '../_shared/convexity.ts';
 import { scoreTwin } from '../_shared/twin.ts';
 import { sleeveLimitFill, type SleeveRow } from '../_shared/sleeve.ts';
+import { dueDate } from '../_shared/mark_session.ts';
+import { proxyDay } from '../_shared/proxy_session.ts';
 import { fetchYahooChart, newBreaker, staleReason } from '../_shared/yahoo.ts';
 
 const sql = postgres(Deno.env.get('SUPABASE_DB_URL')!, { max: 1, prepare: false });
@@ -35,28 +37,31 @@ function legs(proxy: string): { legs: string[]; op: '' | '-' | '/' } {
 
 // Download failures of this run, by symbol (an 8 s timeout and one retry on the second host: _shared/yahoo.ts).
 // A symbol here leaves its trades' old live_marks rows in place; the response lists those trades under `stale`.
-let fetchErr = new Map<string, string>();
-let breaker = newBreaker();
-async function yahoo(symbol: string, interval: '60m' | '1d', range: string): Promise<Bar[]> {
-  const got = await fetchYahooChart(symbol, interval, range, { breaker });
-  if (got.reason && !fetchErr.has(symbol)) fetchErr.set(symbol, `${interval} ${range}: ${got.reason}`);
-  // deno-lint-ignore no-explicit-any
-  const j = got.json as any;
-  if (!j) return [];
-  const res = j?.chart?.result?.[0];
-  const q = res?.indicators?.quote?.[0];
-  if (!res?.timestamp || !q) return [];
-  const out: Bar[] = [];
-  res.timestamp.forEach((t: number, i: number) => {
-    const c = q.close?.[i];
-    if (c == null) return;
-    out.push({ ts: t * 1000, o: q.open?.[i] ?? c, h: q.high?.[i] ?? c, l: q.low?.[i] ?? c, c });
-  });
-  // Daily bars carry the venue's session date and close time (EDGE-001: a US stock bar is stamped 14:30 UTC).
-  // A16 EDGE-07: a daily series with no venue time zone cannot be dated, so it is not used (hourly bars are UTC).
-  if (interval !== '1d') return out;
-  const tz = res.meta?.exchangeTimezoneName;
-  return tz ? stampDaily(out, tz, symbol) : [];
+function runSource() {
+  const fetchErr = new Map<string, string>();
+  const breaker = newBreaker();
+  async function yahoo(symbol: string, interval: '60m' | '1d', range: string): Promise<Bar[]> {
+    const got = await fetchYahooChart(symbol, interval, range, { breaker });
+    if (got.reason && !fetchErr.has(symbol)) fetchErr.set(symbol, `${interval} ${range}: ${got.reason}`);
+    // deno-lint-ignore no-explicit-any
+    const j = got.json as any;
+    if (!j) return [];
+    const res = j?.chart?.result?.[0];
+    const q = res?.indicators?.quote?.[0];
+    if (!res?.timestamp || !q) return [];
+    const out: Bar[] = [];
+    res.timestamp.forEach((t: number, i: number) => {
+      const c = q.close?.[i];
+      if (!Number.isFinite(c) || !Number.isFinite(t) || Math.abs(t) > 8640000000000) return;
+      out.push({ ts: t * 1000, o: q.open?.[i] ?? c, h: q.high?.[i] ?? c, l: q.low?.[i] ?? c, c });
+    });
+    // Daily bars carry the venue's session date and close time (EDGE-001: a US stock bar is stamped 14:30 UTC).
+    // A16 EDGE-07: a daily series with no venue time zone cannot be dated, so it is not used (hourly bars are UTC).
+    if (interval !== '1d') return out;
+    const tz = res.meta?.exchangeTimezoneName;
+    return tz ? stampDaily(out, tz, symbol) : [];
+  }
+  return { yahoo, fetchErr };
 }
 
 function combine(a: Bar[], b: Bar[], op: '-' | '/', daily: boolean): Bar[] {
@@ -107,7 +112,7 @@ Deno.serve(async (req) => {
     if (body?.token !== value) return new Response('forbidden', { status: 403 });
     // {dry: true}: compute everything, write nothing, and return the rows that would have been written.
     const dry = body?.dry === true;
-    fetchErr = new Map(); breaker = newBreaker();
+    const { yahoo, fetchErr } = runSource();
     const stale: { model: string; pid: string; reason: string }[] = [];
     const would: Record<string, unknown[]> = { live_marks: [], twin_meta: [], idea_outcomes: [], sleeve_fills: [] };
 
@@ -259,16 +264,36 @@ Deno.serve(async (req) => {
         { dir, entry, stop, target, oneR, fillTs: parseFill(t.filled) }, now);
       // No fresh mark: the old live_marks row is left as it is and the trade is listed as stale.
       if (!m) { stale.push({ model: t.model, pid: t.pid, reason: staleReason(legs(t.proxy).legs, fetchErr, oneR ? 'no hourly bars' : 'one R is zero') }); continue; }
+      const symbolsForMark = legs(t.proxy).legs;
+      const due = dueDate(symbolsForMark, now);
+      const observed = symbolsForMark.map(s => proxyDay(s, m.as_of)).sort()[0];
+      if (!due || observed < due || m.as_of > now) {
+        const reason = !due ? 'calendar coverage unavailable' : `hourly session ${observed}, expected ${due} or newer`;
+        stale.push({ model: t.model, pid: t.pid, reason });
+        continue;
+      }
+      // A missing daily close must not suppress an otherwise valid hourly risk mark.
+      if (!m.daily_close_d || m.daily_close_d < due) {
+        stale.push({ model: t.model, pid: t.pid, reason: `daily close ${m.daily_close_d ?? 'missing'}, expected ${due}` });
+        m.daily_close = m.daily_close_d = m.daily_r = null;
+      }
       const row = {
         model: t.model, pid: t.pid, ...m, as_of: new Date(m.as_of),
         stop_closed_h_at: m.stop_closed_h_at == null ? null : new Date(m.stop_closed_h_at),
       };
-      if (dry) would.live_marks.push(row); else await sql`insert into dash.live_marks ${sql(row)} on conflict (model, pid) do update set
+      if (dry) would.live_marks.push(row); else {
+        const saved = await sql`insert into dash.live_marks ${sql(row)} on conflict (model, pid) do update set
         as_of = excluded.as_of, price = excluded.price, r = excluded.r, hi_since_fill = excluded.hi_since_fill,
         lo_since_fill = excluded.lo_since_fill, stop_touched = excluded.stop_touched, target_touched = excluded.target_touched,
         daily_close = excluded.daily_close, daily_close_d = excluded.daily_close_d, daily_r = excluded.daily_r,
         stop_closed = excluded.stop_closed, target_closed = excluded.target_closed, stop_closed_h = excluded.stop_closed_h,
-        stop_closed_h_px = excluded.stop_closed_h_px, stop_closed_h_at = excluded.stop_closed_h_at`;
+        stop_closed_h_px = excluded.stop_closed_h_px, stop_closed_h_at = excluded.stop_closed_h_at
+        where dash.live_marks.as_of is null or dash.live_marks.as_of <= excluded.as_of returning pid`;
+        if (!saved.length) {
+          stale.push({ model: t.model, pid: t.pid, reason: 'newer mark retained' });
+          continue;
+        }
+      }
       nLive++;
     }
 
@@ -335,11 +360,12 @@ Deno.serve(async (req) => {
         ret1 = excluded.ret1, ret5 = excluded.ret5, ret10 = excluded.ret10, ret20 = excluded.ret20,
         last_d = excluded.last_d, ret_last = excluded.ret_last, updated_at = excluded.updated_at, ref_v = excluded.ref_v`;
     }
-    return new Response(JSON.stringify({ ok: true, symbols: symbols.size, live: nLive, convexity: nConvex, convexity_skipped: convexSkipped,
+    const ok = !symbols.size || [...symbols].some(s => daily.get(s)?.length || hourly.get(s)?.length);
+    return new Response(JSON.stringify({ ok, ...(!ok ? { error: 'no usable Yahoo bars' } : {}), symbols: symbols.size, live: nLive, convexity: nConvex, convexity_skipped: convexSkipped,
       twins: nTwin, twins_skipped: twinSkipped, twins_notes: twinNotes,
       sleeve_filled: sleeveFilled, sleeve_pending_unpriced: sleeveUnpriced, sleeve_pending_waiting: sleeveWaiting,
       outcomes: nOut, stale, stale_count: stale.length,
-      empty: [...symbols].filter((s) => !(daily.get(s)?.length)), ...(dry ? { dry: true, would } : {}) }), { headers: { 'Content-Type': 'application/json' } });
+      empty: [...symbols].filter((s) => !(daily.get(s)?.length)), ...(dry ? { dry: true, would } : {}) }), { status: ok ? 200 : 503, headers: { 'Content-Type': 'application/json' } });
   } catch (e) {
     return new Response(JSON.stringify({ ok: false, error: String(e) }), { status: 500 });
   }
