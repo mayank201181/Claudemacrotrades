@@ -70,12 +70,15 @@ def completed_asset(meta, frames):
 # next one, so a signal can be seen over two sessions (two weeks on W), unless it has reversed (see _still_live).
 # Bull/bear votes still use the latest bar.
 FRESH_BARS = 2
+# Extra windows (owner's ask, 12 Dec 2026): the same count over the latest 1 and 3 bars, published as fresh1 and
+# fresh3 beside fresh (2 bars), so the "Most flagged" board can switch between them.
+FRESH_WINDOWS = (1, 3)
 
 
-def _still_live(study, kind, age, state, today):
+def _still_live(study, kind, age, state, today, bars=FRESH_BARS):
     """A flag from an earlier bar in the window stays fresh only if it has not reversed: the study is not now in the
     opposite state and no opposite-side flag fired on the latest bar. Neutral flags (inside bar, NR4/NR7) carry over."""
-    if age is None or age >= FRESH_BARS:
+    if age is None or age >= bars:
         return False
     side = study["flags"][kind]["side"]
     if side not in ("bull", "bear"):
@@ -88,6 +91,7 @@ def confluence(cells, timeframe):
     """Each family gets one vote per side. Preserve every contributing study's name."""
     groups = {"bull": set(), "bear": set(), "fresh": set()}
     studies = {"bull": [], "bear": [], "fresh": []}
+    windows = {n: set() for n in FRESH_WINDOWS}
     available = 0
     for study in CATALOG:
         sid = study["id"]
@@ -96,6 +100,9 @@ def confluence(cells, timeframe):
         sides = {study["flags"][flag]["side"] for flag in flags}
         if flags or any(_still_live(study, kind, age, state, flags) for kind, age in zip(study["flags"], ages)):
             sides.add("fresh")
+        for n in FRESH_WINDOWS:
+            if flags or any(_still_live(study, kind, age, state, flags, n) for kind, age in zip(study["flags"], ages)):
+                windows[n].add(study["family"])
         sides.add(state)
         for side in groups:
             if side in sides:
@@ -104,6 +111,7 @@ def confluence(cells, timeframe):
     return {
         "net": len(groups["bull"]) - len(groups["bear"]),
         **{k: len(v) for k, v in groups.items()},
+        **{f"fresh{n}": len(v) for n, v in windows.items()},
         **{k + "_studies": v for k, v in studies.items()},
         "available": available,
     }
@@ -113,10 +121,10 @@ def leaders(assets, counts, timeframe):
     status = "status" if timeframe == "D" else "weeklyStatus"
     current = [item["id"] for item in assets if item[status] == "fresh"]
     out = {}
-    for side in ("bull", "bear", "fresh"):
+    for side in ("bull", "bear", "fresh", *(f"fresh{n}" for n in FRESH_WINDOWS)):
         def score(asset):
             row = counts[asset]
-            return row["fresh"] if side == "fresh" else row["net"] * (1 if side == "bull" else -1)
+            return row[side] if side.startswith("fresh") else row["net"] * (1 if side == "bull" else -1)
 
         selected = [asset for asset in current if score(asset) > 0]
         out[side] = sorted(selected, key=lambda a: (-score(a), -counts[a]["fresh"], -abs(counts[a]["net"]), a))[:20]

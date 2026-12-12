@@ -143,6 +143,23 @@ class IndicatorPublication(unittest.TestCase):
         d[1] = "bear"  # reversed: now in the opposite state
         self.assertEqual(confluence(rows, "D")["fresh"], 0)
 
+    def test_one_and_three_bar_windows(self):
+        rows = self.load("indicator-assets/EURUSD.json")["rows"]
+        for sid in rows:
+            for tf in ("D", "W"):
+                rows[sid][tf][2] = []
+                rows[sid][tf][3] = [None] * len(rows[sid][tf][3])
+        study = next(s for s in CATALOG if s["flags"] and not ({f["side"] for f in s["flags"].values()} & {"bull", "bear"}))
+        cell = rows[study["id"]]["D"]
+        for age, want in ((1, (0, 1, 1)), (2, (0, 0, 1)), (3, (0, 0, 0))):
+            cell[3][0] = age
+            c = confluence(rows, "D")
+            self.assertEqual((c["fresh1"], c["fresh"], c["fresh3"]), want)
+        cell[3][0] = None
+        cell[2] = [next(iter(study["flags"]))]
+        c = confluence(rows, "D")
+        self.assertEqual((c["fresh1"], c["fresh"], c["fresh3"]), (1, 1, 1))
+
     def test_family_cap_and_opposing_evidence_and_stale_exclusion(self):
         rows = self.load("indicator-assets/EURUSD.json")["rows"]
         trend = [s for s in CATALOG if s["family"] == "trend"]
