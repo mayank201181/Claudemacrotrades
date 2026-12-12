@@ -22,6 +22,7 @@ import datetime as dt
 import glob
 import hashlib
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -186,7 +187,15 @@ def cmd_build(feed, upload_dir):
         fresh = after is not None and after != before
         size = after[1] if after else 0
         if ok and fresh and size >= spec["min_bytes"]:
-            break
+            if feed != "marketpack":
+                break
+            # Also protect the handoff during a staggered feeder / producer rollout.
+            with open(out_path, encoding="utf-8", errors="replace") as pack:
+                status = next((line for line in pack if line.startswith("A status:")), "")
+            coverage = re.match(r"A status: (\d+)/(\d+) assets\b", status)
+            if coverage and 0 < int(coverage[1]) <= int(coverage[2]):
+                break
+            ok, why = False, "market pack has missing or zero price-action coverage"
         problems.append(f"attempt {attempt}: " + (why if not ok else "the output file was not rewritten" if not fresh
                                                    else f"the output is only {size} bytes"))
         ok = False
