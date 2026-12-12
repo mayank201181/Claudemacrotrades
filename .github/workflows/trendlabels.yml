@@ -36,16 +36,20 @@ jobs:
           python-version: '3.12'
       - name: Rule checks
         run: python -m pip install -q pytest && python -m pytest -q scripts/trendlabels
-      - name: Build labels.json (derived labels and levels only)
+      - name: Build labels.json (labels, dates and unit-free ratios only; no price levels)
         run: |
           python -I scripts/trendlabels/trendlabels.py --out out
           python - <<'EOF'
           import json, sys
           d = json.load(open('out/labels.json'))
           print(d['n_rows'], 'rows,', d['n_stale'], 'behind, errors:', d['errors'])
+          bad = [k for r in d['rows'] for k in ('level', 'atr20', 'ma5', 'ma35', 'ma20', 'ma100', 'prior5_high', 'prior5_low') if k in r]
+          bad += ['history.c' for r in d['rows'] for h in r.get('history', []) if 'c' in h]
+          if bad:
+              print('price fields in public labels.json:', sorted(set(bad))); sys.exit(1)
           sys.exit(0 if d['n_rows'] >= 30 else 1)
           EOF
-          cat out/report.txt
+          # Public repo: the log shows counts only, never levels (Astra A57, 12 Dec 2026).
       - name: Publish to trend-data
         env:
           PUBLISH_TOKEN: ${{ github.token }}
