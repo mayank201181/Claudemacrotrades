@@ -1,0 +1,46 @@
+name: CFTC positioning
+# Builds the CFTC tab's derived tables from the CFTC public API (public domain) and publishes them to the
+# cftc-data branch, which site/cftc.js reads. Tuesday positions are released Friday 15:30 New York; a US holiday
+# moves the release to the next business day, so the job also runs daily.
+on:
+  schedule:
+    - cron: '45 20 * * 5'   # Fri 15:45 EST / 16:45 EDT, just after the release
+    - cron: '30 23 * * 5'   # Fri, retry
+    - cron: '15 21 * * *'   # daily: catches holiday-delayed releases
+  push:
+    branches: [main]
+    paths: ['cftc_live/**', '.github/workflows/cftc.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: cftc-data
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONUNBUFFERED: 1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pandas==2.2.3 requests==2.32.3
+      - name: Build cftc.json and hist.json (derived statistics only)
+        run: python -m cftc_live.build --out out
+      - name: Publish to cftc-data
+        env:
+          PUBLISH_TOKEN: ${{ github.token }}
+        run: |
+          cd out
+          # Data-only branch: turn Vercel deployments off for it (root directory is site/).
+          mkdir -p site && echo '{"git":{"deploymentEnabled":false}}' > site/vercel.json
+          git init -q -b cftc-data
+          git add cftc.json hist.json site/vercel.json
+          git -c user.name='cftc-data bot' -c user.email='actions@users.noreply.github.com' commit -q -m "CFTC positioning $(date -u +%FT%TZ)"
+          git push -q --force "https://x-access-token:${PUBLISH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/cftc-data
