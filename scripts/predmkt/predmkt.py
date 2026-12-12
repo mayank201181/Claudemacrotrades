@@ -11,6 +11,8 @@ Usage: python3 -I predmkt.py --out DIR
 """
 import argparse, csv, gzip, json, os, re, sys, time, urllib.parse, urllib.request
 from datetime import datetime, timezone, timedelta
+from decimal import Decimal
+from math import isfinite
 
 GAMMA = "https://gamma-api.polymarket.com/events"
 KALSHI = "https://api.elections.kalshi.com/trade-api/v2/events"
@@ -71,7 +73,8 @@ def get(url, tries=4):
 
 def f(x):
     try:
-        return float(x)
+        value = float(x)
+        return value if isfinite(value) else None
     except (TypeError, ValueError):
         return None
 
@@ -83,17 +86,26 @@ def bucket(text):
     return "Other macro"
 
 
+def book_quote(bid, ask):
+    """Compare quoted decimals at the inclusive ten-cent boundary on both venues."""
+    if bid is None or ask is None or not 0 <= bid < ask <= 1:
+        return None, False
+    if Decimal(str(ask)) - Decimal(str(bid)) > Decimal("0.10"):
+        return None, True
+    return (bid + ask) / 2, False
+
+
 def pm_quote(m):
     """-> (price, wide). wide: bid and ask are more than 10c apart, so the price is the last trade, not a mid."""
     bid, ask = f(m.get("bestBid")), f(m.get("bestAsk"))
-    if bid is not None and ask is not None and 0 < ask - bid <= 0.10:
-        return (bid + ask) / 2, False
-    wide = bid is not None and ask is not None and ask - bid > 0.10
+    mid, wide = book_quote(bid, ask)
+    if mid is not None:
+        return mid, wide
     lt = f(m.get("lastTradePrice"))
     if lt is not None and lt > 0:
         return lt, wide
     try:
-        return float(json.loads(m.get("outcomePrices") or "[]")[0]), wide
+        return f(json.loads(m.get("outcomePrices") or "[]")[0]), wide
     except (ValueError, IndexError, TypeError):
         return None, wide
 
@@ -114,9 +126,8 @@ def past(end, now_iso=None):
 def kalshi_quote(m):
     """-> (price, wide), as pm_quote."""
     bid, ask, last = f(m.get("yes_bid_dollars")), f(m.get("yes_ask_dollars")), f(m.get("last_price_dollars"))
-    if bid is not None and ask and ask - bid <= 0.10:
-        return (bid + ask) / 2, False
-    return last, bool(bid is not None and ask and ask - bid > 0.10)
+    mid, wide = book_quote(bid, ask)
+    return (mid if mid is not None else last), wide
 
 
 def tag(o):
@@ -196,9 +207,13 @@ def kalshi():
             ladder = [o for o in outs if o.get("type") == "greater" and o.get("strike") is not None]
             if len(ladder) >= 3:  # "Above X" ladder: read off the implied median
                 ladder.sort(key=lambda o: o["strike"])
-                row["median"] = implied_median(ladder)
                 row["ladder"] = True
                 row["outcomes"] = ladder
+                if not consistent(ladder):
+                    row["ladder_warning"] = "Invalid ladder. Raw quotes only. No implied distribution."
+                    rows.append(row)
+                    continue
+                row["median"] = implied_median(ladder)
                 # Goel (2026, IREF 105577): the implied IQR tracks surprise MAGNITUDE (not direction);
                 # its 10-90 band covered only ~2/3 of CPI prints 2022-26. Kept for our own calibration log.
                 q = {k: implied_quantile(ladder, k) for k in (0.10, 0.25, 0.75, 0.90)}
@@ -214,15 +229,16 @@ def kalshi():
     return rows
 
 
+def consistent(ladder):
+    """Exceedance probabilities cannot increase as strikes rise."""
+    return (bool(ladder)
+            and all(isfinite(o["strike"]) and 0 <= o["p"] <= 1 for o in ladder)
+            and all(a["strike"] < b["strike"] and a["p"] >= b["p"]
+                    for a, b in zip(ladder, ladder[1:])))
+
+
 def implied_median(ladder):
-    """Strike where P(above) crosses 50%, linearly interpolated; None if never crossed."""
-    for o in ladder:
-        if o["p"] == 0.5:
-            return o["strike"]
-    for a, b in zip(ladder, ladder[1:]):
-        if a["p"] >= 0.5 > b["p"]:
-            return a["strike"] + (a["p"] - 0.5) / max(a["p"] - b["p"], 1e-9) * (b["strike"] - a["strike"])
-    return None
+    return implied_quantile(ladder, 0.5)
 
 
 # Series that resolve on a figure published to one decimal: "above 0.2" pays only on a print of 0.3 or more,
@@ -232,19 +248,27 @@ ROUNDED_PRINT_SERIES = {"KXCPI", "KXCPICORE", "KXCPIYOY", "KXCPICOREYOY", "KXU3"
 
 def implied_quantile(ladder, t):
     """Value x with P(outcome <= x) = t, read off the 'Above X' ladder by linear interpolation (paper method)."""
+    if not consistent(ladder) or not 0 <= t <= 1:
+        return None
     target = 1 - t
+    # First exact hit covers both endpoints and the left end of a plateau.
+    for o in ladder:
+        if abs(o["p"] - target) <= 1e-12:
+            return o["strike"]
     for a, b in zip(ladder, ladder[1:]):
-        if a["p"] >= target > b["p"]:
-            return a["strike"] + (a["p"] - target) / max(a["p"] - b["p"], 1e-9) * (b["strike"] - a["strike"])
+        if a["p"] > target > b["p"]:
+            return a["strike"] + (a["p"] - target) / (a["p"] - b["p"]) * (b["strike"] - a["strike"])
     return None
 
 
 def print_odds(ladder):
     """[(label, p)] for each published print: 'above a' minus 'above a+0.1' = P(print = a+0.1); ends open."""
+    if not consistent(ladder):
+        return []
     out = [(f"<={ladder[0]['strike']:.1f}", 1 - ladder[0]["p"])]
     for a, b in zip(ladder, ladder[1:]):
         lab = f"{b['strike']:.1f}" if abs(b["strike"] - a["strike"] - 0.1) < 1e-6 else f"{a['strike']:.1f}-{b['strike']:.1f}"
-        out.append((lab, max(a["p"] - b["p"], 0.0)))
+        out.append((lab, a["p"] - b["p"]))
     out.append((f">={ladder[-1]['strike'] + 0.1:.1f}", ladder[-1]["p"]))
     return out
 
@@ -293,6 +317,8 @@ def render(rows, stamp):
                         else f"v24 ${r['v24']:,.0f}; liq ${r['liq']:,.0f}")
             head = f"- {r['title']} [{r['venue']}; resolves {r['end'] or '?'}; {activity}]"
             if r.get("ladder"):
+                if r.get("ladder_warning"):
+                    head += " " + r["ladder_warning"]
                 live = [o for o in r["outcomes"] if 0.03 <= o["p"] <= 0.97]
                 med = r.get("median")
                 head += f" implied median {num(med)}" if med is not None else ""
