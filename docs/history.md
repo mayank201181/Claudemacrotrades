@@ -12,6 +12,15 @@ Earlier: 2026-12-07 (RESEARCH RADAR SCREEN: daily 20:07 SGT task trig_01B654g11A
 
 ## Part 0 — entries since 10 Nov 2026 (newest first)
 
+**12 Dec 2026, evening: Asia sweep and ASIA RADAR (thread "Improve Asia coverage in Takeaways").** The owner saw Gemini
+Neon lead with Thai PM Anutin surviving the 11 Dec no-confidence vote (346-148) and could not find it in Fable or Opus.
+`dash.digests` showed Opus without it and Fable with one trailing clause sourced to the Pipeline Neon edition, though
+the Bloomberg pull had the headline; Indonesia's new vice president, the PBoC Party Committee line, Japan CGPI +7.7%,
+the PBoC gold streak and the China margin-debt record were also missing from both Claude books. Built a regional feed
+script (about 50 feeds, all answering from the cloud on 12 Dec), a 06:13 SGT task that grades it with Exa searches into
+Drive `asia_sweep_latest`, proposed R77 ASIA RADAR (applies Sun 20 Dec; early in-force UPDATE refused by the safety
+check), and appended an ASIA RADAR paragraph to the Gemini Carbon prompt on the owner's ask. `docs/asia_sweep.md`.
+
 **9 Dec 2026: GitHub Actions quota.** The account's December Actions allowance (2,000 private-repo minutes) ran out on 8 Dec, mostly from one-off manual renders in `sitcom-mp4-renderer` that day (about 2,700 minutes, $16 gross of the month's $26 gross / 4,327 minutes). With the budget at $0 the Pipeline Neon runs of 06:39 and 07:09 SGT and the accuracy gate of 07:49 and 08:14 SGT did not start ("spending limit"). The owner raised the Actions budget to $50 at about 08:15 SGT; Pipeline Neon was dispatched again at 08:17 SGT (run 48194712303, success, edition emailed) and the accuracy gate at 08:29 SGT (run 48195595130, success). This repo is public, so its jobs (hybrid, vol, drivers, technicals, countries) use no paid minutes and all ran on time. Recurring private use is small: Pipeline Neon about 15 min a day, `podcast-shadow-14d` and `ramratan-scanners` under $1 each for the month so far; no cron changed. December estimate: about $6-8 billed if no further renders; each render batch like 8 Dec's adds about $16.
 
 **8 Dec 2026: Fable Takeaways moved to 06:50 SGT.** Second morning of the Grok wait: Opus (07:13) again used the Grok Bot copy; Fable (07:09) again used only the ChatGPT Work copy (06:50) although the Grok Bot copy and its inline copy were in at 06:58-06:59, ignoring spec 1.5a twice. Rather than rely on the run obeying a wait, the Fable task now fires at 06:50 SGT, so the analysis starts after the Grok Bot copy usually lands; 1.5a stays as the backstop and the 07:45 send rule holds. Spec copy 1dJ7aWIL685QMaG1nvwWCX65O8vtSk8gE updates its 'Fires' line. Watch arrival (~07:25-07:35).
