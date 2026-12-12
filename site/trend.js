@@ -61,7 +61,7 @@
       .tl-rev { margin: 6px 0 0; padding-left: 20px; font-size: 12.5px; } .tl-rev li { margin: 2px 0; }
       .tl-seg { display: inline-flex; gap: 4px; flex-wrap: wrap; } .tl-seg .tl-on, th.tl-on { color: var(--accent); font-weight: 700; }
       table.tl-grid { font-size: 12px; } table.tl-grid td, table.tl-grid th { padding: 4px 5px; white-space: nowrap; }
-      table.tl-grid td.tl-tag { white-space: normal; min-width: 0; } table.tl-grid { width: 100%; } th.tl-th { cursor: pointer; user-select: none; } td.tl-chg { font-weight: 600; }
+      table.tl-grid td.tl-tag { white-space: normal; min-width: 0; } table.tl-grid { width: 100%; } th.tl-th { cursor: pointer; user-select: none; } td.tl-chg { font-weight: 600; white-space: nowrap; padding-left: 2px; padding-right: 2px; font-size: 12px; }
       @media (max-width: 640px) { .tr-row { grid-template-columns: 1fr; gap: 4px; } .tr-lbl { padding-top: 0; } .tr-chip { min-width: 0; flex: 1 1 128px; } }`;
     document.head.appendChild(s);
   }
@@ -116,27 +116,29 @@
   const fetchLabels = () => fetch(TL_URL, { cache: 'no-cache', credentials: 'omit' })
     .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`labels.json ${r.status}`))));
   const TL_CLASS = [['all', 'All'], ['fx', 'FX'], ['rates', 'Rates'], ['commodities', 'Cmdty'], ['equities', 'Equity']];
-  const tl = { sort: 'chg', dir: -1, cls: 'all', win: 1 };
+  const tl = { sort: 'act', dir: -1, cls: 'all', win: 1 };
 
   // Changes in the last n sessions from the row's daily history (p primary, s short, m momentum state -2..2).
   // Score: short flip 3, primary flip 2, momentum turned against the short trend 2, softening 1, back with trend 1;
   // +3 when the row now reads "Counter-trend move fading" and something changed in the window.
   function changesIn(r, n) {
     const h = r.history || [], out = [];
-    let score = 0;
+    let score = 0, upS = 0, dnS = 0;
+    const add = (w, dir) => { score += w; if (dir > 0) upS += w; else dnS += w; };
     for (let k = Math.max(1, h.length - n); k < h.length; k++) {
       const a = h[k - 1], b = h[k], day = h.length - k === 1 ? 'today' : `${h.length - k}d ago`;
-      if (b.s !== a.s) { score += 3; out.push(`short ${b.s > 0 ? '▲' : '▼'} flip (${day})`); }
-      if (b.p != null && a.p != null && b.p !== a.p) { score += 2; out.push(`primary ${b.p > 0 ? '▲' : '▼'} flip (${day})`); }
+      if (b.s !== a.s) { add(3, b.s); out.push(`short ${b.s > 0 ? '▲' : '▼'} flip (${day})`); }
+      if (b.p != null && a.p != null && b.p !== a.p) { add(2, b.p); out.push(`primary ${b.p > 0 ? '▲' : '▼'} flip (${day})`); }
       if (b.m !== a.m) {
         const rel = b.m * b.s, was = a.m * a.s;
-        if (rel === -2 && was !== -2) { score += 2; out.push(`momentum turned (${day})`); }
-        else if (rel === -1 && was >= 0) { score += 1; out.push(`momentum softening (${day})`); }
-        else if (rel > 0 && was < 0) { score += 1; out.push(`momentum back with trend (${day})`); }
+        if (rel === -2 && was !== -2) { add(2, -b.s); out.push(`momentum turned (${day})`); }
+        else if (rel === -1 && was >= 0) { add(1, -b.s); out.push(`momentum softening (${day})`); }
+        else if (rel > 0 && was < 0) { add(1, b.s); out.push(`momentum back with trend (${day})`); }
       }
     }
-    if (score && r.read.startsWith('Counter-trend move fading')) score += 3;
-    return { score, out };
+    const lp = (h[h.length - 1] || {}).p ?? (r.primary === 'Up' ? 1 : -1);
+    if (score && r.read.startsWith('Counter-trend move fading')) add(3, lp);
+    return { score, up: upS, dn: dnS, net: upS - dnS, out };
   }
   const shortRead = (t) => t.startsWith('Counter-trend move fading') ? 'Counter fading'
     : t.startsWith('Counter-trend move running (') ? 'Counter running, softening'
@@ -162,19 +164,20 @@
     const key = {
       asset: (x) => x.r.asset, short: (x) => x.s * 1000 + x.r.short_days, mom: (x) => ({ Turned: 0, Softening: 1, With: 2 }[x.mom] ?? 3),
       primary: (x) => x.p, read: (x) => READ_RANK[x.read] ?? (x.read.startsWith('Pullback') ? 3 : 4),
-      chg: (x) => x.c[tl.win - 1].score,
+      chg: (x) => x.c[tl.win - 1].net, act: (x) => x.c[tl.win - 1].score,
     };
     const draw = () => {
       const list = rows.filter((x) => tl.cls === 'all' || x.r.cls === tl.cls);
-      const k = key[tl.sort] || key.chg;
+      const k = key[tl.sort] || key.act;
       list.sort((a, b) => { const va = k(a), vb = k(b); return (va < vb ? -1 : va > vb ? 1 : 0) * tl.dir || b.c[tl.win - 1].score - a.c[tl.win - 1].score || a.r.asset.localeCompare(b.r.asset); });
+      const pm = (c) => [c.up ? `<span class="tl-up">+${c.up}</span>` : '', c.dn ? `<span class="tl-dn">−${c.dn}</span>` : ''].filter(Boolean).join('/');
       const arr = (v) => `<span class="${up(v) ? 'tl-up' : 'tl-dn'}">${up(v) ? '▲' : '▼'}</span>`;
       const th = (id, label, tip, cls = '') => `<th class="tl-th ${cls}${tl.sort === id ? ' tl-on' : ''}" data-k="${id}" title="${esc(tip)}">${label}${tl.sort === id ? (tl.dir < 0 ? ' ↓' : ' ↑') : ''}</th>`;
       const body = list.map((x) => {
         const r = x.r, t = byId[r.asset];
         const tip = `${r.read}. Up = ${r.up_means}. Last bar ${r.last_date}${r.sessions_behind ? ` (${r.sessions_behind} session behind)` : ''}. ${r.source}. MA5−MA35 ${fnum(r.spread_atr, 2)} ATR (flip ±${r.band_atr}). TM1: ${t?.state || 'NA'}.${x.c[2].out.length ? ' Last 3 sessions: ' + x.c[2].out.join('; ') : ''}`;
-        const chg = () => `<td class="num tl-chg">${x.c[tl.win - 1].score || ''}</td>`;
-        return `<tr class="${r.stale ? 'tl-stale' : ''}" title="${esc(tip)}"><td><b>${esc(r.asset)}</b>${r.sessions_behind ? '<span class="tr-mark">*</span>' : ''}</td>
+        const chg = () => `<td class="num tl-chg">${pm(x.c[tl.win - 1])}</td>`;
+        return `<tr class="${r.stale ? 'tl-stale' : ''}" title="${esc(tip)}"><td><b>${esc(r.asset.replace(/_AAA$/, ""))}</b>${r.sessions_behind ? '<span class="tr-mark">*</span>' : ''}</td>
           <td>${arr(x.p)}</td>
           <td>${arr(x.s)}<span class="muted"> ${esc(String(r.short_days))}d</span></td>
           <td class="${x.mom === 'Turned' ? 'tl-fading' : x.mom === 'Softening' ? 'tl-pull' : ''}">${esc(x.mom)}</td>
@@ -183,7 +186,7 @@
       }).join('');
       // Notice board: top 20 by changes in the chosen window.
       const n = tl.win, top = rows.filter((x) => x.c[n - 1].score > 0).sort((a, b) => b.c[n - 1].score - a.c[n - 1].score || a.r.asset.localeCompare(b.r.asset)).slice(0, 20);
-      const notice = top.map((x) => `<li class="${x.read === 'Counter fading' ? 'tl-fading' : ''}"><b>${esc(x.r.asset)}</b> <span class="muted">${x.c[n - 1].score}</span> · ${esc(x.c[n - 1].out.join(', '))} → ${esc(x.read)}</li>`).join('')
+      const notice = top.map((x) => `<li class="${x.read === 'Counter fading' ? 'tl-fading' : ''}"><b>${esc(x.r.asset)}</b> ${pm(x.c[n - 1])} · ${esc(x.c[n - 1].out.join(', '))} → ${esc(x.read)}</li>`).join('')
         || `<li class="muted">Nothing changed in the last ${n} session${n > 1 ? 's' : ''}.</li>`;
       const rev = (lab.reversals || []).length;
       box.innerHTML = `
@@ -197,11 +200,12 @@
         <div class="tablewrap"><table class="grid tl-grid"><thead><tr>
           ${th('asset', 'Asset', 'sort by name')}${th('primary', '20/100', 'primary trend: MA20 vs MA100')}${th('short', '5/35', 'short trend: MA5 vs MA35 with ATR buffer; days in state')}
           ${th('mom', 'Mom', 'momentum vs the short trend: With, Softening (below MA5 band), Turned (beyond the prior 5-day low/high)')}${th('read', 'Read', 'read tag; hover a row for the full text')}
-          ${th('chg', 'Δ' + tl.win + 'd', 'change score over the window picked above (1d, 2d, 3d)')}
+          <th class="tl-th tl-on" data-k="dx" title="${tl.win}-day window; tap: most active, then net up, then net down">Δ${tl.sort === 'act' ? 'Σ' : tl.dir < 0 ? '+' : '−'}</th>
         </tr></thead><tbody>${body}</tbody></table></div>
-        <p class="note">Tap a header to sort (again to reverse); the 1d/2d/3d buttons set the Δ window for both the list and the table. Rates are yields (▲ = yields up); USDxxx ▲ = USD up. 20/100 = primary trend (MA20 vs MA100); 5/35 = short trend (MA5 vs MA35), with days in state. Δ score = what changed inside the window, summed: 5/35 flip 3, 20/100 flip 2, momentum turned 2, softening 1, back with trend 1, +3 if it now reads "counter fading"; 0 = nothing changed. The "What to notice" list names each change. Greyed rows with * are behind the latest session. Hover or long-press a row for the full read, source and TM1 state. <a href="https://claude.ai/artifact/CLMHW2Z7NeV8gvwjax3wr3" target="_blank" rel="noopener">Spec</a>.</p>`;
+        <p class="note">Tap a header to sort (again to reverse); the 1d/2d/3d buttons set the Δ window for both the list and the table. Rates are yields (▲ = yields up); USDxxx ▲ = USD up. 20/100 = primary trend (MA20 vs MA100); 5/35 = short trend (MA5 vs MA35), with days in state. Δ = what changed inside the window, split by direction (+up / −down): 5/35 flip 3, 20/100 flip 2, momentum turned 2, softening 1, back with trend 1, each toward the way it points; +3 toward the 20/100 direction if it now reads "counter fading"; blank = nothing changed. Tap Δ to sort by most active (Σ), net up (+), then net down (−). The "What to notice" list names each change. Greyed rows with * are behind the latest session. Hover or long-press a row for the full read, source and TM1 state. <a href="https://claude.ai/artifact/CLMHW2Z7NeV8gvwjax3wr3" target="_blank" rel="noopener">Spec</a>.</p>`;
       box.querySelectorAll('th.tl-th').forEach((e) => (e.onclick = () => {
         const k2 = e.dataset.k;
+        if (k2 === 'dx') { if (tl.sort === 'act') { tl.sort = 'chg'; tl.dir = -1; } else if (tl.sort === 'chg' && tl.dir < 0) tl.dir = 1; else { tl.sort = 'act'; tl.dir = -1; } return draw(); }
         if (tl.sort === k2) tl.dir = -tl.dir; else { tl.sort = k2; tl.dir = k2 === 'asset' || k2 === 'mom' || k2 === 'read' ? 1 : -1; }
         draw();
       }));
