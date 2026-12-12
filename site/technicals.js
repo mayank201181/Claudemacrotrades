@@ -264,12 +264,17 @@
         if (!cache.has(path)) cache.set(path, fetchFile(path,index.build_id));
         const shard = await cache.get(path);
         if (!isCurrent()) return;
-        // raw.githubusercontent caches each file for 5 minutes and ignores query strings, so for a few minutes after
-        // a publish the index and a study file can come from different builds. Try the index once more; if it is
-        // still behind, show the newer file against it rather than an error (6 Dec 2026: every study failed).
-        if (shard.build_id !== index.build_id && !refreshed) {
-          await loadIndex(isCurrent);
-          if (isCurrent()) await draw(true);
+        // The CDN can serve either file from a previous release. A build hash does not imply order.
+        if (shard.build_id !== index.build_id) {
+          if (!refreshed) {
+            await loadIndex(isCurrent);
+            if (isCurrent()) await draw(true);
+          } else {
+            cache.delete(path);
+            const title = assetId || studies.get(currentStudy).name;
+            body('<div class="ti-intro"><h2>' + safe(title) + '</h2></div>' +
+              errorPanel('The study and its dates are from different updates. Retry in a few minutes.', 'index'));
+          }
           return;
         }
         if (shard.schema !== 1 || shard[type] !== id || !shard.rows) throw Error('Incompatible shard');

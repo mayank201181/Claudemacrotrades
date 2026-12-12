@@ -239,10 +239,12 @@ def catalog(index):
 
 
 def view(doc,kind,stem,symbols):
-    extra={'snap':'tenor histories fields','swap':'tenor','term':'group tenors histories','ranks':'tenor cohort'}[kind]
+    extra={'snap':'tenor histories fields','swap':'tenor','term':'group tenors histories rv_basis','ranks':'tenor cohort'}[kind]
     record(doc,HEADER+' columns codec data '+extra,('columns','codec','data'),('columns','data','histories','fields','tenors'))
     columns={'snap':views.SNAP_COLS,'swap':views.SWAP_COLS,'term':views.TERM_COLS,'ranks':views.RANK_COLS}[kind]
     if kind=='term':
+        # Legacy shards lack the marker and remain readable during rollout.
+        if 'rv_basis' in doc:require(doc['rv_basis']=='classic_rv','invalid term RV basis')
         require(doc.get('group')==stem and doc.get('tenors')==list(views.GROUPS[stem]),'invalid term bucket')
     else:
         require(doc.get('tenor')==int(stem.split('_')[0]) and doc['tenor'] in TENORS,'tenor mismatch')

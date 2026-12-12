@@ -68,7 +68,7 @@ def write_views(out:Path,metadata:list[dict],result:dict)->dict:
         write(out/'snap'/f'{t}.json',as_of,SNAP_COLS,snaps[t],tenor=t,histories=HIST,fields=FIELDS)
         write(out/'swap'/f'{t}.json',as_of,SWAP_COLS,swaps[t],tenor=t)
     for name,ts in GROUPS.items():
-        write(out/'term'/(name+'.json'),as_of,TERM_COLS,terms[name],group=name,tenors=ts,histories=HIST)
+        write(out/'term'/(name+'.json'),as_of,TERM_COLS,terms[name],group=name,tenors=ts,histories=HIST,rv_basis="classic_rv")
     ranks=defaultdict(list)
     for r in result['evolving']:
         if r['delta'] is not None and r['delta']!=0:ranks[r['tenor'],r['cohort'],r['metric']].append(r)

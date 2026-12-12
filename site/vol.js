@@ -86,7 +86,7 @@
       if(version){if(cache.size>=18)cache.delete(cache.keys().next().value);cache.set(url,task);}
       try{return await task;}catch(ex){cache.delete(url);throw ex;}
     }
-    const FIELDS={ratio:'ratio',range:'range',iv:'iv',rv:'classic_rv',ivrv:'iv_rv'};
+    const FIELDS={ratio:'ratio',range:'range',iv:'iv',rv:'rv',ivrv:'iv_rv'};
     const otherFields={terminal_abs:'Absolute terminal move',range:'Range',rv:'Outcome RV (annual)',parkinson:'Parkinson RV (annual)',classic_rv:'Close-to-close RV (annual)',iv:'IV (annual)',iv_rv:'IV / close-to-close RV',entry_iv_rv:'Entry IV / close-to-close RV',ratio:'Straddle cost / range (Ratio)',ratio_now:'Range / entry-implied range'};
     const eraLabel={full:'Full','10Y':'10Y','5Y':'5Y', '2Y':'2Y','1Y':'1Y','6M':'6M','3M':'3M'};
     const evNames={range:'Median range',terminal_abs:'Median terminal move',terminal_hit:'Terminal hit',touch_up:'Up touch · 1×',touch_down:'Down touch · 1×',touch_either:'Either touch · 1×',no_touch:'Inside · 1×',touch_up_1_5:'Up touch · 1.5×',touch_down_1_5:'Down touch · 1.5×',touch_either_1_5:'Either touch · 1.5×',no_touch_1_5:'Inside · 1.5×'};
@@ -187,8 +187,12 @@
           return valueFmt(v,j===2?'iv_rv':'rv',uv(r.symbol))+sub('p '+num(p(r),1))+(last?sub(e(printLabel(last))):'');
         },val,{percentile:p,tip:r=>'IV date '+(r.levels[i][3]||'—')+' · RV through '+(r.levels[i][4]||'—')}));
       });});
-      const slopes=[];for(const r of rs)for(const [short,long,metric,value,date,ps] of r.slopes)slopes.push({symbol:r.symbol,structure:TENORS[short]+' − '+TENORS[long],metric:metric.toUpperCase(),value,date,p:ps[hi]});
-      let content=controls(scopeControl(),lookControl())+(state.scope==='fx'?groups():'')+'<h2>'+names[d.group]+' term structure</h2>'+table('term_'+d.group,'Annual IV, outcome RV and IV/RV · own historical percentile',cols,rs)+'<h3>Short minus long slopes</h3>'+table('slope_'+d.group,'Matched-date annual volatility slopes',[assetCol(),descriptor('structure','Tenors',e),descriptor('metric','Measure',e),descriptor('value','Slope',(x,r)=>sizeFmt(x,uv(r.symbol)),undefined,{percentile:r=>r.p}),descriptor('p','Slope %ile',x=>num(x,1),undefined,{percentile:r=>r.p}),descriptor('date','Through',x=>e(x||'—'))],slopes);
+      const hasCloseSlopes=d.rv_basis==='classic_rv',slopes=[];
+      for(const r of rs)for(const [short,long,metric,value,date,ps] of r.slopes){
+        if(metric==='rv'&&!hasCloseSlopes)continue;
+        slopes.push({symbol:r.symbol,structure:TENORS[short]+' − '+TENORS[long],metric:metric.toUpperCase(),value,date,p:ps[hi]});
+      }
+      let content=controls(scopeControl(),lookControl())+(state.scope==='fx'?groups():'')+'<h2>'+names[d.group]+' term structure</h2>'+table('term_'+d.group,'Annual IV, close-to-close RV and IV/RV · own historical percentile',cols,rs)+'<h3>Short minus long slopes</h3>'+(hasCloseSlopes?'':note('Awaiting close-to-close RV slopes in the next publication.'))+table('slope_'+d.group,'Matched-date annual volatility slopes',[assetCol(),descriptor('structure','Tenors',e),descriptor('metric','Measure',e),descriptor('value','Slope',(x,r)=>sizeFmt(x,uv(r.symbol)),undefined,{percentile:r=>r.p}),descriptor('p','Slope %ile',x=>num(x,1),undefined,{percentile:r=>r.p}),descriptor('date','Through',x=>e(x||'—'))],slopes);
       if(d.group==='short'){
         const nine=(idx.cboe||[]).find(x=>x.index==='VIX9D');if(nine)content+='<h3>Native short-date IV</h3>'+stats([['Index','VIX9D'],['Underlying',e(nine.symbol||'SPX')],['Calendar tenor',e(nine.calendar_days)+' days'],['Annual IV',percent(nine.last_iv,2)],['Mark date',e(nine.last_date||'—')],['Full percentile',num(nine.last_percentile,1)]])+note('SPX 9-calendar-day option index. Its native tenor is shown separately from the 5- and 10-session buckets.');
       }

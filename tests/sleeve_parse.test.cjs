@@ -134,3 +134,11 @@ test('D5: no cards, a refused upsert or any problem mails the owner, at most onc
   global.MailApp = { sendEmail: () => { throw new Error('no permission'); } };
   assert.equal(slvSend_(FILE2), true);
 });
+
+test('A57-008: a cancelled card loads as void, never as a pending row the marker could fill', () => {
+  const txt = FILE2.replace('M21 Made-up five · NKY short · resting', 'M21 Made-up five · NKY short · cancelled')
+    .replace('META: resting · opened', 'META: cancelled · opened');
+  assert.notEqual(txt, FILE2);
+  const { cards } = parseSleeveReport_(txt);
+  assert.equal(cards[1].status, 'void');
+});

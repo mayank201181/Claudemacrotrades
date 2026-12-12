@@ -392,7 +392,9 @@
         handleScroll:{mouseWheel:true,pressedMouseMove:true,horzTouchDrag:true,vertTouchDrag:false},
         handleScale:{mouseWheel:true,pinch:true,axisDoubleClickReset:true,axisPressedMouseMove:true}
       });
-      const style = {priceLineVisible:false,lastValueVisible:true,priceFormat:format};
+      // Only the series containing the final close may own the price-axis label.
+      const labelOnPoint = !data.printSessions && !lineMode && !candle(visible.at(-1));
+      const style = {priceLineVisible:false,lastValueVisible:!labelOnPoint,priceFormat:format};
       base = data.printSessions ? chart.addCustomSeries(printSeries(api), {...style, color:color('accent')}) :
         lineMode ? chart.addSeries(api.LineSeries,{...style,lineWidth:2}) :
         chart.addSeries(api.CandlestickSeries,{...style,borderVisible:false});
@@ -403,7 +405,7 @@
       } else base.setData(visible.map(row => lineMode ? {time:row[0], value:row[4]} : candle(row) ?
         {time:row[0],open:row[1],high:row[2],low:row[3],close:row[4]} : {time:row[0]}));
       if (!data.printSessions && !lineMode && !visible.every(candle)) {
-        mixed = chart.addSeries(api.LineSeries,{...style,lineVisible:false,pointMarkersVisible:true,pointMarkersRadius:2,lastValueVisible:false});
+        mixed = chart.addSeries(api.LineSeries,{...style,lineVisible:false,pointMarkersVisible:true,pointMarkersRadius:2,lastValueVisible:labelOnPoint});
         mixed.setData(visible.map(row => candle(row) ? {time:row[0]} : {time:row[0],value:row[4]}));
       }
       studyChart = studies.renderer(chart, api, base, dates, format, catalog, color, cloudFill,
