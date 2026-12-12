@@ -6,7 +6,11 @@
   const GROUPS = ['All', 'FX G10', 'FX Asia/EM', 'Metals', 'Indices', 'Commodities', 'Rates'];
   const FRAMES = {D: 'Daily', W: 'Weekly'};
   const SIDES = {bull: 'Bullish', bear: 'Bearish', neutral: 'Neutral'};
-  const TITLES = {bull: 'Top bullish', bear: 'Top bearish', fresh: 'Most flagged, last 2 bars'};
+  const TITLES = {bull: 'Top bullish', bear: 'Top bearish', fresh: 'Most flagged, latest bars'};
+  // Fresh window in bars (owner's ask, 12 Dec 2026): 1, 2 (the original count) or 3; fresh1/fresh3 come from the
+  // publisher, an older index without them falls back to the 2-bar count.
+  const freshKey = (win) => (win === 2 ? 'fresh' : 'fresh' + win);
+  const freshOf = (vote, win) => vote[freshKey(win)] ?? vote.fresh;
   const DASH = '—';
   const US_CURVE_LEGS = {US2Y10Y: '10Y minus 2Y', US5Y30Y: '30Y minus 5Y', US2Y30Y: '30Y minus 2Y'};
   const HISTORY_NOTES = {
@@ -55,10 +59,10 @@
   // Pegged or tightly managed pairs: left out of every ranking, board and picker (owner, 4 Dec 2026).
   const PEGGED = new Set(['USDTRY', 'USDHKD']);
 
-  function sortBoard(rows, side) {
-    return rows.filter(({vote}) => side === 'fresh' ? vote.fresh > 0 :
+  function sortBoard(rows, side, win = 2) {
+    return rows.filter(({vote}) => side === 'fresh' ? freshOf(vote, win) > 0 :
       (side === 'bull' ? vote.net > 0 : vote.net < 0)).sort((a, b) => {
-      const primary = side === 'fresh' ? b.vote.fresh - a.vote.fresh :
+      const primary = side === 'fresh' ? freshOf(b.vote, win) - freshOf(a.vote, win) :
         (side === 'bull' ? b.vote.net - a.vote.net : a.vote.net - b.vote.net);
       return primary || b.vote.fresh - a.vote.fresh ||
         Math.abs(b.vote.net) - Math.abs(a.vote.net) || compareId(a.asset.id, b.asset.id);
@@ -72,7 +76,7 @@
     el.replaceChildren(host);
     const here = () => el.contains(host) && active();
     const safe = value => esc(String(value ?? ''));
-    let index, studies, assets, currentStudy = '', assetId = '', tf = 'D', group = 'All';
+    let index, studies, assets, currentStudy = '', assetId = '', tf = 'D', group = 'All', freshWin = 2;
     let version = 0, cache = new Map(), restoreRow = '', restoreScroll = 0;
     let disposeChart;
     const expanded = new Set();
@@ -145,16 +149,19 @@
       const rows = index.assets.filter(a => status(a,tf) === 'fresh' && (group === 'All' || a.group === group))
         .map(asset => ({asset, vote:index.confluence[tf][asset.id]})).filter(r => r.vote.available > 0);
       const sections = Object.entries(TITLES).map(([side,title]) => {
-        const leaders = sortBoard(rows, side);
+        const fresh = side === 'fresh', win = fresh ? freshWin : 2;
+        const leaders = sortBoard(rows, side, win);
         const body = leaders.map(({asset,vote}) => {
           const agreeing = (side === 'bull' ? vote.bull_studies : side === 'bear' ? vote.bear_studies : vote.fresh_studies);
-          const names = agreeing.map(id => safe(studies.get(id).name)).join(' · ');
+          const names = fresh && win !== 2 ? '' : agreeing.map(id => safe(studies.get(id).name)).join(' · ');
           return `<tr data-row="${safe(asset.id)}"><th scope="row">${assetLabel(asset,tf)}<small class="ti-class">${safe(asset.group)}</small></th>
-            <td class="ti-net">${signed(vote.net)}</td><td>${vote.bull}</td><td>${vote.bear}</td><td>${vote.fresh}</td><td class="ti-agree">${names || DASH}</td></tr>`;
+            <td class="ti-net">${signed(vote.net)}</td><td>${vote.bull}</td><td>${vote.bear}</td><td>${freshOf(vote, win)}</td><td class="ti-agree">${names || (fresh && win !== 2 ? 'see the 2-bar view for study names' : DASH)}</td></tr>`;
         }).join('');
-        return block(side, title, body ? makeTable('ti-leaders',title,['Asset','Net','Bull','Bear','Fresh',side === 'fresh' ? 'New flags by study (2 bars)' : 'Agreeing studies'],body) : '<p class="ti-empty">No qualifying assets in this selection.</p>');
+        const label = fresh ? `Most flagged, last ${win} bar${win > 1 ? 's' : ''}` : title;
+        const picker = fresh ? `<div class="ti-groups" role="group" aria-label="Fresh window" style="margin:.3rem 0 .5rem">${[1, 2, 3].map(n => `<button type="button" data-fresh="${n}" aria-pressed="${n === win}">${n} bar${n > 1 ? 's' : ''}</button>`).join('')}</div>` : '';
+        return block(side, label, picker + (body ? makeTable('ti-leaders',label,['Asset','Net','Bull','Bear','Fresh',fresh ? `New flags by study (${win} bar${win > 1 ? 's' : ''})` : 'Agreeing studies'],body) : '<p class="ti-empty">No qualifying assets in this selection.</p>'));
       }).join('');
-      return `<div class="ti-intro"><h2>Confluence</h2><p>Bullish families minus bearish families. Each family counts once per side. Fresh counts families with a new flag on the latest two completed bars, including neutral flags; a flag from the bar before drops out once it has reversed.</p></div>
+      return `<div class="ti-intro"><h2>Confluence</h2><p>Bullish families minus bearish families. Each family counts once per side. Fresh counts families with a new flag on the latest completed bars (pick 1, 2 or 3 on the Most flagged board), including neutral flags; a flag from an earlier bar in the window drops out once it has reversed.</p></div>
         ${jumpLinks(Object.entries(TITLES))}${sections}${coverage()}`;
     }
     function studyRows(entries, study, title) {
@@ -328,10 +335,11 @@
       if ('more' in data) {
         if (expanded.has(data.more)) expanded.delete(data.more); else expanded.add(data.more);
       } else if ('group' in data) { group = data.group; expanded.clear(); }
+      else if ('fresh' in data) { freshWin = Number(data.fresh) || 2; }
       else if ('study' in data) { currentStudy = data.study; assetId = ''; expanded.clear(); }
       else if ('frame' in data) { tf = data.frame; assetId = ''; expanded.clear(); }
       else return;
-      const key = ['more','group','study','frame'].find(k => k in data);
+      const key = ['more','group','fresh','study','frame'].find(k => k in data);
       await draw();
       const next = [...host.querySelectorAll('[data-' + key + ']')].find(b => b.dataset[key] === data[key]);
       next?.focus({preventScroll:true});
