@@ -36,6 +36,7 @@
 // BIS download leaves carry NA and is noted in fetch_errors._bis; the TM1.1 shadow has no block.
 import postgres from 'npm:postgres@3.4.4';
 import { type AssetDef, type Bar, type Fetched, type Params, TM1_ASSETS, TM1_PARAMS, computeMonitor } from '../_shared/trend.ts';
+import { sessionNotes } from '../_shared/monitor_lag.ts';
 import { BIS_POLICY_URL, type PolicyRate, computeForecasts, parseBisPolicy } from '../_shared/forecast.ts';
 
 const sql = postgres(Deno.env.get('SUPABASE_DB_URL')!, { max: 1, prepare: false });
@@ -517,12 +518,15 @@ async function run(body: Body, runMs: number) {
     try { m.report += '\n' + computeForecasts(assets, data, m.states, policy, m.meta.run_date).text; }
     catch (e) { errors._forecasts = (e as Error)?.message ?? String(e); }
   }
+  Object.assign(errors, sessionNotes(assets, m.states, m.meta.run_date));
+  const ok = m.meta.status !== 'NO_DATA';
+  if (!ok && !dry) console.error('dash-trend NO_DATA', m.meta.params_version, m.meta.run_date, m.meta.n_ok);
   const summary: Record<string, unknown> = {
-    ok: true, run_date: m.meta.run_date, run_utc: m.meta.run_utc, status: m.meta.status, params_version: m.meta.params_version,
+    ok, run_date: m.meta.run_date, run_utc: m.meta.run_utc, status: m.meta.status, params_version: m.meta.params_version,
     n_assets: m.meta.n_assets, n_ok: m.meta.n_ok, n_stale: m.meta.n_stale, n_suspect: m.meta.n_suspect, n_events: m.meta.n_events,
     as_of: m.meta.as_of, fetch_errors: errors, fetch_ms: fetchMs, replay, dry, stored: false,
   };
-  if (dry) return { ...summary, report: m.report, ms: Date.now() - t0 };
+  if (dry || !ok) return { ...summary, report: m.report, ms: Date.now() - t0 };
 
   // ---------- writes ----------
   const fin = (x: unknown) => (typeof x === 'number' && Number.isFinite(x) ? x : null);
@@ -624,13 +628,16 @@ async function runShadow(body: Body, runMs: number) {
   });
   const fetchMs = Date.now() - t0;
   const m = computeMonitor(assets, data, params, { run_utc: new Date(runMs).toISOString() });
+  Object.assign(errors, sessionNotes(assets, m.states, m.meta.run_date));
+  const ok = m.meta.status !== 'NO_DATA';
+  if (!ok && !dry) console.error('dash-trend NO_DATA', m.meta.params_version, m.meta.run_date, m.meta.n_ok);
   const summary: Record<string, unknown> = {
-    ok: true, shadow: params.params_version, run_date: m.meta.run_date, run_utc: m.meta.run_utc, status: m.meta.status,
+    ok, shadow: params.params_version, run_date: m.meta.run_date, run_utc: m.meta.run_utc, status: m.meta.status,
     n_assets: m.meta.n_assets, n_ok: m.meta.n_ok, n_stale: m.meta.n_stale, n_suspect: m.meta.n_suspect, n_events: m.meta.n_events,
     as_of: m.meta.as_of, fetch_errors: errors, fetch_ms: fetchMs, dry, stored: false,
   };
   if (body.diag) summary.splice = splice;
-  if (dry) return { ...summary, report: m.report, ms: Date.now() - t0 };
+  if (dry || !ok) return { ...summary, report: m.report, ms: Date.now() - t0 };
 
   const fin = (x: unknown) => (typeof x === 'number' && Number.isFinite(x) ? x : null);
   const ordOf = new Map(TM1_ASSETS.map((a, i) => [a.asset_id, i]));
