@@ -37,7 +37,7 @@ def audit(path):
     sections = ('rates', 'risk', 'sell_america', 'cftc', 'regime')
     fields(dollar, sections, ('rates', 'risk', 'regime'), sections)
     for row in bounded_list(dollar['rates'], 2):
-        fields(row, 'ccy diff_bp as_of chg_1d chg_1w chg_1m pct_1y usd_1m rate_model_1m '
+        fields(row, 'ccy diff_bp as_of fit_to chg_1d chg_1w chg_1m pct_1y usd_1m rate_model_1m '
                     'corr120 pair source us_last other_last us_2y other_2y spread_pct_spark',
                ('ccy', 'as_of', 'spread_pct_spark'), ('spread_pct_spark',))
         spark(row['spread_pct_spark'], 0, 100)
