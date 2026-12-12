@@ -1579,6 +1579,9 @@ a compliance view). Details in `docs/history.md`.
     Romano-Wolf, SPA, IS 2000-14 / OOS 2015+; Duet's version replicated separately if he pastes it; no PRs.
     Prompts: `astra_tasks/A57_dashboard_code_audit_dec2026.md`, `astra_tasks/A58_trend_momentum_states.md` (also in
     project files). Verify both zips when they land (astra_A57_dashboard_code_audit.zip, astra_A58_trend_momentum.zip).
+    PASTED 12 Dec ~08:20 SGT by Claude (Mac built-in browser, Work mode, GPT-6.3 Astra Ultra, text verified by sha256):
+    A57 https://chatgpt.com/c/6b1c919a-8464-83ec-909a-4391f0e2a38c, A58 https://chatgpt.com/c/6b1c922e-ab04-83ec-afc7-65c9666da259.
+    If he gets Duet's output, paste it into the A58 chat as a follow-up.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
