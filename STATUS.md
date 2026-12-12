@@ -1628,6 +1628,8 @@ a compliance view). Details in `docs/history.md`.
     change score), class chips, and a "What to notice" top 20 by fresh changes over 1/2/3 sessions, above TM1;
     `desk-jobs-trigger.yml` now also dispatches `trendlabels.yml` (06:07 SGT push), as GitHub crons fire late.
     Technicals "Most flagged" board: 1 / 2 / 3-bar picker (publisher adds `fresh1`, `fresh3` beside the 2-bar `fresh`).
+    12 Dec evening (his ask): columns now Primary "20/100", Short "5/35", Mom, Read, Δ; MA lengths unchanged.
+    His question "short 5/20 instead?" is open and waits on his decision (no change made).
 56. **CFTC tab in the app (12 Dec; owner's ask, thread "Add CFTC positioning tab to dashboard").** Reused the CFTC
     Positioning Monitor (public repo `Cftcclaude`, artifact 5F2S1yuUKqoDTPYca91xn8, its refresh task
     `trig_0112AstLD6EnpvsiLHoqYEge` left running): same CFTC codes, numbers match its data branch exactly (EUR, UST10,

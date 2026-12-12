@@ -175,9 +175,9 @@
         const tip = `${r.read}. Up = ${r.up_means}. Last bar ${r.last_date}${r.sessions_behind ? ` (${r.sessions_behind} session behind)` : ''}. ${r.source}. MA5−MA35 ${fnum(r.spread_atr, 2)} ATR (flip ±${r.band_atr}). TM1: ${t?.state || 'NA'}.${x.c[2].out.length ? ' Last 3 sessions: ' + x.c[2].out.join('; ') : ''}`;
         const chg = () => `<td class="num tl-chg">${x.c[tl.win - 1].score || ''}</td>`;
         return `<tr class="${r.stale ? 'tl-stale' : ''}" title="${esc(tip)}"><td><b>${esc(r.asset)}</b>${r.sessions_behind ? '<span class="tr-mark">*</span>' : ''}</td>
+          <td>${arr(x.p)}</td>
           <td>${arr(x.s)}<span class="muted"> ${esc(String(r.short_days))}d</span></td>
           <td class="${x.mom === 'Turned' ? 'tl-fading' : x.mom === 'Softening' ? 'tl-pull' : ''}">${esc(x.mom)}</td>
-          <td>${arr(x.p)}</td>
           <td class="tl-tag ${x.read === 'Counter fading' ? 'tl-fading' : x.read.startsWith('Pullback') ? 'tl-pull' : x.read.startsWith('Counter') ? 'tl-run' : ''}">${esc(x.read)}</td>
           ${chg()}</tr>`;
       }).join('');
@@ -195,11 +195,11 @@
           <ol class="tl-rev">${notice}</ol></div>
         <div class="tl-seg" style="margin:0 0 6px">${TL_CLASS.map(([c, nm]) => `<button class="ghost small${tl.cls === c ? ' tl-on' : ''}" data-c="${c}">${nm}</button>`).join('')}</div>
         <div class="tablewrap"><table class="grid tl-grid"><thead><tr>
-          ${th('asset', 'Asset', 'sort by name')}${th('short', 'Short', 'MA5 vs MA35 with ATR buffer; days in state')}${th('mom', 'Mom', 'momentum vs the short trend: With, Softening (below MA5 band), Turned (beyond the prior 5-day low/high)')}
-          ${th('primary', 'Prim', 'primary trend, MA20 vs MA100')}${th('read', 'Read', 'read tag; hover a row for the full text')}
+          ${th('asset', 'Asset', 'sort by name')}${th('primary', '20/100', 'primary trend: MA20 vs MA100')}${th('short', '5/35', 'short trend: MA5 vs MA35 with ATR buffer; days in state')}
+          ${th('mom', 'Mom', 'momentum vs the short trend: With, Softening (below MA5 band), Turned (beyond the prior 5-day low/high)')}${th('read', 'Read', 'read tag; hover a row for the full text')}
           ${th('chg', 'Δ' + tl.win + 'd', 'change score over the window picked above (1d, 2d, 3d)')}
         </tr></thead><tbody>${body}</tbody></table></div>
-        <p class="note">Tap a header to sort (again to reverse); the 1d/2d/3d buttons set the Δ window for both the list and the table. Rates are yields (▲ = yields up); USDxxx ▲ = USD up. Change score: short flip 3, primary flip 2, momentum turned 2, softening 1, back with trend 1, +3 if now "counter fading". Greyed rows with * are behind the latest session. Hover or long-press a row for the full read, source and TM1 state. <a href="https://claude.ai/artifact/CLMHW2Z7NeV8gvwjax3wr3" target="_blank" rel="noopener">Spec</a>.</p>`;
+        <p class="note">Tap a header to sort (again to reverse); the 1d/2d/3d buttons set the Δ window for both the list and the table. Rates are yields (▲ = yields up); USDxxx ▲ = USD up. 20/100 = primary trend (MA20 vs MA100); 5/35 = short trend (MA5 vs MA35), with days in state. Δ score = what changed inside the window, summed: 5/35 flip 3, 20/100 flip 2, momentum turned 2, softening 1, back with trend 1, +3 if it now reads "counter fading"; 0 = nothing changed. The "What to notice" list names each change. Greyed rows with * are behind the latest session. Hover or long-press a row for the full read, source and TM1 state. <a href="https://claude.ai/artifact/CLMHW2Z7NeV8gvwjax3wr3" target="_blank" rel="noopener">Spec</a>.</p>`;
       box.querySelectorAll('th.tl-th').forEach((e) => (e.onclick = () => {
         const k2 = e.dataset.k;
         if (tl.sort === k2) tl.dir = -tl.dir; else { tl.sort = k2; tl.dir = k2 === 'asset' || k2 === 'mom' || k2 === 'read' ? 1 : -1; }
