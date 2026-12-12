@@ -6,7 +6,7 @@ verified) goes at the top of `docs/history.md`, one paragraph per event, and her
 tables or lists below. Before a session ends, merge its STATUS change; a STATUS pull request left open is how this
 file went stale between 8 Oct and 10 Nov 2026.
 
-_Last updated: 2026-12-11, midday (WEEKLY DESK STUDY: AMFX-style tested idea every Sunday 16:43 SGT, task `trig_01VbBcUNT3bY82kWiZwskZCw`, `docs/desk_study.md`; owner's card yes 11 Dec; Open items 53). Earlier: 2026-12-11 (05:15 DESK JOBS PUSH ROUTE: the classifier blocks a Claude task's direct workflow_dispatch, so the task now pushes to branch `desk-jobs-trigger` and `desk-jobs-trigger.yml` dispatches the three jobs; owner's yes 11 Dec). Earlier: 2026-12-10, morning (RSI DIP-BUY RULES: Astra A56 prompt written, native-exit retest of Triple RSI / RSI(2) that A49 tested only under a fixed payoff; verified: thin, real long-dip timing effect in indices, published rules WATCH only, no rule; Open items 52). Earlier: 2026-12-09, evening (WHOLE-DESK REVIEW before the January restart, read-only: 25 ranked findings await the owner's yes or no; Open items 0c). Earlier: 2026-12-09 (GITHUB ACTIONS QUOTA: December free minutes spent on 8 Dec by one-off sitcom renders; Pipeline Neon and its accuracy gate failed at start on 9 Dec; owner set the Actions budget to $50, both rerun and delivered; this repo is public and unaffected; docs/history.md). Earlier entries: `docs/history.md`. Scheduled tasks, rules and edge-function versions were read from the live systems on 9 Dec 2026._
+_Last updated: 2026-12-12 (ASTRA 6.3 ULTRA: A57 dashboard code audit and A58 trend + momentum study prompts, Open items 54). Earlier: 2026-12-11, midday (WEEKLY DESK STUDY: AMFX-style tested idea every Sunday 16:43 SGT, task `trig_01VbBcUNT3bY82kWiZwskZCw`, `docs/desk_study.md`; owner's card yes 11 Dec; Open items 53). Earlier: 2026-12-11 (05:15 DESK JOBS PUSH ROUTE: the classifier blocks a Claude task's direct workflow_dispatch, so the task now pushes to branch `desk-jobs-trigger` and `desk-jobs-trigger.yml` dispatches the three jobs; owner's yes 11 Dec). Earlier: 2026-12-10, morning (RSI DIP-BUY RULES: Astra A56 prompt written, native-exit retest of Triple RSI / RSI(2) that A49 tested only under a fixed payoff; verified: thin, real long-dip timing effect in indices, published rules WATCH only, no rule; Open items 52). Earlier: 2026-12-09, evening (WHOLE-DESK REVIEW before the January restart, read-only: 25 ranked findings await the owner's yes or no; Open items 0c). Earlier: 2026-12-09 (GITHUB ACTIONS QUOTA: December free minutes spent on 8 Dec by one-off sitcom renders; Pipeline Neon and its accuracy gate failed at start on 9 Dec; owner set the Actions budget to $50, both rerun and delivered; this repo is public and unaffected; docs/history.md). Earlier entries: `docs/history.md`. Scheduled tasks, rules and edge-function versions were read from the live systems on 9 Dec 2026._
 
 ## Where things are
 
@@ -1570,6 +1570,18 @@ a compliance view). Details in `docs/history.md`.
     same afternoon on his words (analogs, others' studies, what accelerates/exhausts/turns/breaks; no weekly
     compulsion): task `trig_0146pwxQhowGrQJZpm2xk5Se` Sun 16:43 SGT (first version off), scripts `scripts/desk_study/`, design `docs/desk_study.md`.
     Check the first email on Sun 13 Dec. He can queue a study by emailing himself "STUDY: ...".
+54. **Astra 6.3 Ultra: A57 dashboard code audit and A58 trend + momentum study (12 Dec; owner's ask, thread "Draft Astra audit and trend-momentum prompts").**
+    A57: whole-codebase audit at main 3a6d562, weighted to the ~210 commits since A16's ccee59a; skips A14/A16/A48 and
+    the 9 Dec review fixes; timeliness ("stale by N days") traced per tab and per freshness.json; DRAFT PRs only on
+    astra/a57-* branches, no merge, no live SQL, no logins. A58: fast MA trend state (his 5/35 headline, f 2-20 x s
+    10-60, SMA/EMA) x momentum state (close vs fast MA, vs prior w-day low/high) -> next 1-10 days; USD pairs and G10
+    crosses as quoted and dollar-stripped, indices, 2Y/10Y yields, commodities; six pre-registered regimes; placebo,
+    Romano-Wolf, SPA, IS 2000-14 / OOS 2015+; Duet's version replicated separately if he pastes it; no PRs.
+    Prompts: `astra_tasks/A57_dashboard_code_audit_dec2026.md`, `astra_tasks/A58_trend_momentum_states.md` (also in
+    project files). Verify both zips when they land (astra_A57_dashboard_code_audit.zip, astra_A58_trend_momentum.zip).
+    PASTED 12 Dec ~08:20 SGT by Claude (Mac built-in browser, Work mode, GPT-6.3 Astra Ultra, text verified by sha256):
+    A57 https://chatgpt.com/c/6b1c919a-8464-83ec-909a-4391f0e2a38c, A58 https://chatgpt.com/c/6b1c922e-ab04-83ec-afc7-65c9666da259.
+    If he gets Duet's output, paste it into the A58 chat as a follow-up.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
