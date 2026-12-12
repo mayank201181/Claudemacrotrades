@@ -208,8 +208,14 @@ async function writeGeminiBook(sql: Db, d: string, sentAt: string, sections: { t
   }
   if (!newer) return `gemini book ${stamp}: older than ${held.updated}, ${trades.length} trades added if new${warn}`;
   const dropped = trades.length ? await sql`update dash.trades t set status = 'closed-view', closed = ${d}, exit_reason = 'view',
-      result_r = (select lm.r from dash.live_marks lm where lm.model = t.model and lm.pid = t.pid),
-      meta = t.meta || '{"exit_note": "dropped from the Gemini book; closed at our last mark", "close_basis": "dropped from the Gemini book; our last mark"}'::jsonb, updated_at = now()
+      -- A57-003: only a mark taken within 2 days before the edition counts; an older one leaves R unknown.
+      result_r = (select lm.r from dash.live_marks lm where lm.model = t.model and lm.pid = t.pid
+        and lm.as_of >= (${d}::date - 2)::timestamptz and lm.as_of < (${d}::date + 1)::timestamptz),
+      meta = t.meta || '{"exit_note": "dropped from the Gemini book; closed at our last mark", "close_basis": "dropped from the Gemini book; our last mark"}'::jsonb
+        || jsonb_build_object('close_mark_as_of', (select lm.as_of from dash.live_marks lm where lm.model = t.model and lm.pid = t.pid),
+             'close_mark_stale', not exists (select 1 from dash.live_marks lm where lm.model = t.model and lm.pid = t.pid
+               and lm.as_of >= (${d}::date - 2)::timestamptz and lm.as_of < (${d}::date + 1)::timestamptz)),
+      updated_at = now()
     where t.model = 'gemini' and t.status = 'open' and coalesce(t.meta->>'last_listed', t.first_seen::text) < (${d}::date - 3)::text
     returning t.pid` : [];
   // A resting order the book stops listing was never a position: void, with no result.

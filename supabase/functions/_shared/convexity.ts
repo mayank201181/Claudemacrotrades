@@ -386,15 +386,14 @@ export function markConvexity(c: ConvexCard, hourly: Bar[], daily: Bar[], fillTs
     }
   }
 
-  // Settlement once the cut has passed: FX on the live hourly bar ending at the cut (else the last live bar
-  // before it, once Yahoo has had 2h to print the cut bar); otherwise the daily close dated the cut.
+  // Settlement once the cut has passed: FX only on the live hourly bar ending at the cut (A57-004: an earlier
+  // bar never settles a digital; through a data gap the twin stays unsettled); otherwise the daily close dated the cut.
   if (now >= c.cut) {
     let sp: number | null = null;
     if (c.fx) {
       const before = hourly.filter((b) => b.live && b.ts + HOUR <= c.cut);
       const at = before.find((b) => b.ts === c.cut - HOUR);
       if (at) sp = at.c;
-      else if (now >= c.cut + 2 * HOUR && before.length) sp = before[before.length - 1].c;
     } else {
       const on = daily.find((b) => barDate(b) === cutD);
       if (on) sp = on.c;

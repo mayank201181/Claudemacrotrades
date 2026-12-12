@@ -220,8 +220,12 @@ export function twinCard(proxy: string, line: string, direction: number, notes: 
   const wc = rr == null ? iv : iv + bf + rr / 2, wp = rr == null ? iv : iv + bf - rr / 2;
   if (!(Math.min(wc, wp) >= iv / 4)) return `rr ${kv.rr} against iv ${kv.iv}`;
   const perSession = (annualPct: number) => annualPct / 100 / Math.sqrt(252);
-  const cy = head(kv.carry); // "carry -" is not a rate: the forward drift is a term of the twin
-  if (cy == null || !(Math.abs(cy) <= 25)) return `carry ${kv.carry}`;
+  // "carry -" is not a rate: the forward drift is a term of the twin. A57-006: the number must carry its unit,
+  // % a year or bp (converted); a bare or other-unit number is refused, never read as a percentage.
+  const cm = (kv.carry ?? '').trim().match(/^([+\-−–]?(?:\d+(?:\.\d*)?|\.\d+))\s*(%|bps?\b)/i);
+  const cv = cm ? num(cm[1]) : null;
+  const cy = cv == null ? null : /^bp/i.test(cm![2]) ? cv / 100 : cv;
+  if (cy == null || !(Math.abs(cy) <= 25)) return `carry ${kv.carry} (needs a unit: % a year or bp)`;
   // A touch or a digital pays in a currency the line must name; a spread has no payout currency.
   if (!spread && kv.pay == null) return 'pay missing';
   const pay = ((kv.pay ?? '-').trim().toUpperCase().match(/^(?:[A-Z]{3}|-)(?=\s|$)/) ?? ['?'])[0];

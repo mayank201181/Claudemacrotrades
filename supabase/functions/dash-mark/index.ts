@@ -118,7 +118,7 @@ Deno.serve(async (req) => {
     if (!dry) await sql`delete from dash.live_marks v where not exists (select 1 from dash.trades t where t.model = v.model and t.pid = v.pid
       and (t.status = 'open' or (t.tclass = 'convexity' and v.paid is not null)))`;
     // References computed by the current method (ref_v = 4) are frozen; older ones are recomputed once.
-    const known = new Map((await sql`select model, d::text d, idea, ref, ref_d::text ref_d from dash.idea_outcomes where ref_v = 4`).map((r) => [`${r.model}|${r.d}|${r.idea}`, r]));
+    const known = new Map((await sql`select model, d::text d, idea, proxy, ref, ref_d::text ref_d from dash.idea_outcomes where ref_v = 4`).map((r) => [`${r.model}|${r.d}|${r.idea}`, r]));
     const ideas = await sql`select model, d::text d, idea, proxy, direction from dash.tested
       where proxy is not null and direction is not null and d >= current_date - 120`;
     // Twins still running: the card is open, or closed with its twin not yet touched, settled or closed with it.
@@ -148,8 +148,13 @@ Deno.serve(async (req) => {
       const ft = parseFill(t.filled);
       if (t.tclass !== 'convexity' && ft != null && ft < old) for (const l of legs(t.proxy).legs) longHourly.add(l);
     }
+    // A57-007: a stored reference belongs to its instrument; an idea whose proxy changed is dealt again.
+    const keptRef = (i: { model: string; d: string; idea: string; proxy: string }) => {
+      const p = known.get(`${i.model}|${i.d}|${i.idea}`);
+      return p?.ref != null && String(p.proxy ?? '').trim().toUpperCase() === String(i.proxy ?? '').trim().toUpperCase() ? p : undefined;
+    };
     for (const i of ideas) {
-      if (known.get(`${i.model}|${i.d}|${i.idea}`)?.ref != null) continue;
+      if (keptRef(i)) continue;
       if (Date.parse(i.d + 'T00:00:00Z') < old) for (const l of legs(i.proxy).legs) longHourly.add(l);
     }
     const hourly = new Map<string, Bar[]>(), daily = new Map<string, Bar[]>(), hourlyRaw = new Map<string, Bar[]>();
@@ -302,7 +307,7 @@ Deno.serve(async (req) => {
       if (!atr) continue;
       // Once set, the reference never moves. Only a reference dealt on hourly bars is set: with no hourly
       // history (a failed download) the idea waits for the next run (EDGE-013), never the prior daily close.
-      const prev = known.get(`${i.model}|${i.d}|${i.idea}`);
+      const prev = keptRef(i);
       const h = prev?.ref != null ? [] : series(i.proxy, false); // A16 CPU-01: a frozen reference needs no hourly join
       let ref: number | null = null, refD: string | null = null;
       if (prev?.ref != null) { ref = Number(prev.ref); refD = prev.ref_d; }
