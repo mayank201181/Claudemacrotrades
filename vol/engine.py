@@ -426,7 +426,7 @@ def _slopes(outcomes_by_t,ivbooks,cut,known_on):
         for k in ("rv","iv"):
             def series(t):
                 if k=="rv":
-                    o=outcomes_by_t[t];return o["end"],o["rv"]
+                    o=outcomes_by_t[t];return o["end"],o["classic_rv"]
                 av,qd,v,_=ivbooks[t];ok=av<=known_on
                 return qd[ok],v[ok]
             ds,vs=series(short);dl,vl=series(long)
@@ -468,6 +468,9 @@ def _carried(symbol):
     if prior.get("as_of","")>iso(CTX["asof"]) or not prior.get("date"):return None
     if prior["date"]>iso(min(CTX["known"],day(CTX["clock"]))):return None
     prior.pop("build_id",None)
+    # Prior publications may use terminal RV for slopes. Only a fresh rebuild
+    # can restore matched histories and their close-to-close RV percentiles.
+    prior["slopes"]=[s for s in prior.get("slopes",[]) if s["metric"]!="rv"]
     prior["statistics_as_of"]=prior.get("statistics_as_of") or prior["as_of"]
     prior.update(as_of=iso(CTX["asof"]),stale=True,status="carried")
     top=dict(symbol=symbol,unit=prior["unit"],date=prior["date"],stale=True,status="carried",tenors={})

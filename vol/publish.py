@@ -64,7 +64,7 @@ def brief_and_coverage(out, metadata, result, as_of, previous=None):
                 p,n=info['p'],info['n']
                 if cur.get(field) is None or p is None or n<1: continue
                 # Ranking IV/RV combines two marks. Preserve their dates in the reading.
-                label=f"{cur['iv']:.2f}% IV" if field=='iv' else f"{cur['iv_rv']:.2f}× IV / terminal RV"
+                label=f"{cur['iv']:.2f}% IV" if field=='iv' else f"{cur['iv_rv']:.2f}× IV / close-to-close RV"
                 close_date=cur['iv_date'] if field=='iv' else cur['end']
                 base=f"{symbol} {MATURITY[t]} {label} ranks at the {p:.1f} percentile over {n:,} prior observations."
                 if field=='iv_rv' and cur['iv_date']!=close_date:

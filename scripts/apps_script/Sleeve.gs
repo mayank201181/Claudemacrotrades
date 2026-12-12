@@ -22,7 +22,7 @@ const SLV_YAHOO = {
   EURJPY: 'EURJPY=X', AUDJPY: 'AUDJPY=X', UST5Y: '^FVX', UST10Y: '^TNX', UST30Y: '^TYX',
   WTI: 'USO', BRENT: 'BNO', NATGAS: 'UNG', GOLD: 'GLD', SILVER: 'SLV', COPPER: 'CPER',
   SPX: '^GSPC', NDX: '^NDX', SX5E: '^STOXX50E', NKY: '^N225', HSI: '^HSI', HSCEI: '^HSCE', KOSPI: '^KS11',
-  TWSE: '^TWII', AS51: '^AXJO', NIFTY: '^NSEI', CSI300: '000300.SS',
+  TWSE: '^TWII', AS51: '^AXJO', NIFTY: '^NSEI', CSI300: '510300.SS', // A57-010: the sleeve prices CSI300 from dash.trend_px, which holds the 510300.SS ETF (migration 012)
 };
 
 function slvNum_(s) {
@@ -77,8 +77,10 @@ function parseSleeveReport_(text) {
       || l.match(/^(M\d{2,})\s+(.+)\s+·\s+([^·]*\S)\s*$/);
     if (h) {
       const title = h[2].trim();
-      // The FIRST long/short word is the card's side ("long gold, short dollar hedge" is long; it read as short).
-      const dirs = title.match(/\b(long|short)\b/gi) || [];
+      // Prefer the final structured proxy and side ("... · SPX long"); older free-text headers keep the FIRST
+      // long/short word ("long gold, short dollar hedge" is long). A57-005: "Short squeeze ... · SPX long" read short.
+      const explicit = title.match(/(?:^|·)\s*[A-Z0-9_]+\s+(long|short)(?:\s*\(yield (?:up|down)\))?\s*$/i);
+      const dirs = explicit ? [explicit[1]] : title.match(/\b(long|short)\b/gi) || [];
       card = { pid: h[1], title: title, header_status: h[3], direction: dirs.length ? (dirs[0].toLowerCase() === 'long' ? 1 : -1) : null, text: {} };
       cards.push(card);
       return;
@@ -99,9 +101,11 @@ function parseSleeveReport_(text) {
     const rawStatus = String(parts[0] || c.header_status || '').trim();
     let status = slvStatus_(rawStatus), statusRaw = null;
     if (!(status === 'open' || status === 'pending' || status === 'void' || (status && status.indexOf('closed-') === 0))) {
+      // A57-008: the hourly marker fills pending rows, so only a word that means a resting order loads as pending;
+      // cancelled, withdrawn and any other unknown word load as void (never filled) and are flagged for review.
       statusRaw = rawStatus || null;
-      status = 'pending';
-      problems.push(c.pid + ': status "' + rawStatus + '" is not open, pending, void or closed; loaded as pending');
+      status = /^(resting|limit|working|waiting)\b/i.test(rawStatus) ? 'pending' : 'void';
+      problems.push(c.pid + ': status "' + rawStatus + '" is not open, pending, void or closed; loaded as ' + status + (status === 'void' ? ' (never filled)' : ''));
     }
     // A yield card: the stored direction is the side of the YIELD, because the hourly marker reads a yield series
     // (^TNX and the like) and scores direction x (yield - entry). "long (yield up)" is +1 and gains when the yield

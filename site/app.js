@@ -551,18 +551,30 @@
       if (!st || st > D) continue;
       const marks = (t.marks || []).filter((m) => d10(m.d) <= D);
       const end = endOf(t);
-      if (isFinal(t) && end && end <= D) { trades.push({ ...t, marks, live: isConvex(t) ? t.live : null }); continue; }
+      const log = (t.log || []).filter((l) => l.d && d10(l.d) <= D);
+      // The RPC has one current twin, without a daily version history. Keep the proposal only.
+      const meta = { ...t.meta };
+      for (const k of Object.keys(meta)) if (k.startsWith('twin_')) delete meta[k];
+      const view = { ...t, marks, log, meta, live: null };
+      if (isFinal(t) && end && end <= D) { trades.push(view); continue; }
       const filled = d10(t.filled) && d10(t.filled) <= D;
-      trades.push({ ...t, marks, status: filled ? 'open' : 'pending', closed: null, result_r: null, exit_reason: null, live: null, asofOpen: true });
+      trades.push({ ...view, status: filled ? 'open' : 'pending', filled: filled ? t.filled : null,
+        entry: !filled && t.filled ? null : t.entry, closed: null, result_r: null, exit_reason: null, asofOpen: true });
     }
-    return { ...data, trades, tested: (data.tested || []).filter((x) => d10(x.d) <= D), book: null, asof: D };
+    const tested = (data.tested || []).filter((x) => d10(x.d) <= D).map((x) => {
+      if (!x.outcome || (x.outcome.last_d && d10(x.outcome.last_d) <= D && (!x.outcome.ref_d || d10(x.outcome.ref_d) <= D))) return x;
+      return { ...x, outcome: null, outcomeHidden: true };
+    });
+    return { ...data, trades, tested, book: null, asof: D };
   }
 
   const isClosed = (t) => /^closed/.test(t.status || '');
   const curR = (t) => {
     if (isClosed(t)) return n(t.result_r);
     if (t.status !== 'open') return null; // pending, missed, void, vetoed carry no R
-    if (t.live?.r != null) return n(t.live.r);
+    if (t.live?.r != null && Number.isFinite(Number(t.live.r)) && Number.isFinite(Date.parse(t.live.as_of))) return n(t.live.r);
+    // Only a historical view or the weekly sleeve can use a book mark.
+    if (!t.asofOpen && t.tclass !== 'macro') return null;
     return t.marks?.length ? n(t.marks[t.marks.length - 1].r) : null;
   };
 
@@ -804,14 +816,14 @@
           <td class="num ${cls(r)}">${rCell(t, r)}</td>
         </tr>${isOpen ? `<tr class="detail"><td colspan="11">${tradeDetail(t)}</td></tr>` : ''}`;
     }).join('');
-    const asofNote = data.asof ? `<div class="card asof-note"><b>Book as it stood on ${dayLabel(data.asof)}</b> <span class="muted small">· rebuilt from each card's opened, filled and closed dates and the daily marks up to that day; open R is the last daily mark on or before it. Pick "latest" above to return.</span></div>` : '';
+    const asofNote = data.asof ? `<div class="card asof-note"><b>Book as it stood on ${dayLabel(data.asof)}</b> <span class="muted small">· rebuilt from each card's opened, filled and closed dates and the daily marks up to that day; open R is the last daily mark on or before it. Twin valuations are unavailable here. Rolled levels and card text may reflect later edits. Pick "latest" above to return.</span></div>` : '';
     $('#tradesBody').innerHTML = `${asofNote}${chips}${trades.length ? '' : '<div class="card empty">No trades in this group.</div>'}<div class="tablewrap" ${trades.length ? '' : 'hidden'}><table class="grid"><thead><tr>
       <th>P</th><th>Trade</th><th>Status</th><th class="hide-sm">Opened</th><th>Entry</th><th>Stop</th><th>Target</th><th class="hide-sm">R:R</th><th class="hide-sm">p / EV</th><th>Mark</th><th>R</th>
       </tr></thead><tbody>${rows}</tbody></table></div>
       ${state.model === 'gemini' ? '<p class="note">Gemini book (Pxx tactical, Sxx 3-month structural), lifted from the Carbon edition each morning. Open trades: Gemini\'s levels (forwards and NDFs shifted to spot by the card\'s spot ref), R marked hourly with our own prices, not Gemini\'s. Closed P01-P18, S01 and S05: R as Gemini booked them. A trade the book stops listing for three days is closed at our last mark.</p>' : ''}
       ${all.some((t) => t.tclass === 'macro') ? '<p class="note">Durable (Mnn): the three-month sleeve, carded by the Sunday task from the fundamentals base and loaded each week from its Drive file. Stop and target are judged on daily closes; R is the hourly mark where a Yahoo price exists, else the sleeve\'s own weekly mark. Never in the daily book\'s totals.</p>' : ''}
       <p class="note">Levels are exactly as carded and never edited except by a logged roll. R on open trades is the latest hourly mark; the book's official exits use daily closes (trade_book_spec), so an intraday touch is flagged, not booked.${anyCx ? ' · convexity: 1R = premium, R = model value' : ''}</p>`;
-    bindRows();
+    bindRows(data);
     document.querySelectorAll('#tfilterSeg button').forEach((b) => (b.onclick = () => { state.tfilter = b.dataset.f; store('tfilter', state.tfilter); state.open.clear(); renderEntered(data); }));
   }
 
@@ -967,11 +979,12 @@
         <td class="num ${cls(o?.ret_last)}">${o?.ret_last != null ? fmt(o.ret_last) : '—'}</td>
       </tr>${isOpen ? `<tr class="detail"><td colspan="9">${ideaDetail(x)}</td></tr>` : ''}`);
     }
-    $('#tradesBody').innerHTML = gateAudit(tested) + `<div class="tablewrap"><table class="grid"><thead><tr>
+    const note = data.asof ? '<p class="note">Historical view. Results with no snapshot for this date are omitted.</p>' : '';
+    $('#tradesBody').innerHTML = note + gateAudit(tested) + `<div class="tablewrap"><table class="grid"><thead><tr>
       <th>Idea & reason not carded</th><th class="hide-sm">Proxy</th><th class="hide-sm">Dir</th><th>R:R</th><th class="hide-sm">p vs p0</th><th>EV</th><th>Verdict</th><th title="Move in the idea's direction 5 sessions later, in ATR(20) units">+5d ATR</th><th title="Move in the idea's direction to the latest daily close, in ATR(20) units">To date</th>
       </tr></thead><tbody>${out.join('')}</tbody></table></div>
       <p class="note">Gate: EV = p·r/r − (1−p) > 0 since 9 Oct 2026 (it was +0.3R; a card between 0 and +0.3R is tagged thin edge and scored apart), no r/r floor since 8 Oct. Fail codes (trade_book_spec, the first letter failed): (a) no priceable proxy · (b) stop/target without meaning · (c) expectancy · (d) no catalyst · (e) already priced, or a washout whose crowding is price only · (f) caps and (g) vetoed, both retired 8 Oct 2026. Outcome columns are shadow-tracked by the hourly job from the first price a reader could deal at after the digest (the last live hourly close before 08:00 SGT, or the next open if the market was shut); they are not trades.</p>`;
-    bindRows();
+    bindRows(data);
   }
 
   // The gate is on EV, not on p: EV = p·rr − (1−p) > 0 since 9 Oct 2026 (+0.3R before). Solved for p at the
@@ -997,15 +1010,15 @@
       <div>Reason</div><div>${esc(x.reason || '—')}</div>
       ${g ? `<div>Why not entered</div><div>${esc(g)}</div>` : ''}
       <div>Source</div><div>${x.source === 'ledger' ? 'trade_book_current ledger (complete list)' : 'digest email (printed lines)'}</div>
-      ${o ? ref : '<div>Outcome</div><div class="muted">not priced (no proxy or direction)</div>'}
+      ${o ? ref : x.outcomeHidden ? '<div>Outcome</div><div class="muted">no snapshot for this date</div>' : '<div>Outcome</div><div class="muted">not priced (no proxy or direction)</div>'}
     </div>`;
   }
 
-  function bindRows() {
+  function bindRows(data) {
     document.querySelectorAll('#tradesBody tr.click').forEach((tr) => (tr.onclick = (e) => {
       if (e.target.closest('a')) return;
       const id = tr.dataset.id; state.open.has(id) ? state.open.delete(id) : state.open.add(id);
-      state.sub === 'entered' ? renderEntered(state.trades[state.model]) : renderTested(state.trades[state.model]);
+      state.sub === 'entered' ? renderEntered(data) : renderTested(data);
     }));
   }
 

@@ -33,6 +33,17 @@ await w.MacroDeskVol.render(main,deps);await ready();assert.equal(main.querySele
 assert.ok(main.textContent.includes('NY desk date '+index.as_of));assert.deepEqual(requests,['vol.json','snap/21.json']);assert.deepEqual([...main.querySelectorAll('table[data-table="snap"] th button')].map(b=>b.dataset.sort),['symbol','ratio','ratio_p','range','range_p','iv','iv_p','rv','rv_p','ivrv','ivrv_p']);checks.push('default column order and aggregate-only lazy requests');
 await click('[data-chip="usd"]');await click('[data-chip="asia"]');const filtered=rowSymbols('snap');assert.ok(filtered.length);assert.ok(filtered.every(s=>['usd','asia'].every(k=>symbols.get(s).groups.includes(k))));
 await click('[data-chip="all"]');await set('look','2Y');const src=await get('snap/21.json'),rows=unpack(src).filter(r=>r.mark==='completed'&&['fx','metals'].includes(symbols.get(r.symbol)?.asset_class));
+const rvIx=src.fields.indexOf('rv'),lookIx=src.histories.indexOf('2Y');
+assert.ok(rvIx>=0&&lookIx>=0);
+const populated=rows.filter(r=>Number.isFinite(r.values[rvIx])&&Number.isFinite(r.ranks[lookIx][rvIx]));
+assert.ok(populated.length>0,'Need nonempty snapshot RV and percentile inputs');
+for(const r of populated){
+ const tr=main.querySelector('tr[data-symbol="'+r.symbol+'"]');
+ assert.ok(tr,r.symbol);
+ assert.equal(tr.cells[7].textContent,decimal(r.values[rvIx],2)+'%',r.symbol+' RV');
+ assert.equal(tr.cells[8].textContent,decimal(r.ranks[lookIx][rvIx]),r.symbol+' RV rank');
+}
+checks.push('snapshot RV and selected historical percentile match the published columns');
 for(const record of rows){
  const tr=main.querySelector('tr[data-symbol="'+record.symbol+'"]');
  if(tr){
@@ -66,6 +77,13 @@ main.querySelector('[data-disclosure="columns"]').open=true;await click('[data-a
 await set('mark','provisional');const partial=unpack(src).filter(r=>r.mark==='provisional'&&['fx','metals'].includes(symbols.get(r.symbol)?.asset_class));assert.equal(rowSymbols('snap').length,partial.length);await set('mark','completed');await set('tenor','5');assert.ok(requests.includes('snap/5.json'));await set('tenor','21');checks.push('provisional selection uses separately published observations and all maturity controls');
 await click('[data-view="cross"]');assert.ok(rowSymbols('cross').every(s=>symbols.get(s).asset_class!=='fx'));assert.ok(rowSymbols('cross').some(s=>symbols.get(s).unit==='bp'));checks.push('cross-asset includes yield basis-point units');
 changed=true;await click('[data-view="gamma"]');assert.equal(requests.filter(x=>x==='vol.json').length,2);assert.ok(main.textContent.includes('Short minus long slopes'));
+const gamma=await get('term/gamma.json');
+assert.ok(main.textContent.includes('Annual IV, close-to-close RV and IV/RV'));
+if(gamma.rv_basis!=='classic_rv'){
+ const slopes=[...main.querySelectorAll('[data-table="slope_gamma"] tbody tr')];
+ assert.ok(slopes.length&&slopes.every(r=>r.cells[2].textContent==='IV'));
+ assert.ok(main.textContent.includes('Awaiting close-to-close RV slopes'));
+}
 for(const a of index.universe){
  const row=main.querySelector('table[data-table="term_gamma"] tr[data-symbol="'+a.symbol+'"]');
  if(!row)continue;

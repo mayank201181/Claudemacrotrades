@@ -291,8 +291,8 @@ def analyze(cache,out,rows,known_on=None,selected=None):
         rr=(now[1]*math.sqrt(T/252)*math.sqrt(2/math.pi)/current["range"]) if current["range"] and now else None
         expected_ratios={"entry_iv":init[1] if init else None,"entry_iv_date":str(init[0]) if init else None,
                          "iv":now[1] if now else None,"iv_date":str(now[0]) if now else None,"ratio":rr,
-                         "iv_rv":now[1]/current["rv"] if now and current["rv"] else None,
-                         "entry_iv_rv":init[1]/current["rv"] if init and current["rv"] else None,
+                         "iv_rv":now[1]/current["classic_rv"] if now and current["classic_rv"] else None,
+                         "entry_iv_rv":init[1]/current["classic_rv"] if init and current["classic_rv"] else None,
                          "ratio_now":current["range"]/(init[1]*math.sqrt(T/252)*math.sqrt(8/math.pi)) if init and current["range"] is not None else None}
         for k,v in expected_ratios.items():add("matched timestamps",k,v,cur[k],"Current quote uses publication cutoff. Entry quote uses window start.")
         if sym in ("SPX","AUDUSD") and T==21:
@@ -305,9 +305,9 @@ def analyze(cache,out,rows,known_on=None,selected=None):
                     for r in h:
                         if r["end"]>=day0:continue
                         val=None
-                        if field=="iv_rv" and r["rv"]:
+                        if field=="iv_rv" and r["classic_rv"]:
                             q=known(marks,r["end"],r["end"]+availability_lag)
-                            if q:val=q[1]/r["rv"]
+                            if q:val=q[1]/r["classic_rv"]
                         elif field=="ratio" and r["range"]:
                             q=known(marks,r["end"],r["end"]+availability_lag)
                             if q:val=q[1]*math.sqrt(T/252)*math.sqrt(2/math.pi)/r["range"]
