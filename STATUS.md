@@ -1660,8 +1660,12 @@ a compliance view). Details in `docs/history.md`.
     CN, KR, BI, MAS, CBC, BoJ, BSP, FOMC minutes, ISM, OPEC; AU/CA/JP/IN/refunding partial); A61 the parked A31
     cross-country momentum study. Stated-p calibration and the rule cuts were done in-house on the closed cards (card
     data kept off ChatGPT; private project file `notes/restart_prep_12dec2026/`): a true per-rule ablation is not
-    possible because cards do not log which rules fired and blocked candidates are not kept. OPEN: verify each zip per
-    `astra_tasks/README.md`; A60 load is one owner SQL paste; A59 PRs reviewed and merged by us one by one.
+    possible because cards do not log which rules fired and blocked candidates are not kept. RESULTS verified 12 Dec ~22:15 SGT
+    (project file `astra_results/VERIFICATION_round14_12dec2026.md`): A60 ACCEPTED, 238/238 blind dates match ours, 54
+    new rows in `supabase/migrations/039_event_cal_2027_gapfill.sql` (insert only), WAITS ON THE OWNER'S PASTE;
+    CN CPI/GDP/trade, BI, KR CPI, BSP, MAS, CBC, JP GDP/Tankan, RBI still unpublished (22 Dec one-shot). A61: no
+    signal passes BH and placebo, info only. A59: 24 draft PRs #356-#379, none merged by Astra; #357 carries
+    migration 038; #365/#366/#367 touch edge functions. OPEN: review and merge A59 PRs one by one.
 59. **Asia coverage: Asia sweep + ASIA RADAR (12 Dec; owner's ask, thread "Improve Asia coverage in Takeaways").**
     Gemini caught Thai PM Anutin's 11 Dec confidence vote; Opus left it out and Fable buried it, though our Bloomberg
     pull had it (R48's three-source test kept it off the front page); Japan CGPI, PBoC gold and other Asia data were in
@@ -1823,6 +1827,6 @@ a compliance view). Details in `docs/history.md`.
 - Tests: `npx -y tsx --test supabase/functions/_shared/*.test.ts` (39 tests on 10 Nov; Deno is not preinstalled in
   cloud sessions); `python3 scripts/fxopt/test_fxopt.py` needs QuantLib; `python3 -I scripts/fxopt/test_loader.py`
   needs nothing and fails while the loader's pin is stale; `ev.py selftest` and `audit.py selftest`.
-- Migrations: the next number is 032 (files 001 to 031 are in `supabase/migrations/`, `ls` 9 Dec). `019_gemini_source.sql` and `020_audit_a14.sql` are not applied yet (Open items 1 and 0c; the live functions still carry the pre-020 bodies, md5 read 9 Dec). `015` exists twice
+- Migrations: the next number is 040 (038 is in A59 draft PR #357, 039 is the A60 calendar load); older note: the next number was 032 (files 001 to 031 are in `supabase/migrations/`, `ls` 9 Dec). `019_gemini_source.sql` and `020_audit_a14.sql` are not applied yet (Open items 1 and 0c; the live functions still carry the pre-020 bodies, md5 read 9 Dec). `015` exists twice
   (`015_drivers.sql`, `015_grokbot_source.sql`); both are applied, so neither is renamed. 006 to 009 and 015 to 017
   were applied through the SQL editor or `execute_sql`, so the database's own migration list does not show them all.
