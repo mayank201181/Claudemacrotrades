@@ -69,6 +69,10 @@
     const table=(caption,heads,rows)=>'<div class="hy-wrap"><table><caption>'+text(caption)+'</caption><thead><tr>'+heads.map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
     const symbol=s=>assets.get(s)?.name || s;
     const unit=s=>assets.get(s)?.unit || '%';
+    function pairLag(date,a,b) {
+      const label=window.MacroDeskLagLabel?.(date,a,b);
+      return label?' · '+label:'';
+    }
     const fixingLabel=(date,...symbols)=>window.MacroDeskFxCloseLabel?.(date,...symbols.map(s=>assets.get(s))) || '';
     function findAsset(input,allow) {
       const norm=x=>String(x).trim().toUpperCase().replace(/[\s/]/g,'');
@@ -268,7 +272,7 @@
         (rows.length?'<div class="hy-list">'+rows.map((r,i)=>'<details class="hy-row" data-evrow="'+text(r.a+'|'+r.adir+'|'+r.b)+'">'+
           '<summary><span class="hy-head"><span class="hy-rank">'+(i+1)+'</span><span class="hy-name">'+text(r.a)+' '+text(r.adir)+' / '+text(r.b)+' '+text(r.bdir)+'</span></span>'+
           metrics([['Full',metricFmt(r.full,metric)],[text(r.cohort),metricFmt(r.recent,metric)],['Change','<strong>'+deltaFmt(r.delta,metric)+'</strong>'],['n / n_eff',fmt(r.n,0)+' / '+fmt(r.neff)]])+
-          '<span class="hy-meta">'+text(r.reading||'')+' · through '+text(r.end||'—')+fixingLabel(r.end,r.a,r.b)+' · 95% change interval '+band(r.lo,r.hi,metric)+' '+reasonNote(r.a,r.b)+'</span></summary><div data-evdetail></div></details>').join('')+'</div>':
+          '<span class="hy-meta">'+text(r.reading||'')+' · through '+text(r.end||'—')+fixingLabel(r.end,r.a,r.b)+pairLag(r.end,r.a,r.b)+' · 95% change interval '+band(r.lo,r.hi,metric)+' '+reasonNote(r.a,r.b)+'</span></summary><div data-evdetail></div></details>').join('')+'</div>':
           '<p class="hy-meta">No qualifying pairs.</p>')+'</section>';
     }
     function perAnchor(sh) {
@@ -336,7 +340,7 @@
       return '<div class="hy-note">'+metrics([['Full joint frequency',rate(count,w.n)],['Conditional on first leg',rate(count,denominator)],
         ['Past 3Y joint',rate(count3,w.n_3y)],['Current rarity percentile',fmt(w.rarity_pct)]])+
         '<p>'+text(state.pa)+' '+aNow+' ('+fmt(w['move_'+a],2)+' '+text(unit(state.pa))+') and '+text(state.pb)+' '+bNow+
-        ' ('+fmt(w['move_'+b],2)+' '+text(unit(state.pb))+') through '+text(w.end)+fixingLabel(w.end,state.pa,state.pb)+'. '+
+        ' ('+fmt(w['move_'+b],2)+' '+text(unit(state.pb))+') through '+text(w.end)+fixingLabel(w.end,state.pa,state.pb)+pairLag(w.end,state.pa,state.pb)+'. '+
         (aNow===state.sa&&bNow===state.sb?'The latest window matches.':'The latest window differs from the selected pattern.')+
         (w.stale?' '+warn('Stale observation.'):'')+'</p><p class="hy-meta">'+fmt(count,0)+' of '+fmt(w.n,0)+' matched windows. Flat means |move| ≤ '+fmt(flat,2)+' window σ. Rarity ranks the latest observed moves. '+reasonNote(state.pa,state.pb)+'</p></div>';
     }
@@ -358,8 +362,8 @@
           table('Same direction in both samples',['Sample','Joint','Independent','Gain','Windows'],[
             ['Full',pct(r.joint_full_pct),pct(r.independent_full_pct),points(r.gain_full_pp),fmt(r.n_full,0)],
             ['3Y',pct(r.joint_3y_pct),pct(r.independent_3y_pct),points(r.gain_3y_pp),fmt(r.n_3y,0)]])+
-          '<p class="hy-meta">Pair through '+text(r.pair_end||'unavailable')+fixingLabel(r.pair_end,r.anchor,r.partner)+(r.stale?' · '+warn('stale'):'')+'</p></details>').join('')+'</div>' :'<p class="hy-meta">No eligible anchor rankings.</p>')+'</section>'+
-        '<section class="hy-section"><h2>Unusual now</h2>'+(unusual.length?'<ol class="hy-brief">'+unusual.map(r=>'<li><b>'+text(r.a)+' / '+text(r.b)+'</b> · '+text(r.reading)+' '+meta('Rarity '+fmt(r.rarity_pct)+' percentile · '+text(r.end))+fixingLabel(r.end,r.a,r.b)+' '+reasonNote(r.a,r.b)+'</li>').join('')+'</ol>':'<p class="hy-meta">No current pair met the rarity cutoff.</p>')+'</section>';
+          '<p class="hy-meta">Pair through '+text(r.pair_end||'unavailable')+fixingLabel(r.pair_end,r.anchor,r.partner)+pairLag(r.pair_end,r.anchor,r.partner)+(r.stale?' · '+warn('stale'):'')+'</p></details>').join('')+'</div>' :'<p class="hy-meta">No eligible anchor rankings.</p>')+'</section>'+
+        '<section class="hy-section"><h2>Unusual now</h2>'+(unusual.length?'<ol class="hy-brief">'+unusual.map(r=>'<li><b>'+text(r.a)+' / '+text(r.b)+'</b> · '+text(r.reading)+' '+meta('Rarity '+fmt(r.rarity_pct)+' percentile · '+text(r.end))+fixingLabel(r.end,r.a,r.b)+pairLag(r.end,r.a,r.b)+' '+reasonNote(r.a,r.b)+'</li>').join('')+'</ol>':'<p class="hy-meta">No current pair met the rarity cutoff.</p>')+'</section>';
     }
     // Plackett's bivariate-normal identity, integrated in angular coordinates.
     function scenarioJoint(row,fa,fb) {
@@ -438,11 +442,11 @@
         (state.imBasis==='forward'?'<p class="hy-note">Forward basis requires matched F/S ratios for both legs. Missing forwards leave this model unavailable.</p>':'')+
         (rows.length?'<div class="hy-list">'+rows.slice(0,visible).map((r,i)=>{
           const h=hist(r),im=model(r),activeQuote=r.status==='ok';
-          const bad=!activeQuote?text(r.status==='stale'?'Stale triangle':'No implied'):(manual?'Enter scenario ratios':im==null?'No forward basis':'');
+          const bad=!activeQuote?text(r.status==='stale'?(r.reason||'Stale comparison'):'No implied'):(manual?'Enter scenario ratios':im==null?'No forward basis':'');
           const latest=r.realised_end||r.end||null;
           return '<details class="hy-row" data-imrow="'+text(id(r))+'"><summary><span class="hy-head"><span class="hy-rank">'+(i+1)+'</span><span class="hy-name">'+text(r.a)+' '+text(r.adir)+' / '+text(r.b)+' '+text(r.bdir||'—')+' · '+evTenorLabel(r.tenor)+'</span></span>'+
             metrics([['Implied',activeQuote?fraction(im):'—'],['Realised',fraction(h)],['Gap',priceable(r)?deltaFmt(gap(r),'conditional'):'—'],['Implied ρ',activeQuote?fmt(r.rho,2):'—']])+
-            '<span class="hy-meta">'+(bad?warn(bad)+' · ':'')+'Option date '+text(r.quote_date||'—')+' · expiry '+text(r.expiry||'—')+' · realised through '+text(latest||'unavailable')+fixingLabel(latest,r.a,r.b)+
+            '<span class="hy-meta">'+(bad?warn(bad)+' · ':'')+'Option date '+text(r.quote_date||'—')+' · expiry '+text(r.expiry||'—')+' · realised through '+text(latest||'unavailable')+fixingLabel(latest,r.a,r.b)+pairLag(latest,r.a,r.b)+
             ' '+reasonNote(r.a,r.b)+'</span></summary>'+
             (r.reason?'<p class="hy-meta">'+text(r.reason)+'</p>':'')+
             table('Realised comparison',['Full','2Y','1Y'],[[fraction(r.realised_full),fraction(r.realised_2y),fraction(r.realised_1y)]])+
