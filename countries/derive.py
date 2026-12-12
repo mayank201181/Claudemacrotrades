@@ -256,7 +256,12 @@ def derive(pts, countries, adjustments, money_pts=None, money_rows=None):
             if r:
                 out[(c, 'real_policy_rate')] = r
         if pol and y2:
-            r = [(d.isoformat(), round(100 * (v - p), 2)) for d, v in y2 if (p := _asof(pol, d, 4000)) is not None]
+            # A daily observation published weekly is verified only through its
+            # observation date. A change-only rate remains in force between decisions.
+            owner = c if pts.get((c, 'policy_rate')) else 'Euro area'
+            frequency = (money_rows or {}).get((owner, 'policy_rate'), {}).get('frequency', '').lower()
+            gap = 4000 if frequency in ('on change', 'on mpc decision') else 0
+            r = [(d.isoformat(), round(100 * (v - p), 2)) for d, v in y2 if (p := _asof(pol, d, gap)) is not None]
             if r:
                 out[(c, 'y2_less_policy')] = r
         # A57-018: a publisher's matched-date 2s10s (slope_2s10s, bp) wins; else a monthly 10y (AU: OECD average) is

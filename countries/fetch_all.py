@@ -164,7 +164,7 @@ def splice(rows, output, pts, cutoff):
         m = metrics(merged, row)
         base.update(m); base.update(state='ok', source_url=feed.get('source_url'), last_success_utc=feed.get('last_success_utc'),
                     observation_age_days=(date.fromisoformat(cutoff) - date.fromisoformat(m['observation_date'])).days,
-                    splice_date=add[0][0], publisher={**info, 'used': True, 'added': len(add)})
+                    aggregator_date=last, splice_date=add[0][0], publisher={**info, 'used': True, 'added': len(add)})
 def read_map(path=None):
     with (path or ROOT/'source_map.csv').open(encoding='utf-8',newline='') as f:
         rows=[r for r in csv.DictReader(f) if r['status']=='PASS']
@@ -278,6 +278,8 @@ def refresh(rows,previous,cutoff,workers,raw,requested_on):
         except Exception as e:errors[k]=str(e)
     known={**base,**details};last_batch=get_batches(set(finals.values())-set(known),workers,raw);known.update(last_batch)
     output={}; pts={}; prior=previous.get('series',{})
+    targets = {(r['country'], r['splice_into']) for r in rows if r.get('splice_into')}
+    pending = {}
     cf=ROOT/'source_changed.csv'
     changed={(w['country'],w['indicator']):w['since_utc'] for w in csv.DictReader(cf.open(encoding='utf-8'))} if cf.exists() else {}
     for r in sorted(rows,key=spec):
@@ -302,7 +304,12 @@ def refresh(rows,previous,cutoff,workers,raw,requested_on):
             out=metrics(series,r); out['unit']=unit
             if last.get('observation_date','')>out['observation_date']:
                 source=(finals.get(k) or resolved.get(k) or spec(r))[1]
-                if not accepted_date_correction(code,last,out,source):
+                # Compare a previously spliced release with the *merged* series.
+                # Never waive an independently observed aggregator reversal.
+                if (k in targets and last.get('splice_date') and
+                        out['observation_date'] >= last.get('aggregator_date', '')):
+                    pending[k] = last
+                elif not accepted_date_correction(code,last,out,source):
                     raise ValueError('Upstream observation date went backwards')
             pts[k]=series  # A57-017: only a series that passed its checks feeds the derived lines
             out.update(state='ok',last_success_utc=meta['fetch_utc'],module=r['module'])
@@ -314,6 +321,21 @@ def refresh(rows,previous,cutoff,workers,raw,requested_on):
                    last_attempt_utc=meta['fetch_utc'],evidence_sha256=meta.get('sha256'),http=meta['http'],source_url=(finals.get(k) or resolved.get(k) or spec(r))[1])
         output[code]=out
     splice(rows,output,pts,cutoff)
+    for key, previous_row in pending.items():
+        code = '/'.join(key)
+        current = output[code]
+        # Older snapshots had no separate aggregator watermark. Require the
+        # previously accepted publisher observation to still be present.
+        if (current['observation_date'] < previous_row['observation_date']
+                or previous_row['observation_date'] not in dict(pts[key])):
+            pts.pop(key, None)
+            output[code] = dict(previous_row, state='retained',
+                                error='Merged publisher history would go backwards',
+                                last_attempt_utc=current['last_attempt_utc'],
+                                observation_age_days=(date.fromisoformat(cutoff) -
+                                                      date.fromisoformat(previous_row['observation_date'])).days,
+                                as_of=cutoff, http=current['http'],
+                                publisher={**current.get('publisher', {}), 'used': False})
     # Desk lines computed from the lines above (29 Nov 2026 review); a line that cannot be computed today keeps its last value.
     adjustments={(r['country'],r['indicator']):r.get('adjustment','') for r in rows}
     # Withheld lines (withheld.csv: wrong or unverified series) feed no desk line and get no public history file.
@@ -359,6 +381,9 @@ def refresh(rows,previous,cutoff,workers,raw,requested_on):
             if (c,ind) in direct_money:continue
             code=c+'/'+ind; last=prior.get(code) or {}
             # A disabled or newly substituted input cannot acquire a value from an old calculation.
+            if ind == 'y2_less_policy' and not last.get('policy_join_checked'):
+                # A previous unverified carry is not eligible for the new fallback.
+                last = {}
             if ind in derive.money.DERIVED_NAMES:
                 if (c,ind) in held or last.get('last_success_utc','')<changed.get((c,ind),''):last={}
                 if (c,ind) not in made and not derive.money.configured(c,ind,row_by_key,held):continue
@@ -367,6 +392,8 @@ def refresh(rows,previous,cutoff,workers,raw,requested_on):
             row=dict(country=c,indicator=ind,frequency=freq,unit=unit)
             if (c,ind) in made:
                 out=metrics(made[(c,ind)],row); out.update(state='ok',last_success_utc=requested_on)
+                if ind == 'y2_less_policy':
+                    out['policy_join_checked'] = True
             elif last.get('observation_date'):
                 out=dict(last); out.update(state='retained',error='inputs missing today')
             else:
@@ -396,6 +423,8 @@ def main():
         old=json.loads(prior_path.read_text()) if prior_path.exists() else {}
         started=monotonic()
         snapshot,attempts=refresh(read_map(a.map),old,a.as_of,a.workers,a.capture,utc())
+        if not any(r.get('state') == 'ok' for r in snapshot['series'].values()):
+            raise SystemExit('Countries refresh: zero successful series. Keeping prior snapshot and history.')
         atomic_write(a.out,snapshot)
         if a.hist_dir: write_history(snapshot,a.hist_dir,a.prev_hist_dir)
         from collections import Counter
