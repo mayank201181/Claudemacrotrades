@@ -13,7 +13,7 @@ import shutil
 import tempfile
 import time
 
-from hybrid.daily import completed_date
+from hybrid.daily import completed_date, require_current
 from . import cboe, engine, publish
 
 
@@ -67,6 +67,7 @@ def run(cache,hybrid_cache,previous,out,as_of,workers,offline=False,timing=None,
         metadata=sources.offline_catalog(private, as_of)
     else:
         metadata=sources.refresh(private,as_of,hybrid_cache=hybrid_cache)
+        require_current(metadata, as_of, "vol")
         engine.dump(private/'catalog.json',metadata)
     stamp('market_ready_s')
     marks,cb_rows=cboe.fetch(cache,as_of,refresh=not offline)

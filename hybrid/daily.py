@@ -103,7 +103,27 @@ def build_summary(out,raw_meta,as_of,best,unusual,patterns,extension=None):
     return dict(available=available,universe=len(public),stale=len(stale),status_counts=dict(Counter(r['status'] for r in public)))
 
 
-def run(cache, previous, out, as_of, workers, fetch_budget, timing=None):
+def require_current(metadata, as_of, branch):
+    """Reject a complete outage, allowing closed venues and verified reruns."""
+    from datetime import date
+    from scripts.freshness import is_session, symbol_calendar
+
+    if not metadata:
+        raise ValueError(f"{branch}: empty observation catalog")
+    day = date.fromisoformat(as_of)
+    due = 0
+    for row in metadata:
+        fixing = "" if row.get("fx_history") == FX_HISTORY else row.get("fixing") or ""
+        if not is_session(symbol_calendar(row["symbol"], branch, fixing), day):
+            continue
+        due += 1
+        if row.get("last_date") == as_of and row.get("status") == "ok" and not row.get("stale"):
+            return
+    if due:
+        raise ValueError(f"{branch}: no current observations among {due} due on {as_of}")
+
+
+def run(cache, previous, out, as_of, workers, fetch_budget, timing=None, *, publishing=False):
     from .collect import collect
     from .scanner import scan_all
     t0=time.monotonic()
@@ -115,6 +135,10 @@ def run(cache, previous, out, as_of, workers, fetch_budget, timing=None):
     if before.get("settings", {}).get("fx_history") != FX_HISTORY:
         previous, before = None, {}
     raw,meta=collect(cache,as_of,before,deadline=t0+fetch_budget)
+    # The recovery API can inspect a lost cache using previous statistics only.
+    # Scheduled publication must pass the guard even on a completely cold start.
+    if publishing or any(row.get("rows") for row in meta):
+        require_current(meta, as_of, "hybrid")
     t1=time.monotonic()
     print(f"Fetched {len(meta)} catalog records in {t1-t0:.1f}s.",flush=True)
     out=out.resolve();out.parent.mkdir(parents=True,exist_ok=True)
@@ -172,4 +196,4 @@ if __name__=="__main__":
         p.error("private cache and public output must be in different directory trees")
     if args.timing and args.timing.resolve().is_relative_to(args.out.resolve()):
         p.error("timing must be outside public output")
-    run(args.cache,args.previous,args.out,args.as_of,args.workers,args.fetch_budget,args.timing)
+    run(args.cache,args.previous,args.out,args.as_of,args.workers,args.fetch_budget,args.timing,publishing=True)
