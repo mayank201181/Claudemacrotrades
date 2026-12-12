@@ -74,6 +74,7 @@
     const hit = r.oos_hit21 == null ? 'NA' : fnum(r.oos_hit21, 3);
     return `<button class="tr-chip st-${esc(r.state || 'NEUTRAL')}${on ? ' on' : ''}" data-a="${esc(r.asset_id)}" title="${esc(`${r.asset_id}: ${r.state || 'NA'} for ${r.state_age ?? 'NA'} sessions (from ${r.prev_state || 'NA'} at t-1); out-of-sample 21-session hit rate ${hit}; dist200 ${fnum(r.dist200_sig, 2)} sigma; rv20 percentile ${fnum(r.rv20_pct3y, 0)} of 3 years`)}">
       <b>${esc(r.asset_id)}${r.status === 'SUSPECT' ? ' <span class="susp" title="a move over 6 sigma, unverified">⚠</span>' : ''}</b>
+      ${r.delay ? `<span class="susp">${esc(r.delay)}</span>` : ''}
       <span>age ${esc(String(r.state_age ?? 'NA'))} · hit ${esc(hit)}</span>
       <span>d200 ${esc(sgn(r.dist200_sig, 2))} · rv p${esc(fnum(r.rv20_pct3y, 0))}</span></button>`;
   }
@@ -224,7 +225,9 @@
     const want = store('trenddate') || ''; // '' = the latest run
     const draw = (d) => {
       if (!live()) return;
-      const run = d.run, states = d.states || [], events = d.events || [], barriers = d.barriers || [];
+      const run = d.run, states = (d.states || []).map(r => ({
+        ...r, delay: run?.fetch_errors?.['_lag_' + r.asset_id],
+      })), events = d.events || [], barriers = d.barriers || [];
       const toolbar = `<div class="toolbar"><h2 class="sec" style="margin:0">Trend Monitor</h2>
         <input type="date" id="trDate" value="${esc(want || run?.run_date || '')}" style="font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)">
         <button id="trLatest" class="ghost small"${want ? '' : ' disabled'}>Latest</button>
@@ -238,7 +241,12 @@
       const errs = Object.entries(run.fetch_errors || {});
       const asOf = CLASSES.map((c) => `${CLASS_NAME[c]} ${esc(run.as_of?.[c] || 'NA')}`).join(' · ');
       const stat = (k, v, s) => `<div class="stat"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
-      const stale = states.filter((r) => r.status === 'STALE'), susp = states.filter((r) => r.status === 'SUSPECT' || r.status === 'REJECTED');
+      // The latest usable run survives a failed attempt. Flag missed 08:30 SGT Tue–Sat runs.
+      const due = new Date(Date.now() - 30 * 60000);
+      while (due.getUTCDay() < 2) due.setUTCDate(due.getUTCDate() - 1);
+      const expected = due.toISOString().slice(0, 10);
+      const missed = !want && (!run.run_date || run.run_date < expected);
+      const stale = states.filter((r) => r.status === 'STALE' || r.delay), susp = states.filter((r) => r.status === 'SUSPECT' || r.status === 'REJECTED');
 
       const board = CLASSES.map((c) => {
         const rows = states.filter((r) => r.asset_class === c);
@@ -249,7 +257,7 @@
             const xs = ok.filter((r) => r.state === s);
             return `<div class="tr-row"><div class="tr-lbl">${STATE_NAME[s]}</div><div class="tr-chips">${xs.map((r) => chip(r, esc, sel && sel.asset_id === r.asset_id)).join('') || '<span class="tr-none">–</span>'}</div></div>`;
           }).join('')}
-          ${bad.length ? `<div class="note">Not usable: ${bad.map((r) => `${esc(r.asset_id)} (${esc(r.status)}${r.last_date ? `, last ${esc(r.last_date)}` : ''})`).join(', ')}.</div>` : ''}
+          ${bad.length ? `<div class="note">Not usable: ${bad.map((r) => `${esc(r.asset_id)} (${esc(r.status)}${r.delay ? ', ' + esc(r.delay) : ''}${r.last_date ? `, last ${esc(r.last_date)}` : ''})`).join(', ')}.</div>` : ''}
           ${sel ? detail(sel, esc) : ''}</div>`;
       }).join('');
 
@@ -316,6 +324,8 @@
       el.innerHTML = toolbar + labelsHtml(d.labels) + `
         <h2 class="sec" style="margin-top:16px">Trend Monitor TM1 <span style="text-transform:none;letter-spacing:0">(old)</span></h2>
         <div class="card" style="margin-bottom:12px">
+          ${missed ? `<div role="alert"><b>Stale run · expected ${expected}. Showing the last available snapshot.</b></div>` : ''}
+          ${!states.length || states.length < run.n_assets ? '<div role="alert">Incomplete snapshot</div>' : ''}
           <div class="row"><b>Run ${esc(run.run_date)}</b> ${statusPill(run.status, esc)} <span class="muted small">params ${esc(run.params_version)} · computed ${esc(sgt(run.run_utc))} from ${esc(run.data_path)} fetches</span></div>
           <div class="muted small" style="margin-top:4px">as of ${asOf} · usable ${nUsable}/${esc(String(run.n_assets))} · events ${esc(String(run.n_events))}${run.last_bar_utc ? ` · last FX bar ${esc(sgt(run.last_bar_utc))}` : ''}</div>
           ${errs.length ? `<details><summary>Fetch notes (${errs.length})</summary><ul class="small" style="margin:6px 0 0;padding-left:18px">${errs.map(([k, v]) => `<li><b>${esc(k)}</b> ${esc(v)}</li>`).join('')}</ul></details>` : ''}
@@ -323,7 +333,7 @@
         <div class="analytics">
           ${stat('Usable', `${nUsable}/${esc(String(run.n_assets))}`, 'OK or SUSPECT; 90%+ = run OK')}
           ${stat('Events', esc(String(run.n_events)), 'state changes, crosses, flips, breaks, vol, stretch')}
-          ${stat('Stale', stale.length, stale.length ? esc(stale.map((r) => r.asset_id).slice(0, 4).join(', ')) : 'every asset on time')}
+          ${stat('Stale', stale.length, stale.length ? esc(stale.map((r) => r.asset_id + (r.delay ? ' ' + r.delay : '')).slice(0, 4).join(' · ')) : 'no flags in stored run')}
           ${stat('Suspect', susp.length, susp.length ? esc(susp.map((r) => r.asset_id).slice(0, 4).join(', ')) : 'no move over 6 sigma')}
         </div>
         <h2 class="sec" style="margin-top:16px">State board <span style="text-transform:none;letter-spacing:0">(TM1, old)</span></h2>
