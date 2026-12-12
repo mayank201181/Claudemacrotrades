@@ -21,7 +21,7 @@ Sections
 
 Usage: python3 -I marketpack.py --out /mnt/project-files/marketpack/ [--sql posbuild.sql]
 Writes market_pack_latest.md plus small history files (oi_history.csv, dtcc_daily.csv,
-dtcc_strikes.csv, dtcc_iv_obs.csv, shorts_history.csv) in --out. Every section fails soft: a failed source prints a line, never stops the run.
+dtcc_strikes.csv, dtcc_iv_obs.csv, shorts_history.csv) in --out. A failed source prints a line. Zero section A coverage stops the build before publication.
 """
 import argparse, bisect, concurrent.futures, csv, datetime as dt, email.utils, gzip, html, io, json, math, os, re, sys
 import time, urllib.error, urllib.parse, urllib.request, http.cookiejar, zipfile
@@ -365,6 +365,45 @@ def fut_quotes():
     return FUT_Q["q"]
 
 
+def _pick_contract(quotes, symbols, for_history=False):
+    """Use NY-dated quotes. Only A can use undated OI to locate a separately dated chart."""
+    ref = expected_session(NOW.timestamp(), NY, ny_cut=True)
+    eligible, undated, past = [], [], []
+    for symbol in symbols:
+        q = quotes.get(symbol)
+        if not q or q.get("symbol") != symbol:
+            continue
+        try:
+            oi = q.get("openInterest")
+            if not oi or not math.isfinite(oi) or oi <= 0:
+                continue
+            expiry = q.get("expireDate") or q.get("expirationDate")
+            if expiry and dt.datetime.fromtimestamp(expiry, dt.timezone.utc).date() < ref:
+                continue
+            stamp = q.get("regularMarketTime")
+            if not stamp:
+                undated.append(q)
+                continue
+            moment = dt.datetime.fromtimestamp(stamp, NY)
+            if moment > NOW or moment.weekday() >= 5:
+                continue
+            if moment.date() < ref:
+                past.append(moment.date())
+                continue
+            if moment.date() != ref or (not for_history and not math.isfinite(q.get("regularMarketPrice"))):
+                continue
+            eligible.append(q)
+        except (TypeError, ValueError, OverflowError, OSError):
+            continue
+    if not eligible and for_history and not past:
+        eligible = undated
+    if eligible:
+        return max(eligible, key=lambda q: q["openInterest"]), ""
+    if past:
+        return None, f"stale by {weekdays_between(max(past), ref)} d (last quote {max(past)} NY)"
+    return None, f"no valid dated quote for {ref} NY"
+
+
 def fut_contract(root):
     """The most-held contract of a root, the same pick as section B; None when it cannot be told."""
     q = fut_quotes()
@@ -374,9 +413,8 @@ def fut_contract(root):
     spec.update(A_FUT_EXTRA)
     if root not in spec:
         return None
-    cands = [q.get(s) for s in candidates(root, *spec[root])]
-    cands = [c for c in cands if c and c.get("openInterest")]
-    return max(cands, key=lambda x: x.get("openInterest") or 0)["symbol"] if cands else None
+    pick, _ = _pick_contract(q, candidates(root, *spec[root]), for_history=True)
+    return pick["symbol"] if pick else None
 
 
 def mask_gaps(st, dates, gaps):
@@ -623,11 +661,10 @@ def section_b(outdir):
     today = NOW.astimezone(SGT).date().isoformat()
     new_rows, ok = [], 0
     for root, suf, mo, label in ROOTS:
-        cands = [quotes.get(s) for s in candidates(root, suf, mo)]
-        cands = [q for q in cands if q and q.get("openInterest")]
-        if not cands:
-            out.append(f"{label} | no quote"); continue
-        q = max(cands, key=lambda x: x.get("openInterest") or 0)
+        q, reason = _pick_contract(quotes, candidates(root, suf, mo))
+        if not q:
+            out.append(f"{label} | {reason}")
+            continue
         sym, oi = q["symbol"], q.get("openInterest") or 0
         px, chg = q.get("regularMarketPrice"), q.get("regularMarketChangePercent")
         vol = q.get("regularMarketVolume") or 0
@@ -638,8 +675,10 @@ def section_b(outdir):
             avg = sum(vols[-20:]) / len(vols[-20:]) if len(vols) >= 10 else None
         except Exception:  # noqa: BLE001
             pass
-        qt = q.get("regularMarketTime") or 0
-        qday = dt.datetime.fromtimestamp(qt, SGT).date().isoformat() if qt else today
+        qt = q["regularMarketTime"]
+        # Keep the historical SGT comparison key. The visible timestamp is NY.
+        qday = dt.datetime.fromtimestamp(qt, SGT).date().isoformat()
+        quoted = dt.datetime.fromtimestamp(qt, NY)
         # compare with the latest stored print from an EARLIER trading day (weekend and re-runs repeat a print)
         prev = [r for r in hist.get(sym, []) if r["date"] < today and r.get("quote_day", "") and r["quote_day"] < qday]
         doi, read = None, "OI change n/a (history starts 1 Nov 2026)"
@@ -653,7 +692,7 @@ def section_b(outdir):
         if doi is not None and abs(doi) >= 0.5 and chg is not None:
             read = {(True, True): "new longs", (True, False): "short covering",
                     (False, True): "new shorts", (False, False): "long liquidation"}[(chg > 0, doi > 0)]
-        out.append(" | ".join([label, sym, fmt_level(px), f"{fmt(chg, 2)}%",
+        out.append(" | ".join([label, sym, f"{fmt_level(px)} (quote {quoted:%Y-%m-%d %H:%M} NY)", f"{fmt(chg, 2)}%",
                                f"vol {vol:,.0f}" + (f" ({vol / avg:.1f}x 20d)" if avg else ""),
                                f"OI {oi:,.0f}", "OI " + (f"{doi:+.1f}%" if doi is not None else "n/a"), read]))
         new_rows.append({"date": today, "symbol": sym, "oi": oi, "volume": vol, "price": px,
@@ -1638,20 +1677,20 @@ def _ust2y():
     urls = [TREASURY_YEAR.format(y=y) for y in (NOW.year - 1, NOW.year)] + [TREASURY_MONTH]
     for u in urls:
         try:
-            t = get(u, timeout=40).decode("utf-8", "replace").splitlines()
-        except Exception:  # noqa: BLE001
-            if u == TREASURY_MONTH:
-                continue
-            raise
-        hdr = [h.strip('"') for h in t[0].split(",")]
-        i = hdr.index("2 Yr")
-        for ln in t[1:]:
-            c = ln.split(",")
-            try:
-                m, d, yy = c[0].split("/")
-                out[f"{yy}-{int(m):02d}-{int(d):02d}"] = float(c[i])
-            except (ValueError, IndexError):
-                continue
+            data = get(u, timeout=40).decode("utf-8-sig")
+            for r in csv.DictReader(io.StringIO(data)):
+                try:
+                    day = dt.datetime.strptime(r["Date"].strip(), "%m/%d/%Y").date()
+                    value = float(r["2 Yr"])
+                    if day <= NOW.date() and math.isfinite(value):
+                        out[day.isoformat()] = value
+                except (KeyError, TypeError, ValueError, AttributeError):
+                    continue
+        except Exception:  # A late or malformed annual file must not suppress the monthly CSV.
+            continue
+    dates = sorted(dt.date.fromisoformat(day) for day in out)
+    if len(dates) < 2 or any((b - a).days > 7 for a, b in zip(dates, dates[1:])):
+        raise ValueError("insufficient or disconnected US 2y history")
     return out
 
 
@@ -1885,7 +1924,7 @@ def section_i(outdir, dlines):
             sp, note = _splice_live(name, o2)
             dates, d = _ffill_diff(us, o2)  # bp, freshest print of each leg
             last = dates[-1]
-            ref = max([k for k in px if k <= NOW.strftime("%Y-%m-%d")] + [last])  # last FX close the move is measured to
+            ref = max([k for k in px if k <= NOW.strftime("%Y-%m-%d")] + [last, expected_session(NOW.timestamp(), NY, True).isoformat()])  # last FX close the move is measured to
             lag_us, lag_o = _bdays_after(max(us), ref), _bdays_after(max(o2), ref)
             src = {"EUR": "ECB AAA", "JPY": "MOF"}[name]
             asof.append(f"USD-{name} to {last} (US {max(us)} Treasury{'' if lag_us <= 1 else f', {lag_us} business days old'}; "
@@ -1912,7 +1951,14 @@ def section_i(outdir, dlines):
             row[f"diff_{name.lower()}"] = f"{d[last]:.0f}"
         L.append(f"US 2y as of {max(us)}: {us[max(us)]:.2f}%. Each differential uses the freshest print of each leg (a leg with no print that day is carried from its last one); "
                  "ECB and MOF publish a day late, so their latest day is taken from the live Trading Economics 2y day change on top of the official last print.")
-        L.append("RATES AS-OF: " + " · ".join(asof) + (" · STALE: " + "; ".join(stale) + " (print the as-of date in red)" if stale else " · FRESH (every leg within one business day)"))
+        missing = [name for name in ("EUR", "JPY") if name not in diffs]
+        if missing:
+            asof.append("MISSING " + ", ".join(missing))
+        if stale:
+            asof.append("STALE: " + "; ".join(stale) + " (print the as-of date in red)")
+        elif not missing:
+            asof.append("FRESH (every leg within one business day)")
+        L.append("RATES AS-OF: " + " · ".join(asof))
         agree = [k for k, v in diffs.items() if v["d21"] is not None and v["act"] is not None and v["d21"] * v["act"] > 0 and abs(v["act"]) >= 0.3]
         against = [k for k, v in diffs.items() if v["d21"] is not None and v["act"] is not None and v["d21"] * v["act"] < 0 and abs(v["act"]) >= 0.3]
         if agree:
@@ -2605,7 +2651,10 @@ def main():
     built = NOW.astimezone(SGT)
     parts, status = [], {}
     if "A" not in skip:
-        sec, status["A"] = section_a(); parts += [""] + sec
+        sec, status["A"] = section_a()
+        if not status["A"]:
+            raise SystemExit("market pack unavailable: zero price-action coverage")
+        parts += [""] + sec
     if "B" not in skip:
         sec, status["B"] = section_b(a.out); parts += [""] + sec
     sql = open(a.sql).read().strip() if os.path.exists(a.sql) else "-- posbuild.sql missing"
@@ -2638,7 +2687,12 @@ def main():
     if "A" not in skip:  # fix 5: every 1d in A against an independent 5-day fetch; failures go to the top of the pack
         fails, n = self_check()
         head[2:2] = fails
-        parts[1:1] = [f"A self-check: {n - len([x for x in fails if 'FAIL' in x])}/{n} rows' 1d agree with an independent 5-day fetch"
+        mismatches = sum(x.startswith("SELF-CHECK FAIL ") for x in fails)
+        agreed = max(0, n - len(fails))
+        total = max(len(A_CHECK), n, len(fails))
+        unavailable = total - agreed - mismatches
+        parts[1:1] = [f"A self-check: {agreed}/{total} rows' 1d agree with an independent 5-day fetch"
+                      f" · {agreed + mismatches} compared · {mismatches} mismatched · {unavailable} unavailable"
                       + (f" · {len(fails)} line(s) at the top of the pack" if fails else "")]
     text = "\n".join(head + parts) + "\n"
     path = os.path.join(a.out, "market_pack_latest.md")
