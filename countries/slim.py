@@ -170,11 +170,15 @@ for r in csv.DictReader((ROOT / 'calendar.csv').open(encoding='utf-8')):
 for r in csv.DictReader((ROOT / 'cb_meetings.csv').open(encoding='utf-8')):
     if r['event_type'] != 'policy decision':
         continue
-    d, t = when(r['decision_date'], r['decision_time_local'], r['tz'])
+    # Apply the regular Fed statement convention only to scheduled policy
+    # decisions. Source https://www.federalreserve.gov/newsevents/pressreleases/monetary20250905a.htm
+    standard = r['country'] == 'United States' and not r['decision_time_local']
+    d, t = when(r['decision_date'], '14:00' if standard else r['decision_time_local'], r['tz'])
     if not d or not (today - timedelta(days=1) <= d <= end):
         continue
     groups[(r['country'], d, 'cb')] = {'c': r['country'], 'd': d.isoformat(), 't': t, 'k': 'cb', 'ev': r['event'] or 'Policy decision',
-                                       'per': '', 'i': ['policy_rate'], 'src': r['source_url']}
+                                       'per': '', 'i': ['policy_rate'], 'src': r['source_url'],
+                                       'local': r['decision_date'], 'standard': standard}
 # Lag check (29 Nov 2026): a release dated before today whose period is newer than the line shows means our feed
 # is behind its publisher; the page flags it on the line ("newer print out").
 import re
@@ -218,20 +222,60 @@ def obs_end(d, f):
     return (x.year, x.month)
 
 
-lag = {}
+def matches_cadence(frequency, period):
+    # A quarter-end month can describe a monthly or a quarterly series.
+    # Only match an explicit quarter to quarterly observations. Do not tie
+    # an annual stock ratio to a monthly or quarterly release of flows.
+    freq = (frequency or '').split(';')[0].strip().lower()
+    quarter = re.search(r'quarter|\bq[1-4]\b', period, re.I)
+    return freq == ('quarterly' if quarter else 'monthly')
+
+
+lag, recent = {}, {}
 for r in csv.DictReader((ROOT / 'calendar.csv').open(encoding='utf-8')):
-    if not r['release_date'] or r['release_date'] >= today.isoformat():
+    released, _ = when(r['release_date'], r['release_time_local'], r['tz'])
+    if not released or released >= today:
         continue
     pe = period_end(r['period_covered'])
     s = snap['series'].get(r['country'] + '/' + r['indicator'])
     if not pe or not s or not s.get('observation_date'):
         continue
-    if obs_end(s['observation_date'], s.get('frequency')) < pe:
-        lag[(r['country'], r['indicator'])] = f"{r['period_covered']} out {r['release_date']}"
-for row in rows:
-    if (row['c'], row['i']) in lag:
-        row['lag'] = lag[(row['c'], row['i'])]
+    if not matches_cadence(s.get('frequency'), r['period_covered']):
+        continue
+    key = r['country'], r['indicator']
+    obs = obs_end(s['observation_date'], s.get('frequency'))
+    if obs < pe:
+        lag[key] = max(lag.get(key, ()), (released, r['period_covered']))
+    elif obs == pe and (today - released).days <= 7:
+        recent[key] = max(recent.get(key, ''), released.isoformat())
+
 cal = sorted(groups.values(), key=lambda g: (g['d'], g['t'] or '99', g['c']))
+instant = datetime.fromisoformat(snap['fetch_utc']).astimezone(SGT) if snap.get('fetch_utc') else None
+clock = instant.strftime('%H:%M') if instant and instant.date() == today else ''
+for row in rows:
+    key = row['c'], row['i']
+    if key in lag:
+        scheduled, period = lag[key]
+        row['lag'] = f'{period} due {scheduled}'
+    elif key in recent:
+        row['scheduled'] = recent[key]
+    if row['i'] != 'next_meeting':
+        continue
+    events = [e for e in cal if e['c'] == row['c'] and e['k'] == 'cb']
+    upcoming = next((e for e in events if e['d'] > today.isoformat() or (
+        e['d'] == today.isoformat() and (not e['t'] or e['t'] > clock))), None)
+    elapsed = any(e['local'] == row['v'] and e['d'] == today.isoformat()
+                  and e['t'] and e['t'] <= clock for e in events)
+    # Preserve a fresh forward date supplied directly by the publisher.
+    if not row['v'] or row['v'] < today.isoformat() or elapsed or (
+            upcoming and row['v'] == upcoming['local']):
+        if upcoming:
+            row.update(v=upcoming['d'], d=upcoming['d'], src=upcoming['src'],
+                       u='scheduled date (SGT)' if upcoming['t'] else 'scheduled date (local)',
+                       scheduled_time=upcoming['t'], age=0, st='calendar',
+                       ag='Policy calendar', note='Scheduled decision. Confirm time with the publisher.')
+        else:
+            row.update(v=None, d=None, age=None, st='unavailable', note='Next decision not confirmed.')
 out = {'as_of': snap.get('as_of'), 'cal': cal, 'fetch_utc': snap.get('fetch_utc'), 'rows': rows,
        'ok': sum(r['st'] == 'ok' for r in rows), 'total': len(rows)}
 Path(sys.argv[2]).write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')) + '\n')

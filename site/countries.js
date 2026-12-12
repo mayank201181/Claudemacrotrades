@@ -189,12 +189,15 @@
   const staleDays = (f) => (/week/i.test(f) ? 21 : /daily|business|trading/i.test(f) ? 7 : /month/i.test(f) ? 75 : /quarter/i.test(f) ? 200 : 500);
 
   function rowHtml(r, esc, withCountry) {
+    if (r.i === 'next_meeting' && r.v && !upcoming({ d: r.v, t: r.scheduled_time })) {
+      r = { ...r, v: null, d: null, st: 'unavailable' };
+    }
     const arrow = r.dir === 'up' ? '▲' : r.dir === 'down' ? '▼' : r.dir === 'flat' ? '■' : '';
     const chg = r.chg == null ? '' : `${arrow} ${r.chg > 0 ? '+' : ''}${fmt(r.chg)}`;
     const p = pctOf(r);
     const pc = p == null ? `<span class="pcttxt">no ${win}y base</span>`
       : `<div class="pctbar ${p >= 90 ? 'hi' : p <= 10 ? 'lo' : ''}"><i style="left:${p}%"></i></div><span class="pcttxt">${ord(Math.round(p))} pct, ${win}y</span>`;
-    const kept = r.st !== 'ok';
+    const kept = !['ok', 'calendar'].includes(r.st);
     const stale = r.age != null && r.age > (r.b === 'credit' ? 300 : staleDays(r.f)); // BIS credit and property prints lag about six months
     const name = withCountry ? `${esc(CODE[r.c] || r.c)} · ${esc(r.c)}` : esc(lbl(r.i));
     const cp = compo(r.v);
@@ -203,7 +206,7 @@
     return `<div class="cty-row${kept ? ' kept' : ''}${stale ? ' stale' : ''}" data-k="${esc(r.c + '|' + r.i)}">
       <div>${name}</div>
       <div class="v">${esc(fmt(r.v))}<span class="u">${esc(r.u)}</span></div>
-      <div class="d">${esc(ddate(r.d))}${kept ? ' · kept' : ''}${r.lag ? `<span class="lagtag" title="The publisher has released a newer period than this line shows">newer print out: ${esc(r.lag)}</span>` : ''}</div>
+      <div class="d">${esc(ddate(r.d))}${kept ? ' · kept' : ''}${r.lag ? `<span class="lagtag" title="Check the scheduled release against the source">newer period scheduled: ${esc(r.lag)}</span>` : ''}</div>
       <div class="chg ${r.dir === 'up' ? 'pos' : r.dir === 'down' ? 'neg' : ''}">${esc(chg)}</div>
       <div class="pc">${pc}</div></div>`;
   }
@@ -218,17 +221,17 @@
       return `<div class="gl"><b>${esc(name)}</b><span class="v">${esc(fmt(r.v))}</span><span class="u">${esc(shortUnit(r))}</span>
         <span class="w ${p >= 90 ? 'neg' : p <= 10 ? 'pos' : ''}">${p == null ? '' : `${esc(word(p))}, ${ord(Math.round(p))} pct ${win}y`} ${arrow}</span></div>`;
     }).join('');
-    const fresh = rows.filter((r) => r.age != null && r.age <= 7 && r.st === 'ok' && !/daily|business|trading/i.test(r.f) && !['next_meeting', 'last_rate_change'].includes(r.i))
+    const fresh = rows.filter((r) => r.st === 'ok' && r.scheduled && daysTo(r.scheduled) >= -7 && daysTo(r.scheduled) <= 0)
       .sort((a, b) => rank(a.i) - rank(b.i));
     const c = rows[0] && rows[0].c;
-    const cal = (calData || []).filter((e) => e.c === c && e.d >= todaySgt());
+    const cal = (calData || []).filter((e) => e.c === c && upcoming(e));
     const cb = cal.find((e) => e.k === 'cb');
     const soon = cal.filter((e) => e.k === 'data' && daysTo(e.d) <= 14).slice(0, 6);
-    const ahead = (cb ? `<div class="gl-new"><b>Next policy decision:</b> ${esc(dayName(cb.d))}${cb.t ? ` ${esc(cb.t)} SGT` : ''} (in ${daysTo(cb.d)} days)</div>` : '')
+    const ahead = (cb ? `<div class="gl-new"><b>Next policy decision:</b> ${esc(dayName(cb.d))}${cb.t ? ` ${esc(cb.t)} SGT${cb.standard ? ' (usual time)' : ''}` : ''} (in ${daysTo(cb.d)} days)</div>` : '')
       + (soon.length ? `<div class="gl-new"><b>Due in the next 14 days:</b> ${soon.map((e) => `${esc(dayName(e.d))} ${esc(shortEv(e))}`).join(' · ')}</div>` : '');
     if (!items && !fresh.length && !ahead) return '';
     return `<div class="card cty-glance">${items}${ahead}
-      ${fresh.length ? `<div class="gl-new"><b>Released in the last 7 days:</b> ${fresh.map((r) => `${esc(lbl(r.i))} ${esc(fmt(r.v))}`).join(' · ')}</div>` : ''}</div>`;
+      ${fresh.length ? `<div class="gl-new"><b>Past 7 days · periods matched to scheduled releases:</b> ${fresh.map((r) => `${esc(dayName(r.scheduled))} ${esc(lbl(r.i))} ${esc(fmt(r.v))}`).join(' · ')}</div>` : ''}</div>`;
   }
   const shortUnit = (r) => {
     const u = r.u || '';
@@ -236,7 +239,7 @@
     if (/3m annualised/.test(u)) return '% 3m ann.'; if (/GDP/i.test(u)) return '% GDP'; if (/y\/y|yoy/.test(u)) return '% y/y'; if (/%|labour force/i.test(u)) return '%';
     return u.slice(0, 18);
   };
-  const moreHtml = (r, esc) => `<div class="cty-more">${esc(r.ag)} · ${esc(r.f)}${r.st !== 'ok' ? ' · last fetch failed, value kept from the last good run' : ''}
+  const moreHtml = (r, esc) => `<div class="cty-more">${esc(r.ag)} · ${esc(r.f)}${r.st === 'retained' ? ' · last fetch failed, value kept from the last good run' : ''}
     ${r.note ? `<br>${esc(r.note)}` : ''}${r.src ? `<br><a href="${esc(r.src)}" target="_blank" rel="noopener">source</a>` : ''}
     ${typeof r.v === 'number' ? '<div class="hist"><span class="muted">Loading history…</span></div>' : ''}</div>`;
   // ---------- history panel (owner's ask 29 Nov 2026): last 1-20 years as a chart, a table and a CSV ----------
@@ -300,6 +303,7 @@
   let calData = null, calC = 'All', calN = 14;
   try { calC = localStorage.getItem('md.cal.c') || calC; calN = +(localStorage.getItem('md.cal.n') || calN); } catch (_) {}
   const todaySgt = () => new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
+  const upcoming = (e) => e.d >= todaySgt() && (!e.t || Date.parse(e.d + 'T' + e.t + ':00+08:00') > Date.now());
   const daysTo = (d) => Math.round((Date.parse(d + 'T00:00:00Z') - Date.parse(todaySgt() + 'T00:00:00Z')) / 864e5);
   const dayName = (d) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
   const shortEv = (e) => (e.k === 'cb' ? 'policy decision' : e.i.map(lbl).slice(0, 2).join(', ') + (e.i.length > 2 ? ' +' + (e.i.length - 2) : ''));
@@ -314,15 +318,15 @@
   }
   function calendarHtml(d, esc) {
     const t0 = todaySgt();
-    const evs = (d.cal || []).filter((e) => e.d >= t0 && daysTo(e.d) <= calN && (calC === 'All' || e.c === calC || (calC === 'Central banks' && e.k === 'cb')));
+    const evs = (d.cal || []).filter((e) => upcoming(e) && daysTo(e.d) <= calN && (calC === 'All' || e.c === calC || (calC === 'Central banks' && e.k === 'cb')));
     const tools = `<div class="cal-tools"><select id="calC">${['All', 'Central banks', ...COUNTRIES].map((c) => `<option${c === calC ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select>
       <div class="seg" id="calN">${[7, 14, 30, 90].map((n) => `<button data-n="${n}" class="${n === calN ? 'active' : ''}">${n}d</button>`).join('')}</div>
-      <span class="small muted">${evs.length} events · times SGT</span></div>`;
+      <span class="small muted">${evs.length} events · times SGT · * usual release time, untimed dates local</span></div>`;
     if (!d.cal) return tools + '<div class="card empty">The calendar arrives with the next daily run.</div>';
     if (!evs.length) return tools + '<div class="card empty">Nothing scheduled in this window.</div>';
     const days = [...new Set(evs.map((e) => e.d))];
     return tools + days.map((day) => `<div class="card cal-day"><h3>${esc(dayName(day))}${day === t0 ? ' · today' : daysTo(day) === 1 ? ' · tomorrow' : ''}</h3>
-      ${evs.filter((e) => e.d === day).map((e) => `<div class="cal-ev${e.k === 'cb' ? ' cb' : ''}"><span class="t">${esc(e.t || '—')}</span><span class="c">${esc(CODE[e.c] || e.c)}</span>
+      ${evs.filter((e) => e.d === day).map((e) => `<div class="cal-ev${e.k === 'cb' ? ' cb' : ''}"><span class="t">${esc(e.t || '—')}${e.standard ? '*' : ''}</span><span class="c">${esc(CODE[e.c] || e.c)}</span>
         <span class="e">${e.src ? `<a href="${esc(e.src)}" target="_blank" rel="noopener">${esc(e.ev)}</a>` : esc(e.ev)}${e.per ? ` <span class="muted">(${esc(e.per)})</span>` : ''}</span>
         ${nowLine(d, e, esc)}</div>`).join('')}</div>`).join('');
   }
