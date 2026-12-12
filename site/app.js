@@ -235,6 +235,8 @@
         $('#themesBody').innerHTML = '<div class="card empty">This link is not active.</div>'; return;
       }
     }
+    shareReady = SHARE === 'trades' || SHARE === 'grok';
+    indexAt = Date.now();
     syncChrome(); render();
   }
   $('#loginForm').onsubmit = async (e) => {
@@ -266,14 +268,48 @@
     const latest = missing.map(([m, name]) => { const ds = days(m); return `${missing.length > 1 ? name + ' ' : ''}${ds.length ? dayLabel(ds[ds.length - 1]) : 'none'}`; }).join(', ');
     return `No ${missing.map(([, name]) => name).join(' or ')} Macro Takeaways for ${dayLabel(today)} in the dashboard (checked ${sgt.toISOString().slice(11, 16)} SGT). Latest: ${latest}.`;
   }
-  // A page left open keeps the index it loaded: reload it every ten minutes while the tab is in view.
-  let indexAt = 0;
-  async function refreshIndex() {
-    if (document.hidden || !state.index || Date.now() - indexAt < 10 * 60000) return;
-    try { state.index = await rpc('dash_index'); indexAt = Date.now(); syncChrome(); } catch { /* keep the index already shown */ }
+  const refreshAfter = 10 * 60000;
+  let indexAt = 0, refreshing = false, shareReady = false;
+  async function refreshIndex(resume = false) {
+    // Standalone Trades and Grok shares have no dash_index. Wait for their own gate.
+    if (document.hidden || refreshing || (!state.index && !shareReady)) return;
+    if (Date.now() - indexAt < (resume ? 60000 : refreshAfter)) return;
+    refreshing = true;
+    try {
+      if (state.index) {
+        try {
+          const next = await rpc('dash_index');
+          if (!Array.isArray(next?.digests)) throw new Error();
+          if (state.date === datesFor(state.model)[0]) state.date = null;
+          state.index = next;
+          syncChrome();
+        } catch {
+          // A failed index must not suppress independent book and feed refreshes.
+          if (state.tab === 'themes' && !feedTab()) {
+            $('#digestMeta').textContent = 'Edition list unavailable · showing previous view';
+            return;
+          }
+        }
+      }
+      indexAt = Date.now();
+      const feed = feedTab();
+      if (feed) await renderFeed(feed, true);
+      else if (state.tab === 'themes') await renderThemes();
+      else if (state.tab === 'trades') await renderTrades();
+    } finally {
+      refreshing = false;
+    }
   }
-  document.addEventListener('visibilitychange', refreshIndex);
+  document.addEventListener('visibilitychange', () => refreshIndex(true));
+  window.addEventListener?.('focus', () => refreshIndex(true));
   setInterval(refreshIndex, 5 * 60000);
+
+  function failedRead(tab, retry) {
+    const body = $('#'+tab+'Body');
+    body.innerHTML = `<div class="card empty" role="alert">Could not load ${tab} at ${sgtTime(Date.now())}. <button id="retry-${tab}">Retry</button></div>`;
+    $('#retry-'+tab).onclick = retry;
+  }
+  const bookHeading = bk => bk ? `book ${bk.updated || ''}${bk.ingested_at ? ' · synced ' + ago(bk.ingested_at) : ''}` : '';
 
   // ---------- chrome ----------
   function syncChrome() {
@@ -286,8 +322,7 @@
     $('#view-scores').hidden = !!ft || (!SCORES[state.tab] && !['positioning', 'trend', 'drivers', 'countries', 'hybrid', 'vol', 'cftc', 'technicals'].includes(state.tab));
     $('#view-feed').hidden = !ft;
     $('#modelSeg').hidden = !!FEEDS[state.tab] || ['voices', 'review', 'positioning', 'trend', 'drivers', 'countries', 'hybrid', 'vol', 'cftc', 'technicals'].includes(state.tab);
-    const bk = state.index?.book?.[state.model];
-    $('#freshness').textContent = bk ? `book ${bk.updated || ''} · synced ${ago(bk.ingested_at)}` : '';
+    if (state.tab !== 'trades') $('#freshness').textContent = bookHeading(state.index?.book?.[state.model]);
     const al = SHARE ? '' : digestAlert(state.index, Date.now());
     $('#alertBar').hidden = !al; $('#alertBar').textContent = al;
   }
@@ -370,16 +405,30 @@
     carbon: 'Carbon', neon: 'Neon', pipeline_neon: 'Pipeline Neon' };
   const feedState = {};
 
-  async function renderFeed(family) {
+  async function renderFeed(family, force = false) {
+    const my = ++seq;
     const fs = (feedState[family] ||= { index: null, date: null, source: null, rows: {} });
-    // An empty index is not cached: the first backfill may land while the page is open.
-    try {
-      if (!fs.index?.length) fs.index = await rpc('dash_feed_index', { p_family: family });
-    } catch (e) {
-      $('#feedBody').innerHTML = `<div class="card empty">Could not load ${esc(FEEDS[family].name)}: ${esc(e.message || e)}</div>`;
-      return;
+    const active = () => my === seq && feedTab() === family;
+    if (force || !fs.index?.length || Date.now() - fs.at >= refreshAfter) {
+      $('#feedMeta').textContent = '';
+      $('#sourceSeg').innerHTML = '';
+      $('#feedBody').innerHTML = '<div class="muted">Loading…</div>';
+      try {
+        const next = await rpc('dash_feed_index', { p_family: family });
+        if (!active()) return;
+        if (!Array.isArray(next)) throw new Error();
+        if (fs.date === fs.index?.[0]?.d) fs.date = null;
+        fs.index = next;
+        fs.at = Date.now();
+        fs.rows = {};
+      } catch {
+        if (active()) {
+          $('#feedDate').innerHTML = '';
+          failedRead('feed', () => renderFeed(family, true));
+        }
+        return;
+      }
     }
-    if (feedTab() !== family) return;
     const ds = fs.index.map((x) => x.d);
     if (!ds.length) { $('#feedBody').innerHTML = `<div class="card empty">No ${esc(FEEDS[family].name)} emails ingested yet.</div>`; $('#feedDate').innerHTML = ''; $('#sourceSeg').innerHTML = ''; return; }
     if (!fs.date || !ds.includes(fs.date)) fs.date = ds[0];
@@ -389,14 +438,16 @@
     $('#feedNext').onclick = () => { const i = ds.indexOf(fs.date); if (i > 0) { fs.date = ds[i - 1]; renderFeed(family); } };
     $('#feedBody').innerHTML = '<div class="muted">Loading…</div>';
     const key = fs.date;
-    const my = ++seq;
+    $('#feedMeta').textContent = '';
     try {
-      if (!fs.rows[key]) fs.rows[key] = await rpc('dash_feed', { p_family: family, p_d: key });
-    } catch (e) {
-      if (my === seq) $('#feedBody').innerHTML = `<div class="card empty">Could not load this date: ${esc(e.message || e)}</div>`;
+      const next = fs.rows[key] || await rpc('dash_feed', { p_family: family, p_d: key });
+      if (!active()) return;
+      if (!Array.isArray(next)) throw new Error();
+      fs.rows[key] = next;
+    } catch {
+      if (active()) failedRead('feed', () => renderFeed(family, true));
       return;
     }
-    if (my !== seq || feedTab() !== family) return;
     const rows = fs.rows[key] || [];
     const sources = [...new Set(rows.map((r) => r.source))];
     const pref = [fs.source, state.model, 'carbon', 'opus', 'fable', 'chatgpt', 'grokbot', 'gemini', 'claude'];
@@ -481,14 +532,22 @@
   function step(k) { const ds = datesFor(state.model); const i = ds.indexOf(state.date); const j = i + k; if (j >= 0 && j < ds.length) { state.date = ds[j]; renderThemes(); } }
 
   async function renderThemes() {
+    const my = ++seq;
+    $('#digestMeta').textContent = '';
     const ds = datesFor(state.model);
     if (!ds.length) { $('#themesBody').innerHTML = '<div class="card empty">No digests ingested for this model yet.</div>'; $('#dateSel').innerHTML = ''; return; }
     if (!state.date || !ds.includes(state.date)) state.date = ds[0];
     $('#dateSel').innerHTML = ds.map((d) => `<option value="${d}" ${d === state.date ? 'selected' : ''}>${dayLabel(d)}${d === ds[0] ? ' · latest' : ''}</option>`).join('');
     $('#themesBody').innerHTML = '<div class="muted">Loading…</div>';
-    const my = ++seq;
-    const g = await rpc('dash_digest', { p_model: state.model, p_d: state.date });
-    if (my !== seq) return;
+    const active = () => my === seq && state.tab === 'themes' && !feedTab();
+    let g;
+    try {
+      g = await rpc('dash_digest', { p_model: state.model, p_d: state.date });
+    } catch {
+      if (active()) failedRead('themes', renderThemes);
+      return;
+    }
+    if (!active()) return;
     if (!g) { $('#themesBody').innerHTML = '<div class="card empty">Not found.</div>'; return; }
     $('#digestMeta').textContent = `built ${g.built || '—'} SGT`;
     const sub = (g.subject || '').split('|').slice(1).join('|').trim();
@@ -511,13 +570,26 @@
   }
 
   // ---------- trades ----------
-  async function loadTrades(m) { if (!state.trades[m]) state.trades[m] = await rpc('dash_trades', { p_model: m }); return state.trades[m]; }
-
   async function renderTrades() {
-    $('#tradesBody').innerHTML = '<div class="muted">Loading…</div>';
     const my = ++seq;
-    const full = await loadTrades(state.model);
-    if (my !== seq || state.tab !== 'trades') return;
+    const active = () => my === seq && state.tab === 'trades';
+    $('#freshness').textContent = '';
+    $('#tradeMeta').textContent = '';
+    $('#analytics').innerHTML = '';
+    $('#tradesBody').innerHTML = '<div class="muted">Loading…</div>';
+    let full;
+    try {
+      full = await rpc('dash_trades', { p_model: state.model });
+      if (!Array.isArray(full?.trades)) throw new Error();
+    } catch {
+      if (active()) {
+        $('#tradeDate').innerHTML = '';
+        failedRead('trades', renderTrades);
+      }
+      return;
+    }
+    if (!active()) return;
+    $('#freshness').textContent = bookHeading(full.book);
     const days = bookDays(full);
     if (state.asof && !days.includes(state.asof)) state.asof = null;
     $('#tradeDate').innerHTML = days.map((d, i) => `<option value="${i ? d : ''}" ${(i ? d : null) === state.asof ? 'selected' : ''}>${dayLabel(d)}${i ? '' : ' · latest'}</option>`).join('');
