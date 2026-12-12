@@ -23,7 +23,7 @@ Checked in `dash.digests` and `dash.feeds` for 5 to 12 Dec 2026.
 |---|---|---|
 | `scripts/asia_sweep/asia_feeds.py` (copy in project files `asia_sweep/`, keep byte-identical) | about 50 RSS and Google News search feeds: Nikkei Asia, SCMP, Caixin, Zaobao, Global Times, Xinhua, NHK, Japan Times, Kyodo, Yonhap, Korea Herald, Focus Taiwan, Business Times, Straits Times, CNA, Mint, Economic Times, Antara, Jakarta Post, Bangkok Post, The Nation, The Star, The Edge, Inquirer, Philstar, VnExpress, ABC, AFR, RNZ, plus per-country policy/politics searches. Standard library, about 3 s, macro title filter, de-duplicated, 40 a country | run by the task |
 | Task "Asia sweep: Asia-Pacific macro, politics, data, markets" `trig_01GMh9LvJE8sLGMeoHxqhNxu` (fresh session, project default model, prompt `scripts/asia_sweep/asia_sweep_prompt.txt`) | runs the script, 12 Exa searches for official data and remarks (+6 confirm calls), grades H/M/L with "touch" and "why", uploads Drive `asia_sweep_latest` and `asia_headlines_raw_latest` (folder `1LLeu…`), copies to project files `asia_sweep/sweeps/` | 06:13 SGT daily |
-| R77 ASIA RADAR (both Takeaways) | reads `asia_sweep_latest`; ASIA RADAR block after the 60 seconds; Asian change-of-government, policy, data-surprise and 2-sigma items get their own 60-seconds line (replaces R48's three-source test for Asia); footer "Asia radar: ..." | proposed 12 Dec, applies Sun 20 Dec 20:00 SGT |
+| R77 ASIA RADAR (both Takeaways) | reads `asia_sweep_latest`; ASIA RADAR block after the 60 seconds; Asian change-of-government, policy, data-surprise and 2-sigma items get their own 60-seconds line (replaces R48's three-source test for Asia); footer "Asia radar: ..." | in force early 12 Dec 21:28 SGT on the owner's card yes; first editions Sun 13 Dec |
 | Gemini Carbon prompt | "ASIA RADAR" paragraph appended 12 Dec (built-in browser, read back after reload): reads the same Drive file, same block and 60-seconds rule | from Sun 13 Dec 07:05 SGT |
 
 Neon and Pipeline Neon were not changed (owner approved the Carbon change only).
@@ -32,5 +32,5 @@ Neon and Pipeline Neon were not changed (owner approved the Carbon change only).
 
 - First scheduled run Sun 13 Dec 06:13 SGT: `asia_sweep/sweeps/asia_sweep_2026-12-13.txt` exists and carries all 15
   country sections; Carbon's 13 Dec edition prints ASIA RADAR.
-- After R77 is in force: both footers print "Asia radar:"; an [H] item has its own 60-seconds bullet.
+- From Sun 13 Dec: both footers print "Asia radar:"; an [H] item has its own 60-seconds bullet.
 - Review 10 Jan 2027: revert if the radar adds no Asia item the other inputs and Gemini copies did not already carry.

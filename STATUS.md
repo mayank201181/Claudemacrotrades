@@ -206,7 +206,7 @@ review date and marked: R04, R05, R06, R07, R08, R09, R10, R12.
 | R65 | TARGET BY JUDGMENT, STOP FLOOR 1.5 OR 2 ATR BY HOLD | 6 Dec | none |
 | R66 | RATIONALE LINE ON EVERY NEW CARD | 7 Dec | none |
 
-- Proposed 12 Dec: R77 ASIA RADAR (both books read Drive `asia_sweep_latest`, ASIA RADAR block after the 60 seconds, Asian political/policy/data shocks get their own 60-seconds line; applies Sun 20 Dec 20:00 SGT; review 10 Jan 2027; `docs/asia_sweep.md`).
+- In force early 12 Dec 21:28 SGT on the owner's card yes: R77 ASIA RADAR (both books read Drive `asia_sweep_latest`, ASIA RADAR block after the 60 seconds, Asian political/policy/data shocks get their own 60-seconds line; first editions Sun 13 Dec; review 10 Jan 2027; `docs/asia_sweep.md`).
 - Proposed 12 Dec: R75 REVERSALS TODAY from the trend labels (both books; applies Sun 13 Dec 20:00 SGT; review 28 Feb 2027).
 - Proposed, all apply Sun 13 Dec 2026 unless opposed: R67 (release-day ladder; review 30 Jun 2027), R68 (R09 carve-out for CFTC positioning; review 31 Mar 2027), R69 (a new primary document in a running story is news, not echo; no review date).
 - Reverted: R03 (FX drivers engine; 1 Nov), R13 (question hunt, scope `opus`; 10 Nov).
@@ -1666,10 +1666,10 @@ a compliance view). Details in `docs/history.md`.
     Gemini caught Thai PM Anutin's 11 Dec confidence vote; Opus left it out and Fable buried it, though our Bloomberg
     pull had it (R48's three-source test kept it off the front page); Japan CGPI, PBoC gold and other Asia data were in
     no Claude input. Built: `scripts/asia_sweep/` (feeds script + prompt, copies in project files `asia_sweep/`), task
-    `trig_01GMh9LvJE8sLGMeoHxqhNxu` 06:13 SGT writing Drive `asia_sweep_latest`; R77 proposed (applies Sun 20 Dec
-    20:00 SGT; putting it in force earlier needs one owner UPDATE, the safety check refused it from the thread);
-    Gemini Carbon prompt has an ASIA RADAR paragraph (12 Dec, read back). OPEN: check the 13 Dec sweep file and
-    Carbon edition; after 20 Dec check both footers; review 10 Jan 2027. `docs/asia_sweep.md`.
+    `trig_01GMh9LvJE8sLGMeoHxqhNxu` 06:13 SGT writing Drive `asia_sweep_latest`; R77 in force early 12 Dec 21:28 SGT
+    on the owner's card yes (first editions Sun 13 Dec);
+    Gemini Carbon prompt has an ASIA RADAR paragraph (12 Dec, read back). OPEN: check the 13 Dec sweep file, Carbon
+    edition and both footers ("Asia radar:"); review 10 Jan 2027. `docs/asia_sweep.md`.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
