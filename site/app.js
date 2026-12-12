@@ -579,27 +579,51 @@
   };
 
   // ---------- stale hourly marks (owner's ask, 9 Dec 2026) ----------
-  // Market time leaves out the weekend, Saturday 05:00 to Monday 05:00 Singapore time (the New York close to the
-  // Asia open). A mark is stale once it is 2 or more market hours old; nothing is called stale during the weekend.
-  const mktMs = (ms) => { const w = ms + 3 * 3600000 - 4 * 86400000, k = Math.floor(w / (7 * 86400000)); return k * 5 * 86400000 + Math.min(w - k * 7 * 86400000, 5 * 86400000); };
-  const mktShut = (ms) => { const w = ms + 3 * 3600000 - 4 * 86400000; return w - Math.floor(w / (7 * 86400000)) * 7 * 86400000 >= 5 * 86400000; };
-  function markAgeLabel(asOfMs, nowMs) {
-    if (!Number.isFinite(asOfMs) || !Number.isFinite(nowMs) || mktShut(nowMs)) return '';
-    const h = (mktMs(nowMs) - mktMs(asOfMs)) / 3600000;
+  // Market week starts at the Asia open for the generic desk clock. FX uses 17:00 New York
+  // on both sides of the weekend. DST changes inside the excluded interval.
+  const nyClock = new Intl.DateTimeFormat('en-GB', { timeZone: 'America/New_York',
+    year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', hourCycle:'h23' });
+  function sessionTime(ms, fx) {
+    // Shift the session boundary to midnight so Saturday and Sunday can be clamped together.
+    if (!fx) return ms + 3 * 3600000;
+    const d = Object.fromEntries(nyClock.formatToParts(ms).map(({type, value}) => [type, Number(value)]));
+    return Date.UTC(d.year, d.month - 1, d.day, d.hour + 7) + ms % 3600000;
+  }
+  function marketClock(ms, fx) {
+    const day = 86400000, week = 7 * day;
+    const stamp = sessionTime(ms, fx) - 4 * day; // Monday after the Unix epoch
+    const weeks = Math.floor(stamp / week), within = stamp - weeks * week;
+    return { active: weeks * 5 * day + Math.min(within, 5 * day), shut: within >= 5 * day };
+  }
+  function markAgeLabel(asOfMs, nowMs, trade) {
+    if (!Number.isFinite(asOfMs) || !Number.isFinite(nowMs)) return '';
+    const fx = /\bFX\b/i.test(trade?.asset_class || '') || /=X$/i.test(trade?.proxy || '');
+    const now = marketClock(nowMs, fx);
+    // The standalone clock has no instrument context and suppresses closed-market alerts.
+    // A book row keeps any lag already accrued at the close, even while the market is shut.
+    if (!trade && now.shut) return '';
+    const h = (now.active - marketClock(asOfMs, fx).active) / 3600000;
     return h < 2 ? '' : `stale by ${Math.floor(h)} h`;
   }
   // The hourly mark of an open trade in the latest book; a frozen convexity mark (touched or settled) does not age.
   const liveAsOf = (t) => (t.status === 'open' && t.live?.as_of && t.live.touched_at == null && t.live.settled_px == null ? new Date(t.live.as_of).getTime() : NaN);
-  const staleTxt = (t) => markAgeLabel(liveAsOf(t), Date.now());
+  const staleTxt = (t) => markAgeLabel(liveAsOf(t), Date.now(), t);
   const staleTag = (t) => { const s = staleTxt(t); return s ? ` <b class="ti-lag" title="Hourly mark of ${esc(sgtTime(t.live.as_of))}; expected within the last 2 market hours">${s}</b>` : ''; };
   function staleBanner(data) {
     if (data.asof) return '';
-    const at = (data.trades || []).map(liveAsOf).filter(Number.isFinite);
-    const s = at.length ? markAgeLabel(Math.max(...at), Date.now()) : '';
+    const rows = (data.trades || []).filter((t) => Number.isFinite(liveAsOf(t)));
+    if (!rows.length || !rows.every(staleTxt)) return '';
+    const at = rows.map(liveAsOf);
+    const s = staleTxt(rows[at.indexOf(Math.max(...at))]);
     return s ? `<div class="ti-lag stale-marks" role="alert" style="grid-column:1/-1">Hourly marks are ${s}: the newest mark on any open trade is ${esc(sgtTime(Math.max(...at)))}. Open R below is not current.</div>` : '';
   }
-  // Sized R (meta.size, e.g. 0.5; absent, null or 1 = one unit): r × size, shown beside the unit R, never instead of it.
-  const sizeOf = (t) => { const s = t.meta?.size; return s == null || s === '' || !Number.isFinite(Number(s)) || Number(s) < 0 || Number(s) === 1 ? null : Number(s); };
+  // Gemini stores the size in size_r. Retain size precedence when both are supplied.
+  function sizeOf(t) {
+    const size = t.meta?.size ?? t.meta?.size_r;
+    if (typeof size !== 'number' && (typeof size !== 'string' || !size.trim())) return null;
+    const s = Number(size);
+    return Number.isFinite(s) && s >= 0 && s !== 1 ? s : null;
+  }
   const sizedR = (t, r) => (n(r) == null ? null : n(r) * (sizeOf(t) ?? 1));
   const sizedTag = (t, r) => (sizeOf(t) == null || n(r) == null ? '' : ` <span class="muted small">(size ${sizeOf(t)}: ${fmtR(sizedR(t, r))})</span>`);
   // Sized total of a set, only when a trade in it carries a size: "" keeps an unsized book exactly as it was.
@@ -656,7 +680,16 @@
     if (!isSpreadCard(t) && /^closed-(touch|expiry)$/.test(t.status || '')) return r > 0 ? 1 : 0;
     return p0f == null ? null : Math.min(1, Math.max(0, (r + 1) * p0f));
   };
-  function convexityStat(trades) {
+  // Leave measured lag out of open totals. An unmarked row still prevents a numeric total.
+  function openMarks(rows, asof) {
+    const fresh = asof ? rows : rows.filter((t) => !staleTxt(t));
+    const stale = rows.length - fresh.length;
+    const unmarked = rows.filter((t) => curR(t) == null).length;
+    const total = unmarked || !fresh.length ? null : fresh.reduce((a, t) => a + curR(t), 0);
+    const note = stale ? ` <b class="ti-lag">(${stale} stale excluded)</b>` : '';
+    return { fresh, unmarked, total, note };
+  }
+  function convexityStat(trades, asof) {
     const cx = trades.filter(isConvex);
     if (!cx.length) return null;
     const settled = cx.filter(isClosed), open = cx.filter((t) => t.status === 'open'), pending = cx.filter((t) => t.status === 'pending');
@@ -668,11 +701,11 @@
     const price = avg(scored.filter((t) => p0fillOf(t) != null), p0fillOf);
     const atGate = settled.filter((t) => cmeta(t).pgate === 'yes').length;
     // A14 SITE-01: an open card with no mark is not flat; the total is unavailable until every card is marked.
-    const openR = open.every((t) => curR(t) != null) ? open.reduce((a, t) => a + curR(t), 0) : null;
+    const marks = openMarks(open, asof);
     const pc = (x) => (x == null ? '—' : `${(x * 100).toFixed(1)}%`);
     return {
       cum, html: `settled ${settled.length} · says ${pc(says)} · paid ${pc(paid)} · price ${pc(price)} · at gate ${atGate}`
-        + ` · ${open.length} open${pending.length ? ` +${pending.length}p` : ''}${open.length ? `, model ${fmtR(openR)}` : ''}`,
+        + ` · ${open.length} open${pending.length ? ` +${pending.length}p` : ''}${open.length ? `, model ${fmtR(marks.total)}${marks.note}` : ''}`,
     };
   }
 
@@ -717,15 +750,12 @@
     const dur = all.filter(isDurable);
     const closed = trades.filter(isClosed), open = trades.filter((t) => t.status === 'open'), pending = trades.filter((t) => t.status === 'pending');
     const missed = trades.filter((t) => /missed|void|vetoed/.test(t.status || ''));
-    const cx = convexityStat(all);
+    const cx = convexityStat(all, data.asof);
     const tw = twinStat(trades);
     const scored = closed.filter((t) => !noResult(t)), noRes = closed.length - scored.length;
     const wins = scored.filter((t) => n(t.result_r) > 0).length;
     const cum = scored.reduce((a, t) => a + n(t.result_r), 0);
-    const unmarked = open.filter((t) => curR(t) == null).length; // A14 SITE-01: never read as +0.00R
-    // A stale hourly mark is left out of the "now" total and counted beside it.
-    const fresh = data.asof ? open : open.filter((t) => !staleTxt(t)), nStale = open.length - fresh.length;
-    const openR = unmarked || !fresh.length ? null : fresh.reduce((a, t) => a + curR(t), 0);
+    const { fresh, unmarked, total: openR, note } = openMarks(open, data.asof);
     const notCarded = tested.filter((x) => x.verdict === 'not carded');
     const priced = notCarded.filter((x) => x.outcome && n(x.outcome.ret5) != null);
     const near = priced.filter((x) => n(x.ev) != null && n(x.ev) >= 0.15), far = priced.filter((x) => n(x.ev) != null && n(x.ev) < 0.15);
@@ -745,7 +775,7 @@
         const inner = [dOpen ? `${dOpen} durable` : '', cOpen ? `${cOpen} convexity` : ''].filter(Boolean).join(', ');
         const v = `${open.length + dOpen + cOpen}${inner ? ` <span class="small">(${inner})</span>` : ''}${pending.length ? ` +${pending.length}p` : ''}`;
         const what = inner ? `the other ${open.length}` : '';
-        return stat('Open', v, !open.length ? (inner ? 'no daily trade open' : 'none open') : unmarked ? `${unmarked} of ${open.length} not marked yet` : `${what ? what + ' ' : ''}marked ${fmtR(openR)} ${data.asof ? 'at that day\'s marks' : 'now'}${nStale ? ` <b class="ti-lag">(${nStale} stale excluded)</b>` : ''}${unmarked ? '' : sizedSum(fresh, curR)}`, cls(openR));
+        return stat('Open', v, !open.length ? (inner ? 'no daily trade open' : 'none open') : unmarked ? `${unmarked} of ${open.length} not marked yet` : `${what ? what + ' ' : ''}marked ${fmtR(openR)} ${data.asof ? 'at that day\'s marks' : 'now'}${note}${sizedSum(fresh, curR)}`, cls(openR));
       })(),
       cx ? stat('Convexity', fmtR(cx.cum), `${cx.html} · 1R = premium, never summed with linear R`, cls(cx.cum)) : '',
       tw ? stat('FX option twins', tw.n ? `${fmtR(tw.twin)} vs ${fmtR(tw.card)}` : '—', `average R of the option against its card, ${tw.n} finished pair${tw.n === 1 ? '' : 's'} · ${tw.running} running · R18 trial, outside the book`) : '',
@@ -753,9 +783,8 @@
         const dc = dur.filter(isClosed), dop = dur.filter((t) => t.status === 'open'), dpe = dur.filter((t) => t.status === 'pending');
         const ds = dc.filter((t) => !noResult(t)), dno = dc.length - ds.length;
         const dcum = ds.reduce((a, t) => a + n(t.result_r), 0);
-        const dun = dop.filter((t) => curR(t) == null).length;
-        const dopen = dun ? null : dop.reduce((a, t) => a + curR(t), 0);
-        return stat('Durable (3-month)', fmtR(dcum), `${ds.length} closed, ${ds.filter((t) => n(t.result_r) > 0).length} won${dno ? ` · ${dno} no result, not counted` : ''}${sizedSum(ds, (t) => t.result_r) && sizedSum(ds, (t) => t.result_r) + ' realised'} · ${dop.length} open${dpe.length ? ` +${dpe.length}p` : ''}${dop.length ? `, marked ${fmtR(dopen)}` : ''} · not in the figures beside it`, cls(dcum));
+        const marks = openMarks(dop, data.asof);
+        return stat('Durable (3-month)', fmtR(dcum), `${ds.length} closed, ${ds.filter((t) => n(t.result_r) > 0).length} won${dno ? ` · ${dno} no result, not counted` : ''}${sizedSum(ds, (t) => t.result_r) && sizedSum(ds, (t) => t.result_r) + ' realised'} · ${dop.length} open${dpe.length ? ` +${dpe.length}p` : ''}${dop.length ? `, marked ${fmtR(marks.total)}${marks.note}` : ''} · not in the figures beside it`, cls(dcum));
       })() : '',
       stat('Gate pass rate', passRate == null ? '—' : `${passRate.toFixed(0)}%`, `${proposed} carded vs ${notCarded.length} rejected (${ideaDays} days)`),
       stat('Rejected ideas, +5d', avg(priced, (x) => n(x.outcome.ret5)) == null ? '—' : `${fmt(avg(priced, (x) => n(x.outcome.ret5)))} ATR`, `n=${priced.length} · ${priced.filter((x) => n(x.outcome.ret5) > 0).length} moved their way`),
@@ -983,18 +1012,18 @@
     $('#tradesBody').innerHTML = note + gateAudit(tested) + `<div class="tablewrap"><table class="grid"><thead><tr>
       <th>Idea & reason not carded</th><th class="hide-sm">Proxy</th><th class="hide-sm">Dir</th><th>R:R</th><th class="hide-sm">p vs p0</th><th>EV</th><th>Verdict</th><th title="Move in the idea's direction 5 sessions later, in ATR(20) units">+5d ATR</th><th title="Move in the idea's direction to the latest daily close, in ATR(20) units">To date</th>
       </tr></thead><tbody>${out.join('')}</tbody></table></div>
-      <p class="note">Gate: EV = p·r/r − (1−p) > 0 since 9 Oct 2026 (it was +0.3R; a card between 0 and +0.3R is tagged thin edge and scored apart), no r/r floor since 8 Oct. Fail codes (trade_book_spec, the first letter failed): (a) no priceable proxy · (b) stop/target without meaning · (c) expectancy · (d) no catalyst · (e) already priced, or a washout whose crowding is price only · (f) caps and (g) vetoed, both retired 8 Oct 2026. Outcome columns are shadow-tracked by the hourly job from the first price a reader could deal at after the digest (the last live hourly close before 08:00 SGT, or the next open if the market was shut); they are not trades.</p>`;
+      <p class="note">Gate: EV > 0 since 9 Oct 2026. The unadjusted formula is p·r/r − (1−p). The recorded EV includes any payoff adjustments. The earlier gate was +0.3R. Cards between 0 and +0.3R are tagged thin edge and scored apart. No r/r floor since 8 Oct. Fail codes (trade_book_spec, the first letter failed): (a) no priceable proxy · (b) stop/target without meaning · (c) expectancy · (d) no catalyst · (e) already priced, or a washout whose crowding is price only · (f) caps and (g) vetoed, both retired 8 Oct 2026. Outcome columns are shadow-tracked by the hourly job from the first price a reader could deal at after the digest (the last live hourly close before 08:00 SGT, or the next open if the market was shut); they are not trades.</p>`;
     bindRows(data);
   }
 
-  // The gate is on EV, not on p: EV = p·rr − (1−p) > 0 since 9 Oct 2026 (+0.3R before). Solved for p at the
-  // idea's own r/r it reads p > 1 / (1 + rr), the next 5% step above — 45% at 1.5, 30% at 3, 20% at 5.
+  // Tested rows contain the recorded EV, but no versioned payoff multipliers or threshold.
+  // Inverting the unadjusted formula can contradict the desk's actual decision (R09).
   function gateLine(x) {
-    const rr = n(x.rr);
-    if (rr == null || rr <= 0) return '';
-    if (rr < 1 && n(x.ev) != null && n(x.ev) >= 0.3) return `r/r ${fmt(rr)} was below the old 1.0 floor (dropped 8 Oct); EV ${fmtR(x.ev)} clears the gate`;
-    const need = Math.min(100, (Math.floor((100 / (1 + rr)) / 5 + 1e-9) + 1) * 5);
-    return `EV ${fmtR(x.ev)} vs the EV > 0 gate${x.p != null ? ` (p ${fmt(x.p, 0)}% at r/r ${fmt(rr)}; random walk ${fmt(x.p0, 0)}%)` : ''} — at this r/r EV clears only with p ≥ ${need}%`;
+    const facts = [`recorded EV ${fmtR(x.ev)}`];
+    if (x.p != null) facts.push(`p ${fmt(x.p, 0)}%`);
+    if (x.rr != null) facts.push(`r/r ${fmt(x.rr)}`);
+    if (x.p0 != null) facts.push(`random walk ${fmt(x.p0, 0)}%`);
+    return facts.join(' · ');
   }
 
   function ideaDetail(x) {
