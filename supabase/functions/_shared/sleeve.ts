@@ -17,6 +17,9 @@
 // fill rule there ("Mon 7 Dec close") and keeps entry null, so it is left to the Sunday task.
 import { type Bar, HOUR, isLive } from './marks.ts';
 
+import { venueOpen } from './closures.ts';
+import { proxyDay, proxyVenue } from './proxy_session.ts';
+
 const SGT = 8 * HOUR;
 const DAY = 24 * HOUR;
 
@@ -36,7 +39,7 @@ export type SleeveVerdict =
   | { kind: 'unpriced'; reason: string };
 
 export interface SleeveOpts {
-  validSessions?: number; // the limit's life in weekday sessions from its open date (the sleeve task: 10)
+  validSessions?: number; // the limit's life in exchange sessions from its open date (the sleeve task: 10)
   refBand?: number;       // the proxy must trade within this share of the card's REF when the window opens
 }
 
@@ -80,7 +83,21 @@ export function sleeveLimitFill(t: SleeveRow, hourly: Bar[], now: number, opts: 
   if (stop != null && !(dir > 0 ? stop < limit : stop > limit)) return { kind: 'unpriced', reason: `stop ${stop} is on the wrong side of the limit ${limit}` };
   const od = (t.opened ?? '').match(/\d{4}-\d{2}-\d{2}/)?.[0];
   const start = od ? Date.parse(od + 'T00:00:00Z') - SGT : NaN;
-  const lastDay = od ? nthWeekday(od, validSessions) : null;
+  const symbols = t.proxy.split(/[-/](?=[A-Z^])/);
+  const venues = symbols.map(s => proxyVenue(s)[0]);
+  const session = (d: string) => venues.every(v => venueOpen(d, v));
+  const dayOf = (ts: number) => proxyDay(symbols[0], ts);
+  let lastDay: string | null = null;
+  if (od && nthWeekday(od, 1) && validSessions >= 1) {
+    let left = validSessions;
+    for (let ms = start + SGT; left > 0; ms += DAY) {
+      const day = ymd(ms);
+      if (venues.some(v => venueOpen(day, v) == null)) {
+        return { kind: 'unpriced', reason: 'refresh the venue calendar for ' + day };
+      }
+      if (session(day) && --left === 0) lastDay = day;
+    }
+  }
   if (!od || !Number.isFinite(start) || !lastDay) return { kind: 'unpriced', reason: `open date ${t.opened ?? '-'} not read` };
   if (!hourly.length) return { kind: 'unpriced', reason: `no hourly bars for ${t.proxy}` };
   if (hourly[0].ts > start) return { kind: 'unpriced', reason: `hourly bars for ${t.proxy} start after the card's open date` };
@@ -97,8 +114,9 @@ export function sleeveLimitFill(t: SleeveRow, hourly: Bar[], now: number, opts: 
   }
 
   for (const b of window) {
-    // The limit lives `validSessions` weekdays; a bar dated after the last of them cannot fill it.
-    if (ymd(b.ts) > lastDay) return { kind: 'waiting', reason: `limit ${limit} lapsed after ${validSessions} sessions (${lastDay}): the Sunday task closes it` };
+    const day = dayOf(b.ts);
+    if (day < od || !session(day) || symbols.some(s => proxyDay(s, b.ts) !== day)) continue;
+    if (day > lastDay) return { kind: 'waiting', reason: `limit ${limit} lapsed after ${validSessions} sessions (${lastDay}): the Sunday task closes it` };
     if (dir > 0 ? b.l <= limit : b.h >= limit) {
       const touched = dir > 0 ? b.l : b.h;
       return {
@@ -111,7 +129,7 @@ export function sleeveLimitFill(t: SleeveRow, hourly: Bar[], now: number, opts: 
     }
   }
   const last = window[window.length - 1];
-  if (ymd(now - HOUR) > lastDay) {
+  if (dayOf(now - HOUR) > lastDay) {
     return { kind: 'waiting', reason: `limit ${limit} lapsed after ${validSessions} sessions (${lastDay}): the Sunday task closes it` };
   }
   return { kind: 'waiting', reason: `limit ${limit} not touched to ${last ? sgtStamp(last.ts + HOUR) : od}` };
