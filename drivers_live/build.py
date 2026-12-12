@@ -4,7 +4,7 @@ Descriptive only: rolling correlations, betas and a small regression per target,
 five-year history. No backtest, no edge verdict, nothing here moves a card. Published as derived statistics only
 (moves, correlations, betas, percentiles); raw price series are not published.
 
-Sources: Yahoo daily closes (FX, DXY, equities, oil, gold, VIX, UST 10y), US Treasury par curve (US 2y, with FRED
+Sources: Yahoo FX hourly with a fixed historical proxy, daily DXY, equities, oil, gold, VIX, UST 10y, US Treasury par curve (US 2y, with FRED
 DGS2 for history), ECB AAA curve 2y (EUR), Japan MOF JGB 2y (JPY), CFTC TFF (net USD vs 7 G10 futures).
 
 Run: python -m drivers_live.build --out out
@@ -26,6 +26,8 @@ from zoneinfo import ZoneInfo
 
 import numpy as np
 import pandas as pd
+
+from scripts.freshness import is_session, prior_close, symbol_calendar
 
 NOW = datetime.now(timezone.utc)
 HIST_YEARS = 5          # comparison window for percentiles
@@ -103,10 +105,16 @@ def yahoo_chart(sym, query, *, timeout=60, tries=3):
     return json.loads(body)["chart"]["result"][0]
 
 
+# Fixed boundary, covering today's 120-session fit. A rolling boundary would
+# rewrite observed closes as proxies. No private data stored on a public runner.
+FX_NATIVE_FROM = date(2026, 6, 1)
+NY = ZoneInfo("America/New_York")
+
+
 def completed_fx_series(daily, hourly, now):
-    zone = ZoneInfo("America/New_York")
-    # The older daily history retains the existing next-weekday open convention.
-    # A weekend or live timestamp is never itself a completed trading-day label.
+    zone = NY
+    # Before the fixed cutover only, use the following calendar day's open.
+    # A Monday open cannot stand in for Friday.
     q = daily["indicators"]["quote"][0]
     days = pd.to_datetime(daily["timestamp"], unit="s", utc=True).tz_convert(
         daily["meta"].get("exchangeTimezoneName") or "UTC"
@@ -114,37 +122,61 @@ def completed_fx_series(daily, hourly, now):
     opens = pd.Series(q["open"], index=pd.Index(days, name="date"), dtype="float64")
     opens = opens[[d.weekday() < 5 for d in days]]
     opens = opens[~opens.index.duplicated(keep="first")].sort_index()
-    historical = opens.shift(-1).dropna()
-    # Ten calendar days are requested at hourly resolution. The last six
-    # complete calendar dates are wholly inside that request in both DST regimes.
-    first = now.astimezone(zone).date() - timedelta(days=6)
-    historical = historical[historical.index < first]
+    historical = pd.Series({
+        d: opens.get(d + timedelta(days=1))
+        for d in opens.index if d < FX_NATIVE_FROM and is_session("FX", d)
+    }, dtype="float64").dropna().rename_axis("date")
     closes = {}
     quote = hourly.get("indicators", {}).get("quote", [{}])[0]
     for ts, close in zip(hourly.get("timestamp", []), quote.get("close", []), strict=True):
         start = datetime.fromtimestamp(ts, timezone.utc).astimezone(zone)
         closing_hour = (start.hour, start.minute, start.second) == (16, 0, 0)
         finished = start + timedelta(hours=1) <= now
-        if (closing_hour and finished and start.weekday() < 5 and start.date() >= first
+        if (closing_hour and finished and start.date() >= FX_NATIVE_FROM and is_session("FX", start.date())
                 and close is not None and np.isfinite(close)):
             closes[start.date()] = close
     observed = pd.Series(closes, dtype="float64", name="close").rename_axis("date")
     return pd.concat([historical, observed]).sort_index()
 
 
+def completed_day(key, now, meta=None):
+    """Last eligible date at the venue, including the current session only after close."""
+    zone = ZoneInfo("Asia/Tokyo") if key == "NKY" else NY
+    local = now.astimezone(zone)
+    h, m = (15, 30) if key == "NKY" else (16, 0) if key in ("SPX", "SOX") else (17, 0)
+    close = local.replace(hour=h, minute=m, second=0, microsecond=0)
+    regular = ((meta or {}).get("currentTradingPeriod") or {}).get("regular") or {}
+    if regular.get("end"):
+        # Use the publisher's session end for shortened days. After the bell
+        # Yahoo can already describe tomorrow's session, so require same date.
+        end = datetime.fromtimestamp(regular["end"], zone)
+        if end.date() == local.date() and end.hour >= 12:
+            close = end
+    boundary = local.date() + timedelta(days=int(local >= close))
+    return prior_close(boundary, symbol_calendar(key, "drivers"), "daily")
+
+
 def yahoo(sym):
     res = yahoo_chart(sym, "range=10y&interval=1d")
     if sym.endswith("=X"):
-        try:
-            hourly = yahoo_chart(sym, "range=10d&interval=60m", timeout=12, tries=1)
-        except Exception as error:
-            log("No verified recent 17:00 New York hourly FX close", sym, type(error).__name__)
-            hourly = {}
-        return completed_fx_series(res, hourly, NOW)
+        first = datetime.combine(FX_NATIVE_FROM, datetime.min.time(), tzinfo=NY)
+        interval = f"period1={int(first.timestamp())}&period2={int(NOW.timestamp())}&interval=60m"
+        hourly = yahoo_chart(sym, interval, timeout=20, tries=2)
+        series = completed_fx_series(res, hourly, NOW)
+        if series.empty or series.index[-1] < FX_NATIVE_FROM:
+            raise ValueError("No verified NY close in hourly FX history")
+        return series
     tz = res["meta"].get("exchangeTimezoneName") or "UTC"
     idx = pd.to_datetime(res.get("timestamp", []), unit="s", utc=True).tz_convert(tz).date
     s = pd.Series(res["indicators"]["quote"][0]["close"], index=pd.Index(idx, name="date"), dtype="float64").dropna()
-    return s[~s.index.duplicated(keep="last")].sort_index()
+    key = next(k for k, (_, code, _) in YAHOO.items() if code == sym)
+    due = completed_day(key, NOW, res["meta"])
+    calendar = symbol_calendar(key, "drivers")
+    s = s[~s.index.duplicated(keep="last")].sort_index()
+    s = s[[d <= due and is_session(calendar, d) for d in s.index]]
+    if s.empty:
+        raise ValueError("No completed session")
+    return s
 
 
 def ust2y():
@@ -292,6 +324,11 @@ def aligned(levels, kinds, keys):
     return pd.DataFrame({k: changes(df[k], kinds[k]) for k in keys}).dropna()
 
 
+def linked_weights(returns):
+    """Translate daily percentage-point contributions to initial-notional units."""
+    return (1 + returns / 100).cumprod().shift(1, fill_value=1)
+
+
 def weekly_spark(series, n_weeks=52):
     s = series.dropna()
     if s.empty:
@@ -325,14 +362,15 @@ def build(out_dir):
             break
         try:
             o = fn()
-            cal = sorted(set(us.index) | set(o.index))
-            cal = [d for d in cal if d >= max(us.index[0], o.index[0])]
-            a = us.reindex(cal).ffill()
-            b = o.reindex(cal).ffill()
-            diff = ((a - b) * 100).dropna()  # bp, each leg carried from its own last print
+            # Use only joint observations. A forward-filled leg gives the
+            # differential, regressions and correlations an unearned date.
+            rates = pd.concat([us, o], axis=1).dropna().sort_index()
+            if rates.empty:
+                raise ValueError("No same-session 2y observations")
+            diff = (rates.iloc[:, 0] - rates.iloc[:, 1]) * 100
             levels[key], kinds[key], names[key] = diff, "bp", DRIVER_NAME[key]
             rates_note.append({"pair": key[-3:], "source": src, "us_last": us.index[-1].isoformat(), "other_last": o.index[-1].isoformat(),
-                               "us_2y": rnd(us.iloc[-1], 3), "other_2y": rnd(o.iloc[-1], 3)})
+                               "us_2y": rnd(rates.iloc[-1, 0], 3), "other_2y": rnd(rates.iloc[-1, 1], 3)})
         except Exception as e:  # noqa: BLE001
             failures.append(f"{DRIVER_NAME[key]} ({src}): {type(e).__name__}")
             log("fail", key, e)
@@ -393,19 +431,24 @@ def build(out_dir):
                     if i == len(ch):
                         betas_last = b
                 r2_last = r2s[-1]
-                # attribution over the last 21 common sessions: beta x summed driver changes
-                n = min(21, len(ch))
+                # Link each day's contribution using actual prior wealth.
+                # The residual includes the intercept and unexplained returns.
+                n = 21
+                returns = ch[tkey].iloc[-n:]
+                weights = linked_weights(returns)
                 parts = []
                 for j, k in enumerate(mk):
-                    dx = float(ch[k].iloc[-n:].sum())
-                    parts.append({"key": k, "name": names[k], "unit": DRIVER_UNIT[kinds[k]], "driver_move": rnd(dx, 3),
-                                  "beta": rnd(float(betas_last[j + 1]), 4), "contrib": rnd(float(betas_last[j + 1]) * dx, 3)})
-                act = float(ch[tkey].iloc[-n:].sum())
+                    dx = ch[k].iloc[-n:]
+                    move = ((1 + dx / 100).prod() - 1) * 100 if kinds[k] == "px" else dx.sum()
+                    beta = float(betas_last[j + 1])
+                    parts.append({"key": k, "name": names[k], "unit": DRIVER_UNIT[kinds[k]], "driver_move": rnd(move, 3),
+                                  "beta": rnd(beta, 4), "contrib": rnd(beta * weights.dot(dx), 3)})
+                act = float(weights.dot(returns))
                 fit = sum(p["contrib"] or 0 for p in parts)
                 model = {"drivers": mk, "r2_60": rnd(r2_last, 2), "r2_pct5y": pct_rank(r2s[:-1], r2_last),
                          "r2_med5y": rnd(float(np.nanmedian(r2s[:-1])), 2), "act_1m": rnd(act, 3), "fit_1m": rnd(fit, 3),
                          "resid_1m": rnd(act - fit, 3), "parts": parts, "sessions": n, "to": ch.index[-1].isoformat(),
-                         "r2_spark": [rnd(v, 2) for v in r2s[-53:-1]]}
+                         "r2_spark": [rnd(v, 2) for v in r2s[-52:]]}
         targets_out.append({"key": tkey, "name": tname, "group": group, "unit": DRIVER_UNIT[kinds[tkey]],
                             "last_date": levels[tkey].index[-1].isoformat(), "moves": tmoves, "drivers": rows, "model": model})
 
@@ -436,19 +479,23 @@ def dollar_block(levels, kinds, rates_note, hist_start):
         d = levels[key]
         h = d[d.index >= (NOW - timedelta(days=365)).date()]
         ch = aligned(levels, kinds, [pair, key])
-        y = ch[pair] * (1 if usd_base else -1)
+        if len(ch) < 21:
+            continue
+        # A reciprocal quote has return -r/(1+r), not -r.
+        y = ch[pair] if usd_base else -ch[pair] / (1 + ch[pair] / 100)
         x = ch[key]
         b = (y.rolling(120).cov(x) / x.rolling(120).var())
         c = y.rolling(120).corr(x)
         n = 21
-        fit = float(b.iloc[-1]) * float(x.iloc[-n:].sum())
-        act = float(y.iloc[-n:].sum())
+        weights = linked_weights(y.iloc[-n:])
+        fit = float(b.iloc[-1]) * weights.dot(x.iloc[-n:])
+        act = weights.dot(y.iloc[-n:])
         note = next((r for r in rates_note if r["pair"] == key[-3:]), {})
         dated_spread = d.copy()
         dated_spread.index = pd.to_datetime(dated_spread.index)
         spread_percentiles = dated_spread.rolling("365D", min_periods=20).rank(method="max", pct=True) * 100
         out["rates"].append({"ccy": key[-3:], "diff_bp": rnd(float(d.iloc[-1]), 1), "as_of": d.index[-1].isoformat(),
-                             "chg_1d": window_move(d, "bp", 1), "chg_1w": window_move(d, "bp", 5), "chg_1m": window_move(d, "bp", 21),
+                             "chg_1d": window_move(d, "bp", 1), "chg_1w": window_move(d, "bp", 5), "chg_1m": rnd(x.iloc[-n:].sum(), 3), "fit_to": ch.index[-1].isoformat(),
                              "pct_1y": pct_rank(h.values, float(d.iloc[-1])),
                              "usd_1m": rnd(act, 2), "rate_model_1m": rnd(fit, 2), "corr120": rnd(float(c.iloc[-1]), 2), **note,
                              "spread_pct_spark": weekly_spark(spread_percentiles)})
@@ -505,6 +552,16 @@ def main():
     if not doc["targets"] or len(doc["targets"]) < 8:
         log("too few targets, refusing to publish")
         sys.exit(2)
+    sgt = NOW.astimezone(ZoneInfo("Asia/Singapore")).date()
+    for target in doc["targets"]:
+        key = target["key"]
+        calendar = symbol_calendar(key, "drivers")
+        expected = min(prior_close(sgt, calendar, "daily"), completed_day(key, NOW))
+        observed = date.fromisoformat(target["last_date"])
+        if expected <= observed <= sgt and is_session(calendar, observed):
+            return
+    log("No target current through its last due close, refusing to publish")
+    sys.exit(2)
 
 
 if __name__ == "__main__":
