@@ -48,7 +48,14 @@ def _parse_current(body,row):
     if p['kind']=='kr':
         text=flat(body.decode(errors='replace'))
         period=re.search(r'(?:announced|reported) that in ([A-Za-z]+) (20\d\d), Korea',text,re.I)
-        if not period:raise ValueError('Trade period missing from MOTIR headline')
+        if not period:
+            # Current general export bulletin places the reference month after the
+            # first export total. Do not infer it from a page or publication date.
+            period = re.search(
+                r"(?:announced|reported) that Korea['’]s exports\b[^;!?]{1,160}?"
+                r"\bin ([A-Za-z]+) (20\d\d)\b", text, re.I)
+        if not period or not month(period[1]):
+            raise ValueError('Trade period missing from MOTIR headline')
         pat=r'(?<!non-)semiconductor (?:exports|shipments) (?:rose|increased|grew|climbed|surged|soared|fell|declined|dropped|decreased)\s+([\d,.]+)\s*percent(?: year.on.year)? to (?:USD\s*|US\$\s*|\$)([\d,.]+) billion'
         m=re.search(pat,text,re.I)
         if not m:raise ValueError('No paired semiconductor dollar value and growth in monthly bulletin')

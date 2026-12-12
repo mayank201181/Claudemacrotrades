@@ -1,4 +1,8 @@
-"""Current and historical Japanese customs partner ranks from every geographic release file."""
+"""Current and historical Japanese customs partner ranks from every geographic release file.
+
+Codes from https://www.customs.go.jp/toukei/sankou/code/country_e.htm (12 Dec 2026).
+The file maps individual ISO economies only. Unmapped top-five codes fail closed.
+"""
 import calendar,csv,io,json
 from datetime import date
 from pathlib import Path

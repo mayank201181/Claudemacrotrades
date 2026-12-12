@@ -1,4 +1,9 @@
-"""U.S. Census monthly goods trade in millions of USD, Schedule C country areas only."""
+"""U.S. Census monthly goods trade in millions of USD, Schedule C country areas only.
+
+Schedule C country identifiers from https://www.census.gov/foreign-trade/schedules/c/country.txt
+use ISO alpha-3 for entries with ISO alpha-2 codes. Group totals do not participate.
+Checked against the Census country workbook on 12 Dec 2026.
+"""
 import calendar,collections,functools,json
 from datetime import date
 from pathlib import Path
