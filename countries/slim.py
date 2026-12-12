@@ -142,6 +142,24 @@ SGT = ZoneInfo('Asia/Singapore')
 today = date.fromisoformat(snap.get('as_of') or date.today().isoformat())
 end = today + timedelta(days=120)
 
+# Bundle the A55 verdict with its exact input version. The site can age a
+# cached reading across missed runs using the same calendar as the job.
+sys.path.insert(0, str(ROOT.parent))
+from scripts import freshness
+
+sessions = {}
+index = {'/'.join((r['c'], r['b'], r['i'])): r for r in rows}
+for receipt in freshness.countries({'rows': rows}, ROOT, today):
+    if receipt['cadence'] != 'daily':
+        continue
+    cal = receipt['calendar']
+    if cal not in sessions:
+        sessions[cal] = [(today + i * freshness.DAY).isoformat() for i in range(31)
+                         if freshness.is_session(cal, today + i * freshness.DAY)]
+    index[receipt['id']].update(session=cal, lag_sessions=receipt['lag_sessions'],
+                                session_status=receipt['status'])
+
+
 
 def when(d, t, tz):
     if not d:
@@ -234,5 +252,6 @@ for row in rows:
 cal = sorted(groups.values(), key=lambda g: (g['d'], g['t'] or '99', g['c']))
 out = {'as_of': snap.get('as_of'), 'cal': cal, 'fetch_utc': snap.get('fetch_utc'), 'rows': rows,
        'ok': sum(r['st'] == 'ok' for r in rows), 'total': len(rows)}
+out['sessions'] = sessions
 Path(sys.argv[2]).write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')) + '\n')
 print(f"{len(lag)} lines behind their publisher; {out['ok']} of {out['total']} ok, {skipped} raw levels without a year-ago base left out, {held} withheld (wrong or unverified series), {stale} left out as too old, {len(json.dumps(out))} bytes")

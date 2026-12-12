@@ -188,6 +188,22 @@
   // A line is old for its frequency when it is well past its next expected print.
   const staleDays = (f) => (/week/i.test(f) ? 21 : /daily|business|trading/i.test(f) ? 7 : /month/i.test(f) ? 75 : /quarter/i.test(f) ? 200 : 500);
 
+  function sessionWarning(r) {
+    if (!r.session) {
+      // During rollout older snapshots have no calendar metadata.
+      return /^daily/i.test(r.f) && ['markets','rates_curve','financial_conditions','fx_detail'].includes(r.b)
+        ? 'freshness unverified' : '';
+    }
+    if (r.lag_sessions == null) return ({off_calendar: 'off calendar', future: 'future date',
+      unavailable: 'unavailable'})[r.session_status] || 'freshness unverified';
+    const dates = data.sessions && data.sessions[r.session];
+    if (!dates || daysTo(data.as_of) < -31) return 'freshness unverified';
+    const n = r.lag_sessions + dates.filter((d) => d > r.d && d < todaySgt()).length;
+    return n ? `stale by ${n} trading day${n === 1 ? '' : 's'}` : '';
+  }
+  const sessionBadge = (r, esc) => sessionWarning(r)
+    ? `<span class="lagtag">${esc(sessionWarning(r))}</span>` : '';
+
   function rowHtml(r, esc, withCountry) {
     const arrow = r.dir === 'up' ? '▲' : r.dir === 'down' ? '▼' : r.dir === 'flat' ? '■' : '';
     const chg = r.chg == null ? '' : `${arrow} ${r.chg > 0 ? '+' : ''}${fmt(r.chg)}`;
@@ -198,10 +214,10 @@
     const stale = r.age != null && r.age > (r.b === 'credit' ? 300 : staleDays(r.f)); // BIS credit and property prints lag about six months
     const name = withCountry ? `${esc(CODE[r.c] || r.c)} · ${esc(r.c)}` : esc(lbl(r.i));
     const cp = compo(r.v);
-    if (cp != null) return `<div class="cty-row cty-txt${kept ? ' kept' : ''}" data-k="${esc(r.c + '|' + r.i)}"><div>${name}</div>
+    if (cp != null) return `<div class="cty-row cty-txt${kept ? ' kept' : ''}" data-k="${esc(r.c + '|' + r.i)}"><div>${name}${sessionBadge(r, esc)}</div>
       <div class="v txt">${esc(cp)}<span class="u">${esc(r.u)} · ${esc(ddate(r.d))}</span></div></div>`;
-    return `<div class="cty-row${kept ? ' kept' : ''}${stale ? ' stale' : ''}" data-k="${esc(r.c + '|' + r.i)}">
-      <div>${name}</div>
+    return `<div class="cty-row${kept ? ' kept' : ''}${stale || sessionWarning(r) ? ' stale' : ''}" data-k="${esc(r.c + '|' + r.i)}">
+      <div>${name}${sessionBadge(r, esc)}</div>
       <div class="v">${esc(fmt(r.v))}<span class="u">${esc(r.u)}</span></div>
       <div class="d">${esc(ddate(r.d))}${kept ? ' · kept' : ''}${r.lag ? `<span class="lagtag" title="The publisher has released a newer period than this line shows">newer print out: ${esc(r.lag)}</span>` : ''}</div>
       <div class="chg ${r.dir === 'up' ? 'pos' : r.dir === 'down' ? 'neg' : ''}">${esc(chg)}</div>
@@ -215,7 +231,7 @@
       if (!r) return '';
       const p = pctOf(r);
       const arrow = r.dir === 'up' ? '▲' : r.dir === 'down' ? '▼' : '';
-      return `<div class="gl"><b>${esc(name)}</b><span class="v">${esc(fmt(r.v))}</span><span class="u">${esc(shortUnit(r))}</span>
+      return `<div class="gl"><b>${esc(name)}</b><span class="v">${esc(fmt(r.v))}</span><span class="u">${esc(shortUnit(r))}</span>${sessionBadge(r, esc)}
         <span class="w ${p >= 90 ? 'neg' : p <= 10 ? 'pos' : ''}">${p == null ? '' : `${esc(word(p))}, ${ord(Math.round(p))} pct ${win}y`} ${arrow}</span></div>`;
     }).join('');
     const fresh = rows.filter((r) => r.age != null && r.age <= 7 && r.st === 'ok' && !/daily|business|trading/i.test(r.f) && !['next_meeting', 'last_rate_change'].includes(r.i))
@@ -308,7 +324,7 @@
       const r = d.rows.find((x) => x.c === e.c && x.i === i);
       if (!r || compo(r.v) != null || typeof r.v !== 'number') return '';
       const p = pctOf(r);
-      return `${lbl(i)} ${fmt(r.v)} ${shortUnit(r)}${p == null ? '' : `, ${ord(Math.round(p))} pct`}`;
+      return `${lbl(i)} ${fmt(r.v)} ${shortUnit(r)}${sessionWarning(r) ? ' · ' + sessionWarning(r) : ''}${p == null ? '' : `, ${ord(Math.round(p))} pct`}`;
     }).filter(Boolean);
     return parts.length ? `<div class="now">Now: ${esc(parts.join(' · '))}</div>` : '';
   }
@@ -327,10 +343,27 @@
         ${nowLine(d, e, esc)}</div>`).join('')}</div>`).join('');
   }
 
+  let checkedAt = 0, checkedDay = '', failed = false, refreshTimer;
+  const refreshMs = 5 * 60e3;
   async function load() {
-    if (data) return data;
+    if (data && !failed && checkedDay === todaySgt() && Date.now() - checkedAt < refreshMs) return data;
     if (!loading) loading = fetch(URL, { cache: 'no-cache' }).then((x) => { if (!x.ok) throw new Error(`HTTP ${x.status}`); return x.json(); })
-      .then((j) => { calData = j.cal || null; return (data = j); }).finally(() => { loading = null; });
+      .then((j) => {
+        if (!j || !j.as_of || !Array.isArray(j.rows) || !j.rows.length) throw new Error('Missing country data');
+        if (data && (j.as_of < data.as_of || (j.fetch_utc && data.fetch_utc && j.fetch_utc < data.fetch_utc)))
+          throw new Error('Older snapshot');
+        if (data && (data.as_of !== j.as_of || data.fetch_utc !== j.fetch_utc))
+          Object.keys(histCache).forEach((key) => { delete histCache[key]; });
+        checkedAt = Date.now();
+        checkedDay = todaySgt();
+        failed = false;
+        calData = j.cal || null;
+        return (data = j);
+      }).catch((err) => {
+        failed = true;
+        if (!data) throw err;
+        return data;
+      }).finally(() => { loading = null; });
     return loading;
   }
 
@@ -354,7 +387,9 @@
         ${view === 'indicator' ? `<select id="ctyInd">${BLOCKS.map(([b, n]) => `<optgroup label="${esc(n)}">${indicators.filter((i) => !HIDE.has(i) && d.rows.some((r) => r.i === i && r.b === b))
           .map((i) => `<option value="${esc(i)}"${i === ind ? ' selected' : ''}>${esc(lbl(i))}</option>`).join('')}</optgroup>`).join('')}</select>` : ''}
         <div class="seg" id="ctyWin" title="Percentile window">${WINS.map((w) => `<button data-w="${w}" class="${w === win ? 'active' : ''}">${w}y</button>`).join('')}</div>
-        <span class="small muted">as of ${esc(d.as_of)} · ${d.ok} of ${d.total} lines fresh today · free official sources</span></div>`;
+        <span class="small muted">as of ${esc(d.as_of)} · ${d.ok} of ${d.total} lines fetched · ${d.rows.filter(sessionWarning).length} daily alerts
+        ${failed ? '<span class="lagtag">Refresh failed · cached</span>' : ''}
+        ${d.as_of < todaySgt() ? '<span class="lagtag">Older snapshot</span>' : ''}</span></div>`;
       const colHead = (first) => `<div class="cty-head"><div>${first}</div><div>Latest</div><div>Date</div><div>3m change</div><div>${win}y range</div></div>`;
       let body;
       if (view === 'country') {
@@ -400,6 +435,22 @@
       }));
     };
     draw();
+    if (window.setInterval) {
+      window.clearInterval(refreshTimer);
+      const timer = refreshTimer = window.setInterval(async () => {
+        if (my !== gen || !active()) return window.clearInterval(timer);
+        if (document.hidden) return;
+        const wasFailed = failed, previous = d;
+        const next = await load();
+        if (my !== gen || !active()) return;
+        if (wasFailed !== failed || previous.as_of !== next.as_of || previous.fetch_utc !== next.fetch_utc ||
+            previous.as_of !== todaySgt()) {
+          d = next;
+          indicators.splice(0, indicators.length, ...new Set(d.rows.map((r) => r.i)));
+          draw();
+        }
+      }, refreshMs);
+    }
   }
 
   window.MacroDeskCountries = { render };

@@ -448,7 +448,9 @@ def countries(doc, root, day):
             cal += "+XSIF"
         elif i == "spread_10y_bund" and cal != "DE":
             cal += "+DE"
-        if i == "fx_usd" and "bancaditalia" in a.get("src", ""):
+        if i in ("fx_usd", "fx_fix") and (
+            a.get("ag") == "European Central Bank" or "bancaditalia" in a.get("src", "")
+        ):
             cal = "XECB"
         freq = (a["f"] or "").lower()
         cadence = "daily" if freq.startswith("daily") else "source_schedule"
