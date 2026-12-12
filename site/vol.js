@@ -44,7 +44,7 @@
     const descriptor=(key,label,format=x=>valid(x)?num(x):e(x||'—'),value=r=>r[key],extra={})=>({key,label,format,value,...extra});
     const assetCol=()=>descriptor('symbol','Asset',(x,r)=>{
       const a=assets.get(x)||{},cut=r.observed_at||r.end||a.last_date;
-      return button('asset',e(x),'data-symbol="'+e(x)+'" title="'+e(assetName(x)+(a.range_source?' · '+a.range_source:''))+'"')+'<small>'+e(a.stale?'Stale · ':r.mark==='provisional'?'Provisional · ':'')+e(cut||'—')+(r.mark==='provisional'?'':fixingLabel(cut,x))+(window.MacroDeskLagLabel?.(String(cut||'').slice(0,10))?' · '+window.MacroDeskLagLabel(String(cut).slice(0,10)):'')+'</small>';
+      return button('asset',e(x),'data-symbol="'+e(x)+'" title="'+e(assetName(x)+(a.range_source?' · '+a.range_source:''))+'"')+'<small>'+e(a.stale?'Stale · ':r.mark==='provisional'?'Provisional · ':'')+e(cut||'—')+(r.mark==='provisional'?'':fixingLabel(cut,x))+(window.MacroDeskLagLabel?.(String(cut||'').slice(0,10),x)?' · '+window.MacroDeskLagLabel(String(cut).slice(0,10),x):'')+'</small>';
     });
     function sorted(rows,columns,id){
       const s=state.sorts[id],col=columns.find(c=>c.key===s?.key);if(!col)return rows;
@@ -107,7 +107,7 @@
       const historyCoverage = window.MacroDeskFxCoverage?.(assets.get(a.symbol));
       const provisional=state.mark==='provisional',rec=provisional?t.provisional:t.current,dist=(provisional?t.provisional_percentiles:t.percentiles)||{},iv=t.iv_info||{},hits=t.hits||{};
       const rows=Object.entries(otherFields).map(([k,label])=>({k,label,value:rec?.[k]??null,p:dist[k]?.[state.look]?.p??null,n:dist[k]?.[state.look]?.n??null,first:dist[k]?.[state.look]?.first,last:dist[k]?.[state.look]?.last}));
-      let result=outcomeControls()+'<h2>'+e(a.symbol)+' · '+e(TENORS[state.tenor])+'</h2>'+note(e(a.source||'Source unavailable')+' · '+e(a.fixing||'Fixing unavailable')+(assets.get(a.symbol)?.reason?' · '+e(assets.get(a.symbol).reason):'')+' · latest observation '+e(a.date||'—')+fixingLabel(a.date,a.symbol)+(window.MacroDeskLagLabel?.(a.date)?' · '+window.MacroDeskLagLabel(a.date):'')+(a.stale?' · '+tag('Stale',true):''));
+      let result=outcomeControls()+'<h2>'+e(a.symbol)+' · '+e(TENORS[state.tenor])+'</h2>'+note(e(a.source||'Source unavailable')+' · '+e(a.fixing||'Fixing unavailable')+(assets.get(a.symbol)?.reason?' · '+e(assets.get(a.symbol).reason):'')+' · latest observation '+e(a.date||'—')+fixingLabel(a.date,a.symbol)+(window.MacroDeskLagLabel?.(a.date,a.symbol)?' · '+window.MacroDeskLagLabel(a.date,a.symbol):'')+(a.stale?' · '+tag('Stale',true):''));
       if(historyCoverage) result+=note(e(historyCoverage));
       result+=rec?stats([['Window',e(rec.start||'—')+' to '+e(rec.end||'—')],['Status',tag(provisional?'Provisional':'Completed',provisional)],['Range data',e(assets.get(a.symbol)?.range_source||'High/low unavailable')],['IV mark',e(rec.iv_date||'—')]]) :empty('No in-progress observation is available for this tenor.');
       if(rec&&provisional)result+=note('Provisional as of '+e(rec.observed_at||rec.end||'—')+' · '+e(rec.source||'source unavailable')+'. Ranks use completed historical windows.');
@@ -214,7 +214,7 @@
     async function assetEvolution(a){
       const c=a.tenors?.[state.tenor],m=state.evMetric,rows=Object.entries(c?.evolving||{}).map(([cohort,metrics])=>({cohort,...metrics[m]}));
       const cols=[descriptor('cohort','Entry cohort',e),descriptor('value','Value',x=>evDisplay(x,m,a.unit)),descriptor('delta','Change',x=>evDelta(x,m,a.unit)),descriptor('lo','95% low',x=>evDelta(x,m,a.unit)),descriptor('hi','95% high',x=>evDelta(x,m,a.unit)),descriptor('significant','Significant',x=>x==null?'—':x?'Yes':'No'),descriptor('n','n',x=>num(x,0)),descriptor('neff','n_eff',x=>num(x,1),undefined,{weak:r=>!valid(r.neff)||r.neff<8})];
-      return evControls()+'<h2>'+e(a.symbol)+' · '+evNames[m]+'</h2>'+note('Fixed threshold '+sizeFmt(c?.fixed,a.unit)+' · '+TENORS[state.tenor]+' · through '+e(a.date||'—')+fixingLabel(a.date,a.symbol)+(window.MacroDeskLagLabel?.(a.date)?' · '+window.MacroDeskLagLabel(a.date):'')+(a.stale?' · '+tag('Stale',true):'')+'. Change intervals use paired circular blocks of tenor length.')+table('ev_asset',evNames[m]+' · matured windows',cols,rows)+(c?await chartPanel(a,state.tenor):'');
+      return evControls()+'<h2>'+e(a.symbol)+' · '+evNames[m]+'</h2>'+note('Fixed threshold '+sizeFmt(c?.fixed,a.unit)+' · '+TENORS[state.tenor]+' · through '+e(a.date||'—')+fixingLabel(a.date,a.symbol)+(window.MacroDeskLagLabel?.(a.date,a.symbol)?' · '+window.MacroDeskLagLabel(a.date,a.symbol):'')+(a.stale?' · '+tag('Stale',true):'')+'. Change intervals use paired circular blocks of tenor length.')+table('ev_asset',evNames[m]+' · matured windows',cols,rows)+(c?await chartPanel(a,state.tenor):'');
     }
     function panel(){return root.querySelector('.vd-content');}
     const notices=new Set();

@@ -425,7 +425,7 @@
       const distributionLabel = frame === 'D' ? 'P10–P90 range, first left, median right'
         : 'Weekly range of daily P10–P90, first left, last median right';
       const lastBar = timeline.length ? timeline[timeline.length - 1][0] : '';
-      const behind = frame === 'D' && window.MacroDeskLag ? window.MacroDeskLag(lastBar) : 0;
+      const behind = frame === 'D' && window.MacroDeskLag ? window.MacroDeskLag(lastBar,asset.id) : 0;
       const lagLabel = behind ? `STALE by ${behind} trading day${behind === 1 ? '' : 's'}, last bar ${lastBar}` : data.status && data.status !== 'fresh' ? data.status : '';
       find('.tc-unit').textContent = [data.printSessions ? 'DTCC 5Y print median, not a dealer close · ' + distributionLabel : lineMode ? 'Close only' : mixed ? 'Candles + close-only points' : 'OHLC', data.unit, lagLabel].filter(Boolean).join(' · ');
       find('.tc-unit').classList.toggle('tc-lag', Boolean(behind));
