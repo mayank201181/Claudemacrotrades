@@ -85,6 +85,10 @@ fundamentals base, and see how they do. He said "go for all eight" to the design
   extended trend, so nothing was carded on 22 or 29 Nov. p now starts at the own-history base rate
   (`scripts/macro_sleeve/base_rate.sql`) for the asset, direction and trend state, moved at most 10 points; an extended
   candidate becomes a PENDING LIMIT 1 ATR(20) back, valid 10 sessions. Task re-created as `trig_011rFypozS4Ppn2wXDZVnYwR`.
+- **12 Dec 2026 (his yes): the price marker's fills.** `dash-mark` fills a pending sleeve limit when an hourly bar
+  trades at it (migration 033). Step 2 of the prompt now reads the sleeve's rows in `dash.trades` and takes a marker
+  fill as it stands (entry, fill date) instead of judging the limit on daily closes or closing it unfilled. Task
+  re-created as `trig_018u1evujjN77ETrN9npBoxM`; the previous one is off.
 
 ## Files
 

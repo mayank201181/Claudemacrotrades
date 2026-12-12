@@ -78,6 +78,12 @@ off and the sweep re-created as `trig_01SZVyo7MymHk7FFPX6Wd3rx` (05:51 SGT) with
 `scripts/exa_sweep/sweep_prompt.txt`. Rule R40 (`supabase/rules/R40_exa_sweep.sql`) lets both Takeaways read Drive
 `exa_sweep_latest` from Sun 29 Nov 20:00 SGT, as dated leads confirmed at source before they move a view; review 27 Dec.
 
+12 Dec 2026 (owner's yes): the prompt gained STEP 1b, which runs `cb_feeds.py` (this folder; the running copy is in
+project files `exa_sweep/`) and appends its block of the central banks' own feeds under the footer as a second lead
+list. A thread cannot edit this kind of task, so the sweep was re-created as `trig_01GdJdKD1ZGx6XMkp8UKhQxV` and
+`trig_01SZVyo7MymHk7FFPX6Wd3rx` switched off. The previous prompt is kept in project files as
+`exa_sweep/sweep_prompt_before_12dec2026.txt`.
+
 ## Known limits
 
 - Exa's search tool takes no date filter: recency rests on the query wording and on dropping undated results.

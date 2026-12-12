@@ -6,7 +6,7 @@ verified) goes at the top of `docs/history.md`, one paragraph per event, and her
 tables or lists below. Before a session ends, merge its STATUS change; a STATUS pull request left open is how this
 file went stale between 8 Oct and 10 Nov 2026.
 
-_Last updated: 2026-12-12 (ASTRA 6.3 ULTRA: A57 dashboard code audit and A58 trend + momentum study prompts, Open items 54). Earlier: 2026-12-11, midday (WEEKLY DESK STUDY: AMFX-style tested idea every Sunday 16:43 SGT, task `trig_01VbBcUNT3bY82kWiZwskZCw`, `docs/desk_study.md`; owner's card yes 11 Dec; Open items 53). Earlier: 2026-12-11 (05:15 DESK JOBS PUSH ROUTE: the classifier blocks a Claude task's direct workflow_dispatch, so the task now pushes to branch `desk-jobs-trigger` and `desk-jobs-trigger.yml` dispatches the three jobs; owner's yes 11 Dec). Earlier: 2026-12-10, morning (RSI DIP-BUY RULES: Astra A56 prompt written, native-exit retest of Triple RSI / RSI(2) that A49 tested only under a fixed payoff; verified: thin, real long-dip timing effect in indices, published rules WATCH only, no rule; Open items 52). Earlier: 2026-12-09, evening (WHOLE-DESK REVIEW before the January restart, read-only: 25 ranked findings await the owner's yes or no; Open items 0c). Earlier: 2026-12-09 (GITHUB ACTIONS QUOTA: December free minutes spent on 8 Dec by one-off sitcom renders; Pipeline Neon and its accuracy gate failed at start on 9 Dec; owner set the Actions budget to $50, both rerun and delivered; this repo is public and unaffected; docs/history.md). Earlier entries: `docs/history.md`. Scheduled tasks, rules and edge-function versions were read from the live systems on 9 Dec 2026._
+_Last updated: 2026-12-12 (DESK REVIEW ANSWERS applied: sweep feeds block, weekly review prompt, sleeve task adopts marker fills, R74 proposed, one paste 037 waits on the owner; Open items 0c). Earlier the same day (ASTRA 6.3 ULTRA: A57 dashboard code audit and A58 trend + momentum study prompts, Open items 54). Earlier: 2026-12-11, midday (WEEKLY DESK STUDY: AMFX-style tested idea every Sunday 16:43 SGT, task `trig_01VbBcUNT3bY82kWiZwskZCw`, `docs/desk_study.md`; owner's card yes 11 Dec; Open items 53). Earlier: 2026-12-11 (05:15 DESK JOBS PUSH ROUTE: the classifier blocks a Claude task's direct workflow_dispatch, so the task now pushes to branch `desk-jobs-trigger` and `desk-jobs-trigger.yml` dispatches the three jobs; owner's yes 11 Dec). Earlier: 2026-12-10, morning (RSI DIP-BUY RULES: Astra A56 prompt written, native-exit retest of Triple RSI / RSI(2) that A49 tested only under a fixed payoff; verified: thin, real long-dip timing effect in indices, published rules WATCH only, no rule; Open items 52). Earlier: 2026-12-09, evening (WHOLE-DESK REVIEW before the January restart, read-only: 25 ranked findings await the owner's yes or no; Open items 0c). Earlier: 2026-12-09 (GITHUB ACTIONS QUOTA: December free minutes spent on 8 Dec by one-off sitcom renders; Pipeline Neon and its accuracy gate failed at start on 9 Dec; owner set the Actions budget to $50, both rerun and delivered; this repo is public and unaffected; docs/history.md). Earlier entries: `docs/history.md`. Scheduled tasks, rules and edge-function versions were read from the live systems on 9 Dec 2026._
 
 ## Where things are
 
@@ -60,7 +60,7 @@ then weekly, monthly, one-shots, and switched-off tasks last.
 | Start desk data jobs 05:15 SGT (second copy, direct dispatch, blocked 10 Dec) | `trig_01UCgWjy8KyZv85dkaQbJavC` | 05:15 daily | not set | fresh | off | switched off 11 Dec |
 | Start desk data jobs 05:15 SGT (first copy) | `trig_01ByuedrSN4CT95FvSN5AMJy` | 05:15 daily | not set | fresh | off | last ran 9 Dec 05:15 |
 | Feeder: media attention table | `trig_01LpdVu1akXy9sHddyah3j6n` | 05:45 daily | not set | thread | on | writes Drive `gdelt_attention_latest` (R04); the feeders wake one thread, `docs/feeders.md` |
-| Exa sweep: overnight official announcements | `trig_01SZVyo7MymHk7FFPX6Wd3rx` | 05:51 daily | not set | fresh | on | `docs/exa_sweep.md` (R40) |
+| Exa sweep: overnight official announcements | `trig_01GdJdKD1ZGx6XMkp8UKhQxV` | 05:51 daily | not set | fresh | on | `docs/exa_sweep.md` (R40); created 12 Dec with the central banks' feeds block (`cb_feeds.py`), first run 13 Dec |
 | Bloomberg headline pull [Claude] | `trig_01Dxx6VypwByzFjmhPDUC4VA` | 05:56 daily | not set | fresh | on | `docs/bloomberg_headlines.md` (R61) |
 | Daily Podcast Digest | `trig_01MQsXTVyYmvcGZV2PQPNRkp` | 06:00 daily | claude-opus-5-5 | fresh | on | feed for the Takeaways |
 | Inbox macro sweep [Claude] | `trig_01MHVCjekquBoCbYU8LG5ULc` | 06:02 daily | not set | fresh | on | `docs/inbox_sweep.md` (R49) |
@@ -77,10 +77,10 @@ then weekly, monthly, one-shots, and switched-off tasks last.
 | Macro Desk scorer | `trig_01BbvwRoPCZtxzMeZfuqmUFX` | 09:57 daily | claude-sonnet-5-5 | fresh | on | stance calls and `dash.refresh_scores()` |
 | Research Radar — daily FX/macro research & repo scan | `trig_019LmaQDmTRqWPP2ncMEXML1` | 19:43 daily | claude-sonnet-5-5 | fresh | on | emails the Research Radar that the 20:07 screen reads |
 | Research Radar screen [Claude] | `trig_01B654g11ANV1KckeDog9J5V` | 20:07 daily | not set | fresh | on | judges each pick against `docs/research_radar/screen.md` |
-| Macro Desk weekly review | `trig_013JmK7MsEHmNzi84F33zbBx` | Sat 09:53 | claude-opus-5-5 | fresh | on | `docs/weekly_review.md`; its prompt still treats the Opus book as stopped |
+| Macro Desk weekly review | `trig_013JmK7MsEHmNzi84F33zbBx` | Sat 09:53 | claude-opus-5-5 | fresh | on | `docs/weekly_review.md`; prompt rebuilt from `build_prompt.py` and stored 12 Dec 08:24 SGT (036 keys); it still treats the Opus book as stopped |
 | Weekly fundamentals pack | `trig_019siN4tMsZfsPNPCiLUqvYr` | Sun 18:41 | not set | thread | on | market pack section G |
 | Desk study weekly: analogs, turns, studies | `trig_0146pwxQhowGrQJZpm2xk5Se` | Sun 16:43 | not set | fresh | on | created 11 Dec, first run 13 Dec; analogs + study sweep + ACCELERATE/EXHAUSTING/TURN map, emails "DESK STUDY" only when it clears the bar; `docs/desk_study.md` and posts in its own project thread (replaces `trig_01VbBcUN…` and `trig_01Pu941C…`, both off) |
-| Macro sleeve weekly | `trig_011rFypozS4Ppn2wXDZVnYwR` | Sun 19:31 | not set | fresh | on | `docs/macro_sleeve.md`; writes Drive `macro_sleeve_current` (R27) |
+| Macro sleeve weekly | `trig_018u1evujjN77ETrN9npBoxM` | Sun 19:31 | not set | fresh | on | `docs/macro_sleeve.md`; writes Drive `macro_sleeve_current` (R27); created 12 Dec, adopts the hourly marker's limit fills, first run 13 Dec |
 | Macro Desk apply rules | `trig_01VB1CtVFkpuJDeq1Ym8qMfx` | Sun 20:10 | claude-sonnet-5-5 | fresh | on | puts unopposed proposals in force |
 | Weekly STATUS digest | `trig_01MYWHLQohf1qjDVYepNpfEd` | Mon 08:45 | not set | thread | on | reads this file |
 | CFTC dashboard weekly refresh | `trig_0112AstLD6EnpvsiLHoqYEge` | Tue, Thu, Sat 12:13 | claude-opus-5-5 | fresh | on | refreshes the CFTC Positioning Monitor artifact |
@@ -101,6 +101,8 @@ then weekly, monthly, one-shots, and switched-off tasks last.
 | Exa sweep trial: daily score | `trig_01AjMo1rkETBGEQMsaWByxu3` | 08:47 daily | not set | fresh | off | trial over; last ran 27 Nov |
 | Fable vs peers Takeaways comparison | `trig_01EX7RoddVMzQjTVUcxXjJUY` | 09:37 Mon to Fri | not set | thread | off | ended Fri 4 Dec |
 | Shadow test audit (five mornings) | `trig_01KLyghYVbzNJZL8dqhQM5dT` | 09:05 on 12 to 16 Nov | not set | thread | off | not deleted: deleting a task deletes its session |
+| Exa sweep (copy without the feeds block) | `trig_01SZVyo7MymHk7FFPX6Wd3rx` | 05:51 daily | not set | fresh | off | replaced by `trig_01GdJd…` on 12 Dec; last ran 12 Dec |
+| Macro sleeve weekly (third copy) | `trig_011rFypozS4Ppn2wXDZVnYwR` | Sun 19:31 | not set | fresh | off | replaced by `trig_018u1e…` on 12 Dec; last ran 6 Dec |
 | Macro sleeve weekly (second copy) | `trig_01MR4enDHt1kp4AGfTKUcshd` | Sun 19:31 | not set | fresh | off | replaced by `trig_011rFy…`; last ran 29 Nov |
 | Macro sleeve weekly (first copy) | `trig_01KqhJzihoFqnGDo7tWb2qi4` | Sun 19:31 | claude-fable-5-2 | fresh | off | last ran 16 Nov |
 
@@ -293,16 +295,24 @@ of an hourly high or low, stop on an hourly close (v15, from 26 Oct). Retention:
    no 2027 schedule yet; live row US_ISM_MFG_20270104 looks a day early); pending sleeve limits filled hourly at the
    limit; twin terms never defaulted; scorer (void is not a miss, win threshold, SGT dates, same-bar cards out of
    the calibration only); Gemini held rows repaired; `scripts/exa_sweep/cb_feeds.py` built but NOT wired in.
-   STILL TO DO BY A THREAD: rebuild and store the weekly review prompt (its text describes the 036 keys).
-   NEEDS THE OWNER'S WORD: storing the new sweep prompt on the Exa sweep task (text in project files
-   `round2/scorer/sweep_prompt_new.txt`) and the rebuilt weekly review prompt; the `msd` anon REVOKE
-   (`round2/gemini/msd_grants.md`: grants exist, unreachable today); the Sunday sleeve task should adopt the
-   marker's fill; R18 amendment if the twin must equal the printed structure (today's difference is R18's own
-   construction, reported hourly in `twins_notes`).
+   (The points that needed the owner's word on 10 Dec were answered on 12 Dec: see OWNER'S ANSWERS below.)
    STILL NOT DONE: rulebook consolidation (Astra A48 draft); delete of the orphan `a52-candles` function (owner,
    dashboard); `dash.bars` duplicate daily rows and three malformed `dash.tested` rows; four Gemini parser faults
    found in the replay (long-vol tag read as a pair, USDCAD=X against CAD=X, "ETF" exclusion, closed-ledger lines).
    Rule reviews: project file `round2/rules/rule_reviews_R04_R12.md`.
+   OWNER'S ANSWERS 12 Dec 08:18 SGT, applied the same morning: (1) the central banks' feeds block is on the Exa
+   sweep (a thread cannot edit that task, so it was re-created as `trig_01GdJdKD1ZGx6XMkp8UKhQxV` with the new
+   prompt and the old one switched off; `cb_feeds.py` copied to project files `exa_sweep/`, 16 of 17 feeds answer
+   from the cloud, RBNZ 403; first run Sun 13 Dec 05:51) and the rebuilt weekly review prompt is stored (before the
+   12 Dec 09:53 run); (2) Fed 26-27 Oct 2027 and (3) the `msd` anon REVOKE are in ONE paste, migration 037, tested
+   twice on a local stub, WAITING ON THE OWNER'S PASTE (project file
+   `notes/desk_review_9dec2026/answers_12dec/answers_12dec_paste.sql`; expected read-back 1, 535, 0, 0, 0, 0; the
+   Fed page read 12 Dec still labels the meeting "Monetary Policy Strategy Meeting", so the 14:00 ET statement time
+   is assumed); (4) R67 to R69 no objection, they apply Sun 13 Dec 20:00; (5) the Sunday sleeve task adopts the
+   marker's fills (re-created as `trig_018u1evujjN77ETrN9npBoxM`, old one off; prompt in
+   `scripts/macro_sleeve/task_prompt.txt`); (6) NO R18 amendment, left to the weekly review of 12 Dec (twin trial
+   0 of 10 pairs); (7) NO to the staged evidence split (card of 16 Nov, closed), YES to the policy-direction rule:
+   R74 proposed for Sun 13 Dec 20:00.
 0b. **R09 vs CFTC evidence (7 Dec 2026, Research Radar back-screen).** Own test, `scripts/research_radar/crowd.py` and
    `crowd2.py`: 14 CFTC futures 2009-2026 at 3-year positioning extremes, next 20/40 sessions in the crowd's direction win
    49-50%, win/loss 0.97-1.11, 5th percentile no worse than unconditional; R09 prices x0.75 / x1.5. Two Radar nulls agree
@@ -398,7 +408,7 @@ of an hourly high or low, stop on an hourly close (v15, from 26 Oct). Retention:
      session record; the dry runs were about US$7). Of 395 claims the digest used over the five mornings, 310 sat in
      only one copy of a feed, and every second or third copy carried some alone, which backs keeping every input.
      The evidence task is off. The owner has one yes/no (card of 16 Nov): build a staged split (reader from about
-     05:30, Fable decides from its file), recommended no.
+     05:30, Fable decides from its file), recommended no. ANSWERED 12 Dec: NO, not built; closed.
    - *Standing decisions the weekly review carries every week until made:* thin edge at 30 closed cards, the option
      twin trial (ten finished pairs or 13 Dec), the expression table (15 cards or six weeks).
 1b. **Transcription service, read first by the digests from 16 Nov (owner's ask 15 Nov: make Podwise redundant in
