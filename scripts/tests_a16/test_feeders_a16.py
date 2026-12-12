@@ -74,19 +74,29 @@ def rebuild_once():
         os.makedirs(os.path.join(d, "history"))
         sc.write_cache(sc.cache_path(d, sc.ASSETS[0][0]), [("2026-01-01", 1.0, 1.0, 1.0)] * 600)
         seen = []
-        real_y, real_f, real_s = sc.yahoo_bars, sc.fred_bars, sc.time.sleep
-        rows = [((dt.date(2026, 11, 1) - dt.timedelta(days=i)).isoformat(), 1.0, 1.0, 1.0) for i in range(700)]
+        real_y, real_f, real_s, real_fx = sc.yahoo_bars, sc.fred_bars, sc.time.sleep, sc.fx_bars
+        rows = [((dt.date.today() - dt.timedelta(days=i+1)).isoformat(), 1.0, 1.0, 1.0) for i in range(700)]
         sc.yahoo_bars = sc.fred_bars = lambda sym, rng: seen.append(rng) or rows
+        fx_seen = []
+        def hourly(sym, full, now, **kwargs):
+            fx_seen.append(full)
+            return rows, "fx60"
+        sc.fx_bars = hourly
         sc.time.sleep = lambda s: None
         real_n, sc.note = sc.note, lambda s: None
         try:
-            sc.load_history(d, fetch=True)
-            first = seen[0]
-            seen.clear()
-            sc.load_history(d, fetch=True)
-            return first == "15y" and seen[0] == "3mo" and os.path.exists(os.path.join(d, "history", sc.VENUE_DATES_MARK))
+            for full, expected in [(True, "15y"), (False, "3mo")]:
+                seen.clear()
+                fx_seen.clear()
+                series = sc.load_history(d, fetch=True)
+                if set(seen) != {expected} or set(fx_seen) != {full}:
+                    return False
+                if any(series[key]["rows"][-1][0] != rows[0][0] for key in ("DXY", "EURUSD")):
+                    return False
+            return os.path.exists(os.path.join(d, "history", sc.VENUE_DATES_MARK))
         finally:
             sc.yahoo_bars, sc.fred_bars, sc.time.sleep, sc.note = real_y, real_f, real_s, real_n
+            sc.fx_bars = real_fx
 check("PY02 caches written with UTC dates are rebuilt once in full", rebuild_once)
 
 mp = load("marketpack/marketpack.py")

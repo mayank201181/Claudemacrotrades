@@ -56,7 +56,7 @@ ASSETS = [
     ("USDCAD", "CAD=X", "px", "FX"), ("USDCHF", "CHF=X", "px", "FX"), ("EURJPY", "EURJPY=X", "px", "FX"),
     ("AUDJPY", "AUDJPY=X", "px", "FX"), ("GBPJPY", "GBPJPY=X", "px", "FX"),
     ("AUDNZD", "AUDNZD=X", "px", "FX"), ("EURGBP", "EURGBP=X", "px", "FX"), ("EURCHF", "EURCHF=X", "px", "FX"),
-    ("USDCNH", "CNH=X|CNY=X", "px", "AsiaFX"), ("USDKRW", "KRW=X", "px", "AsiaFX"),
+    ("USDCNH", "CNH=X", "px", "AsiaFX"), ("USDKRW", "KRW=X", "px", "AsiaFX"),
     ("USDTWD", "TWD=X", "px", "AsiaFX"), ("USDINR", "INR=X", "px", "AsiaFX"), ("USDSGD", "SGD=X", "px", "AsiaFX"),
     ("USDIDR", "IDR=X", "px", "AsiaFX"), ("USDPHP", "PHP=X", "px", "AsiaFX"), ("USDTHB", "THB=X", "px", "AsiaFX"),
     ("USDMYR", "MYR=X", "px", "AsiaFX"),
@@ -308,21 +308,29 @@ def fx_london_shift(rows):
     return out
 
 
-def fx_bars(sym, full, now, probe_daily=False):
+def fx_bars(sym, full, now):
     """One FX symbol on the 17:00 New York session -> (rows, basis). full: 15 years (shifted daily bars up to the first
     whole hourly session, hourly sessions after); otherwise a 3-month hourly top-up. basis 'fx60' when the newest rows
     come from hourly bars, 'fxday' when hourly bars are missing and every row is the shifted daily bar (those end one
     session earlier and print 'stale by 1 d'). The first hourly session of a pull is partial and is dropped.
-    probe_daily: a symbol with no usable daily series (CNH=X) is refused on a top-up too, as on a full build, so a
-    label's history is never continued with another symbol."""
+    Offshore CNH can have no long daily series. In that case allow the hourly history on its own
+    when it meets the scanner's 300-session inclusion threshold."""
     try:
         sess = fx_ny_sessions(yahoo_raw(sym, "730d" if full else "3mo", "60m"), now)[1:]
     except Exception:      # noqa
         sess = []
-    if not full and len(sess) > 20 and not probe_daily:
+    if not full and len(sess) > 20:
         return sess, "fx60"
     time.sleep(0.7)
-    day = fx_london_shift(yahoo_raw(sym, "15y" if full else "3mo", "1d"))
+    try:
+        day = fx_london_shift(yahoo_raw(sym, "15y" if full else "3mo", "1d"))
+    except Exception:  # allow the shorter, same-symbol offshore history below
+        if sym != "CNH=X" or not full or len(sess) < 300:
+            raise
+        day = []
+    if full and sym == "CNH=X" and len(day) <= 200 and len(sess) >= 300:
+        note(f"USDCNH: only the {len(sess)} offshore hourly sessions available")
+        return sess, "fx60"
     if len(day) <= (200 if full else 20):
         return [], "fxday"
     if len(sess) < (FX_HOURLY_MIN if full else 20):
@@ -367,16 +375,22 @@ def load_fx(outdir, label, syms, fetch, now):
     """An FX series on the 17:00 New York session from its own cache file (history/<label>.ny17.csv). A missing or
     short file is built whole (15 years); otherwise the last 3 months of hourly sessions are merged in. Rows from
     the old London-dated cache (history/<label>.csv) are never read, so the two bases cannot meet in one series."""
-    path = cache_path(outdir, f"{label}.{FX_BASIS}")
+    # Legacy USDCNH files have no provenance and can contain CNY. Leave them untouched.
+    # Even a legacy caller passing an alternate symbol must never substitute onshore data.
+    if label == "USDCNH":
+        syms = "CNH=X"
+        cache_key = f"{label}.{syms}.{FX_BASIS}"
+    else:
+        cache_key = f"{label}.{FX_BASIS}"
+    path = cache_path(outdir, cache_key)
     rows = read_cache(path)
     if not fetch:
         return rows
     full = len(rows) < 500
     got, basis = [], ""
-    alts = syms.split("|")
-    for sym in alts:
+    for sym in syms.split("|"):
         try:
-            got, basis = fx_bars(sym, full, now, probe_daily=len(alts) > 1)
+            got, basis = fx_bars(sym, full, now)
             if len(got) > (200 if full else 20):
                 break
             got = []
