@@ -34,17 +34,19 @@ Deno.serve(async (req) => {
   const j = await r.json();
   const res = j?.chart?.result?.[0];
   const q = res?.indicators?.quote?.[0];
-  if (!res?.timestamp || !q) return new Response('no data', { status: 404 });
+  if (!Array.isArray(res?.timestamp) || !res.timestamp.length || !q) return new Response('no data', { status: 404 });
   if (hourly) {
     const rows = ['Datetime_UTC,Open,High,Low,Close,Volume'];
     res.timestamp.forEach((t: number, i: number) => {
       const c = q.close?.[i];
-      if (typeof c !== 'number') return;
+      if (!Number.isFinite(c) || !Number.isFinite(t) || !Number.isFinite(new Date(t * 1000).getTime())) return;
       rows.push([new Date(t * 1000).toISOString().slice(0, 16).replace('T', ' '), num(q.open?.[i]), num(q.high?.[i]), num(q.low?.[i]), num(c), num(q.volume?.[i])].join(',')); // A14 EDGE-005: a missing volume stays blank
     });
+    if (rows.length === 1) return new Response('no usable rows', { status: 404 });
     return new Response(rows.join('\n') + '\n', { headers: { 'content-type': 'text/csv', 'x-rows': String(rows.length - 1), 'x-tz': 'UTC' } });
   }
   const out = dailyCsv(res, symbol);
   if ('error' in out) return new Response(out.error, { status: 502 });
+  if (!out.rows) return new Response('no usable rows', { status: 404 });
   return new Response(out.csv, { headers: { 'content-type': 'text/csv', 'x-rows': String(out.rows), 'x-tz': out.tz } });
 });
