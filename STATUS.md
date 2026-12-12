@@ -1612,6 +1612,9 @@ a compliance view). Details in `docs/history.md`.
     vs IBKR 6.6854 on 11 Dec); USDINR and USDIDR hourly quotes are thin. GitHub schedules fire late, so R75 has the
     Takeaways compute the block in the run when the file is older than the last New York close. Open: retire or keep
     TM1; port the Yahoo empty-close fix to `dash-trend` if TM1 stays.
+    12 Dec midday (his ask): Trend tab re-laid for the phone: one sortable table (short, momentum, primary, read,
+    change score), class chips, and a "What to notice" top 20 by fresh changes over 1/2/3 sessions, above TM1;
+    `desk-jobs-trigger.yml` now also dispatches `trendlabels.yml` (06:07 SGT push), as GitHub crons fire late.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 

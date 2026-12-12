@@ -58,7 +58,10 @@
       tr.tl-stale td { color: var(--muted); opacity: .62; }
       .tl-tag { font-size: 12px; } .tl-fading { color: var(--neg); font-weight: 600; } .tl-pull { color: var(--warn); } .tl-run { color: var(--accent); }
       .tl-up { color: var(--pos); } .tl-dn { color: var(--neg); }
-      ul.tl-rev { margin: 6px 0 0; padding-left: 18px; font-size: 12.5px; } ul.tl-rev li { margin: 2px 0; }
+      .tl-rev { margin: 6px 0 0; padding-left: 20px; font-size: 12.5px; } .tl-rev li { margin: 2px 0; }
+      .tl-seg { display: inline-flex; gap: 4px; flex-wrap: wrap; } .tl-seg .tl-on, th.tl-on { color: var(--accent); font-weight: 700; }
+      table.tl-grid { font-size: 12px; } table.tl-grid td, table.tl-grid th { padding: 4px 5px; white-space: nowrap; }
+      table.tl-grid td.tl-tag { white-space: normal; min-width: 0; } table.tl-grid { width: 100%; } th.tl-th { cursor: pointer; user-select: none; } td.tl-chg { font-weight: 600; }
       @media (max-width: 640px) { .tr-row { grid-template-columns: 1fr; gap: 4px; } .tr-lbl { padding-top: 0; } .tr-chip { min-width: 0; flex: 1 1 128px; } }`;
     document.head.appendChild(s);
   }
@@ -112,31 +115,100 @@
   const TL_URL = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/trend-data/labels.json';
   const fetchLabels = () => fetch(TL_URL, { cache: 'no-cache', credentials: 'omit' })
     .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`labels.json ${r.status}`))));
-  const TL_CLASS = [['fx', 'FX'], ['rates', 'Rates (yields)'], ['commodities', 'Commodities'], ['equities', 'Equities']];
+  const TL_CLASS = [['all', 'All'], ['fx', 'FX'], ['rates', 'Rates'], ['commodities', 'Cmdty'], ['equities', 'Equity']];
+  const tl = { sort: 'chg', dir: -1, cls: 'all', win: 1 };
 
-  function labelsHtml(lab, byId, esc) {
-    if (!lab || lab.error) return `<h2 class="sec">Trend labels <span style="text-transform:none;letter-spacing:0">(TL1, new)</span></h2><div class="card empty">Trend labels not loaded${lab?.error ? `: ${esc(lab.error)}` : ''}.</div>`;
-    const arrow = (x) => (/up|Up/.test(x) ? `<span class="tl-up">${esc(x)}</span>` : /down|Down/.test(x) ? `<span class="tl-dn">${esc(x)}</span>` : esc(x));
-    const tagCls = (t) => (t.startsWith('Counter-trend move fading') ? 'tl-fading' : t.startsWith('Pullback') ? 'tl-pull' : t.startsWith('Counter-trend') ? 'tl-run' : '');
-    const rows = (cls) => lab.rows.filter((r) => r.cls === cls).map((r) => {
-      const t = byId[r.asset], lvl = fnum(r.level, r.dp) + (r.cls === 'rates' ? '%' : '');
-      const behind = r.sessions_behind ? `<div class="tr-mark small">${r.sessions_behind} session${r.sessions_behind > 1 ? 's' : ''} behind</div>` : '';
-      const tip = `${r.source}${r.note ? ' (' + r.note + ')' : ''}. Up = ${r.up_means}. MA5−MA35 = ${fnum(r.spread_atr, 2)} ATR (flip at ±${r.band_atr}); ATR20 ${fnum(r.atr20, r.dp + 1)}; prior 5-day ${r.close_only ? 'closing ' : ''}high ${fnum(r.prior5_high, r.dp)} / low ${fnum(r.prior5_low, r.dp)}; ER60 ${fnum(r.er60, 2)} vs ${r.er_median_years}y median ${fnum(r.er60_median, 2)}.`;
-      return `<tr${r.stale ? ' class="tl-stale"' : ''} title="${esc(tip)}"><td><b>${esc(r.asset)}</b><div class="muted small">up = ${esc(r.up_means)}</div></td>
-        <td class="num">${esc(lvl)}<div class="muted small">${esc(r.last_date)}</div>${behind}</td>
-        <td>${arrow(r.primary)}</td><td>${arrow(r.short)} <span class="muted small">${esc(String(r.short_days))}d</span></td>
-        <td>${esc(r.momentum)}</td><td class="tl-tag ${tagCls(r.read)}">${esc(r.read)}</td>
-        <td class="hide-sm">${t?.state ? `${esc(STATE_NAME[t.state] || t.state)} <span class="muted small">${esc(String(t.state_age ?? ''))}</span>` : '<span class="muted">—</span>'}</td></tr>`;
-    }).join('');
-    const rev = (lab.reversals || []).map((x) => `<li${x.fading ? ' class="tl-fading"' : ''}>${esc(x.line)}</li>`).join('') || '<li class="muted">No reversals today.</li>';
-    const errs = Object.entries(lab.errors || {});
-    const head = '<thead><tr><th>Asset</th><th class="num">Level · last bar</th><th>Primary<div class="muted small">MA20 vs MA100</div></th><th>Short trend<div class="muted small">MA5 vs MA35, days</div></th><th>Momentum</th><th>Read</th><th class="hide-sm">TM1 (old)</th></tr></thead>';
-    return `<h2 class="sec">Trend labels <span style="text-transform:none;letter-spacing:0">(TL1, new; TM1 board below)</span></h2>
-      <div class="card" style="margin-bottom:10px"><b>Reversals today</b> <span class="muted small">computed ${esc(sgt(lab.generated_utc))} · ${esc(String(lab.n_rows))}/${esc(String(lab.n_assets))} assets · ${esc(String(lab.n_stale))} behind the latest session</span>
-        <ul class="tl-rev">${rev}</ul>
-        ${errs.length ? `<div class="note">Not computed: ${errs.map(([k, v]) => `<b>${esc(k)}</b> ${esc(v)}`).join('; ')}</div>` : ''}</div>
-      ${TL_CLASS.map(([c, n]) => `<div class="tablewrap" style="margin-bottom:10px"><table class="grid"><caption style="text-align:left;font-weight:600;padding:4px 0">${n}</caption>${head}<tbody>${rows(c)}</tbody></table></div>`).join('')}
-      <p class="note">Primary = sign(MA20 − MA100). Short trend = sign(MA5 − MA35), flipping only when the spread crosses ±0.5 ATR20 (FX, DXY) or ±0.25 ATR20 (equities, rates, commodities). Momentum: a close below the prior 5-day low is <i>turned</i>, below MA5 minus the same band is <i>softening</i>, mirrored up; read against the short trend. Rates are yields, so up = yields up. Greyed rows are behind the latest completed session. Hover a row for source, ATR, bands and the regime test. <a href="https://claude.ai/artifact/CLMHW2Z7NeV8gvwjax3wr3" target="_blank" rel="noopener">Spec v1</a>.</p>`;
+  // Changes in the last n sessions from the row's daily history (p primary, s short, m momentum state -2..2).
+  // Score: short flip 3, primary flip 2, momentum turned against the short trend 2, softening 1, back with trend 1;
+  // +3 when the row now reads "Counter-trend move fading" and something changed in the window.
+  function changesIn(r, n) {
+    const h = r.history || [], out = [];
+    let score = 0;
+    for (let k = Math.max(1, h.length - n); k < h.length; k++) {
+      const a = h[k - 1], b = h[k], day = h.length - k === 1 ? 'today' : `${h.length - k}d ago`;
+      if (b.s !== a.s) { score += 3; out.push(`short ${b.s > 0 ? '▲' : '▼'} flip (${day})`); }
+      if (b.p != null && a.p != null && b.p !== a.p) { score += 2; out.push(`primary ${b.p > 0 ? '▲' : '▼'} flip (${day})`); }
+      if (b.m !== a.m) {
+        const rel = b.m * b.s, was = a.m * a.s;
+        if (rel === -2 && was !== -2) { score += 2; out.push(`momentum turned (${day})`); }
+        else if (rel === -1 && was >= 0) { score += 1; out.push(`momentum softening (${day})`); }
+        else if (rel > 0 && was < 0) { score += 1; out.push(`momentum back with trend (${day})`); }
+      }
+    }
+    if (score && r.read.startsWith('Counter-trend move fading')) score += 3;
+    return { score, out };
+  }
+  const shortRead = (t) => t.startsWith('Counter-trend move fading') ? 'Counter fading'
+    : t.startsWith('Counter-trend move running (') ? 'Counter running, softening'
+    : t.startsWith('Counter-trend') ? 'Counter running'
+    : t.startsWith('Pullback') ? (t.includes('ranging') ? 'Pullback, ranging' : 'Pullback, trending') + (t.includes('noise') ? ' (Asia FX: noise)' : '')
+    : t;
+  const momShort = (m) => ({ 'Momentum up': 'With', 'Momentum down': 'With', 'Momentum softening': 'Softening', 'Momentum turned': 'Turned' }[m] || m.replace('Momentum ', ''));
+  const READ_RANK = { 'Counter fading': 0, 'Counter running, softening': 1, 'Counter running': 2 };
+
+  function labelsHtml(lab) {
+    if (!lab || lab.error) return `<h2 class="sec">Trend labels</h2><div class="card empty">Trend labels not loaded${lab?.error ? `: ${lab.error.replace(/[<>&]/g, '')}` : ''}.</div>`;
+    return '<div id="tlBox"></div>';
+  }
+
+  function mountLabels(box, lab, byId, esc) {
+    if (!box || !lab || lab.error) return;
+    const up = (x) => x > 0;
+    const rows = lab.rows.map((r) => {
+      const h = r.history || [], last = h[h.length - 1] || {};
+      const c = [1, 2, 3].map((n) => changesIn(r, n));
+      return { r, s: last.s ?? (r.short === 'Trend up' ? 1 : -1), p: last.p ?? (r.primary === 'Up' ? 1 : -1), c, read: shortRead(r.read), mom: momShort(r.momentum) };
+    });
+    const key = {
+      asset: (x) => x.r.asset, short: (x) => x.s * 1000 + x.r.short_days, mom: (x) => ({ Turned: 0, Softening: 1, With: 2 }[x.mom] ?? 3),
+      primary: (x) => x.p, read: (x) => READ_RANK[x.read] ?? (x.read.startsWith('Pullback') ? 3 : 4),
+      chg: (x) => x.c[tl.win - 1].score,
+    };
+    const draw = () => {
+      const list = rows.filter((x) => tl.cls === 'all' || x.r.cls === tl.cls);
+      const k = key[tl.sort] || key.chg;
+      list.sort((a, b) => { const va = k(a), vb = k(b); return (va < vb ? -1 : va > vb ? 1 : 0) * tl.dir || b.c[tl.win - 1].score - a.c[tl.win - 1].score || a.r.asset.localeCompare(b.r.asset); });
+      const arr = (v) => `<span class="${up(v) ? 'tl-up' : 'tl-dn'}">${up(v) ? '▲' : '▼'}</span>`;
+      const th = (id, label, tip, cls = '') => `<th class="tl-th ${cls}${tl.sort === id ? ' tl-on' : ''}" data-k="${id}" title="${esc(tip)}">${label}${tl.sort === id ? (tl.dir < 0 ? ' ↓' : ' ↑') : ''}</th>`;
+      const body = list.map((x) => {
+        const r = x.r, t = byId[r.asset];
+        const tip = `${r.read}. Up = ${r.up_means}. Last bar ${r.last_date}${r.sessions_behind ? ` (${r.sessions_behind} session behind)` : ''}. ${r.source}. MA5−MA35 ${fnum(r.spread_atr, 2)} ATR (flip ±${r.band_atr}). TM1: ${t?.state || 'NA'}.${x.c[2].out.length ? ' Last 3 sessions: ' + x.c[2].out.join('; ') : ''}`;
+        const chg = () => `<td class="num tl-chg">${x.c[tl.win - 1].score || ''}</td>`;
+        return `<tr class="${r.stale ? 'tl-stale' : ''}" title="${esc(tip)}"><td><b>${esc(r.asset)}</b>${r.sessions_behind ? '<span class="tr-mark">*</span>' : ''}</td>
+          <td>${arr(x.s)}<span class="muted"> ${esc(String(r.short_days))}d</span></td>
+          <td class="${x.mom === 'Turned' ? 'tl-fading' : x.mom === 'Softening' ? 'tl-pull' : ''}">${esc(x.mom)}</td>
+          <td>${arr(x.p)}</td>
+          <td class="tl-tag ${x.read === 'Counter fading' ? 'tl-fading' : x.read.startsWith('Pullback') ? 'tl-pull' : x.read.startsWith('Counter') ? 'tl-run' : ''}">${esc(x.read)}</td>
+          ${chg()}</tr>`;
+      }).join('');
+      // Notice board: top 20 by changes in the chosen window.
+      const n = tl.win, top = rows.filter((x) => x.c[n - 1].score > 0).sort((a, b) => b.c[n - 1].score - a.c[n - 1].score || a.r.asset.localeCompare(b.r.asset)).slice(0, 20);
+      const notice = top.map((x) => `<li class="${x.read === 'Counter fading' ? 'tl-fading' : ''}"><b>${esc(x.r.asset)}</b> <span class="muted">${x.c[n - 1].score}</span> · ${esc(x.c[n - 1].out.join(', '))} → ${esc(x.read)}</li>`).join('')
+        || `<li class="muted">Nothing changed in the last ${n} session${n > 1 ? 's' : ''}.</li>`;
+      const rev = (lab.reversals || []).length;
+      box.innerHTML = `
+        <h2 class="sec">Trend labels <span style="text-transform:none;letter-spacing:0">(new; TM1 board below)</span></h2>
+        <div class="card" style="margin-bottom:10px">
+          <div class="row"><b>What to notice</b>
+            <span class="tl-seg">${[1, 2, 3].map((w) => `<button class="ghost small${tl.win === w ? ' tl-on' : ''}" data-w="${w}">${w}d</button>`).join('')}</span>
+            <span class="muted small">top 20 by fresh changes · computed ${esc(sgt(lab.generated_utc))} · ${rev} reversal${rev === 1 ? '' : 's'} today</span></div>
+          <ol class="tl-rev">${notice}</ol></div>
+        <div class="tl-seg" style="margin:0 0 6px">${TL_CLASS.map(([c, nm]) => `<button class="ghost small${tl.cls === c ? ' tl-on' : ''}" data-c="${c}">${nm}</button>`).join('')}</div>
+        <div class="tablewrap"><table class="grid tl-grid"><thead><tr>
+          ${th('asset', 'Asset', 'sort by name')}${th('short', 'Short', 'MA5 vs MA35 with ATR buffer; days in state')}${th('mom', 'Mom', 'momentum vs the short trend: With, Softening (below MA5 band), Turned (beyond the prior 5-day low/high)')}
+          ${th('primary', 'Prim', 'primary trend, MA20 vs MA100')}${th('read', 'Read', 'read tag; hover a row for the full text')}
+          ${th('chg', 'Δ' + tl.win + 'd', 'change score over the window picked above (1d, 2d, 3d)')}
+        </tr></thead><tbody>${body}</tbody></table></div>
+        <p class="note">Tap a header to sort (again to reverse); the 1d/2d/3d buttons set the Δ window for both the list and the table. Rates are yields (▲ = yields up); USDxxx ▲ = USD up. Change score: short flip 3, primary flip 2, momentum turned 2, softening 1, back with trend 1, +3 if now "counter fading". Greyed rows with * are behind the latest session. Hover or long-press a row for the full read, source and TM1 state. <a href="https://claude.ai/artifact/CLMHW2Z7NeV8gvwjax3wr3" target="_blank" rel="noopener">Spec</a>.</p>`;
+      box.querySelectorAll('th.tl-th').forEach((e) => (e.onclick = () => {
+        const k2 = e.dataset.k;
+        if (tl.sort === k2) tl.dir = -tl.dir; else { tl.sort = k2; tl.dir = k2 === 'asset' || k2 === 'mom' || k2 === 'read' ? 1 : -1; }
+        draw();
+      }));
+      box.querySelectorAll('[data-c]').forEach((e) => (e.onclick = () => { tl.cls = e.dataset.c; draw(); }));
+      box.querySelectorAll('[data-w]').forEach((e) => (e.onclick = () => { tl.win = Number(e.dataset.w); draw(); }));
+    };
+    draw();
   }
 
   function render(el, deps) {
@@ -237,7 +309,8 @@
         ${CLASSES.map((c) => `<tr><td>${CLASS_NAME[c]}</td>${STATES.map((s) => { const h = hits.find((x) => x.asset_class === c && x.state === s); return `<td class="num">${esc(fnum(h?.hit21, 3))}</td>`; }).join('')}</tr>`).join('')}
       </tbody></table></div>`;
 
-      el.innerHTML = toolbar + `
+      el.innerHTML = toolbar + labelsHtml(d.labels) + `
+        <h2 class="sec" style="margin-top:16px">Trend Monitor TM1 <span style="text-transform:none;letter-spacing:0">(old)</span></h2>
         <div class="card" style="margin-bottom:12px">
           <div class="row"><b>Run ${esc(run.run_date)}</b> ${statusPill(run.status, esc)} <span class="muted small">params ${esc(run.params_version)} · computed ${esc(sgt(run.run_utc))} from ${esc(run.data_path)} fetches</span></div>
           <div class="muted small" style="margin-top:4px">as of ${asOf} · usable ${nUsable}/${esc(String(run.n_assets))} · events ${esc(String(run.n_events))}${run.last_bar_utc ? ` · last FX bar ${esc(sgt(run.last_bar_utc))}` : ''}</div>
@@ -249,7 +322,6 @@
           ${stat('Stale', stale.length, stale.length ? esc(stale.map((r) => r.asset_id).slice(0, 4).join(', ')) : 'every asset on time')}
           ${stat('Suspect', susp.length, susp.length ? esc(susp.map((r) => r.asset_id).slice(0, 4).join(', ')) : 'no move over 6 sigma')}
         </div>
-        ${labelsHtml(d.labels, byId, esc)}
         <h2 class="sec" style="margin-top:16px">State board <span style="text-transform:none;letter-spacing:0">(TM1, old)</span></h2>
         <p class="note" style="margin:0 0 8px">State = the mean of three ensembles (moving-average crosses, time-series momentum, Donchian breakouts) on the log price, or on minus the yield for rates, so "up" for a rate means bonds rallying. On each chip: sessions in the state, the out-of-sample 21-session hit rate for the class and state (NA for neutral), the stretch from the 200-session average in sigmas, and the rv20 percentile of 3 years. Tap a chip for its signals.</p>
         ${board}
@@ -263,6 +335,7 @@
         ${shadowHtml}
         <details style="margin-top:10px"><summary>Hit rates (${esc(run.params_version)})</summary>${hitTable}</details>
         <details style="margin-top:6px"><summary>Text report</summary><pre class="tr-report mono">${esc(run.report || '')}</pre></details>`;
+      mountLabels(el.querySelector('#tlBox'), d.labels, byId, esc);
       el.querySelectorAll('.tr-chip').forEach((b) => (b.onclick = () => {
         const r = byId[b.dataset.a]; if (!r) return;
         open[r.asset_class] = open[r.asset_class] === r.asset_id ? null : r.asset_id;
