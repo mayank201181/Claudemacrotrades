@@ -13,7 +13,6 @@ import numpy as np
 from . import evolving
 
 RECENT, BASE, TOP = 20, 250, 50
-STALE_DAYS = 10
 
 # His ask 3 Dec 2026: leave out pegged and managed-trend currencies (USDTRY, USDHKD and the like); a peg or a
 # managed crawl turns any co-move into noise. CNY onshore is fixing-managed; CNH stays in.
@@ -40,7 +39,7 @@ def _p_two_sided(z):
 
 def build(mechanical):
     """Rank pairs by |rho_20 - rho_250| after evolving.build has filled evolving.CTX."""
-    books, endday = evolving.CTX["assets"], evolving.CTX["endday"]
+    books = evolving.CTX["assets"]
     rows = []
     for a, b in itertools.combinations(sorted(s for s in books if not excluded(s)), 2):
         left, right = books[a], books[b]
@@ -50,7 +49,7 @@ def build(mechanical):
         start, end, prefix = evolving._corr_series(days, left[1][ia], right[1][ib], left[5][ia], right[5][ib],
                                                    left[2], right[2], ia, ib)
         n = len(end)
-        if n < RECENT + BASE or endday - int(end[-1]) > STALE_DAYS:
+        if n < RECENT + BASE or evolving.pair_overdue(a, b, int(end[-1])):
             continue
         r20, n20 = _window_corr(prefix, n - RECENT, n)
         r250, n250 = _window_corr(prefix, n - RECENT - BASE, n - RECENT)
@@ -123,7 +122,7 @@ def _one_per_pair(rows):
 def email(stage, shift):
     """Ready-to-send plain lines for the daily EVOLVING CORRELATIONS email (copied verbatim by the sender)."""
     sig = lambda r: "significant" if r["sig"] else "not significant"
-    s1 = [f"{r['a']} / {r['b']}: rho {r['r250']:+.2f} (250d) to {r['r20']:+.2f} (last 20d), change {r['delta']:+.2f}, p {r['p']:.3f}"
+    s1 = [f"{r['a']} / {r['b']}: rho {r['r250']:+.2f} (250d) to {r['r20']:+.2f} (last 20d), change {r['delta']:+.2f}, p {r['p']:.3f} through {r['end']}"
           for r in _spread([x for x in shift["unrelated"] if x["sig"]], False)[:EMAIL_TOP]]
     def evo(name, metric, dedupe):
         rows = _rank_rows(stage, name)
@@ -132,9 +131,9 @@ def email(stage, shift):
         for r in rows[:EMAIL_TOP]:
             move = f"{r['a']} {r['adir']} {r['amove']:g} with {r['b']} {r['bdir']} {r['bmove']:g}"
             if metric == "joint":
-                out.append(f"{move}: joint HR {_pct(r['full'])} full to {_pct(r['recent'])} recent ({_pp(r['delta'])}), {sig(r)}")
+                out.append(f"{move}: joint HR {_pct(r['full'])} full to {_pct(r['recent'])} recent ({_pp(r['delta'])}), {sig(r)} through {r['end']}")
             else:
-                out.append(f"{move}: excess joint {_pp(r['full'])} full to {_pp(r['recent'])} recent ({_pp(r['delta'])}), {sig(r)}")
+                out.append(f"{move}: excess joint {_pp(r['full'])} full to {_pp(r['recent'])} recent ({_pp(r['delta'])}), {sig(r)} through {r['end']}")
         return out
     return [
         dict(title="1. Daily correlation, last 20 sessions vs the 250 before (significant shifts, largest first, at most 3 lines per asset)", lines=s1),

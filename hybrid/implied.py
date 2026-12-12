@@ -119,6 +119,9 @@ def realised_grid(root,a,adir):
         if t not in TENORS:continue
         sym=h['candidates'][r['ci']]
         case=cases.setdefault((sym,t),{})
+        status = h['candidate_status'][r['ci']]['status']
+        if status != 'current' or r.get('stale') or r.get('end') is None:
+            case['_realised_stale'] = True
         if cohort=='full':
             case.update(amove=h['anchor_move'],bmove=r['move'],bdir='up' if r['side']==1 else 'down',
                         realised_end=(EPOCH+timedelta(days=r['end'])).isoformat() if r['end'] is not None else None)
@@ -178,6 +181,7 @@ def build(as_of,stage,cache,previous=None,mechanical=None):
                 r={k:None for k in [*NUMS,*TEXTS]}
                 r.update(a=a,adir=adir,b=b,tenor=t,related=bool(mech.get('__'.join(sorted([a,b])))))
                 r.update(hist.get((b,t),{}))
+                carried = r.pop('_realised_stale', False)
                 values,note=selection(a,b,t)
                 r.update(status='no_implied',reason=note)
                 if values:
@@ -186,6 +190,8 @@ def build(as_of,stage,cache,previous=None,mechanical=None):
                     triangles.add(pair)
                     if r['age_days']>MAX_AGE:
                         r.update(status='stale',reason=f'Last admissible triangle exceeds {MAX_AGE} calendar days');stale.add(pair)
+                    elif carried:
+                        r.update(status='stale',reason='Realised comparison stale or carried')
                     elif r['bdir'] is None or r['bmove'] is None or r['amove'] is None:
                         r['reason']='No calibrated realised comparison at both strikes'
                     else:

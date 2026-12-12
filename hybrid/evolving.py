@@ -138,6 +138,25 @@ def _excess(n,a,c,j):
     return j/n-(a/n)*(c/n) if n else None
 
 
+def pair_overdue(a, b, end):
+    """Require a usable observation through the last joint market session."""
+    from datetime import date, timedelta
+    from scripts.freshness import prior_close, symbol_calendar
+
+    rows = [CTX["meta"][s] for s in (a, b)]
+    if any(scanner.failed_input(m) or m.get("stale") or m.get("status") == "stale" for m in rows):
+        return True
+    if end == CTX["endday"]:
+        return False
+    calendars = []
+    for m in rows:
+        fixing = "" if m.get("fx_history") == "ny17-v1" else m.get("fixing") or ""
+        calendars.append(symbol_calendar(m["symbol"], "hybrid", fixing))
+    tomorrow = date.fromisoformat(CTX["as_of"]) + timedelta(days=1)
+    expected = prior_close(tomorrow, "+".join(calendars), "daily")
+    return scanner._iso(end) < expected.isoformat()
+
+
 def _fresh(a,b):
     s=CTX["assets"]
     left,right=s.get(a),s.get(b)
@@ -161,7 +180,6 @@ def _fresh(a,b):
     mr,mn=_corr(corr,mstart,mend)
     out=defaultdict(list);chart=[]
     syms=(a,b)
-    marks=CTX["meta"]
     for ti,t in enumerate(TENORS):
         if len(days)<t+50: continue
         covered=(groups[0][:-t]==groups[0][t:])&(groups[1][:-t]==groups[1][t:])
@@ -184,8 +202,7 @@ def _fresh(a,b):
         nc=mn[good_chart].tolist()
         nchart=(me-ms).tolist()
         end=int(expiry[-1])
-        max_age=max(int(marks[x].get("expected_lag_days") or 7) for x in syms)
-        stale=int(any(marks[x].get("stale") for x in syms) or CTX["endday"]-end>max(7,max_age))
+        stale=int(pair_overdue(a,b,end))
         for order,anchor in enumerate(syms):
             oi=1-order
             pre=25. if israte[order] else 5.

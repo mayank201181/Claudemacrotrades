@@ -90,12 +90,12 @@ def build_summary(out,raw_meta,as_of,best,unusual,patterns,extension=None):
     compact_alerts=[{k:r[k] for k in ("a","b","months","end","rarity_pct","reading")} for r in unusual[:15]]
     brief=dict(as_of=as_of,build_id=build_id,stale_series=stale,anchors=brief_anchors,unusual_now=compact_alerts,patterns=patterns)
     if extension:
-        ev_keys=('a','adir','b','bdir','tenor','cohort','metric','delta','sig','reading')
+        ev_keys=('a','adir','b','bdir','tenor','cohort','metric','delta','sig','reading','end')
         for name in ('strengthening','breaking_down'):
             brief[name]=[{k:r[k] for k in ev_keys} for r in evolution[name][:10]]
         ranked=option_summary.get('top_abs',sorted((r for r in option_summary.get('eligible',option_summary['top'])
                     if not r.get('related') and r.get('gap_full') is not None),key=lambda r:-abs(r['gap_full'])))[:10]
-        gap_keys=('a','adir','b','bdir','tenor','status','quote_date','expiry','rho','implied_joint',
+        gap_keys=('a','adir','b','bdir','tenor','status','quote_date','expiry','realised_end','rho','implied_joint',
                   'realised_full','realised_2y','realised_1y','gap_full','gap_2y','gap_1y')
         brief['implied_gaps']=[{k:r.get(k) for k in gap_keys} for r in ranked]
     monitor.dump(out/"brief.json",brief)
