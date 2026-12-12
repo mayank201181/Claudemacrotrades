@@ -226,29 +226,42 @@ def cftc_usd(px):
     where = urllib.parse.quote(f"cftc_contract_market_code in({codes}) and report_date_as_yyyy_mm_dd>'{since}'")
     data = json.loads(get(f"https://publicreporting.cftc.gov/resource/gpe5-46if.json?$select={cols}&$where={where}&$limit=20000", timeout=120, tries=2))
     meta = {c: (ccy, size, key, xxxusd) for ccy, c, size, key, xxxusd in CFTC_FX}
-    agg = {}
+    agg, seen, duplicate = {}, set(), set()
     for r in data:
         ccy, size, key, xxxusd = meta[r["cftc_contract_market_code"]]
         s = (px[key] if key else extra[ccy]).dropna()
         d = date.fromisoformat(r["report_date_as_yyyy_mm_dd"][:10])
+        key_date = (d, r["cftc_contract_market_code"])
+        if key_date in seen:
+            duplicate.add(d)
+        seen.add(key_date)
         s = s[s.index <= d]
         if s.empty or any(r.get(f) in (None, "") for f in cols.split(",")[2:]):
             continue
         usd_per = float(s.iloc[-1]) if xxxusd else 1.0 / float(s.iloc[-1])
-        a = agg.setdefault(d, {"lev": 0.0, "am": 0.0, "n": 0})
-        a["n"] += 1
+        if not math.isfinite(usd_per) or usd_per <= 0:
+            continue
+        a = agg.setdefault(d, {"lev": 0.0, "am": 0.0, "codes": set()})
+        a["codes"].add(key_date[1])
         for k, lc, sc in (("lev", "lev_money_positions_long", "lev_money_positions_short"),
                           ("am", "asset_mgr_positions_long", "asset_mgr_positions_short")):
             a[k] -= (float(r[lc]) - float(r[sc])) * size * usd_per / 1e9
-    rows = [(d, agg[d]) for d in sorted(agg) if agg[d]["n"] == len(CFTC_FX)]
+    complete = {d: a for d, a in agg.items() if d not in duplicate
+                and a["codes"] == set(meta) and all(math.isfinite(a[k]) for k in ("lev", "am"))}
+    rows = sorted(complete.items())
+    if len(rows) < 10 or rows[-1][0] != max(d for d, _ in seen):
+        raise ValueError("incomplete CFTC coverage")
     out = {}
     for k in ("lev", "am"):
         xs = [v[k] for _, v in rows]
-        if len(xs) < 10:
-            continue
         last = xs[-1]
+
+        def change(weeks):
+            prior = complete.get(rows[-1][0] - timedelta(weeks=weeks))
+            return round(last - prior[k], 1) if prior else None
+
         out[k] = {"as_of": rows[-1][0].isoformat(), "usd_bn": round(last, 1),
-                  "chg_1w": round(last - xs[-2], 1), "chg_4w": round(last - xs[-5], 1),
+                  "chg_1w": change(1), "chg_4w": change(4),
                   "pct_3y": round(100.0 * sum(1 for v in xs if v <= last) / len(xs)),
                   "spark": [round(v, 1) for v in xs[-52:]]}
     return out
@@ -412,8 +425,12 @@ def build(out_dir):
     dollar = dollar_block(levels, kinds, rates_note, hist_start)
     try:
         dollar["cftc"] = cftc_usd(levels)
+        if not all(dollar["cftc"].get(k) for k in ("lev", "am")):
+            raise ValueError("incomplete CFTC coverage")
     except Exception as e:  # noqa: BLE001
-        failures.append(f"CFTC: {type(e).__name__}")
+        dollar["cftc"] = {"lev": None, "am": None}
+        failures.append(f"CFTC: leveraged funds and asset managers unavailable ({type(e).__name__})")
+        log("::warning::", failures[-1])
     dollar["regime"] = regime(dollar)
 
     doc = {"schema": 1, "built_at": NOW.isoformat(timespec="seconds"), "as_of": max(t["last_date"] for t in targets_out) if targets_out else None,
