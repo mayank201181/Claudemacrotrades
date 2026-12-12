@@ -1,0 +1,49 @@
+TREND LABELS TL1 run_date 2026-12-12 generated 2026-12-12T02:24:06+00:00
+USDJPY                - 2026-12-11  primary Up   | Trend up    48d | Momentum up        | Trend intact
+EURUSD                - 2026-12-11  primary Down | Trend down  63d | Momentum down      | Trend intact
+GBPUSD                - 2026-12-11  primary Down | Trend down  20d | Momentum down      | Trend intact
+AUDUSD                - 2026-12-11  primary Down | Trend down  59d | Momentum down      | Trend intact
+NZDUSD                - 2026-12-11  primary Down | Trend down  67d | Momentum down      | Trend intact
+USDCAD                - 2026-12-11  primary Up   | Trend up    22d | Momentum up        | Trend intact
+USDCHF                - 2026-12-11  primary Up   | Trend up    20d | Momentum up        | Trend intact
+USDCNH                - 2026-12-11  primary Down | Trend up     1d | Momentum up        | Counter-trend move running
+USDKRW                - 2026-12-11  primary Down | Trend down   7d | Momentum turned    | Pullback in trend (dip, resumes in trending regimes); momentum turns are mostly noise
+USDINR                - 2026-12-11  primary Down | Trend down  40d | Momentum down      | Trend intact
+USDSGD                - 2026-12-11  primary Up   | Trend up    59d | Momentum up        | Trend intact
+USDTWD                - 2026-12-11  primary Up   | Trend up    46d | Momentum up        | Trend intact
+USDIDR                - 2026-12-11  primary Up   | Trend up    57d | Momentum softening | Pullback in trend (dip, resumes in trending regimes); momentum turns are mostly noise
+EURJPY                - 2026-12-11  primary Down | Trend down  71d | Momentum softening | Pullback in trend (dip, resumes in trending regimes)
+AUDJPY                - 2026-12-11  primary Down | Trend down  69d | Momentum down      | Trend intact
+DXY                   - 2026-12-11  primary Up   | Trend up    61d | Momentum up        | Trend intact
+UST2Y                 - 2026-12-11  primary Up   | Trend up     8d | Momentum turned    | Pullback in trend (ranging regime: watch)
+UST5Y                 - 2026-12-11  primary Up   | Trend up     7d | Momentum turned    | Pullback in trend (ranging regime: watch)
+UST10Y                - 2026-12-11  primary Up   | Trend down   1d | Momentum down      | Counter-trend move running
+UST30Y                - 2026-12-11  primary Up   | Trend down   1d | Momentum down      | Counter-trend move running
+EUR10Y_AAA            - 2026-12-10* primary Down | Trend down  14d | Momentum down      | Trend intact
+JGB10Y                - 2026-12-10* primary Down | Trend down  37d | Momentum down      | Trend intact
+WTI                   - 2026-12-11  primary Down | Trend down  25d | Momentum down      | Trend intact
+BRENT                 - 2026-12-11  primary Down | Trend down  26d | Momentum down      | Trend intact
+NATGAS                - 2026-12-11  primary Up   | Trend up    23d | Momentum up        | Trend intact
+GOLD                  - 2026-12-11  primary Down | Trend down  62d | Momentum down      | Trend intact
+SILVER                - 2026-12-11  primary Down | Trend down  62d | Momentum down      | Trend intact
+COPPER                - 2026-12-11  primary Down | Trend down  38d | Momentum down      | Trend intact
+SPX                   - 2026-12-11  primary Down | Trend down  32d | Momentum down      | Trend intact
+NDX                   - 2026-12-11  primary Down | Trend down  39d | Momentum down      | Trend intact
+SX5E                  - 2026-12-11  primary Down | Trend up     4d | Momentum turned    | Counter-trend move fading: risk of resuming primary trend
+NKY                   - 2026-12-11  primary Down | Trend down  37d | Momentum down      | Trend intact
+HSI                   - 2026-12-11  primary Down | Trend down  18d | Momentum down      | Trend intact
+HSCEI                 - 2026-12-11  primary Down | Trend down  18d | Momentum down      | Trend intact
+KOSPI                 - 2026-12-11  primary Down | Trend down  45d | Momentum down      | Trend intact
+TWSE                  - 2026-12-11  primary Down | Trend down  37d | Momentum down      | Trend intact
+AS51                  - 2026-12-11  primary Down | Trend up     8d | Momentum turned    | Counter-trend move fading: risk of resuming primary trend
+NIFTY                 - 2026-12-11  primary Up   | Trend up    27d | Momentum softening | Pullback in trend (dip, resumes in trending regimes)
+CSI300                - 2026-12-11  primary Down | Trend down   2d | Momentum down      | Trend intact
+
+REVERSALS TODAY (trend labels TL1, run 2026-12-12T02:24Z)
+- AS51: momentum turned down against the short trend (below the prior 5-day low); primary trend (MA20 vs MA100) flipped down. Counter-trend move fading: risk of resuming primary trend. (Up = index up.)
+- USDCNH: short trend flipped up (against the down primary trend). Counter-trend move running. (Up = USD up vs CNH.)
+- UST10Y: short trend flipped down (against the up primary trend). Counter-trend move running. (Up = yield up.)
+- UST2Y: momentum turned down against the short trend (below the prior 5-day low). Pullback in trend (ranging regime: watch). (Up = yield up.)
+- UST30Y: short trend flipped down (against the up primary trend). Counter-trend move running. (Up = yield up.)
+- UST5Y: momentum turned down against the short trend (below the prior 5-day low). Pullback in trend (ranging regime: watch). (Up = yield up.)
+Behind the latest session: EUR10Y_AAA (2026-12-10), JGB10Y (2026-12-10)
