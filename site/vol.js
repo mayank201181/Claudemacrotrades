@@ -99,6 +99,16 @@
     const uv=(s,x)=>{const a=assets.get(s);return x?.unit||a?.unit||'%';};
     const dtccPrint=(symbol,tenor)=>assets.get(symbol)?.dtcc_last_print?.[tenor];
     const printLabel=date=>'last DTCC print '+date;
+    // Only daily Cboe series use the XNYS clock. DTCC is last-print data.
+    function ivLag(symbol,tenor,date,status) {
+      const spec=(idx.cboe||[]).find(x=>x.symbol===symbol&&Number(x.session_tenor)===Number(tenor));
+      if(!spec)return '';
+      const stamp=date||spec.last_date;
+      if(!stamp)return '';
+      const lag=window.MacroDeskLagLabel?.(stamp,'XNYS');
+      if(lag)return sub('IV '+lag);
+      return (status||spec.status)==='stale'?sub(tag('Stale IV',true)):'';
+    }
     const measuredDate=x=>Number.isInteger(x)?new Date(x*86400000).toISOString().slice(0,10):typeof x==='string'?x:null;
     function outcomeControls(){return controls(assetSelect(),tenorControl(),markControl(),lookControl());}
     function outcomes(a){
@@ -109,18 +119,18 @@
       const rows=Object.entries(otherFields).map(([k,label])=>({k,label,value:rec?.[k]??null,p:dist[k]?.[state.look]?.p??null,n:dist[k]?.[state.look]?.n??null,first:dist[k]?.[state.look]?.first,last:dist[k]?.[state.look]?.last}));
       let result=outcomeControls()+'<h2>'+e(a.symbol)+' · '+e(TENORS[state.tenor])+'</h2>'+note(e(a.source||'Source unavailable')+' · '+e(a.fixing||'Fixing unavailable')+(assets.get(a.symbol)?.reason?' · '+e(assets.get(a.symbol).reason):'')+' · latest observation '+e(a.date||'—')+fixingLabel(a.date,a.symbol)+(window.MacroDeskLagLabel?.(a.date)?' · '+window.MacroDeskLagLabel(a.date):'')+(a.stale?' · '+tag('Stale',true):''));
       if(historyCoverage) result+=note(e(historyCoverage));
-      result+=rec?stats([['Window',e(rec.start||'—')+' to '+e(rec.end||'—')],['Status',tag(provisional?'Provisional':'Completed',provisional)],['Range data',e(assets.get(a.symbol)?.range_source||'High/low unavailable')],['IV mark',e(rec.iv_date||'—')]]) :empty('No in-progress observation is available for this tenor.');
+      result+=rec?stats([['Window',e(rec.start||'—')+' to '+e(rec.end||'—')],['Status',tag(provisional?'Provisional':'Completed',provisional)],['Range data',e(assets.get(a.symbol)?.range_source||'High/low unavailable')],['IV mark',e(rec.iv_date||'—')+ivLag(a.symbol,state.tenor,rec.iv_date,iv.status)]]) :empty('No in-progress observation is available for this tenor.');
       if(rec&&provisional)result+=note('Provisional as of '+e(rec.observed_at||rec.end||'—')+' · '+e(rec.source||'source unavailable')+'. Ranks use completed historical windows.');
       if(rec)result+=table('dist','Outcome distribution · '+eraLabel[state.look], [descriptor('label','Measure',e),descriptor('value','Latest',(x,r)=>valueFmt(x,r.k,unit)),descriptor('p','Percentile',x=>num(x,1)),descriptor('n','History n',x=>num(x,0)),descriptor('first','History from',x=>e(x||'—')),descriptor('last','History through',x=>e(x||'—'))],rows);
       const tradeDate=iv.provider==='DTCC CFTC FX cumulative'?(iv.history_end||iv.date):null;
-      result+='<h3>Implied coverage</h3>'+stats([['Source',e(iv.provider||'—')],['Mark date',e(iv.date||'—')],['Available date',e(iv.available_date||'—')],['Prints in mark',num(iv.n,0)],['History n',num(iv.history_n,0)],['History from',e(iv.history_start||'—')],['History through',e(iv.history_end||'—')]])+note(e(tradeDate?printLabel(tradeDate):iv.status||'No implied history')+(assets.get(a.symbol)?.asset_class==='fx'?' · FX reference window: 2Y history.':''));
+      result+='<h3>Implied coverage</h3>'+stats([['Source',e(iv.provider||'—')],['Mark date',e(iv.date||'—')+ivLag(a.symbol,state.tenor,iv.date,iv.status)],['Available date',e(iv.available_date||'—')],['Prints in mark',num(iv.n,0)],['History n',num(iv.history_n,0)],['History from',e(iv.history_start||'—')],['History through',e(iv.history_end||'—')]])+note(e(tradeDate?printLabel(tradeDate):iv.status||'No implied history')+(assets.get(a.symbol)?.asset_class==='fx'?' · FX reference window: 2Y history.':''));
       if(tradeDate){
         const f=iv.n_forward,n=iv.n;
         result+=note('DTCC ATM estimate · '+(valid(f)&&valid(n)?num(f,0)+' of '+num(n,0)+' prints used earlier-executed matched-tenor forwards. '+num(Math.max(0,n-f),0)+' used execution-time spot as forward.':'Forward provenance count unavailable. Remaining estimates use execution-time spot as forward.')+' Unit discount factor.'+(valid(iv.pool_sessions)?' Pool: '+num(iv.pool_sessions,0)+' report sessions.':'')+(valid(iv.n_ndo)?' NDO prints: '+num(iv.n_ndo,0)+'.':''));
       }
       const hitRows=Object.entries(hitNames).map(([key,label])=>({key,label,...Object.fromEntries(['full','2Y','1Y'].map(k=>[k,hits.cohorts?.[k]?.[key]||null]))}));
       const hitCols=[descriptor('label','Outcome',e),...['full','2Y','1Y'].map(k=>descriptor(k,eraLabel[k],h=>!h?'—':rate(h.p)+sub(num(h.hits,0)+' hits · n '+num(h.n,0)+' / n_eff '+num(h.neff,1)),r=>r[k],{sort:r=>r[k]?.p,weak:r=>!valid(r[k]?.neff)||r[k].neff<8}))];
-      result+='<h3>Historical hits '+tag(hits.basis||'Unavailable')+'</h3>'+note('Breakeven '+sizeFmt(hits.breakeven,unit)+' · 1× barrier '+sizeFmt(hits.sigma_move,unit)+(hits.iv_date?' · IV date '+e(hits.iv_date):'')+'. Touches use observed extremes. Muted cells have n_eff below 8 or unavailable.')+table('hits','Completed observations at today’s thresholds',hitCols,hitRows);
+      result+='<h3>Historical hits '+tag(hits.basis||'Unavailable')+'</h3>'+note('Breakeven '+sizeFmt(hits.breakeven,unit)+' · 1× barrier '+sizeFmt(hits.sigma_move,unit)+(hits.iv_date?' · IV date '+e(hits.iv_date)+ivLag(a.symbol,state.tenor,hits.iv_date,iv.status):'')+'. Touches use observed extremes. Muted cells have n_eff below 8 or unavailable.')+table('hits','Completed observations at today’s thresholds',hitCols,hitRows);
       return result;
     }
     async function unpackChart(doc){
@@ -159,15 +169,17 @@
       const columns=[assetCol(),...state.column.map(col=>{
         const ranked=col.endsWith('_p'),k=col.replace('_p',''),label=METRICS[k]+(ranked?' %ile':k==='range'?' % / bp':'');
         return descriptor(col,label,(x,r)=>{const z=ranked?num(x,1):valueFmt(x,FIELDS[k],uv(r.symbol));
+          const lag=['ratio','iv','ivrv'].includes(k)?ivLag(r.symbol,state.tenor,r.iv_date,r.iv_status):'';
           if(!ranked&&k==='iv'){
             const last=dtccPrint(r.symbol,state.tenor);
             if(last){
               const used=valid(x)&&r.iv_date&&r.iv_date!==last?' · mark used '+r.iv_date:'';
               return z+sub((valid(x)&&valid(r.iv_n)?num(r.iv_n,0)+' prints · ':'')+e(printLabel(last)+used));
             }
-            if(valid(x))return z+sub((valid(r.iv_n)?num(r.iv_n,0)+' prints · ':'')+e(r.iv_date||'—'));
+            if(valid(x))return z+sub((valid(r.iv_n)?num(r.iv_n,0)+' prints · ':'')+e(r.iv_date||'—'))+lag;
           }
-          if(ranked&&k==='iv'&&valid(x))return z+sub('n '+num(r.counts?.[hist]?.[ix('iv')],0)+' · from '+e(r.firsts?.[hist]?.[ix('iv')]||'—'));return z;},
+          if(ranked&&k==='iv'&&valid(x))return z+sub('n '+num(r.counts?.[hist]?.[ix('iv')],0)+' · from '+e(r.firsts?.[hist]?.[ix('iv')]||'—'))+lag;
+          return z+(valid(x)||k==='iv'&&!ranked?lag:'');},
         r=>ranked?p(r,k):r.values?.[ix(k)],{percentile:r=>p(r,k),tip:r=>{
           const rank='Percentile '+num(p(r,k),1)+' · n '+num(r.counts?.[hist]?.[ix(k)],0)+' · from '+(r.firsts?.[hist]?.[ix(k)]||'—');
           if(k==='ratio'){const iv=r.values?.[ix('iv')],st=valid(iv)?iv*Math.sqrt(Number(state.tenor)/252)*Math.sqrt(2/Math.PI):null;return 'ATM straddle at current IV ≈ '+sizeFmt(st,uv(r.symbol))+' ÷ range over the last '+e(state.tenor)+' sessions · about 0.5 is fair (the expected range of a driftless path is twice the straddle cost); lower = gamma cheap vs delivered travel · range ÷ entry-implied range '+valueFmt(r.ratio_now,'ratio',uv(r.symbol))+' · '+rank;}
@@ -184,17 +196,18 @@
         const val=r=>r.levels?.[i]?.[j],p=r=>r.levels?.[i]?.[5]?.[hi]?.[j];
         cols.push(descriptor(t+'_'+j,TENORS[t]+' '+name,(v,r)=>{
           const last=j===0&&dtccPrint(r.symbol,t);
-          return valueFmt(v,j===2?'iv_rv':'rv',uv(r.symbol))+sub('p '+num(p(r),1))+(last?sub(e(printLabel(last))):'');
+          return valueFmt(v,j===2?'iv_rv':'rv',uv(r.symbol))+sub('p '+num(p(r),1))+(last?sub(e(printLabel(last))):'')+
+            (j===1?'':ivLag(r.symbol,t,r.levels?.[i]?.[3]));
         },val,{percentile:p,tip:r=>'IV date '+(r.levels[i][3]||'—')+' · RV through '+(r.levels[i][4]||'—')}));
       });});
       const hasCloseSlopes=d.rv_basis==='classic_rv',slopes=[];
       for(const r of rs)for(const [short,long,metric,value,date,ps] of r.slopes){
         if(metric==='rv'&&!hasCloseSlopes)continue;
-        slopes.push({symbol:r.symbol,structure:TENORS[short]+' − '+TENORS[long],metric:metric.toUpperCase(),value,date,p:ps[hi]});
+        slopes.push({symbol:r.symbol,short,structure:TENORS[short]+' − '+TENORS[long],metric:metric.toUpperCase(),value,date,p:ps[hi]});
       }
-      let content=controls(scopeControl(),lookControl())+(state.scope==='fx'?groups():'')+'<h2>'+names[d.group]+' term structure</h2>'+table('term_'+d.group,'Annual IV, close-to-close RV and IV/RV · own historical percentile',cols,rs)+'<h3>Short minus long slopes</h3>'+(hasCloseSlopes?'':note('Awaiting close-to-close RV slopes in the next publication.'))+table('slope_'+d.group,'Matched-date annual volatility slopes',[assetCol(),descriptor('structure','Tenors',e),descriptor('metric','Measure',e),descriptor('value','Slope',(x,r)=>sizeFmt(x,uv(r.symbol)),undefined,{percentile:r=>r.p}),descriptor('p','Slope %ile',x=>num(x,1),undefined,{percentile:r=>r.p}),descriptor('date','Through',x=>e(x||'—'))],slopes);
+      let content=controls(scopeControl(),lookControl())+(state.scope==='fx'?groups():'')+'<h2>'+names[d.group]+' term structure</h2>'+table('term_'+d.group,'Annual IV, close-to-close RV and IV/RV · own historical percentile',cols,rs)+'<h3>Short minus long slopes</h3>'+(hasCloseSlopes?'':note('Awaiting close-to-close RV slopes in the next publication.'))+table('slope_'+d.group,'Matched-date annual volatility slopes',[assetCol(),descriptor('structure','Tenors',e),descriptor('metric','Measure',e),descriptor('value','Slope',(x,r)=>sizeFmt(x,uv(r.symbol)),undefined,{percentile:r=>r.p}),descriptor('p','Slope %ile',x=>num(x,1),undefined,{percentile:r=>r.p}),descriptor('date','Through',(x,r)=>e(x||'—')+(r.metric==='IV'?ivLag(r.symbol,r.short,x):''))],slopes);
       if(d.group==='short'){
-        const nine=(idx.cboe||[]).find(x=>x.index==='VIX9D');if(nine)content+='<h3>Native short-date IV</h3>'+stats([['Index','VIX9D'],['Underlying',e(nine.symbol||'SPX')],['Calendar tenor',e(nine.calendar_days)+' days'],['Annual IV',percent(nine.last_iv,2)],['Mark date',e(nine.last_date||'—')],['Full percentile',num(nine.last_percentile,1)]])+note('SPX 9-calendar-day option index. Its native tenor is shown separately from the 5- and 10-session buckets.');
+        const nine=(idx.cboe||[]).find(x=>x.index==='VIX9D');if(nine)content+='<h3>Native short-date IV</h3>'+stats([['Index','VIX9D'],['Underlying',e(nine.symbol||'SPX')],['Calendar tenor',e(nine.calendar_days)+' days'],['Annual IV',percent(nine.last_iv,2)],['Mark date',e(nine.last_date||'—')+ivLag(nine.symbol,null,nine.last_date,nine.status)],['Full percentile',num(nine.last_percentile,1)]])+note('SPX 9-calendar-day option index. Its native tenor is shown separately from the 5- and 10-session buckets.');
       }
       return content;
     }
