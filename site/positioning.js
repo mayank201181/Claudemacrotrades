@@ -7,7 +7,55 @@
   const KIND = { spec: 'futures positioning', retail: 'retail', flow: 'flow', sentiment: 'sentiment', skew: 'skew', leverage: 'leverage',
     basis: 'basis trade', vol: 'implied vol', oi: 'open interest', official: 'official', pricing: 'pricing' };
   const DIRECTIONAL = new Set(['spec', 'retail', 'flow', 'sentiment', 'skew', 'leverage', 'pricing']);
-  let board = null; let boardAt = 0; let gen = 0; const hist = {}; const open = new Set();
+  let board = null, boardAt = 0, gen = 0, hist = Object.create(null), problem = '';
+  const open = new Set();
+  // python -m scripts.positioning_calendar
+  const configured = 75;
+  const closures = {
+    XNYS: '260101 260119 260216 260403 260525 260619 260703 260907 261126 261225 270101 270118 270215 270326 270531 270618 270705 270906 271125 271224',
+    XSIF: '260101 260119 260216 260525 260619 260703 260907 261012 261111 261126 261225 270101 270118 270215 270326 270531 270618 270705 270906 271011 271111 271125 271224',
+    XKRX: '260101 260216 260217 260218 260302 260501 260505 260525 260603 260717 260817 260924 260925 261005 261009 261225 261231 270101 270208 270209 270301 270503 270505 270513 270719 270816 270914 270915 270916 271004 271011 271227 271231',
+    XTAI: '260101 260212 260213 260216 260217 260218 260219 260220 260227 260403 260406 260501 260619 260925 260928 261009 261026 261225 270101 270202 270203 270204 270205 270208 270209 270210 270301 270405 270406 270430 270609 270915 270928 271011 271025 271224 271231',
+    XNSE: '260126 260303 260326 260331 260403 260414 260501 260528 260626 260914 261002 261020 261110 261124 261225 270126 270310 270322 270326 270414 270415 270517 270616 271029',
+    XSES: '260101 260217 260218 260403 260501 260527 260601 260810 261109 261225 270101 270208 270310 270326 270517 270520 270809 271028',
+    XHKG: '260101 260217 260218 260219 260403 260406 260407 260501 260525 260619 260701 261001 261019 261225 270101 270208 270209 270326 270329 270405 270513 270609 270701 270916 271001 271008 271227',
+    XSHG: '260101 260102 260216 260217 260218 260219 260220 260223 260406 260501 260504 260505 260619 260925 261001 261002 261005 261006 261007 270101 270205 270208 270209 270210 270405 270503 270504 270609 270915 271001 271004 271005',
+    XASX: '260101 260126 260403 260406 260608 261225 261228 270101 270126 270326 270329 270614 271227 271228',
+    XJPX: '260101 260102 260112 260211 260223 260320 260429 260504 260505 260506 260720 260811 260921 260922 260923 261012 261103 261123 261231 270101 270111 270211 270223 270322 270429 270503 270504 270505 270719 270811 270920 270923 271011 271103 271123 271231',
+    XETR: '260101 260403 260406 260501 261224 261225 261231 270101 270326 270329 271224 271231',
+  };
+  const years = [2026, 2027];
+  // end calendar
+
+  function market(r) {
+    if (/SGX/.test(r.id)) return 'XSES';
+    if (/FXI|EM_IV/.test(r.id)) return 'XNYS';
+    if (/SOUTHBOUND|HKEX/.test(r.id)) return 'XHKG';
+    return ({
+      EQ_KOSPI: 'XKRX', FX_USDKRW: 'XKRX', EQ_TAIEX: 'XTAI', FX_USDTWD: 'XTAI',
+      FX_USDINR: 'XNSE', EQ_NIFTY: 'XNSE', RT_IGB10: 'XNSE', EQ_HSI: 'XHKG',
+      FX_USDCNH: 'XSHG', EQ_CSI300: 'XSHG', EQ_ASX200: 'XASX', EQ_N225: 'XJPX',
+      FX_USDJPY: 'XJPX', EQ_SX5E: 'XETR', RT_UST10: 'XSIF',
+    })[r.market] || 'XNYS';
+  }
+
+  // Daily age is versus the prior venue session, separate from SQL's publication flag.
+  function checked(r, today) {
+    const last = Date.parse(r.d);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(r.d) || !Number.isFinite(last) ||
+        new Date(last).toISOString().slice(0, 10) !== r.d || last > today) {
+      return { ...r, stale: true, delay: 'unverified date' };
+    }
+    if (r.f !== 'D') return r;
+    let n = 0;
+    const closed = closures[market(r)];
+    for (let t = last + 86400000; t < today; t += 86400000) {
+      const d = new Date(t), year = d.getUTCFullYear();
+      if (year < years[0] || year > years[1]) return { ...r, stale: true, delay: 'calendar unavailable' };
+      if (d.getUTCDay() % 6 && !closed.includes(d.toISOString().slice(2, 10).replaceAll('-', ''))) n++;
+    }
+    return n ? { ...r, stale: true, delay: `stale by ${n} day${n === 1 ? '' : 's'}` } : r;
+  }
 
   const num = (v) => (v == null || v === '' ? null : Number(v));
   // Compact numbers: contracts and currency flows run from fractions to tens of billions.
@@ -32,7 +80,7 @@
     else if (e && r.kind === 'vol') out.push(`<span class="pill ${e > 0 ? 'missed' : 'closed'}">VOL ${e > 0 ? 'HIGH' : 'LOW'}</span>`);
     else if (e && r.kind === 'oi') out.push(`<span class="pill closed">OI ${e > 0 ? 'HIGH' : 'LOW'}</span>`);
     if (num(r.div)) out.push(`<span class="pill open" title="positioning moved at least half a standard deviation over the window while price moved at least 0.5 sigma the other way">DIVERGENCE</span>`);
-    if (r.stale) out.push('<span class="pill void" title="older than its usual publication lag">STALE</span>');
+    if (r.stale) out.push(`<span class="pill void">${esc(r.delay || 'STALE')}</span>`);
     return out.join(' ');
   }
 
@@ -82,7 +130,11 @@
   // History chart: the ranked reading over 3 years with today's 10th/50th/90th percentile lines,
   // and the market's close on its own scale (thin line).
   function chart(h, r, esc) {
-    const pts = (h.pts || []).map(([d, v]) => [Date.parse(d), Number(v)]).filter(([t, v]) => Number.isFinite(t) && Number.isFinite(v));
+    if (h.unavailable || (h.id && h.id !== r.id)) return '<span class="muted">Chart unavailable.</span>';
+    const pts = (h.pts || []).filter(([, v]) => v != null).map(([d, v]) => [Date.parse(d), Number(v)]).filter(([t, v]) => Number.isFinite(t) && Number.isFinite(v));
+    if (pts.length && pts[pts.length - 1][0] !== Date.parse(r.d)) {
+      return `<span class="muted">Chart unavailable. Last point ${new Date(pts[pts.length - 1][0]).toISOString().slice(0, 10)}, board ${esc(r.d)}.</span>`;
+    }
     if (pts.length < 2) return '<span class="muted">Not enough history to chart.</span>';
     const px = (h.px || []).map(([d, v]) => [Date.parse(d), Number(v)]).filter(([t, v]) => Number.isFinite(t) && Number.isFinite(v));
     const W = 760, H = 220, L = 54, R = 54, T = 10, B = 22;
@@ -140,7 +192,14 @@
       const grp = GROUPS.includes(store('posgrp')) ? store('posgrp') : 'All';
       const only = store('posonly') === '1';
       const sort = store('possort') === 'ext' ? 'ext' : 'grp';
-      const all = board.rows || [];
+      const now = Date.now(), today = Math.floor((now + 8 * 3600000) / 86400000) * 86400000;
+      const age = now - Date.parse(board.asof);
+      const expired = !Number.isFinite(age) || age < -60000 || age > 90 * 60000; // hourly at :25 + grace
+      const all = board.rows.map(r => checked(r, today));
+      const count = new Set(all.map(r => r.id).filter(Boolean)).size;
+      const warnings = [problem, expired ? 'Cache overdue or timestamp unavailable.' : '',
+        count < configured ? `Coverage ${count}/${configured} configured series.` : '',
+        count < all.length ? 'Duplicate or missing series IDs.' : ''].filter(Boolean);
       let rows = all.filter((r) => (grp === 'All' || r.grp === grp) && (!only || notable(r)));
       if (sort === 'ext') rows = rows.slice().sort((a, b) => Math.abs((num(b.pct) ?? 0.5) - 0.5) - Math.abs((num(a.pct) ?? 0.5) - 0.5));
       const dir = all.filter((r) => !r.dup_of && !r.stale && DIRECTIONAL.has(r.kind));
@@ -149,15 +208,16 @@
       const vol = all.filter((r) => r.kind === 'vol' && num(r.ext) && !r.stale);
       const cftc = all.filter((r) => /^CFTC/.test(r.label || '')).map((r) => r.d).sort().pop();
       const stale = all.filter((r) => r.stale);
-      const stand = all.filter((r) => !r.dup_of && !r.stale && notable(r) && r.kind !== 'oi' && r.kind !== 'official');
+      const stand = expired || problem ? [] : all.filter((r) => !r.dup_of && !r.stale && notable(r) && r.kind !== 'oi' && r.kind !== 'official');
       const stat = (k, v, s) => `<div class="stat"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
       el.innerHTML = `
+        ${warnings.length ? `<div class="card" role="alert"><b>${esc(warnings.join(' '))}</b></div>` : ''}
         <div class="analytics">
           ${stat('Crowd and flow extremes', ext.length, `of ${dir.length} directional series at a 3-year 90th/10th percentile`)}
           ${stat('Divergences', div.length, 'positioning moving against price over the window')}
           ${stat('Implied vol extremes', vol.length, 'top or bottom decile of 3 years')}
           ${stat('CFTC as of', esc(cftc || '—'), 'Tuesday positions, released Friday 15:30 ET')}
-          ${stat('Stale', stale.length, stale.length ? esc(stale.map((r) => r.asset + ' ' + (KIND[r.kind] || r.kind)).slice(0, 3).join(', ')) : 'every series on time')}
+          ${stat('Stale', stale.length, stale.length ? esc(stale.map((r) => r.asset + ' ' + (KIND[r.kind] || r.kind)).slice(0, 3).join(', ')) : 'no flags among returned rows')}
         </div>
         <p class="note">Each series is ranked against its own last 3 years (percentile 0-100, the 3-year low to the high); "10y" ranks it against its full history since 2015. Everything is in market terms: for USDJPY "long JPY", for bonds "long" means long the bond (yields lower). EXTREME = at or beyond the 90th or 10th percentile. DIVERGENCE = over the last 4 weeks (20 sessions, or 3 months for monthly data) the positioning moved at least half its usual amount one way while the price moved at least 0.5 sigma the other. Leveraged funds' Treasury futures are the cash-futures basis trade, shown but never read as a view on yields. Click a row for the 3-year chart.</p>
         ${stand.length ? `<h2 class="sec" style="margin-top:14px">What stands out</h2>
@@ -174,14 +234,14 @@
           <th>Market</th><th>Series</th><th title="latest reading (for 'chg' series, its change over the window)">Latest</th><th title="change over 1 and 4 periods; flows show the cumulative flow over the window">Change</th>
           <th title="percentile in its own last 3 years; the hollow dot is where it was one window ago">3y pct</th><th title="z-score against the last 3 years">z</th><th title="percentile in its full history">10y pct</th>
           <th title="the market over the same window, then since the reading's date">Price</th><th>Read</th></tr></thead>
-          <tbody>${rows.map((r) => row(r, esc)).join('') || '<tr><td colspan="9" class="muted">Nothing notable in this group.</td></tr>'}</tbody></table></div>
+          <tbody>${rows.map((r) => row(r, esc)).join('') || '<tr><td colspan="9" class="muted">No matching observations.</td></tr>'}</tbody></table></div>
         <h2 class="sec" style="margin-top:18px">Not covered</h2>
         <p class="note">No free source: ${(board.blank || []).map((b) => `${esc(b.market)} ${esc(b.measure)}${b.note ? ` (${esc(b.note)})` : ''}`).join('; ') || 'none'}.</p>
         <p class="note">Wanted from the market database: ${(board.wanted || []).map(esc).join('; ')}.</p>`;
       el.querySelectorAll('#posGrp button').forEach((b) => (b.onclick = () => { store('posgrp', b.dataset.g); draw(); }));
       el.querySelectorAll('#posOnly button').forEach((b) => (b.onclick = () => { store('posonly', b.dataset.o); draw(); }));
       el.querySelectorAll('#posSort button').forEach((b) => (b.onclick = () => { store('possort', b.dataset.s); draw(); }));
-      el.querySelector('#posRefresh').onclick = () => { board = null; render(el, deps); };
+      el.querySelector('#posRefresh').onclick = () => { boardAt = 0; render(el, deps); };
       el.querySelectorAll('tr.click[data-jump]').forEach((tr) => (tr.onclick = () => {
         const id = `pos-${tr.dataset.jump}`; open.add(id);
         const r = all.find((x) => x.id === tr.dataset.jump);
@@ -196,16 +256,33 @@
         const cell = el.querySelector(`#pd-${r.id.replace(/[^A-Za-z0-9_]/g, '_')}`); if (!cell) return;
         cell.innerHTML = detail(r, hist[r.id], esc);
         if (hist[r.id]) return;
-        try { hist[r.id] = await rpc('dash_positioning_series', { p_series: r.id }); }
-        catch (e) { cell.innerHTML = detail(r, null, esc) + `<div class="muted small">Chart unavailable: ${esc(e.message || e)}</div>`; return; }
+        let result;
+        try { result = await rpc('dash_positioning_series', { p_series: r.id }); }
+        catch { result = null; }
+        if (!live()) return;
+        hist[r.id] = result || { unavailable: true };
         const again = el.querySelector(`#pd-${r.id.replace(/[^A-Za-z0-9_]/g, '_')}`); if (again && live()) again.innerHTML = detail(r, hist[r.id], esc);
       });
     };
     // The page is cheap to recompute but the data changes at most a few times a day.
     if (board && Date.now() - boardAt < 30 * 60 * 1000) return draw();
     el.innerHTML = '<div class="muted">Loading…</div>';
-    rpc('dash_positioning').then((d) => { board = d; boardAt = Date.now(); draw(); })
-      .catch((e) => { if (live()) el.innerHTML = `<div class="card empty">Could not load: ${esc(e.message || e)}</div>`; });
+    function failed(why) {
+      problem = why + (board?.rows.length ? ' Showing the previous snapshot.' : ' No observations available.');
+      if (!board) board = { rows: [] };
+      boardAt = 0;
+      draw();
+    }
+    rpc('dash_positioning').then((d) => {
+      if (!live()) return;
+      if (!Array.isArray(d?.rows) || !d.rows.length) return failed('Empty refresh.');
+      if (Date.parse(d.asof) < Date.parse(board?.asof)) return failed('Older refresh.');
+      board = d;
+      boardAt = Date.now();
+      hist = Object.create(null);
+      problem = '';
+      draw();
+    }, () => { if (live()) failed('Refresh failed.'); });
   }
 
   window.MacroDeskPositioning = { render };
