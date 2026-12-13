@@ -11,8 +11,8 @@ Owner's ask: the Macro Desk app is to be his one daily place, so every tab must 
   `GITHUB_TOKEN` (no Claude run, no safety-check prompt): never while a run is queued, running or under 45 min old,
   at most 3 per workflow per Singapore day. Vol is re-run whenever it is older than Hybrid (a dispatched Hybrid run
   starts no `workflow_run`). Publishes `health-data/health.json`: dates, counts and series ids only, no levels.
-- **Health tab** in the app (`site/health.js`): draws `health.json`; the tab button reads "Health ⚠" when a tab is
-  behind or the check itself is over 3 h old.
+- **No extra tab** (owner, 13 Dec): `site/health.js` reads `health.json` and puts "⚠" on the button of a tab that is
+  behind, with the reason in its tooltip. Current tabs look unchanged.
 - **Morning check 07:55 SGT** (Claude task, see STATUS): reads `health.json` and the database-fed tabs (Themes,
   Trades, Grok, Positioning, marks) and emails the owner only when something is wrong or newly broken.
 
@@ -32,5 +32,5 @@ Owner's ask: the Macro Desk app is to be his one daily place, so every tab must 
 - The push to `desk-jobs-trigger` runs the workflow file on that branch, which was older than main: Trend labels were
   never dispatched by it. The trigger branch must carry main's `desk-jobs-trigger.yml`.
 - Publisher blocks from cloud addresses (HTTP 403: RBNZ, BSP, BPS, NDC, KRX and others) keep about 100 headline
-  Countries lines "kept" on any given run; the list varies run to run and is on the Health tab.
+  Countries lines "kept" on any given run; the list varies run to run and is in `health-data/health.json` (the morning check emails new ones).
 - `countries.json` rows now carry `e`, the short reason of a failed fetch.
