@@ -122,7 +122,7 @@ def _publisher(cc, t, kind):
         k = f"BD.CDN.{t}YR.DQ.YLD"
         return "Bank of Canada", k, f"https://www.bankofcanada.ca/valet/observations/{k}/json", "Canada benchmark bond closing yield."
     if cc == "CH":
-        return "SNB", f"{t}J", CH, "Confederation spot yields. Filter D0 CHF and D1 maturity, daily observation."
+        return "SNB", f"{t}J", CH, "SNB monthly release of daily Confederation spot yields. Filter D0 CHF and D1 maturity."
     if cc == "NO":
         return "Norges Bank", f"{t}Y", NO, "Government bonds. Filter GBON and TENOR on business dates."
     if cc == "SE":
@@ -146,13 +146,14 @@ def _record(cc, t, kind, primary, alternate=None, prefix=False):
     name = {"GOV": "government", "IRS": "BIRS swap", "OIS": "SONIA OIS spot"}[kind]
     if kind == "GOV" and cc in {"DE", "UK", "EU", "CH"}:
         name = "AAA government spot" if cc == "EU" else "government spot"
-    cal = CAL[cc]
+    # The Confederation curve follows SIX sessions, including the Dec 31 closure.
+    cal = "XSWX" if cc == "CH" else CAL[cc]
     conv = "Same US constant maturity, reporting dates differ" if cc == "US" else (
         "Different fixing times or benchmark construction" if second else "")
     s = catalog.item(code, f"{MARKETS[cc]} {t}Y {name}", "Rates",
                      "Government curve" if kind == "GOV" else "Swap curve",
                      "LatAm" if cc in {"CO", "CL"} else catalog.region(cal),
-                     "curve", symbol, cal=cal, aliases=f"{cc}{t}Y {cal} {source} {kind}",
+                     "curve", symbol, cal=cal, aliases=f"{cc}{t}Y {CAL[cc]} {source} {kind}",
                      unit="%", bar="close", tenor=f"{t}Y", source=source,
                      alt="curve" if second else "", check=check, second=second,
                      conv=conv, prefix=second if prefix else "")

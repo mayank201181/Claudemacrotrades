@@ -2,14 +2,18 @@
 from __future__ import annotations
 
 import copy
-from datetime import date
+from datetime import date, timedelta
 from functools import lru_cache
 import importlib
 import json
 import math
 import re
+import time
+from urllib.error import HTTPError
+from urllib.parse import urlsplit
 
 from hybrid import transport
+from .blocked import SourceBlocked
 
 # SWEA Series for the API, group 7, Swedish government bonds.
 # https://www.riksbank.se/en-gb/statistics/interest-rates-and-exchange-rates/retrieving-interest-rates-and-exchange-rates-via-api/series-for-the-api/
@@ -41,6 +45,11 @@ def mapping():
 def _body(key):
     from countries import fetch_all
     body, info = fetch_all.request_body(key)
+    host = urlsplit(key[1]).hostname
+    if host in {"www.rbnz.govt.nz", "rbnz.govt.nz"} and info.get("http") == 403:
+        raise SourceBlocked("http_403", "RBNZ denied access to the B2 closing rates workbook")
+    if info.get("http") not in (None, 200):
+        raise HTTPError(key[1], info["http"], "Countries provider unavailable", {}, None)
     if info.get("error") or info.get("http") != 200 or not body:
         raise ValueError("No response from Countries provider")
     return body
@@ -54,17 +63,6 @@ def _points(symbol, start, end):
     from countries import fetch_all
     row = copy.deepcopy(mapping()[symbol])
     parser = importlib.import_module(row["module"])
-    if symbol == "BR.overnight_fix":
-        # SGS limits daily requests to ten years. The Countries dashboard
-        # uses just the 20 latest observations of this same annualised series.
-        lo, hi = date.fromisoformat(start), date.fromisoformat(end)
-        points = []
-        for year in range(max(1986, lo.year), hi.year + 1, 10):
-            a, b = max(lo, date(year, 1, 1)), min(hi, date(year + 9, 12, 31))
-            url = (row["url"].split("/ultimos/")[0] + "?formato=json"
-                   + f"&dataInicial={a:%d/%m/%Y}&dataFinal={b:%d/%m/%Y}")
-            points.extend(parser.parse(_body(fetch_all.spec(row, url)), row))
-        return points
     body = _body(fetch_all.spec(row))
     if row["discover"]:
         dest = parser.discover(body, row)
@@ -76,10 +74,72 @@ def _points(symbol, start, end):
     return parser.parse(body, row)
 
 
-def closes(spec, start, end):
+def _selic(start, end, warnings):
+    """SGS 1178, the effective rate annualised on 252 days. Never the Copom target."""
+    from countries import fetch_all
+    row = mapping()["BR.overnight_fix"]
+    parser = importlib.import_module(row["module"])
+    base = "https://api.bcb.gov.br/dados/serie/bcdata.sgs.1178/dados"
+    inception = date(1986, 6, 4)
+    lo, hi = max(inception, date.fromisoformat(start)), date.fromisoformat(end)
+
+    def request(url, a, b):
+        for attempt in range(2):
+            body, info = fetch_all.request_body(fetch_all.spec(row, url))
+            if info.get("http") == 200 and body:
+                values = parser.parse(body, row)
+                points = [(d, v) for d, v in values if str(a) <= d <= str(b)]
+                if not points:
+                    raise ValueError("No SGS 1178 observations in range")
+                return points
+            if attempt or info.get("http") not in {None, 408, 500, 502, 503, 504}:
+                if info.get("http") not in (None, 200):
+                    raise HTTPError(url, info["http"], "SGS 1178 unavailable", {}, None)
+                raise OSError("SGS 1178 unavailable")
+            time.sleep(1)
+
+    # A short last-N request uses the same series and parser as Countries.
+    # If it cannot cover the requested append, fetch the dated interval.
+    recent_url = base + "/ultimos/60?formato=json"
+    if hi < lo:
+        return []
+    if hi - lo <= timedelta(days=45):
+        try:
+            recent = request(recent_url, inception, hi)
+            if recent[0][0] <= str(lo) and recent[-1][0] == str(hi):
+                return recent
+        except (OSError, ValueError, KeyError, TypeError):
+            pass
+
+    # SGS permits at most ten years per request. Stop at the first missing
+    # block so a subsequent full run can extend left without a frozen hole.
+    points = []
+    while hi >= lo:
+        a = max(lo, date(hi.year - 9, 1, 1))
+        url = base + f"?formato=json&dataInicial={a:%d/%m/%Y}&dataFinal={hi:%d/%m/%Y}"
+        try:
+            block = request(url, a, hi)
+            if (date.fromisoformat(block[0][0]) - a > timedelta(days=14) or
+                    hi - date.fromisoformat(block[-1][0]) > timedelta(days=14)):
+                raise ValueError("Incomplete SGS 1178 interval")
+        except (OSError, ValueError, KeyError, TypeError):
+            if start > str(inception) or warnings is None:
+                raise
+            if not points:
+                points = request(recent_url, inception, hi)
+            warnings.append("sgs1178_history_incomplete_before_" + min(d for d, _ in points))
+            break
+        points.extend(block)
+        hi = a - timedelta(days=1)
+    return sorted(points)
+
+
+def closes(spec, start, end, *, warnings=None):
     """Yield levels convert from percentage points to basis points exactly once."""
     rows = {}
-    for d, v in _points(spec["symbol"], start, end):
+    observations = (_selic(start, end, warnings) if spec["symbol"] == "BR.overnight_fix"
+                    else _points(spec["symbol"], start, end))
+    for d, v in observations:
         d = str(d)
         date.fromisoformat(d)
         if not start <= d <= end:

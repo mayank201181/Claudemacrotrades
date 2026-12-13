@@ -4,8 +4,10 @@ from functools import lru_cache
 from math import isfinite
 from zoneinfo import ZoneInfo
 
-from scripts.freshness import is_session, lag
+from scripts.freshness import is_session
 from technicals.sdr_calendars import ZONES
+
+from .publication import annotate
 
 DAY = timedelta(days=1)
 COLUMNS = "dohlc"
@@ -33,9 +35,9 @@ MARKETS = {
 
 
 @lru_cache(maxsize=512)
-def schedule(calendar, fx, now):
+def schedule(calendar, fx, now, *, new_york=False):
     venue = calendar.split("+")[0]
-    zone, hour, minute = (("America/New_York", 17, 0) if fx else
+    zone, hour, minute = (("America/New_York", 17, 0) if fx or new_york else
                           MARKETS.get(venue, (ZONES.get(venue, "America/New_York"), 17, 0)))
     tz = ZoneInfo(zone)
     def cutoff(d):
@@ -56,7 +58,10 @@ def schedule(calendar, fx, now):
 
 
 def observation(spec, now):
-    last, future = schedule(spec["calendar"], spec["asset_class"] == "FX", now)
+    # All three EIA files are released in the US. The observed assessment
+    # still follows its own holiday calendar, including London for Brent.
+    last, future = schedule(spec["calendar"], spec["asset_class"] == "FX", now,
+                            new_york=spec.get("source") == "EIA")
     # A discontinued publication is assessed only through its final fixing.
     # It remains labelled with the final date and can never extend a live feed.
     through = spec.get("discontinued")
@@ -64,9 +69,7 @@ def observation(spec, now):
 
 
 def freshness(item, expected, forward):
-    delay = lag(item["calendar"], date.fromisoformat(item["last"]), date.fromisoformat(expected)) if item["last"] else 0
-    item.update(expected=expected, next=forward, stale=delay)
-    return item
+    return annotate(item, expected, forward)
 
 
 def blank(spec):

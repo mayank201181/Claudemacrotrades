@@ -9,6 +9,7 @@ from tempfile import TemporaryDirectory
 
 import requests
 from technicals import sdr_calendars as calendars, sdr_coverage, sdr_feed, sdr_prints as prints
+from .feed_tapes import NoPrints
 
 YEARS = (1, 2, 3, 5, 7, 10, 20, 30, 40)
 DAY = timedelta(days=1)
@@ -203,14 +204,19 @@ def _panel(ctx):
     # No GBP tenor passed the original independent check. Avoid loading
     # unrelated BoE history during ordinary publication.
     gbp = _gbp(ctx) if "GBPSONIA" in ADMITTED else {}
-    return daily, {r["series"]: (r, ref) for r, ref in _checks(daily, first, last, gbp)}
+    return daily, {r["series"]: (dict(r, report_end=str(last)), ref)
+                   for r, ref in _checks(daily, first, last, gbp)}
 
 
 def fetch(ctx, spec, start, end):
     daily, checks = ctx.once(("dtcc-swap-panel",), lambda: _panel(ctx))
     key = spec["symbol"]
     result, ref = checks[key]
+    if result.get("report_end", end) < start:
+        raise ValueError("Swap window not yet reported")
     if not result["admitted"]:
+        if result.get("depth_pass") == "no":
+            raise NoPrints("below_depth" if result["first_three_print_day"] else "no_eligible_prints")
         raise ValueError("Depth or reference test failed for swap curve")
     lo = max(start, result["history_coverage_from"])
     hi = min(end, result["window_end"])
@@ -218,6 +224,6 @@ def fetch(ctx, spec, start, end):
             if lo <= d <= hi and bar["print_count"] >= 3 and calendars.is_business_day(
                 result["currency"], date.fromisoformat(d))]
     if not rows:
-        raise ValueError("No sufficiently traded local session")
+        raise NoPrints()
     secondary = [[d, None, None, None, rate / 100] for d, rate in sorted(ref.items()) if lo <= d <= hi]
     return dict(primary=rows, secondary=secondary, prefix=[], rolls=[], warnings=["same_public_tape_venue_check"])
