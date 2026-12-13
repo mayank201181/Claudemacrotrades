@@ -1,0 +1,376 @@
+id,role,feed,code,url,note
+BRENT_SPOT,source,eia,RBRTE,https://www.eia.gov/dnav/pet/hist/RBRTED.htm,EIA daily spot series RBRTE.
+BRENT_SPOT,second_source,fred,DCOILBRENTEU,https://fred.stlouisfed.org/series/DCOILBRENTEU,FRED series DCOILBRENTEU.
+LME_COPPER,source,copper,LME_Cu_cash,https://www.westmetall.com/en/markdaten.php?action=table&field=LME_Cu_cash,Select year and the LME Copper Cash-Settlement column.
+NATGAS_SPOT,source,eia,RNGWHHD,https://www.eia.gov/dnav/ng/hist/RNGWHHDD.htm,EIA daily spot series RNGWHHD.
+NATGAS_SPOT,second_source,fred,DHHNGSP,https://fred.stlouisfed.org/series/DHHNGSP,FRED series DHHNGSP.
+WTI_SPOT,source,eia,RWTC,https://www.eia.gov/dnav/pet/hist/RWTCD.htm,EIA daily spot series RWTC.
+WTI_SPOT,second_source,fred,DCOILWTICO,https://fred.stlouisfed.org/series/DCOILWTICO,FRED series DCOILWTICO.
+XAGUSD,second_source,duka,XAGUSD,https://www.dukascopy.com/api/data/get/historical-data-export,"Select XAG/USD, BID and hourly bars. Use the hour ending at 17:00 New York."
+XAUUSD,second_source,duka,XAUUSD,https://www.dukascopy.com/api/data/get/historical-data-export,"Select XAU/USD, BID and hourly bars. Use the hour ending at 17:00 New York."
+BOVESPA,prefix,Stooq,Stooq,https://stooq.com/q/d/?s=%5Ebvp,Find ^BVP and select the daily interval. Browser check required.
+DAX,prefix,Stooq,Stooq,https://stooq.com/q/d/?s=%5Edax,Find ^DAX and select the daily interval. Browser check required.
+FTSE,prefix,Stooq,Stooq,https://stooq.com/q/d/?s=%5Eukx,Find ^UKX and select the daily interval. Browser check required.
+HSI,prefix,Stooq,Stooq,https://stooq.com/q/d/?s=%5Ehsi,Find ^HSI and select the daily interval. Browser check required.
+KOSPI,prefix,Stooq,Stooq,https://stooq.com/q/d/?s=%5Ekospi,Find ^KOSPI and select the daily interval. Browser check required.
+N225,prefix,Stooq,Stooq,https://stooq.com/q/d/?s=%5Enkx,Find ^NKX and select the daily interval. Browser check required.
+NDX,prefix,Stooq,Stooq,https://stooq.com/q/d/?s=%5Endx,Find ^NDX and select the daily interval. Browser check required.
+NIFTY,prefix,Investing.com,Investing.com,https://www.investing.com/indices/s-p-cnx-nifty-historical-data,Daily history · instrument 17940.
+RTY,prefix,Stooq,Stooq,https://stooq.com/q/d/?s=%5Erut,Find ^RUT and select the daily interval. Browser check required.
+SPX,prefix,Stooq,Stooq,https://stooq.com/q/d/?s=%5Espx,Find ^SPX and select the daily interval. Browser check required.
+SX5E,prefix,Stooq,Stooq,https://stooq.com/q/d/?s=%5Estx50e,Find ^STX50E and select the daily interval. Browser check required.
+TAIEX,prefix,Stooq,Stooq,https://stooq.com/q/d/?s=%5Etwse,Find ^TWSE and select the daily interval. Browser check required.
+TOPIX,second_source,yjp,998405.T,https://finance.yahoo.co.jp/quote/998405.T/history,998405.T · TOPIX. Use 終値 for the close.
+AUDCAD,source,duka,AUDCAD,https://www.dukascopy.com/api/data/get/historical-data-export,"Select AUD/CAD, BID and hourly bars. Desk closes at 17:00 New York."
+AUDCAD,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive AUDCAD from same-day AUDUSD (DEXUSAL) and USDCAD (DEXCAUS) at noon New York.
+AUDCHF,source,duka,AUDCHF,https://www.dukascopy.com/api/data/get/historical-data-export,"Select AUD/CHF, BID and hourly bars. Desk closes at 17:00 New York."
+AUDCHF,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive AUDCHF from same-day AUDUSD (DEXUSAL) and USDCHF (DEXSZUS) at noon New York.
+AUDCNH,source,duka,AUDCNH,https://www.dukascopy.com/api/data/get/historical-data-export,"Select AUD/CNH, BID and hourly bars. Desk closes at 17:00 New York."
+AUDHKD,source,duka,AUDHKD,https://www.dukascopy.com/api/data/get/historical-data-export,"Select AUD/HKD, BID and hourly bars. Desk closes at 17:00 New York."
+AUDHKD,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive AUDHKD from same-day AUDUSD (DEXUSAL) and USDHKD (DEXHKUS) at noon New York.
+AUDINR,second_source,h10,AUDINR,https://www.federalreserve.gov/releases/h10/current/,Derive AUDINR from same-day AUDUSD (DEXUSAL) and USDINR (DEXINUS) at noon New York.
+AUDINR,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive AUDINR from same-day AUDUSD (DEXUSAL) and USDINR (DEXINUS) at noon New York.
+AUDJPY,source,duka,AUDJPY,https://www.dukascopy.com/api/data/get/historical-data-export,"Select AUD/JPY, BID and hourly bars. Desk closes at 17:00 New York."
+AUDJPY,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive AUDJPY from same-day AUDUSD (DEXUSAL) and USDJPY (DEXJPUS) at noon New York.
+AUDKRW,second_source,h10,AUDKRW,https://www.federalreserve.gov/releases/h10/current/,Derive AUDKRW from same-day AUDUSD (DEXUSAL) and USDKRW (DEXKOUS) at noon New York.
+AUDKRW,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive AUDKRW from same-day AUDUSD (DEXUSAL) and USDKRW (DEXKOUS) at noon New York.
+AUDNOK,source,duka,AUDNOK,https://www.dukascopy.com/api/data/get/historical-data-export,"Select AUD/NOK, BID and hourly bars. Desk closes at 17:00 New York."
+AUDNOK,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive AUDNOK from same-day AUDUSD (DEXUSAL) and USDNOK (DEXNOUS) at noon New York.
+AUDNZD,source,duka,AUDNZD,https://www.dukascopy.com/api/data/get/historical-data-export,"Select AUD/NZD, BID and hourly bars. Desk closes at 17:00 New York."
+AUDNZD,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive AUDNZD from same-day AUDUSD (DEXUSAL) and NZDUSD (DEXUSNZ) at noon New York.
+AUDSEK,source,duka,AUDSEK,https://www.dukascopy.com/api/data/get/historical-data-export,"Select AUD/SEK, BID and hourly bars. Desk closes at 17:00 New York."
+AUDSEK,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive AUDSEK from same-day AUDUSD (DEXUSAL) and USDSEK (DEXSDUS) at noon New York.
+AUDSGD,source,duka,AUDSGD,https://www.dukascopy.com/api/data/get/historical-data-export,"Select AUD/SGD, BID and hourly bars. Desk closes at 17:00 New York."
+AUDSGD,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive AUDSGD from same-day AUDUSD (DEXUSAL) and USDSGD (DEXSIUS) at noon New York.
+AUDTHB,source,cross,AUDTHB,https://www.dukascopy.com/api/data/get/historical-data-export,Cross AUDTHB from Dukascopy AUDUSD hourly BID and Yahoo USDTHB=X at 17:00 New York. Other leg · https://finance.yahoo.com/quote/USDTHB%3DX/
+AUDTHB,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive AUDTHB from same-day AUDUSD (DEXUSAL) and USDTHB (DEXTHUS) at noon New York.
+AUDTWD,source,cross,AUDTWD,https://www.dukascopy.com/api/data/get/historical-data-export,Cross AUDTWD from Dukascopy AUDUSD hourly BID and Yahoo USDTWD=X at 17:00 New York. Other leg · https://finance.yahoo.com/quote/USDTWD%3DX/
+AUDTWD,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive AUDTWD from same-day AUDUSD (DEXUSAL) and USDTWD (DEXTAUS) at noon New York.
+AUDUSD,source,duka,AUDUSD,https://www.dukascopy.com/api/data/get/historical-data-export,"Select AUD/USD, BID and hourly bars. Desk closes at 17:00 New York."
+AUDUSD,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://fred.stlouisfed.org/series/DEXUSAL,DEXUSAL is the Fed H.10 noon New York fixing.
+CADCHF,source,duka,CADCHF,https://www.dukascopy.com/api/data/get/historical-data-export,"Select CAD/CHF, BID and hourly bars. Desk closes at 17:00 New York."
+CADCHF,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive CADCHF from same-day USDCAD (DEXCAUS) and USDCHF (DEXSZUS) at noon New York.
+CADJPY,source,duka,CADJPY,https://www.dukascopy.com/api/data/get/historical-data-export,"Select CAD/JPY, BID and hourly bars. Desk closes at 17:00 New York."
+CADJPY,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive CADJPY from same-day USDCAD (DEXCAUS) and USDJPY (DEXJPUS) at noon New York.
+CADNOK,source,duka,CADNOK,https://www.dukascopy.com/api/data/get/historical-data-export,"Select CAD/NOK, BID and hourly bars. Desk closes at 17:00 New York."
+CADNOK,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive CADNOK from same-day USDCAD (DEXCAUS) and USDNOK (DEXNOUS) at noon New York.
+CADSEK,source,duka,CADSEK,https://www.dukascopy.com/api/data/get/historical-data-export,"Select CAD/SEK, BID and hourly bars. Desk closes at 17:00 New York."
+CADSEK,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive CADSEK from same-day USDCAD (DEXCAUS) and USDSEK (DEXSDUS) at noon New York.
+CADSGD,source,duka,CADSGD,https://www.dukascopy.com/api/data/get/historical-data-export,"Select CAD/SGD, BID and hourly bars. Desk closes at 17:00 New York."
+CADSGD,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive CADSGD from same-day USDCAD (DEXCAUS) and USDSGD (DEXSIUS) at noon New York.
+CHFJPY,source,duka,CHFJPY,https://www.dukascopy.com/api/data/get/historical-data-export,"Select CHF/JPY, BID and hourly bars. Desk closes at 17:00 New York."
+CHFJPY,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive CHFJPY from same-day USDCHF (DEXSZUS) and USDJPY (DEXJPUS) at noon New York.
+CHFNOK,source,duka,CHFNOK,https://www.dukascopy.com/api/data/get/historical-data-export,"Select CHF/NOK, BID and hourly bars. Desk closes at 17:00 New York."
+CHFNOK,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive CHFNOK from same-day USDCHF (DEXSZUS) and USDNOK (DEXNOUS) at noon New York.
+CHFSEK,source,duka,CHFSEK,https://www.dukascopy.com/api/data/get/historical-data-export,"Select CHF/SEK, BID and hourly bars. Desk closes at 17:00 New York."
+CHFSEK,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive CHFSEK from same-day USDCHF (DEXSZUS) and USDSEK (DEXSDUS) at noon New York.
+CHFSGD,source,duka,CHFSGD,https://www.dukascopy.com/api/data/get/historical-data-export,"Select CHF/SGD, BID and hourly bars. Desk closes at 17:00 New York."
+CHFSGD,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive CHFSGD from same-day USDCHF (DEXSZUS) and USDSGD (DEXSIUS) at noon New York.
+CNHJPY,source,duka,CNHJPY,https://www.dukascopy.com/api/data/get/historical-data-export,"Select CNH/JPY, BID and hourly bars. Desk closes at 17:00 New York."
+EURAUD,source,duka,EURAUD,https://www.dukascopy.com/api/data/get/historical-data-export,"Select EUR/AUD, BID and hourly bars. Desk closes at 17:00 New York."
+EURAUD,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive EURAUD from same-day EURUSD (DEXUSEU) and AUDUSD (DEXUSAL) at noon New York.
+EURBRL,second_source,h10,EURBRL,https://www.federalreserve.gov/releases/h10/current/,Derive EURBRL from same-day EURUSD (DEXUSEU) and USDBRL (DEXBZUS) at noon New York.
+EURBRL,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive EURBRL from same-day EURUSD (DEXUSEU) and USDBRL (DEXBZUS) at noon New York.
+EURCAD,source,duka,EURCAD,https://www.dukascopy.com/api/data/get/historical-data-export,"Select EUR/CAD, BID and hourly bars. Desk closes at 17:00 New York."
+EURCAD,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive EURCAD from same-day EURUSD (DEXUSEU) and USDCAD (DEXCAUS) at noon New York.
+EURCHF,source,duka,EURCHF,https://www.dukascopy.com/api/data/get/historical-data-export,"Select EUR/CHF, BID and hourly bars. Desk closes at 17:00 New York."
+EURCHF,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive EURCHF from same-day EURUSD (DEXUSEU) and USDCHF (DEXSZUS) at noon New York.
+EURCNH,source,duka,EURCNH,https://www.dukascopy.com/api/data/get/historical-data-export,"Select EUR/CNH, BID and hourly bars. Desk closes at 17:00 New York."
+EURDKK,source,duka,EURDKK,https://www.dukascopy.com/api/data/get/historical-data-export,"Select EUR/DKK, BID and hourly bars. Desk closes at 17:00 New York."
+EURDKK,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive EURDKK from same-day EURUSD (DEXUSEU) and USDDKK (DEXDNUS) at noon New York.
+EURGBP,source,duka,EURGBP,https://www.dukascopy.com/api/data/get/historical-data-export,"Select EUR/GBP, BID and hourly bars. Desk closes at 17:00 New York."
+EURGBP,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive EURGBP from same-day EURUSD (DEXUSEU) and GBPUSD (DEXUSUK) at noon New York.
+EURHKD,source,duka,EURHKD,https://www.dukascopy.com/api/data/get/historical-data-export,"Select EUR/HKD, BID and hourly bars. Desk closes at 17:00 New York."
+EURHKD,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive EURHKD from same-day EURUSD (DEXUSEU) and USDHKD (DEXHKUS) at noon New York.
+EURHUF,second_source,ecbfx,EURHUF,https://data.ecb.europa.eu/data/datasets/EXR/EXR.D.HUF.EUR.SP00.A,ECB daily euro reference rate EXR.D.HUF.EUR.SP00.A.
+EURHUF,prefix,ECB reference fixing,ECB reference fixing,https://data.ecb.europa.eu/data/datasets/EXR/EXR.D.HUF.EUR.SP00.A,ECB daily euro reference rate EXR.D.HUF.EUR.SP00.A.
+EURINR,second_source,h10,EURINR,https://www.federalreserve.gov/releases/h10/current/,Derive EURINR from same-day EURUSD (DEXUSEU) and USDINR (DEXINUS) at noon New York.
+EURINR,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive EURINR from same-day EURUSD (DEXUSEU) and USDINR (DEXINUS) at noon New York.
+EURJPY,source,duka,EURJPY,https://www.dukascopy.com/api/data/get/historical-data-export,"Select EUR/JPY, BID and hourly bars. Desk closes at 17:00 New York."
+EURJPY,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive EURJPY from same-day EURUSD (DEXUSEU) and USDJPY (DEXJPUS) at noon New York.
+EURKRW,second_source,h10,EURKRW,https://www.federalreserve.gov/releases/h10/current/,Derive EURKRW from same-day EURUSD (DEXUSEU) and USDKRW (DEXKOUS) at noon New York.
+EURKRW,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive EURKRW from same-day EURUSD (DEXUSEU) and USDKRW (DEXKOUS) at noon New York.
+EURMXN,source,duka,EURMXN,https://www.dukascopy.com/api/data/get/historical-data-export,"Select EUR/MXN, BID and hourly bars. Desk closes at 17:00 New York."
+EURMXN,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive EURMXN from same-day EURUSD (DEXUSEU) and USDMXN (DEXMXUS) at noon New York.
+EURNOK,source,duka,EURNOK,https://www.dukascopy.com/api/data/get/historical-data-export,"Select EUR/NOK, BID and hourly bars. Desk closes at 17:00 New York."
+EURNOK,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive EURNOK from same-day EURUSD (DEXUSEU) and USDNOK (DEXNOUS) at noon New York.
+EURNZD,source,duka,EURNZD,https://www.dukascopy.com/api/data/get/historical-data-export,"Select EUR/NZD, BID and hourly bars. Desk closes at 17:00 New York."
+EURNZD,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive EURNZD from same-day EURUSD (DEXUSEU) and NZDUSD (DEXUSNZ) at noon New York.
+EURPLN,source,duka,EURPLN,https://www.dukascopy.com/api/data/get/historical-data-export,"Select EUR/PLN, BID and hourly bars. Desk closes at 17:00 New York."
+EURSEK,source,duka,EURSEK,https://www.dukascopy.com/api/data/get/historical-data-export,"Select EUR/SEK, BID and hourly bars. Desk closes at 17:00 New York."
+EURSEK,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive EURSEK from same-day EURUSD (DEXUSEU) and USDSEK (DEXSDUS) at noon New York.
+EURSGD,source,duka,EURSGD,https://www.dukascopy.com/api/data/get/historical-data-export,"Select EUR/SGD, BID and hourly bars. Desk closes at 17:00 New York."
+EURSGD,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive EURSGD from same-day EURUSD (DEXUSEU) and USDSGD (DEXSIUS) at noon New York.
+EURTRY,source,duka,EURTRY,https://www.dukascopy.com/api/data/get/historical-data-export,"Select EUR/TRY, BID and hourly bars. Desk closes at 17:00 New York."
+EURTWD,source,cross,EURTWD,https://www.dukascopy.com/api/data/get/historical-data-export,Cross EURTWD from Dukascopy EURUSD hourly BID and Yahoo USDTWD=X at 17:00 New York. Other leg · https://finance.yahoo.com/quote/USDTWD%3DX/
+EURTWD,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive EURTWD from same-day EURUSD (DEXUSEU) and USDTWD (DEXTAUS) at noon New York.
+EURUSD,source,duka,EURUSD,https://www.dukascopy.com/api/data/get/historical-data-export,"Select EUR/USD, BID and hourly bars. Desk closes at 17:00 New York."
+EURUSD,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://fred.stlouisfed.org/series/DEXUSEU,DEXUSEU is the Fed H.10 noon New York fixing.
+EURZAR,source,duka,EURZAR,https://www.dukascopy.com/api/data/get/historical-data-export,"Select EUR/ZAR, BID and hourly bars. Desk closes at 17:00 New York."
+EURZAR,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive EURZAR from same-day EURUSD (DEXUSEU) and USDZAR (DEXSFUS) at noon New York.
+GBPAUD,source,duka,GBPAUD,https://www.dukascopy.com/api/data/get/historical-data-export,"Select GBP/AUD, BID and hourly bars. Desk closes at 17:00 New York."
+GBPAUD,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive GBPAUD from same-day GBPUSD (DEXUSUK) and AUDUSD (DEXUSAL) at noon New York.
+GBPCAD,source,duka,GBPCAD,https://www.dukascopy.com/api/data/get/historical-data-export,"Select GBP/CAD, BID and hourly bars. Desk closes at 17:00 New York."
+GBPCAD,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive GBPCAD from same-day GBPUSD (DEXUSUK) and USDCAD (DEXCAUS) at noon New York.
+GBPCHF,source,duka,GBPCHF,https://www.dukascopy.com/api/data/get/historical-data-export,"Select GBP/CHF, BID and hourly bars. Desk closes at 17:00 New York."
+GBPCHF,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive GBPCHF from same-day GBPUSD (DEXUSUK) and USDCHF (DEXSZUS) at noon New York.
+GBPCNH,source,duka,GBPCNH,https://www.dukascopy.com/api/data/get/historical-data-export,"Select GBP/CNH, BID and hourly bars. Desk closes at 17:00 New York."
+GBPINR,source,cross,GBPINR,https://www.dukascopy.com/api/data/get/historical-data-export,Cross GBPINR from Dukascopy GBPUSD hourly BID and Yahoo USDINR=X at 17:00 New York. Other leg · https://finance.yahoo.com/quote/USDINR%3DX/
+GBPINR,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive GBPINR from same-day GBPUSD (DEXUSUK) and USDINR (DEXINUS) at noon New York.
+GBPJPY,source,duka,GBPJPY,https://www.dukascopy.com/api/data/get/historical-data-export,"Select GBP/JPY, BID and hourly bars. Desk closes at 17:00 New York."
+GBPJPY,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive GBPJPY from same-day GBPUSD (DEXUSUK) and USDJPY (DEXJPUS) at noon New York.
+GBPNOK,source,duka,GBPNOK,https://www.dukascopy.com/api/data/get/historical-data-export,"Select GBP/NOK, BID and hourly bars. Desk closes at 17:00 New York."
+GBPNOK,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive GBPNOK from same-day GBPUSD (DEXUSUK) and USDNOK (DEXNOUS) at noon New York.
+GBPNZD,source,duka,GBPNZD,https://www.dukascopy.com/api/data/get/historical-data-export,"Select GBP/NZD, BID and hourly bars. Desk closes at 17:00 New York."
+GBPNZD,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive GBPNZD from same-day GBPUSD (DEXUSUK) and NZDUSD (DEXUSNZ) at noon New York.
+GBPSEK,source,duka,GBPSEK,https://www.dukascopy.com/api/data/get/historical-data-export,"Select GBP/SEK, BID and hourly bars. Desk closes at 17:00 New York."
+GBPSEK,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive GBPSEK from same-day GBPUSD (DEXUSUK) and USDSEK (DEXSDUS) at noon New York.
+GBPSGD,source,duka,GBPSGD,https://www.dukascopy.com/api/data/get/historical-data-export,"Select GBP/SGD, BID and hourly bars. Desk closes at 17:00 New York."
+GBPSGD,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive GBPSGD from same-day GBPUSD (DEXUSUK) and USDSGD (DEXSIUS) at noon New York.
+GBPTRY,source,duka,GBPTRY,https://www.dukascopy.com/api/data/get/historical-data-export,"Select GBP/TRY, BID and hourly bars. Desk closes at 17:00 New York."
+GBPUSD,source,duka,GBPUSD,https://www.dukascopy.com/api/data/get/historical-data-export,"Select GBP/USD, BID and hourly bars. Desk closes at 17:00 New York."
+GBPUSD,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://fred.stlouisfed.org/series/DEXUSUK,DEXUSUK is the Fed H.10 noon New York fixing.
+GBPZAR,source,duka,GBPZAR,https://www.dukascopy.com/api/data/get/historical-data-export,"Select GBP/ZAR, BID and hourly bars. Desk closes at 17:00 New York."
+GBPZAR,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive GBPZAR from same-day GBPUSD (DEXUSUK) and USDZAR (DEXSFUS) at noon New York.
+HKDJPY,source,duka,HKDJPY,https://www.dukascopy.com/api/data/get/historical-data-export,"Select HKD/JPY, BID and hourly bars. Desk closes at 17:00 New York."
+HKDJPY,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive HKDJPY from same-day USDHKD (DEXHKUS) and USDJPY (DEXJPUS) at noon New York.
+INRJPY,source,cross,INRJPY,https://www.dukascopy.com/api/data/get/historical-data-export,Cross INRJPY from Dukascopy USDJPY hourly BID and Yahoo USDINR=X at 17:00 New York. Other leg · https://finance.yahoo.com/quote/USDINR%3DX/
+INRJPY,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive INRJPY from same-day USDINR (DEXINUS) and USDJPY (DEXJPUS) at noon New York.
+KRWJPY,source,cross,KRWJPY,https://www.dukascopy.com/api/data/get/historical-data-export,Cross KRWJPY from Dukascopy USDJPY hourly BID and Yahoo USDKRW=X at 17:00 New York. Other leg · https://finance.yahoo.com/quote/USDKRW%3DX/
+KRWJPY,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive KRWJPY from same-day USDKRW (DEXKOUS) and USDJPY (DEXJPUS) at noon New York.
+NOKJPY,source,duka,NOKJPY,https://www.dukascopy.com/api/data/get/historical-data-export,"Select NOK/JPY, BID and hourly bars. Desk closes at 17:00 New York."
+NOKJPY,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive NOKJPY from same-day USDNOK (DEXNOUS) and USDJPY (DEXJPUS) at noon New York.
+NOKSEK,source,duka,NOKSEK,https://www.dukascopy.com/api/data/get/historical-data-export,"Select NOK/SEK, BID and hourly bars. Desk closes at 17:00 New York."
+NOKSEK,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive NOKSEK from same-day USDNOK (DEXNOUS) and USDSEK (DEXSDUS) at noon New York.
+NZDCAD,source,duka,NZDCAD,https://www.dukascopy.com/api/data/get/historical-data-export,"Select NZD/CAD, BID and hourly bars. Desk closes at 17:00 New York."
+NZDCAD,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive NZDCAD from same-day NZDUSD (DEXUSNZ) and USDCAD (DEXCAUS) at noon New York.
+NZDCHF,source,duka,NZDCHF,https://www.dukascopy.com/api/data/get/historical-data-export,"Select NZD/CHF, BID and hourly bars. Desk closes at 17:00 New York."
+NZDCHF,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive NZDCHF from same-day NZDUSD (DEXUSNZ) and USDCHF (DEXSZUS) at noon New York.
+NZDJPY,source,duka,NZDJPY,https://www.dukascopy.com/api/data/get/historical-data-export,"Select NZD/JPY, BID and hourly bars. Desk closes at 17:00 New York."
+NZDJPY,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive NZDJPY from same-day NZDUSD (DEXUSNZ) and USDJPY (DEXJPUS) at noon New York.
+NZDNOK,source,duka,NZDNOK,https://www.dukascopy.com/api/data/get/historical-data-export,"Select NZD/NOK, BID and hourly bars. Desk closes at 17:00 New York."
+NZDNOK,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive NZDNOK from same-day NZDUSD (DEXUSNZ) and USDNOK (DEXNOUS) at noon New York.
+NZDSEK,source,duka,NZDSEK,https://www.dukascopy.com/api/data/get/historical-data-export,"Select NZD/SEK, BID and hourly bars. Desk closes at 17:00 New York."
+NZDSEK,second_source,h10,NZDSEK,https://www.federalreserve.gov/releases/h10/current/,Multiply USD per NZD by SEK per USD at the same noon NY fixing.
+NZDSEK,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive NZDSEK from same-day NZDUSD (DEXUSNZ) and USDSEK (DEXSDUS) at noon New York.
+NZDSGD,source,duka,NZDSGD,https://www.dukascopy.com/api/data/get/historical-data-export,"Select NZD/SGD, BID and hourly bars. Desk closes at 17:00 New York."
+NZDSGD,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive NZDSGD from same-day NZDUSD (DEXUSNZ) and USDSGD (DEXSIUS) at noon New York.
+NZDUSD,source,duka,NZDUSD,https://www.dukascopy.com/api/data/get/historical-data-export,"Select NZD/USD, BID and hourly bars. Desk closes at 17:00 New York."
+NZDUSD,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://fred.stlouisfed.org/series/DEXUSNZ,DEXUSNZ is the Fed H.10 noon New York fixing.
+SEKJPY,source,duka,SEKJPY,https://www.dukascopy.com/api/data/get/historical-data-export,"Select SEK/JPY, BID and hourly bars. Desk closes at 17:00 New York."
+SEKJPY,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive SEKJPY from same-day USDSEK (DEXSDUS) and USDJPY (DEXJPUS) at noon New York.
+SGDCNH,source,duka,SGDCNH,https://www.dukascopy.com/api/data/get/historical-data-export,"Select SGD/CNH, BID and hourly bars. Desk closes at 17:00 New York."
+SGDHKD,source,duka,SGDHKD,https://www.dukascopy.com/api/data/get/historical-data-export,"Select SGD/HKD, BID and hourly bars. Desk closes at 17:00 New York."
+SGDHKD,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive SGDHKD from same-day USDSGD (DEXSIUS) and USDHKD (DEXHKUS) at noon New York.
+SGDINR,second_source,h10,SGDINR,https://www.federalreserve.gov/releases/h10/current/,Derive SGDINR from same-day USDSGD (DEXSIUS) and USDINR (DEXINUS) at noon New York.
+SGDINR,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive SGDINR from same-day USDSGD (DEXSIUS) and USDINR (DEXINUS) at noon New York.
+SGDJPY,source,duka,SGDJPY,https://www.dukascopy.com/api/data/get/historical-data-export,"Select SGD/JPY, BID and hourly bars. Desk closes at 17:00 New York."
+SGDJPY,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive SGDJPY from same-day USDSGD (DEXSIUS) and USDJPY (DEXJPUS) at noon New York.
+SGDKRW,source,cross,SGDKRW,https://www.dukascopy.com/api/data/get/historical-data-export,Cross SGDKRW from Dukascopy USDSGD hourly BID and Yahoo USDKRW=X at 17:00 New York. Other leg · https://finance.yahoo.com/quote/USDKRW%3DX/
+SGDKRW,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive SGDKRW from same-day USDSGD (DEXSIUS) and USDKRW (DEXKOUS) at noon New York.
+SGDTHB,second_source,h10,SGDTHB,https://www.federalreserve.gov/releases/h10/current/,Derive SGDTHB from same-day USDSGD (DEXSIUS) and USDTHB (DEXTHUS) at noon New York.
+SGDTHB,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive SGDTHB from same-day USDSGD (DEXSIUS) and USDTHB (DEXTHUS) at noon New York.
+SGDTWD,source,cross,SGDTWD,https://www.dukascopy.com/api/data/get/historical-data-export,Cross SGDTWD from Dukascopy USDSGD hourly BID and Yahoo USDTWD=X at 17:00 New York. Other leg · https://finance.yahoo.com/quote/USDTWD%3DX/
+SGDTWD,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive SGDTWD from same-day USDSGD (DEXSIUS) and USDTWD (DEXTAUS) at noon New York.
+THBJPY,source,cross,THBJPY,https://www.dukascopy.com/api/data/get/historical-data-export,Cross THBJPY from Dukascopy USDJPY hourly BID and Yahoo USDTHB=X at 17:00 New York. Other leg · https://finance.yahoo.com/quote/USDTHB%3DX/
+THBJPY,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive THBJPY from same-day USDTHB (DEXTHUS) and USDJPY (DEXJPUS) at noon New York.
+TWDJPY,source,cross,TWDJPY,https://www.dukascopy.com/api/data/get/historical-data-export,Cross TWDJPY from Dukascopy USDJPY hourly BID and Yahoo USDTWD=X at 17:00 New York. Other leg · https://finance.yahoo.com/quote/USDTWD%3DX/
+TWDJPY,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://www.federalreserve.gov/releases/h10/current/,Derive TWDJPY from same-day USDTWD (DEXTAUS) and USDJPY (DEXJPUS) at noon New York.
+USDBRL,second_source,h10,USDBRL,https://fred.stlouisfed.org/series/DEXBZUS,DEXBZUS is the Fed H.10 noon New York fixing.
+USDBRL,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://fred.stlouisfed.org/series/DEXBZUS,DEXBZUS is the Fed H.10 noon New York fixing.
+USDCAD,source,duka,USDCAD,https://www.dukascopy.com/api/data/get/historical-data-export,"Select USD/CAD, BID and hourly bars. Desk closes at 17:00 New York."
+USDCAD,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://fred.stlouisfed.org/series/DEXCAUS,DEXCAUS is the Fed H.10 noon New York fixing.
+USDCHF,source,duka,USDCHF,https://www.dukascopy.com/api/data/get/historical-data-export,"Select USD/CHF, BID and hourly bars. Desk closes at 17:00 New York."
+USDCHF,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://fred.stlouisfed.org/series/DEXSZUS,DEXSZUS is the Fed H.10 noon New York fixing.
+USDCLP,second_source,latam,USDCLP,https://www.sii.cl/valores_y_fechas/dolar/dolar2026.htm,Dólar Observado · choose the year and read pesos per US dollar.
+USDCNH,source,duka,USDCNH,https://www.dukascopy.com/api/data/get/historical-data-export,"Select USD/CNH, BID and hourly bars. Desk closes at 17:00 New York."
+USDCNY,second_source,h10,USDCNY,https://fred.stlouisfed.org/series/DEXCHUS,DEXCHUS is the Fed H.10 noon New York fixing.
+USDCNY,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://fred.stlouisfed.org/series/DEXCHUS,DEXCHUS is the Fed H.10 noon New York fixing.
+USDCOP,second_source,latam,USDCOP,https://www.datos.gov.co/Econom-a-y-Finanzas/Tasa-de-Cambio-Representativa-del-Mercado-TRM/32sa-8pi3,TRM 32sa-8pi3 · VALOR in COP by VIGENCIADESDE. No carry-forward.
+USDCZK,source,duka,USDCZK,https://www.dukascopy.com/api/data/get/historical-data-export,"Select USD/CZK, BID and hourly bars. Desk closes at 17:00 New York."
+USDDKK,source,duka,USDDKK,https://www.dukascopy.com/api/data/get/historical-data-export,"Select USD/DKK, BID and hourly bars. Desk closes at 17:00 New York."
+USDDKK,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://fred.stlouisfed.org/series/DEXDNUS,DEXDNUS is the Fed H.10 noon New York fixing.
+USDHKD,source,duka,USDHKD,https://www.dukascopy.com/api/data/get/historical-data-export,"Select USD/HKD, BID and hourly bars. Desk closes at 17:00 New York."
+USDHKD,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://fred.stlouisfed.org/series/DEXHKUS,DEXHKUS is the Fed H.10 noon New York fixing.
+USDHUF,second_source,ecbfx,USDHUF,https://data.ecb.europa.eu/data/datasets/EXR/EXR.D.HUF.EUR.SP00.A,Divide EXR.D.HUF.EUR.SP00.A by EXR.D.USD.EUR.SP00.A on each shared date. Other leg · https://data.ecb.europa.eu/data/datasets/EXR/EXR.D.USD.EUR.SP00.A
+USDHUF,prefix,ECB reference fixing,ECB reference fixing,https://data.ecb.europa.eu/data/datasets/EXR/EXR.D.HUF.EUR.SP00.A,Divide EXR.D.HUF.EUR.SP00.A by EXR.D.USD.EUR.SP00.A on each shared date. Other leg · https://data.ecb.europa.eu/data/datasets/EXR/EXR.D.USD.EUR.SP00.A
+USDIDR,second_source,ecbfx,USDIDR,https://data.ecb.europa.eu/data/datasets/EXR/EXR.D.IDR.EUR.SP00.A,Divide EXR.D.IDR.EUR.SP00.A by EXR.D.USD.EUR.SP00.A on each shared date. Other leg · https://data.ecb.europa.eu/data/datasets/EXR/EXR.D.USD.EUR.SP00.A
+USDIDR,prefix,ECB reference fixing,ECB reference fixing,https://data.ecb.europa.eu/data/datasets/EXR/EXR.D.IDR.EUR.SP00.A,Divide EXR.D.IDR.EUR.SP00.A by EXR.D.USD.EUR.SP00.A on each shared date. Other leg · https://data.ecb.europa.eu/data/datasets/EXR/EXR.D.USD.EUR.SP00.A
+USDILS,source,duka,USDILS,https://www.dukascopy.com/api/data/get/historical-data-export,"Select USD/ILS, BID and hourly bars. Desk closes at 17:00 New York."
+USDINR,second_source,h10,USDINR,https://fred.stlouisfed.org/series/DEXINUS,DEXINUS is the Fed H.10 noon New York fixing.
+USDINR,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://fred.stlouisfed.org/series/DEXINUS,DEXINUS is the Fed H.10 noon New York fixing.
+USDJPY,source,duka,USDJPY,https://www.dukascopy.com/api/data/get/historical-data-export,"Select USD/JPY, BID and hourly bars. Desk closes at 17:00 New York."
+USDJPY,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://fred.stlouisfed.org/series/DEXJPUS,DEXJPUS is the Fed H.10 noon New York fixing.
+USDKRW,second_source,h10,USDKRW,https://fred.stlouisfed.org/series/DEXKOUS,DEXKOUS is the Fed H.10 noon New York fixing.
+USDKRW,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://fred.stlouisfed.org/series/DEXKOUS,DEXKOUS is the Fed H.10 noon New York fixing.
+USDMXN,source,duka,USDMXN,https://www.dukascopy.com/api/data/get/historical-data-export,"Select USD/MXN, BID and hourly bars. Desk closes at 17:00 New York."
+USDMXN,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://fred.stlouisfed.org/series/DEXMXUS,DEXMXUS is the Fed H.10 noon New York fixing.
+USDMYR,second_source,h10,USDMYR,https://fred.stlouisfed.org/series/DEXMAUS,DEXMAUS is the Fed H.10 noon New York fixing.
+USDMYR,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://fred.stlouisfed.org/series/DEXMAUS,DEXMAUS is the Fed H.10 noon New York fixing.
+USDNOK,source,duka,USDNOK,https://www.dukascopy.com/api/data/get/historical-data-export,"Select USD/NOK, BID and hourly bars. Desk closes at 17:00 New York."
+USDNOK,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://fred.stlouisfed.org/series/DEXNOUS,DEXNOUS is the Fed H.10 noon New York fixing.
+USDPHP,second_source,ecbfx,USDPHP,https://data.ecb.europa.eu/data/datasets/EXR/EXR.D.PHP.EUR.SP00.A,Divide EXR.D.PHP.EUR.SP00.A by EXR.D.USD.EUR.SP00.A on each shared date. Other leg · https://data.ecb.europa.eu/data/datasets/EXR/EXR.D.USD.EUR.SP00.A
+USDPHP,prefix,ECB reference fixing,ECB reference fixing,https://data.ecb.europa.eu/data/datasets/EXR/EXR.D.PHP.EUR.SP00.A,Divide EXR.D.PHP.EUR.SP00.A by EXR.D.USD.EUR.SP00.A on each shared date. Other leg · https://data.ecb.europa.eu/data/datasets/EXR/EXR.D.USD.EUR.SP00.A
+USDPLN,source,duka,USDPLN,https://www.dukascopy.com/api/data/get/historical-data-export,"Select USD/PLN, BID and hourly bars. Desk closes at 17:00 New York."
+USDSEK,source,duka,USDSEK,https://www.dukascopy.com/api/data/get/historical-data-export,"Select USD/SEK, BID and hourly bars. Desk closes at 17:00 New York."
+USDSEK,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://fred.stlouisfed.org/series/DEXSDUS,DEXSDUS is the Fed H.10 noon New York fixing.
+USDSGD,source,duka,USDSGD,https://www.dukascopy.com/api/data/get/historical-data-export,"Select USD/SGD, BID and hourly bars. Desk closes at 17:00 New York."
+USDSGD,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://fred.stlouisfed.org/series/DEXSIUS,DEXSIUS is the Fed H.10 noon New York fixing.
+USDTHB,second_source,h10,USDTHB,https://fred.stlouisfed.org/series/DEXTHUS,DEXTHUS is the Fed H.10 noon New York fixing.
+USDTHB,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://fred.stlouisfed.org/series/DEXTHUS,DEXTHUS is the Fed H.10 noon New York fixing.
+USDTRY,source,duka,USDTRY,https://www.dukascopy.com/api/data/get/historical-data-export,"Select USD/TRY, BID and hourly bars. Desk closes at 17:00 New York."
+USDTRY,prefix,ECB reference fixing,ECB reference fixing,https://data.ecb.europa.eu/data/datasets/EXR/EXR.D.TRY.EUR.SP00.A,Divide EXR.D.TRY.EUR.SP00.A by EXR.D.USD.EUR.SP00.A on each shared date. Other leg · https://data.ecb.europa.eu/data/datasets/EXR/EXR.D.USD.EUR.SP00.A
+USDTWD,second_source,h10,USDTWD,https://fred.stlouisfed.org/series/DEXTAUS,DEXTAUS is the Fed H.10 noon New York fixing.
+USDTWD,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://fred.stlouisfed.org/series/DEXTAUS,DEXTAUS is the Fed H.10 noon New York fixing.
+USDZAR,source,duka,USDZAR,https://www.dukascopy.com/api/data/get/historical-data-export,"Select USD/ZAR, BID and hourly bars. Desk closes at 17:00 New York."
+USDZAR,prefix,Fed H.10 · noon NY,Fed H.10 · noon NY,https://fred.stlouisfed.org/series/DEXSFUS,DEXSFUS is the Fed H.10 noon New York fixing.
+AU10Y,second_source,rba,AU10Y,https://www.rba.gov.au/statistics/tables/csv/f2-data.csv,RBA table F2. Find 10-year government bond yield FCMYGBAG10D.
+AU10Y,prefix,RBA,RBA,https://www.rba.gov.au/statistics/tables/csv/f2-data.csv,RBA table F2. Find 10-year government bond yield FCMYGBAG10D.
+AU2Y,second_source,countries,AU.yield_2y,https://www.rba.gov.au/statistics/tables/xls/f17hist.xlsx,RBA workbook · find column FZCY200D in Yields.
+AU5Y,second_source,countries,AU.yield_5y,https://www.rba.gov.au/statistics/tables/xls/f17hist.xlsx,RBA workbook · find column FZCY500D in Yields.
+AUOIS1,source,countries,AU.ois_meeting_1,https://www.asx.com.au/markets/trade-our-derivatives-market/futures-market/rba-rate-tracker,Use monthly implied yields for RBA meeting 1. Desk calculation from ASX cash futures.
+AUOIS2,source,countries,AU.ois_meeting_2,https://www.asx.com.au/markets/trade-our-derivatives-market/futures-market/rba-rate-tracker,Use monthly implied yields for RBA meeting 2. Desk calculation from ASX cash futures.
+AUOIS3,source,countries,AU.ois_meeting_3,https://www.asx.com.au/markets/trade-our-derivatives-market/futures-market/rba-rate-tracker,Use monthly implied yields for RBA meeting 3. Desk calculation from ASX cash futures.
+AUOIS4,source,countries,AU.ois_meeting_4,https://www.asx.com.au/markets/trade-our-derivatives-market/futures-market/rba-rate-tracker,Use monthly implied yields for RBA meeting 4. Desk calculation from ASX cash futures.
+AUON,source,countries,AU.overnight_fix,https://www.rba.gov.au/statistics/tables/xls/f01d.xlsx,RBA workbook · find column FIRMMCRID.
+BAMLC0A0CM,source,fred,BAMLC0A0CM,https://fred.stlouisfed.org/series/BAMLC0A0CM,FRED series BAMLC0A0CM.
+BAMLEMCBPIOAS,source,fred,BAMLEMCBPIOAS,https://fred.stlouisfed.org/series/BAMLEMCBPIOAS,FRED series BAMLEMCBPIOAS.
+BAMLH0A0HYM2,source,fred,BAMLH0A0HYM2,https://fred.stlouisfed.org/series/BAMLH0A0HYM2,FRED series BAMLH0A0HYM2.
+CA10Y,second_source,countries,CA.yield_10y,https://www.bankofcanada.ca/valet/series/BD.CDN.10YR.DQ.YLD/json,Bank of Canada Valet · BD.CDN.10YR.DQ.YLD.
+CA10Y,prefix,Bank of Canada,Bank of Canada,https://www.bankofcanada.ca/valet/series/BD.CDN.10YR.DQ.YLD/json,Bank of Canada Valet · BD.CDN.10YR.DQ.YLD.
+CA2Y,second_source,countries,CA.yield_2y,https://www.bankofcanada.ca/valet/series/BD.CDN.2YR.DQ.YLD/json,Bank of Canada Valet · BD.CDN.2YR.DQ.YLD.
+CA2Y,prefix,Bank of Canada,Bank of Canada,https://www.bankofcanada.ca/valet/series/BD.CDN.2YR.DQ.YLD/json,Bank of Canada Valet · BD.CDN.2YR.DQ.YLD.
+CA5Y,second_source,countries,CA.yield_5y,https://www.bankofcanada.ca/valet/series/BD.CDN.5YR.DQ.YLD/json,Bank of Canada Valet · BD.CDN.5YR.DQ.YLD.
+CA5Y,prefix,Bank of Canada,Bank of Canada,https://www.bankofcanada.ca/valet/series/BD.CDN.5YR.DQ.YLD/json,Bank of Canada Valet · BD.CDN.5YR.DQ.YLD.
+CAD5YCORRA,source,sdr,CADCORRA,https://pddata.dtcc.com/ppd/cftcdashboard,Cumulative Reports → Rates. Filter 5Y spot-start swaps on CAD CORRA. Desk median.
+CH10Y,second_source,countries,CH.yield_10y,"https://data.snb.ch/api/cube/rendeiduebd/data/csv/en?fromDate=2015-01&dimSel=D0(CHF),D1(2J,10J)","SNB rendeiduebd · filter CHF, maturity 10J."
+CH2Y,second_source,countries,CH.yield_2y,"https://data.snb.ch/api/cube/rendeiduebd/data/csv/en?fromDate=2015-01&dimSel=D0(CHF),D1(2J,10J)","SNB rendeiduebd · filter CHF, maturity 2J."
+CH30Y,second_source,countries,CH.yield_30y,"https://data.snb.ch/api/cube/rendeiduebd/data/csv/en?fromDate=2015-01&dimSel=D0(CHF),D1(2J,5J,10J,30J)","SNB rendeiduebd · filter CHF, maturity 30J."
+CH5Y,second_source,countries,CH.yield_5y,"https://data.snb.ch/api/cube/rendeiduebd/data/csv/en?fromDate=2015-01&dimSel=D0(CHF),D1(2J,5J,10J,30J)","SNB rendeiduebd · filter CHF, maturity 5J."
+CLP5YICP,source,sdr,CLPICP,https://pddata.dtcc.com/ppd/cftcdashboard,Cumulative Reports → Rates. Filter 5Y spot-start swaps on CLP ICP. Desk median.
+CN10Y,second_source,countries,CN.yield_10y,https://yield.chinabond.com.cn/cbweb-czb-web/czb/moreInfo?locale=en_US&nameType=1,Government curve · select 10Yr.
+CN2Y,second_source,countries,CN.yield_2y,https://yield.chinabond.com.cn/cbweb-czb-web/czb/moreInfo?locale=en_US&nameType=1,Government curve · select 2Yr.
+CN30Y,second_source,countries,CN.yield_30y,https://yield.chinabond.com.cn/cbweb-czb-web/czb/moreInfo?locale=en_US&nameType=1,Government curve · select 30Yr.
+CN5Y,second_source,countries,CN.yield_5y,https://yield.chinabond.com.cn/cbweb-czb-web/czb/moreInfo?locale=en_US&nameType=1,Government curve · select 5Yr.
+COP5YIBR,source,sdr,COPIBR,https://pddata.dtcc.com/ppd/cftcdashboard,Cumulative Reports → Rates. Filter 5Y spot-start swaps on COP IBR. Desk median.
+CORRA,source,countries,CA.overnight_fix,https://www.bankofcanada.ca/valet/series/AVG.INTWO/json,Bank of Canada Valet · AVG.INTWO.
+DCPF3M,source,fred,DCPF3M,https://fred.stlouisfed.org/series/DCPF3M,FRED series DCPF3M.
+DE10Y,second_source,bund,DE10Y,https://api.statistiken.bundesbank.de/rest/data/BBSSY/D.REN.EUR.A630.000000WT1010.A?format=csv,Bundesbank daily yield CSV. Use series BBSSY.D.REN.EUR.A630.000000WT1010.A.
+DE10Y,prefix,Bundesbank,Bundesbank,https://api.statistiken.bundesbank.de/rest/data/BBSSY/D.REN.EUR.A630.000000WT1010.A?format=csv,Bundesbank daily yield CSV. Use series BBSSY.D.REN.EUR.A630.000000WT1010.A.
+DE2Y,second_source,bund,DE2Y,https://api.statistiken.bundesbank.de/rest/data/BBSSY/D.REN.EUR.A610.000000WT0202.A?format=csv,Bundesbank daily yield CSV. Use series BBSSY.D.REN.EUR.A610.000000WT0202.A.
+DE2Y,prefix,Bundesbank,Bundesbank,https://api.statistiken.bundesbank.de/rest/data/BBSSY/D.REN.EUR.A610.000000WT0202.A?format=csv,Bundesbank daily yield CSV. Use series BBSSY.D.REN.EUR.A610.000000WT0202.A.
+DE30Y,second_source,countries,DE.yield_30y,https://api.statistiken.bundesbank.de/rest/data/BBSSY/D.REN.EUR.A640.000000WT3030.A?format=csv&lang=en,Bundesbank CSV · BBSSY.D.REN.EUR.A640.000000WT3030.A.
+DE30Y,prefix,Bundesbank,Bundesbank,https://api.statistiken.bundesbank.de/rest/data/BBSSY/D.REN.EUR.A640.000000WT3030.A?format=csv&lang=en,Bundesbank CSV · BBSSY.D.REN.EUR.A640.000000WT3030.A.
+DE5Y,second_source,countries,DE.yield_5y,https://api.statistiken.bundesbank.de/rest/data/BBSSY/D.REN.EUR.A620.000000WT0505.A?format=csv&lang=en,Bundesbank CSV · BBSSY.D.REN.EUR.A620.000000WT0505.A.
+DE5Y,prefix,Bundesbank,Bundesbank,https://api.statistiken.bundesbank.de/rest/data/BBSSY/D.REN.EUR.A620.000000WT0505.A?format=csv&lang=en,Bundesbank CSV · BBSSY.D.REN.EUR.A620.000000WT0505.A.
+DFII10,source,fred,DFII10,https://fred.stlouisfed.org/series/DFII10,FRED series DFII10.
+DIFF_EUR,source,slope,DIFF_EUR,https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve,Subtract ECB AAA 2Y spot from Treasury 2 yr on the same date and multiply by 100 for bp. Open View Daily Treasury Archives for longer history. Other leg · https://data.ecb.europa.eu/data/datasets/YC/YC.B.U2.EUR.4F.G_N_A.SV_C_YM.SR_2Y
+DIFF_JPY,source,slope,DIFF_JPY,https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve,Subtract Japan MoF 2Y JGB from Treasury 2 yr on the same date and multiply by 100 for bp. Open View Daily Treasury Archives for longer history. Other leg · https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/historical/jgbcme_all.csv
+DTB3,source,fred,DTB3,https://fred.stlouisfed.org/series/DTB3,FRED series DTB3.
+ESTR,source,countries,EU.overnight_fix,https://data.ecb.europa.eu/data/datasets/EST/EST.B.EU000A2X2A25.WT,"ECB Data Portal · €STR, EST.B.EU000A2X2A25.WT."
+EU10Y,source,ecb,SR_10Y,https://data.ecb.europa.eu/data/datasets/YC/YC.B.U2.EUR.4F.G_N_A.SV_C_YM.SR_10Y,"Euro area AAA spot rate, 10Y maturity."
+EU2Y,source,ecb,SR_2Y,https://data.ecb.europa.eu/data/datasets/YC/YC.B.U2.EUR.4F.G_N_A.SV_C_YM.SR_2Y,"Euro area AAA spot rate, 2Y maturity."
+EU30Y,source,ecb,SR_30Y,https://data.ecb.europa.eu/data/datasets/YC/YC.B.U2.EUR.4F.G_N_A.SV_C_YM.SR_30Y,"Euro area AAA spot rate, 30Y maturity."
+EU5Y,source,ecb,SR_5Y,https://data.ecb.europa.eu/data/datasets/YC/YC.B.U2.EUR.4F.G_N_A.SV_C_YM.SR_5Y,"Euro area AAA spot rate, 5Y maturity."
+EUR5YESTR,source,sdr,EURESTR,https://pddata.dtcc.com/ppd/cftcdashboard,Cumulative Reports → Rates. Filter 5Y spot-start swaps on EUR €STR. Desk median.
+EUR5YEURIBOR6M,source,sdr,EUREURIBOR6M,https://pddata.dtcc.com/ppd/cftcdashboard,Cumulative Reports → Rates. Filter 5Y spot-start swaps on EUR 6M EURIBOR. Desk median.
+GBP5YSONIA,source,sdr,GBPSONIA,https://pddata.dtcc.com/ppd/cftcdashboard,Cumulative Reports → Rates. Filter 5Y spot-start swaps on GBP SONIA. Desk median.
+HUF5YIRS,source,swap,HUF5YIRS,https://www.mnb.hu/letoltes/birs.xls,"MNB BIRS workbook · choose the year tab, then 5 év / 5 years."
+ID10Y,second_source,countries,ID.yield_10y,https://asianbondsonline.adb.org/xml/government_bond_yields_xml.php?economy=ID,"AsianBondsOnline · Indonesia, 10 year row, Latest Closing."
+ID2Y,source,countries,ID.yield_2y,https://asianbondsonline.adb.org/xml/government_bond_yields_xml.php?economy=ID,"AsianBondsOnline · Indonesia, 2 year row, Latest Closing."
+ID30Y,second_source,countries,ID.yield_30y,https://asianbondsonline.adb.org/xml/government_bond_yields_xml.php?economy=ID,"AsianBondsOnline · Indonesia, 30 year row, Latest Closing."
+ID5Y,second_source,countries,ID.yield_5y,https://asianbondsonline.adb.org/xml/government_bond_yields_xml.php?economy=ID,"AsianBondsOnline · Indonesia, 5 year row, Latest Closing."
+INR5YMIBOR,source,sdr,INRMIBOR,https://pddata.dtcc.com/ppd/cftcdashboard,Cumulative Reports → Rates. Filter 5Y spot-start swaps on INR MIBOR. Desk median.
+IORB,source,fred,IORB,https://fred.stlouisfed.org/series/IORB,FRED series IORB.
+JP10Y,second_source,mof,10Y,https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/historical/jgbcme_all.csv,Japan MoF historical JGB yields. Select column 10Y in the CSV.
+JP10Y,prefix,Japan MoF,Japan MoF,https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/historical/jgbcme_all.csv,Japan MoF historical JGB yields. Select column 10Y in the CSV.
+JP2Y,second_source,mof,2Y,https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/historical/jgbcme_all.csv,Japan MoF historical JGB yields. Select column 2Y in the CSV.
+JP2Y,prefix,Japan MoF,Japan MoF,https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/historical/jgbcme_all.csv,Japan MoF historical JGB yields. Select column 2Y in the CSV.
+JP30Y,second_source,mof,30Y,https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/historical/jgbcme_all.csv,Japan MoF historical JGB yields. Select column 30Y in the CSV.
+JP30Y,prefix,Japan MoF,Japan MoF,https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/historical/jgbcme_all.csv,Japan MoF historical JGB yields. Select column 30Y in the CSV.
+JP5Y,second_source,mof,5Y,https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/historical/jgbcme_all.csv,Japan MoF historical JGB yields. Select column 5Y in the CSV.
+JP5Y,prefix,Japan MoF,Japan MoF,https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/historical/jgbcme_all.csv,Japan MoF historical JGB yields. Select column 5Y in the CSV.
+KR2Y,second_source,countries,KR.yield_2y,https://asianbondsonline.adb.org/xml/government_bond_yields_xml.php?economy=KR,"AsianBondsOnline · South Korea, 2 year row, Latest Closing."
+KR30Y,second_source,countries,KR.yield_30y,https://asianbondsonline.adb.org/xml/government_bond_yields_xml.php?economy=KR,"AsianBondsOnline · South Korea, 30 year row, Latest Closing."
+KR5Y,second_source,countries,KR.yield_5y,https://asianbondsonline.adb.org/xml/government_bond_yields_xml.php?economy=KR,"AsianBondsOnline · South Korea, 5 year row, Latest Closing."
+KRW5YCD91D,source,sdr,KRWCD91D,https://pddata.dtcc.com/ppd/cftcdashboard,Cumulative Reports → Rates. Filter 5Y spot-start swaps on KRW 91D CD. Desk median.
+MXN5YFTIIE,source,sdr,MXNFTIIE,https://pddata.dtcc.com/ppd/cftcdashboard,Cumulative Reports → Rates. Filter 5Y spot-start swaps on MXN Fondeo TIIE. Desk median.
+MY10Y,second_source,countries,MY.yield_10y,https://data.bnm.gov.my/dataset/indicative_yields_daily.csv,"BNM CSV · Government Securities (Conventional) New, MGS, 10 YEARS."
+MY10Y,prefix,Bank Negara Malaysia,Bank Negara Malaysia,https://data.bnm.gov.my/dataset/indicative_yields_daily.csv,"BNM CSV · Government Securities (Conventional) New, MGS, 10 YEARS."
+MY2Y,source,countries,MY.yield_2y,https://data.bnm.gov.my/dataset/indicative_yields_daily.csv,"BNM CSV · Government Securities (Conventional) New, MGS, 2 YEARS."
+MY30Y,second_source,countries,MY.yield_30y,https://data.bnm.gov.my/dataset/indicative_yields_daily.csv,"BNM CSV · Government Securities (Conventional) New, MGS, 30 YEARS."
+MY30Y,prefix,Bank Negara Malaysia,Bank Negara Malaysia,https://data.bnm.gov.my/dataset/indicative_yields_daily.csv,"BNM CSV · Government Securities (Conventional) New, MGS, 30 YEARS."
+MY3M,source,countries,MY.interbank_3m,https://data.bnm.gov.my/dataset/interbank_rates_daily.csv,"BNM CSV · conventional, interbank, 3m, column rate."
+MY5Y,second_source,countries,MY.yield_5y,https://data.bnm.gov.my/dataset/indicative_yields_daily.csv,"BNM CSV · Government Securities (Conventional) New, MGS, 5 YEARS."
+MY5Y,prefix,Bank Negara Malaysia,Bank Negara Malaysia,https://data.bnm.gov.my/dataset/indicative_yields_daily.csv,"BNM CSV · Government Securities (Conventional) New, MGS, 5 YEARS."
+MYOR,source,countries,MY.overnight_fix,https://data.bnm.gov.my/dataset/myor_daily.csv,"BNM CSV · rate = myor, column reference_rate."
+MYR5YKLIBOR3M,source,sdr,MYRKLIBOR3M,https://pddata.dtcc.com/ppd/cftcdashboard,Cumulative Reports → Rates. Filter 5Y spot-start swaps on MYR 3M KLIBOR. Desk median.
+NZ10Y,second_source,countries,NZ.yield_10y,https://www.rbnz.govt.nz/en/statistics/series/exchange-and-interest-rates/wholesale-interest-rates,"RBNZ B2 · daily closing rates workbook, column INM.DG110.NZZCF."
+NZ2Y,second_source,countries,NZ.yield_2y,https://www.rbnz.govt.nz/en/statistics/series/exchange-and-interest-rates/wholesale-interest-rates,"RBNZ B2 · daily closing rates workbook, column INM.DG102.NZZCF."
+NZ5Y,second_source,countries,NZ.yield_5y,https://www.rbnz.govt.nz/en/statistics/series/exchange-and-interest-rates/wholesale-interest-rates,"RBNZ B2 · daily closing rates workbook, column INM.DG105.NZZCF."
+NZON,source,countries,NZ.overnight_fix,https://www.rbnz.govt.nz/en/statistics/series/exchange-and-interest-rates/wholesale-interest-rates,"RBNZ B2 · daily closing rates workbook, column INM.DN.NZK."
+PH10Y,second_source,countries,PH.yield_10y,https://asianbondsonline.adb.org/xml/government_bond_yields_xml.php?economy=PH,"AsianBondsOnline · Philippines, 10 year row, Latest Closing."
+PH2Y,second_source,countries,PH.yield_2y,https://asianbondsonline.adb.org/xml/government_bond_yields_xml.php?economy=PH,"AsianBondsOnline · Philippines, 2 year row, Latest Closing."
+PH5Y,second_source,countries,PH.yield_5y,https://asianbondsonline.adb.org/xml/government_bond_yields_xml.php?economy=PH,"AsianBondsOnline · Philippines, 5 year row, Latest Closing."
+PLN5YWIBOR6M,source,sdr,PLNWIBOR6M,https://pddata.dtcc.com/ppd/cftcdashboard,Cumulative Reports → Rates. Filter 5Y spot-start swaps on PLN 6M WIBOR. Desk median.
+SE10Y,source,countries,SEGVB10YC,https://www.riksbank.se/en-gb/statistics/interest-rates-and-exchange-rates/retrieving-interest-rates-and-exchange-rates-via-api/series-for-the-api/,Swedish government bonds · find SEGVB10YC.
+SE2Y,source,countries,SEGVB2YC,https://www.riksbank.se/en-gb/statistics/interest-rates-and-exchange-rates/retrieving-interest-rates-and-exchange-rates-via-api/series-for-the-api/,Swedish government bonds · find SEGVB2YC.
+SE5Y,source,countries,SEGVB5YC,https://www.riksbank.se/en-gb/statistics/interest-rates-and-exchange-rates/retrieving-interest-rates-and-exchange-rates-via-api/series-for-the-api/,Swedish government bonds · find SEGVB5YC.
+SELIC,source,countries,BR.overnight_fix,https://dadosabertos.bcb.gov.br/dataset/1178-taxa-de-juros---selic-anualizada-base-252,"BCB SGS 1178 · annualised Selic, 252 business days."
+SG10Y,second_source,countries,SG.yield_10y,https://eservices.mas.gov.sg/Statistics/fdanet/SgsBenchmarkIssuePrices.aspx,"Daily SGS Prices · Benchmarks Closing Levels, 10-Year Yield."
+SG2Y,second_source,countries,SG.yield_2y,https://eservices.mas.gov.sg/Statistics/fdanet/SgsBenchmarkIssuePrices.aspx,"Daily SGS Prices · Benchmarks Closing Levels, 2-Year Yield."
+SG30Y,second_source,countries,SG.yield_30y,https://eservices.mas.gov.sg/Statistics/fdanet/SgsBenchmarkIssuePrices.aspx,"Daily SGS Prices · Benchmarks Closing Levels, 30-Year Yield."
+SG5Y,second_source,countries,SG.yield_5y,https://eservices.mas.gov.sg/Statistics/fdanet/SgsBenchmarkIssuePrices.aspx,"Daily SGS Prices · Benchmarks Closing Levels, 5-Year Yield."
+SGD5YSORA,source,sdr,SGDSORA,https://pddata.dtcc.com/ppd/cftcdashboard,Cumulative Reports → Rates. Filter 5Y spot-start swaps on SGD SORA. Desk median.
+SOFR,source,fred,SOFR,https://fred.stlouisfed.org/series/SOFR,FRED series SOFR.
+SOFR,second_source,countries,US.overnight_fix,https://www.newyorkfed.org/markets/reference-rates/sofr,New York Fed · SOFR.
+SOFR99,source,fred,SOFR99,https://fred.stlouisfed.org/series/SOFR99,FRED series SOFR99.
+SONIA,source,countries,UK.overnight_fix,https://www.bankofengland.co.uk/markets/sonia-benchmark,"Bank of England · SONIA, daily rate IUDSOIA via FRED."
+T10YIE,source,fred,T10YIE,https://fred.stlouisfed.org/series/T10YIE,FRED series T10YIE.
+TH10Y,second_source,countries,TH.yield_10y,https://asianbondsonline.adb.org/xml/government_bond_yields_xml.php?economy=TH,"AsianBondsOnline · Thailand, 10 year row, Latest Closing."
+TH2Y,second_source,countries,TH.yield_2y,https://asianbondsonline.adb.org/xml/government_bond_yields_xml.php?economy=TH,"AsianBondsOnline · Thailand, 2 year row, Latest Closing."
+TH5Y,second_source,countries,TH.yield_5y,https://asianbondsonline.adb.org/xml/government_bond_yields_xml.php?economy=TH,"AsianBondsOnline · Thailand, 5 year row, Latest Closing."
+THB5YTHOR,source,sdr,THBTHOR,https://pddata.dtcc.com/ppd/cftcdashboard,Cumulative Reports → Rates. Filter 5Y spot-start swaps on THB THOR. Desk median.
+THOR,source,countries,TH.overnight_fix,https://app.bot.or.th/BTWS_STAT/statistics/BOTWEBSTAT.aspx?language=eng&reportID=945,"Bank of Thailand · FM_RT_013, THOR."
+TWD5YTAIBOR3M,source,sdr,TWDTAIBOR3M,https://pddata.dtcc.com/ppd/cftcdashboard,Cumulative Reports → Rates. Filter 5Y spot-start swaps on TWD 3M TAIBOR. Desk median.
+UK10Y,second_source,boe,IUDMNPY,https://www.bankofengland.co.uk/boeapps/database/FromShowColumns.asp?searchText=IUDMNPY,"Select IUDMNPY, the 10-year nominal par yield."
+UK10Y,prefix,Bank of England,Bank of England,https://www.bankofengland.co.uk/boeapps/database/FromShowColumns.asp?searchText=IUDMNPY,"Select IUDMNPY, the 10-year nominal par yield."
+UK2Y,second_source,countries,UK.yield_2y,https://www.bankofengland.co.uk/statistics/yield-curves,"Latest curve ZIP → GLC Nominal, spot curve, 2 years."
+UK30Y,second_source,countries,UK.yield_30y,https://www.bankofengland.co.uk/statistics/yield-curves,"Latest curve ZIP → GLC Nominal, spot curve, 30 years."
+UK5Y,second_source,countries,UK.yield_5y,https://www.bankofengland.co.uk/statistics/yield-curves,"Latest curve ZIP → GLC Nominal, spot curve, 5 years."
+UKBE10Y,source,countries,UK.breakeven_10y,https://www.bankofengland.co.uk/statistics/yield-curves,"Latest curve ZIP → GLC Inflation, spot curve, 10 years."
+UKOIS1,source,countries,UK.ois_meeting_1,https://www.bankofengland.co.uk/statistics/yield-curves,Latest curve ZIP → OIS short-end spot sheet. Desk forward from MPC meeting 1 to 2.
+UKOIS2,source,countries,UK.ois_meeting_2,https://www.bankofengland.co.uk/statistics/yield-curves,Latest curve ZIP → OIS short-end spot sheet. Desk forward from MPC meeting 2 to 3.
+UKOIS3,source,countries,UK.ois_meeting_3,https://www.bankofengland.co.uk/statistics/yield-curves,Latest curve ZIP → OIS short-end spot sheet. Desk forward from MPC meeting 3 to 4.
+UKOIS4,source,countries,UK.ois_meeting_4,https://www.bankofengland.co.uk/statistics/yield-curves,Latest curve ZIP → OIS short-end spot sheet. Desk forward from MPC meeting 4 to 5.
+UKREAL10Y,source,countries,UK.real_yield_10y,https://www.bankofengland.co.uk/statistics/yield-curves,"Latest curve ZIP → GLC Real, spot curve, 10 years."
+US10Y,second_source,fred,DGS10,https://fred.stlouisfed.org/series/DGS10,FRED series DGS10.
+US10Y,prefix,FRED,FRED,https://fred.stlouisfed.org/series/DGS10,FRED series DGS10.
+US2Y,second_source,fred,DGS2,https://fred.stlouisfed.org/series/DGS2,FRED series DGS2.
+US2Y,prefix,FRED,FRED,https://fred.stlouisfed.org/series/DGS2,FRED series DGS2.
+US2Y10Y,source,slope,US2Y10Y,https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve,Subtract 2 yr from 10 yr and multiply by 100 for bp. Open View Daily Treasury Archives for longer history.
+US2Y30Y,source,slope,US2Y30Y,https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve,Subtract 2 yr from 30 yr and multiply by 100 for bp. Open View Daily Treasury Archives for longer history.
+US30Y,second_source,fred,DGS30,https://fred.stlouisfed.org/series/DGS30,FRED series DGS30.
+US30Y,prefix,FRED,FRED,https://fred.stlouisfed.org/series/DGS30,FRED series DGS30.
+US5Y,second_source,fred,DGS5,https://fred.stlouisfed.org/series/DGS5,FRED series DGS5.
+US5Y,prefix,FRED,FRED,https://fred.stlouisfed.org/series/DGS5,FRED series DGS5.
+US5Y30Y,source,slope,US5Y30Y,https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve,Subtract 5 yr from 30 yr and multiply by 100 for bp. Open View Daily Treasury Archives for longer history.
+USD5YSOFR,source,sdr,USDSOFR,https://pddata.dtcc.com/ppd/cftcdashboard,Cumulative Reports → Rates. Filter 5Y spot-start swaps on USD SOFR. Desk median.
+GVZ,source,cboe,GVZ,https://www.cboe.com/us/indices/dashboard/gvz/,Cboe GVZ index dashboard.
+OVX,second_source,cboe,OVX,https://www.cboe.com/us/indices/dashboard/ovx/,Cboe OVX index dashboard.
+OVX,prefix,Cboe,Cboe,https://www.cboe.com/us/indices/dashboard/ovx/,Cboe OVX index dashboard.
+RVX,source,cboe,RVX,https://www.cboe.com/us/indices/dashboard/rvx/,Cboe RVX index dashboard.
+RVX,second_source,fred,RVXCLS,https://fred.stlouisfed.org/series/RVXCLS/,RVXCLS · Cboe Russell 2000 Volatility Index.
+VIX,second_source,cboe,VIX,https://www.cboe.com/us/indices/dashboard/vix/,Cboe VIX index dashboard.
+VIX,prefix,Cboe,Cboe,https://www.cboe.com/us/indices/dashboard/vix/,Cboe VIX index dashboard.
+VIX1Y,source,cboe,VIX1Y,https://www.cboe.com/us/indices/dashboard/vix1y/,Cboe VIX1Y index dashboard.
+VIX3M,source,cboe,VIX3M,https://www.cboe.com/us/indices/dashboard/vix3m/,Cboe VIX3M index dashboard.
+VIX6M,source,cboe,VIX6M,https://www.cboe.com/us/indices/dashboard/vix6m/,Cboe VIX6M index dashboard.
+VIX9D,source,cboe,VIX9D,https://www.cboe.com/us/indices/dashboard/vix9d/,Cboe VIX9D index dashboard.
+VXD,source,cboe,VXD,https://www.cboe.com/us/indices/dashboard/vxd/,Cboe VXD index dashboard.
+VXEEM,source,cboe,VXEEM,https://www.cboe.com/us/indices/dashboard/vxeem/,Cboe VXEEM index dashboard.
+VXEWZ,source,cboe,VXEWZ,https://www.cboe.com/us/indices/dashboard/vxewz/,Cboe VXEWZ index dashboard.
+VXFXI,source,cboe,VXFXI,https://www.cboe.com/us/indices/dashboard/vxfxi/,Cboe VXFXI index dashboard.
+VXN,second_source,cboe,VXN,https://www.cboe.com/us/indices/dashboard/vxn/,Cboe VXN index dashboard.
+VXN,prefix,Cboe,Cboe,https://www.cboe.com/us/indices/dashboard/vxn/,Cboe VXN index dashboard.
+VXTLT,source,cboe,VXTLT,https://www.cboe.com/us/indices/dashboard/vxtlt/,Cboe VXTLT index dashboard.

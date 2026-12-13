@@ -1,0 +1,201 @@
+"""Revision boundary, session clock, provenance and comparisons. All dates are observation dates."""
+from datetime import UTC, date, datetime, time, timedelta
+from functools import lru_cache
+from math import isfinite
+from zoneinfo import ZoneInfo
+
+from scripts.freshness import is_session, lag
+from technicals.sdr_calendars import ZONES
+
+DAY = timedelta(days=1)
+COLUMNS = "dohlc"
+META = ("id name aliases asset_class sub_class region unit bar_type source symbol second "
+        "convention calendar roll_note licence prefix source_url source_note second_source_url "
+        "second_source_note prefix_url prefix_note").split()
+# Session deadlines are the local close or (for mixed and OTC sources) the
+# conservative desk cut. A holiday comes from the desk session calendar.
+MARKETS = {
+    **dict.fromkeys("XAMS XMAD XMIL XSWX XSTO XPAR".split(), ("Europe/Berlin", 17, 35)),
+    "IFEU": ("Europe/Amsterdam", 18, 0), "XTSE": ("America/Toronto", 16, 0),
+    "XIDX": ("Asia/Jakarta", 16, 15), "XMEX": ("America/Mexico_City", 15, 0),
+    "XJSE": ("Africa/Johannesburg", 17, 5), "GBP": ("Europe/London", 18, 0),
+    "JPY": ("Asia/Tokyo", 18, 0), "AUD": ("Australia/Sydney", 18, 0),
+    "XNYS": ("America/New_York", 16, 0), "XCME": ("America/New_York", 17, 0),
+    "XSES": ("Asia/Singapore", 17, 16), "XSHG": ("Asia/Shanghai", 15, 0),
+    "XASX": ("Australia/Sydney", 16, 15), "XJPX": ("Asia/Tokyo", 15, 30),
+    "XKRX": ("Asia/Seoul", 15, 30), "XTAI": ("Asia/Taipei", 13, 30),
+    "XNSE": ("Asia/Kolkata", 15, 30), "BVMF": ("America/Sao_Paulo", 18, 0),
+    "XHKG": ("Asia/Hong_Kong", 16, 10), "XLON": ("Europe/London", 16, 35),
+    "XETR": ("Europe/Berlin", 17, 35), "XECB": ("Europe/Brussels", 18, 0),
+    "DE": ("Europe/Berlin", 18, 0), "FR": ("Europe/Paris", 18, 0),
+    "IT": ("Europe/Rome", 18, 0), "ES": ("Europe/Madrid", 18, 0),
+}
+
+
+@lru_cache(maxsize=512)
+def schedule(calendar, fx, now):
+    venue = calendar.split("+")[0]
+    zone, hour, minute = (("America/New_York", 17, 0) if fx else
+                          MARKETS.get(venue, (ZONES.get(venue, "America/New_York"), 17, 0)))
+    tz = ZoneInfo(zone)
+    def cutoff(d):
+        return datetime.combine(d, time(hour, minute), tz).astimezone(UTC)
+
+    end = now.astimezone(tz).date()
+    if cutoff(end) > now:
+        end -= DAY
+    while not is_session(calendar, end):
+        end -= DAY
+    forward = []
+    day = end
+    while len(forward) < 15:
+        day += DAY
+        if is_session(calendar, day):
+            forward.append(cutoff(day).isoformat().replace("+00:00", "Z"))
+    return end.isoformat(), forward
+
+
+def observation(spec, now):
+    last, future = schedule(spec["calendar"], spec["asset_class"] == "FX", now)
+    # A discontinued publication is assessed only through its final fixing.
+    # It remains labelled with the final date and can never extend a live feed.
+    through = spec.get("discontinued")
+    return (through, []) if through and through <= last else (last, future)
+
+
+def freshness(item, expected, forward):
+    delay = lag(item["calendar"], date.fromisoformat(item["last"]), date.fromisoformat(expected)) if item["last"] else 0
+    item.update(expected=expected, next=forward, stale=delay)
+    return item
+
+
+def blank(spec):
+    return dict({key: spec.get(key) or "" for key in META}, first="", last="", rows=0, bytes=0,
+                sha256="", splice="", status="unavailable", checked="", primary_first="", prefix_last="")
+
+
+def as_rows(data):
+    if not data:
+        return {}
+    dates = data["d"]
+    if not dates or dates != sorted(set(dates)):
+        raise ValueError("Unordered history")
+    return {row[0]: row for row in zip(*(data[k] for k in COLUMNS), strict=True)}
+
+
+def normal(rows, end):
+    result = {}
+    for stamp, o, h, l, c in rows:
+        if date.fromisoformat(stamp).isoformat() != stamp:
+            raise ValueError("Invalid provider date")
+        if stamp > end or c is None:
+            continue
+        if isinstance(c, bool) or not isfinite(c):
+            raise ValueError("Invalid close")
+        if any(v is not None for v in (o, h, l)):
+            if not all(v is not None and not isinstance(v, bool) and isfinite(v) for v in (o, h, l)):
+                raise ValueError("Partial candle")
+            if not l <= min(o, c) <= max(o, c) <= h:
+                raise ValueError("Bad bounds")
+        row = (stamp, o, h, l, c)
+        if stamp in result and result[stamp] != row:
+            raise ValueError("Conflicting provider observations")
+        result[stamp] = row
+    return result
+
+
+def compare(spec, primary, other):
+    common = sorted(primary.keys() & other.keys())
+    is_yield = spec["asset_class"] == "Rates" and spec["unit"] in {"bp", "%"}
+    threshold = 2 if is_yield else (0.001 if spec["asset_class"] == "FX" else 0.0025)
+    mismatches = []
+    for stamp in common:
+        a, b = primary[stamp][-1], other[stamp][-1]
+        gap = abs(a - b)
+        limit = threshold / (100 if spec["unit"] == "%" else 1) if is_yield else threshold * abs(a)
+        if gap > limit + 1e-12:
+            mismatches.append(stamp)
+    return dict(overlap=len(common), mismatches=len(mismatches), dates=mismatches[-30:],
+                tolerance=threshold, basis="bp" if is_yield else "fraction")
+
+
+def merge(spec, old, feed, end, full=False, prior_meta=None):
+    prior = as_rows(old)
+    primary = normal(feed["primary"], end)
+    if not primary or (prior and max(primary) < max(prior)):
+        raise ValueError("Primary unavailable or regressed")
+    audit = compare(spec, primary, normal(feed.get("secondary", []), end))
+    audit.update(convention=spec["convention"], second=spec["second"],
+                 warnings=[str(x)[:120] for x in feed.get("warnings", [])][:8])
+    # An explicit history source is allowed only as a close-only prefix.
+    # Neither check quotes nor a historical proxy can patch a hole in the live feed.
+    prefix = normal(feed.get("prefix", []), end) if not prior or full else {}
+    if prefix and not spec.get("prefix"):
+        raise ValueError("Unlabelled prefix")
+    edge = min(primary)
+    if prefix:
+        audit["prefix_check"] = compare(spec, primary, prefix)
+    fresh = {k: (k, None, None, None, r[-1]) for k, r in prefix.items() if k < edge}
+    fresh.update(primary)
+    merged = prior.copy()
+    if prior:
+        # Ten actual stored sessions, even after a holiday, source lag or a missed week.
+        # Backfill may additionally extend left, never overwrite frozen observations.
+        floor = old["d"][-min(10, len(prior))]
+        first = old["d"][0]
+        fresh = {k: r for k, r in fresh.items() if (k >= floor and k in primary) or (full and k < first)}
+        if not fresh:
+            raise ValueError("Revision window unavailable")
+    for stamp, row in fresh.items():
+        if stamp in prior and prior[stamp][1] is not None and row[1] is None:
+            continue  # A partial last print cannot degrade a completed candle.
+        merged[stamp] = row
+    ordered = [merged[k] for k in sorted(merged)]
+    data = {k: list(column) for k, column in zip(COLUMNS, zip(*ordered), strict=True)}
+    rolls = set(old["rolls"] if old else []) | set(feed.get("rolls", []))
+    data.update(id=spec["id"], rolls=sorted(rolls & merged.keys()))
+    if spec["id"].startswith("FWD_"):
+        # The same-date spot is part of the observation. Freeze it alongside
+        # the point, including when a correction only changes one field.
+        spots = dict(zip(old["d"], old["spot"], strict=True)) if old else {}
+        supplied = feed.get("spot", {})
+        for day in fresh:
+            value = supplied.get(day)
+            if value is not None:
+                if isinstance(value, bool) or not isfinite(value) or value <= 0:
+                    raise ValueError("Invalid forward spot")
+                spots[day] = value
+            elif day in prior and fresh[day] != prior[day]:
+                spots.pop(day, None)
+        data["spot"] = [spots.get(d) for d in data["d"]]
+    candle = next((r[0] for r in ordered if r[1] is not None), "")
+    audit.update(added=len(merged)-len(prior), revised=sum(merged[k] != prior[k] for k in prior),
+                 rolls=data["rolls"], primary_first=edge, primary_last=max(primary))
+    if old and "spot" in data:
+        pinned = dict(zip(old["d"], old["spot"], strict=True))
+        audit["revised"] += sum(day in prior and prior[day] == merged[day] and pinned[day] != val
+                                for day, val in zip(data["d"], data["spot"], strict=True))
+    splice = candle if candle and candle != ordered[0][0] else ""
+    # Publication dates for the historical fixing, the first native close and
+    # the first complete candle need not coincide. A tail download cannot
+    # move any of these boundaries just because its input window is shorter.
+    used = [k for k in prefix if k < edge and k in fresh]
+    prior_first = (prior_meta or {}).get("primary_first")
+    origins = [d for d in (prior_first, min((k for k in primary if k in fresh), default="")) if d]
+    first_native = min(origins) if origins else edge
+    has_prefix = used or (prior_meta or {}).get("prefix_last")
+    if not has_prefix:
+        first_native = ordered[0][0]
+    prefix_last = max((d for d in merged if d < first_native), default="")
+    if not candle and prefix_last:
+        splice = first_native
+    item = blank(spec)
+    item.update(primary_first=first_native, prefix_last=prefix_last)
+    if not prefix_last:
+        item.update(prefix="", prefix_note="", prefix_url="")
+    item.update(first=ordered[0][0], last=ordered[-1][0], rows=len(ordered),
+                splice=splice,
+                bar_type="ohlc" if candle else "close",
+                checked=spec["second"] if audit["overlap"] else "",
+                status="mismatch" if audit["mismatches"] else "ok")
+    return item, data, audit

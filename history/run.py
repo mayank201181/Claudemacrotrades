@@ -1,0 +1,98 @@
+"""Publish private History. No filesystem output in the checkout or public price logs."""
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+from datetime import UTC, date, datetime, timedelta
+import os
+
+from .engine import blank, freshness, merge, observation, schedule
+from .store import Store, digest, pack, unpack
+
+FIRST = "1800-01-01"
+
+
+def refresh(store, specs, provider, mode, run_id, now):
+    raw = store.transfer()
+    index = unpack(raw) if raw else {"series": []}
+    previous = {s["id"]: s for s in index["series"]}
+    symbols = {s["id"] for s in specs}
+    if not symbols or len(symbols) != len(specs) or not previous.keys() <= symbols:
+        raise ValueError("Refuse to drop or duplicate a series")
+    asof = schedule("FX", True, now)[0]
+    if asof < index.get("asof", ""):
+        raise ValueError("Out-of-order run")
+    full = mode == "full" or not raw
+    calendars = {s["id"]: observation(s, now) for s in specs}
+    end = max(e for e, _ in calendars.values())
+    start = (date.fromisoformat(end) - timedelta(days=35)).isoformat()
+    ctx = provider.prepare(specs, FIRST if full else start, end, full)
+
+    def process(spec):
+        key = spec["id"]
+        expected, forward = calendars[key]
+        prior = previous.get(key)
+        prior = prior if prior and prior["rows"] else None
+        phase = "resume"
+        try:
+            old = store.load(prior) if prior else None
+            if prior:
+                if (old["id"] != key or len(old["d"]) != prior["rows"] or
+                        old["d"][-1] != prior["last"] or old["d"][0] != prior["first"]):
+                    raise ValueError("Inconsistent previous coverage")
+                if any(prior[k] != spec[k] for k in ("source", "symbol", "unit")):
+                    raise ValueError("Explicit source reconciliation required")
+                if prior["prefix"] and prior["prefix"].split(" through ")[0] != spec.get("prefix"):
+                    raise ValueError("Explicit historical source reconciliation required")
+            phase = "fetch"
+            lower = FIRST if full or not old else min(start, old["d"][-10:][0])
+            if spec.get("discontinued"):
+                lower = min(lower, expected)
+            batch = provider.fetch(ctx, spec, lower, expected)
+            phase = "merge"
+            item, data, audit = merge(spec, old, batch, expected, full, prior)
+            phase = "encode"
+            payload = pack(data)
+            item.update(bytes=len(payload), sha256=digest(payload))
+            audit.update(updated=not prior or item["sha256"] != prior["sha256"])
+            if audit["updated"]:
+                phase = "stage"
+                store.transfer(payload, id=key, sha=item["sha256"])
+        except Exception as exc:
+            # An outage, rejected bar or storage failure must not truncate a shard,
+            # overwrite its source identity or leave yesterday's check marked valid.
+            item = dict(prior, checked="", status="failed") if prior else blank(spec)
+            audit = dict(failure=type(exc).__name__, phase=phase, added=0, revised=0, updated=False)
+        return freshness(item, expected, forward), dict(id=key, **audit)
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        series, results = map(list, zip(*pool.map(process, specs)))
+    summary = dict(asof=asof, total=len(series), stale=sum(s["stale"] > 0 for s in series),
+                   failed=sum("failure" in r for r in results))
+    latest = dict(version=1, asof=asof, generated=now.astimezone(UTC).isoformat(), run=run_id,
+                  series=series, total_bytes=sum(s["bytes"] for s in series),
+                  stale_count=summary["stale"], failed_count=summary["failed"])
+    receipt = dict(**summary, run=run_id, generated=latest["generated"], mode=mode,
+                   series_updated=sum(r["updated"] for r in results),
+                   rows_added=sum(r["added"] for r in results),
+                   rows_revised=sum(r["revised"] for r in results), series=results)
+    store.transfer(pack(receipt), receipt=run_id)
+    if summary["failed"] == len(series):
+        raise RuntimeError("No valid primary feeds. Kept the active index.")
+    store.transfer(pack(latest), previous=digest(raw) if raw else "empty")
+    return summary
+
+
+def main():
+    from . import sources
+    from .extensions import universe
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--mode", choices=["append", "full"], required=True)
+    args = parser.parse_args()
+    run = os.environ["GITHUB_RUN_ID"] + "-" + os.environ["GITHUB_RUN_ATTEMPT"]
+    output = refresh(Store(), universe(), sources, args.mode, run, datetime.now(UTC))
+    with open(os.environ["GITHUB_OUTPUT"], "a", encoding="ascii") as stream:
+        for key, value in output.items():
+            print(f"{key}={value}", file=stream)
+
+
+if __name__ == "__main__":
+    main()

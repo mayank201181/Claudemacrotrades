@@ -80,3 +80,78 @@ The chart uses the vendored TradingView Lightweight Charts 5.3.0 (Apache-2.0, 62
 The daily Technicals job writes build-matched history to private Vercel Blob storage. A Vercel function reads the cache after checking access through the existing Supabase Auth and desk endpoints. The endpoint checks the desk session or an approved whole-dashboard share device before serving a requested window. The display-name gate alone cannot read chart history.
 
 Open the chart beside an asset in a study ranking or in Flagging today to see that study on its daily or weekly bars. Confluence and asset cards open with price only. The Studies picker adds price overlays and event markers, or an oscillator in a lower pane that shares the price chart’s time axis. The crosshair shows the A51 reading for the selected bar.
+
+## History (A64)
+
+Open **History** after CFTC or use [the signed-in view](https://macro-desk-lake.vercel.app/?view=history).
+It is excluded from shares, including approved whole-dashboard devices. Each read needs a valid Supabase
+session and the existing desk membership check. No History tables or migrations are required.
+
+### Where a number comes from
+
+Search by instrument, name or alias, then select a date range. A year is selected initially. The linked
+publisher and comparator beside the as-of date also appear in XLSX and CSV headers. Dataset links include
+a locator for finding a ticker, contract or tenor. For a derived series the note explains which inputs to
+use. Source periods describe the historical prefix and the primary feed. The first complete candle can
+come later. A link identifies the underlying quote or publication. The desk applies its own cut, units
+and pooling rules.
+
+* FX sessions end at 17:00 New York. Reuse the Technicals hourly validation, including DST.
+  Never use Yahoo daily currency bars. An earlier H.10 noon or ECB reference segment is explicitly
+  identified as a fixing. A synthetic cross uses synchronous USD closes and has no intraday extrema.
+* Rates are in bp where labelled. An official reference curve and a traded benchmark can differ.
+  An SDR daily swap median is a single observation. Its print quantiles are not OHLC.
+  FX ATM estimates use the A45 pool and observation date, with a publication lag.
+* Prices use raw closes. Futures keep unadjusted vendor front series separate from cash and funds.
+  Mark a switch only with dated-contract evidence. Earlier expired histories are incomplete.
+* A second source is for comparison. A difference over 0.10% for FX, 2 bp for yield levels,
+  or 0.25% for other prices and volatility indices is reported. Neither a mismatch nor an outage
+  authorises substituting another feed. The receipt records overlaps, exceptions and source conventions.
+* A stale count measures missed sessions using the desk holiday calendars and local close rules.
+  The index contains 15 upcoming deadlines to handle a missed job. Sparse series can remain stale.
+  Check the status even when a publisher link works.
+
+The browser fetches the index on first activation, one versioned series upon selection and the pinned
+Lightweight Charts module when charting. Session memory is cleared on sign-out. Table and downloads
+keep daily resolution. Charts aggregate after two years to limit mobile drawing work, using monthly
+bars for Max beyond twenty years. The local export writer supports the fixed workbook layout, including
+an aligned Closes sheet, without a runtime CDN or data upload.
+
+### Private publication
+
+The registry in `history/catalog.py` joins the existing Hybrid, Technicals, Countries and Vol sources
+with instrument metadata. The only CSV inputs under `history/` are identifiers, tenors and publisher
+references. No downloaded observation, personal data, return, raw report, credential or archive belongs
+in this checkout, even on a feature branch. Keep the A49/A51 publication guards in force.
+
+With the private routes and data readers deployed, the History workflow on main accepts only its own
+GitHub Actions OIDC identity for ingest. A manual run defaults to full. A main push touching `history/`
+or the workflow starts a full scan. The 06:07 Singapore marker dispatches append. Read the History step
+and Desk Health for the latest completed NY session, total, failed count and stale count. An append
+revisits the last ten stored sessions. Full scans may also extend the left edge. Immutable earlier
+observations, an existing bar absent in a new response and the last good file on provider failure survive.
+The job reads sealed research inputs in temporary storage. It publishes no raw diagnostics to Actions.
+
+Private Blob under `history/v1/` holds one active gzip per instrument, a metadata-only index and
+private run receipts. Equal-length JSON columns preserve precision, use null for absent O/H/L and
+decode natively with HTTP gzip. Each file must be smaller than 1,500,000 bytes. The SHA-256 index
+is advanced last after inventory and receipt checks with an ETag precondition. Previous and current
+files are protected during cleanup, with a two-day grace period for other versions. Measure actual
+billable storage including old files and receipts against [Vercel usage](https://vercel.com/docs/vercel-blob/usage-and-pricing).
+Review the routes, then the readers, then the workflow. Verify the first receipt before exposing the tab.
+
+### Reuse and permissions
+
+Keep the data private. Verify automated access, professional use, retention and export rights before
+operation, and redistribution rights before any wider sharing. This includes Yahoo and its exchanges,
+Investing.com, Dukascopy, Stooq, Cboe, index providers, ICE and ICE BofA, LME/Westmetall, DTCC and the
+underlying reporting venues. Review constituent rights per FRED series and EIA third-party exceptions.
+Retain provider attribution and check the terms of each central bank, Treasury, Japan MoF, ECB,
+Bundesbank, BoE, Riksbank, AsianBondsOnline and other domestic sources. A publisher URL or successful
+download does not establish a redistribution licence. The investpy instrument directory supplied
+benchmark identifiers. No investpy runtime is required.
+
+Run `python -m pytest tests --import-mode=importlib` and the existing Node harnesses. The History
+tests also cover disposable-repository rejection, generated bar fixtures and signed fixture sessions.
+After all components are present, `python tests/history_export.py` and
+`python tests/history_mobile.py --registry --output /tmp/a64-mobile` test generated records only.
