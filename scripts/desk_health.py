@@ -90,7 +90,7 @@ def market_tab(branch, report, expected):
         base = r["id"].split("/")[0]
         if base in PUBLISHER_LAG or r["id"].split("/")[-1] in PUBLISHER_LAG:
             return r["lag_sessions"] > 6
-        return r["reason"] not in KNOWN_LAG and r["lag_sessions"] >= 2
+        return r["reason"] not in KNOWN_LAG
     odd = [r for r in stale if odd_row(r) and not r["id"].endswith("/weekly")]
     behind = as_of is None or as_of < expected
     return dict(
@@ -189,7 +189,7 @@ def repair(tabs, now, token, previous):
     vol = next((t for t in tabs if t["branch"] == "vol"), None)
     # A dispatched Hybrid run does not start Vol (events made with GITHUB_TOKEN start no workflow_run), so Vol is
     # re-run whenever it is older than Hybrid.
-    if hyb and vol and hyb["as_of"] and vol["as_of"] and vol["as_of"] < hyb["as_of"]:
+    if hyb and vol and hyb.get("as_of") and vol.get("as_of") and vol["as_of"] < hyb["as_of"]:
         wanted.add("vol.yml")
         vol["repair"] = "vol.yml"
     done = []
@@ -245,15 +245,15 @@ def check(now, token=None, previous=None, do_repair=False, work=None):
                 else:
                     tabs.append(market_tab(branch, report, expected))
             except Exception as e:  # noqa: BLE001
-                tabs.append(dict(tab=TAB[branch], branch=branch, status="fail", error=f"{type(e).__name__}: {str(e)[:200]}",
-                                 repair=None))
+                tabs.append(dict(tab=TAB[branch], branch=branch, status="fail", as_of=None, expected=expected.isoformat(),
+                                 error=f"{type(e).__name__}: {str(e)[:200]}", repair=None))
     for branch, name, fn in (("cftc", "cftc.json", lambda d: cftc_tab(d, now)),
                              ("trend", "labels.json", lambda d: trend_tab(d, expected))):
         try:
             tabs.append(fn(get(f"{RAW}/{branch}-data/{name}")))
         except Exception as e:  # noqa: BLE001
-            tabs.append(dict(tab=TAB[branch], branch=branch, status="fail", error=f"{type(e).__name__}: {str(e)[:200]}",
-                             repair=None))
+            tabs.append(dict(tab=TAB[branch], branch=branch, status="fail", as_of=None, expected=None,
+                             error=f"{type(e).__name__}: {str(e)[:200]}", repair=None))
     repairs = repair(tabs, now, token, previous) if do_repair and token else (previous or {}).get("repairs", [])
     jobs = failing_runs(token) if token else []
     worst = "fail" if any(t["status"] == "fail" for t in tabs) or jobs else (

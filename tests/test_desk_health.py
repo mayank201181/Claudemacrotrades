@@ -26,11 +26,12 @@ def test_market_tab_known_lags_are_not_alarms():
         dict(id="UK10Y", last="2026-12-09", calendar="GBP", status="stale", lag_sessions=2, reason="source_lag"),
         dict(id="EU2Y", last="2026-12-10", calendar="XECB", status="stale", lag_sessions=1, reason="ecb_curve_publication"),
         dict(id="USDBRL", last="2026-12-08", calendar="FX", status="stale", lag_sessions=3, reason="no_new_fx_observation"),
+        dict(id="USDJPY", last="2026-12-10", calendar="FX", status="stale", lag_sessions=1, reason="no_new_fx_observation"),
     ]}
     from datetime import date
     t = h.market_tab("hybrid", rep, date(2026, 12, 11))
     assert t["status"] == "warn" and t["repair"] is None
-    assert [x.split()[0] for x in t["stale_unexplained"]] == ["USDBRL"]
+    assert [x.split()[0] for x in t["stale_unexplained"]] == ["USDBRL", "USDJPY"]
     t = h.market_tab("hybrid", rep, date(2026, 12, 14))
     assert t["status"] == "fail" and t["repair"] == "hybrid.yml"
 
@@ -51,3 +52,11 @@ def test_repair_guards(monkeypatch):
     assert got["technicals.yml"] == "cap reached"
     assert got["drivers.yml"].startswith("skipped")
     assert got["vol.yml"] == "dispatched" and len(posted) == 1
+
+
+def test_repair_survives_a_failed_fetch(monkeypatch):
+    monkeypatch.setattr(h, "runs", lambda wf, token: [])
+    monkeypatch.setattr(h, "post", lambda *a: 204)
+    tabs = [dict(branch="hybrid", status="fail", error="URLError", repair=None),
+            dict(branch="vol", repair=None, as_of="2026-12-11")]
+    assert h.repair(tabs, datetime(2026, 12, 14, 23, 30, tzinfo=UTC), "t", None) == []
