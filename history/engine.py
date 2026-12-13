@@ -104,7 +104,8 @@ def normal(rows, end):
     return result
 
 
-def compare(spec, primary, other):
+def compare(spec, primary, other, *, expected=None):
+    """Audit the whole overlap. A spot FX badge concerns only the expected NY close."""
     common = sorted(primary.keys() & other.keys())
     is_yield = spec["asset_class"] == "Rates" and spec["unit"] in {"bp", "%"}
     threshold = 2 if is_yield else (0.001 if spec["asset_class"] == "FX" else 0.0025)
@@ -115,8 +116,18 @@ def compare(spec, primary, other):
         limit = threshold / (100 if spec["unit"] == "%" else 1) if is_yield else threshold * abs(a)
         if gap > limit + 1e-12:
             mismatches.append(stamp)
-    return dict(overlap=len(common), mismatches=len(mismatches), dates=mismatches[-30:],
-                tolerance=threshold, basis="bp" if is_yield else "fraction")
+    audit = dict(overlap=len(common), mismatches=len(mismatches), dates=mismatches[-30:],
+                 tolerance=threshold, basis="bp" if is_yield else "fraction")
+    ny_spot = {"duka", "nyhour", "cross"}
+    if expected and spec["asset_class"] == "FX" and spec.get("feed") in ny_spot:
+        # H.10, ECB, local settlement rates and daily vendor fixes have
+        # different observation times even when their date labels agree.
+        # A bid and another NY-roll quote still face the full 10bp test.
+        same_cut = spec.get("second_feed") in ny_spot
+        current = same_cut and expected in primary and expected in other
+        audit.update(current_date=expected, same_cut=same_cut, current_overlap=int(current),
+                     current_mismatches=int(current and expected in mismatches))
+    return audit
 
 
 def merge(spec, old, feed, end, full=False, prior_meta=None):
@@ -124,7 +135,7 @@ def merge(spec, old, feed, end, full=False, prior_meta=None):
     primary = normal(feed["primary"], end)
     if not primary or (prior and max(primary) < max(prior)):
         raise ValueError("Primary unavailable or regressed")
-    audit = compare(spec, primary, normal(feed.get("secondary", []), end))
+    audit = compare(spec, primary, normal(feed.get("secondary", []), end), expected=end)
     audit.update(convention=spec["convention"], second=spec["second"],
                  warnings=[str(x)[:120] for x in feed.get("warnings", [])][:8])
     # An explicit history source is allowed only as a close-only prefix.
@@ -196,6 +207,6 @@ def merge(spec, old, feed, end, full=False, prior_meta=None):
     item.update(first=ordered[0][0], last=ordered[-1][0], rows=len(ordered),
                 splice=splice,
                 bar_type="ohlc" if candle else "close",
-                checked=spec["second"] if audit["overlap"] else "",
-                status="mismatch" if audit["mismatches"] else "ok")
+                checked=spec["second"] if audit.get("current_overlap", audit["overlap"]) else "",
+                status="mismatch" if audit.get("current_mismatches", audit["mismatches"]) else "ok")
     return item, data, audit
