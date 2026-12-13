@@ -15,6 +15,7 @@ export const LIMIT = 1_499_999;
 export const isId = id => typeof id === 'string' && /^[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,95}$/.test(id);
 export const isSha = hash => typeof hash === 'string' && /^[a-f0-9]{64}$/.test(hash);
 export const isRun = run => typeof run === 'string' && /^\d{1,24}-\d{1,10}$/.test(run);
+const forward = id => /^FWD_[A-Z]{6}_(?:1W|2W|1M|3M|6M|1Y)_[BOT]$/.test(id);
 const nat = n => Number.isSafeInteger(n) && n >= 0;
 const day = d => typeof d === 'string' && /^\d{4}-\d\d-\d\d$/.test(d)
   && Number.isFinite(Date.parse(d)) && new Date(d).toISOString().slice(0,10) === d;
@@ -36,7 +37,11 @@ function unpack(bytes) {
 
 export function validateSeries(bytes, id) {
   const data = unpack(bytes);
-  check(isId(id) && exact(data, ['id','d','o','h','l','c','rolls']) && id === data.id);
+  const points = forward(id);
+  check(!id.startsWith("FWD_") || points);
+  const keys = ['id','d','o','h','l','c','rolls'];
+  if (points) keys.push('spot');
+  check(isId(id) && exact(data, keys) && id === data.id);
   const {d,o,h,l,c,rolls} = data;
   check([d,o,h,l,c,rolls].every(Array.isArray) && d.length > 0
     && [o,h,l,c].every(a => a.length === d.length));
@@ -46,15 +51,59 @@ export function validateSeries(bytes, id) {
     check(range.every(v => v === null) || (range.every(Number.isFinite)
       && l[i] <= Math.min(o[i],c[i]) && h[i] >= Math.max(o[i],c[i])));
   }
+  if (points) check(Array.isArray(data.spot) && data.spot.length === d.length
+    && data.spot.every(x => x === null || (Number.isFinite(x) && x > 0)));
   const dates = new Set(d);
   check(rolls.every((r,i) => dates.has(r) && (!i || rolls[i-1] < r)));
   return data;
 }
 
+// Only direct, public publisher links are permitted. Check decoded query field
+// names against the public series selectors. Never accept an arbitrary signed
+// download URL, redirect parameter, account detail or temporary credential.
+const publishers = new Set((
+  'finance.yahoo.com finance.yahoo.co.jp query1.finance.yahoo.com www.investing.com api.investing.com '
+  + 'www.chinamoney.com.cn www.chinamoney.org.cn english.chinamoney.com.cn '
+  + 'www.snb.ch www.mas.gov.sg www.bnm.gov.my www.bundesbank.de www.hkma.gov.hk '
+  + 'www.sii.cl www.datos.gov.co data.norges-bank.no www.norges-bank.no '
+  + 'www.dukascopy.com www.dukascopy.bank freeserv.dukascopy.com fred.stlouisfed.org www.federalreserve.gov '
+  + 'stooq.com stooq.pl www.cboe.com cdn.cboe.com www.eia.gov www.westmetall.com '
+  + 'www.dtcc.com pddata.dtcc.com www.mnb.hu www.mof.go.jp home.treasury.gov '
+  + 'www.bankofengland.co.uk data.ecb.europa.eu data-api.ecb.europa.eu '
+  + 'api.statistiken.bundesbank.de www.bundesbank.de www.rba.gov.au www.asx.com.au '
+  + 'www.riksbank.se api.riksbank.se www.bankofcanada.ca data.snb.ch '
+  + 'yield.chinabond.com.cn asianbondsonline.adb.org data.bnm.gov.my '
+  + 'www.rbnz.govt.nz rbnz.govt.nz api.bcb.gov.br dadosabertos.bcb.gov.br '
+  + 'eservices.mas.gov.sg markets.newyorkfed.org www.newyorkfed.org app.bot.or.th github.com'
+).split(' '));
+const selectors = new Set((
+  'id s i d1 d2 n f action field year type format formato lang language reportid '
+  + 'start_date fromdate dimsel locale nametype startperiod endperiod economy '
+  + 'seriescodes searchtext csv.x datefrom dateto csvf usingcodes travel levels xnotes nodes '
+  + 'sectionrequired hidenums extrainfo title bg path instrument offer_side interval '
+  + 'time_direction limit splits stocks jsonp range'
+).split(' '));
+function publicSource(link) {
+  if (link === '') return true;
+  try {
+    if (!/^https:\/\/[a-z0-9.-]+(?:[/?]|$)/i.test(link) || /[\s\\#]/.test(link)) return false;
+    const u = new URL(link);
+    if (!publishers.has(u.hostname) || u.protocol !== 'https:' || u.username || u.password || u.port) return false;
+    const path = decodeURIComponent(u.pathname);
+    if (u.hostname === 'github.com' && !path.startsWith('/mayank201181/Claudemacrotrades/')) return false;
+    if (/[?&=;@#\\%\x00-\x1f]/.test(path.replace(/=[XF](?=\/|$)/i,''))) return false;
+    for (const [key,value] of u.searchParams) {
+      if (!selectors.has(key.toLowerCase()) || !/^[a-zA-Z0-9_(),.\/ ^+-]{0,160}$/.test(value)) return false;
+    }
+    return true;
+  } catch { return false; }
+}
+
 // Only scalar metadata and the next scheduled session times can enter the index.
 // Reject unexpected keys even when the caller has a valid workflow identity.
 const strings = ('id name aliases asset_class sub_class region unit bar_type source symbol second '
-  + 'convention calendar roll_note licence first last splice checked status sha256 expected prefix').split(' ');
+  + 'convention calendar roll_note licence first last splice checked status sha256 expected prefix '
+  + 'source_url source_note second_source_url second_source_note prefix_url prefix_note primary_first prefix_last').split(' ');
 const fields = [...strings,'rows','stale','bytes','next'];
 export function validateIndex(bytes) {
   const doc = unpack(bytes);
@@ -68,9 +117,13 @@ export function validateIndex(bytes) {
       && isId(item.id) && !ids.has(item.id) && [item.rows,item.stale,item.bytes].every(nat)
       && item.bytes <= LIMIT && ['ok','failed','mismatch','unavailable'].includes(item.status)
       && ['ohlc','close'].includes(item.bar_type)
+      && [item.source_url,item.second_source_url,item.prefix_url].every(publicSource)
+      && [item.primary_first,item.prefix_last].every(d => !d || day(d))
       && (item.expected === '' || day(item.expected))
       && Array.isArray(item.next) && item.next.length <= 15
       && item.next.every((t,i) => instant(t) && (!i || Date.parse(item.next[i-1]) < Date.parse(t))));
+    if (item.id.startsWith('FWD_')) check(forward(item.id) && item.sub_class === 'TRADED'
+      && item.unit === 'pips' && item.source_url && item.bar_type === 'close');
     ids.add(item.id);
     if (item.rows) {
       check(isSha(item.sha256) && item.bytes > 0 && day(item.first) && day(item.last) && item.first <= item.last

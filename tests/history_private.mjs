@@ -10,7 +10,7 @@ import {matchesWorkflow} from '../site/api/technicals/chart-ingest.mjs';
 import {createAuthorizer} from '../site/lib/chart-read.mjs';
 import reader,{createReader} from '../site/api/history/read.mjs';
 import ingest,{createIngest} from '../site/api/history/ingest.mjs';
-import {createStore,LIMIT} from '../site/lib/history-store.mjs';
+import {createStore,InvalidHistory,LIMIT,validateIndex,validateSeries} from '../site/lib/history-store.mjs';
 
 const fromSite = createRequire(new URL('../site/package.json',import.meta.url));
 const {SignJWT,jwtVerify} = await import(pathToFileURL(fromSite.resolve('jose')));
@@ -29,6 +29,9 @@ function snapshot(n = 30) {
   const body = pack(bars);
   const row = {id,name:'Fixture',aliases:'test',asset_class:'FX',sub_class:'Synthetic',
     region:'Global',unit:'price',bar_type:'ohlc',source:'Generated',symbol:'Synthetic',second:'',
+    source_url:'https://finance.yahoo.com/quote/AUDUSD%3DX/',source_note:'Synthetic URL test',
+    second_source_url:'',second_source_note:'',prefix_url:'https://fred.stlouisfed.org/series/DEXUSAL',
+    prefix_note:'Earlier noon fixing',primary_first:d[1],prefix_last:d[0],
     convention:'',calendar:'FX',roll_note:'Test',licence:'Fixture',first:d[0],last:d.at(-1),rows:n,
     splice:d[1],checked:'',stale:0,bytes:body.length,status:'ok',sha256:digest(body),
     expected:d.at(-1),prefix:'Synthetic',next:[date(n)+'T22:00:00Z']};
@@ -173,6 +176,33 @@ test('mismatched bytes, malformed bars, stale snapshots and price-bearing indice
   assert.deepEqual(Buffer.from(await (await call()).arrayBuffer()),pack(newer.meta));
 });
 
+test('all provenance fields are required, with unsigned public URLs and calendar dates only',() => {
+  const s = snapshot();
+  const valid = row => validateIndex(pack({...s.meta,series:[{...s.row,...row}]}));
+  assert.doesNotThrow(() => valid({
+    source_url:'https://finance.yahoo.com/quote/CL%3DF/history/',
+    second_source_url:'https://api.statistiken.bundesbank.de/rest/data/BBSSY/test?format=csv',
+    prefix_url:'https://stooq.com/q/d/?s=%5Espx',
+  }));
+  assert.doesNotThrow(() => valid({source_url:'',prefix_url:'',prefix_last:'',primary_first:''}));
+  for (const key of ['primary_first','prefix_last']) {
+    for (const stamp of ['2025-02-29','2024-12-32',null,42,undefined])
+      assert.throws(() => valid({[key]:stamp}),InvalidHistory);
+  }
+  for (const key of ['source_note','second_source_note','prefix_note'])
+    assert.throws(() => valid({[key]:undefined}),InvalidHistory);
+  for (const field of ['source_url','second_source_url','prefix_url']) {
+    for (const link of [
+      undefined, 'http://fred.stlouisfed.org/', 'https://user@fred.stlouisfed.org/',
+      'https://localhost/', 'https://127.0.0.1/', 'https://[::1]/', 'https://intranet.internal/',
+      'https://fred.stlouisfed.org.invalid/', 'https://fred.stlouisfed.org/?api_key=fixture',
+      'https://fred.stlouisfed.org/?id=x&%74oken=fixture', 'https://stooq.com/?s=x&sig=test',
+      'https://stooq.com/?s=test%26signature%3Dtest', 'https://stooq.com/?X-Amz-Signature=test',
+      'https://www.eia.gov/#access_token=fixture', 'https://stooq.com/;sessionid=fixture',
+    ]) assert.throws(() => valid({[field]:link}),InvalidHistory);
+  }
+});
+
 test('private cleanup protects both builds, recent stages and unrelated Blob folders',async () => {
   const {files,stage,activate} = fixtures();
   const a=snapshot(), b=snapshot(31), unused=snapshot(33), recent=snapshot(34);
@@ -186,4 +216,26 @@ test('private cleanup protects both builds, recent stages and unrelated Blob fol
   assert.ok(files.has('technicals/other'));
   for (const s of [a,b,recent]) assert.ok([...files.keys()].some(k=>k.includes(s.row.sha256)));
   assert.ok(![...files.keys()].some(k=>k.includes(unused.row.sha256)));
+});
+
+test('the optional spot vector belongs only to forward-point records',()=>{
+  const id = 'FWD_EURUSD_1M_T';
+  const d = Array.from({length:7},(_,i)=>date(i));
+  const c = d.map((_,i)=>Math.sin(i));
+  const empty = d.map(()=>null);
+  const x = {id,d,o:empty,h:empty,l:empty,c,rolls:[],spot:c.map(a=>2+a)};
+  assert.equal(validateSeries(pack(x),id).spot.length,d.length);
+  for (const spot of [[], c, d]) assert.throws(()=>validateSeries(pack({...x,spot}),id),InvalidHistory);
+  assert.throws(()=>validateSeries(pack({...x,id:'LAB'}),'LAB'),InvalidHistory);
+});
+
+test('a forward needs an observed origin in the index and the series',()=>{
+  const {row,meta,bars} = snapshot();
+  const id = 'FWD_EURUSD_1W_O';
+  Object.assign(row,{id,sub_class:'TRADED',unit:'pips',bar_type:'close'});
+  assert.equal(validateIndex(pack(meta)).series[0].id,id);
+  row.sub_class = 'unverified';
+  assert.throws(()=>validateIndex(pack(meta)),InvalidHistory);
+  const invalid = 'FWD_EURUSD_1W_UNRECOGNISED';
+  assert.throws(()=>validateSeries(pack({...bars,id:invalid}),invalid),InvalidHistory);
 });
