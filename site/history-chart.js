@@ -175,6 +175,7 @@
         .history-chart .tc-tools strong { color:var(--accent); }
         .history-chart .tc-tools span { flex:1; text-align:left; margin-left:.55rem; color:var(--muted); }
         .history-chart summary { color:var(--warn); }
+        .history-chart [data-locator] summary { color:var(--accent); }
         .history-chart .tc-credit { margin-top:.4rem; }
         .history-chart [data-events] { color:var(--warn); }
         .history-chart [data-splice] { position:absolute; inset-block:.3rem 2rem; border-left:1px dashed var(--muted); z-index:2; pointer-events:none; }
@@ -195,6 +196,7 @@
         <div class="tc-stage"><div class="tc-plot" aria-label="Interactive chart"></div><div hidden data-splice><span>Splice</span></div><div class="tc-message" role="status">Loading chart…</div></div>
         <div data-events></div><p data-note></p>
         <details hidden><summary></summary><p></p></details>
+        <details data-locator hidden><summary>Source notes</summary><p></p></details>
         <div class="tc-credit"><a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer">TradingView Lightweight Charts™ · © 2025 TradingView, Inc.</a></div>
       </section>`;
     const find = selector => dialog.querySelector(selector);
@@ -205,6 +207,10 @@
     banner.setAttribute('role','status');
     const logButton = find('[data-log]'), reset = find('[data-reset]');
     find('h2').textContent = meta.name || meta.id;
+    if (meta.source_note) {
+      find('[data-locator] p').textContent = meta.source_note;
+      find('[data-locator]').hidden = false;
+    }
     function updateTitle() {
       const clock = window.MacroDeskHistory?.timing?.(meta);
       const lag = lagText ?? (meta.stale ? 'stale by ' + meta.stale + (meta.stale === 1 ? ' day' : ' days') : '');

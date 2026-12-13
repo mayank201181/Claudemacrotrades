@@ -280,3 +280,38 @@ test('a private failure reason must be a recognised code on a failed update', ()
     assert.throws(() => validateIndex(bytes({failure_code})), InvalidHistory);
   assert.throws(() => validateIndex(pack({...meta, series:[{...failed,status:'ok'}]})),InvalidHistory);
 });
+
+test('permanent exclusions carry only empty former provider metadata and never suppress live outages', () => {
+  const {meta,row} = snapshot();
+  const fields = {cadence:'daily',normal_lag:0,raw_lag:0,allowances:[0]};
+  const empty = {...row,...fields,id:'AU30Y',asset_class:'Rates',sub_class:'Government',unit:'bp',
+    source:'No active feed',symbol:'321',aliases:'AU30Y 321',source_url:'https://www.investing.com/rates-bonds/test',
+    source_note:'blocked: source refuses cloud IPs. Investing.com 321. No verified equivalent.',
+    status:'source_blocked',first:'',last:'',splice:'',primary_first:'',prefix_last:'',prefix_url:'',
+    prefix:'',prefix_note:'',sha256:'',bytes:0,rows:0};
+  const check = (patch={},counts={}) =>
+    validateIndex(pack({...meta,total_bytes:0,...counts,series:[{...empty,...patch}]}));
+  check();
+  assert.throws(()=>check({},{failed_count:1}),InvalidHistory);
+  for (const patch of [{source:'RBNZ'},{failure_code:'http_403'},{rows:1},{checked:'ok'},
+    {source_note:''},{symbol:'xyz'},{symbol:'123'},{aliases:'1321'},{source_url:row.source_url},
+    {prefix_last:row.first},{status:'failed'},{asset_class:'FX'}]) {
+    assert.throws(()=>check(patch),InvalidHistory);
+  }
+});
+
+test('only approved replacement publishers can extend the price-free clock or public source selectors',()=>{
+  const {meta,row}=snapshot();
+  function check(fields) {
+    return validateIndex(pack({...meta,series:[{...row,cadence:'daily',raw_lag:0,normal_lag:0,allowances:[0],...fields}]}));
+  }
+  const monthly={source:'Bank of Italy',cadence:'monthly',normal_lag:32,allowances:[33]};
+  check(monthly);
+  assert.throws(()=>check({...monthly,source:'SNB'}),InvalidHistory);
+  const csi='https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=000300&startDate=20050408';
+  for (const source_url of [csi,'https://a2a.bancaditalia.it/infostat/','https://www.hkgb.gov.hk/en/statistics/closing.html'])
+    check({source_url});
+  check({source:'Taipei Exchange (TPEx)',cadence:'print',source_url:'https://www.tpex.org.tw/en-us/bond/'});
+  for (const source_url of [csi+'&token=secret',csi.replace('000300','invalid'),csi.replace('www.csindex.com.cn','www.tpex.org.tw')])
+    assert.throws(()=>check({source_url}),InvalidHistory);
+});

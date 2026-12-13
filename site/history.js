@@ -8,6 +8,7 @@
 
   const periods = { '1M': 1, '3M': 3, '6M': 6, '1Y': 12, '2Y': 24, '5Y': 60, '10Y': 120, '20Y': 240, Max: 0 };
   const pageSize = 50;
+  const blockedNote = 'blocked: source refuses cloud IPs';
   const datesBack = (to, months) => {
     const [year, month, day] = to.split('-').map(Number);
     const d = new Date(Date.UTC(year, month - months, 0));
@@ -39,7 +40,7 @@
       'storage failed (' + meta.failure_code + ')' : 'fetch failed' + (reason ? ' (' + reason + ')' : '');
     const issue = ({
       failed:failure, blocked:[meta.source,'publisher blocked (HTTP 403)'].filter(Boolean).join(' · '),
-      mismatch:'source mismatch', no_prints:'no prints', below_depth:'below print threshold',
+      source_blocked:blockedNote, mismatch:'source mismatch', no_prints:'no prints', below_depth:'below print threshold',
       unavailable:failed ? failure : 'unavailable',
     })[meta.status] || '';
     const printed = meta.cadence === 'print';
@@ -203,10 +204,23 @@
     if (!alive()) return;
     index = {...index,series:index.series.filter(listed)};
     const byId = new Map(index.series.map(meta => [meta.id, meta]));
-    const searchable = index.series.map(m => ({
-      meta: m, id: tidy(m.id), terms: [m.id, m.name, m.aliases,
-        forward(m) ? 'forwards points pips ' + forwardLabel(m) : ''].map(tidy).join(' '),
-    }));
+    // A publisher switch can retire a benchmark ticker in favour of an
+    // existing tenor. Resolve its aliases to the actual stored object, never
+    // to an extra instrument. An extant ID always wins, even when blocked.
+    const identifiers = new Map(index.series.map(m => [tidy(m.id),m]));
+    const aliases = new Map();
+    const searchable = index.series.map(m => {
+      const blocked = m.status === 'source_blocked';
+      const labels = [m.aliases, blocked && m.symbol].filter(Boolean).join(' ');
+      for (const key of labels.toLowerCase().split(/\s+/)) {
+        if (!/^(?:[a-z]{2}\d+[my]|\d+)$/.test(key)) continue;
+        if (!aliases.has(key)) aliases.set(key,m);
+        else if (aliases.get(key) !== m) aliases.set(key,null);
+      }
+      const terms = [m.id, m.name, labels, blocked ? 'Investing.com ' + blockedNote : '',
+        forward(m) ? 'forwards points pips ' + forwardLabel(m) : ''].map(tidy).join(' ');
+      return {meta:m,id:tidy(m.id),terms};
+    });
     const valid = m => m?.rows > 0 && !!m.sha256;
     for (const id of basket) if (!valid(byId.get(id))) basket.delete(id);
     for (const key of files.keys()) {
@@ -242,11 +256,13 @@
               <option value="attention">Needs attention</option>
               <option value="stale">Stale</option>
               <option value="failed">Failed updates</option>
+              <option value="source_blocked">Source blocked</option>
               <option value="illiquid">Illiquid</option>
               <option value="sparse">No prints / below threshold</option>
             </select>
             <button data-toggle hidden></button>
           </div>
+          <div data-exact-note hidden role="status"></div>
           <div class="hist-list"></div>
         </section>
         <section class="hist-view"></section>
@@ -285,7 +301,7 @@
       count.textContent = index.series.length + ' series · ' + behind + ' stale' + (failed ? ' · ' + failed + ' failed' : '');
       count.classList.toggle('warn', !!behind || !!failed);
       count.title = 'Index as of ' + index.asof + ' · ' + stored + ' with observations';
-      status.title = 'Current series appear first. Failed updates include blocked publishers.';
+      status.title = 'Current series appear first. Sources that refuse cloud IPs are listed separately from failed updates.';
       if (changed) hits();
       host.querySelectorAll('[data-clock]').forEach(node => {
         node.innerHTML = clockText(clocks.get(node.dataset.clock));
@@ -297,6 +313,7 @@
       switch (status.value) {
         case 'attention': return clock.deferred;
         case 'failed': return clock.failed;
+        case 'source_blocked': return meta.status === 'source_blocked';
         case 'stale': return clock.stale;
         case 'illiquid': return clock.illiquid;
         case 'sparse': return clock.sparse;
@@ -318,17 +335,21 @@
         (!region.value || meta.region === region.value) &&
         terms.every(t => tokens.includes(t)));
       const exact = terms.join('');
-      exactMatch = exact && matches.find(entry => entry.id === exact)?.meta;
+      const target = identifiers.get(exact) || aliases.get(exact);
+      exactMatch = matches.find(entry => entry.meta === target)?.meta;
+      const notice = $('[data-exact-note]');
+      notice.hidden = target?.status !== 'source_blocked' || (matches.length === 1 && exactMatch === target);
+      notice.textContent = notice.hidden ? '' : target.id + ' · ' + blockedNote;
       if (exact) {
-        const priority = ({id, meta}) => id === exact ? 0 : forward(meta) ?
+        const priority = ({id, meta}) => meta === exactMatch ? 0 : forward(meta) ?
           (meta.id.endsWith('_B') ? 6 : 5) : id.startsWith(terms[0]) ? 1 :
           tidy(meta.aliases) === exact ? 2 : meta.asset_class === 'FX' && id.includes('usd') ? 3 : 4;
         matches.sort((a, b) => priority(a) - priority(b));
       }
       // Stable partition before pagination so even an exact match with a
       // failed update cannot displace a current series on an earlier page.
-      const deferred = entry => clocks.get(entry.meta.id).deferred;
-      matches.sort((a,b) => Number(deferred(a)) - Number(deferred(b)));
+      const deferred = entry => entry.meta.status === 'source_blocked' ? 2 : Number(clocks.get(entry.meta.id).deferred);
+      matches.sort((a,b) => deferred(a) - deferred(b));
       host.querySelectorAll('[data-class]').forEach(b => b.setAttribute('aria-pressed', b.dataset.class === asset));
       $('[data-total]').textContent = matches.length + (matches.length === 1 ? ' match' : ' matches');
       list.innerHTML = matches.slice(0, show).map(({meta: m}, i) => {
@@ -339,10 +360,13 @@
         return `${divider}<div class="hist-row" data-muted="${muted}" data-selected="${selected?.meta === m}">
           <button data-open="${id}" ${ok ? '' : 'disabled'} aria-label="${ok ? 'Chart ' : ''}${id}" aria-describedby="hist-clock-${id}">
             <span><strong>${id}</strong> ${forwardTag(m)} ${m.name === m.id ? '' : esc(m.name)}</span>
-            <small>${ok ? `since ${esc(m.first.slice(0, 4))} · ${kind(m)}` : esc(m.source)}</small>
+            <small>${ok ? `since ${esc(m.first.slice(0, 4))} · ${kind(m)}` :
+              esc(m.status === 'source_blocked' ? 'Investing.com · ' + m.symbol : m.source)}</small>
             ${badge(m, true)}
+            ${m.status === 'source_blocked' && m.convention ? `<small>${esc(m.convention)}</small>` : ''}
           </button>
-          ${ok ? `<button data-table="${id}" aria-label="Table ${id}">Table</button>${addButton(m, true)}` : ''}
+          ${ok ? `<button data-table="${id}" aria-label="Table ${id}">Table</button>${addButton(m, true)}` :
+            m.status === 'source_blocked' && m.source_url ? sourceLink('former', 'Former source', m.source_url, m.source_note) : ''}
         </div>`;
       }).join('') || '<p class="empty">No matches. Try a ticker or clear your filters.</p>';
       if (matches.length > show) list.insertAdjacentHTML('beforeend', '<button data-more>More results</button>');
@@ -606,7 +630,11 @@
       // An exact ticker can sit below current aliases, even beyond the first
       // page. Never open a different instrument when its own file is absent.
       if (e.key === 'Enter') {
-        if (!exactMatch) list.querySelector('[data-open]:not(:disabled)')?.click();
+        // On a cache hit the dialog can focus Close before this key is
+        // released. Consume the Enter here so it cannot activate Close.
+        e.preventDefault();
+        const key = tidy(query.value);
+        if (!exactMatch && !identifiers.has(key) && !aliases.has(key)) list.querySelector('[data-open]:not(:disabled)')?.click();
         else if (valid(exactMatch)) choose(exactMatch.id,true);
       }
       if (e.key === 'Escape' && selected) expand(false);
