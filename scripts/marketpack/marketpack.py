@@ -1588,6 +1588,126 @@ CYCLE_PRIOR = {
 }
 
 
+def funding_lines():
+    """FUNDING and liquidity lines (added 13 Dec 2026, R82 part C, Fable Takeaways): US money-market plumbing, IG/EM credit and
+    bank/private-credit equity proxies from FRED and Yahoo, with a mechanical state. Evidence only, never a gate.
+    Every input carries its observation date: a series older than its allowance is printed "stale by N d" and left out of
+    the state, and the state says how many of the nine checks it rests on (none -> n/a, some missing -> partial)."""
+    today = NOW.date()
+    start = (today - dt.timedelta(days=60)).isoformat()
+    sids = ("SOFR", "SOFR99", "IORB", "RRPONTSYD", "RPONTTLD", "WRESBAL", "BAMLC0A0CM", "BAMLEMCBPIOAS", "BAMLH0A0HYM2", "DCPF3M", "DTB3")
+
+    def get1(sid):
+        try:
+            return fred_series(sid, start)
+        except Exception:  # noqa: BLE001
+            return []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:  # FRED can take ~8 s a request; run them side by side
+        f = dict(zip(sids, ex.map(get1, sids)))
+    stale = {}
+
+    def age(day):
+        return (today - dt.date.fromisoformat(day)).days if day else None
+
+    def fresh(sid, allow=5):
+        """Last (date, value) of a FRED series if it is within `allow` calendar days of today, else None (noted as stale)."""
+        if not f[sid]:
+            stale[sid] = "missing"
+            return None
+        d, v = f[sid][-1]
+        if sid == "IORB":  # IORB is published with future-dated rows; take the value in force today
+            past = [(dd, vv) for dd, vv in f[sid] if dd <= today.isoformat()]
+            if not past:
+                stale[sid] = "missing"
+                return None
+            d, v = past[-1]
+        if age(d) > allow:
+            stale[sid] = f"stale by {age(d)} d"
+            return None
+        return d, v
+
+    def chg(sid, days, allow=5):
+        x = fresh(sid, allow)
+        if x is None:
+            return None
+        d, v = x
+        b = _asof(f[sid], (dt.date.fromisoformat(d) - dt.timedelta(days=days)).isoformat())
+        return None if b is None else v - b
+
+    def at(sid, day):
+        return _asof(f[sid], day) if f[sid] and day else None
+
+    sx, ix, s99x = fresh("SOFR"), fresh("IORB"), fresh("SOFR99")
+    sd, sofr = sx if sx else (None, None)
+    iorb = ix[1] if ix else None
+    spr = (sofr - at("IORB", sd)) * 100 if sofr is not None and ix and at("IORB", sd) is not None else None
+    tail = (s99x[1] - sofr) * 100 if s99x and sofr is not None and s99x[0] == sd else None
+    spr20 = None
+    if sd:
+        w = [(v - at("IORB", d)) * 100 for d, v in f["SOFR"] if d >= (dt.date.fromisoformat(sd) - dt.timedelta(days=28)).isoformat() and at("IORB", d) is not None]
+        spr20 = sum(w) / len(w) if w else None
+    rr = fresh("RRPONTSYD")
+    rp = fresh("RPONTTLD")
+    wr = fresh("WRESBAL", allow=12)  # weekly (Wednesday level, published Thursday)
+    resw = chg("WRESBAL", 7, allow=12)
+    cx, bx = fresh("DCPF3M"), fresh("DTB3")
+    cpb = (cx[1] - at("DTB3", cx[0])) * 100 if cx and bx and at("DTB3", cx[0]) is not None else None
+    igx = fresh("BAMLC0A0CM")
+    ig1, em1, hy1 = chg("BAMLC0A0CM", 30), chg("BAMLEMCBPIOAS", 30), chg("BAMLH0A0HYM2", 30)
+    emx = fresh("BAMLEMCBPIOAS")
+    rel = {}
+    for sym in ("KRE", "BIZD", "SPY"):
+        try:
+            _, bars = yahoo_chart(sym, rng="1mo")
+            c = [b[4] for b in bars]
+            last_day = dt.datetime.fromtimestamp(bars[-1][0], dt.timezone.utc).date() if bars else None
+            if last_day is None or (today - last_day).days > 5:
+                stale[sym] = f"stale by {(today - last_day).days} d" if last_day else "missing"
+                rel[sym] = None
+            else:
+                rel[sym] = (c[-1] / c[-6] - 1) * 100 if len(c) >= 6 else None
+        except Exception:  # noqa: BLE001
+            stale[sym] = "missing"
+            rel[sym] = None
+    kre = rel["KRE"] - rel["SPY"] if rel["KRE"] is not None and rel["SPY"] is not None else None
+    bizd = rel["BIZD"] - rel["SPY"] if rel["BIZD"] is not None and rel["SPY"] is not None else None
+    bp = lambda x: None if x is None else x * 100  # noqa: E731
+    checks = (("SOFR-IORB", spr, 3, 10, 1), ("SOFR99 tail", tail, 15, 40, 1), ("standing repo $bn", rp[1] if rp else None, 1, 10, 1),
+              ("IG OAS 1m bp", bp(ig1), 10, 25, 1), ("HY OAS 1m bp", bp(hy1), 50, 100, 1), ("EM corp OAS 1m bp", bp(em1), 25, 60, 1),
+              ("3m CP-bill bp", cpb, 35, 60, 1), ("KRE vs SPY 1w", kre, -4, -8, -1), ("BIZD vs SPY 1w", bizd, -4, -8, -1))
+    stress, watch, missing = [], [], []
+    for name, x, w, s_, sign in checks:
+        if x is None:
+            missing.append(name)
+        elif x * sign >= s_ * sign:
+            stress.append(name)
+        elif x * sign >= w * sign:
+            watch.append(name)
+    ran = len(checks) - len(missing)
+    if ran == 0:
+        state = "n/a (no check could run)"
+    elif ran < 5 and not (stress or watch):  # too few fresh checks to call it calm
+        state = f"n/a (only {ran} of {len(checks)} checks ran; not run: {', '.join(missing)})"
+    else:
+        state = "stress" if stress else ("watch" if watch else "calm")
+        if missing:
+            state += f" (partial: {ran} of {len(checks)} checks; not run: {', '.join(missing)})"
+    flags = ", ".join(stress + watch) or "none"
+    st = "; ".join(f"{k} {v}" for k, v in stale.items())
+    me = " · month-end window (repo spikes are seasonal)" if sd and (dt.date.fromisoformat(sd).day >= 26 or dt.date.fromisoformat(sd).day <= 2) else ""
+    L = [f"FUNDING: SOFR {fmt(sofr, 2, False)}% ({sd or 'n/a'}) vs IORB {fmt(iorb, 2, False)}%: {fmt(spr, 0)}bp (28d avg {fmt(spr20, 0)}bp), SOFR99 tail {fmt(tail, 0, False)}bp"
+         f" · ON RRP ${fmt(rr[1] if rr else None, 1, False)}bn ({rr[0] if rr else 'n/a'}) · standing repo take-up ${fmt(rp[1] if rp else None, 1, False)}bn ({rp[0] if rp else 'n/a'})"
+         f" · reserves ${fmt(wr[1] / 1e6 if wr else None, 2, False)}tn ({wr[0] if wr else 'n/a'}, 1w {fmt(resw / 1e3 if resw is not None else None, 0)}bn)"
+         f" · 3m CP-bill {fmt(cpb, 0)}bp ({cx[0] if cx else 'n/a'}){me}",
+         f"CREDIT 2: IG OAS {fmt(igx[1] if igx else None, 2, False)}% ({igx[0] if igx else 'n/a'}, 1m {fmt(bp(ig1), 0)}bp) · EM corp OAS {fmt(emx[1] if emx else None, 2, False)}% ({emx[0] if emx else 'n/a'}, 1m {fmt(bp(em1), 0)}bp) · HY 1m {fmt(bp(hy1), 0)}bp"
+         f" · KRE vs SPY 1w {fmt(kre, 1)}% · BIZD (BDCs, private credit) vs SPY 1w {fmt(bizd, 1)}% · state {state} (flags: {flags})"
+         + (f" · left out: {st}" if st else ""),
+         "Funding states: stress = SOFR 10bp+ over IORB, SOFR99 40bp+ over SOFR, $10bn+ standing repo, IG +25bp, HY +100bp or EM corp +60bp in a month, 3m CP 60bp+ over bills, or KRE/BIZD 8%+ behind SPY in a week; "
+         "watch = SOFR 3bp+ over IORB, tail 15bp+, $1bn+ repo, IG +10, HY +50, EM +25, CP-bill 35bp+, or 4%+ behind SPY. A daily series more than 5 days old (reserves 12) is stale and left out of the state; "
+         "\"partial\" names the checks that did not run, so calm on a partial state is calm on those checks only; with fewer than 5 of 9 checks run and no flag the state is n/a. US plumbing only: Asia and Europe funding come from the run's own reading."]
+    return L
+
+
 def section_h(outdir):
     L = ["## H. CREDIT FILTER AND FED CYCLE (R22; FRED daily series, Yahoo ^VIX and fed funds futures; evidence lines, never a gate)"]
     today = NOW.strftime("%Y-%m-%d")
@@ -1613,6 +1733,10 @@ def section_h(outdir):
                  "unconfirmed = VIX z +2 or more with credit not wider (the book sells such spikes); calm-wider = no VIX spike but HY OAS 50bp or more wider over 6 months (credit leads equities); calm = neither.")
     except Exception as e:  # noqa: BLE001
         L.append(f"CREDIT: not available ({type(e).__name__})")
+    try:
+        L += funding_lines()
+    except Exception as e:  # noqa: BLE001
+        L.append(f"FUNDING: not available ({type(e).__name__})")
     try:
         tgt = fred_series("DFEDTARU", "2015-01-01")
         upper = tgt[-1][1]
@@ -2990,7 +3114,7 @@ HOW_TO = """HOW TO USE (Macro Takeaways; part of STEP 2 item 1, added 1 Nov 2026
 6. HEADLINES: section E is a lead list for the COMPLETENESS SWEEP's reconcile step (completeness_sweep_spec B): a material headline the feeds missed is checked at its source and only then added with "[sweep]" and its link (for a line printed without a link, search the title and cite the source's own link). A headline is never a fact, a number or an odds arrow by itself.
 7. DISCLOSED SHORTS (added 1 Nov 2026, reference only): section F lists the most shorted Japanese and Australian names. Cite it only on a card or theme whose proxy is one of those names or a Nikkei/ASX single-stock expression, as "JFSA/ASIC shorts: <name> <pct>% (<funds> funds, 1w chg)". Never a reason for an index or FX view by itself.
 8. FUNDAMENTALS (added 6 Nov 2026): section G is the weekly fundamentals pack (inflation, cycle, trade, reserves, credit, real rates for G10 and Asia). Follow its own HOW TO USE: a slow anchor for each theme's top-down view and its risks line, never a trigger, never a reason to raise p.
-9. CREDIT AND CYCLE (added 16 Nov 2026, rule R22): section H gives one CREDIT line (HY OAS, its 6-month change, the VIX z-score and a state) and one CYCLE line (Fed target, last move, what fed funds futures price, a stage and the book prior for it). R22 says where they print. Evidence lines only: never a gate, never a reason by themselves to raise or lower p.
+9. CREDIT AND CYCLE (added 16 Nov 2026, rule R22): section H gives one CREDIT line (HY OAS, its 6-month change, the VIX z-score and a state) and one CYCLE line (Fed target, last move, what fed funds futures price, a stage and the book prior for it). R22 says where they print. Evidence lines only: never a gate, never a reason by themselves to raise or lower p. Since 14 Dec 2026 section H also carries a FUNDING line (SOFR vs IORB, SOFR99 tail, ON RRP, standing repo take-up, reserves, 3m CP-bill) and a CREDIT 2 line (IG and EM corporate OAS, HY 1m, KRE and BIZD against SPY over a week) with a calm/watch/stress state: the Fable run's daily CREDIT, FUNDING AND LIQUIDITY check (R82 part C) starts from them; copy, never rebuild.
 10. DOLLAR DRIVERS (added 23 Nov 2026): section I gives the inputs of the DOLLAR DRIVERS block that the rule of that name prints: 2y differentials of USD against EUR and JPY with their changes and how much of USD's 1m move a rate model explains, USD's sign on SPX and SOX down days over 20 and 60 sessions, sell-America days, KRW and TWD against SOX, CFTC net USD and the DTCC skew signed to USD, and a mechanical TAG. The run makes the regime call; the TAG is where it starts, and the call says where it departs from it.
 11. ASIA RATES (added 26 Nov 2026, owner's ask): section J gives Asia government bond yields (JGB, KTB, CGB, SGS, IGB, INDOGB, MGS, ThaiGB, TGB, RPGB, HKGB) and swap rates from DTCC prints (JPY TONA, SGD SORA, KRW CD, TWD TAIBOR, CNY repo, THB THOR, MYR KLIBOR, HKD HIBOR), each with 1d | 3d | 1w changes in bp, a MOVERS line, curve changes, swap-minus-govvy spreads and a commentary list (central banks, ING Think, press). The rule of that name says where the block prints. Cite levels and changes from J only, with its as-of dates; a commentary line is a lead, checked at its source before it carries a claim; "n/a" stays n/a, never filled from the web. A swap row marked thin or CHECK is never cited, in MOVERS or anywhere else.
 12. Footer line: "Market pack: <build time> · A <n> assets · B <n> futures · D <DTCC date> · E <n> headlines · G <fund pack date> · H <credit state>/<cycle stage> · I <tag> · J <status> · K <status>", or "Market pack: not found / stale (<date>)" if the file is missing or built more than 20 hours before the run; then fall back to web-searched TAPE levels and skip items 2 to 11.
