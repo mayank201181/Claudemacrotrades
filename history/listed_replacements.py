@@ -10,14 +10,16 @@ import calendar
 from datetime import UTC, date, datetime, timedelta
 import json
 import lzma
+import math
 import re
 import time
 from urllib.error import HTTPError
 from urllib.parse import quote
 from zoneinfo import ZoneInfo
 
-from hybrid import cnh, transport
+from hybrid import cnh, duka_guard, transport
 from technicals import feeds
+from . import metal_bid
 from .blocked import SourceBlocked
 from .sources import _raw
 
@@ -78,16 +80,12 @@ def route(key):
 
 
 def _get(url):
+    if url.startswith((metal_bid.ARCHIVE, cnh.CHART)):
+        return metal_bid.direct(url)
+
     def stop_on_refusal(delay, error):
         if isinstance(error, HTTPError) and error.code in (403, 429):
             raise SourceBlocked(f"http_{error.code}", "Public quote refused") from None
-        # Do not hammer an unavailable archive. Let the caller record a
-        # partial window. An explicit Retry-After remains binding.
-        if (url.startswith("https://www.dukascopy.com/datafeed/")
-                and isinstance(error, HTTPError) and error.code == 503
-                and not (error.headers and error.headers.get("Retry-After"))):
-            raise error
-
     with transport.SHARED.on_backoff(stop_on_refusal):
         return transport.get_bytes(url, headers={"User-Agent": "MacroDesk-History/1.0 (public quotes)"}, timeout=25)
 
@@ -185,7 +183,7 @@ def _topix(lo, hi, warnings):
     return sorted(rows.values())
 
 
-def _bid_closes(raw, first, *, minute):
+def _bid_closes(raw, first, *, minute, key=""):
     """Hybrid CNH cut applied to Dukascopy spot metals quoted in thousandths.
 
     Monthly archives use hourly candles. As in hybrid.cnh, use each day's
@@ -197,15 +195,25 @@ def _bid_closes(raw, first, *, minute):
     if len(data) != bars * cnh.RECORD.size:
         raise ValueError("Incomplete BID archive")
     zero = datetime(first.year, first.month, first.day, tzinfo=UTC)
-    result = {}
+    result, rejected = {}, set()
+    last = previous = None
     for i, (offset, op, close, low, high, volume) in enumerate(cnh.RECORD.iter_unpack(data)):
         if offset != i * seconds:
             raise ValueError("Invalid BID offset")
         local = (zero + timedelta(seconds=offset)).astimezone(cnh.NY)
-        if local.hour == 16 and local.weekday() < 5 and volume > 0:
-            if not (0 < low <= close <= high and low <= op <= high):
-                raise ValueError("Invalid BID candle")
-            result[local.date()] = close / 1000
+        if local.hour != 16 or local.weekday() >= 5 or not math.isfinite(volume) or volume <= 0:
+            continue
+        day = local.date()
+        anchor = previous if last and day - last <= 3 * DAY else None
+        issue = duka_guard.reason(key, op / 1000, high / 1000, low / 1000, close / 1000, previous=anchor)
+        if issue:
+            # No earlier minute may stand in for a bad final minute.
+            duka_guard.note(key, day, issue, "bi5")
+            rejected.add(day)
+            result.pop(day, None)
+        elif day not in rejected:
+            last, previous = day, close / 1000
+            result[day] = previous
     return result
 
 
@@ -226,18 +234,52 @@ def _archives(lo, day, current):
     return recent[:1] + monthly[:2] + recent[1:] + monthly[2:]
 
 
-def _metals(key, lo, hi, now, warnings):
-    lo = max(lo, date(2003, 5, 1))  # first Dukascopy intraday files
+def _terminal(exc):
+    return (isinstance(exc, (SourceBlocked, RuntimeError)) or
+            isinstance(exc, HTTPError) and (exc.code in (401, 403, 429) or
+                                             exc.headers and exc.headers.get("Retry-After")))
+
+
+def _metals(key, lo, hi, now, warnings, *, full=False):
+    lo = max(lo, date(2003, 5, 1))
     local = now.astimezone(cnh.NY)
     day = min(hi, local.date() - DAY if local.hour < 17 else local.date())
+    if day < lo:
+        return []
     current = now.astimezone(UTC).date().replace(day=1)
-    # Prioritise current sessions if an archive host is slow. A subsequent
-    # full run can extend the frozen history on the left.
     deadline = time.monotonic() + 360
     out = {}
+
+    def rows():
+        return [[d.isoformat(), None, None, None, v] for d, v in sorted(out.items()) if lo <= d <= day]
+
+    # A single hourly page covers several years. Start here on a backfill
+    # instead of spending the time budget on hundreds of monthly files.
+    deep = full or (day - lo).days >= 180
+    if deep:
+        try:
+            metal_bid.chart(key, lo, day, deadline, _get, out)
+        except (OSError, SourceBlocked, ValueError, RuntimeError) as exc:
+            if _terminal(exc) and not out:
+                raise
+            warnings.append("bid_chart_unavailable")
+            if _terminal(exc):
+                return rows()
+        if out:
+            warnings.append("bid_chart_hourly")
+            # Extend only to the left of chart coverage. Never overwrite
+            # verified hours or substitute an earlier print on a short day.
+            day_before = min(out) - DAY
+            if day_before < lo:
+                return rows()
+        else:
+            day_before = day
+    else:
+        day_before = day
+
+    files = _archives(lo, day_before, current)
     failures = 0
-    files = _archives(lo, day, current)
-    retry_latest = None
+    retry_latest = last_error = None
     missing = set()
     for i, (first, minute) in enumerate(files):
         if time.monotonic() >= deadline:
@@ -245,35 +287,47 @@ def _metals(key, lo, hi, now, warnings):
             break
         month = first.replace(day=1)
         part = f"{first.day:02}/BID_candles_min_1.bi5" if minute else "BID_candles_hour_1.bi5"
-        url = f"https://www.dukascopy.com/datafeed/{key}/{month.year}/{month.month-1:02}/{part}"
+        url = f"{metal_bid.ARCHIVE}{key}/{month.year}/{month.month-1:02}/{part}"
         try:
-            out.update(_bid_closes(_get(url), first, minute=minute))
+            native = _bid_closes(_get(url), first, minute=minute, key=key)
+            for d, value in native.items():
+                if lo <= d <= day_before:
+                    out.setdefault(d, value)
             failures = 0
             missing.discard(first)
-            # Only retry the most recent transient failure, once, after
-            # another file has established that the publisher recovered.
             if retry_latest is not None:
                 files.insert(i + 1, retry_latest)
                 retry_latest = None
-        except HTTPError as exc:
-            if exc.code not in (404, 503) or (exc.headers and exc.headers.get("Retry-After")):
-                raise
+        except (OSError, SourceBlocked, RuntimeError, ValueError, lzma.LZMAError) as exc:
+            if _terminal(exc):
+                if not out:
+                    raise
+                warnings.append("archive_unavailable")
+                return rows()
+            last_error = exc
             missing.add(first)
-            if i == 0 and exc.code == 503:
+            if i == 0 and isinstance(exc, HTTPError) and exc.code == 503:
                 retry_latest = first, minute
             failures += 1
             if failures == 3:
-                if not out:
-                    raise
                 break
-        except (OSError, SourceBlocked):
+
+    # A failed monthly file can hide the entire ten-session revision window.
+    # The same publisher's hourly BID is eligible for missing cuts only.
+    if not deep and (missing or not out):
+        before = len(out)
+        try:
+            metal_bid.chart(key, lo, day, deadline, _get, out)
+        except (OSError, SourceBlocked, ValueError, RuntimeError):
             if not out:
                 raise
-            warnings.append("archive_unavailable")
-            break
+        if len(out) > before:
+            warnings.append("bid_chart_hourly")
     if missing:
         warnings.append("missing_bid_archive")
-    return [[d.isoformat(), None, None, None, v] for d, v in sorted(out.items()) if lo <= d <= hi]
+    if not out and last_error:
+        raise last_error
+    return rows()
 
 
 def fetch(ctx, spec, start, end):
@@ -284,7 +338,12 @@ def fetch(ctx, spec, start, end):
     lo, hi = date.fromisoformat(start), date.fromisoformat(end)
     secondary, warnings = [], []
     if key in METALS:
-        primary = _metals(key, lo, hi, ctx.now, warnings)
+        # An alternate encoding is not independent corroboration of a
+        # quarantined cut. Leave the date out and forward the private event.
+        with duka_guard.capture() as rejected:
+            primary = _metals(key, lo, hi, ctx.now, warnings, full=getattr(ctx, "full", False))
+        excluded = {event["date"] for event in rejected}
+        primary = [row for row in primary if row[0] not in excluded]
     elif key == "TOPIX":
         primary = _topix(lo, hi, warnings)
     elif key == "CSI300":

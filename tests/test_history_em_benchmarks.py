@@ -146,3 +146,106 @@ def test_revisions_require_complete_input_but_old_download_gap_is_reported(monke
     first = LAST - timedelta(days=10)
     with pytest.raises(requests.Timeout):
         fetch()
+
+
+def test_tpex_reads_latest_directory_before_old_timeout(monkeypatch):
+    first = date(2026, 9, 1)
+    calls = []
+
+    def listing(month):
+        calls.append(month.month)
+        if month.month == 10:
+            raise requests.Timeout()
+        return {LAST if month.month == 12 else month: "sample"}
+
+    monkeypatch.setattr(em, "_files", listing)
+    monkeypatch.setattr(em, "_get", lambda url: b"")
+    monkeypatch.setattr(em, "_parse", lambda raw, d: {2: d.day})
+    panel = em._panel(first, LAST)
+    assert calls == [12, 11, 10]
+    assert panel[LAST] and panel[date(2026, 10, 31)] is None
+    assert all(d >= date(2026, 10, 31) for d in panel)
+
+
+def test_archive_access_denial_cannot_be_masked_as_a_gap(monkeypatch):
+    def listing(month):
+        if month.month == 10:
+            response = requests.Response()
+            response.status_code = 403
+            raise requests.HTTPError(response=response)
+        return {LAST: "file"}
+    monkeypatch.setattr(em, "_files", listing)
+    monkeypatch.setattr(em, "_get", lambda url: b"")
+    monkeypatch.setattr(em, "_parse", lambda raw, d: {2: d.day})
+    with pytest.raises(requests.HTTPError):
+        em._panel(date(2026, 9, 1), LAST)
+
+
+def test_latest_report_and_entire_revision_window_mandatory(monkeypatch):
+    earliest = LAST - timedelta(days=em.REFRESH_DAYS - 1)
+    monkeypatch.setattr(em, "_files", lambda month: {LAST: "new", earliest: "early"})
+
+    def get(url):
+        if url == "early":
+            raise requests.Timeout()
+        return b""
+
+    monkeypatch.setattr(em, "_get", get)
+    monkeypatch.setattr(em, "_parse", lambda raw, d: {2: d.day})
+    with pytest.raises(requests.Timeout):
+        em._panel(date(2026, 10, 1), LAST)
+
+
+def test_tpex_retries_timeout_only_and_names_network_failures(monkeypatch):
+    from history.diagnostics import failure_code
+    attempts = []
+    denied = requests.Response()
+    denied.status_code = 403
+
+    def download(url, timeout, headers, allow_redirects):
+        assert not allow_redirects and timeout[1] > 14 and 'MacroDesk' in headers['User-Agent']
+        attempts.append(url)
+        if len(attempts) == 1:
+            raise requests.Timeout()
+        return denied
+
+    monkeypatch.setattr(em.requests, "get", download)
+    monkeypatch.setattr(em.time, "sleep", lambda n: None)
+    with pytest.raises(requests.HTTPError) as refused:
+        em._get(em.PAGE)
+    assert attempts == [em.PAGE, em.PAGE]
+    assert failure_code(refused.value) == "http_403"
+    assert failure_code(requests.ConnectTimeout()) == "timeout"
+    assert failure_code(requests.ReadTimeout()) == "timeout"
+    assert failure_code(requests.ConnectionError()) == "network"
+
+
+def test_archive_deadline_never_truncates_the_revision_window(monkeypatch):
+    earliest = LAST - timedelta(days=em.REFRESH_DAYS - 1)
+    old = date(2026, 10, 31)
+    monkeypatch.setattr(em, "ARCHIVE_SECONDS", 0)
+    monkeypatch.setattr(em, "_files", lambda month: {LAST: "file", earliest: "file"})
+    monkeypatch.setattr(em, "_get", lambda url: b"")
+    monkeypatch.setattr(em, "_parse", lambda raw, d: {2: d.day})
+    panel = em._panel(date(2026, 9, 1), LAST)
+    assert panel == {LAST: {2: LAST.day}, earliest: {2: earliest.day}, old: None}
+
+
+def test_archive_timeout_next_to_denial_still_surfaces_denial(monkeypatch):
+    old = date(2026, 10, 30)
+    files = {LAST: "new", old: "timeout", old - timedelta(days=1): "refusal"}
+    monkeypatch.setattr(em, "_files", lambda month: files)
+
+    def fetch(url):
+        if url == "timeout":
+            raise requests.Timeout()
+        if url == "refusal":
+            denied = requests.Response()
+            denied.status_code = 403
+            raise requests.HTTPError(response=denied)
+        return b""
+
+    monkeypatch.setattr(em, "_get", fetch)
+    monkeypatch.setattr(em, "_parse", lambda raw, d: {2: d.day})
+    with pytest.raises(requests.HTTPError):
+        em._panel(date(2026, 9, 1), LAST)
