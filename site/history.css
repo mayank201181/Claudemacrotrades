@@ -29,6 +29,12 @@
   color: var(--accent); background: var(--panel); font-weight: 650; box-shadow: 0 1px 3px #0002;
 }
 .hist-tools { min-height: 35px; }
+.hist-tools select[data-status] { width: auto; max-width: 46%; padding: 4px; font-size: 13px; min-height: 34px; }
+.hist [data-clock] { color: var(--muted); font-size: var(--tiny); }
+.hist-row [data-clock], .hist-row [data-clock] .hist-late { display: block; text-wrap: pretty; }
+.hist-row .hist-age { display: inline-block; }
+.hist-row [data-open]:disabled { opacity: 1; cursor: default; }
+.hist-row [data-open]:disabled strong { color: var(--muted); }
 .hist-list { border-block: 1px solid var(--line); }
 .hist-row { display: flex; align-items: center; gap: 5px; padding: 7px 1px; }
 .hist-row + .hist-row { border-top: 1px solid var(--line); }
@@ -42,7 +48,6 @@
 .hist-row small { display: block; }
 .hist-late:not(:empty) { color: var(--warn); font-size: 12px; font-weight: 600; }
 .hist-late:empty { display: none; }
-.hist-late:not(:empty) + .hist-late:not(:empty) { margin-left: 5px; }
 .hist-row [data-add] { width: 37px; font-size: 18px; }
 .hist [data-more] { width: 100%; margin: 8px 0; }
 .hist [data-basket] { background: var(--panel-2); padding: 6px 10px; border-radius: 7px; margin-top: 10px; }

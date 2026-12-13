@@ -18,11 +18,56 @@
     const start = preset === 'Max' ? first : datesBack(last, periods[preset]);
     return { from: start < first ? first : start, to: last };
   }
-  function lag(meta) {
+  // A session may have closed without its publication being due. The server
+  // supplies holiday-aware cutoffs and the applicable release lag at each one.
+  // Never subtract today's allowance from an earlier, already adjusted lag.
+  function timing(meta, now = Date.now()) {
     const next = meta.next || [];
-    const elapsed = next.filter(t => Date.parse(t) <= Date.now()).length;
-    const n = meta.stale + elapsed;
-    return n ? 'stale by ' + n + (elapsed && elapsed === next.length ? '+' : '') + (n === 1 ? ' day' : ' days') : '';
+    const elapsed = next.filter(t => Date.parse(t) <= now).length;
+    const floor = elapsed && elapsed === next.length ? '+' : '';
+    const failed = meta.status === 'failed' || meta.status === 'blocked' ||
+      (!!meta.cadence && meta.status === 'unavailable');
+    const issue = ({
+      failed:'update failed', blocked:'publisher blocked (HTTP 403)', mismatch:'source mismatch',
+      no_prints:'no prints', below_depth:'below print threshold',
+      unavailable:failed ? 'update failed · unavailable' : 'unavailable',
+    })[meta.status] || '';
+    const printed = meta.cadence === 'print';
+    const empty = !meta.last;
+    const dormant = empty && ['no_prints','below_depth'].includes(meta.status);
+    if (empty) return {
+      stamp:'', age:'', lagText:'', warning:issue || 'unavailable',
+      stale:false, hidden:dormant, failed, illiquid:false,
+    };
+    // During rollout a version-1 index may still have the old session counter.
+    if (!Number.isInteger(meta.raw_lag) || !Number.isInteger(meta.normal_lag) || !meta.cadence) {
+      const n = (meta.stale || 0) + elapsed;
+      const text = n ? 'stale by ' + n + floor + (n === 1 ? ' day' : ' days') : '';
+      return {
+        stamp:'as of ' + meta.last, age:'', lagText:text, warning:[text,issue].filter(Boolean).join(' · '),
+        stale:!!n, hidden:false, failed, illiquid:false,
+      };
+    }
+    const raw = meta.raw_lag + elapsed;
+    const allowed = elapsed ? meta.allowances?.[elapsed - 1] ?? meta.normal_lag : meta.normal_lag;
+    const archive = meta.cadence === 'archive';
+    const overdue = printed || archive ? 0 : Math.max(0, raw - allowed);
+    const illiquid = printed && raw > 60;
+    const sessions = n => n + floor + (n === 1 && !floor ? ' session' : ' sessions');
+    const period = ['weekly','monthly'].includes(meta.cadence) ? meta.cadence + ' · ' : '';
+    const normal = printed || archive ? '' : 'normal T+' + allowed;
+    const stamp = (printed ? 'last print ' : archive ? 'archive through ' : 'last ') +
+      meta.last + (normal ? ' (' + normal + ')' : '');
+    const age = archive ? '' : period + 'raw lag ' + sessions(raw);
+    const late = overdue ? 'stale by ' + overdue + floor + (overdue === 1 && !floor ? ' day' : ' days') :
+      illiquid ? 'illiquid' : '';
+    const warning = [late, issue, floor && 'refresh calendar'].filter(Boolean).join(' · ');
+    // The writer already includes the observation date and generic failed /
+    // mismatch notices. Preserve the additional distinctions on downloads.
+    const lagText = [printed ? 'last print' : archive ? 'archive' : normal, age, late,
+      !['failed','mismatch'].includes(meta.status) && issue].filter(Boolean).join(' · ');
+    return {stamp, age, warning, lagText, overdue, raw, allowed, illiquid,
+      stale:overdue > 0, hidden:illiquid, failed};
   }
   function sampleVol(values) {
     if (values.length < 2 || !values.every(Number.isFinite)) return null;
@@ -32,7 +77,9 @@
   const forward = m => m.id.startsWith('FWD_');
   const listed = m => !forward(m) ? m.unit !== 'pips' :
     /^FWD_[A-Z]{6}_(1W|2W|1M|3M|6M|1Y)_[TBO]$/.test(m.id) && m.sub_class === 'TRADED' &&
-    m.asset_class === 'FX' && m.unit === 'pips' && m.bar_type === 'close' && m.rows > 0 && !!m.sha256;
+    m.asset_class === 'FX' && m.unit === 'pips' && m.bar_type === 'close' &&
+    ((m.rows > 0 && !!m.sha256) || (m.rows === 0 && !!m.cadence &&
+      ['no_prints','below_depth','failed','blocked','unavailable'].includes(m.status)));
   const forwardLabel = m => m.id.endsWith('_B') ? 'Traded · BoE · discontinued' :
     m.id.endsWith('_O') ? 'Traded · CFETS official' : 'Traded · DTCC';
   const forwardTag = m => !forward(m) ? '' :
@@ -162,6 +209,7 @@
     }
     const regions = [...new Set(index.series.map(m => m.region).filter(Boolean))].sort();
     const filters = index.series.some(forward) ? [...classes, 'Forwards'] : classes;
+    const hasSchedule = index.series.some(m => m.cadence);
     let asset = 'All', show = 40, slot = 0, selected, page, rows, preset = '1Y', busy = false;
     host.innerHTML = `
       <header class="hist-head"><h1>Market history</h1>
@@ -183,6 +231,14 @@
           <div data-basket></div>
           <div class="hist-tools">
             <span data-total role="status"></span>
+            <select aria-label="History status" data-status ${hasSchedule ? '' : 'hidden'}>
+              <option value="default">Active</option>
+              <option value="all">All series</option>
+              <option value="stale">Stale</option>
+              <option value="failed">Failed updates</option>
+              <option value="illiquid">Illiquid</option>
+              <option value="sparse">No prints / below threshold</option>
+            </select>
             <button data-toggle hidden></button>
           </div>
           <div class="hist-list"></div>
@@ -192,27 +248,55 @@
       <div class="hist-error" role="alert" hidden></div>`;
     const query = $('input[type=search]'), region = $('select'), list = $('.hist-list'), view = $('.hist-view');
     const origins = $('[aria-label="Forward origin"]'), term = $('[aria-label="Forward tenor"]');
+    const status = $('[data-status]'), clocks = new Map();
     const error = message => {
       const node = $('.hist-error');
       node.hidden = !message;
       node.textContent = message;
     };
-    function badge(m) {
-      return `<span data-clock="${esc(m.id)}" class="hist-late">${lag(m)}</span>`;
+    function clockText(c) {
+      const age = c.age ? ` <span class="hist-age">${esc(c.age)}</span>` : '';
+      return esc(c.stamp) + age + (c.warning ? ` <span class="hist-late">${esc(c.warning)}</span>` : '');
+    }
+    function badge(m, row = false) {
+      const id = esc(m.id);
+      return `<span data-clock="${id}"${row ? ` id="hist-clock-${id}"` : ''}>${clockText(clocks.get(m.id) || timing(m))}</span>`;
     }
     function freshness() {
-      const stored = index.series.filter(valid);
-      const behind = stored.filter(m => lag(m)).length;
+      const now = Date.now();
+      let behind = 0, failed = 0, stored = 0, hidden = 0, changed = false;
+      for (const m of byId.values()) {
+        const c = timing(m,now), prev = clocks.get(m.id);
+        if (prev && (prev.hidden !== c.hidden || prev.stale !== c.stale)) changed = true;
+        clocks.set(m.id,c);
+        if (derived.has(m.id)) continue;
+        if (c.failed) failed++;
+        if (c.hidden) hidden++;
+        if (valid(m)) { stored++; if (c.stale) behind++; }
+      }
       const count = $('[data-health]');
-      count.textContent = stored.length + ' series · ' + behind + ' stale';
-      count.classList.toggle('warn', !!behind);
-      count.title = 'Index as of ' + index.asof + ' · ' + (index.series.length - stored.length) + ' unavailable';
+      count.textContent = stored + ' series · ' + behind + ' stale' + (failed ? ' · ' + failed + ' failed' : '');
+      count.classList.toggle('warn', !!behind || !!failed);
+      count.title = 'Index as of ' + index.asof + ' · ' + (index.series.length - stored) + ' unavailable';
+      status.options[0].textContent = hidden ? 'Active (' + hidden + ' hidden)' : 'Active';
+      status.title = 'Search includes illiquid and never-printed instruments. Failed updates include blocked publishers.';
+      if (changed) hits();
       host.querySelectorAll('[data-clock]').forEach(node => {
-        node.textContent = lag(byId.get(node.dataset.clock));
+        node.innerHTML = clockText(clocks.get(node.dataset.clock));
       });
     }
     const kind = m => m.bar_type === 'ohlc' ? 'OHLC' : 'close only';
-    const warning = m => m.status === 'mismatch' ? 'source mismatch' : m.status === 'failed' ? 'update failed' : '';
+    function included(meta, searching) {
+      const clock = clocks.get(meta.id);
+      switch (status.value) {
+        case 'all': return true;
+        case 'failed': return clock.failed;
+        case 'stale': return clock.stale;
+        case 'illiquid': return clock.illiquid;
+        case 'sparse': return !meta.rows && ['no_prints','below_depth'].includes(meta.status);
+        default: return searching || !clock.hidden;
+      }
+    }
     function addButton(m, compact) {
       const inBasket = basket.has(m.id);
       return `<button data-add="${esc(m.id)}" aria-pressed="${inBasket}" aria-label="${inBasket ? 'Remove' : 'Add'} ${esc(m.id)} ${inBasket ? 'from' : 'to'} basket">${compact ? (inBasket ? '✓' : '+') : (inBasket ? '✓ Basket' : '+ Basket')}</button>`;
@@ -221,7 +305,9 @@
       const forwardsOnly = asset === 'Forwards';
       $('.hist-fwd-filters').hidden = !forwardsOnly;
       const terms = query.value.trim().split(/\s+/).map(tidy);
+      const searching = terms.some(Boolean);
       const matches = searchable.filter(({meta, terms: tokens}) =>
+        included(meta, searching) &&
         (forwardsOnly ? forward(meta) && (!origins.value || meta.id.endsWith('_'+origins.value)) &&
           (!term.value || meta.id.split('_')[2] === term.value) : asset === 'All' || meta.asset_class === asset) &&
         (!region.value || meta.region === region.value) &&
@@ -235,13 +321,14 @@
       }
       host.querySelectorAll('[data-class]').forEach(b => b.setAttribute('aria-pressed', b.dataset.class === asset));
       $('[data-total]').textContent = matches.length + (matches.length === 1 ? ' match' : ' matches');
+      status.options[0].label = searching ? 'All matches' : status.options[0].textContent;
       list.innerHTML = matches.slice(0, show).map(({meta: m}) => {
         const id = esc(m.id), ok = valid(m);
         return `<div class="hist-row" data-selected="${selected?.meta === m}">
-          <button data-open="${id}" ${ok ? '' : 'disabled'} aria-label="Chart ${id}">
+          <button data-open="${id}" ${ok ? '' : 'disabled'} aria-label="${ok ? 'Chart ' : ''}${id}" aria-describedby="hist-clock-${id}">
             <span><strong>${id}</strong> ${forwardTag(m)} ${m.name === m.id ? '' : esc(m.name)}</span>
-            <small>${ok ? `since ${esc(m.first.slice(0, 4))} · ${kind(m)} · as of ${esc(m.last)}` : 'Unavailable · ' + esc(m.source)}</small>
-            ${ok ? badge(m) : ''}<span class="hist-late">${warning(m)}</span>
+            <small>${ok ? `since ${esc(m.first.slice(0, 4))} · ${kind(m)}` : esc(m.source)}</small>
+            ${badge(m, true)}
           </button>
           ${ok ? `<button data-table="${id}" aria-label="Table ${id}">Table</button>${addButton(m, true)}` : ''}
         </div>`;
@@ -309,7 +396,7 @@
           items.push({...selected});
         }
         const writer = await exportModule();
-        for (const item of items) item.lagText = lag(item.meta);
+        for (const item of items) item.lagText = timing(item.meta).lagText;
         if (!alive()) return;
         if (type === 'csv') writer.csv(items[0]);
         else writer.xlsx(items);
@@ -430,8 +517,8 @@
           <button data-chart>Chart ↗</button>
         </div>
         <div class="hist-caption">
-          <span>as of ${esc(m.last)} · ${kind(m)}</span>
-          ${badge(m)}<span class="hist-late">${warning(m)}</span>
+          <span>${kind(m)}</span>
+          ${badge(m)}
           ${provenance(m)}
         </div>
         ${forward(m) ? `<div class="hist-fwd-note">${forwardTag(m)} <span>Diff. = annualised implied yield differential.</span></div>` : ''}
@@ -463,7 +550,7 @@
     async function chart(item, version, service) {
       try {
         const api = await service;
-        if (alive() && version === slot) await api.open({...item, lagText: lag(item.meta)});
+        if (alive() && version === slot) await api.open({...item, lagText: timing(item.meta).lagText});
       } catch {
         if (alive() && version === slot) error('Chart unavailable. The table is still available.');
       }
@@ -509,7 +596,7 @@
     };
     host.onchange = e => {
       const input = e.target;
-      if (input === region || input === origins || input === term) filter();
+      if (input === region || input === origins || input === term || input === status) filter();
       else if (input.hasAttribute('data-from')) changeDate('from', input.value);
       else if (input.hasAttribute('data-to')) changeDate('to', input.value);
       else if (input.matches('.hist-pages select')) { page = Number(input.value); table(); }
@@ -536,10 +623,10 @@
       else if ('workbook' in k) download(b, 'workbook');
       else if ('refresh' in k) render(el, {esc, session, active});
     };
+    freshness();
     hits();
     drawBasket();
-    freshness();
     timer = setInterval(freshness, 60000);
   }
-  window.MacroDeskHistory = { render, unmount, clear };
+  window.MacroDeskHistory = { render, unmount, clear, timing };
 })();

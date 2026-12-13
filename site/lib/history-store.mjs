@@ -105,6 +105,30 @@ const strings = ('id name aliases asset_class sub_class region unit bar_type sou
   + 'convention calendar roll_note licence first last splice checked status sha256 expected prefix '
   + 'source_url source_note second_source_url second_source_note prefix_url prefix_note primary_first prefix_last').split(' ');
 const fields = [...strings,'rows','stale','bytes','next'];
+// The original index stays readable while the next job is rolling out.
+// Accept a complete release schedule only. Restrict counters to integers,
+// with one calendar allowance per future session and no series payloads.
+const timedFields = [...fields,'cadence','raw_lag','normal_lag','allowances'];
+const printFeeds = new Set(['DTCC FX ATM estimate','DTCC SDR 5Y median',
+  'DTCC public CFTC Part 43','DTCC CFTC FX forward prints']);
+const statusCodes = ['ok','failed','mismatch','unavailable'];
+function validateClock(item) {
+  const {cadence,raw_lag:raw,normal_lag:normal,allowances,next,status,source} = item;
+  check(exact(item,timedFields) && ['daily','weekly','monthly','print','archive'].includes(cadence));
+  const limit = {print:0,archive:0,daily:2,weekly:8,monthly:31}[cadence];
+  const allowed = n => nat(n) && n <= limit;
+  check(nat(raw) && raw <= 100000 && (item.rows || raw === 0) && allowed(normal)
+    && Array.isArray(allowances) && allowances.length === next.length
+    && allowances.every((n,i) => allowed(n) && (cadence === 'daily' ? n === normal :
+      n <= (i ? allowances[i-1] : normal) + 1)));
+  check((cadence === 'print') === printFeeds.has(source));
+  check((cadence === 'weekly') === (source === 'EIA'));
+  check((cadence === 'monthly') === (source === 'SNB'));
+  check(cadence !== 'archive' || (next.length === 0 && /^FWD_[A-Z]{6}_.*_B$/.test(item.id)));
+  check(item.stale === (['print','archive'].includes(cadence) ? 0 : Math.max(0,raw-normal)));
+  check(statusCodes.includes(status) || (status === 'blocked' && item.id === 'NZON')
+    || (cadence === 'print' && (status === 'below_depth' || (status === 'no_prints' && !item.rows))));
+}
 export function validateIndex(bytes) {
   const doc = unpack(bytes);
   check(exact(doc, ['version','asof','generated','run','stale_count','failed_count','total_bytes','series'])
@@ -112,16 +136,19 @@ export function validateIndex(bytes) {
     && [doc.stale_count,doc.failed_count,doc.total_bytes].every(nat)
     && Array.isArray(doc.series) && doc.series.length > 0);
   const ids = new Set();
+  const timed = Object.hasOwn(doc.series[0] ?? {}, 'cadence');
   for (const item of doc.series) {
-    check(exact(item, fields) && strings.every(k => typeof item[k] === 'string' && item[k].length <= 2048)
+    check(record(item) && strings.every(k => typeof item[k] === 'string' && item[k].length <= 2048)
       && isId(item.id) && !ids.has(item.id) && [item.rows,item.stale,item.bytes].every(nat)
-      && item.bytes <= LIMIT && ['ok','failed','mismatch','unavailable'].includes(item.status)
+      && item.bytes <= LIMIT
       && ['ohlc','close'].includes(item.bar_type)
       && [item.source_url,item.second_source_url,item.prefix_url].every(publicSource)
       && [item.primary_first,item.prefix_last].every(d => !d || day(d))
       && (item.expected === '' || day(item.expected))
       && Array.isArray(item.next) && item.next.length <= 15
       && item.next.every((t,i) => instant(t) && (!i || Date.parse(item.next[i-1]) < Date.parse(t))));
+    if (timed) validateClock(item);
+    else check(exact(item, fields) && statusCodes.includes(item.status));
     if (item.id.startsWith('FWD_')) check(forward(item.id) && item.sub_class === 'TRADED'
       && item.unit === 'pips' && item.source_url && item.bar_type === 'close');
     ids.add(item.id);
@@ -133,6 +160,10 @@ export function validateIndex(bytes) {
     }
   }
   check(doc.series.reduce((sum,x) => sum + x.bytes, 0) === doc.total_bytes);
+  if (timed) {
+    check(doc.stale_count === doc.series.filter(x => x.stale > 0).length);
+    check(doc.failed_count === doc.series.filter(x => ['blocked','failed','unavailable'].includes(x.status)).length);
+  }
   return doc;
 }
 

@@ -239,3 +239,33 @@ test('a forward needs an observed origin in the index and the series',()=>{
   const invalid = 'FWD_EURUSD_1W_UNRECOGNISED';
   assert.throws(()=>validateSeries(pack({...bars,id:invalid}),invalid),InvalidHistory);
 });
+
+test('old and new index clocks are validated independently and counts must agree', () => {
+  const {meta,row} = snapshot();
+  const check = (fields, counts={}) =>
+    validateIndex(pack({...meta,...counts,series:[{...row,...fields}]}));
+  const daily = {raw_lag:2, normal_lag:1, allowances:[1], cadence:'daily', stale:1};
+  const late = {stale_count:1};
+  check({});
+  check(daily, late);
+  check({...daily,source:'EIA',cadence:'weekly',normal_lag:2,allowances:[3],stale:0});
+  check({...daily,source:'SNB',cadence:'monthly',normal_lag:2,allowances:[1],stale:0});
+  const tape = {source:'DTCC FX ATM estimate',raw_lag:61,normal_lag:0,cadence:'print',allowances:[0]};
+  check(tape);
+  const empty = {...tape,raw_lag:0,status:'no_prints',first:'',last:'',splice:'',bytes:0,rows:0,sha256:''};
+  check(empty,{total_bytes:0});
+  check({...empty,status:'below_depth'},{total_bytes:0});
+  check({...daily,id:'NZON',status:'blocked'},{...late,failed_count:1});
+  for (const edit of [{...daily,allowances:[]},{...daily,allowances:[-1]},
+    {...daily,allowances:[1.5]}, {...daily,raw_lag:'2'}, {...daily,raw_lag:null},
+    {...daily,unexpected:[1]}, {...daily,normal_lag:3}, {...daily,cadence:'other'},
+    {...daily,status:'blocked'}, {...daily,status:'no_prints'}, {...daily,source:tape.source},
+    {...daily,cadence:'monthly'}, {...daily,cadence:'weekly'}, {...daily,cadence:'archive'}]) {
+    assert.throws(() => check(edit,late),InvalidHistory);
+  }
+  assert.throws(() => check({...tape,status:'no_prints'}),InvalidHistory);
+  assert.throws(() => check({...tape,source:'Generated'}),InvalidHistory);
+  assert.throws(() => check(daily),InvalidHistory);
+  assert.throws(() => check({...empty,status:'unavailable'},{total_bytes:0}),InvalidHistory);
+  assert.throws(() => check({raw_lag:0}),InvalidHistory);
+});

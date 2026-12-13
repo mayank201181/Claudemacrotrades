@@ -128,6 +128,7 @@
     }
     const lag = lagText ?? (meta.stale ? 'stale by ' + meta.stale + ' days' : '');
     const warning = meta.status === 'mismatch' ? 'source mismatch' : meta.status === 'failed' ? 'update failed' : '';
+    const clock = window.MacroDeskHistory?.timing?.(meta);
     const prefix = meta.bar_type === 'close' ? (meta.prefix || 'Prior source') : 'Close only';
     const last = meta.last || data.d.at(-1);
     const primary = meta.primary_first || (meta.prefix_last ? '' : data.d[0]);
@@ -142,7 +143,7 @@
       meta.second_source_url || 'None',
       join(meta.convention,forward && data.method),
       meta.unit, meta.splice ? prefix + ' before ' + meta.splice : 'None', meta.roll_note || 'None',
-      join(last,lag,warning)
+      clock && meta.cadence ? join(clock.stamp,clock.age,clock.warning) : join(last,lag,warning)
     ];
     return {meta,notes,headers,rows};
   }
