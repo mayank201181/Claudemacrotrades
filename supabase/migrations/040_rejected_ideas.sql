@@ -136,15 +136,23 @@ create or replace function dash.parse_neon_rejected(p_gmail_id text) returns int
 language plpgsql security definer set search_path = dash, public as $$
 declare
   fd date;
+  ts timestamptz;
   s  text;
   r  record;
   a  text[];
   k  int := 0;
 begin
-  select d, (select string_agg(coalesce(e->>'html', ''), E'\n') from jsonb_array_elements(sections) e)
-    into fd, s
+  select d, sent_at, (select string_agg(coalesce(e->>'html', ''), E'\n') from jsonb_array_elements(sections) e)
+    into fd, ts, s
   from dash.feeds where gmail_id = p_gmail_id and family = 'takeaways' and source = 'neon';
   if fd is null then
+    return 0;
+  end if;
+  -- only the newest Neon edition of the day writes that day's rows: an older copy never replaces a newer one
+  if exists (select 1 from dash.feeds f
+             where f.family = 'takeaways' and f.source = 'neon' and f.d = fd and f.gmail_id <> p_gmail_id
+               and (f.sent_at > ts or (f.sent_at = ts and f.gmail_id > p_gmail_id) or (ts is null and f.sent_at is not null))
+               and f.sections::text ~ 'REJECTED\s*\|') then
     return 0;
   end if;
   if s is null or s !~ 'REJECTED\s*\|' then
@@ -212,8 +220,8 @@ revoke all on dash.rejected_ideas_fable, dash.rejected_ideas_opus, dash.rejected
 
 -- Backfill every stored edition.
 select sum(dash.parse_tested(model, d)) as lines_parsed from dash.digests;
-select coalesce(sum(dash.parse_neon_rejected(gmail_id)), 0) as neon_lines from dash.feeds
-  where family = 'takeaways' and source = 'neon';
+select coalesce(sum(dash.parse_neon_rejected(gmail_id)), 0) as neon_lines
+from (select gmail_id from dash.feeds where family = 'takeaways' and source = 'neon' order by sent_at nulls first) f;
 
 -- Read-back: expect rows for fable and opus (rejected counts in the hundreds); gemini appears from 14 Dec.
 select model, outcome, count(*) as n, min(d) as first_day, max(d) as last_day
