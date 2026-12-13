@@ -25,7 +25,8 @@ from hybrid import fx_sources, market_sources as market, ny_fx, official_yields,
 from technicals import data, feeds, swap_feed, yield_feed
 from technicals.chart_archive import native_rows, private_dir
 from vol import cboe, source_bars
-from .investing import NoObservations, WindowQueue
+from .investing import WindowQueue
+from .replacements import local_comparisons
 
 DAY = timedelta(days=1)
 H10 = fx_sources.H10 | fx_sources.H10_EXTRA
@@ -361,6 +362,8 @@ def _load(ctx, spec, feed, symbol, start, end, *, warnings=None):
     if feed == "yahoo":
         return _yahoo_daily(symbol, start, end, ctx.now)[0]
     if feed == "investing":
+        if spec["feed"] == feed or spec.get("second_feed") != feed or not local_comparisons():
+            raise ValueError("Restricted source is local comparison only")
         return _investing(spec, symbol, start, end, ctx.investing)
     if feed == "cboe":
         return _cboe(symbol)
@@ -414,9 +417,19 @@ def fetch(ctx, spec, start, end):
     """Return ascending, dated rows. Decouple missing optional feeds from primary failures."""
     lo, hi = date.fromisoformat(start), date.fromisoformat(end)
     sym, feed, ticker = spec["id"], spec["feed"], spec["symbol"]
+    if feed in {"investing", "source_blocked"}:
+        raise ValueError("No active primary for this instrument")
     if spec.get("extension"):
         from .extensions import adapter
-        return adapter(spec["extension"]).fetch(ctx, spec, start, end)
+        batch = adapter(spec["extension"]).fetch(ctx, spec, start, end)
+        if spec.get("second_feed") == "investing":
+            # Local audit only. Never supply missing dates, rolls or a prefix.
+            try:
+                first = date.fromisoformat(batch["primary"][0][0])
+                batch["secondary"] = _load(ctx, spec, "investing", spec["second_symbol"], first, hi)
+            except Exception:
+                batch["warnings"].append("second_unavailable")
+        return batch
     warnings, rolls, second, prefix = [], [], [], []
     if feed == "yahoo" and ticker.endswith("=F"):
         primary, meta = _yahoo_daily(ticker, lo, hi, ctx.now)
@@ -428,8 +441,6 @@ def fetch(ctx, spec, start, end):
         primary = _load(ctx, spec, feed, ticker, lo, hi, warnings=warnings)
     primary = [r for r in primary if start <= r[0] <= end]
     if not primary:
-        if feed == "investing":
-            raise NoObservations("No eligible primary observations")
         raise ValueError("No eligible primary observations")
     if feed in {"dtcc", "sdr"}:
         warnings.extend(ctx.tape_warnings[feed])

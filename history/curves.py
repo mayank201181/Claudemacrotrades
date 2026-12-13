@@ -7,7 +7,6 @@ from collections import defaultdict
 import csv
 from datetime import date, datetime
 from io import BytesIO
-import json
 import math
 import re
 from zipfile import ZipFile
@@ -133,7 +132,7 @@ def _publisher(cc, t, kind):
     if cc == "MY":
         return "Bank Negara Malaysia", "MGS "+str(t)+(" YEAR" if t == 1 else " YEARS"), url, "Daily indicative government yield. Filter MGS by tenor."
     if cc == "CN":
-        return "ChinaBond", f"{t}Yr", url, "Chinese government spot benchmark, latest domestic closing curve."
+        return "ChinaBond", f"{t}Yr", url, "MOF-China Government Bond Yield Curve. Interpolated YTM near 17:30 Beijing. Select maturity and date range."
     if cc == "SG":
         return "MAS", f"{t}-Year", url, "SGS daily benchmark issue table. Use the Yield column."
     raise ValueError("Unknown official curve")
@@ -254,12 +253,15 @@ def _domestic(ctx, s, cc, t, start, end):
     if cc == "AU":
         return _rba(ctx, t, start)
     if cc == "SE":
-        path = SE.rsplit("/", 1)[0] + f"/Observations/{code}/{max(start, '1900-01-01')}/{end}"
-        return {r["date"]: r["value"] for r in json.loads(_get(ctx, path)) if _number(r.get("value"))}
+        from .country_feed import closes
+        return {r[0]: r[4] for r in closes(s, max(start, "1900-01-01"), end)}
     if cc == "EU":
         path = "https://data-api.ecb.europa.eu/service/data/YC/" + code + "?startPeriod=2004&format=csvdata"
         rows = csv.DictReader(_get(ctx, path).decode("utf-8-sig").splitlines())
         return {r["TIME_PERIOD"]: r["OBS_VALUE"] for r in rows if _number(r.get("OBS_VALUE"))}
+    if cc == "CN":
+        from .chinabond_history import read
+        return read(ctx, code, start, end)
     body = _get(ctx, url)
     if cc == "HU":
         return ctx.once(("curve-birs",), lambda: _birs(body))[t]
@@ -267,8 +269,6 @@ def _domestic(ctx, s, cc, t, start, end):
         return dict(markets.parse(body, {"params": dict(kind="valet", col=code)}))
     if cc == "CH":
         return dict(markets.parse(body, {"params": dict(kind="snb", col=code)}))
-    if cc == "CN":
-        return dict(markets.parse(body, {"params": dict(kind="cncurve", col=code)}))
     if cc == "SG":
         labels = next(r for r in markets.table_rows(body.decode()) if "6-Mth" in r and "2-Year" in r)
         return dict(markets.parse(body, {"params": dict(kind="mas", col=labels.index(code)-labels.index("6-Mth"))}))
@@ -292,6 +292,10 @@ def _domestic(ctx, s, cc, t, start, end):
 
 
 def _read(ctx, s, source, code, cc, years, start, end):
+    if source == "Sveriges Riksbank" and cc == "NO" and code == "NOGVB10Y":
+        from .country_feed import closes
+        quotes = closes({"symbol": code, "unit": "%"}, max(start, "1980-01-01"), end)
+        return {r[0]: r[4] for r in quotes}
     if source == "AsianBondsOnline":
         import xml.etree.ElementTree as ET
         root = ET.fromstring(_get(ctx, _adb(cc)))
@@ -318,12 +322,18 @@ def fetch(ctx, spec, start, end):
     primary = collect(spec["source"], spec["symbol"], start)
     if not primary:
         raise ValueError("No dated curve observations")
-    other, warnings = [], []
+    other, prefix, warnings = [], [], []
     if spec["second"]:
         try:
-            other = collect(spec["second"], spec["second_symbol"], start if spec["prefix"] else primary[0][0])
+            if spec.get("hk_reference"):
+                from .asia_benchmarks import hk_reference
+                other, prefix, warnings = hk_reference(ctx, spec, start, end, primary)
+            else:
+                other = collect(spec["second"], spec["second_symbol"], start if spec["prefix"] else primary[0][0])
+                if spec["prefix"]:
+                    prefix = other
             if not other:
                 warnings.append("no_second_observations")
         except Exception:
             warnings.append("second_unavailable")
-    return dict(primary=primary, secondary=other, prefix=other if spec["prefix"] else [], rolls=[], warnings=warnings)
+    return dict(primary=primary, secondary=other, prefix=prefix, rolls=[], warnings=warnings)

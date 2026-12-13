@@ -6,6 +6,7 @@ import pytest
 
 from history.diagnostics import PUBLISHERS, failure_code, render_summary, write_summary
 from history.extensions import universe
+from history.catalog import universe as historical_records
 from history.run import refresh
 from history.store import unpack
 
@@ -87,7 +88,7 @@ def test_workflow_summary_survives_outage_and_preserves_health(monkeypatch, tmp_
                 self.receipt = unpack(payload)
 
     store = Store()
-    specs = [s for s in universe() if s["source"] == "Investing.com"][:3]
+    specs = [s for s in historical_records() if s["source"] == "Investing.com"][:3]
     path = tmp_path / "summary"
     monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(path))
 
@@ -152,7 +153,7 @@ def test_provider_denials_count_only_fetch_failures_as_blocked():
 
 
 def test_investing_incident_count_is_separate_from_other_primaries():
-    specs = [s for s in universe() if s["feed"] == "investing"]
+    specs = [s for s in historical_records() if s["feed"] == "investing"]
     results = [{} if s["asset_class"] == "Rates" and s["sub_class"] == "Government"
                else {"failure":"private", "phase":"fetch"} for s in specs]
     rows = [dict(status="failed" if audit else "ok") for audit in results]

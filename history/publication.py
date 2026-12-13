@@ -11,7 +11,7 @@ from scripts.freshness import is_session, lag, prior_close
 DAY = timedelta(days=1)
 PRINT_SOURCES = frozenset({
     "DTCC FX ATM estimate", "DTCC public CFTC Part 43",
-    "DTCC SDR 5Y median", "DTCC CFTC FX forward prints",
+    "DTCC SDR 5Y median", "DTCC CFTC FX forward prints", "Taipei Exchange (TPEx)",
 })
 NEXT_SESSION = frozenset({
     "AsianBondsOnline", "Bank Negara Malaysia", "BNM", "Bank of Canada",
@@ -34,8 +34,10 @@ def policy(item):
         return "print", 0
     if key.startswith("FWD_") and key.endswith("_B"):
         return "archive", 0
-    if source == "SNB":
+    if source in {"SNB", "Bank of Italy"}:
         return "monthly", 0
+    if source == "Sveriges Riksbank" and key in {"FR5Y", "FR10Y", "UK5Y", "UK10Y"}:
+        return "daily", 1
     if source == "EIA":
         return "weekly", 0
     if source == "Bank of England via FRED" or (source == "RBA" and key.startswith("CRV_AU_GOV_")):
@@ -59,8 +61,10 @@ def allowance(calendar, session, cadence, normal):
         # SNB rendeiduebd contains daily observations in monthly batches.
         # First Swiss banking day, through the previous Swiss market close.
         first = session.replace(day=1)
-        release = first
-        while not is_session("CHF", release):
+        # BDS daily BTP observations are published in a monthly batch
+        # around the 15th. Use the first Italian session on/after the 15th.
+        release = first.replace(day=15) if calendar == "IT" else first
+        while not is_session("IT" if calendar == "IT" else "CHF", release):
             release += DAY
         if session < release:
             first = (first - DAY).replace(day=1)

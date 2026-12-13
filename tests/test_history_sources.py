@@ -92,7 +92,14 @@ def test_yield_bps_and_secondary_failure(monkeypatch, specs):
         raise OSError("fixture outage")
     monkeypatch.setattr(sources.yield_feed, "_load_window", observations)
     monkeypatch.setattr(sources.market, "_fred", unavailable)
-    got = sources.fetch(ctx, spec, "2026-01-03", day)
+    # Exercise the historic parser with a fixture. Production rejects it as a primary.
+    read = sources._load
+    def load(ctx, spec, feed, sym, lo, hi, **kwargs):
+        if feed == "fixture":
+            return sources._investing(spec, sym, lo, hi, ctx.investing)
+        return read(ctx, spec, feed, sym, lo, hi, **kwargs)
+    monkeypatch.setattr(sources, "_load", load)
+    got = sources.fetch(ctx, dict(spec, feed="fixture"), "2026-01-03", day)
     assert len(got["primary"]) == 1 and got["primary"][0][4] == 100
     assert got["secondary"] == [] and "second_unavailable" in got["warnings"]
     assert engine.merge(spec, None, got, day)[0]["checked"] == ""

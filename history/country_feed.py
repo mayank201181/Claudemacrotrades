@@ -9,15 +9,35 @@ import json
 import math
 import re
 import time
+import threading
 from urllib.error import HTTPError
 from urllib.parse import urlsplit
 
 from hybrid import transport
 from .blocked import SourceBlocked
 
-# SWEA Series for the API, group 7, Swedish government bonds.
+# SWEA group 7 (domestic), and groups 99 and 100 (international bonds).
 # https://www.riksbank.se/en-gb/statistics/interest-rates-and-exchange-rates/retrieving-interest-rates-and-exchange-rates-via-api/series-for-the-api/
 SWEA = "https://api.riksbank.se/swea/v1/Observations/"
+
+
+class SweaTransport(transport.Transport):
+    """One five-per-minute budget for all History calls to SWEA, including retries."""
+
+    def __init__(self, **options):
+        super().__init__(**options)
+        self.pace = threading.Lock()
+
+    def slot(self, group):
+        if group != "api.riksbank.se":
+            raise ValueError("Unexpected SWEA host")
+        with self.pace:
+            super().slot(group)
+            with self.lock:
+                self.next[group] = max(self.next.get(group, 0), self.clock() + 12.2)
+
+
+SWEA_CLIENT = SweaTransport()
 CODES = {
     "Australia": "AU", "Brazil": "BR", "Canada": "CA", "China": "CN",
     "Euro area": "EU", "Germany": "DE", "India": "IN", "Indonesia": "ID",
@@ -56,8 +76,9 @@ def _body(key):
 
 
 def _points(symbol, start, end):
-    if re.fullmatch(r"SEGVB(?:2|5|10)YC", symbol):
-        body = transport.get_bytes(SWEA + symbol + "/" + start + "/" + end, timeout=25)
+    if re.fullmatch(r"SEGVB(?:2|5|7|10)YC|(?:GB|FR|DE)GVB(?:5|10)Y|NOGVB10Y", symbol):
+        body = SWEA_CLIENT.fetch(SWEA + symbol + "/" + start + "/" + end, timeout=40,
+                                 headers={"User-Agent": "MacroDesk/1.0"})
         return [(r["date"], float(r["value"])) for r in json.loads(body) if r.get("value") is not None]
 
     from countries import fetch_all

@@ -1,0 +1,148 @@
+"""A64. Synthetic TPEx layout only, with no reports or market history in Git."""
+import json
+from contextlib import contextmanager
+from datetime import date, timedelta
+from types import SimpleNamespace
+
+import pytest
+import requests
+
+from history import catalog, em_benchmarks as em, sources
+from history.feed_tapes import NoPrints
+
+
+LAST = date(2026, 12, 11)
+LABEL = LAST.strftime("%Y/%m/%d")
+EARLIER = (LAST - timedelta(days=1)).strftime("%Y/%m/%d")
+
+
+def routed():
+    return [{**spec, **override} for spec in catalog.universe()
+            if (override := em.route(spec["id"]))]
+
+
+def test_legacy_maturities_are_disjoint_from_gaps():
+    rows = routed()
+    assert {s["id"] for s in rows} == {"TW2Y", "TW5Y", "TW10Y", "TW30Y"}
+    for s in rows:
+        assert s["calendar"] == "TWD" and s["unit"] == "bp" and s["bar_type"] == "close"
+        assert s["source_url"] == em.PAGE and s["symbol"] == "BDdys100:" + s["id"][2:]
+    assert len(em.BLOCKED) == 14 and all(em.BLOCKED.values())
+    assert all(em.route(k) is None for k in (*em.BLOCKED, "TW20Y", "MX2Y", "TWD5Y"))
+
+
+@pytest.fixture()
+def panel(monkeypatch):
+    # Noon reference, stale carried yield and actual average differ deliberately.
+    data = {3: ["Year", "Bond", "Average Yield(%)", "", "", "", "", "",
+                "Trading Value (NTD$)", "Last Trading Date"]}
+    for i, year in enumerate((2, 5, 10, 20, 30), 4):
+        data[i] = [year, f"A0000{i}", i / 4, None, None, None, i, None,
+                   0 if i == 5 else 1, EARLIER if i == 5 else LABEL]
+    sheet = SimpleNamespace(row_values=data.__getitem__, cell_value=lambda i, j: "日期 Date：" + LABEL)
+
+    @contextmanager
+    def workbook(**kwargs):
+        yield SimpleNamespace(sheet_by_name={"BDdys100": sheet}.__getitem__)
+
+    monkeypatch.setattr(em.xlrd, "open_workbook", workbook)
+    return data
+
+
+def test_actual_traded_yield_only_and_bp_once(panel):
+    result = em._parse(b"", LAST)
+    assert 5 not in result
+    assert result[2] == panel[4][2] * 100
+    assert result[10] != panel[6][6] * 100
+    with pytest.raises(ValueError, match="identity"):
+        em._parse(b"", LAST - timedelta(days=1))
+
+
+@pytest.mark.parametrize("row,col,value", [
+    (3, 2, "Average Price"), (4, 0, 5), (4, 2, float("nan")), (4, 9, EARLIER),
+    (4, 1, "corporate"), (4, 8, -1),
+])
+def test_wrong_units_duplicate_maturity_or_stale_dated_trade_rejected(panel, row, col, value):
+    panel[row][col] = value
+    with pytest.raises(ValueError):
+        em._parse(b"", LAST)
+
+
+def test_listing_binds_report_month_and_file(monkeypatch):
+    path = f"/storage/bond_zone/tradeinfo/govbond/{LAST:%Y/%Y%m}/BDdys100.{LAST:%Y%m%d}-E.xls"
+    entry = [LABEL, path]
+    body = {"date": "20261231", "stat": "ok", "tables": [{
+        "fields": ["Date", "Daily Benchmarks Yield Download (XLS)"], "data": [entry]}]}
+    monkeypatch.setattr(em, "_get", lambda url: json.dumps(body).encode())
+    month = LAST.replace(day=1)
+    assert em._files(month) == {LAST: em.HOST + path}
+    for bad in ("https://example.org/report.xls", path.replace("BDdys100", "BDdys020"),
+                path.replace("20261211", "20261210")):
+        entry[1] = bad
+        with pytest.raises(ValueError, match="listing"):
+            em._files(month)
+
+
+def test_one_panel_per_run_no_print_distinct_from_failed_fetch(monkeypatch):
+    calls = []
+    def quiet(first, last):
+        calls.append((first, last))
+        return {last: {}}
+    monkeypatch.setattr(em, "_panel", quiet)
+    for full, days in ((True, 183), (False, 35)):
+        first = "1800-01-01" if full else str(LAST - timedelta(days=100))
+        ctx = sources.Context([], first, str(LAST), full)
+        for spec in routed():
+            with pytest.raises(NoPrints):
+                em.fetch(ctx, spec, first, str(LAST))
+        assert calls[-1] == (LAST - timedelta(days=days-1), LAST)
+    assert len(calls) == 2
+
+    def offline(first, last):
+        raise requests.Timeout()
+    monkeypatch.setattr(em, "_panel", offline)
+    with pytest.raises(requests.Timeout):
+        em.fetch(sources.Context([], first, str(LAST), False), routed()[0], first, str(LAST))
+
+
+def test_absent_newest_report_fails_closed(monkeypatch):
+    monkeypatch.setattr(em, "_files", lambda month: {LAST-timedelta(days=1): "file"})
+    with pytest.raises(ValueError, match="Latest"):
+        em._panel(LAST-timedelta(days=1), LAST)
+
+
+def test_shared_files_filter_dates_and_remain_close_only(monkeypatch):
+    days = [LAST - timedelta(days=n) for n in (2, 1, 0)]
+    monkeypatch.setattr(em, "_files", lambda month: {d: str(d) for d in days})
+    fetched = []
+    monkeypatch.setattr(em, "_get", lambda url: fetched.append(url))
+    monkeypatch.setattr(em, "_parse", lambda raw, d: {term: d.day + term for term in em.TERMS.values()})
+    ctx = sources.Context([], str(days[1]), str(LAST), False)
+    for spec in routed():
+        rows = em.fetch(ctx, spec, str(days[1]), str(LAST))["primary"]
+        assert rows == [[str(d), None, None, None, d.day + em.TERMS[spec["id"]]] for d in days[1:]]
+    assert sorted(fetched) == [str(d) for d in days]
+
+
+def test_revisions_require_complete_input_but_old_download_gap_is_reported(monkeypatch):
+    first = LAST - timedelta(days=50)
+    spec = routed()[0]
+    monkeypatch.setattr(em, "_files", lambda month: {first: "archive", LAST: "recent"})
+    def download(url):
+        if url == "archive":
+            raise requests.Timeout()
+        return b"fixture"
+    monkeypatch.setattr(em, "_get", download)
+    monkeypatch.setattr(em, "_parse", lambda raw, d: {em.TERMS[spec["id"]]: d.day})
+    def fetch():
+        ctx = sources.Context([], str(first), str(LAST), True)
+        return em.fetch(ctx, spec, str(first), str(LAST))
+    packet = fetch()
+    assert packet["primary"][0][0] == str(LAST)
+    assert str(first) in packet["warnings"][0]
+    monkeypatch.setattr(em, "_parse", lambda raw, d: {})
+    with pytest.raises(ValueError, match="Incomplete TPEx"):
+        fetch()
+    first = LAST - timedelta(days=10)
+    with pytest.raises(requests.Timeout):
+        fetch()
