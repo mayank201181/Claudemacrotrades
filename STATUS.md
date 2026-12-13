@@ -1756,7 +1756,7 @@ a compliance view). Details in `docs/history.md`.
     and others; list in `health.json`); the repair run replaces them with other official sources over the coming days.
     Repair run 13 Dec 17:37 SGT: the watchdog's schedule never fired after #391 (last check 09:10 SGT, only push and
     dispatch runs); one run dispatched by hand (17:38 SGT, health.json fresh), cron rewritten to `23,53 * * * *` so
-    GitHub registers it again. Next repair run checks that scheduled runs appear. All tabs and Supabase feeds current.
+    GitHub registers it again; the :53 slot still did not fire, so the check now also starts after each scheduled run of the six data jobs (`workflow_run`; jobs it dispatches itself start nothing, so no loop). Next repair run checks that scheduled runs appear. All tabs and Supabase feeds current.
 
 63. **Peter Brandt Factor trade study (13 Dec 2026; owner's ask, thread on Brandt's trades).** Done in-house, not by
     Astra. Source: the Factor site's media archive (2,057 PDFs, 2016 to Dec 2026, readable without login; the owner
