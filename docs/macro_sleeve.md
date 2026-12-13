@@ -93,6 +93,13 @@ fundamentals base, and see how they do. He said "go for all eight" to the design
   (entry - stop), which flips a short's sign (the denominator is negative for a short). It now divides by
   abs(entry - stop); a short at 100, stop 110, close 95 marks +0.50R. Task re-created as
   `trig_01K5vJhfwCsYykiDwAnEWSgb`; the previous one is off.
+- **13 Dec 2026 (his yes): market entries fill at the first-hour close.** A pending card with no limit now fills at
+  the close of its proxy's first complete hourly bar in the first session on or after its open date (`dash-mark`,
+  `sleeveMarketFill` in `_shared/sleeve.ts`); over half the stop distance used from REF = VOID, which migration 041
+  keeps terminal against later weekly files. The card's META entry is written as words ("Mon 21 Dec first-hour
+  close"), which is how the marker tells it from a limit. Cards without a Yahoo proxy (JGB10Y, UST2Y, EUR10Y_AAA)
+  still fill on the Monday daily close in the Sunday run. Task re-created as `trig_01LsdNsJjmWpt5suuvUkhJBC`;
+  `trig_01K5vJhfwCsYykiDwAnEWSgb` and a mis-escaped first copy `trig_01V8pFTYf8VzWUpNW5E9dr3y` are off.
 
 ## Files
 
