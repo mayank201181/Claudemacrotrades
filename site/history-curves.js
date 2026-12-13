@@ -85,14 +85,14 @@
     const lag = x => (x.meta.stale || 0) + x.data.d.length - 1 - x.lookup.get(last);
     const slowest = required.reduce((a,b) => lag(a) > lag(b) ? a : b);
     const issues = required.map(x => x.meta.status);
-    const notes = required.map(({meta:m}) => [m.id,m.source,m.source_url,
+    const notes = required.map(({meta:m}) => [m.id,m.source,m.source_url,m.second,m.second_source_url,
       m.prefix_last && (m.prefix + ' through ' + m.prefix_last + ' ' + (m.prefix_url || ''))].filter(Boolean).join(' · '));
     return {
       meta:{
         id, name:base.market + ' ' + base.family + ' ' + name + (name === '2s5s10s' ? ' fly' : ''),
         asset_class:'Rates', sub_class:'Curve spread', region:base.meta.region, aliases:name,
-        calendar:base.meta.calendar, unit:'bp', bar_type:'close', source:'Stored tenor closes',
-        source_note:notes.join(' / '), source_url:'', symbol:formula,
+        calendar:base.meta.calendar, unit:'bp', bar_type:'close', source:'Stored closes · ' + required[0].meta.source,
+        source_note:notes.join(' / '), source_url:required[0].meta.source_url, symbol:formula,
         convention:formula + ' in bp. Only dates observed on every leg.', licence:'Internal use only.',
         first:d[0], primary_first:d[0], last, rows:d.length, checked:'', second:'', splice:'', prefix:'',
         roll_note:'', stale:lag(slowest), next:slowest.meta.next || [],
@@ -364,9 +364,11 @@
       } catch { issue.textContent = 'Could not prepare workbook.'; }
     };
     $('[data-curve-csv]').onclick = () => {
-      const records = [['Tenor','Instrument',...columns.map(c => c.label + ' ' + (c.day || 'unavailable') + ' (%)'),'Source','Unit','Splice','Roll','As of','Source URL']];
+      const records = [['Tenor','Instrument',...columns.map(c => c.label + ' ' + (c.day || 'unavailable') + ' (%)'),'Source','Unit','Splice','Roll','As of','Source URL',
+        'Source locator','Second source','Second URL','Earlier source','Earlier URL','Earlier through','Primary since']];
       legs.forEach(({tenor,meta:m},i) => records.push([tenor,m.id,...columns.map(c =>
-        c.values[i] == null ? '' : c.values[i]/100),m.source,'%',m.splice,m.roll_note,m.last,m.source_url]));
+        c.values[i] == null ? '' : c.values[i]/100),m.source,'%',m.splice,m.roll_note,m.last,m.source_url,
+        m.source_note,m.second,m.second_source_url,m.prefix,m.prefix_url,m.prefix_last,m.primary_first]));
       const cell = v => typeof v === 'number' ? String(v) : '"' +
         String(v ?? '').replace(/[\r\n\t]+/g,' ').replace(/^\s*[=+@-]/, "'$&").replace(/"/g,'""') + '"';
       const csv = records.map(row => row.map(cell).join(',')).join('\r\n');

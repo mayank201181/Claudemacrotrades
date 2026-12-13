@@ -23,7 +23,7 @@ function setup(t) {
   const $ = s => w.document.querySelector(s);
   const days = ['1995-02-28','1999-02-26','1999-11-29','2000-01-28','2000-02-28','2000-02-29'];
   const make = (id, unit='%', sub_class='Government curve') => ({
-    id,unit,sub_class,asset_class:'Rates',first:days[0],last:days.at(-1),rows:days.length,source:'Fixture',status:'ok',
+    id,unit,sub_class,asset_class:'Rates',first:days[0],last:days.at(-1),rows:days.length,source:'Fixture',source_url:'https://example.org/' + id,status:'ok',
   });
   const universe = [2,5,10,30].map(n => make('CRV_US_GOV_'+n+'Y',n === 2 ? 'bp' : '%'));
   universe.push(make('US2Y','bp','Government'),make('CRV_US_SWAP_2Y'),make('CRV_US_SWAP_10Y'),make('USD5YSOFR','bp','Swap'),
@@ -70,6 +70,8 @@ for (const [key, expected] of [['2s10s',96],['5s30s',875],['2s5s10s',-54]]) {
     $('[data-shape="'+key+'"]').click();
     const {meta,data} = shown[0];
     assert.equal(meta.unit,'bp');
+    assert.ok(meta.source_url.startsWith('https://example.org/'));
+    assert.ok(meta.source_note.includes('https://example.org/'));
     assert.equal(data.id,meta.id);
     assert.ok(data.o.every(x => x === null));
     assert.ok(data.c.every(x => x === expected));
