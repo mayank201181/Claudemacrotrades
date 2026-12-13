@@ -7,9 +7,10 @@
 # safety check can block: the dispatch here uses GITHUB_TOKEN and needs no Claude run.
 name: Desk health
 on:
+  # 13 Dec 2026: the two separate slots merged in #391 never fired once in 8.5 h (other workflows' schedules did),
+  # so the schedule was rewritten to make GitHub register it again. Slots stay off the hour.
   schedule:
-    - cron: '23 * * * *'
-    - cron: '53 * * * *'
+    - cron: '23,53 * * * *'
   push:
     branches: [main]
     paths: ['scripts/desk_health.py', '.github/workflows/desk-health.yml']
