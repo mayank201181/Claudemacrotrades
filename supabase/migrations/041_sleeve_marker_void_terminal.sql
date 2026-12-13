@@ -69,5 +69,5 @@ end $$;
 revoke all on function public.dash_sleeve_upsert(text, jsonb) from public;
 grant execute on function public.dash_sleeve_upsert(text, jsonb) to anon, authenticated;
 
--- Check: one row, sleeve_fn 1, marker_guard true.
-select count(*) as sleeve_fn, bool_and(prosrc like '%marker_fills_kept%') as marker_guard from pg_proc where proname = 'dash_sleeve_upsert';
+-- Check: one row, sleeve_fn 1, void_guard true.
+select count(*) as sleeve_fn, bool_and(prosrc like '%v_void%') as void_guard from pg_proc where proname = 'dash_sleeve_upsert';
