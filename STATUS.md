@@ -1826,6 +1826,18 @@ a compliance view). Details in `docs/history.md`.
     edited, so it is off and `trig_01Xuj5vDLRhpSABBTJZLtZUK` replaces it (06:07 SGT, PR #426). LIVE TEST 14 Dec 07:21
     SGT (one-off run of the same prompt): push not blocked, marker run 49178222818 dispatched desk-jobs-trigger on main
     (run 49178230262) and deleted the branch; the run's thread resolved itself with no message. CHECK Tue 15 Dec 06:07 SGT run.
+69. **Input duplication audit across the five Takeaways (14 Dec 2026; owner's ask, thread "Streamline Takeaways data
+    collection"). READ-ONLY, nothing changed.** Full map: project files `input_audit/duplication_audit_14dec2026.md`.
+    Daily closes are fetched about 18 ways (10 repo scripts, `dash-trend`/`dash-mark`, Pipeline Neon yfinance/FRED/ICE,
+    Gemini Marker via Google Finance, the Gemini YouTube and Podcast digests' tape steps, two Gemini USD pulses, GAID);
+    UST curve 7, CB rates 5, release calendar 7, CFTC 8, DTCC 3, USD drivers 5. The editions do not see the same inputs:
+    Carbon and Neon read none of Exa, Bloomberg, GDELT, odds, study leads, desk pack or Gemini's own GFEED/GAID/AI feeds
+    (Neon not even the market pack); the Claude books read none of Gemini's state files. 28 active Gemini scheduled tasks
+    (14 Dec), incl. morning and NY USD pulses, a seeds scout and a research scout. Proposed: one writer per data domain
+    (History job = canonical closes) -> one morning input bundle on Drive (~06:40 SGT, Haiku feeder; the 4 Dec decision 6
+    widened) -> five independent Takeaways. Kept doubled on purpose: the five editions, Opus/Gemini media digests,
+    news sweeps (deduped, not cut), research scouts, Pipeline Neon's own code path. WAITS ON OWNER: yes/no to start
+    step 1 (canonical closes snapshot read by the market pack, Gemini Marker, Gemini digests and Pipeline Neon).
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
