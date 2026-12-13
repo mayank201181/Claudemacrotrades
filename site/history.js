@@ -19,8 +19,152 @@
     const start = preset === 'Max' ? first : datesBack(last, periods[preset]);
     return { from: start < first ? first : start, to: last };
   }
-  // Use one description on the hit, detail, chart and download. A current
-  // quote can still disagree with a second source without being overdue.
+  // Accuracy and publication delays are independent. A failed check belongs
+  // in Needs attention, without incrementing either desk freshness counter.
+  const checkNames = {
+    integrity:'Daily bar integrity', calendar:'Session calendar', coverage:'Coverage',
+    intraday_range:'Intraday range',
+    gaps:'Missing sessions', jumps:'Unusual moves', fwd_cip:'Covered interest parity',
+    fwd_sign:'Forward points sign', fwd_term:'Forward term structure', futures_basis:'Futures basis',
+    etf_corr:'ETF correlation', etf_gap:'ETF tracking gap',
+    fx_triangle_close:'FX closing triangle', fx_triangle_open:'FX opening triangle',
+    fx_computed:'Calculated FX cross', fx_inputs:'FX inputs', rate_inputs:'Rate inputs',
+    fx_inverse:'Inverse FX quote', duplicate:'Duplicate series',
+    iv_band:'Implied volatility range', iv_triangle:'Volatility triangle',
+    rate_identity:'Rate identity', benchmark_curve:'Benchmark versus curve', swap_spread:'Swap spread',
+    curve_gap:'Curve gap', curve_kink:'Curve kink', publisher_sample:'Publisher sample',
+    secondary:'Second source comparison',
+  };
+  const words = value => String(value || '').replaceAll('_',' ');
+  const reasons = {
+    missing_leg:'required leg unavailable', leg_mismatch:'value differs from its legs',
+    duplicate_rounding:'duplicate quotes differ beyond rounding',
+    inverse_rounding:'inverse quotes differ beyond rounding',
+    iv_range:'implied volatility outside the allowed range',
+    iv_inconsistent:'implied correlation outside −1 to +1',
+    g10_spread:'above the G10 spread allowance', other_spread:'above the FX spread allowance',
+    ndf_spread:'above the NDF spread allowance', no_overlap:'no shared observation dates',
+    fitted_zero_vs_bond:'fitted zero rate and bond yield are not comparable',
+    missing_curve:'matching curve unavailable', missing_government:'government tenor unavailable',
+    benchmark_basis:'benchmark and curve differ beyond tolerance',
+    swap_outlier:'spread outside its historical range', isolated_tenor:'tenor outside both neighbours',
+    close_mismatch:'closes differ beyond tolerance', primary_only_jump:'large move in the primary feed only',
+    move_disagreement:'the sources disagree on the move', unconfirmed_move:'no second source to confirm the move',
+    missing_sessions:'missing sessions', partial_candle:'incomplete daily bar', candle_bounds:'price outside the daily range',
+    direct_gap:'only the direct cross differs materially at the other venue',
+    base_leg_gap:'only the base currency’s USD leg differs materially at the other venue',
+    quote_leg_gap:'only the quote currency’s USD leg differs materially at the other venue',
+    scale_or_symbol:'large discrepancy, check symbol and scale',
+    extreme_range:'exceptional high to low range', invalid_spot:'invalid forward spot input',
+    weak_correlation:'correlation below the minimum', tenor_inversion:'forward points invert across tenors',
+    unexplained_sign:'sign inconsistent with carry', unusual_basis:'basis outside its historical range',
+  };
+  const unitText = {rho:'correlation excess',r:'correlation shortfall',vol_pt:'vol points'};
+  const checkName = code => checkNames[code] || words(code).replace(/^./,s => s.toUpperCase());
+  function checkResult([code,check]) {
+    const name = checkName(code);
+    const unit = unitText[check.unit] || words(check.unit);
+    const value = Number.isFinite(check.worst) ? String(+check.worst.toPrecision(6)) : '';
+    const size = !value ? '' : unit === 'count' ? 'count ' + value :
+      value + (unit === '%' ? '%' : unit ? ' ' + unit : '');
+    const worst = check.date || check.status === 'fail' ?
+      [check.date || 'date unavailable',size || 'size unavailable'].join(' · ') : '';
+    const reason = reasons[check.reason] || words(check.reason);
+    const explanation = [name, {pass:'passed',fail:'failed',skip:'skipped'}[check.status]].join(' ');
+    const observations = check.n + (check.n === 1 ? ' session' : ' sessions');
+    const detail = [explanation, observations, worst && 'worst ' + worst, reason,
+      check.failures && check.failures + (check.failures === 1 ? ' failure' : ' failures'),
+      check.confirmed && check.confirmed + (check.confirmed === 1 ? ' confirmed move' : ' confirmed moves'),
+      check.rolls && check.rolls + (check.rolls === 1 ? ' roll' : ' rolls')].filter(Boolean).join(' · ');
+    return {status:check.status,detail,notice:[explanation,worst,reason].filter(Boolean).join(' · ')};
+  }
+  function checkReport(m) {
+    const audit = m.accuracy;
+    if (!audit) return null;
+    const results = Object.entries(audit.checks).map(checkResult);
+    const failed = results.filter(c => c.status === 'fail');
+    // A full scan also seals older failures for the next daily run. That
+    // record is already represented by the same check in this full scan.
+    const earlier = Object.entries(audit.prior || {}).filter(([code,c]) => {
+      const current = audit.checks[code];
+      return c.status === 'fail' && !(current?.status === 'fail' &&
+        (current.date === c.date || audit.scope === 'full'));
+    }).map(checkResult);
+    const passed = results.filter(c => c.status === 'pass').length;
+    const run = passed + failed.length, skipped = results.length - run;
+    const summary = 'Checks: ' + (run ? passed + ' of ' + run + ' passed' : 'none run') +
+      (earlier.length && run ? ' this run' : '') + (skipped ? ' · ' + skipped + ' skipped' : '');
+    const note = [summary,...failed.map(c => c.notice),
+      ...earlier.map(c => 'Earlier breach unresolved · ' + c.notice)].join(' · ');
+    return {results,earlier,summary,note,flagged:!!(failed.length || earlier.length)};
+  }
+  function accuracy(meta) {
+    if (!meta.checkInputs) return checkReport(meta);
+    // Spreads are computed locally. Report each tested input, never imply a
+    // separate comparison of a derived value that the job has not verified.
+    const inputs = meta.checkInputs.map(m => ({id:m.id,report:checkReport(m)}));
+    if (!inputs.some(x => x.report)) return null;
+    const note = inputs.map(x => x.id + ' · ' + (x.report?.note || 'checks unavailable')).join(' / ');
+    return {note,summary:note,flagged:inputs.some(x => x.report?.flagged)};
+  }
+  // These aggregates already belong to the private index. Keep the report
+  // out of the initial DOM and do not request any underlying series here.
+  function mountReport(panel,report,esc) {
+    const groups = {
+      g10_spread:'G10 · bid/ask spread or quote timing',
+      ndf_spread:'NDF · onshore and offshore fixing times',
+      other_spread:'Other FX · wider spread or quote timing',
+    };
+    const first = report.window === 'full' ? 'Full history' : 'Append window';
+    panel.ontoggle = () => {
+      if (!panel.open || panel.querySelector('select')) return;
+      panel.insertAdjacentHTML('beforeend', `
+        <label>Window <select aria-label="Accuracy window">
+          <option value="run">${first}</option><option value="recent">Last 20 sessions</option>
+          ${report.baseline ? `<option value="baseline">Last full history · ${esc(report.baseline.asof)}</option>` : ''}
+        </select></label>
+        <p>Counts are per check in this window. Earlier unresolved breaches stay flagged on each ticker.</p>
+        <div class="hist-report-grid"></div>`);
+      const picker = panel.querySelector('select');
+      function draw() {
+        const recent = picker.value === 'recent';
+        const selected = picker.value === 'baseline' ? report.baseline : report;
+        const entries = Object.entries((recent ? selected.recent : selected.counts) || {});
+        const fx = [...((recent ? selected.recent_fx : selected.fx) || [])]
+          .sort((a,b) => Math.abs(b.bp) - Math.abs(a.bp)).slice(0,10);
+        const counts = entries.map(([code,r]) => `<tr>
+          <td>${esc(checkName(code))}<small>${esc((r.sessions ?? 0).toLocaleString('en'))} ${r.sessions === 1 ? 'session' : 'sessions'}</small></td>
+          <td>${esc(String(r.covered ?? 0))}</td><td>${esc(String(r.pass ?? 0))}</td>
+          <td class="${r.fail ? 'warn' : ''}">${esc(String(r.fail ?? 0))}</td>
+          <td>${esc(String(r.skip ?? 0))}</td></tr>`).join('');
+        const gaps = fx.map(r => `<tr><td>${esc(r.pair)}</td><td>${esc(r.date)}</td>
+          <td title="${esc(String(r.bp))}">${esc(String(+r.bp.toPrecision(6)))}</td>
+          <td>${esc(groups[r.reason] || reasons[r.reason] || words(r.reason))}</td></tr>`).join('');
+        panel.querySelector('.hist-report-grid').innerHTML = `
+          <div><h3>Series by check</h3><div class="hist-report-table">
+            <table aria-label="Series by check" data-coverage><thead><tr>
+              <th>Check</th><th>Covered</th><th>Passed</th><th>Flagged</th><th>Skipped</th>
+            </tr></thead><tbody>${counts || '<tr><td colspan="5">No checks in this window.</td></tr>'}</tbody></table>
+          </div></div>
+          <div><h3>Largest FX close gaps</h3><p>Up to 10 by absolute size. Possible explanations are unconfirmed.</p>
+            <div class="hist-report-table"><table aria-label="Largest FX close gaps" data-fx-gaps><thead><tr>
+              <th>Pair</th><th>Session</th><th>Gap (bp)</th><th>Group · possible cause</th>
+            </tr></thead><tbody>${gaps || '<tr><td colspan="4">No FX comparisons in this window.</td></tr>'}</tbody></table></div>
+          </div>`;
+      }
+      picker.onchange = draw;
+      draw();
+    };
+  }
+  function timing(meta, now = Date.now()) {
+    const clock = publication(meta,now);
+    const checks = accuracy(meta);
+    if (!checks) return clock;
+    const note = [clock.note,checks.note].filter(Boolean).join(' · ');
+    const warning = [clock.warning,checks.flagged && checks.note].filter(Boolean).join(' · ');
+    const deferred = clock.deferred || checks.flagged;
+    return {...clock,checks,note,warning,deferred,banner:deferred ? note : ''};
+  }
   function describe(clock) {
     const note = [clock.stamp,clock.age,clock.warning].filter(Boolean).join(' · ');
     const deferred = !!(clock.stale || clock.failed || clock.illiquid || clock.sparse || clock.empty);
@@ -29,7 +173,7 @@
   // A session may have closed without its publication being due. The server
   // supplies holiday-aware cutoffs and the applicable release lag at each one.
   // Never subtract today's allowance from an earlier, already adjusted lag.
-  function timing(meta, now = Date.now()) {
+  function publication(meta, now) {
     const next = meta.next || [];
     const elapsed = next.filter(t => Date.parse(t) <= now).length;
     const floor = elapsed && elapsed === next.length ? '+' : '';
@@ -229,7 +373,8 @@
     }
     const regions = [...new Set(index.series.map(m => m.region).filter(Boolean))].sort();
     const filters = index.series.some(forward) ? [...classes, 'Forwards'] : classes;
-    const hasSchedule = index.series.some(m => m.cadence);
+    const hasChecks = index.series.some(m => m.accuracy);
+    const hasSchedule = hasChecks || index.series.some(m => m.cadence);
     let asset = 'All', show = 40, slot = 0, selected, page, rows, preset = '1Y', busy = false, exactMatch;
     host.innerHTML = `
       <header class="hist-head"><h1>Market history</h1>
@@ -253,6 +398,7 @@
             <span data-total role="status"></span>
             <select aria-label="History status" data-status ${hasSchedule ? '' : 'hidden'}>
               <option value="all">All series</option>
+              ${hasChecks ? '<option value="accuracy">Accuracy flags</option>' : ''}
               <option value="attention">Needs attention</option>
               <option value="stale">Stale</option>
               <option value="failed">Failed updates</option>
@@ -267,11 +413,16 @@
         </section>
         <section class="hist-view"></section>
       </div>
-      <footer class="hist-foot"><span data-health></span> <span class="hist-note">Stale and failed series are listed last; choose "Needs attention" to see only them.</span></footer>
+      <footer class="hist-foot"><span data-health></span>
+        ${hasChecks ? '<span data-accuracy></span>' : ''}
+        <span class="hist-note">Choose “Needs attention” to see flagged series.</span>
+        ${index.accuracy_report ? '<details class="hist-report"><summary>Accuracy report</summary></details>' : ''}
+      </footer>
       <div class="hist-error" role="alert" hidden></div>`;
     const query = $('input[type=search]'), region = $('select'), list = $('.hist-list'), view = $('.hist-view');
     const origins = $('[aria-label="Forward origin"]'), term = $('[aria-label="Forward tenor"]');
     const status = $('[data-status]'), clocks = new Map();
+    if (index.accuracy_report) mountReport($('.hist-report'),index.accuracy_report,esc);
     const error = message => {
       const node = $('.hist-error');
       node.hidden = !message;
@@ -288,14 +439,20 @@
     }
     function freshness() {
       const now = Date.now();
-      let behind = 0, failed = 0, stored = 0, changed = false;
+      let behind = 0, failed = 0, stored = 0, flagged = 0, changed = false;
       for (const m of byId.values()) {
         const c = timing(m,now), prev = clocks.get(m.id);
         if (prev && (prev.illiquid !== c.illiquid || prev.stale !== c.stale)) changed = true;
         clocks.set(m.id,c);
         if (derived.has(m.id)) continue;
         if (c.failed) failed++;
+        if (c.checks?.flagged) flagged++;
         if (valid(m)) { stored++; if (c.stale) behind++; }
+      }
+      if (hasChecks) {
+        const label = $('[data-accuracy]');
+        label.textContent = 'accuracy checks: ' + flagged + ' series flagged';
+        label.classList.toggle('warn',flagged > 0);
       }
       const count = $('[data-health]');
       count.textContent = index.series.length + ' series · ' + behind + ' stale' + (failed ? ' · ' + failed + ' failed' : '');
@@ -317,6 +474,7 @@
         case 'stale': return clock.stale;
         case 'illiquid': return clock.illiquid;
         case 'sparse': return clock.sparse;
+        case 'accuracy': return clock.checks?.flagged;
         default: return true;
       }
     }
@@ -513,9 +671,28 @@
       const reference = m.checked || m.second;
       const check = reference ? sourceLink('second', (m.checked ? 'checked vs ' : 'Second source: ') + reference,
         m.second_source_url, m.second_source_note) : '';
-      return `<span>${m.checked ? '' : 'unchecked' + (check ? ' · ' : '')}${check}</span>
+      const referenceLink = m.accuracy?.reference;
+      const compared = referenceLink && m.accuracy.checks?.secondary?.n > 0;
+      return `<span>${m.checked || compared ? '' : 'unchecked' + (check ? ' · ' : '')}${check}</span>
         <span>${primary}${split ? ` <span class="hist-period">${esc(m.primary_first)} – ${esc(m.last)}</span>` : ''}</span>
+        ${referenceLink ? `<span>${sourceLink('accuracy', (compared ? 'checked vs ' : 'Reference: ') + referenceLink.name,referenceLink.url)}</span>` : ''}
         ${split ? `<span>${prefix} <span class="hist-period">${esc(m.first)} – ${esc(m.prefix_last)}</span></span>` : ''}`;
+    }
+    function checkDetails(m) {
+      const clock = clocks.get(m.id) || timing(m);
+      const report = clock.checks;
+      if (!report) return '';
+      if (!report.results) return clock.banner ? '' : `<div class="hist-note">${esc(report.note)}</div>`;
+      const audit = m.accuracy;
+      const span = [audit.from,audit.through].filter(Boolean).join(' – ');
+      const range = [audit.scope === 'full' ? 'Full history' : 'Recent sessions',span,
+        audit.gaps + (audit.gaps === 1 ? ' gap' : ' gaps')].filter(Boolean).join(' · ');
+      const line = c => `<li class="${c.status === 'fail' ? 'warn' : ''}">${esc(c.detail)}</li>`;
+      return `<details class="hist-checks">
+        <summary>${clock.banner ? 'Check details' : esc(report.summary)}</summary>
+        <p>${esc(range)}</p><ul>${report.results.map(line).join('')}</ul>
+        ${report.earlier.length ? `<strong>Earlier breaches still unresolved</strong><ul>${report.earlier.map(line).join('')}</ul>` : ''}
+      </details>`;
     }
     // Optional curve module only becomes reachable with published curve metadata.
     const curvesAvailable = index.series.some(s => s.id.startsWith('CRV_') && valid(s));
@@ -557,6 +734,7 @@
           ${badge(m)}
           ${provenance(m)}
         </div>
+        ${checkDetails(m)}
         ${forward(m) ? `<div class="hist-fwd-note">${forwardTag(m)} <span>Diff. = annualised implied yield differential.</span></div>` : ''}
         ${splice ? `<div class="hist-note">close only before ${esc(splice)}</div>` : ''}
         <details class="hist-meta">

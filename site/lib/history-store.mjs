@@ -1,5 +1,6 @@
 // A64 private store. Each immutable gzip is addressed by instrument + SHA-256.
 // The only mutable key is the metadata index, published *last* with an ETag guard.
+import {validAccuracy,validReport} from './history-accuracy.mjs';
 import {createHash} from 'node:crypto';
 import {gunzipSync} from 'node:zlib';
 import {get, put, list, del} from '@vercel/blob';
@@ -156,7 +157,10 @@ function validateClock(item) {
 }
 export function validateIndex(bytes) {
   const doc = unpack(bytes);
-  check(exact(doc, ['version','asof','generated','run','stale_count','failed_count','total_bytes','series'])
+  const header = ['version','asof','generated','run','stale_count','failed_count','total_bytes','series'];
+  const audited = record(doc) && Object.hasOwn(doc,'accuracy_report');
+  if (audited) header.push('accuracy_report');
+  check(exact(doc, header)
     && doc.version === 1 && day(doc.asof) && instant(doc.generated) && isRun(doc.run)
     && [doc.stale_count,doc.failed_count,doc.total_bytes].every(nat)
     && Array.isArray(doc.series) && doc.series.length > 0);
@@ -172,7 +176,11 @@ export function validateIndex(bytes) {
       && (item.expected === '' || day(item.expected))
       && Array.isArray(item.next) && item.next.length <= 15
       && item.next.every((t,i) => instant(t) && (!i || Date.parse(item.next[i-1]) < Date.parse(t))));
-    if (timed) validateClock(item);
+    if (audited) {
+      const {accuracy,...timing} = item;
+      check(timed && validAccuracy(accuracy));
+      validateClock(timing);
+    } else if (timed) validateClock(item);
     else check(exact(item, fields) && statusCodes.includes(item.status));
     if (item.id.startsWith('FWD_')) check(forward(item.id) && item.sub_class === 'TRADED'
       && item.unit === 'pips' && item.source_url && item.bar_type === 'close');
@@ -184,6 +192,7 @@ export function validateIndex(bytes) {
       check(!item.sha256 && !item.bytes && !item.first && !item.last && !item.splice && item.status !== 'ok');
     }
   }
+  if (audited) check(validReport(doc.accuracy_report,ids));
   check(doc.series.reduce((sum,x) => sum + x.bytes, 0) === doc.total_bytes);
   if (timed) {
     check(doc.stale_count === doc.series.filter(x => x.stale > 0).length);
