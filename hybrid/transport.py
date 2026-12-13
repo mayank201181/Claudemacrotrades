@@ -7,6 +7,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from contextlib import contextmanager
 from datetime import datetime, timezone
 
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/130.0.0.0 Safari/537.36"
@@ -27,14 +28,28 @@ class Transport:
         self.next = {}
         self.unavailable = {}
         self.deadline = None
+        self._local = threading.local()
+
+    @contextmanager
+    def on_backoff(self, check):
+        """Permit a caller to bound internal waits in this thread only."""
+        previous = getattr(self._local, "check", None)
+        self._local.check = check
+        try:
+            yield
+        finally:
+            self._local.check = previous
 
     def remaining(self):
         return float("inf") if self.deadline is None else self.deadline - self.clock()
 
-    def pause(self, seconds):
+    def pause(self, seconds, reason=None):
         if seconds >= self.remaining():
             raise TimeoutError("HTTP retry exceeds refresh deadline")
         if seconds > 0:
+            check = getattr(self._local, "check", None)
+            if check:
+                check(seconds, reason)
             self.sleep(seconds)
 
     def slot(self, group):
@@ -55,6 +70,7 @@ class Transport:
             seats = self.hosts.setdefault(host, threading.BoundedSemaphore(2))
         request = urllib.request.Request(url, headers={"User-Agent": PLAIN_UA_HOSTS.get(host, UA), **(headers or {})})
         for attempt in range(3):
+            reason = None
             budget = self.remaining()
             if budget <= 0 or not seats.acquire(timeout=min(budget, threading.TIMEOUT_MAX)):
                 raise TimeoutError("HTTP refresh deadline")
@@ -70,6 +86,7 @@ class Transport:
                 with self.opener(request, timeout=min(timeout, budget)) as response:
                     return response.read()
             except urllib.error.HTTPError as exc:
+                reason = exc
                 retry = exc.code in (403,408,425,429,500,502,503,504)
                 after = exc.headers and exc.headers.get("Retry-After")
                 delay = max(2**attempt, retry_seconds(after))
@@ -93,7 +110,7 @@ class Transport:
                 delay = 2**attempt
             finally:
                 seats.release()
-            self.pause(delay)
+            self.pause(delay, reason)
 
 
 def retry_seconds(value):
