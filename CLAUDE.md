@@ -8,3 +8,9 @@ would change something live and has not been deployed stays open, and is listed 
 
 - Branch from `main`.
 - This repo is public: never commit trade, theme or digest data, or tokens.
+- Second review by Codex (owner's yes, 13 Dec 2026): before merging a pull request that touches live code
+  (`supabase/`, `site/`, `scripts/`, `.github/workflows/`, or the data-job folders listed in `AGENTS.md`), post a PR
+  comment `@codex review` (with the Claude Code footer) and wait for the `chatgpt-codex-connector` bot: a 👍 or
+  "Didn't find any major issues" means clear; P0/P1 review comments must be fixed, or answered in the PR with the
+  reason, before merge. It usually answers within a few minutes; if nothing comes in 20 minutes, merge and say so in
+  `STATUS.md`. Docs-only and `STATUS.md` PRs skip it. Review rules for Codex live in `AGENTS.md`.
