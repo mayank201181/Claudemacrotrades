@@ -1,15 +1,70 @@
-"""Supplement a missing USD/TRY NY close with a validated, single-vendor FX candle."""
+"""Complete validated NY sessions without changing the frozen indicator kernel."""
 
 from pathlib import Path
 
 import pandas as pd
 
-from hybrid import ny_fx
+from hybrid import cnh_repair, duka_guard, ny_fx
 
 from . import data
 
 
+def offshore(coverage, root, now, *, refresh):
+    """Apply the private CNH ledger after all sibling inputs have arrived.
+
+    Keep raw native bars separate. Chart and study readers prefer the states
+    overlay, just as for the TRY supplement. A close-only repair is available
+    in Hybrid and Vol, never a synthetic range in the Technicals candle panel.
+    """
+    changed = False
+    root = Path(root)
+    for row in coverage:
+        symbol = row["asset"]
+        if symbol not in cnh_repair.SYMBOLS:
+            continue
+        state = root / "states" / (symbol + ".csv")
+        if not row["last"]:
+            state.unlink(missing_ok=True)
+            continue
+        target, week = data.clock(symbol, now)
+        end = target.date().isoformat()
+        with duka_guard.record(root, symbol) as events:
+            path = root / "bars" / (symbol + ".csv")
+            native = ny_fx._canonical_rows(path, end, row)
+            if not events:
+                state.unlink(missing_ok=True)
+                continue
+            fixed = cnh_repair.load(root, symbol, events, refresh=refresh)
+            for event in events:
+                day = event["date"]
+                native.pop(day, None)
+                values = fixed.get(day)
+                if values and values[0] is not None and day <= end:
+                    source = ny_fx.DUKA if event["action"] == "verified_bi5" else ny_fx.YAHOO
+                    native[day] = ny_fx.Bar(*values, source)
+        if not native:
+            state.unlink(missing_ok=True)
+            row.update(state_first="", state_last="", state_rows=0, last="", first="", rows=0,
+                       status="unavailable", reason="Offshore sessions quarantined")
+        else:
+            frame = pd.DataFrame.from_dict(native, orient="index", columns=ny_fx.Bar._fields)
+            frame = frame.sort_index().rename_axis("date")
+            data.atomic_csv(frame, state, index=True)
+            latest = frame.index[-1]
+            row.update(state_first=frame.index[0], state_last=latest, state_rows=len(frame),
+                       status="fresh" if latest == end else "stale")
+            if latest == end:
+                row["last_week"] = week.date().isoformat()
+            tag = " (verified BI5 or Yahoo 60m exceptions in private ledger)"
+            if not row["source"].endswith(tag):
+                row["source"] += tag
+        changed = True
+    if changed:
+        data.atomic_csv(pd.DataFrame(coverage), root / "coverage.csv")
+
+
 def complete(coverage, root, now):
+    offshore(coverage, root, now, refresh=True)
     symbol = "USDTRY"
     row = next((r for r in coverage if r["asset"] == symbol), None)
     if not row or not row["last"]:

@@ -12,7 +12,7 @@ import time
 from pathlib import Path
 from statistics import median
 
-from hybrid import cache as legacy, collect, fx_sources, market_sources, transport
+from hybrid import cache as legacy, collect, fx_sources, market_sources, transport, duka_guard
 from . import source_bars as b
 
 G10=("EUR","GBP","AUD","NZD","USD","CAD","CHF","JPY","NOK","SEK")
@@ -72,7 +72,11 @@ def bars_at(root,symbol):
     path=Path(root)/"ohlc"/(symbol+".csv")
     if not path.exists():return {}
     with path.open(newline="") as f:
-        return {r["date"]:tuple(float(r[k]) if r[k] else None for k in ("open","high","low","close")) for r in csv.DictReader(f)}
+        rows = {r["date"]:tuple(float(r[k]) if r[k] else None for k in ("open","high","low","close")) for r in csv.DictReader(f)}
+    if symbol in duka_guard.LEVELS:
+        with duka_guard.record(root, symbol):
+            rows = {day:bar for day,bar in rows.items() if duka_guard.stored(symbol, day, bar)}
+    return rows
 
 def write_bars(root,symbol,rows):
     def emit(f):
@@ -190,7 +194,11 @@ def offline_catalog(root, as_of):
 
 def refresh_ny_fx(root, hybrid, symbol, as_of, now):
     from hybrid import ny_fx
-    panel = ny_fx.read_panel(hybrid, symbol)
+    with duka_guard.record(root, symbol):
+        if duka_guard.ledger(hybrid, symbol).is_file():
+            with duka_guard.record(hybrid, symbol):
+                pass
+        panel = ny_fx.read_panel(hybrid, symbol)
     coverage = ny_fx.coverage(panel)
     proof = legacy.read_meta(hybrid, symbol)
     if (proof.get("fx_history") != "ny17-v1" or proof.get("as_of") != str(as_of)
@@ -207,7 +215,8 @@ def refresh_ny_fx(root, hybrid, symbol, as_of, now):
     live_session = b.ny_label(now)
     if fresh and source == "ny17-dukascopy" and live_session and as_of < live_session <= as_of + timedelta(days=4):
         try:
-            part = b.ny_partial(b.duka(symbol, "1HOUR", now, 100), as_of, now)
+            with duka_guard.record(root, symbol):
+                part = b.ny_partial(b.duka(symbol, "1HOUR", now, 100), as_of, now)
         except (KeyError, IndexError, OSError, ValueError, TypeError, RuntimeError) as exc:
             error = f"{type(exc).__name__}: {str(exc)[:120]}"
     meta = dict(spec(symbol), as_of=str(as_of), fx_history="ny17-v1", fx_coverage=coverage,

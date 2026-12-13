@@ -10,31 +10,37 @@ from datetime import date,datetime,timedelta,timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from .transport import get_bytes, SHARED
+from . import cnh_repair, duka_guard
 from .cache import atomic_text, read_prices, trailing_date
 
 NY = ZoneInfo("America/New_York")
-URL = "https://www.dukascopy.com/datafeed/USDCNH/{year}/{month:02d}/BID_candles_hour_1.bi5"
+URL = "https://datafeed.dukascopy.com/datafeed/USDCNH/{year}/{month:02d}/BID_candles_hour_1.bi5"
 RECORD = struct.Struct(">5If")
 
 
 def ny_close(year,month,blob):
     if not blob:
         raise ValueError("Dukascopy returned an empty monthly archive")
-    first = datetime(year, month, 1, tzinfo=timezone.utc)
+    rows=cnh_repair._binary("USDCNH", date(year,month,1), blob)
     out={}
-    raw=lzma.decompress(blob)
-    expected=calendar.monthrange(year,month)[1]*24
-    if len(raw)!=expected*RECORD.size:
-        raise ValueError("Incomplete NY-cut monthly hour archive")
-    for number,(offset, open_px, close_px, low, high, volume) in enumerate(RECORD.iter_unpack(raw)):
-        if offset!=number*3600:
-            raise ValueError("Unexpected offset in monthly hourly archive")
-        cut=(first+timedelta(seconds=offset+3600)).astimezone(NY)
-        if cut.hour==17 and cut.minute==0 and cut.weekday()<5 and volume>0:
-            if not (0<low<=close_px<=high):
-                raise ValueError("Invalid Dukascopy hourly OHLC")
-            out[cut.date().isoformat()]=close_px/100000
+    for stamp,bar in rows.items():
+        cut=(stamp+timedelta(hours=1)).astimezone(NY)
+        if cut.hour==17 and cut.weekday()<5:
+            out[cut.date().isoformat()]=bar[3]
     return out
+
+
+def _stored(days):
+    return {d:cl for d,cl in days.items() if duka_guard.stored("USDCNH", d, (None,None,None,cl))}
+
+
+def _checked_file(file):
+    with file.open() as f:
+        previous={d:float(v) for d,v in csv.reader(f)}
+    clean=_stored(previous)
+    if clean != previous:
+        atomic_text(file,lambda f:csv.writer(f,lineterminator="\n").writerows(sorted(clean.items())))
+    return clean
 
 
 def fetch_months(root,start,end):
@@ -49,7 +55,7 @@ def fetch_months(root,start,end):
         file=directory/(m.strftime("%Y-%m")+".csv")
         current=m==datetime.now(timezone.utc).date().replace(day=1)
         if file.exists() and not current:
-            with file.open() as f: return dict((k,float(v)) for k,v in csv.reader(f)), None
+            return _checked_file(file),None
         url=URL.format(year=m.year,month=m.month-1)
         try:
             if current:
@@ -58,7 +64,7 @@ def fetch_months(root,start,end):
                 while day<=end:
                     if day.weekday()<5:
                         if SHARED.remaining()<=0:raise TimeoutError("CNH daily quote deadline")
-                        minute_url=(f"https://www.dukascopy.com/datafeed/USDCNH/{day.year}/"
+                        minute_url=(f"https://datafeed.dukascopy.com/datafeed/USDCNH/{day.year}/"
                                     f"{day.month-1:02}/{day.day:02}/BID_candles_min_1.bi5")
                         blob=get_bytes(minute_url,timeout=15)
                         if blob:
@@ -68,7 +74,12 @@ def fetch_months(root,start,end):
                             for i,(off,op,cl,lo,hi,vol) in enumerate(RECORD.iter_unpack(raw)):
                                 if off!=60*i:raise ValueError("Unexpected minute offset")
                                 local=(epoch+timedelta(seconds=off)).astimezone(NY)
-                                if local.hour==16 and vol>0 and 0<lo<=cl<=hi:
+                                if not vol>0:continue
+                                problem=duka_guard.reason("USDCNH",op/1e5,hi/1e5,lo/1e5,cl/1e5)
+                                if problem:
+                                    duka_guard.note("USDCNH",duka_guard.session(local),problem,"bi5")
+                                    continue
+                                if local.hour==16 and local.minute==59:
                                     data[local.date().isoformat()]=cl/100000
                     day+=timedelta(days=1)
             else:
@@ -105,7 +116,7 @@ def chart_block(start,end):
                          splits="true",stocks="true",jsonp="a43chart"))
     text=get_bytes(CHART+query,headers={"Referer":"https://freeserv.dukascopy.com/"},timeout=25).decode()
     if not text.startswith("a43chart(") or not text.rstrip().endswith(");"):raise ValueError("Invalid chart wrapper")
-    rows=json.loads(text.strip()[9:-2])
+    rows=duka_guard.chart("USDCNH",json.loads(text.strip()[9:-2]))
     out={}
     for stamp,op,hi,lo,cl,volume in rows:
         cut=datetime.fromtimestamp(stamp/1000+3600,timezone.utc).astimezone(NY)
@@ -127,7 +138,7 @@ def reconcile_chart(root,days,start,end):
     if not days:return {}
     median=statistics.median(days.values())
     benchmark=read_prices(root,"USDCNY")  # validation signal only, never used as an offshore price
-    known=read_prices(root,"USDCNH")
+    known=_stored(read_prices(root,"USDCNH"))
     prior_dates=[d for d in known if d<str(start)]
     prior=known[max(prior_dates)] if prior_dates else None
     months={date.fromisoformat(day).replace(day=1) for day in days}
@@ -136,7 +147,7 @@ def reconcile_chart(root,days,start,end):
         data={d:v for d,v in days.items() if d.startswith(key)}
         file=Path(root)/"cnh_months"/(key+".csv")
         if file.exists():
-            with file.open() as f:native={d:float(v) for d,v in csv.reader(f) if str(start)<=d<=str(end)}
+            native={d:v for d,v in _checked_file(file).items() if str(start)<=d<=str(end)}
         elif (any(abs(v/median-1)>0.20 or d in benchmark and abs(v/benchmark[d]-1)>0.20
                   for d,v in data.items())
               or prior and abs(statistics.median(data.values())/prior-1)>0.20):
@@ -147,7 +158,7 @@ def reconcile_chart(root,days,start,end):
             continue
         for d in data:del days[d]
         days.update(native)
-    return days
+    return _stored(days)
 
 
 def fetch_cnh(root,start,end):
@@ -164,12 +175,12 @@ def fetch_cnh(root,start,end):
         finish=min(end,date(d.year,6 if d.month<7 else 12,30 if d.month<7 else 31))
         blocks.append((d,finish))
         d=finish+timedelta(days=1)
-    existing=read_prices(root,"USDCNH")
+    existing=_stored(read_prices(root,"USDCNH"))
     def load(span):
         a,b=span
         path=Path(root)/"cnh_blocks"/(f"{a}_{b}.csv")
         if path.exists() and b<end:
-            with path.open() as f:cached={d:float(v) for d,v in csv.reader(f)}
+            cached=_checked_file(path)
             verified=reconcile_chart(root,cached.copy(),a,b)
             if verified!=cached:atomic_text(path,lambda f:csv.writer(f,lineterminator="\n").writerows(sorted(verified.items())))
             return verified,""

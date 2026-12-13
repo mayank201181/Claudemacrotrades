@@ -27,7 +27,7 @@ import random
 from urllib.parse import quote, urlencode
 from zoneinfo import ZoneInfo
 
-from hybrid import market_sources, transport
+from hybrid import market_sources, transport, duka_guard
 from vol.source_bars import HEADERS
 
 CALENDAR_LOCK = Lock()
@@ -113,7 +113,7 @@ def fx_hours(root, sym, day):
     for f in sorted((local/"duka"/sym).glob("*.json.gz"),reverse=True):
         raw=gzip.decompress(f.read_bytes()).strip()
         payload=(json.loads(raw[4:-2]) or []) if raw.startswith(b"a45(") else []
-        possible=(r for r in payload if isinstance(r,list) and len(r)==6)
+        possible=duka_guard.chart(sym,payload)
         selected={ts//1000:b for ts,o,h,l,c,v in possible if ts//1000 in expected and ts%1000==0
                   and v and v>0 and (b:=bar((o,h,l,c))) is not None}
         if selected:
@@ -158,16 +158,26 @@ def archived_duka(root, sym, day, fetch):
             if not fetch:raise FileNotFoundError("no archived broker hourly response for "+sym)
             url=f"https://datafeed.dukascopy.com/datafeed/{sym}/{year}/{month-1:02d}/BID_candles_hour_1.bi5"
             raw=transport.get_bytes(url,timeout=12)
-            decoded=lzma.decompress(raw)
-            if not decoded or len(decoded)%24:raise ValueError("unexpected binary hourly record size")
+        else:
+            raw=file.read_bytes()
+        decoded=lzma.decompress(raw)
+        if not decoded or len(decoded)%24:raise ValueError("unexpected binary hourly record size")
+        epoch=int(datetime(year,month,1,tzinfo=UTC).timestamp())
+        previous=None
+        for i,(offset,o,c,l,h,v) in enumerate(struct.iter_unpack(">5If",decoded)):
+            if offset!=i*3600:raise ValueError("unexpected archive offset")
+            if not v>0:continue
+            ts=epoch+offset
+            values=tuple(x/factor for x in (o,h,l,c))
+            problem=duka_guard.reason(sym,*values,previous=previous)
+            if problem:
+                duka_guard.note(sym,duka_guard.session(datetime.fromtimestamp(ts,UTC)),problem,"bi5")
+                raise ValueError("unusable broker archive")
+            previous=values[-1]
+            if ts in expected:out[ts]=values
+        if not file.exists():
             file.parent.mkdir(parents=True,exist_ok=True)
             file.write_bytes(raw);file.with_suffix(".url").write_text(url+"\n")
-        epoch=int(datetime(year,month,1,tzinfo=UTC).timestamp())
-        for offset,o,c,l,h,v in struct.iter_unpack(">5If",lzma.decompress(file.read_bytes())):
-            ts=epoch+offset
-            if ts in expected and v>0:
-                b=bar([x/factor for x in [o,h,l,c]])
-                if b:out[ts]=b
         files.append(str(file.relative_to(root)))
     return out,files
 

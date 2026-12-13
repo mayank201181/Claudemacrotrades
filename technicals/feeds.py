@@ -8,7 +8,7 @@ from urllib.parse import quote, urlencode
 from itertools import combinations
 from datetime import timezone, datetime, timedelta
 import pandas as pd
-from hybrid import collect, market_sources, transport
+from hybrid import collect, market_sources, transport, duka_guard
 from vol import source_bars
 from . import sdr_feed
 from .swap_feed import SWAPS
@@ -87,17 +87,31 @@ def rawsave(file, data):
     os.replace(temp, file)
 
 
+def _checked_chart(file, data, *, restored=False):
+    blob = data.strip()
+    if not (blob.startswith(b"a45(") and blob.endswith(b");")):
+        raise ValueError("Invalid Dukascopy chart envelope")
+    rows = json.loads(blob[4:-2])
+    if rows is not None and not isinstance(rows, list):
+        raise ValueError("Missing Dukascopy candle list")
+    if not rows:
+        return data
+    symbol = file.parent.name
+    with duka_guard.record(file.parents[3], symbol):
+        checked = duka_guard.chart(symbol, rows, placeholders=True)
+    if checked != rows:
+        data = b"a45(" + json.dumps(checked, separators=(",", ":"), allow_nan=False).encode() + b");"
+        if restored:
+            rawsave(file, data)
+    return data
+
+
 def fetch(url, file, headers=None):
     data = transport.get_bytes(url, timeout=18, headers=headers or {})
     # Never promote an error envelope to a valid private-cache window.
     try:
         if url.startswith(source_bars.DUKA):
-            blob = data.strip()
-            if not (blob.startswith(b"a45(") and blob.endswith(b");")):
-                raise ValueError("Invalid Dukascopy chart envelope")
-            obj = json.loads(blob[4:-2])
-            if obj is not None and not isinstance(obj, list):
-                raise ValueError("Missing Dukascopy candle list")
+            data = _checked_chart(file, data)
         elif url.startswith(market_sources.YAHOO):
             result = json.loads(data)["chart"]["result"]
             if not result or not result[0].get("timestamp"):
@@ -113,6 +127,8 @@ def fetch(url, file, headers=None):
             ):
                 raise ValueError("Missing Investing candle list")
     except (KeyError, ValueError, TypeError, IndexError) as exc:
+        if url.startswith(source_bars.DUKA):
+            raise ValueError("Invalid Dukascopy chart envelope") from None
         failed = file.with_suffix(".failed")
         rawsave(failed, data)
         failed.with_suffix(".failed.url").write_text(url + "\n")
@@ -166,7 +182,7 @@ def duka_request(s, root, cut, limit, bucket=None):
         not bucket or url_file.exists() and url_file.read_text().strip() == url
     )
     data = (
-        gzip.decompress(f.read_bytes())
+        _checked_chart(f, gzip.decompress(f.read_bytes()), restored=True)
         if reuse
         else fetch(
             source_bars.DUKA + urlencode(q),
@@ -339,7 +355,7 @@ def fill_quiet_hours(frame):
 def duka_frame(s, root):
     frames = []
     for f in sorted((root / "raw" / "duka" / s).glob("*.json.gz")):
-        blob = gzip.decompress(f.read_bytes()).strip()
+        blob = _checked_chart(f, gzip.decompress(f.read_bytes()), restored=True).strip()
         if not blob.startswith(b"a45(") or not blob.endswith(b");"):
             raise ValueError("Invalid historical chart envelope")
         rows = [

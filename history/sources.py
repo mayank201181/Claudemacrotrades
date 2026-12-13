@@ -42,6 +42,7 @@ class Context:
         self.now = pd.Timestamp.now(tz="UTC")
         self.lock = threading.Lock()
         self.pending = {}
+        self.rejected = {}
         self.investing = WindowQueue()
 
     def once(self, key, loader):
@@ -249,7 +250,22 @@ def _ny_cross(ctx, sym, start, end):
 
 
 def _direct(ctx, sym, feed, start, end):
-    return ctx.once((feed, sym, start, end), lambda: _ny(ctx, sym, feed, start, end))
+    def load():
+        if feed != "duka":
+            return _ny(ctx, sym, feed, start, end)
+        from hybrid.duka_guard import capture
+        with capture() as events:
+            try:
+                rows = _ny(ctx, sym, feed, start, end)
+            finally:
+                # Multiple crosses can request the same USD leg concurrently.
+                # Retain the rejection independently of which worker fetched it.
+                with ctx.lock:
+                    ctx.rejected.setdefault(sym, []).extend(
+                        e for e in events if str(start) <= e["date"] <= str(end))
+        bad = {e["date"] for e in events if e["id"] == sym and e["action"] == "quarantine"}
+        return [r for r in rows if r[0] not in bad]
+    return ctx.once((feed, sym, start, end), load)
 
 
 def _fx_prefix(ctx, sym, start, end):

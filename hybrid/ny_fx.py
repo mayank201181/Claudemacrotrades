@@ -18,6 +18,7 @@ import numpy as np
 import pandas as pd
 
 from .cache import atomic_text
+from . import cnh_repair, duka_guard
 
 DUKA = "ny17-dukascopy"
 YAHOO = "ny17-yahoo"
@@ -48,7 +49,9 @@ def read_panel(cache_root, symbol):
             if source not in SOURCES:
                 raise ValueError(f"Unknown private FX source for {symbol}")
             values = [float(row[k]) if row[k] else None for k in ("open", "high", "low")]
-            result[row["date"]] = Bar(*values, float(row["close"]), source)
+            bar = Bar(*values, float(row["close"]), source)
+            if duka_guard.stored(symbol, row["date"], bar[:4]):
+                result[row["date"]] = bar
         return result
 
 
@@ -106,7 +109,8 @@ def _canonical_rows(path, cutoff, row):
             values = tuple(float(r[k]) for k in ("open", "high", "low", "close"))
             if not all(math.isfinite(x) and x > 0 for x in values):
                 raise ValueError(f"Invalid native FX bar in {path.name}")
-            result[d] = Bar(*values, source)
+            if duka_guard.stored(path.stem, d, values):
+                result[d] = Bar(*values, source)
     return result
 
 
@@ -164,6 +168,29 @@ def _hourly_panels(symbol, root, now, wanted, ignore_duka=False, *, observed_ses
 
 
 def _direct(symbol, cache_root, root, now, end, row, canonical, refresh):
+    with duka_guard.record(cache_root, symbol) as events:
+        # Include the Technicals receipt even after its raw archive was cleaned.
+        if duka_guard.ledger(root, symbol).is_file():
+            with duka_guard.record(root, symbol):
+                pass
+        _, panel = _get_direct(symbol, cache_root, root, now, end, row, canonical, refresh)
+        if symbol in cnh_repair.SYMBOLS:
+            fixed = cnh_repair.load(cache_root, symbol, events, refresh=refresh, alternate=root)
+            for event in events:
+                day = event["date"]
+                panel.pop(day, None)
+                if START <= day <= end and day in fixed:
+                    source = DUKA if event["action"] == "verified_bi5" else YAHOO
+                    panel[day] = Bar(*fixed[day], source)
+        if symbol in duka_guard.LEVELS:
+            panel = {d:b for d,b in panel.items() if duka_guard.stored(symbol, d, b[:4])}
+            for event in events:
+                if event["action"] == "quarantine":
+                    panel.pop(event["date"], None)
+        return symbol, panel
+
+
+def _get_direct(symbol, cache_root, root, now, end, row, canonical, refresh):
     from technicals import data, feeds
 
     saved = {d:b for d,b in read_panel(cache_root, symbol).items()
@@ -295,6 +322,20 @@ def build(cache_root, technicals_root, symbols, as_of, official, *, refresh=True
                          p99_abs_bp=float(np.percentile(diffs,99)) if diffs else None)
         for d in noon.keys() - panel.keys():
             panel[d] = Bar(None,None,None,noon[d],H10)
+        if s in duka_guard.LEVELS:
+            with duka_guard.record(cache_root, s) as events:
+                # Do not quietly replace an unresolved native observation with
+                # a USD-leg estimate or an official fixing at a different cut.
+                for event in events:
+                    if event["action"] == "quarantine":
+                        panel.pop(event["date"], None)
+                for day, bar in list(panel.items()):
+                    if bar.source not in (CROSS, H10):
+                        continue
+                    problem = duka_guard.reason(s, *(bar.close,)*4)
+                    if problem:
+                        duka_guard.note(s, day, problem, "derived")
+                        del panel[day]
         _write_panel(cache_root, s, panel)
         result[s] = panel
     atomic_text(cache_root / "ny17_checks.json", lambda f:json.dump(checks,f,sort_keys=True,allow_nan=False))

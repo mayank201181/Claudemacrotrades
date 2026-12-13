@@ -5,12 +5,14 @@ from datetime import UTC, date, datetime, timedelta
 import os
 
 from .diagnostics import failure_code, issue_marker, write_summary
-from .engine import blank, freshness, merge, observation, schedule
+from .engine import blank, freshness, observation, schedule
 from .store import Store, digest, pack, unpack
 from .blocked import SourceBlocked
 from .feed_tapes import NoPrints
 from .publication import PRINT_SOURCES
 from .replacements import reconcile
+from .quarantine import Review, usable, peer_closes
+from hybrid.duka_guard import capture
 
 FIRST = "1800-01-01"
 
@@ -33,6 +35,16 @@ def refresh(store, specs, provider, mode, run_id, now, *, health=False, remote_c
     from .accuracy import Book, WINDOW, audit as audit_book
     selected, secondary, starts = {}, {}, {}
 
+    # Consult only the previous immutable peer, never a parallel worker's
+    # provisional correction. Reuse these two loads in the workers below.
+    peers = {}
+    for key in ("USDCNH", "AUDCNH"):
+        if previous.get(key, {}).get("rows") and key in calendars:
+            try:
+                peers[key] = store.load(previous[key])
+            except Exception:
+                pass  # The normal resume path will retry and report the outage.
+
     def process(spec):
         key = spec["id"]
         expected, forward = calendars[key]
@@ -45,9 +57,11 @@ def refresh(store, specs, provider, mode, run_id, now, *, health=False, remote_c
         prior = dict(prior, calendar=spec["calendar"]) if prior and prior["rows"] else None
         if prior:
             prior.pop("failure_code", None)
+        review = Review(spec, previous.get(key), expected)
+        data = None
         phase = "resume"
         try:
-            old = store.load(prior) if prior else None
+            old = peers.get(key) or (store.load(prior) if prior else None)
             if prior:
                 if (old["id"] != key or len(old["d"]) != prior["rows"] or
                         old["d"][-1] != prior["last"] or old["d"][0] != prior["first"]):
@@ -58,6 +72,8 @@ def refresh(store, specs, provider, mode, run_id, now, *, health=False, remote_c
                     raise ValueError("Explicit historical source reconciliation required")
                 selected[key] = old
                 starts[key] = old["d"][-WINDOW:][0]
+            review.inspect(prior, old)
+            review.peer = peer_closes(key, peers, previous)
             phase = "fetch"
             lower = FIRST if full or not old else min(start, old["d"][-(WINDOW + 1):][0])
             if spec.get("discontinued"):
@@ -65,9 +81,15 @@ def refresh(store, specs, provider, mode, run_id, now, *, health=False, remote_c
             if full and spec.get("hk_reference") and prior and not prior.get("prefix_last"):
                 # Verify the join against the first stored ADB close, not just today's snapshot.
                 spec = dict(spec, hk_boundary=(old["d"][0], old["c"][0]))
-            batch = provider.fetch(ctx, spec, lower, expected)
+            with capture() as events:
+                try:
+                    batch = provider.fetch(ctx, spec, lower, expected)
+                finally:
+                    if key in ("XAUUSD", "XAGUSD"):
+                        review.observe(events)
+                    review.observe(getattr(ctx, "rejected", {}).get(key, ()))
             phase = "merge"
-            item, data, audit = merge(spec, old, batch, expected, full, prior)
+            (item, data, audit), batch = review.combine(spec, old, batch, full, prior)
             if batch.get("secondary"):
                 secondary[key] = {r[0]: r[4] for r in batch["secondary"]
                                   if r[0] <= expected and r[4] is not None}
@@ -103,6 +125,7 @@ def refresh(store, specs, provider, mode, run_id, now, *, health=False, remote_c
                 item["status"] = "blocked"
             audit = dict(failure=type(exc).__name__, phase=phase, added=0, revised=0, updated=False)
             audit["failure_code"] = failure_code(exc)
+        review.finish(item, audit, data)
         if spec.get("legacy_symbol"):
             # A temporary failure of a canonical node must not hide a newly
             # retired ticker from search or change its unit or stored data.
@@ -136,7 +159,12 @@ def refresh(store, specs, provider, mode, run_id, now, *, health=False, remote_c
     # a check, the report) must never stop the receipt or the active index from
     # publishing: drop every partial accuracy field and publish without a report.
     try:
-        baseline = full or any(s["rows"] and "accuracy" not in s for s in previous.values())
+        changed = any(s.get("quarantine") != previous.get(s["id"], {}).get("quarantine")
+                      for s in series)
+        for s in series:
+            if s.get("quarantine") and s["id"] in selected:
+                selected[s["id"]] = usable(selected[s["id"]], s)
+        baseline = full or changed or any(s["rows"] and "accuracy" not in s for s in previous.values())
         book = Book({s["id"]: s for s in specs}, {r["id"]: r for r in series}, selected,
                     full=baseline, secondary=secondary, starts=starts, previous=previous, asof=asof)
         report = audit_book(book, series, remote=remote_checks)
