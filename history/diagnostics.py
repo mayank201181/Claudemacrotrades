@@ -83,6 +83,22 @@ def _positive(value, limit=0):
     return type(value) is int and value > limit
 
 
+def _publisher(spec):
+    publisher = spec.get("source")
+    return PUBLISHERS.get(publisher, "other") if type(publisher) is str else "other"
+
+
+def issue_marker(specs, series, results):
+    """One vote per affected series. Use overdue sessions, never raw age."""
+    counts = Counter()
+    for spec, row, audit in zip(specs, series, results, strict=True):
+        overdue = row.get("cadence") != "print" and _positive(row.get("stale"))
+        if overdue or "failure" in audit:
+            counts[_publisher(spec)] += 1
+    top = sorted(counts, key=lambda source: (-counts[source], source))[:3]
+    return " ".join([str(counts.total()), *(f"{source}={counts[source]}" for source in top)])
+
+
 def _table(groups, columns):
     names = columns.split()
     lines = [f"| source | {' | '.join(names)} |", "|---|" + "---:|" * len(names)]
@@ -95,9 +111,9 @@ def render_summary(specs, series, results):
     """Use the same post-cadence stale flag as Desk Health. Counts can overlap."""
     totals, prints = defaultdict(Counter), defaultdict(Counter)
     failures, fx = Counter(), Counter()
+    investing = defaultdict(Counter)
     for spec, row, audit in zip(specs, series, results, strict=True):
-        publisher = spec.get("source")
-        source = PUBLISHERS.get(publisher, "other") if type(publisher) is str else "other"
+        source = _publisher(spec)
         stats = totals[source]
         status = row.get("status")
         raw = row.get("raw_lag", row.get("stale"))
@@ -113,6 +129,17 @@ def render_summary(specs, series, results):
             failures[source, CLASSES.get(label, "other") if type(label) is str else "other"] += 1
         elif status in ("ok", "mismatch"):
             stats["succeeded"] += 1
+
+        # The reported incident covers benchmarks and indices. Keep its
+        # denominator distinct from the other Investing instruments without
+        # making any additional requests or exposing instrument identifiers.
+        if source == "investing" and spec.get("feed") == "investing":
+            group = (spec.get("asset_class"), spec.get("sub_class"))
+            target = group in (("Rates", "Government"), ("Equities", "Index"))
+            cohort = investing["benchmarks_and_indices" if target else "other"]
+            cohort["total"] += 1
+            cohort["passed"] += "failure" not in audit
+            cohort["failed"] += "failure" in audit
 
         if row.get("cadence") == "print":
             counts = prints[source]
@@ -135,6 +162,9 @@ def render_summary(specs, series, results):
         lines.extend(["", "### Failure classes", ""])
         for (source, label), count in sorted(failures.items()):
             lines.append(f"- {source}: {count} {label}")
+    if investing:
+        lines.extend(["", "### Investing primary series", "",
+                      *_table(investing, "total passed failed")])
     if prints:
         lines.extend(["", "### Print series", "",
                       *_table(prints, "last_print illiquid no_prints below_depth")])

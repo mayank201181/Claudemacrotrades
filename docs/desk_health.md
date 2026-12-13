@@ -23,11 +23,16 @@ an older dispatch list, `history-marker.yml` reads the file at the triggering co
 The bridge never executes code from that branch. A push to main changing `history/**` or `history.yml`, or a manual
 dispatch without a mode, requests a full backfill. Writes use the History workflow's OIDC identity.
 
-Desk health reads only the date, series count, stale count and failure count from the Actions step name on the
-last successful main run. The date is the attempted session. Individual series can lag it. A failed or overdue run
-is red even when the last successful count was zero. Automatic retries always use append mode and the usual cap.
-If only individual sources lag or fail, the warning shows the counts without repeated downloads. Missing or invalid
-receipt metadata is a failure to check and does not authorize a retry. All histories and detailed receipts stay private.
+Desk health reads two step names from the last successful main run. The first carries the attempted session,
+series count, stale count and failure count. The second counts distinct series that failed or were overdue
+after the publisher's normal lag. It includes the top three sources by affected series. A failed series that
+is also overdue counts once. Infrequent trading and a lack of eligible prints carry no penalty. A failed tape
+still counts. The History button gets the count and tooltip from the existing health file at startup.
+
+An older run or an invalid second marker leaves the stale and failed counts separate. A missing or invalid
+first marker means the check failed and does not authorize a retry. A failed or overdue run is red even when
+the last successful count was zero. Automatic retries always use append mode and the usual cap. A delay or
+failure at an individual source only raises a warning. All histories and detailed receipts stay private.
 
 ## Status words
 

@@ -23,6 +23,7 @@ from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from history.diagnostics import PUBLISHERS
 from scripts.freshness import BRANCHES, build, prior_close, remote  # noqa: F401  (remote used by --all style fetch)
 
 REPO = os.environ.get("GITHUB_REPOSITORY", "mayank201181/Claudemacrotrades")
@@ -186,6 +187,30 @@ def runs(workflow, token):
     return get(f"{API}/actions/workflows/{workflow}/runs?per_page=10{suffix}", token)["workflow_runs"]
 
 
+def _history_issues(steps, total, stale, failed):
+    """Optional second marker. Ignore malformed details without losing the base receipt."""
+    prefix = "History issues="
+    markers = [step["name"][len(prefix):] for step in steps
+               if step["conclusion"] == "success" and step["name"].startswith(prefix)]
+    if len(markers) != 1 or not re.fullmatch(r"0|[1-9][0-9]{0,5}(?: [a-z_]{1,24}=[1-9][0-9]{0,5}){1,3}", markers[0]):
+        return {}
+    count, *pairs = markers[0].split()
+    affected = int(count)
+    if not max(stale, failed) <= affected <= min(total, stale + failed):
+        return {}
+    allowed = set(PUBLISHERS.values()) | {"other"}
+    sources = {}
+    for pair in pairs:
+        source, number = pair.split("=")
+        if source not in allowed or source in sources:
+            return {}
+        sources[source] = int(number)
+    shown = sum(sources.values())
+    if shown > affected or (len(sources) < 3 and shown != affected):
+        return {}
+    return dict(affected=affected, top_sources=sources)
+
+
 def history_tab(token, expected, now):
     """Read only the date and counts from the last successful main run.
 
@@ -205,15 +230,16 @@ def history_tab(token, expected, now):
     # No arbitrary run names, URLs or log text flow into the public health file.
     doc = get(f"{API}/actions/runs/{int(success['id'])}/jobs?filter=latest", token)
     pattern = r"History (\d{4}-\d{2}-\d{2}) total=([1-9]\d*) stale=(\d+) failed=(\d+)"
-    counts = [m.groups() for j in doc["jobs"] if j["conclusion"] == "success"
+    counts = [(m.groups(), j["steps"]) for j in doc["jobs"] if j["conclusion"] == "success"
               for s in j["steps"] if s["conclusion"] == "success" and (m := re.fullmatch(pattern, s["name"]))]
     if len(counts) != 1:
         return dict(tab, error="History receipt missing or ambiguous", repair=None)
-    as_of, total, stale, failed = counts[0]
+    (as_of, total, stale, failed), steps = counts[0]
     total, stale, failed = int(total), int(stale), int(failed)
     if max(stale, failed) > total or iso(as_of) > now.astimezone(ZoneInfo("America/New_York")).date():
         return dict(tab, error="History receipt inconsistent", repair=None)
-    tab.update(as_of=as_of, rows=total, stale=stale, failed=failed)
+    tab.update(as_of=as_of, rows=total, stale=stale, failed=failed,
+               **_history_issues(steps, total, stale, failed))
     if completed[0]["conclusion"] != "success":
         return dict(tab, error="Last History run failed")
     if failed == total:

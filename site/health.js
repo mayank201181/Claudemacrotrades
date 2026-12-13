@@ -6,6 +6,33 @@
 (() => {
   const URL_ = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/health-data/health.json';
   const KEY = { Technicals: 'technicals', Hybrid: 'hybrid', Vol: 'vol', Drivers: 'drivers', Countries: 'countries', CFTC: 'cftc', History: 'history', Trend: 'trend' };
+  const SOURCES = {
+    asianbondsonline: 'AsianBondsOnline', asx_rba: 'ASX / RBA', bcb: 'BCB', bnm: 'Bank Negara Malaysia',
+    boc: 'Bank of Canada', boe: 'Bank of England', bot: 'Bank of Thailand', bundesbank: 'Bundesbank',
+    cboe: 'Cboe', cfets: 'CFETS', chinabond: 'ChinaBond', dtcc_forwards: 'DTCC forwards',
+    dtcc_swaps: 'DTCC swaps', dtcc_vol: 'DTCC FX volatility', dukascopy: 'Dukascopy', ecb: 'ECB',
+    eia: 'EIA', fred: 'FRED', fx_cross: 'FX crosses', investing: 'Investing.com', mas: 'MAS', mnb: 'MNB',
+    mof: 'Japan MoF', norges: 'Norges Bank', rba: 'RBA', rbnz: 'RBNZ', riksbank: 'Sveriges Riksbank',
+    snb: 'SNB', treasury: 'US Treasury', westmetall: 'Westmetall / LME', yahoo: 'Yahoo Finance',
+    yahoo_hourly: 'Yahoo hourly FX', yield_difference: 'Yield spreads', other: 'Other'
+  };
+
+  function historyCounts(t) {
+    const stale = Number.isSafeInteger(t.stale) && t.stale >= 0 ? t.stale : null;
+    const failed = Number.isSafeInteger(t.failed) && t.failed > 0 ? t.failed : 0;
+    const details = [stale ? stale + ' stale' : '', failed ? failed + ' failed' : '']
+      .filter(Boolean).join(' · ') || (stale === null ? 'Count unavailable' : '0 stale');
+    // Older runs lack the overlap count. Keep their two figures separate.
+    const distinct = Number.isSafeInteger(t.affected) && t.affected >= Math.max(stale, failed)
+      && t.affected <= stale + failed;
+    const label = distinct && stale && failed ? t.affected + ' affected' : details;
+    const sources = distinct ? Object.entries(t.top_sources || {})
+      .filter(([key,n]) => Object.hasOwn(SOURCES, key) && Number.isSafeInteger(n) && n > 0 && n <= t.affected)
+      .sort((a,b) => b[1] - a[1]).slice(0, 3).map(([key,n]) => SOURCES[key] + ' (' + n + ')') : [];
+    const title = (label === details ? details : label + ' · ' + details)
+      + (sources.length ? '. Top sources · ' + sources.join(', ') : '');
+    return {label, title};
+  }
 
   function mark(d) {
     for (const t of d.tabs || []) {
@@ -19,12 +46,12 @@
         : '';
       b.style.color = behind ? 'var(--bad, #c62828)' : '';
       if (t.tab === 'History') {
-        const count = Number.isInteger(t.stale) ? t.stale + ' stale' : 'stale count unavailable';
+        const count = historyCounts(t);
         if (behind || t.status === 'warn') {
-          b.textContent += behind ? ' · ' + count : ' ⚠ ' + count;
+          b.textContent += behind ? ' · ' + count.label : ' ⚠ ' + count.label;
           b.style.color = behind ? 'var(--neg)' : 'var(--warn)';
         }
-        b.title += (behind ? ' Last count: ' : '') + count + (t.failed ? ' · ' + t.failed + ' failed' : '');
+        b.title += (behind ? ' Last count: ' : '') + count.title;
       }
     }
   }

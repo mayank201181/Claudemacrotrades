@@ -149,3 +149,14 @@ def test_provider_denials_count_only_fetch_failures_as_blocked():
     audits = [dict(phase=phase, failure="private", failure_code=code)
               for phase, code in (("fetch","blocked"), ("fetch","http_403"), ("stage","http_403"))]
     assert "| investing | 3 | 0 | 3 | 2 |" in render_summary(specs, rows, audits)
+
+
+def test_investing_incident_count_is_separate_from_other_primaries():
+    specs = [s for s in universe() if s["feed"] == "investing"]
+    results = [{} if s["asset_class"] == "Rates" and s["sub_class"] == "Government"
+               else {"failure":"private", "phase":"fetch"} for s in specs]
+    rows = [dict(status="failed" if audit else "ok") for audit in results]
+    text = render_summary(specs, rows, results)
+    assert "| benchmarks_and_indices | 98 | 91 | 7 |" in text
+    assert "| other | 4 | 0 | 4 |" in text
+    assert "private" not in text and "| investing | 102 | 91 | 11 |" in text
