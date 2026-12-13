@@ -8,6 +8,7 @@ from pathlib import Path
 
 import pytest
 
+from history.diagnostics import issue_marker
 from scripts import desk_health as h
 
 NOW = datetime(2026, 12, 14, 23, 30, tzinfo=UTC)  # Tue 07:30 SGT, Monday due
@@ -15,13 +16,14 @@ EXPECTED = h.expected_session(NOW)
 WORKFLOWS = Path(__file__).resolve().parents[1] / ".github" / "workflows"
 
 
-def fake_actions(monkeypatch, summary, latest="success"):
+def fake_actions(monkeypatch, summary, latest="success", extra=()):
     def query(url, token):
         assert token == "fixture"
         if url.endswith("/actions/runs/19/jobs?filter=latest"):
             return {"jobs": [{"conclusion": "success", "steps": [
                 {"name": "Set up job", "conclusion": "success"},
                 {"name": summary, "conclusion": "success"},
+                *[{"name": name, "conclusion": "success"} for name in extra],
             ]}]}
         assert url.endswith("/actions/workflows/history.yml/runs?per_page=10&branch=main")
         def run(n, conclusion, branch="main"):
@@ -33,6 +35,51 @@ def fake_actions(monkeypatch, summary, latest="success"):
         return {"workflow_runs": [run(21, "success", "test-branch"), *rows]}
 
     monkeypatch.setattr(h, "get", query)
+
+
+def test_history_distinct_overdue_or_failed_sources_through_jobs_api(monkeypatch):
+    specs = [dict(source=source) for source in (
+        "Investing.com", "Investing.com", "Investing.com", "SNB", "Bank of England",
+        "DTCC FX ATM estimate", "DTCC FX ATM estimate", "DTCC FX ATM estimate", "DTCC FX ATM estimate")]
+    rows = [dict(stale=2), dict(stale=1), dict(stale=0),
+            dict(raw_lag=7, normal_lag=7, stale=0), dict(cadence="archive", stale=1),
+            dict(cadence="print", status="no_prints"), dict(cadence="print", status="below_depth"),
+            dict(cadence="print", raw_lag=90), dict(cadence="print", status="failed")]
+    results = [dict(failure="private") if i in (0, 2, 8) else {} for i in range(len(rows))]
+    value = issue_marker(specs, rows, results)
+    assert value == "5 investing=3 boe=1 dtcc_vol=1"
+    job = (WORKFLOWS / "history.yml").read_text()
+    label = next(line.split("name: ")[1] for line in job.splitlines() if "- name: History issues=" in line)
+    marker = label.replace("${{ steps.publish.outputs.issues }}", value)
+    fake_actions(monkeypatch, "History 2026-12-14 total=9 stale=3 failed=3", extra=[marker])
+    tab = h.history_tab("fixture", EXPECTED, NOW)
+    assert tab["affected"] == 5 and tab["status"] == "warn" and tab["repair"] is None
+    assert tab["top_sources"] == {"investing": 3, "boe": 1, "dtcc_vol": 1}
+
+    # Exercise the real Actions check with local variables, including the empty case.
+    script = textwrap.dedent(job.split(label, 1)[1].split("run: |\n", 1)[1])
+    for text, ok in ((value, True), ("0", True), ("4 investing=4", True), ("4 url=x", False)):
+        result = subprocess.run(["bash", "-eu", "-c", script], env={"ISSUES": text}, check=False)
+        assert (result.returncode == 0) == ok
+
+
+def test_source_marker_ignores_illiquid_print_age_and_caps_tied_publishers():
+    assert issue_marker([{}], [dict(cadence="print", raw_lag=88, stale=88)], [{}]) == "0"
+    specs = [dict(source=s) for s in ("SNB", "EIA", "RBA", "RBNZ", "https://private.invalid")]
+    assert issue_marker(specs, [dict(stale=1)] * 5, [{}] * 5) == "5 eia=1 other=1 rba=1"
+
+
+@pytest.mark.parametrize("extra", [
+    [], ["History issues=5 private=5"], ["History issues=4 snb=1"], ["History issues=0"],
+    ["History issues=4 snb=2 snb=2"], ["History issues=6 snb=6"],
+    ["History issues=4 snb=4", "History issues=4 eia=4"],
+    ["History issues=4 snb=4\nprivate"], ["History issues=4 snb=3 eia=2"],
+])
+def test_unknown_or_invalid_details_cannot_replace_original_receipt(monkeypatch, extra):
+    fake_actions(monkeypatch, "History 2026-12-14 total=10 stale=3 failed=2", extra=extra)
+    tab = h.history_tab("fixture", EXPECTED, NOW)
+    assert tab["status"] == "warn" and tab["stale"] == 3 and tab["failed"] == 2
+    assert "top_sources" not in tab and "affected" not in tab and "private" not in json.dumps(tab)
 
 
 def test_history_missed_run_requires_bounded_append_even_if_last_count_was_zero(monkeypatch):

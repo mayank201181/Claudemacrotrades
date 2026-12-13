@@ -4,13 +4,14 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, date, datetime, timedelta
 import os
 
+from .diagnostics import failure_code, issue_marker, write_summary
 from .engine import blank, freshness, merge, observation, schedule
 from .store import Store, digest, pack, unpack
 
 FIRST = "1800-01-01"
 
 
-def refresh(store, specs, provider, mode, run_id, now):
+def refresh(store, specs, provider, mode, run_id, now, *, health=False):
     raw = store.transfer()
     index = unpack(raw) if raw else {"series": []}
     previous = {s["id"]: s for s in index["series"]}
@@ -61,10 +62,18 @@ def refresh(store, specs, provider, mode, run_id, now):
             # overwrite its source identity or leave yesterday's check marked valid.
             item = dict(prior, checked="", status="failed") if prior else blank(spec)
             audit = dict(failure=type(exc).__name__, phase=phase, added=0, revised=0, updated=False)
+            audit["failure_code"] = failure_code(exc)
         return freshness(item, expected, forward), dict(id=key, **audit)
 
     with ThreadPoolExecutor(max_workers=8) as pool:
         series, results = map(list, zip(*pool.map(process, specs)))
+    # An unchanged shard may carry yesterday's reason. Expose only the
+    # current allowlisted code, and only on release-aware private indexes.
+    for item, result in zip(series, results, strict=True):
+        item.pop("failure_code", None)
+        if "cadence" in item and "failure" in result:
+            phase = result["phase"]
+            item["failure_code"] = phase if phase in {"resume", "encode", "stage"} else result["failure_code"]
     summary = dict(asof=asof, total=len(series), stale=sum(s["stale"] > 0 for s in series),
                    failed=sum("failure" in r for r in results))
     latest = dict(version=1, asof=asof, generated=now.astimezone(UTC).isoformat(), run=run_id,
@@ -74,10 +83,13 @@ def refresh(store, specs, provider, mode, run_id, now):
                    series_updated=sum(r["updated"] for r in results),
                    rows_added=sum(r["added"] for r in results),
                    rows_revised=sum(r["revised"] for r in results), series=results)
+    write_summary(specs, series, results, previous)
     store.transfer(pack(receipt), receipt=run_id)
     if summary["failed"] == len(series):
         raise RuntimeError("No valid primary feeds. Kept the active index.")
     store.transfer(pack(latest), previous=digest(raw) if raw else "empty")
+    if health:
+        summary["issues"] = issue_marker(specs, series, results)
     return summary
 
 
@@ -88,7 +100,7 @@ def main():
     parser.add_argument("--mode", choices=["append", "full"], required=True)
     args = parser.parse_args()
     run = os.environ["GITHUB_RUN_ID"] + "-" + os.environ["GITHUB_RUN_ATTEMPT"]
-    output = refresh(Store(), universe(), sources, args.mode, run, datetime.now(UTC))
+    output = refresh(Store(), universe(), sources, args.mode, run, datetime.now(UTC), health=True)
     with open(os.environ["GITHUB_OUTPUT"], "a", encoding="ascii") as stream:
         for key, value in output.items():
             print(f"{key}={value}", file=stream)
