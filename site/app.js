@@ -20,7 +20,7 @@
   // Share links: ?view=countries (public data, no sign-in) and ?view=themes&k=<key> (themes only, key-gated RPCs).
   // Both run this same file, so every change to those tabs shows on the share links too.
   // ?view=trades&k=<key> (own key) also needs an 8-character code from the owner once per device (tradesGate).
-  // ?view=all&k=<key> (own key, 2 Dec 2026): every tab, read only, behind the same name + code gate; each read goes
+  // ?view=all&k=<key> (own key, 2 Dec 2026): every tab except History, read only, behind the same name + code gate; each read goes
   // through dash_share_all, which only calls the read functions it names (no owner list, no writes).
   // ?view=cftc (12 Dec 2026): the CFTC tab alone, name-gated like Vol and Hybrid (public CFTC data, no key needed).
   // ?view=scan&k=<key> (own key, 6 Dec 2026): "Technicals scan", the Technicals tab alone behind the same name + code gate.
@@ -29,7 +29,10 @@
   qs.delete('k');
   const ALL = SHARE === 'all';
   const SCAN = SHARE === 'scan';
-  const state = { tab: (ALL ? null : SCAN ? 'technicals' : SHARE) || store('tab') || 'themes', model: store('model') || 'fable', sub: store('sub') || 'entered', tfilter: store('tfilter') || 'all', asof: null, index: null, date: null, trades: {}, open: new Set() };
+  // History has no sharing mode. Never restore it implicitly, even on the full-dashboard link.
+  const lastTab = store('tab');
+  const initialTab = qs.get('view') === 'history' ? 'history' : (lastTab === 'history' ? null : lastTab);
+  const state = { tab: (ALL ? null : SCAN ? 'technicals' : SHARE) || initialTab || 'themes', model: store('model') || 'fable', sub: store('sub') || 'entered', tfilter: store('tfilter') || 'all', asof: null, index: null, date: null, trades: {}, open: new Set() };
 
   // ---------- helpers ----------
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -330,20 +333,28 @@
 
   // ---------- chrome ----------
   function syncChrome() {
-    document.querySelectorAll('#mainTabs button').forEach((b) => b.classList.toggle('active', b.dataset.tab === state.tab));
+    document.querySelectorAll('#mainTabs button').forEach((b) => {
+      if (b.dataset.tab === 'history') b.hidden = !!SHARE || !state.index;
+      b.classList.toggle('active', b.dataset.tab === state.tab);
+    });
     document.querySelectorAll('#modelSeg button').forEach((b) => b.classList.toggle('active', b.dataset.model === state.model));
     document.querySelectorAll('#tradeSeg button').forEach((b) => b.classList.toggle('active', b.dataset.sub === state.sub));
     const ft = feedTab();
     $('#view-themes').hidden = state.tab !== 'themes' || !!ft;
     $('#view-trades').hidden = state.tab !== 'trades';
-    $('#view-scores').hidden = !!ft || (!SCORES[state.tab] && !['positioning', 'trend', 'drivers', 'countries', 'hybrid', 'vol', 'cftc', 'technicals'].includes(state.tab));
+    $('#view-scores').hidden = !!ft || (!SCORES[state.tab] && !['positioning', 'trend', 'drivers', 'countries', 'hybrid', 'vol', 'cftc', 'history', 'technicals'].includes(state.tab));
     $('#view-feed').hidden = !ft;
-    $('#modelSeg').hidden = !!FEEDS[state.tab] || ['voices', 'review', 'positioning', 'trend', 'drivers', 'countries', 'hybrid', 'vol', 'cftc', 'technicals'].includes(state.tab);
+    $('#modelSeg').hidden = !!FEEDS[state.tab] || ['voices', 'review', 'positioning', 'trend', 'drivers', 'countries', 'hybrid', 'vol', 'cftc', 'history', 'technicals'].includes(state.tab);
     if (state.tab !== 'trades') $('#freshness').textContent = bookHeading(state.index?.book?.[state.model]);
     const al = SHARE ? '' : digestAlert(state.index, Date.now());
     $('#alertBar').hidden = !al; $('#alertBar').textContent = al;
   }
-  document.querySelectorAll('#mainTabs button').forEach((b) => (b.onclick = () => { state.tab = b.dataset.tab; store('tab', state.tab); syncChrome(); render(); }));
+  document.querySelectorAll('#mainTabs button').forEach((b) => (b.onclick = () => {
+    if (b.dataset.tab === 'history' && SHARE) return;
+    state.tab = b.dataset.tab;
+    if (state.tab !== 'history') store('tab', state.tab);
+    syncChrome(); render();
+  }));
   document.querySelectorAll('#modelSeg button').forEach((b) => (b.onclick = () => { state.model = b.dataset.model; if (!SHARE) store('model', state.model); state.date = null; state.open.clear(); syncChrome(); render(); }));
   document.querySelectorAll('#tradeSeg button').forEach((b) => (b.onclick = () => { state.sub = b.dataset.sub; store('sub', state.sub); state.open.clear(); syncChrome(); render(); }));
 
@@ -375,7 +386,25 @@
       <p class="muted small">Give the code only to the person you expect. A device opens a Trades, whole-dashboard or Technicals scan link only after its code is typed in; Revoke cuts it off.</p></details>`;
     box.querySelectorAll('button[data-acc]').forEach((b) => (b.onclick = async () => { b.disabled = true; await sb.rpc('dash_trade_access_set', { p_id: b.dataset.acc, p_state: b.dataset.to }); tradeAccess(); }));
   }
+  async function renderHistory() {
+    if (SHARE || !state.index) return;
+    const my = ++seq, active = () => state.tab === 'history' && my === seq;
+    const el = $('#scoresBody');
+    el.textContent = 'Loading market history…';
+    try {
+      if (!window.MacroDeskHistory) await import('./history.js');
+      if (active()) await window.MacroDeskHistory.render(el, {
+        esc, active, session: async () => (await sb.auth.getSession()).data.session,
+      });
+    } catch {
+      if (!active()) return;
+      el.innerHTML = '<div class="card empty" role="alert">Market history is unavailable. <button>Retry</button></div>';
+      el.querySelector('button').onclick = renderHistory;
+    }
+  }
+
   function render() {
+    window.MacroDeskHistory?.unmount();
     if (state.tab !== 'countries') $('#visitorsBox').innerHTML = '';
     const ft = feedTab();
     if (ft) return renderFeed(ft);
@@ -390,6 +419,7 @@
       window.MacroDeskChartData?.configure(sb, cfg, {shareKey: ALL || SCAN ? shareKey : '', device: ALL || SCAN ? tradesDevice : ''});
       return window.MacroDeskTechnicals.render($('#scoresBody'), { esc, store, active: () => state.tab === 'technicals' });
     }
+    if (state.tab === 'history') return renderHistory();
     // CFTC lives in cftc.js (public CFTC data from the cftc-data branch, no database call).
     if (state.tab === 'cftc') return window.MacroDeskCftc.render($('#scoresBody'), { esc, store, active: () => state.tab === 'cftc' });
     if (state.tab === 'vol') return window.MacroDeskVol.render($('#scoresBody'), { esc, store, active: () => state.tab === 'vol' });
@@ -1398,6 +1428,11 @@
   }
 
   window.MacroDeskAppPure = { digestAlert, markAgeLabel }; // pure functions, read by tests/trades_render.cjs
-  sb.auth.onAuthStateChange((ev) => { if (ev === 'SIGNED_OUT') location.reload(); });
+  sb.auth.onAuthStateChange((ev) => {
+    if (ev === 'SIGNED_OUT') {
+      window.MacroDeskHistory?.clear();
+      location.reload();
+    }
+  });
   boot();
 })();

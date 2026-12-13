@@ -1,0 +1,513 @@
+// Only imported by the signed-in History view. Data stays in page memory, never Web Storage.
+(() => {
+  'use strict';
+  const style = document.createElement('link');
+  style.rel = 'stylesheet';
+  style.href = './history.css';
+  document.head.append(style);
+
+  const periods = { '1M': 1, '3M': 3, '6M': 6, '1Y': 12, '2Y': 24, '5Y': 60, '10Y': 120, '20Y': 240, Max: 0 };
+  const pageSize = 50;
+  const datesBack = (to, months) => {
+    const [year, month, day] = to.split('-').map(Number);
+    const d = new Date(Date.UTC(year, month - months, 0));
+    d.setUTCDate(Math.min(day, d.getUTCDate()));
+    return d.toISOString().slice(0, 10);
+  };
+  function periodBounds({first, last}, preset) {
+    const start = preset === 'Max' ? first : datesBack(last, periods[preset]);
+    return { from: start < first ? first : start, to: last };
+  }
+  function lag(meta) {
+    const next = meta.next || [];
+    const elapsed = next.filter(t => Date.parse(t) <= Date.now()).length;
+    const n = meta.stale + elapsed;
+    return n ? 'stale by ' + n + (elapsed && elapsed === next.length ? '+' : '') + (n === 1 ? ' day' : ' days') : '';
+  }
+  function sampleVol(values) {
+    if (values.length < 2 || !values.every(Number.isFinite)) return null;
+    const mean = values.reduce((a, b) => a + b, 0) / values.length;
+    return Math.sqrt(252 * values.reduce((s, x) => s + (x - mean) ** 2, 0) / (values.length - 1));
+  }
+  function stats(data, meta, indexes) {
+    const yieldSeries = meta.asset_class === 'Rates' && meta.unit !== 'price';
+    const factor = meta.unit === 'bp' ? 1 : 100;
+    const start = data.c[indexes[0]], end = data.c[indexes.at(-1)];
+    const deltas = [];
+    let high = -Infinity, low = Infinity, highDay, lowDay;
+    for (const i of indexes) {
+      const h = data.h[i] ?? data.c[i], l = data.l[i] ?? data.c[i];
+      if (h > high) { high = h; highDay = data.d[i]; }
+      if (l < low) { low = l; lowDay = data.d[i]; }
+      if (i === indexes[0]) continue;
+      const x = data.c[i], prev = data.c[i - 1];
+      deltas.push(yieldSeries ? (x - prev) * factor : x > 0 && prev > 0 ? Math.log(x / prev) * 100 : NaN);
+    }
+    const move = yieldSeries ? (end - start) * factor : start > 0 ? (end / start - 1) * 100 : null;
+    const rank = 100 * data.c.reduce((n, x) => n + (x <= end), 0) / data.c.length;
+    return { move, rank, high, low, highDay, lowDay, vol: sampleVol(deltas), unit: yieldSeries ? ' bp' : '%' };
+  }
+
+  let currentUser, cleanup;
+  const files = new Map();
+  const basket = new Set();
+  function unmount() {
+    if (!cleanup) return;
+    cleanup();
+    cleanup = null;
+    window.MacroDeskHistoryChart?.close();
+    window.MacroDeskCurves?.close();
+  }
+  function clear() {
+    unmount();
+    files.clear();
+    basket.clear();
+    currentUser = null;
+  }
+  const tidy = s => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+  const num = v => v == null ? '' : String(+v.toPrecision(8));
+  const tenors = Object.keys(periods);
+  const classes = ['All', 'FX', 'Rates', 'Commodities', 'Equities', 'Vol'];
+  const openChart = () => window.MacroDeskHistoryChart || import('./history-chart.js').then(() => window.MacroDeskHistoryChart);
+  const exportModule = () => window.MacroDeskHistoryExport || import('./history-export.js').then(() => window.MacroDeskHistoryExport);
+
+  async function render(el, {esc, session, active}) {
+    unmount();
+    const auth = await session();
+    if (!active()) return;
+    if (!auth?.access_token || !auth.user?.id) {
+      clear();
+      el.textContent = 'Sign in to open market history.';
+      return;
+    }
+    if (auth.user.id !== currentUser) clear();
+    const user = currentUser = auth.user.id;
+    const host = document.createElement('section');
+    host.className = 'hist';
+    const $ = selector => host.querySelector(selector);
+    const alive = () => active() && host.parentNode === el && currentUser === user;
+    host.textContent = 'Loading the series list…';
+    el.replaceChildren(host);
+    let timer;
+    cleanup = () => {
+      clearInterval(timer);
+      host.remove();
+    };
+
+    async function read(meta) {
+      const s = await session();
+      if (!alive() || !s?.access_token || s.user?.id !== user) throw new Error('No active session');
+      const query = meta ? '?' + new URLSearchParams({id: meta.id, sha: meta.sha256}) : '';
+      const r = await fetch('/api/history/read' + query, {
+        headers: {Authorization: 'Bearer ' + s.access_token}, cache: 'no-store',
+        credentials: 'omit', redirect: 'error', referrerPolicy: 'no-referrer',
+      });
+      if (!r.ok) throw new Error('History unavailable');
+      return r.json();
+    }
+
+    const derived = new Map();
+    async function load(meta) {
+      if (derived.has(meta.id)) return derived.get(meta.id);
+      const key = meta.id + '/' + meta.sha256;
+      if (!files.has(key)) {
+        const pending = read(meta).then(data => {
+          if (data.id !== meta.id || data.d.length !== meta.rows || data.d[0] !== meta.first ||
+              data.d.at(-1) !== meta.last || !['o', 'h', 'l', 'c'].every(k => data[k]?.length === meta.rows)) {
+            throw new Error('Index and file differ');
+          }
+          return data;
+        });
+        files.set(key, pending);
+        pending.catch(() => { if (files.get(key) === pending) files.delete(key); });
+      }
+      return files.get(key);
+    }
+
+    let index;
+    try {
+      index = await read();
+      if (index.version !== 1 || !Array.isArray(index.series) || !index.series.length) throw new Error();
+    } catch {
+      if (!alive()) return;
+      host.innerHTML = '<div class="card empty" role="alert">History index unavailable. <button>Retry</button></div>';
+      $('button').onclick = () => render(el, {esc, session, active});
+      return;
+    }
+    if (!alive()) return;
+    const byId = new Map(index.series.map(meta => [meta.id, meta]));
+    const searchable = index.series.map(m => ({
+      meta: m, id: tidy(m.id), terms: [m.id, m.name, m.aliases].map(tidy).join(' '),
+    }));
+    const valid = m => m?.rows > 0 && !!m.sha256;
+    for (const id of basket) if (!valid(byId.get(id))) basket.delete(id);
+    for (const key of files.keys()) {
+      const [id, sha] = key.split('/');
+      if (byId.get(id)?.sha256 !== sha) files.delete(key);
+    }
+    const regions = [...new Set(index.series.map(m => m.region).filter(Boolean))].sort();
+    let asset = 'All', show = 40, slot = 0, selected, page, rows, preset = '1Y', busy = false;
+    host.innerHTML = `
+      <header class="hist-head"><h1>Market history</h1>
+        <div class="hist-info"><span data-health></span><button data-refresh>Refresh</button></div>
+      </header>
+      <div class="hist-grid">
+        <section class="hist-find">
+          <div class="hist-query">
+            <input type="search" autocomplete="off" aria-label="Search history" placeholder="Ticker, name or alias" spellcheck="false">
+            <select aria-label="Region"><option value="">All regions</option>${regions.map(v => '<option>' + esc(v) + '</option>').join('')}</select>
+          </div>
+          <div class="hist-chips">${classes.map(v => `<button data-class="${v}">${v}</button>`).join('')}</div>
+          <div data-basket></div>
+          <div class="hist-tools">
+            <span data-total role="status"></span>
+            <button data-toggle hidden></button>
+          </div>
+          <div class="hist-list"></div>
+        </section>
+        <section class="hist-view"></section>
+      </div>
+      <div class="hist-error" role="alert" hidden></div>`;
+    const query = $('input[type=search]'), region = $('select'), list = $('.hist-list'), view = $('.hist-view');
+    const error = message => {
+      const node = $('.hist-error');
+      node.hidden = !message;
+      node.textContent = message;
+    };
+    function badge(m) {
+      return `<span data-clock="${esc(m.id)}" class="hist-late">${lag(m)}</span>`;
+    }
+    function freshness() {
+      const stored = index.series.filter(valid);
+      const behind = stored.filter(m => lag(m)).length;
+      const count = $('[data-health]');
+      count.textContent = stored.length + ' series · ' + behind + ' stale';
+      count.classList.toggle('warn', !!behind);
+      count.title = 'Index as of ' + index.asof + ' · ' + (index.series.length - stored.length) + ' unavailable';
+      host.querySelectorAll('[data-clock]').forEach(node => {
+        node.textContent = lag(byId.get(node.dataset.clock));
+      });
+    }
+    const kind = m => m.bar_type === 'ohlc' ? 'OHLC' : 'close only';
+    const warning = m => m.status === 'mismatch' ? 'source mismatch' : m.status === 'failed' ? 'update failed' : '';
+    function addButton(m, compact) {
+      const inBasket = basket.has(m.id);
+      return `<button data-add="${esc(m.id)}" aria-pressed="${inBasket}" aria-label="${inBasket ? 'Remove' : 'Add'} ${esc(m.id)} ${inBasket ? 'from' : 'to'} basket">${compact ? (inBasket ? '✓' : '+') : (inBasket ? '✓ Basket' : '+ Basket')}</button>`;
+    }
+    function hits() {
+      const terms = query.value.trim().split(/\s+/).map(tidy);
+      const matches = searchable.filter(({meta, terms: tokens}) =>
+        (asset === 'All' || meta.asset_class === asset) && (!region.value || meta.region === region.value) &&
+        terms.every(t => tokens.includes(t)));
+      if (terms[0]) {
+        const exact = terms.join('');
+        const priority = ({id, meta}) => id === exact ? 0 : id.startsWith(terms[0]) ? 1 :
+          tidy(meta.aliases) === exact ? 2 : meta.asset_class === 'FX' && id.includes('usd') ? 3 : 4;
+        matches.sort((a, b) => priority(a) - priority(b));
+      }
+      host.querySelectorAll('[data-class]').forEach(b => b.setAttribute('aria-pressed', b.dataset.class === asset));
+      $('[data-total]').textContent = matches.length + (matches.length === 1 ? ' match' : ' matches');
+      list.innerHTML = matches.slice(0, show).map(({meta: m}) => {
+        const id = esc(m.id), ok = valid(m);
+        return `<div class="hist-row" data-selected="${selected?.meta === m}">
+          <button data-open="${id}" ${ok ? '' : 'disabled'} aria-label="Chart ${id}">
+            <span><strong>${id}</strong> ${m.name === m.id ? '' : esc(m.name)}</span>
+            <small>${ok ? `since ${esc(m.first.slice(0, 4))} · ${kind(m)} · as of ${esc(m.last)}` : 'Unavailable · ' + esc(m.source)}</small>
+            ${ok ? badge(m) : ''}<span class="hist-late">${warning(m)}</span>
+          </button>
+          ${ok ? `<button data-table="${id}" aria-label="Table ${id}">Table</button>${addButton(m, true)}` : ''}
+        </div>`;
+      }).join('') || '<p class="empty">No matches. Try a ticker or clear your filters.</p>';
+      if (matches.length > show) list.insertAdjacentHTML('beforeend', '<button data-more>More results</button>');
+    }
+    function expand(open) {
+      const toggle = $('[data-toggle]');
+      list.hidden = !open;
+      toggle.hidden = !selected;
+      toggle.textContent = open ? 'Hide list' : 'Show list';
+      toggle.setAttribute('aria-expanded', open);
+    }
+    function filter() {
+      show = 40;
+      hits();
+      expand(true);
+      list.scrollTop = 0;
+    }
+    function basketBounds() {
+      if (selected && preset !== 'Max') return {from: selected.from, to: selected.to};
+      const group = [...basket].map(id => byId.get(id));
+      const first = group.map(m => m.first).sort()[0], last = group.map(m => m.last).sort().at(-1);
+      return periodBounds({first, last}, preset || '1Y');
+    }
+    function drawBasket() {
+      const panel = $('[data-basket]');
+      panel.hidden = !basket.size;
+      if (!basket.size) return;
+      const {from, to} = basketBounds();
+      panel.innerHTML = `<div class="hist-tools"><b>Basket · ${basket.size}</b>
+        <button data-workbook ${busy ? 'disabled' : ''}>${busy ? 'Preparing…' : 'Excel workbook'}</button></div>
+        <div class="hist-picks">${[...basket].map(id => `<button data-remove="${esc(id)}" aria-label="Remove ${esc(id)}">${esc(id)} ×</button>`).join('')}</div>
+        <small>${esc(from)} – ${esc(to)} · ${preset || 'Custom'}</small>`;
+    }
+    function toggleBasket(id) {
+      if (basket.has(id)) basket.delete(id);
+      else basket.add(id);
+      drawBasket();
+      for (const b of host.querySelectorAll('[data-add]')) {
+        if (b.dataset.add === id) b.outerHTML = addButton(byId.get(id), !!b.closest('.hist-row'));
+      }
+      error('');
+    }
+    async function download(b, type) {
+      error('');
+      b.disabled = true;
+      try {
+        const items = [];
+        if (type === 'workbook') {
+          busy = true;
+          drawBasket();
+          const bounds = basketBounds();
+          for (const id of [...basket]) {
+            const meta = byId.get(id);
+            const data = await load(meta);
+            if (!alive()) return;
+            if (!data.d.some(d => d >= bounds.from && d <= bounds.to)) {
+              error(id + ' has no bars in this range. Change the range or remove it from the basket.');
+              return;
+            }
+            items.push({meta, data, ...bounds});
+          }
+        } else {
+          items.push({...selected});
+        }
+        const writer = await exportModule();
+        for (const item of items) item.lagText = lag(item.meta);
+        if (!alive()) return;
+        if (type === 'csv') writer.csv(items[0]);
+        else writer.xlsx(items);
+      } catch {
+        if (alive()) error('Download failed. Refresh the index and try again.');
+      } finally {
+        if (type === 'workbook') { busy = false; drawBasket(); }
+        b.disabled = false;
+      }
+    }
+    function summary() {
+      const x = stats(selected.data, selected.meta, rows);
+      const change = x.move == null ? '—' : (x.move > 0 ? '+' : '') + x.move.toFixed(2) + x.unit;
+      const vol = x.vol == null ? '—' : x.vol.toFixed(2) + x.unit;
+      return `<dl class="hist-summary">
+        <div><dt>Change</dt><dd class="${x.move > 0 ? 'pos' : x.move < 0 ? 'neg' : ''}">${change}</dd></div>
+        <div title="Sample standard deviation of daily log returns or basis point changes, annualised at 252 sessions"><dt>Vol · ann.</dt><dd>${vol}</dd></div>
+        <div title="Percentage of all closes at or below the selected range’s final close"><dt>Percentile</dt><dd>${x.rank.toFixed(1)}%</dd></div>
+        <div><dt>High</dt><dd>${num(x.high)} <small>${esc(x.highDay)}</small></dd></div>
+        <div><dt>Low</dt><dd>${num(x.low)} <small>${esc(x.lowDay)}</small></dd></div>
+      </dl>`;
+    }
+    function table() {
+      const {data, meta} = selected;
+      const end = rows.length - page * pageSize;
+      const part = rows.slice(Math.max(0, end - pageSize), end).reverse();
+      const pages = Math.ceil(rows.length / pageSize);
+      const body = part.map(i => `<tr><td>${esc(data.d[i])}</td>${['o', 'h', 'l', 'c'].map(k =>
+        `<td title="${esc(data[k][i] ?? '')}">${num(data[k][i])}</td>`).join('')}</tr>`).join('');
+      $('[data-bars]').innerHTML = `
+        <div class="hist-tools">
+          <span>${rows.length.toLocaleString('en-US')} bars · ${esc(meta.unit)}</span>
+          <div class="hist-pages">
+            <button data-page="-1" aria-label="Newer" ${page ? '' : 'disabled'}>‹</button>
+            <select aria-label="Page">${Array.from({length: pages}, (_, n) =>
+              `<option value="${n}" ${page === n ? 'selected' : ''}>${n + 1} / ${pages}</option>`).join('')}</select>
+            <button data-page="1" aria-label="Older" ${page + 1 < pages ? '' : 'disabled'}>›</button>
+          </div>
+        </div>
+        <div class="hist-scroll">
+          <table><thead><tr><th>Date</th><th>Open</th><th>High</th><th>Low</th><th>Close</th></tr></thead>
+          <tbody>${body}</tbody></table>
+        </div>`;
+    }
+    function drawRange() {
+      const {from, to, data} = selected;
+      rows = [];
+      data.d.forEach((d, i) => { if (from <= d && d <= to) rows.push(i); });
+      page = 0;
+      $('[data-from]').value = from;
+      $('[data-to]').value = to;
+      host.querySelectorAll('[data-range]').forEach(b => b.setAttribute('aria-pressed', b.dataset.range === preset));
+      host.querySelectorAll('[data-xlsx],[data-csv],[data-chart]').forEach(b => { b.disabled = !rows.length; });
+      $('[data-summary]').innerHTML = rows.length ? summary() : '<p class="empty">No sessions in this range.</p>';
+      if (rows.length) table();
+      else $('[data-bars]').replaceChildren();
+      drawBasket();
+    }
+    function sourceLink(role, label, url, note) {
+      // An invalid locator is displayed as text. Never resolve a relative URL
+      // on the desk origin, open a non-web scheme or expose the caller URL.
+      try {
+        const dest = new URL(url);
+        if (dest.protocol === 'https:' && !dest.username && !dest.password && !dest.port &&
+            /\.[a-z]{2,}$/i.test(dest.hostname) && !/\.(local|internal|localhost)$/i.test(dest.hostname)) {
+          return `<a data-source="${role}" href="${esc(dest.href)}" target="_blank" rel="noopener noreferrer"
+            referrerpolicy="no-referrer" title="${esc(note || label)}" aria-label="${esc(label)} (opens in new tab)">${esc(label)}</a>`;
+        }
+      } catch { /* Missing or malformed public link. */ }
+      return esc(label);
+    }
+    function provenance(m) {
+      const split = m.prefix && m.prefix_last && m.primary_first;
+      const primary = sourceLink('primary', 'Source: ' + m.source, m.source_url, m.source_note);
+      const prefix = split && sourceLink('prefix', 'Earlier: ' + m.prefix, m.prefix_url, m.prefix_note);
+      const reference = m.checked || m.second;
+      const check = reference ? sourceLink('second', (m.checked ? 'checked vs ' : 'Second source: ') + reference,
+        m.second_source_url, m.second_source_note) : '';
+      return `<span>${m.checked ? '' : 'unchecked' + (check ? ' · ' : '')}${check}</span>
+        <span>${primary}${split ? ` <span class="hist-period">${esc(m.primary_first)} – ${esc(m.last)}</span>` : ''}</span>
+        ${split ? `<span>${prefix} <span class="hist-period">${esc(m.first)} – ${esc(m.prefix_last)}</span></span>` : ''}`;
+    }
+    // Optional curve module only becomes reachable with published curve metadata.
+    const curvesAvailable = index.series.some(s => s.id.startsWith('CRV_') && valid(s));
+    async function openCurve() {
+      const version = slot;
+      try {
+        if (!window.MacroDeskCurves) await import('./history-curves.js');
+        if (!alive() || version !== slot) return;
+        await window.MacroDeskCurves.open({
+          meta: selected.meta, asOf: selected.to, universe: index.series, esc,
+          load: async meta => ({meta, data: await load(meta)}),
+          showDerived: ({meta, data}) => {
+            if (!alive() || version !== slot) return;
+            ++slot;
+            byId.set(meta.id, meta);
+            derived.set(meta.id, data);
+            preset = '1Y';
+            selected = {meta, data, ...periodBounds(meta, preset)};
+            detail();
+            hits();
+          },
+        });
+      } catch {
+        if (alive() && version === slot) error('Could not load this curve. Try another date or refresh the list.');
+      }
+    }
+    function detail() {
+      const {meta: m, data} = selected;
+      const dates = data.rolls || [];
+      const splice = m.bar_type === 'close' ? '' : m.splice;
+      view.innerHTML = `
+        <div class="hist-identity">
+          <div><h2>${esc(m.id)}</h2><span>${m.name === m.id ? esc(m.asset_class) : esc(m.name)}</span></div>
+          ${curvesAvailable && m.asset_class === 'Rates' && (/^(Government|Swap|OIS|IRS)/i.test(m.sub_class) || m.id.startsWith('CRV_')) ? '<button data-curve>Curve</button>' : ''}
+          <button data-chart>Chart ↗</button>
+        </div>
+        <div class="hist-caption">
+          <span>as of ${esc(m.last)} · ${kind(m)}</span>
+          ${badge(m)}<span class="hist-late">${warning(m)}</span>
+          ${provenance(m)}
+        </div>
+        ${splice ? `<div class="hist-note">close only before ${esc(splice)}</div>` : ''}
+        <details class="hist-meta">
+          <summary>Source notes · ${esc(m.unit)}${dates.length ? ' · ' + dates.length + ' rolls' : ''}</summary>
+          <p>${esc(m.symbol)} · ${esc(m.calendar)} · ${esc(m.first)} – ${esc(m.last)}</p>
+          ${m.source_note ? `<p><b>${esc(m.source)}</b> · ${esc(m.source_note)}</p>` : ''}
+          ${m.prefix_last && m.prefix_note ? `<p><b>${esc(m.prefix)}</b> · ${esc(m.prefix_note)}</p>` : ''}
+          ${m.second_source_note ? `<p><b>${esc(m.second)}</b> · ${esc(m.second_source_note)}</p>` : ''}
+          ${m.convention ? `<p>${esc(m.convention)}</p>` : ''}
+          ${m.roll_note ? `<p>${esc(m.roll_note)}</p>` : ''}
+          ${dates.length ? `<p class="hist-rolls">Roll dates · ${esc(dates.join(', '))}</p>` : ''}
+          <p>${esc(m.licence)}</p>
+          <p>High and low include closes on days without a range. Vol uses 252 sessions and daily log returns or yield changes in bp. Percentile compares the final close with all historical closes.</p>
+        </details>
+        <div class="hist-tenors">${tenors.map(t => `<button data-range="${t}">${t}</button>`).join('')}</div>
+        <div class="hist-dates">${['from', 'to'].map(key => `
+          <label>${key === 'from' ? 'From' : 'To'}<input type="date" data-${key} min="${esc(m.first)}" max="${esc(m.last)}"></label>`).join('')}
+        </div>
+        <div data-summary></div>
+        <div class="hist-actions">${addButton(m, false)}
+          <button data-xlsx>Excel</button><button data-csv>CSV</button>
+        </div>
+        <div data-bars></div>`;
+      drawRange();
+    }
+    async function chart(item, version, service) {
+      try {
+        const api = await service;
+        if (alive() && version === slot) await api.open({...item, lagText: lag(item.meta)});
+      } catch {
+        if (alive() && version === slot) error('Chart unavailable. The table is still available.');
+      }
+    }
+    async function choose(id, withChart) {
+      error('');
+      const meta = byId.get(id), version = ++slot;
+      if (!valid(meta)) return;
+      const service = withChart && Promise.resolve(openChart()).catch(() => null);
+      selected = null;
+      preset = '1Y';
+      view.textContent = 'Loading ' + id + '…';
+      try {
+        const data = await load(meta);
+        if (!alive() || version !== slot) return;
+        selected = {data, meta, ...periodBounds(meta, preset)};
+        hits();
+        detail();
+        const mobile = window.matchMedia('(max-width: 799px)').matches;
+        expand(!mobile);
+        if (mobile && host.getBoundingClientRect().top < 0) window.scrollTo(0, 0);
+        if (withChart) await chart(selected, version, service);
+      } catch {
+        if (!alive() || version !== slot) return;
+        selected = null;
+        view.textContent = 'Could not load ' + id + '. Refresh the list to retry.';
+        expand(true);
+      }
+    }
+    function changeDate(field, value) {
+      const {first, last} = selected.meta;
+      const d = value || selected[field];
+      selected[field] = d < first ? first : d > last ? last : d;
+      if (selected.from > selected.to) selected[field === 'from' ? 'to' : 'from'] = selected[field];
+      preset = null;
+      drawRange();
+    }
+    query.oninput = filter;
+    query.onfocus = () => expand(true);
+    query.onkeydown = e => {
+      if (e.key === 'Enter') list.querySelector('[data-open]:not(:disabled)')?.click();
+      if (e.key === 'Escape' && selected) expand(false);
+    };
+    host.onchange = e => {
+      const input = e.target;
+      if (input === region) filter();
+      else if (input.hasAttribute('data-from')) changeDate('from', input.value);
+      else if (input.hasAttribute('data-to')) changeDate('to', input.value);
+      else if (input.matches('.hist-pages select')) { page = Number(input.value); table(); }
+    };
+    host.onclick = e => {
+      const b = e.target.closest('button');
+      if (!b || b.disabled || !alive()) return;
+      const k = b.dataset;
+      error('');
+      if (k.class) { asset = k.class; filter(); }
+      else if (k.add || k.remove) toggleBasket(k.add || k.remove);
+      else if (k.open || k.table) choose(k.open || k.table, !!k.open);
+      else if (k.range) {
+        preset = k.range;
+        Object.assign(selected, periodBounds(selected.meta, preset));
+        drawRange();
+      } else if (k.page) { page += Number(k.page); table(); }
+      else if ('more' in k) { show += 40; hits(); }
+      else if ('toggle' in k) expand(list.hidden);
+      else if ('curve' in k) openCurve();
+      else if ('chart' in k) chart(selected, slot, openChart());
+      else if ('xlsx' in k) download(b, 'xlsx');
+      else if ('csv' in k) download(b, 'csv');
+      else if ('workbook' in k) download(b, 'workbook');
+      else if ('refresh' in k) render(el, {esc, session, active});
+    };
+    hits();
+    drawBasket();
+    freshness();
+    timer = setInterval(freshness, 60000);
+  }
+  window.MacroDeskHistory = { render, unmount, clear };
+})();
