@@ -57,7 +57,7 @@ then weekly, monthly, one-shots, and switched-off tasks last.
 | Slack Daily Digest [Claude] | `trig_01H1iRyyynLEybfv6E8JwVEZ` | 04:03 daily | claude-opus-5-5 | fresh | on | uploads Drive `slack_digest_latest` before emailing |
 | Feeder: podcast transcripts | `trig_011ybXd1mZjsDPYWFyu7VtX6` | 04:20 daily | not set | thread | on | transcripts the Podcast and YouTube digests read first |
 | Daily YouTube Digest | `trig_0194QEVwffX6ozu7t2WvhJmz` | 05:00 daily | claude-opus-5-5 | fresh | on | feed for the Takeaways |
-| Start desk data jobs 06:07 SGT | `trig_01WRhW7hhGuJtqCWk52udXST` | 06:07 daily (was 05:15 `trig_01Er6ziLL2yyZurkzWGBJQNZ`, off 12 Dec: it ran before the NY close) | not set | fresh | on | since 14 Dec pushes a `trigger/last.txt` commit to its OWN `claude/...` working branch; `desk-jobs-marker.yml` dispatches `desk-jobs-trigger.yml` on main (hybrid, drivers, technicals, trend labels, history; Vol and desk health follow) and deletes the marker branch. The old push to branch `desk-jobs-trigger` was blocked by the safety check 13 and 14 Dec (a card each morning); never asks the owner (Open items 68) |
+| Start desk data jobs 06:07 SGT | `trig_01Xuj5vDLRhpSABBTJZLtZUK` | 06:07 daily (replaces `trig_01WRhW7hhGuJtqCWk52udXST`, off 14 Dec: its prompt could not be edited; before that 05:15 `trig_01Er6ziLL2yyZurkzWGBJQNZ`, off 12 Dec: it ran before the NY close) | not set | fresh | on | created 14 Dec; since 14 Dec pushes a `trigger/last.txt` commit to its OWN `claude/...` working branch; `desk-jobs-marker.yml` dispatches `desk-jobs-trigger.yml` on main (hybrid, drivers, technicals, trend labels, history; Vol and desk health follow) and deletes the marker branch. The old push to branch `desk-jobs-trigger` was blocked by the safety check 13 and 14 Dec (a card each morning); never asks the owner (Open items 68) |
 | Start desk data jobs 05:15 SGT (second copy, direct dispatch, blocked 10 Dec) | `trig_01UCgWjy8KyZv85dkaQbJavC` | 05:15 daily | not set | fresh | off | switched off 11 Dec |
 | Start desk data jobs 05:15 SGT (first copy) | `trig_01ByuedrSN4CT95FvSN5AMJy` | 05:15 daily | not set | fresh | off | last ran 9 Dec 05:15 |
 | Feeder: media attention table | `trig_01LpdVu1akXy9sHddyah3j6n` | 05:45 daily | not set | thread | on | writes Drive `gdelt_attention_latest` (R04); the feeders wake one thread, `docs/feeders.md` |
@@ -1822,7 +1822,10 @@ a compliance view). Details in `docs/history.md`.
     working branch and pushes that; `.github/workflows/desk-jobs-marker.yml` dispatches `desk-jobs-trigger.yml` on
     main and ~3 min later closes any PR from that branch and deletes it, only if its sole change against main is
     `trigger/last.txt`. Task prompt replaced (same id); it never asks the owner, the Desk health job is the back-up.
-    Branch `desk-jobs-trigger` and its push trigger stay as a manual fallback. CHECK Tue 15 Dec 06:07 SGT run.
+    Branch `desk-jobs-trigger` and its push trigger stay as a manual fallback. The old task's prompt could not be
+    edited, so it is off and `trig_01Xuj5vDLRhpSABBTJZLtZUK` replaces it (06:07 SGT, PR #426). LIVE TEST 14 Dec 07:21
+    SGT (one-off run of the same prompt): push not blocked, marker run 49178222818 dispatched desk-jobs-trigger on main
+    (run 49178230262) and deleted the branch; the run's thread resolved itself with no message. CHECK Tue 15 Dec 06:07 SGT run.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
