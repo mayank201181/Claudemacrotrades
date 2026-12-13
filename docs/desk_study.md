@@ -26,6 +26,12 @@ study survives, or a published finding changes the read); otherwise it logs "no 
 - Astra only on escalation (data beyond daily Yahoo/FRED or >30 min compute): the note ends with a paste-ready
   ASTRA CANDIDATE prompt, at most one a week. ChatGPT credits are scarce.
 - Ask for a specific study by emailing himself with subject starting "STUDY:".
+- LOG FORMAT (from 20 Dec 2026, R81 study leads): every call line in `desk_study_log` carries a kill and a one-line
+  reason so the daily study-leads file can hand it to both Takeaways as a lead:
+  `date | market | call | horizon | level at call | kill: <level or event that breaks the call> | why: <one line> | email line`.
+  The call says the direction in words (lower/higher, up/down). When scoring an old call, append a field
+  `score: right|wrong|open` to its line; "score: wrong" removes it from the leads. Calls stay leads until their
+  longest horizon ends (`docs/study_leads.md`).
 
 Worked example (11 Dec 2026, project files `amfx_style/`): the year-end extrapolation replicated on 75 assets,
 2001-2025: +0.23 sd a trade, 63% hit, 18/25 years positive (AMFX: 24/26), t 4.2 with years as observations; December

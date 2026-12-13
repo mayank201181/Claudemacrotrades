@@ -12,6 +12,14 @@ Earlier: 2026-12-07 (RESEARCH RADAR SCREEN: daily 20:07 SGT task trig_01B654g11A
 
 ## Part 0 — entries since 10 Nov 2026 (newest first)
 
+**13 Dec 2026, afternoon: study calls become trades or logged rejections, R81 (thread "Turn study calls into trades").** The first weekly desk study (13 Dec) made three directional calls, but no rule told either Takeaways to read `desk_study_log`, and the Gemini analog engine's five daily
+CONTRADICTIONS candidates were printed (at most two) and never tested. The owner asked that every such call reach the
+trade list with a one-line reason and its source, keeping both books and adding no trade categories. Built the same
+afternoon: `scripts/study_leads/build_leads.py`, a 06:31 SGT task writing Drive `study_leads_latest`, and R81 (in force
+early) obliging both books to test every lead into a card tagged "[lead <id>, <source>]" or a TESTED line ending
+"[lead <id>]" that `dash.tested_ideas` stores. Kill levels for those calls sit in the private manual-leads file (project files);
+the desk study log gains kill and why fields from 20 Dec. `docs/study_leads.md`.
+
 **12 Dec 2026, evening: Asia sweep and ASIA RADAR (thread "Improve Asia coverage in Takeaways").** The owner saw Gemini
 Neon lead with Thai PM Anutin surviving the 11 Dec no-confidence vote (346-148) and could not find it in Fable or Opus.
 `dash.digests` showed Opus without it and Fable with one trailing clause sourced to the Pipeline Neon edition, though

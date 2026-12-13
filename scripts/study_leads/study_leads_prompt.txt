@@ -1,0 +1,22 @@
+STUDY LEADS: daily list of study and pattern calls that both Macro Takeaways must test (about 06:31 Singapore time; built 13 Dec 2026 on the owner's ask, thread "Turn study calls into trades"; rule R81).
+
+You are a scheduled run with no memory of earlier runs. This prompt is everything you know. Work silently, ask nobody anything, never wait for a reply. If a step fails, note it and carry on. Finish inside 10 minutes. You build one plain-text file by running a script and upload it to Google Drive. You write no analysis of your own and never type file contents by hand.
+
+STEP 1. In the shell: mkdir -p $HOME/sl/in && cd $HOME/sl && TZ=Asia/Singapore date "+%F %H:%M"
+D is the date printed (YYYY-MM-DD), T the time.
+
+STEP 2. Inputs (Google Drive; download_file_content saves each file to disk and its result names the saved path: copy that file with cp, never retype its text). Drive folder F = 1LLeuELL8CLpWmtcywt2DiCpJVopNgyqm.
+ a) desk_study_log: search_files query "parentId = '1LLeuELL8CLpWmtcywt2DiCpJVopNgyqm' and title contains 'desk_study_log'", orderBy "modifiedTime desc", pageSize 3, excludeContentSnippets true; download the newest; cp to $HOME/sl/in/desk_study_log.txt.
+ b) extremes_latest: same folder, query "parentId = '1LLeuELL8CLpWmtcywt2DiCpJVopNgyqm' and title = 'extremes_latest'", newest; cp to $HOME/sl/in/extremes_latest.txt. If its first line does not say "built" with today's date (e.g. "built Mon 14 Dec 2026"), run `sleep 240` once and search again; if still not today's, use it anyway (the script marks it stale).
+ c) gaid_analogs_current: download_file_content with fileId 1gAirgGwTEOjGesMMTkBmUkMIClVGJNbpzlHORM_24EA and exportMimeType "text/plain"; cp to $HOME/sl/in/gaid_analogs.txt.
+A missing input is skipped (leave its file absent).
+
+STEP 3. Run exactly:
+cp /mnt/project-files/study_leads/build_leads.py $HOME/sl/build_leads.py; PREV=$(ls /mnt/project-files/study_leads/leads/study_leads_*.txt 2>/dev/null | grep -v "study_leads_$D.txt" | sort | tail -1); python3 -I $HOME/sl/build_leads.py --today $D --now "$T" --out $HOME/sl/study_leads_latest.txt --desk $HOME/sl/in/desk_study_log.txt --extremes $HOME/sl/in/extremes_latest.txt --analogs $HOME/sl/in/gaid_analogs.txt --manual /mnt/project-files/study_leads/manual_leads.txt ${PREV:+--prev "$PREV"}; head -1 $HOME/sl/study_leads_latest.txt; tail -12 $HOME/sl/study_leads_latest.txt
+(with D and T filled in). If the script fails, write the error into $HOME/sl/study_leads_latest.txt as "STUDY LEADS built: <D> <T> SGT | live leads: 0 (build failed: <error>)" followed by "END STUDY LEADS <D>", and go on. Never edit the script.
+
+STEP 4. Upload. In the shell: sha256sum $HOME/sl/study_leads_latest.txt; wc -c $HOME/sl/study_leads_latest.txt; readlink -f $HOME/sl/study_leads_latest.txt
+Call Google Drive create_file with parentId "1LLeuELL8CLpWmtcywt2DiCpJVopNgyqm", title "study_leads_latest", contentMimeType "text/plain", disableConversionToGoogleType true and base64Content "sha256:<the 64 hex characters>:<the absolute path from readlink>" (a file reference: the app sends the file's own bytes). The returned fileSize must equal wc -c; if the call errors or the size differs, call create_file once more with textContent holding the file's exact text. Never trash, move or edit any other Drive file.
+Then: mkdir -p /mnt/project-files/study_leads/leads && cp $HOME/sl/study_leads_latest.txt /mnt/project-files/study_leads/leads/study_leads_$D.txt && echo "$D $T,$(head -1 $HOME/sl/study_leads_latest.txt | cut -c1-160),uploaded" >> /mnt/project-files/study_leads/status.csv
+
+STEP 5. Finish quietly. You run as a new thread of a project whose owner must not be disturbed by this run: post no checklist, post no message to him, send nothing to the coordinator, open no pull request and touch no repository file, send no email, write nothing to any database and change no scheduled task. Rename the thread to "Study leads <D>" if you have a rename tool; if you have set_thread_resolved, call it with resolved true; end the turn with the no_reply_needed tool (reason nothing_to_add). Your last plain line of text: "study leads <D>: <n> leads, uploaded <fileSize> bytes" or the reason it failed.

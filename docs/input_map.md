@@ -16,6 +16,7 @@ Times are SGT. "Both" = the Fable and Opus Takeaways (every rule in force is sco
 | Bloomberg headlines | Claude task `trig_01Dxx6Vy…` | 05:56 | Drive `bloomberg_headlines_latest` | both | R61 (from Sun 6 Dec) |
 | Inbox sweep | Claude task `trig_01MHVCje…` | 06:02 | Drive `inbox_sweep_latest` | all five Takeaways | R49, Gemini prompts, Pipeline Neon |
 | Extremes scanner | Claude feeder `trig_015XKVVp…` | 06:10 | Drive `extremes_latest` | both | R25 |
+| Study leads (desk study, scanner, seasonal, CFTC, Gemini analog candidates, manual) | Claude task `trig_01SLK6sk…` (`scripts/study_leads/`) | 06:31 | Drive `study_leads_latest` | both | R81 (from Mon 14 Dec) |
 | Hybrid brief, correlation shifts | GitHub workflow `hybrid.yml` (Astra A43-A44) | 05:10 / 06:20 | branch `hybrid-data` | both | R55, R58, R59 (from Sun 6 Dec) |
 | Vol tab | GitHub workflow `vol.yml` (Astra A45), after Hybrid | ~06:30 | branch `vol-data` (`brief.json`) | both | R62 desk pack, section 2 |
 | Technicals | GitHub workflow `technicals.yml` (Astra A49) | 06:15, 18:45 | branch `technicals-data` | nobody, on purpose (owner's rule: information only until a signal passes out of sample) | R62 shows freshness only |
