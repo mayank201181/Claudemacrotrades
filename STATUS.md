@@ -1790,6 +1790,18 @@ a compliance view). Details in `docs/history.md`.
     Checks owed: Mon 14 Dec 05:51 sweep file exists and was built from the file prompt (else switch `trig_01GdJd…` back
     on); 06:38 pack carries FUNDING; Fable footer row "Opus strengths (R82):", email under 95 KB, landed by 07:45.
 
+66. **History tab: private daily OHLC database for every market series, built by Astra A64 (13 Dec 2026; owner's ask,
+    thread "Build historical market data tab").** Search any FX, rates/bond/swap, commodity, equity or vol series; date
+    range (1Y default, Max); Excel/CSV download built in the browser (basket = one workbook); chart on tap with 1M-20Y
+    and Max tenors. History as one compressed file per series in the private Vercel Blob (A52 route: OIDC writes,
+    Supabase session reads), never on a public branch or in Supabase tables; lazy-loaded per series; `history.yml` daily
+    append from the 06:07 SGT trigger, "stale by N days" per series, desk health picks it up; second-source cross-check.
+    Behind sign-in only, no share link (vendor reuse terms). Prompt `astra_tasks/A64_history_tab.md`, pasted 13 Dec
+    ~19:00 SGT (Claude, Mac built-in browser, new chat, Work mode, GPT-6.3 Astra Ultra, sha256 1a4cce64... verified):
+    https://chatgpt.com/c/6b1e7956-493c-83ec-885b-3c4967464389 . Astra opens DRAFT PRs `astra/a64-*` only (no merge, no
+    data-branch push, no SQL, no logins); Claude verifies, runs Codex review, merges, then checks the backfill and the
+    signed-in tab. Expected zip `astra_A64_history_tab.zip` on Drive root. OPEN.
+
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
 - 11 Dec: 2027 sell-side outlook consensus mapped from the owner's 18 free outlooks (15 houses; Fidelity, State Street, Invesco and Amundi give headlines only). House forecast table on Drive `sell_side_2027_consensus` (desk folder `1LLeu…`, reference for both Takeaways, never a gate); report in a private artifact. Wiring it into the Takeaways loaders is not done: it needs a rule if wanted.
