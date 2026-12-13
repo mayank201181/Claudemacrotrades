@@ -53,6 +53,27 @@ class TestSessions(unittest.TestCase):
         log = []
         return clean(frame, "DE10Y", log), log
 
+    def test_fx_bar_with_foreign_price_is_dropped_and_logged(self):
+        # USDCNH Dukascopy Dec 2025: a session high printed at a Brent-like 62 next to a 7.05 close.
+        index = pd.bdate_range("2025-11-03", periods=40)
+        price = 7.10 - np.arange(40) * 0.001
+        frame = pd.DataFrame(
+            dict(open=price, high=price + 0.01, low=price - 0.01, close=price), index=index
+        )
+        frame.iloc[30, frame.columns.get_loc("high")] = 62.0
+        log = []
+        out = clean(frame, "USDCNH", log, fx=True)
+        self.assertNotIn(index[30], out.index)
+        self.assertEqual(len(out), 39)
+        self.assertLess(out.high.max(), 7.2)
+        self.assertTrue(any("fx_price_outside" in str(e) for e in log))
+        # Not an FX asset: the guard does not run.
+        self.assertIn(index[30], clean(frame, "DE10Y", [], fx=False).index)
+        # Prefix stable: cleaning the first 31 bars drops the same bar and keeps the rest identical.
+        pd.testing.assert_frame_equal(
+            out.loc[: index[29]], clean(frame.iloc[:31], "USDCNH", [], fx=True), check_freq=False
+        )
+
     def test_missing_friday_never_becomes_fx_weekly_close(self):
         index = pd.bdate_range("2026-11-16", periods=9)
         price = np.arange(len(index)) + 100.0

@@ -22,10 +22,12 @@ def spec_hash():
     fingerprint = digest.hexdigest()
     # The two A54 releases add swap-specific dispatch. The nine retained sovereign cards
     # and their matching A52 chart proofs use the identical pre-A54 kernel.
-    # Any subsequent change to any hashed file falls outside this exact pair.
+    # Any other change to any hashed file falls outside this exact set.
     if fingerprint in {
         "d1f110c2803a518de9cd50acb7f6d402fba28199e73ca87c53aadd9a2b5fb4ad",
         "06640ed13de53fffb2edc235456aec3086c0d164b186a9fb12e0b893c8f9c572",
+        # 14 Dec 2026: FX-only sane-band guard in clean(); the sovereign rate path does not call it.
+        "2c57784fd285f5979e5f5dae9229ef4a919b823e674bb6a211b615da2446715a",
     }:
         return "6269ca8a0d5c1a16e451a79567f967034c20036c5942a570676c9b960f0abd46"
     return fingerprint
