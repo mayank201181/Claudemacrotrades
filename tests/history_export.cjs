@@ -9,7 +9,11 @@ const {workbook,csvFile} = window.MacroDeskHistoryExport;
 function fixture(id,j) {
   const data = {id,d:[],o:[],h:[],l:[],c:[],rolls:[]};
   const meta = {id,name:'Generated ' + id,source:'=Fixture & <source>',symbol:'Mock',unit:['price','bp','%'][j],
-    bar_type:j===1 ? 'close' : 'ohlc',prefix:j===1 ? 'Alternate fixture' : '',
+    source_url:'https://example.org/fixture/'+id+'/primary?sample=1&units=raw',source_note:'Choose "Sample", daily',
+    second:j===2 ? '' : 'Fixture check',checked:j===0 ? 'Fixture check' : '',
+    second_source_url:j===2 ? '' : 'https://example.org/fixture/'+id+'/second',second_source_note:'Compare close',
+    bar_type:j===1 ? 'close' : 'ohlc',prefix:j===2 ? '' : 'Alternate fixture',
+    prefix_url:j===2 ? '' : 'https://example.org/fixture/'+id+'/prefix',prefix_note:'Select the earlier file',
     roll_note:j===0 ? 'Generated, no adjustment' : '',splice:j===0 ? '2006-02-03' : j===1 ? '2026-01-02' : ''};
   const end = '2026-12-11', begin = j === 0 ? '1976-12-11' : '2025-10-01';
   let seed = 20261213 + j;
@@ -27,6 +31,8 @@ function fixture(id,j) {
     data.c.push(close);
   }
   meta.last = data.d.at(-1);
+  meta.primary_first = meta.splice || data.d[0];
+  meta.prefix_last = meta.splice ? data.d[data.d.indexOf(meta.splice)-1] : '';
   return {meta,data,from:'2025-12-11',to:end};
 }
 async function test(destination) {
@@ -41,9 +47,14 @@ async function test(destination) {
       await fs.writeFile(path.join(destination,name+'.json'),JSON.stringify(selection));
     }
     for (const item of selection) {
-      const text = await csvFile(item).text();
-      assert.equal(text.trimEnd().split('\r\n').length,1 + item.data.d.filter(d => d>=item.from && d<=item.to).length);
-      if (destination) await fs.writeFile(path.join(destination,name+'-'+item.meta.id+'.csv'),text);
+      const csv = Buffer.from(await csvFile(item).arrayBuffer());
+      const text = csv.toString('utf8');
+      assert.ok(text.includes(item.meta.source_url));
+      assert.ok(text.includes(`"'=Fixture`));
+      if (item.meta.second) assert.ok(text.includes(item.meta.second_source_url));
+      if (item.meta.prefix) assert.ok(text.includes(item.meta.prefix_url));
+      assert.equal(text.trimEnd().split('\r\n').length,13 + item.data.d.filter(d => d>=item.from && d<=item.to).length);
+      if (destination) await fs.writeFile(path.join(destination,name+'-'+item.meta.id+'.csv'),csv);
     }
   }
   assert.throws(() => workbook([{...items[0],data:items[1].data}]),/Mismatched/);

@@ -100,6 +100,10 @@
     return name;
   }
 
+  const labels = ['Instrument','Primary','Primary URL','Earlier source','Earlier URL',
+    'Check source','Check URL','Convention','Unit','Splice','Roll','As of'];
+  const join = (...values) => values.filter(Boolean).join(' · ') || 'None';
+
   function selected({meta,data,from,to,lagText}) {
     if (!meta.id || meta.id !== data.id) throw Error('Mismatched series.');
     const rows = [];
@@ -117,30 +121,44 @@
     const lag = lagText ?? (meta.stale ? 'stale by ' + meta.stale + ' days' : '');
     const warning = meta.status === 'mismatch' ? 'source mismatch' : meta.status === 'failed' ? 'update failed' : '';
     const prefix = meta.bar_type === 'close' ? (meta.prefix || 'Prior source') : 'Close only';
-    const source = [meta.source,meta.symbol,meta.bar_type !== 'close' && meta.prefix,meta.convention].filter(Boolean).join(' · ');
-    const notes = [meta.id + ' · ' + meta.name,source,
+    const last = meta.last || data.d.at(-1);
+    const primary = meta.primary_first || (meta.prefix_last ? '' : data.d[0]);
+    const earlier = meta.prefix_last ? data.d[0] + ' – ' + meta.prefix_last : 'Unused';
+    const notes = [
+      join(meta.id,meta.name),
+      join(meta.source,meta.symbol,primary && primary + ' – ' + last,meta.source_note),
+      meta.source_url || 'Unavailable',
+      meta.prefix ? join(meta.prefix,earlier,meta.prefix_note) : 'None',
+      meta.prefix_url || 'None',
+      meta.second ? join(meta.second,meta.checked ? 'Checked' : 'Unchecked',meta.second_source_note) : 'None',
+      meta.second_source_url || 'None',
+      meta.convention || 'None',
       meta.unit, meta.splice ? prefix + ' before ' + meta.splice : 'None', meta.roll_note || 'None',
-      [meta.last || data.d.at(-1),lag,warning].filter(Boolean).join(' · ')];
+      join(last,lag,warning)
+    ];
     return {meta,notes,headers,rows};
   }
 
   function sheet(headers,notes,rows,aligned) {
     const cols = headers.map((_,i) => column(i+1)), end = cols.at(-1);
-    const labels = ['Instrument','Source','Unit','Splice','Roll','As of'];
     const top = labels.length + 1;
     const width = aligned ? 36 : 19;
-    const xml = [`<worksheet xmlns="${BOOK}"><dimension ref="A1:${end}${top+rows.length}"/>
+    // Group the provenance rows for easy collapse. Keeping them outside the
+    // frozen pane lets a small screen scroll past long URLs to the data.
+    const xml = [`<worksheet xmlns="${BOOK}"><sheetPr><outlinePr summaryBelow="0"/></sheetPr>
+      <dimension ref="A1:${end}${top+rows.length}"/>
       <sheetViews><sheetView workbookViewId="0">
-        <pane xSplit="1" ySplit="${top}" topLeftCell="B${top+1}" activePane="bottomRight" state="frozen"/>
+        <pane xSplit="1" ySplit="1" topLeftCell="B2" activePane="bottomRight" state="frozen"/>
       </sheetView></sheetViews>
-      <cols><col min="1" max="1" width="17" customWidth="1"/>
+      <sheetFormatPr defaultRowHeight="15" outlineLevelRow="1"/>
+      <cols><col min="1" max="1" width="19" customWidth="1"/>
       <col min="2" max="${cols.length}" width="${width}" customWidth="1"/></cols><sheetData>`];
     const inline = (ref,text,style) => `<c r="${ref}" t="inlineStr" s="${style}"><is><t>${escape(text)}</t></is></c>`;
     labels.forEach((label,i) => {
       const values = notes.map(fields => fields[i]);
       const chars = aligned ? width - 4 : width*4 - 6;
-      const height = Math.min(120,Math.max(...values.map(v => Math.ceil(v.length/chars))) * 17 + 4);
-      xml.push(`<row r="${i+1}" ht="${height}" customHeight="1">`,inline('A'+(i+1),label,3));
+      const height = Math.min(300,Math.max(...values.map(v => Math.ceil(v.length/chars))) * 17 + 4);
+      xml.push(`<row r="${i+1}" ht="${height}" customHeight="1" outlineLevel="${i ? 1 : 0}">`,inline('A'+(i+1),label,3));
       values.forEach((v,j) => xml.push(inline(cols[j+1]+(i+1),v,4)));
       xml.push('</row>');
     });
@@ -202,9 +220,16 @@
   }
 
   function csvFile(item) {
-    const {headers,rows} = selected(item);
-    const header = headers.map(h => '"' + h.replace(/"/g,'""') + '"').join(',');
-    return new Blob([header+'\r\n',rows.map(row => row.join(',')+'\r\n').join('')],{type:'text/csv;charset=utf-8'});
+    const {headers,notes,rows} = selected(item);
+    // CSV fields can be evaluated as formulas even when quoted. Neutralise
+    // untrusted text only, retaining genuine negative numbers in observations.
+    const text = value => {
+      const v = String(value).replace(/[\r\n\t]+/g,' ');
+      return '"' + (/^\s*[=+@-]/.test(v) ? "'" : '') + v.replace(/"/g,'""') + '"';
+    };
+    const details = labels.map((label,i) => [label,notes[i],'','','']);
+    const header = [...details,headers].map(row => row.map(text).join(',')+'\r\n').join('');
+    return new Blob(['\uFEFF',header,rows.map(row => row.join(',')+'\r\n').join('')],{type:'text/csv;charset=utf-8'});
   }
 
   function save(blob,name) {

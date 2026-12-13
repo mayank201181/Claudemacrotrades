@@ -55,7 +55,11 @@
 .hist-picks [data-remove] { font-size: 12px; min-height: 31px; }
 .hist-view:not(:empty) { border-top: 1px solid var(--line); padding-top: 10px; }
 .hist-identity > div { display: flex; gap: 1px 10px; align-items: baseline; flex-wrap: wrap; flex: 1; overflow-wrap: anywhere; }
-.hist-caption { justify-content: flex-start; gap: 1px 9px; flex-wrap: wrap; margin-block: 4px; }
+.hist-caption { justify-content: flex-start; gap: 1px 9px; flex-wrap: wrap; margin-block: 4px; overflow-wrap: anywhere; }
+.hist-caption > span:not(:empty) { display: flex; align-items: center; gap: 0 6px; flex-wrap: wrap; }
+.hist-caption a { display: inline-block; min-height: 26px; line-height: 1.45; padding: 4px 0; font-weight: 550; text-underline-offset: 3px; }
+.hist-caption a:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.hist-period { white-space: nowrap; }
 .hist-note { color: var(--ink); }
 .hist-meta { overflow-wrap: anywhere; }
 .hist-meta summary { font-size: 12px; margin-top: 0; }
@@ -97,6 +101,10 @@
   .topbar:has(#mainTabs [data-tab="history"].active) #mainTabs button { padding-inline: 6px; font-size: 13px; }
   .topbar:has(#mainTabs [data-tab="history"].active) #freshness { display: none; }
   .hist-view:not(:empty) { margin-top: 5px; }
+  .hist-summary small { display: inline; font-size: 11px; }
+  .hist-summary { padding-block: 7px; gap: 4px; }
+  .hist-head { margin-bottom: 6px; }
+  .hist .hist-dates { margin-top: 3px; }
   .hist-find:has([data-toggle]:not([hidden])) .hist-list { max-height: 40vh; overflow: auto; }
 }
 @media(max-width:365px) {

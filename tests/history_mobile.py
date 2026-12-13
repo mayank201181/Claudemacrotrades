@@ -5,6 +5,7 @@ from pathlib import Path
 from threading import Thread
 from urllib.parse import urlsplit, parse_qs
 import argparse
+import csv
 import gzip
 import hashlib
 import json
@@ -83,10 +84,15 @@ def fixture():
         raw = encoded(data)
         if k in demos:
             blobs[k] = raw
-        m.update(first=days[0], last=days[-1], rows=len(c), bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest(),
+        demo_url = "https://example.org/fixture/" + k + "/"
+        m.update(source_url=demo_url + "primary", source_note="Select the daily fixture",
+                 second="Synthetic check", second_source_url=demo_url + "second", second_source_note="Find the comparison",
+                 prefix_url=demo_url + "prefix" if split else "", prefix_note="Choose the early sample" if split else "",
+                 primary_first=days[split], prefix_last=days[split - 1] if split else "",
+                 first=days[0], last=days[-1], rows=len(c), bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest(),
                  bar_type="ohlc", source="Synthetic fixture", prefix="Generated prefix" if split else "",
                  splice=days[split] if split else "", expected=days[-1], next=[str(last+timedelta(days=x))+"T22:00:00Z" for x in range(3,18)], stale=int(k=="KOSPI"),
-                 checked="", status="ok")
+                 checked="Synthetic check", status="ok")
     index = dict(version=1, asof=days[-1], series=rows, run="20261213-1", generated="2026-12-13T00:00:00Z",
                  stale_count=1, failed_count=0, total_bytes=sum(m["bytes"] for m in rows))
     root = args.output
@@ -163,7 +169,9 @@ def exercise(browser, theme, desktop=False):
         page.locator('[data-table="XAUUSD"]').tap()
         page.wait_for_function("window.probe?.table>0")
         cold_table = page.evaluate("Math.round(probe.table)")
-        assert page.locator(".hist tbody tr").first.bounding_box()["y"] < 844
+        y = page.locator(".hist tbody tr").first.bounding_box()["y"]
+        print("First table row",y,flush=True)
+        assert y < 844
         assert cold_table < 2000
         search.fill("yen")
     op = page.locator('[data-open="USDJPY"]')
@@ -213,7 +221,22 @@ def exercise(browser, theme, desktop=False):
     expect(sheet).to_have_count(0)
     expect(page.locator('.hist [data-range="1Y"]')).to_have_attribute("aria-pressed","true")
     assert page.locator(".hist tbody tr").count()==50
+    for role in ("primary", "prefix", "second"):
+        link = page.locator(f'.hist-caption [data-source="{role}"]')
+        expect(link).to_have_attribute("href","https://example.org/fixture/USDJPY/"+role)
+        expect(link).to_have_attribute("target","_blank")
+        expect(link).to_have_attribute("rel","noopener noreferrer")
+    expect(page.locator(".hist-caption .hist-period")).to_have_count(2)
     shot("table")
+    with page.expect_download() as event:
+        page.locator(".hist [data-csv]").tap()
+    with event.value.path().open(encoding="utf-8-sig", newline="") as f:
+        rows = csv.reader(f)
+        metadata = {row[0]:row[1] for row in (next(rows) for _ in range(12))}
+        assert metadata["Primary URL"] == "https://example.org/fixture/USDJPY/primary"
+        assert metadata["Earlier URL"] == "https://example.org/fixture/USDJPY/prefix"
+        assert metadata["Check URL"] == "https://example.org/fixture/USDJPY/second"
+        assert next(rows)[0] == "Date"
     page.evaluate("scrollBy(0,400)")
     shot("bars")
     page.evaluate("scrollTo(0,0)")
@@ -238,13 +261,21 @@ def exercise(browser, theme, desktop=False):
     with event.value.path().open("rb") as fd:
         wb = openpyxl.load_workbook(fd, read_only=True)
         assert set(wb.sheetnames) == {"Closes","USDJPY","DE10Y","XAUUSD"}
+        for ws in wb:
+            headers = {row[0]:row[1:] for row in ws.iter_rows(max_row=13, values_only=True)}
+            keys = [v.split()[0] for v in headers["Date"] if v] if ws.title == "Closes" else [ws.title]
+            for i,key in enumerate(keys):
+                assert headers["Primary URL"][i] == f"https://example.org/fixture/{key}/primary"
+                assert headers["Check URL"][i] == f"https://example.org/fixture/{key}/second"
+                if key == "USDJPY":
+                    assert headers["Earlier URL"][i] == "https://example.org/fixture/USDJPY/prefix"
         wb.close()
     assert sum("id=USDJPY&" in x for x in calls)==1
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     assert not errors, errors
     context.close()
     return dict(theme=theme, startup=boot, index_phase=ready[len(boot):], selected=calls[len(ready):],
-                timing_ms=measure, movement=movement, queries=4, tenors=9, workbook=3)
+                timing_ms=measure, movement=movement, queries=4, tenors=9, workbook=3, source_links=3, csv=True)
 
 
 if __name__ == "__main__":

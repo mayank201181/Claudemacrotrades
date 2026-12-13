@@ -22,6 +22,10 @@ const index = {
     id, asset_class, aliases, region, name: i ? id : 'Dollar / Yen', symbol: id,
     first: dates[0], last: dates.at(-1), rows: dates.length, unit: i === 1 ? '%' : 'price',
     bar_type: i === 1 ? 'close' : 'ohlc', splice: i === 1 ? '' : dates[100],
+    source: 'Example', source_url: i === 2 ? 'http://example.org/' : 'https://example.org/' + id,
+    source_note: 'Locate ' + id, second: 'test', second_source_url: 'https://example.org/check',
+    second_source_note: 'Comparison series', prefix: 'Earlier index', prefix_url: 'https://example.org/early',
+    prefix_note: 'Prefix note', primary_first: dates[80], prefix_last: i ? '' : dates[79],
     checked: i ? '' : 'test', status: 'ok', sha256: String(i).repeat(64), stale: 0,
     next: ['2000-03-01T22:00:00Z', '2000-03-02T22:00:00Z', '2000-03-03T22:00:00Z'],
   })),
@@ -96,6 +100,31 @@ test('Index only on entry, aliases and filters, missed run, calendar ranges and 
   await settle();
   assert.equal(calls.filter(c => c.includes('id=USDJPY')).length, 1);
   assert.equal(w.localStorage.length + w.sessionStorage.length, 0);
+});
+test('Public source links show true coverage, distinct from the first complete candle', async t => {
+  const {$, render} = setup(t);
+  await render();
+  $('[data-table=USDJPY]').click();
+  await settle();
+  for (const [role, path] of [['primary','USDJPY'], ['second','check'], ['prefix','early']]) {
+    const link = $('.hist-caption [data-source=' + role + ']');
+    assert.equal(link.href, 'https://example.org/' + path);
+    assert.equal(link.target, '_blank');
+    assert.equal(link.rel, 'noopener noreferrer');
+    assert.equal(link.getAttribute('referrerpolicy'), 'no-referrer');
+  }
+  assert.equal($('[data-source=primary]').textContent, 'Source: Example');
+  assert.match($('[data-source=second]').textContent, /checked vs test/);
+  assert.ok($('.hist-caption').textContent.includes(dates[80] + ' – ' + dates.at(-1)));
+  assert.ok($('.hist-caption').textContent.includes(dates[0] + ' – ' + dates[79]));
+  assert.ok($('.hist-note').textContent.includes(dates[100]));
+  assert.match($('.hist-meta').textContent, /Prefix note/);
+  $('[data-table=METAL]').click();
+  await settle();
+  assert.equal($('[data-source=primary]'), null);
+  assert.equal($('[data-source=prefix]'), null);
+  assert.match($('.hist-caption').textContent, /unchecked/);
+  assert.equal($('[data-source=second]').textContent, 'Second source: test');
 });
 test('Range statistics use yield bp and full-history percentile; workbook fetches only when requested', async t => {
   const {$, calls, render, fill, downloads} = setup(t);

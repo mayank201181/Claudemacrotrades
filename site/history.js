@@ -56,6 +56,7 @@
     cleanup();
     cleanup = null;
     window.MacroDeskHistoryChart?.close();
+    window.MacroDeskCurves?.close();
   }
   function clear() {
     unmount();
@@ -105,7 +106,9 @@
       return r.json();
     }
 
+    const derived = new Map();
     async function load(meta) {
+      if (derived.has(meta.id)) return derived.get(meta.id);
       const key = meta.id + '/' + meta.sha256;
       if (!files.has(key)) {
         const pending = read(meta).then(data => {
@@ -337,27 +340,77 @@
       else $('[data-bars]').replaceChildren();
       drawBasket();
     }
+    function sourceLink(role, label, url, note) {
+      // An invalid locator is displayed as text. Never resolve a relative URL
+      // on the desk origin, open a non-web scheme or expose the caller URL.
+      try {
+        const dest = new URL(url);
+        if (dest.protocol === 'https:' && !dest.username && !dest.password && !dest.port &&
+            /\.[a-z]{2,}$/i.test(dest.hostname) && !/\.(local|internal|localhost)$/i.test(dest.hostname)) {
+          return `<a data-source="${role}" href="${esc(dest.href)}" target="_blank" rel="noopener noreferrer"
+            referrerpolicy="no-referrer" title="${esc(note || label)}" aria-label="${esc(label)} (opens in new tab)">${esc(label)}</a>`;
+        }
+      } catch { /* Missing or malformed public link. */ }
+      return esc(label);
+    }
+    function provenance(m) {
+      const split = m.prefix && m.prefix_last && m.primary_first;
+      const primary = sourceLink('primary', 'Source: ' + m.source, m.source_url, m.source_note);
+      const prefix = split && sourceLink('prefix', 'Earlier: ' + m.prefix, m.prefix_url, m.prefix_note);
+      const reference = m.checked || m.second;
+      const check = reference ? sourceLink('second', (m.checked ? 'checked vs ' : 'Second source: ') + reference,
+        m.second_source_url, m.second_source_note) : '';
+      return `<span>${m.checked ? '' : 'unchecked' + (check ? ' · ' : '')}${check}</span>
+        <span>${primary}${split ? ` <span class="hist-period">${esc(m.primary_first)} – ${esc(m.last)}</span>` : ''}</span>
+        ${split ? `<span>${prefix} <span class="hist-period">${esc(m.first)} – ${esc(m.prefix_last)}</span></span>` : ''}`;
+    }
+    // Optional curve module only becomes reachable with published curve metadata.
+    const curvesAvailable = index.series.some(s => s.id.startsWith('CRV_') && valid(s));
+    async function openCurve() {
+      const version = slot;
+      try {
+        if (!window.MacroDeskCurves) await import('./history-curves.js');
+        if (!alive() || version !== slot) return;
+        await window.MacroDeskCurves.open({
+          meta: selected.meta, asOf: selected.to, universe: index.series, esc,
+          load: async meta => ({meta, data: await load(meta)}),
+          showDerived: ({meta, data}) => {
+            if (!alive() || version !== slot) return;
+            ++slot;
+            byId.set(meta.id, meta);
+            derived.set(meta.id, data);
+            preset = '1Y';
+            selected = {meta, data, ...periodBounds(meta, preset)};
+            detail();
+            hits();
+          },
+        });
+      } catch {
+        if (alive() && version === slot) error('Could not load this curve. Try another date or refresh the list.');
+      }
+    }
     function detail() {
       const {meta: m, data} = selected;
       const dates = data.rolls || [];
-      const check = m.checked ? 'checked vs ' + m.checked : 'unchecked';
-      const splice = m.bar_type === 'close'
-        ? (m.prefix || 'Earlier source') + ' before ' + m.splice
-        : 'close only before ' + m.splice + (m.prefix ? ' · ' + m.prefix : '');
+      const splice = m.bar_type === 'close' ? '' : m.splice;
       view.innerHTML = `
         <div class="hist-identity">
           <div><h2>${esc(m.id)}</h2><span>${m.name === m.id ? esc(m.asset_class) : esc(m.name)}</span></div>
+          ${curvesAvailable && m.asset_class === 'Rates' && (/^(Government|Swap|OIS|IRS)/i.test(m.sub_class) || m.id.startsWith('CRV_')) ? '<button data-curve>Curve</button>' : ''}
           <button data-chart>Chart ↗</button>
         </div>
         <div class="hist-caption">
           <span>as of ${esc(m.last)} · ${kind(m)}</span>
           ${badge(m)}<span class="hist-late">${warning(m)}</span>
-          <span>${esc(check)}</span>
+          ${provenance(m)}
         </div>
-        ${m.splice ? `<div class="hist-note">${esc(splice)}</div>` : ''}
+        ${splice ? `<div class="hist-note">close only before ${esc(splice)}</div>` : ''}
         <details class="hist-meta">
-          <summary>${esc(m.source)} · ${esc(m.unit)}${dates.length ? ' · ' + dates.length + ' rolls' : ''}</summary>
+          <summary>Source notes · ${esc(m.unit)}${dates.length ? ' · ' + dates.length + ' rolls' : ''}</summary>
           <p>${esc(m.symbol)} · ${esc(m.calendar)} · ${esc(m.first)} – ${esc(m.last)}</p>
+          ${m.source_note ? `<p><b>${esc(m.source)}</b> · ${esc(m.source_note)}</p>` : ''}
+          ${m.prefix_last && m.prefix_note ? `<p><b>${esc(m.prefix)}</b> · ${esc(m.prefix_note)}</p>` : ''}
+          ${m.second_source_note ? `<p><b>${esc(m.second)}</b> · ${esc(m.second_source_note)}</p>` : ''}
           ${m.convention ? `<p>${esc(m.convention)}</p>` : ''}
           ${m.roll_note ? `<p>${esc(m.roll_note)}</p>` : ''}
           ${dates.length ? `<p class="hist-rolls">Roll dates · ${esc(dates.join(', '))}</p>` : ''}
@@ -444,6 +497,7 @@
       } else if (k.page) { page += Number(k.page); table(); }
       else if ('more' in k) { show += 40; hits(); }
       else if ('toggle' in k) expand(list.hidden);
+      else if ('curve' in k) openCurve();
       else if ('chart' in k) chart(selected, slot, openChart());
       else if ('xlsx' in k) download(b, 'xlsx');
       else if ('csv' in k) download(b, 'csv');
