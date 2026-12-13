@@ -1665,6 +1665,13 @@ a compliance view). Details in `docs/history.md`.
     Neon share data faults (stale TIPS 5 Dec, unreleased India GDP 28 Nov and ABS profits 30 Nov), Pipeline right on
     each; Carbon on time by 07:45 every day since 30 Nov. Lean: one = Carbon, two = Carbon + Pipeline Neon; do not port
     Carbon to the Pipeline repo, give it a facts block from the market pack instead (Gemini prompt edit, needs his yes).
+    13 Dec ~17:40 SGT, HIS YES ("add the facts block to Carbon and run a 5 morning check"): market pack section K
+    (PR #400: K1 Treasury nominal/real curve with STALE flag, K2 policy rates in force (FRED/ECB/BoE/RBA/BoC direct,
+    rest BIS via Countries tab with MEETING SINCE / DECISION TODAY / OLD READING), K3 releases OUT/DUE by the build
+    clock from countries/calendar.csv, K4 reader rules); live copy in project files (this also put A59 #362 live).
+    Carbon Gemini task prompt: "FACTS BLOCK FIRST" paragraph at the top (pack outranks brief_state_current; mismatches
+    to ADMIN FLAGS; footer "Facts block:"), read back. Neon and Pipeline unchanged. CHECKS 08:15 SGT Mon 14 to Fri 18
+    Dec, log project files carbon_facts_check/log.tsv; report Fri 18 Dec with keep/revert.
 
 58. **Astra round 14, restart prep (12 Dec; owner's "do all the above", thread "Run Astra round on restart prep").**
     Pasted ~20:50 SGT into GPT-6.3 Astra Ultra (prompts in project files `astra_tasks/`): A59 the 73 A57 high/medium
