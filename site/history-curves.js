@@ -82,9 +82,21 @@
     if (!d.length) return null;
     const id = 'DRV_' + base.market + '_' + base.family + '_' + name.toUpperCase();
     const missing = Array(d.length).fill(null), last = d.at(-1);
-    const lag = x => (x.meta.stale || 0) + x.data.d.length - 1 - x.lookup.get(last);
+    const lag = x => (x.meta.raw_lag ?? x.meta.stale ?? 0) + x.data.d.length - 1 - x.lookup.get(last);
     const slowest = required.reduce((a,b) => lag(a) > lag(b) ? a : b);
     const issues = required.map(x => x.meta.status);
+    const status = ['failed','blocked','unavailable','below_depth','mismatch'].find(s => issues.includes(s)) || 'ok';
+    const failureCode = required.find(x => x.meta.status === status)?.meta.failure_code;
+    const schedule = {};
+    if (required.every(x => Number.isInteger(x.meta.raw_lag) && Number.isInteger(x.meta.normal_lag))) {
+      // A curve spread cannot arrive before every constituent is due. An SDR
+      // spread is intermittent even if the most recent prints all coincide.
+      schedule.cadence = required.some(x => x.meta.cadence === 'print') ? 'print' : slowest.meta.cadence;
+      schedule.raw_lag = lag(slowest);
+      schedule.normal_lag = Math.max(...required.map(x => x.meta.normal_lag));
+      schedule.allowances = (slowest.meta.next || []).map((_,i) =>
+        Math.max(...required.map(x => x.meta.allowances?.[i] ?? x.meta.normal_lag)));
+    }
     const notes = required.map(({meta:m}) => [m.id,m.source,m.source_url,m.second,m.second_source_url,
       m.prefix_last && (m.prefix + ' through ' + m.prefix_last + ' ' + (m.prefix_url || ''))].filter(Boolean).join(' · '));
     return {
@@ -95,8 +107,9 @@
         source_note:notes.join(' / '), source_url:required[0].meta.source_url, symbol:formula,
         convention:formula + ' in bp. Only dates observed on every leg.', licence:'Internal use only.',
         first:d[0], primary_first:d[0], last, rows:d.length, checked:'', second:'', splice:'', prefix:'',
-        roll_note:'', stale:lag(slowest), next:slowest.meta.next || [],
-        status:issues.includes('failed') ? 'failed' : issues.includes('mismatch') ? 'mismatch' : 'ok',
+        roll_note:'', ...schedule, next:slowest.meta.next || [],
+        stale:schedule.cadence === 'print' ? 0 : Math.max(0,lag(slowest) - (schedule.normal_lag || 0)),
+        status, failure_code:failureCode,
       },
       data:{id,d,c,o:missing,h:missing,l:missing,rolls:[]},
     };
@@ -218,10 +231,11 @@
     const trigger = document.activeElement;
     const token = String(Date.now());
     const back = () => { if (history.state?.historyCurve !== token) close(false); };
-    let chart;
+    let chart, clockTimer;
     function close(pop = true) {
       if (active !== close) return;
       active = null;
+      clearInterval(clockTimer);
       window.removeEventListener('popstate',back);
       chart?.remove();
       sheet.close();
@@ -295,19 +309,38 @@
     const colors = getComputedStyle(document.documentElement).colorScheme === 'dark'
       ? ['#2dd4bf','#60a5fa','#fbbf24','#c4b5fd','#fb7185'] : ['#0f766e','#2563eb','#b45309','#7c3aed','#c02652'];
     const issue = $('[data-issue]');
-    function caution(x) {
-      if (!x.data) return 'unavailable';
+    const banner = document.createElement('div');
+    banner.className = 'hist-banner';
+    banner.setAttribute('role','status');
+    function caution(x,clock) {
+      if (!x.data) return x.meta.rows ? 'unavailable · load failed' : clock?.warning || 'unavailable';
+      if (clock) return clock.warning;
       const n = (x.meta.stale || 0) + (x.meta.next || []).filter(s => Date.parse(s) <= Date.now()).length;
       return [n ? 'stale by ' + n + (n === 1 ? ' day' : ' days') : '',
         x.meta.status === 'failed' ? 'update failed' : x.meta.status === 'mismatch' ? 'source mismatch' : ''].filter(Boolean).join(', ');
     }
-    const warnings = legs.map(x => caution(x) && x.tenor + ' ' + caution(x)).filter(Boolean);
-    $('details div').innerHTML = legs.map(({meta:m}) => {
+    function updateClocks() {
+      const warnings = [];
+      const note = window.MacroDeskHistory?.timing?.(meta)?.banner;
+      if (note) {
+        banner.textContent = meta.id + ' · ' + note;
+        if (!banner.parentNode) issue.before(banner);
+      } else banner.remove();
+      legs.forEach((leg,i) => {
+        const clock = window.MacroDeskHistory?.timing?.(leg.meta);
+        const alert = caution(leg,clock);
+        if (alert && (!note || leg.meta.id !== meta.id || !leg.data)) warnings.push(leg.tenor + ' ' + alert);
+        $('[data-observed="' + i + '"]').textContent = clock?.note || leg.meta.last || 'unavailable';
+      });
+      issue.textContent = warnings.join(' · ');
+    }
+    $('details div').innerHTML = legs.map(({meta:m},i) => {
       const link = /^https:\/\/[a-z0-9.-]+\.[a-z]+\//i.test(m.source_url || '')
         ? `<a href="${esc(m.source_url)}" target="_blank" rel="noopener noreferrer">${esc(m.source)}</a>`
         : esc(m.source);
-      return `<p><b>${esc(m.id)}</b> · ${link} · ${esc(m.last || 'unavailable')}<br>${esc(m.source_note || m.convention || '')}</p>`;
+      return `<p><b>${esc(m.id)}</b> · ${link} · <span data-observed="${i}"></span><br>${esc(m.source_note || m.convention || '')}</p>`;
     }).join('');
+    clockTimer = setInterval(updateClocks,60000);
     let columns;
     function readout(i) {
       $('[data-quote]').textContent = legs[i].tenor + ' · ' + columns.map(c =>
@@ -318,7 +351,7 @@
       picker.value = day < picker.min ? picker.min : day > picker.max ? picker.max : day;
       columns = snapshots(legs,days,picker.value);
       const fallback = columns.filter(c => c.day && c.target !== c.day);
-      issue.textContent = warnings.join(' · ');
+      updateClocks();
       $('.curve-legend').innerHTML = columns.map((c,i) =>
         `<span style="border-left-color:${colors[i]}"><b>${c.label}</b>${esc(c.day || '—')}</span>`).join('');
       $('.curve-legend').title = fallback.map(c => c.label + ' target ' + c.target).join(' · ');
@@ -365,10 +398,11 @@
     };
     $('[data-curve-csv]').onclick = () => {
       const records = [['Tenor','Instrument',...columns.map(c => c.label + ' ' + (c.day || 'unavailable') + ' (%)'),'Source','Unit','Splice','Roll','As of','Source URL',
-        'Source locator','Second source','Second URL','Earlier source','Earlier URL','Earlier through','Primary since']];
+        'Source locator','Second source','Second URL','Earlier source','Earlier URL','Earlier through','Primary since','Freshness']];
       legs.forEach(({tenor,meta:m},i) => records.push([tenor,m.id,...columns.map(c =>
         c.values[i] == null ? '' : c.values[i]/100),m.source,'%',m.splice,m.roll_note,m.last,m.source_url,
-        m.source_note,m.second,m.second_source_url,m.prefix,m.prefix_url,m.prefix_last,m.primary_first]));
+        m.source_note,m.second,m.second_source_url,m.prefix,m.prefix_url,m.prefix_last,m.primary_first,
+        $('[data-observed="' + i + '"]').textContent]));
       const cell = v => typeof v === 'number' ? String(v) : '"' +
         String(v ?? '').replace(/[\r\n\t]+/g,' ').replace(/^\s*[=+@-]/, "'$&").replace(/"/g,'""') + '"';
       const csv = records.map(row => row.map(cell).join(',')).join('\r\n');
