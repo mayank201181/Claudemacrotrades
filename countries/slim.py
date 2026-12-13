@@ -133,6 +133,8 @@ for code, s in sorted(snap['series'].items()):
         'src': s.get('source_url', '') if s.get('splice_date') or not (m.get('fallback') or '').startswith('http') else m['fallback'],
         'sj': s.get('splice_date'),
         'note': (m.get('notes') or '')[:220],
+        # Why the last fetch failed ("HTTP 403", TLS error), for the daily desk health check (13 Dec 2026).
+        'e': (str(s.get('error'))[:90] if s.get('state') != 'ok' and s.get('error') else None),
     })
 rows=prepare_money_rows(rows)
 # Calendar (Astra A30, 29 Nov 2026): data releases and central bank decisions, next 120 days, times in SGT.

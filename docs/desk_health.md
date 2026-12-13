@@ -1,0 +1,36 @@
+# Desk health (13 Dec 2026)
+
+Owner's ask: the Macro Desk app is to be his one daily place, so every tab must be verifiably current.
+
+## What runs
+
+- **GitHub job `Desk health`** (`.github/workflows/desk-health.yml`, `scripts/desk_health.py`): at :23 and :53 every
+  hour, and right after the 06:07 SGT desk-jobs push. Checks Technicals, Hybrid, Vol, Drivers, Countries, CFTC and
+  Trend against the session each should carry (FX close of the previous Singapore weekday, due from 07:15 SGT; CFTC:
+  the Tuesday report 6 h after its Friday release). A tab that is behind gets its workflow dispatched on main with
+  `GITHUB_TOKEN` (no Claude run, no safety-check prompt): never while a run is queued, running or under 45 min old,
+  at most 3 per workflow per Singapore day. Vol is re-run whenever it is older than Hybrid (a dispatched Hybrid run
+  starts no `workflow_run`). Publishes `health-data/health.json`: dates, counts and series ids only, no levels.
+- **Health tab** in the app (`site/health.js`): draws `health.json`; the tab button reads "Health ⚠" when a tab is
+  behind or the check itself is over 3 h old.
+- **Morning check 07:55 SGT** (Claude task, see STATUS): reads `health.json` and the database-fed tabs (Themes,
+  Trades, Grok, Positioning, marks) and emails the owner only when something is wrong or newly broken.
+
+## Status words
+
+- `ok` current: carries the due session; only known, labelled publisher lags (ECB AAA curve, BoE/RBA/MOF yields,
+  DTCC print depth, retained DE yields).
+- `warn` current, with gaps: the tab is current but some lines lag beyond those (listed). For Countries this lists
+  headline lines whose last fetch failed (the page shows them "kept") and lines a release behind their usual lag
+  (`source_map.csv` `release_lag_days_median_8` + one period + 14 days).
+- `fail` behind: the tab's own as-of date is older than due, or the job's last run failed. Repaired automatically.
+
+## Found on 13 Dec 2026
+
+- CFETS (`www.chinamoney.org.cn`) needs TLS legacy renegotiation: CNY fix and five 3m forward-point lines were
+  "kept" from 27 Nov. Fixed in `countries/fetch_all.py` (`LegacyTLSAdapter`).
+- The push to `desk-jobs-trigger` runs the workflow file on that branch, which was older than main: Trend labels were
+  never dispatched by it. The trigger branch must carry main's `desk-jobs-trigger.yml`.
+- Publisher blocks from cloud addresses (HTTP 403: RBNZ, BSP, BPS, NDC, KRX and others) keep about 100 headline
+  Countries lines "kept" on any given run; the list varies run to run and is on the Health tab.
+- `countries.json` rows now carry `e`, the short reason of a failed fetch.
