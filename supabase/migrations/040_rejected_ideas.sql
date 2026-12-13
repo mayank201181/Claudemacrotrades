@@ -67,7 +67,7 @@ begin
   end if;
   s := substring(tb from 'TESTED(.*)$');
   s := regexp_replace(s, '(CLOSED today|CHANGES:|WASHOUT WATCH|OPEN AND PENDING|SCORECARD|SHADOW BOOK|MISSED).*$', '', 's');
-  s := regexp_replace(s, '<br\s*/?>|<li[^>]*>|</li>|\r?\n', E'\n', 'g');
+  s := regexp_replace(s, '<br\s*/?>|<li[^>]*>|</li>|</p>|</div>|</tr>|</h[1-6]>|\r?\n', E'\n', 'gi');
   s := regexp_replace(s, '<[^>]+>', '', 'g');
   s := replace(replace(replace(replace(replace(s, '&gt;', '>'), '&lt;', '<'), '&#39;', ''''), '&amp;', '&'), '&nbsp;', ' ');
   for r in
@@ -151,7 +151,7 @@ begin
     return 0;   -- an edition without the block leaves an earlier same-day parse alone
   end if;
   delete from dash.tested_ideas where model = 'gemini' and d = fd;
-  s := regexp_replace(s, '<br\s*/?>|<li[^>]*>|</li>|</p>|</tr>|\r?\n', E'\n', 'g');
+  s := regexp_replace(s, '<br\s*/?>|<li[^>]*>|</li>|</p>|</div>|</tr>|</h[1-6]>|\r?\n', E'\n', 'gi');
   s := regexp_replace(s, '</t[dh]>\s*<t[dh][^>]*>', ' | ', 'g');
   s := regexp_replace(s, '<[^>]+>', '', 'g');
   s := replace(replace(replace(replace(replace(s, '&gt;', '>'), '&lt;', '<'), '&#39;', ''''), '&amp;', '&'), '&nbsp;', ' ');
