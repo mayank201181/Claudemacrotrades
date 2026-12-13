@@ -2747,6 +2747,363 @@ def section_j(outdir):
     return L, f"{ng} govvy + {ns} swap lines, govvies to {as_of_max or 'n/a'}"
 
 
+# ---------------------------------------------------------------- K. facts block (13 Dec 2026, owner's yes)
+# Every number a digest is most likely to get wrong, built by code: the US curve and real yields from the Treasury's
+# own daily files, policy rates in force from the central banks (BIS through the Countries tab where no direct series
+# is read, with a flag when a scheduled meeting falls after that reading), and which releases are out or still due
+# by the build clock. Written for the Gemini Carbon Takeaways (it had printed stale real yields, wrong policy rates and
+# unreleased prints); any reader may use it.
+RAW_GH = "https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/"
+TREASURY_CURVE = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/"
+                  "all/{ym}?type={kind}&field_tdr_date_value_month={ym}&page&_format=csv")
+K_DIRECT = [  # label, country name in the Countries tab, fetcher name
+    ("Fed funds target", "United States", "fed"), ("ECB deposit rate", "Euro area", "ecb"),
+    ("BoE Bank Rate", "United Kingdom", "boe"), ("RBA cash rate target", "Australia", "rba"),
+    ("BoC overnight target", "Canada", "boc"),
+]
+K_OLD_DAYS = 45  # a reading older than this is flagged even with no meeting on the calendar
+K_RULES = """K4. HOW TO USE (any digest; written for Gemini Carbon on the owner's ask, 13 Dec 2026)
+1. LEVELS: every level and 1d change comes from section A (markets, contract named), K1 (US curve, 2s10s, real yields), H (Fed cycle) or J (Asia government yields). Print the number, its date and its sign as given there. A change is always against the same series' previous session, never against a figure from another source. A K1 line marked STALE is (unverified): do not print it as today's level.
+2. POLICY RATES: from K2 only. A row marked MEETING SINCE, DECISION TODAY or OLD READING is not confirmed: say so, or cite the central bank's own statement.
+3. RELEASES: report a print as out only when K3 lists it OUT or you cite the publisher's own dated release. DUE means pending: no actual, no beat or miss. A prior is never an actual. A release K3 does not list is unknown to this block: treat its number as unverified unless you cite the publisher.
+4. Any number not in A, H, J or K: print its source beside it and the word (unverified).
+5. If the first line of this pack does not carry today's date, open with "facts block stale (<build date>)" and mark every level (unverified)."""
+
+
+def _treasury_month(kind, ym):
+    out = {}
+    data = get(TREASURY_CURVE.format(ym=ym, kind=kind), timeout=40).decode("utf-8-sig")
+    for r in csv.DictReader(io.StringIO(data)):
+        try:
+            day = dt.datetime.strptime(r["Date"].strip(), "%m/%d/%Y").date()
+        except (KeyError, ValueError, AttributeError):
+            continue
+        row = {}
+        for k, v in r.items():
+            try:
+                row[k.strip().upper().replace(" ", "")] = float(v)
+            except (TypeError, ValueError, AttributeError):
+                continue
+        out[day] = row
+    return out
+
+
+def treasury_curve(kind):
+    """date -> {'2YR': 4.70, '10YR': ...} for this month and last (a new month's file starts empty)."""
+    first = NOW.astimezone(NY).date().replace(day=1)
+    prev = first - dt.timedelta(days=1)
+    out = {}
+    for d in (prev, first):
+        try:
+            out.update(_treasury_month(kind, f"{d:%Y%m}"))
+        except Exception:  # noqa: BLE001  (one month missing still leaves the other)
+            continue
+    return {k: v for k, v in out.items() if k <= NOW.astimezone(NY).date()}
+
+
+def k_expected_ust(now):
+    """The last US session whose Treasury curve should be out: today in New York once it is 18:00 there on a weekday,
+    else the previous weekday."""
+    ny = now.astimezone(NY)
+    d = ny.date()
+    if d.weekday() < 5 and ny.hour >= 18:
+        return d
+    return prev_weekday(d)
+
+
+def k_stale(last, expected):
+    """'' when the curve reaches the expected session, else a flag that makes its numbers unverified."""
+    n = weekdays_between(last, expected)
+    if n <= 0:
+        return ""
+    return (f"STALE by {n} d (last {last.isoformat()}, expected {expected.isoformat()}; holiday or late file): "
+            "treat these as (unverified) and do not print them as today's levels · ")
+
+
+def k_curve_lines(nom, real, expected=None):
+    """nom/real: date -> row. Two latest dates of each; changes in bp against the same file's previous date.
+    Each curve is checked on its own against the expected session; a lagging one is flagged stale."""
+    expected = expected or k_expected_ust(NOW)
+    L = []
+    if len(nom) >= 2:
+        d1, d0 = sorted(nom)[-1], sorted(nom)[-2]
+        a, b = nom[d1], nom[d0]
+        parts = []
+        for col, name in (("2YR", "2Y"), ("5YR", "5Y"), ("10YR", "10Y"), ("30YR", "30Y")):
+            if col in a and col in b:
+                parts.append(f"{name} {a[col]:.2f}% ({(a[col] - b[col]) * 100:+.0f}bp)")
+        if all(c in a and c in b for c in ("2YR", "10YR")):
+            s1, s0 = (a["10YR"] - a["2YR"]) * 100, (b["10YR"] - b["2YR"]) * 100
+            parts.append(f"2s10s {s1:+.0f}bp (prior {s0:+.0f}bp, {s1 - s0:+.0f}bp)")
+        L.append(f"UST nominal, close {d1.isoformat()} vs {d0.isoformat()}: " + k_stale(d1, expected) + " · ".join(parts))
+    else:
+        L.append("UST nominal: Treasury file unavailable")
+    if len(real) >= 2:
+        d1, d0 = sorted(real)[-1], sorted(real)[-2]
+        a, b = real[d1], real[d0]
+        parts = []
+        for col, name in (("5YR", "5Y real"), ("10YR", "10Y real"), ("30YR", "30Y real")):
+            if col in a and col in b:
+                parts.append(f"{name} {a[col]:.2f}% ({(a[col] - b[col]) * 100:+.0f}bp)")
+        if d1 in nom and d0 in nom and "10YR" in nom[d1] and "10YR" in a and d0 in nom and "10YR" in nom[d0] and "10YR" in b:
+            be1, be0 = nom[d1]["10YR"] - a["10YR"], nom[d0]["10YR"] - b["10YR"]
+            parts.append(f"10Y breakeven {be1:.2f}% ({(be1 - be0) * 100:+.0f}bp)")
+        L.append(f"UST real (TIPS par), close {d1.isoformat()} vs {d0.isoformat()}: " + k_stale(d1, expected) + " · ".join(parts))
+    else:
+        L.append("UST real: Treasury file unavailable")
+    return L
+
+
+def _last_change(series):
+    """[(date str, value)] ascending -> (value now, date it took effect, value before) or None."""
+    s = [(d, v) for d, v in series if v is not None and math.isfinite(v)]
+    if not s:
+        return None
+    now = s[-1][1]
+    for i in range(len(s) - 1, 0, -1):
+        if s[i - 1][1] != now:
+            return now, s[i][0], s[i - 1][1]
+    return now, s[0][0], None
+
+
+def _rate_fed():
+    up = fred_series("DFEDTARU", "2024-01-01")
+    lo = dict(fred_series("DFEDTARL", "2024-01-01"))
+    today = NOW.astimezone(NY).date().isoformat()
+    up = [(d, v) for d, v in up if d <= today]
+    lc = _last_change(up)
+    if not lc:
+        raise ValueError("no Fed target")
+    lower = lo.get(up[-1][0])
+    lvl = f"{lower:.2f}-{lc[0]:.2f}%" if lower is not None else f"upper {lc[0]:.2f}%"
+    before = None
+    if lc[2] is not None:  # the range before the last move: the day before it took effect
+        prior_day = max((d for d, _ in up if d < lc[1]), default=None)
+        lo_b = lo.get(prior_day) if prior_day else None
+        before = f"{lo_b:.2f}-{lc[2]:.2f}%" if lo_b is not None else f"upper {lc[2]:.2f}%"
+    return lvl, up[-1][0], lc[1], before, "FRED DFEDTARL/DFEDTARU"
+
+
+def _rate_ecb():
+    t = get("https://data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.4F.KR.DFR.LEV?startPeriod=2024-01-01&format=csvdata").decode()
+    rows = []
+    for r in csv.DictReader(io.StringIO(t)):
+        try:
+            rows.append((r["TIME_PERIOD"], float(r["OBS_VALUE"])))
+        except (KeyError, ValueError):
+            continue
+    rows.sort()
+    lc = _last_change(rows)
+    return f"{lc[0]:.2f}%", rows[-1][0], lc[1], lc[2], "ECB data portal FM DFR"
+
+
+def _rate_boe():
+    t = get("https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=01/Jan/2024"
+            "&Dateto=now&SeriesCodes=IUDBEDR&CSVF=TN&UsingCodes=Y").decode()
+    rows = []
+    for ln in t.splitlines()[1:]:
+        d, _, v = ln.partition(",")
+        try:
+            rows.append((dt.datetime.strptime(d.strip(), "%d %b %Y").date().isoformat(), float(v)))
+        except ValueError:
+            continue
+    rows.sort()
+    lc = _last_change(rows)
+    return f"{lc[0]:.2f}%", rows[-1][0], lc[1], lc[2], "BoE database IUDBEDR"
+
+
+def _rate_rba():
+    t = get("https://www.rba.gov.au/statistics/tables/csv/f1-data.csv").decode("utf-8-sig", "replace")
+    rows = []
+    for r in csv.reader(io.StringIO(t)):
+        if len(r) < 2:
+            continue
+        try:
+            d = dt.datetime.strptime(r[0].strip(), "%d-%b-%Y").date().isoformat()
+            rows.append((d, float(r[1])))
+        except ValueError:
+            continue
+    rows.sort()
+    lc = _last_change(rows)
+    return f"{lc[0]:.2f}%", rows[-1][0], lc[1], lc[2], "RBA F1 cash rate target (daily)"
+
+
+def _rate_boc():
+    j = json.loads(get("https://www.bankofcanada.ca/valet/observations/V39079/json?start_date=2024-01-01").decode())
+    rows = sorted((o["d"], float(o["V39079"]["v"])) for o in j.get("observations", []) if o.get("V39079", {}).get("v"))
+    lc = _last_change(rows)
+    return f"{lc[0]:.2f}%", rows[-1][0], lc[1], lc[2], "Bank of Canada Valet V39079"
+
+
+K_FETCH = {"fed": _rate_fed, "ecb": _rate_ecb, "boe": _rate_boe, "rba": _rate_rba, "boc": _rate_boc}
+
+
+def k_meetings(cal_csv):
+    """Countries tab calendar.csv text -> {country: [meeting dates]} from its policy_rate rows."""
+    out = {}
+    for r in csv.DictReader(io.StringIO(cal_csv)):
+        if r.get("indicator") == "policy_rate":
+            try:
+                out.setdefault(r["country"], set()).add(dt.date.fromisoformat(r["release_date"]))
+            except (KeyError, ValueError):
+                continue
+    return {c: sorted(v) for c, v in out.items()}
+
+
+def k_meeting_flag(country, reading, meetings, today):
+    """'' or a flag when a scheduled meeting falls after the reading date (up to today), or is today."""
+    ms = meetings.get(country, [])
+    since = [m for m in ms if reading < m < today]
+    if since:
+        return f"MEETING SINCE: {since[-1].isoformat()} is after this reading; confirm the decision before citing"
+    if today in ms:
+        return f"DECISION TODAY {today.isoformat()} (local): pending until the central bank publishes"
+    if (today - reading).days > K_OLD_DAYS:
+        return f"OLD READING ({(today - reading).days} d): confirm with the central bank before citing"
+    return ""
+
+
+def k_cal_from_csv(cal_csv):
+    """Countries tab calendar.csv (publisher local times) -> release dicts with the SGT time, one per release."""
+    out, seen = [], set()
+    for r in csv.DictReader(io.StringIO(cal_csv)):
+        if r.get("indicator") in ("next_meeting", "rates_curve_policy_rate"):
+            continue
+        try:
+            day = dt.date.fromisoformat(r["release_date"])
+        except (KeyError, ValueError):
+            continue
+        ev = (r.get("publisher_event") or r.get("indicator") or "").strip()
+        if r.get("indicator") == "policy_rate":
+            ev = "policy decision"
+        key = (r.get("country"), ev, day)
+        if key in seen:
+            continue
+        seen.add(key)
+        t, tz, when = (r.get("release_time_local") or "").strip(), (r.get("tz") or "").strip(), None
+        if t and tz:
+            try:
+                hh, mm = (int(v) for v in t.split(":"))
+                when = dt.datetime(day.year, day.month, day.day, hh, mm, tzinfo=ZoneInfo(tz)).astimezone(SGT)
+            except (ValueError, KeyError, Exception):  # noqa: BLE001  (an unknown zone or a bad time keeps the date only)
+                when = None
+        out.append({"c": r.get("country", "?"), "d": (when.date() if when else day), "when": when, "ev": ev,
+                    "per": (r.get("period_covered") or "").strip()})
+    return out
+
+
+def k_cal_from_json(cal):
+    """The Countries tab snapshot's own list (times already SGT; it drops days before yesterday)."""
+    out = []
+    for x in cal:
+        try:
+            day = dt.date.fromisoformat(x["d"])
+        except (KeyError, ValueError):
+            continue
+        when = None
+        if (x.get("t") or "").strip():
+            try:
+                hh, mm = (int(v) for v in x["t"].split(":"))
+                when = dt.datetime(day.year, day.month, day.day, hh, mm, tzinfo=SGT)
+            except ValueError:
+                pass
+        out.append({"c": x.get("c", "?"), "d": day, "when": when, "ev": (x.get("ev") or "").strip(), "per": x.get("per") or ""})
+    return out
+
+
+K_STATS = re.compile(r"central bank survey|national summary data|weekly report|analytical accounts|balance sheet|"
+                     r"weekly financial statement|accounts \(every ten days\)|^H\.\d|factors affecting reserve|"
+                     r"assets and liabilities of commercial banks|banks and money|release calendar", re.I)
+
+
+def k_release_lines(rel, built, back_h=72, ahead_h=24, cap=30):
+    """Release dicts -> OUT / DUE / TODAY lines around the build time (SGT); balance-sheet statistics are counted
+    in one line, not listed."""
+    out_l, due_l, undated, nstat = [], [], [], 0
+    lo, hi = built - dt.timedelta(hours=back_h), built + dt.timedelta(hours=ahead_h)
+    for x in rel:
+        if K_STATS.search(x["ev"]):
+            nstat += 1
+            continue
+        name = f"{x['c']} · {x['ev']}" + (f" ({x['per']})" if x.get("per") else "")
+        when, day = x.get("when"), x["d"]
+        if when:
+            if lo <= when <= built:
+                out_l.append((when, f"OUT {when:%a %d %b %H:%M} SGT · {name}"))
+            elif built < when <= hi:
+                due_l.append((when, f"DUE {when:%a %d %b %H:%M} SGT · {name}"))
+        elif day == built.date():
+            undated.append(f"TODAY, time not published · {name} (pending until the publisher shows it)")
+        elif lo.date() <= day < built.date():
+            out_l.append((dt.datetime(day.year, day.month, day.day, tzinfo=SGT), f"OUT {day:%a %d %b} (time not published) · {name}"))
+    out_l.sort(); due_l.sort()
+    L = [v for _, v in out_l][-cap:] + [v for _, v in due_l][:cap] + undated[:cap]
+    if nstat:
+        L.append(f"({nstat} central-bank balance-sheet and money statistics in the calendar are not listed)")
+    return L, len(out_l), len(due_l) + len(undated)
+
+
+def section_k():
+    built = NOW.astimezone(SGT)
+    L = ["## K. FACTS BLOCK (code-built; US Treasury, FRED, ECB, BoE, RBA, BoC, BIS via the Countries tab, Countries tab "
+         "release calendar; read K4 before citing any level, policy rate or release)"]
+    st = []
+    # K1
+    L.append("### K1. US CURVE AND REAL YIELDS (US Treasury daily par yield files; changes vs the file's previous date)")
+    try:
+        nom, real = treasury_curve("daily_treasury_yield_curve"), treasury_curve("daily_treasury_real_yield_curve")
+        L += k_curve_lines(nom, real)
+        st.append(f"curve to {max(nom).isoformat() if nom else 'n/a'}")
+    except Exception as e:  # noqa: BLE001
+        L.append(f"K1 failed ({type(e).__name__})"); st.append("curve failed")
+    # K2
+    L.append("### K2. POLICY RATES IN FORCE (direct series where read; others BIS via the Countries tab, with the "
+             "date of that reading)")
+    today = built.date()
+    try:
+        cal_csv = get(RAW_GH + "main/countries/calendar.csv", timeout=40).decode("utf-8", "replace")
+    except Exception:  # noqa: BLE001
+        cal_csv = ""
+    meetings = k_meetings(cal_csv) if cal_csv else {}
+    try:
+        cj = json.loads(get(RAW_GH + "countries-data/countries.json", timeout=60).decode())
+    except Exception:  # noqa: BLE001
+        cj = {}
+    direct_done, nrate = set(), 0
+    for label, country, key in K_DIRECT:
+        try:
+            lvl, asof, since, before, src = K_FETCH[key]()
+            prev = "" if before is None else (f", from {before}" if isinstance(before, str) else f", from {before:.2f}%")
+            flag = k_meeting_flag(country, dt.date.fromisoformat(asof), meetings, today)
+            L.append(f"{country} · {label} {lvl} · in force since {since}{prev} · read {asof} · {src}" + (f" · {flag}" if flag else ""))
+            direct_done.add(country); nrate += 1
+        except Exception as e:  # noqa: BLE001
+            L.append(f"{country} · {label}: direct read failed ({type(e).__name__}); see the BIS row below if any")
+    rows = [r for r in cj.get("rows", []) if r.get("i") == "policy_rate" and r.get("c") not in direct_done]
+    for r in sorted(rows, key=lambda r: r.get("c", "")):
+        try:
+            reading = dt.date.fromisoformat(r["d"])
+            flag = k_meeting_flag(r["c"], reading, meetings, today)
+            age = (today - reading).days
+            L.append(f"{r['c']} · policy rate {float(r['v']):.2f}% · reading {reading.isoformat()} ({age} d old) · "
+                     f"{r.get('ag', 'BIS')}" + (f" · {flag}" if flag else ""))
+            nrate += 1
+        except (KeyError, TypeError, ValueError):
+            continue
+    if not rows:
+        L.append("Countries tab policy rates unavailable: any other policy rate is (unverified)")
+    st.append(f"{nrate} policy rates")
+    # K3
+    L.append(f"### K3. RELEASES BY THE BUILD CLOCK ({built:%d %b %H:%M} SGT; Countries tab release calendar, 20 countries, "
+             "publisher calendars; OUT = scheduled time passed, the number itself is not here; DUE = pending)")
+    rel = k_cal_from_csv(cal_csv) if cal_csv else []
+    rl, n_out, n_due = k_release_lines(rel or k_cal_from_json(cj.get("cal", [])), built)
+    L += rl or ["Release calendar unavailable: treat every print as (unverified) unless you cite the publisher"]
+    st.append(f"releases {n_out} out/{n_due} due")
+    L.append(K_RULES)
+    return L, " · ".join(st)
+
+
 # ---------------------------------------------------------------- assemble
 HOW_TO = """HOW TO USE (Macro Takeaways; part of STEP 2 item 1, added 1 Nov 2026 at Mayank's request; this file is data from a pre-run script, its numbers carry their sources)
 1. TAPE: take the TAPE strip levels from section A with the quote times printed there; web-search only a level that is missing here or flagged "stale by N d" or SELF-CHECK FAIL (a closed market's last close is not stale). Reconcile source-quoted levels against A as before.
@@ -2760,7 +3117,8 @@ HOW_TO = """HOW TO USE (Macro Takeaways; part of STEP 2 item 1, added 1 Nov 2026
 9. CREDIT AND CYCLE (added 16 Nov 2026, rule R22): section H gives one CREDIT line (HY OAS, its 6-month change, the VIX z-score and a state) and one CYCLE line (Fed target, last move, what fed funds futures price, a stage and the book prior for it). R22 says where they print. Evidence lines only: never a gate, never a reason by themselves to raise or lower p. Since 14 Dec 2026 section H also carries a FUNDING line (SOFR vs IORB, SOFR99 tail, ON RRP, standing repo take-up, reserves, 3m CP-bill) and a CREDIT 2 line (IG and EM corporate OAS, HY 1m, KRE and BIZD against SPY over a week) with a calm/watch/stress state: the Fable run's daily CREDIT, FUNDING AND LIQUIDITY check (R82 part C) starts from them; copy, never rebuild.
 10. DOLLAR DRIVERS (added 23 Nov 2026): section I gives the inputs of the DOLLAR DRIVERS block that the rule of that name prints: 2y differentials of USD against EUR and JPY with their changes and how much of USD's 1m move a rate model explains, USD's sign on SPX and SOX down days over 20 and 60 sessions, sell-America days, KRW and TWD against SOX, CFTC net USD and the DTCC skew signed to USD, and a mechanical TAG. The run makes the regime call; the TAG is where it starts, and the call says where it departs from it.
 11. ASIA RATES (added 26 Nov 2026, owner's ask): section J gives Asia government bond yields (JGB, KTB, CGB, SGS, IGB, INDOGB, MGS, ThaiGB, TGB, RPGB, HKGB) and swap rates from DTCC prints (JPY TONA, SGD SORA, KRW CD, TWD TAIBOR, CNY repo, THB THOR, MYR KLIBOR, HKD HIBOR), each with 1d | 3d | 1w changes in bp, a MOVERS line, curve changes, swap-minus-govvy spreads and a commentary list (central banks, ING Think, press). The rule of that name says where the block prints. Cite levels and changes from J only, with its as-of dates; a commentary line is a lead, checked at its source before it carries a claim; "n/a" stays n/a, never filled from the web. A swap row marked thin or CHECK is never cited, in MOVERS or anywhere else.
-12. Footer line: "Market pack: <build time> · A <n> assets · B <n> futures · D <DTCC date> · E <n> headlines · G <fund pack date> · H <credit state>/<cycle stage> · I <tag> · J <status>", or "Market pack: not found / stale (<date>)" if the file is missing or built more than 20 hours before the run; then fall back to web-searched TAPE levels and skip items 2 to 11."""
+12. Footer line: "Market pack: <build time> · A <n> assets · B <n> futures · D <DTCC date> · E <n> headlines · G <fund pack date> · H <credit state>/<cycle stage> · I <tag> · J <status> · K <status>", or "Market pack: not found / stale (<date>)" if the file is missing or built more than 20 hours before the run; then fall back to web-searched TAPE levels and skip items 2 to 11.
+13. FACTS BLOCK (added 13 Dec 2026): section K holds the US curve and real yields from the Treasury, policy rates in force and which releases are out or still due by the build clock, with its own HOW TO USE (K4). Where K and a web figure differ, K wins unless you cite the publisher."""
 
 
 def main():
@@ -2802,10 +3160,16 @@ def main():
         except Exception as e:  # noqa: BLE001  (a new section never stops the pack)
             sec, status["J"] = [f"## J. ASIA RATES: failed ({type(e).__name__}: {e})"], "failed"
         parts += [""] + sec
+    if "K" not in skip:
+        try:
+            sec, status["K"] = section_k()
+        except Exception as e:  # noqa: BLE001  (a new section never stops the pack)
+            sec, status["K"] = [f"## K. FACTS BLOCK: failed ({type(e).__name__}: {e})"], "failed"
+        parts += [""] + sec
     if "G" not in skip:
         sec, status["G"] = section_g(a.fund); parts += [""] + sec
     head = [f"MARKET PACK — built {built:%a %d %b %Y %H:%M} SGT · A {status.get('A', 0)} assets · "
-            f"B {status.get('B', 0)} futures · D {status.get('D') or 'n/a'} · E {status.get('E', 0)} headlines · F {status.get('F', 0)} short names · G {status.get('G') or 'n/a'} · H {status.get('H') or 'n/a'} · I {status.get('I') or 'n/a'} · J {status.get('J') or 'n/a'}",
+            f"B {status.get('B', 0)} futures · D {status.get('D') or 'n/a'} · E {status.get('E', 0)} headlines · F {status.get('F', 0)} short names · G {status.get('G') or 'n/a'} · H {status.get('H') or 'n/a'} · I {status.get('I') or 'n/a'} · J {status.get('J') or 'n/a'} · K {status.get('K') or 'n/a'}",
             "Sources: Yahoo Finance (delayed quotes and daily bars), DTCC public swap data (CFTC FX), public RSS, QuiVad (JFSA/ASIC short registers), fundamentals pack (IMF, OECD, Eurostat, BIS, FRED; weekly), FRED daily (HY OAS, Fed target, EFFR), US Treasury, ECB and Japan MOF 2y yields, CFTC TFF; Asia rates from Japan MOF, Bank of Korea ECOS, ChinaMoney, Trading Economics, DTCC rates prints, BOJ/RBI/ING RSS and Google News. "
             "Built by scripts/marketpack/marketpack.py in mayank201181/Claudemacrotrades.", "", HOW_TO]
     if "A" not in skip:  # fix 5: every 1d in A against an independent 5-day fetch; failures go to the top of the pack
