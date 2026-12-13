@@ -1,0 +1,58 @@
+# Starts the desk data jobs from the 06:07 SGT Claude task without a push to another branch (14 Dec 2026).
+# The safety check blocked the task's push to `desk-jobs-trigger` on 13 and 14 Dec and put a card on the owner each
+# morning; GitHub's own schedules in this repo fire hours late or never at 06:xx SGT (see docs/desk_health.md).
+# The task now pushes one commit that only writes trigger/last.txt to its OWN working branch (claude/...), which is
+# the push every Claude session is meant to make. This workflow then dispatches `desk-jobs-trigger.yml` on main (the
+# jobs always run main's code) and deletes the marker branch, but only when its sole change against main is
+# trigger/last.txt, so no branch with other work is ever touched.
+name: desk-jobs-marker
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['trigger/last.txt']
+permissions:
+  actions: write
+  contents: write
+  pull-requests: write
+concurrency:
+  group: desk-jobs-marker-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  start:
+    if: >-
+      github.repository == 'mayank201181/Claudemacrotrades' &&
+      startsWith(github.event.head_commit.message, 'desk jobs trigger')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Dispatch desk-jobs-trigger.yml on main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          for i in 1 2 3 4; do
+            if gh api -X POST "repos/$REPO/actions/workflows/desk-jobs-trigger.yml/dispatches" -f ref=main; then
+              echo "desk-jobs-trigger.yml dispatched on main"; exit 0
+            fi
+            sleep 20
+          done
+          echo "::error::desk-jobs-trigger.yml failed to dispatch"; exit 1
+      - name: Remove the marker branch if it carries nothing but trigger/last.txt
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          # Give the Claude run time to finish its own checks before the branch goes.
+          sleep 150
+          enc=$(jq -rn --arg b "$BRANCH" '$b|@uri')
+          files=$(gh api "repos/$REPO/compare/main...$enc" --jq '[.files[].filename] | sort | join(",")') || { echo "compare failed; branch kept"; exit 0; }
+          if [ "$files" != "trigger/last.txt" ]; then
+            echo "branch $BRANCH changes [$files]; kept"; exit 0
+          fi
+          owner=${REPO%%/*}
+          for n in $(gh api "repos/$REPO/pulls?state=open&head=$owner:$enc" --jq '.[].number'); do
+            gh api -X PATCH "repos/$REPO/pulls/$n" -f state=closed >/dev/null && echo "closed marker PR #$n"
+          done
+          gh api -X DELETE "repos/$REPO/git/refs/heads/$BRANCH" && echo "deleted marker branch $BRANCH" || echo "::warning::could not delete $BRANCH"

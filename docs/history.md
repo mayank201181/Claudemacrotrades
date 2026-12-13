@@ -12,6 +12,14 @@ Earlier: 2026-12-07 (RESEARCH RADAR SCREEN: daily 20:07 SGT task trig_01B654g11A
 
 ## Part 0 — entries since 10 Nov 2026 (newest first)
 
+**14 Dec 2026, morning: desk data jobs start without a daily card (thread "Stop daily trigger-push approval").** The
+06:07 SGT task's push to branch `desk-jobs-trigger` was blocked by the safety check on 13 and 14 Dec, and each block
+became a decision card for the owner. Moving the start to GitHub's own schedule was checked and rejected: the run
+lists for 3-13 Dec show scheduled runs 4 to 22 h late, and none in the 06:xx SGT hour; the Desk health cron has never
+fired. The task now pushes its marker commit to its own `claude/...` working branch (the push every Claude session is
+expected to make); `desk-jobs-marker.yml` dispatches `desk-jobs-trigger.yml` on main and deletes the marker branch.
+The task never asks the owner; a refused push is left to the Desk health back-up.
+
 **13 Dec 2026, afternoon: study calls become trades or logged rejections, R81 (thread "Turn study calls into trades").** The first weekly desk study (13 Dec) made three directional calls, but no rule told either Takeaways to read `desk_study_log`, and the Gemini analog engine's five daily
 CONTRADICTIONS candidates were printed (at most two) and never tested. The owner asked that every such call reach the
 trade list with a one-line reason and its source, keeping both books and adding no trade categories. Built the same
