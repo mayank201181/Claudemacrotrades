@@ -5,8 +5,8 @@ Owner's ask: the Macro Desk app is to be his one daily place, so every tab must 
 ## What runs
 
 - **GitHub job `Desk health`** (`.github/workflows/desk-health.yml`, `scripts/desk_health.py`): at :23 and :53 every
-  hour, and right after the 06:07 SGT desk-jobs push. Checks Technicals, Hybrid, Vol, Drivers, Countries, CFTC and
-  Trend against the session each should carry (FX close of the previous Singapore weekday, due from 07:15 SGT; CFTC:
+  hour, and right after the 06:07 SGT desk-jobs push. Checks Technicals, Hybrid, Vol, Drivers, Countries, CFTC,
+  Trend and History against the session each should carry (FX close of the previous Singapore weekday, due from 07:15 SGT; CFTC:
   the Tuesday report 6 h after its Friday release). A tab that is behind gets its workflow dispatched on main with
   `GITHUB_TOKEN` (no Claude run, no safety-check prompt): never while a run is queued, running or under 45 min old,
   at most 3 per workflow per Singapore day. Vol is re-run whenever it is older than Hybrid (a dispatched Hybrid run
@@ -15,6 +15,19 @@ Owner's ask: the Macro Desk app is to be his one daily place, so every tab must 
   behind, with the reason in its tooltip. Current tabs look unchanged.
 - **Morning check 07:55 SGT** (Claude task, see STATUS): reads `health.json` and the database-fed tabs (Themes,
   Trades, Grok, Positioning, marks) and emails the owner only when something is wrong or newly broken.
+
+## History
+
+The 06:07 SGT marker dispatches `history.yml` on main with `mode=append`. While the marker branch still carries
+an older dispatch list, `history-marker.yml` reads the file at the triggering commit and sends the missing dispatch.
+The bridge never executes code from that branch. A push to main changing `history/**` or `history.yml`, or a manual
+dispatch without a mode, requests a full backfill. Writes use the History workflow's OIDC identity.
+
+Desk health reads only the date, series count, stale count and failure count from the Actions step name on the
+last successful main run. The date is the attempted session. Individual series can lag it. A failed or overdue run
+is red even when the last successful count was zero. Automatic retries always use append mode and the usual cap.
+If only individual sources lag or fail, the warning shows the counts without repeated downloads. Missing or invalid
+receipt metadata is a failure to check and does not authorize a retry. All histories and detailed receipts stay private.
 
 ## Status words
 

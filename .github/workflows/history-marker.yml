@@ -1,0 +1,31 @@
+# A push executes the marker branch's workflow, which may predate History
+# (STATUS #62). Only bridge that case. Never check out or execute marker code.
+name: History marker compatibility
+on:
+  workflow_run:
+    workflows: ['desk-jobs-trigger']
+    branches: [desk-jobs-trigger]
+    types: [requested]
+permissions:
+  actions: write
+  contents: read
+jobs:
+  bridge:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Append only if this marker revision omits History
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          wf=$(gh api -H 'Accept: application/vnd.github.raw+json' \
+            "repos/$GITHUB_REPOSITORY/contents/.github/workflows/desk-jobs-trigger.yml?ref=$SHA")
+          if ! grep -Fq 'history.yml' <<<"$wf"; then
+            gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/history.yml/dispatches" \
+              -f ref=main -f 'inputs[mode]=append'
+          fi

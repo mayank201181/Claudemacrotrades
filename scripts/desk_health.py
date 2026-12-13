@@ -3,7 +3,7 @@
 python -m scripts.desk_health --out out/health.json [--previous prev.json] [--repair]
 
 Owner's ask 13 Dec 2026: the app is to be his one daily place, so every tab must be verifiably current.
-Reads the public data branches (technicals, hybrid, vol, drivers, countries, cftc, trend), compares each tab's
+Reads the public data branches and History's count-only Actions receipt, compares each tab's
 as-of date with the session it should carry by now, and with --repair dispatches the tab's workflow on main when it
 is behind (GITHUB_TOKEN, so no Claude run and no safety-check prompt is involved). A dispatch is skipped while a
 run of that workflow is queued, running or younger than 45 minutes, and capped at 3 per workflow per Singapore day.
@@ -17,6 +17,7 @@ import argparse
 import csv
 import json
 import os
+import re
 import urllib.request
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
@@ -29,9 +30,9 @@ RAW = f"https://raw.githubusercontent.com/{REPO}"
 API = f"https://api.github.com/repos/{REPO}"
 SGT = ZoneInfo("Asia/Singapore")
 WORKFLOW = dict(technicals="technicals.yml", hybrid="hybrid.yml", vol="vol.yml", drivers="drivers.yml",
-                countries="countries.yml", cftc="cftc.yml", trend="trendlabels.yml")
+                countries="countries.yml", cftc="cftc.yml", trend="trendlabels.yml", history="history.yml")
 TAB = dict(technicals="Technicals", hybrid="Hybrid", vol="Vol", drivers="Drivers", countries="Countries",
-           cftc="CFTC", trend="Trend")
+           cftc="CFTC", trend="Trend", history="History")
 # The 06:07 SGT push starts the jobs after the 17:00 New York close; give them until 07:15 SGT before the new
 # session counts as due. Before that the previous session is the bar.
 DUE_SGT = (7, 15)
@@ -181,7 +182,45 @@ def trend_tab(doc, expected):
 
 
 def runs(workflow, token):
-    return get(f"{API}/actions/workflows/{workflow}/runs?per_page=10", token)["workflow_runs"]
+    suffix = "&branch=main" if workflow == WORKFLOW["history"] else ""
+    return get(f"{API}/actions/workflows/{workflow}/runs?per_page=10{suffix}", token)["workflow_runs"]
+
+
+def history_tab(token, expected, now):
+    """Read only the date and counts from the last successful main run.
+
+    A failed or missed run is red even when yesterday's stale count was zero.
+    Delayed sources are amber and do not exhaust the dispatch allowance.
+    """
+    workflow = WORKFLOW["history"]
+    completed = [r for r in runs(workflow, token)
+                 if r["head_branch"] == "main" and r["status"] == "completed"
+                 and r["event"] in ("push", "workflow_dispatch") and r["conclusion"] != "skipped"]
+    success = next((r for r in completed if r["conclusion"] == "success"), None)
+    tab = dict(tab=TAB["history"], branch="history", status="fail", as_of=None, expected=expected.isoformat(),
+               rows=None, stale=None, failed=None, repair=workflow)
+    if not success:
+        return dict(tab, error="No successful History run in recent main runs")
+
+    # No arbitrary run names, URLs or log text flow into the public health file.
+    doc = get(f"{API}/actions/runs/{int(success['id'])}/jobs?filter=latest", token)
+    pattern = r"History (\d{4}-\d{2}-\d{2}) total=([1-9]\d*) stale=(\d+) failed=(\d+)"
+    counts = [m.groups() for j in doc["jobs"] if j["conclusion"] == "success"
+              for s in j["steps"] if s["conclusion"] == "success" and (m := re.fullmatch(pattern, s["name"]))]
+    if len(counts) != 1:
+        return dict(tab, error="History receipt missing or ambiguous", repair=None)
+    as_of, total, stale, failed = counts[0]
+    total, stale, failed = int(total), int(stale), int(failed)
+    if max(stale, failed) > total or iso(as_of) > now.astimezone(ZoneInfo("America/New_York")).date():
+        return dict(tab, error="History receipt inconsistent", repair=None)
+    tab.update(as_of=as_of, rows=total, stale=stale, failed=failed)
+    if completed[0]["conclusion"] != "success":
+        return dict(tab, error="Last History run failed")
+    if failed == total:
+        return dict(tab, error="Every History series failed")
+    if iso(as_of) < expected:
+        return tab
+    return dict(tab, status="warn" if stale or failed else "ok", repair=None)
 
 
 def repair(tabs, now, token, previous):
@@ -210,8 +249,11 @@ def repair(tabs, now, token, previous):
                 elif wf == "vol.yml" and any(r["status"] != "completed" for r in runs("hybrid.yml", token)):
                     entry["result"] = "skipped: Hybrid still running"
                 else:
-                    entry["result"] = "dispatched" if post(f"{API}/actions/workflows/{wf}/dispatches", token,
-                                                           {"ref": "main"}) == 204 else "dispatch refused"
+                    payload = {"ref": "main"}
+                    if wf == WORKFLOW["history"]:
+                        payload["inputs"] = {"mode": "append"}
+                    status = post(f"{API}/actions/workflows/{wf}/dispatches", token, payload)
+                    entry["result"] = "dispatched" if status in (200, 204) else "dispatch refused"
             except Exception as e:  # noqa: BLE001  the health file must still be written
                 entry["result"] = f"error: {type(e).__name__}: {str(e)[:120]}"
         done.append(entry)
@@ -257,6 +299,12 @@ def check(now, token=None, previous=None, do_repair=False, work=None):
         except Exception as e:  # noqa: BLE001
             tabs.append(dict(tab=TAB[branch], branch=branch, status="fail", as_of=None, expected=None,
                              error=f"{type(e).__name__}: {str(e)[:200]}", repair=None))
+    try:
+        tabs.append(history_tab(token, expected, now))
+    except Exception as e:  # noqa: BLE001  keep checking other jobs even during a GitHub API outage
+        tabs.append(dict(tab=TAB["history"], branch="history", status="fail", as_of=None, expected=expected.isoformat(),
+                         stale=None, failed=None, rows=None, repair=None,
+                         error=f"History receipt unavailable ({type(e).__name__})"))
     repairs = repair(tabs, now, token, previous) if do_repair and token else (previous or {}).get("repairs", [])
     jobs = failing_runs(token) if token else []
     worst = "fail" if any(t["status"] == "fail" for t in tabs) or jobs else (
@@ -281,6 +329,8 @@ def issue_ids(tabs):
         name = t["tab"]
         if t["status"] == "fail":
             out.append(f"{name}: behind (as of {t.get('as_of')}, expected {t.get('expected')}){' ' + t['error'] if t.get('error') else ''}")
+        if t.get("branch") == "history" and t["status"] == "warn":
+            out.append("History: stale or unavailable series")
         for x in t.get("stale_unexplained", []) + t.get("market_stale_unexplained", []):
             out.append(f"{name}: stale {x.split(' ')[0]}")
         for c, lines in (t.get("fetch_failed_by_country") or {}).items():
