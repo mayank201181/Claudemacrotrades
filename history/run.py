@@ -15,7 +15,7 @@ from .replacements import reconcile
 FIRST = "1800-01-01"
 
 
-def refresh(store, specs, provider, mode, run_id, now, *, health=False):
+def refresh(store, specs, provider, mode, run_id, now, *, health=False, remote_checks=False):
     raw = store.transfer()
     index = unpack(raw) if raw else {"series": []}
     previous = {s["id"]: s for s in index["series"]}
@@ -28,6 +28,10 @@ def refresh(store, specs, provider, mode, run_id, now, *, health=False):
     end = max(e for e, _ in calendars.values())
     start = (date.fromisoformat(end) - timedelta(days=35)).isoformat()
     ctx = provider.prepare(specs, FIRST if full else start, end, full)
+    # Keep references to the exact immutable columns selected for publication,
+    # including retained shards after an outage. No second Blob read or rewrite.
+    from .accuracy import Book, WINDOW, audit as audit_book
+    selected, secondary, starts = {}, {}, {}
 
     def process(spec):
         key = spec["id"]
@@ -52,8 +56,10 @@ def refresh(store, specs, provider, mode, run_id, now, *, health=False):
                     raise ValueError("Explicit source reconciliation required")
                 if prior["prefix"] and prior["prefix"].split(" through ")[0] != spec.get("prefix"):
                     raise ValueError("Explicit historical source reconciliation required")
+                selected[key] = old
+                starts[key] = old["d"][-WINDOW:][0]
             phase = "fetch"
-            lower = FIRST if full or not old else min(start, old["d"][-10:][0])
+            lower = FIRST if full or not old else min(start, old["d"][-(WINDOW + 1):][0])
             if spec.get("discontinued"):
                 lower = min(lower, expected)
             if full and spec.get("hk_reference") and prior and not prior.get("prefix_last"):
@@ -62,6 +68,9 @@ def refresh(store, specs, provider, mode, run_id, now, *, health=False):
             batch = provider.fetch(ctx, spec, lower, expected)
             phase = "merge"
             item, data, audit = merge(spec, old, batch, expected, full, prior)
+            if batch.get("secondary"):
+                secondary[key] = {r[0]: r[4] for r in batch["secondary"]
+                                  if r[0] <= expected and r[4] is not None}
             phase = "encode"
             payload = pack(data)
             item.update(bytes=len(payload), sha256=digest(payload))
@@ -69,6 +78,9 @@ def refresh(store, specs, provider, mode, run_id, now, *, health=False):
             if audit["updated"]:
                 phase = "stage"
                 store.transfer(payload, id=key, sha=item["sha256"])
+            selected[key] = data
+            if not prior:
+                starts[key] = data["d"][0]
         except NoPrints as exc:
             # Only verified tapes can report sparse days. Keep any good history
             # (including historical comparison results) byte-for-byte intact.
@@ -118,6 +130,33 @@ def refresh(store, specs, provider, mode, run_id, now, *, health=False):
                    rows_added=sum(r["added"] for r in results),
                    rows_revised=sum(r["revised"] for r in results), series=results)
     write_summary(specs, series, results, previous)
+    # First deployment can be an append. Baseline the entire selected file
+    # without expanding the ten-session acquisition revision window.
+    # The accuracy audit only flags. Any exception inside it (Book construction,
+    # a check, the report) must never stop the receipt or the active index from
+    # publishing: drop every partial accuracy field and publish without a report.
+    try:
+        baseline = full or any(s["rows"] and "accuracy" not in s for s in previous.values())
+        book = Book({s["id"]: s for s in specs}, {r["id"]: r for r in series}, selected,
+                    full=baseline, secondary=secondary, starts=starts, previous=previous, asof=asof)
+        report = audit_book(book, series, remote=remote_checks)
+        # Keep one bounded last-full summary after daily appends. Never carry it
+        # across registry migrations or nest yesterday's report recursively.
+        old_report = index.get("accuracy_report", {})
+        if not baseline and old_report and {s["id"] for s in index["series"]} == book.specs.keys():
+            if old_report["window"] == "full":
+                report["baseline"] = dict(asof=index["asof"], counts=old_report["counts"], fx=old_report["fx"])
+            elif "baseline" in old_report:
+                report["baseline"] = old_report["baseline"]
+        receipt["accuracy"] = report
+        latest["accuracy_report"] = {k: report[k] for k in
+                                     ("window", "counts", "recent", "fx", "recent_fx", "baseline") if k in report}
+    except Exception as exc:  # noqa: BLE001 - diagnostics must not block publication
+        for row in series:
+            row.pop("accuracy", None)
+        latest.pop("accuracy_report", None)
+        receipt["accuracy"] = dict(error=type(exc).__name__)
+        print("::warning::History accuracy audit failed; index published without it.")
     store.transfer(pack(receipt), receipt=run_id)
     eligible = sum(s["status"] != "source_blocked" for s in series)
     if summary["failed"] and summary["failed"] == eligible:
@@ -135,7 +174,8 @@ def main():
     parser.add_argument("--mode", choices=["append", "full"], required=True)
     args = parser.parse_args()
     run = os.environ["GITHUB_RUN_ID"] + "-" + os.environ["GITHUB_RUN_ATTEMPT"]
-    output = refresh(Store(), universe(), sources, args.mode, run, datetime.now(UTC), health=True)
+    output = refresh(Store(), universe(), sources, args.mode, run, datetime.now(UTC),
+                     health=True, remote_checks=True)
     with open(os.environ["GITHUB_OUTPUT"], "a", encoding="ascii") as stream:
         for key, value in output.items():
             print(f"{key}={value}", file=stream)
