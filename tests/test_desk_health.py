@@ -60,3 +60,13 @@ def test_repair_survives_a_failed_fetch(monkeypatch):
     tabs = [dict(branch="hybrid", status="fail", error="URLError", repair=None),
             dict(branch="vol", repair=None, as_of="2026-12-11")]
     assert h.repair(tabs, datetime(2026, 12, 14, 23, 30, tzinfo=UTC), "t", None) == []
+
+
+def test_trend_recomputed_at_check_time():
+    from datetime import date
+    doc = {"rows": [dict(asset="USDJPY", cls="fx", last_date="2026-12-14", stale=False),
+                    dict(asset="EURUSD", cls="fx", last_date="2026-12-14", stale=False),
+                    dict(asset="NKY", cls="equity", last_date="2026-12-15", stale=False)]}
+    t = h.trend_tab(doc, date(2026, 12, 15))
+    assert t["status"] == "fail" and t["repair"] == "trendlabels.yml" and t["as_of"] == "2026-12-14"
+    assert h.trend_tab(doc, date(2026, 12, 14))["status"] == "ok"

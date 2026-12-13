@@ -167,14 +167,17 @@ def cftc_tab(doc, now):
 
 
 def trend_tab(doc, expected):
-    days = [iso(r.get("last_date")) for r in doc["rows"] if r.get("last_date")]
-    as_of = max(days) if days else None
+    """Recomputed per asset at check time: the saved stale flags were set when the file was published."""
+    rows = [r for r in doc["rows"] if r.get("last_date")]
+    fx = [iso(r["last_date"]) for r in rows if r.get("cls") == "fx"]
+    as_of = min(fx) if fx else max((iso(r["last_date"]) for r in rows), default=None)
     behind = as_of is None or as_of < expected
-    stale = [f'{r["asset"]} {r.get("last_date")} ({r.get("sessions_behind")} behind)' for r in doc["rows"] if r.get("stale")]
+    stale = [f'{r["asset"]} {r["last_date"]}' for r in rows if iso(r["last_date"]) < expected]
     return dict(tab="Trend", branch="trend", status="fail" if behind else ("warn" if stale or doc.get("errors") else "ok"),
                 as_of=as_of.isoformat() if as_of else None, expected=expected.isoformat(),
                 generated_utc=doc.get("generated_utc"), rows=doc.get("n_rows"), stale=stale[:20],
-                errors=sorted(doc.get("errors") or {})[:20], repair="trendlabels.yml" if behind else None)
+                errors=sorted(doc.get("errors") or {})[:20], repair="trendlabels.yml" if behind else None,
+                note="FX labels dated by the oldest FX pair; Asia closes and yields can lag a session")
 
 
 def runs(workflow, token):
