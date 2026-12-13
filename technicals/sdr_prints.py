@@ -127,7 +127,7 @@ def _amount(value):
     return number
 
 
-def _trade(r, keys, settlement):
+def _trade(r, keys, settlement, *, curve_key=None):
     f1, f2 = r["Fixed rate-Leg 1"], r["Fixed rate-Leg 2"]
     if bool(f1) == bool(f2):
         return None
@@ -141,7 +141,7 @@ def _trade(r, keys, settlement):
     if r["Other payment type"] and not r["Other payment amount"]:
         return None
     start, end = date.fromisoformat(r["Effective Date"]), date.fromisoformat(r["Expiration Date"])
-    if not 4.75 * 365.25 <= (end-start).days <= 5.25 * 365.25:
+    if curve_key is None and not 4.75 * 365.25 <= (end-start).days <= 5.25 * 365.25:
         return None
     execution = datetime.fromisoformat(r["Execution Timestamp"])
     if execution.tzinfo is None:
@@ -158,6 +158,9 @@ def _trade(r, keys, settlement):
         if schedule and any(_amount(a) != weight for a in schedule.split(";")):
             return None
     for key in keys:
+        group = key if curve_key is None else curve_key(key, (end - start).days, r)
+        if group is None:
+            continue
         market = SERIES[key]
         c = market.currency
         if r["Notional currency-Leg 1"] not in ({c, "CNY"} if c == "CNH" else {c}):
@@ -202,12 +205,16 @@ def _trade(r, keys, settlement):
             payout = "undeclared"
         else:
             continue
-        return [key, local.isoformat(), execution.timestamp(), bp, weight, payout]
+        return [group, local.isoformat(), execution.timestamp(), bp, weight, payout]
     return None
 
 
-def parse_archive(path):
-    """Read one complete native CFTC CSV ZIP. Compact private output is JSON-serializable."""
+def parse_archive(path, *, curve_key=None):
+    """Read one native CSV ZIP. By default only the established A54 5Y contracts qualify.
+
+    A private curve consumer may supply its own maturity filter and grouping
+    key. Use a separate cache for this output. All other filters are shared.
+    """
     with ZipFile(Path(path)) as z:
         files = z.namelist()
         match = _NAME.fullmatch(files[0]) if len(files) == 1 else None
@@ -243,7 +250,7 @@ def parse_archive(path):
                     settlement = a or b
                     if not (a and b and a != b):
                         try:
-                            item = _trade(dict(zip(header, fields)), keys, settlement)
+                            item = _trade(dict(zip(header, fields)), keys, settlement, curve_key=curve_key)
                         except (ValueError, OverflowError):
                             pass  # Malformed individual economic terms are ineligible.
                 if update:
@@ -277,7 +284,7 @@ def _bar(prints):
                 settlement_undeclared=sum(p[4] == "undeclared" for p in prints))
 
 
-def aggregate_archives(archives, *, include_undeclared=True):
+def aggregate_archives(archives, *, include_undeclared=True, groups_for=None):
     """Resolve revisions once per original execution, then form unfilled, unthresholded daily bars.
 
     Currency is determined by both notionals, the UPI product and the floating
@@ -285,6 +292,7 @@ def aggregate_archives(archives, *, include_undeclared=True):
     retaining their separate counts. A USD payment for a non-USD index does
     not turn it into a USD rate. A blank settlement is counted as undeclared.
     include_undeclared=False computes a sensitivity on disclosed payouts only.
+    groups_for optionally separates venues after all corrections have resolved.
     """
     days, root_arrays, active, updates = set(), [], {}, {}
     for doc in archives:
@@ -361,8 +369,9 @@ def aggregate_archives(archives, *, include_undeclared=True):
         key, day, stamp, rate, weight, payout = trade
         if payout == "undeclared" and not include_undeclared:
             continue
-        groups[key, day].append((stamp, ident, rate, weight, payout))
-    result = {key: {} for key in SERIES}
+        for group in groups_for(key) if groups_for else (key,):
+            groups[group, day].append((stamp, ident, rate, weight, payout))
+    result = {} if groups_for else {key: {} for key in SERIES}
     for (key, day), prints in sorted(groups.items()):
-        result[key][day] = _bar(prints)
+        result.setdefault(key, {})[day] = _bar(prints)
     return result
