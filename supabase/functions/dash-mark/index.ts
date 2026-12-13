@@ -14,15 +14,18 @@
 //   - resting sleeve limits (9 Dec 2026 review): a pending macro-sleeve card (pid Mnn) with a numeric entry rests as a
 //     limit; the first complete hourly bar that reaches it fills the card at the limit (_shared/sleeve.ts), and
 //     the card is open and marked from that run on. Cards that cannot be judged are listed, never guessed.
+//     A pending sleeve card with no numeric entry is a market entry (13 Dec 2026): it fills at the close of the
+//     proxy's first complete hourly bar on or after its open date, or is written void if that close had used more
+//     than half the stop distance.
 // Invoked by pg_cron with the ingest token; read-only towards trades, except (1) the twin_* keys it adds to a
 // card's meta (the book never writes those keys, and ingest merges meta, so neither side overwrites the other) and
-// (2) a sleeve limit fill: status pending -> open, filled, entry and the meta keys filled_by and fill_basis, written
+// (2) a sleeve fill: status pending -> open (void for a market entry that fails the half-stop test), filled, entry and the meta keys filled_by and fill_basis, written
 // only while the row is still pending and unfilled. Migration 033 keeps dash_sleeve_upsert from undoing that fill.
 import postgres from 'npm:postgres@3.4.4';
 import { type Bar, barDate, completeDaily as completeDailyAt, fxNySessions, HOUR, ideaRef, markLinear, markLive, oneR as planned1R, stampDaily } from '../_shared/marks.ts';
 import { cardFromMeta, fxBase, liveSinceFill, markConvexity } from '../_shared/convexity.ts';
 import { scoreTwin } from '../_shared/twin.ts';
-import { sleeveLimitFill, type SleeveRow } from '../_shared/sleeve.ts';
+import { sleeveLimitFill, sleeveMarketFill, type SleeveRow } from '../_shared/sleeve.ts';
 import { dueDate } from '../_shared/mark_session.ts';
 import { proxyDay } from '../_shared/proxy_session.ts';
 import { fetchYahooChart, newBreaker, staleReason } from '../_shared/yahoo.ts';
@@ -230,21 +233,25 @@ Deno.serve(async (req) => {
     for (const t of resting) {
       const tag = `${t.model} ${t.pid}`;
       try {
-        const v = sleeveLimitFill(t as unknown as SleeveRow, t.proxy ? series(t.proxy, false) : [], now);
+        // A numeric entry is a resting limit; none is a market entry, filled at the first-hour close (13 Dec 2026).
+        const market = t.entry == null || t.entry === '' || !Number.isFinite(Number(t.entry));
+        const v = (market ? sleeveMarketFill : sleeveLimitFill)(t as unknown as SleeveRow, t.proxy ? series(t.proxy, false) : [], now);
         if (v.kind === 'unpriced') {
           sleeveUnpriced.push(`${tag}: ${t.proxy ? staleReason(legs(t.proxy).legs, fetchErr, v.reason) : v.reason}`);
           continue;
         }
         if (v.kind === 'waiting') { sleeveWaiting.push(`${tag}: ${v.reason}`); continue; }
-        if (dry) would.sleeve_fills.push({ model: t.model, pid: t.pid, status: 'open', entry: v.entry, filled: v.filled, ...v.meta });
+        const st = v.kind === 'void' ? 'void' : 'open';
+        if (dry) would.sleeve_fills.push({ model: t.model, pid: t.pid, status: st, entry: v.entry, filled: v.filled, ...v.meta });
         else {
           // Only a row that is still pending and unfilled is written: a weekly file that got there first wins.
-          const done = await sql`update dash.trades set status = 'open', filled = ${v.filled}, entry = ${v.entry},
+          const done = await sql`update dash.trades set status = ${st}, filled = ${v.filled}, entry = ${v.entry},
             meta = coalesce(meta, '{}'::jsonb) || ${sql.json(v.meta)}::jsonb, updated_at = now()
             where model = ${t.model} and pid = ${t.pid} and tclass = 'macro' and status = 'pending' and filled is null returning pid`;
           if (!done.length) { sleeveWaiting.push(`${tag}: no longer pending when the fill was written`); continue; }
         }
-        sleeveFilled.push(`${tag}: filled (limit) at ${v.entry} ${v.filled}`);
+        sleeveFilled.push(`${tag}: ${v.kind === 'void' ? 'VOID at the first-hour close' : market ? 'filled (first-hour close)' : 'filled (limit)'} at ${v.entry} ${v.filled}`);
+        if (v.kind === 'void') continue;
         nowOpen.push({ ...t, status: 'open', entry: v.entry, filled: v.filled, meta: { ...(t.meta ?? {}), ...v.meta } } as typeof trades[number]);
       } catch (e) { sleeveUnpriced.push(`${tag}: ${String(e)}`); }
     }
