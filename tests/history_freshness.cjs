@@ -303,3 +303,96 @@ test('H. A curve keeps the selected tenor warning above the plot, and propagates
   $('[data-shape="2s10s"]').click();
   assert.match($('.hist-caption .hist-banner').textContent,/stale by 1 session beyond normal T\+1.*timeout/);
 });
+
+test('Permanent source blocks stay last, searchable and distinct from NZON and transient outages',async t => {
+  const source = {...series('ZZ10Y',0,0,'daily','source_blocked',true),source:'No active feed',symbol:'771228',
+    source_url:'https://www.investing.com/rates-bonds/fixture',convention:'Only fitted zero rates available.'};
+  const live = {...series('CRV_ZZ_GOV_10Y',0,0),aliases:'ZZ10Y official fitted curve'};
+  const nz = series('NZON',0,0,'daily','blocked',true);
+  const transient = series('ERROR',1,0,'daily','failed');
+  const {$,w,text,health,requests,search,filter,advance} = await setup(t,[source,nz,live,transient]);
+  const hits = () => Array.from(w.document.querySelectorAll('.hist-row [data-open]'),b=>b.dataset.open);
+  const enter = () => $('input[type=search]').dispatchEvent(new w.KeyboardEvent('keydown',{key:'Enter'}));
+  assert.deepEqual(hits(),[live.id,nz.id,transient.id,source.id]);
+  assert.equal($('.hist-head [data-health]'),null);
+  assert.equal($('.hist-foot [data-health]').textContent,health());
+  const link = $('[data-source=former]');
+  assert.equal(link.href,source.source_url);
+  assert.equal(link.target,'_blank');
+  assert.match(link.rel,/noreferrer/);
+  assert.match(health(),/1 stale · 2 failed/);
+  assert.match(text(source.id),/Investing\.com · 771228\s+blocked: source refuses cloud IPs/);
+  assert.match(text(source.id),/Only fitted zero rates available/);
+  assert.doesNotMatch(text(source.id),/fetch failed|stale by/);
+  assert.equal($('[data-open=ZZ10Y]').closest('.hist-row').dataset.muted,'true');
+  assert.ok($('[data-open=ZZ10Y]').disabled);
+  assert.equal($('[data-table=ZZ10Y]'),null);
+  assert.equal($('[data-add=ZZ10Y]'),null);
+  $('[data-class=Rates]').click();
+  search('ZZ10Y');
+  assert.deepEqual(hits(),[live.id,source.id]);
+  assert.match($('[data-exact-note]').textContent,/ZZ10Y · blocked: source refuses cloud IPs/);
+  enter();
+  search('771228');
+  assert.deepEqual(hits(),[source.id]);
+  enter();
+  search('source refuses cloud');
+  assert.deepEqual(hits(),[source.id]);
+  search('');
+  filter('source_blocked');
+  assert.deepEqual(hits(),[source.id]);
+  advance(cutoffs[2]);
+  assert.doesNotMatch(text(source.id),/stale by|fetch failed/);
+  filter('failed');
+  assert.deepEqual(hits(),[nz.id,transient.id]);
+  filter('stale');
+  search('ZZ10Y');
+  assert.deepEqual(hits(),[live.id]);
+  enter(); // The blocked exact ID is outside this filter. Never open the distinct fitted node.
+  await settle();
+  assert.deepEqual(requests,[null]);
+});
+
+test('Retired tenor and numeric aliases open one canonical series, including curve, summary and download provenance',async t => {
+  const official = {...series('CRV_ZZ_GOV_10Y',1,1),unit:'%',sub_class:'Government curve',
+    aliases:'ZZ10Y local government 883192',source:'Official publisher',
+    source_note:'Official series replaced the retired ZZ10Y benchmark (883192).'};
+  const other = {...series('CRV_ZZ_GOV_2Y',1,1),unit:'%',sub_class:'Government curve'};
+  const partial = {...series('ZZ10Y_OTHER',1,1),aliases:'18831923'};
+  const {$,w,search,fill,requests} = await setup(t,[partial,official,other]);
+  w.HTMLDialogElement.prototype.showModal = function(){this.open = true;};
+  w.HTMLDialogElement.prototype.close = function(){this.open = false;};
+  w.LightweightCharts = {};
+  Object.assign(w,{TextEncoder,Blob});
+  for (const file of ['history-chart.js','history-curves.js','history-export.js']) w.eval(src(file));
+  $('[data-class=Rates]').click();
+  fill('[aria-label=Region]','Test');
+  for (const code of ['zz10y','883192',official.id]) {
+    search(code);
+    assert.equal($('.hist-row [data-open]').dataset.open,official.id);
+    assert.equal(w.document.querySelectorAll('[data-open="'+official.id+'"]').length,1);
+    assert.equal($('[data-open=ZZ10Y]'),null);
+    const enter = new w.KeyboardEvent('keydown',{key:'Enter',cancelable:true});
+    $('input[type=search]').dispatchEvent(enter);
+    assert.ok(enter.defaultPrevented); // A cached chart must survive key release.
+    await settle();
+    assert.equal($('.hist-view h2').textContent,official.id);
+    assert.equal($('.hist-summary dd').textContent,'+100.00 bp');
+    assert.ok($('.hist-meta').textContent.includes(official.source_note));
+    assert.equal($('.history-chart [data-locator] p').textContent,official.source_note);
+    w.MacroDeskHistoryChart.close();
+  }
+  assert.deepEqual(requests,[null,official.id]);
+  $('[data-curve]').click();
+  await settle();
+  assert.equal($('.history-curves tbody').children.length,2);
+  assert.ok($('.history-curves details').textContent.includes(official.source_note));
+  $('[data-shape="2s10s"]').click();
+  assert.match($('.hist-view h2').textContent,/2S10S/);
+  assert.ok($('.hist-meta').textContent.includes(official.source_note));
+  assert.deepEqual(requests,[null,official.id,other.id]);
+  const item = {meta:official,data:{id:official.id,d:[official.last],o:[null],h:[null],l:[null],c:[1]}};
+  const {csvFile,workbook} = w.MacroDeskHistoryExport;
+  assert.ok((await csvFile(item).text()).includes(official.source_note));
+  assert.equal((await workbook([item]).text()).split(official.source_note).length,3);
+});

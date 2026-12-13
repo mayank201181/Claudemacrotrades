@@ -29,10 +29,12 @@
   color: var(--accent); background: var(--panel); font-weight: 650; box-shadow: 0 1px 3px #0002;
 }
 .hist-tools { min-height: 35px; }
+.hist [data-exact-note] { grid-column: 1 / -1; color: var(--warn); font-size: var(--tiny); padding: 5px 0; }
 .hist-tools select[data-status] { width: auto; max-width: 46%; padding: 4px; font-size: 13px; min-height: 34px; }
 .hist [data-clock] { color: var(--muted); font-size: var(--tiny); }
 .hist-row [data-clock], .hist-row [data-clock] .hist-late { display: block; text-wrap: pretty; }
 .hist-row .hist-age { display: inline-block; }
+.hist-row [data-source="former"] { color: var(--muted); font-size: var(--tiny); padding: 8px 3px; flex: 0 0 52px; }
 .hist-row [data-open]:disabled { opacity: 1; cursor: default; }
 .hist-row [data-open]:disabled strong { color: var(--muted); }
 .hist-divider {

@@ -97,7 +97,7 @@
       schedule.allowances = (slowest.meta.next || []).map((_,i) =>
         Math.max(...required.map(x => x.meta.allowances?.[i] ?? x.meta.normal_lag)));
     }
-    const notes = required.map(({meta:m}) => [m.id,m.source,m.source_url,m.second,m.second_source_url,
+    const notes = required.map(({meta:m}) => [m.id,m.source,m.source_url,m.source_note,m.second,m.second_source_url,
       m.prefix_last && (m.prefix + ' through ' + m.prefix_last + ' ' + (m.prefix_url || ''))].filter(Boolean).join(' · '));
     return {
       meta:{

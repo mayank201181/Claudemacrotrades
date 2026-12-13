@@ -63,6 +63,7 @@ export function validateSeries(bytes, id) {
 // download URL, redirect parameter, account detail or temporary credential.
 const publishers = new Set((
   'finance.yahoo.com finance.yahoo.co.jp query1.finance.yahoo.com www.investing.com api.investing.com '
+  + 'www.tpex.org.tw www.csindex.com.cn www.hkgb.gov.hk a2a.bancaditalia.it '
   + 'www.chinamoney.com.cn www.chinamoney.org.cn english.chinamoney.com.cn '
   + 'www.snb.ch www.mas.gov.sg www.bnm.gov.my www.bundesbank.de www.hkma.gov.hk '
   + 'www.sii.cl www.datos.gov.co data.norges-bank.no www.norges-bank.no '
@@ -93,7 +94,10 @@ function publicSource(link) {
     if (u.hostname === 'github.com' && !path.startsWith('/mayank201181/Claudemacrotrades/')) return false;
     if (/[?&=;@#\\%\x00-\x1f]/.test(path.replace(/=[XF](?=\/|$)/i,''))) return false;
     for (const [key,value] of u.searchParams) {
-      if (!selectors.has(key.toLowerCase()) || !/^[a-zA-Z0-9_(),.\/ ^+-]{0,160}$/.test(value)) return false;
+      const csi = u.hostname === 'www.csindex.com.cn' &&
+        u.pathname === '/csindex-home/perf/index-perf' && ['indexCode','startDate','endDate'].includes(key)
+        && (key === 'indexCode' ? value === '000300' : /^\d{8}$/.test(value));
+      if ((!csi && !selectors.has(key.toLowerCase())) || !/^[a-zA-Z0-9_(),.\/ ^+-]{0,160}$/.test(value)) return false;
     }
     return true;
   } catch { return false; }
@@ -110,7 +114,7 @@ const fields = [...strings,'rows','stale','bytes','next'];
 // with one calendar allowance per future session and no series payloads.
 const timedFields = [...fields,'cadence','raw_lag','normal_lag','allowances'];
 const printFeeds = new Set(['DTCC FX ATM estimate','DTCC SDR 5Y median',
-  'DTCC public CFTC Part 43','DTCC CFTC FX forward prints']);
+  'DTCC public CFTC Part 43','DTCC CFTC FX forward prints','Taipei Exchange (TPEx)']);
 const statusCodes = ['ok','failed','mismatch','unavailable'];
 const failureCodes = new Set((
   'http_400 http_401 http_403 http_404 http_408 http_409 http_410 http_425 http_429 http_451 '
@@ -122,7 +126,7 @@ function validateClock(item) {
   const reason = Object.hasOwn(item,'failure_code');
   if (reason) check(['blocked','failed','unavailable'].includes(status) && failureCodes.has(item.failure_code));
   check(exact(item,reason ? [...timedFields,'failure_code'] : timedFields) && ['daily','weekly','monthly','print','archive'].includes(cadence));
-  const limit = {print:0,archive:0,daily:2,weekly:8,monthly:31}[cadence];
+  const limit = {print:0,archive:0,daily:2,weekly:8,monthly:source === 'Bank of Italy' ? 40 : 31}[cadence];
   const allowed = n => nat(n) && n <= limit;
   check(nat(raw) && raw <= 100000 && (item.rows || raw === 0) && allowed(normal)
     && Array.isArray(allowances) && allowances.length === next.length
@@ -130,9 +134,23 @@ function validateClock(item) {
       n <= (i ? allowances[i-1] : normal) + 1)));
   check((cadence === 'print') === printFeeds.has(source));
   check((cadence === 'weekly') === (source === 'EIA'));
-  check((cadence === 'monthly') === (source === 'SNB'));
+  check((cadence === 'monthly') === (source === 'SNB' || source === 'Bank of Italy'));
   check(cadence !== 'archive' || (next.length === 0 && /^FWD_[A-Z]{6}_.*_B$/.test(item.id)));
   check(item.stale === (cadence === 'print' ? 0 : Math.max(0,raw-normal)));
+  // A permanent exclusion is metadata only. A live outage (including
+  // NZON's 403) must still be counted and cannot opt out via this status.
+  if (status === 'source_blocked' || source === 'No active feed') {
+    check(status === 'source_blocked' && source === 'No active feed' && !reason
+      && cadence === 'daily' && normal === 0 && !item.rows && !item.checked && !item.second
+      && !item.prefix && !item.prefix_last && !item.primary_first && !item.second_source_url && !item.prefix_url
+      && /^\d+$/.test(item.symbol) && item.aliases.split(/\s+/).includes(item.symbol)
+      && (item.asset_class === 'Rates' && item.sub_class === 'Government' && item.unit === 'bp'
+          || item.id === 'SOFR3' && item.sub_class === 'Future' && item.asset_class === 'Rates'
+          || item.id === 'MOVE' && item.asset_class === 'Vol' && item.sub_class === 'Index')
+      && /^https:\/\/(?:www|api)\.investing\.com\//.test(item.source_url)
+      && item.source_note.startsWith('blocked: source refuses cloud IPs. Investing.com ' + item.symbol + '. '));
+    return;
+  }
   check(statusCodes.includes(status) || (status === 'blocked' && item.id === 'NZON')
     || (cadence === 'print' && (status === 'below_depth' || (status === 'no_prints' && !item.rows))));
 }
@@ -172,6 +190,40 @@ export function validateIndex(bytes) {
     check(doc.failed_count === doc.series.filter(x => ['blocked','failed','unavailable'].includes(x.status)).length);
   }
   return doc;
+}
+
+// Empty legacy benchmark slots only. Each entry pins the official publisher
+// and the old Investing.com instrument number for that exact country and tenor.
+// Never infer equivalence from a similar curve name or a shared maturity.
+const retiredBenchmarks = {
+  US: ['US Treasury', {2:'23701',5:'23703',10:'23705',30:'23706'}],
+  JP: ['Japan MoF', {2:'23893',5:'23896',10:'23901',30:'23904'}],
+  AU: ['RBA', {2:'23870',5:'23873',10:'23878'}],
+  CA: ['Bank of Canada', {2:'25270',5:'25273',10:'25275'}],
+  NO: ['Norges Bank', {5:'23761',10:'23764'}],
+  SG: ['MAS', {2:'23885',5:'23886',10:'23887',30:'1052474'}],
+  CN: ['ChinaBond', {2:'29232',5:'29234',10:'29227',30:'29230'}],
+  KR: ['AsianBondsOnline', {2:'29295',5:'29298',10:'29292',30:'1052525'}],
+  ID: ['AsianBondsOnline', {5:'29264',10:'29256',30:'29260'}],
+  PH: ['AsianBondsOnline', {2:'29329',5:'29332',10:'29322'}],
+  TH: ['AsianBondsOnline', {2:'29366',5:'29367',10:'29360'}],
+  HK: ['AsianBondsOnline', {2:'23912',10:'23917'}],
+};
+function retiredEmptyBenchmark(prior, updated) {
+  if (prior.source !== 'Investing.com' || prior.asset_class !== 'Rates' ||
+      prior.sub_class !== 'Government' || prior.unit !== 'bp' || prior.rows !== 0 ||
+      prior.bytes !== 0 || prior.sha256 || prior.first || prior.last || prior.primary_first || prior.prefix_last)
+    return false;
+  const match = /^([A-Z]{2})([1-9]\d*)Y$/.exec(prior.id);
+  if (!match) return false;
+  const [,country,years] = match;
+  const [publisher, symbols] = retiredBenchmarks[country] || [];
+  if (!symbols || symbols[years] !== prior.symbol) return false;
+  const target = updated.get(`CRV_${country}_GOV_${years}Y`);
+  if (target?.source !== publisher || target.asset_class !== 'Rates' ||
+      target.sub_class !== 'Government curve' || target.unit !== '%') return false;
+  const aliases = new Set(target.aliases.split(/\s+/));
+  return aliases.has(prior.id) && aliases.has(prior.symbol);
 }
 
 export function createStore(blob = {get,put,list,del}) {
@@ -229,6 +281,7 @@ export function createStore(blob = {get,put,list,del}) {
         throw new HistoryConflict();
       for (const prior of old.series) {
         const item = updated.get(prior.id);
+        if (!item && retiredEmptyBenchmark(prior,updated)) continue;
         if (!item || item.last < prior.last || (prior.rows && prior.first < item.first) || item.rows < prior.rows)
           throw new HistoryConflict();
         if (prior.rows) keep.add(seriesPath(prior.id,prior.sha256));
