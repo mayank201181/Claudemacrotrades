@@ -4,7 +4,7 @@ from functools import lru_cache
 from math import isfinite
 from zoneinfo import ZoneInfo
 
-from scripts.freshness import is_session
+from scripts.freshness import is_session, prior_close
 from technicals.sdr_calendars import ZONES
 
 from .publication import annotate
@@ -133,6 +133,48 @@ def compare(spec, primary, other, *, expected=None):
     return audit
 
 
+def _same_listing(spec, old, meta):
+    # Only unchanged primary routes can extend the frozen part of a file.
+    return (spec.get("feed") == "listed" and spec.get("unit") == "price"
+            and old.get("id") == spec["id"] and meta is not None
+            and all(spec.get(k) == meta.get(k) for k in ("id", "source", "symbol", "unit")))
+
+
+def _repairable(spec):
+    if spec["id"] == "TOPIX":
+        return spec["source"] == "Yahoo Finance Japan" and spec["symbol"] == "998405.T"
+    return (spec["id"] in {"XAUUSD", "XAGUSD"} and spec["symbol"] == spec["id"]
+            and spec["source"] == "Dukascopy bid, NY 17:00")
+
+
+def _listed_prefix(spec, old, meta, prior, primary, prefix, audit):
+    """Cross-check the original seam even when Yahoo returns only today's quote."""
+    from .listed_archive import ARCHIVES
+    from .listed_replacements import CASH
+
+    key = spec["id"]
+    if key not in ARCHIVES or spec["source"] != "Yahoo Finance" or spec["unit"] != "price":
+        raise ValueError("Unverified listed archive")
+    publisher, symbol, link, _ = ARCHIVES[key]
+    if (spec["prefix"], spec["prefix_url"], spec["second_symbol"], spec["symbol"]) != (
+            publisher, link, symbol, CASH[key][0]):
+        raise ValueError("Wrong archive identity")
+    if prior and not _same_listing(spec, old, meta):
+        raise ValueError("Changed listing")
+    native = (meta or {}).get("primary_first") or min(prior or primary)
+    edge = min(native, min(primary))
+    preceding = prior_close(date.fromisoformat(edge), spec["calendar"], "daily").isoformat()
+    anchors = {d: row for d, row in prior.items() if d >= native}
+    anchors.update(primary)
+    check = audit["prefix_check"] = compare(spec, anchors, prefix)
+    # Require both a preceding trading session and a real same-day join.
+    # Every overlapping close faces the existing 0.25% cash-index test.
+    if edge not in anchors or edge not in prefix or preceding not in prefix or check["mismatches"]:
+        audit["warnings"].append("archive_join_unverified")
+        return {}
+    return {k: row for k, row in prefix.items() if k < edge}
+
+
 def merge(spec, old, feed, end, full=False, prior_meta=None):
     prior = as_rows(old)
     primary = normal(feed["primary"], end)
@@ -141,15 +183,18 @@ def merge(spec, old, feed, end, full=False, prior_meta=None):
     audit = compare(spec, primary, normal(feed.get("secondary", []), end), expected=end)
     audit.update(convention=spec["convention"], second=spec["second"],
                  warnings=[str(x)[:120] for x in feed.get("warnings", [])][:8])
-    # An explicit history source is allowed only as a close-only prefix.
-    # Neither check quotes nor a historical proxy can patch a hole in the live feed.
+    # Prefixes are close-only except for verified raw cash-index OHLC.
+    # Neither check quotes nor a historical proxy can patch an internal hole.
     prefix = normal(feed.get("prefix", []), end) if not prior or full else {}
     if prefix and not spec.get("prefix"):
         raise ValueError("Unlabelled prefix")
     edge = min(primary)
-    if prefix:
-        audit["prefix_check"] = compare(spec, primary, prefix)
-    fresh = {k: (k, None, None, None, r[-1]) for k, r in prefix.items() if k < edge}
+    if prefix and spec.get("feed") == "listed":
+        fresh = _listed_prefix(spec, old, prior_meta, prior, primary, prefix, audit)
+    else:
+        if prefix:
+            audit["prefix_check"] = compare(spec, primary, prefix)
+        fresh = {k: (k, None, None, None, r[-1]) for k, r in prefix.items() if k < edge}
     fresh.update(primary)
     merged = prior.copy()
     if prior:
@@ -158,6 +203,12 @@ def merge(spec, old, feed, end, full=False, prior_meta=None):
         floor = old["d"][-min(10, len(prior))]
         first = old["d"][0]
         fresh = {k: r for k, r in fresh.items() if (k >= floor and k in primary) or (full and k < first)}
+        if full and _same_listing(spec, old, prior_meta) and _repairable(spec):
+            # A full recovery can insert absent dates from the identical
+            # primary. Existing frozen observations remain immutable.
+            holes = {d: r for d, r in primary.items() if first < d < floor and d not in prior}
+            fresh.update(holes)
+            audit["recovered_internal_rows"] = len(holes)
         if not fresh:
             raise ValueError("Revision window unavailable")
     for stamp, row in fresh.items():
@@ -212,4 +263,6 @@ def merge(spec, old, feed, end, full=False, prior_meta=None):
                 bar_type="ohlc" if candle else "close",
                 checked=spec["second"] if audit.get("current_overlap", audit["overlap"]) else "",
                 status="mismatch" if audit.get("current_mismatches", audit["mismatches"]) else "ok")
+    if spec.get("feed") == "listed" and audit.get("prefix_check", {}).get("mismatches"):
+        item.update(status="mismatch", checked=spec["second"])
     return item, data, audit

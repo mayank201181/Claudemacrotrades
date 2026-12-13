@@ -87,6 +87,11 @@ const selectors = new Set((
 ).split(' '));
 function publicSource(link) {
   if (link === '') return true;
+  // Permit the exact public series pages, never arbitrary paths or query parameters.
+  if (link === 'https://finance.naver.com/sise/sise_index.naver?code=KPI200' ||
+      link === 'https://frames.pse.com.ph/compositeSector' ||
+      link === 'https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/product-data/pub/' +
+               'indexes/metadata/v2?data=valueHistoryPub&language=en-hk&indexCodes=02083.00') return true;
   try {
     if (!/^https:\/\/[a-z0-9.-]+(?:[/?]|$)/i.test(link) || /[\s\\#]/.test(link)) return false;
     const u = new URL(link);

@@ -300,6 +300,26 @@ test('permanent exclusions carry only empty former provider metadata and never s
   }
 });
 
+test('the Hang Seng TECH, KOSPI 200 and PSEi source links are limited to their exact public pages',()=>{
+  const {meta,row}=snapshot();
+  const naver='https://finance.naver.com/sise/sise_index.naver?code=KPI200';
+  const pse='https://frames.pse.com.ph/compositeSector';
+  const hsi='https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/product-data/pub/' +
+            'indexes/metadata/v2?data=valueHistoryPub&language=en-hk&indexCodes=02083.00';
+  const check=source_url=>validateIndex(pack({...meta,series:[{...row,source_url}]}));
+  check(naver);
+  check(pse);
+  check(hsi);
+  for (const [id,symbol,link] of [['KOSPI200','%5EKS200',naver],['HSTECH','HSTECH.HK',hsi],['PSEI','PSEI.PS',pse]]) {
+    const source_url = 'https://query1.finance.yahoo.com/v8/finance/chart/'+symbol+'?range=1mo&interval=1d';
+    const cash = {...row,id,symbol,source_url,asset_class:'Equities',sub_class:'Index',
+      source:'Yahoo Finance',prefix_url:link,second_source_url:link,second:'Local cash index'};
+    validateIndex(pack({...meta,series:[cash]}));
+  }
+  for (const url of [hsi.replace('02083', '12083'), hsi+'&token=extra', naver.replace('KPI200','other'),naver+'&token=value',naver+'#extra',pse+'/other',pse+'?key=bad'])
+    assert.throws(()=>check(url),InvalidHistory);
+});
+
 test('only approved replacement publishers can extend the price-free clock or public source selectors',()=>{
   const {meta,row}=snapshot();
   function check(fields) {
