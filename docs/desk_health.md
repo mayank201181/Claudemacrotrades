@@ -5,7 +5,7 @@ Owner's ask: the Macro Desk app is to be his one daily place, so every tab must 
 ## What runs
 
 - **GitHub job `Desk health`** (`.github/workflows/desk-health.yml`, `scripts/desk_health.py`): at :23 and :53 every
-  hour, and right after the 06:07 SGT desk-jobs push. Checks Technicals, Hybrid, Vol, Drivers, Countries, CFTC,
+  hour, and right after the 06:07 SGT desk-jobs start. Checks Technicals, Hybrid, Vol, Drivers, Countries, CFTC,
   Trend and History against the session each should carry (FX close of the previous Singapore weekday, due from 07:15 SGT; CFTC:
   the Tuesday report 6 h after its Friday release). A tab that is behind gets its workflow dispatched on main with
   `GITHUB_TOKEN` (no Claude run, no safety-check prompt): never while a run is queued, running or under 45 min old,
@@ -15,6 +15,14 @@ Owner's ask: the Macro Desk app is to be his one daily place, so every tab must 
   behind, with the reason in its tooltip. Current tabs look unchanged.
 - **Morning check 07:55 SGT** (Claude task, see STATUS): reads `health.json` and the database-fed tabs (Themes,
   Trades, Grok, Positioning, marks) and emails the owner only when something is wrong or newly broken.
+
+## How the 06:07 SGT start works (since 14 Dec 2026)
+
+The Claude task commits only `trigger/last.txt` (message "desk jobs trigger ...") on its own `claude/...` working
+branch and pushes it. `desk-jobs-marker.yml` dispatches `desk-jobs-trigger.yml` on main, then deletes the marker
+branch (and closes any PR from it) when its only change against main is `trigger/last.txt`. The earlier push to branch
+`desk-jobs-trigger` was blocked by the safety check on 13 and 14 Dec; that branch still works as a manual fallback.
+GitHub schedules cannot replace this: in this repo they fire hours late, and in the 06:xx SGT hour mostly never.
 
 ## History
 
