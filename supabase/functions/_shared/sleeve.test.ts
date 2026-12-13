@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { type Bar, HOUR, markLinear, markLive } from './marks.ts';
-import { nthWeekday, sgtStamp, sleeveLimitFill, type SleeveRow, type SleeveVerdict } from './sleeve.ts';
+import { nthWeekday, sgtStamp, sleeveLimitFill, sleeveMarketFill, type SleeveRow, type SleeveVerdict } from './sleeve.ts';
 
 const DAY = 24 * HOUR;
 // Made-up card: written Sun 4 Jan 2026, a short that waits for a pullback up to 105; REF 100, stop 112, target 80.
@@ -130,3 +130,35 @@ test('after the fill the card is marked like any other open card', () => {
   assert.equal(mark.stop_touched, false); assert.equal(mark.target_touched, false); assert.equal(mark.stop_closed_h, false);
 });
 const near = (got: number, want: number, tol = 1e-12) => assert.ok(Math.abs(got - want) < tol, `got ${got}, want ${want}`);
+
+// Market entries (13 Dec 2026): a pending card with no numeric entry fills at the first-hour close.
+const mkt = (o: Partial<SleeveRow> = {}): SleeveRow => long({ pid: 'M93', entry: null, stop: 88, ...o });
+
+test('a market entry fills at the CLOSE of the first complete hourly bar of its first session, stamped at its end', () => {
+  // the made-up proxy sits on the New York calendar: its Monday session starts at 00:00 NY, 05:00 UTC
+  const FIRST = MON + 5 * HOUR;
+  const h = bars(H0, WED, (t) => (t === FIRST ? 101 : 100));
+  const v = fill(sleeveMarketFill(mkt(), h, WED));
+  assert.equal(v.entry, 101); assert.equal(v.barTs, FIRST);
+  assert.equal(v.filled, sgtStamp(FIRST + HOUR));
+  assert.equal(v.meta.filled_by, 'dash-mark'); assert.match(v.meta.fill_basis, /first-hour close 101 .* used -8% of the stop distance from REF 100/);
+  // the running first hour is left to the next run
+  not(sleeveMarketFill(mkt(), h, FIRST + 30 * 60000), 'waiting', /no session bar/);
+  // a short takes the same bar
+  assert.equal(fill(sleeveMarketFill(mkt({ direction: -1, stop: 112 }), h, WED)).entry, 101);
+});
+
+test('a market entry that has used more than half the stop distance is VOID, not opened', () => {
+  // long, REF 100, stop 88 (risk 12): a first-hour close at 93.9 has used 51%; 94.1 has used 49%
+  const v = sleeveMarketFill(mkt(), bars(H0, WED, (t) => (t >= MON ? 93.9 : 100)), WED);
+  assert.equal(v.kind, 'void'); assert.match((v as { meta: Record<string, string> }).meta.fill_basis, /used 51% .*VOID/);
+  fill(sleeveMarketFill(mkt(), bars(H0, WED, (t) => (t >= MON ? 94.1 : 100)), WED));
+});
+
+test('market entry guards: limit cards, no proxy, another series, bad stop', () => {
+  const h = bars(H0, WED, () => 100);
+  not(sleeveMarketFill(mkt({ entry: 95 }), h, WED), 'waiting', /resting limit/);
+  not(sleeveMarketFill(mkt({ proxy: null }), h, WED), 'unpriced', /no Yahoo proxy .*daily close/);
+  not(sleeveMarketFill(mkt(), bars(H0, WED, () => 50), WED), 'unpriced', /not the same series/);
+  not(sleeveMarketFill(mkt({ stop: 105 }), h, WED), 'unpriced', /wrong side/);
+});
