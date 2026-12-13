@@ -1670,8 +1670,9 @@ a compliance view). Details in `docs/history.md`.
     A59 MERGED 12 Dec ~22:00 SGT after diff review and every new test passing on main: 23 of 24 PRs (all but #357);
     site redeployed (no console errors). Stubs repointed to 998017b: dash-ingest v18, dash-history v5, dash-trend v11
     (rollbacks 076647d, ccee59a, 076647d). dash-mark v14 at 998017b on the owner's card yes 22:09 SGT (rollback 076647d);
-    first run on it 23:07 SGT, checked in-thread. #357 (migration 038, share projections)
-    open, needs an owner paste.
+    first run on it 23:07 SGT, checked in-thread. #357 (migration 038, share projections):
+    owner pasted 13 Dec 09:25 SGT, read back 1 | 136 | 136 | false, share themes carry only n/title/breadth/
+    html/lean_html; Codex clear; merged ec40224. Round 14 closed. Owner 13 Dec: keep all three Gemini digests for now.
 59. **Asia coverage: Asia sweep + ASIA RADAR (12 Dec; owner's ask, thread "Improve Asia coverage in Takeaways").**
     Gemini caught Thai PM Anutin's 11 Dec confidence vote; Opus left it out and Fable buried it, though our Bloomberg
     pull had it (R48's three-source test kept it off the front page); Japan CGPI, PBoC gold and other Asia data were in
