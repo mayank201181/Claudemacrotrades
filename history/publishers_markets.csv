@@ -1,0 +1,378 @@
+id,role,feed,code,url,note
+BRENT,source,yahoo,BZ=F,https://finance.yahoo.com/quote/BZ%3DF/history/,"BZ=F · historical prices, raw Close."
+COCOA,source,yahoo,CC=F,https://finance.yahoo.com/quote/CC%3DF/history/,"CC=F · historical prices, raw Close."
+COCOA,second_source,investing,8894,https://www.investing.com/commodities/us-cocoa-historical-data,Daily history · instrument 8894.
+COFFEE,source,yahoo,KC=F,https://finance.yahoo.com/quote/KC%3DF/history/,"KC=F · historical prices, raw Close."
+COFFEE,second_source,investing,8832,https://www.investing.com/commodities/us-coffee-c-historical-data,Daily history · instrument 8832.
+COPPER,source,yahoo,HG=F,https://finance.yahoo.com/quote/HG%3DF/history/,"HG=F · historical prices, raw Close."
+COPPER,second_source,investing,8831,https://www.investing.com/commodities/copper-historical-data,Daily history · instrument 8831.
+CORN,source,yahoo,ZC=F,https://finance.yahoo.com/quote/ZC%3DF/history/,"ZC=F · historical prices, raw Close."
+CORN,second_source,investing,8918,https://www.investing.com/commodities/us-corn-historical-data,Daily history · instrument 8918.
+COTTON,source,yahoo,CT=F,https://finance.yahoo.com/quote/CT%3DF/history/,"CT=F · historical prices, raw Close."
+COTTON,second_source,investing,8851,https://www.investing.com/commodities/us-cotton-no.2-historical-data,Daily history · instrument 8851.
+CPER,source,yahoo,CPER,https://finance.yahoo.com/quote/CPER/history/,"CPER · historical prices, raw Close."
+CPER,second_source,investing,44787,https://www.investing.com/etfs/united-states-copper-index-fund-historical-data,Daily history · instrument 44787.
+GLD,source,yahoo,GLD,https://finance.yahoo.com/quote/GLD/history/,"GLD · historical prices, raw Close."
+GLD,second_source,investing,9227,https://www.investing.com/etfs/spdr-gold-trust-historical-data,Daily history · instrument 9227.
+GOLD_FUT,source,yahoo,GC=F,https://finance.yahoo.com/quote/GC%3DF/history/,"GC=F · historical prices, raw Close."
+GOLD_FUT,second_source,investing,8830,https://www.investing.com/commodities/gold-historical-data,Daily history · instrument 8830.
+NATGAS,source,yahoo,NG=F,https://finance.yahoo.com/quote/NG%3DF/history/,"NG=F · historical prices, raw Close."
+NATGAS,second_source,investing,8862,https://www.investing.com/commodities/natural-gas-historical-data,Daily history · instrument 8862.
+OATS,source,yahoo,ZO=F,https://finance.yahoo.com/quote/ZO%3DF/,ZO=F · quote page. Use Historical Data for raw closes.
+OATS,second_source,investing,959199,https://www.investing.com/commodities/oats-historical-data,Daily history · instrument 959199.
+OJ,source,yahoo,OJ=F,https://finance.yahoo.com/quote/OJ%3DF/history/,"OJ=F · historical prices, raw Close."
+OJ,second_source,investing,8891,https://www.investing.com/commodities/orange-juice-historical-data,Daily history · instrument 8891.
+PALL,source,yahoo,PA=F,https://finance.yahoo.com/quote/PA%3DF/history/,"PA=F · historical prices, raw Close."
+PALL,second_source,investing,8883,https://www.investing.com/commodities/palladium-historical-data,Daily history · instrument 8883.
+PLAT,source,yahoo,PL=F,https://finance.yahoo.com/quote/PL%3DF/history/,"PL=F · historical prices, raw Close."
+PLAT,second_source,investing,8910,https://www.investing.com/commodities/platinum-historical-data,Daily history · instrument 8910.
+RBOB,source,yahoo,RB=F,https://finance.yahoo.com/quote/RB%3DF/history/,"RB=F · historical prices, raw Close."
+RBOB,second_source,investing,954867,https://www.investing.com/commodities/gasoline-rbob-historical-data,Daily history · instrument 954867.
+RICE,source,yahoo,ZR=F,https://finance.yahoo.com/quote/ZR%3DF/history/,"ZR=F · historical prices, raw Close."
+RICE,second_source,investing,13916,https://www.investing.com/commodities/rough-rice-historical-data,Daily history · instrument 13916.
+SILVER_FUT,source,yahoo,SI=F,https://finance.yahoo.com/quote/SI%3DF/history/,"SI=F · historical prices, raw Close."
+SILVER_FUT,second_source,investing,8836,https://www.investing.com/commodities/silver-historical-data,Daily history · instrument 8836.
+SOY,source,yahoo,ZS=F,https://finance.yahoo.com/quote/ZS%3DF/history/,"ZS=F · historical prices, raw Close."
+SOY,second_source,investing,8916,https://www.investing.com/commodities/us-soybeans-historical-data,Daily history · instrument 8916.
+SOYMEAL,source,yahoo,ZM=F,https://finance.yahoo.com/quote/ZM%3DF/history/,"ZM=F · historical prices, raw Close."
+SOYMEAL,second_source,investing,8919,https://www.investing.com/commodities/us-soybean-meal-historical-data,Daily history · instrument 8919.
+SOYOIL,source,yahoo,ZL=F,https://finance.yahoo.com/quote/ZL%3DF/history/,"ZL=F · historical prices, raw Close."
+SOYOIL,second_source,investing,8915,https://www.investing.com/commodities/us-soybean-oil-historical-data,Daily history · instrument 8915.
+SUGAR,source,yahoo,SB=F,https://finance.yahoo.com/quote/SB%3DF/history/,"SB=F · historical prices, raw Close."
+SUGAR,second_source,investing,8869,https://www.investing.com/commodities/us-sugar-no11-historical-data,Daily history · instrument 8869.
+TTF,source,yahoo,TTF=F,https://finance.yahoo.com/quote/TTF%3DF/history/,"TTF=F · historical prices, raw Close."
+ULSD,source,yahoo,HO=F,https://finance.yahoo.com/quote/HO%3DF/history/,"HO=F · historical prices, raw Close."
+ULSD,second_source,investing,8988,https://www.investing.com/commodities/heating-oil-historical-data,Daily history · instrument 8988.
+USO,source,yahoo,USO,https://finance.yahoo.com/quote/USO/history/,"USO · historical prices, raw Close."
+USO,second_source,investing,44794,https://www.investing.com/etfs/united-states-oil-fund-historical-data,Daily history · instrument 44794.
+WHEAT,source,yahoo,ZW=F,https://finance.yahoo.com/quote/ZW%3DF/history/,"ZW=F · historical prices, raw Close."
+WHEAT,second_source,investing,8917,https://www.investing.com/commodities/us-wheat-historical-data,Daily history · instrument 8917.
+WTI,source,yahoo,CL=F,https://finance.yahoo.com/quote/CL%3DF/history/,"CL=F · historical prices, raw Close."
+WTI,second_source,investing,8849,https://www.investing.com/commodities/crude-oil-historical-data,Daily history · instrument 8849.
+XAGUSD,source,investing,69,https://www.investing.com/currencies/xag-usd-historical-data,Daily history · instrument 69.
+XAUUSD,source,investing,68,https://www.investing.com/currencies/xau-usd-historical-data,Daily history · instrument 68.
+AEX,source,yahoo,^AEX,https://finance.yahoo.com/quote/%5EAEX/history/,"^AEX · historical prices, raw Close."
+AEX,second_source,investing,168,https://www.investing.com/indices/netherlands-25-historical-data,Daily history · instrument 168.
+ASX200,source,yahoo,^AXJO,https://finance.yahoo.com/quote/%5EAXJO/history/,"^AXJO · historical prices, raw Close."
+ASX200,second_source,investing,171,https://www.investing.com/indices/aus-200-historical-data,Daily history · instrument 171.
+BIZD,source,yahoo,BIZD,https://finance.yahoo.com/quote/BIZD/history/,"BIZD · historical prices, raw Close."
+BIZD,second_source,investing,941481,https://www.investing.com/etfs/market-vectors-bdc-income-historical-data,Daily history · instrument 941481.
+BOVESPA,source,yahoo,^BVSP,https://finance.yahoo.com/quote/%5EBVSP/history/,"^BVSP · historical prices, raw Close."
+BOVESPA,second_source,investing,17920,https://www.investing.com/indices/bovespa-historical-data,Daily history · instrument 17920.
+CAC40,source,yahoo,^FCHI,https://finance.yahoo.com/quote/%5EFCHI/history/,"^FCHI · historical prices, raw Close."
+CAC40,second_source,investing,167,https://www.investing.com/indices/france-40-historical-data,Daily history · instrument 167.
+CSI300,source,investing,940801,https://www.investing.com/indices/csi300-historical-data,Daily history · instrument 940801.
+CSI300,second_source,yahoo,000300.SS,https://finance.yahoo.com/quote/000300.SS/history/,"000300.SS · historical prices, raw Close."
+CSI300_ETF,source,yahoo,510300.SS,https://finance.yahoo.com/quote/510300.SS/history/,"510300.SS · historical prices, raw Close."
+DAX,source,yahoo,^GDAXI,https://finance.yahoo.com/quote/%5EGDAXI/history/,"^GDAXI · historical prices, raw Close."
+DAX,second_source,investing,172,https://www.investing.com/indices/germany-30-historical-data,Daily history · instrument 172.
+DJI,source,yahoo,^DJI,https://finance.yahoo.com/quote/%5EDJI/history/,"^DJI · historical prices, raw Close."
+DJI,second_source,investing,169,https://www.investing.com/indices/us-30-historical-data,Daily history · instrument 169.
+EEM,source,yahoo,EEM,https://finance.yahoo.com/quote/EEM/history/,"EEM · historical prices, raw Close."
+EEM,second_source,investing,505,https://www.investing.com/etfs/ishares-msci-emg-markets-historical-data,Daily history · instrument 505.
+EFA,source,yahoo,EFA,https://finance.yahoo.com/quote/EFA/history/,"EFA · historical prices, raw Close."
+EFA,second_source,investing,510,https://www.investing.com/etfs/ishares-msci-eafe-index-historical-data,Daily history · instrument 510.
+ES,source,yahoo,ES=F,https://finance.yahoo.com/quote/ES%3DF/history/,"ES=F · historical prices, raw Close."
+EWZ,source,yahoo,EWZ,https://finance.yahoo.com/quote/EWZ/history/,"EWZ · historical prices, raw Close."
+EWZ,second_source,investing,509,https://www.investing.com/etfs/ishares-brazil-index-historical-data,Daily history · instrument 509.
+FTSE,source,yahoo,^FTSE,https://finance.yahoo.com/quote/%5EFTSE/history/,"^FTSE · historical prices, raw Close."
+FTSE,second_source,investing,27,https://www.investing.com/indices/uk-100-historical-data,Daily history · instrument 27.
+FTXIN9,source,investing,28930,https://www.investing.com/indices/ftse-china-a50-historical-data,Daily history · instrument 28930.
+FTXIN9,second_source,yahoo,XIN9.FGI,https://query1.finance.yahoo.com/v8/finance/chart/XIN9.FGI?range=1mo&interval=1d,Yahoo dataset · chart.result[0].meta.symbol = XIN9.FGI. Daily data in indicators.quote[0].
+FXI,source,yahoo,FXI,https://finance.yahoo.com/quote/FXI/history/,"FXI · historical prices, raw Close."
+FXI,second_source,investing,512,https://www.investing.com/etfs/ishares-ftse-xinhua-china-25-historical-data,Daily history · instrument 512.
+HSCEI,source,yahoo,^HSCE,https://finance.yahoo.com/quote/%5EHSCE/history/,"^HSCE · historical prices, raw Close."
+HSCEI,second_source,investing,38012,https://www.investing.com/indices/hang-seng-china-enterprises-historical-data,Daily history · instrument 38012.
+HSI,source,yahoo,^HSI,https://finance.yahoo.com/quote/%5EHSI/history/,"^HSI · historical prices, raw Close."
+HSI,second_source,investing,179,https://www.investing.com/indices/hang-sen-40-historical-data,Daily history · instrument 179.
+HSTECH,source,investing,1164092,https://www.investing.com/indices/hang-seng-tech-historical-data,Daily history · instrument 1164092.
+HSTECH,second_source,yahoo,HSTECH.HK,https://finance.yahoo.com/quote/HSTECH.HK/history/,"HSTECH.HK · historical prices, raw Close."
+IBEX,source,yahoo,^IBEX,https://finance.yahoo.com/quote/%5EIBEX/history/,"^IBEX · historical prices, raw Close."
+IBEX,second_source,investing,174,https://www.investing.com/indices/spain-35-historical-data,Daily history · instrument 174.
+IXIC,source,yahoo,^IXIC,https://finance.yahoo.com/quote/%5EIXIC/history/,"^IXIC · historical prices, raw Close."
+IXIC,second_source,investing,14958,https://www.investing.com/indices/nasdaq-composite-historical-data,Daily history · instrument 14958.
+JKSE,source,yahoo,^JKSE,https://finance.yahoo.com/quote/%5EJKSE/history/,"^JKSE · historical prices, raw Close."
+JKSE,second_source,investing,29049,https://www.investing.com/indices/idx-composite-historical-data,Daily history · instrument 29049.
+JSE,source,yahoo,^J203.JO,https://finance.yahoo.com/quote/%5EJ203.JO/history/,"^J203.JO · historical prices, raw Close."
+KLCI,source,yahoo,^KLSE,https://finance.yahoo.com/quote/%5EKLSE/history/,"^KLSE · historical prices, raw Close."
+KLCI,second_source,investing,961365,https://www.investing.com/indices/ftse-bursa-malaysia-klci-historical-data,Daily history · instrument 961365.
+KOSDAQ,source,yahoo,^KQ11,https://finance.yahoo.com/quote/%5EKQ11/history/,"^KQ11 · historical prices, raw Close."
+KOSDAQ,second_source,investing,38016,https://www.investing.com/indices/kosdaq-historical-data,Daily history · instrument 38016.
+KOSPI,source,yahoo,^KS11,https://finance.yahoo.com/quote/%5EKS11/history/,"^KS11 · historical prices, raw Close."
+KOSPI,second_source,investing,37426,https://www.investing.com/indices/kospi-historical-data,Daily history · instrument 37426.
+KOSPI200,source,investing,37427,https://www.investing.com/indices/kospi-200-historical-data,Daily history · instrument 37427.
+KOSPI200,second_source,yahoo,^KS200,https://finance.yahoo.com/quote/%5EKS200/history/,"^KS200 · historical prices, raw Close."
+KRE,source,yahoo,KRE,https://finance.yahoo.com/quote/KRE/history/,"KRE · historical prices, raw Close."
+KRE,second_source,investing,38281,https://www.investing.com/etfs/spdr-kbw-regional-banking-historical-data,Daily history · instrument 38281.
+MEXBOL,source,yahoo,^MXX,https://finance.yahoo.com/quote/%5EMXX/history/,"^MXX · historical prices, raw Close."
+MEXBOL,second_source,investing,27254,https://www.investing.com/indices/ipc-historical-data,Daily history · instrument 27254.
+MIB,source,yahoo,FTSEMIB.MI,https://finance.yahoo.com/quote/FTSEMIB.MI/history/,"FTSEMIB.MI · historical prices, raw Close."
+MIB,second_source,investing,177,https://www.investing.com/indices/it-mib-40-historical-data,Daily history · instrument 177.
+N225,source,yahoo,^N225,https://finance.yahoo.com/quote/%5EN225/history/,"^N225 · historical prices, raw Close."
+N225,second_source,investing,178,https://www.investing.com/indices/japan-ni225-historical-data,Daily history · instrument 178.
+NDX,source,yahoo,^NDX,https://finance.yahoo.com/quote/%5ENDX/history/,"^NDX · historical prices, raw Close."
+NDX,second_source,investing,20,https://www.investing.com/indices/nq-100-historical-data,Daily history · instrument 20.
+NIFTY,source,yahoo,^NSEI,https://finance.yahoo.com/quote/%5ENSEI/history/,"^NSEI · historical prices, raw Close."
+NIFTY,second_source,investing,17940,https://www.investing.com/indices/s-p-cnx-nifty-historical-data,Daily history · instrument 17940.
+NKD,source,yahoo,NKD=F,https://finance.yahoo.com/quote/NKD%3DF/history/,"NKD=F · historical prices, raw Close."
+NQ,source,yahoo,NQ=F,https://finance.yahoo.com/quote/NQ%3DF/history/,"NQ=F · historical prices, raw Close."
+OMX,source,yahoo,^OMX,https://finance.yahoo.com/quote/%5EOMX/history/,"^OMX · historical prices, raw Close."
+OMX,second_source,investing,25685,https://www.investing.com/indices/omx-stockholm-30-historical-data,Daily history · instrument 25685.
+PSEI,source,investing,49692,https://www.investing.com/indices/psei-composite-historical-data,Daily history · instrument 49692.
+PSEI,second_source,yahoo,PSEI.PS,https://finance.yahoo.com/quote/PSEI.PS/history/,"PSEI.PS · historical prices, raw Close."
+QQQ,source,yahoo,QQQ,https://finance.yahoo.com/quote/QQQ/history/,"QQQ · historical prices, raw Close."
+QQQ,second_source,investing,651,https://www.investing.com/etfs/powershares-qqqq-historical-data,Daily history · instrument 651.
+RTY,source,yahoo,^RUT,https://finance.yahoo.com/quote/%5ERUT/history/,"^RUT · historical prices, raw Close."
+RTY,second_source,investing,170,https://www.investing.com/indices/smallcap-2000-historical-data,Daily history · instrument 170.
+RTY_FUT,source,yahoo,RTY=F,https://finance.yahoo.com/quote/RTY%3DF/history/,"RTY=F · historical prices, raw Close."
+SET,source,investing,38015,https://www.investing.com/indices/thailand-set-historical-data,Daily history · instrument 38015.
+SET,second_source,yahoo,^SET.BK,https://finance.yahoo.com/quote/%5ESET.BK/history/,"^SET.BK · historical prices, raw Close."
+SMI,source,yahoo,^SSMI,https://finance.yahoo.com/quote/%5ESSMI/history/,"^SSMI · historical prices, raw Close."
+SMI,second_source,investing,176,https://www.investing.com/indices/switzerland-20-historical-data,Daily history · instrument 176.
+SOX,source,yahoo,^SOX,https://finance.yahoo.com/quote/%5ESOX/history/,"^SOX · historical prices, raw Close."
+SOX,second_source,investing,40034,https://www.investing.com/indices/phlx-semiconductor-historical-data,Daily history · instrument 40034.
+SPX,source,yahoo,^GSPC,https://finance.yahoo.com/quote/%5EGSPC/history/,"^GSPC · historical prices, raw Close."
+SPX,second_source,investing,166,https://www.investing.com/indices/us-spx-500-historical-data,Daily history · instrument 166.
+SPY,source,yahoo,SPY,https://finance.yahoo.com/quote/SPY/history/,"SPY · historical prices, raw Close."
+SPY,second_source,investing,525,https://www.investing.com/etfs/spdr-s-p-500-historical-data,Daily history · instrument 525.
+SSEC,source,yahoo,000001.SS,https://finance.yahoo.com/quote/000001.SS/history/,"000001.SS · historical prices, raw Close."
+SSEC,second_source,investing,40820,https://www.investing.com/indices/shanghai-composite-historical-data,Daily history · instrument 40820.
+STI,source,yahoo,^STI,https://finance.yahoo.com/quote/%5ESTI/history/,"^STI · historical prices, raw Close."
+STI,second_source,investing,40006,https://www.investing.com/indices/singapore-straits-time-historical-data,Daily history · instrument 40006.
+SX5E,source,yahoo,^STOXX50E,https://finance.yahoo.com/quote/%5ESTOXX50E/history/,"^STOXX50E · historical prices, raw Close."
+SX5E,second_source,investing,175,https://www.investing.com/indices/eu-stoxx50-historical-data,Daily history · instrument 175.
+TAIEX,source,yahoo,^TWII,https://finance.yahoo.com/quote/%5ETWII/history/,"^TWII · historical prices, raw Close."
+TAIEX,second_source,investing,38017,https://www.investing.com/indices/taiwan-weighted-historical-data,Daily history · instrument 38017.
+TOPIX,source,investing,41042,https://www.investing.com/indices/topix-historical-data,Daily history · instrument 41042.
+TSX,source,yahoo,^GSPTSE,https://finance.yahoo.com/quote/%5EGSPTSE/history/,"^GSPTSE · historical prices, raw Close."
+TSX,second_source,investing,24441,https://www.investing.com/indices/s-p-tsx-composite-historical-data,Daily history · instrument 24441.
+YM,source,yahoo,YM=F,https://finance.yahoo.com/quote/YM%3DF/history/,"YM=F · historical prices, raw Close."
+AUDCAD,second_source,nyhour,AUDCAD=X,https://finance.yahoo.com/quote/AUDCAD%3DX/,Hourly AUDCAD=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+AUDCHF,second_source,nyhour,AUDCHF=X,https://finance.yahoo.com/quote/AUDCHF%3DX/,Hourly AUDCHF=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+AUDCNH,second_source,nyhour,AUDCNH=X,https://query1.finance.yahoo.com/v8/finance/chart/AUDCNH%3DX?range=1mo&interval=60m,Yahoo dataset · chart.result[0].meta.symbol = AUDCNH=X. The desk aggregates hourly quotes at 17:00 New York.
+AUDHKD,second_source,nyhour,AUDHKD=X,https://finance.yahoo.com/quote/AUDHKD%3DX/,Hourly AUDHKD=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+AUDINR,source,nyhour,AUDINR=X,https://finance.yahoo.com/quote/AUDINR%3DX/,Hourly AUDINR=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+AUDJPY,second_source,nyhour,AUDJPY=X,https://finance.yahoo.com/quote/AUDJPY%3DX/,Hourly AUDJPY=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+AUDKRW,source,nyhour,AUDKRW=X,https://finance.yahoo.com/quote/AUDKRW%3DX/,Hourly AUDKRW=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+AUDNOK,second_source,nyhour,AUDNOK=X,https://query1.finance.yahoo.com/v8/finance/chart/AUDNOK%3DX?range=1mo&interval=60m,Yahoo dataset · chart.result[0].meta.symbol = AUDNOK=X. The desk aggregates hourly quotes at 17:00 New York.
+AUDNZD,second_source,nyhour,AUDNZD=X,https://finance.yahoo.com/quote/AUDNZD%3DX/,Hourly AUDNZD=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+AUDSEK,second_source,nyhour,AUDSEK=X,https://finance.yahoo.com/quote/AUDSEK%3DX/,Hourly AUDSEK=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+AUDSGD,second_source,nyhour,AUDSGD=X,https://finance.yahoo.com/quote/AUDSGD%3DX/,Hourly AUDSGD=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+AUDTHB,second_source,nyhour,AUDTHB=X,https://finance.yahoo.com/quote/AUDTHB%3DX/,Hourly AUDTHB=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+AUDTWD,second_source,nyhour,AUDTWD=X,https://query1.finance.yahoo.com/v8/finance/chart/AUDTWD%3DX?range=1mo&interval=60m,Yahoo dataset · chart.result[0].meta.symbol = AUDTWD=X. The desk aggregates hourly quotes at 17:00 New York.
+AUDUSD,second_source,nyhour,AUDUSD=X,https://finance.yahoo.com/quote/AUDUSD%3DX/,Hourly AUDUSD=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+CADCHF,second_source,nyhour,CADCHF=X,https://finance.yahoo.com/quote/CADCHF%3DX/,Hourly CADCHF=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+CADJPY,second_source,nyhour,CADJPY=X,https://finance.yahoo.com/quote/CADJPY%3DX/,Hourly CADJPY=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+CADNOK,second_source,nyhour,CADNOK=X,https://query1.finance.yahoo.com/v8/finance/chart/CADNOK%3DX?range=1mo&interval=60m,Yahoo dataset · chart.result[0].meta.symbol = CADNOK=X. The desk aggregates hourly quotes at 17:00 New York.
+CADSEK,second_source,nyhour,CADSEK=X,https://query1.finance.yahoo.com/v8/finance/chart/CADSEK%3DX?range=1mo&interval=60m,Yahoo dataset · chart.result[0].meta.symbol = CADSEK=X. The desk aggregates hourly quotes at 17:00 New York.
+CADSGD,second_source,nyhour,CADSGD=X,https://finance.yahoo.com/quote/CADSGD%3DX/,Hourly CADSGD=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+CHFJPY,second_source,nyhour,CHFJPY=X,https://finance.yahoo.com/quote/CHFJPY%3DX/,Hourly CHFJPY=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+CHFNOK,second_source,nyhour,CHFNOK=X,https://finance.yahoo.com/quote/CHFNOK%3DX/,Hourly CHFNOK=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+CHFSEK,second_source,nyhour,CHFSEK=X,https://query1.finance.yahoo.com/v8/finance/chart/CHFSEK%3DX?range=1mo&interval=60m,Yahoo dataset · chart.result[0].meta.symbol = CHFSEK=X. The desk aggregates hourly quotes at 17:00 New York.
+CHFSGD,second_source,nyhour,CHFSGD=X,https://finance.yahoo.com/quote/CHFSGD%3DX/,Hourly CHFSGD=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+CNHJPY,second_source,nyhour,CNHJPY=X,https://query1.finance.yahoo.com/v8/finance/chart/CNHJPY%3DX?range=1mo&interval=60m,Yahoo dataset · chart.result[0].meta.symbol = CNHJPY=X. The desk aggregates hourly quotes at 17:00 New York.
+DXY,source,yahoo,DX-Y.NYB,https://finance.yahoo.com/quote/DX-Y.NYB/history/,"DX-Y.NYB · historical prices, raw Close."
+DXY,second_source,investing,942611,https://www.investing.com/indices/usdollar-historical-data,Daily history · instrument 942611.
+EURAUD,second_source,nyhour,EURAUD=X,https://finance.yahoo.com/quote/EURAUD%3DX/,Hourly EURAUD=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+EURBRL,source,nyhour,EURBRL=X,https://finance.yahoo.com/quote/EURBRL%3DX/,Hourly EURBRL=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+EURCAD,second_source,nyhour,EURCAD=X,https://finance.yahoo.com/quote/EURCAD%3DX/,Hourly EURCAD=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+EURCHF,second_source,nyhour,EURCHF=X,https://finance.yahoo.com/quote/EURCHF%3DX/,Hourly EURCHF=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+EURCNH,second_source,nyhour,EURCNH=X,https://query1.finance.yahoo.com/v8/finance/chart/EURCNH%3DX?range=1mo&interval=60m,Yahoo dataset · chart.result[0].meta.symbol = EURCNH=X. The desk aggregates hourly quotes at 17:00 New York.
+EURDKK,second_source,nyhour,EURDKK=X,https://finance.yahoo.com/quote/EURDKK%3DX/,Hourly EURDKK=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+EURGBP,second_source,nyhour,EURGBP=X,https://finance.yahoo.com/quote/EURGBP%3DX/,Hourly EURGBP=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+EURHKD,second_source,nyhour,EURHKD=X,https://finance.yahoo.com/quote/EURHKD%3DX/,Hourly EURHKD=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+EURHUF,source,nyhour,EURHUF=X,https://finance.yahoo.com/quote/EURHUF%3DX/,Hourly EURHUF=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+EURINR,source,nyhour,EURINR=X,https://finance.yahoo.com/quote/EURINR%3DX/,Hourly EURINR=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+EURJPY,second_source,nyhour,EURJPY=X,https://finance.yahoo.com/quote/EURJPY%3DX/,Hourly EURJPY=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+EURKRW,source,nyhour,EURKRW=X,https://finance.yahoo.com/quote/EURKRW%3DX/,Hourly EURKRW=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+EURMXN,second_source,nyhour,EURMXN=X,https://finance.yahoo.com/quote/EURMXN%3DX/,Hourly EURMXN=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+EURNOK,second_source,nyhour,EURNOK=X,https://finance.yahoo.com/quote/EURNOK%3DX/,Hourly EURNOK=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+EURNZD,second_source,nyhour,EURNZD=X,https://finance.yahoo.com/quote/EURNZD%3DX/,Hourly EURNZD=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+EURPLN,second_source,nyhour,EURPLN=X,https://finance.yahoo.com/quote/EURPLN%3DX/,Hourly EURPLN=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+EURSEK,second_source,nyhour,EURSEK=X,https://finance.yahoo.com/quote/EURSEK%3DX/,Hourly EURSEK=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+EURSGD,second_source,nyhour,EURSGD=X,https://finance.yahoo.com/quote/EURSGD%3DX/,Hourly EURSGD=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+EURTRY,second_source,nyhour,EURTRY=X,https://finance.yahoo.com/quote/EURTRY%3DX/,Hourly EURTRY=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+EURTWD,second_source,nyhour,EURTWD=X,https://finance.yahoo.com/quote/EURTWD%3DX/,Hourly EURTWD=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+EURUSD,second_source,nyhour,EURUSD=X,https://finance.yahoo.com/quote/EURUSD%3DX/,Hourly EURUSD=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+EURZAR,second_source,nyhour,EURZAR=X,https://finance.yahoo.com/quote/EURZAR%3DX/,Hourly EURZAR=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+GBPAUD,second_source,nyhour,GBPAUD=X,https://finance.yahoo.com/quote/GBPAUD%3DX/,Hourly GBPAUD=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+GBPCAD,second_source,nyhour,GBPCAD=X,https://finance.yahoo.com/quote/GBPCAD%3DX/,Hourly GBPCAD=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+GBPCHF,second_source,nyhour,GBPCHF=X,https://finance.yahoo.com/quote/GBPCHF%3DX/,Hourly GBPCHF=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+GBPCNH,second_source,nyhour,GBPCNH=X,https://finance.yahoo.com/quote/GBPCNH%3DX/,Hourly GBPCNH=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+GBPINR,second_source,nyhour,GBPINR=X,https://finance.yahoo.com/quote/GBPINR%3DX/,Hourly GBPINR=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+GBPJPY,second_source,nyhour,GBPJPY=X,https://finance.yahoo.com/quote/GBPJPY%3DX/,Hourly GBPJPY=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+GBPNOK,second_source,nyhour,GBPNOK=X,https://finance.yahoo.com/quote/GBPNOK%3DX/,Hourly GBPNOK=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+GBPNZD,second_source,nyhour,GBPNZD=X,https://finance.yahoo.com/quote/GBPNZD%3DX/,Hourly GBPNZD=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+GBPSEK,second_source,nyhour,GBPSEK=X,https://query1.finance.yahoo.com/v8/finance/chart/GBPSEK%3DX?range=1mo&interval=60m,Yahoo dataset · chart.result[0].meta.symbol = GBPSEK=X. The desk aggregates hourly quotes at 17:00 New York.
+GBPSGD,second_source,nyhour,GBPSGD=X,https://finance.yahoo.com/quote/GBPSGD%3DX/,Hourly GBPSGD=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+GBPTRY,second_source,nyhour,GBPTRY=X,https://finance.yahoo.com/quote/GBPTRY%3DX/,Hourly GBPTRY=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+GBPUSD,second_source,nyhour,GBPUSD=X,https://finance.yahoo.com/quote/GBPUSD%3DX/,Hourly GBPUSD=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+GBPZAR,second_source,nyhour,GBPZAR=X,https://finance.yahoo.com/quote/GBPZAR%3DX/,Hourly GBPZAR=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+HKDJPY,second_source,nyhour,HKDJPY=X,https://finance.yahoo.com/quote/HKDJPY%3DX/,Hourly HKDJPY=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+INRJPY,second_source,nyhour,INRJPY=X,https://finance.yahoo.com/quote/INRJPY%3DX/,Hourly INRJPY=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+KRWJPY,second_source,nyhour,KRWJPY=X,https://query1.finance.yahoo.com/v8/finance/chart/KRWJPY%3DX?range=1mo&interval=60m,Yahoo dataset · chart.result[0].meta.symbol = KRWJPY=X. The desk aggregates hourly quotes at 17:00 New York.
+NOKJPY,second_source,nyhour,NOKJPY=X,https://query1.finance.yahoo.com/v8/finance/chart/NOKJPY%3DX?range=1mo&interval=60m,Yahoo dataset · chart.result[0].meta.symbol = NOKJPY=X. The desk aggregates hourly quotes at 17:00 New York.
+NOKSEK,second_source,nyhour,NOKSEK=X,https://finance.yahoo.com/quote/NOKSEK%3DX/,Hourly NOKSEK=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+NZDCAD,second_source,nyhour,NZDCAD=X,https://finance.yahoo.com/quote/NZDCAD%3DX/,Hourly NZDCAD=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+NZDCHF,second_source,nyhour,NZDCHF=X,https://finance.yahoo.com/quote/NZDCHF%3DX/,Hourly NZDCHF=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+NZDJPY,second_source,nyhour,NZDJPY=X,https://finance.yahoo.com/quote/NZDJPY%3DX/,Hourly NZDJPY=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+NZDNOK,second_source,nyhour,NZDNOK=X,https://query1.finance.yahoo.com/v8/finance/chart/NZDNOK%3DX?range=1mo&interval=60m,Yahoo dataset · chart.result[0].meta.symbol = NZDNOK=X. The desk aggregates hourly quotes at 17:00 New York.
+NZDSGD,second_source,nyhour,NZDSGD=X,https://finance.yahoo.com/quote/NZDSGD%3DX/,Hourly NZDSGD=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+NZDUSD,second_source,nyhour,NZDUSD=X,https://finance.yahoo.com/quote/NZDUSD%3DX/,Hourly NZDUSD=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+SEKJPY,second_source,nyhour,SEKJPY=X,https://query1.finance.yahoo.com/v8/finance/chart/SEKJPY%3DX?range=1mo&interval=60m,Yahoo dataset · chart.result[0].meta.symbol = SEKJPY=X. The desk aggregates hourly quotes at 17:00 New York.
+SGDCNH,second_source,nyhour,SGDCNH=X,https://query1.finance.yahoo.com/v8/finance/chart/SGDCNH%3DX?range=1mo&interval=60m,Yahoo dataset · chart.result[0].meta.symbol = SGDCNH=X. The desk aggregates hourly quotes at 17:00 New York.
+SGDHKD,second_source,nyhour,SGDHKD=X,https://finance.yahoo.com/quote/SGDHKD%3DX/,Hourly SGDHKD=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+SGDINR,source,nyhour,SGDINR=X,https://query1.finance.yahoo.com/v8/finance/chart/SGDINR%3DX?range=1mo&interval=60m,Yahoo dataset · chart.result[0].meta.symbol = SGDINR=X. The desk aggregates hourly quotes at 17:00 New York.
+SGDJPY,second_source,nyhour,SGDJPY=X,https://finance.yahoo.com/quote/SGDJPY%3DX/,Hourly SGDJPY=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+SGDKRW,second_source,nyhour,SGDKRW=X,https://finance.yahoo.com/quote/SGDKRW%3DX/,Hourly SGDKRW=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+SGDTHB,source,nyhour,SGDTHB=X,https://query1.finance.yahoo.com/v8/finance/chart/SGDTHB%3DX?range=1mo&interval=60m,Yahoo dataset · chart.result[0].meta.symbol = SGDTHB=X. The desk aggregates hourly quotes at 17:00 New York.
+SGDTWD,second_source,nyhour,SGDTWD=X,https://query1.finance.yahoo.com/v8/finance/chart/SGDTWD%3DX?range=1mo&interval=60m,Yahoo dataset · chart.result[0].meta.symbol = SGDTWD=X. The desk aggregates hourly quotes at 17:00 New York.
+THBJPY,second_source,nyhour,THBJPY=X,https://finance.yahoo.com/quote/THBJPY%3DX/,Hourly THBJPY=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+TWDJPY,second_source,nyhour,TWDJPY=X,https://finance.yahoo.com/quote/TWDJPY%3DX/,Hourly TWDJPY=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+USDBRL,source,nyhour,USDBRL=X,https://finance.yahoo.com/quote/USDBRL%3DX/,Hourly USDBRL=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+USDCAD,second_source,nyhour,USDCAD=X,https://finance.yahoo.com/quote/USDCAD%3DX/,Hourly USDCAD=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+USDCHF,second_source,nyhour,USDCHF=X,https://finance.yahoo.com/quote/USDCHF%3DX/,Hourly USDCHF=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+USDCLP,source,nyhour,USDCLP=X,https://finance.yahoo.com/quote/USDCLP%3DX/,Hourly USDCLP=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+USDCNH,second_source,nyhour,CNH=X,https://finance.yahoo.com/quote/CNH%3DX/,Hourly CNH=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+USDCNY,source,nyhour,USDCNY=X,https://finance.yahoo.com/quote/USDCNY%3DX/,Hourly USDCNY=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+USDCOP,source,nyhour,USDCOP=X,https://finance.yahoo.com/quote/USDCOP%3DX/,Hourly USDCOP=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+USDCZK,second_source,nyhour,USDCZK=X,https://finance.yahoo.com/quote/USDCZK%3DX/,Hourly USDCZK=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+USDDKK,second_source,nyhour,USDDKK=X,https://finance.yahoo.com/quote/USDDKK%3DX/,Hourly USDDKK=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+USDHKD,second_source,nyhour,USDHKD=X,https://finance.yahoo.com/quote/USDHKD%3DX/,Hourly USDHKD=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+USDHUF,source,nyhour,USDHUF=X,https://finance.yahoo.com/quote/USDHUF%3DX/,Hourly USDHUF=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+USDIDR,source,nyhour,USDIDR=X,https://finance.yahoo.com/quote/USDIDR%3DX/,Hourly USDIDR=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+USDILS,second_source,nyhour,USDILS=X,https://finance.yahoo.com/quote/USDILS%3DX/,Hourly USDILS=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+USDINR,source,nyhour,USDINR=X,https://finance.yahoo.com/quote/USDINR%3DX/,Hourly USDINR=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+USDJPY,second_source,nyhour,USDJPY=X,https://finance.yahoo.com/quote/USDJPY%3DX/,Hourly USDJPY=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+USDKRW,source,nyhour,USDKRW=X,https://finance.yahoo.com/quote/USDKRW%3DX/,Hourly USDKRW=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+USDMXN,second_source,nyhour,USDMXN=X,https://finance.yahoo.com/quote/USDMXN%3DX/,Hourly USDMXN=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+USDMYR,source,nyhour,USDMYR=X,https://finance.yahoo.com/quote/USDMYR%3DX/,Hourly USDMYR=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+USDNOK,second_source,nyhour,USDNOK=X,https://finance.yahoo.com/quote/USDNOK%3DX/,Hourly USDNOK=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+USDPEN,source,nyhour,USDPEN=X,https://finance.yahoo.com/quote/USDPEN%3DX/,Hourly USDPEN=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+USDPEN,second_source,investing,2177,https://www.investing.com/currencies/usd-pen-historical-data,"USD/PEN · daily prices, instrument 2177."
+USDPHP,source,nyhour,USDPHP=X,https://finance.yahoo.com/quote/USDPHP%3DX/,Hourly USDPHP=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+USDPLN,second_source,nyhour,USDPLN=X,https://finance.yahoo.com/quote/USDPLN%3DX/,Hourly USDPLN=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+USDSEK,second_source,nyhour,USDSEK=X,https://finance.yahoo.com/quote/USDSEK%3DX/,Hourly USDSEK=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+USDSGD,second_source,nyhour,USDSGD=X,https://finance.yahoo.com/quote/USDSGD%3DX/,Hourly USDSGD=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+USDTHB,source,nyhour,USDTHB=X,https://finance.yahoo.com/quote/USDTHB%3DX/,Hourly USDTHB=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+USDTRY,second_source,nyhour,USDTRY=X,https://finance.yahoo.com/quote/USDTRY%3DX/,Hourly USDTRY=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+USDTWD,source,nyhour,USDTWD=X,https://finance.yahoo.com/quote/USDTWD%3DX/,Hourly USDTWD=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+USDZAR,second_source,nyhour,USDZAR=X,https://finance.yahoo.com/quote/USDZAR%3DX/,Hourly USDZAR=X quotes aggregated at 17:00 New York. The daily snapshot uses a different close.
+AU10Y,source,investing,23878,https://www.investing.com/rates-bonds/australia-10-year-bond-yield-historical-data,Daily history · instrument 23878.
+AU2Y,source,investing,23870,https://www.investing.com/rates-bonds/australia-2-year-bond-yield-historical-data,Daily history · instrument 23870.
+AU30Y,source,investing,1052473,https://www.investing.com/rates-bonds/australia-30-year-historical-data,Daily history · instrument 1052473.
+AU5Y,source,investing,23873,https://www.investing.com/rates-bonds/australia-5-year-bond-yield-historical-data,Daily history · instrument 23873.
+BOND,source,yahoo,ZB=F,https://finance.yahoo.com/quote/ZB%3DF/history/,"ZB=F · historical prices, raw Close."
+BR10Y,source,investing,24029,https://www.investing.com/rates-bonds/brazil-10-year-bond-yield-historical-data,Daily history · instrument 24029.
+BR2Y,source,investing,24025,https://www.investing.com/rates-bonds/brazil-2-year-bond-yield-historical-data,Daily history · instrument 24025.
+BR5Y,source,investing,24027,https://www.investing.com/rates-bonds/brazil-5-year-bond-yield-historical-data,Daily history · instrument 24027.
+CA10Y,source,investing,25275,https://www.investing.com/rates-bonds/canada-10-year-bond-yield-historical-data,Daily history · instrument 25275.
+CA2Y,source,investing,25270,https://www.investing.com/rates-bonds/canada-2-year-bond-yield-historical-data,Daily history · instrument 25270.
+CA30Y,source,investing,25277,https://www.investing.com/rates-bonds/canada-30-year-bond-yield-historical-data,Daily history · instrument 25277.
+CA5Y,source,investing,25273,https://www.investing.com/rates-bonds/canada-5-year-bond-yield-historical-data,Daily history · instrument 25273.
+CH10Y,source,investing,23722,https://www.investing.com/rates-bonds/switzerland-10-year-bond-yield-historical-data,Daily history · instrument 23722.
+CH2Y,source,investing,23714,https://www.investing.com/rates-bonds/switzerland-2-year-bond-yield-historical-data,Daily history · instrument 23714.
+CH30Y,source,investing,23725,https://www.investing.com/rates-bonds/switzerland-30-year-bond-yield-historical-data,Daily history · instrument 23725.
+CH5Y,source,investing,23717,https://www.investing.com/rates-bonds/switzerland-5-year-bond-yield-historical-data,Daily history · instrument 23717.
+CN10Y,source,investing,29227,https://www.investing.com/rates-bonds/china-10-year-bond-yield-historical-data,Daily history · instrument 29227.
+CN2Y,source,investing,29232,https://www.investing.com/rates-bonds/china-2-year-bond-yield-historical-data,Daily history · instrument 29232.
+CN30Y,source,investing,29230,https://www.investing.com/rates-bonds/china-30-year-bond-yield-historical-data,Daily history · instrument 29230.
+CN5Y,source,investing,29234,https://www.investing.com/rates-bonds/china-5-year-bond-yield-historical-data,Daily history · instrument 29234.
+DE10Y,source,investing,23693,https://www.investing.com/rates-bonds/germany-10-year-bond-yield-historical-data,Daily history · instrument 23693.
+DE2Y,source,investing,23685,https://www.investing.com/rates-bonds/germany-2-year-bond-yield-historical-data,Daily history · instrument 23685.
+DE30Y,source,investing,23696,https://www.investing.com/rates-bonds/germany-30-year-bond-yield-historical-data,Daily history · instrument 23696.
+DE5Y,source,investing,23688,https://www.investing.com/rates-bonds/germany-5-year-bond-yield-historical-data,Daily history · instrument 23688.
+ES10Y,source,investing,23806,https://www.investing.com/rates-bonds/spain-10-year-bond-yield-historical-data,Daily history · instrument 23806.
+ES2Y,source,investing,23798,https://www.investing.com/rates-bonds/spain-2-year-bond-yield-historical-data,Daily history · instrument 23798.
+ES30Y,source,investing,100155,https://www.investing.com/rates-bonds/spain-30-year-bond-yield-historical-data,Daily history · instrument 100155.
+ES5Y,source,investing,23801,https://www.investing.com/rates-bonds/spain-5-year-bond-yield-historical-data,Daily history · instrument 23801.
+FF,source,yahoo,ZQ=F,https://finance.yahoo.com/quote/ZQ%3DF/history/,"ZQ=F · historical prices, raw Close."
+FR10Y,source,investing,23778,https://www.investing.com/rates-bonds/france-10-year-bond-yield-historical-data,Daily history · instrument 23778.
+FR2Y,source,investing,23770,https://www.investing.com/rates-bonds/france-2-year-bond-yield-historical-data,Daily history · instrument 23770.
+FR30Y,source,investing,23781,https://www.investing.com/rates-bonds/france-30-year-bond-yield-historical-data,Daily history · instrument 23781.
+FR5Y,source,investing,23773,https://www.investing.com/rates-bonds/france-5-year-bond-yield-historical-data,Daily history · instrument 23773.
+HK10Y,source,investing,23917,https://www.investing.com/rates-bonds/hong-kong-10-year-bond-yield-historical-data,Daily history · instrument 23917.
+HK2Y,source,investing,23912,https://www.investing.com/rates-bonds/hong-kong-2-year-bond-yield-historical-data,Daily history · instrument 23912.
+HK5Y,source,investing,23915,https://www.investing.com/rates-bonds/hong-kong-5-year-bond-yield-historical-data,Daily history · instrument 23915.
+ID10Y,source,investing,29256,https://www.investing.com/rates-bonds/indonesia-10-year-bond-yield-historical-data,Daily history · instrument 29256.
+ID30Y,source,investing,29260,https://www.investing.com/rates-bonds/indonesia-30-year-bond-yield-historical-data,Daily history · instrument 29260.
+ID5Y,source,investing,29264,https://www.investing.com/rates-bonds/indonesia-5-year-bond-yield-historical-data,Daily history · instrument 29264.
+IN10Y,source,investing,24014,https://www.investing.com/rates-bonds/india-10-year-bond-yield-historical-data,Daily history · instrument 24014.
+IN2Y,source,investing,24006,https://www.investing.com/rates-bonds/india-2-year-bond-yield-historical-data,Daily history · instrument 24006.
+IN30Y,source,investing,24022,https://www.investing.com/rates-bonds/india-30-year-bond-yield-historical-data,Daily history · instrument 24022.
+IN5Y,source,investing,24009,https://www.investing.com/rates-bonds/india-5-year-bond-yield-historical-data,Daily history · instrument 24009.
+IT10Y,source,investing,23738,https://www.investing.com/rates-bonds/italy-10-year-bond-yield-historical-data,Daily history · instrument 23738.
+IT2Y,source,investing,23730,https://www.investing.com/rates-bonds/italy-2-year-bond-yield-historical-data,Daily history · instrument 23730.
+IT30Y,source,investing,41352,https://www.investing.com/rates-bonds/italy-30-year-historical-data,Daily history · instrument 41352.
+IT5Y,source,investing,23733,https://www.investing.com/rates-bonds/italy-5-year-bond-yield-historical-data,Daily history · instrument 23733.
+JP10Y,source,investing,23901,https://www.investing.com/rates-bonds/japan-10-year-bond-yield-historical-data,Daily history · instrument 23901.
+JP2Y,source,investing,23893,https://www.investing.com/rates-bonds/japan-2-year-bond-yield-historical-data,Daily history · instrument 23893.
+JP30Y,source,investing,23904,https://www.investing.com/rates-bonds/japan-30-year-bond-yield-historical-data,Daily history · instrument 23904.
+JP5Y,source,investing,23896,https://www.investing.com/rates-bonds/japan-5-year-bond-yield-historical-data,Daily history · instrument 23896.
+KR10Y,source,investing,29292,https://www.investing.com/rates-bonds/south-korea-10-year-bond-yield-historical-data,Daily history · instrument 29292.
+KR2Y,source,investing,29295,https://www.investing.com/rates-bonds/south-korea-2-year-bond-yield-historical-data,Daily history · instrument 29295.
+KR30Y,source,investing,1052525,https://www.investing.com/rates-bonds/south-korea-30-year-historical-data,Daily history · instrument 1052525.
+KR5Y,source,investing,29298,https://www.investing.com/rates-bonds/south-korea-5-year-bond-yield-historical-data,Daily history · instrument 29298.
+MX10Y,source,investing,26729,https://www.investing.com/rates-bonds/mexico-10-year-historical-data,Daily history · instrument 26729.
+MX30Y,source,investing,26732,https://www.investing.com/rates-bonds/mexico-30-year-historical-data,Daily history · instrument 26732.
+MX5Y,source,investing,26727,https://www.investing.com/rates-bonds/mexico-5-year-historical-data,Daily history · instrument 26727.
+MY10Y,source,investing,29299,https://www.investing.com/rates-bonds/malaysia-10-year-bond-yield-historical-data,Daily history · instrument 29299.
+MY30Y,source,investing,1052528,https://www.investing.com/rates-bonds/malaysia-30-year-historical-data,Daily history · instrument 1052528.
+MY5Y,source,investing,29306,https://www.investing.com/rates-bonds/malaysia-5-year-bond-yield-historical-data,Daily history · instrument 29306.
+NO10Y,source,investing,23764,https://www.investing.com/rates-bonds/norway-10-year-bond-yield-historical-data,Daily history · instrument 23764.
+NO2Y,source,investing,23760,https://www.investing.com/rates-bonds/norway-2-year-bond-yield-historical-data,Daily history · instrument 23760.
+NO5Y,source,investing,23761,https://www.investing.com/rates-bonds/norway-5-year-bond-yield-historical-data,Daily history · instrument 23761.
+NZ10Y,source,investing,42410,https://www.investing.com/rates-bonds/new-zealand-10-years-bond-yield-historical-data,Daily history · instrument 42410.
+NZ2Y,source,investing,42407,https://www.investing.com/rates-bonds/new-zealand-2-years-bond-yield-historical-data,Daily history · instrument 42407.
+NZ5Y,source,investing,42408,https://www.investing.com/rates-bonds/new-zealand-5-years-bond-yield-historical-data,Daily history · instrument 42408.
+PH10Y,source,investing,29322,https://www.investing.com/rates-bonds/philippines-10-year-bond-yield-historical-data,Daily history · instrument 29322.
+PH2Y,source,investing,29329,https://www.investing.com/rates-bonds/philippines-2-year-bond-yield-historical-data,Daily history · instrument 29329.
+PH5Y,source,investing,29332,https://www.investing.com/rates-bonds/philippines-5-year-bond-yield-historical-data,Daily history · instrument 29332.
+SG10Y,source,investing,23887,https://www.investing.com/rates-bonds/singapore-10-year-bond-yield-historical-data,Daily history · instrument 23887.
+SG2Y,source,investing,23885,https://www.investing.com/rates-bonds/singapore-2-year-bond-yield-historical-data,Daily history · instrument 23885.
+SG30Y,source,investing,1052474,https://www.investing.com/rates-bonds/singapore-30-year-historical-data,Daily history · instrument 1052474.
+SG5Y,source,investing,23886,https://www.investing.com/rates-bonds/singapore-5-year-bond-yield-historical-data,Daily history · instrument 23886.
+SOFR3,source,investing,1199745,https://www.investing.com/rates-bonds/three-month-sofr-c1-futures-historical-data,"CME SRAc1 · native first contract, instrument 1199745."
+SOFR3,second_source,yahoo,SR3=F,https://query1.finance.yahoo.com/v8/finance/chart/SR3%3DF?range=1mo&interval=1d,Yahoo dataset · chart.result[0].meta.symbol = SR3=F. Daily data in indicators.quote[0].
+TH10Y,source,investing,29360,https://www.investing.com/rates-bonds/thailand-10-year-bond-yield-historical-data,Daily history · instrument 29360.
+TH2Y,source,investing,29366,https://www.investing.com/rates-bonds/thailand-2-year-bond-yield-historical-data,Daily history · instrument 29366.
+TH5Y,source,investing,29367,https://www.investing.com/rates-bonds/thailand-5-year-bond-yield-historical-data,Daily history · instrument 29367.
+TLT,source,yahoo,TLT,https://finance.yahoo.com/quote/TLT/history/,"TLT · historical prices, raw Close."
+TLT,second_source,investing,40654,https://www.investing.com/etfs/ishares-lehman-20-year-treas-historical-data,Daily history · instrument 40654.
+TW10Y,source,investing,29351,https://www.investing.com/rates-bonds/taiwan-10-year-bond-yield-historical-data,Daily history · instrument 29351.
+TW2Y,source,investing,29358,https://www.investing.com/rates-bonds/taiwan-2-year-bond-yield-historical-data,Daily history · instrument 29358.
+TW30Y,source,investing,29355,https://www.investing.com/rates-bonds/taiwan-30-year-bond-yield-historical-data,Daily history · instrument 29355.
+TW5Y,source,investing,29359,https://www.investing.com/rates-bonds/taiwan-5-year-bond-yield-historical-data,Daily history · instrument 29359.
+UK10Y,source,investing,23673,https://www.investing.com/rates-bonds/uk-10-year-bond-yield-historical-data,Daily history · instrument 23673.
+UK2Y,source,investing,23665,https://www.investing.com/rates-bonds/uk-2-year-bond-yield-historical-data,Daily history · instrument 23665.
+UK30Y,source,investing,23677,https://www.investing.com/rates-bonds/uk-30-year-bond-yield-historical-data,Daily history · instrument 23677.
+UK5Y,source,investing,23668,https://www.investing.com/rates-bonds/uk-5-year-bond-yield-historical-data,Daily history · instrument 23668.
+ULTRA,source,yahoo,UB=F,https://finance.yahoo.com/quote/UB%3DF/history/,"UB=F · historical prices, raw Close."
+ULTRA10,source,yahoo,TN=F,https://finance.yahoo.com/quote/TN%3DF/history/,"TN=F · historical prices, raw Close."
+US10Y,source,investing,23705,https://www.investing.com/rates-bonds/u.s.-10-year-bond-yield-historical-data,Daily history · instrument 23705.
+US2Y,source,investing,23701,https://www.investing.com/rates-bonds/u.s.-2-year-bond-yield-historical-data,Daily history · instrument 23701.
+US30Y,source,investing,23706,https://www.investing.com/rates-bonds/u.s.-30-year-bond-yield-historical-data,Daily history · instrument 23706.
+US5Y,source,investing,23703,https://www.investing.com/rates-bonds/u.s.-5-year-bond-yield-historical-data,Daily history · instrument 23703.
+UST10_FUT,source,yahoo,ZN=F,https://finance.yahoo.com/quote/ZN%3DF/history/,"ZN=F · historical prices, raw Close."
+UST2_FUT,source,yahoo,ZT=F,https://finance.yahoo.com/quote/ZT%3DF/history/,"ZT=F · historical prices, raw Close."
+UST5_FUT,source,yahoo,ZF=F,https://finance.yahoo.com/quote/ZF%3DF/history/,"ZF=F · historical prices, raw Close."
+ZA10Y,source,investing,23923,https://www.investing.com/rates-bonds/south-africa-10-year-bond-yield-historical-data,Daily history · instrument 23923.
+ZA2Y,source,investing,1052479,https://www.investing.com/rates-bonds/south-africa-2-year-historical-data,Daily history · instrument 1052479.
+ZA30Y,source,investing,23926,https://www.investing.com/rates-bonds/south-africa-30-year-bond-yield-historical-data,Daily history · instrument 23926.
+ZA5Y,source,investing,23921,https://www.investing.com/rates-bonds/south-africa-5-year-bond-yield-historical-data,Daily history · instrument 23921.
+GVZ,second_source,yahoo,^GVZ,https://finance.yahoo.com/quote/%5EGVZ/history/,"^GVZ · historical prices, raw Close."
+INDIAVIX,source,yahoo,^INDIAVIX,https://finance.yahoo.com/quote/%5EINDIAVIX/history/,"^INDIAVIX · historical prices, raw Close."
+INDIAVIX,second_source,investing,17942,https://www.investing.com/indices/india-vix-historical-data,Daily history · instrument 17942.
+MOVE,source,investing,1164091,https://www.investing.com/indices/ice-bofaml-move-historical-data,Daily history · instrument 1164091.
+OVX,source,yahoo,^OVX,https://finance.yahoo.com/quote/%5EOVX/history/,"^OVX · historical prices, raw Close."
+VIX,source,yahoo,^VIX,https://finance.yahoo.com/quote/%5EVIX/history/,"^VIX · historical prices, raw Close."
+VIX1Y,second_source,yahoo,^VIX1Y,https://query1.finance.yahoo.com/v8/finance/chart/%5EVIX1Y?range=1mo&interval=1d,Yahoo dataset · chart.result[0].meta.symbol = ^VIX1Y. Daily data in indicators.quote[0].
+VIX3M,second_source,yahoo,^VIX3M,https://finance.yahoo.com/quote/%5EVIX3M/history/,"^VIX3M · historical prices, raw Close."
+VIX6M,second_source,yahoo,^VIX6M,https://finance.yahoo.com/quote/%5EVIX6M/history/,"^VIX6M · historical prices, raw Close."
+VIX9D,second_source,yahoo,^VIX9D,https://finance.yahoo.com/quote/%5EVIX9D/history/,"^VIX9D · historical prices, raw Close."
+VXD,second_source,yahoo,^VXD,https://finance.yahoo.com/quote/%5EVXD/history/,"^VXD · historical prices, raw Close."
+VXEEM,second_source,yahoo,^VXEEM,https://finance.yahoo.com/quote/%5EVXEEM/history/,"^VXEEM · historical prices, raw Close."
+VXEWZ,second_source,yahoo,^VXEWZ,https://finance.yahoo.com/quote/%5EVXEWZ/history/,"^VXEWZ · historical prices, raw Close."
+VXFXI,second_source,yahoo,^VXFXI,https://query1.finance.yahoo.com/v8/finance/chart/%5EVXFXI?range=1mo&interval=1d,Yahoo dataset · chart.result[0].meta.symbol = ^VXFXI. Daily data in indicators.quote[0].
+VXN,source,yahoo,^VXN,https://finance.yahoo.com/quote/%5EVXN/history/,"^VXN · historical prices, raw Close."
+VXTLT,second_source,yahoo,^VXTLT,https://finance.yahoo.com/quote/%5EVXTLT/history/,"^VXTLT · historical prices, raw Close."
