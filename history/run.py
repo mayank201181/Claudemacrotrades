@@ -132,21 +132,31 @@ def refresh(store, specs, provider, mode, run_id, now, *, health=False, remote_c
     write_summary(specs, series, results, previous)
     # First deployment can be an append. Baseline the entire selected file
     # without expanding the ten-session acquisition revision window.
-    baseline = full or any(s["rows"] and "accuracy" not in s for s in previous.values())
-    book = Book({s["id"]: s for s in specs}, {r["id"]: r for r in series}, selected,
-                full=baseline, secondary=secondary, starts=starts, previous=previous, asof=asof)
-    report = audit_book(book, series, remote=remote_checks)
-    # Keep one bounded last-full summary after daily appends. Never carry it
-    # across registry migrations or nest yesterday's report recursively.
-    old_report = index.get("accuracy_report", {})
-    if not baseline and old_report and {s["id"] for s in index["series"]} == book.specs.keys():
-        if old_report["window"] == "full":
-            report["baseline"] = dict(asof=index["asof"], counts=old_report["counts"], fx=old_report["fx"])
-        elif "baseline" in old_report:
-            report["baseline"] = old_report["baseline"]
-    receipt["accuracy"] = report
-    latest["accuracy_report"] = {k: report[k] for k in
-                                 ("window", "counts", "recent", "fx", "recent_fx", "baseline") if k in report}
+    # The accuracy audit only flags. Any exception inside it (Book construction,
+    # a check, the report) must never stop the receipt or the active index from
+    # publishing: drop every partial accuracy field and publish without a report.
+    try:
+        baseline = full or any(s["rows"] and "accuracy" not in s for s in previous.values())
+        book = Book({s["id"]: s for s in specs}, {r["id"]: r for r in series}, selected,
+                    full=baseline, secondary=secondary, starts=starts, previous=previous, asof=asof)
+        report = audit_book(book, series, remote=remote_checks)
+        # Keep one bounded last-full summary after daily appends. Never carry it
+        # across registry migrations or nest yesterday's report recursively.
+        old_report = index.get("accuracy_report", {})
+        if not baseline and old_report and {s["id"] for s in index["series"]} == book.specs.keys():
+            if old_report["window"] == "full":
+                report["baseline"] = dict(asof=index["asof"], counts=old_report["counts"], fx=old_report["fx"])
+            elif "baseline" in old_report:
+                report["baseline"] = old_report["baseline"]
+        receipt["accuracy"] = report
+        latest["accuracy_report"] = {k: report[k] for k in
+                                     ("window", "counts", "recent", "fx", "recent_fx", "baseline") if k in report}
+    except Exception as exc:  # noqa: BLE001 - diagnostics must not block publication
+        for row in series:
+            row.pop("accuracy", None)
+        latest.pop("accuracy_report", None)
+        receipt["accuracy"] = dict(error=type(exc).__name__)
+        print("::warning::History accuracy audit failed; index published without it.")
     store.transfer(pack(receipt), receipt=run_id)
     eligible = sum(s["status"] != "source_blocked" for s in series)
     if summary["failed"] and summary["failed"] == eligible:

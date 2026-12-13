@@ -166,3 +166,19 @@ def test_recent_means_venue_sessions_not_last_twenty_prints():
     d = a.Book(b.specs, b.meta, b.data)
     d.record("LAB", "iv_band", days[-1])
     assert d.results(True)["LAB"]["iv_band"]["status"] == "skip"
+
+
+def test_audit_exception_never_blocks_receipt_or_index(monkeypatch):
+    # Codex P1 on #424: checks only flag. A failing check must not stop publication.
+    monkeypatch.delenv("GITHUB_STEP_SUMMARY", raising=False)
+    lab = runpy.run_path(str(Path(__file__).with_name("test_history_engine.py")))
+    store, provider, now = lab["Memory"](), lab["Lab"](), lab["NOW"]
+    def boom(*args, **kwargs):
+        raise RuntimeError("synthetic check failure")
+    monkeypatch.setattr(a, "check", boom)
+    refresh(store, [lab["spec"](0)], provider, "full", "9-1", now)
+    doc = unpack(store.index)
+    assert "accuracy_report" not in doc
+    assert all("accuracy" not in s for s in doc["series"])
+    assert doc["series"][0]["rows"] > 0
+    assert store.audit["9-1"]["accuracy"] == {"error": "RuntimeError"}
