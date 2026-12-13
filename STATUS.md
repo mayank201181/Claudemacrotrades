@@ -1751,12 +1751,11 @@ a compliance view). Details in `docs/history.md`.
     linear cards; review 31 Jan 2027). Write-up and private data: project files `brandt_study/` (never in this repo).
 
 64. **Study calls become trades or logged rejections (13 Dec 2026; owner's yes, thread "Turn study calls into trades").**
-    His ask: the desk study's USDMXN lower, TAIEX bounce and USDJPY exhausting calls (and every other study or pattern
-    call) must reach the trade list, each with a one-line reason and its source, without new trade categories; keep
+    His ask: the first desk study's calls (and every other study or pattern call) must reach the trade list, each with a one-line reason and its source, without new trade categories; keep
     both the Opus and Fable books. Built: `scripts/study_leads/build_leads.py` (copy in project files `study_leads/`),
     daily 06:31 SGT task `trig_01SLK6skSFgVuKEKMFpUc4nB` writing Drive `study_leads_latest`; R81 in force early (both
     books test every lead; card tag "[lead <id>, <source>]", TESTED line "[lead <id>]"); kill levels for the 13 Dec
-    calls in project files `study_leads/manual_leads.txt`; desk study log gains kill and why fields from 20 Dec
+    desk study calls in project files `study_leads/manual_leads.txt`; desk study log gains kill and why fields from 20 Dec
     (`docs/desk_study.md`). First file uploaded 13 Dec 17:07 SGT (13 leads: desk study 3, Gemini 5, seasonal 5).
     Check owed: Mon 14 Dec footers "Study leads:" and the lead lines in both books; January review scores leads by source.
 
