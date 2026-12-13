@@ -57,7 +57,8 @@ read the diff, merge.
   cover document diffs and prose previews; the feeds are structured tables); the runs treat the same story as one item.
 - Four news sweeps (Exa, Bloomberg, inbox sweep, Gemini Fed & Asia wire) overlap; all kept (owner: keep every
   input); the runs dedupe by story under spec 1.2.
-- Pipeline Neon's 60-day Live Corr and our `corr_shift` (R59): Neon's serves Neon only.
+- Pipeline Neon's 60-day Live Corr (`corr_inputs_latest.json`) and our `corr_shift` (R59): Neon's file is read by Gemini Carbon, Neon, the
+  Marker and the structural book (checked 14 Dec 2026), ours by Fable and Opus. Full duplication audit: Open items 69.
 - Dead or paused: drivers snapshot (2024, parked), ChatGPT YouTube and Podcast digests (stopped 23 Nov), ChatGPT
   Slack copy (being retired), paused Fable YouTube, Podcast and Email tasks, old Fable task `trig_01QdRhfb…`
   (rollback only).
