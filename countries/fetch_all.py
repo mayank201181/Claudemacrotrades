@@ -189,6 +189,19 @@ def accepted_date_correction(code,previous,updated,source):
 DATE_CORRECTIONS=json.loads((ROOT/'mod/date_corrections.json').read_text())
 def utc():
     return datetime.now(timezone.utc).isoformat(timespec='seconds')
+# CFETS (www.chinamoney.org.cn) still needs TLS legacy renegotiation, which OpenSSL 3 refuses by default; every
+# CFETS line (CNY fix, 3m forward points) sat "kept" from 27 Nov 2026 until this adapter (13 Dec 2026).
+LEGACY_TLS={'www.chinamoney.org.cn'}
+def _legacy_ctx():
+    import ssl,os
+    ctx=ssl.create_default_context(cafile=os.environ.get('REQUESTS_CA_BUNDLE') or None)
+    ctx.options|=getattr(ssl,'OP_LEGACY_SERVER_CONNECT',0x4)
+    return ctx
+class LegacyTLSAdapter(requests.adapters.HTTPAdapter):
+    def init_poolmanager(self,*a,**k):
+        k['ssl_context']=_legacy_ctx();return super().init_poolmanager(*a,**k)
+    def proxy_manager_for(self,proxy,**k):
+        k['ssl_context']=_legacy_ctx();return super().proxy_manager_for(proxy,**k)
 def request_body(key, raw=None):
     method,url,header_string,payload_string=key
     headers=json.loads(header_string); payload=json.loads(payload_string)
@@ -198,6 +211,7 @@ def request_body(key, raw=None):
           _space(urlsplit(url).netloc)
           with requests.Session() as session:
             session.cookies.set_policy(NoCookies())
+            if urlsplit(url).netloc in LEGACY_TLS: session.mount('https://'+urlsplit(url).netloc+'/',LegacyTLSAdapter())
             # Disable automatic cookie replay even if a redirect establishes one.
             target=url
             for hop in range(8):

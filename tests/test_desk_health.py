@@ -1,0 +1,72 @@
+"""python -m pytest -q tests/test_desk_health.py (desk health watchdog, 13 Dec 2026)."""
+from datetime import UTC, datetime
+
+from scripts import desk_health as h
+
+
+def test_expected_session_waits_for_the_morning_jobs():
+    # Tue 06:30 SGT: Monday's close is not yet due; 07:30 SGT it is.
+    assert h.expected_session(datetime(2026, 12, 14, 22, 30, tzinfo=UTC)).isoformat() == "2026-12-11"
+    assert h.expected_session(datetime(2026, 12, 14, 23, 30, tzinfo=UTC)).isoformat() == "2026-12-14"
+    # Sunday: Friday.
+    assert h.expected_session(datetime(2026, 12, 13, 2, 0, tzinfo=UTC)).isoformat() == "2026-12-11"
+
+
+def test_cftc_expected_report():
+    doc = {"meta": {"report_date": "2026-12-08", "lagging": []}}
+    # Fri 11 Dec 23:00 UTC: release 20:30 + 6 h not passed, the 1 Dec report is still the bar.
+    assert h.cftc_tab(doc, datetime(2026, 12, 11, 23, 0, tzinfo=UTC))["expected"] == "2026-12-01"
+    t = h.cftc_tab(doc, datetime(2026, 12, 19, 8, 0, tzinfo=UTC))
+    assert t["expected"] == "2026-12-15" and t["status"] == "fail" and t["repair"] == "cftc.yml"
+
+
+def test_market_tab_known_lags_are_not_alarms():
+    rep = {"series": [
+        dict(id="EURUSD", last="2026-12-11", calendar="FX", status="fresh", lag_sessions=0, reason="previous_close"),
+        dict(id="UK10Y", last="2026-12-09", calendar="GBP", status="stale", lag_sessions=2, reason="source_lag"),
+        dict(id="EU2Y", last="2026-12-10", calendar="XECB", status="stale", lag_sessions=1, reason="ecb_curve_publication"),
+        dict(id="USDBRL", last="2026-12-08", calendar="FX", status="stale", lag_sessions=3, reason="no_new_fx_observation"),
+        dict(id="USDJPY", last="2026-12-10", calendar="FX", status="stale", lag_sessions=1, reason="no_new_fx_observation"),
+    ]}
+    from datetime import date
+    t = h.market_tab("hybrid", rep, date(2026, 12, 11))
+    assert t["status"] == "warn" and t["repair"] is None
+    assert [x.split()[0] for x in t["stale_unexplained"]] == ["USDBRL", "USDJPY"]
+    t = h.market_tab("hybrid", rep, date(2026, 12, 14))
+    assert t["status"] == "fail" and t["repair"] == "hybrid.yml"
+
+
+def test_repair_guards(monkeypatch):
+    now = datetime(2026, 12, 14, 23, 30, tzinfo=UTC)
+    posted = []
+    monkeypatch.setattr(h, "post", lambda url, token, payload: posted.append(url) or 204)
+    monkeypatch.setattr(h, "runs", lambda wf, token: [] if wf != "drivers.yml" else
+                        [dict(status="in_progress", created_at="2026-12-14T23:20:00Z")])
+    tabs = [dict(branch="technicals", repair="technicals.yml", as_of="2026-12-11"),
+            dict(branch="drivers", repair="drivers.yml", as_of="2026-12-11"),
+            dict(branch="hybrid", repair=None, as_of="2026-12-14"),
+            dict(branch="vol", repair=None, as_of="2026-12-11")]
+    prev = {"repairs": [dict(sgt_date="2026-12-15", workflow="technicals.yml", result="dispatched")] * 3}
+    log = h.repair(tabs, now, "t", prev)
+    got = {x["workflow"]: x["result"] for x in log[3:]}
+    assert got["technicals.yml"] == "cap reached"
+    assert got["drivers.yml"].startswith("skipped")
+    assert got["vol.yml"] == "dispatched" and len(posted) == 1
+
+
+def test_repair_survives_a_failed_fetch(monkeypatch):
+    monkeypatch.setattr(h, "runs", lambda wf, token: [])
+    monkeypatch.setattr(h, "post", lambda *a: 204)
+    tabs = [dict(branch="hybrid", status="fail", error="URLError", repair=None),
+            dict(branch="vol", repair=None, as_of="2026-12-11")]
+    assert h.repair(tabs, datetime(2026, 12, 14, 23, 30, tzinfo=UTC), "t", None) == []
+
+
+def test_trend_recomputed_at_check_time():
+    from datetime import date
+    doc = {"rows": [dict(asset="USDJPY", cls="fx", last_date="2026-12-14", stale=False),
+                    dict(asset="EURUSD", cls="fx", last_date="2026-12-14", stale=False),
+                    dict(asset="NKY", cls="equity", last_date="2026-12-15", stale=False)]}
+    t = h.trend_tab(doc, date(2026, 12, 15))
+    assert t["status"] == "fail" and t["repair"] == "trendlabels.yml" and t["as_of"] == "2026-12-14"
+    assert h.trend_tab(doc, date(2026, 12, 14))["status"] == "ok"

@@ -1,0 +1,316 @@
+"""Daily desk health: is every GitHub-fed tab of the Macro Desk app current, and re-run the job if not.
+
+python -m scripts.desk_health --out out/health.json [--previous prev.json] [--repair]
+
+Owner's ask 13 Dec 2026: the app is to be his one daily place, so every tab must be verifiably current.
+Reads the public data branches (technicals, hybrid, vol, drivers, countries, cftc, trend), compares each tab's
+as-of date with the session it should carry by now, and with --repair dispatches the tab's workflow on main when it
+is behind (GITHUB_TOKEN, so no Claude run and no safety-check prompt is involved). A dispatch is skipped while a
+run of that workflow is queued, running or younger than 45 minutes, and capped at 3 per workflow per Singapore day.
+
+Writes dates, counts and series ids only: no levels, so the public health-data branch carries no market data.
+The Supabase-fed tabs (Themes, Trades, Grok, Positioning) are checked by the morning Claude task, which reads this
+file too and emails the owner only when something is red.
+"""
+
+import argparse
+import csv
+import json
+import os
+import urllib.request
+from datetime import UTC, date, datetime, timedelta
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+from scripts.freshness import BRANCHES, build, prior_close, remote  # noqa: F401  (remote used by --all style fetch)
+
+REPO = os.environ.get("GITHUB_REPOSITORY", "mayank201181/Claudemacrotrades")
+RAW = f"https://raw.githubusercontent.com/{REPO}"
+API = f"https://api.github.com/repos/{REPO}"
+SGT = ZoneInfo("Asia/Singapore")
+WORKFLOW = dict(technicals="technicals.yml", hybrid="hybrid.yml", vol="vol.yml", drivers="drivers.yml",
+                countries="countries.yml", cftc="cftc.yml", trend="trendlabels.yml")
+TAB = dict(technicals="Technicals", hybrid="Hybrid", vol="Vol", drivers="Drivers", countries="Countries",
+           cftc="CFTC", trend="Trend")
+# The 06:07 SGT push starts the jobs after the 17:00 New York close; give them until 07:15 SGT before the new
+# session counts as due. Before that the previous session is the bar.
+DUE_SGT = (7, 15)
+MAX_DISPATCH = 3
+# Known, labelled publisher lags (STATUS Open items 0): a stale row with one of these reasons is shown, not repaired.
+KNOWN_LAG = {"ecb_curve_publication", "print_depth_or_disclosure", "retained", "source_scheduled", "cftc_weekly",
+             "legacy_energy_spot_publication"}
+# Sovereign yields whose publishers post a day to a week late (STATUS Open items 0): flagged only past 6 sessions.
+PUBLISHER_LAG = {"AU10Y", "UK10Y", "JP10Y", "DE2Y", "DE10Y", "EU2Y", "EU10Y", "CAD5YCORRA"}
+# Countries blocks whose lines move markets; the trade, fiscal and structure detail lines are shown, not alarmed.
+CORE_BLOCKS = {"policy", "inflation", "growth_fast", "growth_slow", "labour", "markets", "rates_curve", "fx_detail",
+               "money_banking", "credit", "external", "consumer", "housing", "activity_detail", "financial_conditions"}
+
+
+def get(url, token=None, raw=False):
+    headers = {"User-Agent": "MacroDesk-health"}
+    if token and url.startswith("https://api.github.com"):
+        headers["Authorization"] = f"Bearer {token}"
+        headers["Accept"] = "application/vnd.github+json"
+    with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=40) as f:
+        body = f.read()
+    return body if raw else json.loads(body)
+
+
+def post(url, token, payload):
+    req = urllib.request.Request(url, data=json.dumps(payload).encode(), method="POST", headers={
+        "Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json", "User-Agent": "MacroDesk-health"})
+    with urllib.request.urlopen(req, timeout=40) as f:
+        return f.status
+
+
+def expected_session(now):
+    sgt = now.astimezone(SGT)
+    day = sgt.date()
+    if (sgt.hour, sgt.minute) < DUE_SGT:
+        day -= timedelta(days=1)
+    return prior_close(day, "FX", "daily")
+
+
+def iso(s):
+    return date.fromisoformat(s[:10]) if s else None
+
+
+def fx_row_date(report, ids):
+    """Newest observation among a branch's FX spot rows: the date the tab's prices are as of."""
+    days = [iso(r["last"]) for r in report["series"] if r["id"] in ids and r["last"]]
+    return max(days) if days else None
+
+
+def market_tab(branch, report, expected):
+    series = report["series"]
+    spot = {r["id"] for r in series if "/" not in r["id"] and r["calendar"] == "FX"}
+    as_of = fx_row_date(report, spot) or max((iso(r["last"]) for r in series if r["last"]), default=None)
+    stale = [r for r in series if r["status"] == "stale"]
+    def odd_row(r):
+        base = r["id"].split("/")[0]
+        if base in PUBLISHER_LAG or r["id"].split("/")[-1] in PUBLISHER_LAG:
+            return r["lag_sessions"] > 6
+        return r["reason"] not in KNOWN_LAG
+    odd = [r for r in stale if odd_row(r) and not r["id"].endswith("/weekly")]
+    behind = as_of is None or as_of < expected
+    return dict(
+        tab=TAB[branch], branch=branch, status="fail" if behind else ("warn" if odd else "ok"),
+        as_of=as_of.isoformat() if as_of else None, expected=expected.isoformat(),
+        rows=len(series), fresh=sum(r["status"] == "fresh" for r in series), stale=len(stale),
+        stale_unexplained=[f'{r["id"]} {r["last"]} ({r["lag_sessions"]} behind, {r["reason"]})' for r in odd][:25],
+        repair=WORKFLOW[branch] if behind else None,
+    )
+
+
+def release_lags():
+    lags = {}
+    with (Path(__file__).resolve().parents[1] / "countries" / "source_map.csv").open(encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            try:
+                lags[(r["country"], r["indicator"])] = float(r["release_lag_days_median_8"])
+            except (TypeError, ValueError):
+                pass
+    return lags
+
+
+PERIOD = (("month", 31, 45), ("quarter", 92, 75), ("week", 7, 10), ("fortnight", 14, 12))
+
+
+def countries_tab(doc, report, now, expected):
+    """Market rows through the freshness ledger; macro prints against their own release lag."""
+    lags = release_lags()
+    today = now.astimezone(SGT).date()
+    rows = doc["rows"]
+    failed = [r for r in rows if r.get("st") in ("retained", "unavailable") and r.get("b") in CORE_BLOCKS]
+    overdue = []
+    for r in rows:
+        f = (r.get("f") or "").lower()
+        if r.get("st") != "ok" or not r.get("d") or f.startswith(("daily", "annual", "semi")) or r.get("b") not in CORE_BLOCKS:
+            continue
+        for word, period, default_lag in PERIOD:
+            if f.startswith(word):
+                lag = lags.get((r["c"], r["i"]), default_lag)
+                due = iso(r["d"]) + timedelta(days=period + lag + 14)
+                if today > due:
+                    overdue.append(f'{r["c"]}/{r["i"]} last {r["d"]}, next print due about {(due - timedelta(days=14)).isoformat()}')
+                break
+    fetched = datetime.fromisoformat(doc["fetch_utc"])
+    behind = now - fetched > timedelta(hours=26)
+    market = market_tab("countries", report, expected)
+    by_country = {}
+    for r in failed:
+        by_country.setdefault(r["c"], []).append(f'{r["i"]}: fetch failed ({r.get("e") or r["st"]}), shown value from {r.get("d")}')
+    status = "fail" if behind else ("warn" if failed or overdue or market["stale_unexplained"] else "ok")
+    return dict(
+        tab="Countries", branch="countries", status=status, as_of=doc.get("as_of"), fetched_utc=doc["fetch_utc"],
+        expected=expected.isoformat(), rows=len(rows), ok=doc.get("ok"),
+        fetch_failed=len(failed), fetch_failed_by_country={k: v[:12] for k, v in sorted(by_country.items())},
+        overdue_prints=len(overdue), overdue=overdue[:40],
+        market_stale_unexplained=market["stale_unexplained"],
+        repair="countries.yml" if behind else None,
+    )
+
+
+def cftc_tab(doc, now):
+    meta = doc["meta"]
+    # Latest Tuesday whose Friday 15:30 ET release (20:30 UTC in winter, 19:30 in summer) is more than 6 h old.
+    t = now - timedelta(hours=6)
+    friday = (t - timedelta(hours=20, minutes=30)).date()
+    friday -= timedelta(days=(friday.weekday() - 4) % 7)
+    expected = friday - timedelta(days=3)
+    got = iso(meta.get("report_date"))
+    behind = got is None or got < expected
+    return dict(tab="CFTC", branch="cftc", status="fail" if behind else ("warn" if meta.get("lagging") else "ok"),
+                as_of=meta.get("report_date"), expected=expected.isoformat(), generated_utc=meta.get("generated"),
+                lagging=meta.get("lagging", [])[:20], repair="cftc.yml" if behind else None,
+                note="weekly: CFTC releases Friday 15:30 New York for the Tuesday before; a US holiday moves it")
+
+
+def trend_tab(doc, expected):
+    """Recomputed per asset at check time: the saved stale flags were set when the file was published."""
+    rows = [r for r in doc["rows"] if r.get("last_date")]
+    fx = [iso(r["last_date"]) for r in rows if r.get("cls") == "fx"]
+    as_of = min(fx) if fx else max((iso(r["last_date"]) for r in rows), default=None)
+    behind = as_of is None or as_of < expected
+    stale = [f'{r["asset"]} {r["last_date"]}' for r in rows if iso(r["last_date"]) < expected]
+    return dict(tab="Trend", branch="trend", status="fail" if behind else ("warn" if stale or doc.get("errors") else "ok"),
+                as_of=as_of.isoformat() if as_of else None, expected=expected.isoformat(),
+                generated_utc=doc.get("generated_utc"), rows=doc.get("n_rows"), stale=stale[:20],
+                errors=sorted(doc.get("errors") or {})[:20], repair="trendlabels.yml" if behind else None,
+                note="FX labels dated by the oldest FX pair; Asia closes and yields can lag a session")
+
+
+def runs(workflow, token):
+    return get(f"{API}/actions/workflows/{workflow}/runs?per_page=10", token)["workflow_runs"]
+
+
+def repair(tabs, now, token, previous):
+    today = now.astimezone(SGT).date().isoformat()
+    log = [x for x in (previous or {}).get("repairs", []) if x.get("sgt_date") == today]
+    wanted = {t["repair"] for t in tabs if t.get("repair")}
+    hyb = next((t for t in tabs if t["branch"] == "hybrid"), None)
+    vol = next((t for t in tabs if t["branch"] == "vol"), None)
+    # A dispatched Hybrid run does not start Vol (events made with GITHUB_TOKEN start no workflow_run), so Vol is
+    # re-run whenever it is older than Hybrid.
+    if hyb and vol and hyb.get("as_of") and vol.get("as_of") and vol["as_of"] < hyb["as_of"]:
+        wanted.add("vol.yml")
+        vol["repair"] = "vol.yml"
+    done = []
+    for wf in sorted(wanted):
+        entry = dict(sgt_date=today, utc=now.isoformat(timespec="seconds"), workflow=wf)
+        if sum(x["workflow"] == wf and x.get("result") == "dispatched" for x in log) >= MAX_DISPATCH:
+            entry["result"] = "cap reached"
+        else:
+            try:
+                recent = runs(wf, token)
+                busy = [r for r in recent if r["status"] != "completed"
+                        or now - datetime.fromisoformat(r["created_at"].replace("Z", "+00:00")) < timedelta(minutes=45)]
+                if busy:
+                    entry["result"] = f'skipped: run {busy[0]["status"]} since {busy[0]["created_at"]}'
+                elif wf == "vol.yml" and any(r["status"] != "completed" for r in runs("hybrid.yml", token)):
+                    entry["result"] = "skipped: Hybrid still running"
+                else:
+                    entry["result"] = "dispatched" if post(f"{API}/actions/workflows/{wf}/dispatches", token,
+                                                           {"ref": "main"}) == 204 else "dispatch refused"
+            except Exception as e:  # noqa: BLE001  the health file must still be written
+                entry["result"] = f"error: {type(e).__name__}: {str(e)[:120]}"
+        done.append(entry)
+    return log + done
+
+
+def failing_runs(token):
+    """Data jobs whose latest completed run on main failed."""
+    out = []
+    for branch, wf in WORKFLOW.items():
+        try:
+            last = next((r for r in runs(wf, token) if r["status"] == "completed" and r["head_branch"] == "main"), None)
+        except Exception as e:  # noqa: BLE001
+            out.append(f"{wf}: run list unavailable ({type(e).__name__})")
+            continue
+        if last and last["conclusion"] not in ("success", "skipped"):
+            out.append(f'{wf}: last run {last["conclusion"]} at {last["created_at"]} {last["html_url"]}')
+    return out
+
+
+def check(now, token=None, previous=None, do_repair=False, work=None):
+    import tempfile
+    expected = expected_session(now)
+    day = now.astimezone(SGT).date()
+    tabs = []
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(work or tmp)
+        for branch in ("technicals", "hybrid", "vol", "drivers", "countries"):
+            try:
+                report = remote(branch, root, day)
+                if branch == "countries":
+                    doc = json.loads((root / "countries" / "countries.json").read_text())
+                    tabs.append(countries_tab(doc, report, now, expected))
+                else:
+                    tabs.append(market_tab(branch, report, expected))
+            except Exception as e:  # noqa: BLE001
+                tabs.append(dict(tab=TAB[branch], branch=branch, status="fail", as_of=None, expected=expected.isoformat(),
+                                 error=f"{type(e).__name__}: {str(e)[:200]}", repair=None))
+    for branch, name, fn in (("cftc", "cftc.json", lambda d: cftc_tab(d, now)),
+                             ("trend", "labels.json", lambda d: trend_tab(d, expected))):
+        try:
+            tabs.append(fn(get(f"{RAW}/{branch}-data/{name}")))
+        except Exception as e:  # noqa: BLE001
+            tabs.append(dict(tab=TAB[branch], branch=branch, status="fail", as_of=None, expected=None,
+                             error=f"{type(e).__name__}: {str(e)[:200]}", repair=None))
+    repairs = repair(tabs, now, token, previous) if do_repair and token else (previous or {}).get("repairs", [])
+    jobs = failing_runs(token) if token else []
+    worst = "fail" if any(t["status"] == "fail" for t in tabs) or jobs else (
+        "warn" if any(t["status"] == "warn" for t in tabs) else "ok")
+    # Every warning gets the Singapore date it was first seen, so the morning email can name only what is new.
+    # A fetch that fails one run and works the next must not read as new every morning, so an issue is
+    # remembered for 3 days after it was last seen.
+    today = day.isoformat()
+    seen = {k: v for k, v in (previous or {}).get("seen", {}).items()
+            if isinstance(v, dict) and v.get("last", "") >= (day - timedelta(days=3)).isoformat()}
+    for k in issue_ids(tabs):
+        seen[k] = dict(first=seen.get(k, {}).get("first", today), last=today)
+    return dict(schema=1, checked_utc=now.isoformat(timespec="seconds"),
+                checked_sgt=now.astimezone(SGT).strftime("%Y-%m-%d %H:%M"), expected_session=expected.isoformat(),
+                status=worst, tabs=tabs, failing_jobs=jobs, repairs=repairs, seen=seen,
+                new_today=sorted(k for k, v in seen.items() if v["first"] == today and v["last"] == today))
+
+
+def issue_ids(tabs):
+    out = []
+    for t in tabs:
+        name = t["tab"]
+        if t["status"] == "fail":
+            out.append(f"{name}: behind (as of {t.get('as_of')}, expected {t.get('expected')}){' ' + t['error'] if t.get('error') else ''}")
+        for x in t.get("stale_unexplained", []) + t.get("market_stale_unexplained", []):
+            out.append(f"{name}: stale {x.split(' ')[0]}")
+        for c, lines in (t.get("fetch_failed_by_country") or {}).items():
+            out += [f"{name}: {c}/{x.split(':')[0]} fetch failing" for x in lines]
+        out += [f"{name}: {x.split(' ')[0]} print overdue" for x in t.get("overdue", [])]
+        if isinstance(t.get("stale"), list):
+            out += [f"{name}: {x.split(' ')[0]} behind" for x in t["stale"]]
+    return sorted(set(out))
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--out", type=Path, required=True)
+    cli.add_argument("--previous", type=Path)
+    cli.add_argument("--repair", action="store_true")
+    cli.add_argument("--as-of", type=datetime.fromisoformat)
+    a = cli.parse_args()
+    now = a.as_of or datetime.now(UTC)
+    prev = json.loads(a.previous.read_text()) if a.previous and a.previous.exists() else None
+    result = check(now, os.environ.get("GH_TOKEN"), prev, a.repair)
+    a.out.parent.mkdir(parents=True, exist_ok=True)
+    a.out.write_text(json.dumps(result, indent=1) + "\n")
+    print(result["checked_sgt"], "SGT expected session", result["expected_session"], "overall", result["status"])
+    for t in result["tabs"]:
+        print(f'  {t["tab"]:<11} {t["status"]:<5} as of {t.get("as_of")}  {t.get("error", "")}')
+    for x in result["repairs"]:
+        print("  repair", x["workflow"], x["result"])
+    for j in result["failing_jobs"]:
+        print("  job", j)
+
+
+if __name__ == "__main__":
+    main()
