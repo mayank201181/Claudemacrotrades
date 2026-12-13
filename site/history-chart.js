@@ -66,6 +66,7 @@
       }
       bar.time = date;
       bar.close = data.c[i];
+      if (data.forward) bar.derived = [bar.close,data.spot[i],data.forward[i],data.differential[i]];
       if (rolls.has(date)) bar.rolls.push(date);
       if (splice === date) bar.splice = date;
     }
@@ -73,6 +74,7 @@
   }
 
   function change(meta, first, last) {
+    if (meta.unit === 'pips') return (last > first ? '+' : '') + (last-first).toFixed(2) + ' pips';
     const rates = meta.asset_class === 'Rates' && meta.unit !== 'price';
     if (!rates && first <= 0) return 'Change n/a';
     const value = rates ? (last - first) * (meta.unit === 'bp' ? 1 : 100) : (last / first - 1) * 100;
@@ -125,8 +127,8 @@
     function readout(b) {
       time.dateTime = b.time;
       time.textContent = b.time;
-      [b.open,b.high,b.low,b.close].forEach((v,i) => {
-        values[i].textContent = v == null ? '—' : v.toFixed(precision);
+      (b.derived || [b.open,b.high,b.low,b.close]).forEach((v,i) => {
+        values[i].textContent = v == null ? '—' : b.derived ? String(+v.toPrecision(8)) : v.toFixed(precision);
       });
       label.textContent = [b.splice && 'Splice ' + b.splice, b.rolls.length && 'Roll ' + b.rolls.join(', ')].filter(Boolean).join(' · ');
     }
@@ -179,6 +181,7 @@
         .history-chart [data-splice] span { display:block; padding:.15rem .4rem; border-radius:4px; background:var(--panel-2); color:var(--ink); font-size:.8rem; }
         .history-chart [data-note] { margin:.35rem 0; color:var(--muted); }
         .history-chart [data-log]:disabled { opacity:.5; }
+        .history-chart .tc-heading [data-close] { flex:none; white-space:nowrap; }
         .history-chart .tc-heading h2 { font:650 1.24rem/1.25 var(--sans); }
         @media (min-width:700px) { .history-chart .tc-plot { height:clamp(210px,calc(96dvh - 310px),590px); } }
       </style>
@@ -202,6 +205,12 @@
     const lag = lagText ?? (meta.stale ? 'stale by ' + meta.stale + (meta.stale === 1 ? ' day' : ' days') : '');
     const warning = meta.status === 'mismatch' ? 'source mismatch' : meta.status === 'failed' ? 'update failed' : '';
     title.textContent = [meta.id, 'As of ' + last, lag,warning].filter(Boolean).join(' · ');
+    if (data.forward) {
+      title.textContent += ' · ' + data.origin;
+      title.style.color = 'var(--accent)';
+      find('.tc-quote').innerHTML = '<time></time><span>Pips <b></b></span><span>Spot <b></b></span>' +
+        '<span>Outright <b></b></span><span>Diff. % p.a. <b></b></span>';
+    }
     if (lag || warning) title.style.color = 'var(--warn)';
     logButton.hidden = meta.unit !== 'price';
     logButton.disabled = reset.disabled = true;

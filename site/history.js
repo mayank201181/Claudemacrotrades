@@ -29,9 +29,18 @@
     const mean = values.reduce((a, b) => a + b, 0) / values.length;
     return Math.sqrt(252 * values.reduce((s, x) => s + (x - mean) ** 2, 0) / (values.length - 1));
   }
+  const forward = m => m.id.startsWith('FWD_');
+  const listed = m => !forward(m) ? m.unit !== 'pips' :
+    /^FWD_[A-Z]{6}_(1W|2W|1M|3M|6M|1Y)_[TBO]$/.test(m.id) && m.sub_class === 'TRADED' &&
+    m.asset_class === 'FX' && m.unit === 'pips' && m.bar_type === 'close' && m.rows > 0 && !!m.sha256;
+  const forwardLabel = m => m.id.endsWith('_B') ? 'Traded · BoE · discontinued' :
+    m.id.endsWith('_O') ? 'Traded · CFETS official' : 'Traded · DTCC';
+  const forwardTag = m => !forward(m) ? '' :
+    '<span class="hist-fwd-tag">' + forwardLabel(m) + '</span>';
   function stats(data, meta, indexes) {
     const yieldSeries = meta.asset_class === 'Rates' && meta.unit !== 'price';
-    const factor = meta.unit === 'bp' ? 1 : 100;
+    const absolute = yieldSeries || forward(meta);
+    const factor = meta.unit === '%' ? 100 : 1;
     const start = data.c[indexes[0]], end = data.c[indexes.at(-1)];
     const deltas = [];
     let high = -Infinity, low = Infinity, highDay, lowDay;
@@ -41,11 +50,11 @@
       if (l < low) { low = l; lowDay = data.d[i]; }
       if (i === indexes[0]) continue;
       const x = data.c[i], prev = data.c[i - 1];
-      deltas.push(yieldSeries ? (x - prev) * factor : x > 0 && prev > 0 ? Math.log(x / prev) * 100 : NaN);
+      deltas.push(absolute ? (x - prev) * factor : x > 0 && prev > 0 ? Math.log(x / prev) * 100 : NaN);
     }
-    const move = yieldSeries ? (end - start) * factor : start > 0 ? (end / start - 1) * 100 : null;
+    const move = absolute ? (end - start) * factor : start > 0 ? (end / start - 1) * 100 : null;
     const rank = 100 * data.c.reduce((n, x) => n + (x <= end), 0) / data.c.length;
-    return { move, rank, high, low, highDay, lowDay, vol: sampleVol(deltas), unit: yieldSeries ? ' bp' : '%' };
+    return { move, rank, high, low, highDay, lowDay, vol: sampleVol(deltas), unit: forward(meta) ? ' pips' : yieldSeries ? ' bp' : '%' };
   }
 
   let currentUser, cleanup;
@@ -111,10 +120,14 @@
       if (derived.has(meta.id)) return derived.get(meta.id);
       const key = meta.id + '/' + meta.sha256;
       if (!files.has(key)) {
-        const pending = read(meta).then(data => {
+        const pending = read(meta).then(async data => {
           if (data.id !== meta.id || data.d.length !== meta.rows || data.d[0] !== meta.first ||
               data.d.at(-1) !== meta.last || !['o', 'h', 'l', 'c'].every(k => data[k]?.length === meta.rows)) {
             throw new Error('Index and file differ');
+          }
+          if (forward(meta)) {
+            if (!window.MacroDeskForwards) await import('./history-forwards.js');
+            return window.MacroDeskForwards.enrich({meta,data});
           }
           return data;
         });
@@ -135,9 +148,11 @@
       return;
     }
     if (!alive()) return;
+    index = {...index,series:index.series.filter(listed)};
     const byId = new Map(index.series.map(meta => [meta.id, meta]));
     const searchable = index.series.map(m => ({
-      meta: m, id: tidy(m.id), terms: [m.id, m.name, m.aliases].map(tidy).join(' '),
+      meta: m, id: tidy(m.id), terms: [m.id, m.name, m.aliases,
+        forward(m) ? 'forwards points pips ' + forwardLabel(m) : ''].map(tidy).join(' '),
     }));
     const valid = m => m?.rows > 0 && !!m.sha256;
     for (const id of basket) if (!valid(byId.get(id))) basket.delete(id);
@@ -146,6 +161,7 @@
       if (byId.get(id)?.sha256 !== sha) files.delete(key);
     }
     const regions = [...new Set(index.series.map(m => m.region).filter(Boolean))].sort();
+    const filters = index.series.some(forward) ? [...classes, 'Forwards'] : classes;
     let asset = 'All', show = 40, slot = 0, selected, page, rows, preset = '1Y', busy = false;
     host.innerHTML = `
       <header class="hist-head"><h1>Market history</h1>
@@ -157,7 +173,13 @@
             <input type="search" autocomplete="off" aria-label="Search history" placeholder="Ticker, name or alias" spellcheck="false">
             <select aria-label="Region"><option value="">All regions</option>${regions.map(v => '<option>' + esc(v) + '</option>').join('')}</select>
           </div>
-          <div class="hist-chips">${classes.map(v => `<button data-class="${v}">${v}</button>`).join('')}</div>
+          <div class="hist-chips">${filters.map(v => `<button data-class="${v}">${v}</button>`).join('')}</div>
+          <div class="hist-fwd-filters" hidden>
+            <select aria-label="Forward origin"><option value="">All forwards</option>
+              <option value="T">DTCC prints</option><option value="O">CFETS</option><option value="B">BoE archive</option></select>
+            <select aria-label="Forward tenor"><option value="">Any tenor</option>
+              ${['1W','2W','1M','3M','6M','1Y'].map(t => '<option>'+t+'</option>').join('')}</select>
+          </div>
           <div data-basket></div>
           <div class="hist-tools">
             <span data-total role="status"></span>
@@ -169,6 +191,7 @@
       </div>
       <div class="hist-error" role="alert" hidden></div>`;
     const query = $('input[type=search]'), region = $('select'), list = $('.hist-list'), view = $('.hist-view');
+    const origins = $('[aria-label="Forward origin"]'), term = $('[aria-label="Forward tenor"]');
     const error = message => {
       const node = $('.hist-error');
       node.hidden = !message;
@@ -195,13 +218,18 @@
       return `<button data-add="${esc(m.id)}" aria-pressed="${inBasket}" aria-label="${inBasket ? 'Remove' : 'Add'} ${esc(m.id)} ${inBasket ? 'from' : 'to'} basket">${compact ? (inBasket ? '✓' : '+') : (inBasket ? '✓ Basket' : '+ Basket')}</button>`;
     }
     function hits() {
+      const forwardsOnly = asset === 'Forwards';
+      $('.hist-fwd-filters').hidden = !forwardsOnly;
       const terms = query.value.trim().split(/\s+/).map(tidy);
       const matches = searchable.filter(({meta, terms: tokens}) =>
-        (asset === 'All' || meta.asset_class === asset) && (!region.value || meta.region === region.value) &&
+        (forwardsOnly ? forward(meta) && (!origins.value || meta.id.endsWith('_'+origins.value)) &&
+          (!term.value || meta.id.split('_')[2] === term.value) : asset === 'All' || meta.asset_class === asset) &&
+        (!region.value || meta.region === region.value) &&
         terms.every(t => tokens.includes(t)));
       if (terms[0]) {
         const exact = terms.join('');
-        const priority = ({id, meta}) => id === exact ? 0 : id.startsWith(terms[0]) ? 1 :
+        const priority = ({id, meta}) => id === exact ? 0 : forward(meta) ?
+          (meta.id.endsWith('_B') ? 6 : 5) : id.startsWith(terms[0]) ? 1 :
           tidy(meta.aliases) === exact ? 2 : meta.asset_class === 'FX' && id.includes('usd') ? 3 : 4;
         matches.sort((a, b) => priority(a) - priority(b));
       }
@@ -211,7 +239,7 @@
         const id = esc(m.id), ok = valid(m);
         return `<div class="hist-row" data-selected="${selected?.meta === m}">
           <button data-open="${id}" ${ok ? '' : 'disabled'} aria-label="Chart ${id}">
-            <span><strong>${id}</strong> ${m.name === m.id ? '' : esc(m.name)}</span>
+            <span><strong>${id}</strong> ${forwardTag(m)} ${m.name === m.id ? '' : esc(m.name)}</span>
             <small>${ok ? `since ${esc(m.first.slice(0, 4))} · ${kind(m)} · as of ${esc(m.last)}` : 'Unavailable · ' + esc(m.source)}</small>
             ${ok ? badge(m) : ''}<span class="hist-late">${warning(m)}</span>
           </button>
@@ -246,7 +274,7 @@
       const {from, to} = basketBounds();
       panel.innerHTML = `<div class="hist-tools"><b>Basket · ${basket.size}</b>
         <button data-workbook ${busy ? 'disabled' : ''}>${busy ? 'Preparing…' : 'Excel workbook'}</button></div>
-        <div class="hist-picks">${[...basket].map(id => `<button data-remove="${esc(id)}" aria-label="Remove ${esc(id)}">${esc(id)} ×</button>`).join('')}</div>
+        <div class="hist-picks">${[...basket].map(id => `<button data-remove="${esc(id)}" aria-label="Remove ${esc(id)}">${esc(id)} ${forwardTag(byId.get(id))} ×</button>`).join('')}</div>
         <small>${esc(from)} – ${esc(to)} · ${preset || 'Custom'}</small>`;
     }
     function toggleBasket(id) {
@@ -298,7 +326,7 @@
       const vol = x.vol == null ? '—' : x.vol.toFixed(2) + x.unit;
       return `<dl class="hist-summary">
         <div><dt>Change</dt><dd class="${x.move > 0 ? 'pos' : x.move < 0 ? 'neg' : ''}">${change}</dd></div>
-        <div title="Sample standard deviation of daily log returns or basis point changes, annualised at 252 sessions"><dt>Vol · ann.</dt><dd>${vol}</dd></div>
+        <div title="Annualised standard deviation at 252 sessions, using log returns, yield changes in bp or forward-point changes in pips"><dt>Vol · ann.</dt><dd>${vol}</dd></div>
         <div title="Percentage of all closes at or below the selected range’s final close"><dt>Percentile</dt><dd>${x.rank.toFixed(1)}%</dd></div>
         <div><dt>High</dt><dd>${num(x.high)} <small>${esc(x.highDay)}</small></dd></div>
         <div><dt>Low</dt><dd>${num(x.low)} <small>${esc(x.lowDay)}</small></dd></div>
@@ -309,8 +337,10 @@
       const end = rows.length - page * pageSize;
       const part = rows.slice(Math.max(0, end - pageSize), end).reverse();
       const pages = Math.ceil(rows.length / pageSize);
-      const body = part.map(i => `<tr><td>${esc(data.d[i])}</td>${['o', 'h', 'l', 'c'].map(k =>
-        `<td title="${esc(data[k][i] ?? '')}">${num(data[k][i])}</td>`).join('')}</tr>`).join('');
+      const fields = forward(meta) ? ['c','spot','forward','differential'] : ['o','h','l','c'];
+      const headings = forward(meta) ? ['Pips','Spot','Outright','Diff. % p.a.'] : ['Open','High','Low','Close'];
+      const body = part.map(i => `<tr><td>${esc(data.d[i])}</td>${fields.map(k =>
+        `<td title="${esc(data[k][i] ?? '')}">${k === 'differential' && data[k][i] != null ? data[k][i].toFixed(4) : num(data[k][i])}</td>`).join('')}</tr>`).join('');
       $('[data-bars]').innerHTML = `
         <div class="hist-tools">
           <span>${rows.length.toLocaleString('en-US')} bars · ${esc(meta.unit)}</span>
@@ -322,7 +352,7 @@
           </div>
         </div>
         <div class="hist-scroll">
-          <table><thead><tr><th>Date</th><th>Open</th><th>High</th><th>Low</th><th>Close</th></tr></thead>
+          <table data-fwd="${forward(meta)}"><thead><tr><th>Date</th>${headings.map(h => '<th>'+h+'</th>').join('')}</tr></thead>
           <tbody>${body}</tbody></table>
         </div>`;
     }
@@ -404,6 +434,7 @@
           ${badge(m)}<span class="hist-late">${warning(m)}</span>
           ${provenance(m)}
         </div>
+        ${forward(m) ? `<div class="hist-fwd-note">${forwardTag(m)} <span>Diff. = annualised implied yield differential.</span></div>` : ''}
         ${splice ? `<div class="hist-note">close only before ${esc(splice)}</div>` : ''}
         <details class="hist-meta">
           <summary>Source notes · ${esc(m.unit)}${dates.length ? ' · ' + dates.length + ' rolls' : ''}</summary>
@@ -411,11 +442,12 @@
           ${m.source_note ? `<p><b>${esc(m.source)}</b> · ${esc(m.source_note)}</p>` : ''}
           ${m.prefix_last && m.prefix_note ? `<p><b>${esc(m.prefix)}</b> · ${esc(m.prefix_note)}</p>` : ''}
           ${m.second_source_note ? `<p><b>${esc(m.second)}</b> · ${esc(m.second_source_note)}</p>` : ''}
+          ${forward(m) ? `<p>${esc(data.method)}</p>` : ''}
           ${m.convention ? `<p>${esc(m.convention)}</p>` : ''}
           ${m.roll_note ? `<p>${esc(m.roll_note)}</p>` : ''}
           ${dates.length ? `<p class="hist-rolls">Roll dates · ${esc(dates.join(', '))}</p>` : ''}
           <p>${esc(m.licence)}</p>
-          <p>High and low include closes on days without a range. Vol uses 252 sessions and daily log returns or yield changes in bp. Percentile compares the final close with all historical closes.</p>
+          <p>High and low include closes on days without a range. Vol uses 252 sessions and daily log returns, yield changes in bp or forward-point changes in pips. Percentile compares the final close with all historical closes.</p>
         </details>
         <div class="hist-tenors">${tenors.map(t => `<button data-range="${t}">${t}</button>`).join('')}</div>
         <div class="hist-dates">${['from', 'to'].map(key => `
@@ -477,7 +509,7 @@
     };
     host.onchange = e => {
       const input = e.target;
-      if (input === region) filter();
+      if (input === region || input === origins || input === term) filter();
       else if (input.hasAttribute('data-from')) changeDate('from', input.value);
       else if (input.hasAttribute('data-to')) changeDate('to', input.value);
       else if (input.matches('.hist-pages select')) { page = Number(input.value); table(); }

@@ -106,18 +106,26 @@
 
   function selected({meta,data,from,to,lagText}) {
     if (!meta.id || meta.id !== data.id) throw Error('Mismatched series.');
+    const forward = meta.id.startsWith('FWD_');
+    if (forward && (meta.sub_class !== 'TRADED' || !/_[TBO]$/.test(meta.id) ||
+        !data.method || !data.forward || !data.differential)) throw Error('Invalid forward export.');
     const rows = [];
     for (let i=0; i<data.d.length; i++) {
       const day = data.d[i];
       if (from && day < from) continue;
       if (to && day > to) break;
       const values = [data.o[i],data.h[i],data.l[i],data.c[i]];
+      if (forward) values.push(data.spot[i],data.forward[i],data.differential[i]);
       if (!Number.isFinite(values[3]) || values.some(x => x !== null && !Number.isFinite(x))) {
         throw Error('Invalid observation for ' + meta.id);
       }
       rows.push([day,...values]);
     }
     const headers = ['Date',...['Open','High','Low','Close'].map(k => k + ' (' + meta.unit + ')')];
+    if (forward) {
+      headers[4] = 'Points (pips)';
+      headers.push('Spot (price)','Outright (price)','Implied yield diff. (% p.a.)');
+    }
     const lag = lagText ?? (meta.stale ? 'stale by ' + meta.stale + ' days' : '');
     const warning = meta.status === 'mismatch' ? 'source mismatch' : meta.status === 'failed' ? 'update failed' : '';
     const prefix = meta.bar_type === 'close' ? (meta.prefix || 'Prior source') : 'Close only';
@@ -125,14 +133,14 @@
     const primary = meta.primary_first || (meta.prefix_last ? '' : data.d[0]);
     const earlier = meta.prefix_last ? data.d[0] + ' – ' + meta.prefix_last : 'Unused';
     const notes = [
-      join(meta.id,meta.name),
+      join(meta.id,meta.name,forward && meta.sub_class),
       join(meta.source,meta.symbol,primary && primary + ' – ' + last,meta.source_note),
       meta.source_url || 'Unavailable',
       meta.prefix ? join(meta.prefix,earlier,meta.prefix_note) : 'None',
       meta.prefix_url || 'None',
       meta.second ? join(meta.second,meta.checked ? 'Checked' : 'Unchecked',meta.second_source_note) : 'None',
       meta.second_source_url || 'None',
-      meta.convention || 'None',
+      join(meta.convention,forward && data.method),
       meta.unit, meta.splice ? prefix + ' before ' + meta.splice : 'None', meta.roll_note || 'None',
       join(last,lag,warning)
     ];
@@ -142,7 +150,7 @@
   function sheet(headers,notes,rows,aligned) {
     const cols = headers.map((_,i) => column(i+1)), end = cols.at(-1);
     const top = labels.length + 1;
-    const width = aligned ? 36 : 19;
+    const width = aligned ? 36 : headers.length > 5 ? 30 : 19;
     // Group the provenance rows for easy collapse. Keeping them outside the
     // frozen pane lets a small screen scroll past long URLs to the data.
     const xml = [`<worksheet xmlns="${BOOK}"><sheetPr><outlinePr summaryBelow="0"/></sheetPr>
@@ -156,7 +164,7 @@
     const inline = (ref,text,style) => `<c r="${ref}" t="inlineStr" s="${style}"><is><t>${escape(text)}</t></is></c>`;
     labels.forEach((label,i) => {
       const values = notes.map(fields => fields[i]);
-      const chars = aligned ? width - 4 : width*4 - 6;
+      const chars = aligned ? width - 4 : width*(cols.length-1) - 6;
       const height = Math.min(300,Math.max(...values.map(v => Math.ceil(v.length/chars))) * 17 + 4);
       xml.push(`<row r="${i+1}" ht="${height}" customHeight="1" outlineLevel="${i ? 1 : 0}">`,inline('A'+(i+1),label,3));
       values.forEach((v,j) => xml.push(inline(cols[j+1]+(i+1),v,4)));
@@ -227,7 +235,7 @@
       const v = String(value).replace(/[\r\n\t]+/g,' ');
       return '"' + (/^\s*[=+@-]/.test(v) ? "'" : '') + v.replace(/"/g,'""') + '"';
     };
-    const details = labels.map((label,i) => [label,notes[i],'','','']);
+    const details = labels.map((label,i) => [label,notes[i],...Array(headers.length-2).fill('')]);
     const header = [...details,headers].map(row => row.map(text).join(',')+'\r\n').join('');
     return new Blob(['\uFEFF',header,rows.map(row => row.join(',')+'\r\n').join('')],{type:'text/csv;charset=utf-8'});
   }
