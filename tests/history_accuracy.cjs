@@ -241,3 +241,38 @@ test('Last full report remains accessible after daily refresh',async t=>{
   assert.match($('[data-coverage]').textContent,/Unusual moves/);
   assert.deepEqual(requests,[null]);
 });
+
+test('FX CSV has both cut distributions for every pair and needs only the signed-in index', async t=>{
+  const close={n:19,carry:1,median:1,p90:2,max:7,before:2,flagged:1,confirmed:1,extension:2.1234,cause:'review_gap'};
+  const open={n:0,carry:0,median:null,p90:null,max:null,before:0,flagged:0,confirmed:0,extension:0,cause:'no_overlap'};
+  const fx_review=Array.from({length:67},(_,i)=>{
+    const code=String.fromCharCode(65+Math.floor(i/26),65+i%26,65);
+    return {pair:code+'BBB',left:code+'USD',right:'USDBBB',base:5,basis:'bid',open,close};
+  });
+  const report={window:'append',counts:{},recent:{},fx:[],recent_fx:[],fx_review};
+  const ids=new Set(fx_review.flatMap(r=>[r.pair,r.left,r.right]));
+  const {$,w,requests}=await setup(t,[...ids].map(id=>({...row(id,audit()),asset_class:'FX',unit:'price'})),report);
+  let file, filename;
+  w.URL.createObjectURL=blob=>{file=blob; return 'blob:local';};
+  w.HTMLAnchorElement.prototype.click=function(){filename=this.download;};
+  const panel=$('.hist-foot details.hist-report');
+  assert.equal($('[data-fx-review]'),null);
+  panel.open=true;
+  panel.dispatchEvent(new w.Event('toggle'));
+  assert.match($('[data-fx-review]').textContent,/67 pairs/);
+  assert.match(panel.textContent,/latest 20 expected sessions/);
+  assert.match(panel.textContent,/3 bp at close or 5 bp at open/);
+  const picker=panel.querySelector('select');
+  picker.value='recent';
+  picker.dispatchEvent(new w.Event('change'));
+  $('[data-fx-review]').click();
+  assert.equal(filename,'History_FX_gaps_20_sessions_'+day(5)+'.csv');
+  const csv=await file.text();
+  const lines=csv.split('\r\n');
+  assert.equal(lines.length,1+67*2);
+  assert.match(lines[0],/Median abs gap.*P90 abs gap.*Max abs gap/);
+  assert.match(lines[1],/"AAABBB","AAAUSD","USDBBB","Dukascopy bid","close","17:00",19,1,1,2,7,5,2,1,2.1234,1,"review_gap"/);
+  assert.match(lines[2],/"open","Previous day 17:00",0,0,,,,5,0,0,0,0,"no_overlap"/);
+  assert.equal($('[data-tab=history]').textContent,'History');
+  assert.deepEqual(requests,[null]);
+});

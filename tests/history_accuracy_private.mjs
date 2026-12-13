@@ -179,3 +179,38 @@ test('Only append reports can retain one dated full summary', () => {
   p.baseline.payload=[];
   assert.throws(()=>validateIndex(pack(doc)),InvalidHistory);
 });
+
+test('FX diagnostics require two listed USD legs and bounded open and close aggregates',()=>{
+  const doc=fixture(), summary=doc.accuracy_report;
+  for (const id of ['USDAAA','AAAUSD','USDBBB','BBBUSD']) {
+    doc.series.push({...doc.series[0],id});
+    doc.total_bytes+=doc.series[0].bytes;
+  }
+  const open={n:18,carry:2,median:1,p90:2,max:7,before:2,flagged:1,confirmed:1,extension:1.2345,cause:'review_gap'};
+  const close={n:0,carry:1,median:null,p90:null,max:null,before:0,flagged:0,confirmed:0,extension:0,cause:'no_overlap'};
+  const row={pair:'AAABBB',left:'AAAUSD',right:'USDBBB',base:5,basis:'bid',open,close};
+  const accept=(rows)=>{summary.fx_review=rows;assert.deepEqual(validateIndex(pack(doc)),doc);};
+  const deny=(rows)=>{summary.fx_review=rows;assert.throws(()=>validateIndex(pack(doc)),InvalidHistory);};
+  accept([]);
+  accept([row]);
+  accept([{...row,left:'USDAAA',right:'BBBUSD',open:{...open,before:1,flagged:0,cause:'recurrent_spread'}}]);
+  const unresolved={...open,flagged:2,confirmed:0,extension:0};
+  accept([{...row,basis:'mixed',base:30,open:{...unresolved,cause:'onshore'}}]);
+  accept([{...row,basis:'hourly',base:12,open:{...unresolved,cause:'alternate_disagrees'}}]);
+  accept([{...row,open:{...open,extension:5},close:{...open,extension:3}}]);
+  for (const rows of [null,{},[null],[row,row],[[row]],['payload']]) deny(rows);
+  for (const change of [{left:'USDBBB'},{right:'AAAUSD'},{pair:'AAACCC'},{pair:'AAAUSD'},
+    {left:'XXXUSD'},{basis:'unknown'},{base:99},{open:null},{prices:[1,2,3]},
+    {close:{...close,median:1}},{base:30},{basis:'mixed'},{basis:'hourly'},
+    {close:{...open,extension:3.0001}},{open:{...unresolved,cause:'mixed_cut'}}]) deny([{...row,...change}]);
+  for (const change of [{median:3},{median:null},{median:[1]},{median:-1},{median:1.00001},{max:1},
+    {carry:3},{n:19},{n:0},{n:1.5},{carry:-1},{before:20},{confirmed:2},{flagged:0},
+    {extension:0},{extension:5.0001},{extension:-1},{extension:1.00001},{cause:'within_band'},
+    {cause:'unapproved'}, {cause:'no_overlap'}, {date:day(1)}, {values:[1,2,3]}]) {
+    deny([{...row,open:{...open,...change}}]);
+  }
+  summary.fx_review=[row];
+  doc.series=doc.series.filter(m=>m.id!=='AAAUSD');
+  doc.total_bytes-=doc.series[0].bytes;
+  assert.throws(()=>validateIndex(pack(doc)),InvalidHistory);
+});
