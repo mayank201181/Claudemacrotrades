@@ -219,7 +219,7 @@
     let asset = 'All', show = 40, slot = 0, selected, page, rows, preset = '1Y', busy = false, exactMatch;
     host.innerHTML = `
       <header class="hist-head"><h1>Market history</h1>
-        <div class="hist-info"><span data-health></span><button data-refresh>Refresh</button></div>
+        <div class="hist-info"><button data-refresh>Refresh</button></div>
       </header>
       <div class="hist-grid">
         <section class="hist-find">
@@ -251,6 +251,7 @@
         </section>
         <section class="hist-view"></section>
       </div>
+      <footer class="hist-foot"><span data-health></span> <span class="hist-note">Stale and failed series are listed last; choose "Needs attention" to see only them.</span></footer>
       <div class="hist-error" role="alert" hidden></div>`;
     const query = $('input[type=search]'), region = $('select'), list = $('.hist-list'), view = $('.hist-view');
     const origins = $('[aria-label="Forward origin"]'), term = $('[aria-label="Forward tenor"]');
