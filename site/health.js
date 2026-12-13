@@ -47,10 +47,8 @@
       b.style.color = behind ? 'var(--bad, #c62828)' : '';
       if (t.tab === 'History') {
         const count = historyCounts(t);
-        if (behind || t.status === 'warn') {
-          b.textContent += behind ? ' · ' + count.label : ' ⚠ ' + count.label;
-          b.style.color = behind ? 'var(--neg)' : 'var(--warn)';
-        }
+        // Owner's ask (13 Dec 2026): series counts never go on the button. The History tab lists stale and
+        // failed series at the bottom of its own page. Only a History job that is itself behind keeps the plain ⚠.
         b.title += (behind ? ' Last count: ' : '') + count.title;
       }
     }
