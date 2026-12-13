@@ -25,6 +25,7 @@ from hybrid import fx_sources, market_sources as market, ny_fx, official_yields,
 from technicals import data, feeds, swap_feed, yield_feed
 from technicals.chart_archive import native_rows, private_dir
 from vol import cboe, source_bars
+from .investing import NoObservations, WindowQueue
 
 DAY = timedelta(days=1)
 H10 = fx_sources.H10 | fx_sources.H10_EXTRA
@@ -40,6 +41,7 @@ class Context:
         self.now = pd.Timestamp.now(tz="UTC")
         self.lock = threading.Lock()
         self.pending = {}
+        self.investing = WindowQueue()
 
     def once(self, key, loader):
         with self.lock:
@@ -139,7 +141,8 @@ def _active_roll(ticker, front, meta, end, now):
     return _switch(front, dated)
 
 
-def _investing(spec, code, start, end):
+def _investing(spec, code, start, end, queue=None):
+    queue = queue or WindowQueue()
     sym = spec["id"]
     if sym in yield_feed.BONDS and int(code) != yield_feed.BONDS[sym][0]:
         raise ValueError("Unexpected benchmark identifier")
@@ -154,7 +157,7 @@ def _investing(spec, code, start, end):
             # end. Thirteen calendar years are below this even at seven
             # observations a week. Never paginate from a truncated tail.
             first = max(start, date(stop.year - 12, 1, 1))
-            chunk = yield_feed._load_window(root, sym, code, first, stop, "refresh", refresh=True)
+            chunk = queue.load(root, sym, code, first, stop)
             if len(chunk) >= 5000:
                 raise ValueError("Investing history window truncated")
             if not chunk:
@@ -358,7 +361,7 @@ def _load(ctx, spec, feed, symbol, start, end, *, warnings=None):
     if feed == "yahoo":
         return _yahoo_daily(symbol, start, end, ctx.now)[0]
     if feed == "investing":
-        return _investing(spec, symbol, start, end)
+        return _investing(spec, symbol, start, end, ctx.investing)
     if feed == "cboe":
         return _cboe(symbol)
     if feed == "fred":
@@ -425,6 +428,8 @@ def fetch(ctx, spec, start, end):
         primary = _load(ctx, spec, feed, ticker, lo, hi, warnings=warnings)
     primary = [r for r in primary if start <= r[0] <= end]
     if not primary:
+        if feed == "investing":
+            raise NoObservations("No eligible primary observations")
         raise ValueError("No eligible primary observations")
     if feed in {"dtcc", "sdr"}:
         warnings.extend(ctx.tape_warnings[feed])
