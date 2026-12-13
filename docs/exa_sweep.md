@@ -84,6 +84,12 @@ list. A thread cannot edit this kind of task, so the sweep was re-created as `tr
 `trig_01SZVyo7MymHk7FFPX6Wd3rx` switched off. The previous prompt is kept in project files as
 `exa_sweep/sweep_prompt_before_12dec2026.txt`.
 
+13 Dec 2026 (owner's yes, thread "Add Opus strengths to Fable Takeaways"): search 15 added for the IEA, OPEC and EIA
+monthly oil outlooks, always an item with each headline forecast and its revision (H when a revision is 0.5 mb/d or
+more). The task was re-created as `trig_01Y1VywRK7xh3vsSSA5yp1S1` with a short loader prompt that reads
+`/mnt/project-files/exa_sweep/sweep_prompt.txt` (keep it identical to `scripts/exa_sweep/sweep_prompt.txt`), so a
+later prompt change is a file edit, not a new task. `trig_01GdJd…` is off; switch it back on if the loader fails.
+
 ## Known limits
 
 - Exa's search tool takes no date filter: recency rests on the query wording and on dropping undated results.
