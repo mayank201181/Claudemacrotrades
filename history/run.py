@@ -4,6 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, date, datetime, timedelta
 import os
 
+from .diagnostics import failure_code, write_summary
 from .engine import blank, freshness, merge, observation, schedule
 from .store import Store, digest, pack, unpack
 
@@ -61,6 +62,7 @@ def refresh(store, specs, provider, mode, run_id, now):
             # overwrite its source identity or leave yesterday's check marked valid.
             item = dict(prior, checked="", status="failed") if prior else blank(spec)
             audit = dict(failure=type(exc).__name__, phase=phase, added=0, revised=0, updated=False)
+            audit["failure_code"] = failure_code(exc)
         return freshness(item, expected, forward), dict(id=key, **audit)
 
     with ThreadPoolExecutor(max_workers=8) as pool:
@@ -74,6 +76,7 @@ def refresh(store, specs, provider, mode, run_id, now):
                    series_updated=sum(r["updated"] for r in results),
                    rows_added=sum(r["added"] for r in results),
                    rows_revised=sum(r["revised"] for r in results), series=results)
+    write_summary(specs, series, results, previous)
     store.transfer(pack(receipt), receipt=run_id)
     if summary["failed"] == len(series):
         raise RuntimeError("No valid primary feeds. Kept the active index.")
