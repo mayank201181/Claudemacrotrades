@@ -377,7 +377,7 @@
     const hasSchedule = hasChecks || index.series.some(m => m.cadence);
     let asset = 'All', show = 40, slot = 0, selected, page, rows, preset = '1Y', busy = false, exactMatch;
     host.innerHTML = `
-      <header class="hist-head"><h1>Market history</h1>
+      <header class="hist-head"><h1>Historical data</h1>
         <div class="hist-info"><button data-refresh>Refresh</button></div>
       </header>
       <div class="hist-grid">

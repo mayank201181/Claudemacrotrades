@@ -398,7 +398,7 @@
       });
     } catch {
       if (!active()) return;
-      el.innerHTML = '<div class="card empty" role="alert">Market history is unavailable. <button>Retry</button></div>';
+      el.innerHTML = '<div class="card empty" role="alert">Historical data is unavailable. <button>Retry</button></div>';
       el.querySelector('button').onclick = renderHistory;
     }
   }
