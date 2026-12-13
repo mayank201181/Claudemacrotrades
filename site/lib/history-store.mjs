@@ -122,11 +122,31 @@ const failureCodes = new Set((
   + 'http_500 http_502 http_503 http_504 http_other timeout network invalid_data blocked cooldown '
   + 'unavailable empty no_prints below_depth resume encode stage other'
 ).split(' '));
+// Date-only custody records are optional on release-aware indices. Exactly
+// one disposition per session avoids contradictory show/hide decisions.
+const reasons = new Set(['level','range','bounds','jump','invalid']);
+const origins = new Set(['chart','bi5','stored','derived']);
+const actions = new Set(['quarantine','verified_bi5','verified_yahoo','verified_cross',
+  'verified_chart','kept_verified']);
+function validateQuarantine(events) {
+  check(Array.isArray(events) && events.length <= 4096);
+  const dates = new Set();
+  for (const row of events) {
+    check(exact(row,['date','reason','action','source']) && day(row.date) && !dates.has(row.date)
+      && reasons.has(row.reason) && origins.has(row.source) && actions.has(row.action));
+    dates.add(row.date);
+  }
+}
 function validateClock(item) {
   const {cadence,raw_lag:raw,normal_lag:normal,allowances,next,status,source} = item;
   const reason = Object.hasOwn(item,'failure_code');
   if (reason) check(['blocked','failed','unavailable'].includes(status) && failureCodes.has(item.failure_code));
-  check(exact(item,reason ? [...timedFields,'failure_code'] : timedFields) && ['daily','weekly','monthly','print','archive'].includes(cadence));
+  const keys = reason ? [...timedFields,'failure_code'] : [...timedFields];
+  if (Object.hasOwn(item,'quarantine')) {
+    validateQuarantine(item.quarantine);
+    keys.push('quarantine');
+  }
+  check(exact(item,keys) && ['daily','weekly','monthly','print','archive'].includes(cadence));
   const limit = {print:0,archive:0,daily:2,weekly:8,monthly:source === 'Bank of Italy' ? 40 : 31}[cadence];
   const allowed = n => nat(n) && n <= limit;
   check(nat(raw) && raw <= 100000 && (item.rows || raw === 0) && allowed(normal)
@@ -293,6 +313,12 @@ export function createStore(blob = {get,put,list,del}) {
         if (!item && retiredEmptyBenchmark(prior,updated)) continue;
         if (!item || item.last < prior.last || (prior.rows && prior.first < item.first) || item.rows < prior.rows)
           throw new HistoryConflict();
+        // A rollback or failed fetch must never silently remove a hold.
+        // Resolutions keep the original date with a verified disposition.
+        if (prior.quarantine?.length) {
+          const retained = new Set(item.quarantine?.map(e => e.date));
+          if (prior.quarantine.some(e => !retained.has(e.date))) throw new HistoryConflict();
+        }
         if (prior.rows) keep.add(seriesPath(prior.id,prior.sha256));
       }
     }
@@ -316,6 +342,11 @@ export function createStore(blob = {get,put,list,del}) {
       const current = await read(indexPath);
       if (current) validateIndex(current.bytes);
       return current?.bytes ?? null;
+    },
+    async current(id) {
+      check(isId(id));
+      const active = await read(indexPath);
+      return active && validateIndex(active.bytes).series.find(row => row.id === id);
     },
     async series(id,digest) {
       check(isId(id) && isSha(digest));
