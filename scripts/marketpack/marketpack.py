@@ -2639,7 +2639,7 @@ K_DIRECT = [  # label, country name in the Countries tab, fetcher name
 ]
 K_OLD_DAYS = 45  # a reading older than this is flagged even with no meeting on the calendar
 K_RULES = """K4. HOW TO USE (any digest; written for Gemini Carbon on the owner's ask, 13 Dec 2026)
-1. LEVELS: every level and 1d change comes from section A (markets, contract named), K1 (US curve, 2s10s, real yields), H (Fed cycle) or J (Asia government yields). Print the number, its date and its sign as given there. A change is always against the same series' previous session, never against a figure from another source.
+1. LEVELS: every level and 1d change comes from section A (markets, contract named), K1 (US curve, 2s10s, real yields), H (Fed cycle) or J (Asia government yields). Print the number, its date and its sign as given there. A change is always against the same series' previous session, never against a figure from another source. A K1 line marked STALE is (unverified): do not print it as today's level.
 2. POLICY RATES: from K2 only. A row marked MEETING SINCE, DECISION TODAY or OLD READING is not confirmed: say so, or cite the central bank's own statement.
 3. RELEASES: report a print as out only when K3 lists it OUT or you cite the publisher's own dated release. DUE means pending: no actual, no beat or miss. A prior is never an actual. A release K3 does not list is unknown to this block: treat its number as unverified unless you cite the publisher.
 4. Any number not in A, H, J or K: print its source beside it and the word (unverified).
@@ -2677,8 +2677,29 @@ def treasury_curve(kind):
     return {k: v for k, v in out.items() if k <= NOW.astimezone(NY).date()}
 
 
-def k_curve_lines(nom, real):
-    """nom/real: date -> row. Two latest dates of each; changes in bp against the same file's previous date."""
+def k_expected_ust(now):
+    """The last US session whose Treasury curve should be out: today in New York once it is 18:00 there on a weekday,
+    else the previous weekday."""
+    ny = now.astimezone(NY)
+    d = ny.date()
+    if d.weekday() < 5 and ny.hour >= 18:
+        return d
+    return prev_weekday(d)
+
+
+def k_stale(last, expected):
+    """'' when the curve reaches the expected session, else a flag that makes its numbers unverified."""
+    n = weekdays_between(last, expected)
+    if n <= 0:
+        return ""
+    return (f"STALE by {n} d (last {last.isoformat()}, expected {expected.isoformat()}; holiday or late file): "
+            "treat these as (unverified) and do not print them as today's levels · ")
+
+
+def k_curve_lines(nom, real, expected=None):
+    """nom/real: date -> row. Two latest dates of each; changes in bp against the same file's previous date.
+    Each curve is checked on its own against the expected session; a lagging one is flagged stale."""
+    expected = expected or k_expected_ust(NOW)
     L = []
     if len(nom) >= 2:
         d1, d0 = sorted(nom)[-1], sorted(nom)[-2]
@@ -2690,7 +2711,7 @@ def k_curve_lines(nom, real):
         if all(c in a and c in b for c in ("2YR", "10YR")):
             s1, s0 = (a["10YR"] - a["2YR"]) * 100, (b["10YR"] - b["2YR"]) * 100
             parts.append(f"2s10s {s1:+.0f}bp (prior {s0:+.0f}bp, {s1 - s0:+.0f}bp)")
-        L.append(f"UST nominal, close {d1.isoformat()} vs {d0.isoformat()}: " + " · ".join(parts))
+        L.append(f"UST nominal, close {d1.isoformat()} vs {d0.isoformat()}: " + k_stale(d1, expected) + " · ".join(parts))
     else:
         L.append("UST nominal: Treasury file unavailable")
     if len(real) >= 2:
@@ -2700,10 +2721,10 @@ def k_curve_lines(nom, real):
         for col, name in (("5YR", "5Y real"), ("10YR", "10Y real"), ("30YR", "30Y real")):
             if col in a and col in b:
                 parts.append(f"{name} {a[col]:.2f}% ({(a[col] - b[col]) * 100:+.0f}bp)")
-        if d1 in nom and "10YR" in nom[d1] and "10YR" in a and d0 in nom and "10YR" in nom[d0] and "10YR" in b:
+        if d1 in nom and d0 in nom and "10YR" in nom[d1] and "10YR" in a and d0 in nom and "10YR" in nom[d0] and "10YR" in b:
             be1, be0 = nom[d1]["10YR"] - a["10YR"], nom[d0]["10YR"] - b["10YR"]
             parts.append(f"10Y breakeven {be1:.2f}% ({(be1 - be0) * 100:+.0f}bp)")
-        L.append(f"UST real (TIPS par), close {d1.isoformat()} vs {d0.isoformat()}: " + " · ".join(parts))
+        L.append(f"UST real (TIPS par), close {d1.isoformat()} vs {d0.isoformat()}: " + k_stale(d1, expected) + " · ".join(parts))
     else:
         L.append("UST real: Treasury file unavailable")
     return L

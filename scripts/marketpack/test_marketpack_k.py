@@ -18,15 +18,26 @@ def check(name, cond, detail=""):
 nom = {dt.date(2026, 12, 1): {"2YR": 4.84, "5YR": 4.80, "10YR": 5.06, "30YR": 5.42},
        dt.date(2026, 12, 2): {"2YR": 4.86, "5YR": 4.82, "10YR": 5.07, "30YR": 5.43}}
 real = {dt.date(2026, 12, 1): {"10YR": 2.88}, dt.date(2026, 12, 2): {"10YR": 2.91}}
-L = mp.k_curve_lines(nom, real)
+L = mp.k_curve_lines(nom, real, expected=dt.date(2026, 12, 2))
 check("2s10s sign", "2s10s +21bp (prior +22bp, -1bp)" in L[0], L[0])
 check("10Y change vs same file", "10Y 5.07% (+1bp)" in L[0], L[0])
 check("real yield change", "10Y real 2.91% (+3bp)" in L[1], L[1])
 check("breakeven", "10Y breakeven 2.16% (-2bp)" in L[1], L[1])
 # 5 Dec case: real 10Y fell 2.95 -> 2.90; the editions had +7bp off a stale 2.83
 L = mp.k_curve_lines({dt.date(2026, 12, 3): {"10YR": 5.08}, dt.date(2026, 12, 4): {"10YR": 5.01}},
-                     {dt.date(2026, 12, 3): {"10YR": 2.95}, dt.date(2026, 12, 4): {"10YR": 2.90}})
+                     {dt.date(2026, 12, 3): {"10YR": 2.95}, dt.date(2026, 12, 4): {"10YR": 2.90}}, expected=dt.date(2026, 12, 4))
 check("real yield fall", "10Y real 2.90% (-5bp)" in L[1], L[1])
+check("fresh curve not flagged", "STALE" not in L[0] and "STALE" not in L[1], L)
+# Codex P1 on PR #400: a failed current-month file leaves last month's curve; it must be flagged, each curve on its own
+L = mp.k_curve_lines({dt.date(2026, 11, 27): {"10YR": 4.94}, dt.date(2026, 11, 30): {"10YR": 4.93}},
+                     {dt.date(2026, 12, 10): {"10YR": 2.80}, dt.date(2026, 12, 11): {"10YR": 2.79}}, expected=dt.date(2026, 12, 11))
+check("stale nominal flagged", "STALE by 9 d (last 2026-11-30" in L[0], L[0])
+check("fresh real not flagged", "STALE" not in L[1], L[1])
+check("no breakeven across mismatched dates", "breakeven" not in L[1], L[1])
+check("expected session, Sat SGT morning", mp.k_expected_ust(dt.datetime(2026, 12, 12, 22, 38, tzinfo=dt.timezone.utc)) == dt.date(2026, 12, 11))
+check("expected session, Mon SGT morning", mp.k_expected_ust(dt.datetime(2026, 12, 13, 22, 38, tzinfo=dt.timezone.utc)) == dt.date(2026, 12, 11))
+check("expected session, Tue SGT morning (the Mon file may not be out at 17:38 ET)", mp.k_expected_ust(dt.datetime(2026, 12, 14, 22, 38, tzinfo=dt.timezone.utc)) == dt.date(2026, 12, 11))
+check("expected session, after 18:00 ET", mp.k_expected_ust(dt.datetime(2026, 12, 14, 23, 30, tzinfo=dt.timezone.utc)) == dt.date(2026, 12, 14))
 check("one date only", mp.k_curve_lines({dt.date(2026, 12, 4): {"10YR": 5.0}}, {})[0].endswith("unavailable"))
 
 # last change
