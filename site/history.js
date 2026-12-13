@@ -216,7 +216,7 @@
     const regions = [...new Set(index.series.map(m => m.region).filter(Boolean))].sort();
     const filters = index.series.some(forward) ? [...classes, 'Forwards'] : classes;
     const hasSchedule = index.series.some(m => m.cadence);
-    let asset = 'All', show = 40, slot = 0, selected, page, rows, preset = '1Y', busy = false;
+    let asset = 'All', show = 40, slot = 0, selected, page, rows, preset = '1Y', busy = false, exactMatch;
     host.innerHTML = `
       <header class="hist-head"><h1>Market history</h1>
         <div class="hist-info"><span data-health></span><button data-refresh>Refresh</button></div>
@@ -316,8 +316,9 @@
           (!term.value || meta.id.split('_')[2] === term.value) : asset === 'All' || meta.asset_class === asset) &&
         (!region.value || meta.region === region.value) &&
         terms.every(t => tokens.includes(t)));
-      if (terms[0]) {
-        const exact = terms.join('');
+      const exact = terms.join('');
+      exactMatch = exact && matches.find(entry => entry.id === exact)?.meta;
+      if (exact) {
         const priority = ({id, meta}) => id === exact ? 0 : forward(meta) ?
           (meta.id.endsWith('_B') ? 6 : 5) : id.startsWith(terms[0]) ? 1 :
           tidy(meta.aliases) === exact ? 2 : meta.asset_class === 'FX' && id.includes('usd') ? 3 : 4;
@@ -601,7 +602,12 @@
     query.oninput = filter;
     query.onfocus = () => expand(true);
     query.onkeydown = e => {
-      if (e.key === 'Enter') list.querySelector('[data-open]:not(:disabled)')?.click();
+      // An exact ticker can sit below current aliases, even beyond the first
+      // page. Never open a different instrument when its own file is absent.
+      if (e.key === 'Enter') {
+        if (!exactMatch) list.querySelector('[data-open]:not(:disabled)')?.click();
+        else if (valid(exactMatch)) choose(exactMatch.id,true);
+      }
       if (e.key === 'Escape' && selected) expand(false);
     };
     host.onchange = e => {

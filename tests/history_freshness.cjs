@@ -191,6 +191,11 @@ test('G. Partition before pagination and keep current first through exact search
   const order = ['CURRENT','PRINTED','CHECK',...bottom];
   search('yen');
   assert.deepEqual(ids(),order); // Exact ID is stale, other matches are current.
+  const charts = [];
+  w.MacroDeskHistoryChart = {open:({meta}) => charts.push(meta.id)};
+  $('input[type=search]').dispatchEvent(new w.KeyboardEvent('keydown',{key:'Enter'}));
+  await settle();
+  assert.deepEqual(charts,['YEN']);
   $('[data-class=Rates]').click();
   assert.deepEqual(ids(),order);
   fill('[aria-label=Region]','Test');
