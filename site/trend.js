@@ -176,7 +176,7 @@
       const th = (id, label, tip, cls = '') => `<th class="tl-th ${cls}${tl.sort === id ? ' tl-on' : ''}" data-k="${id}" title="${esc(tip)}">${label}${tl.sort === id ? (tl.dir < 0 ? ' ↓' : ' ↑') : ''}</th>`;
       const body = list.map((x) => {
         const r = x.r, t = byId[r.asset];
-        const tip = `${r.read}. Up = ${r.up_means}. Last bar ${r.last_date}${r.sessions_behind ? ` (${r.sessions_behind} session behind)` : ''}. ${r.source}. MA5−MA35 ${fnum(r.spread_atr, 2)} ATR (flip ±${r.band_atr}). TM1: ${t?.state || 'NA'}.${x.c[2].out.length ? ' Last 3 sessions: ' + x.c[2].out.join('; ') : ''}`;
+        const tip = `${r.read}. Up = ${r.up_means}. Last bar ${r.last_date}${r.sessions_behind ? ` (${r.sessions_behind} session behind)` : ''}. ${r.source}. MA5−MA35 ${fnum(r.spread_atr, 2)} ATR (flip ±${r.band_atr}). TM1 (slow, 2 weeks to 12 months): ${t?.state || 'NA'}.${x.c[2].out.length ? ' Last 3 sessions: ' + x.c[2].out.join('; ') : ''}`;
         const chg = () => `<td class="num tl-chg">${pm(x.c[tl.win - 1])}</td>`;
         return `<tr class="${r.stale ? 'tl-stale' : ''}" title="${esc(tip)}"><td title="${esc(r.asset)}"><b class="tl-name" data-full="${esc(r.asset)}" data-short="${esc(r.asset.replace(/_AAA$/, ''))}">${esc(r.asset.replace(/_AAA$/, ''))}</b>${r.sessions_behind ? '<span class="tr-mark">*</span>' : ''}</td>
           <td>${arr(x.p)}</td>
@@ -323,7 +323,7 @@
       </tbody></table></div>`;
 
       el.innerHTML = toolbar + labelsHtml(d.labels) + `
-        <h2 class="sec" style="margin-top:16px">Trend Monitor TM1 <span style="text-transform:none;letter-spacing:0">(old)</span></h2>
+        <h2 class="sec" style="margin-top:16px">Trend Monitor TM1 <span style="text-transform:none;letter-spacing:0">(old; slow: MA 10/50 to 50/200, 1–12 month momentum, 20–250 day breakouts, so it lags the 5/35 short trend above)</span></h2>
         <div class="card" style="margin-bottom:12px">
           ${missed ? `<div role="alert"><b>Stale run · expected ${expected}. Showing the last available snapshot.</b></div>` : ''}
           ${!states.length || states.length < run.n_assets ? '<div role="alert">Incomplete snapshot</div>' : ''}
@@ -337,7 +337,7 @@
           ${stat('Stale', stale.length, stale.length ? esc(stale.map((r) => r.asset_id + (r.delay ? ' ' + r.delay : '')).slice(0, 4).join(' · ')) : 'no flags in stored run')}
           ${stat('Suspect', susp.length, susp.length ? esc(susp.map((r) => r.asset_id).slice(0, 4).join(', ')) : 'no move over 6 sigma')}
         </div>
-        <h2 class="sec" style="margin-top:16px">State board <span style="text-transform:none;letter-spacing:0">(TM1, old)</span></h2>
+        <h2 class="sec" style="margin-top:16px">State board <span style="text-transform:none;letter-spacing:0">(TM1, old, slow horizon)</span></h2>
         <p class="note" style="margin:0 0 8px">State = the mean of three ensembles (moving-average crosses, time-series momentum, Donchian breakouts) on the log price, or on minus the yield for rates, so "up" for a rate means bonds rallying. On each chip: sessions in the state, the out-of-sample 21-session hit rate for the class and state (NA for neutral), the stretch from the 200-session average in sigmas, and the rv20 percentile of 3 years. Tap a chip for its signals.</p>
         ${board}
         <h2 class="sec" style="margin-top:16px">Events (${esc(String(events.length))})</h2>

@@ -221,7 +221,12 @@ def record(log, s, indices, action, reason):
     log.extend((s, str(idx), action, reason) for idx in indices)
 
 
-def clean(frame, s, log):
+# Farther than this from the median of the prior 61 closes is not a price the pair traded at (RUB's
+# 2022 spike was ~1.8x); seen as Brent-valued USDCNH highs in Dukascopy, Dec 2025 to Jan 2026.
+FX_SANE_BAND = 2.0
+
+
+def clean(frame, s, log, fx=False):
     x = frame[OHLC].copy().apply(pd.to_numeric, errors="coerce")
     x.index = pd.DatetimeIndex(x.index).tz_localize(None).normalize()
     x = x.sort_index(kind="stable")
@@ -241,6 +246,14 @@ def clean(frame, s, log):
         "inconsistent_ohlc",
     )
     remove(x.high.eq(x.low), "zero_range")
+    if fx:
+        # Causal (prior closes only), so cleaning a prefix never depends on later bars.
+        ref = x.close.shift().rolling(61, min_periods=5).median()
+        remove(
+            x[OHLC].gt(ref * FX_SANE_BAND, axis=0).any(axis=1)
+            | x[OHLC].lt(ref / FX_SANE_BAND, axis=0).any(axis=1),
+            "fx_price_outside_2x_prior_61_close_median",
+        )
     remove(x.index.weekday > 4, "weekend")
     if s == "MOVE":
         remove(
@@ -451,7 +464,7 @@ def get(s, root, now, mode):
             )
             d = d[~d.index.duplicated(keep="last")]
         else:
-            d = clean(daily, s, log)
+            d = clean(daily, s, log, fx=cat.startswith("FX"))
         if d.empty:
             raise ValueError(
                 (
