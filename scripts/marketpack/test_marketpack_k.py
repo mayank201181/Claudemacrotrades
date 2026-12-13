@@ -1,0 +1,84 @@
+"""Checks section K (facts block, 13 Dec 2026) of marketpack.py on synthetic inputs: US curve changes against the
+same file's previous date, 2s10s sign, the last policy-rate change, the meeting-since and old-reading flags, the
+publisher-local to SGT conversion of the release calendar and the OUT / DUE split by the build clock.
+Standard library only, no network. Run: python3 -I test_marketpack_k.py"""
+import datetime as dt, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import marketpack as mp
+
+fails = []
+
+
+def check(name, cond, detail=""):
+    if not cond:
+        fails.append(f"{name}: {detail}")
+
+
+# K1: 3 Dec 2026 case. The Gemini editions printed 2s10s -13bp; the Treasury file had about +21bp.
+nom = {dt.date(2026, 12, 1): {"2YR": 4.84, "5YR": 4.80, "10YR": 5.06, "30YR": 5.42},
+       dt.date(2026, 12, 2): {"2YR": 4.86, "5YR": 4.82, "10YR": 5.07, "30YR": 5.43}}
+real = {dt.date(2026, 12, 1): {"10YR": 2.88}, dt.date(2026, 12, 2): {"10YR": 2.91}}
+L = mp.k_curve_lines(nom, real)
+check("2s10s sign", "2s10s +21bp (prior +22bp, -1bp)" in L[0], L[0])
+check("10Y change vs same file", "10Y 5.07% (+1bp)" in L[0], L[0])
+check("real yield change", "10Y real 2.91% (+3bp)" in L[1], L[1])
+check("breakeven", "10Y breakeven 2.16% (-2bp)" in L[1], L[1])
+# 5 Dec case: real 10Y fell 2.95 -> 2.90; the editions had +7bp off a stale 2.83
+L = mp.k_curve_lines({dt.date(2026, 12, 3): {"10YR": 5.08}, dt.date(2026, 12, 4): {"10YR": 5.01}},
+                     {dt.date(2026, 12, 3): {"10YR": 2.95}, dt.date(2026, 12, 4): {"10YR": 2.90}})
+check("real yield fall", "10Y real 2.90% (-5bp)" in L[1], L[1])
+check("one date only", mp.k_curve_lines({dt.date(2026, 12, 4): {"10YR": 5.0}}, {})[0].endswith("unavailable"))
+
+# last change
+check("last change", mp._last_change([("2026-12-08", 4.0), ("2026-12-09", 4.0), ("2026-12-10", 4.25), ("2026-12-11", 4.25)])
+      == (4.25, "2026-12-10", 4.0))
+check("no change in history", mp._last_change([("2026-12-08", 2.5), ("2026-12-09", 2.5)]) == (2.5, "2026-12-08", None))
+check("empty", mp._last_change([]) is None)
+
+# meeting flags: RBI case (BIS reading 19 Oct, meeting 4 Dec)
+meet = mp.k_meetings("country,indicator,release_date\nIndia,policy_rate,2026-12-04\nIndia,policy_rate,2027-02-05\n"
+                     "Japan,policy_rate,2026-12-18\nJapan,cpi_yoy,2026-12-10\n")
+check("meetings parsed", meet == {"India": [dt.date(2026, 12, 4), dt.date(2027, 2, 5)], "Japan": [dt.date(2026, 12, 18)]}, meet)
+f = mp.k_meeting_flag("India", dt.date(2026, 10, 19), meet, dt.date(2026, 12, 13))
+check("meeting since", f.startswith("MEETING SINCE: 2026-12-04"), f)
+check("no flag", mp.k_meeting_flag("Japan", dt.date(2026, 12, 8), meet, dt.date(2026, 12, 13)) == "")
+check("decision today", mp.k_meeting_flag("Japan", dt.date(2026, 12, 15), meet, dt.date(2026, 12, 18)).startswith("DECISION TODAY"))
+check("old reading", mp.k_meeting_flag("Taiwan", dt.date(2024, 3, 22), meet, dt.date(2026, 12, 13)).startswith("OLD READING"))
+
+# release calendar: local time -> SGT, OUT / DUE by the build clock
+csv_text = ("country,indicator,release_date,release_time_local,tz,period_covered,source_url,publisher_event\n"
+            "United States,cpi_yoy,2026-12-10,08:30,America/New_York,November 2026,u,Consumer Price Index\n"
+            "United States,cpi_mom,2026-12-10,08:30,America/New_York,November 2026,u,Consumer Price Index\n"
+            "Australia,real_gdp_qoq,2026-12-02,11:30,Australia/Sydney,September 2026,u,\"National Accounts\"\n"
+            "Canada,cpi_yoy,2026-12-14,,America/Toronto,November 2026,u,Consumer Price Index\n"
+            "Japan,cb_balance_sheet,2026-12-14,08:50,Asia/Tokyo,,u,Bank of Japan Accounts (Every Ten Days)\n"
+            "United Kingdom,cpi_yoy,2026-12-16,07:00,Europe/London,November 2026,u,Consumer price inflation\n")
+rel = mp.k_cal_from_csv(csv_text)
+check("dedupe same release", sum(1 for x in rel if x["c"] == "United States") == 1, rel)
+us = [x for x in rel if x["c"] == "United States"][0]
+check("NY 08:30 is 21:30 SGT", us["when"] == dt.datetime(2026, 12, 10, 21, 30, tzinfo=mp.SGT), us["when"])
+au = [x for x in rel if x["c"] == "Australia"][0]
+check("Sydney 11:30 AEDT is 08:30 SGT", au["when"] == dt.datetime(2026, 12, 2, 8, 30, tzinfo=mp.SGT), au["when"])
+built = dt.datetime(2026, 12, 11, 6, 38, tzinfo=mp.SGT)
+L, n_out, n_due = mp.k_release_lines(rel, built)
+check("CPI out", any(x.startswith("OUT Thu 10 Dec 21:30 SGT · United States · Consumer Price Index") for x in L), L)
+check("old release outside window", not any("Australia" in x for x in L), L)
+check("future beyond 24h not listed", not any("United Kingdom" in x for x in L), L)
+built = dt.datetime(2026, 12, 2, 7, 30, tzinfo=mp.SGT)  # Carbon's usual send: AU GDP still pending
+L, _, _ = mp.k_release_lines(rel, built)
+check("AU GDP due before 08:30 SGT", any(x.startswith("DUE Wed 02 Dec 08:30 SGT · Australia") for x in L), L)
+built = dt.datetime(2026, 12, 14, 6, 38, tzinfo=mp.SGT)
+L, _, _ = mp.k_release_lines(rel, built)
+check("undated today is pending", any(x.startswith("TODAY, time not published · Canada") for x in L), L)
+check("balance-sheet stats counted, not listed", not any("Bank of Japan Accounts" in x for x in L[:-1]) and L[-1].startswith("(1 "), L)
+
+# the Countries snapshot fallback (times already SGT)
+rel2 = mp.k_cal_from_json([{"c": "United States", "d": "2026-12-15", "t": "21:30", "ev": "Producer Price Index", "per": "November 2026"},
+                           {"c": "India", "d": "2026-12-15", "t": "", "ev": "PLFS", "per": ""}])
+check("json SGT time", rel2[0]["when"] == dt.datetime(2026, 12, 15, 21, 30, tzinfo=mp.SGT), rel2)
+check("json no time", rel2[1]["when"] is None, rel2)
+
+if fails:
+    print("FAIL\n" + "\n".join(fails))
+    sys.exit(1)
+print("ok: section K checks passed")
