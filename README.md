@@ -107,9 +107,23 @@ and pooling rules.
 * A second source is for comparison. A difference over 0.10% for FX, 2 bp for yield levels,
   or 0.25% for other prices and volatility indices is reported. Neither a mismatch nor an outage
   authorises substituting another feed. The receipt records overlaps, exceptions and source conventions.
-* A stale count measures missed sessions using the desk holiday calendars and local close rules.
-  The index contains 15 upcoming deadlines to handle a missed job. Sparse series can remain stale.
-  Check the status even when a publisher link works.
+* History shows both raw age and missed publications. Use the desk calendar and local close,
+  deduct the normal publisher lag and flag the first session overdue. Acquisition still requests
+  through the latest close. The private index carries 15 upcoming cutoffs and their allowances.
+  Daily feeds default to T+0. The T+1 list and same-day exceptions are in
+  `history/publication.py`. RBA F2 government yields and the free SONIA series use T+2.
+* SNB Confederation observations arrive monthly, due on the first Swiss banking session through
+  the prior SIX month-end. EIA spot assessments arrive weekly through Tuesday. Check the
+  [EIA release calendar](https://www.eia.gov/petroleum/supply/weekly/schedule.php) for holiday
+  exceptions each year. The explicit Thursday exceptions currently extend through 2027.
+* DTCC volatility estimates, swaps and traded forwards show their last qualifying print.
+  These stay outside the daily stale count. More than 60 sessions without a print is illiquid.
+  Current results come first within each filter. Stale, failed, illiquid and empty series
+  remain visible below them. Detail, chart and download headers explain any missed deadline.
+  The A54 daily and annual depth checks still apply. Missing inputs, access refusals and invalid
+  reports remain failures. A blocked RBNZ B2 download counts as a failed update.
+* Deploy the History reader and index validator supporting release clocks before enabling this
+  writer. The reader accepts the original metadata until a successful publication replaces it.
 
 The browser fetches the index on first activation, one versioned series upon selection and the pinned
 Lightweight Charts module when charting. Session memory is cleared on sign-out. Table and downloads

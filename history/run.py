@@ -7,6 +7,9 @@ import os
 from .diagnostics import failure_code, issue_marker, write_summary
 from .engine import blank, freshness, merge, observation, schedule
 from .store import Store, digest, pack, unpack
+from .blocked import SourceBlocked
+from .feed_tapes import NoPrints
+from .publication import PRINT_SOURCES
 
 FIRST = "1800-01-01"
 
@@ -31,7 +34,10 @@ def refresh(store, specs, provider, mode, run_id, now, *, health=False):
         key = spec["id"]
         expected, forward = calendars[key]
         prior = previous.get(key)
-        prior = prior if prior and prior["rows"] else None
+        # Retained rows need the current calendar even after an outage.
+        prior = dict(prior, calendar=spec["calendar"]) if prior and prior["rows"] else None
+        if prior:
+            prior.pop("failure_code", None)
         phase = "resume"
         try:
             old = store.load(prior) if prior else None
@@ -57,10 +63,26 @@ def refresh(store, specs, provider, mode, run_id, now, *, health=False):
             if audit["updated"]:
                 phase = "stage"
                 store.transfer(payload, id=key, sha=item["sha256"])
+        except NoPrints as exc:
+            # Only verified tapes can report sparse days. Keep any good history
+            # (including historical comparison results) byte-for-byte intact.
+            if phase != "fetch" or spec["source"] not in PRINT_SOURCES:
+                raise
+            shallow = exc.reason == "below_depth"
+            item = dict(prior) if prior else blank(spec)
+            if shallow or not prior:
+                item.update(status="below_depth" if shallow else "no_prints", checked="")
+            elif item["status"] in {"failed", "below_depth"}:
+                item.update(status="ok", checked="")
+            audit = dict(print_status=exc.reason, added=0, revised=0, updated=False)
         except Exception as exc:
             # An outage, rejected bar or storage failure must not truncate a shard,
             # overwrite its source identity or leave yesterday's check marked valid.
+            blocked = (phase == "fetch" and isinstance(exc, SourceBlocked)
+                       and key == "NZON" and exc.code == "http_403")
             item = dict(prior, checked="", status="failed") if prior else blank(spec)
+            if blocked:
+                item["status"] = "blocked"
             audit = dict(failure=type(exc).__name__, phase=phase, added=0, revised=0, updated=False)
             audit["failure_code"] = failure_code(exc)
         return freshness(item, expected, forward), dict(id=key, **audit)

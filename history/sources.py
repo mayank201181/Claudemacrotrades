@@ -341,7 +341,7 @@ def _topix():
     return _closes(values)
 
 
-def _load(ctx, spec, feed, symbol, start, end):
+def _load(ctx, spec, feed, symbol, start, end, *, warnings=None):
     sym = spec["id"]
     scale = 100 if spec["unit"] == "bp" else 1
     if feed in ("duka", "nyhour"):
@@ -382,8 +382,9 @@ def _load(ctx, spec, feed, symbol, start, end):
         values = swap_feed._birs_observations(transport.get_bytes(swap_feed.BIRS_URL, timeout=20))
         return _closes(values)
     if feed in ("sdr", "dtcc"):
+        from .feed_tapes import observations
         key = (symbol, int(spec["tenor"])) if feed == "dtcc" else symbol
-        return _closes(ctx.tapes[feed][key])
+        return _closes(observations(ctx, feed, key, str(start), str(end)))
     if feed == "eia":
         sector = market.ENERGY[sym.removesuffix("_SPOT")][1]
         return _closes(market._eia(symbol, sector, start, end)[0])
@@ -392,7 +393,7 @@ def _load(ctx, spec, feed, symbol, start, end):
         return [[day, *v] for day, v in sorted(rows.items())]
     if feed == "countries":
         from .country_feed import closes
-        return closes({**spec, "symbol": symbol}, str(start), str(end))
+        return closes({**spec, "symbol": symbol}, str(start), str(end), warnings=warnings)
     raise ValueError("Unknown feed")
 
 
@@ -421,7 +422,7 @@ def fetch(ctx, spec, start, end):
         except Exception:
             warnings.append("active_contract_unavailable")
     else:
-        primary = _load(ctx, spec, feed, ticker, lo, hi)
+        primary = _load(ctx, spec, feed, ticker, lo, hi, warnings=warnings)
     primary = [r for r in primary if start <= r[0] <= end]
     if not primary:
         raise ValueError("No eligible primary observations")

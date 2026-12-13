@@ -26,6 +26,7 @@ from scripts.freshness import is_session
 from technicals import sdr_coverage, sdr_prints as a54
 from vol import dtcc
 from . import catalog
+from .feed_tapes import NoPrints, missing_spots
 
 NY = ZoneInfo("America/New_York")
 DAY = timedelta(days=1)
@@ -215,9 +216,10 @@ def _spots(pairs, end):
                     break
             except (ValueError, OSError, KeyError, TypeError, IndexError, RuntimeError):
                 continue
-    if not required.intersection(bars):
+    missing = missing_spots(pairs, bars, end)
+    if len(missing) == len(pairs):
         raise ValueError("Missing hourly spot inputs")
-    return spot_lookup(bars)
+    return spot_lookup(bars), missing
 
 
 def _bar(prints):
@@ -293,12 +295,13 @@ def _daily(pairs, lookup, start, end, acquire):
     """
     result = defaultdict(dict)
     updates, overlap = [], None
+    saw_activity = False
     last = end
     while last >= start:
         first = max(start, last - 13 * DAY)
         reports = [last - i * DAY for i in range(int(overlap is not None), (last-first).days + 2)]
         def documents():
-            nonlocal overlap
+            nonlocal overlap, saw_activity
             yield from updates
             if overlap:
                 yield overlap
@@ -306,6 +309,8 @@ def _daily(pairs, lookup, start, end, acquire):
                     updates.append(dict(overlap, trades=[], roots=[]))
             for day, raw in zip(reports, downloads, strict=True):
                 overlap = _report(raw, day.isoformat(), pairs, lookup)
+                if overlap["roots"] or overlap["updates"]:
+                    saw_activity = True
                 if day > first - DAY and overlap["updates"]:
                     updates.append(dict(overlap, trades=[], roots=[]))
                 yield overlap
@@ -320,6 +325,8 @@ def _daily(pairs, lookup, start, end, acquire):
                     result[key][stamp] = (float(median), median.spot, row["print_count"])
         last = first - DAY
         updates = [doc for doc in updates if doc["date"] <= str(last + 35 * DAY)]
+    if not saw_activity:
+        raise ValueError("Empty DTCC FOREX archive")
     return result
 
 
@@ -337,21 +344,31 @@ def _load(ctx, full):
     end = min(date.fromisoformat(ctx.end), ctx.now.date() - DAY)
     start = end - 728 * DAY if full else date.fromisoformat(ctx.start)
     pairs = {p: set(t.split()) for p, t in CANDIDATES.items()}
-    lookup = _spots(pairs, end)
+    lookup, missing = _spots(pairs, end)
     def acquire(day):
         return dtcc.get_bytes(dtcc.BASE + dtcc.raw_name(str(day)), timeout=30)
-    return _daily(pairs, lookup, start, end, acquire), end
+    daily = _daily(pairs, lookup, start, end, acquire)
+    for pair in missing:
+        for tenor in pairs[pair]:
+            daily[pair, tenor] = None
+    return daily, end
 
 
 def fetch(ctx, spec, start, end):
     full = ctx.full or start < ctx.start
     daily, last = ctx.once(("forward_prints", full), lambda: _load(ctx, full))
+    if str(last) < start:
+        raise ValueError("Forward window not yet reported")
     values = daily.get((spec["symbol"], spec["tenor"]), {})
+    if values is None:
+        raise ValueError("Missing hourly spot inputs for forward")
+    if not values:
+        raise NoPrints()
     if full and not _depth(values, spec["calendar"], last):
-        raise ValueError("DTCC forward print depth below A54 threshold")
+        raise NoPrints("below_depth")
     rows = [[d, None, None, None, values[d][0]] for d in sorted(values)
             if start <= d <= end and is_session(spec["calendar"], date.fromisoformat(d))]
     if not rows:
-        raise ValueError("No eligible forward prints")
+        raise NoPrints()
     return dict(primary=rows, secondary=[], prefix=[], rolls=[], warnings=[],
                 spot={r[0]: values[r[0]][1] for r in rows})

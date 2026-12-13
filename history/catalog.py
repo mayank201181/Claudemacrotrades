@@ -318,8 +318,10 @@ def contracts():
                    aliases="gold" if k=="XAUUSD" else "silver", alt="duka", check=k,
                    conv="Investing spot close vs Dukascopy bid at 17:00 New York")
     for k,(name,_,code,check) in markets.ENERGY.items():
+        # The US release clock is shared. Brent observations observe London holidays.
         yield item(k+"_SPOT", name, "Commodities", "Physical", "Global", "eia", code,
-                   alt="fred", check=check, bar="close", conv="FRED republication · same upstream source")
+                   cal="XLON" if k == "BRENT" else "XFED", alt="fred", check=check,
+                   bar="close", conv="FRED republication · same upstream source")
     yield item("LME_COPPER", "Copper LME cash settlement", "Commodities", "Physical", "Global",
                "copper", "LME_Cu_cash", cal="XLON", bar="close")
     for k,(name,root,check) in FUTURES.items():

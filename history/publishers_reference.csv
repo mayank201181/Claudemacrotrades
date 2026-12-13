@@ -1,10 +1,10 @@
 id,role,feed,code,url,note
-BRENT_SPOT,source,eia,RBRTE,https://www.eia.gov/dnav/pet/hist/RBRTED.htm,EIA daily spot series RBRTE.
+BRENT_SPOT,source,eia,RBRTE,https://www.eia.gov/dnav/pet/hist/RBRTED.htm,EIA RBRTE daily spot assessments. Normally updated on Wednesdays with data through Tuesday.
 BRENT_SPOT,second_source,fred,DCOILBRENTEU,https://fred.stlouisfed.org/series/DCOILBRENTEU,FRED series DCOILBRENTEU.
 LME_COPPER,source,copper,LME_Cu_cash,https://www.westmetall.com/en/markdaten.php?action=table&field=LME_Cu_cash,Select year and the LME Copper Cash-Settlement column.
-NATGAS_SPOT,source,eia,RNGWHHD,https://www.eia.gov/dnav/ng/hist/RNGWHHDD.htm,EIA daily spot series RNGWHHD.
+NATGAS_SPOT,source,eia,RNGWHHD,https://www.eia.gov/dnav/ng/hist/RNGWHHDD.htm,EIA RNGWHHD daily spot assessments. Normally updated on Wednesdays with data through Tuesday.
 NATGAS_SPOT,second_source,fred,DHHNGSP,https://fred.stlouisfed.org/series/DHHNGSP,FRED series DHHNGSP.
-WTI_SPOT,source,eia,RWTC,https://www.eia.gov/dnav/pet/hist/RWTCD.htm,EIA daily spot series RWTC.
+WTI_SPOT,source,eia,RWTC,https://www.eia.gov/dnav/pet/hist/RWTCD.htm,EIA RWTC daily spot assessments. Normally updated on Wednesdays with data through Tuesday.
 WTI_SPOT,second_source,fred,DCOILWTICO,https://fred.stlouisfed.org/series/DCOILWTICO,FRED series DCOILWTICO.
 XAGUSD,second_source,duka,XAGUSD,https://www.dukascopy.com/api/data/get/historical-data-export,"Select XAG/USD, BID and hourly bars. Use the hour ending at 17:00 New York."
 XAUUSD,second_source,duka,XAUUSD,https://www.dukascopy.com/api/data/get/historical-data-export,"Select XAU/USD, BID and hourly bars. Use the hour ending at 17:00 New York."
@@ -243,10 +243,10 @@ CA2Y,prefix,Bank of Canada,Bank of Canada,https://www.bankofcanada.ca/valet/seri
 CA5Y,second_source,countries,CA.yield_5y,https://www.bankofcanada.ca/valet/series/BD.CDN.5YR.DQ.YLD/json,Bank of Canada Valet · BD.CDN.5YR.DQ.YLD.
 CA5Y,prefix,Bank of Canada,Bank of Canada,https://www.bankofcanada.ca/valet/series/BD.CDN.5YR.DQ.YLD/json,Bank of Canada Valet · BD.CDN.5YR.DQ.YLD.
 CAD5YCORRA,source,sdr,CADCORRA,https://pddata.dtcc.com/ppd/cftcdashboard,Cumulative Reports → Rates. Filter 5Y spot-start swaps on CAD CORRA. Desk median.
-CH10Y,second_source,countries,CH.yield_10y,"https://data.snb.ch/api/cube/rendeiduebd/data/csv/en?fromDate=2015-01&dimSel=D0(CHF),D1(2J,10J)","SNB rendeiduebd · filter CHF, maturity 10J."
-CH2Y,second_source,countries,CH.yield_2y,"https://data.snb.ch/api/cube/rendeiduebd/data/csv/en?fromDate=2015-01&dimSel=D0(CHF),D1(2J,10J)","SNB rendeiduebd · filter CHF, maturity 2J."
-CH30Y,second_source,countries,CH.yield_30y,"https://data.snb.ch/api/cube/rendeiduebd/data/csv/en?fromDate=2015-01&dimSel=D0(CHF),D1(2J,5J,10J,30J)","SNB rendeiduebd · filter CHF, maturity 30J."
-CH5Y,second_source,countries,CH.yield_5y,"https://data.snb.ch/api/cube/rendeiduebd/data/csv/en?fromDate=2015-01&dimSel=D0(CHF),D1(2J,5J,10J,30J)","SNB rendeiduebd · filter CHF, maturity 5J."
+CH10Y,second_source,countries,CH.yield_10y,"https://data.snb.ch/api/cube/rendeiduebd/data/csv/en?fromDate=2015-01&dimSel=D0(CHF),D1(2J,10J)","SNB rendeiduebd · daily observations released monthly. Filter CHF, maturity 10J."
+CH2Y,second_source,countries,CH.yield_2y,"https://data.snb.ch/api/cube/rendeiduebd/data/csv/en?fromDate=2015-01&dimSel=D0(CHF),D1(2J,10J)","SNB rendeiduebd · daily observations released monthly. Filter CHF, maturity 2J."
+CH30Y,second_source,countries,CH.yield_30y,"https://data.snb.ch/api/cube/rendeiduebd/data/csv/en?fromDate=2015-01&dimSel=D0(CHF),D1(2J,5J,10J,30J)","SNB rendeiduebd · daily observations released monthly. Filter CHF, maturity 30J."
+CH5Y,second_source,countries,CH.yield_5y,"https://data.snb.ch/api/cube/rendeiduebd/data/csv/en?fromDate=2015-01&dimSel=D0(CHF),D1(2J,5J,10J,30J)","SNB rendeiduebd · daily observations released monthly. Filter CHF, maturity 5J."
 CLP5YICP,source,sdr,CLPICP,https://pddata.dtcc.com/ppd/cftcdashboard,Cumulative Reports → Rates. Filter 5Y spot-start swaps on CLP ICP. Desk median.
 CN10Y,second_source,countries,CN.yield_10y,https://yield.chinabond.com.cn/cbweb-czb-web/czb/moreInfo?locale=en_US&nameType=1,Government curve · select 10Yr.
 CN2Y,second_source,countries,CN.yield_2y,https://yield.chinabond.com.cn/cbweb-czb-web/czb/moreInfo?locale=en_US&nameType=1,Government curve · select 2Yr.
@@ -316,7 +316,7 @@ PLN5YWIBOR6M,source,sdr,PLNWIBOR6M,https://pddata.dtcc.com/ppd/cftcdashboard,Cum
 SE10Y,source,countries,SEGVB10YC,https://www.riksbank.se/en-gb/statistics/interest-rates-and-exchange-rates/retrieving-interest-rates-and-exchange-rates-via-api/series-for-the-api/,Swedish government bonds · find SEGVB10YC.
 SE2Y,source,countries,SEGVB2YC,https://www.riksbank.se/en-gb/statistics/interest-rates-and-exchange-rates/retrieving-interest-rates-and-exchange-rates-via-api/series-for-the-api/,Swedish government bonds · find SEGVB2YC.
 SE5Y,source,countries,SEGVB5YC,https://www.riksbank.se/en-gb/statistics/interest-rates-and-exchange-rates/retrieving-interest-rates-and-exchange-rates-via-api/series-for-the-api/,Swedish government bonds · find SEGVB5YC.
-SELIC,source,countries,BR.overnight_fix,https://dadosabertos.bcb.gov.br/dataset/1178-taxa-de-juros---selic-anualizada-base-252,"BCB SGS 1178 · annualised Selic, 252 business days."
+SELIC,source,countries,BR.overnight_fix,https://dadosabertos.bcb.gov.br/dataset/1178-taxa-de-juros---selic-anualizada-base-252,"BCB SGS 1178 · effective Selic annualised on 252 business days, distinct from the Copom target."
 SG10Y,second_source,countries,SG.yield_10y,https://eservices.mas.gov.sg/Statistics/fdanet/SgsBenchmarkIssuePrices.aspx,"Daily SGS Prices · Benchmarks Closing Levels, 10-Year Yield."
 SG2Y,second_source,countries,SG.yield_2y,https://eservices.mas.gov.sg/Statistics/fdanet/SgsBenchmarkIssuePrices.aspx,"Daily SGS Prices · Benchmarks Closing Levels, 2-Year Yield."
 SG30Y,second_source,countries,SG.yield_30y,https://eservices.mas.gov.sg/Statistics/fdanet/SgsBenchmarkIssuePrices.aspx,"Daily SGS Prices · Benchmarks Closing Levels, 30-Year Yield."
