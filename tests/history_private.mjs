@@ -269,3 +269,14 @@ test('old and new index clocks are validated independently and counts must agree
   assert.throws(() => check({...empty,status:'unavailable'},{total_bytes:0}),InvalidHistory);
   assert.throws(() => check({raw_lag:0}),InvalidHistory);
 });
+
+test('a private failure reason must be a recognised code on a failed update', () => {
+  const {meta,row} = snapshot();
+  const failed = {...row, cadence:'daily', raw_lag:0, normal_lag:0, allowances:[0],
+    status:'failed', failure_code:'http_403'};
+  const bytes = fields => pack({...meta, failed_count:1, series:[{...failed, ...fields}]});
+  assert.equal(validateIndex(bytes({})).series[0].failure_code,'http_403');
+  for (const failure_code of ['provider message', 'http_999', null, ['timeout'], {}, 200])
+    assert.throws(() => validateIndex(bytes({failure_code})), InvalidHistory);
+  assert.throws(() => validateIndex(pack({...meta, series:[{...failed,status:'ok'}]})),InvalidHistory);
+});

@@ -18,6 +18,13 @@
     const start = preset === 'Max' ? first : datesBack(last, periods[preset]);
     return { from: start < first ? first : start, to: last };
   }
+  // Use one description on the hit, detail, chart and download. A current
+  // quote can still disagree with a second source without being overdue.
+  function describe(clock) {
+    const note = [clock.stamp,clock.age,clock.warning].filter(Boolean).join(' · ');
+    const deferred = !!(clock.stale || clock.failed || clock.illiquid || clock.sparse || clock.empty);
+    return {...clock, deferred, note, banner:deferred ? note : ''};
+  }
   // A session may have closed without its publication being due. The server
   // supplies holiday-aware cutoffs and the applicable release lag at each one.
   // Never subtract today's allowance from an earlier, already adjusted lag.
@@ -27,47 +34,46 @@
     const floor = elapsed && elapsed === next.length ? '+' : '';
     const failed = meta.status === 'failed' || meta.status === 'blocked' ||
       (!!meta.cadence && meta.status === 'unavailable');
+    const reason = [meta.source,meta.failure_code].filter(Boolean).join(' ');
+    const failure = ['resume','encode','stage'].includes(meta.failure_code) ?
+      'storage failed (' + meta.failure_code + ')' : 'fetch failed' + (reason ? ' (' + reason + ')' : '');
     const issue = ({
-      failed:'update failed', blocked:'publisher blocked (HTTP 403)', mismatch:'source mismatch',
-      no_prints:'no prints', below_depth:'below print threshold',
-      unavailable:failed ? 'update failed · unavailable' : 'unavailable',
+      failed:failure, blocked:[meta.source,'publisher blocked (HTTP 403)'].filter(Boolean).join(' · '),
+      mismatch:'source mismatch', no_prints:'no prints', below_depth:'below print threshold',
+      unavailable:failed ? failure : 'unavailable',
     })[meta.status] || '';
     const printed = meta.cadence === 'print';
-    const empty = !meta.last;
-    const dormant = empty && ['no_prints','below_depth'].includes(meta.status);
-    if (empty) return {
-      stamp:'', age:'', lagText:'', warning:issue || 'unavailable',
-      stale:false, hidden:dormant, failed, illiquid:false,
-    };
+    const sparse = ['no_prints','below_depth'].includes(meta.status);
+    if (!meta.last) return describe({
+      stamp:failed ? 'no stored observations' : '', age:'', lagText:'', warning:issue || 'unavailable',
+      stale:false, empty:true, sparse, failed, illiquid:false,
+    });
     // During rollout a version-1 index may still have the old session counter.
     if (!Number.isInteger(meta.raw_lag) || !Number.isInteger(meta.normal_lag) || !meta.cadence) {
       const n = (meta.stale || 0) + elapsed;
       const text = n ? 'stale by ' + n + floor + (n === 1 ? ' day' : ' days') : '';
-      return {
+      return describe({
         stamp:'as of ' + meta.last, age:'', lagText:text, warning:[text,issue].filter(Boolean).join(' · '),
-        stale:!!n, hidden:false, failed, illiquid:false,
-      };
+        stale:!!n, sparse, failed, illiquid:false,
+      });
     }
     const raw = meta.raw_lag + elapsed;
     const allowed = elapsed ? meta.allowances?.[elapsed - 1] ?? meta.normal_lag : meta.normal_lag;
     const archive = meta.cadence === 'archive';
-    const overdue = printed || archive ? 0 : Math.max(0, raw - allowed);
+    const overdue = printed ? 0 : Math.max(0, raw - allowed);
     const illiquid = printed && raw > 60;
     const sessions = n => n + floor + (n === 1 && !floor ? ' session' : ' sessions');
     const period = ['weekly','monthly'].includes(meta.cadence) ? meta.cadence + ' · ' : '';
-    const normal = printed || archive ? '' : 'normal T+' + allowed;
+    const normal = printed || archive || overdue ? '' : 'normal T+' + allowed;
     const stamp = (printed ? 'last print ' : archive ? 'archive through ' : 'last ') +
       meta.last + (normal ? ' (' + normal + ')' : '');
-    const age = archive ? '' : period + 'raw lag ' + sessions(raw);
-    const late = overdue ? 'stale by ' + overdue + floor + (overdue === 1 && !floor ? ' day' : ' days') :
+    const age = archive && !overdue ? '' : period + 'raw lag ' + sessions(raw);
+    const late = overdue ? 'stale by ' + sessions(overdue) + ' beyond normal T+' + allowed :
       illiquid ? 'illiquid' : '';
     const warning = [late, issue, floor && 'refresh calendar'].filter(Boolean).join(' · ');
-    // The writer already includes the observation date and generic failed /
-    // mismatch notices. Preserve the additional distinctions on downloads.
-    const lagText = [printed ? 'last print' : archive ? 'archive' : normal, age, late,
-      !['failed','mismatch'].includes(meta.status) && issue].filter(Boolean).join(' · ');
-    return {stamp, age, warning, lagText, overdue, raw, allowed, illiquid,
-      stale:overdue > 0, hidden:illiquid, failed};
+    const lagText = [normal, age, warning].filter(Boolean).join(' · ');
+    return describe({stamp, age, warning, lagText, overdue, raw, allowed, illiquid,
+      stale:overdue > 0, sparse, failed});
   }
   function sampleVol(values) {
     if (values.length < 2 || !values.every(Number.isFinite)) return null;
@@ -232,8 +238,8 @@
           <div class="hist-tools">
             <span data-total role="status"></span>
             <select aria-label="History status" data-status ${hasSchedule ? '' : 'hidden'}>
-              <option value="default">Active</option>
               <option value="all">All series</option>
+              <option value="attention">Needs attention</option>
               <option value="stale">Stale</option>
               <option value="failed">Failed updates</option>
               <option value="illiquid">Illiquid</option>
@@ -255,6 +261,7 @@
       node.textContent = message;
     };
     function clockText(c) {
+      if (c.banner) return `<span class="hist-banner">${esc(c.banner)}</span>`;
       const age = c.age ? ` <span class="hist-age">${esc(c.age)}</span>` : '';
       return esc(c.stamp) + age + (c.warning ? ` <span class="hist-late">${esc(c.warning)}</span>` : '');
     }
@@ -264,37 +271,35 @@
     }
     function freshness() {
       const now = Date.now();
-      let behind = 0, failed = 0, stored = 0, hidden = 0, changed = false;
+      let behind = 0, failed = 0, stored = 0, changed = false;
       for (const m of byId.values()) {
         const c = timing(m,now), prev = clocks.get(m.id);
-        if (prev && (prev.hidden !== c.hidden || prev.stale !== c.stale)) changed = true;
+        if (prev && (prev.illiquid !== c.illiquid || prev.stale !== c.stale)) changed = true;
         clocks.set(m.id,c);
         if (derived.has(m.id)) continue;
         if (c.failed) failed++;
-        if (c.hidden) hidden++;
         if (valid(m)) { stored++; if (c.stale) behind++; }
       }
       const count = $('[data-health]');
-      count.textContent = stored + ' series · ' + behind + ' stale' + (failed ? ' · ' + failed + ' failed' : '');
+      count.textContent = index.series.length + ' series · ' + behind + ' stale' + (failed ? ' · ' + failed + ' failed' : '');
       count.classList.toggle('warn', !!behind || !!failed);
-      count.title = 'Index as of ' + index.asof + ' · ' + (index.series.length - stored) + ' unavailable';
-      status.options[0].textContent = hidden ? 'Active (' + hidden + ' hidden)' : 'Active';
-      status.title = 'Search includes illiquid and never-printed instruments. Failed updates include blocked publishers.';
+      count.title = 'Index as of ' + index.asof + ' · ' + stored + ' with observations';
+      status.title = 'Current series appear first. Failed updates include blocked publishers.';
       if (changed) hits();
       host.querySelectorAll('[data-clock]').forEach(node => {
         node.innerHTML = clockText(clocks.get(node.dataset.clock));
       });
     }
     const kind = m => m.bar_type === 'ohlc' ? 'OHLC' : 'close only';
-    function included(meta, searching) {
+    function included(meta) {
       const clock = clocks.get(meta.id);
       switch (status.value) {
-        case 'all': return true;
+        case 'attention': return clock.deferred;
         case 'failed': return clock.failed;
         case 'stale': return clock.stale;
         case 'illiquid': return clock.illiquid;
-        case 'sparse': return !meta.rows && ['no_prints','below_depth'].includes(meta.status);
-        default: return searching || !clock.hidden;
+        case 'sparse': return clock.sparse;
+        default: return true;
       }
     }
     function addButton(m, compact) {
@@ -305,9 +310,8 @@
       const forwardsOnly = asset === 'Forwards';
       $('.hist-fwd-filters').hidden = !forwardsOnly;
       const terms = query.value.trim().split(/\s+/).map(tidy);
-      const searching = terms.some(Boolean);
       const matches = searchable.filter(({meta, terms: tokens}) =>
-        included(meta, searching) &&
+        included(meta) &&
         (forwardsOnly ? forward(meta) && (!origins.value || meta.id.endsWith('_'+origins.value)) &&
           (!term.value || meta.id.split('_')[2] === term.value) : asset === 'All' || meta.asset_class === asset) &&
         (!region.value || meta.region === region.value) &&
@@ -319,12 +323,18 @@
           tidy(meta.aliases) === exact ? 2 : meta.asset_class === 'FX' && id.includes('usd') ? 3 : 4;
         matches.sort((a, b) => priority(a) - priority(b));
       }
+      // Stable partition before pagination so even an exact match with a
+      // failed update cannot displace a current series on an earlier page.
+      const deferred = entry => clocks.get(entry.meta.id).deferred;
+      matches.sort((a,b) => Number(deferred(a)) - Number(deferred(b)));
       host.querySelectorAll('[data-class]').forEach(b => b.setAttribute('aria-pressed', b.dataset.class === asset));
       $('[data-total]').textContent = matches.length + (matches.length === 1 ? ' match' : ' matches');
-      status.options[0].label = searching ? 'All matches' : status.options[0].textContent;
-      list.innerHTML = matches.slice(0, show).map(({meta: m}) => {
+      list.innerHTML = matches.slice(0, show).map(({meta: m}, i) => {
         const id = esc(m.id), ok = valid(m);
-        return `<div class="hist-row" data-selected="${selected?.meta === m}">
+        const muted = clocks.get(m.id).deferred;
+        const divider = muted && i && !deferred(matches[i-1]) ?
+          '<div class="hist-divider">Needs attention</div>' : '';
+        return `${divider}<div class="hist-row" data-muted="${muted}" data-selected="${selected?.meta === m}">
           <button data-open="${id}" ${ok ? '' : 'disabled'} aria-label="${ok ? 'Chart ' : ''}${id}" aria-describedby="hist-clock-${id}">
             <span><strong>${id}</strong> ${forwardTag(m)} ${m.name === m.id ? '' : esc(m.name)}</span>
             <small>${ok ? `since ${esc(m.first.slice(0, 4))} · ${kind(m)}` : esc(m.source)}</small>

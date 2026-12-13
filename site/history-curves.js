@@ -85,6 +85,8 @@
     const lag = x => (x.meta.raw_lag ?? x.meta.stale ?? 0) + x.data.d.length - 1 - x.lookup.get(last);
     const slowest = required.reduce((a,b) => lag(a) > lag(b) ? a : b);
     const issues = required.map(x => x.meta.status);
+    const status = ['failed','blocked','unavailable','below_depth','mismatch'].find(s => issues.includes(s)) || 'ok';
+    const failureCode = required.find(x => x.meta.status === status)?.meta.failure_code;
     const schedule = {};
     if (required.every(x => Number.isInteger(x.meta.raw_lag) && Number.isInteger(x.meta.normal_lag))) {
       // A curve spread cannot arrive before every constituent is due. An SDR
@@ -107,7 +109,7 @@
         first:d[0], primary_first:d[0], last, rows:d.length, checked:'', second:'', splice:'', prefix:'',
         roll_note:'', ...schedule, next:slowest.meta.next || [],
         stale:schedule.cadence === 'print' ? 0 : Math.max(0,lag(slowest) - (schedule.normal_lag || 0)),
-        status:['failed','blocked','below_depth','mismatch'].find(issue => issues.includes(issue)) || 'ok',
+        status, failure_code:failureCode,
       },
       data:{id,d,c,o:missing,h:missing,l:missing,rolls:[]},
     };
@@ -307,8 +309,10 @@
     const colors = getComputedStyle(document.documentElement).colorScheme === 'dark'
       ? ['#2dd4bf','#60a5fa','#fbbf24','#c4b5fd','#fb7185'] : ['#0f766e','#2563eb','#b45309','#7c3aed','#c02652'];
     const issue = $('[data-issue]');
-    function caution(x) {
-      const clock = window.MacroDeskHistory?.timing?.(x.meta);
+    const banner = document.createElement('div');
+    banner.className = 'hist-banner';
+    banner.setAttribute('role','status');
+    function caution(x,clock) {
       if (!x.data) return x.meta.rows ? 'unavailable · load failed' : clock?.warning || 'unavailable';
       if (clock) return clock.warning;
       const n = (x.meta.stale || 0) + (x.meta.next || []).filter(s => Date.parse(s) <= Date.now()).length;
@@ -317,12 +321,16 @@
     }
     function updateClocks() {
       const warnings = [];
+      const note = window.MacroDeskHistory?.timing?.(meta)?.banner;
+      if (note) {
+        banner.textContent = meta.id + ' · ' + note;
+        if (!banner.parentNode) issue.before(banner);
+      } else banner.remove();
       legs.forEach((leg,i) => {
         const clock = window.MacroDeskHistory?.timing?.(leg.meta);
-        const alert = caution(leg);
-        if (alert) warnings.push(leg.tenor + ' ' + alert);
-        const text = clock ? [clock.stamp,clock.age,clock.warning].filter(Boolean).join(' · ') : leg.meta.last;
-        $('[data-observed="' + i + '"]').textContent = text || 'unavailable';
+        const alert = caution(leg,clock);
+        if (alert && (!note || leg.meta.id !== meta.id || !leg.data)) warnings.push(leg.tenor + ' ' + alert);
+        $('[data-observed="' + i + '"]').textContent = clock?.note || leg.meta.last || 'unavailable';
       });
       issue.textContent = warnings.join(' · ');
     }

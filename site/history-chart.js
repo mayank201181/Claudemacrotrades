@@ -200,15 +200,22 @@
     const find = selector => dialog.querySelector(selector);
     const last = data.d.at(-1), choices = horizon(data.d[0],last);
     const title = find('.tc-heading p'), section = find('section'), status = find('.tc-message');
+    const banner = document.createElement('div');
+    banner.className = 'hist-banner';
+    banner.setAttribute('role','status');
     const logButton = find('[data-log]'), reset = find('[data-reset]');
     find('h2').textContent = meta.name || meta.id;
     function updateTitle() {
       const clock = window.MacroDeskHistory?.timing?.(meta);
       const lag = lagText ?? (meta.stale ? 'stale by ' + meta.stale + (meta.stale === 1 ? ' day' : ' days') : '');
       const failure = meta.status === 'mismatch' ? 'source mismatch' : meta.status === 'failed' ? 'update failed' : '';
-      const labels = clock ? [clock.stamp, clock.age, clock.warning] : ['As of ' + last, lag, failure];
+      if (clock?.banner) {
+        banner.textContent = clock.banner;
+        if (!banner.parentNode) section.before(banner);
+      } else banner.remove();
+      const labels = clock ? [clock.banner ? '' : clock.note] : ['As of ' + last, lag, failure];
       title.textContent = [meta.id, ...labels, data.forward && data.origin].filter(Boolean).join(' · ');
-      const warn = clock ? clock.warning : lag || failure;
+      const warn = clock ? !clock.banner && clock.warning : lag || failure;
       title.style.color = warn ? 'var(--warn)' : data.forward ? 'var(--accent)' : '';
     }
     updateTitle();

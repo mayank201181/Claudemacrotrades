@@ -143,7 +143,7 @@
       meta.second_source_url || 'None',
       join(meta.convention,forward && data.method),
       meta.unit, meta.splice ? prefix + ' before ' + meta.splice : 'None', meta.roll_note || 'None',
-      clock && meta.cadence ? join(clock.stamp,clock.age,clock.warning) : join(last,lag,warning)
+      clock?.note || join(last,lag,warning)
     ];
     return {meta,notes,headers,rows};
   }

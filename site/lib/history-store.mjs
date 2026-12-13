@@ -112,9 +112,16 @@ const timedFields = [...fields,'cadence','raw_lag','normal_lag','allowances'];
 const printFeeds = new Set(['DTCC FX ATM estimate','DTCC SDR 5Y median',
   'DTCC public CFTC Part 43','DTCC CFTC FX forward prints']);
 const statusCodes = ['ok','failed','mismatch','unavailable'];
+const failureCodes = new Set((
+  'http_400 http_401 http_403 http_404 http_408 http_409 http_410 http_425 http_429 http_451 '
+  + 'http_500 http_502 http_503 http_504 http_other timeout network invalid_data blocked cooldown '
+  + 'unavailable empty no_prints below_depth resume encode stage other'
+).split(' '));
 function validateClock(item) {
   const {cadence,raw_lag:raw,normal_lag:normal,allowances,next,status,source} = item;
-  check(exact(item,timedFields) && ['daily','weekly','monthly','print','archive'].includes(cadence));
+  const reason = Object.hasOwn(item,'failure_code');
+  if (reason) check(['blocked','failed','unavailable'].includes(status) && failureCodes.has(item.failure_code));
+  check(exact(item,reason ? [...timedFields,'failure_code'] : timedFields) && ['daily','weekly','monthly','print','archive'].includes(cadence));
   const limit = {print:0,archive:0,daily:2,weekly:8,monthly:31}[cadence];
   const allowed = n => nat(n) && n <= limit;
   check(nat(raw) && raw <= 100000 && (item.rows || raw === 0) && allowed(normal)
@@ -125,7 +132,7 @@ function validateClock(item) {
   check((cadence === 'weekly') === (source === 'EIA'));
   check((cadence === 'monthly') === (source === 'SNB'));
   check(cadence !== 'archive' || (next.length === 0 && /^FWD_[A-Z]{6}_.*_B$/.test(item.id)));
-  check(item.stale === (['print','archive'].includes(cadence) ? 0 : Math.max(0,raw-normal)));
+  check(item.stale === (cadence === 'print' ? 0 : Math.max(0,raw-normal)));
   check(statusCodes.includes(status) || (status === 'blocked' && item.id === 'NZON')
     || (cadence === 'print' && (status === 'below_depth' || (status === 'no_prints' && !item.rows))));
 }
