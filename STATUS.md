@@ -1659,6 +1659,12 @@ a compliance view). Details in `docs/history.md`.
     https://claude.ai/artifact/6BvifgrzR2qnqu2xw8MK96 (private). RECOMMENDATION: keep Carbon. BEFORE stopping the others:
     move Neon's ENTRY PROPOSALS block (the only Gemini trade proposer) into Carbon, and keep Pipeline Neon's
     corr_inputs_latest.json step and the book read by dash-ingest running without its email. OWNER TO DECIDE.
+    13 Dec: owner chose keep all three for now. Same day, independent critique of the ChatGPT/Astra audit (which picked
+    Neon), thread "Challenge Astra's Gemini digest audit", nothing changed: audit's own evidence and the editions show
+    Neon fabricated S&P 500 levels (2-3 Dec, wrong sign 2 Dec), 2s10s sign (3 Dec), RBI base 6.50% (4 Dec); Carbon and
+    Neon share data faults (stale TIPS 5 Dec, unreleased India GDP 28 Nov and ABS profits 30 Nov), Pipeline right on
+    each; Carbon on time by 07:45 every day since 30 Nov. Lean: one = Carbon, two = Carbon + Pipeline Neon; do not port
+    Carbon to the Pipeline repo, give it a facts block from the market pack instead (Gemini prompt edit, needs his yes).
 
 58. **Astra round 14, restart prep (12 Dec; owner's "do all the above", thread "Run Astra round on restart prep").**
     Pasted ~20:50 SGT into GPT-6.3 Astra Ultra (prompts in project files `astra_tasks/`): A59 the 73 A57 high/medium
