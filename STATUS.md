@@ -1695,7 +1695,8 @@ a compliance view). Details in `docs/history.md`.
     repos, so its plugin and AGENTS.md never run here. Astra's own read agreed. Held its A62/A65/A66/A67 (A62 = the
     ensemble-p idea parked behind R23). Owner's yes 13 Dec 08:20 SGT to one study: `astra_tasks/A63_fx_vrp_and_expression.md`
     (data feasibility and prior research first; which yardstick for the Vol tab predicts net straddle returns; expression
-    table by IV tercile). Written, not pasted. Expected zip astra_A63_fx_vrp_expression.zip.
+    table by IV tercile). Pasted 13 Dec ~08:25 SGT (new chat, GPT-6.3 Astra Ultra, hash verified):
+    https://chatgpt.com/c/6b1de55c-e3cc-83ec-9588-97fdaac44e4b . Verify the zip astra_A63_fx_vrp_expression.zip when it lands.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
