@@ -83,7 +83,9 @@ def annotate(item, expected, forward):
         while not is_session(calendar, session):
             session += DAY
         future.append(allowance(calendar, session, cadence, ordinary))
-    overdue = 0 if cadence in {"print", "archive"} else max(0, age - normal)
+    # Archives cannot age beyond their scheduled end, but a truncated
+    # archive still misses its final fixing. Only verified prints are sparse.
+    overdue = 0 if cadence == "print" else max(0, age - normal)
     item.update(expected=expected, next=forward, raw_lag=age, normal_lag=normal,
                 cadence=cadence, allowances=future, stale=overdue)
     return item

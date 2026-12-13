@@ -118,7 +118,8 @@ and pooling rules.
   exceptions each year. The explicit Thursday exceptions currently extend through 2027.
 * DTCC volatility estimates, swaps and traded forwards show their last qualifying print.
   These stay outside the daily stale count. More than 60 sessions without a print is illiquid.
-  Search or the status filter reveals these and any instruments with no eligible prints.
+  Current results come first within each filter. Stale, failed, illiquid and empty series
+  remain visible below them. Detail, chart and download headers explain any missed deadline.
   The A54 daily and annual depth checks still apply. Missing inputs, access refusals and invalid
   reports remain failures. A blocked RBNZ B2 download counts as a failed update.
 * Deploy the History reader and index validator supporting release clocks before enabling this

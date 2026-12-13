@@ -35,6 +35,8 @@ def refresh(store, specs, provider, mode, run_id, now):
         prior = previous.get(key)
         # Retained rows need the current calendar even after an outage.
         prior = dict(prior, calendar=spec["calendar"]) if prior and prior["rows"] else None
+        if prior:
+            prior.pop("failure_code", None)
         phase = "resume"
         try:
             old = store.load(prior) if prior else None

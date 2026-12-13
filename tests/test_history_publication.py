@@ -49,6 +49,7 @@ def test_same_day_and_delayed_releases_stay_separate():
         assert grade(key, "2026-12-10")["stale"] == 1
     archive = grade("FWD_GBPUSD_3M_B", "2021-06-30")
     assert archive["cadence"] == "archive" and archive["next"] == [] and archive["stale"] == 0
+    assert grade("FWD_GBPUSD_3M_B", "2021-06-29")["stale"] == 1
     assert policy({"source":"unknown"}) == ("daily", 0)
 
 
