@@ -194,6 +194,52 @@ files are protected during cleanup, with a two-day grace period for other versio
 billable storage including old files and receipts against [Vercel usage](https://vercel.com/docs/vercel-blob/usage-and-pricing).
 Review the routes, then the readers, then the workflow. Verify the first receipt before exposing the tab.
 
+### History accuracy
+
+Deploy the accuracy-aware reader and validator first. Open the private History footer for counts
+by check and the ten largest absolute FX close gaps. The check record on each instrument gives
+the window, sessions tested, skips, failures, worst signed breach and date. The ticker, chart and
+download headers surface unresolved issues. Accuracy is separate from publication lag and job health.
+Only counts with fixed check and publisher names go to the Actions summary.
+
+The writer audits the actual selected files in memory, including valid files retained during an
+outage. It never fixes, fills or excludes a quote. The first audit and every backfill cover the
+whole file. Appends include all new observations and recheck at least the previous 20 rows and
+20 venue sessions, with older context for rolling bands. This leaves the ten-session revision
+boundary intact. The separate last-20 report ends at the scheduled close for each venue.
+A publisher outage or a missing overlap earns no pass. The private index keeps earlier unresolved
+breaches separately so that a clean tail cannot erase them. The private receipt contains the
+complete list of material gaps and the run's counts and FX ranking. The footer preserves the last
+full counts and ranking across appends to the same catalogue. To identify a possible suspect FX
+leg, require the other venue's triangle to close, two same-cut quotes to agree within 10 bp and
+the remaining quote to diverge by more than both 10 bp and the cross's allowance.
+
+| Test | Trigger and interpretation |
+| --- | --- |
+| FX | Compare the direct open and close against the corresponding two dollar legs at the New York roll on the same session. Allow 5 bp for G10, 30 bp for onshore or NDF exposure and 12 bp otherwise, plus half a pip on each quote for rounding. A JPY pip is 0.01. No leg extrema are combined. Earlier noon or reference fixes are excluded. |
+| Identities | Require both same-day inputs. Computed crosses and duplicate prices allow 1e-8 bp of arithmetic noise. Inverses allow half a pip per quote. Rate identities and equivalent tenors allow 0.01 bp after unit conversion. Aliases for related instruments alone never establish equivalence. |
+| Integrity | Require ordered unique venue dates and valid candle bounds. Allow signed rates, points and eligible energy prices. A scale factor of 99 to 101 in either direction suggests a unit error. A native candle span over 10% of the absolute open in FX or 30% otherwise catches extreme wicks even if the close recovers. Skip roll sessions for this range test. |
+| Jumps | Compare the move with the prior 60 one-session moves, with at least 20 for the rolling test. Flag deviations beyond eight scaled median absolute deviations or the fixed limit. The rolling threshold has a one-quote noise floor. Fixed limits are 5% FX, 15% price, 50% volatility, 50 bp yield or 100 pips forward. An observed roll is labelled separately. |
+| Confirmation | Match date, cut, units and instrument. Allow 10 bp for FX venue spreads, 2 bp on yields, 2 pips on points and 0.25% elsewhere. To confirm a jump require both endpoints, agreement within twice the quote tolerance, the same direction and at least half the move. Missing evidence is unconfirmed. |
+| Fresh reread | Stratify by asset class and shuffle using seed 20261213 and the business date. Aim for 20 comparable latest closes within 40 draws. Only floating-point tolerance of 1e-10 is allowed. Fresh public requests use a closed list of routes, bounded reads and no credentials. |
+| Rates | Allow 15 bp for a cash benchmark versus its corresponding official tenor because fixing and remaining maturity can differ. Skip incompatible fitted zeros. Flag a missing internal node or an excursion over 50 bp outside both immediate neighbours. Test swap spreads per market, family and tenor with a 30 bp minimum band. |
+| Traded forwards | Use matched single-payment or zero OIS inputs at the exact tenor for an internal parity test only. Compare annualised basis in bp with a 10 bp minimum band. No calculated forward levels enter History. Skip bucketed maturities and missing inputs. Check sign beyond 50 bp annualised carry when basis cannot explain it. Check increasing absolute points across the same provider's carry tenors. |
+| Futures | Compare like units for Brent, WTI, gas, gold and silver, excluding known rolls. Use a 100 bp minimum basis band for storage and delivery differences. Skip unverified grades. |
+| ETFs | Match consecutive return endpoints against the tracked index. Flag a gap over 50 bp or a 60-session correlation below 0.90. Only verified same-listing, same-currency distributions on the ex-date can explain a gap. Skip unmatched benchmarks. |
+| Volatility | Require 0.01 to 150 annualised vol points, a broad scale check. Same-date and tenor triangles must imply correlation in [−1, 1] within 1e-12. Sparse prints may be asynchronous. |
+| Coverage | Recount rows, endpoints and missing session runs. Reconcile the prior gap count on unchanged shards. List runs longer than the longest scheduled closure on the venue calendar. Print-driven series have no daily availability requirement. |
+
+Basis and swap bands use the preceding 252 common observations, require 60, and take the larger
+of the stated floor and six scaled median absolute deviations around the median. The scale factor
+1.4826 gives a normal-equivalent dispersion estimate. Generous widths limit sensitivity to market
+regimes, settlement conventions and single bad observations. A flag calls for source review.
+
+Supplemental references include Nasdaq, TWSE, China Securities Index, Nikkei Indexes, FRED,
+the New York Fed, Federal Reserve H.15 and US Treasury. Check professional use, automated access
+and redistribution terms before expanding access. Some have short or rolling publication windows.
+A republication checks transcription but cannot independently verify the publisher's own input.
+Run the offline regression suite with `python -m pytest --import-mode=importlib tests/test_history_accuracy*.py`.
+
 ### Reuse and permissions
 
 Keep the data private. Verify automated access, professional use, retention and export rights before
