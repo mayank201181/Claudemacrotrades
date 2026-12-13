@@ -3,7 +3,7 @@ from datetime import UTC, datetime
 from urllib.error import HTTPError
 
 from history import run
-from history.extensions import universe
+from history.catalog import universe
 from history.store import unpack
 
 

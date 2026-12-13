@@ -14,6 +14,13 @@ PUBLISHERS = {
     "Bank Negara Malaysia": "bnm",
     "Bank of Canada": "boc",
     "Bank of England": "boe",
+    "Bank of Italy": "bdi",
+    "Bank Negara Malaysia · traded MGS": "bnm",
+    "HKGB Closing Reference Pricings": "hkgb",
+    "Taipei Exchange (TPEx)": "tpex",
+    "Yahoo Finance Japan": "yahoo_japan",
+    "China Securities Index": "csi",
+    "No active feed": "source_blocked",
     "Bank of England via FRED": "fred",
     "Bank of Thailand": "bot",
     "Bundesbank": "bundesbank",
@@ -111,7 +118,7 @@ def render_summary(specs, series, results):
     """Use the same post-cadence stale flag as Desk Health. Counts can overlap."""
     totals, prints = defaultdict(Counter), defaultdict(Counter)
     failures, fx = Counter(), Counter()
-    investing = defaultdict(Counter)
+    investing, migrated = defaultdict(Counter), defaultdict(Counter)
     for spec, row, audit in zip(specs, series, results, strict=True):
         source = _publisher(spec)
         stats = totals[source]
@@ -120,6 +127,17 @@ def render_summary(specs, series, results):
         stats["total"] += 1
         stats["raw_lagged"] += _positive(raw)
         stats["stale"] += _positive(row.get("stale"))
+        if spec.get("legacy_symbol"):
+            counts = migrated[source]
+            counts["aliases"] += bool(spec.get("retired_id"))
+            counts["direct"] += not spec.get("retired_id") and status != "source_blocked"
+            counts["excluded"] += status == "source_blocked"
+            counts["failed"] += "failure" in audit
+            counts["checked"] += _positive(audit.get("overlap"))
+            counts["mismatch"] += _positive(audit.get("mismatches"))
+            counts["spliced"] += bool(row.get("prefix_last"))
+        if status == "source_blocked":
+            stats["blocked"] += 1
         if "failure" in audit:
             stats["failed"] += 1
             # A Blob read/write error must not look like an HTTP block on the feed.
@@ -165,6 +183,9 @@ def render_summary(specs, series, results):
     if investing:
         lines.extend(["", "### Investing primary series", "",
                       *_table(investing, "total passed failed")])
+    if migrated:
+        lines.extend(["", "### Former Investing series", "",
+                      *_table(migrated, "aliases direct excluded failed checked mismatch spliced")])
     if prints:
         lines.extend(["", "### Print series", "",
                       *_table(prints, "last_print illiquid no_prints below_depth")])

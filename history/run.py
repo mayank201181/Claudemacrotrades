@@ -10,6 +10,7 @@ from .store import Store, digest, pack, unpack
 from .blocked import SourceBlocked
 from .feed_tapes import NoPrints
 from .publication import PRINT_SOURCES
+from .replacements import reconcile
 
 FIRST = "1800-01-01"
 
@@ -18,9 +19,7 @@ def refresh(store, specs, provider, mode, run_id, now, *, health=False):
     raw = store.transfer()
     index = unpack(raw) if raw else {"series": []}
     previous = {s["id"]: s for s in index["series"]}
-    symbols = {s["id"] for s in specs}
-    if not symbols or len(symbols) != len(specs) or not previous.keys() <= symbols:
-        raise ValueError("Refuse to drop or duplicate a series")
+    reconcile(specs, previous)
     asof = schedule("FX", True, now)[0]
     if asof < index.get("asof", ""):
         raise ValueError("Out-of-order run")
@@ -33,6 +32,10 @@ def refresh(store, specs, provider, mode, run_id, now, *, health=False):
     def process(spec):
         key = spec["id"]
         expected, forward = calendars[key]
+        if spec.get("feed") == "source_blocked":
+            item = dict(blank(spec), status="source_blocked")
+            return freshness(item, expected, forward), dict(
+                id=key, excluded="source_blocked", added=0, revised=0, updated=False)
         prior = previous.get(key)
         # Retained rows need the current calendar even after an outage.
         prior = dict(prior, calendar=spec["calendar"]) if prior and prior["rows"] else None
@@ -53,6 +56,9 @@ def refresh(store, specs, provider, mode, run_id, now, *, health=False):
             lower = FIRST if full or not old else min(start, old["d"][-10:][0])
             if spec.get("discontinued"):
                 lower = min(lower, expected)
+            if full and spec.get("hk_reference") and prior and not prior.get("prefix_last"):
+                # Verify the join against the first stored ADB close, not just today's snapshot.
+                spec = dict(spec, hk_boundary=(old["d"][0], old["c"][0]))
             batch = provider.fetch(ctx, spec, lower, expected)
             phase = "merge"
             item, data, audit = merge(spec, old, batch, expected, full, prior)
@@ -85,6 +91,12 @@ def refresh(store, specs, provider, mode, run_id, now, *, health=False):
                 item["status"] = "blocked"
             audit = dict(failure=type(exc).__name__, phase=phase, added=0, revised=0, updated=False)
             audit["failure_code"] = failure_code(exc)
+        if spec.get("legacy_symbol"):
+            # A temporary failure of a canonical node must not hide a newly
+            # retired ticker from search or change its unit or stored data.
+            item.update(aliases=spec["aliases"], source_note=spec["source_note"], name=spec["name"])
+            audit.update(former_source="Investing.com", former_symbol=spec["legacy_symbol"],
+                         former_id=spec.get("retired_id", key), source=spec["source"])
         return freshness(item, expected, forward), dict(id=key, **audit)
 
     with ThreadPoolExecutor(max_workers=8) as pool:
@@ -107,7 +119,8 @@ def refresh(store, specs, provider, mode, run_id, now, *, health=False):
                    rows_revised=sum(r["revised"] for r in results), series=results)
     write_summary(specs, series, results, previous)
     store.transfer(pack(receipt), receipt=run_id)
-    if summary["failed"] == len(series):
+    eligible = sum(s["status"] != "source_blocked" for s in series)
+    if summary["failed"] and summary["failed"] == eligible:
         raise RuntimeError("No valid primary feeds. Kept the active index.")
     store.transfer(pack(latest), previous=digest(raw) if raw else "empty")
     if health:

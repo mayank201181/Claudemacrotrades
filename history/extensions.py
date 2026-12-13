@@ -3,13 +3,13 @@ import re
 from importlib import import_module
 from importlib.util import find_spec
 
-from . import catalog
+from . import catalog, replacements
 
 MODULES = ("curves", "swap_curves", "forwards", "forward_prints")
 
 
 def adapter(name):
-    if name not in MODULES:
+    if name not in MODULES and name not in replacements.ADAPTERS:
         raise ValueError("Unknown History adapter")
     return import_module("." + name, __package__)
 
@@ -29,4 +29,4 @@ def universe():
                 raise ValueError("Ambiguous or untraceable History series")
             seen.add(item["id"])
             rows.append(dict(item, extension=name))
-    return rows
+    return replacements.resolve(rows)

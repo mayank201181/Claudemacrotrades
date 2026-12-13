@@ -349,7 +349,11 @@ def raw_universe():
 
 
 def universe():
-    """Bind each approved URL to the exact adapter and symbol it was checked against."""
+    """Historical identifier and URL registry. Use extensions.universe for acquisition.
+
+    Keep the former provider codes here to verify migrations and provide
+    search aliases. This mapping is not the list of active primary feeds.
+    """
     entries = raw_universe()
     references = {}
     for group in ("markets", "reference"):

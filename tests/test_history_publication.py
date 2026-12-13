@@ -45,7 +45,7 @@ def test_same_day_and_delayed_releases_stay_separate():
         m = grade(key, "2026-12-09")
         assert m["stale"] == 0 and m["raw_lag"] == m["normal_lag"] == 2
         assert grade(key, "2026-12-08")["stale"] == 1
-    for key in ("USDJPY", "US2Y", "IORB", "T10YIE", "US2Y10Y", "FWD_USDJPY_1M_O"):
+    for key in ("USDJPY", "CRV_US_GOV_2Y", "IORB", "T10YIE", "US2Y10Y", "FWD_USDJPY_1M_O"):
         assert grade(key, "2026-12-10")["stale"] == 1
     archive = grade("FWD_GBPUSD_3M_B", "2021-06-30")
     assert archive["cadence"] == "archive" and archive["next"] == [] and archive["stale"] == 0
@@ -87,13 +87,15 @@ def test_snb_month_end_preserves_daily_raw_age_and_six_closure():
 
 
 def test_projected_clocks_match_recomputation_after_a_missed_run():
-    for key in ("WTI_SPOT","BRENT_SPOT","CRV_CH_GOV_2Y","US10Y","USDJPY_IV_1M","CORRA"):
+    for key in ("WTI_SPOT","BRENT_SPOT","CRV_CH_GOV_2Y","CRV_US_GOV_10Y","IT10Y","TW10Y","USDJPY_IV_1M","CORRA"):
         original = grade(key, "2026-11-30")
         for i, instant in enumerate(original["next"], 1):
             recalculated = grade(key, "2026-11-30", datetime.fromisoformat(instant))
             assert recalculated["normal_lag"] == original["allowances"][i-1]
             assert recalculated["raw_lag"] == original["raw_lag"] + i
-    assert sum(policy(r)[0] == "print" for r in registry().values()) == 445
+    print_ids = {r["id"] for r in registry().values() if policy(r)[0] == "print"}
+    tw = {"TW2Y", "TW5Y", "TW10Y", "TW30Y"}
+    assert tw <= print_ids and len(print_ids - tw) == 445
 
 
 @pytest.mark.parametrize("key", ["USDJPY_IV_1M", "MYR5YKLIBOR3M", "CRV_US_SWAP_2Y", "FWD_USDKRW_1Y_T"])

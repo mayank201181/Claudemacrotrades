@@ -131,6 +131,46 @@ keep daily resolution. Charts aggregate after two years to limit mobile drawing 
 bars for Max beyond twenty years. The local export writer supports the fixed workbook layout, including
 an aligned Closes sheet, without a runtime CDN or data upload.
 
+### History sources after the cloud access refusal
+
+The active catalogue is `history.extensions.universe()`. The original identifiers and links
+in `history/catalog.py` also serve as the migration manifest. Run
+`python -m history.check_investing --include-other` for an offline count of the 102 former
+primary slots. The job makes no Investing requests. A local analyst with authorized access
+may opt into secondary comparisons with `A64_LOCAL_INVESTING_COMPARISON=1`. That switch
+has no effect in CI. The old provider can neither supply a primary nor fill a gap.
+
+Deploy the compatible History reader before the writer. The store may retire only the 39
+explicitly mapped, empty government slots when the official tenor retains both search keys.
+A populated vendor history requires separate reconciliation. No vendor observations move.
+Existing official tenors retain their own units, coverage and identity. Search by the
+former ticker or vendor number. A dedicated replacement keeps its ticker and unit.
+
+| Former slots | Primary and convention |
+| --- | --- |
+| 39 existing government tenors | US Treasury par, Japan MoF constant maturity, RBA F2, ChinaBond government YTM, Bank of Canada, Norges Bank, MAS and AsianBondsOnline. These are generic tenors. The table identifies their construction. Changes are in bp. |
+| 4 German, 4 UK and French, 3 Italian | Bundesbank BBSSY current issues, Refinitiv international bond yields via Sveriges Riksbank SWEA, and Bank of Italy BMK0200 MTS benchmarks. SWEA publishes the next Swedish banking day and omits the precise cut. Expect Italy's daily observations in a monthly batch around the 15th of the next month. |
+| 8 Asian benchmarks | HKGB HKD 5Y, three BNM traded MGS closes and four TPEx EBTS tenors. Taiwan uses only dates with trades. Read up to 183 days initially and 35 on append, with one shared workbook per date. Never carry a zero-volume quote. |
+| 7 cash indices | China Securities Index for CSI300, Yahoo Japan for TOPIX and Yahoo Finance for FTXIN9, HSTECH, KOSPI200, PSEI and SET. Snapshots can begin with a single close and accrue on subsequent runs. |
+| 2 spot metals | Dukascopy XAUUSD and XAGUSD BID, last active quote in the hour ending at 17:00 New York. Close only. |
+
+The remaining 35 instruments have no approved equivalent. They stay searchable below other
+results with the exclusion reason and former link. They have no shard, retry or daily failure
+charge. A temporary failure on an active route still counts. A fitted spot curve, an individual security or a futures contract with a different roll
+cannot stand in for a missing benchmark.
+
+Check the **Former Investing series** table in the next authorized History job summary.
+It exposes only per-source counts for aliases, direct routes, exclusions, failures, checks,
+mismatches and earlier-source segments. The receipt holds detailed provenance and partial
+archive warnings. Use the 2 bp yield and 0.25% cash-index tolerances. Germany's midday
+reference can differ from SWEA, and BNM's indicative yields can differ from actual trades.
+Retain those discrepancies. Hong Kong 10Y can extend left with HKGB only after verifying
+the join against ADB, including the original stored boundary, and the preceding session.
+The US H.15 comparison is a republication of the Treasury series. TOPIX and each metals
+archive have a six-minute collection budget to protect the daily refresh. Short histories
+and upstream gaps remain visible in coverage. Confirm commercial use and retention terms
+for CanDeal DNA, Refinitiv, ADB's third-party providers, HKGB, TPEx and each index venue.
+
 ### Private publication
 
 The registry in `history/catalog.py` joins the existing Hybrid, Technicals, Countries and Vol sources

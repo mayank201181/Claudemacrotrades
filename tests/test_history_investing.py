@@ -1,5 +1,7 @@
 """Cold history reads, shared-host outage containment and count-only checks."""
-from datetime import datetime, UTC
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from datetime import UTC, date, datetime, timedelta
 from io import BytesIO
 import json
 import threading
@@ -8,7 +10,7 @@ from urllib.parse import parse_qs, urlsplit
 
 import pytest
 
-from history import check_investing, investing, sources
+from history import catalog, engine, investing, sources
 from hybrid import transport
 
 NOW = datetime(2026, 12, 13, tzinfo=UTC)
@@ -52,12 +54,51 @@ def fake_http(monkeypatch, statuses=(), empty=False):
     return attempts
 
 
+def cohort(include_other=False):
+    groups = {("Rates", "Government"), ("Equities", "Index")}
+    return [s for s in catalog.universe() if s["feed"] == "investing"
+            and (include_other or (s["asset_class"], s["sub_class"]) in groups)]
+
+
+def check(specs, now, full):
+    cutoffs = [engine.observation(s, now)[0] for s in specs]
+    start = "1800-01-01" if full else (date.fromisoformat(max(cutoffs)) - timedelta(days=35)).isoformat()
+    ctx = sources.prepare(specs, start, max(cutoffs), full)
+
+    def run(pair):
+        spec, end = pair
+        try:
+            # Test the optional comparator in isolation with fake_http.
+            observations = sources._investing(spec, spec["symbol"], date.fromisoformat(start),
+                                               date.fromisoformat(end), ctx.investing)
+            if not observations:
+                return "empty"
+            _, data, _ = engine.merge(spec, None, dict(primary=observations), end, full)
+            return "fetched" if data["d"] else "empty"
+        except investing.InvestingBlocked:
+            return "refused"
+        except investing.InvestingCooldown:
+            return "cooldown"
+        except HTTPError as e:
+            return f"http_{e.code}"
+        except OSError:
+            return "network"
+        except (ValueError, TypeError, KeyError):
+            return "invalid"
+        except Exception:
+            return "other"
+
+    with ThreadPoolExecutor(max_workers=8) as workers:
+        result = Counter(workers.map(run, zip(specs, cutoffs)))
+    return {"total": len(specs), "failed": len(specs) - result["fetched"], "fetched": 0, **result}
+
+
 def test_full_after_a_host_outage_recovers_all_primaries(monkeypatch, capsys):
-    specs = check_investing.cohort()
-    assert len(specs) == 98 and len(check_investing.cohort(True)) == 102
+    specs = cohort()
+    assert len(specs) == 98 and len(cohort(True)) == 102
     assert sum(s["sub_class"] == "Government" for s in specs) == 91
     attempts = fake_http(monkeypatch, [503, 503, 503])
-    result = check_investing.check(specs, NOW, True)
+    result = check(specs, NOW, True)
     assert result == dict(total=98, failed=0, fetched=98)
     assert len(attempts) == 2 * len(specs) + 3
     assert capsys.readouterr().out == ""
@@ -65,35 +106,35 @@ def test_full_after_a_host_outage_recovers_all_primaries(monkeypatch, capsys):
 
 def test_backoff_is_honoured_across_workers(monkeypatch):
     attempts = fake_http(monkeypatch, [429, 429, 429])
-    spec = check_investing.cohort()[:1]
-    assert check_investing.check(spec, NOW, False)["fetched"] == 1
+    spec = cohort()[:1]
+    assert check(spec, NOW, False)["fetched"] == 1
     assert attempts[3][0] - attempts[2][0] >= 60
 
 
 def test_host_outage_budget_does_not_override_long_retry_after(monkeypatch):
     attempts = fake_http(monkeypatch)
     transport.SHARED.unavailable[investing.HOST] = 3600
-    result = check_investing.check(check_investing.cohort()[:4], NOW, False)
+    result = check(cohort()[:4], NOW, False)
     assert result["cooldown"] == result["failed"] == 4
     assert not attempts
 
 
 def test_refusal_stops_new_requests_and_discloses_only_counts(monkeypatch, capsys):
     attempts = fake_http(monkeypatch, [401]*4)
-    s = check_investing.cohort()[:1]
+    s = cohort()[:1]
     queue = investing.WindowQueue()
     with pytest.raises(HTTPError):
         sources._investing(s[0], s[0]["symbol"], NOW.date(), NOW.date(), queue)
     with pytest.raises(investing.InvestingBlocked):
         sources._investing(s[0], s[0]["symbol"], NOW.date(), NOW.date(), queue)
     assert len(attempts) == 1
-    assert check_investing.check(s, NOW, False)["http_401"] == 1
+    assert check(s, NOW, False)["http_401"] == 1
     assert capsys.readouterr().out == ""
 
 
 def test_empty_is_not_a_fetch_or_an_instrument_substitution(monkeypatch):
     fake_http(monkeypatch, empty=True)
-    result = check_investing.check(check_investing.cohort()[:1], NOW, True)
+    result = check(cohort()[:1], NOW, True)
     assert result == {"total": 1, "failed": 1, "empty": 1, "fetched": 0}
 
 
