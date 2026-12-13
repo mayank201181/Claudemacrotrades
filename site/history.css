@@ -136,3 +136,15 @@
   .hist-summary dd { font-size: 16px; }
   .hist :is(td,th) { padding: 9px 7px; }
 }
+
+/* Traded forward points. */
+.hist .hist-fwd-filters { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; grid-column: 1 / -1; }
+.hist .hist-fwd-filters[hidden] { display: none; }
+.hist .hist-fwd-tag { display: inline-block; color: var(--accent); font-size: 12px; font-weight: 650; }
+.hist .hist-fwd-note { font-size: 12px; margin-block: 3px; }
+.hist .hist-fwd-note .hist-fwd-tag { margin-right: 4px; }
+.hist .hist-fwd-note > span:last-child { color: var(--muted); }
+.hist .hist-chips:has([data-class="Forwards"]) { flex-wrap: wrap; }
+@media (max-width:440px) {
+  .hist [data-fwd="true"] :is(td,th) { padding-inline: 2px; font-size: 11px; }
+}
