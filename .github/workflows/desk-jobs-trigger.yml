@@ -18,16 +18,18 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
-      - name: Start hybrid, drivers, technicals and trend labels on main (Vol follows Hybrid)
+      - name: Start hybrid, drivers, technicals, trend labels and history on main (Vol follows Hybrid)
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
         run: |
           fail=0
-          for w in hybrid.yml drivers.yml technicals.yml trendlabels.yml; do
+          for w in hybrid.yml drivers.yml technicals.yml trendlabels.yml history.yml; do
+            extra=()
+            if [ "$w" = history.yml ]; then extra=(-f 'inputs[mode]=append'); fi
             ok=0
             for i in 1 2 3 4; do
-              if gh api -X POST "repos/$REPO/actions/workflows/$w/dispatches" -f ref=main; then
+              if gh api -X POST "repos/$REPO/actions/workflows/$w/dispatches" -f ref=main "${extra[@]}"; then
                 echo "$w dispatched"; ok=1; break
               fi
               sleep 20

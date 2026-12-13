@@ -1,5 +1,5 @@
 # Desk health watchdog (owner's ask 13 Dec 2026: the app must be verifiably current every morning).
-# Twice an hour it checks every GitHub-fed tab (Technicals, Hybrid, Vol, Drivers, Countries, CFTC, Trend) against
+# Twice an hour it checks every GitHub-fed tab (Technicals, Hybrid, Vol, Drivers, Countries, CFTC, Trend, History) against
 # the session it should carry, re-runs a job that is behind (at most 3 dispatches per job per Singapore day, never
 # while a run is queued or under 45 minutes old) and publishes health-data/health.json: dates, counts and series
 # ids only, no levels. GitHub's schedules in this repo fire late or not at all at some hours, so the slots are many
@@ -14,7 +14,7 @@ on:
   # Back-up start: the data jobs' own schedules do fire, so a check also follows each of them. Bounded: the check
   # dispatches a job at most 3 times a Singapore day and never while a run is queued or under 45 minutes old.
   workflow_run:
-    workflows: ['countries', 'Hybrid pairs', 'CFTC positioning', 'Technicals', 'Drivers live', 'Trend labels']
+    workflows: ['countries', 'Hybrid pairs', 'CFTC positioning', 'Technicals', 'Drivers live', 'Trend labels', 'History']
     types: [completed]
   push:
     branches: [main]

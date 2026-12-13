@@ -5,7 +5,7 @@
    exactly as they are; lines lagging inside a current tab are labelled by the tab itself. */
 (() => {
   const URL_ = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/health-data/health.json';
-  const KEY = { Technicals: 'technicals', Hybrid: 'hybrid', Vol: 'vol', Drivers: 'drivers', Countries: 'countries', CFTC: 'cftc', Trend: 'trend' };
+  const KEY = { Technicals: 'technicals', Hybrid: 'hybrid', Vol: 'vol', Drivers: 'drivers', Countries: 'countries', CFTC: 'cftc', History: 'history', Trend: 'trend' };
 
   function mark(d) {
     for (const t of d.tabs || []) {
@@ -18,6 +18,14 @@
         ? `Behind: data as of ${t.as_of || 'unknown'}, due ${t.expected || '?'}${t.error ? ` (${t.error})` : ''}.${t.repair ? ' A re-run has been started automatically.' : ''} Checked ${d.checked_sgt} SGT.`
         : '';
       b.style.color = behind ? 'var(--bad, #c62828)' : '';
+      if (t.tab === 'History') {
+        const count = Number.isInteger(t.stale) ? t.stale + ' stale' : 'stale count unavailable';
+        if (behind || t.status === 'warn') {
+          b.textContent += behind ? ' · ' + count : ' ⚠ ' + count;
+          b.style.color = behind ? 'var(--neg)' : 'var(--warn)';
+        }
+        b.title += (behind ? ' Last count: ' : '') + count + (t.failed ? ' · ' + t.failed + ' failed' : '');
+      }
     }
   }
 
