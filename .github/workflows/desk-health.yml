@@ -11,6 +11,11 @@ on:
   # so the schedule was rewritten to make GitHub register it again. Slots stay off the hour.
   schedule:
     - cron: '23,53 * * * *'
+  # Back-up start: the data jobs' own schedules do fire, so a check also follows each of them. Bounded: the check
+  # dispatches a job at most 3 times a Singapore day and never while a run is queued or under 45 minutes old.
+  workflow_run:
+    workflows: ['countries', 'Hybrid pairs', 'CFTC positioning', 'Technicals', 'Drivers live', 'Trend labels']
+    types: [completed]
   push:
     branches: [main]
     paths: ['scripts/desk_health.py', '.github/workflows/desk-health.yml']
