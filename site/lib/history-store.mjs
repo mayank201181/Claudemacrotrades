@@ -205,7 +205,8 @@ export function createStore(blob = {get,put,list,del}) {
     }
     if (!await read(receiptPath(next.run))) throw new HistoryConflict();
     await blob.put(indexPath, bytes, {...options,cacheControlMaxAge:60,
-      ...(current ? {ifMatch:current.etag} : {allowOverwrite:false})});
+      // Vercel Blob refuses an overwrite unless allowOverwrite is set; ifMatch keeps it conditional.
+      ...(current ? {allowOverwrite:true,ifMatch:current.etag} : {allowOverwrite:false})});
     try { await prune(files,keep,sha(bytes)); }
     catch { console.warn('History cleanup deferred'); }
   }

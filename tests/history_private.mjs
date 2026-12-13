@@ -47,7 +47,7 @@ function fixtures() {
       assert.equal(options.access,'private');
       assert.equal(options.addRandomSuffix,false);
       const old = files.get(path);
-      if (old) assert.equal(options.ifMatch,old.etag);
+      if (old) { assert.equal(options.ifMatch,old.etag); assert.equal(options.allowOverwrite,true); }
       else assert.equal(options.allowOverwrite,false);
       files.set(path,{pathname:path,bytes,uploadedAt:new Date(),size:bytes.length,etag:digest(bytes)});
     },
