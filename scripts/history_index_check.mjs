@@ -16,6 +16,42 @@ writeFileSync(join(dir, 'history-store.mjs'), store);
 const {validateIndex} = await import(pathToFileURL(join(dir, 'history-store.mjs')));
 const {validAccuracy, validReport} = await import(pathToFileURL(join(dir, 'history-accuracy.mjs')));
 
+// Why one series' accuracy block fails, as fixed codes and dates only.
+function explain(a) {
+  if (!a || typeof a !== 'object') return ['not_object'];
+  const why = [];
+  const strip = {...a}; delete strip.verdicts;
+  if (!validAccuracy({...strip, checks: {}, prior: {}})) why.push('fields');
+  if (!validAccuracy({...strip, prior: {}})) why.push('checks');
+  if (!validAccuracy({...strip, checks: {}})) why.push('prior');
+  const v = a.verdicts;
+  if (v && Array.isArray(v.groups)) {
+    for (const g of v.groups) {
+      if (!validAccuracy({...strip, checks: {}, prior: {}, verdicts: {since: v.since, groups: [g]}}))
+        why.push('group:' + [g.check, g.verdict, g.reason].join('/'));
+    }
+    const seen = new Map();
+    for (const g of v.groups) for (const d of g.dates || []) {
+      const k = g.check + '@' + d;
+      if (seen.has(k)) why.push('dup:' + k);
+      seen.set(k, 1);
+    }
+    for (const [name, map] of [['checks', a.checks], ['prior', a.prior]])
+      for (const [code, r] of Object.entries(map || {}))
+        if (r?.status === 'fail' && !seen.has(code + '@' + r.date)) why.push('uncovered:' + name + ':' + code + '@' + r.date);
+  } else if (v) why.push('verdicts_shape');
+  return why.slice(0, 12);
+}
+
+if (process.argv[2] === '--bad-accuracy') {
+  // Used by history/run.py before upload: ids whose accuracy block the ingest would refuse.
+  const doc = JSON.parse(gunzipSync(readFileSync(process.argv[3]), {maxOutputLength: 64_000_000}));
+  const bad = doc.series.filter(s => Object.hasOwn(s, 'accuracy') && !validAccuracy(s.accuracy))
+    .map(s => ({id: s.id, why: explain(s.accuracy)}));
+  console.log(JSON.stringify(bad));
+  process.exit(0);
+}
+
 const raw = readFileSync(process.argv[2]);
 const doc = JSON.parse(gunzipSync(raw, {maxOutputLength: 64_000_000}));
 const pack = d => gzipSync(JSON.stringify(d));
@@ -36,9 +72,9 @@ for (const s of doc.series) {
   try { validateIndex(pack({...header, series: [one], total_bytes: one.bytes,
     stale_count: +(one.stale > 0), failed_count: +['blocked','failed','unavailable'].includes(one.status)})); }
   catch (e) { clock.push(s.id + '@' + where(e)); }
-  if (Object.hasOwn(s, 'accuracy') && !validAccuracy(s.accuracy)) acc.push(s.id);
+  if (Object.hasOwn(s, 'accuracy') && !validAccuracy(s.accuracy)) acc.push(s.id + '[' + explain(s.accuracy).join(',') + ']');
 }
 out.push('clock_bad=' + clock.length + ' ' + clock.slice(0, 15).join(' '));
 out.push('accuracy_bad=' + acc.length + ' ' + acc.slice(0, 15).join(' '));
 if (doc.accuracy_report) out.push('report=' + (validReport(doc.accuracy_report, new Set(doc.series.map(s => s.id))) ? 'ok' : 'bad'));
-console.log(out.join(' | ').replace(/[^A-Za-z0-9_:=.@| -]/g, ''));
+console.log(out.join(' | ').replace(/[^A-Za-z0-9_:=.@|,/\[\] -]/g, ''));

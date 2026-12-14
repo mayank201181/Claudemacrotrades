@@ -238,3 +238,15 @@ def test_publish_conflicts_name_ids_and_codes_only():
            dict(id="B", last="2026-12-11", first="2001-01-02", rows=4)]
     assert sorted(publish_conflicts(old, new)) == ["A:quarantine", "B:first", "B:last", "B:rows", "C:missing"]
     assert publish_conflicts(old[:1], [dict(old[0], rows=6, last="2026-12-14")]) == []
+
+
+@pytest.mark.skipif(not __import__("shutil").which("node"), reason="needs node")
+def test_invalid_accuracy_block_is_reset_not_fatal():
+    from history.run import reset_invalid_accuracy
+    good = dict(scope="recent", **{"from": "", "through": ""}, checks={}, prior={}, gaps=0)
+    bad = dict(good, verdicts=dict(since="", groups=[dict(
+        check="jumps", verdict="EXPLAINED", reason="fx_roll", dates=["2026-12-09"])]))
+    latest = dict(series=[dict(id="AAA", accuracy=dict(good)), dict(id="USDCHF", accuracy=bad)])
+    reset = reset_invalid_accuracy(latest)
+    assert reset == [("USDCHF", ["group:jumps/EXPLAINED/fx_roll"])]
+    assert latest["series"][1]["accuracy"] == good and latest["series"][0]["accuracy"] == good

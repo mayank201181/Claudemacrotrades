@@ -40,6 +40,36 @@ def publish_conflicts(old_series, new_series):
     return found
 
 
+def reset_invalid_accuracy(latest):
+    """Ask the ingest's own validator (Node) which accuracy blocks it would refuse,
+    and replace only those with an empty block so one series cannot stop the whole
+    index from publishing. Returns [(id, why codes)]. No-op without Node."""
+    import json
+    import shutil
+    import subprocess
+    import tempfile
+    node = shutil.which("node")
+    script = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                          "scripts", "history_index_check.mjs")
+    if not node or not os.path.exists(script):
+        return []
+    with tempfile.NamedTemporaryFile(suffix=".gz", dir=os.environ.get("RUNNER_TEMP")) as tmp:
+        tmp.write(pack(latest))
+        tmp.flush()
+        done = subprocess.run([node, script, "--bad-accuracy", tmp.name], capture_output=True,
+                              text=True, timeout=300, check=False)
+    if done.returncode:
+        return []
+    bad = json.loads(done.stdout or "[]")
+    ids = {b["id"]: b["why"] for b in bad}
+    for item in latest["series"]:
+        if item["id"] in ids:
+            scope = item["accuracy"].get("scope") if isinstance(item.get("accuracy"), dict) else None
+            item["accuracy"] = {"scope": scope if scope in ("full", "recent") else "recent",
+                                "from": "", "through": "", "checks": {}, "prior": {}, "gaps": 0}
+    return sorted(ids.items())
+
+
 def safe_note(line):
     """Append one public-safe line (ids, codes, counts) for the Actions log."""
     path = os.environ.get("HISTORY_SAFE")
@@ -257,6 +287,13 @@ def refresh(store, specs, provider, mode, run_id, now, *, health=False, remote_c
         latest["accuracy_report"] = {k: report[k] for k in
                                      ("window", "counts", "recent", "fx", "recent_fx", "baseline", "fx_review") if k in report}
         from technicals.chart_archive import json_bytes
+        try:
+            reset = reset_invalid_accuracy(latest)
+        except Exception:  # noqa: BLE001 - the ingest still validates the index
+            reset = []
+        if reset:
+            safe_note("accuracy_reset=%d %s" % (len(reset), " ".join(
+                "%s[%s]" % (key, ",".join(why)) for key, why in reset[:10])))
         if len(json_bytes(latest)) > 12_000_000:
             raise ValueError("Oversize private accuracy report")
         pack(latest)
