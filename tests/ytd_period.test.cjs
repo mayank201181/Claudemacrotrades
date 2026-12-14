@@ -30,6 +30,9 @@ const book = () => ({
     { model: 'fable', pid: 'P08', status: 'closed-target', tclass: 'tactical', opened: '2026-12-31', filled: '2027-01-02', closed: '2027-01-06', result_r: 1.2, entry: 10, stop: 9, target: 11.2 },
     // new in 2027
     { model: 'fable', pid: 'P09', status: 'closed-stop', tclass: 'tactical', opened: '2027-01-04', filled: '2027-01-04', closed: '2027-01-06', result_r: -1, entry: 10, stop: 9, target: 12 },
+    // FX filled 1 Jan 01:00 SGT, before the 31 Dec New York close: the marker wrote a year-end mark, so it is rebased
+    { model: 'fable', pid: 'P11', status: 'open', tclass: 'tactical', opened: '2026-12-31', filled: '2027-01-01 01:00 SGT', entry: 1, stop: 0.99, target: 1.02,
+      meta: { ye2026: { d: '2026-12-31', mark: 1.01, r: 1, basis: 'daily close' } }, live: { as_of: '2027-01-05T03:00:00Z', price: 1.015, r: 1.5 } },
     // pending across the year
     { model: 'fable', pid: 'P10', status: 'pending', tclass: 'tactical', opened: '2026-12-30', entry: 10, stop: 9, target: 12 },
     // the 3-month sleeve, carried
@@ -42,7 +45,8 @@ const book = () => ({
 test('YTD keeps only this year and rebases carried trades on the 31 Dec mark', () => {
   const v = ytdView(book(), '2027-01-06');
   const by = Object.fromEntries(v.trades.map((t) => [t.pid, t]));
-  assert.deepEqual(Object.keys(by).sort(), ['M01', 'P04', 'P05', 'P06', 'P07', 'P08', 'P09', 'P10']);
+  assert.deepEqual(Object.keys(by).sort(), ['M01', 'P04', 'P05', 'P06', 'P07', 'P08', 'P09', 'P10', 'P11']);
+  assert.equal(by.P11.live.r, 0.5);
   assert.equal(by.P04.live.r, 0.5);
   assert.equal(by.P04.live.daily_r, 0.4);
   assert.deepEqual(by.P04.marks.map((m) => [m.d, m.r]), [['2027-01-04', 0.4]]);
@@ -55,7 +59,7 @@ test('YTD keeps only this year and rebases carried trades on the 31 Dec mark', (
   assert.equal(by.P08.result_r, 1.2);
   assert.equal(by.P08.carry, undefined);
   assert.equal(by.M01.live.r, 0.5);
-  assert.equal(v.period.carried, 4);
+  assert.equal(v.period.carried, 5);
   assert.deepEqual(v.tested.map((x) => x.idea), ['new']);
   // ITD values kept, and the input untouched
   assert.equal(by.P05.itd.result_r, -1);
@@ -113,7 +117,7 @@ test('the Trades tab: ITD sums the whole book, YTD the year alone', async () => 
   assert.match(ytd.a, /Realised 2027/);
   assert.match(ytd.a, /\+2\.70R/);
   assert.match(ytd.a, /<div class="v ">5<\/div><div class="s">3 wins/);
-  assert.match(ytd.note, /2027 only · 4 trades carried in from 2026/);
+  assert.match(ytd.note, /2027 only · 5 trades carried in from 2026/);
   assert.match(ytd.note, /no year-end mark: P07/);
   assert.match(ytd.body, /carried from 31 Dec at 103 \(\+1\.50R booked in 2026\)/);
   assert.ok(!/P01|P02|P03/.test(ytd.body));

@@ -35,7 +35,10 @@
       const end = endOf(t);
       if (end && end < B) continue; // ended in an earlier year: that year's P&L
       const fd = d10(t.filled);
-      if (!fd || fd >= B || t.status === 'pending') { trades.push(t); continue; } // a new-year trade: all of it counts
+      // The marker's year-end mark is authoritative: an FX card filled early on 1 Jan SGT, before the 31 Dec New York
+      // close, carries one and is rebased on it (Codex P1 on #468). Without one, the fill date decides.
+      const hasYe = !sim && num(((t.meta || {})[`ye${year - 1}`] || {}).r) != null;
+      if (!hasYe && (!fd || fd >= B || t.status === 'pending')) { trades.push(t); continue; } // a new-year trade: all of it counts
       const c = carryOf(t, year, prevEnd);
       const itd = { result_r: t.result_r, live_r: t.live?.r ?? null, live_daily_r: t.live?.daily_r ?? null };
       if (!c) { unmarked.push(t.pid); trades.push({ ...t, itd, carry: { missing: true } }); continue; }
