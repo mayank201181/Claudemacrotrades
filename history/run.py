@@ -62,6 +62,8 @@ def refresh(store, specs, provider, mode, run_id, now, *, health=False, remote_c
             lower = FIRST if full or not old else min(start, old["d"][-(WINDOW + 1):][0])
             if spec.get("discontinued"):
                 lower = min(lower, expected)
+            if full and prior and key == "TOPIX" and spec["feed"] == "listed":
+                spec = dict(spec, topix_existing=old["d"])
             if full and spec.get("hk_reference") and prior and not prior.get("prefix_last"):
                 # Verify the join against the first stored ADB close, not just today's snapshot.
                 spec = dict(spec, hk_boundary=(old["d"][0], old["c"][0]))

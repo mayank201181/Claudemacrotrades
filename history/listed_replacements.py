@@ -22,6 +22,8 @@ from technicals import feeds
 from . import metal_bid
 from .blocked import SourceBlocked
 from .sources import _raw
+from . import listed_archive
+from scripts.freshness import is_session
 
 DAY = timedelta(days=1)
 JP = "https://finance.yahoo.co.jp/quote/998405.T/history"
@@ -75,7 +77,8 @@ def route(key):
                         second_source_url=_url(symbol), second_source_note=note,
                         convention="CSI cash close vs Yahoo daily exchange quote")
         return dict(feed="listed", source="Yahoo Finance", symbol=symbol, source_url=_url(symbol),
-                    source_note=note, convention="Cash index, raw daily close")
+                    source_note=note, convention="Cash index, raw daily close",
+                    **listed_archive.provenance(key))
     return None
 
 
@@ -92,7 +95,15 @@ def _get(url):
 
 def _cash(key, lo, hi, now):
     symbol, name, venue = CASH[key]
-    result = json.loads(_get(_url(symbol)))["chart"]["result"][0]
+    url = _url(symbol)
+    if key != "CSI300" and hi - lo > 365 * DAY:
+        # range=max silently coarsens some symbols to monthly or annual data.
+        # Request the entire daily window explicitly and still check frequency.
+        begin = datetime.combine(max(lo, date(1970, 1, 1)), datetime.min.time(), UTC)
+        end = datetime.combine(hi + 2 * DAY, datetime.min.time(), UTC)
+        url = (url.split("?")[0] + f"?period1={int(begin.timestamp())}"
+               f"&period2={int(end.timestamp())}&interval=1d")
+    result = json.loads(_get(url))["chart"]["result"][0]
     meta = result["meta"]
     if (meta["symbol"], meta["shortName"], meta["exchangeName"],
             meta["instrumentType"], meta["dataGranularity"]) != (symbol, name, venue, "INDEX", "1d"):
@@ -149,37 +160,58 @@ def _topix_page(url, page):
     return rows, f'aria-label="{page + 1}ページへ"' in html
 
 
-def _topix(lo, hi, warnings):
-    # Public Yahoo Japan pages each contain 20 observations. Ask for
-    # explicit windows because the default table stops after one year.
-    deadline = time.monotonic() + 360
-    rows = {}
+def _topix_windows(lo, hi, existing):
+    # Yahoo Japan's first available cash session is 1991-01-04.
+    # A full retry needs only the ten revisable sessions and uncovered
+    # XJPX dates. A populated but incomplete year must not be skipped.
+    lo = max(lo, date(1991, 1, 1))
+    frozen = {date.fromisoformat(d) for d in existing[:-10]}
     end = hi
     while end >= lo:
-        start = max(lo, end - 364 * DAY)
+        start = max(lo, date(end.year, 1, 1))
+        days = (start + n * DAY for n in range((end - start).days + 1))
+        wanted = {d for d in days if d not in frozen and is_session("XJPX", d)}
+        if wanted:
+            yield min(wanted), max(wanted), wanted
+        end = start - DAY
+
+
+def _topix(lo, hi, warnings, existing=()):
+    # 20 observations per page. At one second between requests the
+    # published 441-page archive cannot fit the ordinary 360s daily budget.
+    started = time.monotonic()
+    deadline = started + 360
+    rows = {}
+    incomplete = False
+    for start, end, wanted in _topix_windows(lo, hi, existing):
         base = f"{JP}?from={start:%Y%m%d}&to={end:%Y%m%d}&timeFrame=d"
         page = 1
         while True:
             if time.monotonic() >= deadline:
                 warnings.append("archive_time_budget")
                 return sorted(rows.values())
-            if rows:
-                transport.SHARED.pause(1)
             try:
+                if rows:
+                    transport.SHARED.pause(1)
                 chunk, more = _topix_page(f"{base}&page={page}", page)
-            except (OSError, SourceBlocked):
+            except (OSError, SourceBlocked, RuntimeError, ValueError):
                 if not rows:
                     raise
                 warnings.append("archive_unavailable")
                 return sorted(rows.values())
-            before = len(rows)
-            rows.update({day: row for day, row in chunk.items() if start <= day <= end})
-            if len(rows) == before:
+            fresh = {d: r for d, r in chunk.items() if start <= d <= end}
+            if not fresh or rows.keys() & fresh.keys():
+                warnings.append("archive_incomplete")
                 return sorted(rows.values())
-            if not more or min(rows) <= start:
+            rows.update(fresh)
+            if hi - lo > 365 * DAY and len(rows) >= 20:
+                deadline = started + 3600
+            if not more or min(fresh) == start:
                 break
             page += 1
-        end = start - DAY
+        incomplete |= not wanted.issubset(rows)
+    if incomplete:
+        warnings.append("archive_incomplete")
     return sorted(rows.values())
 
 
@@ -336,7 +368,7 @@ def fetch(ctx, spec, start, end):
     if not selected or spec["symbol"] != selected["symbol"]:
         raise ValueError("Unverified instrument")
     lo, hi = date.fromisoformat(start), date.fromisoformat(end)
-    secondary, warnings = [], []
+    secondary, warnings, prefix = [], [], []
     if key in METALS:
         # An alternate encoding is not independent corroboration of a
         # quarantined cut. Leave the date out and forward the private event.
@@ -345,7 +377,7 @@ def fetch(ctx, spec, start, end):
         excluded = {event["date"] for event in rejected}
         primary = [row for row in primary if row[0] not in excluded]
     elif key == "TOPIX":
-        primary = _topix(lo, hi, warnings)
+        primary = _topix(lo, hi, warnings, spec.get("topix_existing", ()))
     elif key == "CSI300":
         primary = _csi(lo, hi)
         try:
@@ -358,6 +390,16 @@ def fetch(ctx, spec, start, end):
         primary = _cash(key, lo, hi, ctx.now)
         if len(primary) <= 1:
             warnings.append("short_source_window")
+        if primary and key in listed_archive.ARCHIVES and lo < hi:
+            try:
+                secondary = listed_archive.fetch(_get, key, lo, hi)
+                if not secondary:
+                    warnings.append("no_second_observations")
+                elif lo < date.fromisoformat(primary[0][0]):
+                    prefix = secondary
+            except Exception:
+                # A provider outage cannot substitute for a missing Yahoo close.
+                warnings.append("second_unavailable")
     if not primary:
         raise ValueError("No eligible primary observations")
-    return dict(primary=primary, secondary=secondary, prefix=[], rolls=[], warnings=warnings)
+    return dict(primary=primary, secondary=secondary, prefix=prefix, rolls=[], warnings=warnings)
