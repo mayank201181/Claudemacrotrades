@@ -1885,6 +1885,11 @@ a compliance view). Details in `docs/history.md`.
     backstop task `trig_01G76WS8Qcy4rG71XDzXMo1C` at 09:12 SGT; watchdog moved to 09:02. Same-morning complete editions
     of both books fired 08:10 and 08:18 SGT on 14 Dec. Keep the Drive, project and repo copies of the checker
     identical. Check Tue 15 Dec: both editions carry "Completeness:" with gate PASS, land by 09:00, backstop log row.
+    14 Dec result: Opus complete edition 08:35 SGT, gate PASS; Fable complete edition 08:40 SGT, every step done except
+    late inbox mail after the 06:02 sweep (three newsletters; caught by the gate) plus the R83 footer line it could not
+    know. Gate fix PR #446 (Codex clear, merged): footer labels may carry the spec step number ("Completeness sweep
+    2.2:"), a skip word is judged on its whole clause; 15 tests pass; Drive copy `1_I28qcy0yYEcaj8Gu52ZMOrHs5YaF4Od`
+    (sha256 167501f8...), project and repo copies identical. Backstop switched on after the 14 Dec 09:12 slot.
 73. **Judgment trading: why Fable carded nothing for ten days, and R85 (14 Dec 2026; owner's ask, thread "Explain why
    Fable books so few trades"; his "you decide how you want to go ahead" 08:46 SGT).** Diagnosis: the EV gate is not
    tight (EV > 0 just means p above p0 = stop/(stop+target)); Fable states p by habit at 35-45%, at or below the no-edge
