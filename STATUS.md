@@ -2000,6 +2000,16 @@ a compliance view). Details in `docs/history.md`.
     check). C01 RUNNING since 22:50 SGT 14 Dec, Persistent, chat https://chatgpt.com/local/6b20022c-87e0-83ec-991a-d4862afca08e ;
     FINISHED 23:31 SGT (41 min, about 1 point of the weekly limit): NO EDGE, 0 PASS over 38,676 pre-registered trials, regime conditioning adds nothing; verified by Claude (lock order from git commits, hashes, no private data; cells not recomputed), project files astra_results/VERIFICATION_C01_14dec2026.md. Draft PR #479 (26 MB of derived tables) kept as a record, not merged. Uses only the PUBLIC
     data branches (no share key: its draft PR lands in this public repo). Daily 10:00 Codex trade-ideas idea waits on C01.
+    DAILY CODEX RESEARCH (his ask 14-15 Dec): up to a dozen topics a day, any asset (FX, rates incl. 1Y OIS, equities,
+    commodities, macro), backtests plus scans, databases and bottom-up data nowcasts; Claude picks topics, one coordinating
+    Codex task fans out; gates, 30-point weekly stop and public data unchanged. Routes checked: ChatGPT Scheduled tasks have
+    no environment or Persistent option; "@codex <task>" on a PR gets "create an environment" (known OpenAI bug, PR #484),
+    so Claude launches runs through the built-in browser. Codex cannot reach ONS: public inputs staged on branch
+    `codex-inputs` (OGL files, unmodified). HIS RULE: any PM-worthy finding is posted in the thread with a "seen it" card
+    until he says yes. C02 UK labour + CPI nowcast (`astra_tasks/C02_uk_labour_cpi_nowcast.md`) ran 00:06-00:45 SGT
+    15 Dec, verified (freeze before scoring, hashes match, files only under research/c02), draft PR #489 kept as record:
+    Nov CPI headline 3.87% vs 3.7% calendars (holdout beats basket, DM p 0.007; not robust to BH), labour no edge.
+    CHECK Wed 16 Dec: score C02 against the actual prints.
 
 79. **Deep dive: AMFX-style forward-looking analysis from the desk (14 Dec 2026; owner's ask, thread "Make Fable write
     AMFX-style analysis").** Gap found in the 14 Dec Fable edition: breadth without one argued setup; the week's biggest
