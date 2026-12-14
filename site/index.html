@@ -110,6 +110,13 @@
     </section>
 
     <section id="view-trades" hidden>
+      <div class="toolbar period">
+        <div class="seg" id="periodSeg" aria-label="Period">
+          <button data-p="itd" class="active" title="Every trade since the book began">ITD</button>
+          <button data-p="ytd" title="This year only; a trade carried over from 31 Dec counts from its year-end mark">YTD</button>
+        </div>
+        <span id="periodNote" class="muted small"></span>
+      </div>
       <div id="analytics" class="analytics"></div>
       <div class="toolbar">
         <div class="seg" id="tradeSeg">
@@ -126,6 +133,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
+<script src="ytd.js"></script>
 <script src="lag.js"></script>
 <script src="positioning.js"></script>
 <script src="trend.js"></script>

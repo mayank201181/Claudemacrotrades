@@ -32,7 +32,7 @@
   // History has no sharing mode. Never restore it implicitly, even on the full-dashboard link.
   const lastTab = store('tab');
   const initialTab = qs.get('view') === 'history' ? 'history' : (lastTab === 'history' ? null : lastTab);
-  const state = { tab: (ALL ? null : SCAN ? 'technicals' : SHARE) || initialTab || 'themes', model: store('model') || 'fable', sub: store('sub') || 'entered', tfilter: store('tfilter') || 'all', asof: null, index: null, date: null, trades: {}, open: new Set() };
+  const state = { tab: (ALL ? null : SCAN ? 'technicals' : SHARE) || initialTab || 'themes', model: store('model') || 'fable', sub: store('sub') || 'entered', tfilter: store('tfilter') || 'all', period: store('period') === 'ytd' ? 'ytd' : 'itd', asof: null, index: null, date: null, trades: {}, open: new Set() };
 
   // ---------- helpers ----------
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -640,10 +640,20 @@
     const days = bookDays(full);
     if (state.asof && !days.includes(state.asof)) state.asof = null;
     $('#tradeDate').innerHTML = days.map((d, i) => `<option value="${i ? d : ''}" ${(i ? d : null) === state.asof ? 'selected' : ''}>${dayLabel(d)}${i ? '' : ' · latest'}</option>`).join('');
-    const data = state.asof ? bookAsOf(full, state.asof) : full;
+    const book = state.asof ? bookAsOf(full, state.asof) : full;
+    // YTD (owner's ask, 14 Dec 2026): the year alone, a trade carried over from 31 Dec counting from its year-end mark.
+    const data = state.period === 'ytd' && window.MacroDeskYTD ? window.MacroDeskYTD.ytdView(book, state.asof || sgtToday()) : book;
+    syncPeriod(data);
     renderAnalytics(data);
     if (state.sub === 'entered') renderEntered(data); else renderTested(data);
   }
+  function syncPeriod(data) {
+    document.querySelectorAll('#periodSeg button').forEach((b) => b.classList.toggle('active', b.dataset.p === state.period));
+    const p = data.period;
+    $('#periodNote').innerHTML = !p ? 'inception to date: every trade since the book began'
+      : `year to date: ${p.year} only${p.carried ? ` · ${p.carried} trade${p.carried === 1 ? '' : 's'} carried in from ${p.year - 1}, counted from the 31 Dec mark` : ''}${p.unmarked.length ? ` · <b class="ti-lag">no year-end mark: ${esc(p.unmarked.join(', '))} (full R shown)</b>` : ''}`;
+  }
+  document.querySelectorAll('#periodSeg button').forEach((b) => (b.onclick = () => { state.period = b.dataset.p; store('period', state.period); state.open.clear(); renderTrades(); }));
   $('#tradeDate').onchange = (e) => { state.asof = e.target.value || null; state.open.clear(); renderTrades(); };
 
   // ---------- the book as it stood on a past day (owner's ask, 1 Dec 2026) ----------
@@ -793,7 +803,7 @@
   // (f for a spread, V less cost on a view close), which inherits the 2-dp rounding of the booked result
   // (at most 0.005 × p0fill, about 0.15 point).
   const paidOf = (t) => {
-    const r = n(t.result_r), p0f = p0fillOf(t);
+    const r = n(t.itd ? t.itd.result_r : t.result_r), p0f = p0fillOf(t);
     if (t.live?.paid != null) return n(t.live.paid);
     if (r == null) return null;
     if (!isSpreadCard(t) && /^closed-(touch|expiry)$/.test(t.status || '')) return r > 0 ? 1 : 0;
@@ -836,10 +846,12 @@
     const tw = trades.filter((t) => twinOf(t) && n(twinOf(t).twin_r) != null);
     if (!tw.length) return null;
     // A pair is finished when the card has closed and its twin has touched, settled or closed with it.
-    const done = tw.filter((t) => isClosed(t) && twinDone(t.meta) && n(t.result_r) != null);
+    // The twin is priced from the card's own fill, so it is compared with the card's inception R (also in YTD).
+    const itdR = (t) => n(t.itd ? t.itd.result_r : t.result_r);
+    const done = tw.filter((t) => isClosed(t) && twinDone(t.meta) && itdR(t) != null);
     return {
       n: done.length, running: tw.length - done.length,
-      twin: avg(done, (t) => n(t.meta.twin_r)), card: avg(done, (t) => n(t.result_r)),
+      twin: avg(done, (t) => n(t.meta.twin_r)), card: avg(done, itdR),
     };
   }
   function twinHtml(t) {
@@ -886,7 +898,7 @@
     $('#analytics').innerHTML = [
       staleBanner(data),
       stat('Closed', `${scored.length}`, `${wins} win${wins === 1 ? '' : 's'} · ${missed.length} missed${noRes ? ` · ${noRes} no result, not counted` : ''}`),
-      stat('Realised', fmtR(cum), `sum of closed ${cx ? 'linear ' : ''}trades, 1R each${sizedSum(scored, (t) => t.result_r)}`, cls(cum)),
+      stat(data.period ? `Realised ${data.period.year}` : 'Realised', fmtR(cum), `sum of closed ${cx ? 'linear ' : ''}trades, 1R each${data.period ? ', carried ones from their 31 Dec mark' : ''}${sizedSum(scored, (t) => t.result_r)}`, cls(cum)),
       // The count is every open trade, as the Open chip below counts them; durable and convexity ones are named in
       // brackets and kept out of the marked R, which is the daily linear book's (his ask, 3 Dec 2026).
       (() => {
@@ -954,7 +966,7 @@
       const id = `${t.model}-${t.pid}`; const isOpen = state.open.has(id);
       return `<tr class="click" data-id="${id}">
           <td class="mono">${esc(t.pid)}</td>
-          <td><b>${esc(t.title)}</b><div class="muted small">${esc(t.asset_class || '')} · ${isDurable(t) ? '<b>durable</b> (3-month' + (t.meta?.horizon ? ', to ' + esc(t.meta.horizon) : '') + ')' : esc(t.tclass || '')}${flags ? ' · ' + flags : ''}</div>${whyLine(t)}</td>
+          <td><b>${esc(t.title)}</b><div class="muted small">${esc(t.asset_class || '')} · ${isDurable(t) ? '<b>durable</b> (3-month' + (t.meta?.horizon ? ', to ' + esc(t.meta.horizon) : '') + ')' : esc(t.tclass || '')}${flags ? ' · ' + flags : ''}${carryTag(t)}</div>${whyLine(t)}</td>
           <td>${statusPill(t)}${datesTxt(t) ? `<div class="muted small nowrap">${esc(datesTxt(t))}</div>` : ''}</td>
           <td class="num hide-sm">${esc(startOf(t))}</td>
           <td class="num">${lvl(t.entry)}</td><td class="num">${lvl(t.stop)}</td><td class="num">${lvl(t.target)}</td>
@@ -993,7 +1005,7 @@
     const id = `${t.model}-${t.pid}`; const isOpen = state.open.has(id);
     return `<tr class="click" data-id="${id}">
         <td class="mono">${esc(t.pid)}</td>
-        <td><b>${esc(t.title)}</b><div class="muted small">C · ${esc(g.factor || '—')}${flags ? ' · ' + flags : ''}</div>${whyLine(t)}</td>
+        <td><b>${esc(t.title)}</b><div class="muted small">C · ${esc(g.factor || '—')}${flags ? ' · ' + flags : ''}${carryTag(t)}</div>${whyLine(t)}</td>
         <td>${statusPill(t)}<div class="muted small">cut ${esc(dMon(cutDate(t)))}${left}</div>${datesTxt(t) ? `<div class="muted small nowrap">${esc(datesTxt(t))}</div>` : ''}</td>
         <td class="num hide-sm">${esc(startOf(t))}</td>
         <td class="num">${lvl(t.entry)}</td><td class="num">—</td>
@@ -1003,6 +1015,14 @@
         <td class="num">${live ? px(lv.price) : isClosed(t) ? 'closed' : '—'}<div class="muted small">${live ? `${ago(lv.as_of)}${staleTag(t)}${lv.v != null ? ` · V ${(n(lv.v) * 100).toFixed(1)}%` : ''}` : esc((t.closed || '').slice(0, 10))}</div></td>
         <td class="num ${cls(r)}">${rCell(t, r)}</td>
       </tr>${isOpen ? `<tr class="detail"><td colspan="11">${tradeDetail(t)}</td></tr>` : ''}`;
+  }
+
+  // A trade carried into the year (YTD view): the mark it counts from.
+  function carryTag(t) {
+    const c = t.carry;
+    if (!c) return '';
+    if (c.missing) return ' · <b class="ti-lag">carried, no year-end mark: full R</b>';
+    return ` · <span class="warn" title="${esc(c.src)}: ${esc(c.basis)}">carried from ${esc(dMon(c.d))} at ${lvl(c.mark)} (${fmtR(c.r)} booked in ${esc(c.d.slice(0, 4))})</span>`;
   }
 
   // R66 (7 Dec 2026, owner's ask): the one-line reason for the trade shows on the row itself; a live card without one
@@ -1034,7 +1054,8 @@
         ${isConvex(t) ? convexDetail(t) : ''}
         <div>Factor</div><div>${esc(meta.factor || '—')}</div><div>Crowd / priced</div><div>${esc(meta.crowd || '—')} / ${esc(meta.priced || '—')}</div>
         <div>Review</div><div>${esc(t.review || '—')}</div><div>Linked</div><div>${esc(meta.linked || '—')}</div>
-        ${isClosed(t) ? `<div>Exit</div><div>${esc(t.exit_reason || '—')} · ${noResult(t) ? 'no result' : fmtR(t.result_r) + sizedTag(t, t.result_r)}</div>` : ''}
+        ${isClosed(t) ? `<div>Exit</div><div>${esc(t.exit_reason || '—')} · ${noResult(t) ? 'no result' : fmtR(t.result_r) + sizedTag(t, t.result_r)}${t.carry && !t.carry.missing && n(t.itd?.result_r) != null ? ` this year · ${fmtR(t.itd.result_r)} since inception` : ''}</div>` : ''}
+        ${Object.keys(meta).filter((k) => /^ye\d{4}$/.test(k) && meta[k] && typeof meta[k] === 'object').sort().map((k) => `<div>Year-end ${esc(k.slice(2))}</div><div class="mono">${lvl(meta[k].mark)} on ${esc(d10(meta[k].d))} = ${fmtR(meta[k].r)} <span class="muted">(${esc(meta[k].basis || '')})</span></div>`).join('')}
         ${lv && isConvex(t) ? `<div>${t.status === 'open' ? 'Live' : 'Final mark'}</div><div class="mono">${px(lv.price)} (${ago(lv.as_of)}) · V ${lv.v != null ? (n(lv.v) * 100).toFixed(1) + '%' : '—'} = ${fmtR(lv.r)} · daily ${px(lv.daily_close)} on ${esc(lv.daily_close_d || '')} · V ${lv.daily_v != null ? (n(lv.daily_v) * 100).toFixed(1) + '%' : '—'} = ${fmtR(lv.daily_r)}</div>
         ${lv.touched_at ? `<div>Touched</div><div class="mono">${esc(sgtTime(lv.touched_at))} at ${px(lv.touched_px)} · frozen at ${fmtR(lv.r)}</div>` : ''}
         ${lv.settled_px != null ? `<div>Settled</div><div class="mono">${px(lv.settled_px)} · paid ${(n(lv.paid) * 100).toFixed(1)}% = ${fmtR(lv.r)}</div>` : ''}

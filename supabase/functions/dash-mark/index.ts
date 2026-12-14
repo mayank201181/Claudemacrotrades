@@ -28,6 +28,7 @@ import { scoreTwin } from '../_shared/twin.ts';
 import { sleeveLimitFill, sleeveMarketFill, type SleeveRow } from '../_shared/sleeve.ts';
 import { dueDate } from '../_shared/mark_session.ts';
 import { proxyDay } from '../_shared/proxy_session.ts';
+import { barsAtCut, yeCaptureFrom, yeDayDue, yearEndLinear, yeKey, type YearEndMark } from '../_shared/yearend.ts';
 import { fetchYahooChart, newBreaker, staleReason } from '../_shared/yahoo.ts';
 
 const sql = postgres(Deno.env.get('SUPABASE_DB_URL')!, { max: 1, prepare: false });
@@ -120,7 +121,10 @@ Deno.serve(async (req) => {
     const dry = body?.dry === true;
     const { yahoo, fetchErr } = runSource();
     const stale: { model: string; pid: string; reason: string }[] = [];
-    const would: Record<string, unknown[]> = { live_marks: [], twin_meta: [], idea_outcomes: [], sleeve_fills: [] };
+    const would: Record<string, unknown[]> = { live_marks: [], twin_meta: [], idea_outcomes: [], sleeve_fills: [], year_marks: [] };
+    // Year-end mark (_shared/yearend.ts): captured in the ten days after 31 Dec. {dry: true, ye_day: 'YYYY-MM-DD'}
+    // replays the capture as if that day were the year-end (a simulation; it never writes).
+    const yeSim = dry && typeof body?.ye_day === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(body.ye_day) ? body.ye_day as string : null;
 
     const trades = await sql`select model, pid, status, tclass, proxy, direction, ref, entry, stop, target, filled, meta from dash.trades
       where proxy is not null and status = 'open'`;
@@ -339,6 +343,46 @@ Deno.serve(async (req) => {
       nLive++;
     }
 
+    // Year-end marks: once per open trade, into meta.ye<year>; a trade filled after the capture time has none.
+    const yeDay = yeSim ?? yeDayDue(now);
+    const yeWritten: string[] = [], yeMissing: string[] = [];
+    if (yeDay) {
+      const key = yeKey(yeDay);
+      for (const t of [...trades, ...nowOpen]) {
+        if (!yeSim && t.meta?.[key]) continue;
+        const fillTs = parseFill(t.filled);
+        if (fillTs == null || fillTs >= yeCaptureFrom(yeDay)) continue;
+        const tag = `${t.model} ${t.pid}`;
+        try {
+          let ye: YearEndMark | null = null;
+          if (t.tclass === 'convexity') {
+            const { legs: ls, op } = legs(t.proxy);
+            const card = cardFromMeta(t.proxy, t.meta ?? {}, op, ls);
+            if (typeof card !== 'string') {
+              const lb = ls.map((s) => liveSinceFill(hourlyRaw.get(s) ?? [], fillTs, fxBase(s) != null));
+              const { h, d, cut } = barsAtCut(op ? combine(lb[0], lb[1], op, false) : lb[0], completeDaily(series(t.proxy, true)), yeDay);
+              // Codex P1: the hourly history must reach the last session due by 31 Dec on every leg, or no baseline is frozen.
+              const expected = dueDate(ls, yeCaptureFrom(yeDay));
+              const lastTs = h.length ? h[h.length - 1].ts : null;
+              const covered = expected != null && lastTs != null && ls.every((s) => proxyDay(s, lastTs) >= expected);
+              const m = covered ? markConvexity(card, h, d, fillTs, cut, false) : null;
+              if (m) ye = { d: yeDay, mark: m.price, r: Math.round(m.r * 1e4) / 1e4, basis: 'model value at the 22:00 UTC close' };
+            }
+          } else if (t.entry != null && t.stop != null && t.direction != null) {
+            const entry = Number(t.entry);
+            const expected = dueDate(legs(t.proxy).legs, yeCaptureFrom(yeDay)); // the last session due by 31 Dec, holidays known
+            ye = yearEndLinear(completeDaily(series(t.proxy, true)), { dir: Number(t.direction), entry, oneR: planned1R(entry, Number(t.stop), t.meta?.risk), fillTs }, yeDay, expected);
+          }
+          if (!ye) { yeMissing.push(`${tag}: no close for the last session due on or before ${yeDay} yet (retried next run)`); continue; }
+          const val = { ...ye, at: new Date(now).toISOString() };
+          if (dry) { would.year_marks.push({ model: t.model, pid: t.pid, key, ...val }); yeWritten.push(tag); continue; }
+          const done = await sql`update dash.trades set meta = coalesce(meta, '{}'::jsonb) || jsonb_build_object(${key}::text, ${sql.json(val)}::jsonb)
+            where model = ${t.model} and pid = ${t.pid} and status = 'open' and not coalesce(meta, '{}'::jsonb) ? ${key} returning pid`;
+          if (done.length) yeWritten.push(tag);
+        } catch (e) { yeMissing.push(`${tag}: ${String(e)}`); }
+      }
+    }
+
     // Option twins. A view or reader close of the card closes its twin at the book's closing mark (a spot bar close).
     // twins_notes: what a priced twin's terms did not print (a missing rr is priced flat), a book line that now
     // differs from the terms priced, and where the terms differ from the card's STRUCTURE line. Nothing is skipped
@@ -407,6 +451,7 @@ Deno.serve(async (req) => {
       twins: nTwin, twins_skipped: twinSkipped, twins_notes: twinNotes,
       sleeve_filled: sleeveFilled, sleeve_pending_unpriced: sleeveUnpriced, sleeve_pending_waiting: sleeveWaiting,
       outcomes: nOut, stale, stale_count: stale.length,
+      ...(yeDay ? { year_end: { day: yeDay, simulated: !!yeSim, marked: yeWritten, missing: yeMissing } } : {}),
       empty: [...symbols].filter((s) => !(daily.get(s)?.length)), ...(dry ? { dry: true, would } : {}) }), { status: ok ? 200 : 503, headers: { 'Content-Type': 'application/json' } });
   } catch (e) {
     return new Response(JSON.stringify({ ok: false, error: String(e) }), { status: 500 });
