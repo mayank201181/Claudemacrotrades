@@ -2043,6 +2043,18 @@ a compliance view). Details in `docs/history.md`.
     1 session behind the last completed weekday turns `stale`, never ARMED). First live run 49330053702 published
     `laggards.json` 00:06 SGT (cold cache): 4 laggards, 3 near, 0 stale, 0 failures, same as the local read; project
     copy of marketpack.py matches main. VOL-ADJUSTED 15 Dec 00:40 SGT (owner's ask, PR #487, Codex clear): every move is divided by its own two-year realised sd before the peer basket, beta and residual (the basket of raw moves had been dominated by ZAR/BRL/MXN); live run 49337514110: same four laggards plus INR MIBOR 2Y 3m (receive, TRIGGERED); base rates were measured on the raw basket. CHECK: Tue 15 Dec pack section L and the R90 footer in both editions.
+81. **Technicals and Trend tabs: Codex audit and expansion C05 (15 Dec 2026; owner's ask, thread "Expand Technicals and
+    Trend+Momentum tabs").** Brief `astra_tasks/C05_technicals_trend_audit_expand.md` (C03/C04 names taken by the
+    surprise-reaction and analog threads). Codex cloud, GPT-6.3 Astra Persistent, up to 120 agents, 12 h cap, started
+    07:55 SGT 15 Dec, chat https://chatgpt.com/local/6b20816d-696c-83ec-8e43-dd3b14b3809d . Audit (independent recompute,
+    freshness, a reconciliation of the four trend definitions TM1/TL1/Technicals/A58, tests, UI) and expansion E1-E8:
+    per-asset `trend-data/ta_summary.json` + `.txt` (the five Takeaways' shared read), CTA flip distances (distances only,
+    no prices), breadth and currency strength, macro ratio/curve rows, divergence board ("the move that did not happen",
+    extends the laggard scan), CONTEXT-ONLY state tables with a frozen grid, a ranked "what changed today", UI strips.
+    Draft PRs on `astra/c05-*` only; Claude verifies, runs `@codex review`, merges; then deskpack reads ta_summary
+    (Fable/Opus) and the Drive input bundle carries it for Carbon/Neon/Pipeline Neon. Live bug found while briefing: the
+    14 Dec 22:10 UTC Technicals run published 90 of 142 assets one session behind (run before the bars landed); re-run
+    dispatched 23:50 UTC; root-cause fix is audit item 1b.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
