@@ -25,12 +25,14 @@ def test_laggard_flag_and_receive_direction():
     groups = {c: "g10" for c in df.columns}
     res = L.analyse(df, "bp", groups)
     assert res["M0"]["h"]["1m"]["flag"] == "laggard"
-    rows = L.rows_out(res, df, "bp", None, {}, {c: 50 for c in df.columns})
+    from datetime import datetime, timezone
+    now = datetime.combine(df.index[-1].date() + pd.offsets.BDay(1), datetime.min.time(), timezone.utc)
+    rows = L.rows_out(res, df, "bp", None, {}, {c: 50 for c in df.columns}, now=now)
     m0 = next(r for r in rows if r["key"] == "M0")
     assert m0["flag"] == "laggard" and m0["direction"] == "receive"
     assert m0["trigger"]["rule"].startswith("close below")
     # A thin tape downgrades the flag.
-    thin = L.rows_out(res, df, "bp", None, {}, {c: 3 for c in df.columns})
+    thin = L.rows_out(res, df, "bp", None, {}, {c: 3 for c in df.columns}, now=now)
     assert next(r for r in thin if r["key"] == "M0")["flag"] == "thin"
     L.audit({"rates": {"1Y": rows}})
 
@@ -67,3 +69,24 @@ def test_carried_level_keeps_its_date_and_makes_no_flag():
     h = res["M0"]["h"]["1m"]
     assert h["carried_sessions"] == 1 and h["date"] == raw.index[-2].date().isoformat()
     assert h["flag"] == ""
+
+
+def test_delayed_panel_is_stale_not_armed():
+    # The whole panel stops (no carried endpoints), but the build runs days later: the flag must not stay ARMED.
+    from datetime import datetime, timezone
+    df = _panel()
+    ramp = np.linspace(0, -0.40, 21)
+    for c in df.columns[1:]:
+        df.loc[df.index[-21:], c] = df[c].iloc[-22] + ramp
+    df.loc[df.index[-21:], "M0"] = df["M0"].iloc[-22]
+    res = L.analyse(df, "bp", {c: "g10" for c in df.columns})
+    last = df.index[-1].date()
+    fresh = L.rows_out(res, df, "bp", None, {}, {c: 50 for c in df.columns},
+                       now=datetime.combine(last + pd.offsets.BDay(1), datetime.min.time(), timezone.utc))
+    m0 = next(r for r in fresh if r["key"] == "M0")
+    assert m0["flag"] == "laggard" and m0["overdue_sessions"] == 0
+    late = L.rows_out(res, df, "bp", None, {}, {c: 50 for c in df.columns},
+                      now=datetime.combine(last + pd.offsets.BDay(4), datetime.min.time(), timezone.utc))
+    m0 = next(r for r in late if r["key"] == "M0")
+    assert m0["flag"] == "stale" and m0["stale_flag"] == "laggard" and m0["overdue_sessions"] == 3
+    assert m0["trigger"]["status"] == "STALE"

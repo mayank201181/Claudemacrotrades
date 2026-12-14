@@ -136,6 +136,7 @@
     (L.fx || []).filter((r) => r.flag === 'laggard').forEach((r) => lag.push(row(r, '%')));
     const leaders = [...Object.values(L.rates || {}).flat(), ...(L.fx || [])].filter((r) => r.flag === 'leader').map((r) => r.key);
     const thin = Object.values(L.rates || {}).flat().filter((r) => r.flag === 'thin').map((r) => r.key);
+    const stale = [...Object.values(L.rates || {}).flat(), ...(L.fx || [])].filter((r) => r.flag === 'stale').map((r) => `${r.key} (last data ${r.obs_date || 'n/a'})`);
     const near = [...Object.values(L.rates || {}).flat(), ...(L.fx || [])].filter((r) => r.flag === 'near' && r.h?.[r.horizon])
       .map((r) => `${r.key} ${r.horizon} z ${s(r.h[r.horizon].z, 1)}`);
     const fails = (L.failures || []).length ? `<p class="note small" style="color:var(--warn)">Not loaded: ${esc(L.failures.join('; '))}.</p>` : '';
@@ -144,6 +145,7 @@
       <div class="tablewrap"><table class="grid"><thead><tr><th>Market</th><th>Horizon</th><th class="num">Move vs peers</th><th class="num">Resid z</th><th>Catch-up</th><th>Status and trigger</th></tr></thead>
       <tbody>${lag.join('') || '<tr><td colspan="6" class="muted">No laggard clears the bar today.</td></tr>'}</tbody></table></div>
       ${near.length ? `<p class="note small">Near the bar, watch only (residual z ${L.thresholds?.near_z ?? 1}–${L.thresholds?.z ?? 1.5}): ${esc(near.join(', '))}.</p>` : ''}
+      ${stale.length ? `<p class="note small">Stale, not armed (the market's own data stopped before the last completed session${L.expected_session ? ' ' + esc(L.expected_session) : ''}): ${esc(stale.join(', '))}.</p>` : ''}
       ${thin.length ? `<p class="note small">Thin DTCC tape (under ${L.thresholds?.min_prints_5d ?? 10} prints in 5 days), would flag but not shown as one: ${esc(thin.join(', '))}.</p>` : ''}
       ${leaders.length ? `<p class="note small">Leaders (ran ahead of their peers): ${esc(leaders.join(', '))}.</p>` : ''}${fails}`;
   }

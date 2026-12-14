@@ -3127,21 +3127,37 @@ def section_l():
                 f"expected {v['expected']:+.{dp}f}{u}, residual z {v['z']:+.1f}, to {v['date']}) | catch-up {r['direction']} | "
                 f"{t.get('status', 'no trigger')}: {t.get('rule', '')} = MA5 {lv(t.get('ma5'))}, prior 5d {lv(t.get('prior5_low'))}"
                 f" to {lv(t.get('prior5_high'))}, last {lv(t.get('last'))} ({t.get('date', 'n/a')}){thin}")
+    # Observation freshness per row (Codex P1, 14 Dec): a fresh build can still hold old market data when a
+    # source stops, so each row's own observation date is checked against the last completed weekday session.
+    exp_s = (NOW.astimezone(dt.timezone.utc).date() - dt.timedelta(days=1))
+    while exp_s.weekday() >= 5:
+        exp_s -= dt.timedelta(days=1)
+
+    def obs_of(r):
+        return r.get("obs_date") or (r.get("h", {}).get(r.get("horizon") or "", {}) or {}).get("date")
+
+    def overdue(r):
+        obs = obs_of(r)
+        try:
+            return max(0, sum(1 for i in range((exp_s - dt.date.fromisoformat(obs)).days)
+                              if (dt.date.fromisoformat(obs) + dt.timedelta(days=i)).weekday() < 5))
+        except (TypeError, ValueError):
+            return 99
+    stale = []
     n = 0
-    for ten, rows in sorted((d.get("rates") or {}).items()):
+    for kind, tag, rows in [("bp", "RATES", r) for _, r in sorted((d.get("rates") or {}).items())] + [("%", "FX", d.get("fx") or [])]:
         for r in rows:
-            if r.get("flag") == "laggard":
-                L.append(one(r, "bp", "RATES")); n += 1
-    for r in d.get("fx") or []:
-        if r.get("flag") == "laggard":
-            L.append(one(r, "%", "FX")); n += 1
+            if r.get("flag") == "stale" or (r.get("flag") in ("laggard", "thin", "near") and overdue(r) > 1):
+                stale.append(f"{r['key']} (last own data {obs_of(r) or 'n/a'}, {overdue(r)} sessions behind)")
+            elif r.get("flag") == "laggard":
+                L.append(one(r, kind, tag)); n += 1
     if not n:
         L.append("No laggard clears the bar (|residual z| >= 1.5 against a peer move of 1 sd or more).")
-    thin = [r["key"] for rows in (d.get("rates") or {}).values() for r in rows if r.get("flag") == "thin"]
+    thin = [r["key"] for rows in (d.get("rates") or {}).values() for r in rows if r.get("flag") == "thin" and overdue(r) <= 1]
     if thin:
         L.append("Thin tape, not a flag (fewer than 10 DTCC prints in 5 days; check a second source first): " + ", ".join(thin))
-    near = [r for rows in (d.get("rates") or {}).values() for r in rows if r.get("flag") == "near"]
-    near += [r for r in d.get("fx") or [] if r.get("flag") == "near"]
+    near = [r for rows in (d.get("rates") or {}).values() for r in rows if r.get("flag") == "near" and overdue(r) <= 1]
+    near += [r for r in d.get("fx") or [] if r.get("flag") == "near" and overdue(r) <= 1]
     if near:
         L.append("Near the bar, watch only (residual z 1.0-1.5 against the peers' move): " + ", ".join(
             f"{r['key']} {r['horizon']} z {r['h'][r['horizon']]['z']:+.1f}" for r in near))
@@ -3149,9 +3165,12 @@ def section_l():
     lead += [r["key"] for r in d.get("fx") or [] if r.get("flag") == "leader"]
     if lead:
         L.append("Leaders (ran ahead of peers; no catch-up read): " + ", ".join(lead))
+    if stale:
+        L.append(f"STALE, not ARMED (the market's own data stopped before the last completed session {exp_s}; cite nothing, "
+                 "check the source): " + ", ".join(stale))
     if d.get("failures"):
         L.append("Not loaded: " + "; ".join(d["failures"]))
-    return L, (f"{n} laggards" if age <= 30 else "stale")
+    return L, (f"{n} laggards" + (f", {len(stale)} stale" if stale else "") if age <= 30 else "stale")
 
 
 # ---------------------------------------------------------------- assemble

@@ -60,3 +60,9 @@ dollar and CNY do not revert (A4, 0/40).
 So: a laggard is a reason to look and to arm, not a reason to raise p. It earns weight only inside an R85 stack, and
 only when the peers' move has a reason that applies to the lagging market too (a lag with its own local cause, such as
 a central bank priced differently, intervention or a managed currency, is not a catch-up case).
+
+## Freshness (Codex P1, 14 Dec 2026)
+Each row carries `obs_date` (its own last real observation) and `overdue_sessions` (weekdays between that date and the
+last completed weekday session before the build's UTC date). More than 1 session behind turns any flag into `stale`
+(`stale_flag` keeps the old one) and the trigger status into STALE, so a fresh build over a stopped source is never
+ARMED. Market pack section L re-checks the same thing on its own clock and lists such rows as "STALE, not ARMED".

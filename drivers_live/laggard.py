@@ -294,7 +294,23 @@ def rnd(x, p=2):
     return None if x is None or not np.isfinite(x) else round(float(x), p)
 
 
-def rows_out(res, df, kind, sign, labels, counts=None, raw=None):
+MAX_OVERDUE = 1  # sessions a row's own observation may trail the last completed session (one holiday of slack)
+
+
+def expected_session(now=None):
+    """Last completed weekday session before the build's UTC date (today's DTCC file and close are not final)."""
+    d = (now or NOW).date() - timedelta(days=1)
+    while d.weekday() >= 5:
+        d -= timedelta(days=1)
+    return d
+
+
+def overdue_sessions(obs_iso, now=None):
+    """Weekday sessions between a row's own observation date and the expected completed session (0 = current)."""
+    return max(0, int(np.busday_count(date.fromisoformat(obs_iso), expected_session(now))))
+
+
+def rows_out(res, df, kind, sign, labels, counts=None, raw=None, now=None):
     out = []
     for col, row in res.items():
         best = pick(row)
@@ -323,16 +339,25 @@ def rows_out(res, df, kind, sign, labels, counts=None, raw=None):
             rec.update(flag="near", horizon=k)
         if rec["flag"] == "laggard" and rec.get("prints_5d", MIN_PRINTS) < MIN_PRINTS:
             rec["flag"] = "thin"  # a thin tape's last median is partly noise, which reverts by itself (base-rate study)
+        obs = max((v.get("date") for v in row["h"].values() if v.get("date")), default=None)
+        if obs:
+            rec["obs_date"] = obs
+            rec["overdue_sessions"] = overdue_sessions(obs, now)
+            if rec["flag"] and rec["overdue_sessions"] > MAX_OVERDUE:
+                # the market's own data stopped: an old flag is not actionable however fresh the build is
+                rec["stale_flag"], rec["flag"] = rec["flag"], "stale"
+                if rec["trigger"]:
+                    rec["trigger"]["status"] = "STALE"
         out.append(rec)
-    order = {"laggard": 0, "thin": 1, "near": 2, "leader": 3, "": 4}
+    order = {"laggard": 0, "thin": 1, "near": 2, "leader": 3, "stale": 4, "": 5}
     out.sort(key=lambda r: (order[r["flag"]], -max((abs(v["z"] or 0) for v in r["h"].values()), default=0)))
     return out
 
 
 def build(out_dir, cache_dir):
     from .build import get, yahoo  # shared fetchers and the 17:00 New York FX close
-    doc = {"schema": 1, "built_at": NOW.isoformat(timespec="seconds"), "horizons": [k for k, _ in HORIZONS],
-           "thresholds": {"z": Z_LAG, "near_z": Z_NEAR, "peer_z": Z_PEER, "min_prints_5d": MIN_PRINTS}, "rates": {}, "fx": [], "failures": [], "notes": []}
+    doc = {"schema": 1, "built_at": NOW.isoformat(timespec="seconds"), "expected_session": expected_session().isoformat(), "horizons": [k for k, _ in HORIZONS],
+           "thresholds": {"z": Z_LAG, "near_z": Z_NEAR, "peer_z": Z_PEER, "min_prints_5d": MIN_PRINTS, "max_overdue_sessions": MAX_OVERDUE}, "rates": {}, "fx": [], "failures": [], "notes": []}
     # Rates
     try:
         held = update_cache(cache_dir, get)
