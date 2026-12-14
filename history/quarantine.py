@@ -112,6 +112,10 @@ class Review:
         # Never allow a second pull of a rejected quote back in through the
         # normal revision window, including a degraded close-only response.
         primary = [r for r in batch["primary"] if r[0] not in self.journal]
+        # The batch's own first session. A verified correction inside that span
+        # (including the latest stored session) must reach the merge as a live
+        # observation, or the merge would see a shorter primary and refuse it.
+        window = min((r[0] for r in batch["primary"]), default=None)
         failed = {d for d, e in self.journal.items() if e["action"] == "quarantine"}
         replacements = _replacement(self.key, failed, self.peer)
         repaired_old = {}
@@ -123,8 +127,12 @@ class Review:
                 if (before[:3] == (None, None, None) and not _reason(self.key, before)
                         and abs(before[3] / values[3] - 1) <= .001):
                     action = "kept_verified"
+                    if window is not None and d >= window:
+                        primary.append([d, *before])
                 else:
                     repaired_old[d] = values
+                    if window is not None and d >= window:
+                        primary.append([d, *values])
             else:
                 primary.append([d, *values])
             self.verified[d] = action

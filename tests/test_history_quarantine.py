@@ -168,3 +168,22 @@ def test_verified_cold_hole_restored_later_only_when_logged(monkeypatch):
     assert ds[1] in data["d"] and ds[2] not in data["d"]
     assert receipt["added"] == 1 and not receipt["revised"]
     assert item["quarantine"][0]["action"] == "verified_cross"
+
+
+@pytest.mark.parametrize("partial",[True,False])
+def test_verified_repair_of_latest_stored_session_is_merged(monkeypatch, partial):
+    ds = days()
+    last = ds[-1]
+    entry = spec()
+    prior, old, _ = engine.merge(entry, None, batch(ds, [last]), last)
+    check = q.Review(entry, prior, last)
+    check.inspect(prior, old)
+    verify(monkeypatch, partial=partial)
+    # The same defective terminal quote comes back in the refresh window.
+    (item, data, audit), _ = check.combine(entry, old, batch(ds[-10:], [last]), False, prior)
+    check.finish(item, audit, data)
+    assert data["d"][-1] == last and data["c"][-1] == len("candles")
+    assert (data["o"][-1] is None) == partial
+    assert audit["primary_first"] == ds[-10]
+    assert item["quarantine"][0]["action"] == "verified_cross"
+    assert all(engine.as_rows(data)[d] == engine.as_rows(old)[d] for d in ds if d != last)
