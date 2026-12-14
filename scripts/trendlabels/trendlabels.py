@@ -77,6 +77,8 @@ ASSETS = [
     _fx("USDSGD", "SGD=X", 4, "USD", "SGD"), _fx("USDTWD", "TWD=X", 3, "USD", "TWD"),
     _fx("USDIDR", "IDR=X", 0, "USD", "IDR"), _fx("EURJPY", "EURJPY=X", 3, "EUR", "JPY"),
     _fx("AUDJPY", "AUDJPY=X", 3, "AUD", "JPY"),
+    _fx("USDMXN", "MXN=X", 4, "USD", "MXN"), _fx("USDBRL", "BRL=X", 4, "USD", "BRL"),
+    _fx("USDZAR", "ZAR=X", 4, "USD", "ZAR"),
     dict(id="DXY", cls="fx", src="yahoo", sym="DX-Y.NYB", dp=3, tz="America/New_York", close="17:00", up="USD up"),
     _ust("UST2Y", "2 Yr"), _ust("UST5Y", "5 Yr"), _ust("UST10Y", "10 Yr"), _ust("UST30Y", "30 Yr"),
     dict(id="EUR10Y_AAA", cls="rates", src="ecb", sym="YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_10Y", dp=3,
