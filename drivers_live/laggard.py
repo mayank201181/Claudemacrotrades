@@ -232,30 +232,40 @@ def analyse(df, kind, groups, sign=None, asof=None, raw=None):
         peers = [c for c in df.columns if c != col and groups[c] in PEERS[groups[col]]]
         if len(peers) < 3:
             continue
+        # Vol-adjusted (owner, 15 Dec): every market's moves are put in units of its own realised sd over the fit
+        # window before anything is compared, so a calm market (USDSGD, JPY TONA) is judged against how far IT
+        # usually moves, and high-vol peers (ZAR, BRL, MXN) do not dominate the basket.
         w = wk[[col] + peers].tail(FIT // 5 + 1)
+        w = w / w.std()
         pw = w[peers].mean(axis=1, skipna=True)
         ok = w[col].notna() & pw.notna()
         if ok.sum() < 30 or pw[ok].var() == 0:
             continue
-        beta = float(np.clip(np.cov(w[col][ok], pw[ok])[0, 1] / pw[ok].var(), 0.0, 3.0))
+        beta = float(np.clip(np.cov(w[col][ok], pw[ok])[0, 1] / pw[ok].var(), 0.0, 3.0))  # own sd per basket unit
         out = {"beta": beta, "h": {}}
         for name, h in HORIZONS:
             ch = changes(hist[[col] + peers], h, kind, sign).tail(FIT)
-            peer = ch[peers].mean(axis=1, skipna=True)
-            res = ch[col] - beta * peer
+            sd = ch.std()
+            if not (sd[col] > 0):
+                continue
+            zc = ch / sd                                   # each market's move in its own sd at this horizon
+            peer = zc[peers].mean(axis=1, skipna=True)     # vol-adjusted peer basket
+            res = zc[col] - beta * peer
             sd_r, sd_p = res.std(), peer.std()
             last = ch.index[-1]
             if not (np.isfinite(ch[col].iloc[-1]) and np.isfinite(peer.iloc[-1]) and sd_r > 0 and sd_p > 0):
                 continue
-            mv, pv, rv = float(ch[col].iloc[-1]), float(peer.iloc[-1]), float(res.iloc[-1])
-            exp_ = beta * pv
-            z, pz = rv / sd_r, pv / sd_p
+            mv, pvz, rvz = float(ch[col].iloc[-1]), float(peer.iloc[-1]), float(res.iloc[-1])
+            pv = float(ch[peers].iloc[-1].mean(skipna=True))  # plain peer average, for display only
+            exp_ = beta * pvz * float(sd[col])                # expected move in the market's own units
+            rv = mv - exp_
+            z, pz = rvz / sd_r, pvz / sd_p
             obs = (raw if raw is not None else df)[col].loc[:asof].last_valid_index()
             carried = int(len(df.loc[obs:asof].index) - 1) if obs is not None else 0
             lag = (not carried) and abs(z) >= Z_LAG and abs(pz) >= Z_PEER and exp_ != 0 and np.sign(rv) != np.sign(exp_)
             near = (not carried) and (Z_NEAR <= abs(z) < Z_LAG and abs(pz) >= Z_PEER and exp_ != 0 and np.sign(rv) != np.sign(exp_))
             lead = (not carried) and abs(z) >= Z_LAG and abs(pz) >= Z_PEER and exp_ != 0 and np.sign(rv) == np.sign(exp_)
-            out["h"][name] = {"move": mv, "peer": pv, "expected": exp_, "resid": rv, "z": z, "peer_z": pz,
+            out["h"][name] = {"move": mv, "peer": pv, "expected": exp_, "resid": rv, "z": z, "peer_z": pz, "own_sd": float(sd[col]),
                               "flag": "laggard" if lag else "leader" if lead else "near" if near else "",
                               # the market's own last observation, not the panel date: a level carried forward
                               # over a missing session keeps its real date so the stale label shows

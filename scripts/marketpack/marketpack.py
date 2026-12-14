@@ -3110,7 +3110,7 @@ LAGGARDS_URL = "https://raw.githubusercontent.com/mayank201181/Claudemacrotrades
 def section_l():
     """L: laggard scan (14 Dec 2026, owner's ask, rule R90) read from the Drivers job's laggards.json."""
     L = ["## L. LAGGARD SCAN (Drivers job, drivers_live/laggard.py; rates = 1Y/2Y swap/OIS medians from the DTCC public "
-         "tape, FX = USD pairs at 17:00 New York, + = USD up; residual z vs a beta-weighted peer basket over 1w/1m/3m; "
+         "tape, FX = USD pairs at 17:00 New York, + = USD up; residual z vs a vol-adjusted beta-weighted peer basket over 1w/1m/3m (each move in its own realised sd); "
          "a flag for judgment, never a gate; base rates in docs/laggard_scan.md)"]
     d = json.loads(get(f"{LAGGARDS_URL}?t={int(NOW.timestamp())}", timeout=30, tries=3))
     built = dt.datetime.fromisoformat(d["built_at"])
@@ -3123,7 +3123,7 @@ def section_l():
         u, dp = ("bp", 0) if kind == "bp" else ("%", 2)
         lv = (lambda x: "n/a" if x is None else f"{x:.3f}%") if kind == "bp" else (lambda x: "n/a" if x is None else f"{x:.4f}" if x < 100 else f"{x:.2f}")
         thin = f"; DTCC prints 5d {r['prints_5d']}{' THIN' if r['prints_5d'] < 10 else ''}" if "prints_5d" in r else ""
-        return (f"{tag} {r['key']} {r['horizon']}: moved {v['move']:+.{dp}f}{u} vs peers {v['peer']:+.{dp}f}{u} (beta {r['beta']}, "
+        return (f"{tag} {r['key']} {r['horizon']}: moved {v['move']:+.{dp}f}{u} vs peers' plain average {v['peer']:+.{dp}f}{u} (vol-adj beta {r['beta']}, "
                 f"expected {v['expected']:+.{dp}f}{u}, residual z {v['z']:+.1f}, to {v['date']}) | catch-up {r['direction']} | "
                 f"{t.get('status', 'no trigger')}: {t.get('rule', '')} = MA5 {lv(t.get('ma5'))}, prior 5d {lv(t.get('prior5_low'))}"
                 f" to {lv(t.get('prior5_high'))}, last {lv(t.get('last'))} ({t.get('date', 'n/a')}){thin}")
