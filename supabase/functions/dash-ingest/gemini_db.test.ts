@@ -11,7 +11,7 @@ create table dash.feeds (gmail_id text primary key, family text not null check (
 create table dash.trades (model text not null, pid text not null, title text, status text, asset_class text, direction smallint, tclass text, proxy text, opened text,
   filled text, closed text, ref numeric, entry numeric, stop numeric, target numeric, rr numeric, p numeric, p0 numeric, ev numeric, result_r numeric, exit_reason text,
   review text, thesis text, invalidation text, structure text, meta jsonb not null default '{}', first_seen date, last_seen date, updated_at timestamptz default now(), primary key (model, pid));
-create table dash.live_marks (model text, pid text, r numeric, primary key (model, pid));
+create table dash.live_marks (model text, pid text, r numeric, as_of timestamptz, primary key (model, pid));
 create table dash.book_state (model text primary key, updated text, scorecard text, rules text, ingested_at timestamptz not null default now());
 insert into dash.config values ('ingest_token', '"t0k"'), ('private_terms', '{"scrub": "zzqqnomatch", "drop": "zzqqnomatch"}');`;
 
@@ -46,7 +46,7 @@ Deno.test({ name: 'gemini editions against local PostgreSQL', ignore: !url, sani
   ok(r.ok && !(await trade('P52')), 'Neon wrote no trade');
 
   // A newer Carbon closes P51; an older copy cannot reopen it; a trade unlisted for 3+ days closes as dropped at our mark.
-  await db`insert into dash.live_marks values ('gemini', 'S21', 0.4)`;
+  await db`insert into dash.live_marks values ('gemini', 'S21', 0.4, '2026-11-29T00:00:00Z')`;
   r = await post({ kind: 'gmail_thread', data: { messages: [msg('c26', '26', '2026-11-25T23:40:00Z', P1.replace('OPEN — HOLD', 'CLOSED — TARGET HIT'))] } });
   ok((await trade('P51')).status === 'closed-view', 'P51 closed');
   r = await post({ kind: 'gmail_thread', data: { messages: [msg('c25b', '25', '2026-11-24T23:50:00Z', `${P1} P53: Long GHI Entry: 2.00 | Stop: 1.80 | Target: 2.40`)] } });
@@ -71,5 +71,15 @@ Deno.test({ name: 'gemini editions against local PostgreSQL', ignore: !url, sani
   ok(p54.status === 'open' && p54.filled === '2026-11-30' && p54.meta.filled_basis === 'edition date', `P54 promoted: ${JSON.stringify(p54)}`);
   r = await post({ kind: 'gmail_thread', data: { messages: [msg('c30c', '30', '2026-11-29T23:55:00Z', `${P1} ${P4.replace('Entry:', '(opened 2026-11-12) Entry:')} OPEN — HOLD`)] } });
   ok((await trade('P54')).filled === '2026-11-30', 'a held fill is never replaced');
+  // 14 Dec 2026: a card pending its first-hour fill opens at the fill, not at the ref it was decided on.
+  const P5 = 'P55: Short USD/XYZ Entry: 20.00 | Stop: 21.00 | Target: 18.00 |';
+  r = await post({ kind: 'gmail_thread', data: { messages: [msg('c30d', '30', '2026-11-30T00:00:00Z', `${P1} ${P5} PENDING FIRST-HOUR FILL`)] } });
+  let p55 = await trade('P55');
+  ok(p55.status === 'pending' && Number(p55.ref) === 20 && p55.filled === null, `P55 pending: ${JSON.stringify(p55)}`);
+  r = await post({ kind: 'gmail_thread', data: { messages: [msg('c30e', '30', '2026-11-30T00:10:00Z', `${P1} ${P5.replace('Entry: 20.00', '(opened 2026-11-30 07:00 SGT) Entry: 19.90')} OPEN`)] } });
+  p55 = await trade('P55');
+  ok(p55.status === 'open' && Number(p55.entry) === 19.9 && Number(p55.ref) === 20 && p55.filled === '2026-11-30 07:00 SGT' && Number(p55.rr) === 1.73, `P55 filled at the first-hour close: ${JSON.stringify(p55)}`);
+  r = await post({ kind: 'gmail_thread', data: { messages: [msg('c30f', '30', '2026-11-30T00:20:00Z', `${P1} ${P5.replace('Entry: 20.00', '(opened 2026-11-30 07:00 SGT) Entry: 19.95')} OPEN`)] } });
+  ok(Number((await trade('P55')).entry) === 19.9, 'an open card keeps its fill');
   await db.end();
 } });

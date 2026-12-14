@@ -199,13 +199,18 @@ async function writeGeminiBook(sql: Db, d: string, sentAt: string, sections: { t
     };
     if (newer) {
       // A held open date or fill is never replaced, and a held null is filled (a pending card gets its fill from the
-      // edition that first prints it OPEN). filled_basis is kept only when this write is what sets the fill.
+      // edition that first prints it OPEN). filled_basis is kept only when this write is what sets the fill. The
+      // pending card's printed level is its ref: the entry and r/r it opens with come from that first OPEN print
+      // (since 14 Dec 2026 the Marker books at the first-hour close, not at the ref it decided on).
       await sql`insert into dash.trades ${sql(row as Json)} on conflict (model, pid) do update set
           status = excluded.status, closed = excluded.closed, exit_reason = excluded.exit_reason,
           opened = coalesce(dash.trades.opened, excluded.opened), filled = coalesce(dash.trades.filled, excluded.filled),
-          proxy = coalesce(dash.trades.proxy, excluded.proxy), entry = coalesce(dash.trades.entry, excluded.entry),
+          proxy = coalesce(dash.trades.proxy, excluded.proxy),
+          entry = case when dash.trades.status = 'pending' and excluded.status = 'open' then coalesce(excluded.entry, dash.trades.entry)
+            else coalesce(dash.trades.entry, excluded.entry) end,
           ref = coalesce(dash.trades.ref, excluded.ref), stop = coalesce(dash.trades.stop, excluded.stop),
-          target = coalesce(dash.trades.target, excluded.target), rr = coalesce(dash.trades.rr, excluded.rr),
+          target = coalesce(dash.trades.target, excluded.target), rr = case when dash.trades.status = 'pending' and excluded.status = 'open' then coalesce(excluded.rr, dash.trades.rr)
+            else coalesce(dash.trades.rr, excluded.rr) end,
           structure = coalesce(dash.trades.structure, excluded.structure),
           thesis = coalesce(nullif(dash.trades.thesis, ''), excluded.thesis),
           invalidation = coalesce(nullif(dash.trades.invalidation, ''), excluded.invalidation),
