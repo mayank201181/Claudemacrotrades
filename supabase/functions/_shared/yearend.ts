@@ -31,14 +31,18 @@ export function yeDayDue(now: number): string | null {
 const round = (x: number, k = 4) => Math.round(x * 10 ** k) / 10 ** k;
 
 // `daily`: complete daily bars (as dash-mark's completeDaily returns them).
+// `expected`: the instrument's last session due on or before `day` (dash-mark: dueDate at the capture time, which knows
+// venue holidays). When the series has not reached it yet (Yahoo late with the 31 Dec bar), there is no mark, and the
+// next run tries again (Codex P1 on #468): a mark, once written, is never rewritten.
 export function yearEndLinear(
-  daily: Bar[], t: { dir: number; entry: number; oneR: number; fillTs: number | null }, day: string,
+  daily: Bar[], t: { dir: number; entry: number; oneR: number; fillTs: number | null }, day: string, expected: string | null = null,
 ): YearEndMark | null {
   if (!t.oneR || !Number.isFinite(t.entry)) return null;
   const upto = daily.filter((b) => barDate(b) <= day);
   const last = upto[upto.length - 1];
   if (!last) return null;
   const d = barDate(last);
+  if (expected && expected <= day && d < expected) return null;
   // More than a week without a close before the year-end day: no mark (the site says so) rather than a stale one.
   if (Date.parse(day + 'T00:00:00Z') - Date.parse(d + 'T00:00:00Z') > 7 * DAY) return null;
   if (t.fillTs != null && t.fillTs >= barCloseTime(last)) return { d, mark: t.entry, r: 0, basis: 'filled after the last close of the year: entry' };

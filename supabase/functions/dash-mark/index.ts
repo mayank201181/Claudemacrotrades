@@ -366,9 +366,10 @@ Deno.serve(async (req) => {
             }
           } else if (t.entry != null && t.stop != null && t.direction != null) {
             const entry = Number(t.entry);
-            ye = yearEndLinear(completeDaily(series(t.proxy, true)), { dir: Number(t.direction), entry, oneR: planned1R(entry, Number(t.stop), t.meta?.risk), fillTs }, yeDay);
+            const expected = dueDate(legs(t.proxy).legs, yeCaptureFrom(yeDay)); // the last session due by 31 Dec, holidays known
+            ye = yearEndLinear(completeDaily(series(t.proxy, true)), { dir: Number(t.direction), entry, oneR: planned1R(entry, Number(t.stop), t.meta?.risk), fillTs }, yeDay, expected);
           }
-          if (!ye) { yeMissing.push(`${tag}: no close on or before ${yeDay}`); continue; }
+          if (!ye) { yeMissing.push(`${tag}: no close for the last session due on or before ${yeDay} yet (retried next run)`); continue; }
           const val = { ...ye, at: new Date(now).toISOString() };
           if (dry) { would.year_marks.push({ model: t.model, pid: t.pid, key, ...val }); yeWritten.push(tag); continue; }
           const done = await sql`update dash.trades set meta = coalesce(meta, '{}'::jsonb) || jsonb_build_object(${key}::text, ${sql.json(val)}::jsonb)

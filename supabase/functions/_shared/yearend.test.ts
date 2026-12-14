@@ -49,3 +49,11 @@ test('convexity replay keeps only bars finished by the 22:00 UTC close', () => {
   assert.deepEqual(hh.map((b) => b.c), [20, 21]);
   assert.equal(d.length, 1);
 });
+
+test('linear: a missing 31 Dec bar for a market that traded then gives no mark yet (retry), a holiday does not', () => {
+  const d = [bar('2026-12-29', 100), bar('2026-12-30', 101)];
+  const t = { dir: 1, entry: 100, oneR: 2, fillTs: null };
+  assert.equal(yearEndLinear(d, t, '2026-12-31', '2026-12-31'), null);
+  assert.equal(yearEndLinear(d, t, '2026-12-31', '2026-12-30')!.r, 0.5);
+  assert.equal(yearEndLinear(d, t, '2026-12-31', null)!.d, '2026-12-30');
+});
