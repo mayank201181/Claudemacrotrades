@@ -1868,7 +1868,7 @@ a compliance view). Details in `docs/history.md`.
     Branch `desk-jobs-trigger` and its push trigger stay as a manual fallback. The old task's prompt could not be
     edited, so it is off and `trig_01Xuj5vDLRhpSABBTJZLtZUK` replaces it (06:07 SGT, PR #426). LIVE TEST 14 Dec 07:21
     SGT (one-off run of the same prompt): push not blocked, marker run 49178222818 dispatched desk-jobs-trigger on main
-    (run 49178230262) and deleted the branch; the run's thread resolved itself with no message. CHECK Tue 15 Dec 06:07 SGT run.
+    (run 49178230262) and deleted the branch; the run's thread resolved itself with no message. First real run Tue 15 Dec 06:09 SGT: same, clean. DONE.
 69. **Input duplication audit across the five Takeaways (14 Dec 2026; owner's ask, thread "Streamline Takeaways data
     collection"). READ-ONLY, nothing changed.** Full map: project files `input_audit/duplication_audit_14dec2026.md`.
     Daily closes are fetched about 18 ways (10 repo scripts, `dash-trend`/`dash-mark`, Pipeline Neon yfinance/FRED/ICE,
