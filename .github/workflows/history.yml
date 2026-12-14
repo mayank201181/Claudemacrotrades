@@ -1,4 +1,4 @@
-# Daily via the 06:07 SGT dispatch (after 17:00 New York in both seasons).
+# Daily via the 06:07 SGT dispatch (after 17:00 New York in both seasons); an append run waits until 17:50 NY.
 # Desk health retries missed runs. An unqualified manual dispatch is a backfill.
 name: History
 on:
@@ -32,6 +32,16 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Wait for the New York close publications
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'append'
+        run: |
+          # Dukascopy's 17:00 New York candle and Cboe's daily files land well after the close. The 06:07 SGT
+          # dispatch starts minutes after it, which published FX, crosses and Cboe indices one session late.
+          day=$(TZ=America/New_York date +%F)
+          now=$(date +%s)
+          close=$(TZ=America/New_York date -d "$day 17:00" +%s)
+          ready=$(TZ=America/New_York date -d "$day 17:50" +%s)
+          if [ "$now" -ge "$close" ] && [ "$now" -lt "$ready" ]; then sleep $((ready - now)); fi
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
