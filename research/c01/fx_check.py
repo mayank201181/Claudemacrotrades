@@ -124,13 +124,16 @@ def notes(out, path, gap_source):
     duka = ledger.source.fillna("").str.startswith("Dukascopy")
     yahoo = ledger.source.fillna("").str.startswith("Yahoo")
     counts = ledger.delta_to_a49_at_a49_end.eq(0)
+    cleaning = pd.read_csv(out / "cleaning_log.csv")
+    excluded = cleaning[cleaning.action.eq("quarantine")]
+    missing_overlap = ledger.loc[duka & ledger.duka_yahoo_overlap_hours.lt(20), "asset"].tolist()
     lines = [
         "# FX source audit",
         "",
         f"{int(ledger.rows.sum()):,} completed sessions across {int(ledger.rows.gt(0).sum())} of "
         f"{len(ledger)} requested pairs. {int(current.sum())} reach the expected "
-        f"{ledger.expected.iloc[0]} New York cut. {int(duka.sum())} use direct Dukascopy BID "
-        f"hourly chart data and {int(yahoo.sum())} use Yahoo hourly.",
+        f"{ledger.expected.iloc[0]} New York cut. Dukascopy BID hourly charts supply "
+        f"{int(duka.sum())} pairs. Yahoo hourly supplies {', '.join(ledger.loc[yahoo, 'asset'])}.",
         "",
         "## Construction",
         "",
@@ -154,7 +157,9 @@ def notes(out, path, gap_source):
         "## Verification and gaps",
         "",
         f"* {int(counts.sum())} of {len(ledger)} counts match the A49 coverage ledger at its own "
-        "per-series endpoint. A matching count alone does not establish identical quotes.",
+        "per-series endpoint. A matching count alone does not establish identical quotes. "
+        "The current Hybrid guard quarantines some extreme hours. Yahoo's rolling window can "
+        "also move the available start date.",
         f"* `fx_check.py` reconstructed {int(audit_log.audited_bars.sum()):,} sampled sessions "
         "directly from the raw hours using Python zoneinfo, up to 25 per pair with seed "
         f"{SEED}. All four OHLC fields agreed exactly. The replay produced byte-identical "
@@ -163,10 +168,29 @@ def notes(out, path, gap_source):
         "pairs. The table counts elapsed calendar days between accepted session labels. The "
         "last column gives the number of accepted bars in the longest uninterrupted segment.",
     ]
-    for row in ledger[~counts | ~current | ~duka].itertuples():
-        lines.append(f"* {row.asset} has {row.rows} sessions, status {row.status}. The count "
-                     f"difference through the A49 cutoff is {row.delta_to_a49_at_a49_end:+d}. "
-                     "A rolling source window can move the available start date.")
+    if missing_overlap:
+        lines.append("* The Yahoo hourly overlap check was unavailable for "
+                     + ", ".join(missing_overlap) + ". See the coverage ledger for source errors.")
+    lines.extend(["", "## Tail exclusions and differences from A49", "",
+                  "The guard can remove genuine extreme observations. A missing roll can shift "
+                  "entry or expiry to the next accepted bar, and a close-based stop cannot "
+                  "observe the missing session. This limits inference about tails. The table "
+                  "shows quarantine dates from the cleaning log and count differences from "
+                  "the A49 snapshot. The columns need not match because a quarantined hour "
+                  "can belong to an already incomplete session.",
+                  "", "| Pair | Count change at A49 end | Quarantined sessions | Reason and date span |",
+                  "|---|---:|---:|---|"])
+    for row in ledger[~counts | ledger.quarantine.gt(0)].itertuples():
+        marks = excluded[excluded.asset == row.asset]
+        reason = "Yahoo 730-day window" if row.source.startswith("Yahoo") else ""
+        if len(marks):
+            reason = ", ".join(sorted(marks.reason.str.removeprefix("duka_guard_").unique()))
+            reason += " " + marks.date.min()
+            if len(marks) > 1:
+                reason += " to " + marks.date.max()
+        lines.append(f"| {row.asset} | {row.delta_to_a49_at_a49_end:+d} | "
+                     f"{row.quarantine} | {reason} |")
+    lines.extend(["", "## Gaps by pair"])
     lines.extend(["", "| Pair | Gaps >7 days | Largest gap (days) | Longest segment (bars) |",
                   "|---|---:|---:|---:|"])
     for row in ledger[ledger.gaps_gt_7d > 0].itertuples():
@@ -181,7 +205,7 @@ def notes(out, path, gap_source):
                   "",
                   "| Pair | Archive month | Result |", "|---|---|---|"])
     for row in tested.itertuples():
-        result = row.status
+        result = row.status.replace("HTTPError HTTP Error ", "HTTP ").replace(": ", " ")
         match = cached[(cached.asset == row.asset) & (cached.month == row.month)]
         if len(match):
             item = match.iloc[0]

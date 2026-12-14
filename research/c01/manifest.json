@@ -17,6 +17,7 @@
   "definitions_recorded_utc": "2026-12-14T15:03:04.896819+00:00",
   "definitions_sha256": "44a929ddcf735905b87aa5c6cd04250e9b29d1bcba8553e05276551d0e92fbc2",
   "draws": 1000,
+  "first_outcome_utc": "2026-12-14T15:12:12.648497+00:00",
   "holdout_runs": [],
   "pooled_cells": 2442,
   "reference_main": "5e90e0ae6c53fa31e8996a4fe49f690c49046e97",
