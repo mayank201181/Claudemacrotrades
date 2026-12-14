@@ -16,6 +16,7 @@ import math
 import re
 
 from technicals.feeds import G10
+from .fx_review import Review
 
 
 ONSHORE = frozenset("BRL CLP CNY COP IDR INR KRW MYR PEN PHP THB TWD".split())
@@ -86,6 +87,8 @@ def _diagnose(book, day, quotes, limit, fallback):
         if {spec.get("feed"), spec.get("second_feed")} != {"duka", "nyhour"}:
             return fallback
         other = book.secondary.get(key, {}).get(day)
+        if spec.get("second_feed") == "nyhour":
+            other = book.fx_cuts.get(key, {}).get("c", {}).get(day, other)
         if not _positive(other):
             return fallback
         reference.append(other)
@@ -106,6 +109,7 @@ def _triangle(book, key, legs, first, computed):
     left, right = legs
     allowance, reason = _allowance(key)
     days = book.dates(key)
+    review = None if computed else Review(book, key, legs, allowance, reason)
     fields = (("c", "fx_computed"),) if computed else (
         ("c", "fx_triangle_close"), ("o", "fx_triangle_open"))
     for field, code in fields:
@@ -114,7 +118,13 @@ def _triangle(book, key, legs, first, computed):
         b = book.col(right, field) if right else {}
         cutoff = max(first.get(left, "~"), first.get(right, "~"))
         scored = inputs = False
-        for day in days:
+        if review:
+            review.begin(field)
+        # Inspect earlier observations only to warm each direct quote's
+        # directional reference band. Never score those rows on an append.
+        active = set(days)
+        sequence = sorted(own) if review and review.eligible and active else days
+        for day in sequence:
             if day < first[key] or day not in own:
                 continue
             value, x, y = own[day], a.get(day), b.get(day)
@@ -139,11 +149,16 @@ def _triangle(book, key, legs, first, computed):
             else:
                 limit = (allowance + _rounding_bp(key, value)
                          + _rounding_bp(left, x) + _rounding_bp(right, y))
+                if review.carried(day):
+                    continue
                 why = reason
+                if day in active and field == "c" and abs(gap) > limit:
+                    why = _diagnose(book, day, [(key, value), (left, x), (right, y)],
+                                    limit, "scale_or_symbol" if abs(gap) > 1000 else reason)
+                limit = review.observe(day, gap, limit, (value, x, y), why, scored=day in active)
+                if day not in active:
+                    continue
                 if field == "c":
-                    if abs(gap) > limit:
-                        why = _diagnose(book, day, [(key, value), (left, x), (right, y)],
-                                        limit, "scale_or_symbol" if abs(gap) > 1000 else reason)
                     book.triangle(key, day, gap, why)
             book.record(key, code, day, gap if abs(gap) > limit else None, unit="bp", reason=why)
             scored = True
@@ -151,6 +166,10 @@ def _triangle(book, key, legs, first, computed):
             book.skip(key, "fx_inputs")
         if not scored:
             book.skip(key, code)
+        if review:
+            review.finish()
+    if review and all(legs):
+        book.fx_review.append(review.output)
 
 
 def _inverse(book, key, spots, first):

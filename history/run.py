@@ -169,6 +169,7 @@ def refresh(store, specs, provider, mode, run_id, now, *, health=False, remote_c
         baseline = full or changed or any(s["rows"] and "accuracy" not in s for s in previous.values())
         book = Book({s["id"]: s for s in specs}, {r["id"]: r for r in series}, selected,
                     full=baseline, secondary=secondary, starts=starts, previous=previous, asof=asof)
+        book.fx_cuts = getattr(ctx, "fx_cuts", {})
         report = audit_book(book, series, remote=remote_checks)
         # Keep one bounded last-full summary after daily appends. Never carry it
         # across registry migrations or nest yesterday's report recursively.
@@ -180,7 +181,7 @@ def refresh(store, specs, provider, mode, run_id, now, *, health=False, remote_c
                 report["baseline"] = old_report["baseline"]
         receipt["accuracy"] = report
         latest["accuracy_report"] = {k: report[k] for k in
-                                     ("window", "counts", "recent", "fx", "recent_fx", "baseline") if k in report}
+                                     ("window", "counts", "recent", "fx", "recent_fx", "baseline", "fx_review") if k in report}
     except Exception as exc:  # noqa: BLE001 - diagnostics must not block publication
         for row in series:
             row.pop("accuracy", None)

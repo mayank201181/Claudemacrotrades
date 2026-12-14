@@ -88,6 +88,7 @@ class Book:
         self._columns, self._dates, self._tail = {}, {}, {}
         self._current, self._recent, self._sealed = _Stats(), _Stats(), _Stats()
         self._triangles, self._last_triangles = [], []
+        self.fx_cuts, self.fx_review = {}, []
         for key, shard in data.items():
             prior = self.previous.get(key, {})
             if (prior.get("sha256") and prior["sha256"] == self.meta[key].get("sha256")
@@ -289,4 +290,5 @@ def audit(book, series, *, remote=False):
             pass
     return dict(window="full" if book.full else "append", counts=counts(book.results()),
                 recent=counts(book.results(recent=True)), fx=book.top(), recent_fx=book.top(True),
+                fx_review=book.fx_review,
                 gaps=dict(book.gap_list), flagged=sum(flagged(r["accuracy"]) for r in series))

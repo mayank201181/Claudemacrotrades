@@ -38,6 +38,7 @@ class Context:
 
     def __init__(self, specs, start, end, full):
         self.specs = {row["id"]: row for row in specs}
+        self.fx_cuts = {}
         self.start, self.end, self.full = start, end, full
         self.now = pd.Timestamp.now(tz="UTC")
         self.lock = threading.Lock()
@@ -221,6 +222,17 @@ def _ny(ctx, sym, feed, start, end):
             observed = observed.loc[ctx.now - pd.Timedelta(days=730):]
             real = observed.index[(observed.close > 0) & (observed.index.minute == 0)]
             traded = (real.tz_convert(NY).tz_localize(None) + pd.Timedelta(hours=7)).normalize()
+            # Preserve proof of an active endpoint before A45 quiet-hour fill.
+            # This optional evidence never changes which bars are acquired.
+            if hasattr(ctx, "fx_cuts"):
+                try:
+                    from .fx_review import observed_hours
+                    cuts = observed_hours(observed, stop, NY)
+                    with ctx.lock:
+                        for field, days in cuts.items():
+                            ctx.fx_cuts.setdefault(sym, {}).setdefault(field, {}).update(days)
+                except Exception:
+                    pass  # No relaxation without an independent active quote.
             hourly = feeds.fill_quiet_hours(observed)
             dates = (hourly.index.tz_convert(NY).tz_localize(None) + pd.Timedelta(hours=7)).normalize()
             hourly = hourly[dates.isin(traded)]
