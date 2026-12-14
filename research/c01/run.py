@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import fcntl
 from datetime import datetime, timezone
 import os
 from pathlib import Path
@@ -51,8 +52,10 @@ def develop(root, directory, workers):
         evaluate(root, out, split, directory, workers)
         if split == "is":
             first = first_mtime((out / "is_parts").glob("*.npz"))
-            if "first_outcome_utc" not in receipt:
-                receipt["first_outcome_utc"] = first
+            with (directory / "grid.csv").open("rb") as mutex:
+                fcntl.flock(mutex, fcntl.LOCK_EX)
+                receipt = load_json(directory / "manifest.json")
+                receipt["first_outcome_utc"] = min(receipt.get("first_outcome_utc", first), first)
                 assert first > receipt["definitions_recorded_utc"]
                 save_json(directory / "manifest.json", receipt)
     print("Development only. Holdout still closed.",flush=True)
@@ -118,7 +121,9 @@ def seal(root, twin, directory):
             shutil.copyfile(s / name, directory / name)
     for dest in [directory, s, twin / "summary"]:
         csv(survivors, dest / "candidates.csv")
-    receipt.update(inputs_index_sha256=digest(root / "inputs.json"),
+    firsts = [first_mtime((build / "summary" / "is_parts").glob("*.npz")) for build in (root,twin)]
+    receipt.update(first_outcome_utc=min(firsts), first_outcome_by_build_utc=firsts,
+                   inputs_index_sha256=digest(root / "inputs.json"),
                    raw_index_sha256=digest(root / "raw.json"), development_rebuild=checks,
                    candidate_count=len(survivors), candidates_sha256=digest(directory / "candidates.csv"),
                    candidate_lock={f:digest(directory / f) for f in ("candidates.csv","directions.csv")},

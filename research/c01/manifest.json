@@ -13,13 +13,41 @@
     "TSMOM": 13662,
     "Trend": 13662
   },
+  "candidate_count": 4865,
+  "candidate_lock": {
+    "candidates.csv": "ef2d778e8133e03bb3e5787a6d85c7c1d30f7abfa4b0d3b815ee024d9ff404f4",
+    "directions.csv": "22731817eecd4d4d8faf10f6ac64e71f4649935af96014784ad04e194466e538"
+  },
+  "candidates_recorded_utc": "2026-12-14T15:14:43.855053+00:00",
+  "candidates_sha256": "ef2d778e8133e03bb3e5787a6d85c7c1d30f7abfa4b0d3b815ee024d9ff404f4",
   "cutoff_utc": "2026-12-14T14:50:24+00:00",
   "definitions_recorded_utc": "2026-12-14T15:03:04.896819+00:00",
   "definitions_sha256": "44a929ddcf735905b87aa5c6cd04250e9b29d1bcba8553e05276551d0e92fbc2",
+  "development_rebuild": {
+    "cells_is.csv.gz": "a6edaa84745530f266bbb315389eb2343586a881fbd4e9c2a99fce51b6ee6145",
+    "cells_validation.csv.gz": "7fce19bb565a37f45ac5a26a230a569b7defe9b662896c9e808254dae6026348",
+    "directions.csv": "22731817eecd4d4d8faf10f6ac64e71f4649935af96014784ad04e194466e538",
+    "is_A.npy": "fb063fe29e64d50957caa593975eb761219d42eeefbb270759a04a3b6714ac06",
+    "is_B.npy": "b25deec63a31b9b2b6f2fd8ef0e742799a22999090ef1ba7dec8b31ce111a450",
+    "is_null.npy": "30dc9ffe7df629c0dc9a8b2ff574fe2c9428e005e2721cb0de9d1d19cf071e3d",
+    "is_weights.npy": "4845d311fe8c62d33ee751336ab237e4ffde97673b69581610d0fd269b04d2bd",
+    "spa_is.csv": "155df7b882053bbec91b01a6edce5d84565295fe31470c1f28a00c9336506702",
+    "spa_validation.csv": "8374a20b17df20db49e2ecc45599b8bb3677a871337a6ab939e88ec073d6eafe",
+    "validation_A.npy": "475101867df14e15cee9bbce3cdff8d240b96d2aa160d0be81bb092e3fa58c8f",
+    "validation_B.npy": "bb6098ac73128099269309431c01fee7d039883ab82587b4c938f8ae780615f0",
+    "validation_null.npy": "399929092008d8a1c5cf333a5fa3cc21bf6cf98105bc598a5b4141c1ebfbb611",
+    "validation_weights.npy": "2523264e7091adb694de9c08cf163ab3f087943d938506c25848ced85b25223e"
+  },
   "draws": 1000,
+  "first_outcome_by_build_utc": [
+    "2026-12-14T15:12:12.648497+00:00",
+    "2026-12-14T15:12:42.608608+00:00"
+  ],
   "first_outcome_utc": "2026-12-14T15:12:12.648497+00:00",
   "holdout_runs": [],
+  "inputs_index_sha256": "2db2bf8346b3ea71e25f3b824cf321ca8ab0ddd4b18bac854f1ebd6f691716d0",
   "pooled_cells": 2442,
+  "raw_index_sha256": "d99b36f14ce67c163ef5e7f26e8727af27013881b1ef8c04701e0d2de23496b7",
   "reference_main": "5e90e0ae6c53fa31e8996a4fe49f690c49046e97",
   "registration": {
     "contracts.csv": "82a26de1551ce8de22e316023d82e3e440ec43d7f05b388f47852dbfd985da11",
