@@ -58,14 +58,30 @@ function results(map, prior) {
 const verdictReasons = new Map([
   ['EXPLAINED',new Set((
     'foreign_holiday official_holiday official_move related_move checked_range verified_basis ' +
-    'roll_basis term_confirmed sparse_tenor monthly_release fixing_calendar prior_confirmed fx_roll fx_carry'
+    'sparse_tenor fixing_calendar prior_confirmed fx_roll fx_carry ' +
+    'suspended_tenor saturday_session seven_day_fix month_end_accrual'
   ).split(' '))],
-  ['FIXED',new Set(['verified_repair','mask_recount','gap_recount','verified_restore'])],
+  ['FIXED',new Set(['verified_repair','mask_recount','gap_recount'])],
   ['UNRESOLVED',new Set([...reasons,...(
     'quarantined evidence_missing alternate_outlier primary_outlier fx_primary fx_secondary ' +
     'fx_stale_primary fx_stale_secondary fx_direct fx_base fx_quote fx_stale_leg fx_persistent ' +
     'fx_roll_only fx_mixed fx_unproven'
   ).split(' ')])],
+]);
+
+const retirement = new Map([
+  ['calendar', ['foreign_holiday','official_holiday','fixing_calendar','saturday_session',
+                'seven_day_fix','month_end_accrual']],
+  ['coverage', ['mask_recount','gap_recount']],
+  ['integrity', ['prior_confirmed','verified_repair']],
+  ['jumps', ['official_move','related_move']],
+  ['curve_gap', ['suspended_tenor','sparse_tenor']],
+  ['gaps', ['suspended_tenor']],
+  ['secondary', ['fx_roll','fx_carry']],
+  ['fx_triangle_open', ['fx_roll']],
+  ['fx_triangle_close', ['fx_roll']],
+  ['intraday_range', ['checked_range']],
+  ['benchmark_curve', ['verified_basis']],
 ]);
 
 function validVerdicts(audit) {
@@ -77,6 +93,7 @@ function validVerdicts(audit) {
     if (!exact(g,['check','verdict','reason','dates']) || !codes.has(g.check) ||
         !verdictReasons.get(g.verdict)?.has(g.reason) || !Array.isArray(g.dates) ||
         !g.dates.length || g.dates.length > 100_000) return false;
+    if (g.verdict !== 'UNRESOLVED' && !retirement.get(g.check)?.includes(g.reason)) return false;
     const name = [g.check,g.verdict,g.reason].join('/');
     if (unique.has(name)) return false;
     unique.add(name);
@@ -91,7 +108,7 @@ function validVerdicts(audit) {
     }
   }
   return [audit.checks,audit.prior].every(checks =>
-    Object.entries(checks).every(([code,r])=>r.status !== 'fail' || seen.has(code)));
+    Object.entries(checks).every(([code,r])=>r.status !== 'fail' || seen.get(code)?.has(r.date)));
 }
 
 export function validAccuracy(a) {

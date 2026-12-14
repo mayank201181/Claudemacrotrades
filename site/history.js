@@ -37,6 +37,10 @@
   };
   const words = value => String(value || '').replaceAll('_',' ');
   const reasons = {
+    suspended_tenor:'Treasury suspended publication of this maturity',
+    saturday_session:'Saturday session in the historical Japanese curve file',
+    seven_day_fix:'the publisher reports this administered rate seven days a week',
+    month_end_accrual:'weekend month-end accrual adjustment in the index',
     foreign_holiday:'foreign publisher reported on a local holiday',
     official_holiday:'publisher confirms the holiday observation',
     official_move:'official observations confirm the move',

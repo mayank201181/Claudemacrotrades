@@ -244,6 +244,8 @@ test('Private review permits only typed reason codes, dates and dispositions',()
   reject(v=>v.groups.splice(2,1)); // A raw failure cannot disappear from the review.
   reject(v=>v.groups.splice(0,2));
   reject(v=>v.groups[3].reason='fx_roll');
+  reject(v=>v.groups[3].reason='mask_recount');
+  reject(v=>v.groups[0].reason='official_holiday');
   reject(v=>v.groups[1].reason='verified_repair');
 });
 
