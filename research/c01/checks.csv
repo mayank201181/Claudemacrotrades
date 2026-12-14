@@ -1,0 +1,8 @@
+check,status,detail
+a. Definition lock,PASS,SHA-256 recorded 2026-12-14T15:03:04.896819+00:00. First outcome file 2026-12-14T15:12:12.648497+00:00.
+b. Candidate lock,PASS,"4,865 candidates hashed 2026-12-14T15:14:43.855053+00:00. First holdout file 2026-12-14T15:19:59.615926+00:00. One payoff pass."
+c. Two independent replications,PASS,"25 random keys plus every PASS, ISOLATED and WATCH. 946 unique holdout keys. Maximum absolute discrepancy 4.263e-14. See comparison.csv."
+d. No look-ahead,PASS,"25 distinct cut dates across three splits. Truncated inputs, event clocks, next opens, stops and expiries verified on 150 active occurrences. See clock_audit.csv."
+e. Seeded simulation and inference,PASS,"1,000 draws per test. Both placebos independently sampled. Common stationary weights, RW, BH, SPA and deflated scores checked independently. See stat_checks.csv and rebuild.csv."
+f. Two raw rebuilds,PASS,Independent raw replays and development evaluations. Identical panels and cell files. Within one holdout launch both builds aggregate a single immutable payoff tape. See rebuild.csv.
+g. Adversarial tests,PASS,"79 tests. 4,865 candidate challenges. See redteam_notes.md and redteam_checks.csv."

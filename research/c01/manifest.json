@@ -39,6 +39,7 @@
     "validation_weights.npy": "2523264e7091adb694de9c08cf163ab3f087943d938506c25848ced85b25223e"
   },
   "draws": 1000,
+  "first_holdout_outcome_utc": "2026-12-14T15:19:59.615926+00:00",
   "first_outcome_by_build_utc": [
     "2026-12-14T15:12:12.648497+00:00",
     "2026-12-14T15:12:42.608608+00:00"
@@ -46,9 +47,18 @@
   "first_outcome_utc": "2026-12-14T15:12:12.648497+00:00",
   "holdout_runs": [
     {
+      "cells_sha256": "0e0b603361c8d369e75426b1e814649a7c61af1f279837199ce09f0ee5504e31",
+      "finished_utc": "2026-12-14T15:20:47.191389+00:00",
+      "labels_sha256": "d45085ae4c406fa2cf1abd3b997456c30b518b5fec145ccc26cbd9a2d52c0941",
       "reason": "single registered evaluation",
+      "replica_checks": [
+        "replica_one.py",
+        "replica_two.py"
+      ],
       "started_utc": "2026-12-14T15:19:58.673389+00:00",
-      "status": "started"
+      "status": "computed",
+      "verification_finished_utc": "2026-12-14T15:21:02.020244+00:00",
+      "verified_keys": 946
     }
   ],
   "inputs_index_sha256": "2db2bf8346b3ea71e25f3b824cf321ca8ab0ddd4b18bac854f1ebd6f691716d0",
