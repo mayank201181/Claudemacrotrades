@@ -34,6 +34,7 @@ def refresh(store, specs, provider, mode, run_id, now, *, health=False, remote_c
     # including retained shards after an outage. No second Blob read or rewrite.
     from .accuracy import Book, WINDOW, audit as audit_book
     selected, secondary, starts = {}, {}, {}
+    ranges, revalidated, thin = {}, {}, {}
 
     # Consult only the previous immutable peer, never a parallel worker's
     # provisional correction. Reuse these two loads in the workers below.
@@ -105,6 +106,13 @@ def refresh(store, specs, provider, mode, run_id, now, *, health=False, remote_c
             selected[key] = data
             if not prior:
                 starts[key] = data["d"][0]
+            try:
+                from .review_evidence import publisher_dates
+                publisher_dates(spec, batch, data, revalidated, ranges)
+                if spec.get("feed") in {"swap_curve", "malaysia_benchmarks"} and batch.get("thin_sessions"):
+                    thin[key] = frozenset(batch["thin_sessions"])
+            except Exception:
+                pass  # Optional controls cannot invalidate or supply a shard.
         except NoPrints as exc:
             # Only verified tapes can report sparse days. Keep any good history
             # (including historical comparison results) byte-for-byte intact.
@@ -163,13 +171,29 @@ def refresh(store, specs, provider, mode, run_id, now, *, health=False, remote_c
     try:
         changed = any(s.get("quarantine") != previous.get(s["id"], {}).get("quarantine")
                       for s in series)
-        for s in series:
-            if s.get("quarantine") and s["id"] in selected:
-                selected[s["id"]] = usable(selected[s["id"]], s)
-        baseline = full or changed or any(s["rows"] and "accuracy" not in s for s in previous.values())
-        book = Book({s["id"]: s for s in specs}, {r["id"]: r for r in series}, selected,
+        masked = {}
+        metadata = {s["id"]: dict(s) for s in series}
+        for key, meta in metadata.items():
+            if meta.get("quarantine") and key in selected:
+                physical = selected[key]
+                visible = selected[key] = usable(physical, meta)
+                # Check the digest-pinned physical count first. Use precisely
+                # the same mask as the reader for released dates and gaps.
+                if (visible is not physical and meta["rows"] == len(physical["d"])
+                        and (meta["first"], meta["last"]) == (physical["d"][0], physical["d"][-1])):
+                    removed = sorted(set(physical["d"]) - set(visible["d"]))
+                    if removed:
+                        masked[key] = removed
+                        meta.update(rows=len(visible["d"]), first=next(iter(visible["d"]), ""),
+                                    last=next(reversed(visible["d"]), ""))
+        baseline = full or changed or any(s["rows"] and "verdicts" not in s.get("accuracy", {})
+                                          for s in previous.values())
+        book = Book({s["id"]: s for s in specs}, metadata, selected,
                     full=baseline, secondary=secondary, starts=starts, previous=previous, asof=asof)
+        book.pinned, book.thin = set(selected), thin
         book.fx_cuts = getattr(ctx, "fx_cuts", {})
+        book.fx_evidence = getattr(ctx, "fx_evidence", {})
+        book.masked, book.ranges, book.revalidated = masked, ranges, revalidated
         report = audit_book(book, series, remote=remote_checks)
         # Keep one bounded last-full summary after daily appends. Never carry it
         # across registry migrations or nest yesterday's report recursively.
@@ -182,6 +206,11 @@ def refresh(store, specs, provider, mode, run_id, now, *, health=False, remote_c
         receipt["accuracy"] = report
         latest["accuracy_report"] = {k: report[k] for k in
                                      ("window", "counts", "recent", "fx", "recent_fx", "baseline", "fx_review") if k in report}
+        from technicals.chart_archive import json_bytes
+        if len(json_bytes(latest)) > 12_000_000:
+            raise ValueError("Oversize private accuracy report")
+        pack(latest)
+        pack(receipt)
     except Exception as exc:  # noqa: BLE001 - diagnostics must not block publication
         for row in series:
             row.pop("accuracy", None)

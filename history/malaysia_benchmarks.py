@@ -27,7 +27,7 @@ def route(key):
     )
 
 
-def _panel(raw):
+def _panel(raw, *, nontrading=None):
     rows = csv.DictReader(raw.decode("utf-8-sig").splitlines())
     if not {"instrument", "tenure", "date", "volume", "close"} <= set(rows.fieldnames or ()):
         raise ValueError("Unexpected BNM benchmark yield columns")
@@ -44,6 +44,8 @@ def _panel(raw):
         close = float(row["close"]) if row["close"] else None
         if not math.isfinite(volume) or (close is not None and not math.isfinite(close)):
             raise ValueError("Invalid MGS benchmark observation")
+        if nontrading is not None and row["volume"] and volume == 0:
+            nontrading[tenor].add(day)
         panel[tenor][day] = close if volume > 0 else None
     return panel
 
@@ -59,7 +61,11 @@ def fetch(ctx, spec, start, end):
     if (not expected or spec.get("unit", "bp") != "bp" or
             any(spec[k] != expected[k] for k in ("symbol", "second_symbol", "source_url", "second_source_url"))):
         raise ValueError("Unrecognised MGS benchmark")
-    panel = ctx.once(("bnm-traded-mgs",), lambda: _panel(curves._get(ctx, URL)))
+    def published():
+        idle = {tenor: set() for tenor in TENORS.values()}
+        return _panel(curves._get(ctx, URL), nontrading=idle), idle
+
+    panel, idle = ctx.once(("bnm-traded-mgs",), published)
     values = panel[TENORS[key]]
     primary = _closes(values, start, end)
     if not primary:
@@ -79,4 +85,5 @@ def fetch(ctx, spec, start, end):
             warnings.append("no_second_observations")
     except Exception:
         warnings.append("second_unavailable")
-    return dict(primary=primary, secondary=other, prefix=[], rolls=[], warnings=warnings)
+    thin = sorted(d for d in idle[TENORS[key]] if start <= d <= end)
+    return dict(primary=primary, secondary=other, prefix=[], rolls=[], warnings=warnings, thin_sessions=thin)
