@@ -508,7 +508,7 @@ of an hourly high or low, stop on an hourly close (v15, from 26 Oct). Retention:
     042 (HYG 7 Oct and 4 Nov, ^VIX 23 Nov twice); the one card the 4 Nov print touched had closed on view, so no booked
     result changes. (d) `dash.bars` 1d duplicates (2,137 dates): the hourly run archived Yahoo's running bar under a
     new fetch-time stamp every hour; dash-mark now archives only the session bars it scores with (FX on the New York
-    cut) and, for a symbol with stray rows, writes its whole fetched year of session bars and then deletes the strays
+    cut), each stamped at its session close so that `ts::date` is the session date (Codex P1), and, for a symbol with stray rows, writes its whole fetched year of session bars and then deletes the strays
     (15 symbols a run, so the first hours repair the archive; Codex P1 on #444); symbols no longer fetched keep their
     old rows (nothing reads them). (e) two Fable questions never resolved: resolved in the owner's paste (private part).
     (f) scorecard against database: the database counted the macro sleeve (Mnn) in the Fable book; `review_inputs` now

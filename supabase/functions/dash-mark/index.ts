@@ -187,7 +187,11 @@ Deno.serve(async (req) => {
       // the 17:00 New York cut, others on the venue's session, and never Yahoo's running bar (it is stamped at the
       // fetch time, so every hourly run had added a new row for the same date: 2,137 duplicate dates on 14 Dec).
       const keepD = dd.filter((b) => Number.isFinite(b.ce ?? NaN));
-      const dailyRow = (b: Bar) => ({ symbol: s, interval: '1d', ts: new Date(b.ts), o: b.o, h: b.h, l: b.l, c: b.c });
+      // A daily row is stamped at its session's close (Codex P1 on #444): its UTC date is then the session date for
+      // every venue (FX 21:00/22:00 UTC, US 20:00-22:00, Europe 16:30, Asia 05:30-09:00 UTC), which is how
+      // scripts/macro_sleeve/replay.sql reads it (ts::date). Yahoo's own stamps (local midnight in Tokyo is 15:00 UTC
+      // the day before; the FX session bar starts at the previous day's cut) put some rows on the day before.
+      const dailyRow = (b: Bar) => ({ symbol: s, interval: '1d', ts: new Date(b.ce!), o: b.o, h: b.h, l: b.l, c: b.c });
       const rows = [
         // The archive takes the latest two days of hourly bars and two weeks of daily bars each hour (it took 200
         // and 60, nearly all unchanged: with ~150 symbols the upserts pushed the run past the worker's 2 s CPU cap).
@@ -199,12 +203,12 @@ Deno.serve(async (req) => {
       // stamp for a session) is removed, so the archive repairs itself. A symbol with such rows first gets its whole
       // fetched year of session bars written, then the strays go; at most REPAIR_BUDGET symbols a run do this (the
       // CPU cap), the rest follow in later runs. Once repaired, a symbol has no strays (the running bar is never
-      // written), so this costs one count a symbol an hour. A snapshot can be stamped hours before its session's own
-      // stamp (ESZ26 00:57 UTC against 05:00 UTC), hence the 20 hours; the session before the first kept one is
-      // stamped at least 23 hours earlier.
+      // written), so this costs one count a symbol an hour. The window starts 23 hours before the first kept session's
+      // close: every old stamp of that session (Yahoo's London midnight for FX, 22 h before the cut; a futures
+      // snapshot of the evening before) is later than that, and the session before it closed 23 or more hours earlier.
       if (keepD.length && !dry) {
-        const keepTs = keepD.map((b) => new Date(b.ts).toISOString());
-        const from = new Date(keepD[0].ts - 20 * HOUR);
+        const keepTs = keepD.map((b) => new Date(b.ce!).toISOString());
+        const from = new Date(keepD[0].ce! - 23 * HOUR);
         const [{ n }] = await sql`select count(*)::int n from dash.bars where symbol = ${s} and interval = '1d' and ts > ${from}
           and not (ts = any(${keepTs}::timestamptz[]))`;
         if (n > 0 && repairBudget > 0) {
