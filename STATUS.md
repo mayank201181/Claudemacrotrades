@@ -2005,7 +2005,7 @@ a compliance view). Details in `docs/history.md`.
     AMFX-style analysis").** Gap found in the 14 Dec Fable edition: breadth without one argued setup; the week's biggest
     G10 event pair (UK CPI Wed, BoE Thu) got no lean; a "crowded dollar" claim rested on one CFTC slice. Built: task
     `trig_01UQQsURBQ7MeUj3dPRF2rYG` Mon/Thu 16:37 SGT (`docs/deep_dive.md`), `scripts/deep_dive/posmom.py` (G10
-    positioning + momentum board from `cftc-data` and Yahoo), R89 (Fable only: reads the deep dive and says agree or
+    positioning + momentum board from `cftc-data` and Yahoo), R89 (Fable only, IN FORCE 14 Dec 23:36 SGT on his yes; item 2 widened 15 Dec to any theme of the coming days: reads the deep dive and says agree or
     disagree, four-part lean on the week's biggest event, positioning claims quote the board plus one other slice).
     First run fired by hand 14 Dec night. CHECK: Thu 17 Dec run lands and posts; Fable editions from the day R89 is in
     force print the footer "Deep dive: ...; Biggest event: ...; Posmom: ...". Not built: completeness-gate check for the
