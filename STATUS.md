@@ -1992,8 +1992,13 @@ a compliance view). Details in `docs/history.md`.
     Checked through the built-in browser, zero Mac visits: Codex cloud (chatgpt.com/codex/cloud, Pro plan) is reachable
     and drivable; Persistent mode is offered there; `Claudemacrotrades` is listed for a cloud environment (none created
     yet); "128 subagents" is a local app/CLI config value from an OpenAI post, not a cloud setting. Plan, allocation,
-    gates and budget: `docs/codex_research.md`. Pilot prompt `astra_tasks/C01_regime_conditioned_signals.md`. WAITING
-    on his yes to create the environment and run C01 (12 agents max, 6 h, stop if the weekly limit falls 20 points).
+    gates and budget: `docs/codex_research.md`. Pilot prompt `astra_tasks/C01_regime_conditioned_signals.md`. His yes 14 Dec
+    22:36 SGT with caps 120 agents, 12 h, stop at a 30-point weekly-limit fall. Codex cloud environment
+    "Claudemacrotrades" created and published 22:47 SGT (its setup run passed 967 Python and 135 Node tests; internet
+    limited to package managers plus 31 public data and paper domains; unrestricted internet was refused by the safety
+    check). C01 RUNNING since 22:50 SGT 14 Dec, Persistent, chat https://chatgpt.com/local/6b20022c-87e0-83ec-991a-d4862afca08e ;
+    weekly limit 85% left at start, stop at 55% or 10:50 SGT 15 Dec; Claude checks usage hourly. Uses only the PUBLIC
+    data branches (no share key: its draft PR lands in this public repo). Daily 10:00 Codex trade-ideas idea waits on C01.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
