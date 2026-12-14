@@ -93,4 +93,6 @@ lessons row and no rule, checked in the database and the mailbox afterwards.
 - The cuts cover the Fable book's linear cards. Convexity cards (R01) are few and are read from `review_inputs`.
 - An alternate whose proxy and side already had an open shadow row keeps the older row's reason, so the
   card-against-alternates counts are a floor.
-- `first_seen` is a UTC date, so a card written before 08:00 SGT counts on the day before in the 28-day counts.
+- `first_seen` is the SGT date (dash-ingest since 27 Nov 2026; the ten older cards stored a day early were moved by
+  migration 042). The macro sleeve (Mnn, tclass macro) is its own book: `trades_linear` keys it `fable_sleeve` and the
+  cuts leave it out.

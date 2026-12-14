@@ -22,7 +22,7 @@
 // (2) a sleeve fill: status pending -> open (void for a market entry that fails the half-stop test), filled, entry and the meta keys filled_by and fill_basis, written
 // only while the row is still pending and unfilled. Migration 033 keeps dash_sleeve_upsert from undoing that fill.
 import postgres from 'npm:postgres@3.4.4';
-import { type Bar, barDate, completeDaily as completeDailyAt, fxNySessions, HOUR, ideaRef, markLinear, markLive, oneR as planned1R, stampDaily } from '../_shared/marks.ts';
+import { type Bar, barDate, completeDaily as completeDailyAt, dropBadTicks, fxNySessions, HOUR, ideaRef, markLinear, markLive, oneR as planned1R, stampDaily } from '../_shared/marks.ts';
 import { cardFromMeta, fxBase, liveSinceFill, markConvexity } from '../_shared/convexity.ts';
 import { scoreTwin } from '../_shared/twin.ts';
 import { sleeveLimitFill, sleeveMarketFill, type SleeveRow } from '../_shared/sleeve.ts';
@@ -60,9 +60,10 @@ function runSource() {
     });
     // Daily bars carry the venue's session date and close time (EDGE-001: a US stock bar is stamped 14:30 UTC).
     // A16 EDGE-07: a daily series with no venue time zone cannot be dated, so it is not used (hourly bars are UTC).
-    if (interval !== '1d') return out;
+    // Bad ticks are cut before anything reads the bars (dropBadTicks, scorer item 11, 14 Dec 2026).
+    if (interval !== '1d') return dropBadTicks(out);
     const tz = res.meta?.exchangeTimezoneName;
-    return tz ? stampDaily(out, tz, symbol) : [];
+    return tz ? stampDaily(dropBadTicks(out), tz, symbol) : [];
   }
   return { yahoo, fetchErr };
 }
@@ -85,6 +86,8 @@ function combine(a: Bar[], b: Bar[], op: '-' | '/', daily: boolean): Bar[] {
   return out;
 }
 
+// Symbols whose daily archive is rewritten in one run (scorer item 11, 14 Dec 2026).
+const REPAIR_BUDGET = 15;
 const SGT = 8 * 3600000;
 const sgtDate = (t: number) => new Date(t + SGT).toISOString().slice(0, 10);
 // Daily session dates and close times come from the venue's time zone (marks.ts stampDaily, barDate).
@@ -166,6 +169,7 @@ Deno.serve(async (req) => {
       if (Date.parse(i.d + 'T00:00:00Z') < old) for (const l of legs(i.proxy).legs) longHourly.add(l);
     }
     const hourly = new Map<string, Bar[]>(), daily = new Map<string, Bar[]>(), hourlyRaw = new Map<string, Bar[]>();
+    let repairBudget = REPAIR_BUDGET;
     for (const s of symbols) {
       // A16 EDGE-05: an FX symbol's daily bars are built from its hourly bars on the 17:00 New York cut (Yahoo's
       // daily FX bar is a London-midnight bar), so FX always fetches six months of hourly bars, and only those.
@@ -177,14 +181,44 @@ Deno.serve(async (req) => {
       // Linear marks and idea references read the six-month series where one was fetched (copies: the
       // convexity code stamps its own liveness on hourlyRaw).
       hourly.set(s, markLive(long && h6.length ? h6.map((b) => ({ ...b })) : h));
-      daily.set(s, fx ? fxNySessions(h6) : d);
+      const dd = fx ? fxNySessions(h6) : d;
+      daily.set(s, dd);
+      // The daily archive holds the bars the scorer reads, one row per session (14 Dec 2026, scorer item 11): FX on
+      // the 17:00 New York cut, others on the venue's session, and never Yahoo's running bar (it is stamped at the
+      // fetch time, so every hourly run had added a new row for the same date: 2,137 duplicate dates on 14 Dec).
+      const keepD = dd.filter((b) => Number.isFinite(b.ce ?? NaN));
+      // A daily row is stamped at its session's close (Codex P1 on #444): its UTC date is then the session date for
+      // every venue (FX 21:00/22:00 UTC, US 20:00-22:00, Europe 16:30, Asia 05:30-09:00 UTC), which is how
+      // scripts/macro_sleeve/replay.sql reads it (ts::date). Yahoo's own stamps (local midnight in Tokyo is 15:00 UTC
+      // the day before; the FX session bar starts at the previous day's cut) put some rows on the day before.
+      const dailyRow = (b: Bar) => ({ symbol: s, interval: '1d', ts: new Date(b.ce!), o: b.o, h: b.h, l: b.l, c: b.c });
       const rows = [
         // The archive takes the latest two days of hourly bars and two weeks of daily bars each hour (it took 200
         // and 60, nearly all unchanged: with ~150 symbols the upserts pushed the run past the worker's 2 s CPU cap).
         ...h.slice(-48).map((b) => ({ symbol: s, interval: '60m', ts: new Date(b.ts), o: b.o, h: b.h, l: b.l, c: b.c })),
-        ...d.slice(-10).map((b) => ({ symbol: s, interval: '1d', ts: new Date(b.ts), o: b.o, h: b.h, l: b.l, c: b.c })),
+        ...keepD.slice(-10).map(dailyRow),
       ];
       if (rows.length && !dry) await sql`insert into dash.bars ${sql(rows)} on conflict (symbol, interval, ts) do update set o = excluded.o, h = excluded.h, l = excluded.l, c = excluded.c`;
+      // Any other daily row in the fetched year (running-bar snapshots, Yahoo's London-midnight FX bars, a second
+      // stamp for a session) is removed, so the archive repairs itself. A symbol with such rows first gets its whole
+      // fetched year of session bars written, then the strays go; at most REPAIR_BUDGET symbols a run do this (the
+      // CPU cap), the rest follow in later runs. Once repaired, a symbol has no strays (the running bar is never
+      // written), so this costs one count a symbol an hour. The window starts 23 hours before the first kept session's
+      // close: every old stamp of that session (Yahoo's London midnight for FX, 22 h before the cut; a futures
+      // snapshot of the evening before) is later than that, and the session before it closed 23 or more hours earlier.
+      if (keepD.length && !dry) {
+        const keepTs = keepD.map((b) => new Date(b.ce!).toISOString());
+        const from = new Date(keepD[0].ce! - 23 * HOUR);
+        const [{ n }] = await sql`select count(*)::int n from dash.bars where symbol = ${s} and interval = '1d' and ts > ${from}
+          and not (ts = any(${keepTs}::timestamptz[]))`;
+        if (n > 0 && repairBudget > 0) {
+          repairBudget--;
+          for (let i = 0; i < keepD.length; i += 200) {
+            await sql`insert into dash.bars ${sql(keepD.slice(i, i + 200).map(dailyRow))} on conflict (symbol, interval, ts) do update set o = excluded.o, h = excluded.h, l = excluded.l, c = excluded.c`;
+          }
+          await sql`delete from dash.bars where symbol = ${s} and interval = '1d' and ts > ${from} and not (ts = any(${keepTs}::timestamptz[]))`;
+        }
+      }
     }
     const series = (proxy: string, daily_: boolean): Bar[] => {
       const { legs: ls, op } = legs(proxy);
