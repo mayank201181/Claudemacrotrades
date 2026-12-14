@@ -2,9 +2,8 @@
 from __future__ import annotations
 
 from concurrent.futures import ProcessPoolExecutor
-from functools import partial
+from copy import copy
 import multiprocessing as mp
-from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -119,18 +118,15 @@ def empty_data(names):
                 membership=np.zeros((0,N_BUCKETS),bool))
 
 
-def asset_work(asset, env):
-    H = env.history
-    meta = H.inv.loc[asset]
+def aggregate(asset, env, panel, plans):
+    """The read-only price paths have already been evaluated once."""
+    meta = env.history.inv.loc[asset]
     names = variants(meta.asset_class, meta.has_cot)
-    panel = H.panel(asset, through=SPLITS[env.split][1])
-    if env.split == "holdout":
-        assert env.permit
     results, fitted = [], []
     for h in HORIZONS:
         indices = env.index[asset,h]
         measurements = np.tile(estimate([],[]), (len(indices),1))
-        plan = paths(panel, meta, h, env.split)
+        plan = plans[h]
         store = env.parts / f"{asset}_{h}.npz"
         if plan is None:
             if env.split == "is":
@@ -236,6 +232,12 @@ class Run:
             self.index[a,h] = idx
         self.fixed = ({} if split=="is" else read(outdir / "directions.csv").set_index(
             ["asset","variant","h"]).orientation.to_dict())
+        self.reductions = []
+        self.allocate(outdir)
+
+    def allocate(self, outdir):
+        split = self.split
+        self.output = outdir
         self.parts = outdir / (split + "_parts")
         self.parts.mkdir(parents=True, exist_ok=False)
         self.days, self.weights = stationary(split)
@@ -250,23 +252,54 @@ _CONTEXT = None
 
 
 def calculate(asset):
-    return asset_work(asset, _CONTEXT)
+    env = _CONTEXT
+    views = [env] + env.reductions
+    panels = [v.history.panel(asset, through=SPLITS[env.split][1]) for v in views]
+    for other in panels[1:]:
+        if not other.equals(panels[0]):
+            raise RuntimeError(f"Twin input discrepancy: {asset}")
+    # One date × side × horizon payoff tape. The twin uses only its own
+    # signals and these immutable paths. The two replicas are separate audits.
+    assert env.permit
+    plans = {h: paths(panels[0], env.history.inv.loc[asset], h, env.split) for h in HORIZONS}
+    for plan in plans.values():
+        if plan is not None:
+            for arr in plan:
+                arr.setflags(write=False)
+    return [aggregate(asset, v, panel, plans) for v, panel in zip(views,panels)]
 
 
-def evaluate(root, outdir, split, registered, workers):
+def evaluate(root, outdir, split, registered, workers, twin=None):
     global _CONTEXT
     assert _CONTEXT is None
     env = _CONTEXT = Run(root, outdir, split, registered)
-    df = env.grid.copy()
-    stats = np.zeros((len(df),len(OUT)))
-    fitted = []
+    if twin is not None:
+        second = copy(env)
+        second.history = History(twin / "inputs")
+        second.fixed = read(twin / "summary" / "directions.csv").set_index(
+            ["asset","variant","h"]).orientation.to_dict()
+        second.allocate(twin / "summary")
+        second.reductions = []
+        env.reductions.append(second)
+    views = [env] + env.reductions
+    matrices = [np.zeros((len(v.grid),len(OUT))) for v in views]
+    orientations_by_view = [[] for _ in views]
     with ProcessPoolExecutor(max_workers=workers, mp_context=mp.get_context("fork")) as pool:
-        for k,(asset, rows, orientation) in enumerate(pool.map(calculate, env.history.inv.index),1):
-            for index, values in rows:
-                stats[index] = values
-            fitted.extend(orientation)
+        for k,records in enumerate(pool.map(calculate, env.history.inv.index),1):
+            for j,(asset, rows, orientation) in enumerate(records):
+                for index, values in rows:
+                    matrices[j][index] = values
+                orientations_by_view[j].extend(orientation)
             if k % 5 == 0:
                 print(utc(), split, k, "assets processed",flush=True)
+    tables = [reduce_tables(*args) for args in zip(views, matrices, orientations_by_view)]
+    _CONTEXT = None
+    return tables[0]
+
+
+def reduce_tables(env, stats, fitted):
+    df = env.grid.copy()
+    outdir, split = env.output, env.split
     if split == "is":
         fit = pd.DataFrame(fitted).sort_values(["asset","variant","h"])
         assert len(fit)==len(df[df.bucket.eq("all") & ~df.asset.str.startswith("@")])
@@ -285,5 +318,4 @@ def evaluate(root, outdir, split, registered, workers):
     csv(spa, outdir / f"spa_{split}.csv")
     csv(df, outdir / f"cells_{split}.csv.gz")
     print(utc(), split, "done",len(df),"rows",int(df.n.gt(0).sum()),"observed",flush=True)
-    _CONTEXT = None
     return df

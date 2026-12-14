@@ -167,6 +167,11 @@ def launch(root,twin,directory,workers):
         for file,sha in {**receipt["candidate_lock"],**receipt["development_rebuild"]}.items():
             if digest(build / "summary" / file)!=sha:
                 raise ValueError(f"Modified pre-holdout artifact: {file}")
+    successful = read(root / "preflight/comparison.csv")
+    assert len(successful) == 72 and successful.status.eq("PASS").all()
+    assert read(root / "preflight/redteam_checks.csv").status.eq("PASS").all()
+    for split in ("is","validation"):
+        assert read(root / f"preflight/stats_{split}.csv").status.eq("PASS").all()
     opened = utc()
     assert receipt["candidates_recorded_utc"] < opened
     with (root / "holdout.open").open("x") as permit:
@@ -175,7 +180,7 @@ def launch(root,twin,directory,workers):
                                         status="started"))
     save_json(directory / "manifest.json",receipt)
     summary = root / "summary"
-    test = evaluate(root, summary, "holdout", directory, workers)
+    test = evaluate(root, summary, "holdout", directory, workers, twin=twin)
     receipt["first_holdout_outcome_utc"] = first_mtime((summary / "holdout_parts").glob("*.npz"))
     assert receipt["first_holdout_outcome_utc"] > opened
     chosen = read(summary / "candidates.csv")
