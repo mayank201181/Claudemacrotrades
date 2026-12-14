@@ -245,7 +245,12 @@ def hybrid(today):
 
 def laggards(today):
     d = get("drivers-data/laggards.json")
-    out = [f"### 2f LAGGARDS (who has not followed a broad move; Drivers tab, R90) built {str(d.get('built_at'))[:16]}Z, "
+    try:
+        built = dt.datetime.fromisoformat(str(d.get("built_at")).replace("Z", "+00:00")).astimezone(SGT).date()
+        bstate = "built today" if built >= today else f"STALE: built {built.isoformat()} SGT, not today"
+    except Exception:  # noqa: BLE001
+        bstate = "STALE (no build time)"
+    out = [f"### 2f LAGGARDS (who has not followed a broad move; Drivers tab, R90) built {str(d.get('built_at'))[:16]}Z ({bstate}), "
            f"expected session {d.get('expected_session')}",
            "market | flag | horizon | direction to catch up | residual z (1w/1m/3m) | trigger"]
     rows = list(d.get("fx") or [])

@@ -57,6 +57,7 @@ def test_build():
     assert "DAX: MACD signal cross (D, short)" in text and "SPX:" not in text  # variants fold, only new signals
     assert "2c VOL (Vol tab) as of 2026-12-10 (STALE by 2 weekdays)" in text
     assert "USDSGD | LAGGARD | 3m | USD up | -0.7/-1.5/-3.4 | TRIGGERED (2026-12-14)" in text and "USDJPY | " not in text.split("2f LAGGARDS")[1].split("2g")[0]
+    assert "(built today)" in text
     assert "LEAD L1 test" in text
     assert "3c EXTREMES SCANNER" in text and "OLDER THAN 30 H, not inlined" in text and "old scan" not in text
     assert "3h REACTION TABLE (how far markets move on each release): not found" in text
