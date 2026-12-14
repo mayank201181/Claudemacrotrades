@@ -178,9 +178,25 @@ def _listed_prefix(spec, old, meta, prior, primary, prefix, audit):
 def merge(spec, old, feed, end, full=False, prior_meta=None):
     prior = as_rows(old)
     primary = normal(feed["primary"], end)
+    secondary = normal(feed.get("secondary", []), end)
+    recheck = feed.get("recheck_ks200") is True
+    if recheck:
+        # Only the original Yahoo print for this exact completed session
+        # can anchor a backfill. No carry, commercial proxy or Naver tail.
+        if (primary or not prior or max(prior) != end or end not in secondary
+                or spec.get("stored_ks200_day") != end or spec["id"] != "KOSPI200"
+                or not _same_listing(spec, old, prior_meta)
+                or spec["source"] != "Yahoo Finance" or spec["symbol"] != "^KS200"
+                or spec.get("second_symbol") != "KPI200" or spec.get("second") != "Naver Finance"
+                or not prior_meta.get("primary_first") or prior_meta["primary_first"] > end
+                or (prior_meta.get("prefix_last") or "") >= end):
+            raise ValueError("Missing same-session KOSPI 200 anchor")
+        primary[end] = prior[end]
     if not primary or (prior and max(primary) < max(prior)):
         raise ValueError("Primary unavailable or regressed")
-    audit = compare(spec, primary, normal(feed.get("secondary", []), end), expected=end)
+    audit = compare(spec, primary, secondary, expected=end)
+    if recheck:
+        audit["rechecked_stored_session"] = end
     audit.update(convention=spec["convention"], second=spec["second"],
                  warnings=[str(x)[:120] for x in feed.get("warnings", [])][:8])
     # Prefixes are close-only except for verified raw cash-index OHLC.

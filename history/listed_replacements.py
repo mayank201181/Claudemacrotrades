@@ -109,6 +109,11 @@ def _cash(key, lo, hi, now):
             meta["instrumentType"], meta["dataGranularity"]) != (symbol, name, venue, "INDEX", "1d"):
         raise ValueError("Wrong cash index or frequency")
     zone = ZoneInfo(meta["exchangeTimezoneName"])
+    # ^KS200 is a snapshot. Once Seoul opens, a request ending just after
+    # Friday can contain valid metadata with no timestamp or quote columns.
+    if (key == "KOSPI200" and not result.get("timestamp")
+            and result.get("indicators", {}).get("quote") in ([], [{}])):
+        return []
     active = feeds.forming_day(meta, zone, int(now.timestamp()))
     quote_rows = result["indicators"]["quote"][0]
     out = {}
@@ -390,16 +395,22 @@ def fetch(ctx, spec, start, end):
         primary = _cash(key, lo, hi, ctx.now)
         if len(primary) <= 1:
             warnings.append("short_source_window")
-        if primary and key in listed_archive.ARCHIVES and lo < hi:
+        # A still-forming Korean session must neither enter the shard nor
+        # suppress the independent archive. Only merge can validate the pin.
+        revisit = key == "KOSPI200" and not primary and spec.get("stored_ks200_day") == end
+        if (primary or revisit) and key in listed_archive.ARCHIVES and lo < hi:
             try:
                 secondary = listed_archive.fetch(_get, key, lo, hi)
                 if not secondary:
                     warnings.append("no_second_observations")
-                elif lo < date.fromisoformat(primary[0][0]):
+                elif revisit or lo < date.fromisoformat(primary[0][0]):
                     prefix = secondary
             except Exception:
                 # A provider outage cannot substitute for a missing Yahoo close.
                 warnings.append("second_unavailable")
+        if revisit and secondary:
+            return dict(primary=[], secondary=secondary, prefix=prefix, rolls=[], warnings=warnings,
+                        recheck_ks200=True)
     if not primary:
         raise ValueError("No eligible primary observations")
     return dict(primary=primary, secondary=secondary, prefix=prefix, rolls=[], warnings=warnings)
