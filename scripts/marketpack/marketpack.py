@@ -3104,6 +3104,75 @@ def section_k():
     return L, " · ".join(st)
 
 
+LAGGARDS_URL = "https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/drivers-data/laggards.json"
+
+
+def section_l():
+    """L: laggard scan (14 Dec 2026, owner's ask, rule R90) read from the Drivers job's laggards.json."""
+    L = ["## L. LAGGARD SCAN (Drivers job, drivers_live/laggard.py; rates = 1Y/2Y swap/OIS medians from the DTCC public "
+         "tape, FX = USD pairs at 17:00 New York, + = USD up; residual z vs a beta-weighted peer basket over 1w/1m/3m; "
+         "a flag for judgment, never a gate; base rates in docs/laggard_scan.md)"]
+    d = json.loads(get(f"{LAGGARDS_URL}?t={int(NOW.timestamp())}", timeout=30, tries=3))
+    built = dt.datetime.fromisoformat(d["built_at"])
+    age = (NOW - built).total_seconds() / 3600
+    L.append(f"Built {built.astimezone(SGT):%a %d %b %H:%M} SGT" + (f" — STALE by {age / 24:.1f} days, cite nothing from L"
+                                                                    if age > 30 else ""))
+
+    def one(r, kind, tag):
+        v, t = r["h"][r["horizon"]], r.get("trigger") or {}
+        u, dp = ("bp", 0) if kind == "bp" else ("%", 2)
+        lv = (lambda x: "n/a" if x is None else f"{x:.3f}%") if kind == "bp" else (lambda x: "n/a" if x is None else f"{x:.4f}" if x < 100 else f"{x:.2f}")
+        thin = f"; DTCC prints 5d {r['prints_5d']}{' THIN' if r['prints_5d'] < 10 else ''}" if "prints_5d" in r else ""
+        return (f"{tag} {r['key']} {r['horizon']}: moved {v['move']:+.{dp}f}{u} vs peers {v['peer']:+.{dp}f}{u} (beta {r['beta']}, "
+                f"expected {v['expected']:+.{dp}f}{u}, residual z {v['z']:+.1f}, to {v['date']}) | catch-up {r['direction']} | "
+                f"{t.get('status', 'no trigger')}: {t.get('rule', '')} = MA5 {lv(t.get('ma5'))}, prior 5d {lv(t.get('prior5_low'))}"
+                f" to {lv(t.get('prior5_high'))}, last {lv(t.get('last'))} ({t.get('date', 'n/a')}){thin}")
+    # Observation freshness per row (Codex P1, 14 Dec): a fresh build can still hold old market data when a
+    # source stops, so each row's own observation date is checked against the last completed weekday session.
+    exp_s = (NOW.astimezone(dt.timezone.utc).date() - dt.timedelta(days=1))
+    while exp_s.weekday() >= 5:
+        exp_s -= dt.timedelta(days=1)
+
+    def obs_of(r):
+        return r.get("obs_date") or (r.get("h", {}).get(r.get("horizon") or "", {}) or {}).get("date")
+
+    def overdue(r):
+        obs = obs_of(r)
+        try:
+            return max(0, sum(1 for i in range((exp_s - dt.date.fromisoformat(obs)).days)
+                              if (dt.date.fromisoformat(obs) + dt.timedelta(days=i)).weekday() < 5))
+        except (TypeError, ValueError):
+            return 99
+    stale = []
+    n = 0
+    for kind, tag, rows in [("bp", "RATES", r) for _, r in sorted((d.get("rates") or {}).items())] + [("%", "FX", d.get("fx") or [])]:
+        for r in rows:
+            if r.get("flag") == "stale" or (r.get("flag") in ("laggard", "thin", "near") and overdue(r) > 1):
+                stale.append(f"{r['key']} (last own data {obs_of(r) or 'n/a'}, {overdue(r)} sessions behind)")
+            elif r.get("flag") == "laggard":
+                L.append(one(r, kind, tag)); n += 1
+    if not n:
+        L.append("No laggard clears the bar (|residual z| >= 1.5 against a peer move of 1 sd or more).")
+    thin = [r["key"] for rows in (d.get("rates") or {}).values() for r in rows if r.get("flag") == "thin" and overdue(r) <= 1]
+    if thin:
+        L.append("Thin tape, not a flag (fewer than 10 DTCC prints in 5 days; check a second source first): " + ", ".join(thin))
+    near = [r for rows in (d.get("rates") or {}).values() for r in rows if r.get("flag") == "near" and overdue(r) <= 1]
+    near += [r for r in d.get("fx") or [] if r.get("flag") == "near" and overdue(r) <= 1]
+    if near:
+        L.append("Near the bar, watch only (residual z 1.0-1.5 against the peers' move): " + ", ".join(
+            f"{r['key']} {r['horizon']} z {r['h'][r['horizon']]['z']:+.1f}" for r in near))
+    lead = [r["key"] for rows in (d.get("rates") or {}).values() for r in rows if r.get("flag") == "leader"]
+    lead += [r["key"] for r in d.get("fx") or [] if r.get("flag") == "leader"]
+    if lead:
+        L.append("Leaders (ran ahead of peers; no catch-up read): " + ", ".join(lead))
+    if stale:
+        L.append(f"STALE, not ARMED (the market's own data stopped before the last completed session {exp_s}; cite nothing, "
+                 "check the source): " + ", ".join(stale))
+    if d.get("failures"):
+        L.append("Not loaded: " + "; ".join(d["failures"]))
+    return L, (f"{n} laggards" + (f", {len(stale)} stale" if stale else "") if age <= 30 else "stale")
+
+
 # ---------------------------------------------------------------- assemble
 HOW_TO = """HOW TO USE (Macro Takeaways; part of STEP 2 item 1, added 1 Nov 2026 at Mayank's request; this file is data from a pre-run script, its numbers carry their sources)
 1. TAPE: take the TAPE strip levels from section A with the quote times printed there; web-search only a level that is missing here or flagged "stale by N d" or SELF-CHECK FAIL (a closed market's last close is not stale). Reconcile source-quoted levels against A as before.
@@ -3118,7 +3187,8 @@ HOW_TO = """HOW TO USE (Macro Takeaways; part of STEP 2 item 1, added 1 Nov 2026
 10. DOLLAR DRIVERS (added 23 Nov 2026): section I gives the inputs of the DOLLAR DRIVERS block that the rule of that name prints: 2y differentials of USD against EUR and JPY with their changes and how much of USD's 1m move a rate model explains, USD's sign on SPX and SOX down days over 20 and 60 sessions, sell-America days, KRW and TWD against SOX, CFTC net USD and the DTCC skew signed to USD, and a mechanical TAG. The run makes the regime call; the TAG is where it starts, and the call says where it departs from it.
 11. ASIA RATES (added 26 Nov 2026, owner's ask): section J gives Asia government bond yields (JGB, KTB, CGB, SGS, IGB, INDOGB, MGS, ThaiGB, TGB, RPGB, HKGB) and swap rates from DTCC prints (JPY TONA, SGD SORA, KRW CD, TWD TAIBOR, CNY repo, THB THOR, MYR KLIBOR, HKD HIBOR), each with 1d | 3d | 1w changes in bp, a MOVERS line, curve changes, swap-minus-govvy spreads and a commentary list (central banks, ING Think, press). The rule of that name says where the block prints. Cite levels and changes from J only, with its as-of dates; a commentary line is a lead, checked at its source before it carries a claim; "n/a" stays n/a, never filled from the web. A swap row marked thin or CHECK is never cited, in MOVERS or anywhere else.
 12. Footer line: "Market pack: <build time> · A <n> assets · B <n> futures · D <DTCC date> · E <n> headlines · G <fund pack date> · H <credit state>/<cycle stage> · I <tag> · J <status> · K <status>", or "Market pack: not found / stale (<date>)" if the file is missing or built more than 20 hours before the run; then fall back to web-searched TAPE levels and skip items 2 to 11.
-13. FACTS BLOCK (added 13 Dec 2026): section K holds the US curve and real yields from the Treasury, policy rates in force and which releases are out or still due by the build clock, with its own HOW TO USE (K4). Where K and a web figure differ, K wins unless you cite the publisher."""
+13. FACTS BLOCK (added 13 Dec 2026): section K holds the US curve and real yields from the Treasury, policy rates in force and which releases are out or still due by the build clock, with its own HOW TO USE (K4). Where K and a web figure differ, K wins unless you cite the publisher.
+14. LAGGARD SCAN (added 14 Dec 2026, owner's ask, rule R90): section L lists markets whose 1w, 1m or 3m move lags what their beta to a peer basket implied (1Y/2Y swap/OIS rates from DTCC prints, USD pairs at 17:00 New York), the catch-up direction, and the momentum-turn trigger (a close beyond MA5 or the prior 5-day close range that way) with its levels and ARMED/TRIGGERED status. The rule of that name says where it prints. Copy the levels from L; a THIN row (fewer than 10 DTCC prints in 5 days) is named as thin; a STALE L is not cited."""
 
 
 def main():
@@ -3166,10 +3236,16 @@ def main():
         except Exception as e:  # noqa: BLE001  (a new section never stops the pack)
             sec, status["K"] = [f"## K. FACTS BLOCK: failed ({type(e).__name__}: {e})"], "failed"
         parts += [""] + sec
+    if "L" not in skip:
+        try:
+            sec, status["L"] = section_l()
+        except Exception as e:  # noqa: BLE001  (a new section never stops the pack)
+            sec, status["L"] = [f"## L. LAGGARD SCAN: failed ({type(e).__name__}: {e})"], "failed"
+        parts += [""] + sec
     if "G" not in skip:
         sec, status["G"] = section_g(a.fund); parts += [""] + sec
     head = [f"MARKET PACK — built {built:%a %d %b %Y %H:%M} SGT · A {status.get('A', 0)} assets · "
-            f"B {status.get('B', 0)} futures · D {status.get('D') or 'n/a'} · E {status.get('E', 0)} headlines · F {status.get('F', 0)} short names · G {status.get('G') or 'n/a'} · H {status.get('H') or 'n/a'} · I {status.get('I') or 'n/a'} · J {status.get('J') or 'n/a'} · K {status.get('K') or 'n/a'}",
+            f"B {status.get('B', 0)} futures · D {status.get('D') or 'n/a'} · E {status.get('E', 0)} headlines · F {status.get('F', 0)} short names · G {status.get('G') or 'n/a'} · H {status.get('H') or 'n/a'} · I {status.get('I') or 'n/a'} · J {status.get('J') or 'n/a'} · K {status.get('K') or 'n/a'} · L {status.get('L') or 'n/a'}",
             "Sources: Yahoo Finance (delayed quotes and daily bars), DTCC public swap data (CFTC FX), public RSS, QuiVad (JFSA/ASIC short registers), fundamentals pack (IMF, OECD, Eurostat, BIS, FRED; weekly), FRED daily (HY OAS, Fed target, EFFR), US Treasury, ECB and Japan MOF 2y yields, CFTC TFF; Asia rates from Japan MOF, Bank of Korea ECOS, ChinaMoney, Trading Economics, DTCC rates prints, BOJ/RBI/ING RSS and Google News. "
             "Built by scripts/marketpack/marketpack.py in mayank201181/Claudemacrotrades.", "", HOW_TO]
     if "A" not in skip:  # fix 5: every 1d in A against an independent 5-day fetch; failures go to the top of the pack
