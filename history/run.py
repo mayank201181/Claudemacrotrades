@@ -274,7 +274,16 @@ def refresh(store, specs, provider, mode, run_id, now, *, health=False, remote_c
     conflicts = publish_conflicts(index["series"], series)
     if conflicts:
         safe_note("conflicts=%d %s" % (len(conflicts), " ".join(sorted(conflicts)[:20])))
-    store.transfer(pack(latest), previous=digest(raw) if raw else "empty")
+    body = pack(latest)
+    try:
+        store.transfer(body, previous=digest(raw) if raw else "empty")
+    except RuntimeError as exc:
+        # Keep the refused index on the runner only, for the id-only diagnosis.
+        debug = os.environ.get("HISTORY_REFUSED")
+        if debug and str(exc) == "History API status 400":
+            with open(debug, "wb") as stream:
+                stream.write(body)
+        raise
     if health:
         summary["issues"] = issue_marker(specs, series, results)
     return summary
