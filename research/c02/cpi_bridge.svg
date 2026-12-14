@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1110" height="632" viewBox="0 0 1110 632" role="img" aria-labelledby="title desc">
+<title id="title">November 2026 UK CPI contribution bridge</title>
+<desc id="desc">Airfares fall less than a year ago, adding 0.055 percentage points to the annual rate. Motor fuel subtracts 0.131 points. The net increase is 0.272 points.</desc>
+<rect width="1110" height="632" fill="#ffffff"/>
+<g font-family="Arial, Liberation Sans, sans-serif" font-size="17" fill="#142f45">
+<text x="24" y="28" text-anchor="start" font-size="15" font-weight="700" fill="#456074">UK CPI     /     NOVEMBER 2026</text>
+<text x="24" y="66" text-anchor="start" font-size="30" font-weight="700" fill="#142f45">Flat monthly prices still lift annual inflation</text>
+<text x="24" y="94" text-anchor="start" font-size="18" font-weight="400" fill="#456074">Contributions to the change from October’s 3.6% annual rate, in percentage points</text>
+<text x="420" y="136" text-anchor="middle" font-size="18" font-weight="700" fill="#142f45">November 2026 prices</text>
+<text x="750" y="136" text-anchor="middle" font-size="18" font-weight="700" fill="#142f45">November 2025 drops out</text>
+<text x="1078" y="136" text-anchor="end" font-size="18" font-weight="700" fill="#142f45">Net change</text>
+<text x="24" y="136" text-anchor="start" font-size="18" font-weight="700" fill="#142f45">Component</text>
+<line x1="24" y1="148" x2="1086" y2="148" stroke="#142f45"/>
+<rect x="17.00" y="151" width="1076.00" height="38" fill="#f3f7fa"/>
+<rect x="17.00" y="227" width="1076.00" height="38" fill="#f3f7fa"/>
+<rect x="17.00" y="303" width="1076.00" height="38" fill="#f3f7fa"/>
+<rect x="17.00" y="379" width="1076.00" height="38" fill="#f3f7fa"/>
+<rect x="17.00" y="455" width="1076.00" height="38" fill="#f3f7fa"/>
+<line x1="390" y1="152" x2="390" y2="491" stroke="#98acba"/>
+<line x1="720" y1="152" x2="720" y2="491" stroke="#98acba"/>
+<line x1="603" y1="152" x2="603" y2="531" stroke="#d9e3e9"/>
+<line x1="936" y1="152" x2="936" y2="531" stroke="#d9e3e9"/>
+<text x="24" y="176" text-anchor="start" font-size="17" font-weight="400" fill="#142f45">Motor fuel &amp; lubricants</text>
+<rect x="294.94" y="160" width="95.06" height="18" fill="#b24928"/>
+<text x="576" y="176" text-anchor="end" font-size="17" font-weight="400" fill="#142f45">−0.122</text>
+<rect x="712.96" y="160" width="7.04" height="18" fill="#b24928"/>
+<text x="906" y="176" text-anchor="end" font-size="17" font-weight="400" fill="#142f45">−0.009</text>
+<text x="1078" y="176" text-anchor="end" font-size="18" font-weight="700" fill="#b24928">−0.131</text>
+<text x="24" y="214" text-anchor="start" font-size="17" font-weight="400" fill="#142f45">Airfares</text>
+<rect x="327.85" y="198" width="62.15" height="18" fill="#b24928"/>
+<text x="576" y="214" text-anchor="end" font-size="17" font-weight="400" fill="#142f45">−0.080</text>
+<rect x="720.00" y="198" width="105.10" height="18" fill="#007767"/>
+<text x="906" y="214" text-anchor="end" font-size="17" font-weight="400" fill="#142f45">+0.135</text>
+<text x="1078" y="214" text-anchor="end" font-size="18" font-weight="700" fill="#007767">+0.055</text>
+<text x="24" y="252" text-anchor="start" font-size="17" font-weight="400" fill="#142f45">Accommodation</text>
+<rect x="390.00" y="236" width="3.15" height="18" fill="#007767"/>
+<text x="576" y="252" text-anchor="end" font-size="17" font-weight="400" fill="#142f45">+0.004</text>
+<rect x="720.00" y="236" width="49.92" height="18" fill="#007767"/>
+<text x="906" y="252" text-anchor="end" font-size="17" font-weight="400" fill="#142f45">+0.064</text>
+<text x="1078" y="252" text-anchor="end" font-size="18" font-weight="700" fill="#007767">+0.068</text>
+<text x="24" y="290" text-anchor="start" font-size="17" font-weight="400" fill="#142f45">Food &amp; soft drinks</text>
+<rect x="390.00" y="274" width="34.32" height="18" fill="#007767"/>
+<text x="576" y="290" text-anchor="end" font-size="17" font-weight="400" fill="#142f45">+0.044</text>
+<rect x="720.00" y="274" width="17.36" height="18" fill="#007767"/>
+<text x="906" y="290" text-anchor="end" font-size="17" font-weight="400" fill="#142f45">+0.022</text>
+<text x="1078" y="290" text-anchor="end" font-size="18" font-weight="700" fill="#007767">+0.066</text>
+<text x="24" y="328" text-anchor="start" font-size="17" font-weight="400" fill="#142f45">Clothing &amp; footwear</text>
+<rect x="390.00" y="312" width="20.90" height="18" fill="#007767"/>
+<text x="576" y="328" text-anchor="end" font-size="17" font-weight="400" fill="#142f45">+0.027</text>
+<rect x="720.00" y="312" width="17.43" height="18" fill="#007767"/>
+<text x="906" y="328" text-anchor="end" font-size="17" font-weight="400" fill="#142f45">+0.022</text>
+<text x="1078" y="328" text-anchor="end" font-size="18" font-weight="700" fill="#007767">+0.049</text>
+<text x="24" y="366" text-anchor="start" font-size="17" font-weight="400" fill="#142f45">Household goods &amp; services</text>
+<rect x="390.00" y="350" width="1.92" height="18" fill="#007767"/>
+<text x="576" y="366" text-anchor="end" font-size="17" font-weight="400" fill="#142f45">+0.002</text>
+<rect x="720.00" y="350" width="35.00" height="18" fill="#007767"/>
+<text x="906" y="366" text-anchor="end" font-size="17" font-weight="400" fill="#142f45">+0.045</text>
+<text x="1078" y="366" text-anchor="end" font-size="18" font-weight="700" fill="#007767">+0.047</text>
+<text x="24" y="404" text-anchor="start" font-size="17" font-weight="400" fill="#142f45">Tobacco</text>
+<rect x="390.00" y="388" width="29.00" height="18" fill="#007767"/>
+<text x="576" y="404" text-anchor="end" font-size="17" font-weight="400" fill="#142f45">+0.037</text>
+<rect x="720.00" y="388" width="0.78" height="18" fill="#007767"/>
+<text x="906" y="404" text-anchor="end" font-size="17" font-weight="400" fill="#142f45">+0.001</text>
+<text x="1078" y="404" text-anchor="end" font-size="18" font-weight="700" fill="#007767">+0.038</text>
+<text x="24" y="442" text-anchor="start" font-size="17" font-weight="400" fill="#142f45">Rents</text>
+<rect x="390.00" y="426" width="20.66" height="18" fill="#007767"/>
+<text x="576" y="442" text-anchor="end" font-size="17" font-weight="400" fill="#142f45">+0.026</text>
+<rect x="700.43" y="426" width="19.57" height="18" fill="#b24928"/>
+<text x="906" y="442" text-anchor="end" font-size="17" font-weight="400" fill="#142f45">−0.025</text>
+<text x="1078" y="442" text-anchor="end" font-size="18" font-weight="700" fill="#007767">+0.001</text>
+<text x="24" y="480" text-anchor="start" font-size="17" font-weight="400" fill="#142f45">Other classes</text>
+<rect x="390.00" y="464" width="47.76" height="18" fill="#007767"/>
+<text x="576" y="480" text-anchor="end" font-size="17" font-weight="400" fill="#142f45">+0.061</text>
+<rect x="693.01" y="464" width="26.99" height="18" fill="#b24928"/>
+<text x="906" y="480" text-anchor="end" font-size="17" font-weight="400" fill="#142f45">−0.035</text>
+<text x="1078" y="480" text-anchor="end" font-size="18" font-weight="700" fill="#007767">+0.027</text>
+<text x="24" y="518" text-anchor="start" font-size="17" font-weight="400" fill="#142f45">Index link &amp; rounding</text>
+<text x="576" y="518" text-anchor="end" font-size="17" font-weight="400" fill="#456074">—</text>
+<text x="906" y="518" text-anchor="end" font-size="17" font-weight="400" fill="#456074">—</text>
+<text x="1078" y="518" text-anchor="end" font-size="18" font-weight="700" fill="#007767">+0.050</text>
+<rect x="17.00" y="534" width="1076.00" height="46" fill="#142f45"/>
+<text x="24" y="564" text-anchor="start" font-size="18" font-weight="700" fill="#ffffff">Change in annual CPI</text>
+<text x="576" y="564" text-anchor="end" font-size="19" font-weight="700" fill="#ffffff">+0.001</text>
+<text x="906" y="564" text-anchor="end" font-size="19" font-weight="700" fill="#ffffff">+0.221</text>
+<text x="1078" y="564" text-anchor="end" font-size="19" font-weight="700" fill="#ffffff">+0.272</text>
+<text x="24" y="612" text-anchor="start" font-size="15" font-weight="400" fill="#456074">Sources  ·  ONS MM23, DESNZ and model estimates. Bars share a zero-centred scale. Totals use unrounded values.</text>
+</g>
+</svg>
