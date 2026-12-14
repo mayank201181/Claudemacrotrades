@@ -1,7 +1,7 @@
 # Codex for quant research (proposal, 14 Dec 2026)
 
 Owner's ask (14 Dec 2026): move quant, research and backtesting work from ChatGPT Work ("Astra" chats) to Codex.
-Status: PROPOSED. Pilot C01 waits on the owner's yes (STATUS Open items 78).
+Status: pilot C01 approved 14 Dec 2026 (his yes, caps above); running in Codex cloud (STATUS Open items 78).
 
 ## What was checked (14 Dec 2026, through the built-in browser on the owner's Mac; nothing ran there)
 
@@ -53,9 +53,10 @@ tradable edge, A61 null, A63 data too short). Many agents searching a wide space
 
 ## Budget
 
-- At most 12 concurrent subagents per study (not 128), Persistent on, 6 hours wall clock per study.
-- Claude checks the usage meter hourly during a run and stops the task if the weekly limit falls more than
-  20 points below where it started. One study at a time until the pilot shows what a run costs.
+- Owner's caps (14 Dec, his words, for the C01 pilot): up to 120 concurrent subagents, Persistent on, 12 hours wall
+  clock; Claude checks the usage meter during the run and stops the task if the weekly limit falls more than 30 points
+  below where it started. One study at a time until the pilot shows what a run costs.
+- More agents buy speed and checking (replicators, red team), never a wider grid.
 
 ## Pilot
 
