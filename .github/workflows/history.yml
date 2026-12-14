@@ -70,9 +70,14 @@ jobs:
           umask 077
           # Keep provider errors and payloads out of public Actions logs.
           export HISTORY_SAFE="$RUNNER_TEMP/history.safe"
+          export HISTORY_REFUSED="$RUNNER_TEMP/refused-index.gz"
           if ! python -m history.run --mode "$MODE" > "$RUNNER_TEMP/history.log" 2>&1; then
+            if test -s "$HISTORY_REFUSED"; then
+              # Series ids, check names and validator line numbers only.
+              node scripts/history_index_check.mjs "$HISTORY_REFUSED" 2>/dev/null | head -c 1500 >> "$HISTORY_SAFE" || true
+            fi
             # Only ids, fixed codes and counts reach this file; print nothing else.
-            note=$(head -c 2000 "$HISTORY_SAFE" 2>/dev/null | tr '\n' ' ' | tr -cd 'A-Za-z0-9_:=. -')
+            note=$(head -c 3500 "$HISTORY_SAFE" 2>/dev/null | tr '\n' ' ' | tr -cd 'A-Za-z0-9_:=.@| -')
             echo "::error::Private history publication failed. ${note}"
             exit 1
           fi
