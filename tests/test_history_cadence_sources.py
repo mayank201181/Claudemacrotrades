@@ -56,27 +56,30 @@ def test_selic_warm_same_series_retry_and_unit(feed):
         calls.append(request[1])
         if len(calls) == 1:
             return b"", {"http": 503}
-        return _dated_response(date(2026, 10, 1), date(2026, 12, 11))
+        return _dated_response(date(2026, 11, 16), date(2026, 12, 11))
 
-    result = feed("SELIC", response)
+    result = feed("SELIC", response, "2026-12-01")
     assert len(calls) == 2 and len(set(calls)) == 1
-    assert "/bcdata.sgs.1178/dados/ultimos/60?" in calls[0]
-    assert result["primary"][0][0] == "2026-11-06"
+    assert "/bcdata.sgs.1178/dados/ultimos/20?" in calls[0]
+    assert result["primary"][0][0] == "2026-12-01"
     assert result["primary"][-1] == ["2026-12-11", None, None, None, 125]
     assert result["warnings"] == []
 
 
 def test_selic_uses_dated_range_if_recent_endpoint_is_stale(feed):
+    calls = []
     def response(request):
+        calls.append(request[1])
         assert "bcdata.sgs.1178" in request[1]
         if "/ultimos/" in request[1]:
             return _dated_response(date(2026, 10, 1), date(2026, 12, 9))
         args = parse_qs(urlsplit(request[1]).query)
-        assert args["dataInicial"] == ["06/11/2026"]
+        assert args["dataInicial"] == ["01/12/2026"]
         assert args["dataFinal"] == ["11/12/2026"]
         return _dated_response(date(2026, 11, 6), date(2026, 12, 11))
 
-    assert feed("SELIC", response)["primary"][-1][0] == "2026-12-11"
+    assert feed("SELIC", response, "2026-12-01")["primary"][-1][0] == "2026-12-11"
+    assert len(calls) == 2 and "/ultimos/20?" in calls[0]
 
 
 def test_selic_backfill_only_saves_newest_successful_windows(feed):
@@ -150,3 +153,87 @@ def test_eia_weekly_cut_uses_local_physical_market_calendar(release_week, us_spo
     assert prior_close(release_week, spots["BRENT_SPOT"], "daily") == brent
     for key in ("NATGAS_SPOT", "WTI_SPOT"):
         assert prior_close(release_week, spots[key], "daily") == us_spot
+
+
+def test_selic_normal_append_uses_dated_1178_and_recovers_identical_csv(feed):
+    calls = []
+
+    def response(request):
+        url = request[1]
+        calls.append(url)
+        args = parse_qs(urlsplit(url).query)
+        assert urlsplit(url).path.endswith("/bcdata.sgs.1178/dados")
+        assert args["dataInicial"] == ["06/11/2026"] and args["dataFinal"] == ["11/12/2026"]
+        if args["formato"] == ["json"]:
+            return b"", {"http": None}
+        assert args["formato"] == ["csv"]
+        start = date(2026, 11, 6)
+        days = [start + timedelta(days=i) for i in range(36)]
+        rows = [f'"{d:%d/%m/%Y}";"1,25"' for d in reversed(days) if d.weekday() < 5]
+        return ('"data";"valor"\r\n' + '\r\n'.join(rows)).encode('utf-8-sig'), {"http": 200}
+
+    packet = feed("SELIC", response)
+    direct = feed("SELIC", lambda req: _dated_response(date(2026, 11, 6), date(2026, 12, 11)))
+    assert len(calls) == 2
+    assert packet["primary"] == direct["primary"]
+    assert packet["warnings"] == ["sgs1178_csv"]
+
+
+@pytest.mark.parametrize("status", [401, 403, 429])
+@pytest.mark.parametrize("start", ["1800-01-01", "2026-11-06", "2026-12-01"])
+def test_selic_never_retries_denied_requests(feed, start, status):
+    calls = []
+
+    def denied(request):
+        calls.append(request[1])
+        return b"", {"http": status}
+
+    with pytest.raises(SourceBlocked) as caught:
+        feed("SELIC", denied, start)
+    assert len(calls) == 1 and caught.value.code == f"http_{status}"
+
+
+@pytest.mark.parametrize("csv", [
+    b"data;target\n11/12/2026;0", b"data;valor\n11/12/2026;NaN",
+    b"data;valor\n11/12/2026;1;0", b"data;valor\n32/12/2026;0",
+])
+def test_selic_csv_wrong_schema_or_invalid_values_fail_closed(csv):
+    with pytest.raises(ValueError):
+        country_feed._sgs_csv(csv)
+
+
+def test_selic_csv_and_connection_outage_have_separate_codes(feed):
+    from history.diagnostics import failure_code
+    with pytest.raises(ConnectionError) as failed:
+        feed("SELIC", lambda request: (b"", {"http": None}), "1800-01-01")
+    assert failure_code(failed.value) == "network"
+
+    def bad_csv(request):
+        if "formato=csv" in request[1]:
+            return b"date;target", {"http": 200}
+        return b"", {"http": 503}
+
+    with pytest.raises(ValueError) as invalid:
+        feed("SELIC", bad_csv)
+    assert failure_code(invalid.value) == "invalid_data"
+
+
+def test_selic_cold_short_interval_no_frozen_gap_in_append(feed):
+    def unavailable(request):
+        url = request[1]
+        assert "/ultimos/" not in url
+        args = parse_qs(urlsplit(url).query)
+        if args["dataInicial"] == ["27/10/2026"]:
+            return _dated_response(date(2026, 10, 27), date(2026, 12, 11))
+        return b"", {"http": 503}
+
+    batch = feed("SELIC", unavailable, "1800-01-01")
+    assert batch["warnings"] == ["sgs1178_history_incomplete_before_2026-10-27"]
+    with pytest.raises(OSError):
+        feed("SELIC", unavailable, "2026-09-01")
+
+
+def test_rbnz_marker_keeps_fix_identity_and_access_reason():
+    row = next(s for s in catalog.universe() if s["id"] == "NZON")
+    assert row["symbol"] == "NZ.overnight_fix"
+    assert "INM.DN.NZK" in row["source_note"] and "403" in row["source_note"]

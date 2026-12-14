@@ -27,6 +27,9 @@ PAGE = HOST + "/en-us/bond/info/statistics-gb/day/ebts.html"
 REPORT = "BDdys100"
 TERMS = {f"TW{years}Y": years for years in (2, 5, 10, 30)}
 REFRESH_DAYS = 35
+# Fetches use the public directory and the published workbook only. Leave
+# headroom for occasional slow static-file responses, but bound a cold scan.
+ARCHIVE_SECONDS = 600
 
 
 def route(key):
@@ -48,15 +51,22 @@ def _get(url):
     # session establishment or browser-specific headers.
     for attempt in range(3):
         try:
-            response = requests.get(url, timeout=(5, 14), allow_redirects=False)
+            response = requests.get(url, timeout=(12, 35), allow_redirects=False,
+                                    headers={"User-Agent": "MacroDesk-History/1.0 (public EBTS reports)"})
             response.raise_for_status()
             if response.status_code != 200 or not 0 < len(response.content) < 1_500_000:
                 raise ValueError("Unexpected TPEx response")
             return response.content
         except requests.RequestException as exc:
-            if attempt == 2 or (exc.response is not None and exc.response.status_code < 500):
+            if attempt == 2 or not _transient(exc):
                 raise
-            time.sleep(2 ** attempt)
+            time.sleep(2 ** (attempt + 1))
+
+
+def _transient(exc):
+    if exc.response is not None:
+        return exc.response.status_code in {408, 500, 502, 503, 504}
+    return isinstance(exc, (requests.Timeout, requests.ConnectionError))
 
 
 def _files(month):
@@ -107,35 +117,62 @@ def _parse(raw, day):
 
 
 def _panel(first, last):
-    files, month = {}, first.replace(day=1)
-    while month <= last:
-        files.update(_files(month))
-        month = (month + timedelta(days=32)).replace(day=1)
-    dates = sorted(day for day in files if first <= day <= last)
-    if not dates or dates[-1] != last:
-        raise ValueError("Latest TPEx report missing")
+    """Read newest months first and retain only a contiguous, validated suffix.
+
+    A single old timeout used to fail all tenors if it was the directory,
+    or risk freezing a hole if it was a workbook. Mark the boundary privately
+    so a later full scan can extend left. Access refusals and schema changes
+    are not missing trades. They always fail the panel.
+    """
+    deadline = time.monotonic() + ARCHIVE_SECONDS
+    required = last - timedelta(days=REFRESH_DAYS - 1)
+    panel = {}
+
+    def optional(day, exc):
+        if day >= required or not _transient(exc):
+            raise exc
+        panel[day] = None
 
     def read(day):
-        try:
-            raw = _get(files[day])
-        except requests.RequestException as exc:
-            # A transient failure of a single older file must not hide a
-            # verified current window. Keep the gap in the private receipt.
-            if day > last - timedelta(days=REFRESH_DAYS) or (
-                    exc.response is not None and exc.response.status_code < 500):
-                raise
-            return None
-        return _parse(raw, day)
+        return _parse(_get(files[day]), day)
 
-    # One workbook per reporting day contains all maturities. Acquisition,
-    # schema and identity errors must not become an apparent no-print day.
-    # Check recent dates first. Bound queued downloads if the site goes down.
-    panel = {}
+    # Small bounded batches coalesce the tenors and avoid hammering one host.
     with ThreadPoolExecutor(max_workers=2) as pool:
-        newest = dates[::-1]
-        for offset in range(0, len(newest), 8):
-            batch = newest[offset:offset + 8]
-            panel.update(zip(batch, pool.map(read, batch), strict=True))
+        through = last
+        while through >= first:
+            month = through.replace(day=1)
+            if through < required and time.monotonic() >= deadline:
+                panel[through] = None
+                break
+            try:
+                files = _files(month)
+            except requests.RequestException as exc:
+                optional(through, exc)
+                break
+            if through == last and last not in files:
+                raise ValueError("Latest TPEx report missing")
+            newest = sorted((d for d in files if max(first, month) <= d <= through), reverse=True)
+            for offset in range(0, len(newest), 2):
+                batch = newest[offset:offset + 2]
+                if batch[0] < required and time.monotonic() >= deadline:
+                    panel[batch[0]] = None
+                    return panel
+                futures = {day: pool.submit(read, day) for day in batch}
+                stopped = False
+                for day, future in futures.items():
+                    try:
+                        values = future.result()
+                    except requests.RequestException as exc:
+                        optional(day, exc)
+                        stopped = True
+                        continue
+                    # Consume the whole pair so an old timeout cannot mask
+                    # a simultaneous denial or workbook identity error.
+                    if not stopped:
+                        panel[day] = values
+                if stopped:
+                    return panel
+            through = month - timedelta(days=1)
     return panel
 
 
@@ -158,5 +195,5 @@ def fetch(ctx, spec, start, end):
         if gaps:
             raise ValueError("Incomplete TPEx archive")
         raise NoPrints()
-    warnings = [f"tpex_missing_archive_reports_{len(gaps)}_first_{min(gaps)}"] if gaps else []
+    warnings = [f"tpex_archive_stopped_at_{max(gaps)}"] if gaps else []
     return dict(primary=rows, prefix=[], secondary=[], rolls=[], warnings=warnings)

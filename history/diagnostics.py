@@ -3,6 +3,8 @@ from collections import Counter, defaultdict
 import os
 from urllib.error import HTTPError, URLError
 
+from requests import exceptions as request_errors
+
 
 # Never render source strings from the index or private receipt. Distinguish
 # different DTCC tapes, but group shared publishers across adapter modules.
@@ -77,9 +79,9 @@ def failure_code(exc):
             return HTTP[value]
     if isinstance(exc, HTTPError):
         return "http_other"
-    if isinstance(exc, TimeoutError) or isinstance(getattr(exc, "reason", None), TimeoutError):
+    if isinstance(exc, (TimeoutError, request_errors.Timeout)) or isinstance(getattr(exc, "reason", None), TimeoutError):
         return "timeout"
-    if isinstance(exc, (ConnectionError, URLError)):
+    if isinstance(exc, (ConnectionError, URLError, request_errors.ConnectionError)):
         return "network"
     if isinstance(exc, (ValueError, KeyError, TypeError)):
         return "invalid_data"

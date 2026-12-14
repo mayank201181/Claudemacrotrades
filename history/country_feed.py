@@ -2,7 +2,8 @@
 from __future__ import annotations
 
 import copy
-from datetime import date, timedelta
+import csv
+from datetime import date, datetime, timedelta
 from functools import lru_cache
 import importlib
 import json
@@ -95,6 +96,21 @@ def _points(symbol, start, end):
     return parser.parse(body, row)
 
 
+def _sgs_csv(body):
+    """The same SGS 1178 fixing. BCB CSV uses semicolons and decimal commas."""
+    rows = csv.DictReader(body.decode("utf-8-sig").splitlines(), delimiter=";")
+    if rows.fieldnames != ["data", "valor"]:
+        raise ValueError("Unexpected SGS 1178 fields")
+    result = []
+    for row in rows:
+        value = row["valor"]
+        if None in row or not re.fullmatch(r"-?\d+(?:[,.]\d+)?", value or ""):
+            raise ValueError("Invalid SGS 1178 observation")
+        day = datetime.strptime(row["data"], "%d/%m/%Y").date()
+        result.append((day.isoformat(), float(value.replace(",", "."))))
+    return sorted(result)
+
+
 def _selic(start, end, warnings):
     """SGS 1178, the effective rate annualised on 252 days. Never the Copom target."""
     from countries import fetch_all
@@ -103,28 +119,40 @@ def _selic(start, end, warnings):
     base = "https://api.bcb.gov.br/dados/serie/bcdata.sgs.1178/dados"
     inception = date(1986, 6, 4)
     lo, hi = max(inception, date.fromisoformat(start)), date.fromisoformat(end)
+    if hi < lo:
+        return []
 
-    def request(url, a, b):
+    def request(url, a, b, *, dated=False):
         for attempt in range(2):
-            body, info = fetch_all.request_body(fetch_all.spec(row, url))
-            if info.get("http") == 200 and body:
-                values = parser.parse(body, row)
+            # A large JSON response can time out. The *same* publisher,
+            # series and dates also have a smaller official CSV encoding.
+            compact = dated and attempt == 1
+            target = url.replace("formato=json", "formato=csv") if compact else url
+            body, info = fetch_all.request_body(fetch_all.spec(row, target))
+            status = info.get("http")
+            if status in (401, 403, 429):
+                # Do not retry another encoding or range after access denial.
+                raise SourceBlocked(f"http_{status}", "SGS 1178 access unavailable")
+            if status == 200 and body:
+                values = _sgs_csv(body) if compact else parser.parse(body, row)
                 points = [(d, v) for d, v in values if str(a) <= d <= str(b)]
                 if not points:
                     raise ValueError("No SGS 1178 observations in range")
+                if compact and warnings is not None:
+                    warnings.append("sgs1178_csv")
                 return points
-            if attempt or info.get("http") not in {None, 408, 500, 502, 503, 504}:
-                if info.get("http") not in (None, 200):
-                    raise HTTPError(url, info["http"], "SGS 1178 unavailable", {}, None)
-                raise OSError("SGS 1178 unavailable")
+            if attempt or status not in {None, 408, 500, 502, 503, 504}:
+                if status not in (None, 200):
+                    raise HTTPError(target, status, "SGS 1178 unavailable", {}, None)
+                if status is None:
+                    raise ConnectionError("SGS 1178 network error")
+                raise ValueError("Empty SGS 1178 response")
             time.sleep(1)
 
-    # A short last-N request uses the same series and parser as Countries.
-    # If it cannot cover the requested append, fetch the dated interval.
-    recent_url = base + "/ultimos/60?formato=json"
-    if hi < lo:
-        return []
-    if hi - lo <= timedelta(days=45):
+    # The BCB latest-N route accepts at most 20 observations. A 35-day
+    # append normally needs a dated range, even for the first request.
+    recent_url = base + "/ultimos/20?formato=json"
+    if (hi - lo).days < 20:
         try:
             recent = request(recent_url, inception, hi)
             if recent[0][0] <= str(lo) and recent[-1][0] == str(hi):
@@ -132,22 +160,32 @@ def _selic(start, end, warnings):
         except (OSError, ValueError, KeyError, TypeError):
             pass
 
-    # SGS permits at most ten years per request. Stop at the first missing
-    # block so a subsequent full run can extend left without a frozen hole.
+    def interval(first, last):
+        url = base + f"?formato=json&dataInicial={first:%d/%m/%Y}&dataFinal={last:%d/%m/%Y}"
+        block = request(url, first, last, dated=True)
+        if (date.fromisoformat(block[0][0]) - first > timedelta(days=14) or
+                last - date.fromisoformat(block[-1][0]) > timedelta(days=14)):
+            raise ValueError("Incomplete SGS 1178 interval")
+        return block
+
+    # Stop at the first missing range. Only a cold backfill may start with
+    # a shorter verified suffix. Never freeze a short recovery as an interior
+    # gap when appending to existing history.
     points = []
     while hi >= lo:
         a = max(lo, date(hi.year - 9, 1, 1))
-        url = base + f"?formato=json&dataInicial={a:%d/%m/%Y}&dataFinal={hi:%d/%m/%Y}"
         try:
-            block = request(url, a, hi)
-            if (date.fromisoformat(block[0][0]) - a > timedelta(days=14) or
-                    hi - date.fromisoformat(block[-1][0]) > timedelta(days=14)):
-                raise ValueError("Incomplete SGS 1178 interval")
+            block = interval(a, hi)
         except (OSError, ValueError, KeyError, TypeError):
             if start > str(inception) or warnings is None:
                 raise
             if not points:
-                points = request(recent_url, inception, hi)
+                try:
+                    points = interval(max(a, hi - timedelta(days=45)), hi)
+                except (OSError, ValueError, KeyError, TypeError):
+                    points = request(recent_url, inception, hi)
+                    if hi - date.fromisoformat(points[-1][0]) > timedelta(days=14):
+                        raise ValueError("Stale SGS 1178 recovery")
             warnings.append("sgs1178_history_incomplete_before_" + min(d for d, _ in points))
             break
         points.extend(block)

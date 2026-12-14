@@ -308,7 +308,7 @@ MYR5YKLIBOR3M,source,sdr,MYRKLIBOR3M,https://pddata.dtcc.com/ppd/cftcdashboard,C
 NZ10Y,second_source,countries,NZ.yield_10y,https://www.rbnz.govt.nz/en/statistics/series/exchange-and-interest-rates/wholesale-interest-rates,"RBNZ B2 · daily closing rates workbook, column INM.DG110.NZZCF."
 NZ2Y,second_source,countries,NZ.yield_2y,https://www.rbnz.govt.nz/en/statistics/series/exchange-and-interest-rates/wholesale-interest-rates,"RBNZ B2 · daily closing rates workbook, column INM.DG102.NZZCF."
 NZ5Y,second_source,countries,NZ.yield_5y,https://www.rbnz.govt.nz/en/statistics/series/exchange-and-interest-rates/wholesale-interest-rates,"RBNZ B2 · daily closing rates workbook, column INM.DG105.NZZCF."
-NZON,source,countries,NZ.overnight_fix,https://www.rbnz.govt.nz/en/statistics/series/exchange-and-interest-rates/wholesale-interest-rates,"RBNZ B2 · daily closing rates workbook, column INM.DN.NZK."
+NZON,source,countries,NZ.overnight_fix,https://www.rbnz.govt.nz/en/statistics/series/exchange-and-interest-rates/wholesale-interest-rates,"RBNZ B2 · daily closing rates workbook, column INM.DN.NZK. RBNZ may refuse cloud downloads (HTTP 403). No policy rate substitute."
 PH10Y,second_source,countries,PH.yield_10y,https://asianbondsonline.adb.org/xml/government_bond_yields_xml.php?economy=PH,"AsianBondsOnline · Philippines, 10 year row, Latest Closing."
 PH2Y,second_source,countries,PH.yield_2y,https://asianbondsonline.adb.org/xml/government_bond_yields_xml.php?economy=PH,"AsianBondsOnline · Philippines, 2 year row, Latest Closing."
 PH5Y,second_source,countries,PH.yield_5y,https://asianbondsonline.adb.org/xml/government_bond_yields_xml.php?economy=PH,"AsianBondsOnline · Philippines, 5 year row, Latest Closing."
