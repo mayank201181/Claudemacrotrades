@@ -1,0 +1,48 @@
+{
+  "block_length": 63,
+  "by_class": {
+    "Commodities": 2376,
+    "Equities": 4686,
+    "FX": 27984,
+    "Rates": 3630
+  },
+  "by_family": {
+    "Carry": 3234,
+    "Positioning": 3564,
+    "Reversal": 4554,
+    "TSMOM": 13662,
+    "Trend": 13662
+  },
+  "cutoff_utc": "2026-12-14T14:50:24+00:00",
+  "definitions_recorded_utc": "2026-12-14T15:03:04.896819+00:00",
+  "definitions_sha256": "44a929ddcf735905b87aa5c6cd04250e9b29d1bcba8553e05276551d0e92fbc2",
+  "draws": 1000,
+  "holdout_runs": [],
+  "pooled_cells": 2442,
+  "reference_main": "5e90e0ae6c53fa31e8996a4fe49f690c49046e97",
+  "registration": {
+    "contracts.csv": "82a26de1551ce8de22e316023d82e3e440ec43d7f05b388f47852dbfd985da11",
+    "definitions.md": "44a929ddcf735905b87aa5c6cd04250e9b29d1bcba8553e05276551d0e92fbc2",
+    "grid.csv": "df8c3613c102a53b4c51d7f467dbe352ecc9fa9093245903bbd385274ae4b35d",
+    "inventory.csv": "ffaf8a10d85c1c60fef5bf8a751c42d5f3969530ec7815810ad782f3a7601b09",
+    "prior_research.csv": "e88053a70db06ac55e75f11dcd9ffd1e0ffeaadb45b706c22258bf0d3559f5a7"
+  },
+  "seed": 20261214,
+  "split_measurements": 116028,
+  "splits": {
+    "holdout": [
+      "2022-01-01",
+      "2026-12-14"
+    ],
+    "is": [
+      "2000-01-01",
+      "2014-12-31"
+    ],
+    "validation": [
+      "2015-01-01",
+      "2021-12-31"
+    ]
+  },
+  "total_cells": 38676,
+  "unconditional_controls": 1758
+}
