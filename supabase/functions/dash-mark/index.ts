@@ -361,7 +361,11 @@ Deno.serve(async (req) => {
             if (typeof card !== 'string') {
               const lb = ls.map((s) => liveSinceFill(hourlyRaw.get(s) ?? [], fillTs, fxBase(s) != null));
               const { h, d, cut } = barsAtCut(op ? combine(lb[0], lb[1], op, false) : lb[0], completeDaily(series(t.proxy, true)), yeDay);
-              const m = h.length ? markConvexity(card, h, d, fillTs, cut, false) : null;
+              // Codex P1: the hourly history must reach the last session due by 31 Dec on every leg, or no baseline is frozen.
+              const expected = dueDate(ls, yeCaptureFrom(yeDay));
+              const lastTs = h.length ? h[h.length - 1].ts : null;
+              const covered = expected != null && lastTs != null && ls.every((s) => proxyDay(s, lastTs) >= expected);
+              const m = covered ? markConvexity(card, h, d, fillTs, cut, false) : null;
               if (m) ye = { d: yeDay, mark: m.price, r: Math.round(m.r * 1e4) / 1e4, basis: 'model value at the 22:00 UTC close' };
             }
           } else if (t.entry != null && t.stop != null && t.direction != null) {
