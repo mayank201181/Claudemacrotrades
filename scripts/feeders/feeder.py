@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Run one morning data feeder and stage its file for an exact Google Drive upload.
 
-  python3 -I feeder.py <gdelt|odds|marketpack|fundpack|scanner|closes> [upload_dir]
+  python3 -I feeder.py <gdelt|odds|marketpack|fundpack|scanner|closes|bundle> [upload_dir]
   python3 -I feeder.py confirm <feed> <fileSize that create_file returned>
   python3 -I feeder.py status
 
@@ -15,7 +15,7 @@ The second form records what Drive stored, and says so when the size differs fro
 
 Every run appends one line to feeders/status.csv under the root, so a missing or failed morning is visible later
 without reading a thread. Stdlib only, no credentials. The builds themselves live in gdelt/, predmkt/, marketpack/,
-fundpack/, scanner/ and closes/ under the root (default /mnt/project-files, override with FEEDER_ROOT for tests).
+fundpack/, scanner/, closes/ and bundle/ (bundle also needs deskpack/) under the root (default /mnt/project-files, override with FEEDER_ROOT for tests).
 """
 import csv
 import datetime as dt
@@ -47,6 +47,9 @@ FEEDS = {
     # 14 Dec 2026 (owner's yes): the desk's one set of closes, before the 06:10 SGT Gemini Marker
     "closes": {"title": "closes_latest", "out": "closes/closes_latest.txt", "min_bytes": 5000,
                "cmd": ["closes/closes.py", "--out", "closes/"]},
+    # 15 Dec 2026 (owner: same facts for all five Takeaways): read list + dashboard tabs + small Claude scans, after the pack
+    "bundle": {"title": "input_bundle_latest", "out": "bundle/input_bundle_latest.txt", "min_bytes": 20000,
+               "cmd": ["bundle/bundle.py", "--out", "bundle/"]},
 }
 
 
