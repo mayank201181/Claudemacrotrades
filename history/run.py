@@ -17,6 +17,37 @@ from hybrid.duka_guard import capture
 FIRST = "1800-01-01"
 
 
+def publish_conflicts(old_series, new_series):
+    """Series ids the ingest would refuse (same rules as publish() in
+    site/lib/history-store.mjs). Ids and fixed reason codes only, never values."""
+    updated = {s["id"]: s for s in new_series}
+    found = []
+    for prior in old_series:
+        item = updated.get(prior["id"])
+        if item is None:
+            if prior.get("rows"):
+                found.append(prior["id"] + ":missing")
+            continue
+        if item["last"] < prior["last"]:
+            found.append(prior["id"] + ":last")
+        if prior["rows"] and prior["first"] < item["first"]:
+            found.append(prior["id"] + ":first")
+        if item["rows"] < prior["rows"]:
+            found.append(prior["id"] + ":rows")
+        held = {e["date"] for e in item.get("quarantine") or ()}
+        if any(e["date"] not in held for e in prior.get("quarantine") or ()):
+            found.append(prior["id"] + ":quarantine")
+    return found
+
+
+def safe_note(line):
+    """Append one public-safe line (ids, codes, counts) for the Actions log."""
+    path = os.environ.get("HISTORY_SAFE")
+    if path:
+        with open(path, "a", encoding="ascii") as stream:
+            print(line, file=stream)
+
+
 def refresh(store, specs, provider, mode, run_id, now, *, health=False, remote_checks=False):
     raw = store.transfer()
     index = unpack(raw) if raw else {"series": []}
@@ -240,6 +271,9 @@ def refresh(store, specs, provider, mode, run_id, now, *, health=False, remote_c
     eligible = sum(s["status"] != "source_blocked" for s in series)
     if summary["failed"] and summary["failed"] == eligible:
         raise RuntimeError("No valid primary feeds. Kept the active index.")
+    conflicts = publish_conflicts(index["series"], series)
+    if conflicts:
+        safe_note("conflicts=%d %s" % (len(conflicts), " ".join(sorted(conflicts)[:20])))
     store.transfer(pack(latest), previous=digest(raw) if raw else "empty")
     if health:
         summary["issues"] = issue_marker(specs, series, results)
@@ -253,8 +287,14 @@ def main():
     parser.add_argument("--mode", choices=["append", "full"], required=True)
     args = parser.parse_args()
     run = os.environ["GITHUB_RUN_ID"] + "-" + os.environ["GITHUB_RUN_ATTEMPT"]
-    output = refresh(Store(), universe(), sources, args.mode, run, datetime.now(UTC),
-                     health=True, remote_checks=True)
+    try:
+        output = refresh(Store(), universe(), sources, args.mode, run, datetime.now(UTC),
+                         health=True, remote_checks=True)
+    except Exception as exc:
+        import re
+        status = re.fullmatch(r"History API status (\d{3})", str(exc))
+        safe_note("error=%s%s" % (type(exc).__name__, " status=" + status.group(1) if status else ""))
+        raise
     with open(os.environ["GITHUB_OUTPUT"], "a", encoding="ascii") as stream:
         for key, value in output.items():
             print(f"{key}={value}", file=stream)

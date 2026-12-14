@@ -227,3 +227,14 @@ def test_spot_and_points_revise_together_and_discontinued_stops():
     _, new, a = merge(s, old, batch, days[-1], prior_meta=m)
     assert a["revised"] == 10 and old["spot"][:-10] == new["spot"][:-10]
     assert observation(dict(s, discontinued=days[-1]), NOW) == (days[-1], [])
+
+
+def test_publish_conflicts_name_ids_and_codes_only():
+    from history.run import publish_conflicts
+    old = [dict(id="A", last="2026-12-11", first="2000-01-03", rows=5, quarantine=[dict(date="2026-01-02")]),
+           dict(id="B", last="2026-12-14", first="2000-01-03", rows=5),
+           dict(id="C", last="2026-12-11", first="2000-01-03", rows=5)]
+    new = [dict(id="A", last="2026-12-14", first="2000-01-03", rows=6, quarantine=[]),
+           dict(id="B", last="2026-12-11", first="2001-01-02", rows=4)]
+    assert sorted(publish_conflicts(old, new)) == ["A:quarantine", "B:first", "B:last", "B:rows", "C:missing"]
+    assert publish_conflicts(old[:1], [dict(old[0], rows=6, last="2026-12-14")]) == []
