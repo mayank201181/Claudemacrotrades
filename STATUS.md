@@ -2028,7 +2028,7 @@ a compliance view). Details in `docs/history.md`.
     00:05 SGT after three Codex P1s were fixed (pooled print counts, carried levels, per-row freshness: a row more than
     1 session behind the last completed weekday turns `stale`, never ARMED). First live run 49330053702 published
     `laggards.json` 00:06 SGT (cold cache): 4 laggards, 3 near, 0 stale, 0 failures, same as the local read; project
-    copy of marketpack.py matches main. CHECK: Tue 15 Dec pack section L and the R90 footer in both editions.
+    copy of marketpack.py matches main. VOL-ADJUSTED 15 Dec 00:40 SGT (owner's ask, PR #487, Codex clear): every move is divided by its own two-year realised sd before the peer basket, beta and residual (the basket of raw moves had been dominated by ZAR/BRL/MXN); live run 49337514110: same four laggards plus INR MIBOR 2Y 3m (receive, TRIGGERED); base rates were measured on the raw basket. CHECK: Tue 15 Dec pack section L and the R90 footer in both editions.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
