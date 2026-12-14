@@ -39,7 +39,7 @@ async function setup(t, rows) {
     if (!id) return {ok:true,json:async () => ({version:1,asof:'2001-12-21',series:rows})};
     const meta = rows.find(m => m.id === id);
     assert.ok(meta.rows);
-    const d = [meta.first,meta.last], c = d.map((_,i) => i + 1);
+    const d = meta.rows === 1 ? [meta.last] : [meta.first,meta.last], c = d.map((_,i) => i + 1);
     const blank = d.map(() => null);
     return {ok:true,json:async () => ({id,d,c,o:blank,h:blank,l:blank,rolls:[]})};
   };
@@ -395,4 +395,18 @@ test('Retired tenor and numeric aliases open one canonical series, including cur
   const {csvFile,workbook} = w.MacroDeskHistoryExport;
   assert.ok((await csvFile(item).text()).includes(official.source_note));
   assert.equal((await workbook([item]).text()).split(official.source_note).length,3);
+});
+
+test('One cash snapshot explains its limited depth without suppressing real staleness', async t => {
+  const rows = ['SET','FTXIN9'].map((id,i) => {
+    const s = series(id,i,0,'daily','below_depth');
+    return {...s,first:s.last,rows:1,source:'Yahoo Finance',asset_class:'Equities'};
+  });
+  const {text,health,$} = await setup(t,rows);
+  for (const s of rows) assert.match(text(s.id),/below depth .*one Yahoo cash close .*no verified daily archive/);
+  assert.match(health(),/1 stale/);
+  assert.doesNotMatch(health(),/failed/);
+  $('[data-table=SET]').click();
+  await settle();
+  assert.match($('.hist-caption').textContent,/no verified daily archive/);
 });

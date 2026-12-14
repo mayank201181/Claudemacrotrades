@@ -214,3 +214,44 @@ test('FX diagnostics require two listed USD legs and bounded open and close aggr
   doc.total_bytes-=doc.series[0].bytes;
   assert.throws(()=>validateIndex(pack(doc)),InvalidHistory);
 });
+
+function reviewed(doc) {
+  const verdicts = {since:day(3),groups:[
+    {check:'secondary',verdict:'EXPLAINED',reason:'fx_roll',dates:[day(1),day(2)]},
+    {check:'secondary',verdict:'UNRESOLVED',reason:'fx_secondary',dates:[day(3)]},
+    {check:'fx_triangle_close',verdict:'UNRESOLVED',reason:'fx_roll_only',dates:[day(4)]},
+    {check:'integrity',verdict:'FIXED',reason:'verified_repair',dates:[day(4)]},
+  ]};
+  doc.series[0].accuracy.verdicts=verdicts;
+  return verdicts;
+}
+
+test('Private review permits only typed reason codes, dates and dispositions',()=>{
+  const doc=fixture(), review=reviewed(doc);
+  assert.deepEqual(validateIndex(pack(doc)),doc);
+  review.since='';
+  review.groups[2].reason='fx_mixed';
+  assert.deepEqual(validateIndex(pack(doc)),doc);
+  const reject=change=>rejects(d=>change(reviewed(d)));
+  for (const bad of [{since:day(1)+'T00:00Z'}, {groups:null}, {groups:[]},
+    {groups:[null]}, {since:null}, {payload:[]}]) reject(v=>Object.assign(v,bad));
+  for (const bad of [{check:'other'},{reason:'publisher text'},{reason:'fx_primary'},{reason:'fx_roll_only'},{reason:'fx_mixed'},
+    {verdict:'FIXED'}, {verdict:'ok'},{reason:'unconfirmed_move'}, {price:[]},
+    {dates:null},{dates:[]},{dates:'date'},{dates:[null]},{dates:['2001-02-29']},
+    {dates:[day(2),day(1)]},{dates:[day(2),day(2)]},{dates:[day(3)]}])
+    reject(v=>Object.assign(v.groups[0],bad));
+  reject(v=>v.groups.push({...v.groups[0],dates:[day(5)]}));
+  reject(v=>v.groups.splice(2,1)); // A raw failure cannot disappear from the review.
+  reject(v=>v.groups.splice(0,2));
+  reject(v=>v.groups[3].reason='fx_roll');
+  reject(v=>v.groups[1].reason='verified_repair');
+});
+
+test('No cross-check activity needs no invented dates',()=>{
+  const doc=fixture(), a=doc.series[0].accuracy;
+  a.checks={integrity:a.checks.jumps};
+  a.checks.integrity={...a.checks.integrity,confirmed:0,rolls:0};
+  a.prior={};
+  a.verdicts={since:day(3),groups:[]};
+  assert.deepEqual(validateIndex(pack(doc)),doc);
+});

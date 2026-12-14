@@ -20,7 +20,7 @@
     return { from: start < first ? first : start, to: last };
   }
   // Accuracy and publication delays are independent. A failed check belongs
-  // in Needs attention, without incrementing either desk freshness counter.
+  // in Needs attention while unresolved, independent of the freshness counters.
   const checkNames = {
     integrity:'Daily bar integrity', calendar:'Session calendar', coverage:'Coverage',
     intraday_range:'Intraday range',
@@ -37,6 +37,34 @@
   };
   const words = value => String(value || '').replaceAll('_',' ');
   const reasons = {
+    foreign_holiday:'foreign publisher reported on a local holiday',
+    official_holiday:'publisher confirms the holiday observation',
+    official_move:'official observations confirm the move',
+    related_move:'a related instrument confirms the move',
+    checked_range:'independent range check confirms the session',
+    verified_basis:'the published conventions account for the difference',
+    roll_basis:'documented contract change', term_confirmed:'independent tenor evidence',
+    sparse_tenor:'only observed prints are published',
+    monthly_release:'monthly release cycle', fixing_calendar:'fixing calendar difference',
+    prior_confirmed:'previous independent confirmation',
+    fx_roll:'independent quotes support a gap at the New York roll',
+    fx_carry:'inactive hourly endpoint with a matching earlier observation',
+    verified_repair:'verified replacement', verified_restore:'verified observation restored',
+    mask_recount:'coverage recomputed after withholding rejected dates',
+    gap_recount:'gap count recomputed',
+    quarantined:'observation withheld pending verification',
+    evidence_missing:'insufficient independent evidence',
+    alternate_outlier:'possible discrepancy in the second source',
+    primary_outlier:'possible discrepancy in the primary source',
+    fx_primary:'primary FX quote disagrees with independent inputs',
+    fx_secondary:'second FX quote disagrees with independent inputs',
+    fx_stale_primary:'primary FX quote may be stale', fx_stale_secondary:'second FX quote may be stale',
+    fx_direct:'suspect direct cross', fx_base:'suspect base currency leg',
+    fx_quote:'suspect quote currency leg', fx_stale_leg:'one FX leg may be stale',
+    fx_persistent:'gap also present away from the New York roll',
+    fx_roll_only:'inputs agree an hour away from the roll, timing remains unconfirmed',
+    fx_mixed:'mixed feeds or leg conventions leave the cause uncertain',
+    fx_unproven:'no independent confirmation of the FX gap',
     missing_leg:'required leg unavailable', leg_mismatch:'value differs from its legs',
     duplicate_rounding:'duplicate quotes differ beyond rounding',
     inverse_rounding:'inverse quotes differ beyond rounding',
@@ -78,9 +106,59 @@
       check.rolls && check.rolls + (check.rolls === 1 ? ' roll' : ' rolls')].filter(Boolean).join(' · ');
     return {status:check.status,detail,notice:[explanation,worst,reason].filter(Boolean).join(' · ')};
   }
+  function checkSummary(results, earlier=false) {
+    const passed = results.filter(c => c.status === 'pass').length;
+    const skipped = results.filter(c => c.status === 'skip').length;
+    const run = results.length - skipped;
+    return 'Checks: ' + (run ? passed + ' of ' + run + ' passed' : 'none run') +
+      (earlier && run ? ' this run' : '') + (skipped ? ' · ' + skipped + ' skipped' : '');
+  }
+  // The writer tags each finding by observation date and supplies the first
+  // of this ticker's last 20 expected sessions. Never infer age from the
+  // currently selected chart range or the user's local clock.
+  const priority = {EXPLAINED:1,FIXED:2,UNRESOLVED:3};
+  const reviews = new WeakMap();
+  function reviewOf(audit) {
+    if (reviews.has(audit)) return reviews.get(audit);
+    const {groups,since} = audit.verdicts;
+    const full = new Map(), recent = new Map(), older = new Map();
+    function record(map, group, n, date) {
+      if (!n) return;
+      const before = map.get(group.check);
+      if (!before || priority[group.verdict] > priority[before.verdict] ||
+          (group.verdict === before.verdict && before.date < date))
+        map.set(group.check,{...group,date});
+    }
+    for (const g of groups) {
+      const split = since ? g.dates.findIndex(d=>d >= since) : -1;
+      const first = split < 0 ? g.dates.length : split;
+      record(full,g,g.dates.length,g.dates.at(-1));
+      record(older,g,first,g.dates[first-1]);
+      record(recent,g,g.dates.length-first,g.dates.at(-1));
+    }
+    const review = {full,recent,older};
+    reviews.set(audit,review);
+    return review;
+  }
+  const verdictReason = g => reasons[g.reason] || words(g.reason);
+  function reviewedChecks(audit) {
+    const review = reviewOf(audit);
+    const open = scope => [...review[scope].values()].filter(g=>g.verdict==='UNRESOLVED')
+      .sort((a,b)=>b.date.localeCompare(a.date));
+    const recent = open('recent'), older = open('older');
+    const alerts = (items,label) => items.length && label + ' · ' +
+      items.map(g=>checkName(g.check)+' · '+g.date).join(' / ');
+    const problems = [alerts(recent,'Last 20 sessions'),alerts(older,'Older history')].filter(Boolean);
+    const flagged = !!problems.length;
+    const summary = flagged ? 'Unresolved · '+problems.join(' · ') :
+      review.full.size ? 'Checks reviewed · no unresolved findings' :
+      checkSummary(Object.values(audit.checks));
+    return {review,summary,note:summary,flagged,recent:!!recent.length,older:!!older.length};
+  }
   function checkReport(m) {
     const audit = m.accuracy;
     if (!audit) return null;
+    if (audit.verdicts) return reviewedChecks(audit);
     const results = Object.entries(audit.checks).map(checkResult);
     const failed = results.filter(c => c.status === 'fail');
     // A full scan also seals older failures for the next daily run. That
@@ -90,10 +168,7 @@
       return c.status === 'fail' && !(current?.status === 'fail' &&
         (current.date === c.date || audit.scope === 'full'));
     }).map(checkResult);
-    const passed = results.filter(c => c.status === 'pass').length;
-    const run = passed + failed.length, skipped = results.length - run;
-    const summary = 'Checks: ' + (run ? passed + ' of ' + run + ' passed' : 'none run') +
-      (earlier.length && run ? ' this run' : '') + (skipped ? ' · ' + skipped + ' skipped' : '');
+    const summary = checkSummary(results,earlier.length);
     const note = [summary,...failed.map(c => c.notice),
       ...earlier.map(c => 'Earlier breach unresolved · ' + c.notice)].join(' · ');
     return {results,earlier,summary,note,flagged:!!(failed.length || earlier.length)};
@@ -130,6 +205,9 @@
           pair.base,r.before,r.confirmed,r.extension,r.flagged,r.cause,assessment[r.cause]]);
       }
     }
+    downloadRows(rows,'History_FX_gaps_20_sessions_' + asof + '.csv');
+  }
+  function downloadRows(rows,filename) {
     const cell = value => {
       if (value == null || typeof value === 'number') return value;
       const text = String(value).replace(/[\r\n\t]+/g,' ');
@@ -138,15 +216,107 @@
     const csv = rows.map(row => row.map(cell).join(',')).join('\r\n');
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}));
-    a.download = 'History_FX_gaps_20_sessions_' + asof + '.csv';
+    a.download = filename;
     document.body.append(a);
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href),30000);
   }
+  function mountVerdicts(panel,series,asof,esc) {
+    const reviewed = series.filter(m=>m.accuracy?.verdicts);
+    if (!reviewed.length) return;
+    panel.insertAdjacentHTML('beforeend', `
+      <section class="hist-verdicts">
+        <h3>Series by verdict</h3>
+        <label>Period <select aria-label="Verdict window">
+          <option value="recent">Last 20 sessions</option>
+          <option value="older">Older history</option>
+          <option value="full">Full history</option>
+        </select></label>
+        <p>Each ticker counts once per check in the selected period. Unresolved findings take priority,
+          then fixes, then explanations. A ticker may have findings in both periods.</p>
+        ${reviewed.length!==series.length ? '<p>Review pending for '+(series.length-reviewed.length)+' series.</p>' : ''}
+        <div class="hist-report-table">
+          <table data-verdicts aria-label="Series by verdict">
+            <thead><tr><th>Check</th><th>Explained</th><th>Fixed</th><th>Unresolved</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <button type="button" data-unresolved>Unresolved CSV · all dates</button>
+        <details class="hist-evidence"><summary>Evidence by ticker</summary>
+          <label>Check <select aria-label="Check evidence"></select></label>
+          <p>Each reason shows its latest date in this period. The ticker details list all dates.</p>
+          <div class="hist-report-table"><table data-evidence aria-label="Check evidence by ticker">
+            <thead><tr><th>Ticker</th><th>Verdict</th><th>Reason</th></tr></thead>
+            <tbody></tbody></table></div>
+        </details>
+      </section>`);
+    const picker = panel.querySelector('[aria-label="Verdict window"]');
+    const select = panel.querySelector('[aria-label="Check evidence"]');
+    const detail = panel.querySelector('.hist-evidence');
+    // Evidence can contain thousands of historical dates. Show the latest
+    // example per group on demand. The private CSV retains every open date.
+    function evidence() {
+      if (!detail.open) return;
+      const lines = [];
+      for (const m of reviewed) {
+        const {since,groups} = m.accuracy.verdicts;
+        const names = [m.source,select.value === 'secondary' &&
+          (m.accuracy.reference?.name || m.checked || m.second)].filter(Boolean).join(' / ');
+        for (const g of groups) {
+          if (g.check !== select.value) continue;
+          const dates = g.dates.filter(d=>picker.value==='full' ||
+            (picker.value==='recent' ? since && d>=since : !since || d<since));
+          if (!dates.length) continue;
+          lines.push({rank:priority[g.verdict],html:`<tr>
+            <td>${esc(m.id)}<small>${esc(names)}</small></td>
+            <td class="${g.verdict==='UNRESOLVED'?'warn':''}">${esc(g.verdict)}
+              <small>${esc(dates.at(-1))}</small></td>
+            <td>${esc(verdictReason(g))}<small>${dates.length} ${dates.length===1?'date':'dates'}</small></td>
+          </tr>`});
+        }
+      }
+      panel.querySelector('[data-evidence] tbody').innerHTML =
+        lines.sort((a,b)=>b.rank-a.rank).map(r=>r.html).join('') ||
+        '<tr><td colspan="3">No findings for this check and period.</td></tr>';
+    }
+    function counts() {
+      const totals = new Map();
+      for (const m of reviewed) {
+        const audit = m.accuracy, review = reviewOf(audit);
+        for (const code of new Set([...Object.keys(audit.checks),...review.full.keys()])) {
+          if (!totals.has(code)) totals.set(code,{EXPLAINED:0,FIXED:0,UNRESOLVED:0});
+          const g = review[picker.value].get(code);
+          if (g) totals.get(code)[g.verdict]++;
+        }
+      }
+      const entries = [...totals].sort(([a,x],[b,y])=>y.UNRESOLVED-x.UNRESOLVED ||
+        checkName(a).localeCompare(checkName(b)));
+      panel.querySelector('[data-verdicts] tbody').innerHTML = entries.map(([code,n])=>`<tr>
+        <td>${esc(checkName(code))}</td><td>${n.EXPLAINED}</td><td>${n.FIXED}</td>
+        <td class="${n.UNRESOLVED?'warn':''}">${n.UNRESOLVED}</td></tr>`).join('') ||
+        '<tr><td colspan="4">No reviewed checks.</td></tr>';
+      const chosen = select.value || (totals.has('secondary') ? 'secondary' : entries[0]?.[0]);
+      select.innerHTML = entries.map(([code])=>
+        `<option value="${esc(code)}">${esc(checkName(code))}</option>`).join('');
+      if (chosen) select.value = chosen;
+      evidence();
+    }
+    picker.onchange = counts;
+    detail.ontoggle = select.onchange = evidence;
+    counts();
+    panel.querySelector('[data-unresolved]').onclick = () => {
+      const rows = [];
+      for (const m of reviewed) for (const g of m.accuracy.verdicts.groups)
+        if (g.verdict === 'UNRESOLVED') for (const d of g.dates) rows.push([m.id,g.check,d]);
+      rows.sort();
+      rows.unshift(['id','check','date']);
+      downloadRows(rows,'History_unresolved_'+asof+'.csv');
+    };
+  }
   // These aggregates already belong to the private index. Keep the report
   // out of the initial DOM and do not request any underlying series here.
-  function mountReport(panel,report,esc,asof) {
+  function mountReport(panel,report,esc,asof,series,hasVerdicts) {
     const groups = {
       g10_spread:'G10 · bid/ask spread or quote timing',
       ndf_spread:'NDF · onshore and offshore fixing times',
@@ -155,14 +325,17 @@
     const first = report.window === 'full' ? 'Full history' : 'Append window';
     panel.ontoggle = () => {
       if (!panel.open || panel.querySelector('select')) return;
+      if (hasVerdicts) mountVerdicts(panel,series,asof,esc);
       panel.insertAdjacentHTML('beforeend', `
+        ${hasVerdicts ? '<h3>Raw checks before review</h3>' : ''}
         <label>Window <select aria-label="Accuracy window">
           <option value="run">${first}</option><option value="recent">Last 20 sessions</option>
           ${report.baseline ? `<option value="baseline">Last full history · ${esc(report.baseline.asof)}</option>` : ''}
         </select></label>
-        <p>Counts are per check in this window. Earlier unresolved breaches stay flagged on each ticker.</p>
+        <p>${hasVerdicts ? 'Raw counts include explained and fixed findings.' :
+          'Counts are per check in this window. Earlier unresolved breaches stay flagged on each ticker.'}</p>
         <div class="hist-report-grid"></div>`);
-      const picker = panel.querySelector('select');
+      const picker = panel.querySelector('[aria-label="Accuracy window"]');
       if (report.fx_review?.length) {
         panel.insertAdjacentHTML('beforeend', `
           <h3>FX triangulation · last 20 sessions</h3>
@@ -184,7 +357,7 @@
         const counts = entries.map(([code,r]) => `<tr>
           <td>${esc(checkName(code))}<small>${esc((r.sessions ?? 0).toLocaleString('en'))} ${r.sessions === 1 ? 'session' : 'sessions'}</small></td>
           <td>${esc(String(r.covered ?? 0))}</td><td>${esc(String(r.pass ?? 0))}</td>
-          <td class="${r.fail ? 'warn' : ''}">${esc(String(r.fail ?? 0))}</td>
+          <td class="${r.fail && !hasVerdicts ? 'warn' : ''}">${esc(String(r.fail ?? 0))}</td>
           <td>${esc(String(r.skip ?? 0))}</td></tr>`).join('');
         const gaps = fx.map(r => `<tr><td>${esc(r.pair)}</td><td>${esc(r.date)}</td>
           <td title="${esc(String(r.bp))}">${esc(String(+r.bp.toPrecision(6)))}</td>
@@ -237,8 +410,12 @@
     return rows;
   }
   function timing(meta, now = Date.now()) {
-    const clock = publication(meta,now);
     const checks = accuracy(meta);
+    const comparison = checks?.review?.full.get('secondary');
+    // The ingestion status describes the raw comparison. A resolved
+    // difference must not return as a second, unreviewed ticker warning.
+    const resolvedMismatch = meta.status === 'mismatch' && comparison && comparison.verdict !== 'UNRESOLVED';
+    const clock = publication(resolvedMismatch ? {...meta,status:'ok'} : meta,now);
     const events = eventsFor(meta);
     if (!checks && !events.length) return clock;
     const held = events.filter(x => x.action === 'quarantine');
@@ -270,9 +447,11 @@
     const reason = [meta.source,meta.failure_code].filter(Boolean).join(' ');
     const failure = ['resume','encode','stage'].includes(meta.failure_code) ?
       'storage failed (' + meta.failure_code + ')' : 'fetch failed' + (reason ? ' (' + reason + ')' : '');
+    const depth = meta.cadence === 'daily' && meta.rows === 1 ?
+      'below depth · one Yahoo cash close · no verified daily archive' : 'below print threshold';
     const issue = ({
       failed:failure, blocked:[meta.source,'publisher blocked (HTTP 403)'].filter(Boolean).join(' · '),
-      source_blocked:blockedNote, mismatch:'source mismatch', no_prints:'no prints', below_depth:'below print threshold',
+      source_blocked:blockedNote, mismatch:'source mismatch', no_prints:'no prints', below_depth:depth,
       unavailable:failed ? failure : 'unavailable',
     })[meta.status] || '';
     const printed = meta.cadence === 'print';
@@ -482,6 +661,7 @@
     const regions = [...new Set(index.series.map(m => m.region).filter(Boolean))].sort();
     const filters = index.series.some(forward) ? [...classes, 'Forwards'] : classes;
     const hasChecks = index.series.some(m => m.accuracy);
+    const hasVerdicts = index.series.some(m => m.accuracy?.verdicts);
     const hasSchedule = hasChecks || index.series.some(m => m.cadence);
     let asset = 'All', show = 40, slot = 0, selected, page, rows, preset = '1Y', busy = false, exactMatch;
     host.innerHTML = `
@@ -506,7 +686,10 @@
             <span data-total role="status"></span>
             <select aria-label="History status" data-status ${hasSchedule ? '' : 'hidden'}>
               <option value="all">All series</option>
-              ${hasChecks ? '<option value="accuracy">Accuracy flags</option>' : ''}
+              ${hasVerdicts ? `<option value="accuracy">Unresolved checks</option>
+                <option value="accuracy_recent">Last 20 sessions</option>
+                <option value="accuracy_older">Older history</option>` :
+                hasChecks ? '<option value="accuracy">Accuracy flags</option>' : ''}
               <option value="attention">Needs attention</option>
               <option value="stale">Stale</option>
               <option value="failed">Failed updates</option>
@@ -530,7 +713,8 @@
     const query = $('input[type=search]'), region = $('select'), list = $('.hist-list'), view = $('.hist-view');
     const origins = $('[aria-label="Forward origin"]'), term = $('[aria-label="Forward tenor"]');
     const status = $('[data-status]'), clocks = new Map();
-    if (index.accuracy_report) mountReport($('.hist-report'),index.accuracy_report,esc,index.asof);
+    if (index.accuracy_report)
+      mountReport($('.hist-report'),index.accuracy_report,esc,index.asof,index.series,hasVerdicts);
     const error = message => {
       const node = $('.hist-error');
       node.hidden = !message;
@@ -548,6 +732,7 @@
     function freshness() {
       const now = Date.now();
       let behind = 0, failed = 0, stored = 0, flagged = 0, changed = false;
+      let recent = 0, older = 0;
       for (const m of byId.values()) {
         const c = timing(m,now), prev = clocks.get(m.id);
         if (prev && (prev.illiquid !== c.illiquid || prev.stale !== c.stale)) changed = true;
@@ -555,12 +740,16 @@
         if (derived.has(m.id)) continue;
         if (c.failed) failed++;
         if (c.checks?.flagged) flagged++;
+        if (c.checks?.recent) recent++;
+        if (c.checks?.older) older++;
         if (valid(m)) { stored++; if (c.stale) behind++; }
       }
       if (hasChecks) {
         const label = $('[data-accuracy]');
-        label.textContent = 'accuracy checks: ' + flagged + ' series flagged';
-        label.classList.toggle('warn',flagged > 0);
+        label.textContent = hasVerdicts ?
+          'Unresolved checks · ' + recent + ' series in the last 20 sessions · ' + older + ' in older history' :
+          'accuracy checks: ' + flagged + ' series flagged';
+        label.classList.toggle('warn',hasVerdicts ? recent + older > 0 : flagged > 0);
       }
       const count = $('[data-health]');
       count.textContent = index.series.length + ' series · ' + behind + ' stale' + (failed ? ' · ' + failed + ' failed' : '');
@@ -582,7 +771,9 @@
         case 'stale': return clock.stale;
         case 'illiquid': return clock.illiquid;
         case 'sparse': return clock.sparse;
-        case 'accuracy': return clock.checks?.flagged;
+        case 'accuracy': return clock.checks?.flagged && (!hasVerdicts || !!clock.checks.review);
+        case 'accuracy_recent': return clock.checks?.recent;
+        case 'accuracy_older': return clock.checks?.older;
         default: return true;
       }
     }
@@ -614,15 +805,24 @@
       }
       // Stable partition before pagination so even an exact match with a
       // failed update cannot displace a current series on an earlier page.
-      const deferred = entry => entry.meta.status === 'source_blocked' ? 2 : Number(clocks.get(entry.meta.id).deferred);
+      const deferred = ({meta}) => {
+        const c = clocks.get(meta.id);
+        if (meta.status === 'source_blocked') return 4;
+        if (c.checks?.recent && status.value !== 'accuracy_older') return 1;
+        if (c.checks?.older) return 2;
+        return c.deferred ? 3 : 0;
+      };
       matches.sort((a,b) => deferred(a) - deferred(b));
       host.querySelectorAll('[data-class]').forEach(b => b.setAttribute('aria-pressed', b.dataset.class === asset));
       $('[data-total]').textContent = matches.length + (matches.length === 1 ? ' match' : ' matches');
       list.innerHTML = matches.slice(0, show).map(({meta: m}, i) => {
         const id = esc(m.id), ok = valid(m);
         const muted = clocks.get(m.id).deferred;
-        const divider = muted && i && !deferred(matches[i-1]) ?
-          '<div class="hist-divider">Needs attention</div>' : '';
+        const group = deferred(matches[i]);
+        const heading = group === 1 ? 'Unresolved · last 20 sessions' :
+          group === 2 ? 'Unresolved · older history' : 'Needs attention';
+        const divider = muted && (i ? deferred(matches[i-1]) !== group : group < 3) ?
+          '<div class="hist-divider">' + heading + '</div>' : '';
         return `${divider}<div class="hist-row" data-muted="${muted}" data-selected="${selected?.meta.id === m.id}">
           <button data-open="${id}" ${ok ? '' : 'disabled'} aria-label="${ok ? 'Chart ' : ''}${id}" aria-describedby="hist-clock-${id}">
             <span><strong>${id}</strong> ${forwardTag(m)} ${m.name === m.id ? '' : esc(m.name)}</span>
@@ -809,11 +1009,27 @@
       const clock = clocks.get(m.id) || timing(m);
       const report = clock.checks;
       if (!report) return '';
-      if (!report.results) return clock.banner ? '' : `<div class="hist-note">${esc(report.note)}</div>`;
+      if (!report.results && !report.review) return clock.banner ? '' : `<div class="hist-note">${esc(report.note)}</div>`;
       const audit = m.accuracy;
       const span = [audit.from,audit.through].filter(Boolean).join(' – ');
       const range = [audit.scope === 'full' ? 'Full history' : 'Recent sessions',span,
         audit.gaps + (audit.gaps === 1 ? ' gap' : ' gaps')].filter(Boolean).join(' · ');
+      if (report.review) {
+        const groups = [...audit.verdicts.groups].sort((a,b)=>priority[b.verdict]-priority[a.verdict]);
+        const rows = groups.map(g=>`<li class="${g.verdict==='UNRESOLVED'?'warn':''}">
+          ${esc(g.verdict)} · ${esc(checkName(g.check))} · ${esc(verdictReason(g))}
+          <details><summary>${g.dates.length} ${g.dates.length===1?'date':'dates'} · latest ${esc(g.dates.at(-1))}</summary>
+            ${esc(g.dates.join(' · '))}</details></li>`);
+        const raw = Object.entries(audit.checks).map(checkResult);
+        return `<details class="hist-checks">
+          <summary>${clock.banner ? 'Check details' : esc(report.summary)}</summary>
+          ${audit.verdicts.since ? `<p>Last 20 expected sessions from ${esc(audit.verdicts.since)}</p>` :
+            '<p>Session boundary unavailable. Retained findings appear under older history.</p>'}
+          <ul>${rows.join('')}</ul>
+          <details><summary>Raw checks · ${esc(range)}</summary><ul>
+            ${raw.map(c=>`<li>${esc(c.detail)}</li>`).join('')}</ul></details>
+        </details>`;
+      }
       const line = c => `<li class="${c.status === 'fail' ? 'warn' : ''}">${esc(c.detail)}</li>`;
       return `<details class="hist-checks">
         <summary>${clock.banner ? 'Check details' : esc(report.summary)}</summary>

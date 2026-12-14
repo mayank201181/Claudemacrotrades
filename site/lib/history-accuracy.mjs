@@ -53,9 +53,51 @@ function results(map, prior) {
     && (r.failures ? !!r.reason && dated(r.date) : r.date === '' && !r.worst));
 }
 
+// A raw failure can only be retired by a recognised disposition. In
+// particular, an old failure reason alone cannot be labelled as a fix.
+const verdictReasons = new Map([
+  ['EXPLAINED',new Set((
+    'foreign_holiday official_holiday official_move related_move checked_range verified_basis ' +
+    'roll_basis term_confirmed sparse_tenor monthly_release fixing_calendar prior_confirmed fx_roll fx_carry'
+  ).split(' '))],
+  ['FIXED',new Set(['verified_repair','mask_recount','gap_recount','verified_restore'])],
+  ['UNRESOLVED',new Set([...reasons,...(
+    'quarantined evidence_missing alternate_outlier primary_outlier fx_primary fx_secondary ' +
+    'fx_stale_primary fx_stale_secondary fx_direct fx_base fx_quote fx_stale_leg fx_persistent ' +
+    'fx_roll_only fx_mixed fx_unproven'
+  ).split(' ')])],
+]);
+
+function validVerdicts(audit) {
+  const review = audit.verdicts;
+  if (!exact(review,['since','groups']) || !(review.since === '' || dated(review.since)) ||
+      !Array.isArray(review.groups)) return false;
+  const unique = new Set(), seen = new Map();
+  for (const g of review.groups) {
+    if (!exact(g,['check','verdict','reason','dates']) || !codes.has(g.check) ||
+        !verdictReasons.get(g.verdict)?.has(g.reason) || !Array.isArray(g.dates) ||
+        !g.dates.length || g.dates.length > 100_000) return false;
+    const name = [g.check,g.verdict,g.reason].join('/');
+    if (unique.has(name)) return false;
+    unique.add(name);
+    if (!seen.has(g.check)) seen.set(g.check,new Set());
+    const days = seen.get(g.check);
+    if (days.size + g.dates.length > 100_000) return false;
+    let last = '';
+    for (const day of g.dates) {
+      if (!dated(day) || day <= last || days.has(day)) return false;
+      last = day;
+      days.add(day);
+    }
+  }
+  return [audit.checks,audit.prior].every(checks =>
+    Object.entries(checks).every(([code,r])=>r.status !== 'fail' || seen.has(code)));
+}
+
 export function validAccuracy(a) {
   const fields = ['scope','from','through','checks','prior','gaps'];
   if (!obj(a)) return false;
+  if (Object.hasOwn(a,'verdicts')) fields.push('verdicts');
   if (Object.hasOwn(a,'reference')) {
     fields.push('reference');
     const r = a.reference;
@@ -64,7 +106,8 @@ export function validAccuracy(a) {
   }
   return exact(a,fields) && ['full','recent'].includes(a.scope) && count(a.gaps)
     && ((a.from === '' && a.through === '') || dated(a.from) && dated(a.through) && a.from <= a.through)
-    && results(a.checks,false) && results(a.prior,true);
+    && results(a.checks,false) && results(a.prior,true)
+    && (!Object.hasOwn(a,'verdicts') || validVerdicts(a));
 }
 
 function totals(map, limit) {
