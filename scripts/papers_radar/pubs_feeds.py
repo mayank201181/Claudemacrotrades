@@ -17,6 +17,7 @@ from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 
 SGT = timezone(timedelta(hours=8))
+BOOTSTRAP = "bootstrap"  # seen-file value for a listing present on the first run
 UA = "Mozilla/5.0 (compatible; macro-desk-publications-scan/1.0)"
 
 # id, institution, series, kind, url, extra
@@ -194,9 +195,14 @@ def run_source(src, seen_db, now):
             first_run = not known
             for i in items:
                 if i["url"] not in known:
-                    known[i["url"]] = now.isoformat()
-                i["date"] = None if first_run else datetime.fromisoformat(known[i["url"]])
-                i["undated"] = True
+                    # listings already up when the seen file starts are marked, never dated: they are old papers
+                    known[i["url"]] = BOOTSTRAP if first_run else now.isoformat()
+                if known[i["url"]] == BOOTSTRAP:
+                    i["date"] = None
+                    i["undated"] = first_run  # listed once, on the first run only
+                else:
+                    i["date"] = datetime.fromisoformat(known[i["url"]])
+                    i["undated"] = True
         for i in items:
             i.update(source=sid, inst=inst, series=series)
         return sid, items, None
