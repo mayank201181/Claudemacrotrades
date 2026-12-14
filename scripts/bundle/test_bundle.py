@@ -52,7 +52,8 @@ def test_build():
         text, failed = bundle.build(root, now)
     assert failed == [], failed
     assert "Section 2 status: all ok" in text
-    assert "USDJPY | Up | Trend up (49)" in text and "2026-12-11 STALE 1 sessions" in text
+    assert "USDJPY | Up | Trend up (49)" in text and "2026-12-11 STALE by 1 weekday" in text
+    assert "1 stale at bundle time" in text and "- AS51: momentum turned down" in text
     assert "DAX: MACD signal cross (D, short)" in text and "SPX:" not in text  # variants fold, only new signals
     assert "2c VOL (Vol tab) as of 2026-12-10 (STALE by 2 weekdays)" in text
     assert "USDSGD | LAGGARD | 3m | USD up | -0.7/-1.5/-3.4 | TRIGGERED (2026-12-14)" in text and "USDJPY | " not in text.split("2f LAGGARDS")[1].split("2g")[0]
@@ -60,6 +61,21 @@ def test_build():
     assert "3c EXTREMES SCANNER" in text and "OLDER THAN 30 H, not inlined" in text and "old scan" not in text
     assert "3h REACTION TABLE (how far markets move on each release): not found" in text
     assert text.rstrip().endswith("END INPUT BUNDLE 20261215")
+
+
+def test_frozen_trend_job():
+    """A Thursday trend file read on Tuesday: every row stale, no turn flags printed as current."""
+    data = dict(DATA)
+    data["trend-data/labels.json"] = dict(DATA["trend-data/labels.json"], run_date="2026-12-10", rows=[
+        dict(DATA["trend-data/labels.json"]["rows"][0], last_date="2026-12-10", stale=False)])
+    bundle.get = lambda path, timeout=60: data[path]
+    bundle.deskpack = lambda: ["stub"]
+    now = dt.datetime(2026, 12, 15, 6, 45, tzinfo=bundle.SGT)
+    with tempfile.TemporaryDirectory() as root:
+        text, _ = bundle.build(root, now)
+    assert "job STALE by 3 weekdays" in text and "1 stale at bundle time" in text
+    assert "2026-12-10 STALE by 2 weekdays" in text
+    assert "TURN FLAGS: not printed" in text and "- AS51: momentum turned down" not in text
 
 
 def test_failure_isolated():
@@ -76,5 +92,6 @@ def test_failure_isolated():
 
 if __name__ == "__main__":
     test_build()
+    test_frozen_trend_job()
     test_failure_isolated()
     print("ok")

@@ -157,22 +157,29 @@ def read_list(root, now):
 
 # ---------- section 2 ----------
 def trend(today):
+    """Freshness is recomputed here against today's bundle (previous weekday rule), never taken from the job's own
+    stale flags: if the Trend job stops publishing, its old file must not read as current (Codex P1, PR #494)."""
     out = []
     d = get("trend-data/labels.json")
     rows = d.get("rows") or []
-    out.append(f"### 2a TREND (TL1 labels; Trend tab) as of run {d.get('run_date')} · {len(rows)} assets · "
-               f"{d.get('n_stale', 0)} stale")
-    out.append("asset | primary | short trend (days) | momentum | read | last bar | changes today")
+    run_state = fresh(d.get("run_date"), today + dt.timedelta(days=1)) if d.get("run_date") else "STALE (no run date)"
+    states = {r.get("asset"): fresh(r.get("last_date"), today) for r in rows}
+    n_stale = sum(v != "current" for v in states.values())
+    out.append(f"### 2a TREND (TL1 labels; Trend tab) job run {d.get('run_date')} ({'current' if run_state == 'current' else 'job ' + run_state}) · "
+               f"{len(rows)} assets · {n_stale} stale at bundle time")
+    out.append("asset | primary | short trend (days) | momentum | read | last bar | changes on that bar")
     for r in rows:
-        last = r.get("last_date")
-        tag = "" if not r.get("stale") else f" STALE {r.get('sessions_behind')} sessions"
+        st = states[r.get("asset")]
+        tag = "" if st == "current" else f" {st}"
         ch = r.get("changes") or []
         chs = "; ".join(str(c.get("text") if isinstance(c, dict) and c.get("text") else c) for c in ch)[:160] or "-"
         out.append(" | ".join(str(x) for x in (r.get("asset"), r.get("primary"), f"{r.get('short')} ({r.get('short_days')})",
-                                               r.get("momentum"), r.get("read"), f"{last}{tag}", chs)))
+                                               r.get("momentum"), r.get("read"), f"{r.get('last_date')}{tag}", chs)))
     rev = d.get("reversals") or []
-    if rev:
-        out.append("TURN FLAGS (Reversals today):")
+    if rev and run_state != "current":
+        out.append(f"TURN FLAGS: not printed, the Trend job's last run ({d.get('run_date')}) is not today's: {run_state}")
+    elif rev:
+        out.append("TURN FLAGS (Reversals on the last bar; a row above marked STALE means its flag is not today's):")
         out += [f"- {x.get('line')}" for x in rev]
     return out
 
