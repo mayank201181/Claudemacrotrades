@@ -33,6 +33,11 @@ def run(html, extra=()):
 
 cases = [
     ("clean edition passes", page(), 0),
+    ("step number before the colon passes",
+     page().replace("Completeness sweep: 8 searches", "Completeness sweep 2.2: done, 8 searches"), 0),
+    ("flagged data rows dropped passes", page(footer_extra=" · Gemini maker feeds: all 5 read, flagged rows dropped"), 0),
+    ("late mail not run without outage fails",
+     page(footer_extra=" · Not run (named cause): inbox mail after 06:02 SGT: no later sweep file exists"), 2),
     ("named outage passes", page(footer_extra=" · flow check: not run — Yahoo HTTP 503 after one retry"), 0),
     ("skip for time fails", page(footer_extra=" · NOT RUN for time: flow check"), 2),
     ("(time) fails", page(footer_extra=" · expressions skipped (time)"), 2),

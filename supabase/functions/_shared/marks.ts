@@ -70,26 +70,34 @@ export function sessionClose(date: string, tz: string, symbol: string): number {
 // previous weekday to 17:00 New York on D. A session is complete when the hour ending at its cut is present and it
 // has at least 18 hourly bars (Monday's starts when Yahoo reopens about two hours into the Sunday session); its close
 // is the close of the hour ending at the cut. Weekend dates (the stray Friday-evening hour) are dropped.
+// Thin quotes (14 Dec 2026, scorer item 11: IDR=X and INR=X print no close in many hours, so the cut hour was often
+// missing and their daily mark stayed empty for weeks): when the cut hour is missing but a LATER hour exists (the
+// next session has begun, so this one is over), the close is the last hour that ended in the three hours before the
+// cut, and the session needs at least 8 bars. The last session in the series still needs its cut hour (it may be
+// running).
 export function fxNySessions(hourly: Bar[]): Bar[] {
   const out: Bar[] = [];
-  let sd = '', ce = -Infinity, n = 0, o = 0, h = -Infinity, l = Infinity, atCut: Bar | null = null;
-  const flush = () => {
+  let sd = '', ce = -Infinity, n = 0, o = 0, h = -Infinity, l = Infinity, atCut: Bar | null = null, before: Bar | null = null;
+  const flush = (later: boolean) => {
     const wd = new Date(Date.parse(sd + 'T00:00:00Z')).getUTCDay();
-    if (sd && atCut && n >= 18 && wd !== 0 && wd !== 6) out.push({ ts: atCut.ts + HOUR - 24 * HOUR, o, h, l, c: atCut.c, sd, ce });
+    if (!sd || wd === 0 || wd === 6) return;
+    if (atCut && n >= 18) out.push({ ts: atCut.ts + HOUR - 24 * HOUR, o, h, l, c: atCut.c, sd, ce });
+    else if (!atCut && later && before && n >= 8) out.push({ ts: ce - 24 * HOUR, o, h, l, c: before.c, sd, ce });
   };
   for (const b of hourly) {
     const end = b.ts + HOUR;
     if (end > ce) {
-      flush();
+      flush(true);
       // the New York date of the instant 7 h after the hour's end (17:00 New York + 7 h is midnight)
       sd = new Date(end + tzOffset(end, 'America/New_York') + 7 * HOUR - 1).toISOString().slice(0, 10);
       ce = zonedTime(sd, 17, 0, 'America/New_York');
-      n = 0; o = b.o; h = -Infinity; l = Infinity; atCut = null;
+      n = 0; o = b.o; h = -Infinity; l = Infinity; atCut = null; before = null;
     }
     n++; h = Math.max(h, b.h); l = Math.min(l, b.l);
     if (end === ce) atCut = b;
+    else if (end >= ce - 3 * HOUR) before = b;
   }
-  flush();
+  flush(false);
   return out;
 }
 // Yahoo stamps a daily bar at the venue's local midnight or at its open (US stocks 09:30 New York = 14:30 UTC,
@@ -125,6 +133,34 @@ export function stampDaily(bars: Bar[], tz: string | null | undefined, symbol: s
 export const barDate = (b: Bar) => b.sd ?? new Date(b.ts + 12 * HOUR).toISOString().slice(0, 10);
 // When a daily bar's close is known: its session close, or 21h after the stamp for bars without one.
 export const barCloseTime = (b: Bar) => b.ce ?? b.ts + 21 * HOUR;
+
+// Bad ticks (14 Dec 2026, scorer item 11 "a bad hourly tick sets a target flag"): Yahoo hourly bars sometimes carry a
+// lone print far outside the market (HYG 4 Nov 20:30 UTC low 72.50 with every close near 77.50; ^VIX 23 Nov 14:00 and
+// 15:00 UTC low 15.39 with closes near 28), and a touch on it froze cards. A wick is a bad tick when the bar's own close
+// sits with its neighbours (within 4 median ranges of the median close of the bars three either side) while the wick
+// reaches more than 15 median ranges, or more than 25% of the price, beyond that median close; it is cut back to the
+// body. A real spike-and-reverse hour (a two-figure USDJPY wick on payrolls is about 13 median ranges) is kept; a bar
+// that closes away from its neighbours (a crash hour) is kept whole. Every bar also gets h >= max(o, c) and
+// l <= min(o, c).
+export function dropBadTicks(bars: Bar[]): Bar[] {
+  const ranges: number[] = [];
+  for (const b of bars) { if (b.h < Math.max(b.o, b.c)) b.h = Math.max(b.o, b.c); if (b.l > Math.min(b.o, b.c)) b.l = Math.min(b.o, b.c); if (b.h > b.l) ranges.push(b.h - b.l); }
+  if (bars.length < 7 || !ranges.length) return bars;
+  const med = median(ranges.sort((x, y) => x - y));
+  if (!(med > 0)) return bars;
+  const far = (dev: number, ref: number) => dev > 15 * med || dev > 0.25 * Math.abs(ref);
+  for (let i = 0; i < bars.length; i++) {
+    const b = bars[i], top = Math.max(b.o, b.c), bot = Math.min(b.o, b.c);
+    // cheap screen first: only a long wick can be cut
+    if (!(b.h - top > 11 * med || bot - b.l > 11 * med || b.h - top > 0.2 * Math.abs(b.c) || bot - b.l > 0.2 * Math.abs(b.c))) continue;
+    const near = bars.slice(Math.max(0, i - 3), i + 4).map((x) => x.c).sort((x, y) => x - y);
+    const ref = near[near.length >> 1];
+    if (Math.abs(b.c - ref) > 4 * med) continue;
+    if (far(b.h - ref, ref) && b.h > top) b.h = top;
+    if (far(ref - b.l, ref) && b.l < bot) b.l = bot;
+  }
+  return bars;
+}
 
 // A requote while the market is shut is not a trade: Yahoo prints flat bars, or bars with two
 // prices only (BRL=X on Monday 5 Oct: o = h = 5.2277, l = c = 5.2223, Friday's levels). A live bar

@@ -81,7 +81,8 @@ OPUS_FOOTER = list(COMMON_FOOTER)
 OUTAGE = re.compile(
     r"error|fail|unreachable|\bdown\b|outage|time[d ]?out|http|\b[45]\d\d\b|"
     r"unavailable|no data|not published|not yet published|missing|empty|denied|"
-    r"rate.?limit|refused|blocked|not found|no new|not needed|none due|n/a|inline result",
+    r"rate.?limit|refused|blocked|not found|no new|not needed|none due|n/a|inline result|"
+    r"flagged (rows|items|lines)",
     re.I,
 )
 
@@ -116,6 +117,13 @@ def to_text(raw: str) -> str:
     return t
 
 
+def footer_label_rx(label: str):
+    """Match a footer label, also when the spec's step number sits before the colon
+    ("Completeness sweep 2.2:" counts as "Completeness sweep:")."""
+    base = label[:-1] if label.endswith(":") else label
+    return re.compile(re.escape(base) + r"(?:\s+\d+(?:\.\d+)*[a-z]?)?\s*:")
+
+
 def check(text: str, book: str = "fable"):
     sections, footer_req = (OPUS_SECTIONS, OPUS_FOOTER) if book == "opus" else (REQUIRED_SECTIONS, REQUIRED_FOOTER)
     problems = []
@@ -127,7 +135,7 @@ def check(text: str, book: str = "fable"):
     fpos = text.rfind("FOOTER")
     footer = text[fpos:] if fpos >= 0 else ""
     for s in footer_req:
-        if s not in footer:
+        if not footer_label_rx(s).search(footer):
             problems.append(f"MISSING FOOTER LINE: {s}")
     seen = set()
     for rx, why in TIME_REASON:
@@ -141,7 +149,8 @@ def check(text: str, book: str = "fable"):
             problems.append(f"TIME CUT ({why}): ...{snip}...")
     for m in SKIP_WORD.finditer(footer):
         tail = footer[m.start():m.start() + 160]
-        clause = re.split(r"[·;\n]", tail, maxsplit=1)[0]
+        head = re.split(r"[·;\n]", footer[max(0, m.start() - 60):m.start()])[-1]
+        clause = head + re.split(r"[·;\n]", tail, maxsplit=1)[0]
         if not OUTAGE.search(clause):
             snip = " ".join(footer[max(0, m.start() - 60):m.start() + 120].split())
             problems.append(f"SKIP WITHOUT A NAMED OUTAGE: ...{snip}...")
