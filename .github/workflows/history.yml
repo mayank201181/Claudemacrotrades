@@ -77,9 +77,13 @@ jobs:
               node scripts/history_index_check.mjs "$HISTORY_REFUSED" 2>/dev/null | head -c 1500 >> "$HISTORY_SAFE" || true
             fi
             # Only ids, fixed codes and counts reach this file; print nothing else.
-            note=$(head -c 3500 "$HISTORY_SAFE" 2>/dev/null | tr '\n' ' ' | tr -cd 'A-Za-z0-9_:=.@| -')
+            note=$(head -c 3500 "$HISTORY_SAFE" 2>/dev/null | tr '\n' ' ' | tr -cd 'A-Za-z0-9_:=.@|,/[] -')
             echo "::error::Private history publication failed. ${note}"
             exit 1
+          fi
+          if test -s "$HISTORY_SAFE"; then
+            note=$(head -c 3500 "$HISTORY_SAFE" | tr '\n' ' ' | tr -cd 'A-Za-z0-9_:=.@|,/[] -')
+            echo "::warning::History published with notes. ${note}"
           fi
       # Desk health reads only these step names via Actions' jobs API. Do not
       # publish the private receipt, cache, providers' errors or market data.
