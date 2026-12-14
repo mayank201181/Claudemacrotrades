@@ -26,7 +26,7 @@ DATA = {
         {"symbol": "USDJPY", "tenor": 21, "reading": "USDJPY 1M 12.00% IV ranks at the 95.0 percentile.", "date": "2026-12-09"}],
         "travelling_more": [
         {"symbol": "KOSPI", "tenor": 21, "recent": 24.8, "full": 7.0, "change_pct": 254}]},
-    "hybrid-data/brief.json": {"as_of": "2026-12-14", "unusual_now": [{"reading": "Over 3M, STI fell 16%."}]},
+    "hybrid-data/brief.json": {"as_of": "2026-12-14", "unusual_now": [{"reading": "Over 3M, STI fell 16%.", "end": "2026-12-11"}]},
     "hybrid-data/evolving/corr_shift.json": {"as_of": "2026-12-14", "pairs": 10, "significant": 1,
                                              "email": [{"title": "1. Daily correlation", "lines": ["MOVE / US5Y: rho flipped"]}]},
     "drivers-data/laggards.json": {"built_at": "2026-12-14T22:11:13+00:00", "expected_session": "2026-12-11", "fx": [
@@ -61,6 +61,7 @@ def test_build():
     assert "95.0 percentile. [observed 2026-12-09: STALE by 3 weekdays]" in text
     assert "USDSGD | LAGGARD | 3m | USD up | -0.7/-1.5/-3.4 | TRIGGERED (2026-12-14)" in text and "USDJPY | " not in text.split("2f LAGGARDS")[1].split("2g")[0]
     assert "(built today)" in text
+    assert "Over 3M, STI fell 16%. [through 2026-12-11: STALE by 1 weekday]" in text
     assert "LEAD L1 test" in text
     assert "3c EXTREMES SCANNER" in text and "OLDER THAN 30 H, not inlined" in text and "old scan" not in text
     assert "3h REACTION TABLE (how far markets move on each release): not found" in text

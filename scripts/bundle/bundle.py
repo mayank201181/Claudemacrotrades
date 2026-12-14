@@ -236,7 +236,10 @@ def hybrid(today):
                        ("breaking_down", "Relationships breaking down"), ("implied_gaps", "Implied gaps")):
         rows = d.get(key) or []
         out.append(f"{title}: " + ("none" if not rows else ""))
-        out += [f"- {r.get('reading') or r}" for r in rows[:10]]
+        for r in rows[:10]:
+            end = r.get("end")
+            st = fresh(end, today) if end else "current"
+            out.append(f"- {r.get('reading') or r}" + ("" if st == "current" else f" [through {end}: {st}]"))
     c = get("hybrid-data/evolving/corr_shift.json")
     out.append(f"### 2e CORRELATION SHIFTS (20 sessions vs 250) as of {c.get('as_of')} ({fresh(c.get('as_of'), today)}) · "
                f"{c.get('significant')} significant of {c.get('pairs')} pairs")
