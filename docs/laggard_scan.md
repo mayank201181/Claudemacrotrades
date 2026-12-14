@@ -25,8 +25,15 @@ fires on a momentum turn (close through the 5-day average or the prior 5-day ran
 - FX: 21 USD pairs at 17:00 New York (`drivers_live.build.yahoo`), signed + = USD up. USDCNH before June 2026 is
   USDCNY level-matched (Yahoo has no earlier CNH series there); used for beta and sd only.
 - Peers: G10 rates against the other G10; Asia and EM rates against G10 + Asia; each pair against the other 20.
-- Beta: slope of weekly (non-overlapping 5-session) changes on the peer mean, two years, clipped 0 to 3.
-- Residual = move − beta × peer move over 1w, 1m, 3m; z = residual ÷ its own two-year sd at that horizon.
+- Vol-adjusted (owner, 15 Dec 2026): every market's move is first divided by its own two-year realised sd at that
+  horizon, so a calm market (USDSGD, JPY TONA) is judged against how far it usually moves and high-vol peers (ZAR,
+  BRL, MXN) do not dominate the basket. Peer basket = equal-weight mean of the peers' vol-adjusted moves.
+- Beta: slope of the market's vol-adjusted weekly (non-overlapping 5-session) changes on the vol-adjusted peer mean,
+  two years, clipped 0 to 3 (own sd per basket unit; about the correlation times a ratio near 1).
+- Expected = beta × vol-adjusted peer move × own sd (back in bp or %); residual = move − expected; z = the
+  vol-adjusted residual ÷ its own two-year sd at that horizon. The "peers" figure printed is the plain peer average,
+  for reading only. Base rates below were measured on the earlier raw-move basket (the flag lists overlap: same four
+  laggards on 11 Dec data, plus INR MIBOR 2Y 3m).
 - LAGGARD: |z| ≥ 1.5, peer move ≥ 1 sd, residual opposite to beta × peer. NEAR: z 1.0 to 1.5 (watch). THIN: a rates
   laggard with under 10 prints in 5 report days (watch, needs a second source). LEADER: ran ahead of peers.
 - Trigger (close basis): catch-up up = close above MA5 or above the prior 5-day closing high; down = the mirror.
