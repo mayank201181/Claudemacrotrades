@@ -109,17 +109,17 @@ def positioning(hist, rows, key):
         return None, {}
     oi = h["oi"]
     def poi(g):
-        return [(n / o * 100) if (n is not None and o) else None for n, o in zip(h[g], oi)]
+        return [(n / o * 100) if (n is not None and o) else None for n, o in zip(h.get(g) or [], oi)]
     comp = {}
     for g in ("lev", "am", "nc"):
         s = poi(g)[-156:]
-        comp[g] = score(pct_rank(s, s[-1]))
-        comp[g + "_raw"] = s[-1]
+        comp[g] = score(pct_rank(s, s[-1])) if s else None
+        comp[g + "_raw"] = s[-1] if s else None
     both = [(a + b) if (a is not None and b is not None) else None for a, b in zip(poi("lev"), poi("am"))]
     ch4 = [(both[i] - both[i - 4]) if (both[i] is not None and both[i - 4] is not None) else None
            for i in range(4, len(both))][-156:]
-    comp["chg4"] = score(pct_rank(ch4, ch4[-1]))
-    comp["chg4_raw"] = ch4[-1]
+    comp["chg4"] = score(pct_rank(ch4, ch4[-1])) if ch4 else None
+    comp["chg4_raw"] = ch4[-1] if ch4 else None
     return h["d"][-1], comp
 
 
@@ -153,15 +153,29 @@ def main(hist_path, cftc_path, out_path=None):
         v = avg([t[3].get(c) for t in others])
         agg[c] = None if v is None else int(round(-v))
         agg[c + "_raw"] = dxy_p.get(c + "_raw")
-    table[0] = ("USD", avg([agg[c] for c in ("lev", "am", "nc", "chg4")]), usd[2], agg, usd[4], usd[5], usd[6])
+    agg_date = min((t[5] for t in others if t[5]), default=None)
+    table[0] = ("USD", avg([agg[c] for c in ("lev", "am", "nc", "chg4")]), usd[2], agg, usd[4], agg_date, usd[6])
     lines.append("USD positioning = minus the average of the seven currencies' scores; DXY futures alone: "
-                 + ", ".join(f"{c} {dxy_p.get(c):+d}" for c in ("lev", "am", "nc", "chg4") if dxy_p.get(c) is not None))
+                 + (", ".join(f"{c} {dxy_p.get(c):+d}" for c in ("lev", "am", "nc", "chg4") if dxy_p.get(c) is not None)
+                    or "missing"))
     fmt = lambda v: "  ." if v is None else f"{v:+4.0f}" if isinstance(v, int) else f"{v:+5.1f}"
-    out = ["G10 POSITIONING AND MOMENTUM (scores -10..+10 vs own 3y history; currency vs USD, USD = DXY)",
-           f"CFTC as of {table[0][5]} (Tuesday data) · prices to {table[0][6]} (Yahoo daily, percentiles only)",
+    import datetime as _dt
+    today = _dt.date.today()
+    cdates = [t[5] for t in table if t[5]]
+    pdates = [t[6] for t in table if t[6]]
+    c_new, p_new = (max(cdates) if cdates else None), (max(pdates) if pdates else None)
+    def stale(d, newest, kind):
+        if not d:
+            return f"{kind} missing"
+        lag = (_dt.date.fromisoformat(newest) - _dt.date.fromisoformat(d)).days if newest else 0
+        return f"{kind} stale by {lag} days ({d})" if lag > 0 else ""
+    out = ["G10 POSITIONING AND MOMENTUM (scores -10..+10 vs own 3y history; currency vs USD, USD = aggregate)",
+           f"CFTC newest {c_new} (Tuesday data) · prices newest {p_new} (Yahoo daily, percentiles only) · run {today}",
            "ccy   POS   lev   am   nc  chg4 |  MOM  rsi  d20 d100 | read"]
-    for key, pos, mom, p, m, _, _ in table:
-        read = []
+    if c_new and (today - _dt.date.fromisoformat(c_new)).days > 10:
+        out.insert(2, f"WARNING: newest CFTC data {c_new} is {(today - _dt.date.fromisoformat(c_new)).days} days old")
+    for key, pos, mom, p, m, cd, pd in table:
+        read = [x for x in (stale(cd, c_new, "CFTC"), stale(pd, p_new, "price")) if x]
         if mom is not None and pos is not None:
             if abs(mom) >= 6 and abs(pos) <= 3:
                 read.append("momentum without positioning: room to run")
@@ -173,9 +187,10 @@ def main(hist_path, cftc_path, out_path=None):
             read.append(f"fast vs real money split (lev {p['lev']:+d}, am {p['am']:+d})")
         out.append(f"{key:4} {fmt(pos)} {fmt(p.get('lev'))} {fmt(p.get('am'))} {fmt(p.get('nc'))} {fmt(p.get('chg4'))} |"
                    f" {fmt(mom)} {fmt(m.get('rsi'))} {fmt(m.get('d20'))} {fmt(m.get('d100'))} | {'; '.join(read) or '-'}")
-    out.append("Raw: " + " · ".join(
-        f"{k} lev {p.get('lev_raw', float('nan')):.1f}%OI am {p.get('am_raw', float('nan')):.1f}%OI"
-        f" RSI {m.get('rsi_raw') or float('nan'):.0f}" for k, _, _, p, m, _, _ in table))
+    f1 = lambda v, d=1: "n/a" if v is None else f"{v:.{d}f}"
+    out.append("Raw (USD = DXY contract): " + " · ".join(
+        f"{k} lev {f1(p.get('lev_raw'))}%OI am {f1(p.get('am_raw'))}%OI RSI {f1(m.get('rsi_raw'), 0)}"
+        for k, _, _, p, m, _, _ in table))
     out += lines
     text = "\n".join(out)
     print(text)
