@@ -82,8 +82,44 @@ function triangles(list, ids) {
     && ['g10_spread','other_spread','ndf_spread','direct_gap','base_leg_gap','quote_leg_gap','scale_or_symbol'].includes(t.reason));
 }
 
+const gapKeys = ['n','median','p90','max','before','flagged','carry','confirmed','extension','cause'];
+const bp = v => size(v) && v >= 0 && Number(v.toFixed(4)) === v;
+function distribution(r, pair, cap) {
+  if (!exact(r,gapKeys) || ![r.n,r.before,r.flagged,r.carry,r.confirmed].every(count)
+      || r.n + r.carry > 20 || r.before > r.n || r.flagged + r.confirmed !== r.before
+      || !bp(r.extension) || r.extension > cap || !!r.confirmed !== !!r.extension
+      || (r.confirmed && (pair.basis !== 'bid' || pair.base === 30))) return false;
+  const gaps = [r.median,r.p90,r.max];
+  if (!r.n) return r.cause === 'no_overlap' && gaps.every(g => g === null);
+  if (!gaps.every(bp) || r.median > r.p90 || r.p90 > r.max || (r.n === 1 && r.median !== r.max)) return false;
+  if (!r.flagged) return r.cause === (r.confirmed ? 'recurrent_spread' : 'within_band');
+  if (r.cause === 'onshore') return pair.base === 30;
+  if (r.cause === 'mixed_cut') return pair.basis === 'mixed';
+  return ['review_gap','alternate_disagrees','scale_or_symbol'].includes(r.cause);
+}
+
+// One aggregate per listed cross. Reject individual sessions, arbitrary text,
+// repeated pairs, or legs that cannot produce the quoted cross.
+function fxReview(list, ids) {
+  const seen = new Set();
+  const leg = (id,ccy) => ids.has(id) && (id === ccy+'USD' || id === 'USD'+ccy);
+  return Array.isArray(list) && list.length <= ids.size && list.every(r => {
+    if (!exact(r,['pair','left','right','basis','base','open','close']) || !ids.has(r.pair)
+        || !/^[A-Z]{6}$/.test(r.pair) || seen.has(r.pair)) return false;
+    const a = r.pair.slice(0,3), b = r.pair.slice(3);
+    seen.add(r.pair);
+    return a !== b && a !== 'USD' && b !== 'USD' && leg(r.left,a) && leg(r.right,b)
+      && ['bid','hourly','mixed'].includes(r.basis) && [5,12,30].includes(r.base)
+      && distribution(r.open,r,5) && distribution(r.close,r,3);
+  });
+}
+
 export function validReport(report, ids) {
   const fields = ['window','counts','recent','fx','recent_fx'];
+  if (obj(report) && Object.hasOwn(report,'fx_review')) {
+    if (!fxReview(report.fx_review,ids)) return false;
+    fields.push('fx_review');
+  }
   if (obj(report) && Object.hasOwn(report,'baseline')) {
     const b = report.baseline;
     if (report.window !== 'append' || !exact(b,['asof','counts','fx']) || !dated(b.asof)

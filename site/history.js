@@ -107,9 +107,46 @@
     const note = inputs.map(x => x.id + ' · ' + (x.report?.note || 'checks unavailable')).join(' / ');
     return {note,summary:note,flagged:inputs.some(x => x.report?.flagged)};
   }
+  // Use the signed-in index only. One row per pair and cut keeps the
+  // open/close sample sizes and any missing overlap explicit.
+  function downloadFxReview(review,asof) {
+    const basis = {bid:'Dukascopy bid',hourly:'Yahoo hourly',mixed:'Dukascopy and Yahoo'};
+    const assessment = {
+      no_overlap:'No comparable observations',within_band:'Within the original tolerance',
+      recurrent_spread:'Recurring bid spread corroborated at the same cut',
+      review_gap:'Unresolved gap at the same cut',alternate_disagrees:'Alternate quotes disagree',
+      mixed_cut:'Possible quote timing or venue difference',onshore:'Possible onshore versus NDF difference',
+      scale_or_symbol:'Check scale and symbol',
+    };
+    const rows = [['Index as of','Window (sessions)','Pair','Base USD leg','Quote USD leg','Feed basis',
+      'Observation','NY roll','Compared','Carried quotes excluded','Median abs gap (bp)','P90 abs gap (bp)',
+      'Max abs gap (bp)','Base before rounding (bp)','Breaches before review','Corroborated spread sessions',
+      'Max extra allowance (bp)','Flagged sessions','Reason','Assessment']];
+    for (const pair of review) {
+      for (const field of ['close','open']) {
+        const r = pair[field];
+        rows.push([asof,20,pair.pair,pair.left,pair.right,basis[pair.basis],field,
+          field === 'open' ? 'Previous day 17:00' : '17:00',r.n,r.carry,r.median,r.p90,r.max,
+          pair.base,r.before,r.confirmed,r.extension,r.flagged,r.cause,assessment[r.cause]]);
+      }
+    }
+    const cell = value => {
+      if (value == null || typeof value === 'number') return value;
+      const text = String(value).replace(/[\r\n\t]+/g,' ');
+      return '"' + (/^\s*[=+@-]/.test(text) ? "'" : '') + text.replaceAll('"','""') + '"';
+    };
+    const csv = rows.map(row => row.map(cell).join(',')).join('\r\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}));
+    a.download = 'History_FX_gaps_20_sessions_' + asof + '.csv';
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href),30000);
+  }
   // These aggregates already belong to the private index. Keep the report
   // out of the initial DOM and do not request any underlying series here.
-  function mountReport(panel,report,esc) {
+  function mountReport(panel,report,esc,asof) {
     const groups = {
       g10_spread:'G10 · bid/ask spread or quote timing',
       ndf_spread:'NDF · onshore and offshore fixing times',
@@ -126,6 +163,18 @@
         <p>Counts are per check in this window. Earlier unresolved breaches stay flagged on each ticker.</p>
         <div class="hist-report-grid"></div>`);
       const picker = panel.querySelector('select');
+      if (report.fx_review?.length) {
+        panel.insertAdjacentHTML('beforeend', `
+          <h3>FX triangulation · last 20 sessions</h3>
+          <p>Absolute gaps in bp between each direct cross and its USD legs at the 17:00 New York roll.
+          The CSV always uses the latest 20 expected sessions per pair, regardless of the window above.
+          It reports the median, 90th percentile and maximum separately for opens and closes.
+          Blank gaps mean no overlap. Known carried quotes are excluded.</p>
+          <p>Limits include rounding. Only recurring Dukascopy bid gaps corroborated by all three Yahoo
+          hourly quotes qualify for extra allowance, up to 3 bp at close or 5 bp at open.</p>
+          <button type="button" data-fx-review>FX gaps CSV · ${report.fx_review.length} pairs</button>`);
+        panel.querySelector('[data-fx-review]').onclick = () => downloadFxReview(report.fx_review,asof);
+      }
       function draw() {
         const recent = picker.value === 'recent';
         const selected = picker.value === 'baseline' ? report.baseline : report;
@@ -481,7 +530,7 @@
     const query = $('input[type=search]'), region = $('select'), list = $('.hist-list'), view = $('.hist-view');
     const origins = $('[aria-label="Forward origin"]'), term = $('[aria-label="Forward tenor"]');
     const status = $('[data-status]'), clocks = new Map();
-    if (index.accuracy_report) mountReport($('.hist-report'),index.accuracy_report,esc);
+    if (index.accuracy_report) mountReport($('.hist-report'),index.accuracy_report,esc,index.asof);
     const error = message => {
       const node = $('.hist-error');
       node.hidden = !message;
