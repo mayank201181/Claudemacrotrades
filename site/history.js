@@ -89,6 +89,11 @@
     scale_or_symbol:'large discrepancy, check symbol and scale',
     extreme_range:'exceptional high to low range', invalid_spot:'invalid forward spot input',
     weak_correlation:'correlation below the minimum', tenor_inversion:'forward points invert across tenors',
+    fwd_opposite:'tenor signs differ. Carry or fixing effects remain unverified',
+    fwd_printed:'simultaneous DTCC prints also show an inversion. Its cause remains unverified',
+    fwd_divergent:'simultaneous DTCC prints disagree with the daily inversion',
+    fwd_async:'DTCC tenor medians use different hourly spot fixes',
+    fwd_bucket:'DTCC expiries vary. A settlement effect remains unverified',
     unexplained_sign:'sign inconsistent with carry', unusual_basis:'basis outside its historical range',
   };
   const unitText = {rho:'correlation excess',r:'correlation shortfall',vol_pt:'vol points'};
@@ -145,6 +150,13 @@
     return review;
   }
   const verdictReason = g => reasons[g.reason] || words(g.reason);
+  // Classify the field tested, not the suspected cause. A roll-only gap
+  // in a closing triangle or secondary comparison still concerns the close.
+  // Keep shared integrity, coverage and unknown checks on the cautious side.
+  const rangeCheck = g => g.check === 'fx_triangle_open' || g.check === 'intraday_range';
+  const sides = open => ({close:open.some(g=>!rangeCheck(g)),range:open.some(rangeCheck)});
+  const datesIn = (g,since,period) => period==='full' ? g.dates : g.dates.filter(d=>
+    period==='recent' ? since && d>=since : !since || d<since);
   function reviewedChecks(audit) {
     const review = reviewOf(audit);
     const open = scope => [...review[scope].values()].filter(g=>g.verdict==='UNRESOLVED')
@@ -157,7 +169,8 @@
     const summary = flagged ? 'Unresolved · '+problems.join(' · ') :
       review.full.size ? 'Checks reviewed · no unresolved findings' :
       checkSummary(Object.values(audit.checks));
-    return {review,summary,note:summary,flagged,recent:!!recent.length,older:!!older.length};
+    return {review,summary,note:summary,flagged,recent:!!recent.length,older:!!older.length,
+      recentSides:sides(recent),olderSides:sides(older)};
   }
   function checkReport(m) {
     const audit = m.accuracy;
@@ -239,6 +252,9 @@
         </select></label>
         <p>Each ticker counts once per check in the selected period. Unresolved findings take priority,
           then fixes, then explanations. A ticker may have findings in both periods.</p>
+        <p>Open / high / low covers the FX open at the New York roll and intraday ranges.
+          Close includes all other checks, including coverage and closing gaps seen only at the roll.
+          A ticker with both kinds of finding counts on each side.</p>
         ${reviewed.length!==series.length ? '<p>Review pending for '+(series.length-reviewed.length)+' series.</p>' : ''}
         <div class="hist-report-table">
           <table data-verdicts aria-label="Series by verdict">
@@ -246,7 +262,17 @@
             <tbody></tbody>
           </table>
         </div>
-        <button type="button" data-unresolved>Unresolved CSV · all dates</button>
+        <p data-jump-review></p>
+        <label>Finding dates <select aria-label="Finding dates">
+          <option value="close">Unresolved close</option>
+          <option value="range">Unresolved open / high / low</option>
+          <option value="jumps">Unconfirmed moves</option>
+          <option value="pending">All unresolved jumps</option>
+          <option value="confirmed">Confirmed moves</option>
+          <option value="primary">Suspect primary FX closes</option>
+        </select></label>
+        <button type="button" data-period-csv>Download CSV · selected period</button>
+        <button type="button" data-unresolved>All unresolved checks CSV · all dates</button>
         <details class="hist-evidence"><summary>Evidence by ticker</summary>
           <label>Check <select aria-label="Check evidence"></select></label>
           <p>Each reason shows its latest date in this period. The ticker details list all dates.</p>
@@ -269,8 +295,7 @@
           (m.accuracy.reference?.name || m.checked || m.second)].filter(Boolean).join(' / ');
         for (const g of groups) {
           if (g.check !== select.value) continue;
-          const dates = g.dates.filter(d=>picker.value==='full' ||
-            (picker.value==='recent' ? since && d>=since : !since || d<since));
+          const dates = datesIn(g,since,picker.value);
           if (!dates.length) continue;
           lines.push({rank:priority[g.verdict],html:`<tr>
             <td>${esc(m.id)}<small>${esc(names)}</small></td>
@@ -286,14 +311,28 @@
     }
     function counts() {
       const totals = new Map();
+      // Count each reviewed ticker-date, including confirmations on tickers
+      // that have a separate unresolved jump in the same period.
+      const confirmed = {moves:0,ids:new Set()}, pending = {moves:0,ids:new Set()};
       for (const m of reviewed) {
         const audit = m.accuracy, review = reviewOf(audit);
+        for (const g of audit.verdicts.groups) {
+          if (g.check!=='jumps' || g.verdict==='FIXED') continue;
+          const n = datesIn(g,audit.verdicts.since,picker.value).length;
+          if (!n) continue;
+          const total = g.verdict==='EXPLAINED' ? confirmed : pending;
+          total.moves += n;
+          total.ids.add(m.id);
+        }
         for (const code of new Set([...Object.keys(audit.checks),...review.full.keys()])) {
           if (!totals.has(code)) totals.set(code,{EXPLAINED:0,FIXED:0,UNRESOLVED:0});
           const g = review[picker.value].get(code);
           if (g) totals.get(code)[g.verdict]++;
         }
       }
+      const moves = (n,label) => n.moves+' '+label+(n.moves===1?' move':' moves')+' in '+n.ids.size+' series';
+      panel.querySelector('[data-jump-review]').textContent = 'Reviewed jumps · '+
+        moves(confirmed,'confirmed')+' · '+moves(pending,'unresolved');
       const entries = [...totals].sort(([a,x],[b,y])=>y.UNRESOLVED-x.UNRESOLVED ||
         checkName(a).localeCompare(checkName(b)));
       panel.querySelector('[data-verdicts] tbody').innerHTML = entries.map(([code,n])=>`<tr>
@@ -309,14 +348,29 @@
     picker.onchange = counts;
     detail.ontoggle = select.onchange = evidence;
     counts();
-    panel.querySelector('[data-unresolved]').onclick = () => {
+    function downloadFindings(period,subset) {
+      const verdict = subset==='confirmed' ? 'EXPLAINED' : 'UNRESOLVED';
+      const match = {
+        all:()=>true,close:g=>!rangeCheck(g),range:rangeCheck,
+        jumps:g=>g.check==='jumps' && g.reason==='unconfirmed_move',
+        pending:g=>g.check==='jumps',confirmed:g=>g.check==='jumps',
+        primary:g=>(g.check==='secondary' && g.reason==='fx_primary') ||
+          (g.check==='fx_triangle_close' && g.reason==='fx_direct'),
+      }[subset];
       const rows = [];
-      for (const m of reviewed) for (const g of m.accuracy.verdicts.groups)
-        if (g.verdict === 'UNRESOLVED') for (const d of g.dates) rows.push([m.id,g.check,d]);
+      for (const m of reviewed) {
+        const {since,groups} = m.accuracy.verdicts;
+        for (const g of groups) if (g.verdict===verdict && match(g))
+          for (const d of datesIn(g,since,period)) rows.push([m.id,g.check,d]);
+      }
       rows.sort();
       rows.unshift(['id','check','date']);
-      downloadRows(rows,'History_unresolved_'+asof+'.csv');
-    };
+      const scope = subset==='confirmed' ? 'confirmed_jumps_' : 'unresolved_'+(subset==='all' ? '' : subset+'_');
+      downloadRows(rows,'History_'+scope+(subset==='all' ? '' : period+'_')+asof+'.csv');
+    }
+    panel.querySelector('[data-unresolved]').onclick = () => downloadFindings('full','all');
+    panel.querySelector('[data-period-csv]').onclick = () =>
+      downloadFindings(picker.value,panel.querySelector('[aria-label="Finding dates"]').value);
   }
   // These aggregates already belong to the private index. Keep the report
   // out of the initial DOM and do not request any underlying series here.
@@ -698,7 +752,11 @@
               <option value="all">All series</option>
               ${hasVerdicts ? `<option value="accuracy">Unresolved checks</option>
                 <option value="accuracy_recent">Last 20 sessions</option>
-                <option value="accuracy_older">Older history</option>` :
+                <option value="accuracy_recent_close">Close · last 20</option>
+                <option value="accuracy_recent_range">Open / high / low · last 20</option>
+                <option value="accuracy_older">Older history</option>
+                <option value="accuracy_older_close">Close · older</option>
+                <option value="accuracy_older_range">Open / high / low · older</option>` :
                 hasChecks ? '<option value="accuracy">Accuracy flags</option>' : ''}
               <option value="attention">Needs attention</option>
               <option value="stale">Stale</option>
@@ -715,7 +773,7 @@
         <section class="hist-view"></section>
       </div>
       <footer class="hist-foot"><span data-health></span>
-        ${hasChecks ? '<span data-accuracy></span>' : ''}
+        ${hasChecks ? '<div data-accuracy></div>' : ''}
         <span class="hist-note">Choose “Needs attention” to see flagged series.</span>
         ${index.accuracy_report ? '<details class="hist-report"><summary>Accuracy report</summary></details>' : ''}
       </footer>
@@ -742,7 +800,12 @@
     function freshness() {
       const now = Date.now();
       let behind = 0, failed = 0, stored = 0, flagged = 0, changed = false;
-      let recent = 0, older = 0;
+      const recent = {close:0,range:0,both:0}, older = {close:0,range:0,both:0};
+      function countSeries(total,side) {
+        if (side?.close) total.close++;
+        if (side?.range) total.range++;
+        if (side?.close && side.range) total.both++;
+      }
       for (const m of byId.values()) {
         const c = timing(m,now), prev = clocks.get(m.id);
         if (prev && (prev.illiquid !== c.illiquid || prev.stale !== c.stale)) changed = true;
@@ -750,16 +813,23 @@
         if (derived.has(m.id)) continue;
         if (c.failed) failed++;
         if (c.checks?.flagged) flagged++;
-        if (c.checks?.recent) recent++;
-        if (c.checks?.older) older++;
+        countSeries(recent,c.checks?.recentSides);
+        countSeries(older,c.checks?.olderSides);
         if (valid(m)) { stored++; if (c.stale) behind++; }
       }
       if (hasChecks) {
         const label = $('[data-accuracy]');
-        label.textContent = hasVerdicts ?
-          'Unresolved checks · ' + recent + ' series in the last 20 sessions · ' + older + ' in older history' :
-          'accuracy checks: ' + flagged + ' series flagged';
-        label.classList.toggle('warn',hasVerdicts ? recent + older > 0 : flagged > 0);
+        if (hasVerdicts) {
+          const line = (key,title) => `<tr data-side="${key}"><th scope="row">${title}</th>
+            <td class="${recent[key] && key!=='both'?'warn':''}">${recent[key]}</td><td>${older[key]}</td></tr>`;
+          label.innerHTML = `<table aria-label="Unresolved series by check and period">
+            <thead><tr><th>Unresolved series</th><th>Last 20 sessions</th><th>Older history</th></tr></thead>
+            <tbody>${line('close','Close')}${line('range','Open / high / low')}${line('both','Included in both')}</tbody>
+          </table>`;
+        } else {
+          label.textContent = 'accuracy checks: ' + flagged + ' series flagged';
+          label.classList.toggle('warn',flagged > 0);
+        }
       }
       const count = $('[data-health]');
       count.textContent = index.series.length + ' series · ' + behind + ' stale' + (failed ? ' · ' + failed + ' failed' : '');
@@ -783,7 +853,11 @@
         case 'sparse': return clock.sparse;
         case 'accuracy': return clock.checks?.flagged && (!hasVerdicts || !!clock.checks.review);
         case 'accuracy_recent': return clock.checks?.recent;
+        case 'accuracy_recent_close': return clock.checks?.recentSides?.close;
+        case 'accuracy_recent_range': return clock.checks?.recentSides?.range;
         case 'accuracy_older': return clock.checks?.older;
+        case 'accuracy_older_close': return clock.checks?.olderSides?.close;
+        case 'accuracy_older_range': return clock.checks?.olderSides?.range;
         default: return true;
       }
     }
@@ -818,7 +892,7 @@
       const deferred = ({meta}) => {
         const c = clocks.get(meta.id);
         if (meta.status === 'source_blocked') return 4;
-        if (c.checks?.recent && status.value !== 'accuracy_older') return 1;
+        if (c.checks?.recent && !status.value.startsWith('accuracy_older')) return 1;
         if (c.checks?.older) return 2;
         return c.deferred ? 3 : 0;
       };
