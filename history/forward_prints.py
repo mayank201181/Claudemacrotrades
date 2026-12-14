@@ -89,9 +89,10 @@ def _session(stamp):
 
 class _Points(float):
     """Preserve the matched spot on the exact trade selected by A54."""
-    def __new__(cls, points, spot):
+    def __new__(cls, points, spot, fix, expiry):
         obj = super().__new__(cls, points)
         obj.spot = spot
+        obj.fix, obj.expiry = fix, expiry
         return obj
 
 
@@ -140,7 +141,8 @@ def _trade(r, pairs, lookup):
     # Reject unit errors before the robust median. Do not rescale a print to fit parity.
     if abs(math.log(fwd / spot)) > .03 + .35 * days / 365:
         return None
-    points = _Points((fwd - spot) * (100 if pair.endswith("JPY") else 10000), spot)
+    points = _Points((fwd - spot) * (100 if pair.endswith("JPY") else 10000), spot,
+                     close.timestamp(), days)
     return (pair, tenor), session.isoformat(), timestamp.timestamp(), points, weight, "native"
 
 
@@ -231,7 +233,10 @@ def _bar(prints):
     # Four robust standard deviations, with a two-pip tick/rounding floor.
     limit = max(2, 4 * 1.4826 * mad)
     keep = [p for p in prints if abs(p[2] - centre) <= limit]
-    return a54._bar(keep) if len(keep) >= 3 else None
+    if len(keep) < 3:
+        return None
+    # Keep only for the current block's diagnostic. Never publish the trades.
+    return dict(a54._bar(keep), prints=keep)
 
 
 def _aggregate(documents):
@@ -285,6 +290,12 @@ def _aggregate(documents):
     return result
 
 
+class _Daily(defaultdict):
+    def __init__(self):
+        super().__init__(dict)
+        self.evidence = defaultdict(dict)
+
+
 def _daily(pairs, lookup, start, end, acquire):
     """Bound peak memory while including all revisions to the append window.
 
@@ -293,7 +304,8 @@ def _daily(pairs, lookup, start, end, acquire):
     the millions of uncorrected executions. A54 resolves the lineage and picks
     the notional-weighted median. Keep its actual spot and discard thin days.
     """
-    result = defaultdict(dict)
+    from .forward_review import compare
+    result = _Daily()
     updates, overlap = [], None
     saw_activity = False
     last = end
@@ -323,6 +335,16 @@ def _daily(pairs, lookup, start, end, acquire):
                 if first <= when <= last and row["print_count"] >= 3:
                     median = row["close"]
                     result[key][stamp] = (float(median), median.spot, row["print_count"])
+                    for short in pairs[key[0]]:
+                        peer = bars.get((key[0], short), {}).get(stamp)
+                        if not peer or peer is row:
+                            continue
+                        try:
+                            proof = compare(row, peer)
+                        except (ArithmeticError, AttributeError, KeyError, TypeError, ValueError):
+                            continue  # Missing diagnostic keeps the original inversion unresolved.
+                        if proof:
+                            result.evidence[key].setdefault(stamp, {})[short] = proof
         last = first - DAY
         updates = [doc for doc in updates if doc["date"] <= str(last + 35 * DAY)]
     if not saw_activity:
@@ -370,5 +392,7 @@ def fetch(ctx, spec, start, end):
             if start <= d <= end and is_session(spec["calendar"], date.fromisoformat(d))]
     if not rows:
         raise NoPrints()
+    evidence = getattr(daily, "evidence", {}).get((spec["symbol"], spec["tenor"]), {})
     return dict(primary=rows, secondary=[], prefix=[], rolls=[], warnings=[],
+                forward_evidence={r[0]: evidence[r[0]] for r in rows if r[0] in evidence},
                 spot={r[0]: values[r[0]][1] for r in rows})

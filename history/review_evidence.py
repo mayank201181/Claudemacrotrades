@@ -322,6 +322,9 @@ class Evidence:
             return self._range(key, day, spec)
         if code == "benchmark_curve":
             return self._basis(key, day, spec)
+        if code == "fwd_term" and reason == "tenor_inversion":
+            from .forward_review import verdict
+            return verdict(self.book, key, day)
         if code in {"gaps", "curve_gap"} and key in SUSPENSIONS and spec.get("source") == "US Treasury":
             symbol, start, stop, resume = SUSPENSIONS[key]
             if spec.get("symbol") == symbol:
