@@ -14,7 +14,7 @@ releases OUT/DUE). It writes `closes_latest.txt`: a header, HOW TO USE, the CLOS
 close time | prior | prior session | 1d | basis | source | check | notes), NOT IN THIS FILE, self-check lines, section
 K verbatim, and the same rows as one JSON line. About 35 KB, about 60 s.
 
-A row is not citable when its check is MISMATCH, or its notes say PROXY (bars from a fallback symbol, e.g. SSE
+A row is not citable when its check is MISMATCH (a self-check failure, or a STALE note: section A flagged the last session as older than expected), or its notes say PROXY (bars from a fallback symbol, e.g. SSE
 Composite for CSI300) or WEEKEND SESSION DATE. Continuous futures with no identified contract say so.
 
 Because it is the market pack's own code, `closes_latest` and `market_pack_latest` can never disagree on a close.

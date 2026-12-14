@@ -17,6 +17,7 @@ import datetime as dt
 import importlib.util
 import json
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -47,6 +48,17 @@ def build(mp):
             if f.startswith(prefix) and ":" in f:
                 failed_labels[f[len(prefix):].split(":", 1)[0]] = f
     kinds = {label: kind for label, _sym, kind in mp.ASSETS}
+    # Section A prints "stale by N d" in its flags column when Yahoo's last completed session is older than the
+    # expected one; A_CHECK does not carry it, so read it back from the printed rows (label = first field up to " (").
+    stale = {}
+    for line in a_lines:
+        parts = line.split(" | ")
+        if len(parts) < 5:
+            continue
+        lab = parts[0].split(" (")[0]
+        m = re.search(r"stale by \d+ d[^,]*\)", parts[-1]) or re.search(r"stale by \d+ d", parts[-1])
+        if lab in kinds and m:
+            stale[lab] = m.group(0)
     primary = {label: sym.split("|")[0] for label, sym, _kind in mp.ASSETS}
     rows = []
     for item in mp.A_CHECK:
@@ -64,6 +76,10 @@ def build(mp):
             notes.append(f"contract {sym.split('.')[0]}")
         elif sym != primary.get(label) and basis != "fut":
             notes.append(f"PROXY: bars from {sym}, not {primary.get(label)}; do not cite as {label}")
+        if label in stale:
+            # check MISMATCH (not a new value) so every reader's existing "MISMATCH is not citable" rule covers it
+            notes.insert(0, f"STALE: {stale[label]}; do not cite as the latest close")
+            check = "MISMATCH"
         if d_last.weekday() >= 5 or d_prev.weekday() >= 5:
             notes.append("WEEKEND SESSION DATE: do not cite")
             check = "MISMATCH"
@@ -95,7 +111,8 @@ def level(x, yld=False):
 
 HOW = """HOW TO USE (every Macro Takeaways and every Gemini task that prints a market level; owner's yes, 14 Dec 2026)
 1. This file is the desk's ONE set of closes. Take every close, prior close and 1-day change from the CLOSES table with
-   its session date. Rows whose check says MISMATCH, or whose notes say PROXY or WEEKEND, are not citable. Do not fetch the same close again from another site, except: (a) a row marked MISMATCH or listed
+   its session date. Rows whose check says MISMATCH (this includes rows whose notes say STALE), or whose notes say PROXY or WEEKEND,
+   are not citable. Do not fetch the same close again from another site, except: (a) such a row, or a market listed
    under NOT IN THIS FILE, (b) a market this file does not carry. Cite such a level with its own source and time.
 2. FX closes are 17:00 New York (the desk's convention). A close-time column names when that session closed in SGT.
    Futures rows name the contract (e.g. BZG27.NYM is Brent Feb-27); never mix two contracts in one 1-day change.
@@ -112,8 +129,9 @@ HOW = """HOW TO USE (every Macro Takeaways and every Gemini task that prints a m
 def render(built, rows, missing, fails, checked, k_lines, k_status, a_ok, total):
     agree = sum(r["check"] == "agree" for r in rows)
     mism = sum(r["check"] == "MISMATCH" for r in rows)
+    stale_n = sum(r["notes"].startswith("STALE") for r in rows)
     out = [f"CLOSES LATEST — built {built:%a %d %b %Y %H:%M} SGT · {len(rows)}/{total} markets · self-check "
-           f"{agree} agree, {mism} mismatch · K {k_status}",
+           f"{agree} agree, {mism} mismatch (of which {stale_n} stale) · K {k_status}",
            "Single writer: scripts/closes/closes.py (market pack section A + self-check + section K) run by the feeder "
            "thread. Sources: Yahoo Finance (delayed), US Treasury, FRED, ECB, BoE, RBA, BoC, BIS via the Countries tab.",
            "", HOW, "",
