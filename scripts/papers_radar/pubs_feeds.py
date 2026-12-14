@@ -22,7 +22,7 @@ UA = "Mozilla/5.0 (compatible; macro-desk-publications-scan/1.0)"
 
 # id, institution, series, kind, url, extra
 #   kind rss: extra = optional title include regex (None keeps all)
-#   kind html: extra = (href substring, date source "url" or "text")
+#   kind html: extra = (href substring, where the date sits: "after" or "before" the link)
 #   kind seen: extra = href substring; undated list, dated by first sight in --seen
 SOURCES = [
     ("FRB-NOTES", "Federal Reserve Board", "FEDS Notes", "rss", "https://www.federalreserve.gov/feeds/feds_notes.xml", None),
@@ -31,8 +31,8 @@ SOURCES = [
     ("NYF-LSE", "New York Fed", "Liberty Street Economics", "rss", "https://libertystreeteconomics.newyorkfed.org/feed/", None),
     ("NYF-SR", "New York Fed", "Staff Reports", "seen", "https://www.newyorkfed.org/research/staff_reports", "staff_reports/sr"),
     ("RIF-EB", "Richmond Fed", "Economic Brief", "rss", "https://www.richmondfed.org/publications/research/economic_brief?cc_view=rss", None),
-    ("SFF-EL", "San Francisco Fed", "Economic Letter", "html", "https://www.frbsf.org/research-and-insights/publications/economic-letter/", ("economic-letter/20", "text")),
-    ("DAL-EC", "Dallas Fed", "Economics (research notes)", "html", "https://www.dallasfed.org/research/economics", ("/research/economics/20", "text")),
+    ("SFF-EL", "San Francisco Fed", "Economic Letter", "html", "https://www.frbsf.org/research-and-insights/publications/economic-letter/", ("economic-letter/20", "after")),
+    ("DAL-EC", "Dallas Fed", "Economics (research notes)", "html", "https://www.dallasfed.org/research/economics", ("/research/economics/20", "before")),
     ("ECB-BLOG", "ECB", "Blog", "rss", "https://www.ecb.europa.eu/rss/blog.html", None),
     ("ECB-WP", "ECB", "Working papers", "rss", "https://www.ecb.europa.eu/rss/wppub.html", None),
     ("ECB-PUB", "ECB", "Publications (Economic Bulletin, FSR, occasional papers)", "rss", "https://www.ecb.europa.eu/rss/pub.html", None),
@@ -142,28 +142,36 @@ DATE_TXT = re.compile(r"\b(\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|No
 
 
 def html_items(data, base, pat, mode):
+    """mode: "after" = the item's date follows its link (SF Fed), "before" = it precedes it (Dallas Fed),
+    "none" = undated. The date is searched only between this item's link and the neighbouring item's link,
+    so a neighbour's date is never taken."""
     t = data.decode("utf-8", "replace")
-    out, seen = [], set()
-    for m in re.finditer(r'<a\b[^>]*href="([^"]*' + re.escape(pat) + r'[^"]*)"[^>]*>(.*?)</a>', t, re.S | re.I):
+    ms = list(re.finditer(r'<a\b[^>]*href="([^"]*' + re.escape(pat) + r'[^"]*)"[^>]*>(.*?)</a>', t, re.S | re.I))
+    out, seen = [], {}
+    for k, m in enumerate(ms):
         href, title = m.group(1), clean(m.group(2))
-        if len(title) < 12 or href in seen:
+        if len(title) < 12 or (href in seen and (seen[href]["date"] or mode == "none")):
             continue
-        seen.add(href)
         url = urllib.request.urljoin(base, href)
         date = None
-        if mode == "text":
-            ctx = re.sub(r"<[^>]+>", " ", t[max(0, m.start() - 500): m.end() + 500])
-            # nearest date to the link
-            best = None
-            for dm in DATE_TXT.finditer(ctx):
-                dist = abs(dm.start() - 500)
-                if best is None or dist < best[0]:
-                    best = (dist, dm.group(1))
-            if best:
-                date = parse_date(best[1])
+        if mode in ("after", "before"):
+            if mode == "after":
+                nxt = next((x.start() for x in ms[k + 1:] if x.group(1) != href), len(t))
+                seg = re.sub(r"<[^>]+>", " ", t[m.end(): min(nxt, m.end() + 1500)])
+                found = DATE_TXT.findall(seg)[:1]
+            else:
+                prv = next((x.end() for x in reversed(ms[:k]) if x.group(1) != href), 0)
+                seg = re.sub(r"<[^>]+>", " ", t[max(prv, m.start() - 1500): m.start()])
+                found = DATE_TXT.findall(seg)[-1:]
+            if found:
+                date = parse_date(found[0])
                 if date:
                     date = date.replace(hour=14, tzinfo=timezone.utc)  # US morning; day is what matters
-        out.append({"title": title, "url": url, "date": date, "abstract": ""})
+        if href in seen:  # a repeat of an item (e.g. a featured box) whose first link carried no date
+            seen[href]["date"] = date
+            continue
+        seen[href] = {"title": title, "url": url, "date": date, "abstract": ""}
+        out.append(seen[href])
     return out
 
 
