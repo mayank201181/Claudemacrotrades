@@ -67,7 +67,10 @@ def _get(url):
 
 def _transient(exc):
     if exc.response is not None:
-        return exc.response.status_code in {408, 500, 502, 503, 504}
+        # Cloudflare 52x codes are origin-side outages in front of TPEx (525 =
+        # origin TLS handshake failed), not an access decision. An old month
+        # ends the scan at a logged boundary; a 401/403 still fails closed.
+        return exc.response.status_code in {408, 500, 502, 503, 504, 520, 521, 522, 523, 524, 525, 527, 529}
     return isinstance(exc, (requests.Timeout, requests.ConnectionError))
 
 

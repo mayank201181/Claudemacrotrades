@@ -357,3 +357,18 @@ def test_cash_snapshot_below_depth_until_a_second_distinct_date(key):
     today = {"primary": [[str(LAST), None, None, None, LAST.day]]}
     item, data, _ = engine.merge(spec, shard, today, str(LAST), prior_meta=old)
     assert item["status"] == "ok" and data["d"] == [str(yesterday), str(LAST)]
+
+
+@pytest.mark.parametrize("code", [525, 522])
+def test_old_month_cloudflare_origin_error_ends_scan_at_a_logged_boundary(monkeypatch, code):
+    def listing(month):
+        if month.month == 10:
+            response = requests.Response()
+            response.status_code = code
+            raise requests.HTTPError(response=response)
+        return {LAST if month.month == 12 else month: "sample"}
+    monkeypatch.setattr(em, "_files", listing)
+    monkeypatch.setattr(em, "_get", lambda url: b"")
+    monkeypatch.setattr(em, "_parse", lambda raw, d: {2: d.day})
+    panel = em._panel(date(2026, 9, 1), LAST)
+    assert panel[LAST] and panel[date(2026, 10, 31)] is None
