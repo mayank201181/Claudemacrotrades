@@ -196,3 +196,29 @@ def test_a50_snapshot_listed_in_london_before_its_regular_period(monkeypatch, sp
     item, audit = refresh(cache, spec, "append", now)
     assert item["last"] == FRIDAY and item["status"] == "below_depth"
     assert engine.as_rows(cache.load(item)) == {FRIDAY: tuple(bar(FRIDAY))}
+
+
+@pytest.mark.parametrize("key", sorted(ZONES))
+def test_full_run_long_window_without_timestamps_falls_back_to_the_snapshot(monkeypatch, specs, key):
+    # Live shape on a full run in session: a long explicit period returns
+    # metadata and an empty quote list, no timestamp column at all.
+    spec = specs[key]
+    cache = memory(spec, FRIDAY)
+    urls = []
+
+    def get(url):
+        urls.append(url)
+        if "period1=" in url:
+            payload = json.loads(chart(key))
+            result = payload["chart"]["result"][0]
+            del result["timestamp"]
+            result["indicators"] = dict(quote=[{}])
+            return json.dumps(payload).encode()
+        return chart(key)
+
+    monkeypatch.setattr(listed, "_get", get)
+    monkeypatch.setattr(listed.listed_archive, "fetch", lambda *args: [])
+    item, audit = refresh(cache, spec, "full")
+    assert item["last"] == FRIDAY and audit["retained_session"] == FRIDAY
+    assert any("period1=" in u for u in urls) and any("range=" in u for u in urls)
+    assert engine.as_rows(cache.load(item)) == {FRIDAY: tuple(bar(FRIDAY))}

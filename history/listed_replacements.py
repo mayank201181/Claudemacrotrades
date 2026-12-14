@@ -120,6 +120,12 @@ def _cash(key, lo, hi, now):
     if (key == "KOSPI200" and not result.get("timestamp")
             and result.get("indicators", {}).get("quote") in ([], [{}])):
         return []
+    # The same snapshots answer a long explicit window with metadata but no
+    # timestamp column while their session is open (seen 14 Dec 05:40Z on a
+    # full run). Ask the short window, which returns the single forming stamp.
+    if (key in SNAPSHOTS and not result.get("timestamp") and hi - lo > 365 * DAY
+            and result.get("indicators", {}).get("quote") in ([], [{}])):
+        return _cash(key, hi - 35 * DAY, hi, now)
     active = feeds.forming_day(meta, zone, int(now.timestamp()))
     quote_rows = result["indicators"]["quote"][0]
     out = {}
