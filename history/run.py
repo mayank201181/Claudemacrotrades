@@ -104,6 +104,10 @@ def refresh(store, specs, provider, mode, run_id, now, *, health=False, remote_c
                     review.observe(getattr(ctx, "rejected", {}).get(key, ()))
             phase = "merge"
             (item, data, audit), batch = review.combine(spec, old, batch, full or recover_ks200, prior)
+            if audit.get("exchange_sessions"):
+                # A publisher cannot independently corroborate its own fill.
+                supplied = set(audit["exchange_sessions"])
+                batch = dict(batch, secondary=[r for r in batch.get("secondary", ()) if r[0] not in supplied])
             if batch.get("secondary"):
                 secondary[key] = {r[0]: r[4] for r in batch["secondary"]
                                   if r[0] <= expected and r[4] is not None}
