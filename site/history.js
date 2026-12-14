@@ -474,16 +474,22 @@
       });
     }
     const raw = meta.raw_lag + elapsed;
-    const allowed = elapsed ? meta.allowances?.[elapsed - 1] ?? meta.normal_lag : meta.normal_lag;
+    // A release can arrive before or after its local market closes. The
+    // index projects cumulative observations due on each UTC release.
+    const advance = meta.release?.at.filter(([t]) => Date.parse(t) <= now).at(-1)?.[1] ?? 0;
+    const normalLag = elapsed ? meta.allowances?.[elapsed - 1] ?? meta.normal_lag : meta.normal_lag;
+    const pending = meta.release ? meta.release.lag + elapsed - advance : normalLag;
+    const allowed = meta.cadence === 'monthly' ? pending : normalLag;
     const archive = meta.cadence === 'archive';
-    const overdue = printed ? 0 : Math.max(0, raw - allowed);
+    const overdue = printed ? 0 : Math.max(0, raw - pending);
     const illiquid = printed && raw > 60;
     const sessions = n => n + floor + (n === 1 && !floor ? ' session' : ' sessions');
     const period = ['weekly','monthly'].includes(meta.cadence) ? meta.cadence + ' · ' : '';
     const normal = printed || archive || overdue ? '' : 'normal T+' + allowed;
     const stamp = (printed ? 'last print ' : archive ? 'archive through ' : 'last ') +
       meta.last + (normal ? ' (' + normal + ')' : '');
-    const age = archive && !overdue ? '' : period + 'raw lag ' + sessions(raw);
+    const through = meta.release && !advance ? ' · due through ' + meta.release.due : '';
+    const age = archive && !overdue ? '' : period + 'raw lag ' + sessions(raw) + through;
     const late = overdue ? 'stale by ' + sessions(overdue) + ' beyond normal T+' + allowed :
       illiquid ? 'illiquid' : '';
     const warning = [late, issue, floor && 'refresh calendar'].filter(Boolean).join(' · ');

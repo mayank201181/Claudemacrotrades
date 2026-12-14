@@ -142,11 +142,39 @@ function validateQuarantine(events) {
     dates.add(row.date);
   }
 }
-function validateClock(item) {
+function validateRelease(item, generated) {
+  const {release:r, next, cadence, source, normal_lag:normal} = item;
+  const monthly = cadence === 'monthly' && source === 'SNB';
+  const sameDay = item.id === 'SELIC' && source === 'BCB';
+  // BoE's 4 January catch-up delivers eight UK sessions in one release.
+  const boe = source === 'Bank of England' && cadence === 'daily';
+  const paused = boe && r?.due === '2026-12-17' && item.expected >= '2026-12-18'
+    && item.expected <= '2026-12-31';
+  check(monthly || (cadence === 'daily' && (normal > 0 || sameDay)));
+  check(exact(r,['due','lag','at']) && day(r.due) && r.due <= item.expected
+    && nat(r.lag) && r.lag <= (monthly ? 31 : paused ? 8 : sameDay ? 1 : normal)
+    && (r.lag === 0) === (r.due === item.expected)
+    && Array.isArray(r.at) && next.length && r.at.length <= next.length + 1);
+  let previous = Date.parse(generated), advance = 0;
+  for (const event of r.at) {
+    check(Array.isArray(event) && event.length === 2);
+    const [stamp, sessions] = event;
+    check(instant(stamp) && Date.parse(stamp) > previous && Date.parse(stamp) <= Date.parse(next.at(-1))
+      && nat(sessions) && sessions > advance && sessions <= r.lag + next.length
+      && (monthly || sessions === advance + (boe && stamp === '2027-01-04T12:00:00Z' ? 8 : 1)));
+    previous = Date.parse(stamp);
+    advance = sessions;
+  }
+}
+function validateClock(item, generated) {
   const {cadence,raw_lag:raw,normal_lag:normal,allowances,next,status,source} = item;
   const reason = Object.hasOwn(item,'failure_code');
   if (reason) check(['blocked','failed','unavailable'].includes(status) && failureCodes.has(item.failure_code));
   const keys = reason ? [...timedFields,'failure_code'] : [...timedFields];
+  if (Object.hasOwn(item,'release')) {
+    keys.push('release');
+    validateRelease(item,generated);
+  }
   if (Object.hasOwn(item,'quarantine')) {
     validateQuarantine(item.quarantine);
     keys.push('quarantine');
@@ -162,7 +190,7 @@ function validateClock(item) {
   check((cadence === 'weekly') === (source === 'EIA'));
   check((cadence === 'monthly') === (source === 'SNB' || source === 'Bank of Italy'));
   check(cadence !== 'archive' || (next.length === 0 && /^FWD_[A-Z]{6}_.*_B$/.test(item.id)));
-  check(item.stale === (cadence === 'print' ? 0 : Math.max(0,raw-normal)));
+  check(item.stale === (cadence === 'print' ? 0 : Math.max(0,raw-(item.release?.lag ?? normal))));
   // A permanent exclusion is metadata only. A live outage (including
   // NZON's 403) must still be counted and cannot opt out via this status.
   if (status === 'source_blocked' || source === 'No active feed') {
@@ -207,8 +235,8 @@ export function validateIndex(bytes) {
     if (audited) {
       const {accuracy,...timing} = item;
       check(timed && validAccuracy(accuracy));
-      validateClock(timing);
-    } else if (timed) validateClock(item);
+      validateClock(timing,doc.generated);
+    } else if (timed) validateClock(item,doc.generated);
     else check(exact(item, fields) && statusCodes.includes(item.status));
     if (item.id.startsWith('FWD_')) check(forward(item.id) && item.sub_class === 'TRADED'
       && item.unit === 'pips' && item.source_url && item.bar_type === 'close');

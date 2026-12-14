@@ -10,7 +10,7 @@ from history.store import unpack
 def test_failure_reason_is_current_specific_and_message_free(monkeypatch):
     specs = [s for s in universe() if s["feed"] == "investing"][:3]
 
-    def timed(item, expected, forward):
+    def timed(item, expected, forward, *, now=None):
         # Simulate the upgraded reader/writer in either rollout order.
         return dict(item, cadence="daily", failure_code="old", stale=0)
 
