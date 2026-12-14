@@ -69,8 +69,11 @@ jobs:
         run: |
           umask 077
           # Keep provider errors and payloads out of public Actions logs.
+          export HISTORY_SAFE="$RUNNER_TEMP/history.safe"
           if ! python -m history.run --mode "$MODE" > "$RUNNER_TEMP/history.log" 2>&1; then
-            echo "::error::Private history publication failed. Check the private run receipt."
+            # Only ids, fixed codes and counts reach this file; print nothing else.
+            note=$(head -c 2000 "$HISTORY_SAFE" 2>/dev/null | tr '\n' ' ' | tr -cd 'A-Za-z0-9_:=. -')
+            echo "::error::Private history publication failed. ${note}"
             exit 1
           fi
       # Desk health reads only these step names via Actions' jobs API. Do not
