@@ -44,7 +44,13 @@
     "2026-12-14T15:12:42.608608+00:00"
   ],
   "first_outcome_utc": "2026-12-14T15:12:12.648497+00:00",
-  "holdout_runs": [],
+  "holdout_runs": [
+    {
+      "reason": "single registered evaluation",
+      "started_utc": "2026-12-14T15:19:58.673389+00:00",
+      "status": "started"
+    }
+  ],
   "inputs_index_sha256": "2db2bf8346b3ea71e25f3b824cf321ca8ab0ddd4b18bac854f1ebd6f691716d0",
   "pooled_cells": 2442,
   "raw_index_sha256": "d99b36f14ce67c163ef5e7f26e8727af27013881b1ef8c04701e0d2de23496b7",
