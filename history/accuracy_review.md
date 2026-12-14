@@ -50,3 +50,35 @@ and the [ICE BofA month-end accrual convention](https://fred.stlouisfed.org/seri
 
 All diagnostic controls stay in memory. No assessment creates a quote,
 rescales a stored observation, or moves the revision boundary.
+
+## Additional evidence for unconfirmed jumps
+
+These checks apply only to `unconfirmed_move`. They leave the raw jump
+test, thresholds, date and all other findings intact. An unavailable
+or conflicting control cannot supply a confirmation.
+
+- **FX at 17:00 New York.** Require raw observations on both endpoints
+  from the direct primary and both direct legs on the opposite venue.
+  Cross through USD, or through EUR for a USD pair and JPY for EUR/USD.
+  Both legs must move. Exclude quarantines, integrity, calendar, sample,
+  secondary, range and close-triangle failures. Both reconstructed
+  levels must match within the smaller of the original triangle band
+  and 10 bp. Require same-sign moves, at least half the primary size
+  and no more than two endpoint tolerances of disagreement.
+- **FX at earlier fixings.** [Fed H.10](https://www.federalreserve.gov/releases/h10/)
+  via FRED can corroborate a native New York shock under the same
+  matched-date, prior-dispersion and follow-through rules as the ECB
+  reference file. Never compare the fixing to its own prefix. Noon
+  observations cannot certify a close or supply a missing quote.
+- **IORB.** Both bounds of the [NY Fed target range](https://markets.newyorkfed.org/api/rates/unsecured/effr/search.json?startDate=2021-07-29)
+  must change by the exact same amount as IORB on the same effective
+  date. Require IORB inside the range at both endpoints and confirmation
+  by the traded EFFR.
+- **CORRA.** Recheck both official fixes against the [Bank of Canada
+  compounded index](https://www.bankofcanada.ca/rates/interest-rates/corra/methodology-calculating-corra/)
+  to 0.01 bp for index rounding. The accrual runs to the next session on
+  actual/365, including weekends. The index is a consistency check on
+  the same fixing. Require corroboration by both the separately published
+  transaction mode and weighted mean. For these controls and EFFR require
+  the same direction, at least half the primary move and a move difference
+  of at most 2 bp.
