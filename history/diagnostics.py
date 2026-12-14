@@ -3,7 +3,15 @@ from collections import Counter, defaultdict
 import os
 from urllib.error import HTTPError, URLError
 
-from requests import exceptions as request_errors
+try:
+    from requests import exceptions as request_errors
+except ImportError:  # Desk health imports PUBLISHERS only and installs no HTTP client.
+    class request_errors:
+        class Timeout(Exception):
+            pass
+
+        class ConnectionError(Exception):
+            pass
 
 
 # Never render source strings from the index or private receipt. Distinguish
