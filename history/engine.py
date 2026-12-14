@@ -32,6 +32,10 @@ MARKETS = {
     "DE": ("Europe/Berlin", 18, 0), "FR": ("Europe/Paris", 18, 0),
     "IT": ("Europe/Rome", 18, 0), "ES": ("Europe/Madrid", 18, 0),
 }
+# Minutes after the local close before the publisher's daily page carries the
+# session. Yahoo Finance Japan lists the TOPIX close several minutes after
+# 15:30 JST, so a run just after the bell must not call the session overdue.
+PUBLICATION_GRACE = {"XJPX": 45}
 
 
 @lru_cache(maxsize=512)
@@ -40,8 +44,9 @@ def schedule(calendar, fx, now, *, new_york=False, selic=False):
     zone, hour, minute = (("America/New_York", 17, 0) if fx or new_york else
                           MARKETS.get(venue, (ZONES.get(venue, "America/New_York"), 17, 0)))
     tz = ZoneInfo(zone)
+    grace = timedelta(minutes=0 if fx or new_york else PUBLICATION_GRACE.get(venue, 0))
     def cutoff(d):
-        close = datetime.combine(d, time(hour, minute), tz).astimezone(UTC)
+        close = datetime.combine(d, time(hour, minute), tz).astimezone(UTC) + grace
         if selic and d.month == 12:
             # BCB may already have published on the shortened December days.
             from .release_clock import BY_ID, _release

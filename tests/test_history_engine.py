@@ -138,6 +138,16 @@ def test_calendar_cut_and_missed_run():
     assert schedule("FX", True, datetime(2026, 12, 11, 21, 59, tzinfo=UTC))[0] == "2026-12-10"
 
 
+def test_topix_session_waits_for_yahoo_japan_publication():
+    # 15:30 JST close is 06:30Z; the daily page lists it minutes later.
+    just_after = schedule("XJPX", False, datetime(2026, 12, 14, 6, 35, tzinfo=UTC))
+    assert just_after[0] == "2026-12-11"
+    assert just_after[1][0] == "2026-12-14T07:15:00Z"
+    assert schedule("XJPX", False, datetime(2026, 12, 14, 7, 16, tzinfo=UTC))[0] == "2026-12-14"
+    # Other venues and the FX desk cut are unchanged.
+    assert schedule("XKRX", False, datetime(2026, 12, 14, 6, 35, tzinfo=UTC))[0] == "2026-12-14"
+
+
 def test_prior_archive_extends_only_left_and_latest_ten():
     days = [str(date(2026, 10, 1)+timedelta(days=n)) for n in range(30)]
     old_meta, old, _ = merge(spec(0), None, feeds(0, days[3:-2]), days[-1])
