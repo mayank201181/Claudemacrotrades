@@ -53,6 +53,10 @@ function results(map, prior) {
     && (r.failures ? !!r.reason && dated(r.date) : r.date === '' && !r.worst));
 }
 
+// These describe unresolved inversions only. The raw check still reports
+// tenor_inversion and none of these diagnoses can retire a finding.
+const forwardInversions = new Set(['fwd_opposite','fwd_printed','fwd_divergent','fwd_async','fwd_bucket']);
+
 // A raw failure can only be retired by a recognised disposition. In
 // particular, an old failure reason alone cannot be labelled as a fix.
 const verdictReasons = new Map([
@@ -62,7 +66,7 @@ const verdictReasons = new Map([
     'suspended_tenor saturday_session seven_day_fix month_end_accrual'
   ).split(' '))],
   ['FIXED',new Set(['verified_repair','mask_recount','gap_recount'])],
-  ['UNRESOLVED',new Set([...reasons,...(
+  ['UNRESOLVED',new Set([...reasons,...forwardInversions,...(
     'quarantined evidence_missing alternate_outlier primary_outlier fx_primary fx_secondary ' +
     'fx_stale_primary fx_stale_secondary fx_direct fx_base fx_quote fx_stale_leg fx_persistent ' +
     'fx_roll_only fx_mixed fx_unproven'
@@ -94,6 +98,7 @@ function validVerdicts(audit) {
         !verdictReasons.get(g.verdict)?.has(g.reason) || !Array.isArray(g.dates) ||
         !g.dates.length || g.dates.length > 100_000) return false;
     if (g.verdict !== 'UNRESOLVED' && !retirement.get(g.check)?.includes(g.reason)) return false;
+    if (forwardInversions.has(g.reason) && g.check !== 'fwd_term') return false;
     const name = [g.check,g.verdict,g.reason].join('/');
     if (unique.has(name)) return false;
     unique.add(name);

@@ -172,8 +172,11 @@
 
 .hist-foot { margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--line, #ddd); font-size: var(--tiny); color: var(--muted); }
 .hist-foot [data-health].warn { color: var(--warn); }
-.hist-foot [data-accuracy] { display: block; }
-.hist-foot [data-accuracy].warn, .hist-checks .warn { color: var(--warn); font-weight: 600; }
+.hist-foot [data-accuracy] table { margin-block: 6px; max-width: 32rem; white-space: normal; }
+.hist-foot [data-accuracy] :is(td,th) { padding: 4px; position: static; }
+.hist-foot [data-accuracy] tbody th { color: var(--ink); background: var(--bg); }
+.hist-foot [data-accuracy] tbody tr:last-child th { font-weight: 400; color: var(--muted); }
+.hist-foot [data-accuracy].warn, .hist-foot [data-accuracy] .warn, .hist-checks .warn { color: var(--warn); font-weight: 600; }
 .hist-checks { color: var(--muted); font-size: var(--tiny); overflow-wrap: anywhere; }
 .hist-checks summary { color: var(--accent); font-size: inherit; font-weight: 600; margin: 0; }
 .hist-checks ul { padding-left: 1.1rem; margin: 4px 0; }

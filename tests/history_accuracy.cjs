@@ -288,6 +288,7 @@ function reviewed(id,groups,extra={}) {
   return {...row(id,audit(checks,{verdicts:{since:day(3),groups}})),...extra};
 }
 const reviewReport={window:'append',counts:{},recent:{},fx:[],recent_fx:[]};
+const countsFor=($,side)=>Array.from($(`[data-accuracy] [data-side="${side}"]`).cells).slice(1).map(c=>Number(c.textContent));
 
 test('Only unresolved findings defer a ticker. Recent and older filters, alerts and exports agree',async t=>{
   const current=reviewed('CLEAR',[finding('secondary','EXPLAINED','fx_roll',3)],{status:'mismatch'});
@@ -305,7 +306,8 @@ test('Only unresolved findings defer a ticker. Recent and older filters, alerts 
   assert.equal($('[data-open=REPAIRED] .hist-banner'),null);
   assert.doesNotMatch($('[data-open=CLEAR]').textContent,/mismatch/i);
   assert.match($('[data-open=LATE] .hist-banner').textContent,/stale/);
-  assert.match($('[data-accuracy]').textContent,/1 series in the last 20 sessions · 2 in older history/);
+  assert.deepEqual(countsFor($,'close'),[1,2]);
+  assert.deepEqual(countsFor($,'range'),[0,0]);
   assert.doesNotMatch($('[data-accuracy]').textContent,/explained|fixed/i);
   assert.equal($('[data-tab=history]').outerHTML,'<button data-tab="history">History</button>');
   filter('attention'); assert.deepEqual(ids(),['BOTH','OLD','LATE']);
@@ -375,11 +377,95 @@ test('Review with an unknown session boundary does not fabricate a recent findin
   const missing=reviewed('UNKNOWN',[finding('coverage','UNRESOLVED','evidence_missing',1)]);
   missing.accuracy.verdicts.since='';
   const {$,open}=await setup(t,[missing],reviewReport);
-  assert.match($('[data-accuracy]').textContent,/0 series in the last 20 sessions · 1 in older history/);
+  assert.deepEqual(countsFor($,'close'),[0,1]);
   await open(missing.id);
   assert.match($('.hist-checks').textContent,/Session boundary unavailable/);
 });
 
+test('The field tested determines the side, including roll-only gaps, mixed tickers and overlapping windows',async t=>{
+  const mixed=reviewed('MIXED',[
+    finding('fx_triangle_close','UNRESOLVED','fx_roll_only',2,3,4),
+    finding('fx_triangle_open','UNRESOLVED','fx_direct',3),
+    finding('secondary','UNRESOLVED','fx_primary',3),
+    finding('jumps','UNRESOLVED','unconfirmed_move',3,4),
+    finding('jumps','EXPLAINED','related_move',5),
+    finding('intraday_range','UNRESOLVED','extreme_range',1),
+  ]);
+  const close=reviewed('CLOSE',[
+    finding('secondary','UNRESOLVED','fx_roll_only',3),
+    finding('fx_triangle_close','UNRESOLVED','fx_direct',5),
+    finding('intraday_range','EXPLAINED','checked_range',4),
+    finding('integrity','FIXED','verified_repair',5),
+  ]);
+  const range=reviewed('RANGE',[
+    finding('intraday_range','UNRESOLVED','extreme_range',4),
+    finding('fx_triangle_open','UNRESOLVED','fx_roll_only',1,3),
+    finding('jumps','EXPLAINED','official_move',3),
+  ]);
+  const {$,w,filter,ids,requests}=await setup(t,[mixed,close,range],reviewReport);
+  assert.deepEqual(countsFor($,'close'),[2,1]);
+  assert.deepEqual(countsFor($,'range'),[2,2]);
+  assert.deepEqual(countsFor($,'both'),[1,1]);
+  filter('accuracy_recent_close'); assert.deepEqual(ids(),['MIXED','CLOSE']);
+  filter('accuracy_recent_range'); assert.deepEqual(ids(),['MIXED','RANGE']);
+  filter('accuracy_older_close'); assert.deepEqual(ids(),['MIXED']);
+  assert.match($('.hist-divider').textContent,/older history/);
+  filter('accuracy_older_range'); assert.deepEqual(ids(),['MIXED','RANGE']);
+  filter('attention'); assert.deepEqual(ids(),['MIXED','CLOSE','RANGE']);
+  let file,filename;
+  w.URL.createObjectURL=blob=>{file=blob;return 'blob:local';};
+  w.HTMLAnchorElement.prototype.click=function(){filename=this.download;};
+  const panel=$('.hist-report');
+  panel.open=true;
+  panel.ontoggle();
+  assert.match($('[data-jump-review]').textContent,/2 confirmed moves in 2 series · 2 unresolved moves in 1 series/);
+  async function csv(subset,period) {
+    const picker=$('[aria-label="Verdict window"]');
+    picker.value=period; picker.onchange();
+    $('[aria-label="Finding dates"]').value=subset;
+    $('[data-period-csv]').click();
+    const scope=subset==='confirmed'?'confirmed_jumps':'unresolved_'+subset;
+    assert.equal(filename,`History_${scope}_${period}_${day(5)}.csv`);
+    const [header,...lines]=(await file.text()).split('\r\n');
+    assert.equal(header,'"id","check","date"');
+    return lines;
+  }
+  const line=(id,check,n)=>`"${id}","${check}","${day(n)}"`;
+  const primary=[line('CLOSE','fx_triangle_close',5),line('MIXED','secondary',3)];
+  const jumps=[3,4].map(n=>line('MIXED','jumps',n));
+  const recent=[...primary,...jumps,line('CLOSE','secondary',3),
+    ...[3,4].map(n=>line('MIXED','fx_triangle_close',n))];
+  const older=[line('MIXED','fx_triangle_close',2)];
+  assert.deepEqual(await csv('primary','recent'),primary);
+  assert.deepEqual(await csv('jumps','recent'),jumps);
+  assert.deepEqual(await csv('confirmed','recent'),[line('MIXED','jumps',5),line('RANGE','jumps',3)]);
+  assert.deepEqual(await csv('close','recent'),recent.sort());
+  assert.deepEqual(await csv('close','older'),older);
+  assert.deepEqual(await csv('close','full'),[...recent,...older].sort());
+  assert.deepEqual(await csv('range','older'),[line('MIXED','intraday_range',1),line('RANGE','fx_triangle_open',1)]);
+  assert.match($('[data-jump-review]').textContent,/0 confirmed moves in 0 series · 0 unresolved moves in 0 series/);
+  assert.deepEqual(requests,[null]);
+});
+
+
+test('Forward timing and print evidence describes the inversion without clearing it',async t=>{
+  const reasons=['fwd_opposite','fwd_printed','fwd_divergent','fwd_async','fwd_bucket'];
+  const fwd=reviewed('POINTS',reasons.map((why,i)=>finding('fwd_term','UNRESOLVED',why,i+1)));
+  const {$,requests}=await setup(t,[fwd],reviewReport);
+  assert.deepEqual(countsFor($,'close'),[1,1]);
+  assert.match($('[data-open=POINTS] .hist-banner').textContent,/Forward term structure/);
+  const panel=$('.hist-report');
+  panel.open=true; panel.ontoggle();
+  const picker=$('[aria-label="Verdict window"]');
+  picker.value='full'; picker.onchange();
+  const evidence=$('.hist-evidence');
+  evidence.open=true; evidence.ontoggle();
+  const text=$('[data-evidence]').textContent;
+  assert.equal(text.match(/UNRESOLVED/g).length,reasons.length);
+  for (const phrase of ['signs differ','also show an inversion','disagree','hourly spot fixes','expiries vary'])
+    assert.ok(text.includes(phrase));
+  assert.deepEqual(requests,[null]);
+});
 
 test('Reviewed checks preserve pass and skip counts without an alarm',async t=>{
   const clear=row('CLEAN',audit({...pass,fx_inputs:sample('skip',{n:0})},

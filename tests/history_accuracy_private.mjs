@@ -249,6 +249,17 @@ test('Private review permits only typed reason codes, dates and dispositions',()
   reject(v=>v.groups[1].reason='verified_repair');
 });
 
+test('Forward inversion reasons can only describe unresolved forward term findings',()=>{
+  for (const reason of ['fwd_opposite','fwd_printed','fwd_divergent','fwd_async','fwd_bucket']) {
+    const doc=fixture(), group={check:'fwd_term',verdict:'UNRESOLVED',reason,dates:[day(5)]};
+    reviewed(doc).groups.push(group);
+    assert.deepEqual(validateIndex(pack(doc)),doc);
+    for (const bad of [{check:'secondary'},{verdict:'EXPLAINED'},{verdict:'FIXED'},{reason:'fwd_new'}])
+      rejects(d=>reviewed(d).groups.push({...group,...bad}));
+    rejects(d=>{d.series[0].accuracy.checks.fx_triangle_close.reason=reason;});
+  }
+});
+
 test('No cross-check activity needs no invented dates',()=>{
   const doc=fixture(), a=doc.series[0].accuracy;
   a.checks={integrity:a.checks.jumps};
