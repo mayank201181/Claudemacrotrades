@@ -35,6 +35,7 @@ def refresh(store, specs, provider, mode, run_id, now, *, health=False, remote_c
     from .accuracy import Book, WINDOW, audit as audit_book
     selected, secondary, starts = {}, {}, {}
     ranges, revalidated, thin = {}, {}, {}
+    forward_evidence = {}
 
     # Consult only the previous immutable peer, never a parallel worker's
     # provisional correction. Reuse these two loads in the workers below.
@@ -122,6 +123,8 @@ def refresh(store, specs, provider, mode, run_id, now, *, health=False, remote_c
                 publisher_dates(spec, batch, data, revalidated, ranges)
                 if spec.get("feed") in {"swap_curve", "malaysia_benchmarks"} and batch.get("thin_sessions"):
                     thin[key] = frozenset(batch["thin_sessions"])
+                if spec.get("feed") == "forward_prints" and batch.get("forward_evidence"):
+                    forward_evidence[key] = batch["forward_evidence"]
             except Exception:
                 pass  # Optional controls cannot invalidate or supply a shard.
         except NoPrints as exc:
@@ -204,6 +207,7 @@ def refresh(store, specs, provider, mode, run_id, now, *, health=False, remote_c
         book.pinned, book.thin = set(selected), thin
         book.fx_cuts = getattr(ctx, "fx_cuts", {})
         book.fx_evidence = getattr(ctx, "fx_evidence", {})
+        book.forward_evidence = forward_evidence
         book.masked, book.ranges, book.revalidated = masked, ranges, revalidated
         report = audit_book(book, series, remote=remote_checks)
         # Keep one bounded last-full summary after daily appends. Never carry it

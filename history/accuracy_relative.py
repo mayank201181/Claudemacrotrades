@@ -127,6 +127,8 @@ def _ladder(book, pair, nodes):
                     gap = abs(points) - abs(prev)
                     book.record(key, "fwd_term", day, gap if gap <= 0 else None,
                                 "pips", "tenor_inversion")
+                    if gap <= 0:
+                        book.forward_peers[key, day] = other
                 break
         book.skip(key, "fwd_term", reason)
 
@@ -221,6 +223,7 @@ def _etf(book, key):
 
 def run(book):
     ladders = defaultdict(dict)
+    book.forward_peers = {}
     for key, spec in book.specs.items():
         match = re.fullmatch(r"FWD_([A-Z]{6})_(\d+[WMY])_([BOT])", key)
         if match and match[2] in DAYS:
