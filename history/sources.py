@@ -13,7 +13,7 @@ import re
 import tempfile
 import threading
 from concurrent.futures import Future
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, time, timedelta
 from pathlib import Path
 from statistics import median
 from urllib.parse import quote, urlencode
@@ -85,6 +85,42 @@ def _raw(day, values, *, signed=False, scale=1, close_only=False):
     return [day, *(v * scale if v is not None else None for v in (o, h, l, c))]
 
 
+FUTURES_CLOSE = ("America/New_York", 17, 0)  # CME Globex daily halt; ICE US softs and Brent end earlier
+
+
+def _forming(ticker, meta, zone, now):
+    """The session date still trading at fetch time, or None.
+
+    Yahoo gives futures a whole calendar day (00:00-23:59 New York) as the regular period, so its own
+    clock calls the session open for seven hours after the 17:00 New York halt. Use the halt instead.
+    """
+    fetched = int(now.timestamp())
+    reg = ((meta or {}).get("currentTradingPeriod") or {}).get("regular") or {}
+    start, end = reg.get("start"), reg.get("end")
+    future = ticker.upper().endswith("=F") or (meta or {}).get("instrumentType") == "FUTURE"
+    if future and start and end and end - start >= 20 * 3600:
+        tz, hour, minute = FUTURES_CLOSE
+        day = datetime.fromtimestamp(start, ZoneInfo(tz)).date()
+        halt = datetime.combine(day, time(hour, minute), ZoneInfo(tz))
+        if fetched >= halt.timestamp():
+            return None
+        return pd.Timestamp(datetime.fromtimestamp(start, zone).date())
+    return feeds.forming_day(meta, zone, fetched)
+
+
+def _settled_close(meta, zone, day):
+    """Yahoo blanks the last daily close once its trading period rolls to the next session (Asian indices,
+    overnight). Its meta still carries that session's final regular print. Use it only when the quote time is on
+    the same exchange date and Yahoo has already moved on to a later session, so the print cannot be intraday."""
+    price, stamp = meta.get("regularMarketPrice"), meta.get("regularMarketTime")
+    start = (((meta.get("currentTradingPeriod") or {}).get("regular")) or {}).get("start")
+    if not all(type(v) in (int, float) and not isinstance(v, bool) for v in (price, stamp, start)):
+        return None
+    if not math.isfinite(price) or start <= stamp or datetime.fromtimestamp(stamp, zone).date() != day:
+        return None
+    return float(price)
+
+
 def _yahoo_daily(ticker, start, end, now):
     if ticker.upper().endswith("=X"):
         raise ValueError("Daily FX is forbidden")
@@ -97,14 +133,17 @@ def _yahoo_daily(ticker, start, end, now):
             or meta.get("instrumentType") == "CURRENCY"):
         raise ValueError("Yahoo daily instrument mismatch")
     zone = ZoneInfo(meta["exchangeTimezoneName"])
-    active = feeds.forming_day(meta, zone, int(now.timestamp()))
+    active = _forming(ticker, meta, zone, now)
     q = r["indicators"]["quote"][0]
     result = {}
+    stamps = r["timestamp"]
     # Raw Close only, never Yahoo Adj Close. Distinct from the live quote.
-    for stamp, *prices in zip(r["timestamp"], *(q[k] for k in feeds.OHLC), strict=True):
+    for i, (stamp, *prices) in enumerate(zip(stamps, *(q[k] for k in feeds.OHLC), strict=True)):
         day = datetime.fromtimestamp(stamp, zone).date()
         if not start <= day <= end or (active is not None and day >= active.date()):
             continue
+        if prices[3] is None and i == len(stamps) - 1:
+            prices[3] = _settled_close(meta, zone, day)
         row = _raw(day.isoformat(), prices, signed=ticker.endswith("=F"))
         if row:
             result[row[0]] = row

@@ -115,3 +115,55 @@ def test_tape_failure_keeps_unrelated_sources(monkeypatch, specs):
     assert ctx.tapes["dtcc"] == {} and "VIX" in ctx.specs
     assert feed_tapes._affected("EURJPY", {"USDJPY"})
     assert not feed_tapes._affected("EURJPY", {"GBPUSD"})
+
+
+def _chart(symbol, zone, stamps, quote, meta):
+    meta = dict(symbol=symbol, dataGranularity="1d", exchangeTimezoneName=zone, **meta)
+    result = dict(meta=meta, timestamp=stamps, indicators={"quote": [quote]})
+    return json.dumps({"chart": {"result": [result]}}).encode()
+
+
+def test_yahoo_overnight_blank_close_uses_final_regular_print_only_after_the_roll(monkeypatch):
+    # 06:10 SGT: Yahoo has rolled the Hang Seng period to the next session and blanked the close it served at 20:00.
+    zone = "Asia/Hong_Kong"
+    tz = sources.ZoneInfo(zone)
+    days = [date(2026, 12, 11), date(2026, 12, 14)]
+    stamps = [int(sources.datetime.combine(d, sources.time(9, 30), tz).timestamp()) for d in days]
+    final = int(sources.datetime.combine(days[1], sources.time(16, 8), tz).timestamp())
+    nxt = int(sources.datetime.combine(date(2026, 12, 15), sources.time(9, 30), tz).timestamp())
+    quote = dict(open=[10, 10], high=[12, 12], low=[9, 9], close=[11, None], volume=[1, 1])
+    meta = dict(regularMarketPrice=11.5, regularMarketTime=final,
+                currentTradingPeriod={"regular": {"start": nxt, "end": nxt + 6 * 3600}})
+    now = pd.Timestamp(nxt - 3 * 3600, unit="s", tz="UTC")
+    payload = {"meta": meta}
+    monkeypatch.setattr(sources.transport, "get_bytes",
+                        lambda url, **_: _chart("^HSI", zone, stamps, quote, payload["meta"]))
+    rows, _ = sources._yahoo_daily("^HSI", days[0], days[1], now)
+    assert [r[0] for r in rows] == ["2026-12-11", "2026-12-14"] and rows[-1][1:] == [10, 12, 9, 11.5]
+    # Quote outside the bar's range keeps the close but drops the range.
+    payload["meta"] = dict(meta, regularMarketPrice=13.0)
+    rows, _ = sources._yahoo_daily("^HSI", days[0], days[1], now)
+    assert rows[-1][1:] == [None, None, None, 13.0]
+    # Period not yet rolled (quote could be intraday), or the quote is from another day: no fill.
+    for bad in (dict(meta, currentTradingPeriod={"regular": {"start": final - 60, "end": final + 60}}),
+                dict(meta, regularMarketTime=final - 86400 * 3),
+                {k: v for k, v in meta.items() if k != "regularMarketTime"}):
+        payload["meta"] = bad
+        rows, _ = sources._yahoo_daily("^HSI", days[0], days[1], now)
+        assert [r[0] for r in rows] == ["2026-12-11"]
+
+
+def test_yahoo_futures_session_closes_at_the_new_york_halt(monkeypatch):
+    zone = "America/New_York"
+    tz = sources.ZoneInfo(zone)
+    days = [date(2026, 12, 11), date(2026, 12, 14)]
+    stamps = [int(sources.datetime.combine(d, sources.time(0, 0), tz).timestamp()) for d in days]
+    start = stamps[1]
+    quote = dict(open=[10, 10], high=[12, 12], low=[9, 9], close=[11, 11], volume=[1, 1])
+    meta = dict(currentTradingPeriod={"regular": {"start": start, "end": start + 86399}})
+    monkeypatch.setattr(sources.transport, "get_bytes", lambda url, **_: _chart("SI=F", zone, stamps, quote, meta))
+    halt = sources.datetime.combine(days[1], sources.time(17, 0), tz)
+    before = pd.Timestamp(halt) - pd.Timedelta(minutes=5)
+    after = pd.Timestamp(halt) + pd.Timedelta(minutes=10)
+    assert [r[0] for r in sources._yahoo_daily("SI=F", days[0], days[1], before)[0]] == ["2026-12-11"]
+    assert [r[0] for r in sources._yahoo_daily("SI=F", days[0], days[1], after)[0]] == ["2026-12-11", "2026-12-14"]
