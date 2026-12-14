@@ -174,3 +174,25 @@ def test_periodless_snapshot_requires_desk_cutoff(monkeypatch, specs):
     assert item["status"] == "below_depth" and not audit["updated"]
     with pytest.raises(ValueError, match="cutoff"):
         listed.fetch(SimpleNamespace(now=NOW), spec, run.FIRST, THURSDAY)
+
+
+def test_a50_snapshot_listed_in_london_before_its_regular_period(monkeypatch, specs):
+    # Live Yahoo shape seen 14 Dec 05:25Z: XIN9.FGI is listed under Europe/London
+    # with a 08:00-16:30 UTC regular period, yet carries a same-day China-hours stamp.
+    spec = specs["FTXIN9"]
+    now = datetime(2026, 12, 14, 5, 25, tzinfo=UTC)
+    stamp = datetime(2026, 12, 14, 5, 10, tzinfo=UTC)
+    symbol, name, venue = listed.CASH["FTXIN9"]
+    meta = dict(symbol=symbol, shortName=name, exchangeName=venue, exchangeTimezoneName="Europe/London",
+                instrumentType="INDEX", dataGranularity="1d",
+                currentTradingPeriod=dict(regular=dict(start=int(datetime(2026, 12, 14, 8, tzinfo=UTC).timestamp()),
+                                                       end=int(datetime(2026, 12, 14, 16, 30, tzinfo=UTC).timestamp()))))
+    quote = dict(zip(listed.feeds.OHLC, ([v] for v in bar("2026-12-14", "live")[1:])))
+    payload = json.dumps(dict(chart=dict(result=[dict(meta=meta, timestamp=[int(stamp.timestamp())],
+                                                       indicators=dict(quote=[quote]))]))).encode()
+    assert engine.observation(spec, now)[0] == FRIDAY
+    cache = memory(spec, FRIDAY)
+    monkeypatch.setattr(listed, "_get", lambda url: payload)
+    item, audit = refresh(cache, spec, "append", now)
+    assert item["last"] == FRIDAY and item["status"] == "below_depth"
+    assert engine.as_rows(cache.load(item)) == {FRIDAY: tuple(bar(FRIDAY))}

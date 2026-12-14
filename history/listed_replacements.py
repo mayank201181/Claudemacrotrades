@@ -121,15 +121,17 @@ def _cash(key, lo, hi, now):
             and result.get("indicators", {}).get("quote") in ([], [{}])):
         return []
     active = feeds.forming_day(meta, zone, int(now.timestamp()))
-    regular = (meta.get("currentTradingPeriod") or {}).get("regular") or {}
     quote_rows = result["indicators"]["quote"][0]
     out = {}
     forming = False
     for stamp, *prices in zip(result["timestamp"], *(quote_rows[k] for k in feeds.OHLC), strict=True):
         day = datetime.fromtimestamp(stamp, zone).date()
+        # Yahoo lists XIN9.FGI under Europe/London with a 08:00-16:30 UTC
+        # "regular" period although the A50 trades in China hours, so a
+        # dated same-day snapshot can precede that period. A single same-day
+        # stamp beyond the expected session can never supply that session.
         if (key in SNAPSHOTS and len(result["timestamp"]) == 1 and day > hi
-                and day == now.astimezone(zone).date()
-                and (not regular or active is not None and day == active.date() and regular["start"] <= now.timestamp())):
+                and day == now.astimezone(zone).date()):
             forming = True
         if not lo <= day <= hi or (active is not None and day >= active.date()):
             continue
