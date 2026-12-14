@@ -152,7 +152,7 @@ def _repairable(spec):
             and spec["source"] == "Dukascopy bid, NY 17:00")
 
 
-def _listed_prefix(spec, old, meta, prior, primary, prefix, audit):
+def _listed_prefix(spec, old, meta, prior, primary, prefix, audit, exchange):
     """Cross-check the original seam even when Yahoo returns only today's quote."""
     from .listed_archive import ARCHIVES
     from .listed_replacements import CASH
@@ -167,10 +167,16 @@ def _listed_prefix(spec, old, meta, prior, primary, prefix, audit):
     if prior and not _same_listing(spec, old, meta):
         raise ValueError("Changed listing")
     native = (meta or {}).get("primary_first") or min(prior or primary)
-    edge = min(native, min(primary))
-    preceding = prior_close(date.fromisoformat(edge), spec["calendar"], "daily").isoformat()
     anchors = {d: row for d, row in prior.items() if d >= native}
     anchors.update(primary)
+    # A cold start can contain exchange sessions before the first completed
+    # Yahoo candle. They cannot certify the archive that supplied them.
+    for d in exchange:
+        anchors.pop(d, None)
+    edge = min(native, min(primary))
+    if edge in exchange:
+        edge = min(anchors, default=edge)
+    preceding = prior_close(date.fromisoformat(edge), spec["calendar"], "daily").isoformat()
     check = audit["prefix_check"] = compare(spec, anchors, prefix)
     # Require both a preceding trading session and a real same-day join.
     # Every overlapping close faces the existing 0.25% cash-index test.
@@ -180,10 +186,60 @@ def _listed_prefix(spec, old, meta, prior, primary, prefix, audit):
     return {k: row for k, row in prefix.items() if k < edge}
 
 
+_ARCHIVE_DATES = " Supplied during an open Yahoo session · "
+
+
+def _snapshot(spec, old, meta, prior, primary, secondary, end, forming):
+    """Keep the exact closed day or take it from its named local publisher.
+
+    Date exceptions live with that publisher's link in the existing private
+    index. Exclude them from comparisons on every refresh, including full
+    runs, until a completed native candle actually takes their place.
+    """
+    from .listed_replacements import CASH, SNAPSHOTS
+    from .listed_archive import ARCHIVES
+
+    key = spec["id"]
+    if (key not in SNAPSHOTS or spec.get("feed") != "listed" or spec["source"] != "Yahoo Finance"
+            or spec["symbol"] != CASH[key][0] or spec["unit"] != "price"
+            or prior and not _same_listing(spec, old, meta)):
+        raise ValueError("Unverified snapshot")
+    note = (meta or {}).get("second_source_note", "")
+    dates = set(note.partition(_ARCHIVE_DATES)[2].split())
+    if dates - prior.keys():
+        raise ValueError("Unknown archive date")
+    if key in ARCHIVES:
+        publisher, symbol, url, _ = ARCHIVES[key]
+        if (spec["second"], spec["second_symbol"], spec["second_source_url"]) != (publisher, symbol, url):
+            raise ValueError("Unverified snapshot archive")
+    if forming:
+        if primary or prior and max(prior) > end:
+            raise ValueError("Invalid snapshot window")
+        if end in prior:
+            primary[end] = prior[end]
+        elif key in ARCHIVES and end in secondary:
+            primary[end] = secondary[end]
+            dates.add(end)
+        else:
+            raise ValueError("Missing completed snapshot")
+    elif dates:
+        # Match the revision floor and no-candle-downgrade rule in merge.
+        floor = old["d"][-10:][0]
+        dates = {d for d in dates if d < floor or d not in primary
+                 or (prior[d][1] is not None and primary[d][1] is None)}
+    for d in dates:
+        secondary.pop(d, None)
+    return dates
+
+
 def merge(spec, old, feed, end, full=False, prior_meta=None):
     prior = as_rows(old)
     primary = normal(feed["primary"], end)
     secondary = normal(feed.get("secondary", []), end)
+    forming = feed.get("forming_snapshot") is True
+    exchange = set()
+    if forming or _ARCHIVE_DATES in (prior_meta or {}).get("second_source_note", ""):
+        exchange = _snapshot(spec, old, prior_meta, prior, primary, secondary, end, forming)
     recheck = feed.get("recheck_ks200") is True
     if recheck:
         # Only the original Yahoo print for this exact completed session
@@ -200,6 +256,10 @@ def merge(spec, old, feed, end, full=False, prior_meta=None):
     if not primary or (prior and max(primary) < max(prior)):
         raise ValueError("Primary unavailable or regressed")
     audit = compare(spec, primary, secondary, expected=end)
+    if forming:
+        audit["retained_session" if end in prior else "exchange_session"] = end
+    if exchange:
+        audit["exchange_sessions"] = sorted(exchange)
     if recheck:
         audit["rechecked_stored_session"] = end
     audit.update(convention=spec["convention"], second=spec["second"],
@@ -211,7 +271,7 @@ def merge(spec, old, feed, end, full=False, prior_meta=None):
         raise ValueError("Unlabelled prefix")
     edge = min(primary)
     if prefix and spec.get("feed") == "listed":
-        fresh = _listed_prefix(spec, old, prior_meta, prior, primary, prefix, audit)
+        fresh = _listed_prefix(spec, old, prior_meta, prior, primary, prefix, audit, exchange)
     else:
         if prefix:
             audit["prefix_check"] = compare(spec, primary, prefix)
@@ -272,10 +332,16 @@ def merge(spec, old, feed, end, full=False, prior_meta=None):
     has_prefix = used or (prior_meta or {}).get("prefix_last")
     if not has_prefix:
         first_native = ordered[0][0]
+    if first_native in exchange:
+        first_native = min((d for d in merged if d >= first_native and d not in exchange), default=first_native)
     prefix_last = max((d for d in merged if d < first_native), default="")
     if not candle and prefix_last:
         splice = first_native
     item = blank(spec)
+    if exchange:
+        item["second_source_note"] += _ARCHIVE_DATES + " ".join(sorted(exchange))
+        if len(item["second_source_note"]) > 2048:
+            raise ValueError("Archive annotation exceeds private index limit")
     item.update(primary_first=first_native, prefix_last=prefix_last)
     if not prefix_last:
         item.update(prefix="", prefix_note="", prefix_url="")

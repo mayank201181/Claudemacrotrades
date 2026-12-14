@@ -40,6 +40,7 @@ CASH = {
     "PSEI": ("PSEI.PS", "PSEi INDEX", "PHS"),
     "SET": ("^SET.BK", "SET_SET Index", "SET"),
 }
+SNAPSHOTS = {"HSTECH", "PSEI", "SET", "FTXIN9"}
 BLOCKED = {
     "MOVE": "Yahoo ^MOVE names an unrelated iBoxx index. No verified free daily ICE BofA MOVE feed.",
     "SOFR3": "SR3=F rolled ahead of the expiring CME contract. The SRAc1 roll rule is unverified.",
@@ -98,6 +99,7 @@ def _get(url):
 
 
 def _cash(key, lo, hi, now):
+    """None denotes exactly one still-forming snapshot. Empty data stays distinct."""
     symbol, name, venue = CASH[key]
     url = _url(symbol)
     if key != "CSI300" and hi - lo > 365 * DAY:
@@ -121,8 +123,16 @@ def _cash(key, lo, hi, now):
     active = feeds.forming_day(meta, zone, int(now.timestamp()))
     quote_rows = result["indicators"]["quote"][0]
     out = {}
+    forming = False
     for stamp, *prices in zip(result["timestamp"], *(quote_rows[k] for k in feeds.OHLC), strict=True):
         day = datetime.fromtimestamp(stamp, zone).date()
+        # Yahoo lists XIN9.FGI under Europe/London with a 08:00-16:30 UTC
+        # "regular" period although the A50 trades in China hours, so a
+        # dated same-day snapshot can precede that period. A single same-day
+        # stamp beyond the expected session can never supply that session.
+        if (key in SNAPSHOTS and len(result["timestamp"]) == 1 and day > hi
+                and day == now.astimezone(zone).date()):
+            forming = True
         if not lo <= day <= hi or (active is not None and day >= active.date()):
             continue
         if key == "HSTECH" and day < date(2020, 7, 27):
@@ -130,7 +140,7 @@ def _cash(key, lo, hi, now):
         row = _raw(day.isoformat(), prices)
         if row:
             out[day] = row
-    return sorted(out.values())
+    return None if forming else sorted(out.values())
 
 
 def _csi(lo, hi):
@@ -397,17 +407,25 @@ def fetch(ctx, spec, start, end):
             warnings.append("second_unavailable")
     else:
         primary = _cash(key, lo, hi, ctx.now)
+        forming = primary is None
+        if forming:
+            # Some snapshots omit the trading period. In all cases require
+            # the writer's own completed-session cutoff for this calendar.
+            from .engine import observation
+            if observation(spec, ctx.now)[0] != end:
+                raise ValueError("Wrong snapshot cutoff")
+            primary = []
         if len(primary) <= 1:
             warnings.append("short_source_window")
         # A still-forming Korean session must neither enter the shard nor
         # suppress the independent archive. Only merge can validate the pin.
         revisit = key == "KOSPI200" and not primary and spec.get("stored_ks200_day") == end
-        if (primary or revisit) and key in listed_archive.ARCHIVES and lo < hi:
+        if key in listed_archive.ARCHIVES and (forming or (primary or revisit) and lo < hi):
             try:
                 secondary = listed_archive.fetch(_get, key, lo, hi)
                 if not secondary:
                     warnings.append("no_second_observations")
-                elif revisit or lo < date.fromisoformat(primary[0][0]):
+                elif not forming and (revisit or lo < date.fromisoformat(primary[0][0])):
                     prefix = secondary
             except Exception:
                 # A provider outage cannot substitute for a missing Yahoo close.
@@ -415,6 +433,11 @@ def fetch(ctx, spec, start, end):
         if revisit and secondary:
             return dict(primary=[], secondary=secondary, prefix=prefix, rolls=[], warnings=warnings,
                         recheck_ks200=True)
+        if forming:
+            # Only merge can verify the prior immutable shard. Never treat a
+            # request error, an empty response or a missing close as a revisit.
+            return dict(primary=[], secondary=secondary, prefix=[], rolls=[], warnings=warnings,
+                        forming_snapshot=True)
     if not primary:
         raise ValueError("No eligible primary observations")
     return dict(primary=primary, secondary=secondary, prefix=prefix, rolls=[], warnings=warnings)
