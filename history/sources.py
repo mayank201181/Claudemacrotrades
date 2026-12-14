@@ -39,6 +39,7 @@ class Context:
     def __init__(self, specs, start, end, full):
         self.specs = {row["id"]: row for row in specs}
         self.fx_cuts = {}
+        self.fx_evidence = {}
         self.start, self.end, self.full = start, end, full
         self.now = pd.Timestamp.now(tz="UTC")
         self.lock = threading.Lock()
@@ -189,13 +190,18 @@ def _ny(ctx, sym, feed, start, end):
     # Use the exact Technicals hourly validation, quiet-hour and DST rules.
     # Separate raw folders ensure a failed download cannot return prior bytes.
     stop = min(ctx.now, pd.Timestamp(end, tz=NY).tz_convert("UTC") + pd.Timedelta(hours=24))
+    # Leave room for 100 prior controls and a 20-session review. This
+    # changes the size of the first request only, never the revision window.
+    review = hasattr(ctx, "fx_evidence")
+    lookback = min(start, end - 180*DAY) if review else start
+    cuts = None
     with tempfile.TemporaryDirectory() as directory:
         root = private_dir(Path(directory))
         if feed == "duka":
             cut = int(stop.floor("h").timestamp()) - 3600
             first = max(date(1998, 1, 1), start - 3*DAY)
             for _ in range(35):
-                limit = min(30000, 24 * ((end-first).days + 2))
+                limit = min(30000, 24 * ((end-min(first, lookback)).days + 2))
                 rec = feeds.duka_request(sym, root, cut, limit)
                 if not rec:
                     break
@@ -209,7 +215,7 @@ def _ny(ctx, sym, feed, start, end):
         else:
             days = (ctx.now.date() - start).days
             if days <= 720:
-                q = urlencode(dict(interval="60m", period1=market._epoch(start - 4*DAY),
+                q = urlencode(dict(interval="60m", period1=market._epoch(lookback - 4*DAY),
                                    period2=min(int(ctx.now.timestamp()), market._epoch(end + DAY))))
             else:
                 q = urlencode(dict(interval="60m", range="730d"))
@@ -229,13 +235,22 @@ def _ny(ctx, sym, feed, start, end):
                     from .fx_review import observed_hours
                     cuts = observed_hours(observed, stop, NY)
                     with ctx.lock:
-                        for field, days in cuts.items():
-                            ctx.fx_cuts.setdefault(sym, {}).setdefault(field, {}).update(days)
+                        for field, quotes in cuts.items():
+                            ctx.fx_cuts.setdefault(sym, {}).setdefault(field, {}).update(quotes)
                 except Exception:
                     pass  # No relaxation without an independent active quote.
+            observed_for_cut = observed
+            if days <= 720 and lookback < start:
+                observed = observed.loc[pd.Timestamp(start - 4*DAY, tz="UTC"):]
             hourly = feeds.fill_quiet_hours(observed)
             dates = (hourly.index.tz_convert(NY).tz_localize(None) + pd.Timedelta(hours=7)).normalize()
             hourly = hourly[dates.isin(traded)]
+    if review:
+        try:
+            from .fx_verdicts import capture
+            capture(ctx, sym, feed, hourly if feed == "duka" else observed_for_cut, stop, NY, cuts)
+        except Exception:
+            pass  # A missing control can never explain a flag.
     panel = data.ny_daily(hourly, sym, stop, [])
     result = {r[0]: r for r in native_rows(panel)}
     # A45: the last completed hour alone establishes a close, never O/H/L.

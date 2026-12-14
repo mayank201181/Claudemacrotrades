@@ -226,4 +226,10 @@ def fetch(ctx, spec, start, end):
     if not rows:
         raise NoPrints()
     secondary = [[d, None, None, None, rate / 100] for d, rate in sorted(ref.items()) if lo <= d <= hi]
-    return dict(primary=rows, secondary=secondary, prefix=[], rolls=[], warnings=["same_public_tape_venue_check"])
+    # Only interior sessions on the admitted, continuous release tape
+    # with an actual sub-threshold count can explain a missing tenor.
+    thin = [d for d, bar in daily[key].items() if rows[0][0] < d < rows[-1][0]
+            and 0 < bar["print_count"] < 3 and calendars.is_business_day(
+                result["currency"], date.fromisoformat(d))]
+    return dict(primary=rows, secondary=secondary, prefix=[], rolls=[], thin_sessions=thin,
+                warnings=["same_public_tape_venue_check"])

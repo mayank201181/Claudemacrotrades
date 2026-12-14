@@ -89,6 +89,8 @@ class Book:
         self._current, self._recent, self._sealed = _Stats(), _Stats(), _Stats()
         self._triangles, self._last_triangles = [], []
         self.fx_cuts, self.fx_review = {}, []
+        self.breaches = defaultdict(lambda: defaultdict(dict))
+        self.fx_evidence, self.masked, self.ranges, self.revalidated = {}, {}, {}, {}
         for key, shard in data.items():
             prior = self.previous.get(key, {})
             if (prior.get("sha256") and prior["sha256"] == self.meta[key].get("sha256")
@@ -119,6 +121,10 @@ class Book:
     def record(self, key, code, day, breach=None, unit="count", reason=""):
         if code not in CODES or unit not in UNITS or (breach is not None and not isfinite(breach)):
             raise ValueError("Unknown check, unit or invalid diagnostic")
+        if breach is not None:
+            events = self.breaches[key][code]
+            if day not in events or abs(breach) > abs(events[day][1]):
+                events[day] = reason, breach
         self._current.add(key, code, day, breach, unit, reason)
         if day >= self._tail.get(key, ""):
             self._recent.add(key, code, day, breach, unit, reason)
@@ -281,14 +287,17 @@ def audit(book, series, *, remote=False):
                 continue  # unreadable prior shard is already a failed update
             book.skip(key, "coverage", "unreadable_file" if row.get("rows") else "no_observations")
         row["accuracy"] = book.index_record(key)
+    from . import adjudication
+    adjudication.apply(book, series, remote=remote)
+    decisions = adjudication.totals(series)
     path = os.environ.get("GITHUB_STEP_SUMMARY")
     if path:
         try:
             with open(path, "a", encoding="ascii") as output:
-                output.write(summary(book))
+                output.write(summary(book) + adjudication.public_summary(decisions))
         except OSError:
             pass
     return dict(window="full" if book.full else "append", counts=counts(book.results()),
                 recent=counts(book.results(recent=True)), fx=book.top(), recent_fx=book.top(True),
-                fx_review=book.fx_review,
+                fx_review=book.fx_review, verdicts=decisions,
                 gaps=dict(book.gap_list), flagged=sum(flagged(r["accuracy"]) for r in series))
