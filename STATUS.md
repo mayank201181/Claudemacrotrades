@@ -2021,6 +2021,10 @@ a compliance view). Details in `docs/history.md`.
     force print the footer "Deep dive: ...; Biggest event: ...; Posmom: ...". Not built: completeness-gate check for the
     R89 footer (add if Fable skips it twice). Data the small models want but cannot get free (consensus history for
     surprise models) goes to Astra or Codex as a candidate prompt from the run itself.
+    15 Dec: CONVICTION CHECKS added on the owner's ask (a second newsletter shared as process inspiration): catalyst
+    ledger (pending / played out / conditional), which driver price obeys, what the decision-maker already knows, who is
+    catching up (officials vs pricing), every laggard or relative move in vol units (his 14 Dec note), half size when
+    price has moved or the catalyst is conditional; deep dive prompt step 3g and R89 item 4 (live text updated).
 
 80. **Laggard scan: who has not followed a broad move, armed for the catch-up (14 Dec 2026; owner's ask, thread "Flag
     laggard markets for catch-up trades").** Rates: 1Y and 2Y swap/OIS medians for 20 markets from the DTCC public tape
