@@ -8,8 +8,10 @@
 (() => {
   'use strict';
   const URL = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/drivers-data/drivers.json';
+  // Laggard scan (14 Dec 2026): own file on the same branch, built by drivers_live/laggard.py; optional.
+  const LAG_URL = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/drivers-data/laggards.json';
   const GROUPS = [['all', 'All'], ['usd', 'Dollar'], ['g10', 'G10'], ['asia', 'Asia'], ['other', 'Gold & equities']];
-  let gen = 0, cache = null, openKey = null;
+  let gen = 0, cache = null, openKey = null, lagCache = null;
 
   const ok = (x) => typeof x === 'number' && Number.isFinite(x);
   const f = (x, dp = 2) => (ok(x) ? x.toFixed(dp) : '—');
@@ -113,6 +115,41 @@
       ${model}</td></tr>`;
   }
 
+  // Markets that have not followed a broad move: residual z against a beta-weighted peer basket, the catch-up
+  // direction and the momentum-turn trigger (close beyond MA5 or the prior 5-day close range). A flag, never a gate.
+  function laggardBox(L, esc) {
+    if (!L) return '';
+    const lvl = (x, kind) => (ok(x) ? (kind === 'bp' ? x.toFixed(3) + '%' : x.toFixed(x >= 100 ? 2 : 4)) : '—');
+    const row = (r, kind) => {
+      const v = r.h[r.horizon] || {}, t = r.trigger || {}, u = kind === 'bp' ? 'bp' : '%', dp = kind === 'bp' ? 0 : 2;
+      const st = t.status === 'TRIGGERED' ? '<b style="color:var(--warn)">TRIGGERED</b>' : t.status ? '<b>ARMED</b>' : '—';
+      const lvls = t.rule ? `${esc(t.rule)}: MA5 ${lvl(t.ma5, kind)}, prior 5d ${lvl(t.prior5_low, kind)} to ${lvl(t.prior5_high, kind)}; last ${lvl(t.last, kind)}` : '';
+      return `<tr><td><b>${esc(r.label || r.key)}</b><div class="muted small">to ${esc(v.date || t.date || '')} ${window.MacroDeskLagLabel?.(v.date || t.date) || ''}</div></td>
+        <td>${esc(r.horizon || '')}</td>
+        <td class="num">${mv(v.move, u, dp)}<div class="muted small">peers ${mv(v.peer, u, dp)} · β ${f(r.beta)} → exp ${mv(v.expected, u, dp)}</div></td>
+        <td class="num">${s(v.z, 1)}</td>
+        <td><b>${esc(r.direction || '')}</b></td>
+        <td>${st}<div class="muted small">${lvls}</div>${ok(r.prints_5d) ? `<div class="muted small">DTCC prints 5d: ${r.prints_5d}</div>` : ''}</td></tr>`;
+    };
+    const lag = [];
+    Object.entries(L.rates || {}).forEach(([ten, rows]) => (rows || []).filter((r) => r.flag === 'laggard').forEach((r) => lag.push(row({ ...r, label: `${r.key}`, }, 'bp'))));
+    (L.fx || []).filter((r) => r.flag === 'laggard').forEach((r) => lag.push(row(r, '%')));
+    const leaders = [...Object.values(L.rates || {}).flat(), ...(L.fx || [])].filter((r) => r.flag === 'leader').map((r) => r.key);
+    const thin = Object.values(L.rates || {}).flat().filter((r) => r.flag === 'thin').map((r) => r.key);
+    const stale = [...Object.values(L.rates || {}).flat(), ...(L.fx || [])].filter((r) => r.flag === 'stale').map((r) => `${r.key} (last data ${r.obs_date || 'n/a'})`);
+    const near = [...Object.values(L.rates || {}).flat(), ...(L.fx || [])].filter((r) => r.flag === 'near' && r.h?.[r.horizon])
+      .map((r) => `${r.key} ${r.horizon} z ${s(r.h[r.horizon].z, 1)}`);
+    const fails = (L.failures || []).length ? `<p class="note small" style="color:var(--warn)">Not loaded: ${esc(L.failures.join('; '))}.</p>` : '';
+    return `<h2 class="sec dv-sec">Laggards: who has not followed the move</h2>
+      <p class="note" style="margin:0 0 6px">Rates: 1Y and 2Y swap/OIS medians from the DTCC public trade tape. FX: USD pairs at 17:00 New York, + = USD up. Every move is vol-adjusted (divided by that market's own two-year realised sd) before comparing. A laggard's move over 1w, 1m or 3m sits ${L.thresholds?.z ?? 1.5}+ sd away from what its beta to the peer basket implied, against a peer move of ${L.thresholds?.peer_z ?? 1} sd or more. Catch-up = the peers' direction. ARMED until the momentum turn; TRIGGERED when the latest close crossed MA5 or the prior 5-day close range that way. Built ${sgt(L.built_at)}. A flag for judgment, not a signal: catch-up base rates are thin (Method below).</p>
+      <div class="tablewrap"><table class="grid"><thead><tr><th>Market</th><th>Horizon</th><th class="num">Move vs peers</th><th class="num">Resid z</th><th>Catch-up</th><th>Status and trigger</th></tr></thead>
+      <tbody>${lag.join('') || '<tr><td colspan="6" class="muted">No laggard clears the bar today.</td></tr>'}</tbody></table></div>
+      ${near.length ? `<p class="note small">Near the bar, watch only (residual z ${L.thresholds?.near_z ?? 1}–${L.thresholds?.z ?? 1.5}): ${esc(near.join(', '))}.</p>` : ''}
+      ${stale.length ? `<p class="note small">Stale, not armed (the market's own data stopped before the last completed session${L.expected_session ? ' ' + esc(L.expected_session) : ''}): ${esc(stale.join(', '))}.</p>` : ''}
+      ${thin.length ? `<p class="note small">Thin DTCC tape (under ${L.thresholds?.min_prints_5d ?? 10} prints in 5 days), would flag but not shown as one: ${esc(thin.join(', '))}.</p>` : ''}
+      ${leaders.length ? `<p class="note small">Leaders (ran ahead of their peers): ${esc(leaders.join(', '))}.</p>` : ''}${fails}`;
+  }
+
   function draw(el, d, deps) {
     const { esc, store } = deps;
     const grp = store('drivers.group') || 'all';
@@ -130,6 +167,7 @@
     const fails = (d.failures || []).length ? `<p class="note" style="color:var(--warn)">Not loaded this run: ${esc(d.failures.join('; '))}. Rows that need it are left out.</p>` : '';
     el.innerHTML = `<div class="toolbar"><h2 class="sec" style="margin:0">Drivers</h2><button id="dvRefresh" class="ghost small">Refresh</button></div>
       ${dollarBox(d, null, esc)}
+      ${laggardBox(lagCache, esc)}
       <h2 class="sec dv-sec">What's moving each market</h2>
       <p class="note" style="margin:0 0 6px">The three drivers most correlated with each market over the last 60 sessions (daily changes), with the sign, and whether that link is stronger or weaker than its own five-year history (80th percentile or above, 20th or below). FX is quoted as the pair: + means the pair rises when the driver rises. Model R² = how much of the daily moves a small regression explains now, against its 5y median. Tap a row for every driver and what explained the last month.</p>
       ${chips}
@@ -141,6 +179,7 @@
         <li>Windows ${d.windows?.short ?? 20} and ${d.windows?.long ?? 60} sessions; every 60d read is compared with the same statistic over the last ${d.windows?.history_years ?? 5} years.</li>
         <li>From 1 June 2026 FX uses completed Yahoo hourly bars ending at 17:00 New York. Earlier history uses the next calendar day’s open as a proxy when available (no Monday open for Friday). Other daily inputs use completed venue sessions. Asian equity closes are earlier than the US ones, so links between them are understated.</li>
         <li>Rates: US 2y from the US Treasury par curve (FRED DGS2 for history), EUR 2y from the ECB AAA curve, JPY 2y from Japan's MOF; the spread uses same-date observations. The 1m rate and FX moves use the last 21 joint changes. Contributions link daily beta effects using the target’s prior cumulative return. USDCNY is Yahoo's onshore series (no daily CNH history there).</li>
+        <li>Laggards: beta = slope of the market's weekly changes on the mean of its peers' (G10 rates against G10; Asia, MXN and ZAR rates against G10 + Asia; each FX pair against the other 20 pairs) over two years; residual = move − β × peer move; z = residual ÷ its own two-year sd at that horizon. Thin DTCC days pool the last three report days. Base rates in docs/laggard_scan.md: FX 1w laggards caught up a little (about +0.1 sd, 55% of cases), 1m and 3m not on their own; a 1m laggard entered on the MA5 trigger did about +0.15 sd over 10 sessions against −0.01 for all MA5 triggers; prior desk studies (A3, A4) found Asia residuals do not revert.</li>
         <li>CFTC: net USD of leveraged funds and asset managers against seven G10 futures, USD bn at weekly spot.</li>
         <li>Rebuilt by a GitHub job after the New York close (about 06:40 SGT) and after the Asia close (about 18:40 SGT). The October 2026 drivers engine snapshot that failed its holdout is retired.</li>
       </ul></details>`;
@@ -155,9 +194,12 @@
     const my = ++gen, live = () => gen === my && active();
     if (cache && Date.now() - cache.at < 15 * 60 * 1000) return draw(el, cache.d, deps);
     el.innerHTML = '<div class="muted">Loading…</div>';
+    const bust = '?t=' + Math.floor(Date.now() / 300000);
+    const lagP = fetch(LAG_URL + bust, { credentials: 'omit', cache: 'no-cache' })
+      .then((r) => (r.ok ? r.json() : null)).catch(() => null);
     fetch(URL + '?t=' + Math.floor(Date.now() / 300000), { credentials: 'omit', cache: 'no-cache' })
       .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then((d) => { cache = { d, at: Date.now() }; if (live()) draw(el, d, deps); })
+      .then((d) => lagP.then((l) => { lagCache = l; cache = { d, at: Date.now() }; if (live()) draw(el, d, deps); }))
       .catch((e) => { if (live()) el.innerHTML = `<div class="card empty">Could not load the live drivers: ${esc(e.message || e)}</div>`; });
   }
 

@@ -5,7 +5,7 @@ analysis for me so that it can actually put me ahead of the curve").
 
 The desk had two of the three pieces: the daily Fable Takeaways (breadth: every input, every theme, short leans) and
 the Sunday desk study (`docs/desk_study.md`: analogs, one statistical test, accelerate/exhaust/turn map). What it lacked
-is one argued, forward-looking setup a few days before the event, built the way the best FX newsletter writers do it:
+is one argued, forward-looking setup on whatever theme drives the coming days (any country, scheduled event or building theme), built the way the best FX newsletter writers do it:
 
 1. reaction function of whoever decides (member-by-member vote map with swing voters; or an intervention line read
    from past episodes by level and speed; or the decision a print feeds), with the primary-source quote others missed;
