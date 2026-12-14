@@ -1927,10 +1927,14 @@ a compliance view). Details in `docs/history.md`.
    judged-p >= 55% calibration cut (review after 20 closes or 31 Jan 2027). IN FORCE 14 Dec 09:15 SGT on his "start it today",
    with R86 (inputs: all 15 desk inputs incl. Technicals "new" signals, Vol, Hybrid/correlation, Trend, Drivers; the
    model decides the weighting; 1:1 target at the 1.5 ATR stop allowed; daily Technicals/reversal scan); this replaces
-   the input register's "Technicals: nobody" line. Fable rerun fired 09:09 SGT. Gemini Neon: same framework drafted for
-   README_GEMINI_PIPELINE_RULES, edit blocked by auto mode, waits on his yes. TL1 gains USDMXN,
-   USDBRL, USDZAR (they were missing; checked in a local run, 42 rows). Open: check the Mon 21 Dec editions print stack
-   lines, no-edge p and ARMED lines.
+   the input register's "Technicals: nobody" line. Same-day reruns of Fable, Opus and Neon all printed cards or proposals
+   with stack lines and ARMED lines. Gemini: section 13 "VERSION 23.13 JUDGMENT TRADING" appended to the Gemini rules doc
+   on his yes; Neon's first rerun ignored it, so on his card yes a JUDGMENT TRADING paragraph now heads the Neon task plan.
+   Gemini cannot read the GitHub tab branches; the "Streamline Takeaways data collection" thread puts tab summaries in the
+   Drive input bundle. Two NDF cards mixed spot and forward bases; corrected in the database (details in project memory,
+   not here: public repo). TL1 gains USDMXN, USDBRL, USDZAR (42 rows). Open: Tue 15 Dec editions print stack lines, no-edge
+   p and ARMED lines in all three; NDF cards state one basis; R86 names no file for the CFTC and Drivers tabs
+   (cftc-data/cftc.json, drivers-data/drivers.json) and Fable got 404s there.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
