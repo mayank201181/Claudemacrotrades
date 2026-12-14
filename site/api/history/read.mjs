@@ -1,9 +1,9 @@
 // Desk membership is checked for *every* read. Never pass share/device data or
 // preview credentials into the A52 authorizer for this tab.
 import '../../config.js';
-import {gunzipSync} from 'node:zlib';
+import {gunzipSync,gzipSync} from 'node:zlib';
 import {createAuthorizer,reply} from '../../lib/chart-read.mjs';
-import {createStore,isId,isSha,validateIndex} from '../../lib/history-store.mjs';
+import {createStore,isId,isSha,validateSeries} from '../../lib/history-store.mjs';
 
 const headers = {
   'Content-Type':'application/json; charset=utf-8',
@@ -13,6 +13,22 @@ const headers = {
   'X-Content-Type-Options':'nosniff',
   'Vary':'Authorization, Accept-Encoding',
 };
+
+// Mask on the session route only. The workflow resume endpoint needs the
+// exact immutable bytes and digest to reconcile a quarantined observation.
+function visible(bytes,meta) {
+  const held = new Set(meta.quarantine?.filter(e => e.action === 'quarantine').map(e => e.date));
+  if (!held.size) return bytes;
+  const data = validateSeries(bytes,meta.id);
+  const withheld = data.d.filter(d => held.has(d));
+  if (!withheld.length) return bytes;
+  const keep = data.d.map(d => !held.has(d));
+  const result = {id:meta.id,withheld,rolls:data.rolls.filter(d => !held.has(d))};
+  for (const key of ['d','o','h','l','c','spot']) {
+    if (data[key]) result[key] = data[key].filter((_,i) => keep[i]);
+  }
+  return gzipSync(JSON.stringify(result));
+}
 
 export function createReader(authorize,store) {
   return async request => {
@@ -29,14 +45,14 @@ export function createReader(authorize,store) {
       let bytes;
       if (!id) bytes = await store.index();
       else {
-        // Clients pin the digest from the index so a publication while a tab
-        // is open cannot mix two builds. No second index fetch on this path.
-        let hash = digest;
-        if (!hash) {
-          const index = await store.index();
-          hash = index && validateIndex(index).series.find(row => row.id === id)?.sha256;
-        }
-        if (hash) bytes = await store.series(id,hash);
+        // Check active policy even for a digest-pinned request. A previous
+        // hash must never recover an observation that is now quarantined.
+        // Overlap the private reads, keeping a single browser round trip.
+        const [row,pinned] = await Promise.all([store.current(id),digest && store.series(id,digest)]);
+        if (!row?.sha256) return reply(404,{});
+        if (digest && digest !== row.sha256 && row.quarantine?.length) return reply(409,{});
+        const raw = digest ? pinned : await store.series(id,row.sha256);
+        if (raw) bytes = visible(raw,row);
       }
       if (!bytes) return reply(404,{});
       const gzip = (request.headers.get('accept-encoding') || '').split(',').some(value => {

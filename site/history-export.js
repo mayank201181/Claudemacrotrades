@@ -110,8 +110,11 @@
     if (forward && (meta.sub_class !== 'TRADED' || !/_[TBO]$/.test(meta.id) ||
         !data.method || !data.forward || !data.differential)) throw Error('Invalid forward export.');
     const rows = [];
+    const events = (meta.checkInputs || [meta]).flatMap(m => m.quarantine || []);
+    const held = new Set(events.filter(e => e.action === 'quarantine').map(e => e.date));
     for (let i=0; i<data.d.length; i++) {
       const day = data.d[i];
+      if (held.has(day)) continue;
       if (from && day < from) continue;
       if (to && day > to) break;
       const values = [data.o[i],data.h[i],data.l[i],data.c[i]];
@@ -146,12 +149,16 @@
       meta.unit, meta.splice ? prefix + ' before ' + meta.splice : 'None', meta.roll_note || 'None',
       clock?.note || join(last,lag,warning)
     ];
+    if (events.length) notes.push(...(window.MacroDeskHistory?.quarantineRows?.(meta)
+      || events.map(e => [e.date,e.source,e.reason,e.action].join(' · '))));
     return {meta,notes,headers,rows};
   }
 
+  const fieldNames = count => labels.concat(Array(count-labels.length).fill('Quarantine review'));
   function sheet(headers,notes,rows,aligned) {
     const cols = headers.map((_,i) => column(i+1)), end = cols.at(-1);
-    const top = labels.length + 1;
+    const fields = fieldNames(Math.max(...notes.map(n => n.length)));
+    const top = fields.length + 1;
     const width = aligned ? 36 : headers.length > 5 ? 30 : 19;
     // Group the provenance rows for easy collapse. Keeping them outside the
     // frozen pane lets a small screen scroll past long URLs to the data.
@@ -164,8 +171,8 @@
       <cols><col min="1" max="1" width="19" customWidth="1"/>
       <col min="2" max="${cols.length}" width="${width}" customWidth="1"/></cols><sheetData>`];
     const inline = (ref,text,style) => `<c r="${ref}" t="inlineStr" s="${style}"><is><t>${escape(text)}</t></is></c>`;
-    labels.forEach((label,i) => {
-      const values = notes.map(fields => fields[i]);
+    fields.forEach((label,i) => {
+      const values = notes.map(fields => fields[i] || '');
       const chars = aligned ? width - 4 : width*(cols.length-1) - 6;
       const height = Math.min(300,Math.max(...values.map(v => Math.ceil(v.length/chars))) * 17 + 4);
       xml.push(`<row r="${i+1}" ht="${height}" customHeight="1" outlineLevel="${i ? 1 : 0}">`,inline('A'+(i+1),label,3));
@@ -187,8 +194,8 @@
     });
     xml.push(`</sheetData><autoFilter ref="A${top}:${end}${top+rows.length}"/>`);
     if (!aligned) {
-      xml.push(`<mergeCells count="${labels.length}">`);
-      labels.forEach((_,i) => xml.push(`<mergeCell ref="B${i+1}:${end}${i+1}"/>`));
+      xml.push(`<mergeCells count="${fields.length}">`);
+      fields.forEach((_,i) => xml.push(`<mergeCell ref="B${i+1}:${end}${i+1}"/>`));
       xml.push('</mergeCells>');
     }
     return xml.join('') + '</worksheet>';
@@ -237,7 +244,7 @@
       const v = String(value).replace(/[\r\n\t]+/g,' ');
       return '"' + (/^\s*[=+@-]/.test(v) ? "'" : '') + v.replace(/"/g,'""') + '"';
     };
-    const details = labels.map((label,i) => [label,notes[i],...Array(headers.length-2).fill('')]);
+    const details = fieldNames(notes.length).map((label,i) => [label,notes[i],...Array(headers.length-2).fill('')]);
     const header = [...details,headers].map(row => row.map(text).join(',')+'\r\n').join('');
     return new Blob(['\uFEFF',header,rows.map(row => row.join(',')+'\r\n').join('')],{type:'text/csv;charset=utf-8'});
   }

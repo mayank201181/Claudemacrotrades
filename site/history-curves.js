@@ -107,7 +107,7 @@
         source_note:notes.join(' / '), source_url:required[0].meta.source_url, symbol:formula,
         convention:formula + ' in bp. Only dates observed on every leg.', licence:'Internal use only.',
         first:d[0], primary_first:d[0], last, rows:d.length, checked:'', second:'', splice:'', prefix:'',
-        checkInputs:required.map(({meta:m}) => ({id:m.id,accuracy:m.accuracy})),
+        checkInputs:required.map(({meta:m}) => ({id:m.id,accuracy:m.accuracy,quarantine:m.quarantine})),
         roll_note:'', ...schedule, next:slowest.meta.next || [],
         stale:schedule.cadence === 'print' ? 0 : Math.max(0,lag(slowest) - (schedule.normal_lag || 0)),
         status, failure_code:failureCode,

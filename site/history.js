@@ -156,14 +156,53 @@
       draw();
     };
   }
+  const quarantineReasons = {
+    level:'level outside the instrument band', range:'implausible range', bounds:'inconsistent candle',
+    jump:'exceptional move', invalid:'invalid observation',
+  };
+  const origins = {chart:'Dukascopy chart',bi5:'Dukascopy archive',stored:'stored bar',derived:'derived series'};
+  const dispositions = {
+    quarantine:'withheld', verified_bi5:'verified Dukascopy archive', verified_yahoo:'verified Yahoo hourly',
+    verified_cross:'Yahoo hourly at 17:00 New York, checked with EUR and GBP triangles from the same publisher',
+    verified_chart:'verified Dukascopy chart',
+    kept_verified:'prior verified observation retained',
+  };
+  const eventsFor = m => m.checkInputs ? m.checkInputs.flatMap(x => x.quarantine || []) : m.quarantine || [];
+  const heldDays = m => new Set(eventsFor(m).filter(x => x.action === 'quarantine').map(x => x.date));
+  // Group by disposition, keeping every flagged date visible and each
+  // spreadsheet header below Excel's per-cell size limit.
+  function quarantineRows(meta) {
+    const rows = [];
+    for (const m of meta.checkInputs || [meta]) {
+      const grouped = new Map();
+      for (const q of m.quarantine || []) {
+        const key = [m.id, origins[q.source], quarantineReasons[q.reason], dispositions[q.action]].join(' · ');
+        if (!grouped.has(key)) grouped.set(key,[]);
+        grouped.get(key).push(q.date);
+      }
+      for (const [label,dates] of grouped) {
+        dates.sort();
+        for (let i=0; i<dates.length; i+=20) rows.push(label + ' · ' + dates.slice(i,i+20).join(', '));
+      }
+    }
+    return rows;
+  }
   function timing(meta, now = Date.now()) {
     const clock = publication(meta,now);
     const checks = accuracy(meta);
-    if (!checks) return clock;
-    const note = [clock.note,checks.note].filter(Boolean).join(' · ');
-    const warning = [clock.warning,checks.flagged && checks.note].filter(Boolean).join(' · ');
-    const deferred = clock.deferred || checks.flagged;
-    return {...clock,checks,note,warning,deferred,banner:deferred ? note : ''};
+    const events = eventsFor(meta);
+    if (!checks && !events.length) return clock;
+    const held = events.filter(x => x.action === 'quarantine');
+    const newest = held.reduce((a,b) => !a || a.date < b.date ? b : a,null);
+    const unresolved = newest && [held.length + ' quarantined',newest.date,quarantineReasons[newest.reason]].join(' · ');
+    const resolved = events.length - held.length;
+    const review = [unresolved,resolved && resolved + ' verified after review'].filter(Boolean).join(' · ');
+    const stamp = held.some(x => x.date === (meta.storedLast || meta.last)) ?
+      'Latest stored session withheld' : clock.stamp;
+    const note = [stamp,clock.age,clock.warning,review,checks?.note].filter(Boolean).join(' · ');
+    const warning = [clock.warning,unresolved,checks?.flagged && checks.note].filter(Boolean).join(' · ');
+    const deferred = !!(clock.deferred || checks?.flagged || unresolved);
+    return {...clock,stamp,checks,note,warning,deferred,banner:deferred ? note : ''};
   }
   function describe(clock) {
     const note = [clock.stamp,clock.age,clock.warning].filter(Boolean).join(' · ');
@@ -241,12 +280,17 @@
     const factor = meta.unit === '%' ? 100 : 1;
     const start = data.c[indexes[0]], end = data.c[indexes.at(-1)];
     const deltas = [];
+    const held = [...heldDays(meta)].sort();
+    let at = 0;
     let high = -Infinity, low = Infinity, highDay, lowDay;
     for (const i of indexes) {
       const h = data.h[i] ?? data.c[i], l = data.l[i] ?? data.c[i];
       if (h > high) { high = h; highDay = data.d[i]; }
       if (l < low) { low = l; lowDay = data.d[i]; }
       if (i === indexes[0]) continue;
+      // A move across a withheld session is not a one-day return.
+      while (at < held.length && held[at] <= data.d[i-1]) at++;
+      if (at < held.length && held[at] < data.d[i]) continue;
       const x = data.c[i], prev = data.c[i - 1];
       deltas.push(absolute ? (x - prev) * factor : x > 0 && prev > 0 ? Math.log(x / prev) * 100 : NaN);
     }
@@ -314,14 +358,29 @@
     }
 
     const derived = new Map();
+    // Withholding can change without a rewrite of the immutable file.
+    const cacheKey = meta => meta.id + '/' + meta.sha256 + '/' + [...heldDays(meta)].sort().join(',');
     async function load(meta) {
       if (derived.has(meta.id)) return derived.get(meta.id);
-      const key = meta.id + '/' + meta.sha256;
+      const key = cacheKey(meta);
       if (!files.has(key)) {
         const pending = read(meta).then(async data => {
-          if (data.id !== meta.id || data.d.length !== meta.rows || data.d[0] !== meta.first ||
-              data.d.at(-1) !== meta.last || !['o', 'h', 'l', 'c'].every(k => data[k]?.length === meta.rows)) {
+          const held = heldDays(meta);
+          const removed = data.withheld || [];
+          const dates = removed.length ? data.d.concat(removed).sort() : data.d;
+          const fields = forward(meta) ? ['o','h','l','c','spot'] : ['o','h','l','c'];
+          if (data.id !== meta.id || !removed.every(d => held.has(d)) ||
+              dates.length !== meta.rows || dates[0] !== meta.first || dates.at(-1) !== meta.last ||
+              (removed.length && new Set(dates).size !== dates.length) ||
+              !fields.every(k => data[k]?.length === data.d.length)) {
             throw new Error('Index and file differ');
+          }
+          // Also guard a cached or pre-rollout response before any forward
+          // enrichment, curve arithmetic, charting, statistics or export.
+          if (held.size && data.d.some(d => held.has(d))) {
+            const keep = data.d.map(d => !held.has(d));
+            for (const f of ['d',...fields]) data[f] = data[f].filter((_,i) => keep[i]);
+            data.rolls = data.rolls.filter(d => !held.has(d));
           }
           if (forward(meta)) {
             if (!window.MacroDeskForwards) await import('./history-forwards.js');
@@ -368,8 +427,8 @@
     const valid = m => m?.rows > 0 && !!m.sha256;
     for (const id of basket) if (!valid(byId.get(id))) basket.delete(id);
     for (const key of files.keys()) {
-      const [id, sha] = key.split('/');
-      if (byId.get(id)?.sha256 !== sha) files.delete(key);
+      const m = byId.get(key.split('/')[0]);
+      if (!m || cacheKey(m) !== key) files.delete(key);
     }
     const regions = [...new Set(index.series.map(m => m.region).filter(Boolean))].sort();
     const filters = index.series.some(forward) ? [...classes, 'Forwards'] : classes;
@@ -515,7 +574,7 @@
         const muted = clocks.get(m.id).deferred;
         const divider = muted && i && !deferred(matches[i-1]) ?
           '<div class="hist-divider">Needs attention</div>' : '';
-        return `${divider}<div class="hist-row" data-muted="${muted}" data-selected="${selected?.meta === m}">
+        return `${divider}<div class="hist-row" data-muted="${muted}" data-selected="${selected?.meta.id === m.id}">
           <button data-open="${id}" ${ok ? '' : 'disabled'} aria-label="${ok ? 'Chart ' : ''}${id}" aria-describedby="hist-clock-${id}">
             <span><strong>${id}</strong> ${forwardTag(m)} ${m.name === m.id ? '' : esc(m.name)}</span>
             <small>${ok ? `since ${esc(m.first.slice(0, 4))} · ${kind(m)}` :
@@ -678,6 +737,25 @@
         ${referenceLink ? `<span>${sourceLink('accuracy', (compared ? 'checked vs ' : 'Reference: ') + referenceLink.name,referenceLink.url)}</span>` : ''}
         ${split ? `<span>${prefix} <span class="hist-period">${esc(m.first)} – ${esc(m.prefix_last)}</span></span>` : ''}`;
     }
+    function reviewDetails(m) {
+      const lines = quarantineRows(m);
+      if (!lines.length) return '';
+      const actions = new Set(eventsFor(m).map(q => q.action));
+      const urls = [m.source_url,m.second_source_url];
+      const links = [];
+      const yahoo = urls.find(url => /^https:\/\/finance\.yahoo\.com\//.test(url));
+      const duka = urls.find(url => /^https:\/\/(?:www\.)?dukascopy\.(com|bank)\//.test(url));
+      if (yahoo && (actions.has('verified_yahoo') || actions.has('verified_cross')))
+        links.push(sourceLink('recovery','Recovery source · Yahoo hourly',yahoo));
+      if (duka && (actions.has('verified_bi5') || actions.has('verified_chart')))
+        links.push(sourceLink('recovery','Recovery source · Dukascopy',duka));
+      return `<details class="hist-meta" data-quarantine>
+        <summary>Quarantine review · ${eventsFor(m).length} records</summary>
+        ${links.join(' · ')}
+        ${actions.has('quarantine') ? '<p>Withheld dates are excluded from tables, charts, calculations and downloads.</p>' : ''}
+        ${lines.map(line => `<p>${esc(line)}</p>`).join('')}
+      </details>`;
+    }
     function checkDetails(m) {
       const clock = clocks.get(m.id) || timing(m);
       const report = clock.checks;
@@ -734,6 +812,7 @@
           ${badge(m)}
           ${provenance(m)}
         </div>
+        ${reviewDetails(m)}
         ${checkDetails(m)}
         ${forward(m) ? `<div class="hist-fwd-note">${forwardTag(m)} <span>Diff. = annualised implied yield differential.</span></div>` : ''}
         ${splice ? `<div class="hist-note">close only before ${esc(splice)}</div>` : ''}
@@ -780,13 +859,15 @@
       try {
         const data = await load(meta);
         if (!alive() || version !== slot) return;
-        selected = {data, meta, ...periodBounds(meta, preset)};
+        const visible = data.d.length && (data.d[0] !== meta.first || data.d.at(-1) !== meta.last)
+          ? {...meta, storedLast:meta.last, first:data.d[0], last:data.d.at(-1)} : meta;
+        selected = {data, meta:visible, ...periodBounds(visible, preset)};
         hits();
         detail();
         const mobile = window.matchMedia('(max-width: 799px)').matches;
         expand(!mobile);
         if (mobile && host.getBoundingClientRect().top < 0) window.scrollTo(0, 0);
-        if (withChart) await chart(selected, version, service);
+        if (withChart && rows.length) await chart(selected, version, service);
       } catch {
         if (!alive() || version !== slot) return;
         selected = null;
@@ -851,5 +932,5 @@
     drawBasket();
     timer = setInterval(freshness, 60000);
   }
-  window.MacroDeskHistory = { render, unmount, clear, timing };
+  window.MacroDeskHistory = { render, unmount, clear, timing, quarantineRows };
 })();
