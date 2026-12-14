@@ -1976,7 +1976,7 @@ a compliance view). Details in `docs/history.md`.
     `pubs_feeds.py`, 24 official feeds, + task prompt; copies in project files `papers_radar/`, keep byte-identical),
     task `trig_01PAx6Ha1ZN3vWhV7SfefUbZ` Mon-Fri 05:40 SGT (up to 8 Exa searches for IMF, NBER, CEPR, Brookings, PIIE,
     OECD, other Feds, RBNZ, MAS, PBoC) writing Drive `papers_scan_latest`; R88 in force 14 Dec; completeness gate
-    requires the "Papers radar:" footer line. Script run 14 Dec 18:22 SGT: 24/24 feeds, 14 items, both 11 Dec notes in
+    requires the "Papers radar:" footer line (Drive copy `1A8V9mCoQaFMphqrzPPhWz0b8tRdcgLPa`, sha256 a7073691..., 14 Dec 18:32 SGT). Codex fixes: seen-file listings present at start never dated; listing dates taken only from the item's own segment. Script run 14 Dec 18:22 SGT: 24/24 feeds, 14 items, both 11 Dec notes in
     the 10-12 Dec window. CHECK Tue 15 Dec: file built about 05:45, both footers print "Papers radar:". Review 11 Jan
     2027.
 
