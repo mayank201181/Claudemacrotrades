@@ -138,6 +138,9 @@ def from_desk(text, today, notes):
 
 
 # ---------------------------------------------------------------- extremes scanner
+SEASONAL = []  # (asset, direction, text) from extremes_latest section B, CLEARS PLACEBO only
+
+
 def from_extremes(text, today, notes):
     out = []
     if text is None:
@@ -190,11 +193,9 @@ def from_extremes(text, today, notes):
         elif section == "B" and len(f) >= 8 and f[-1].upper() == "CLEARS PLACEBO":
             nb += 1
             asset, direc, years, hit, med, p, placebo = f[0], f[1].upper(), f[2], f[3], f[4], f[5], f[6]
-            out.append(lead(
-                id=f"SE-{slug(asset)}-{direc}", source="seasonal window", asset=asset, direction=direc,
-                horizon="20d", **{"from": "pack level at test"},
-                kill="none in file: set at test (a seasonal window alone never raises p, R25)",
-                why=f"next 20 sessions {direc.lower()} in {hit} of years {years}; median {med}; {p}; {placebo}"))
+            # Context, not a lead (14 Dec 2026): a seasonal window never has a catalyst of its own and never raises p
+            # (R25), so ten of them a day only crowded the TESTED lines. It is joined to a lead on the same asset.
+            SEASONAL.append((asset, direc, f"seasonal: {direc.lower()} in {hit} of years {years}, median {med}, {p}, {placebo}"))
         elif section == "C" and len(f) >= 8 and "CROWDED" in f[5].upper():
             nc += 1
             verdict = f[-1].upper()
@@ -210,8 +211,8 @@ def from_extremes(text, today, notes):
     for d in out:
         d["origin"] = today.isoformat()
         d["expires"] = (today + dt.timedelta(days=28)).isoformat()
-    notes.append(f"extremes_latest: built {built}; {na} extreme flags, {nb} placebo-clearing windows, {nc} crowded CFTC lines; "
-                 f"{len(out)} leads (REVERTS/CONTINUES/CLEARS PLACEBO only; THIN and NO EDGE are not leads)")
+    notes.append(f"extremes_latest: built {built}; {na} extreme flags, {nb} placebo-clearing windows (context below, not leads), {nc} crowded CFTC lines; "
+                 f"{len(out)} leads (REVERTS/CONTINUES only; THIN and NO EDGE are not leads)")
     return out
 
 
@@ -330,6 +331,11 @@ def main():
     leads += from_extremes(read(a.extremes), today, notes)
     leads += from_analogs(read(a.analogs), today, notes)
     leads = merge(leads, parse_table(read(a.manual)), parse_table(read(a.prev)), today, notes)
+    for d in leads:
+        for asset, direc, txt in SEASONAL:
+            if asset.lower() == d["asset"].lower():
+                agree = "agrees" if d["direction"].startswith(direc) else "against"
+                d["why"] = clean(f"{d['why']}; {txt} ({agree})")
     leads.sort(key=lambda d: (ORDER.get(d["source"].split("/")[0], 9), d["id"]))
     counts = {}
     for d in leads:
@@ -346,6 +352,13 @@ def main():
     L.append("")
     for d in leads:
         L.append(SEP.join(d[c] or "-" for c in COLS))
+    L.append("")
+    L.append("SEASONAL CONTEXT (extremes_latest windows that clear placebo; not leads, no TESTED line needed; "
+             "quote one in a card's or lead's reason when it agrees or disagrees)")
+    for asset, direc, txt in SEASONAL:
+        L.append(f"- {asset} {direc}: {txt}")
+    if not SEASONAL:
+        L.append("- none")
     L.append("")
     L.append("SOURCES")
     for n in notes:
