@@ -1998,7 +1998,7 @@ a compliance view). Details in `docs/history.md`.
     "Claudemacrotrades" created and published 22:47 SGT (its setup run passed 967 Python and 135 Node tests; internet
     limited to package managers plus 31 public data and paper domains; unrestricted internet was refused by the safety
     check). C01 RUNNING since 22:50 SGT 14 Dec, Persistent, chat https://chatgpt.com/local/6b20022c-87e0-83ec-991a-d4862afca08e ;
-    weekly limit 85% left at start, stop at 55% or 10:50 SGT 15 Dec; Claude checks usage hourly. Uses only the PUBLIC
+    FINISHED 23:31 SGT (41 min, about 1 point of the weekly limit): NO EDGE, 0 PASS over 38,676 pre-registered trials, regime conditioning adds nothing; verified by Claude (lock order from git commits, hashes, no private data; cells not recomputed), project files astra_results/VERIFICATION_C01_14dec2026.md. Draft PR #479 (26 MB of derived tables) kept as a record, not merged. Uses only the PUBLIC
     data branches (no share key: its draft PR lands in this public repo). Daily 10:00 Codex trade-ideas idea waits on C01.
 
 79. **Deep dive: AMFX-style forward-looking analysis from the desk (14 Dec 2026; owner's ask, thread "Make Fable write
