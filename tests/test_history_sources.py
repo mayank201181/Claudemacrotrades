@@ -167,3 +167,25 @@ def test_yahoo_futures_session_closes_at_the_new_york_halt(monkeypatch):
     after = pd.Timestamp(halt) + pd.Timedelta(minutes=10)
     assert [r[0] for r in sources._yahoo_daily("SI=F", days[0], days[1], before)[0]] == ["2026-12-11"]
     assert [r[0] for r in sources._yahoo_daily("SI=F", days[0], days[1], after)[0]] == ["2026-12-11", "2026-12-14"]
+
+
+def test_yahoo_equity_futures_bar_after_the_reopen_is_not_a_close(monkeypatch):
+    zone = "America/New_York"
+    tz = sources.ZoneInfo(zone)
+    days = [date(2026, 12, 11), date(2026, 12, 14)]
+    stamps = [int(sources.datetime.combine(d, sources.time(0, 0), tz).timestamp()) for d in days]
+    reopen = int(sources.datetime.combine(days[1], sources.time(18, 0), tz).timestamp())
+    quote = dict(open=[10, 10], high=[12, 12], low=[9, 9], close=[11, 11], volume=[1, 1])
+    meta = dict(currentTradingPeriod={"regular": {"start": stamps[1], "end": stamps[1] + 86399}},
+                regularMarketTime=reopen + 2400, regularMarketPrice=11)
+    payload = {"meta": meta}
+    monkeypatch.setattr(sources.transport, "get_bytes",
+                        lambda url, **_: _chart("ES=F", zone, stamps, quote, payload["meta"]))
+    now = pd.Timestamp(reopen + 2500, unit="s", tz="UTC")
+    assert [r[0] for r in sources._yahoo_daily("ES=F", days[0], days[1], now)[0]] == ["2026-12-11"]
+    # A settlement bar that no longer tracks the live quote (metals, energy, rates) is kept.
+    payload["meta"] = dict(meta, regularMarketPrice=11.25)
+    assert [r[0] for r in sources._yahoo_daily("ES=F", days[0], days[1], now)[0]] == ["2026-12-11", "2026-12-14"]
+    # Inside the halt hour nothing has traded since 17:00.
+    payload["meta"] = dict(meta, regularMarketTime=reopen - 3660)
+    assert [r[0] for r in sources._yahoo_daily("ES=F", days[0], days[1], now)[0]] == ["2026-12-11", "2026-12-14"]
