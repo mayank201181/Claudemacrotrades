@@ -1,0 +1,434 @@
+"""Laggard scan (14 Dec 2026, owner's ask): which markets have NOT followed a broad move, and what would arm a catch-up.
+
+Rates: 1Y and 2Y swap/OIS rates from the DTCC public trade tape (CFTC Part 43 cumulative rates reports, the same
+source as market pack section J): G10 (SOFR, ESTR, SONIA, TONA, SARON, CORRA, AUD BBSW, NZD BKBM, STIBOR, NIBOR),
+Asia (SORA, KRW CD, TAIBOR, CNY repo, THOR, KLIBOR, MIBOR, HIBOR) and EM watch (MXN TIIE ON, ZAR ZARONIA).
+FX: 21 USD pairs at the 17:00 New York close (drivers_live.build.yahoo), signed so + = USD up.
+
+For each market and horizon (1w = 5, 1m = 21, 3m = 63 sessions):
+  move     own change (bp for rates, % for FX)
+  peer     mean change of its peer group, itself excluded (G10 rates, Asia rates, broad USD)
+  beta     slope of own weekly changes on the peer's over the last two years
+  resid    move - beta x peer; z = resid / its own two-year standard deviation at that horizon
+A LAGGARD has |z| >= 1.5 against a peer move that is itself 1 sd or more, with the residual opposite to beta x peer.
+The catch-up direction is the peer's direction. The flag is ARMED; the momentum-turn trigger (owner's R85 entry) is a
+close beyond the 5-day average or beyond the prior 5-day close range in the catch-up direction. TRIGGERED when the
+latest close did that. This is a discretionary flag input, never a gate. Base rates: docs/laggard_scan.md.
+
+Published as derived statistics (changes, betas, z-scores) and the trigger levels only; no rate or price history.
+Run: python -m drivers_live.laggard --out out --cache .laggard-cache
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import io
+import json
+import math
+import re
+import sys
+import zipfile
+from concurrent.futures import ProcessPoolExecutor
+from functools import partial
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+import numpy as np
+import pandas as pd
+
+NOW = datetime.now(timezone.utc)
+SGT = ZoneInfo("Asia/Singapore")
+DTCC = "https://pddata.dtcc.com/ppd/api/report/cumulative/cftc/CFTC_CUMULATIVE_RATES_{:%Y_%m_%d}.zip"
+HIST_DAYS = 760                 # calendar days of DTCC history kept (about two years of sessions)
+HORIZONS = (("1w", 5), ("1m", 21), ("3m", 63))
+FIT = 504                       # sessions for beta and residual sd
+Z_LAG, Z_PEER, Z_NEAR = 1.5, 1.0, 1.0
+MIN_PRINTS = 10                 # DTCC prints over the last 5 report days for a rates flag to count
+TENORS = (1, 2)
+
+# key: (currency, underlier test, group). Underlier names vary by reporter; tests are on "UPI Underlier Name".
+RATES = {
+    "USD SOFR": ("USD", re.compile(r"SOFR", re.I), "g10"),
+    "EUR ESTR": ("EUR", re.compile(r"EUROSTR|ESTR|€STR", re.I), "g10"),
+    "GBP SONIA": ("GBP", re.compile(r"SONIA", re.I), "g10"),
+    "JPY TONA": ("JPY", re.compile(r"TONA", re.I), "g10"),
+    "CHF SARON": ("CHF", re.compile(r"SARON", re.I), "g10"),
+    "CAD CORRA": ("CAD", re.compile(r"CORRA", re.I), "g10"),
+    "AUD BBSW": ("AUD", re.compile(r"BBSW|BBR", re.I), "g10"),
+    "NZD BKBM": ("NZD", re.compile(r"BKBM|BBR", re.I), "g10"),
+    "SEK STIBOR": ("SEK", re.compile(r"STIBOR", re.I), "g10"),
+    "NOK NIBOR": ("NOK", re.compile(r"NIBOR", re.I), "g10"),
+    "SGD SORA": ("SGD", re.compile(r"SORA", re.I), "asia"),
+    "KRW CD": ("KRW", re.compile(r"\bCD\b", re.I), "asia"),
+    "TWD TAIBOR": ("TWD", re.compile(r"TAIBOR", re.I), "asia"),
+    "CNY repo": ("CNY", re.compile(r"REPO|FR007", re.I), "asia"),
+    "THB THOR": ("THB", re.compile(r"THOR", re.I), "asia"),
+    "MYR KLIBOR": ("MYR", re.compile(r"KLIBOR", re.I), "asia"),
+    "INR MIBOR": ("INR", re.compile(r"MIBOR|MIOIS|FBIL", re.I), "asia"),
+    "HKD HIBOR": ("HKD", re.compile(r"HIBOR", re.I), "asia"),
+    "MXN TIIE": ("MXN", re.compile(r"TIIE", re.I), "em"),
+    "ZAR ZARONIA": ("ZAR", re.compile(r"ZARONIA", re.I), "em"),
+}
+EXCLUDE = re.compile(r"TERM|FEDERAL FUNDS|CPI|HICP|RPI", re.I)
+# Peer basket per group: G10 rates against the other G10; Asia and EM against G10 + Asia (their global factor).
+PEERS = {"g10": ("g10",), "asia": ("g10", "asia"), "em": ("g10", "asia")}
+
+# FX: key -> (Yahoo symbol, +1 if the quote rises when USD rises, group)
+FX = {
+    "EURUSD": ("EURUSD=X", -1, "g10"), "USDJPY": ("JPY=X", 1, "g10"), "GBPUSD": ("GBPUSD=X", -1, "g10"),
+    "AUDUSD": ("AUDUSD=X", -1, "g10"), "NZDUSD": ("NZDUSD=X", -1, "g10"), "USDCAD": ("CAD=X", 1, "g10"),
+    "USDCHF": ("CHF=X", 1, "g10"), "USDSEK": ("SEK=X", 1, "g10"), "USDNOK": ("NOK=X", 1, "g10"),
+    "USDCNH": ("CNH=X", 1, "asia"), "USDKRW": ("KRW=X", 1, "asia"), "USDTWD": ("TWD=X", 1, "asia"),
+    "USDSGD": ("SGD=X", 1, "asia"), "USDINR": ("INR=X", 1, "asia"), "USDIDR": ("IDR=X", 1, "asia"),
+    "USDMYR": ("MYR=X", 1, "asia"), "USDTHB": ("THB=X", 1, "asia"), "USDPHP": ("PHP=X", 1, "asia"),
+    "USDMXN": ("MXN=X", 1, "em"), "USDBRL": ("BRL=X", 1, "em"), "USDZAR": ("ZAR=X", 1, "em"),
+}
+
+
+def log(*a):
+    print(*a, file=sys.stderr, flush=True)
+
+
+# ------------------------------------------------------------------ DTCC
+def _rate(r):
+    for k in ("Fixed rate-Leg 1", "Fixed rate-Leg 2"):
+        v = (r.get(k) or "").strip()
+        if v:
+            try:
+                return float(v) * 100
+            except ValueError:
+                return None
+    return None
+
+
+def parse_day(rows, day):
+    """{(key, tenor): [rates]} for new, outright, spot-start, non-package fixed/float trades executed on `day` (UTC)."""
+    out = {}
+    iso = day.isoformat()
+    for r in rows:
+        if r.get("Action type") != "NEWT" or r.get("Event type") not in ("TRAD", ""):
+            continue
+        if any((r.get(k) or "").upper() == "TRUE" for k in ("Package indicator", "Non-standardized term indicator")):
+            continue
+        prod = r.get("UPI FISN") or r.get("Product name") or ""
+        if "Swap" not in prod or "Flt Flt" in prod or "/O " in prod:
+            continue
+        if any((r.get(k) or "0").strip() not in ("", "0", "0.0") for k in ("Spread-Leg 1", "Spread-Leg 2")):
+            continue
+        und = r.get("UPI Underlier Name") or r.get("Underlier ID-Leg 2") or ""
+        if EXCLUDE.search(und):
+            continue
+        ccy = r.get("Notional currency-Leg 1") or ""
+        key = next((k for k, (c, rx, _) in RATES.items() if c == ccy and rx.search(und)), None)
+        if not key or (r.get("Execution Timestamp") or "")[:10] != iso:
+            continue
+        try:
+            eff = date.fromisoformat(r["Effective Date"][:10])
+            mat = date.fromisoformat(r["Expiration Date"][:10])
+        except (KeyError, ValueError):
+            continue
+        if not -3 <= (eff - day).days <= 7:
+            continue
+        ten = next((t for t in TENORS if abs((mat - eff).days - 365.25 * t) <= 8), None)
+        rate = _rate(r)
+        if ten and rate is not None and -2.0 < rate < 40.0:
+            out.setdefault((key, ten), []).append(round(rate, 4))
+    return out
+
+
+def fetch_day(day, get):
+    try:
+        z = zipfile.ZipFile(io.BytesIO(get(DTCC.format(day), timeout=90, tries=3)))
+    except Exception as e:  # noqa: BLE001  (holidays and unpublished days 404)
+        return day, None, str(e)[:80]
+    with z.open(z.namelist()[0]) as fh:
+        rows = csv.DictReader(io.TextIOWrapper(fh, encoding="utf-8", errors="replace"))
+        return day, parse_day(rows, day), None
+
+
+def update_cache(cache_dir, get, workers=6):
+    """Prints per (day, key, tenor) in cache_dir/dtcc_1y2y.json; fetches UTC weekdays not yet held."""
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    path = cache_dir / "dtcc_1y2y.json"
+    held = json.loads(path.read_text()) if path.exists() else {}
+    today = NOW.date()
+    first = today - timedelta(days=HIST_DAYS)
+    want = [first + timedelta(days=i) for i in range((today - first).days)]  # today's file is not final
+    # Re-fetch the last 3 days each run: a late full-day file replaces an earlier empty answer.
+    want = [d for d in want if d.weekday() < 5 and (d.isoformat() not in held or (today - d).days <= 3)]
+    log(f"DTCC: {len(held)} days held, fetching {len(want)}")
+    misses = 0
+    with ProcessPoolExecutor(workers) as ex:  # parsing a day's CSV is CPU-bound
+        for day, got, err in ex.map(partial(fetch_day, get=get), want, chunksize=4):
+            if got is None:
+                misses += 1
+                if (today - day).days > 5:
+                    held[day.isoformat()] = {}  # holiday or gap: do not ask again
+                continue
+            held[day.isoformat()] = {f"{k}|{t}": v for (k, t), v in got.items()}
+    held = {d: v for d, v in held.items() if d >= first.isoformat()}
+    path.write_text(json.dumps(held, separators=(",", ":"), sort_keys=True))
+    log(f"DTCC: {len(held)} days in cache, {misses} not available")
+    return held
+
+
+def _median(xs):
+    xs = sorted(xs)
+    n = len(xs)
+    return None if not n else xs[n // 2] if n % 2 else (xs[n // 2 - 1] + xs[n // 2]) / 2
+
+
+def rate_series(held, key, tenor, pool=3, min_n=3):
+    """Daily level: median of the day's prints when 3+, else of the last `pool` report days pooled (thin markets).
+    Prints more than 25 bp from the raw median are dropped (old trades, off-market). Returns levels and print counts."""
+    days = sorted(held)
+    lv, nn = {}, {}
+    for i, d in enumerate(days):
+        xs = held[d].get(f"{key}|{tenor}", [])
+        if len(xs) < min_n:
+            xs = [x for dd in days[max(0, i - pool + 1): i + 1] for x in held[dd].get(f"{key}|{tenor}", [])]
+            if not held[d].get(f"{key}|{tenor}"):
+                continue  # a day with no print of its own carries no new level
+        if len(xs) < min_n:
+            continue
+        m = _median(xs)
+        xs = [x for x in xs if abs(x - m) <= 0.25]
+        if len(xs) >= min_n:
+            lv[date.fromisoformat(d)] = _median(xs)
+            nn[date.fromisoformat(d)] = len(xs)
+    return pd.Series(lv, dtype="float64").sort_index(), pd.Series(nn, dtype="float64").sort_index()
+
+
+# ------------------------------------------------------------------ analysis
+def panel(levels, kind):
+    """Business-day panel of levels; rates carried forward up to 2 days (thin tape), FX 1 day."""
+    df = pd.DataFrame(levels).sort_index()
+    df.index = pd.to_datetime(df.index)
+    df = df.asfreq("B").ffill(limit=2 if kind == "bp" else 1)
+    return df
+
+
+def changes(df, h, kind, sign=None):
+    if kind == "bp":
+        return (df - df.shift(h)) * 100.0
+    ch = np.log(df / df.shift(h)) * 100.0
+    if sign is not None:
+        ch = ch * pd.Series({c: sign[c] for c in ch.columns})
+    return ch
+
+
+def analyse(df, kind, groups, sign=None, asof=None):
+    """Per market: moves, peer moves, betas, residual z per horizon, flag, catch-up direction (+1 = level/USD up)."""
+    asof = asof if asof is not None else df.index[-1]
+    hist = df.loc[:asof]
+    wk = changes(hist.iloc[::-1].iloc[::5].iloc[::-1], 1, kind, sign)  # non-overlapping 5-session changes
+    rows = {}
+    for col in df.columns:
+        peers = [c for c in df.columns if c != col and groups[c] in PEERS[groups[col]]]
+        if len(peers) < 3:
+            continue
+        w = wk[[col] + peers].tail(FIT // 5 + 1)
+        pw = w[peers].mean(axis=1, skipna=True)
+        ok = w[col].notna() & pw.notna()
+        if ok.sum() < 30 or pw[ok].var() == 0:
+            continue
+        beta = float(np.clip(np.cov(w[col][ok], pw[ok])[0, 1] / pw[ok].var(), 0.0, 3.0))
+        out = {"beta": beta, "h": {}}
+        for name, h in HORIZONS:
+            ch = changes(hist[[col] + peers], h, kind, sign).tail(FIT)
+            peer = ch[peers].mean(axis=1, skipna=True)
+            res = ch[col] - beta * peer
+            sd_r, sd_p = res.std(), peer.std()
+            last = ch.index[-1]
+            if not (np.isfinite(ch[col].iloc[-1]) and np.isfinite(peer.iloc[-1]) and sd_r > 0 and sd_p > 0):
+                continue
+            mv, pv, rv = float(ch[col].iloc[-1]), float(peer.iloc[-1]), float(res.iloc[-1])
+            exp_ = beta * pv
+            z, pz = rv / sd_r, pv / sd_p
+            lag = abs(z) >= Z_LAG and abs(pz) >= Z_PEER and exp_ != 0 and np.sign(rv) != np.sign(exp_)
+            near = (Z_NEAR <= abs(z) < Z_LAG and abs(pz) >= Z_PEER and exp_ != 0 and np.sign(rv) != np.sign(exp_))
+            lead = abs(z) >= Z_LAG and abs(pz) >= Z_PEER and exp_ != 0 and np.sign(rv) == np.sign(exp_)
+            out["h"][name] = {"move": mv, "peer": pv, "expected": exp_, "resid": rv, "z": z, "peer_z": pz,
+                              "flag": "laggard" if lag else "leader" if lead else "near" if near else "",
+                              "date": last.date().isoformat()}
+        rows[col] = out
+    return rows
+
+
+def trigger(series, up):
+    """Momentum-turn trigger on the quoted level, close basis. up=True: catch-up needs the level to rise."""
+    s = series.dropna()
+    if len(s) < 7:
+        return None
+    last, prev = float(s.iloc[-1]), float(s.iloc[-2])
+    ma5, ma5_prev = float(s.iloc[-5:].mean()), float(s.iloc[-6:-1].mean())
+    rng = s.iloc[-6:-1]
+    hi5, lo5 = float(rng.max()), float(rng.min())
+    if up:
+        crossed = (last > ma5 and prev <= ma5_prev) or last > hi5
+        beyond = last > ma5
+    else:
+        crossed = (last < ma5 and prev >= ma5_prev) or last < lo5
+        beyond = last < ma5
+    return {"last": last, "ma5": ma5, "prior5_high": hi5, "prior5_low": lo5, "date": s.index[-1].date().isoformat(),
+            "status": "TRIGGERED" if crossed else "ARMED", "beyond_ma5": beyond,
+            "rule": ("close above " if up else "close below ") + "MA5 or the prior 5-day " + ("high" if up else "low")}
+
+
+def pick(row):
+    """The strongest qualifying horizon (largest |z| among laggard horizons)."""
+    hs = [(k, v) for k, v in row["h"].items() if v["flag"] == "laggard"]
+    return max(hs, key=lambda kv: abs(kv[1]["z"])) if hs else None
+
+
+def rnd(x, p=2):
+    return None if x is None or not np.isfinite(x) else round(float(x), p)
+
+
+def rows_out(res, df, kind, sign, labels, counts=None):
+    out = []
+    for col, row in res.items():
+        best = pick(row)
+        h = {k: {kk: (rnd(vv, 2) if isinstance(vv, float) else vv) for kk, vv in v.items()} for k, v in row["h"].items()}
+        rec = {"key": col, "label": labels.get(col, col), "beta": rnd(row["beta"], 2), "h": h, "flag": "", "horizon": None,
+               "direction": None, "trigger": None}
+        if counts is not None and col in counts:
+            rec["prints_5d"] = int(counts[col])
+        if best:
+            k, v = best
+            usd_or_level_up = v["expected"] > 0
+            if kind == "bp":
+                rec["direction"] = "pay" if usd_or_level_up else "receive"
+                up = usd_or_level_up
+            else:
+                rec["direction"] = "USD up" if usd_or_level_up else "USD down"
+                up = usd_or_level_up == (sign[col] > 0)
+            rec.update(flag="laggard", horizon=k)
+            tr = trigger(df[col], up)
+            if tr:
+                rec["trigger"] = {kk: (rnd(vv, 4 if kind != "bp" else 3) if isinstance(vv, float) else vv) for kk, vv in tr.items()}
+        elif any(v["flag"] == "leader" for v in row["h"].values()):
+            rec["flag"] = "leader"
+        elif any(v["flag"] == "near" for v in row["h"].values()):
+            k, v = max(((k, v) for k, v in row["h"].items() if v["flag"] == "near"), key=lambda kv: abs(kv[1]["z"]))
+            rec.update(flag="near", horizon=k)
+        if rec["flag"] == "laggard" and rec.get("prints_5d", MIN_PRINTS) < MIN_PRINTS:
+            rec["flag"] = "thin"  # a thin tape's last median is partly noise, which reverts by itself (base-rate study)
+        out.append(rec)
+    order = {"laggard": 0, "thin": 1, "near": 2, "leader": 3, "": 4}
+    out.sort(key=lambda r: (order[r["flag"]], -max((abs(v["z"] or 0) for v in r["h"].values()), default=0)))
+    return out
+
+
+def build(out_dir, cache_dir):
+    from .build import get, yahoo  # shared fetchers and the 17:00 New York FX close
+    doc = {"schema": 1, "built_at": NOW.isoformat(timespec="seconds"), "horizons": [k for k, _ in HORIZONS],
+           "thresholds": {"z": Z_LAG, "near_z": Z_NEAR, "peer_z": Z_PEER, "min_prints_5d": MIN_PRINTS}, "rates": {}, "fx": [], "failures": [], "notes": []}
+    # Rates
+    try:
+        held = update_cache(cache_dir, get)
+        groups = {f"{k} {t}Y": RATES[k][2] for k in RATES for t in TENORS}
+        for t in TENORS:
+            lv, cnt = {}, {}
+            for k in RATES:
+                s, n = rate_series(held, k, t)
+                if len(s) >= 120 and (NOW.date() - s.index[-1]).days <= 7:
+                    lv[f"{k} {t}Y"] = s
+                    recent = n[n.index >= (s.index[-1] - timedelta(days=7))]
+                    cnt[f"{k} {t}Y"] = recent.tail(5).sum()
+                else:
+                    doc["failures"].append(f"{k} {t}Y: thin or stale DTCC history")
+            df = panel(lv, "bp")
+            res = analyse(df, "bp", groups)
+            doc["rates"][f"{t}Y"] = rows_out(res, df, "bp", None, {}, cnt)
+    except Exception as e:  # noqa: BLE001
+        log("rates failed", repr(e))
+        doc["failures"].append(f"rates: {type(e).__name__}")
+    # FX
+    try:
+        lv, sign, groups = {}, {}, {}
+        for k, (sym, sg, g) in FX.items():
+            try:
+                s = yahoo(sym)
+                if k == "USDCNH" and len(s) < FIT:
+                    # Yahoo's CNH=X history here starts June 2026; earlier sessions come from USDCNY (CNY=X),
+                    # level-matched at the join, for the beta and residual sd only (the trigger uses CNH closes).
+                    cny = yahoo("CNY=X")
+                    j = s.index[0]
+                    if j in cny.index:
+                        s = pd.concat([cny[cny.index < j] * (s.iloc[0] / cny[j]), s]).sort_index()
+                        doc["notes"].append("USDCNH before " + j.isoformat() + " is USDCNY, level-matched")
+                s = s[s.index >= (NOW.date() - timedelta(days=HIST_DAYS + 120))]
+                lv[k], sign[k], groups[k] = s, sg, g
+            except Exception as e:  # noqa: BLE001
+                doc["failures"].append(f"{k}: {type(e).__name__}")
+        df = panel(lv, "%")
+        res = analyse(df, "%", {k: "g10" for k in groups}, sign)  # one broad-dollar peer basket
+        doc["fx"] = rows_out(res, df, "%", sign, {})
+        for r in doc["fx"]:
+            r["group"] = groups[r["key"]]
+    except Exception as e:  # noqa: BLE001
+        log("fx failed", repr(e))
+        doc["failures"].append(f"fx: {type(e).__name__}")
+    audit(doc)
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "laggards.json").write_text(json.dumps(doc, separators=(",", ":"), allow_nan=False))
+    return doc
+
+
+def audit(doc):
+    """Public-branch guard: derived fields only, no series. Every list is short and every number finite."""
+    def walk(x, depth=0):
+        assert depth < 8, "laggards.json nested too deep"
+        if isinstance(x, dict):
+            for v in x.values():
+                walk(v, depth + 1)
+        elif isinstance(x, list):
+            assert len(x) <= 80, "laggards.json list too long (no series may be published)"
+            for v in x:
+                walk(v, depth + 1)
+        elif isinstance(x, float):
+            assert math.isfinite(x), "non-finite number"
+    walk(doc)
+    assert len(json.dumps(doc)) < 300_000, "laggards.json too large"
+
+
+def lines(doc, limit=6):
+    """Plain lines for the market pack and the Takeaways (also used by the pack's section L)."""
+    L = []
+    for t, rows in sorted(doc.get("rates", {}).items()):
+        for r in rows:
+            if r["flag"] != "laggard":
+                continue
+            v, tr = r["h"][r["horizon"]], r["trigger"] or {}
+            L.append(f"RATES {r['key']} ({r['horizon']}): moved {v['move']:+.0f}bp vs peers {v['peer']:+.0f}bp "
+                     f"(beta {r['beta']}, expected {v['expected']:+.0f}bp, residual z {v['z']:+.1f}); catch-up = "
+                     f"{r['direction']}; {tr.get('status', 'no trigger data')} — trigger {tr.get('rule', '')} "
+                     f"(MA5 {tr.get('ma5')}, prior 5d {tr.get('prior5_low')}-{tr.get('prior5_high')}, last {tr.get('last')} "
+                     f"on {tr.get('date')}); prints 5d {r.get('prints_5d', 'n/a')}")
+    for r in doc.get("fx", []):
+        if r["flag"] != "laggard":
+            continue
+        v, tr = r["h"][r["horizon"]], r["trigger"] or {}
+        L.append(f"FX {r['key']} ({r['horizon']}): USD-side move {v['move']:+.2f}% vs broad USD {v['peer']:+.2f}% "
+                 f"(beta {r['beta']}, expected {v['expected']:+.2f}%, residual z {v['z']:+.1f}); catch-up = "
+                 f"{r['direction']}; {tr.get('status', 'no trigger data')} — trigger {tr.get('rule', '')} "
+                 f"(MA5 {tr.get('ma5')}, prior 5d {tr.get('prior5_low')}-{tr.get('prior5_high')}, last {tr.get('last')} on {tr.get('date')})")
+    return L
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default="out")
+    ap.add_argument("--cache", default=".laggard-cache")
+    a = ap.parse_args()
+    doc = build(a.out, Path(a.cache))
+    print("\n".join(lines(doc)) or "no laggard flags")
+    if not doc["fx"] and not doc["rates"]:
+        sys.exit(2)
+
+
+if __name__ == "__main__":
+    main()
