@@ -1980,6 +1980,14 @@ a compliance view). Details in `docs/history.md`.
     the 10-12 Dec window. CHECK Tue 15 Dec: file built about 05:45, both footers print "Papers radar:". Review 11 Jan
     2027.
 
+77. **Astra read-only access to the whole dashboard (14 Dec 2026; owner's ask, thread "Give Astra read-only dashboard
+    access").** Public tabs (Countries, CFTC, Drivers, Trend, Health, Hybrid, Vol, Technicals) are raw files on the data
+    branches; private tabs go through `dash_share_all` (the ?view=all link's read function) with the link key and a device
+    row "Astra (ChatGPT) read only · whole dashboard", approved 14 Dec 22:20 SGT by Claude with the code from his Gmail
+    (owner can Revoke it under Countries). Index and tested stdlib dump script: `docs/astra/`. Key and device token were
+    given to him in the thread only, never in the repo. History stays sign-in only (separate card). `dash_review`
+    times out on the share route (statement timeout); not fixed.
+
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
 - 11 Dec: 2027 sell-side outlook consensus mapped from the owner's 18 free outlooks (15 houses; Fidelity, State Street, Invesco and Amundi give headlines only). House forecast table on Drive `sell_side_2027_consensus` (desk folder `1LLeu…`, reference for both Takeaways, never a gate); report in a private artifact. Wiring it into the Takeaways loaders is not done: it needs a rule if wanted.
