@@ -77,7 +77,7 @@ then weekly, monthly, one-shots, and switched-off tasks last.
 | Daily Macro Takeaways [Fable 5.2] — spec v1 | `trig_017iUMxgjqf6dxQzZ5GQzXCm` | 06:50 daily | claude-fable-5-2 | fresh | on | loader for Drive `fable_mt_spec_v1`; primary book |
 | Daily Macro Takeaways [Opus 5.5] — spec v1 | `trig_01CWYwDisnMpHgVryxcx8ZDy` | 07:03 daily | claude-opus-5-5 | fresh | on | loader for Drive `opus_mt_spec_v1`; second book |
 | Fable MT watchdog 09:02 | `trig_01En26Xiwep91rAGjtWF68d2` | 09:02 daily since 14 Dec (07:50 until 13 Dec; moved because R83 lets the run work to 09:00; its prompt can only be edited from its own thread and still names 07:45) | not set | thread | on | refires a dead Fable run, Fable only; reports a missing Opus edition |
-| Takeaways completeness backstop | `trig_01G76WS8Qcy4rG71XDzXMo1C` | 09:12 daily (first real run Tue 15 Dec) | not set | fresh | on | runs `scripts/fable_gate/completeness_check.py` (project copy `fable_gate/`) on both editions; on FAIL fires a same-morning complete edition once; log `fable_gate/backstop_log.tsv`; posts only if the complete edition still fails |
+| Takeaways completeness backstop | `trig_01UCRtdjq2eqKfoeB8kC84vn` | 09:12 daily (first real run Tue 15 Dec) | not set | fresh | on | runs `scripts/fable_gate/completeness_check.py` (project copy `fable_gate/`) on both editions; on FAIL fires a same-morning complete edition once; log `fable_gate/backstop_log.tsv`; posts only if the complete edition still fails |
 | Schedule watchdog | `trig_011jGxSWWpUUnmSYZm8oH2uw` | 07:43, 12:43, 23:43 daily | claude-opus-5-5 | fresh | on | never listed here before 9 Dec |
 | Schedule watchdog — backstop | `trig_01JU2w4qen7ADTgy7ivJpTYs` | 18:47 daily | claude-opus-5-5 | fresh | on | never listed here before 9 Dec |
 | Macro Desk scorer | `trig_01BbvwRoPCZtxzMeZfuqmUFX` | 09:57 daily | claude-sonnet-5-5 | fresh | on | stance calls and `dash.refresh_scores()` |
@@ -1902,14 +1902,14 @@ a compliance view). Details in `docs/history.md`.
     `scripts/fable_gate/completeness_check.py` (sections, one footer line per rule input, no skip without a named
     outage; tests `test_completeness_check.py`, 12 pass; it fails the 14 Dec Fable on 13 points and the Opus on 24);
     Drive copy `fable_completeness_check.py` in folder `1LLeu…` (both runs download it), project copy `fable_gate/`;
-    backstop task `trig_01G76WS8Qcy4rG71XDzXMo1C` at 09:12 SGT; watchdog moved to 09:02. Same-morning complete editions
+    backstop task `trig_01UCRtdjq2eqKfoeB8kC84vn` at 09:12 SGT; watchdog moved to 09:02. Same-morning complete editions
     of both books fired 08:10 and 08:18 SGT on 14 Dec. Keep the Drive, project and repo copies of the checker
     identical. Check Tue 15 Dec: both editions carry "Completeness:" with gate PASS, land by 09:00, backstop log row.
     14 Dec result: Opus complete edition 08:35 SGT, gate PASS; Fable complete edition 08:40 SGT, every step done except
     late inbox mail after the 06:02 sweep (three newsletters; caught by the gate) plus the R83 footer line it could not
     know. Gate fix PR #446 (Codex clear, merged): footer labels may carry the spec step number ("Completeness sweep
     2.2:"), a skip word is judged on its whole clause; 15 tests pass; Drive copy `1_I28qcy0yYEcaj8Gu52ZMOrHs5YaF4Od`
-    (sha256 167501f8...), project and repo copies identical. Backstop switched on after the 14 Dec 09:12 slot.
+    (sha256 167501f8...), project and repo copies identical. Backstop recreated as `trig_01UCRtdjq2eqKfoeB8kC84vn` (a disabled routine cannot be switched on from a thread), first run Tue 15 Dec 09:12 SGT; old task deleted.
 73. **Judgment trading: why Fable carded nothing for ten days, and R85 (14 Dec 2026; owner's ask, thread "Explain why
    Fable books so few trades"; his "you decide how you want to go ahead" 08:46 SGT).** Diagnosis: the EV gate is not
    tight (EV > 0 just means p above p0 = stop/(stop+target)); Fable states p by habit at 35-45%, at or below the no-edge
