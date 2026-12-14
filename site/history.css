@@ -196,3 +196,11 @@
 @media (min-width:900px) {
   .hist-report-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
+
+.hist-verdicts { padding-bottom: 8px; margin-bottom: 12px; border-bottom: 1px solid var(--line); }
+.hist-verdicts button { margin: 8px 0; }
+.hist-verdicts :is(small,td) { overflow-wrap: anywhere; }
+.hist-verdicts small { display: block; }
+.hist-verdicts [data-evidence] :is(th,td) { white-space: normal; text-align: left; }
+.hist-verdicts [data-evidence] tr > :first-child { max-width: 32vw; }
+.hist-checks details summary { font-size: var(--tiny); }

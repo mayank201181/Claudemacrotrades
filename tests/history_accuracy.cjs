@@ -276,3 +276,118 @@ test('FX CSV has both cut distributions for every pair and needs only the signed
   assert.equal($('[data-tab=history]').textContent,'History');
   assert.deepEqual(requests,[null]);
 });
+
+const finding=(check,verdict,reason,...dates)=>({check,verdict,reason,dates:dates.map(day)});
+function reviewed(id,groups,extra={}) {
+  const checks={};
+  for(const g of groups) {
+    const isFixed=g.verdict==='FIXED';
+    if (!checks[g.check] || !isFixed)
+      checks[g.check]=isFixed ? sample() : sample('fail',{date:g.dates[0],reason:'close_mismatch'});
+  }
+  return {...row(id,audit(checks,{verdicts:{since:day(3),groups}})),...extra};
+}
+const reviewReport={window:'append',counts:{},recent:{},fx:[],recent_fx:[]};
+
+test('Only unresolved findings defer a ticker. Recent and older filters, alerts and exports agree',async t=>{
+  const current=reviewed('CLEAR',[finding('secondary','EXPLAINED','fx_roll',3)],{status:'mismatch'});
+  const fixed=reviewed('REPAIRED',[finding('integrity','FIXED','verified_repair',1)]);
+  const old=reviewed('OLD',[finding('jumps','UNRESOLVED','unconfirmed_move',1,2)]);
+  const both=reviewed('BOTH',[
+    finding('secondary','EXPLAINED','fx_roll',2),
+    finding('secondary','UNRESOLVED','fx_stale_primary',3,4),
+    finding('fx_triangle_close','UNRESOLVED','fx_direct',1),
+  ]);
+  const late=reviewed('LATE',[finding('secondary','EXPLAINED','fx_roll',1)],{raw_lag:1});
+  const {$,w,filter,open,ids}=await setup(t,[old,both,current,fixed,late],reviewReport);
+  assert.deepEqual(ids(),['CLEAR','REPAIRED','BOTH','OLD','LATE']);
+  assert.equal($('[data-open=CLEAR] .hist-banner'),null);
+  assert.equal($('[data-open=REPAIRED] .hist-banner'),null);
+  assert.doesNotMatch($('[data-open=CLEAR]').textContent,/mismatch/i);
+  assert.match($('[data-open=LATE] .hist-banner').textContent,/stale/);
+  assert.match($('[data-accuracy]').textContent,/1 series in the last 20 sessions · 2 in older history/);
+  assert.doesNotMatch($('[data-accuracy]').textContent,/explained|fixed/i);
+  assert.equal($('[data-tab=history]').outerHTML,'<button data-tab="history">History</button>');
+  filter('attention'); assert.deepEqual(ids(),['BOTH','OLD','LATE']);
+  filter('accuracy'); assert.deepEqual(ids(),['BOTH','OLD']);
+  filter('accuracy_older'); assert.deepEqual(ids(),['OLD','BOTH']);
+  assert.match($('.hist-divider').textContent,/older history/);
+  filter('accuracy_recent'); assert.deepEqual(ids(),['BOTH']);
+  const banner=$('.hist-row .hist-banner').textContent;
+  assert.match(banner,/Unresolved.*Last 20 sessions.*Second source comparison.*Older history.*FX closing triangle/);
+  assert.ok(banner.includes(day(4)) && banner.includes(day(1)));
+  assert.ok(!banner.includes(day(2)));
+  await open(both.id,true);
+  assert.equal($('.hist-caption .hist-banner').textContent,banner);
+  assert.equal($('.history-chart .hist-banner').textContent,banner);
+  assert.match($('.hist-checks').textContent,/EXPLAINED.*Second source comparison.*New York roll/);
+  assert.match($('.hist-checks').textContent,/UNRESOLVED.*primary FX quote may be stale/);
+  const {csvFile,workbook}=w.MacroDeskHistoryExport;
+  assert.ok((await csvFile(item(both)).text()).includes(banner));
+  assert.ok((await workbook([item(both)]).text()).includes(banner));
+  w.MacroDeskHistoryChart.close();
+});
+
+test('Private verdict report counts distinct series by severity and downloads only the unresolved dates',async t=>{
+  const both=reviewed('SEVERAL',[
+    finding('secondary','UNRESOLVED','fx_stale_primary',1,3,4),
+    finding('secondary','FIXED','verified_restore',2),
+    finding('secondary','EXPLAINED','fx_roll',5),
+    finding('jumps','UNRESOLVED','unconfirmed_move',1),
+  ]);
+  const resolved=reviewed('TWO',[
+    finding('secondary','EXPLAINED','fx_roll',2,3,4),
+    finding('secondary','FIXED','verified_restore',1),
+  ]);
+  const fixed=reviewed('FIXED',[finding('secondary','FIXED','verified_restore',3)]);
+  const {$,w,requests}=await setup(t,[both,resolved,fixed],reviewReport);
+  let file, filename;
+  w.URL.createObjectURL=blob=>{file=blob;return 'blob:local';};
+  w.HTMLAnchorElement.prototype.click=function(){filename=this.download;};
+  const panel=$('.hist-report');
+  assert.equal($('[data-verdicts]'),null);
+  panel.open=true;
+  panel.ontoggle();
+  const picker=$('[aria-label="Verdict window"]');
+  const numbers=()=>{
+    const row=Array.from($('[data-verdicts] tbody').rows).find(r=>r.textContent.includes('Second source'));
+    return Array.from(row.cells).slice(1).map(c=>c.textContent);
+  };
+  assert.deepEqual(numbers(),['1','1','1']);
+  const ev=$('.hist-evidence');
+  ev.open=true; ev.ontoggle();
+  assert.match($('[data-evidence]').textContent,/SEVERAL.*Official.*Alternate.*UNRESOLVED/s);
+  picker.value='older'; picker.onchange();
+  assert.deepEqual(numbers(),['0','1','1']);
+  picker.value='full'; picker.onchange();
+  assert.deepEqual(numbers(),['0','2','1']);
+  $('[data-unresolved]').click();
+  assert.equal(filename,'History_unresolved_'+day(5)+'.csv');
+  const lines=(await file.text()).split('\r\n');
+  assert.equal(lines[0],'"id","check","date"');
+  assert.deepEqual(lines.slice(1),[
+    ...[1,3,4].map(n=>'"SEVERAL","secondary","'+day(n)+'"'),
+    '"SEVERAL","jumps","'+day(1)+'"'].sort());
+  assert.deepEqual(requests,[null]);
+});
+
+test('Review with an unknown session boundary does not fabricate a recent finding',async t=>{
+  const missing=reviewed('UNKNOWN',[finding('coverage','UNRESOLVED','evidence_missing',1)]);
+  missing.accuracy.verdicts.since='';
+  const {$,open}=await setup(t,[missing],reviewReport);
+  assert.match($('[data-accuracy]').textContent,/0 series in the last 20 sessions · 1 in older history/);
+  await open(missing.id);
+  assert.match($('.hist-checks').textContent,/Session boundary unavailable/);
+});
+
+
+test('Reviewed checks preserve pass and skip counts without an alarm',async t=>{
+  const clear=row('CLEAN',audit({...pass,fx_inputs:sample('skip',{n:0})},
+    {verdicts:{since:day(3),groups:[]}}));
+  const {$,open,filter,ids}=await setup(t,[clear],reviewReport);
+  await open(clear.id);
+  assert.equal($('.hist-checks summary').textContent,'Checks: 6 of 6 passed · 1 skipped');
+  assert.equal($('.hist-banner'),null);
+  assert.equal($('[data-accuracy].warn'),null);
+  filter('attention'); assert.deepEqual(ids(),[]);
+});

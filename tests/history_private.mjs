@@ -256,6 +256,13 @@ test('old and new index clocks are validated independently and counts must agree
   check(empty,{total_bytes:0});
   check({...empty,status:'below_depth'},{total_bytes:0});
   check({...daily,id:'NZON',status:'blocked'},{...late,failed_count:1});
+  for (const [id,symbol] of [['SET','^SET.BK'],['FTXIN9','XIN9.FGI']]) {
+    const one = {...daily,id,symbol,rows:1,first:row.last,splice:'',asset_class:'Equities',unit:'price',
+      status:'below_depth',source:'Yahoo Finance'};
+    check(one,late);
+    for (const bad of [{id:'OTHER'},{rows:2},{source:'OTHER'},{symbol:'OTHER'},{first:'2000-01-01'}])
+      assert.throws(() => check({...one,...bad},late),InvalidHistory);
+  }
   for (const edit of [{...daily,allowances:[]},{...daily,allowances:[-1]},
     {...daily,allowances:[1.5]}, {...daily,raw_lag:'2'}, {...daily,raw_lag:null},
     {...daily,unexpected:[1]}, {...daily,normal_lag:3}, {...daily,cadence:'other'},

@@ -178,7 +178,10 @@ function validateClock(item) {
     return;
   }
   check(statusCodes.includes(status) || (status === 'blocked' && item.id === 'NZON')
-    || (cadence === 'print' && (status === 'below_depth' || (status === 'no_prints' && !item.rows))));
+    || (cadence === 'print' && (status === 'below_depth' || (status === 'no_prints' && !item.rows)))
+    || (status === 'below_depth' && cadence === 'daily' && item.rows === 1 && item.first === item.last
+      && source === 'Yahoo Finance' && item.asset_class === 'Equities' && item.unit === 'price'
+      && ((item.id === 'SET' && item.symbol === '^SET.BK') || (item.id === 'FTXIN9' && item.symbol === 'XIN9.FGI'))));
 }
 export function validateIndex(bytes) {
   const doc = unpack(bytes);
