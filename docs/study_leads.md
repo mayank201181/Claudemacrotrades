@@ -24,15 +24,22 @@ Inputs and what becomes a lead:
   `date | market | call | horizon | level at call | kill: <level or event> | why: <one line> | email line`
   (`docs/desk_study.md`); older lines without kill/why get them from the manual file.
 - `extremes_latest` (06:10 feeder): section A verdict REVERTS (fade) or CONTINUES (with the move), kill at the file's
-  20-day fade-path 95th percentile; section B windows marked CLEARS PLACEBO; section C crowded lines with a REVERTS or
-  CONTINUES verdict. THIN and NO EDGE are never leads. Used only when built today.
+  20-day fade-path 95th percentile; section C crowded lines with a REVERTS or CONTINUES verdict. THIN and NO EDGE are
+  never leads. Section B windows marked CLEARS PLACEBO are printed as SEASONAL CONTEXT (not leads, since 14 Dec: ten a
+  day crowded the TESTED lines and none has a catalyst of its own) and joined to the reason of a lead on the same asset.
+  Used only when built today.
 - `gaid_analogs_current` (Gemini, ~04:00): each CONTRADICTIONS "CANDIDATE" line with its Direction, Structure and
   Invalidation; used only when its run_key is today's; numbers unverified (R64 point 2).
 - Brandt study and Astra verdicts give no dated signals: the file says so; R79 (proposed) and R62's reference card
   carry them.
 
-Ids: `DS-<origin>-<market>` desk study, `SC-<asset>-<dir>` scanner, `SE-` seasonal, `CF-` CFTC, `GA-<date>-<n>` Gemini,
-manual ids are free (`MA-<date>-<asset>` suggested). Scanner, seasonal and CFTC leads keep their first-seen date
+Ids: `DS-<origin>-<market>` desk study, `SC-<asset>-<dir>` scanner, `CF-` CFTC, `GA-<date>-<n>` Gemini,
+manual ids are free (`MA-<date>-<asset>` suggested). Scanner and CFTC leads keep their first-seen date
 through the previous day's file.
 
 Checks: `study_leads/status.csv` shows each morning's build; the Takeaways footers print "Study leads: ...".
+
+First morning, Mon 14 Dec 2026: the task built 19 leads at 06:31 SGT. Fable printed the STUDY LEADS line and footer, tested
+all 19 (0 carded, 2 covered by P56/P43, 17 rejected) but folded 13 into "+13 more tested, in the file" (10 seasonal windows),
+so only 6 reached `dash.tested_ideas`; hence seasonal windows became context the same day. Opus skipped R81 along with its
+other MUST RUN reads (pricer, sweep): a run-wide time problem, not this rule.

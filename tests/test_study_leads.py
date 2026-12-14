@@ -54,7 +54,8 @@ with tempfile.TemporaryDirectory() as t:
     fff = [l for l in lines if l.startswith("SC-FFF-DOWN")][0]
     assert "close above 105" in fff, fff  # 100 * (1 + 5%)
     assert not any("GGG" in i for i in ids), "THIN is not a lead"
-    assert "SE-HHH-UP" in ids and not any("III" in i for i in ids)
+    assert not any(i.startswith("SE-") for i in ids), "seasonal windows are context, not leads"
+    assert "- HHH UP: seasonal" in out and "- III" not in out
     assert "CF-JJJLEVFUNDS-UP" in ids, ids  # crowded short that reverts -> up
     assert "GA-20300108-1" in ids and "MA-20300108-ZZZ" in ids
     ga = [l for l in lines if l.startswith("GA-")][0]
@@ -63,8 +64,11 @@ with tempfile.TemporaryDirectory() as t:
     # stale inputs: nothing from scanner or analogs, build still succeeds
     out2 = run(t, extremes=EXT.replace("8 Jan 2030", "7 Jan 2030"), analogs=ANA.replace("20300108", "20300107"))
     assert "live leads: 0" in out2 and "stale" in out2, out2
-    # previous file keeps a seasonal lead's first-seen date
-    prev = "SE-HHH-UP | seasonal window | HHH | UP | 20d | x | x | x | 2030-01-02 | 2030-01-30\n"
+    # previous file keeps a scanner lead's first-seen date
+    prev = "SC-FFF-DOWN | extremes scanner/reverts | FFF | DOWN | 20d | x | x | x | 2030-01-02 | 2030-01-30\n"
     out3 = run(t, extremes=EXT, prev=prev)
-    assert [l for l in out3.splitlines() if l.startswith("SE-HHH-UP")][0].split(" | ")[8] == "2030-01-02"
+    assert [l for l in out3.splitlines() if l.startswith("SC-FFF-DOWN")][0].split(" | ")[8] == "2030-01-02"
+    # a seasonal window on a lead's asset is joined to that lead's reason
+    out4 = run(t, extremes=EXT.replace("HHH | UP", "FFF | DOWN"))
+    assert "seasonal: down" in [l for l in out4.splitlines() if l.startswith("SC-FFF-DOWN")][0]
 print("study leads tests: OK")

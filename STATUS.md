@@ -1776,7 +1776,10 @@ a compliance view). Details in `docs/history.md`.
     books test every lead; card tag "[lead <id>, <source>]", TESTED line "[lead <id>]"); kill levels for the 13 Dec
     desk study calls in project files `study_leads/manual_leads.txt`; desk study log gains kill and why fields from 20 Dec
     (`docs/desk_study.md`). First file uploaded 13 Dec 17:07 SGT (13 leads: desk study 3, Gemini 5, seasonal 5).
-    Check owed: Mon 14 Dec footers "Study leads:" and the lead lines in both books; January review scores leads by source.
+    Mon 14 Dec check: task built 19 leads at 06:31; Fable tested all 19 (0 carded, 2 covered, 17 rejected; footer and
+    STUDY LEADS line printed) but folded the 10 seasonal windows into one line, so seasonal windows are now context, not
+    leads (builder change, PR after #398); Opus applied no R81 (it also skipped its pricer and sweep reads that morning).
+    Check owed: Tue 15 Dec both books; January review scores leads by source.
 
 65. **Opus strengths added to Fable (13 Dec 2026; owner's yes 17:26 SGT, thread "Add Opus strengths to Fable Takeaways").**
     Astra's audit of 57 matched mornings (Fable preferred 12 to 7 over 21 Nov to 13 Dec) recommended stopping Opus
