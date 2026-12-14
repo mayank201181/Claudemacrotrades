@@ -181,11 +181,13 @@ def _median(xs):
 
 def rate_series(held, key, tenor, pool=3, min_n=3):
     """Daily level: median of the day's prints when 3+, else of the last `pool` report days pooled (thin markets).
-    Prints more than 25 bp from the raw median are dropped (old trades, off-market). Returns levels and print counts."""
+    Prints more than 25 bp from the raw median are dropped (old trades, off-market). Returns levels and each day's
+    own print count."""
     days = sorted(held)
     lv, nn = {}, {}
     for i, d in enumerate(days):
         xs = held[d].get(f"{key}|{tenor}", [])
+        own = len(xs)  # the day's own prints: the liquidity count (a pooled sample would count a print up to 3 times)
         if len(xs) < min_n:
             xs = [x for dd in days[max(0, i - pool + 1): i + 1] for x in held[dd].get(f"{key}|{tenor}", [])]
             if not held[d].get(f"{key}|{tenor}"):
@@ -196,17 +198,19 @@ def rate_series(held, key, tenor, pool=3, min_n=3):
         xs = [x for x in xs if abs(x - m) <= 0.25]
         if len(xs) >= min_n:
             lv[date.fromisoformat(d)] = _median(xs)
-            nn[date.fromisoformat(d)] = len(xs)
+            nn[date.fromisoformat(d)] = own
     return pd.Series(lv, dtype="float64").sort_index(), pd.Series(nn, dtype="float64").sort_index()
 
 
 # ------------------------------------------------------------------ analysis
-def panel(levels, kind):
-    """Business-day panel of levels; rates carried forward up to 2 days (thin tape), FX 1 day."""
-    df = pd.DataFrame(levels).sort_index()
-    df.index = pd.to_datetime(df.index)
-    df = df.asfreq("B").ffill(limit=2 if kind == "bp" else 1)
-    return df
+def panel(levels, kind, with_raw=False):
+    """Business-day panel of levels; rates carried forward up to 2 days (thin tape), FX 1 day, for the change
+    windows only. With with_raw, also the unfilled panel (real observations) for dates and triggers."""
+    raw = pd.DataFrame(levels).sort_index()
+    raw.index = pd.to_datetime(raw.index)
+    raw = raw.asfreq("B")
+    df = raw.ffill(limit=2 if kind == "bp" else 1)
+    return (df, raw) if with_raw else df
 
 
 def changes(df, h, kind, sign=None):
@@ -218,7 +222,7 @@ def changes(df, h, kind, sign=None):
     return ch
 
 
-def analyse(df, kind, groups, sign=None, asof=None):
+def analyse(df, kind, groups, sign=None, asof=None, raw=None):
     """Per market: moves, peer moves, betas, residual z per horizon, flag, catch-up direction (+1 = level/USD up)."""
     asof = asof if asof is not None else df.index[-1]
     hist = df.loc[:asof]
@@ -246,12 +250,16 @@ def analyse(df, kind, groups, sign=None, asof=None):
             mv, pv, rv = float(ch[col].iloc[-1]), float(peer.iloc[-1]), float(res.iloc[-1])
             exp_ = beta * pv
             z, pz = rv / sd_r, pv / sd_p
-            lag = abs(z) >= Z_LAG and abs(pz) >= Z_PEER and exp_ != 0 and np.sign(rv) != np.sign(exp_)
-            near = (Z_NEAR <= abs(z) < Z_LAG and abs(pz) >= Z_PEER and exp_ != 0 and np.sign(rv) != np.sign(exp_))
-            lead = abs(z) >= Z_LAG and abs(pz) >= Z_PEER and exp_ != 0 and np.sign(rv) == np.sign(exp_)
+            obs = (raw if raw is not None else df)[col].loc[:asof].last_valid_index()
+            carried = int(len(df.loc[obs:asof].index) - 1) if obs is not None else 0
+            lag = (not carried) and abs(z) >= Z_LAG and abs(pz) >= Z_PEER and exp_ != 0 and np.sign(rv) != np.sign(exp_)
+            near = (not carried) and (Z_NEAR <= abs(z) < Z_LAG and abs(pz) >= Z_PEER and exp_ != 0 and np.sign(rv) != np.sign(exp_))
+            lead = (not carried) and abs(z) >= Z_LAG and abs(pz) >= Z_PEER and exp_ != 0 and np.sign(rv) == np.sign(exp_)
             out["h"][name] = {"move": mv, "peer": pv, "expected": exp_, "resid": rv, "z": z, "peer_z": pz,
                               "flag": "laggard" if lag else "leader" if lead else "near" if near else "",
-                              "date": last.date().isoformat()}
+                              # the market's own last observation, not the panel date: a level carried forward
+                              # over a missing session keeps its real date so the stale label shows
+                              "date": (obs or last).date().isoformat(), "carried_sessions": carried}
         rows[col] = out
     return rows
 
@@ -286,7 +294,7 @@ def rnd(x, p=2):
     return None if x is None or not np.isfinite(x) else round(float(x), p)
 
 
-def rows_out(res, df, kind, sign, labels, counts=None):
+def rows_out(res, df, kind, sign, labels, counts=None, raw=None):
     out = []
     for col, row in res.items():
         best = pick(row)
@@ -305,7 +313,7 @@ def rows_out(res, df, kind, sign, labels, counts=None):
                 rec["direction"] = "USD up" if usd_or_level_up else "USD down"
                 up = usd_or_level_up == (sign[col] > 0)
             rec.update(flag="laggard", horizon=k)
-            tr = trigger(df[col], up)
+            tr = trigger((raw if raw is not None else df)[col], up)  # real closes only, never a carried level
             if tr:
                 rec["trigger"] = {kk: (rnd(vv, 4 if kind != "bp" else 3) if isinstance(vv, float) else vv) for kk, vv in tr.items()}
         elif any(v["flag"] == "leader" for v in row["h"].values()):
@@ -335,13 +343,13 @@ def build(out_dir, cache_dir):
                 s, n = rate_series(held, k, t)
                 if len(s) >= 120 and (NOW.date() - s.index[-1]).days <= 7:
                     lv[f"{k} {t}Y"] = s
-                    recent = n[n.index >= (s.index[-1] - timedelta(days=7))]
-                    cnt[f"{k} {t}Y"] = recent.tail(5).sum()
+                    last5 = sorted(held)[-5:]  # the last five report days, own prints only
+                    cnt[f"{k} {t}Y"] = sum(len(held[d].get(f"{k}|{t}", [])) for d in last5)
                 else:
                     doc["failures"].append(f"{k} {t}Y: thin or stale DTCC history")
-            df = panel(lv, "bp")
-            res = analyse(df, "bp", groups)
-            doc["rates"][f"{t}Y"] = rows_out(res, df, "bp", None, {}, cnt)
+            df, raw = panel(lv, "bp", with_raw=True)
+            res = analyse(df, "bp", groups, raw=raw)
+            doc["rates"][f"{t}Y"] = rows_out(res, df, "bp", None, {}, cnt, raw)
     except Exception as e:  # noqa: BLE001
         log("rates failed", repr(e))
         doc["failures"].append(f"rates: {type(e).__name__}")
@@ -363,9 +371,9 @@ def build(out_dir, cache_dir):
                 lv[k], sign[k], groups[k] = s, sg, g
             except Exception as e:  # noqa: BLE001
                 doc["failures"].append(f"{k}: {type(e).__name__}")
-        df = panel(lv, "%")
-        res = analyse(df, "%", {k: "g10" for k in groups}, sign)  # one broad-dollar peer basket
-        doc["fx"] = rows_out(res, df, "%", sign, {})
+        df, raw = panel(lv, "%", with_raw=True)
+        res = analyse(df, "%", {k: "g10" for k in groups}, sign, raw=raw)  # one broad-dollar peer basket
+        doc["fx"] = rows_out(res, df, "%", sign, {}, None, raw)
         for r in doc["fx"]:
             r["group"] = groups[r["key"]]
     except Exception as e:  # noqa: BLE001

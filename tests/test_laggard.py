@@ -50,5 +50,20 @@ def test_rate_series_pools_thin_days():
             "2026-12-03": {"GBP SONIA|2": [4.03, 9.0]}}
     s, n = L.rate_series(held, "GBP SONIA", 2)
     assert s[date(2026, 12, 1)] == 4.01
-    assert date(2026, 12, 2) in s.index and n[date(2026, 12, 2)] == 4  # pooled with the day before
+    assert date(2026, 12, 2) in s.index and n[date(2026, 12, 2)] == 1  # level pooled, count = own prints only
     assert all(v < 5 for v in s.values)  # the 9.0 print is off-market and dropped
+
+
+def test_carried_level_keeps_its_date_and_makes_no_flag():
+    df = _panel()
+    ramp = np.linspace(0, -0.40, 21)
+    for c in df.columns[1:]:
+        df.loc[df.index[-21:], c] = df[c].iloc[-22] + ramp
+    df.loc[df.index[-21:], "M0"] = df["M0"].iloc[-22]
+    raw = df.copy()
+    raw.loc[raw.index[-1], "M0"] = np.nan          # M0 missed the latest session
+    filled = raw.ffill(limit=2)
+    res = L.analyse(filled, "bp", {c: "g10" for c in df.columns}, raw=raw)
+    h = res["M0"]["h"]["1m"]
+    assert h["carried_sessions"] == 1 and h["date"] == raw.index[-2].date().isoformat()
+    assert h["flag"] == ""
