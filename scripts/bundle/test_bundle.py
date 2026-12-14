@@ -22,7 +22,9 @@ DATA = {
                                    "live": [["DAX", 1, 0, 10, 0.5, 1, "NO EDGE", 1, 2, "new"],
                                             ["DAX", 2, 0, 10, 0.5, 1, "NO EDGE", 1, 2, "new"],
                                             ["SPX", 1, 3, 10, 0.5, 1, "NO EDGE", 1, 2, None]]},
-    "vol-data/brief.json": {"as_of": "2026-12-10", "travelling_more": [
+    "vol-data/brief.json": {"as_of": "2026-12-10", "iv_high": [
+        {"symbol": "USDJPY", "tenor": 21, "reading": "USDJPY 1M 12.00% IV ranks at the 95.0 percentile.", "date": "2026-12-09"}],
+        "travelling_more": [
         {"symbol": "KOSPI", "tenor": 21, "recent": 24.8, "full": 7.0, "change_pct": 254}]},
     "hybrid-data/brief.json": {"as_of": "2026-12-14", "unusual_now": [{"reading": "Over 3M, STI fell 16%."}]},
     "hybrid-data/evolving/corr_shift.json": {"as_of": "2026-12-14", "pairs": 10, "significant": 1,
@@ -55,7 +57,8 @@ def test_build():
     assert "USDJPY | Up | Trend up (49)" in text and "2026-12-11 STALE by 1 weekday" in text
     assert "1 stale at bundle time" in text and "- AS51: momentum turned down" in text
     assert "DAX: MACD signal cross (D, short)" in text and "SPX:" not in text  # variants fold, only new signals
-    assert "2c VOL (Vol tab) as of 2026-12-10 (STALE by 2 weekdays)" in text
+    assert "2c VOL (Vol tab) built as of 2026-12-10 (STALE by 2 weekdays)" in text
+    assert "95.0 percentile. [observed 2026-12-09: STALE by 3 weekdays]" in text
     assert "USDSGD | LAGGARD | 3m | USD up | -0.7/-1.5/-3.4 | TRIGGERED (2026-12-14)" in text and "USDJPY | " not in text.split("2f LAGGARDS")[1].split("2g")[0]
     assert "(built today)" in text
     assert "LEAD L1 test" in text

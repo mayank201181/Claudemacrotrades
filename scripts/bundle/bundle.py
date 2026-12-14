@@ -208,7 +208,7 @@ def technicals(today):
 
 def vol(today):
     d = get("vol-data/brief.json")
-    out = [f"### 2c VOL (Vol tab) as of {d.get('as_of')} ({fresh(d.get('as_of'), today)})"]
+    out = [f"### 2c VOL (Vol tab) built as of {d.get('as_of')} ({fresh(d.get('as_of'), today)}); IV rows carry their own observation date"]
     for key, title in (("iv_high", "IV high vs own history"), ("iv_low", "IV low"), ("iv_rv_high", "IV/RV high"),
                        ("iv_rv_low", "IV/RV low"), ("travelling_more", "Ranges travelling MORE than usual"),
                        ("travelling_less", "Ranges travelling LESS than usual")):
@@ -221,7 +221,10 @@ def vol(today):
             if "recent" in r:
                 parts.append(f"{r.get('symbol')} {r.get('tenor')}d {r.get('recent'):.1f} vs {r.get('full'):.1f} usual ({f2(r.get('change_pct'), 0)}%)")
             else:
-                parts.append(", ".join(f"{k} {v}" for k, v in r.items() if k in ("symbol", "tenor", "iv", "pct", "value", "ratio")))
+                # IV rows keep their own observation date: a report-based DTCC print can be older than the build
+                # (Codex P1, PR #494), so each one carries its date and freshness, not the file's as_of.
+                obs = r.get("date")
+                parts.append(f"{r.get('reading') or r.get('symbol')} [observed {obs or 'no date'}: {fresh(obs, today) if obs else 'STALE (no date)'}]")
         out.append(f"{title}: " + "; ".join(parts))
     return out
 
