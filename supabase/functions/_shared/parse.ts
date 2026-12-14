@@ -313,8 +313,13 @@ function verdictParts(v: string): { verdict: string; fail_code: string | null; c
 export function parseLedgerT(line: string, model: Model, seq: number): Tested | null {
   const m = line.match(/^-?\s*(\d{4}-\d{2}-\d{2})\s*·\s*T\s*·\s*(.*)$/);
   if (!m) return null;
-  const ai = m[2].indexOf('→');
-  const idea = ai < 0 ? m[2] : m[2].slice(0, ai);
+  // The verdict arrow is the one followed by a verdict; an arrow inside the idea ("rate 2%→3%") is text
+  // (14 Dec 2026, scorer item 11: such a row was split there and stored with a fragment as its verdict). A line with
+  // no arrow at all is a note in the ledger ("stale-REF note: ..."), not a tested idea, and is not stored.
+  const va = m[2].search(/→\s*(?:covered by|not carded|carded|P\d+\b)/i);
+  const ai = va >= 0 ? va : m[2].indexOf('→');
+  if (ai < 0) return null;
+  const idea = m[2].slice(0, ai);
   const rest = ai < 0 ? '' : m[2].slice(ai + 1).trim();
   const f = rest.split(/\s+·\s+/);
   const kv: Record<string, string> = {};

@@ -7,7 +7,7 @@ with b as (
   from dash.trades t left join dash.live_marks l using (model, pid)
   cross join lateral (select case when abs(x.v) < 0.9 then x.v else 0 end cr
                       from (select coalesce(substring(t.meta->>'carry' from '=\s*([+-]?[0-9]*\.?[0-9]+)\s*R')::numeric, 0) v) x) f
-  where t.model = 'fable' and t.tclass is distinct from 'convexity'),
+  where t.model = 'fable' and coalesce(t.tclass, '') not in ('convexity', 'macro')),
 t as (
   select b.*,
     case when entry is not null and stop is not null and fref <> stop then direction * (fref - entry) / abs(fref - stop) end used,
