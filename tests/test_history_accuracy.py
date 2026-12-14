@@ -182,3 +182,34 @@ def test_audit_exception_never_blocks_receipt_or_index(monkeypatch):
     assert all("accuracy" not in s for s in doc["series"])
     assert doc["series"][0]["rows"] > 0
     assert store.audit["9-1"]["accuracy"] == {"error": "RuntimeError"}
+
+
+def test_carried_prior_count_does_not_ratchet_across_runs():
+    # An older worst date that is no longer re-tested plus a sealed breach used
+    # to add their counts on every run until the ingest refused n > 100,000.
+    prev, seen = None, []
+    for run in range(6):
+        b = book(previous=prev)
+        days = b.dates("LAB")
+        for i, day in enumerate(days):
+            if run and i == 0:
+                continue
+            b.record("LAB", "jumps", day, (9.0 if i == 0 else 5.0) if i < 2 else None, "%", "unconfirmed_move")
+        rec = b.index_record("LAB")
+        prev = {"LAB": {"accuracy": rec}}
+        seen.append((rec["prior"]["jumps"]["n"], rec["prior"]["jumps"]["failures"]))
+    assert len(set(seen)) == 1 and seen[0][0] <= 42
+
+
+def test_inflated_prior_count_is_capped_by_sessions_tested_now():
+    b = book()
+    days = b.dates("LAB")
+    for i, day in enumerate(days):
+        b.record("LAB", "jumps", day, 9.0 if i == 0 else None, "%", "unconfirmed_move")
+    rec = b.index_record("LAB")
+    rec["prior"] = {"jumps": dict(rec["checks"]["jumps"], n=91297, failures=469)}
+    c = book(previous={"LAB": {"accuracy": rec}})
+    for day in days[1:]:
+        c.record("LAB", "jumps", day)
+    prior = c.index_record("LAB")["prior"]["jumps"]
+    assert prior["n"] == 41 and prior["failures"] == 41

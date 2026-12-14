@@ -190,10 +190,19 @@ class Book:
                         - self._recent.rows.get(key, {}).get(code, {}).get("n", 0))
             extra = dict(row, n=max(row["failures"], frozen_n))
             if existing:
+                # The carried finding and the sealed rows describe the same
+                # frozen history. Never add them: a sum ratchets every run.
                 best = existing if abs(existing["worst"]) >= abs(row["worst"]) else row
-                extra = dict(best, n=existing["n"] + extra["n"],
-                             failures=existing["failures"] + row["failures"])
+                extra = dict(best, n=max(existing["n"], extra["n"]),
+                             failures=max(existing["failures"], row["failures"]))
             carried[code] = extra
+        for code, row in carried.items():
+            # A prior count can never exceed the sessions tested now. This also
+            # repairs counts inflated by the old sum (Dec 2026, USDCHF refused).
+            cap = self._current.rows.get(key, {}).get(code, {}).get("n")
+            n, failures = (min(row["n"], cap), min(row["failures"], cap)) if cap else (row["n"], row["failures"])
+            n = min(100_000, max(n, failures, row["confirmed"] + row["rolls"]))
+            carried[code] = dict(row, n=n, failures=min(failures, n))
         return carried
 
     def index_record(self, key):
