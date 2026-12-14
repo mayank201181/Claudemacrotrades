@@ -1,0 +1,64 @@
+"""Offline tests for completeness_check.py: python3 -I test_completeness_check.py"""
+import os
+import subprocess
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+CHK = os.path.join(HERE, "completeness_check.py")
+
+SECTIONS = ["READ FIRST · today in 30 seconds", "TRADE BOOK [Fable 5.2]", "THE LAST 24H IN 60 SECONDS",
+            "ASIA RADAR", "DOLLAR DRIVERS", "CREDIT & FUNDING", "AI INSIGHTS", "ASIA RATES",
+            "CROSS-THEME SYNTHESIS & HONEST CAVEATS", "WHAT COULD THE MARKET BE GETTING WRONG?",
+            "RADAR (SGT)", "ADMIN FLAGS: none", "SHADOW BOOK [Fable 5.2] — tested, not carded"]
+FOOTER = ("<h2>FOOTER</h2><p>Completeness: 31 of 31 steps done · not run (outage): none · "
+          "Must run: 5 of 5 run · dropped (late): none · Completeness sweep: 8 searches · 3 items · "
+          "Primary pages: 25/25 fetched · Accuracy gate: 300 numbers checked · "
+          "Grok consolidated: Grok Bot landed 07:00 · Study leads: file 19 leads · "
+          "Opus strengths (R82): Consensus vs priced: 5 events · Market pack: 06:38 · Asia radar: H1 M29 · Exa: 7 items · Bloomberg: 59 · Desk pack: fresh · AI feed: fresh · Aids: fresh · Prediction markets: 7 · Attention table: 13 Dec</p>")
+
+
+def page(body_extra="", footer_extra=""):
+    body = "".join(f"<h2>{s}</h2><p>text. China's readout dropped the line on the yuan.</p>" for s in SECTIONS)
+    return "<div>" + body + body_extra + FOOTER.replace("</p>", footer_extra + "</p>") + "</div>"
+
+
+def run(html, extra=()):
+    with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False) as f:
+        f.write(html)
+    r = subprocess.run([sys.executable, "-I", CHK, f.name, *extra], capture_output=True, text=True)
+    os.unlink(f.name)
+    return r.returncode, r.stdout
+
+
+cases = [
+    ("clean edition passes", page(), 0),
+    ("named outage passes", page(footer_extra=" · flow check: not run — Yahoo HTTP 503 after one retry"), 0),
+    ("skip for time fails", page(footer_extra=" · NOT RUN for time: flow check"), 2),
+    ("(time) fails", page(footer_extra=" · expressions skipped (time)"), 2),
+    ("dropped late fails", page().replace("dropped (late): none", "dropped (late): Exa sweep"), 2),
+    ("skip without reason fails", page(footer_extra=" · gfeed feeds not read"), 2),
+    ("missing section fails", page().replace("<h2>CREDIT & FUNDING</h2>", ""), 2),
+    ("missing R83 line fails", page().replace("Completeness: 31 of 31", "Done:"), 2),
+    ("cut for the clock in body fails", page(body_extra="<p>The row table is left out today for time.</p>"), 2),
+]
+OPUS = ("<div>" + "".join(f"<h2>{x}</h2><p>text</p>" for x in [
+    "READ FIRST · today", "TRADE BOOK", "THE LAST 24H IN 60 SECONDS", "CROSS-THEME SYNTHESIS & HONEST CAVEATS",
+    "ASIA RADAR", "DOLLAR DRIVERS", "ASIA RATES", "ADMIN FLAGS", "OPEN QUESTIONS · ODDS BOARD"]) +
+    "<h2>FOOTER</h2><p>Completeness: 28 of 28 steps done · not run (outage): none · Must run: 5 of 5 run · "
+    "dropped (late): none · Completeness sweep: 8 searches · Accuracy gate: 120 numbers checked · "
+    "Grok consolidated: Grok Bot landed 06:58 · Study leads: 19 leads · Market pack: 06:38 · Asia radar: H1 M29 · Exa: 7 items · Bloomberg: 59 · Desk pack: fresh · AI feed: fresh · Aids: fresh · Prediction markets: 7 · Attention table: 13 Dec</p></div>")
+cases += [
+    ("opus clean passes", OPUS, 0, ["--book", "opus"]),
+    ("opus skip fails", OPUS.replace("Study leads: 19 leads", "Study leads: 19 leads · Scanner: not read"), 2, ["--book", "opus"]),
+    ("opus page fails the fable list", OPUS, 2, []),
+]
+bad = 0
+for case in cases:
+    name, html, want = case[:3]
+    code, out = run(html, case[3] if len(case) > 3 else [])
+    ok = code == want
+    bad += not ok
+    print(("ok  " if ok else "FAIL") + f" {name}: exit {code}" + ("" if ok else "\n" + out))
+print(f"completeness_check tests: {len(cases) - bad} passed, {bad} failed")
+sys.exit(1 if bad else 0)

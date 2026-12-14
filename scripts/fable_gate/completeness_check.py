@@ -1,0 +1,186 @@
+#!/usr/bin/env python3
+"""Completeness gate for the Macro Takeaways: Fable (rule R83) and Opus (rule R84), owner's ask 14 Dec 2026.
+
+The owner's order of priorities: completeness, accuracy, macro nuance, then time.
+No step may be skipped, dropped, shortened or deferred because of the clock.
+The only allowed reason for a step not to run is a named data-source outage.
+
+Usage:
+    python3 -I completeness_check.py <draft.html or .txt> [--book fable|opus] [--json]
+
+Exit 0 = PASS (the email may be sent). Exit 2 = FAIL: every problem is listed;
+do the missing steps, rebuild the draft and run the check again.
+Exit 1 = the file could not be read.
+
+The run executes this on its draft before sending (R83). The 08:35 SGT
+backstop task executes it on the sent email; a FAIL there fires a
+same-morning complete edition.
+"""
+import html
+import json
+import re
+import sys
+
+# Fable book (R83). The Opus book (R84) uses OPUS_SECTIONS / OPUS_FOOTER below.
+REQUIRED_SECTIONS = [
+    "READ FIRST",
+    "TRADE BOOK [Fable",
+    "THE LAST 24H IN 60 SECONDS",
+    "ASIA RADAR",
+    "DOLLAR DRIVERS",
+    "CREDIT & FUNDING",
+    "AI INSIGHTS",
+    "ASIA RATES",
+    "CROSS-THEME SYNTHESIS",
+    "WHAT COULD THE MARKET BE GETTING WRONG?",
+    "RADAR (SGT)",
+    "ADMIN FLAGS",
+    "SHADOW BOOK",
+    "FOOTER",
+]
+
+# Footer lines both books must print: one per rule input read (R40 Exa, R61 Bloomberg,
+# R62 desk pack, R63 AI feed, R64 aids, R77 Asia radar, R81 study leads, R12 odds, R04 attention).
+COMMON_FOOTER = [
+    "Completeness:",          # R83/R84's own footer line
+    "Must run:",
+    "DROPLATE:",              # printed as "dropped (late):"
+    "Completeness sweep:",
+    "Accuracy gate:",
+    "Grok consolidated:",
+    "Market pack:",
+    "Study leads:",
+    "Asia radar:",
+    "Exa:",
+    "Bloomberg:",
+    "Desk pack:",
+    "AI feed:",
+    "Aids:",
+    "Prediction markets:",
+    "Attention table:",
+]
+
+REQUIRED_FOOTER = COMMON_FOOTER + ["Opus strengths (R82):"]
+
+OPUS_SECTIONS = [
+    "READ FIRST",
+    "TRADE BOOK",
+    "THE LAST 24H IN 60 SECONDS",
+    "ASIA RADAR",
+    "CROSS-THEME SYNTHESIS",
+    "DOLLAR DRIVERS",
+    "ASIA RATES",
+    "ADMIN FLAGS",
+    "ODDS BOARD",
+    "FOOTER",
+]
+
+OPUS_FOOTER = list(COMMON_FOOTER)
+
+# A "not run" / "skipped" note is acceptable only when it names a data outage.
+OUTAGE = re.compile(
+    r"error|fail|unreachable|\bdown\b|outage|time[d ]?out|http|\b[45]\d\d\b|"
+    r"unavailable|no data|not published|not yet published|missing|empty|denied|"
+    r"rate.?limit|refused|blocked|not found|no new|not needed|none due|n/a|inline result",
+    re.I,
+)
+
+SKIP_WORD = re.compile(
+    r"\b(not run|not re-?read|skipped|dropped|omitted|deferred|left out|cut|trimmed|"
+    r"not read|not queried|not made|not fetched|not used|not loaded)\b",
+    re.I,
+)
+
+# Clock-related reasons are never acceptable (R83).
+TIME_REASON = [
+    (re.compile(r"\bfor time\b", re.I), "a step was left out 'for time'"),
+    (re.compile(r"\(time\)", re.I), "a step was marked '(time)'"),
+    (re.compile(r"\b(not run|skipped|dropped|omitted|deferred|left out|trimmed|partial)\b"
+                r"[^.;·\n]{0,60}\b(time|late|deadline|clock|07:[0-5]\d|08:[0-5]\d)\b", re.I),
+     "a step was cut for the clock"),
+    (re.compile(r"\b(time|deadline|clock)\b[^.;·\n]{0,25}\b(skip|drop|not run|omit|defer|cut)", re.I),
+     "a step was cut for the clock"),
+    (re.compile(r"DROPLATE:(?!\s*none\b)\s*[^·\n]{2,}", re.I),
+     "the footer lists reads dropped as late"),
+    (re.compile(r"Must run:[^·\n]*NOT RUN", re.I), "a MUST RUN read did not run"),
+]
+
+
+def to_text(raw: str) -> str:
+    if "<" in raw and ">" in raw:
+        raw = re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", raw)
+        raw = re.sub(r"(?i)<br\s*/?>|</p>|</tr>|</li>|</h\d>|</div>|</table>", "\n", raw)
+        raw = re.sub(r"<[^>]+>", " ", raw)
+    t = html.unescape(raw).replace("\xa0", " ")
+    t = re.sub(r"[ \t]+", " ", t)
+    return t
+
+
+def check(text: str, book: str = "fable"):
+    sections, footer_req = (OPUS_SECTIONS, OPUS_FOOTER) if book == "opus" else (REQUIRED_SECTIONS, REQUIRED_FOOTER)
+    problems = []
+    # the footer label "dropped (late):" is itself not a skip; mask it
+    text = re.sub(r"dropped \(late\):", "DROPLATE:", text, flags=re.I)
+    for s in sections:
+        if s not in text:
+            problems.append(f"MISSING SECTION: {s}")
+    fpos = text.rfind("FOOTER")
+    footer = text[fpos:] if fpos >= 0 else ""
+    for s in footer_req:
+        if s not in footer:
+            problems.append(f"MISSING FOOTER LINE: {s}")
+    seen = set()
+    for rx, why in TIME_REASON:
+        for m in rx.finditer(text):
+            a = max(0, m.start() - 80)
+            snip = " ".join(text[a:m.end() + 80].split())
+            key = (why, m.start() // 200)
+            if key in seen:
+                continue
+            seen.add(key)
+            problems.append(f"TIME CUT ({why}): ...{snip}...")
+    for m in SKIP_WORD.finditer(footer):
+        tail = footer[m.start():m.start() + 160]
+        clause = re.split(r"[·;\n]", tail, maxsplit=1)[0]
+        if not OUTAGE.search(clause):
+            snip = " ".join(footer[max(0, m.start() - 60):m.start() + 120].split())
+            problems.append(f"SKIP WITHOUT A NAMED OUTAGE: ...{snip}...")
+    # one entry per distinct snippet
+    out, dup = [], set()
+    for p in problems:
+        if p not in dup:
+            dup.add(p)
+            out.append(p)
+    return out
+
+
+def main(argv):
+    if len(argv) < 2:
+        print(__doc__)
+        return 1
+    try:
+        raw = open(argv[1], encoding="utf-8", errors="replace").read()
+    except OSError as e:
+        print(f"COMPLETENESS: cannot read {argv[1]}: {e}")
+        return 1
+    if raw.lstrip().startswith("{"):
+        try:  # a saved Gmail get_message result: use the HTML part only
+            d = json.loads(raw)
+            raw = d.get("htmlBody") or d.get("plaintextBody") or raw
+        except ValueError:
+            pass
+    book = "opus" if "--book" in argv and argv[argv.index("--book") + 1] == "opus" else "fable"
+    problems = check(to_text(raw), book)
+    if "--json" in argv:
+        print(json.dumps({"pass": not problems, "problems": problems}, indent=1))
+    else:
+        for p in problems:
+            print(p)
+        n = (len(OPUS_SECTIONS) + len(OPUS_FOOTER)) if book == "opus" else (len(REQUIRED_SECTIONS) + len(REQUIRED_FOOTER))
+        print(f"COMPLETENESS: {'PASS' if not problems else 'FAIL'} "
+              f"({len(problems)} problem(s); {n} required items checked)")
+    return 0 if not problems else 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))
