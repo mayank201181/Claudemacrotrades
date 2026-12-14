@@ -88,6 +88,12 @@ def _raw(day, values, *, signed=False, scale=1, close_only=False):
 FUTURES_CLOSE = ("America/New_York", 17, 0)  # CME Globex daily halt; ICE US softs and Brent end earlier
 
 
+def _futures_clock(ticker, meta):
+    """Futures and the ICE dollar index (DX-Y.NYB, an INDEX on ICE Futures US) share the 17:00 New York halt."""
+    meta = meta or {}
+    return ticker.upper().endswith("=F") or meta.get("instrumentType") == "FUTURE" or meta.get("exchangeName") == "NYB"
+
+
 def _forming(ticker, meta, zone, now):
     """The session date still trading at fetch time, or None.
 
@@ -97,8 +103,7 @@ def _forming(ticker, meta, zone, now):
     fetched = int(now.timestamp())
     reg = ((meta or {}).get("currentTradingPeriod") or {}).get("regular") or {}
     start, end = reg.get("start"), reg.get("end")
-    future = ticker.upper().endswith("=F") or (meta or {}).get("instrumentType") == "FUTURE"
-    if future and start and end and end - start >= 20 * 3600:
+    if _futures_clock(ticker, meta) and start and end and end - start >= 20 * 3600:
         tz, hour, minute = FUTURES_CLOSE
         day = datetime.fromtimestamp(start, ZoneInfo(tz)).date()
         halt = datetime.combine(day, time(hour, minute), ZoneInfo(tz))
@@ -106,6 +111,20 @@ def _forming(ticker, meta, zone, now):
             return None
         return pd.Timestamp(datetime.fromtimestamp(start, zone).date())
     return feeds.forming_day(meta, zone, fetched)
+
+
+def _reopened(ticker, meta, day, close):
+    """Equity index futures (ES, NQ, YM) keep the calendar-day bar live after Globex reopens at 18:00 New York: its
+    close then tracks the next session. Drop it while it equals the live quote stamped after the reopen; Yahoo's
+    metal, energy and rate bars keep their settlement and are unaffected."""
+    if not _futures_clock(ticker, meta):
+        return False
+    tz, hour, minute = FUTURES_CLOSE
+    stamp, price = meta.get("regularMarketTime"), meta.get("regularMarketPrice")
+    if type(stamp) is not int:
+        return False
+    reopen = datetime.combine(day, time(hour + 1, minute), ZoneInfo(tz)).timestamp()
+    return stamp >= reopen and price == close
 
 
 def _settled_close(meta, zone, day):
@@ -142,8 +161,11 @@ def _yahoo_daily(ticker, start, end, now):
         day = datetime.fromtimestamp(stamp, zone).date()
         if not start <= day <= end or (active is not None and day >= active.date()):
             continue
-        if prices[3] is None and i == len(stamps) - 1:
-            prices[3] = _settled_close(meta, zone, day)
+        if i == len(stamps) - 1:
+            if prices[3] is None:
+                prices[3] = _settled_close(meta, zone, day)
+            elif _reopened(ticker, meta, day, prices[3]):
+                continue
         row = _raw(day.isoformat(), prices, signed=ticker.endswith("=F"))
         if row:
             result[row[0]] = row
