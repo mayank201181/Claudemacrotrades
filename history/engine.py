@@ -279,6 +279,11 @@ def merge(spec, old, feed, end, full=False, prior_meta=None):
                 bar_type="ohlc" if candle else "close",
                 checked=spec["second"] if audit.get("current_overlap", audit["overlap"]) else "",
                 status="mismatch" if audit.get("current_mismatches", audit["mismatches"]) else "ok")
+    # A single cash close cannot support a range change. Keep the actual
+    # session clock and clear the label on the second distinct observation.
+    if (spec.get("feed") == "listed" and spec["id"] in {"SET", "FTXIN9"} and
+            spec["source"] == "Yahoo Finance" and item["rows"] == 1 and item["status"] == "ok"):
+        item["status"] = "below_depth"
     if spec.get("feed") == "listed" and audit.get("prefix_check", {}).get("mismatches"):
         item.update(status="mismatch", checked=spec["second"])
     return item, data, audit

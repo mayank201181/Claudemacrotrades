@@ -69,6 +69,10 @@ def route(key):
     if key in CASH:
         symbol, name, _ = CASH[key]
         note = f"{symbol} · {name}. Latest snapshot, history accrues daily."
+        if key == "SET":
+            note += " The hourly series can miss the closing auction. No verified archive join."
+        if key == "FTXIN9":
+            note += " Hourly snapshots do not verify the daily cash close. No approved archive feed."
         if key == "CSI300":
             return dict(feed="listed", source="China Securities Index", symbol="000300",
                         source_url=CSI + "&startDate=20050408",

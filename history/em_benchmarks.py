@@ -30,6 +30,8 @@ REFRESH_DAYS = 35
 # Fetches use the public directory and the published workbook only. Leave
 # headroom for occasional slow static-file responses, but bound a cold scan.
 ARCHIVE_SECONDS = 600
+ARCHIVE_FIRST = date(2006, 1, 1)
+FULL_SECONDS = 2700
 
 
 def route(key):
@@ -40,7 +42,7 @@ def route(key):
                 symbol=f"{REPORT}:{term}Y", calendar="TWD", bar_type="close",
                 source_note=f"EBTS → Daily Benchmarks Yield ({REPORT}), Year {term}. "
                             "Average Yield (%) on dates with actual transactions. "
-                            "Initial collection covers up to 183 days, then appends.",
+                            "Full runs extend the archive in stages. Sparse traded dates only.",
                 convention="EBTS volume-weighted benchmark yield, including matched trades. "
                            "No carry on inactive days. Percent converted to bp.",
                 licence="TPEx market information. Review terms before redistribution.")
@@ -92,15 +94,28 @@ def _files(month):
 def _parse(raw, day):
     with xlrd.open_workbook(file_contents=raw, logfile=StringIO()) as book:
         sheet = book.sheet_by_name(REPORT)
-        if (sheet.cell_value(1, 0).strip() != f"日期 Date：{day:%Y/%m/%d}" or
-                sheet.row_values(3)[:3] != ["Year", "Bond", "Average Yield(%)"] or
-                sheet.row_values(3)[8:10] != ["Trading Value (NTD$)", "Last Trading Date"]):
+        # Some historical files use spaces around date separators. Match
+        # only the published layouts, never a position alone or the noon fix.
+        def stamp(text):
+            return re.sub(r" */ *", "/", str(text).strip())
+
+        header = sheet.row_values(3)
+        legacy = header[:3] == ["Year", "Securities", "Average Yield(%)"]
+        trade = 6 if legacy and len(header) == 8 else 8
+        columns = ["Amount", "Last Trade Date"] if legacy else ["Trading Value (NTD$)", "Last Trading Date"]
+        if (stamp(sheet.cell_value(1, 0)) != f"日期 Date：{day:%Y/%m/%d}" or
+                (not legacy and header[:3] != ["Year", "Bond", "Average Yield(%)"]) or
+                header[trade:trade+2] != columns):
             raise ValueError("TPEx report identity or units changed")
         result, seen = {}, set()
         for n in range(4, 9):
             row = sheet.row_values(n)
+            # Early reports predate the 30Y row and end with a footnote.
+            if (legacy and day.year <= 2011 and n == 8 and seen == {2, 5, 10, 20}
+                    and isinstance(row[0], str) and row[0].strip() and not any(row[1:])):
+                break
             term, bond, percent = row[:3]
-            amount, last = row[8:10]
+            amount, last = row[trade:trade+2]
             if (term not in (2, 5, 10, 20, 30) or term in seen or
                     not isinstance(amount, (int, float)) or not math.isfinite(amount) or amount < 0):
                 raise ValueError("Invalid TPEx tenor or volume")
@@ -109,14 +124,27 @@ def _parse(raw, day):
             # Column 6 is a separate noon reference, also potentially stale.
             if not amount:
                 continue
-            if (not re.fullmatch(r"A\d{5}R?", bond) or last != day.strftime("%Y/%m/%d")
+            if (not re.fullmatch(r"A\d{5}R?", bond) or stamp(last) != day.strftime("%Y/%m/%d")
                     or not isinstance(percent, (int, float)) or not math.isfinite(percent)):
                 raise ValueError("Invalid TPEx transaction")
             result[int(term)] = percent * 100
         return result
 
 
-def _panel(first, last):
+def covered(previous):
+    """Only skip an interval already covered by every validated TPEx tenor."""
+    rows = [previous.get(key) for key in TERMS]
+    for key, meta in zip(TERMS, rows, strict=True):
+        if (not meta or not meta["rows"] or meta["status"] != "ok"
+                or meta["source"] != route(key)["source"] or meta["symbol"] != route(key)["symbol"]
+                or meta["unit"] != "bp"):
+            return None
+    left = date.fromisoformat(max(m["first"] for m in rows))
+    right = date.fromisoformat(min(m["last"] for m in rows))
+    return (left, right) if left < right else None
+
+
+def _panel(first, last, *, resume=None):
     """Read newest months first and retain only a contiguous, validated suffix.
 
     A single old timeout used to fail all tenors if it was the directory,
@@ -124,7 +152,7 @@ def _panel(first, last):
     so a later full scan can extend left. Access refusals and schema changes
     are not missing trades. They always fail the panel.
     """
-    deadline = time.monotonic() + ARCHIVE_SECONDS
+    deadline = time.monotonic() + (FULL_SECONDS if first == ARCHIVE_FIRST else ARCHIVE_SECONDS)
     required = last - timedelta(days=REFRESH_DAYS - 1)
     panel = {}
 
@@ -140,6 +168,11 @@ def _panel(first, last):
     with ThreadPoolExecutor(max_workers=2) as pool:
         through = last
         while through >= first:
+            # Redownload the current window and each tenor's last trade
+            # before skipping any interior month already covered in full.
+            if resume and resume[0] <= through < min(required, resume[1]):
+                through = resume[0] - timedelta(days=1)
+                continue
             month = through.replace(day=1)
             if through < required and time.monotonic() >= deadline:
                 panel[through] = None
@@ -181,11 +214,14 @@ def fetch(ctx, spec, start, end):
     if key not in TERMS or spec["symbol"] != route(key)["symbol"] or spec["unit"] != "bp":
         raise ValueError("Unknown government benchmark")
     last = date.fromisoformat(end)
-    # Bound a cold load instead of making thousands of single-file requests.
-    # The normal append revisits 35 days even for an infrequently traded bond.
-    days = 183 if ctx.full or start == "1800-01-01" else REFRESH_DAYS
-    first = last - timedelta(days=days - 1)
-    panel = ctx.once(("tpex-benchmarks", first, last), lambda: _panel(first, last))
+    if ctx.full and "tpex_covered" in spec:
+        resume = spec["tpex_covered"]
+        panel = ctx.once(("tpex-archive", last, resume), lambda: _panel(ARCHIVE_FIRST, last, resume=resume))
+    else:
+        # Bound one-off probes and first observations in append mode.
+        days = 183 if ctx.full or start == "1800-01-01" else REFRESH_DAYS
+        first = last - timedelta(days=days - 1)
+        panel = ctx.once(("tpex-benchmarks", first, last), lambda: _panel(first, last))
     term = TERMS[key]
     gaps = [day for day, values in panel.items() if values is None]
     rows = [[day.isoformat(), None, None, None, values[term]]

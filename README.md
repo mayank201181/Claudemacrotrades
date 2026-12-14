@@ -150,9 +150,25 @@ former ticker or vendor number. A dedicated replacement keeps its ticker and uni
 | --- | --- |
 | 39 existing government tenors | US Treasury par, Japan MoF constant maturity, RBA F2, ChinaBond government YTM, Bank of Canada, Norges Bank, MAS and AsianBondsOnline. These are generic tenors. The table identifies their construction. Changes are in bp. |
 | 4 German, 4 UK and French, 3 Italian | Bundesbank BBSSY current issues, Refinitiv international bond yields via Sveriges Riksbank SWEA, and Bank of Italy BMK0200 MTS benchmarks. SWEA publishes the next Swedish banking day and omits the precise cut. Expect Italy's daily observations in a monthly batch around the 15th of the next month. |
-| 8 Asian benchmarks | HKGB HKD 5Y, three BNM traded MGS closes and four TPEx EBTS tenors. Taiwan uses only dates with trades. Read up to 183 days initially and 35 on append, with one shared workbook per date. Never carry a zero-volume quote. |
+| 8 Asian benchmarks | HKGB HKD 5Y, three BNM traded MGS closes and four TPEx EBTS tenors. Taiwan uses only dates with trades. Read one shared workbook per date from the TPEx monthly archive, then 35 days on append. Never carry a zero-volume quote. |
 | 7 cash indices | China Securities Index for CSI300, Yahoo Japan for TOPIX and Yahoo Finance for FTXIN9, HSTECH, KOSPI200, PSEI and SET. Snapshots can begin with a single close and accrue on subsequent runs. |
 | 2 spot metals | Dukascopy XAUUSD and XAGUSD BID, last active quote in the hour ending at 17:00 New York. Close only. |
+
+Full runs extend Taiwan back toward 2006 for up to 45 minutes per run. They recheck the
+recent reports and the last trade of every tenor, then skip the archive intersection
+already covered by all four. An old timeout ends that scan at a logged boundary.
+An access denial or unrecognised format fails closed. Keep the stored tenors unchanged.
+Reported row counts measure trades, so the four tenors can differ substantially.
+
+SET and FTXIN9 show `below_depth` with one stored close and remain subject to the
+normal calendar. Yahoo hourly snapshots cannot establish the SET closing auction or
+the FTSE China A50 daily cash close. [EODData terms](https://www.eoddata.com/about/terms.aspx)
+restrict automated site downloads and commercial use. Retain only observed daily closes.
+
+NZON follows the [RBNZ B2 interbank overnight closing rate](https://www.rbnz.govt.nz/en/statistics/series/exchange-and-interest-rates/wholesale-interest-rates)
+(INM.DN.NZK). A publisher denial remains visible. [BIS D.NZ](https://stats.bis.org/api/v1/data/WS_CBPOL/D.NZ?format=csv)
+reports the policy OCR from 1999-03-17. Neither it nor NZFBF's compounded OCR index
+can fill the interbank series.
 
 The remaining 35 instruments have no approved equivalent. They stay searchable below other
 results with the exclusion reason and former link. They have no shard, retry or daily failure

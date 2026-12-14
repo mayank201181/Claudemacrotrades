@@ -249,3 +249,111 @@ def test_archive_timeout_next_to_denial_still_surfaces_denial(monkeypatch):
     monkeypatch.setattr(em, "_parse", lambda raw, d: {2: d.day})
     with pytest.raises(requests.HTTPError):
         em._panel(date(2026, 9, 1), LAST)
+
+
+@pytest.mark.parametrize("width,year", [(8, 2007), (10, 2010), (10, 2015)])
+def test_legacy_tpex_workbooks_bind_transaction_date_and_exclude_carried_rows(panel, monkeypatch, width, year):
+    day = LAST.replace(year=year)
+    text = day.strftime("%Y / %m / %d")
+    panel[3][1] = "Securities"
+    panel[3][8:] = ["Amount", "Last Trade Date"]
+    for n in range(4, 9):
+        if n != 5:
+            panel[n][-1] = text
+    if year < 2012:
+        panel[8] = ["Footnote"] + [""] * 9
+    if width == 8:
+        for row in panel.values():
+            del row[6:8]
+    with em.xlrd.open_workbook() as book:
+        sheet = book.sheet_by_name(em.REPORT)
+        monkeypatch.setattr(sheet, "cell_value", lambda i, j: "日期 Date：" + text)
+    expected = {2, 10, 20} if year < 2012 else {2, 10, 20, 30}
+    assert em._parse(b"", day).keys() == expected
+    panel[4][-1] = EARLIER
+    with pytest.raises(ValueError, match="transaction"):
+        em._parse(b"", day)
+    panel[3][-2] = "Noon reference"
+    with pytest.raises(ValueError, match="identity"):
+        em._parse(b"", day)
+
+
+def test_tpex_resumption_only_skips_shared_interior_and_still_reads_last_trade(monkeypatch):
+    first = date(2024, 1, 1)
+    anchor = date(2026, 7, 1)
+    prior = {s["id"]: dict(s, first=str(first), last=str(LAST), rows=len(s), status="ok") for s in routed()}
+    prior["TW30Y"].update(last=str(anchor))
+    prior["TW2Y"].update(first=str(first - timedelta(days=90)))
+    window = em.covered(prior)
+    assert window == (first, anchor)
+    prior["TW30Y"].update(status="failed")
+    assert em.covered(prior) is None
+    calls = []
+
+    def directory(month):
+        calls.append(month)
+        return {LAST if month.month == LAST.month and month.year == LAST.year else month: "file"}
+
+    monkeypatch.setattr(em, "_files", directory)
+    monkeypatch.setattr(em, "_get", lambda url: b"")
+    monkeypatch.setattr(em, "_parse", lambda raw, d: {2: d.day})
+    older = date(2023, 12, 1)
+    result = em._panel(older, LAST, resume=window)
+    assert {older, anchor, LAST} <= result.keys()
+    assert not any(first <= month < anchor for month in calls)
+
+
+def test_tpex_full_writer_uses_archive_once_and_keeps_sparse_prints(monkeypatch):
+    from datetime import UTC, datetime
+    from history import extensions
+    from history.run import refresh
+    from history.store import unpack
+
+    calls = []
+    earlier = LAST.replace(year=2015)
+
+    def snapshot(first, last, *, resume=None):
+        calls.append((first, last, resume))
+        return {earlier: {term: earlier.day + term for term in em.TERMS.values()}, last: {2: last.day}}
+
+    class Store:
+        index = None
+        shards = {}
+
+        def transfer(self, payload=None, **kwargs):
+            if payload is None:
+                return self.index
+            if "previous" in kwargs:
+                self.index = payload
+            if "id" in kwargs:
+                self.shards[kwargs["id"]] = unpack(payload)
+
+        def load(self, item):
+            return self.shards[item["id"]]
+
+    store = Store()
+    monkeypatch.setattr(em, "_panel", snapshot)
+    specs = [s for s in extensions.universe() if s["id"] in em.TERMS]
+    now = datetime(2026, 12, 13, tzinfo=UTC)
+    summary = refresh(store, specs, sources, "full", "1-1", now)
+    assert summary["failed"] == 0
+    assert calls == [(em.ARCHIVE_FIRST, LAST, None)]
+    assert all(shard["d"][0] == str(earlier) for shard in store.shards.values())
+    assert store.shards["TW30Y"]["d"] == [str(earlier)]
+    assert store.shards["TW2Y"]["d"][-1] == str(LAST)
+
+
+@pytest.mark.parametrize("key", ["SET", "FTXIN9"])
+def test_cash_snapshot_below_depth_until_a_second_distinct_date(key):
+    from history import engine, extensions
+    spec = next(s for s in extensions.universe() if s["id"] == key)
+    yesterday = LAST - timedelta(days=1)
+    snapshot = {"primary": [[str(yesterday), None, None, None, yesterday.day]]}
+    old, shard, _ = engine.merge(spec, None, snapshot, str(LAST), full=True)
+    assert old["status"] == "below_depth" and old["rows"] == 1
+    assert engine.freshness(old, str(LAST), [])["stale"] == 1
+    again, _, _ = engine.merge(spec, shard, snapshot, str(LAST), prior_meta=old)
+    assert again["status"] == "below_depth"
+    today = {"primary": [[str(LAST), None, None, None, LAST.day]]}
+    item, data, _ = engine.merge(spec, shard, today, str(LAST), prior_meta=old)
+    assert item["status"] == "ok" and data["d"] == [str(yesterday), str(LAST)]

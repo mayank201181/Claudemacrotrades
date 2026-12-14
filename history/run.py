@@ -76,6 +76,9 @@ def refresh(store, specs, provider, mode, run_id, now, *, health=False, remote_c
             review.peer = peer_closes(key, peers, previous)
             phase = "fetch"
             lower = FIRST if full or not old else min(start, old["d"][-(WINDOW + 1):][0])
+            if spec.get("feed") == "em_benchmarks":
+                from .em_benchmarks import covered
+                spec = dict(spec, tpex_covered=covered(previous) if full else None)
             if spec.get("discontinued"):
                 lower = min(lower, expected)
             if full and prior and key == "TOPIX" and spec["feed"] == "listed":
