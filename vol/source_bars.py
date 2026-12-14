@@ -9,6 +9,7 @@ import re
 from urllib.parse import quote, urlencode
 from zoneinfo import ZoneInfo
 from hybrid.market_sources import ENERGY_FUTURES
+from hybrid import duka_guard, cnh_repair
 from hybrid.transport import get_bytes
 
 UTC = timezone.utc
@@ -53,7 +54,7 @@ def duka(sym,interval,until,limit):
     if not raw.startswith("a45(") or not raw.endswith(");"):
         raise ValueError("Unexpected Dukascopy chart envelope")
     out={}
-    for row in json.loads(raw[4:-2]) or []:
+    for row in duka_guard.chart(sym, json.loads(raw[4:-2]), daily=interval=="1DAY"):
         if not row or len(row)!=6:continue
         ms,op,hi,lo,cl,volume=row
         if ms%3600000 or ms>cut*1000 or not volume or volume<=0 or not valid(op,hi,lo,cl):continue
@@ -212,18 +213,13 @@ def ny_partial(records,as_of,now):
 
 def cn_month(yr,month):
     """Historical hourly archives provide the 2012–14 history missing in chart/json3."""
-    import calendar,lzma,struct
-    source=f"https://www.dukascopy.com/datafeed/USDCNH/{yr}/{month-1:02}/BID_candles_hour_1.bi5"
-    try:data=lzma.decompress(get_bytes(source,timeout=12))
-    except lzma.LZMAError as exc:raise ValueError("Invalid hourly binary archive") from exc
-    layout=struct.Struct(">5If")
-    if len(data)!=calendar.monthrange(yr,month)[1]*24*layout.size:raise ValueError("Partial hourly archive")
-    start=datetime(yr,month,1,tzinfo=UTC);out={}
-    for i,(offset,op,cl,lo,hi,volume) in enumerate(layout.iter_unpack(data)):
-        if offset!=3600*i:raise ValueError("Incorrect hourly archive offset")
-        if volume>0 and valid(op,hi,lo,cl):
-            out[start+timedelta(seconds=offset)]=(op/1e5,hi/1e5,lo/1e5,cl/1e5)
-    return out
+    import lzma
+    source=f"https://datafeed.dukascopy.com/datafeed/USDCNH/{yr}/{month-1:02}/BID_candles_hour_1.bi5"
+    try:
+        return cnh_repair._binary("USDCNH", date(yr,month,1), get_bytes(source,timeout=12))
+    except lzma.LZMAError as exc:
+        raise ValueError("Invalid hourly binary archive") from exc
+
 
 def cnh_history(lo,hi,fixed):
     start=max(lo-DAY,date(2012,6,25));cursor=start;raw={}
@@ -242,6 +238,7 @@ def cnh_history(lo,hi,fixed):
     # verified terminal close is usable when the full hourly path is absent, including archive gaps.
     for d,c in fixed.items():
         if not str(lo)<=d<=str(hi):continue
+        if not duka_guard.stored("USDCNH", d, (None, None, None, c)):continue
         got=calculated.get(d)
         if got is None or abs(got[3]/c-1)>0.002:calculated[d]=(None,None,None,c)
     return calculated

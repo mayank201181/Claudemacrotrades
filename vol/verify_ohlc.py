@@ -11,6 +11,7 @@ from urllib.parse import urlencode
 from zoneinfo import ZoneInfo
 
 from hybrid.transport import get_bytes
+from hybrid import duka_guard
 
 SYMBOLS=("EURUSD","USDJPY","AUDUSD")
 
@@ -27,7 +28,7 @@ def compare(cache,as_of,fetch=get_bytes):
         script=fetch(url,headers={"Referer":"https://freeserv.dukascopy.com/"},timeout=25).decode().strip()
         if not script.startswith("hourcheck(") or not script.endswith(");"):raise ValueError("Unexpected H1 response")
         byday=defaultdict(dict)
-        for tick in json.loads(script[len("hourcheck("):-2]):
+        for tick in duka_guard.chart(symbol, json.loads(script[len("hourcheck("):-2])):
             if not tick:continue
             stamp,op,hi,lo,cl,volume=tick;t=datetime.fromtimestamp(stamp/1000,timezone.utc)
             local = t.astimezone(zone)

@@ -10,6 +10,7 @@ from zoneinfo import ZoneInfo
 from pandas.tseries.holiday import USFederalHolidayCalendar
 
 from .cnh import CHART
+from . import duka_guard
 from .transport import get_bytes
 
 NY = ZoneInfo("America/New_York")
@@ -52,9 +53,9 @@ def valid(row):
     return all(isinstance(x, (int, float)) and isfinite(x) and x > 0 for x in row)
 
 
-def duka_open(rows, start, end):
+def duka_open(rows, start, end, symbol=""):
     result = {}
-    for row in rows or ():
+    for row in duka_guard.chart(symbol, rows):
         if not row or len(row) != 6:
             continue
         stamp, op, high, low, close, volume = row
@@ -81,7 +82,7 @@ def dukascopy(symbol, start, end):
                          timeout=15).decode().strip()
         if not body.startswith("a55(") or not body.endswith(");"):
             raise ValueError("Invalid two-sided quote envelope")
-        return duka_open(json.loads(body[4:-2]), start, end)
+        return duka_open(json.loads(body[4:-2]), start, end, symbol)
     return bid_ask(side("BID"), side("ASK"))
 
 
