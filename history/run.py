@@ -80,6 +80,14 @@ def refresh(store, specs, provider, mode, run_id, now, *, health=False, remote_c
                 lower = min(lower, expected)
             if full and prior and key == "TOPIX" and spec["feed"] == "listed":
                 spec = dict(spec, topix_existing=old["d"])
+            # Retry a missing prefix on append too. Stop requesting deep
+            # history once the original Yahoo/Naver boundary is established.
+            recover_ks200 = False
+            if key == "KOSPI200" and spec["feed"] == "listed":
+                spec = dict(spec, stored_ks200_day=(prior or {}).get("last"))
+                recover_ks200 = bool(prior and not prior.get("prefix_last"))
+                if recover_ks200:
+                    lower = FIRST
             if full and spec.get("hk_reference") and prior and not prior.get("prefix_last"):
                 # Verify the join against the first stored ADB close, not just today's snapshot.
                 spec = dict(spec, hk_boundary=(old["d"][0], old["c"][0]))
@@ -91,7 +99,7 @@ def refresh(store, specs, provider, mode, run_id, now, *, health=False, remote_c
                         review.observe(events)
                     review.observe(getattr(ctx, "rejected", {}).get(key, ()))
             phase = "merge"
-            (item, data, audit), batch = review.combine(spec, old, batch, full, prior)
+            (item, data, audit), batch = review.combine(spec, old, batch, full or recover_ks200, prior)
             if batch.get("secondary"):
                 secondary[key] = {r[0]: r[4] for r in batch["secondary"]
                                   if r[0] <= expected and r[4] is not None}
@@ -103,7 +111,7 @@ def refresh(store, specs, provider, mode, run_id, now, *, health=False, remote_c
                 phase = "stage"
                 store.transfer(payload, id=key, sha=item["sha256"])
             selected[key] = data
-            if not prior:
+            if not prior or (recover_ks200 and item["first"] < prior["first"]):
                 starts[key] = data["d"][0]
         except NoPrints as exc:
             # Only verified tapes can report sparse days. Keep any good history
