@@ -122,3 +122,14 @@ test('the Trades tab: ITD sums the whole book, YTD the year alone', async () => 
   assert.match(ytd.body, /carried from 31 Dec at 103 \(\+1\.50R booked in 2026\)/);
   assert.ok(!/P01|P02|P03/.test(ytd.body));
 });
+
+test('a close stamped before 08:00 SGT on 1 Jan is last year (31 Dec New York session), later is this year', () => {
+  const { ytdView } = require('../site/ytd.js');
+  const mk = (pid, closed) => ({ model: 'fable', pid, status: 'closed-target', tclass: 'tactical', opened: '2026-12-20',
+    filled: '2026-12-21', closed, entry: 1, stop: 0.99, target: 1.02, direction: 1, result_r: 1.5, meta: {},
+    marks: [{ d: '2026-12-30', r: 0.5, mark: 1.005 }] });
+  const v = ytdView({ trades: [mk('P12', '2027-01-01 01:00 SGT'), mk('P13', '2027-01-01 09:00 SGT'), mk('P14', '2027-01-02')] }, '2027-01-05');
+  const by = Object.fromEntries(v.trades.map((t) => [t.pid, t]));
+  assert.deepEqual(Object.keys(by).sort(), ['P13', 'P14']);
+  assert.equal(by.P13.result_r, 1);
+});

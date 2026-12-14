@@ -12,6 +12,17 @@
   const num = (x) => (x == null || x === '' || !Number.isFinite(Number(x)) ? null : Number(x));
   const isFinal = (t) => !/^(open|pending)$/.test(t.status || '');
   const endOf = (t) => (isFinal(t) ? d10(t.closed) || d10(t.last_seen) : '');
+  // A close stamped "YYYY-MM-DD HH:MM SGT" before 08:00 SGT on 1 Jan (00:00 UTC, the marker's year-end capture point)
+  // happened in the 31 Dec session (an FX card closed before the New York close), so it belongs to the earlier year.
+  // Codex P1 on #468. Date-only closes keep the date rule.
+  function endedBefore(t, B) {
+    if (!isFinal(t)) return false;
+    const s = String(t.closed || t.last_seen || '');
+    const m = s.match(/^(\d{4}-\d{2}-\d{2})\s+(\d{1,2}):(\d{2})\s*SGT/);
+    if (m) return Date.parse(m[1] + 'T00:00:00Z') - 8 * 3600000 + (Number(m[2]) * 60 + Number(m[3])) * 60000 < Date.parse(B + 'T00:00:00Z');
+    const end = endOf(t);
+    return !!end && end < B;
+  }
 
   // The year-end mark a carried trade starts the year from, or null.
   // `prevEnd`: the last day of the earlier year (a simulation passes another day).
@@ -32,8 +43,7 @@
     const prevEnd = new Date(Date.parse(B + 'T00:00:00Z') - 86400000).toISOString().slice(0, 10);
     const trades = [], carried = [], unmarked = [];
     for (const t of data.trades || []) {
-      const end = endOf(t);
-      if (end && end < B) continue; // ended in an earlier year: that year's P&L
+      if (endedBefore(t, B)) continue; // ended in an earlier year: that year's P&L
       const fd = d10(t.filled);
       // The marker's year-end mark is authoritative: an FX card filled early on 1 Jan SGT, before the 31 Dec New York
       // close, carries one and is rebased on it (Codex P1 on #468). Without one, the fill date decides.
