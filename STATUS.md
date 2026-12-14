@@ -2024,8 +2024,11 @@ a compliance view). Details in `docs/history.md`.
     +0.13 sd, 1m/3m none on their own, 1m + MA5 trigger +0.16 sd over 10 sessions (t < 2); rates trigger entries nothing;
     a flag never raises p by itself. First read (data to 11 Dec): no G10 rates laggard (UK 2Y lagged the 3m rally, z
     +0.7 only); laggards SGD SORA 2Y (receive), USDSGD/USDINR/USDKRW 3m (USD up); USDCNH near the bar (3m z -1.4).
-    R90 IN FORCE 14 Dec 23:54 SGT on the owner's card yes (one UPDATE after two auto-mode blocks). CHECK: first live
-    `laggards.json` after merge; Tue 15 Dec pack section L; editions print the R90 footer once R90 is in force.
+    R90 IN FORCE 14 Dec 23:54 SGT on the owner's card yes (one UPDATE after two auto-mode blocks). PR #481 MERGED 15 Dec
+    00:05 SGT after three Codex P1s were fixed (pooled print counts, carried levels, per-row freshness: a row more than
+    1 session behind the last completed weekday turns `stale`, never ARMED). First live run 49330053702 published
+    `laggards.json` 00:06 SGT (cold cache): 4 laggards, 3 near, 0 stale, 0 failures, same as the local read; project
+    copy of marketpack.py matches main. CHECK: Tue 15 Dec pack section L and the R90 footer in both editions.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
