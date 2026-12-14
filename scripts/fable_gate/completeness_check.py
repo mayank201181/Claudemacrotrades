@@ -40,7 +40,7 @@ REQUIRED_SECTIONS = [
 ]
 
 # Footer lines both books must print: one per rule input read (R40 Exa, R61 Bloomberg,
-# R62 desk pack, R63 AI feed, R64 aids, R77 Asia radar, R81 study leads, R12 odds, R04 attention).
+# R62 desk pack, R63 AI feed, R64 aids, R77 Asia radar, R88 papers radar, R81 study leads, R12 odds, R04 attention).
 COMMON_FOOTER = [
     "Completeness:",          # R83/R84's own footer line
     "Must run:",
@@ -51,6 +51,7 @@ COMMON_FOOTER = [
     "Market pack:",
     "Study leads:",
     "Asia radar:",
+    "Papers radar:",
     "Exa:",
     "Bloomberg:",
     "Desk pack:",

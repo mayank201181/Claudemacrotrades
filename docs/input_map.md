@@ -11,6 +11,7 @@ Times are SGT. "Both" = the Fable and Opus Takeaways (every rule in force is sco
 | Transcripts | Claude feeder `trig_011ybXd1mZjsDPYWFyu7VtX6` (Haiku thread) | 04:20 | Drive `transcripts_index_latest` + parts | Opus YouTube and Podcast digests | their prompts |
 | YouTube / Podcast digests | Opus tasks `trig_0194QEVw…`, `trig_01MQsXTV…`; Gemini copies | 05:00-06:30 | email | both | spec 1.1-1.2 |
 | Countries data | GitHub workflow `countries.yml` (Astra A29-A46) | 05:40 (backups 06:52, 08:13) | branch `countries-data` | both | R62 desk pack, section 1 |
+| Papers radar (central bank, BIS, IMF and research publications) | Claude task `trig_01PAx6Ha1ZN3vWhV7SfefUbZ`, `scripts/papers_radar/pubs_feeds.py` + prompt | 05:40 Mon-Fri | Drive `papers_scan_latest` | both | R88 |
 | GDELT attention | Claude feeder `trig_01LpdVu1…` | 05:45 | Drive `gdelt_attention_latest` | both | R04 |
 | Exa sweep | Claude task `trig_01GdJdKD…` | 05:51 | Drive `exa_sweep_latest` | both | R40 |
 | Bloomberg headlines | Claude task `trig_01Dxx6Vy…` | 05:56 | Drive `bloomberg_headlines_latest` | both | R61 (from Sun 6 Dec) |
