@@ -14,6 +14,7 @@ from zipfile import ZipFile
 
 from scripts.freshness import is_session
 from .accuracy_relative import INDICES, SPOTS
+from .jump_evidence import Controls, RATES, matched_ny
 
 ECB = "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip"
 RELATED = {**SPOTS, **INDICES, **{v: k for k, v in {**SPOTS, **INDICES}.items()}}
@@ -131,6 +132,7 @@ class Evidence:
         self.book = book
         self.control = getattr(book, "ecb_controls", None)
         self.remote = remote
+        self.jumps = Controls(remote)
         self.official = dict(getattr(book, "cboe_controls", {}))
         self.proxies = {}
         self.excluded = {}
@@ -155,18 +157,32 @@ class Evidence:
     def _move(self, key, day, spec):
         days = self.book.data.get(key, {}).get("d", ())
         pos = bisect_left(days, day)
-        if not pos or pos >= len(days)-1 or days[pos] != day:
+        if not pos or pos >= len(days) or days[pos] != day:
             return
         edge = spec.get("primary_first") or spec.get("splice") or ""
-        if edge and days[max(0, pos-61)] < edge <= days[pos+1]:
-            return
         primary = self.book.col(key)
         excluded = self._unsafe(key)
+        dates = days[pos-1:pos+1]
+        if excluded.intersection(dates):
+            return
+        if key in RATES and self.jumps.rates(key, spec, primary, dates):
+            return "EXPLAINED", "official_move"
+        native_fx = (spec.get("asset_class") == "FX" and len(key) == 6
+                     and spec.get("feed") in {"duka", "nyhour", "cross"}
+                     and (not spec.get("prefix") or edge and dates[0] >= edge)
+                     and dates[0] > (spec.get("prefix_last") or ""))
+        if (native_fx and spec["feed"] != "cross"
+                and matched_ny(self.book, key, spec["feed"], dates, self._unsafe)):
+            return "EXPLAINED", "related_move"
+        if pos >= len(days)-1 or edge and days[max(0, pos-61)] < edge <= days[pos+1]:
+            return
         if (spec.get("asset_class") == "FX" and len(key) == 6 and
                 "ECB" not in spec.get("source", "") and
                 not ("ECB" in spec.get("prefix", "") and (not edge or day < edge))):
             if _confirms(primary, self._fx(key), days, pos, excluded):
                 return "EXPLAINED", "official_move"
+        if native_fx and _confirms(primary, self.jumps.h10(key), days, pos, excluded):
+            return "EXPLAINED", "official_move"
         peer = RELATED.get(key)
         if peer and peer in self.book.data:
             omit = excluded | self._unsafe(peer)
