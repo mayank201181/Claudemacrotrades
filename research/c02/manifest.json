@@ -1,0 +1,334 @@
+{
+  "study": "C02",
+  "as_of": "2026-12-14T16:06:00Z",
+  "registered_utc": "2026-12-14T16:28:05+00:00",
+  "branch": "astra/c02-uk-nowcast",
+  "git_base": "6182fbb2aaa765093116e87e72c1a5b3e3f206e5",
+  "staged_from": "mayank201181/Claudemacrotrades@codex-inputs",
+  "staged_commit": "a5f0e3b994aee30d2cd3f2a577f7c46a4121cb75",
+  "definitions_sha256": "b1734be82e7664e7c75e99cf4609b6eb4f583d9be3bd9d6d5ab0b1132a8f51e4",
+  "candidates_sha256": "133ea8dba3d02e199e577c383aecbd17f1e5ce086addbb01bc31799a098dffd5",
+  "frozen_sha256": {
+    "definitions.md": "b1734be82e7664e7c75e99cf4609b6eb4f583d9be3bd9d6d5ab0b1132a8f51e4",
+    "candidates.csv": "133ea8dba3d02e199e577c383aecbd17f1e5ce086addbb01bc31799a098dffd5",
+    "code/cpi_map.csv": "3772a634817578b2a54768c2852a9f56baeb79f76a84076844ed56067c557a64",
+    "code/boe_private.csv": "7767a669bf5f8dfa285cc10b81245fe52bffabb2982394acb47d431036d88841",
+    "prior_research.csv": "a236a37a4d817efbc1c0f0d10777c35687d35866010b61726cbb28fc2447525e"
+  },
+  "grid_rows": 86,
+  "non_benchmarks": 27,
+  "release_targets": 16,
+  "holdout_from": "2024-01",
+  "first_origin": "2012-01",
+  "exclude_for_robustness": [
+    "2020-05",
+    "2021-12"
+  ],
+  "inputs": {
+    "README.md": {
+      "url": "https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/a5f0e3b994aee30d2cd3f2a577f7c46a4121cb75/README.md",
+      "sha256": "3007356ff068709a6f5cfdc5b9dcddd1d598ab5bf9b22d5f1a87c47b654544c6"
+    },
+    "mm23.csv.gz": {
+      "url": "https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/a5f0e3b994aee30d2cd3f2a577f7c46a4121cb75/uk/mm23.csv.gz",
+      "sha256": "1646fd2d89149d22e8918282576a71e867b86456b464810ea882d3b01c1f6b4f"
+    },
+    "lms.csv.gz": {
+      "url": "https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/a5f0e3b994aee30d2cd3f2a577f7c46a4121cb75/uk/lms.csv.gz",
+      "sha256": "832fba7433c325f44140ef457ea424b0aa6176b0733f61d22117ddef6aa3ec34"
+    },
+    "ppi.csv.gz": {
+      "url": "https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/a5f0e3b994aee30d2cd3f2a577f7c46a4121cb75/uk/ppi.csv.gz",
+      "sha256": "d6a131a941b804e09063ac4868c0f5f1e34a59be72a9f78182e3f7b29cbc48fc"
+    },
+    "fuel_2003_2017.csv": {
+      "url": "https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/a5f0e3b994aee30d2cd3f2a577f7c46a4121cb75/uk/fuel_2003_2017.csv",
+      "sha256": "602a06e8a1b557f42fe93e013e88d3c06075fe376dbcd944b40e0493401247f9"
+    },
+    "fuel_2018on.csv": {
+      "url": "https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/a5f0e3b994aee30d2cd3f2a577f7c46a4121cb75/uk/fuel_2018on.csv",
+      "sha256": "603428009799aa8461651d47d75f133ecdd1657d78d0ed9ffa417ce4315f6423"
+    },
+    "gb_events.csv": {
+      "url": "https://raw.githubusercontent.com/amedrycki/ForexFactoryScraper/708acbcf48840e70d9c904a1a1d547463a79133a/forex_factory_history.csv",
+      "sha256": "bd1ae1c482d5c1af28693b30f338bda4fdcdb89b81909bf4ac1b73e86eeab9f5"
+    },
+    "poll-myfx.json": {
+      "url": "https://raw.githubusercontent.com/QuarkFX/forex-economic-calendar/f78160bc8e8d25888dbe542bd02d068f16a1eb7c/output/myfxbook_thisweek.json",
+      "sha256": "94f4b85a7b919c89caf1a243085311f8d72fe72f8a98d800f018ec533e3e9834"
+    },
+    "poll-ff.json": {
+      "url": "https://raw.githubusercontent.com/Noman123p/ff-news-desk/7b028cf5ab72f0444f8132baf2b4573dff57330c/data/weeks/2026-12-13.json",
+      "sha256": "b6aca607c1e1fd0095b64661f26b9d5852676153782dd9effecaf21005c2f47c"
+    },
+    "calendar-2013.csv": {
+      "sha256": "81b461f83312eabd570c91ad0c3c2861c1a4898354e3067f3bc317c91592191c",
+      "url": "https://raw.githubusercontent.com/yiyousiow000814/XAUUSD-Calendar-Agent/ae0ec72cdc79430b0e806a719496c33c7fded4a3/data/Economic_Calendar/2013/2013_calendar.csv"
+    },
+    "calendar-2014.csv": {
+      "sha256": "bff380c48428370161810cb1536ab897297fe1c25466b7a65406966e40c6878f",
+      "url": "https://raw.githubusercontent.com/yiyousiow000814/XAUUSD-Calendar-Agent/ae0ec72cdc79430b0e806a719496c33c7fded4a3/data/Economic_Calendar/2014/2014_calendar.csv"
+    },
+    "calendar-2025.csv": {
+      "sha256": "448605f8eb203acac3b1a5d6f7af3a2eec8c4cca124278a2be45013902eba486",
+      "url": "https://raw.githubusercontent.com/yiyousiow000814/XAUUSD-Calendar-Agent/ae0ec72cdc79430b0e806a719496c33c7fded4a3/data/Economic_Calendar/2025/2025_calendar.csv"
+    },
+    "calendar-2026.csv": {
+      "sha256": "70cb8612f9462a6d88caf4cb57a1968e89fc507363aceb9dca069aea702c2221",
+      "url": "https://raw.githubusercontent.com/yiyousiow000814/XAUUSD-Calendar-Agent/ae0ec72cdc79430b0e806a719496c33c7fded4a3/data/Economic_Calendar/2026/2026_calendar.csv"
+    },
+    "kai9-2026-08.csv": {
+      "sha256": "daf12fcb7cc1206f0421ca851f002edaa18170edb39a647818018cad87d6ad68",
+      "url": "https://raw.githubusercontent.com/liangzixuan/investing/f045dc15c39ded42404a8293fb6de2a5798fe66b/tests/fixtures/ons-labour-earnings/daf12fcb7cc1206f0421ca851f002edaa18170edb39a647818018cad87d6ad68.csv"
+    },
+    "kai9-2026-09.csv": {
+      "sha256": "d5a0e383f6d3c7a74bc86c07e83345a3de2e05f130a7c140a2c8152ff30a01ba",
+      "url": "https://raw.githubusercontent.com/liangzixuan/investing/f045dc15c39ded42404a8293fb6de2a5798fe66b/tests/fixtures/ons-labour-earnings/d5a0e383f6d3c7a74bc86c07e83345a3de2e05f130a7c140a2c8152ff30a01ba.csv"
+    },
+    "kai9-2026-10.csv": {
+      "sha256": "f974e52716d334bd42e285e056ab0204b730d923fed5d4fbeb59447d741b3578",
+      "url": "https://raw.githubusercontent.com/liangzixuan/investing/f045dc15c39ded42404a8293fb6de2a5798fe66b/tests/fixtures/ons-labour-earnings/f974e52716d334bd42e285e056ab0204b730d923fed5d4fbeb59447d741b3578.csv"
+    },
+    "kaj4-2026-07.json": {
+      "sha256": "4e8b552bb71f4ff22612c9fc2971be8303f9acfbd8aa658b315648c3a8d4ddd6",
+      "url": "https://raw.githubusercontent.com/bruce851117/economic-data-dashboard/855acec8b497072c5007d5b7d0c3118f7682fa17/data/uk_macro.json"
+    },
+    "kaj4-2026-08.json": {
+      "sha256": "9b2629dec18cd4369c0d9469662c276c0c608d26588e0b05b644cd88165cf31f",
+      "url": "https://raw.githubusercontent.com/bruce851117/economic-data-dashboard/61ba7a8128f2fcec0782ac888a366e78ac7752ce/data/uk_macro.json"
+    },
+    "mgrz-2026-08.csv": {
+      "sha256": "66f23ef77e2e44e5f73bd989fcf6c4b3ff7235cba106861676529a166cf2e682",
+      "url": "https://raw.githubusercontent.com/liangzixuan/investing/f045dc15c39ded42404a8293fb6de2a5798fe66b/tests/fixtures/ons-labour-level/66f23ef77e2e44e5f73bd989fcf6c4b3ff7235cba106861676529a166cf2e682.csv"
+    },
+    "mgrz-2026-09.csv": {
+      "sha256": "400b6004f2c9190c1f3f9a37ce64c43922e1757c3abec39a992f08dc72d2d49d",
+      "url": "https://raw.githubusercontent.com/liangzixuan/investing/f045dc15c39ded42404a8293fb6de2a5798fe66b/tests/fixtures/ons-labour-level/400b6004f2c9190c1f3f9a37ce64c43922e1757c3abec39a992f08dc72d2d49d.csv"
+    },
+    "mgrz-2026-10.csv": {
+      "sha256": "55402f458931c41b131e1a66ba282c8725007214a25a140eaabe108a439e2598",
+      "url": "https://raw.githubusercontent.com/liangzixuan/investing/f045dc15c39ded42404a8293fb6de2a5798fe66b/tests/fixtures/ons-labour-level/55402f458931c41b131e1a66ba282c8725007214a25a140eaabe108a439e2598.csv"
+    },
+    "mgsc-2026-08.csv": {
+      "sha256": "cbbd3d131ab1f981d4d4b0ecf9eedc22e9c7b2e94b57b4806be17e237f72d035",
+      "url": "https://raw.githubusercontent.com/liangzixuan/investing/f045dc15c39ded42404a8293fb6de2a5798fe66b/tests/fixtures/ons-labour-level/cbbd3d131ab1f981d4d4b0ecf9eedc22e9c7b2e94b57b4806be17e237f72d035.csv"
+    },
+    "mgsc-2026-09.csv": {
+      "sha256": "6ca79b208db972df7b3b8d2285dcb0ad37e56141ecaf2fce78db317f3a3e3b3f",
+      "url": "https://raw.githubusercontent.com/liangzixuan/investing/f045dc15c39ded42404a8293fb6de2a5798fe66b/tests/fixtures/ons-labour-level/6ca79b208db972df7b3b8d2285dcb0ad37e56141ecaf2fce78db317f3a3e3b3f.csv"
+    },
+    "mgsc-2026-10.csv": {
+      "sha256": "2b0e2c7c65c5b6afcfae5bf13b6b01e4fce48e1f7ae8621ddb82113c1efc5100",
+      "url": "https://raw.githubusercontent.com/liangzixuan/investing/f045dc15c39ded42404a8293fb6de2a5798fe66b/tests/fixtures/ons-labour-level/2b0e2c7c65c5b6afcfae5bf13b6b01e4fce48e1f7ae8621ddb82113c1efc5100.csv"
+    },
+    "paye-2026-09.json": {
+      "sha256": "0689a8e4f768882afdd5afbe0535ac06e769689ab772c457377cc79d4cc473e3",
+      "url": "https://raw.githubusercontent.com/bruce851117/economic-data-dashboard/55a9917fd9fcb736888e3014298c4f88460dca96/data/uk_macro.json"
+    },
+    "paye-2026-10.json": {
+      "sha256": "a172f98d62ee3465543ccb5f78eda5fef8c3d0b368bd5e1987a10bb382e60ba1",
+      "url": "https://raw.githubusercontent.com/bruce851117/economic-data-dashboard/334e637dd1c727a491a8ca10dc4c680df8771786/data/uk_macro.json"
+    },
+    "paye-2026-11.json": {
+      "sha256": "d5e2d61f71b73898075b6b44929f1c177e5866c97b9a054b2451a29c6c1a5ffa",
+      "url": "https://raw.githubusercontent.com/bruce851117/economic-data-dashboard/32a29eb0d4565bddf423c83b9b714d7e76ff51b6/data/uk_macro.json"
+    },
+    "regular-2026-07.json": {
+      "sha256": "b120696c8322f42ab3a4f5e309d11170fd130ef615a5536d3024f032070cafbf",
+      "url": "https://raw.githubusercontent.com/bruce851117/mh-archive-pipeline/e0e14d98f67a28f33f0dd2018b89b03474d96ebf/data/archive/2026/07/2026-07-21.json"
+    },
+    "regular.csv": {
+      "sha256": "e13d1480f2a855b9c823c0854e08f06edfdc5799456237be22d0924fec9741af",
+      "url": "https://raw.githubusercontent.com/omarbesbes/Economic-Calendar-Scraper-Investing.com/6e6b463ef1b3db163203d3d8ea08e0676de7f8ff/complete_direct_js_scraper_139237_events_20250816_174328.csv"
+    },
+    "paye-2026-05.json": {
+      "sha256": "cccdfaca4564398562e009af0ac7468b73039540375bb1ccf5e89d1a9722be1f",
+      "url": "https://raw.githubusercontent.com/times/times-channel-britain-at-a-glance-data/556bcd1f4c0185aaa7e96c024b711af6078939ee/sparklines-page.json"
+    },
+    "paye-2026-06.json": {
+      "sha256": "65d8591788f9f5ebbda504ab5840dd86428a6b88c29837fc36fceb24e2a5c5b3",
+      "url": "https://raw.githubusercontent.com/times/times-channel-britain-at-a-glance-data/988bcd14cf3b71342dae0b374d61b784163e5573/sparklines-page.json"
+    },
+    "paye-2026-07.json": {
+      "sha256": "653af645d4ded35e3f09a7ce0841b96d7f4e8d21ff7f55c52430d8dd9085662e",
+      "url": "https://raw.githubusercontent.com/times/times-channel-britain-at-a-glance-data/cb9ea81835df2e9d225f75e31de1fdb1a206e874/sparklines-page.json"
+    },
+    "paye-2026-08.json": {
+      "sha256": "059133d84ab731f09c2b4007efb66a0166a85013d6fc6f949e5dd462d40210f5",
+      "url": "https://raw.githubusercontent.com/times/times-channel-britain-at-a-glance-data/72ee7218228cce492ec99fb23a6c43b905309307/sparklines-page.json"
+    },
+    "paye-calendar.csv": {
+      "sha256": "64663775bdca2416aaf9ce7fa17d26ab360019a527cd529fa76cbd10ce532be1",
+      "url": "https://raw.githubusercontent.com/krishanggupta/MarketAnalysis/35ee534a0dad559ca0aa868f621583dfb3a37969/Input_data/IST_All%20Countries_trad_eco_cal_2025-01-01_to_2026-01-31.csv"
+    },
+    "paye-regions.csv": {
+      "sha256": "33788b37455ec3108992f85c8a4b61550e723764230eb6dcdf667440c55faf2e",
+      "url": "https://raw.githubusercontent.com/ChuyiLiEconomics/uk-regional-labour-market/827126fb410503bc018e60c26a62738cf41373a3/data/extended/paye.csv"
+    },
+    "paye-supplement.json": {
+      "sha256": "1aad4b38fb40af1c00c30d1e02382a5315bcb07fc1f0de513221ec62c1d62441",
+      "url": "https://raw.githubusercontent.com/izzylite/simple-trade-tracker/7cbd816054a453042bbd985a34c2f8ba17e5ebf0/scripts/firestore-export/economicEvents.json"
+    },
+    "calendar-2023-01.json": {
+      "url": "https://raw.githubusercontent.com/asurania/mql5-grid-ea/f6ff7e4ddf225da40ea4b36d5ac98bc03dc893cb/data/raw/economic_calendar/2023/2023-01.json",
+      "sha256": "0d7aabd43b5ac1b0d4bb4e5532dff902fd95d338d66a350939ff3d707565d3d2"
+    },
+    "calendar-2023-02.json": {
+      "url": "https://raw.githubusercontent.com/asurania/mql5-grid-ea/f6ff7e4ddf225da40ea4b36d5ac98bc03dc893cb/data/raw/economic_calendar/2023/2023-02.json",
+      "sha256": "cba52a628495c96b00d56224dc9833826ca06ad789005fcb3a804046bc35d733"
+    },
+    "calendar-2023-03.json": {
+      "url": "https://raw.githubusercontent.com/asurania/mql5-grid-ea/f6ff7e4ddf225da40ea4b36d5ac98bc03dc893cb/data/raw/economic_calendar/2023/2023-03.json",
+      "sha256": "9bba317cfc67d1975a617ffeb5619f0a13d57179a9b6daf5e7b4db4c0db2997c"
+    },
+    "calendar-2023-04.json": {
+      "url": "https://raw.githubusercontent.com/asurania/mql5-grid-ea/f6ff7e4ddf225da40ea4b36d5ac98bc03dc893cb/data/raw/economic_calendar/2023/2023-04.json",
+      "sha256": "a3aaac8a9ca5ab5859e5a3bfedef60ada97007353edf07878f30d71ee971a5c3"
+    },
+    "calendar-2023-05.json": {
+      "url": "https://raw.githubusercontent.com/asurania/mql5-grid-ea/f6ff7e4ddf225da40ea4b36d5ac98bc03dc893cb/data/raw/economic_calendar/2023/2023-05.json",
+      "sha256": "b2919a6737db515c31ba811ad6f8846a0a3b2f0be3ade64bfe8de43e7bcaf29e"
+    },
+    "calendar-2023-06.json": {
+      "url": "https://raw.githubusercontent.com/asurania/mql5-grid-ea/f6ff7e4ddf225da40ea4b36d5ac98bc03dc893cb/data/raw/economic_calendar/2023/2023-06.json",
+      "sha256": "582fd7a3ede03472880bfd1dc63ad33bccfc22aa7c333ec3f1a0ef8df346873e"
+    },
+    "calendar-2023-07.json": {
+      "url": "https://raw.githubusercontent.com/asurania/mql5-grid-ea/f6ff7e4ddf225da40ea4b36d5ac98bc03dc893cb/data/raw/economic_calendar/2023/2023-07.json",
+      "sha256": "0c3a55995bd0feee0ca6f3fe968aa7fcd8bfcd5b66c4faa6f0b579bca782a711"
+    },
+    "calendar-2023-08.json": {
+      "url": "https://raw.githubusercontent.com/asurania/mql5-grid-ea/f6ff7e4ddf225da40ea4b36d5ac98bc03dc893cb/data/raw/economic_calendar/2023/2023-08.json",
+      "sha256": "ca4befa648992ba80c226eea284f701c255a03a16a34bcf7a7a872b11ae48301"
+    },
+    "calendar-2023-09.json": {
+      "url": "https://raw.githubusercontent.com/asurania/mql5-grid-ea/f6ff7e4ddf225da40ea4b36d5ac98bc03dc893cb/data/raw/economic_calendar/2023/2023-09.json",
+      "sha256": "fb172250ad886a77281adc7077392c03147c21c90fbc62c0eb7845118f18423e"
+    },
+    "calendar-2023-10.json": {
+      "url": "https://raw.githubusercontent.com/asurania/mql5-grid-ea/f6ff7e4ddf225da40ea4b36d5ac98bc03dc893cb/data/raw/economic_calendar/2023/2023-10.json",
+      "sha256": "ae5c3f70109608dbc3510e1d499e64f68a46775c649766edf0e8a34283b66a83"
+    },
+    "calendar-2023-11.json": {
+      "url": "https://raw.githubusercontent.com/asurania/mql5-grid-ea/f6ff7e4ddf225da40ea4b36d5ac98bc03dc893cb/data/raw/economic_calendar/2023/2023-11.json",
+      "sha256": "4a88dc521583c7ff633458dbe242462f2e672cce06e12bb5cfb64376f2be64d5"
+    },
+    "calendar-2023-12.json": {
+      "url": "https://raw.githubusercontent.com/asurania/mql5-grid-ea/f6ff7e4ddf225da40ea4b36d5ac98bc03dc893cb/data/raw/economic_calendar/2023/2023-12.json",
+      "sha256": "4a7a43f45d7dc4506d1fd1c683b4eb2273778142c54dc8efb07a43e8c72324e6"
+    },
+    "calendar-2024-01.json": {
+      "url": "https://raw.githubusercontent.com/asurania/mql5-grid-ea/f6ff7e4ddf225da40ea4b36d5ac98bc03dc893cb/data/raw/economic_calendar/2024/2024-01.json",
+      "sha256": "5e4e9fa60ef256bf862864e214ea9085eb5c399f177fa0c80e1973e4dedd6732"
+    },
+    "calendar-2024-02.json": {
+      "url": "https://raw.githubusercontent.com/asurania/mql5-grid-ea/f6ff7e4ddf225da40ea4b36d5ac98bc03dc893cb/data/raw/economic_calendar/2024/2024-02.json",
+      "sha256": "8a365bb53fc709658f2d9cb3aa994a150dbec6381784b58a03a25e9a5c3fcce4"
+    },
+    "calendar-2024-03.json": {
+      "url": "https://raw.githubusercontent.com/asurania/mql5-grid-ea/f6ff7e4ddf225da40ea4b36d5ac98bc03dc893cb/data/raw/economic_calendar/2024/2024-03.json",
+      "sha256": "2d91eb97f7ecb14c50ce881fda54ce0acd2c0b9bebdf79c8475199b989900af2"
+    },
+    "calendar-2024-04.json": {
+      "url": "https://raw.githubusercontent.com/asurania/mql5-grid-ea/f6ff7e4ddf225da40ea4b36d5ac98bc03dc893cb/data/raw/economic_calendar/2024/2024-04.json",
+      "sha256": "fe6291bacc7b09b135dc34f42e1bf517b32b8b814ad34d36eb956a7d43fd6a63"
+    },
+    "calendar-2024-05.json": {
+      "url": "https://raw.githubusercontent.com/asurania/mql5-grid-ea/f6ff7e4ddf225da40ea4b36d5ac98bc03dc893cb/data/raw/economic_calendar/2024/2024-05.json",
+      "sha256": "d8bb1b8ed9751ce908c9829c44593741ceda5eec5ef9ab589631d990eb3c0d8c"
+    },
+    "calendar-2024-06.json": {
+      "url": "https://raw.githubusercontent.com/asurania/mql5-grid-ea/f6ff7e4ddf225da40ea4b36d5ac98bc03dc893cb/data/raw/economic_calendar/2024/2024-06.json",
+      "sha256": "a1b9bbc6a0c1cb593981c38d193bba4f0bbf013cb1fc86b5f04e16a64415ff6c"
+    },
+    "calendar-2024-07.json": {
+      "url": "https://raw.githubusercontent.com/asurania/mql5-grid-ea/f6ff7e4ddf225da40ea4b36d5ac98bc03dc893cb/data/raw/economic_calendar/2024/2024-07.json",
+      "sha256": "b8d12b87c26450a87c7bb6f959178251cae401654dc71f9fb57926fa7b996731"
+    },
+    "calendar-2024-08.json": {
+      "url": "https://raw.githubusercontent.com/asurania/mql5-grid-ea/f6ff7e4ddf225da40ea4b36d5ac98bc03dc893cb/data/raw/economic_calendar/2024/2024-08.json",
+      "sha256": "879e885f7629483be1e997269585e5b1c2663f9cc67ea3e9977682e191030b26"
+    },
+    "calendar-2024-09.json": {
+      "url": "https://raw.githubusercontent.com/asurania/mql5-grid-ea/f6ff7e4ddf225da40ea4b36d5ac98bc03dc893cb/data/raw/economic_calendar/2024/2024-09.json",
+      "sha256": "43afca0bb81cd906617fe894e8a170ebefe9840dc813062944127f8b3a0437be"
+    },
+    "calendar-2024-10.json": {
+      "url": "https://raw.githubusercontent.com/asurania/mql5-grid-ea/f6ff7e4ddf225da40ea4b36d5ac98bc03dc893cb/data/raw/economic_calendar/2024/2024-10.json",
+      "sha256": "e377ea7066c7f953cb8e14b1fb150e084bc96b36ffa474e82c0d2508e683be31"
+    },
+    "calendar-2024-11.json": {
+      "url": "https://raw.githubusercontent.com/asurania/mql5-grid-ea/f6ff7e4ddf225da40ea4b36d5ac98bc03dc893cb/data/raw/economic_calendar/2024/2024-11.json",
+      "sha256": "f2fa06343171909ad095f535c5ac12ebff5860fbf06496c2e65fd0ba3999860a"
+    },
+    "calendar-2024-12.json": {
+      "url": "https://raw.githubusercontent.com/asurania/mql5-grid-ea/f6ff7e4ddf225da40ea4b36d5ac98bc03dc893cb/data/raw/economic_calendar/2024/2024-12.json",
+      "sha256": "02491d552b70ca139bc45ef41a7e3ac8f5abd49f0e474b35537b2d2eb1054dec"
+    },
+    "calendar-2025-01.json": {
+      "url": "https://raw.githubusercontent.com/asurania/mql5-grid-ea/f6ff7e4ddf225da40ea4b36d5ac98bc03dc893cb/data/raw/economic_calendar/2025/2025-01.json",
+      "sha256": "5d8f5391e7d70a906145180e076cbce4ca72eb9bde6fd3d6fce401e9ff8e9e87"
+    },
+    "calendar-2025-02.json": {
+      "url": "https://raw.githubusercontent.com/asurania/mql5-grid-ea/f6ff7e4ddf225da40ea4b36d5ac98bc03dc893cb/data/raw/economic_calendar/2025/2025-02.json",
+      "sha256": "0a0667c9cf40698f4e833f3f13d89eb18938d570852547c33658aeea4e3ff4eb"
+    },
+    "calendar-2025-03.json": {
+      "url": "https://raw.githubusercontent.com/asurania/mql5-grid-ea/f6ff7e4ddf225da40ea4b36d5ac98bc03dc893cb/data/raw/economic_calendar/2025/2025-03.json",
+      "sha256": "8c596c2c1d448f3862d2c070059415fc78986223c7eda7e33a3bd29b68e02822"
+    },
+    "calendar-2025-04.json": {
+      "url": "https://raw.githubusercontent.com/asurania/mql5-grid-ea/f6ff7e4ddf225da40ea4b36d5ac98bc03dc893cb/data/raw/economic_calendar/2025/2025-04.json",
+      "sha256": "9420d3c33f43fc6bb66bd4cdc21bdb613a3627ec4a56b3a8b2b7fcf25f84d43a"
+    },
+    "calendar-2025-05.json": {
+      "url": "https://raw.githubusercontent.com/asurania/mql5-grid-ea/f6ff7e4ddf225da40ea4b36d5ac98bc03dc893cb/data/raw/economic_calendar/2025/2025-05.json",
+      "sha256": "e453ed906b1aafdfdaa5ebb66bbcc9633d75c33056da27a98a240bd09ca3306a"
+    },
+    "calendar-2025-06.json": {
+      "url": "https://raw.githubusercontent.com/asurania/mql5-grid-ea/f6ff7e4ddf225da40ea4b36d5ac98bc03dc893cb/data/raw/economic_calendar/2025/2025-06.json",
+      "sha256": "e00a9c8ce3aad6686682adf0c75919826888bf372e9dcd3eac9c112a2f068011"
+    },
+    "calendar-2025-07.json": {
+      "url": "https://raw.githubusercontent.com/asurania/mql5-grid-ea/f6ff7e4ddf225da40ea4b36d5ac98bc03dc893cb/data/raw/economic_calendar/2025/2025-07.json",
+      "sha256": "313d1f5eaa1362108575afab7aab61de7f3030a39f5611e04c522be75d44ff1b"
+    },
+    "calendar-2025-08.json": {
+      "url": "https://raw.githubusercontent.com/asurania/mql5-grid-ea/f6ff7e4ddf225da40ea4b36d5ac98bc03dc893cb/data/raw/economic_calendar/2025/2025-08.json",
+      "sha256": "3a52d10b2591961525a1d5622baa5ec5e95e5f3a7fdb0f37efe7901b48e180af"
+    },
+    "calendar-2025-09.json": {
+      "url": "https://raw.githubusercontent.com/asurania/mql5-grid-ea/f6ff7e4ddf225da40ea4b36d5ac98bc03dc893cb/data/raw/economic_calendar/2025/2025-09.json",
+      "sha256": "38d181738850442a145b00a98026e5f8fadf50ff36d5c292e992b012b14d2a53"
+    },
+    "calendar-2025-10.json": {
+      "url": "https://raw.githubusercontent.com/asurania/mql5-grid-ea/f6ff7e4ddf225da40ea4b36d5ac98bc03dc893cb/data/raw/economic_calendar/2025/2025-10.json",
+      "sha256": "3877fb7efd3e3e3082b71ecb1beba395c0a9906c44efb66b7d2a9b95ff84628d"
+    },
+    "calendar-2025-11.json": {
+      "url": "https://raw.githubusercontent.com/asurania/mql5-grid-ea/f6ff7e4ddf225da40ea4b36d5ac98bc03dc893cb/data/raw/economic_calendar/2025/2025-11.json",
+      "sha256": "390bf37623e3da9150f7b9b0043a1eb343d7a92ca97e892e5b065b0cc2f7688f"
+    },
+    "calendar-2025-12.json": {
+      "url": "https://raw.githubusercontent.com/asurania/mql5-grid-ea/f6ff7e4ddf225da40ea4b36d5ac98bc03dc893cb/data/raw/economic_calendar/2025/2025-12.json",
+      "sha256": "89de21cbfe1efd5d5dabc1fbaf958421ee50e4902afb9847004db18266fc4b0d"
+    },
+    "calendar-2026-01.json": {
+      "url": "https://raw.githubusercontent.com/asurania/mql5-grid-ea/f6ff7e4ddf225da40ea4b36d5ac98bc03dc893cb/data/raw/economic_calendar/2026/2026-01.json",
+      "sha256": "c5f41b986133020697d03327c48174400e28cbb8b706419cb6859c0c47196ad2"
+    },
+    "calendar-2026-02.json": {
+      "url": "https://raw.githubusercontent.com/asurania/mql5-grid-ea/f6ff7e4ddf225da40ea4b36d5ac98bc03dc893cb/data/raw/economic_calendar/2026/2026-02.json",
+      "sha256": "29c5d9b38ce5332ba1607d3550f2880e37f698b93b899907e1e12c434245546b"
+    },
+    "calendar-2026-03.json": {
+      "url": "https://raw.githubusercontent.com/asurania/mql5-grid-ea/f6ff7e4ddf225da40ea4b36d5ac98bc03dc893cb/data/raw/economic_calendar/2026/2026-03.json",
+      "sha256": "e666cb05c3d9a392515f85f19867cf2c9872ccfd3e330d796c13d3c4717eb186"
+    },
+    "calendar-2026-04.json": {
+      "url": "https://raw.githubusercontent.com/asurania/mql5-grid-ea/f6ff7e4ddf225da40ea4b36d5ac98bc03dc893cb/data/raw/economic_calendar/2026/2026-04.json",
+      "sha256": "0c7a27f15e49eff902e38113ce57a00fba114885b8b6fce1fc60f791263fdc33"
+    }
+  },
+  "licence_note": "Staged UK files under Open Government Licence v3.0. Other archives retain their own terms. Raw downloads are not republished."
+}
