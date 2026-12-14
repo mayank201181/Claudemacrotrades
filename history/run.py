@@ -134,7 +134,7 @@ def refresh(store, specs, provider, mode, run_id, now, *, health=False, remote_c
             item.update(aliases=spec["aliases"], source_note=spec["source_note"], name=spec["name"])
             audit.update(former_source="Investing.com", former_symbol=spec["legacy_symbol"],
                          former_id=spec.get("retired_id", key), source=spec["source"])
-        return freshness(item, expected, forward), dict(id=key, **audit)
+        return freshness(item, expected, forward, now=now), dict(id=key, **audit)
 
     with ThreadPoolExecutor(max_workers=8) as pool:
         series, results = map(list, zip(*pool.map(process, specs)))

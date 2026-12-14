@@ -74,7 +74,7 @@ def allowance(calendar, session, cadence, normal):
     return lag(calendar, due, session)
 
 
-def annotate(item, expected, forward):
+def annotate(item, expected, forward, *, now=None):
     calendar = item["calendar"]
     session = date.fromisoformat(expected)
     cadence, ordinary = policy(item)
@@ -92,4 +92,15 @@ def annotate(item, expected, forward):
     overdue = 0 if cadence == "print" else max(0, age - normal)
     item.update(expected=expected, next=forward, raw_lag=age, normal_lag=normal,
                 cadence=cadence, allowances=future, stale=overdue)
+    if now is not None:
+        # Outages retain yesterday's shard, never yesterday's release forecast.
+        item.pop("release", None)
+        if forward:
+            from .release_clock import forecast
+            release = forecast(item, now)
+            if release:
+                item.update(release=release, stale=max(0, age - release["lag"]))
+    elif item.get("release"):
+        # Diagnostics can regrade a previously stored clock at its own cutoff.
+        item["stale"] = max(0, age - item["release"]["lag"])
     return item

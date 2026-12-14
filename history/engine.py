@@ -35,13 +35,18 @@ MARKETS = {
 
 
 @lru_cache(maxsize=512)
-def schedule(calendar, fx, now, *, new_york=False):
+def schedule(calendar, fx, now, *, new_york=False, selic=False):
     venue = calendar.split("+")[0]
     zone, hour, minute = (("America/New_York", 17, 0) if fx or new_york else
                           MARKETS.get(venue, (ZONES.get(venue, "America/New_York"), 17, 0)))
     tz = ZoneInfo(zone)
     def cutoff(d):
-        return datetime.combine(d, time(hour, minute), tz).astimezone(UTC)
+        close = datetime.combine(d, time(hour, minute), tz).astimezone(UTC)
+        if selic and d.month == 12:
+            # BCB may already have published on the shortened December days.
+            from .release_clock import BY_ID, _release
+            return min(close, _release(d, BY_ID["SELIC"]))
+        return close
 
     end = now.astimezone(tz).date()
     if cutoff(end) > now:
@@ -61,15 +66,15 @@ def observation(spec, now):
     # All three EIA files are released in the US. The observed assessment
     # still follows its own holiday calendar, including London for Brent.
     last, future = schedule(spec["calendar"], spec["asset_class"] == "FX", now,
-                            new_york=spec.get("source") == "EIA")
+                            new_york=spec.get("source") == "EIA", selic=spec.get("id") == "SELIC")
     # A discontinued publication is assessed only through its final fixing.
     # It remains labelled with the final date and can never extend a live feed.
     through = spec.get("discontinued")
     return (through, []) if through and through <= last else (last, future)
 
 
-def freshness(item, expected, forward):
-    return annotate(item, expected, forward)
+def freshness(item, expected, forward, *, now=None):
+    return annotate(item, expected, forward, now=now)
 
 
 def blank(spec):

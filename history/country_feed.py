@@ -96,6 +96,44 @@ def _points(symbol, start, end):
     return parser.parse(body, row)
 
 
+def _estr(end, warnings):
+    """Bound the official series to its inception and this run's acquisition cut."""
+    from countries import fetch_all
+    row = mapping()["EU.overnight_fix"]
+    start = "2019-10-01"
+    if end < start:
+        return []
+    url = row["url"].split("?")[0] + f"?startPeriod={start}&endPeriod={end}&format=csvdata"
+    for attempt in range(2):
+        body, info = fetch_all.request_body(fetch_all.spec(row, url))
+        status = info.get("http")
+        if status == 200 and body and not info.get("error"):
+            break
+        if not attempt and status in {None, 408, 500, 502, 503, 504}:
+            time.sleep(1)
+            continue
+        if status not in (None, 200):
+            raise HTTPError(url, status, "ECB unavailable", {}, None)
+        if status is None:
+            raise ConnectionError("ECB network error")
+        raise ValueError("Empty ECB response")
+
+    points = {}
+    for r in csv.DictReader(body.decode("utf-8-sig").splitlines()):
+        if (r["KEY"], r["UNIT_MEASURE"], r["UNIT_MULT"], r["OBS_STATUS"]) != (
+                "EST.B.EU000A2X2A25.WT", "PC", "0", "A"):
+            raise ValueError("Unexpected ECB fixing or units")
+        stamp = r["TIME_PERIOD"]
+        if not start <= stamp <= end or stamp in points:
+            raise ValueError("Unexpected ECB fixing date")
+        points[stamp] = float(r["OBS_VALUE"])
+    if start not in points:
+        raise ValueError("Missing ECB series inception")
+    if attempt and warnings is not None:
+        warnings.append("ecb_retry")
+    return sorted(points.items())
+
+
 def _sgs_csv(body):
     """The same SGS 1178 fixing. BCB CSV uses semicolons and decimal commas."""
     rows = csv.DictReader(body.decode("utf-8-sig").splitlines(), delimiter=";")
@@ -196,8 +234,12 @@ def _selic(start, end, warnings):
 def closes(spec, start, end, *, warnings=None):
     """Yield levels convert from percentage points to basis points exactly once."""
     rows = {}
-    observations = (_selic(start, end, warnings) if spec["symbol"] == "BR.overnight_fix"
-                    else _points(spec["symbol"], start, end))
+    if spec["symbol"] == "BR.overnight_fix":
+        observations = _selic(start, end, warnings)
+    elif spec["symbol"] == "EU.overnight_fix":
+        observations = _estr(end, warnings)
+    else:
+        observations = _points(spec["symbol"], start, end)
     for d, v in observations:
         d = str(d)
         date.fromisoformat(d)
