@@ -2118,6 +2118,20 @@ a compliance view). Details in `docs/history.md`.
     https://chatgpt.com/c/6b20a882-7654-83ec-9815-f0dd48948784 . NEXT: verify its drafts, Codex review, merge. Our own first cut (eMAXIS Slim S&P500 + All Country, MUFG daily CSVs, 2019-): weekly flow has no
     correlation with DXY or USDJPY, same week or 1-4 weeks ahead (|r| < 0.08); Japan NISA flows are steady instalments.
 
+85. **Analogs built many ways, Codex C04 (15 Dec 2026; owner's ask, thread "Run analog studies many ways in Codex").**
+    Prompt `astra_tasks/C04_analogs_many_ways.md` (launched 07:53 SGT, Persistent, 120 agents). His 08:08 correction:
+    analogs are perception only, no out-of-sample testing (grid cancelled before any outcome); 08:12 widened to an
+    exhaustive five-phase scan: vol-adjusted chart matches for all markets/windows any month, 100+ year history (JST,
+    Shiller, BoE millennium staged on branch `codex-inputs` history/), macro-state months, capex-boom cycles (railways,
+    1920s, telecom, shale, China), synthesis into January. Output draft PR #499 (research only, ~116k lines, kept
+    unmerged); key files copied to project files `analogs_c04/`; Drive Doc `analogs_latest`
+    (1M6IpOBCJZ4YJg3z8aShM46HvsARZb97kqdSrHlE6EUI); findings in project files `codex/findings_log.md` (bundle 3g, all
+    five Takeaways); study lead MA-20261215-SPX (R81). Findings: bounce likely into year-end, durable January rebound
+    weakly supported; tells by 21 Dec (SPX above 5-session mean, CP-bill narrowing, DXY down with AUDJPY up);
+    hyperscaler capex/OCF 90.9% vs SBC 2000 91.8%. Seen-it acks: sterling check, capex; synthesis card open.
+    NEXT: Analogs tab (his ask) requested from Codex as a separate draft PR `astra/c04-analogs-tab` (data branch
+    `analogs-data`, weekly job, ?view=analogs); verify, Codex review, merge.
+
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
 - 15 Dec: CSI 300 up × USDCNH up spot-struck dual digital evaluated (owner's ask): cheap only because the forward prices about 3% a year of CNY strength. Risk-neutral at long-run correlation of about 9% (3M) and 7% (6M); realised correlation is +0.3 short-run but -0.2 to -0.3 long-run. Lean: not a core trade; bid only at 11x or better (3M), ideally after the Trump-Xi meeting. Note in project files `hybrid_dd/csi300_up_usdcnh_up_dual_digital_15dec2026.md`.
