@@ -9,6 +9,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import subprocess
 import sys
 
 import numpy as np
@@ -232,7 +233,7 @@ def refresh(work,target,output,cutoff,fetch,do_inputs=True,inputs_only=False):
         if fetch:
             try:
                 stage.restore(work,True)
-            except (OSError,ValueError,RuntimeError) as e:
+            except (OSError,subprocess.CalledProcessError) as e:
                 print('Staged inputs unavailable:',e)
         inputs(work,wide,cutoff,fetch)
     if inputs_only:
@@ -241,5 +242,7 @@ def refresh(work,target,output,cutoff,fetch,do_inputs=True,inputs_only=False):
         raise ValueError('Wrong core cutoff')
     if (wide/'as_of.txt').read_text().strip()!=cutoff.isoformat():
         raise ValueError('Wrong broad cutoff')
+    for name in ('wide_checks.csv','wide_flags.csv'):
+        (output/name).unlink(missing_ok=True)
     scan(target,wide,home/'scans',jobs)
     render(target,wide,home/'scans',output,cutoff,jobs)

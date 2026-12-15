@@ -182,7 +182,7 @@ def verify(panels,public):
 def compare(out,twin):
     def digest(base):
         return {str(p.relative_to(base)):hashlib.sha256(p.read_bytes()).hexdigest() for p in base.glob('**/*')
-                if p.is_file() and p.name!='checks.csv' and 'wide' not in p.relative_to(base).parts}
+                if p.is_file() and p.name not in {'checks.csv','wide_checks.csv','wide_flags.csv'} and 'wide' not in p.relative_to(base).parts}
     x,y=digest(out),digest(twin)
     assert x==y,[k for k in set(x)|set(y) if x.get(k)!=y.get(k)]
     return dict(check='Raw replay',status='PASS',detail=f'{len(x)} public files, including chart bytes and HTML, identical on two independent builds from the same downloads.')

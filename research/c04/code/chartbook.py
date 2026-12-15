@@ -16,7 +16,7 @@ COLORS=['#102537','#0067a2','#c25314','#008268','#825aa2','#a27304']
 
 
 def parse_date(v):
-    # Python datetime dates also work before pandas' nanosecond range.
+    # Python dates also work before pandas' nanosecond range.
     if isinstance(v,(np.integer,int)):
         return date(int(v),12,31)
     return date.fromisoformat(str(v)[:10])

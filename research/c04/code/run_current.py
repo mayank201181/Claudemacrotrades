@@ -113,7 +113,7 @@ def provenance(target,output,cutoff):
     (output/'sources.csv.gz').write_bytes(gzip.compress(b,mtime=0))
     for item in ('coverage_backdrop.csv','coverage_divergence.csv'):
         shutil.copyfile(target/item,output/item)
-    files=[p for p in output.iterdir() if p.name!='checks.csv' and p.suffix in {'.csv','.md','.html','.gz','.png'}]
+    files=[p for p in output.iterdir() if p.name not in {'checks.csv','wide_checks.csv','wide_flags.csv'} and p.suffix in {'.csv','.md','.html','.gz','.png'}]
     files+=list((output/'charts').glob('*.png'))
     rec=dict(as_of_utc=cutoff.isoformat(), c01=C01, seed=SEED,
              source_records=len(table), outputs={str(p.relative_to(output)):sha(p) for p in sorted(files)})
@@ -146,7 +146,10 @@ def main():
     p.add_argument('--build-name',default='core')
     p.add_argument('--inputs-only',action='store_true')
     p.add_argument('--wide',action='store_true',help='Also build every daily tenor in the broad universe')
+    p.add_argument('--verify-wide',action='store_true',help='Run the independent broad-universe audit for a core build')
     a=p.parse_args()
+    if a.verify_wide and (not a.wide or a.inputs_only or a.build_name!='core'):
+        p.error('The independent broad audit requires --wide with default build name and outputs')
     cutoff=asof(a.as_of)
     work=a.work.resolve() if a.work else Path(tempfile.mkdtemp(prefix='c04-'))
     if work.is_relative_to(REPO):
@@ -171,6 +174,13 @@ def main():
     if a.wide:
         import wide
         wide.refresh(work,target,a.output.resolve(),cutoff,not a.replay,not a.render_only,a.inputs_only)
+        if a.verify_wide:
+            import wide_check
+            ok=wide_check.validate(work,a.output.resolve())
+            for filename in ('wide_checks.csv','wide_flags.csv'):
+                shutil.copyfile(work/filename,a.output/filename)
+            if not ok:
+                raise ValueError('See wide_checks.csv')
 
 
 if __name__=='__main__':
