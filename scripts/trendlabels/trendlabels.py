@@ -4,7 +4,7 @@ machine and a one-line read per asset, plus the "Reversals today" block for the 
 Spec: https://claude.ai/artifact/CLMHW2Z7NeV8gvwjax3wr3 (MacroDesk trend and momentum labels: spec v1). It sits
 beside the TM1 monitor (dash.trend_state), which keeps running because R10, R21 and the macro sleeve read it.
 
-Python standard library only, so it runs in the GitHub job and inside a Takeaways run alike:
+Standalone uses only the standard library. The package entry point also uses desk calendars:
     python3 -I trendlabels.py --out DIR     writes DIR/labels.json and DIR/report.txt
     python3 -I trendlabels.py --reversals   prints the REVERSALS TODAY block only
     python3 -I trendlabels.py --table       prints the whole table
@@ -40,6 +40,7 @@ import io
 import json
 import sys
 import time
+import urllib.error
 import urllib.request
 from zoneinfo import ZoneInfo
 
@@ -49,6 +50,8 @@ VERSION = "TL1"
 NY = ZoneInfo("America/New_York")
 UTC = dt.timezone.utc
 ASIA_FX = {"USDCNH", "USDKRW", "USDINR", "USDSGD", "USDTWD", "USDIDR"}
+G10 = set("USD EUR GBP JPY CHF CAD AUD NZD NOK SEK".split())
+ASIAN = set("CNH CNY HKD IDR INR KRW MYR PHP SGD THB TWD".split())
 
 # asset_id, class, source, symbol, decimals, exchange tz, close hh:mm, what "up" means
 def _fx(a, s, dp, base, quote):
@@ -65,7 +68,7 @@ def _cm(a, s, dp):
 
 
 def _ust(a, col):
-    return dict(id=a, cls="rates", src="treasury", sym=col, dp=2, tz="America/New_York", close="18:00", up="yield up")
+    return dict(id=a, cls="rates", src="treasury", sym=col, dp=2, tz="America/New_York", close="17:00", up="yield up")
 
 
 ASSETS = [
@@ -99,7 +102,7 @@ BAND = {"fx": 0.5, "equities": 0.25, "rates": 0.25, "commodities": 0.25}
 
 # ---------------------------------------------------------------- calendars
 
-def us_holidays(y):
+def us_holidays(y, *, equity=False, futures=False):
     """US federal holidays on observed dates, plus Good Friday (NYSE shut)."""
     def nth(m, dow, n):
         if n > 0:
@@ -120,26 +123,38 @@ def us_holidays(y):
     m_ = (a + 11 * h + 22 * l_) // 451
     month, day = (h + l_ - 7 * m_ + 114) // 31, (h + l_ - 7 * m_ + 114) % 31 + 1
     good_friday = dt.date(y, month, day) - dt.timedelta(days=2)
+    if futures:
+        return {dt.date(y, 1, 1), good_friday, dt.date(y, 7, 4), nth(11, 3, 4), dt.date(y, 12, 25)}
     days = {obs(y, 1, 1), nth(1, 0, 3), nth(2, 0, 3), nth(5, 0, -1), obs(y, 6, 19), obs(y, 7, 4), nth(9, 0, 1),
             nth(10, 0, 2), obs(y, 11, 11), nth(11, 3, 4), obs(y, 12, 25), good_friday}
+    if equity:
+        days -= {nth(10, 0, 2), obs(y, 11, 11)}
     return days
 
 
 def is_session(a, d):
     if d.weekday() >= 5:
         return False
-    if a["src"] != "yahoo_fx" and a["tz"] == "America/New_York":
-        return d not in us_holidays(d.year)  # US-listed and Treasury: NY business days
-    return True  # spot FX and other exchanges: weekdays (no local holiday tables; a holiday reads one session behind)
+    if __package__:
+        from scripts import freshness
+        ids = {"AS51": "ASX200", "TWSE": "TAIEX", "JGB10Y": "JP10Y", "EUR10Y_AAA": "EU10Y"}
+        cal = ("XSIF" if a["src"] == "treasury" else "XCME" if a["cls"] == "commodities" else
+               freshness.symbol_calendar(ids.get(a["id"], a["id"]), "technicals"))
+        return freshness.is_session(cal, d)
+    if a["src"] == "yahoo_fx" or a["id"] == "DXY":
+        return (d.month, d.day) not in ((1, 1), (12, 25))
+    if a["tz"] == "America/New_York":
+        return d not in us_holidays(d.year, equity=a["cls"] == "equities", futures=a["cls"] == "commodities")
+    return True  # standalone fallback, no local exchange calendars
 
 
 def expected_session(a, now_utc):
-    """The latest session whose close (+15 min) has passed at now_utc, in the asset's own calendar."""
+    """The latest closed session. A publication delay never makes a missed session current."""
     tz = ZoneInfo(a["tz"])
     loc = now_utc.astimezone(tz)
     hh, mm = map(int, a["close"].split(":"))
     d = loc.date()
-    if loc < dt.datetime.combine(d, dt.time(hh, mm), tz) + dt.timedelta(minutes=15):
+    if loc < dt.datetime.combine(d, dt.time(hh, mm), tz):
         d -= dt.timedelta(days=1)
     while not is_session(a, d):
         d -= dt.timedelta(days=1)
@@ -155,6 +170,29 @@ def sessions_behind(a, last, expected):
     return n
 
 
+def acquisition_time():
+    """Only a live post-cut build waits for delayed quotes. Replays never wait."""
+    now = dt.datetime.now(UTC)
+    local = now.astimezone(NY)
+    if local.weekday() < 5 and local.hour == 17 and local.minute < 15:
+        release = local.replace(minute=15, second=0, microsecond=0)
+        time.sleep((release - local).total_seconds())
+        now = dt.datetime.now(UTC)
+    return now
+
+
+def missing_classes(groups, fresh):
+    """Spot cohorts must stand on their own, even if DXY and ETFs have arrived."""
+    cohorts = {}
+    for symbol, (group, spot) in groups.items():
+        cohorts.setdefault(group, set()).add(symbol)
+        if spot:
+            legs = {symbol[:3], symbol[3:]}
+            bucket = "G10 FX" if legs <= G10 else "Asia FX" if legs & ASIAN else "EM FX"
+            cohorts.setdefault(bucket, set()).add(symbol)
+    return {s: group for group, ids in cohorts.items() if ids.isdisjoint(fresh) for s in ids}
+
+
 # ---------------------------------------------------------------- fetchers
 
 def http(url, timeout=40, tries=3):
@@ -164,13 +202,53 @@ def http(url, timeout=40, tries=3):
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
                 return r.read()
         except Exception as e:  # network or HTTP error: retry with backoff
+            if isinstance(e, urllib.error.HTTPError) and e.code in (401, 403):
+                raise RuntimeError("source_blocked") from None
             err = e
             time.sleep(2 * 2 ** i)
     raise RuntimeError(f"{url.split('/')[2]}: {err}")
 
 
 def _num(x):
-    return isinstance(x, (int, float)) and x == x and x not in (float("inf"), float("-inf"))
+    return type(x) in (int, float) and x == x and x not in (float("inf"), float("-inf"))
+
+
+def hourly_url(sym, day):
+    end = int(dt.datetime.combine(day, dt.time(17), NY).timestamp())
+    return (f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.request.quote(sym, safe='')}"
+            f"?period1={end - 2 * 86400}&period2={end}&interval=60m")
+
+
+def completed_overnight(res, sym, day, now_utc):
+    """Current dated Yahoo D1 can already be the next session. Use observed hours only.
+
+    Shared with Technicals. The six NYMEX/COMEX series have a one-hour
+    maintenance break. DXY has 24 slots. Short or incomplete feeds stay
+    behind until a dated, final daily bar replaces the provisional tail.
+    """
+    end = dt.datetime.combine(day, dt.time(17), NY)
+    if now_utc < end + dt.timedelta(minutes=15) or day.weekday() >= 5:
+        return None
+    meta = res["meta"]
+    if meta.get("symbol") != sym or meta.get("dataGranularity") not in ("1h", "60m"):
+        raise ValueError("Unexpected hourly instrument or cadence")
+    hours = 24 if sym == "DX-Y.NYB" else 23
+    stop = int(end.timestamp())
+    required = list(range(stop - hours * 3600, stop, 3600))
+    q = res["indicators"]["quote"][0]
+    rows = {}
+    for i, t in enumerate(res["timestamp"]):
+        if t not in required:
+            continue
+        values = tuple(q[k][i] for k in ("open", "high", "low", "close"))
+        o, h, l, c = values
+        if t in rows or not all(map(_num, values)) or not l <= min(o, c) <= max(o, c) <= h:
+            return None
+        rows[t] = values
+    if len(rows) != hours:
+        return None
+    return (rows[required[0]][0], max(x[1] for x in rows.values()),
+            min(x[2] for x in rows.values()), rows[required[-1]][3])
 
 
 def yahoo_daily(sym, now_utc, a, years=5):
@@ -184,45 +262,71 @@ def yahoo_daily(sym, now_utc, a, years=5):
     q = res["indicators"]["quote"][0]
     exp = expected_session(a, now_utc)
     meta = res["meta"]
+    if meta.get("symbol") != sym:
+        raise ValueError("Unexpected daily instrument")
+    overnight = a["cls"] == "commodities" or a["id"] == "DXY"
+    market_time = meta.get("regularMarketTime")
+    quote = dt.datetime.fromtimestamp(market_time, tz) if _num(market_time) else None
     ts = res.get("timestamp") or []
     bars = {}
     for i, t in enumerate(ts):
+        d = dt.datetime.fromtimestamp(t, tz).date()
+        if d > exp or d.weekday() >= 5:
+            continue
+        if overnight and d == exp and (d == now_utc.astimezone(NY).date() or (quote and quote.date() == d)):
+            continue
         c, h, l_ = q["close"][i], q["high"][i], q["low"][i]
         # Yahoo often leaves the latest daily bar's close empty for hours after the session (11 Dec 2026: Nikkei,
         # Euro Stoxx, 510300.SS) while meta carries it: fill that one bar from regularMarketPrice/DayHigh/DayLow when
         # meta's quote time falls in the same session date. This is why TM1 read equities a day late.
-        if not _num(c) and i == len(ts) - 1 and _num(meta.get("regularMarketPrice")) and _num(meta.get("regularMarketTime")) \
-                and dt.datetime.fromtimestamp(meta["regularMarketTime"], tz).date() == dt.datetime.fromtimestamp(t, tz).date():
+        if (not overnight and not _num(c) and i == len(ts) - 1 and _num(meta.get("regularMarketPrice"))
+                and quote and quote.date() == d and quote <= now_utc
+                and quote >= dt.datetime.combine(d, dt.time.fromisoformat(a["close"]), ZoneInfo(a["tz"]))):
             c, h, l_ = meta["regularMarketPrice"], meta.get("regularMarketDayHigh"), meta.get("regularMarketDayLow")
-        if not _num(c) or c <= 0:
+        if not _num(c) or c <= 0 and a["cls"] != "commodities":
             continue
-        d = dt.datetime.fromtimestamp(t, tz).date()
-        if d > exp or d.weekday() >= 5:
-            continue  # today's unfinished bar, or a weekend print
-        ok = _num(h) and _num(l_) and h >= l_ > 0
+        ok = _num(h) and _num(l_) and h >= c >= l_
         bars[d] = (c, h if ok else None, l_ if ok else None)
+    if overnight and exp not in bars:
+        try:
+            result = json.loads(http(hourly_url(sym, exp)))["chart"]["result"][0]
+            bar = completed_overnight(result, sym, exp, now_utc)
+        except (OSError, RuntimeError, KeyError, ValueError, IndexError, TypeError) as exc:
+            bar = None
+            meta["tail_note"] = "source_blocked" if str(exc) == "source_blocked" else "hourly tail unavailable"
+        if bar:
+            bars[exp] = (bar[3], bar[1], bar[2])
+            meta["tail_note"] = "latest bar from completed hourly session through 17:00 NY"
+        else:
+            meta.setdefault("tail_note", "incomplete hourly tail")
     return [(d, *bars[d]) for d in sorted(bars)], res["meta"]
 
 
 def yahoo_fx_ny(sym, now_utc):
     """Daily OHLC on the 17:00 New York roll from Yahoo hourly bars: session D runs from 17:00 New York on the
     weekday before to 17:00 on D; open/high/low/close = first open, max high, min low, last close. A session is kept
-    once it has ended and has a bar starting at or after 12:00 New York."""
+    once it has ended. Require the final hour, except thin INR/IDR/BRL,
+    for which the original post-noon quote rule is retained and disclosed."""
     j = json.loads(http(f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.request.quote(sym)}"
                         "?range=730d&interval=1h"))
     res = j["chart"]["result"][0]
+    if res["meta"].get("symbol") != sym or res["meta"].get("dataGranularity") not in ("1h", "60m"):
+        raise ValueError("Unexpected FX instrument or cadence")
     q = res["indicators"]["quote"][0]
+    thin = sym in {"INR=X", "IDR=X", "BRL=X"}
     sess = {}
     for i, t in enumerate(res.get("timestamp") or []):
         c, h, l_ = q["close"][i], q["high"][i], q["low"][i]
         if not _num(c) or c <= 0:
             continue
         loc = dt.datetime.fromtimestamp(t, NY)
+        if loc.minute or loc.second:
+            continue
         d = loc.date() + dt.timedelta(days=1 if loc.hour >= 17 else 0)
-        while d.weekday() >= 5:
-            d += dt.timedelta(days=1)
+        if d.weekday() >= 5:
+            continue
         end = dt.datetime.combine(d, dt.time(17, 0), NY)
-        if end + dt.timedelta(minutes=5) > now_utc:
+        if end > now_utc:
             continue
         s = sess.setdefault(d, {"c": None, "t": -1, "h": None, "l": None, "late": False})
         if t > s["t"]:
@@ -231,9 +335,14 @@ def yahoo_fx_ny(sym, now_utc):
         ll = l_ if _num(l_) and l_ > 0 else c
         s["h"] = hh if s["h"] is None else max(s["h"], hh)
         s["l"] = ll if s["l"] is None else min(s["l"], ll)
-        if loc.hour >= 12 and loc.hour < 17:
+        if loc.hour == 16 or (thin and 12 <= loc.hour < 17):
             s["late"] = True
-    return [(d, s["c"], s["h"], s["l"]) for d, s in sorted(sess.items()) if s["late"]], res["meta"]
+    bars = [(d, s["c"], s["h"], s["l"]) for d, s in sorted(sess.items()) if s["late"]]
+    if bars:
+        hour = dt.datetime.fromtimestamp(sess[bars[-1][0]]["t"], NY).hour
+        if hour < 16:
+            res["meta"]["tail_note"] = f"thin FX, last observed bar starts {hour:02d}:00 NY vs 16:00"
+    return bars, res["meta"]
 
 
 def treasury(now_utc):
@@ -252,7 +361,7 @@ def treasury(now_utc):
     return out
 
 
-def mof():
+def mof(now_utc=None):
     base = "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate"
     bars = {}
     for url in (f"{base}/historical/jgbcme_all.csv", f"{base}/jgbcme.csv"):
@@ -278,7 +387,7 @@ def mof():
             v = (r[ci] if ci < len(r) else "").strip()
             if v not in ("", "-"):
                 bars[d] = float(v)
-    cut = dt.date.today() - dt.timedelta(days=5 * 366)
+    cut = (now_utc or dt.datetime.now(UTC)).date() - dt.timedelta(days=5 * 366)
     return [(d, bars[d], None, None) for d in sorted(bars) if d >= cut]
 
 
@@ -296,17 +405,17 @@ def ecb(sym, now_utc):
 def fetch(a, now_utc, cache):
     """-> bars [(date, close, high|None, low|None)], source label, note."""
     if a["src"] == "yahoo_fx":
-        bars, _ = yahoo_fx_ny(a["sym"], now_utc)
-        return bars, f"Yahoo {a['sym']} hourly, 17:00 NY roll", None
+        bars, meta = yahoo_fx_ny(a["sym"], now_utc)
+        return bars, f"Yahoo {a['sym']} hourly, 17:00 NY roll", meta.get("tail_note")
     if a["src"] == "yahoo":
-        bars, _ = yahoo_daily(a["sym"], now_utc, a)
-        return bars, f"Yahoo {a['sym']}", None
+        bars, meta = yahoo_daily(a["sym"], now_utc, a)
+        return bars, f"Yahoo {a['sym']}", meta.get("tail_note")
     if a["src"] == "treasury":
         if "ust" not in cache:
             cache["ust"] = treasury(now_utc)
         return cache["ust"][a["sym"]], f"US Treasury par curve {a['sym']}", "close only"
     if a["src"] == "mof":
-        return mof(), "MOF JGB curve 10Y", "close only"
+        return mof(now_utc), "MOF JGB curve 10Y", "close only"
     if a["src"] == "ecb":
         return ecb(a["sym"], now_utc), "ECB AAA curve 10Y", "close only"
     if a["src"] == "csi300":
@@ -362,8 +471,9 @@ def compute(a, bars):
         elif short < 0 and spread > b * atr:
             short = 1
         days = days + 1 if short == prev_short else 1
-        hi5 = max(H[i - 5:i]) if not close_only else max(C[i - 5:i])
-        lo5 = min(L_[i - 5:i]) if not close_only else min(C[i - 5:i])
+        # H/L already substitute the close on each fixing. Never select earlier
+        # extrema using the presence of a close-only tail later in the sample.
+        hi5, lo5 = max(H[i - 5:i]), min(L_[i - 5:i])
         c = C[i]
         if c < lo5:
             mom = -2
@@ -436,40 +546,83 @@ def fmt(x, dp):
     return "NA" if x is None else f"{x:,.{dp}f}"
 
 
-def build(now_utc=None):
-    now_utc = now_utc or dt.datetime.now(UTC).replace(microsecond=0)
-    rows, errors, cache = [], {}, {}
-    for a in ASSETS:
+def make_row(a, bars, source, note, now_utc, *, expected=None, behind=None):
+    """Build one row. Combined-market callers supply the common-session clock."""
+    if len(bars) < 140:
+        raise RuntimeError(f"only {len(bars)} daily bars")
+    hist, close_only = compute(a, bars)
+    r, prev = hist[-1], hist[-2] if len(hist) > 1 else None
+    exp = expected if expected is not None else expected_session(a, now_utc)
+    if behind is None:
+        behind = sessions_behind(a, r["date"], exp)
+    p = r["primary"] or 0
+    row = dict(
+        asset=a["id"], cls=a["cls"], asia_fx=a["id"] in ASIA_FX, up_means=a["up"], dp=a["dp"], source=source,
+        as_of=now_utc.isoformat(), last_bar_date=r["date"].isoformat(),
+        close_only=close_only, last_date=r["date"].isoformat(), expected=exp.isoformat(),
+        sessions_behind=behind, stale=behind > 0, level=r["level"], atr20=r["atr"],
+        ma5=r["ma5"], ma35=r["ma35"], ma20=r["ma20"], ma100=r["ma100"], spread_atr=r["spread_atr"],
+        prior5_high=r["hi5"], prior5_low=r["lo5"], band_atr=BAND[a["cls"]],
+        primary="Up" if p > 0 else "Down" if p < 0 else "Flat",
+        short="Trend up" if r["short"] > 0 else "Trend down", short_days=r["short_days"],
+        momentum=mom_label(r["short"], r["mom"]), mom_state=r["mom"],
+        er60=r["er60"], er60_median=r["er_med"], er_median_years=r["er_years"],
+        read=read_tag(a, r), changes=changes(prev, r),
+        history=[dict(d=h["date"].isoformat(), c=h["level"], p=h["primary"], s=h["short"], m=h["mom"])
+                 for h in hist[-30:]],
+    )
+    if note:
+        row["note"] = note
+    return row
+
+
+def _collect(assets, now_utc, rows, errors, accepted):
+    # Don't reuse a stale annual Treasury response in the next attempt.
+    cache = {}
+    for a in assets:
+        symbol = a["id"]
         try:
             bars, src, note = fetch(a, now_utc, cache)
             if a["src"] in ("yahoo", "yahoo_fx", "csi300"):
                 time.sleep(0.4)
-            if len(bars) < 140:
-                raise RuntimeError(f"only {len(bars)} daily bars")
-            hist, close_only = compute(a, bars)
-            r, prev = hist[-1], hist[-2] if len(hist) > 1 else None
-            exp = expected_session(a, now_utc)
-            behind = sessions_behind(a, r["date"], exp)
-            p = r["primary"] or 0
-            row = dict(
-                asset=a["id"], cls=a["cls"], asia_fx=a["id"] in ASIA_FX, up_means=a["up"], dp=a["dp"], source=src,
-                close_only=close_only, last_date=r["date"].isoformat(), expected=exp.isoformat(),
-                sessions_behind=behind, stale=behind > 0, level=r["level"], atr20=r["atr"],
-                ma5=r["ma5"], ma35=r["ma35"], ma20=r["ma20"], ma100=r["ma100"], spread_atr=r["spread_atr"],
-                prior5_high=r["hi5"], prior5_low=r["lo5"], band_atr=BAND[a["cls"]],
-                primary="Up" if p > 0 else "Down" if p < 0 else "Flat",
-                short="Trend up" if r["short"] > 0 else "Trend down", short_days=r["short_days"],
-                momentum=mom_label(r["short"], r["mom"]), mom_state=r["mom"],
-                er60=r["er60"], er60_median=r["er_med"], er_median_years=r["er_years"],
-                read=read_tag(a, r), changes=changes(prev, r),
-                history=[dict(d=h["date"].isoformat(), c=h["level"], p=h["primary"], s=h["short"], m=h["mom"])
-                         for h in hist[-30:]],
-            )
-            if note:
-                row["note"] = note
-            rows.append(row)
-        except Exception as e:
-            errors[a["id"]] = f"{type(e).__name__}: {e}"[:300]
+            expected = expected_session(a, now_utc)
+            bars = [bar for bar in bars if bar[0] <= expected]
+            if any(x[0] >= y[0] for x, y in zip(bars, bars[1:])):
+                raise ValueError("Unordered daily observations")
+            row = make_row(a, bars, src, note, now_utc, expected=expected)
+            if symbol not in rows or row["last_date"] >= rows[symbol]["last_date"]:
+                rows[symbol], accepted[symbol] = row, bars
+                errors.pop(symbol, None)
+        except Exception as exc:
+            if symbol not in rows:
+                # A provider error or parse failure may embed a price or a response body.
+                errors[symbol] = "source_blocked" if str(exc) == "source_blocked" else type(exc).__name__
+
+
+def build(now_utc=None, *, bars_by_id=None, live=False):
+    """Optionally return the same in-memory inputs to the summary builder, never to the public JSON."""
+    now_utc = now_utc or (acquisition_time() if live else dt.datetime.now(UTC))
+    if now_utc.tzinfo is None:
+        raise ValueError("Timezone required")
+    now_utc = now_utc.astimezone(UTC).replace(microsecond=0)
+    records, errors, accepted = {}, {}, {}
+    _collect(ASSETS, now_utc, records, errors, accepted)
+    if live:
+        groups = {a["id"]: (a["cls"], a["src"] == "yahoo_fx") for a in ASSETS}
+        for pause in (15, 45, None):
+            fresh = {k for k, v in records.items() if not v["stale"]}
+            missing = missing_classes(groups, fresh)
+            pending = [a for a in ASSETS if a["id"] not in fresh and errors.get(a["id"]) != "source_blocked"
+                       and (a["id"] in missing or (pause == 15 and a["src"].startswith("yahoo")))]
+            if pause is None or not pending:
+                if missing:
+                    raise RuntimeError("No current observations in: " + ", ".join(sorted(set(missing.values()))))
+                break
+            time.sleep(pause)
+            _collect(pending, now_utc, records, errors, accepted)
+    if bars_by_id is not None:
+        bars_by_id.update(accepted)
+    rows = [records[a["id"]] for a in ASSETS if a["id"] in records]
     sgt = (now_utc + dt.timedelta(hours=8)).date()
     return dict(version=VERSION, spec=SPEC, run_date=sgt.isoformat(), generated_utc=now_utc.isoformat(),
                 n_assets=len(ASSETS), n_rows=len(rows), n_stale=sum(r["stale"] for r in rows), errors=errors,
@@ -485,6 +638,7 @@ def reversals(rows, with_level=True):
         lvl = (" " + fmt(r["level"], r["dp"]) + ("%" if r["cls"] == "rates" else "")) if with_level else ""
         when = "" if r["sessions_behind"] == 0 else f" (as of {r['last_date']}, 1 session behind)"
         out.append(dict(asset=r["asset"], fading=r["read"].startswith("Counter-trend move fading"),
+                        as_of=r.get("as_of"), last_bar_date=r["last_date"], sessions_behind=r["sessions_behind"],
                         line=f"{r['asset']}{lvl}{when}: {'; '.join(r['changes'])}. {r['read']}. "
                              f"(Up = {r['up_means']}.)"))
     out.sort(key=lambda x: (not x["fading"], x["asset"]))
@@ -540,8 +694,10 @@ def main():
     ap.add_argument("--private", action="store_true", help="keep levels in --out files (never for the public branch)")
     ap.add_argument("--now", help="ISO time with zone, for a replay of the session cut (data is still live)")
     args = ap.parse_args()
-    now = dt.datetime.fromisoformat(args.now).astimezone(UTC) if args.now else None
-    doc = build(now)
+    now = dt.datetime.fromisoformat(args.now) if args.now else None
+    if now is not None and now.tzinfo is None:
+        ap.error("--now needs a timezone")
+    doc = build(now, live=bool(args.out) and now is None)
     if args.out:
         import pathlib
         p = pathlib.Path(args.out)
