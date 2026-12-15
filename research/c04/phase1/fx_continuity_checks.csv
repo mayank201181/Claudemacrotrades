@@ -1,0 +1,6 @@
+check,status,detail
+FX eligibility,PASS,"75 pairs and 56,400 pair-window rows. Both gap limits checked from bounded date intervals."
+FX gap flags,PASS,"All 536,524 original selections checked. 25,535 flagged ranks match by date, method, width, rank, both lookbacks and each 5/10/20/60-session crossing."
+FX primary hourly clock,PASS,"Verified 14 primary feeds, 7,280 weekday slots and 1,456 Mondays from archived hours. No carried prices."
+USDKRW Friday templates,PASS,"11 exact Friday templates verified, 4 with no shared dates, 1 with 60-session spacing. Closest flag, dates, correlations and Friday changes checked to 1e-9 relative or 1e-10 absolute tolerance."
+USDKRW refresh cases,PASS,"14 isolated calendar fixtures. Holidays, short or empty tapes, new Mondays, spacing capacity and selection unchanged after perturbing only a continuation."

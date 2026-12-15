@@ -98,6 +98,7 @@ select{border-radius:6px;width:100%;padding:0 28px 0 11px;appearance:none;white-
 .sheet{background:var(--white);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .figure-head,.flex,.footline{display:flex;justify-content:space-between;gap:12px;align-items:center}
 .figure-head{padding:20px 24px 0}
+.figure-head .minor{flex:none}
 #heading{font-weight:630;font-size:25px;line-height:1.13;letter-spacing:-.65px}
 #subtitle{font-size:13px;color:var(--faint);margin-top:5px}
 #stale{display:inline-block;color:#934113;font-weight:600}

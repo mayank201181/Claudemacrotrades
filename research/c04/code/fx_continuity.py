@@ -283,6 +283,13 @@ def krw_fridays(x, prices):
 
 
 def krw_plot(report, rows, lines, out):
+    import matplotlib as mpl
+    with mpl.rc_context():
+        mpl.rcdefaults()
+        return _draw_krw(report, rows, lines, out)
+
+
+def _draw_krw(report, rows, lines, out):
     from matplotlib.backends.backend_agg import FigureCanvasAgg
     from matplotlib.figure import Figure
     from matplotlib.ticker import FuncFormatter

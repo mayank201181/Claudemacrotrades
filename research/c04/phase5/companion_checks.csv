@@ -1,0 +1,29 @@
+check,status,detail
+Cutoff and latest SPX print,PASS,1 check.
+One SPX date per collection,PASS,4 checks.
+SPX date union,PASS,"1 check. 170 distinct dates. CORE 22, WIDER 75, BOTH 72, DROP 80."
+SPX labels and source paths,PASS,680 checks.
+SPX target sessions,PASS,"1,020 checks."
+Full companion inventory,PASS,1 check.
+Every date and market,PASS,28 checks.
+Date flags and outcome,PASS,"4,760 checks."
+Three-day local anchor mapping,PASS,"4,760 checks."
+"Horizon dates, market holidays and breaks",PASS,"28,560 checks."
+Local moves and missing observations,PASS,"28,560 checks. Maximum absolute difference 4.995e-11."
+Only measured histories have overlays,PASS,"4,760 checks."
+Dated overlays and local anchors,PASS,"2,681 checks."
+Companion plotted coordinates,PASS,"231,849 checks. Elapsed months and moves rounded to five decimal places."
+Unique local line and correct SPX case,PASS,"2,208 checks."
+Per-market coverage and denominators,PASS,532 checks.
+All local charts accounted for,PASS,"1 check. 2,208 historical lines across 473 pages."
+All summary rows including empty groups,PASS,1 check.
+Scenario denominator,PASS,336 checks.
+Conditional medians and available counts,PASS,"2,016 checks."
+Terminal composition and range,PASS,336 checks.
+Complete lookback grid,PASS,1 check.
+Stored ranks for every length,PASS,"67,680 checks."
+"Lookback dates, spacing and separation",PASS,"13,536 checks."
+Reused dates across adjacent lengths,PASS,"13,536 checks."
+Five-match medians and middle endpoint dates,PASS,"54,144 checks. Repriced from native closes and the six-way date intersection. Maximum absolute difference 5.329e-14."
+Lookback keys and SPX basket leg,PASS,"13,536 checks."
+Published lookback links,PASS,217 checks.

@@ -99,7 +99,9 @@ def _preview(model,view,path):
     import matplotlib.pyplot as plt
     from matplotlib.ticker import MaxNLocator
 
-    with plt.rc_context({"font.family":"DejaVu Sans","font.size":11,"axes.unicode_minus":True}):
+    with plt.rc_context():
+        plt.rcdefaults()
+        plt.rcParams.update({"font.family":"DejaVu Sans","font.size":11,"axes.unicode_minus":True})
         fig = plt.figure(figsize=(6.7,9.1),facecolor="white")
         ax = fig.add_axes([.125,.515,.84,.33])
         fig.text(.06,.954,view["asset"]+"   /   "+view["clock"],fontsize=17,weight="bold",color=COLORS[0])

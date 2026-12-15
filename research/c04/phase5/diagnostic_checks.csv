@@ -1,0 +1,57 @@
+check,status,detail
+Source clocks and order,PASS,31 checks.
+US clock and freeze,PASS,1 checks.
+TFF eligibility and contracts,PASS,5 checks.
+Weekly publication chronology,PASS,13 checks.
+Weekly published calendar or earlier proxy,PASS,13 checks.
+CFTC report spans and net positions,PASS,13 checks.
+CFTC raw midranks,PASS,13 checks.
+Legacy and disaggregated after-close lag,PASS,8 checks.
+Flow and country order,PASS,12 checks.
+C01 lag respects release and edition,PASS,5 checks.
+Funding holidays and positive lag,PASS,"3 checks. 3 observation pairs use a different CP reference than the simple weekday clock, 3 changes differ and 2 become unavailable."
+SPX labels and sample clocks,PASS,295 checks.
+Report provenance files,PASS,2 checks.
+Current metric coverage,PASS,1 checks. 104 recomputed inputs.
+Watch series coverage,PASS,1 checks.
+Current estimates and ages,PASS,416 checks.
+First valid publication and SPX use,PASS,208 checks.
+Clock bounds and transition windows,PASS,104 checks. 50 rolling reference dates across 7 measures required a later release because an earlier input became available after the last one.
+Unique and complete diagnostic panel,PASS,"1 checks. 30,680 historical cells on 295 SPX dates in 7 overlapping groups."
+Past readings and release dates,PASS,"92,040 checks."
+"Past memberships, trend state and chart keys",PASS,"122,720 checks."
+Group diagnostics coverage,PASS,1 checks. 728 rows.
+Technical cells coverage,PASS,1 checks. 42 rows.
+"All diagnostic medians, quartiles and counts",PASS,"11,648 checks."
+Comparisons to current readings,PASS,"5,096 checks."
+Six trend and momentum states,PASS,336 checks.
+Initial change available at stated endpoints,PASS,"9,141 checks."
+Day-five trend identity,PASS,295 checks.
+Funding comparison print spacing,PASS,1 checks. Five available CP prints span 7 to 26 calendar days. 7 of 113 span more than two weeks.
+Early endpoints coverage,PASS,"1 checks. 1,180 rows."
+Dates and residual returns excluding initial change,PASS,"7,080 checks."
+Return recomposition,PASS,"1,180 checks."
+Every initial cross-market move,PASS,"22,420 checks."
+"Individual and joint flags, missing retained",PASS,"38,940 checks."
+Condition tables coverage,PASS,"1 checks. 1,386 rows."
+Move summaries coverage,PASS,1 checks. 532 rows.
+Initial group moves and units,PASS,"9,044 checks."
+Conditional counts and remaining returns,PASS,"24,948 checks."
+Scenario link to correct historical close,PASS,295 checks.
+Complete plot book,PASS,"1 checks. 480 pages with 2,294 distinct historical overlays."
+Chart index coverage,PASS,"1 checks. 2,774 rows."
+Every early observation links to its date where plottable,PASS,"22,420 checks."
+"Correct chart count, units and titles",PASS,480 checks.
+Dated live and historical overlays,PASS,"13,870 checks."
+"Chart index labels, dates and links",PASS,"24,966 checks."
+"Path lengths, zeros and break masks",PASS,"2,774 checks."
+Publication no later than plotted session,PASS,"2,774 checks."
+Every plotted path value,PASS,"2,774 checks. 239,017 finite coordinates, 509 internal gaps. Maximum deviations 4.915296e-06 and 4.999926e-06 with five-place rounding."
+PNG inventory,PASS,1 checks.
+Markdown links and diagnostic plot anchors,PASS,61 checks.
+Diagnostic lead and group sizes,PASS,8 checks.
+Every current-state markdown row,PASS,7 checks.
+All diagnostic markdown values and classifications,PASS,104 checks.
+Matched close included in five-price reference,PASS,2 checks.
+"Early report lead, denominators and return horizons",PASS,9 checks.
+Every early report table cell and linked series,PASS,108 checks. 108 printed data rows.

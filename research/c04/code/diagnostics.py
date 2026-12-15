@@ -28,6 +28,15 @@ def known_daily(y):
     return date_index(y[known])
 
 
+def next_federal_date(index):
+    from pandas.tseries.holiday import USFederalHolidayCalendar
+    holidays=USFederalHolidayCalendar().holidays(start=index.min()-pd.Timedelta(days=15),
+                                                  end=index.max()+pd.Timedelta(days=15))
+    result=np.busday_offset(index.to_numpy('datetime64[D]'),1,roll='backward',
+                            holidays=holidays.to_numpy('datetime64[D]'))
+    return pd.DatetimeIndex(result)
+
+
 def get_source(w,asset):
     for which in ('core','wide'):
         p=w/which/'bars'/(asset+'.csv')
@@ -42,6 +51,14 @@ def get_source(w,asset):
 
 def pct(x,h=1):
     return (x/x.shift(h)-1)*100
+
+
+def usable(a,n):
+    """A change or covariance cannot precede any input to the window."""
+    if n==0 or a.is_monotonic_increasing:
+        return a
+    days=(a-pd.Timestamp(0)).dt.days
+    return pd.to_datetime(days.rolling(n+1,min_periods=n+1).max(),unit='D')
 
 
 def continuous(x,n,days=7):
@@ -111,7 +128,8 @@ class Panel:
         self.reference[code]=z.ref.where(valid)
         self.admission[code]=z.known.where(valid)
         self.records.append(dict(metric=code,block=category,title=label,unit=unit,source=source,
-                 method=how,max_age_days=days,first_known=day(y.known.min()) if len(y) else '',
+                 method=how,max_age_days=days,first_known=day(z.known[valid].min()) if valid.any() else '',
+                 first_usable_spx=day(ix[valid][0]) if valid.any() else '',
                  reference=day(z.ref.iloc[-1]) if valid.iat[-1] else '',
                  available=day(z.known.iloc[-1]) if valid.iat[-1] else '',
                  value=self.values[code].iat[-1]))
@@ -156,7 +174,7 @@ class Panel:
             v=a.close
             if h:
                 v=(pct(v,h) if kind=='%' else v.diff(h)).where(continuous(v,h))
-            self.add(code,cat,name,kind,v,a.known,4,source=symbol,
+            self.add(code,cat,name,kind,v,usable(a.known,h),4,source=symbol,
                      how='Available close. Positive bp means a higher yield or steeper slope.')
         a=common(self.tape('VIX'),self.tape('VIX3M'))
         self.add('term','Volatility','VIX less VIX3M','vol',a.f-a.g,a.known,source='VIX / VIX3M',
@@ -186,14 +204,14 @@ class Panel:
             z=y.g.diff() if tag=='ten' else pct(y.g)
             for n in (20,60,252):
                 c=u.rolling(n).corr(z).where(continuous(y.f,n))
-                self.add('rho'+tag+str(n),'Correlations',f'SPX vs {sym} · {n} days','ρ',c,y.known,4,source='SPX / '+sym,
+                self.add('rho'+tag+str(n),'Correlations',f'SPX vs {sym} · {n} days','ρ',c,usable(y.known,n),4,source='SPX / '+sym,
                     how='Pearson on changes between shared closes. Rates in bp. Calendar differences can affect the desk comparison.')
         y=common(self.tape('DXY'),self.tape('US2Y'))
         u=pct(y.f)
         z=y.g.diff()
         beta=(u.rolling(120).cov(z)/z.rolling(120).var()).shift(21)
         residual=(pct(y.f,21)-beta*y.g.diff(21)).where(continuous(y.f,141))
-        self.add('usdres','Dollar','DXY beyond move in US 2Y · 21 days','pp',residual,y.known,4,source='DXY / US2Y',
+        self.add('usdres','Dollar','DXY beyond move in US 2Y · 21 days','pp',residual,usable(y.known,141),4,source='DXY / US2Y',
                  how='Subtract US 2Y change times prior 120-session covariance slope ending before these 21 sessions. No intercept.')
         y=common(self.tape('USDJPY'),self.tape('US2Y'))
         jp=self.tape('JP2Y')
@@ -202,7 +220,7 @@ class Panel:
         diff=y.g-y.close
         beta=(pct(y.f).rolling(120).cov(diff.diff())/diff.diff().rolling(120).var()).shift(21)
         residual=(pct(y.f,21)-beta*diff.diff(21)).where(continuous(y.f,141,14))
-        self.add('ujres','Dollar','USDJPY beyond US–Japan 2Y · 21 days','pp',residual,y.known,6,source='USDJPY / US2Y / JP2Y',
+        self.add('ujres','Dollar','USDJPY beyond US–Japan 2Y · 21 days','pp',residual,usable(y.known,141),6,source='USDJPY / US2Y / JP2Y',
                  how='Prior 120 shared changes ending before these 21. A separate diagnostic from the published fit.')
 
     def breadth(self):
@@ -276,11 +294,11 @@ class Panel:
                           ('SOFR_IORB','SOFR less IORB')]:
             v=dated(w/'funding/daily'/(code+'.csv'))
             # Public daily figures. Reference-day comparisons use an
-            # approximate next-weekday lag, not a real-time receipt.
+            # next-federal-business-day lag, not a real-time receipt.
             for change in (0,5):
                 self.add(code+('5' if change else ''),'Funding',name+(' · five prints' if change else ''),'bp',
-                         v.diff(change) if change else v,v.index+pd.offsets.BDay(1),7,source=code,
-                         how='Revised history. Next-weekday release convention. Five available prints can span more than one week.')
+                         v.diff(change) if change else v,next_federal_date(v.index),7,source=code,
+                         how='Revised history. Next US federal business day. Five available prints can span more than one week.')
 
     def data(self):
         self.markets()
@@ -373,8 +391,8 @@ PAIRS={
     'copper':'Copper higher','vixcurve':'VIX below VIX3M','curve':'US 2s10s steeper'}
 PAIRED=['sox','banks','ndx','ew','rut','em','credit','tech']
 STATE_LABELS={
-    'up':'SPX higher','reclaim':'Above SMA5','breakout':'Above pre-match five closing highs',
-    'low':'Holds prior five-session closing low','ma5rise':'SMA5 rising on last day',
+    'up':'SPX higher','reclaim':'Above SMA5','breakout':'Above highest of five closes ending at match',
+    'low':'Holds lowest of five closes ending at match','ma5rise':'SMA5 rising on last day',
     'both':'SPX higher and VIX lower','leaders':'Banks and semis beat SPX',
     'div':'Equal weight and banks beat SPX','fin':'VIX lower and HYG beats LQD',
     'heal':'Above SMA5 and VIX lower','flat':'Above SMA5 and VIX below VIX3M',
@@ -703,7 +721,8 @@ def early_report(out,groups,q,r,clock,links):
        f'and {after_text(home.median_no)} otherwise. In the wider comparison the pair was '
        f'{after_text(other.median_yes)} and {after_text(other.median_no)}. The first five sessions end on {clock["first_five"]}.',
        '',f'The comparison ends after {h} US sessions on {clock["through"]}. A move during the first week contributes '
-       'mechanically to the total. The two columns on the right start again from the close on the indicated day. '
+       'mechanically to the total. Late releases and the FX close can follow the same day’s SPX close. '
+       'The comparison is descriptive and cannot establish an executable entry. The two columns on the right start again from the close on the indicated day. '
        'They report median remaining change and the number of strictly positive remaining moves. The three preceding '
        'columns count how often the condition appeared within each final outcome. A denominator of zero is blank.','',
        '[Dated overlays](diagnostic_paths.html) · [Chart keys](diagnostic_charts.csv) · [All conditions](early_conditions.csv) · '
