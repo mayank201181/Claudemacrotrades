@@ -17,8 +17,8 @@ def read(asset,window,method='vol',directory=DEFAULT):
     directory=Path(directory)
     if method not in ['vol','shape','dtw','corr','euclidean']:
         raise ValueError('Use vol, shape, corr, euclidean or dtw')
-    if not 5<=int(window)<=756:
-        raise ValueError('Use a window from 5 through 756')
+    if not 5<=int(window)<=(1096 if asset=='BTCUSD' else 756):
+        raise ValueError('Use an observed window from 5 through 756 (up to 3 calendar years for BTCUSD)')
     def load(name,filters):
         path=directory/'windows'/f'{name}_{bucket(asset[0])}.parquet'
         return pd.read_parquet(path,filters=[('asset','=',asset)]+filters)

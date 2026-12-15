@@ -41,8 +41,11 @@
     "coverage.csv": "04a48f78e5280650e5b146f0f1fba80d70e943dd3067b933adf7029448932bd4",
     "coverage_backdrop.csv": "f949a53857ad8498dcf1ef59d35f08b3088dadb3504421b515caa47f70dddc57",
     "coverage_divergence.csv": "7a0dcc48834981b2e9921dd100e874ac91aa7dde86564f1cb6d33e14e4025b6a",
+    "divergence_chart_map.csv": "fbb508df48c44b5a405df0b006e79ffc460f9c9168a52c6fa894cc9af8bb3a50",
     "divergence_episodes.csv": "89a35969c006ddd62782c2d47735656f8fae9559dd841c0118309dd91552e171",
-    "divergence_now.md": "741d2dd5dc706eda26c28746f1864f5f46ee6ac47643201fbc2888c9438728d3",
+    "divergence_now.md": "8011a1015869394929bb0992461155e07c4b648552cc145b506c2c844057aa1f",
+    "divergence_paths.html": "64c0b48090c14ba588678665deea28b0c165e9126563b1bc2b07d4a29091fb7e",
+    "divergence_paths.png": "1e7b56671d08821bfd968fb9c5d0b5290dbf58eec20c1f988b152862c95149d7",
     "method.md": "6445a6dee68f3d4932634b31917cdb9f789cd85e986b03adb6dba34bca4b76d7",
     "search_coverage.csv": "be3c419b0f7cd0baab3aaaae449a108635074264891007fa8901b15b7bdde38b",
     "sources.csv.gz": "631aedddb263c960e147efe950da4ae4ce8cdf7f1d6ab76eb3f10ce3a538faf5"

@@ -29,6 +29,9 @@ EXTRA={'SILVER_FUT':'Silver','BTCUSD':'Bitcoin / USD','NATGAS':'US natural gas',
        'BAA10Y':'Baa minus US 10Y','BAA20Y':'Baa minus US 20Y'}
 
 
+EXTRA_FEEDS={'supplement':'supplement','curve_extra':'curve_extra'}
+
+
 def inputs(work,out,cutoff,fetch):
     from run_current import pinned
     import importlib
@@ -36,6 +39,11 @@ def inputs(work,out,cutoff,fetch):
     for key,name in LOADERS.items():
         mod=importlib.import_module(name)
         mod.build(work/'raw'/key,out,cutoff,fetch)
+    for key,name in EXTRA_FEEDS.items():
+        if not (ROOT/'code'/(name+'.py')).is_file():
+            continue
+        mod=importlib.import_module(name)
+        mod.build(work/'raw'/key,out.parent/key,cutoff,fetch)
     (out/'as_of.txt').write_text(cutoff.isoformat()+'\n')
 
 
@@ -48,6 +56,13 @@ def info(core,wide):
         df['area']=home
         df['feed']=name
         chunks.append(df)
+    for key in EXTRA_FEEDS:
+        p=wide.parent/key/('coverage_'+key+'.csv')
+        if p.is_file():
+            df=pd.read_csv(p)
+            df['area']=key
+            df['feed']=key
+            chunks.append(df)
     tab=pd.concat(chunks,ignore_index=True)
     tab=tab.loc[~tab.asset.str.endswith('_M')].copy()
     for a in tab.loc[tab.asset.duplicated(),'asset']:
@@ -67,6 +82,7 @@ def info(core,wide):
     tab.asset=tab.asset.map(alias)
     tab['stale_days']=(pd.to_datetime(tab.expected)-pd.to_datetime(tab['last'])).dt.days.clip(lower=0)
     tab['n']=tab.n.astype(int)
+    tab.loc[tab.asset_class=='FX','unit']='quote'
     tab['rate']=tab.unit.eq('bp')|tab.asset_class.eq('Rates')
     tab['name']=[NAMES.get(c,EXTRA.get(c,v if pd.notna(v) else
                   (c[:3]+'/'+c[3:] if g=='FX' else c))) for c,v,g in zip(tab.code,tab.name,tab.asset_class)]
@@ -78,7 +94,8 @@ def info(core,wide):
 def tape(core,wide,r):
     if r['code']=='BASKET':
         return working_tape(core,'BASKET')
-    return Tape.make(bars(core if r['area']=='core' else wide,r['code']),rates=(r['rate'],))
+    loc={'core':core,'wide':wide}.get(r['area'],wide.parent/r['area'])
+    return Tape.make(bars(loc,r['code']),rates=(r['rate'],))
 
 
 @njit(cache=True)
@@ -117,6 +134,8 @@ def scan_one(job):
     a=row['asset']
     out=temp/a
     out.mkdir(exist_ok=True,parents=True)
+    if not row['n']:
+        return a,'No clean price series',0
     if row['n']<=120:
         return a,'At most 120 observations',0
     t=tape(core,wide,row)
@@ -127,7 +146,11 @@ def scan_one(job):
     if row['stale_days']>14:
         return a,'No current endpoint within 14 calendar days',0
     ctx=context_at(core)
-    ws=WIDTHS[WIDTHS<=t.region_length()]
+    # Weekends also count for a market that trades seven days a week.
+    maximum=int(WIDTHS.max())
+    if row['asset_class']=='Crypto':
+        maximum=max(maximum,t.t-int(t.dates.searchsorted(t.dates[-1]-pd.DateOffset(years=3))))
+    ws=np.arange(5,min(maximum,t.region_length())+1,dtype=np.int16)
     # The distance kernel allocates one contiguous block. Reuse its memory
     # without an extra stack/copy for the largest daily tapes.
     lookup=t.lookup(ws)
@@ -185,3 +208,38 @@ def scan(core,wide,temp,jobs=3,only=None):
     if not only:
         table(results,temp/'status.csv')
     return results
+
+
+def render(core,wide,scans,output,cutoff,jobs=2):
+    from wide_export import pack, charts
+    from wide_view import make
+    from wide_report import report
+    dest=output/'wide'
+    src,df,_=pack(core,wide,scans,dest)
+    charts(core,wide,dest,src,df,jobs)
+    books=make(core,wide,scans,dest,src)
+    report(dest,scans,src,df,books,cutoff)
+
+
+def refresh(work,target,output,cutoff,fetch,do_inputs=True,inputs_only=False):
+    """Broader outputs use separate folders for each private rebuild."""
+    import stage
+    home=work if target.name=='core' else work/(target.name+'_expanded')
+    home.mkdir(exist_ok=True,parents=True)
+    wide=home/'wide'
+    jobs=max(1,min(3,int(os.environ.get('C04_WORKERS','2'))))
+    if do_inputs:
+        if fetch:
+            try:
+                stage.restore(work,True)
+            except (OSError,ValueError,RuntimeError) as e:
+                print('Staged inputs unavailable:',e)
+        inputs(work,wide,cutoff,fetch)
+    if inputs_only:
+        return
+    if (target/'as_of.txt').read_text().strip()!=cutoff.isoformat():
+        raise ValueError('Wrong core cutoff')
+    if (wide/'as_of.txt').read_text().strip()!=cutoff.isoformat():
+        raise ValueError('Wrong broad cutoff')
+    scan(target,wide,home/'scans',jobs)
+    render(target,wide,home/'scans',output,cutoff,jobs)

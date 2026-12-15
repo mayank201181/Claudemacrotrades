@@ -113,7 +113,7 @@ def provenance(target,output,cutoff):
     (output/'sources.csv.gz').write_bytes(gzip.compress(b,mtime=0))
     for item in ('coverage_backdrop.csv','coverage_divergence.csv'):
         shutil.copyfile(target/item,output/item)
-    files=[p for p in output.iterdir() if p.name!='checks.csv' and p.suffix in {'.csv','.md','.html','.gz'}]
+    files=[p for p in output.iterdir() if p.name!='checks.csv' and p.suffix in {'.csv','.md','.html','.gz','.png'}]
     files+=list((output/'charts').glob('*.png'))
     rec=dict(as_of_utc=cutoff.isoformat(), c01=C01, seed=SEED,
              source_records=len(table), outputs={str(p.relative_to(output)):sha(p) for p in sorted(files)})
@@ -170,7 +170,7 @@ def main():
         render(target,a.output.resolve(),cutoff)
     if a.wide:
         import wide
-        wide.refresh(work,target,a.output.resolve(),cutoff,not a.replay,not a.render_only)
+        wide.refresh(work,target,a.output.resolve(),cutoff,not a.replay,not a.render_only,a.inputs_only)
 
 
 if __name__=='__main__':

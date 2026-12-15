@@ -7,7 +7,7 @@ import pandas as pd
 from atlas import table, working_tape
 from paths import MAIN, HORIZONS, alias, day
 from read_windows import bucket
-from wide import info, tape, LOADERS, write_pq
+from wide import info, tape, LOADERS, EXTRA_FEEDS, write_pq
 
 
 def pack(core,wide,temp,output):
@@ -78,8 +78,8 @@ def pack(core,wide,temp,output):
     snapshot=pd.concat(narrow,ignore_index=True)
     table(snapshot,output/'analogs_now.csv')
     receipts=[]
-    for label in LOADERS:
-        path=wide/('sources_'+label+'.csv')
+    for label in (*LOADERS,*EXTRA_FEEDS):
+        path=(wide if label in LOADERS else wide.parent/label)/('sources_'+label+'.csv')
         if path.is_file():
             df=pd.read_csv(path,dtype=str)
             df['group']=label
@@ -98,7 +98,8 @@ def independent_equity(core,episode):
     out=[]
     for r in episode.itertuples():
         i=int(p.dates.searchsorted(pd.Timestamp(r.end),side='right'))-1
-        info=dict(asset=r.asset,leg='SPX',end=r.end,unit='%',backdrop=r.backdrop,url=r.url)
+        note=r.backdrop.rsplit(' | ',1)[0] if 'over 20 sessions' in r.backdrop else r.backdrop
+        info=dict(asset=r.asset,leg='SPX',end=r.end,unit='%',backdrop=note,url=r.url)
         if i>=60 and i+60<=p.t and (pd.Timestamp(r.end)-p.dates[i]).days<=5:
             info.update(p.forward(i))
             info['equity_origin']=day(p.dates[i])

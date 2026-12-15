@@ -416,6 +416,8 @@ def _expiry_date(cutoff,clock):
 
 def render(target: Path, output: Path, cutoff: pd.Timestamp):
     """Write the one-page note and the complete public episode return ledger."""
+    import divergence_charts
+
     dest = Path(target)/"divergence"
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
@@ -438,6 +440,12 @@ def render(target: Path, output: Path, cutoff: pd.Timestamp):
     primary = "futures" if "futures" in clocks else "daily"
     today = current[primary]
     recent = chosen[primary].tail(5).iloc[::-1]
+    def dated(k, d, iso=False):
+        label = d.strftime("%Y-%m-%d") if iso else _date(d)
+        if d == dates[k]:
+            return label
+        return f"[{label}](divergence_paths.html#{k}-{d:%Y-%m-%d})"
+
     if not today.eligible:
         headline = "The latest window could not be classified."
     elif today.kind == "trigger":
@@ -445,7 +453,8 @@ def render(target: Path, output: Path, cutoff: pd.Timestamp):
     else:
         headline = "The latest " + LABELS[primary] + " window did not qualify."
     lines = ["# US equities, sterling and the euro", "",
-             f"**{headline}**" + (f" The last qualifying window ended on {_date(recent.date.iloc[0])}." if len(recent) and today.kind!="trigger" else ""),
+             f"**{headline}**" + (f" The last qualifying window ended on {dated(primary,recent.date.iloc[0])}." if len(recent) and today.kind!="trigger" else ""),
+             "", "[All dated overlays](divergence_paths.html) · [Phone preview](divergence_paths.png) · [Chart index](divergence_chart_map.csv)",
              "", f"Through {cutoff:%d %b %Y, %H:%M} UTC. The screen requires equities at or below −1.50σ and both currencies at or above −0.25σ against USD. Each move uses the sample SD of the preceding 63 complete windows on its own clock. The numbers below are % (σ).",
              "", "| Latest New York window | Equities | GBPUSD | EURUSD |",
              "|---|---:|---:|---:|"]
@@ -466,23 +475,21 @@ def render(target: Path, output: Path, cutoff: pd.Timestamp):
     near = episodes[primary].query("kind == 'recent_near_miss'")
     if len(near):
         r=near.iloc[-1]
-        lines += [f"The closest miss with both currencies resilient in the past fortnight was {_date(r.date)}. Equities moved {_fmt(r.equity_pct)}% ({_fmt(r.equity_sd)}σ), GBPUSD {_fmt(r.gbpusd_pct)}% and EURUSD {_fmt(r.eurusd_pct)}%. It is excluded from the episode counts.", ""]
+        lines += [f"The closest miss with both currencies resilient in the past fortnight was {dated(primary,r.date)}. Equities moved {_fmt(r.equity_pct)}% ({_fmt(r.equity_sd)}σ), GBPUSD {_fmt(r.gbpusd_pct)}% and EURUSD {_fmt(r.eurusd_pct)}%. It is excluded from the episode counts.", ""]
     if "daily" in clocks:
         cash=clocks["daily"]
-        recent_cash=cash.loc[cash.index>=cash.index[-1]-pd.Timedelta(days=14)].dropna(subset=['SPX_pct','GBPUSD_pct','EURUSD_pct'])
-        if len(recent_cash):
-            worst=recent_cash.loc[recent_cash.SPX_pct.idxmin()]
-            resilient=recent_cash.loc[(recent_cash.GBPUSD_pct>=0)&(recent_cash.EURUSD_pct>=0)&(recent_cash.SPX_pct<0)]
-            text=f'On the worst cash session of the past fortnight, {_date(worst.name)}, SPX moved {_fmt(worst.SPX_pct)}%, GBPUSD {_fmt(worst.GBPUSD_pct)}% and EURUSD {_fmt(worst.EURUSD_pct)}%.'
-            if len(resilient):
-                smallest=resilient.loc[resilient.SPX_pct.idxmin()]
-                if smallest.name!=worst.name:
-                    text+=f' The largest SPX fall with both currencies flat or stronger came on {_date(smallest.name)} ({_fmt(smallest.SPX_pct)}%, {_fmt(smallest.GBPUSD_pct)}%, {_fmt(smallest.EURUSD_pct)}% respectively).'
+        recent_cash=divergence_charts.quoted_cash(cash)
+        if recent_cash:
+            worst=cash.loc[recent_cash[0]]
+            text=f'On the worst cash session of the past fortnight, {dated("daily",worst.name)}, SPX moved {_fmt(worst.SPX_pct)}%, GBPUSD {_fmt(worst.GBPUSD_pct)}% and EURUSD {_fmt(worst.EURUSD_pct)}%.'
+            if len(recent_cash)>1:
+                smallest=cash.loc[recent_cash[1]]
+                text+=f' The largest SPX fall with both currencies flat or stronger came on {dated("daily",smallest.name)} ({_fmt(smallest.SPX_pct)}%, {_fmt(smallest.GBPUSD_pct)}%, {_fmt(smallest.EURUSD_pct)}% respectively).'
             lines.extend([text,''])
     lines += ["## What followed", "", "**Equities / GBPUSD / EURUSD** in %, measured from the end of each window. The latest qualifying "+LABELS[primary]+" dates are shown first.",
               "", "| End date | Window | Next session | Next 5 |", "|---|---|---|---|"]
     for _, row in recent.iterrows():
-        lines.append(f"| {row.date:%Y-%m-%d} | {_triple(row)} | {_triple(row,1)} | {_triple(row,5)} |")
+        lines.append(f"| {dated(primary,row.date,iso=True)} | {_triple(row)} | {_triple(row,1)} | {_triple(row,5)} |")
     lines += ["", "Medians cover complete triples. The last number in each group gives the count. Windows overlap.",
               "", "| Sample · first complete window | Episodes | Next 5 · n | Next 20 · n |", "|---|---:|---|---|"]
     for k in clocks:
@@ -499,6 +506,7 @@ def render(target: Path, output: Path, cutoff: pd.Timestamp):
     note = "\n".join(lines).replace("](code/divergence.py)", f"]({source_link})") + "\n"
     (output/"divergence_now.md").write_text(note)
     audit(ledger, clocks, cutoff)
+    divergence_charts.render(target, output, cutoff)
     return ledger
 
 

@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Historical paths</title>
+<style>
+:root{color-scheme:light;--ink:#102537;--text:#465f72;--rule:#d5e2e9;--green:#00674f}
+*{box-sizing:border-box}body{margin:0;background:#f3f6f7;font:15px/1.43 system-ui,sans-serif;color:var(--ink)}
+main{max-width:830px;margin:0 auto;padding:0 16px 36px}header{background:#102e3a;color:white;padding:16px 17px;font-weight:720;display:flex;align-items:center;justify-content:space-between}header div{max-width:80%}
+small{color:#cfe2e7;font-weight:500}button,input,select{font:inherit;color:inherit;background:white;border:1px solid #c9d8dd;border-radius:7px;min-height:38px;cursor:pointer;padding:5px 8px}
+input:focus,button:focus-visible,select:focus{outline:2px solid #017e79}button:hover{background:#eff6f6}
+nav{display:grid;gap:8px;margin:14px 0;grid-template-columns:40px minmax(0,1fr) 40px}
+#prev,#next{font-size:22px;padding:0}#ctl{display:grid;gap:11px;align-items:center;grid-template-columns:86px 1fr minmax(105px,.8fr);margin:0 0 15px}
+#ctl>*{min-width:0;width:100%}input[type=range]{accent-color:#057463}
+#leg{grid-column:1/-1}#box{background:white;padding:20px;border:1px solid var(--rule);border-radius:12px}
+h1{font-size:clamp(19px,4.7vw,26px);letter-spacing:-.025em;line-height:1.1;margin:6px 0 10px}
+p{margin:5px 0 8px;color:var(--text);font-size:14px}.over{font-size:12px;color:var(--green);font-weight:bold;letter-spacing:.05em;text-transform:uppercase}
+#desc{font-size:14px;color:#243e4e}#desc:empty{display:none}
+.row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:14px;border-top:1px solid var(--rule);padding-top:9px;font-size:12px;color:var(--text)}
+.row button{font-size:12px;min-height:31px;padding:3px 9px}
+#vis{display:block;width:100%;height:clamp(240px,47vw,385px);margin:6px 0;touch-action:pan-y}
+#xlab{text-align:center;color:var(--text);font-size:13px;margin-bottom:9px}
+#legend{display:grid;grid-template-columns:1fr 1fr;gap:3px 8px}
+.item{font-size:13px;border:1px solid transparent;display:flex;align-items:center;gap:7px;padding:4px;text-align:left;min-height:36px;line-height:1.3}
+.item strong{font-size:12px;color:var(--text);font-weight:540;display:block;margin-top:3px}
+.item:first-child{font-weight:700}.item[aria-pressed=true]{background:#eaf4f3;border-color:#c7ddda}
+.sw{width:20px;height:4px;border-radius:2px;flex:none}
+#stats{font-size:13px;line-height:1.4;margin:8px 0}
+table{width:100%;font-size:13px;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;border-bottom:1px solid var(--rule);padding:7px 2px}th:first-child,td:first-child{text-align:left}td i{display:inline-block;width:17px;height:4px;border-radius:3px;margin-right:6px;vertical-align:middle}tr:last-child{font-weight:bold;background:#f0f6f6}
+td.plus{color:#006451}td.minus{color:#a83217}
+#foot{font-size:13px;line-height:1.5}#err{background:#fff2ee;color:#9a2c0c;padding:12px;font-size:14px}
+[hidden]{display:none!important}
+@media(max-width:660px){main{padding:0 8px 16px}#box{padding:14px 10px}#legend{grid-template-columns:1fr}.item{font-size:13px;min-height:32px}.item strong{font-size:11.5px}
+header{padding:12px 10px;font-size:14px}p{font-size:13px}#ctl{gap:6px;grid-template-columns:68px 1fr 116px}#asset{font-size:14px}table{font-size:12.5px}}
+@media(max-width:369px){table{font-size:11px}#ctl{grid-template-columns:66px 1fr 105px}.item{font-size:12px}}
+</style>
+<header><div id="title">Historical paths</div><small id="count">Offline</small></header>
+<main>
+<p id="err" hidden></p>
+<nav><button type="button" aria-label="Previous chart" id="prev">‹</button><select id="asset" aria-label="Comparison"></select><button type="button" aria-label="Next chart" id="next">›</button></nav>
+<div id="ctl" hidden><input type="number" min="5" id="width" aria-label="Number of sessions"><input type="range" min="5" id="slide" aria-label="Number of sessions"><select id="method" aria-label="Distance"><option value="vol">Volatility</option><option value="shape">Shape</option><option value="dtw">Time warp</option></select><select id="leg" aria-label="Basket leg" hidden></select></div>
+<article id="box" hidden>
+<div class="over" id="category"></div><h1 id="head"></h1><p id="sub"></p>
+<div class="row"><span id="unit"></span><button id="zoom" type="button">Zoom forward</button></div>
+<canvas id="vis" aria-label="Current path and historical continuations"></canvas>
+<div id="xlab"></div><div id="legend"></div>
+<p id="desc"></p>
+<div id="stats"></div>
+<p id="foot"></p>
+</article>
+<p>Tap a dated line to isolate it, then tap again for all comparisons. The dark line ends at the match. Shading begins at the match and covers the historical continuation.</p>
+</main>
+<script type="application/json" id="book"><!--BOOK--></script>
+<script>
+"use strict";
+const $=k=>document.getElementById(k);
+const colors=['#102537','#0067a2','#c25314','#008268','#825aa2','#a27304'];
+const dt=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+const date=d=>dt.format(new Date(d+'T00:00:00Z'));
+const sign=(v,k=2)=>v===null||v===undefined?'—':(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(k);
+const med=v=>{let a=v.slice().sort((x,y)=>x-y);return (a[Math.floor(a.length/2)]+a[Math.floor((a.length-1)/2)])/2};
+let pages,markets,preview,focus=-1,zoom=false;
+function make(tag,msg,cls){const el=document.createElement(tag);if(msg!==undefined)el.textContent=msg;if(cls)el.className=cls;return el}
+function opt(s,k,lab){let o=make('option',lab);o.value=k;s.add(o)}
+function fail(e){$('err').hidden=false;$('err').textContent='Could not open this comparison. '+String(e);$('box').hidden=true}
+function hash(v){try{history.replaceState(null,'','#'+v)}catch{}}
+function initMenu(){
+ const m=markets[$('asset').value];$('width').max=$('slide').max=m.max;
+ $('leg').replaceChildren();m.legs.forEach((l,i)=>opt($('leg'),i,l.title));$('leg').hidden=m.legs.length==1
+}
+function loadMarket(){
+ const a=$('asset').value,m=markets[a],leg=+$('leg').value,l=m.legs[leg];
+ const w=Math.max(5,Math.min(m.max,Math.round(+$('width').value)));
+ $('width').value=$('slide').value=w;
+ const meth=$('method').selectedIndex;
+ const ids=m.menu[meth][w-5].filter(i=>i>=0);
+ if(!l.path){let z=0;l.path=l.z.map(v=>z+=v)}
+ const lines=[l.j.length-1,...ids].map((k,i)=>{
+  const j=l.j[k],f=l.f[k],stop=j+(i?60:0);
+  const x=[],y=[];
+  for(let h=j-w;h<=stop;h++){x.push(h-j);y.push((l.path[h]-l.path[j])*f)}
+  return {label:i?'#'+i:'Current',start:l.d[j-w],end:l.d[j],through:l.d[stop],zero:w,
+          x,y,moves:i?l.moves[k]:null}
+ });
+ const label=m.limited?'The dates are chosen by credit spread similarity. Displayed paths and outcomes are SPX on its own observed sessions, aligned to the last close on or before each spread endpoint.':
+    (a==='BASKET'?'The same dates fit all six legs. Switch leg above to inspect each path.':'Returns use the historical close and a fixed endpoint volatility scale.');
+ const key=[a,w,$('method').value,leg].join('/');
+ hash(key);
+ return {key,title:l.title+' · '+w+' sessions',category:m.group+'  /  '+a+'  /  '+$('method').selectedOptions[0].text,
+   subtitle:ids.length+' distinct histories  ·  Latest '+date(m.last)+(m.stale?'  ·  '+m.stale+'d stale':''),
+   unit:'Daily volatility units',clock:'Sessions from match',lines,moveUnit:l.unit,
+   foot:label+' Each chart is rounded only for display. Neighbouring windows often repeat the same episode.'};
+}
+function plot(){
+ if(!preview||$('box').hidden)return;
+ const canvas=$('vis'), b=canvas.getBoundingClientRect(),ratio=Math.min(3,window.devicePixelRatio||1.5);
+ canvas.width=b.width*ratio;canvas.height=b.height*ratio;
+ const g=canvas.getContext('2d');g.scale(ratio,ratio);
+ let list=preview.lines;
+ let l0=zoom?0:Math.min(...list.map(o=>o.x[0])),l1=Math.max(...list.map(o=>o.x.at(-1)));
+ const points=[];
+ list.forEach((o,i)=>{if(focus>0&&i&&i!==focus)return;o.y.forEach((v,k)=>{if(v!==null&&o.x[k]>=l0)points.push(v)})});
+ let lo=Math.min(...points,0),hi=Math.max(...points,0);
+ let span=hi-lo||1;lo-=span*.09;hi+=span*.09;
+ const p=Math.pow(10,Math.floor(Math.log10((hi-lo)/4))),step=[1,2,2.5,5,10].find(s=>s*p>=(hi-lo)/5)*p;
+ const digits=Math.min(5,Math.max(0,Math.ceil(-Math.log10(step))+Number(step===2.5*p)));
+ const ticks=[];
+ for(let i=Math.ceil(lo/step);i<=Math.floor(hi/step);i++)ticks.push(i*step);
+ g.font="12px system-ui";g.fillStyle='#485f72';g.textBaseline='middle';
+ const left=Math.ceil(Math.max(...ticks.map(t=>g.measureText(t.toFixed(digits)).width)))+11,right=b.width-20,top=10,bottom=b.height-28;
+ const X=v=>left+(right-left)*(v-l0)/(l1-l0),Y=v=>top+(bottom-top)*(hi-v)/(hi-lo);
+ g.fillStyle='#eaf3f7';g.fillRect(X(0),top,right-X(0),bottom-top);
+ function line(a,b,c,d,col,lw=1){
+  g.beginPath();g.moveTo(a,b);g.lineTo(c,d);g.strokeStyle=col;g.lineWidth=lw;g.stroke()
+ }
+ g.fillStyle='#485f72';g.textAlign='right';
+ for(let t of ticks){line(left,Y(t),right,Y(t),t===0?'#889dab':'#cedbe1',t===0?1.2:.7);g.fillText(t.toFixed(digits).replace('-','−'),left-7,Y(t))}
+ g.setLineDash([4,4]);line(X(0),top,X(0),bottom,'#657e89');g.setLineDash([]);
+ g.textAlign='center';
+ const keyticks=[l0,0,l1,l0/2,l1/2,l0*.75,l1*.75,l0*.25,l1*.25],occupied=[];
+ for(let t of keyticks){
+  const s=(t>0?'+':'')+String(Math.round(t*100)/100).replace('-','−');
+  const x=Math.min(b.width-g.measureText(s).width/2-1,Math.max(16,X(t)));
+  if(occupied.some(x1=>Math.abs(x-x1)<Math.max(41,g.measureText(s).width+11)))continue;
+  occupied.push(x);g.fillText(s,x,bottom+16)
+ }
+ const draw=(o,i,first,last,lw,col,alpha)=>{
+  g.globalAlpha=alpha;g.strokeStyle=col;g.lineWidth=lw;g.lineJoin='round';g.lineCap='round';g.beginPath();let pen=false;
+  for(let k=first;k<=last;k++){
+   if(o.y[k]===null||o.x[k]<l0){pen=false;continue}
+   const x=X(o.x[k]),y=Y(o.y[k]);
+   if(pen)g.lineTo(x,y);else g.moveTo(x,y);pen=true
+  }
+  g.stroke();g.globalAlpha=1
+ };
+ for(let i=list.length-1;i>=0;i--){
+  if(focus>0&&i&&i!==focus)continue;
+  const o=list[i],z=o.zero,c=colors[i];
+  if(!i)draw(o,i,0,z,4.1,'white',1);
+  draw(o,i,0,z,i?1.5:2.6,c,i?.77:1);
+  if(i)draw(o,i,z,o.x.length-1,1.9,c,1);
+  g.fillStyle=c;
+  o.x.forEach((t,k)=>{if(t<l0||o.y[k]===null||k!==o.x.length-1&&o.x.length>19)return;g.beginPath();g.arc(X(t),Y(o.y[k]),k===o.x.length-1?3.2:1.7,0,Math.PI*2);g.fill()})
+ }
+}
+function legend(){
+ const el=$('legend');el.replaceChildren();
+ preview.lines.forEach((o,i)=>{
+  const b=make('button',undefined,'item'),s=make('span',undefined,'sw'),q=make('span');
+  s.style.background=colors[i];
+  q.textContent=date(o.start)+' – '+date(o.end);
+  const extra=(o.label||'')+(i?'  ·  through '+date(o.through):'');
+  if(extra)q.append(make('strong',extra));
+  b.append(s,q);b.setAttribute('aria-pressed',focus===i);
+  b.onclick=()=>{focus=i&&i!==focus?i:-1;legend();plot()};
+  el.append(b)
+ });
+ $('desc').textContent=(focus>0&&preview.lines[focus].note)||preview.description||'';
+}
+function stats(){
+ const s=$('stats');s.replaceChildren();
+ if(!preview.moveUnit||preview.lines.length<2)return;
+ const table=make('table'),head=make('tr');
+ [preview.moveUnit,...[5,10,20,60].map(v=>'+'+v)].forEach(v=>head.append(make('th',v)));table.append(head);
+ const moves=preview.lines.slice(1).map(x=>x.moves);
+ const rows=[...moves,...['median','higher','low','high'].map(mode=>moves[0].map((_,k)=>{
+    let a=moves.map(row=>row[k]);return mode==='median'?med(a):mode==='higher'?a.filter(x=>x>0).length+'/'+a.length:mode==='low'?Math.min(...a):Math.max(...a)
+ }))];
+ rows.forEach((m,j)=>{
+  const tr=make('tr'),h=make('td');
+  if(j<moves.length){let i=make('i');i.style.background=colors[j+1];h.append(i,'#'+(j+1))}
+  else h.textContent=['Median','Higher','Low','High'][j-moves.length];
+  tr.append(h);for(let v of m)tr.append(make('td',typeof v==='string'?v:sign(v,preview.moveUnit==='bp'?1:2),v>0?'plus':v<0?'minus':''));
+  table.append(tr)
+ });
+ s.append(table)
+}
+function show(){
+ $('err').hidden=true;focus=-1;zoom=false;
+ preview=markets?loadMarket():pages[$('asset').selectedIndex];
+ if(!markets)hash(preview.key);
+ $('box').hidden=false;$('head').textContent=preview.title;$('category').textContent=preview.category;
+ $('sub').textContent=preview.subtitle;$('xlab').textContent=preview.clock;
+ $('unit').textContent=preview.unit;$('foot').textContent=preview.foot||'';
+ $('count').textContent=($('asset').selectedIndex+1)+' / '+$('asset').options.length;
+ $('zoom').textContent='Zoom forward';$('zoom').disabled=preview.lines.length<2;
+ legend();stats();plot()
+}
+async function start(){
+ let raw=$('book').textContent;
+ if(raw.startsWith('gzip:')){
+  const buf=Uint8Array.from(atob(raw.slice(5)),c=>c.charCodeAt(0));
+  raw=await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).text()
+ }
+ const book=JSON.parse(raw);pages=book.pages;markets=book.markets;
+ document.title=$('title').textContent=book.title;
+ const picker=$('asset'),h=decodeURIComponent(location.hash.slice(1)).split('/');
+ if(markets){
+  $('ctl').hidden=false;
+  for(let [a,m] of Object.entries(markets))opt(picker,a,a+' · '+m.name);
+  if(Object.prototype.hasOwnProperty.call(markets,h[0]))picker.value=h[0];
+  initMenu();$('width').value=+h[1]||120;
+  if(['vol','shape','dtw'].includes(h[2]))$('method').value=h[2];
+  if(+$('leg').options.length>+h[3] && +h[3]>=0)$('leg').value=h[3];
+ }else{
+  pages.forEach(p=>opt(picker,p.key,p.key+' · '+p.title+' · '+p.subtitle));
+  if(pages.some(p=>p.key===h[0]))picker.value=h[0]
+ }
+ $('asset').onchange=()=>{if(markets)initMenu();show()};
+ $('prev').onclick=()=>{picker.selectedIndex=(picker.selectedIndex+picker.options.length-1)%picker.options.length;picker.onchange()};
+ $('next').onclick=()=>{picker.selectedIndex=(picker.selectedIndex+1)%picker.options.length;picker.onchange()};
+ $('method').onchange=$('width').onchange=$('leg').onchange=show;
+ $('slide').oninput=()=>{$('width').value=$('slide').value;show()};
+ $('zoom').onclick=()=>{zoom=!zoom;$('zoom').textContent=zoom?'Full path':'Zoom forward';plot()};
+ window.addEventListener('resize',()=>requestAnimationFrame(plot));
+ show()
+}
+start().catch(fail);
+</script>
+</html>

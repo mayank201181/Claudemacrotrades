@@ -2,6 +2,8 @@
 
 Start with [the daily atlas](phase1/analogs_now.md), [six markets on the same dates](phase1/basket_now.md) or [equities against sterling and the euro](phase1/divergence_now.md). For a different asset or window, download [the interactive atlas](phase1/atlas.html) and open the file locally. It works offline.
 
+For every daily length from five sessions to three years, use the [expanded universe and chart books](phase1/wide/analogs_now.md). The [window lookup](code/read_windows.py) reads the compact selections locally.
+
 Each overlay compares the path up to the black endpoint with earlier paths and shows what actually followed them. No similarity calculation uses the subsequent move. The five histories can be correlated, and the closest match can still be distant. No predictive performance or trade recommendation is implied.
 
 - [Observation starts, latest closes and gaps](phase1/coverage.csv) · [Window availability](phase1/search_coverage.csv)
@@ -19,6 +21,8 @@ python -m pip install -r requirements.txt
 work=$(mktemp -d)
 python code/run_current.py --work "$work"
 ```
+
+Add `--wide` for the broader daily scan. Its public files live in the `wide` subdirectory. It also reads the [public staging folder](sources_wanted.md) for optional historical inputs. The core release and the expanded tables carry separate manifests.
 
 The default starts at the current UTC second. An explicit `--as-of` can be a UTC date or an ISO timestamp. A date without a time uses the end of that UTC date, limited to the time the command runs. The last observation on each completed market clock is shown. This is a snapshot of the public sources at retrieval. Revisions, publication delays and vendor truncation can change the data available on another run.
 

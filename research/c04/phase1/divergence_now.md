@@ -1,6 +1,8 @@
 # US equities, sterling and the euro
 
-**The latest ES overnight window did not qualify.** The last qualifying window ended on 24 Nov 2026.
+**The latest ES overnight window did not qualify.** The last qualifying window ended on [24 Nov 2026](divergence_paths.html#futures-2026-11-24).
+
+[All dated overlays](divergence_paths.html) · [Phone preview](divergence_paths.png) · [Chart index](divergence_chart_map.csv)
 
 Through 14 Dec 2026, 23:53 UTC. The screen requires equities at or below −1.50σ and both currencies at or above −0.25σ against USD. Each move uses the sample SD of the preceding 63 complete windows on its own clock. The numbers below are % (σ).
 
@@ -13,9 +15,9 @@ Through 14 Dec 2026, 23:53 UTC. The screen requires equities at or below −1.50
 
 Yahoo’s ES front series moved +0.81% across a likely contract switch. The table uses ESZ26.CME for the entire night. The same-clock CFD moved −0.14%.
 
-The closest miss with both currencies resilient in the past fortnight was 4 Dec 2026. Equities moved −0.70% (−1.03σ), GBPUSD +0.11% and EURUSD +0.16%. It is excluded from the episode counts.
+The closest miss with both currencies resilient in the past fortnight was [4 Dec 2026](divergence_paths.html#futures-2026-12-04). Equities moved −0.70% (−1.03σ), GBPUSD +0.11% and EURUSD +0.16%. It is excluded from the episode counts.
 
-On the worst cash session of the past fortnight, 10 Dec 2026, SPX moved −2.91%, GBPUSD −1.07% and EURUSD −1.19%. The largest SPX fall with both currencies flat or stronger came on 4 Dec 2026 (−1.47%, +0.10%, +0.08% respectively).
+On the worst cash session of the past fortnight, [10 Dec 2026](divergence_paths.html#daily-2026-12-10), SPX moved −2.91%, GBPUSD −1.07% and EURUSD −1.19%. The largest SPX fall with both currencies flat or stronger came on [4 Dec 2026](divergence_paths.html#daily-2026-12-04) (−1.47%, +0.10%, +0.08% respectively).
 
 ## What followed
 
@@ -23,11 +25,11 @@ On the worst cash session of the past fortnight, 10 Dec 2026, SPX moved −2.91%
 
 | End date | Window | Next session | Next 5 |
 |---|---|---|---|
-| 2026-11-24 | −1.56 / +0.55 / +0.57 | −1.29 / −0.28 / −0.23 | +2.82 / −0.97 / −1.39 |
-| 2026-11-20 | −0.74 / +0.21 / +0.24 | +0.84 / −0.38 / −0.56 | +3.47 / −0.62 / −0.89 |
-| 2025-11-14 | −1.05 / +0.01 / +0.01 | +0.83 / +0.04 / −0.40 | −1.51 / −0.63 / −1.01 |
-| 2025-11-07 | −0.59 / +0.02 / +0.21 | +1.44 / +0.34 / +0.00 | −0.46 / +0.28 / +0.61 |
-| 2025-05-23 | −1.61 / +0.75 / +0.48 | +1.90 / +0.28 / +0.37 | +2.15 / −0.19 / +0.11 |
+| [2026-11-24](divergence_paths.html#futures-2026-11-24) | −1.56 / +0.55 / +0.57 | −1.29 / −0.28 / −0.23 | +2.82 / −0.97 / −1.39 |
+| [2026-11-20](divergence_paths.html#futures-2026-11-20) | −0.74 / +0.21 / +0.24 | +0.84 / −0.38 / −0.56 | +3.47 / −0.62 / −0.89 |
+| [2025-11-14](divergence_paths.html#futures-2025-11-14) | −1.05 / +0.01 / +0.01 | +0.83 / +0.04 / −0.40 | −1.51 / −0.63 / −1.01 |
+| [2025-11-07](divergence_paths.html#futures-2025-11-07) | −0.59 / +0.02 / +0.21 | +1.44 / +0.34 / +0.00 | −0.46 / +0.28 / +0.61 |
+| [2025-05-23](divergence_paths.html#futures-2025-05-23) | −1.61 / +0.75 / +0.48 | +1.90 / +0.28 / +0.37 | +2.15 / −0.19 / +0.11 |
 
 Medians cover complete triples. The last number in each group gives the count. Windows overlap.
 
