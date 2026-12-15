@@ -34,6 +34,13 @@ OI = "open_interest_all"
 SCHEDULE = "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm"
 ARCHIVE = "https://www.cftc.gov/MarketReports/CommitmentsofTraders/HistoricalSpecialAnnouncements/index.htm"
 
+# Weekly-era parameters recorded from the public desk snapshot. Future
+# semiweekly windows and publication times must never change the older ranks.
+# https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/d5822896965eaa81a8d2dbdbeacfc741ed1df1d5/cftc.json
+FROZEN_CUT = pd.Timestamp("2026-12-14T23:53:42+00:00")
+WEEKLY_WINDOWS = {'1y': 52, '3y': 156}
+WEEKLY_UTC = pd.Timedelta("20:30:00")
+
 
 class Sources:
     def __init__(self, raw, cutoff, fetch):
@@ -42,6 +49,7 @@ class Sources:
         self.folder = self.raw / self.cut.strftime("%Y%m%dT%H%M%SZ")
         self.folder.mkdir(parents=True, exist_ok=True)
         self.fetch = fetch
+        self.refresh = None
 
     def get(self, name, url):
         parts = urlsplit(url)
@@ -80,6 +88,10 @@ class Sources:
         self.meta = h["meta"]
         self.previous = {k: history[k] for k in KEYS}
         assert max(h["d"][-1] for h in self.previous.values()) <= self.cut.date().isoformat()
+        self.launch, self.new_data = transition_dates(self)
+        self.post_change = self.cut.date() >= self.launch.date()
+        if self.post_change:
+            self.refresh = snapshot_status(self.cut, self.launch, when, self.head, h)
         return self
 
     def reports(self):
@@ -114,6 +126,72 @@ def extract_dates(text, pattern):
     return tuple(pd.Timestamp(d) for d in match.groups())
 
 
+def transition_dates(source):
+    """Use both the announced publication date and the first underlying position date."""
+    change = plain(source.get("change", CHANGE)[1].decode("utf-8"))
+    match = re.search(r"Launch Date for Semiweekly Publication of the COT Report " + LONG_DATE +
+                      r".*?inaugural semiweekly COT Report being released ([A-Za-z]+)\.? (\d+)"
+                      r".{1,90}?data as of ([A-Za-z]+)\.? (\d+)", change)
+    if not match:
+        raise ValueError("Review CFTC reporting frequency")
+    year = pd.Timestamp(match[1]).year
+    release = pd.Timestamp(f"{match[2]} {match[3]}, {year}")
+    first = pd.Timestamp(f"{match[4]} {match[5]}, {year}")
+    if first >= release:
+        raise ValueError("Invalid transition notice")
+    return release, first
+
+
+def snapshot_status(cut, launch, stamp, receipt=None, table=None):
+    """Keep current, possibly non-comparable desk readings outside the weekly tape."""
+    out = dict(stale=True, requested_utc=cut.isoformat(), transition=launch.date().isoformat(),
+               notice=CHANGE, desk_commit=stamp,
+               reason="Twice-weekly COT. The published future calendar is tentative. "
+                      "No post-change observation enters weekly ranks.")
+    if table is None or pd.Timestamp(stamp) > cut:
+        out["current_desk"] = "No eligible commit"
+        return out
+    out["desk_receipt"] = receipt
+    meta = table["meta"]
+    clocks = [pd.Timestamp(meta[k]) for k in ("generated", "expected_release_utc") if meta.get(k)]
+    if any(clock > cut for clock in clocks):
+        out["current_desk"] = "No eligible publication"
+        return out
+    # A branch can keep an old table while continuing to update its commit clock.
+    stale = any(cut - clock > 7*DAY for clock in [pd.Timestamp(stamp)] + clocks)
+    stale |= bool(meta.get("lagging")) or meta.get("expected_report") != meta.get("report_date")
+    out["current_desk"] = {
+        "stale": stale,
+        "report_date": meta.get("report_date"),
+        "expected_release_utc": meta.get("expected_release_utc"),
+        "windows": meta.get("windows"),
+        "reported_percentiles": {
+            r["key"]: {group: stats.get("p3y") for group, stats in r.get("g", {}).items()
+                       if isinstance(stats, dict) and "p3y" in stats}
+            for r in table["rows"] if r.get("d") and pd.Timestamp(r["d"]).date() <= cut.date()
+        }
+    }
+    return out
+
+
+def weekly_source(raw, cutoff, fetch, prefer_archive=True):
+    """Prefer the frozen archive after the new cadence starts. Never merge the two histories."""
+    cut = pd.Timestamp(cutoff).tz_convert("UTC")
+    frozen = Path(raw) / FROZEN_CUT.strftime("%Y%m%dT%H%M%SZ")
+    if prefer_archive and cut > FROZEN_CUT and (frozen / "TFF.meta").is_file():
+        old = Sources(raw, FROZEN_CUT, False).desk()
+        if cut.date() >= old.launch.date():
+            current = desk_state.Snapshot(Path(raw).parent/"desk", cut, fetch)
+            rev, stamp = current.commit("cftc-data")
+            if pd.Timestamp(stamp) <= cut:
+                info, h = current.document("cftc-data", "cftc.json", rev)
+                old.refresh = snapshot_status(cut, old.launch, stamp, info, h)
+            else:
+                old.refresh = snapshot_status(cut, old.launch, stamp)
+            return old
+    return Sources(raw, cutoff, fetch).desk()
+
+
 def clocks(source, observed):
     """Weekly era. Model availability when the agency supplies no dated publication record.
 
@@ -126,23 +204,15 @@ def clocks(source, observed):
         return source.get(key, link)[1].decode("utf-8")
 
     dates = pd.DatetimeIndex(sorted(set(observed)))
+    dates = dates[dates < source.new_data]
     archive = page("announcements",ARCHIVE)
     ann = plain(archive)
     sched = plain(page("schedule", SCHEDULE))
-    change = plain(page("change", CHANGE))
     first = plain(page("shutdown1", SHUTDOWN_1))
     second = plain(page("shutdown2", SHUTDOWN_2))
     backfill, = extract_dates(ann, LONG_DATE + r": The CFTC is publishing the historical Traders in Financial Futures")
-    # The current release schedule may reflect a new cadence. Do not apply
-    # today's convention retrospectively, or silently treat two reports as one week.
-    launch = re.search(r"Launch Date for Semiweekly Publication of the COT Report " + LONG_DATE +
-                       r".*?inaugural semiweekly COT Report being released ([A-Za-z]+)\. (\d+)", change)
-    if not launch:
-        raise ValueError("Review CFTC reporting frequency")
-    transition = pd.Timestamp(f"{launch[2]} {launch[3]}, {pd.Timestamp(launch[1]).year}")
-    if dates.max() >= transition - 2*DAY or source.cut.date() >= transition.date():
-        raise ValueError("Semiweekly regime requires new sampling rules. This adapter is for the weekly archive.")
-    assert "3:30 p.m. Eastern time" in sched
+    if not source.post_change:
+        assert "3:30 p.m. Eastern time" in sched
     relevant = dates[dates >= backfill - 7*DAY]
     holidays = set(USFederalHolidayCalendar().holidays(relevant.min(), dates.max()+14*DAY))
     mourning, = extract_dates(ann, r"To honor the memory of [^,]+, " + LONG_DATE + r" is a National Day of Mourning")
@@ -212,22 +282,22 @@ def clocks(source, observed):
         release[pd.Timestamp(report)] = pd.Timestamp(revised), "agency_revised_schedule"
 
     # One timestamp per report. Exclude any event made available after the requested cutoff.
-    utc_clock = pd.Timestamp(source.meta["expected_release_utc"])
-    if utc_clock.utcoffset() != pd.Timedelta(0):
-        raise ValueError("Expected UTC desk clock")
-    offset = utc_clock - utc_clock.normalize()
+    if not source.post_change:
+        utc_clock = pd.Timestamp(source.meta["expected_release_utc"])
+        assert utc_clock.utcoffset() == pd.Timedelta(0)
+        assert utc_clock - utc_clock.normalize() == WEEKLY_UTC
     out = []
     for d in dates:
         if d not in release or release[d][0] < backfill:
             day, rule = backfill, "backfilled"
         else:
             day, rule = release[d]
-        when = day.tz_localize("UTC") + offset
+        when = day.tz_localize("UTC") + WEEKLY_UTC
         out.append((d,when,rule))
     clocks = pd.DataFrame(out, columns=["date","known_utc","release_method"])
     assert clocks.known_utc.is_monotonic_increasing
     assert (clocks.date.dt.tz_localize("UTC") < clocks.known_utc).all()
-    return clocks, backfill, transition
+    return clocks, backfill, source.launch
 
 def _percentile(values):
     """Desk midrank on net contracts, endpoint included and window extrema at 0/100."""
@@ -242,14 +312,15 @@ def calculate(src):
     assert reports[[LONG,SHORT,OI,"asset","known_utc"]].notna().all().all()
     reports = reports.loc[reports.known_utc <= src.cut].copy()
     reports["net"] = reports[LONG] - reports[SHORT]
-    n_3y = int(src.meta["windows"]["3y"])
-    n_1y = int(src.meta["windows"]["1y"])
+    n_3y = WEEKLY_WINDOWS["3y"]
+    n_1y = WEEKLY_WINDOWS["1y"]
     info, tables = [], []
     for k in KEYS:
         a = reports.loc[reports.asset == k].sort_values("date").reset_index(drop=True)
         h = src.previous[k]
-        check = a.set_index("date").loc[pd.to_datetime(h["d"])]
-        if check.net.tolist() != h["lev"] or check[OI].tolist() != h["oi"]:
+        check = a.set_index("date").reindex(pd.to_datetime(h["d"]))
+        confirmed = int((check.net.eq(h["lev"]) & check[OI].eq(h["oi"])).sum())
+        if not src.post_change and confirmed != len(check):
             raise ValueError(f"Desk and official holdings or open interest differ for {k}")
         # Publish ranks only after more than a calendar year and >52 observations.
         # Earlier FX data can form the historical comparison distribution after
@@ -267,17 +338,18 @@ def calculate(src):
         reference = 100*(r.rank(method="average")-1)/(r.count()-1)
         assert (reference.round(1).loc[emit.index] == emit.pct_3y).all()
         latest = emit.iloc[-1]
-        pulse = src.rows[k]["g"]["lev"]
-        assert latest.date.strftime("%Y-%m-%d") == src.rows[k]["d"]
-        assert latest.net == pulse["net"] and latest.pct_3y == pulse["p3y"]
-        assert latest.known_utc == pd.Timestamp(src.meta["expected_release_utc"])
-        # Independent calculation from the public desk history alone.
-        w = pd.Series(h["lev"][-n_3y:])
-        assert round(100*(w.rank(method="average").iloc[-1]-1)/(len(w)-1),1) == latest.pct_3y
+        if not src.post_change:
+            pulse = src.rows[k]["g"]["lev"]
+            assert latest.date.strftime("%Y-%m-%d") == src.rows[k]["d"]
+            assert latest.net == pulse["net"] and latest.pct_3y == pulse["p3y"]
+            assert latest.known_utc == pd.Timestamp(src.meta["expected_release_utc"])
+            # Independent calculation from the public desk history alone.
+            w = pd.Series(h["lev"][-n_3y:])
+            assert round(100*(w.rank(method="average").iloc[-1]-1)/(len(w)-1),1) == latest.pct_3y
         info.append(dict(asset=k, code=src.rows[k]["code"], first_report=a.date.iloc[0].date(),
                          last_report=latest.date.date(), first_known_utc=emit.known_utc.iloc[0],
                          first_full_utc=emit.loc[emit.full_3y,"known_utc"].iloc[0],
-                         raw_reports=len(a), usable=len(emit), confirmed=len(check),
+                         raw_reports=len(a), usable=len(emit), confirmed=confirmed,
                          net=int(latest.net), rank=latest.pct_3y))
         cols = ["asset",CODE,"date","known_utc","net","pct_3y","n_3y","full_3y","release_method","date_from",OI]
         tables.append(emit[cols].rename(columns={CODE:"code","date":"report_date",OI:"oi"}))
@@ -287,20 +359,35 @@ def calculate(src):
 
 def build(raw: Path, target: Path, cutoff: pd.Timestamp, fetch: bool):
     """Write the local tape. Join backward on known_utc, never the observation label."""
-    src = Sources(raw,cutoff,fetch).desk()
+    src = weekly_source(raw,cutoff,fetch)
     tape, info, dates, backfill, change = calculate(src)
     target = Path(target)
     target.mkdir(parents=True, exist_ok=True)
     tape.to_csv(target/"tff.csv",index=False,lineterminator="\n")
+    if src.refresh:
+        info["stale"] = True
+        info["transition"] = src.refresh["transition"]
+        info["requested_utc"] = src.refresh["requested_utc"]
     info.to_csv(target/"summary.csv",index=False,lineterminator="\n")
     dates.loc[dates.known_utc <= src.cut].to_csv(target/"calendar.csv",index=False,lineterminator="\n")
     receipt = {m.stem:json.loads(m.read_text()) for m in sorted(src.folder.glob("*.meta"))}
     receipt.update(desk_hist=src.hist,desk_table=src.head)
+    if src.refresh:
+        receipt["post_transition"] = src.refresh
     (target/"receipts.json").write_text(json.dumps(receipt,sort_keys=True,indent=2)+"\n")
     (target/"cftc.md").write_text(notes(src,info,dates,backfill,change,receipt))
     return tape
 
 def notes(src, info, dates, backfill, change, receipt):
+    if src.refresh:
+        return (
+            "# Historical CFTC positioning\n\n"
+            f"**STALE** at {src.refresh['requested_utc']}. Last weekly report {info.last_report.max()}. "
+            f"The [CFTC]({CHANGE}) moved to twice-weekly publication on {change.date()}. "
+            f"The [projected calendar]({SCHEDULE}) is tentative. Weekly ranks stop before that change. "
+            "The separate current desk observation, when available, is in `receipts.json` under "
+            "`post_transition.current_desk`. Its reporting frequency and window can differ.\n"
+        )
     n, m = src.meta["windows"]["3y"], src.meta["windows"]["1y"]
     clock = pd.Timestamp(src.meta["expected_release_utc"]).strftime("%H:%M")
     start = dates.loc[dates.release_method.eq("shutdown_grouped"),"date"].min()

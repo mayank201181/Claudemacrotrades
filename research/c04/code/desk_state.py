@@ -58,6 +58,7 @@ class Snapshot:
         self.root.mkdir(parents=True, exist_ok=True)
         self.fetch = fetch
         self.revs = {}
+        self.revision_info = {}
         self.blobs = {}
 
     def request(self, url):
@@ -90,12 +91,26 @@ class Snapshot:
             raise ValueError(branch)
         if branch not in self.revs:
             params = dict(sha=branch, until=self.cut.strftime("%Y-%m-%dT%H:%M:%SZ"), per_page=3)
-            rows = self.request(API + "commits?" + urlencode(params))[1]
+            receipt, rows = self.request(API + "commits?" + urlencode(params))
             if not rows:
                 # A rewritten branch can expose only a later commit. Retain its metadata separately.
-                rows = self.request(API + "commits?" + urlencode(dict(sha=branch, per_page=1)))[1]
+                receipt, rows = self.request(API + "commits?" + urlencode(dict(sha=branch, per_page=1)))
+            if not rows:
+                raise ValueError(f"No reachable publication for {branch}")
+            self.revision_info[branch] = receipt
             self.revs[branch] = rows[0]["sha"], rows[0]["commit"]["committer"]["date"]
         return self.revs[branch]
+
+    def restriction(self, branch):
+        """A refreshed branch cannot confer freshness on a superseded weekly snapshot."""
+        if branch == "technicals-data":
+            return None  # Only its clock is read, even when it is late.
+        when = pd.Timestamp(self.commit(branch)[1])
+        if when > self.cut:
+            return "quarantined"
+        if self.cut - when > pd.Timedelta(days=7):
+            return "stale branch"
+        return None
 
     def document(self, branch, path, sha=None):
         if path not in INDEX[branch] + EXTRA.get(branch, []):
@@ -126,6 +141,8 @@ class Snapshot:
         """Save mutable summaries for comparison. Measure all states from commit pins."""
         def capture_branch(b):
             sha, _ = self.commit(b)
+            if self.restriction(b):
+                return
             self.tree(b)
             for path in INDEX[b]:
                 self.document(b, path)
@@ -168,8 +185,19 @@ class Desk:
         self.sources = {}
         self.rows = []
         self.lines = []
+        self.title = "No fresh equity trends were available at the cutoff."
+        self.restricted = {}
         self.clock = snapshot.cut.isoformat().replace("+00:00", "Z")
         for b, paths in INDEX.items():
+            restriction = snapshot.restriction(b)
+            if restriction:
+                self.restricted[b] = restriction
+                self.sources[b, "commit record"] = snapshot.revision_info[b], None
+                detail = ("The reachable commit is after the cutoff." if restriction == "quarantined"
+                          else "The last commit is over seven days old.")
+                self.point(b + " withheld.", detail + " Only the public commit record is retained.")
+                self.record("Receipt", b, "", restriction, detail, "commit.committer.date", b, "commit record")
+                continue
             sha, when = self.revs[b]
             for p in paths + EXTRA.get(b, []):
                 self.sources[b,p] = snapshot.document(b, p, sha)
@@ -183,7 +211,7 @@ class Desk:
         _, when = self.revs[branch]
         m = self.sources[branch, path][0]
         admitted = pd.Timestamp(when) <= self.s.cut
-        if date and admitted and pd.Timestamp(date).date() > self.s.cut.date():
+        if date and admitted and status != "quarantined" and pd.Timestamp(date).date() > self.s.cut.date():
             raise ValueError(f"Future observation in {series}")
         if not admitted and status != "quarantined":
             raise ValueError(f"Late file in {series}")
@@ -229,6 +257,9 @@ class Desk:
             self.record("TL1 trend and momentum", k, now["d"], "stale" if r["stale"] else "fresh",
                         reading, "rows[asset].last_date/stale/primary/short/short_days/momentum/history[-2:].d,p,s,m", b, p)
         n = len(eq)
+        if not n:
+            self.point("TL1 unavailable.", "No fresh equity observations enter the counts.")
+            return
         down = [k for k, v in eq.items() if max(v["p"], v["s"]) < 0]
         triple = [k for k in down if eq[k]["m"] < 0]
         day = max(x["d"] for x in eq.values())
@@ -250,24 +281,40 @@ class Desk:
         b, p = "cftc-data", "cftc.json"
         c = self.get(b, p)
         meta = c["meta"]
-        assert pd.Timestamp(meta["generated"]) <= self.s.cut
-        assert pd.Timestamp(meta["expected_release_utc"]) <= self.s.cut
+        clocks = [pd.Timestamp(meta[name]) for name in ("generated", "expected_release_utc")]
+        if max(clocks) > self.s.cut:
+            self.record("CFTC futures only", "Current table", "", "quarantined",
+                        "Publication clock after cutoff", "meta.generated/expected_release_utc", b, p)
+            self.point("CFTC withheld.", "The publication clock is after the cutoff.")
+            return
+        stale = self.s.cut - min(clocks) > pd.Timedelta(days=7)
         history = self.get(b, "hist.json")
         data = {r["key"]: r for r in c["rows"]}
+        dates = pd.DatetimeIndex(history["SPX"]["d"][-5:])
+        short_interval = len(dates) > 1 and dates.to_series().diff().min() < pd.Timedelta(days=6)
+        cadence = "source cadence" if short_interval else "weekly"
+        rank_label = "source p3y field " if short_interval else "3y p"
         for k in "SPX NDX RTY MSEM VIX EUR GBP AUD JPY DXY UST2 UST10 WTI BRENT GOLD COPPER".split():
             r = data[k]
             groups = ["mm"] if r["report"] == "disagg" else ["lev", "am"]
             h = history[k]
-            latest = r["d"] == meta["expected_report"]
+            latest = not stale and r["d"] == meta["expected_report"]
             assert h["d"][-2:] == [r["prev"], r["d"]]
             for g in groups:
                 z = r["g"][g]
                 assert h[g][-1] == z["net"] and h[g][-1] - h[g][-2] == z["chg"]
                 line = (f"Net {z['net']:+,} contracts, {z['chg']:+,} from {r['prev']}, "
-                        f"3y p{z['p3y']:.1f} and z {z['z3y']:+.2f}")
+                        f"{rank_label}{z['p3y']:.1f} and z {z['z3y']:+.2f}")
                 self.record("CFTC futures only", f"{k} {meta['groups'][g]}", r["d"],
-                            "weekly" if latest else "stale weekly", line,
+                            cadence if latest else "stale " + cadence, line,
                             f"rows[key].d/prev/g.{g}.net,chg,p3y,z3y and meta.expected_report", b, p)
+        if stale or any(data[k]["d"] != meta["expected_report"] for k in ("SPX", "NDX")):
+            self.point("CFTC delayed.", "Both index releases must be current for the positioning comparison.")
+            return
+        if short_interval:
+            self.point("CFTC cadence changed.", "The latest source ranks may cover a different number of "
+                       "calendar weeks. They remain separate from the historical weekly reconstruction.")
+            return
         x, y = [data[k]["g"]["lev"] for k in ("SPX", "NDX")]
         both = all(z["net"] < 0 and z["chg"] > 0 and z["p3y"] > 50 for z in (x,y))
         text = ("Net shorts narrowed in both. Those ranks weaken the "
@@ -504,6 +551,10 @@ class Desk:
 
     def limitations(self):
         b = "hybrid-data"
+        if b in self.restricted:
+            self.point("Hybrid unavailable.", "No funding or seasonal screen can be inferred from this snapshot.")
+            self.technical_clock()
+            return
         h = self.get(b,"hybrid.json")
         files = self.s.tree(b)
         pattern = re.compile("season|funding|credit|basis|repo|oas|liquidity|fra.ois|sofr", re.I)
@@ -512,14 +563,19 @@ class Desk:
         for p in INDEX[b] + EXTRA[b]:
             hits.update(k for k in field_names(self.get(b,p)) if pattern.search(k))
         names = [v["symbol"] for v in h["universe"] if pattern.search(v["symbol"]+" "+v["name"])]
-        assert not names and not paths and not hits, "Review new Hybrid funding or seasonal fields"
+        needs_review = bool(names or paths or hits)
         season = re.compile("season|month.of.year|day.of.year|turn.of.month", re.I)
         for branch in INDEX:
-            if pd.Timestamp(self.revs[branch][1]) > self.s.cut:
+            if branch in self.restricted or pd.Timestamp(self.revs[branch][1]) > self.s.cut:
                 continue
-            assert not any(season.search(f["path"]) for f in self.s.tree(branch))
+            needs_review |= any(season.search(f["path"]) for f in self.s.tree(branch))
             for p in INDEX[branch] + EXTRA.get(branch, []):
-                assert not any(season.search(k) for k in field_names(self.get(branch,p)))
+                needs_review |= any(season.search(k) for k in field_names(self.get(branch,p)))
+        if needs_review:
+            self.point("Source fields changed.", "Potential seasonal or funding fields require review. "
+                       "No inference is made from those fields.")
+            self.technical_clock()
+            return
         windows = " and ".join(map(str, h["settings"]["pattern_months"]))
         self.record("Seasonals", "Directional calendar conditioning", "", "unavailable",
                     f"Hybrid patterns are rolling {windows} month windows",
@@ -530,15 +586,20 @@ class Desk:
         self.point("Seasonals.", "No directional seasonal table appeared in eligible public filenames "
                    f"or inspected fields. Hybrid measures rolling co-movement over {windows} months. "
                    "There is no seasonal evidence here.")
+        self.technical_clock()
+
+    def technical_clock(self):
         b, p = "technicals-data", "indicators.json"
         clock = self.get(b,p,metadata_only=True)["snapshot_utc"]
         late = pd.Timestamp(self.revs[b][1]) > self.s.cut or pd.Timestamp(clock) > self.s.cut
         self.record("Technicals", "Independent indicator snapshot", clock[:10],
                     "quarantined" if late else "metadata only",
                     f"Internal clock {clock}, omitted from trend counts", "snapshot_utc", b,p)
-        if late:
+        if pd.Timestamp(self.revs[b][1]) > self.s.cut:
             self.point("Technicals excluded.", f"The file says {clock}. Its reachable commit was "
                        f"{self.revs[b][1]}, beyond the cutoff. Only TL1 enters the trend counts.")
+        elif late:
+            self.point("Technicals excluded.", f"The internal clock {clock} is beyond the cutoff.")
 
     def render(self, output):
         version = []
@@ -546,6 +607,11 @@ class Desk:
         total = 0
         for b, head in INDEX.items():
             sha, when = self.revs[b]
+            if b in self.restricted:
+                link = self.sources[b, "commit record"][0]["url"]
+                version.append(f"| {b} | {when} | {self.restricted[b]} | [Commit metadata]({link}) |")
+                total += 1
+                continue
             allowed = pd.Timestamp(when) <= self.s.cut
             used = {row["file"] for row in self.rows if row["branch"] == b}
             names = []
@@ -580,6 +646,9 @@ class Desk:
         table.to_csv(output/"desk_state.csv", index=False, lineterminator="\n")
         comparison = ("Branch heads sampled separately differed for " + ", ".join(changed) + "."
                       if changed else "All separately sampled index files matched their pinned versions.")
+        if self.restricted:
+            comparison += " Withheld branches contribute only commit metadata and were excluded from this comparison."
+        count_label = "files and commit records" if self.restricted else "pinned files"
         receipt = [f"# Public desk evidence at {self.clock}", "", f"**{self.title}**",
                    "", *self.lines, "", "## Public snapshot receipts", "",
                    "The [derived readings and file receipts](desk_state.csv) give each source field, "
@@ -588,7 +657,7 @@ class Desk:
                    "their source cadence. Availability refers to the file, even when the requested field is missing.",
                    "", "| Public branch | Commit UTC | Timing | Index files |",
                    "|---|---|---|---|", *version, "",
-                   f"The {total} pinned files were downloaded between {capture_times.min().isoformat()} and "
+                   f"The {total} {count_label} were downloaded between {capture_times.min().isoformat()} and "
                    f"{capture_times.max().isoformat()}. The latest reachable commit by the cutoff is a proxy "
                    "for publication. Commit history can be rewritten, and later retrieval cannot certify the "
                    f"exact screen at that time. {comparison} All file contents match the corresponding Git blobs. "
@@ -605,12 +674,11 @@ def build(raw: Path, output: Path, cutoff: pd.Timestamp, fetch: bool):
     if fetch:
         snapshot.capture()
     view = Desk(snapshot)
-    view.trends()
-    view.positioning()
-    view.drivers()
-    view.countries()
-    view.volatility()
-    view.correlations()
+    for branch, read in (("trend-data", view.trends), ("cftc-data", view.positioning),
+                         ("drivers-data", view.drivers), ("countries-data", view.countries),
+                         ("vol-data", view.volatility), ("hybrid-data", view.correlations)):
+        if branch not in view.restricted:
+            read()
     view.limitations()
     return view.render(output)
 
