@@ -1,0 +1,63 @@
+name: Seasonality
+# Publishes the Seasonality tab's derived statistics. They are built inside the History job (the only identity the
+# private History store accepts, seasonality/build.py) and uploaded as the artifact "seasonality"; this job copies
+# the newest one from a main-branch History run to the public seasonality-data branch, which site/seasonality.js
+# reads. Moves, hit counts and dates only. History runs dispatched with GITHUB_TOKEN never fire workflow_run, so a
+# half-hourly check backs it up; it exits in seconds when the branch already holds the newest artifact.
+on:
+  workflow_run:
+    workflows: [History]
+    types: [completed]
+  schedule:
+    - cron: '11,41 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: seasonality-data
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_run'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Find the newest seasonality artifact from main
+        id: find
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          row=$(gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts?name=seasonality&per_page=20" \
+            --jq '[.artifacts[] | select(.expired == false and .workflow_run.head_branch == "main")][0] | "\(.id) \(.workflow_run.id)"')
+          if [ -z "$row" ] || [ "$row" = "null null" ]; then echo "No artifact yet."; echo "skip=1" >> "$GITHUB_OUTPUT"; exit 0; fi
+          read -r art run <<< "$row"
+          have=$(curl -fsSL "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/seasonality-data/source.txt" 2>/dev/null || true)
+          echo "artifact=$art run=$run published=${have:-none}"
+          if [ "$have" = "$art" ]; then echo "skip=1" >> "$GITHUB_OUTPUT"; else
+            echo "skip=0" >> "$GITHUB_OUTPUT"; echo "art=$art" >> "$GITHUB_OUTPUT"; echo "run=$run" >> "$GITHUB_OUTPUT"; fi
+      - name: Download it
+        if: steps.find.outputs.skip == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh run download "${{ steps.find.outputs.run }}" -R "$GITHUB_REPOSITORY" -n seasonality -D out
+          test -s out/meta.json && test -s out/upcoming.json
+          python3 -c "import json;m=json.load(open('out/meta.json'));print(m['asof'],m['coverage'])"
+      - name: Publish to seasonality-data
+        if: steps.find.outputs.skip == '0'
+        env:
+          PUBLISH_TOKEN: ${{ github.token }}
+          ART: ${{ steps.find.outputs.art }}
+        run: |
+          set -euo pipefail
+          cd out
+          echo "$ART" > source.txt
+          # Data-only branch: turn Vercel deployments off for it (root directory is site/).
+          mkdir -p site && echo '{"git":{"deploymentEnabled":false}}' > site/vercel.json
+          git init -q -b seasonality-data
+          git add -A
+          git -c user.name='seasonality bot' -c user.email='actions@users.noreply.github.com' commit -q -m "Seasonality $(date -u +%FT%TZ)"
+          git push -q --force "https://x-access-token:${PUBLISH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/seasonality-data

@@ -4,7 +4,7 @@ name: History
 on:
   push:
     branches: [main]
-    paths: ['history/**', '.github/workflows/history.yml']
+    paths: ['history/**', 'seasonality/**', '.github/workflows/history.yml']
   workflow_dispatch:
     inputs:
       mode:
@@ -115,3 +115,24 @@ jobs:
         run: |
           pattern='^(0|[1-9][0-9]*( [a-z_]+=[1-9][0-9]*){1,3})$'
           [[ "$ISSUES" =~ $pattern ]]
+      # Seasonality tab (seasonality/build.py): read-only pass over the index just published, derived moves, hit
+      # counts and dates only. Never fails History. The Seasonality workflow publishes the artifact to the public
+      # seasonality-data branch (this job keeps contents: read).
+      - name: Seasonality statistics (derived, read-only)
+        id: seasonality
+        continue-on-error: true
+        env:
+          HISTORY_URL: https://macro-desk-lake.vercel.app/api/history/ingest
+        run: |
+          out="$RUNNER_TEMP/seasonality"
+          python -m seasonality.build --out "$out" 2> "$RUNNER_TEMP/seasonality.err"
+          # Ids and exception class names only.
+          grep -c . "$RUNNER_TEMP/seasonality.err" | sed 's/^/series skipped: /' || true
+      - name: Keep the seasonality statistics for the publisher
+        if: steps.seasonality.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: seasonality
+          path: ${{ runner.temp }}/seasonality
+          retention-days: 3
+          if-no-files-found: error

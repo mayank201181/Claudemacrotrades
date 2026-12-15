@@ -1,0 +1,204 @@
+"""Build the Seasonality tab's derived statistics from the private History database.
+
+Runs as the last step of the History workflow (the only identity the History store accepts), reads the active
+index and every series shard read-only, and writes derived statistics to --out. Nothing here writes to the store.
+The Seasonality workflow then publishes --out to the public seasonality-data branch: moves, hit counts and dates
+only, never a price level.
+
+    python -m seasonality.build --out out            # inside the History job (HISTORY_URL + OIDC set)
+    python -m seasonality.build --out out --demo     # local check on synthetic series
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+import numpy as np
+
+from . import core
+
+SKIP_STATUS = {"source_blocked", "blocked", "unavailable"}
+
+
+def group_of(meta):
+    sid = meta.get("id", "")
+    cls = meta.get("asset_class") or "Other"
+    if sid.startswith("FWD_") or meta.get("unit") == "pips":
+        return "FX forwards"
+    return cls
+
+
+def slug(name):
+    return re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_")
+
+
+def visible(data, meta):
+    """Drop quarantined observations, as the app's own read route does."""
+    held = {e.get("date") for e in (meta.get("quarantine") or []) if e.get("action") == "quarantine"}
+    d, c = data["d"], data["c"]
+    if held:
+        keep = [x not in held for x in d]
+        d = [x for x, k in zip(d, keep) if k]
+        c = [x for x, k in zip(c, keep) if k]
+    return d, [np.nan if x is None else x for x in c]
+
+
+def load_history():
+    from history.store import Store, unpack
+    store = Store()
+    raw = store.transfer()
+    if not raw:
+        raise RuntimeError("No active History index")
+    index = unpack(raw)
+    items = [m for m in index["series"] if m.get("rows") and m.get("sha256") and m.get("status") not in SKIP_STATUS]
+
+    def get(m):
+        try:
+            return m, store.load(m)
+        except Exception as exc:  # noqa: BLE001 - one missing shard must not stop the tab
+            print(f"skip {m['id']}: {type(exc).__name__}", file=sys.stderr)
+            return m, None
+
+    with ThreadPoolExecutor(8) as pool:
+        loaded = list(pool.map(get, items))
+    out = []
+    for m, data in loaded:
+        if data is None or data.get("id") != m["id"]:
+            continue
+        d, c = visible(data, m)
+        out.append((m, d, c))
+    return index, out
+
+
+def demo_history():
+    rng = np.random.default_rng(7)
+    days = np.arange(np.datetime64("1995-01-02"), np.datetime64("2026-12-15"))
+    days = days[np.is_busday(days)]
+    doy = np.array([d.astype(object).timetuple().tm_yday for d in days])
+    rows = []
+    specs = [("EURUSD", "FX", "price", 0.006, 0.0), ("USDJPY", "FX", "price", 0.006, 0.0008),
+             ("SPX", "Equities", "price", 0.011, 0.0), ("US10Y", "Rates", "bp", 0.06, 0.0),
+             ("FWD_USDJPY_1M_T", "FX", "pips", 3.0, 0.0), ("VIX", "Vol", "%", 1.0, 0.0)]
+    for sid, cls, unit, vol, season in specs:
+        drift = season * np.sin(2 * np.pi * doy / 365.25)
+        steps = rng.normal(0, vol, days.size) + drift
+        if unit == "price":
+            c = 100 * np.exp(np.cumsum(steps))
+        elif unit == "%":
+            c = 18 + np.cumsum(steps) * 0.1
+        else:
+            c = 3 + np.cumsum(steps) if unit == "bp" else np.cumsum(steps)
+        rows.append((dict(id=sid, name=sid, asset_class=cls, sub_class="", region="", unit=unit, status="ok",
+                          stale=0, first=str(days[0]), last=str(days[-2])),
+                     [str(x) for x in days[:-1]], list(c[:-1])))
+    return dict(asof=str(days[-2]), run="demo"), rows
+
+
+def build(index, rows, out: Path):
+    t0 = time.time()
+    asof = date.fromisoformat(index["asof"])
+    entries = core.weekdays_after(asof, core.OFFSETS)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "deep").mkdir(exist_ok=True)
+    series_meta, upcoming, bt, analog, calendars = [], {}, {}, {}, {}
+    skipped = dict(short=0, error=0)
+    for m, d, c in rows:
+        try:
+            s = core.Series(m, d, c)
+            if s.n < 260 * 3 + 20:
+                skipped["short"] += 1
+                continue
+            sid = m["id"]
+            g = group_of(m)
+            last = str(s.d[-1])
+            first = s.d[0].astype(object)
+            full_years = sum(1 for j in range(1, core.DEEP_YEARS + 1)
+                             if first <= core.shift_year(asof, j) - timedelta(days=7))
+            series_meta.append(dict(id=sid, name=m.get("name") or sid, group=g, sub=m.get("sub_class") or "",
+                                    region=m.get("region") or "", unit=s.label, scale=s.scale,
+                                    first=str(s.d[0]), last=last, status=m.get("status") or "",
+                                    stale=m.get("stale") or 0, years=full_years))
+            upcoming[sid] = core.per_year(s, entries)
+            bt[sid] = core.backtest(s)
+            analog[sid] = core.analogs(s)
+            months, weeks = core.calendar_years(s, asof)
+            calendars.setdefault(g, {})[sid] = dict(m={str(k): v for k, v in months.items()},
+                                                   w={str(k): v for k, v in weeks.items()})
+            dm, _ = core.calendar_years(s, asof, core.DEEP_YEARS)
+            deep = dict(id=sid, asof=index["asof"], unit=s.label, scale=s.scale,
+                        years=[asof.year - j for j in range(1, core.DEEP_YEARS + 1)],
+                        windows=core.per_year(s, entries[:1], core.DEEP_YEARS)[0],
+                        months={str(k): v for k, v in dm.items() if any(x is not None for x in v)},
+                        paths={str(k): v for k, v in core.year_paths(s, asof).items()})
+            write(out / "deep" / f"{slug(sid)}.json", deep)
+        except Exception as exc:  # noqa: BLE001
+            skipped["error"] += 1
+            print(f"error {m.get('id')}: {type(exc).__name__}", file=sys.stderr)
+    groups = sorted({x["group"] for x in series_meta})
+    meta = dict(version=1, asof=index["asof"], history_run=index.get("run"),
+                generated=datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                entries=[e.isoformat() for e in entries], horizons=core.HORIZONS, lookbacks=core.LOOKBACKS,
+                hits=core.HITS, meds=core.MEDS, bt_sessions=core.BT_SESSIONS, paths=core.PATHS,
+                analog_fwd=core.ANALOG_FWD, years=core.YEARS,
+                coverage=dict(index=len(index.get("series", [])), loaded=len(rows), built=len(series_meta), **skipped),
+                groups=[dict(name=g, file=f"calendar_{slug(g)}.json",
+                             count=sum(x["group"] == g for x in series_meta)) for g in groups],
+                series=series_meta, seconds=round(time.time() - t0))
+    write(out / "meta.json", meta)
+    write(out / "upcoming.json", upcoming)
+    write(out / "bt.json", bt)
+    write(out / "analogs.json", analog)
+    for g in groups:
+        write(out / f"calendar_{slug(g)}.json", calendars.get(g, {}))
+    summary(out, meta, upcoming)
+    return meta
+
+
+def write(path: Path, obj):
+    path.write_text(json.dumps(obj, separators=(",", ":"), allow_nan=False))
+
+
+def summary(out, meta, upcoming):
+    """Plain-text top list for the desk pack: 3Y and 5Y 100% hit, 5D from today, |median| >= 0.4 (x10 for bp)."""
+    lines = [f"SEASONALITY as of {meta['asof']} (entry at that close, per-year windows, own-history only)"]
+    hits = []
+    for x in meta["series"]:
+        r = upcoming.get(x["id"])
+        if not r:
+            continue
+        vals5 = [v for v in r[0][1][:5] if v is not None]
+        vals3 = [v for v in r[0][1][:3] if v is not None]
+        st5, st3 = core.stats(vals5), core.stats(vals3)
+        if not st5 or st5["n"] < 5 or not st3 or st3["n"] < 3:
+            continue
+        thr = core.threshold(x["unit"], 0.4) * x["scale"]
+        if st5["hit"] == 5 and st3["sign"] == st5["sign"] and abs(st5["med"]) >= thr:
+            hits.append((abs(st5["med"]) / x["scale"], x, st5))
+    hits.sort(key=lambda t: -t[0])
+    for _, x, st in hits[:25]:
+        u = x["unit"]
+        lines.append(f"{x['id']} {'UP' if st['sign'] > 0 else 'DOWN'} 5D: 5/5 years, median {st['med'] / x['scale']:+.2f}"
+                     f"{'%' if u == '%' else ' ' + u}")
+    lines.append(f"{len(hits)} of {len(meta['series'])} series pass; ~{len(meta['series']) * 2 / 32:.0f} expected "
+                 "by luck alone at 5/5 (coin flip, either direction).")
+    (out / "seasonality_summary.txt").write_text("\n".join(lines) + "\n")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default="out")
+    ap.add_argument("--demo", action="store_true")
+    a = ap.parse_args()
+    index, rows = demo_history() if a.demo else load_history()
+    meta = build(index, rows, Path(a.out))
+    print(json.dumps(dict(asof=meta["asof"], **meta["coverage"], seconds=meta["seconds"])))
+
+
+if __name__ == "__main__":
+    main()
