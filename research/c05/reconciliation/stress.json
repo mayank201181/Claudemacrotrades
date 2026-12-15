@@ -1,0 +1,9 @@
+{
+  "seed": 20261215,
+  "historical_rows": 166,
+  "changed_momentum": 158,
+  "flat_primary_changes": [
+    "short trend flipped up (against the down primary trend)",
+    "primary trend (MA20 vs MA100) flipped down"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "width_ok": true,
+  "metadata": "OHLC \u00b7 points",
+  "gap": {
+    "last_bar": "2005-09-29",
+    "last_gap": "2005-09-30",
+    "metadata": "DTCC 5Y print median, not a dealer close \u00b7 P10\u2013P90 range, first left, median right \u00b7 bp \u00b7 stale",
+    "stale_highlight": 0,
+    "comparison": false
+  },
+  "wrong_build": "ready",
+  "wrong_frame": "ready",
+  "candle_comparison": false,
+  "study_comparison": false,
+  "ma_comparison": false
+}

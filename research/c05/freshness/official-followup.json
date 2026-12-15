@@ -1,0 +1,74 @@
+[
+  {
+    "asset": "DE2Y",
+    "checked_utc": "2026-12-15T01:24:27.317965+00:00",
+    "status": "source_blocked",
+    "alternate": "https://api.statistiken.bundesbank.de/rest/data/BBSSY/D.REN.EUR.A610.000000WT0202.A?format=csv",
+    "alternate_excluded": "midday reference"
+  },
+  {
+    "asset": "DE10Y",
+    "checked_utc": "2026-12-15T01:24:27.317984+00:00",
+    "status": "source_blocked",
+    "alternate": "https://api.statistiken.bundesbank.de/rest/data/BBSSY/D.REN.EUR.A630.000000WT1010.A?format=csv",
+    "alternate_excluded": "midday reference"
+  },
+  {
+    "asset": "JP10Y",
+    "checked_utc": "2026-12-15T01:24:27.317995+00:00",
+    "last": "2026-12-14",
+    "expected": "2026-12-14",
+    "url": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv",
+    "provider": "Japan MOF 15:00 JST constant-maturity JGB curve",
+    "calendar": "JPY",
+    "sessions_behind": 0
+  },
+  {
+    "asset": "EU2Y",
+    "checked_utc": "2026-12-15T01:24:29.235623+00:00",
+    "last": "2026-12-11",
+    "expected": "2026-12-14",
+    "url": "https://data-api.ecb.europa.eu/service/data/YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_2Y?startPeriod=2026-12-06&endPeriod=2026-12-14&format=csvdata",
+    "provider": "ECB AAA euro-area zero-coupon curve",
+    "calendar": "XECB",
+    "sessions_behind": 1
+  },
+  {
+    "asset": "EU10Y",
+    "checked_utc": "2026-12-15T01:24:31.959275+00:00",
+    "last": "2026-12-11",
+    "expected": "2026-12-14",
+    "url": "https://data-api.ecb.europa.eu/service/data/YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_10Y?startPeriod=2026-12-06&endPeriod=2026-12-14&format=csvdata",
+    "provider": "ECB AAA euro-area zero-coupon curve",
+    "calendar": "XECB",
+    "sessions_behind": 1
+  },
+  {
+    "asset": "AU10Y",
+    "checked_utc": "2026-12-15T01:24:34.119290+00:00",
+    "last": "2026-12-09",
+    "expected": "2026-12-14",
+    "url": "https://www.rba.gov.au/statistics/tables/csv/f2-data.csv",
+    "provider": "RBA F2 interpolated Australian government closing yield",
+    "calendar": "AUD",
+    "sessions_behind": 3
+  },
+  {
+    "asset": "UK10Y",
+    "checked_utc": "2026-12-15T01:24:36.493630+00:00",
+    "last": "2026-12-10",
+    "expected": "2026-12-14",
+    "url": "https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=06%2FDec%2F2026&Dateto=14%2FDec%2F2026&SeriesCodes=IUDMNPY&CSVF=TN&UsingCodes=Y",
+    "provider": "Bank of England",
+    "calendar": "GBP",
+    "sessions_behind": 2
+  },
+  {
+    "asset": "UK10Y_book",
+    "checked_utc": "2026-12-15T01:24:40.198972+00:00",
+    "last": null,
+    "expected": "2026-12-14",
+    "url": "https://www.bankofengland.co.uk/-/media/boe/files/statistics/yield-curves/latest-yield-curve-data.zip",
+    "provider": "10Y par calculated from Bank of England closing nominal spot curve"
+  }
+]

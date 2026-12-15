@@ -1,0 +1,22 @@
+{
+  "mof_history": {
+    "url": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/historical/jgbcme_all.csv",
+    "received": "2026-12-14T23:57:33.547781+00:00",
+    "sha256": "85710e5037db557a8e1a81455f477c0e07738e3b041c7dda6d7c8248eda15908"
+  },
+  "mof_latest": {
+    "url": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv",
+    "received": "2026-12-14T23:57:27.386761+00:00",
+    "sha256": "75e33dafbca4f8208f6545cc131615bccfac6bd321b9e5bec8b23fbe71c923c2"
+  },
+  "yahoo_uten": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/UTEN?range=5y&interval=1d&events=div%2Csplits",
+    "received": "2026-12-14T23:58:19.731842+00:00",
+    "sha256": "d63f5223b07a1767d9883a100a88a9b11bc93bd619ed9089a545c6eecac5c068"
+  },
+  "yahoo_sptr": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ESP500TR?range=5y&interval=1d",
+    "received": "2026-12-14T23:58:21.941374+00:00",
+    "sha256": "39c835e8bfa2f910121ef9341660fc493284078b33c4bfc1f8aa5d609324ac6a"
+  }
+}

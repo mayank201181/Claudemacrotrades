@@ -1,0 +1,143 @@
+asset,group,earlier,earlier_status,later,later_status,change
+ASX200,Indices,2026-12-14,fresh,2026-12-11,stale,regressed
+AU10Y,Rates,2026-12-09,stale,2026-12-09,stale,unchanged
+AUDCAD,FX G10,2026-12-11,stale,2026-12-14,fresh,advanced
+AUDCHF,FX G10,2026-12-11,stale,2026-12-14,fresh,advanced
+AUDCNH,FX Asia/EM,2026-12-11,stale,2026-12-14,fresh,advanced
+AUDJPY,FX G10,2026-12-11,stale,2026-12-14,fresh,advanced
+AUDNOK,FX G10,2026-12-11,stale,2026-12-14,fresh,advanced
+AUDNZD,FX G10,2026-12-11,stale,2026-12-14,fresh,advanced
+AUDSEK,FX G10,2026-12-11,stale,2026-12-14,fresh,advanced
+AUDSGD,FX Asia/EM,2026-12-11,stale,2026-12-14,fresh,advanced
+AUDUSD,FX G10,2026-12-11,stale,2026-12-14,fresh,advanced
+BOVESPA,Indices,2026-12-14,fresh,2026-12-14,fresh,unchanged
+BRENT,Commodities,2026-12-11,stale,2026-12-11,stale,unchanged
+CAD5YCORRA,Rates,2026-12-11,fresh,2026-12-11,fresh,unchanged
+CADCHF,FX G10,2026-12-11,stale,2026-12-14,fresh,advanced
+CADJPY,FX G10,2026-12-11,stale,2026-12-14,fresh,advanced
+CADNOK,FX G10,2026-12-11,stale,2026-12-14,fresh,advanced
+CADSEK,FX G10,2026-12-11,stale,2026-12-14,fresh,advanced
+CHFJPY,FX G10,2026-12-11,stale,2026-12-14,fresh,advanced
+CHFNOK,FX G10,2026-12-11,stale,2026-12-14,fresh,advanced
+CHFSEK,FX G10,2026-12-11,stale,2026-12-14,fresh,advanced
+CLP5YICP,Rates,2026-12-11,fresh,2026-12-11,fresh,unchanged
+COP5YIBR,Rates,2026-12-10,stale,2026-12-10,stale,unchanged
+COPPER,Commodities,2026-12-11,stale,2026-12-11,stale,unchanged
+CPER,Commodities,2026-12-14,fresh,2026-12-14,fresh,unchanged
+CSI300,Indices,2026-12-14,fresh,2026-12-14,fresh,unchanged
+DAX,Indices,2026-12-14,fresh,2026-12-14,fresh,unchanged
+DE10Y,Rates,2026-12-03,stale,2026-12-03,stale,unchanged
+DE2Y,Rates,2026-12-03,stale,2026-12-03,stale,unchanged
+DXY,FX G10,2026-12-11,stale,2026-12-11,stale,unchanged
+EU10Y,Rates,2026-12-11,stale,2026-12-11,stale,unchanged
+EU2Y,Rates,2026-12-11,stale,2026-12-11,stale,unchanged
+EUR5YESTR,Rates,2026-12-11,fresh,2026-12-11,fresh,unchanged
+EUR5YEURIBOR6M,Rates,2026-12-11,fresh,2026-12-11,fresh,unchanged
+EURAUD,FX G10,2026-12-11,stale,2026-12-14,fresh,advanced
+EURBRL,FX Asia/EM,2026-12-11,stale,2026-12-11,stale,unchanged
+EURCAD,FX G10,2026-12-11,stale,2026-12-14,fresh,advanced
+EURCHF,FX G10,2026-12-11,stale,2026-12-14,fresh,advanced
+EURCNH,FX Asia/EM,2026-12-11,stale,2026-12-14,fresh,advanced
+EURGBP,FX G10,2026-12-11,stale,2026-12-14,fresh,advanced
+EURHUF,FX Asia/EM,2026-12-11,stale,2026-12-11,stale,unchanged
+EURINR,FX Asia/EM,2026-12-11,stale,2026-12-11,stale,unchanged
+EURJPY,FX G10,2026-12-11,stale,2026-12-14,fresh,advanced
+EURKRW,FX Asia/EM,2026-12-11,stale,2026-12-11,stale,unchanged
+EURMXN,FX Asia/EM,2026-12-11,stale,2026-12-14,fresh,advanced
+EURNOK,FX G10,2026-12-11,stale,2026-12-14,fresh,advanced
+EURNZD,FX G10,2026-12-11,stale,2026-12-14,fresh,advanced
+EURSEK,FX G10,2026-12-11,stale,2026-12-14,fresh,advanced
+EURSGD,FX Asia/EM,2026-12-11,stale,2026-12-14,fresh,advanced
+EURUSD,FX G10,2026-12-11,stale,2026-12-14,fresh,advanced
+EURZAR,FX Asia/EM,2026-12-11,stale,2026-12-14,fresh,advanced
+EWZ,Indices,2026-12-14,fresh,2026-12-14,fresh,unchanged
+FTSE,Indices,2026-12-14,fresh,2026-12-14,fresh,unchanged
+FTXIN9,Indices,2026-12-14,fresh,2026-12-14,fresh,unchanged
+GBP5YSONIA,Rates,2026-12-11,fresh,2026-12-11,fresh,unchanged
+GBPAUD,FX G10,2026-12-11,stale,2026-12-14,fresh,advanced
+GBPCAD,FX G10,2026-12-11,stale,2026-12-14,fresh,advanced
+GBPCHF,FX G10,2026-12-11,stale,2026-12-14,fresh,advanced
+GBPJPY,FX G10,2026-12-11,stale,2026-12-14,fresh,advanced
+GBPNOK,FX G10,2026-12-11,stale,2026-12-14,fresh,advanced
+GBPNZD,FX G10,2026-12-11,stale,2026-12-14,fresh,advanced
+GBPSEK,FX G10,2026-12-11,stale,2026-12-14,fresh,advanced
+GBPSGD,FX Asia/EM,2026-12-11,stale,2026-12-14,fresh,advanced
+GBPUSD,FX G10,2026-12-11,stale,2026-12-14,fresh,advanced
+GBPZAR,FX Asia/EM,2026-12-11,stale,2026-12-14,fresh,advanced
+GLD,Metals,2026-12-14,fresh,2026-12-14,fresh,unchanged
+GOLD_FUT,Commodities,2026-12-11,stale,2026-12-11,stale,unchanged
+HSCEI,Indices,2026-12-14,fresh,2026-12-14,fresh,unchanged
+HSI,Indices,2026-12-14,fresh,2026-12-14,fresh,unchanged
+HSTECH,Indices,2026-12-14,fresh,2026-12-14,fresh,unchanged
+HUF5YIRS,Rates,2026-12-14,fresh,2026-12-14,fresh,unchanged
+INR5YMIBOR,Rates,2026-12-11,fresh,2026-12-11,fresh,unchanged
+JP10Y,Rates,2026-12-11,stale,2026-12-11,stale,unchanged
+KOSPI,Indices,2026-12-11,stale,2026-12-11,stale,unchanged
+KRW5YCD91D,Rates,2026-12-11,fresh,2026-12-11,fresh,unchanged
+MOVE,Indices,2026-12-11,fresh,2026-12-11,stale,unchanged
+MXN5YFTIIE,Rates,2026-12-11,fresh,2026-12-11,fresh,unchanged
+MYR5YKLIBOR3M,Rates,,unavailable,,unavailable,unchanged
+N225,Indices,2026-12-14,fresh,2026-12-14,fresh,unchanged
+NATGAS,Commodities,2026-12-11,stale,2026-12-11,stale,unchanged
+NDX,Indices,2026-12-14,fresh,2026-12-14,fresh,unchanged
+NIFTY,Indices,2026-12-11,stale,2026-12-11,stale,unchanged
+NOKJPY,FX G10,2026-12-11,stale,2026-12-14,fresh,advanced
+NOKSEK,FX G10,2026-12-11,stale,2026-12-14,fresh,advanced
+NZDCAD,FX G10,2026-12-11,stale,2026-12-14,fresh,advanced
+NZDCHF,FX G10,2026-12-11,stale,2026-12-14,fresh,advanced
+NZDJPY,FX G10,2026-12-11,stale,2026-12-14,fresh,advanced
+NZDNOK,FX G10,2026-12-11,stale,2026-12-14,fresh,advanced
+NZDSEK,FX G10,2026-12-11,stale,2026-12-14,fresh,advanced
+NZDUSD,FX G10,2026-12-11,stale,2026-12-14,fresh,advanced
+OVX,Indices,2026-12-14,fresh,2026-12-14,fresh,unchanged
+PLN5YWIBOR6M,Rates,2026-12-11,fresh,2026-12-11,fresh,unchanged
+RTY,Indices,2026-12-14,fresh,2026-12-14,fresh,unchanged
+SEKJPY,FX G10,2026-12-11,stale,2026-12-14,fresh,advanced
+SET,Indices,2026-12-14,fresh,2026-12-14,fresh,unchanged
+SGD5YSORA,Rates,2026-12-11,fresh,2026-12-11,fresh,unchanged
+SGDCNH,FX Asia/EM,2026-12-11,stale,2026-12-14,fresh,advanced
+SGDJPY,FX Asia/EM,2026-12-11,stale,2026-12-14,fresh,advanced
+SILVER_FUT,Commodities,2026-12-11,stale,2026-12-11,stale,unchanged
+SPX,Indices,2026-12-14,fresh,2026-12-14,fresh,unchanged
+STI,Indices,2026-12-14,fresh,2026-12-14,fresh,unchanged
+SX5E,Indices,2026-12-14,fresh,2026-12-11,stale,regressed
+TAIEX,Indices,2026-12-14,fresh,2026-12-14,fresh,unchanged
+THB5YTHOR,Rates,2026-12-11,fresh,2026-12-11,fresh,unchanged
+TLT,Rates,2026-12-14,fresh,2026-12-14,fresh,unchanged
+TWD5YTAIBOR3M,Rates,2026-12-11,fresh,2026-12-11,fresh,unchanged
+UK10Y,Rates,2026-12-10,stale,2026-12-10,stale,unchanged
+US10Y,Rates,2026-12-14,fresh,2026-12-14,fresh,unchanged
+US2Y,Rates,2026-12-14,fresh,2026-12-14,fresh,unchanged
+US2Y10Y,Rates,2026-12-14,fresh,2026-12-14,fresh,unchanged
+US2Y30Y,Rates,2026-12-14,fresh,2026-12-14,fresh,unchanged
+US30Y,Rates,2026-12-14,fresh,2026-12-14,fresh,unchanged
+US5Y,Rates,2026-12-14,fresh,2026-12-14,fresh,unchanged
+US5Y30Y,Rates,2026-12-14,fresh,2026-12-14,fresh,unchanged
+USD5YSOFR,Rates,2026-12-11,fresh,2026-12-11,fresh,unchanged
+USDBRL,FX Asia/EM,2026-12-11,stale,2026-12-11,stale,unchanged
+USDCAD,FX G10,2026-12-11,stale,2026-12-14,fresh,advanced
+USDCHF,FX G10,2026-12-11,stale,2026-12-14,fresh,advanced
+USDCNH,FX Asia/EM,2026-12-11,stale,2026-12-14,fresh,advanced
+USDCNY,FX Asia/EM,2026-12-11,stale,2026-12-11,stale,unchanged
+USDHKD,FX Asia/EM,2026-12-11,stale,2026-12-14,fresh,advanced
+USDHUF,FX Asia/EM,2026-12-11,stale,2026-12-11,stale,unchanged
+USDIDR,FX Asia/EM,2026-12-11,stale,2026-12-11,stale,unchanged
+USDINR,FX Asia/EM,2026-12-11,stale,2026-12-11,stale,unchanged
+USDJPY,FX G10,2026-12-11,stale,2026-12-14,fresh,advanced
+USDKRW,FX Asia/EM,2026-12-11,stale,2026-12-11,stale,unchanged
+USDMXN,FX Asia/EM,2026-12-11,stale,2026-12-14,fresh,advanced
+USDMYR,FX Asia/EM,2026-12-11,stale,2026-12-11,stale,unchanged
+USDNOK,FX G10,2026-12-11,stale,2026-12-14,fresh,advanced
+USDPHP,FX Asia/EM,2026-12-11,stale,2026-12-11,stale,unchanged
+USDSEK,FX G10,2026-12-11,stale,2026-12-14,fresh,advanced
+USDSGD,FX Asia/EM,2026-12-11,stale,2026-12-14,fresh,advanced
+USDTHB,FX Asia/EM,2026-12-11,stale,2026-12-11,stale,unchanged
+USDTRY,FX Asia/EM,2026-12-11,stale,2026-12-11,stale,unchanged
+USDTWD,FX Asia/EM,2026-12-11,stale,2026-12-11,stale,unchanged
+USDZAR,FX Asia/EM,2026-12-11,stale,2026-12-14,fresh,advanced
+USO,Commodities,2026-12-14,fresh,2026-12-14,fresh,unchanged
+VIX,Indices,2026-12-14,fresh,2026-12-14,fresh,unchanged
+VXN,Indices,2026-12-14,fresh,2026-12-14,fresh,unchanged
+WTI,Commodities,2026-12-11,stale,2026-12-11,stale,unchanged
+XAGUSD,Metals,2026-12-14,fresh,2026-12-14,fresh,unchanged
+XAUUSD,Metals,2026-12-14,fresh,2026-12-14,fresh,unchanged

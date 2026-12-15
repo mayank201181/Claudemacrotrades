@@ -1,0 +1,321 @@
+{
+  "as_of": "2026-12-15T00:21:00.297263+00:00",
+  "checks": {
+    "UST2Y": {
+      "rv20": {
+        "eligible": 715,
+        "before": 92,
+        "after": 0,
+        "last60_before": 9,
+        "latest_before": 0,
+        "previous_before": 0,
+        "largest_before_pp": 0.2433,
+        "before_threshold_changes": 0
+      },
+      "20": {
+        "eligible": 715,
+        "before": 9,
+        "after": 0,
+        "last60_before": 1,
+        "latest_before": 0,
+        "previous_before": 0,
+        "largest_before_pp": 0.1202,
+        "before_threshold_changes": 0
+      },
+      "100": {
+        "eligible": 636,
+        "before": 3,
+        "after": 0,
+        "last60_before": 0,
+        "latest_before": 0,
+        "previous_before": 0,
+        "largest_before_pp": 0.0669,
+        "before_threshold_changes": 0
+      },
+      "200": {
+        "eligible": 536,
+        "before": 3,
+        "after": 0,
+        "last60_before": 0,
+        "latest_before": 0,
+        "previous_before": 0,
+        "largest_before_pp": 0.1818,
+        "before_threshold_changes": 0
+      }
+    },
+    "UST5Y": {
+      "rv20": {
+        "eligible": 715,
+        "before": 89,
+        "after": 0,
+        "last60_before": 8,
+        "latest_before": 0,
+        "previous_before": 0,
+        "largest_before_pp": 0.3185,
+        "before_threshold_changes": 0
+      },
+      "20": {
+        "eligible": 715,
+        "before": 11,
+        "after": 0,
+        "last60_before": 2,
+        "latest_before": 0,
+        "previous_before": 1,
+        "largest_before_pp": 0.1229,
+        "before_threshold_changes": 0
+      },
+      "100": {
+        "eligible": 636,
+        "before": 2,
+        "after": 0,
+        "last60_before": 0,
+        "latest_before": 0,
+        "previous_before": 0,
+        "largest_before_pp": 0.0875,
+        "before_threshold_changes": 0
+      },
+      "200": {
+        "eligible": 536,
+        "before": 0,
+        "after": 0,
+        "last60_before": 0,
+        "latest_before": 0,
+        "previous_before": 0,
+        "largest_before_pp": 0,
+        "before_threshold_changes": 0
+      }
+    },
+    "UST10Y": {
+      "rv20": {
+        "eligible": 715,
+        "before": 111,
+        "after": 0,
+        "last60_before": 15,
+        "latest_before": 0,
+        "previous_before": 0,
+        "largest_before_pp": 0.4201,
+        "before_threshold_changes": 1
+      },
+      "20": {
+        "eligible": 715,
+        "before": 15,
+        "after": 0,
+        "last60_before": 1,
+        "latest_before": 0,
+        "previous_before": 0,
+        "largest_before_pp": 0.1916,
+        "before_threshold_changes": 0
+      },
+      "100": {
+        "eligible": 636,
+        "before": 3,
+        "after": 0,
+        "last60_before": 0,
+        "latest_before": 0,
+        "previous_before": 0,
+        "largest_before_pp": 0.076,
+        "before_threshold_changes": 0
+      },
+      "200": {
+        "eligible": 536,
+        "before": 1,
+        "after": 0,
+        "last60_before": 0,
+        "latest_before": 0,
+        "previous_before": 0,
+        "largest_before_pp": 0.1126,
+        "before_threshold_changes": 0
+      }
+    },
+    "UST30Y": {
+      "rv20": {
+        "eligible": 715,
+        "before": 128,
+        "after": 0,
+        "last60_before": 19,
+        "latest_before": 0,
+        "previous_before": 1,
+        "largest_before_pp": 0.3803,
+        "before_threshold_changes": 0
+      },
+      "20": {
+        "eligible": 715,
+        "before": 25,
+        "after": 0,
+        "last60_before": 2,
+        "latest_before": 0,
+        "previous_before": 0,
+        "largest_before_pp": 0.1805,
+        "before_threshold_changes": 0
+      },
+      "100": {
+        "eligible": 636,
+        "before": 4,
+        "after": 0,
+        "last60_before": 1,
+        "latest_before": 0,
+        "previous_before": 0,
+        "largest_before_pp": 0.0945,
+        "before_threshold_changes": 0
+      },
+      "200": {
+        "eligible": 536,
+        "before": 0,
+        "after": 0,
+        "last60_before": 0,
+        "latest_before": 0,
+        "previous_before": 0,
+        "largest_before_pp": 0,
+        "before_threshold_changes": 0
+      }
+    },
+    "US2Y10Y": {
+      "rv20": {
+        "eligible": 6468,
+        "before": 2313,
+        "after": 0,
+        "last60_before": 29,
+        "latest_before": 0,
+        "previous_before": 0,
+        "largest_before_pp": 0.6192,
+        "before_threshold_changes": 5
+      },
+      "20": {
+        "eligible": 6468,
+        "before": 465,
+        "after": 0,
+        "last60_before": 3,
+        "latest_before": 0,
+        "previous_before": 0,
+        "largest_before_pp": 0.2381,
+        "before_threshold_changes": 0
+      },
+      "100": {
+        "eligible": 6389,
+        "before": 58,
+        "after": 0,
+        "last60_before": 0,
+        "latest_before": 0,
+        "previous_before": 0,
+        "largest_before_pp": 0.1608,
+        "before_threshold_changes": 0
+      },
+      "200": {
+        "eligible": 6289,
+        "before": 14,
+        "after": 0,
+        "last60_before": 1,
+        "latest_before": 0,
+        "previous_before": 0,
+        "largest_before_pp": 0.0397,
+        "before_threshold_changes": 0
+      }
+    },
+    "US5Y30Y": {
+      "rv20": {
+        "eligible": 5474,
+        "before": 1984,
+        "after": 0,
+        "last60_before": 30,
+        "latest_before": 0,
+        "previous_before": 0,
+        "largest_before_pp": 0.58,
+        "before_threshold_changes": 5
+      },
+      "20": {
+        "eligible": 5474,
+        "before": 434,
+        "after": 0,
+        "last60_before": 6,
+        "latest_before": 0,
+        "previous_before": 0,
+        "largest_before_pp": 0.5455,
+        "before_threshold_changes": 0
+      },
+      "100": {
+        "eligible": 5395,
+        "before": 51,
+        "after": 0,
+        "last60_before": 0,
+        "latest_before": 0,
+        "previous_before": 0,
+        "largest_before_pp": 0.0794,
+        "before_threshold_changes": 0
+      },
+      "200": {
+        "eligible": 5295,
+        "before": 16,
+        "after": 0,
+        "last60_before": 0,
+        "latest_before": 0,
+        "previous_before": 0,
+        "largest_before_pp": 0.0757,
+        "before_threshold_changes": 0
+      }
+    },
+    "US2Y30Y": {
+      "rv20": {
+        "eligible": 5474,
+        "before": 1609,
+        "after": 0,
+        "last60_before": 17,
+        "latest_before": 0,
+        "previous_before": 0,
+        "largest_before_pp": 0.3828,
+        "before_threshold_changes": 1
+      },
+      "20": {
+        "eligible": 5474,
+        "before": 425,
+        "after": 0,
+        "last60_before": 4,
+        "latest_before": 0,
+        "previous_before": 0,
+        "largest_before_pp": 0.2237,
+        "before_threshold_changes": 0
+      },
+      "100": {
+        "eligible": 5395,
+        "before": 30,
+        "after": 0,
+        "last60_before": 0,
+        "latest_before": 0,
+        "previous_before": 0,
+        "largest_before_pp": 0.0619,
+        "before_threshold_changes": 0
+      },
+      "200": {
+        "eligible": 5295,
+        "before": 19,
+        "after": 0,
+        "last60_before": 0,
+        "latest_before": 0,
+        "previous_before": 0,
+        "largest_before_pp": 0.05,
+        "before_threshold_changes": 0
+      }
+    }
+  },
+  "totals": {
+    "rv20": {
+      "eligible": 20276,
+      "before": 6326,
+      "after": 0,
+      "last60_before": 127,
+      "latest_before": 0,
+      "previous_before": 1,
+      "largest_before_pp": 0.6192,
+      "before_threshold_changes": 12
+    },
+    "extension": {
+      "eligible": 59022,
+      "before": 1588,
+      "after": 0,
+      "last60_before": 21,
+      "latest_before": 0,
+      "previous_before": 1,
+      "largest_before_pp": 0.5455,
+      "before_threshold_changes": 0
+    }
+  }
+}

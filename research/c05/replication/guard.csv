@@ -1,0 +1,7 @@
+asset,as_of,complete,expected,accepted,before_close,wrong_slot,guard_note
+WTI,2026-12-14,True,True,True,False,False,"Provisional 17:00 NY close from completed hourly bars, pending daily publication"
+BRENT,2026-12-14,True,False,False,False,False,Hourly futures contract unverified against daily history or dated leg
+NATGAS,2026-12-14,True,True,True,False,False,"Provisional 17:00 NY close from completed hourly bars, pending daily publication"
+COPPER,2026-12-14,True,False,False,False,False,Hourly futures contract unverified against daily history or dated leg
+GOLD_FUT,2026-12-14,True,True,True,False,False,"Provisional 17:00 NY close from completed hourly bars, pending daily publication"
+SILVER_FUT,2026-12-14,True,False,False,False,False,Hourly futures contract unverified against daily history or dated leg

@@ -1,0 +1,83 @@
+{
+  "US2Y10Y": {
+    "status": "checked",
+    "n": 987,
+    "as_of": "2026-12-14T23:47:24+00:00",
+    "last_bar_date": "2026-12-14",
+    "sessions_behind": 0
+  },
+  "US5Y30Y": {
+    "status": "checked",
+    "n": 987,
+    "as_of": "2026-12-14T23:47:24+00:00",
+    "last_bar_date": "2026-12-14",
+    "sessions_behind": 0
+  },
+  "US_DE_10Y": {
+    "status": "unverified",
+    "reason": "URLError"
+  },
+  "US_JP_2Y": {
+    "status": "checked",
+    "n": 928,
+    "as_of": "2026-12-14T23:47:24+00:00",
+    "last_bar_date": "2026-12-11",
+    "sessions_behind": 1
+  },
+  "US_JP_10Y": {
+    "status": "checked",
+    "n": 928,
+    "as_of": "2026-12-14T23:47:24+00:00",
+    "last_bar_date": "2026-12-11",
+    "sessions_behind": 1
+  },
+  "COPPER_GOLD": {
+    "status": "checked",
+    "n": 1255,
+    "as_of": "2026-12-14T23:47:24+00:00",
+    "last_bar_date": "2026-12-14",
+    "sessions_behind": 0
+  },
+  "GOLD_SILVER": {
+    "status": "checked",
+    "n": 1255,
+    "as_of": "2026-12-14T23:47:24+00:00",
+    "last_bar_date": "2026-12-14",
+    "sessions_behind": 0
+  },
+  "NDX_SPX": {
+    "status": "checked",
+    "n": 1255,
+    "as_of": "2026-12-14T23:47:24+00:00",
+    "last_bar_date": "2026-12-14",
+    "sessions_behind": 0
+  },
+  "HSI_SPX": {
+    "status": "checked",
+    "n": 1193,
+    "as_of": "2026-12-14T23:47:24+00:00",
+    "last_bar_date": "2026-12-14",
+    "sessions_behind": 0
+  },
+  "KOSPI_SPX": {
+    "status": "checked",
+    "n": 1179,
+    "as_of": "2026-12-14T23:47:24+00:00",
+    "last_bar_date": "2026-12-14",
+    "sessions_behind": 0
+  },
+  "SPX_UTEN": {
+    "status": "checked",
+    "n": 1092,
+    "as_of": "2026-12-14T23:47:24+00:00",
+    "last_bar_date": "2026-12-14",
+    "sessions_behind": 0
+  },
+  "VIX": {
+    "status": "checked",
+    "n": 1446,
+    "as_of": "2026-12-14T23:47:24+00:00",
+    "last_bar_date": "2026-12-14",
+    "sessions_behind": 0
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "retrieved": "2026-12-15 00:30:15 UTC",
+  "sources": [
+    {
+      "url": "https://www.tickmill.com/blog/institutional-insights-goldman-sachs-sp500-positioning-key-levels-11226",
+      "readable": true
+    },
+    {
+      "url": "https://www.tradingview.com/support/solutions/43000614331-technical-ratings/",
+      "readable": true
+    },
+    {
+      "url": "https://chartschool.stockcharts.com/table-of-contents/market-indicators/percent-above-moving-average",
+      "readable": true
+    },
+    {
+      "url": "https://www.oanda.com/us-en/oanda-labs/currency-strength/",
+      "readable": true
+    },
+    {
+      "url": "https://www.tradingview.com/script/9wnid0S6-IND002-Multi-Timeframe-RSI-Percentile-Map/",
+      "readable": true
+    },
+    {
+      "url": "https://github.com/TA-Lib/ta-lib",
+      "readable": true
+    },
+    {
+      "url": "https://github.com/robcarver17/pysystemtrade/blob/master/examples/introduction/asimpletradingrule.py",
+      "readable": true
+    }
+  ]
+}
