@@ -14,7 +14,7 @@ import urllib.request
 from pathlib import Path
 
 LABELS = "https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/trend-data/labels.json"
-LIMIT = 9_000
+LIMIT = 14_000
 SIGN = {1: "+", -1: "-", 0: "0", None: "."}
 
 
@@ -70,13 +70,28 @@ def render(h4, labels):
                f"{n_stale} of {len(lrows)} rows STALE; date = the asset's own bar, STALE rows say how many sessions behind). "
                "COUNTER = short trend against the primary: how far from MA20 and how past episodes this deep ended. "
                "ALIGNED = how stretched the MA5-MA35 gap is vs the asset's own aligned history. Sorted by attention.")
-    out += [x for x in (stats_line(r) for r in lrows) if x]
-    text = "\n".join(out) + "\n"
-    while len(text.encode()) >= LIMIT and len(out) > 4:  # trim the quietest 4H rows first, never the header
-        cut = max(i for i, x in enumerate(out) if i > 1 and i < 2 + len(cur))
-        out.pop(cut)
-        cur.pop()
-        text = "\n".join(out) + "\n"
+    blines = [x for x in (stats_line(r) for r in lrows) if x]
+
+    def compose(n4, nb):
+        a = out[:2] + out[2:2 + n4] + out[2 + len(cur):]
+        omitted = []
+        if n4 < len(cur):
+            omitted.append(f"{len(cur) - n4} quieter 4H rows omitted for size")
+        b = blines[:nb]
+        if nb < len(blines):
+            omitted.append(f"{len(blines) - nb} lowest-attention statistics rows omitted for size")
+        return "\n".join(a + b + ([" · ".join(omitted)] if omitted else [])) + "\n"
+
+    # Never fail publication on size (Codex P1, PR #550): trim the quietest 4H rows first, then the
+    # lowest-attention statistics rows, and say what was left out.
+    n4, nb = len(cur), len(blines)
+    text = compose(n4, nb)
+    while len(text.encode()) >= LIMIT and (n4 or nb):
+        if n4:
+            n4 -= 1
+        else:
+            nb -= 1
+        text = compose(n4, nb)
     return text
 
 

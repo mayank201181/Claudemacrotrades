@@ -39,6 +39,7 @@ jobs:
       - name: Build
         run: python -m technicals.h4 --out out
       - name: Digest for the Takeaways inputs (4H + Trend statistics; desk pack T2, input bundle 2i)
+        continue-on-error: true  # the digest must never stop h4.json from publishing
         run: python -m technicals.h4_digest --h4 out/h4.json --out out
       - name: Check price-free
         run: |
@@ -63,6 +64,6 @@ jobs:
           cd out
           mkdir -p site && echo '{"git":{"deploymentEnabled":false}}' > site/vercel.json
           git init -q -b technicals-h4-data
-          git add -- h4.json h4_digest.txt site/vercel.json
+          git add -- h4.json site/vercel.json $(ls h4_digest.txt 2>/dev/null)
           git -c user.name='technicals-h4 bot' -c user.email='actions@users.noreply.github.com' commit -q -m "Technicals 4H $(date -u +%FT%TZ)"
           git push -q --force "https://x-access-token:${PUBLISH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/technicals-h4-data

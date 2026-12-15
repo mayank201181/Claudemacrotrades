@@ -26,3 +26,15 @@ def test_render_price_free_sorted_and_bounded():
     assert "1 of 2 rows STALE" in t
     assert "USDJPY 2026-12-11 STALE 1 session behind (expected 2026-12-14) att 2.3 ALIGNED up MA5-MA35 gap 1.17% p56 (P90 2.16%, n 255)" in t
     assert t.index("UST5Y") < t.index("USDJPY") and len(t.encode()) < d.LIMIT
+
+
+def test_oversized_statistics_never_raise():
+    h4 = {"generated_utc": "2026-12-15T07:52:13+00:00", "assets": {
+        f"A{i}": {"current": True, "confluence": {"strength": i}, "trend": {"p": 1, "s": 1, "s_bars": 3}} for i in range(5)}}
+    row = {"stale": True, "sessions_behind": 1, "expected": "2026-12-14", "last_date": "2026-12-11", "stats": {
+        "unit": "bp", "kind": "counter", "close_vs_ma20": -10.6, "pct": 22, "p95": 28.05, "episodes": 14,
+        "realigned": 6, "flipped": 8, "held": 0, "held_n": 6, "attention": 6.5}}
+    labels = {"rows": [dict(row, asset=f"LONGASSETNAME{i:03d}") for i in range(200)]}
+    t = d.render(h4, labels)
+    assert len(t.encode()) < d.LIMIT and "4H + TREND STATS" in t
+    assert "5 quieter 4H rows omitted" in t and "lowest-attention statistics rows omitted" in t
