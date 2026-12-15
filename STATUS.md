@@ -2145,6 +2145,10 @@ a compliance view). Details in `docs/history.md`.
     tests pass; Codex review clear): `analogs/` builder, `.github/workflows/analogs.yml` (Sun 10:37 SGT + dispatch) writes
     public branch `analogs-data` (<20 MB), `site/analogs.js` at ?view=analogs (sign-in; keyed link uses the whole-dashboard
     gate). Bundle 3k inlines `analogs_c04/phase*/synthesis.md`. First seed run dispatched 15 Dec 13:43 SGT.
+    MULTI-ASSET + PORTFOLIO (his 19:37 SGT ask) MERGED 15 Dec 20:44 SGT via PR #556 (Codex-built; 76 Python + worker,
+    portfolio and render tests pass; Codex review clear): 2-3 legs L/S or 7 presets (Korea lacks USDKRW), joint match
+    in a browser Web Worker on packed per-asset histories (~14 MB edition), "Path + co-movement" method, portfolio with
+    duration-converted bond legs, equal-vol 10% target or signed % NAV, historical vs vol-rescaled paths.
 
 86. **Alt data tab (15 Dec 2026; owner's ask, thread "Build alternative data tab", from an X post on TSA numbers).**
     LIVE (PR #535 merged 4f4df90, Codex clear). Job `alt.yml` (06:15 SGT, +22:30, 01:30) runs `altdata/build.py`,
