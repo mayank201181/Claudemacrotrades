@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 
 import pandas as pd
 
-from . import capex, fx, macro, markets, paths, publish, rates, summary
+from . import capex, fx, macro, markets, packed, paths, publish, rates, summary
 
 
 def collect(cache, now, *, offline=False):
@@ -95,6 +95,8 @@ def prepare(rows, now):
         view = paths.daily(frame, {s: rows[s]["unit"] for s in group},
                            spx=series["SPX"] if project else None)
         if view:
+            if not project and symbol != "BASKET":
+                view = packed.compact(view, series[symbol])
             books[symbol] = view
             item["windows"] = list(view["groups"])
         else:

@@ -12,6 +12,7 @@ import re
 import numpy as np
 import pandas as pd
 
+from . import packed
 from .paths import BASKET, HORIZONS, RISK
 
 
@@ -48,6 +49,9 @@ def build(now, universe, books, clocks, report, sections):
         require(SYMBOL.fullmatch(sym), "Invalid symbol")
         item = row.copy()
         if sym in books:
+            if "history" in books[sym]:
+                require(sym not in CREDIT and sym != "BASKET", "Restricted history")
+                item["packed"] = True
             item["rev"] = pack("assets/"+sym, books[sym])
         items.append(item)
     require(set(sections) == {"cases", "macro", "capex"}, "Unexpected section")
@@ -76,6 +80,10 @@ def check_book(item, book):
     require(len(book["units"]) == len(legs) and set(book["units"]) <= {"bp", "%"}, "Invalid units")
     require(set(book["groups"]) == set(item["windows"]), "Window mismatch")
     ix = dates(book["dates"])
+    eligible = not limited and sym != "BASKET"
+    require(item.get("packed", False) is eligible and ("history" in book) == eligible,
+            "Incorrect packed history coverage")
+    levels = packed.decode(book["history"], sym, book["units"][0], len(ix)) if eligible else None
     if limited:
         require(book["units"] == ["%"] and book["kind"] is None and
                 0 <= (date.fromisoformat(item["last"])-ix[-1].item()).days <= 5, "SPX proxy mismatch")
@@ -87,6 +95,16 @@ def check_book(item, book):
     for key, trace in book["traces"].items():
         i, past = int(key), trace["past"]
         require(len(trace["legs"]) == len(legs), "Wrong number of displayed legs")
+        if levels is not None:
+            tail = trace["tail"]
+            require(set(trace) == {"legs", "past", "tail"}
+                    and max(past, RISK) <= i and 0 <= tail <= min(t-i, max(HORIZONS)),
+                    "Invalid packed path bounds")
+            first = i-max(past, RISK)
+            require((np.diff(ix[first:i+tail+1]) <= np.timedelta64(14, "D")).all(), "Unmarked date break")
+            packed.check_trace(levels, i, trace["legs"][0], tail, book["units"][0])
+            bounds[i] = (past, tail)
+            continue
         tail = None
         for strip in trace["legs"]:
             require(set(strip) == {"sigma", "step", "data", "moves"}, "Unexpected trace fields")
@@ -177,7 +195,7 @@ def verify(folder, previous=None):
                 all(a[0] < b[0] and a[1] < b[1] for a,b in zip(times, times[1:])), "Bad schedule")
         require(item.get("last", "") <= item["expected"], f"{sym} future observation")
         if "rev" not in item:
-            require(item.get("issue"), "Missing reason")
+            require(item.get("issue") and "packed" not in item, "Missing reason or false availability")
             continue
         check_book(item, get("assets/"+sym, item["rev"]))
         ready[sym] = item["last"]
