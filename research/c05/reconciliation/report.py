@@ -72,7 +72,7 @@ def generate(repo, data, out):
 Use TL1 primary for the medium horizon and TL1 short for the buffered short horizon, subject to a verified session close. Keep A51 5/35 for the raw cross, A51 50/200 for the slower regime and TM1 for its existing ensemble consumers. A58 and A51 5/35 encode the same underlying trend comparison. Count them once. This is a proposed reading convention only.
 
 - The latest published TL1 short and A51 5/35 signs differ for {dir_diff}/{len(tl)} mapped instruments. Their observation dates differ for {live_lag}. The last common date per pair is in [attribution.csv](attribution.csv).
-- On aligned sessions the short definitions disagree on **{fraction(total.fast_diff,total.fast_n)}**. The TL1 buffer alone explains {total.hysteresis_only:,.0f} disagreements, different input bars alone explain {total.bars_only:,.0f}, and the remaining {total.both:,.0f} reflect both effects. They offset on {total.offset:,.0f} more observations. The decomposition inserts the unbuffered 5/35 sign on the TL1 closes between the two signs.
+- On aligned sessions the short definitions disagree on **{fraction(total.fast_diff,total.fast_n)}**. The TL1 buffer alone explains {total.hysteresis_only:,.0f} disagreements and different input bars alone explain {total.bars_only:,.0f}. Both effects contributed on {total.both:,.0f} date and offset on {total.offset:,.0f} others. The decomposition inserts the unbuffered 5/35 sign on the TL1 closes between the two signs.
 - The public-input TM1 replay disagrees with TL1 primary on **{fraction(d.MP_diff.sum(),d.MP_n.sum())}** and with TL1 short on **{fraction(d.MS_diff.sum(),d.MS_n.sum())}**. The private TM1 rows, symbol overrides and fallback decisions are unobserved. No live service or SQL was used.
 - TL1 prefix tests reproduced every label and all numeric fields within tolerance on {n:,} asset sessions. Direct comparison with the published snapshot has continuous-field exceptions below.
 
@@ -140,6 +140,17 @@ python tm1_check.py --repo "$T" --cache "$C" --release "$D/trend-data" --out .
 python reconcile.py --repo "$T" --cache "$C" --data "$D" --out .
 python stress.py --repo "$T" --cache "$C/tl1" --release "$D/trend-data" --out .
 python report.py --repo "$T" --data "$D" --out .
+```
+
+## New summary checks
+
+[check_summary.py](check_summary.py) checks the new E1 code separately. It independently computes true ranges, extension and volatility ranks, A51-style RSI ranks, spell ages, range position and completed calendar periods. It also checks CFTC and laggard orientation, label parity and the confluence changes against fresh evaluations of truncated histories. The [counts](summary_checks.json) include checks for correctly missing fields on short inputs.
+
+Set I to an assembled C05 checkout and P to a private scratch directory outside source control. Reuse the public inputs above.
+
+```sh
+(cd "$I" && PYTHONPATH=. python "$R/verify_pipeline.py" "$C" "$D" "$P")
+PYTHONPATH="$I" python check_summary.py --cache "$C" --data "$D" --demo "$P" --out summary_checks.json
 ```
 """)
 
