@@ -696,6 +696,24 @@ class Audit:
     def run(self):
         folder = self.root/"phase1"
         self.core(folder)
+        book=folder/'spx_years.html'
+        if book.exists():
+            table=pd.read_parquet(folder/'year_windows.parquet',columns=['window','method','year','end'])
+            mapping=model(book)
+            ids=set()
+            plotted=0
+            for i,window in enumerate(mapping['windows'],5):
+                for name,(n,values) in zip(mapping['methods'],window):
+                    ids.add(f'examples/{i}/{name}')
+                    for slot,rank,count,metric in values:
+                        end=mapping['leg']['d'][mapping['leg']['j'][slot]]
+                        ids.add(f'{end[:4]}/{i}/{name}')
+                        plotted+=1
+            self.refs[book.resolve()]=ids
+            self.check("Every year selection can be opened in the SPX viewer",
+                       plotted==len(table) and all(f'{k.year}/{k.window}/{k.method}' in ids for k in table.itertuples()),
+                       book.name,plotted)
+            self.outputs["SPX end-year menu entries"]=plotted
         self.wide(folder/"wide")
         self.events(self.root/"phase4/event_paths.html")
         for path in sorted(self.root.glob("phase*/**/*.html")):

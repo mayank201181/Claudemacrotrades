@@ -95,6 +95,13 @@ SPX continuation,PASS,Public float32. Max error / (1 + |value|) 5.58e-08.,phase1
 Default credit masked,PASS,5 checks,phase1/wide_checks.csv
 Seven-day market,PASS,"1,096 changes for three calendar years, 16,380 ranks",phase1/wide_checks.csv
 All active markets,PASS,1 checks,phase1/wide_checks.csv
+SPX annual lookup coverage,PASS,"24,847 SPX closes through 2026-12-14. 18,063,720 eligible date and width pairs before shape exclusions. 218,082 unique window, method and end-year records.",phase1/year_checks.csv
+SPX annual lookup vol,PASS,"72,694 end-year winners across 752 widths. Counts, dates and unspaced ranks exact. Maximum absolute distance error 1.42e-14 against 1e-09 tolerance.",phase1/year_checks.csv
+SPX annual lookup shape,PASS,"72,694 end-year winners across 752 widths. Counts, dates and unspaced ranks exact. Maximum absolute distance error 1.25e-14 against 1e-09 tolerance.",phase1/year_checks.csv
+SPX annual lookup dtw,PASS,"72,694 end-year winners across 752 widths. Counts, dates and unspaced ranks exact. Maximum absolute distance error 1.42e-14 against 1e-09 tolerance.",phase1/year_checks.csv
+SPX end-year chart dates,PASS,"218,082 loaded entries and all start, match and through dates.",phase1/year_checks.csv
+SPX end-year overlay values,PASS,"2,524,125 coordinates in the union of display windows. Maximum error 0.00085844 daily SD.",phase1/year_checks.csv
+SPX end-year continuations,PASS,"6,038 distinct end dates, four horizons, scaled moves and excursions. 108 example rows.",phase1/year_checks.csv
 Common cutoff,PASS,2026-12-14T23:53:42+00:00,phase2/checks.csv
 Shiller download,PASS,1 checks,phase2/checks.csv
 Native coverage,PASS,31 checks,phase2/checks.csv
@@ -470,7 +477,7 @@ All issuer and equipment points cited,PASS,1 comparisons.,code/check_overlay_cov
 All supported menu lengths,PASS,244 comparisons.,code/check_overlay_coverage.py
 Annual country comparison dates,PASS,24 comparisons.,code/check_overlay_coverage.py
 Annual country comparison moves,PASS,72 comparisons.,code/check_overlay_coverage.py
-CSV chart links and fragments,PASS,"131,360 comparisons.",code/check_overlay_coverage.py
+CSV chart links and fragments,PASS,"131,468 comparisons.",code/check_overlay_coverage.py
 CSV dates and legend slots for boom_paths,PASS,543 comparisons.,code/check_overlay_coverage.py
 CSV dates and legend slots for boom_sessions,PASS,201 comparisons.,code/check_overlay_coverage.py
 CSV dates and legend slots for boom_stage,PASS,171 comparisons.,code/check_overlay_coverage.py
@@ -524,6 +531,7 @@ Every legend exported for scenarios,PASS,1 comparisons.,code/check_overlay_cover
 Every legend exported for seasonal,PASS,1 comparisons.,code/check_overlay_coverage.py
 Every tenor opens the same five dates,PASS,"13,536 comparisons.",code/check_overlay_coverage.py
 Every wide selection has its exact plotted rank,PASS,"2,545,345 comparisons.",code/check_overlay_coverage.py
+Every year selection can be opened in the SPX viewer,PASS,"218,082 comparisons.",code/check_overlay_coverage.py
 Explicit paired snapshot,PASS,2 comparisons.,code/check_overlay_coverage.py
 Individual case date in scenario panel,PASS,22 comparisons.,code/check_overlay_coverage.py
 Local-market dates and companion lines,PASS,"2,208 comparisons.",code/check_overlay_coverage.py
@@ -538,9 +546,9 @@ No gap in any plotted wide segment,PASS,249 comparisons.,code/check_overlay_cove
 One outcome leg per plotted wide curve,PASS,249 comparisons.,code/check_overlay_coverage.py
 Phone date picker covers the complete main sample once,PASS,1 comparisons.,code/check_overlay_coverage.py
 "Phone edition reproduces dates, clocks, values and outcomes",PASS,"1,798 comparisons.",code/check_overlay_coverage.py
-"Readable, nonempty PNG",PASS,402 comparisons.,code/check_overlay_coverage.py
+"Readable, nonempty PNG",PASS,403 comparisons.,code/check_overlay_coverage.py
 Reference and history on each page,PASS,"5,307 comparisons.",code/check_overlay_coverage.py
-Rendered Markdown files and fragments,PASS,"2,266 comparisons.",code/check_overlay_coverage.py
+Rendered Markdown files and fragments,PASS,"2,327 comparisons.",code/check_overlay_coverage.py
 SPX scenarios with dated post-match paths,PASS,803 comparisons.,code/check_overlay_coverage.py
 Scenario resolves to original source date,PASS,803 comparisons.,code/check_overlay_coverage.py
 Seasonal observations and continuations,PASS,343 comparisons.,code/check_overlay_coverage.py
@@ -564,7 +572,7 @@ Two-date menu and default dates,PASS,170 comparisons.,code/check_pairs.py
 Markets shared by two distinct dated histories,PASS,"95,459 comparisons.",code/check_pairs.py
 Selected initial indicators and actual reference and availability dates,PASS,"3,762 comparisons.",code/check_pairs.py
 Every highlighted date supplies the median in the corresponding broad overlay,PASS,"54,144 comparisons.",code/check_pairs.py
-Rendered file hashes,PASS,61 public artifacts.,phase1/manifest.json
+Rendered file hashes,PASS,67 public artifacts.,phase1/manifest.json
 Rendered file hashes,PASS,235 public artifacts.,phase1/wide/manifest.json
 Replay fiscal_sources.md,PASS,"Byte-identical notes, sha256=108d0ad7f69cc732ebd12a864a5b823f0cf0c7856695f0666423fa5e281453f6",code/check_publisher_inputs.py
 Replay funding.md,PASS,"Byte-identical notes, sha256=e3617c2e6642233f18e63acf611777cfedcf90946ee6c10f97897f55342b1cc8",code/check_publisher_inputs.py
@@ -659,4 +667,4 @@ Calendar fixture · short January · only next month in NDX all calendar row,PAS
 Calendar fixture · short January · only next month in NDX both calendar row,PASS,2020-12-31 0 historical stubs excluded from these moves,code/check_rollover_synthesis.py
 Calendar fixture · short January · only next month in SPX all calendar row,PASS,2020-12-31 0 historical stubs excluded from these moves,code/check_rollover_synthesis.py
 Calendar fixture · short January · only next month in SPX both calendar row,PASS,2020-12-31 0 historical stubs excluded from these moves,code/check_rollover_synthesis.py
-Two complete builds,PASS,609 identical files across five phase folders. SHA-256 of the sorted digest map b1b2c7e2fe363d66957ee073738b22a9770805ee6a083a95ef5d92c1c359eee6.,code/release.py
+Two complete builds,PASS,616 identical files across five phase folders. SHA-256 of the sorted digest map ffad0758b864ae3b5ff0882b70056ed9bcc2ebde3ce0fbab40c450216da3a0fa.,code/release.py

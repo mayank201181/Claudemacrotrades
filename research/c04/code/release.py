@@ -80,7 +80,8 @@ def totals(root):
     p1=dict(inventory=len(wide),searchable=int((wide.matches>0).sum()),full_widths=int(wide.full_widths.sum()),
             searched_widths=int(wide.widths.sum()),retained_paths=int(wide.matches.sum()),width_date_pairs=int(wide.evaluated.sum()),
             main_matches=n("phase1/analogs_now.csv"),basket_legs=n("phase1/basket_now.csv"),
-            charted_markets=n("phase1/wide/chart_index.csv"))
+            charted_markets=n("phase1/wide/chart_index.csv"),
+            spx_year_lookup=len(pd.read_parquet(root/"phase1/year_windows.parquet",columns=["year"])))
     assert (p1["inventory"],p1["searchable"],p1["searched_widths"],p1["retained_paths"],p1["width_date_pairs"])==tuple(
         w[c] for c in ("inventory","searchable","searches","retained","width_date_pairs"))
     return {

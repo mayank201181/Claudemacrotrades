@@ -4,7 +4,7 @@
 
 Cutoff 14 December 2026, 23:53 UTC. Each chart uses the last close shown and **120 sessions** unless unavailable. The coloured paths continue for 60 sessions. The black path stops at the match date. All moves are close to close. A positive rate move means higher yields or a steeper 2s10s curve.
 
-[Download the offline atlas](atlas.html) · [Rise, reversal and time from the high](swings.md) · [All matches](analogs_now.csv) · [Counts and ranges](analogs_spread.csv) · [Six-market basket](basket_now.md) · [Overnight divergence](divergence_now.md) · [Data starts](coverage.csv) · [Method](method.md) · [FX gaps and the shorter KRW comparison](fx_continuity.md) · [Direct versus cross quotes](fx_triangles.md)
+[Download the offline atlas](atlas.html) · [Rise, reversal and time from the high](swings.md) · [SPX by end year](spx_years.md) · [All matches](analogs_now.csv) · [Counts and ranges](analogs_spread.csv) · [Six-market basket](basket_now.md) · [Overnight divergence](divergence_now.md) · [Data starts](coverage.csv) · [Method](method.md) · [FX gaps and the shorter KRW comparison](fx_continuity.md) · [Direct versus cross quotes](fx_triangles.md)
 
 The offline file opens in a browser after download. Select the 20, 60, 120, 250 or last-turn window and switch between volatility-scaled distance, shape and dynamic time warping. A shape correlation and Euclidean distance between standardized shapes give the same ranking. Adjacent windows and related markets often repeat an episode. The counts are descriptions of selected histories, not probabilities.
 

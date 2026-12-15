@@ -113,7 +113,7 @@ def provenance(target,output,cutoff,with_fx=False):
     (output/'sources.csv.gz').write_bytes(gzip.compress(b,mtime=0))
     for item in ('coverage_backdrop.csv','coverage_divergence.csv'):
         shutil.copyfile(target/item,output/item)
-    files=[p for p in output.iterdir() if p.name not in {'checks.csv','wide_checks.csv','wide_flags.csv'} and p.suffix in {'.csv','.md','.html','.gz','.png'}]
+    files=[p for p in output.iterdir() if p.name not in {'checks.csv','wide_checks.csv','wide_flags.csv'} and p.suffix in {'.csv','.md','.html','.gz','.png','.parquet'}]
     files+=list((output/'charts').glob('*.png'))
     if not with_fx:
         files=[f for f in files if not f.name.startswith(('fx_continuity','fx_triangle'))]
@@ -124,13 +124,15 @@ def provenance(target,output,cutoff,with_fx=False):
 
 
 def render(target,output,cutoff):
-    import atlas,current_text,divergence,explorer,figures,swings
+    import atlas,current_text,divergence,explorer,figures,swings,year_view
     if (target/'as_of.txt').read_text().strip()!=cutoff.isoformat():
         raise ValueError('Mismatch between the target and the as-of timestamp')
     output.mkdir(parents=True,exist_ok=True)
     (output/'checks.csv').unlink(missing_ok=True)  # Never carry forward stale verification.
+    (output/'year_checks.csv').unlink(missing_ok=True)
     records,tapes,reports,coverage=atlas.frames(target,output)
     swings.build(records,tapes,output)
+    year_view.build(target,output)
     current_text.render(target,output,tapes,reports,coverage,cutoff)
     figures.generate(records,coverage,output)
     explorer.render(records,output,cutoff.date().isoformat())

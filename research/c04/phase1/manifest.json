@@ -3,7 +3,7 @@
   "c01": "c6cfd84df28b3c2a50497035727c343dff599985",
   "outputs": {
     "analogs_now.csv": "563542e376cdca6743f395fb78e65bbeca3b5f0958dd16edee39ef972bd0276c",
-    "analogs_now.md": "7e205cd53ef745d4a43b212b3bb46ea40dc5b01b28267a4691e0b618990b4426",
+    "analogs_now.md": "f8c013d137a8f8dd64bf440e0c542257bf374b1bc30e551e666a1f8d2c9b5c16",
     "analogs_spread.csv": "3bc0e06131d331eff5fba51331b5e5b3d45ec9b6244c1d384dc22c3dcfff5d67",
     "atlas.html": "930a26cc5f44e36ccadd26551535cfd7011988649a0a86f6b74c44a80c78ede9",
     "basket_now.csv": "c8d6e64f8010cd746ad346e4854e8049365b9f50ad61b55a7e9efed94225b791",
@@ -61,8 +61,14 @@
     "method.md": "6445a6dee68f3d4932634b31917cdb9f789cd85e986b03adb6dba34bca4b76d7",
     "search_coverage.csv": "be3c419b0f7cd0baab3aaaae449a108635074264891007fa8901b15b7bdde38b",
     "sources.csv.gz": "631aedddb263c960e147efe950da4ae4ce8cdf7f1d6ab76eb3f10ce3a538faf5",
+    "spx_years.html": "8b3c38bda49739923c8fb1430638eb51536f660181875c269b969c4a68250b07",
+    "spx_years.md": "946b1a75191bd4ca5126835bd7ced9f2457c8daf0ac9f6ef5ac666f75ee0b663",
+    "spx_years.png": "405a961db5f195e7c8968905368106f880e5fa38bcae1825ae53e7005542bc4f",
     "swings.csv.gz": "03985a18f1b41d2683ebafe6d67999b27efd7e8fe2f91e269257e0eb8e034a9b",
-    "swings.md": "36ac1754159fcb2d3f9880c45e51d6b4277e13bfe1f3c3b5415676c7651dffc7"
+    "swings.md": "36ac1754159fcb2d3f9880c45e51d6b4277e13bfe1f3c3b5415676c7651dffc7",
+    "year_endpoints.csv.gz": "732dd4a39a485f47b9e186988ce1aa82266903040e94945f3bb10e70b607787f",
+    "year_examples.csv": "1bc4e1e120622db7b62c5b329aa258f513ebe74cbf7016f2f9e925d744820052",
+    "year_windows.parquet": "4d7b7b8e14b11589010c0a2f52172efe403fd24250c1134920c2aeec5286ef86"
   },
   "seed": 20261215,
   "source_records": 605

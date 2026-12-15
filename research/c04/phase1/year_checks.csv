@@ -1,0 +1,8 @@
+check,status,detail
+SPX annual lookup coverage,PASS,"24,847 SPX closes through 2026-12-14. 18,063,720 eligible date and width pairs before shape exclusions. 218,082 unique window, method and end-year records."
+SPX annual lookup vol,PASS,"72,694 end-year winners across 752 widths. Counts, dates and unspaced ranks exact. Maximum absolute distance error 1.42e-14 against 1e-09 tolerance."
+SPX annual lookup shape,PASS,"72,694 end-year winners across 752 widths. Counts, dates and unspaced ranks exact. Maximum absolute distance error 1.25e-14 against 1e-09 tolerance."
+SPX annual lookup dtw,PASS,"72,694 end-year winners across 752 widths. Counts, dates and unspaced ranks exact. Maximum absolute distance error 1.42e-14 against 1e-09 tolerance."
+SPX end-year chart dates,PASS,"218,082 loaded entries and all start, match and through dates."
+SPX end-year overlay values,PASS,"2,524,125 coordinates in the union of display windows. Maximum error 0.00085844 daily SD."
+SPX end-year continuations,PASS,"6,038 distinct end dates, four horizons, scaled moves and excursions. 108 example rows."

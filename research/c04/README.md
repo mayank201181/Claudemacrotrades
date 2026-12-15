@@ -4,6 +4,8 @@ Start with [the risk scenarios and what would change the reading](phase5/synthes
 
 **[Download the phone edition](phase5/brief.html)** and open the file locally. Tap a scenario count row to see the individual histories. The date picker isolates an episode. The adjacent menu switches between markets, the economic inputs, company spending, policy events and calendar comparisons. [The chart index](phase5/brief_index.csv) traces each line to its full source book.
 
+**[Inspect a particular year](phase1/spx_years.md)** to see how its closest SPX date ranks in the unrestricted search. The [year browser](phase1/spx_years.html) supports every daily length, the latest turn and all three distances.
+
 **[Compare two dates](phase5/companions.html)** in the cross-market book. Tap **Compare two dates**, choose any two SPX dates and select a market with data for both. Use **Hide continuation** to inspect just the lead-in. The indicator panel shows what was measured and when it was available. The opening pair in the [example chart](phase5/two_dates.png) is identified in the synthesis.
 
 **Reading the charts.** The dark line stops at the match point. Coloured lines show earlier paths and what happened next. The legend identifies the first and last dates of each lookback. A match can be distant, and several lenses can lead to the same episode. Counts describe these particular histories. They do not estimate probabilities or test a strategy.

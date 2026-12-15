@@ -133,6 +133,11 @@ def verify(work,root,cutoff):
     import check_companions,check_diagnostics,check_fx_continuity,check_synthesis,check_divergence
     print('Auditing the selected paths and source clocks',flush=True)
     pd.DataFrame(audit_atlas.verify(work/'core', root/'phase1')).to_csv(root/'phase1/checks.csv',index=False)
+    import check_years,check_year_charts
+    years=check_years.run(work,root/'phase1')+check_year_charts.run(work,root/'phase1')
+    pd.DataFrame(years).to_csv(root/'phase1/year_checks.csv',index=False)
+    if any(x['status']!='PASS' for x in years):
+        raise ValueError('See phase1/year_checks.csv')
     event_verify.audit(work/'core',root/'phase4',cutoff)
     events=pd.read_csv(root/'phase4/event_time.csv')
     anchors=pd.read_csv(root/'phase4/event_inventory.csv')
