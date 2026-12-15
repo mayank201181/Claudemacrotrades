@@ -1,0 +1,71 @@
+event,date,group,description,url,available_utc
+inauguration,1789-04-30,first,George Washington,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,1789-05-01 04:56:00+00:00
+inauguration,1793-03-04,return,George Washington,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,1793-03-05 04:56:00+00:00
+inauguration,1797-03-04,first,John Adams,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,1797-03-05 04:56:00+00:00
+inauguration,1801-03-04,first,Thomas Jefferson,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,1801-03-05 04:56:00+00:00
+inauguration,1805-03-04,return,Thomas Jefferson,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,1805-03-05 04:56:00+00:00
+inauguration,1809-03-04,first,James Madison,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,1809-03-05 04:56:00+00:00
+inauguration,1813-03-04,return,James Madison,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,1813-03-05 04:56:00+00:00
+inauguration,1817-03-04,first,James Monroe,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,1817-03-05 04:56:00+00:00
+inauguration,1821-03-04,return,James Monroe,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,1821-03-05 04:56:00+00:00
+inauguration,1825-03-04,first,John Quincy Adams,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,1825-03-05 04:56:00+00:00
+inauguration,1829-03-04,first,Andrew Jackson,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,1829-03-05 04:56:00+00:00
+inauguration,1833-03-04,return,Andrew Jackson,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,1833-03-05 04:56:00+00:00
+inauguration,1837-03-04,first,Martin van Buren,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,1837-03-05 04:56:00+00:00
+inauguration,1841-03-04,first,William Henry Harrison,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,1841-03-05 04:56:00+00:00
+inauguration,1845-03-04,first,James K. Polk,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,1845-03-05 04:56:00+00:00
+inauguration,1849-03-05,first,Zachary Taylor,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,1849-03-06 04:56:00+00:00
+inauguration,1853-03-04,first,Franklin Pierce,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,1853-03-05 04:56:00+00:00
+inauguration,1857-03-04,first,James Buchanan,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,1857-03-05 04:56:00+00:00
+inauguration,1861-03-04,first,Abraham Lincoln,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,1861-03-05 04:56:00+00:00
+inauguration,1865-03-04,return,Abraham Lincoln,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,1865-03-05 04:56:00+00:00
+inauguration,1869-03-04,first,Ulysses S. Grant,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,1869-03-05 04:56:00+00:00
+inauguration,1873-03-04,return,Ulysses S. Grant,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,1873-03-05 04:56:00+00:00
+inauguration,1877-03-05,first,Rutherford B. Hayes,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,1877-03-06 04:56:00+00:00
+inauguration,1881-03-04,first,James Garfield,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,1881-03-05 04:56:00+00:00
+inauguration,1885-03-04,first,Grover Cleveland,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,1885-03-05 04:56:00+00:00
+inauguration,1889-03-04,first,Benjamin Harrison,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,1889-03-05 04:56:00+00:00
+inauguration,1893-03-04,return,Grover Cleveland,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,1893-03-05 04:56:00+00:00
+inauguration,1897-03-04,first,William McKinley,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,1897-03-05 04:56:00+00:00
+inauguration,1901-03-04,return,William McKinley,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,1901-03-05 04:56:00+00:00
+inauguration,1905-03-04,first,Theodore Roosevelt,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,1905-03-05 05:00:00+00:00
+inauguration,1909-03-04,first,William Howard Taft,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,1909-03-05 05:00:00+00:00
+inauguration,1913-03-04,first,Woodrow Wilson,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,1913-03-05 05:00:00+00:00
+inauguration,1917-03-04,return,Woodrow Wilson,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,1917-03-05 05:00:00+00:00
+inauguration,1921-03-04,first,Warren G. Harding,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,1921-03-05 05:00:00+00:00
+inauguration,1925-03-04,first,Calvin Coolidge,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,1925-03-05 05:00:00+00:00
+inauguration,1929-03-04,first,Herbert Hoover,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,1929-03-05 05:00:00+00:00
+inauguration,1933-03-04,first,Franklin D. Roosevelt,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,1933-03-05 05:00:00+00:00
+inauguration,1937-01-20,return,Franklin D. Roosevelt,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,1937-01-21 05:00:00+00:00
+inauguration,1941-01-20,return,Franklin D. Roosevelt,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,1941-01-21 05:00:00+00:00
+inauguration,1945-01-20,return,Franklin D. Roosevelt,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,1945-01-21 04:00:00+00:00
+inauguration,1949-01-20,first,Harry S. Truman,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,1949-01-21 05:00:00+00:00
+inauguration,1953-01-20,first,Dwight D. Eisenhower,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,1953-01-21 05:00:00+00:00
+inauguration,1957-01-21,return,Dwight D. Eisenhower,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,1957-01-22 05:00:00+00:00
+inauguration,1961-01-20,first,John F. Kennedy,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,1961-01-21 05:00:00+00:00
+inauguration,1965-01-20,first,Lyndon B. Johnson,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,1965-01-21 05:00:00+00:00
+inauguration,1969-01-20,first,Richard Nixon,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,1969-01-21 05:00:00+00:00
+inauguration,1973-01-20,return,Richard Nixon,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,1973-01-21 05:00:00+00:00
+inauguration,1977-01-20,first,Jimmy Carter,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,1977-01-21 05:00:00+00:00
+inauguration,1981-01-20,first,Ronald Reagan,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,1981-01-21 05:00:00+00:00
+inauguration,1985-01-21,return,Ronald Reagan,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,1985-01-22 05:00:00+00:00
+inauguration,1989-01-20,first,George Bush,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,1989-01-21 05:00:00+00:00
+inauguration,1993-01-20,first,William J. Clinton,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,1993-01-21 05:00:00+00:00
+inauguration,1997-01-20,return,William J. Clinton,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,1997-01-21 05:00:00+00:00
+inauguration,2001-01-20,first,George W. Bush,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,2001-01-21 05:00:00+00:00
+inauguration,2005-01-20,return,George W. Bush,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,2005-01-21 05:00:00+00:00
+inauguration,2009-01-20,first,Barack Obama,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,2009-01-21 05:00:00+00:00
+inauguration,2013-01-21,return,Barack Obama,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,2013-01-22 05:00:00+00:00
+inauguration,2017-01-20,first,Donald J. Trump,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,2017-01-21 05:00:00+00:00
+inauguration,2021-01-20,first,Joseph R. Biden,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,2021-01-21 05:00:00+00:00
+inauguration,2025-01-20,return,Donald J. Trump,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,2025-01-21 05:00:00+00:00
+tariff,2018-07-06,increase,US and China Impose First Phase of June 15 Tariff Lists,https://www.piie.com/sites/default/files/documents/trump-trade-war-timeline.pdf,2018-07-07 04:00:00+00:00
+tariff,2018-08-23,increase,US and China Impose Second Phase of $50 Billion Tariffs,https://www.piie.com/sites/default/files/documents/trump-trade-war-timeline.pdf,2018-08-24 04:00:00+00:00
+tariff,2018-09-24,increase,Next Phase of Tariffs Goes into Effect,https://www.piie.com/sites/default/files/documents/trump-trade-war-timeline.pdf,2018-09-25 04:00:00+00:00
+tariff,2019-05-10,increase,US Raises Tariff Rate on Previous List,https://www.piie.com/sites/default/files/documents/trump-trade-war-timeline.pdf,2019-05-11 04:00:00+00:00
+tariff,2019-09-01,increase,US tranche on remaining imports,https://www.piie.com/sites/default/files/documents/trump-trade-war-timeline.pdf,2019-09-02 04:00:00+00:00
+tariff,2025-02-04,increase,US duty on China,https://www.piie.com/research/piie-charts/2019/us-china-trade-war-tariffs-date-chart,2025-02-05 05:00:00+00:00
+tariff,2025-03-04,increase,US duty on China,https://www.piie.com/research/piie-charts/2019/us-china-trade-war-tariffs-date-chart,2025-03-05 05:00:00+00:00
+tariff,2025-04-05,increase,US duty on China,https://www.piie.com/research/piie-charts/2019/us-china-trade-war-tariffs-date-chart,2025-04-06 04:00:00+00:00
+tariff,2025-04-09,increase,US duty on China,https://www.piie.com/research/piie-charts/2019/us-china-trade-war-tariffs-date-chart,2025-04-10 04:00:00+00:00
+tariff,2025-04-10,increase,US duty on China,https://www.piie.com/research/piie-charts/2019/us-china-trade-war-tariffs-date-chart,2025-04-11 04:00:00+00:00
