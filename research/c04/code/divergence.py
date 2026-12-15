@@ -467,6 +467,18 @@ def render(target: Path, output: Path, cutoff: pd.Timestamp):
     if len(near):
         r=near.iloc[-1]
         lines += [f"The closest miss with both currencies resilient in the past fortnight was {_date(r.date)}. Equities moved {_fmt(r.equity_pct)}% ({_fmt(r.equity_sd)}σ), GBPUSD {_fmt(r.gbpusd_pct)}% and EURUSD {_fmt(r.eurusd_pct)}%. It is excluded from the episode counts.", ""]
+    if "daily" in clocks:
+        cash=clocks["daily"]
+        recent_cash=cash.loc[cash.index>=cash.index[-1]-pd.Timedelta(days=14)].dropna(subset=['SPX_pct','GBPUSD_pct','EURUSD_pct'])
+        if len(recent_cash):
+            worst=recent_cash.loc[recent_cash.SPX_pct.idxmin()]
+            resilient=recent_cash.loc[(recent_cash.GBPUSD_pct>=0)&(recent_cash.EURUSD_pct>=0)&(recent_cash.SPX_pct<0)]
+            text=f'On the worst cash session of the past fortnight, {_date(worst.name)}, SPX moved {_fmt(worst.SPX_pct)}%, GBPUSD {_fmt(worst.GBPUSD_pct)}% and EURUSD {_fmt(worst.EURUSD_pct)}%.'
+            if len(resilient):
+                smallest=resilient.loc[resilient.SPX_pct.idxmin()]
+                if smallest.name!=worst.name:
+                    text+=f' The largest SPX fall with both currencies flat or stronger came on {_date(smallest.name)} ({_fmt(smallest.SPX_pct)}%, {_fmt(smallest.GBPUSD_pct)}%, {_fmt(smallest.EURUSD_pct)}% respectively).'
+            lines.extend([text,''])
     lines += ["## What followed", "", "**Equities / GBPUSD / EURUSD** in %, measured from the end of each window. The latest qualifying "+LABELS[primary]+" dates are shown first.",
               "", "| End date | Window | Next session | Next 5 |", "|---|---|---|---|"]
     for _, row in recent.iterrows():

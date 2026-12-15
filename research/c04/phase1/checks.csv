@@ -1,0 +1,8 @@
+check,status,detail
+Independent search,PASS,"1,227,997 eligible paths scored from earliest to latest separately for each window, including turns and the basket."
+Top five and distance,PASS,"2,085 ordered endpoints in 432 search groups matched across all distances. Absolute tolerance 3e-8 plus 2e-8 relative for independent rolling SD and reverse time summation."
+Separation,PASS,Each match and its full 60-observation continuation end strictly before the live path and volatility interval. Selected endpoints at least 60 apart.
+Outcomes,PASS,"9,840 leg-horizons checked for dates, native and scaled moves, extrema, drawdown and run-up. Tolerance 1e-9 plus 2e-9 relative for CSV rounding."
+analogs summaries,PASS,"1,608 groups independently checked for n, higher, median and range."
+basket summaries,PASS,"360 groups independently checked for n, higher, median and range."
+Raw replay,PASS,"45 public files, including chart bytes and HTML, identical on two independent builds from the same downloads."

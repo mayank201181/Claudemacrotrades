@@ -84,7 +84,8 @@ TWSE = "https://www.twse.com.tw/rwd/en/TAIEX/MI_5MINS_HIST?"
 ASX_LAUNCH = pd.Timestamp("2000-04-03")
 # JPX records Saturday trading through January 1989.
 SATURDAY_END = pd.Timestamp("1989-02-01")
-CLOSE = {}
+
+
 def _supplement(asset, raw, expected, fetch):
     """Separate, whole official endpoint candle. Never splice an opening or close."""
     from io import BytesIO
@@ -140,7 +141,7 @@ def expiries(idx):
     return pd.DatetimeIndex(np.busday_offset(anchors, -3, "backward", busdaycal=planned))
 
 
-def _roll(yahoo_frame, eia, expected):
+def _roll(yahoo_frame, eia, expected, *, calendar=expiries):
     """Use contemporaneous settlement pairs and never rewrite old observations."""
     archive = eia.loc[eia.dropna().index[0]:expected]
     observed = archive.f1.dropna().rename("close").to_frame().reindex(columns=feeds.OHLC)
@@ -151,7 +152,7 @@ def _roll(yahoo_frame, eia, expected):
     adjustment = pd.Series(1., index=idx)
     events = []
     paired = archive.dropna()
-    for ex in expiries(idx):
+    for ex in calendar(idx):
         i = idx.searchsorted(ex, side="right")
         if not (0 < i < len(x)):
             continue
@@ -185,7 +186,7 @@ def _roll(yahoo_frame, eia, expected):
 def _stamp(asset, dates):
     """C01 cap on external features. Later standard close for cross-market access."""
     import exchange_calendars as xc
-    symbol = CLOSE.get(asset, asset)
+    symbol = asset
     zone, hour, minute = data.CLOCKS.get(
         symbol, (NY, 17 if asset in CONTEXT or asset in FUT else 16, 0))
     def utc_clock(h, m):
