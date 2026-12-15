@@ -73,3 +73,12 @@ Using the last completed session as t, run every method (all labels, so the PM s
 - If you cannot open a pull request yourself, leave every deliverable in the task's final diff; the supervisor opens the draft PR from it.
 - Do NOT mark the pull request ready, merge it, push to main or any other branch, run or edit GitHub workflows, touch site/, supabase/, scripts/ or any data branch, run SQL, or ask for any login or key.
 - No trade recommendations and no market commentary beyond the files in section 6. Everything you write lands in a public repository.
+
+---
+SCOPE CHANGE 15 Dec 2026 08:08 SGT (owner's correction, sent into the running Codex chat): analogs are for perception,
+not a tested signal. Walk-forward, holdout, placebos, multiple testing and SKILL/WATCH labels dropped (the 78,416-cell
+grid was cancelled before any outcome was computed). New deliverable: per asset (indices, FX, rates, commodities),
+vol-adjusted path matching on 20/60/120/250-session windows over all start dates (any month), correlation, z-Euclidean
+and DTW, top 5 distinct episodes with backdrop and next 5/10/20/60-session moves; a cross-asset basket match; today's
+equities-down/GBP-EUR-flat divergence page; overlay charts per asset; analogs_now.csv/.md; code/run_current.py for a
+weekly refresh. Only analogs the owner likes get backtested later, in a separate task.
