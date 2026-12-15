@@ -89,6 +89,18 @@ def calendar_start(quotes):
     return first if first.weekday()==0 else first + pd.offsets.Week(weekday=0)
 
 
+def carry(panel, rows):
+    """Prepend previously published values dated before this panel's first row."""
+    if panel.empty:
+        return panel
+    old = {pd.Timestamp(r['date']): {k: v['value'] for k, v in r['series'].items()}
+           for r in rows if pd.Timestamp(r['date']) < panel.index[0]}
+    if not old:
+        return panel
+    prefix = pd.DataFrame.from_dict(old, orient='index').reindex(columns=panel.columns).astype(float)
+    return pd.concat([prefix.sort_index(), panel])
+
+
 def distribution(v):
     return pd.DataFrame({'value':v,'pct':v.rank(pct=True)*100,
                          'z':(v-v.mean())/v.std(ddof=1) if v.count()>1 and v.std()>0 else np.nan})
@@ -158,6 +170,10 @@ def document(funds, frames, quotes, now, previous=None, *, optional=None, booked
     # Missing tail stays missing. Never update last observation on the strength of a run alone.
     daily = daily.loc[:daily.total.last_valid_index()]
     weekly = weekly.loc[:weekly.total.last_valid_index()]
+    if previous:
+        # A rolling FX window (Yahoo hourly keeps 730 days) can move the start
+        # forward. Keep every published observation before it, verbatim.
+        daily, weekly = carry(daily, previous['daily']), carry(weekly, previous['weekly'])
     if (daily.empty or weekly.empty or daily.total.count() < 250 or weekly.total.count() < 52
             or weekly.total.tail(13).isna().sum() > 2):
         raise diag.Fault('aggregate_coverage')

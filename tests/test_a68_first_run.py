@@ -248,3 +248,14 @@ def test_short_vault_starts_calendar_late_instead_of_failing():
     assert start == pd.Timestamp('2024-01-08') and start.weekday() == 0
     full = {'DXY': pd.Series(1., pd.bdate_range('2016-07-11', '2026-12-14'))}
     assert build.calendar_start(full) == build.START
+
+
+def test_carry_keeps_published_rows_before_a_rolled_fx_start():
+    panel = pd.DataFrame({'total': [3., 4.], 'Japan': [1., 2.]},
+                         index=pd.to_datetime(['2025-01-10', '2025-01-17']))
+    rows = [dict(date='2025-01-03', series={'total': {'value': 2.}, 'Japan': {'value': None}}),
+            dict(date='2025-01-10', series={'total': {'value': 9.}, 'Japan': {'value': 9.}})]
+    out = build.carry(panel, rows)
+    assert list(out.index.date.astype(str)) == ['2025-01-03', '2025-01-10', '2025-01-17']
+    assert out.loc['2025-01-03', 'total'] == 2. and pd.isna(out.loc['2025-01-03', 'Japan'])
+    assert out.loc['2025-01-10', 'total'] == 3.
