@@ -259,7 +259,9 @@ def _ny(ctx, sym, feed, start, end):
     with tempfile.TemporaryDirectory() as directory:
         root = private_dir(Path(directory))
         if feed == "duka":
-            cut = int(stop.floor("h").timestamp()) - 3600
+            # Dukascopy's last_update is exclusive: stop one second before the forming hour, as Technicals does.
+            # One hour earlier dropped the 16:00-17:00 NY bar on the morning run until 18:00 NY.
+            cut = int(stop.floor("h").timestamp()) - 1
             first = max(date(1998, 1, 1), start - 3*DAY)
             for _ in range(35):
                 limit = min(30000, 24 * ((end-min(first, lookback)).days + 2))
