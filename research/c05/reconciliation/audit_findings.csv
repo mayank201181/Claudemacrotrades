@@ -1,0 +1,5 @@
+id,severity,file:line,what is wrong,evidence,fix PR
+R01,high,scripts/trendlabels/trendlabels.py:342,"Final 30-bar mode selects prior extrema for the whole path, so adding close-only observations rewrites historical momentum.","stress.json, 158/166 earlier labels change after a synthetic close-only suffix.",astra/c05-audit-fixes
+R02,medium,scripts/trendlabels/trendlabels.py:431,"An exact primary tie is announced as a downward flip, also on the short-flip context.","stress.json, primary=0 yields 'primary trend (MA20 vs MA100) flipped down'.",astra/c05-audit-fixes
+R03,low,scripts/trendlabels/trendlabels.py:382,ER60_median selects the upper central value for even histories. Document this convention to preserve the live field.,"er_median.csv, 1,878/2,520 comparisons differ from the arithmetic median, 0 tag changes.",astra/c05-research (documented only)
+R04,medium,site/trend.js:179,The TL1 tooltip combines a yield-up legend with TM1 bond-price-up states and front futures with TM1 ETF proxies.,"attribution.csv, 2,884 rate disagreements if taken literally versus 644 normalized. TM1 is a public-input replay.",astra/c05-ui

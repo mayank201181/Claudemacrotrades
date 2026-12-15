@@ -1,0 +1,92 @@
+{
+  "early": {
+    "as_of": "2026-12-14",
+    "snapshot_utc": "2026-12-14T22:10:34.311753+00:00",
+    "build_id": "5ea41c33f664d0d4b696",
+    "canonical_sha256": "163d4ce88fbb63d4b47b6b5b7f14d759a7898efedd789c5e65bcca7b004e1cbe"
+  },
+  "late": {
+    "as_of": "2026-12-14",
+    "snapshot_utc": "2026-12-14T23:51:10.452105+00:00",
+    "build_id": "92816ad8e514e7bd935a",
+    "canonical_sha256": "87eb6edfa493c315291e79e0c0e79c507e7eb820f7f76b5f36400e38cdc0ec20"
+  },
+  "groups": {
+    "Commodities": {
+      "n": 8,
+      "fresh_early": 2,
+      "fresh_late": 2,
+      "date_changes": {
+        "unchanged": 8
+      }
+    },
+    "FX Asia/EM": {
+      "n": 30,
+      "fresh_early": 0,
+      "fresh_late": 15,
+      "date_changes": {
+        "advanced": 15,
+        "unchanged": 15
+      }
+    },
+    "FX G10": {
+      "n": 46,
+      "fresh_early": 0,
+      "fresh_late": 45,
+      "date_changes": {
+        "advanced": 45,
+        "unchanged": 1
+      }
+    },
+    "Indices": {
+      "n": 24,
+      "fresh_early": 22,
+      "fresh_late": 19,
+      "date_changes": {
+        "regressed": 2,
+        "unchanged": 22
+      }
+    },
+    "Metals": {
+      "n": 3,
+      "fresh_early": 3,
+      "fresh_late": 3,
+      "date_changes": {
+        "unchanged": 3
+      }
+    },
+    "Rates": {
+      "n": 31,
+      "fresh_early": 22,
+      "fresh_late": 22,
+      "date_changes": {
+        "unchanged": 31
+      }
+    },
+    "All": {
+      "n": 142,
+      "fresh_early": 49,
+      "fresh_late": 106,
+      "date_changes": {
+        "regressed": 2,
+        "unchanged": 80,
+        "advanced": 60
+      }
+    },
+    "Subset \u00b7 front futures": {
+      "n": 6,
+      "fresh_early": 0,
+      "fresh_late": 0,
+      "date_changes": {
+        "unchanged": 6
+      }
+    }
+  },
+  "date_regressions": [
+    "ASX200",
+    "SX5E"
+  ],
+  "status_change_without_date_change": [
+    "MOVE"
+  ]
+}

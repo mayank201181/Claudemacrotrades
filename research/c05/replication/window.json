@@ -1,0 +1,20 @@
+{
+  "D": {
+    "n": 7020,
+    "default_vs_one_bar": 4061,
+    "latest_v_permanent": 52,
+    "max_abs_families": 1,
+    "same_date": 109,
+    "same_date_published_equals_replay": 108,
+    "same_date_default_vs_one_bar": 69
+  },
+  "W": {
+    "n": 6180,
+    "default_vs_one_bar": 3563,
+    "latest_v_permanent": 30,
+    "max_abs_families": 1,
+    "same_date": 102,
+    "same_date_published_equals_replay": 95,
+    "same_date_default_vs_one_bar": 57
+  }
+}

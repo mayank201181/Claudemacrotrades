@@ -1,0 +1,17 @@
+{
+  "as_of": "2026-12-15T00:21:00.297263+00:00",
+  "totals": {
+    "different_after": 0,
+    "recent_after": 0,
+    "squeeze_threshold_diffs": 0,
+    "ineligible": 2394,
+    "unexpected_after": 0,
+    "eligible": 26685,
+    "different_before": 243,
+    "recent_before": 4,
+    "max_pp_before": 0.42016806722688926,
+    "tail_changed_before": 0,
+    "squeeze_checked": 24616
+  },
+  "endpoint_exceptions": []
+}
