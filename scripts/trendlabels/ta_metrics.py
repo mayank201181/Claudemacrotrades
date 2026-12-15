@@ -51,7 +51,7 @@ def rank(series, window=1260, minimum=252):
     if n < minimum or not np.isfinite(x[-1]):
         return None, n
     below, ties = np.count_nonzero(prior < x[-1]), np.count_nonzero(prior == x[-1])
-    return round(100 * (below + 0.5 * ties) / n, 2), n
+    return round(float(100 * (below + 0.5 * ties) / n), 2), n
 
 
 def scalar(v, dp=3):
@@ -138,8 +138,6 @@ def calendar_for(asset):
         return "FX"
     if key in {"XAUUSD", "XAGUSD"}:
         return "XCME"
-    if "_" in key:  # ratios require completed common business days
-        return "FX"
     return freshness.symbol_calendar(key, "technicals")
 
 

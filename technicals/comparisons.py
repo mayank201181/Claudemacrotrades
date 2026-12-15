@@ -1,0 +1,107 @@
+"""Build generation-matched, price-free comparisons for Technicals and the TL1 summary.
+
+Run after the existing Technicals audit, using the same acquisition and final
+observations. Never alter a positional cell or store private study lines.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+from pathlib import Path
+
+from scripts.trendlabels.ta_metrics import extension, rank
+from . import indicators
+from .indicator_publish import confluence, pack_cell
+from .publish import encoded, load_frames
+
+
+def _votes(tapes, offset):
+    """Net is a signed count of distinct families. No carry of past flags into net."""
+    sides = {"bull": set(), "bear": set()}
+    for study in indicators.CATALOG:
+        t = tapes[study["id"]]
+        if len(t.state) < offset + 1:
+            return None
+        pos = -1-offset
+        value = t.state.iloc[pos]
+        found = {k["side"] for name, k in study["flags"].items() if t.flags[name].iloc[pos]}
+        if value == 1:
+            found.add("bull")
+        elif value == -1:
+            found.add("bear")
+        for side in sides.keys() & found:
+            sides[side].add(study["family"])
+    return len(sides["bull"]) - len(sides["bear"])
+
+
+def study_comparison(frame, tf, card=None):
+    """Rebuild the closing cell and require parity before reporting a comparison."""
+    if frame is None or frame.empty:
+        return None
+    _, tapes = indicators.evaluate(frame, tf)
+    cells, ranks, new = {}, {}, []
+    window, minimum = (1260, 252) if tf == "D" else (260, 52)
+    for study in indicators.CATALOG:
+        key = study["id"]
+        t = tapes[key]
+        cell = pack_cell(study, indicators._latest_cell(study, t))
+        if card is not None and cell != card[key][tf]:
+            raise ValueError(f"Comparison differs from the published {tf} {key} cell")
+        cells[key] = {tf: cell}
+        if cell[2]:
+            new.append(key)
+        if study["unit"] not in {"Pattern", "Direction", "Count"} and cell[0] is not None:
+            ranks[key] = rank(t.reading.where(t.reading.abs() <= 1e6), window, minimum)
+    votes = confluence(cells, tf)
+    net = votes["net"] if votes["available"] else None
+    if net is not None and net != _votes(tapes, 0):
+        raise ValueError("Mismatched family count")
+    def delta(offset):
+        previous = _votes(tapes, offset)
+        return None if previous is None or net is None else net - previous
+    return dict(net=net, change_1=delta(1), change_5=delta(5), new=new,
+                ranks=ranks, extension20=rank(extension(frame), window, minimum))
+
+
+def build(root, public):
+    index = json.loads((public / "indicators.json").read_text())
+    with (root / "coverage.csv").open() as f:
+        manifest = {row["asset"]: row for row in csv.DictReader(f)}
+    rows = {}
+    for meta in index["assets"]:
+        asset = meta["id"]
+        card = json.loads((public / "indicator-assets" / f"{asset}.json").read_text())
+        if card["build_id"] != index["build_id"] or card["asset"] != asset:
+            raise ValueError("Mixed Technicals builds")
+        frames = load_frames(root, manifest[asset])
+        row = dict(as_of=index["snapshot_utc"], last_bar_date=meta["daily"],
+                   sessions_behind=meta["sessions_behind"], status=meta["status"])
+        for tf in ("D", "W"):
+            if meta.get("retained"):
+                # The old audit proof has a cell, not the underlying distribution.
+                votes = index["confluence"][tf][asset]
+                row[tf] = dict(net=votes["net"] if votes["available"] else None, change_1=None,
+                               change_5=None, new=[], ranks={}, extension20=(None, 0))
+            else:
+                row[tf] = study_comparison(frames[tf], tf, card["rows"])
+            item = row[tf]
+            if item is not None:
+                if not set(item["new"]) <= set(card["rows"]):
+                    raise ValueError("Unknown flagged study")
+                for pct, n in [item["extension20"], *item["ranks"].values()]:
+                    if (pct is not None and not 0 <= pct <= 100) or n > 1260:
+                        raise ValueError("Invalid comparison")
+        rows[asset] = row
+    if set(rows) != set(manifest):
+        raise ValueError("Comparison coverage mismatch")
+    return dict(schema=1, build_id=index["build_id"], as_of=index["snapshot_utc"], rows=rows)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, required=True)
+    parser.add_argument("--public", type=Path, required=True)
+    args = parser.parse_args()
+    payload = build(args.root, args.public)
+    (args.public / "ta_comparisons.json").write_bytes(encoded(payload))
