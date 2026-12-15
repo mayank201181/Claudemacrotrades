@@ -8,7 +8,6 @@ from __future__ import annotations
 from math import fsum, isclose, isfinite
 
 import numpy as np
-import pandas as pd
 
 from .ta_metrics import tr20
 
