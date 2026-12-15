@@ -7,6 +7,8 @@ import tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bundle  # noqa: E402
 
+DESKPACK = bundle.deskpack  # the real function, before tests stub it
+
 DATA = {
     "trend-data/labels.json": {"run_date": "2026-12-15", "n_stale": 1, "rows": [
         {"asset": "USDJPY", "primary": "Up", "short": "Trend up", "short_days": 49, "momentum": "Momentum up",
@@ -84,6 +86,22 @@ def test_frozen_trend_job():
     assert "TURN FLAGS: not printed" in text and "- AS51: momentum turned down" not in text
 
 
+def test_deskpack_vol_dropped():
+    """The embedded desk pack keeps Countries and the reference index but not its own Vol section."""
+    import types
+    fake = types.SimpleNamespace(main=lambda: print("0 INDEX\n1 COUNTRIES\nc row\n\n2 VOL (Vol tab)\nIV HIGH: old\n\n3 HYBRID\nh row"))
+    real = bundle.importlib.util.module_from_spec
+    bundle.importlib.util.module_from_spec = lambda spec: fake
+    orig_exec = bundle.importlib.util.spec_from_file_location
+    bundle.importlib.util.spec_from_file_location = lambda *a: types.SimpleNamespace(loader=types.SimpleNamespace(exec_module=lambda m: None))
+    try:
+        out = "\n".join(DESKPACK())
+    finally:
+        bundle.importlib.util.module_from_spec = real
+        bundle.importlib.util.spec_from_file_location = orig_exec
+    assert "c row" in out and "h row" in out and "IV HIGH: old" not in out and "see section 2c" in out
+
+
 def test_failure_isolated():
     def boom(path, timeout=60):
         raise OSError("down")
@@ -98,6 +116,7 @@ def test_failure_isolated():
 
 if __name__ == "__main__":
     test_build()
+    test_deskpack_vol_dropped()
     test_frozen_trend_job()
     test_failure_isolated()
     print("ok")

@@ -291,7 +291,19 @@ def deskpack():
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf):
         mod.main()
-    return ["### 2g DESK PACK (Countries releases and extremes, Vol extremes, Astra base-rate index)"] + buf.getvalue().splitlines()
+    lines, skip = [], False
+    for ln in buf.getvalue().splitlines():
+        # The desk pack's own "2 VOL" section dates rows by the file's as_of only; section 2c above carries the same
+        # readings with each observation's date, so the duplicate is dropped here (Codex P1, PR #494).
+        if ln.startswith("2 VOL"):
+            skip = True
+            lines.append("2 VOL: see section 2c of this bundle (same readings, each with its own observation date)")
+            continue
+        if skip and ln[:2] in ("3 ", "4 ", "R "):
+            skip = False
+        if not skip:
+            lines.append(ln)
+    return ["### 2g DESK PACK (Countries releases and extremes, Astra base-rate index)"] + lines
 
 
 # ---------- section 3 ----------
