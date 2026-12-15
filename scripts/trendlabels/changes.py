@@ -22,7 +22,9 @@ NY = ZoneInfo("America/New_York")
 
 
 def _day(value):
-    if type(value) is date:
+    if isinstance(value, datetime):
+        return value.date()
+    if isinstance(value, date):
         return value
     try:
         return date.fromisoformat(value)
@@ -60,6 +62,11 @@ def _entered(before, after):
     return _pct(before) and _pct(after) and (before < 95 <= after or before > 5 >= after)
 
 
+def _fx_day(now):
+    ny = now.astimezone(NY)
+    return prior_close(ny.date() + timedelta(days=int(ny.hour >= 17)), "FX", "daily")
+
+
 def _eligible(row, now):
     if row.get("status") != "fresh" or not _fresh(row, now):
         return False
@@ -67,9 +74,7 @@ def _eligible(row, now):
     if row.get("expected") and _day(row["expected"]) != last:
         return False
     if row["cls"].endswith("_fx"):
-        ny = now.astimezone(NY)
-        due = prior_close(ny.date() + timedelta(days=int(ny.hour >= 17)), "FX", "daily")
-        return last == due
+        return last == _fx_day(now)
     return True
 
 
@@ -81,13 +86,18 @@ def _state_change(row, hist, last):
     prev = _day(old["date"])
     if not prev or prev >= last:
         return
+    # Refuse a mismatched private history, even when its final date matches.
+    if (("primary" in row and row["primary"] != {-1: "Down", 0: "Flat", 1: "Up"}.get(new.get("primary")))
+            or ("short" in row and row["short"] != {-1: "Trend down", 1: "Trend up"}.get(new.get("short")))
+            or ("mom_state" in row and row["mom_state"] != new.get("mom"))):
+        return
     if row["cls"] != "ratio":
         key = row.get("technical_id") or row["asset"]
         try:
             market = "FX" if row["cls"].endswith("_fx") else symbol_calendar(key, "technicals")
         except ValueError:
             return
-        if prev < prior_close(last, market, "daily"):
+        if prev != prior_close(last, market, "daily"):
             return
     for field, noun in (("primary", "Primary"), ("short", "Short")):
         a, b = old.get(field), new.get(field)
@@ -110,7 +120,8 @@ def _asset_changes(row, history, now):
             basis = "closing " if band.get("basis") == "close" else ""
             yield "new_" + side, None, f"New 52w {basis}{side}, close at {band['pct']:g}% of range", 0
     c = row.get("confluence") or {}
-    if c.get("matched") is True and _fresh(c, now, last, earlier=True):
+    if (c.get("matched") is True and _fresh(c, now, last, earlier=True)
+            and (not row["cls"].endswith("_fx") or last == _fx_day(_clock(c["as_of"])))):
         n, d = c.get("net"), c.get("change_1")
         if (type(n) is int and type(d) is int and abs(n) <= 5 and abs(n-d) <= 5 and abs(d) >= 2):
             yield "confluence", None, f"Confluence {n-d:+d} to {n:+d} ({d:+d})", abs(d)
@@ -121,10 +132,15 @@ def _asset_changes(row, history, now):
             line = f"MA{length} extension {e['atr']:+.2f} ATR, p{before:g} to p{after:g}"
             yield "extension", length, line, abs(after-50)
     d = row.get("divergence") or {}
-    if d.get("flag") is True and d.get("status") in ("ok", "partial") and _fresh(d, now, last):
+    if (d.get("flag") is True and d.get("matched", True) is True
+            and d.get("status") in ("ok", "partial") and _fresh(d, now, last)):
         for h in ("1d", "5d"):
             m = d.get(h) or {}
             z, atr = m.get("z"), m.get("residual_atr")
+            if "fit_to" in m and (_day(m["fit_to"]) or date.max) >= last:
+                continue
+            if any((_day(day) or date.max) > last for day in (m.get("driver_dates") or {}).values()):
+                continue
             # E5 tests the unrounded z. A qualifying one can be displayed as 2.0000.
             if m.get("flag") is True and _number(z) and abs(z) >= 2 and _number(atr):
                 yield "divergence", h, f"{h} residual vs drivers {atr:+.2f} ATR (z {z:+.2f})", abs(z)
@@ -187,8 +203,8 @@ def changes_text(changes, budget=2000):
     if not changes:
         return "Changes 0\n" if budget >= 10 else ""
     stamp = changes[0]["as_of"]
-    if any(e["as_of"] != stamp for e in changes):
-        raise ValueError("Mixed changes cutoffs")
+    if any(e["as_of"] != stamp or e["sessions_behind"] != 0 for e in changes):
+        raise ValueError("Mixed or stale changes cutoffs")
     total = len(changes)
     lines = []
     width = 0
@@ -207,5 +223,7 @@ def changes_text(changes, budget=2000):
     result = header(len(lines)) + "".join(lines)
     if len(result.encode()) <= budget:
         return result
-    fallback = f"Changes 0/{total}\n"
-    return fallback if len(fallback.encode()) <= budget else ""
+    for fallback in (f"Changes 0/{total}\n", f"0/{total}\n"):
+        if len(fallback.encode()) <= budget:
+            return fallback
+    return ""

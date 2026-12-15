@@ -206,3 +206,22 @@ def test_determinism_and_budget_omit_only_a_suffix():
     events[-1]["as_of"] = (NOW-timedelta(minutes=1)).isoformat()
     with pytest.raises(ValueError):
         changes_text(events)
+
+
+def test_inconsistent_labels_intraday_fx_and_forward_fit_are_excluded():
+    doc, states = sample()
+    row = doc["rows"][0]
+    row["short"] = "Trend down"
+    assert not select(doc, states, "short_flip")
+    row["short"] = "Trend up"
+    assert select(doc, states, "short_flip")
+    row["confluence"]["as_of"] = (NOW - timedelta(hours=2)).isoformat()
+    assert not select(doc, states, "confluence")
+    row["divergence"]["1d"]["fit_to"] = DAY.isoformat()
+    assert not select(doc, states, "divergence")
+    row["divergence"]["1d"].update(fit_to=PREV.isoformat(), driver_dates={"DXY": (DAY+timedelta(days=1)).isoformat()})
+    assert not select(doc, states, "divergence")
+    events = build_changes(doc, states)
+    events[0]["sessions_behind"] = 1
+    with pytest.raises(ValueError):
+        changes_text(events)
