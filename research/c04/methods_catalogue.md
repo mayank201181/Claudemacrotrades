@@ -6,7 +6,7 @@ The last column before risk estimates distinct, spaced opportunities over an ord
 
 |Status and space|What to compare|Alignment|Inputs and earliest relevant vintage|Expected independent opportunities|Principal false positive|
 |---|---|---|---|---:|---|
-|Run · PATH|Correlation of 20, 60, 120, 250 point paths|Any session ending at same relative origin|Own quotes. Broad US index archive from 1927, direct FX from 2003|20–180|Local trend repeated across shifted windows|
+|Run · PATH|Correlation of 20, 60, 120, 250 point paths|Any session ending at same relative origin|Own quotes. Clean SPX from 1962, direct FX from 2003|20–180|Local trend repeated across shifted windows|
 |Identity · PATH|Euclidean distance on the same centred, unit variance paths|Same four windows|Same as correlation|Same as above|Exactly the same ranking as correlation. Counting this as a second vote doubles evidence|
 |Run · PATH|Constrained dynamic time warping of the 60 point profile, compressed into 12 bins|End anchored, local timing slack|Same cash and FX histories|40–100|Extra flexibility finds noise and suppresses timing mistakes|
 |Idea · PATH|Time-warp the uncompressed 20, 120 and 250 point paths|Endpoints fixed|Same instrument histories|20–180|Selecting a band after seeing the path|
@@ -40,17 +40,17 @@ The last column before risk estimates distinct, spaced opportunities over an ord
 |Idea · SHOCK|War and supply disruption|Timestamp of first independently reported outage|Official physical supply record required, possible from 1970s|2–8|Retrospective choice of wars|
 |Run · DIVERGENCE|US stocks against EUR, GBP and AUD|Latest common completed session|Direct FX from 2003, SPX earlier|10–100|Calling a daily return an overnight move|
 |Run · DIVERGENCE|Same comparison adding KRW|Common session only|Direct KRW 24-hour bars, short rolling history from roughly 2024|0–5|Thin or shut local markets|
-|Run · DIVERGENCE|Dollar versus US long yield|Same published day|DXY from 1971, US10Y OHLC from 1993|20–120|Signs largely reflect general risk and duration shocks|
+|Run · DIVERGENCE|Dollar versus US long yield|Same published day|DXY usable from 1985, US10Y OHLC from 1993|20–120|Signs largely reflect general risk and duration shocks|
 |Idea · DIVERGENCE|US equity futures overnight versus contemporaneous FX|Synchronized intraday window|Verified long ES and 17:00 FX intraday panels required, joint start unverified|10–50|Different time zones and partial holidays|
 |Run · CORRELATION|20 and 60 day cross-asset correlation geometry|Common dates through cutoff|DXY, SPX, US10Y, Brent from July 2007 jointly|20–90|Shared windows and noisy off-diagonal estimates|
-|Run · VOLATILITY|Index option term slope and implied minus realised gap|US closes available locally|VIX from 1990, VIX3M from July 2006|20–100|Volatility persistence mistaken for return predictability|
+|Run · VOLATILITY|Index option term slope and implied minus realised gap|US closes available locally|Clean VIX from 1992, VIX3M from November 2007|20–100|Volatility persistence mistaken for return predictability|
 |Run · VOLATILITY|Joint rates and equity implied volatility|Latest completed releases|Same plus verified MOVE, blocked source. No valid joint start assumed|0–60|Ticker collision or launch backfill|
 |Run · POSITIONING|Seven-contract CFTC z vector|Release-lagged weekly states|Legacy futures from 2000 and 156 report weeks of warm-up|15–80|Shutdown catch-up and contract revisions|
 |Idea · POSITIONING|Crowded extremes with price disagreement|First release after a positioning turn|Same reports, about 2003 onward|5–30|Reusing a multi-week extreme|
 |Run · CURVE|Three components of US curve|Simultaneous Treasury quotes|Common 2/5/10Y from 1976|20–100|Look-ahead from full-sample PCA|
 |Run · CURVE|Japanese term structure|Publication-dated MOF nodes|Published history after March 2010 guard|5–45|Binding yield targets and publication lags|
 |Run · CURVE|German benchmark curve|Synchronous 2/5/10Y|No jointly verified close in initial audit|0|Euro AAA or a noon print is a different series|
-|Run · ENSEMBLE|Agreement of price shape and equity volatility structure|Simultaneous forecasts, recomputed inside walk-forward|VIX3M and own path from 2006 at earliest|10–70|Family dependence and fewer forecasts|
+|Run · ENSEMBLE|Agreement of price shape and equity volatility structure|Simultaneous forecasts, recomputed inside walk-forward|VIX3M and own path from 2007 at earliest|10–70|Family dependence and fewer forecasts|
 |Idea · ENSEMBLE|Similar minus dissimilar states|End of currently known feature vector|As for STATE, about 2000 onward|30–100|Extreme opposite states need not mean opposite returns|
 |Idea · ENSEMBLE|Random projection consensus over economic blocks|Publication clock of slowest component|As for MACRO, 2003 onward|10–45|Implicit search across projection seeds|
 
