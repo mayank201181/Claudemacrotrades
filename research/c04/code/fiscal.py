@@ -16,6 +16,11 @@ import numpy as np
 import pandas as pd
 import requests
 
+if __package__:
+    from .fred_refresh import checked_file, guard_receipt
+else:
+    from fred_refresh import checked_file, guard_receipt
+
 FRED = "https://fred.stlouisfed.org/"
 ALFRED = "https://alfred.stlouisfed.org/release/downloaddates?ff=txt&rid="
 MTS = "U.S. Department of the Treasury. Fiscal Service"
@@ -43,7 +48,7 @@ def _utc(cutoff):
 
 
 def _source(raw, code, stamp, fetch):
-    """Archival CSV, private indexed table or unmodified public staging file."""
+    """Publisher or staged exports. Retained indexed tables are replay-only."""
     url = URL[code]
     filename = code + (".csv" if code in META else ".txt")
     dest = raw / stamp.date().isoformat()
@@ -68,13 +73,15 @@ def _source(raw, code, stamp, fetch):
     info = json.loads(receipt.read_text()) if receipt.exists() else {}
     if info and info["url"] != url:
         raise ValueError("Direct source mismatch " + code)
+    guard_receipt(info, code, fetch=fetch, indexed=archive.is_file() and not staged.exists())
     if info.get("status") == "200":
         kind = "direct"
         if hashlib.sha256(path.read_bytes()).hexdigest() != info["sha256"]:
             raise ValueError("Direct source changed " + code)
     elif staged.is_file():
+        checked_file(staged, stamp)
         path, kind = staged, "staged"
-    elif archive.is_file():
+    elif not fetch and archive.is_file():
         path, kind = archive, "indexed"
         if code in META:
             url = FRED + "data/" + code
@@ -131,7 +138,8 @@ def _table(text, record):
 
 def _dates(text, record):
     code = record["code"]
-    if ("Release: " + CALENDAR[code]) not in text or "Release Dates:" not in text:
+    heading = r"(?m)^\s*Release:\s*" + re.escape(CALENDAR[code]) + r"\s*$"
+    if not re.search(heading, text) or "Release Dates:" not in text:
         raise ValueError("Unexpected ALFRED release table " + code)
     dates = pd.DatetimeIndex(re.findall(r"(?m)^\s*(\d{4}-\d{2}-\d{2})\s*$",
                                        text.split("Release Dates:")[-1]))
@@ -264,11 +272,28 @@ def notes(target, cutoff, output):
     src = pd.read_csv(target / "sources_fiscal.csv").set_index("code").fillna("")
     m = pd.read_csv(target / "fiscal_vintages.csv", parse_dates=["date", "release_date"])
     a = pd.read_csv(target / "fiscal_fy.csv", parse_dates=["date", "fiscal_year_end"])
+    for field in ("mts_source_updated_utc", "gdp_source_updated_utc"):
+        m[field] = m[field].fillna("")
     last, fy = m.iloc[-1], a.iloc[-1]
+    update = (f"the latest monthly balance carries the FRED update {last.mts_source_updated_utc}."
+              if last.mts_source_updated_utc else "the monthly balance has no published update time in the CSV.")
+    denominator = (f"The denominator comes from the GDP snapshot updated {last.gdp_source_updated_utc}."
+                   if last.gdp_source_updated_utc else "The GDP CSV omits its update time.")
     trans = a.loc[a.fiscal_year_end.dt.month.diff() > 0, "fiscal_year_end"].iloc[0].year - 1
     oldest = m.loc[m.release_basis.str.contains("ALFRED")].iloc[0]
     n_assumed = m.release_basis.str.contains("assumed").sum()
     missing = len(pd.date_range(m.date.min(), m.date.max(), freq="MS")) - len(m)
+    if src.capture.eq("indexed").all() and pd.to_numeric(src.direct_status, errors="coerce").eq(503).all():
+        acquisition = ("The direct CSV and ALFRED text requests returned HTTP 503 in this capture. "
+                       "Complete indexed public tables supplied the values and calendars. "
+                       "The adapter checks series identities, units, endpoints, continuity and the "
+                       "monthly fiscal identity. It records source hashes and update times outside the repository.")
+    else:
+        counts = src.capture.value_counts().sort_index()
+        acquisition = ("FRED and ALFRED supplied " + ", ".join(f"{v} {k}" for k, v in counts.items())
+                       + " inputs. The adapter checks series identifiers, dates, continuity and the monthly "
+                       "fiscal identity. The private archive records hashes and available update times. "
+                       "Graph CSV files omit source timestamps and units. The units follow the named series.")
     text = f"""# US federal deficit relative to nominal GDP
 
 A positive ratio denotes a deficit. Values are percentages of GDP. Changes are percentage points. These are **revised descriptive histories**. The reference dates printed on charts cannot stand in for vintage estimates.
@@ -278,7 +303,7 @@ A positive ratio denotes a deficit. Values are percentages of GDP. Changes are p
 |Treasury, rolling 12 months|{m.date.min():%Y-%m}|{last.date:%Y-%m}|{len(m)}|{last.close:.3f}%|
 |OMB, fiscal years|FY{a.date.min().year}|FY{fy.date.year}|{len(a)}|{fy.close:.3f}%|
 
-At the {_utc(cutoff).isoformat()} cutoff, the latest monthly balance carries the FRED update {last.mts_source_updated_utc or 'time unavailable'}. Its trailing deficit is ${last.deficit_r12_usd_bn:,.2f} billion against ${last.gdp_4q_usd_bn:,.2f} billion of nominal GDP through {last.gdp_quarter_end}. The denominator comes from the GDP snapshot updated {last.gdp_source_updated_utc or 'time unavailable'}. GDP can lag the monthly numerator.
+At the {_utc(cutoff).isoformat()} cutoff, {update} Its trailing deficit is ${last.deficit_r12_usd_bn:,.2f} billion against ${last.gdp_4q_usd_bn:,.2f} billion of nominal GDP through {last.gdp_quarter_end}. {denominator} GDP can lag the monthly numerator.
 
 ## Construction and timing
 
@@ -290,7 +315,7 @@ At the {_utc(cutoff).isoformat()} cutoff, the latest monthly balance carries the
 
 ## Public inputs
 
-The direct CSV and ALFRED text requests returned HTTP 503 in this capture. Complete indexed public tables supplied the values and calendars. The adapter checks series identities, units, endpoints, continuity and the monthly fiscal identity. It records source hashes and update times outside the repository. To refresh, use the public downloads below, naming FRED files by series code with a CSV extension and ALFRED calendars by release code with a TXT extension. Keep them in the private history staging folder. An unchanged private capture remains an old reading.
+{acquisition} To refresh, use the public downloads below, naming FRED files by series code with a CSV extension and ALFRED calendars by release code with a TXT extension. Keep them in the private history staging folder. An unchanged private capture remains an old reading.
 
 |Input|Reference span|Rows|Table|Refresh|
 |---|---|---:|---|---|

@@ -13,6 +13,11 @@ import numpy as np
 import pandas as pd
 import requests
 
+if __package__:
+    from .fred_refresh import checked_file, guard_receipt
+else:
+    from fred_refresh import checked_file, guard_receipt
+
 FRED = "https://fred.stlouisfed.org/"
 H15 = "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H15&filetype=zip"
 EFFR_NOTE = "https://www.federalreserve.gov/releases/h15/"
@@ -72,13 +77,17 @@ def _input(raw, code, stamp, fetch):
     info = json.loads(receipt.read_text()) if receipt.exists() else {}
     if info and info["url"] != direct:
         raise ValueError("Capture URL mismatch " + code)
+    guard_receipt(info, code, fetch=fetch,
+                  indexed=code != "H15" and index.is_file() and not staged.exists())
     if info.get("status") == "200":
         path, source, kind = local, direct, "direct"
         if sha256(path.read_bytes()).hexdigest() != info["sha256"]:
             raise ValueError("Capture hash mismatch " + code)
-    elif staged.exists():
+    elif staged.is_file():
+        if code != "H15":
+            checked_file(staged, stamp)
         path, source, kind = staged, direct, "staged"
-    elif code != "H15" and index.exists():
+    elif not fetch and code != "H15" and index.is_file():
         path, source, kind = index, FRED + "data/" + code, "indexed"
     else:
         raise FileNotFoundError(f"Require {name} from {direct}")
@@ -242,6 +251,12 @@ def notes(target, cutoff, output):
     now = _clock(cutoff)
     cp20 = cov.set_index("asset").loc["AA_CP_BILL_3M", "date_minus_20"]
     repo20 = cov.set_index("asset").loc["SOFR_IORB", "date_minus_20"]
+    fred = src.loc[list(CODES)]
+    if fred.capture.eq("indexed").all() and pd.to_numeric(fred.direct_status, errors="coerce").eq(503).all():
+        acquisition = "The four indexed FRED tables supplied the inputs after direct CSV requests returned HTTP 503."
+    else:
+        counts = fred.capture.value_counts().sort_index()
+        acquisition = "FRED capture used " + ", ".join(f"{v} {k}" for k, v in counts.items()) + " inputs."
     text = f"""# US money-market spreads
 
 **{now.isoformat()} cutoff.** Positive means the first leg exceeds the second. Dates are reference dates of the latest shared observations. The C04 calculations below are derived measures, with the daily source levels kept outside the repository.
@@ -273,7 +288,7 @@ Changes use the previous 1, 5 and 20 shared observations in basis points. Ranks 
     text += f"""
 ## Sources
 
-The Board’s [H.15 release and rate conventions]({EFFR_NOTE}), [commercial paper calculations](https://www.federalreserve.gov/releases/cp/about.htm) and [reserve balances](https://www.federalreserve.gov/monetarypolicy/reserve-balances.htm) describe the components. The private input ledger holds source hashes, retrieval status and update times. The four indexed FRED tables supplied the inputs after direct CSV requests returned HTTP 503. H.15 data use effective federal funds, 90-day AA financial paper and three-month secondary-market bills.
+The Board’s [H.15 release and rate conventions]({EFFR_NOTE}), [commercial paper calculations](https://www.federalreserve.gov/releases/cp/about.htm) and [reserve balances](https://www.federalreserve.gov/monetarypolicy/reserve-balances.htm) describe the components. The private input ledger holds source hashes, retrieval status and update times. {acquisition} H.15 data use effective federal funds, 90-day AA financial paper and three-month secondary-market bills.
 
 |Input|Capture|Latest source date|Latest update UTC if supplied|
 |---|---|---|---|

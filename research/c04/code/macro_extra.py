@@ -20,6 +20,10 @@ import numpy as np
 import pandas as pd
 import requests
 
+if __package__:
+    from .fred_refresh import checked_file, guard_receipt
+else:
+    from fred_refresh import checked_file, guard_receipt
 
 FRED = "https://fred.stlouisfed.org/"
 H15 = "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H15&filetype=zip"
@@ -57,7 +61,7 @@ def _clock(cutoff):
 
 
 def _read_fred(work, code, stamp, fetch):
-    """Use the direct FRED CSV, an official staged CSV, or a complete public table.
+    """Use direct or staged FRED CSV. Retained indexed tables are replay-only.
 
     Indexed tables must contain the exact FRED headers and full date range.
     Validate all reference months, including the BLS missing month.
@@ -86,17 +90,20 @@ def _read_fred(work, code, stamp, fetch):
     info = json.loads(receipt.read_text()) if receipt.exists() else {}
     if info and info["request"] != direct:
         raise ValueError("Unexpected FRED source " + code)
+    guard_receipt(info, code, fetch=fetch, indexed=index.is_file() and not stage.exists())
     updated = ""
-    if info.get("status") == "200" or stage.exists():
+    if info.get("status") == "200" or stage.is_file():
         mode = "direct" if info.get("status") == "200" else "staged"
         path = file if mode == "direct" else stage
+        if mode == "staged":
+            checked_file(stage, stamp)
         payload = path.read_bytes()
         if mode == "direct" and info["sha256"] != sha256(payload).hexdigest():
             raise ValueError("FRED CSV digest mismatch")
         frame = pd.read_csv(BytesIO(payload), dtype=str)
         if list(frame) not in (["observation_date", code], ["DATE", code]):
             raise ValueError("Unexpected CSV columns " + code)
-    elif index.exists():
+    elif not fetch and index.is_file():
         mode = "indexed public FRED table"
         payload = index.read_bytes()
         text = payload.decode("utf-8")
@@ -124,7 +131,8 @@ def _read_fred(work, code, stamp, fetch):
     s = pd.Series(pd.to_numeric(frame[code].replace(".", np.nan)).values, index=dates, name=code)
     if not np.isfinite(s.dropna()).all() or (code == CPI and s.dropna().le(0).any()):
         raise ValueError("Invalid observation " + code)
-    record = dict(code=code, source=table, method=mode, updated_utc=updated,
+    record = dict(code=code, source=table if mode.startswith("indexed") else direct,
+                  method=mode, updated_utc=updated,
                   sha256=sha256(payload).hexdigest(), direct=direct,
                   direct_status=info.get("status", ""), stage_as=code + ".csv")
     return (s if code == CPI else 100 * s), record
@@ -237,15 +245,19 @@ def _link(*series):
 
 
 def _check_cpi(work, latest, yoy, stamp):
-    """C01's separate dated CPI ledger contains the six-month change in inflation."""
-    events = work / "a" / "macro" / "inflation.csv"
+    """Only dated BLS releases may supply the clock for the BLS comparison."""
+    events = work / "core" / "macro" / "inflation.csv"
+    if not events.is_file():
+        events = work / "a" / "macro" / "inflation.csv"  # earlier private captures
     if not events.is_file():
         return ""
     d = pd.read_csv(events, parse_dates=["reference"])
     d = d[pd.to_datetime(d.available_utc, utc=True) <= stamp]
     if not len(d):
         return ""
-    d = d.loc[d.reference == latest]
+    # The ledger can extend beyond the pinned BLS history using OECD first
+    # editions. Those values and publication bounds do not date the BLS print.
+    d = d.loc[d.reference.eq(latest) & d.source.str.startswith("BLS NSA CPI-U", na=False)]
     if d.empty:
         return ""
     ref = d.iloc[-1]
