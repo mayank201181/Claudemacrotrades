@@ -1,0 +1,96 @@
+"""Text digest of the 4-hour frame and the Trend statistics for the Takeaways inputs (15 Dec 2026, same-facts rule).
+
+One writer: the hourly Technicals 4H job writes h4_digest.txt next to h4.json on technicals-h4-data. The desk pack
+(Fable, Opus) and the input bundle (Gemini Carbon, Neon, Pipeline Neon) print it as it is and judge its age from the
+"built" stamp at read time. Price free: strengths, counts, states, percentiles and % distances only.
+
+Run: python -m technicals.h4_digest --h4 out/h4.json --out out   (fetches trend-data/labels.json)
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import urllib.request
+from pathlib import Path
+
+LABELS = "https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/trend-data/labels.json"
+LIMIT = 9_000
+SIGN = {1: "+", -1: "-", 0: "0", None: "."}
+
+
+def _n(v, fmt="+.0f"):
+    return "." if v is None else format(v, fmt)
+
+
+def h4_line(aid, r):
+    c, t = r.get("confluence") or {}, r.get("trend") or {}
+    trend = (f"{SIGN.get(t.get('p'))}/{SIGN.get(t.get('s'))}{t.get('s_bars', '.')}"
+             f"{'!' if t.get('flipped') else ''}{'^' if t.get('turned') else ''}") if t else "."
+    return (f"{aid} {_n(c.get('strength'))} {c.get('bull_raw', '.')}/{c.get('bear_raw', '.')} "
+            f"{c.get('fresh_s1', '.')}/{c.get('fresh_s5', '.')} {trend}")
+
+
+def stats_line(r):
+    s = r.get("stats")
+    if not s:
+        return None
+    u = s["unit"]
+    head = f"{r['asset']} {r.get('last_date', '.')} att {s.get('attention', '.')}"
+    if s["kind"] == "counter":
+        eps = s["episodes"]
+        at = (f"{s['realigned']}/{eps} realigned, {s['flipped']} flipped first" if eps else "no past episode this deep")
+        held = f"; held 30 {s['held']}/{s['held_n']}" if s.get("held_n") else ""
+        return (f"{head} COUNTER close vs MA20 {_n(s['close_vs_ma20'], '+.2f')}{u} p{s['pct']} "
+                f"(P95 {s['p95']}{u}); at this depth {at}{held}")
+    mx = f", max {s['max']}{u}" if s.get("max") is not None else ""
+    return (f"{head} ALIGNED {s['direction']} MA5-MA35 gap {s['gap']}{u} p{s['pct']} "
+            f"(P90 {s['p90']}{u}{mx}, n {s['n']})")
+
+
+def render(h4, labels):
+    built = str(h4.get("generated_utc", ""))[:16].replace("T", " ")
+    rows = h4.get("assets") or {}
+    cur = sorted((a for a, r in rows.items() if r.get("current")),
+                 key=lambda a: -abs((rows[a].get("confluence") or {}).get("strength") or 0))
+    out = [f"4H + TREND STATS built {built} UTC | descriptive context, not tested as a signal",
+           "A 4-HOUR FRAME (New York 17:00 grid, completed bars; same 23 studies as daily). Columns: asset strength(-100..+100,"
+           " bull-bear share of study states) bull/bear votes fresh flips last bar/last 5 bars "
+           "TL1 on 4h bars primary/short+bars (! short flipped on the last bar, ^ momentum turned). Sorted by |strength|."]
+    out += [h4_line(a, rows[a]) for a in cur]
+    stale = sorted(a for a, r in rows.items() if not r.get("current"))
+    if stale:
+        out.append("4H not current: " + ", ".join(stale))
+    lrows = sorted((r for r in (labels.get("rows") or []) if r.get("stats")),
+                   key=lambda r: -(r["stats"].get("attention") or 0))
+    out.append(f"B TREND STATISTICS (daily TL1 rows, labels run {labels.get('run_date', '.')}; date = the asset's own bar). "
+               "COUNTER = short trend against the primary: how far from MA20 and how past episodes this deep ended. "
+               "ALIGNED = how stretched the MA5-MA35 gap is vs the asset's own aligned history. Sorted by attention.")
+    out += [x for x in (stats_line(r) for r in lrows) if x]
+    text = "\n".join(out) + "\n"
+    while len(text.encode()) >= LIMIT and len(out) > 4:  # trim the quietest 4H rows first, never the header
+        cut = max(i for i, x in enumerate(out) if i > 1 and i < 2 + len(cur))
+        out.pop(cut)
+        cur.pop()
+        text = "\n".join(out) + "\n"
+    return text
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--h4", default="out/h4.json")
+    ap.add_argument("--out", default="out")
+    a = ap.parse_args(argv)
+    h4 = json.loads(Path(a.h4).read_text())
+    try:
+        with urllib.request.urlopen(urllib.request.Request(LABELS, headers={"User-Agent": "Mozilla/5.0"}), timeout=40) as r:
+            labels = json.loads(r.read())
+    except Exception as e:  # noqa: BLE001  the 4H block must still publish
+        labels = {"rows": [], "run_date": f"unavailable ({type(e).__name__})"}
+    text = render(h4, labels)
+    Path(a.out, "h4_digest.txt").write_text(text, encoding="utf-8")
+    print(f"h4_digest: {len(text.encode())} bytes, {text.count(chr(10))} lines")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

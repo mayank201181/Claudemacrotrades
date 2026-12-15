@@ -330,6 +330,23 @@ def ta_summary(today):
     return [head, "\n".join(out_lines)]
 
 
+def h4_digest(today=None, now=None):
+    """4H frame + Trend statistics digest (15 Dec 2026, same-facts rule), inlined whole (~9 KB). Its age comes from
+    its own "built" stamp at bundle time; the hourly job keeps it within the hour on trading days."""
+    txt = get_text("technicals-h4-data/h4_digest.txt").rstrip()
+    m = re.search(r"built (\d{4}-\d\d-\d\d \d\d:\d\d) UTC", txt)
+    now = now or dt.datetime.now(dt.timezone.utc)
+    if m:
+        built = dt.datetime.strptime(m.group(1), "%Y-%m-%d %H:%M").replace(tzinfo=dt.timezone.utc)
+        hours = (now - built).total_seconds() / 3600
+        state = f"built {m.group(1)} UTC, {hours:.1f} h before this bundle ({'CURRENT' if hours <= 3 else 'STALE: 4H rows are old'})"
+    else:
+        state = "no build stamp (STALE)"
+    head = (f"### 2i 4-HOUR FRAME + TREND STATISTICS (Technicals 4H job; Trend statistics from the Trend labels job) "
+            f"{state}. Block B lines carry each asset's own daily bar date. Descriptive context, not tested as a signal.")
+    return [head, txt]
+
+
 def deskpack():
     path = os.path.join(HERE, "..", "deskpack", "deskpack.py")
     spec = importlib.util.spec_from_file_location("deskpack", path)
@@ -349,6 +366,10 @@ def deskpack():
         if ln.startswith("T TA SUMMARY"):  # printed whole as section 2h of this bundle
             skip = True
             lines.append("T TA SUMMARY: see section 2h of this bundle (the whole file, not only the changes)")
+            continue
+        if ln.startswith("T2 4-HOUR"):  # printed whole as section 2i of this bundle
+            skip = True
+            lines.append("T2 4-HOUR FRAME + TREND STATISTICS: see section 2i of this bundle")
             continue
         if skip and ln[:2] in ("3 ", "4 ", "A ", "R "):
             skip = False
@@ -396,7 +417,7 @@ def build(root, now):
     today = now.date()
     status = {}
     out += ["", "## 2 DASHBOARD TABS (public data branches; Gemini cannot reach them directly)"]
-    for fn in (trend, technicals, vol, hybrid, laggards, ta_summary):
+    for fn in (trend, technicals, vol, hybrid, laggards, ta_summary, h4_digest):
         lines, st = run_section(fn, today)
         status[fn.__name__] = st
         out += lines + [""]

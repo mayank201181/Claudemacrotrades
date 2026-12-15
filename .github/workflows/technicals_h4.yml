@@ -7,7 +7,7 @@ on:
     - cron: '12 * * * 0-5'
   push:
     branches: [main]
-    paths: ['technicals/h4.py', '.github/workflows/technicals_h4.yml']
+    paths: ['technicals/h4.py', 'technicals/h4_digest.py', '.github/workflows/technicals_h4.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -35,9 +35,11 @@ jobs:
       - name: Install and test
         run: |
           python -m pip install -q pytest -r hybrid/requirements.txt -r technicals/requirements.txt
-          python -m pytest -q tests/technicals/test_h4.py
+          python -m pytest -q tests/technicals/test_h4.py tests/technicals/test_h4_digest.py
       - name: Build
         run: python -m technicals.h4 --out out
+      - name: Digest for the Takeaways inputs (4H + Trend statistics; desk pack T2, input bundle 2i)
+        run: python -m technicals.h4_digest --h4 out/h4.json --out out
       - name: Check price-free
         run: |
           python - <<'EOF'
@@ -61,6 +63,6 @@ jobs:
           cd out
           mkdir -p site && echo '{"git":{"deploymentEnabled":false}}' > site/vercel.json
           git init -q -b technicals-h4-data
-          git add -- h4.json site/vercel.json
+          git add -- h4.json h4_digest.txt site/vercel.json
           git -c user.name='technicals-h4 bot' -c user.email='actions@users.noreply.github.com' commit -q -m "Technicals 4H $(date -u +%FT%TZ)"
           git push -q --force "https://x-access-token:${PUBLISH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/technicals-h4-data

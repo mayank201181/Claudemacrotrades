@@ -137,3 +137,17 @@ if __name__ == "__main__":
     test_frozen_trend_job()
     test_failure_isolated()
     print("ok")
+
+
+def test_h4_digest_age_at_bundle_time():
+    txt = "4H + TREND STATS built 2026-12-15 22:12 UTC | x\nA 4-HOUR FRAME\nEURUSD -100 0/15 2/7 -/-66\n"
+    old = bundle.get_text
+    bundle.get_text = lambda path, timeout=60: txt
+    try:
+        now = dt.datetime(2026, 12, 15, 22, 46, tzinfo=dt.timezone.utc)
+        out = bundle.h4_digest(None, now)
+        assert out[0].startswith("### 2i 4-HOUR") and "(CURRENT)" in out[0] and "EURUSD -100" in out[1]
+        out = bundle.h4_digest(None, now + dt.timedelta(hours=10))
+        assert "STALE: 4H rows are old" in out[0]
+    finally:
+        bundle.get_text = old

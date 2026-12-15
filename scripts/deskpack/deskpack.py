@@ -200,6 +200,18 @@ def alt_data(today):
     return out, n_stale, head[2] if len(head) > 2 else "?"
 
 
+def h4_digest(now=None):
+    """4H frame + Trend statistics digest (15 Dec 2026). Age from its own "built" stamp at read time."""
+    txt = get("technicals-h4-data/h4_digest.txt", as_json=False)
+    m = re.search(r"built (\d{4}-\d\d-\d\d \d\d:\d\d) UTC", txt)
+    now = now or dt.datetime.now(dt.timezone.utc)
+    if not m:
+        return txt, "no build stamp (STALE)"
+    built = dt.datetime.strptime(m.group(1), "%Y-%m-%d %H:%M").replace(tzinfo=dt.timezone.utc)
+    hours = (now - built).total_seconds() / 3600
+    return txt, f"built {m.group(1)} UTC, {hours:.1f} h ago ({'CURRENT' if hours <= 3 else 'STALE: 4H rows are old'})"
+
+
 def main():
     today = sgt_today()
     index, body = [], []
@@ -225,6 +237,12 @@ def main():
         index.append(f"trend-data/ta_summary.txt: {tas_state}")
     except Exception as e:
         index.append(f"trend-data/ta_summary.txt: FAILED ({type(e).__name__})")
+    h4d = None
+    try:
+        h4d, h4_state = h4_digest()
+        index.append(f"technicals-h4-data/h4_digest.txt: {h4_state}")
+    except Exception as e:
+        index.append(f"technicals-h4-data/h4_digest.txt: FAILED ({type(e).__name__})")
     alt = None
     try:
         alt, alt_stale, alt_head = alt_data(today)
@@ -268,6 +286,14 @@ def main():
             open("/tmp/mt/ta_summary.txt", "w").write(tas)
         except Exception:
             pass
+    else:
+        print("unavailable this run")
+    print()
+    print("T2 4-HOUR FRAME + TREND STATISTICS (Technicals 4H job, hourly; same file in the input bundle 2i for the Gemini three;")
+    print("  descriptive context, not tested as a signal)")
+    if h4d:
+        print(f"State now: {h4_state}.")
+        print(h4d.rstrip())
     else:
         print("unavailable this run")
     print()
