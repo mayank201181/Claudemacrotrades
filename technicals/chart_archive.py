@@ -146,7 +146,7 @@ def print_windows(native, sessions):
 
 def retained_fingerprint(public, meta):
     card = json.loads((public / "indicator-assets" / (meta["id"] + ".json")).read_bytes())
-    key = [spec_hash(), meta["id"], meta["barType"], meta["daily"], meta["weekly"], meta["weeklySession"], card["rows"]]
+    key = [spec_hash(meta["id"]), meta["id"], meta["barType"], meta["daily"], meta["weekly"], meta["weeklySession"], card["rows"]]
     return digest(json_bytes(key))
 
 

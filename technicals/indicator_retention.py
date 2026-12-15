@@ -12,8 +12,8 @@ from .publish import encoded
 from .yield_feed import BONDS
 
 
-@lru_cache(maxsize=1)
-def spec_hash():
+@lru_cache(maxsize=16)
+def spec_hash(asset=None):
     # Snapshot values depend on the catalogue, kernel, smoothing, cleaning and weekly bars.
     directory = Path(__file__).parent
     digest = sha256()
@@ -23,6 +23,15 @@ def spec_hash():
     # The two A54 releases add swap-specific dispatch. The nine retained sovereign cards
     # and their matching A52 chart proofs use the identical pre-A54 kernel.
     # Any other change to any hashed file falls outside this exact set.
+    # Only the two German series have no close-only fallback. Their
+    # all-OHLC branch and the paired chart proof are unchanged by the
+    # per-week eligibility fix. Never reuse a mixed panel across this change.
+    # Neither the Treasury-spread ranking nor the BZ=F calendar affects German yields.
+    # The no-argument API identifies the original native-only kernel.
+    if asset in {None, "DE2Y", "DE10Y"} and fingerprint == (
+        "69e944fb8311c1e9a7822bfa31247381a46b497a88427c3dc4465d46de6cac2c"
+    ):
+        fingerprint = "2c57784fd285f5979e5f5dae9229ef4a919b823e674bb6a211b615da2446715a"
     if fingerprint in {
         "d1f110c2803a518de9cd50acb7f6d402fba28199e73ca87c53aadd9a2b5fb4ad",
         "06640ed13de53fffb2edc235456aec3086c0d164b186a9fb12e0b893c8f9c572",
@@ -78,7 +87,7 @@ def read_record(path, asset):
         }, "invalid private indicator record")
         checksum = record.pop("sha256")
         require(checksum == sha256(encoded(record)).hexdigest(), "damaged private indicator record")
-        require(type(record["schema"]) is int and record["schema"] == 1 and record["spec"] == spec_hash(),
+        require(type(record["schema"]) is int and record["schema"] == 1 and record["spec"] == spec_hash(asset),
                 "obsolete private indicator record")
         source = snapshot(record["as_of"], record["snapshot_utc"])
         meta = record["meta"]
@@ -125,7 +134,7 @@ def remember(private, as_of, utc, assets, cards):
         if previous is not None and (day(meta["daily"]) < day(previous["meta"]["daily"]) or
                 not earlier(snapshot(previous["as_of"], previous["snapshot_utc"]), current)):
             continue
-        value = dict(schema=1, spec=spec_hash(), as_of=as_of, snapshot_utc=utc, meta=meta, rows=cards[asset])
+        value = dict(schema=1, spec=spec_hash(asset), as_of=as_of, snapshot_utc=utc, meta=meta, rows=cards[asset])
         value["sha256"] = sha256(encoded(value)).hexdigest()
         directory.mkdir(parents=True, exist_ok=True)
         with NamedTemporaryFile(dir=directory, prefix=asset+"-", suffix=".tmp", delete=False) as stream:

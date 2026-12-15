@@ -11,6 +11,8 @@ on:
       - 'technicals/publish.py'
       - 'technicals/audit.py'
       - 'technicals/daily.py'
+      - 'technicals/release_clock.py'
+      - 'scripts/trendlabels/trendlabels.py'
       - 'technicals/data.py'
       - 'technicals/feeds.py'
       - 'technicals/fx_tail.py'
@@ -48,7 +50,9 @@ jobs:
   refresh:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    # Live dispatch can be nine minutes ahead of the delayed 17:15 NY
+    # quote window. Leave time for a bounded, targeted retry and full audit.
+    timeout-minutes: 40
     env:
       OPENBLAS_NUM_THREADS: 1
       MKL_NUM_THREADS: 1

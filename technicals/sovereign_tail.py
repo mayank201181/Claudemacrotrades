@@ -49,7 +49,7 @@ def _retained(root, symbol, now):
         return None
     meta = record["meta"]
     key = [
-        indicator_retention.spec_hash(),
+        indicator_retention.spec_hash(symbol),
         symbol,
         meta["barType"],
         meta["daily"],

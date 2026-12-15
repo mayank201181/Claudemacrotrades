@@ -85,3 +85,24 @@ def test_public_view_has_no_price_fields():
     assert all(k not in pub["rows"][0] for k in PRICE_FIELDS)
     assert "c" not in pub["rows"][0]["history"][0]
     assert "1.6123" not in txt and pub["reversals"][0]["line"].startswith("EURAUD:")
+
+
+def test_flat_primary_never_reported_as_down():
+    prev = dict(short=-1, primary=1, mom=0)
+    flat = dict(short=1, primary=0, mom=0)
+    assert tl.changes(prev, flat) == [
+        "short trend flipped up (primary trend flat)", "primary trend (MA20 vs MA100) is now flat"]
+    assert tl.changes(prev, dict(flat, primary=None)) == ["short trend flipped up (primary trend unavailable)"]
+    assert tl.changes(prev, dict(flat, primary=-1)) == [
+        "short trend flipped up (against the down primary trend)", "primary trend (MA20 vs MA100) flipped down"]
+
+
+def test_close_only_tail_never_rewrites_earlier_momentum():
+    observations = bars([1 + i / 1000 for i in range(180)], rng=0.02)
+    prefix = observations[:-30]
+    tail = [(d, c, None, None) for d, c, _, _ in observations[-30:]]
+    old, was_close_only = tl.compute(EQ, prefix)
+    new, close_only = tl.compute(EQ, prefix + tail)
+    assert not was_close_only and close_only
+    assert new[:len(old)] == old
+    assert new[-1]["hi5"] == max(c for _, c, _, _ in tail[-6:-1])
