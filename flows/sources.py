@@ -12,6 +12,8 @@ import numpy as np
 import pandas as pd
 import requests
 
+from . import diagnostics as diag
+
 ROOT = Path(__file__).parent
 AGENT = 'Macro-Desk-A68/1.0'
 GMO = 'https://forex-api.coin.z.com/public/v1/klines'
@@ -30,13 +32,20 @@ def robots(domain):
     rule = RobotFileParser()
     r = requests.get('https://' + domain + '/robots.txt', headers={'User-Agent': AGENT},
                      timeout=25, allow_redirects=False)
+    diag.record(domain, 'policy', r.status_code)
     if r.status_code in (404, 410):
         rule.parse([])
     elif r.status_code == 200 and '<html' not in r.text[:500].lower():
         rule.parse(r.text.splitlines())
     else:
-        raise PermissionError('Source policy unavailable')
+        raise Refused(r.status_code)
     return rule
+
+
+class Refused(PermissionError):
+    def __init__(self, status):
+        self.code = 'source_policy' if status == 200 else diag.safe_code(f'source_http_{status}')
+        super().__init__(self.code)
 
 
 def download(url):
@@ -46,10 +55,11 @@ def download(url):
         raise PermissionError('Not permitted')
     time.sleep(max(.6, rule.crawl_delay(AGENT) or 0))
     r = requests.get(url, headers={'User-Agent': AGENT}, timeout=45, allow_redirects=False)
+    diag.record(host, 'files', r.status_code)
     if r.status_code in (401, 403, 429, 451):
-        raise PermissionError('Source refused')
+        raise Refused(r.status_code)
     if r.status_code != 200:
-        raise RuntimeError('Unavailable')
+        raise diag.Fault(f'source_http_{r.status_code}')
     return r.content
 
 
