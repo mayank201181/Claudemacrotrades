@@ -2074,13 +2074,13 @@ a compliance view). Details in `docs/history.md`.
     (facts-check controls until Fri 18 Dec). NEXT: check the first 06:46 run Wed 16 Dec and Carbon's "Bundle:" admin line.
 
 83. **Highlight a third of every Takeaways section (15 Dec 2026; owner's ask, thread "Highlight key lines in every
-    Takeaways section").** On his phone only the 60s and themes were highlighted; the 15 Dec Fable NEW cards (P59 long
-    USDCAD, P58 EURGBP call spread) ran 25-30 plain lines, and six sections had no bold at all. R92 (both books, file
+    Takeaways section").** On his phone only the 60s and themes were highlighted; the 15 Dec Fable NEW cards ran 25-30
+    plain lines, and six sections had no bold at all. R92 (both books, file
     `supabase/rules/R92_highlight_a_third.sql`, body md5 34a52d3c...) put in force 15 Dec ~08:30 SGT by propose_rule +
     UPDATE, cardless: 25-40% of each section's words bold or coloured so reading only the highlights gives the gist;
     bold in text colour (colour key untouched); NEW cards order header, THESIS (bold), INVALIDATION, then mechanics in
     grey 13px; footer "Highlight: R92 n of m sections in band". Emphasis and line order only. Sample of the two 15 Dec
-    cards: project files `takeaways_format/r92_sample_15dec.html`. NEXT: check the Wed 16 Dec Fable and Opus editions
+    cards (private): project files `takeaways_format/r92_sample_15dec.html`. NEXT: check the Wed 16 Dec Fable and Opus editions
     (footer line, cards, Trades tab and tested lines still parse).
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
