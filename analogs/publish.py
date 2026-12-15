@@ -1,0 +1,214 @@
+"""The public boundary. Validate the complete directory before Git sees it."""
+from __future__ import annotations
+
+from base64 import b64decode
+from datetime import date
+from hashlib import sha256
+import json
+import math
+from pathlib import Path
+import re
+
+import numpy as np
+import pandas as pd
+
+from .paths import BASKET, HORIZONS, RISK
+
+
+SYMBOL = re.compile(r"[A-Z0-9_]{1,32}")
+CREDIT = frozenset(("USIG", "USHY", "BAA10Y", "BAA20Y", "BAA_AAA"))
+LIMIT = 20_000_000
+DISABLED = {"git": {"deploymentEnabled": False}}
+SCHEMA = 1
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def encode(data):
+    return (json.dumps(data, sort_keys=True, allow_nan=False, ensure_ascii=False,
+                       separators=(",", ":"))+"\n").encode()
+
+
+def build(now, universe, books, clocks, report, sections):
+    """Load the small index first. Phone clients then fetch one chart book at a time."""
+    files = {"site/vercel.json": encode(DISABLED)}
+    cutoff = now.tz_convert("UTC").isoformat()
+
+    def pack(name, obj):
+        body = encode(dict(id=name, schema=SCHEMA, cutoff=cutoff, data=obj))
+        files[name+".json"] = body
+        return sha256(body).hexdigest()
+
+    items = []
+    for row in universe:
+        sym = row["symbol"]
+        require(SYMBOL.fullmatch(sym), "Invalid symbol")
+        item = row.copy()
+        if sym in books:
+            item["rev"] = pack("assets/"+sym, books[sym])
+        items.append(item)
+    require(set(sections) == {"cases", "macro", "capex"}, "Unexpected section")
+    tabs = {s: dict(rev=pack(s, v), pages=len(v)) for s, v in sections.items()}
+    idx = dict(schema=SCHEMA, cutoff=cutoff, as_of=now.tz_convert("Asia/Singapore").date().isoformat(),
+               universe=items, clocks=clocks, sections=tabs, summary=report)
+    idx["build_id"] = sha256(encode(idx)).hexdigest()[:24]
+    files["index.json"] = encode(idx)
+    return files
+
+
+def dates(spec):
+    gaps = np.frombuffer(b64decode(spec["gaps"], validate=True), "u1")
+    x = np.stack((gaps >> 4, gaps & 15), axis=1).ravel()[:spec["count"]-1].astype(int)
+    require(len(x)+1 == spec["count"] and len(spec["breaks"]) == (x == 15).sum(), "Calendar length")
+    x[x == 15] = spec["breaks"]
+    require((x >= 1).all(), "Calendar must increase")
+    return np.datetime64(spec["start"], "D") + np.r_[0, np.cumsum(x)]
+
+
+def check_book(item, book):
+    sym = item["symbol"]
+    limited = sym in CREDIT
+    legs = list(BASKET) if sym == "BASKET" else ["SPX" if limited else sym]
+    require(book["legs"] == legs and item["projected"] == limited, "Unexpected public legs")
+    require(len(book["units"]) == len(legs) and set(book["units"]) <= {"bp", "%"}, "Invalid units")
+    require(set(book["groups"]) == set(item["windows"]), "Window mismatch")
+    ix = dates(book["dates"])
+    if limited:
+        require(book["units"] == ["%"] and book["kind"] is None and
+                0 <= (date.fromisoformat(item["last"])-ix[-1].item()).days <= 5, "SPX proxy mismatch")
+    else:
+        require(str(ix[-1]) == item["last"] and str(ix[0]) == item["first"]
+                and len(ix) == item["n"], "Tape mismatch")
+    t = len(ix)-1
+    bounds = {}
+    for key, trace in book["traces"].items():
+        i, past = int(key), trace["past"]
+        require(len(trace["legs"]) == len(legs), "Wrong number of displayed legs")
+        tail = None
+        for strip in trace["legs"]:
+            require(set(strip) == {"sigma", "step", "data", "moves"}, "Unexpected trace fields")
+            require(strip["sigma"] > 0 and strip["step"] > 0, "Scale must be positive")
+            y = np.frombuffer(b64decode(strip["data"], validate=True), "<i2")
+            require(len(y) > past and y[past] == 0, "Incorrect match alignment")
+            require(tail is None or tail == len(y)-past-1, "Inconsistent leg lengths")
+            tail = len(y)-past-1
+            scale = strip["sigma"]*strip["step"]
+            require(set(strip["moves"]) == {str(h) for h in HORIZONS if h <= tail}, "Missing continuation")
+            for h, move in strip["moves"].items():
+                require(abs(y[past+int(h)]*scale-move) <= scale*.501+1e-6, "Move and strip disagree")
+        require(past <= i and i+tail <= t and tail <= max(HORIZONS), "Path out of bounds")
+        require((np.diff(ix[i-past:i+tail+1]) <= np.timedelta64(14, "D")).all(), "Unmarked date break")
+        bounds[i] = (past, tail)
+    require(bounds[t][1] == 0, "Reference must stop at zero")
+    used = {t}
+    for key, group in book["groups"].items():
+        w = int(key)
+        require(0 < w <= bounds[t][0], "Reference too short")
+        for selections in group.values():
+            require(set(selections) == {"60", "120", "250"}, "Missing forward selector")
+            for minimum, choice in selections.items():
+                refs = choice["refs"]
+                require(len(refs) <= min(5, choice["n"]), "Too many matches")
+                for i, metric, length in refs:
+                    require(length >= int(minimum) and i+length < t-max(w, RISK), "Overlapping path")
+                    require(bounds[i][0] >= w and bounds[i][1] >= length, "Insufficient continuation")
+                    require((metric is None if limited else metric >= 0), "Unexpected distance")
+                    used.add(i)
+                if not limited:
+                    require(all(abs(i[0]-j[0]) >= 60 for k,i in enumerate(refs) for j in refs[k+1:]),
+                            "Matches too close")
+    require(used == set(bounds), "Unreferenced traces")
+
+
+def check_page(page):
+    require(2 <= len(page["lines"]) <= 8, "Missing comparison or unreadable legend")
+    for i, line in enumerate(page["lines"]):
+        x, y, zero = line["x"], line["y"], line["zero"]
+        start, end, through = (date.fromisoformat(line[k]) for k in ("start", "end", "through"))
+        require(len(x) == len(y) and 0 <= zero < len(x) and x[zero] == 0 and y[zero] is not None,
+                "Bad path origin")
+        require(start <= end <= through and all(a < b for a,b in zip(x, x[1:])), "Path order")
+        if "dates" in line:
+            stamps = [date.fromisoformat(d) if d is not None else None for d in line["dates"]]
+            observed = [d for d in stamps if d is not None]
+            require(len(stamps) == len(x) and (stamps[0], stamps[zero], stamps[-1]) == (start, end, through)
+                    and all(d is not None or v is None for d,v in zip(stamps, y))
+                    and all(a < b for a,b in zip(observed, observed[1:])), "Invalid inspection dates")
+        require(all(v is None or math.isfinite(v) for v in y), "Invalid chart value")
+        require((not i and end == through and x[-1] == 0) or
+                (i and end < through and x[-1] > 0), "Missing or spurious future")
+
+
+def verify(folder, previous=None):
+    """Fail closed on malformed output, a failed core refresh or a receding snapshot."""
+    folder = Path(folder)
+    files = {p.relative_to(folder).as_posix(): p for p in folder.rglob("*") if p.is_file()}
+    require(not any(p.is_symlink() for p in folder.rglob("*")), "Symlink in output")
+    require(sum(p.stat().st_size for p in files.values()) < LIMIT, "Publication exceeds budget")
+    idx = json.loads(files["index.json"].read_bytes())
+    version = idx.pop("build_id")
+    require(idx["schema"] == SCHEMA and version == sha256(encode(idx)).hexdigest()[:24], "Wrong index")
+    require(json.loads(files["site/vercel.json"].read_bytes()) == DISABLED, "Deployment guard missing")
+    allowed = {"index.json", "site/vercel.json"}
+    stamp = pd.Timestamp(idx["cutoff"])
+    require(stamp.tz_convert("Asia/Singapore").date().isoformat() == idx["as_of"], "SGT mismatch")
+
+    def get(key, rev):
+        name = key+".json"
+        allowed.add(name)
+        raw = files[name].read_bytes()
+        require(sha256(raw).hexdigest() == rev, "Mixed build")
+        obj = json.loads(raw)
+        require(obj["schema"] == SCHEMA and obj["cutoff"] == idx["cutoff"] and obj["id"] == key,
+                "Invalid envelope")
+        return obj["data"]
+
+    ready = {}
+    symbols = set()
+    for item in idx["universe"]:
+        sym = item["symbol"]
+        require(SYMBOL.fullmatch(sym) and sym not in symbols, "Bad or repeated symbol")
+        symbols.add(sym)
+        times = idx["clocks"][item["clock"]]
+        require(times[0] == [int(stamp.timestamp()), item["expected"]] and
+                all(a[0] < b[0] and a[1] < b[1] for a,b in zip(times, times[1:])), "Bad schedule")
+        require(item.get("last", "") <= item["expected"], f"{sym} future observation")
+        if "rev" not in item:
+            require(item.get("issue"), "Missing reason")
+            continue
+        check_book(item, get("assets/"+sym, item["rev"]))
+        ready[sym] = item["last"]
+
+    require(set(BASKET) | {"BASKET", "EURUSD", "GBPUSD", "USDJPY"} <= ready.keys(), "Core input missing")
+    require(len(ready) >= 150, "Widespread input outage")
+    for r in idx["universe"]:
+        if r["symbol"] in (*BASKET, "BASKET", "EURUSD", "GBPUSD", "USDJPY"):
+            lag = (date.fromisoformat(r["expected"])-date.fromisoformat(r["last"])).days
+            require(lag <= (0 if r["symbol"] == "SPX" else 7), "Core data too old")
+
+    require(set(idx["sections"]) == {"cases", "macro", "capex"}, "Missing view")
+    page_ids = {}
+    for kind, section in idx["sections"].items():
+        pages = get(kind, section["rev"])
+        require(len(pages) == section["pages"] > 0, "Missing chart pages")
+        for page in pages:
+            check_page(page)
+            require(page["id"] not in page_ids, "Repeated chart ID")
+            page_ids[page["id"]] = len(page["lines"])-1
+    report = idx["summary"]
+    require(report["as_of"] == ready["SPX"], "Summary date mismatch")
+    for snapshot in (report, report["archive"]):
+        require(sum(c["n"] for c in snapshot["cases"]) == snapshot["n"], "Case count mismatch")
+        for case in snapshot["cases"]:
+            require(sum(page_ids[i] for i in case["pages"]) == case["n"], "Missing scenario chart")
+    require(allowed == files.keys(), "Unexpected output files")
+    if previous is not None:
+        require(stamp > pd.Timestamp(previous["cutoff"]), "Would replace a newer edition")
+        old = {r["symbol"]: r["last"] for r in previous["universe"] if "rev" in r}
+        require(len(ready) >= .9*len(old), "Too many missing markets")
+        receding = sorted(s for s in old.keys() & ready.keys() if ready[s] < old[s])
+        require(not receding, "Receding session for "+", ".join(receding))
+    return version

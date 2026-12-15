@@ -1,0 +1,4 @@
+-r ../hybrid/requirements.txt
+-r ../technicals/requirements.txt
+numba==0.68.1
+pytest==9.2.0

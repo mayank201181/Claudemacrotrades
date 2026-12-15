@@ -24,14 +24,20 @@
   // through dash_share_all, which only calls the read functions it names (no owner list, no writes).
   // ?view=cftc (12 Dec 2026): the CFTC tab alone, name-gated like Vol and Hybrid (public CFTC data, no key needed).
   // ?view=scan&k=<key> (own key, 6 Dec 2026): "Technicals scan", the Technicals tab alone behind the same name + code gate.
-  const SHARE = ['countries', 'hybrid', 'vol', 'technicals', 'cftc', 'themes', 'grok', 'trades', 'all', 'scan'].includes(qs.get('view')) ? qs.get('view') : null;
+  // The bare Analogs link uses sign-in. A keyed link uses the full-dashboard gate
+  // and opens only this tab. The existing credential still grants dashboard access.
+  const analogLink = qs.get('view') === 'analogs';
+  const SHARE = analogLink && qs.has('k') ? 'analogs'
+    : ['countries', 'hybrid', 'vol', 'technicals', 'cftc', 'themes', 'grok', 'trades', 'all', 'scan'].includes(qs.get('view')) ? qs.get('view') : null;
   const shareKey = qs.get('k') || '';
   qs.delete('k');
   const ALL = SHARE === 'all';
   const SCAN = SHARE === 'scan';
+  const ANALOGS = SHARE === 'analogs';
+  let analogApproved = false;
   // History has no sharing mode. Never restore it implicitly, even on the full-dashboard link.
   const lastTab = store('tab');
-  const initialTab = qs.get('view') === 'history' ? 'history' : (lastTab === 'history' ? null : lastTab);
+  const initialTab = analogLink ? 'analogs' : qs.get('view') === 'history' ? 'history' : (lastTab === 'history' ? null : lastTab);
   const state = { tab: (ALL ? null : SCAN ? 'technicals' : SHARE) || initialTab || 'themes', model: store('model') || 'fable', sub: store('sub') || 'entered', tfilter: store('tfilter') || 'all', period: store('period') === 'ytd' ? 'ytd' : 'itd', asof: null, index: null, date: null, trades: {}, open: new Set() };
 
   // ---------- helpers ----------
@@ -52,6 +58,7 @@
     : { dash_index: 'dash_share_index', dash_digest: 'dash_share_digest', dash_feed_index: 'dash_share_feed_index', dash_feed: 'dash_share_feed' };
   let tradesDevice = '';
   const rpc = async (fn, args) => {
+    if (ANALOGS) throw new Error('No dashboard reads on this view');
     if (ALL) { const { data, error } = await sb.rpc('dash_share_all', { p_k: shareKey, p_device: tradesDevice, p_fn: fn, p_args: args || {} }); if (error) throw error; return data; }
     if (SHARE) { if (!SHARE_RPC[fn]) throw new Error('not shared'); fn = SHARE_RPC[fn]; args = { p_k: shareKey, ...(SHARE === 'trades' ? { p_device: tradesDevice } : {}), ...(args || {}) }; }
     const { data, error } = await sb.rpc(fn, args); if (error) throw error; return data;
@@ -178,7 +185,7 @@
   // Trades share link: name once, then an 8-character code that only the owner receives (by email and in his
   // visitor list). The server approves this device when the code matches; every later open is checked there.
   async function tradesGate() {
-    const ACC = ALL ? 'dash_all_access' : SCAN ? 'dash_scan_access' : 'dash_trades_access', UNL = ALL ? 'dash_all_unlock' : SCAN ? 'dash_scan_unlock' : 'dash_trades_unlock';
+    const ACC = ALL || ANALOGS ? 'dash_all_access' : SCAN ? 'dash_scan_access' : 'dash_trades_access', UNL = ALL || ANALOGS ? 'dash_all_unlock' : SCAN ? 'dash_scan_unlock' : 'dash_trades_unlock';
     tradesDevice = store('tradesDevice') || '';
     if (tradesDevice.length < 24) {
       tradesDevice = (window.crypto?.randomUUID ? crypto.randomUUID() + crypto.randomUUID() : `${Math.random()}${Math.random()}${Math.random()}`).replace(/[^0-9a-z]/gi, '').slice(0, 48);
@@ -226,15 +233,18 @@
     return true;
   }
   async function bootShare() {
-    if (['themes', 'grok', 'trades', 'all', 'scan'].includes(SHARE) && !shareKey) {
+    if (['themes', 'grok', 'trades', 'all', 'scan', 'analogs'].includes(SHARE) && !shareKey) {
       $('#login').hidden = true; $('#app').hidden = true;
       $('#codeForm').textContent = 'Reopen the original link to refresh this shared view.';
       $('#codeGate').hidden = false;
       return;
     }
-    $('#login').hidden = true; $('#app').hidden = false;
+    $('#login').hidden = true; $('#app').hidden = ANALOGS;
     if (SCAN) { document.title = 'Technicals scan'; document.querySelectorAll('.login-card h1, .brand').forEach((h) => (h.textContent = 'Technicals scan')); }
-    if (SHARE === 'trades' || ALL || SCAN) { if (!(await tradesGate())) return; } else await nameGate();
+    if (SHARE === 'trades' || ALL || SCAN || ANALOGS) {
+      if (!(await tradesGate())) return;
+      analogApproved = ANALOGS;
+    } else await nameGate();
     // The scan link also logs each open in the visitor list under the Countries tab, like the name-gated links.
     if (SCAN) sb.rpc('dash_country_visit', { p_name: (store('visitorName') || 'Guest').slice(0, 42) + ' · Technicals scan', p_device: 'ts-' + tradesDevice.slice(0, 40) }).then(() => {}, () => {});
     document.body.classList.add('share');
@@ -332,9 +342,11 @@
   const bookHeading = bk => bk ? `book ${bk.updated || ''}${bk.ingested_at ? ' · synced ' + ago(bk.ingested_at) : ''}` : '';
 
   // ---------- chrome ----------
+  const canOpenAnalogs = () => ANALOGS ? analogApproved : (!SHARE || ALL) && !!state.index;
   function syncChrome() {
     document.querySelectorAll('#mainTabs button').forEach((b) => {
       if (b.dataset.tab === 'history') b.hidden = !!SHARE || !state.index;
+      if (b.dataset.tab === 'analogs') b.hidden = !canOpenAnalogs();
       b.classList.toggle('active', b.dataset.tab === state.tab);
     });
     document.querySelectorAll('#modelSeg button').forEach((b) => b.classList.toggle('active', b.dataset.model === state.model));
@@ -348,8 +360,15 @@
     if (state.tab !== 'trades') $('#freshness').textContent = bookHeading(state.index?.book?.[state.model]);
     const al = SHARE ? '' : digestAlert(state.index, Date.now());
     $('#alertBar').hidden = !al; $('#alertBar').textContent = al;
+    // This view has its own approval and exchange-specific freshness checks.
+    if (state.tab === 'analogs') {
+      $('#view-scores').hidden = !canOpenAnalogs();
+      $('#modelSeg').hidden = true;
+      $('#freshness').textContent = '';
+    }
   }
   document.querySelectorAll('#mainTabs button').forEach((b) => (b.onclick = () => {
+    if (ANALOGS || (b.dataset.tab === 'analogs' && !canOpenAnalogs())) return;
     if (b.dataset.tab === 'history' && SHARE) return;
     state.tab = b.dataset.tab;
     if (state.tab !== 'history') store('tab', state.tab);
@@ -405,6 +424,7 @@
 
   function render() {
     window.MacroDeskHistory?.unmount();
+    window.MacroDeskAnalogs?.unmount();
     if (state.tab !== 'countries') $('#visitorsBox').innerHTML = '';
     const ft = feedTab();
     if (ft) return renderFeed(ft);
@@ -425,6 +445,7 @@
     // Alternative data lives in altdata.js (public series from the alt-data branch, no database call).
     if (state.tab === 'altdata') return window.MacroDeskAlt.render($('#scoresBody'), { esc, store, active: () => state.tab === 'altdata' });
     if (state.tab === 'vol') return window.MacroDeskVol.render($('#scoresBody'), { esc, store, active: () => state.tab === 'vol' });
+    if (state.tab === 'analogs' && canOpenAnalogs()) return window.MacroDeskAnalogs.render($('#scoresBody'), { esc, store, active: () => state.tab === 'analogs' && canOpenAnalogs() });
     if (state.tab === 'hybrid') return window.MacroDeskHybrid.render($('#scoresBody'), { esc, store, active: () => state.tab === 'hybrid' });
     // Countries lives in countries.js (public official data from the countries-data branch, no database call).
     if (state.tab === 'countries') {
