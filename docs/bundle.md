@@ -11,8 +11,9 @@ same facts and differ only in macro and trading judgment. Step 2 of the input st
   branches (Trend TL1 labels and turn flags, Technicals signals that turned on the last bar, Vol, Hybrid, correlation
   shifts, Laggards, and the desk pack's Countries/Vol/Astra-reference sections), each with as-of and a STALE label when
   older than the previous weekday; 3 small Claude scans inline (study leads, papers radar, extremes scanner, odds,
-  GDELT, latest deep dive, Codex verified findings log `codex/findings_log.md`, reaction table
-  `reaction/reaction_table_latest.md` once a thread writes it).
+  GDELT, latest deep dive, Codex verified findings log `codex/findings_log.md`, Codex daily scan
+  `codex/daily/latest.json`, C03 reaction table `codex/c03/upcoming.json` + `codex/c03/reaction_table.csv`
+  (written by the "Move quant research to Codex" thread; project-file copies of research/dNN and research/c03)).
 - Not inlined (read by Drive title, listed in section 1): market pack, closes, Exa, Bloomberg, inbox, Slack, Asia
   sweep, macro sleeve, every Gemini Doc (GFEED, AI insights, GAID, macro scout, book state) and the email inputs.
 - A failed data-branch section prints its own FAILED line; the file still builds. Test: `python3 -I

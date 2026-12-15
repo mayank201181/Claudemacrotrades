@@ -67,7 +67,7 @@ def test_build():
     assert "Over 3M, STI fell 16%. [through 2026-12-11: STALE by 1 weekday]" in text
     assert "LEAD L1 test" in text
     assert "3c EXTREMES SCANNER" in text and "OLDER THAN 30 H, not inlined" in text and "old scan" not in text
-    assert "3h REACTION TABLE (how far markets move on each release): not found" in text
+    assert "3j REACTION TABLE: HOW FAR MARKETS MOVE ON EACH RELEASE (C03): not found" in text
     assert text.rstrip().endswith("END INPUT BUNDLE 20261215")
 
 

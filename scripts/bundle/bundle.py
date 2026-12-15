@@ -360,7 +360,9 @@ def build(root, now):
                                 ("gdelt/attention_latest.md", "3e GDELT MEDIA ATTENTION", 30),
                                 ("deep_dives/*/deep_dive_*.md", "3f LATEST DEEP DIVE", 100),
                                 ("codex/findings_log.md", "3g CODEX RESEARCH: VERIFIED FINDINGS LOG", 24 * 60),
-                                ("reaction/reaction_table_latest.md", "3h REACTION TABLE (how far markets move on each release)", 24 * 8)):
+                                ("codex/daily/latest.json", "3h CODEX DAILY SCAN (each item has n, caveat and as_of)", 30),
+                                ("codex/c03/upcoming.json", "3i REACTION TABLE: UPCOMING RELEASES (C03)", 24 * 8),
+                                ("codex/c03/reaction_table.csv", "3j REACTION TABLE: HOW FAR MARKETS MOVE ON EACH RELEASE (C03)", 24 * 8)):
         out += inline(root, pattern, title, now, age) + [""]
     failed = [k for k, v in status.items() if v != "ok"]
     out.insert(1, "Section 2 status: " + ("all ok" if not failed else "FAILED " + ", ".join(failed)))
