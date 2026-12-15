@@ -1,0 +1,113 @@
+panel,feature,block,field,unit,observation,reference,available_utc,median,percentile,width,weight,method
+FULL,ip,activity,Industrial output YoY,%,1.65938838577,2026-10-31,,1.87689424909,47.1482889734,2.65830617925,0.037037037037,"Federal Reserve revised production, two-month lag"
+FULL,us_cli,activity,"US CLI change, 3m",pts,0.14,2026-10-01,2026-12-01 00:00:00+00:00,0.06,56.0836501901,0.689399555226,0.037037037037,"OECD first edition, C01 clock"
+FULL,g7_cli,activity,"G7 CLI change, 3m",pts,0.17,2026-10-01,2026-12-01 00:00:00+00:00,0,60.2661596958,0.496664195701,0.037037037037,"OECD first edition, month-end bound"
+FULL,cpi,prices,CPI-U NSA YoY,%,3.67701050839,2026-11-30,2026-12-10 13:30:00+00:00,2.2769721942,82.5095057034,1.24589025328,0.0555555555556,"BLS NSA via FRED, earlier Shiller reconstruction. C01 release or one-month lag"
+FULL,delta_cpi,prices,"Change in CPI YoY, 6m",pp,-0.571663530776,2026-11-30,2026-12-10 13:30:00+00:00,0.145715799952,27.7566539924,1.14653401771,0.0555555555556,"C01 NSA release ledger where available, otherwise one-month lag"
+FULL,jobless,labour,Unemployment,%,4,2026-11-30,,5.1,18.8212927757,2.00148257969,0.111111111111,"BLS revised rate, one-month lag"
+FULL,fed,policy,Fed target upper bound,%,4.25,2026-12-10,,1,80.9885931559,1.66790214974,0.0555555555556,Last effective target. Reference is last change
+FULL,delta_fed,policy,"Fed change, 6m",pp,0.5,2026-12-10,,0,80.7984790875,0.185322461082,0.0555555555556,Rate in force vs six months before
+FULL,tips,rates,US 10Y TIPS yield,%,2.79,2026-12-11,,0.78,99.6197718631,1.16753150482,0.0555555555556,H.15 last daily observation
+FULL,slope,rates,US 10Y less 2Y,bp,14,2026-12-14,,110,18.6311787072,124.536693847,0.0555555555556,Same-date Treasury par yields
+FULL,paper,credit,AA financial CP less bill,bp,12,2026-12-11,,16,36.8821292776,12.6019273536,0.111111111111,H.15 last shared daily 90d vs 3m observation
+FULL,fiscal,fiscal,Federal deficit / GDP,%,6.57903586263,2026-11-30,2026-12-10 20:04:00+00:00,3.994280173,69.2015209125,3.35213361679,0.111111111111,"Revised trailing 12 months with Treasury release proxies, trailing 4q nominal GDP"
+FULL,cape,valuation,CAPE,x,38.371663036,2026-11-30,,26.3811363364,99.6197718631,4.66241930747,0.0555555555556,"Shiller, one-month lag. Current denominator can have fewer than 120 earnings"
+FULL,eps,valuation,Earnings YoY,%,25.6188735388,2026-09-30,,12.638993171,80.608365019,15.6257026461,0.0555555555556,"Shiller nominal earnings, interpolated historically, three-month lag"
+FULL,usd,external,"DXY change, 6m",%,6.18446115288,2026-12-14,,-0.324840246447,87.072243346,5.68071488188,0.0555555555556,Six calendar months to the close
+FULL,oil,external,"WTI change, 6m",%,3.0056774812,2026-12-14,,3.62510420246,47.5285171103,23.3733550186,0.0555555555556,Roll-adjusted continuous WTI over six months
+RANK,ip,activity,Industrial output YoY,%,1.65938838577,2026-10-31,,1.87689424909,47.1482889734,,0.037037037037,"Federal Reserve revised production, two-month lag"
+RANK,us_cli,activity,"US CLI change, 3m",pts,0.14,2026-10-01,2026-12-01 00:00:00+00:00,0.06,56.0836501901,,0.037037037037,"OECD first edition, C01 clock"
+RANK,g7_cli,activity,"G7 CLI change, 3m",pts,0.17,2026-10-01,2026-12-01 00:00:00+00:00,0,60.2661596958,,0.037037037037,"OECD first edition, month-end bound"
+RANK,cpi,prices,CPI-U NSA YoY,%,3.67701050839,2026-11-30,2026-12-10 13:30:00+00:00,2.2769721942,82.5095057034,,0.0555555555556,"BLS NSA via FRED, earlier Shiller reconstruction. C01 release or one-month lag"
+RANK,delta_cpi,prices,"Change in CPI YoY, 6m",pp,-0.571663530776,2026-11-30,2026-12-10 13:30:00+00:00,0.145715799952,27.7566539924,,0.0555555555556,"C01 NSA release ledger where available, otherwise one-month lag"
+RANK,jobless,labour,Unemployment,%,4,2026-11-30,,5.1,18.8212927757,,0.111111111111,"BLS revised rate, one-month lag"
+RANK,fed,policy,Fed target upper bound,%,4.25,2026-12-10,,1,80.9885931559,,0.0555555555556,Last effective target. Reference is last change
+RANK,delta_fed,policy,"Fed change, 6m",pp,0.5,2026-12-10,,0,80.7984790875,,0.0555555555556,Rate in force vs six months before
+RANK,tips,rates,US 10Y TIPS yield,%,2.79,2026-12-11,,0.78,99.6197718631,,0.0555555555556,H.15 last daily observation
+RANK,slope,rates,US 10Y less 2Y,bp,14,2026-12-14,,110,18.6311787072,,0.0555555555556,Same-date Treasury par yields
+RANK,paper,credit,AA financial CP less bill,bp,12,2026-12-11,,16,36.8821292776,,0.111111111111,H.15 last shared daily 90d vs 3m observation
+RANK,fiscal,fiscal,Federal deficit / GDP,%,6.57903586263,2026-11-30,2026-12-10 20:04:00+00:00,3.994280173,69.2015209125,,0.111111111111,"Revised trailing 12 months with Treasury release proxies, trailing 4q nominal GDP"
+RANK,cape,valuation,CAPE,x,38.371663036,2026-11-30,,26.3811363364,99.6197718631,,0.0555555555556,"Shiller, one-month lag. Current denominator can have fewer than 120 earnings"
+RANK,eps,valuation,Earnings YoY,%,25.6188735388,2026-09-30,,12.638993171,80.608365019,,0.0555555555556,"Shiller nominal earnings, interpolated historically, three-month lag"
+RANK,usd,external,"DXY change, 6m",%,6.18446115288,2026-12-14,,-0.324840246447,87.072243346,,0.0555555555556,Six calendar months to the close
+RANK,oil,external,"WTI change, 6m",%,3.0056774812,2026-12-14,,3.62510420246,47.5285171103,,0.0555555555556,Roll-adjusted continuous WTI over six months
+CORPORATE,ip,activity,Industrial output YoY,%,1.65938838577,2026-10-31,,1.87689424909,47.1482889734,2.65830617925,0.037037037037,"Federal Reserve revised production, two-month lag"
+CORPORATE,us_cli,activity,"US CLI change, 3m",pts,0.14,2026-10-01,2026-12-01 00:00:00+00:00,0.06,56.0836501901,0.689399555226,0.037037037037,"OECD first edition, C01 clock"
+CORPORATE,g7_cli,activity,"G7 CLI change, 3m",pts,0.17,2026-10-01,2026-12-01 00:00:00+00:00,0,60.2661596958,0.496664195701,0.037037037037,"OECD first edition, month-end bound"
+CORPORATE,cpi,prices,CPI-U NSA YoY,%,3.67701050839,2026-11-30,2026-12-10 13:30:00+00:00,2.2769721942,82.5095057034,1.24589025328,0.0555555555556,"BLS NSA via FRED, earlier Shiller reconstruction. C01 release or one-month lag"
+CORPORATE,delta_cpi,prices,"Change in CPI YoY, 6m",pp,-0.571663530776,2026-11-30,2026-12-10 13:30:00+00:00,0.145715799952,27.7566539924,1.14653401771,0.0555555555556,"C01 NSA release ledger where available, otherwise one-month lag"
+CORPORATE,jobless,labour,Unemployment,%,4,2026-11-30,,5.1,18.8212927757,2.00148257969,0.111111111111,"BLS revised rate, one-month lag"
+CORPORATE,fed,policy,Fed target upper bound,%,4.25,2026-12-10,,1,80.9885931559,1.66790214974,0.0555555555556,Last effective target. Reference is last change
+CORPORATE,delta_fed,policy,"Fed change, 6m",pp,0.5,2026-12-10,,0,80.7984790875,0.185322461082,0.0555555555556,Rate in force vs six months before
+CORPORATE,tips,rates,US 10Y TIPS yield,%,2.79,2026-12-11,,0.78,99.6197718631,1.16753150482,0.0555555555556,H.15 last daily observation
+CORPORATE,slope,rates,US 10Y less 2Y,bp,14,2026-12-14,,110,18.6311787072,124.536693847,0.0555555555556,Same-date Treasury par yields
+CORPORATE,paper,credit,AA financial CP less bill,bp,12,2026-12-11,,16,36.8821292776,12.6019273536,0.037037037037,H.15 last shared daily 90d vs 3m observation
+CORPORATE,gz,credit,GZ corporate spread,bp,108.4729713,2026-11-30,,188.021580972,3.80228136882,61.950562686,0.037037037037,"Federal Reserve monthly estimates, one-month lag, revised history"
+CORPORATE,ebp,credit,Excess bond premium,bp,-7.22947244909,2026-11-30,,-12.6446806873,57.4144486692,27.7406587863,0.037037037037,"Federal Reserve monthly estimates, one-month lag, revised history"
+CORPORATE,fiscal,fiscal,Federal deficit / GDP,%,6.57903586263,2026-11-30,2026-12-10 20:04:00+00:00,3.994280173,69.2015209125,3.35213361679,0.111111111111,"Revised trailing 12 months with Treasury release proxies, trailing 4q nominal GDP"
+CORPORATE,cape,valuation,CAPE,x,38.371663036,2026-11-30,,26.3811363364,99.6197718631,4.66241930747,0.0555555555556,"Shiller, one-month lag. Current denominator can have fewer than 120 earnings"
+CORPORATE,eps,valuation,Earnings YoY,%,25.6188735388,2026-09-30,,12.638993171,80.608365019,15.6257026461,0.0555555555556,"Shiller nominal earnings, interpolated historically, three-month lag"
+CORPORATE,usd,external,"DXY change, 6m",%,6.18446115288,2026-12-14,,-0.324840246447,87.072243346,5.68071488188,0.0555555555556,Six calendar months to the close
+CORPORATE,oil,external,"WTI change, 6m",%,3.0056774812,2026-12-14,,3.62510420246,47.5285171103,23.3733550186,0.0555555555556,Roll-adjusted continuous WTI over six months
+EX_VAL,ip,activity,Industrial output YoY,%,1.65938838577,2026-10-31,,1.87689424909,47.1482889734,2.65830617925,0.0416666666667,"Federal Reserve revised production, two-month lag"
+EX_VAL,us_cli,activity,"US CLI change, 3m",pts,0.14,2026-10-01,2026-12-01 00:00:00+00:00,0.06,56.0836501901,0.689399555226,0.0416666666667,"OECD first edition, C01 clock"
+EX_VAL,g7_cli,activity,"G7 CLI change, 3m",pts,0.17,2026-10-01,2026-12-01 00:00:00+00:00,0,60.2661596958,0.496664195701,0.0416666666667,"OECD first edition, month-end bound"
+EX_VAL,cpi,prices,CPI-U NSA YoY,%,3.67701050839,2026-11-30,2026-12-10 13:30:00+00:00,2.2769721942,82.5095057034,1.24589025328,0.0625,"BLS NSA via FRED, earlier Shiller reconstruction. C01 release or one-month lag"
+EX_VAL,delta_cpi,prices,"Change in CPI YoY, 6m",pp,-0.571663530776,2026-11-30,2026-12-10 13:30:00+00:00,0.145715799952,27.7566539924,1.14653401771,0.0625,"C01 NSA release ledger where available, otherwise one-month lag"
+EX_VAL,jobless,labour,Unemployment,%,4,2026-11-30,,5.1,18.8212927757,2.00148257969,0.125,"BLS revised rate, one-month lag"
+EX_VAL,fed,policy,Fed target upper bound,%,4.25,2026-12-10,,1,80.9885931559,1.66790214974,0.0625,Last effective target. Reference is last change
+EX_VAL,delta_fed,policy,"Fed change, 6m",pp,0.5,2026-12-10,,0,80.7984790875,0.185322461082,0.0625,Rate in force vs six months before
+EX_VAL,tips,rates,US 10Y TIPS yield,%,2.79,2026-12-11,,0.78,99.6197718631,1.16753150482,0.0625,H.15 last daily observation
+EX_VAL,slope,rates,US 10Y less 2Y,bp,14,2026-12-14,,110,18.6311787072,124.536693847,0.0625,Same-date Treasury par yields
+EX_VAL,paper,credit,AA financial CP less bill,bp,12,2026-12-11,,16,36.8821292776,12.6019273536,0.125,H.15 last shared daily 90d vs 3m observation
+EX_VAL,fiscal,fiscal,Federal deficit / GDP,%,6.57903586263,2026-11-30,2026-12-10 20:04:00+00:00,3.994280173,69.2015209125,3.35213361679,0.125,"Revised trailing 12 months with Treasury release proxies, trailing 4q nominal GDP"
+EX_VAL,usd,external,"DXY change, 6m",%,6.18446115288,2026-12-14,,-0.324840246447,87.072243346,5.68071488188,0.0625,Six calendar months to the close
+EX_VAL,oil,external,"WTI change, 6m",%,3.0056774812,2026-12-14,,3.62510420246,47.5285171103,23.3733550186,0.0625,Roll-adjusted continuous WTI over six months
+RELEASE,vintage_ip,activity,"US production change, 3m",%,0.961066980484,2026-09-01,2026-12-01 00:00:00+00:00,0.55497081619,65.7794676806,1.0674391924,0.047619047619,"OECD first edition, month-end bound"
+RELEASE,us_cli,activity,"US CLI change, 3m",pts,0.14,2026-10-01,2026-12-01 00:00:00+00:00,0.06,56.0836501901,0.689399555226,0.047619047619,"OECD first edition, C01 clock"
+RELEASE,g7_cli,activity,"G7 CLI change, 3m",pts,0.17,2026-10-01,2026-12-01 00:00:00+00:00,0,60.2661596958,0.496664195701,0.047619047619,"OECD first edition, month-end bound"
+RELEASE,vintage_cpi,prices,First-edition CPI YoY,%,3.73613543491,2026-09-01,2026-12-01 00:00:00+00:00,2.23367697595,83.2699619772,1.27147239504,0.0714285714286,"OECD first edition, month-end bound"
+RELEASE,vintage_delta,prices,"First-edition CPI change, 6m",pp,0.482596562902,2026-09-01,2026-12-01 00:00:00+00:00,0.105019335371,63.1178707224,1.215116911,0.0714285714286,Inside the same OECD edition
+RELEASE,vintage_unemp,labour,Jobless rate vs 12m low,pp,0,2026-10-01,2026-12-01 00:00:00+00:00,0.1,19.7718631179,0.22609340252,0.142857142857,"OECD first edition, month-end bound"
+RELEASE,fed,policy,Fed target upper bound,%,4.25,2026-12-10,,1,80.9885931559,1.66790214974,0.0714285714286,Last effective target. Reference is last change
+RELEASE,delta_fed,policy,"Fed change, 6m",pp,0.5,2026-12-10,,0,80.7984790875,0.185322461082,0.0714285714286,Rate in force vs six months before
+RELEASE,tips,rates,US 10Y TIPS yield,%,2.79,2026-12-11,,0.78,99.6197718631,1.16753150482,0.0714285714286,H.15 last daily observation
+RELEASE,slope,rates,US 10Y less 2Y,bp,14,2026-12-14,,110,18.6311787072,124.536693847,0.0714285714286,Same-date Treasury par yields
+RELEASE,paper,credit,AA financial CP less bill,bp,12,2026-12-11,,16,36.8821292776,12.6019273536,0.142857142857,H.15 last shared daily 90d vs 3m observation
+RELEASE,usd,external,"DXY change, 6m",%,6.18446115288,2026-12-14,,-0.324840246447,87.072243346,5.68071488188,0.0714285714286,Six calendar months to the close
+RELEASE,oil,external,"WTI change, 6m",%,3.0056774812,2026-12-14,,3.62510420246,47.5285171103,23.3733550186,0.0714285714286,Roll-adjusted continuous WTI over six months
+CYCLE,ip,activity,Industrial output YoY,%,1.65938838577,2026-10-31,,2.81072125385,37.2175980975,4.12463108325,0.166666666667,"Federal Reserve revised production, two-month lag"
+CYCLE,cpi,prices,CPI-U NSA YoY,%,3.67701050839,2026-11-30,2026-12-10 13:30:00+00:00,2.94951508665,65.3983353151,2.04663762627,0.0833333333333,"BLS NSA via FRED, earlier Shiller reconstruction. C01 release or one-month lag"
+CYCLE,delta_cpi,prices,"Change in CPI YoY, 6m",pp,-0.571663530776,2026-11-30,2026-12-10 13:30:00+00:00,0.0234774850918,26.0404280618,0.973077727602,0.0833333333333,"C01 NSA release ledger where available, otherwise one-month lag"
+CYCLE,jobless,labour,Unemployment,%,4,2026-11-30,,5.6,13.8525564804,1.77909562639,0.166666666667,"BLS revised rate, one-month lag"
+CYCLE,effr,policy,Effective funds,%,3.88,2026-10-01,2026-12-01 00:00:00+00:00,4.33,44.5303210464,3.1504818384,0.0833333333333,H.15 published monthly mean with one intervening month
+CYCLE,delta_effr,policy,"Funds rate change, 6m",pp,0.24,2026-10-01,,0.03,59.9286563615,0.793180133432,0.0833333333333,Six calendar months between lagged means
+CYCLE,real,rates,Long yield less CPI,pp,1.29298949161,2026-11-30,,2.09275787188,34.9583828775,1.9677500045,0.0833333333333,"Backward real-rate proxy, independently dated long rate less trailing inflation"
+CYCLE,front,rates,US 10Y less 3M,pp,1.08,2026-10-01,2026-12-01 00:00:00+00:00,1.35,41.1414982164,1.37138621201,0.0833333333333,"H.15 published monthly averages, lagged"
+CYCLE,cp_rank,credit,Paper premium vs prior 5y,pctile,23.3333333333,2026-11-30,,49.1666666667,28.0023781213,42.6241660489,0.166666666667,"CP less short government rate, past 60 months (at least 59 observed), current required"
+INDUSTRY,ip,activity,Industrial output YoY,%,1.65938838577,2026-10-31,,3.13938026,37.4064837905,5.65628895879,0.2,"Federal Reserve revised production, two-month lag"
+INDUSTRY,cpi,prices,CPI-U NSA YoY,%,3.67701050839,2026-11-30,2026-12-10 13:30:00+00:00,2.68456375839,68.2460515378,2.22557806058,0.1,"BLS NSA via FRED, earlier Shiller reconstruction. C01 release or one-month lag"
+INDUSTRY,delta_cpi,prices,"Change in CPI YoY, 6m",pp,-0.571663530776,2026-11-30,2026-12-10 13:30:00+00:00,-0.00843321421418,31.5876974231,1.20873855975,0.1,"C01 NSA release ledger where available, otherwise one-month lag"
+INDUSTRY,real,rates,Long yield less CPI,pp,1.29298949161,2026-11-30,,1.9300729927,39.650872818,2.25227722653,0.2,"Backward real-rate proxy, independently dated long rate less trailing inflation"
+INDUSTRY,cp_rank,credit,Paper premium vs prior 5y,pctile,23.3333333333,2026-11-30,,51.6666666667,29.3848711554,44.4773906597,0.2,"CP less short government rate, past 60 months (at least 59 observed), current required"
+INDUSTRY,cape,valuation,CAPE,x,38.371663036,2026-11-30,,17.6626462004,97.9218620116,8.55282436588,0.1,"Shiller, one-month lag. Current denominator can have fewer than 120 earnings"
+INDUSTRY,eps,valuation,Earnings YoY,%,25.6188735388,2026-09-30,,7.95598979305,85.2867830424,17.0569588469,0.1,"Shiller nominal earnings, interpolated historically, three-month lag"
+LONG,cpi,prices,CPI-U NSA YoY,%,3.67701050839,2026-11-30,2026-12-10 13:30:00+00:00,2.44648318043,67.3088149445,3.01431344497,0.166666666667,"BLS NSA via FRED, earlier Shiller reconstruction. C01 release or one-month lag"
+LONG,delta_cpi,prices,"Change in CPI YoY, 6m",pp,-0.571663530776,2026-11-30,2026-12-10 13:30:00+00:00,0.00664407680553,34.1506129597,1.91370790973,0.166666666667,"C01 NSA release ledger where available, otherwise one-month lag"
+LONG,real,rates,Long yield less CPI,pp,1.29298949161,2026-11-30,,2.06097605893,40.747227087,2.96507561575,0.333333333333,"Backward real-rate proxy, independently dated long rate less trailing inflation"
+LONG,cape,valuation,CAPE,x,38.371663036,2026-11-30,,16.6063196953,98.5405720957,6.92986431195,0.166666666667,"Shiller, one-month lag. Current denominator can have fewer than 120 earnings"
+LONG,eps,valuation,Earnings YoY,%,25.6188735388,2026-09-30,,6.28030539696,85.0554582604,18.6101076107,0.166666666667,"Shiller nominal earnings, interpolated historically, three-month lag"
+YIELDS,long,rates,Nominal long yield,%,4.97,2026-11-30,,3.81,73.8777717685,1.40845070423,0.5,"Shiller, changes of instrument, one-month lag"
+YIELDS,ey,valuation,Earnings yield,%,3.85320689418,2026-09-30,,6.64705882353,6.21957815035,2.40050821071,0.5,"Shiller matched-month earnings / price, both lagged three months"
+EARLY,cpi,prices,CPI-U NSA YoY,%,3.67701050839,2026-11-30,2026-12-10 13:30:00+00:00,1.19474313023,62.7494456763,3.01431344497,0.166666666667,"BLS NSA via FRED, earlier Shiller reconstruction. C01 release or one-month lag"
+EARLY,delta_cpi,prices,"Change in CPI YoY, 6m",pp,-0.571663530776,2026-11-30,2026-12-10 13:30:00+00:00,0.827560050569,39.689578714,1.91370790973,0.166666666667,"C01 NSA release ledger where available, otherwise one-month lag"
+EARLY,real,rates,Long yield less CPI,pp,1.29298949161,2026-11-30,,2.27843554443,45.4545454545,2.96507561575,0.333333333333,"Backward real-rate proxy, independently dated long rate less trailing inflation"
+EARLY,cape,valuation,CAPE,x,38.371663036,2026-11-30,,15.9587542061,100,6.92986431195,0.166666666667,"Shiller, one-month lag. Current denominator can have fewer than 120 earnings"
+EARLY,eps,valuation,Earnings YoY,%,25.6188735388,2026-09-30,,1.5,86.6962305987,18.6101076107,0.166666666667,"Shiller nominal earnings, interpolated historically, three-month lag"
+PRE_FEDFUNDS,ip,activity,Industrial output YoY,%,1.65938838577,2026-10-31,,6.62990562952,37.0786516854,5.65628895879,0.2,"Federal Reserve revised production, two-month lag"
+PRE_FEDFUNDS,cpi,prices,CPI-U NSA YoY,%,3.67701050839,2026-11-30,2026-12-10 13:30:00+00:00,1.44927536232,74.4382022472,2.22557806058,0.1,"BLS NSA via FRED, earlier Shiller reconstruction. C01 release or one-month lag"
+PRE_FEDFUNDS,delta_cpi,prices,"Change in CPI YoY, 6m",pp,-0.571663530776,2026-11-30,2026-12-10 13:30:00+00:00,-0.0243057566876,43.5393258427,1.20873855975,0.1,"C01 NSA release ledger where available, otherwise one-month lag"
+PRE_FEDFUNDS,real,rates,Long yield less CPI,pp,1.29298949161,2026-11-30,,1.21543531154,51.404494382,2.25227722653,0.2,"Backward real-rate proxy, independently dated long rate less trailing inflation"
+PRE_FEDFUNDS,cp_rank,credit,Paper premium vs prior 5y,pctile,23.3333333333,2026-11-30,,57.0833333333,31.7415730337,44.4773906597,0.2,"CP less short government rate, past 60 months (at least 59 observed), current required"
+PRE_FEDFUNDS,cape,valuation,CAPE,x,38.371663036,2026-11-30,,12.299212106,100,8.55282436588,0.1,"Shiller, one-month lag. Current denominator can have fewer than 120 earnings"
+PRE_FEDFUNDS,eps,valuation,Earnings YoY,%,25.6188735388,2026-09-30,,6.22244246262,79.4943820225,17.0569588469,0.1,"Shiller nominal earnings, interpolated historically, three-month lag"

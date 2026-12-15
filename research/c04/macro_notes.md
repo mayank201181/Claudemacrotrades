@@ -1,6 +1,6 @@
-# Macro information available at the forecast close
+# Macro release archive and clocks
 
-Inputs join backward on the UTC availability timestamp, including equality. Monthly reference dates are period starts. The table describes admissible release records, including warm-up and explicit missing events. It gives the first and last **availability dates**, which can differ from reference months. See [coverage](coverage.csv) for the broader universe.
+The release ledger joins backward on the UTC availability timestamp, including equality. [The current comparison](phase3/macro_state.md) also uses revised histories and last observed market yields on separate clocks. Monthly reference dates are period starts. The table describes admissible release records, including warm-up and explicit missing events. It gives the first and last **availability dates**, which can differ from reference months. See [daily coverage](phase1/wide/coverage.csv) and [monthly panels](phase3/panels.csv).
 
 | Tape | Definition | Events | Missing | First UTC | Last UTC |
 |---|---|---:|---:|---|---|

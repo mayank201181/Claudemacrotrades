@@ -4,7 +4,7 @@ Start with [the daily atlas](phase1/analogs_now.md), [six markets on the same da
 
 For every daily length from five sessions to three years, use the [expanded universe and chart books](phase1/wide/analogs_now.md). The [window lookup](code/read_windows.py) reads the compact selections locally.
 
-The [long-history release](phase2/history.md) adds the Shiller, Dow, BoE, NBER and gold comparisons. The [annual JST book](phase2/jst_world.md) uses separate total-return and rate conventions. The [event clock book](phase4/event_time.md) includes the interrupted presidency.
+The [long-history release](phase2/history.md) adds the Shiller, Dow, BoE, NBER and gold comparisons. The [annual JST book](phase2/jst_world.md) uses separate total-return and rate conventions. The [macro comparisons](phase3/macro_state.md) overlay the state variables as well as subsequent market paths. The [event clock book](phase4/event_time.md) includes the interrupted presidency.
 
 Each overlay compares the path up to the black endpoint with earlier paths and shows what actually followed them. No similarity calculation uses the subsequent move. The five histories can be correlated, and the closest match can still be distant. No predictive performance or trade recommendation is implied.
 
