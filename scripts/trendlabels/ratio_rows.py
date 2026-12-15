@@ -8,8 +8,8 @@ from __future__ import annotations
 
 import csv
 from dataclasses import dataclass
-from datetime import date, datetime, time, timedelta
-from io import StringIO
+from datetime import datetime, time
+from http.client import HTTPException
 import json
 from math import isclose, isfinite
 from urllib.parse import quote
@@ -21,6 +21,7 @@ import pandas as pd
 
 from history import europe_benchmarks
 from scripts.freshness import is_session, lag, prior_close
+from technicals.data import exchange_calendar
 
 from . import trendlabels as tl
 
@@ -73,8 +74,11 @@ SPECS = {
 # issue, unit and flags. A euro-area AAA curve cannot stand in for Germany.
 MOF_ROOT = "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/"
 YAHOO_ROOT = "https://query1.finance.yahoo.com/v8/finance/chart/"
-DAY = timedelta(days=1)
 TOKYO = ZoneInfo("Asia/Tokyo")
+
+
+class InvalidObservation(ValueError):
+    """A fixed, level-free explanation safe for the public error field."""
 
 
 def _download(url):
@@ -100,10 +104,10 @@ def _mof2(read):
     for path in ("historical/jgbcme_all.csv", "jgbcme.csv"):
         lines = read(MOF_ROOT + path).decode("cp932", errors="replace").splitlines()
         if not lines or "(Unit : %)" not in lines[0]:
-            raise ValueError("MOF unit")
+            raise InvalidObservation("MOF unit")
         rows = csv.DictReader(lines[1:])
         if not {"Date", "2Y", "10Y"} <= set(rows.fieldnames or []):
-            raise ValueError("MOF maturity")
+            raise InvalidObservation("MOF maturity")
         part = {}
         for row in rows:
             key = (row.get("Date") or "").strip()
@@ -111,10 +115,10 @@ def _mof2(read):
             if key[:1].isdigit() and value not in {"", "-"}:
                 d = datetime.strptime(key, "%Y/%m/%d").date()
                 if d in part or not isfinite(float(value)):
-                    raise ValueError("MOF invalid observation")
+                    raise InvalidObservation("MOF invalid observation")
                 part[d] = float(value) * 100
         if not part:
-            raise ValueError("MOF empty")
+            raise InvalidObservation("MOF empty")
         values.update(part)
     return _series(values)
 
@@ -128,7 +132,7 @@ def _yahoo_total(read, symbol, due):
     kind = "ETF" if symbol == "UTEN" else "INDEX"
     if (m["symbol"], m["currency"], m["instrumentType"], m["exchangeTimezoneName"]) != (
             symbol, "USD", kind, "America/New_York"):
-        raise ValueError("Unexpected Yahoo series")
+        raise InvalidObservation("Unexpected Yahoo series")
     ts = pd.to_datetime(packet["timestamp"], unit="s", utc=True).tz_convert(tl.NY)
     bars = pd.DataFrame(packet["indicators"]["quote"][0], index=ts.normalize().tz_localize(None))
     bars["adj"] = packet["indicators"]["adjclose"][0]["adjclose"]
@@ -136,17 +140,17 @@ def _yahoo_total(read, symbol, due):
     # During the final minute the daily candle can already be cached with
     # today's date. Require a closing quote for the latest same-day bar.
     final = datetime.fromtimestamp(m["regularMarketTime"], tl.NY)
-    if final.date() == due and final.hour < 16:
+    if final < _cash_close(due):
         bars = bars.loc[bars.index < pd.Timestamp(due)]
     if (bars.empty or bars.index.has_duplicates or not bars.index.is_monotonic_increasing
             or not np.isfinite(bars[["close", "adj"]]).all().all()
             or not bars[["close", "adj"]].gt(0).all().all()):
-        raise ValueError("Incomplete cash series")
+        raise InvalidObservation("Incomplete cash series")
     if symbol == "^SP500TR":
         return bars.close
     events = packet.get("events") or {}
     if events.get("splits") or not bars.volume.gt(0).all():
-        raise ValueError("ETF split or inactive close")
+        raise InvalidObservation("ETF split or inactive close")
     cash = pd.Series(0.0, index=bars.index)
     for event in (events.get("dividends") or {}).values():
         d = datetime.fromtimestamp(event["date"], tl.NY).date()
@@ -154,13 +158,13 @@ def _yahoo_total(read, symbol, due):
             continue
         amount = float(event["amount"])
         if pd.Timestamp(d) not in cash.index or not (isfinite(amount) and amount > 0):
-            raise ValueError("Unmatched distribution")
+            raise InvalidObservation("Unmatched distribution")
         cash.at[pd.Timestamp(d)] += amount
     # Reinvest on ex-date. Vendor adjustments are only a check on event
     # coverage. A later distribution cannot rescale the historical input.
     gross = (bars.close + cash) / bars.close.shift()
     if not cash.gt(0).any() or (gross - bars.adj / bars.adj.shift()).abs().max() > 2e-4:
-        raise ValueError("Distribution coverage")
+        raise InvalidObservation("Distribution coverage")
     gross.iloc[0] = 1.0
     return gross.cumprod()
 
@@ -174,19 +178,29 @@ def _last_mof_date(now):
     return prior_close(release, "JPY", "daily")
 
 
+def _cash_close(day):
+    return exchange_calendar("XNYS", day.year).session_close(day).to_pydatetime()
+
+
 def _due(spec, now):
     local = now.astimezone(tl.NY)
-    boundary = local.date() + (DAY if local.hour >= spec.ny_hour else timedelta())
-    return prior_close(boundary, spec.calendar, "daily")
+    day = local.date()
+    if not is_session(spec.calendar, day):
+        return prior_close(day, spec.calendar, "daily")
+    if spec.ny_hour == 16:  # including US half-days
+        closed = now >= _cash_close(day)
+    else:
+        closed = local.hour >= spec.ny_hour
+    return day if closed else prior_close(day, spec.calendar, "daily")
 
 
 def _clean(s, due, calendar):
     if (not isinstance(s.index, pd.DatetimeIndex) or s.index.tz is not None or s.index.has_duplicates
             or s.index.hasnans or not s.index.equals(s.index.normalize()) or not s.index.is_monotonic_increasing):
-        raise ValueError("Invalid session dates")
+        raise InvalidObservation("Invalid session dates")
     s = s.loc[:pd.Timestamp(due)].astype(float).dropna()
     if not np.isfinite(s).all():
-        raise ValueError("Invalid observation")
+        raise InvalidObservation("Invalid observation")
     return s[[is_session(calendar, d.date()) for d in s.index]]
 
 
@@ -194,13 +208,14 @@ def _verified_rate(symbol, frames, labels):
     # The same tenor can also exist as a different Technicals instrument.
     # Require the official TL1 fixing and bp scale for the normalized frame.
     row = labels[symbol]
-    prefix = "US Treasury par curve " if symbol.startswith("UST") else "MOF JGB curve "
-    if not row["source"].startswith(prefix) or not row["close_only"]:
-        raise ValueError("Unofficial rate")
+    tenor = symbol[3:-1]
+    name = f"US Treasury par curve {tenor} Yr" if symbol.startswith("UST") else f"MOF JGB curve {tenor}Y"
+    if row["source"] != name or not row["close_only"]:
+        raise InvalidObservation("Unofficial rate")
     s = frames[symbol].close
     stamp = pd.Timestamp(row["last_date"])
     if stamp not in s.index or not isclose(float(s.loc[stamp]), row["level"] * 100, abs_tol=1e-7):
-        raise ValueError("Rate fixing or unit mismatch")
+        raise InvalidObservation("Rate fixing or unit mismatch")
     return s.loc[:stamp]
 
 
@@ -222,7 +237,7 @@ def _synthetic(asset, frames, labels, now, read):
         cutoff = min(due, _last_mof_date(now)) if symbol.startswith("JGB") else due
         s = _clean(s, cutoff, spec.calendar)
         if spec.kind != "spread" and s.le(0).any():
-            raise ValueError("Nonpositive close")
+            raise InvalidObservation("Nonpositive close")
         return s
 
     if asset == "VIX":
@@ -233,7 +248,7 @@ def _synthetic(asset, frames, labels, now, read):
         observed = x.high.notna() & x.low.notna()
         valid = np.isfinite(x.high) & np.isfinite(x.low) & x.high.ge(s) & s.ge(x.low) & x.low.gt(0)
         if (observed & ~valid).any():
-            raise ValueError("Invalid VIX range")
+            raise InvalidObservation("Invalid VIX range")
         x.loc[~observed, ["high", "low"]] = np.nan
         return x, due
 
@@ -250,22 +265,21 @@ def _synthetic(asset, frames, labels, now, read):
         if base is not None and not base.empty:
             difference = (base - s).dropna()
             if difference.empty or difference.abs().max() > 1e-6:
-                raise ValueError("Conflicting par slopes")
+                raise InvalidObservation("Conflicting par slopes")
             s = s.combine_first(base)
     if not np.isfinite(s).all():
-        raise ValueError("Invalid synthetic close")
+        raise InvalidObservation("Invalid synthetic close")
+    if spec.kind == "spread":
+        s = s.round(6)  # remove binary subtraction noise at zero or equal fixings
     # Leg extrema were observed at different times. Synthetic highs/lows would
     # bias both ATR and momentum. TL1's close-only path uses absolute changes.
     return s.rename("close").to_frame().reindex(columns=["open", "high", "low", "close"]), due
 
 
 def _row(asset, frame, due, now, meta):
-    from .ta_metrics import rank
+    from .ta_metrics import rank, tl_bars
 
-    if len(frame) < 140:
-        raise ValueError("Insufficient joint sessions")
-    bars = [(d.date(), float(c), None if pd.isna(h) else float(h), None if pd.isna(lo) else float(lo))
-            for d, h, lo, c in frame[["high", "low", "close"]].itertuples()]
+    bars = tl_bars(frame)
     spec = SPECS[asset]
     note = "Close only, same-date observations, no forward fills" if spec.right else "Percentile of VIX closes"
     if spec.right.startswith("JGB"):
@@ -304,12 +318,16 @@ def add_ratios(doc, frames, classes, as_of, *, read=_download):
         manifest[asset] = meta
         try:
             frame, due = _synthetic(asset, frames, labels, now, read)
-            row = _row(asset, frame, due, now, meta)
-        except OSError as exc:
+            if len(frame) < 140:
+                raise InvalidObservation("Insufficient joint sessions")
+        except (OSError, HTTPException) as exc:
             meta.update(status="source_blocked", reason=type(exc).__name__)
+        except InvalidObservation as exc:
+            meta.update(status="unavailable", reason=str(exc))
         except (KeyError, ValueError, TypeError, OverflowError, IndexError, csv.Error) as exc:
-            meta.update(status="unavailable", reason=type(exc).__name__)
+            meta.update(status="unavailable", reason="Missing or malformed leg (" + type(exc).__name__ + ")")
         else:
+            row = _row(asset, frame, due, now, meta)
             doc["rows"].append(row)
             frames[asset], classes[asset] = frame, "ratio"
             continue
