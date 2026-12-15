@@ -27,7 +27,8 @@ COHORTS = ("full","2Y","1Y","6M","3M")
 MONTH_SPANS = (None,24,12,6,3)
 DRAW_COUNT = 199
 SEED = 20261202
-RANK_TOP = 50  # rows kept per ranked list (his ask 3 Dec 2026: top 50)
+RANK_TOP = 150  # rows kept per ranked list file (top 50 on 3 Dec 2026; 150 from 15 Dec so class filters still fill a page)
+INDEX_TOP = 50  # rows embedded in evolving.json / hybrid.json
 COLS = "ci ti si side move target end n a c j effJ effC rho nr dlift dcond liftlo lifthi condlo condhi dexc exclo exchi djoint jointlo jointhi stale".split()
 CHART_COLS = "ord side ti month n a c j rho nr".split()
 CTX = {}
@@ -332,10 +333,14 @@ def _ranking_object(anchor,adir,b,row,full,metric,related):
     reading=(f"{anchor} {ad} with {b} {bd}. Conditional {c0:.1%} full, {c1:.1%} last {COHORTS[si]}. "
              f"{change}, {'significant' if sig else 'not significant'} at 95%.")
     amove=25 if CTX["meta"][anchor]["unit"]=="bp" else 5
+    # Table columns (15 Dec 2026): joint, excess joint and daily return correlation, full vs recent, plus classes.
     result=dict(a=anchor,adir=ad,b=b,bdir=bd,amove=amove,bmove=row[4],tenor=TENORS[ti],
                 cohort=COHORTS[si],metric=metric,full=_float(f1),recent=_float(f2),delta=delta,lo=lo,hi=hi,
                 sig=bool(sig),n=row[8 if conditional else 7],neff=row[ne],end=scanner._iso(row[6]),
-                related=bool(related),reading=reading)
+                related=bool(related),reading=reading,
+                jf=_float(full[10]/full[7]),jr=_float(row[10]/row[7]),exf=_float(e0),exr=_float(e1),
+                rf=full[13],rr=row[13],ac=CTX["meta"][anchor].get("asset_class") or "unknown",
+                bc=CTX["meta"][b].get("asset_class") or "unknown")
     payoff=(tuple(sorted(((anchor,ad,amove),(b,bd,row[4])))) if not conditional else (anchor,ad,b,bd))
     return result,payoff
 
@@ -351,10 +356,10 @@ def _offer(bucket,record,key):
     bucket[key]=(order,record)
 
 
-def _rank_lists(collection,tenor,cohort,metric,mode):
+def _rank_lists(collection,tenor,cohort,metric,mode,top=RANK_TOP):
     def side(direction):
         block=collection[tenor,cohort,metric,mode,direction]
-        return [r for key,r in sorted(block.values(),key=lambda v:v[0])]
+        return [r for key,r in sorted(block.values(),key=lambda v:v[0])][:top]
     return {k:side(k) for k in ("strengthening","breaking_down")}
 
 
@@ -379,7 +384,7 @@ def build(raw,meta,as_of,stage,mechanical,workers=2,previous=None):
                 if rows:old[(s,ad)]=rows
     CTX["old"]=old
     _kernel()
-    aggregated=defaultdict(list); statuses=defaultdict(list);ranks=defaultdict(dict)
+    aggregated=defaultdict(list); statuses=defaultdict(list);ranks=defaultdict(dict);totals=defaultdict(int)
     pair_count=cell_count=fresh_count=0
     def gather(iterator):
         nonlocal pair_count,cell_count,fresh_count
@@ -402,7 +407,10 @@ def build(raw,meta,as_of,stage,mechanical,workers=2,previous=None):
                         rank_key=(value["tenor"],value["cohort"],metric)
                         direction="strengthening" if value["delta"]>0 else "breaking_down"
                         _offer(ranks[(*rank_key,"all",direction)],value,key)
-                        if not related:_offer(ranks[(*rank_key,"unrelated",direction)],value,key)
+                        totals[(*rank_key,"all",direction)]+=1
+                        if not related:
+                            _offer(ranks[(*rank_key,"unrelated",direction)],value,key)
+                            totals[(*rank_key,"unrelated",direction)]+=1
     if workers>1 and len(allpairs)>1:
         with get_context("fork").Pool(workers) as pool:
             gather(pool.imap_unordered(_process,allpairs,chunksize=2))
@@ -423,13 +431,15 @@ def build(raw,meta,as_of,stage,mechanical,workers=2,previous=None):
         for si in range(1,5 if t==21 else 3):
             for metric in ("lift","conditional","excess","joint"):
                 c=COHORTS[si]
-                doc=dict(v=1,as_of=as_of,tenor=t,cohort=c,metric=metric,
+                # counts = qualifying rows before the top-N cut (orientations, not unique pairs).
+                counts={mode:{d:totals[(t,c,metric,mode,d)] for d in ("strengthening","breaking_down")} for mode in ("unrelated","all")}
+                doc=dict(v=1,as_of=as_of,tenor=t,cohort=c,metric=metric,counts=counts,
                          **{mode:_rank_lists(ranks,t,c,metric,mode) for mode in ("unrelated","all")})
                 dump(stage/"evolving"/"ranks"/f"{t}_{c}_{metric}.json",doc)
     coverage=dict(symbols=len(syms),unordered_pairs=len(allpairs),pairs_with_stats=pair_count,
                   current_pairs=fresh_count,related_pairs=len(mechanical),cells=cell_count)
     summary=dict(v=1,as_of=as_of,tenors=list(TENORS),cohorts=list(COHORTS),metrics=["excess","joint","conditional","lift"],
                  defaults=dict(tenor=21,cohort="1Y",metric="excess",related=False),draws=DRAW_COUNT,seed=SEED,
-                 coverage=coverage,**_rank_lists(ranks,21,"1Y","excess","unrelated"))
+                 coverage=coverage,**_rank_lists(ranks,21,"1Y","excess","unrelated",INDEX_TOP))
     dump(stage/"evolving.json",summary)
     return summary

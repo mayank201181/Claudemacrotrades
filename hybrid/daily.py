@@ -93,6 +93,11 @@ def build_summary(out,raw_meta,as_of,best,unusual,patterns,extension=None):
         ev_keys=('a','adir','b','bdir','tenor','cohort','metric','delta','sig','reading','end')
         for name in ('strengthening','breaking_down'):
             brief[name]=[{k:r[k] for k in ev_keys} for r in evolution[name][:10]]
+        if evolution.get('attention') is not None:
+            from .attention import balanced
+            shortlist=monitor.load(out/"evolving"/"attention"/"1Y.json",{}).get('rows',[])
+            brief['attention']=[{k:r[k] for k in ('a','adir','b','bdir','tenor','cohort','signal','score','why','end')}
+                                for r in balanced(shortlist,10)]
         ranked=option_summary.get('top_abs',sorted((r for r in option_summary.get('eligible',option_summary['top'])
                     if not r.get('related') and r.get('gap_full') is not None),key=lambda r:-abs(r['gap_full'])))[:10]
         gap_keys=('a','adir','b','bdir','tenor','status','quote_date','expiry','realised_end','rho','implied_joint',
@@ -159,6 +164,14 @@ def run(cache, previous, out, as_of, workers, fetch_budget, timing=None, *, publ
         from . import corr_shift
         shift=corr_shift.build(related);shift["email"]=corr_shift.email(stage,shift)
         monitor.dump(stage/"evolving"/"corr_shift.json",shift)
+        from . import attention
+        try:
+            attention_summary=attention.build(stage,evolving.CTX["meta"],related,as_of)
+        except Exception as exc:  # optional view: publish the rest without it
+            print(f"Attention scanner skipped: {type(exc).__name__}: {exc}",flush=True)
+            import shutil;shutil.rmtree(stage/"evolving"/"attention",ignore_errors=True)
+            attention_summary=None
+        evolution["attention"]=attention_summary
         t4=time.monotonic()
         print(f"Built related filter and Evolving in {t4-t3:.1f}s.",flush=True)
         from . import implied

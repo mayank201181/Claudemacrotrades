@@ -49,7 +49,7 @@
     const token=++visit;
     const alive=()=>token===visit && active();
     const text=x=>esc(String(x ?? ''));
-    const initial={view:'evolving',rank:'lift',related:'hide',evScope:'global',evTenor:'21',evSpan:'1Y',evMetric:'excess',evAnchor:'AUDUSD',evDir:'down',imTenor:'all',imPeriod:'full',imBasis:'spot',imShow:'ranked',imAnchor:'AUDUSD',imDir:'down',imOrder:'high',anchor:'AUDUSD',direction:'down',tenor:'63',strike:'',target:'match',method:'app',
+    const initial={view:'evolving',rank:'lift',related:'hide',evScope:'global',evTenor:'21',evSpan:'1Y',evMetric:'excess',evAnchor:'AUDUSD',evDir:'down',evMode:'rank',evSide:'strengthening',evC1:'xvol',evC2:'xvol',evSort:'delta',evDesc:'1',atTenor:'all',atSpan:'1Y',atSignal:'all',atList:'b20',imTenor:'all',imPeriod:'full',imBasis:'spot',imShow:'ranked',imAnchor:'AUDUSD',imDir:'down',imOrder:'high',anchor:'AUDUSD',direction:'down',tenor:'63',strike:'',target:'match',method:'app',
       group:'USDCNH|up',pa:'AUDUSD',pb:'USDCNH',sa:'down',sb:'flat',period:'1'};
     let saved={};
     try {saved=JSON.parse(store('hybrid.filters.v2') || '{}') || {};} catch {}
@@ -57,7 +57,7 @@
     if (!Object.hasOwn(SECTIONS,state.view)) state.view='evolving';
     if (!['up','down'].includes(state.direction)) state.direction='down';
     if (!['app','fix'].includes(state.method)) state.method='app';
-    let seq=0, nonce=0, index, assets, shard, shardKey='', visible=15, expanded='', pattern, impliedSummary;
+    let seq=0, nonce=0, index, assets, shard, shardKey='', visible=15, expanded='', pattern, impliedSummary, evVisible=50;
     const scenarioRows=new Map();
     const save=()=>store('hybrid.filters.v2', JSON.stringify(state));
     const options=(xs,current)=>xs.map(([value,label])=>'<option value="'+text(value)+'"'+(String(value)===String(current)?' selected':'')+'>'+text(label)+'</option>').join('');
@@ -196,16 +196,27 @@
     const deltaFmt=(v,m)=>Number.isFinite(v)?(m!=='lift'?points(v*100):(v>0?'+':'')+fmt(v,2)+'×'):'—';
     const metricFmt=(v,m)=>m==='conditional'||m==='joint'?fraction(v):m==='excess'?points(v*100):times(v);
     const band=(lo,hi,m)=>Number.isFinite(lo)&&Number.isFinite(hi)?deltaFmt(lo,m)+' to '+deltaFmt(hi,m):'Unavailable';
+    const CLASS_LABEL={xvol:'Any ex vol',any:'Any incl. vol',fx:'FX',rates:'Rates',equities:'Equities',commodities:'Commodities',vol:'Vol'};
+    const classOptions=()=>Object.entries(CLASS_LABEL);
+    function evModeBar() {
+      return '<div class="hy-seg" role="group" aria-label="Evolving view">'+[['rank','Rankings'],['attention','Attention Scanner']].map(([k,l])=>
+        '<button type="button" data-action="ev-mode" data-mode="'+k+'" aria-pressed="'+(state.evMode===k)+'">'+l+'</button>').join('')+'</div>';
+    }
     function evControls() {
-      const short=state.evTenor==='21';
-      if(!short&&['6M','3M'].includes(state.evSpan))state.evSpan='1Y';
-      const spans=(short?cohortOrder.slice(1):['2Y','1Y']).map(x=>[x,x+' vs full']);
-      return '<div class="hy-controls">'+select('evScope','Scope',[['global','All anchors'],['anchor','One anchor']])+
-        (state.evScope==='anchor'?search('evAnchor','Anchor','hy-ev-assets')+select('evDir','Anchor direction',directions):'')+
-        select('evTenor','Tenor',[[21,'1M'],[63,'3M'],[126,'6M']])+select('evSpan','Compare',spans)+
-        select('evMetric','Rank change',[['excess','Δ excess joint'],['joint','Δ joint HR'],['conditional','Δ conditional'],['lift','Δ lift']])+'</div>'+
+      const attention=state.evMode==='attention';
+      const short=attention?(state.atTenor==='21'||state.atTenor==='all'):state.evTenor==='21';
+      const span=attention?'atSpan':'evSpan';
+      if(!short&&['6M','3M'].includes(state[span]))state[span]='1Y';
+      const spans=(short?cohortOrder.slice(1):['2Y','1Y']).map(x=>[x,x+' vs full history']);
+      const tenor=attention?select('atTenor','Tenor',[['all','All eligible tenors'],[21,'1M'],[63,'3M'],[126,'6M']]):select('evTenor','Tenor',[[21,'1M'],[63,'3M'],[126,'6M']]);
+      return evModeBar()+'<div class="hy-controls">'+select('evScope','Anchors',[['global','All anchors'],['anchor','One anchor']])+
+        (state.evScope==='anchor'?search('evAnchor','Anchor','hy-ev-assets')+(attention?'':select('evDir','Anchor direction',directions)):'')+
+        tenor+select(span,'Comparison',spans)+
+        (attention?'':select('evMetric','Rank by',[['excess','Δ excess (correl)'],['joint','Δ joint HR'],['conditional','Δ conditional'],['lift','Δ lift']]))+
+        select('evC1','Leg 1 class',classOptions())+select('evC2','Leg 2 class',classOptions())+'</div>'+
         (state.evScope==='anchor'?inputList('hy-ev-assets',[...assets.keys()]):'')+
-        '<p class="hy-meta">Excess joint = joint hit rate minus the product of the two individual hit rates (what independence would give): the correlation component, in points. Cohorts use entry dates and matured expiries. Short 3M and 6M cohorts use the 1M tenor to retain enough distinct expiry windows.</p>';
+        '<p class="hy-meta">'+(attention?'Shortlist of contracts whose co-movement changed most against full history, across tenors. <b>Legs</b> = change in the independence product (both legs simply trended); <b>correl</b> = change in excess joint (the co-movement itself). Joint change = legs + correl. Pctl = where the latest rolling one-year joint HR sits in its own monthly history.':
+          'Excess joint = joint hit rate minus the product of the two individual hit rates (what independence would give): the correlation component, in points. Cohorts use entry dates and matured expiries at fixed full-history strikes. Short 3M and 6M cohorts use the 1M tenor to retain enough distinct expiry windows. Click a row for cohorts and rolling charts.')+'</p>';
     }
     function checked(doc) {
       if((doc.build_id&&doc.build_id!==index.build_id)||(doc.as_of&&doc.as_of!==index.as_of))
@@ -267,13 +278,55 @@
       target.innerHTML=(result[0].status==='fulfilled'?'<p class="hy-meta">Fixed strikes · '+text(r.a)+' '+fmt(result[0].value.anchor_move,2)+' '+text(unit(r.a))+' '+text(r.adir)+' · '+text(r.b)+' '+fmt(r.bmove,2)+' '+text(unit(r.b))+' '+text(r.bdir)+'</p>'+evTable(result[0].value,r):errorBox('Cohort history unavailable. '+result[0].reason.message))+
         (result[1].status==='fulfilled'?charts(result[1].value,r):errorBox('Chart unavailable. '+result[1].reason.message));
     }
-    function evList(label,rows,metric) {
-      return '<section class="hy-section"><div class="hy-section-head"><h2>'+label+'</h2>'+meta(fmt(rows.length,0)+' pairs')+'</div>'+
-        (rows.length?'<div class="hy-list">'+rows.map((r,i)=>'<details class="hy-row" data-evrow="'+text(r.a+'|'+r.adir+'|'+r.b)+'">'+
-          '<summary><span class="hy-head"><span class="hy-rank">'+(i+1)+'</span><span class="hy-name">'+text(r.a)+' '+text(r.adir)+' / '+text(r.b)+' '+text(r.bdir)+'</span></span>'+
-          metrics([['Full',metricFmt(r.full,metric)],[text(r.cohort),metricFmt(r.recent,metric)],['Change','<strong>'+deltaFmt(r.delta,metric)+'</strong>'],['n / n_eff',fmt(r.n,0)+' / '+fmt(r.neff)]])+
-          '<span class="hy-meta">'+text(r.reading||'')+' · through '+text(r.end||'—')+fixingLabel(r.end,r.a,r.b)+pairLag(r.end,r.a,r.b)+' · 95% change interval '+band(r.lo,r.hi,metric)+' '+reasonNote(r.a,r.b)+'</span></summary><div data-evdetail></div></details>').join('')+'</div>':
-          '<p class="hy-meta">No qualifying pairs.</p>')+'</section>';
+    const arrow=d=>d==='up'?'↑':d==='down'?'↓':'';
+    const leg=(s,d)=>'<span class="hy-leg" title="'+text(symbol(s))+'">'+arrow(d)+' '+text(s)+'</span>';
+    const pp=v=>Number.isFinite(v)?(v>0?'+':'')+fmt(v*100,1):'—';
+    const rho=v=>Number.isFinite(v)?(v>0?'+':'')+fmt(v,2):'—';
+    const classMatch=r=>{
+      // Vol indices (VIX, MOVE, OVX...) against their own underlying dominate the raw lists, so the default hides them.
+      const c1=state.evC1,c2=state.evC2,fit=(c,x)=>c==='any'||(c==='xvol'?x!=='vol':x===c),ok=(x,y)=>fit(c1,x)&&fit(c2,y);
+      return ok(r.ac,r.bc)||ok(r.bc,r.ac);
+    };
+    function enrich(r) {
+      // Derived columns; files published before 15 Dec 2026 lack jf..bc and show dashes.
+      const num=v=>typeof v==='number'&&Number.isFinite(v)?v:null;
+      const jf=num(r.jf),jr=num(r.jr),exf=num(r.exf),exr=num(r.exr),rf=num(r.rf),rr=num(r.rr);
+      const dcorr=num(r.dex)??(exf!==null&&exr!==null?exr-exf:null);
+      const dj=num(r.dj)??(jf!==null&&jr!==null?jr-jf:null);
+      const dlegs=num(r.dleg)??(dj!==null&&dcorr!==null?dj-dcorr:null);
+      return Object.assign({},r,{ac:r.ac||assets.get(r.a)?.asset_class,bc:r.bc||assets.get(r.b)?.asset_class,
+        dcorr,dj,dlegs,drho:num(r.drho)??(rf!==null&&rr!==null?rr-rf:null),key:r.a+'|'+r.adir+'|'+r.b+'|'+r.tenor});
+    }
+    function sortRows(rows,col,desc,signed) {
+      const v=r=>{const x=r[col];return typeof x==='number'&&Number.isFinite(x)?(signed?x:Math.abs(x)):null;};
+      return rows.slice().sort((a,b)=>{const x=v(a),y=v(b);if(x===null&&y===null)return 0;if(x===null)return 1;if(y===null)return -1;return desc?y-x:x-y;});
+    }
+    function sortHead(col,label,title) {
+      const on=state.evSort===col;
+      return '<button type="button" class="hy-sort" data-action="ev-sort" data-col="'+col+'"'+(title?' title="'+text(title)+'"':'')+' aria-pressed="'+on+'">'+label+(on?(state.evDesc==='1'?' ▾':' ▴'):'')+'</button>';
+    }
+    function evTableView(rows,cols,total,kept) {
+      const shown=rows.slice(0,evVisible);
+      const head='<thead><tr><th>#</th>'+cols.map(c=>'<th scope="col"'+(c.num?' class="num"':'')+'>'+(c.sort?sortHead(c.sort,c.label,c.title):c.label)+'</th>').join('')+'</tr></thead>';
+      const body='<tbody>'+shown.map((r,i)=>'<tr class="hy-click" data-evrow="'+text(r.key)+'" tabindex="0"><td class="hy-rank">'+(i+1)+'</td>'+cols.map(c=>'<td'+(c.num?' class="num"':'')+'>'+c.cell(r)+'</td>').join('')+'</tr>').join('')+'</tbody>';
+      return '<p class="hy-meta">Showing '+fmt(shown.length,0)+' of '+fmt(rows.length,0)+(Number.isFinite(total)&&total>kept?' · '+fmt(total,0)+' qualify, top '+fmt(kept,0)+' by size kept':'')+'</p>'+
+        (rows.length?'<div class="hy-wrap hy-evtable"><table>'+head+body+'</table></div>'+(rows.length>evVisible?'<button type="button" class="hy-next" data-action="ev-more">Show next '+Math.min(50,rows.length-evVisible)+'</button>':''):
+        '<p class="hy-note" role="status">No pairs match these filters.</p>');
+    }
+    function attachRows(body,rows,current,version,width) {
+      const byKey=new Map(rows.map(r=>[r.key,r]));
+      body.querySelectorAll('tr[data-evrow]').forEach(tr=>{
+        const open=()=>{
+          const next=tr.nextElementSibling;
+          if(next?.classList.contains('hy-detailrow')){next.remove();tr.classList.remove('open');return;}
+          tr.classList.add('open');
+          const row=document.createElement('tr');row.className='hy-detailrow';
+          row.innerHTML='<td colspan="'+width+'"><div data-evdetail></div></td>';tr.after(row);
+          evDetail(row.querySelector('[data-evdetail]'),byKey.get(tr.dataset.evrow),current,version);
+        };
+        tr.onclick=e=>{if(!e.target.closest('a,button'))open();};
+        tr.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}};
+      });
     }
     function perAnchor(sh) {
       const t=sh.tenors.indexOf(+state.evTenor), s=sh.cohorts.indexOf(state.evSpan), m=state.evMetric;
@@ -284,41 +337,107 @@
         const a=sh.anchor,b=sh.candidates[c.ci],f=full.get(c.ci);
         if(!f||!keep(a,b))continue;
         const fb=bases(f),rb=bases(c),pick={lift:['dlift','liftlo','lifthi'],conditional:['dcond','condlo','condhi'],excess:['dexc','exclo','exchi'],joint:['djoint','jointlo','jointhi']}[m],dl=c[pick[0]],lo=c[pick[1]],hi=c[pick[2]];
-        const sig=Number.isFinite(lo)&&Number.isFinite(hi)?(lo>0||hi<0?'significant':'not significant'):'interval unavailable';
+        if(!Number.isFinite(dl))continue;
         rows.push({a,adir:sh.direction,b,bdir:side(c.side),bmove:c.move,cohort:state.evSpan,tenor:+state.evTenor,full:fb[m],recent:rb[m],delta:dl,
-          lo,hi,n:m==='conditional'?c.a:c.n,neff:m==='conditional'?c.effC:c.effJ,end:day(c.end),
-          reading:'Conditional '+fraction(fb.conditional)+' full, '+fraction(rb.conditional)+' recent · '+sig+(c.stale?' · stale input':'')});
+          lo,hi,sig:Number.isFinite(lo)&&Number.isFinite(hi)&&(lo>0||hi<0),n:m==='conditional'?c.a:c.n,neff:m==='conditional'?c.effC:c.effJ,end:day(c.end),
+          jf:fb.joint,jr:rb.joint,exf:fb.excess,exr:rb.excess,rf:f.rho,rr:c.rho,stale:!!c.stale});
       }
-      const order=(a,b)=>b.delta-a.delta||a.b.localeCompare(b.b);
-      const positive=rows.filter(r=>r.delta>0).sort(order),negative=rows.filter(r=>r.delta<0).sort((a,b)=>a.delta-b.delta||a.b.localeCompare(b.b));
-      const other=rows.filter(r=>r.delta===0||!Number.isFinite(r.delta)).sort((a,b)=>a.b.localeCompare(b.b));
-      return {strengthening:positive,breaking_down:negative,other};
+      return {strengthening:rows.filter(r=>r.delta>0),breaking_down:rows.filter(r=>r.delta<0),thin:true};
     }
-    async function evolving(body,current,version) {
-      const controls=evControls();body.innerHTML=controls+'<p role="status">Loading dependence changes…</p>';
+    async function rankings(body,current,version) {
       const {evScope:scope,evTenor:t,evSpan:s,evMetric:m}=state;
-      let result;
+      let result,counts;
       if(scope==='anchor') {
         const sh=await aggregate('evolving/'+fileSymbol(state.evAnchor)+'_'+state.evDir+'.json',version);
         if(!current())return;
         result=perAnchor(sh);
-      } else if(t==='21'&&s==='1Y'&&m===(index.evolving?.defaults?.metric||'lift')&&state.related==='hide') {
-        result=Array.isArray(index.evolving?.strengthening)?index.evolving:await aggregate('evolving.json',version);
       } else {
         const ranks=await aggregate('evolving/ranks/'+t+'_'+s+'_'+m+'.json',version);
         result=state.related==='show'?ranks.all:ranks.unrelated;
+        counts=ranks.counts?.[state.related==='show'?'all':'unrelated'];
+        // The index embeds the default list (top 50); use it if the ranks file is unreadable.
+        if(!result&&t==='21'&&s==='1Y'&&m===(index.evolving?.defaults?.metric||'excess')&&state.related==='hide'&&Array.isArray(index.evolving?.strengthening))result=index.evolving;
+        if(!result)throw Error('Ranking unavailable for this setting.');
       }
       if(!current())return;
-      const pos=result.strengthening||[],neg=result.breaking_down||[],other=result.other||[];
-      const title={lift:'Change in lift',conditional:'Change in conditional hit rate',excess:'Change in excess joint (correlation component)',joint:'Change in joint hit rate'}[m];
-      const context=scope==='anchor'?'All available candidates, including thin samples.':
-        'Top 50 in each direction. Both cohorts need joint HR ≥ 3%, n_eff ≥ 8 and a block interval.';
-      body.innerHTML=controls+'<div class="hy-section-head"><h2>'+title+'</h2>'+meta(evTenorLabel(+t)+' tenor · '+s+' minus full')+'</div>'+
-        '<p class="hy-meta">'+context+'</p>'+evList('Strengthening',pos,m)+evList('Breaking down',neg,m)+(other.length?evList('Unchanged or unavailable',other,m):'');
-      const byKey=new Map([...pos,...neg,...other].map(r=>[r.a+'|'+r.adir+'|'+r.b,r]));
-      body.querySelectorAll('details[data-evrow]').forEach(d=>{d.ontoggle=()=>{if(d.open&&current()&&d.isConnected&&!d.dataset.loaded){
-        d.dataset.loaded='1';evDetail(d.querySelector('[data-evdetail]'),byKey.get(d.dataset.evrow),current,version);
-      }};});
+      const sideKey=state.evSide==='breaking_down'?'breaking_down':'strengthening';
+      const pool={strengthening:(result.strengthening||[]).map(enrich).filter(classMatch),breaking_down:(result.breaking_down||[]).map(enrich).filter(classMatch)};
+      const valid=['delta','recent','full','jr','dcorr','dlegs','drho','neff'];
+      if(!valid.includes(state.evSort))state.evSort='delta';
+      const rows=sortRows(pool[sideKey],state.evSort,state.evDesc==='1',!['delta','dcorr','dlegs','drho'].includes(state.evSort)||state.evSort==='neff');
+      const name={lift:'lift',conditional:'conditional HR',excess:'excess joint',joint:'joint HR'}[m];
+      const total=counts?.[sideKey];
+      const cols=[
+        {label:'Leg 1',cell:r=>leg(r.a,r.adir)+(r.stale?' '+warn('stale'):'')},
+        {label:'Leg 2',cell:r=>leg(r.b,r.bdir)+'<div class="hy-meta">'+fmt(r.bmove,2)+' '+text(unit(r.b))+'</div>'+reasonNote(r.a,r.b)},
+        {label:'Δ '+name,sort:'delta',num:true,title:'Recent cohort minus full history',cell:r=>'<strong>'+deltaFmt(r.delta,m)+'</strong>'+(r.sig?'':'<div class="hy-meta">not sig.</div>')},
+        {label:'Recent',sort:'recent',num:true,cell:r=>metricFmt(r.recent,m)},
+        {label:'Full',sort:'full',num:true,cell:r=>metricFmt(r.full,m)},
+        ...(m==='joint'?[]:[{label:'Joint recent · full',sort:'jr',num:true,cell:r=>fraction(r.jr)+'<div class="hy-meta">'+fraction(r.jf)+'</div>'}]),
+        ...(m==='excess'?[]:[{label:'Correl Δ (pp)',sort:'dcorr',num:true,title:'Change in excess joint',cell:r=>pp(r.dcorr)}]),
+        {label:'Legs Δ (pp)',sort:'dlegs',num:true,title:'Change in the independence product: both legs trending',cell:r=>pp(r.dlegs)},
+        {label:'Daily ρ full → recent',sort:'drho',num:true,cell:r=>rho(r.rf)+' → '+rho(r.rr)},
+        {label:'95% CI',num:true,cell:r=>band(r.lo,r.hi,m)},
+        {label:'n_eff',sort:'neff',num:true,cell:r=>fmt(r.neff)},
+        {label:'Through',cell:r=>'<span class="hy-date">'+text(r.end||'—')+'</span><span class="hy-meta">'+fixingLabel(r.end,r.a,r.b)+pairLag(r.end,r.a,r.b)+'</span>'}];
+      const tabs='<div class="hy-seg" role="group" aria-label="Direction of change">'+[['strengthening','Strengthening'],['breaking_down','Weakening']].map(([k,l])=>
+        '<button type="button" data-action="ev-side" data-side="'+k+'" aria-pressed="'+(sideKey===k)+'">'+l+' ('+fmt(pool[k].length,0)+(counts&&state.evC1==='any'&&state.evC2==='any'&&counts[k]>pool[k].length?' of '+fmt(counts[k],0):'')+')</button>').join('')+'</div>';
+      body.innerHTML=evControls()+'<div class="hy-section-head"><h2>Rankings · change in '+name+'</h2>'+meta(evTenorLabel(+t)+' tenor · '+s+' vs full history · through '+text(index.as_of))+'</div>'+
+        '<p class="hy-meta">'+(scope==='anchor'?'All candidates for one anchor, including thin samples.':'Both cohorts need joint HR ≥ 3%, n_eff ≥ 8 and a block interval.')+'</p>'+tabs+
+        evTableView(rows,cols,scope==='anchor'?null:total,150);
+      attachRows(body,rows,current,version,cols.length+1);
+    }
+    function balanced(rows,n,perAsset=2) {
+      // Mirrors hybrid/attention.py balanced(): by score, at most perAsset rows per symbol, fair share per signal.
+      const present=new Set(rows.map(r=>r.signal)),share=Math.max(3,Math.ceil(n/Math.max(present.size,1))+1);
+      const picked=[],seen=new Map(),sig=new Map(),count=(m,k)=>m.get(k)||0,bump=(m,k)=>m.set(k,count(m,k)+1);
+      for(const r of rows){if(picked.length>=n)break;if(count(seen,r.a)>=perAsset||count(seen,r.b)>=perAsset||count(sig,r.signal)>=share)continue;picked.push(r);bump(seen,r.a);bump(seen,r.b);bump(sig,r.signal);}
+      for(const r of rows){if(picked.length>=n)break;if(picked.includes(r)||count(seen,r.a)>=perAsset||count(seen,r.b)>=perAsset)continue;picked.push(r);bump(seen,r.a);bump(seen,r.b);}
+      return picked;
+    }
+    async function attentionView(body,current,version) {
+      const doc=await aggregate('evolving/attention/'+state.atSpan+'.json',version).catch(e=>{
+        if(e instanceof SnapshotChanged)throw e;
+        throw Error('The Attention Scanner publishes with the next Hybrid run.');
+      });
+      if(!current())return;
+      const labels=doc.labels||{};
+      let rows=[...(doc.rows||[]),...(state.related==='show'?doc.related_rows||[]:[])].map(enrich)
+        .sort((a,b)=>b.score-a.score);
+      if(state.evScope==='anchor')rows=rows.filter(r=>r.a===state.evAnchor||r.b===state.evAnchor);
+      if(state.atTenor!=='all')rows=rows.filter(r=>r.tenor===+state.atTenor);
+      rows=rows.filter(classMatch);
+      const bySignal=new Map();rows.forEach(r=>bySignal.set(r.signal,(bySignal.get(r.signal)||0)+1));
+      const correlDriven=rows.filter(r=>Number.isFinite(r.dcorr)&&Number.isFinite(r.dlegs)&&Math.abs(r.dcorr)>Math.abs(r.dlegs));
+      const signalItems=[['all','All signals ('+fmt(rows.length,0)+')'],['correl','Correl-driven ('+fmt(correlDriven.length,0)+')'],
+        ...(doc.signals||[]).map(k=>[k,(labels[k]||k)+' ('+fmt(bySignal.get(k)||0,0)+')'])];
+      if(!signalItems.some(([k])=>k===state.atSignal))state.atSignal='all';
+      if(state.atSignal==='correl')rows=correlDriven;else if(state.atSignal!=='all')rows=rows.filter(r=>(r.signals||[r.signal]).includes(state.atSignal));
+      const list=state.atList==='b50'?balanced(rows,50):state.atList==='all'?rows:balanced(rows,20);
+      const pill=r=>'<span class="hy-pill hy-pill-'+text(r.signal)+'">'+text(labels[r.signal]||r.signal)+'</span>'+((r.signals||[]).length>1?'<div class="hy-meta">+ '+r.signals.slice(1).map(k=>text(labels[k]||k)).join(', ')+'</div>':'');
+      const cols=[
+        {label:'Leg 1',cell:r=>leg(r.a,r.adir)},
+        {label:'Leg 2',cell:r=>leg(r.b,r.bdir)+'<div class="hy-meta">'+fmt(r.bmove,2)+' '+text(unit(r.b))+'</div>'+reasonNote(r.a,r.b)},
+        {label:'Tenor',cell:r=>text(evTenorLabel(r.tenor))},
+        {label:'Signal',cell:pill},
+        {label:'Why it stands out',cell:r=>text(r.why||'')},
+        {label:'Score',num:true,cell:r=>'<strong>'+fmt(r.score,1)+'</strong>'},
+        {label:'Joint Δ (pp)',num:true,cell:r=>pp(r.dj)},
+        {label:'Correl Δ (pp)',num:true,cell:r=>pp(r.dcorr)},
+        {label:'Pctl',num:true,title:'Latest rolling 1Y joint HR (excess joint for correl and ρ signals) as a percentile of its own monthly history',cell:r=>{const v=['correl_rise','correl_fall','rho_flip'].includes(r.signal)?r.px:r.pj;return Number.isFinite(v)?fmt(v,0):'—';}},
+        {label:'Hits / windows',num:true,cell:r=>fmt(r.hits,0)+' / '+fmt(r.win,0)},
+        {label:'Through',cell:r=>'<span class="hy-date">'+text(r.end||'—')+'</span><span class="hy-meta">'+pairLag(r.end,r.a,r.b)+'</span>'}];
+      const total=(doc.totals?.unrelated||0)+(state.related==='show'?doc.totals?.related||0:0);
+      body.innerHTML=evControls()+'<div class="hy-section-head"><h2>Attention shortlist</h2>'+meta((state.atTenor==='all'?'1M / 3M / 6M':evTenorLabel(+state.atTenor))+' · '+text(state.atSpan)+' vs full history · through '+text(doc.as_of||index.as_of))+'</div>'+
+        '<div class="hy-controls">'+select('atSignal','Signal',signalItems)+select('atList','Shortlist',[['b20','Balanced 20'],['b50','Balanced 50'],['all','All by score']])+'</div>'+
+        '<p class="hy-meta">'+fmt(total,0)+' qualifying pairs (one row per pair and tenor), top '+fmt(doc.rows?.length||0,0)+' by score kept. Balanced lists cap each asset at two rows and give every signal a share. Score = 35% size of change, 30% significance, 20% rarity versus its own history, 15% sample depth.</p>'+
+        evTableView(list,cols,null,0);
+      attachRows(body,list,current,version,cols.length+1);
+    }
+    async function evolving(body,current,version) {
+      body.innerHTML=evControls()+'<p role="status">Loading…</p>';
+      if(state.evMode==='attention')await attentionView(body,current,version);
+      else await rankings(body,current,version);
     }
     function patternControls() {
       const opts=stateOrder.map(x=>[x,x[0].toUpperCase()+x.slice(1)]);
@@ -550,7 +669,7 @@
         control.setCustomValidity('');
       }
       if (key==='anchor') state.strike='';
-      state[key]=String(value);visible=15;expanded='';save();paint();
+      state[key]=String(value);visible=15;evVisible=50;expanded='';save();paint();
     }
     function click(event) {
       const button=event.target.closest('button');
@@ -567,6 +686,12 @@
       } else if(button.dataset.action==='retry') {
         if(index) paint();else start();
       } else if(button.dataset.action==='more'){visible+=15;paint();}
+      else if(button.dataset.action==='ev-mode'&&['rank','attention'].includes(button.dataset.mode)){state.evMode=button.dataset.mode;evVisible=50;save();paint();}
+      else if(button.dataset.action==='ev-side'&&['strengthening','breaking_down'].includes(button.dataset.side)){state.evSide=button.dataset.side;evVisible=50;save();paint();}
+      else if(button.dataset.action==='ev-sort'&&button.dataset.col){
+        if(state.evSort===button.dataset.col)state.evDesc=state.evDesc==='1'?'0':'1';else{state.evSort=button.dataset.col;state.evDesc='1';}
+        save();paint();
+      } else if(button.dataset.action==='ev-more'){evVisible+=50;paint();}
     }
     async function start(refreshAllowed=true) {
       const revision=++seq;
