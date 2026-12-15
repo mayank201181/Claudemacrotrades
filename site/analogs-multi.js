@@ -85,7 +85,8 @@
   function create({e,day,isoDay,signed,ageTag,updateAges,plot,read,historyLeg,windows,methods,horizons,refresh}) {
     const math=window.AnalogsPortfolio;
     const menus={win:windows,method:{...methods,comove:'Path + co-movement'},fwd:horizons};
-    const s={...preset(0),win:'120',method:'vol',fwd:'60',native:false,book:false,rescale:false,full:false};
+    const defaults=()=>({...preset(0),win:'120',method:'vol',fwd:'60',native:false,book:false,rescale:false,full:false});
+    const s=defaults();
     const start=new URL(location.href);
     const params=start.hash.startsWith('#legs=')?new URLSearchParams(start.hash.slice(1)):start.searchParams;
     const linked=start.searchParams.get('view')==='analogs' && params.has('legs');
@@ -95,14 +96,19 @@
       fields.forEach(k=>base.searchParams.delete(k));
       if (base.hash.startsWith('#legs=')) base.hash='';
     }
-    const canSet=!base.hash && (!base.search || base.search==='?view=analogs');
+    const canSet=!base.hash && (!base.search || base.searchParams.get('view')==='analogs');
     const setURL=url=>{
-      if (canSet && url.href!==location.href) {
+      if (canSet && (!location.hash || location.hash.startsWith('#legs=')) && url.href!==location.href) {
         try { history.replaceState(history.state,'',url.href); } catch { /* Explicit copy still works. */ }
       }
     };
     const clearLink=()=>setURL(base);
-    let cancel,chartStop;
+    let cancel,chartStop,draft;
+    function follow() {
+      draft=null;
+      Object.assign(s,defaults());
+      badLink=!fromLink(s,new URLSearchParams(location.hash.slice(1)),menus);
+    }
     const results=new Map();
     function stop() {
       cancel?.();
@@ -137,6 +143,12 @@
     const select=(key,values,current,label)=>`<div class="ag-seg" role="group" aria-label="${label}">${
       Object.entries(values).map(([k,text])=>button(key,text,k,k===String(current))).join('')}</div>`;
 
+    function isPreset(i,assets) {
+      const {legs,mode}=preset(i,assets);
+      return legs.length===s.legs.length && mode===s.mode &&
+        legs.every((l,k)=>l.symbol===s.legs[k].symbol && s.legs[k].direction===1 &&
+          (mode!=='custom'||l.weight===s.legs[k].weight));
+    }
     function inputs(assets) {
       const rows=s.legs.map((l,i)=>{
         const m=assets.get(l.symbol), problem=issue(m);
@@ -149,12 +161,7 @@
           ${s.legs.length>2?`<button data-ma="remove" data-v="${i}" aria-label="Remove ${e(l.symbol)}">×</button>`:''}
         </div>`;
       }).join('');
-      const presetButtons=presets.map(([label],i)=>{
-        const {legs,mode}=preset(i,assets);
-        return button('preset',label,i,legs.length===s.legs.length && mode===s.mode &&
-          legs.every((l,k)=>l.symbol===s.legs[k].symbol && s.legs[k].direction===1 &&
-            (mode!=='custom'||l.weight===s.legs[k].weight)));
-      }).join('');
+      const presetButtons=presets.map(([label],i)=>button('preset',label,i,isPreset(i,assets))).join('');
       return `<div class="ag-presets" role="group" aria-label="Multi-asset presets">${presetButtons}</div>
         <div class="ag-leg-list">${rows}</div>
         <div class="ag-row ag-ma-actions">
@@ -183,8 +190,8 @@
         const q=clean(input.value);
         const rows=[...assets.values()].filter(m=>m.symbol!=='BASKET' &&
           clean(m.symbol+' '+m.name+' '+m.group).includes(q));
-        const priority=m=>(issue(m)?8:0)+(picked.has(m.symbol)?4:0)+
-          (m.symbol===q?0:m.symbol.startsWith(q)?1:2);
+        const priority=m=>m.symbol===q?-1:(issue(m)?8:0)+(picked.has(m.symbol)?4:0)+
+          (m.symbol.startsWith(q)?1:2);
         rows.sort((a,b)=>priority(a)-priority(b));
         menu.innerHTML=rows.map(m=>{
           const leg=makeLeg(m.symbol), role=type(leg,m), missing=issue(m);
@@ -198,7 +205,9 @@
       input.oninput=filter;
       input.onkeydown=ev=>{
         if (ev.key==='Escape') panel.hidden=true;
-        if (ev.key==='Enter') menu.querySelector('button:not(:disabled)')?.click();
+        // An exact match that is already selected or unavailable must not
+        // fall through to a similarly named leg (e.g. US2Y vs US2Y10Y).
+        if (ev.key==='Enter') menu.querySelector('button')?.click();
       };
       filter();
       input.focus();
@@ -335,9 +344,11 @@
       };
       function syncLink() {
         note.textContent='';
-        copy.disabled=badLink || !result;
-        if (copy.disabled) clearLink();
+        copy.disabled=badLink || !result || !!draft || (s.book && !book);
+        if (draft || badLink) clearLink();
         else setURL(address(s));
+        for (const b of slot.querySelectorAll('[data-ma=preset]'))
+          b.setAttribute('aria-pressed',String(!draft && isPreset(+b.dataset.v,assets)));
       }
       function metrics(b) {
         panel.querySelectorAll('[data-weight]').forEach((el,i)=>el.textContent=signed(b?.weights[i],''));
@@ -356,7 +367,8 @@
           } catch (err) { metrics(null); report(err.message); return; }
           metrics(book);
         }
-        chartStop=plot(box,page(result,book),e);
+        const view=page(result,book);
+        chartStop=plot(box,view,e,{tables:view.extra,band:view.band});
         for (const table of box.querySelectorAll('[data-table]')) {
           if (opened.has(table.dataset.table)) table.open=opened.get(table.dataset.table);
         }
@@ -369,6 +381,11 @@
           ${button('book','Portfolio','',s.book,!!excluded.length)}</div>${text}
           ${s.book?allocation():`<label class="ag-ma-check"><input type="checkbox" data-ma="native" ${s.native?'checked':''}>
             Plot signed move in ${l.type==='bond'?'% bond return':l.unit}</label>`}`;
+        if (draft) {
+          panel.querySelectorAll('[data-field]').forEach((el,i)=>el.value=draft[i]);
+          edit();
+          return;
+        }
         draw();
         syncLink();
       }
@@ -376,6 +393,7 @@
       // Keep focus and the typed text in place. An incomplete number clears
       // all dependent figures and disables sharing until it is valid.
       function edit() {
+        panel.querySelector('[data-ma=discard]')?.remove();
         const edits=[...panel.querySelectorAll('[data-field]')].map(input=>{
           const {field,num}=input.dataset, value=number(input.value);
           const valid=finite(value) && (field==='weight' || value>0);
@@ -383,13 +401,14 @@
           return {field,num,value,valid};
         });
         if (edits.some(v=>!v.valid)) {
-          copy.disabled=true;
-          note.textContent='';
-          clearLink();
+          draft=[...panel.querySelectorAll('[data-field]')].map(el=>el.value);
+          syncLink();
           metrics(null);
           report('Enter signed weights, a positive volatility target and positive durations.');
+          panel.insertAdjacentHTML('beforeend',button('discard','Discard incomplete edits',''));
           return;
         }
+        draft=null;
         for (const {field,num,value} of edits) {
           if (field==='target') s.target=value;
           else {
@@ -402,7 +421,6 @@
           const long=s.legs[b.dataset.v].direction===1;
           b.setAttribute('aria-pressed',String(b.dataset.ma==='long'?long:!long));
         }
-        for (const b of slot.querySelectorAll('[data-ma=preset]')) b.setAttribute('aria-pressed','false');
         draw();
         syncLink();
       }
@@ -416,6 +434,11 @@
         const b=ev.target.closest('button[data-ma]');
         if (!b || b.disabled) return;
         const {ma,v,position}=b.dataset;
+        if (ma==='discard') { draft=null; display(); return; }
+        if (draft && ['leg','book','long','short','mode','scale'].includes(ma)) {
+          panel.querySelector('[aria-invalid=true]')?.focus();
+          return;
+        }
         const finder=$('.ag-picker-results');
         if (ma==='find') return findLeg(finder,+v,assets);
         if (ma==='close') { finder.hidden=true; return; }
@@ -449,6 +472,7 @@
         }
         if (ma==='preset') {
           Object.assign(s,preset(+v,assets));
+          draft=null;
           badLink=false;
         } else if (ma==='pick' || ma==='remove') {
           if (ma==='pick') {
@@ -461,6 +485,7 @@
           }
           // Old notionals must never silently transfer to a different book.
           s.mode='eqvol';
+          draft=null;
           s.legs.forEach(l=>delete l.weight);
           badLink=false;
         } else if (ma==='long'||ma==='short') {
@@ -477,7 +502,7 @@
       const missing=s.legs.filter(l=>issue(assets.get(l.symbol)));
       if (missing.length) {
         const why=missing.map(l=>l.symbol+' · '+issue(assets.get(l.symbol))).join(' · ');
-        return report('Missing history · '+why+' Replace the unavailable leg to compare.');
+        return report('Missing history · '+why.replace(/\.$/,'')+'. Replace the unavailable leg to compare.');
       }
       const minimum=s.full?Math.max(60,+s.fwd):60;
       const metas=s.legs.map(l=>assets.get(l.symbol));
@@ -490,16 +515,17 @@
         data=await search({legs,method:s.method,minimum,win:s.win==='turn'?'turn':+s.win},status);
         if (!active() || !data) return;
         if (data.error) return report(data.error);
+        data.units=legs.map(l=>l.unit);
         if (results.size>=6) results.delete(results.keys().next().value);
         results.set(key,data);
       }
       result=data.result;
-      s.legs.forEach((l,i)=>l.unit=metas[i].group==='Rates'?'bp':'%');
+      s.legs.forEach((l,i)=>l.unit=data.units[i]);
       $('.ag-match-info').innerHTML=info(result,assets);
       updateAges();
       display();
     }
-    return {linked,open,stop,clearLink};
+    return {linked,open,stop,clearLink,follow};
   }
   window.AnalogsMulti={create};
 })();

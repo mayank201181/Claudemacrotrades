@@ -167,6 +167,8 @@
       live=false;
       chartStop?.();
       multi.stop();
+      multi.clearLink();
+      window.removeEventListener('hashchange',navigate);
       requests.forEach(c=>c.abort());
       clearInterval(timer);
       document.removeEventListener('visibilitychange',resume);
@@ -219,6 +221,18 @@
     const multi = window.AnalogsMulti.create({e,day,isoDay,signed,ageTag,updateAges,plot,read,
       historyLeg,windows:W,methods:METHODS,horizons:H,refresh:()=>show()});
     if (multi.linked) state.view='multi';
+    // Opening a second copied view may only change the fragment. Supersede
+    // the old Worker and rendering ticket, even during a slow first fetch.
+    function navigate() {
+      if (!alive()) return;
+      const next=location.hash.startsWith('#legs=');
+      if (next) multi.follow();
+      else if (state.view!=='multi' || location.hash) return;
+      const view=next?'multi':'asset';
+      if ($('.ag-choose')) change('view',view);
+      else state.view=view;
+    }
+    window.addEventListener('hashchange',navigate);
     const edition = ()=>state.archive ? index.summary.archive : index.summary;
     const tells = s => {
       const entry=(n,v)=>finite(v)?`<b>${signed(v)}</b><small>${n} cases</small>`:'—';
@@ -518,7 +532,7 @@
       <div><table><thead><tr><th>Match</th>${heading}</tr></thead><tbody>${body}</tbody></table></div></details>`;
   }
 
-  function plot(box,p,e) {
+  function plot(box,p,e,joint=null) {
     const lines=p.lines, $=s=>box.querySelector(s);
     const fullLeft=Math.min(...lines.map(l=>l.x[0])), fullRight=p.h||Math.max(...lines.map(l=>l.x.at(-1)));
     const total=fullRight-fullLeft, hidden=new Set(), pointers=new Map();
@@ -531,13 +545,13 @@
     const partial=p.daily && finals.length<lines.length-1;
     const n=finals.length;
     const stats=p.daily ? `<div class="ag-outcome"><b>+${p.h} sessions</b>
-       ${n?`<span>${p.multi?n+' complete':finals.filter(v=>v>0).length+'/'+n+' up'}</span><span>Median <b>${nativeValue(median(finals))}</b></span>
+       ${n?`<span>${joint?n+' complete':finals.filter(v=>v>0).length+'/'+n+' up'}</span><span>Median <b>${nativeValue(median(finals))}</b></span>
        <span>Range ${nativeValue(Math.min(...finals))} to ${nativeValue(Math.max(...finals))}</span>`:'No full paths'}</div>
        ${partial?`<p class="ag-stale">${lines.length-1-n} of ${lines.length-1} paths end early. Only complete paths enter these figures.</p>`:''}`:'';
     const leadLabel = p.daily && !p.lines[0].note?'Reference':p.lines[0].label;
     const rows=lines.map((l,i)=>{
       const caption=`${day(l.start)} – ${day(l.end)}`;
-      const distance=finite(l.distance)?` · ${p.method==='shape'?(p.multi?'mean ρ ':'ρ ')+(1-l.distance).toFixed(3):'gap '+l.distance.toFixed(2)}`:'';
+      const distance=finite(l.distance)?` · ${p.method==='shape'?(joint?'mean ρ ':'ρ ')+(1-l.distance).toFixed(3):'gap '+l.distance.toFixed(2)}`:'';
       const detail=`${i?'Through '+day(l.through)+distance:leadLabel}`;
       const move=p.daily?(i?nativeValue(l.move):'—'):'';
       return `<button class="ag-entry ag-line${i}" data-line="${i}" aria-pressed="true" aria-label="Toggle ${e(l.label)} ${e(caption)}">
@@ -560,15 +574,15 @@
          <div class="ag-tip" hidden></div>
        </div>
        <div class="ag-axis">${e(p.clock)}</div>
-       ${p.band?`<div class="ag-band-key"><i></i>Median and full range · ${p.band.count[0]} at match, ${p.band.count[p.h]} at +${p.h}
+       ${joint?.band?`<div class="ag-band-key"><i></i>Median and full range · ${joint.band.count[0]} at match, ${joint.band.count[p.h]} at +${p.h}
          <button data-range aria-pressed="true">Hide band</button></div>`:''}
        <div class="ag-row ag-hint"><span>Drag to inspect · pinch to zoom</span><button data-unhide>Show all</button></div>
-       ${stats}${p.extra||outcomes(p,e)}<div class="ag-leghead"><span>Start to match · tap to hide</span>
+       ${stats}${joint?.tables||outcomes(p,e)}<div class="ag-leghead"><span>Start to match · tap to hide</span>
        <span>${p.daily?'+'+p.h+' move':'Calendar dates'}</span></div>
        <div class="ag-legend">${rows}</div>
        <div class="ag-foot">${e(p.source)}${p.daily?' · reference '+e(day(asOf)):''}</div>`;
     const svg=$('.ag-svg'), tip=$('.ag-tip');
-    let band=p.band;
+    let band=joint?.band;
     let left=fullLeft, right=fullRight, xScale,yScale, width, height, cursor=null, pinch=null, drag=null;
     const pad={l:40,r:12,t:26,b:27};
     const clamp=(x,l,h)=>Math.max(l,Math.min(h,x));
@@ -576,7 +590,7 @@
     const fix=n=>+n.toFixed(2);
     const stencil=(k,x1,y1,x2,y2)=>`<line class="${k}" x1="${x1}" x2="${x2}" y1="${y1}" y2="${y2}"/>`;
     const label=(text,x,y,anchor='middle')=>`<text x="${x}" y="${y}" text-anchor="${anchor}">${e(text)}</text>`;
-    const suffix=p.unit==='%'||p.band?'%':p.unit==='bp'?' bp':'';
+    const suffix=p.unit==='%'||joint?.band?'%':p.unit==='bp'?' bp':'';
     function inspect(target) {
       const overlay=$('.ag-focus');
       if (!overlay) return;
@@ -704,7 +718,7 @@
       if (b.dataset.zoom==='reset') reset();
       if (b.dataset.zoom==='in') zoom(.66);
       if (b.hasAttribute('data-range')) {
-        band=band?null:p.band;
+        band=band?null:joint.band;
         b.setAttribute('aria-pressed', String(!!band));
         b.textContent=band?'Hide band':'Show band';
         draw();
