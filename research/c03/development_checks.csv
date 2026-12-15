@@ -1,0 +1,9 @@
+check,status,observed,expected,detail
+synthetic_test_core,PASS,ok,ok,
+synthetic_independent_test,PASS,ok,ok,
+synthetic_calendar_test,PASS,ok,ok,
+synthetic_forward_test,PASS,ok,ok,
+synthetic_schema,PASS,ok,ok,
+synthetic_test_pipeline,PASS,ok,ok,
+independent_development,PASS,90,90,"Nine pairs, two panels, five windows"
+development_family,PASS,16448,16448,
