@@ -70,3 +70,52 @@ def test_trend_recomputed_at_check_time():
     t = h.trend_tab(doc, date(2026, 12, 15))
     assert t["status"] == "fail" and t["repair"] == "trendlabels.yml" and t["as_of"] == "2026-12-14"
     assert h.trend_tab(doc, date(2026, 12, 14))["status"] == "ok"
+
+
+def test_refresh_once_when_many_lines_missed_the_close(monkeypatch):
+    from datetime import date
+    rows = [dict(id="EURUSD", last="2026-12-14", calendar="FX", status="fresh", lag_sessions=0, reason="previous_close")]
+    rows += [dict(id=f"P{i}", last="2026-12-11", calendar="FX", status="stale", lag_sessions=1,
+                  reason="no_new_fx_observation") for i in range(12)]
+    t = h.market_tab("hybrid", {"series": rows}, date(2026, 12, 14))
+    assert t["status"] == "warn" and t["repair"] is None and t["refresh"] == "hybrid.yml" and t["late_close"] == 12
+    t9 = h.market_tab("hybrid", {"series": rows[:10]}, date(2026, 12, 14))
+    assert t9["refresh"] is None
+    posted = []
+    monkeypatch.setattr(h, "post", lambda url, token, payload: posted.append(url) or 204)
+    monkeypatch.setattr(h, "runs", lambda wf, token: [])
+    tabs = [t]
+    # 07:40 SGT: too early.
+    assert h.repair(tabs, datetime(2026, 12, 14, 23, 40, tzinfo=UTC), "t", None) == []
+    log = h.repair(tabs, datetime(2026, 12, 15, 1, 0, tzinfo=UTC), "t", None)
+    assert log[0]["why"] == "refresh" and log[0]["result"] == "dispatched" and len(posted) == 1
+    # Once per Singapore day.
+    assert h.repair(tabs, datetime(2026, 12, 15, 3, 0, tzinfo=UTC), "t", {"repairs": log}) == log
+
+
+def test_vol_refresh_waits_for_a_hybrid_dispatched_in_the_same_round(monkeypatch):
+    monkeypatch.setattr(h, "post", lambda *a: 204)
+    monkeypatch.setattr(h, "runs", lambda wf, token: [])
+    tabs = [dict(branch="hybrid", refresh="hybrid.yml", as_of="2026-12-14"),
+            dict(branch="vol", refresh="vol.yml", as_of="2026-12-14")]
+    log = h.repair(tabs, datetime(2026, 12, 15, 1, 0, tzinfo=UTC), "t", None)
+    got = {x["workflow"]: x["result"] for x in log}
+    assert got == {"hybrid.yml": "dispatched", "vol.yml": "skipped: Hybrid still running"}
+    log2 = h.repair(tabs, datetime(2026, 12, 15, 1, 30, tzinfo=UTC), "t", {"repairs": log})
+    assert [x["result"] for x in log2[2:]] == ["dispatched"] and log2[2]["workflow"] == "vol.yml"
+
+
+def test_download_sends_token_to_the_api_only(monkeypatch):
+    from scripts import freshness as f
+    seen = []
+
+    class R:
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+        def read(self): return b"{}"
+    monkeypatch.setenv("GH_TOKEN", "tok")
+    monkeypatch.setattr(f.urllib.request, "urlopen", lambda req, timeout: seen.append(req) or R())
+    f.download("https://api.github.com/repos/x/y/git/ref/heads/a")
+    f.download("https://raw.githubusercontent.com/x/y/abc/file.json")
+    assert seen[0].get_header("Authorization") == "Bearer tok"
+    assert seen[1].get_header("Authorization") is None

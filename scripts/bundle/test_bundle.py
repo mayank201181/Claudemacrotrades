@@ -1,0 +1,122 @@
+"""Offline test of bundle.py: stubbed data branches and a temp project-files root (no network)."""
+import datetime as dt
+import os
+import sys
+import tempfile
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import bundle  # noqa: E402
+
+DESKPACK = bundle.deskpack  # the real function, before tests stub it
+
+DATA = {
+    "trend-data/labels.json": {"run_date": "2026-12-15", "n_stale": 1, "rows": [
+        {"asset": "USDJPY", "primary": "Up", "short": "Trend up", "short_days": 49, "momentum": "Momentum up",
+         "read": "Trend intact", "last_date": "2026-12-14", "stale": False, "changes": []},
+        {"asset": "AS51", "primary": "Down", "short": "Trend up", "short_days": 8, "momentum": "Momentum turned",
+         "read": "fading", "last_date": "2026-12-11", "stale": True, "sessions_behind": 1, "changes": ["flipped down"]}],
+        "reversals": [{"line": "AS51: momentum turned down"}]},
+    "technicals-data/index.json": {"as_of": "2026-12-14", "columns": ["asset", "id", "bars", "n", "hit", "mean", "label",
+                                                                      "stop", "target", "marker"],
+                                   "catalog": [{"id": 1, "name": "MACD signal cross", "timeframe": "D", "direction": "short"},
+                                               {"id": 2, "name": "MACD signal cross, against SMA 200", "timeframe": "D",
+                                                "direction": "short"}],
+                                   "live": [["DAX", 1, 0, 10, 0.5, 1, "NO EDGE", 1, 2, "new"],
+                                            ["DAX", 2, 0, 10, 0.5, 1, "NO EDGE", 1, 2, "new"],
+                                            ["SPX", 1, 3, 10, 0.5, 1, "NO EDGE", 1, 2, None]]},
+    "vol-data/brief.json": {"as_of": "2026-12-10", "iv_high": [
+        {"symbol": "USDJPY", "tenor": 21, "reading": "USDJPY 1M 12.00% IV ranks at the 95.0 percentile.", "date": "2026-12-09"}],
+        "travelling_more": [
+        {"symbol": "KOSPI", "tenor": 21, "recent": 24.8, "full": 7.0, "change_pct": 254, "end": "2026-12-10"}]},
+    "hybrid-data/brief.json": {"as_of": "2026-12-14", "unusual_now": [{"reading": "Over 3M, STI fell 16%.", "end": "2026-12-11"}]},
+    "hybrid-data/evolving/corr_shift.json": {"as_of": "2026-12-14", "pairs": 10, "significant": 1,
+                                             "email": [{"title": "1. Daily correlation", "lines": ["MOVE / US5Y: rho flipped"]}]},
+    "drivers-data/laggards.json": {"built_at": "2026-12-14T22:11:13+00:00", "expected_session": "2026-12-11", "fx": [
+        {"label": "USDSGD", "flag": "laggard", "horizon": "3m", "direction": "USD up",
+         "h": {"1w": {"z": -0.7}, "1m": {"z": -1.5}, "3m": {"z": -3.4}}, "trigger": {"status": "TRIGGERED", "date": "2026-12-14"}, "obs_date": "2026-12-14"},
+        {"label": "USDJPY", "flag": "", "h": {}}], "rates": {"1Y": []}},
+}
+
+
+def test_build():
+    bundle.get = lambda path, timeout=60: DATA[path]
+    bundle.deskpack = lambda: ["### 2g DESK PACK", "stub"]
+    now = dt.datetime(2026, 12, 15, 6, 45, tzinfo=bundle.SGT)
+    with tempfile.TemporaryDirectory() as root:
+        os.makedirs(os.path.join(root, "study_leads/leads"))
+        p = os.path.join(root, "study_leads/leads/study_leads_2026-12-15.txt")
+        open(p, "w").write("LEAD L1 test")
+        t = now.timestamp() - 600
+        os.utime(p, (t, t))
+        os.makedirs(os.path.join(root, "scanner"))
+        old = os.path.join(root, "scanner/extremes_latest.md")
+        open(old, "w").write("old scan")
+        t = now.timestamp() - 3 * 86400
+        os.utime(old, (t, t))
+        text, failed = bundle.build(root, now)
+    assert failed == [], failed
+    assert "Section 2 status: all ok" in text
+    assert "USDJPY | Up | Trend up (49)" in text and "2026-12-11 STALE by 1 weekday" in text
+    assert "1 stale at bundle time" in text and "- AS51: momentum turned down" in text
+    assert "DAX: MACD signal cross (D, short)" in text and "SPX:" not in text  # variants fold, only new signals
+    assert "2c VOL (Vol tab) built as of 2026-12-10 (STALE by 2 weekdays)" in text
+    assert "95.0 percentile. [observed 2026-12-09: STALE by 3 weekdays]" in text
+    assert "USDSGD | LAGGARD | 3m | USD up | -0.7/-1.5/-3.4 | TRIGGERED (2026-12-14)" in text and "USDJPY | " not in text.split("2f LAGGARDS")[1].split("2g")[0]
+    assert "(built today)" in text
+    assert "(+254%) [through 2026-12-10: STALE by 2 weekdays]" in text
+    assert "Over 3M, STI fell 16%. [through 2026-12-11: STALE by 1 weekday]" in text
+    assert "LEAD L1 test" in text
+    assert "3c EXTREMES SCANNER" in text and "OLDER THAN 30 H, not inlined" in text and "old scan" not in text
+    assert "3j REACTION TABLE: HOW FAR MARKETS MOVE ON EACH RELEASE (C03): not found" in text
+    assert text.rstrip().endswith("END INPUT BUNDLE 20261215")
+
+
+def test_frozen_trend_job():
+    """A Thursday trend file read on Tuesday: every row stale, no turn flags printed as current."""
+    data = dict(DATA)
+    data["trend-data/labels.json"] = dict(DATA["trend-data/labels.json"], run_date="2026-12-10", rows=[
+        dict(DATA["trend-data/labels.json"]["rows"][0], last_date="2026-12-10", stale=False)])
+    bundle.get = lambda path, timeout=60: data[path]
+    bundle.deskpack = lambda: ["stub"]
+    now = dt.datetime(2026, 12, 15, 6, 45, tzinfo=bundle.SGT)
+    with tempfile.TemporaryDirectory() as root:
+        text, _ = bundle.build(root, now)
+    assert "job STALE by 3 weekdays" in text and "1 stale at bundle time" in text
+    assert "2026-12-10 STALE by 2 weekdays" in text
+    assert "TURN FLAGS: not printed" in text and "- AS51: momentum turned down" not in text
+
+
+def test_deskpack_vol_dropped():
+    """The embedded desk pack keeps Countries and the reference index but not its own Vol section."""
+    import types
+    fake = types.SimpleNamespace(main=lambda: print("0 INDEX\n1 COUNTRIES\nc row\n\n2 VOL (Vol tab)\nIV HIGH: old\n\n3 HYBRID\nh row"))
+    real = bundle.importlib.util.module_from_spec
+    bundle.importlib.util.module_from_spec = lambda spec: fake
+    orig_exec = bundle.importlib.util.spec_from_file_location
+    bundle.importlib.util.spec_from_file_location = lambda *a: types.SimpleNamespace(loader=types.SimpleNamespace(exec_module=lambda m: None))
+    try:
+        out = "\n".join(DESKPACK())
+    finally:
+        bundle.importlib.util.module_from_spec = real
+        bundle.importlib.util.spec_from_file_location = orig_exec
+    assert "c row" in out and "h row" in out and "IV HIGH: old" not in out and "see section 2c" in out
+
+
+def test_failure_isolated():
+    def boom(path, timeout=60):
+        raise OSError("down")
+    bundle.get = boom
+    bundle.deskpack = lambda: ["stub"]
+    now = dt.datetime(2026, 12, 15, 6, 45, tzinfo=bundle.SGT)
+    with tempfile.TemporaryDirectory() as root:
+        text, failed = bundle.build(root, now)
+    assert set(failed) == {"trend", "technicals", "vol", "hybrid", "laggards"}
+    assert "Section 2 status: FAILED" in text and "END INPUT BUNDLE" in text
+
+
+if __name__ == "__main__":
+    test_build()
+    test_deskpack_vol_dropped()
+    test_frozen_trend_job()
+    test_failure_isolated()
+    print("ok")

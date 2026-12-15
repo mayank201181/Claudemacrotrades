@@ -1,8 +1,9 @@
-# Trend labels TL1 (spec v1, 12 Dec 2026): scripts/trendlabels/trendlabels.py, standard library only.
+# The standalone TL1 CLI remains stdlib-only. The combined job reuses the
+# Technicals libraries and its sealed cache of public market observations.
 # Publishes labels.json and report.txt to the branch `trend-data`, which the Trend tab and both Macro
 # Takeaways (rule "Reversals today") read. GitHub's schedules in this repo fire late, so several slots
 # follow the New York close; the Takeaways run computes the block itself when the file is older than
-# the latest session. Each run takes about a minute.
+# the latest session. Cold inputs and the post-close delay can extend a run.
 name: Trend labels
 on:
   schedule:
@@ -10,7 +11,9 @@ on:
     - cron: '22 22 * * 1-5'
     - cron: '41 22 * * 1-5'
     - cron: '13 23 * * 1-5'   # catches a late Treasury or MOF file
+    - cron: '23 2 * * 1-5'    # refresh JGBs and comparisons after the morning Technicals pass
     - cron: '17 10 * * 1-5'   # 18:17 SGT, after the Asia cash closes
+    - cron: '30 11 * * 1-5'   # pick up the 10:45 UTC Technicals comparisons after its 40m run window
   push:
     branches: [main]
     paths: ['scripts/trendlabels/**', '.github/workflows/trendlabels.yml']
@@ -24,9 +27,12 @@ jobs:
   refresh:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 40
     env:
       PYTHONUNBUFFERED: 1
+      OPENBLAS_NUM_THREADS: 1
+      MKL_NUM_THREADS: 1
+      OMP_NUM_THREADS: 1
     steps:
       - uses: actions/checkout@v4
         with:
@@ -34,20 +40,42 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+          cache: pip
+          cache-dependency-path: |
+            hybrid/requirements.txt
+            technicals/requirements.txt
       - name: Rule checks
-        run: python -m pip install -q pytest && python -m pytest -q scripts/trendlabels
+        run: |
+          python -m pip install -q pytest -r hybrid/requirements.txt -r technicals/requirements.txt
+          python -m pytest -q scripts/trendlabels tests/test_c05_*.py
+      - name: Restore Technicals market history (sealed, read only)
+        uses: actions/cache/restore@v4
+        continue-on-error: true
+        with:
+          path: ${{ runner.temp }}/technicals-vault/history.aes
+          key: technicals-sealed-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: technicals-sealed-v1-
+      - name: Prepare transient working directory outside the checkout
+        env:
+          HYBRID_CACHE_KEY: ${{ secrets.HYBRID_CACHE_KEY }}
+        run: |
+          archive="$RUNNER_TEMP/technicals-vault/history.aes"
+          mkdir -p "$RUNNER_TEMP/ta-history"
+          if test -s "$archive" && test -n "$HYBRID_CACHE_KEY"; then
+            python -m hybrid.cache_vault unseal --cache "$RUNNER_TEMP/ta-history" --archive "$archive"
+          fi
       - name: Build labels.json (labels, dates and unit-free ratios only; no price levels)
         run: |
-          python -I scripts/trendlabels/trendlabels.py --out out
+          python -m scripts.trendlabels.desk --root "$RUNNER_TEMP/ta-history" --out out
           python - <<'EOF'
           import json, sys
           d = json.load(open('out/labels.json'))
-          print(d['n_rows'], 'rows,', d['n_stale'], 'behind, errors:', d['errors'])
+          print(d['n_rows'], 'rows,', d['n_stale'], 'behind, errors:', sorted(d['errors']))
           bad = [k for r in d['rows'] for k in ('level', 'atr20', 'ma5', 'ma35', 'ma20', 'ma100', 'prior5_high', 'prior5_low') if k in r]
           bad += ['history.c' for r in d['rows'] for h in r.get('history', []) if 'c' in h]
           if bad:
               print('price fields in public labels.json:', sorted(set(bad))); sys.exit(1)
-          sys.exit(0 if d['n_rows'] >= 30 else 1)
+          sys.exit(0 if sum(r['cls'] != 'ratio' for r in d['rows']) >= 30 else 1)
           EOF
           # Public repo: the log shows counts only, never levels (Astra A57, 12 Dec 2026).
       - name: Publish to trend-data
@@ -57,6 +85,6 @@ jobs:
           cd out
           mkdir -p site && echo '{"git":{"deploymentEnabled":false}}' > site/vercel.json
           git init -q -b trend-data
-          git add -- labels.json report.txt site/vercel.json
+          git add -- labels.json report.txt site/vercel.json $(ls ta_summary.json ta_summary.txt 2>/dev/null)
           git -c user.name='trend-data bot' -c user.email='actions@users.noreply.github.com' commit -q -m "Trend labels $(date -u +%FT%TZ)"
           git push -q --force "https://x-access-token:${PUBLISH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/trend-data

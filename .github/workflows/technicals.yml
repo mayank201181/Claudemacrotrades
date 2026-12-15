@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'technicals/indicators.py'
+      - 'technicals/comparisons.py'
+      - 'scripts/trendlabels/ta_metrics.py'
       - 'technicals/indicators.md'
       - 'technicals/indicator_publish.py'
       - 'technicals/indicator_retention.py'
@@ -38,6 +40,7 @@ on:
       - '.github/workflows/technicals.yml'
   schedule:
     - cron: '15 22 * * 1-5'   # 17:15 New York in winter, 18:15 in summer
+    - cron: '37 1 * * 1-5'    # Japan Ministry of Finance files can arrive after the US run
     - cron: '45 10 * * 1-5'   # after the covered Asia cash closes, including India
   workflow_dispatch:
 permissions:
@@ -108,6 +111,8 @@ jobs:
         run: |
           python -m technicals.chart_archive prepare --root "$PRIVATE_ROOT" --public out --out "$RUNNER_TEMP/chart-upload"
           PYTHONPATH=. python tests/technicals/a53_chart_parity.py --release "$RUNNER_TEMP/chart-upload" --public out
+      - name: Build price-free A51 comparisons for Trend and Technicals
+        run: python -m technicals.comparisons --root "$PRIVATE_ROOT" --public out
       - name: Seal updated history
         id: seal
         if: steps.vault.outputs.enabled == 'true'
@@ -137,7 +142,7 @@ jobs:
         run: |
           cd out
           git init -q -b technicals-data
-          git add -- freshness.json index.json brief.json assets indicators.json indicator-assets indicator-studies site/vercel.json
+          git add -- ta_comparisons.json freshness.json index.json brief.json assets indicators.json indicator-assets indicator-studies site/vercel.json
           git -c user.name='technicals-data bot' -c user.email='actions@users.noreply.github.com' commit -q -m "Technicals statistics $(date -u +%FT%TZ)"
           git push -q --force "https://x-access-token:${PUBLISH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/technicals-data
       - name: Verify published market-session freshness

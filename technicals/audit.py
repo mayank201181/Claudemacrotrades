@@ -306,6 +306,8 @@ def audit_output(root, *, allow_legacy=False):
         from .indicator_audit import audit_indicator_output, output_paths
 
         expected_paths.update(output_paths(assets))
+        if "ta_comparisons.json" in paths:
+            expected_paths.add("ta_comparisons.json")
         require(paths == expected_paths, "unexpected or missing publication file")
         indicator_report = audit_indicator_output(root, idx, allow_legacy=allow_legacy)
     else:
