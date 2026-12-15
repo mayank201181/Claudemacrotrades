@@ -5,7 +5,8 @@ from .expansion import catalogue, ROOT
 import sys
 from datetime import datetime, date, timezone
 from pathlib import Path
-from .build import SCOPE, FINDING, LABEL
+from .build import scope, FINDING, LABEL
+from . import diagnostics as diag
 from .engine import PAIRS, CLOCKS, deadline
 
 BUCKETS = {'Japan','Europe','total','hedged','global_us'}
@@ -21,11 +22,43 @@ def keys(obj, fields):
 
 
 def validate(doc):
-    keys(doc,'version generated_utc as_of week_end verdict scope finding origins daily weekly thresholds coverage')
-    require(type(doc['version']) is int and doc['version']==1 and doc['scope']==SCOPE and
+    # A later first release may have been written by the pre-diagnostic version.
+    fields = 'version generated_utc as_of week_end verdict scope finding origins daily weekly thresholds coverage'
+    if 'issuer_http' in doc or 'excluded_issuers' in doc:
+        fields += ' issuer_http excluded_issuers'
+    keys(doc, fields)
+    with diag.stage('audit_http'):
+        excluded = doc.get('excluded_issuers', [])
+        require(isinstance(excluded, list) and excluded == sorted(set(excluded))
+                and set(excluded) <= {'amone', 'amova', 'smdam'})
+        if 'issuer_http' in doc:
+            diag.validate_counts(doc['issuer_http'])
+    require(type(doc['version']) is int and doc['version']==1 and doc['scope']==scope(excluded) and
             doc['verdict']==LABEL and doc['finding']==FINDING and doc['thresholds']==dict(low=None,high=None))
     t = datetime.fromisoformat(doc['generated_utc'])
     require(t.tzinfo and t.utcoffset()==timezone.utc.utcoffset(t))
+    with diag.stage('audit_coverage'):
+        check_coverage(doc, t)
+    with diag.stage('audit_origins'):
+        check_origins(doc, t)
+    with diag.stage('audit_series'):
+        check_series(doc, t)
+
+
+def unique(items):
+    d = dict(items)
+    require(len(d)==len(items))
+    return d
+
+
+def audit(path):
+    with diag.stage('audit_json'):
+        doc = json.loads(Path(path).read_bytes(),object_pairs_hook=unique)
+    with diag.stage('audit_schema'):
+        validate(doc)
+
+
+def check_coverage(doc, t):
     cov = doc['coverage']
     keys(cov,'as_of classes Japan Europe total unhedged hedged pct prospective private_ready mufg')
     require(cov['as_of']==doc['as_of'] and type(cov['classes']) is int and 0<cov['classes']<=5000)
@@ -47,6 +80,9 @@ def validate(doc):
     keys(m,'registered failed refused')
     require(type(m['refused']) is bool and type(m['registered']) is int and type(m['failed']) is int
             and 0<=m['failed']<=m['registered']<1000)
+
+
+def check_origins(doc, t):
     require(set(doc['origins'])==set(PAIRS))
     for k,pair in PAIRS.items():
         r = doc['origins'][k]
@@ -57,6 +93,9 @@ def validate(doc):
             require(stamp<=t.date() and r==dict(**deadline(*CLOCKS[k],stamp,t),pair=pair))
         else:
             require(r==dict(pair=pair,as_of=None,due=None,next_due_utc=None,stale_days=None,status='unavailable'))
+
+
+def check_series(doc, t):
     for freq, tail in [('daily','as_of'),('weekly','week_end')]:
         w = freq=='weekly'
         rows = doc[freq]
@@ -87,19 +126,10 @@ def validate(doc):
                             require(0<=x<=100)
                 require((stats['value'] is None)==(stats['pct'] is None))
             if s['total']['value'] is not None:
-                require(abs(s['total']['value']-sum(s[k]['value'] for k in CLOCKS))<3e-8)
+                with diag.stage('audit_accounting'):
+                    require(abs(s['total']['value']-sum(s[k]['value'] for k in CLOCKS))<3e-8)
         require(rows[-1]['series']['total']['value'] is not None)
 
 
-def unique(items):
-    d = dict(items)
-    require(len(d)==len(items))
-    return d
-
-
-def audit(path):
-    validate(json.loads(Path(path).read_bytes(),object_pairs_hook=unique))
-
-
 if __name__=='__main__':
-    audit(sys.argv[1])
+    diag.guarded(lambda: audit(sys.argv[1]), 'audit_schema')

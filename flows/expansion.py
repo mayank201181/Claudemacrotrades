@@ -10,7 +10,9 @@ from urllib.parse import urlsplit
 
 import pandas as pd
 
-from .sources import ROOT, register, download, parse
+from .sources import ROOT, register, download, parse, Refused
+from . import diagnostics as diag
+import requests
 
 
 def catalogue(path):
@@ -21,14 +23,62 @@ def catalogue(path):
     return rows
 
 
-def history(get=download):
-    """One request per file. A refusal stops the entire optional publisher."""
-    baseline = register()
-    optional = catalogue(ROOT/'mufg.csv')
-    if len({r['url'] for r in baseline + optional}) != len(baseline) + len(optional):
-        raise ValueError('Duplicate source file')
-    frames = {r['id']: parse(get(r['url']), r) for r in baseline}
-    return add_optional(baseline, frames, optional, get)
+def check_first_mufg():
+    """Check one inception file only if first publication stopped before collection.
+
+    A failed FX preflight would otherwise make runner access unknowable. The
+    regular collector never runs on this path. Never bypass the policy gate.
+    """
+    try:
+        fund = next(f for f in catalogue(ROOT/'mufg.csv') if f['id']=='253266')
+        download(fund['url'])
+    except Exception:
+        # The original FX fault takes precedence. A response, if any, was counted.
+        pass
+
+
+def history(get=download, *, previous=None):
+    """A refused Japanese publisher need not veto the first two-origin snapshot.
+
+    Keep an entire publisher together. An existing publication can only gain
+    publishers. Bad files, changed schemas or a lost origin still fail closed.
+    """
+    with diag.stage('register'):
+        baseline = register()
+        optional = catalogue(ROOT/'mufg.csv')
+        if len({r['url'] for r in baseline + optional}) != len(baseline) + len(optional):
+            raise ValueError('Duplicate source file')
+        groups = {}
+        for row in baseline:
+            groups.setdefault(diag.issuer(row['url']), []).append(row)
+
+    # Probe the optional issuer through its normal single download path before
+    # any required publisher can stop collection. Never retry a refused host.
+    funds, frames, status = add_optional([], {}, optional, get)
+    omitted = {}
+    formerly_omitted = set((previous or {}).get('excluded_issuers', []))
+    for name, rows in groups.items():
+        local = {}
+        for row in rows:
+            try:
+                raw = get(row['url'])
+            except (PermissionError, requests.RequestException) as exc:
+                code = (exc.code if isinstance(exc, Refused) else
+                        'source_policy' if isinstance(exc, PermissionError) else 'source_transport')
+                if name == 'ssga' or (previous and name not in formerly_omitted):
+                    raise diag.Fault(code) from None
+                omitted[name] = code
+                break
+            with diag.stage('source_parse'):
+                local[row['id']] = parse(raw, row)
+        else:
+            frames.update(local)
+            funds.extend(rows)
+    if not any(f['origin']=='Japan' and f['bucket']=='us' and f['hedge']=='no' for f in funds):
+        raise diag.Fault(next(iter(omitted.values()), 'source_required'))
+    # Preserve the frozen summation order even though requests are grouped by host.
+    active = [r for r in baseline + optional if r['id'] in frames]
+    return active, frames, status, sorted(omitted)
 
 
 def add_optional(funds, frames, optional, get):
@@ -47,6 +97,10 @@ def add_optional(funds, frames, optional, get):
                 raise ValueError('Empty')
             frames[f['id']] = frame
             funds.append(f)
+        except requests.RequestException:
+            # No HTTP response is not evidence of a refusal.
+            failed = len(optional) - sum(f['id'] in frames for f in optional)
+            break
         except PermissionError:
             refused = True
             failed += 1
@@ -155,7 +209,7 @@ def coverage(funds, frames, rates, stamp, optional=None, booked=None, ready=Fals
         local = float(prior.assets.iloc[-1])
         spot = 1. if f['currency']=='USD' else float(rates[f['currency']].get(d,float('nan')))
         if not (math.isfinite(spot) and spot>0 and math.isfinite(local) and local>=0):
-            raise ValueError('Unpriced coverage')
+            raise diag.Fault('coverage_fx')
         dollars = local / spot / 1e9
         by_origin[f['origin']] += dollars
         if f['hedge']=='yes':

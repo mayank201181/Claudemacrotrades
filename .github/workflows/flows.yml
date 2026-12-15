@@ -51,11 +51,13 @@ jobs:
         run: |
           for file in coverage.csv bars/USDJPY.csv bars/EURUSD.csv bars/GBPUSD.csv bars/DXY.csv; do
             test -s "${NY17_TECHNICALS_ROOT:?}/$file" ||
-              { echo "::error::FX history unavailable. Previous release retained."; exit 1; }
+              { echo "::error::fx_metadata. Previous release retained."; exit 1; }
           done
       - name: Restore private prospective book and reserve at most one capture per day
         if: steps.layer.outputs.active == 'true'
-        run: python -m scripts.flows_private restore
+        run: |
+          python -m scripts.flows_private restore 2>/dev/null ||
+            { echo "::error::private_store"; exit 1; }
       - name: Build and validate an isolated aggregate commit
         if: steps.layer.outputs.active == 'true'
         shell: bash
@@ -67,30 +69,47 @@ jobs:
           ref=refs/heads/flows-data
           origin="https://github.com/${GITHUB_REPOSITORY}.git"
           previous=()
+          export FLOWS_SAFE="$RUNNER_TEMP/flows.safe"
+          # Suppress both channels, even when imports or native libraries fail.
+          # Only the independent, stdlib allow-list may render a public reason.
+          flows_checked() {
+            local fallback="$1" note
+            shift
+            rm -f -- "$FLOWS_SAFE"
+            if ! "$@" >/dev/null 2>&1; then
+              note=$(python -m flows.diagnostics "$fallback" 2>/dev/null) || note="$fallback"
+              echo "::error::Collector failed. ${note:-$fallback}. Previous release retained."
+              exit 1
+            fi
+          }
           # Only an empty successful listing authorises first publication.
-          existing=$(git ls-remote --heads "$origin" "$ref")
+          existing=$(git ls-remote --heads "$origin" "$ref" 2>/dev/null) ||
+            { echo "::error::release_lookup"; exit 1; }
           if [[ -n "$existing" ]]; then
-            git -C "$release" fetch -q --no-tags --depth=1 "$origin" "$ref"
+            flows_checked release_fetch git -C "$release" fetch -q --no-tags --depth=1 "$origin" "$ref"
             git -C "$release" reset --soft FETCH_HEAD
-            git -C "$release" show HEAD:flows.json > "$RUNNER_TEMP/previous.json"
-            python -m flows.audit "$RUNNER_TEMP/previous.json" >/dev/null 2>&1
+            git -C "$release" show HEAD:flows.json > "$RUNNER_TEMP/previous.json" 2>/dev/null ||
+              { echo "::error::previous_receipt"; exit 1; }
+            flows_checked previous_receipt python -m flows.audit "$RUNNER_TEMP/previous.json"
             previous=(--previous "$RUNNER_TEMP/previous.json")
           fi
           # Never stream provider responses, raw fields or tracebacks to public logs.
           mkdir out
-          python -m flows.build --out out "${previous[@]}" >/dev/null 2>&1 ||
-            { echo "::error::Collector failed. Previous release retained."; exit 1; }
-          python -m flows.audit out/flows.json >/dev/null 2>&1 ||
-            { echo "::error::Aggregate audit failed. Previous release retained."; exit 1; }
+          flows_checked startup python -m flows.build --out out "${previous[@]}"
+          note=$(python -m flows.diagnostics ok 2>/dev/null) || note=unknown
+          echo "::notice::Collector ${note}"
+          flows_checked audit_schema python -m flows.audit out/flows.json
           cp out/flows.json "$release/flows.json"
           mkdir "$release/site"
           echo '{"git":{"deploymentEnabled":false}}' > "$release/site/vercel.json"
           git -C "$release" add -- flows.json site/vercel.json
           git -C "$release" -c user.name='flows bot' -c user.email='actions@users.noreply.github.com' commit --allow-empty -q -m "Foreign equity flows $(date -u +%FT%TZ)"
-          python -m scripts.flows_release "$release" out/flows.json "${previous[@]}"
+          flows_checked release python -m scripts.flows_release "$release" out/flows.json "${previous[@]}"
       - name: Confirm private state before publishing any derived result
         if: steps.layer.outputs.active == 'true' && env.A68_PRIVATE_STATE != ''
-        run: python -m scripts.flows_private persist
+        run: |
+          python -m scripts.flows_private persist 2>/dev/null ||
+            { echo "::error::private_store"; exit 1; }
       - name: Remove private working files
         if: always() && steps.layer.outputs.active == 'true'
         run: rm -f -- "${RUNNER_TEMP:?}/a68-private/state.json" "$RUNNER_TEMP/a68-private/receipt"

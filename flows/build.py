@@ -13,7 +13,7 @@ from drivers_live.build import completed_day
 from hybrid.ny_fx import _canonical_rows, DUKA, YAHOO
 from scripts.freshness import is_session
 from .engine import PAIRS, CLOCKS, aggregate, deadline
-from . import expansion
+from . import expansion, diagnostics as diag
 from .desk_clock import completed_dxy, ice_weekly_close
 
 START = pd.Timestamp('2016-07-11')
@@ -22,32 +22,61 @@ FINDING = 'DXY +1w study · 96% of shuffles and 82% of lag placebos beat flow on
 LABEL = 'DESCRIPTIVE ONLY'
 
 
+def scope(excluded):
+    names = {'amone': 'AM One', 'amova': 'Amova', 'smdam': 'Sumitomo Mitsui DS'}
+    if not excluded:
+        return SCOPE
+    return 'Incomplete coverage. Unavailable publishers include ' + ', '.join(
+        names[k] for k in excluded) + '. ' + SCOPE
+
+
 def markets(root, now, *, gbp=False):
     """Reuse trusted session bars only. No daily FX snapshots or H.10 fallback."""
-    with (root / 'coverage.csv').open(encoding='utf-8-sig') as fh:
-        rows = {r['asset']: r for r in csv.DictReader(fh)}
+    with diag.stage('fx_metadata'):
+        with (root / 'coverage.csv').open(encoding='utf-8-sig', newline='') as fh:
+            rows = {}
+            for row in csv.DictReader(fh):
+                key = row['asset']
+                if key in rows:
+                    raise diag.Fault('fx_metadata')
+                rows[key] = row
     series = {}
     for sym in (('USDJPY','EURUSD','DXY','GBPUSD') if gbp else ('USDJPY','EURUSD','DXY')):
         file = root / 'bars' / (sym + '.csv')
-        cutoff = completed_day(sym, now)
-        if sym == 'DXY':
-            if not rows[sym]['source'].startswith('Yahoo chart | DX-Y.NYB '):
-                raise ValueError('Unexpected index')
-            q = pd.read_csv(file, index_col='date', parse_dates=True).close
-            if (not q.index.is_unique or not q.index.is_monotonic_increasing or
-                    not np.isfinite(q).all() or not q.gt(0).all()):
-                raise ValueError('Invalid index')
+        with diag.stage('fx_metadata'):
             row = rows[sym]
-            if (int(row['rows'])!=len(q) or row['first']!=str(q.index[0].date())
-                    or row['last']!=str(q.index[-1].date())):
-                raise ValueError('Index metadata mismatch')
-            series[sym] = completed_dxy(q, now)
+            source = row['source']
+            count = int(row['rows'])
+            if not count or not row['first'] or not row['last'] or not file.is_file():
+                raise diag.Fault('fx_metadata')
+        with diag.stage('fx_calendar'):
+            cutoff = completed_day(sym, now)
+        if sym == 'DXY':
+            if not source.startswith('Yahoo chart | DX-Y.NYB '):
+                raise diag.Fault('fx_index_source')
+            with diag.stage('fx_index_bars'):
+                q = pd.read_csv(file, index_col='date', parse_dates=True).close
+                if (not isinstance(q.index, pd.DatetimeIndex) or not q.index.is_unique
+                        or not q.index.is_monotonic_increasing or not np.isfinite(q).all()
+                        or not q.gt(0).all()):
+                    raise diag.Fault('fx_index_bars')
+                if (count!=len(q) or row['first']!=str(q.index[0].date())
+                        or row['last']!=str(q.index[-1].date())):
+                    raise diag.Fault('fx_metadata')
+            with diag.stage('fx_calendar'):
+                series[sym] = completed_dxy(q, now)
         else:
-            bars = _canonical_rows(file, cutoff.isoformat(), rows[sym])
-            series[sym] = pd.Series({pd.Timestamp(k): v.close for k, v in bars.items()
-                                     if v.source in (DUKA, YAHOO)}, dtype=float).sort_index()
+            if not source.startswith(('Dukascopy BID hourly -> 17:00', 'Yahoo chart 60m -> 17:00')):
+                raise diag.Fault('fx_source')
+            with diag.stage('fx_bars'):
+                bars = _canonical_rows(file, cutoff.isoformat(), row)
+                # The shared reader assigns NATIVE when the sidecar disagrees.
+                if any(v.source not in (DUKA, YAHOO) for v in bars.values()):
+                    raise diag.Fault('fx_metadata')
+                series[sym] = pd.Series({pd.Timestamp(k): v.close for k, v in bars.items()},
+                                        dtype=float).sort_index()
         if not len(series[sym]) or series[sym].index[0] > (pd.Timestamp('2025-08-27') if sym=='GBPUSD' else START):
-            raise ValueError('Insufficient native history')
+            raise diag.Fault('fx_history_short')
     return series
 
 
@@ -94,7 +123,7 @@ def statistics(df, markets=None):
     return list(rows.values())
 
 
-def document(funds, frames, quotes, now, previous=None, *, optional=None, booked=None, ready=False):
+def document(funds, frames, quotes, now, previous=None, *, optional=None, booked=None, ready=False, excluded=()):
     # Common cutoff for the daily table. The effective as-of for each origin is independent.
     rates = dict(JPY=quotes['USDJPY'], EUR=1 / quotes['EURUSD'])
     if 'GBPUSD' in quotes:
@@ -112,30 +141,35 @@ def document(funds, frames, quotes, now, previous=None, *, optional=None, booked
             last = min(last, rates[currency].index[-1])
         origins[origin] = dict(**deadline(*CLOCKS[origin],last.date(),now), pair=pair)
     daily, weekly, _, _ = aggregate(funds,frames,rates,cutoff,START)
+    # Later-inception Japanese coverage can leave long Europe-only prefixes.
+    # They are not valid observations for the two-origin rank or z-score.
+    for panel in (daily, weekly):
+        panel['total'] = panel.total.where(panel[['Japan','Europe']].notna().all(axis=1))
     # Missing tail stays missing. Never update last observation on the strength of a run alone.
     daily = daily.loc[:daily.total.last_valid_index()]
     weekly = weekly.loc[:weekly.total.last_valid_index()]
     if (daily.empty or weekly.empty or daily.total.count() < 250 or weekly.total.count() < 52
             or weekly.total.tail(13).isna().sum() > 2):
-        raise ValueError('Aggregate coverage insufficient')
+        raise diag.Fault('aggregate_coverage')
     cov = expansion.coverage(funds, frames, rates, daily.index[-1], optional, booked, ready)
     doc = dict(version=1, coverage=cov, generated_utc=now.astimezone(timezone.utc).isoformat(timespec='seconds'),
                as_of=str(daily.index[-1].date()), week_end=str(weekly.index[-1].date()),
-               verdict=LABEL, scope=SCOPE, finding=FINDING, origins=origins,
+               verdict=LABEL, scope=scope(excluded), finding=FINDING, origins=origins,
+               issuer_http=diag.counts, excluded_issuers=list(excluded),
                thresholds={'low':None,'high':None}, daily=statistics(daily), weekly=statistics(weekly,quotes))
     if previous:
         old_mu = previous['coverage']['mufg']
         mu = cov['mufg']
         if (old_mu['registered'] - old_mu['failed'] > mu['registered'] - mu['failed']
                 or previous['coverage']['classes'] > cov['classes']):
-            raise ValueError('Previously observed class coverage lost')
+            raise diag.Fault('coverage_lost')
         for name in ['daily','weekly']:
             rows = {r['date']: r for r in doc[name]}
             for old in previous[name]:
                 row = rows.get(old['date'])
                 if not row or any(v['value'] is not None and row['series'][key]['value'] is None
                                   for key,v in old['series'].items()):
-                    raise ValueError('Aggregate history lost')
+                    raise diag.Fault('history_lost')
     return doc
 
 
@@ -145,16 +179,32 @@ def main():
     ap.add_argument('--previous', type=Path)
     args = ap.parse_args()
     now = datetime.now(timezone.utc)
-    quotes = markets(Path(os.environ['NY17_TECHNICALS_ROOT']), now, gbp=True)
-    funds, frames, optional = expansion.history()
-    prior = json.loads(args.previous.read_text()) if args.previous else None
-    booked, ready = expansion.private_capture(funds, frames, now, prior)
-    doc = document(funds, frames, quotes, now, prior, optional=optional, booked=booked, ready=ready)
-    from .audit import validate
-    validate(doc)
-    args.out.mkdir(parents=True, exist_ok=True)
-    (args.out / 'flows.json').write_text(json.dumps(doc, allow_nan=False,separators=(',',':'))+'\n')
+    diag.counts = diag.empty()
+    from .sources import robots
+    robots.cache_clear()
+    try:
+        with diag.stage('fx_metadata'):
+            quotes = markets(Path(os.environ['NY17_TECHNICALS_ROOT']), now, gbp=True)
+    except diag.Fault:
+        if args.previous is None and os.environ.get('FLOWS_SAFE'):
+            expansion.check_first_mufg()
+        raise
+    with diag.stage('previous_receipt'):
+        prior = json.loads(args.previous.read_text()) if args.previous else None
+    with diag.stage('source_required'):
+        funds, frames, optional, excluded = expansion.history(previous=prior)
+    with diag.stage('private_store'):
+        booked, ready = expansion.private_capture(funds, frames, now, prior)
+    with diag.stage('aggregate'):
+        doc = document(funds, frames, quotes, now, prior, optional=optional,
+                       booked=booked, ready=ready, excluded=excluded)
+    with diag.stage('audit_schema'):
+        from .audit import validate
+        validate(doc)
+    with diag.stage('output'):
+        args.out.mkdir(parents=True, exist_ok=True)
+        (args.out / 'flows.json').write_text(json.dumps(doc, allow_nan=False,separators=(',',':'))+'\n')
 
 
 if __name__ == '__main__':
-    main()
+    diag.guarded(main, 'startup')
