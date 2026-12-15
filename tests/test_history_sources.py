@@ -189,3 +189,20 @@ def test_yahoo_equity_futures_bar_after_the_reopen_is_not_a_close(monkeypatch):
     # Inside the halt hour nothing has traded since 17:00.
     payload["meta"] = dict(meta, regularMarketTime=reopen - 3660)
     assert [r[0] for r in sources._yahoo_daily("ES=F", days[0], days[1], now)[0]] == ["2026-12-11", "2026-12-14"]
+
+
+def test_dukascopy_request_reaches_the_last_complete_hour(monkeypatch, specs):
+    # 17:50 New York on a winter weekday: the 16:00-17:00 bar (21:00Z) is complete and must be requested.
+    day = date(2026, 12, 15)
+    now = pd.Timestamp("2026-12-15T22:50:00Z")
+    ctx = sources.Context([specs["USDJPY"]], str(day), str(day), False)
+    ctx.now = now
+    cuts = []
+    monkeypatch.setattr(sources.feeds, "duka_request", lambda sym, root, cut, limit, *a, **kw: cuts.append(cut) or [])
+    monkeypatch.setattr(sources.feeds, "duka_frame", lambda *a: pd.DataFrame(columns=["open", "high", "low", "close"]))
+    try:
+        sources._ny(ctx, "USDJPY", "duka", day, day)
+    except Exception:
+        pass
+    last_bar = int(pd.Timestamp("2026-12-15T21:00:00Z").timestamp())
+    assert cuts and last_bar < cuts[0] < last_bar + 3600
