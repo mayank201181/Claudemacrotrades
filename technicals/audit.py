@@ -30,6 +30,7 @@ from .publish import (
     rank_key,
     signal_catalog,
 )
+from .release_clock import CLOCK_KEYS, clock_matches, completed_week, row_clock
 
 LABELS = {"PASS", "WATCH", "NO EDGE"}
 
@@ -155,7 +156,7 @@ def audit_output(root, *, allow_legacy=False):
             "weekly",
             "weeklyStatus",
         ]
-        fields(item, keys + ["expected", "barType"], keys)
+        fields(item, keys + ["expected", "barType", *CLOCK_KEYS], keys)
         require(
             item.get("barType") in (None, "ohlc", "close-only", "unavailable"),
             "invalid input type",
@@ -181,10 +182,12 @@ def audit_output(root, *, allow_legacy=False):
         date_string(item.get("expected"))
         for date_key in ("daily", "weekly"):
             date_string(item[date_key])
+        timing = row_clock(idx["as_of"], asset, item["daily"], item.get("expected"))
+        legacy_clock = allow_legacy and not any(k in item for k in CLOCK_KEYS)
+        require(legacy_clock or clock_matches(item, timing), "asset clock mismatch")
         require(
-            all(
-                item[k] is None or item[k] <= idx["as_of"] for k in ("daily", "weekly")
-            ),
+            (not item["daily"] or item["daily"] <= idx["as_of"])
+            and completed_week(asset, item["weekly"], item["daily"], idx["as_of"]),
             "source as-of is in future",
         )
         path = root / "assets" / (asset + ".json")
@@ -202,7 +205,8 @@ def audit_output(root, *, allow_legacy=False):
             "rows",
             "build_id",
         ]
-        fields(shard, keys, keys, ("state", "columns", "rows"))
+        fields(shard, keys + ([] if legacy_clock else list(CLOCK_KEYS)), keys, ("state", "columns", "rows"))
+        require(legacy_clock or clock_matches(shard, timing), "shard clock mismatch")
         require(
             shard["asset"] == asset
             and shard["as_of"] == idx["as_of"]

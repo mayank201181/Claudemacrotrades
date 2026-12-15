@@ -8,6 +8,7 @@ import pandas as pd
 
 from .indicators import CATALOG, latest
 from .publish import TIMEFRAMES, encoded
+from .release_clock import row_clock
 
 LIMIT = 300_000
 META_KEYS = ("id", "name", "group", "daily", "weekly", "status", "weeklyStatus", "barType")
@@ -141,12 +142,18 @@ def build_token(index, cards):
 
 
 def write_indicator_files(stage, legacy, assets, cards):
+    # A retained card may have a different last bar. Add build-specific
+    # clocks to public copies only, keeping the private proof stable.
+    clocks = {
+        meta["id"]: row_clock(legacy["as_of"], meta["id"], meta["daily"], row["expected"])
+        for meta, row in zip(assets, legacy["assets"], strict=True)
+    }
     idx = {
         "schema": 1,
         "as_of": legacy["as_of"],
         "snapshot_utc": legacy["snapshot_utc"],
         "studies": CATALOG,
-        "assets": assets,
+        "assets": [{**a, **clocks[a["id"]]} for a in assets],
         "confluence": {},
         "leaders": {},
     }
@@ -160,13 +167,13 @@ def write_indicator_files(stage, legacy, assets, cards):
     (stage / "indicator-studies").mkdir()
     for asset, rows in cards.items():
         (stage / "indicator-assets" / f"{asset}.json").write_bytes(
-            encoded({**header, "asset": asset, "rows": rows})
+            encoded({**header, "asset": asset, **clocks[asset], "rows": rows})
         )
     for study in CATALOG:
         sid = study["id"]
         rows = {asset: cells[sid] for asset, cells in cards.items()}
         (stage / "indicator-studies" / f"{sid}.json").write_bytes(
-            encoded({**header, "study": sid, "rows": rows})
+            encoded({**header, "study": sid, "clocks": clocks, "rows": rows})
         )
     (stage / "indicators.json").write_bytes(encoded(idx))
     return idx["build_id"]

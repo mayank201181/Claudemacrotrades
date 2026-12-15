@@ -17,6 +17,7 @@ import pandas as pd
 from hybrid.audit_output import public_error
 
 from .data import weekly_bars
+from .release_clock import CLOCK_KEYS, due, row_clock
 from .signals import catalogue, compute
 
 TIMEFRAMES = ("D", "W")
@@ -203,20 +204,17 @@ def generate_shard(root, row, catalog, stats, as_of, frames=None):
     asset = row["asset"]
     # The raw coverage clock supplies prior weekdays. Resolve known holidays
     # for ranking without changing the frozen bar-construction kernel.
-    from scripts.freshness import DAY, ISO, prior_close, technical_fx_week
-    from hybrid.market_sources import SLOPES
+    from scripts.freshness import ISO, technical_fx_week
 
     fx = asset[:3] in ISO and asset[3:] in ISO
     row = dict(row)
-    if (fx or asset in SLOPES) and row.get("expected"):
-        cutoff = date.fromisoformat(row["expected"]) + DAY
-        row["expected"] = prior_close(cutoff, "FX" if fx else "XSIF", "daily").isoformat()
+    session = row.get("state_last") or row["last"]
+    row["expected"] = due(asset, row.get("expected"), session)
     if fx and row.get("last_week"):
         row["last_week"] = technical_fx_week(date.fromisoformat(row["last_week"])).isoformat()
-    session = row.get("state_last") or row["last"]
     status = row["status"]
-    if session and session == row["expected"] and status != "unavailable":
-        status = "fresh"
+    if session and row["expected"] and status != "unavailable":
+        status = "fresh" if session == row["expected"] else "stale"
     fresh = status == "fresh"
     if frames is None:
         frames = load_frames(root, row)
@@ -315,7 +313,9 @@ def generate_shard(root, row, catalog, stats, as_of, frames=None):
             status_detail = SPREAD_DETAIL
         else:
             status_detail = public_error(row["reason"] or "source unavailable")
+    timing = row_clock(as_of, asset, session, row["expected"])
     meta = {
+        **timing,
         "id": asset,
         "name": row.get("name") or asset,
         "group": row["asset_class"],
@@ -337,7 +337,7 @@ def generate_shard(root, row, catalog, stats, as_of, frames=None):
     }
     shard = {
         "asset": asset,
-        "as_of": as_of,
+        **timing,
         "daily": meta["daily"],
         "weekly": week_date,
         "status": status,
@@ -361,6 +361,8 @@ def make_brief(index):
         "pass": [],
         "watch": [],
     }
+    clocks = {a["id"]: {k: a[k] for k in CLOCK_KEYS if k in a}
+              for a in index.get("assets", [])}
     for asset, sid, since, n, hit, mean, label, stop, target, _ in index["live"]:
         if label == "NO EDGE" or len(result[label.lower()]) >= (
             15 if label == "PASS" else 5
@@ -369,6 +371,7 @@ def make_brief(index):
         sig = index["catalog"][sid]
         entry = {
             "asset": asset,
+            **clocks.get(asset, {}),
             "signal": sig["name"],
             "timeframe": sig["timeframe"],
             "direction": sig["direction"],
