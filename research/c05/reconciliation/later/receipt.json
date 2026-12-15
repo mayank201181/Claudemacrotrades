@@ -1,0 +1,26 @@
+{
+  "checkouts": {
+    "main": "eed500e1b9c5bb4d12012614fe01866e47274f96",
+    "incident": "e45a674ba0ea5776791c3fcd9a7f1a564c99bf84",
+    "later": "6febfd8c92593f47a8dee07c807fedef4a30c249",
+    "trend": "56112c9f0bab07ff4cffe1b75776beaf8fac30f3"
+  },
+  "clock": "2026-12-14T23:47:24+00:00",
+  "session_window": [
+    "2024-12-14",
+    "2026-12-14"
+  ],
+  "snapshots": {
+    "early": "2026-12-14T22:10:34.311753+00:00",
+    "late": "2026-12-14T23:51:10.452105+00:00"
+  },
+  "published_sign_changes": {
+    "A51_fast": 0,
+    "A51_slow": 0
+  },
+  "mapped": 42,
+  "mapped_sign_diffs": 0,
+  "mapped_date_diffs": 15,
+  "fresh_common_dates": 24,
+  "fresh_sign_diffs": 0
+}
