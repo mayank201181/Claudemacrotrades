@@ -90,14 +90,21 @@
 
   function head(meta, esc) {
     const built = new Date(meta.generated).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Singapore' });
-    const today = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Singapore' }));
-    const age = Math.round((Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()) - Date.parse(meta.asof + 'T00:00:00Z')) / 86400000);
-    const late = age > 4 || (age > 1 && ![0, 1].includes(today.getDay()) && !(today.getDay() === 2 && age <= 4));
+    // Due = the latest completed New York 17:00 close, with three hours for History and this build (desk health
+    // treats a tab as due from 07:15 SGT). Weekends roll back to Friday; market holidays are not modelled, so a
+    // holiday shows as one session behind, never the other way round.
+    const ny = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/New_York' }));
+    const due = new Date(Date.UTC(ny.getFullYear(), ny.getMonth(), ny.getDate()));
+    if (ny.getHours() < 20) due.setUTCDate(due.getUTCDate() - 1);
+    while (due.getUTCDay() % 6 === 0) due.setUTCDate(due.getUTCDate() - 1);
+    const dueIso = due.toISOString().slice(0, 10);
+    let missed = 0; for (const d = new Date(meta.asof + 'T00:00:00Z'); d < due;) { d.setUTCDate(d.getUTCDate() + 1); if (d.getUTCDay() % 6) missed++; }
+    const late = meta.asof < dueIso;
     const stale = meta.series.filter((s) => s.last < meta.asof).length;
     const cov = meta.coverage || {};
     return `<div class="toolbar" style="margin:0 0 4px"><span class="small">Closes through <b>${esc(meta.asof)}</b> (History database, FX at the 17:00 New York close) · built ${esc(built)} SGT ·
       ${meta.series.length} instruments with 3+ years${cov.short ? ` · ${cov.short} too short` : ''}${cov.error ? ` · ${cov.error} failed` : ''}${stale ? ` · ${stale} behind the latest close` : ''}</span>
-      ${late ? `<span class="pill missed">STALE: last close ${esc(meta.asof)}</span>` : ''}</div>`;
+      ${late ? `<span class="pill missed">STALE by ${missed} session${missed > 1 ? 's' : ''}: last close ${esc(meta.asof)}, due ${esc(dueIso)}</span>` : ''}</div>`;
   }
 
   // ---- Briefing + Upcoming -------------------------------------------------------------------------------------
