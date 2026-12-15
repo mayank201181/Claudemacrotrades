@@ -37,6 +37,20 @@ jobs:
             [ "$ok" = 1 ] || { echo "::error::$w failed to dispatch"; fail=1; }
           done
           exit $fail
+      # Keep this independent so a failed dispatch cannot skip an existing job.
+      - name: Start foreign equity flows on main
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          for i in 1 2 3 4; do
+            if gh api -X POST "repos/$REPO/actions/workflows/flows.yml/dispatches" -f ref=main; then
+              echo "flows.yml dispatched"; exit 0
+            fi
+            sleep 20
+          done
+          echo "::error::flows.yml failed to dispatch"; exit 1
       # A run dispatched with GITHUB_TOKEN starts no workflow_run, so Vol never followed a dispatched Hybrid
       # (found 13 Dec 2026). Wait for today's Hybrid run, then start Vol, and run the desk health check.
       - name: Start Vol once Hybrid is done, then the desk health check
