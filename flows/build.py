@@ -1,0 +1,146 @@
+"""Read issuer histories in memory and release only aggregate descriptive statistics."""
+import argparse
+import csv
+import json
+import os
+from datetime import datetime, timezone
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from drivers_live.build import completed_day
+from hybrid.ny_fx import _canonical_rows, DUKA, YAHOO
+from scripts.freshness import is_session
+from .engine import PAIRS, CLOCKS, aggregate, deadline
+from .sources import download, parse, register, NY
+
+START = pd.Timestamp('2016-07-11')
+SCOPE = 'Japan and Irish UCITS only. Growing sample since July 2016. Global weights enter as documented.'
+FINDING = 'At +1w, 96% of shuffles and 74% of lag placebos beat flow on 50 matched weeks. No validated lead.'
+LABEL = 'DESCRIPTIVE ONLY'
+
+
+def markets(root, now):
+    """Reuse trusted session bars only. No daily FX snapshots or H.10 fallback."""
+    with (root / 'coverage.csv').open(encoding='utf-8-sig') as fh:
+        rows = {r['asset']: r for r in csv.DictReader(fh)}
+    series = {}
+    for sym in ('USDJPY','EURUSD','DXY'):
+        file = root / 'bars' / (sym + '.csv')
+        cutoff = completed_day(sym, now)
+        if sym == 'DXY':
+            if 'DX-Y.NYB' not in rows[sym]['source']:
+                raise ValueError('Unexpected index')
+            q = pd.read_csv(file, index_col='date', parse_dates=True).close
+            if (not q.index.is_unique or not q.index.is_monotonic_increasing or
+                    not np.isfinite(q).all() or not q.gt(0).all()):
+                raise ValueError('Invalid index')
+            series[sym] = q.loc[:str(cutoff)]
+        else:
+            bars = _canonical_rows(file, cutoff.isoformat(), rows[sym])
+            series[sym] = pd.Series({pd.Timestamp(k): v.close for k, v in bars.items()
+                                     if v.source in (DUKA, YAHOO)}, dtype=float).sort_index()
+        if not len(series[sym]) or series[sym].index[0] > START:
+            raise ValueError('Insufficient native history')
+    return series
+
+
+def distribution(v):
+    return pd.DataFrame({'value':v,'pct':v.rank(pct=True)*100,
+                         'z':(v-v.mean())/v.std(ddof=1) if v.count()>1 and v.std()>0 else np.nan})
+
+
+def finite(v):
+    return round(float(v), 9) if pd.notna(v) and np.isfinite(v) else None
+
+
+def weekly_close(prices, is_fx):
+    """Use Friday, or a holiday's prior close. Do not bridge an unexpected missing Friday."""
+    out = {}
+    for stamp, value in prices.items():
+        f = stamp + pd.offsets.Week(weekday=4) if stamp.weekday()!=4 else stamp
+        if (stamp == f or (not is_session('FX',f.date()) or
+                (not is_fx and (not is_session('XNYS',f.date()) or not is_session('USD',f.date()))))):
+            if (f-stamp).days <= 3:
+                out[f] = value
+    return pd.Series(out, dtype=float)
+
+
+def statistics(df, markets=None):
+    rows = {d:dict(date=d.date().isoformat(), series={}) for d in df.index}
+    for key, v in df.items():
+        stats = distribution(v)
+        if markets is not None:
+            a = distribution(v.rolling(4, min_periods=4).mean())
+            stats[['avg4','pct4','z4']] = a
+            pair = PAIRS.get(key)
+            if pair in markets:
+                m = weekly_close(markets[pair], True).reindex(v.index).pct_change(fill_method=None)*100
+                stats['fx_pct'], stats['fx_rank'] = m, m.rank(pct=True)*100
+        for d, vals in zip(v.index, stats.to_numpy()):
+            rows[d]['series'][key] = dict(zip(stats.columns, map(finite, vals)))
+    if markets is not None:
+        px = weekly_close(markets['DXY'], False).reindex(df.index)
+        ref = px.dropna().iloc[0]
+        for d, v in (px/ref*100).items():
+            rows[d]['dxy'] = finite(v)
+    return list(rows.values())
+
+
+def document(funds, frames, quotes, now, previous=None):
+    # Common cutoff for the daily table. The effective as-of for each origin is independent.
+    rates = dict(JPY=quotes['USDJPY'], EUR=1 / quotes['EURUSD'])
+    origins = {}
+    cutoff = pd.Timestamp(completed_day('USDJPY', now))
+    for origin, pair in PAIRS.items():
+        members = [f for f in funds if f['origin']==origin]
+        if not members:
+            origins[origin] = dict(as_of=None, due=None, next_due_utc=None, stale_days=None,
+                                   status='unavailable', pair=pair)
+            continue
+        last = min(min(frames[f['id']].index[-1] for f in members), cutoff)
+        if any(f['currency'] != 'USD' for f in members):
+            last = min(last, quotes[pair].index[-1])
+        origins[origin] = dict(**deadline(*CLOCKS[origin],last.date(),now), pair=pair)
+    daily, weekly, _, _ = aggregate(funds,frames,rates,cutoff,START)
+    # Missing tail stays missing. Never update last observation on the strength of a run alone.
+    daily = daily.loc[:daily.total.last_valid_index()]
+    weekly = weekly.loc[:weekly.total.last_valid_index()]
+    if (daily.empty or weekly.empty or daily.total.count() < 250 or weekly.total.count() < 52
+            or weekly.total.tail(13).isna().sum() > 2):
+        raise ValueError('Aggregate coverage insufficient')
+    doc = dict(version=1, generated_utc=now.astimezone(timezone.utc).isoformat(timespec='seconds'),
+               as_of=str(daily.index[-1].date()), week_end=str(weekly.index[-1].date()),
+               verdict=LABEL, scope=SCOPE, finding=FINDING, origins=origins,
+               thresholds={'low':None,'high':None}, daily=statistics(daily), weekly=statistics(weekly,quotes))
+    if previous:
+        for name in ['daily','weekly']:
+            rows = {r['date']: r for r in doc[name]}
+            for old in previous[name]:
+                row = rows.get(old['date'])
+                if not row or any(v['value'] is not None and row['series'][key]['value'] is None
+                                  for key,v in old['series'].items()):
+                    raise ValueError('Aggregate history lost')
+    return doc
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--out', type=Path, required=True)
+    ap.add_argument('--previous', type=Path)
+    args = ap.parse_args()
+    now = datetime.now(timezone.utc)
+    quotes = markets(Path(os.environ['NY17_TECHNICALS_ROOT']), now)
+    funds = register()
+    frames = {r['id']:parse(download(r['url']),r) for r in funds}
+    prior = json.loads(args.previous.read_text()) if args.previous else None
+    doc = document(funds, frames, quotes, now, prior)
+    from .audit import validate
+    validate(doc)
+    args.out.mkdir(parents=True, exist_ok=True)
+    (args.out / 'flows.json').write_text(json.dumps(doc, allow_nan=False,separators=(',',':'))+'\n')
+
+
+if __name__ == '__main__':
+    main()

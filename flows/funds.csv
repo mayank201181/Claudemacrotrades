@@ -1,0 +1,49 @@
+id,origin,name,issuer,code,currency,hedge,bucket,url
+313143,Japan,Tawara No-load NY Dow,amone,313143,JPY,no,us,https://www.am-one.co.jp/chart_data/313143/313143.csv
+313160,Japan,One NY Dow Index,amone,313160,JPY,no,us,https://www.am-one.co.jp/chart_data/313160/313160.csv
+313167,Japan,One DC US Equity S&P500,amone,313167,JPY,no,us,https://www.am-one.co.jp/chart_data/313167/313167.csv
+313169,Japan,Tawara No-load S&P500,amone,313169,JPY,no,us,https://www.am-one.co.jp/chart_data/313169/313169.csv
+313170,Japan,Tawara No-load S&P500 Dividend Aristocrats,amone,313170,JPY,no,us,https://www.am-one.co.jp/chart_data/313170/313170.csv
+313171,Japan,Tawara No-load NASDAQ 100,amone,313171,JPY,no,us,https://www.am-one.co.jp/chart_data/313171/313171.csv
+313186,Japan,Tawara No-load Focus US Mega Tech 7,amone,313186,JPY,no,us,https://www.am-one.co.jp/chart_data/313186/313186.csv
+313161,Japan,Tawara No-load Global Equities,amone,313161,JPY,no,global,https://www.am-one.co.jp/chart_data/313161/313161.csv
+313570,Japan,US Infrastructure Hedged,amone,313570,JPY,yes,us,https://www.am-one.co.jp/chart_data/313570/313570.csv
+313571,Japan,US Infrastructure Unhedged,amone,313571,JPY,no,us,https://www.am-one.co.jp/chart_data/313571/313571.csv
+394109,Japan,One US High Dividend Annual Hedged,amone,394109,JPY,yes,us,https://www.am-one.co.jp/chart_data/394109/394109.csv
+394110,Japan,One US High Dividend Annual Unhedged,amone,394110,JPY,no,us,https://www.am-one.co.jp/chart_data/394110/394110.csv
+123031,Japan,Index Open American Equities,amone,123031,JPY,no,us,https://www.am-one.co.jp/chart_data/123031/123031.csv
+615471,Japan,Amova Listed Index Fund US Equity S&P500 unhedged,amova,615471,JPY,no,us,https://www.amova-am.com/products/etf/files/etf/dailydata/etf-funddata-615471.csv
+625213,Japan,Amova Listed Index Fund US Equity S&P500 hedged,amova,625213,JPY,yes,us,https://www.amova-am.com/products/etf/files/etf/dailydata/etf-funddata-625213.csv
+625620,Japan,Amova Listed Index Fund US Equity DJIA hedged,amova,625620,JPY,yes,us,https://www.amova-am.com/products/etf/files/etf/dailydata/etf-funddata-625620.csv
+622354,Japan,Amova Listed Index Fund US Equity DJIA unhedged,amova,622354,JPY,no,us,https://www.amova-am.com/products/etf/files/etf/dailydata/etf-funddata-622354.csv
+625698,Japan,Amova Listed Index Fund US Equity Nasdaq 100 hedged,amova,625698,JPY,yes,us,https://www.amova-am.com/products/etf/files/etf/dailydata/etf-funddata-625698.csv
+625685,Japan,Amova Listed Index Fund US Equity Nasdaq 100 unhedged,amova,625685,JPY,no,us,https://www.amova-am.com/products/etf/files/etf/dailydata/etf-funddata-625685.csv
+IE000FJJZA01,Europe,State Street SPDR S&P 500 Quality Aristocrats UCITS ETF (Acc),ssga,qus5-gy,USD,no,us,https://www.ssga.com/library-content/products/fund-data/etfs/emea/navhist-emea-en-qus5-gy.xlsx
+IE000WFBC0W4,Europe,State Street SPDR Russell 2000 U.S. Small Cap EUR Hdg UCITS ETF (Acc),ssga,r2eh-fp,EUR,yes,us,https://www.ssga.com/library-content/products/fund-data/etfs/emea/navhist-emea-en-r2eh-fp.xlsx
+IE00B979GK47,Europe,State Street SPDR S&P U.S. Dividend Aristocrats EUR Hdg UCITS ETF (Dist),ssga,sppd-gy,EUR,yes,us,https://www.ssga.com/library-content/products/fund-data/etfs/emea/navhist-emea-en-sppd-gy.xlsx
+IE00BYYW2V44,Europe,State Street SPDR S&P 500 EUR Hdg UCITS ETF (Acc),ssga,sppe-gy,EUR,yes,us,https://www.ssga.com/library-content/products/fund-data/etfs/emea/navhist-emea-en-sppe-gy.xlsx
+IE00BFY0GT14,Europe,State Street SPDR MSCI World UCITS ETF (Acc),ssga,sppw-gy,USD,no,global,https://www.ssga.com/library-content/products/fund-data/etfs/emea/navhist-emea-en-sppw-gy.xlsx
+IE00BH4GPZ28,Europe,State Street SPDR S&P 500 Leaders UCITS ETF (Acc),ssga,sppy-gy,USD,no,us,https://www.ssga.com/library-content/products/fund-data/etfs/emea/navhist-emea-en-sppy-gy.xlsx
+IE00B802KR88,Europe,State Street SPDR S&P 500 Low Volatility UCITS ETF (Acc),ssga,spy1-gy,USD,no,us,https://www.ssga.com/library-content/products/fund-data/etfs/emea/navhist-emea-en-spy1-gy.xlsx
+IE00B4YBJ215,Europe,State Street SPDR S&P 400 U.S. Mid Cap UCITS ETF (Acc),ssga,spy4-gy,USD,no,us,https://www.ssga.com/library-content/products/fund-data/etfs/emea/navhist-emea-en-spy4-gy.xlsx
+IE00B6YX5C33,Europe,State Street SPDR S&P 500 UCITS ETF (Dist),ssga,spy5-gy,USD,no,us,https://www.ssga.com/library-content/products/fund-data/etfs/emea/navhist-emea-en-spy5-gy.xlsx
+IE00B6YX5D40,Europe,State Street SPDR S&P U.S. Dividend Aristocrats UCITS ETF (Dist),ssga,spyd-gy,USD,no,us,https://www.ssga.com/library-content/products/fund-data/etfs/emea/navhist-emea-en-spyd-gy.xlsx
+IE00B3YLTY66,Europe,State Street SPDR MSCI All Country World Investable Market UCITS ETF (Acc),ssga,spyi-gy,USD,no,global,https://www.ssga.com/library-content/products/fund-data/etfs/emea/navhist-emea-en-spyi-gy.xlsx
+IE000XZSV718,Europe,State Street SPDR S&P 500 UCITS ETF (Acc),ssga,spyl-gy,USD,no,us,https://www.ssga.com/library-content/products/fund-data/etfs/emea/navhist-emea-en-spyl-gy.xlsx
+IE00B44Z5B48,Europe,State Street SPDR MSCI All Country World UCITS ETF (Acc),ssga,spyy-gy,USD,no,global,https://www.ssga.com/library-content/products/fund-data/etfs/emea/navhist-emea-en-spyy-gy.xlsx
+IE000P60WPS6,Europe,State Street SPDR MSCI World UCITS ETF (Dist),ssga,swwd-gy,USD,no,global,https://www.ssga.com/library-content/products/fund-data/etfs/emea/navhist-emea-en-swwd-gy.xlsx
+IE000UYVEVN3,Europe,State Street SPDR S&P 400 U.S. Mid Cap UCITS ETF (Dist),ssga,us4d-gy,USD,no,us,https://www.ssga.com/library-content/products/fund-data/etfs/emea/navhist-emea-en-us4d-gy.xlsx
+IE00BYTH5R14,Europe,State Street SPDR S&P U.S. Dividend Aristocrats Screened UCITS ETF (Dist),ssga,zpd6-gy,USD,no,us,https://www.ssga.com/library-content/products/fund-data/etfs/emea/navhist-emea-en-zpd6-gy.xlsx
+IE00BWBXM278,Europe,State Street SPDR S&P U.S. Consumer Discretionary Select Sector UCITS ETF (Acc),ssga,zpdd-gy,USD,no,us,https://www.ssga.com/library-content/products/fund-data/etfs/emea/navhist-emea-en-zpdd-gy.xlsx
+IE00BWBXM492,Europe,State Street SPDR S&P U.S. Energy Select Sector UCITS ETF (Acc),ssga,zpde-gy,USD,no,us,https://www.ssga.com/library-content/products/fund-data/etfs/emea/navhist-emea-en-zpde-gy.xlsx
+IE00BWBXM500,Europe,State Street SPDR S&P U.S. Financials Select Sector UCITS ETF (Acc),ssga,zpdf-gy,USD,no,us,https://www.ssga.com/library-content/products/fund-data/etfs/emea/navhist-emea-en-zpdf-gy.xlsx
+IE00BWBXM617,Europe,State Street SPDR S&P U.S. Health Care Select Sector UCITS ETF (Acc),ssga,zpdh-gy,USD,no,us,https://www.ssga.com/library-content/products/fund-data/etfs/emea/navhist-emea-en-zpdh-gy.xlsx
+IE00BWBXM724,Europe,State Street SPDR S&P U.S. Industrials Select Sector UCITS ETF (Acc),ssga,zpdi-gy,USD,no,us,https://www.ssga.com/library-content/products/fund-data/etfs/emea/navhist-emea-en-zpdi-gy.xlsx
+IE00BFWFPX50,Europe,State Street SPDR S&P U.S. Communication Services Select Sector UCITS ETF (Acc),ssga,zpdk-gy,USD,no,us,https://www.ssga.com/library-content/products/fund-data/etfs/emea/navhist-emea-en-zpdk-gy.xlsx
+IE00BWBXM831,Europe,State Street SPDR S&P U.S. Materials Select Sector UCITS ETF (Acc),ssga,zpdm-gy,USD,no,us,https://www.ssga.com/library-content/products/fund-data/etfs/emea/navhist-emea-en-zpdm-gy.xlsx
+IE00BWBXM385,Europe,State Street SPDR S&P U.S. Consumer Staples Select Sector UCITS ETF (Acc),ssga,zpds-gy,USD,no,us,https://www.ssga.com/library-content/products/fund-data/etfs/emea/navhist-emea-en-zpds-gy.xlsx
+IE00BWBXM948,Europe,State Street SPDR S&P U.S. Technology Select Sector UCITS ETF (Acc),ssga,zpdt-gy,USD,no,us,https://www.ssga.com/library-content/products/fund-data/etfs/emea/navhist-emea-en-zpdt-gy.xlsx
+IE00BWBXMB69,Europe,State Street SPDR S&P U.S. Utilities Select Sector UCITS ETF (Acc),ssga,zpdu-gy,USD,no,us,https://www.ssga.com/library-content/products/fund-data/etfs/emea/navhist-emea-en-zpdu-gy.xlsx
+IE00BJ38QD84,Europe,State Street SPDR Russell 2000 U.S. Small Cap UCITS ETF (Acc),ssga,zprr-gy,USD,no,us,https://www.ssga.com/library-content/products/fund-data/etfs/emea/navhist-emea-en-zprr-gy.xlsx
+IE00BSPLC520,Europe,State Street SPDR MSCI USA Value UCITS ETF,ssga,zpru-gy,USD,no,us,https://www.ssga.com/library-content/products/fund-data/etfs/emea/navhist-emea-en-zpru-gy.xlsx
+IE00BSPLC413,Europe,State Street SPDR MSCI USA Small Cap Value Weighted UCITS ETF,ssga,zprv-gy,USD,no,us,https://www.ssga.com/library-content/products/fund-data/etfs/emea/navhist-emea-en-zprv-gy.xlsx
