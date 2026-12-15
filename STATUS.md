@@ -2194,6 +2194,15 @@ a compliance view). Details in `docs/history.md`.
     daily wakes the thread; instructions in project file `top10_11am/prompt.md` (edit there, no task change needed);
     read-only on Gmail, IBKR price tools and Supabase; one email to himself. First run Wed 16 Dec; check it landed.
 
+89. **Seasonality tab (15 Dec 2026; owner's ask, thread "Build seasonality tab", from screenshots of his Bloomberg
+    seasonality dashboard).** LIVE (PR #544 merged 97cb90a, Codex clear after 3 fixes). `seasonality/build.py` runs as the
+    last step of the History job (read-only, `continue-on-error`), uploads artifact `seasonality`; `seasonality.yml`
+    (on History completion + :11/:41 backstop) publishes to `seasonality-data`; tab **Seasonality** (`site/seasonality.js`):
+    Briefing, Upcoming, Multi-table, Alignment, Analogs, Deep dive, with a binomial Luck column, expected-by-luck count and a
+    1Y walk-forward. First build 15 Dec (closes to 14 Dec): 352 of 896 series; 544 left out as under 3 years, PR #552
+    (calendar-span test + list of those left out) waits on Codex. Not yet in the desk pack or Takeaways (`seasonality_summary.txt`
+    is ready for that). `docs/seasonality.md`.
+
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
 - 15 Dec: CSI 300 up × USDCNH up spot-struck dual digital evaluated (owner's ask): cheap only because the forward prices about 3% a year of CNY strength. Risk-neutral at long-run correlation of about 9% (3M) and 7% (6M); realised correlation is +0.3 short-run but -0.2 to -0.3 long-run. Lean: not a core trade; bid only at 11x or better (3M), ideally after the Trump-Xi meeting. Note in project files `hybrid_dd/csi300_up_usdcnh_up_dual_digital_15dec2026.md`.
