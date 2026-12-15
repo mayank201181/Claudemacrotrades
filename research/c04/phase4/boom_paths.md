@@ -4,7 +4,7 @@
 
 **Two different warnings.** The telecom comparison was weak from both 2000-03 and 2000-10. The corresponding Nasdaq 100 changes over a year were −64.23% and −58.42%. In Japan the price match was 24 months before the Nikkei high. The year from the price match returned +39.86%, versus −38.72% from the high. Only the operating and financing comparisons address how far investment has progressed.
 
-[Comparison of spending stages](capex_comparison.md) · [Current company cash flows](ai_spend.md) · [Historical evidence](history_notes.md) · [Policy and political time](event_time.md)
+[Spending and financing overlays](capex_charts.md) · [Comparison of spending stages](capex_comparison.md) · [Current company cash flows](ai_spend.md) · [Historical evidence](history_notes.md) · [Policy and political time](event_time.md)
 
 [Monthly market book](boom_paths.html) · [Daily market book](boom_sessions.html) · [Closest month within each boom](boom_stage.html) · [All source markers](boom_anchors.csv)
 

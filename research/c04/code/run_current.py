@@ -81,7 +81,7 @@ def asof(value=None):
     return t
 
 
-def inputs(work,target,cutoff,fetch):
+def inputs(work,target,cutoff,fetch,prior=None):
     """Rebuild core inputs. A fresh weekly run uses a new raw directory."""
     raw=work/'raw'
     (target/'bars').mkdir(parents=True,exist_ok=True)
@@ -89,7 +89,7 @@ def inputs(work,target,cutoff,fetch):
     import cash_source,rates_source,fx_source,backdrop,divergence
     # Market feeds share a public throttle, each FX builder controls its own pool.
     with ThreadPoolExecutor(3) as pool:
-        jobs=[pool.submit(mod.build,raw/n,target,cutoff,fetch)
+        jobs=[pool.submit(mod.build,raw/n,target,cutoff,fetch,**({'prior':prior} if n=='rates' and prior else {}))
               for n,mod in [('cash',cash_source),('rates',rates_source),('backdrop',backdrop)]]
         for task in jobs:
             task.result()
@@ -146,7 +146,7 @@ def main():
     p.add_argument('--output',type=Path,help='Phase 1 folder, or parent of all five phase folders with --all')
     p.add_argument('--all',action='store_true',help='Build all phases, including the entire daily scan and dated synthesis')
     p.add_argument('--verify',action='store_true',help='Recheck selections, clocks, dates, continuations and arithmetic in --all')
-    p.add_argument('--prior',type=Path,help='Private prior workspace, only to reuse verified closed histories for a new --all')
+    p.add_argument('--prior',type=Path,help='Private prior workspace for verified closed histories and the dated UK rates archive')
     p.add_argument('--replay',action='store_true',help='Use archived raw bytes, no network requests')
     p.add_argument('--render-only',action='store_true',help='Re-render an already built private panel')
     p.add_argument('--build-name',default='core')
@@ -162,14 +162,20 @@ def main():
         if not a.all:
             p.error('--verify requires --all')
         a.verify_wide=True
-    if a.prior and (not a.all or a.replay or a.render_only):
-        p.error('Use --prior only with a fresh --all')
+    if a.prior and (a.replay or a.render_only):
+        p.error('Use --prior only on a fresh capture')
     if a.verify_wide and (not a.wide or a.inputs_only or a.build_name!='core'):
         p.error('The independent broad audit requires --wide with default build name and outputs')
     cutoff=asof(a.as_of)
     work=a.work.resolve() if a.work else Path(tempfile.mkdtemp(prefix='c04-'))
     if work.is_relative_to(REPO):
         p.error('Place private files outside the repository')
+    if a.prior:
+        a.prior=a.prior.resolve()
+        if a.prior==work or not (a.prior/'raw/as_of.txt').is_file():
+            p.error('Point --prior to a distinct previous workspace, with raw/as_of.txt')
+        if pd.Timestamp((a.prior/'raw/as_of.txt').read_text().strip())>=cutoff:
+            p.error('The prior capture must predate the requested cutoff')
     if a.build_name in ('','.','..') or Path(a.build_name).name!=a.build_name:
         p.error('build-name must be a directory name')
     work.mkdir(exist_ok=True,parents=True)
@@ -198,7 +204,15 @@ def main():
     if a.output.resolve().is_relative_to(REPO) and not a.output.resolve().is_relative_to(HERE):
         p.error('All checkout outputs belong under research/c04')
     if not a.render_only:
-        inputs(work,target,cutoff,not a.replay)
+        if not a.replay:
+            # A public IUDMNPY snapshot, if staged, must be seen before the
+            # UK10Y input is built. Do not depend on the post-scan load.
+            import stage
+            try:
+                stage.restore(work,True)
+            except (OSError,subprocess.CalledProcessError) as exc:
+                print('Optional staged series unavailable for daily scan:',exc)
+        inputs(work,target,cutoff,not a.replay,a.prior)
     if not a.inputs_only:
         render(target,a.output.resolve(),cutoff)
     if a.wide:

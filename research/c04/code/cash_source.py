@@ -141,7 +141,44 @@ def expiries(idx):
     return pd.DatetimeIndex(np.busday_offset(anchors, -3, "backward", busdaycal=planned))
 
 
-def _roll(yahoo_frame, eia, expected, *, calendar=expiries):
+def _verified_roll_open(archive, asset, ticker, history, day):
+    """Read an observed Globex open only from cached same-symbol endpoint checks.
+
+    An intraday front can switch on a different clock from the daily series.
+    Require both resolutions at the exact session start and check their
+    convention against the two preceding daily opens. Never use a later tick.
+    """
+    if asset not in {"WTI", "NATGAS"} or day.weekday() >= 5:
+        return None
+    prior = history.loc[history.index < day, "open"].tail(2)
+    if len(prior) != 2 or prior.isna().any():
+        return None
+    starts = prior.index.append(pd.DatetimeIndex([day])) - pd.Timedelta(hours=6)
+    try:
+        bars = []
+        for interval in ("1m", "5m"):
+            frame, meta = intraday(archive, asset, ticker, interval, False, "FUTURE")
+            if meta["exchangeTimezoneName"] != NY or not frame.index.is_unique:
+                return None
+            q = frame.reindex(starts)[[*feeds.OHLC, "volume"]]
+            if not np.isfinite(q).all().all() or not q.gt(0).all().all():
+                return None
+            if (q.high < q[["open", "close"]].max(axis=1)).any() or (
+                    q.low > q[["open", "close"]].min(axis=1)).any():
+                return None
+            if not np.allclose(q.open.iloc[:-1], prior, rtol=1e-6, atol=0):
+                return None
+            bars.append(q)
+    except (FileNotFoundError, KeyError, IndexError, TypeError, ValueError):
+        return None
+    short, long = bars
+    if (not np.allclose(short.open, long.open, rtol=1e-6, atol=0)
+            or (short.high > long.high).any() or (short.low < long.low).any()):
+        return None
+    return float(short.open.iloc[-1])
+
+
+def _roll(yahoo_frame, eia, expected, *, calendar=expiries, terminal_open=None, notes=None):
     """Use contemporaneous settlement pairs and never rewrite old observations."""
     archive = eia.loc[eia.dropna().index[0]:expected]
     observed = archive.f1.dropna().rename("close").to_frame().reindex(columns=feeds.OHLC)
@@ -171,6 +208,21 @@ def _roll(yahoo_frame, eia, expected, *, calendar=expiries):
             method, pair_day = "open_link", None
             # After the published settlement archive ends, omit only the
             # roll-night gap. Leave the genuine new-session change untouched.
+            if i == len(x)-1 and pd.isna(x.open.iat[i]):
+                opening = terminal_open(new) if terminal_open is not None else None
+                if opening is None:
+                    # The missing session is the very last observation, so
+                    # trimming it cannot bridge an interior contract switch.
+                    if notes is not None:
+                        notes.append(f"Withheld {new.date()} close after {ex.date()} expiry. "
+                                     "No verified post-expiry open.")
+                    x = x.iloc[:-1].copy()
+                    adjustment = adjustment.iloc[:-1]
+                    break
+                x.at[new, "open"] = opening
+                if notes is not None:
+                    notes.append(f"Post-expiry open for {new.date()} verified on same-symbol "
+                                 "1m and 5m 18:00 New York bars and two prior daily opens.")
             factor = x.close.iat[i - 1] / x.open.iat[i]
         if not (np.isfinite(factor) and factor > 0):
             raise ValueError("Unsupported nonpositive roll link")
@@ -349,7 +401,8 @@ def _source(asset, archive, expected, cutoff, fetch, log):
         same = (common.close - common.f1).abs() <= .0051
         if len(common) < 250 or same.mean() < .90:
             raise ValueError("Unverified first tenor")
-        x, rolls = _roll(x, curve, expected)
+        x, rolls = _roll(x, curve, expected, notes=details,
+                         terminal_open=lambda day: _verified_roll_open(archive, asset, Y[asset], x, day))
         source = "EIA NYMEX F1/F2 + " + source
         details.append(f"Continuous adjusted WTI. {same.sum()}/{len(same)} common closes within half tick.")
     elif asset in FUT:

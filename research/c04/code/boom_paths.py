@@ -507,7 +507,7 @@ def build(work,output,cutoff):
         f'{"before" if age[jp]<0 else "after"} the Nikkei high. The year from the price match returned '
         f'{fmt(near.at[jp,"next_12m"])}, versus {fmt(unique.at[jp,"next_12m"])} from the high. '
         'Only the operating and financing comparisons address how far investment has progressed.', '',
-        '[Comparison of spending stages](capex_comparison.md) · [Current company cash flows](ai_spend.md) · '
+        '[Spending and financing overlays](capex_charts.md) · [Comparison of spending stages](capex_comparison.md) · [Current company cash flows](ai_spend.md) · '
         '[Historical evidence](history_notes.md) · [Policy and political time](event_time.md)','',
         f'[Monthly market book]({BOOK}) · [Daily market book]({DAYBOOK}) · [Closest month within each boom](boom_stage.html) · '
         '[All source markers](boom_anchors.csv)','',

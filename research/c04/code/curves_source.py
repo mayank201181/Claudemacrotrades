@@ -217,7 +217,31 @@ def _uk_named(store, cutoff):
 
 def _uk(store):
     history = store.staged(UK_HISTORY, ["glcnominalddata.zip"])
-    latest = _nominal_book(store.get(UK_CURRENT))
+    flag=store.root / "uk_workbook_unavailable.json"
+    refused=store.raw.parent / 'rates' / store.root.name / 'uk10y_refusal.json'
+    if not flag.exists() and store.fetch:
+        staged = store.staged(UK_CURRENT, ["latest-yield-curve-data.zip"])
+        reason=None
+        if staged is None and refused.is_file():
+            reason="Prior BoE refusal. No further public requests to the host."
+        elif staged is None:
+            try:
+                store.get(UK_CURRENT)
+            except (requests.RequestException, RuntimeError) as exc:
+                # Optional short workbook. Never let an unavailable nine-row
+                # series prevent the other four countries from refreshing.
+                reason=str(exc) if isinstance(exc,RuntimeError) else type(exc).__name__
+        if reason:
+            store.root.mkdir(exist_ok=True,parents=True)
+            flag.write_text(json.dumps(dict(url=UK_CURRENT,reason=reason),sort_keys=True)+'\n')
+    if flag.is_file():
+        rec=json.loads(flag.read_text())
+        if rec['url']!=UK_CURRENT:
+            raise ValueError('Unexpected BoE workbook status')
+        store.uk_limit=rec['reason']
+        latest={n:_empty() for n in TENORS}
+    else:
+        latest = _nominal_book(store.get(UK_CURRENT))
     if history is None:
         return latest, False
     prior = _nominal_book(history)
@@ -354,6 +378,9 @@ def build(raw: Path, target: Path, cutoff: pd.Timestamp, fetch: bool):
             }[ccy]
             if ccy == "UK" and named and not long_uk and key in ("5Y", "10Y"):
                 detail = "BoE IADB daily nominal zero coupon."
+            if ccy=="UK" and hasattr(store,'uk_limit'):
+                detail=("BoE nominal spot. Latest workbook unavailable. "+store.uk_limit+
+                        (" Staged observations only." if len(values) else " No eligible staged observations."))
             if key.count("Y") == 2:
                 detail += " Long minus short on common observation dates."
             rows.append(_write(asset, values, target, cutoff, detail))

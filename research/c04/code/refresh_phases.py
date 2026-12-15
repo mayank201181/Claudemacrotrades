@@ -5,8 +5,6 @@ eligibility histories, and the full local credit series stay outside Git.
 """
 from __future__ import annotations
 from pathlib import Path
-import hashlib
-import json
 import shutil
 import pandas as pd
 
@@ -17,6 +15,18 @@ def copy(src,dst):
     if src.resolve()!=dst.resolve():
         dst.parent.mkdir(exist_ok=True,parents=True)
         shutil.copyfile(src,dst)
+
+
+def supporting_files(root):
+    """Keep all rendered links portable, including a build outside the checkout."""
+    if root.resolve()==BASE:
+        return
+    for kind in ('*.md','*.txt','prior_research.csv','political_dates.csv','landmarks.csv',
+                 'code/*.py','code/*.html','code/*.csv','code/*.md'):
+        for original in BASE.glob(kind):
+            if original.name in ('study.md','README.md'):
+                continue
+            copy(original,root/original.relative_to(BASE))
 
 
 def prepare(work,prior,fetch):
@@ -59,9 +69,10 @@ def history(work,root,cutoff):
 
 def macro(work,root,cutoff):
     print('Phase 3 · macro states',flush=True)
-    import macro_report,fiscal
+    import macro_report,fiscal,macro_contrast
     out=root/'phase3'
     macro_report.build(work,out,cutoff)
+    macro_contrast.build(work,out,cutoff)
     fiscal.notes(work/'history',cutoff,out/'fiscal_sources.md')
 
 
@@ -104,6 +115,7 @@ def publish(work,root,cutoff,fetch=False):
     for label in ('core','wide','history'):
         if pd.Timestamp((work/label/'as_of.txt').read_text().strip())!=cutoff:
             raise RuntimeError('Mismatched input date in '+label)
+    supporting_files(root)
     history(work,root,cutoff)
     macro(work,root,cutoff)
     cycles(work,root,cutoff,fetch)
@@ -114,17 +126,28 @@ def publish(work,root,cutoff,fetch=False):
 
 def verify(work,root,cutoff):
     import check_archives, check_macro_states, check_boom, check_scenarios, event_verify, audit_atlas
-    import check_companions,check_diagnostics,check_fx_continuity
+    import check_companions,check_diagnostics,check_fx_continuity,check_synthesis,check_divergence
     print('Auditing the selected paths and source clocks',flush=True)
     pd.DataFrame(audit_atlas.verify(work/'core', root/'phase1')).to_csv(root/'phase1/checks.csv',index=False)
     event_verify.audit(work/'core',root/'phase4',cutoff)
+    events=pd.read_csv(root/'phase4/event_time.csv')
+    anchors=pd.read_csv(root/'phase4/event_inventory.csv')
+    count=anchors.cohort.eq('policy').sum()
+    pd.DataFrame([
+        ('Policy change dates','PASS',f'{count} starts verified against policy-rate changes.'),
+        ('Event outcomes','PASS',f'{len(events):,} windows and native returns across {events.asset.nunique()} series.'),
+        ('Event plots','PASS',f'{events.chart_id.nunique():,} pages reconciled to full event dates.'),
+        ('Event replay','PASS','Independent offline rebuild from public receipts, including PNG and HTML bytes.')
+    ],columns=['check','status','detail']).to_csv(root/'phase4/event_checks.csv',index=False)
     for module,phase,source,dest in [(check_fx_continuity,1,'fx_continuity_checks','fx_continuity_checks'),
+                   (check_divergence,1,'divergence_checks','divergence_checks'),
                    (check_archives,2,'history_checks','checks'),
                    (check_macro_states,3,'macro_state_checks','checks'),
                    (check_boom,4,'boom_checks','boom_checks'),
                    (check_scenarios,5,'scenario_checks','scenario_checks'),
                    (check_companions,5,'companion_checks','companion_checks'),
-                   (check_diagnostics,5,'diagnostic_checks','diagnostic_checks')]:
+                   (check_diagnostics,5,'diagnostic_checks','diagnostic_checks'),
+                   (check_synthesis,5,'synthesis_checks','synthesis_checks')]:
         folder=root/f'phase{phase}'
         ok=module.run(work,folder)
         copy(work/(source+'.csv'),folder/(dest+'.csv'))

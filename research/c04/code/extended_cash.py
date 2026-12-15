@@ -12,7 +12,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from cash_source import _roll, chart, close_frame, endpoint, intraday, request, source_ledger
+from cash_source import _roll, _verified_roll_open, chart, close_frame, endpoint, intraday, request, source_ledger
 
 # asset, vendor symbol, market location, instrument kind, descriptive title
 LISTING = """
@@ -377,7 +377,8 @@ def one(m, archive, cutoff, fetch, log):
         joint = int((recent.close - recent.f1).abs().le(.00051).sum())
         if len(recent) < 250 or joint < .90 * len(recent):
             raise ValueError("Unverified natural gas front series")
-        x, links = _roll(x, gas, expected, calendar=gas_expiries)
+        x, links = _roll(x, gas, expected, calendar=gas_expiries, notes=notes,
+                         terminal_open=lambda day: _verified_roll_open(archive, m.asset, ticker, x, day))
         x.index.name = "date"
         source = "EIA NYMEX F1/F2 + " + source
         notes.append(f"Continuous adjusted gas. Half-tick matches {matches}/{len(paired)} overall, "

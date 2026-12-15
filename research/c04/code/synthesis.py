@@ -255,7 +255,7 @@ def lens_notes(read,out,info,sets,sums,z,monthly):
             f'{pct(a.move_3)} and {pct(t.move_3)} over three months on {a.series}. '
             f'CAPE and earnings growth account for {f.share_pct.sum():.0f}% of the first match’s squared distance. '
             'The full state uses revised monthly valuation and earnings histories. The release-based comparison changes the '
-            'economic information set. [Feature gaps](../phase3/differences.csv).']
+            'economic information set. [How those two states differ](../phase3/macro_contrast.md).']
     cap=read('capex_comparison.csv',4).set_index('episode_id').loc['US_TELECOM']
     a=z[z.group.eq('MARKER')&z.episode.eq(cap.episode)].iloc[0]
     t=z[z.group.eq('CLOSEST')&z.episode.eq(cap.episode)].iloc[0]

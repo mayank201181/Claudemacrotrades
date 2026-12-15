@@ -6,7 +6,7 @@
 
 **Changing the comparison** · Omitting earnings and CAPE retains 5 of 5 dates. Comparing percentile gaps retains 3. Using first-edition activity, unemployment and prices puts 2018-09 first. The longer industrial-cycle comparison starts with 2000-12, and the longer inflation and valuation comparison starts with 2001-01.
 
-[Market overlays](macro_paths.html) · [State variable overlays](macro_signatures.html) · [Selected months and backdrops](months.csv) · [Each mismatch](differences.csv) · [Every forward move](outcomes.csv) · [Distributions](distributions.csv) · [Search all months](search.csv.gz)
+[Market overlays](macro_paths.html) · [State variable overlays](macro_signatures.html) · [The two nearest states in economic units](macro_contrast.md) · [Selected months and backdrops](months.csv) · [Each mismatch](differences.csv) · [Every forward move](outcomes.csv) · [Distributions](distributions.csv) · [Search all months](search.csv.gz)
 
 The cutoff is 14 December 2026, 23:53 UTC. The last point on the current line is either the latest traded close or the last available reference month. The live month is partial. Earlier matches are calendar month-ends, independent of season. The historical prices continue for six months.
 

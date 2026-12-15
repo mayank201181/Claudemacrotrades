@@ -4,7 +4,7 @@
 
 **The spending expansion is advanced relative to internally generated cash.** EOG in 2014 is a second comparison on the level of that burden. British railways help separate commitments from actual payments. Rising aggregate operating profit and continued external financing give little support to matching RCA’s earnings decline or the later telecom funding contraction. None of these measures dates an equity peak.
 
-[Eight-episode comparison](capex_comparison.csv) · [Price paths](boom_paths.md) · [Issuer filings and calculations](ai_spend.md) · [Historical evidence](history_notes.md) · [Concentration](concentration.md)
+[Spending and financing overlays](capex_charts.md) · [Eight-episode comparison](capex_comparison.csv) · [Price paths](boom_paths.md) · [Issuer filings and calculations](ai_spend.md) · [Historical evidence](history_notes.md) · [Concentration](concentration.md)
 
 ## Where the cash-flow comparison works
 

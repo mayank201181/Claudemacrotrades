@@ -203,7 +203,7 @@ def report(cutoff,out,data,markets):
         comparison='**Closest available comparisons**\n\n'+'\n'.join('- '+line for line in available) if available else ''
     lines += [comparison,'',
         f'[Market overlays]({CHART}) · [State variable overlays]({STATE}) · '
-        '[Selected months and backdrops](months.csv) · [Each mismatch](differences.csv) · [Every forward move](outcomes.csv) · '
+        '[The two nearest states in economic units](macro_contrast.md) · [Selected months and backdrops](months.csv) · [Each mismatch](differences.csv) · [Every forward move](outcomes.csv) · '
         '[Distributions](distributions.csv) · [Search all months](search.csv.gz)','',
         f'The cutoff is {cutoff:%d %B %Y, %H:%M UTC}. The last point on the current line is either the latest traded close '
         'or the last available reference month. The live month is partial. Earlier matches are calendar month-ends, '
