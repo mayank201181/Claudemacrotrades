@@ -16,6 +16,7 @@ from .flip_distances import PROXY_NOTE, flip_distances
 from .breadth import build_breadth
 from .ratio_rows import SPECS
 from .divergence import build_divergence
+from .changes import build_changes, changes_text
 
 LIMIT = 12_000
 STUDIES = {s["id"] for s in CATALOG}
@@ -187,6 +188,7 @@ def build(panel):
             gap.update(status="thin_close", flag=None, **{"1d": None, "5d": None})
         elif gap["last_bar_date"] != row["last_bar_date"]:
             gap.update(status="clock_mismatch", flag=None, **{"1d": None, "5d": None})
+    doc["changes"] = build_changes(doc, panel.states)
     return doc
 
 
@@ -226,19 +228,29 @@ def _line(row, compact):
     return f"{line} {ranks} {agreement} {z} {flag}"
 
 
-def text(doc, changes=""):
+def text(doc, changes=None):
     """Keep every asset, even during high-event sessions. Omit optional columns as a group."""
     reports = sorted({r["cftc"]["report_date"] for r in doc["rows"] if r.get("cftc") and not r["cftc"]["late"]})
     cot = (" CFTC as of " + ", ".join(reports) + ".") if reports else ""
     header = (f'TA {doc["as_of"]} | + quote/yield up, - down. . unavailable or unmatched. '
               'Ranks vs prior history (up to 5y). ~ provisional, thin or unverified. '
               '* unadjusted front, rolls included.' + cot + '\n')
+    # Keep every market. Try the complete list with both column sets,
+    # then take the longest whole-line prefix with the compact columns.
+    if changes is None:
+        changes = changes_text(doc.get("changes", []), budget=LIMIT)
     for compact in (False, True):
         caption = "Asset YYMMDD/lag primary/short/mom shortDays@rank net/d1/d5 MA20_ATR@rank"
         if not compact:
             caption += " RSIp RVp 52w% DWM CFTCz3y peerFlag"
         lines = [_line(r, compact) for r in doc["rows"]]
-        content = header + changes + caption + "\n" + "\n".join(lines) + "\n"
+        rows = caption + "\n" + "\n".join(lines) + "\n"
+        free = LIMIT - 1 - len((header + rows).encode())
+        if compact and "changes" in doc and len(changes.encode()) > free:
+            changes = changes_text(doc["changes"], budget=free)
+            if not changes:
+                raise ValueError("No room for change count")
+        content = header + changes + rows
         if len(content.encode()) < LIMIT:
             return content
     raise ValueError("Digest exceeds byte budget")
