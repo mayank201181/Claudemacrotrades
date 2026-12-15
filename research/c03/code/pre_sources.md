@@ -34,7 +34,7 @@ python code/pre_check.py --cache "$CACHE" --input "$CACHE/prerelease.csv"
 
 Add `--offline` to the first command to replay verified bytes. Raw downloads and their retrieval log stay in `$CACHE/pre`. The checks verify timestamps, provenance, boundary cases, units, uniqueness and exact reproduction of all 228 overlapping C02 UK pre-release observations.
 
-After assembling the event ledger, run `python code/pre_audit.py --cache "$CACHE" --input "$CACHE/out/events.csv"`. This independent offline check verifies embedded snapshot clocks, source hashes and archival quote fields. It reconstructs the latest-quote rule, exact event matching, published surprise and both three-year scales using decimal arithmetic. It reads only calendars and the event ledger.
+After assembling the event ledger, run `python code/pre_audit.py --cache "$CACHE" --input "$CACHE/inputs/events.csv"`. This independent offline check verifies embedded snapshot clocks, source hashes and archival quote fields. It reconstructs the latest-quote rule, exact event matching, published surprise and both three-year scales using decimal arithmetic. It reads only calendars and the event ledger.
 
 ## Sources wanted
 

@@ -7,7 +7,9 @@ from decimal import Decimal
 from pathlib import Path
 
 from agency import calendars
-from c03io import read, when, iso, require, write
+import flash
+from published import supplement, POLL_FILE
+from c03io import CODE, read, when, iso, require, write
 from design import BANKS, CUTOFF, EVENTS, START, scale, registered
 from state import scale_asof
 from provenance import source_index
@@ -54,6 +56,11 @@ def build_ledger(cache):
     evidence = calendars(cache)
     catalog = source_index(cache)
     initial = first_prints(cache)
+    evidence.update(flash.dates())
+    euro = flash.first_prints(cache)
+    clocks = read(CODE/"clock_exceptions.csv")
+    exceptions = {(r["event"],r["release_date"]): r for r in clocks}
+    require(len(exceptions) == len(clocks), "Duplicate clock exception")
     checked = set()
     quotes = defaultdict(list)
     for r in read(cache / "prerelease.csv"):
@@ -64,23 +71,31 @@ def build_ledger(cache):
     results, rejected = [], []
     vintage = set()
     observed = set()
-    for a in read(cache / "g10_events.csv") + read(cache / "asia_events.csv"):
+    for a in supplement(read(cache / "g10_events.csv") + read(cache / "asia_events.csv")):
         e = a["event"]
         require(e in EVENTS, "Unregistered event " + e)
-        if not a["release_utc"]:
+        local = a["release_local_date"]
+        special = exceptions.pop((e,local), None)
+        if special:
+            require(a["release_utc"] == special["archive_utc"], "Review clock exception " + str((e,local)))
+            require(special["url"].startswith("https://") and special["locator"], "Missing clock evidence")
+        if not (special["release_utc"] if special else a["release_utc"]):
             rejected.append(dict(event=e, release_date=a.get("release_date") or a["release_local_date"],
-                                 reason="no_release_time", actual=a["actual"], consensus=a["consensus"],
+                                 reason=special["basis"] if special else "no_release_time", actual=a["actual"], consensus=a["consensus"],
                                  capture_utc=a["capture_utc"], source=a["source"], locator=a["locator"],
                                  actual_basis=a["actual_basis"], archive_status=a["archive_status"]))
             continue
-        t = when(a["release_utc"])
+        t = when(special["release_utc"] if special else a["release_utc"])
         require(when("2009-01-01T00:00:00Z") <= t <= when(CUTOFF), "Future event " + str(t))
-        local = a.get("release_local_date") or iso(t)[:10]
         ref = evidence.get((e, local))
         if ref and ref["utc"] and ref["quality"] in {
                 "BLS_schedule", "BEA_schedule", "Census_schedule", "ONS_schedule", "ALFRED_date_C01_clock"}:
             require(abs(when(ref["utc"]) - t) < timedelta(hours=5), "Calendar conflict " + e + iso(t))
             t = when(ref["utc"])
+        if special:
+            t = when(special["release_utc"])
+            ref = dict(quality=special["basis"], utc=iso(t), file="clock_exceptions.csv",
+                       evidence_url=special["url"], reference=ref["reference"] if ref else "")
         key = e, iso(t)
         require(key not in observed and (e, local) not in vintage, "Duplicate release " + str(key))
         vintage.add((e, local))
@@ -94,7 +109,7 @@ def build_ledger(cache):
         timing = "pre_release" if choices else ("retrospective" if consensus != "" else "missing")
         if consensus != "":
             for k in ("capture_utc", "commit_utc"):
-                if pick.get(k):
+                if pick.get(k) and pick["source"] != POLL_FILE:
                     require(when(pick[k]) <= when(CUTOFF), f"Future survey capture {e}")
         # Preserve all source values separately. A release-matched vintage takes
         # precedence for the first print, including the revised prior in that vintage.
@@ -105,6 +120,9 @@ def build_ledger(cache):
             if not ref:
                 ref = dict(quality="archived_ALFRED_date", file=first["vintage_file"],
                            utc="", reference=first["reference"], evidence_url=local)
+        corroboration = euro.get((e,local))
+        if corroboration and a["actual_basis"] in {"calendar_first_proxy","weekly_calendar_proxy"}:
+            first = corroboration
         actual = str(first["actual"]) if first else a["actual"]
         archive_source = a["source"]
         archive_hash = catalog[archive_source]["sha256"]
@@ -130,6 +148,12 @@ def build_ledger(cache):
             raw_archive_consensus=a.get("raw_consensus"), raw_archive_actual=a.get("raw_actual"),
             pre_minus_archive=same if choices else None, archive_source=a["source"],
             archive_locator=a["locator"], archive_capture_utc=a.get("capture_utc", ""),
+            archive_source_before_poll=a.get("archive_original_source",""),
+            archive_locator_before_poll=a.get("archive_original_locator",""),
+            archive_utc_before_poll=a.get("archive_original_time",""),
+            archive_raw_quote_before_poll=a.get("archive_original_quote",""),
+            article_published_utc=a.get("publication_utc",""), article_published_day=a.get("publication_day",""),
+            article_url=a.get("article_url",""), reported_survey=a.get("survey_provider",""),
             archive_commit_utc=a.get("commit_utc", ""), archive_status=a.get("archive_status", ""),
             actual_basis=first["actual_basis"] if first else a["actual_basis"],
             actual_source=first["actual_source"] if first else a.get("actual_source") or a["source"],
@@ -140,8 +164,10 @@ def build_ledger(cache):
             clock_evidence=ref["quality"] if ref else a.get("calendar_evidence", ""),
             calendar_file=ref["file"] if ref else a.get("calendar_file", ""),
             calendar_locator=ref["evidence_url"] if ref else a.get("calendar_locator", ""),
-            evidence_period=ref["reference"] if ref else "",
+            evidence_period=(ref["reference"] if ref else "") or (first["reference"] if first else ""),
+            secondary_actual_url=corroboration["evidence_url"] if corroboration else "",
         ))
+    require(not exceptions, "Unused clock exceptions " + str(set(exceptions)))
     require(checked == set(initial), "Missing release corresponding to an archived first print")
     results.sort(key=lambda x: (x["event"], x["release_utc"]))
     add_scales(results)
@@ -174,7 +200,7 @@ def run(cache, out):
     write(out / "events.csv", rows)
     write(out / "us_first_prints.csv", list(first_prints(cache).values()))
     catalog = source_index(cache)
-    referenced = {x[key] for x in rows for key in ["archive_source", "actual_source", "calendar_file"] if x[key]}
+    referenced = {x[key] for x in rows for key in ["archive_source","archive_source_before_poll","actual_source","calendar_file"] if x[key]}
     referenced.update(x["source"] for x in rejected if x["source"])
     require(not referenced-set(catalog), "Missing sources " + str(referenced-set(catalog)))
     write(out / "event_sources.csv", [catalog[name] for name in sorted(referenced)])

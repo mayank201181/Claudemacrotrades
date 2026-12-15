@@ -262,6 +262,12 @@ def investing(rows, root, pin, skipped):
                 reason = "synthetic_month_start"
             elif ev == "KR_EXPORTS" and not day.endswith("-01"):
                 reason = "not_preliminary"
+            elif (ev, day) == ("IN_CPI", "2020-05-12"):
+                # MoSPI's 12 May and 12 June releases explicitly withhold the
+                # combined April and May CPI. The prior month was revised.
+                check(entry["Actual"] == "5.84%" and entry["Forecast"] == "5.68%",
+                      "Review the India COVID exclusion")
+                reason = "prior_revision_no_new_all_india_cpi"
             elif ev == "IN_CPI" and day < "2013":
                 reason = "old_or_uncertain_index"
             elif day in GHOSTS.get(ev, ()):
@@ -812,9 +818,16 @@ def supplements(rows, extra, pins, skipped):
     sea_banks(rows, extra, pins)
     taiwan(rows, extra, pins)
     bank_schedules(rows, extra, pins)
-    # The three late or overnight calendar stamps have no independent
-    # confirmation. Preserve evidence, exclude from every timed statistic.
-    for key in [("TH_CPI", "2021-04-06"), ("PH_BSP", "2022-07-14"), ("ID_BI", "2017-09-22")]:
+    # The Thai March 2021 release and survey are corroborated for 5 April.
+    # Keep the raw vendor UTC here for the field check. The final ledger
+    # enforces the dated time in clock_exceptions.csv before any join.
+    r = rows.pop(("TH_CPI","2021-04-06"))
+    check(r["source_event_utc"] == "2021-04-05T17:05:00Z" and
+          (r["raw_actual"],r["raw_consensus"]) == ("-0.08%","0.10%"), "Thai March 2021 record")
+    r.update(release_local_date="2021-04-05", release_date="2021-04-05", clock_basis="overnight_record")
+    insert(rows, r)
+    # Retain other late records without timing pending additional evidence.
+    for key in [("PH_BSP", "2022-07-14"), ("ID_BI", "2017-09-22")]:
         r = rows[key]
         skipped.append(dict(event=key[0], release_date=key[1], source=r["source"],
                             locator=r["locator"], reason="unconfirmed_late_clock"))

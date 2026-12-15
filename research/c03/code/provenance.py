@@ -2,13 +2,14 @@
 from __future__ import annotations
 
 from c03io import CODE, read, require
+from design import digest
 
 
 def source_index(cache):
     sources = {}
     pins = [cache / "research/c02/consensus/sources.csv"] + [
         CODE / p for p in ("prior_pins.csv", "agency_pins.csv", "vintage_pins.csv",
-                           "g10_documents.csv", "g10_pins.csv", "asia_xau.csv",
+                           "g10_documents.csv", "g10_pins.csv", "flash_pins.csv", "asia_xau.csv",
                            "asia_minutes.csv", "asia_extra.csv")]
     for path in pins:
         for pin in read(path):
@@ -25,4 +26,7 @@ def source_index(cache):
                 require(sources[name]["sha256"] == row["sha256"], "Ambiguous source filename " + name)
             else:
                 sources[name] = row
+    for local in ("clock_exceptions.csv","published_polls.csv","published_prints.csv"):
+        sources[local] = dict(file=local, url="code/"+local, sha256=digest(CODE/local), metadata=local,
+                              commit_utc="", snapshot_utc="", issuer_url="")
     return sources

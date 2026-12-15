@@ -124,11 +124,14 @@ def audit_clocks(cache, out, releases, meta):
 
 def assemble(cache, out):
     spec = registered()
+    rejects = read(cache/"asia"/"exclusions.csv")
+    write(out/"asia_archive_exclusions.csv", rejects)
     meta = market_meta(cache, out)
     snapshot = reference_snapshot(cache, when(CUTOFF))
     tz = when(CUTOFF).replace(hour=0, minute=0, second=0) + timedelta(days=1)
     state = regimes(snapshot, {}, tz)
-    releases = [r for r in read(out/"events.csv") if r["sample"] != "warmup"]
+    ledger = read(out/"events.csv")
+    releases = [r for r in ledger if r["sample"] != "warmup"]
     total = len(releases)
     pre = [r for r in releases if r["timing"] == "pre_release"]
     strict = sum(bool(r["surprise"]) for r in pre)
@@ -160,6 +163,46 @@ def assemble(cache, out):
             check_tag("vix_previous_close",state["US"]["vix_stale_days"],0),
             check_tag("cftc_recomputed",len(read(out/"positioning.csv")),20,"Futures only, two participant categories"),
             check_tag("c02_archives",len(read(cache/"research/c02/consensus/sources.csv")),250)]
+    # These checks compare calendar and release vintages only, without market outcomes.
+    hist = [r for r in ledger if r["archive_status"] == "published_poll"]
+    flash = [r for r in ledger if r["event"]=="EA_HICP"]
+    rows.extend([
+        check_tag("missing_lockdown_prints",sum(r["event"]=="IN_CPI" and
+            r["release_local_date"][:7] in ("2020-05","2020-06") for r in releases),0,
+            "MoSPI withheld April and May headline CPI. The 5.84% calendar item was a March revision."),
+        check_tag("excluded_revision",sum(r["reason"]=="prior_revision_no_new_all_india_cpi" for r in rejects),1),
+        check_tag("no_duplicate_supplements",len(hist),len(read(CODE/"published_polls.csv")),
+                  "Dated poll transcriptions. Later retrieval never qualifies an article as a strict capture."),
+        check_tag("poll_provenance",sum(
+            bool(r["article_url"]) and r["archive_commit_utc"] == "" and
+            (r["quote_source"]!="published_polls.csv" or r["timing"]=="retrospective") and
+            when(r["archive_capture_utc"])>when(CUTOFF) for r in hist), len(hist)),
+        check_tag("euro_flash_vintages",sum(bool(r["secondary_actual_url"]) or
+                  r["actual_basis"]=="archived_agency_release" for r in flash),216,
+                  "2009 onward. Includes Eurostat releases cited by the ECB."),
+        check_tag("only_non_numeric_target_without_actual",sum(
+            not r["actual"] and (r["event"]!="JP_BOJ" or r["archive_status"]!="no_rate_target")
+            for r in releases),0),
+        check_tag("strict_pairs_development",sum(r["sample"]=="development" for r in pre),len(pre),
+                  "Insufficient early timestamps for an independent trading validation", "INFO"),
+        check_tag("strict_quotes_with_multiple_values",sum(int(r["distinct_pre_values"])>1 for r in pre),
+                  len(pre),"Latest eligible quote used without reference to accuracy","INFO"),
+        check_tag("strict_vs_archive_overlap",sum(bool(r["pre_minus_archive"]) for r in pre),len(pre),
+                  "Both eligible and historical quotes available", "INFO"),
+        check_tag("strict_vs_archive_disagreements",sum(
+            r["pre_minus_archive"] not in ("","0") for r in pre),sum(bool(r["pre_minus_archive"]) for r in pre),
+                  "Check the two non-independent panels separately", "INFO"),
+        check_tag("all_yield_slots",sum(int(r["n"])>0 for r in meta if r["asset"].endswith(("_2Y","_10Y"))),
+                  34,"Actual front tenors in series.csv","INFO")])
+    confirmed={"nz_early_edition_matches": 2, "D7G7_snapshot_differences":0,"D7NN_snapshot_differences":0,
+               "D7NN_snapshot_missing":0, "D7G7_snapshot_missing":0}
+    for x in read(cache/"g10"/"evidence_checks.csv"):
+        k=x["check"]
+        if k.startswith("archive_"):
+            continue
+        rows.append(check_tag("g10_"+k,int(x["n"]),confirmed.get(k,"measured"),
+                    "Includes warm-up. Preserve first reported pay and unemployment through revisions.",
+                    None if k in confirmed else "INFO"))
     tracked, dates = audit_clocks(cache,out,releases,meta)
     rows.append(check_tag("nearest_mark_audit",dates,20,"Distinct dates, independent bisection. No price values."))
     for key in ("pairs","D0","D1","D5","D20","ties","no_series","flank_too_old","missing_flank","closure"):

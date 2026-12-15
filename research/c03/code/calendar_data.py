@@ -21,6 +21,7 @@ from prerelease import valid_period
 HERE = Path(__file__).resolve().parent
 UTC = timezone.utc
 FEEDS = ("ff", "myfx", "qff", "tv", "cnv")
+LIVE_STATUS = {}
 ISSUERS = {
     "uk_labour": ("GB_PAY GB_UNEMP", "www.ons.gov.uk"),
     "uk_cpi": ("GB_CPI GB_SERVICES", "www.ons.gov.uk"),
@@ -219,6 +220,8 @@ def live_feeds(as_of, metadata):
         return get_bytes(url, timeout=min(6, remain))
 
     for keys in (("myfx", "qff"), ("ff",), ("tv",), ("cnv",), ("gov",)):
+        for k in keys:
+            LIVE_STATUS[k] = dict(status="unavailable", commit_utc=metadata[k]["commit_utc"])
         ref = metadata[keys[0]]
         repo = "/".join(ref["url"].split("/")[3:5])
         query = {"per_page": 1, "until": iso(as_of.replace(microsecond=0))}
@@ -232,7 +235,11 @@ def live_feeds(as_of, metadata):
                 continue
             tip = repo_history[0]
             sha, commit = tip["sha"], tip["commit"]["committer"]["date"]
-            if not re.fullmatch("[a-f0-9]{40}", sha) or not stamp(ref["commit_utc"]) < stamp(commit) <= as_of:
+            if not re.fullmatch("[a-f0-9]{40}", sha) or stamp(commit) > as_of:
+                continue
+            if stamp(commit) <= stamp(ref["commit_utc"]):
+                for k in keys:
+                    LIVE_STATUS[k]["status"] = "pinned"
                 continue
             for key in keys:
                 if key == "ff":
@@ -249,7 +256,10 @@ def live_feeds(as_of, metadata):
                 pin = dict(ref, key=key, url=url, commit_utc=commit, sha256=hashlib.sha256(raw).hexdigest())
                 records = (issuer_updates(raw, pin, include_elapsed=True) if key == "gov"
                            else parse_feed(key, raw, pin, include_updates=True))
-                for quote in list(records):
+                parsed = list(records)
+                LIVE_STATUS[key] = dict(status="fetched", commit_utc=commit, sha256=pin["sha256"],
+                                        url=pin["url"], n=len(parsed))
+                for quote in parsed:
                     yield quote, pin
         except (OSError, http.client.HTTPException, AttributeError, ValueError, KeyError,
                 TypeError, IndexError, OverflowError) as exc:
@@ -279,7 +289,8 @@ def _quote_info(row, pin, as_of, release_utc):
                 consensus_timing=timing, capture_basis=row["capture_basis"],
                 consensus_commit_utc=pin["commit_utc"], consensus_provider=PROVIDERS[row["key"]],
                 consensus_source=pin["url"], consensus_locator=row["locator"],
-                consensus_sha256=pin["sha256"])
+                consensus_sha256=pin["sha256"], consensus_period=row.get("period") or None,
+                consensus_event_utc=row["quote_event_utc"], consensus_repo_created_utc=pin["repo_created_utc"])
 
 
 def calendar_events(as_of: datetime, days: int, offline: bool = False) -> list[dict]:
@@ -289,10 +300,19 @@ def calendar_events(as_of: datetime, days: int, offline: bool = False) -> list[d
         raise ValueError("Need at least one day")
     end = as_of + timedelta(days=days)
     metadata = pins()
+    LIVE_STATUS.clear()
     calendar = {}
     observations = [(q, metadata[q["key"]]) for q in read("calendar_quotes.csv")]
     schedule = [r for r in read("calendar_schedule.csv")
                 if max(stamp(metadata[r[k]]["commit_utc"]) for k in ("pin", "clock_pin")) <= as_of]
+    # A dated decision protocol can distinguish the release from its press
+    # conference. Apply it *before* judging new quote timestamps.
+    for evidence in read("forward_clocks.csv"):
+        if (evidence["event"]=="PH_BSP" and evidence["basis"]=="issuer_standard" and
+                evidence["proposed_release_utc"] and stamp(evidence["capture_utc"]) <= as_of):
+            for candidate in schedule:
+                if (candidate["event"],candidate["release_date"]) == ("PH_BSP",evidence["release_date"]):
+                    candidate.update(release_utc=evidence["proposed_release_utc"], indicative_utc="")
     published, conferences = set(), {}
     if not offline:
         for q, pin in live_feeds(as_of, metadata):
@@ -395,7 +415,8 @@ def calendar_events(as_of: datetime, days: int, offline: bool = False) -> list[d
         quotes = list(by_event.get(key, {}).values())
         row.update(consensus=None, capture_utc=None, consensus_timing="unavailable", capture_basis=None,
                    consensus_commit_utc=None, consensus_provider=None, consensus_source=None,
-                   consensus_locator=None, consensus_sha256=None)
+                   consensus_locator=None, consensus_sha256=None, consensus_period=None,
+                   consensus_event_utc=None, consensus_repo_created_utc=None)
         if quotes:
             row.update(quotes[0])
         row["consensus_alternatives"] = [q for q in quotes[1:] if q["consensus"] != row["consensus"]]

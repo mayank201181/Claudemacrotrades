@@ -2,7 +2,7 @@
 
 The public release uses separate commits for the original design and input lock.
 An independent replay requires a new external directory, an exact input match
-and --reproduce. A replay cannot amend the signed study inputs or release.
+and --reproduce. A replay cannot amend the sealed study inputs or release.
 """
 from __future__ import annotations
 
@@ -32,13 +32,13 @@ BRANCH = "astra/c03-reaction-table"
 ORIGINAL_INPUTS = ("rates.csv","markets.csv","prerelease.csv","g10_events.csv","asia_events.csv",
                    "rates_meta.csv","markets_meta.csv")
 ARTIFACTS = ("events.csv","coverage.csv","us_first_prints.csv","event_sources.csv",
-             "excluded_events.csv","series.csv","regime_snapshot.json","timing_audit.csv",
+             "excluded_events.csv","asia_archive_exclusions.csv","series.csv","regime_snapshot.json","timing_audit.csv",
              "positioning.csv","input_checks.csv")
 LOCKED_CODE = ("design.py","c03io.py","engine.py","statistics_c03.py","state.py","windows.py",
                "ledger.py","provenance.py","agency.py","vintage.py","study_inputs.py",
                "build.py","development_check.py","independent_test.py","test_core.py","test_pipeline.py")
 LOCKED = ("definitions.md","manifest.json","candidates.csv") + tuple("code/"+f for f in LOCKED_CODE)
-METHODS = ("test_core.py","independent_test.py","calendar_test.py","test_pipeline.py")
+METHODS = ("test_core.py","independent_test.py","calendar_test.py","forward_test.py","schema.py","test_pipeline.py")
 
 
 def git(*args):
@@ -59,7 +59,7 @@ def run(name, *args):
     subprocess.run([sys.executable,"-B",str(CODE/name),*map(str,args)],check=True,cwd=ROOT)
 
 
-def prepare(cache, offline=False, live_checks=False):
+def prepare(cache, offline=False, live_checks=False, compare_cache=None):
     path = cache/"inputs"
     path.mkdir(exist_ok=True,parents=True)
     mode = ["--offline"] if offline else []
@@ -69,8 +69,8 @@ def prepare(cache, offline=False, live_checks=False):
     fetch("g10_official")
     for mod in ("g10_events","asia_events","prerelease","markets","rates"):
         fetch(mod,"--out",cache/(mod+".csv"))
-    if (CODE/"flash.py").exists():
-        fetch("flash")
+    fetch("flash")
+    fetch("g10_checks")
     fetch("calendar_build","--check")
     fetch("positioning","--out",path)
     run("markets_check.py","--cache",cache,"--prices",cache/"markets.csv",
@@ -79,6 +79,18 @@ def prepare(cache, offline=False, live_checks=False):
     run("ledger.py","--cache",cache,"--out",path)
     run("pre_audit.py","--cache",cache,"--input",path/"events.csv")
     assemble(cache,path)
+    if compare_cache:
+        other = compare_cache.resolve()
+        require(other != cache, "Second cache must be independently retrieved")
+        saved = read(path/"input_checks.csv")
+        for name in ORIGINAL_INPUTS:
+            saved.append(check_tag("repeat_"+name,digest(cache/name),digest(other/name),
+                                   "SHA-256 compared across separate cache roots"))
+        for name in ARTIFACTS:
+            if name!="input_checks.csv":
+                saved.append(check_tag("repeat_"+name,digest(path/name),digest(other/"inputs"/name),
+                                       "SHA-256 compared across separate cache roots"))
+        save_checks(path/"input_checks.csv",saved)
     if (ROOT/"seal.json").is_file():
         seal = json.loads((ROOT/"seal.json").read_bytes())
         compare(cache,seal["analysis_sources"])
@@ -136,7 +148,7 @@ def develop(cache, work, reproduce):
         seal = dict(registration=REGISTRATION, development_start_utc=started,
             development_end_utc=now(), holdout_from=SPLIT, through_utc=CUTOFF,
             python=platform.python_version(), versions=dependency,
-            methods=hashes(ROOT, LOCKED), analysis_sources=sources, study_files=prepared,
+            methods=hashes(ROOT, LOCKED + ("refresh_upcoming.py","upcoming.schema.json")), analysis_sources=sources, study_files=prepared,
             development=hashes(work,("development.csv","development_drift.csv","development_checks.csv")),
             source_code=hashes(ROOT,sorted(p.relative_to(ROOT) for p in CODE.iterdir()
                 if p.suffix in {".py",".csv",".txt"} and p.name not in {"report.py","verify.py"})))
@@ -197,6 +209,7 @@ if __name__ == "__main__":
     p.add_argument("--work",type=Path)
     p.add_argument("--offline",action="store_true")
     p.add_argument("--live-checks",action="store_true")
+    p.add_argument("--compare-cache",type=Path,help="Compare with an independent prepared cache")
     p.add_argument("--reproduce",action="store_true")
     a=p.parse_args()
     cache=a.cache.resolve()
@@ -207,7 +220,7 @@ if __name__ == "__main__":
         require(folder != ROOT and ROOT not in folder.parents, "Use external storage")
     registered()
     if a.action=="prepare":
-        prepare(cache,a.offline,a.live_checks)
+        prepare(cache,a.offline,a.live_checks,a.compare_cache)
     elif a.action=="develop":
         develop(cache,work,a.reproduce)
     else:

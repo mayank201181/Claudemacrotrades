@@ -30,8 +30,7 @@ CITIES = dict(US="America/New_York", CA="America/Toronto", EA="Europe/Brussels",
               CN="Asia/Shanghai", KR="Asia/Seoul", IN="Asia/Kolkata", ID="Asia/Jakarta",
               PH="Asia/Manila", TH="Asia/Bangkok", TW="Asia/Taipei", NO="Europe/Oslo",
               SE="Europe/Stockholm", CH="Europe/Zurich")
-RESET = {("JP_BOJ", "2016-01-29"), ("JP_BOJ", "2024-03-19"), ("CH_SNB", "2019-06-13"),
-         ("ID_BI", "2016-08-19"), ("PH_BSP", "2016-06-23")}
+RESET = {("JP_BOJ", "2016-01-29"), ("JP_BOJ", "2024-03-19"), ("CH_SNB", "2019-06-13")}
 PERIOD = re.compile(r"\s+\((?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|Q[1-4])\)$")
 
 
@@ -287,18 +286,56 @@ def scale_check(r, prefix, t, current, history):
 def audit(cache, path):
     quotes = pre_index(cache)
     archives = read(cache/"g10_events.csv") + read(cache/"asia_events.csv")
+    from published import supplement, POLL_FILE
+    originals = {(r["event"],r["release_local_date"]): r for r in archives}
+    news = {(r["event"],r["local_date"]): r for r in read(HERE/POLL_FILE)}
     records = read(path)
-    timed = [r for r in archives if r["release_utc"]]
+    overrides = {(x["event"],x["release_date"]): x for x in read(HERE/"clock_exceptions.csv")}
+    timed = []
+    for item in supplement(archives):
+        key = item["event"],item["release_local_date"]
+        override = overrides.get(key)
+        if override:
+            require(override["archive_utc"] == item["release_utc"], (key, "original clock"))
+            if not override["release_utc"]:
+                require(override["basis"].startswith("unresolved") and not item["consensus"],(key,"exclusion"))
+                overrides.pop(key)
+                continue
+        if item["release_utc"] or override:
+            timed.append(item)
     vintages = {(r["event"], r["release_local_date"]): r for r in timed}
     require(len(vintages) == len(timed) == len(records), "Release count or duplicate day")
     require({r["event"] for r in records} == set(EVENTS), "Event universe")
-    n, hashes = audit_backfiles(cache, timed)
+    n, hashes = audit_backfiles(cache, [r for r in timed if r["source"] != POLL_FILE])
+    hashes[POLL_FILE] = sha256((HERE/POLL_FILE).read_bytes()).hexdigest()
     counts, histories = Counter(), defaultdict(list)
     for r in sorted(records, key=lambda x: x["release_utc"]):
         e, day, t = r["event"], r["release_local_date"], clock(r["release_utc"])
         key = e, day
         require(key in vintages, (key, "unexpected or duplicate release"))
         a = vintages.pop(key)
+        if a["source"] == POLL_FILE:
+            doc = news.pop(key)
+            previous = originals.get(key)
+            require(previous is None or not previous["consensus"],"Superseded archive survey")
+            require(r["archive_consensus"]==doc["consensus"] and r["archive_utc"]==doc["release_utc"] and
+                    r["article_url"]==doc["url"] and r["archive_capture_utc"]==doc["reviewed_utc"] and
+                    r["article_published_utc"]==doc["published_utc"] and
+                    r["article_published_day"]==doc["published_day"] and r["reported_survey"]==doc["provider"]
+                    and r["archive_commit_utc"]=="" and r["archive_status"]=="published_poll", (key,"article"))
+            require((clock(doc["published_utc"]) <= LIMIT if doc["published_utc"] else
+                     (doc["published_day"] < LIMIT.date().isoformat() if doc["published_day"] else
+                      (doc["provider"] in {"FXBus","TradingCharts"} and
+                       r["capture_basis"]=="retrospective_calendar_review"))) and
+                    clock(doc["reviewed_utc"])>LIMIT, (key,"publication time"))
+            require(r["quote_source"] != POLL_FILE or r["timing"]=="retrospective", (key,"historical quote"))
+            n += 1
+        if key==("ID_BI","2016-08-19"):
+            require(r["archive_raw_quote_before_poll"]=="" and Decimal(r["consensus"])==Decimal("5.25")
+                    and r["archive_source"]==POLL_FILE and r["timing"]=="retrospective", "Comparable BI quote")
+        if key==("PH_BSP","2016-06-23") and a["source"]==POLL_FILE:
+            require(r["archive_raw_quote_before_poll"]=="4.00%" and Decimal(r["consensus"])==3
+                    and r["article_published_day"]>"2016-06-03", "Obsolete RRP quote")
         require(t <= LIMIT and t.astimezone(ZoneInfo(CITIES[e[:2]])).date().isoformat() == day, key)
         require(r["archive_utc"] == a["release_utc"] and r["archive_status"] == a["archive_status"], key)
         equal(r["actual"], Decimal(a["actual"]) if a["actual"] else None, (key, "print"))
@@ -307,11 +344,16 @@ def audit(cache, path):
         require(r["unscheduled"] == a["unscheduled"], (key, "meeting status"))
         sample = "warmup" if t.year < 2012 else "development" if t.year < 2022 else "holdout"
         require(r["sample"] == sample, (key, "split"))
-        if t != clock(a["release_utc"]):
+        if key in overrides:
+            exception = overrides.pop(key)
+            require(r["calendar_file"] == "clock_exceptions.csv" and r["calendar_locator"] == exception["url"]
+                    and r["clock_basis"] == exception["basis"] and t == clock(exception["release_utc"])
+                    and clock(exception["captured_utc"]) > t, (key,"override"))
+        elif t != clock(a["release_utc"]):
             official = {"BLS_schedule", "BEA_schedule", "Census_schedule", "ONS_schedule",
                         "ALFRED_date_C01_clock"}
             require(r["clock_basis"] in official and r["calendar_file"] and r["calendar_locator"]
-                    and abs(t-clock(a["release_utc"])) < timedelta(hours=5), (key, "clock"))
+                    and abs(t-clock(a["release_utc"])) < timedelta(hours=5), (key,"clock"))
         for k in ("consensus", "source", "locator", "capture_utc", "commit_utc"):
             require(r["archive_"+k] == a[k], (key, k))
         blocked = (key in RESET or a["unscheduled"] == "1" or a["archive_status"] in
@@ -355,7 +397,7 @@ def audit(cache, path):
         counts[timing] += 1
         if e in BANKS and expected and Decimal(expected) == 0:
             counts["zero_rate_quotes"] += 1
-    require(not vintages, "Omitted releases")
+    require(not vintages and not news and not overrides, "Omitted releases")
     print(f"Verified {n} archive quotes in {len(hashes)} files, {len(records)} timed releases, "
           f"{counts['pre_release']} exact pre-release matches and {counts['zero_rate_quotes']} "
           "zero-rate forecasts. Both rolling histories reconcile.")

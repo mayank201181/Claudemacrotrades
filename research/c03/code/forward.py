@@ -60,7 +60,8 @@ def feed_task(key, as_of, conn):
     """A slow provider cannot hold the entire refresh open."""
     try:
         if key == "calendar":
-            payload = calendar_events(as_of, DAYS)
+            from calendar_data import LIVE_STATUS
+            payload = (calendar_events(as_of,DAYS), LIVE_STATUS.copy())
         elif key == "policy":
             from rates import refresh_policy
             payload = [{k: row[k] for k in ("asset", "obs_utc", "value", "cycle_value")}
@@ -100,6 +101,11 @@ def feeds(as_of, offline, budget=DEADLINE):
                     try:
                         status[key], body = conn.recv()
                         if status[key] == "ok":
+                            if key == "calendar":
+                                body, detail = body
+                                status["calendar_sources"] = detail
+                                if any(d["status"] == "unavailable" for d in detail.values()):
+                                    status["calendar"] = "partial"
                             data[key] = body
                     except EOFError:
                         status[key] = "error"
@@ -140,7 +146,7 @@ def regimes(snapshot, live, as_of):
     require(last < as_of and last <= expected, "Future VIX close")
     age = (expected.date()-last.date()).days
     risk = ("vix_high" if level > mid else "vix_low") if as_of-last <= timedelta(days=7) else None
-    risk_state = dict(vix=level, vix_as_of=iso(last), vix_median_252=mid, vix_regime=risk,
+    risk_state = dict(vix=round(level, 4), vix_as_of=iso(last), vix_median_252=round(mid, 4), vix_regime=risk,
                       vix_source=source, vix_stale_days=age, vix_expected_as_of=iso(expected))
     combined = {}
     for cc in COUNTRY:
@@ -162,15 +168,34 @@ def attach_public_calendar(rows, as_of):
     """Append dated, public poll counts without relabelling them as Git-timed quotes."""
     index = {(r["event"], r["release_date"]): r for r in rows}
     for r in rows:
+        r["clock_capture_utc"] = None
+        r["clock_alternatives"] = []
+        r["reported_market_pricing"] = []
         r["issuer_confirmation"] = []
         r["reported_polls"] = []
+    for pin in read(CODE / "pricing_evidence.csv"):
+        row = index.get((pin["event"], pin["release_date"]))
+        if row is not None and when(pin["reviewed_utc"]) <= as_of:
+            require(when(pin["published_utc"]) <= when(pin["reviewed_utc"]), "Market evidence clock")
+            row["reported_market_pricing"].append(dict(
+                target=pin["target"], change_bp=int(pin["change_bp"]),
+                market_priced_share=float(pin["market_priced_share"]), provider=pin["provider"],
+                published_utc=pin["published_utc"], reviewed_utc=pin["reviewed_utc"],
+                basis=pin["basis"], source=pin["url"]))
     for pin in read(CODE / "forward_clocks.csv"):
         row = index.get((pin["event"], pin["release_date"]))
         if row is None or when(pin["capture_utc"]) > as_of:
             continue
+        if not pin["basis"].startswith("issuer_"):
+            row["clock_alternatives"].append({k: pin[k] or None for k in (
+                "provider","basis","source_url","capture_utc","proposed_release_utc","proposed_conference_utc")})
         if pin["basis"].startswith("issuer_"):
             row["issuer_confirmation"].append({k: pin[k] or None for k in (
                 "provider","basis","source_url","capture_utc","proposed_release_utc","proposed_conference_utc")})
+            if (pin["basis"] == "issuer_standard" and pin["proposed_release_utc"] and row["release_utc"] is None
+                    and row["event"] == "PH_BSP"):
+                row["release_utc"] = pin["proposed_release_utc"]
+                row["indicative_utc"] = []
             if pin["proposed_release_utc"] and pin["proposed_release_utc"] == row["release_utc"]:
                 row.update(clock_basis=pin["basis"], clock_source=pin["source_url"],
                            clock_commit_utc=None, clock_sha256=None, clock_capture_utc=pin["capture_utc"],
@@ -206,8 +231,11 @@ def attach_public_calendar(rows, as_of):
                        capture_utc=best["capture_utc"], capture_basis=best["channel"],
                        consensus_timing="reported_poll" if best["sample"] else "long_lead_calendar",
                        consensus_source=best["source_url"], consensus_sha256=None,
-                       consensus_commit_utc=None, consensus_locator=None)
-    return rows
+                       consensus_commit_utc=None, consensus_locator=None, consensus_event_utc=None,
+                       consensus_repo_created_utc=None, consensus_period=None)
+    end = as_of+timedelta(days=DAYS)
+    return sorted([r for r in rows if not r["release_utc"] or as_of<=when(r["release_utc"])<end],
+                  key=lambda r:(r["release_utc"] or next(iter(r["indicative_utc"]),r["release_date"]), r["event"]))
 
 
 def numeric(row, key):
@@ -219,7 +247,11 @@ def summary(cell):
         return None
     return dict(regime=cell["regime"], n=int(cell["n"]), nonzero=int(cell["n_nonzero"]),
                 slope_1sd=numeric(cell, "slope_1sd"), t_hac=numeric(cell, "t_hac"),
-                r2=numeric(cell, "r2"), max_x_weight=numeric(cell, "max_x_weight"))
+                r2=numeric(cell, "r2"), max_x_weight=numeric(cell, "max_x_weight"),
+                n_raw=int(cell["n_raw"]), n_raw_nonzero=int(cell["n_raw_nonzero"]),
+                slope_step=numeric(cell,"slope_step"), t_step_hac=numeric(cell,"t_step_hac"),
+                n_at_consensus=int(cell["n_at_consensus"]),
+                mean_abs_at_consensus=numeric(cell,"mean_abs_at_consensus"))
 
 
 def usable(cell):
@@ -243,12 +275,15 @@ def sensitivity(panel, regime, sd, vol_is_stale=False):
                 working_regime=active["regime"] if active is not None else None,
                 working_n=int(active["n"]) if active is not None else None,
                 working_nonzero=int(active["n_nonzero"]) if active is not None else None,
-                working_max_x_weight=numeric(active, "max_x_weight"), unavailable_reason=reason,
+                working_max_x_weight=numeric(active, "max_x_weight"), working_t_hac=numeric(active, "t_hac"),
+                working_r2=numeric(active, "r2"), working_hit_rate=numeric(active, "hit_rate"),
+                working_residual_sd=numeric(active, "residual_sd"), unavailable_reason=reason,
                 joint=summary(joint), policy=summary(policy), vix=summary(vol), pooled=summary(pooled),
                 strict_joint=summary(strict), strict_pooled=summary(panel["pre_only/all"]),
                 last_3y=summary(panel["last_3y"]), prior_3y=summary(panel["prior_3y"]),
                 pooled_n_raw=int(pooled["n_raw"]), pooled_nonzero_raw=int(pooled["n_raw_nonzero"]),
                 pooled_move_per_step=numeric(pooled, "slope_step"),
+                pooled_event_n=int(pooled["event_n"]), pooled_mean_abs_event=numeric(pooled, "mean_abs_event"),
                 n_at_consensus=int(pooled["n_at_consensus"]),
                 mean_abs_at_consensus=numeric(pooled, "mean_abs_at_consensus"))
 
@@ -296,6 +331,7 @@ def table_index(path, targets):
             if r["label"] == "TRADABLE DRIFT":
                 require(r["window"] == "DRIFT_1_5", "Drift horizon")
                 alerts[e].append(dict(asset=asset, regime=r["regime"], panel=r["panel"], stratum=r["stratum"],
+                    label=r["label"], window="DRIFT_1_5",
                     direction=r["direction"], unit=r["move_unit"], is_n=int(r["is_n"]), oos_n=int(r["oos_n"]),
                     is_mean=numeric(r,"is_aligned_mean"), oos_mean=numeric(r,"oos_aligned_mean"),
                     oos_q=numeric(r,"oos_q"), oos_placebo_p=numeric(r,"oos_placebo_p")))
@@ -348,6 +384,9 @@ def publish(root, as_of, offline=False, loaded=None):
                 **sensitivity(d0[e, asset], here, s["sd_3y"], stale))
         coincident = [q["event"] for q in dated if t and q is not r and q["release_utc"] == r["release_utc"]]
         combined.append(dict(**r, event_name=EVENTS[e], country=cc, as_of=iso(as_of),
+            study_cutoff_utc=CUTOFF, scale_start_utc=iso(minus_years(as_of)),
+            quote_age_hours=round((as_of-when(r["capture_utc"])).total_seconds()/3600,2) if r["capture_utc"] else None,
+            date_only=(r["release_utc"] is None),
             simultaneous=coincident, consensus_unit="percent" if unit in ("bp","pp") else unit,
             surprise_unit=unit, step=step, surprise_1sd=s["sd_3y"], scale_n=s["n"],
             scale_nonzero=s["nonzero"], scale_last_pair_utc=s["last_pair_utc"],

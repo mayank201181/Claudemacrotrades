@@ -64,7 +64,12 @@ def exercise(folder):
     require(any(r["slope_1sd"] and r["delta_3y_slope_1sd"] for r in rows), "No changes")
     require(all((r["window"] == "DRIFT_1_5") ^ (r["label"] == "DESCRIPTIVE")
                 for r in rows), "Label family collision")
-    print("Synthetic grid verified", len(rows))
+    total = len(rows)
+    del rows
+    from verify import table
+    checks, _, _, _ = table(file)
+    require(all(r["status"] != "FAIL" for r in checks), "Synthetic output validation")
+    print("Synthetic grid verified", total)
 
 
 if __name__ == "__main__":

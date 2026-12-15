@@ -153,7 +153,15 @@ def calendar(path, d0, drift):
             require(when(rec["capture_utc"]) <= t, "Future capture")
         if rec["consensus_timing"]=="pre_release":
             require(rec["release_utc"] and d-timedelta(days=7) <= when(rec["capture_utc"]) < d
-                    and when(rec["consensus_commit_utc"]) <= t, "Ineligible pre-release quote")
+                    and d-timedelta(days=7) <= when(rec["consensus_commit_utc"]) <= t <= d
+                    and when(rec["consensus_repo_created_utc"])<=when(rec["capture_utc"])
+                    and when(rec["capture_utc"]).replace(microsecond=0)<=when(rec["consensus_commit_utc"])
+                    and when(rec["consensus_event_utc"])==d, "Ineligible pre-release quote")
+        require((rec["release_utc"] is None)==rec["date_only"],"Missing date-only flag")
+        for extra in ("consensus_alternatives","issuer_confirmation","clock_alternatives",
+                      "poll_history","reported_polls","reported_market_pricing"):
+            for row in rec[extra]:
+                require(when(row.get("capture_utc") or row.get("reviewed_utc"))<=t,"Future report")
         require(set(rec["assets"])==set(assets(e)),"Wrong forward assets")
         regime = rec["current_regime"]
         expected = [(r["asset"],r["regime"]) for r in drift if r["event"]==e and r["label"]=="TRADABLE DRIFT"]
@@ -185,8 +193,14 @@ def verify(root):
         for k, sha in files.items():
             require(digest(root/k)==sha,"Sealed file mismatch "+k)
     require(proof["seal_sha256"]==digest(root/"seal.json"),"Seal file mismatch")
-    require(lock["development"]["development_drift.csv"]==digest(root/"development_drift.csv"),
-            "Development file mismatch")
+    for name in ("development_drift.csv","development_checks.csv"):
+        require(lock["development"][name]==digest(root/name), "Development file mismatch "+name)
+    if (root/"holdout.started.json").exists():
+        witness = json.loads((root/"holdout.started.json").read_bytes())
+        require(all(proof[k]==v for k,v in witness.items()), "Holdout witness changed")
+    require(proof["run_type"]=="study" and proof["registration"]==lock["registration"], "Run type")
+    from schema import render
+    require((root/"upcoming.schema.json").read_text()==render(), "Calendar contract changed")
     require(when(proof["registered_utc"])<=when(lock["development_start_utc"])<=
             when(lock["development_end_utc"])<=when(proof["started_utc"])<=when(proof["ended_utc"]),
             "Study clock order")
@@ -202,6 +216,22 @@ def verify(root):
             require(row[col]==v,"Development changed at " + col)
     checks.append(check_tag("preserved_development",len(drifts),proof["drift_family"]))
     checks.extend(calendar(root/"upcoming.json",d0,drifts))
+    if (root/"refresh_receipt.json").exists():
+        timing = json.loads((root/"refresh_receipt.json").read_bytes())
+        require(timing["input_hashes"]==proof["sha256"] and
+                timing["schema_sha256"]==digest(root/"upcoming.schema.json"), "Refresh dependency mismatch")
+        published = timing["sha256"]==digest(root/"upcoming.json")
+        if published:
+            require(when(timing["as_of"])>=when(proof["ended_utc"]),"Calendar precedes table")
+        checks.append(check_tag("original_forward_snapshot",int(published),1,
+                                "A daily refresh is expected to replace the original snapshot","INFO"))
+        for variant in ("live","offline"):
+            n=timing[variant+"_seconds"]
+            checks.append(check_tag("original_refresh_"+variant+"_seconds",n,"<300",
+                                    "Wall time including interpreter start","PASS" if 0<n<300 else "FAIL"))
+        checks.append(check_tag("refresh_same_clock",timing["equal_events_excluding_feed_names"],
+                       timing["live_event_count"],"Equality excluding source-status fields. Changes shown in refresh_receipt.json",
+                       "INFO"))
     save_checks(root/"checks.csv",checks)
     print("Verified",len(checks),"checks and coverage disclosures")
 
