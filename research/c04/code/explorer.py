@@ -227,6 +227,10 @@ details p{margin-top:8px}
  .hint,#other .sub{font-size:10px}#compare-body{padding:0 8px 4px}
 }
 @media print{body{background:white}.controls,details,.minor{display:none}header{color:#102c38;background:white}.stamp,.stamp span{color:inherit}.sheet{break-inside:avoid}#plot{height:290px}}
+#legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:4px 12px}
+#legend .legend-item{font-size:clamp(12px,3.3vw,13px);min-height:32px;justify-content:flex-start}
+#legend .legend-item.now{padding-left:4px}
+@media(max-width:520px){#legend{grid-template-columns:1fr;gap:1px}#legend button{padding:2px 4px}}
 </style>
 </head>
 <body>
@@ -261,7 +265,7 @@ details p{margin-top:8px}
 <svg id="plot" role="slider" tabindex="0" aria-label="Relative session. Arrow keys inspect the paths."></svg>
 <div id="inspect" aria-hidden="true"></div>
 </div>
-<div class="legend" id="legend" role="group" aria-label="Focus a historical match by its end date"></div>
+<div class="legend" id="legend" role="group" aria-label="Focus a path by its start and match dates"></div>
 <div id="spotlight"></div>
 <figcaption id="methodnote"></figcaption>
 </figure>
@@ -521,13 +525,13 @@ function paintTable(){
 function legend(){
  const box=$("legend");box.replaceChildren();
  const latest=el("span","legend-item now");
- latest.append(dot(ink),document.createTextNode(view.stale_days?"Last close":"Latest"));
+ latest.append(dot(ink),document.createTextNode((view.stale_days?"Last":"Now")+"  "+day(view.current_start)+" – "+day(view.as_of)));
  if(!future)box.append(latest);
  view.matches.forEach((m,i)=>{
   const b=el("button","legend-item");
-  b.append(dot(palette[i]),document.createTextNode(m.end));
+  b.append(dot(palette[i]),document.createTextNode(day(m.start)+" – "+day(m.end)));
   b.dataset.rank=i;
-  b.setAttribute("aria-label",seriesLabel(i)+" ended "+m.end);
+  b.setAttribute("aria-label",seriesLabel(i)+" from "+m.start+" to "+m.end);
   pressed(b,active===i);
   b.onclick=()=>{
    const keep=document.activeElement===b;
