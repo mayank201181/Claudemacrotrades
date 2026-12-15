@@ -396,7 +396,7 @@ def _panel(x, prices, day, design, rank=False, *, due=None):
         if tape.empty:
             continue
         current = min(anchor, tape.index[-1])
-        if current < anchor-1:
+        if current < anchor-1 or current not in tape.index:
             continue
         monthly = key in ("US equity average", "Long yield", "CAPE")
         note = "Shiller reference month" if monthly else "Last traded close in each month"

@@ -115,6 +115,12 @@ def test_reduced_panel_no_market_reranking_or_forward_overlap():
     revised = m._panel(x, {"SPX": truncated}, DAY, m.BROAD)[0]["lines"]
     assert lines[1]["label"] not in [p["label"] for p in revised]
     assert all(p in lines for p in revised)
+    # The last complete state is one month behind. This market traded in
+    # the newest month but has a hole at that anchor, unlike the other legs.
+    sparse = {"SPX": market.drop(END-1), "NDX": market}
+    check = m._panel(x, sparse, DAY, m.BROAD, due={"SPX": DAY, "NDX": DAY})
+    assert not any(p["id"] == "macro-broad-SPX" for p in check)
+    assert any(p["id"] == "macro-broad-NDX" for p in check)
 
 
 def test_monthly_close_and_partial_month():

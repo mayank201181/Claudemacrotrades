@@ -38,7 +38,8 @@ def make_edition():
     report, cases = summary.build({"SPX":s}, NOW)
     def page(name):
         return [{**cases[0], "id":name}]
-    return publish.build(NOW, rows, books, clocks, report, dict(cases=cases, macro=page("m"), capex=page("c")))
+    return publish.build(NOW, rows, books, clocks, report,
+                         dict(cases=cases, macro=page("macro-broad-SPX"), capex=page("capex-synthetic")))
 
 
 def write(folder, files):
