@@ -11,7 +11,7 @@ no second writer of anything. Every section prints its own failure line instead 
 Sections: 0 INDEX (data-branch freshness), 1 COUNTRIES (releases due yesterday/today with the latest value and its
 comparison, 10-year extremes, central bank and data calendar for the next 7 days), 2 VOL (IV and IV/RV extremes,
 ranges travelling more or less than usual), 3 HYBRID and CORRELATIONS (freshness only; R55, R58, R59 read them),
-4 TECHNICALS (freshness only; information only by the owner's rule, never cited), T TA SUMMARY (C05 per-asset technical state, what changed today), R DESK REFERENCE (Astra base rates).
+4 TECHNICALS (freshness only; information only by the owner's rule, never cited), T TA SUMMARY (C05 per-asset technical state, what changed today), A ALT DATA (TSA, fuel demand, claims, WEI, Indeed postings: comparisons only), R DESK REFERENCE (Astra base rates).
 """
 import datetime as dt
 import json
@@ -182,6 +182,24 @@ def freshness(path, label, today, index, out, note):
         out.append(f"{label}: unavailable. {note}")
 
 
+def alt_data(today):
+    """Alt data tab summary (altdata/build.py). Each line carries 'as of' and the series' own 'max lag'; the state is
+    recomputed here against today's Singapore date, never taken from the build."""
+    txt = get("alt-data/alt_summary.txt", as_json=False)
+    out, n_stale = [], 0
+    for ln in txt.splitlines()[1:]:
+        m = re.match(r"^(\S+) \| (.+?) \| as of (\S+) \| max lag (\d+)d \| (?:current|STALE by \d+ days) \| (.*)$", ln)
+        if not m:
+            out.append("- " + ln)
+            continue
+        age = age_days(m.group(3), today)
+        st = "current" if age is not None and age <= int(m.group(4)) else f"STALE by {age - int(m.group(4)) if age is not None else '?'} days"
+        n_stale += st != "current"
+        out.append(f"- {m.group(2)}, as of {m.group(3)} ({st}): {m.group(5)}")
+    head = txt.splitlines()[0].split()
+    return out, n_stale, head[2] if len(head) > 2 else "?"
+
+
 def main():
     today = sgt_today()
     index, body = [], []
@@ -207,6 +225,12 @@ def main():
         index.append(f"trend-data/ta_summary.txt: {tas_state}")
     except Exception as e:
         index.append(f"trend-data/ta_summary.txt: FAILED ({type(e).__name__})")
+    alt = None
+    try:
+        alt, alt_stale, alt_head = alt_data(today)
+        index.append(f"alt-data/alt_summary.txt: built {alt_head}, {len(alt)} series, {alt_stale} past their publication lag")
+    except Exception as e:
+        index.append(f"alt-data/alt_summary.txt: FAILED ({type(e).__name__})")
     try:
         ref = get("main/scripts/deskpack/desk_reference.md", as_json=False)
         index.append("main/scripts/deskpack/desk_reference.md: ok")
@@ -246,6 +270,10 @@ def main():
             pass
     else:
         print("unavailable this run")
+    print()
+    print("A ALT DATA (Alt data tab: high-frequency activity reads, each against a year earlier, its own history or a base;")
+    print("  descriptive, none tested as a signal here; daily TSA YoY is holiday-adjusted, weekly lines use 4/13-week averages)")
+    print("\n".join(alt) if alt else "unavailable this run")
     print()
     heads = [l[3:].split(":")[0].split(" (")[0] for l in ref.splitlines() if l.startswith("## ")]
     print("R DESK REFERENCE (Astra base rates): " + "; ".join(heads) + ".")

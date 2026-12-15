@@ -5,7 +5,7 @@
    exactly as they are; lines lagging inside a current tab are labelled by the tab itself. */
 (() => {
   const URL_ = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/health-data/health.json';
-  const KEY = { Technicals: 'technicals', Hybrid: 'hybrid', Vol: 'vol', Drivers: 'drivers', Countries: 'countries', CFTC: 'cftc', History: 'history', Trend: 'trend' };
+  const KEY = { Technicals: 'technicals', Hybrid: 'hybrid', Vol: 'vol', Drivers: 'drivers', Countries: 'countries', CFTC: 'cftc', History: 'history', Trend: 'trend', 'Alt data': 'altdata' };
   const SOURCES = {
     asianbondsonline: 'AsianBondsOnline', asx_rba: 'ASX / RBA', bcb: 'BCB', bnm: 'Bank Negara Malaysia',
     boc: 'Bank of Canada', boe: 'Bank of England', bot: 'Bank of Thailand', bundesbank: 'Bundesbank',
