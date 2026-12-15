@@ -2156,6 +2156,21 @@ a compliance view). Details in `docs/history.md`.
     (Treasury withheld taxes, Chicago Fed CARTS, HK arrivals, Korea 20-day exports next; Redbook/STR/MBA paid).
     First read 15 Dec: TSA Dec MTD -5.5% is not a holiday artefact (Thanksgiving aligns at 364 days); 28d trend -2%,
     negative since about June; jet fuel, gasoline, claims, WEI and Indeed US do not confirm a macro slowdown.
+87. **Technicals and Trend tabs, ideas from the owner's work Technical Scanner and Trend + Momentum screens (15 Dec 2026;
+    owner's ask via the coordinator, thread "Expand Technicals and Trend+Momentum tabs").** LIVE (PR #543 merged 3ec5d6c,
+    Codex clear after 5 P1s fixed). Technicals: **Market overview** block on top (tiles; sortable table of strength =
+    (bull-bear)/(bull+bear) study states, raw votes, bull/bear/neutral, fresh flips at 1/2/3/5 bars, coverage;
+    bull/bear and flipped filters; Daily/Weekly/4-hour switch); publisher adds `strength`, `bull_raw`, `bear_raw`,
+    `fresh_s1/2/3/5`. **4-hour frame**: `technicals/h4.py`, job `technicals_h4.yml` hourly Sun-Fri UTC at :12, branch
+    `technicals-h4-data` (h4.json, price free): Yahoo 60m grouped on the New York 17:00 grid by candle close, completed
+    bars only; same 23 studies (12m momentum re-cut in h4.py so indicators.py proof hashes are unchanged); TL1 states on
+    4h bars; `current` needs a recent trade for the market (FX 3h, commodities 20h, equities 80h, weekend aware); front
+    ends expire an unrefreshed doc (3h, 30h over Saturday). XAU/XAG use COMEX futures. Trend: **Trend statistics**
+    column (`scripts/trendlabels/trend_stats.py`): counter-trend close vs MA20 percentile, P95/P98/max, past episodes at
+    this depth realigned vs flipped first, realigned and held 30 sessions; aligned MA5-MA35 gap percentile; plus
+    **Attention** and **Strength** sorts, **4H** column and Daily x 4H agree/split filter, **Unreviewed changes** and
+    **Mark all reviewed** (browser-local). Open: 4H and trend stats are dashboard only, not yet in the desk pack or input
+    bundle (same-facts rule: add both together if wanted); FX trend stats rest on ~2.7y of history.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
