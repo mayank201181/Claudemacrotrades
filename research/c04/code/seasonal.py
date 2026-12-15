@@ -562,4 +562,3 @@ if __name__ == "__main__":
         print("Historical roll checks", check_rolls(args.work, as_of))
     if args.verify_refresh:
         verify_refresh(args.work, args.output, as_of)
-

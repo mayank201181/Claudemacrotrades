@@ -539,4 +539,3 @@ if __name__=="__main__":
     args=parser.parse_args()
     table=build(args.work,args.cutoff,args.fetch)
     print(table[["code","first","last","n"]].to_string(index=False))
-

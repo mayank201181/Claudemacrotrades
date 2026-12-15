@@ -58,17 +58,19 @@ def getpaths(picked,markets,output):
                 foot=f'{source.convention}. Each history continues six months. '
                      'The curves show outcomes in the named market. The comparison uses only the state at the match.')
             book.append(p)
-            if len(past)==len(group) and code in ('SPX','SHILLER'):
-                shown.append(p)
+            if code in ('SPX','SHILLER'):
+                shown.append((len(past),code,p))
             if name=='FULL' and code in ('NDX','SOX','N225','HSI','US10Y','GZ_SPREAD','DXY','WTI','EEM'):
                 chartbook.png(p,output/'charts'/(key+'.png'))
-        if not shown:
-            raise ValueError('US equity overlay missing for '+name)
-        p=shown[0]
-        primary[name]=p['key'].split('-',1)[1]
-        chartbook.png(p,output/'charts'/(p['key']+'.png'))
-    assert len(records) and len(picked)==sum(
-        1 for d in records if primary[d['panel']]==d['asset'])
+        # Use one US equity basis throughout a panel. Prefer complete
+        # coverage, then SPX for ties. Preserve the original state ranks.
+        if shown:
+            _,primary[name],p=max(shown,key=lambda item:(item[0],item[1]=='SPX'))
+            chartbook.png(p,output/'charts'/(p['key']+'.png'))
+        else:
+            primary[name]=''
+    if not records:
+        raise ValueError('No usable market history for the selected macro states')
     chartbook.save_book(output/CHART,'Macro state · market paths',pages=book)
     chartbook.write_index(output/'chart_map.csv',book,CHART)
     y=pd.DataFrame(records)
@@ -157,52 +159,104 @@ def report(cutoff,out,data,markets):
         return design.loc[design.panel==panel].iloc[0]
     f=current.loc[current.panel=='FULL'].set_index('feature')
     main=row('FULL')
+    broad=primary.get('FULL','')
+    us_name={'SPX':'SPX','SHILLER':'Shiller composite','':'US equities'}[broad]
+    def links(items):
+        return ' · '.join(f'[{text}](charts/{key}.png)' for key,text in items
+                          if (out/'charts'/(key+'.png')).is_file())
     lines=['# Which months had a similar economy?', '']
     if len(main):
         r=main.iloc[0]
         d=detail[(detail.panel=='FULL')&(detail['rank']==1)].set_index('feature')
         z=d.sort_values('share_pct',ascending=False).iloc[:2]
         combo=' and '.join(z.field)
-        lines.extend([f'**{r.month} is the closest full-state comparison.** In the {len(main)} matched months, '
-            f'SPX at +1 month was {summary(y,"FULL","SPX",1)}. By +3 months it was {summary(y,"FULL","SPX",3)}. '
-            f'For the Nasdaq 100 over three months the result was {summary(y,"FULL","NDX",3)}.','',
+        n=int(((y.panel=='FULL')&(y.asset==broad)).sum())
+        lead=f'**{r.month} is the closest full-state comparison.**'
+        if broad:
+            sample=(f'the {n} matched months' if n==len(main) else
+                    f'the {n} of {len(main)} matches with a complete {us_name} path')
+            lead+=(f' In {sample}, {us_name} at +1 month was {summary(y,"FULL",broad,1)}. '
+                   f'By +3 months it was {summary(y,"FULL",broad,3)}.')
+        else:
+            lead+=' The matched dates lack a complete broad US equity path.'
+        ndx=summary(y,'FULL','NDX',3)
+        if ndx!='—':
+            lead+=f' For the Nasdaq 100 over three months the result was {ndx}.'
+        lines.extend([lead,'',
             f'**What does not fit** · {combo} account for {z.share_pct.sum():.0f}% of the squared distance to '
             f'{r.month}. The 10Y real yield and CAPE sit at percentiles {f.at["tips","percentile"]:.1f} and '
             f'{f.at["cape","percentile"]:.1f} of the {earliest("FULL").comparable} complete comparison months. '
             'A close rank can still leave a large economic difference.',''])
     else:
-        lines+=['The complete panel lacks a current field. See the missing inputs in [panels.csv](panels.csv).','']
+        missing=', '.join(f.loc[f.observation.isna(),'field'])
+        lines+=[f'**The full comparison is unavailable.** Current inputs missing for {missing}. '
+                'The other panels keep their original fields. See [panels.csv](panels.csv).','']
     a=set(main.month)
-    lines += [f'**Changing the comparison** · Omitting earnings and CAPE retains {len(a&set(row("EX_VAL").month))} '
-        f'of {len(a)} dates. Comparing percentile gaps retains {len(a&set(row("RANK").month))}. '
-        f'Using first-edition activity, unemployment and prices puts {first("RELEASE")} first. '
-        f'The longer industrial-cycle comparison starts with {first("INDUSTRY")}, and the longer '
-        f'inflation and valuation comparison starts with {first("LONG")}.','',
+    if a and all(len(row(p)) for p in ('EX_VAL','RANK','RELEASE','INDUSTRY','LONG')):
+        comparison=(f'**Changing the comparison** · Omitting earnings and CAPE retains {len(a&set(row("EX_VAL").month))} '
+            f'of {len(a)} dates. Comparing percentile gaps retains {len(a&set(row("RANK").month))}. '
+            f'Using first-edition activity, unemployment and prices puts {first("RELEASE")} first. '
+            f'The longer industrial-cycle comparison starts with {first("INDUSTRY")}, and the longer '
+            f'inflation and valuation comparison starts with {first("LONG")}.')
+    else:
+        available=[f'{g.label} · {first(g.panel)}' for g in design.itertuples() if g.selected and g.panel!='FULL']
+        comparison='**Closest available comparisons**\n\n'+'\n'.join('- '+line for line in available) if available else ''
+    lines += [comparison,'',
         f'[Market overlays]({CHART}) · [State variable overlays]({STATE}) · '
         '[Selected months and backdrops](months.csv) · [Each mismatch](differences.csv) · [Every forward move](outcomes.csv) · '
         '[Distributions](distributions.csv) · [Search all months](search.csv.gz)','',
         f'The cutoff is {cutoff:%d %B %Y, %H:%M UTC}. The last point on the current line is either the latest traded close '
         'or the last available reference month. The live month is partial. Earlier matches are calendar month-ends, '
         'independent of season. The historical prices continue for six months.','']
+    # An early-month refresh can precede publication of the target reference.
+    delays={'ip':2,'jobless':1,'long':1,'cape':1,'eps':3,'ey':3,'gz':1,'ebp':1,'cp_rank':1}
+    delayed=[f'{b.field} ({b.reference[:7]})' for b in current.drop_duplicates('feature').itertuples()
+             if b.feature in delays and pd.notna(b.reference) and b.reference
+             and serial(cutoff)-serial(b.reference)>delays[b.feature]]
+    if delayed:
+        lines+=['The current comparison uses older observations for '+', '.join(delayed)+'. '
+                'Only the current partial month may use an observation up to two months older than the usual reference. '
+                'Gaps within the series remain missing.','']
+    rate_refs=current.loc[current.feature.eq('effr'),'reference'].dropna()
+    if len(rate_refs) and serial(cutoff)-serial(rate_refs.iloc[0])>2:
+        lines+=[f'The latest eligible effective funds average is for {rate_refs.iloc[0][:7]}. '
+                'The six-month change compares it with the average six reference months earlier.','']
+    carried=[f'{b.field} ({b.reference})' for b in current.drop_duplicates('feature').itertuples()
+             if b.feature in ('tips','slope','paper','usd','oil') and pd.notna(b.reference)
+             and b.reference and serial(b.reference)<serial(cutoff)]
+    if carried:
+        lines+=['Before the first new monthly quote, the state retains recent closes for '+', '.join(carried)+'. '
+                'The limit is seven calendar days, or ten for commercial paper. Market charts stop at the actual quote.','']
+    if 'timing proxy' in f.at['cpi','method']:
+        lines+=[f.at['cpi','method']+' The six-month change uses the same inflation series. '
+                'The first-edition comparison instead uses OECD prices for both fields.','']
     if len(main):
-        lines+=['![Full macro state and US stocks](charts/FULL-SPX.png)','',
-            '## Same inputs, different outcomes','',
-            'Each column measures the change from the close in the matched month. A trough includes the starting close. '
+        if broad:
+            lines+=[f'![Full macro state and US stocks](charts/FULL-{broad}.png)','']
+        convention=('US composite moves use monthly average prices. Other markets use their stated observation basis.'
+                    if broad=='SHILLER' else 'Each column measures the change from the close in the matched month.')
+        lines+=['## Same inputs, different outcomes','',
+            f'{convention} A trough includes the starting close. '
             'The final column shows the two largest contributors to the mismatch at that date.','',
-            '|Month|Distance|SPX +1|+3|+6|6m trough|NDX +3|US 10Y +3|Largest gaps|',
+            f'|Month|Distance|{us_name} +1|+3|+6|6m trough|NDX +3|US 10Y +3|Largest gaps|',
             '|---|---:|---:|---:|---:|---:|---:|---:|---|']
         for r in main.itertuples():
             q=y[(y.panel=='FULL')&(y['rank']==r.rank)].set_index('asset')
             def display(sym,v):
                 return fmt(q.at[sym,v],q.at[sym,'unit']) if sym in q.index else '—'
-            lines.append(f'|[{r.month}]({CHART}#FULL-SPX)|{r.distance:.3f}|'+
-                '|'.join(display('SPX',s) for s in ('next_1m','next_3m','next_6m','min_6m'))+
+            date=f'[{r.month}]({CHART}#FULL-{broad})' if broad in q.index else r.month
+            lines.append(f'|{date}|{r.distance:.3f}|'+
+                '|'.join(display(broad,s) for s in ('next_1m','next_3m','next_6m','min_6m'))+
                 '|'+display('NDX','next_3m')+'|'+display('US10Y','next_3m')+
                 f'|{f.at[r.worst,"field"]}, {f.at[r.second,"field"]}|')
-        low=y[(y.panel=='FULL')&(y.asset=='SPX')].nsmallest(1,'next_3m').iloc[0]
-        high=y[(y.panel=='FULL')&(y.asset=='SPX')].nlargest(1,'next_3m').iloc[0]
-        lines+=['',f'Across this set the largest three-month difference is between {low.month} '
-            f'({fmt(low.next_3m)}) and {high.month} ({fmt(high.next_3m)}). '
+        comparison=y[(y.panel=='FULL')&(y.asset==broad)]
+        extrema=''
+        if len(comparison)>1:
+            low=comparison.nsmallest(1,'next_3m').iloc[0]
+            high=comparison.nlargest(1,'next_3m').iloc[0]
+            extrema=(f'Across this set the largest three-month difference is between {low.month} '
+                     f'({fmt(low.next_3m)}) and {high.month} ({fmt(high.next_3m)}). ')
+        lines+=['',extrema+
             'The label on a match describes the policy and business cycle around it. Landmarks marked “later” are subsequent events, included only as retrospective context. '
             'It cannot establish what caused the move.','',
             '## What made the first month similar?','',
@@ -212,9 +266,9 @@ def report(cutoff,out,data,markets):
         for k,b in f.iterrows():
             lines.append(f'|[{b.field}]({STATE}#FULL-{k})|{b.reference}|{fmt(b.observation,b.unit,False)}|'
                 f'{b.percentile:.0f}|{fmt(d.at[k,"historical"],b.unit,False)}|{d.at[k,"share_pct"]:.1f}%|')
-        lines+=['','[CAPE](charts/state-FULL-cape.png) · [Earnings](charts/state-FULL-eps.png) · '
-            '[Real rates](charts/state-FULL-tips.png) · [Fed direction](charts/state-FULL-delta_fed.png) · '
-            '[Inflation](charts/state-FULL-cpi.png) · [Oil](charts/state-FULL-oil.png)','',
+        lines+=['',links([('state-FULL-'+key,text) for key,text in (
+            ('cape','CAPE'),('eps','Earnings'),('tips','Real rates'),('delta_fed','Fed direction'),
+            ('cpi','Inflation'),('oil','Oil'))]),'',
             '## Other markets on the same dates','',
             'Medians in local market units. The second number counts positive changes. A higher yield or wider spread counts as up. '
             'No replacement month is inserted when coverage is shorter.','',
@@ -227,9 +281,9 @@ def report(cutoff,out,data,markets):
                 u=g.unit.iloc[0]
                 lines.append(f'|[{g.series.iloc[0]}]({CHART}#FULL-{asset})|'+
                     '|'.join(distribution('FULL',asset,h) for h in H)+f'|{fmt(q.min(),u)} to {fmt(q.max(),u)}|')
-        lines+=['','[Nasdaq](charts/FULL-NDX.png) · [Semiconductors](charts/FULL-SOX.png) · '
-            '[Japan](charts/FULL-N225.png) · [Hong Kong](charts/FULL-HSI.png) · [10Y](charts/FULL-US10Y.png) · '
-            '[Corporate spread](charts/FULL-GZ_SPREAD.png)','']
+        lines+=['',links([('FULL-'+key,text) for key,text in (
+            ('NDX','Nasdaq'),('SOX','Semiconductors'),('N225','Japan'),('HSI','Hong Kong'),
+            ('US10Y','10Y'),('GZ_SPREAD','Corporate spread')) if key in set(y.loc[y.panel.eq('FULL'),'asset'])]),'']
     lines+=['## How the dates change with the information set','',
         'All rows show price changes from the matched month in the named US stock series. The first date is the nearest, '
         'followed by the other four in distance order. Click a name for its dated chart. SPX uses the last close. SHILLER uses monthly averages.','',
@@ -240,9 +294,16 @@ def report(cutoff,out,data,markets):
             lines.append(f'|{g.label}|{g.first_complete}|{g.comparable}|Unavailable · {g.missing_today}|—|—|—|—|')
             continue
         k=primary[g.panel]
+        if not k:
+            lines.append(f'|{g.label}|{g.first_complete}|{g.comparable}|'+', '.join(row(g.panel).month)
+                         +'|No US path|—|—|—|')
+            continue
         lines.append(f'|[{g.label}](charts/{g.panel}-{k}.png)|{g.first_complete}|{g.comparable}|'
                      +', '.join(row(g.panel).month)+f'|{k}|'+
                      '|'.join(distribution(g.panel,k,h) for h in H)+'|')
+    corporate=('[corporate comparison](charts/state-CORPORATE-ebp.png)'
+               if len(row('CORPORATE')) and (out/'charts/state-CORPORATE-ebp.png').is_file()
+               else 'corporate comparison')
     lines+=['',f'The {len(picked)} selections in these comparisons reduce to {picked.month.nunique()} distinct months. '
         'Adjacent months and reused episodes make even that count too large as a measure of independent evidence. '
         'The two oldest subsets deliberately explore earlier markets. Their distances use the full historical scales of their parent rows.','',
@@ -272,7 +333,7 @@ def report(cutoff,out,data,markets):
         'uses the [Treasury release proxy and GDP rule](fiscal_sources.md).',
         '- The short credit measure compares AA financial paper with bills. The industrial and postwar histories use the percentile of the historical '
         'paper premium versus the previous sixty months, at least 59 present, with a one-month lag. [Instrument changes](credit_segments.csv) can affect the rank. '
-        'The [corporate comparison](charts/state-CORPORATE-ebp.png) adds a corporate spread and the excess bond premium within the credit block. '
+        f'The {corporate} adds a corporate spread and the excess bond premium within the credit block. '
         'These are monthly, revised staff estimates with a one-month lag, from the Board of Governors, '
         '[Favara, Gilchrist, Lewis and Zakrajšek](https://doi.org/10.17016/2380-7172.1836).',
         '- The history before production is the inflation and valuation panel restricted to dates before 12-month industrial growth first enters. '

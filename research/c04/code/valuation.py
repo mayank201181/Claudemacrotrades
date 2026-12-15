@@ -55,7 +55,7 @@ def capture(folder, key, url, fetch, local=None):
     return content, entry
 
 
-def table(payload):
+def table(payload, *, omit_provisional=False):
     data = pd.read_excel(BytesIO(payload), sheet_name="Data", header=None)
     columns = {0: "Date", 1: "P", 3: "E", 4: "CPI", 7: "Price", 10: "Earnings", 12: "CAPE"}
     if not all(str(data.iat[7, k]).strip() == v for k, v in columns.items()):
@@ -66,22 +66,34 @@ def table(payload):
     labels = (x.pop("Date") * 100).round().astype(int)
     x.index = pd.DatetimeIndex(pd.to_datetime(labels.astype(str), format="%Y%m"), name="date")
     assert x.index.equals(pd.date_range(x.index.min(), x.index.max(), freq="MS"))
+    # A publisher can append a provisional price before the other columns
+    # arrive. It is never a completed month, even if the file is unchanged
+    # after month-end. Keep the provisional date for the other readers.
+    provisional = x.index[-1]
+    if omit_provisional:
+        x = x.iloc[:-1].copy()
     assert x[["P", "CPI"]].gt(0).all().all()
     assert x.E.dropna().gt(0).all() and x.CAPE.dropna().gt(0).all()
     assert x.E.loc[:x.E.last_valid_index()].notna().all()
-    assert x.CAPE.loc[x.CAPE.first_valid_index():].notna().all()
+    if x.E.last_valid_index() is None or x.CAPE.last_valid_index() is None:
+        raise ValueError("No published earnings or CAPE observations")
+    assert x.CAPE.loc[x.CAPE.first_valid_index():x.CAPE.last_valid_index()].notna().all()
     # Real price/earnings may be rebased each month. The common factor cancels.
     real = x.E / x.CPI
     x["n_earnings"] = real.shift(1).rolling(120, min_periods=1).count()
     x["check_cape"] = (x.P / x.CPI) / real.shift(1).rolling(120, min_periods=1).mean()
     x.loc[x.index[:120], "check_cape"] = np.nan
-    if not np.allclose(x.CAPE, x.check_cape, rtol=1e-10, atol=1e-10, equal_nan=True):
+    # A blank trailing multiple is unreported. Never promote the arithmetic
+    # check into a source observation. Missing interior months still fail.
+    checked = x.loc[:x.CAPE.last_valid_index()]
+    if not np.allclose(checked.CAPE, checked.check_cape, rtol=1e-10, atol=1e-10, equal_nan=True):
         raise ValueError("Published CAPE does not reproduce from trailing real earnings")
     x["eps_growth_yoy_pct"] = x.E.pct_change(periods=12, fill_method=None) * 100
     x["real_eps_growth_yoy_pct"] = real.pct_change(periods=12, fill_method=None) * 100
     assert np.allclose(x.real_eps_growth_yoy_pct,
                        x.Earnings.pct_change(periods=12, fill_method=None) * 100,
                        atol=1e-10, equal_nan=True)
+    x.attrs["provisional"] = provisional
     return x
 
 
@@ -102,18 +114,16 @@ def build(raw: Path, target: Path, cutoff: pd.Timestamp, fetch: bool):
     link = RAW + commit["sha"] + "/" + WORKBOOK
     body, entry = capture(folder, "valuation_workbook", link, fetch)
     records.append(entry)
-    book = table(body)
-    # The last row is a single provisional close. Drop it even on a later run
-    # where the source has not yet updated to the new calendar month.
-    edge = min(book.index[-1], cutoff.tz_localize(None).to_period("M").start_time)
+    book = table(body, omit_provisional=True)
+    edge = cutoff.tz_localize(None).to_period("M").start_time
     main = book.loc[book.index < edge].copy()
     main["snapshot_published_utc"] = published
     assert main.index[-1] < cutoff.tz_localize(None)
     diag = dict(as_of_utc=cutoff.isoformat(), commit=commit["sha"], workbook=link,
-                published_utc=published.isoformat(), excluded=book.index[-1].strftime("%Y-%m"),
+                published_utc=published.isoformat(), excluded=book.attrs["provisional"].strftime("%Y-%m"),
                 earnings_last=main.E.last_valid_index().strftime("%Y-%m"),
                 cape_last=main.CAPE.last_valid_index().strftime("%Y-%m"),
-                cape_count=int(main.n_earnings.iloc[-1]), observations=len(main),
+                cape_count=int(main.n_earnings.loc[main.CAPE.last_valid_index()]), observations=len(main),
                 cape_max_abs_error=float((main.CAPE - main.check_cape).abs().max()))
     stage = raw.parent.parent / "staged" / "history" / "shiller_ie.xls"
     if (fetch and stage.exists()) or (folder / "valuation_staged.json").exists():
@@ -164,10 +174,15 @@ def audit(folder, twin=None, notes=None):
     if notes:
         overlap = ""
         if "E_common" in diag:
-            overlap = (f"The staged Yale workbook ended earlier. Across shared observations "
+            earlier = (diag["E_stage_last"] < diag["earnings_last"]
+                       and diag["CAPE_stage_last"] < diag["cape_last"])
+            intro = "The staged Yale workbook ended earlier. " if earlier else ""
+            use = ("The newer archive replaces the old vintage throughout." if earlier else
+                   "The staged workbook is only an overlap check. The pinned revision supplies all observations.")
+            overlap = (f"{intro}Across shared observations "
                        f"{diag['E_unchanged']:,}/{diag['E_common']:,} earnings and "
                        f"{diag['CAPE_unchanged']:,}/{diag['CAPE_common']:,} CAPE values agree "
-                       "to rounding. The newer archive replaces the old vintage throughout.")
+                       f"to rounding. {use}")
         notes.write_text(f"""# US historical earnings and CAPE
 
 The [Shiller workbook]({diag['workbook']}) was available in the [public archive](https://github.com/{REPOSITORY}/commit/{diag['commit']}) at {diag['published_utc']}, before the observation cutoff. The calculation uses the original workbook at full precision. {overlap}

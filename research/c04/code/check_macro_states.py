@@ -171,6 +171,18 @@ def final_quotes(tape, cutoff, minimum=10, stale=7):
     return out
 
 
+def current_quotes(monthly, cutoff, stale=7):
+    """Condition on a recent closing quote without adding any chart point."""
+    eligible = dict(monthly)
+    now = month(cutoff)
+    if eligible and now not in eligible:
+        point = max(eligible.values(), key=lambda q: q.ref)
+        age = (cutoff.date()-date.fromisoformat(point.ref)).days
+        if 0 <= age <= stale:
+            eligible[now] = point
+    return eligible
+
+
 def daily_h15(work, audit):
     path = work / "raw/macro/additional/raw/H15.zip"
     log = rows(work / "core/sources_macro.csv")
@@ -203,8 +215,11 @@ def sources(work, cutoff, audit):
     audit.test("Receipt integrity", instant(diag["published_utc"]) <= cutoff, "valuation revision")
     current = month(cutoff)
     completed = pd.read_csv(sh, float_precision="round_trip").dropna(subset=["SP500"])
-    shiller = {month(r["Date"]): r for r in completed.to_dict("records")
-               if r["SP500"] > 0 and month(r["Date"]) < current}
+    priced = completed[completed.SP500 > 0]
+    # Each edition's final price can still be a single provisional close.
+    last_complete = min(current, month(diag["excluded"]), month(priced.Date.max())) - 1
+    shiller = {month(r["Date"]): r for r in priced.to_dict("records")
+               if month(r["Date"]) <= last_complete}
     raw = {key: monthly_table(history / "monthly" / (key+".csv"))
            for key in ("INDPRO", "UNRATE", "SHILLER_EYOY_M", "SHILLER_E_M", "SHILLER_CAPE_M")}
     for key in ("CPI", "CP_GOV", "GZ_SPREAD", "EBP"):
@@ -258,7 +273,8 @@ def sources(work, cutoff, audit):
                                    (name, p.ref))
     book["DOW"] = final_quotes(number_table(history / "daily/USH_DOW_D.csv"), cutoff)
     cash = number_table(work / "funding/daily/AA_CP_BILL_3M.csv")
-    observed = {d: v for d, v in spread.items() if d <= cutoff.date().isoformat()}
+    local_day = cutoff.astimezone(ny).date().isoformat()
+    observed = {d: v for d, v in spread.items() if d < local_day}
     audit.test("Commercial paper arithmetic", cash.keys() == observed.keys(), "common trading dates")
     for day, value in cash.items():
         audit.eq("Commercial paper arithmetic", value, observed[day], day)
@@ -268,7 +284,9 @@ def sources(work, cutoff, audit):
         slope = round(daily["US10Y"][point.ref]-daily["US2Y"][point.ref], 9)
         audit.eq("Treasury slope ties", point.v, slope, point.ref)
         reconstructed[m] = Point(slope, point.ref)
-    inputs = dict(tips=final_quotes(tips, cutoff), paper=book["CP_BILL"], slope=reconstructed)
+    inputs = dict(tips=current_quotes(final_quotes(tips, cutoff), cutoff),
+                  paper=current_quotes(book["CP_BILL"], cutoff, 10),
+                  slope=current_quotes(reconstructed, cutoff))
     audit.detail["Treasury slope ties"] = (f"{len(reconstructed)} month-end slopes from contemporaneous "
                                            "10Y and 2Y quotes, rounded to nine decimals in bp before ranks.")
     audit.detail["FX clocks"] = f"{audit.total['FX clocks']:,} dated FX bars close at 17:00 New York."
@@ -280,7 +298,7 @@ def sources(work, cutoff, audit):
     audit.detail["Market input clocks"] = ("DXY, WTI and 2s10s in the TIPS era use dated bar availability. "
                                            "CP and TIPS have reference dates only. Historical publication "
                                            "by that close is unverified.")
-    return raw, book, daily, inputs
+    return raw, {k: tape for k, tape in book.items() if tape}, daily, inputs
 
 
 @lru_cache(maxsize=None)
@@ -326,8 +344,9 @@ def verify_credit_and_fiscal(work, cutoff, raw, fiscal, audit):
     audit.test("Receipt integrity", doc["sha256"] == digest(source) and
                instant(doc["updated_utc"]) <= cutoff, "Fed GZ and EBP file")
     for col in ("gz_spread", "ebp"):
+        complete_before = month(cutoff.astimezone(ZoneInfo("America/New_York")))
         converted = {month(r["date"]): float(r[col])*100 for r in rows(source)
-                     if month(r["date"]) < month(cutoff) and r[col]}
+                     if month(r["date"]) < complete_before and r[col]}
         audit.test("Corporate spread basis", raw[col.upper()].keys() == converted.keys(), col)
         for i, v in converted.items():
             audit.eq("Corporate spread basis", raw[col.upper()].get(i, NAN), v, (col, label(i)))
@@ -367,8 +386,13 @@ def state_series(work, cutoff, raw, daily, inputs, audit):
         src = pd.read_csv(core / "macro" / (name+".csv")).to_dict("records")
         inputs[key] = release_series(src, calendar, cutoff, audit, key,
                                      "delta_6m" if key == "vintage_delta" else "value")
-    cpi_events = pd.read_csv(core / "macro/inflation.csv").to_dict("records")
+    # Only the BLS release sequence dates BLS inflation. The OECD first
+    # editions above are checked on their own, independently of this source.
+    cpi_events = [e for e in pd.read_csv(core / "macro/inflation.csv").to_dict("records")
+                  if e["source"].startswith("BLS NSA CPI-U")]
     c01 = release_series(cpi_events, calendar, cutoff, audit, "C01 CPI", age_limit=3)
+    last_dated = max(month(event["reference"]) for event in cpi_events)
+    last_official = max(raw["CPI"])
     # Recover pre-correction *index levels* at the original BLS one-decimal precision.
     # Then calculate both 12-month changes from four input levels on the same basis.
     original = raw["CPI"].copy()
@@ -394,7 +418,16 @@ def state_series(work, cutoff, raw, daily, inputs, audit):
     yearly = {i: yoy(raw["CPI"] if i >= boundary else raw["old_cpi"], i) for i in calendar}
     inputs.update({k: {} for k in ("cpi", "delta_cpi", "delta_fed", "fed", "delta_effr", "usd", "oil")})
     for m in calendar:
-        if m < min(c01):
+        proxy = min(m-2, last_official)
+        if proxy > last_dated and 2 <= m-proxy <= 3:
+            # Require one whole intervening month. An unknown release
+            # instant must remain unreported. No jump over an internal hole.
+            inflation = yearly.get(proxy, NAN)
+            ref = end(proxy).isoformat()
+            inputs["cpi"][m] = Point(inflation, ref)
+            inputs["delta_cpi"][m] = Point(inflation-yearly.get(proxy-6, NAN), ref)
+            audit.test("CPI identity", end(proxy+1) < clock(m, cutoff).date(), label(m))
+        elif m < min(c01):
             j = m-1
             inflation = yearly.get(j, NAN)
             scaled = inflation-yearly.get(j-6, NAN)
@@ -420,16 +453,21 @@ def state_series(work, cutoff, raw, daily, inputs, audit):
         inputs["fed"][m] = current
         inputs["delta_fed"][m] = Point(current.v-fed(base).v, current.ref)
         eff = inputs["effr"]
-        if m in eff and m-6 in eff:
-            audit.test("Effective funds interval", month(eff[m].ref)-month(eff[m-6].ref) == 6,
-                       label(m))
-            inputs["delta_effr"][m] = Point(eff[m].v-eff[m-6].v, eff[m].ref)
+        if m in eff:
+            # A missing or late release can leave the same observation in
+            # two states. Re-find an eligible base by economic month.
+            bases = [j for j in range(m-12, m) if j in eff and month(eff[j].ref) == month(eff[m].ref)-6]
+            if bases:
+                old = eff[max(bases)]
+                audit.test("Effective funds interval", month(eff[m].ref)-month(old.ref) == 6
+                           and instant(old.clock) <= clock(m, cutoff), label(m))
+                inputs["delta_effr"][m] = Point(eff[m].v-old.v, eff[m].ref)
     audit.detail["CPI reconstruction"] = (f"Recovered {len(original_at)} BLS first-print levels from the "
                                          f"C01 ledger. {len(first_months)} calendar endpoints use them "
                                          "before the correction. Both legs use the same vintage.")
     for feature, sym in (("usd", "DXY"), ("oil", "WTI")):
         tape = daily[sym]
-        monthly = final_quotes(tape, cutoff)
+        monthly = current_quotes(final_quotes(tape, cutoff), cutoff)
         for m, point in monthly.items():
             if m not in calendar:
                 continue
@@ -458,7 +496,8 @@ def state_series(work, cutoff, raw, daily, inputs, audit):
     fallback = []
     for key, (series, lag) in delayed.items():
         inputs[key] = {}
-        last = max(q for q, v in series.items() if isfinite(v))
+        observations = {"ip": raw["INDPRO"], "cp_rank": raw["CP_GOV"]}.get(key,series)
+        last = max(q for q, v in observations.items() if isfinite(v))
         for m in calendar:
             q = m-lag
             if m == today and 0 < q-last <= 2:
@@ -466,7 +505,7 @@ def state_series(work, cutoff, raw, daily, inputs, audit):
                 fallback.append(key)
             if q in series and isfinite(series[q]):
                 inputs[key][m] = Point(series[q], end(q).isoformat())
-                audit.test("Reference ages", q == m-lag or (m == today and q == last and q < m-lag),
+                audit.test("Reference ages", q == m-lag or (m == today and q == last and 0 < m-lag-q <= 2),
                            (key, label(m)))
     audit.detail["Reference ages"] = ("Exact monthly lags for IP (2), labour, rates, CAPE and credit (1), "
                                       "earnings and yield (3). Current fallback used by " +
@@ -506,7 +545,7 @@ class Match(NamedTuple):
     backdrop: str
 
 
-def replay_search(calendar, x, phase, audit):
+def replay_search(calendar, x, phase, audit, book, cutoff):
     meta = get_rows(phase, "panels.csv", "panel")
     ledger = get_rows(phase, "search.csv.gz", "panel month")
     current = get_rows(phase, "state_now.csv", "panel feature")
@@ -514,6 +553,8 @@ def replay_search(calendar, x, phase, audit):
     selected = get_rows(phase, "months.csv", "panel rank")
     target = calendar[-1]
     history = calendar[:-1]
+    # A stale reference file can end before the last calendar month.
+    last_comparison = min([target-1] + [max(book[k]) for k in ("SPX","SHILLER") if k in book])
     era_end = {"EARLY": min(x["ip"]), "PRE_FEDFUNDS": min(x["effr"])}
     selections = {}
     eligible = Counter()
@@ -527,7 +568,7 @@ def replay_search(calendar, x, phase, audit):
         weights = {k: 1/(len(blocks)*len(blocks[g].split())) for k, g in groups.items()}
         audit.eq("Feature weights", fsum(weights.values()), 1.0, code)
         missing = {m: [k for k in keys if m not in x[k]] for m in calendar}
-        allowed = {m for m in history if m+POST < (target-1)-PRE}
+        allowed = {m for m in history if m+POST < last_comparison-PRE}
         era = {m for m in history if m < era_end.get(code, target)}
         candidates = [m for m in history if not missing[m] and m in allowed]
         subset = [m for m in candidates if m in era]
@@ -540,7 +581,7 @@ def replay_search(calendar, x, phase, audit):
                      overlap=sum(not missing[m] and m not in allowed for m in history),
                      other_era=len(candidates)-len(subset), missing_today=" ".join(missing[target]),
                      features=" ".join(keys))
-        query = {k: x[k][target] for k in keys}
+        query = {k: x[k].get(target, MISSING) for k in keys}
         scales, samples = {}, {}
         for k in keys:
             # Era-restricted searches retain the parent panel's complete-history width.
@@ -552,10 +593,20 @@ def replay_search(calendar, x, phase, audit):
             scales[k], samples[k] = width, sample
             pt = query[k]
             rec = current.pop((code, k))
-            check_fields(audit, "Current state", rec, (code, k), observation=pt.v, reference=pt.ref,
-                         available_utc=pt.clock, block=groups[k], unit=UNIT[k])
+            if isfinite(pt.v):
+                check_fields(audit, "Current state", rec, (code, k), observation=pt.v, reference=pt.ref,
+                             available_utc=pt.clock, block=groups[k], unit=UNIT[k])
+            else:
+                # Missing observations can have a reference and a release
+                # (e.g. an absent comparison base), but cannot be ranked.
+                check_fields(audit, "Current state", rec, (code, k), observation=NAN,
+                             block=groups[k], unit=UNIT[k])
+                audit.test("Current state", not rec["reference"] or rec["reference"][:10] <= cutoff.date().isoformat(),
+                           (code, k))
+                audit.test("Current state", not rec["available_utc"] or instant(rec["available_utc"]) <= cutoff,
+                           (code,k))
             check_fields(audit, "Feature weights", rec, (code, k), weight=weights[k],
-                         median=median(sample), percentile=100*midpoint(sample, pt.v),
+                         median=median(sample), percentile=100*midpoint(sample, pt.v) if isfinite(pt.v) else NAN,
                          width=NAN if code == "RANK" else width)
 
         def components(m):
@@ -573,11 +624,11 @@ def replay_search(calendar, x, phase, audit):
             check_fields(audit, "All calendar flags", r, (code, label(m)),
                          complete=str(not missing[m]), in_era=str(m in era),
                          prior_to_chart=str(m in allowed), missing=" ".join(missing[m]))
-            if not missing[m]:
+            if not missing[m] and not missing[target]:
                 score[m] = sqrt(fsum(v for _, v in components(m).values()))
             audit.eq("All distances", r["distance"], score.get(m, NAN), (code, label(m)))
         # Repeatedly remove the covered neighborhood. Stable tie comes from oldest month.
-        free = set(subset)
+        free = set(subset) if not missing[target] else set()
         selected_here = {}
         while free and len(selected_here) < COUNT:
             chosen = min(free, key=lambda i: (score[i], i))
@@ -774,9 +825,13 @@ def market_tests(phase, book, selections, audit):
     charts = Charts(phase, audit)
     missing = Counter()
     observed, summaries = len(report), len(dist)
+    narrative = (phase/"macro_state.md").read_text()
+    partial = []
     png = set()
     for panel in PANEL:
-        complete = []
+        if not any(name == panel for name, rank in selections):
+            continue
+        coverage = {}
         for key, tape in book.items():
             unit = asset_unit(key)
             live = max(tape)
@@ -822,13 +877,19 @@ def market_tests(phase, book, selections, audit):
                 continue
             charts.page(link, chart_units[unit], curves)
             check_distributions(dist, (panel, key), group, unit, audit)
-            if len(group) == COUNT:
-                complete.append(key)
+            if key in ("SPX","SHILLER"):
+                coverage[key] = len(group)
             if panel == "FULL" and key in "NDX SOX N225 HSI US10Y GZ_SPREAD DXY WTI EEM".split():
                 png.add(link)
-        broad = "SPX" if "SPX" in complete else "SHILLER"
-        png.add(f"{panel}-{broad}")
-        audit.test("US equity coverage", broad in complete, panel)
+        if coverage:
+            broad = "SPX" if coverage.get("SPX",0) >= coverage.get("SHILLER",0) else "SHILLER"
+            png.add(f"{panel}-{broad}")
+            audit.test("US equity coverage", f"](charts/{panel}-{broad}.png)" in narrative, panel)
+            if coverage[broad] < sum(name == panel for name, rank in selections):
+                partial.append(panel)
+        else:
+            audit.test("US equity coverage", "No US path" in narrative, panel)
+            partial.append(panel)
     charts.done()
     audit.test("Outcome inventory", not report and not gaps and not dist, "extra rows")
     audit.detail.update({
@@ -843,7 +904,9 @@ def market_tests(phase, book, selections, audit):
         "Forward distributions": (f"{summaries:,} path groups by horizon. Recomputed sign counts, levels, "
                                   "quartiles and median excursions from source tapes."),
         "Market window separation": "Every six-month continuation ends before the first point of the same series’ current path.",
-        "US equity coverage": "Each panel has a complete broad US equity comparison for every selected month.",
+        "US equity coverage": ("Each panel has a complete broad US equity comparison for every selected month."
+                               if not partial else "Incomplete broad US equity coverage for " + ", ".join(partial)
+                               + ". Checked the most complete single index for each panel."),
     })
     return png
 
@@ -905,7 +968,7 @@ def run(work: Path, phase: Path):
         audit.detail["Common cutoff"] = cutoff.isoformat()
         raw, book, daily, inputs = sources(work, cutoff, audit)
         calendar, x = state_series(work, cutoff, raw, daily, inputs, audit)
-        chosen = replay_search(calendar, x, phase, audit)
+        chosen = replay_search(calendar, x, phase, audit, book, cutoff)
         expected = market_tests(phase, book, chosen, audit)
         expected |= state_charts(phase, x, cutoff, chosen, audit)
         images = {p.stem: p for p in (phase / "charts").glob("*.png")}

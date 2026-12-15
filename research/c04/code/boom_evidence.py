@@ -1038,6 +1038,16 @@ def verify(markers):
                for key in refs.split())
 
 
+def build(output):
+    global OUT
+    previous=OUT
+    try:
+        OUT=Path(output)
+        main()
+    finally:
+        OUT=previous
+
+
 def main():
     markers = anchor_rows()
     assert set(SNAPSHOTS) == set(NAMES)

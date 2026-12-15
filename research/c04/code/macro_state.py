@@ -89,6 +89,24 @@ def trailing_rank(x,n=60):
     return x.rolling(n+1,min_periods=n).apply(rank,raw=True)
 
 
+def daily_state(source,cutoff,max_days):
+    """Retain the actual prior close during a holiday at the start of a month.
+
+    This affects only the current state. The market chart itself always ends
+    at its last observed quote and never receives a carried market close.
+    """
+    x=source.values.copy()
+    refs=pd.Series(source.dates,dtype=object)
+    end=serial(cutoff)
+    last=source.last
+    if last is not None and last<end:
+        age=(cutoff.date()-pd.Timestamp(refs.at[last]).date()).days
+        if 0<=age<=max_days:
+            x.at[end]=x.at[last]
+            refs.at[end]=refs.at[last]
+    return x,refs
+
+
 def assemble(work,cutoff,mk):
     """Every available reference month. Interpolation never fills a gap."""
     core=work/'core'
@@ -108,7 +126,7 @@ def assemble(work,cutoff,mk):
         refs[k]=r
         releases[k]=avail if avail is not None else ''
         meta[k]=(title,unit,basis)
-    def lag(k,title,unit,x,delay,basis):
+    def lag(k,title,unit,x,delay,basis,source_end=None):
         # Exact calendar lag, never the previous non-missing row.
         s=x.reindex(ii-delay)
         s.index=ii
@@ -117,7 +135,9 @@ def assemble(work,cutoff,mk):
         # partial month may move to a prior released reference. Internal holes
         # remain missing in both the historical panel and current reading.
         if x.dropna().size:
-            last=x.last_valid_index()
+            # A reported level with an unavailable transform is a hole,
+            # not evidence that the source has yet to release that month.
+            last=x.last_valid_index() if source_end is None else source_end
             if last<end-delay and last>=end-delay-2:
                 s.iat[-1]=x.at[last]
                 r.iat[-1]=stamp(last)
@@ -126,8 +146,8 @@ def assemble(work,cutoff,mk):
         x,r,a=release_map(pd.read_csv(core/'macro'/(name+'.csv')),dates,field,age_limit=age)
         add(k,title,unit,x,r,basis,a)
     def daily(k,title,unit,m,basis,tenor=0,factor=1):
-        x=m.values.copy()*factor
-        r=pd.Series(m.dates)
+        x,r=daily_state(m,cutoff,10 if k=='paper' else 7)
+        x=x*factor
         if tenor:
             v=x.copy()
             x=period_change(v,tenor)
@@ -136,7 +156,7 @@ def assemble(work,cutoff,mk):
             if end in v:
                 from paths import bars
                 raw=bars(core,m.code)
-                anchor=pd.Timestamp(m.dates[end])-pd.DateOffset(months=tenor)
+                anchor=pd.Timestamp(r.at[end])-pd.DateOffset(months=tenor)
                 old=raw.loc[:anchor]
                 x.at[end]=100*(v.at[end]-old.iloc[-1])/abs(old.iloc[-1]) if (
                     len(old) and (anchor-old.index[-1]).days<=7 and old.iloc[-1]) else np.nan
@@ -146,7 +166,8 @@ def assemble(work,cutoff,mk):
         f=pd.read_csv(path,dtype={'date':str},float_precision='round_trip')
         return numbered(f.set_index('date').close)
     ip=local(hist,'INDPRO')
-    lag('ip','Industrial output YoY','%',period_change(ip,12),2,'Federal Reserve revised production, two-month lag')
+    lag('ip','Industrial output YoY','%',period_change(ip,12),2,'Federal Reserve revised production, two-month lag',
+        ip.last_valid_index())
     event('us_cli','US CLI change, 3m','pts','growth_us','OECD first edition, C01 clock')
     event('g7_cli','G7 CLI change, 3m','pts','growth_global','OECD first edition, month-end bound')
     event('vintage_ip','US production change, 3m','%','ip','OECD first edition, month-end bound')
@@ -167,7 +188,25 @@ def assemble(work,cutoff,mk):
     delta_lag=change.shift()
     cpi_ref=pd.Series([stamp(i-1) for i in ii],index=ii)
     c01=pd.read_csv(core/'macro/inflation.csv')
-    cm,cr,ca=release_map(c01,dates,age_limit=3)
+    # The extended C01 file can contain OECD first editions. Those changes
+    # cannot be paired with the BLS index. Keep OECD inputs in RELEASE only.
+    c01=c01.loc[c01.source.str.startswith('BLS NSA CPI-U',na=False)].copy()
+    if c01.empty:
+        raise ValueError('No dated BLS CPI-U ledger')
+    last_dated=int(c01.reference.map(serial).max())
+    # After the last dated release admit the BLS comparison only after a
+    # full intervening month. The proxy governs eligibility and is never
+    # reported as an observed publication time. Preserve internal holes.
+    tail=range(last_dated+1,min(int(official.index.max()),end-2)+1)
+    events=c01
+    if tail:
+        proxy=pd.DataFrame(dict(
+            reference=[stamp(j) for j in tail],
+            value=change.reindex(tail).to_numpy(),
+            available_utc=[(pd.Timestamp(stamp(j+1),tz='UTC')+pd.Timedelta(days=1)).isoformat()
+                           for j in tail]))
+        events=pd.concat([c01,proxy],ignore_index=True)
+    cm,cr,ca=release_map(events,dates,age_limit=3)
     # C01 records changes of headline inflation. In a corrected stretch of
     # the index, unwind the difference using the original six-month base.
     # The corrected observation immediately supersedes the archived print.
@@ -187,8 +226,17 @@ def assemble(work,cutoff,mk):
             cpi_lag.at[i]=first_at.get(ca.at[i],cpi.get(j,np.nan))
             delta_lag.at[i]=cm.at[i] if pd.notna(cpi_lag.at[i]) else np.nan
             cpi_ref.at[i]=stamp(j)
-    add('cpi','CPI-U NSA YoY','%',cpi_lag,cpi_ref,'BLS NSA via FRED, earlier Shiller reconstruction. C01 release or one-month lag',ca)
-    add('delta_cpi','Change in CPI YoY, 6m','pp',delta_lag,cpi_ref,'C01 NSA release ledger where available, otherwise one-month lag',ca)
+    cpi_basis='BLS NSA via FRED, earlier Shiller reconstruction. C01 release or one-month lag'
+    change_basis='C01 NSA release ledger where available, otherwise one-month lag'
+    if tail:
+        ca=ca.where(cr.dropna().map(serial).reindex(ii)<=last_dated)
+        timing=(f'One-month lag before the dated BLS ledger. Dated references through '
+                f'{stamp(last_dated)[:7]}. Later BLS observations use one full intervening '
+                'month as a timing proxy. No release time is asserted for those rows.')
+        cpi_basis='BLS CPI-U NSA via FRED, earlier Shiller reconstruction. '+timing
+        change_basis='Six-month change in the same CPI inflation series. '+timing
+    add('cpi','CPI-U NSA YoY','%',cpi_lag,cpi_ref,cpi_basis,ca)
+    add('delta_cpi','Change in CPI YoY, 6m','pp',delta_lag,cpi_ref,change_basis,ca)
     lag('jobless','Unemployment','%',local(hist,'UNRATE')/100,1,'BLS revised rate, one-month lag')
     fed=pd.read_csv(core/'policy.csv').query("bank=='Fed'").copy()
     fed['available_utc']=fed.date+'T00:00:00Z'
@@ -199,7 +247,15 @@ def assemble(work,cutoff,mk):
     d.iat[-1]=eff.iat[-1]-fed.loc[fed.date<=str(ref_day.date()),'rate'].iloc[-1]
     add('delta_fed','Fed change, 6m','pp',d,r,'Rate in force vs six months before')
     event('effr','Effective funds','%','funds','H.15 published monthly mean with one intervening month')
-    add('delta_effr','Funds rate change, 6m','pp',X.effr-X.effr.shift(6),refs.effr,'Six calendar months between lagged means')
+    # A late release can repeat the same reference in two adjacent states.
+    # Compare the actual reference with the one six months earlier.
+    known={}
+    prior=pd.Series(np.nan,index=ii)
+    for i,ref in refs.effr.dropna().items():
+        j=serial(ref)
+        known[j]=X.at[i,'effr']
+        prior.at[i]=known.get(j-6,np.nan)
+    add('delta_effr','Funds rate change, 6m','pp',X.effr-prior,refs.effr,'Six calendar months between lagged means')
     market_tips=tips(work,cutoff)
     daily('tips','US 10Y TIPS yield','%',market_tips,'H.15 last daily observation')
     daily('slope','US 10Y less 2Y','bp',mk['US2Y10Y'],'Same-date Treasury par yields')
@@ -215,7 +271,9 @@ def assemble(work,cutoff,mk):
     ranks=trailing_rank(risk)
     # Do not let the query reach over an internal blank or over a missing
     # rolling window by taking the last reported percentile in a stale regime.
-    lag('cp_rank','Paper premium vs prior 5y','pctile',ranks,1,'CP less short government rate, past 60 months (at least 59 observed), current required')
+    lag('cp_rank','Paper premium vs prior 5y','pctile',ranks,1,
+        'CP less short government rate, past 60 months (at least 59 observed), current required',
+        risk.last_valid_index())
     f=pd.read_csv(hist/'fiscal_vintages.csv')
     x,r,a=release_map(f,dates,'close','proxy_available_utc','reference_end',age_limit=4)
     add('fiscal','Federal deficit / GDP','%',x,r,'Revised trailing 12 months with Treasury release proxies, trailing 4q nominal GDP',a)
@@ -230,12 +288,13 @@ def assemble(work,cutoff,mk):
     return X,refs,releases,meta,dates
 
 
-def search(X,refs,releases,meta,dates,context):
+def search(X,refs,releases,meta,dates,context,reference_end=None):
     """One distance per complete row per fixed panel. More history means fewer fields."""
     target=X.index[-1]
-    # The earliest plotted comparator is the completed Shiller month.
-    # One full untouched month before its first point is not required.
-    limit=target-1-PRE-POST
+    # Preserve one common eligible set for the two broad US equity series.
+    # Never assume a new reference month exists just because the year rolled.
+    last=target-1 if reference_end is None else min(target-1,reference_end)
+    limit=last-PRE-POST
     chronology=pd.read_csv(Path(__file__).with_name('backdrop_calendar.csv'))
     cycle=chronology.loc[chronology.series.eq('USREC')].set_index('date').phase.sort_index()
     ledgers=[]
@@ -329,7 +388,8 @@ def compute(work,out,cutoff,mk):
     out.mkdir(exist_ok=True,parents=True)
     ctx=Context(work/'core')
     X,refs,releases,meta,dates=assemble(work,cutoff,mk)
-    picked,details,designs,current,all_months=search(X,refs,releases,meta,dates,ctx)
+    reference_end=min(mk[k].last for k in ('SHILLER','SPX') if k in mk)
+    picked,details,designs,current,all_months=search(X,refs,releases,meta,dates,ctx,reference_end)
     for f,data in [('months',picked),('differences',details),('panels',designs),('state_now',current)]:
         table(data,out/(f+'.csv'),'%.12g')
     (out/'search.csv.gz').write_bytes(gzip.compress(

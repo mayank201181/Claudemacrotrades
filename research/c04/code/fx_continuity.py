@@ -524,4 +524,3 @@ if __name__ == "__main__":
     when = args.cutoff or pd.Timestamp((args.work / "core" / "as_of.txt").read_text().strip())
     results = build(args.work, args.output, when)
     print(f"Checked {len(results)} pairs and {results.selected_14d.sum():,} selections.")
-

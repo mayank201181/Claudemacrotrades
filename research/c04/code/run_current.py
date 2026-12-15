@@ -98,7 +98,7 @@ def inputs(work,target,cutoff,fetch):
     (target/'as_of.txt').write_text(cutoff.isoformat()+'\n')
 
 
-def provenance(target,output,cutoff):
+def provenance(target,output,cutoff,with_fx=False):
     sources=[]
     for group in ('cash','rates','fx','backdrop','divergence'):
         p=target/('sources_'+group+'.csv') if group!='fx' else target/'fx/sources.csv'
@@ -115,6 +115,9 @@ def provenance(target,output,cutoff):
         shutil.copyfile(target/item,output/item)
     files=[p for p in output.iterdir() if p.name not in {'checks.csv','wide_checks.csv','wide_flags.csv'} and p.suffix in {'.csv','.md','.html','.gz','.png'}]
     files+=list((output/'charts').glob('*.png'))
+    if not with_fx:
+        files=[f for f in files if not f.name.startswith('fx_continuity')]
+    files=[f for f in files if not f.name.endswith('_checks.csv')]
     rec=dict(as_of_utc=cutoff.isoformat(), c01=C01, seed=SEED,
              source_records=len(table), outputs={str(p.relative_to(output)):sha(p) for p in sorted(files)})
     (output/'manifest.json').write_text(json.dumps(rec,indent=2,sort_keys=True)+'\n')
@@ -140,7 +143,10 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--as-of',help='ISO date (end UTC) or timezone-aware cutoff, default now')
     p.add_argument('--work',type=Path,help='Private, outside the repository. Use a new directory for each as-of.')
-    p.add_argument('--output',type=Path,default=HERE/'phase1')
+    p.add_argument('--output',type=Path,help='Phase 1 folder, or parent of all five phase folders with --all')
+    p.add_argument('--all',action='store_true',help='Build all phases, including the entire daily scan and dated synthesis')
+    p.add_argument('--verify',action='store_true',help='Recheck selections, clocks, dates, continuations and arithmetic in --all')
+    p.add_argument('--prior',type=Path,help='Private prior workspace, only to reuse verified closed histories for a new --all')
     p.add_argument('--replay',action='store_true',help='Use archived raw bytes, no network requests')
     p.add_argument('--render-only',action='store_true',help='Re-render an already built private panel')
     p.add_argument('--build-name',default='core')
@@ -148,6 +154,16 @@ def main():
     p.add_argument('--wide',action='store_true',help='Also build every daily tenor in the broad universe')
     p.add_argument('--verify-wide',action='store_true',help='Run the independent broad-universe audit for a core build')
     a=p.parse_args()
+    if a.all:
+        if a.build_name!='core' or a.inputs_only:
+            p.error('--all uses the default private directory names and materialises every phase')
+        a.wide=True
+    if a.verify:
+        if not a.all:
+            p.error('--verify requires --all')
+        a.verify_wide=True
+    if a.prior and (not a.all or a.replay or a.render_only):
+        p.error('Use --prior only with a fresh --all')
     if a.verify_wide and (not a.wide or a.inputs_only or a.build_name!='core'):
         p.error('The independent broad audit requires --wide with default build name and outputs')
     cutoff=asof(a.as_of)
@@ -167,6 +183,20 @@ def main():
     clock.write_text(cutoff.isoformat()+'\n')
     print('Cutoff',cutoff,'Private work',work,flush=True)
     target=work/a.build_name
+    root=None
+    if a.all:
+        import refresh_phases
+        root=a.output.resolve() if a.output else work/'release'
+        if root.is_relative_to(REPO) and root!=HERE:
+            p.error('Put --all results in a fresh external folder or in research/c04 itself')
+        if root==work or root.is_relative_to(raw):
+            p.error('Output must be separate from inputs')
+        a.output=root/'phase1'
+        root.mkdir(exist_ok=True,parents=True)
+    elif not a.output:
+        a.output=HERE/'phase1'
+    if a.output.resolve().is_relative_to(REPO) and not a.output.resolve().is_relative_to(HERE):
+        p.error('All checkout outputs belong under research/c04')
     if not a.render_only:
         inputs(work,target,cutoff,not a.replay)
     if not a.inputs_only:
@@ -174,6 +204,12 @@ def main():
     if a.wide:
         import wide
         wide.refresh(work,target,a.output.resolve(),cutoff,not a.replay,not a.render_only,a.inputs_only)
+        if not a.inputs_only:
+            import fx_continuity
+            home=work if target.name=='core' else work/(target.name+'_expanded')
+            fx_continuity.build(work,a.output.resolve(),cutoff,core=target,home=home)
+            attach_fx(a.output)
+            provenance(target,a.output,cutoff,with_fx=True)
         if a.verify_wide:
             import wide_check
             ok=wide_check.validate(work,a.output.resolve())
@@ -181,6 +217,24 @@ def main():
                 shutil.copyfile(work/filename,a.output/filename)
             if not ok:
                 raise ValueError('See wide_checks.csv')
+
+    if a.all:
+        if not a.render_only:
+            # Finish the entire market scan before probing macro availability.
+            refresh_phases.prepare(work,a.prior,not a.replay)
+            refresh_phases.construct(work,cutoff,not a.replay)
+        refresh_phases.publish(work,root,cutoff,not (a.replay or a.render_only))
+        if a.verify:
+            refresh_phases.verify(work,root,cutoff)
+        print('Read',root/'phase5/synthesis.md')
+
+
+def attach_fx(out):
+    p=out/'analogs_now.md'
+    s=p.read_text()
+    if '(fx_continuity.md)' not in s:
+        s=s.replace('[Method](method.md)','[Method](method.md) · [FX gaps and the shorter KRW comparison](fx_continuity.md)')
+    p.write_text(s)
 
 
 if __name__=='__main__':

@@ -241,7 +241,9 @@ def inputs(work, cutoff, review):
                  == json.loads((long/"receipt.json").read_text())["sha256"], "raw file")
     sh = read(long/"data.csv").set_index("Date")
     sh.index = pd.PeriodIndex(sh.index, freq="M")
-    sh = sh[sh.index < current]
+    excluded=pd.Period(json.loads((root/"valuation_diagnostics.json").read_text())["excluded"],freq="M")
+    last_available=max(sh.index[sh.SP500.gt(0)])
+    sh = sh[(sh.index < min(current,excluded,last_available)) & sh.SP500.gt(0)]
     m.update(SHILLER=sh.SP500, LONG=sh["Long Interest Rate"]*100)
     for key, file in [("CAPE", "SHILLER_CAPE_M"), ("EARN", "SHILLER_E_M")]:
         m[key] = reference(root/"monthly"/(file+".csv"))

@@ -135,7 +135,13 @@ def datasets(work, cutoff, log):
              == receipt["sha256"], "prices")
     long = read(path/"data.csv").set_index("Date")
     long.index = pd.PeriodIndex(long.index, freq="M")
-    long = long[(long.index < month) & (long.SP500 > 0)]
+    # Do not turn a single provisional close into a monthly average when
+    # the price file has not rolled yet. Check the pinned edition separately.
+    workbook = json.loads((h / "valuation_diagnostics.json").read_text())
+    terminal = pd.Period(workbook["excluded"], freq="M")
+    priced = long[long.SP500 > 0]
+    long = priced[(priced.index < month) & (priced.index < terminal)
+                  & (priced.index < priced.index.max())]
     index = long["Consumer Price Index"]
     add("US_STOCK", long.SP500)
     add("US_REAL", long.SP500 / index)
@@ -549,4 +555,3 @@ if __name__ == "__main__":
     cli.add_argument("--phase", type=Path, default=DEFAULT_PHASE)
     options = cli.parse_args()
     raise SystemExit(0 if run(options.work, options.phase) else 1)
-

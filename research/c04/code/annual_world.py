@@ -56,7 +56,12 @@ def _shiller(core, history, stamp, year, usa):
     tab = raw.iloc[8:, :3].apply(pd.to_numeric, errors="coerce").dropna(subset=[0])
     tab.columns = ["ref", "P", "D"]
     tab.index = pd.to_datetime((tab.pop("ref") * 100).round().astype(int).astype(str), format="%Y%m")
-    tab = tab[tab.index.year <= year]
+    # The last workbook row is a single provisional close even when that
+    # edition remains the latest source in the following calendar year.
+    excluded = pd.Period(diag["excluded"], freq="M").start_time
+    if tab.index[-1] != excluded:
+        raise ValueError("Shiller provisional row differs from valuation receipt")
+    tab = tab[(tab.index.year <= year) & (tab.index < excluded)]
     if not tab.index.equals(pd.date_range(tab.index[0], tab.index[-1], freq="MS")):
         raise ValueError("Nonconsecutive Shiller observations")
     december = tab[tab.index.month == 12].copy()
@@ -78,13 +83,10 @@ def _shiller(core, history, stamp, year, usa):
     early, late = error.dec.loc[~alt], error.avg.loc[alt]
     if len(early) < 100 or late.max() > 1e-5:
         raise ValueError("JST and Shiller annual equity conventions need review")
-    sample = dec.reindex(range(year-BACK+1, year+1)).to_numpy() / 100
-    if not np.isfinite(sample).all() or np.min(sample) <= -1:
-        raise ValueError("Last completed year needs Shiller prices and trailing dividends")
     info = dict(workbook=diag["workbook"], publication=diag["published_utc"], switch=switch,
                 first=early.index.min(), last=late.index.max(), n_early=len(early), n_late=len(late),
                 err_early=early.max(), err_late=late.max())
-    return np.r_[1.0, np.cumprod(1 + sample)], info
+    return dec / 100, info
 
 
 def _rates(core, stamp, year, usa):
@@ -99,16 +101,31 @@ def _rates(core, stamp, year, usa):
         return 100 * g.mean().where(g.count() == 12)
 
     long, short = annual("nominal10"), annual("funds")
-    years = range(year-BACK, year+1)
-    out = {"yield": long.reindex(years).to_numpy(), "slope": (long-short).reindex(years).to_numpy()}
-    if not all(np.isfinite(x).all() for x in out.values()):
-        raise ValueError("Incomplete H.15 annual comparators")
+    out = pd.DataFrame({"yield": long, "slope": long-short})
     error = pd.concat({"long": (usa.long_rate_bp-long).abs(),
                        "short": (usa.short_rate_bp-short).abs()}, axis=1).dropna().tail(30)
     if len(error) < 30 or error.long.max() > 1 or error.short.max() > 1:
         raise ValueError("Recent US JST and H.15 conventions no longer align")
     return out, dict(rate_from=error.index[0], rate_to=error.index[-1],
                      err_long=error.long.max(), err_short=error.short.max())
+
+
+def _reference(equity, rates, latest):
+    """End on the last joint complete year. Do not fill any internal holes."""
+    available = equity.dropna().index.intersection(rates.dropna().index)
+    available = available[available <= latest]
+    if not len(available):
+        raise ValueError("No shared observed annual US comparison")
+    year = int(available.max())
+    years = range(year-BACK, year+1)
+    current = {k: rates[k].reindex(years).to_numpy() for k in ("yield", "slope")}
+    sample = equity.reindex(years[1:]).to_numpy()
+    if not np.isfinite(sample).all() or np.min(sample) <= -1:
+        raise ValueError("Incomplete Shiller dividend and price comparison")
+    if not all(np.isfinite(x).all() for x in current.values()):
+        raise ValueError("Incomplete H.15 annual comparators")
+    current["equity"] = np.r_[1.0, np.cumprod(1 + sample)]
+    return year, current
 
 
 @dataclass(frozen=True)
@@ -315,6 +332,13 @@ def _png(page, path):
 
 
 def _guide(output, frame, current, year, info):
+    period = (f"It uses the last five complete US calendar-year moves. "
+              f"The first move ends in {year-BACK+1}. No partial {year+1} figure enters.")
+    if year < info["latest"]:
+        period = (f"The five moves end in the last year with all three US inputs. "
+                  f"Published December prices and dividends support returns through {info['equity_end']}. "
+                  f"Twelve available monthly H.15 readings support both rates through {info['rates_end']}. "
+                  "The provisional final workbook row is excluded.")
     sections = [
         "# Annual US comparisons against the JST archive",
         "",
@@ -323,8 +347,7 @@ def _guide(output, frame, current, year, info):
         "choose **Zoom forward** for its continuation. The [match table](jst_world.csv) "
         "links every historical row to its chart key and PNG.",
         "",
-        f"The dark line covers {year-BACK}–{year}. It uses the last five complete US calendar-year moves. "
-        f"The first move ends in {year-BACK+1}. No partial {year+1} figure enters. "
+        f"The dark line covers {year-BACK}–{year}. {period} "
         "Year labels identify reference years. Each point is 12 months from the preceding point. "
         "The shaded path continues for three observed years after each historical match.",
         "",
@@ -417,8 +440,11 @@ def build(core: Path, history: Path, output: Path, cutoff: pd.Timestamp):
         raise ValueError("Duplicate JST key")
     panel = panel.sort_values(["iso", "year"])
     usa = panel.loc[panel.iso == "USA"].set_index("year")
-    current, rates = _rates(core, stamp, year, usa)
-    current["equity"], info = _shiller(core, history, stamp, year, usa)
+    rates, rate_info = _rates(core, stamp, year, usa)
+    equity, info = _shiller(core, history, stamp, year, usa)
+    info.update(rate_info, latest=year, rates_end=rates.dropna().index.max(),
+                equity_end=equity.last_valid_index())
+    year, current = _reference(equity, rates, year)
     pages, rows = [], []
     output.mkdir(exist_ok=True, parents=True)
     for metric in METRICS:
@@ -432,7 +458,7 @@ def build(core: Path, history: Path, output: Path, cutoff: pd.Timestamp):
     _book(output, pages)
     index = pd.DataFrame(rows)
     index.to_csv(output / "jst_world.csv", index=False, float_format="%.10g")
-    _guide(output, index, current, year, {**info, **rates})
+    _guide(output, index, current, year, info)
     return index
 
 

@@ -77,8 +77,8 @@ def period_change(x,periods,units='%'):
     return (x-prior)*100/abs(prior) if units=='%' else x-prior
 
 
-def shiller(work,cutoff):
-    """Completed reference months. Check acquisition receipt; keep E's actual tail."""
+def shiller(work,cutoff,history=None):
+    """Retain only complete reference months in both Shiller editions."""
     import hashlib
     raw=work/'raw'/'long'
     data=(raw/'data.csv').read_bytes()
@@ -86,8 +86,21 @@ def shiller(work,cutoff):
     s=pd.read_csv(raw/'data.csv',index_col='Date',float_precision='round_trip')
     s.index=[serial(d) for d in s.index]
     assert s.index.is_unique and s.index.is_monotonic_increasing
-    m=s[s.index<serial(cutoff)]
-    return m.loc[m.SP500>0].copy()
+    # The terminal row in Shiller's source is provisional, even across a
+    # change of month or year. The unpinned price file can also carry more
+    # recent price-only additions. Its tail may differ from the pinned book.
+    root=history if history is not None else work/'history'
+    meta=json.loads((root/'valuation_diagnostics.json').read_text())
+    if pd.Timestamp(meta['published_utc'])>cutoff:
+        raise ValueError('Shiller workbook published after cutoff')
+    last_price=s.SP500.where(s.SP500>0).last_valid_index()
+    if last_price is None:
+        raise ValueError('No observed Shiller price')
+    edge=min(serial(cutoff),serial(meta['excluded']),last_price)
+    m=s[(s.index<edge)&(s.SP500>0)].copy()
+    if m.empty:
+        raise ValueError('No complete Shiller months')
+    return m
 
 
 @dataclass
@@ -104,12 +117,17 @@ class Lens:
 
 def libraries(work,core,wide,history,cutoff):
     L=[]
+    def completed(x,f):
+        # A date labels its period. A published monthly or annual row can
+        # only enter once that period has ended. Gaps stay in the time axis.
+        end=serial(cutoff,f)
+        return x[x.index<=end if f=='D' else x.index<end].dropna()
     def own(a,name,x,u='%',f='M',note=''):
-        x=x.dropna()
+        x=completed(x,f)
         L.append(Lens(a,name,u,f,x,[(a,x)],note))
     def separate(a,name,x,source,u='%',f='M',note='',extend=False):
-        x=x.dropna()
-        prev=local(history,source,f)
+        x=completed(x,f)
+        prev=completed(local(history,source,f),f)
         past=[(source,prev)]
         if extend:
             past.append((a+'_recent',x))
@@ -121,9 +139,11 @@ def libraries(work,core,wide,history,cutoff):
         by=x.groupby(x.index//12)
         return by.mean()[by.count()==12]
     def rate(k):
-        x=pd.read_csv(core/'macro'/(k+'.csv')).drop_duplicates('reference',keep='last').set_index('reference').value
+        d=pd.read_csv(core/'macro'/(k+'.csv'))
+        d=d[pd.to_datetime(d.available_utc,utc=True,format='mixed')<=cutoff]
+        x=d.sort_values(['reference','available_utc']).drop_duplicates('reference',keep='last').set_index('reference').value
         return numbered(x)*100
-    sh=shiller(work,cutoff)
+    sh=shiller(work,cutoff,history)
     stock=sh.SP500
     cpi=sh['Consumer Price Index']
     own('US_STOCK','US equities · Shiller',stock,
@@ -392,6 +412,9 @@ def guide(output,allrows,lenses,finds,pages,cutoff):
         x=g[field]
         return (f'{(x>0).sum()} of {len(x)} higher, median {format_native(x.median(),g.unit.iloc[0])} '
                f'({format_native(x.min(),g.unit.iloc[0])} to {format_native(x.max(),g.unit.iloc[0])})')
+    sh_end=lenses['US_STOCK'].query.index[-1]
+    tail=('The Shiller price file and pinned workbook must both support a complete month. '
+          f'Their last shared nonprovisional price is {label(sh_end)}. ' if sh_end<serial(cutoff)-1 else '')
     lines.extend([f'**The closest 12-month US equity path ended in {first.end.iloc[0][:7]}.** '
         f'Across the five Shiller comparisons, the next three months were {results(first)}. '
         f'The monthly Dow search starts with {d.end.iloc[0][:7]} and gives {results(d)}. '
@@ -399,7 +422,7 @@ def guide(output,allrows,lenses,finds,pages,cutoff):
         f'**[Download the dated overlays](history_paths.html)** · [Every match](history_matches.csv.gz) · '
         '[Counts, medians and ranges](history_spread.csv.gz) · [Charts by ID](history_charts.csv.gz) · '
         '[Search availability](history_windows.csv) · [Source periods](history_coverage.csv) · [JST global comparison](jst_world.md)','',
-        f'Through {cutoff:%d %B %Y, %H:%M UTC}. The upper bound is the most recent completed reference period in each series. '
+        f'Through {cutoff:%d %B %Y, %H:%M UTC}. The upper bound is the most recent completed reference period in each series. {tail}'
         'The calendar dates on a monthly or annual chart identify the end of a reference period, even when it was an average or was published later. '
         'One annual observation spans twelve months on the horizontal axis. The Dow daily view uses the actual trading dates.','',
         f'Each of the {len(pages):,} populated selections has an offline overlay. Open the HTML locally and choose a chart ID. '
