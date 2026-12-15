@@ -6,10 +6,11 @@ on:
     - cron: '37 12,22 * * *'
   push:
     branches: [main]
-    paths: ['flows/**', 'scripts/flows_release.py', 'scripts/freshness.py', 'scripts/freshness_requirements.txt', '.github/actions/restore-technical-fx/**', '.github/workflows/flows.yml']
+    paths: ['flows/**', 'scripts/flows_release.py', 'scripts/flows_private.py', 'site/api/technicals/flows-archive.mjs', 'site/lib/flows-store.mjs', 'scripts/freshness.py', 'scripts/freshness_requirements.txt', '.github/actions/restore-technical-fx/**', '.github/workflows/flows.yml']
   workflow_dispatch:
 permissions:
   contents: write
+  id-token: write
 concurrency:
   group: flows-data
   cancel-in-progress: false
@@ -39,7 +40,7 @@ jobs:
         run: >-
           python -m pip install -q numpy==2.3.5 pandas==2.2.3 scipy==1.17.0
           requests==2.34.2 beautifulsoup4==4.14.3 lxml==6.1.1 openpyxl==3.1.5
-          cryptography==46.0.3 exchange-calendars==4.13.4 -r scripts/freshness_requirements.txt
+          cryptography==46.0.3 xlrd==2.0.1 pypdf==6.21.4 exchange-calendars==4.13.4 -r scripts/freshness_requirements.txt
       - name: Restore the Technicals NY-close history for read-only conversion
         if: steps.layer.outputs.active == 'true'
         uses: ./.github/actions/restore-technical-fx
@@ -48,15 +49,19 @@ jobs:
       - name: Check for the retained currency histories
         if: steps.layer.outputs.active == 'true'
         run: |
-          for file in coverage.csv bars/USDJPY.csv bars/EURUSD.csv; do
+          for file in coverage.csv bars/USDJPY.csv bars/EURUSD.csv bars/GBPUSD.csv bars/DXY.csv; do
             test -s "${NY17_TECHNICALS_ROOT:?}/$file" ||
               { echo "::error::FX history unavailable. Previous release retained."; exit 1; }
           done
+      - name: Restore private prospective book and reserve at most one capture per day
+        if: steps.layer.outputs.active == 'true'
+        run: python -m scripts.flows_private restore
       - name: Build and validate an isolated aggregate commit
         if: steps.layer.outputs.active == 'true'
         shell: bash
         run: |
           set -euo pipefail
+          umask 077
           release="$RUNNER_TEMP/flows-release"
           git init -q -b flows-data "$release"
           ref=refs/heads/flows-data
@@ -83,8 +88,14 @@ jobs:
           git -C "$release" add -- flows.json site/vercel.json
           git -C "$release" -c user.name='flows bot' -c user.email='actions@users.noreply.github.com' commit --allow-empty -q -m "Foreign equity flows $(date -u +%FT%TZ)"
           python -m scripts.flows_release "$release" out/flows.json "${previous[@]}"
+      - name: Confirm private state before publishing any derived result
+        if: steps.layer.outputs.active == 'true' && env.A68_PRIVATE_STATE != ''
+        run: python -m scripts.flows_private persist
+      - name: Remove private working files
+        if: always() && steps.layer.outputs.active == 'true'
+        run: rm -f -- "${RUNNER_TEMP:?}/a68-private/state.json" "$RUNNER_TEMP/a68-private/receipt"
       - name: Fast-forward only the validated flows-data head
-        if: steps.layer.outputs.active == 'true'
+        if: success() && steps.layer.outputs.active == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

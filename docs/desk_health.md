@@ -77,11 +77,28 @@ refresh per Singapore day from 08:00 SGT within the same cap. This catches a Tec
 the first collection. A failed check marks the Drivers button, retaining any existing Drivers alert.
 
 The existing Technicals restore step opens its encrypted FX history under `NY17_TECHNICALS_ROOT` outside the
-checkout. The collector only reads it. Missing coverage, USDJPY or EURUSD history blocks publication and leaves
+checkout. The collector only reads it. Missing coverage, USDJPY, EURUSD, GBPUSD or DX-Y.NYB history blocks publication and leaves
 the last release in place. No fund inputs go into that cache.
 
 The publisher reads the previous aggregate from the exact branch head. A fresh, isolated Git work tree stages
 the audited aggregate and a static Vercel deployment opt-out. Before a fast-forward push it compares the
 commit bytes with the audited output, rejects extra files and checks report and origin dates for regression.
-There are no fund-level archives, caches or artifacts. Reverting the collector disables publication and its health
+No fund-level records enter public artifacts or commits. Reverting the collector disables publication and its health
 check. Reverting this change removes collection, dispatch and monitoring without touching the last aggregate.
+
+
+### A68 prospective collection
+
+The workflow uses the A52 identity verifier with a flows-specific audience and its own private Blob path.
+Only the main flows job can reserve an observation. One reservation covers the marker and fallback runs
+from 22:00 UTC through 11:59 UTC the next day. The midday pass reads the book without reserving a day.
+The collector reuses the two approved SPDR workbook rows. Unapproved classes produce no requests.
+The first observation establishes a baseline. A second distinct valuation can produce a change. Same-day
+duplicates never add flow. A failed slot may leave a gap, in which case the next observation resets the base.
+
+Temporary inputs are outside the checkout with mode 0600. The private route verifies monotone appends,
+a conditional write and its read-back. If private restore fails before any capture, historical collection
+can proceed. A missing previously published prospective record fails the comparison against the last release.
+A class refusal from MUFG stops the remaining requests to that host. See the aggregate coverage status for
+registration, failures and refusals. A successful run may still have incomplete issuer coverage. No new key
+or login is required by the code. Access and deployment are untested until the first approved main run.
