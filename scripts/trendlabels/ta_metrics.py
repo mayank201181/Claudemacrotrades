@@ -1,0 +1,189 @@
+"""Causal TL1 comparisons. Inputs are completed native observations, never public output."""
+from __future__ import annotations
+
+from itertools import groupby
+import math
+
+import numpy as np
+import pandas as pd
+
+from scripts import freshness
+from technicals.signals import _wilder
+from . import trendlabels as tl
+
+# A single instrument can have different observation sources in A51 and TL1.
+ALIASES = {
+    "ASX200": "AS51", "N225": "NKY", "TAIEX": "TWSE", "GOLD_FUT": "GOLD",
+    "SILVER_FUT": "SILVER", "JP10Y": "JGB10Y", "EU10Y": "EUR10Y_AAA",
+    **{f"US{n}Y": f"UST{n}Y" for n in (2, 5, 10, 30)},
+}
+TECH_ID = {v: k for k, v in ALIASES.items()}
+ASIA = set("CNH CNY HKD IDR INR KRW MYR PHP SGD THB TWD".split())
+FX = {"g10_fx", "asia_fx", "em_fx"}
+VOL = {"VIX", "VXN", "OVX", "MOVE"}
+FUNDS = {"GLD", "USO", "CPER", "EWZ", "TLT"}
+
+
+def group(symbol, category):
+    if symbol in VOL:
+        return "volatility"
+    if symbol in FUNDS:
+        return "other"  # do not count GLD plus gold or net a bond ETF against yields
+    if category == "FX Asia/EM":
+        return "asia_fx" if {symbol[:3], symbol[3:]} & ASIA else "em_fx"
+    return {"FX G10": "g10_fx", "Indices": "equities", "Commodities": "commodities",
+            "Metals": "commodities", "Rates": "rates"}.get(category, "other")
+
+
+def spec(asset, cls):
+    name = "fx" if cls in FX else ("commodities" if cls in {"other", "volatility", "ratio"} else cls)
+    return {"id": asset, "cls": name}
+
+
+def rank(series, window=1260, minimum=252):
+    """Midrank versus *prior* observable values. Always retain the actual denominator."""
+    x = np.asarray(series, dtype=float)
+    if not len(x):
+        return None, 0
+    prior = x[-1-window:-1]
+    prior = prior[np.isfinite(prior)]
+    n = len(prior)
+    if n < minimum or not np.isfinite(x[-1]):
+        return None, n
+    below, ties = np.count_nonzero(prior < x[-1]), np.count_nonzero(prior == x[-1])
+    return round(100 * (below + 0.5 * ties) / n, 2), n
+
+
+def scalar(v, dp=3):
+    return round(float(v), dp) if v is not None and math.isfinite(v) else None
+
+
+def ages(labels):
+    """Exclude the left-censored initial run and the still-open current episode."""
+    spells = [(x, sum(1 for _ in g)) for x, g in groupby(labels) if x is not None]
+    if not spells:
+        return None
+    value, days = spells[-1]
+    prior = [n for x, n in spells[1:-1] if x == value]
+    pct, n = rank([*prior, days], len(prior), 5)
+    return dict(days=days, pct=pct, n=n, left_censored=len(spells) == 1)
+
+
+def tl_bars(frame):
+    return [(d.date(), float(c), None if pd.isna(h) else float(h), None if pd.isna(l) else float(l))
+            for d, c, h, l in frame[["close", "high", "low"]].itertuples(name=None)]
+
+
+def states_for(asset, cls, frame):
+    return tl.compute(spec(asset, cls), tl_bars(frame))[0]
+
+
+def tr20(frame):
+    c = frame.close
+    h, l = frame.high.fillna(c), frame.low.fillna(c)
+    tr = pd.concat([h-l, (h-c.shift()).abs(), (l-c.shift()).abs()], axis=1).max(axis=1, skipna=False)
+    return tr.rolling(20).mean().replace(0, np.nan)
+
+
+def extension(frame, length=20):
+    return (frame.close - frame.close.rolling(length).mean()) / tr20(frame)
+
+
+def measurements(frame, bp=False):
+    x, atr = frame.close, tr20(frame)
+    ext = {}
+    for length in (20, 100, 200):
+        e = (x - x.rolling(length).mean()) / atr
+        pct, n = rank(e)
+        ext[str(length)] = dict(atr=scalar(e.iloc[-1]), pct=pct, n=n)
+        if length == 20:
+            ext["20"]["prior_pct"] = rank(e.iloc[:-1])[0]
+    delta = x.diff()
+    gain, loss = _wilder(delta.clip(lower=0), 14), _wilder((-delta).clip(lower=0), 14)
+    rsi = (100 * gain / (gain + loss)).mask((gain + loss).eq(0), 0)
+    # Absolute changes for yields/spreads. Never take the log of a signed series.
+    moves = delta if bp else delta / x.shift().abs().replace(0, np.nan)
+    rv = moves.rolling(20).std(ddof=1)
+    rp, rn = rank(rsi)
+    vp, vn = rank(rv)
+    return dict(extension=ext, rsi14=dict(pct=rp, n=rn),
+                rv20=dict(pct=vp, n=vn, basis="bp" if bp else "return"))
+
+
+def year_range(x):
+    """52 calendar weeks including the current session, most recent ties win."""
+    start = x.index[-1] - pd.Timedelta(weeks=52)
+    if x.index[0] > start:
+        return None
+    h, l = x.high, x.low
+    # Avoid mixing an old intraday extreme with a newer close-only observation.
+    close_only = h.loc[start:].isna().any() or l.loc[start:].isna().any()
+    if close_only:
+        h = l = x.close
+    today = x.index[-1]
+    history = (x.index >= start) & (x.index < today)
+    if not history.any():
+        return None
+    hi, lo = h[x.index > start], l[x.index > start]
+    width = hi.max() - lo.min()
+    pct = 100 * (x.close.iloc[-1] - lo.min()) / width if width else None
+    return dict(pct=scalar(pct, 2), days_high=int(hi.iloc[::-1].argmax()),
+                days_low=int(lo.iloc[::-1].argmin()), basis="close" if close_only else "high_low",
+                new_high=bool(h.iloc[-1] > h[history].max()), new_low=bool(l.iloc[-1] < l[history].min()))
+
+
+def calendar_for(asset):
+    key = TECH_ID.get(asset, asset)
+    if key == "DXY":
+        return "FX"
+    if key in {"XAUUSD", "XAGUSD"}:
+        return "XCME"
+    if "_" in key:  # ratios require completed common business days
+        return "FX"
+    return freshness.symbol_calendar(key, "technicals")
+
+
+def agreement(asset, cls, frame, state):
+    """TL1 5/35 with the same hysteresis on completed weeks and months."""
+    result = {"daily": state, "weekly": None, "monthly": None, "score": None}
+    if frame.empty:
+        return result
+    cal = calendar_for(asset)
+    # Use the last scheduled day, not the nominal Friday/month-end label. A
+    # missing final observation makes that horizon unavailable, never current.
+    for rule, field in (("W-FRI", "weekly"), ("ME", "monthly")):
+        bars = frame.assign(session=frame.index).resample(rule).agg(
+            {"high": "max", "low": "min", "close": "last", "session": "last"})
+        ends = pd.DatetimeIndex([freshness.prior_close((d + pd.Timedelta(days=1)).date(), cal, "daily")
+                                 for d in bars.index])
+        due = ends[ends <= frame.index[-1]]
+        bars = bars.loc[(bars.session == ends) & (ends <= frame.index[-1])]
+        if len(bars) < 35 or not len(due) or bars.session.iloc[-1] != due[-1]:
+            continue
+        bars.index = bars.session
+        result[field] = states_for(asset, cls, bars)[-1]["short"]
+        result[field + "_date"] = bars.index[-1].date().isoformat()
+    values = [result[k] for k in ("daily", "weekly", "monthly")]
+    if None not in values:
+        result["score"] = sum(values)
+    return result
+
+
+def label_fields(asset, cls, hist, existing=None):
+    if not hist:
+        return {}
+    a = spec(asset, cls)
+    r = hist[-1]
+    p, s, m = r["primary"], r["short"], r["mom"]
+    primary = {1: "Up", -1: "Down", 0: "Flat", None: None}[p]
+    short = "Trend up" if s > 0 else "Trend down"
+    momentum = tl.mom_label(s, m)
+    tag = tl.read_tag(a, r) if p is not None else None
+    if existing and (primary, short, m, tag) != tuple(
+            existing[k] for k in ("primary", "short", "mom_state", "read")):
+        raise ValueError(f"{asset} summary and TL1 disagree")
+    return dict(primary=primary, short=short, momentum=momentum, mom_state=m, read=tag,
+                ages=dict(primary=ages(x["primary"] for x in hist),
+                          short=ages(x["short"] for x in hist),
+                          momentum=ages(tl.mom_label(x["short"], x["mom"]) for x in hist),
+                          read=ages(tl.read_tag(a, x) if x["primary"] is not None else None for x in hist)))
