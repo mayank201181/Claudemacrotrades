@@ -209,5 +209,6 @@ def verify(folder, previous=None):
         require(stamp > pd.Timestamp(previous["cutoff"]), "Would replace a newer edition")
         old = {r["symbol"]: r["last"] for r in previous["universe"] if "rev" in r}
         require(len(ready) >= .9*len(old), "Too many missing markets")
-        require(all(ready[s] >= old[s] for s in old.keys() & ready.keys()), "Receding session")
+        receding = sorted(s for s in old.keys() & ready.keys() if ready[s] < old[s])
+        require(not receding, "Receding session for "+", ".join(receding))
     return version

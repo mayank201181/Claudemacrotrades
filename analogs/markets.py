@@ -12,6 +12,7 @@ from functools import lru_cache
 from hashlib import sha256
 from io import BytesIO
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.parse import quote, urlencode
 
 import exchange_calendars as xc
@@ -218,13 +219,21 @@ _FLOORS = {"NKY": "1989-03-01", "ASX200": "2000-04-03", "SMH": "2011-12-21", "KR
            "SSE50F": "2005-02-23"}
 _STUDY_FUNDS = set("ETF510300 ETF3033 KODEX200 TDEX ETF1306 ASHR THD EPHE CHINEXTF SSE50F "
                    "EWY EWW EWZ EWT EWH INDA EPOL ECH KSA ARGT EIS IXB".split())
-_LOCAL_FUNDS = {"ETF510300": "Huatai-PineBridge CSI 300 ETF", "SSE50F": "China 50 ETF",
-                "CHINEXTF": "E Fund ChiNext ETF", "TDEX": "ThaiDEX SET50"}
+# Some local ETFs are tagged EQUITY. Match an explicit exchange and fund
+# name in addition to the ticker and currency. Shanghai uses two spellings.
+_LOCAL_FUNDS = {
+    "ETF510300": ("SHH", {"Huatai-PineBridge CSI 300 ETF", "Huatai-PB CSI 300 ETF"}),
+    "SSE50F": ("SHH", {"China 50 ETF", "ChinaAMC China 50 ETF"}),
+    "CHINEXTF": ("SHZ", {"E Fund ChiNext ETF"}),
+    "TDEX": ("SET", {"ThaiDEX SET50"}),
+}
 _FUND_CURRENCIES = {"CN":"CNY", "HK":"HKD", "KR":"KRW", "JP":"JPY", "TH":"THB", "DE":"EUR", "US":"USD"}
 # New York settlement window ends in minutes since local midnight.
 _SETTLE = {"BRENT": 870, "WTI": 870, "NATGAS": 870, "COPPER": 780, "GOLD": 810,
            "SILVER_FUT": 805, "DXY": 1020}
 _YAHOO = "https://query1.finance.yahoo.com/v8/finance/chart/"
+_REFUSAL = {401, 403, 429, 451}
+_CN_AUCTIONS = {"CHINEXTF", "ETF510300", "SSE50F"}
 
 
 @lru_cache(maxsize=128)
@@ -298,12 +307,18 @@ class _Archive:
         fetched = pd.Timestamp.now(tz="UTC")
 
         def stop_on_refusal(seconds, reason):
-            if getattr(reason, "code", None) in (401, 403, 429):
+            if getattr(reason, "code", None) in _REFUSAL:
                 self.blocked |= url.startswith(_YAHOO)
                 raise reason
 
-        with transport.SHARED.on_backoff(stop_on_refusal):
-            body = transport.get_bytes(url, timeout=25)
+        try:
+            with transport.SHARED.on_backoff(stop_on_refusal):
+                body = transport.get_bytes(url, timeout=25)
+        except HTTPError as exc:
+            # Some refusals are terminal, without a transport backoff.
+            if exc.code in _REFUSAL and url.startswith(_YAHOO):
+                self.blocked = True
+            raise
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(gzip.compress(body, compresslevel=2, mtime=0))
         ledger.write_text(json.dumps(dict(url=url, fetched=fetched.isoformat(), sha256=sha256(body).hexdigest())))
@@ -329,7 +344,8 @@ def _chart(store, symbol, now, interval="1d"):
     m = r["meta"]
     product = dict(I="INDEX", F="FUTURE", E="ETF", C="CRYPTOCURRENCY")[kind]
     local_fund = (m["instrumentType"] == "EQUITY" and symbol in _LOCAL_FUNDS
-                  and m.get("longName") == _LOCAL_FUNDS[symbol])
+                  and m.get("exchangeName") == _LOCAL_FUNDS[symbol][0]
+                  and m.get("longName") in _LOCAL_FUNDS[symbol][1])
     if (m["symbol"].upper() != ticker.upper() or m["dataGranularity"] != interval or
             (kind == "E" and m["currency"] != _FUND_CURRENCIES[venue]) or
             (m["instrumentType"] != product and not local_fund)):
@@ -360,6 +376,25 @@ def _chart(store, symbol, now, interval="1d"):
             frame = frame[frame.index != current]
     frame = frame[~frame.index.duplicated(keep="last")].sort_index()
     return frame, m, r.get("events", {}).get("splits", {})
+
+
+def _auction_reference(symbol, within, price, meta, day, time):
+    """Historical intraday bars can lose the mainland ETF closing auction.
+
+    Only accept the next session's explicit prior close if the tape runs up
+    to the auction, that field sits inside the day's observed range and the
+    next session's change reconciles it on both native resolutions.
+    """
+    if symbol not in _CN_AUCTIONS or time.normalize() <= day:
+        return False
+    cal = _calendar("XSHG", time.year)
+    if (cal is None or not cal.is_session(time.normalize())
+            or cal.sessions.asof(time.normalize()-pd.Timedelta(days=1)) != day):
+        return False
+    bell = cal.session_close(day).tz_convert("Asia/Shanghai").tz_localize(None)
+    return (bell-pd.Timedelta(minutes=5) <= within.index[-1] < bell and
+            within.low.min() <= price <= within.high.max() and
+            np.isclose(meta["fulldayPrice"]-meta["fulldayChange"], price, rtol=1e-6))
 
 
 def _endpoint(store, symbol, day, now):
@@ -401,7 +436,8 @@ def _endpoint(store, symbol, day, now):
                 price = float(meta["regularMarketPrice"])
             # These two native charts end before the closing auction.
             if not (previous and symbol in ("KOSDAQ", "NZX50")):
-                if not np.isclose(within.close.iat[-1], price, rtol=1e-6):
+                if not (np.isclose(within.close.iat[-1], price, rtol=1e-6)
+                        or _auction_reference(symbol, within, price, meta, day, time)):
                     raise ValueError("Unconfirmed terminal field")
         values.append(price)
     if not np.isfinite(values).all() or not np.isclose(*values, rtol=1e-6):
@@ -596,7 +632,7 @@ _REJECT = (ValueError, OSError, KeyError, IndexError, TypeError, RuntimeError, O
            ArithmeticError, EOFError)
 
 
-def _one(store, symbol, day, now):
+def _one(store, symbol, day, now, *, confirmation=None):
     ticker, _, kind, _ = MARKETS[symbol]
     source = "Yahoo Finance "+ticker
     frame, metadata, events = _chart(store, symbol, now)
@@ -610,7 +646,7 @@ def _one(store, symbol, day, now):
             pass
     if symbol != "BTCUSD" and (day not in frame.index or pd.isna(frame.at[day, "close"])):
         try:
-            frame.loc[day, "close"] = _endpoint(store, symbol, day, now)
+            frame.loc[day, "close"] = _endpoint(confirmation or store, symbol, day, now)
             source += " + verified 1m/5m closing field"
         except _REJECT:
             pass  # Leave the previous completed session visible as stale.
@@ -673,4 +709,22 @@ def collect(cache: Path, now: pd.Timestamp, *, offline=False) -> dict[str, dict]
         if calendar != "24/7" and _calendar(calendar, now.tz_convert(zone).year) is None:
             row["source"] += " · provisional exchange holiday rules"
         output[symbol] = row
+    # Some valid responses still show the prior session's closing field.
+    # At the end of the batch recheck delayed fields once, using the same
+    # public endpoints. Do not repeat a refusal or replace the earlier tape.
+    original = _Archive(cache, True)
+    later = _Archive(Path(cache)/"confirm", offline)
+    for symbol, row in output.items():
+        if store.blocked or later.blocked:
+            break
+        old, day = row["series"], pd.Timestamp(row["expected"])
+        if (old.empty or old.index[-1] >= day or MARKETS[symbol][2] not in ("I", "E")
+                or not (store.root/"1m"/(symbol+".json")).is_file()):
+            continue
+        try:
+            fresh, source = _one(original, symbol, day, now, confirmation=later)
+        except _REJECT:
+            continue
+        if fresh.index[-1] == day and fresh.iloc[:-1].equals(old):
+            row.update(series=fresh, source=source+" · delayed close confirmed")
     return output

@@ -73,7 +73,7 @@ def test_publication_deterministic_bounded_and_guarded(tmp_path):
     older = deepcopy(idx)
     older["cutoff"] = (NOW - timedelta(days=1)).isoformat()
     older["universe"][0]["last"] = (NOW + timedelta(days=1)).date().isoformat()
-    with pytest.raises(ValueError, match="Receding"):
+    with pytest.raises(ValueError, match="Receding session for SPX"):
         publish.verify(tmp_path, older)
     (tmp_path/"raw.csv").write_text("unlisted file")
     with pytest.raises(ValueError, match="Unexpected output"):

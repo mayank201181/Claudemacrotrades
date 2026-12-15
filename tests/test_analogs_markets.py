@@ -101,18 +101,96 @@ def test_frozen_capture_never_matures_or_impersonates_other_market(tmp_path, mon
         m._Archive(tmp_path, True).get("SPX", json.loads((tmp_path/"markets/SPX.json").read_text())["url"])
 
 
-def test_refusal_ends_chart_requests(tmp_path, monkeypatch):
+@pytest.mark.parametrize("status", [401, 403, 429, 451])
+def test_refusal_ends_chart_requests(tmp_path, monkeypatch, status):
     calls = []
 
     def denied(request, **kwargs):
         calls.append(request.full_url)
-        raise HTTPError(request.full_url, 403, "refused", {}, None)
+        raise HTTPError(request.full_url, status, "refused", {}, None)
 
     monkeypatch.setattr(m.transport, "SHARED", m.transport.Transport(opener=denied))
     monkeypatch.setattr(m, "MARKETS", {k:m.MARKETS[k] for k in ("SPX", "NDX")})
     result = m.collect(tmp_path, CLOSE)
     assert len(calls) == 1
     assert all(v["series"].empty and v["issue"] for v in result.values())
+
+
+def test_local_fund_name_variants_still_require_the_right_exchange_and_currency():
+    for sym, (exchange, names) in m._LOCAL_FUNDS.items():
+        ticker, venue, *_ = m.MARKETS[sym]
+        raw = chart(ticker, "EQUITY")
+        meta = raw["meta"]
+        meta.update(exchangeTimezoneName=m.VENUES[venue][2], currency=m._FUND_CURRENCIES[venue])
+
+        class Response:
+            def get(self, *_):
+                return json.dumps({"chart": {"result": [raw]}}).encode(), CLOSE
+
+        for name in names:
+            meta.update(longName=name, exchangeName=exchange)
+            assert len(m._chart(Response(), sym, CLOSE)[0])
+            for key in ("exchangeName", "currency", "longName", "symbol"):
+                good, meta[key] = meta[key], "other"
+                with pytest.raises(ValueError, match="mismatch"):
+                    m._chart(Response(), sym, CLOSE)
+                meta[key] = good
+
+
+def test_auction_needs_the_next_session_two_resolutions_and_a_reconciled_change(monkeypatch):
+    cal = m._calendar("XSHG", DAY.year)
+    day = cal.previous_session(DAY)
+    seen = (DAY+pd.Timedelta(hours=11)).tz_localize("Asia/Shanghai").tz_convert("UTC")
+    auction = cal.session_close(day).tz_convert("Asia/Shanghai").tz_localize(None)
+    target = np.random.default_rng(SEED).uniform(1, 2)
+    quotes = {}
+    for interval, lead in (("1m", 3), ("5m", 5)):
+        times = [auction-pd.Timedelta(minutes=lead), DAY+pd.Timedelta(hours=10)]
+        bars = pd.DataFrame({"high":target*1.02, "low":target*.98, "close":target*.99}, index=times)
+        meta = dict(regularMarketTime=int(seen.timestamp()), exchangeTimezoneName="Asia/Shanghai",
+                    previousClose=target, fulldayPrice=target*1.01, fulldayChange=target*.01)
+        quotes[interval] = (bars, meta, seen)
+    monkeypatch.setattr(m, "_chart", lambda *args: quotes[args[-1]])
+    for ticker in m._CN_AUCTIONS:
+        assert m._endpoint(None, ticker, day, seen) == pytest.approx(target)
+    bars, meta, _ = quotes["5m"]
+    meta["fulldayChange"] = 0
+    with pytest.raises(ValueError, match="terminal"):
+        m._endpoint(None, "ETF510300", day, seen)
+    meta["previousClose"] = meta["fulldayPrice"]
+    with pytest.raises(ValueError, match="Different"):
+        m._endpoint(None, "ETF510300", day, seen)
+    meta["previousClose"], meta["fulldayChange"] = target, target*.01
+    assert not m._auction_reference("SPX", bars.iloc[:1], target, meta, day, DAY)
+    assert not m._auction_reference("SSE50F", bars.iloc[:1], target, meta, day, cal.next_session(DAY))
+    bars.index = [auction-pd.Timedelta(minutes=30), bars.index[1]]
+    with pytest.raises(ValueError, match="terminal"):
+        m._endpoint(None, "SSE50F", day, seen)
+
+
+def test_one_confirmation_can_append_a_close_but_cannot_change_earlier_history(tmp_path, monkeypatch):
+    monkeypatch.setattr(m, "MARKETS", {"SPX": m.MARKETS["SPX"]})
+    days = pd.bdate_range(end=DAY, periods=100)
+    new = pd.Series(np.random.default_rng(SEED).uniform(1, 2, len(days)), index=days)
+    old = new.iloc[:-1].copy()
+    calls = []
+    def load(store, symbol, day, now, *, confirmation=None):
+        calls.append(confirmation)
+        if confirmation is None:
+            return old, "initial"
+        assert store.offline and confirmation.root.parent.name == "confirm"
+        return new, "later"
+    monkeypatch.setattr(m, "_one", load)
+    assert m.collect(tmp_path, CLOSE)["SPX"]["series"].equals(old)
+    assert len(calls) == 1
+    folder = tmp_path/"markets"/"1m"
+    folder.mkdir(parents=True)
+    (folder/"SPX.json").write_text("{}")
+    assert m.collect(tmp_path, CLOSE)["SPX"]["series"].equals(new)
+    assert len(calls) == 3
+    new.iloc[0] *= 2
+    assert m.collect(tmp_path, CLOSE)["SPX"]["series"].equals(old)
+    assert len(calls) == 5
 
 
 def test_overnight_candle_excluded_and_prior_settlement_checked(monkeypatch):
