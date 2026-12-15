@@ -5,7 +5,7 @@
    exactly as they are; lines lagging inside a current tab are labelled by the tab itself. */
 (() => {
   const URL_ = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/health-data/health.json';
-  const KEY = { Technicals: 'technicals', Hybrid: 'hybrid', Vol: 'vol', Drivers: 'drivers', Countries: 'countries', CFTC: 'cftc', History: 'history', Trend: 'trend' };
+  const KEY = { Technicals: 'technicals', Hybrid: 'hybrid', Vol: 'vol', Drivers: 'drivers', Countries: 'countries', CFTC: 'cftc', History: 'history', Trend: 'trend', 'Alt data': 'altdata' };
   const SOURCES = {
     asianbondsonline: 'AsianBondsOnline', asx_rba: 'ASX / RBA', bcb: 'BCB', bnm: 'Bank Negara Malaysia',
     boc: 'Bank of Canada', boe: 'Bank of England', bot: 'Bank of Thailand', bundesbank: 'Bundesbank',
@@ -35,15 +35,22 @@
   }
 
   function mark(d) {
+    // Flows is a section of Drivers. Preserve an independent failure of either feed.
+    const flows = (d.tabs || []).find(t => t.tab === 'Flows' && t.status === 'fail');
     for (const t of d.tabs || []) {
+      if (t.tab === 'Flows') continue;
       const b = document.querySelector(`#mainTabs button[data-tab="${KEY[t.tab]}"]`);
       if (!b) continue;
       if (b.dataset.label == null) b.dataset.label = b.textContent;
-      const behind = t.status === 'fail';
+      const flowIssue = t.tab === 'Drivers' && flows;
+      const behind = t.status === 'fail' || flowIssue;
       b.textContent = behind ? `${b.dataset.label} ⚠` : b.dataset.label;
-      b.title = behind
+      b.title = t.status === 'fail'
         ? `Behind: data as of ${t.as_of || 'unknown'}, due ${t.expected || '?'}${t.error ? ` (${t.error})` : ''}.${t.repair ? ' A re-run has been started automatically.' : ''} Checked ${d.checked_sgt} SGT.`
         : '';
+      if (flowIssue) {
+        b.title += (b.title ? ' ' : '') + `Foreign flows: ${flows.error || 'behind'}. Data as of ${flows.as_of || 'unknown'}. Checked ${d.checked_sgt} SGT.`;
+      }
       b.style.color = behind ? 'var(--bad, #c62828)' : '';
       if (t.tab === 'History') {
         const count = historyCounts(t);

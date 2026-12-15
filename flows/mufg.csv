@@ -1,0 +1,42 @@
+id,origin,name,issuer,code,currency,hedge,bucket,url,benchmark,weight_key,evidence,jita
+253266,Japan,eMAXIS Slim 米国株式(S&P500),mufg,253266,JPY,no,us,https://www.am.mufg.jp/fund_file/setteirai/253266.csv,S&P 500,US,https://tool-garden.dev/funds/253266/,03311187
+253833,Japan,つみたて米国株式(S&P500),mufg,253833,JPY,no,us,https://www.am.mufg.jp/fund_file/setteirai/253833.csv,S&P 500,US,https://tool-garden.dev/funds/253833/,03315203
+253955,Japan,eMAXIS S&P500インデックス,mufg,253955,JPY,no,us,https://www.am.mufg.jp/fund_file/setteirai/253955.csv,S&P 500,US,https://tool-garden.dev/funds/253955/,0331220C
+254062,Japan,eMAXIS NASDAQ100インデックス,mufg,254062,JPY,no,us,https://www.am.mufg.jp/fund_file/setteirai/254062.csv,NASDAQ-100,US,https://tool-garden.dev/funds/254062/,0331A211
+254520,Japan,eMAXIS Slim 全米株式,mufg,254520,JPY,no,us,https://www.am.mufg.jp/fund_file/setteirai/254520.csv,MSCI USA IMI,US,https://tool-garden.dev/funds/254520/,03311239
+260818,Japan,eMAXIS NYダウインデックス,mufg,260818,JPY,no,us,https://www.am.mufg.jp/fund_file/setteirai/260818.csv,DJIA,US,https://tool-garden.dev/funds/260818/,03311138
+261614,Japan,NYダウ・インデックスファンド(為替ヘッジなし),mufg,261614,JPY,no,us,https://www.am.mufg.jp/fund_file/setteirai/261614.csv,DJIA,US,https://tool-garden.dev/funds/261614/,03315174
+261609,Japan,NYダウ・インデックスファンド(為替ヘッジあり),mufg,261609,JPY,yes,us,https://www.am.mufg.jp/fund_file/setteirai/261609.csv,DJIA,US,https://tool-garden.dev/funds/261609/,03314174
+260907,Japan,三菱UFJ S&P500配当貴族インデックスファンド<為替ヘッジなし>,mufg,260907,JPY,no,us,https://www.am.mufg.jp/fund_file/setteirai/260907.csv,S&P 500 Dividend Aristocrats,US,https://tool-garden.dev/funds/260907/,0331213C
+260912,Japan,三菱UFJ S&P500配当貴族インデックスファンド<為替ヘッジあり>,mufg,260912,JPY,yes,us,https://www.am.mufg.jp/fund_file/setteirai/260912.csv,S&P 500 Dividend Aristocrats,US,https://tool-garden.dev/funds/260912/,0331313C
+254479,Japan,eMAXIS S&P500クオリティ高配当インデックス,mufg,254479,JPY,no,us,https://www.am.mufg.jp/fund_file/setteirai/254479.csv,S&P 500 Quality High Dividend,US,https://tool-garden.dev/funds/254479/,03311231
+260790,Japan,次世代米国代表株ファンド,mufg,260790,JPY,no,us,https://www.am.mufg.jp/fund_file/setteirai/260790.csv,US active equities,US,https://tool-garden.dev/funds/260790/,03311135
+261488,Japan,次世代米国代表株ファンド(為替ヘッジあり),mufg,261488,JPY,yes,us,https://www.am.mufg.jp/fund_file/setteirai/261488.csv,US active equities,US,https://tool-garden.dev/funds/261488/,0331416C
+260560,Japan,アメリカン・ニュー・ステージ・オープン,mufg,260560,JPY,no,us,https://www.am.mufg.jp/fund_file/setteirai/260560.csv,US active equities,US,https://tool-garden.dev/funds/260560/,0331111B
+254849,Japan,モルガン・スタンレー 米国株式インサイト戦略ファンド(為替ヘッジなし),mufg,254849,JPY,no,us,https://www.am.mufg.jp/fund_file/setteirai/254849.csv,US active growth,US,https://tool-garden.dev/funds/254849/,03312259
+254835,Japan,モルガン・スタンレー 米国株式インサイト戦略ファンド(為替ヘッジあり),mufg,254835,JPY,yes,us,https://www.am.mufg.jp/fund_file/setteirai/254835.csv,US active growth,US,https://tool-garden.dev/funds/254835/,03311259
+254919,Japan,モルガン・スタンレー 米国株式インサイト戦略ファンド<毎月決算型>(為替ヘッジなし)予想分配金提示型,mufg,254919,JPY,no,us,https://www.am.mufg.jp/fund_file/setteirai/254919.csv,US active growth,US,https://tool-garden.dev/funds/254919/,03316262
+254905,Japan,モルガン・スタンレー 米国株式インサイト戦略ファンド<毎月決算型>(為替ヘッジあり)予想分配金提示型,mufg,254905,JPY,yes,us,https://www.am.mufg.jp/fund_file/setteirai/254905.csv,US active growth,US,https://tool-garden.dev/funds/254905/,03315262
+253640,Japan,米国IPOニューステージ・ファンド<為替ヘッジなし>(資産成長型),mufg,253640,JPY,no,us,https://www.am.mufg.jp/fund_file/setteirai/253640.csv,US IPO and emerging US equities,US,https://tool-garden.dev/funds/253640/,0331319B
+253622,Japan,米国IPOニューステージ・ファンド<為替ヘッジあり>(資産成長型),mufg,253622,JPY,yes,us,https://www.am.mufg.jp/fund_file/setteirai/253622.csv,US IPO and emerging US equities,US,https://tool-garden.dev/funds/253622/,0331119B
+253655,Japan,米国IPOニューステージ・ファンド<為替ヘッジなし>(年2回決算型),mufg,253655,JPY,no,us,https://www.am.mufg.jp/fund_file/setteirai/253655.csv,US IPO and emerging US equities,US,https://tool-garden.dev/funds/253655/,0331419B
+253636,Japan,米国IPOニューステージ・ファンド<為替ヘッジあり>(年2回決算型),mufg,253636,JPY,yes,us,https://www.am.mufg.jp/fund_file/setteirai/253636.csv,US IPO and emerging US equities,US,https://tool-garden.dev/funds/253636/,0331219B
+920048,Japan,三菱UFJ NASDAQオープン Bコース,mufg,920048,JPY,no,us,https://www.am.mufg.jp/fund_file/setteirai/920048.csv,Nasdaq-listed active equity,US,https://tool-garden.dev/funds/920048/,03312968
+920038,Japan,三菱UFJ NASDAQオープン Aコース,mufg,920038,JPY,yes,us,https://www.am.mufg.jp/fund_file/setteirai/920038.csv,Nasdaq-listed active equity,US,https://tool-garden.dev/funds/920038/,03311968
+253425,Japan,eMAXIS Slim 全世界株式(オール・カントリー),mufg,253425,JPY,no,global,https://www.am.mufg.jp/fund_file/setteirai/253425.csv,MSCI ACWI,ACWI,https://tool-garden.dev/funds/253425/,0331418A
+253847,Japan,つみたて全世界株式,mufg,253847,JPY,no,global,https://www.am.mufg.jp/fund_file/setteirai/253847.csv,MSCI ACWI,ACWI,https://tool-garden.dev/funds/253847/,03316203
+253209,Japan,eMAXIS Slim 全世界株式(除く日本),mufg,253209,JPY,no,global,https://www.am.mufg.jp/fund_file/setteirai/253209.csv,MSCI ACWI ex Japan,ACWI_EX_JP,https://tool-garden.dev/funds/253209/,03316183
+260434,Japan,eMAXIS 全世界株式インデックス(除く日本),mufg,260434,JPY,no,global,https://www.am.mufg.jp/fund_file/setteirai/260434.csv,MSCI ACWI ex Japan,ACWI_EX_JP,https://tool-garden.dev/funds/260434/,03312107
+254643,Japan,eMAXIS Slim 先進国株式(含む日本)<オール先進国>,mufg,254643,JPY,no,global,https://www.am.mufg.jp/fund_file/setteirai/254643.csv,MSCI World,WORLD,https://tool-garden.dev/funds/254643/,0331124A
+252653,Japan,eMAXIS Slim 先進国株式インデックス(除く日本),mufg,252653,JPY,no,global,https://www.am.mufg.jp/fund_file/setteirai/252653.csv,MSCI Kokusai,KOKUSAI,https://tool-garden.dev/funds/252653/,03319172
+252897,Japan,つみたて先進国株式,mufg,252897,JPY,no,global,https://www.am.mufg.jp/fund_file/setteirai/252897.csv,MSCI Kokusai,KOKUSAI,https://tool-garden.dev/funds/252897/,03313178
+252934,Japan,つみたて先進国株式(為替ヘッジあり),mufg,252934,JPY,yes,global,https://www.am.mufg.jp/fund_file/setteirai/252934.csv,MSCI Kokusai,KOKUSAI,https://tool-garden.dev/funds/252934/,03317178
+260172,Japan,三菱UFJ DC海外株式インデックスファンド,mufg,260172,JPY,no,global,https://www.am.mufg.jp/fund_file/setteirai/260172.csv,MSCI Kokusai,KOKUSAI,https://tool-garden.dev/funds/260172/,03311065
+250910,Japan,eMAXIS 先進国株式インデックス(除く日本),mufg,250910,JPY,no,global,https://www.am.mufg.jp/fund_file/setteirai/250910.csv,MSCI Kokusai,KOKUSAI,https://tool-garden.dev/funds/250910/,0331509A
+928104,Japan,三菱UFJ <DC>外国株式インデックスファンド,mufg,928104,JPY,no,global,https://www.am.mufg.jp/fund_file/setteirai/928104.csv,MSCI Kokusai,KOKUSAI,https://tool-garden.dev/funds/928104/,0331101C
+253369,Japan,三菱UFJ DC年金インデックス(先進国株式),mufg,253369,JPY,no,global,https://www.am.mufg.jp/fund_file/setteirai/253369.csv,MSCI Kokusai,KOKUSAI,https://tool-garden.dev/funds/253369/,03316189
+254150,Japan,ラップ向けインデックスf 先進国株式,mufg,254150,JPY,no,global,https://www.am.mufg.jp/fund_file/setteirai/254150.csv,MSCI Kokusai,KOKUSAI,https://tool-garden.dev/funds/254150/,03316214
+922014,Japan,三菱UFJ 外国株式インデックスファンド,mufg,922014,JPY,no,global,https://www.am.mufg.jp/fund_file/setteirai/922014.csv,MSCI Kokusai,KOKUSAI,https://tool-garden.dev/funds/922014/,03312046
+254343,Japan,ラップ向けインデックスf 先進国株式(為替ヘッジあり),mufg,254343,JPY,yes,global,https://www.am.mufg.jp/fund_file/setteirai/254343.csv,MSCI Kokusai,KOKUSAI,https://tool-garden.dev/funds/254343/,03312221
+254413,Japan,ヘッジ付先進国株式インデックス・オープン(ラップ向け),mufg,254413,JPY,yes,global,https://www.am.mufg.jp/fund_file/setteirai/254413.csv,MSCI Kokusai,KOKUSAI,https://tool-garden.dev/funds/254413/,03319221
+253214,Japan,eMAXIS Slim 全世界株式(3地域均等型),mufg,253214,JPY,no,global,https://www.am.mufg.jp/fund_file/setteirai/253214.csv,Japan / developed ex Japan / emerging markets equal thirds,KOKUSAI_THIRD,https://tool-garden.dev/funds/253214/,03312184

@@ -2115,7 +2115,11 @@ a compliance view). Details in `docs/history.md`.
     hedged classes split out, MOF weekly / KSD / TIC cross-checks, Nomura replication plus lead, reverse-causality,
     regime, per-currency and TIC-nowcast tests with placebos; Drivers tab section, job `flows.yml`, aggregates only on
     `flows-data`. Draft PRs `astra/a68-*` only. PASTED 15 Dec ~10:45 SGT (Astra Pro, sha256 305b3526... verified):
-    https://chatgpt.com/c/6b20a882-7654-83ec-9815-f0dd48948784 . NEXT: verify its drafts, Codex review, merge. Our own first cut (eMAXIS Slim S&P500 + All Country, MUFG daily CSVs, 2019-): weekly flow has no
+    https://chatgpt.com/c/6b20a882-7654-83ec-9815-f0dd48948784 . Delivered 12:10 SGT: DESCRIPTIVE ONLY on $72.6bn
+    (4.5% of Nomura's universe; MUFG refused Astra's IP), replication fails, placebos beat the 1w lead, TIC nowcast 13%
+    better than last value (20 months). Draft PRs #529 (flows/ data + study), #528 (flows.yml + health), #527 (Drivers
+    section), not merged. Follow-up 1 sent 12:12 SGT (`A68_followup1_coverage.md`): eMAXIS + other Japan trusts,
+    prospective UCITS capture, desk DXY, coverage shown on screen, re-run. NEXT: verify, Codex review, merge. Our own first cut (eMAXIS Slim S&P500 + All Country, MUFG daily CSVs, 2019-): weekly flow has no
     correlation with DXY or USDJPY, same week or 1-4 weeks ahead (|r| < 0.08); Japan NISA flows are steady instalments.
 
 85. **Analogs built many ways, Codex C04 (15 Dec 2026; owner's ask, thread "Run analog studies many ways in Codex").**
@@ -2131,6 +2135,18 @@ a compliance view). Details in `docs/history.md`.
     hyperscaler capex/OCF 90.9% vs SBC 2000 91.8%. Seen-it acks: sterling check, capex; synthesis card open.
     NEXT: Analogs tab (his ask) requested from Codex as a separate draft PR `astra/c04-analogs-tab` (data branch
     `analogs-data`, weekly job, ?view=analogs); verify, Codex review, merge.
+
+86. **Alt data tab (15 Dec 2026; owner's ask, thread "Build alternative data tab", from an X post on TSA numbers).**
+    LIVE (PR #535 merged 4f4df90, Codex clear). Job `alt.yml` (06:15 SGT, +22:30, 01:30) runs `altdata/build.py`,
+    publishes `alt.json` + `alt_summary.txt` to `alt-data`; tab **Alt data** (`site/altdata.js`); desk pack section A
+    (Fable, Opus; inside bundle 2g for the Gemini three; project copies of deskpack.py and bundle.py updated to main);
+    desk health `alt_tab`. Series: TSA (day-of-week and holiday-adjusted YoY, 91d, MTD, percentiles since 2023,
+    seasonal rank, vs 2019), EIA jet fuel and gasoline product supplied, claims, NY Fed WEI, Indeed postings
+    US/UK/CA/AU/DE/FR. tsa.gov blocks cloud curl (Akamai); owner said yes 15 Dec to a daily read, and the Actions job
+    reads it fine. Add a series = fetcher + one `altdata/registry.py` entry; candidates in `docs/altdata.md`
+    (Treasury withheld taxes, Chicago Fed CARTS, HK arrivals, Korea 20-day exports next; Redbook/STR/MBA paid).
+    First read 15 Dec: TSA Dec MTD -5.5% is not a holiday artefact (Thanksgiving aligns at 364 days); 28d trend -2%,
+    negative since about June; jet fuel, gasoline, claims, WEI and Indeed US do not confirm a macro slowdown.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 

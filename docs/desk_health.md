@@ -62,3 +62,43 @@ failure at an individual source only raises a warning. All histories and detaile
 - Publisher blocks from cloud addresses (HTTP 403: RBNZ, BSP, BPS, NDC, KRX and others) keep about 100 headline
   Countries lines "kept" on any given run; the list varies run to run and is in `health-data/health.json` (the morning check emails new ones).
 - `countries.json` rows now carry `e`, the short reason of a failed fetch.
+
+## Foreign equity flows
+
+The 06:07 SGT marker includes `flows.yml`. Scheduled collections at 12:37 UTC and 22:37 UTC daily follow
+the Asian and European NAV windows. The later one also catches the completed New York FX cut.
+These are polling times. Each origin's actual as-of date, calendar and publication lag determine freshness.
+
+When both `flows/build.py` and `flows/audit.py` are present, Desk health sets `CHECK_FLOWS=true` and reads
+`flows-data/flows.json`. The 12:37 UTC collection is due by 13:45 UTC and the 22:07 UTC marker run by
+23:15 UTC. A missed collection or invalid receipt requests the usual bounded retry. On an on-time run, late
+sources are warnings unless every covered origin is behind. A stale covered origin requests at most one extra
+refresh per Singapore day from 08:00 SGT within the same cap. This catches a Technicals vault that finished after
+the first collection. A failed check marks the Drivers button, retaining any existing Drivers alert.
+
+The existing Technicals restore step opens its encrypted FX history under `NY17_TECHNICALS_ROOT` outside the
+checkout. The collector only reads it. Missing coverage, USDJPY, EURUSD, GBPUSD or DX-Y.NYB history blocks publication and leaves
+the last release in place. No fund inputs go into that cache.
+
+The publisher reads the previous aggregate from the exact branch head. A fresh, isolated Git work tree stages
+the audited aggregate and a static Vercel deployment opt-out. Before a fast-forward push it compares the
+commit bytes with the audited output, rejects extra files and checks report and origin dates for regression.
+No fund-level records enter public artifacts or commits. Reverting the collector disables publication and its health
+check. Reverting this change removes collection, dispatch and monitoring without touching the last aggregate.
+
+
+### A68 prospective collection
+
+The workflow uses the A52 identity verifier with a flows-specific audience and its own private Blob path.
+Only the main flows job can reserve an observation. One reservation covers the marker and fallback runs
+from 22:00 UTC through 11:59 UTC the next day. The midday pass reads the book without reserving a day.
+The collector reuses the two approved SPDR workbook rows. Unapproved classes produce no requests.
+The first observation establishes a baseline. A second distinct valuation can produce a change. Same-day
+duplicates never add flow. A failed slot may leave a gap, in which case the next observation resets the base.
+
+Temporary inputs are outside the checkout with mode 0600. The private route verifies monotone appends,
+a conditional write and its read-back. If private restore fails before any capture, historical collection
+can proceed. A missing previously published prospective record fails the comparison against the last release.
+A class refusal from MUFG stops the remaining requests to that host. See the aggregate coverage status for
+registration, failures and refusals. A successful run may still have incomplete issuer coverage. No new key
+or login is required by the code. Access and deployment are untested until the first approved main run.

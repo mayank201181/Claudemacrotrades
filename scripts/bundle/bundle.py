@@ -342,11 +342,11 @@ def deskpack():
             skip = True
             lines.append("T TA SUMMARY: see section 2h of this bundle (the whole file, not only the changes)")
             continue
-        if skip and ln[:2] in ("3 ", "4 ", "R "):
+        if skip and ln[:2] in ("3 ", "4 ", "A ", "R "):
             skip = False
         if not skip:
             lines.append(ln)
-    return ["### 2g DESK PACK (Countries releases and extremes, Astra base-rate index)"] + lines
+    return ["### 2g DESK PACK (Countries releases and extremes, alt data (section A), Astra base-rate index)"] + lines
 
 
 # ---------- section 3 ----------
