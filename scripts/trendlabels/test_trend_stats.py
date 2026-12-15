@@ -38,3 +38,11 @@ def test_aligned_gap_in_bp_for_rates():
     assert st["kind"] == "aligned" and st["unit"] == "bp"
     assert st["gap"] == round((hist[-1]["ma5"] - 3.9) * 100, 2)
     assert st["pct"] >= 95
+
+
+def test_aligned_max_ignores_counter_bars():
+    # a huge up-gap while the primary was down (short up = counter) must not become the aligned maximum
+    hist = [_h(0, -1, 1, 150, 100, ma5=150, ma35=100)]
+    hist += [_h(i, 1, 1, 101, 100, ma5=100 + i * .1, ma35=100) for i in range(1, 20)]
+    st = ts.stats(hist, "fx")
+    assert st["kind"] == "aligned" and st["max"] < 10 and st["max_date"] != "2024-01-01"

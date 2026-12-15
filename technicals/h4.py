@@ -25,7 +25,9 @@ from pathlib import Path
 import pandas as pd
 
 from .indicator_publish import confluence, pack_cell
-from .indicators import CATALOG, latest
+import numpy as np
+
+from .indicators import CATALOG, Tape, _down, _latest_cell, _up, evaluate
 
 RAW = "https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/technicals-data/indicators.json"
 UA = {"User-Agent": "Mozilla/5.0"}
@@ -94,6 +96,18 @@ def trend_states(bars, cls):
                 flipped=r["short"] != prev["short"], turned=r["mom"] == -2 * r["short"] and prev["mom"] != r["mom"])
 
 
+def h4_readings(bars):
+    """Daily-frame studies on 4-hour bars, leaving technicals/indicators.py (and its proof hash) untouched.
+
+    Every study is bar-count based except two: the prior-year range is already time based ("364D"), and the
+    12-month momentum shift is re-cut here as about one year of 4-hour bars (6 a day x 252 days)."""
+    tapes = evaluate(bars, "D")[1]
+    change = bars.close - bars.close.shift(1512)
+    signed = np.sign(change)
+    tapes["momentum12"] = Tape(signed, signed, dict(positive=_up(change), negative=_down(change)))
+    return {info["id"]: _latest_cell(info, tapes.get(info["id"])) for info in CATALOG}
+
+
 def one(asset, now):
     sym = ticker(asset["id"])
     df, last_trade, got = hourly(sym)
@@ -101,7 +115,7 @@ def one(asset, now):
     if len(bars) < 60:
         raise RuntimeError(f"only {len(bars)} 4-hour bars")
     cells = {}
-    readings = latest(bars, "H4")
+    readings = h4_readings(bars)
     for study in CATALOG:
         cells.setdefault(study["id"], {})["H4"] = pack_cell(study, readings[study["id"]])
     conf = confluence(cells, "H4")

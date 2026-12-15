@@ -128,10 +128,14 @@ def stats(hist, cls, changes=()):
                 if g is not None and g * sgn > 0]
         val = cur * sgn
         rank = _pct_rank(same, val)
-        k = max(range(len(hist)), key=lambda j: ((_gap(hist[j], rates) or 0) * sgn) if hist[j]["short"] == sgn else -1e9)
+        # Max over the same population as `same` (Codex P1 on #543): aligned bars, same direction, positive gap.
+        pool = [j for j, h in enumerate(hist) if h["short"] == sgn and h["primary"] == p
+                and (_gap(h, rates) or 0) * sgn > 0]
+        k = max(pool, key=lambda j: _gap(hist[j], rates) * sgn) if pool else None
         res.update(kind="aligned", direction="up" if sgn > 0 else "down", gap=round(val, 2), pct=rank,
                    p90=round(_quantile(same, .90) or 0, 2), p95=round(_quantile(same, .95) or 0, 2),
-                   max=round((_gap(hist[k], rates) or 0) * sgn, 2), max_date=hist[k]["date"].isoformat(), n=len(same))
+                   max=None if k is None else round(_gap(hist[k], rates) * sgn, 2),
+                   max_date=None if k is None else hist[k]["date"].isoformat(), n=len(same))
         pct_flag = rank or 0
     flipped = any(c.startswith("short trend flipped") for c in changes)
     turned = any(c.startswith("momentum turned") for c in changes)

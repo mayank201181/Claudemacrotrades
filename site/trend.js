@@ -196,7 +196,7 @@
       const held = st.held_n ? ` · held 30 sessions ${st.held}/${st.held_n} (${Math.round(100 * st.held / st.held_n)}%)${st.held_pending ? ' · ' + st.held_pending + ' pending' : ''}` : '';
       return `Close vs MA20 ${f(st.close_vs_ma20)} · p${st.pct} · P95 ${f(st.p95)} · max ${f(st.max)} (${st.max_date}) · since ${st.since}<br>${at}${held}`;
     }
-    return `${st.direction === 'up' ? 'Up' : 'Down'} gap MA5−MA35 ${f(st.gap)} · p${st.pct}${st.pct >= 90 ? ' stretch' : ''} · P90 ${f(st.p90)} · P95 ${f(st.p95)} · max ${f(st.max)} (${st.max_date}) · n ${st.n}`;
+    return `${st.direction === 'up' ? 'Up' : 'Down'} gap MA5−MA35 ${f(st.gap)} · p${st.pct}${st.pct >= 90 ? ' stretch' : ''} · P90 ${f(st.p90)} · P95 ${f(st.p95)} ${st.max == null ? '' : ` · max ${f(st.max)} (${st.max_date})`} · n ${st.n}`;
   }
 
   function labelsHtml(lab) {
