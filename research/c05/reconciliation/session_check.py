@@ -15,7 +15,7 @@ from tl1_check import NY, expected, read_bars
 
 MARKETS = dict(SPX="XNYS", NDX="XNYS", AS51="XASX", NKY="XTKS", TWSE="XTAI", SX5E="XETR",
                KOSPI="XKRX", HSI="XHKG", HSCEI="XHKG", NIFTY="XBOM", CSI300="XSHG",
-               BRENT="ICE", DXY="ICE", WTI="CMES", NATGAS="CMES", GOLD="CMES", SILVER="CMES", COPPER="CMES")
+               BRENT="CMES", DXY="ICE", WTI="CMES", NATGAS="CMES", GOLD="CMES", SILVER="CMES", COPPER="CMES")
 
 
 def hourly(raw, frame):
