@@ -47,6 +47,7 @@
       "USDIDR",
       "USDMYR"
     ],
+    "min_q": 0.21272364,
     "assets": 142,
     "studies": 23,
     "signal_rows_per_asset": 552
@@ -70,7 +71,7 @@
     "snapshot_paired": 168366,
     "snapshot_missing_mismatch": 528,
     "D_snapshot_assets": 109,
-    "static_checked": 763303,
+    "static_checked": 828991,
     "static_different": 0
   },
   "replay_differences": [

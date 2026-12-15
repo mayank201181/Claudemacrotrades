@@ -13,6 +13,18 @@ from compare import ROOT, DAYS, SEED, Diff, catalogue, dump, load, sha, votes
 FIELDS = ["checked", "paired", "missing_mismatch", "different", "max_abs", "first_difference"]
 
 
+def grade_from_statistics(row):
+    """Apply the registered gates to frozen statistics. Refuse to infer a placebo."""
+    def n(column):
+        return float(row.get(column) or "nan")
+    if n("is_mean") > 0 and n("oos_mean") > 0:
+        if n("q") < .1 and n("oos_n") >= 30 and n("oos_net") > 0:
+            raise ValueError("PASS needs original matched placebo data")
+        if n("q") < .1 and 0 < n("oos_n") < 30 or .1 <= n("q") < .2:
+            return "WATCH"
+    return "NO EDGE"
+
+
 def verify_snapshot(snapshot, idx, book):
     # These published references are static, independent of the trailing candles.
     # Recheck the exact frozen lookup and its suppression when not assessed.
@@ -54,7 +66,9 @@ def verify_snapshot(snapshot, idx, book):
                 for n, col in enumerate(("is_n", "is_hit", "is_mean", "q", "oos_n", "oos_hit", "oos_mean"), 3):
                     x = frozen_row.get(col)
                     diff.add("frozen."+col, float(x) if x else None, line[n])
-                diff.add("frozen.label", frozen_row.get("label","NO EDGE"), line[10])
+                diff.add("frozen.label", grade_from_statistics(frozen_row), line[10])
+                if frozen_row:
+                    diff.add("frozen.lookup_label", frozen_row["label"], line[10])
                 if status != "fresh":
                     diff.add("A49.stale_live_age_marker", (None, None, None), (line[1],line[2],line[-1]))
                 if line[1] or line[-1] == "ended":
@@ -89,6 +103,7 @@ def verify_snapshot(snapshot, idx, book):
             top = sorted((a for a in eligible if score(a)[0] < 0), key=score)[:20]
             diff.add("A51.leaders."+key, top, book["leaders"][tf][key])
     return dict(frozen_hash=sha(stats), lookup_rows=lookups, no_frozen_lookup=sorted(unfrozen),
+                min_q=min(float(r["q"]) for r in frozen.values() if r["q"]),
                 assets=len(idx["assets"]), studies=len(tables), signal_rows_per_asset=len(idx["catalog"]),
                 fields={k:dict(zip(FIELDS,v)) for k,v in sorted(diff.rows.items())})
 
