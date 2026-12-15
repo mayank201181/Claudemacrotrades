@@ -160,6 +160,24 @@ class IndicatorPublication(unittest.TestCase):
         c = confluence(rows, "D")
         self.assertEqual((c["fresh1"], c["fresh"], c["fresh3"]), (1, 1, 1))
 
+    def test_study_level_strength_and_five_bar_window(self):
+        rows = self.load("indicator-assets/EURUSD.json")["rows"]
+        for sid in rows:
+            for tf in ("D", "W"):
+                rows[sid][tf][1] = None
+                rows[sid][tf][2] = []
+                rows[sid][tf][3] = [None] * len(rows[sid][tf][3])
+        ids = [s["id"] for s in CATALOG]
+        for sid in ids[:3]:
+            rows[sid]["D"][1] = "bull"
+        rows[ids[3]]["D"][1] = "bear"
+        c = confluence(rows, "D")
+        self.assertEqual((c["bull_raw"], c["bear_raw"], c["strength"]), (3, 1, 50.0))
+        study = next(s for s in CATALOG if s["flags"] and not ({f["side"] for f in s["flags"].values()} & {"bull", "bear"}))
+        rows[study["id"]]["D"][3][0] = 4  # fired 4 bars ago: only the 5-bar window sees it
+        c = confluence(rows, "D")
+        self.assertEqual((c["fresh_s1"], c["fresh_s2"], c["fresh_s3"], c["fresh_s5"], c["fresh5"]), (0, 0, 0, 1, 1))
+
     def test_family_cap_and_opposing_evidence_and_stale_exclusion(self):
         rows = self.load("indicator-assets/EURUSD.json")["rows"]
         trend = [s for s in CATALOG if s["family"] == "trend"]

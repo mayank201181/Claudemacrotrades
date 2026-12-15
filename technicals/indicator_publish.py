@@ -73,7 +73,11 @@ def completed_asset(meta, frames):
 FRESH_BARS = 2
 # Extra windows (owner's ask, 12 Dec 2026): the same count over the latest 1 and 3 bars, published as fresh1 and
 # fresh3 beside fresh (2 bars), so the "Most flagged" board can switch between them.
-FRESH_WINDOWS = (1, 3)
+FRESH_WINDOWS = (1, 3, 5)
+# Study-level counts (owner's ask, 15 Dec 2026, from his work Technical Scanner): raw votes per study, not per family,
+# so a confluence strength of -100..+100 = (bull - bear) / (bull + bear) studies can be shown beside the family net,
+# and fresh flips per study over the latest 1/2/3/5 bars ("fresh_s1".."fresh_s5").
+STUDY_WINDOWS = (1, 2, 3, 5)
 
 
 def _still_live(study, kind, age, state, today, bars=FRESH_BARS):
@@ -93,6 +97,8 @@ def confluence(cells, timeframe):
     groups = {"bull": set(), "bear": set(), "fresh": set()}
     studies = {"bull": [], "bear": [], "fresh": []}
     windows = {n: set() for n in FRESH_WINDOWS}
+    study_windows = {n: 0 for n in STUDY_WINDOWS}
+    raw = {"bull": 0, "bear": 0}
     available = 0
     for study in CATALOG:
         sid = study["id"]
@@ -101,9 +107,14 @@ def confluence(cells, timeframe):
         sides = {study["flags"][flag]["side"] for flag in flags}
         if flags or any(_still_live(study, kind, age, state, flags) for kind, age in zip(study["flags"], ages)):
             sides.add("fresh")
-        for n in FRESH_WINDOWS:
+        for n in sorted(set(FRESH_WINDOWS) | set(STUDY_WINDOWS)):
             if flags or any(_still_live(study, kind, age, state, flags, n) for kind, age in zip(study["flags"], ages)):
-                windows[n].add(study["family"])
+                if n in windows:
+                    windows[n].add(study["family"])
+                if n in study_windows:
+                    study_windows[n] += 1
+        if state in raw:
+            raw[state] += 1
         sides.add(state)
         for side in groups:
             if side in sides:
@@ -115,6 +126,10 @@ def confluence(cells, timeframe):
         **{f"fresh{n}": len(v) for n, v in windows.items()},
         **{k + "_studies": v for k, v in studies.items()},
         "available": available,
+        "bull_raw": raw["bull"],
+        "bear_raw": raw["bear"],
+        "strength": round(100 * (raw["bull"] - raw["bear"]) / (raw["bull"] + raw["bear"]), 1) if raw["bull"] + raw["bear"] else 0.0,
+        **{f"fresh_s{n}": v for n, v in study_windows.items()},
     }
 
 

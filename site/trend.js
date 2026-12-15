@@ -2,6 +2,15 @@
    The dated run selector still controls the independent stored TM1 board.
    app.js calls MacroDeskTrend.render(el, deps). */
 (() => {
+  function h4Expire(d) {
+    // A 4-hour document the hourly job has not refreshed is not current (Codex P1 on #543). The job runs hourly
+    // Sun-Fri UTC, so allow 3 hours on those days and up to 30 hours across the Saturday gap.
+    if (!d || !d.assets) return d;
+    const now = new Date(Date.now()), age = (now - Date.parse(d.generated_utc)) / 36e5;
+    const max = now.getUTCDay() === 6 || (now.getUTCDay() === 0 && now.getUTCHours() < 23) ? 30 : 3;
+    if (!(age <= max)) { Object.values(d.assets).forEach((a) => { a.current = false; }); d.expired = true; }
+    return d;
+  }
   const CLASSES = ['fx', 'rates', 'commodities', 'equities'];
   const CLASS_NAME = { fx: 'FX', rates: 'Rates', commodities: 'Commodities', equities: 'Equities' };
   const STATES = ['STRONG_UP', 'UP', 'NEUTRAL', 'DOWN', 'STRONG_DOWN'];
@@ -56,6 +65,7 @@
       tr.tl-stale td { color: var(--muted); background:var(--panel-2); }
       .tl-tag { font-size: 12px; } .tl-fading { color: var(--neg); font-weight: 600; } .tl-pull { color: var(--warn); } .tl-run { color: var(--accent); }
       .tl-up { color: var(--pos); } .tl-dn { color: var(--neg); }
+      table.tl-grid td.tl-stats { white-space: normal; min-width: 16rem; font-size: 11px; line-height: 1.35; color: var(--muted); } .tl-newdot { color: var(--warn); font-size: 10px; }
       .tl-rev { margin: 6px 0 0; padding-left: 20px; font-size: 12.5px; } .tl-rev li { margin: 2px 0; }
       .tl-seg { display: inline-flex; gap: 4px; flex-wrap: wrap; } .tl-seg .tl-on, th.tl-on { color: var(--accent); font-weight: 700; }
       table.tl-grid { font-size: 12px; } table.tl-grid td, table.tl-grid th { padding: 4px 5px; white-space: nowrap; }
@@ -119,7 +129,9 @@
   const fetchLabels = () => fetch(TL_URL, { cache: 'no-cache', credentials: 'omit' })
     .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`labels.json ${r.status}`))));
   const TL_CLASS = [['all', 'All'], ['fx', 'FX'], ['rates', 'Rates'], ['commodities', 'Cmdty'], ['equities', 'Equity'], ['ratio', 'Ratio']];
-  const tl = { sort: 'act', dir: -1, cls: 'all', win: 1 };
+  const tl = { sort: 'act', dir: -1, cls: 'all', win: 1, unrev: false, x4: 'any' };
+  const H4_URL = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/technicals-h4-data/h4.json';
+  let h4 = null;
 
 
   // The source counts lags at its cutoff. Keep that floor as time advances.
@@ -181,6 +193,21 @@
   const momShort = (m) => ({ 'Momentum up': 'With', 'Momentum down': 'With', 'Momentum softening': 'Softening', 'Momentum turned': 'Turned' }[m] || m.replace('Momentum ', ''));
   const READ_RANK = { 'Counter fading': 0, 'Counter running, softening': 1, 'Counter running': 2 };
 
+  // Trend statistics, attention and reviewed marks (owner's ask, 15 Dec 2026, from his work Trend + Momentum screen).
+  const REV_KEY = 'macrodesk.tl.reviewed';
+  const reviewed = () => { try { return JSON.parse(localStorage.getItem(REV_KEY) || '{}'); } catch { return {}; } };
+  const revSig = (r) => r.changes?.length ? r.last_date + '|' + r.changes.join(';') : '';
+  function statsText(st) {
+    if (!st) return '';
+    const u = st.unit === 'bp' ? ' bp' : '%', f = (v) => (v > 0 ? '+' : '') + Number(v).toFixed(st.unit === 'bp' ? 1 : 2) + u;
+    if (st.kind === 'counter') {
+      const at = st.episodes ? `At this depth ${st.realigned}/${st.episodes} (${Math.round(100 * st.realigned / st.episodes)}%) realigned · ${st.flipped} flipped first` : 'No past episode this deep';
+      const held = st.held_n ? ` · held 30 sessions ${st.held}/${st.held_n} (${Math.round(100 * st.held / st.held_n)}%)${st.held_pending ? ' · ' + st.held_pending + ' pending' : ''}` : '';
+      return `Close vs MA20 ${f(st.close_vs_ma20)} · p${st.pct} · P95 ${f(st.p95)} · max ${f(st.max)} (${st.max_date}) · since ${st.since}<br>${at}${held}`;
+    }
+    return `${st.direction === 'up' ? 'Up' : 'Down'} gap MA5−MA35 ${f(st.gap)} · p${st.pct}${st.pct >= 90 ? ' stretch' : ''} · P90 ${f(st.p90)} · P95 ${f(st.p95)} ${st.max == null ? '' : ` · max ${f(st.max)} (${st.max_date})`} · n ${st.n}`;
+  }
+
   function labelsHtml(lab) {
     if (!lab || lab.error) return `<h2 class="sec">Trend labels</h2><div class="card empty">Trend labels not loaded${lab?.error ? `: ${lab.error.replace(/[<>&]/g, '')}` : ''}.</div>`;
     return '<div id="tlBox"></div>';
@@ -200,9 +227,17 @@
       asset: (x) => x.r.asset, short: (x) => x.s * 1000 + x.r.short_days, mom: (x) => ({ Turned: 0, Softening: 1, With: 2 }[x.mom] ?? 3),
       primary: (x) => x.p, read: (x) => READ_RANK[x.read] ?? (x.read.startsWith('Pullback') ? 3 : 4),
       chg: (x) => x.c[tl.win - 1].net, act: (x) => x.c[tl.win - 1].score,
+      att: (x) => x.r.stats?.attention ?? -1, str: (x) => Math.abs(x.r.stats?.strength ?? 0),
     };
+    const hasStats = rows.some((x) => x.r.stats);
+    const h4of = (x) => { const a = h4?.assets?.[x.r.asset]; return a && a.current && a.trend ? a.trend : null; };
+    if (!h4) fetch(H4_URL, { cache: 'no-cache', credentials: 'omit' }).then((r) => (r.ok ? r.json() : null)).then((d) => { if (d && d.assets) { h4 = h4Expire(d); if (box.isConnected) draw(); } }).catch(() => {});
     const draw = () => {
-      const list = rows.filter((x) => tl.cls === 'all' || x.r.cls === tl.cls);
+      const seen = reviewed();
+      const fresh = (x) => !!revSig(x.r) && seen[x.r.asset] !== revSig(x.r);
+      const x4ok = (x) => { if (tl.x4 === 'any') return true; const t = h4of(x); if (!t) return false; return tl.x4 === 'agree' ? t.s === x.s : t.s !== x.s; };
+      const list = rows.filter((x) => (tl.cls === 'all' || x.r.cls === tl.cls) && (!tl.unrev || fresh(x)) && x4ok(x));
+      const unrev = rows.filter(fresh).length;
       const k = key[tl.sort] || key.act;
       list.sort((a, b) => { const va = k(a), vb = k(b); return (va < vb ? -1 : va > vb ? 1 : 0) * tl.dir || b.c[tl.win - 1].score - a.c[tl.win - 1].score || a.r.asset.localeCompare(b.r.asset); });
       const pm = (c) => [c.up ? `<span class="tl-up">+${c.up}</span>` : '', c.dn ? `<span class="tl-dn">−${c.dn}</span>` : ''].filter(Boolean).join('/');
@@ -214,13 +249,17 @@
         const note = r.cls === 'rates' ? 'bond price direction, up means yield down' : proxy ? proxy+' ETF proxy' : 'stored quote';
         const tip = `${r.read}. Up = ${r.up_means}. Last bar ${r.last_date}${r.sessions_behind ? ` (${r.sessions_behind} session behind)` : ''}. ${r.source}. MA5−MA35 ${fnum(r.spread_atr, 2)} ATR (flip ±${r.band_atr}). TM1 ${t?.state || 'NA'} (${note}, ${t?.last_date || 'date unavailable'}).${x.c[2].out.length ? ' Last 3 sessions: ' + x.c[2].out.join('; ') : ''}`;
         const chg = () => `<td class="num tl-chg">${pm(x.c[tl.win - 1])}</td>`;
-        return `<tr class="${r.stale ? 'tl-stale' : ''}" title="${esc(tip)}"><td title="${esc(r.asset)}"><b class="tl-name" data-full="${esc(r.asset)}" data-short="${esc(r.asset.replace(/_AAA$/, ''))}">${esc(r.asset.replace(/_AAA$/, ''))}</b>${r.sessions_behind ? '<span class="tr-mark">*</span>' : ''}
+        const st = r.stats;
+        const t4 = h4of(x);
+        const h4Cell = h4 ? `<td title="${t4 ? esc('4-hour: ' + t4.momentum + ', short trend ' + t4.s_bars + ' bars, MA5−MA35 ' + t4.spread_atr + ' ATR' + (t4.flipped ? ', flipped on the last 4-hour bar' : '')) : 'no current 4-hour bar'}">${t4 ? arr(t4.s) + (t4.flipped ? '<b class="tl-newdot">•</b>' : '') + `<span class="muted"> ${esc(String(t4.s_bars))}b</span>` : '—'}</td>` : '';
+        const statCells = hasStats ? `<td class="tl-stats small">${statsText(st)}</td><td class="num">${st ? esc(String(st.attention)) : '—'}</td><td class="num ${st?.strength > 0 ? 'tl-up' : st?.strength < 0 ? 'tl-dn' : ''}">${st ? esc(Number(st.strength).toFixed(2)) : '—'}</td>` : '';
+        return `<tr class="${r.stale ? 'tl-stale' : ''}" title="${esc(tip)}"><td title="${esc(r.asset)}">${fresh(x) ? '<span class="tl-newdot" title="Changed, not yet reviewed">●</span> ' : ''}<b class="tl-name" data-full="${esc(r.asset)}" data-short="${esc(r.asset.replace(/_AAA$/, ''))}">${esc(r.asset.replace(/_AAA$/, ''))}</b>${r.sessions_behind ? '<span class="tr-mark">*</span>' : ''}
           <small class="dr-clock${r.stale?' warn':''}">${esc(r.last_date || 'No date')}${r.stale?' · '+num(r.sessions_behind)+' behind':''}</small></td>
           <td>${arr(x.p)}</td>
           <td>${arr(x.s)}<span class="muted"> ${esc(String(r.short_days))}d</span></td>
           <td class="${x.mom === 'Turned' ? 'tl-fading' : x.mom === 'Softening' ? 'tl-pull' : ''}">${esc(x.mom)}</td>
           <td class="tl-tag ${x.read === 'Counter fading' ? 'tl-fading' : x.read.startsWith('Pullback') ? 'tl-pull' : x.read.startsWith('Counter') ? 'tl-run' : ''}">${esc(x.read)}</td>
-          ${chg()}</tr>`;
+          ${chg()}${h4Cell}${statCells}</tr>`;
       }).join('');
       // Notice board: top 20 by changes in the chosen window.
       const n = tl.win, top = list.filter((x) => !x.r.stale && x.c[n - 1].score > 0).sort((a, b) => b.c[n - 1].score - a.c[n - 1].score || a.r.asset.localeCompare(b.r.asset)).slice(0, 20);
@@ -234,11 +273,16 @@
             <span class="tl-seg">${[1, 2, 3].map((w) => `<button class="ghost small${tl.win === w ? ' tl-on' : ''}" data-w="${w}">${w}d</button>`).join('')}</span>
             <span class="muted small">top 20 by fresh changes · computed ${esc(sgt(lab.generated_utc))} · ${rev} current markets changed</span></div>
           <ol class="tl-rev">${notice}</ol></div>
-        <div class="tl-seg" style="margin:0 0 6px">${TL_CLASS.map(([c, nm]) => `<button class="ghost small${tl.cls === c ? ' tl-on' : ''}" data-c="${c}">${nm}</button>`).join('')}</div>
+        <div class="tl-seg" style="margin:0 0 6px">${TL_CLASS.map(([c, nm]) => `<button class="ghost small${tl.cls === c ? ' tl-on' : ''}" data-c="${c}">${nm}</button>`).join('')}
+          <button class="ghost small${tl.unrev ? ' tl-on' : ''}" data-unrev>Unreviewed changes (${unrev})</button>
+          <button class="ghost small" data-markrev ${unrev ? '' : 'disabled'}>Mark all reviewed</button>
+          ${h4 ? `<span class="muted small">Daily × 4H</span>${[['any','Any'],['agree','Agree'],['split','Disagree']].map(([k, n]) => `<button class="ghost small${tl.x4 === k ? ' tl-on' : ''}" data-x4="${k}">${n}</button>`).join('')}` : ''}</div>
         <div class="tablewrap"><table class="grid tl-grid"><thead><tr>
           ${th('asset', 'Asset', 'sort by name')}${th('primary', '20/100', 'primary trend: MA20 vs MA100')}${th('short', '5/35', 'short trend: MA5 vs MA35 with ATR buffer; days in state')}
           ${th('mom', 'Mom', 'momentum vs the short trend: With, Softening (below MA5 band), Turned (beyond the prior 5-day low/high)')}${th('read', 'Read', 'read tag; hover a row for the full text')}
           <th class="tl-th tl-on" data-k="dx" title="${tl.win}-day window; tap: most active, then net up, then net down">Δ${tl.sort === 'act' ? 'Σ' : tl.dir < 0 ? '+' : '−'}</th>
+          ${h4 ? '<th title="Short trend (MA5 vs MA35) on 4-hour bars, New York 17:00 grid; bars in state; • = flipped on the last 4-hour bar">4H</th>' : ''}
+          ${hasStats ? `<th title="Counter-trend: close vs MA20 against the primary trend, its percentile, and what past episodes this deep did (short trend realigned first vs primary flipped first; realigned and held 30 sessions). Aligned: MA5−MA35 gap and its stretch percentile.">Trend statistics</th>${th('att', 'Attention', 'sorting score: 6 short flip, 5 momentum turned, 4 primary flip, 3/2 depth or stretch at p95/p90, 2 counter with realign rate ≥60% on 10+ episodes, + |MA5−MA35| ATR up to 3')}${th('str', 'Strength', 'MA5−MA35 spread in ATR, signed by the short trend')}` : ''}
         </tr></thead><tbody>${body}</tbody></table></div>
         <p class="note">Tap a header to sort (again to reverse); the 1d/2d/3d buttons set the Δ window for both the list and the table. Rates are yields (▲ = yields up); USDxxx ▲ = USD up. 20/100 = primary trend (MA20 vs MA100); 5/35 = short trend (MA5 vs MA35), with days in state. Δ = what changed inside the window, split by direction (+up / −down): 5/35 flip 3, 20/100 flip 2, momentum turned 2, softening 1, back with trend 1, each toward the way it points; +3 toward the 20/100 direction if it now reads "counter fading"; blank = nothing changed. Tap Δ to sort by most active (Σ), net up (+), then net down (−). The "What to notice" list names each change. Dated rows marked * are behind the latest session. Hover or long-press a row for the full read, source and TM1 state. <a href="https://claude.ai/artifact/CLMHW2Z7NeV8gvwjax3wr3" target="_blank" rel="noopener">Spec</a>.</p>`;
       box.querySelectorAll('th.tl-th').forEach((e) => (e.onclick = () => {
@@ -250,6 +294,13 @@
       box.querySelectorAll('b.tl-name').forEach((e) => { if (e.dataset.full !== e.dataset.short) { e.style.cursor = 'pointer'; e.onclick = () => { e.textContent = e.textContent === e.dataset.short ? e.dataset.full : e.dataset.short; }; } });
       box.querySelectorAll('[data-c]').forEach((e) => (e.onclick = () => { tl.cls = e.dataset.c; draw(); }));
       box.querySelectorAll('[data-w]').forEach((e) => (e.onclick = () => { tl.win = Number(e.dataset.w); draw(); }));
+      box.querySelectorAll('[data-x4]').forEach((e) => (e.onclick = () => { tl.x4 = e.dataset.x4; draw(); }));
+      const ur = box.querySelector('[data-unrev]'); if (ur) ur.onclick = () => { tl.unrev = !tl.unrev; draw(); };
+      const mr = box.querySelector('[data-markrev]'); if (mr) mr.onclick = () => {
+        const m = reviewed(); rows.forEach((x) => { const sg = revSig(x.r); if (sg) m[x.r.asset] = sg; });
+        try { localStorage.setItem(REV_KEY, JSON.stringify(m)); } catch {}
+        tl.unrev = false; draw();
+      };
     };
     draw();
   }

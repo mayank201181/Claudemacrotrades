@@ -321,8 +321,45 @@ async function shareGate(files) {
   ctx.dom.window.close();report.push('Share route gated before first data request, visitor attribution and single-tab scope preserved');
 }
 
+// Market overview (15 Dec 2026): strength from raw study votes, abs-strength order, side and flip filters.
+async function marketOverview(base) {
+  const files=JSON.parse(JSON.stringify(base)), idx=files['indicators.json'];
+  for (const t of ['D','W']) for (const [i,a] of idx.assets.entries()) {
+    const v=idx.confluence[t][a.id], b=i%4, r=(i*3)%5;
+    Object.assign(v,{bull_raw:b,bear_raw:r,strength:b+r?Math.round(1000*(b-r)/(b+r))/10:0,fresh_s1:i%2,fresh_s2:i%3,fresh_s3:i%4,fresh_s5:i%5});
+  }
+  const ctx=setup(k=>files[k],'light');
+  await ctx.w.MacroDeskTechnicals.render(ctx.host,{esc:safe,active:()=>true});
+  await until(()=>q(ctx,'[data-block="overview"]'),'overview');
+  const live=idx.assets.filter(a=>!['USDHKD'].includes(a.id) && fresh(a,'D') && idx.confluence.D[a.id].available>0);
+  const rows=()=>all(ctx,'[data-block="overview"] tbody tr').map(tr=>tr.dataset.row);
+  const abs=id=>Math.abs(idx.confluence.D[id].strength);
+  const got=rows();
+  assert.equal(got.length,Math.min(25,live.length));
+  for (let i=1;i<got.length;i++) assert.ok(abs(got[i-1])>=abs(got[i]),'abs strength order');
+  assert.equal(all(ctx,'.ti-tile b')[0].textContent,String(live.filter(a=>idx.confluence.D[a.id].strength>0).length));
+  click(ctx,'[data-ovside="bear"]');await until(()=>q(ctx,'[data-ovside="bear"][aria-pressed="true"]'),'bear');
+  assert.ok(rows().every(id=>idx.confluence.D[id].strength<0));
+  click(ctx,'[data-ovflip="1"]');await until(()=>q(ctx,'[data-ovflip="1"][aria-pressed="true"]'),'flip');
+  assert.ok(rows().every(id=>idx.confluence.D[id].fresh_s1>0));
+  click(ctx,'[data-ovsort="name"]');await until(()=>q(ctx,'[data-ovsort="name"][aria-pressed="true"]'),'sort');
+  assert.deepEqual(rows(),rows().slice().sort());
+  // 4-hour frame: lazy fetch of the separate branch, current rows only
+  const h4={generated_utc:new Date().toISOString(),assets:{EURUSD:{current:true,confluence:{...idx.confluence.D.EURUSD,strength:-50,bull_raw:1,bear_raw:3}},
+    SPX:{current:false,confluence:{...idx.confluence.D.SPX}}}};
+  const f0=ctx.w.fetch;
+  ctx.w.fetch=async(u,o)=>String(u).includes('technicals-h4-data')?{ok:true,json:async()=>h4}:f0(u,o);
+  click(ctx,'[data-ovside="all"]');await until(()=>q(ctx,'[data-ovside="all"][aria-pressed="true"]'),'all');
+  click(ctx,'[data-ovflip="0"]');await until(()=>q(ctx,'[data-ovflip="0"][aria-pressed="true"]'),'any');
+  click(ctx,'[data-ovtf="H4"]');await until(()=>rows().length===1,'h4 rows');
+  assert.deepEqual(rows(),['EURUSD']);
+  assert.match(q(ctx,'[data-block="overview"] h3').textContent,/4-hour/);
+  ctx.dom.window.close();report.push('Market overview: abs-strength order, tiles, bearish and flipped-last-bar filters, name sort, 4-hour frame from its own branch');
+}
+
 (async()=>{
   const files=fixture();
+  await marketOverview(files);
   await runData(k=>files[k],'synthetic');
   await chartOrigins(files);await failurePaths(files);await shareGate(files);
   if(sample) await runData(k=>JSON.parse(fs.readFileSync(path.join(sample,k),'utf8')),'published snapshot');

@@ -46,6 +46,17 @@ import urllib.error
 import urllib.request
 from zoneinfo import ZoneInfo
 
+try:
+    from . import trend_stats
+except ImportError:  # plain script, also under python3 -I (no script dir on sys.path): load the sibling by path
+    try:
+        import importlib.util as _ilu
+        _spec = _ilu.spec_from_file_location("trend_stats", __import__("pathlib").Path(__file__).with_name("trend_stats.py"))
+        trend_stats = _ilu.module_from_spec(_spec)
+        _spec.loader.exec_module(trend_stats)
+    except Exception:  # noqa: BLE001  descriptive extra only; labels and reversals must still run
+        trend_stats = None
+
 UA = {"User-Agent": "Mozilla/5.0", "Accept": "*/*"}
 SPEC = "https://claude.ai/artifact/CLMHW2Z7NeV8gvwjax3wr3"
 VERSION = "TL1"
@@ -628,6 +639,11 @@ def make_row(a, bars, source, note, now_utc, *, expected=None, behind=None):
         history=[dict(d=h["date"].isoformat(), c=h["level"], p=h["primary"], s=h["short"], m=h["mom"])
                  for h in hist[-30:]],
     )
+    try:
+        row["stats"] = trend_stats.stats(hist, a["cls"], row["changes"]) if trend_stats else None
+    except Exception as e:  # noqa: BLE001  descriptive extra: never blocks the labels
+        row["stats"] = None
+        row["stats_error"] = type(e).__name__
     if note:
         row["note"] = note
     return row

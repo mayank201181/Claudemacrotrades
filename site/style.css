@@ -632,6 +632,20 @@ button.link { background: none; border: 0; padding: 0; color: var(--accent, #256
   .dr-stored .tablewrap .grid td[data-field]::before { content:attr(data-field); margin-right:auto; color:var(--muted); font:12px var(--sans); }
   .dr-stored .tr-detail .kv { grid-template-columns:86px minmax(0,1fr); overflow-wrap:anywhere; }
 }
+/* Technicals market overview (15 Dec 2026) */
+.ti-tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(9rem,1fr)); gap:.6rem; margin:.6rem 0 1rem; }
+.ti-tile { border:1px solid var(--line); border-radius:8px; padding:.6rem .75rem; background:var(--panel); display:flex; flex-direction:column; gap:.15rem; }
+.ti-tile span { font-size:.8rem; opacity:.75; } .ti-tile b { font-size:1.6rem; font-family:var(--mono); } .ti-tile small { font-size:.74rem; opacity:.7; }
+.ti-tile.ti-up b, .ti-overview .ti-up { color:#1a7f37; } .ti-tile.ti-down b, .ti-overview .ti-down { color:#c62828; }
+.ti-ov-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+.ti table.ti-overview { width:100%; min-width:48rem; border-collapse:collapse; background:var(--panel); font-size:.86rem; font-variant-numeric:tabular-nums; }
+.ti-overview :is(th,td) { text-align:left; padding:.42rem .45rem; border-bottom:1px solid var(--line); white-space:nowrap; }
+.ti-overview tbody th { white-space:normal; min-width:8.5rem; } .ti-overview tbody tr { cursor:pointer; }
+.ti-overview td { font-family:var(--mono); }
+.ti-sort { all:unset; cursor:pointer; font-weight:600; font-size:.8rem; } .ti-sort[aria-pressed="true"] { text-decoration:underline; }
+.ti-sbar { display:inline-block; position:relative; width:3.5rem; height:.4rem; background:var(--line); border-radius:2px; vertical-align:middle; margin-left:.3rem; }
+.ti-sbar i { position:absolute; top:0; bottom:0; border-radius:2px; background:currentColor; }
+.ti-fresh { text-align:center !important; opacity:.45; } .ti-fresh.ti-on { opacity:1; background:rgba(255,193,7,.18); }
 /* Hybrid Evolving: Rankings table + Attention Scanner (15 Dec 2026) */
 .hy .hy-seg { display: inline-flex; gap: .18rem; padding: .2rem; margin: .5rem .4rem .3rem 0; background: var(--panel-2); border-radius: 8px; flex-wrap: wrap; }
 .hy .hy-seg button { border: 0; background: transparent; color: var(--muted); padding: .45rem .8rem; font-size: .88rem; border-radius: 6px; min-height: 38px; }
