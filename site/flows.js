@@ -57,6 +57,62 @@
       comp(t.pct4, t.z4) + ' since ' + first.date.slice(0, 4) + ').' : '4w average unavailable.');
   }
 
+  // Compare current dedicated assets, including hedged classes, with the
+  // external benchmark. The observed cash series is never scaled to match it.
+  function coverage(d) {
+    const c = d.coverage;
+    if (!c) return '<p class="eqf-sub">Fund coverage unavailable. Observed flows only.</p>';
+    const amounts = [c.total, c.Japan, c.Europe, c.hedged, c.unhedged, c.pct];
+    const close = (a,b) => Math.abs(a-b) < 1e-7;
+    if (!day(c.as_of) || c.as_of !== d.as_of || !(c.total > 0) || !amounts.every(v => num(v) && v >= 0) ||
+        !close(c.Japan+c.Europe,c.total) || !close(c.hedged+c.unhedged,c.total) ||
+        !close(c.pct,c.total/16) || !Number.isInteger(c.classes) || c.classes < 1)
+      throw new Error('Invalid coverage');
+    const asset = v => '$' + (v > 0 && v < .1 ? (v*1000).toFixed(1)+'m' : v.toFixed(1)+'bn');
+    return `<div class="eqf-coverage" aria-label="US mandate coverage">
+      <b>Covers ${asset(c.total)}</b> · <b>${c.pct.toFixed(2)}%</b> of Nomura’s ~$1.6trn
+      <div>Japan ${asset(c.Japan)} · Europe ${asset(c.Europe)} · ${(c.hedged/c.total*100).toFixed(1)}% hedged</div>
+      <div>${date(c.as_of)} · ${asset(c.unhedged)} unhedged · No rescaling</div></div>`;
+  }
+
+  const pilots = {IE00B6YX5C33:'SPY5', IE000XZSV718:'SPYL'};
+  const tickers = {
+    ...pilots, IE00B5BMR087:'CSPX', IE0031442068:'IUSA', IE00B53SZB19:'CNDX', IE00B4L5Y983:'SWDA',
+    IE00B3VWM098:'CUS1', IE00B52SFT06:'CSUS', IE00B3WJKG14:'IUIT', IE00B42NKQ00:'IUES',
+    IE00B43HR379:'IUHC', IE00B4JNQZ49:'IUFS', IE00BD1F4M44:'IUVL', IE00BD1F4L37:'IUQA',
+    IE00B6R52259:'SSAC', IE00BMTX1Y45:'I500', IE00BYVQ9F29:'NQSE', IE00B3ZW0K18:'IUSE',
+    IE00B441G979:'IWDE', IE00B3XXRP09:'VUSA', IE00BFMXXD54:'VUAA', IE00B3RBWM25:'VWRL',
+    IE00B3YCGJ38:'SPXS', IE000Z9SJA06:'XDPU', IE00BJ0KDQ92:'XDWD', LU1681043599:'CW8'
+  };
+
+  function capture(d) {
+    const c = d.coverage;
+    if (!c) return '';
+    const m = c.mufg;
+    const records = Object.entries(c.prospective || {});
+    if (!Number.isInteger(m?.registered) || !Number.isInteger(m.failed) ||
+        m.failed < 0 || m.registered < m.failed || typeof m.refused !== 'boolean' ||
+        typeof c.private_ready !== 'boolean' || (!c.private_ready && records.length))
+      throw new Error('Invalid source status');
+    const mu = !m.registered ? 'MUFG awaits its first runner check.' :
+      `MUFG reported ${m.registered-m.failed} of ${m.registered} histories.` +
+      (m.refused ? ' Access was refused for the remaining requests.' : '');
+    const observations = records.map(([id,r]) => {
+      if (!/^[A-Z]{2}[A-Z0-9]{9}[0-9]$/.test(id) || !day(r?.start) || !day(r.last) ||
+          r.last < r.start || r.active !== (r.last > r.start) || Date.parse(r.last) > Date.parse(d.generated_utc))
+        throw new Error('Invalid prospective dates');
+      const note = pilots[id] ? 'full issuer history retained, counted once' :
+        r.active ? 'multiple observations' : 'awaiting a second valuation';
+      return `<li><b>${tickers[id] || id}</b> · prospective from ${date(r.start)} · latest ${date(r.last)} · ${note}</li>`;
+    });
+    const pending = c.private_ready ? 'Awaiting the first dated observation.' :
+      m.registered ? 'Private capture unavailable.' : 'Prospective capture has not started.';
+    return `<p class="eqf-sub">${c.classes} dedicated US share classes. ${mu}</p>
+      <p><b>UCITS daily capture</b></p>
+      ${observations.length ? '<ul class="eqf-observations">'+observations.join('')+'</ul>' :
+        '<p class="eqf-sub">'+pending+'</p>'}`;
+  }
+
   function bands(rows, thresholds) {
     const { low, high } = thresholds || {};
     const supported = num(low) && num(high) && low < high;
@@ -105,6 +161,7 @@
     return `<details class="eqf-more"><summary>Daily flows and coverage · ${date(d.as_of)}</summary>
       ${body ? '<table><thead><tr><th>Series</th><th>USD bn</th><th>vs history</th></tr></thead><tbody>' +
         body + '</tbody></table>' : '<p>No daily observations for this date.</p>'}
+      ${capture(d)}
       <p>Fund domicile and listing approximate investor origin. Report dates can lag trade dates.
       The weekly chart uses Friday endings. Nomura’s cutoffs describe same-week returns on a different basket.</p>
       <p class="eqf-sub">Built ${new Date(d.generated_utc).toLocaleString('en-GB', { timeZone:'Asia/Singapore',
@@ -221,6 +278,7 @@
     el.innerHTML = `<div class="eqf-head">${HEADING}<span class="eqf-sub">Week ended ${date(last.date)}</span></div>
       ${overdue.length ? '<p class="eqf-alert">' + overdue.map(k => k + ' ' + ages[k]).join(' · ') + '</p>' : ''}
       <p class="eqf-main">${summary(rows)}</p>
+      ${coverage(d)}
       <p class="eqf-sub">${esc(d.scope)}</p>
       <p class="eqf-sub">${bands(rows, d.thresholds)}</p>
       <div class="eqf-body"><div>

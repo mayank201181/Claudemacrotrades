@@ -13,6 +13,8 @@ function fixture() {
     return {date, dxy:100+i/10, series:{total:flow, Japan:{...flow, fx_pct:-.25, fx_rank:9}}};
   });
   return { version:1, generated_utc:'2026-12-14T23:00:00Z', as_of:'2026-12-14', week_end:'2026-12-11',
+    coverage:{as_of:'2026-12-14', classes:7, Japan:15, Europe:65, total:80, hedged:4, unhedged:76,
+      pct:5, private_ready:false, prospective:{}, mufg:{registered:0,failed:0,refused:false}},
     scope:'Synthetic <script> text', verdict:'DESCRIPTIVE ONLY', finding:'Test <img> only.',
     origins:{Japan:{...report, pair:'USDJPY'}, Europe:{...report,status:'unavailable',as_of:null}},
     weekly, daily:[{date:'2026-12-14',series:{total:{value:0,pct:5,z:-1.2}}}],
@@ -132,6 +134,8 @@ test('A68 Chromium at 390 × 844 in light and dark, with tap and range changes',
         const esc = s => { const span = document.createElement('span'); span.textContent=s; return span.innerHTML; };
         window.MacroDeskFlows.mount(document.querySelector('main'), {active:()=>true,esc});
       }, fixture());
+      assert.ok(await p.locator('.eqf-coverage').isVisible());
+      assert.match(await p.locator('.eqf-coverage').innerText(),/5.00%/);
       await p.locator('[data-weeks="6M"]').tap();
       assert.equal(await p.locator('rect').count(),26);
       const plot = p.locator('[role=slider]');
@@ -143,4 +147,57 @@ test('A68 Chromium at 390 × 844 in light and dark, with tap and range changes',
       await p.close();
     }
   } finally { await browser.close(); }
+});
+
+test('A68 coverage is adjacent to unscaled flow, reconciles origin and hedge amounts, and dates the sample', async () => {
+  const {el,mount} = page(fixture());
+  await mount();
+  const coverage = el.querySelector('.eqf-main + .eqf-coverage');
+  assert.match(coverage.textContent,/Covers \$80\.0bn · 5\.00% of Nomura’s ~\$1\.6trn/);
+  assert.match(coverage.textContent,/Japan \$15\.0bn · Europe \$65\.0bn · 5\.0% hedged/);
+  assert.match(coverage.textContent,/14 Dec 2026 · \$76\.0bn unhedged · No rescaling/);
+  assert.match(el.querySelector('.eqf-main').textContent,/USD 1\.00bn/);
+  assert.match(el.textContent,/MUFG awaits its first runner check/);
+  assert.match(el.textContent,/Prospective capture has not started/);
+  assert.doesNotMatch(el.textContent,/prospective from/);
+  const d = fixture();
+  delete d.coverage;
+  const legacy = page(d);
+  await legacy.mount();
+  assert.match(legacy.el.textContent,/Fund coverage unavailable/);
+  assert.equal(legacy.el.querySelector('.eqf-coverage'),null);
+});
+
+test('A68 prospective dates refer to observed share classes and never double count a historical pilot', async () => {
+  const d = fixture();
+  const first = {start:'2026-12-11',last:'2026-12-11',active:false};
+  const pair = {...first,last:'2026-12-14',active:true};
+  Object.assign(d.coverage,{private_ready:true, mufg:{registered:9,failed:3,refused:true},
+    prospective:{IE00B6YX5C33:first, IE000XZSV718:pair, IE00B5BMR087:first, IE00B4L5Y983:pair}});
+  const {el,mount} = page(d);
+  await mount();
+  assert.match(el.textContent,/MUFG reported 6 of 9 histories/);
+  assert.match(el.textContent,/Access was refused/);
+  const list = [...el.querySelectorAll('.eqf-observations li')].map(li=>li.textContent);
+  assert.equal(list.length,4);
+  assert.match(list[0],/SPY5 · prospective from 11 Dec 2026 · latest 11 Dec 2026 · full issuer history retained, counted once/);
+  assert.match(list[1],/SPYL · prospective from 11 Dec 2026 · latest 14 Dec 2026 · full issuer history retained, counted once/);
+  assert.match(list[2],/CSPX · prospective from 11 Dec 2026 .*awaiting a second valuation/);
+  assert.match(list[3],/SWDA · prospective from 11 Dec 2026 .*multiple observations/);
+  assert.match(el.querySelector('.eqf-coverage').textContent,/Covers \$80\.0bn/);
+});
+
+test('A68 refuses malformed coverage, future or invented prospective dates and untrusted identifiers',async () => {
+  const start = {start:'2026-12-14',last:'2026-12-14',active:false};
+  for (const changes of [{Japan:100}, {hedged:0}, {pct:1}, {as_of:'2026-12-13'},
+    {private_ready:true, prospective:{IE00B6YX5C33:{...start,active:true}}},
+    {private_ready:true, prospective:{IE00B6YX5C33:{...start,last:'2026-12-15',active:true}}},
+    {private_ready:true, prospective:{'<img>':start}}]) {
+    const d = fixture();
+    Object.assign(d.coverage,changes);
+    const {el,mount} = page(d);
+    await mount();
+    assert.match(el.textContent,/Flow aggregates unavailable/);
+    assert.equal(el.querySelector('img,.eqf-chart'),null);
+  }
 });

@@ -70,3 +70,15 @@
   .eqf table { font-size: 12px }
   .eqf .eqf-key { gap: 6px }
 }
+.eqf .eqf-coverage {
+  margin-top: 9px; padding: 7px 10px; background: var(--accent-soft);
+  border-left: 3px solid var(--accent); border-radius: 4px;
+  font-size: 12px; line-height: 1.55; font-variant-numeric: tabular-nums;
+}
+.eqf .eqf-coverage b { color: var(--accent) }
+.eqf .eqf-observations { padding-left: 18px; margin: 5px 0; font-size: 12px; overflow-wrap: anywhere }
+.eqf .eqf-observations li + li { margin-top: 4px }
+@media(min-width: 900px) {
+  .eqf .eqf-coverage { display: flex; flex-wrap: wrap; gap: 0 5px; font-size: 13px }
+  .eqf .eqf-coverage div { border-left: 1px solid var(--accent); padding-left: 9px; margin-left: 4px }
+}
