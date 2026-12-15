@@ -3,7 +3,39 @@ import argparse
 import json
 from pathlib import Path
 
-from . import ta_sources, ta_summary, trendlabels as tl
+import pandas as pd
+
+from . import divergence, ratio_rows, state_context, ta_sources, ta_summary, trendlabels as tl
+
+
+def add_ratios(panel, *, read=ratio_rows._download):
+    """Compute once, before public_view removes the native rows."""
+    panel.ratios = ratio_rows.add_ratios(panel.labels, panel.frames, panel.classes, panel.as_of, read=read)
+    for symbol, info in panel.ratios.items():
+        if info["last_bar_date"]:
+            panel.origins[symbol] = "ratio" if symbol != "VIX" else "technicals"
+
+
+def add_drivers(panel, extra=None):
+    """The optional SOX series is transient and never enters the public universe."""
+    panel.drivers = extra if extra is not None else divergence.extra_driver_frames(panel.as_of, panel.frames)
+
+
+def add_context(panel, summary):
+    # Reuse the full unrounded states. A bp round trip of a yield can
+    # move a strict TL1 comparison across a band or a tercile boundary.
+    frames = panel.frames.copy()
+    for asset, bars in panel.native.items():
+        frame = pd.DataFrame(bars, columns=["date", "close", "high", "low"])
+        frame.index = pd.to_datetime(frame.pop("date"))
+        frames[asset] = frame.astype(float)
+    behind = {r["asset"]: r["sessions_behind"] for r in summary["rows"]}
+    data = state_context.build_context(frames, panel.classes, panel.as_of,
+                                       sessions_behind=behind, states=panel.states)
+    name = "ta_context.json"
+    panel.companions[name] = data
+    summary["context"] = dict(file=name, **{key: data[key] for key in
+                                             ("as_of", "definitions_sha256", "label", "verdict")})
 
 
 def publish_labels(out, labels):
@@ -17,6 +49,7 @@ def publish_labels(out, labels):
 
 def publish(out, panel):
     summary = ta_summary.build(panel)
+    add_context(panel, summary)
     digest = ta_summary.text(summary)
     ta_summary.write(out, panel, summary, digest)
     publish_labels(out, panel.labels)
@@ -41,9 +74,11 @@ def main():
         current = {r["asset"] for r in doc["rows"] if not r["stale"]}
         data = ta_sources.histories(args.root, as_of, current)
         panel = ta_summary.Panel.from_inputs(doc, bars, data, inputs)
+        add_ratios(panel)
+        add_drivers(panel)
         publish(args.out, panel)
     except Exception as exc:  # never withhold TL1 (live rules read labels.json) for a summary fault
-        for name in ("ta_summary.json", "ta_summary.txt"):
+        for name in ("ta_summary.json", "ta_summary.txt", "ta_context.json"):
             (args.out / name).unlink(missing_ok=True)
         publish_labels(args.out, doc)
         print("TA summary skipped:", type(exc).__name__)  # type only: messages may carry values

@@ -99,7 +99,7 @@ ASSETS = [
     dict(id="CSI300", cls="equities", src="csi300", sym="510300.SS", dp=2, tz="Asia/Shanghai", close="15:00",
          up="index up"),
 ]
-BAND = {"fx": 0.5, "equities": 0.25, "rates": 0.25, "commodities": 0.25}
+BAND = {"fx": 0.5, "equities": 0.25, "rates": 0.25, "commodities": 0.25, "ratio": 0.25}
 
 
 # ---------------------------------------------------------------- calendars

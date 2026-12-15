@@ -225,6 +225,14 @@ def test_labels_and_text(tmp_path):
     data = json.loads((tmp_path/"ta_summary.json").read_text())
     row = next(r for r in data["rows"] if r["asset"] == "EURUSD")
     assert row["status"] == "fresh" and row["confluence"]["matched"] and "ATR" in row["line"]
+    assert data["breadth"]["g10_fx"]["as_of"] == row["as_of"]
+    assert data["strength"]["USD"]["windows"]["5"]["n"] == 1
+    assert "proxy" in data["flip_note"] and row["flips"]["proxy"] == "price_only"
+    for side in ("up", "down"):
+        ladder = row["flips"][side]
+        assert row["flips"]["nearest_"+side] == (ladder[0] if ladder else None)
+        assert all(k["cumulative"] == sum(len(v["models"]) for v in ladder[:i+1])
+                   for i, k in enumerate(ladder))
     assert row["ages"]["short"]["days"] == label["short_days"]
     for key in ("primary", "short", "momentum", "mom_state", "read"):
         assert row[key] == label[key] and row["ages"][key]["days"] > 0
@@ -261,3 +269,28 @@ def test_stale_nulls_duplicates_and_clock(tmp_path):
     data.update(rows=[dict(r, asset="S"+str(i)) for i in range(150)], as_of=r["as_of"])
     txt = ta.text(data, "events\n" * 300)
     assert len(txt.encode()) < ta.LIMIT and all("\nS"+str(i)+" " in txt for i in range(150))
+
+
+def test_change_prefix_and_market_coverage_under_digest_pressure():
+    from scripts.trendlabels.changes import changes_text
+    p = panel()
+    summary = ta.build(p)
+    r, = summary["rows"]
+    summary["rows"] = [dict(r, asset="S"+str(i)) for i in range(150)]
+    summary["n_rows"] = len(summary["rows"])
+    events = [dict(rank=i+1, as_of=r["as_of"], last_bar_date=r["last_bar_date"],
+                   sessions_behind=0, asset=summary["rows"][i % 150]["asset"], cls=r["cls"],
+                   kind="extension", measure="20", line=f"MA20 extension, test {i}") for i in range(300)]
+    for n in (0, 5, len(events)):
+        summary["changes"] = events[:n]
+        txt = ta.text(summary)
+        lines = txt.splitlines()
+        assert len(txt.encode()) < ta.LIMIT
+        table = next(i for i, s in enumerate(lines) if s.startswith("Asset YYMMDD"))
+        assert [s.split()[0] for s in lines[table+1:]] == [r["asset"] for r in summary["rows"]]
+        assert lines[2:table] == changes_text(events[:n], 10**6).splitlines()[1:table-1]
+        assert lines[1].startswith("Changes " + (f"{table-2}/{n} " if n else "0"))
+        if n > 5:
+            assert 0 < table-2 < n
+        else:
+            assert table-2 == n
