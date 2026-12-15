@@ -171,3 +171,47 @@ def test_future_duplicate_reversed_dates_and_invalid_rows_fail_closed():
         sc.build_context({"other": f}, **kwargs)
     with pytest.raises(ValueError, match="timezone"):
         sc.build_context({"A": f}, kwargs["classes"], f.index[-1].isoformat())
+
+
+def test_full_release_reuses_native_yield_and_writes_only_the_grid(tmp_path):
+    from scripts.trendlabels import desk, ta_metrics as m, ta_summary as ta
+
+    name = "UST10Y"
+    frame = walk(840, close_only=True)
+    frame["close"] = (frame.close - frame.close.min() + 1) / 7
+    frame["low"] = frame["high"] = np.nan
+    bars = m.tl_bars(frame)
+    stamp = (frame.index[-1] + pd.Timedelta(hours=23)).tz_localize("UTC")
+    spec = next(a for a in tl.ASSETS if a["id"] == name)
+    row = tl.make_row(spec, bars, "synthetic", None, stamp)
+    labels = dict(rows=[row], generated_utc=stamp.isoformat(), run_date=stamp.date().isoformat(),
+                  version=tl.VERSION, n_rows=1, n_assets=1, n_stale=0, errors={}, reversals=[])
+    p = ta.Panel(labels, {name: 100 * frame}, {name: "rates"}, {name: "tl1"}, {}, native={name: bars})
+    desk.publish(tmp_path, p)
+    doc = json.loads((tmp_path / "ta_summary.json").read_text())
+    payload = json.loads((tmp_path / doc["context"]["file"]).read_text())
+    ta.guard(payload)
+    assert payload["as_of"] == doc["as_of"]
+    assert payload["definitions_sha256"] == doc["context"]["definitions_sha256"] == sc.DEFINITIONS_SHA256
+    actual, = payload["rows"]
+    assert actual["last_bar_date"] == row["last_date"] and actual["short"] == p.states[name][-1]["short"]
+    assert len(actual["cells"]) == len(payload["pools"][actual["pool_key"]]["cells"]) == 12
+    assert actual["cells"] == payload["pools"][actual["pool_key"]]["cells"]
+    assert (p.frames[name].close == frame.close * 100).all()
+
+
+def test_context_rejects_early_fx_and_malformed_native_state():
+    frame = walk()
+    start = frame.index[-1].tz_localize(tl.NY)
+    args = {"frames": {"EURUSD": frame}, "classes": {"EURUSD": "g10_fx"}}
+    with pytest.raises(ValueError, match="unfinished FX roll"):
+        sc.build_context(**args, as_of=start.replace(hour=16, minute=59).isoformat())
+    kwargs = {**args, "as_of": start.replace(hour=17).isoformat()}
+    history, _ = tl.compute(dict(id="EURUSD", cls="fx"), [
+        (d.date(), c, h, l) for d, c, h, l in frame[["close", "high", "low"]].itertuples(name=None)])
+    history[-1]["ma20"] = np.nan
+    with pytest.raises(ValueError, match="TL1 rows"):
+        sc.build_context(**kwargs, states={"EURUSD": history})
+    frame.iloc[-1, frame.columns.get_loc("high")] = frame.close.iloc[-1] - .1
+    with pytest.raises(ValueError, match="outside extremes"):
+        sc.build_context(**kwargs)

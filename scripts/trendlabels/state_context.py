@@ -51,6 +51,8 @@ def _states(asset, cls, frame, cached):
         raise ValueError(f"{asset}: non-finite bar")
     if (low > high).any():
         raise ValueError(f"{asset}: reversed extremes")
+    if (high < c).any() or (low > c).any():
+        raise ValueError(f"{asset}: close outside extremes")
     dates = frame.index.date
     if cached is None:
         fx = cls == "fx" or cls.endswith("_fx") or asset == "DXY"
@@ -73,7 +75,7 @@ def _states(asset, cls, frame, cached):
             extension[i] = (c[i] - sum(c[i-19:i+1].tolist()) / 20) / atr[i]
     for i, row in enumerate(cached, 34):
         if (row["date"] != dates[i] or row["level"] != c[i] or row["short"] not in (-1, 1)
-                or not np.isfinite(row["atr"]) or row["atr"] < 0):
+                or not np.isfinite(row["atr"]) or row["atr"] < 0 or not np.isfinite(row["ma20"])):
             raise ValueError(f"{asset}: TL1 rows do not match supplied sessions")
         short[i], atr[i] = row["short"], row["atr"]
         if atr[i] > 0:
@@ -180,6 +182,8 @@ def build_context(frames, classes, as_of, *, sessions_behind=None, states=None):
     if now.tzinfo is None:
         raise ValueError("as_of must have a timezone")
     today = now.astimezone(dt.UTC).date()
+    ny = now.astimezone(tl.NY)
+    fx_cutoff = ny.date() - dt.timedelta(days=int(ny.hour < 17))
     if set(frames) - set(classes):
         raise ValueError("Missing context class")
     rows, pools = [], {}
@@ -199,6 +203,8 @@ def build_context(frames, classes, as_of, *, sessions_behind=None, states=None):
                         or not idx.is_unique or not idx.is_monotonic_increasing or not idx.equals(idx.normalize())
                         or idx[-1].date() > today):
                     raise ValueError(f"{asset}: invalid completed session index")
+                if (cls == "fx" or cls.endswith("_fx") or asset == "DXY") and idx[-1].date() > fx_cutoff:
+                    raise ValueError(f"{asset}: unfinished FX roll")
                 last = idx[-1].date().isoformat()
                 cutoff = int(np.datetime64(last, "D").astype(np.int64))
                 pool_key = f"{cls}@{last}"

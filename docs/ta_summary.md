@@ -88,3 +88,12 @@ Each FX pair, DXY, equity or eligible volatility index carries `divergence`, wit
 - `z` centers the residual on `mean_pct` and divides by `sigma_pct`, its own sample standard deviation over the 504 target sessions through the window's start. Each historical move has its own pre-window fit. The 5-session historical observations overlap each other, never the measured move. A flag needs at least 60 usable observations (`n`), positive dispersion and unrounded |z| > 2. Missing, stale or incomplete dates cannot generate flags. The aggregate flag is true for either extreme and false for two non-extremes. It is null otherwise. The separate laggard scan compares with peers and retains its existing rules.
 
 An earlier final hourly FX observation (`thin_close`) or a mismatch between the model and summary session (`clock_mismatch`) suppresses both horizons. VIX is a percentile-only ratio row and may serve as a factor. It has no residual target. The existing peer flag stays separate.
+
+### State context
+
+**CONTEXT ONLY · A58/C01 found no tradable edge.** `context` points to `ta_context.json` in the same release. Join on `as_of`, `asset` and `last_bar_date`, then use `pool_key` for the class at the same cutoff. The protocol and SHA-256 receipt are in `research/c05/definitions.md` and `definitions.sha256.json`. A different hash invalidates the comparison.
+
+- Both scopes contain the complete grid in fixed order. Each row marks its current TL1 short sign and its extension tercile versus the preceding 1,260 observed sessions (at least 252 valid). For each sign and tercile, the next 5 and 20 sessions are measured in units of the starting ATR20. A hit follows the starting short trend. Flat moves miss.
+- `n` counts non-overlapping start dates. `n_moves` includes simultaneous moves. In a class each date has equal weight split across instruments, and the next eligible date is no earlier than the last ending date of that cluster. The class includes the asset.
+- Below 40 dates the cell says **too few** and omits estimates. Otherwise `p25_atr`, `median_atr`, `p75_atr` and `hit_pct` are accompanied by `median_ci90_atr` and `hit_ci90_pct`, the central 90% of 1,000 seeded circular moving-block bootstrap estimates (five dates per block).
+- Every cell includes the same context label and verdict, even if suppressed. The sample uses today's membership, source vintages and unadjusted rolls. Dependence may exceed five start dates. Comparisons across cells are dependent. No cell is selected or sorted by its outcome.
