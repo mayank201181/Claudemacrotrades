@@ -1,7 +1,5 @@
-/* Macro Desk — Trend tab. Reads public.dash_trend: the latest (or a chosen) run of the Trend
-   Monitor (monitor-v2, TM1) that the dash-trend edge function computes each morning — the state
-   board per class, the day's events and the FX barrier board. Every number is the stored run's own;
-   this page only formats it, with the report's number formats (round half away from zero).
+/* Macro Desk — Trend tab. Match the public TA summary to its TL1 release.
+   The dated run selector still controls the independent stored TM1 board.
    app.js calls MacroDeskTrend.render(el, deps). */
 (() => {
   const CLASSES = ['fx', 'rates', 'commodities', 'equities'];
