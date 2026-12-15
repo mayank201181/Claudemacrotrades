@@ -303,7 +303,7 @@ def render(x,y,info,out):
                 if not r.source_plot:
                     y.at[r.Index,'source_plot']=PAGE+'#'+key
             page=chartbook.page(key,g.name.iloc[0],
-                f'SPX at the selected dates. Each past path continues for {h} sessions.', 'SPX price change (%)',today,
+                f'Each SPX path starts 60 sessions before the match. History continues {h} sessions.', 'SPX price change (%)',today,
                 lines,category='Scenario set · '+lens,clock='Months from comparison' if elapsed else 'US sessions from comparison',
                 description=' · '.join(f'#{r.rank} {r.match} {fmt(r.final)}' for r in chunk.itertuples()),
                 foot='The black path ends at the current close. Forward changes use US index closes and can differ from the original market.')

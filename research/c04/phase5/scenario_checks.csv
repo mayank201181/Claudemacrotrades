@@ -1,0 +1,62 @@
+check,status,detail
+Input close integrity and public cutoff,PASS,3 checks.
+NYSE session calendar,PASS,"9 checks. 31 forward closes, 12 through first month-end."
+"Current volatility, prior changes, drawdown",PASS,5 checks.
+Unique source keys,PASS,822 checks.
+Wide private and public dates,PASS,7 checks.
+Wide source clocks,PASS,35 checks.
+Macro reference month,PASS,55 checks.
+Policy and event clocks,PASS,138 checks.
+Published row counts,PASS,2 checks.
+No double-counted or stray source keys,PASS,822 checks.
+"Source rank, date and matching clock",PASS,3593 checks.
+Source plot path and anchor,PASS,822 checks.
+Complete source universe including exclusions,PASS,1 checks. 822 sources across 62 lenses.
+Plotted match in phase1/atlas.html,PASS,65 checks.
+Plotted match in phase1/wide/paths_G_N.html,PASS,5 checks.
+Plotted match in phase1/wide/paths_O_T.html,PASS,10 checks.
+Plotted match in phase1/wide/paths_A_F.html,PASS,5 checks.
+Plotted match in phase1/wide/paths_U_Z.html,PASS,15 checks.
+Credit paths expose only the SPX leg,PASS,10 checks.
+Plotted match in phase2/history_paths.html,PASS,20 checks.
+Plotted match in phase3/macro_paths.html,PASS,55 checks.
+Plotted match in phase4/event_paths.html,PASS,138 checks.
+Plotted match in phase4/boom_sessions.html,PASS,5 checks.
+Plotted match in phase4/boom_stage.html,PASS,7 checks.
+Plotted match in phase5/seasonal.html,PASS,23 checks.
+Plotted match in phase1/divergence_paths.html,PASS,166 checks.
+Plotted match in phase5/scenarios.html,PASS,308 checks.
+SPX anchor and terminal dates,PASS,3212 checks.
+"Trailing changes, screens and volatility",PASS,5621 checks.
+Returns across all segments,PASS,8030 checks.
+Excursions and dates of extremes,PASS,4818 checks.
+Realized categories and secondary threshold,PASS,2409 checks.
+Precedence and non-overlap with current path,PASS,803 checks.
+All and only eligible continuations,PASS,"1 checks. 803 rows, 619 distinct anchor sessions."
+Excluded rows and reasons,PASS,1 checks. 19 excluded across 3 reasons.
+Core and additional lens order,PASS,1 checks. Re-selection shares 16 dates. Core and extended results are dependent.
+Conditional screens spaced 60 sessions,PASS,"3 checks. Other raw collections can overlap. Adjacent pairs less than 31 apart {'DIVERGE': 95, 'ECB_CUT': 1, 'NIGHT': 10, 'TARIFF': 1}."
+CORE rank priority and rejection reason,PASS,803 checks.
+CORE separated terminal windows,PASS,"1 checks. 22 dates, minimum 68 sessions apart. 13 with both trailing moves negative."
+EXTENDED rank priority and rejection reason,PASS,803 checks.
+EXTENDED separated terminal windows,PASS,"1 checks. 75 dates, minimum 61 sessions apart. 37 with both trailing moves negative."
+Lens and combined summary coverage,PASS,1 checks.
+All summary counts and collection links,PASS,780 checks.
+All summary quantiles and extremes,PASS,650 checks.
+Mutually exclusive terminal categories,PASS,65 checks.
+Fixed horizon and actual calendar clock,PASS,92 checks. 18 of 23 seasonal end dates differ. Signs differ for 2 first-period and 3 total changes.
+Independent placement of joint severity screen,PASS,3 checks. 72 BOTH dates share 60 with spaced DROP and 31 with spaced SHOCK.
+Historical sample mix,PASS,"5 checks. Unique anchors before 1970-01-01 by group {'CORE': 1, 'EXTENDED': 14, 'BOTH': 36, 'DROP': 42, 'SHOCK': 71}."
+Longer exclusion reserve for severity screens,PASS,"1 checks. Before spacing, 0 raw or scaled hits in the extra 29 sessions reserved beyond the common horizon."
+Primary row figure and slot,PASS,1606 checks.
+All expected chart pages exactly once,PASS,1 checks.
+All expected chart lines exactly once,PASS,1 checks.
+Case plots only for retained core dates,PASS,803 checks.
+"Plot size, axis and units",PASS,208 checks.
+"Chartbook line dates, labels and zero",PASS,5900 checks.
+"Index dates, labels, clock and links",PASS,10620 checks.
+Lead-in and continuation lengths,PASS,1180 checks.
+Every plotted coordinate,PASS,"1180 checks. 102,112 points in 208 pages. Max axis and ordinate error 4.9153e-06 and 4.99997e-06. Figure rounding is five decimals."
+Realized category annotations,PASS,803 checks.
+All requested first pages and case images,PASS,1 checks.
+PNG file header,PASS,17 checks.
