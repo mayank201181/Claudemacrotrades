@@ -82,3 +82,13 @@ vol-adjusted path matching on 20/60/120/250-session windows over all start dates
 and DTW, top 5 distinct episodes with backdrop and next 5/10/20/60-session moves; a cross-asset basket match; today's
 equities-down/GBP-EUR-flat divergence page; overlay charts per asset; analogs_now.csv/.md; code/run_current.py for a
 weekly refresh. Only analogs the owner likes get backtested later, in a separate task.
+
+WIDENED 15 Dec 2026 08:12 SGT (owner, sent into the same chat): fully exhaustive perception scan in five phases, each
+committed in its own subfolder: (1) per-asset chart matches widened to all markets with clean daily history and windows
+from 5 sessions to 3 years; (2) 100+ years where data exist (Shiller, NBER Macrohistory, JST, FRED, BoE millennium;
+staged on branch codex-inputs history/); (3) macro-state analogs vs every month in history; (4) capex/boom-cycle analogs
+(railways, 1920s electrification/autos/radio, telecom/dot-com, shale, China infrastructure) plus policy and political
+event time; (5) synthesis.md: risk assets into January 2027, continued selloff vs much worse vs stabilise/rebound, which
+analogs point where, what to watch, and today's desk state (trend, momentum, positioning, flows, seasonals, vol,
+correlations, dollar drivers, credit and funding) read against the episodes. Budget: about three days of usage, 120
+agents, Persistent; cloud session ends 07:53 SGT 16 Dec.
