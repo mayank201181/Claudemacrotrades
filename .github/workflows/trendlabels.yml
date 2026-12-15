@@ -62,7 +62,11 @@ jobs:
           archive="$RUNNER_TEMP/technicals-vault/history.aes"
           mkdir -p "$RUNNER_TEMP/ta-history"
           if test -s "$archive" && test -n "$HYBRID_CACHE_KEY"; then
-            python -m hybrid.cache_vault unseal --cache "$RUNNER_TEMP/ta-history" --archive "$archive"
+            # Optional cache: a failed unseal (e.g. after a key rotation) must never block labels.json.
+            if ! python -m hybrid.cache_vault unseal --cache "$RUNNER_TEMP/ta-history" --archive "$archive" 2>/dev/null; then
+              echo "::warning::Technicals history cache could not be unsealed; building from live sources"
+              rm -rf "$RUNNER_TEMP/ta-history" && mkdir -p "$RUNNER_TEMP/ta-history"
+            fi
           fi
       - name: Build labels.json (labels, dates and unit-free ratios only; no price levels)
         run: |
