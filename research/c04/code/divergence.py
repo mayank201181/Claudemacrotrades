@@ -81,15 +81,15 @@ def _cfd(raw, cutoff, fetch):
 def _valid(df, yahoo_es=False):
     df = df[~df.index.duplicated(keep="last")].sort_index()
     use = ((df.index.minute == 0) & (df.index.second == 0) &
-           df[feeds.OHLC].gt(0).all(axis=1) &
+           np.isfinite(df[feeds.OHLC]).all(axis=1) & df[feeds.OHLC].gt(0).all(axis=1) &
            (df.high >= df[["open", "close"]].max(axis=1)) &
            (df.low <= df[["open", "close"]].min(axis=1)))
     # Yahoo reports zero ES volume on most 18:00 candles despite valid
     # open, range and close. Retain a real range there, never a flat placeholder.
     if yahoo_es:
-        use &= (df.volume.gt(0) | df.high.gt(df.low))
+        use &= np.isfinite(df.volume) & (df.volume.gt(0) | (df.volume.eq(0) & df.high.gt(df.low)))
     elif "volume" in df:
-        use &= df.volume.gt(0)
+        use &= np.isfinite(df.volume) & df.volume.gt(0)
     return df.loc[use, ["open", "close"]]
 
 
@@ -209,8 +209,13 @@ def _repair(y, reference, fx, specific, daytime):
                                abs(q.at[day, "CFD_pct"] - w.at[day, "ES_pct"]) <= .45):
             q.loc[day, ["ES_pct","ES"]] = w.loc[day, ["ES_pct","ES"]]
             q.loc[day, "source"] = name
-    q["roll_seen"] = expiry & ((q.ES/q.CFD).pct_change(fill_method=None).abs().gt(.0045)
-                              | q.CFD.isna() | q.ES.isna() | q.ES.shift().isna())
+    # When the control is missing on the roll date neither edge is
+    # comparable. A repaired observation might be followed by another
+    # delivery, even on the first day after the quarterly screen ends.
+    missing=q.CFD.isna() | q.ES.isna()
+    q["roll_seen"] = (expiry & ((q.ES/q.CFD).pct_change(fill_method=None).abs().gt(.0045)
+                              | missing | q.CFD.shift().isna() | q.ES.shift().isna())
+                      | (expiry & missing).shift(fill_value=False))
     return q
 
 
@@ -284,9 +289,9 @@ def _coverage(raw,folder,target,manifest,cutoff,receipts):
     rows = []
     for k in LABELS:
         data = manifest.get(k)
-        last = data["last"] if data else ""
-        first = data["first"] if data else ""
         n = data["rows"] if data else 0
+        last = data["last"] if n else ""
+        first = data["first"] if n else ""
         n_valid = data["eligible"] if data else 0
         stale = (_expiry_date(cutoff,k) - pd.Timestamp(last)).days if last else None
         state = "unavailable" if stale is None else ("stale" if stale > 0 else "fresh")
@@ -468,7 +473,9 @@ def render(target: Path, output: Path, cutoff: pd.Timestamp):
     if "futures" not in clocks:
         lines += ["Synchronized ES hours are unavailable. Only the individually identified comparisons below are available.", ""]
     elif today.equity_source != TICKER:
-        if pd.notna(today.equity_pct):
+        if pd.notna(today.equity_pct) and pd.isna(today.same_clock_cfd_pct):
+            lines += [f"The CFD comparison was unavailable, so the table uses {today.equity_source} for the entire night.", ""]
+        elif pd.notna(today.equity_pct):
             lines += [f"Yahoo’s ES front series moved {_fmt(today.vendor_front_pct)}% across a likely contract switch. The table uses {today.equity_source} for the entire night. The same-clock CFD moved {_fmt(today.same_clock_cfd_pct)}%.", ""]
         else:
             lines += ["A suspected contract change made the latest ES move unusable. No CFD return replaces it.", ""]

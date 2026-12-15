@@ -8,7 +8,7 @@
 
 Public snapshot at 14 Dec 2026, 23:53 UTC. No backtest or forecast probabilities. [All dated scenarios](scenarios.html) · [Monthly evidence](monthly_evidence.md) · [Desk indicators](desk_balance.md) · [Cross-market atlas](companions.md)
 
-**Through 31 Dec 2026 vs January itself.** On [actual calendar anniversaries](seasonal.html#SPX_both_2021_2013) with both trailing declines, 17/23 rose to the first month-end (median +1.37%). In January alone 10/23 rose (median −1.00%). The full span gave 14/23 and +0.41%. Only 2 anniversaries matched both raw loss sizes. A favourable calendar into month-end offers little assurance about the following month. [Seasonal detail](seasonal.md).
+**Through 31 Dec 2026 vs January itself.** On [actual calendar anniversaries](seasonal.html#SPX_both_2021_2013) with both trailing declines, 17/23 rose to the first month-end (median +1.37%). In January alone 10/23 rose (median −1.00%). The full span gave 14/23 and +0.41%. Both raw loss sizes were matched on 2 anniversaries. The first and second periods can differ. [Seasonal detail](seasonal.md).
 
 ## Three ways the path could develop
 
@@ -39,7 +39,7 @@ Medians in percent from the comparison close. The last column is the median lowe
 |Both from 02 Jan 1990|24|12|9|3|+1.10%|+0.15%|−5.25%|
 |Both · last 20 years|16|8|6|2|+1.81%|+0.15%|−4.42%|
 
-Only 1 of 22 reference dates satisfied both the raw and volatility-adjusted loss requirements. The 31 Dec column applies 12 historical sessions. The 31-session endpoint corresponds to 29 Jan 2027. [All family counts, calendar sensitivity, exclusions and dated charts](daily_evidence.md).
+Of 22 reference dates, 1 satisfied both the raw and volatility-adjusted loss requirements. The 31 Dec column applies 12 historical sessions. The 31-session endpoint corresponds to 29 Jan 2027. [All family counts, calendar sensitivity, exclusions and dated charts](daily_evidence.md).
 
 ![The first five by distance](cases/All.png)
 
@@ -47,7 +47,7 @@ The chart orders the last 20 sessions within this sample by volatility-adjusted 
 
 ## Two paths from 2002
 
-The first five by distance include [24 Jun 2002](case_paths.html#All-1) and [24 Sep 2002](case_paths.html#All-1). The two paths reached opposite outcomes. The table separates readings available at the comparison date from changes over the next five sessions.
+I chose [24 Jun 2002](case_paths.html#All-1) and [24 Sep 2002](case_paths.html#All-1) from the first five by distance because they came from the same year and finished at opposite extremes. The first table uses the [diagnostic publication rules](diagnostics.md), including revised monthly credit data. The second shows what changed over the next five sessions.
 
 |At the match|Today|24 Jun 2002|24 Sep 2002|
 |---|---:|---:|---:|
@@ -64,7 +64,7 @@ The first five by distance include [24 Jun 2002](case_paths.html#All-1) and [24 
 |SOX relative to SPX|[−4.73%](diagnostic_paths.html#sox-Worse-2)|[+0.79%](diagnostic_paths.html#sox-Rebound-14)|
 |DXY|[−1.57%](diagnostic_paths.html#usd-Worse-2)|[−0.42%](diagnostic_paths.html#usd-Rebound-14)|
 
-By session 31, SPX was −11.68% and +12.75% respectively. The stronger ending still traded −5.19% below the match at one point.
+By session 31, SPX was −11.68% and +12.75% respectively. The path that rebounded still closed 5.19% below its match at one point.
 
 ## What would change the reading
 
@@ -79,7 +79,7 @@ By session 31, SPX was −11.68% and +12.75% respectively. The stronger ending s
 - **Tape.** SPX is Down M0 on the A58 reconstruction. 0 of nine equity indexes are above SMA5. Among the 41 matching technical states in this sample, 22 ended flat or higher, 12 lower and 7 much lower. The public TL1 momentum turns are [separate](desk_state.md).
 - **Crowd and currency.** Leveraged funds’ weekly SPX and NDX net positions ranked at p96.1 and p94.8 as of 2026-12-08. That weakens a crowded-short story even when net contracts are negative. DXY moved +2.66% over 21 sessions, +3.02 pp beyond its earlier US two-year sensitivity.
 - **Stress.** VIX less VIX3M was −0.45 points on 2026-12-14. The three-month excess bond premium change was +15.2 bp through 2026-11-30. SOFR less IORB was −2.0 bp on 2026-12-11. Separate a wider corporate risk premium from a breakdown in overnight funding.
-- **Current resemblance.** Only inside the rebound group’s middle half, 20-day HYG/LQD, foreign US equity transactions. Only inside the negative group’s middle half, the dollar’s 21-session move, realised vol rank, the excess premium change, weekly Japan equity flows, the earlier CPI vintage, SPX–NDX correlation. These comparisons share dates and cannot be added up. [See flows, country releases, seasonals, correlations, positioning, drivers and funding with sample counts](desk_balance.md).
+- **Current resemblance.** Only the rebound group’s middle half contained today’s readings for 20-day HYG/LQD and foreign US equity transactions. Only the loss group’s middle half contained today’s readings for the dollar’s 21-session move, realised vol rank, the excess premium change, weekly Japan equity flows, the earlier CPI vintage and SPX–NDX correlation. These comparisons share dates and cannot be added up. [See flows, country releases, seasonals, correlations, positioning, drivers and funding with sample counts](desk_balance.md).
 
 **Overnight premise.** For the 2026-12-14 New York overnight window the aligned change was −0.10% in ES, −0.29% in GBPUSD and −0.28% in EURUSD. This did not meet the joint threshold. [Contract roll, US hours and all near misses](../phase1/divergence_now.md).
 
@@ -110,9 +110,9 @@ Historical SPX changes over **US sessions** below, regardless of which market se
 |[Tariff increases](scenarios.html#TARIFF-1)|4 / 1 / 0|−1.24%|+0.67%|+0.55%|
 
 - **Very long prices.** From the 12-month matches the median three-month change was +5.09% in Shiller prices, −2.47% in real prices and +1.10% in the Dow. Inflation adjustment changes the dates selected. [Pre-SPX and annual comparisons](monthly_evidence.md) stay on their own clocks.
-- **Macro.** The first two full-state matches, [31 Oct 2023](../phase3/macro_paths.html#FULL-SPX) and [28 Sep 2018](../phase3/macro_paths.html#FULL-SPX), gave +15.54% and −13.97% over three months on SPX. CAPE and earnings growth account for 81% of the first match’s squared distance. The analog is least informative where the investment story needs it most. [Feature gaps](../phase3/differences.csv).
-- **Investment.** The four buyers’ cash purchases rose from 61.4% to 90.9% of operating cash in the year to 2026-09-30. SBC reached 91.8% in 2000. The buyers still grew operating cash +26.10%. Their total purchases include non-AI spending. The telecom comparison is a downside warning from both [31 Mar 2000](../phase4/boom_paths.html#US_TELECOM-NDX-1) and [31 Oct 2000](../phase4/boom_stage.html#US_TELECOM) with three-month NDX changes of −14.42% and −21.00%. [Cash-flow overlays](../phase4/capex_charts.md).
-- **Event clocks.** The Fed and ECB rows count the original instrument changes. Read the [restart and corridor sensitivity](../phase4/event_cautions.md) before attributing the moves to policy. Repeat inaugural addresses include consecutive terms. Only [1 interrupted return](../phase4/event_paths.html#US-inauguration-return-interrupted_days-USH_DOW_D-1) has a railway-era Dow comparison. The tariff set has 3 non-overlapping continuations in 5 matches. Treat the political comparisons as narrative.
+- **Macro.** The first two full-state matches, [31 Oct 2023](../phase3/macro_paths.html#FULL-SPX) and [28 Sep 2018](../phase3/macro_paths.html#FULL-SPX), gave +15.54% and −13.97% over three months on SPX. CAPE and earnings growth account for 81% of the first match’s squared distance. The full state uses revised monthly valuation and earnings histories. The release-based comparison changes the economic information set. [Feature gaps](../phase3/differences.csv).
+- **Investment.** The four buyers’ cash purchases rose from 61.4% to 90.9% of operating cash in the year to 2026-09-30. SBC reached 91.8% for fiscal 2000. That full-year ratio is a retrospective comparison. The buyers still grew operating cash +26.10%. Their total purchases include non-AI spending. For telecoms, the published milestone [31 Mar 2000](../phase4/boom_paths.html#US_TELECOM-NDX-1) and the nearest price month [31 Oct 2000](../phase4/boom_stage.html#US_TELECOM) gave three-month NDX changes of −14.42% and −21.00%. These dates share the same boom. [Cash-flow overlays](../phase4/capex_charts.md).
+- **Event clocks.** The Fed and ECB rows count the original instrument changes. Read the [restart and corridor sensitivity](../phase4/event_cautions.md) before attributing the moves to policy. Repeat inaugural addresses include consecutive terms. Only [1 interrupted return](../phase4/event_paths.html#US-inauguration-return-interrupted_days-USH_DOW_D-1) has a railway-era Dow comparison. The 5 tariff matches include 3 non-overlapping 60-session continuations. On the 31-session SPX clock, 4 of 5 fit without overlap. Treat the political comparisons as narrative.
 
 ## If SPX follows one of these paths
 

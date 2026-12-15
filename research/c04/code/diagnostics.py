@@ -622,7 +622,9 @@ def dd(v):
 
 
 def keyset(groups):
-    return 'BOTH' if 'BOTH' in groups else ('EXTENDED_WEAK' if 'EXTENDED_WEAK' in groups else 'EXTENDED')
+    # No loss comparison on a rising tape. Keep the same group as the
+    # companion markets, with a distinct set for the wider sensitivity.
+    return 'BOTH' if 'BOTH' in groups else 'CORE'
 
 
 def short_state(p):
@@ -635,7 +637,7 @@ def short_state(p):
 
 def overview(out,p,groups,cx,states,clock):
     key=keyset(groups)
-    focus={'BOTH':'both loss cutoffs','EXTENDED_WEAK':'the two-loss subset','EXTENDED':'the wider comparison'}[key]
+    focus={'BOTH':'both loss cutoffs','CORE':'the five reference comparisons'}[key]
     a=cx[cx['sample']==key].set_index('metric')
     b=cx[cx['sample']=='EXTENDED'].set_index('metric')
     st=short_state(p)

@@ -420,7 +420,7 @@ def notes(src, info, dates, backfill, change, receipt):
         "Early partial windows carry their counts and a false `full_3y` flag.",
         "",
         "## When positions were knowable", "",
-        f"- Join backward on `known_utc`. The routine clock follows the [desk calculation](../../../cftc_live/build.py) "
+        f"- Join backward on `known_utc`. The routine clock follows the [desk calculation](https://github.com/mayank201181/Claudemacrotrades/blob/54d4739b5406689566a13c9ce4058c8af0eb1d0b/cftc_live/build.py) "
         f"at {clock} UTC on Friday, at least three federal business days after the position date. "
         f"This is conservative during daylight time. The [agency schedule]({SCHEDULE}) uses 15:30 Eastern. "
         "A federal holiday can shift the routine estimate.",

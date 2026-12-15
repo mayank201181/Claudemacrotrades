@@ -4,7 +4,8 @@ build(output) reads the published issuer, cycle and market evidence under
 output/phase4. Extra SEC and BEA table observations are embedded as compact
 fact receipts below. To verify them against original archived public text,
 use --verify-raw PATH where PATH contains capex_supp/ and ai_spend/index/.
-No quotes, order assumptions or forecast outcomes enter these calculations.
+Statement-date values use public fund holdings. No order assumptions or
+forecast outcomes enter these calculations.
 """
 from __future__ import annotations
 
@@ -621,7 +622,8 @@ def data(root):
                                       ("intensity", "cash_capex", "sales"),
                                       ("cover", "operating_cash", "cash_capex"),
                                       ("earnings", "net_income", "sales"),
-                                      ("borrow", "net_borrowing", "sales")):
+                                      ("borrow", "net_borrowing", "sales"),
+                                      ("debt_capex", "net_borrowing", "cash_capex")):
             if numerator in f:
                 # An operating cash deficit has no meaningful capex burden ratio.
                 pos = f[denom].where(f[denom].gt(0))
@@ -687,7 +689,141 @@ def data(root):
         dict(label="Seven stocks", start=historical.period+"-01-01", end=december(historical.period),
              value=given, reference=historical.source, urls=historical.url, note=historical.caveat.split(". ")[0]+"."),
     ]
+    extra_histories(root, frames, readme, paired)
     return frames, readme, paired, buyers
+
+
+def extra_histories(root, frames, notes, paired):
+    """Annual comparisons with genuine observations on both sides of each old match."""
+    evidence = pd.read_csv(root / "boom_evidence.csv")
+    markers = pd.read_csv(root / "boom_anchors.csv").set_index("marker_id")
+    sources = pd.read_csv(root / "ai_inputs/ai_public_sources.csv").set_index("source")
+
+    def annual(metric, unit, marker):
+        rows = evidence.loc[evidence.metric == metric].sort_values("period")
+        require(rows.period.str.fullmatch(r"\d{4}").all() and rows.unit.eq(unit).all()
+                and rows.qualifier.eq("=").all() and rows.value.notna().all(), metric + " annual basis")
+        out = []
+        for r in rows.fillna("").itertuples():
+            out.append(dict(end=december(r.period), observed=float(r.value),
+                            reference=combine(r.source_id, r.related_id, marker),
+                            urls=combine(r.url, r.related_url, markers.at[marker, "url"])))
+        x = pd.DataFrame(out).set_index("end")
+        require(x.index.is_unique and len(x) >= 3, metric + " annual rows")
+        return x
+
+    # Select documented historical years before looking at the series. China's
+    # programme announcement was late in its calendar year. The following year
+    # is both its first full year and the dated funding breakdown in the record.
+    china = "CN_INFRA_budget"
+    plan = pd.Timestamp(markers.at["CN_INFRA_plan", "period"])
+    cn = int(markers.at[china, "period"][:4])
+    require(cn == plan.year + 1, "First complete calendar year after stimulus")
+    for name, key, metric, unit in (
+        ("RCA", "US_RADIO_price", "RCA profit before preferred distributions", "USD m"),
+        ("China Railway", china, "China Railway Group attributable profit", "CNY m"),
+    ):
+        f = annual(metric, unit, key).rename(columns={"observed": "reported_profit"})
+        f["match"] = december(markers.at[key, "period"][:4])
+        f["profit_unit"] = unit
+        frames[name] = f
+    notes["RCA"] = ("Match is the year of the share-price acceleration. Profit before preferred distributions, "
+                    "initially transfer to surplus and then reported income or loss. Victor changed the perimeter.")
+    notes["China Railway"] = ("Profit attributable to shareholders, IFRS comparative table in the later filing. "
+                              "First complete year after the stimulus announcement. The group builds infrastructure.")
+    for name in ("NVIDIA", "Cisco", "RCA", "China Railway"):
+        f = frames[name]
+        if "reported_profit" not in f:
+            f["reported_profit"], f["profit_unit"] = f.net_income, "USD m"
+        base = f.at[f.match.iloc[0], "reported_profit"]
+        require(base > 0, name + " match profit")
+        f["profit_index"] = 100 * f.reported_profit / base
+
+    # Valuation at the statement period end, separate from today's quoted
+    # valuation. Share counts and earnings were reported after those dates.
+    weights = pd.read_csv(root / "ai_inputs/ai_fund_weights.csv")
+    shares = pd.read_csv(root / "ai_inputs/ai_share_counts.csv")
+    ttm = pd.read_csv(root / "ai_ttm.csv")
+    snapshots = weights.assign(per_share=weights.holding_usd / weights.held_shares)
+    prices = snapshots.pivot(index="opening_date", columns="security", values="per_share").sort_index()
+    require(set(prices.index) == set(ttm.end) == set(shares.period) and len(prices) == 2,
+            "Need both reporting dates for price and share count")
+    for firm in ai.FIRMS:
+        # Fund fair value per share and unadjusted closes are rounded differently.
+        observed = 100 * (prices[firm].iloc[-1] / prices[firm].iloc[0] - 1)
+        market = ttm.loc[ttm.ticker.eq(firm), "ttm_price_pct"].dropna().item()
+        near(observed, market, "Fund price change " + firm, .001)
+    rows = []
+    for day, marks in prices.iterrows():
+        report = weights[weights.opening_date == day]
+        fund = sources[sources.index.isin(["SPY", "SPY_END"]) & sources.period.eq(day)]
+        require(len(fund) == 1 and report.filed.eq(fund.filing_date.item()).all(), day + " SPY date")
+        units = shares.loc[shares.period.eq(day)].set_index("ticker")
+        require(set(units.index) == set(ai.FIRMS) and units.index.is_unique
+                and units.share_date.ge(day).all() and marks.gt(0).all(), "Share basis " + day)
+        # Unlisted classes take their firm's Class A mark. Value separately
+        # quoted Alphabet Class C at its own mark rather than double-counting.
+        value = sum((r.common_m-r.class_c_m) * marks[k] + r.class_c_m * marks.GOOG
+                    for k, r in units.iterrows())
+        base = frames["Four buyers"].loc[day]
+        require(base.net_income > 0, "Nonpositive earnings " + day)
+        rows.append(dict(end=day, match=prices.index[-1], report_pe=value/base.net_income,
+                         report_equity_usd_m=value, report_earnings_usd_m=base.net_income,
+                         share_counts_first=units.share_date.min(), share_counts_last=units.share_date.max(),
+                         fund_filed=fund.filing_date.item(), urls=combine(fund.url.item(), base.urls),
+                         reference=combine(fund.index[0], "ai_share_counts.csv", "ai_ttm.csv")))
+    frames["Buyer basket"] = pd.DataFrame(rows).set_index("end")
+    notes["Buyer basket"] = ("Retrospective September value per share from SPY annual reports, "
+                             "times later filing-cover share counts. Sum market values and divide by "
+                             "combined trailing net income. Both inputs became public later.")
+    f = annual("China Railway Group A share P/E", "x", china).rename(columns={"observed": "report_pe"})
+    f["match"] = december(cn)
+    frames["Railway A"] = f
+    notes["Railway A"] = ("China Railway Group A shares. Published December P/E, without substitution "
+                          "of the later IFRS earnings comparatives. Match is the first full programme year.")
+
+    # Match spending markers from the historical register, independently of
+    # the market-price dates. Observations use the original local GDP.
+    f = frames["Annual Current US"].copy()
+    f["share_gdp"] = f.processing
+    f["reference"] = combine("BEA", BEA["TC2"], "GDPA")
+    f["urls"] = combine(SUPPLEMENT["urls"][BEA["TC2"]+"_0"], SUPPLEMENT["urls"]["GDPA_0"])
+    frames["US info tech"] = f
+    notes["US info tech"] = ("US private domestic purchases of information processing equipment by all "
+                             "industries. Includes communications equipment and non-AI spending.")
+    for label, metric, marker, caveat in (
+        ("UK rail", "Rail investment / GDP", "UK_RAIL_spend",
+         "UK railway investment. Historical estimates cited by Campbell."),
+        ("US power", "Electric light and power gross expenditure / GDP", "US_POWER_AUTO_issue",
+         "US electric light and power gross expenditure. Match is the financing surge, after the equity break."),
+        ("US telecom", "Communication equipment investment / GDP", "US_TELECOM_spend",
+         "US private communications equipment purchases, a subset of the broader current category."),
+        ("US oil & gas", "Petroleum and gas exploration, shafts and wells / GDP", "US_SHALE_spend",
+         "US petroleum and gas exploration, shafts and wells including conventional production."),
+    ):
+        f = annual(metric, "%", marker).rename(columns={"observed": "share_gdp"})
+        f["match"] = december(markers.at[marker, "period"])
+        if label == "US telecom":
+            # Resolve rounded boom table values to the underlying annual
+            # BEA inputs already checked against every original observation.
+            full = frames["Annual Telecom US"].communication.reindex(f.index)
+            require(full.notna().all() and (f.share_gdp - full).abs().max() <= .00051,
+                    "US communications GDP shares")
+            f["share_gdp"] = full
+        frames[label], notes[label] = f, caveat
+
+    # Avoid confusing the contribution of a fixed initial portfolio with
+    # actual benchmark concentration. This group has just two dated weights.
+    require(set(weights.security) == set(ai.SECURITIES) - {"SPY"}, "Fund holdings cohort")
+    selected = weights.groupby("opening_date").weight_pct.sum().sort_index()
+    require(np.allclose(weights.weight_pct, 100*weights.holding_usd/weights.net_assets_usd,
+                        atol=1e-9, rtol=1e-10), "Reported holdings and NAV")
+    for label, date in (("opening_weight_pct", "start"), ("closing_weight_pct", "end")):
+        paired[0][label] = selected.at[paired[0][date]]
+    paired[0]["urls"] = combine(paired[0]["urls"], sources.at["SPY_END", "url"])
+    paired[0]["reference"] += ". SPY and SPY_END report the same six holdings at both endpoints."
+    paired[0]["note"] += (f" The five companies accounted for {selected.iloc[0]:.2f}% and "
+                          f"{selected.iloc[-1]:.2f}% of reported SPY assets at the two endpoints.")
 
 
 def native_curve(name, frame, metric, note):
@@ -719,7 +855,7 @@ def observations(frames, notes):
         "processing_quantity_index": (ANNUAL_REAL[1],), "communication_quantity_index": (ANNUAL_REAL[0],),
         "sales_real": ("GDPDEF",), "cash_capex_real": ("GDPDEF",),
     }
-    wide = {"sales_real", "cash_capex_real", "sales_index", "processing_quantity_index",
+    wide = {"profit_index", "sales_real", "cash_capex_real", "sales_index", "processing_quantity_index",
             "communication_quantity_index"}
 
     def center(name, measure):
@@ -744,6 +880,11 @@ def observations(frames, notes):
             codes = source_codes.get(metric, ())
             for t, (d, r) in enumerate(frame.iterrows()):
                 fields = {k: r[k] for k in MONEY if k in r}
+                if metric == "profit_index":
+                    fields.update(reported_profit=r.reported_profit, profit_unit=r.profit_unit)
+                if metric == "report_pe":
+                    fields.update({k: r[k] for k in ("report_equity_usd_m", "report_earnings_usd_m",
+                                  "share_counts_first", "share_counts_last", "fund_filed") if k in r})
                 if "deflator" in r and metric.endswith("_real"):
                     fields["gdpdef_four_quarter_mean"] = r.deflator
                 if metric.startswith(("processing", "communication")):
@@ -755,7 +896,7 @@ def observations(frames, notes):
                 records.append(dict(chart=key, title=title, entity=line["label"],
                     role="current" if not idx else "historical", date=d, match_date=r.match,
                     months_from_match=line["x"][t], series_first=line["start"], series_through=line["through"],
-                    frequency=frequency, measure=metric, unit="match = 100" if metric in wide else "%",
+                    frequency=frequency, measure=metric, unit="match = 100" if metric in wide else "x" if metric == "report_pe" else "%",
                     chart_unit=unit, value=r[metric], nominal_issuer_unit="USD m" if "sales" in r else "",
                     **fields, reference=combine(r.reference, *codes),
                     vintage=" ".join(f"{code} {vintages[code]}" for code in codes),
@@ -841,6 +982,24 @@ def observations(frames, notes):
             label + " in the US. Each annual series is rebased at its own match.",
             "BEA chain-type quantity indexes incorporate category-specific prices and quality adjustments. "
             "They measure domestic investment volume across all industries.", us)
+    add("debt_capex", "Borrowing relative to purchases", "debt_capex", buyers + ["Level 3"],
+        "Net borrowing / capex, %", "Debt raised less repayments compared with each company’s cash investment.",
+        "Cash is fungible. Borrowing may fund other uses. Negative readings show net repayments. "
+        "Level 3 also issued equity. Cash purchases exclude new noncash leases.", "Corporate funding")
+    add("supplier_income", "Profits through the build-out", "profit_index",
+        ["NVIDIA", "Cisco", "RCA", "China Railway"], "Reported profit • match = 100",
+        "Nominal earnings relative to each firm’s match. A crossing below zero marks an annual loss.",
+        "RCA uses period profit before preferred distributions. China Railway uses attributable profit. "
+        "US suppliers use net income. Accounting and ownership claims differ.", supply)
+    add("report_pe", "Earnings multiples at period end", "report_pe", ["Buyer basket", "Railway A"],
+        "Equity value / earnings, ×", "Four buyers in September against China Railway A shares in December.",
+        "The buyers use SPY marks and later share counts and profits. Railway uses reported year-end P/E. "
+        "Different industries and accounting. Both series are retrospective.", "Valuation")
+    add("sector_gdp", "Capital spending across sectors", "share_gdp",
+        ["US info tech", "UK rail", "US power", "US telecom", "US oil & gas"],
+        "Reported investment / domestic GDP, %", "Annual spending markers. US power aligns on its financing surge.",
+        "The current category is US information processing equipment, including telecom. Coverage differs by "
+        "country and industry. Each denominator is local GDP.", "Domestic investment")
     return pages, records
 
 
@@ -880,6 +1039,8 @@ def leadership(paired, folder, records):
                             match_date=b, months_from_match=0, series_first=a, series_through=b,
                             frequency="Annual snapshot", measure="benchmark_return_contribution",
                             unit="%", chart_unit="% of benchmark total return", value=value,
+                            opening_weight_pct=row.get("opening_weight_pct"),
+                            closing_weight_pct=row.get("closing_weight_pct"),
                             contribution_pp=row.get("numerator_pp"), index_return_pct=row.get("index_return_pct"),
                             reference=row["reference"], urls=row["urls"], note=row["note"],
                             figure="capex_facts.html#"+key, png="capex_charts/"+key+".png"))
@@ -887,10 +1048,11 @@ def leadership(paired, folder, records):
                           x=[0], y=[float(value)], dates=[b], note=row["note"], caption=text))
     line(f, .326)
     txt(f, .055, .28, "What differs", 13, INK, "bold")
-    txt(f, .055, .19, "The buyers are Amazon, Microsoft, Alphabet and Meta.\n"
-        "Both Alphabet share classes count. The fund estimate holds\n"
-        "opening weights fixed. The historical figure comes from\n"
-        "Sage Life’s fund manager and covers a different group.", 10.8, CALM, linespacing=1.53)
+    txt(f, .055, .19, "Amazon, Microsoft, Alphabet, Meta and NVIDIA together\n"
+        f"weighed {paired[0]['opening_weight_pct']:.2f}% of SPY at the start and "
+        f"{paired[0]['closing_weight_pct']:.2f}% at the end. Both\n"
+        "Alphabet share classes count. The attribution holds initial\n"
+        "weights fixed. The older report covers a different group.", 10.8, CALM, linespacing=1.53)
     line(f, .089)
     txt(f, .055, .048, "No paired subsequent periods. Each grey bar totals 100%.", 10.55, INK, "bold")
     f.savefig(image, dpi=150, metadata={"Software": "C04 · Matplotlib"})
@@ -1092,6 +1254,14 @@ def narrative(frames, buyers, pages, paired):
         "",
         figure("borrowing"),
         "",
+        f"**How large were debt flows beside investment?** Net borrowing equalled "
+        f"{period('Four buyers',-1).debt_capex:.1f}% of the buyers’ cash capex a year earlier and "
+        f"{group.debt_capex:.1f}% at the match. SBC reached {sbc.debt_capex:.1f}% and "
+        f"BellSouth {period('BellSouth').debt_capex:.1f}% at their matches. Borrowing and "
+        "spending sit on the same cash flow statements. The filings do not trace proceeds to projects.",
+        "",
+        figure("debt_capex"),
+        "",
         "## The US domestic comparison",
         "",
         f"US private investment in information processing equipment reached **{actual.processing_q:.3f}%** of GDP "
@@ -1108,6 +1278,18 @@ def narrative(frames, buyers, pages, paired):
         f"{period('Annual Telecom US').communication:.2f}% in the telecom match year. "
         "BEA quantity indexes capture changes in prices and quality.",
         "",
+        "### Domestic scale in earlier investment waves",
+        "",
+        f"The current US information processing category reached {period('US info tech').share_gdp:.2f}% "
+        f"of GDP in {period('US info tech').match[:4]}. British railway investment reached "
+        f"{period('UK rail').share_gdp:.1f}% of UK GDP in {period('UK rail').match[:4]}. The "
+        "[historical register](boom_anchors.csv) supplies the spending dates for railways, US communications "
+        "equipment and US upstream structures. Electric power uses the documented financing surge in "
+        f"{period('US power').match[:4]}. The numerator changes by sector, so compare scale and timing only. "
+        "The current US total includes investment outside AI.",
+        "",
+        figure("sector_gdp"),
+        "",
         "## Suppliers and equity leadership",
         "",
         f"NVIDIA’s purchases were {period('NVIDIA').intensity:.1f}% of sales over the year to {period('NVIDIA').match}. "
@@ -1117,10 +1299,50 @@ def narrative(frames, buyers, pages, paired):
         "",
         figure("supplier_spend"),
         "",
+        "### Where profits went next",
+        "",
+        f"RCA’s match is the year its shares accelerated, {period('RCA').match[:4]}. Profit before "
+        f"preferred distributions fell {abs(change('RCA','reported_profit',1,0)):.1f}% the following year, "
+        "which included the Victor acquisition. China Railway uses the first complete year after "
+        f"the stimulus announcement, {period('China Railway').match[:4]}. Its attributable profit grew "
+        f"{change('China Railway','reported_profit',1,0):.1f}% in the next year and ended "
+        f"{abs(change('China Railway','reported_profit',2,0)):.1f}% below the match a year later. "
+        "Each line scales the issuer’s own nominal profit to 100 at zero. A negative value is a loss. "
+        "The accounting claims differ. China Railway is a contractor, while NVIDIA and Cisco sell equipment.",
+        "",
+        figure("supplier_income"),
+        "",
+        "### Valuation at the reporting date",
+        "",
+        f"The four buyers’ combined equity value grew {change('Buyer basket','report_equity_usd_m'):.1f}% "
+        f"over the year to {period('Buyer basket').match}. Reported net income grew "
+        f"{change('Buyer basket','report_earnings_usd_m'):.1f}%. The implied multiple fell from "
+        f"{period('Buyer basket',-1).report_pe:.2f}× to {period('Buyer basket').report_pe:.2f}×. "
+        f"China Railway’s reported A-share multiple moved from {period('Railway A',-1).report_pe:.2f}× to "
+        f"{period('Railway A').report_pe:.2f}× in its first full stimulus year, then to "
+        f"{period('Railway A',1).report_pe:.2f}× a year later. The chart compares how reported multiples "
+        "changed across firms with different businesses and accounting.",
+        "",
+        "**Both series are retrospective.** SPY’s September holding values divided by shares held give "
+        "the price marks. Apply the subsequent filing-cover share counts, value Alphabet Class C separately, "
+        "then divide combined equity by trailing group net income. The earnings and counts became public "
+        "after the period end. See [current filings](ai_spend.md) for non-operating gains and the later "
+        "market date. China Railway’s issuer-reported P/E stays separate from its later IFRS earnings history. "
+        "Annual high-price multiples from other booms use a different price basis.",
+        "",
+        figure("report_pe"),
+        "",
+        "### Leadership and participation",
+        "",
+        f"The four buyers and NVIDIA accounted for {paired[0]['opening_weight_pct']:.2f}% of SPY net assets at "
+        f"{paired[0]['start']} and {paired[0]['closing_weight_pct']:.2f}% at {paired[0]['end']}, "
+        "counting both Alphabet share classes. These are reported holdings weights.",
+        "",
         f"The buyers and NVIDIA contributed an estimated {paired[0]['value']:.1f}% of SPY’s total return over the "
         f"year ending {paired[0]['end']}. The manager’s {paired[1]['end'][:4]} figure of "
         f"{paired[1]['value']:.1f}% covers seven stocks selected after the year. "
-        "These annual snapshots cannot establish a change in index concentration.",
+        "The [historical participation table](concentration.md) has sector weights, contributions "
+        "and breadth for other episodes. None provides a continuous series on the same five-company basis.",
         "",
         figure("leadership"),
         "",
@@ -1150,9 +1372,13 @@ def narrative(frames, buyers, pages, paired):
         "- **Real amounts.** Company figures use the mean of the four quarterly US GDP implicit price deflators "
         "for each reporting year. This adjusts purchasing power only. The domestic quantity panels instead use "
         "BEA chain-type indexes for each equipment category. Both real comparisons set each matched value to 100.",
-        "- **Timing.** Annual dates identify fiscal or calendar endpoints. Supplier years can span 52 or 53 weeks. "
+        "- **Timing.** Annual dates identify fiscal or calendar endpoints. A year without a finer source "
+        "date is labelled December 31. Supplier years can span 52 or 53 weeks. "
         "Monthly offsets count differences in calendar months. Historical reports and revised national accounts "
         "describe the period with hindsight. There is no estimated path between observations.",
+        "- **Scope.** US railroad shares of national investment use multi-year windows. Japan’s dated "
+        "business-investment estimates are sparse. Neither series supports an annual path into and beyond a "
+        "match. [Sector evidence](history_notes.md) and [market overlays](boom_paths.md) give the available context.",
         "- **Reproduction.** [Python](../code/capex_charts.py) reads the local phase 4 inputs, including "
         "[the annual comparison](capex_comparison.csv), [equity attribution](ai_equity_contribution.csv) "
         "and [the historical concentration source](concentration.csv). Supplemental SEC and BEA figures come "

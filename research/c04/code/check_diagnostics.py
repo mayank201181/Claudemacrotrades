@@ -766,7 +766,7 @@ def report(phase, r, group, summary, states, conds, changes, clock, first, plots
         if not path.startswith("https://"):
             a.check("Markdown links and diagnostic plot anchors", (phase/path).is_file() and
                     (not anchor or (path=="diagnostic_paths.html" and anchor in plots)), link)
-    focus = next(x for x in ("BOTH","EXTENDED_WEAK","EXTENDED") if x in group)
+    focus = "BOTH" if "BOTH" in group else "CORE"
     quantities = [clock["spx_close"], r.state[-1], f'({len(group[focus])} dates)',
                   f'{len(group["EXTENDED"])} chart', f'{clock["sessions"]} sessions',
                   f'{r.inputs["breadthshort"][0][-1]:.0f} of nine']

@@ -40,8 +40,8 @@ def linked(row,f='chart'):
 
 def lead(v,modern,clock,dual):
     if not dual:
-        return ('The two loss thresholds do not supply a current sample. The wider historical comparisons '
-                'below use different similarities. A joint selloff comparison would misdescribe this close.')
+        return ('**No dual loss comparison is available for this close.** The five reference lenses supply the '
+                'dates below. Read them as chart, macro and policy context. They do not constitute a selloff sample.')
     sizes=[v.rebound,v.keep_falling,v.much_worse]
     choice=int(np.argmax(sizes))
     if sizes.count(max(sizes))>1:
@@ -62,8 +62,7 @@ def lead(v,modern,clock,dual):
 
 
 def case_pair(entries,read,clock):
-    # A contrast from the first page of unconditioned matches, without
-    # selecting the best subsequent return or optimising a feature.
+    # Deliberate, retrospective contrast. Never change a path ranking.
     pair=next(((i,j) for i,j in combinations(range(min(len(entries),5)),2)
                if entries.match.iat[i][:4]==entries.match.iat[j][:4]
                and {entries.scenario.iat[i],entries.scenario.iat[j]}=={'Rebound','Worse'}),None)
@@ -77,8 +76,9 @@ def case_pair(entries,read,clock):
     recent=read('early_by_date.csv.gz')
     early=recent[(recent.day==5)&recent.match.isin(x.match)].set_index('match')
     L=[f'## Two paths from {a.match[:4]}','',
-       f'The first five by distance include {linked(a)} and {linked(b)}. The two paths reached opposite outcomes. '
-       'The table separates readings available at the comparison date from changes over the next five sessions.','',
+       f'I chose {linked(a)} and {linked(b)} from the first five by distance because they came from the same year '
+       'and finished at opposite extremes. The first table uses the [diagnostic publication rules](diagnostics.md), '
+       'including revised monthly credit data. The second shows what changed over the next five sessions.','',
        f'|At the match|Today|{date(a.match)}|{date(b.match)}|','|---|---:|---:|---:|']
     for key in ['mom20','vix','curve','usd21','GZ_SPREAD3']:
         if key not in z.index:
@@ -92,9 +92,10 @@ def case_pair(entries,read,clock):
             value=units(early.at[u.match,'move_'+key],unit)
             return f'[{value}]({path})' if pd.notna(path) else value
         L.append(f'|{name}|{display(a)}|{display(b)}|')
+    drawdown=(a if a.final>b.final else b).min_pct
     L+=['',f'By session {clock["sessions"]}, SPX was {pct(a.final)} and {pct(b.final)} respectively. '+
-        (f'The stronger ending still traded {pct(max(a.min_pct,b.min_pct))} below the match at one point.'
-         if max(a.min_pct,b.min_pct)<0 and (a.final>b.final)==(a.min_pct>b.min_pct) else
+        (f'The path that rebounded still closed {abs(drawdown):.2f}% below its match at one point.'
+         if drawdown<0 else
          f'Their lowest closes relative to the match were {pct(a.min_pct)} and {pct(b.min_pct)}.'),
         '']
     return L
@@ -102,7 +103,7 @@ def case_pair(entries,read,clock):
 
 def companions(read,which):
     # The companion study publishes its own collection names.
-    col={'CORE':'CORE','EXTENDED':'WIDER','BOTH':'BOTH','DROP':'DROP'}.get(which,'WIDER')
+    col={'CORE':'CORE','EXTENDED':'WIDER','BOTH':'BOTH','DROP':'DROP'}[which]
     z=read('companions_summary.csv')
     f=z[z.collection==col].set_index(['asset','scenario'])
     L=['## If SPX follows one of these paths','',
@@ -253,16 +254,18 @@ def lens_notes(read,out,info,sets,sums,z,monthly):
         L+=[f'- **Macro.** The first two full-state matches, {linked(a,"figure")} and {linked(t,"figure")}, gave '
             f'{pct(a.move_3)} and {pct(t.move_3)} over three months on {a.series}. '
             f'CAPE and earnings growth account for {f.share_pct.sum():.0f}% of the first match’s squared distance. '
-            'The analog is least informative where the investment story needs it most. [Feature gaps](../phase3/differences.csv).']
+            'The full state uses revised monthly valuation and earnings histories. The release-based comparison changes the '
+            'economic information set. [Feature gaps](../phase3/differences.csv).']
     cap=read('capex_comparison.csv',4).set_index('episode_id').loc['US_TELECOM']
     a=z[z.group.eq('MARKER')&z.episode.eq(cap.episode)].iloc[0]
     t=z[z.group.eq('CLOSEST')&z.episode.eq(cap.episode)].iloc[0]
     L += [f'- **Investment.** The four buyers’ cash purchases rose from {cap.current_prior_capex_ocf_pct:.1f}% '
          f'to {cap.current_capex_ocf_pct:.1f}% of operating cash in the year to {cap.current_ttm_end}. '
-         f'{cap.historical_issuer} reached {cap.capex_ocf_pct:.1f}% in {int(cap.historical_fy)}. '
+         f'{cap.historical_issuer} reached {cap.capex_ocf_pct:.1f}% for fiscal {int(cap.historical_fy)}. '
+         'That full-year ratio is a retrospective comparison. '
          f'The buyers still grew operating cash {pct(cap.current_ocf_yoy_pct)}. Their total purchases include non-AI spending. '
-         f'The telecom comparison is a downside warning from both {linked(a,"figure")} and {linked(t,"figure")} '
-         f'with three-month NDX changes of {pct(a.move_3)} and {pct(t.move_3)}. '
+         f'For telecoms, the published milestone {linked(a,"figure")} and the nearest price month {linked(t,"figure")} '
+         f'gave three-month NDX changes of {pct(a.move_3)} and {pct(t.move_3)}. These dates share the same boom. '
          '[Cash-flow overlays](../phase4/capex_charts.md).']
     events=read('event_summary.csv',4)
     e=events[events.asset.eq('USH_DOW_D')&events.basis.eq('interrupted_days')]
@@ -273,7 +276,16 @@ def lens_notes(read,out,info,sets,sums,z,monthly):
         political+=f'Only [{t.n} interrupted return](../phase4/{t.url}) has a railway-era Dow comparison. '
     if len(tar):
         t=tar.iloc[0]
-        political+=f'The tariff set has {t.n_nonoverlap} non-overlapping continuations in {t.n} matches. '
+        years=read('scenarios.csv')
+        periods=years.loc[years.lens.eq('TARIFF'),'session'].sort_values()
+        end=-1
+        disjoint=0
+        for i in periods:
+            if i>=end:
+                disjoint+=1
+                end=i+h
+        political+=(f'The {t.n} tariff matches include {t.n_nonoverlap} non-overlapping 60-session continuations. '
+                    f'On the {h}-session SPX clock, {disjoint} of {len(periods)} fit without overlap. ')
     L+=[f'- **Event clocks.** The Fed and ECB rows count the original instrument changes. Read the '
         '[restart and corridor sensitivity](../phase4/event_cautions.md) before attributing the moves to policy. '
         'Repeat inaugural addresses include consecutive terms. '+political+'Treat the political comparisons as narrative.','']
@@ -344,10 +356,13 @@ def daily_desk(read,main,info):
             v=c.loc[main,k]
             if v.inside_iqr==place and min(v.n_r,v.n_fall)>=3:
                 out.append(labelled)
-        return ', '.join(out) or 'no clear match in this short list'
-    L+=['- **Current resemblance.** Only inside the rebound group’s middle half, '+belongs('Rebound')+
-        '. Only inside the negative group’s middle half, '+belongs('Falling')+
-        '. These comparisons share dates and cannot be added up. '
+        name='rebound' if place=='Rebound' else 'loss'
+        if not out:
+            return f'No selected reading sat exclusively in the {name} group’s middle half.'
+        series=(', '.join(out[:-1])+' and ' if len(out)>1 else '')+out[-1]
+        return f'Only the {name} group’s middle half contained today’s readings for '+series+'.'
+    L+=['- **Current resemblance.** '+belongs('Rebound')+' '+belongs('Falling')+
+        ' These comparisons share dates and cannot be added up. '
         '[See flows, country releases, seasonals, correlations, positioning, drivers and funding with sample counts](desk_balance.md).','']
     x=read('divergence_episodes.csv',1)
     v=x[x.latest&x.clock.eq('futures')]
@@ -366,7 +381,7 @@ def calendar_note(read,info):
     a=s[(s.asset=='SPX')&s.group.eq('both')].set_index('slice')
     yrs=read('seasonal_years.csv')
     n=yrs.loc[yrs.asset.eq('SPX'),'at_or_below_current_both'].sum()
-    if a.empty or not info['to_first_month_end']:
+    if a.empty or not info['to_first_month_end'] or max(info['prior_5'],info['prior_20'])>=0:
         return []
     r=a.loc['to_month_end']
     t=a.loc['to_next_month_end']
@@ -375,24 +390,29 @@ def calendar_note(read,info):
         f'On [actual calendar anniversaries]({r.chart}) with both trailing declines, '
         f'{r.up}/{r.n} rose to the first month-end (median {pct(r.median_pct)}). In {month(info["through"])} alone '
         f'{u.up}/{u.n} rose (median {pct(u.median_pct)}). The full span gave {t.up}/{t.n} and {pct(t.median_pct)}. '
-        f'Only {n} anniversaries matched both raw loss sizes. A favourable calendar into month-end offers little assurance '
-        'about the following month. [Seasonal detail](seasonal.md).','']
+        f'Both raw loss sizes were matched on {n} anniversaries. The first and second periods can differ. '
+        '[Seasonal detail](seasonal.md).','']
 
 
 def distributions(sets,counts,main,ledger,clock,era):
     h=clock['sessions']
     pivot=counts.set_index(['sample','scenario'])
     first=pd.Timestamp(clock['first_month_end']).strftime('%d %b')
-    nextmonth=month(clock['through'])
+    days=clock['to_first_month_end']
+    columns=[(n,'+'+str(n),'next_'+str(n)) for n in (1,5,10,20) if n<h and n!=days]
+    if days:
+        columns.append((days,first,'first_end'))
+    columns.append((h,'+'+str(h),'final'))
+    columns.sort()
     L=['## Three ways the path could develop','',
        'Medians in percent from the comparison close. The last column is the median lowest close relative to the start. '
        'These are separate point-in-time medians. No one line has to follow them.','',
-       f'|SPX outcome|n|+1|+5|+10|{first}|+20|+{h}|Low|','|---|---:|---:|---:|---:|---:|---:|---:|---:|']
+       '|SPX outcome|n|'+'|'.join(c[1] for c in columns)+'|Low|','|---|'+'---:|'*(len(columns)+2)]
     for k in CASES:
         v=pivot.loc[main,k]
         title=f'[{TITLES[k]}](cases/{k}.png)' if v.n else TITLES[k]
         L.append(f'|{title}|{v.n}|'+
-              '|'.join(pct(v[col]) for col in ['next_1','next_5','next_10','first_end','next_20','final','min_pct'])+'|')
+              '|'.join(pct(v[col]) for col in [c[2] for c in columns]+['min_pct'])+'|')
     z=pivot.loc[main,'All']
     L+=['',f'“Much worse” means down at least one horizon SD at the end, scaled using each episode’s preceding 60 daily changes. '
        f'Today that distance is **{clock["one_horizon_sd_pct"]:.2f}%**. A fixed 5% loss instead puts {z.severe_5pct} '
@@ -409,9 +429,11 @@ def distributions(sets,counts,main,ledger,clock,era):
            f'and subsequently moved {pct(ex.final)}. The group’s middle half finished between {pct(v.q25)} and '
            f'{pct(v.q75)}. The median low came at session {disp(v.min_session,1).removesuffix(".0")}. '
            f'{v.green_first_week} of {v.n} were higher after a week.')
+    selection=('The loss screens start from every qualifying daily SPX close and take the first date at least 60 sessions '
+               'after the last retained date. The dual screen applies all four cutoffs before spacing.' if main=='BOTH'
+               else 'There is no joint loss sample. The subset with both signs down refers only to past price changes.')
     L+=['','**Why the denominator matters.** The first two sets start from selected historical charts, states and clocks. '
-        'The loss screens start from every qualifying daily SPX close and take the first date at least 60 sessions after the '
-        'last retained date. The dual screen applies all four cutoffs before spacing. Each row is separate.','',
+        +selection+' Each row is separate.','',
         f'|Comparison|n|Flat/up|Down|Worse|Median +5|Median +{h}|Median low|',
         '|---|---:|---:|---:|---:|---:|---:|---:|']
     for key in ('CORE','EXTENDED','EXTENDED_WEAK','DROP','SHOCK','BOTH','BOTH_VIX','BOTH_L20'):
@@ -423,10 +445,10 @@ def distributions(sets,counts,main,ledger,clock,era):
             name=f'[{name}](scenarios.html#{key}-1)'
         L.append(f'|{name}|{v.n}|{v.rebound}|{v.keep_falling}|{v.much_worse}|{pct(v.next_5)}|{pct(v.final)}|{pct(v.min_pct)}|')
     core=sets['CORE']
-    L+=['',f'Only {int((core.meets_raw&core.meets_scaled).sum())} of {len(core)} reference dates '
-        'satisfied both the raw and volatility-adjusted loss requirements. '
-        f'The {first} column applies {clock["to_first_month_end"]} historical sessions. '
-        f'The {clock["sessions"]}-session endpoint corresponds to {date(clock["through"])}. '
+    overlap=(f'Of {len(core)} reference dates, {int((core.meets_raw&core.meets_scaled).sum())} '
+             'satisfied both the raw and volatility-adjusted loss requirements. ' if main=='BOTH' else '')
+    span=f'The {first} column applies {days} historical sessions. ' if days else ''
+    L+=['',overlap+span+f'The {clock["sessions"]}-session endpoint corresponds to {date(clock["through"])}. '
         '[All family counts, calendar sensitivity, exclusions and dated charts](daily_evidence.md).','']
     return L
 
@@ -448,17 +470,18 @@ def build(work,out,cutoff):
        lead(v,modern,info,dual),'',
        f'- **Start with the size of the move.** Through the {date(info["spx_close"])} close, SPX changed '
        f'{pct(info["prior_5"])} in five sessions and {pct(info["prior_20"])} in 20. It stood {pct(info["from_252_high"])} '
-       f'from its 252-session high. Of {v.n} {labelset}, {v.rebound} finished flat or higher after {info["sessions"]} sessions. '
+        f'from its 252-session high. Of {v.n} {labelset}, {v.rebound} finished flat or higher after {info["sessions"]} sessions. '
        f'The overall median was {pct(v.final)}. The median low before then was {pct(v.min_pct)}.']
     if modern is not None:
         L+=[f'- **Give recent history its own weight.** From the first VIX observation on {date(era)}, '
            f'{modern.rebound} of {modern.n} finished flat or higher. The median was {pct(modern.final)}. '
            f'{modern.keep_falling} had smaller losses and {modern.much_worse} had severe losses. '
            'The VIX history defines the split, so the date is independent of the forward return.']
-    L+=['- **What would change the view.** A failure to recover the five-session mean by '
-        f'{date(info["first_five"])}, new closing lows and a widening paper–bill gap would make the loss paths more relevant. '
-        'A durable recovery would be easier to credit if dollar pressure also eased. [First-week comparisons](early.md).',
-        '',f'Public snapshot at {cutoff:%d %b %Y, %H:%M UTC}. No backtest or forecast probabilities. '
+    if dual:
+        L+=['- **What would change the view.** A failure to recover the five-session mean by '
+            f'{date(info["first_five"])}, new closing lows and a widening paper–bill gap would make the loss paths more relevant. '
+            'A durable recovery would be easier to credit if dollar pressure also eased. [First-week comparisons](early.md).']
+    L+=['',f'Public snapshot at {cutoff:%d %b %Y, %H:%M UTC}. No backtest or forecast probabilities. '
         '[All dated scenarios](scenarios.html) · [Monthly evidence](monthly_evidence.md) · '
         '[Desk indicators](desk_balance.md) · [Cross-market atlas](companions.md)','']
     L+=calendar_note(read,info)

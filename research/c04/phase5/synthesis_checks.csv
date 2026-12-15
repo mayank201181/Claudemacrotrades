@@ -1,0 +1,65 @@
+check,status,detail
+Ordered source sessions through cutoff,PASS,21 checks.
+"Current SPX cutoff, distances and scale",PASS,7 checks.
+Raw and excluded counts,PASS,2 checks.
+Every scenario terminal sign and trajectory,PASS,"19,272 checks."
+All daily sample splits and cases,PASS,1 checks. 86 collections with 344 total summary rows.
+"Daily counts, membership, timestamps and ranges",PASS,"6,880 checks."
+Daily subgroup medians,PASS,"6,192 checks."
+Spacing across pooled daily dates,PASS,7 checks.
+Pre-match rank independent of outcome,PASS,1 checks.
+Global case ordering and source values,PASS,"1,656 checks."
+"Rank in case, page and slot",PASS,432 checks.
+Complete case page and line counts,PASS,1 checks.
+Chart clocks and units,PASS,30 checks.
+Case line anchors and annotations,PASS,870 checks.
+Case chart index links and dates,PASS,"1,566 checks."
+Fixed daily SD across lead and continuation,PASS,"174 checks. 30 pages, 174 lines and 8,118 coordinate pairs."
+Retrospective case notes,PASS,144 checks.
+Case PNG files,PASS,4 checks.
+"Backdrop timing, provenance and hindsight",PASS,72 checks. 6 later events. Recession and landmark descriptions are retrospective. Rank replication uses only prices.
+One fully covered equity lane per macro group,PASS,11 checks.
+No duplicate milestone windows,PASS,1 checks.
+Complete monthly choices,PASS,1 checks.
+Complete monthly summary,PASS,1 checks.
+"Source month, series, phase and exact link",PASS,504 checks.
+"Monthly coverage, no gaps and correct endpoint convention",PASS,84 checks.
+"Native monthly plot coordinates, alignment and scale",PASS,"84 checks. 2,100 coordinates. Phase 2 and boom stage use SD, macro and milestone use percent."
+Monthly SD from native lead-in changes,PASS,"84 checks. 84 anchors across 16 groups. Prior return counts {12: 77, 24: 7}."
+Month-end signed outcome and square-root horizon threshold,PASS,504 checks.
+Monthly summaries and sign denominators,PASS,528 checks.
+Common denominator across monthly horizons,PASS,48 checks.
+Markdown tables in monthly_evidence,PASS,25 checks.
+Macro narrative grouped on one month,PASS,55 checks.
+No annual missing denominator,PASS,6 checks.
+Separate JST annual windows,PASS,8 checks.
+Prose numbers in daily_evidence,PASS,24 checks.
+Markdown tables in daily_evidence,PASS,152 checks.
+"Actual seasonal clocks, endpoints and returns",PASS,60 checks.
+Markdown tables in desk_balance,PASS,36 checks.
+Prose numbers in synthesis,PASS,158 checks.
+Daily horizon labels sorted by actual session,PASS,1 checks.
+Markdown tables in synthesis,PASS,52 checks.
+Selected illustrative contrast on first page,PASS,1 checks. The same-year pair is deliberately selected on opposite outcomes.
+Contrast inputs dated at or before match,PASS,10 checks.
+Contrast forward plots assigned to correct date,PASS,8 checks.
+Contrast mentions the stronger episode's actual trough,PASS,1 checks.
+Prose numbers in desk_balance,PASS,21 checks.
+Dated desk branch quotes,PASS,16 checks.
+Desk publication and reference bounds,PASS,16 checks.
+Dollar residual uses same spot endpoints,PASS,1 checks.
+One-sided middle-half descriptions,PASS,9 checks.
+Tenor references and native clock,PASS,3 checks.
+Macro feature weights reproduce distance shares,PASS,1 checks. 2 of 2 valuation inputs lack a real-time publication stamp. Reference months cannot establish vintage availability.
+Historical operating cash ratio,PASS,1 checks.
+Operating cash and capex ratio attribution,PASS,1 checks. 2 of 2 telecom clocks precede the fiscal year-end of the quoted issuer. Retrospective comparison.
+Telecom marker and price-stage direction,PASS,2 checks.
+Tariff event dates cross-linked to session windows,PASS,"1 checks. Disjoint continuations among 5 tariff matches, 3 at 60 sessions and 4 at 31."
+Companion rows matched to SPX cases,PASS,45 checks.
+Missing companion closes stay out,PASS,45 checks.
+Individual companion close dates and return units,PASS,"1,488 checks."
+Rebuilt local terminal counts and medians,PASS,225 checks.
+Companion chart routing and counts,PASS,45 checks.
+Internal markdown links and images,PASS,375 checks.
+Every referenced chart key resolves,PASS,321 checks.
+External links match source register,PASS,29 checks. Attribution and URL matching only. No claim of current remote availability.
