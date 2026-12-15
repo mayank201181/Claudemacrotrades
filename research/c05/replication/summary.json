@@ -1,0 +1,108 @@
+{
+  "seed": 20261215,
+  "technical_release": "2026-12-14T22:10:34.311753+00:00",
+  "ta_lib": "0.8.4",
+  "inputs": {
+    "snapshot": "fd34cba059aab220ceb6",
+    "indicators": "5ea41c33f664d0d4b696",
+    "steps": 60,
+    "files": {
+      "compare.py": "3ef2ef25f9644b63e34a8e6e67f1415d51f3ca87dc823f26df03db29e87b9cb5",
+      "oracle.py": "58bfc11d8d70b5d6d5947ec337cd8acb288949bbb57d6591226e2d99c3961999",
+      "publish.py": "65b57de3686d169bb5036c5be5a9e41834635029bc2070bb2e994107df567d1a",
+      "signals.py": "6a578407f7de4eaf2556ae78afe39ba0df88f2d9b9e095df6d796a2e10cd963a",
+      "indicators.py": "3de68e39661c620f4eb632ead0ca1b58c465475978ea943b46fc53b512d35bdd",
+      "data.py": "4ff14fd0201e928115f0be392c8249f24a6ccbf84c95ab9f5b57abf1a81438af",
+      "indicator_publish.py": "4b81ad072358be82cccf61fed2074ec324adc5b7606132524df1712ac5cbed43"
+    }
+  },
+  "static_checks": {
+    "frozen_hash": "284dec1eb4e2f4b3ce08ac727925753a200ba7cc2aa6e76eb639849179e05662",
+    "lookup_rows": {
+      "frozen": 65688,
+      "unassessed": 12696
+    },
+    "no_frozen_lookup": [
+      "CAD5YCORRA",
+      "CLP5YICP",
+      "COP5YIBR",
+      "EU10Y",
+      "EU2Y",
+      "EUR5YESTR",
+      "EUR5YEURIBOR6M",
+      "GBP5YSONIA",
+      "HUF5YIRS",
+      "INR5YMIBOR",
+      "KRW5YCD91D",
+      "MXN5YFTIIE",
+      "MYR5YKLIBOR3M",
+      "PLN5YWIBOR6M",
+      "SGD5YSORA",
+      "THB5YTHOR",
+      "TWD5YTAIBOR3M",
+      "US2Y10Y",
+      "US2Y30Y",
+      "US5Y30Y",
+      "USD5YSOFR",
+      "USDIDR",
+      "USDMYR"
+    ],
+    "assets": 142,
+    "studies": 23,
+    "signal_rows_per_asset": 552
+  },
+  "totals": {
+    "D_assets": 117,
+    "D_full_windows": 117,
+    "D_cuts": 7020,
+    "D_replay_assets": 117,
+    "replay_checked": 22261200,
+    "replay_different": 25,
+    "replay_paired": 13905831,
+    "replay_missing_mismatch": 0,
+    "W_assets": 103,
+    "W_full_windows": 103,
+    "W_cuts": 6180,
+    "W_replay_assets": 103,
+    "W_snapshot_assets": 102,
+    "snapshot_checked": 351857,
+    "snapshot_different": 1979,
+    "snapshot_paired": 168366,
+    "snapshot_missing_mismatch": 528,
+    "D_snapshot_assets": 109,
+    "static_checked": 763303,
+    "static_different": 0
+  },
+  "replay_differences": [
+    {
+      "frame": "W",
+      "field": "A49.bb_pct",
+      "checked": 60,
+      "paired": 60,
+      "missing_mismatch": 0,
+      "different": 1,
+      "max_abs": 0.9600000000000009,
+      "first_difference": "EURCAD@2026-07-10"
+    },
+    {
+      "frame": "D",
+      "field": "A49.bb_pct",
+      "checked": 60,
+      "paired": 60,
+      "missing_mismatch": 0,
+      "different": 1,
+      "max_abs": 0.20000000000000284,
+      "first_difference": "US2Y10Y@2026-10-23"
+    },
+    {
+      "frame": "W",
+      "field": "A51.sma535.age.cross_down",
+      "checked": 60,
+      "paired": 60,
+      "missing_mismatch": 0,
+      "different": 23,
+      "max_abs": 1,
+      "first_difference": "US2Y30Y@2025-10-10"
+    }
+  ]
+}
