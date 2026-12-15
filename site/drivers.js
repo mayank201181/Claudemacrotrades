@@ -1,7 +1,7 @@
 /* Macro Desk, Drivers tab (live since 4 Dec 2026).
    What is driving the dollar and the main FX, gold and equity markets now: rolling 20- and 60-session correlations,
    betas and a small regression per market, each read against its own five-year history. Descriptive context only:
-   no backtest, no edge verdict, nothing here gates a card. Data: drivers.json on the public drivers-data branch,
+   the separate flows study reports its own verdict. Nothing here gates a card. Data: drivers.json on the public drivers-data branch,
    rebuilt by the "Drivers live" GitHub job (drivers_live/build.py) after the New York close and after the Asia close.
    The October 2026 drivers engine snapshot (dash_drivers, all parts failed holdout) is no longer shown.
    app.js calls MacroDeskDrivers.render(el, deps). */
@@ -167,6 +167,7 @@
     const fails = (d.failures || []).length ? `<p class="note" style="color:var(--warn)">Not loaded this run: ${esc(d.failures.join('; '))}. Rows that need it are left out.</p>` : '';
     el.innerHTML = `<div class="toolbar"><h2 class="sec" style="margin:0">Drivers</h2><button id="dvRefresh" class="ghost small">Refresh</button></div>
       ${dollarBox(d, null, esc)}
+      <section id="dvFlows" aria-label="Foreign flows into US equity funds"></section>
       ${laggardBox(lagCache, esc)}
       <h2 class="sec dv-sec">What's moving each market</h2>
       <p class="note" style="margin:0 0 6px">The three drivers most correlated with each market over the last 60 sessions (daily changes), with the sign, and whether that link is stronger or weaker than its own five-year history (80th percentile or above, 20th or below). FX is quoted as the pair: + means the pair rises when the driver rises. Model R² = how much of the daily moves a small regression explains now, against its 5y median. Tap a row for every driver and what explained the last month.</p>
@@ -175,7 +176,7 @@
       <tbody>${rows || '<tr><td colspan="6" class="muted">No rows.</td></tr>'}</tbody></table></div>
       ${fails}
       <details style="margin-top:10px"><summary class="small">How this is built</summary><ul class="small" style="margin:6px 0 0;padding-left:18px">
-        <li>Descriptive only: correlations, betas and regressions of daily changes, nothing tested for edge and nothing here moves a card.</li>
+        <li>The market correlations, betas and regressions of daily changes are descriptive. The flows study has its own tests. Nothing here moves a card.</li>
         <li>Windows ${d.windows?.short ?? 20} and ${d.windows?.long ?? 60} sessions; every 60d read is compared with the same statistic over the last ${d.windows?.history_years ?? 5} years.</li>
         <li>From 1 June 2026 FX uses completed Yahoo hourly bars ending at 17:00 New York. Earlier history uses the next calendar day’s open as a proxy when available (no Monday open for Friday). Other daily inputs use completed venue sessions. Asian equity closes are earlier than the US ones, so links between them are understated.</li>
         <li>Rates: US 2y from the US Treasury par curve (FRED DGS2 for history), EUR 2y from the ECB AAA curve, JPY 2y from Japan's MOF; the spread uses same-date observations. The 1m rate and FX moves use the last 21 joint changes. Contributions link daily beta effects using the target’s prior cumulative return. USDCNY is Yahoo's onshore series (no daily CNH history there).</li>
@@ -185,7 +186,8 @@
       </ul></details>`;
     el.querySelectorAll('tr.click[data-k]').forEach((tr) => (tr.onclick = () => { openKey = openKey === tr.dataset.k ? null : tr.dataset.k; draw(el, d, deps); }));
     el.querySelectorAll('.dv-chips button').forEach((b) => (b.onclick = () => { store('drivers.group', b.dataset.g); draw(el, d, deps); }));
-    el.querySelector('#dvRefresh').onclick = () => { cache = null; render(el, deps); };
+    window.MacroDeskFlows?.mount(el.querySelector('#dvFlows'), deps);
+    el.querySelector('#dvRefresh').onclick = () => { cache = null; window.MacroDeskFlows?.reset(); render(el, deps); };
   }
 
   function render(el, deps) {
