@@ -394,7 +394,29 @@ def yahoo_frame(s, root, hourly, *, carry_quiet=True):
 QUIET_HOURS = 16
 
 
+def _absent_session_hours(frame):
+    """On-hour stamps of a weekday 17:00 New York session that Yahoo left out entirely.
+
+    15 Dec 2026: Yahoo omits the Sunday 17:00-18:59 New York rows of onshore pairs instead of returning them
+    empty (USDKRW: Fri 22:00 and 23:00 UTC present, next row Mon 00:00 UTC), so the carry above never saw them
+    and every Monday session of USDKRW/INR/TWD/IDR/PHP/THB/... was dropped as incomplete. Only hours inside the
+    observed span whose session is Monday-Friday are added; the weekend itself stays absent.
+    """
+    hours = frame.index[(frame.index.minute == 0) & (frame.index.second == 0)]
+    if len(hours) < 2:
+        return pd.DatetimeIndex([], tz=frame.index.tz)
+    full = pd.date_range(hours.min(), hours.max(), freq="h")
+    missing = full.difference(frame.index)
+    if missing.empty:
+        return missing
+    session = (missing.tz_convert("America/New_York").tz_localize(None) + pd.Timedelta(hours=7)).normalize()
+    return missing[session.weekday < 5]
+
+
 def fill_quiet_hours(frame):
+    absent = _absent_session_hours(frame)
+    if len(absent):
+        frame = pd.concat([frame, pd.DataFrame(float("nan"), index=absent, columns=frame.columns)]).sort_index()
     on_hour = (frame.index.minute == 0) & (frame.index.second == 0)
     empty = frame[OHLC].isna().all(axis=1) & on_hour
     if not empty.any():
