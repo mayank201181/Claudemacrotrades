@@ -67,6 +67,9 @@ READ_LIST = [
     ("Macro sleeve (durable book)", "Claude task", "Sun 19:31", f"Drive macro_sleeve_current in {DRIVE}", None),
     ("Deep dive (one argued setup on the week's biggest event)", "Claude task", "Mon and Thu 16:37",
      f"Drive deep_dive_<date> in {DRIVE}; latest inline in section 3", "deep_dives/*/deep_dive_*.md"),
+    ("Codex C04 analogs (setups with out-of-sample hit rates; read in full)", "Codex C04, weekly", "weekly",
+     "Drive Doc analogs_latest (id 1M6IpOBCJZ4YJg3z8aShM46HvsARZb97kqdSrHlE6EUI); synthesis inline in section 3",
+     "analogs_c04/phase*/synthesis.md"),
     ("Sell-side 2027 consensus (reference)", "Claude, 11 Dec", "static", f"Drive sell_side_2027_consensus in {DRIVE}", None),
     ("Dashboard tabs: Trend, Technicals, Vol, Hybrid, correlation shifts, Laggards, Countries", "GitHub jobs",
      "05:10-06:45", "section 2 of this file (public data branches)", None),
@@ -161,7 +164,7 @@ def read_list(root, now):
             if p:
                 t = mtime_sgt(p)
                 age = (now - t).total_seconds() / 3600
-                seen = f"{t:%a %d %b %H:%M}" + (" (OLDER THAN 26 H)" if age > 26 and "Sun" not in lands and "Thu" not in lands else "")
+                seen = f"{t:%a %d %b %H:%M}" + (" (OLDER THAN 26 H)" if age > 26 and not any(w in lands for w in ("Sun", "Thu", "weekly")) else "")
             else:
                 seen = "not found"
         out.append(" | ".join((name, writer, lands, where, seen)))
@@ -402,7 +405,8 @@ def build(root, now):
                                 ("codex/findings_log.md", "3g CODEX RESEARCH: VERIFIED FINDINGS LOG", 24 * 60),
                                 ("codex/daily/latest.json", "3h CODEX DAILY SCAN (each item has n, caveat and as_of)", 30),
                                 ("codex/c03/upcoming.json", "3i REACTION TABLE: UPCOMING RELEASES (C03)", 24 * 8),
-                                ("codex/c03/reaction_table.csv", "3j REACTION TABLE: HOW FAR MARKETS MOVE ON EACH RELEASE (C03)", 24 * 8)):
+                                ("codex/c03/reaction_table.csv", "3j REACTION TABLE: HOW FAR MARKETS MOVE ON EACH RELEASE (C03)", 24 * 8),
+                                ("analogs_c04/phase*/synthesis.md", "3k CODEX C04 ANALOGS: SYNTHESIS (full Doc: analogs_latest)", 24 * 8)):
         out += inline(root, pattern, title, now, age) + [""]
     failed = [k for k, v in status.items() if v != "ok"]
     out.insert(1, "Section 2 status: " + ("all ok" if not failed else "FAILED " + ", ".join(failed)))
