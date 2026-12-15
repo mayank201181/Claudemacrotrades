@@ -32,7 +32,7 @@ def _reference(x, model, prior):
 
         bound = 100 * max(abs(c[-n:]))
         root = brentq(lambda y: diff(np.append(c, y)), -bound, bound)
-        eps = 1e-12 * abs(end)
+        eps = 1e-12 * max(abs(c[-n:]))
         before, flat = diff(c), diff(np.append(c, end))
         old = 0 if abs(before) < eps else int(np.sign(before))
         assert old == prior["sign"], "MA direction"
@@ -43,24 +43,23 @@ def _reference(x, model, prior):
     valid = (hi >= c) & (lo <= c) & np.isfinite(hi) & np.isfinite(lo)
     native = valid[-n:].all()
     assert prior["basis"] == ("high_low" if native else "close")
-    if not native:
-        hi = lo = c
     old = 0
     for i in range(len(c)-1, n-1, -1):
-        if native and not valid[i-n:i+1].all():
-            break
-        if c[i] > max(hi[i-n:i]):
+        upper, lower = (hi, lo) if valid[i-n:i].all() else (c, c)
+        if c[i] > max(upper[i-n:i]):
             old = 1
             break
-        if c[i] < min(lo[i-n:i]):
+        if c[i] < min(lower[i-n:i]):
             old = -1
             break
     assert old == prior["sign"], "channel direction"
+    if not native:
+        hi = lo = c
     return old, min(lo[-n:]) if old == 1 else max(hi[-n:]), False
 
 
-def check(x, signed, counts, maxima):
-    d = flip_distances(x, signed=signed)
+def check(x, signed, counts, maxima, *, yield_rate=False):
+    d = flip_distances(x, signed=signed, yield_rate=yield_rate)
     guard(d)
     c = x.close.to_numpy()
     last = c[-1]
@@ -101,10 +100,21 @@ def check(x, signed, counts, maxima):
         model = prior["model"]
         old, boundary, roll = _reference(x, model, prior)
         counts[model] += 1
-        if not signed and last > 0 and boundary <= 0:
-            item = excluded.pop(model)
-        elif roll:
+        limited = not (signed or yield_rate) and last > 0
+        if model.startswith("donchian") and model in excluded:
+            n = int(model.removeprefix("donchian"))
+            low = (x.low if prior["basis"] == "high_low" else x.close).tail(n).min()
+            assert limited and low <= 0 and excluded[model]["side"] == -1
+            verify(excluded.pop(model), low-last)
+            if old == 1:
+                continue
+        elif limited and boundary <= 0:
+            verify(excluded.pop(model), boundary-last)
+            if not roll:
+                continue
+        if roll:
             item = rolling.pop(model)
+            assert item["cancel_in_domain"] == (not limited or boundary > 0)
             counts["roll_through"] += 1
         elif not old or (signed and not atr):
             assert model not in turns
@@ -128,6 +138,7 @@ def main(folders, sessions):
     maxima = {"atr": 0., "pct": 0.}
     rates = {a["id"] for a in ASSETS if a["cls"] == "rates"}
     rates.update(k for k, (group, _) in assets().items() if group == "Rates" and k != "TLT")
+    spreads = {"US2Y10Y", "US2Y30Y", "US5Y30Y", "US_JP_2Y", "US_JP_10Y", "US_DE_10Y"}
     for folder in folders:
         for path in sorted(folder.glob("*.csv")):
             x = pd.read_csv(path, index_col="date", parse_dates=["date"])
@@ -137,7 +148,8 @@ def main(folders, sessions):
             counts["series"] += 1
             for i in range(max(len(x)-sessions+1, 21), len(x)+1):
                 try:
-                    check(x.iloc[:i], path.stem in rates, counts, maxima)
+                    check(x.iloc[:i], path.stem in spreads, counts, maxima,
+                          yield_rate=path.stem in rates - spreads)
                 except (AssertionError, KeyError, StopIteration) as exc:
                     raise ValueError(f"Check failed {path.stem} on {x.index[i-1].date()}") from exc
     assert counts["series"] > 0

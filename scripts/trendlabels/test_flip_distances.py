@@ -115,15 +115,66 @@ def test_channel_body_break_then_wick_only_and_inside():
     assert entry["side"] == 1 and entry["pct"] == pytest.approx(12.5)
 
 
-def test_missing_range_resets_earlier_channel_direction():
+def test_missing_range_does_not_rewrite_an_earlier_break():
     c = np.ones(255)
     c[-90:] = 2
     x = frame(c)
     assert states(flip_distances(x))["donchian55"] == 1
     x.iloc[-70, 1:] = np.nan
-    after = flip_distances(x)
-    assert states(after)["donchian55"] == 0
-    assert set(r["side"] for r in after["entries"] if r["model"] == "donchian55") == {-1, 1}
+    assert states(flip_distances(x))["donchian55"] == 1
+
+
+@pytest.mark.parametrize("n", [20, 55])
+def test_missing_range_rolling_off_cannot_erase_a_close_break(n):
+    c = np.ones(255)
+    c[-10:] = 2
+    x = frame(c, width=.05)
+    x.iloc[-n, 1:] = np.nan
+    model = f"donchian{n}"
+    assert rungs(flip_distances(x), "down")[model]["pct"] == pytest.approx(-50)
+    # Today the next boundary comes from closes. A later complete candle
+    # restores high/low boundaries but cannot alter the preceding decision.
+    for candidate, expected in [(1., 1), (.99, -1)]:
+        y = frame(np.r_[c, candidate], width=.05)
+        y.iloc[-n-1, 1:] = np.nan
+        state = next(s for s in flip_distances(y)["states"] if s["model"] == model)
+        assert state["basis"] == "high_low" and state["sign"] == expected
+
+
+def test_zero_spread_tie_survives_translations():
+    c = np.zeros(255)
+    c[-4:-1] = [.1, .2, -.3]
+    for shift in (0, -1, 1, 10):
+        d = flip_distances(frame(c + shift, width=.01), signed=True)
+        assert all(s["sign"] == 0 for s in d["states"] if s["model"].startswith("ma"))
+        assert all(not name.startswith("ma") for side in ("up", "down") for name in rungs(d, side))
+
+
+def test_nonpositive_channel_and_inaccessible_cancellation():
+    c = np.ones(255)
+    c[-3:] = 2
+    x = frame(c, width=.1)
+    x.iloc[-8, x.columns.get_loc("low")] = -.2
+    d = flip_distances(x)
+    for name in ("donchian20", "donchian55"):
+        assert name not in rungs(d, "down")
+        assert any(r["model"] == name for r in d["nonpositive"])
+    c[-3:] = 1
+    c[:-4] *= .5
+    c[-35] *= 40
+    d = flip_distances(frame(c))
+    roll = next(r for r in d["roll_through"] if r["model"] == "ma5_35")
+    assert not roll["cancel_in_domain"] and roll["to"] == 1 and roll["pct"] < -100
+    assert states(flip_distances(frame(np.r_[c, c[-1]])))["ma5_35"] == roll["to"]
+
+
+def test_yield_changes_are_relative_but_allow_crossing_zero():
+    x = frame(np.linspace(-5, 1, 270))
+    d = flip_distances(x, yield_rate=True)
+    assert rungs(d, "down")["ma200"]["pct"] < -100
+    assert rungs(flip_distances(x, signed=True), "down")["ma200"]["pct"] is None
+    for shift in (1, 2):
+        assert flip_distances(x-shift, yield_rate=True)["nearest_down"]["pct"] is None
 
 
 def test_close_only_tape_does_not_require_fabricated_candles():

@@ -46,18 +46,13 @@ def _ma_boundaries(c):
 
 
 def _channel(x, n, valid):
-    """Hold the last strict closing breakout until a break on the other side."""
-    if valid.iloc[-n:].all():
-        basis = "high_low"
-        # A missing range can conceal a break. Resume without a direction.
-        gaps = np.flatnonzero(~valid)
-        history = x.iloc[gaps[-1]+1:] if gaps.size else x
-        h, l, c = history.high, history.low, history.close
-    else:
-        # A single consistent close-only channel, including its state history.
-        basis = "close"
-        h = l = c = x.close
-    upper, lower = h.rolling(n).max(), l.rolling(n).min()
+    """Each close breaks the channel actually knowable a session earlier."""
+    # Use the native range only if all N bars then had both extremes.
+    # A subsequent gap (or its expiry) must never rewrite an earlier break.
+    c = x.close
+    basis = "high_low" if valid.iloc[-n:].all() else "close"
+    upper = x.high.where(valid).rolling(n).max().fillna(c.rolling(n).max())
+    lower = x.low.where(valid).rolling(n).min().fillna(c.rolling(n).min())
     hi, lo = c > upper.shift(), c < lower.shift()
     events = np.flatnonzero(hi | lo)
     state = (1 if hi.iloc[events[-1]] else -1) if events.size else 0
@@ -88,12 +83,13 @@ def _rungs(models, distance, tolerance):
     return result
 
 
-def flip_distances(frame, *, signed=False):
+def flip_distances(frame, *, signed=False, yield_rate=False):
     """Immediate strict reversals, nearer first on each side.
 
-    Inputs are ordered completed daily bars. For yields or signed spreads set
-    signed=True. A rise is always a rise in the quoted series. The denominator
-    for an ATR distance is today's TL1 arithmetic ATR20, held fixed.
+    Set signed=True on spreads and yield_rate=True on ordinary yields. Both
+    may cross zero. Only a positive outright yield gets a relative percentage.
+    A rise is always a rise in the quoted series. ATR20 stays fixed at today's
+    TL1 arithmetic value.
     """
     x = _moves(frame)
     c = x.close.to_numpy(dtype=float)
@@ -109,7 +105,9 @@ def flip_distances(frame, *, signed=False):
     missing = x.high.isna() & x.low.isna()
     atr = float(tr20(x.tail(21)).iloc[-1]) if (valid | missing).tail(20).all() else np.nan
     pct_base = np.nan if signed or last <= 0 else last/100
-    tolerance = 16 * np.finfo(float).eps * abs(last)
+    # A zero closing spread can still have floating-point summation error.
+    tolerance = 16 * np.finfo(float).eps * float(np.abs(c[-max(_WINDOWS):]).max())
+    positive_only = not (signed or yield_rate) and last > 0
 
     def distance(delta):
         return dict(atr=_scaled(delta, atr), pct=_scaled(delta, pct_base))
@@ -120,7 +118,9 @@ def flip_distances(frame, *, signed=False):
     flips = {1: {}, -1: {}}
 
     def boundary(model, state, side, delta):
-        if not state or state == side:
+        if positive_only and delta <= -last:
+            result["nonpositive"].append(dict(model=model, side=side, **distance(delta)))
+        elif not state or state == side:
             kind = "entries" if not state else "continuation"
             result[kind].append(dict(model=model, side=side, **distance(delta)))
         else:
@@ -130,13 +130,14 @@ def flip_distances(frame, *, signed=False):
         state = sign(current)
         result["states"].append(dict(model=model, sign=state))
         side = sign(delta)
-        if not signed and last > 0 and delta <= -last:
-            # A steep 5/35 trend can put equality at a nonpositive quote.
-            result["nonpositive"].append(dict(model=model, side=side, **distance(delta)))
-        elif state and state == side:
+        if state and state == side:
             # The oldest observation rolling out reverses the sign even if
-            # the next close is unchanged. Crossing this distance cancels it.
-            result["roll_through"].append({"model": model, "from": state, "to": -state, **distance(delta)})
+            # the next close is unchanged. Cancellation can be out of domain.
+            outside = positive_only and delta <= -last
+            result["roll_through"].append({"model": model, "from": state, "to": -state,
+                                            "cancel_in_domain": not outside, **distance(delta)})
+            if outside:
+                result["nonpositive"].append(dict(model=model, side=side, **distance(delta)))
         elif side:
             boundary(model, state, side, delta)
         elif state:
