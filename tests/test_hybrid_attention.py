@@ -73,4 +73,4 @@ def attention_cols():
 def test_brief_audit_accepts_missing_attention():
     from hybrid.audit_output import fields
     keys = 'as_of build_id stale_series anchors unusual_now patterns strengthening breaking_down implied_gaps'
-    fields({k: [] for k in keys.split()}, keys + ' attention', keys.split())
+    fields({k: [] for k in keys.split()}, keys + ' attention', keys.split(), keys.split() + ['attention'])
