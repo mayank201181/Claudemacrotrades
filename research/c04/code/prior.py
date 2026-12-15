@@ -101,7 +101,7 @@ add("DN90", "Nonparametric exchange rate prediction?", "Francis X. Diebold, Jame
     "Ten weekly nominal USD spot rates, 1973–1987 in the Fed working paper",
     "Estimate local conditional means from lagged changes and compare forecasts with a martingale.",
     "Large in-sample reductions in mean squared error vanished out of sample.",
-    "Direct FX warning. C04 also tests sign and distribution and records next-open performance after costs.",
+    "Historical FX analogs are descriptive. This is a caution against treating an in-sample fit as a directional forecast.",
     "opened journal metadata and Fed working paper", "JIE 28 and FEDS 81, abstract and empirical design",
     "https://fraser.stlouisfed.org/files/docs/publications/bog_feds/feds_1989-081.pdf")
 
@@ -149,7 +149,7 @@ add("GS97", "Technical Trading Rules and the Size of the Risk Premium in Securit
     "Daily Dow Jones Industrial Average returns, 1963–1988",
     "Use nearest-neighbour and neural network regressions on lagged returns and moving-average signals.",
     "The authors find nonlinear predictability using return history and moving-average indicators.",
-    "Tests a trend input. C04 asks whether exact trend and momentum agreement improves an existing match.",
+    "A trend label can describe a matched episode without proving that a trend repeats.",
     PAPER, "Studies in Nonlinear Dynamics and Econometrics 2(2), abstract and introduction")
 
 add("LMW00", "Foundations of Technical Analysis: Computational Algorithms, Statistical Inference, and Empirical Implementation",
@@ -210,7 +210,7 @@ add("HS08", "Seasonality in the cross-section of stock returns", "Steven L. Hest
     "Individual stock monthly returns, annual lags up to twenty years",
     "Relate relative performance to the same month of prior years, controlling for other return patterns.",
     "The authors find persistent same-month cross-sectional seasonality.",
-    "A rationale for calendar twins. Relative stock rankings do not answer the question for one market through time.",
+    "Relative stock rankings do not answer the question for one market through time.",
     "opened publisher abstract and introduction", "Journal of Financial Economics 87, abstract and introduction")
 
 # Economic information, market dependence and macro forecasting
@@ -352,7 +352,7 @@ add("W00", "A Reality Check for Data Snooping", "Halbert White", 2000,
     "Method paper on testing a set of models against a benchmark",
     "Account for selection by testing the best observed performance across competing specifications.",
     "Chance alone may yield an apparently successful model when the same history is searched repeatedly.",
-    "The search includes all filters, assets and horizons. Reporting only a selected match hides the search.",
+    "Reporting only a chosen match hides the size of the search.",
     ABSTRACT, "Econometrica 68(5), abstract")
 
 add("H05", "A Test for Superior Predictive Ability", "Peter Reinhard Hansen", 2005,
@@ -396,7 +396,7 @@ add("HLZ16", "… and the Cross-Section of Expected Returns",
     "Initial review of 313 cross-sectional papers, empirical tests starting in 1967",
     "Estimate significance hurdles accounting for historical searches across candidate factors.",
     "The authors recommend a t-statistic above three for their factor-discovery setting.",
-    "The general selection problem applies. C04 uses its prespecified joint tests and does not import their cutoff.",
+    "The large search space makes a visually attractive match easy to find. There is no selection-adjusted performance claim.",
     PAPER, "Review of Financial Studies 29(1), abstract and section 1")
 
 
@@ -415,7 +415,7 @@ def section() -> str:
 - **Paths and calendar.** {cite('NIY19', 'Nakagawa et al.')} reported gains for monthly TOPIX clusters. {cite('HSS13', 'US stock twins')} and {cite('HS08', 'same-month seasonality')} draw on the cross-section of individual stocks. Each market here must supply its own history. {cite('VD94', 'Van den Dool')} explains why the closest state can remain distant as dimensions increase.
 - **Macro and market states.** {cite('DKM20', 'Dendramis et al.')} improved forecasts of macro variables, especially during crises. {cite('REG25', 'Mulliner et al.')} found value in both similar and dissimilar months for six US equity factors. {cite('BB21', 'Two Sigma')} and {cite('IMR14', 'AQR')} document recurring conditions and exposures. Those results leave near-term direction on a single instrument open.
 - **Event clocks.** First-hike and first-cut studies condition on {cite('SG26', 'subsequent hiking speed')} or {cite('DL24', 'a later recession')}. Neither is known at the event. {cite('CL04', 'Volatility adjustment')} also weakens the {cite('SV03', 'presidential premium')}. Many Fridays can belong to the same cycle.
-- **Earlier tests.** [C01]({c01}) reported zero PASS among 36,918 conditional tests, with 1,758 controls making 38,676 trials. [A49](../../technicals/family_results.csv) and the [A58 protocol](../../astra_tasks/A58_trend_momentum_states.md) supply bar and state conventions. No earlier grid was rerun. The search here covers methods, including failed and unavailable cells, so a hand-picked episode cannot earn a statistical label.
+- **Earlier tests.** [C01]({c01}) reported zero PASS among 36,918 conditional tests, with 1,758 controls making 38,676 trials. [A49](../../technicals/family_results.csv) and the [A58 protocol](../../astra_tasks/A58_trend_momentum_states.md) supply bar and state conventions. No earlier grid was rerun. C04 is descriptive and assigns no statistical grade.
 
 [Evidence register](prior_research.csv) · {len(ROWS)} works, including the scoring and multiple-testing references. The 14–15 December 2026 UTC review used Exa for {len(SEARCHES)} completed searches ({5*len(SEARCHES)} results, 138 distinct URLs) and opened 53 distinct URLs including direct checks. The register marks abstract-only access and the restricted Meese–Rose 1990 text.
 """
