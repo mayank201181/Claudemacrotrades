@@ -235,8 +235,9 @@ def index_document(doc):
 def brief_document(doc,idx):
     keys='as_of build_id stale_series anchors unusual_now patterns'
     extra=['strengthening','breaking_down','implied_gaps'] if idx.get('schema')==2 else []
-    keys+=' '+' '.join(extra)+(' attention' if extra else '')
-    fields(doc,keys,keys.split(),['anchors','stale_series','unusual_now','patterns','attention',*extra])
+    keys+=' '+' '.join(extra)
+    # attention is optional: the Hybrid job publishes without it when the scanner fails (Codex P1, PR #545).
+    fields(doc,keys+(' attention' if extra else ''),keys.split(),['anchors','stale_series','unusual_now','patterns','attention',*extra])
     if extra:
         from . import audit_dependence as dep
         assets={a['symbol'] for a in idx['universe']}
