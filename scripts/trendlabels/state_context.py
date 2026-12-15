@@ -66,11 +66,11 @@ def _states(asset, cls, frame, cached):
     # TL1 emits rows only from SMA35 onwards. The first 14 valid extensions
     # are still part of the reference distribution for subsequent dates.
     tr = [None] + [max(hi - lo, abs(hi - prev), abs(lo - prev))
-                   for hi, lo, prev in zip(high[1:34], low[1:34], c[:33])]
+                   for hi, lo, prev in zip(high[1:34].tolist(), low[1:34].tolist(), c[:33].tolist())]
     for i in range(20, min(34, len(c))):
         atr[i] = sum(tr[i-19:i+1]) / 20
         if atr[i] > 0:
-            extension[i] = (c[i] - sum(c[i-19:i+1]) / 20) / atr[i]
+            extension[i] = (c[i] - sum(c[i-19:i+1].tolist()) / 20) / atr[i]
     for i, row in enumerate(cached, 34):
         if (row["date"] != dates[i] or row["level"] != c[i] or row["short"] not in (-1, 1)
                 or not np.isfinite(row["atr"]) or row["atr"] < 0):
