@@ -1926,6 +1926,10 @@ a compliance view). Details in `docs/history.md`.
     know. Gate fix PR #446 (Codex clear, merged): footer labels may carry the spec step number ("Completeness sweep
     2.2:"), a skip word is judged on its whole clause; 15 tests pass; Drive copy `1_I28qcy0yYEcaj8Gu52ZMOrHs5YaF4Od`
     (sha256 167501f8...), project and repo copies identical. Backstop recreated as `trig_01UCRtdjq2eqKfoeB8kC84vn` (a disabled routine cannot be switched on from a thread), first run Tue 15 Dec 09:12 SGT; old task deleted.
+    15 Dec (first morning under R83/R84): Fable sent 07:44 SGT, footer "Completeness: 47 of 47 steps done · not run
+    (outage): none · gate: PASS", re-checked here: PASS. Opus sent nothing by 09:12 (no 07:03 edition); the backstop
+    logged it and fired a catch-up run at 09:12 (working at 09:20). Backstop log works. Item stays open only to watch
+    that Opus starts on time; if it misses again, look at its 07:03 fire first.
 73. **Judgment trading: why Fable carded nothing for ten days, and R85 (14 Dec 2026; owner's ask, thread "Explain why
    Fable books so few trades"; his "you decide how you want to go ahead" 08:46 SGT).** Diagnosis: the EV gate is not
    tight (EV > 0 just means p above p0 = stop/(stop+target)); Fable states p by habit at 35-45%, at or below the no-edge
