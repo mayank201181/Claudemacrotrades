@@ -8,7 +8,8 @@
   const VIEWS = {asset:'Asset', basket:'Basket', macro:'Macro', capex:'Capex'};
   const finite = Number.isFinite, fmt = new Intl.DateTimeFormat('en-GB',
     {day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
-  const day = iso => iso ? fmt.format(new Date(iso+'T00:00:00Z')) : '—';
+  const day = iso => finite(iso) ? fmt.format(iso) : iso ? fmt.format(new Date(iso+'T00:00:00Z')) : '—';
+  const isoDay = t => new Date(t).toISOString().slice(0,10);
   const short = iso => day(iso).replace(/ \d{4}$/, '');
   const signed = (v, u='%', d=2) => !finite(v) ? '—'
     : (v >= .5*10**-d ? '+' : '') + (Math.abs(v) < .5*10**-d ? 0 : v).toFixed(d) + u;
@@ -22,15 +23,21 @@
 
   // A shared strip may serve several windows. Every view has its OWN
   // continuation ceiling. Never use the entire shared strip as a forecast.
+  // The SPX calendar alone spans tens of thousands of closes. Decode it
+  // once per book. Eviction of the book also releases its date labels.
+  const calendars = new WeakMap();
   function sessionDates(spec) {
+    if (calendars.has(spec)) return calendars.get(spec);
     const gaps = bytes(spec.gaps);
     let t = Date.parse(spec.start+'T00:00:00Z'), b=0;
-    const labels = [spec.start];
+    const labels = new Float64Array(spec.count);
+    labels[0]=t;
     for (let k=0; k<spec.count-1; k++) {
       const g = (gaps[k>>1] >> (k%2 ? 0 : 4)) & 15;
       t += (g === 15 ? spec.breaks[b++] : g)*86400000;
-      labels.push(new Date(t).toISOString().slice(0,10));
+      labels[k+1]=t;
     }
+    calendars.set(spec,labels);
     return labels;
   }
 
@@ -50,8 +57,8 @@
       const move = count===h ? strip.moves[h] : null;
       const y = x.map(step=>view.getInt16((ref.past+step)*2,true)*strip.step*(state.native?strip.sigma:1));
       if (state.native && finite(move)) y[y.length-1] = move;
-      return {label:rank?'#'+rank:'Reference', start:labels[i-w], end:labels[i], through:labels[i+count],
-        x,y,zero:w,dates:labels.slice(i-w,i+count+1),move,distance,
+      return {label:rank?'#'+rank:'Reference', start:isoDay(labels[i-w]), end:isoDay(labels[i]), through:isoDay(labels[i+count]),
+        x,y,zero:w,dates:labels.subarray(i-w,i+count+1),move,distance,
         note:rank && count<h ? `Stops at +${count}. Full history would cross a gap or the reference window.` : ''};
     }
     const lines = [line(lead,0,null,0), ...group.refs.map(([j,d,l],r)=>line(j,r+1,d,l))];
@@ -539,9 +546,9 @@
         const point=l.x.indexOf(x), y=l.y[point];
         if (!finite(y)) return;
         dots+=`<circle class="ag-line${i}" cx="${px}" cy="${yScale(y)}" r="3.4"/>`;
-        const stamp=l.dates?.[point] || (x===0?l.end:point===0?l.start:point===l.x.length-1?l.through:null);
+        const stamp=l.dates?.[point] ?? (x===0?l.end:point===0?l.start:point===l.x.length-1?l.through:null);
         const value=p.clock==='Months from period end'?y.toFixed(2)+suffix:signed(y,suffix);
-        content+=`<div class="ag-line${i}"><i></i>${e(stamp?day(stamp):l.label)}<b>${value}</b></div>`;
+        content+=`<div class="ag-line${i}"><i></i>${e(stamp!=null?day(stamp):l.label)}<b>${value}</b></div>`;
       });
       overlay.innerHTML=dots;
       tip.hidden=!content;
