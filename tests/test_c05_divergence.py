@@ -38,7 +38,7 @@ def published(f):
     idx = f["GBPUSD"].index
     day = idx[-1].date().isoformat()
     keys = ["US2Y", "SPX", "BRENT"]
-    model = dict(to=day, drivers=keys,
+    model = dict(to=day, fit_first=idx[-61].date().isoformat(), drivers=keys,
                  parts=[dict(key=k, unit="bp" if k == "US2Y" else "%", beta=9) for k in keys],
                  prior_fits={idx[-1-h].date().isoformat(): [1 / h, -2, 3] for h in (1, 5)})
     return dict(schema=1, built_at=clock(f), windows=dict(long=build.LONG),
@@ -252,3 +252,50 @@ def test_zero_variance_and_partial_cutoffs_are_never_flags():
     assert json.dumps(r, allow_nan=False)
     with pytest.raises(ValueError):
         board.build_divergence(f, {"GBPUSD": "g10_fx"}, t.tz_localize(None))
+
+
+def test_inconsistent_clock_cannot_clear_a_gap_after_clipping():
+    f = panel()
+    now = clock(f)
+    # Retain a future observation but remove the last completed close.
+    target = f["GBPUSD"]
+    target.loc[target.index[-1] + pd.offsets.BDay()] = target.iloc[-1]
+    f["GBPUSD"] = target.drop(target.index[-2])
+    result = board.build_divergence(f, {"GBPUSD": "g10_fx"}, now, behind={"GBPUSD": 0})["GBPUSD"]
+    assert result["sessions_behind"] == 1 and result["status"] == "stale"
+    assert result["flag"] is result["1d"] is result["5d"] is None
+
+
+def test_missing_intraday_bound_switches_entire_session_to_close_only():
+    f = panel()
+    q = f["GBPUSD"]
+    q.iloc[-1, 1] = np.nan
+    q.iloc[-1, 0] *= 2
+    partial = asset(f)
+    q.iloc[-1, 0] = np.nan
+    assert partial == asset(f) and partial["status"] == "ok"
+    close_only = asset({**f, "GBPUSD": q[["close"]]})
+    assert close_only["status"] == "ok"
+
+
+def test_fx_prior_fits_require_their_full_history_proof():
+    f = panel()
+    d = published(f)
+    m = d["targets"][0]["model"]
+    expected = asset(f)
+    del m["fit_first"]
+    assert asset(f, drivers=d) == expected
+    m["fit_first"] = f["GBPUSD"].index[-6].date().isoformat()
+    assert asset(f, drivers=d) == expected
+
+
+def test_local_fx_holiday_does_not_count_as_a_missing_session():
+    from scripts.freshness import is_session
+
+    f = panel()
+    t = next(d for d in reversed(f["GBPUSD"].index)
+             if is_session("FX", d.date()) and not is_session("INR", d.date()))
+    f["USDINR"] = f["GBPUSD"].loc[:t].iloc[:-1]
+    now = (t + pd.Timedelta(hours=23)).tz_localize("UTC").isoformat()
+    result = board.build_divergence(f, {"USDINR": "asia_fx"}, now)["USDINR"]
+    assert result["sessions_behind"] == 0 and result["status"] == "ok"

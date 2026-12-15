@@ -158,9 +158,14 @@ def _published(drivers, target, keys, start, oldest, as_of, local_slopes):
             if oldest.date() < dv.FX_NATIVE_FROM:
                 return None
             if "fit_first" in model:
-                if not dv.FX_NATIVE_FROM <= date.fromisoformat(model["fit_first"]) < date.fromisoformat(model["to"]):
+                first = date.fromisoformat(model["fit_first"])
+                if not dv.FX_NATIVE_FROM <= first < date.fromisoformat(start):
                     return None
-            elif model["to"] == start and values != [dv.rnd(x, 4) for x in local_slopes]:
+                if (date.fromisoformat(model["to"]) - first).days < dv.LONG:
+                    return None
+            elif model["to"] != start or values != [dv.rnd(x, 4) for x in local_slopes]:
+                # Legacy releases had no pre-window vectors. An orphaned
+                # prior_fits object cannot attest to all-hourly FX coverage.
                 return None
         return np.asarray(values, dtype=float)
     except (KeyError, TypeError, ValueError, AttributeError, OverflowError):
@@ -175,14 +180,15 @@ def _atr20(frame):
     bars = frame.tail(21)
     try:
         c = bars["close"].to_numpy(dtype=float)
-        high = bars.get("high", bars["close"]).to_numpy(dtype=float)[1:]
-        low = bars.get("low", bars["close"]).to_numpy(dtype=float)[1:]
+        high, low = bars.reindex(columns=["high", "low"]).to_numpy(dtype=float)[1:].T
     except (ValueError, TypeError):
         return None
-    high = np.where(np.isnan(high), c[1:], high)
-    low = np.where(np.isnan(low), c[1:], low)
-    if (np.any(high < c[1:]) or np.any(low > c[1:]) or np.any(low <= 0) or np.any(c <= 0)):
+    if (np.any(high < c[1:]) or np.any(low > c[1:]) or np.any(low <= 0) or np.any(c <= 0)
+            or np.isinf(high).any() or np.isinf(low).any()):
         return None
+    # As in ta_metrics.tr20, both extremes are required to use a range.
+    missing = np.isnan(high) | np.isnan(low)
+    high, low = np.where(missing, c[1:], high), np.where(missing, c[1:], low)
     atr = np.mean(np.maximum(high, c[:-1]) - np.minimum(low, c[:-1]))
     return float(atr) if np.isfinite(atr) and atr > 0 else None
 
@@ -255,7 +261,9 @@ def _target_cut(asset, group, now):
     zone, hh, mm = CLOCKS.get(key, ("America/New_York", 16 if asset in NY_EQUITY else 17, 0))
     local = now.tz_convert(zone)
     boundary = local.date() + timedelta(days=int((local.hour, local.minute) >= (hh, mm)))
-    calendar = "FX" if group in FX else symbol_calendar(key, "technicals")
+    # The cutoff is the NY roll for all FX. A local holiday can still be
+    # a non-session, as in the package TL1 and Technicals market clock.
+    calendar = symbol_calendar(key, "technicals")
     return calendar, prior_close(boundary, calendar, "daily")
 
 
@@ -287,7 +295,12 @@ def build_divergence(frames, classes, as_of, drivers=None, *, behind=None):
         if close.empty:
             continue
         last = close.index[-1].date()
-        count = behind[asset] if behind is not None and asset in behind else lag(calendar, last, due)
+        measured = lag(calendar, last, due)
+        count = (behind or {}).get(asset, measured)
+        if count is not None:
+            # Clipping may have removed a newer, ineligible observation. A
+            # supplied zero cannot make an older remaining close current.
+            count = max(measured, count)
         row.update(last_bar_date=last.isoformat(), sessions_behind=int(count) if count is not None else None)
         if count != 0:
             row["status"] = "stale" if count is not None else "unknown_age"
