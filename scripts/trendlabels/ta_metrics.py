@@ -86,15 +86,26 @@ def tr20(frame):
     return tr.rolling(20).mean().replace(0, np.nan)
 
 
-def extension(frame, length=20):
-    return (frame.close - frame.close.rolling(length).mean()) / tr20(frame)
+def extension(frame, length=20, *, atr=None):
+    x = frame.close
+    value = (x - x.rolling(length).mean()) / (tr20(frame) if atr is None else atr)
+    # A51 and E1 share this calculation. In whole-bp, close-only windows
+    # use one final division so equal rational distances have equal ranks.
+    only = frame.high.isna() | frame.low.isna()
+    if only.any():
+        whole = x.round().where((x - x.round()).abs() <= 1e-12)
+        numerator = 20 * (length * whole - whole.rolling(length).sum())
+        denominator = length * whole.diff().abs().where(only).rolling(20).sum()
+        exact = numerator / denominator.replace(0, np.nan)
+        value = exact.where(numerator.notna() & denominator.notna(), value)
+    return value
 
 
 def measurements(frame, bp=False):
     x, atr = frame.close, tr20(frame)
     ext = {}
     for length in (20, 100, 200):
-        e = (x - x.rolling(length).mean()) / atr
+        e = extension(frame, length, atr=atr)
         pct, n = rank(e)
         ext[str(length)] = dict(atr=scalar(e.iloc[-1]), pct=pct, n=n)
         ext[str(length)]["prior_pct"] = rank(e.iloc[:-1])[0]

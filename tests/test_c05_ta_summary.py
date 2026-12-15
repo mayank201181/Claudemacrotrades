@@ -102,6 +102,22 @@ def test_whole_bp_realized_volatility_preserves_equal_window_ranks():
         assert (result["pct"], result["n"]) == (pctile, count)
 
 
+def test_whole_bp_extension_matches_rational_distances_and_companion():
+    bp = np.random.default_rng(SEED).integers(-4, 5, 600).cumsum() + 400
+    f = frame(len(bp))
+    f["close"], f["high"], f["low"] = bp / 100 * 100, np.nan, np.nan
+    f.attrs.update(asset="US2Y", asset_class="Rates")
+    metrics = m.measurements(f, bp=True)
+    for n in (20, 100, 200):
+        expected = [(n * bp[i] - sum(bp[i-n+1:i+1])) * 20 / (n * sum(abs(np.diff(bp[i-20:i+1]))))
+                    for i in range(max(20, n-1), len(bp))]
+        np.testing.assert_array_equal(m.extension(f, n).dropna().to_numpy(), expected)
+        assert m.rank(expected)[0] == metrics["extension"][str(n)]["pct"]
+    assert comparisons.study_comparison(f, "D")["extension20"] == m.rank(m.extension(f))
+    f.iloc[-1, f.columns.get_loc("close")] += .125
+    assert m.extension(f).iloc[-1] == ((f.close - f.close.rolling(20).mean()) / m.tr20(f)).iloc[-1]
+
+
 def test_closed_periods():
     f = frame(1600)
     a = m.agreement("EURUSD", "g10_fx", f, 1)

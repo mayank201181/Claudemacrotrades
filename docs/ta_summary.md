@@ -29,6 +29,8 @@ For a reproducible read, resolve the branch to a commit and read the files at th
 | `laggard` | [Drivers](https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/drivers-data/laggards.json) USD peer-basket flag and horizon. Quote z reverses USD-side z for USD-quote pairs. When no horizon is selected upstream use the largest absolute z consistent with the flag. The trigger object stays private to this join. A carried or differently dated comparison is unmatched. |
 | `line` | Descriptive sentence assembled from fields on that row. It omits unmatched confluence and any forecast. |
 
+Close-only whole-bp extension uses an integer numerator and denominator. Whole-bp 20-session volatility uses integer sums and sums of squares. Both preserve exact ties. Fractional observations keep their original precision.
+
 Ranks use 100 × (prior observations below + half the ties) / prior valid observations. The current value never enters its own benchmark. Daily windows span at most 1,260 prior sessions and need 252 valid observations. Weekly windows span 260 and need 52. Each `n` gives actual coverage, so a shorter history is visible. State ages use all comparable completed episodes. A zero denominator has no rank.
 
 ## Compact text and checks
