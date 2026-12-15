@@ -200,16 +200,28 @@ def alt_data(today):
     return out, n_stale, head[2] if len(head) > 2 else "?"
 
 
+def _ages(txt, now):
+    """(hours since the 4H build, hours since the labels build) from the digest's own stamps, None if absent."""
+    out = []
+    for pat in (r"4H \+ TREND STATS built (\d{4}-\d\d-\d\d \d\d:\d\d) UTC", r"labels built (\d{4}-\d\d-\d\d \d\d:\d\d) UTC"):
+        m = re.search(pat, txt)
+        out.append((now - dt.datetime.strptime(m.group(1), "%Y-%m-%d %H:%M").replace(tzinfo=dt.timezone.utc)
+                    ).total_seconds() / 3600 if m else None)
+    return out
+
+
+def _h4_state(txt, now):
+    a4, al = _ages(txt, now)
+    s4 = "4H: no build stamp (STALE)" if a4 is None else f"4H built {a4:.1f} h ago ({'CURRENT' if a4 <= 3 else 'STALE: 4H rows are old'})"
+    sl = ("trend stats: no labels stamp (STALE)" if al is None else
+          f"trend stats from labels built {al:.1f} h ago ({'CURRENT' if al <= 26 else 'STALE: labels snapshot is old'})")
+    return s4 + "; " + sl
+
+
 def h4_digest(now=None):
-    """4H frame + Trend statistics digest (15 Dec 2026). Age from its own "built" stamp at read time."""
+    """4H frame + Trend statistics digest (15 Dec 2026). Ages from its own stamps at read time (4H and labels apart)."""
     txt = get("technicals-h4-data/h4_digest.txt", as_json=False)
-    m = re.search(r"built (\d{4}-\d\d-\d\d \d\d:\d\d) UTC", txt)
-    now = now or dt.datetime.now(dt.timezone.utc)
-    if not m:
-        return txt, "no build stamp (STALE)"
-    built = dt.datetime.strptime(m.group(1), "%Y-%m-%d %H:%M").replace(tzinfo=dt.timezone.utc)
-    hours = (now - built).total_seconds() / 3600
-    return txt, f"built {m.group(1)} UTC, {hours:.1f} h ago ({'CURRENT' if hours <= 3 else 'STALE: 4H rows are old'})"
+    return txt, _h4_state(txt, now or dt.datetime.now(dt.timezone.utc))
 
 
 def main():

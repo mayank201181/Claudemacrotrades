@@ -330,18 +330,30 @@ def ta_summary(today):
     return [head, "\n".join(out_lines)]
 
 
+def _ages(txt, now):
+    """(hours since the 4H build, hours since the labels build) from the digest's own stamps, None if absent."""
+    out = []
+    for pat in (r"4H \+ TREND STATS built (\d{4}-\d\d-\d\d \d\d:\d\d) UTC", r"labels built (\d{4}-\d\d-\d\d \d\d:\d\d) UTC"):
+        m = re.search(pat, txt)
+        out.append((now - dt.datetime.strptime(m.group(1), "%Y-%m-%d %H:%M").replace(tzinfo=dt.timezone.utc)
+                    ).total_seconds() / 3600 if m else None)
+    return out
+
+
+def _h4_state(txt, now):
+    a4, al = _ages(txt, now)
+    s4 = "4H: no build stamp (STALE)" if a4 is None else f"4H built {a4:.1f} h ago ({'CURRENT' if a4 <= 3 else 'STALE: 4H rows are old'})"
+    sl = ("trend stats: no labels stamp (STALE)" if al is None else
+          f"trend stats from labels built {al:.1f} h ago ({'CURRENT' if al <= 26 else 'STALE: labels snapshot is old'})")
+    return s4 + "; " + sl
+
+
 def h4_digest(today=None, now=None):
-    """4H frame + Trend statistics digest (15 Dec 2026, same-facts rule), inlined whole (~9 KB). Its age comes from
-    its own "built" stamp at bundle time; the hourly job keeps it within the hour on trading days."""
+    """4H frame + Trend statistics digest (15 Dec 2026, same-facts rule), inlined whole (~9 KB). Ages come from its
+    own stamps at bundle time, the 4H build and the daily labels build judged apart (Codex P1, PR #550); block B rows
+    also say when their own daily bar is sessions behind."""
     txt = get_text("technicals-h4-data/h4_digest.txt").rstrip()
-    m = re.search(r"built (\d{4}-\d\d-\d\d \d\d:\d\d) UTC", txt)
-    now = now or dt.datetime.now(dt.timezone.utc)
-    if m:
-        built = dt.datetime.strptime(m.group(1), "%Y-%m-%d %H:%M").replace(tzinfo=dt.timezone.utc)
-        hours = (now - built).total_seconds() / 3600
-        state = f"built {m.group(1)} UTC, {hours:.1f} h before this bundle ({'CURRENT' if hours <= 3 else 'STALE: 4H rows are old'})"
-    else:
-        state = "no build stamp (STALE)"
+    state = _h4_state(txt, now or dt.datetime.now(dt.timezone.utc))
     head = (f"### 2i 4-HOUR FRAME + TREND STATISTICS (Technicals 4H job; Trend statistics from the Trend labels job) "
             f"{state}. Block B lines carry each asset's own daily bar date. Descriptive context, not tested as a signal.")
     return [head, txt]

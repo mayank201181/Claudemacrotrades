@@ -35,7 +35,9 @@ def stats_line(r):
     if not s:
         return None
     u = s["unit"]
-    head = f"{r['asset']} {r.get('last_date', '.')} att {s.get('attention', '.')}"
+    lag = r.get("sessions_behind") or 0
+    late = f" STALE {lag} session{'s' if lag != 1 else ''} behind (expected {r.get('expected', '.')})" if r.get("stale") else ""
+    head = f"{r['asset']} {r.get('last_date', '.')}{late} att {s.get('attention', '.')}"
     if s["kind"] == "counter":
         eps = s["episodes"]
         at = (f"{s['realigned']}/{eps} realigned, {s['flipped']} flipped first" if eps else "no past episode this deep")
@@ -62,7 +64,10 @@ def render(h4, labels):
         out.append("4H not current: " + ", ".join(stale))
     lrows = sorted((r for r in (labels.get("rows") or []) if r.get("stats")),
                    key=lambda r: -(r["stats"].get("attention") or 0))
-    out.append(f"B TREND STATISTICS (daily TL1 rows, labels run {labels.get('run_date', '.')}; date = the asset's own bar). "
+    lb = str(labels.get("generated_utc") or "")[:16].replace("T", " ") or "unknown"
+    n_stale = sum(1 for r in lrows if r.get("stale"))
+    out.append(f"B TREND STATISTICS (daily TL1 rows; labels built {lb} UTC, run {labels.get('run_date', '.')}; "
+               f"{n_stale} of {len(lrows)} rows STALE; date = the asset's own bar, STALE rows say how many sessions behind). "
                "COUNTER = short trend against the primary: how far from MA20 and how past episodes this deep ended. "
                "ALIGNED = how stretched the MA5-MA35 gap is vs the asset's own aligned history. Sorted by attention.")
     out += [x for x in (stats_line(r) for r in lrows) if x]
