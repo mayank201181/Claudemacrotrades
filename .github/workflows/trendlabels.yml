@@ -12,6 +12,7 @@ on:
     - cron: '41 22 * * 1-5'
     - cron: '13 23 * * 1-5'   # catches a late Treasury or MOF file
     - cron: '17 10 * * 1-5'   # 18:17 SGT, after the Asia cash closes
+    - cron: '30 11 * * 1-5'   # pick up the 10:45 UTC Technicals comparisons after its 40m run window
   push:
     branches: [main]
     paths: ['scripts/trendlabels/**', '.github/workflows/trendlabels.yml']

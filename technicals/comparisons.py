@@ -113,3 +113,5 @@ if __name__ == "__main__":
     args = parser.parse_args()
     payload = build(args.root, args.public)
     (args.public / "ta_comparisons.json").write_bytes(encoded(payload))
+    from .audit import audit_output
+    audit_output(args.public)

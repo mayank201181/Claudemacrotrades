@@ -1,6 +1,6 @@
 # Technical state for the daily digests
 
-Read [ta_summary.txt](https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/trend-data/ta_summary.txt) once for a compact scan. For dates, exact denominators and optional details use [ta_summary.json](https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/trend-data/ta_summary.json). Both ship with `labels.json` and `report.txt` in one `trend-data` commit. Five consumers can reuse that one file. This change leaves their prompts and delivery schedules alone.
+Read [ta_summary.txt](https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/trend-data/ta_summary.txt) once for a compact scan. For dates, exact denominators and optional details use [ta_summary.json](https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/trend-data/ta_summary.json). Both ship with `labels.json` and `report.txt` in one `trend-data` commit. The additional 11:30 UTC pass follows the 10:45 UTC Technicals run so that the afternoon Asia snapshot can include its comparisons. Five consumers can reuse that one file. This change leaves their prompts and delivery schedules alone.
 
 For a reproducible read, resolve the branch to a commit and read the files at that commit. Otherwise compare the summary's `as_of` to `labels.generated_utc` and refresh on any difference. Never attach a current date to an old row. These are observations for comparison. A58 and C01 found no tradable edge.
 
