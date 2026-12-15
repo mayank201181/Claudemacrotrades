@@ -123,6 +123,12 @@
     return lag ? 'stale by '+lag+' days' : '';
   }
 
+  function scrollToSection(node) {
+    if (!node) return;
+    const bar=document.querySelector('.topbar')?.getBoundingClientRect().height || 0;
+    window.scrollBy({top:node.getBoundingClientRect().top-bar-8,behavior:'instant'});
+  }
+
   let stop = null;
   function unmount() { stop?.(); stop = null; }
   function render(host, {esc:e,store,active}) {
@@ -166,8 +172,8 @@
     stop=()=>{
       live=false;
       chartStop?.();
-      multi.stop();
-      multi.clearLink();
+      multi?.stop();
+      multi?.clearLink();
       window.removeEventListener('hashchange',navigate);
       requests.forEach(c=>c.abort());
       clearInterval(timer);
@@ -218,9 +224,9 @@
       `<div class="ag-seg" role="group" aria-label="${e(label)}">${Object.entries(menu).map(([k,text])=>
         `<button data-set="${key}" data-value="${e(k)}" aria-pressed="${k===selection}">${e(text)}</button>`).join('')}</div>`;
     const retry = msg=>`<div class="ag-empty" role="alert">${e(msg)} <button data-action="retry">Retry</button></div>`;
-    const multi = window.AnalogsMulti.create({e,day,isoDay,signed,ageTag,updateAges,plot,read,
-      historyLeg,windows:W,methods:METHODS,horizons:H,refresh:()=>show()});
-    if (multi.linked) state.view='multi';
+    const multi = window.AnalogsPortfolio && window.AnalogsMulti?.create({e,day,isoDay,signed,ageTag,updateAges,plot,read,
+      historyLeg,windows:W,methods:METHODS,horizons:H,scrollToSection,refresh:()=>show()});
+    if (multi?.linked || location.hash.startsWith('#legs=')) state.view='multi';
     // Opening a second copied view may only change the fragment. Supersede
     // the old Worker and rendering ticket, even during a slow first fetch.
     function navigate() {
@@ -232,7 +238,7 @@
       if ($('.ag-choose')) change('view',view);
       else state.view=view;
     }
-    window.addEventListener('hashchange',navigate);
+    if (multi) window.addEventListener('hashchange',navigate);
     const edition = ()=>state.archive ? index.summary.archive : index.summary;
     const tells = s => {
       const entry=(n,v)=>finite(v)?`<b>${signed(v)}</b><small>${n} cases</small>`:'—';
@@ -361,13 +367,17 @@
       const ticket=++epoch, v=state.view;
       const keepTable=$('.ag-joint')?.dataset.type===v && $('.ag-joint').open;
       chartStop?.();
-      multi.stop();
+      multi?.stop();
       mainMenu();
       const box=$('.ag-stage');
       box.innerHTML='<div class="ag-empty" role="status">Loading paths…</div>';
       try {
         let page;
         if (v==='multi') {
+          if (!multi) {
+            box.innerHTML='<div class="ag-empty" role="alert">Reload the app to load Multi. Other comparisons remain available.</div>';
+            return;
+          }
           await multi.open(assets,$('.ag-local'),box,()=>alive() && ticket===epoch);
           return;
         } else if (v==='asset'||v==='basket') {
@@ -397,7 +407,7 @@
     }
 
     function change(key,value) {
-      if (state.view==='multi' && key==='view' && value!=='multi') multi.clearLink();
+      if (state.view==='multi' && key==='view' && value!=='multi') multi?.clearLink();
       if (key==='edition') {
         state.archive=value==='archive';
         if (state.view==='cases') state.view='asset';
@@ -420,15 +430,13 @@
     }
 
     function scrollToChart() {
-      const top=$('.ag-explore').getBoundingClientRect().top;
-      const bar=document.querySelector('.topbar')?.getBoundingClientRect().height || 0;
-      window.scrollBy({top:top-bar-8,behavior:'instant'});
+      scrollToSection($('.ag-explore'));
     }
 
     async function load(mayReload=true) {
       const ticket=++epoch;
       chartStop?.();
-      multi.stop();
+      multi?.stop();
       root.innerHTML='<div class="ag-empty" role="status">Loading historical comparisons…</div>';
       try {
         const next=await read('index');
@@ -577,10 +585,15 @@
        ${joint?.band?`<div class="ag-band-key"><i></i>Median and full range · ${joint.band.count[0]} at match, ${joint.band.count[p.h]} at +${p.h}
          <button data-range aria-pressed="true">Hide band</button></div>`:''}
        <div class="ag-row ag-hint"><span>Drag to inspect · pinch to zoom</span><button data-unhide>Show all</button></div>
-       ${stats}${joint?.tables||outcomes(p,e)}<div class="ag-leghead"><span>Start to match · tap to hide</span>
+       ${stats}${joint?`<div class="ag-shortcuts">
+         <button data-jump="inputs">Settings ↑</button>
+         <button data-jump="pairs">Correlations ↓</button>
+         <button data-jump="pnl">${joint.band?'Contributions':'Moves'} ↓</button></div>`:outcomes(p,e)}
+       <div class="ag-leghead"><span>Start to match · tap to hide</span>
        <span>${p.daily?'+'+p.h+' move':'Calendar dates'}</span></div>
        <div class="ag-legend">${rows}</div>
-       <div class="ag-foot">${e(p.source)}${p.daily?' · reference '+e(day(asOf)):''}</div>`;
+       <div class="ag-foot">${e(p.source)}${p.daily?' · reference '+e(day(asOf)):''}</div>
+       ${joint?.tables||''}`;
     const svg=$('.ag-svg'), tip=$('.ag-tip');
     let band=joint?.band;
     let left=fullLeft, right=fullRight, xScale,yScale, width, height, cursor=null, pinch=null, drag=null;
@@ -717,6 +730,15 @@
       if (!b) return;
       if (b.dataset.zoom==='reset') reset();
       if (b.dataset.zoom==='in') zoom(.66);
+      if (b.dataset.jump) {
+        if (b.dataset.jump==='inputs') return scrollToSection(box.parentElement.querySelector('.ag-multi'));
+        const key=b.dataset.jump==='pairs'?'pairs':joint?.band?'pnl'+p.h:'moves';
+        const panel=$(`[data-table="${key}"]`);
+        if (panel) {
+          panel.open=true;
+          scrollToSection(panel);
+        }
+      }
       if (b.hasAttribute('data-range')) {
         band=band?null:joint.band;
         b.setAttribute('aria-pressed', String(!!band));

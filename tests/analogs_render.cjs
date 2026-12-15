@@ -270,9 +270,9 @@ async function multiNavigation() {
   const extra=await open(first.replace(app,tagged),{signed:true});
   await extra.p.waitForSelector('.ag-median');
   await extra.p.locator('[data-field=weight]').first().fill('55');
-  assert.match(extra.p.url(),/weights=55,40/);
+  await extra.p.waitForURL(/weights=55,40/);
   await extra.p.click('[data-tab=vol]');
-  assert.equal(extra.p.url(),tagged);
+  await extra.p.waitForURL(tagged);
   await extra.close();
 }
 
@@ -411,7 +411,12 @@ async function multiCharts() {
       }
     }
     await cmd('method','comove'); await ready();
-    assert.match(await p.locator('.ag-match-info').innerText(),/0\.5/);
+    assert.equal(await find('penalty').inputValue(),'0.5');
+    await find('penalty').selectOption('1');
+    await ready();
+    assert.match(p.url(),/penalty=1/);
+    await find('penalty').selectOption('0.5');
+    await ready();
     await cmd('win',250); await ready();
     await cmd('method','dtw'); await ready();
     await cmd('method','shape'); await ready();

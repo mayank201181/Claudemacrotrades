@@ -3,6 +3,7 @@
 (() => {
   'use strict';
   const DURATIONS = {2:1.9, 5:4.5, 10:8.5, 30:17};
+  const penalties = [0.25, 0.5, 1, 2];
   const finite = Number.isFinite;
   const presets = [
     ['Risk-parity trio','SPX','US10Y','DXY'],
@@ -32,7 +33,7 @@
 
   // Accept the simple query form too. Copy only the allowlisted display
   // settings into a fresh signed-in URL. The fragment stays out of HTTP logs.
-  const fields=['legs','w','weights','target','dur','win','method','fwd','full','plot','scale','native'];
+  const fields=['legs','w','weights','target','dur','win','method','penalty','fwd','full','plot','scale','native'];
   function fromLink(s,params,menus) {
     const ids=params.get('legs').split(',');
     if (![2,3].includes(ids.length) || !ids.every(v=>/^[A-Z0-9_]{1,32}:[LS]$/.test(v))) return false;
@@ -41,7 +42,8 @@
     if (new Set(names).size!==legs.length || names.includes('BASKET')) return false;
     const get=(k,fallback)=>params.has(k)?params.get(k):fallback;
     const target=number(get('target','10')), mode=get('w','eqvol'), plot=get('plot',names[0]);
-    if (!(target>0) || !['eqvol','custom'].includes(mode) ||
+    const penalty=number(get('penalty','0.5'));
+    if (!(target>0) || !penalties.includes(penalty) || !['eqvol','custom'].includes(mode) ||
         !(plot==='portfolio'||names.includes(plot))) return false;
     const durations=params.get('dur')?.split(','), weights=params.get('weights')?.split(',');
     if (durations && durations.length!==legs.length) return false;
@@ -59,7 +61,7 @@
     for (const [key,menu] of Object.entries(menus)) {
       if (params.has(key) && !Object.hasOwn(menu,params.get(key))) return false;
     }
-    Object.assign(s,{legs,mode,target,book:plot==='portfolio',active:Math.max(0,names.indexOf(plot)),
+    Object.assign(s,{legs,mode,target,penalty,book:plot==='portfolio',active:Math.max(0,names.indexOf(plot)),
       win:get('win',s.win),method:get('method',s.method),fwd:get('fwd',s.fwd),full:get('full')==='1',
       rescale:get('scale')==='rescaled',native:get('native')==='1'});
     return true;
@@ -74,6 +76,7 @@
     else q.set('target',s.target);
     if (s.legs.some(l=>l.duration!=null)) q.set('dur',s.legs.map(l=>l.duration??'').join(','));
     q.set('win',s.win); q.set('method',s.method); q.set('fwd',s.fwd);
+    if (s.method==='comove') q.set('penalty',s.penalty);
     if (s.full) q.set('full','1');
     q.set('plot',s.book?'portfolio':s.legs[s.active].symbol);
     if (s.rescale) q.set('scale','rescaled');
@@ -82,10 +85,10 @@
     return url;
   }
 
-  function create({e,day,isoDay,signed,ageTag,updateAges,plot,read,historyLeg,windows,methods,horizons,refresh}) {
+  function create({e,day,isoDay,signed,ageTag,updateAges,plot,read,historyLeg,windows,methods,horizons,scrollToSection,refresh}) {
     const math=window.AnalogsPortfolio;
     const menus={win:windows,method:{...methods,comove:'Path + co-movement'},fwd:horizons};
-    const defaults=()=>({...preset(0),win:'120',method:'vol',fwd:'60',native:false,book:false,rescale:false,full:false});
+    const defaults=()=>({...preset(0),win:'120',method:'vol',penalty:0.5,fwd:'60',native:false,book:false,rescale:false,full:false});
     const s=defaults();
     const start=new URL(location.href);
     const params=start.hash.startsWith('#legs=')?new URLSearchParams(start.hash.slice(1)):start.searchParams;
@@ -165,7 +168,9 @@
       return `<div class="ag-presets" role="group" aria-label="Multi-asset presets">${presetButtons}</div>
         <div class="ag-leg-list">${rows}</div>
         <div class="ag-row ag-ma-actions">
-          ${s.legs.length<3?button('find','+ Add leg',s.legs.length):'<span>Long bonds gain as yields fall.</span>'}
+          ${s.legs.length<3?button('find','+ Add leg',s.legs.length):s.legs.some(l=>l.type==='bond')?
+            '<span>Long bond = yield ↓</span>':'<span>Equal weight in match</span>'}
+          <button data-ma="results">Results ↓</button>
           <button data-ma="copy">Copy view</button>
         </div>
         <div class="ag-picker-results" hidden></div>
@@ -174,6 +179,9 @@
           const label=['Lookback','Method','Forward'][i];
           return `<div><span>${label}</span>${select(key,menu,s[key],label)}</div>`;
         }).join('')}</div>
+        ${s.method==='comove'?`<label class="ag-penalty">Path gap + <select data-ma="penalty" aria-label="Co-movement weight">
+          ${penalties.map(v=>`<option ${s.penalty===v?'selected':''}>${v}</option>`).join('')}</select>
+          × 60d correlation gap</label>`:''}
         ${+s.fwd>60?`<label class="ag-ma-check"><input type="checkbox" data-ma="full" ${s.full?'checked':''}> Require full +${s.fwd} · rerank by availability</label>`:''}
         <div class="ag-match-info"></div><div class="ag-ma-panel"></div>`;
     }
@@ -195,7 +203,8 @@
         rows.sort((a,b)=>priority(a)-priority(b));
         menu.innerHTML=rows.map(m=>{
           const leg=makeLeg(m.symbol), role=type(leg,m), missing=issue(m);
-          const label=missing?'Unavailable':picked.has(m.symbol)?'Selected':role==='level'?'Match only':role==='bond'?'Bond':m.group;
+          const label=m.projected?'SPX only':missing?'Unavailable':picked.has(m.symbol)?'Selected':
+            role==='level'?'Match only':role==='bond'?'Bond':m.group;
           return `<button data-ma="pick" data-position="${position}" data-v="${e(m.symbol)}"
             ${missing||picked.has(m.symbol)?'disabled':''}><span><b>${e(m.symbol)}</b> ${e(m.name)}</span>
             <small>${e(label)}</small></button>`;
@@ -220,9 +229,9 @@
         return `<p><b>${e(l.symbol)}</b> · ${e(day(m.last))} · ${e(m.source)}</p>`;
       }).join('');
       const turn=result.kind?`${result.width} sessions since the ${e(first.symbol)} ${first.type==='bond'?'yield ':''}${result.kind}. `:'';
-      const penalty=s.method==='comove'?' Path gap + 0.5 × RMS gap in 60-session pair correlations.':'';
+      const penalty=s.method==='comove'?' The correlation gap is the RMS difference across the pairs.':'';
       return `<details class="ag-common"><summary>Common close · ${day(close)}</summary>
-        <p>Joint history starts ${day(result.first)}. Each leg gets equal weight in the match. The first leg sets the turn. Switching sides or resizing the book preserves the dates.</p>
+        <p>Joint history starts ${day(result.first)}. Each leg gets equal weight in the match. The first leg sets the turn. Switching sides or resizing the book preserves the dates. Replacing a leg resets sizing to equal-vol.</p>
         ${notes}</details><div class="ag-leg-ages">${s.legs.map(l=>`<span>${e(l.symbol)} ${ageTag(l.symbol,close)}</span>`).join('')}</div>
         <p>${turn}Common sessions only, no holiday fills.${penalty}</p>`;
     }
@@ -287,7 +296,7 @@
       const mode=book?(s.rescale?'Rescaled to today’s vol':'Historical %')+' · % NAV':
         (s.native?unit:'Daily vol units')+(bond?` · duration ${l.duration}y`:'');
       const source=book?'Fixed notionals · no carry, fees or rebalancing':'Signed move · '+(unit==='bp'?'bp':'%');
-      return {multi:true,daily:true,method:s.method,title,unit:mode,native:unit,
+      return {daily:true,method:s.method,title,unit:mode,native:unit,
         clock:'Common sessions from match',w,h,n:result.n,lines,source,band:book?.band,
         extra:pairs(result,lines)+(book?contributions(book,lines,h):jointMoves(result,lines,h))};
     }
@@ -348,7 +357,7 @@
         if (draft || badLink) clearLink();
         else setURL(address(s));
         for (const b of slot.querySelectorAll('[data-ma=preset]'))
-          b.setAttribute('aria-pressed',String(!draft && isPreset(+b.dataset.v,assets)));
+          b.setAttribute('aria-pressed',String(!draft && !badLink && isPreset(+b.dataset.v,assets)));
       }
       function metrics(b) {
         panel.querySelectorAll('[data-weight]').forEach((el,i)=>el.textContent=signed(b?.weights[i],''));
@@ -427,6 +436,7 @@
       slot.oninput=ev=>{ if (ev.target.dataset.field) edit(); };
       slot.onchange=ev=>{
         const key=ev.target.dataset.ma;
+        if (key==='penalty') { s.penalty=+ev.target.value; refresh(); }
         if (key==='native') { s.native=ev.target.checked; display(); }
         if (key==='full') { s.full=ev.target.checked; refresh(); }
       };
@@ -434,6 +444,7 @@
         const b=ev.target.closest('button[data-ma]');
         if (!b || b.disabled) return;
         const {ma,v,position}=b.dataset;
+        if (ma==='results') return scrollToSection($('.ag-match-info'));
         if (ma==='discard') { draft=null; display(); return; }
         if (draft && ['leg','book','long','short','mode','scale'].includes(ma)) {
           panel.querySelector('[aria-invalid=true]')?.focus();
@@ -506,13 +517,14 @@
       }
       const minimum=s.full?Math.max(60,+s.fwd):60;
       const metas=s.legs.map(l=>assets.get(l.symbol));
-      const key=[...metas.map(m=>m.rev),s.win,s.method,minimum].join('/');
+      const penalty=s.method==='comove'?s.penalty:0;
+      const key=[...metas.map(m=>m.rev),s.win,s.method,penalty,minimum].join('/');
       let data=results.get(key);
       if (!data) {
         status.textContent='Loading '+metas.map(m=>m.symbol).join(' · ')+'…';
         const legs=await Promise.all(metas.map(async m=>historyLeg(await read('assets/'+m.symbol,m.rev),m)));
         if (!active()) return;
-        data=await search({legs,method:s.method,minimum,win:s.win==='turn'?'turn':+s.win},status);
+        data=await search({legs,method:s.method,penalty,minimum,win:s.win==='turn'?'turn':+s.win},status);
         if (!active() || !data) return;
         if (data.error) return report(data.error);
         data.units=legs.map(l=>l.unit);

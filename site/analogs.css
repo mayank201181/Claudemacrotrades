@@ -223,6 +223,8 @@
 .ag-ma-groups [aria-label=Method] button, .ag-ma-tabs button, .ag-alloc [aria-label="Portfolio comparison"] button { flex: auto; }
 .ag-ma-check { font-size: 12px; display: flex; align-items: center; gap: 6px; cursor: pointer; }
 .ag-ma-check input { width: 16px; height: 16px; min-height: 26px; accent-color: var(--accent); }
+.ag-penalty { font-size: 12px; color: var(--muted); }
+.ag-penalty select { width: auto; padding: 4px; font: 500 16px var(--mono); }
 .ag-common summary { padding: 2px 0; }
 .ag-common p { margin: 5px 0; }
 .ag-ma-panel { min-width: 0; }
@@ -247,6 +249,10 @@
 .ag-alloc summary { padding: 3px 0; }
 .ag-alloc p { margin: 4px 0; }
 .ag-ma-table { border-block-start: 1px solid var(--line); }
+.ag-foot + .ag-ma-table { margin-top: 9px; }
+.ag-shortcuts { display: flex; justify-content: space-between; gap: 3px; }
+.ag-shortcuts button { font-size: 12px; font-weight: 600; color: var(--accent);
+  background: transparent; border: 0; padding: 3px 0; }
 .ag-ma-table table { margin: 0 0 5px; }
 .ag-ma-table td, .ag-ma-table th { font-size: 12px; }
 .ag-ma-table th i { width: 18px; margin: 0 0 2px; }
@@ -273,6 +279,7 @@
   .ag-pick-row .ag-leg-id { padding: 3px 5px; line-height: 1.2; }
   .ag-leg-id b { font-size: 12px; }
   .ag-ma-actions { font-size: 11px; }
+  .ag-shortcuts button, .ag-ma-actions button { font-size: 11px; }
   .ag-alloc { padding: 6px; }
   .ag-alloc th, .ag-alloc td { font-size: 11px; }
   .ag-alloc input[data-field=weight] { width: 59px; }

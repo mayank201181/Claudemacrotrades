@@ -183,8 +183,9 @@
     return chosen;
   }
 
-  function match({legs, win, method, minimum = 60}, progress, inspect) {
+  function match({legs, win, method, minimum = 60, penalty = 0.5}, progress, inspect) {
     if (!['vol', 'shape', 'dtw', 'comove'].includes(method) ||
+        !Number.isFinite(penalty) || penalty<0 ||
         ![60, 120, 250].includes(minimum) || !(win === 'turn' || [20, 60, 120, 250].includes(+win)))
       throw Error('Invalid comparison settings.');
     progress?.(0);
@@ -229,7 +230,7 @@
             const d = reference.correlations[k] - stats.correlations[k];
             ss += d*d;
           }
-          distance += 0.5 * Math.sqrt(ss / stats.correlations.length);
+          distance += penalty * Math.sqrt(ss / stats.correlations.length);
         }
         if (!Number.isFinite(distance)) continue;
         costs[j] = distance;

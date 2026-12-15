@@ -42,6 +42,17 @@ for (const {legs, common, jobs} of fixtures) {
     assert.equal(scores.size, eligible.length, label);
     // Compare every eligible date, including the losers.
     for (const [date, score] of eligible) near(scores.get(date), score, label);
+    if (method==='comove' && win===120 && minimum===60) {
+      const base=new Map(jobs.find(j=>j.method==='vol' && j.win===win && j.minimum===minimum).eligible);
+      const combined=new Map(eligible);
+      for (const penalty of [.25,1,2]) {
+        const weighted=match({legs,win,method,minimum,penalty},null,(d,value)=>{
+          const gap=2*(combined.get(d)-base.get(d));
+          near(value,base.get(d)+penalty*gap,label);
+        });
+        assert.equal(weighted.n,eligible.length);
+      }
+    }
     assert.equal(result.lines.length, lines.length, label);
     for (const [rank, {i, tail, sigma, correlations}] of lines.entries()) {
       const line = result.lines[rank];
@@ -85,6 +96,7 @@ const legs = ['A','B'].map((symbol,k)=>({
   values:Float64Array.from({length:423}, (_,i)=>1+(i+k)%2)
 }));
 const query = {legs, win:20, method:'vol'};
+assert.throws(()=>match({...query,method:'comove',penalty:-1}),/settings/i);
 const picks = match(query).lines.slice(1);
 assert.deepEqual(picks.map(l=>l.dates[20]/86400000), [60,120,180,240,300]);
 assert.equal(picks.at(-1).dates.at(-1), legs[0].dates.at(-62));
