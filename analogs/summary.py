@@ -163,6 +163,7 @@ def _rolling(series, now):
     def line(i, extra, label, note=""):
         return dict(label=label, start=_iso(x.index[i-20]), end=_iso(x.index[i]),
                     through=_iso(x.index[i+extra]), x=list(range(-20, extra+1)), zero=20,
+                    dates=[_iso(d) for d in x.index[i-20:i+extra+1]],
                     y=scaled(i, extra).round(5).tolist(), note=note)
 
     today = scaled(len(p)-1, 0)
@@ -190,7 +191,7 @@ def _rolling(series, now):
         for j in range(0, len(group), 5):
             key = f"case-{code}-{j//5+1}"
             case["pages"].append(key)
-            lines = [line(len(p)-1, 0, "Current")]
+            lines = [line(len(p)-1, 0, "Reference")]
             for rank, pos in enumerate(group[j:j+5], j+1):
                 lines.append(line(idx[pos], h, f"#{rank}", f"SPX {final[pos]:+.2f}% by close {h}"))
             pages.append(dict(id=key, title=f"SPX · {labels[k]} · {j//5+1}/{(len(group)+4)//5}",

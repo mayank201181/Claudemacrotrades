@@ -155,7 +155,7 @@ def _path(monthly, match, forward, cutoff):
 
 def _line(name, dates, y, zero, step=1, note=""):
     dates = [pd.Timestamp(d).date().isoformat() for d in dates]
-    return dict(label=name, start=dates[0], end=dates[zero], through=dates[-1], zero=zero,
+    return dict(label=name, start=dates[0], end=dates[zero], through=dates[-1], zero=zero, dates=dates,
                 x=[(i - zero) * step for i in range(len(dates))],
                 y=np.round(y, 6).tolist(), note=note)
 

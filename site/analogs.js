@@ -302,6 +302,7 @@
 
     async function show(mayReload=true) {
       const ticket=++epoch, v=state.view;
+      const keepTable=$('.ag-joint')?.dataset.type===v && $('.ag-joint').open;
       chartStop?.();
       mainMenu();
       const box=$('.ag-stage');
@@ -323,8 +324,10 @@
           if (!alive() || ticket!==epoch) return;
           page=otherPage(pages);
         }
-        if (page) chartStop=plot(box,page,e);
-        else box.innerHTML='<div class="ag-empty">No eligible comparisons for this selection. Try a shorter window or allow partial histories.</div>';
+        if (page) {
+          chartStop=plot(box,page,e);
+          if (keepTable && $('.ag-joint')) $('.ag-joint').open=true;
+        } else box.innerHTML='<div class="ag-empty">No eligible comparisons for this selection. Try a shorter window or allow partial histories.</div>';
       } catch(err) {
         if (!alive() || ticket!==epoch) return;
         if (err instanceof Mixed && mayReload) return load(false);
@@ -344,7 +347,14 @@
           state.macro='macro-'+value+'-'+name.join('-');
         }
       }
-      brief(); show();
+      if (key==='edition') brief();
+      if (key==='view' || key==='caseId') {
+        root.querySelectorAll('.ag-case').forEach((b,i)=>{
+          const chosen=state.view==='cases' && edition().cases[i].pages.includes(state.caseId);
+          b.setAttribute('aria-pressed',String(chosen));
+        });
+      }
+      show();
     }
 
     function scrollToChart() {
@@ -433,15 +443,26 @@
     load();
   }
 
-  function allLegs(p,e) {
-    if (!p.joint) return '';
+  function outcomes(p,e) {
+    const monthly=p.clock.startsWith('Months');
+    if (!p.joint && !monthly) return '';
     const heading=p.lines.slice(1).map((l,i)=>`<th class="ag-line${i+1}"><i></i>
       ${e(short(l.end))}<br>${e(l.end.slice(0,4))}</th>`).join('');
+    if (monthly) {
+      const macro=p.id.startsWith('macro-'), levels=p.clock==='Months from period end';
+      const steps=(macro?[1,3,6]:[12,24,36,48]).filter(x=>p.lines.some(l=>l.x.includes(x)));
+      const rows=steps.map(x=>`<tr><th>+${x}m</th>${p.lines.slice(1).map(l=>{
+        const v=l.y[l.x.indexOf(x)];
+        return '<td>'+(!finite(v)?'—':levels?v.toFixed(2):signed(v,''))+'</td>';
+      }).join('')}</tr>`).join('');
+      return `<details class="ag-joint" data-type="${macro?'macro':'capex'}"><summary>${levels?'Reported levels':'Changes from match'} · ${e(p.unit)}</summary>
+        <div><table><thead><tr><th>Match</th>${heading}</tr></thead><tbody>${rows}</tbody></table></div></details>`;
+    }
     const body=p.joint.map(({name,unit,moves})=>{
       const cells=moves.map(v=>`<td>${signed(v,'',unit==='bp'?1:2)}</td>`).join('');
       return `<tr class="${name===p.title?'ag-current':''}"><th>${e(name)}<small>${e(unit)}</small></th>${cells}</tr>`;
     }).join('');
-    return `<details class="ag-joint"><summary>All six legs at +${p.h}</summary>
+    return `<details class="ag-joint" data-type="basket"><summary>All six legs at +${p.h}</summary>
       <p>Each column follows one joint match. Yield changes are in basis points.</p>
       <div><table><thead><tr><th>Match</th>${heading}</tr></thead><tbody>${body}</tbody></table></div></details>`;
   }
@@ -450,6 +471,9 @@
     const lines=p.lines, $=s=>box.querySelector(s);
     const fullLeft=Math.min(...lines.map(l=>l.x[0])), fullRight=p.h||Math.max(...lines.map(l=>l.x.at(-1)));
     const total=fullRight-fullLeft, hidden=new Set(), pointers=new Map();
+    // Filing panels use annual points on a month axis. Snap only to observations.
+    const increment=Math.min(...lines.map(l=>l.x[1]-l.x[0]));
+    const minSpan=Math.min(total,Math.max(5,increment*1.5));
     const asOf=lines[0].end, units=p.daily?p.native:'';
     const nativeValue=(x)=>signed(x,units==='bp'?' bp':units,units==='bp'?1:2);
     const finals=lines.slice(1).map(l=>l.move).filter(finite);
@@ -486,7 +510,7 @@
        </div>
        <div class="ag-axis">${e(p.clock)}</div>
        <div class="ag-row ag-hint"><span>Drag to inspect · pinch to zoom</span><button data-unhide>Show all</button></div>
-       ${stats}${p.daily?allLegs(p,e):''}<div class="ag-leghead"><span>Start to match · tap to hide</span>
+       ${stats}${outcomes(p,e)}<div class="ag-leghead"><span>Start to match · tap to hide</span>
        <span>${p.daily?'+'+p.h+' move':'Calendar dates'}</span></div>
        <div class="ag-legend">${rows}</div>
        <div class="ag-foot">${e(p.source)}${p.daily?' · reference '+e(day(asOf)):''}</div>`;
@@ -495,7 +519,6 @@
     const pad={l:40,r:12,t:26,b:27};
     const clamp=(x,l,h)=>Math.max(l,Math.min(h,x));
     const xFrom=client=>left+(client-svg.getBoundingClientRect().left-pad.l)/(width-pad.l-pad.r)*(right-left);
-    const moveAt=(l,x)=>l.y[l.x.indexOf(x)];
     const fix=n=>+n.toFixed(2);
     const stencil=(k,x1,y1,x2,y2)=>`<line class="${k}" x1="${x1}" x2="${x2}" y1="${y1}" y2="${y2}"/>`;
     const label=(text,x,y,anchor='middle')=>`<text x="${x}" y="${y}" text-anchor="${anchor}">${e(text)}</text>`;
@@ -506,18 +529,19 @@
       if (!finite(target) || target<left-.51 || target>right+.51) {
         cursor=null; tip.hidden=true; overlay.innerHTML=''; return;
       }
-      const x=clamp(Math.round(target),Math.ceil(left),Math.floor(right));
+      const x=increment*clamp(Math.round(target/increment),Math.ceil(left/increment),Math.floor(right/increment));
       cursor=x;
       const px=xScale(x);
       let dots=stencil('ag-track',px,pad.t,px,height-pad.b);
       let content='';
       lines.forEach((l,i)=>{
         if (hidden.has(i)) return;
-        const y=moveAt(l,x);
+        const point=l.x.indexOf(x), y=l.y[point];
         if (!finite(y)) return;
         dots+=`<circle class="ag-line${i}" cx="${px}" cy="${yScale(y)}" r="3.4"/>`;
-        const date=l.dates?day(l.dates[l.zero+x]):x===0?day(l.end):l.label;
-        content+=`<div class="ag-line${i}"><i></i>${e(date)}<b>${signed(y,suffix)}</b></div>`;
+        const stamp=l.dates?.[point] || (x===0?l.end:point===0?l.start:point===l.x.length-1?l.through:null);
+        const value=p.clock==='Months from period end'?y.toFixed(2)+suffix:signed(y,suffix);
+        content+=`<div class="ag-line${i}"><i></i>${e(stamp?day(stamp):l.label)}<b>${value}</b></div>`;
       });
       overlay.innerHTML=dots;
       tip.hidden=!content;
@@ -533,7 +557,7 @@
       lines.forEach((l,i)=>{
         if (hidden.has(i)) return;
         for (let j=0;j<l.x.length;j++) {
-          if (l.x[j]>=left-1 && l.x[j]<=right+1 && finite(l.y[j])) ys.push(l.y[j]);
+          if (l.x[j]>=left-increment && l.x[j]<=right+increment && finite(l.y[j])) ys.push(l.y[j]);
         }
       });
       if (!ys.length) ys.push(0);
@@ -566,8 +590,8 @@
         placed.push([a,b]);
         d+=stencil(major?'ag-pivot':'ag-grid',px,pad.t,px,yb)+label(tick(x),px,yb+17,align);
       };
-      put(0,true); put(Math.ceil(left)); put(Math.floor(right));
-      const gap=Math.max(1,(right-left)*65/w);
+      put(0,true); put(Math.ceil(left/increment)*increment); put(Math.floor(right/increment)*increment);
+      const gap=Math.max(increment,(right-left)*65/w);
       const every=[1,2,3,5,6,10,12,20,25,30,50,60,100,125,200,250,500].find(a=>a>=gap)||500;
       for (let k=Math.ceil(left/every)*every;k<right;k+=every) put(k);
       d+='<g clip-path="url(#ag-bounds)">';
@@ -586,14 +610,14 @@
       }
       svg.innerHTML=d+'</g><g class="ag-focus"></g>';
       $('[data-zoom="out"]').disabled=right-left>=total-.01;
-      $('[data-zoom="in"]').disabled=right-left<=Math.min(total,5)+.01;
+      $('[data-zoom="in"]').disabled=right-left<=minSpan+.01;
       $('.ag-hint span').textContent=right-left<total-.01?'Drag to pan · tap for values':'Drag to inspect · pinch to zoom';
       $('[data-unhide]').disabled=!hidden.size;
       inspect(cursor);
     }
 
     function setRange(span,anchor,position) {
-      span=clamp(span,Math.min(5,total),total);
+      span=clamp(span,minSpan,total);
       left=clamp(anchor-span*position,fullLeft,fullRight-span);
       right=left+span;
       cursor=null;
@@ -626,7 +650,7 @@
       else if (ev.key==='-') zoom(1/.66);
       else if (ev.key==='Escape') reset();
       else if (['ArrowLeft','ArrowRight'].includes(ev.key)) {
-        const jump=ev.key==='ArrowRight'?1:-1;
+        const jump=ev.key==='ArrowRight'?increment:-increment;
         inspect(clamp((cursor??clamp(0,left,right))+jump,Math.ceil(left),Math.floor(right)));
       } else return;
       ev.preventDefault();

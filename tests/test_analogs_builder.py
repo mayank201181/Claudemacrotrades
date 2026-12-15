@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from analogs import daily, markets, paths, publish, summary
+from analogs import capex, daily, markets, paths, publish, summary
 
 
 NOW = pd.Timestamp(str(20261215), tz="UTC") + pd.Timedelta(hours=23)
@@ -31,15 +31,16 @@ def make_edition():
         else:
             view = dict(book, legs=[sym])
         books[sym] = view
-        rows.append(dict(symbol=sym, group="Example", name=sym, source="Generated",
+        rows.append(dict(symbol=sym, group="Equities", name=sym, source="Generated",
                          last=day, first=ix[0].date().isoformat(), n=len(ix), windows=list(view["groups"]),
                          expected=day, clock="test", projected=False))
-    clocks = {"test": [[int(NOW.timestamp()),day]]}
+    clocks = {"test": [[int(NOW.timestamp()), day], [int(NOW.timestamp())+86400,
+                                                     (NOW+timedelta(days=1)).date().isoformat()]]}
     report, cases = summary.build({"SPX":s}, NOW)
     def page(name):
         return [{**cases[0], "id":name}]
     return publish.build(NOW, rows, books, clocks, report,
-                         dict(cases=cases, macro=page("macro-broad-SPX"), capex=page("capex-synthetic")))
+                         dict(cases=cases, macro=page("macro-broad-SPX"), capex=capex._filings(day)))
 
 
 def write(folder, files):
@@ -47,6 +48,16 @@ def write(folder, files):
         target = folder / name
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(body)
+
+
+def test_only_observed_inspection_dates():
+    page = json.loads(make_edition()["cases.json"])["data"][0]
+    publish.check_page(page)
+    leg = page["lines"][1]
+    assert leg["dates"][leg["zero"]] == leg["end"]
+    leg["dates"][1] = leg["dates"][0]
+    with pytest.raises(ValueError, match="inspection dates"):
+        publish.check_page(page)
 
 
 def test_publication_deterministic_bounded_and_guarded(tmp_path):

@@ -333,6 +333,7 @@ def _line(table, target, unit, label, note, historical=False, gaps=False):
         moves *= 100/abs(values[PRE])
     start, end, through = (span.date.iloc[i].date().isoformat() for i in (0, PRE, -1))
     return dict(label=label, start=start, end=end, through=through, zero=PRE, note=note,
+                dates=[d.date().isoformat() for d in span.date],
                 x=list(range(-PRE, len(span)-PRE)),
                 y=[round(float(a), 5) if np.isfinite(a) else None for a in moves])
 
@@ -377,7 +378,7 @@ def _panel(x, prices, day, design, rank=False, *, due=None):
     out = []
 
     def add(key, name, table, unit, current, note, gaps=False):
-        live = _line(table, current, unit, "Latest", note, gaps=gaps)
+        live = _line(table, current, unit, "Reference", note, gaps=gaps)
         if not live:
             return
         lines = [live]

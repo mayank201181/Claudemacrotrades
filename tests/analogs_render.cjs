@@ -126,8 +126,14 @@ async function charts(){
   };
   await show();
   const start = await p.locator('.ag-entry strong').allTextContents();
+  await p.click('.ag-tells summary');
+  await p.click('[data-action=chart]');
+  const chartTop=async()=>(await p.locator('.ag-explore').boundingBox()).y;
+  const top=await chartTop();
   for (const h of [20,120,250,60]) {
     await cmd('forward',h); await show();
+    assert.ok(await p.locator('.ag-tells table').isVisible());
+    assert.ok(Math.abs((await chartTop())-top)<3);
     assert.deepEqual(await p.locator('.ag-entry strong').allTextContents(),start);
   }
   await cmd('forward',250);
@@ -140,7 +146,25 @@ async function charts(){
     if (tail<250) assert.equal(value,'—');
     else assert.equal(parseFloat(value),Number(expected.toFixed(2)));
   }
+  await p.check('[data-flag=complete]');
+  const full=book.groups['120'].vol['250'].refs;
+  if(full.length) {
+    await show();
+    assert.equal(await p.locator('.ag-entry').count(),1+full.length);
+    for (const [k,[i]] of full.entries()){
+      const row=p.locator('.ag-entry').nth(k+1);
+      assert.equal(parseFloat(await row.locator('b').textContent()),Number(book.traces[i].legs[0].moves['250'].toFixed(2)));
+    }
+  }else await p.waitForSelector('.ag-stage .ag-empty');
+  await p.uncheck('[data-flag=complete]');
   await cmd('forward',60);
+  await p.click('[data-action=find]');
+  await p.fill('.ag-find input','EUR/USD');
+  await p.locator('.ag-find input').press('Enter');
+  await p.waitForSelector('.ag-svg');
+  assert.equal(await p.locator('.ag-picker > select').inputValue(),'EURUSD');
+  await p.selectOption('.ag-picker > select','SPX');
+  await show();
   await p.click('[data-zoom=in]');
   assert.equal(await p.locator('[data-zoom=out]').isDisabled(),false);
   await p.locator('.ag-svg').press('ArrowRight');
@@ -165,15 +189,38 @@ async function charts(){
   assert.equal(await p.locator('.ag-joint tbody tr').count(),6);
   assert.match(await p.locator('.ag-joint .ag-current th').innerText(),/US10Y/);
   assert.equal(await p.locator('.ag-joint .ag-current td').count(),(await p.locator('.ag-entry').count())-1);
+  await cmd('leg','DXY');await show();
+  assert.ok(await p.locator('.ag-joint table').isVisible());
+  assert.match(await p.locator('.ag-joint .ag-current th').innerText(),/DXY/);
   await cmd('view','macro');await show();
+  if (await p.locator('[data-type=macro]').count()) {
+    await p.click('[data-type=macro] summary');
+    assert.deepEqual(await p.locator('.ag-joint tbody th').allTextContents(),['+1m','+3m','+6m']);
+  }
   await cmd('view','capex');await show();
+  await p.selectOption('[data-input=capex]','capex-cash');
+  await show();
+  await p.locator('.ag-svg').press('ArrowRight');
+  assert.match(await p.locator('.ag-tip').innerText(),/^\+12 · .*\d{1,2} [A-Z][a-z]+ \d{4}/s);
+  await p.click('[data-type=capex] summary');
+  assert.deepEqual(await p.locator('.ag-joint tbody th').allTextContents(),['+12m','+24m']);
   await cmd('edition','archive');
   await p.click('.ag-tells summary');
   assert.ok(await p.locator('.ag-tells table').isVisible());
   await p.click('.ag-case2');await show();
+  assert.equal(await p.locator('.ag-case2').getAttribute('aria-pressed'),'true');
+  assert.ok((await chartTop())<235);
   await p.setViewportSize({width:1100,height:850});
   await show();
   assert.ok(['index.json','assets/SPX.json','assets/BASKET.json','macro.json','capex.json','cases.json'].every(s=>downloads.includes(s)));
+  const idx=file('index.json'), spx=idx.universe.find(a=>a.symbol==='SPX');
+  const [,due]=idx.clocks[spx.clock][1], elapsed=(Date.parse(due)-Date.parse(spx.last))/86400000;
+  await p.evaluate(t=>{Date.now=()=>t;},idx.clocks[spx.clock][1][0]*1000);
+  await cmd('edition','weekly');await show();
+  assert.equal(await p.locator('.ag-brief [data-age]').textContent(),'stale by '+elapsed+' days');
+  await p.evaluate(t=>{Date.now=()=>t;},Date.parse(idx.cutoff)+36*86400000);
+  await cmd('method','shape');await show();
+  assert.match(await p.locator('.ag-local [data-age]').textContent(),/schedule expired/);
   await p.click('[data-tab=vol]');
   assert.equal(await p.locator('.ag').count(),0);
   await close();

@@ -10,6 +10,7 @@ The weekly edition shows how earlier paths unfolded. The matches describe one re
 - The dated December brief preserves the original loss screen, three groups, checkpoint and all its SPX overlays. Selecting a group opens its closest five paths. The selector reaches the rest.
 - In **Asset**, use **Find** or the grouped list. In **Basket**, changing the leg holds all match dates fixed. Open the six-leg table for native moves. Switch to **Macro** for state matches, or **Capex** for boom comparisons and dated accounts. Tap any legend row to hide or restore that path. This never changes the sample behind the figures.
 - Drag across the chart for point values. Zoom with the buttons, a pinch or Ctrl/Command plus the wheel. Drag to pan once zoomed. Arrow keys step the cursor. Escape or Reset restores the view. Each legend gives the start and match date. “Through” gives the last displayed historical observation.
+- Below the monthly charts, **Changes from match** shows one, three and six months for macro states and annual intervals for dated booms. **Reported levels** shows the ratio or indexed value for the fixed company comparisons. The cursor moves in full reporting years on those charts. Missing observations appear as dashes.
 
 ## Daily comparison rules
 
