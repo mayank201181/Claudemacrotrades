@@ -2136,6 +2136,18 @@ a compliance view). Details in `docs/history.md`.
     NEXT: Analogs tab (his ask) requested from Codex as a separate draft PR `astra/c04-analogs-tab` (data branch
     `analogs-data`, weekly job, ?view=analogs); verify, Codex review, merge.
 
+86. **Alt data tab (15 Dec 2026; owner's ask, thread "Build alternative data tab", from an X post on TSA numbers).**
+    LIVE (PR #535 merged 4f4df90, Codex clear). Job `alt.yml` (06:15 SGT, +22:30, 01:30) runs `altdata/build.py`,
+    publishes `alt.json` + `alt_summary.txt` to `alt-data`; tab **Alt data** (`site/altdata.js`); desk pack section A
+    (Fable, Opus; inside bundle 2g for the Gemini three; project copies of deskpack.py and bundle.py updated to main);
+    desk health `alt_tab`. Series: TSA (day-of-week and holiday-adjusted YoY, 91d, MTD, percentiles since 2023,
+    seasonal rank, vs 2019), EIA jet fuel and gasoline product supplied, claims, NY Fed WEI, Indeed postings
+    US/UK/CA/AU/DE/FR. tsa.gov blocks cloud curl (Akamai); owner said yes 15 Dec to a daily read, and the Actions job
+    reads it fine. Add a series = fetcher + one `altdata/registry.py` entry; candidates in `docs/altdata.md`
+    (Treasury withheld taxes, Chicago Fed CARTS, HK arrivals, Korea 20-day exports next; Redbook/STR/MBA paid).
+    First read 15 Dec: TSA Dec MTD -5.5% is not a holiday artefact (Thanksgiving aligns at 364 days); 28d trend -2%,
+    negative since about June; jet fuel, gasoline, claims, WEI and Indeed US do not confirm a macro slowdown.
+
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
 - 15 Dec: CSI 300 up × USDCNH up spot-struck dual digital evaluated (owner's ask): cheap only because the forward prices about 3% a year of CNY strength. Risk-neutral at long-run correlation of about 9% (3M) and 7% (6M); realised correlation is +0.3 short-run but -0.2 to -0.3 long-run. Lean: not a core trade; bid only at 11x or better (3M), ideally after the Trump-Xi meeting. Note in project files `hybrid_dd/csi300_up_usdcnh_up_dual_digital_15dec2026.md`.
