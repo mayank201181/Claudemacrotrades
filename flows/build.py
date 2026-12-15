@@ -75,9 +75,30 @@ def markets(root, now, *, gbp=False):
                     raise diag.Fault('fx_metadata')
                 series[sym] = pd.Series({pd.Timestamp(k): v.close for k, v in bars.items()},
                                         dtype=float).sort_index()
-        if not len(series[sym]) or series[sym].index[0] > (pd.Timestamp('2025-08-27') if sym=='GBPUSD' else START):
+        # The sealed vault can hold less than the study's 2016 panel (capped hourly
+        # sources). Publish from the shared FX start instead of failing, but never
+        # with under ~13 months of history.
+        if not len(series[sym]) or series[sym].index[0] > pd.Timestamp(now.date()) - pd.Timedelta(days=400):
             raise diag.Fault('fx_history_short')
     return series
+
+
+def calendar_start(quotes):
+    """START, or the first Monday on which every FX quote exists, whichever is later."""
+    first = max([START] + [q.index[0] for q in quotes.values() if len(q)])
+    return first if first.weekday()==0 else first + pd.offsets.Week(weekday=0)
+
+
+def carry(panel, rows):
+    """Prepend previously published values dated before this panel's first row."""
+    if panel.empty:
+        return panel
+    old = {pd.Timestamp(r['date']): {k: v['value'] for k, v in r['series'].items()}
+           for r in rows if pd.Timestamp(r['date']) < panel.index[0]}
+    if not old:
+        return panel
+    prefix = pd.DataFrame.from_dict(old, orient='index').reindex(columns=panel.columns).astype(float)
+    return pd.concat([prefix.sort_index(), panel])
 
 
 def distribution(v):
@@ -140,7 +161,8 @@ def document(funds, frames, quotes, now, previous=None, *, optional=None, booked
         for currency in {f['currency'] for f in members} - {'USD'}:
             last = min(last, rates[currency].index[-1])
         origins[origin] = dict(**deadline(*CLOCKS[origin],last.date(),now), pair=pair)
-    daily, weekly, _, _ = aggregate(funds,frames,rates,cutoff,START)
+    start = calendar_start(quotes)
+    daily, weekly, _, _ = aggregate(funds,frames,rates,cutoff,start)
     # Later-inception Japanese coverage can leave long Europe-only prefixes.
     # They are not valid observations for the two-origin rank or z-score.
     for panel in (daily, weekly):
@@ -148,6 +170,10 @@ def document(funds, frames, quotes, now, previous=None, *, optional=None, booked
     # Missing tail stays missing. Never update last observation on the strength of a run alone.
     daily = daily.loc[:daily.total.last_valid_index()]
     weekly = weekly.loc[:weekly.total.last_valid_index()]
+    if previous:
+        # A rolling FX window (Yahoo hourly keeps 730 days) can move the start
+        # forward. Keep every published observation before it, verbatim.
+        daily, weekly = carry(daily, previous['daily']), carry(weekly, previous['weekly'])
     if (daily.empty or weekly.empty or daily.total.count() < 250 or weekly.total.count() < 52
             or weekly.total.tail(13).isna().sum() > 2):
         raise diag.Fault('aggregate_coverage')
