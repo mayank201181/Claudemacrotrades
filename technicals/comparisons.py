@@ -39,6 +39,24 @@ def _votes(tapes, offset):
     return len(sides["bull"]) - len(sides["bear"]) if available else None
 
 
+def band_order(frame, reading):
+    """Monotone ordering of Bollinger %B with exact whole-bp Treasury ties."""
+    if frame.attrs.get("asset") not in {
+            "US2Y", "US5Y", "US10Y", "US30Y", "US2Y10Y", "US2Y30Y", "US5Y30Y"}:
+        return reading
+    # 4*(%B-1/2) = (20*last-sum)/sqrt(20*sum_of_squares-sum**2).
+    # Rank its signed square, keeping the A51 value, availability and
+    # state unchanged. Mixed-precision windows retain native ordering.
+    x = frame.close
+    bp = x.round().where((x-x.round()).abs() <= 1e-8)
+    total = bp.rolling(20).sum()
+    diff = 20 * bp - total
+    scale = 20 * bp.pow(2).rolling(20).sum() - total.pow(2)
+    z = 4 * (reading - .5)
+    exact = diff * diff.abs() / scale.where(scale > 0)
+    return exact.fillna(z * z.abs()).where(reading.notna())
+
+
 def study_comparison(frame, tf, card=None):
     """Rebuild the closing cell and require parity before reporting a comparison."""
     if frame is None or frame.empty:
@@ -56,7 +74,10 @@ def study_comparison(frame, tf, card=None):
         if cell[2]:
             new.append(key)
         if study["unit"] not in {"Pattern", "Direction", "Count"} and cell[0] is not None:
-            ranks[key] = rank(t.reading.where(t.reading.abs() <= 1e6), window, minimum)
+            values = t.reading.where(t.reading.abs() <= 1e6)
+            if key == "bollinger":
+                values = band_order(frame, values)
+            ranks[key] = rank(values, window, minimum)
     votes = confluence(cells, tf)
     net = votes["net"] if votes["available"] else None
     if net is not None and net != _votes(tapes, 0):

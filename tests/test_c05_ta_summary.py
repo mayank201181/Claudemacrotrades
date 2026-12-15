@@ -29,6 +29,26 @@ def test_pairing_of_late_publication_passes():
         assert any(timeout < t - start < 60 for t in consumers)
 
 
+def test_treasury_band_order_respects_exact_translation_and_signed_distance():
+    rng = np.random.default_rng(SEED)
+    x = np.concatenate([rng.integers(-50, 50, 20) for _ in range(3)])
+    x = np.r_[x, x[:20] + 300, -x[:20], x[:20] + 150].astype(float)
+    frame = pd.DataFrame({"close": x + np.spacing(x)})
+    frame.attrs["asset"] = "US2Y30Y"
+    c = frame.close
+    z = (c - c.rolling(20).mean()) / c.rolling(20).std(ddof=0)
+    tape = .5 + z/4
+    ordered = comparisons.band_order(frame, tape)
+    assert ordered.iloc[19] == ordered.iloc[79] == -ordered.iloc[99] == ordered.iloc[119]
+    assert ordered.isna().equals(tape.isna())
+    assert np.allclose(ordered.dropna(), (z * z.abs()).dropna(), rtol=1e-10, atol=1e-12)
+    frame.loc[119, "close"] += .25
+    tape.iloc[-1] = .625
+    assert comparisons.band_order(frame, tape).iloc[-1] == .25
+    frame.attrs["asset"] = "SPX"
+    pd.testing.assert_series_equal(comparisons.band_order(frame, tape), tape)
+
+
 def frame(n=720):
     rng = np.random.default_rng(SEED)
     end = pd.Timestamp(str(SEED)) - pd.offsets.BDay(1)
