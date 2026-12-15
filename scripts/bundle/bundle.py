@@ -67,7 +67,7 @@ READ_LIST = [
     ("Macro sleeve (durable book)", "Claude task", "Sun 19:31", f"Drive macro_sleeve_current in {DRIVE}", None),
     ("Deep dive (one argued setup on the week's biggest event)", "Claude task", "Mon and Thu 16:37",
      f"Drive deep_dive_<date> in {DRIVE}; latest inline in section 3", "deep_dives/*/deep_dive_*.md"),
-    ("Codex C04 analogs (setups with out-of-sample hit rates; read in full)", "Codex C04, weekly", "weekly",
+    ("Codex C04 analogs (perception only: vol-adjusted path matches, no out-of-sample test; read in full)", "Codex C04, weekly", "weekly",
      "Drive Doc analogs_latest (id 1M6IpOBCJZ4YJg3z8aShM46HvsARZb97kqdSrHlE6EUI); synthesis inline in section 3",
      "analogs_c04/phase*/synthesis.md"),
     ("Sell-side 2027 consensus (reference)", "Claude, 11 Dec", "static", f"Drive sell_side_2027_consensus in {DRIVE}", None),
