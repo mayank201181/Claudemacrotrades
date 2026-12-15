@@ -8,7 +8,7 @@ FULL,jobless,labour,Unemployment,%,4,2026-11-30,,5.1,18.8212927757,2.00148257969
 FULL,fed,policy,Fed target upper bound,%,4.25,2026-12-10,,1,80.9885931559,1.66790214974,0.0555555555556,Last effective target. Reference is last change
 FULL,delta_fed,policy,"Fed change, 6m",pp,0.5,2026-12-10,,0,80.7984790875,0.185322461082,0.0555555555556,Rate in force vs six months before
 FULL,tips,rates,US 10Y TIPS yield,%,2.79,2026-12-11,,0.78,99.6197718631,1.16753150482,0.0555555555556,H.15 last daily observation
-FULL,slope,rates,US 10Y less 2Y,bp,14,2026-12-14,,110,18.6311787072,124.536693847,0.0555555555556,Same-date Treasury par yields
+FULL,slope,rates,US 10Y less 2Y,bp,14,2026-12-14,,110,18.4410646388,124.536693847,0.0555555555556,Same-date Treasury par yields
 FULL,paper,credit,AA financial CP less bill,bp,12,2026-12-11,,16,36.8821292776,12.6019273536,0.111111111111,H.15 last shared daily 90d vs 3m observation
 FULL,fiscal,fiscal,Federal deficit / GDP,%,6.57903586263,2026-11-30,2026-12-10 20:04:00+00:00,3.994280173,69.2015209125,3.35213361679,0.111111111111,"Revised trailing 12 months with Treasury release proxies, trailing 4q nominal GDP"
 FULL,cape,valuation,CAPE,x,38.371663036,2026-11-30,,26.3811363364,99.6197718631,4.66241930747,0.0555555555556,"Shiller, one-month lag. Current denominator can have fewer than 120 earnings"
@@ -24,7 +24,7 @@ RANK,jobless,labour,Unemployment,%,4,2026-11-30,,5.1,18.8212927757,,0.1111111111
 RANK,fed,policy,Fed target upper bound,%,4.25,2026-12-10,,1,80.9885931559,,0.0555555555556,Last effective target. Reference is last change
 RANK,delta_fed,policy,"Fed change, 6m",pp,0.5,2026-12-10,,0,80.7984790875,,0.0555555555556,Rate in force vs six months before
 RANK,tips,rates,US 10Y TIPS yield,%,2.79,2026-12-11,,0.78,99.6197718631,,0.0555555555556,H.15 last daily observation
-RANK,slope,rates,US 10Y less 2Y,bp,14,2026-12-14,,110,18.6311787072,,0.0555555555556,Same-date Treasury par yields
+RANK,slope,rates,US 10Y less 2Y,bp,14,2026-12-14,,110,18.4410646388,,0.0555555555556,Same-date Treasury par yields
 RANK,paper,credit,AA financial CP less bill,bp,12,2026-12-11,,16,36.8821292776,,0.111111111111,H.15 last shared daily 90d vs 3m observation
 RANK,fiscal,fiscal,Federal deficit / GDP,%,6.57903586263,2026-11-30,2026-12-10 20:04:00+00:00,3.994280173,69.2015209125,,0.111111111111,"Revised trailing 12 months with Treasury release proxies, trailing 4q nominal GDP"
 RANK,cape,valuation,CAPE,x,38.371663036,2026-11-30,,26.3811363364,99.6197718631,,0.0555555555556,"Shiller, one-month lag. Current denominator can have fewer than 120 earnings"
@@ -40,7 +40,7 @@ CORPORATE,jobless,labour,Unemployment,%,4,2026-11-30,,5.1,18.8212927757,2.001482
 CORPORATE,fed,policy,Fed target upper bound,%,4.25,2026-12-10,,1,80.9885931559,1.66790214974,0.0555555555556,Last effective target. Reference is last change
 CORPORATE,delta_fed,policy,"Fed change, 6m",pp,0.5,2026-12-10,,0,80.7984790875,0.185322461082,0.0555555555556,Rate in force vs six months before
 CORPORATE,tips,rates,US 10Y TIPS yield,%,2.79,2026-12-11,,0.78,99.6197718631,1.16753150482,0.0555555555556,H.15 last daily observation
-CORPORATE,slope,rates,US 10Y less 2Y,bp,14,2026-12-14,,110,18.6311787072,124.536693847,0.0555555555556,Same-date Treasury par yields
+CORPORATE,slope,rates,US 10Y less 2Y,bp,14,2026-12-14,,110,18.4410646388,124.536693847,0.0555555555556,Same-date Treasury par yields
 CORPORATE,paper,credit,AA financial CP less bill,bp,12,2026-12-11,,16,36.8821292776,12.6019273536,0.037037037037,H.15 last shared daily 90d vs 3m observation
 CORPORATE,gz,credit,GZ corporate spread,bp,108.4729713,2026-11-30,,188.021580972,3.80228136882,61.950562686,0.037037037037,"Federal Reserve monthly estimates, one-month lag, revised history"
 CORPORATE,ebp,credit,Excess bond premium,bp,-7.22947244909,2026-11-30,,-12.6446806873,57.4144486692,27.7406587863,0.037037037037,"Federal Reserve monthly estimates, one-month lag, revised history"
@@ -58,7 +58,7 @@ EX_VAL,jobless,labour,Unemployment,%,4,2026-11-30,,5.1,18.8212927757,2.001482579
 EX_VAL,fed,policy,Fed target upper bound,%,4.25,2026-12-10,,1,80.9885931559,1.66790214974,0.0625,Last effective target. Reference is last change
 EX_VAL,delta_fed,policy,"Fed change, 6m",pp,0.5,2026-12-10,,0,80.7984790875,0.185322461082,0.0625,Rate in force vs six months before
 EX_VAL,tips,rates,US 10Y TIPS yield,%,2.79,2026-12-11,,0.78,99.6197718631,1.16753150482,0.0625,H.15 last daily observation
-EX_VAL,slope,rates,US 10Y less 2Y,bp,14,2026-12-14,,110,18.6311787072,124.536693847,0.0625,Same-date Treasury par yields
+EX_VAL,slope,rates,US 10Y less 2Y,bp,14,2026-12-14,,110,18.4410646388,124.536693847,0.0625,Same-date Treasury par yields
 EX_VAL,paper,credit,AA financial CP less bill,bp,12,2026-12-11,,16,36.8821292776,12.6019273536,0.125,H.15 last shared daily 90d vs 3m observation
 EX_VAL,fiscal,fiscal,Federal deficit / GDP,%,6.57903586263,2026-11-30,2026-12-10 20:04:00+00:00,3.994280173,69.2015209125,3.35213361679,0.125,"Revised trailing 12 months with Treasury release proxies, trailing 4q nominal GDP"
 EX_VAL,usd,external,"DXY change, 6m",%,6.18446115288,2026-12-14,,-0.324840246447,87.072243346,5.68071488188,0.0625,Six calendar months to the close
@@ -72,7 +72,7 @@ RELEASE,vintage_unemp,labour,Jobless rate vs 12m low,pp,0,2026-10-01,2026-12-01 
 RELEASE,fed,policy,Fed target upper bound,%,4.25,2026-12-10,,1,80.9885931559,1.66790214974,0.0714285714286,Last effective target. Reference is last change
 RELEASE,delta_fed,policy,"Fed change, 6m",pp,0.5,2026-12-10,,0,80.7984790875,0.185322461082,0.0714285714286,Rate in force vs six months before
 RELEASE,tips,rates,US 10Y TIPS yield,%,2.79,2026-12-11,,0.78,99.6197718631,1.16753150482,0.0714285714286,H.15 last daily observation
-RELEASE,slope,rates,US 10Y less 2Y,bp,14,2026-12-14,,110,18.6311787072,124.536693847,0.0714285714286,Same-date Treasury par yields
+RELEASE,slope,rates,US 10Y less 2Y,bp,14,2026-12-14,,110,18.4410646388,124.536693847,0.0714285714286,Same-date Treasury par yields
 RELEASE,paper,credit,AA financial CP less bill,bp,12,2026-12-11,,16,36.8821292776,12.6019273536,0.142857142857,H.15 last shared daily 90d vs 3m observation
 RELEASE,usd,external,"DXY change, 6m",%,6.18446115288,2026-12-14,,-0.324840246447,87.072243346,5.68071488188,0.0714285714286,Six calendar months to the close
 RELEASE,oil,external,"WTI change, 6m",%,3.0056774812,2026-12-14,,3.62510420246,47.5285171103,23.3733550186,0.0714285714286,Roll-adjusted continuous WTI over six months

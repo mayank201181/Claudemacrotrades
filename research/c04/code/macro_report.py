@@ -233,7 +233,7 @@ def report(cutoff,out,data,markets):
     lines+=['## How the dates change with the information set','',
         'All rows show price changes from the matched month in the named US stock series. The first date is the nearest, '
         'followed by the other four in distance order. Click a name for its dated chart. SPX uses the last close. SHILLER uses monthly averages.','',
-        '|Comparison|Markets from|Eligible|Ranked dates|Series|+1 median and up|+3|+6|',
+        '|Comparison|First eligible state|Eligible|Ranked dates|Series|+1 median and up|+3|+6|',
         '|---|---|---:|---|---|---:|---:|---:|']
     for g in design.itertuples():
         if not g.selected:
@@ -253,7 +253,7 @@ def report(cutoff,out,data,markets):
         f'- Standardize each historical-minus-current difference by its eligible interquartile range divided by 1.349. '
         'Use the population standard deviation if that range vanishes. Average squared gaps inside each economic block, average blocks equally, '
         'then take the square root. Fields, units, scales and weights appear in [the current state](state_now.csv). '
-        'The percentile comparison uses empirical midranks between zero and one. Distances across different inputs and metrics are not comparable.',
+        'The percentile comparison uses empirical midranks between zero and one. Round 2s10s to nine decimal places in bp to preserve ties when subtracting yields. Distances across different inputs and metrics are not comparable.',
         f'- Rank ascending, favor the earlier month on a tie and keep endpoints at least {SPACING} months apart. '
         'The matched month plus the six-month continuation must precede the first point of the current twelve-month path, '
         'including the last completed Shiller reference month. Apply an additional exclusion to older reporting calendars. '
@@ -283,9 +283,9 @@ def report(cutoff,out,data,markets):
         'A trough or high is relative to the anchor. Drawdown and run-up use ordered peak–trough pairs. '
         'A missing continuation removes only that market, preserving original rank.','',
         f'The books contain {count:,} market overlays and {count_state:,} state overlays. Download each HTML and open locally. '
-        'Each line shows its starting date and date of comparison. The state book charts changes in the inputs available to the reconstruction, '
+        'Each line shows its starting date and date of comparison. The chart map rank is a display slot. The label and the rank in the outcomes table keep the original state rank even if a market is missing. The state book charts changes in the inputs available to the reconstruction, '
         'which may differ from the dates they describe. Blank intervals mark absent measurements.','',
-        '[Search scope](panels.csv) · [Market chart map](chart_map.csv) · [State chart map](signature_map.csv) · '
+        '[Independent audit](checks.csv) · [Search scope](panels.csv) · [Market chart map](chart_map.csv) · [State chart map](signature_map.csv) · '
         '[Gaps by market](unavailable.csv) · [State gaps](signature_gaps.csv) · [Published inputs](release_sources.csv) · '
         '[Release coverage](release_coverage.csv) · [Additional credit and CPI data](macro_inputs.csv) · '
         '[Input receipts](macro_sources.csv) · [Long history sources](../phase2/history.md) · [Money market sources](../phase5/funding.md)','']

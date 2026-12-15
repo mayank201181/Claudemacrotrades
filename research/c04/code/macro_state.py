@@ -203,6 +203,8 @@ def assemble(work,cutoff,mk):
     market_tips=tips(work,cutoff)
     daily('tips','US 10Y TIPS yield','%',market_tips,'H.15 last daily observation')
     daily('slope','US 10Y less 2Y','bp',mk['US2Y10Y'],'Same-date Treasury par yields')
+    # Quoted bp should tie across numerically equivalent rate subtractions.
+    X['slope']=X['slope'].round(9)
     event('front','US 10Y less 3M','pp','curve','H.15 published monthly averages, lagged')
     lag('long','Nominal long yield','%',sh['Long Interest Rate'],1,'Shiller, changes of instrument, one-month lag')
     add('real','Long yield less CPI','pp',X.long-X.cpi,refs.long,'Backward real-rate proxy, independently dated long rate less trailing inflation')
