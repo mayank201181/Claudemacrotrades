@@ -491,7 +491,8 @@ def build(out_dir):
                 model = {"drivers": mk, "r2_60": rnd(r2_last, 2), "r2_pct5y": pct_rank(r2s[:-1], r2_last),
                          "r2_med5y": rnd(float(np.nanmedian(r2s[:-1])), 2), "act_1m": rnd(act, 3), "fit_1m": rnd(fit, 3),
                          "resid_1m": rnd(act - fit, 3), "parts": parts, "sessions": n, "to": ch.index[-1].isoformat(),
-                         "r2_spark": [rnd(v, 2) for v in r2s[-52:]], "prior_fits": prior_fits(ch)}
+                         "r2_spark": [rnd(v, 2) for v in r2s[-52:]], "prior_fits": prior_fits(ch),
+                         "fit_first": ch.index[-LONG-1].isoformat()}
         targets_out.append({"key": tkey, "name": tname, "group": group, "unit": DRIVER_UNIT[kinds[tkey]],
                             "last_date": levels[tkey].index[-1].isoformat(), "moves": tmoves, "drivers": rows, "model": model})
 
