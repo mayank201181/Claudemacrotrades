@@ -18,7 +18,7 @@ on:
     types: [completed]
   push:
     branches: [main]
-    paths: ['scripts/desk_health.py', '.github/workflows/desk-health.yml']
+    paths: ['scripts/desk_health.py', 'scripts/freshness.py', '.github/workflows/desk-health.yml']
   workflow_dispatch:
 permissions:
   actions: write

@@ -16,6 +16,7 @@ takes the newest copy by title.
 | marketpack | 06:52 daily | marketpack/marketpack.py | market_pack_latest | Takeaways STEP 2, last item |
 | fundpack | Sun 18:41 | fundpack/fundpack.py | fund_pack_latest | market pack section G (stays in its own Opus thread, the owner's wish of 6 Nov) |
 | closes | 06:04 daily | closes/closes.py (market pack section A + self-check + K; `docs/closes.md`) | closes_latest | Gemini Marker, Gemini editions and digests, Pipeline Neon (owner's yes 14 Dec 2026) |
+| bundle | 06:46 daily | bundle/bundle.py (read list, dashboard tabs from the data branches, small Claude scans inline; needs deskpack/; `docs/bundle.md`) | input_bundle_latest | all five Takeaways (owner, 15 Dec 2026) |
 | scanner | 06:10 daily | scanner/scanner.py (extremes, seasonal windows, CFTC extremes, each with base rates; `docs/scanner.md`) | extremes_latest | rule R25 (proposed 19 Nov 2026) |
 | transcripts | 04:20 daily | transcribe/transcribe.py (its own runner: `run --upload`, see scripts/transcribe/README.md) | podcast_transcripts_latest, youtube_transcripts_latest_pNN, transcripts_index_latest | the Opus Podcast and YouTube digests, first, with Podwise as the backup (owner's yes 15 Nov) |
 

@@ -21,10 +21,12 @@ Times are SGT. "Both" = the Fable and Opus Takeaways (every rule in force is sco
 | Hybrid brief, correlation shifts | GitHub workflow `hybrid.yml` (Astra A43-A44) | 05:10 / 06:20 | branch `hybrid-data` | both | R55, R58, R59 (from Sun 6 Dec) |
 | Vol tab | GitHub workflow `vol.yml` (Astra A45), after Hybrid | ~06:30 | branch `vol-data` (`brief.json`) | both | R62 desk pack, section 2 |
 | Technicals | GitHub workflow `technicals.yml` (Astra A49) | 06:15, 18:45 | branch `technicals-data` | both (owner, 14 Dec 2026: read as a daily scanner of what turned) | R86 items 1(7) and 4; R62 freshness |
+| TA summary (C05) | Trend labels job `trendlabels.yml` (writes `ta_summary.json`/`.txt`, `ta_context.json`) | with Trend labels | branch `trend-data` | both via desk pack section T (R62); Gemini editions via the Drive input bundle | what-changed list first; context-only tables, never a signal |
 | Astra study base rates | `scripts/deskpack/build_reference.py` from `astra_results/VERIFICATION_*.md` (re-run when a new Astra result is verified) | static | `scripts/deskpack/desk_reference.md` on `main` | both | R62 desk pack, section R |
 | Prediction markets | Claude feeder `trig_019jXUYg…` | 06:20 | Drive `predmkt_latest` | both | R12 |
 | MSD brief | Claude task `trig_01RrYqBa…` | 06:30 | email | both | spec 1.11 |
 | Market pack | Claude feeder `trig_01TLpx3Z…` | 06:38 | Drive `market_pack_latest` | both | spec 2.1, R53 last look |
+| Morning input bundle (read list of every input + dashboard tabs + small Claude scans; same facts for all five) | Claude feeder (feeder thread, `feeder.py bundle`) | 06:46 | Drive `input_bundle_latest` | all five Takeaways | Fable and Opus rule, Gemini prompts, Pipeline Neon; `docs/bundle.md` |
 | Closes snapshot (market pack A + self-check + K: the desk's one set of closes) | Claude feeder (feeder thread, `feeder.py closes`) | 06:04 | Drive `closes_latest` | Gemini Marker, Carbon, Neon, Gemini digests and USD pulses, Pipeline Neon (from 15 Dec, side by side to 21 Dec) | their prompts; `docs/closes.md` |
 | Grok consolidated, crowding, finds | Grok Bot (outside Claude) | 04:42-06:50 | email | both | spec 1.1 feed 5, 1.6, R47 |
 | Email digests | Gemini, ChatGPT (Claude copy off) | 05:32-07:34 | email | both | spec 1.1 feed 4 |

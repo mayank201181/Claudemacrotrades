@@ -10,6 +10,7 @@ from .indicator_publish import LIMIT, META_KEYS, build_token, confluence, leader
 from .indicator_retention import date_bounds
 from .yield_feed import BONDS
 from .publish import TIMEFRAMES, encoded
+from .release_clock import CLOCK_KEYS, clock_matches, row_clock
 
 
 def output_paths(assets):
@@ -55,6 +56,59 @@ def audit_rows(rows, meta):
         audit_cell(pair["W"], study, meta["weekly"] is not None)
 
 
+def audit_comparisons(path, idx, cells):
+    """Accept only generation-matched comparisons, never arbitrary sidecars."""
+    doc = read_json(path, 500_000)
+    keys = {"schema", "build_id", "as_of", "rows"}
+    fields(doc, keys, keys, ("rows",))
+    require(type(doc["schema"]) is int and doc["schema"] == 1 and doc["build_id"] == idx["build_id"]
+            and doc["as_of"] == idx["snapshot_utc"], "comparison generation")
+    require(type(doc["rows"]) is dict and doc["rows"].keys() == cells.keys(), "comparison universe")
+    for meta in idx["assets"]:
+        asset = meta["id"]
+        row = doc["rows"][asset]
+        expected = dict(as_of=idx["snapshot_utc"], last_bar_date=meta["daily"],
+                        sessions_behind=meta["sessions_behind"], status=meta["status"],
+                        history_warning=bool(meta.get("historyWarning")), bar_note=meta.get("bar_note"))
+        fields(row, {*expected, *TIMEFRAMES}, {*expected, *TIMEFRAMES}, TIMEFRAMES)
+        require(all(type(row[k]) is type(v) and row[k] == v for k, v in expected.items()), "comparison clock")
+        for tf, key, cap, floor in (("D", "daily", 1260, 252), ("W", "weekly", 260, 52)):
+            item = row[tf]
+            retained = bool(meta.get("retained"))
+            if not retained and meta[key] is None:
+                require(item is None, "comparison without observed bar")
+                continue
+            keys = {"net", "change_1", "change_5", "new", "ranks", "extension20"}
+            if not retained:
+                keys.add("prior_date")
+            fields(item, keys, keys, ("new", "ranks", "extension20"))
+            prior = item.get("prior_date")
+            require(prior is None or isinstance(prior, str) and
+                    date.fromisoformat(prior) < date.fromisoformat(meta[key]), "comparison prior date")
+            tally = idx["confluence"][tf][asset]
+            net = tally["net"] if tally["available"] else None
+            require(type(item["net"]) is type(net) and item["net"] == net, "comparison net")
+            for delta in (item["change_1"], item["change_5"]):
+                require(delta is None or (prior and type(delta) is int and net is not None
+                        and -5 <= net - delta <= 5), "comparison change")
+            active, ranked = [], set()
+            if not retained:
+                for study in CATALOG:
+                    sid = study["id"]
+                    cell = cells[asset][sid][tf]
+                    if cell[2]:
+                        active.append(sid)
+                    if study["unit"] not in {"Pattern", "Direction", "Count"} and cell[0] is not None:
+                        ranked.add(sid)
+            require(item["new"] == active and type(item["ranks"]) is dict
+                    and item["ranks"].keys() == ranked, "comparison study IDs")
+            for pair in (item["extension20"], *item["ranks"].values()):
+                require(type(pair) is list and len(pair) == 2, "comparison pair")
+                pct, n = pair
+                require(integer(n) and n <= cap and (pct is None or (numeric(pct) and n >= floor
+                        and 0 <= pct <= 100)) and (not retained or n == 0), "comparison rank")
+
+
 def audit_indicator_output(root, legacy, *, allow_legacy=False):
     path = root / "indicators.json"
     idx = read_json(path, LIMIT)
@@ -75,12 +129,17 @@ def audit_indicator_output(root, legacy, *, allow_legacy=False):
     if allow_legacy:
         definitions.update({sym: ("Commodities", info[0]) for sym,info in CASH_ENERGY.items()})
         historical_names = {"WTI": "WTI Crude", "BRENT": "Brent Crude", "NATGAS": "Natural Gas"}
-    cells = {}
+    cells, clocks = {}, {}
+    legacy_clock = allow_legacy and all("last_bar_date" not in a for a in legacy["assets"])
+    keys = set() if legacy_clock else set(CLOCK_KEYS)
     sizes = []
     for meta, original in zip(idx["assets"], legacy["assets"]):
         asset = original["id"]
-        require(type(meta) is dict and set(meta) - {"historyWarning", "retained"} == {*META_KEYS, "weeklySession"},
+        require(type(meta) is dict and set(meta) - {"historyWarning", "retained", "bar_note"} == {*META_KEYS, "weeklySession", *keys}
+                and meta.get("bar_note") == original.get("bar_note"),
                 "indicator asset metadata")
+        clocks[asset] = row_clock(idx["as_of"], asset, meta["daily"], original.get("expected"))
+        require(legacy_clock or clock_matches(meta, clocks[asset]), "indicator clock mismatch")
         if "historyWarning" in meta:
             require(asset in ("USDCNH", "AUDCNH") and meta["historyWarning"] is True, "invalid history warning")
         if "retained" in meta:
@@ -103,7 +162,8 @@ def audit_indicator_output(root, legacy, *, allow_legacy=False):
         card = root / "indicator-assets" / f"{asset}.json"
         shard = read_json(card, LIMIT)
         sizes.append(card.stat().st_size)
-        fields(shard, "schema build_id asset rows", "schema build_id asset rows".split(), ("rows",))
+        fields(shard, {"schema", "build_id", "asset", "rows", *keys}, "schema build_id asset rows".split(), ("rows",))
+        require(legacy_clock or clock_matches(shard, clocks[asset]), "indicator shard clock mismatch")
         require(type(shard["schema"]) is int and shard["schema"] == 1 and shard["build_id"] == idx["build_id"]
                 and shard["asset"] == asset, "indicator card identity")
         rows = shard["rows"]
@@ -115,7 +175,9 @@ def audit_indicator_output(root, legacy, *, allow_legacy=False):
         file = root / "indicator-studies" / (sid + ".json")
         shard = read_json(file, LIMIT)
         sizes.append(file.stat().st_size)
-        fields(shard, "schema build_id study rows", "schema build_id study rows".split(), ("rows",))
+        fields(shard, "schema build_id study rows" + ("" if legacy_clock else " clocks"),
+               "schema build_id study rows".split(), ("rows", "clocks"))
+        require(legacy_clock or encoded(shard.get("clocks")) == encoded(clocks), "study clock mismatch")
         require(type(shard["schema"]) is int and shard["schema"] == 1 and shard["build_id"] == idx["build_id"]
                 and shard["study"] == sid, "indicator study identity")
         expected = {a: rows[sid] for a, rows in cells.items()}
@@ -139,6 +201,8 @@ def audit_indicator_output(root, legacy, *, allow_legacy=False):
             "flagging_cells": sum(len(counts[a]["fresh_studies"]) for a in live_assets),
         }
     require(build_token(idx, cells) == idx["build_id"], "indicator content hash mismatch")
+    if (root / "ta_comparisons.json").is_file():
+        audit_comparisons(root / "ta_comparisons.json", idx, cells)
     return {
         "indicator_studies": len(CATALOG),
         "indicator_cells_available": coverage,

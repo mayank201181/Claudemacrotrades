@@ -1,0 +1,28 @@
+{
+  "original": {
+    "as_of": "2026-12-14T23:47:24+00:00",
+    "labels_in_existing_reader": 42,
+    "technical_lines": 43,
+    "deskpack_index_lines": 1,
+    "requested": [
+      "trend-data/labels.json",
+      "technicals-data/index.json",
+      "technicals-data/brief.json"
+    ]
+  },
+  "replay": {
+    "as_of": "2026-12-15T00:21:00.297263+00:00",
+    "labels_in_existing_reader": 53,
+    "technical_lines": 81,
+    "deskpack_index_lines": 1,
+    "requested": [
+      "trend-data/labels.json",
+      "technicals-data/index.json",
+      "technicals-data/brief.json"
+    ]
+  },
+  "reader_sha256": {
+    "deskpack.py": "5898c9fcd08dc9a013afcf0bfeba09cca85d049bc6a6fb12bde4d34dfb4bdd26",
+    "bundle.py": "24824631a108b37cb9f0718e48a40927d4f4362129d38598b57a2b64933ba00f"
+  }
+}

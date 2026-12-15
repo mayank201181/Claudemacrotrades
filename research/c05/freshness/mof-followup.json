@@ -1,0 +1,35 @@
+{
+  "source": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv",
+  "retrieved": "2026-12-15T01:26:09.136841+00:00",
+  "sha256": "ee7950ed0ffbe77d8200c411c1b178bb0a842552a29a2f5eb33284475e3e0925",
+  "earlier_body": {
+    "JGB10Y": "2026-12-11",
+    "US_JP_2Y": {
+      "last_bar_date": "2026-12-11",
+      "sessions_behind": 1,
+      "expected": "2026-12-14",
+      "common_sessions": 928
+    },
+    "US_JP_10Y": {
+      "last_bar_date": "2026-12-11",
+      "sessions_behind": 1,
+      "expected": "2026-12-14",
+      "common_sessions": 928
+    }
+  },
+  "later_body": {
+    "JGB10Y": "2026-12-14",
+    "US_JP_2Y": {
+      "last_bar_date": "2026-12-14",
+      "sessions_behind": 0,
+      "expected": "2026-12-14",
+      "common_sessions": 929
+    },
+    "US_JP_10Y": {
+      "last_bar_date": "2026-12-14",
+      "sessions_behind": 0,
+      "expected": "2026-12-14",
+      "common_sessions": 929
+    }
+  }
+}

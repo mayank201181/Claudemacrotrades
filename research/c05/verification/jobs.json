@@ -1,0 +1,73 @@
+{
+  "workflows": {
+    "technicals": {
+      "sha256": "8c7de8b1ba1bade90c89c96c463888a1d64238fef06752dc600b028f01ba4b7c",
+      "shell_steps": 12,
+      "inline_python": 0,
+      "staged_paths": [
+        "ta_comparisons.json",
+        "freshness.json",
+        "index.json",
+        "brief.json",
+        "assets",
+        "indicators.json",
+        "indicator-assets",
+        "indicator-studies",
+        "site/vercel.json"
+      ],
+      "timeout_minutes": 40,
+      "weekdays_utc": [
+        "15 22 * * 1-5",
+        "37 1 * * 1-5",
+        "45 10 * * 1-5"
+      ]
+    },
+    "trendlabels": {
+      "sha256": "5fda60ade79243c1f2219b146300e82f0b22cd546b9d6504107e40ca57e98eca",
+      "shell_steps": 4,
+      "inline_python": 1,
+      "staged_paths": [
+        "labels.json",
+        "report.txt",
+        "ta_summary.json",
+        "ta_summary.txt",
+        "ta_context.json",
+        "site/vercel.json"
+      ],
+      "timeout_minutes": 40,
+      "weekdays_utc": [
+        "7 22 * * 1-5",
+        "22 22 * * 1-5",
+        "41 22 * * 1-5",
+        "13 23 * * 1-5",
+        "23 2 * * 1-5",
+        "17 10 * * 1-5",
+        "30 11 * * 1-5"
+      ]
+    }
+  },
+  "schema": {
+    "trend-data/labels.json": {
+      "original": 42,
+      "current": 53,
+      "absent_optional": {}
+    },
+    "technicals-data/indicators.json": {
+      "original": 142,
+      "current": 142,
+      "absent_optional": {
+        "DE10Y": [
+          "retained"
+        ],
+        "DE2Y": [
+          "retained"
+        ]
+      }
+    },
+    "technicals-data/index.json": {
+      "original": 142,
+      "current": 142,
+      "absent_optional": {}
+    }
+  }
+}

@@ -1,0 +1,44 @@
+# C05 freshness incident and source checks
+
+**The Technicals collector excluded the closing Dukascopy hour.** The post-cut run at 2026-12-14 22:10:34 UTC (17:10:34 New York) requested a backward cursor of 16:00:00 NY. This endpoint excludes an hour that starts exactly on the cursor. The [EURUSD probe](receipts.json) ended at 15:00:00 NY with the old cursor. Changing only the cursor to 16:59:59 returned the required 16:00:00 hour with positive volume. A warm retry within the hour could reuse the same old file. A later vendor probe verifies cursor behavior. It cannot establish the minute at which each original bar first became available.
+
+## What the two releases actually contained
+
+- [Technicals](https://github.com/mayank201181/Claudemacrotrades/tree/e45a674ba0ea5776791c3fcd9a7f1a564c99bf84) published at 2026-12-14 22:20:34 UTC. Of 142 A49 rows, **90 were stale**. **101 ended on Friday 2026-12-11**, including 87 stale and 14 current against their source clock. 35 ended on Monday, 3 were unavailable and 3 stale rows were older than Friday. A51 retained two German cards, hence 92 stale and 1 unavailable.
+- [TL1](https://github.com/mayank201181/Claudemacrotrades/tree/56112c9f0bab07ff4cffe1b75776beaf8fac30f3) sampled at 2026-12-14 23:47:24 UTC. It used Yahoo hourly FX and a looser minimum observation rule. Its Monday date does not certify a complete 24-hour path. The [independent session checks](../reconciliation/sessions.csv) count closed-weekend contamination and missing closing hours.
+- [All row dates](sessions.csv) keep the source cutoff separate from `freshness.json`'s previous Singapore close, measured on 2026-12-15. The extra session of age applies to CAD5YCORRA, CLP5YICP, EUR5YESTR, EUR5YEURIBOR6M, GBP5YSONIA, INR5YMIBOR, KRW5YCD91D, MOVE, MXN5YFTIIE, PLN5YWIBOR6M, SGD5YSORA, THB5YTHOR, TWD5YTAIBOR3M, USD5YSOFR. DTCC waits for complete reporting days. MOVE was due at 18:00 NY. The additive `sessions_behind` in the new code counts eligible sessions against each instrument's acquisition deadline. A missing observation receives a null lag.
+
+## Public replay
+
+The [fix](https://github.com/mayank201181/Claudemacrotrades/pull/502) waits until 17:15 NY on an early post-cut live run. It requests the last complete hour with an exclusive endpoint, refreshes the mutable head, discards any cached hour captured before completion and retries delayed cohorts. A remaining wholly late cohort blocks publication. DXY cannot clear a missing spot class, and ETFs cannot clear the front-futures check. Scheduled source delays and incomplete paths remain dated. The calendar tests use the package invocation installed by the Trend workflow. The isolated standard-library command has no local exchange tables.
+
+Reacquired public Technicals inputs, replayed at 2026-12-15 00:21:00 UTC, passed the output audit for 82 affected instruments. 64 had the expected session. Blank replay fields in [sessions.csv](sessions.csv) mean outside this check. TL1 ran separately at 2026-12-15 00:19:04 UTC on 42 instruments. No data branch was written.
+
+| Technicals cohort | Total | Current before | Current on replay | Still behind |
+|---|---:|---:|---:|---:|
+| Commodities | 6 | 0 | 3 | 3 |
+| FX Asia/EM | 30 | 0 | 15 | 15 |
+| FX G10 | 46 | 0 | 46 | 0 |
+
+- **Incomplete FX.** All 15 remaining spot rows lacked Sunday 17:00 and 18:00 NY in Yahoo. Explicit null quotes can be carried under the existing quiet-hour rule. Missing timestamps cannot. Dukascopy USDTRY had 23/24 hours. The [slot ledger](fx_gaps.csv) lists every pair. Yahoo quarter-hour data covered 15–22 of 24 distinct hours. The Dukascopy BI5 minute archive returned HTTP 503. [FXCM](https://github.com/fxcm/MarketData/blob/master/CandleData/README.md) lists none of these pairs, updates weekly and limits use to personal purposes. `source_blocked` for a complete same-instrument path. No fictitious openings, cross-leg ranges or daily FX candles were used. TL1 still permits a post-noon last print on INR, IDR and BRL and marks the actual hour when early.
+- **DXY and futures.** Yahoo's regular period extended beyond the NY cut. Even bounding the daily request at 17:00 NY, 6/7 closes matched the later live quote within relative tolerance 10⁻⁵. 0 matched the completed hourly close. These are later paired requests, so they cannot establish which quote the original publisher saw. [Delivery checks](../replication/guard.csv) require prior daily high and low agreement and every hourly field to match a named delivery for futures. DXY uses 24 observed hours. Provisional on replay are DXY, GOLD, NATGAS, WTI. Withheld until a settled daily bar are BRENT, COPPER, SILVER. The hourly close can differ from settlement.
+
+## Dated inputs still behind
+
+Both public commits have zero parents. Earlier release counts cannot be inferred from these two commits. [STATUS.md](../../../STATUS.md#L343-L355) documents repeated sovereign delays. The dated public responses and exact URLs are in [receipts.json](receipts.json). Here `source_blocked` means the stated same-session instrument had no verified timely public substitute. The reason distinguishes publisher delay from denied access.
+
+| Instrument | Last verified | Evidence and disposition |
+|---|---|---|
+| DE2Y, DE10Y | 2026-12-03 · 7 behind | Retained A51 only. The native rows report HTTP 403. [BBSSY](https://api.statistiken.bundesbank.de/rest/data/BBSSY/D.REN.EUR.A630.000000WT1010.A?format=csv) is a midday reference. The existing EOD definition excludes it. `source_blocked`. |
+| AU10Y | 2026-12-09 · 3 behind | [RBA F2](https://www.rba.gov.au/statistics/tables/csv/f2-data.csv) series FCMYGBAG10D stopped there. Publication lag, `source_blocked` for a newer matching public close. |
+| UK10Y | 2026-12-10 · 2 behind | [BoE IUDMNPY](https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=06%2FDec%2F2026&Dateto=14%2FDec%2F2026&SeriesCodes=IUDMNPY&CSVF=TN&UsingCodes=Y) stopped there. The [nominal curve workbook](https://www.bankofengland.co.uk/-/media/boe/files/statistics/yield-curves/latest-yield-curve-data.zip) reached 2026-12-11 but lacked the six-month spot node required by the existing par conversion. No interpolation. `source_blocked`. |
+| JP10Y / JGB10Y | 2026-12-11 · 1 behind | [Japan MOF](https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv) still ended there at 2026-12-15 00:24:38 UTC. Next-session publication lag, `source_blocked` at the cut. |
+| EU2Y, EU10Y / EUR10Y_AAA | 2026-12-11 · 1 behind | [ECB YC 2Y](https://data-api.ecb.europa.eu/service/data/YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_2Y?startPeriod=2026-12-06&endPeriod=2026-12-14&format=csvdata) and [10Y](https://data-api.ecb.europa.eu/service/data/YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_10Y?startPeriod=2026-12-06&endPeriod=2026-12-14&format=csvdata) agreed on the latest dated observation. Next-session publication lag, `source_blocked` at the cut. |
+| MYR5YKLIBOR3M | Unavailable | The release says source request failed. A [DTCC report](https://pddata.dtcc.com/ppd/api/report/cumulative/cftc/CFTC_CUMULATIVE_RATES_2026_12_11.zip) probe received a cloud gateway 403. The [frozen audit](../../../technicals/sdr_print_coverage.csv) had 196/245 qualifying days through 2026-12-04, exactly the admission threshold. A depth failure is plausible but unconfirmed. `source_blocked`. |
+| COP5YIBR | 2026-12-10 | DTCC eligibility required at least three qualifying prints on 2026-12-11. The public files cannot distinguish low depth from incomplete report coverage. `source_blocked`. |
+| KOSPI, NIFTY | 2026-12-11 in Technicals | Yahoo's dated cash rows lacked closes. Technicals requires an independent same-date confirmation for that repair. TL1 accepted a same-session regular quote. `source_blocked` for the independently confirmed close at the cut. |
+| AS51 and later NKY | 2026-12-11 on TL1 replay | Yahoo can advance metadata to the next exchange day before finalizing the prior daily close. AS51 was already delayed in the original Trend release. NKY became unavailable for the latest day on re-fetch. Technicals had the dated observation. `source_blocked` for the TL1 daily input at replay. |
+
+## Reproduce
+
+Use [the baseline acquisition steps](../reconciliation/README.md#reproduce) to populate the off-repository cache. Use Python 3.12 with the Technicals and Hybrid requirements. From the relevant checkout set `PYTHONPATH=.`. Point `D` to the pinned data checkouts, `C` to private working storage, `F` to this folder and `L` to a scratch directory. Run `probe.py` and `inspect_vendor.py` on pinned main, `refresh_public.py` and `check_fresh.py` on the audit branch. The [command list](reproduce.md) includes the offline before/after fixtures. Live requests are subject to vendor revision and archive expiry. No bypass was attempted after a refusal.

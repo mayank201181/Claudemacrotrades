@@ -11,10 +11,11 @@ no second writer of anything. Every section prints its own failure line instead 
 Sections: 0 INDEX (data-branch freshness), 1 COUNTRIES (releases due yesterday/today with the latest value and its
 comparison, 10-year extremes, central bank and data calendar for the next 7 days), 2 VOL (IV and IV/RV extremes,
 ranges travelling more or less than usual), 3 HYBRID and CORRELATIONS (freshness only; R55, R58, R59 read them),
-4 TECHNICALS (freshness only; information only by the owner's rule, never cited), R DESK REFERENCE (Astra base rates).
+4 TECHNICALS (freshness only; information only by the owner's rule, never cited), T TA SUMMARY (C05 per-asset technical state, what changed today), R DESK REFERENCE (Astra base rates).
 """
 import datetime as dt
 import json
+import re
 import urllib.request
 
 RAW = "https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/"
@@ -191,6 +192,21 @@ def main():
     freshness("hybrid-data/evolving/corr_shift.json", "Correlation shifts", today, index, sec3, "Read and printed under R59 once in force.")
     freshness("technicals-data/brief.json", "Technicals", today, index, sec4,
               "Information only (owner's rule: nothing passed out of sample, Astra A49/A50). Never cite it on a card or theme.")
+    tas = None
+    try:
+        tas = get("trend-data/ta_summary.txt", as_json=False)
+        # Freshness from each asset's own bar date, not the build stamp (Codex P1, PR #530).
+        bars = {m.group(1): m.group(2) for m in re.finditer(r"(?m)^(\S+) (\d{6})/\d+[~*]* ", tas.split("\nAsset ", 1)[-1])}
+        def _iso(s):
+            return f"20{s[:2]}-{s[2:4]}-{s[4:]}"
+        stale = sorted([a for a, b in bars.items() if fresh_label(_iso(b), today) != "FRESH"]
+                       + re.findall(r"(?m)^(\S+) \. unavailable", tas.split("\nAsset ", 1)[-1]))
+        newest = max(bars.values()) if bars else None
+        tas_state = (f"newest bar {_iso(newest)} ({fresh_label(_iso(newest), today)}), {len(stale)} of {len(bars)} assets stale"
+                     + (f": {', '.join(stale[:30])}" if stale else "")) if newest else "no asset rows (STALE)"
+        index.append(f"trend-data/ta_summary.txt: {tas_state}")
+    except Exception as e:
+        index.append(f"trend-data/ta_summary.txt: FAILED ({type(e).__name__})")
     try:
         ref = get("main/scripts/deskpack/desk_reference.md", as_json=False)
         index.append("main/scripts/deskpack/desk_reference.md: ok")
@@ -215,6 +231,21 @@ def main():
     print()
     print("4 TECHNICALS")
     print("\n".join("- " + x for x in sec4))
+    print()
+    print("T TA SUMMARY (Technicals + Trend state per asset, C05; descriptive context, A58/C01 found no stand-alone edge)")
+    if tas:
+        lines = tas.splitlines()
+        cut = next((i for i, l in enumerate(lines) if l.startswith("Asset ")), min(len(lines), 60))
+        print(f"State now: {tas_state}. The '/lag' column in the file was computed when it was built.")
+        print("\n".join(lines[:min(cut, 60)]))  # header + ranked what-changed list
+        print("  Per-asset line (trend, age rank, confluence, MA20 stretch rank, RSI/vol ranks, 52w %, D/W/M, CFTC z, peer flag):")
+        print("  grep -E '^(Asset|<ID>) ' /tmp/mt/ta_summary.txt   e.g. <ID> = GBPUSD, UST10Y, NKY, WTI")
+        try:
+            open("/tmp/mt/ta_summary.txt", "w").write(tas)
+        except Exception:
+            pass
+    else:
+        print("unavailable this run")
     print()
     heads = [l[3:].split(":")[0].split(" (")[0] for l in ref.splitlines() if l.startswith("## ")]
     print("R DESK REFERENCE (Astra base rates): " + "; ".join(heads) + ".")

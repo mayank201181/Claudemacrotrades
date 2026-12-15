@@ -183,6 +183,14 @@ def compute(bars, timeframe, *, with_readiness=False):
     bands_sd = close.rolling(20).std(ddof=0)
     upper, lower = bands_mean + 2 * bands_sd, bands_mean - 2 * bands_sd
     bandwidth = (upper - lower) / bands_mean.abs().replace(0, np.nan)
+    if bars.attrs.get("asset") in {"US2Y10Y", "US2Y30Y", "US5Y30Y"}:
+        # On whole-bp Treasury spreads, rank by the equivalent squared
+        # width / 16. Integer moments keep exact ties equal. A fractional
+        # quote or zero bp sum keeps existing availability semantics.
+        bp = close.round().where((close - close.round()).abs() <= 1e-8)
+        total, squares = bp.rolling(20).sum(), bp.pow(2).rolling(20).sum()
+        ratio = (20 * squares - total.pow(2)) / total.pow(2).replace(0, np.nan)
+        bandwidth = ratio.where(ratio.notna(), bandwidth.pow(2) / 16)
     rank_window = 250 if timeframe == "D" else 52
     bb_pct = 100 * bandwidth.rolling(rank_window).rank(pct=True)
     atr_pct = 100 * atr20.rolling(rank_window).rank(pct=True)

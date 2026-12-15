@@ -1,0 +1,40 @@
+[
+  {
+    "width": 390,
+    "page": 390,
+    "widestTables": [
+      0,
+      0,
+      0
+    ],
+    "labels": 53,
+    "lastDates": 53,
+    "staleLabels": 11,
+    "staleNotices": 0,
+    "chipDates": 5,
+    "strips": 150,
+    "events": 66,
+    "context_cells": 24,
+    "views": 4,
+    "groups": 9
+  },
+  {
+    "width": 1366,
+    "page": 1366,
+    "widestTables": [
+      0,
+      0,
+      0
+    ],
+    "labels": 53,
+    "lastDates": 53,
+    "staleLabels": 11,
+    "staleNotices": 0,
+    "chipDates": 5,
+    "strips": 150,
+    "events": 66,
+    "context_cells": 24,
+    "views": 4,
+    "groups": 9
+  }
+]

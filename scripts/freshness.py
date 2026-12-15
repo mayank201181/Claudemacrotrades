@@ -10,6 +10,7 @@ Neither mode copies observations, source values, free text or time series.
 
 import argparse
 import json
+import os
 import re
 import tempfile
 import urllib.request
@@ -534,7 +535,14 @@ def build(branch, root, day):
 
 
 def download(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "MacroDesk-freshness"})
+    headers = {"User-Agent": "MacroDesk-freshness"}
+    # Unauthenticated API calls from shared Actions runners hit the 60-an-hour limit (Desk health 403s, 14-15 Dec
+    # 2026), so send the job's own token to the GitHub API only; raw downloads stay anonymous.
+    token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
+    if token and url.startswith("https://api.github.com/"):
+        headers["Authorization"] = f"Bearer {token}"
+        headers["Accept"] = "application/vnd.github+json"
+    req = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(req, timeout=35) as f:
         return f.read()
 

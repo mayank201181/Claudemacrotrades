@@ -97,6 +97,10 @@ class RetainedRate(unittest.TestCase):
         for key in ("daily", "weekly", "weeklySession"):
             self.assertEqual(retained[key], initial[key])
             self.assertLess(retained[key], OUTAGE)
+        self.assertEqual(retained["last_bar_date"], initial["daily"])
+        self.assertEqual(retained["as_of"], OUTAGE)
+        self.assertEqual(retained["sessions_behind"], 1)
+        self.assertIsNone(load(out / "assets/US10Y.json")["last_bar_date"])
         self.assertEqual(load(out / "indicator-assets/US10Y.json")["rows"], initial_card)
         idx = load(out / "indicators.json")
         for tf, lists in idx["leaders"].items():
