@@ -105,7 +105,10 @@ def check(cache, labels, replay):
         if asset == "VIX":
             sample = ref.iloc[-1261:-1]
             assert info["close_pct_n"] == len(sample)
-            assert info["close_pct_5y"] == round(percentileofscore(sample, ref.iloc[-1], kind="mean"), 2)
+            # E1 carries four decimal places so display rounding cannot
+            # change a tail-entry decision. Check the unrounded reference.
+            expected = percentileofscore(sample, ref.iloc[-1], kind="mean")
+            assert abs(info["close_pct_5y"] - expected) <= 5.0001e-5
         p = np.sign(ref.iloc[-20:].mean() - ref.iloc[-100:].mean())
         assert row["history"][-1]["p"] == p
         assert row["last_date"] == info["last_bar_date"] == ref.index[-1].date().isoformat()
