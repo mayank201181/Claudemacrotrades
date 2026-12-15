@@ -1,19 +1,21 @@
-"""E6 red-team checks for the E1 base universe on the repaired public captures.
+"""E6 red-team checks for the full summary universe, including E4 ratio rows.
 
 Run from the C05 integrated checkout after verify_pipeline.py --fixed.
 
     PYTHONPATH=. python research/c05/redteam/context.py CACHE REPLAY
 
-CACHE holds the collected public histories. REPLAY is the temporary directory
-used by verify_pipeline.py. Only hashes, counts and test outcomes are emitted.
+CACHE holds the collected public histories and E4 responses. REPLAY is the
+temporary directory used by verify_pipeline.py. Only hashes, counts and test
+outcomes are emitted.
 
 Each context observation is independently reconstructed from the underlying
-daily history. Use exact integer weights for the pooled quantiles. Recompute
-intervals on the first eligible cell of each scope, sign and horizon. The
-separate c05_context_replay.py checks every interval on the TL1 capture.
+daily history. Exact integer weights are used for every pooled quantile,
+including all 1,000 resamples in every unsuppressed cell. Both the rebuilt
+sidecar and serialized release are checked, along with the date and state
+links to each corresponding summary row.
 
-The sidecar accepts prevalidated inputs. The accepts_* checks deliberately
-bypass the caller to document which checks E1 must provide. A different
+The accepts_* checks deliberately bypass the caller to ensure the sidecar
+also rejects an early FX close, an invalid range and an invalid MA. A different
 tercile in e1_vs_tl1_tercile_differences means that E1 rolling arithmetic on
 the normalized frame and TL1 arithmetic on native units gave different
 midrank buckets. The audit asserts the frozen TL1 definition independently.
@@ -32,6 +34,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from scripts.trendlabels import desk, trendlabels as tl
 from scripts.trendlabels import state_context as sc
 from scripts.trendlabels import ta_metrics as m
 from scripts.trendlabels import ta_sources as sources
@@ -49,13 +52,30 @@ def inputs(cache, work):
     comp = json.loads((work / "technicals-data/ta_comparisons.json").read_text())
     now = max(pd.Timestamp(labels["generated_utc"]), pd.Timestamp(comp["as_of"]))
     labels["generated_utc"] = now.isoformat()
-    observations = {}
+    by_id = {a["id"]: a for a in tl.ASSETS}
+    observations, private = {}, []
     for r in labels["rows"]:
         path = src / (r["asset"] + ".csv")
         frame = pd.read_csv(path, index_col="date", parse_dates=True, float_precision="round_trip")
-        observations[r["asset"]] = m.tl_bars(frame)
+        name = r["asset"]
+        observations[name] = m.tl_bars(frame)
+        private.append(tl.make_row(by_id[name], observations[name], r["source"], r.get("note"),
+                                   now.to_pydatetime()))
+    # Reconstitute the original official fixes in private memory only. The
+    # synthetic spread builder verifies tenor and unit against the base row.
+    labels.pop("public", None)
+    labels["rows"] = private
     tech = sources.histories(work / "local", labels["generated_utc"], set(observations), live=False)
-    panel = ta.Panel.from_inputs(labels, observations, tech, {})
+    panel = ta.Panel.from_inputs(labels, observations, tech, {"technical": comp})
+    captures = {json.loads(p.with_suffix(".json").read_text())["url"]: p
+                for p in (cache / "ratios").glob("*.bin")}
+
+    def read(url):
+        if url not in captures:
+            raise FileNotFoundError("No public response in the local capture")
+        return captures[url].read_bytes()
+
+    desk.add_ratios(panel, read=read)
     by_id = {r["asset"]: r for r in labels["rows"]}
     rows = [ta.row_for(panel, a, by_id.get(a)) for a in sorted(panel.classes)]
     lags = {r["asset"]: r["sessions_behind"] for r in rows}
@@ -75,7 +95,7 @@ DRAWS = 1000
 
 
 def audit_states(asset, group, frame, states, canonical):
-    short = None
+    short, bucket = None, -1
     c = frame.close.tolist()
     hi = frame.high.fillna(frame.close).tolist()
     lo = frame.low.fillna(frame.close).tolist()
@@ -134,7 +154,8 @@ def audit_states(asset, group, frame, states, canonical):
                 )
         if val is not None:
             insort(prev, val)
-    return events, checks, mismatch, current_diff
+    bucket = ("low", "middle", "high")[bucket] if bucket >= 0 else None
+    return events, checks, mismatch, current_diff, (short, bucket)
 
 
 def candidate_rows(groups, cutoff):
@@ -154,7 +175,7 @@ def candidate_rows(groups, cutoff):
     return sched, len(names)
 
 
-def stats(clusters, direction, full=False):
+def stats(clusters, direction):
     """Exact integer weights prevent counting active symbols as independent dates."""
     n = len(clusters)
     unit = math.lcm(*map(len, clusters))
@@ -186,34 +207,68 @@ def stats(clusters, direction, full=False):
 
     med, hit, q1, q3 = sample(allq=True)
     result = {"median_atr": med, "hit_pct": hit, "p25_atr": q1, "p75_atr": q3}
-    if full:
-        rng = np.random.Generator(np.random.PCG64(SEED))
-        samples = []
-        for _ in range(DRAWS):
-            starts = rng.integers(n, size=math.ceil(n / 5))
-            times = [(start + offset) % n for start in starts for offset in range(5)][:n]
-            samples.append(sample(np.bincount(times, minlength=n)))
-        ci = np.quantile(samples, [0.05, 0.95], axis=0, method="linear")
-        result.update(median_ci90_atr=ci[:, 0], hit_ci90_pct=ci[:, 1])
+    rng = np.random.Generator(np.random.PCG64(SEED))
+    samples = []
+    for _ in range(DRAWS):
+        starts = rng.integers(n, size=math.ceil(n / 5)).tolist()
+        times = [(start + offset) % n for start in starts for offset in range(5)][:n]
+        samples.append(sample(np.bincount(times, minlength=n).tolist()))
+    ci = np.quantile(samples, [0.05, 0.95], axis=0, method="linear")
+    result.update(median_ci90_atr=ci[:, 0], hit_ci90_pct=ci[:, 1])
     return result
 
 
-def replay(panel, ages, canonical):
+def disturb_later_marks(panel, ages, pools):
+    """Every earlier class pool must be blind to all later bars of every peer."""
+    attempts = {}
+    for key, pool in pools.items():
+        classes = {a: c for a, c in panel.classes.items() if c == pool["cls"]}
+        original = {a: panel.frames[a] for a in classes if a in panel.frames}
+        cutoff = pd.Timestamp(pool["last_bar_date"])
+        affected = [a for a, f in original.items() if f.index[-1] > cutoff]
+        if not affected:
+            continue
+        perturbed = original.copy()
+        for asset in affected:
+            f = original[asset].copy()
+            for col in ("close", "high", "low"):
+                f.loc[f.index > cutoff, col] *= 10_000
+            perturbed[asset] = f
+        # Discard the full-history caches and recompute from perturbed inputs.
+        rebuilt = sc.build_context(perturbed, classes, panel.as_of, sessions_behind=ages)
+        assert rebuilt["pools"][key] == pool, key
+        attempts[key] = len(affected)
+    return attempts
+
+
+def replay(panel, ages, canonical, release):
     result = sc.build_context(
         panel.frames, panel.classes, panel.as_of, states=panel.states, sessions_behind=ages
     )
     ta.guard(result)
     json.dumps(result, allow_nan=False)
+    wire = release / "ta_context.json"
+    assert result == json.loads(wire.read_bytes())
+    summary = json.loads((release / "ta_summary.json").read_bytes())
+    assert summary["as_of"] == panel.as_of == result["as_of"]
+    assert result["definitions_sha256"] == sc.DEFINITIONS_SHA256
+    assert summary["context"]["file"] == wire.name
+    for field in ("as_of", "label", "verdict", "definitions_sha256"):
+        assert summary["context"][field] == result[field]
+    lookup = {r["asset"]: r for r in summary["rows"]}
+    assert len(lookup) == summary["n_rows"] == len(summary["rows"]) and lookup.keys() == panel.classes.keys()
+    assert set(result["pools"]) == {r["pool_key"] for r in result["rows"] if r["pool_key"]}
+    assert all(k == r["cls"] + "@" + r["last_bar_date"] for k, r in result["pools"].items())
     assert {r["asset"] for r in result["rows"]} == set(panel.classes)
     assert len(result["rows"]) == len(panel.classes)
     assert result["seed"] == SEED and result["bootstrap_draws"] == DRAWS
     assert result["min_dates"] == 40 and result["block_dates"] == 5
     stats_counts = Counter()
-    byname = {}
+    byname, current_state = {}, {}
     mismatch = Counter()
     current_differences = []
     for asset, f in panel.frames.items():
-        events, checks, e1mis, current = audit_states(
+        events, checks, e1mis, current, current_state[asset] = audit_states(
             asset, panel.classes[asset], f, panel.states[asset], canonical[asset]
         )
         byname[asset] = events
@@ -222,13 +277,19 @@ def replay(panel, ages, canonical):
             mismatch[asset] = e1mis
         if current:
             current_differences.append(asset)
-    tested = set()
+    max_error = Counter()
+    ratio_cells = Counter()
     for r in [*result["rows"], *result["pools"].values()]:
         if "asset" in r:
             asset = r["asset"]
             assets = [asset]
             scope = "asset"
             assert r["sessions_behind"] == ages.get(asset)
+            assert (r["short"], r["tercile"]) == current_state.get(asset, (None, None))
+            desk_row = lookup[asset]
+            assert r["short"] == {"Trend up": 1, "Trend down": -1, None: None}[desk_row["short"]]
+            for field in ("cls", "as_of", "last_bar_date", "sessions_behind"):
+                assert r[field] == desk_row[field], (asset, field)
             frame = panel.frames.get(asset)
             date = frame.index[-1].date().isoformat() if frame is not None else None
             assert r["last_bar_date"] == date
@@ -262,6 +323,8 @@ def replay(panel, ages, canonical):
                 status,
             )
             stats_counts[f"{scope}.{status}"] += 1
+            if r["cls"] == "ratio":
+                ratio_cells[f"{scope}.{status}"] += 1
             if status == "too few":
                 assert all(
                     k not in cell
@@ -275,15 +338,21 @@ def replay(panel, ages, canonical):
                     )
                 )
             else:
-                sample = (scope, key[0], key[2])
-                full = sample not in tested
-                for k, v in stats(clusters, key[0], full).items():
-                    assert np.allclose(v, cell[k], atol=5.01e-7, rtol=0), (scope, key, k)
+                for k, v in stats(clusters, key[0]).items():
+                    error = float(np.max(np.abs(np.asarray(v) - np.asarray(cell[k]))))
+                    assert error <= 5.01e-7, (scope, key, k, error)
+                    max_error[k] = max(max_error[k], error)
                     stats_counts[k] += 1
-                tested.add(sample)
     return {
         "definitions_sha256": sc.DEFINITIONS_SHA256,
         "checks": stats_counts,
+        "max_abs_diff": max_error,
+        "wire_sha256": sha(wire),
+        "wire_parity": True,
+        "later_marks_perturbed_without_effect": disturb_later_marks(panel, ages, result["pools"]),
+        "ratio_cells": ratio_cells,
+        "n_ratio_rows": sum(x == "ratio" for x in panel.classes.values()),
+        "n_bootstrap_draws": stats_counts["hit_ci90_pct"] * DRAWS,
         "e1_vs_tl1_tercile_differences": mismatch,
         "current_tercile_differences": sorted(current_differences),
         "as_of": panel.as_of,
@@ -327,6 +396,7 @@ def hostile():
     state = [dict(row) for row in cached]
     state[-1]["ma20"] = np.nan
     out["accepts_invalid_ma20_in_cache"] = accepted(frame, {"EURUSD": state})
+    assert not any(out.values())
     # Zero ATR across an entire history must leave all outcomes suppressed.
     flat = frame.assign(close=0, high=0, low=0)
     zero = result(flat)["rows"][0]
@@ -358,7 +428,7 @@ def hostile():
     values = np.concatenate(clusters).astype(float)
     ids = np.repeat(np.arange(len(clusters)), list(map(len, clusters)))
     for sign in (-1, 1):
-        expected = stats(clusters, sign, full=True)
+        expected = stats(clusters, sign)
         got = sc._estimates(values, ids, sign)
         assert all(np.allclose(v, got[k], atol=5.01e-7, rtol=0) for k, v in expected.items())
     out["max_width_hits_bootstrap_and_quantiles"] = True
@@ -385,7 +455,7 @@ def main():
     assert sha(research / "definitions.md") == receipt["sha256"] == sc.DEFINITIONS_SHA256
     assert receipt["seed"] == SEED
     controls = hostile()
-    actual = replay(*inputs(args.cache, args.replay))
+    actual = replay(*inputs(args.cache, args.replay), args.replay / "trend-data")
     actual["labels_sha256"] = sha(args.cache / "tl1-fixed-v2/labels.json")
     actual["manifest_sha256"] = sha(args.replay / "local/coverage.csv")
     print(json.dumps({"seed": SEED, "negative_controls": controls, "real": actual}, indent=2, sort_keys=True))
