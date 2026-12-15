@@ -142,6 +142,7 @@
     const safe = value => esc(String(value ?? ''));
     let index, studies, assets, currentStudy = '', assetId = '', tf = 'D', group = 'All', freshWin = 2;
     let comparisons, issue, sort = '';
+    let ovSide = 'all', ovSort = 'abs', ovDir = -1, ovFlip = 0;
     let version = 0, cache = new Map(), restoreRow = '', restoreScroll = 0;
     let disposeChart;
     const expanded = new Set();
@@ -286,6 +287,42 @@
             <td class="ti-agree">${item.new.map(id => safe(studies.get(id).name)).join(' · ') || DASH}</td></tr>`).join(''));
       return block('sorted', `${title} · ${selected.length}/${rows.length}`, table + more);
     }
+    // Market overview (owner's ask, 15 Dec 2026, from his work Technical Scanner): every current market in one table,
+    // confluence strength -100..+100 from raw study votes, bull/bear/neutral, fresh flips over 1/2/3/5 bars.
+    const OV_COLS = [['name','Market'],['abs','Strength'],['raw','Raw votes'],['bull','Bull'],['bear','Bear'],
+      ['neutral','Neutral'],['f1','Fresh 1'],['f2','2'],['f3','3'],['f5','5'],['avail','Studies']];
+    function overview() {
+      const all = index.assets.filter(a => group === 'All' || a.group === group);
+      const live = all.filter(a => status(a,tf) === 'fresh').map(asset => ({asset, v:index.confluence[tf][asset.id]}))
+        .filter(r => r.v && r.v.available > 0 && Number.isFinite(r.v.strength));
+      if (!live.length) return '';
+      const neutral = v => v.available - v.bull_raw - v.bear_raw;
+      const key = {name:r => r.asset.id, abs:r => Math.abs(r.v.strength) * 1000 + r.v.strength / 1000,
+        raw:r => r.v.bull_raw - r.v.bear_raw, bull:r => r.v.bull_raw, bear:r => r.v.bear_raw, neutral:r => neutral(r.v),
+        f1:r => r.v.fresh_s1, f2:r => r.v.fresh_s2, f3:r => r.v.fresh_s3, f5:r => r.v.fresh_s5, avail:r => r.v.available};
+      const flipKey = {1:'fresh_s1',2:'fresh_s2',3:'fresh_s3',5:'fresh_s5'}[ovFlip];
+      const rows = live.filter(r => (ovSide === 'all' || (ovSide === 'bull' ? r.v.strength > 0 : r.v.strength < 0)) &&
+        (!flipKey || r.v[flipKey] > 0));
+      const k = key[ovSort] || key.abs;
+      rows.sort((a,b) => { const x = k(a), y = k(b); return (x < y ? -1 : x > y ? 1 : 0) * ovDir || compareId(a.asset.id,b.asset.id); });
+      const bull = live.filter(r => r.v.strength > 0).length, bear = live.filter(r => r.v.strength < 0).length;
+      const fresh = live.filter(r => r.v.fresh_s1 > 0).length;
+      const tile = (label, n, note, cls) => `<div class="ti-tile ${cls}"><span>${safe(label)}</span><b>${n}</b><small>${safe(note)}</small></div>`;
+      const tiles = `<div class="ti-tiles">${tile('Bullish',bull,'positive confluence strength','ti-up')}${tile('Bearish',bear,'negative confluence strength','ti-down')}${tile('Fresh signals',fresh,'a flip on the last bar','')}${tile('Coverage',live.length + ' / ' + all.length,'markets with the latest bar','')}</div>`;
+      const bar = st => `<span class="ti-sbar" aria-hidden="true"><i style="${st >= 0 ? 'left:50%' : 'right:50%'};width:${Math.abs(st) / 2}%" class="${st >= 0 ? 'ti-up' : 'ti-down'}"></i></span>`;
+      const fc = n => `<td class="ti-fresh${n ? ' ti-on' : ''}">${n}</td>`;
+      const show = expanded.has('overview'), visible = show ? rows : rows.slice(0, 25);
+      const body = visible.map(({asset,v}) => `<tr data-row="${safe(asset.id)}"><th scope="row">${assetLabel(asset,tf)}<small class="ti-class">${safe(asset.group)}</small></th>
+        <td class="ti-net ${v.strength > 0 ? 'ti-up' : v.strength < 0 ? 'ti-down' : ''}">${signed(Number(v.strength.toFixed(1)))} ${bar(v.strength)}</td><td>${signed(v.bull_raw - v.bear_raw)}</td>
+        <td>${v.bull_raw}</td><td>${v.bear_raw}</td><td>${neutral(v)}</td>${fc(v.fresh_s1)}${fc(v.fresh_s2)}${fc(v.fresh_s3)}${fc(v.fresh_s5)}<td>${v.available} / ${index.studies.length}</td></tr>`).join('');
+      const head = `<thead><tr>${OV_COLS.map(([id,label]) => `<th scope="col"><button type="button" class="ti-sort" data-ovsort="${id}" aria-pressed="${ovSort === id}">${safe(label)}${ovSort === id ? (ovDir < 0 ? ' ↓' : ' ↑') : ''}</button></th>`).join('')}</tr></thead>`;
+      const filters = `<div class="ti-groups" role="group" aria-label="Side">${[['all','All signals'],['bull','Bullish'],['bear','Bearish']].map(([id,l]) => `<button type="button" data-ovside="${id}" aria-pressed="${ovSide === id}">${l}</button>`).join('')}</div>
+        <div class="ti-groups" role="group" aria-label="Flipped in">${[[0,'Any candle'],[1,'Flipped last bar'],[2,'Last 2'],[3,'Last 3'],[5,'Last 5']].map(([n,l]) => `<button type="button" data-ovflip="${n}" aria-pressed="${ovFlip === n}">${l}</button>`).join('')}</div>`;
+      const more = rows.length > 25 ? `<button type="button" class="ti-more" data-more="overview" aria-expanded="${show}">${show ? 'Show 25' : 'Show all ' + rows.length}</button>` : '';
+      const note = '<details class="ti-guide"><summary>How strength is counted</summary><p>Strength = (bullish − bearish studies) ÷ (bullish + bearish studies) × 100, from each study\'s state on the latest completed bar; neutral studies do not dilute it. Fresh = studies with a flag in the last 1, 2, 3 or 5 bars that has not since reversed. Descriptive only: no back-tested edge.</p></details>';
+      return tiles + block('overview', `Market overview · ${rows.length} of ${live.length} current`, filters + note +
+        `<div class="ti-ov-wrap"><table class="ti-overview" aria-label="Market overview">${head}<tbody>${body}</tbody></table></div>` + more);
+    }
     function boards() {
       const rows = index.assets.filter(a => status(a,tf) === 'fresh' && (group === 'All' || a.group === group))
         .map(asset => ({asset, vote:index.confluence[tf][asset.id]})).filter(r => r.vote.available > 0);
@@ -307,7 +344,8 @@
         const picker = fresh ? `<div class="ti-groups" role="group" aria-label="Fresh window" style="margin:.3rem 0 .5rem">${windows.map(n => `<button type="button" data-fresh="${n}" aria-pressed="${n === win}">${n} bar${n > 1 ? 's' : ''}</button>`).join('')}</div>` : '';
         return block(side, label, picker + (body ? makeTable('ti-leaders',label,['Asset','Net','Bull','Bear','Fresh',fresh ? `New flags by study (${win} bar${win > 1 ? 's' : ''})` : 'Agreeing studies'],body) : '<p class="ti-empty">No qualifying assets in this selection.</p>'));
       }).join('');
-      return top + jumpLinks(Object.entries(TITLES)) + sections;
+      const ov = overview();
+      return top + jumpLinks([...(ov ? [['overview','Market overview']] : []), ...Object.entries(TITLES)]) + ov + sections;
     }
     function studyRows(entries, study, title) {
       if (!entries.length) return '<p class="ti-empty">No matching assets.</p>';
@@ -506,6 +544,15 @@
         return;
       }
       if ('retry' in data || 'refreshComparisons' in data) { await start(); return; }
+      if ('ovsort' in data || 'ovside' in data || 'ovflip' in data) {
+        if ('ovsort' in data) { if (ovSort === data.ovsort) ovDir = -ovDir; else { ovSort = data.ovsort; ovDir = data.ovsort === 'name' ? 1 : -1; } }
+        if ('ovside' in data) ovSide = data.ovside;
+        if ('ovflip' in data) ovFlip = Number(data.ovflip) || 0;
+        const k = ['ovsort','ovside','ovflip'].find(x => x in data);
+        await draw();
+        [...host.querySelectorAll('[data-' + k + ']')].find(b => b.dataset[k] === data[k])?.focus({preventScroll:true});
+        return;
+      }
       if ('more' in data) {
         if (expanded.has(data.more)) expanded.delete(data.more); else expanded.add(data.more);
       } else if ('group' in data) { group = data.group; expanded.clear(); }

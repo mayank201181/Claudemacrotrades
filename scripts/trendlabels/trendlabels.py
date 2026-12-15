@@ -46,6 +46,11 @@ import urllib.error
 import urllib.request
 from zoneinfo import ZoneInfo
 
+try:
+    from . import trend_stats
+except ImportError:  # run as a plain script
+    import trend_stats
+
 UA = {"User-Agent": "Mozilla/5.0", "Accept": "*/*"}
 SPEC = "https://claude.ai/artifact/CLMHW2Z7NeV8gvwjax3wr3"
 VERSION = "TL1"
@@ -628,6 +633,11 @@ def make_row(a, bars, source, note, now_utc, *, expected=None, behind=None):
         history=[dict(d=h["date"].isoformat(), c=h["level"], p=h["primary"], s=h["short"], m=h["mom"])
                  for h in hist[-30:]],
     )
+    try:
+        row["stats"] = trend_stats.stats(hist, a["cls"], row["changes"])
+    except Exception as e:  # noqa: BLE001  descriptive extra: never blocks the labels
+        row["stats"] = None
+        row["stats_error"] = type(e).__name__
     if note:
         row["note"] = note
     return row
