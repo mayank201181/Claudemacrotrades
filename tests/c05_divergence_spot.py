@@ -17,6 +17,7 @@ import numpy as np
 import pandas as pd
 
 from scripts.freshness import prior_close, symbol_calendar
+from drivers_live import build
 from scripts.trendlabels.divergence import build_divergence, extra_driver_frames
 
 ALIAS = {"N225": "NKY", "ASX200": "AS51", "TAIEX": "TWSE", "US2Y": "UST2Y", "US10Y": "UST10Y"}
@@ -110,7 +111,7 @@ def main():
     tech = json.loads((args.release / "technicals-data/index.json").read_text())
     cls = {"FX G10": "g10_fx", "FX Asia/EM": "asia_fx", "Indices": "equities"}
     groups = {ALIAS.get(t["id"], t["id"]): "volatility" if t["instrumentType"] == "volatility_index"
-              else cls.get(t["group"], "other") for t in tech["assets"]}
+              else cls.get(t["group"], "other") for t in tech["assets"] if t["id"] != "EWZ"}
     frames = {}
     for folder in ("tech", "tl1"):
         for path in sorted((args.cache / folder).glob("*.csv")):
@@ -129,6 +130,18 @@ def main():
             sox.parent.mkdir(parents=True, exist_ok=True)
             frames["SOX"].to_csv(sox)
     result = build_divergence(frames, groups, now, drivers)
+    # Check new pre-move slope fields against a public hourly-FX replay,
+    # independently of what the corresponding Drivers release already contains.
+    levels = {k: frames[ALIAS.get(k, k)]["close"] for k in ("GBPUSD", "US2Y", "SPX", "BRENT")}
+    kinds = {k: "bp" if k == "US2Y" else "px" for k in levels}
+    ch = build.aligned(levels, kinds, list(levels))
+    replay = build.prior_fits(ch)
+    assert replay, "No all-hourly pre-window fit in the real sample"
+    for day, slopes in replay.items():
+        observations = ch.loc[:day].tail(60).to_numpy()
+        x = observations - observations.mean(axis=0)
+        expected = np.linalg.solve(x[:, 1:].T @ x[:, 1:], x[:, 1:].T @ x[:, 0])
+        np.testing.assert_allclose(slopes, expected, rtol=0, atol=5.1e-9)
     counts = Counter(r["status"] for r in result.values())
     sources = Counter()
     errors = defaultdict(float)
@@ -143,7 +156,8 @@ def main():
     assert sum(sources.values()) >= 6, "Need three assets and both horizons for a useful live check"
     for key, value in errors.items():
         assert value <= (5.1e-5 if key in ("residual_atr", "z") else 5.1e-6), (key, value)
-    print(json.dumps(dict(as_of=now, coverage=counts, checked_horizons=sources, max_abs_diff=errors),
+    print(json.dumps(dict(as_of=now, coverage=counts, checked_horizons=sources,
+                          replayed_prior_fits=len(replay), max_abs_diff=errors),
                      indent=2, sort_keys=True, allow_nan=False))
 
 

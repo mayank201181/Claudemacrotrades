@@ -61,6 +61,11 @@ def test_added_slope_arrays_bounded_and_typed(tmp_path):
         return audit.audit(path)
 
     assert check() == 1
+    model["fit_first"] = day
+    with pytest.raises(ValueError):
+        check()
+    model["fit_first"] = ch.index[-build.LONG-1].date().isoformat()
+    assert check() == 1
     for bad in ({"close": [1]}, {day: [1, 2, 3]}, {min(build.prior_fits(ch)): [1, 2, True]},
                 {min(build.prior_fits(ch)): [1, 2]}, list(range(7))):
         model["prior_fits"] = bad

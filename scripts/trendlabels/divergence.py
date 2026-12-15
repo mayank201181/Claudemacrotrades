@@ -7,7 +7,7 @@ own rolling fit. No driver is carried over a missing scheduled close.
 from __future__ import annotations
 
 import json
-from datetime import timedelta
+from datetime import date, timedelta
 from urllib.error import URLError
 from urllib.parse import quote
 
@@ -152,13 +152,15 @@ def _published(drivers, target, keys, start, oldest, as_of, local_slopes):
             return None
         if not all(type(v) in (int, float) and np.isfinite(v) for v in values):
             return None
-        if fx and model["to"] == start:
+        if fx:
             # Old releases lack the first date. Use one only if the all-hourly
             # replication matches the published four-decimal slopes exactly.
+            if oldest.date() < dv.FX_NATIVE_FROM:
+                return None
             if "fit_first" in model:
-                if not dv.FX_NATIVE_FROM.isoformat() <= model["fit_first"] < start:
+                if not dv.FX_NATIVE_FROM <= date.fromisoformat(model["fit_first"]) < date.fromisoformat(model["to"]):
                     return None
-            elif oldest.date() < dv.FX_NATIVE_FROM or values != [dv.rnd(x, 4) for x in local_slopes]:
+            elif model["to"] == start and values != [dv.rnd(x, 4) for x in local_slopes]:
                 return None
         return np.asarray(values, dtype=float)
     except (KeyError, TypeError, ValueError, AttributeError, OverflowError):
@@ -171,9 +173,12 @@ def _atr20(frame):
     if len(frame) < 21:
         return None
     bars = frame.tail(21)
-    c = bars["close"].to_numpy(dtype=float)
-    high = bars.get("high", bars["close"]).to_numpy(dtype=float)[1:]
-    low = bars.get("low", bars["close"]).to_numpy(dtype=float)[1:]
+    try:
+        c = bars["close"].to_numpy(dtype=float)
+        high = bars.get("high", bars["close"]).to_numpy(dtype=float)[1:]
+        low = bars.get("low", bars["close"]).to_numpy(dtype=float)[1:]
+    except (ValueError, TypeError):
+        return None
     high = np.where(np.isnan(high), c[1:], high)
     low = np.where(np.isnan(low), c[1:], low)
     if (np.any(high < c[1:]) or np.any(low > c[1:]) or np.any(low <= 0) or np.any(c <= 0)):
@@ -226,6 +231,8 @@ def _horizon(ch, dates, lagged, close, atr, inputs, drivers, now, positions, h):
     actual = float((close.iloc[-1] / close.iloc[-h-1] - 1) * 100)
     implied = float(contributions.sum())
     residual = actual - implied
+    if not np.isfinite(residual):
+        return None
     # Every reference move uses its own pre-move slopes. Exclude windows
     # overlapping today's move, even partially, from both mean and sigma.
     residuals = moves[:, 0] - np.sum(moves[:, 1:] * slopes[:start+1], axis=1)
@@ -271,13 +278,17 @@ def build_divergence(frames, classes, as_of, drivers=None, *, behind=None):
         close = _closes(frame)
         if close.empty:
             continue
-        calendar, due = _target_cut(asset, group, now)
+        try:
+            calendar, due = _target_cut(asset, group, now)
+        except ValueError:
+            row["status"] = "unknown_calendar"
+            continue
         close = close.loc[:pd.Timestamp(due)].tail(HISTORY)
         if close.empty:
             continue
         last = close.index[-1].date()
         count = behind[asset] if behind is not None and asset in behind else lag(calendar, last, due)
-        row.update(last_bar_date=last.isoformat(), sessions_behind=count)
+        row.update(last_bar_date=last.isoformat(), sessions_behind=int(count) if count is not None else None)
         if count != 0:
             row["status"] = "stale" if count is not None else "unknown_age"
             continue
@@ -286,11 +297,15 @@ def build_divergence(frames, classes, as_of, drivers=None, *, behind=None):
             row["status"] = "insufficient_bars"
             continue
         aligned = _align(asset, group, close, factors)
-        if aligned is None or len(aligned[0]) < dv.LONG + 1:
+        if aligned is None or len(aligned[0]) < dv.LONG + 1 or not np.isfinite(aligned[0].to_numpy()).all():
             row["status"] = "driver_gap"
             continue
         ch, dates, lagged = aligned
-        inputs = _rolling_inputs(ch)
+        try:
+            inputs = _rolling_inputs(ch)
+        except np.linalg.LinAlgError:
+            row["status"] = "unstable_fit"
+            continue
         positions = _positions(close, ch, calendar)
         flags = []
         for h in (1, 5):

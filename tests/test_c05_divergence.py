@@ -215,3 +215,40 @@ def test_sox_adapter_discards_future_and_source_failure(monkeypatch):
 
     monkeypatch.setattr(build, "get", unavailable)
     assert board.extra_driver_frames(now, f) == {}
+
+
+def test_missing_target_session_and_invalid_range_are_not_flat_days():
+    f = panel()
+    f["GBPUSD"] = f["GBPUSD"].drop(f["GBPUSD"].index[-2])
+    r = asset(f)
+    assert r["1d"] is None and r["5d"] is None and r["flag"] is None
+    f["GBPUSD"].iloc[-1, 0] = 0
+    assert asset(f)["status"] == "insufficient_bars"
+
+
+def test_latest_published_coefficients_must_predate_move_and_use_hourly_fx():
+    f = panel()
+    d = published(f)
+    m = d["targets"][0]["model"]
+    idx = f["GBPUSD"].index
+    m["to"] = idx[-2].date().isoformat()
+    m["fit_first"] = idx[-62].date().isoformat()
+    assert asset(f, drivers=d)["1d"]["beta_source"] == "drivers-data"
+    m["fit_first"] = idx[0].date().isoformat()
+    assert asset(f, drivers=d)["1d"]["beta_source"] == "drivers_live refit"
+    del m["fit_first"]
+    # Legacy fits that do not match the hourly reconstruction are ineligible.
+    assert asset(f, drivers=d)["1d"]["beta_source"] == "drivers_live refit"
+
+
+def test_zero_variance_and_partial_cutoffs_are_never_flags():
+    f = panel()
+    f["GBPUSD"] = f["SPX"].copy()
+    r = asset(f)
+    assert r["1d"]["z"] is None and r["5d"]["z"] is None and r["flag"] is None
+    t = pd.Timestamp(clock(f)) - pd.Timedelta(hours=4)
+    r = board.build_divergence(f, {"GBPUSD": "g10_fx"}, t)["GBPUSD"]
+    assert r["last_bar_date"] == f["GBPUSD"].index[-2].date().isoformat()
+    assert json.dumps(r, allow_nan=False)
+    with pytest.raises(ValueError):
+        board.build_divergence(f, {"GBPUSD": "g10_fx"}, t.tz_localize(None))
