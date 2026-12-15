@@ -344,7 +344,17 @@ async function marketOverview(base) {
   assert.ok(rows().every(id=>idx.confluence.D[id].fresh_s1>0));
   click(ctx,'[data-ovsort="name"]');await until(()=>q(ctx,'[data-ovsort="name"][aria-pressed="true"]'),'sort');
   assert.deepEqual(rows(),rows().slice().sort());
-  ctx.dom.window.close();report.push('Market overview: abs-strength order, tiles, bearish and flipped-last-bar filters, name sort');
+  // 4-hour frame: lazy fetch of the separate branch, current rows only
+  const h4={generated_utc:'2001-11-23T22:00:00Z',assets:{EURUSD:{current:true,confluence:{...idx.confluence.D.EURUSD,strength:-50,bull_raw:1,bear_raw:3}},
+    SPX:{current:false,confluence:{...idx.confluence.D.SPX}}}};
+  const f0=ctx.w.fetch;
+  ctx.w.fetch=async(u,o)=>String(u).includes('technicals-h4-data')?{ok:true,json:async()=>h4}:f0(u,o);
+  click(ctx,'[data-ovside="all"]');await until(()=>q(ctx,'[data-ovside="all"][aria-pressed="true"]'),'all');
+  click(ctx,'[data-ovflip="0"]');await until(()=>q(ctx,'[data-ovflip="0"][aria-pressed="true"]'),'any');
+  click(ctx,'[data-ovtf="H4"]');await until(()=>rows().length===1,'h4 rows');
+  assert.deepEqual(rows(),['EURUSD']);
+  assert.match(q(ctx,'[data-block="overview"] h3').textContent,/4-hour/);
+  ctx.dom.window.close();report.push('Market overview: abs-strength order, tiles, bearish and flipped-last-bar filters, name sort, 4-hour frame from its own branch');
 }
 
 (async()=>{

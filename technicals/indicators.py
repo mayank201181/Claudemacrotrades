@@ -282,8 +282,8 @@ def _bands_and_tr(bars, tf):
 
 def evaluate(bars, timeframe):
     """Return private component series and study tapes, indexed by completed bars."""
-    if timeframe not in ("D", "W"):
-        raise ValueError("timeframe must be D or W")
+    if timeframe not in ("D", "W", "H4"):
+        raise ValueError("timeframe must be D, W or H4")
     if bars.empty:
         return {}, {}
     c, h, l = bars.close, bars.high, bars.low
@@ -439,7 +439,8 @@ def evaluate(bars, timeframe):
     bull, bear = sweep_low & c.gt(c.shift()), sweep_high & c.lt(c.shift())
     pattern = (bull.astype(float) - bear.astype(float)).where(complete & c.shift().notna())
     add("reversal", pattern, pattern, reversal_up=bull & complete, reversal_down=bear & complete)
-    change = c - c.shift(252 if timeframe == "D" else 52)
+    # H4 (owner's ask, 15 Dec 2026): about one year of 4-hour bars (6 a day, 252 days).
+    change = c - c.shift({"D": 252, "W": 52, "H4": 1512}[timeframe])
     signed = np.sign(change)
     add("momentum12", signed, signed, positive=_up(change), negative=_down(change))
     return x, tapes

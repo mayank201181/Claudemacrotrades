@@ -1,0 +1,66 @@
+# 4-hour frame for the Technicals and Trend tabs (owner's ask, 15 Dec 2026). Publishes h4.json (price-free:
+# confluence tallies, TL1 states on 4-hour bars, clocks) to the branch `technicals-h4-data`. Hourly at :12 so a
+# completed 4-hour bar on the New York 17:00 grid is picked up within about an hour; GitHub schedules can fire late.
+name: Technicals 4H
+on:
+  schedule:
+    - cron: '12 * * * 0-5'
+  push:
+    branches: [main]
+    paths: ['technicals/h4.py', '.github/workflows/technicals_h4.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: technicals-h4-data
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PYTHONUNBUFFERED: 1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: |
+            hybrid/requirements.txt
+            technicals/requirements.txt
+      - name: Install and test
+        run: |
+          python -m pip install -q pytest -r hybrid/requirements.txt -r technicals/requirements.txt
+          python -m pytest -q tests/technicals/test_h4.py
+      - name: Build
+        run: python -m technicals.h4 --out out
+      - name: Check price-free
+        run: |
+          python - <<'EOF'
+          import json, sys
+          d = json.load(open('out/h4.json'))
+          banned = {'open', 'high', 'low', 'close', 'level', 'ma5', 'ma20', 'ma35', 'ma100', 'atr'}
+          def walk(x):
+              if isinstance(x, dict):
+                  return [k for k in x if k in banned] + [b for v in x.values() for b in walk(v)]
+              if isinstance(x, list):
+                  return [b for v in x for b in walk(v)]
+              return []
+          bad = walk(d)
+          print(d['n_rows'], 'rows,', d['n_current'], 'current,', len(d['errors']), 'errors')
+          sys.exit(1 if bad or d['n_rows'] < 50 else 0)
+          EOF
+      - name: Publish to technicals-h4-data
+        env:
+          PUBLISH_TOKEN: ${{ github.token }}
+        run: |
+          cd out
+          mkdir -p site && echo '{"git":{"deploymentEnabled":false}}' > site/vercel.json
+          git init -q -b technicals-h4-data
+          git add -- h4.json site/vercel.json
+          git -c user.name='technicals-h4 bot' -c user.email='actions@users.noreply.github.com' commit -q -m "Technicals 4H $(date -u +%FT%TZ)"
+          git push -q --force "https://x-access-token:${PUBLISH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/technicals-h4-data

@@ -1,0 +1,158 @@
+"""4-hour frame for the Technicals and Trend tabs (owner's ask, 15 Dec 2026, from his work screens).
+
+Standalone and price-free on output: Yahoo 60m bars (up to 730 days) are grouped into 4-hour bars on the New York
+17:00 grid (17-21, 21-01, 01-05, 05-09, 09-13, 13-17 New York time), only completed 4-hour bars are kept, and the
+same 23 studies as the daily frame are evaluated on them. Published per asset: the confluence tally (same function
+as D and W), the TL1 trend states on 4-hour bars (MA20/MA100 primary, MA5/MA35 short, momentum), and clocks.
+
+A bar is current when the last completed 4-hour bar ends within 5 hours of the source's own last trade time
+(Yahoo regularMarketTime), so markets that are shut (weekends, equity nights) are not called stale.
+
+Run: python -m technicals.h4 --out DIR   (writes DIR/h4.json)
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import sys
+import time
+import urllib.parse
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+import pandas as pd
+
+from .indicator_publish import confluence, pack_cell
+from .indicators import CATALOG, latest
+
+RAW = "https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/technicals-data/indicators.json"
+UA = {"User-Agent": "Mozilla/5.0"}
+SKIP_GROUPS = {"Rates"}
+SLACK = pd.Timedelta(hours=5)
+
+
+# Spot metals have no Yahoo 60m series; the front COMEX future stands in (labelled in "source").
+OVERRIDES = {"XAUUSD": "GC=F", "XAGUSD": "SI=F"}
+
+
+def ticker(asset_id):
+    from .feeds import yahoo_ticker
+    return OVERRIDES.get(asset_id) or yahoo_ticker(asset_id)
+
+
+def get_json(url, tries=3):
+    for k in range(tries):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=40) as r:
+                return json.loads(r.read())
+        except Exception:  # noqa: BLE001
+            if k == tries - 1:
+                raise
+            time.sleep(2 + 3 * k)
+
+
+def hourly(sym):
+    q = urllib.parse.urlencode({"interval": "60m", "range": "730d", "includePrePost": "false"})
+    d = get_json(f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}?{q}")
+    res = d["chart"]["result"][0]
+    meta, ts = res["meta"], res.get("timestamp") or []
+    qd = res["indicators"]["quote"][0]
+    df = pd.DataFrame({"open": qd["open"], "high": qd["high"], "low": qd["low"], "close": qd["close"]},
+                      index=pd.to_datetime(ts, unit="s", utc=True)).dropna()
+    df = df[(df.close > 0) | (df.close < 0)]
+    last_trade = pd.Timestamp(meta.get("regularMarketTime", ts[-1] if ts else 0), unit="s", tz="UTC")
+    return df, last_trade, meta.get("symbol", sym)
+
+
+def four_hour(df, now):
+    """Group hourly bars into completed 4-hour bars on the New York 17:00 grid."""
+    if df.empty:
+        return df
+    ny = df.index.tz_convert("America/New_York")
+    shifted = ny - pd.Timedelta(hours=17)
+    start = shifted.floor("4h") + pd.Timedelta(hours=17)
+    g = df.groupby(start)
+    bars = pd.DataFrame({"open": g.open.first(), "high": g.high.max(), "low": g.low.min(), "close": g.close.last()})
+    ends = bars.index + pd.Timedelta(hours=4)
+    bars = bars[ends.tz_convert("UTC") <= now]
+    bars.index = (bars.index + pd.Timedelta(hours=4)).tz_convert("UTC")  # label by bar end
+    return bars
+
+
+def trend_states(bars, cls):
+    from scripts.trendlabels import trendlabels as tl
+    rows = [(t.to_pydatetime(), float(c), float(h), float(l)) for t, c, h, l in
+            zip(bars.index, bars.close, bars.high, bars.low)]
+    if len(rows) < 140:
+        return None
+    hist, _ = tl.compute({"cls": cls}, rows)
+    r, prev = hist[-1], hist[-2]
+    return dict(p=r["primary"], s=r["short"], s_bars=r["short_days"], m=r["mom"],
+                momentum=tl.mom_label(r["short"], r["mom"]), spread_atr=round(r["spread_atr"], 2),
+                flipped=r["short"] != prev["short"], turned=r["mom"] == -2 * r["short"] and prev["mom"] != r["mom"])
+
+
+def one(asset, now):
+    sym = ticker(asset["id"])
+    df, last_trade, got = hourly(sym)
+    bars = four_hour(df, now)
+    if len(bars) < 60:
+        raise RuntimeError(f"only {len(bars)} 4-hour bars")
+    cells = {}
+    readings = latest(bars, "H4")
+    for study in CATALOG:
+        cells.setdefault(study["id"], {})["H4"] = pack_cell(study, readings[study["id"]])
+    conf = confluence(cells, "H4")
+    last_end = bars.index[-1]
+    cls = {"FX G10": "fx", "FX Asia/EM": "fx", "Metals": "commodities", "Commodities": "commodities",
+           "Indices": "equities"}.get(asset.get("group"), "fx")
+    try:
+        trend = trend_states(bars, cls)
+    except Exception:  # noqa: BLE001
+        trend = None
+    return dict(id=asset["id"], source=f"Yahoo {got} 60m -> 4h NY grid", last_bar_end_utc=last_end.isoformat(),
+                last_trade_utc=last_trade.isoformat(), current=bool(last_trade - last_end < SLACK), bars=len(bars),
+                confluence={k: v for k, v in conf.items() if not k.endswith("_studies")},
+                bull_studies=conf["bull_studies"], bear_studies=conf["bear_studies"],
+                fresh_studies=conf["fresh_studies"], trend=trend)
+
+
+def build(now=None, assets=None, workers=6):
+    now = pd.Timestamp(now or dt.datetime.now(dt.timezone.utc))
+    if assets is None:
+        idx = get_json(RAW)
+        assets = [a for a in idx["assets"] if a.get("group") not in SKIP_GROUPS]
+    out, errors = {}, {}
+
+    def run(a):
+        try:
+            return a["id"], one(a, now), None
+        except Exception as e:  # noqa: BLE001
+            return a["id"], None, f"{type(e).__name__}: {str(e)[:80]}"
+
+    with ThreadPoolExecutor(workers) as ex:
+        for aid, row, err in ex.map(run, assets):
+            if row:
+                out[aid] = row
+            else:
+                errors[aid] = err
+    return dict(schema=1, frame="H4", generated_utc=now.isoformat(), n_assets=len(assets), n_rows=len(out),
+                n_current=sum(r["current"] for r in out.values()), grid="New York 17:00, 4-hour bars, completed only",
+                assets=out, errors=errors)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default=".")
+    a = ap.parse_args(argv)
+    doc = build()
+    Path(a.out).mkdir(parents=True, exist_ok=True)
+    Path(a.out, "h4.json").write_text(json.dumps(doc, separators=(",", ":")), encoding="utf-8")
+    print(f"h4: {doc['n_rows']}/{doc['n_assets']} rows, {doc['n_current']} current, {len(doc['errors'])} errors")
+    return 0 if doc["n_rows"] else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

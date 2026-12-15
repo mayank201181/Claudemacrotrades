@@ -59,7 +59,8 @@ test('the live scan survives a missing TM1 run, sorts and cannot promote delayed
   sort.value='ext';
   sort.dispatchEvent(new el.ownerDocument.defaultView.Event('change'));
   assert.deepEqual(order(),['SPX','EURUSD','USDJPY']);
-  assert.deepEqual(hits,['labels.json','ta_summary.json']);
+  assert.deepEqual(hits.filter(x=>x!=='h4.json'),['labels.json','ta_summary.json']);
+  assert.ok(hits.filter(x=>x==='h4.json').length<=1);
   query('.dr-row').open=true;
   await new Promise(r=>setTimeout(r,10));
   query('[data-context]').open=true;
@@ -95,7 +96,7 @@ test('trend statistics column, attention sort and mark all reviewed (15 Dec 2026
     {...base,asset:'BBB',cls:'fx',changes:[],
      stats:{unit:'%',since:'2022-01-03',kind:'aligned',direction:'down',gap:1.22,pct:92,p90:1.11,p95:1.33,max:5,max_date:'2020-03-18',n:572,attention:4,strength:-2.1}},
   ];
-  const files = {'labels.json':{generated_utc:asOf,run_date:day,rows}};
+  const files = {'labels.json':{generated_utc:asOf,run_date:day,rows},'h4.json':{assets:{AAA:{current:true,trend:{s:-1,s_bars:4,momentum:'Momentum down',spread_atr:-1,flipped:true}},BBB:{current:true,trend:{s:1,s_bars:9,momentum:'Momentum up',spread_atr:1,flipped:false}}}}};
   w.fetch = async (u)=>{const name=u.split('/').at(-1);return {ok:!!files[name],json:async()=>files[name]};};
   w.eval(readFileSync('site/trend.js','utf8'));
   w.MacroDeskTrend.render(el,{active:()=>true,esc:x=>String(x??'').replace(/[<>&"]/g,''),store:()=>'',rpc:async()=>{throw Error('none');}});
@@ -112,5 +113,9 @@ test('trend statistics column, attention sort and mark all reviewed (15 Dec 2026
   assert.ok(el.querySelector('.tl-newdot'));
   el.querySelector('[data-markrev]').click();
   assert.match(el.querySelector('[data-unrev]').textContent,/\(0\)/);
-  assert.equal(el.querySelector('.tl-newdot'),null);
+  assert.equal(el.querySelector('table.tl-grid tbody .tl-newdot:not(td b)'),null);
+  el.querySelector('[data-x4=split]').click();
+  assert.deepEqual(order(),['AAA']);
+  el.querySelector('[data-x4=agree]').click();
+  assert.deepEqual(order(),['BBB']);
 });

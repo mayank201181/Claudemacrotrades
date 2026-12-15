@@ -142,7 +142,15 @@
     const safe = value => esc(String(value ?? ''));
     let index, studies, assets, currentStudy = '', assetId = '', tf = 'D', group = 'All', freshWin = 2;
     let comparisons, issue, sort = '';
-    let ovSide = 'all', ovSort = 'abs', ovDir = -1, ovFlip = 0;
+    let ovSide = 'all', ovSort = 'abs', ovDir = -1, ovFlip = 0, ovTf = '', h4doc, h4err = '';
+    const H4_URL = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/technicals-h4-data/h4.json';
+    function loadH4() {
+      if (h4doc || h4doc === null) return;
+      h4doc = null;
+      fetch(H4_URL, {cache:'no-cache', credentials:'omit'}).then(r => { if (!r.ok) throw Error('HTTP ' + r.status); return r.json(); })
+        .then(d => { h4doc = d; h4err = ''; }, e => { h4doc = undefined; h4err = '4-hour data unavailable (' + e.message + ').'; })
+        .finally(() => { if (here() && !assetId && !currentStudy) draw(); });
+    }
     let version = 0, cache = new Map(), restoreRow = '', restoreScroll = 0;
     let disposeChart;
     const expanded = new Set();
@@ -292,10 +300,19 @@
     const OV_COLS = [['name','Market'],['abs','Strength'],['raw','Raw votes'],['bull','Bull'],['bear','Bear'],
       ['neutral','Neutral'],['f1','Fresh 1'],['f2','2'],['f3','3'],['f5','5'],['avail','Studies']];
     function overview() {
+      const frame = ovTf || tf;
+      const frameBtns = `<div class="ti-groups" role="group" aria-label="Overview timeframe">${[['D','Daily'],['W','Weekly'],['H4','4-hour']].map(([id,l]) => `<button type="button" data-ovtf="${id}" aria-pressed="${frame === id}">${l}</button>`).join('')}</div>`;
       const all = index.assets.filter(a => group === 'All' || a.group === group);
-      const live = all.filter(a => status(a,tf) === 'fresh').map(asset => ({asset, v:index.confluence[tf][asset.id]}))
-        .filter(r => r.v && r.v.available > 0 && Number.isFinite(r.v.strength));
-      if (!live.length) return '';
+      let live;
+      if (frame === 'H4') {
+        if (!h4doc) { loadH4(); return block('overview', 'Market overview · 4-hour', frameBtns + `<p class="ti-empty" role="status">${safe(h4err || 'Loading 4-hour bars…')}</p>`); }
+        live = all.map(asset => ({asset, h:h4doc.assets?.[asset.id]})).filter(r => r.h && r.h.current)
+          .map(r => ({asset:r.asset, v:r.h.confluence, h:r.h})).filter(r => r.v && r.v.available > 0 && Number.isFinite(r.v.strength));
+      } else {
+        live = all.filter(a => status(a,frame) === 'fresh').map(asset => ({asset, v:index.confluence[frame]?.[asset.id]}))
+          .filter(r => r.v && r.v.available > 0 && Number.isFinite(r.v.strength));
+      }
+      if (!live.length) return frame === 'H4' ? block('overview','Market overview · 4-hour', frameBtns + '<p class="ti-empty">No current 4-hour bars in this selection.</p>') : '';
       const neutral = v => v.available - v.bull_raw - v.bear_raw;
       const key = {name:r => r.asset.id, abs:r => Math.abs(r.v.strength) * 1000 + r.v.strength / 1000,
         raw:r => r.v.bull_raw - r.v.bear_raw, bull:r => r.v.bull_raw, bear:r => r.v.bear_raw, neutral:r => neutral(r.v),
@@ -320,7 +337,8 @@
         <div class="ti-groups" role="group" aria-label="Flipped in">${[[0,'Any candle'],[1,'Flipped last bar'],[2,'Last 2'],[3,'Last 3'],[5,'Last 5']].map(([n,l]) => `<button type="button" data-ovflip="${n}" aria-pressed="${ovFlip === n}">${l}</button>`).join('')}</div>`;
       const more = rows.length > 25 ? `<button type="button" class="ti-more" data-more="overview" aria-expanded="${show}">${show ? 'Show 25' : 'Show all ' + rows.length}</button>` : '';
       const note = '<details class="ti-guide"><summary>How strength is counted</summary><p>Strength = (bullish − bearish studies) ÷ (bullish + bearish studies) × 100, from each study\'s state on the latest completed bar; neutral studies do not dilute it. Fresh = studies with a flag in the last 1, 2, 3 or 5 bars that has not since reversed. Descriptive only: no back-tested edge.</p></details>';
-      return tiles + block('overview', `Market overview · ${rows.length} of ${live.length} current`, filters + note +
+      const h4note = frame === 'H4' ? `<p class="ti-note">4-hour bars on the New York 17:00 grid from Yahoo 60m (spot gold and silver use the COMEX front future) · built ${safe(String(h4doc.generated_utc || '').slice(0,16).replace('T',' '))} UTC · ${live.length} current of ${all.length}. Rows open the daily asset card.</p>` : '';
+      return tiles + block('overview', `Market overview · ${{D:'Daily',W:'Weekly',H4:'4-hour'}[frame]} · ${rows.length} of ${live.length} current`, frameBtns + h4note + filters + note +
         `<div class="ti-ov-wrap"><table class="ti-overview" aria-label="Market overview">${head}<tbody>${body}</tbody></table></div>` + more);
     }
     function boards() {
@@ -544,11 +562,12 @@
         return;
       }
       if ('retry' in data || 'refreshComparisons' in data) { await start(); return; }
-      if ('ovsort' in data || 'ovside' in data || 'ovflip' in data) {
+      if ('ovsort' in data || 'ovside' in data || 'ovflip' in data || 'ovtf' in data) {
+        if ('ovtf' in data) ovTf = data.ovtf;
         if ('ovsort' in data) { if (ovSort === data.ovsort) ovDir = -ovDir; else { ovSort = data.ovsort; ovDir = data.ovsort === 'name' ? 1 : -1; } }
         if ('ovside' in data) ovSide = data.ovside;
         if ('ovflip' in data) ovFlip = Number(data.ovflip) || 0;
-        const k = ['ovsort','ovside','ovflip'].find(x => x in data);
+        const k = ['ovsort','ovside','ovflip','ovtf'].find(x => x in data);
         await draw();
         [...host.querySelectorAll('[data-' + k + ']')].find(b => b.dataset[k] === data[k])?.focus({preventScroll:true});
         return;
@@ -558,7 +577,7 @@
       } else if ('group' in data) { group = data.group; expanded.clear(); }
       else if ('fresh' in data) { freshWin = Number(data.fresh) || 2; }
       else if ('study' in data) { currentStudy = data.study; assetId = ''; expanded.clear(); }
-      else if ('frame' in data) { tf = data.frame; assetId = ''; expanded.clear(); }
+      else if ('frame' in data) { tf = data.frame; ovTf = ''; assetId = ''; expanded.clear(); }
       else return;
       const key = ['more','group','fresh','study','frame'].find(k => k in data);
       await draw();
