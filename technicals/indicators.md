@@ -12,7 +12,7 @@ Flags record events on the most recent completed bar. Consecutive record breaks 
 
 ## Confluence
 
-Count one vote per family on each side if any study has that state or a fresh flag on that side; net is bull minus bear, and fresh counts families with any flag on this bar, including neutral flags. A family with conflicting evidence can vote once on each side. The five families are trend, momentum, channels, bar patterns and exhaustion. Study names record all supporting evidence. Grouping makes the 5/35, 50/200, price-versus-200 and other trend studies share one vote. Freshness refers to the timeframe’s actual final bar. Stale and unavailable timeframes are excluded from the live leaderboards.
+Each family gets at most one vote per side from the current state and flags on this bar. A family with conflicting evidence can vote on both sides. Net equals bull families minus bear families. The five families are trend, momentum, channels, bar patterns and exhaustion. The 5/35, 50/200, price-versus-200 and other trend studies share one vote. Study names record all supporting evidence. The separate fresh count covers this bar and the preceding bar by default. The one-bar and three-bar variants are fresh1 and fresh3. An earlier directional flag drops out when the latest bar has an opposing state or flag. Neutral flags count throughout the chosen window. Stale and unavailable timeframes are excluded from the live leaderboards.
 
 ## Studies
 
