@@ -792,4 +792,3 @@ if __name__ == "__main__":
     parser.add_argument("phase", type=Path)
     args = parser.parse_args()
     raise SystemExit(0 if run(args.work, args.phase) else 1)
-
