@@ -39,15 +39,16 @@
   const fxHoliday = t => ['01-01', '12-25'].includes(iso(t).slice(5));
   const ny = new Intl.DateTimeFormat('en-US', {timeZone:'America/New_York', year:'numeric',
     month:'numeric', day:'numeric', hour:'numeric', hourCycle:'h23'});
-  let rollHour, rollDate;
-  function fxClose() {
+  let rollHour, rollDate, localHour;
+  function nyClose(bell) {
     const hour = Math.floor(Date.now() / 3600000);
     if (rollHour !== hour) {
       const p = Object.fromEntries(ny.formatToParts(Date.now()).map(v => [v.type,v.value]));
-      rollDate = Date.UTC(+p.year, p.month - 1, +p.day) - (p.hour < 17 ? DAY : 0);
+      rollDate = Date.UTC(+p.year, p.month - 1, +p.day);
+      localHour = +p.hour;
       rollHour = hour;
     }
-    return rollDate;
+    return rollDate - (localHour < bell ? DAY : 0);
   }
   function sessionLag(asset, frame) {
     const date = frameDate(asset, frame);
@@ -55,7 +56,10 @@
     const floor = frame === 'D' && Number.isInteger(asset.sessions_behind) ? asset.sessions_behind : 0;
     const fx = asset.group?.startsWith('FX') && asset.id !== 'DXY';
     let due = sgtToday() - DAY;
-    if (fx || ['XAUUSD','XAGUSD'].includes(asset.id)) due = Math.min(due, fxClose());
+    const bell = asset.id === 'MOVE' ? 18 :
+      /^(SPX|NDX|RTY|EWZ|CPER|TLT|GLD|USO)$/.test(asset.id) ? 16 :
+      fx || /^(DXY|XAUUSD|XAGUSD|WTI|BRENT|NATGAS|GOLD_FUT|SILVER_FUT|COPPER|VIX|VXN|OVX|US\d+Y(?:\d+Y)?)$/.test(asset.id) ? 17 : 0;
+    if (bell) due = Math.min(due, nyClose(bell));
     if (frame === 'W') {
       due -= ((new Date(due).getUTCDay() + 2) % 7) * DAY;
       while (fx && [0,1,2,3,4].some(i => fxHoliday(due - i * DAY))) due -= 7 * DAY;
@@ -228,7 +232,8 @@
     function prior(rank, frame, kind) {
       const [pct,n] = rank || [], [min] = limits(frame);
       if (pct == null) return `<small class="ti-prior">${n < min ? 'Short history · ' + n + '/' + min : 'No percentile'}</small>`;
-      return `<small class="ti-prior" data-${kind}-rank="${pct}">${kind === 'ext' ? 'Ext ' : ''}<b>p${pct}</b> <span>n=${n}</span></small>`;
+      const shown = pct > 0 && pct < .05 ? '&lt;0.1' : pct > 99.95 && pct < 100 ? '&gt;99.9' : Number(pct.toFixed(1));
+      return `<small class="ti-prior" title="p${pct}" data-${kind}-rank="${pct}">${kind === 'ext' ? 'Ext ' : ''}<b>p${shown}</b> <span>n=${n}</span></small>`;
     }
     function own(asset, study, cell, frame) {
       if (!comparisons || !continuous(study) || !Number.isFinite(cell[0])) return '';
@@ -525,7 +530,7 @@
         else if (assetId) { assetId = ''; draw(); }
       }
     });
-    const clock = () => sgtToday() + '/' + fxClose();
+    const clock = () => [sgtToday(), nyClose(16), nyClose(17), nyClose(18)].join('/');
     let checked = clock();
     function resume() {
       if (!here()) document.removeEventListener('visibilitychange', resume);

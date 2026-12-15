@@ -140,7 +140,11 @@
     let count = window.MacroDeskLag(day, ...markets);
     // The prior Singapore date can include an unfinished NY session.
     const clock = nyClock(), key = `${clock.year}-${clock.month}-${clock.day}`;
-    if ((r.cls==='fx' || r.cls?.endsWith('_fx') || id==='DXY' || r.roll_sensitive) && Number(clock.hour)<17 && day<key) {
+    const code = r.technical_id || venues[id] || id;
+    const bell = code==='MOVE' ? 18 : /^(SPX|NDX|RTY|EWZ|CPER|TLT|GLD|USO|NDX_SPX|HSI_SPX|KOSPI_SPX|SPX_UTEN)$/.test(code) ? 16 :
+      r.cls==='fx' || r.cls?.endsWith('_fx') || r.cls==='commodities' || r.roll_sensitive ||
+      /^(DXY|VIX|VXN|OVX|COPPER_GOLD|GOLD_SILVER|US_.*|US\d+Y(?:\d+Y)?)$/.test(code) ? 17 : 0;
+    if (Number(clock.hour)<bell && day<key) {
       const prior = new Date(Date.parse(key)-86400000).toISOString().slice(0,10);
       count -= window.MacroDeskLag(prior, ...markets) || 0;
     }
@@ -509,7 +513,9 @@
     injectStyle();
     unsubscribe?.();
     const refreshAge = () => {
-      if (live() && !want && !document.hidden && Date.now() - (cache.latest?.at || 0) > 300000) {
+      const built = cache.latest?.at || 0;
+      if (live() && !want && !document.hidden && (Date.now()-built > 300000 ||
+          Math.floor(Date.now()/3600000) !== Math.floor(built/3600000))) {
         delete cache.latest;
         render(el,deps);
       }
