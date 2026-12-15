@@ -120,6 +120,10 @@ def row_for(panel, symbol, label):
                confluence=c, cftc=sources.positioning(symbol, panel.inputs.get("cftc", {}), panel.as_of),
                laggard=sources.laggard(symbol, panel.inputs.get("laggards", {}), last))
     if f is not None:
+        # A current isolated last print can establish a date but cannot
+        # establish TL1 short direction before its 35-session warmup.
+        if len(f) < 35 and row["status"] == "fresh":
+            row["status"] = "partial"
         if (f.index.has_duplicates or not f.index.is_monotonic_increasing or f.index.hasnans
                 or not all(math.isfinite(x) for x in f.close) or last > panel.as_of[:10]):
             raise ValueError(f"{symbol}: invalid history or cutoff")

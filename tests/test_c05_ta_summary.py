@@ -118,6 +118,16 @@ def test_whole_bp_extension_matches_rational_distances_and_companion():
     assert m.extension(f).iloc[-1] == ((f.close - f.close.rolling(20).mean()) / m.tr20(f)).iloc[-1]
 
 
+def test_dated_cash_print_with_no_history_is_partial():
+    p = panel()
+    p.frames["SPX"] = p.frames["EURUSD"].tail(1)
+    p.classes["SPX"], p.origins["SPX"] = "equities", "technicals"
+    r = ta.row_for(p, "SPX", None)
+    assert r["last_bar_date"] == p.frames["SPX"].index[-1].date().isoformat()
+    assert r["sessions_behind"] == 0 and r["status"] == "partial"
+    assert r["short"] is None and "Insufficient" in r["line"]
+
+
 def test_closed_periods():
     f = frame(1600)
     a = m.agreement("EURUSD", "g10_fx", f, 1)
