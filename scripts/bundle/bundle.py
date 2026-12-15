@@ -290,14 +290,31 @@ def laggards(today):
 
 def ta_summary(today):
     """C05 E1 digest from the Trend labels job, inlined whole (~11 KB) because Gemini cannot read GitHub branches.
-    Freshness is recomputed here from the file's own as-of, never taken from the job."""
+    Freshness is recomputed here from each asset's own bar date against today's bundle, never from the file's build
+    stamp or its frozen "/lag" column (Codex P1, PR #530): a daytime build reused the next morning must read as stale."""
     txt = get_text("trend-data/ta_summary.txt").rstrip()
-    first = txt.splitlines()[0] if txt else ""
-    asof = first.split()[1][:10] if first.startswith("TA ") and len(first.split()) > 1 else None
-    state = fresh(asof, today) if asof else "STALE (no as-of)"
-    return [f"### 2h TA SUMMARY (Technicals + Trend state per asset, C05) as of {asof} ({state}); descriptive context only, "
-            "A58/C01 found no stand-alone edge. What changed first, then one line per asset (header row starts 'Asset').",
-            txt]
+    lines, out_lines, stale, newest = txt.splitlines(), [], [], None
+    in_assets = False
+    for ln in lines:
+        if ln.startswith("Asset "):
+            in_assets = True
+            out_lines.append(ln + " | bundle-time state")
+            continue
+        m = re.match(r"^(\S+) (\d{6})/\d+ ", ln) if in_assets else None
+        if m:
+            d = dt.date(2000 + int(m.group(2)[:2]), int(m.group(2)[2:4]), int(m.group(2)[4:]))
+            newest = d if newest is None or d > newest else newest
+            st = fresh(d.isoformat(), today)
+            if st != "current":
+                stale.append(m.group(1))
+                ln += f" | {st}"
+        out_lines.append(ln)
+    head = (f"### 2h TA SUMMARY (Technicals + Trend state per asset, C05) newest bar {newest} "
+            f"({fresh(newest.isoformat(), today) if newest else 'STALE (no asset rows)'}) · {len(stale)} assets stale at "
+            f"bundle time{': ' + ', '.join(stale[:40]) if stale else ''}. The '/lag' column was computed when the file was "
+            "built; the last column is today's state. Descriptive context only, A58/C01 found no stand-alone edge. "
+            "What changed first (those dates are the bars they happened on), then one line per asset.")
+    return [head, "\n".join(out_lines)]
 
 
 def deskpack():

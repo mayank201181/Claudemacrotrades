@@ -15,6 +15,7 @@ ranges travelling more or less than usual), 3 HYBRID and CORRELATIONS (freshness
 """
 import datetime as dt
 import json
+import re
 import urllib.request
 
 RAW = "https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/"
@@ -194,8 +195,15 @@ def main():
     tas = None
     try:
         tas = get("trend-data/ta_summary.txt", as_json=False)
-        stamp = tas.split("\n", 1)[0].split(" ")[1] if tas.startswith("TA ") else "?"
-        index.append(f"trend-data/ta_summary.txt: as of {stamp} ({fresh_label(stamp[:10], today)})")
+        # Freshness from each asset's own bar date, not the build stamp (Codex P1, PR #530).
+        bars = {m.group(1): m.group(2) for m in re.finditer(r"(?m)^(\S+) (\d{6})/\d+ ", tas.split("\nAsset ", 1)[-1])}
+        def _iso(s):
+            return f"20{s[:2]}-{s[2:4]}-{s[4:]}"
+        stale = sorted(a for a, b in bars.items() if fresh_label(_iso(b), today) != "FRESH")
+        newest = max(bars.values()) if bars else None
+        tas_state = (f"newest bar {_iso(newest)} ({fresh_label(_iso(newest), today)}), {len(stale)} of {len(bars)} assets stale"
+                     + (f": {', '.join(stale[:30])}" if stale else "")) if newest else "no asset rows (STALE)"
+        index.append(f"trend-data/ta_summary.txt: {tas_state}")
     except Exception as e:
         index.append(f"trend-data/ta_summary.txt: FAILED ({type(e).__name__})")
     try:
@@ -227,6 +235,7 @@ def main():
     if tas:
         lines = tas.splitlines()
         cut = next((i for i, l in enumerate(lines) if l.startswith("Asset ")), min(len(lines), 60))
+        print(f"State now: {tas_state}. The '/lag' column in the file was computed when it was built.")
         print("\n".join(lines[:min(cut, 60)]))  # header + ranked what-changed list
         print("  Per-asset line (trend, age rank, confluence, MA20 stretch rank, RSI/vol ranks, 52w %, D/W/M, CFTC z, peer flag):")
         print("  grep -E '^(Asset|<ID>) ' /tmp/mt/ta_summary.txt   e.g. <ID> = GBPUSD, UST10Y, NKY, WTI")
