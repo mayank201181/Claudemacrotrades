@@ -14,6 +14,31 @@ import event_policy
 import event_time
 
 
+def validate_policy(panels,target,today):
+    """Cross-check all event labels independently via change masks."""
+    source=pd.read_csv(target/"event_inventory.csv",parse_dates=["anchor_date"])
+    actual=set(source.loc[source.cohort.eq("policy"),["clock","event","anchor_date"]]
+               .itertuples(index=False,name=None))
+    expected=set()
+    inputs=pd.concat([pd.read_csv(panels/f,parse_dates=["date"]) for f in ("policy.csv","policy_extra.csv")])
+    inputs=inputs.loc[inputs.date<=today].fillna({"segment":0})
+    for (bank,_),series in inputs.groupby(["bank","segment"]):
+        rates=series.sort_values("date").set_index("date").rate
+        delta=(rates.diff()*100).round(8).dropna()
+        delta=delta[delta.ne(0)]
+        days=delta.index.to_series()
+        switch=(np.sign(delta).diff().abs()==2)|(days.diff().dt.days>=180)
+        for d in delta[switch].index:
+            expected.add((bank,"first_cut" if delta.loc[d]<0 else "first_hike",d))
+        levels=rates.reindex(delta.index)
+        lift=(levels-levels.where(delta.lt(0)).ffill()).mul(100).round(8)
+        above=lift.ge(25)
+        for d in delta[above & ~above.shift(fill_value=False)].index:
+            expected.add((bank,"hawkish",d))
+    assert actual==expected
+    print(len(expected),"effective policy starts independently verified")
+
+
 def check(frame,panels,cutoff):
     """Use independent vector alignment and forward repricing for each asset."""
     for asset,rows in frame.groupby("asset"):
@@ -80,6 +105,7 @@ def audit(panels,target,cutoff):
     df = pd.read_csv(target/"event_time.csv",parse_dates=["as_of","end_date","anchor_date","align_date"]
                      +["through_"+str(h) for h in event_time.HORIZONS])
     assert not set(df.asset)&{"USIG","USHY","BAA10Y","BAA20Y","BAA_AAA"}
+    validate_policy(panels,target,df.as_of.max())
     check(df,panels,stamp)
     charts(df,target)
     with TemporaryDirectory(dir=panels.parent) as folder:
