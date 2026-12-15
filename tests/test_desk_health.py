@@ -103,3 +103,19 @@ def test_vol_refresh_waits_for_a_hybrid_dispatched_in_the_same_round(monkeypatch
     assert got == {"hybrid.yml": "dispatched", "vol.yml": "skipped: Hybrid still running"}
     log2 = h.repair(tabs, datetime(2026, 12, 15, 1, 30, tzinfo=UTC), "t", {"repairs": log})
     assert [x["result"] for x in log2[2:]] == ["dispatched"] and log2[2]["workflow"] == "vol.yml"
+
+
+def test_download_sends_token_to_the_api_only(monkeypatch):
+    from scripts import freshness as f
+    seen = []
+
+    class R:
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+        def read(self): return b"{}"
+    monkeypatch.setenv("GH_TOKEN", "tok")
+    monkeypatch.setattr(f.urllib.request, "urlopen", lambda req, timeout: seen.append(req) or R())
+    f.download("https://api.github.com/repos/x/y/git/ref/heads/a")
+    f.download("https://raw.githubusercontent.com/x/y/abc/file.json")
+    assert seen[0].get_header("Authorization") == "Bearer tok"
+    assert seen[1].get_header("Authorization") is None
