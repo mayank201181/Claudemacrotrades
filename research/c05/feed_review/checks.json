@@ -1,0 +1,183 @@
+{
+  "seed": 20261215,
+  "treasury": {
+    "US2Y10Y D": {
+      "rows": 6740,
+      "exact_windows": 6472,
+      "zero_sum_windows": 0,
+      "exact_mismatches_early": 54,
+      "exact_mismatches_patched": 0,
+      "rank_changes": 54,
+      "max_pp_change": 0.6,
+      "recent_rank_changes": 1,
+      "recent_dates": [
+        "2026-10-23"
+      ],
+      "cutoff_crossings": 0,
+      "altered_flag_rows": 0
+    },
+    "US2Y10Y W": {
+      "rows": 1363,
+      "exact_windows": 1241,
+      "zero_sum_windows": 52,
+      "exact_mismatches_early": 6,
+      "exact_mismatches_patched": 0,
+      "rank_changes": 6,
+      "max_pp_change": 0.96154,
+      "recent_rank_changes": 3,
+      "recent_dates": [
+        "2026-03-20",
+        "2026-03-27",
+        "2026-04-17"
+      ],
+      "cutoff_crossings": 0,
+      "altered_flag_rows": 0
+    },
+    "US2Y30Y D": {
+      "rows": 5746,
+      "exact_windows": 5228,
+      "zero_sum_windows": 250,
+      "exact_mismatches_early": 24,
+      "exact_mismatches_patched": 0,
+      "rank_changes": 25,
+      "max_pp_change": 0.2,
+      "recent_rank_changes": 0,
+      "recent_dates": [],
+      "cutoff_crossings": 0,
+      "altered_flag_rows": 0
+    },
+    "US2Y30Y W": {
+      "rows": 1164,
+      "exact_windows": 1094,
+      "zero_sum_windows": 0,
+      "exact_mismatches_early": 1,
+      "exact_mismatches_patched": 0,
+      "rank_changes": 1,
+      "max_pp_change": 0.96154,
+      "recent_rank_changes": 0,
+      "recent_dates": [],
+      "cutoff_crossings": 0,
+      "altered_flag_rows": 0
+    },
+    "US5Y30Y D": {
+      "rows": 5746,
+      "exact_windows": 5478,
+      "zero_sum_windows": 0,
+      "exact_mismatches_early": 61,
+      "exact_mismatches_patched": 0,
+      "rank_changes": 61,
+      "max_pp_change": 0.6,
+      "recent_rank_changes": 1,
+      "recent_dates": [
+        "2026-10-30"
+      ],
+      "cutoff_crossings": 0,
+      "altered_flag_rows": 0
+    },
+    "US5Y30Y W": {
+      "rows": 1164,
+      "exact_windows": 1042,
+      "zero_sum_windows": 52,
+      "exact_mismatches_early": 2,
+      "exact_mismatches_patched": 0,
+      "rank_changes": 3,
+      "max_pp_change": 0.96154,
+      "recent_rank_changes": 0,
+      "recent_dates": [],
+      "cutoff_crossings": 0,
+      "altered_flag_rows": 0
+    }
+  },
+  "totals": {
+    "rows": 21923,
+    "exact_windows": 20555,
+    "zero_sum_windows": 354,
+    "exact_mismatches_early": 148,
+    "exact_mismatches_patched": 0,
+    "rank_changes": 150,
+    "recent_rank_changes": 5,
+    "cutoff_crossings": 0,
+    "altered_flag_rows": 0,
+    "max_pp_change": 0.96154,
+    "recent_rank_changes_reserialized": 4
+  },
+  "recent_reserialized": {
+    "US2Y10Y D": [],
+    "US2Y10Y W": [
+      "2026-03-20",
+      "2026-03-27",
+      "2026-04-17"
+    ],
+    "US2Y30Y D": [],
+    "US2Y30Y W": [],
+    "US5Y30Y D": [
+      "2026-10-30"
+    ],
+    "US5Y30Y W": []
+  },
+  "calendars": {
+    "listings": {
+      "BRENT": {
+        "symbol": "BZ=F",
+        "exchange": "NYM",
+        "venue": "NY Mercantile",
+        "weekly": "CMES"
+      },
+      "WTI": {
+        "symbol": "CL=F",
+        "exchange": "NYM",
+        "venue": "NY Mercantile",
+        "weekly": "CMES"
+      },
+      "DXY": {
+        "symbol": "DX-Y.NYB",
+        "exchange": "NYB",
+        "venue": "ICE Futures",
+        "weekly": "ICE"
+      }
+    },
+    "calendar_years": [
+      2000,
+      2026
+    ],
+    "different_days": [
+      "2012-10-29"
+    ],
+    "brent_sample_start": "2021-03-15",
+    "weeks": 263,
+    "different_brent_weeks": 0
+  },
+  "cash": {
+    "ASX200": {
+      "symbol": "^AXJO",
+      "public_target": "2026-12-14",
+      "public_probe": "2026-12-14T23:58:44+00:00",
+      "missing_fields": [
+        "open",
+        "high",
+        "low",
+        "close"
+      ],
+      "masked_prior_session": "2026-12-11",
+      "without_guard": "2026-12-10",
+      "with_guard": "2026-12-11",
+      "byte_identical": true,
+      "conflict_rejected": true,
+      "complete_revision_accepted": true
+    },
+    "SX5E": {
+      "symbol": "^STOXX50E",
+      "public_target": "2026-12-14",
+      "public_probe": "2026-12-14T23:58:38+00:00",
+      "missing_fields": [
+        "close"
+      ],
+      "masked_prior_session": "2026-12-11",
+      "without_guard": "2026-12-10",
+      "with_guard": "2026-12-11",
+      "byte_identical": true,
+      "conflict_rejected": true,
+      "complete_revision_accepted": true
+    }
+  }
+}
