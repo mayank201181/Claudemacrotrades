@@ -225,14 +225,252 @@ async function charts(){
   assert.equal(await p.locator('.ag').count(),0);
   await close();
 }
+
+async function multiNavigation() {
+  const first=app+'#legs=SPX:L,US10Y:L&w=custom&weights=60,40&plot=portfolio';
+  const other=app+'#legs=SPX:L,US2Y:S,DXY:L&w=custom&weights=20,-25,35&plot=portfolio';
+  const {p,close}=await open(first,{signed:true});
+  const field=name=>p.locator('[data-field='+name+']');
+  const picked=()=>p.locator('.ag-leg-id b').allTextContents();
+  await p.waitForSelector('.ag-median');
+  await p.click('[data-ma=mode][data-v=eqvol]');
+  assert.equal(await p.locator('[data-ma=preset][data-v="1"]').getAttribute('aria-pressed'),'false');
+  await p.click('[data-ma=mode][data-v=custom]');
+  await field('duration').fill('');
+  await field('weight').first().fill('-45.3');
+  await p.click('[data-ma=fwd][data-v="120"]');
+  await p.waitForSelector('.ag-stage [role=alert]');
+  assert.equal(await field('weight').first().inputValue(),'-45.3');
+  assert.equal(await p.locator('.ag-svg').count(),0);
+  await p.click('[data-ma=discard]');
+  await p.waitForSelector('.ag-median');
+  // A second pasted link can be a fragment navigation, with no new load.
+  await p.goto(other);
+  await p.waitForSelector('[data-ma=leg][data-v="2"]');
+  assert.deepEqual(await picked(),['SPX','US2Y','DXY']);
+  assert.equal(await field('weight').nth(1).inputValue(),'-25');
+  assert.equal(await field('duration').inputValue(),'1.9');
+  await p.click('[data-ma=find][data-v="1"]');
+  await p.fill('.ag-picker-results input','US2Y');
+  await p.locator('.ag-picker-results input').press('Enter');
+  assert.deepEqual(await picked(),['SPX','US2Y','DXY']);
+  await p.click('[data-tab=vol]');
+  assert.equal(p.url(),app);
+  assert.equal(await p.locator('.ag').count(),0);
+  // Sign out from a fresh signed-in view. Size fields must not survive it.
+  await p.reload();
+  await p.waitForSelector('.ag-svg');
+  await p.goto(first);
+  await p.waitForSelector('.ag-median');
+  await p.click('#signout');
+  await p.waitForURL(app);
+  assert.equal(p.url(),app);
+  await close();
+  const tagged=app+'&source=desk';
+  const extra=await open(first.replace(app,tagged),{signed:true});
+  await extra.p.waitForSelector('.ag-median');
+  await extra.p.locator('[data-field=weight]').first().fill('55');
+  await extra.p.waitForURL(/weights=55,40/);
+  await extra.p.click('[data-tab=vol]');
+  await extra.p.waitForURL(tagged);
+  await extra.close();
+}
+
+async function multiCharts() {
+  const idx=file('index.json');
+  if (!idx.universe.some(m=>m.packed)) {
+    // Client-first rollout against the previous public edition.
+    const {p,close}=await open(app,{signed:true});
+    await p.click('[data-value=multi]');
+    await p.waitForSelector('.ag-stage .ag-empty');
+    assert.match(await p.locator('.ag-stage').innerText(),/next weekly history/);
+    await p.click('[data-value=basket]');
+    await p.waitForSelector('.ag-svg');
+    return close();
+  }
+  const query='&legs=SPX:L,US10Y:L,DXY:L&w=eqvol';
+  await multiNavigation();
+  {
+    const {p,downloads,close}=await open(app+query);
+    await p.waitForSelector('#login:not([hidden])');
+    assert.deepEqual(downloads,[]);
+    assert.equal(p.workers().length,0);
+    await close();
+  }
+  {
+    const {p,downloads,close}=await open(app+query,{signed:true,mixed:true});
+    await p.waitForSelector('.ag-stage [role=alert]');
+    assert.match(await p.locator('.ag-stage').innerText(),/editions differ/i);
+    assert.equal(downloads.filter(x=>x==='index.json').length,2);
+    assert.equal(await p.locator('.ag-svg').count(),0);
+    await close();
+  }
+  {
+    const {p,downloads,close}=await open(app+'&legs=SPX:L,SPX:S',{signed:true});
+    await p.waitForSelector('.ag-stage [role=alert]');
+    assert.deepEqual(downloads,['index.json']);
+    assert.equal(await p.locator('[data-ma=copy]').isDisabled(),true);
+    await close();
+  }
+  for (const width of [320,390,1280]) {
+    const keyed=width===390;
+    const {p,downloads,close}=await open(app+query+(keyed?'&k='+key:''),{signed:!keyed,width});
+    const find=(name,v)=>p.locator(`[data-ma="${name}"]`+(v==null?'':`[data-v="${v}"]`));
+    const cmd=(name,v)=>find(name,v).click();
+    const dates=()=>p.locator('.ag-entry strong').allTextContents();
+    const ready=async()=>{
+      await p.waitForSelector('.ag-stage .ag-legend, .ag-stage [role=alert]');
+      assert.equal(await p.locator('.ag-stage [role=alert]').count(),0,await p.locator('.ag-stage').innerText());
+      const stamps=await dates();
+      assert.ok(stamps.length>=2 && stamps.length<=6);
+      for (const range of stamps) assert.match(range,/^\d{1,2} \w+ \d{4} – \d{1,2} \w+ \d{4}$/);
+      for (const detail of (await p.locator('.ag-entry small:first-of-type').allTextContents()).slice(1))
+        assert.match(detail,/Through \d{1,2} \w+ \d{4}/);
+      assert.deepEqual(await p.evaluate(()=>[
+        document.documentElement.scrollWidth<=innerWidth,
+        [...document.querySelectorAll('.ag-multi button')].every(b=>b.scrollWidth<=b.clientWidth+1),
+        !/(NaN|Infinity|undefined)/.test(document.querySelector('.ag-stage').innerHTML)
+      ]),[true,true,true]);
+      assert.equal(await p.locator('[data-table=pairs] tbody tr').count(),stamps.length);
+      return stamps;
+    };
+    const original=await ready();
+    assert.deepEqual([...downloads].sort(),['assets/DXY.json','assets/SPX.json','assets/US10Y.json','index.json']);
+    assert.equal(await p.locator('[data-table=pairs] tr:first-child td').count(),3);
+    const marketRho=await p.locator('[data-table=pairs] tbody').innerText();
+    await cmd('leg',1);
+    await p.check('[data-ma=native]');
+    assert.match(await p.locator('.ag-plot-head').innerText(),/Long US10Y bond.*duration 8\.5/s);
+    assert.deepEqual(await ready(),original);
+    await cmd('book');
+    await ready();
+    assert.equal(await p.locator('[data-risk]').textContent(),'Ex-ante vol 10.00%');
+    const shares=(await p.locator('[data-share]').allTextContents()).map(v=>parseFloat(v));
+    assert.ok(Math.abs(shares.reduce((a,b)=>a+b)-100)<.02);
+    assert.equal(await p.locator('[data-table^=pnl]').count(),4);
+    assert.equal(await p.locator('.ag-entry small').filter({hasText:'Max drawdown'}).count(),original.length-1);
+    await p.click('[data-zoom=in]');
+    await p.locator('.ag-svg').press('ArrowRight');
+    assert.match(await p.locator('.ag-tip').innerText(),/Median/);
+    await p.click('[data-range]');
+    assert.equal(await p.locator('.ag-envelope').count(),0);
+    await p.click('[data-line="1"]');
+    assert.equal(await p.locator('.ag-svg .ag-line1').count(),0);
+    await p.click('[data-unhide]');
+    await p.click('[data-range]');
+    assert.equal(await p.locator('.ag-median').count(),1);
+    await p.click('[data-zoom=reset]');
+    const target=p.locator('[data-field=target]');
+    await target.fill('0');
+    assert.equal(await p.locator('.ag-svg').count(),0);
+    assert.equal(await find('copy').isDisabled(),true);
+    await target.fill('12.5');
+    assert.match(await p.locator('[data-risk]').textContent(),/12\.50%/);
+    const dur=p.locator('[data-field=duration]');
+    await dur.fill('7.2');
+    await cmd('mode','custom');
+    const weights=p.locator('[data-field=weight]');
+    for (const [n,val] of [55,-45,23].entries()) await weights.nth(n).fill(String(val));
+    assert.equal(await find('short',1).getAttribute('aria-pressed'),'true');
+    assert.equal(await p.locator('[data-table=pairs] tbody').innerText(),marketRho);
+    const historical=await p.locator('.ag-entry b').allTextContents();
+    await cmd('scale','rescaled');
+    const scaled=await p.locator('.ag-entry b').allTextContents();
+    assert.notDeepEqual(scaled,historical);
+    assert.deepEqual(await ready(),original);
+    for (const cells of await p.locator('[data-table^=pnl] tbody tr').evaluateAll(rows=>rows.map(r=>
+      [...r.querySelectorAll('td')].map(c=>c.textContent)))) {
+      if (cells.includes('—')) assert.ok(cells.every(v=>v==='—'));
+      else assert.ok(Math.abs(cells.slice(0,-1).reduce((a,v)=>a+Number(v),0)-Number(cells.at(-1)))<.021);
+    }
+    assert.equal(downloads.length,4);
+    await p.context().grantPermissions(['clipboard-write','clipboard-read']);
+    await cmd('copy');
+    const shared=await p.evaluate(()=>navigator.clipboard.readText());
+    assert.equal(new URL(shared).search,'?view=analogs');
+    assert.match(shared,/#legs=SPX:L,US10Y:S,DXY:L&w=custom&weights=55,-45,23/);
+    assert.equal(shared.includes(key),false);
+    assert.equal((await p.evaluate(()=>JSON.stringify([localStorage,sessionStorage]))).includes('weights='),false);
+    const second=await open(shared,{signed:true,width});
+    await second.p.waitForSelector('.ag-median');
+    assert.deepEqual(await second.p.locator('.ag-entry b').allTextContents(),scaled);
+    assert.equal(await second.p.locator('[data-field=duration]').inputValue(),'7.2');
+    await second.close();
+    await cmd('long',1);
+    await ready();
+    assert.equal(await weights.nth(1).inputValue(),'45');
+    for (const h of [20,120,250,60]) {
+      await cmd('fwd',h);
+      assert.deepEqual(await ready(),original);
+      if (h===250) {
+        await p.check('[data-ma=full]');
+        await ready();
+        assert.equal((await p.locator('.ag-entry b').allTextContents()).slice(1).includes('—'),false);
+        await p.uncheck('[data-ma=full]');
+        await ready();
+      }
+    }
+    await cmd('method','comove'); await ready();
+    assert.equal(await find('penalty').inputValue(),'0.5');
+    await find('penalty').selectOption('1');
+    await ready();
+    assert.match(p.url(),/penalty=1/);
+    await find('penalty').selectOption('0.5');
+    await ready();
+    await cmd('win',250); await ready();
+    await cmd('method','dtw'); await ready();
+    await cmd('method','shape'); await ready();
+    await cmd('method','vol'); await ready();
+    for (const win of ['turn',20,60,120]) {
+      await cmd('win',win); await ready();
+    }
+    await cmd('preset',1); await ready();
+    assert.equal(await weights.count(),2);
+    assert.equal(await weights.nth(0).inputValue(),'60');
+    assert.equal(await weights.nth(1).inputValue(),'40');
+    await cmd('find',2);
+    const search=p.locator('input[aria-label="Find a leg"]');
+    await search.fill('EUR/USD'); await search.press('Enter');
+    await ready();
+    assert.equal(await weights.count(),0);
+    assert.deepEqual(await p.locator('.ag-leg-id b').allTextContents(),['SPX','US10Y','EURUSD']);
+    await cmd('find',2); await search.fill('VIX'); await search.press('Enter');
+    await ready();
+    assert.equal(await find('book').isDisabled(),true);
+    assert.match(await p.locator('.ag-ma-panel').innerText(),/non-investable/);
+    await cmd('remove',2); await ready();
+    await cmd('find',1); await search.fill('US2Y10Y'); await search.press('Enter');
+    await ready();
+    assert.equal(await find('book').isDisabled(),true);
+    const all=idx.universe.filter(m=>m.packed).map(m=>m.symbol);
+    for (const [i,syms] of [
+      [0,['SPX','US10Y','DXY']], [2,['SPX','US10Y','BRENT']], [3,['SPX','DXY','GOLD']],
+      [4,['NKY','USDJPY','JP10Y']], [5,['KOSPI','USDKRW','US10Y']],
+      [6,[all.includes('SOX')?'SOX':'NDX','US10Y','DXY']]
+    ]) {
+      await cmd('preset',i);
+      assert.deepEqual(await p.locator('.ag-leg-id b').allTextContents(),syms);
+      const missing=syms.find(sym=>!all.includes(sym));
+      if (missing) {
+        await p.waitForSelector('.ag-stage [role=alert]');
+        assert.match(await p.locator('.ag-stage').innerText(),new RegExp(missing));
+        assert.equal(await p.locator('.ag-svg').count(),0);
+      } else await ready();
+    }
+    await p.click('[data-value=basket]'); await p.waitForSelector('.ag-svg');
+    assert.equal(new URL(p.url()).hash,'');
+    assert.equal(await p.locator('.ag-legs button').count(),6);
+    await close();
+  }
+}
 (async()=>{
   try {
     if(tmp) execFileSync(process.env.PYTHON||'python',['-c',
       'import runpy,sys,pathlib; m=runpy.run_path(sys.argv[1]); m["write"](pathlib.Path(sys.argv[2]),m["make_edition"]())',
       fixture,dir],{cwd:root});
     browser=await chromium.launch(process.env.CHROMIUM?{executablePath:process.env.CHROMIUM}:{});
-    await gateChecks();await charts();
-    console.log('PASS · access, edition integrity, horizon limits, responsive charts and switching tabs');
+    await gateChecks();await charts();await multiCharts();
+    console.log('PASS · access, edition integrity, charts, Multi, Portfolio, shared views and tab changes');
   }finally{
     await browser?.close();
     if(tmp) rmSync(tmp,{recursive:true,force:true});

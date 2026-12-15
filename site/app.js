@@ -282,7 +282,11 @@
     const { error } = await sb.auth.signUp({ email, password, options: { emailRedirectTo: location.origin } });
     $('#loginMsg').textContent = error ? error.message : 'Account created. If a confirmation email arrives, open its link once, then sign in here.';
   };
-  $('#signout').onclick = async () => { await sb.auth.signOut(); location.reload(); };
+  $('#signout').onclick = async () => {
+    await sb.auth.signOut();
+    window.MacroDeskAnalogs?.unmount();
+    location.reload();
+  };
 
   // ---------- missing-digest banner ----------
   // The day's Fable and Opus Macro Takeaways are both due by 07:45 Singapore time (hard deadline since 7 Dec 2026).
@@ -1476,6 +1480,7 @@
   window.MacroDeskAppPure = { digestAlert, markAgeLabel }; // pure functions, read by tests/trades_render.cjs
   sb.auth.onAuthStateChange((ev) => {
     if (ev === 'SIGNED_OUT') {
+      window.MacroDeskAnalogs?.unmount();
       window.MacroDeskHistory?.clear();
       location.reload();
     }

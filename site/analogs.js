@@ -5,7 +5,7 @@
   const METHODS = {vol:'Vol-scaled', shape:'Shape', dtw:'DTW'};
   const W = {20:'20', 60:'60', 120:'120', 250:'250', turn:'Since turn'};
   const H = {20:'+20', 60:'+60', 120:'+120', 250:'+250'};
-  const VIEWS = {asset:'Asset', basket:'Basket', macro:'Macro', capex:'Capex'};
+  const VIEWS = {asset:'Asset', multi:'Multi', basket:'Basket', macro:'Macro', capex:'Capex'};
   const finite = Number.isFinite, fmt = new Intl.DateTimeFormat('en-GB',
     {day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
   const day = iso => finite(iso) ? fmt.format(iso) : iso ? fmt.format(new Date(iso+'T00:00:00Z')) : '—';
@@ -41,21 +41,53 @@
     return labels;
   }
 
+  // Single-market charts and the worker use the same decoded arrays. Older
+  // editions, the six-leg basket and projected credit still use strips.
+  const histories = new WeakMap();
+  function historyLeg(book,meta) {
+    if (histories.has(book)) return histories.get(book);
+    const {symbol} = meta, unit = book.units[0], dates = sessionDates(book.dates);
+    const h = book.history;
+    if (!meta.packed || meta.projected || book.legs.length!==1 || book.legs[0]!==symbol ||
+        !h || h.codec!==(unit==='bp'?'bp':'log') || h.step!==(unit==='bp'?1e-6:1e-8) ||
+        dates.length!==meta.n || isoDay(dates[0])!==meta.first || isoDay(dates.at(-1))!==meta.last)
+      throw Error('Invalid packed history');
+    const raw = new DataView(bytes(h.data).buffer);
+    if (raw.byteLength!==dates.length*4 || raw.getInt32(raw.byteLength-4,true)!==0)
+      throw Error('History length or anchor mismatch');
+    const values = new Float64Array(dates.length);
+    for (let i=0; i<dates.length; i++) {
+      const code=raw.getInt32(i*4,true)*h.step;
+      values[i]=h.codec==='bp'?code:Math.exp(code);
+      if (i && dates[i]<=dates[i-1]) throw Error('Invalid session order');
+    }
+    for (const i of h.negative||[]) {
+      if (symbol!=='WTI' || !Number.isInteger(i) || !(values[i]>0)) throw Error('Invalid price sign');
+      values[i]=-values[i];
+    }
+    const leg={symbol,unit,dates,values};
+    histories.set(book,leg);
+    return leg;
+  }
+
   function dailyPage(book, meta, state) {
     const w = state.win === 'turn' ? book.turn : +state.win, h = +state.forward;
     const minimum = state.complete ? Math.max(60,h) : 60;
     const group = book.groups[w]?.[state.method]?.[minimum];
     if (!group?.refs.length) return null;
     const labels = sessionDates(book.dates);
+    const levels = meta.packed ? historyLeg(book,meta).values : null;
     const k = Math.max(0,book.legs.indexOf(state.leg)), unit = book.units[k];
     const lead = labels.length-1;
     function line(i, rank, distance, limit) {
       const ref = book.traces[i], strip = ref.legs[k];
-      const a = bytes(strip.data), view = new DataView(a.buffer);
+      const view = levels ? null : new DataView(bytes(strip.data).buffer);
       const count = Math.min(limit,h);
       const x = Array.from({length:w+1+count}, (_,j)=>j-w);
       const move = count===h ? strip.moves[h] : null;
-      const y = x.map(step=>view.getInt16((ref.past+step)*2,true)*strip.step*(state.native?strip.sigma:1));
+      const factor=levels ? (unit==='bp'?1:100/Math.abs(levels[i]))/(state.native?1:strip.sigma) : 0;
+      const y = x.map(step=>levels ? (levels[i+step]-levels[i])*factor
+        : view.getInt16((ref.past+step)*2,true)*strip.step*(state.native?strip.sigma:1));
       if (state.native && finite(move)) y[y.length-1] = move;
       return {label:rank?'#'+rank:'Reference', start:isoDay(labels[i-w]), end:isoDay(labels[i]), through:isoDay(labels[i+count]),
         x,y,zero:w,dates:labels.subarray(i-w,i+count+1),move,distance,
@@ -89,6 +121,12 @@
     const expired = now > Date.parse(index.cutoff)+35*86400000;
     if (expired) return 'stale by '+lag+' days or more · schedule expired';
     return lag ? 'stale by '+lag+' days' : '';
+  }
+
+  function scrollToSection(node) {
+    if (!node) return;
+    const bar=document.querySelector('.topbar')?.getBoundingClientRect().height || 0;
+    window.scrollBy({top:node.getBoundingClientRect().top-bar-8,behavior:'instant'});
   }
 
   let stop = null;
@@ -134,6 +172,9 @@
     stop=()=>{
       live=false;
       chartStop?.();
+      multi?.stop();
+      multi?.clearLink();
+      window.removeEventListener('hashchange',navigate);
       requests.forEach(c=>c.abort());
       clearInterval(timer);
       document.removeEventListener('visibilitychange',resume);
@@ -183,6 +224,21 @@
       `<div class="ag-seg" role="group" aria-label="${e(label)}">${Object.entries(menu).map(([k,text])=>
         `<button data-set="${key}" data-value="${e(k)}" aria-pressed="${k===selection}">${e(text)}</button>`).join('')}</div>`;
     const retry = msg=>`<div class="ag-empty" role="alert">${e(msg)} <button data-action="retry">Retry</button></div>`;
+    const multi = window.AnalogsPortfolio && window.AnalogsMulti?.create({e,day,isoDay,signed,ageTag,updateAges,plot,read,
+      historyLeg,windows:W,methods:METHODS,horizons:H,scrollToSection,refresh:()=>show()});
+    if (multi?.linked || location.hash.startsWith('#legs=')) state.view='multi';
+    // Opening a second copied view may only change the fragment. Supersede
+    // the old Worker and rendering ticket, even during a slow first fetch.
+    function navigate() {
+      if (!alive()) return;
+      const next=location.hash.startsWith('#legs=');
+      if (next) multi.follow();
+      else if (state.view!=='multi' || location.hash) return;
+      const view=next?'multi':'asset';
+      if ($('.ag-choose')) change('view',view);
+      else state.view=view;
+    }
+    if (multi) window.addEventListener('hashchange',navigate);
     const edition = ()=>state.archive ? index.summary.archive : index.summary;
     const tells = s => {
       const entry=(n,v)=>finite(v)?`<b>${signed(v)}</b><small>${n} cases</small>`:'—';
@@ -311,12 +367,20 @@
       const ticket=++epoch, v=state.view;
       const keepTable=$('.ag-joint')?.dataset.type===v && $('.ag-joint').open;
       chartStop?.();
+      multi?.stop();
       mainMenu();
       const box=$('.ag-stage');
       box.innerHTML='<div class="ag-empty" role="status">Loading paths…</div>';
       try {
         let page;
-        if (v==='asset'||v==='basket') {
+        if (v==='multi') {
+          if (!multi) {
+            box.innerHTML='<div class="ag-empty" role="alert">Reload the app to load Multi. Other comparisons remain available.</div>';
+            return;
+          }
+          await multi.open(assets,$('.ag-local'),box,()=>alive() && ticket===epoch);
+          return;
+        } else if (v==='asset'||v==='basket') {
           const m=assets.get(v==='asset'?state.symbol:'BASKET');
           if (!m?.rev) {
             box.innerHTML=`<div class="ag-empty">${e(m?.issue||'No public history')}.<br>${e(m?.source)}</div>`;
@@ -343,6 +407,7 @@
     }
 
     function change(key,value) {
+      if (state.view==='multi' && key==='view' && value!=='multi') multi?.clearLink();
       if (key==='edition') {
         state.archive=value==='archive';
         if (state.view==='cases') state.view='asset';
@@ -365,14 +430,13 @@
     }
 
     function scrollToChart() {
-      const top=$('.ag-explore').getBoundingClientRect().top;
-      const bar=document.querySelector('.topbar')?.getBoundingClientRect().height || 0;
-      window.scrollBy({top:top-bar-8,behavior:'instant'});
+      scrollToSection($('.ag-explore'));
     }
 
     async function load(mayReload=true) {
       const ticket=++epoch;
       chartStop?.();
+      multi?.stop();
       root.innerHTML='<div class="ag-empty" role="status">Loading historical comparisons…</div>';
       try {
         const next=await read('index');
@@ -433,6 +497,7 @@
       if (u.dataset.flag) change(u.dataset.flag,u.checked);
     });
     root.addEventListener('input',ev=>{
+      if (ev.target.closest('.ag-multi')) return;
       if (ev.target.type==='search') {
         const results=$('.ag-find select');
         results.innerHTML=choices(ev.target.value);
@@ -440,6 +505,7 @@
       }
     });
     root.addEventListener('keydown',ev=>{
+      if (ev.target.closest('.ag-multi')) return;
       if (ev.target.type!=='search') return;
       if (ev.key==='Escape') $('.ag-find').hidden=true;
       if (ev.key==='Enter') {
@@ -474,7 +540,7 @@
       <div><table><thead><tr><th>Match</th>${heading}</tr></thead><tbody>${body}</tbody></table></div></details>`;
   }
 
-  function plot(box,p,e) {
+  function plot(box,p,e,joint=null) {
     const lines=p.lines, $=s=>box.querySelector(s);
     const fullLeft=Math.min(...lines.map(l=>l.x[0])), fullRight=p.h||Math.max(...lines.map(l=>l.x.at(-1)));
     const total=fullRight-fullLeft, hidden=new Set(), pointers=new Map();
@@ -487,13 +553,13 @@
     const partial=p.daily && finals.length<lines.length-1;
     const n=finals.length;
     const stats=p.daily ? `<div class="ag-outcome"><b>+${p.h} sessions</b>
-       ${n?`<span>${finals.filter(v=>v>0).length}/${n} up</span><span>Median <b>${nativeValue(median(finals))}</b></span>
+       ${n?`<span>${joint?n+' complete':finals.filter(v=>v>0).length+'/'+n+' up'}</span><span>Median <b>${nativeValue(median(finals))}</b></span>
        <span>Range ${nativeValue(Math.min(...finals))} to ${nativeValue(Math.max(...finals))}</span>`:'No full paths'}</div>
        ${partial?`<p class="ag-stale">${lines.length-1-n} of ${lines.length-1} paths end early. Only complete paths enter these figures.</p>`:''}`:'';
     const leadLabel = p.daily && !p.lines[0].note?'Reference':p.lines[0].label;
     const rows=lines.map((l,i)=>{
       const caption=`${day(l.start)} – ${day(l.end)}`;
-      const distance=finite(l.distance)?` · ${p.method==='shape'?'ρ '+(1-l.distance).toFixed(3):'gap '+l.distance.toFixed(2)}`:'';
+      const distance=finite(l.distance)?` · ${p.method==='shape'?(joint?'mean ρ ':'ρ ')+(1-l.distance).toFixed(3):'gap '+l.distance.toFixed(2)}`:'';
       const detail=`${i?'Through '+day(l.through)+distance:leadLabel}`;
       const move=p.daily?(i?nativeValue(l.move):'—'):'';
       return `<button class="ag-entry ag-line${i}" data-line="${i}" aria-pressed="true" aria-label="Toggle ${e(l.label)} ${e(caption)}">
@@ -516,12 +582,20 @@
          <div class="ag-tip" hidden></div>
        </div>
        <div class="ag-axis">${e(p.clock)}</div>
+       ${joint?.band?`<div class="ag-band-key"><i></i>Median and full range · ${joint.band.count[0]} at match, ${joint.band.count[p.h]} at +${p.h}
+         <button data-range aria-pressed="true">Hide band</button></div>`:''}
        <div class="ag-row ag-hint"><span>Drag to inspect · pinch to zoom</span><button data-unhide>Show all</button></div>
-       ${stats}${outcomes(p,e)}<div class="ag-leghead"><span>Start to match · tap to hide</span>
+       ${stats}${joint?`<div class="ag-shortcuts">
+         <button data-jump="inputs">Settings ↑</button>
+         <button data-jump="pairs">Correlations ↓</button>
+         <button data-jump="pnl">${joint.band?'Contributions':'Moves'} ↓</button></div>`:outcomes(p,e)}
+       <div class="ag-leghead"><span>Start to match · tap to hide</span>
        <span>${p.daily?'+'+p.h+' move':'Calendar dates'}</span></div>
        <div class="ag-legend">${rows}</div>
-       <div class="ag-foot">${e(p.source)}${p.daily?' · reference '+e(day(asOf)):''}</div>`;
+       <div class="ag-foot">${e(p.source)}${p.daily?' · reference '+e(day(asOf)):''}</div>
+       ${joint?.tables||''}`;
     const svg=$('.ag-svg'), tip=$('.ag-tip');
+    let band=joint?.band;
     let left=fullLeft, right=fullRight, xScale,yScale, width, height, cursor=null, pinch=null, drag=null;
     const pad={l:40,r:12,t:26,b:27};
     const clamp=(x,l,h)=>Math.max(l,Math.min(h,x));
@@ -529,7 +603,7 @@
     const fix=n=>+n.toFixed(2);
     const stencil=(k,x1,y1,x2,y2)=>`<line class="${k}" x1="${x1}" x2="${x2}" y1="${y1}" y2="${y2}"/>`;
     const label=(text,x,y,anchor='middle')=>`<text x="${x}" y="${y}" text-anchor="${anchor}">${e(text)}</text>`;
-    const suffix=p.unit==='%'?'%':p.unit==='bp'?' bp':'';
+    const suffix=p.unit==='%'||joint?.band?'%':p.unit==='bp'?' bp':'';
     function inspect(target) {
       const overlay=$('.ag-focus');
       if (!overlay) return;
@@ -550,6 +624,9 @@
         const value=p.clock==='Months from period end'?y.toFixed(2)+suffix:signed(y,suffix);
         content+=`<div class="ag-line${i}"><i></i>${e(stamp!=null?day(stamp):l.label)}<b>${value}</b></div>`;
       });
+      if (band && finite(band.mid[x])) {
+        content+=`<div>Median · ${band.count[x]}<b>${signed(band.mid[x])}</b></div>`;
+      }
       overlay.innerHTML=dots;
       tip.hidden=!content;
       tip.innerHTML=`<strong>${e(x===0?'Match':tick(x)+' · '+p.unit)}</strong>${content}`;
@@ -561,6 +638,9 @@
       height=Math.round(svg.getBoundingClientRect().height)||300;
       const w=width-pad.l-pad.r, h=height-pad.t-pad.b;
       const ys=[];
+      if (band) for (let j=0;j<band.count.length;j++) {
+        if (j>=left-1 && j<=right+1 && band.count[j]) ys.push(band.low[j],band.high[j]);
+      }
       lines.forEach((l,i)=>{
         if (hidden.has(i)) return;
         for (let j=0;j<l.x.length;j++) {
@@ -602,6 +682,14 @@
       const every=[1,2,3,5,6,10,12,20,25,30,50,60,100,125,200,250,500].find(a=>a>=gap)||500;
       for (let k=Math.ceil(left/every)*every;k<right;k+=every) put(k);
       d+='<g clip-path="url(#ag-bounds)">';
+      // The band always uses all available episodes at each offset. Hiding
+      // a line changes visibility only. Never extend a truncated trace.
+      if (band) {
+        const points=band.count.flatMap((n,x)=>n?[x]:[]);
+        const path=(which,xs)=>xs.map(j=>X(j)+','+Y(band[which][j])).join('L');
+        d+=`<path class="ag-envelope" d="M${path('low',points)}L${path('high',[...points].reverse())}Z"/>`;
+        d+=`<path class="ag-median" d="M${path('mid',points)}"/>`;
+      }
       for (let i=lines.length-1;i>=0;i--) {
         if (hidden.has(i)) continue;
         const l=lines[i];
@@ -642,6 +730,21 @@
       if (!b) return;
       if (b.dataset.zoom==='reset') reset();
       if (b.dataset.zoom==='in') zoom(.66);
+      if (b.dataset.jump) {
+        if (b.dataset.jump==='inputs') return scrollToSection(box.parentElement.querySelector('.ag-multi'));
+        const key=b.dataset.jump==='pairs'?'pairs':joint?.band?'pnl'+p.h:'moves';
+        const panel=$(`[data-table="${key}"]`);
+        if (panel) {
+          panel.open=true;
+          scrollToSection(panel);
+        }
+      }
+      if (b.hasAttribute('data-range')) {
+        band=band?null:joint.band;
+        b.setAttribute('aria-pressed', String(!!band));
+        b.textContent=band?'Hide band':'Show band';
+        draw();
+      }
       if (b.dataset.zoom==='out') zoom(1/.66);
       if (b.hasAttribute('data-line')) {
         const i=+b.dataset.line;

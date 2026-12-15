@@ -7,33 +7,45 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from analogs import capex, daily, markets, paths, publish, summary
+from analogs import capex, daily, markets, packed, paths, publish, summary
 
 
 NOW = pd.Timestamp(str(20261215), tz="UTC") + pd.Timedelta(hours=23)
 
 
 def make_edition():
-    ix = pd.bdate_range(end=NOW.tz_localize(None).normalize(), periods=560)
-    prices = np.random.default_rng(20261215).normal(0,.02,size=len(ix)).cumsum()
-    s = pd.Series(np.exp(prices), index=ix, name="SPX")
-    symbols = [*paths.BASKET, "EURUSD", "GBPUSD", "USDJPY", *[f"FIX{i}" for i in range(141)]]
-    book = paths.daily(s.to_frame(), {"SPX":"%"})
-    units = {a: ("bp" if a == "US10Y" else "%") for a in paths.BASKET}
-    basket = paths.daily(pd.DataFrame({a:s for a in paths.BASKET}), units)
+    ix = pd.bdate_range(end=NOW.tz_localize(None).normalize(), periods=1100)
+    rng = np.random.default_rng(20261215)
+    groups = {"Equities":["SPX", "NDX", "SOX", "NKY", "KOSPI"],
+              "Rates":["US2Y", "US5Y", "US10Y", "US30Y", "US2Y10Y", "JP10Y"],
+              "FX":["DXY", "EURUSD", "GBPUSD", "USDJPY"], "Volatility":["VIX"],
+              "Commodities":["BRENT", "GOLD"]}
+    group = {a: g for g, members in groups.items() for a in members}
+    units = {a: ("bp" if g == "Rates" else "%") for a, g in group.items()}
+    series = {}
+    for name, unit in units.items():
+        z = rng.normal(size=len(ix)).cumsum()
+        series[name] = pd.Series(2*z if unit == "bp" else np.exp(.02*z), index=ix, name=name)
+    s = series["SPX"]
+    filler = packed.compact(paths.daily(s.to_frame(), {"SPX":"%"}), s)
+    basket = paths.daily(pd.DataFrame({a:series[a] for a in paths.BASKET}),
+                         {a:units[a] for a in paths.BASKET})
     books, rows = {}, []
     day = ix[-1].date().isoformat()
-    for sym in symbols + ["BASKET"]:
+    for sym in [*series, *[f"FIX{i}" for i in range(141)], "BASKET"]:
         if sym == "BASKET":
             view = basket
-        elif sym == "US10Y":
-            view = paths.daily(s.rename(sym).to_frame(), {sym:"bp"})
+        elif sym in series and sym != "SPX":
+            book = paths.daily(series[sym].to_frame(), {sym:units[sym]})
+            view = packed.compact(book, series[sym])
         else:
-            view = dict(book, legs=[sym])
+            view = dict(filler, legs=[sym])
         books[sym] = view
-        rows.append(dict(symbol=sym, group="Equities", name=sym, source="Generated",
+        rows.append(dict(symbol=sym, group=group.get(sym, "Equities"), name=sym, source="Generated",
                          last=day, first=ix[0].date().isoformat(), n=len(ix), windows=list(view["groups"]),
                          expected=day, clock="test", projected=False))
+    rows.append(dict(symbol="USDKRW", group="FX", name="USD/KRW", source="Generated",
+                     n=0, expected=day, clock="test", projected=False, issue="No complete roll"))
     clocks = {"test": [[int(NOW.timestamp()), day], [int(NOW.timestamp())+86400,
                                                      (NOW+timedelta(days=1)).date().isoformat()]]}
     report, cases = summary.build({"SPX":s}, NOW)
