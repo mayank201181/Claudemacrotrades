@@ -13,6 +13,7 @@ from . import ta_metrics as m
 from . import ta_sources as sources
 from . import trendlabels as tl
 from .flip_distances import PROXY_NOTE, flip_distances
+from .breadth import build_breadth
 
 LIMIT = 12_000
 STUDIES = {s["id"] for s in CATALOG}
@@ -157,6 +158,8 @@ def build(panel):
                technical_build=panel.inputs.get("technical", {}).get("build_id"),
                missing_inputs=sorted(set(sources.INPUTS) - panel.inputs.keys()),
                n_rows=len(rows), rows=rows)
+    behind = {r["asset"]: r["sessions_behind"] for r in rows}
+    doc.update(build_breadth(panel.frames, panel.classes, panel.as_of, states=panel.states, behind=behind))
     return doc
 
 

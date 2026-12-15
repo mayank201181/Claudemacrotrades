@@ -149,6 +149,8 @@ def test_labels_and_text(tmp_path):
     data = json.loads((tmp_path/"ta_summary.json").read_text())
     row = next(r for r in data["rows"] if r["asset"] == "EURUSD")
     assert row["status"] == "fresh" and row["confluence"]["matched"] and "ATR" in row["line"]
+    assert data["breadth"]["g10_fx"]["as_of"] == row["as_of"]
+    assert data["strength"]["USD"]["windows"]["5"]["n"] == 1
     assert "proxy" in data["flip_note"] and row["flips"]["proxy"] == "price_only"
     for side in ("up", "down"):
         ladder = row["flips"][side]
