@@ -1,0 +1,25 @@
+episode_id,marker_id,period,series,category,reason
+US_RAIL,US_RAIL_grant,1850-09-20,USH_RAIL_SHARES_M,Equity,no measurement in marker month
+US_RAIL,US_RAIL_baseline,1840,USH_RAIL_SHARES_M,Equity,no measurement in marker month
+US_RAIL,US_RAIL_grant,1850-09-20,SHILLER,US average,no measurement in marker month
+US_RAIL,US_RAIL_baseline,1840,SHILLER,US average,no measurement in marker month
+US_RAIL,US_RAIL_act,1862-07-01,SHILLER,US average,no measurement in marker month
+US_RAIL,US_RAIL_open,1869-05-10,SHILLER,US average,no measurement in marker month
+US_RAIL,US_RAIL_grant,1850-09-20,USH_RAIL_BONDS_M,Credit,no measurement in marker month
+US_RAIL,US_RAIL_baseline,1840,USH_RAIL_BONDS_M,Credit,no measurement in marker month
+US_RAIL,US_RAIL_grant,1850-09-20,US_RAIL_RAW_M,Bond yield,no measurement in marker month
+US_RAIL,US_RAIL_baseline,1840,US_RAIL_RAW_M,Bond yield,no measurement in marker month
+US_RAIL,US_RAIL_grant,1850-09-20,US_CP_RAIL_M,Funding,no measurement in marker month
+US_RAIL,US_RAIL_baseline,1840,US_CP_RAIL_M,Funding,no measurement in marker month
+US_RAIL,US_RAIL_grant,1850-09-20,LONG,Rates,no measurement in marker month
+US_RAIL,US_RAIL_baseline,1840,LONG,Rates,no measurement in marker month
+US_RAIL,US_RAIL_act,1862-07-01,LONG,Rates,no measurement in marker month
+US_RAIL,US_RAIL_open,1869-05-10,LONG,Rates,no measurement in marker month
+US_RAIL,US_RAIL_grant,1850-09-20,USH_CALL_M,Money market,no measurement in marker month
+US_RAIL,US_RAIL_baseline,1840,USH_CALL_M,Money market,no measurement in marker month
+US_POWER_AUTO,US_POWER_AUTO_spend,1924,SPX,US stocks,no measurement in marker month
+US_RADIO,US_RADIO_network,1926-11-15,SPX,US stocks,no measurement in marker month
+CN_INFRA,CN_INFRA_plan,2008-11-09,CN10Y_M,Bond rate,no measurement in marker month
+CN_INFRA,CN_INFRA_repo,2013-06-20,CN10Y_M,Bond rate,no measurement in marker month
+CN_INFRA,CN_INFRA_budget,2009-03-09,CN10Y_M,Bond rate,no measurement in marker month
+CN_INFRA,CN_INFRA_orders,2011,CN10Y_M,Bond rate,no measurement in marker month
