@@ -146,11 +146,14 @@ python report.py --repo "$T" --data "$D" --out .
 
 [check_summary.py](check_summary.py) checks the new E1 code separately. It independently computes true ranges, extension and volatility ranks, A51-style RSI ranks, spell ages, range position and completed calendar periods. It also checks CFTC and laggard orientation, label parity and the confluence changes against fresh evaluations of truncated histories. The [counts](summary_checks.json) include checks for correctly missing fields on short inputs.
 
+[check_ladder.py](check_ladder.py) tests the E2 ladder by applying a single hypothetical next quote between successive rungs and beyond the outermost rung. It compares every model direction and the entire cumulative reversal set, then varies that quote on both sides of the delayed 12-1 boundary. [Coverage](ladder_checks.json) separates latest-sixty-session replays from seeded synthetic paths with missing ranges, signed observations and ties.
+
 Set I to an assembled C05 checkout and P to a private scratch directory outside source control. Reuse the public inputs above.
 
 ```sh
 (cd "$I" && PYTHONPATH=. python "$R/verify_pipeline.py" "$C" "$D" "$P")
 PYTHONPATH="$I" python check_summary.py --cache "$C" --data "$D" --demo "$P" --out summary_checks.json
+PYTHONPATH="$I" python check_ladder.py --cache "$C" --data "$D" --demo "$P" --out ladder_checks.json
 ```
 """)
 

@@ -53,7 +53,7 @@ def rank(values, n=1260, minimum=252):
     if len(history) < minimum or not np.isfinite(values[-1]):
         return None, len(history)
     left, right = [history.searchsorted(values[-1], side) for side in ("left", "right")]
-    return round(float(50*(left+right)/len(history)), 2), len(history)
+    return round(float(50*(left+right)/len(history)), 4), len(history)
 
 
 def metrics(f, bp):
