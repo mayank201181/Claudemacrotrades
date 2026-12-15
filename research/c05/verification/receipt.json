@@ -1,0 +1,138 @@
+{
+  "before": {
+    "focus": {
+      "passed": 117,
+      "subtests": 19
+    },
+    "all": {
+      "passed": 972,
+      "subtests": 19
+    },
+    "node_passed": 45,
+    "supplemental_node": 235,
+    "standalone_js": 7,
+    "standalone_python_exit": {
+      "test_closes": 0,
+      "test_deskpack_fresh": 0,
+      "test_cb_feeds": 1,
+      "test_completeness_check": 0,
+      "test_audit_a14": 0,
+      "test_audit_a16": 0,
+      "test_fxopt": 0,
+      "test_fxopt_financepy": 0,
+      "test_loader": 0,
+      "test_funding_lines": 0,
+      "test_marketpack_iv": 0,
+      "test_marketpack_k": 0,
+      "test_marketpack_sessions": 0,
+      "test_predmkt_quotes": 0,
+      "test_scanner_fx": 0,
+      "test_feeders_a14": 0,
+      "test_feeders_a16": 0
+    },
+    "cap_mismatch": {
+      "expected": 19,
+      "prompt": 20,
+      "line": 253
+    }
+  },
+  "after": {
+    "focus": {
+      "passed": 182,
+      "subtests": 19
+    },
+    "all": {
+      "passed": 1144,
+      "subtests": 19
+    },
+    "node_passed": 51,
+    "supplemental_node": 235,
+    "standalone_js": 7,
+    "standalone_python_exit": {
+      "test_bundle": 0,
+      "test_closes": 0,
+      "test_deskpack_fresh": 0,
+      "test_cb_feeds": 1,
+      "test_completeness_check": 0,
+      "test_audit_a14": 0,
+      "test_audit_a16": 0,
+      "test_fxopt": 0,
+      "test_fxopt_financepy": 0,
+      "test_loader": 0,
+      "test_funding_lines": 0,
+      "test_marketpack_iv": 0,
+      "test_marketpack_k": 0,
+      "test_marketpack_sessions": 0,
+      "test_predmkt_quotes": 0,
+      "test_scanner_fx": 0,
+      "test_feeders_a14": 0,
+      "test_feeders_a16": 0
+    },
+    "cap_mismatch": {
+      "expected": 19,
+      "prompt": 20,
+      "line": 253
+    }
+  },
+  "replay": {
+    "as_of": "2026-12-15T00:21:00.297263+00:00",
+    "generation": "af9365c658d12fdab508",
+    "rank_pairs": 3954,
+    "summary_status": {
+      "stale": 26,
+      "fresh": 100,
+      "unavailable": 21,
+      "partial": 3
+    },
+    "rows": {
+      "summary": 150,
+      "labels": 53,
+      "changes": 66,
+      "ratios": 12,
+      "breadth": 6,
+      "strength": 14,
+      "context": 150,
+      "pools": 17,
+      "ranks": 142,
+      "A49": 142,
+      "A51": 142
+    },
+    "ratios": {
+      "fresh": 7,
+      "source_blocked": 1,
+      "stale": 4
+    },
+    "missing_inputs": [],
+    "events_in_text": 66,
+    "confluence_matched": 88,
+    "n_fresh_thin": 2,
+    "files": {
+      "labels.json": {
+        "bytes": 96474,
+        "sha256": "18d88f2121f0253ee20645e282f607e0f216f3606ef9a218bb81e4e4323551ed"
+      },
+      "report.txt": {
+        "bytes": 7397,
+        "sha256": "9598be5456c9234967bf6acedeb5164e04d9d733b845f20e9342a1bf20948b57"
+      },
+      "ta_context.json": {
+        "bytes": 657328,
+        "sha256": "99f95077097212cc1f8fe0ae7921a0e609b1a10954ff8f658a8cfd53555d5aa4"
+      },
+      "ta_summary.json": {
+        "bytes": 523009,
+        "sha256": "5c76deb0ca7f244ae75abe8a83b3fcf0d4422257d6b5b7fcc942160da2c6da4e"
+      },
+      "ta_summary.txt": {
+        "bytes": 11559,
+        "sha256": "a668a2e046b2bb5e64c78d0b4427bd6aea3e536b172c801efef727e584a01ba1"
+      },
+      "ta_comparisons.json": {
+        "bytes": 144337,
+        "sha256": "6397cfea9b9f854214056b1bc7419796d767b35cc2b1d686c1efb6d475ca381a"
+      }
+    }
+  },
+  "base": "c2faf6b12027d9142a00941e0ae7da2c5d3a9624",
+  "seed": 20261215
+}
