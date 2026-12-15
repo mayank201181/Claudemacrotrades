@@ -47,11 +47,15 @@ def test_union_and_yield_scale():
     assert "US10Y" not in frames and origins["UST10Y"] == "tl1"
     assert np.allclose(frames["UST10Y"].close, 100*f.close)
     assert groups["USDKRW"] == "asia_fx" and groups["USDMXN"] == "em_fx"
+    p = ta.Panel.from_inputs(doc, {"UST10Y": bars}, {}, {})
+    ta.row_for(p, "UST10Y", doc["rows"][0])
+    assert p.states["UST10Y"][-1]["level"] == f.close.iloc[-1]
     assert groups["GLD"] == "other" and groups["USDJPY"] == "g10_fx"
 
 
 def test_prior_ranks_and_state_survival():
     x = np.array([0, -1, 2, 0, np.nan, 0])
+    assert m.rank([0]*1196 + [2]*63 + [1])[0] < 95  # do not round into a tail
     assert m.rank(x, 4, 3) == (50, 3)
     assert m.rank(x, 4, 4) == (None, 3)
     assert m.rank(x[:-1], 4, 3) == (None, 4)
@@ -104,6 +108,7 @@ def test_five_family_votes_match_truncated_replays():
         rows = {s["id"]: {"D": indicator_publish.pack_cell(s, cells[s["id"]])} for s in indicators.CATALOG}
         assert today["change_"+str(n)] == today["net"] - indicator_publish.confluence(rows, "D")["net"]
     assert set(today["new"]) == {k for k, v in indicators.latest(f, "D").items() if v["flags"]}
+    assert today["prior_date"] == str(f.index[-2].date())
     assert today["ranks"]["rsi"][1] > 252 and "td" not in today["ranks"]
     assert comparisons.study_comparison(None, "W") is None
     assert comparisons.study_comparison(f.iloc[:1], "D")["change_1"] is None

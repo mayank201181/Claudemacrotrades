@@ -31,9 +31,10 @@ def main():
     if doc["n_rows"] < 30:
         raise RuntimeError("Insufficient TL1 coverage")
     as_of = doc["generated_utc"]
+    inputs = ta_sources.overlays(as_of)
     current = {r["asset"] for r in doc["rows"] if not r["stale"]}
     data = ta_sources.histories(args.root, as_of, current)
-    panel = ta_summary.Panel.from_inputs(doc, bars, data, ta_sources.overlays(as_of))
+    panel = ta_summary.Panel.from_inputs(doc, bars, data, inputs)
     publish(args.out, panel)
 
 

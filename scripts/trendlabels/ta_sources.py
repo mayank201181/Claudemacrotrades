@@ -167,8 +167,9 @@ def canonical(tech, bars_by_id, labels):
                     and (frame.index[0] - prefix.index[-1]).days <= 7):
                 candidate = pd.concat([prefix, frame])
                 r = m.states_for(symbol, classes[symbol], candidate)[-1]
-                check = (r["short_days"], r["mom"], tl.read_tag(a, r))
-                if check == tuple(doc[symbol][k] for k in ("short_days", "mom_state", "read")):
+                check = (r["short_days"], "Trend up" if r["short"] > 0 else "Trend down",
+                         r["mom"], tl.read_tag(a, r))
+                if check == tuple(doc[symbol][k] for k in ("short_days", "short", "mom_state", "read")):
                     frame = candidate
                     sources[symbol] = "technicals_then_tl1"
         frames[symbol] = frame

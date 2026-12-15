@@ -26,6 +26,7 @@ class Panel:
     inputs: dict
     states: dict = field(default_factory=dict)
     companions: dict = field(default_factory=dict)
+    native: dict = field(default_factory=dict)
 
     @property
     def as_of(self):
@@ -33,7 +34,12 @@ class Panel:
 
     @classmethod
     def from_inputs(cls, labels, bars, tech, inputs):
-        return cls(labels, *sources.canonical(tech, bars, labels), inputs)
+        p = cls(labels, *sources.canonical(tech, bars, labels), inputs)
+        # Convert to bp only for distances and cross-market work. Binary
+        # rounding across units can change a strict TL1 band comparison.
+        p.native = {a["id"]: bars[a["id"]] for a in tl.ASSETS
+                    if a["cls"] == "rates" and a["id"] in bars}
+        return p
 
 
 def comparison(snapshot, key, last, as_of):
@@ -54,7 +60,7 @@ def comparison(snapshot, key, last, as_of):
         raise ValueError("Invalid Technicals flag")
     return dict(as_of=rec["as_of"], last_bar_date=source_day, sessions_behind=lag,
                 matched=bool(source_day == last and lag == 0 and rec["status"] == "fresh"),
-                net=d["net"], change_1=d["change_1"], change_5=d["change_5"], new=d["new"])
+                net=d["net"], prior_date=d.get("prior_date"), change_1=d["change_1"], change_5=d["change_5"], new=d["new"])
 
 
 def sentence(row):
@@ -98,12 +104,17 @@ def row_for(panel, symbol, label):
         last, behind = c["last_bar_date"], c["sessions_behind"]
         status = "stale" if behind else "partial"
         c["matched"] = False
+    tech_meta = panel.inputs.get("technical", {}).get("rows", {}).get(key, {})
+    note = (label or {}).get("note") or ""
+    if not (note in {tl.PROVISIONAL, tl.UNVERIFIED} or note.startswith("thin FX,")):
+        note = tech_meta.get("bar_note") if not label else None
+        if note not in {tl.PROVISIONAL, tl.UNVERIFIED}:
+            note = None
     row = dict(asset=symbol, technical_id=key, cls=cls, as_of=panel.as_of,
                last_bar_date=last, sessions_behind=behind, status=status,
                origin=panel.origins.get(symbol), bars=len(f) if f is not None else 0,
-               roll_sensitive=key in FUTURES,
-               history_warning=bool(panel.inputs.get("technical", {}).get("rows", {})
-                                    .get(key, {}).get("history_warning")),
+               roll_sensitive=key in FUTURES, bar_note=note,
+               history_warning=bool(tech_meta.get("history_warning")),
                primary=None, short=None, momentum=None, mom_state=None, read=None, ages={},
                extension={}, rsi14=None, rv20=None, range52=None, agreement=None,
                confluence=c, cftc=sources.positioning(symbol, panel.inputs.get("cftc", {}), panel.as_of),
@@ -112,7 +123,10 @@ def row_for(panel, symbol, label):
         if (f.index.has_duplicates or not f.index.is_monotonic_increasing or f.index.hasnans
                 or not all(math.isfinite(x) for x in f.close) or last > panel.as_of[:10]):
             raise ValueError(f"{symbol}: invalid history or cutoff")
-        hist = m.states_for(symbol, cls, f)
+        if ((f.high < f.close) | (f.low > f.close) | (f.low > f.high)).any():
+            raise ValueError(f"{symbol}: inconsistent candle range")
+        hist = (tl.compute(m.spec(symbol, cls), panel.native[symbol])[0]
+                if symbol in panel.native else m.states_for(symbol, cls, f))
         if label and panel.origins.get(symbol) == "technicals_then_tl1":
             # Extended history must never change the production TL1 label. ER's
             # benchmark is particularly sensitive to additional early samples.
@@ -151,6 +165,10 @@ def _line(row, compact):
     if date_str is None:
         return f"{name} . unavailable"
     date_key = date_str.replace("-", "")[2:] + "/" + str(row["sessions_behind"])
+    if row.get("bar_note"):
+        date_key += "~"
+    if row.get("roll_sensitive"):
+        date_key += "*"
     p = {"Up": "+", "Down": "-", "Flat": "0"}.get(row["primary"], ".")
     s = {"Trend up": "+", "Trend down": "-"}.get(row["short"], ".")
     mom = _num(row["mom_state"], "+d")
@@ -177,7 +195,8 @@ def text(doc, changes=""):
     reports = sorted({r["cftc"]["report_date"] for r in doc["rows"] if r.get("cftc") and not r["cftc"]["late"]})
     cot = (" CFTC as of " + ", ".join(reports) + ".") if reports else ""
     header = (f'TA {doc["as_of"]} | + quote/yield up, - down. . unavailable or unmatched. '
-              'Ranks vs prior history (up to 5y).' + cot + '\n')
+              'Ranks vs prior history (up to 5y). ~ provisional, thin or unverified. '
+              '* unadjusted front, rolls included.' + cot + '\n')
     for compact in (False, True):
         caption = "Asset YYMMDD/lag primary/short/mom shortDays@rank net/d1/d5 MA20_ATR@rank"
         if not compact:

@@ -66,7 +66,8 @@ def study_comparison(frame, tf, card=None):
         previous = _votes(tapes, offset)
         return None if previous is None or net is None else net - previous
 
-    return dict(net=net, change_1=delta(1), change_5=delta(5), new=new,
+    prior = frame.index[-2].date().isoformat() if len(frame) > 1 else None
+    return dict(net=net, prior_date=prior, change_1=delta(1), change_5=delta(5), new=new,
                 ranks=ranks, extension20=rank(extension(frame), window, minimum))
 
 
@@ -83,7 +84,7 @@ def build(root, public):
         frames = load_frames(root, manifest[asset])
         row = dict(as_of=index["snapshot_utc"], last_bar_date=meta["daily"],
                    sessions_behind=meta["sessions_behind"], status=meta["status"],
-                   history_warning=bool(meta.get("historyWarning")))
+                   history_warning=bool(meta.get("historyWarning")), bar_note=meta.get("bar_note"))
         for tf in ("D", "W"):
             if meta.get("retained"):
                 # The old audit proof has a cell, not the underlying distribution.

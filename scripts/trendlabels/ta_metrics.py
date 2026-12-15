@@ -51,7 +51,7 @@ def rank(series, window=1260, minimum=252):
     if n < minimum or not np.isfinite(x[-1]):
         return None, n
     below, ties = np.count_nonzero(prior < x[-1]), np.count_nonzero(prior == x[-1])
-    return round(float(100 * (below + 0.5 * ties) / n), 2), n
+    return round(float(100 * (below + 0.5 * ties) / n), 4), n
 
 
 def scalar(v, dp=3):
@@ -80,7 +80,8 @@ def states_for(asset, cls, frame):
 
 def tr20(frame):
     c = frame.close
-    h, l = frame.high.fillna(c), frame.low.fillna(c)
+    ranged = frame.high.notna() & frame.low.notna()
+    h, l = frame.high.where(ranged, c), frame.low.where(ranged, c)
     tr = pd.concat([h-l, (h-c.shift()).abs(), (l-c.shift()).abs()], axis=1).max(axis=1, skipna=False)
     return tr.rolling(20).mean().replace(0, np.nan)
 
@@ -99,6 +100,7 @@ def measurements(frame, bp=False):
         ext[str(length)]["prior_pct"] = rank(e.iloc[:-1])[0]
     delta = x.diff()
     gain, loss = _wilder(delta.clip(lower=0), 14), _wilder((-delta).clip(lower=0), 14)
+    # A51 follows the TA-Lib zero-total convention. A49 uses 50.
     rsi = (100 * gain / (gain + loss)).mask((gain + loss).eq(0), 0)
     # Absolute changes for yields/spreads. Never take the log of a signed series.
     moves = delta if bp else delta / x.shift().abs().replace(0, np.nan)
