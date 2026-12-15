@@ -16,8 +16,11 @@ def test_cftc_expected_report():
     doc = {"meta": {"report_date": "2026-12-08", "lagging": []}}
     # Fri 11 Dec 23:00 UTC: release 20:30 + 6 h not passed, the 1 Dec report is still the bar.
     assert h.cftc_tab(doc, datetime(2026, 12, 11, 23, 0, tzinfo=UTC))["expected"] == "2026-12-01"
+    # Twice weekly from 14 Dec 2026: Monday 14 Dec positions out Wed 16 Dec, Wednesday 16 Dec out Fri 18 Dec.
+    assert h.cftc_tab(doc, datetime(2026, 12, 16, 23, 0, tzinfo=UTC))["status"] == "ok"
+    assert h.cftc_tab(doc, datetime(2026, 12, 17, 3, 0, tzinfo=UTC))["expected"] == "2026-12-14"
     t = h.cftc_tab(doc, datetime(2026, 12, 19, 8, 0, tzinfo=UTC))
-    assert t["expected"] == "2026-12-15" and t["status"] == "fail" and t["repair"] == "cftc.yml"
+    assert t["expected"] == "2026-12-16" and t["status"] == "fail" and t["repair"] == "cftc.yml"
 
 
 def test_market_tab_known_lags_are_not_alarms():

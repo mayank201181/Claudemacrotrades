@@ -4,7 +4,7 @@ Every currency is scored against the USD (EUR = long euro, JPY = long yen), USD 
 CFTC, DX-Y.NYB for price). Each component is turned into a -10..+10 score from its own 3-year percentile
 (score = (percentile - 50) / 5), so +10 means the most stretched long of the last three years.
 
-Positioning (CFTC futures, weekly, Tuesday data):
+Positioning (CFTC futures, one report per week: Tuesday until 8 Dec 2026, then the last of the twice-weekly Monday/Wednesday reports, the newest report always last):
   lev   leveraged funds net as % of open interest           (fast money)
   am    asset managers net as % of open interest            (real money)
   nc    legacy non-commercial net as % of open interest     (long history spec)
@@ -170,7 +170,7 @@ def main(hist_path, cftc_path, out_path=None):
         lag = (_dt.date.fromisoformat(newest) - _dt.date.fromisoformat(d)).days if newest else 0
         return f"{kind} stale by {lag} days ({d})" if lag > 0 else ""
     out = ["G10 POSITIONING AND MOMENTUM (scores -10..+10 vs own 3y history; currency vs USD, USD = aggregate)",
-           f"CFTC newest {c_new} (Tuesday data) · prices newest {p_new} (Yahoo daily, percentiles only) · run {today}",
+           f"CFTC newest {c_new} (position date) · prices newest {p_new} (Yahoo daily, percentiles only) · run {today}",
            "ccy   POS   lev   am   nc  chg4 |  MOM  rsi  d20 d100 | read"]
     if c_new and (today - _dt.date.fromisoformat(c_new)).days > 10:
         out.insert(2, f"WARNING: newest CFTC data {c_new} is {(today - _dt.date.fromisoformat(c_new)).days} days old")

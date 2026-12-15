@@ -290,13 +290,24 @@ def cftc_usd(px):
     rows = sorted(complete.items())
     if len(rows) < 10 or rows[-1][0] != max(d for d, _ in seen):
         raise ValueError("incomplete CFTC coverage")
+    # Twice-weekly COT from 14 Dec 2026 (Monday and Wednesday positions): statistics use one report per
+    # Monday-Sunday week (the last), so 52 points stay a year; the newest report is always the last point.
+    weekly = []
+    for d, v in rows:
+        if weekly and weekly[-1][0].isocalendar()[:2] == d.isocalendar()[:2]:
+            weekly[-1] = (d, v)
+        else:
+            weekly.append((d, v))
     out = {}
     for k in ("lev", "am"):
-        xs = [v[k] for _, v in rows]
+        xs = [v[k] for _, v in weekly]
         last = xs[-1]
 
         def change(weeks):
-            prior = complete.get(rows[-1][0] - timedelta(weeks=weeks))
+            # the report nearest `weeks` weeks before the newest, within three days either side
+            target = rows[-1][0] - timedelta(weeks=weeks)
+            near = [(abs((d - target).days), d) for d, _ in rows[:-1] if abs((d - target).days) <= 3]
+            prior = complete.get(min(near)[1]) if near else None
             return round(last - prior[k], 1) if prior else None
 
         out[k] = {"as_of": rows[-1][0].isoformat(), "usd_bn": round(last, 1),

@@ -216,7 +216,7 @@
           ${stat('Crowd and flow extremes', ext.length, `of ${dir.length} directional series at a 3-year 90th/10th percentile`)}
           ${stat('Divergences', div.length, 'positioning moving against price over the window')}
           ${stat('Implied vol extremes', vol.length, 'top or bottom decile of 3 years')}
-          ${stat('CFTC as of', esc(cftc || '—'), 'Tuesday positions, released Friday 15:30 ET')}
+          ${stat('CFTC as of', esc(cftc || '—'), 'Mon and Wed positions, out Wed and Fri 15:30 ET (Tue/Fri until 8 Dec 2026)')}
           ${stat('Stale', stale.length, stale.length ? esc(stale.map((r) => r.asset + ' ' + (KIND[r.kind] || r.kind)).slice(0, 3).join(', ')) : 'no flags among returned rows')}
         </div>
         <p class="note">Each series is ranked against its own last 3 years (percentile 0-100, the 3-year low to the high); "10y" ranks it against its full history since 2015. Everything is in market terms: for USDJPY "long JPY", for bonds "long" means long the bond (yields lower). EXTREME = at or beyond the 90th or 10th percentile. DIVERGENCE = over the last 4 weeks (20 sessions, or 3 months for monthly data) the positioning moved at least half its usual amount one way while the price moved at least 0.5 sigma the other. Leveraged funds' Treasury futures are the cash-futures basis trade, shown but never read as a view on yields. Click a row for the 3-year chart.</p>

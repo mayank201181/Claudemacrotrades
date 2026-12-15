@@ -847,11 +847,23 @@ CFTC_DELAYED = [("2013-09-30", "2013-11-05"), ("2018-12-18", "2019-03-12"), ("20
 
 
 def cftc_release(report_date):
-    """Publication date of the COT report for a Tuesday position date: Friday 15:30 New York, the next business
-    day for each federal holiday in that week; None inside a known delay window."""
+    """Publication date of the COT report for a position date: Tuesday -> Friday 15:30 New York until 8 Dec 2026,
+    then Monday -> Wednesday and Wednesday -> Friday, the next business day for each federal holiday in between;
+    None inside a known delay window."""
     d = dt.date.fromisoformat(report_date)
     if any(a <= report_date <= b for a, b in CFTC_DELAYED):
         return None
+    if report_date >= "2026-12-14":
+        # Twice weekly from 14 Dec 2026: Monday positions out Wednesday, Wednesday positions out Friday, 15:30 New
+        # York; a federal holiday from the position date to the release day pushes it one business day each.
+        due = d + dt.timedelta(days=2)
+        hol = us_federal_holidays(d.year) | us_federal_holidays(due.year)
+        rel = due
+        for _ in range(sum(1 for k in range(1, 3) if d + dt.timedelta(days=k) in hol)):
+            rel += dt.timedelta(days=1)
+            while rel.weekday() >= 5 or rel in hol:
+                rel += dt.timedelta(days=1)
+        return {"2026-12-23": dt.date(2026, 12, 30)}.get(report_date, rel)  # CFTC moved Fri 25 Dec to Wed 30 Dec
     fri = d + dt.timedelta(days=(4 - d.weekday()) % 7)
     mon = fri - dt.timedelta(days=4)
     hol = us_federal_holidays(fri.year) | us_federal_holidays(mon.year)
@@ -870,7 +882,14 @@ def cftc_scan(cache, series):
         if not d:
             out.append({"label": label, "err": "no data"})
             continue
-        dates = sorted(d)
+        dates = []
+        for k in sorted(d):
+            # Twice-weekly COT from 14 Dec 2026 (Monday and Wednesday positions): keep one report per Monday-Sunday
+            # week (the last; the newest report is always the last point), so 156 points stay three years.
+            if dates and dt.date.fromisoformat(dates[-1]).isocalendar()[:2] == dt.date.fromisoformat(k).isocalendar()[:2]:
+                dates[-1] = k
+            else:
+                dates.append(k)
         net = [d[k][0] for k in dates]
         # extremes through history on a rolling 3-year window (156 weekly reports), event = first week beyond the 5/95 pct
         flags = [0] * len(net)
@@ -910,7 +929,7 @@ def cftc_scan(cache, series):
                 for i, fl in evs:
                     if fl != direction:
                         continue
-                    # A14 PY03 / A16 PY01: a Tuesday position is published on Friday at 15:30 New York (a business
+                    # A14 PY03 / A16 PY01: a position is published two to three days later at 15:30 New York (a business
                     # day later per federal holiday that week; unknown inside a delay window), so its forward move
                     # starts at the first close after the publication day.
                     rel = cftc_release(dates[i])
@@ -986,7 +1005,7 @@ def build(outdir, fetch):
     L.append(f"EXTREMES AND SEASONALITY SCANNER — built {now:%a %d %b %Y %H:%M} SGT · {len(series)} series · "
              f"{len(flags)} extreme flags · {len(seas)} seasonal windows · {sum(1 for c in cftc if c.get('flag'))} positioning extremes")
     L.append("Sources: Yahoo Finance daily bars (delayed, up to 16 years, cached); CFTC Traders in Financial Futures and "
-             "Disaggregated reports (public API, weekly, Tuesday as-of, released Friday). Script: scripts/scanner/scanner.py in the Macro Desk repo.")
+             "Disaggregated reports (public API; Tuesday as-of released Friday until 8 Dec 2026, then twice weekly: Monday as-of out Wednesday, Wednesday as-of out Friday; one report per week used). Script: scripts/scanner/scanner.py in the Macro Desk repo.")
     L.append("")
     L.append("HOW TO USE (Macro Takeaways; data from a pre-run script; read under the scanner rule)")
     L.append("1. Nothing in this file is a trade on its own. A flag is a CONDITIONAL candidate: it becomes a lean only when the run also has a "
@@ -998,7 +1017,7 @@ def build(outdir, fetch):
              "is a prior for p on a card, not the card's p: it is overlapping, in-sample, and one of many tests (section D).")
     L.append("3. Seasonal windows are weaker evidence than extremes: compare each window's hit rate with its placebo rate (the share of all start "
              "dates in that series that would pass the same 70% rule by chance). A window whose hit rate barely clears the placebo rate is noise.")
-    L.append("4. Positioning extremes here are the CFTC read at the Tuesday as-of date; R02 (database extremes) still decides HARD POSITIONING "
+    L.append("4. Positioning extremes here are the CFTC read at the newest as-of date (Monday or Wednesday since 14 Dec 2026); R02 (database extremes) still decides HARD POSITIONING "
              "and R09's crowd field. Use this section for the base rate of what the price did after the same extreme before.")
     L.append("5. A card that uses a flag prints one SCANNER line after the TREND line: \"SCANNER: <asset> <signal> <reading>; base rate 20d "
              "<hit>% vs <base>% (n=<n>), <verdict>; catalyst: <what>\". The weekly review reads flags_history.csv beside the cards.")

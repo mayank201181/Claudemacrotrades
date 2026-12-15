@@ -1,11 +1,12 @@
 name: CFTC positioning
 # Builds the CFTC tab's derived tables from the CFTC public API (public domain) and publishes them to the
-# cftc-data branch, which site/cftc.js reads. Tuesday positions are released Friday 15:30 New York; a US holiday
-# moves the release to the next business day, so the job also runs daily.
+# cftc-data branch, which site/cftc.js reads. Since 14 Dec 2026 the COT is twice weekly: Monday positions are released
+# Wednesday and Wednesday positions Friday, 15:30 New York (until 8 Dec 2026 Tuesday positions on Friday); a US
+# holiday moves a release, so the job also runs daily.
 on:
   schedule:
-    - cron: '45 20 * * 5'   # Fri 15:45 EST / 16:45 EDT, just after the release
-    - cron: '30 23 * * 5'   # Fri, retry
+    - cron: '45 20 * * 3,5' # Wed and Fri 15:45 EST / 16:45 EDT, just after the release
+    - cron: '30 23 * * 3,5' # Wed and Fri, retry
     - cron: '15 21 * * *'   # daily: catches holiday-delayed releases
   push:
     branches: [main]
