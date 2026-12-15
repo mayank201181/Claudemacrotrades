@@ -1,0 +1,18 @@
+{
+  "as_of": "2026-12-15T23:00:00+00:00",
+  "fallback_checks": 4,
+  "inconsistent_zero_lag_status": "ok",
+  "local_close_timing": 2,
+  "missing_bar_suppressions": 24,
+  "next_session_ignored": true,
+  "one_sided_bounds_match_summary_atr": false,
+  "orphaned_prior_source": "drivers-data",
+  "prior_fits_used": {
+    "1d": "2026-12-14",
+    "5d": "2026-12-08"
+  },
+  "same_day_slope_excluded": true,
+  "seed": 20261215,
+  "signed_shocks_and_fit_freeze": true,
+  "stale_target_ignored": true
+}

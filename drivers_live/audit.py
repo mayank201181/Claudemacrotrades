@@ -67,9 +67,18 @@ def audit(path):
             spark(driver['spark'], -1, 1)
         model = target.get('model')
         if model is not None:
-            fields(model, 'drivers r2_60 r2_pct5y r2_med5y act_1m fit_1m resid_1m sessions to parts r2_spark',
-                   ('drivers', 'parts', 'r2_spark'), ('drivers', 'parts', 'r2_spark'))
+            fields(model, 'drivers r2_60 r2_pct5y r2_med5y act_1m fit_1m resid_1m sessions to parts r2_spark prior_fits fit_first',
+                   ('drivers', 'parts', 'r2_spark'), ('drivers', 'parts', 'r2_spark', 'prior_fits'))
             labels(model['drivers'], 15)
+            if 'fit_first' in model:
+                first = model['fit_first']
+                require(date.fromisoformat(first).isoformat() == first and first < model['to'], 'invalid Drivers fit base')
+            fits = model.get('prior_fits', {})
+            require(isinstance(fits, dict) and len(fits) <= 5, 'invalid Drivers fit count')
+            for day, slopes in fits.items():
+                require(date.fromisoformat(day).isoformat() == day and day < model['to'], 'invalid Drivers fit date')
+                require(len(bounded_list(slopes, 15)) == len(model['drivers']) and all(map(numeric, slopes)),
+                        'invalid Drivers slope vector')
             for part in bounded_list(model['parts'], 15):
                 fields(part, 'key name unit driver_move beta contrib')
             spark(model['r2_spark'], 0, 1)

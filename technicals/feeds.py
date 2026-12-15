@@ -9,6 +9,7 @@ from itertools import combinations
 from datetime import timezone, datetime, timedelta
 import pandas as pd
 from hybrid import collect, market_sources, transport, duka_guard
+from scripts.trendlabels.trendlabels import checked_overnight, dated_contract, hourly_url
 from vol import source_bars
 from . import sdr_feed
 from .swap_feed import SWAPS
@@ -106,7 +107,7 @@ def _checked_chart(file, data, *, restored=False):
     return data
 
 
-def fetch(url, file, headers=None):
+def fetch(url, file, headers=None, *, contract=None):
     data = transport.get_bytes(url, timeout=18, headers=headers or {})
     # Never promote an error envelope to a valid private-cache window.
     try:
@@ -116,7 +117,8 @@ def fetch(url, file, headers=None):
             result = json.loads(data)["chart"]["result"]
             if not result or not result[0].get("timestamp"):
                 raise ValueError("Missing Yahoo candle list")
-            if not yahoo_matches(file.parent.name, result[0]["meta"]):
+            meta = result[0]["meta"]
+            if not (meta["symbol"] == contract if contract else yahoo_matches(file.parent.name, meta)):
                 raise ValueError("Yahoo instrument mismatch")
         elif url.startswith(market_sources.INVESTING):
             obj = json.loads(data)
@@ -160,7 +162,7 @@ def week_file(now):
     )
 
 
-def duka_request(s, root, cut, limit, bucket=None):
+def duka_request(s, root, cut, limit, bucket=None, *, refresh=False):
     q = dict(
         path="chart/json3",
         instrument=s[:3] + "/" + s[3:],
@@ -178,7 +180,7 @@ def duka_request(s, root, cut, limit, bucket=None):
     if bucket:
         f = f.with_name(bucket)
     url_file = f.with_suffix("").with_suffix(".url")
-    reuse = f.exists() and (
+    reuse = not refresh and f.exists() and (
         not bucket or url_file.exists() and url_file.read_text().strip() == url
     )
     data = (
@@ -208,7 +210,9 @@ def fetch_duka(s, root, now, mode):
         if backfill
         else now - pd.Timedelta(days=days)
     )
-    cut = int(now.floor("h").timestamp()) - 3600
+    # last_update is exclusive of an hour starting exactly at the cursor.
+    # Asking for 16:00 NY used to end at 15:00 and exclude the closing hour.
+    cut = int(now.floor("h").timestamp()) - 1
     num = 30000 if backfill or not existing else min(30000, days * 24 + 24)
     earliest = None
     for _ in range(35):
@@ -217,7 +221,8 @@ def fetch_duka(s, root, now, mode):
             if mode == "refresh" and existing and days <= 35 and earliest is None
             else None
         )
-        rec = duka_request(s, root, cut, num, bucket)
+        rec = duka_request(s, root, cut, num, bucket,
+                           refresh=mode == "refresh" and earliest is None)
         if not rec:
             break
         stamp = min(int(r[0]) for r in rec) // 1000
@@ -278,12 +283,51 @@ def fetch_yahoo(s, root, now, mode, hourly):
     warm = mode == "refresh" and existing and days <= 30
     if warm:
         f = f.with_name(week_file(now))
-    if warm or not f.exists():
+    if mode == "refresh" or not f.exists():
         fetch(url, f, {"User-Agent": "Mozilla/5.0"})
     r = json.loads(gzip.decompress(f.read_bytes()))["chart"]["result"][0]
     if not yahoo_matches(s, r["meta"]):
         raise ValueError("Yahoo ticker mismatch")
+    if not hourly and (s in FUTURES or s == "DXY"):
+        from .data import clock
+        session = clock(s, now)[0].date()
+        day = root / "raw" / "yahoo_overnight" / s / f"{session}.json.gz"
+        if mode == "refresh" or not day.exists():
+            fetch(hourly_url(ticker, session), day, {"User-Agent": "Mozilla/5.0"})
+        if s in FUTURES:
+            info = json.loads(gzip.decompress(day.read_bytes()))["chart"]["result"][0]["meta"]
+            symbol = dated_contract(info)
+            if symbol:
+                leg = contract_file(root, s, session, symbol)
+                if mode == "refresh" or not leg.exists():
+                    fetch(hourly_url(symbol, session), leg, {"User-Agent": "Mozilla/5.0"}, contract=symbol)
     return len(r.get("timestamp", []))
+
+
+def contract_file(root, asset, session, contract):
+    return root / "raw" / "yahoo_contract" / asset / f"{session}_{contract}.json.gz"
+
+
+def provisional_tail(root, s, tail, frame):
+    """A failed optional quote check never discards the audited D1 history."""
+    session = pd.Timestamp(tail.name[:10])
+    fetched = tail.with_suffix("").with_suffix(".fetched")
+    valid = frame.dropna()
+    if not fetched.is_file() or (not valid.empty and session <= valid.index[-1]):
+        return
+    try:
+        def read(contract):
+            path = contract_file(root, s, session.date(), contract)
+            return json.loads(gzip.decompress(path.read_bytes()))["chart"]["result"][0]
+        result = json.loads(gzip.decompress(tail.read_bytes()))["chart"]["result"][0]
+        at = datetime.fromtimestamp(int(fetched.read_text()), UTC)
+        prior = (valid.index[-1].date(), float(valid.high.iloc[-1]), float(valid.low.iloc[-1])) if len(valid) else None
+        bar, note = checked_overnight(result, yahoo_ticker(s), session.date(), at, prior, read)
+        if bar:
+            frame.loc[session, OHLC] = bar
+        frame.attrs["tail_note"] = note
+    except (OSError, KeyError, ValueError, IndexError, TypeError, EOFError) as exc:
+        frame.attrs["tail_note"] = "Hourly verification failed: " + type(exc).__name__
 
 
 def forming_day(meta, zone, fetched):
@@ -314,6 +358,13 @@ def yahoo_frame(s, root, hourly, *, carry_quiet=True):
         one = pd.DataFrame({k: r["indicators"]["quote"][0][k] for k in OHLC}, index=idx)
         stamp = f.with_suffix("").with_suffix(".fetched")
         fetched = int(stamp.read_text().strip() or 0) if stamp.exists() else None
+        if hourly and fetched:
+            # An incomplete hour in a private cache never matures into a close.
+            one = one.loc[one.index + pd.Timedelta(hours=1) <= pd.Timestamp(fetched, unit="s", tz="UTC")]
+        if not hourly and fetched and (s in FUTURES or s == "DXY"):
+            # A D1 row labelled today can contain the *next* session's quote.
+            local = pd.Timestamp(fetched, unit="s", tz="America/New_York")
+            one = one.loc[one.index < local.tz_localize(None).normalize()]
         if not hourly and len(one) and forming_day(r["meta"], zone, fetched) == one.index[-1]:
             one = one.iloc[:-1]  # A57-016: a candle still trading when fetched is never archived as a close
         frames.append(one)
@@ -321,6 +372,12 @@ def yahoo_frame(s, root, hourly, *, carry_quiet=True):
         raise ValueError("No Yahoo raw response")
     frame = pd.concat(frames)
     frame = frame[~frame.index.duplicated(keep="last")].sort_index()
+    if not hourly and (s in FUTURES or s == "DXY"):
+        # A settled native D1 always wins. Only the newest date can be provisional.
+        tail = max((root / "raw" / "yahoo_overnight" / s).glob("*.json.gz"), default=None)
+        if tail is not None:
+            provisional_tail(root, s, tail, frame)
+            frame = frame.sort_index()
     if hourly and carry_quiet:
         frame = fill_quiet_hours(frame)
     return frame, zone
@@ -464,6 +521,38 @@ def investing_index(s, root, now, mode):
         raise ValueError("No Investing cash-index OHLC")
     f = pd.concat(frames)
     return f[~f.index.duplicated(keep="last")].sort_index()
+
+
+def previous_cash_bar(s, root, target, daily):
+    """Restore an entire already-closed native print when a revision blanks it.
+
+    Only the same day's prior, successful acquisition qualifies. Never join
+    OHLC columns across sources, use the next session's quote or replace a
+    revised observation. The ordinary candle validator still runs afterwards.
+    """
+    ledger, bars = root / "coverage.csv", root / "bars" / f"{s}.csv"
+    if (s not in market_sources.INDEX or s == "MOVE" or target not in daily.index
+            or not daily.loc[target, OHLC].isna().any() or not ledger.is_file() or not bars.is_file()):
+        return False
+    proof = pd.read_csv(ledger, dtype=str, keep_default_na=False).set_index("asset")
+    if s not in proof.index or proof.index.has_duplicates:
+        return False
+    row = proof.loc[s]
+    source = f"Yahoo chart | {yahoo_ticker(s)} exchange daily OHLC"
+    date = str(target.date())
+    if (row.get("source") not in {source, source + "; last cash quote verified vs same-date Investing close"}
+            or row.get("status") != "fresh" or row.get("bar_type") != "ohlc"
+            or not all(row.get(k) == date for k in ("last", "state_last", "expected"))):
+        return False
+    old = pd.read_csv(bars, index_col="date", float_precision="round_trip")
+    if old.empty or old.index[-1] != date or old.index.has_duplicates:
+        return False
+    saved = old.loc[date, OHLC]
+    observed = daily.loc[target, OHLC].dropna()
+    if saved.isna().any() or not saved.loc[observed.index].eq(observed).all():
+        return False
+    daily.loc[target, OHLC] = saved
+    return True
 
 
 def verified_last_close(s, root, target, mode, as_of=None):

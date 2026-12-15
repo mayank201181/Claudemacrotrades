@@ -1,0 +1,34 @@
+[
+  {
+    "width": 390,
+    "page": 390,
+    "widestTables": [
+      0,
+      22,
+      52,
+      45
+    ],
+    "labels": 42,
+    "lastDates": 0,
+    "staleLabels": 3,
+    "staleNotices": 1,
+    "chipDates": 0,
+    "strips": 0
+  },
+  {
+    "width": 1366,
+    "page": 1366,
+    "widestTables": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "labels": 42,
+    "lastDates": 0,
+    "staleLabels": 3,
+    "staleNotices": 1,
+    "chipDates": 0,
+    "strips": 0
+  }
+]

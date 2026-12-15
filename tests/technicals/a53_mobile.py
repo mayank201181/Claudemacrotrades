@@ -22,7 +22,7 @@ from technicals.indicator_publish import completed_asset, write_indicator_files
 from technicals.indicators import CATALOG
 
 SITE = Path(__file__).resolve().parents[2] / "site"
-ASSET = "SYNTH"
+ASSET = "SPX"  # Calendar identifier only. All fixture observations are synthetic.
 
 # Expose the library's actual panes, series and markers to the test. Nothing
 # plotted by the production renderer is replaced, and no test hook ships to users.
@@ -83,7 +83,8 @@ class Fixture:
         }
         asset, cells = completed_asset(meta, self.frames)
         self.build = write_indicator_files(
-            output, {"as_of": end, "snapshot_utc": end + "T22:00:00Z"}, [asset], {ASSET: cells}
+            output, {"as_of": end, "snapshot_utc": end + "T22:00:00Z",
+                     "assets": [dict(meta, expected=end)]}, [asset], {ASSET: cells}
         )
         self.bars = {tf: native_rows(frame) for tf, frame in self.frames.items()}
         self.histories = {
@@ -140,6 +141,9 @@ class Fixture:
         url = urlsplit(request.url)
         if url.hostname == "raw.githubusercontent.com":
             path = self.output / url.path.split("/technicals-data/", 1)[1]
+            if path.name == "ta_comparisons.json" and not path.exists():
+                # This fixture builds the indicator cube alone. Exercise the optional file fallback.
+                return route.fulfill(status=404, body="")
             return route.fulfill(path=path, content_type="application/json")
         assert url.hostname == "desk.test", f"Unexpected external request: {url.hostname}"
         if url.path == "/":

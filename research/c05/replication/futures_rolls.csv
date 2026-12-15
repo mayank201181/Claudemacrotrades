@@ -1,0 +1,7 @@
+asset,vendor,exchange,front_name,last,checked,missing_legs,largest_abs_open_gap_atr20,n_over_one_atr,leg,matched_bars,inferred_switch,outgoing,prior_observation,missing_scheduled,strip_move_atr20,roll_component_atr20,same_contract_move_atr20,sign_changed,ice_vs_cmes_calendar_diffs
+WTI,CL=F,NYM,Crude Oil Jan 27,2026-12-11,60,CLX26.NYM 404,1.03707,1,CLF27.NYM,14,2026-11-23,CLZ26.NYM,2026-11-20,0,-0.915867,-0.137019,-0.778848,False,
+BRENT,BZ=F,NYM,Brent Crude Oil Last Day Financ,2026-12-11,60,BZX26.NYM 404 | BZZ26.NYM 404 | BZF27.NYM 404,1.52491,3,BZG27.NYM,9,2026-12-01,unverified,2026-11-30,0,-0.17407,-1.04442,0.870348,True,0
+NATGAS,NG=F,NYM,Natural Gas Jan 27,2026-12-11,60,NGX26.NYM 404 | NGZ26.NYM 404,2.194,3,NGF27.NYM,11,2026-11-27,unverified,2026-11-25,1,1.19968,2.10213,-0.902459,True,
+COPPER,HG=F,CMX,Copper Mar 27,2026-12-11,60,HGX26.CMX 404,2.67357,12,HGZ26.CMX,11,2026-11-27,unverified,2026-11-25,1,1.35662,0.0294132,1.32721,False,
+GOLD_FUT,GC=F,CMX,Gold Feb 27,2026-12-11,60,GCX26.CMX 404,0.546465,0,GCG27.CMX,10,2026-11-30,GCZ26.CMX,2026-11-27,0,0.220325,0.24303,-0.0227049,True,
+SILVER_FUT,SI=F,CMX,Silver Mar 27,2026-12-11,60,SIX26.CMX 404,2.96271,10,SIZ26.CMX,11,2026-11-27,unverified,2026-11-24,2,1.32811,0.0121407,1.31597,False,

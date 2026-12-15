@@ -1,0 +1,298 @@
+[
+  {
+    "width": 390,
+    "theme": "light",
+    "build_id": "5ea41c33f664d0d4b696",
+    "requests": [
+      "indicators.json",
+      "indicator-studies/rsi.json",
+      "indicator-assets/EURUSD.json",
+      "indicator-assets/US2Y10Y.json",
+      "indicator-assets/MYR5YKLIBOR3M.json",
+      "indicator-assets/SPX.json"
+    ],
+    "panels": {
+      "board": {
+        "width": 390,
+        "scroll_width": 390,
+        "clipped_chips": [
+          "DeMark 9/13"
+        ],
+        "overflowing_chips": [
+          "DeMark 9/13"
+        ],
+        "clipped_symbols": [],
+        "horizontal_overflow": 0,
+        "min_study_font": 10.92,
+        "first_row_y": 704,
+        "coverage_y": 6526,
+        "picker_stale": 0,
+        "study_rows": 0,
+        "continuous_comparisons": 0,
+        "lag_labels": 105,
+        "stale_leaders": 0
+      },
+      "rsi": {
+        "width": 390,
+        "scroll_width": 390,
+        "clipped_chips": [
+          "DeMark 9/13"
+        ],
+        "overflowing_chips": [
+          "DeMark 9/13"
+        ],
+        "clipped_symbols": [],
+        "horizontal_overflow": 0,
+        "min_study_font": 10.92,
+        "first_row_y": 620,
+        "coverage_y": 4545,
+        "picker_stale": 0,
+        "study_rows": 136,
+        "continuous_comparisons": 0,
+        "lag_labels": 105,
+        "stale_leaders": 0
+      },
+      "EURUSD": {
+        "width": 390,
+        "scroll_width": 390,
+        "clipped_chips": [
+          "DeMark 9/13"
+        ],
+        "overflowing_chips": [
+          "DeMark 9/13"
+        ],
+        "clipped_symbols": [],
+        "horizontal_overflow": 0,
+        "min_study_font": 10.92,
+        "first_row_y": -1,
+        "coverage_y": -1,
+        "picker_stale": 0,
+        "study_rows": 0,
+        "continuous_comparisons": 0,
+        "lag_labels": 48,
+        "stale_leaders": 0
+      },
+      "US2Y10Y": {
+        "width": 390,
+        "scroll_width": 390,
+        "clipped_chips": [
+          "DeMark 9/13"
+        ],
+        "overflowing_chips": [
+          "DeMark 9/13"
+        ],
+        "clipped_symbols": [],
+        "horizontal_overflow": 0,
+        "min_study_font": 10.92,
+        "first_row_y": -1,
+        "coverage_y": -1,
+        "picker_stale": 0,
+        "study_rows": 0,
+        "continuous_comparisons": 0,
+        "lag_labels": 0,
+        "stale_leaders": 0
+      },
+      "MYR5YKLIBOR3M": {
+        "width": 390,
+        "scroll_width": 390,
+        "clipped_chips": [
+          "DeMark 9/13"
+        ],
+        "overflowing_chips": [
+          "DeMark 9/13"
+        ],
+        "clipped_symbols": [],
+        "horizontal_overflow": 0,
+        "min_study_font": 10.92,
+        "first_row_y": -1,
+        "coverage_y": -1,
+        "picker_stale": 0,
+        "study_rows": 0,
+        "continuous_comparisons": 0,
+        "lag_labels": 48,
+        "stale_leaders": 0
+      },
+      "SPX": {
+        "width": 390,
+        "scroll_width": 390,
+        "clipped_chips": [
+          "DeMark 9/13"
+        ],
+        "overflowing_chips": [
+          "DeMark 9/13"
+        ],
+        "clipped_symbols": [],
+        "horizontal_overflow": 0,
+        "min_study_font": 10.92,
+        "first_row_y": -1,
+        "coverage_y": -1,
+        "picker_stale": 0,
+        "study_rows": 0,
+        "continuous_comparisons": 0,
+        "lag_labels": 0,
+        "stale_leaders": 0
+      }
+    },
+    "verified_sort_rows": {}
+  },
+  {
+    "width": 1366,
+    "theme": "dark",
+    "build_id": "5ea41c33f664d0d4b696",
+    "requests": [
+      "indicators.json",
+      "indicator-studies/rsi.json",
+      "indicator-assets/EURUSD.json",
+      "indicator-assets/US2Y10Y.json",
+      "indicator-assets/MYR5YKLIBOR3M.json",
+      "indicator-assets/SPX.json"
+    ],
+    "panels": {
+      "board": {
+        "width": 1366,
+        "scroll_width": 1366,
+        "clipped_chips": [
+          "Donchian 20",
+          "Donchian 55",
+          "DeMark 9/13"
+        ],
+        "overflowing_chips": [
+          "Donchian 20",
+          "Donchian 55",
+          "DeMark 9/13"
+        ],
+        "clipped_symbols": [],
+        "horizontal_overflow": 0,
+        "min_study_font": 10.92,
+        "first_row_y": 465,
+        "coverage_y": 4174,
+        "picker_stale": 0,
+        "study_rows": 0,
+        "continuous_comparisons": 0,
+        "lag_labels": 105,
+        "stale_leaders": 0
+      },
+      "rsi": {
+        "width": 1366,
+        "scroll_width": 1366,
+        "clipped_chips": [
+          "Donchian 20",
+          "Donchian 55",
+          "DeMark 9/13"
+        ],
+        "overflowing_chips": [
+          "Donchian 20",
+          "Donchian 55",
+          "DeMark 9/13"
+        ],
+        "clipped_symbols": [],
+        "horizontal_overflow": 0,
+        "min_study_font": 10.92,
+        "first_row_y": 423,
+        "coverage_y": 2738,
+        "picker_stale": 0,
+        "study_rows": 136,
+        "continuous_comparisons": 0,
+        "lag_labels": 105,
+        "stale_leaders": 0
+      },
+      "EURUSD": {
+        "width": 1366,
+        "scroll_width": 1366,
+        "clipped_chips": [
+          "Donchian 20",
+          "Donchian 55",
+          "DeMark 9/13"
+        ],
+        "overflowing_chips": [
+          "Donchian 20",
+          "Donchian 55",
+          "DeMark 9/13"
+        ],
+        "clipped_symbols": [],
+        "horizontal_overflow": 0,
+        "min_study_font": 10.92,
+        "first_row_y": -1,
+        "coverage_y": -1,
+        "picker_stale": 0,
+        "study_rows": 0,
+        "continuous_comparisons": 0,
+        "lag_labels": 48,
+        "stale_leaders": 0
+      },
+      "US2Y10Y": {
+        "width": 1366,
+        "scroll_width": 1366,
+        "clipped_chips": [
+          "Donchian 20",
+          "Donchian 55",
+          "DeMark 9/13"
+        ],
+        "overflowing_chips": [
+          "Donchian 20",
+          "Donchian 55",
+          "DeMark 9/13"
+        ],
+        "clipped_symbols": [],
+        "horizontal_overflow": 0,
+        "min_study_font": 10.92,
+        "first_row_y": -1,
+        "coverage_y": -1,
+        "picker_stale": 0,
+        "study_rows": 0,
+        "continuous_comparisons": 0,
+        "lag_labels": 0,
+        "stale_leaders": 0
+      },
+      "MYR5YKLIBOR3M": {
+        "width": 1366,
+        "scroll_width": 1366,
+        "clipped_chips": [
+          "Donchian 20",
+          "Donchian 55",
+          "DeMark 9/13"
+        ],
+        "overflowing_chips": [
+          "Donchian 20",
+          "Donchian 55",
+          "DeMark 9/13"
+        ],
+        "clipped_symbols": [],
+        "horizontal_overflow": 0,
+        "min_study_font": 10.92,
+        "first_row_y": -1,
+        "coverage_y": -1,
+        "picker_stale": 0,
+        "study_rows": 0,
+        "continuous_comparisons": 0,
+        "lag_labels": 48,
+        "stale_leaders": 0
+      },
+      "SPX": {
+        "width": 1366,
+        "scroll_width": 1366,
+        "clipped_chips": [
+          "Donchian 20",
+          "Donchian 55",
+          "DeMark 9/13"
+        ],
+        "overflowing_chips": [
+          "Donchian 20",
+          "Donchian 55",
+          "DeMark 9/13"
+        ],
+        "clipped_symbols": [],
+        "horizontal_overflow": 0,
+        "min_study_font": 10.92,
+        "first_row_y": -1,
+        "coverage_y": -1,
+        "picker_stale": 0,
+        "study_rows": 0,
+        "continuous_comparisons": 0,
+        "lag_labels": 0,
+        "stale_leaders": 0
+      }
+    },
+    "verified_sort_rows": {}
+  }
+]

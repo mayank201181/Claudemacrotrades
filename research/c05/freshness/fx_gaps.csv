@@ -1,0 +1,16 @@
+asset,expected,latest,selected,duka_n,duka_missing_ny,duka_blank_ny,yahoo_n,yahoo_missing_ny,yahoo_blank_ny,yahoo_n_after_carry
+EURBRL,2026-12-14,2026-12-11,yahoo,0,Sun-17 Sun-18 Sun-19 Sun-20 Sun-21 Sun-22 Sun-23 Mon-00 Mon-01 Mon-02 Mon-03 Mon-04 Mon-05 Mon-06 Mon-07 Mon-08 Mon-09 Mon-10 Mon-11 Mon-12 Mon-13 Mon-14 Mon-15 Mon-16,,17,Sun-17 Sun-18,Mon-04 Mon-05 Mon-06 Mon-08 Mon-09,22
+EURHUF,2026-12-14,2026-12-11,yahoo,15,Sun-17 Sun-18 Sun-19 Sun-20 Sun-21 Sun-22 Sun-23 Mon-00 Mon-01,,22,Sun-17 Sun-18,,22
+EURINR,2026-12-14,2026-12-11,yahoo,0,Sun-17 Sun-18 Sun-19 Sun-20 Sun-21 Sun-22 Sun-23 Mon-00 Mon-01 Mon-02 Mon-03 Mon-04 Mon-05 Mon-06 Mon-07 Mon-08 Mon-09 Mon-10 Mon-11 Mon-12 Mon-13 Mon-14 Mon-15 Mon-16,,17,Sun-17 Sun-18,Mon-11 Mon-12 Mon-13 Mon-17 Mon-21,22
+EURKRW,2026-12-14,2026-12-11,yahoo,0,Sun-17 Sun-18 Sun-19 Sun-20 Sun-21 Sun-22 Sun-23 Mon-00 Mon-01 Mon-02 Mon-03 Mon-04 Mon-05 Mon-06 Mon-07 Mon-08 Mon-09 Mon-10 Mon-11 Mon-12 Mon-13 Mon-14 Mon-15 Mon-16,,22,Sun-17 Sun-18,,22
+USDBRL,2026-12-14,2026-12-11,yahoo,0,Sun-17 Sun-18 Sun-19 Sun-20 Sun-21 Sun-22 Sun-23 Mon-00 Mon-01 Mon-02 Mon-03 Mon-04 Mon-05 Mon-06 Mon-07 Mon-08 Mon-09 Mon-10 Mon-11 Mon-12 Mon-13 Mon-14 Mon-15 Mon-16,,17,Sun-17 Sun-18,Mon-04 Mon-05 Mon-06 Mon-08 Mon-09,22
+USDCNY,2026-12-14,2026-12-11,yahoo,0,Sun-17 Sun-18 Sun-19 Sun-20 Sun-21 Sun-22 Sun-23 Mon-00 Mon-01 Mon-02 Mon-03 Mon-04 Mon-05 Mon-06 Mon-07 Mon-08 Mon-09 Mon-10 Mon-11 Mon-12 Mon-13 Mon-14 Mon-15 Mon-16,,20,Sun-17 Sun-18,Mon-17 Mon-20,22
+USDHUF,2026-12-14,2026-12-11,yahoo,22,Sun-17 Mon-16,,22,Sun-17 Sun-18,,22
+USDIDR,2026-12-14,2026-12-11,yahoo,0,Sun-17 Sun-18 Sun-19 Sun-20 Sun-21 Sun-22 Sun-23 Mon-00 Mon-01 Mon-02 Mon-03 Mon-04 Mon-05 Mon-06 Mon-07 Mon-08 Mon-09 Mon-10 Mon-11 Mon-12 Mon-13 Mon-14 Mon-15 Mon-16,,15,Sun-17 Sun-18,Mon-11 Mon-12 Mon-13 Mon-16 Mon-17 Mon-20 Mon-21,22
+USDINR,2026-12-14,2026-12-11,yahoo,0,Sun-17 Sun-18 Sun-19 Sun-20 Sun-21 Sun-22 Sun-23 Mon-00 Mon-01 Mon-02 Mon-03 Mon-04 Mon-05 Mon-06 Mon-07 Mon-08 Mon-09 Mon-10 Mon-11 Mon-12 Mon-13 Mon-14 Mon-15 Mon-16,,16,Sun-17 Sun-18,Mon-11 Mon-12 Mon-13 Mon-17 Mon-20 Mon-21,22
+USDKRW,2026-12-14,2026-12-11,yahoo,0,Sun-17 Sun-18 Sun-19 Sun-20 Sun-21 Sun-22 Sun-23 Mon-00 Mon-01 Mon-02 Mon-03 Mon-04 Mon-05 Mon-06 Mon-07 Mon-08 Mon-09 Mon-10 Mon-11 Mon-12 Mon-13 Mon-14 Mon-15 Mon-16,,22,Sun-17 Sun-18,,22
+USDMYR,2026-12-14,2026-12-11,yahoo,0,Sun-17 Sun-18 Sun-19 Sun-20 Sun-21 Sun-22 Sun-23 Mon-00 Mon-01 Mon-02 Mon-03 Mon-04 Mon-05 Mon-06 Mon-07 Mon-08 Mon-09 Mon-10 Mon-11 Mon-12 Mon-13 Mon-14 Mon-15 Mon-16,,16,Sun-17 Sun-18,Mon-11 Mon-12 Mon-13 Mon-16 Mon-17 Mon-21,22
+USDPHP,2026-12-14,2026-12-11,yahoo,0,Sun-17 Sun-18 Sun-19 Sun-20 Sun-21 Sun-22 Sun-23 Mon-00 Mon-01 Mon-02 Mon-03 Mon-04 Mon-05 Mon-06 Mon-07 Mon-08 Mon-09 Mon-10 Mon-11 Mon-12 Mon-13 Mon-14 Mon-15 Mon-16,,22,Sun-17 Sun-18,,22
+USDTHB,2026-12-14,2026-12-11,yahoo,18,Sun-17 Sun-18 Sun-19 Mon-14 Mon-15 Mon-16,,22,Sun-17 Sun-18,,22
+USDTRY,2026-12-14,2026-12-11,duka,23,Sun-17,,22,Sun-17 Sun-18,,22
+USDTWD,2026-12-14,2026-12-11,yahoo,0,Sun-17 Sun-18 Sun-19 Sun-20 Sun-21 Sun-22 Sun-23 Mon-00 Mon-01 Mon-02 Mon-03 Mon-04 Mon-05 Mon-06 Mon-07 Mon-08 Mon-09 Mon-10 Mon-11 Mon-12 Mon-13 Mon-14 Mon-15 Mon-16,,22,Sun-17 Sun-18,,22

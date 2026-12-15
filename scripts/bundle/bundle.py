@@ -67,6 +67,9 @@ READ_LIST = [
     ("Macro sleeve (durable book)", "Claude task", "Sun 19:31", f"Drive macro_sleeve_current in {DRIVE}", None),
     ("Deep dive (one argued setup on the week's biggest event)", "Claude task", "Mon and Thu 16:37",
      f"Drive deep_dive_<date> in {DRIVE}; latest inline in section 3", "deep_dives/*/deep_dive_*.md"),
+    ("Codex C04 analogs (setups with out-of-sample hit rates; read in full)", "Codex C04, weekly", "weekly",
+     "Drive Doc analogs_latest (id 1M6IpOBCJZ4YJg3z8aShM46HvsARZb97kqdSrHlE6EUI); synthesis inline in section 3",
+     "analogs_c04/phase*/synthesis.md"),
     ("Sell-side 2027 consensus (reference)", "Claude, 11 Dec", "static", f"Drive sell_side_2027_consensus in {DRIVE}", None),
     ("Dashboard tabs: Trend, Technicals, Vol, Hybrid, correlation shifts, Laggards, Countries", "GitHub jobs",
      "05:10-06:45", "section 2 of this file (public data branches)", None),
@@ -105,6 +108,11 @@ def mtime_sgt(path):
 def get(path, timeout=60):
     with urllib.request.urlopen(urllib.request.Request(RAW + path, headers=UA), timeout=timeout) as r:
         return json.loads(r.read())
+
+
+def get_text(path, timeout=60):
+    with urllib.request.urlopen(urllib.request.Request(RAW + path, headers=UA), timeout=timeout) as r:
+        return r.read().decode("utf-8", "replace")
 
 
 def expected_day(today):
@@ -156,7 +164,7 @@ def read_list(root, now):
             if p:
                 t = mtime_sgt(p)
                 age = (now - t).total_seconds() / 3600
-                seen = f"{t:%a %d %b %H:%M}" + (" (OLDER THAN 26 H)" if age > 26 and "Sun" not in lands and "Thu" not in lands else "")
+                seen = f"{t:%a %d %b %H:%M}" + (" (OLDER THAN 26 H)" if age > 26 and not any(w in lands for w in ("Sun", "Thu", "weekly")) else "")
             else:
                 seen = "not found"
         out.append(" | ".join((name, writer, lands, where, seen)))
@@ -283,6 +291,37 @@ def laggards(today):
     return out
 
 
+def ta_summary(today):
+    """C05 E1 digest from the Trend labels job, inlined whole (~11 KB) because Gemini cannot read GitHub branches.
+    Freshness is recomputed here from each asset's own bar date against today's bundle, never from the file's build
+    stamp or its frozen "/lag" column (Codex P1, PR #530): a daytime build reused the next morning must read as stale."""
+    txt = get_text("trend-data/ta_summary.txt").rstrip()
+    lines, out_lines, stale, newest = txt.splitlines(), [], [], None
+    in_assets = False
+    for ln in lines:
+        if ln.startswith("Asset "):
+            in_assets = True
+            out_lines.append(ln + " | bundle-time state")
+            continue
+        m = re.match(r"^(\S+) (\d{6})/\d+[~*]* ", ln) if in_assets else None
+        if in_assets and re.match(r"^\S+ \. unavailable", ln):
+            stale.append(ln.split()[0])
+        if m:
+            d = dt.date(2000 + int(m.group(2)[:2]), int(m.group(2)[2:4]), int(m.group(2)[4:]))
+            newest = d if newest is None or d > newest else newest
+            st = fresh(d.isoformat(), today)
+            if st != "current":
+                stale.append(m.group(1))
+                ln += f" | {st}"
+        out_lines.append(ln)
+    head = (f"### 2h TA SUMMARY (Technicals + Trend state per asset, C05) newest bar {newest} "
+            f"({fresh(newest.isoformat(), today) if newest else 'STALE (no asset rows)'}) · {len(stale)} assets stale at "
+            f"bundle time{': ' + ', '.join(stale[:40]) if stale else ''}. The '/lag' column was computed when the file was "
+            "built; the last column is today's state. Descriptive context only, A58/C01 found no stand-alone edge. "
+            "What changed first (those dates are the bars they happened on), then one line per asset.")
+    return [head, "\n".join(out_lines)]
+
+
 def deskpack():
     path = os.path.join(HERE, "..", "deskpack", "deskpack.py")
     spec = importlib.util.spec_from_file_location("deskpack", path)
@@ -299,11 +338,15 @@ def deskpack():
             skip = True
             lines.append("2 VOL: see section 2c of this bundle (same readings, each with its own observation date)")
             continue
-        if skip and ln[:2] in ("3 ", "4 ", "R "):
+        if ln.startswith("T TA SUMMARY"):  # printed whole as section 2h of this bundle
+            skip = True
+            lines.append("T TA SUMMARY: see section 2h of this bundle (the whole file, not only the changes)")
+            continue
+        if skip and ln[:2] in ("3 ", "4 ", "A ", "R "):
             skip = False
         if not skip:
             lines.append(ln)
-    return ["### 2g DESK PACK (Countries releases and extremes, Astra base-rate index)"] + lines
+    return ["### 2g DESK PACK (Countries releases and extremes, alt data (section A), Astra base-rate index)"] + lines
 
 
 # ---------- section 3 ----------
@@ -345,7 +388,7 @@ def build(root, now):
     today = now.date()
     status = {}
     out += ["", "## 2 DASHBOARD TABS (public data branches; Gemini cannot reach them directly)"]
-    for fn in (trend, technicals, vol, hybrid, laggards):
+    for fn in (trend, technicals, vol, hybrid, laggards, ta_summary):
         lines, st = run_section(fn, today)
         status[fn.__name__] = st
         out += lines + [""]
@@ -362,7 +405,8 @@ def build(root, now):
                                 ("codex/findings_log.md", "3g CODEX RESEARCH: VERIFIED FINDINGS LOG", 24 * 60),
                                 ("codex/daily/latest.json", "3h CODEX DAILY SCAN (each item has n, caveat and as_of)", 30),
                                 ("codex/c03/upcoming.json", "3i REACTION TABLE: UPCOMING RELEASES (C03)", 24 * 8),
-                                ("codex/c03/reaction_table.csv", "3j REACTION TABLE: HOW FAR MARKETS MOVE ON EACH RELEASE (C03)", 24 * 8)):
+                                ("codex/c03/reaction_table.csv", "3j REACTION TABLE: HOW FAR MARKETS MOVE ON EACH RELEASE (C03)", 24 * 8),
+                                ("analogs_c04/phase*/synthesis.md", "3k CODEX C04 ANALOGS: SYNTHESIS (full Doc: analogs_latest)", 24 * 8)):
         out += inline(root, pattern, title, now, age) + [""]
     failed = [k for k, v in status.items() if v != "ok"]
     out.insert(1, "Section 2 status: " + ("all ok" if not failed else "FAILED " + ", ".join(failed)))

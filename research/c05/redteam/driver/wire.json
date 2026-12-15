@@ -1,0 +1,34 @@
+{
+  "as_of": "2026-12-15T00:21:00.297263+00:00",
+  "both_directions": true,
+  "drivers_built": "2026-12-14T22:10:24+00:00",
+  "field_error": {
+    "actual_pct": 4.991943004739596e-06,
+    "attribution_pct": 4.973293421266581e-06,
+    "implied_pct": 4.991468023574086e-06,
+    "mean_pct": 4.98989648073378e-06,
+    "residual_atr": 4.8975064285694536e-05,
+    "residual_pct": 4.982591496616173e-06,
+    "sigma_pct": 4.882861373900482e-06,
+    "z": 4.979221884404694e-05
+  },
+  "masked_horizons": {
+    "thin_close": 4
+  },
+  "n": 98,
+  "published_horizons": {
+    "1d": 77,
+    "5d": 77
+  },
+  "statuses": {
+    "driver_gap": 1,
+    "insufficient_bars": 3,
+    "missing": 1,
+    "ok": 77,
+    "stale": 14,
+    "thin_close": 2
+  },
+  "tested_sources": {
+    "drivers_live refit": 158
+  }
+}

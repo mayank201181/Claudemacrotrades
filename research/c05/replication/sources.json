@@ -1,0 +1,106 @@
+{
+  "sources": {
+    "BoE / RBA / MOF bp": {
+      "assets": 3,
+      "bars": 180,
+      "missing": 0,
+      "different": 0,
+      "quiet_hours": 0
+    },
+    "Dukascopy hourly": {
+      "assets": 61,
+      "bars": 3660,
+      "missing": 0,
+      "different": 0,
+      "quiet_hours": 0
+    },
+    "ECB / Treasury bp": {
+      "assets": 9,
+      "bars": 540,
+      "missing": 0,
+      "different": 0,
+      "quiet_hours": 0
+    },
+    "Yahoo hourly": {
+      "assets": 14,
+      "bars": 840,
+      "missing": 0,
+      "different": 0,
+      "quiet_hours": 2954
+    },
+    "exchange daily": {
+      "assets": 30,
+      "bars": 1800,
+      "missing": 0,
+      "different": 0,
+      "quiet_hours": 0
+    }
+  },
+  "exceptions": [],
+  "rank_checks": [
+    {
+      "asset": "EURCAD",
+      "frame": "W",
+      "date": "2026-07-10",
+      "exact": 45.19,
+      "oracle": 44.23,
+      "production": 45.19,
+      "tied": 2
+    },
+    {
+      "asset": "US2Y10Y",
+      "frame": "D",
+      "date": "2026-10-23",
+      "exact": 90.2,
+      "oracle": 90.0,
+      "production": 90.2,
+      "tied": 2
+    },
+    {
+      "asset": "US2Y10Y",
+      "frame": "W",
+      "date": "2026-03-20",
+      "exact": 43.27,
+      "oracle": 44.23,
+      "production": 44.23,
+      "tied": 2
+    },
+    {
+      "asset": "US2Y10Y",
+      "frame": "W",
+      "date": "2026-03-27",
+      "exact": 44.23,
+      "oracle": 45.19,
+      "production": 45.19,
+      "tied": 3
+    },
+    {
+      "asset": "US2Y10Y",
+      "frame": "W",
+      "date": "2026-04-17",
+      "exact": 56.73,
+      "oracle": 55.77,
+      "production": 55.77,
+      "tied": 2
+    },
+    {
+      "asset": "US5Y30Y",
+      "frame": "D",
+      "date": "2026-10-30",
+      "exact": 87.4,
+      "oracle": 87.2,
+      "production": 87.2,
+      "tied": 2
+    }
+  ],
+  "sma535_boundary_checks": [
+    {
+      "asset": "US2Y30Y",
+      "frame": "W",
+      "date": "2024-05-17",
+      "exact": 0,
+      "production": 0,
+      "oracle": -1
+    }
+  ]
+}

@@ -13,7 +13,8 @@ same facts and differ only in macro and trading judgment. Step 2 of the input st
   older than the previous weekday; 3 small Claude scans inline (study leads, papers radar, extremes scanner, odds,
   GDELT, latest deep dive, Codex verified findings log `codex/findings_log.md`, Codex daily scan
   `codex/daily/latest.json`, C03 reaction table `codex/c03/upcoming.json` + `codex/c03/reaction_table.csv`
-  (written by the "Move quant research to Codex" thread; project-file copies of research/dNN and research/c03)).
+  (written by the "Move quant research to Codex" thread; project-file copies of research/dNN and research/c03),
+  C04 analogs synthesis `analogs_c04/phase*/synthesis.md` (full Doc analogs_latest, weekly, listed in section 1)).
 - Not inlined (read by Drive title, listed in section 1): market pack, closes, Exa, Bloomberg, inbox, Slack, Asia
   sweep, macro sleeve, every Gemini Doc (GFEED, AI insights, GAID, macro scout, book state) and the email inputs.
 - A failed data-branch section prints its own FAILED line; the file still builds. Test: `python3 -I

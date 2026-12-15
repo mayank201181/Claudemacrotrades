@@ -1,0 +1,15 @@
+asset,source,n,first,last,accepted,rsi_match,sma535_match,sma535_duration,sma50200_match,sma50200_duration
+ASX200,Yahoo cash final hour,1455,2021-03-16,2026-12-14,True,True,True,True,True,True
+CSI300,Yahoo hourly cash quote,729,2023-12-08,2026-12-14,False,False,True,False,True,False
+DAX,Yahoo same-date regular quote,1468,2021-03-15,2026-12-14,False,False,True,True,True,True
+FTXIN9,Yahoo hourly cash quote,3,2024-07-23,2026-09-23,False,,,,,
+HSCEI,Yahoo same-date regular quote,1414,2021-03-16,2026-12-14,True,True,True,True,True,True
+HSI,Yahoo same-date regular quote,1414,2021-03-16,2026-12-14,True,True,True,True,True,True
+HSTECH,Yahoo hourly cash quote,730,2023-12-27,2026-12-14,True,True,True,True,True,True
+N225,Yahoo same-date regular quote,1405,2021-03-16,2026-12-14,True,True,True,True,True,True
+SET,Yahoo hourly cash quote,730,2023-12-06,2026-12-14,False,False,True,True,True,True
+STI,Yahoo same-date regular quote,1445,2021-03-16,2026-12-14,True,True,True,True,True,True
+SX5E,Yahoo same-date regular quote,1449,2021-03-15,2026-12-14,False,False,True,True,True,True
+TAIEX,Yahoo same-date regular quote,1399,2021-03-16,2026-12-14,True,True,True,True,True,True
+XAGUSD,"Dukascopy BID, New York 17:00",748,2023-12-14,2026-12-14,False,False,True,False,True,False
+XAUUSD,"Dukascopy BID, New York 17:00",748,2023-12-14,2026-12-14,False,False,True,False,True,False

@@ -1,0 +1,16 @@
+{
+  "seed": 20261215,
+  "tests": {
+    "series": 128,
+    "wire_rows": 128,
+    "comparisons": 125,
+    "rungs": 866,
+    "momentum_notes": 125,
+    "unavailable": 21,
+    "too_short": 3,
+    "percentile_only": 1
+  },
+  "errors": {},
+  "first": [],
+  "maximum_relative_error": 4.921470775214939e-09
+}

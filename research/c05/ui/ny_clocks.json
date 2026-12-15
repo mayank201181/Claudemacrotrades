@@ -1,0 +1,46 @@
+[
+  {
+    "version": "original",
+    "ny_date": "2026-12-15",
+    "premature": [
+      "EURUSD",
+      "DXY",
+      "WTI",
+      "GOLD_FUT",
+      "VIX",
+      "US2Y10Y",
+      "US10Y",
+      "SPX",
+      "MOVE"
+    ],
+    "missed": []
+  },
+  {
+    "version": "original",
+    "ny_date": "2026-06-16",
+    "premature": [
+      "EURUSD",
+      "DXY",
+      "WTI",
+      "GOLD_FUT",
+      "VIX",
+      "US2Y10Y",
+      "US10Y",
+      "SPX",
+      "MOVE"
+    ],
+    "missed": []
+  },
+  {
+    "version": "candidate",
+    "ny_date": "2026-12-15",
+    "premature": [],
+    "missed": []
+  },
+  {
+    "version": "candidate",
+    "ny_date": "2026-06-16",
+    "premature": [],
+    "missed": []
+  }
+]

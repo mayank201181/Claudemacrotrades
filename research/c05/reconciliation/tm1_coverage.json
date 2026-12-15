@@ -1,0 +1,147 @@
+{
+  "anchor_utc": "2026-12-14T23:47:24+00:00",
+  "distinct_sessions": {
+    "AS51": 66,
+    "AUDJPY": 67,
+    "AUDUSD": 67,
+    "BRENT": 66,
+    "COPPER": 66,
+    "CSI300": 60,
+    "EUR10Y_AAA": 66,
+    "EURJPY": 67,
+    "EURUSD": 67,
+    "GBPUSD": 67,
+    "GOLD": 66,
+    "HSCEI": 64,
+    "HSI": 64,
+    "JGB10Y": 60,
+    "KOSPI": 62,
+    "NATGAS": 66,
+    "NDX": 66,
+    "NIFTY": 61,
+    "NKY": 60,
+    "NZDUSD": 67,
+    "SILVER": 66,
+    "SPX": 66,
+    "SX5E": 66,
+    "TWSE": 61,
+    "USDCAD": 67,
+    "USDCHF": 67,
+    "USDCNH": 67,
+    "USDIDR": 66,
+    "USDINR": 66,
+    "USDJPY": 67,
+    "USDKRW": 67,
+    "USDSGD": 67,
+    "USDTWD": 67,
+    "UST10Y": 64,
+    "UST2Y": 64,
+    "UST30Y": 64,
+    "UST5Y": 64,
+    "WTI": 66
+  },
+  "events_by_kind": {
+    "DATA_STALE": 8,
+    "DATA_SUSPECT": 2,
+    "DON_FLIP": 126,
+    "MA_CROSS": 105,
+    "NEW_52W_HIGH": 12,
+    "NEW_52W_LOW": 14,
+    "STATE_CHANGE": 247,
+    "STRETCH_DN": 51,
+    "STRETCH_END": 85,
+    "STRETCH_UP": 39,
+    "TS_FLIP": 474,
+    "VOL_HIGH": 20,
+    "VOL_JUMP": 60
+  },
+  "from_utc": "2026-09-11T23:47:24+00:00",
+  "maxima": {
+    "barriers": 7.275957614183426e-12,
+    "events": 1.2922996006636822e-13,
+    "forecasts": 5.3290705182007514e-14,
+    "meta": 0.0,
+    "states": 6.430411758628907e-13
+  },
+  "mismatches": 0,
+  "missing_areas": [
+    "SG",
+    "TW"
+  ],
+  "n_assets": 38,
+  "n_checked": 364021,
+  "n_observed": 357345,
+  "n_policy_areas": 12,
+  "n_runs": 67,
+  "policy_coverage": {
+    "AU": {
+      "first": "2026-06-17",
+      "last": "2026-12-03",
+      "n": 122
+    },
+    "CA": {
+      "first": "2026-06-17",
+      "last": "2026-12-08",
+      "n": 125
+    },
+    "CH": {
+      "first": "2026-06-17",
+      "last": "2026-12-10",
+      "n": 127
+    },
+    "CN": {
+      "first": "2026-06-17",
+      "last": "2026-12-10",
+      "n": 177
+    },
+    "GB": {
+      "first": "2026-06-17",
+      "last": "2026-12-09",
+      "n": 125
+    },
+    "ID": {
+      "first": "2026-06-17",
+      "last": "2026-12-09",
+      "n": 124
+    },
+    "IN": {
+      "first": "2026-06-17",
+      "last": "2026-10-19",
+      "n": 85
+    },
+    "JP": {
+      "first": "2026-06-17",
+      "last": "2026-12-10",
+      "n": 127
+    },
+    "KR": {
+      "first": "2026-06-17",
+      "last": "2026-12-07",
+      "n": 118
+    },
+    "NZ": {
+      "first": "2026-06-17",
+      "last": "2026-12-04",
+      "n": 123
+    },
+    "US": {
+      "first": "2026-06-17",
+      "last": "2026-12-10",
+      "n": 177
+    },
+    "XM": {
+      "first": "2026-06-17",
+      "last": "2026-12-10",
+      "n": 177
+    }
+  },
+  "policy_input_sha256": "02a2e5fde51ea160fb8b37ea58b7077d74c17a8e12016211dd2139262a2d9925",
+  "policy_retrieved": "2026-12-15T00:32:24.285788+00:00",
+  "statuses": {
+    "OK": 2536,
+    "STALE": 8,
+    "SUSPECT": 2
+  },
+  "through_utc": "2026-12-14T23:47:24+00:00",
+  "tolerance": 1e-09
+}

@@ -21,6 +21,8 @@ Times are SGT. "Both" = the Fable and Opus Takeaways (every rule in force is sco
 | Hybrid brief, correlation shifts | GitHub workflow `hybrid.yml` (Astra A43-A44) | 05:10 / 06:20 | branch `hybrid-data` | both | R55, R58, R59 (from Sun 6 Dec) |
 | Vol tab | GitHub workflow `vol.yml` (Astra A45), after Hybrid | ~06:30 | branch `vol-data` (`brief.json`) | both | R62 desk pack, section 2 |
 | Technicals | GitHub workflow `technicals.yml` (Astra A49) | 06:15, 18:45 | branch `technicals-data` | both (owner, 14 Dec 2026: read as a daily scanner of what turned) | R86 items 1(7) and 4; R62 freshness |
+| TA summary (C05) | Trend labels job `trendlabels.yml` (writes `ta_summary.json`/`.txt`, `ta_context.json`) | with Trend labels | branch `trend-data` | both via desk pack section T (R62); Gemini editions via the Drive input bundle | what-changed list first; context-only tables, never a signal |
+| Alt data (TSA, EIA fuel demand, claims, NY Fed WEI, Indeed postings) | GitHub job `alt.yml` (`altdata/build.py`) | 06:15 SGT (+22:30, 01:30) | branch `alt-data` (`alt.json`, `alt_summary.txt`) | both via desk pack section A (R62); Gemini editions via the input bundle 2g | comparisons only (YoY, holiday-adjusted, percentiles); descriptive, no tested edge; `docs/altdata.md` |
 | Astra study base rates | `scripts/deskpack/build_reference.py` from `astra_results/VERIFICATION_*.md` (re-run when a new Astra result is verified) | static | `scripts/deskpack/desk_reference.md` on `main` | both | R62 desk pack, section R |
 | Prediction markets | Claude feeder `trig_019jXUYg…` | 06:20 | Drive `predmkt_latest` | both | R12 |
 | MSD brief | Claude task `trig_01RrYqBa…` | 06:30 | email | both | spec 1.11 |
