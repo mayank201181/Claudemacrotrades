@@ -78,7 +78,8 @@ def render(target,output,tapes,dfs,cov,cutoff):
         f'Cutoff {cutoff:%d %B %Y, %H:%M UTC}. Each chart uses the last close shown and **120 sessions** unless unavailable. '
         'The coloured paths continue for 60 sessions. The black path stops at the match date. All moves are close to close. '
         'A positive rate move means higher yields or a steeper 2s10s curve.','',
-        '[Download the offline atlas](atlas.html) · [All matches](analogs_now.csv) · [Counts and ranges](analogs_spread.csv) · '
+        '[Download the offline atlas](atlas.html) · [Rise, reversal and time from the high](swings.md) · '
+        '[All matches](analogs_now.csv) · [Counts and ranges](analogs_spread.csv) · '
         '[Six-market basket](basket_now.md) · [Overnight divergence](divergence_now.md) · [Data starts](coverage.csv) · [Method](method.md)','',
         'The offline file opens in a browser after download. Select the 20, 60, 120, 250 or last-turn window and switch between volatility-scaled distance, '
         'shape and dynamic time warping. A shape correlation and Euclidean distance between standardized shapes give the same ranking. '

@@ -33,11 +33,15 @@ def _payload(records, as_of):
                                             "method", "current_start", "as_of")}
         view.update(w=w, path=series(record['path'], w + 1, w),
                     stale_days=int(num(record.get("stale_days")) or 0), matches=[])
+        if "swings" in record:
+            view['swings']=record['swings']
         for episode in record["matches"]:
             match = {k: str(episode[k]) for k in ("start", "end", "backdrop")}
             match.update({k: num(episode.get(k)) for k in ("distance", "corr", "dd", "run")})
             match.update({k: [num(x) for x in episode[k]] for k in ("moves", "vols")})
             match["path"] = series(episode["path"], w + 61, w)
+            if "swings" in episode:
+                match['swings']=episode['swings']
             view["matches"].append(match)
         views.append(view)
     data = json.dumps({"cut": str(as_of), "paths": paths, "views": views},
@@ -291,6 +295,10 @@ details p{margin-top:8px}
 </section>
 </div>
 </section>
+<details id="swingpanel"><summary>How far did each rise and fall?</summary>
+<div id="swingtext" aria-live="polite"></div>
+<p>Each leg uses its own starting quote. The σ figures use the common denominator of the chart. Age counts closes since the first occurrence of the high or low in the lookback.</p>
+</details>
 <details id="compare"><summary>Compare windows and methods</summary>
 <div id="compare-body">
 <p id="compare-caption"></p>
@@ -299,7 +307,7 @@ details p{margin-top:8px}
 <tbody></tbody></table></div>
 </details>
 <details><summary>How to read this view</summary>
-<p>Each series is rebased at its own endpoint, day 0. The chart scales each path by the daily realised volatility of its matching window. Only the historical paths extend beyond 0. The +60 zoom uses the original session clock.</p>
+<p>Each series is rebased at its own endpoint, day 0. The chart uses the realised volatility of the last 60 daily changes at each endpoint. Only historical paths extend beyond 0. The +60 zoom uses the original session clock.</p>
 <p>The rows give cumulative moves after each historical close. Switch between native units and horizon volatility units. The counts show rises, unchanged closes and falls across all matches. A rise in a yield means a higher yield. A rise in 2s10s means steepening.</p>
 <p>All windows use observed sessions. “Turn” starts at the latest qualifying major pivot. When a view is unavailable, its window is disabled. Basket components share the same historical dates and distance ranking.</p>
 <p>These paths describe individual historical episodes. Small groups can disagree sharply. Recession labels use historical dating. For source coverage, clocks and exact matching rules see the accompanying research files.</p>
@@ -424,6 +432,7 @@ function change(asset,w,m,rank=-1,zoom=false){
  $("quote").textContent=view.unit;
  $("quote").setAttribute("aria-label",view.unit==="bp"?"Basis points":"Percentage moves");
  $("tables").hidden=!view.matches.length;
+ $("swingpanel").hidden=!view.matches.length;
  $("zoom").hidden=!view.matches.length;
  $("empty").hidden=view.matches.length>0;
  $("empty").textContent="No distinct historical episodes satisfy the history and spacing rules for this window.";
@@ -522,6 +531,17 @@ function paintTable(){
  const note=el("p","",ep.backdrop);
  const range=el("p","detail","60-session drawdown "+quote(ep.dd)+" · run-up "+quote(ep.run));
  info.append(h,score,note,range);
+ const targetBox=$("swingtext");
+ targetBox.replaceChildren();$("swingpanel").hidden=!ep.swings;
+ if(ep.swings){
+  for(const [label,s] of [["Current · "+day(view.as_of),view],["Match "+(i+1)+" · "+day(ep.end),ep]]){
+   targetBox.append(el("h3","",label));
+   for(let k=0;k<2;k++){
+    const [d,age,to,after,up,down]=s.swings[k],kind=k?"low":"high";
+    targetBox.append(el("p","",quote(to)+" into the "+kind+" on "+day(d)+", then "+quote(after)+" in "+age+" observations. Chart moves "+signed(up)+"σ and "+signed(down)+"σ."));
+   }
+  }
+ }
 }
 function legend(){
  const box=$("legend");box.replaceChildren();

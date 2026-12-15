@@ -18,6 +18,11 @@ def table(frame,path,precision='%.10g'):
 
 def load_coverage(target):
     parts=[pd.read_csv(target/('coverage_'+key+'.csv')) for key in ('cash','fx','rates')]
+    fx=parts[1]
+    fx['bar_type']='24 hourly observations to 17:00 New York'
+    fx['unit']='quote'
+    fx['last_available_utc']=[pd.read_csv(target/'bars'/f'{a.asset}.csv',usecols=['cut_utc']).cut_utc.iat[-1]
+                              if a.n else '' for a in fx.itertuples()]
     out=pd.concat(parts,ignore_index=True)
     out['stale_days']=(pd.to_datetime(out.expected)-pd.to_datetime(out['last'])).dt.days.clip(lower=0)
     assert out.asset.is_unique

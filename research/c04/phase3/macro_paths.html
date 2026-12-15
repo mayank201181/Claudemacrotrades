@@ -117,8 +117,11 @@ function plot(){
  for(let t of ticks){line(left,Y(t),right,Y(t),t===0?'#889dab':'#cedbe1',t===0?1.2:.7);g.fillText(t.toFixed(digits).replace('-','−'),left-7,Y(t))}
  g.setLineDash([4,4]);line(X(0),top,X(0),bottom,'#657e89');g.setLineDash([]);
  g.textAlign='center';
- const keyticks=[l0,0,l1,l0/2,l1/2,l0*.75,l1*.75,l0*.25,l1*.25],occupied=[];
- for(let t of keyticks){
+ const sessions=preview.clock.toLowerCase().includes('session');
+ const extra=sessions?[5,10,20,30,60,-5,-20,-60,-120,-250].filter(t=>t>l0&&t<l1):[];
+ const keyticks=[l0,0,l1,...extra,l0/2,l1/2,l0*.75,l1*.75,l0*.25,l1*.25],occupied=[];
+ for(let raw of keyticks){
+  const t=sessions?Math.round(raw):raw;
   const s=(t>0?'+':'')+String(Math.round(t*100)/100).replace('-','−');
   const x=Math.min(b.width-g.measureText(s).width/2-1,Math.max(16,X(t)));
   if(occupied.some(x1=>Math.abs(x-x1)<Math.max(41,g.measureText(s).width+11)))continue;

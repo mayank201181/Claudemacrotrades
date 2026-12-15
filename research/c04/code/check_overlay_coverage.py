@@ -88,7 +88,7 @@ class Audit:
                            0 < z < len(x) and x[z] == 0 and (z < len(x)-1 if i else z == len(x)-1)
                            and all(u < v for u, v in zip(x, x[1:]))
                            and all(y[t] is not None for t in (0,z,-1)))
-                if file.name != "capex_facts.html":
+                if file.name != "capex_facts.html" and not (file.name=="brief.html" and p["origin"].startswith("../phase4/capex_facts.html#")):
                     aligned &= (y[z] == 0)
                 self.check("Event alignment and complete date ranges", aligned, f"{desc} / {i}")
                 if not aligned:
@@ -133,6 +133,26 @@ class Audit:
                     self.check("Daily historical ordinates", same(move,h["moves"][k]) and
                                same(path[w+t],move/float(r["daily_vol"]),.00006), (*key,rank,t))
         self.check("Daily map covers every selected row", expected == found, (len(expected),len(found)))
+        if (folder/"swings.csv.gz").is_file():
+            mapped=set()
+            for r in rows(folder/"swings.csv.gz"):
+                key=r["asset"],r["window"],r["method"]
+                rank=int(r["rank"])
+                ref=index[key]
+                v=ref["matches"][rank-1] if rank else ref
+                tag=(*key,rank)
+                assert tag not in mapped
+                mapped.add(tag)
+                for j,name in enumerate(("high","low")):
+                    actual=v["swings"][j]
+                    desired=[float(r[k+name+s]) for s in ("","_chart") for k in ("to_","from_")]
+                    ok=actual[0]==r[name+"_date"] and actual[1]==int(r["since_"+name])
+                    ok &= np.allclose(actual[2:],desired,rtol=1.e-6,atol=1.e-8)
+                    k=ref['w']-actual[1]
+                    y=b['paths'][v['path']]
+                    ok &= same([y[k]-y[0],-y[k]],desired[-2:],.00011)
+                    self.check("Swing panels reproduce each labelled leg",ok,(tag,name))
+            self.check("All daily and common paths have two swings",mapped==expected|{(*k,0) for k in index},len(mapped))
         self.outputs["Core dated histories"] = len(found)
         file = folder/"divergence_paths.html"
         b = model(file)
@@ -317,6 +337,8 @@ class Audit:
             "phase5/companions_charts.csv": "companions",
             "phase5/diagnostic_charts.csv": "diagnostic_paths",
         }
+        if (self.root/"phase5/brief_index.csv").is_file():
+            pairs["phase5/brief_index.csv"]="brief"
         for name, book in pairs.items():
             seen = set()
             for row in rows(self.root/name):
@@ -524,6 +546,8 @@ class Audit:
             params = {k:v[0] for k,v in parse_qs(uri.fragment).items()}
             key = tuple(params.get(k,d) for k,d in (("asset","SPX"),("window","120"),("method","vol")))
             rank = int(params.get("rank",1))-1
+            if key in targets and not targets[key]["matches"] and "rank" not in params and not source_date:
+                return True
             return (key in targets and 0 <= rank < len(targets[key]["matches"]) and
                     (not source_date or targets[key]["matches"][rank]["end"]==source_date))
         if dest.name.startswith("paths_"):
@@ -598,6 +622,77 @@ class Audit:
                 good = w >= 720 and h >= 800 and np.count_nonzero(arr < 195) > 80
             self.check("Readable, nonempty PNG",good,path.name)
 
+    def phone(self):
+        """Check every translated line and forward table against its source book."""
+        pages=self.books.get("brief.html")
+        if pages is None:
+            return
+        core=model(self.root/"phase1/atlas.html")
+        original={(v['asset'],str(v['window']),v['method']):v for v in core['views']}
+        end={}
+        for f,pre in [('analogs_now',''),('basket_now','BASKET · ')]:
+            for r in rows(self.root/("phase1/"+f+".csv")):
+                end[(pre+r['asset'],r['window'],r['method']),int(r['rank'])]=r['expiry_60']
+        d=model(self.root/"phase1/divergence_paths.html")
+        over={(t['asset'],t['match']):t for v in [*d["views"],d["latest"].get("futures",{"traces":[]})]
+              if v.get("clock","futures")=="futures" for t in v["traces"]}
+        events=model(self.root/"phase4/event_paths.html")
+        ev={v['id']:v for v in events["views"]}
+        cases={r["match"]:r for r in rows(self.root/"phase5/case_dates.csv")}
+        seen=Counter()
+        h=json.loads((self.root/"phase5/clock.json").read_text())["sessions"]
+        macro={(r["chart"],int(r["slot"])):r for r in rows(self.root/"phase3/outcomes.csv")}
+        for key,p in pages.items():
+            path,frag=p["origin"].split("#")
+            name=Path(path).name
+            for j,line in enumerate(p["lines"]):
+                dates=tuple(line[t] for t in ('start','end','through'))
+                x,y=line["x"],line["y"]
+                if name=="atlas.html":
+                    opts=parse_qs(frag)
+                    idx=tuple(opts[k][0] for k in ("asset","window","method"))
+                    v=original[idx]
+                    base=v["matches"][j-1] if j else v
+                    bounds=((base["start"],base["end"],end[idx,j]) if j else
+                            (base["current_start"],base["as_of"],base["as_of"]))
+                    ok=(dates==bounds and y==core['paths'][base["path"]] and
+                        (not j or line["moves"]==base["moves"]))
+                    if "swings" in base:
+                        ok &= p["swings"][j]==base["swings"]
+                elif name=="divergence_paths.html":
+                    b=over[key.split("-")[-1],line["end"]]
+                    pts=[t for t in b["points"] if t[3] is not None]
+                    ok=(dates==(b['start'],b['match'],b['end']) and y==[t[3] for t in pts] and
+                        same(x,[t[1]/MONTH for t in pts]))
+                elif name=="event_paths.html":
+                    v=ev[frag]
+                    b=v["past"][j-1] if j else v["current"]
+                    offsets,levels=events["traces"][b["key"]]
+                    z=b["i"]
+                    dr=np.array(levels[:b['j']+1])
+                    forward=(100*((100+dr)/(100+dr[z])-1) if v["unit"]=='%' else dr-dr[z])
+                    ok=(dates==(b['start'],b['match'],b['last']) and same(y,forward)
+                        and same(x,[(t-offsets[z])/MONTH for t in offsets[:b['j']+1]]) and
+                        (not j or same([y[z+k] for k in (5,10,20,30,60)],b['moves'],.001)))
+                else:
+                    source=self.books[name][frag]
+                    expected=source['lines'][j]
+                    ok=all(line[t]==expected[t] for t in ("label","start","end","through","x","y","zero"))
+                    ok &= len(p["lines"])==len(source["lines"]) and p["clock"]==source["clock"] and p["unit"]==source["unit"]
+                    if j and name in ("case_paths.html","macro_paths.html"):
+                        if name=="case_paths.html":
+                            r=cases[line["end"]]
+                            if key.startswith("All-"):
+                                seen[line["end"]]+=1
+                            keys=['next_1','next_5']+(['next_20'] if h>20 else [])+['final','min_pct']
+                        else:
+                            r=macro[frag,j]
+                            keys=['next_1m','next_3m','next_6m','min_6m']
+                        ok &= same(line["data"],[float(r[k]) for k in keys])
+                self.check("Phone edition reproduces dates, clocks, values and outcomes",ok,(key,j))
+        self.check("Phone date picker covers the complete main sample once",
+                   seen==Counter(cases.keys()),(len(cases),len(seen)))
+
     def run(self):
         folder = self.root/"phase1"
         self.core(folder)
@@ -611,6 +706,7 @@ class Audit:
                 raise ValueError(f"No checker for {path.name}")
             self.fixed(path,data)
         self.maps()
+        self.phone()
         self.companions()
         self.links()
         self.pictures()

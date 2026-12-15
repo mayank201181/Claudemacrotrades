@@ -37,7 +37,7 @@ Prose numbers in daily_evidence,PASS,24 checks.
 Markdown tables in daily_evidence,PASS,152 checks.
 "Actual seasonal clocks, endpoints and returns",PASS,60 checks.
 Markdown tables in desk_balance,PASS,36 checks.
-Prose numbers in synthesis,PASS,158 checks.
+Prose numbers in synthesis,PASS,174 checks.
 Daily horizon labels sorted by actual session,PASS,1 checks.
 Markdown tables in synthesis,PASS,52 checks.
 Selected illustrative contrast on first page,PASS,1 checks. The same-year pair is deliberately selected on opposite outcomes.
@@ -47,19 +47,21 @@ Contrast mentions the stronger episode's actual trough,PASS,1 checks.
 Prose numbers in desk_balance,PASS,21 checks.
 Dated desk branch quotes,PASS,16 checks.
 Desk publication and reference bounds,PASS,16 checks.
-Dollar residual uses same spot endpoints,PASS,1 checks.
+Paired crowding needs two dated observations,PASS,1 checks.
+Dollar clocks and independent yield residual,PASS,2 checks.
+No missing-value tokens in reports,PASS,1 checks.
 One-sided middle-half descriptions,PASS,9 checks.
 Tenor references and native clock,PASS,3 checks.
 Macro feature weights reproduce distance shares,PASS,1 checks. 2 of 2 valuation inputs lack a real-time publication stamp. Reference months cannot establish vintage availability.
 Historical operating cash ratio,PASS,1 checks.
 Operating cash and capex ratio attribution,PASS,1 checks. 2 of 2 telecom clocks precede the fiscal year-end of the quoted issuer. Retrospective comparison.
-Telecom marker and price-stage direction,PASS,2 checks.
+Telecom marker and price-stage continuation,PASS,2 checks.
 Tariff event dates cross-linked to session windows,PASS,"1 checks. Disjoint continuations among 5 tariff matches, 3 at 60 sessions and 4 at 31."
 Companion rows matched to SPX cases,PASS,45 checks.
 Missing companion closes stay out,PASS,45 checks.
 Individual companion close dates and return units,PASS,"1,488 checks."
 Rebuilt local terminal counts and medians,PASS,225 checks.
 Companion chart routing and counts,PASS,45 checks.
-Internal markdown links and images,PASS,375 checks.
+Internal markdown links and images,PASS,377 checks.
 Every referenced chart key resolves,PASS,321 checks.
 External links match source register,PASS,29 checks. Attribution and URL matching only. No claim of current remote availability.

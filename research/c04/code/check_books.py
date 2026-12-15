@@ -29,9 +29,12 @@ def verify(f,br,pictures=None):
     result=page.evaluate("""()=>{let failed=[],total=0;
       function check(){
         const q=preview.lines;
+        const native=preview.levels||preview.precision!==undefined;
+        const snapshot=preview.snapshot===true;
         if(q.length<2||q.length>6||q[0].through!==q[0].end||
-           q.some(x=>x.start>=x.end||!x.y.length||x.y[x.zero]!==0)||q.slice(1).some(
-           x=>x.through<=x.end)||document.body.scrollWidth>376||
+           q.some(x=>x.start>=x.end||!x.y.length||!Number.isFinite(x.y[x.zero])||
+           x.x[x.zero]!==0||(!native&&!snapshot&&x.y[x.zero]!==0))||q.slice(1).some(
+           x=>snapshot ? x.through!==x.end : x.through<=x.end)||document.body.scrollWidth>376||
            [...document.querySelectorAll('#legend button')].some(
            x=>!x.textContent.includes('–')||x.scrollWidth>x.clientWidth+1))failed.push(preview.key);
         total++
@@ -55,6 +58,7 @@ def verify(f,br,pictures=None):
       }
       return {total,failed}}""")
     assert not result['failed'],(f,result['failed'][:12])
+    page.select_option('#asset', index=0)
     page.click('#zoom')
     page.click('#legend button:nth-child(2)')
     page.click('#next')

@@ -39,7 +39,7 @@ SBC and BellSouth formed Cingular during 2000. Level 3 reports cash from continu
 
 ## Stage comparisons
 
-The stage describes a shared feature of the expansions. Each chart uses a separate dated marker, sometimes a peak recognized only with hindsight. A later fiscal result supplies context and was unavailable at the earlier marker. GM and RCA share one price window. Differences in GDP coverage, valuation dates and constituent selection preclude a single numerical ranking.
+The stage describes a shared feature of the expansions. Each chart uses a separate dated marker, sometimes a peak recognized only with hindsight. A later fiscal result supplies context and was unavailable at the earlier marker. The full-year SBC cash ratio postdates the 2000-03 telecom milestone. GM and RCA share one price window. Differences in GDP coverage, valuation dates and constituent selection preclude a single numerical ranking.
 
 ### US telecoms and dotcom · 1999–2000 incumbent network expansion
 
@@ -88,7 +88,7 @@ Large infrastructure budgets coexisted with very different results at users and 
 
 - **Spending and financing.** Electric light and power gross spending was 0.669% of GDP in 1929 and 0.834% in 1930. New bonds accounted for 38.6% and new stocks 36.4% of power-company funds across 1928–37, including the slump.
 - **Pricing and earnings.** 1929 highs were 44.9× annual EPS at GE and 16.9× at GM. GM rose about 7% in the week of 5 March 1928. Annual common EPS fell from USD 6.14 in 1928 to 5.49 in 1929.
-- **Concentration.** Dow peaked in August 1929 and Cowles in September. Equal-weight NYSE peaked in February.
+- **Concentration.** Month-end indices. Dow peaked in August 1929 and Cowles in September. Equal-weight NYSE peaked in February.
 - **Limit.** Electric utility capex and GM earnings cover different businesses. The weekly price and annual profit observations show sequence only. The index peaks do not establish GM’s contribution.
 
 [1928-03-05 · Start of GM acceleration week](boom_paths.md#US_POWER_AUTO) · [EL7](https://www.rose-hulman.edu/%7Ebremmer/EMGT/paper/white.pdf) [EL3](https://gwern.net/doc/economics/automation/1983-devine.pdf) [EL1](https://www.nber.org/system/files/chapters/c1498/c1498.pdf) [GDP](https://fred.stlouisfed.org/data/GDPA) [EL9](https://www.nber.org/system/files/chapters/c1496/c1496.pdf) [EL6](https://fraser.stlouisfed.org/files/docs/meltzer/sirsto75.pdf) [EL5](https://dn721901.ca.archive.org/0/items/general-motors-annual-reports/gm1929.pdf) [Breadth](https://www.nber.org/system/files/working_papers/w12138/w12138.pdf)
@@ -101,7 +101,7 @@ Growth in sales and profits can diverge within a technology cycle. Meta sales ro
 
 - **Spending and financing.** Comparable sector capex missing. Household adoption rose from 16% in 1926 to 45.8% in 1930. Consumers financed about 70% of 1928 sets through deferred payments. Preferred dividends absorbed 94.2% of RCA’s 1930 net income.
 - **Pricing and earnings.** RCA’s 1929 high was 60× eventual full-year EPS. RCA rose about 14% in the week of 5 March 1928. Between 1928 and 1929 reported gross income rose from USD 101.9m to 182.1m while transfers to surplus fell from USD 19.8m to 15.9m.
-- **Concentration.** Dow peaked in August 1929 and Cowles in September. Equal-weight NYSE peaked in February.
+- **Concentration.** Month-end indices. Dow peaked in August 1929 and Cowles in September. Equal-weight NYSE peaked in February.
 - **Limit.** The Victor acquisition changed consolidation. Consumer credit measures purchases of sets. No issuer share of index performance or equivalent operating-profit series.
 
 [1928-03-05 · Start of RCA acceleration week, shared with GM](boom_paths.md#US_RADIO) · [EL7](https://www.rose-hulman.edu/%7Ebremmer/EMGT/paper/white.pdf) [RA1](https://centaur.reading.ac.uk/48682/3/US%20radio%20marketing%20paper%20formtted%20March%202015.pdf) [RA4](https://www.worldradiohistory.com/Archive-Station-Albums/Networks/NBC-Annual-Reports/RCA-Annual-Report-1930.pdf) [EL6](https://fraser.stlouisfed.org/files/docs/meltzer/sirsto75.pdf) [RA2](https://www.worldradiohistory.com/Archive-Station-Albums/Networks/NBC-Annual-Reports/RCA-Annual-Report-1928.pdf) [RA3](https://www.worldradiohistory.com/Archive-Station-Albums/Networks/NBC-Annual-Reports/RCA-Annual-Report-1929.pdf) [Breadth](https://www.nber.org/system/files/working_papers/w12138/w12138.pdf)

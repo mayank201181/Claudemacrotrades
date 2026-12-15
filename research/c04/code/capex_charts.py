@@ -594,7 +594,11 @@ def data(root):
     cs_event = next(d for d in cs_end if d[:4] == telecom[:4])
     c_annual = cisco.pivot(index="period", columns="metric", values="value")
     cash, purchases = SUPPLEMENT["cisco"]
-    cs = {}
+    # TC5 gives a longer series of income statements than the cash flow
+    # statements. Retain the first fiscal year for revenue and profit only.
+    cs = {d: dict(match=cs_event, sales=c_annual.at[d, "Cisco net sales"],
+                  net_income=c_annual.at[d, "Cisco net income"],
+                  reference="TC5", urls=cisco.url.iloc[0]) for d in cs_end}
     for i, d in enumerate(cs_end[1:]):
         sub = cisco[(cisco.period == d) & cisco.metric.str.endswith("/ operating cash flow")]
         links = [cisco.url.iloc[0]]
@@ -606,18 +610,21 @@ def data(root):
                 require((spend, operating) == (purchases[-i-1], cash[-i-1]), "Cisco prior-year filing")
             spend, operating = purchases[-i-1], cash[-i-1]
         require(len(sub) or i < len(cash), "Cisco cash flow missing")
-        cs[d] = dict(match=cs_event, sales=c_annual.at[d, "Cisco net sales"], cash_capex=spend,
-                     net_income=c_annual.at[d, "Cisco net income"], operating_cash=operating,
+        cs[d].update(cash_capex=spend, operating_cash=operating,
                      reference="TC5" + (" + CSCO_K_40200" if i < len(cash) else ""), urls=combine(*links))
     frames["Cisco"] = pd.DataFrame.from_dict(cs, orient="index").sort_index()
-    numeric_case(cisco[cisco.period.isin(cs)], "TC5", frames["Cisco"])
+    numeric_case(cisco, "TC5", frames["Cisco"])
     readme["NVIDIA"] = ("Trailing fiscal year. Purchases combine PP&E and intangible assets. "
                         "Investment by foundry suppliers sits outside NVIDIA.")
-    readme["Cisco"] = ("Fiscal year ending in July. PP&E includes land and buildings acquired under "
-                       "synthetic leases in the final year. The first post-match year includes an inventory charge.")
+    readme["Cisco"] = (f"July fiscal years. Sales and net income begin {cs_end[0]}, cash flows {cs_end[1]}. "
+                       f"The loss in the year to {cs_end[-2]} included an inventory charge. PP&E in the year "
+                       f"to {cs_end[-1]} includes formerly leased land and buildings.")
     for name, f in frames.items():
         require(f.index.is_unique and f.match.nunique() == 1, "Observation dates " + name)
-        require(f[["sales", "cash_capex"]].gt(0).all().all(), "Issuer sign " + name)
+        cash_rows = f.iloc[1:] if name == "Cisco" else f
+        require(f.sales.gt(0).all() and f.net_income.notna().all(), "Income statement " + name)
+        require(cash_rows.cash_capex.gt(0).all() and cash_rows.operating_cash.notna().all(),
+                "Cash statements " + name)
         for key, numerator, denom in (("burden", "cash_capex", "operating_cash"),
                                       ("intensity", "cash_capex", "sales"),
                                       ("cover", "operating_cash", "cash_capex"),
@@ -629,7 +636,6 @@ def data(root):
                 pos = f[denom].where(f[denom].gt(0))
                 f[key] = 100*f[numerator]/pos
         f["residual"] = 100*(f.operating_cash-f.cash_capex)/f.sales
-        f["sales_index"] = 100*f.sales/f.loc[f.match.iloc[0], "sales"]
         if name not in ("NVIDIA", "Cisco"):
             f["deflator"] = [SUPPLEMENT["deflator"][d] for d in f.index]
             for field in ("cash_capex", "sales"):
@@ -719,25 +725,51 @@ def extra_histories(root, frames, notes, paired):
     plan = pd.Timestamp(markers.at["CN_INFRA_plan", "period"])
     cn = int(markers.at[china, "period"][:4])
     require(cn == plan.year + 1, "First complete calendar year after stimulus")
-    for name, key, metric, unit in (
-        ("RCA", "US_RADIO_price", "RCA profit before preferred distributions", "USD m"),
-        ("China Railway", china, "China Railway Group attributable profit", "CNY m"),
+    for name, key, profit, scale, unit in (
+        ("RCA", "US_RADIO_price", "RCA profit before preferred distributions",
+         "RCA gross income, all sources", "USD m"),
+        ("China Railway", china, "China Railway Group attributable profit",
+         "China Railway Group revenue", "CNY m"),
     ):
-        f = annual(metric, unit, key).rename(columns={"observed": "reported_profit"})
+        f = annual(profit, unit, key).rename(columns={"observed": "reported_profit"})
+        amounts = annual(scale, unit, key)
+        # Both figures must come from the same annual source and accounting
+        # period. A new report with different comparatives needs review.
+        require(amounts[["reference", "urls"]].equals(f[["reference", "urls"]]),
+                "Income statement sources or dates differ for " + name)
+        f["reported_scale"] = amounts.observed
+        f["profit_basis"], f["scale_basis"] = profit, scale
         f["match"] = december(markers.at[key, "period"][:4])
-        f["profit_unit"] = unit
+        f["profit_unit"], f["scale_unit"] = unit, unit
         frames[name] = f
-    notes["RCA"] = ("Match is the year of the share-price acceleration. Profit before preferred distributions, "
-                    "initially transfer to surplus and then reported income or loss. Victor changed the perimeter.")
-    notes["China Railway"] = ("Profit attributable to shareholders, IFRS comparative table in the later filing. "
-                              "First complete year after the stimulus announcement. The group builds infrastructure.")
+    victor = markers.at["US_RADIO_deal", "period"]
+    frames["RCA"].attrs["acquisition"] = victor
+    rca_basis, = evidence.loc[evidence.metric.eq("RCA profit before preferred distributions"), "basis"].unique()
+    china_basis, = evidence.loc[evidence.metric.eq("China Railway Group revenue"), "basis"].unique()
+    years, transfer, _ = rca_basis.partition(" transfer to surplus.")
+    require(transfer and "Subsequent net income or loss." in rca_basis, "RCA accounting basis changed")
+    profit_rule = (f"Profit before preferred distributions uses transfers to surplus for {years}, "
+                   "then reported net income or loss.")
+    frames["RCA"].attrs["profit_rule"] = profit_rule
+    frames["China Railway"].attrs["statement"] = china_basis
+    notes["RCA"] = (f"Gross income from all sources. The Victor acquisition was approved in {victor}. "
+                    f"{profit_rule}")
+    notes["China Railway"] = (f"The contractor’s revenue and profit attributable to shareholders come from "
+                              f"the {china_basis} {cn} was the first complete year "
+                              f"after the stimulus announcement on {plan.date()}.")
     for name in ("NVIDIA", "Cisco", "RCA", "China Railway"):
         f = frames[name]
         if "reported_profit" not in f:
             f["reported_profit"], f["profit_unit"] = f.net_income, "USD m"
-        base = f.at[f.match.iloc[0], "reported_profit"]
-        require(base > 0, name + " match profit")
-        f["profit_index"] = 100 * f.reported_profit / base
+            f["reported_scale"], f["scale_unit"] = f.sales, "USD m"
+            f["profit_basis"] = "GAAP net income"
+            f["scale_basis"] = "Revenue" if name == "NVIDIA" else "Net sales"
+        require(f.reported_scale.gt(0).all(), "Reported amount " + name)
+        for measure in ("scale", "profit"):
+            field = "reported_" + measure
+            base = f.at[f.match.iloc[0], field]
+            require(base > 0, name + " match " + measure)
+            f[measure + "_index"] = 100 * f[field] / base
 
     # Valuation at the statement period end, separate from today's quoted
     # valuation. Share counts and earnings were reported after those dates.
@@ -855,7 +887,7 @@ def observations(frames, notes):
         "processing_quantity_index": (ANNUAL_REAL[1],), "communication_quantity_index": (ANNUAL_REAL[0],),
         "sales_real": ("GDPDEF",), "cash_capex_real": ("GDPDEF",),
     }
-    wide = {"profit_index", "sales_real", "cash_capex_real", "sales_index", "processing_quantity_index",
+    wide = {"profit_index", "sales_real", "cash_capex_real", "scale_index", "processing_quantity_index",
             "communication_quantity_index"}
 
     def center(name, measure):
@@ -866,8 +898,10 @@ def observations(frames, notes):
         return " · ".join(f"{name} {center(name, var):.{decimals}f}%" for name in group)
 
     def add(key, title, metric, group, unit, sub, foot, category):
-        clock = "Months from reporting date" if group != quarterly else "Months from matched quarter-end"
-        lines = [native_curve(label, frames[label], metric, notes[label]) for label in group]
+        clock = "Months from period end" if group != quarterly else "Months from matched quarter-end"
+        visible = [frames[name].iloc[1:] if name == "Cisco" and metric in ("burden", "intensity")
+                   else frames[name] for name in group]
+        lines = [native_curve(name, frame, metric, notes[name]) for name, frame in zip(group, visible)]
         frequency = "Quarterly" if group == quarterly else "Annual"
         detail = (("Four buyers = Amazon, Alphabet, Meta and Microsoft. " if group[0] == "Four buyers" else "")
                   + frequency + " observations. Lines connect reported periods. "
@@ -875,13 +909,13 @@ def observations(frames, notes):
         page = cb.page(key, title, sub, unit, lines[0], lines[1:], clock=clock, foot=foot,
                        description=detail, category=category)
         pages.append(page)
-        for idx, (label, line) in enumerate(zip(group, lines)):
-            frame = frames[label]
+        for idx, (label, line, frame) in enumerate(zip(group, lines, visible)):
             codes = source_codes.get(metric, ())
             for t, (d, r) in enumerate(frame.iterrows()):
                 fields = {k: r[k] for k in MONEY if k in r}
-                if metric == "profit_index":
-                    fields.update(reported_profit=r.reported_profit, profit_unit=r.profit_unit)
+                if metric in ("profit_index", "scale_index"):
+                    fields.update({k: r[k] for k in ("reported_profit", "profit_unit", "profit_basis",
+                                                      "reported_scale", "scale_unit", "scale_basis")})
                 if metric == "report_pe":
                     fields.update({k: r[k] for k in ("report_equity_usd_m", "report_earnings_usd_m",
                                   "share_counts_first", "share_counts_last", "fund_filed") if k in r})
@@ -946,10 +980,11 @@ def observations(frames, notes):
         "Level 3’s long-term debt cash flows include repurchases. It also raised equity. Debt alone "
         "understates its external financing.", l3)
     supply = "Suppliers"
-    add("supplier_sales", "Supplier revenue into the match", "sales_index", suppliers,
-        "Nominal sales • match = 100", "NVIDIA’s trailing fiscal years against Cisco’s July fiscal years.",
-        "Each series uses its own dollar sales at the match. Reporting dates differ. The axis counts fiscal "
-        "years in twelve-month steps.", supply)
+    issuers = suppliers + ["RCA", "China Railway"]
+    add("supplier_sales", "Revenue and RCA gross income", "scale_index", issuers,
+        "Nominal amount • match = 100", "Annual amounts in each issuer’s currency, rebased at its own period end.",
+        f"RCA reported gross income from all sources. The Victor deal was approved in "
+        f"{frames['RCA'].attrs['acquisition']}. China Railway uses IFRS revenue. NVIDIA and Cisco report US GAAP.", supply)
     add("supplier_spend", "What suppliers spent themselves", "intensity", suppliers, "Capex / sales, %",
         "At the match, " + row_at(suppliers, "intensity") + ".",
         "NVIDIA combines PP&E and intangible purchases. Its foundries invest separately. Cisco reports "
@@ -987,7 +1022,7 @@ def observations(frames, notes):
         "Cash is fungible. Borrowing may fund other uses. Negative readings show net repayments. "
         "Level 3 also issued equity. Cash purchases exclude new noncash leases.", "Corporate funding")
     add("supplier_income", "Profits through the build-out", "profit_index",
-        ["NVIDIA", "Cisco", "RCA", "China Railway"], "Reported profit • match = 100",
+        issuers, "Reported profit • match = 100",
         "Nominal earnings relative to each firm’s match. A crossing below zero marks an annual loss.",
         "RCA uses period profit before preferred distributions. China Railway uses attributable profit. "
         "US suppliers use net income. Accounting and ownership claims differ.", supply)
@@ -1205,9 +1240,9 @@ def narrative(frames, buyers, pages, paired):
         "[Download the offline charts](capex_facts.html) · [Values, dates and public sources](capex_facts.csv) · "
         "[Current filings](ai_spend.md) · [Historical evidence](boom_evidence.csv)",
         "",
-        f"Zero aligns annual reporting periods. For the four buyers it is the trailing year ending **{now}**. "
-        "The full-year comparisons use the historical fiscal years in [capex_comparison.csv](capex_comparison.csv). "
-        "The shaded area contains subsequent observations for the historical series. Filing dates can be later.",
+        f"Zero aligns period ends. For the four buyers it is the trailing year ending **{now}**. "
+        "Each start label marks the first observed period end. The shaded area shows later historical periods. "
+        "Filing dates come later. [Market milestones](boom_paths.md) have separate dates.",
         "",
         figure("burden"),
         "",
@@ -1299,20 +1334,39 @@ def narrative(frames, buyers, pages, paired):
         "",
         figure("supplier_spend"),
         "",
-        "### Where profits went next",
+        "### Did profit keep pace with sales?",
         "",
-        f"RCA’s match is the year its shares accelerated, {period('RCA').match[:4]}. Profit before "
-        f"preferred distributions fell {abs(change('RCA','reported_profit',1,0)):.1f}% the following year, "
-        "which included the Victor acquisition. China Railway uses the first complete year after "
-        f"the stimulus announcement, {period('China Railway').match[:4]}. Its attributable profit grew "
-        f"{change('China Railway','reported_profit',1,0):.1f}% in the next year and ended "
-        f"{abs(change('China Railway','reported_profit',2,0)):.1f}% below the match a year later. "
-        "Each line scales the issuer’s own nominal profit to 100 at zero. A negative value is a loss. "
-        "The accounting claims differ. China Railway is a contractor, while NVIDIA and Cisco sell equipment.",
+        "In the next reported year all three historical firms showed higher sales or gross income. "
+        "Only China Railway also showed higher profit. Bold dates mark the comparison years. "
+        "The charts set each issuer’s nominal amount to 100 in that year. A negative profit index marks a loss.",
+        "",
+        "| Issuer | Year ended | Revenue or gross income YoY | Profit YoY |",
+        "|---|---|---:|---:|",
+    ])
+    for name in ("NVIDIA", "Cisco", "RCA", "China Railway"):
+        for i in ((0,) if name == "NVIDIA" else (0, 1)):
+            end = period(name, i).name
+            stamp = end if i else f"**{end}**"
+            rows.append(f"| {name} | {stamp} | {signed(change(name,'reported_scale',i,i-1))}% | "
+                        f"{signed(change(name,'reported_profit',i,i-1))}% |")
+    rows.extend([
+        "",
+        f"- **Equipment suppliers.** NVIDIA and Cisco report US GAAP net income. Cisco’s series here start "
+        f"at {frames['Cisco'].index[0]} for earnings and {frames['Cisco'].cash_capex.first_valid_index()} for cash flows. "
+        f"An inventory charge contributed to the loss in the year to {period('Cisco',1).name}.",
+        f"- **RCA.** Zero marks the year its shares accelerated. RCA reported gross income from all sources. "
+        f"The Victor acquisition, approved in {frames['RCA'].attrs['acquisition']}, changed the group. "
+        f"{frames['RCA'].attrs['profit_rule']}",
+        f"- **China Railway.** Zero marks the first full year after the stimulus announcement. "
+        f"Revenue and profit attributable to shareholders come from the contractor’s "
+        f"{frames['China Railway'].attrs['statement']} By {period('China Railway',2).name} profit was "
+        f"{abs(change('China Railway','reported_profit',2,0)):.1f}% below the match.",
+        "",
+        figure("supplier_sales"),
         "",
         figure("supplier_income"),
         "",
-        "### Valuation at the reporting date",
+        "### Valuation at period end",
         "",
         f"The four buyers’ combined equity value grew {change('Buyer basket','report_equity_usd_m'):.1f}% "
         f"over the year to {period('Buyer basket').match}. Reported net income grew "
@@ -1348,13 +1402,13 @@ def narrative(frames, buyers, pages, paired):
         "",
         "## All comparisons",
         "",
-        "| Group | Chart | Observations |",
+        "| Group | Chart | Period ends at zero, current vs historical |",
         "|---|---|---|",
     ])
     for p in pages:
         lines = p["lines"]
-        label = ("Two annual snapshots" if p.get("snapshot") else
-                 f"Through {lines[0]['end']} vs {lines[1]['end']} at zero")
+        earlier = ", ".join(dict.fromkeys(l["end"] for l in lines[1:]))
+        label = f"{lines[0]['end']} vs {earlier}"
         rows.append(f"| {p['category']} | [{p['title']}](capex_charts/{p['key']}.png) | {label} |")
     rows.extend([
         "",

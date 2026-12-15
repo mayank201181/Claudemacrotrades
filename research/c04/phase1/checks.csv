@@ -5,3 +5,4 @@ Separation,PASS,Each match and its full 60-observation continuation end strictly
 Outcomes,PASS,"9,840 leg-horizons checked for dates, native and scaled moves, extrema, drawdown and run-up. Tolerance 1e-9 plus 2e-9 relative for CSV rounding."
 analogs summaries,PASS,"1,608 groups independently checked for n, higher, median and range."
 basket summaries,PASS,"360 groups independently checked for n, higher, median and range."
+Swing timing and amplitudes,PASS,"2,958 complete lookbacks. Both extremes, observation ages, calendar spans and local change scales independently reconciled."

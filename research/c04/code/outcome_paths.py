@@ -290,9 +290,10 @@ def daily_evidence(out,y,sets,df,ledger,era,info,sums):
     else:
         L+=['The last two lookbacks do not both have a loss, or no dual matches clear the availability checks. '
             'No historical crash screen is substituted for an absent comparison.','']
+    extra='+20|' if h>20 else ''
     def heading():
-        return ['|Selection|n|Flat/up, down, worse|+5|+20|End|Low|≤ −5%|',
-                '|---|---:|---:|---:|---:|---:|---:|---:|']
+        return [f'|Selection|n|Flat/up, down, worse|+5|{extra}End|Low|≤ −5%|',
+                '|---|'+'---:|'*(7 if h>20 else 6)]
     def row(c,target=None):
         v=base.loc[c]
         b=c if c in agg.index else c.rsplit('_',1)[0]
@@ -301,7 +302,8 @@ def daily_evidence(out,y,sets,df,ledger,era,info,sums):
             cell=f'[{caption}]({agg.at[b,"first_page"]})'
         else:
             cell=caption
-        return f'|{cell}|{v.n}|{fmt_n(v)}|{pct(v.next_5)}|{pct(v.next_20)}|{pct(v.final)}|{pct(v.min_pct)}|{v.severe_5pct}|'
+        middle=f'{pct(v.next_20)}|' if h>20 else ''
+        return f'|{cell}|{v.n}|{fmt_n(v)}|{pct(v.next_5)}|{middle}{pct(v.final)}|{pct(v.min_pct)}|{v.severe_5pct}|'
     L+=heading()
     for c in select(y):
         L.append(row(c))
@@ -332,14 +334,15 @@ def daily_evidence(out,y,sets,df,ledger,era,info,sums):
         if d.empty:
             continue
         L += [f'### {TITLES[case]}','',f'![{TITLES[case]} comparisons](cases/{case}.png)','',
-            f'|Historical close|Before · 5d|Before · 20d|+5|+20|End|Low|Context|',
-            '|---|---:|---:|---:|---:|---:|---:|---|']
+            f'|Historical close|Before · 5d|Before · 20d|+5|{extra}End|Low|Context|',
+            '|---|'+'---:|'*(6 if h>20 else 5)+'---|']
         for t in d.itertuples():
             text=t.context.replace(' | ',' · ')
             if t.landmark_url:
                 text+=' [source]('+t.landmark_url+')'
+            middle=f'{pct(t.next_20)}|' if h>20 else ''
             L.append(f'|[{t.match}]({t.case_chart})|{pct(t.prior_5)}|{pct(t.prior_20)}|{pct(t.next_5)}|'
-                 f'{pct(t.next_20)}|{pct(t.final)}|{pct(t.min_pct)}|{text}|')
+                 f'{middle}{pct(t.final)}|{pct(t.min_pct)}|{text}|')
         L.append('')
     (out/'daily_evidence.md').write_text('\n'.join(L))
 

@@ -198,7 +198,7 @@ def clocks(q):
                           final=change[-1], min_pct=min(change), min_session=np.argmin(change),
                           max_pct=max(change), max_session=np.argmax(change), max_dd=min(pairwise),
                           run_up=max(pairwise), deep_dip=min(change) <= -sigma, at_5pct=outcome(change[-1],5),
-                          **{"next_"+str(k):change[k] for k in (1,3,5,10,20)})
+                          **{"next_"+str(k):(x.values[i+k]-p[0])*100/p[0] for k in (1,3,5,10,20)})
     for n,r in q.scenes.iterrows():
         q.fields("Every scenario terminal sign and trajectory", r, n, **q.daily[r.session])
     q.sets = {}
@@ -522,13 +522,14 @@ def daily_text(q):
             if base in ("CORE_WEAK", "EXTENDED_WEAK"):
                 continue
             title = "↳ "+{"VIX":"VIX era", "EARLY":"Before VIX", "L20":"Last 20 years"}[suffix]
-        q.grid(doc, title, v.n, triplet(v), pct(v.next_5), pct(v.next_20), pct(v.final), pct(v.min_pct), v.severe_5pct)
+        q.grid(doc, title, v.n, triplet(v), pct(v.next_5), *([pct(v.next_20)] if q.h>20 else []),
+               pct(v.final), pct(v.min_pct), v.severe_5pct)
     for t in q.ledger.itertuples():
         context = t.context.replace(" | "," · ")
         if txt(t.landmark_url):
             context += " [source]("+t.landmark_url+")"
         q.grid(doc, f"[{t.match}]({t.case_chart})", pct(t.prior_5), pct(t.prior_20), pct(t.next_5),
-               pct(t.next_20), pct(t.final), pct(t.min_pct), context)
+               *([pct(t.next_20)] if q.h>20 else []), pct(t.final), pct(t.min_pct), context)
 
 
 def seasonal(q):
@@ -545,15 +546,15 @@ def seasonal(q):
                 v = table.loc[asset,k,name]
                 q.fields("Actual seasonal clocks, endpoints and returns", v, (asset,k,name), n=len(target),
                          up=sum(values>0), median_pct=np.median(values), low_pct=min(values), high_pct=max(values))
-                if name != "next_month":
+                if (q.m and name != "next_month") or (not q.m and name == "next_month"):
                     end = q.clock["first_month_end" if name == "to_month_end" else "through"]
                     caption = "All years" if k=="all" else "5d and 20d losses"
                     q.grid("desk_balance", asset, f"[{caption}]({v.chart})", end, v.n, v.up, pct(v.median_pct),
                            pct(v.low_pct)+" to "+pct(v.high_pct))
-                if k == "both" and asset == "SPX" and q.m:
+                if k == "both" and asset == "SPX" and q.m and max(q.clock['prior_5'],q.clock['prior_20'])<0:
                     q.phrase("synthesis", "actual calendar anniversaries", yn(v.up,v.n), pct(v.median_pct))
     n = sum((y.asset=="SPX") & (y.prior_5_pct <= q.clock["prior_5"]) & (y.prior_20_pct <= q.clock["prior_20"]))
-    if q.m and ("SPX","both","next_month") in table.index:
+    if q.m and ("SPX","both","next_month") in table.index and max(q.clock['prior_5'],q.clock['prior_20'])<0:
         q.phrase("synthesis", "actual calendar anniversaries", f"{n} anniversaries", fmt(q.clock["first_month_end"]))
 
 
@@ -610,7 +611,8 @@ def brief(q):
     for key, title in mapping.items():
         if key in q.sets:
             s = q.counts.loc[key,"All"]
-            q.grid(f,f"[{title}](scenarios.html#{key}-1)",triplet(s),pct(s.next_5),pct(s.next_20),pct(s.final))
+            q.grid(f,f"[{title}](scenarios.html#{key}-1)",triplet(s),pct(s.next_5),
+                   *([pct(s.next_20)] if q.h>20 else []),pct(s.final))
 
 
 def comparison(q):
@@ -669,7 +671,7 @@ def signposts(q):
         return counts, pair
     k = q.primary
     counts, pair = calc(k,"reclaim")
-    q.phrase(f, "Does the bounce", *calc(k,"up",1)[0], *counts, pair, fmt(q.clock["first_five"]))
+    q.phrase(f, "Does the bounce" if k=="BOTH" else "Does price finish", *calc(k,"up",1)[0], *counts, pair, fmt(q.clock["first_five"]))
     q.phrase(f, "Does funding", calc(k,"cp")[1], calc("EXTENDED","cp")[1])
     q.phrase(f, "Does dollar", calc(k,"carry")[1])
     q.phrase(f, "circular reasoning", calc(k,"reclaim",positive=True)[1], calc("EXTENDED","reclaim",positive=True)[1])
@@ -725,19 +727,40 @@ def desk(q):
             q.test("Desk publication and reference bounds", pd.Timestamp(r.commit_utc) <= q.cut
                    and pd.Timestamp(r.observation_date).date() <= q.cut.date(), name)
     n = q.now
+    together=(n.at['tffSPX','reference']==n.at['tffNDX','reference'] and
+              all(n.at[k,'value']>90 and pd.notna(n.at[k,'reference']) for k in ('tffSPX','tffNDX')))
+    q.test("Paired crowding needs two dated observations",("**Crowding." in q.docs[f])==together)
     for tag in ("tffSPX","tffNDX"):
         pos = n.loc[tag]
-        if pos.value > 90:
+        if together:
             q.phrase(f,"Crowding",f"p{pos.value:.1f}",pos.reference)
-        q.phrase("synthesis","Crowd and currency",f"p{pos.value:.1f}",pos.reference)
+        if pd.notna(pos.value) and pd.notna(pos.reference):
+            q.phrase("synthesis","Crowd and currency",f"p{pos.value:.1f}",pos.reference)
     q.phrase(f, "**Dollar.", rounded(n.at["tffDXY","value"],1,False))
-    q.phrase(f, "**Volatility.", rounded(n.at["term","value"]), n.at["term","reference"])
+    if pd.notna(n.at['term','value']) and pd.notna(n.at['term','reference']):
+        q.phrase(f, "**Volatility.", rounded(n.at["term","value"]), n.at["term","reference"])
+    else:
+        q.phrase(f,"**Volatility.","no complete contemporaneous pair")
     q.phrase(f, "**Financing.", rounded(n.at["GZ_SPREAD3","value"],1), rounded(n.at["EBP3","value"],1))
-    q.phrase("synthesis","Crowd and currency",pct(n.at["usd21","value"]),rounded(n.at["usdres","value"]))
-    q.phrase("synthesis","**Stress.",*[k for m,j in [("term",2),("EBP3",1),("SOFR_IORB",1)]
-                                     for k in (rounded(n.at[m,"value"],j),n.at[m,"reference"])])
-    q.test("Dollar residual uses same spot endpoints", np.array_equal(
-        q.tape("DXY").index[[-22,-1]],q.tape("DXY").index.intersection(q.tape("US2Y").index)[[-22,-1]]))
+    for metric,desc,formatter in [('usd21','own 21 sessions',pct),('usdres','21 shared observations',rounded)]:
+        if pd.notna(n.at[metric,'value']) and pd.notna(n.at[metric,'reference']):
+            q.phrase("synthesis","Crowd and currency",desc,formatter(n.at[metric,'value']),n.at[metric,'reference'])
+            spot=q.tape('DXY').loc[:n.at[metric,'reference']]
+            if metric=='usd21':
+                calc=100*(spot.iloc[-1]/spot.iloc[-22]-1)
+            else:
+                joined=pd.concat([spot,q.tape('US2Y')],axis=1,join='inner').dropna().iloc[-142:]
+                ds=joined.iloc[:,0].pct_change().iloc[1:-21]*100
+                dy=joined.iloc[:,1].diff().iloc[1:-21]
+                beta=np.linalg.lstsq(np.c_[np.ones(len(dy)),dy],ds,rcond=None)[0][1]
+                calc=100*(joined.iloc[-1,0]/joined.iloc[-22,0]-1)-beta*(joined.iloc[-1,1]-joined.iloc[-22,1])
+            q.test("Dollar clocks and independent yield residual",abs(calc-n.at[metric,'value'])<1e-7,metric)
+    for m,j in [("term",2),("EBP3",1),("SOFR_IORB",1)]:
+        if pd.notna(n.at[m,'value']) and pd.notna(n.at[m,'reference']):
+            q.phrase("synthesis","**Stress.",rounded(n.at[m,'value'],j),n.at[m,'reference'])
+        else:
+            q.phrase("synthesis","**Stress.","has no current reading")
+    q.test('No missing-value tokens in reports',not any(re.search(r'\b(?:nan|nat|inf)\b',s,re.I) for s in q.docs.values()))
     line = next(l for l in q.docs["synthesis"].splitlines() if "Current resemblance." in l)
     parts = [next((s for s in line.split(". ") if group+" group" in s), "") for group in ("rebound","loss")]
     for m,title in dict(usd21="the dollar’s 21-session move", rvpct="realised vol rank", tffSPX="SPX positioning",
@@ -810,7 +833,23 @@ def families(q):
     )
     for t in local.itertuples():
         q.phrase(f,"**Investment.",fmt(t.match),pct(t.move_3))
-        q.test("Telecom marker and price-stage direction", t.series=="NDX" and t.move_3<0, t.group)
+        # The closest stage may move to a different month during a weekly refresh.
+        # Check the instrument and arithmetic without requiring a particular sign.
+        q.test("Telecom marker and price-stage continuation",
+               t.series=="NDX" and np.isfinite(t.move_3) and t.case_3==outcome(t.move_3,t.monthly_sd*np.sqrt(3)),
+               t.group)
+    selected=read(q.root/"phase3/months.csv")
+    full=set(selected.loc[selected.panel=="FULL","month"])
+    rel=selected[selected.panel=="RELEASE"].sort_values("rank")
+    if len(full)>=2 and len(rel):
+        q.phrase(f,"**Sensitivity to dates.",yn(len(full&set(rel.month)),len(full)),rel.month.iat[0])
+    p=q.scenes[q.scenes.lens=="BOOM"]
+    t=q.scenes[q.scenes.lens=="BOOMPATH"]
+    if len(p)==len(t)==len(set(p.detail)&set(t.detail)) and len(p):
+        q.phrase(f,"**Two clocks for the same booms.", f"same {len(p)} booms")
+        if max(q.clock['prior_5'],q.clock['prior_20'])<0:
+            q.phrase(f,"**Two clocks for the same booms.",*[f"{sum((j.prior_5<0)&(j.prior_20<0))} of {len(j)}"
+                     for j in [p,t]],f"were {sum(p.meets_scaled)} and {sum(t.meets_scaled)}")
     e = read(q.root/"phase4/event_time.csv")
     tariff = e[(e.asset=="SPX") & (e.event=="tariff") & (e.basis=="elapsed_days")].sort_values("end_date")
     interrupted = e[(e.asset=="USH_DOW_D")&(e.basis=="interrupted_days")]

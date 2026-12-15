@@ -17,6 +17,7 @@ from pathlib import Path
 import re
 from tempfile import TemporaryDirectory
 
+import exchange_calendars as xc
 import numpy as np
 import pandas as pd
 
@@ -254,6 +255,13 @@ def periods(q):
     return name, (this+1).strftime("%B")
 
 
+def at_month_end(q):
+    """Compare the actual latest close to the final scheduled US session."""
+    day = pd.Timestamp(q["as_of"])
+    end = day.to_period("M").end_time.normalize()
+    return xc.get_calendar("XNYS").date_to_session(end, direction="previous") == day
+
+
 def write_text(output, datasets, summaries, pages, cutoff):
     records = {(r["asset"], r["group"], r["slice"]): r for r in summaries}
     latest = [live.fields for live, _ in datasets.values()]
@@ -262,11 +270,20 @@ def write_text(output, datasets, summaries, pages, cutoff):
     for q in latest:
         a = q["asset"]
         first, second = periods(q)
-        full = records[a, "all", SEGMENTS[0]]
-        recent = records[a, "recent", SEGMENTS[0]]
-        lines.append(f'- **{a}** rose into {first} in {full["up"]} of {full["n"]} years '
+        complete = at_month_end(q)
+        segment = "next_month" if complete else "to_month_end"
+        full = records[a, "all", segment]
+        recent = records[a, "recent", segment]
+        when = f'rose in {second} alone' if complete else f'rose into {first}'
+        lines.append(f'- **{a}** {when} in {full["up"]} of {full["n"]} years '
                      f'(median {pct(full["median_pct"])}). Over the latest {recent["n"]} years '
                      f'the median was {pct(recent["median_pct"])}.')
+    closed = [q["asset"] for q in latest if at_month_end(q)]
+    if closed:
+        lines += ["", f'**The first month has closed for {" and ".join(closed)}.** '
+                  'Use the middle column below for the next month alone. The other columns start at historical '
+                  'calendar anniversaries, which can precede the last session of their month even when no '
+                  'sessions remain this year.']
     if all(q["prior_5_pct"] < 0 and q["prior_20_pct"] < 0 for q in latest):
         counts = " and ".join(f'{q["n_at_or_below_current_both"]} of {q["n_compared_20"]} {q["asset"]} dates'
                               for q in latest)

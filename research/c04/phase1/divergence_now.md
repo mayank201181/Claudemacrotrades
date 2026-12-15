@@ -43,3 +43,5 @@ Medians cover complete triples. The last number in each group gives the count. W
 All times New York. Overnight uses 18:00 to 09:00. US hours cover 09:00 to 16:00. Both require every aligned hour on all three legs. Daily uses SPX cash close and 17:00 spot FX on common dates. Yahoo supplies ES. Dukascopy’s USA500 CFD is separate. No samples are pooled.
 
 [Full episodes and near misses](divergence_episodes.csv) include the next 1, 5, 10, 20 and 60 common observations. A dash indicates incomplete history, a gap over seven days or a suspected ES roll. The quarterly roll check flags discrepancies above 0.45 percentage point against the CFD. Unadjusted vendor fronts and same-clock CFD comparisons are separate columns. [Source and roll checks](../code/divergence.py).
+
+**Longer ES comparisons.** 0 of 25 qualifying overnight or US-hours windows have a usable 60-observation futures move. The chart stops at the last verifiable observation. The cash index and CFD have different trading clocks and do not fill a missing ES continuation.

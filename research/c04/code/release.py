@@ -100,7 +100,8 @@ def totals(root):
                       desk_items=n("phase5/desk_state.csv"),measures=n("phase5/diagnostic_now.csv"),
                       companion_requests=n("phase5/companions.csv"),
                       companion_paths=int(read(root/"phase5/companions.csv").figure.notna().sum()),
-                      main_cases=n("phase5/case_dates.csv")),
+                      main_cases=n("phase5/case_dates.csv"),
+                      phone_pages=read(root/"phase5/brief_index.csv").chart.nunique()),
     }
 
 
@@ -161,7 +162,8 @@ def study(root,stamp,tot):
        "[Price matches](phase4/boom_paths.md) · [Event clocks](phase4/event_time.md) · [Timing cautions](phase4/event_cautions.md)|",
        f"|Synthesis|{c['daily']} references on {c['distinct']} US equity dates. {c['months']} additional monthly paths. "
        f"{c['desk_items']} public desk entries and {c['measures']} reconstructed measures. "
-       f"{c['companion_paths']:,} of {c['companion_requests']:,} requests have complete companion overlays.|"
+       f"{c['companion_paths']:,} of {c['companion_requests']:,} requests have an observed companion continuation. "
+       f"[Phone edition](phase5/brief.html) with {c['phone_pages']} panels.|"
        "[Daily evidence](phase5/daily_evidence.md) · [Monthly evidence](phase5/monthly_evidence.md) · [Other markets](phase5/companions.md)|","",
        f"The large daily search evaluated {x['width_date_pairs']:,} eligible endpoint and length pairs. The three distance views "
        f"retained {x['retained_paths']:,} references. Neighbouring lengths often select the same dates. Correlation and "
@@ -276,11 +278,16 @@ def compare(first,other):
     return len(a),hashlib.sha256(json.dumps(a,sort_keys=True,separators=(",",":")).encode()).hexdigest()
 
 
-def finish(work,root,stamp,verified,twin=None):
+def finish(work,root,stamp,verified,twin=None,capture_checks=False):
     """Index the release after all tables, chart books and checks have finished."""
     if not __debug__:
         raise RuntimeError("Run with assertions enabled")
     combined,vis=aggregate(root,verified)
+    if capture_checks:
+        if not verified:
+            raise ValueError("Run full verification before the capture checks")
+        import check_capture
+        combined.extend(check_capture.run(work,root))
     if twin:
         count,token=compare(root,twin)
         combined.append(dict(source="code/release.py",check="Two complete builds",status="PASS",
@@ -324,7 +331,11 @@ if __name__=="__main__":
     p.add_argument("--work",type=Path,help="Completed verified capture. Without --work only hashes are checked.")
     p.add_argument("--root",type=Path,default=HERE)
     p.add_argument("--twin",type=Path,help="Another complete build from the same raw responses.")
+    p.add_argument("--capture-checks",action="store_true",
+                   help="Original capture only. Exercise offline source and calendar rollover fixtures.")
     a=p.parse_args()
+    if not a.work and (a.twin or a.capture_checks):
+        p.error("Recomparing builds or initial inputs requires --work")
     if a.work:
         w=a.work.resolve()
         r=a.root.resolve()
@@ -335,5 +346,5 @@ if __name__=="__main__":
         refresh_phases.supporting_files(r)
         source_limits.build(w,r,t)
         overview(w,r,t)
-        finish(w,r,t,True,a.twin)
+        finish(w,r,t,True,a.twin,a.capture_checks)
     verify_public(a.root)

@@ -24,6 +24,8 @@ The cutoff was 2026-12-14T23:53:42+00:00. A positive change is widening, in basi
 
 ## Licensing and local refresh
 
+The full and wide scans write a [local credit book](code/local_credit.py) outside the checkout. Open the private work folder’s `local_credit/overlays.html` to inspect the spread itself in daily volatility units or bp with the dated continuations. These charts use exactly the same selected dates as the public SPX comparisons. The local ledger includes the eligible window and method for each display. The private book is excluded from the public manifest and must stay local.
+
 The ICE Notes limit end-of-day values, returns and index statistics to internal use without prior written approval. The Moody’s Notes also restrict redistribution. Keep source files, derived levels and price paths private. These links identify the providers’ terms.
 
 [The builder](code/credit_source.py) accepts a private raw directory, target directory and UTC cutoff. Use `--fetch` for a new snapshot. Its normal inputs are the Board archive and unmodified [FRED graph downloads](https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLC0A0CM) with the series ID after `id=`. If local publisher CSVs are available, point `C04_STAGED_HISTORY` to a private directory with names `BAMLC0A0CM.csv`, `BAMLH0A0HYM2.csv`, `DBAA.csv`, `DAAA.csv`, `BAA.csv` and `AAA.csv`. The code requires a matching series header and dates.

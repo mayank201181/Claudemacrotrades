@@ -5,6 +5,7 @@ Separation,PASS,Each match and its full 60-observation continuation end strictly
 Outcomes,PASS,"9,840 leg-horizons checked for dates, native and scaled moves, extrema, drawdown and run-up. Tolerance 1e-9 plus 2e-9 relative for CSV rounding.",phase1/checks.csv
 analogs summaries,PASS,"1,608 groups independently checked for n, higher, median and range.",phase1/checks.csv
 basket summaries,PASS,"360 groups independently checked for n, higher, median and range.",phase1/checks.csv
+Swing timing and amplitudes,PASS,"2,958 complete lookbacks. Both extremes, observation ages, calendar spans and local change scales independently reconciled.",phase1/checks.csv
 Source receipts,PASS,"Verified instrument, hour granularity, cutoff and both hashes. ES=F 13,623 hours, ESZ26.CME 3,211 hours, EURUSD 148,869 hours, GBPUSD 149,451 hours, USA500 75,436 hours",phase1/divergence_checks.csv
 Clock availability,PASS,"4 clocks. Dates, usable counts and availability agree.",phase1/divergence_checks.csv
 Daily FX closes,PASS,"5,924 common cash dates. Both spot closes traced to the NY 16:00 hourly bar.",phase1/divergence_checks.csv
@@ -22,6 +23,7 @@ Dated overlay transfer,PASS,"729 historical traces and current overlays. 63,562 
 FX eligibility,PASS,"75 pairs and 56,400 pair-window rows. Both gap limits checked from bounded date intervals.",phase1/fx_continuity_checks.csv
 FX gap flags,PASS,"All 536,524 original selections checked. 25,535 flagged ranks match by date, method, width, rank, both lookbacks and each 5/10/20/60-session crossing.",phase1/fx_continuity_checks.csv
 FX primary hourly clock,PASS,"Verified 14 primary feeds, 7,280 weekday slots and 1,456 Mondays from archived hours. No carried prices.",phase1/fx_continuity_checks.csv
+FX elapsed time on default cards,PASS,"65 dated FX cards and 315 matches. Current and prior weekday counts, calendar days to +20 and +60, and chart links independently verified.",phase1/fx_continuity_checks.csv
 USDKRW Friday templates,PASS,"11 exact Friday templates verified, 4 with no shared dates, 1 with 60-session spacing. Closest flag, dates, correlations and Friday changes checked to 1e-9 relative or 1e-10 absolute tolerance.",phase1/fx_continuity_checks.csv
 USDKRW refresh cases,PASS,"14 isolated calendar fixtures. Holidays, short or empty tapes, new Mondays, spacing capacity and selection unchanged after perturbing only a continuation.",phase1/fx_continuity_checks.csv
 Common cutoff,PASS,2026-12-14T23:53:42+00:00,phase1/wide_checks.csv
@@ -433,7 +435,7 @@ Prose numbers in daily_evidence,PASS,24 checks.,phase5/synthesis_checks.csv
 Markdown tables in daily_evidence,PASS,152 checks.,phase5/synthesis_checks.csv
 "Actual seasonal clocks, endpoints and returns",PASS,60 checks.,phase5/synthesis_checks.csv
 Markdown tables in desk_balance,PASS,36 checks.,phase5/synthesis_checks.csv
-Prose numbers in synthesis,PASS,158 checks.,phase5/synthesis_checks.csv
+Prose numbers in synthesis,PASS,174 checks.,phase5/synthesis_checks.csv
 Daily horizon labels sorted by actual session,PASS,1 checks.,phase5/synthesis_checks.csv
 Markdown tables in synthesis,PASS,52 checks.,phase5/synthesis_checks.csv
 Selected illustrative contrast on first page,PASS,1 checks. The same-year pair is deliberately selected on opposite outcomes.,phase5/synthesis_checks.csv
@@ -443,32 +445,36 @@ Contrast mentions the stronger episode's actual trough,PASS,1 checks.,phase5/syn
 Prose numbers in desk_balance,PASS,21 checks.,phase5/synthesis_checks.csv
 Dated desk branch quotes,PASS,16 checks.,phase5/synthesis_checks.csv
 Desk publication and reference bounds,PASS,16 checks.,phase5/synthesis_checks.csv
-Dollar residual uses same spot endpoints,PASS,1 checks.,phase5/synthesis_checks.csv
+Paired crowding needs two dated observations,PASS,1 checks.,phase5/synthesis_checks.csv
+Dollar clocks and independent yield residual,PASS,2 checks.,phase5/synthesis_checks.csv
+No missing-value tokens in reports,PASS,1 checks.,phase5/synthesis_checks.csv
 One-sided middle-half descriptions,PASS,9 checks.,phase5/synthesis_checks.csv
 Tenor references and native clock,PASS,3 checks.,phase5/synthesis_checks.csv
 Macro feature weights reproduce distance shares,PASS,1 checks. 2 of 2 valuation inputs lack a real-time publication stamp. Reference months cannot establish vintage availability.,phase5/synthesis_checks.csv
 Historical operating cash ratio,PASS,1 checks.,phase5/synthesis_checks.csv
 Operating cash and capex ratio attribution,PASS,1 checks. 2 of 2 telecom clocks precede the fiscal year-end of the quoted issuer. Retrospective comparison.,phase5/synthesis_checks.csv
-Telecom marker and price-stage direction,PASS,2 checks.,phase5/synthesis_checks.csv
+Telecom marker and price-stage continuation,PASS,2 checks.,phase5/synthesis_checks.csv
 Tariff event dates cross-linked to session windows,PASS,"1 checks. Disjoint continuations among 5 tariff matches, 3 at 60 sessions and 4 at 31.",phase5/synthesis_checks.csv
 Companion rows matched to SPX cases,PASS,45 checks.,phase5/synthesis_checks.csv
 Missing companion closes stay out,PASS,45 checks.,phase5/synthesis_checks.csv
 Individual companion close dates and return units,PASS,"1,488 checks.",phase5/synthesis_checks.csv
 Rebuilt local terminal counts and medians,PASS,225 checks.,phase5/synthesis_checks.csv
 Companion chart routing and counts,PASS,45 checks.,phase5/synthesis_checks.csv
-Internal markdown links and images,PASS,375 checks.,phase5/synthesis_checks.csv
+Internal markdown links and images,PASS,377 checks.,phase5/synthesis_checks.csv
 Every referenced chart key resolves,PASS,321 checks.,phase5/synthesis_checks.csv
 External links match source register,PASS,29 checks. Attribution and URL matching only. No claim of current remote availability.,phase5/synthesis_checks.csv
+All daily and common paths have two swings,PASS,1 comparisons.,code/check_overlay_coverage.py
 All divergence episodes covered,PASS,1 comparisons.,code/check_overlay_coverage.py
 All event outcomes covered,PASS,1 comparisons.,code/check_overlay_coverage.py
 All issuer and equipment points cited,PASS,1 comparisons.,code/check_overlay_coverage.py
 All supported menu lengths,PASS,244 comparisons.,code/check_overlay_coverage.py
 Annual country comparison dates,PASS,24 comparisons.,code/check_overlay_coverage.py
 Annual country comparison moves,PASS,72 comparisons.,code/check_overlay_coverage.py
-CSV chart links and fragments,PASS,"124,780 comparisons.",code/check_overlay_coverage.py
+CSV chart links and fragments,PASS,"131,360 comparisons.",code/check_overlay_coverage.py
 CSV dates and legend slots for boom_paths,PASS,543 comparisons.,code/check_overlay_coverage.py
 CSV dates and legend slots for boom_sessions,PASS,201 comparisons.,code/check_overlay_coverage.py
 CSV dates and legend slots for boom_stage,PASS,171 comparisons.,code/check_overlay_coverage.py
+CSV dates and legend slots for brief,PASS,"1,798 comparisons.",code/check_overlay_coverage.py
 CSV dates and legend slots for case_paths,PASS,174 comparisons.,code/check_overlay_coverage.py
 CSV dates and legend slots for companions,PASS,"2,681 comparisons.",code/check_overlay_coverage.py
 CSV dates and legend slots for diagnostic_paths,PASS,"2,774 comparisons.",code/check_overlay_coverage.py
@@ -477,7 +483,7 @@ CSV dates and legend slots for macro_paths,PASS,"2,767 comparisons.",code/check_
 CSV dates and legend slots for macro_signatures,PASS,672 comparisons.,code/check_overlay_coverage.py
 CSV dates and legend slots for scenarios,PASS,"1,180 comparisons.",code/check_overlay_coverage.py
 CSV dates and legend slots for seasonal,PASS,415 comparisons.,code/check_overlay_coverage.py
-Capex observations and native values,PASS,352 comparisons.,code/check_overlay_coverage.py
+Capex observations and native values,PASS,365 comparisons.,code/check_overlay_coverage.py
 Combined cases tied to a scenario occurrence,PASS,972 comparisons.,code/check_overlay_coverage.py
 Companion date links to source SPX path,PASS,249 comparisons.,code/check_overlay_coverage.py
 Companion index snapshots and dates,PASS,"28,560 comparisons.",code/check_overlay_coverage.py
@@ -491,7 +497,7 @@ Dated broad-universe index,PASS,244 comparisons.,code/check_overlay_coverage.py
 Diagnostic paths have dated SPX counterparts,PASS,"2,294 comparisons.",code/check_overlay_coverage.py
 "Divergence dates, rolls and truncated legs",PASS,"1,458 comparisons.",code/check_overlay_coverage.py
 Each available companion has a chart,PASS,"4,760 comparisons.",code/check_overlay_coverage.py
-Event alignment and complete date ranges,PASS,"28,705 comparisons.",code/check_overlay_coverage.py
+Event alignment and complete date ranges,PASS,"30,505 comparisons.",code/check_overlay_coverage.py
 Event clocks reflect observed close offsets,PASS,"12,734 comparisons.",code/check_overlay_coverage.py
 Event dates and move table,PASS,"31,835 comparisons.",code/check_overlay_coverage.py
 Event page legend size,PASS,"1,684 comparisons.",code/check_overlay_coverage.py
@@ -507,6 +513,7 @@ Every historical path tied to ledger in seasonal,PASS,1 comparisons.,code/check_
 Every legend exported for boom_paths,PASS,1 comparisons.,code/check_overlay_coverage.py
 Every legend exported for boom_sessions,PASS,1 comparisons.,code/check_overlay_coverage.py
 Every legend exported for boom_stage,PASS,1 comparisons.,code/check_overlay_coverage.py
+Every legend exported for brief,PASS,1 comparisons.,code/check_overlay_coverage.py
 Every legend exported for case_paths,PASS,1 comparisons.,code/check_overlay_coverage.py
 Every legend exported for companions,PASS,1 comparisons.,code/check_overlay_coverage.py
 Every legend exported for diagnostic_paths,PASS,1 comparisons.,code/check_overlay_coverage.py
@@ -522,32 +529,127 @@ Individual case date in scenario panel,PASS,22 comparisons.,code/check_overlay_c
 Local-market dates and companion lines,PASS,"2,208 comparisons.",code/check_overlay_coverage.py
 Long history dates by frequency,PASS,"14,190 comparisons.",code/check_overlay_coverage.py
 Long history ordinates,PASS,"42,630 comparisons.",code/check_overlay_coverage.py
-Month axis matches both labelled endpoints,PASS,"27,963 comparisons.",code/check_overlay_coverage.py
+Month axis matches both labelled endpoints,PASS,"28,803 comparisons.",code/check_overlay_coverage.py
 Native outcomes and chart heights for boom_paths,PASS,"2,555 comparisons.",code/check_overlay_coverage.py
 Native outcomes and chart heights for boom_sessions,PASS,795 comparisons.,code/check_overlay_coverage.py
 Native outcomes and chart heights for boom_stage,PASS,492 comparisons.,code/check_overlay_coverage.py
 Native outcomes and chart heights for macro_paths,PASS,"6,774 comparisons.",code/check_overlay_coverage.py
 No gap in any plotted wide segment,PASS,249 comparisons.,code/check_overlay_coverage.py
 One outcome leg per plotted wide curve,PASS,249 comparisons.,code/check_overlay_coverage.py
+Phone date picker covers the complete main sample once,PASS,1 comparisons.,code/check_overlay_coverage.py
+"Phone edition reproduces dates, clocks, values and outcomes",PASS,"1,798 comparisons.",code/check_overlay_coverage.py
 "Readable, nonempty PNG",PASS,401 comparisons.,code/check_overlay_coverage.py
-Reference and history on each page,PASS,"4,986 comparisons.",code/check_overlay_coverage.py
-Rendered Markdown files and fragments,PASS,"2,119 comparisons.",code/check_overlay_coverage.py
+Reference and history on each page,PASS,"5,307 comparisons.",code/check_overlay_coverage.py
+Rendered Markdown files and fragments,PASS,"2,260 comparisons.",code/check_overlay_coverage.py
 SPX scenarios with dated post-match paths,PASS,803 comparisons.,code/check_overlay_coverage.py
 Scenario resolves to original source date,PASS,803 comparisons.,code/check_overlay_coverage.py
 Seasonal observations and continuations,PASS,343 comparisons.,code/check_overlay_coverage.py
-Session axes use integer lags,PASS,742 comparisons.,code/check_overlay_coverage.py
+Session axes use integer lags,PASS,"1,702 comparisons.",code/check_overlay_coverage.py
 Source observations match boom_paths,PASS,426 comparisons.,code/check_overlay_coverage.py
 Source observations match boom_sessions,PASS,159 comparisons.,code/check_overlay_coverage.py
 Source observations match boom_stage,PASS,82 comparisons.,code/check_overlay_coverage.py
 Source observations match macro_paths,PASS,"2,258 comparisons.",code/check_overlay_coverage.py
+Swing panels reproduce each labelled leg,PASS,"5,916 comparisons.",code/check_overlay_coverage.py
 Symbols in each menu,PASS,4 comparisons.,code/check_overlay_coverage.py
 Tenor context current span,PASS,6 comparisons.,code/check_overlay_coverage.py
 Three legs in divergence,PASS,243 comparisons.,code/check_overlay_coverage.py
-Unique page identifiers,PASS,13 comparisons.,code/check_overlay_coverage.py
+Unique page identifiers,PASS,14 comparisons.,code/check_overlay_coverage.py
 Wide daily volatility ordinates,PASS,"415,876 comparisons.",code/check_overlay_coverage.py
 Wide dates and restricted SPX clocks,PASS,249 comparisons.,code/check_overlay_coverage.py
 Wide follow-through dates,PASS,249 comparisons.,code/check_overlay_coverage.py
 Wide index covers all searchable symbols,PASS,1 comparisons.,code/check_overlay_coverage.py
-Rendered file hashes,PASS,54 public artifacts.,phase1/manifest.json
+Rendered file hashes,PASS,61 public artifacts.,phase1/manifest.json
 Rendered file hashes,PASS,235 public artifacts.,phase1/wide/manifest.json
-Two complete builds,PASS,599 identical files across five phase folders. SHA-256 of the sorted digest map e997149bd401c2255ee5eeb898fec8142a7bd8352726672889d73390d4f887b6.,code/release.py
+Replay fiscal_sources.md,PASS,"Byte-identical notes, sha256=108d0ad7f69cc732ebd12a864a5b823f0cf0c7856695f0666423fa5e281453f6",code/check_publisher_inputs.py
+Replay funding.md,PASS,"Byte-identical notes, sha256=e3617c2e6642233f18e63acf611777cfedcf90946ee6c10f97897f55342b1cc8",code/check_publisher_inputs.py
+Replayed original capture,PASS,31 output tables reproduce byte for byte.,code/check_publisher_inputs.py
+Refusal and outage guards,PASS,"4 source paths × 11 simulated failures. No alternate URL, redirect, fallback to an index, or retry after a refused receipt.",code/check_publisher_inputs.py
+Simulated publisher files (ready),PASS,24 output tables reproduce byte for byte.,code/check_publisher_inputs.py
+Simulated publisher files (direct),PASS,24 output tables reproduce byte for byte.,code/check_publisher_inputs.py
+Standalone publisher paths,PASS,16 first-party calls simulated. Both source notes and all output values verified.,code/check_publisher_inputs.py
+CPI release attribution,PASS,OECD extension cannot supply a BLS timestamp or trigger a false BLS validation error.,code/check_publisher_inputs.py
+Stage integrity,PASS,"Rejected modified bytes, cutoff changes, external C04_STAGED_HISTORY and raw index reuse. Tested in batch and in fiscal, funding, macro_extra.",code/check_publisher_inputs.py
+Incomplete or malformed capture,PASS,Fresh live inputs required even with prior. No staging on HTML or wrong publisher headers.,code/check_publisher_inputs.py
+BoE archive · Base replay matches every rates output,PASS,Offline capture. No live request.,code/check_rates_refresh.py
+BoE archive · Only the open IUDMNPY period was requested,PASS,Offline capture. No live request.,code/check_rates_refresh.py
+BoE archive · A closed-period-only cache also supports a fresh capture,PASS,Offline capture. No live request.,code/check_rates_refresh.py
+"BoE archive · HTTP 403 retains dated observations, receipts and explicit failure on replay",PASS,Offline capture. No live request.,code/check_rates_refresh.py
+BoE archive · Chained archive retains the original vintage without another live call,PASS,Offline capture. No live request.,code/check_rates_refresh.py
+BoE archive · No archive after refusal gives an actionable error and no retry,PASS,Offline capture. No live request.,code/check_rates_refresh.py
+"BoE archive · Official staged format only, self-contained replay after original removal",PASS,Offline capture. No live request.,code/check_rates_refresh.py
+BoE archive · New staged bytes take precedence without dropping an existing host refusal,PASS,Offline capture. No live request.,code/check_rates_refresh.py
+BoE archive · Damaged prior or replay bytes and future priors are rejected,PASS,Offline capture. No live request.,code/check_rates_refresh.py
+Source rollover · WTI,PASS,"10,430 original bars and 503 links byte-identical. Terminal and interior cases on 2026-12-22, 2027-01-21.",code/check_source_rollover.py
+Source rollover · NATGAS,PASS,"8,173 original bars and 395 links byte-identical. Terminal and interior cases on 2026-12-30, 2027-01-28.",code/check_source_rollover.py
+Source rollover · Clocks,PASS,13 year-end weekdays. Exchange clocks and 24-hour New York boundaries verified.,code/check_source_rollover.py
+Source rollover · Credit,PASS,6 available series round-tripped through the direct FRED CSV parser.,code/check_source_rollover.py
+CFTC reporting frequency change,PASS,"4,107 weekly records and 13 other COT series. A simulated cadence change preserves the original history.",code/check_desk_transition.py
+Calendar fixture · rising Friday · positive path disables loss-screen sets,PASS,"2026-10-09 m=15, h=35",code/check_rollover_synthesis.py
+Calendar fixture · rising Friday · independent exchange calendar,PASS,2026-10-09 h=35,code/check_rollover_synthesis.py
+"Calendar fixture · rising Friday · all scenario endpoints, groups and plots",PASS,"2026-10-09 493 histories, h=35",code/check_rollover_synthesis.py
+Calendar fixture · rising Friday · all producer branches complete,PASS,"2026-10-09 m=15, h=35",code/check_rollover_synthesis.py
+Calendar fixture · rising Friday · both synthesis timing tables,PASS,2026-10-09 2,code/check_rollover_synthesis.py
+"Calendar fixture · rising Friday · chronological horizon labels, table 1",PASS,"2026-10-09 [1, 5, 10, 20, 35]",code/check_rollover_synthesis.py
+"Calendar fixture · rising Friday · chronological horizon labels, table 2",PASS,"2026-10-09 [5, 20, 35]",code/check_rollover_synthesis.py
+Calendar fixture · rising Friday · no implied current selloff,PASS,2026-10-09 both current windows rising,code/check_rollover_synthesis.py
+Calendar fixture · rising Friday · no unsupported starting position relative to SMA5,PASS,2026-10-09 tested against the actual five-close average,code/check_rollover_synthesis.py
+Calendar fixture · rising Friday · no missing-value tokens in synthesis,PASS,2026-10-09 clean,code/check_rollover_synthesis.py
+Calendar fixture · rising Friday · no missing-value tokens in desk,PASS,2026-10-09 clean,code/check_rollover_synthesis.py
+Calendar fixture · rising Friday · loss group disabled in fixture,PASS,2026-10-09 given a positive trailing path,code/check_rollover_synthesis.py
+Calendar fixture · December closes before 31st · positive path disables loss-screen sets,PASS,"2023-12-29 m=0, h=21",code/check_rollover_synthesis.py
+Calendar fixture · December closes before 31st · independent exchange calendar,PASS,2023-12-29 h=21,code/check_rollover_synthesis.py
+"Calendar fixture · December closes before 31st · all scenario endpoints, groups and plots",PASS,"2023-12-29 430 histories, h=21",code/check_rollover_synthesis.py
+Calendar fixture · December closes before 31st · all producer branches complete,PASS,"2023-12-29 m=0, h=21",code/check_rollover_synthesis.py
+Calendar fixture · December closes before 31st · both synthesis timing tables,PASS,2023-12-29 2,code/check_rollover_synthesis.py
+"Calendar fixture · December closes before 31st · chronological horizon labels, table 1",PASS,"2023-12-29 [1, 5, 10, 20, 21]",code/check_rollover_synthesis.py
+"Calendar fixture · December closes before 31st · chronological horizon labels, table 2",PASS,"2023-12-29 [5, 20, 21]",code/check_rollover_synthesis.py
+Calendar fixture · December closes before 31st · no implied current selloff,PASS,2023-12-29 both current windows rising,code/check_rollover_synthesis.py
+Calendar fixture · December closes before 31st · no unsupported starting position relative to SMA5,PASS,2023-12-29 tested against the actual five-close average,code/check_rollover_synthesis.py
+Calendar fixture · December closes before 31st · no missing-value tokens in synthesis,PASS,2023-12-29 clean,code/check_rollover_synthesis.py
+Calendar fixture · December closes before 31st · no missing-value tokens in desk,PASS,2023-12-29 clean,code/check_rollover_synthesis.py
+Calendar fixture · December closes before 31st · loss group disabled in fixture,PASS,2023-12-29 given a positive trailing path,code/check_rollover_synthesis.py
+Calendar fixture · December closes before 31st · zero session stub,PASS,2023-12-29 each continuation starts at the first month-end,code/check_rollover_synthesis.py
+Calendar fixture · December closes before 31st · no current-date endpoint in calendar table,PASS,2023-12-29 no sessions remain in the first month,code/check_rollover_synthesis.py
+Calendar fixture · December closes before 31st · seasonal lead addresses month boundary,PASS,2023-12-29 no sessions remain in the first month,code/check_rollover_synthesis.py
+Calendar fixture · December closes before 31st · only next month in NDX all calendar row,PASS,2023-12-29 33 historical stubs excluded from these moves,code/check_rollover_synthesis.py
+Calendar fixture · December closes before 31st · only next month in NDX both calendar row,PASS,2023-12-29 6 historical stubs excluded from these moves,code/check_rollover_synthesis.py
+Calendar fixture · December closes before 31st · only next month in SPX all calendar row,PASS,2023-12-29 82 historical stubs excluded from these moves,code/check_rollover_synthesis.py
+Calendar fixture · December closes before 31st · only next month in SPX both calendar row,PASS,2023-12-29 18 historical stubs excluded from these moves,code/check_rollover_synthesis.py
+Calendar fixture · 20-session January · positive path disables loss-screen sets,PASS,"2021-12-31 m=0, h=20",code/check_rollover_synthesis.py
+Calendar fixture · 20-session January · independent exchange calendar,PASS,2021-12-31 h=20,code/check_rollover_synthesis.py
+"Calendar fixture · 20-session January · all scenario endpoints, groups and plots",PASS,"2021-12-31 384 histories, h=20",code/check_rollover_synthesis.py
+Calendar fixture · 20-session January · all producer branches complete,PASS,"2021-12-31 m=0, h=20",code/check_rollover_synthesis.py
+Calendar fixture · 20-session January · both synthesis timing tables,PASS,2021-12-31 2,code/check_rollover_synthesis.py
+"Calendar fixture · 20-session January · chronological horizon labels, table 1",PASS,"2021-12-31 [1, 5, 10, 20]",code/check_rollover_synthesis.py
+"Calendar fixture · 20-session January · chronological horizon labels, table 2",PASS,"2021-12-31 [5, 20]",code/check_rollover_synthesis.py
+Calendar fixture · 20-session January · no implied current selloff,PASS,2021-12-31 both current windows rising,code/check_rollover_synthesis.py
+Calendar fixture · 20-session January · no unsupported starting position relative to SMA5,PASS,2021-12-31 tested against the actual five-close average,code/check_rollover_synthesis.py
+Calendar fixture · 20-session January · no missing-value tokens in synthesis,PASS,2021-12-31 clean,code/check_rollover_synthesis.py
+Calendar fixture · 20-session January · no missing-value tokens in desk,PASS,2021-12-31 clean,code/check_rollover_synthesis.py
+Calendar fixture · 20-session January · loss group disabled in fixture,PASS,2021-12-31 given a positive trailing path,code/check_rollover_synthesis.py
+Calendar fixture · 20-session January · zero session stub,PASS,2021-12-31 each continuation starts at the first month-end,code/check_rollover_synthesis.py
+Calendar fixture · 20-session January · no current-date endpoint in calendar table,PASS,2021-12-31 no sessions remain in the first month,code/check_rollover_synthesis.py
+Calendar fixture · 20-session January · seasonal lead addresses month boundary,PASS,2021-12-31 no sessions remain in the first month,code/check_rollover_synthesis.py
+Calendar fixture · 20-session January · only next month in NDX all calendar row,PASS,2021-12-31 0 historical stubs excluded from these moves,code/check_rollover_synthesis.py
+Calendar fixture · 20-session January · only next month in NDX both calendar row,PASS,2021-12-31 0 historical stubs excluded from these moves,code/check_rollover_synthesis.py
+Calendar fixture · 20-session January · only next month in SPX all calendar row,PASS,2021-12-31 0 historical stubs excluded from these moves,code/check_rollover_synthesis.py
+Calendar fixture · 20-session January · only next month in SPX both calendar row,PASS,2021-12-31 0 historical stubs excluded from these moves,code/check_rollover_synthesis.py
+Calendar fixture · short January · positive path disables loss-screen sets,PASS,"2020-12-31 m=0, h=19",code/check_rollover_synthesis.py
+Calendar fixture · short January · independent exchange calendar,PASS,2020-12-31 h=19,code/check_rollover_synthesis.py
+"Calendar fixture · short January · all scenario endpoints, groups and plots",PASS,"2020-12-31 377 histories, h=19",code/check_rollover_synthesis.py
+Calendar fixture · short January · all producer branches complete,PASS,"2020-12-31 m=0, h=19",code/check_rollover_synthesis.py
+Calendar fixture · short January · both synthesis timing tables,PASS,2020-12-31 2,code/check_rollover_synthesis.py
+"Calendar fixture · short January · chronological horizon labels, table 1",PASS,"2020-12-31 [1, 5, 10, 19]",code/check_rollover_synthesis.py
+"Calendar fixture · short January · chronological horizon labels, table 2",PASS,"2020-12-31 [5, 19]",code/check_rollover_synthesis.py
+Calendar fixture · short January · no implied current selloff,PASS,2020-12-31 both current windows rising,code/check_rollover_synthesis.py
+Calendar fixture · short January · no unsupported starting position relative to SMA5,PASS,2020-12-31 tested against the actual five-close average,code/check_rollover_synthesis.py
+Calendar fixture · short January · no missing-value tokens in synthesis,PASS,2020-12-31 clean,code/check_rollover_synthesis.py
+Calendar fixture · short January · no missing-value tokens in desk,PASS,2020-12-31 clean,code/check_rollover_synthesis.py
+Calendar fixture · short January · loss group disabled in fixture,PASS,2020-12-31 given a positive trailing path,code/check_rollover_synthesis.py
+Calendar fixture · short January · zero session stub,PASS,2020-12-31 each continuation starts at the first month-end,code/check_rollover_synthesis.py
+Calendar fixture · short January · no current-date endpoint in calendar table,PASS,2020-12-31 no sessions remain in the first month,code/check_rollover_synthesis.py
+Calendar fixture · short January · seasonal lead addresses month boundary,PASS,2020-12-31 no sessions remain in the first month,code/check_rollover_synthesis.py
+Calendar fixture · short January · only next month in NDX all calendar row,PASS,2020-12-31 0 historical stubs excluded from these moves,code/check_rollover_synthesis.py
+Calendar fixture · short January · only next month in NDX both calendar row,PASS,2020-12-31 0 historical stubs excluded from these moves,code/check_rollover_synthesis.py
+Calendar fixture · short January · only next month in SPX all calendar row,PASS,2020-12-31 0 historical stubs excluded from these moves,code/check_rollover_synthesis.py
+Calendar fixture · short January · only next month in SPX both calendar row,PASS,2020-12-31 0 historical stubs excluded from these moves,code/check_rollover_synthesis.py

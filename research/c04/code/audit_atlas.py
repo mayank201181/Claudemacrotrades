@@ -94,6 +94,58 @@ def load(panel,a):
     return f.set_index('date').close.dropna().rename(a)
 
 
+def swings(panels,public):
+    """Independently reconstruct all dates and leg moves without using the ranker."""
+    s=pd.read_csv(public/'swings.csv.gz',dtype={'window':str})
+    key=['asset','window','method','rank']
+    assert not s.duplicated(key).any()
+    members=[]
+    for prefix,source in [('','analogs_now.csv'),('BASKET · ','basket_now.csv')]:
+        t=pd.read_csv(public/source,dtype={'window':str})
+        t['asset']=prefix+t.asset
+        members.append(t.rename(columns={'end':'match'}))
+    baseline=pd.concat(members,ignore_index=True)
+    joint=s[s['rank']>0].merge(baseline[key+['start','match']],on=key+['start','match'],validate='1:1')
+    assert len(joint)==len(baseline)==(s['rank']>0).sum()
+    cols=['net','net_chart','daily_sigma']
+    axes=[]
+    for field in ['high','low']:
+        for leg in ['to_','from_']:
+            axes.extend([leg+field,leg+field+'_chart',leg+field+'_local_sd'])
+    n=0
+    for asset,rows in s.groupby('asset'):
+        ticker=asset.split(' · ')[-1]
+        a=(pd.concat([load(panels,c) for c in BAG],axis=1,join='inner')[ticker]
+           if asset!=ticker else load(panels,ticker))
+        idx=a.index
+        level=a.values
+        rate=ticker in RATE
+        for rec in rows.to_dict('records'):
+            end=idx.get_loc(rec['match'])
+            if rec['rank']==0:
+                assert end==len(a)-1
+            begin=end-rec['sessions']
+            assert idx[begin].date().isoformat()==rec['start']
+            assert rec['calendar_days']==(idx[end]-idx[begin]).days
+            x=level[begin:end+1]
+            src=level[end-60:end+1]
+            sd=np.std(np.diff(src) if rate else 100*np.diff(src)/abs(src[:-1]),ddof=1)
+            scale=1.0 if rate else 100.0/abs(x[-1])
+            def change(i,j):
+                return (x[j]-x[i])*(1 if rate else 100/abs(x[i]))
+            expected=[change(0,-1),(x[-1]-x[0])*scale/sd,sd]
+            for tag,op in [('high',max),('low',min)]:
+                pos=list(x).index(op(x))
+                assert rec[tag+'_date']==idx[begin+pos].date().isoformat()
+                assert rec['since_'+tag]==end-(begin+pos)
+                for i,j in [(0,pos),(pos,-1)]:
+                    native=change(i,j)
+                    expected.extend((native,(x[j]-x[i])*scale/sd,native/sd))
+            assert np.allclose([rec[c] for c in cols+axes],expected,atol=1e-9,rtol=1e-9,equal_nan=True)
+            n+=1
+    return n
+
+
 def verify(panels,public):
     counts=pd.read_csv(public/'search_coverage.csv',dtype={'window':str})
     single=pd.read_csv(public/'analogs_now.csv',dtype={'window':str})
@@ -176,6 +228,9 @@ def verify(panels,public):
             ref=from_csv[from_csv.horizon==h].set_index(['asset','window','method']).reindex(agg.index)
             assert np.allclose(agg.to_numpy(),ref[['minimum','median','maximum','n','up']].to_numpy(),atol=1e-8,rtol=3e-9)
         good(label+' summaries',f'{len(from_csv):,} groups independently checked for n, higher, median and range.')
+    if (public/'swings.csv.gz').exists():
+        n=swings(panels,public)
+        good('Swing timing and amplitudes',f'{n:,} complete lookbacks. Both extremes, observation ages, calendar spans and local change scales independently reconciled.')
     return tally
 
 

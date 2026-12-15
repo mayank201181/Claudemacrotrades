@@ -26,7 +26,7 @@ SERIES = {
     "SHILLER_E_M": ("E", "%", "US composite trailing earnings per share"),
     "SHILLER_EYOY_M": ("eps_growth_yoy_pct", "pp", "US trailing earnings growth, year on year"),
     "SHILLER_REYOY_M": ("real_eps_growth_yoy_pct", "pp", "US real earnings growth, year on year"),
-    "SHILLER_CAPE_M": ("CAPE", "%", "US Shiller CAPE"),
+    "SHILLER_CAPE_M": ("CAPE", "turns", "US Shiller CAPE"),
 }
 
 

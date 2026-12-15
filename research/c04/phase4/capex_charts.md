@@ -6,7 +6,7 @@ In the last year the four firms grew operating cash 26.1% and purchases 86.6%. S
 
 [Download the offline charts](capex_facts.html) · [Values, dates and public sources](capex_facts.csv) · [Current filings](ai_spend.md) · [Historical evidence](boom_evidence.csv)
 
-Zero aligns annual reporting periods. For the four buyers it is the trailing year ending **2026-09-30**. The full-year comparisons use the historical fiscal years in [capex_comparison.csv](capex_comparison.csv). The shaded area contains subsequent observations for the historical series. Filing dates can be later.
+Zero aligns period ends. For the four buyers it is the trailing year ending **2026-09-30**. Each start label marks the first observed period end. The shaded area shows later historical periods. Filing dates come later. [Market milestones](boom_paths.md) have separate dates.
 
 ![Capex as a share of operating cash](capex_charts/burden.png)
 
@@ -64,13 +64,29 @@ NVIDIA’s purchases were 2.8% of sales over the year to 2026-10-25. Cisco repor
 
 ![What suppliers spent themselves](capex_charts/supplier_spend.png)
 
-### Where profits went next
+### Did profit keep pace with sales?
 
-RCA’s match is the year its shares accelerated, 1928. Profit before preferred distributions fell 19.9% the following year, which included the Victor acquisition. China Railway uses the first complete year after the stimulus announcement, 2009. Its attributable profit grew 7.6% in the next year and ended 2.7% below the match a year later. Each line scales the issuer’s own nominal profit to 100 at zero. A negative value is a loss. The accounting claims differ. China Railway is a contractor, while NVIDIA and Cisco sell equipment.
+In the next reported year all three historical firms showed higher sales or gross income. Only China Railway also showed higher profit. Bold dates mark the comparison years. The charts set each issuer’s nominal amount to 100 in that year. A negative profit index marks a loss.
+
+| Issuer | Year ended | Revenue or gross income YoY | Profit YoY |
+|---|---|---:|---:|
+| NVIDIA | **2026-10-25** | +93.3% | +128.1% |
+| Cisco | **2000-07-29** | +55.5% | +31.9% |
+| Cisco | 2001-07-28 | +17.8% | −138.0% |
+| RCA | **1928-12-31** | +55.7% | +133.9% |
+| RCA | 1929-12-31 | +78.8% | −19.9% |
+| China Railway | **2009-12-31** | +48.4% | +409.3% |
+| China Railway | 2010-12-31 | +36.6% | +7.6% |
+
+- **Equipment suppliers.** NVIDIA and Cisco report US GAAP net income. Cisco’s series here start at 1998-07-25 for earnings and 1999-07-31 for cash flows. An inventory charge contributed to the loss in the year to 2001-07-28.
+- **RCA.** Zero marks the year its shares accelerated. RCA reported gross income from all sources. The Victor acquisition, approved in 1929-02, changed the group. Profit before preferred distributions uses transfers to surplus for 1927–29, then reported net income or loss.
+- **China Railway.** Zero marks the first full year after the stimulus announcement. Revenue and profit attributable to shareholders come from the contractor’s 2011 IFRS comparative table. By 2011-12-31 profit was 2.7% below the match.
+
+![Revenue and RCA gross income](capex_charts/supplier_sales.png)
 
 ![Profits through the build-out](capex_charts/supplier_income.png)
 
-### Valuation at the reporting date
+### Valuation at period end
 
 The four buyers’ combined equity value grew 14.4% over the year to 2026-09-30. Reported net income grew 61.6%. The implied multiple fell from 30.16× to 21.36×. China Railway’s reported A-share multiple moved from 86.03× to 19.50× in its first full stimulus year, then to 12.30× a year later. The chart compares how reported multiples changed across firms with different businesses and accounting.
 
@@ -88,32 +104,32 @@ The buyers and NVIDIA contributed an estimated 26.2% of SPY’s total return ove
 
 ## All comparisons
 
-| Group | Chart | Observations |
+| Group | Chart | Period ends at zero, current vs historical |
 |---|---|---|
-| Buyers and incumbents | [Capex as a share of operating cash](capex_charts/burden.png) | Through 2026-09-30 vs 2000-12-31 at zero |
-| Buyers and incumbents | [Capex relative to sales](capex_charts/intensity.png) | Through 2026-09-30 vs 2000-12-31 at zero |
-| Buyers and incumbents | [Who had cash left after capex?](capex_charts/residual.png) | Through 2026-09-30 vs 2000-12-31 at zero |
-| Buyers and incumbents | [How much did they borrow?](capex_charts/borrowing.png) | Through 2026-09-30 vs 2000-12-31 at zero |
-| Buyers and incumbents | [Real spending across cycles](capex_charts/investment.png) | Through 2026-09-30 vs 2000-12-31 at zero |
-| Buyers and incumbents | [Did sales keep up?](capex_charts/revenue.png) | Through 2026-09-30 vs 2000-12-31 at zero |
-| Buyers and incumbents | [Earnings at the same stage](capex_charts/earnings.png) | Through 2026-09-30 vs 2000-12-31 at zero |
-| Buyers and Level 3 | [How far beyond revenue?](capex_charts/fibre.png) | Through 2026-09-30 vs 2000-12-31 at zero |
-| Buyers and Level 3 | [Cash available per dollar spent](capex_charts/coverage.png) | Through 2026-09-30 vs 2000-12-31 at zero |
-| Buyers and Level 3 | [External funding in the build-out](capex_charts/fibre_debt.png) | Through 2026-09-30 vs 2000-12-31 at zero |
-| Suppliers | [Supplier revenue into the match](capex_charts/supplier_sales.png) | Through 2026-10-25 vs 2000-07-29 at zero |
-| Suppliers | [What suppliers spent themselves](capex_charts/supplier_spend.png) | Through 2026-10-25 vs 2000-07-29 at zero |
-| Suppliers | [Supplier cash reinvestment](capex_charts/supplier_cash.png) | Through 2026-10-25 vs 2000-07-29 at zero |
-| Suppliers | [Supplier earnings margins](capex_charts/supplier_profit.png) | Through 2026-10-25 vs 2000-07-29 at zero |
-| US equipment investment | [The US investment share](capex_charts/us_quarter.png) | Through 2026-09-30 vs 2000-12-31 at zero |
-| US equipment investment | [Information processing equipment](capex_charts/us_it.png) | Through 2025-12-31 vs 2000-12-31 at zero |
-| US equipment investment | [Communications equipment](capex_charts/us_network.png) | Through 2025-12-31 vs 2000-12-31 at zero |
-| US equipment investment | [Real equipment volumes](capex_charts/volume_processing.png) | Through 2025-12-31 vs 2000-12-31 at zero |
-| US equipment investment | [Real communications volumes](capex_charts/volume_communication.png) | Through 2025-12-31 vs 2000-12-31 at zero |
-| Corporate funding | [Borrowing relative to purchases](capex_charts/debt_capex.png) | Through 2026-09-30 vs 2000-12-31 at zero |
-| Suppliers | [Profits through the build-out](capex_charts/supplier_income.png) | Through 2026-10-25 vs 2000-07-29 at zero |
-| Valuation | [Earnings multiples at period end](capex_charts/report_pe.png) | Through 2026-09-30 vs 2009-12-31 at zero |
-| Domestic investment | [Capital spending across sectors](capex_charts/sector_gdp.png) | Through 2025-12-31 vs 1847-12-31 at zero |
-| Equity leadership | [Share of the market’s return](capex_charts/leadership.png) | Two annual snapshots |
+| Buyers and incumbents | [Capex as a share of operating cash](capex_charts/burden.png) | 2026-09-30 vs 2000-12-31, 2014-12-31 |
+| Buyers and incumbents | [Capex relative to sales](capex_charts/intensity.png) | 2026-09-30 vs 2000-12-31, 2014-12-31 |
+| Buyers and incumbents | [Who had cash left after capex?](capex_charts/residual.png) | 2026-09-30 vs 2000-12-31, 2014-12-31 |
+| Buyers and incumbents | [How much did they borrow?](capex_charts/borrowing.png) | 2026-09-30 vs 2000-12-31, 2014-12-31 |
+| Buyers and incumbents | [Real spending across cycles](capex_charts/investment.png) | 2026-09-30 vs 2000-12-31, 2014-12-31 |
+| Buyers and incumbents | [Did sales keep up?](capex_charts/revenue.png) | 2026-09-30 vs 2000-12-31, 2014-12-31 |
+| Buyers and incumbents | [Earnings at the same stage](capex_charts/earnings.png) | 2026-09-30 vs 2000-12-31, 2014-12-31 |
+| Buyers and Level 3 | [How far beyond revenue?](capex_charts/fibre.png) | 2026-09-30 vs 2000-12-31 |
+| Buyers and Level 3 | [Cash available per dollar spent](capex_charts/coverage.png) | 2026-09-30 vs 2000-12-31 |
+| Buyers and Level 3 | [External funding in the build-out](capex_charts/fibre_debt.png) | 2026-09-30 vs 2000-12-31 |
+| Suppliers | [Revenue and RCA gross income](capex_charts/supplier_sales.png) | 2026-10-25 vs 2000-07-29, 1928-12-31, 2009-12-31 |
+| Suppliers | [What suppliers spent themselves](capex_charts/supplier_spend.png) | 2026-10-25 vs 2000-07-29 |
+| Suppliers | [Supplier cash reinvestment](capex_charts/supplier_cash.png) | 2026-10-25 vs 2000-07-29 |
+| Suppliers | [Supplier earnings margins](capex_charts/supplier_profit.png) | 2026-10-25 vs 2000-07-29 |
+| US equipment investment | [The US investment share](capex_charts/us_quarter.png) | 2026-09-30 vs 2000-12-31 |
+| US equipment investment | [Information processing equipment](capex_charts/us_it.png) | 2025-12-31 vs 2000-12-31 |
+| US equipment investment | [Communications equipment](capex_charts/us_network.png) | 2025-12-31 vs 2000-12-31 |
+| US equipment investment | [Real equipment volumes](capex_charts/volume_processing.png) | 2025-12-31 vs 2000-12-31 |
+| US equipment investment | [Real communications volumes](capex_charts/volume_communication.png) | 2025-12-31 vs 2000-12-31 |
+| Corporate funding | [Borrowing relative to purchases](capex_charts/debt_capex.png) | 2026-09-30 vs 2000-12-31, 2014-12-31 |
+| Suppliers | [Profits through the build-out](capex_charts/supplier_income.png) | 2026-10-25 vs 2000-07-29, 1928-12-31, 2009-12-31 |
+| Valuation | [Earnings multiples at period end](capex_charts/report_pe.png) | 2026-09-30 vs 2009-12-31 |
+| Domestic investment | [Capital spending across sectors](capex_charts/sector_gdp.png) | 2025-12-31 vs 1847-12-31, 1930-12-31, 2000-12-31, 2014-12-31 |
+| Equity leadership | [Share of the market’s return](capex_charts/leadership.png) | 2026-09-30 vs 1999-12-31 |
 
 ## Calculation notes
 

@@ -116,7 +116,7 @@ def provenance(target,output,cutoff,with_fx=False):
     files=[p for p in output.iterdir() if p.name not in {'checks.csv','wide_checks.csv','wide_flags.csv'} and p.suffix in {'.csv','.md','.html','.gz','.png'}]
     files+=list((output/'charts').glob('*.png'))
     if not with_fx:
-        files=[f for f in files if not f.name.startswith('fx_continuity')]
+        files=[f for f in files if not f.name.startswith(('fx_continuity','fx_triangle'))]
     files=[f for f in files if not f.name.endswith('_checks.csv')]
     rec=dict(as_of_utc=cutoff.isoformat(), c01=C01, seed=SEED,
              source_records=len(table), outputs={str(p.relative_to(output)):sha(p) for p in sorted(files)})
@@ -124,12 +124,13 @@ def provenance(target,output,cutoff,with_fx=False):
 
 
 def render(target,output,cutoff):
-    import atlas,current_text,divergence,explorer,figures
+    import atlas,current_text,divergence,explorer,figures,swings
     if (target/'as_of.txt').read_text().strip()!=cutoff.isoformat():
         raise ValueError('Mismatch between the target and the as-of timestamp')
     output.mkdir(parents=True,exist_ok=True)
     (output/'checks.csv').unlink(missing_ok=True)  # Never carry forward stale verification.
     records,tapes,reports,coverage=atlas.frames(target,output)
+    swings.build(records,tapes,output)
     current_text.render(target,output,tapes,reports,coverage,cutoff)
     figures.generate(records,coverage,output)
     explorer.render(records,output,cutoff.date().isoformat())
@@ -154,6 +155,10 @@ def main():
     p.add_argument('--wide',action='store_true',help='Also build every daily tenor in the broad universe')
     p.add_argument('--verify-wide',action='store_true',help='Run the independent broad-universe audit for a core build')
     a=p.parse_args()
+    if a.replay and a.render_only:
+        p.error('Choose one of --replay or --render-only')
+    if (a.replay or a.render_only) and not a.work:
+        p.error('Point --work to an existing private capture')
     if a.all:
         if a.build_name!='core' or a.inputs_only:
             p.error('--all uses the default private directory names and materialises every phase')
@@ -168,6 +173,8 @@ def main():
         p.error('The independent broad audit requires --wide with default build name and outputs')
     cutoff=asof(a.as_of)
     work=a.work.resolve() if a.work else Path(tempfile.mkdtemp(prefix='c04-'))
+    if (a.replay or a.render_only) and not (work/'raw/as_of.txt').is_file():
+        p.error('Missing private capture clock in --work')
     if work.is_relative_to(REPO):
         p.error('Place private files outside the repository')
     if a.prior:
@@ -200,7 +207,19 @@ def main():
         a.output=root/'phase1'
         root.mkdir(exist_ok=True,parents=True)
     elif not a.output:
-        a.output=HERE/'phase1'
+        a.output=work/('daily_wide' if a.wide else 'daily')
+    if not a.inputs_only:
+        output=a.output.resolve()
+        if output==work or any(output.is_relative_to(work/d) for d in
+                ('raw','staged','pinned',a.build_name,'scans','wide','local_credit')):
+            p.error('Keep rendered files separate from input histories and private credit files')
+        old=output/'manifest.json'
+        if old.exists():
+            old_date=pd.Timestamp(json.loads(old.read_text())['as_of_utc'])
+            if old_date!=cutoff:
+                p.error('Choose a fresh output folder for a new cutoff')
+        if not a.wide and (output/'wide').exists():
+            p.error('Choose another destination for the daily-only report to keep the broad scan intact')
     if a.output.resolve().is_relative_to(REPO) and not a.output.resolve().is_relative_to(HERE):
         p.error('All checkout outputs belong under research/c04')
     if not a.render_only:
@@ -219,9 +238,15 @@ def main():
         import wide
         wide.refresh(work,target,a.output.resolve(),cutoff,not a.replay,not a.render_only,a.inputs_only)
         if not a.inputs_only:
-            import fx_continuity
+            import fx_continuity,fx_triangles
             home=work if target.name=='core' else work/(target.name+'_expanded')
             fx_continuity.build(work,a.output.resolve(),cutoff,core=target,home=home)
+            fx_triangles.build(work,a.output.resolve(),cutoff,core=target,home=home)
+            if target.name=='core':
+                import local_credit
+                local_credit.build(work,cutoff)
+                if a.verify_wide and not local_credit.verify(work):
+                    raise ValueError('The private credit charts do not reconcile to the saved selections')
             attach_fx(a.output)
             provenance(target,a.output,cutoff,with_fx=True)
         if a.verify_wide:
@@ -249,7 +274,7 @@ def attach_fx(out):
     p=out/'analogs_now.md'
     s=p.read_text()
     if '(fx_continuity.md)' not in s:
-        s=s.replace('[Method](method.md)','[Method](method.md) · [FX gaps and the shorter KRW comparison](fx_continuity.md)')
+        s=s.replace('[Method](method.md)','[Method](method.md) · [FX gaps and the shorter KRW comparison](fx_continuity.md) · [Direct versus cross quotes](fx_triangles.md)')
     p.write_text(s)
 
 

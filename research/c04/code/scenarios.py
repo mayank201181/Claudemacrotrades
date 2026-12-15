@@ -25,6 +25,7 @@ EXTRA=('SPX20','SPX60','SPX250','SPXTURN','SHAPE','DTW','BASKET20','BASKET60','B
        'FED_TURN','ECB_HIKE','RETURN','TARIFF')
 CASES=('Rebound','Continue','Worse')
 TITLES={'Rebound':'Stabilise or rebound','Continue':'Keep falling','Worse':'Much worse'}
+ENDPOINTS={'Rebound':'Flat or higher','Continue':'Smaller loss','Worse':'Loss of at least one horizon SD'}
 METHODS={'vol':'Volatility','shape':'Shape','dtw':'Time warp'}
 PAGE='scenarios.html'
 
@@ -195,6 +196,8 @@ def matched(x,items,info):
             missing.append(dict(q,reason=reason))
             continue
         day=x.index[i]
+        # +20 remains a fixed comparison in the CSV, even if a short
+        # exchange month ends earlier. All paths and cases stop at h.
         raw=x.iloc[i:i+max(h,20)+1].to_numpy()
         prices=raw[:h+1]
         path=(raw/raw[0]-1)*100
@@ -290,6 +293,7 @@ def render(x,y,info,out):
     y['figure']=''
     y['slot']=0
     h=info['sessions']
+    titles=TITLES if max(info['prior_5'],info['prior_20'])<0 else ENDPOINTS
     for lens,g in y.groupby('lens',sort=False):
         elapsed=g.original_clock.iloc[0]!='daily'
         for pos,chunk in enumerate(slices(g),1):
@@ -297,7 +301,7 @@ def render(x,y,info,out):
             today=price_curve(x,len(x)-1,0,'Current',elapsed)
             lines=[]
             for slot,r in enumerate(chunk.itertuples(),1):
-                lines.append(price_curve(x,r.session,h,'#'+str(r.rank),elapsed,TITLES[r.scenario]+' · '+r.detail))
+                lines.append(price_curve(x,r.session,h,'#'+str(r.rank),elapsed,titles[r.scenario]+' · '+r.detail))
                 y.at[r.Index,'figure']=PAGE+'#'+key
                 y.at[r.Index,'slot']=slot
                 if not r.source_plot:
@@ -328,7 +332,7 @@ def render(x,y,info,out):
             key=f'Core-{case}-{j}'
             now=price_curve(x,len(x)-1,0,'Current',True)
             lines=[price_curve(x,r.session,h,r.lens,True,r.name) for r in chunk.itertuples()]
-            page=chartbook.page(key,TITLES[case],f'{len(g)} distinct dates in this group. Page {j} of {(len(g)+4)//5}.',
+            page=chartbook.page(key,titles[case],f'{len(g)} distinct dates in this group. Page {j} of {(len(g)+4)//5}.',
                 'SPX price change (%)',now,lines,category='Scenario · core',clock='Months from comparison',
                 foot=f'Classified by SPX after {h} US sessions. Histories grouped by their realised outcome are not independent forecasts.')
             pages.append(page)

@@ -340,7 +340,7 @@ def power(e, now, buyer):
         "including the slump.",
         f"1929 highs were {e(1929,'GE high price / full-year EPS')}× annual EPS at GE and "
         f"{e(1929,'GM high price / full-year EPS')}× at GM.",
-        e.scope("1929 to 1932", "US common stocks, month-end indices"),
+        "Month-end indices. " + e.scope("1929 to 1932", "US common stocks, month-end indices"),
         f"GM rose about {e('1928-03-05','GM price change in week starting')}% in the week of "
         f"5 March 1928. Annual common EPS fell from USD {e(1928,eps)} in 1928 to {e(1929,eps)} in 1929.",
         "Electric utility capex and GM earnings cover different businesses. The weekly price and "
@@ -366,7 +366,7 @@ def radio(e, now, buyer):
         f"deferred payments. Preferred dividends absorbed {e(1930,'Preferred dividends / net income')}% "
         "of RCA’s 1930 net income.",
         f"RCA’s 1929 high was {e(1929,'RCA high price / full-year EPS')}× eventual full-year EPS.",
-        e.scope("1929 to 1932", "US common stocks, month-end indices"),
+        "Month-end indices. " + e.scope("1929 to 1932", "US common stocks, month-end indices"),
         f"RCA rose about {e('1928-03-05','RCA price change in week starting')}% in the week of "
         f"5 March 1928. Between 1928 and 1929 reported gross income rose from USD "
         f"{e.num(1928,'RCA gross income, all sources'):.1f}m to "
@@ -513,7 +513,8 @@ def build(output: Path):
         "## Stage comparisons", "",
         "The stage describes a shared feature of the expansions. Each chart uses a separate dated "
         "marker, sometimes a peak recognized only with hindsight. A later fiscal result supplies "
-        "context and was unavailable at the earlier marker. GM and RCA share one price window. "
+        "context and was unavailable at the earlier marker. The full-year SBC cash ratio postdates "
+        f"the {cases[0]['marker_period']} telecom milestone. GM and RCA share one price window. "
         "Differences in GDP coverage, valuation dates and constituent selection preclude a single "
         "numerical ranking.", "",
     ]

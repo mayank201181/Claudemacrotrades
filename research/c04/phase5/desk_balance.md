@@ -57,7 +57,7 @@ The number in each pair is the sample median. Counts are in parentheses. “Over
 
 ## Calendar cross-check
 
-The first two rows per market use the same historical calendar dates. The last pair narrows the sample to earlier losses over both horizons. As-of losses need not be as large as today’s.
+Each market uses the same historical anniversaries. The second group keeps only dates after five- and 20-session losses of any size.
 
 |Index|Prior condition|Endpoint|n|Higher|Median|Range|
 |---|---|---|---:|---:|---:|---|

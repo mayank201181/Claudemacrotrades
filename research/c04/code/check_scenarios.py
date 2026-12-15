@@ -92,7 +92,9 @@ def calendar(work, clock, tests):
     sessions = pd.bdate_range(t, end).difference(closed)
     h = len(sessions) - 1
     m = int((sessions.month == t.month).sum()) - 1
-    tests.test("NYSE session calendar", sessions[0] == t and h >= 20 and m >= 0)
+    # A full next month can have fewer than 20 exchange sessions. The
+    # independent ten-session milestone is the last one required inside h.
+    tests.test("NYSE session calendar", sessions[0] == t and h >= 10 and 0 <= m < h)
     tests.fields("NYSE session calendar", clock, dict(
         as_of_utc=cutoff.isoformat(), spx_close=iso(t), through=iso(sessions[-1]),
         first_five=iso(sessions[5]), first_ten=iso(sessions[10]), sessions=h,
@@ -318,7 +320,10 @@ def continuations(tape, expected, included, omitted, tests):
                      daily_sd=sd[i], horizon_sd=sigma,
                      meets_raw=d5[i] <= d5[-1] and d20[i] <= d20[-1],
                      meets_scaled=(d5[i]*sd[-1] <= d5[-1]*sd[i] and d20[i]*sd[-1] <= d20[-1]*sd[i]))
-        forward = {f"next_{j}": moves[j] for j in (1, 3, 5, 10, 20)}
+        forward = {f"next_{j}": moves[j] for j in (1, 3, 5, 10)}
+        # The fixed +20 statistic is supplemental. Never extend the
+        # through-date, range, case or drawdown window to accommodate it.
+        forward["next_20"] = (x[i+20]-x[i])*100/x[i]
         forward.update(first_end=moves[m], next_month=(p[-1]-p[m])*100/p[m],
                        after_5=(p[-1]-p[5])*100/p[5], final=end, final_sd=end/sigma)
         extrema = dict(min_pct=min(moves), max_pct=max(moves), min_session=list(p).index(min(p)),
@@ -470,7 +475,7 @@ def context(phase, tape, grouped, result, tests):
         tests.test("Historical sample mix", len(members) == len(grouped[key]), key)
     tests.notes["Historical sample mix"] = f"Unique anchors before {iso(epoch)} by group {early}."
     mask = np.arange(len(x))
-    between = (mask + h < len(x)-61) & (mask + 60 >= len(x)-61)
+    between = (mask + max(h, 20) < len(x)-61) & (mask + 60 >= len(x)-61)
     raw = (d5 <= d5[-1]) & (d20 <= d20[-1])
     scaled = (d5*sd[-1] <= d5[-1]*sd) & (d20*sd[-1] <= d20[-1]*sd)
     tests.test("Longer exclusion reserve for severity screens",
@@ -516,6 +521,9 @@ def charts(phase, tape, result, inc, grouped, clock, tests):
 
     plotted = 0
     largest = np.zeros(2)
+    categories = CATEGORIES
+    if max(clock["prior_5"], clock["prior_20"]) >= 0:
+        categories = {"Rebound": "Flat or higher", "Continue": "Smaller loss", "Worse": "Loss of at least one horizon SD"}
     for ident, history in planned.items():
         page = lookup[ident]
         first, multi = history[0]
@@ -537,7 +545,7 @@ def charts(phase, tape, result, inc, grouped, clock, tests):
                 label = k[0] if multi else f"#{k[1]}"
                 if not multi:
                     tests.test("Realized category annotations", line["note"].startswith(
-                        CATEGORIES[result[k]["scenario"]]), (ident, slot))
+                        categories[result[k]["scenario"]]), (ident, slot))
             attrs = dict(start=iso(idx[i-60]), through=iso(idx[j]), label=label)
             tests.fields("Chartbook line dates, labels and zero", line, dict(**attrs, end=iso(idx[i]), zero=60),
                          (ident, slot))

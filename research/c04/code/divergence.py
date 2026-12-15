@@ -509,6 +509,12 @@ def render(target: Path, output: Path, cutoff: pd.Timestamp):
               "All times New York. Overnight uses 18:00 to 09:00. US hours cover 09:00 to 16:00. Both require every aligned hour on all three legs. Daily uses SPX cash close and 17:00 spot FX on common dates. Yahoo supplies ES. Dukascopy’s USA500 CFD is separate. No samples are pooled.",
               "",
               "[Full episodes and near misses](divergence_episodes.csv) include the next 1, 5, 10, 20 and 60 common observations. A dash indicates incomplete history, a gap over seven days or a suspected ES roll. The quarterly roll check flags discrepancies above 0.45 percentage point against the CFD. Unadjusted vendor fronts and same-clock CFD comparisons are separate columns. [Source and roll checks](code/divergence.py)."]
+    es=ledger[ledger.equity.eq('ES') & ledger.kind.eq('trigger') & ledger.eligible]
+    if len(es):
+        valid=int(es.equity_60_pct.notna().sum())
+        lines+=["", f"**Longer ES comparisons.** {valid} of {len(es)} qualifying overnight or US-hours windows have a "
+                "usable 60-observation futures move. The chart stops at the last verifiable observation. "
+                "The cash index and CFD have different trading clocks and do not fill a missing ES continuation."]
     source_link = "../code/divergence.py" if output.name.startswith("phase") else "code/divergence.py"
     note = "\n".join(lines).replace("](code/divergence.py)", f"]({source_link})") + "\n"
     (output/"divergence_now.md").write_text(note)

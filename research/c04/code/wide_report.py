@@ -133,9 +133,12 @@ def report(out,temp,src,df,catalog,cutoff):
             '## Instrument conventions','',
             '- For futures and price indices, positive means a higher price. Most funds use split-adjusted exchange closes without reinvested distributions. '
             'The DAX series follows its published index convention. The [cash inventory](../../cash_extended_notes.md) and [fund list](../../supplement_notes.md) separate tracking funds from their benchmarks. '
-            'Oil and gas follow the documented roll conventions. Front gold, silver and copper series retain vendor switch effects.',
+            'The WTI and gas close-to-next-open links remove any genuine movement across that interval along with the roll. '
+            'Front Brent, gold, silver and copper retain vendor switch effects. See [contract conventions](../../cash_notes.md).',
             '- For spot FX, a rise means more of the second currency per unit of the first. Only complete [17:00 New York rolls](../../extended_fx_notes.md) qualify. '
-            'Missing onshore hours can prevent a match even if a local fixing exists. The dollar index has its own clock.',
+            'Missing onshore hours can prevent a match even if a local fixing exists. Twenty complete rolls can span far more than four weeks. '
+            'Check [elapsed days by currency](../fx_continuity.md#elapsed-time-by-pair) and '
+            '[direct quote discrepancies](../fx_triangles.md). The dollar index has its own clock.',
             '- For [curves](../../curves_notes.md), units are bp. A slope is longer minus shorter. A butterfly is twice the middle rate less both wings. '
             'Only common, observed dates enter. UK zero coupons are separate from UK10Y. Unavailable legs are explicit.',
             '- For [restricted credit data](../../credit_notes.md), the public comparison shows SPX after matching the spread. '

@@ -171,17 +171,20 @@ def cross_balance(read,out,df,main,info,sets):
             f'and NDX {pick("TL1 trend and momentum","NDX")}. The magnitude can improve while the sign stays negative.']
     a=now.loc['tffSPX']
     b=now.loc['tffNDX']
-    if min(a.value,b.value)>90:
+    if (pd.notna(a.reference) and a.reference==b.reference and a.value>90 and b.value>90):
         L += [f'- **Crowding.** The SPX and NDX leveraged net readings are high even against their own histories '
             f'(p{a.value:.1f} and p{b.value:.1f} on {a.reference}). A large existing directional short to squeeze is hard '
             'to establish from these aggregates. Relative rank, net exposure and gross leverage answer different questions.']
+    term=now.loc['term']
+    term_note=(f'The daily atlas measures {num(term.value)} points on {term.reference} using both available closes. '
+               'The two printed dates matter.' if pd.notna(term.value) and pd.notna(term.reference)
+               else 'There is no complete contemporaneous pair of closes in the daily atlas.')
     L+=[f'- **Dollar.** {pick("Dollar positioning","USD versus seven currencies, leveraged funds")}. '
         f'The DXY contract has a separate leveraged percentile of {disp(now.at["tffDXY","value"],1)}. '
         f'{pick("Dollar drivers","USD versus EUR")}. {pick("Dollar drivers","USD versus JPY")}. '
         'The residuals above use earlier betas. They neither establish safe-haven demand nor identify a causal policy shock.',
         f'- **Volatility.** {pick("Realized volatility","SPX")}. The desk term print was '
-        f'{pick("Implied term","VIX less VIX3M")}. The daily atlas measures {num(now.at["term","value"])} points '
-        f'on {now.at["term","reference"]} using both available closes. The two printed dates matter.',
+        f'{pick("Implied term","VIX less VIX3M")}. '+term_note,
         f'- **Co-movement.** {pick("SPX correlations","NDX")}. A broad equity move can generate many similar US growth-stock '
         'paths in the same event. The 60-session SPX versus Treasury yield coefficient is shorter and uses yield differences.',
         '', '## Flows, economy and credit','',
@@ -197,10 +200,12 @@ def cross_balance(read,out,df,main,info,sets):
         f'its excess premium changed {num(now.at["EBP3","value"],1)} bp. The [funding table](funding.md) separates financial paper, '
         'overnight transactions and collateral effects. There are too few observations to infer that today’s reserve spreads discriminate reliably.',
         '','## Calendar cross-check','',
-        'The first two rows per market use the same historical calendar dates. The last pair narrows the sample to earlier losses '
-        'over both horizons. As-of losses need not be as large as today’s.','',
+        'Each market uses the same historical anniversaries. The second group keeps only dates after five- and 20-session '
+        'losses of any size.'+('' if info['to_first_month_end'] else
+        ' The first month has closed. Only the comparison through the next month-end is shown.'),'',
         '|Index|Prior condition|Endpoint|n|Higher|Median|Range|','|---|---|---|---:|---:|---:|---|']
-    for t in season[season.group.isin(['all','both'])&season.slice.isin(['to_month_end','to_next_month_end'])].itertuples():
+    periods=['to_month_end','to_next_month_end'] if info['to_first_month_end'] else ['next_month']
+    for t in season[season.group.isin(['all','both'])&season.slice.isin(periods)].itertuples():
         end=info['first_month_end'] if t.slice=='to_month_end' else info['through']
         L.append(f'|{t.asset}|[{"5d and 20d losses" if t.group=="both" else "All years"}]({t.chart})|{end}|'
                  f'{t.n}|{t.up}|{pct(t.median_pct)}|{pct(t.low_pct)} to {pct(t.high_pct)}|')
@@ -227,8 +232,8 @@ def lens_notes(read,out,info,sets,sums,z,monthly):
        'Adjacent windows recycle dates. [All lengths](tenor_context.md).','']
     L+=['Historical SPX changes over **US sessions** below, regardless of which market selected the date. '
        'The three counts are **flat or up / down / much worse**. No row is a new independent vote.','',
-       f'|What picked the dates|Counts|+5|+20|+{h}|',
-       '|---|---:|---:|---:|---:|']
+       '|What picked the dates|Counts|+5|'+('+20|' if h>20 else '')+f'+{h}|',
+       '|---|'+'---:|'*(4 if h>20 else 3)]
     for code,title in [('SPX60','SPX · 60'),('SPX120','SPX · 120'),('SHAPE','SPX · 120, shape'),
                           ('SPXTURN','SPX · since turn'),('DTW','SPX · 120, time warp'),('BASKET120','Six markets'),
                           ('NDX120','Nasdaq 100'),('SOX120','Semiconductors'),('DOW120','Dow · 120'),('FULL','Full macro state'),
@@ -238,8 +243,9 @@ def lens_notes(read,out,info,sets,sums,z,monthly):
         if code not in b.index:
             continue
         a=b.loc[code]
+        extra=f'{pct(a.median_20)}|' if h>20 else ''
         L.append(f'|[{title}]({a.first_page})|{a.rebound} / {a.continue_down} / {a.worse}|'
-                 f'{pct(a.median_5)}|{pct(a.median_20)}|{pct(a["median"])}|')
+                 f'{pct(a.median_5)}|{extra}{pct(a["median"])}|')
     L.append('')
     p=monthly[monthly.months.eq(3)].set_index('group')
     L += [f'- **Very long prices.** From the 12-month matches the median three-month change was '
@@ -254,19 +260,67 @@ def lens_notes(read,out,info,sets,sums,z,monthly):
         L+=[f'- **Macro.** The first two full-state matches, {linked(a,"figure")} and {linked(t,"figure")}, gave '
             f'{pct(a.move_3)} and {pct(t.move_3)} over three months on {a.series}. '
             f'CAPE and earnings growth account for {f.share_pct.sum():.0f}% of the first match’s squared distance. '
-            'The full state uses revised monthly valuation and earnings histories. The release-based comparison changes the '
-            'economic information set. [How those two states differ](../phase3/macro_contrast.md).']
+            'The full state uses revised monthly valuation and earnings histories. '
+            '[How those two states differ](../phase3/macro_contrast.md).']
+        m=read('months.csv',3)
+        def members(name):
+            return set(m.loc[m.panel.eq(name),'month'])
+        full=members('FULL')
+        same=[]
+        for key,title in [('EX_VAL','removing valuation and earnings'),('CORPORATE','adding corporate spreads')]:
+            if full==members(key):
+                same.append(title)
+        # The edition and reference month can differ even when the economic unit agrees.
+        now=read('state_now.csv',3).set_index(['panel','feature'])
+        both=[('FULL','delta_cpi'),('RELEASE','vintage_delta')]
+        tail=''
+        if all(k in now.index and pd.notna(now.at[k,'observation']) and pd.notna(now.at[k,'reference']) for k in both):
+            left,right=(now.loc[k] for k in both)
+            tail=(f' The six-month inflation change is {num(left.observation)} pp through {str(left.reference)[:7]} in FULL and '
+                  f'{num(right.observation)} pp through {str(right.reference)[:7]} in RELEASE. '
+                  'The available months and variables both change.')
+        if members('RELEASE'):
+            dup=(' The same dates recur after '+' and '.join(same)+'.' if same else '')
+            released=m[m.panel.eq('RELEASE')].sort_values('rank').iloc[0]
+            L.append(f'- **Sensitivity to dates.** The first-edition panel [RELEASE](../phase3/macro_state.md) '
+                     f'shares {len(full&members("RELEASE"))}/{len(full)} months with FULL and ranks {released.month} first.'
+                     +dup+tail)
+        gaps=[]
+        for key,name in [('tips','real yield'),('cape','CAPE')]:
+            pool=dif[dif.panel.eq('FULL')&dif.feature.eq(key)]
+            if len(pool)==len(full) and pool.difference.lt(0).all():
+                gaps.append(name)
+        if gaps:
+            L.append('  The current US '+' and '.join(gaps)+
+                     (' both exceed' if len(gaps)>1 else ' exceeds')+
+                     ' every counterpart in the FULL matches. Treat the closest state as an incomplete resemblance.')
     cap=read('capex_comparison.csv',4).set_index('episode_id').loc['US_TELECOM']
     a=z[z.group.eq('MARKER')&z.episode.eq(cap.episode)].iloc[0]
     t=z[z.group.eq('CLOSEST')&z.episode.eq(cap.episode)].iloc[0]
     L += [f'- **Investment.** The four buyers’ cash purchases rose from {cap.current_prior_capex_ocf_pct:.1f}% '
          f'to {cap.current_capex_ocf_pct:.1f}% of operating cash in the year to {cap.current_ttm_end}. '
          f'{cap.historical_issuer} reached {cap.capex_ocf_pct:.1f}% for fiscal {int(cap.historical_fy)}. '
-         'That full-year ratio is a retrospective comparison. '
+         'That full-year ratio is retrospective and played no role in dating either historical comparison. '
          f'The buyers still grew operating cash {pct(cap.current_ocf_yoy_pct)}. Their total purchases include non-AI spending. '
          f'For telecoms, the published milestone {linked(a,"figure")} and the nearest price month {linked(t,"figure")} '
          f'gave three-month NDX changes of {pct(a.move_3)} and {pct(t.move_3)}. These dates share the same boom. '
          '[Cash-flow overlays](../phase4/capex_charts.md).']
+    chosen=read('scenarios.csv')
+    milestones=chosen[chosen.lens.eq('BOOM')]
+    pricing=chosen[chosen.lens.eq('BOOMPATH')]
+    shared=set(milestones.detail)&set(pricing.detail)
+    if shared and len(milestones)==len(pricing)==len(shared):
+        note=(f'Both rows use the same {len(shared)} booms with modern SPX paths out of {len(z[z.group.eq("CLOSEST")])} '
+              'local equity windows. The dates move from the first close after a milestone to a price-matched month-end. ')
+        if max(info["prior_5"],info["prior_20"])<0:
+            note+=(f'{milestones.prior_both_down.sum()} of {len(milestones)} milestones and '
+                   f'{pricing.prior_both_down.sum()} of {len(pricing)} price dates had declines at both lengths. '
+                   f'The respective numbers matching the size in volatility units were {milestones.meets_scaled.sum()} '
+                   f'and {pricing.meets_scaled.sum()}. ')
+        L+=['- **Two clocks for the same booms.** '+note+'These comparisons describe investment timing. '
+            'They offer little direct evidence on how a loss of today’s size resolves.' if max(info["prior_5"],info["prior_20"])<0
+            and not (milestones.meets_scaled.any() or pricing.meets_scaled.any())
+            else '- **Two clocks for the same booms.** '+note.strip()]
     events=read('event_summary.csv',4)
     e=events[events.asset.eq('USH_DOW_D')&events.basis.eq('interrupted_days')]
     tar=events[events.asset.eq('SPX')&events.event.eq('tariff')&events.basis.eq('elapsed_days')]
@@ -304,12 +358,14 @@ def signposts(read,main,info):
     c=d.loc['carry']
     def med(z):
         return f'{pct(z.median_yes)} ({z.yes}) vs {pct(z.median_no)} ({z.no})'
+    prompt='Does the bounce hold?' if main=='BOTH' else 'Does price finish above the short mean?'
+    warning='a continuing decline' if main=='BOTH' else 'a negative ending'
     return ['## What would change the reading','',
-       f'1. **Does the bounce hold?** The first close was higher in {ratio(one.yes_r,one.n_r)} rebounds and '
+       f'1. **{prompt}** The first close was higher in {ratio(one.yes_r,one.n_r)} rebounds and '
        f'{ratio(one.yes_fall,one.n_fall)} negative endings. By {date(info["first_five"])}, look for a close above the running '
        f'five-session mean. That happened in {ratio(t.yes_r,t.n_r)} rebounds versus {ratio(t.yes_fall,t.n_fall)} losses. '
        f'From session five onward, median change **above vs otherwise** was {med(t)}. Repeated closes below it and a fresh low '
-       'would shift the balance toward a continuing decline.',
+       f'would shift the balance toward {warning}.',
        f'2. **Does funding ease?** Where the AA financial paper–bill gap narrowed by the fifth close, '
        f'the rest of the SPX move versus a flat or wider gap was {med(a)}. The wider date set gives {med(b)}. '
        'The gap also moves with bill scarcity. I would give greater weight to simultaneous cash-credit deterioration, '
@@ -327,7 +383,6 @@ def daily_desk(read,main,info):
     c=read('diagnostic_summary.csv').set_index(['sample','metric'])
     state=read('technical_states.csv')
     active=state[state['sample'].eq(main)&state.current]
-    vol=now.loc['term']
     tff=now.loc['tffSPX']
     L=['## The public desk cross-check','']
     if len(active):
@@ -336,18 +391,31 @@ def daily_desk(read,main,info):
            f'{disp(now.at["breadthshort","value"],0)} of nine equity indexes are above SMA5. '
            f'Among the {t.n} matching technical states in this sample, {t.rebound} ended flat or higher, '
            f'{t.continued} lower and {t.worse} much lower. The public TL1 momentum turns are [separate](desk_state.md).')
-    if pd.notna(tff.value):
-        usd=now.at['usd21','value']
-        L.append(f'- **Crowd and currency.** Leveraged funds’ weekly SPX and NDX net positions ranked at '
-             f'p{tff.value:.1f} and p{disp(now.at["tffNDX","value"],1)} as of {tff.reference}. '
-             +('That weakens a crowded-short story even when net contracts are negative. ' if tff.value>=90 else
-               'Futures positions also include basis trades and hedges. ')+
-             f'DXY moved {pct(usd)} over 21 sessions, {num(now.at["usdres","value"])} pp beyond its earlier US two-year sensitivity.')
-    if pd.notna(vol.value):
-        L.append(f'- **Stress.** VIX less VIX3M was {num(vol.value)} points on {vol.reference}. '
-          f'The three-month excess bond premium change was {num(now.at["EBP3","value"],1)} bp through {now.at["EBP3","reference"]}. '
-          f'SOFR less IORB was {num(now.at["SOFR_IORB","value"],1)} bp on {now.at["SOFR_IORB","reference"]}. '
-          'Separate a wider corporate risk premium from a breakdown in overnight funding.')
+    def valid(tag):
+        return pd.notna(now.at[tag,'value']) and pd.notna(now.at[tag,'reference'])
+    ndx=now.loc['tffNDX']
+    rank=[]
+    for k,v in [('SPX',tff),('NDX',ndx)]:
+        if valid('tff'+k):
+            rank.append(f'{k} p{v.value:.1f} on {v.reference}')
+    crowd=('Weekly leveraged net positions were '+', '.join(rank)+'. ' if rank else
+           'No contemporaneous leveraged positioning observation. ')
+    if len(rank)==2 and tff.reference==ndx.reference and min(tff.value,ndx.value)>=90:
+        crowd+='High historical ranks weaken a crowded-short reading. Basis trades and hedges are included. '
+    if valid('usd21'):
+        crowd+=f'DXY moved {pct(now.at["usd21","value"])} over its own 21 sessions to {now.at["usd21","reference"]}. '
+    if valid('usdres'):
+        crowd+=(f'Over 21 shared observations to {now.at["usdres","reference"]}, the dollar residual against '
+                f'earlier US two-year sensitivity was {num(now.at["usdres","value"])} pp.')
+    L.append('- **Crowd and currency.** '+crowd.strip())
+    stress=[]
+    for k,text,unit,digits in [('term','VIX less VIX3M','points',2),('EBP3','The three-month change in the excess bond premium','bp',1),
+                               ('SOFR_IORB','SOFR less IORB','bp',1)]:
+        if valid(k):
+            stress.append(f'{text} was {num(now.at[k,"value"],digits)} {unit} on {now.at[k,"reference"]}.')
+        else:
+            stress.append(f'{text} has no current reading.')
+    L.append('- **Stress.** '+' '.join(stress)+' Separate a wider corporate risk premium from a breakdown in overnight funding.')
     def belongs(place):
         out=[]
         for k,labelled in [('usd21','the dollar’s 21-session move'),('rvpct','realised vol rank'),('tffSPX','SPX positioning'),
@@ -477,12 +545,15 @@ def build(work,out,cutoff):
            f'{modern.rebound} of {modern.n} finished flat or higher. The median was {pct(modern.final)}. '
            f'{modern.keep_falling} had smaller losses and {modern.much_worse} had severe losses. '
            'The VIX history defines the split, so the date is independent of the forward return.']
+    if not dual:
+        L+=['- **Reading the groups.** “Rebound” means a flat or positive ending and “keep falling” a smaller loss. '
+            'They name the endings in the historical tables. The present lead-in need not have fallen.']
     if dual:
         L+=['- **What would change the view.** A failure to recover the five-session mean by '
             f'{date(info["first_five"])}, new closing lows and a widening paper–bill gap would make the loss paths more relevant. '
             'A durable recovery would be easier to credit if dollar pressure also eased. [First-week comparisons](early.md).']
     L+=['',f'Public snapshot at {cutoff:%d %b %Y, %H:%M UTC}. No backtest or forecast probabilities. '
-        '[All dated scenarios](scenarios.html) · [Monthly evidence](monthly_evidence.md) · '
+        '[Offline phone edition](brief.html) · [All dated scenarios](scenarios.html) · [Monthly evidence](monthly_evidence.md) · '
         '[Desk indicators](desk_balance.md) · [Cross-market atlas](companions.md)','']
     L+=calendar_note(read,info)
     L+=distributions(sets,counts,main,ledger,info,era)

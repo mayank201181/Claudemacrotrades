@@ -76,6 +76,20 @@ def support(prices, run):
     return np.bincount(np.minimum(limit, WINDOWS[-1]), minlength=WINDOWS[-1] + 1)[::-1].cumsum()[::-1][WINDOWS]
 
 
+def default_clock(dates, picks, endpoints):
+    """Elapsed time in the displayed volatility matches, before any seven-day screen."""
+    window = min(120, int(picks.window.max()))
+    ends = endpoints[(picks.method.eq("vol") & picks.window.eq(window)).to_numpy()]
+    assert len(ends)
+    def extent(values):
+        low, high = int(values.min()), int(values.max())
+        return str(low) if low == high else f"{low}–{high}"
+    return dict(window=window, last=str(dates[-1]), n=len(ends),
+                weekdays=int(np.busday_count(dates[-1-window], dates[-1])),
+                prior=extent(np.busday_count(dates[ends-window], dates[ends])),
+                **{f"days{h}": extent((dates[ends+h]-dates[ends]).astype(int)) for h in (20, 60)})
+
+
 def audit_pair(folder, scans, row, cutoff, status):
     dates, prices = load_tape(folder, row, cutoff)
     x = dates.to_numpy(dtype="datetime64[D]")
@@ -117,7 +131,7 @@ def audit_pair(folder, scans, row, cutoff, status):
         widths["retained_" + method] = 0
     summary.update(cross_current=0, cross_history=0, cross_continuation=0,
                    flagged_union=0, retained_7d=0, distinct_flagged_endpoints=0)
-    flags = None
+    flags = clock = None
     if selected:
         original = pd.read_parquet(scans / name / "matches.parquet")
         assert len(original) == selected and original.asset.eq(name).all()
@@ -127,6 +141,7 @@ def audit_pair(folder, scans, row, cutoff, status):
         assert (j >= k).all() and (j + FOLLOW < t - k).all()
         assert np.array_equal(x[j], original.end.to_numpy(dtype="datetime64[D]"))
         assert np.array_equal(x[j-w], original.start.to_numpy(dtype="datetime64[D]"))
+        clock = default_clock(x, original, j)
         old = segments(x, 14)
         assert (old[j-k] == old[j+FOLLOW]).all() and (old[t-k] == old[t]).all()
         past, current, after = run[j-k] != run[j], run[t-k] != run[t], run[j] != run[j+FOLLOW]
@@ -152,7 +167,7 @@ def audit_pair(folder, scans, row, cutoff, status):
         assert int(widths.selected_14d.sum()) == selected
         assert int(widths.retained_7d.sum()) == summary["retained_7d"]
     summary["flagged_pct"] = 100 * summary["flagged_union"] / selected if selected else np.nan
-    return summary, widths, flags, (x, prices)
+    return summary, widths, flags, (x, prices), clock
 
 def hourly_coverage(work, cutoff, asset, folder):
     """Study gaps in the primary 60-minute comparison, before daily quote cleaning."""
@@ -358,7 +373,40 @@ def _draw_krw(report, rows, lines, out):
     title(.07, height-.39, "All dates in the companion CSV. This is a short historical illustration only.", 10, muted)
     fig.savefig(out)
 
-def report_text(pairs, windows, krw, krw_dates, cutoff, hourly):
+def clock_text(clocks):
+    """Link each snapshot to the dated PNG and show how much calendar time its labels cover."""
+    dates = sorted(clocks, key=lambda x: (-x["weekdays"], x["asset"]))
+    longest = [r for r in dates if r["window"] == 120][:3]
+    caution = "**The horizon counts completed rolls.**"
+    if longest:
+        details = []
+        for r in longest:
+            count = "one match" if r["n"] == 1 else f'{r["n"]} matches'
+            details.append(f'[{r["asset"]} through {r["last"]}]({r["png"]}) spans {r["weekdays"]} weekdays '
+                           f'({count}, +20 in {r["days20"]} calendar days and +60 in {r["days60"]})')
+        caution = ("**A +20 label counts completed rolls. Missing weekdays can stretch the horizon.** "
+                   "These current 120-change windows span the most weekdays. " + ". ".join(details) + ". "
+                   "[Elapsed time by pair](#elapsed-time-by-pair) gives the exact range for each card.")
+    lines = [
+        "## Elapsed time by pair",
+        "",
+        "The [default volatility cards](wide/chart_index.csv) use 120 observed changes where possible. "
+        "The weekday columns count Monday through Friday, including holidays, after the starting close "
+        "through the endpoint. The last two columns count all calendar days from each historical endpoint "
+        "through the indicated observation. Ranges span the selected matches before the seven-day check. "
+        "A single match supplies no dispersion estimate.",
+        "",
+        "| Pair and last roll | Changes | Current weekdays | Prior weekdays | Matches | Days to +20 | Days to +60 |",
+        "|---|---:|---:|---:|---:|---:|---:|",
+    ]
+    for r in dates:
+        lines.append(f'| [{r["asset"]} · {r["last"]}]({r["png"]}) | {r["window"]} | {r["weekdays"]} | '
+                     f'{r["prior"]} | {r["n"]} | {r["days20"]} | {r["days60"]} |')
+    return caution, lines
+
+
+def report_text(pairs, windows, krw, krw_dates, cutoff, hourly, clocks):
+    caution, durations = clock_text(clocks)
     total = int(pairs.selected_14d.sum())
     lost = int(pairs.flagged_union.sum())
     affected = pairs.loc[pairs.flagged_union > 0].sort_values(["flagged_pct", "asset"], ascending=[False, True])
@@ -374,6 +422,8 @@ def report_text(pairs, windows, krw, krw_dates, cutoff, hourly):
         f"seven calendar days.** {len(affected)} of the {len(have)} pairs with a selection are affected. "
         f"Of {w14:,} available pair and window combinations, {w7:,} still have at least one eligible "
         "historical date. Repeated dates across lengths, ranks and metrics count separately in the row totals.",
+        "",
+        caution,
         "",
         f"The audit covers {len(pairs)} direct spot pairs through {cutoff.isoformat()}. "
         f"{int((g10.widths_7d > 0).sum())} of {len(g10)} G10 pairs retain some support. "
@@ -443,6 +493,8 @@ def report_text(pairs, windows, krw, krw_dates, cutoff, hourly):
                      f"{r.cross_continuation:,} | {r.flagged_union:,} | {r.flagged_pct:.2f}% |")
     lines += [
         "",
+        *durations,
+        "",
         "## What was checked",
         "",
         f"- All {len(WINDOWS):,} daily widths from {WINDOWS[0]} to {WINDOWS[-1]} changes were evaluated "
@@ -477,11 +529,14 @@ def build(work: Path, output: Path, cutoff: pd.Timestamp, *, core=None, home=Non
         if marker.is_file() and cutoff != pd.Timestamp(marker.read_text().strip()):
             raise ValueError("FX sensitivity cutoff mismatch")
     status = pd.read_csv(scans / "status.csv").set_index("asset")
-    pairs, widths, flagged, hours = [], [], [], []
+    pairs, widths, flagged, hours, clocks = [], [], [], [], []
     for folder, filename in ((core, "coverage_fx.csv"), (wide, "coverage_extended_fx.csv")):
         src = pd.read_csv(folder / filename)
         for row in src.itertuples(index=False):
-            summary, grid, flags, tape = audit_pair(folder, scans, row, cutoff, status)
+            summary, grid, flags, tape, clock = audit_pair(folder, scans, row, cutoff, status)
+            if clock:
+                subdir = "charts" if folder == core else "wide/charts"
+                clocks.append(dict(asset=row.asset, png=f"{subdir}/{row.asset}.png", **clock))
             if "Yahoo" in str(row.source) or not row.n:
                 source = "fx" if folder == core else "extended_fx"
                 audit = hourly_coverage(work, cutoff, row.asset, source)
@@ -511,7 +566,8 @@ def build(work: Path, output: Path, cutoff: pd.Timestamp, *, core=None, home=Non
     write(flagged, output / "fx_continuity_flags.csv.gz")
     write(krw_dates, output / "fx_continuity_krw.csv")
     krw_plot(krw, krw_dates, lines, output / "fx_continuity_krw.png")
-    (output / "fx_continuity.md").write_text(report_text(pairs, widths, krw, krw_dates, cutoff, hourly), encoding="utf-8")
+    body = report_text(pairs, widths, krw, krw_dates, cutoff, hourly, clocks)
+    (output / "fx_continuity.md").write_text(body, encoding="utf-8")
     return pairs
 
 

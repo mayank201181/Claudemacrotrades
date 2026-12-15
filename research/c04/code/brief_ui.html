@@ -1,0 +1,100 @@
+
+header{padding:12px max(calc((100% - 798px) / 2),13px)}
+#intro{margin:15px 4px 9px}#intro h2{font:600 clamp(19px,4.4vw,28px)/1.16 Georgia,serif;letter-spacing:-.018em;margin:6px 0 9px;color:#0d3041}
+#intro p{line-height:1.43}#intro #start{font-variant-numeric:tabular-nums;font-size:14px}
+#band{display:flex;gap:6px;margin-top:11px}#band select{flex:1;min-width:0;font-size:14px}#group{background:#163b4b;color:#fff;border-color:#163b4b}
+#intro details{margin-top:3px;border-top:1px solid var(--rule)}
+#intro summary{cursor:pointer;color:#075866;font-weight:620;padding:6px 0;font-size:14px}
+#intro table th,#intro table td{padding:6px 5px}#cases{background:white;border:1px solid var(--rule);margin-bottom:8px}
+#cases tbody tr:last-child{border-top:2px solid #bfced5}#cases button{background:transparent;border:none;color:#005e65;font-weight:650;min-height:28px;text-align:left;text-decoration:underline;text-underline-offset:3px;padding:1px 3px;font-size:inherit}
+#cases tr:has(button[aria-pressed=true]){background:#dfefec}
+#early tr:last-child{font-weight:normal}#source{font-size:11px;color:#496071;overflow-wrap:anywhere}
+#box #stats caption{text-align:left;color:#24485a;font-weight:600;padding:5px 0}#stats .episode{font-size:12px;color:var(--ink)}
+#stats .episode tr:last-child{background:white;font-weight:normal}#stats .episode td:first-child{white-space:nowrap}
+#stats .episode button{padding:0;border:none;min-height:32px;color:#005e65;text-decoration:underline;font-size:inherit}
+#stats .episode td:first-child i{width:12px;margin-right:4px}
+nav{margin:6px 0 10px}#stats .note{font-size:12px}
+#asset{min-width:0}
+@media(max-width:610px){#intro{margin:12px 3px 7px}#intro table th,#intro table td{padding:4px 3px}
+#cases{font-size:12px}#intro #start{font-size:13px}#intro summary{font-size:13px}#stats .episode{font-size:11.5px}}
+@media(max-width:375px){#intro #start{font-size:11.8px}#cases{font-size:11.4px}#intro table th,#intro table td{padding:4px 2px}#stats .episode{font-size:11.1px}}
+@media(max-width:347px){#cases,#stats .episode{font-size:10.7px}#stats .episode td{padding:5px 1px}#intro table th,#intro table td{padding:4px 1px}#intro #start{font-size:11.3px}#band select{font-size:12px}}
+<!--INTERACTIONS-->
+const groups={All:'Nearest declines',Rebound:'Flat or higher',Continue:'Smaller loss',Worse:'Much worse',
+   SPX:'SPX paths',Basket:'Six markets',Markets:'By market',Overnight:'Overnight',History:'Long history',
+   Macro:'Macro outcomes',Inputs:'Macro inputs',Booms:'Investment cycles',Spending:'Company accounts',
+   Events:'Event clocks',Calendar:'Seasonal'};
+function jump(key,item=0){
+  $('asset').value=key;
+  show();
+ if(item>0){focus=item;$('datepick').value=key+'/'+item;legend();plot()}
+  $('band').scrollIntoView({block:'start'});
+}
+function prepareMenu(picker){
+ const earliest={},dates=[];
+ let section='';
+ let bucket;
+ for(const p of pages){
+   if(section!==p.section){
+     section=p.section;
+     bucket=make('optgroup');bucket.label=groups[section];picker.append(bucket);
+     earliest[section]=p.key;opt($('group'),p.key,bucket.label);
+   }
+   const label=p.rowLabels&&p.tableUnit==='SPX %'?groups[section]+' · '+p.foot.split('.')[0]:
+        (p.category==='Policy and politics'?p.title+' · '+p.subtitle:
+        (p.key.includes('BASKET-')||section==='SPX'?p.title+' · '+p.subtitle.split(' · ').at(-1):
+          p.title+' · '+p.key));
+   const o=make('option',label);o.value=p.key;bucket.append(o);
+   if(section==='All')p.lines.slice(1).forEach((v,j)=>dates.push([v.end,p.key,j+1,v.ending]));
+ }
+ $('group').onchange=e=>jump(e.target.value);
+ $('datepick').options[0].textContent='SPX dates · '+dates.length;
+ for(const [day,key,i,label] of dates.sort((a,b)=>b[0].localeCompare(a[0])))opt($('datepick'),key+'/'+i,date(day)+' · '+label);
+ $('datepick').onchange=e=>{
+   if(!e.target.value)return;
+   let [key,i]=e.target.value.split('/');jump(key,+i)
+ };
+ document.querySelectorAll('button[data-jump]').forEach(b=>b.onclick=()=>jump(earliest[b.dataset.jump]));
+}
+function summaryTable(){
+ const panel=preview;
+ const section=panel.section;
+ $('group').value=pages.find(p=>p.section===section).key;
+ $('datepick').selectedIndex=0;
+ document.querySelectorAll('button[data-jump]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.jump===section));
+ $('source').textContent='Source panel  /  '+panel.origin;
+ if(panel.swings){
+   const details=make('details');
+   details.append(make('summary','Into the high and off the low'));
+   for(const [k,title] of [[0,'High'],[1,'Low']]){
+     const tbl=make('table'),row=make('tr');
+     for(let tag of [title,'Age','Into','After'])row.append(make('th',tag));
+     tbl.append(row);
+     panel.swings.forEach((sw,j)=>{
+       const tr=make('tr'),[d,n,a,b]=sw[k],h=make('td'),line=make('i');
+       line.style.background=colors[j];
+       h.append(line,date(d));tr.append(h);
+       tr.append(make('td',n),make('td',sign(a)),make('td',sign(b)));
+       tbl.append(tr);
+     });
+     details.append(tbl);
+   }
+   details.append(make('p','Native moves in '+panel.moveUnit+' before and after the extreme. Age counts changes from the first occurrence to the match. Colours refer to the legend above.'));
+   $('stats').append(details)
+ }
+ if(!panel.rowLabels)return;
+ const table=make('table',undefined,'episode'), h=make('tr');
+ const cap=make('caption',panel.tableUnit==='SPX %'?'SPX changes in % · tap a date to isolate':'Forward move · '+panel.tableUnit);table.append(cap);
+ ['Match',...panel.rowLabels].forEach(v=>h.append(make('th',v)));
+ table.append(h);
+ panel.lines.slice(1).forEach((b,k)=>{
+   const row=make('tr'), first=make('td'), sw=make('i');
+   sw.style.background=colors[k+1];
+   const stamp=make('button',date(b.end).replace('Sept','Sep').replace(/ (\d\d)(\d\d)$/,' ’$2'));
+   stamp.onclick=()=>{$('legend').children[k+1].click();$('box').scrollIntoView({block:'start'})};
+   first.append(sw,stamp);row.append(first);
+   for(const v of b.data)row.append(make('td',sign(v,panel.tableUnit==='bp'?1:2),v>0?'plus':v<0?'minus':''));
+   table.append(row)
+ });
+ $('stats').append(table)
+}

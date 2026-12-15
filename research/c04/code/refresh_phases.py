@@ -120,8 +120,9 @@ def publish(work,root,cutoff,fetch=False):
     macro(work,root,cutoff)
     cycles(work,root,cutoff,fetch)
     crosscheck(work,root,cutoff)
-    import synthesis
+    import synthesis,brief
     synthesis.build(work,root/'phase5',cutoff)
+    brief.build(root)
     import source_limits,release
     source_limits.build(work,root,cutoff)
     release.overview(work,root,cutoff)

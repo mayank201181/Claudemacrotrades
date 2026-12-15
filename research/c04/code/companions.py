@@ -581,13 +581,15 @@ def report(output, dates, panel, coverage, summary, clock, n_pages):
         f"to every historical line across {n_pages:,} pages. A repeated current path is the comparator for that page.",
         "- The starting date is the SPX **match** in the scenario ledger. The originating macro or policy date can "
         "differ. Use the same or most recent earlier local close, up to three calendar days old, at the start and "
-        f"at +1, +3, +5, +10, +20 and +{h} SPX sessions. A horizon needs a fresh print after the local start. "
+        "at +1, +3, +5, +10, +20"+(f" and +{h}" if h!=20 else "")+" SPX sessions. "
+        +(f"The supplemental +20 observation extends past the +{h} scenario endpoint. " if h<20 else "")+
+        "A horizon needs a fresh print after the local start. "
         "A holiday without one stays blank. Two horizons may use the same print. No interpolation.",
         "- A gap exceeding seven calendar days for FX including DXY, or fourteen elsewhere, breaks the history. "
         "Early valid horizons remain when a later one fails. A chart can end at the last observed close before a "
         "gap or stale endpoint. Only eligible closes enter the medians.",
         "- Each line shows up to sixty local changes before its match, followed by observed local closes through "
-        "the US cutoff. Months on the axis are elapsed calendar days divided by 365.2425/12 from the local "
+        "the later of the US endpoint and the 20th close. Months on the axis are elapsed calendar days divided by 365.2425/12 from the local "
         "match. The black line stops at the latest local comparison. Tap a historical line for its SPX dates.",
         "- US yields and the 10Y less 2Y slope are in bp. VIX is in index points. Other changes are percentages "
         "of the absolute anchor price. A higher FX quote means a stronger first currency. HYG/LQD is the ratio "

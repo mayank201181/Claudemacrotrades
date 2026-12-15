@@ -149,7 +149,7 @@ def datasets(work, cutoff, log):
     add("US_RATE", long["Long Interest Rate"]*100, "bp")
     add("US_EPS", local("SHILLER_E_M"))
     # CAPE source is a level, but the chart measures point changes in P/E.
-    add("US_CAPE", local("SHILLER_CAPE_M"), "turns")
+    add("US_CAPE", local("SHILLER_CAPE_M", "turns"), "turns")
     dow = local("USH_DOW_D", freq="D")
     daily_link(work, dow, cutoff, log)
     add("DOW_D", dow, freq="D")

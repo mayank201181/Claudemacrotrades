@@ -265,6 +265,49 @@ def capacity(positions, spacing):
     return take[-1]
 
 
+def check_default_clocks(work, phase):
+    """Reconstruct displayed time spans independently from the public snapshot dates."""
+    cards = pd.read_csv(phase / "wide" / "analogs_now.csv")
+    links = pd.read_csv(phase / "wide" / "chart_index.csv").set_index("asset").default_png
+    summary = (phase / "fx_continuity.md").read_text()
+    table = summary.split("## Elapsed time by pair\n", 1)[1].split("\n## ", 1)[0]
+    printed = [line for line in table.splitlines() if line.startswith("| [")]
+    expected = []
+    count = 0
+    for folder, row in inventory(work):
+        name = row.asset
+        selected = cards.loc[cards.asset == name]
+        if selected.empty:
+            assert name not in links.index
+            continue
+        assert selected.method.eq("vol").all() and selected["as_of"].eq(row.last).all()
+        assert selected.window.nunique() == selected.current_start.nunique() == 1
+        width = int(selected.window.iloc[0])
+        dates = tape(work, folder, row).index
+        assert str(dates[-1-width].date()) == selected.current_start.iloc[0]
+        current = len(pd.bdate_range(selected.current_start.iloc[0], row.last, inclusive="right"))
+        prior, short, long = [], [], []
+        for r in selected.itertuples():
+            j = dates.get_loc(r.end)
+            assert str(dates[j-width].date()) == r.start
+            prior.append(len(pd.bdate_range(r.start, r.end, inclusive="right")))
+            for h, store in ((20, short), (60, long)):
+                expiry = pd.Timestamp(getattr(r, f"expiry_{h}"))
+                assert dates[j+h] == expiry
+                store.append((expiry - pd.Timestamp(r.end)).days)
+        def bounds(values):
+            return "–".join(map(str, sorted({min(values), max(values)})))
+        png = (phase / "wide" / links[name]).resolve()
+        assert png.is_file()
+        path = png.relative_to(phase.resolve()).as_posix()
+        expected.append(f"| [{name} · {row.last}]({path}) | {width} | {current} | {bounds(prior)} | "
+                        f"{len(selected)} | {bounds(short)} | {bounds(long)} |")
+        count += len(selected)
+    assert sorted(printed) == sorted(expected)
+    return (f"{len(expected)} dated FX cards and {count} matches. Current and prior weekday counts, "
+            "calendar days to +20 and +60, and chart links independently verified.")
+
+
 def check_fridays(work, phase):
     folder, row = next((folder, r) for folder, r in inventory(work) if r.asset == "USDKRW")
     series = tape(work, folder, row)
@@ -353,6 +396,7 @@ def run(work: Path, phase: Path) -> bool:
         ("FX eligibility", check_support),
         ("FX gap flags", check_flags),
         ("FX primary hourly clock", check_hours),
+        ("FX elapsed time on default cards", check_default_clocks),
         ("USDKRW Friday templates", check_fridays),
         ("USDKRW refresh cases", check_refresh_cases),
     ):
