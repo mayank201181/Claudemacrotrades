@@ -89,6 +89,19 @@ def test_measurements_and_range():
     assert m.measurements(f)["extension"]["20"]["atr"] is None and m.year_range(f)["pct"] is None
 
 
+def test_whole_bp_realized_volatility_preserves_equal_window_ranks():
+    # Include ordinary percentage-point to bp round trips and permuted moves.
+    bp = np.random.default_rng(SEED).integers(-4, 5, 390).cumsum() + 400
+    f = frame(len(bp))
+    f.loc[:, ["close", "high", "low"]] = np.tile((bp / 100 * 100)[:, None], (1, 3))
+    moves = np.diff(bp)
+    moments = [20 * sum(w*w) - sum(w)**2 for w in np.lib.stride_tricks.sliding_window_view(moves, 20)]
+    for n in (300, 325, 350, 375, 390):
+        result = m.measurements(f.iloc[:n], bp=True)["rv20"]
+        pctile, count = m.rank(moments[:n-20])
+        assert (result["pct"], result["n"]) == (pctile, count)
+
+
 def test_closed_periods():
     f = frame(1600)
     a = m.agreement("EURUSD", "g10_fx", f, 1)

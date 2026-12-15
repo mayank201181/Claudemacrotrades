@@ -105,6 +105,14 @@ def measurements(frame, bp=False):
     # Absolute changes for yields/spreads. Never take the log of a signed series.
     moves = delta if bp else delta / x.shift().abs().replace(0, np.nan)
     rv = moves.rolling(20).std(ddof=1)
+    if bp:
+        # A rolling floating-point variance can split ties between windows
+        # of identical dispersion. Whole-bp observations admit exact integer
+        # moments. Leave fractional fixings on the original scale and path.
+        whole = x.round().where((x - x.round()).abs() <= 1e-8).diff()
+        total, squares = whole.rolling(20).sum(), whole.pow(2).rolling(20).sum()
+        exact = np.sqrt((20 * squares - total.pow(2)) / (20 * 19))
+        rv = exact.fillna(rv)
     rp, rn = rank(rsi)
     vp, vn = rank(rv)
     return dict(extension=ext, rsi14=dict(pct=rp, n=rn),
