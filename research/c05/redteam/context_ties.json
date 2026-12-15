@@ -1,0 +1,55 @@
+{
+  "counts": {
+    "current_differences": 0,
+    "differences": 6,
+    "eligible_terciles": 20276,
+    "exact_extensions": 22040,
+    "histories": 7
+  },
+  "differences": {
+    "US2Y10Y": [
+      {
+        "date": "2018-01-05",
+        "exact_ties": 1,
+        "native_ties": 0,
+        "prior": 1260
+      },
+      {
+        "date": "2018-06-05",
+        "exact_ties": 6,
+        "native_ties": 0,
+        "prior": 1260
+      }
+    ],
+    "US2Y30Y": [
+      {
+        "date": "2019-05-28",
+        "exact_ties": 1,
+        "native_ties": 0,
+        "prior": 1260
+      }
+    ],
+    "US5Y30Y": [
+      {
+        "date": "2018-02-23",
+        "exact_ties": 1,
+        "native_ties": 0,
+        "prior": 1260
+      },
+      {
+        "date": "2020-10-16",
+        "exact_ties": 5,
+        "native_ties": 0,
+        "prior": 1260
+      }
+    ],
+    "UST10Y": [
+      {
+        "date": "2024-11-21",
+        "exact_ties": 2,
+        "native_ties": 0,
+        "prior": 453
+      }
+    ]
+  }
+}
