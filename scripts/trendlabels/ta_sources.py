@@ -93,6 +93,11 @@ def histories(root, now, originals, *, live=True, workers=6):
     # with yesterday's candle must never borrow today's date from a USD leg.
     refresh = {key for key in selected if m.ALIASES.get(key, key) not in originals
                and (key not in frames or stale(key, frames[key].index[-1].date(), now))}
+    # Do not start a second year's worth of cumulative DTCC zip downloads
+    # in a cold Trend job. Technicals owns that ledger. A sealed warm cache
+    # can still be advanced. The public comparisons remain separately dated.
+    if not (root / "raw" / "sdr-prints").is_dir():
+        refresh.difference_update(data.sdr_feed.ASSETS)
     previous = SHARED.deadline
     try:
         SHARED.deadline = min(previous or math.inf, time.monotonic() + 600)
@@ -101,7 +106,7 @@ def histories(root, now, originals, *, live=True, workers=6):
                 break
             if attempt:
                 time.sleep(20)
-                now = pd.Timestamp.now(tz="UTC")
+                # Hold the original cutoff fixed even if a second local market closes.
             updated = data.run(root, now, "refresh", symbols=sorted(refresh), workers=workers)
             fx_tail.complete(updated, root, now)
             sovereign_tail.complete(updated, root, now)
@@ -182,13 +187,20 @@ def positioning(asset, cftc, as_of):
     if row is None:
         return None
     category = "mm" if row["report"] == "disagg" else "lev"
-    z = row["g"].get(category, {}).get("z3y")
+    group = (row.get("g") or {}).get(category) or {}
+    z = group.get("z3y")
+    # Source statistics drop NaNs. A missing latest position must not
+    # transplant the preceding report's z into this report.
+    if group.get("net") is None or not row.get("d") or row["d"] > as_of[:10]:
+        return None
     if type(z) not in (int, float) or not np.isfinite(z):
         return None
     meta = cftc["meta"]
-    expected = max(meta["expected_report"], expected_report(datetime.fromisoformat(as_of))[0])
+    expected = max(meta.get("expected_report") or "", expected_report(datetime.fromisoformat(as_of))[0])
+    lag = max(0, (pd.Timestamp(expected) - pd.Timestamp(row["d"])).days // 7)
     return dict(contract=contract, group=category, report_date=row["d"], as_of=meta["generated"],
-                late=row["d"] < expected, net_z3y=z, quote_z3y=sign * z)
+                last_bar_date=row["d"], sessions_behind=lag, late=row["d"] < expected,
+                net_z3y=z, quote_z3y=sign * z)
 
 
 def laggard(asset, snapshot, session):
@@ -196,8 +208,14 @@ def laggard(asset, snapshot, session):
     if not item:
         return None
     # The upstream trigger object contains price thresholds. Never copy it.
-    candidates = {k: h for k, h in item.get("h", {}).items() if h.get("z") is not None
-                  and (not item["flag"] or h["flag"] == item["flag"])}
+    flag = item.get("flag")
+    if flag not in {"laggard", "leader", "near", "stale", "thin", "", None}:
+        return None
+    match = item.get("stale_flag") if flag == "stale" else flag
+    candidates = {k: h for k, h in item.get("h", {}).items()
+                  if k in {"1d", "1w", "2w", "1m", "3m", "5d", "20d"}
+                  and type(h.get("z")) in (int, float) and np.isfinite(h["z"])
+                  and (not match or h["flag"] == match)}
     if not candidates or not item.get("obs_date"):
         return None
     horizon = item["horizon"] or max(candidates, key=lambda k: abs(candidates[k]["z"]))
@@ -206,7 +224,7 @@ def laggard(asset, snapshot, session):
     h = candidates[horizon]
     z = h["z"]
     day = h.get("date") or item["obs_date"]
-    return dict(flag=item["flag"] or None, horizon=horizon, as_of=snapshot["built_at"],
+    return dict(flag=flag or None, horizon=horizon, as_of=snapshot["built_at"],
                 last_bar_date=day, sessions_behind=max(item["overdue_sessions"], h.get("carried_sessions", 0)),
-                matched=bool(day == session and not item["overdue_sessions"] and not h.get("carried_sessions")),
+                matched=bool(flag != "stale" and day == session and not item["overdue_sessions"] and not h.get("carried_sessions")),
                 quote_z=(-z if asset.endswith("USD") else z) if z is not None else None)

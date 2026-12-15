@@ -8,6 +8,7 @@ import math
 import re
 
 from technicals.indicators import CATALOG
+from technicals.feeds import FUTURES
 from . import ta_metrics as m
 from . import ta_sources as sources
 from . import trendlabels as tl
@@ -39,11 +40,16 @@ def comparison(snapshot, key, last, as_of):
     rec = snapshot.get("rows", {}).get(key)
     if not rec or not rec.get("D") or not rec["last_bar_date"]:
         return None
+    if not sources.current_as_of(rec, "as_of", as_of):
+        return None
     source_day = rec["last_bar_date"]
     lag = sources.stale(key, date.fromisoformat(source_day), as_of)
     d = rec["D"]
     if d["net"] is not None and (type(d["net"]) is not int or not -5 <= d["net"] <= 5):
         raise ValueError("Invalid Technicals net")
+    if any(type(v) is not int or abs(v) > 10 for v in
+           (d["change_1"], d["change_5"]) if v is not None):
+        raise ValueError("Invalid Technicals comparison")
     if not set(d["new"]) <= STUDIES:
         raise ValueError("Invalid Technicals flag")
     return dict(as_of=rec["as_of"], last_bar_date=source_day, sessions_behind=lag,
@@ -56,7 +62,8 @@ def sentence(row):
         return "No completed bar available."
     parts = []
     if row["sessions_behind"]:
-        parts.append(f'{row["sessions_behind"]} sessions behind')
+        lag = row["sessions_behind"]
+        parts.append(f'{lag} session{"s" if lag != 1 else ""} behind')
     if row.get("short"):
         age = row["ages"]["short"]
         text = f'{row["primary"] or "Unknown"} primary, {row["short"].lower()} {age["days"]}d'
@@ -94,6 +101,9 @@ def row_for(panel, symbol, label):
     row = dict(asset=symbol, technical_id=key, cls=cls, as_of=panel.as_of,
                last_bar_date=last, sessions_behind=behind, status=status,
                origin=panel.origins.get(symbol), bars=len(f) if f is not None else 0,
+               roll_sensitive=key in FUTURES,
+               history_warning=bool(panel.inputs.get("technical", {}).get("rows", {})
+                                    .get(key, {}).get("history_warning")),
                primary=None, short=None, momentum=None, mom_state=None, read=None, ages={},
                extension={}, rsi14=None, rv20=None, range52=None, agreement=None,
                confluence=c, cftc=sources.positioning(symbol, panel.inputs.get("cftc", {}), panel.as_of),
@@ -150,14 +160,16 @@ def _line(row, compact):
     net = "/".join(_num(c.get(k), "+d") for k in ("net", "change_1", "change_5")) if c and c["matched"] else "."
     ext = row["extension"].get("20", {})
     stretch = _num(ext.get("atr"), "+.1f") + "@" + _num(ext.get("pct"))
-    line = f"{name} {date_key} {p}{s}{mom} {age} {net} {stretch}"
+    line = f"{name} {date_key} {p}/{s}/{mom} {age} {net} {stretch}"
     if compact:
         return line
     ranks = " ".join(_num((row[k] or {}).get("pct")) for k in ("rsi14", "rv20", "range52"))
     agreement = _num((row["agreement"] or {}).get("score"), "+d")
     cot = row["cftc"]
     z = _num(cot["quote_z3y"], "+.1f") if cot and not cot["late"] else "."
-    return f"{line} {ranks} {agreement} {z}"
+    lag = row["laggard"]
+    flag = (lag["flag"] or ".") if lag and lag["matched"] else "."
+    return f"{line} {ranks} {agreement} {z} {flag}"
 
 
 def text(doc, changes=""):
@@ -167,9 +179,9 @@ def text(doc, changes=""):
     header = (f'TA {doc["as_of"]} | + quote/yield up, - down. . unavailable or unmatched. '
               'Ranks vs prior history (up to 5y).' + cot + '\n')
     for compact in (False, True):
-        caption = "Asset YYMMDD/lag primary+short+mom shortDays@rank net/d1/d5 MA20_ATR@rank"
+        caption = "Asset YYMMDD/lag primary/short/mom shortDays@rank net/d1/d5 MA20_ATR@rank"
         if not compact:
-            caption += " RSIp RVp 52w% DWM CFTCz3y"
+            caption += " RSIp RVp 52w% DWM CFTCz3y peerFlag"
         lines = [_line(r, compact) for r in doc["rows"]]
         content = header + changes + caption + "\n" + "\n".join(lines) + "\n"
         if len(content.encode()) < LIMIT:
@@ -180,7 +192,7 @@ def text(doc, changes=""):
 # Public rows are constructed field by field above. Reject private names at every
 # depth, including driver triggers and nested private indicator arrays.
 FORBIDDEN = re.compile(
-    r"^(?:[ochl]|ohlc|bars_raw|history|level|price|last_price|spot|close|open|high|low|"
+    r"^(?:[ochl]|ohlc|bars_raw|history|level|price|reading|last_price|spot|close|open|high|low|"
     r"atr\d+|(?:s|e)?ma\d+|prior5_(?:high|low)|trigger|threshold|target|strike|"
     r"(?:.*_)?(?:price|level|prices|levels|ohlc|candles|closes))$", re.I)
 
@@ -209,6 +221,8 @@ def write(out, panel, doc, digest):
                 not row["last_bar_date"] or row["sessions_behind"] != 0):
             raise ValueError("Invalid as-of or missing bar")
     out.mkdir(parents=True, exist_ok=True)
+    if set(panel.companions) - {"ta_context.json"}:
+        raise ValueError("Unknown public companion")
     for filename, payload in {"ta_summary.json": doc, **panel.companions}.items():
         guard(payload)
         (out / filename).write_text(json.dumps(payload, allow_nan=False, separators=(",", ":")) + "\n")

@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import math
 from pathlib import Path
 
 from scripts.trendlabels.ta_metrics import extension, rank
@@ -19,6 +20,7 @@ from .publish import encoded, load_frames
 def _votes(tapes, offset):
     """Net is a signed count of distinct families. No carry of past flags into net."""
     sides = {"bull": set(), "bear": set()}
+    available = False
     for study in indicators.CATALOG:
         t = tapes[study["id"]]
         if len(t.state) < offset + 1:
@@ -26,13 +28,15 @@ def _votes(tapes, offset):
         pos = -1-offset
         value = t.state.iloc[pos]
         found = {k["side"] for name, k in study["flags"].items() if t.flags[name].iloc[pos]}
+        if found or math.isfinite(value) or abs(t.reading.iloc[pos]) <= 1e6:
+            available = True
         if value == 1:
             found.add("bull")
         elif value == -1:
             found.add("bear")
         for side in sides.keys() & found:
             sides[side].add(study["family"])
-    return len(sides["bull"]) - len(sides["bear"])
+    return len(sides["bull"]) - len(sides["bear"]) if available else None
 
 
 def study_comparison(frame, tf, card=None):
@@ -57,9 +61,11 @@ def study_comparison(frame, tf, card=None):
     net = votes["net"] if votes["available"] else None
     if net is not None and net != _votes(tapes, 0):
         raise ValueError("Mismatched family count")
+
     def delta(offset):
         previous = _votes(tapes, offset)
         return None if previous is None or net is None else net - previous
+
     return dict(net=net, change_1=delta(1), change_5=delta(5), new=new,
                 ranks=ranks, extension20=rank(extension(frame), window, minimum))
 
@@ -76,7 +82,8 @@ def build(root, public):
             raise ValueError("Mixed Technicals builds")
         frames = load_frames(root, manifest[asset])
         row = dict(as_of=index["snapshot_utc"], last_bar_date=meta["daily"],
-                   sessions_behind=meta["sessions_behind"], status=meta["status"])
+                   sessions_behind=meta["sessions_behind"], status=meta["status"],
+                   history_warning=bool(meta.get("historyWarning")))
         for tf in ("D", "W"):
             if meta.get("retained"):
                 # The old audit proof has a cell, not the underlying distribution.

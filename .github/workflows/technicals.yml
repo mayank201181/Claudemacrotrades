@@ -110,6 +110,8 @@ jobs:
         run: |
           python -m technicals.chart_archive prepare --root "$PRIVATE_ROOT" --public out --out "$RUNNER_TEMP/chart-upload"
           PYTHONPATH=. python tests/technicals/a53_chart_parity.py --release "$RUNNER_TEMP/chart-upload" --public out
+      - name: Build price-free A51 comparisons for Trend and Technicals
+        run: python -m technicals.comparisons --root "$PRIVATE_ROOT" --public out
       - name: Seal updated history
         id: seal
         if: steps.vault.outputs.enabled == 'true'
@@ -133,8 +135,6 @@ jobs:
           cutoff=$(date -u +%FT%TZ)
           echo "FRESHNESS_AS_OF=$cutoff" >> "$GITHUB_ENV"
           python -m scripts.freshness --branch technicals --root out --as-of "$cutoff" --out out/freshness.json
-      - name: Build price-free A51 comparisons for Trend and Technicals
-        run: python -m technicals.comparisons --root "$PRIVATE_ROOT" --public out
       - name: Publish audited derived statistics in one commit
         env:
           PUBLISH_TOKEN: ${{ github.token }}
