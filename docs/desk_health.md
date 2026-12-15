@@ -10,7 +10,9 @@ Owner's ask: the Macro Desk app is to be his one daily place, so every tab must 
   the Tuesday report 6 h after its Friday release). A tab that is behind gets its workflow dispatched on main with
   `GITHUB_TOKEN` (no Claude run, no safety-check prompt): never while a run is queued, running or under 45 min old,
   at most 3 per workflow per Singapore day. Vol is re-run whenever it is older than Hybrid (a dispatched Hybrid run
-  starts no `workflow_run`). Publishes `health-data/health.json`: dates, counts and series ids only, no levels.
+  starts no `workflow_run`). A tab that is current but still has 10 or more lines one session behind
+  (`source_lag` / `no_new_fx_observation`: the 06:07 run beat the sources to the New York close) is re-run once per
+  Singapore day from 08:00 SGT, inside the same cap; Vol's waits for a Hybrid run started in the same round. Publishes `health-data/health.json`: dates, counts and series ids only, no levels.
 - **No extra tab** (owner, 13 Dec): `site/health.js` reads `health.json` and puts "⚠" on the button of a tab that is
   behind, with the reason in its tooltip. Current tabs look unchanged.
 - **Morning check 07:55 SGT** (Claude task, see STATUS): reads `health.json` and the database-fed tabs (Themes,

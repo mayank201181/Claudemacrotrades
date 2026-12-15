@@ -38,6 +38,13 @@ TAB = dict(technicals="Technicals", hybrid="Hybrid", vol="Vol", drivers="Drivers
 # session counts as due. Before that the previous session is the bar.
 DUE_SGT = (7, 15)
 MAX_DISPATCH = 3
+# 15 Dec 2026: the 06:07 SGT jobs start minutes after the 17:00 New York close, before many sources carry it, so a
+# current tab can still hold dozens of lines one session behind (Hybrid 63 stale at 06:20 SGT; Technicals 90 -> 33
+# on a 07:50 SGT re-run). A tab with at least REFRESH_MIN such lines is re-run once per Singapore day, from
+# REFRESH_SGT, inside the same dispatch cap.
+REFRESH_MIN = 10
+REFRESH_SGT = (8, 0)
+LATE_CLOSE = {"source_lag", "no_new_fx_observation"}
 # Known, labelled publisher lags (STATUS Open items 0): a stale row with one of these reasons is shown, not repaired.
 KNOWN_LAG = {"ecb_curve_publication", "print_depth_or_disclosure", "retained", "source_scheduled", "cftc_weekly",
              "legacy_energy_spot_publication"}
@@ -95,12 +102,14 @@ def market_tab(branch, report, expected):
         return r["reason"] not in KNOWN_LAG
     odd = [r for r in stale if odd_row(r) and not r["id"].endswith("/weekly")]
     behind = as_of is None or as_of < expected
+    late_close = sum(r["lag_sessions"] == 1 and r["reason"] in LATE_CLOSE for r in odd)
     return dict(
         tab=TAB[branch], branch=branch, status="fail" if behind else ("warn" if odd else "ok"),
         as_of=as_of.isoformat() if as_of else None, expected=expected.isoformat(),
         rows=len(series), fresh=sum(r["status"] == "fresh" for r in series), stale=len(stale),
         stale_unexplained=[f'{r["id"]} {r["last"]} ({r["lag_sessions"]} behind, {r["reason"]})' for r in odd][:25],
         repair=WORKFLOW[branch] if behind else None,
+        late_close=late_close, refresh=WORKFLOW[branch] if not behind and late_close >= REFRESH_MIN else None,
     )
 
 
@@ -260,9 +269,16 @@ def repair(tabs, now, token, previous):
     if hyb and vol and hyb.get("as_of") and vol.get("as_of") and vol["as_of"] < hyb["as_of"]:
         wanted.add("vol.yml")
         vol["repair"] = "vol.yml"
+    sgt = now.astimezone(SGT)
+    refresh = set()
+    if (sgt.hour, sgt.minute) >= REFRESH_SGT:
+        refresh = {t["refresh"] for t in tabs if t.get("refresh")} - wanted
+        refresh -= {x["workflow"] for x in log if x.get("why") == "refresh" and x.get("result") == "dispatched"}
     done = []
-    for wf in sorted(wanted):
+    for wf in sorted(wanted | refresh):
         entry = dict(sgt_date=today, utc=now.isoformat(timespec="seconds"), workflow=wf)
+        if wf in refresh:
+            entry["why"] = "refresh"
         if sum(x["workflow"] == wf and x.get("result") == "dispatched" for x in log) >= MAX_DISPATCH:
             entry["result"] = "cap reached"
         else:
@@ -272,7 +288,9 @@ def repair(tabs, now, token, previous):
                         or now - datetime.fromisoformat(r["created_at"].replace("Z", "+00:00")) < timedelta(minutes=45)]
                 if busy:
                     entry["result"] = f'skipped: run {busy[0]["status"]} since {busy[0]["created_at"]}'
-                elif wf == "vol.yml" and any(r["status"] != "completed" for r in runs("hybrid.yml", token)):
+                elif wf == "vol.yml" and (any(x["workflow"] == "hybrid.yml" and x.get("result") == "dispatched"
+                                              for x in done)
+                                          or any(r["status"] != "completed" for r in runs("hybrid.yml", token))):
                     entry["result"] = "skipped: Hybrid still running"
                 else:
                     payload = {"ref": "main"}
