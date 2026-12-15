@@ -119,7 +119,7 @@ def card_data(core,wide,r,chosen,window):
     return dict(asset=a,name=r['name'],group=r['asset_class'],unit=unit,w=w,
         as_of=day(t.dates[-1]),current_start=day(t.dates[t.t-w]),
         stale_days=r['stale_days'],path=t.normalized(t.t,w),
-        matches=[dict(end=day(t.dates[i]),path=t.normalized(i,w,60),
+        matches=[dict(start=day(t.dates[i-w]),end=day(t.dates[i]),path=t.normalized(i,w,60),
                       moves=t.native_moves(i,60)[list(HORIZONS)]) for i in end_ix])
 
 
