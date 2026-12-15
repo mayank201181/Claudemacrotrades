@@ -69,18 +69,50 @@ def hourly(sym):
 
 
 def four_hour(df, now):
-    """Group hourly bars into completed 4-hour bars on the New York 17:00 grid."""
+    """Group hourly candles into completed 4-hour bars on the New York 17:00 grid.
+
+    Each source candle is placed by its END (start + 1 hour), so an offset candle such as a US index's 12:30-13:30
+    goes to the 13:00-17:00 bar, never into the 09:00-13:00 bar it would overrun (Codex P1 on #543). Candles not yet
+    closed are dropped, and a bar is kept only once its grid end has passed, so every candle in it has closed."""
     if df.empty:
         return df
-    ny = df.index.tz_convert("America/New_York")
-    shifted = ny - pd.Timedelta(hours=17)
+    ends = df.index + pd.Timedelta(hours=1)
+    df = df[ends <= now]
+    if df.empty:
+        return df
+    ny = (df.index + pd.Timedelta(hours=1)).tz_convert("America/New_York")
+    shifted = ny - pd.Timedelta(hours=17) - pd.Timedelta(microseconds=1)
     start = shifted.floor("4h") + pd.Timedelta(hours=17)
     g = df.groupby(start)
     bars = pd.DataFrame({"open": g.open.first(), "high": g.high.max(), "low": g.low.min(), "close": g.close.last()})
-    ends = bars.index + pd.Timedelta(hours=4)
-    bars = bars[ends.tz_convert("UTC") <= now]
+    bar_end = bars.index + pd.Timedelta(hours=4)
+    bars = bars[bar_end.tz_convert("UTC") <= now]
     bars.index = (bars.index + pd.Timedelta(hours=4)).tz_convert("UTC")  # label by bar end
     return bars
+
+
+# How long a source may go without a trade before its 4-hour reading stops being current (Codex P1 on #543): the
+# distance between Yahoo's last trade and the last bar is not enough, since a stopped or cached feed keeps both old.
+# FX and metals trade round the clock on weekdays; commodity futures have session breaks; equity indices close
+# overnight and at weekends. Holidays can show as not current, which fails safe.
+MAX_QUIET = {"fx": pd.Timedelta(hours=3), "commodities": pd.Timedelta(hours=20), "equities": pd.Timedelta(hours=80)}
+
+
+def weekend(now):
+    """Friday 17:00 to Sunday 19:00 New York (the Sunday 17:00 open plus 2 hours to print)."""
+    ny = now.tz_convert("America/New_York")
+    d, h = ny.weekday(), ny.hour
+    return (d == 4 and h >= 17) or d == 5 or (d == 6 and h < 19)
+
+
+def is_current(cls, now, last_trade, last_end):
+    if last_trade - last_end >= SLACK:
+        return False
+    if cls in ("fx", "commodities") and weekend(now):
+        ny = now.tz_convert("America/New_York")
+        fri_close = (ny - pd.Timedelta(days=(ny.weekday() - 4) % 7)).normalize() + pd.Timedelta(hours=17)
+        return last_trade >= fri_close.tz_convert("UTC") - pd.Timedelta(hours=3)
+    return now - last_trade <= MAX_QUIET.get(cls, MAX_QUIET["fx"])
 
 
 def trend_states(bars, cls):
@@ -127,7 +159,7 @@ def one(asset, now):
     except Exception:  # noqa: BLE001
         trend = None
     return dict(id=asset["id"], source=f"Yahoo {got} 60m -> 4h NY grid", last_bar_end_utc=last_end.isoformat(),
-                last_trade_utc=last_trade.isoformat(), current=bool(last_trade - last_end < SLACK), bars=len(bars),
+                last_trade_utc=last_trade.isoformat(), current=bool(is_current(cls, now, last_trade, last_end)), bars=len(bars),
                 confluence={k: v for k, v in conf.items() if not k.endswith("_studies")},
                 bull_studies=conf["bull_studies"], bear_studies=conf["bear_studies"],
                 fresh_studies=conf["fresh_studies"], trend=trend)

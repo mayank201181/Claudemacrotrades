@@ -2,6 +2,15 @@
    The dated run selector still controls the independent stored TM1 board.
    app.js calls MacroDeskTrend.render(el, deps). */
 (() => {
+  function h4Expire(d) {
+    // A 4-hour document the hourly job has not refreshed is not current (Codex P1 on #543). The job runs hourly
+    // Sun-Fri UTC, so allow 3 hours on those days and up to 30 hours across the Saturday gap.
+    if (!d || !d.assets) return d;
+    const now = new Date(Date.now()), age = (now - Date.parse(d.generated_utc)) / 36e5;
+    const max = now.getUTCDay() === 6 || (now.getUTCDay() === 0 && now.getUTCHours() < 23) ? 30 : 3;
+    if (!(age <= max)) { Object.values(d.assets).forEach((a) => { a.current = false; }); d.expired = true; }
+    return d;
+  }
   const CLASSES = ['fx', 'rates', 'commodities', 'equities'];
   const CLASS_NAME = { fx: 'FX', rates: 'Rates', commodities: 'Commodities', equities: 'Equities' };
   const STATES = ['STRONG_UP', 'UP', 'NEUTRAL', 'DOWN', 'STRONG_DOWN'];
@@ -222,7 +231,7 @@
     };
     const hasStats = rows.some((x) => x.r.stats);
     const h4of = (x) => { const a = h4?.assets?.[x.r.asset]; return a && a.current && a.trend ? a.trend : null; };
-    if (!h4) fetch(H4_URL, { cache: 'no-cache', credentials: 'omit' }).then((r) => (r.ok ? r.json() : null)).then((d) => { if (d && d.assets) { h4 = d; if (box.isConnected) draw(); } }).catch(() => {});
+    if (!h4) fetch(H4_URL, { cache: 'no-cache', credentials: 'omit' }).then((r) => (r.ok ? r.json() : null)).then((d) => { if (d && d.assets) { h4 = h4Expire(d); if (box.isConnected) draw(); } }).catch(() => {});
     const draw = () => {
       const seen = reviewed();
       const fresh = (x) => !!revSig(x.r) && seen[x.r.asset] !== revSig(x.r);

@@ -1,6 +1,15 @@
 /* Indicator-first Technicals. All values and rankings refer to completed bars. */
 (() => {
   'use strict';
+  function h4Expire(d) {
+    // A 4-hour document the hourly job has not refreshed is not current (Codex P1 on #543). The job runs hourly
+    // Sun-Fri UTC, so allow 3 hours on those days and up to 30 hours across the Saturday gap.
+    if (!d || !d.assets) return d;
+    const now = new Date(Date.now()), age = (now - Date.parse(d.generated_utc)) / 36e5;
+    const max = now.getUTCDay() === 6 || (now.getUTCDay() === 0 && now.getUTCHours() < 23) ? 30 : 3;
+    if (!(age <= max)) { Object.values(d.assets).forEach((a) => { a.current = false; }); d.expired = true; }
+    return d;
+  }
 
   const BASE = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/technicals-data/';
   const GROUPS = ['All', 'FX G10', 'FX Asia/EM', 'Metals', 'Indices', 'Commodities', 'Rates'];
@@ -148,7 +157,7 @@
       if (h4doc || h4doc === null) return;
       h4doc = null;
       fetch(H4_URL, {cache:'no-cache', credentials:'omit'}).then(r => { if (!r.ok) throw Error('HTTP ' + r.status); return r.json(); })
-        .then(d => { h4doc = d; h4err = ''; }, e => { h4doc = undefined; h4err = '4-hour data unavailable (' + e.message + ').'; })
+        .then(d => { h4doc = h4Expire(d); h4err = h4doc && h4doc.expired ? '4-hour data is stale (last built ' + String(h4doc.generated_utc || '').slice(0, 16).replace('T', ' ') + ' UTC).' : ''; }, e => { h4doc = undefined; h4err = '4-hour data unavailable (' + e.message + ').'; })
         .finally(() => { if (here() && !assetId && !currentStudy) draw(); });
     }
     let version = 0, cache = new Map(), restoreRow = '', restoreScroll = 0;
@@ -312,7 +321,7 @@
         live = all.filter(a => status(a,frame) === 'fresh').map(asset => ({asset, v:index.confluence[frame]?.[asset.id]}))
           .filter(r => r.v && r.v.available > 0 && Number.isFinite(r.v.strength));
       }
-      if (!live.length) return frame === 'H4' ? block('overview','Market overview · 4-hour', frameBtns + '<p class="ti-empty">No current 4-hour bars in this selection.</p>') : '';
+      if (!live.length) return frame === 'H4' ? block('overview','Market overview · 4-hour', frameBtns + `<p class="ti-empty">${safe(h4err || 'No current 4-hour bars in this selection.')}</p>`) : '';
       const neutral = v => v.available - v.bull_raw - v.bear_raw;
       const key = {name:r => r.asset.id, abs:r => Math.abs(r.v.strength) * 1000 + r.v.strength / 1000,
         raw:r => r.v.bull_raw - r.v.bear_raw, bull:r => r.v.bull_raw, bear:r => r.v.bear_raw, neutral:r => neutral(r.v),

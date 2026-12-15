@@ -345,7 +345,7 @@ async function marketOverview(base) {
   click(ctx,'[data-ovsort="name"]');await until(()=>q(ctx,'[data-ovsort="name"][aria-pressed="true"]'),'sort');
   assert.deepEqual(rows(),rows().slice().sort());
   // 4-hour frame: lazy fetch of the separate branch, current rows only
-  const h4={generated_utc:'2001-11-23T22:00:00Z',assets:{EURUSD:{current:true,confluence:{...idx.confluence.D.EURUSD,strength:-50,bull_raw:1,bear_raw:3}},
+  const h4={generated_utc:new Date().toISOString(),assets:{EURUSD:{current:true,confluence:{...idx.confluence.D.EURUSD,strength:-50,bull_raw:1,bear_raw:3}},
     SPX:{current:false,confluence:{...idx.confluence.D.SPX}}}};
   const f0=ctx.w.fetch;
   ctx.w.fetch=async(u,o)=>String(u).includes('technicals-h4-data')?{ok:true,json:async()=>h4}:f0(u,o);
