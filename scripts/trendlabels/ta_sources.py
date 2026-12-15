@@ -124,8 +124,8 @@ def histories(root, now, originals, *, live=True, workers=6):
             fresh = {k for k in cohorts if m.ALIASES.get(k, k) in originals
                      or (k in frames and not stale(k, frames[k].index[-1].date(), cutoff))}
             refresh = set(tl.missing_classes(cohorts, fresh))
-        if refresh:
-            raise RuntimeError("No current data in a summary class after retry")
+        # A still-dark class publishes with its own stale dates (rows carry last_bar_date/sessions_behind);
+        # aborting here would also withhold labels.json, which live digest rules read.
     finally:
         SHARED.deadline = previous
     return frames
