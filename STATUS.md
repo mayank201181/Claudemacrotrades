@@ -2073,6 +2073,15 @@ a compliance view). Details in `docs/history.md`.
     (Fable/Opus) and the Drive input bundle carries it for Carbon/Neon/Pipeline Neon. Live bug found while briefing: the
     14 Dec 22:10 UTC Technicals run published 90 of 142 assets one session behind (run before the bars landed); re-run
     dispatched 23:50 UTC; root-cause fix is audit item 1b.
+    **DONE 15 Dec ~11:30 SGT.** Merged: #502 audit fixes (Dukascopy cursor dropped the closing hour + warm cache kept the
+    gap + one fresh market cleared the release; now late cohorts are retried and published as late, never block; Codex
+    clear after two P1 rounds), #497 audit report (38 findings: 0 critical, 9 high, 21 medium, 8 low; Codex proposes TL1
+    20/100 primary + buffered 5/35 short, A51 raw 5/35 and 50/200 kept, A58 no separate vote, TM1 unchanged), #526 E1-E8
+    integration (stacked chain rebuilt on main; summary faults never withhold labels.json; Codex clear). #507/#509-#511/
+    #513-#515 closed as superseded. Live: `trend-data/ta_summary.txt` (~11 KB, what-changed first, one line per asset),
+    `ta_context.json`, `technicals-data/ta_comparisons.json`. PR #530: desk pack section T (Fable/Opus) + input bundle
+    section 2h (Carbon/Neon/Pipeline Neon) carry it from the next morning run. Codex research: descriptive context, no
+    stand-alone edge (A58/C01). Open: the 9 high / 21 medium audit findings not fixed in #502 (list in research/c05/audit.md).
 82. **Step 2 of the input streamlining: one morning input bundle for all five Takeaways (15 Dec 2026; owner's ask via the
     coordinator, thread "Streamline Takeaways data collection": same factual data for Fable, Opus, Carbon, Neon,
     Pipeline Neon, models differ only in judgment; Gemini's work visible to Fable and Opus too).** `scripts/bundle/bundle.py`

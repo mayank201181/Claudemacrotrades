@@ -107,6 +107,11 @@ def get(path, timeout=60):
         return json.loads(r.read())
 
 
+def get_text(path, timeout=60):
+    with urllib.request.urlopen(urllib.request.Request(RAW + path, headers=UA), timeout=timeout) as r:
+        return r.read().decode("utf-8", "replace")
+
+
 def expected_day(today):
     """The previous weekday: a dashboard file is current when its as-of date is that day or later."""
     d = today - dt.timedelta(days=1)
@@ -283,6 +288,37 @@ def laggards(today):
     return out
 
 
+def ta_summary(today):
+    """C05 E1 digest from the Trend labels job, inlined whole (~11 KB) because Gemini cannot read GitHub branches.
+    Freshness is recomputed here from each asset's own bar date against today's bundle, never from the file's build
+    stamp or its frozen "/lag" column (Codex P1, PR #530): a daytime build reused the next morning must read as stale."""
+    txt = get_text("trend-data/ta_summary.txt").rstrip()
+    lines, out_lines, stale, newest = txt.splitlines(), [], [], None
+    in_assets = False
+    for ln in lines:
+        if ln.startswith("Asset "):
+            in_assets = True
+            out_lines.append(ln + " | bundle-time state")
+            continue
+        m = re.match(r"^(\S+) (\d{6})/\d+[~*]* ", ln) if in_assets else None
+        if in_assets and re.match(r"^\S+ \. unavailable", ln):
+            stale.append(ln.split()[0])
+        if m:
+            d = dt.date(2000 + int(m.group(2)[:2]), int(m.group(2)[2:4]), int(m.group(2)[4:]))
+            newest = d if newest is None or d > newest else newest
+            st = fresh(d.isoformat(), today)
+            if st != "current":
+                stale.append(m.group(1))
+                ln += f" | {st}"
+        out_lines.append(ln)
+    head = (f"### 2h TA SUMMARY (Technicals + Trend state per asset, C05) newest bar {newest} "
+            f"({fresh(newest.isoformat(), today) if newest else 'STALE (no asset rows)'}) · {len(stale)} assets stale at "
+            f"bundle time{': ' + ', '.join(stale[:40]) if stale else ''}. The '/lag' column was computed when the file was "
+            "built; the last column is today's state. Descriptive context only, A58/C01 found no stand-alone edge. "
+            "What changed first (those dates are the bars they happened on), then one line per asset.")
+    return [head, "\n".join(out_lines)]
+
+
 def deskpack():
     path = os.path.join(HERE, "..", "deskpack", "deskpack.py")
     spec = importlib.util.spec_from_file_location("deskpack", path)
@@ -298,6 +334,10 @@ def deskpack():
         if ln.startswith("2 VOL"):
             skip = True
             lines.append("2 VOL: see section 2c of this bundle (same readings, each with its own observation date)")
+            continue
+        if ln.startswith("T TA SUMMARY"):  # printed whole as section 2h of this bundle
+            skip = True
+            lines.append("T TA SUMMARY: see section 2h of this bundle (the whole file, not only the changes)")
             continue
         if skip and ln[:2] in ("3 ", "4 ", "R "):
             skip = False
@@ -345,7 +385,7 @@ def build(root, now):
     today = now.date()
     status = {}
     out += ["", "## 2 DASHBOARD TABS (public data branches; Gemini cannot reach them directly)"]
-    for fn in (trend, technicals, vol, hybrid, laggards):
+    for fn in (trend, technicals, vol, hybrid, laggards, ta_summary):
         lines, st = run_section(fn, today)
         status[fn.__name__] = st
         out += lines + [""]
