@@ -238,3 +238,26 @@ def test_inaccessible_source_is_isolated_and_redacted():
     assert m["NDX_SPX"]["status"] == "fresh"
     with pytest.raises(ValueError, match="zoned"):
         rr.add_ratios(doc, {}, {}, NOW.replace(tzinfo=None), read=refused)
+
+
+def test_combined_summary_clocks_percentile_and_relative_units():
+    from scripts.trendlabels import desk, ta_summary as ta
+
+    base, frames = _private()
+    base.update(generated_utc=NOW.isoformat(), run_date=NOW.date().isoformat())
+    panel = ta.Panel(base, frames, {}, {}, {})
+    desk.add_ratios(panel, read=_read)
+    rows = {r["asset"]: r for r in panel.labels["rows"]}
+    assert len(rows.keys() & rr.SPECS.keys()) == len(rr.SPECS)
+    for asset, spec in rr.SPECS.items():
+        r = ta.row_for(panel, asset, rows[asset])
+        ta.guard(r)
+        assert r["last_bar_date"] == panel.ratios[asset]["last_bar_date"]
+        assert r["origin"] == ("technicals" if asset == "VIX" else "ratio")
+        if spec.kind == "spread":
+            assert r["rv20"]["basis"] == "bp"
+            assert all(x["pct"] is None for side in ("up", "down") for x in r["flips"][side])
+        if asset == "VIX":
+            assert r["close_pct_5y"] == rows[asset]["close_pct_5y"]
+            assert r["flips"] is None and all(x["atr"] is None for x in r["extension"].values())
+            assert "VIXp" in ta._line(r, False)

@@ -3,7 +3,15 @@ import argparse
 import json
 from pathlib import Path
 
-from . import ta_sources, ta_summary, trendlabels as tl
+from . import ratio_rows, ta_sources, ta_summary, trendlabels as tl
+
+
+def add_ratios(panel, *, read=ratio_rows._download):
+    """Compute once, before public_view removes the native rows."""
+    panel.ratios = ratio_rows.add_ratios(panel.labels, panel.frames, panel.classes, panel.as_of, read=read)
+    for symbol, info in panel.ratios.items():
+        if info["last_bar_date"]:
+            panel.origins[symbol] = "ratio" if symbol != "VIX" else "technicals"
 
 
 def publish(out, panel):
@@ -35,6 +43,7 @@ def main():
     current = {r["asset"] for r in doc["rows"] if not r["stale"]}
     data = ta_sources.histories(args.root, as_of, current)
     panel = ta_summary.Panel.from_inputs(doc, bars, data, inputs)
+    add_ratios(panel)
     publish(args.out, panel)
 
 

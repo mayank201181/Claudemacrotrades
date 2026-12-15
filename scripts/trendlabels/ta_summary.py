@@ -14,6 +14,7 @@ from . import ta_sources as sources
 from . import trendlabels as tl
 from .flip_distances import PROXY_NOTE, flip_distances
 from .breadth import build_breadth
+from .ratio_rows import SPECS
 
 LIMIT = 12_000
 STUDIES = {s["id"] for s in CATALOG}
@@ -29,6 +30,7 @@ class Panel:
     states: dict = field(default_factory=dict)
     companions: dict = field(default_factory=dict)
     native: dict = field(default_factory=dict)
+    ratios: dict = field(default_factory=dict)
 
     @property
     def as_of(self):
@@ -81,6 +83,8 @@ def sentence(row):
     e = row.get("extension", {}).get("20")
     if e and e["pct"] is not None and e["atr"] is not None:
         parts.append(f'{e["atr"]:+.1f} ATR vs MA20 (p{e["pct"]:.0f})')
+    if row.get("close_pct_5y") is not None:
+        parts.append(f'close p{row["close_pct_5y"]:.0f} vs own history')
     c = row["confluence"]
     if c and c["matched"] and c["net"] is not None and c["change_5"] is not None:
         parts.append(f'net {c["net"]:+d}/5 ({c["change_5"]:+d} over 5 sessions)')
@@ -89,7 +93,10 @@ def sentence(row):
 
 def row_for(panel, symbol, label):
     cls = panel.classes[symbol]
+    ratio = SPECS[symbol] if cls == "ratio" else None
     key = m.TECH_ID.get(symbol, symbol)
+    if ratio and symbol not in {"US2Y10Y", "US5Y30Y", "VIX"}:
+        key = None
     f = panel.frames.get(symbol)
     if f is not None and f.empty:
         f = None
@@ -115,7 +122,7 @@ def row_for(panel, symbol, label):
     row = dict(asset=symbol, technical_id=key, cls=cls, as_of=panel.as_of,
                last_bar_date=last, sessions_behind=behind, status=status,
                origin=panel.origins.get(symbol), bars=len(f) if f is not None else 0,
-               roll_sensitive=key in FUTURES, bar_note=note,
+               roll_sensitive=key in FUTURES or symbol in {"COPPER_GOLD", "GOLD_SILVER"}, bar_note=note,
                history_warning=bool(tech_meta.get("history_warning")),
                primary=None, short=None, momentum=None, mom_state=None, read=None, ages={},
                flips=None, extension={}, rsi14=None, rv20=None, range52=None, agreement=None,
@@ -139,12 +146,17 @@ def row_for(panel, symbol, label):
                 raise ValueError(f"{symbol}: added history changed the TL1 state")
         panel.states[symbol] = hist
         row.update(m.label_fields(symbol, cls, hist, label))
-        row.update(m.measurements(f, bp=cls == "rates"))
+        spread = bool(ratio and ratio.kind == "spread") or symbol in {"US2Y10Y", "US5Y30Y", "US2Y30Y"}
+        row.update(m.measurements(f, bp=cls == "rates" or spread))
         row["range52"] = m.year_range(f)
         if symbol != "VIX":
-            spread = symbol in {"US2Y10Y", "US5Y30Y", "US2Y30Y"}
             row["flips"] = flip_distances(f, signed=spread, yield_rate=cls == "rates" and not spread)
-        row["agreement"] = m.agreement(symbol, cls, f, hist[-1]["short"] if hist else None)
+        elif ratio:
+            row["close_pct_5y"] = panel.ratios[symbol]["close_pct_5y"]
+            for ext in row["extension"].values():
+                ext["atr"] = None
+        row["agreement"] = m.agreement(symbol, cls, f, hist[-1]["short"] if hist else None,
+                                       calendar=ratio.calendar if ratio else None)
     row["line"] = sentence(row)
     return row
 
@@ -158,6 +170,7 @@ def build(panel):
                technical_build=panel.inputs.get("technical", {}).get("build_id"),
                missing_inputs=sorted(set(sources.INPUTS) - panel.inputs.keys()),
                n_rows=len(rows), rows=rows)
+    doc["ratios"] = panel.ratios
     behind = {r["asset"]: r["sessions_behind"] for r in rows}
     doc.update(build_breadth(panel.frames, panel.classes, panel.as_of, states=panel.states, behind=behind))
     return doc
@@ -185,6 +198,8 @@ def _line(row, compact):
     net = "/".join(_num(c.get(k), "+d") for k in ("net", "change_1", "change_5")) if c and c["matched"] else "."
     ext = row["extension"].get("20", {})
     stretch = _num(ext.get("atr"), "+.1f") + "@" + _num(ext.get("pct"))
+    if row.get("close_pct_5y") is not None:
+        stretch = "VIXp" + _num(row["close_pct_5y"])
     line = f"{name} {date_key} {p}/{s}/{mom} {age} {net} {stretch}"
     if compact:
         return line
