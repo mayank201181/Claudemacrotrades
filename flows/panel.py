@@ -1,6 +1,7 @@
 """Build inputs for the frozen study. No public output from this module."""
 import pandas as pd
 from scripts.freshness import is_session
+from .desk_clock import ice_weekly_close
 
 
 def friday(s):
@@ -13,7 +14,7 @@ def weekly_panel(weekly, quotes, markets, mof):
     for pair, q in quotes.items():
         w[pair] = friday(q)
     for symbol in ['DXY','SPX','VIX']:
-        w[symbol] = friday(markets[symbol])
+        w[symbol] = (ice_weekly_close if symbol=='DXY' else friday)(markets[symbol])
     us, eu, jp = (friday(markets[k]) for k in ['ust2y','ecb2y','jgb2y'])
     w['spread'] = (us - (eu + jp) / 2) * 100
     w['MOF'] = mof / w.USDJPY

@@ -83,13 +83,13 @@ def test_rank_zero_spread_and_missing_friday():
 
 def test_no_unexpected_register_columns():
     rows=sources.register()
-    assert len(rows)==48 and len({r['id'] for r in rows})==48
+    assert len(rows)>=90 and len({r['id'] for r in rows})==len(rows)
     assert set(rows[0])==set('id origin name issuer code currency hedge bucket url'.split())
     with open(sources.ROOT/'weights.csv') as file:
         weights=list(csv.DictReader(file))
         assert all(w['first_use']>w['as_of'] and 0<float(w['us_weight'])<1 for w in weights)
     assert {p.suffix for p in sources.ROOT.iterdir() if p.is_file()} <= {'.py','.md','.csv'}
-    assert {p.name for p in sources.ROOT.glob('*.csv')} <= {'funds.csv','weights.csv','prior_research.csv'}
+    assert {p.name for p in sources.ROOT.glob('*.csv')} <= {'funds.csv','weights.csv','prior_research.csv','mufg.csv','prospective.csv'}
 
 
 def test_daily_weekly_accounting_and_injection(monkeypatch,tmp_path):
@@ -112,6 +112,11 @@ def test_daily_weekly_accounting_and_injection(monkeypatch,tmp_path):
         with pytest.raises(ValueError):
             audit.validate(doc)
         del doc['weekly'][0]['series']['total'][key]
+    for field in ("nav","shares","aum_usd"):
+        doc["coverage"][field]=0
+        with pytest.raises(ValueError):
+            audit.validate(doc)
+        del doc["coverage"][field]
     doc['scope']='arbitrary upstream data'
     with pytest.raises(ValueError):
         audit.validate(doc)

@@ -65,6 +65,9 @@ def strip(q, fund, rates, events=None):
     start = (q.assets > 0) & ~(q.assets.shift() > 0)
     reason = pd.Series('', index=d)
     reason[start] = 'seed'
+    if fund.get('prospective') and start.iloc[0]:
+        # Observation begins mid-life. The next adjacent session is a valid first change.
+        reason.iloc[0] = 'baseline'
     reason[q.assets <= 0] = 'zero_or_closure'
     # Check missing local valuation days without discarding published holiday observations.
     gaps = [b for a, b in zip(d, d[1:]) if (b-a).days > 1 and
@@ -145,7 +148,9 @@ def aggregate(register, frames, fx, end, calendar_start, actions=None):
             started = (days >= frames[k].index.min())
             if name == 'global_us':
                 started &= days >= frame[k].first_valid_index() if frame[k].notna().any() else False
-            dropped = reason.notna() & ~reason.isin(['', 'missing_fx'])
+            if reason.eq('baseline').any():
+                started &= days > frames[k].index.min()
+            dropped = reason.notna() & ~reason.isin(['', 'missing_fx','baseline'])
             invalid[k] = subset[k].isna() & started & ~dropped
             excluded[k] = dropped
         unavailable = pd.DataFrame(invalid).any(axis=1)

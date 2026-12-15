@@ -1,6 +1,7 @@
 """Strict aggregate allow-list. Reject unsupported objects even deep in historical rows."""
 import json
 import math
+from .expansion import catalogue, ROOT
 import sys
 from datetime import datetime, date, timezone
 from pathlib import Path
@@ -20,11 +21,32 @@ def keys(obj, fields):
 
 
 def validate(doc):
-    keys(doc,'version generated_utc as_of week_end verdict scope finding origins daily weekly thresholds')
+    keys(doc,'version generated_utc as_of week_end verdict scope finding origins daily weekly thresholds coverage')
     require(type(doc['version']) is int and doc['version']==1 and doc['scope']==SCOPE and
             doc['verdict']==LABEL and doc['finding']==FINDING and doc['thresholds']==dict(low=None,high=None))
     t = datetime.fromisoformat(doc['generated_utc'])
     require(t.tzinfo and t.utcoffset()==timezone.utc.utcoffset(t))
+    cov = doc['coverage']
+    keys(cov,'as_of classes Japan Europe total unhedged hedged pct prospective private_ready mufg')
+    require(cov['as_of']==doc['as_of'] and type(cov['classes']) is int and 0<cov['classes']<=5000)
+    for key in ('total','Japan','Europe','unhedged','hedged','pct'):
+        v = cov[key]
+        require(type(v) in (float,int) and math.isfinite(v) and 0<=v<=100000)
+    require(abs(cov['Japan']+cov['Europe']-cov['total'])<1e-7 and
+            abs(cov['hedged']+cov['unhedged']-cov['total'])<1e-7 and
+            abs(cov['pct']-cov['total']/16.)<1e-7)
+    require(type(cov['private_ready']) is bool and isinstance(cov['prospective'],dict))
+    require(cov['private_ready'] or not cov['prospective'])
+    eligible = {f['id'] for f in catalogue(ROOT/'prospective.csv') if f['enabled']=='yes'}
+    for key,x in cov['prospective'].items():
+        keys(x,'start last active')
+        first,last=date.fromisoformat(x['start']),date.fromisoformat(x['last'])
+        require(key in eligible and first<=last<=t.date() and first.weekday()<5 and last.weekday()<5 and
+                type(x['active']) is bool and x['active']==(last>first))
+    m = cov['mufg']
+    keys(m,'registered failed refused')
+    require(type(m['refused']) is bool and type(m['registered']) is int and type(m['failed']) is int
+            and 0<=m['failed']<=m['registered']<1000)
     require(set(doc['origins'])==set(PAIRS))
     for k,pair in PAIRS.items():
         r = doc['origins'][k]

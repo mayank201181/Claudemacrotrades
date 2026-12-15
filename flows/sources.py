@@ -13,8 +13,7 @@ import pandas as pd
 import requests
 
 ROOT = Path(__file__).parent
-AGENT = 'MacroDeskFlowResearch/1.0'
-DXY = 'https://www.macrosights.com/data/us-dollar-index/download.csv'
+AGENT = 'Macro-Desk-A68/1.0'
 GMO = 'https://forex-api.coin.z.com/public/v1/klines'
 NY = 'America/New_York'
 
@@ -36,7 +35,7 @@ def robots(domain):
     elif r.status_code == 200 and '<html' not in r.text[:500].lower():
         rule.parse(r.text.splitlines())
     else:
-        raise RuntimeError('Source policy unavailable')
+        raise PermissionError('Source policy unavailable')
     return rule
 
 
@@ -44,9 +43,11 @@ def download(url):
     host = urlsplit(url).netloc
     rule = robots(host)
     if not url.startswith('https://') or not rule.can_fetch(AGENT, url):
-        raise ValueError('Not permitted')
+        raise PermissionError('Not permitted')
     time.sleep(max(.6, rule.crawl_delay(AGENT) or 0))
     r = requests.get(url, headers={'User-Agent': AGENT}, timeout=45, allow_redirects=False)
+    if r.status_code in (401, 403, 429, 451):
+        raise PermissionError('Source refused')
     if r.status_code != 200:
         raise RuntimeError('Unavailable')
     return r.content
@@ -89,16 +90,6 @@ def ssga(data, fund):
     if ((q.nav * q.shares - q.assets).abs() > np.maximum(q.assets * .002, 10)).any():
         raise ValueError('Share-class reconciliation failed')
     return q
-
-
-def dxy_series(data):
-    d = pd.read_csv(io.BytesIO(data), usecols=['Date','Value','Identifier'])
-    if not d.Identifier.eq('DX-Y.NYB;ADJ_CLOSE_PRICE').all():
-        raise ValueError('Index mismatch')
-    d.index = pd.to_datetime(d.Date)
-    if d.index.has_duplicates or not (d.Value > 0).all():
-        raise ValueError('Invalid DXY')
-    return d.Value.sort_index()
 
 
 def gmo_bar(data, interval, now):
@@ -156,4 +147,7 @@ def amova(data):
 def parse(raw, fund):
     if fund['issuer'] == 'ssga':
         return ssga(raw, fund)
-    return {'amova': amova, 'amone': amone}[fund['issuer']](raw)
+    if fund['issuer'] in ('amova','amone'):
+        return {'amova': amova, 'amone': amone}[fund['issuer']](raw)
+    from . import trusts
+    return trusts.parse(raw,fund)

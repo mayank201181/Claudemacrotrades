@@ -1,0 +1,29 @@
+id,origin,name,issuer,code,currency,hedge,bucket,url,benchmark,enabled
+IE00B6YX5C33,Europe,State Street SPDR S&P 500 UCITS ETF (Dist),ssga,SPY5,USD,no,us,https://www.ssga.com/library-content/products/fund-data/etfs/emea/navhist-emea-en-spy5-gy.xlsx,S&P 500,yes
+IE000XZSV718,Europe,State Street SPDR S&P 500 UCITS ETF (Acc),ssga,SPYL,USD,no,us,https://www.ssga.com/library-content/products/fund-data/etfs/emea/navhist-emea-en-spyl-gy.xlsx,S&P 500,yes
+IE00B5BMR087,Europe,iShares Core S&P 500 UCITS ETF USD Acc,ishares,CSPX,USD,no,us,https://www.ishares.com/uk/individual/en/products/253743/ishares-sp-500-b-ucits-etf-acc-fund,S&P 500,no
+IE0031442068,Europe,iShares Core S&P 500 UCITS ETF USD Dist,ishares,IUSA,USD,no,us,https://www.ishares.com/uk/individual/en/products/251900/ishares-sp-500-ucits-etf-inc-fund,S&P 500,no
+IE00B53SZB19,Europe,iShares Nasdaq 100 UCITS ETF USD Acc,ishares,CNDX,USD,no,us,https://www.ishares.com/uk/individual/en/products/253741/ishares-nasdaq-100-ucits-etf,Nasdaq 100,no
+IE00B3VWM098,Europe,iShares MSCI USA Small Cap CTB Enhanced ESG UCITS ETF USD Acc,ishares,CUS1,USD,no,us,https://www.ishares.com/uk/individual/en/products/253480/ishares-msci-usa-small-cap-ucits-etf,MSCI USA Small Cap CTB Enhanced ESG,no
+IE00B52SFT06,Europe,iShares MSCI USA UCITS ETF USD Acc,ishares,CSUS,USD,no,us,https://www.ishares.com/uk/individual/en/products/253740/ishares-msci-usa-b-ucits-etf,MSCI USA,no
+IE00B3WJKG14,Europe,iShares S&P 500 Information Technology UCITS ETF USD Acc,ishares,IUIT,USD,no,us,https://www.ishares.com/uk/individual/en/products/280510/ishares-sp-500-information-technology-sector-ucits-etf,S&P 500 Information Technology,no
+IE00B42NKQ00,Europe,iShares S&P 500 Energy UCITS ETF USD Acc,ishares,IUES,USD,no,us,https://www.ishares.com/uk/individual/en/products/280503/ishares-sp-500-energy-sector-ucits-etf,S&P 500 Energy,no
+IE00B43HR379,Europe,iShares S&P 500 Health Care UCITS ETF USD Acc,ishares,IUHC,USD,no,us,https://www.ishares.com/uk/individual/en/products/280507/ishares-sp-500-health-care-sector-ucits-etf,S&P 500 Health Care,no
+IE00B4JNQZ49,Europe,iShares S&P 500 Financials UCITS ETF USD Acc,ishares,IUFS,USD,no,us,https://www.ishares.com/uk/individual/en/products/280523/ishares-sp-500-financials-sector-ucits-etf,S&P 500 Financials,no
+IE00BD1F4M44,Europe,iShares MSCI USA Enhanced Value UCITS ETF USD Acc,ishares,IUVL,USD,no,us,https://www.ishares.com/uk/individual/en/products/285207/ishares-edge-msci-usa-value-factor-ucits-etf,MSCI USA Enhanced Value,no
+IE00BD1F4L37,Europe,iShares MSCI USA Sector Neutral Quality UCITS ETF USD Acc,ishares,IUQA,USD,no,us,https://www.ishares.com/uk/individual/en/products/285209/ishares-edge-msci-usa-quality-factor-ucits-etf,MSCI USA Sector Neutral Quality,no
+IE00B4L5Y983,Europe,iShares Core MSCI World UCITS ETF USD Acc,ishares,SWDA,USD,no,global,https://www.ishares.com/uk/individual/en/products/251882/ishares-msci-world-ucits-etf-acc-fund,MSCI World,no
+IE00B6R52259,Europe,iShares MSCI ACWI UCITS ETF USD Acc,ishares,SSAC,USD,no,global,https://www.ishares.com/uk/individual/en/products/251850/ishares-msci-acwi-ucits-etf,MSCI ACWI,no
+IE00BMTX1Y45,Europe,iShares S&P 500 Swap UCITS ETF USD Acc,ishares,I500,USD,no,us,https://www.ishares.com/uk/individual/en/products/314989/ishares-s-p-500-swap-ucits-etf,S&P 500,no
+IE00BYVQ9F29,Europe,iShares Nasdaq 100 UCITS ETF EUR Hedged Acc,ishares,NQSE,EUR,yes,us,https://www.ishares.com/uk/individual/en/products/304353/ishares-nasdaq-100-ucits-etf,Nasdaq 100,no
+IE00B3ZW0K18,Europe,iShares S&P 500 EUR Hedged UCITS ETF Acc,ishares,IUSE,EUR,yes,us,https://www.ishares.com/uk/individual/en/products/251903/ishares-sp-500-eur-hedged-ucits-etf,S&P 500,no
+IE00B441G979,Europe,iShares MSCI World EUR Hedged UCITS ETF Acc,ishares,IWDE,EUR,yes,global,https://www.ishares.com/uk/individual/en/products/251891/ishares-msci-world-eur-hedged-ucits-etf,MSCI World,no
+IE00B3XXRP09,Europe,Vanguard S&P 500 UCITS ETF Dist,vanguard,VUSA,USD,no,us,https://www.vanguard.co.uk/professional/product/etf/equity/9503/vanguard-sp-500-ucits-etf-usd-distributing,S&P 500,no
+IE00BFMXXD54,Europe,Vanguard S&P 500 UCITS ETF Acc,vanguard,VUAA,USD,no,us,https://www.vanguard.co.uk/professional/product/etf/equity/9694/sp-500-ucits-etf-usd-accumulating,S&P 500,no
+IE00B3RBWM25,Europe,Vanguard FTSE All-World UCITS ETF Dist,vanguard,VWRL,USD,no,global,https://www.vanguard.co.uk/professional/product/etf/equity/9505/ftse-all-world-ucits-etf-distributing,FTSE All-World,no
+IE00B3YCGJ38,Europe,Invesco S&P 500 Acc UCITS ETF,invesco,SPXS,USD,no,us,https://www.invesco.com/ie/en/financial-products/etfs/invesco-sp-500-ucits-etf-acc.html,S&P 500,no
+IE000Z9SJA06,Europe,Xtrackers S&P 500 UCITS ETF 4C,xtrackers,XDPU,USD,no,us,https://etf.dws.com/en-gb/AssetDownload/Index/8c8f9cdc-9c64-4314-a25b-8222c6344e90/Factsheet.pdf/,S&P 500,no
+IE00BJ0KDQ92,Europe,Xtrackers MSCI World UCITS ETF 1C,xtrackers,XDWD,USD,no,global,https://etf.dws.com/en-gb/AssetDownload/Index/7479ae20-a6b8-4a30-82e5-639d29ab8ea4/Factsheet.pdf/,MSCI World,no
+IE000FSN19U2,Europe,Amundi Core MSCI USA Acc UCITS ETF,amundi,IE000FSN19U2,USD,no,us,https://www.amundietf.com/pdfDocuments/monthly-factsheet/IE000FSN19U2/ENG/LUX/RETAIL/ETF#page=4,MSCI USA,no
+LU0959211326,Europe,Amundi Core S&P 500 Swap EUR Hedged Acc UCITS ETF,amundi,LU0959211326,EUR,yes,us,https://www.amundietf.com/pdfDocuments/monthly-factsheet/LU0959211326/ENG/LUX/RETAIL/ETF/20260331#page=1,S&P 500,no
+LU1681043599,Europe,Amundi MSCI World Swap EUR Acc UCITS ETF,amundi,CW8,EUR,no,global,https://www.amundietf.com/pdfDocuments/monthly-factsheet/LU1681043599/ENG/LUX/INSTITUTIONNEL/ETF/20260430#page=3,MSCI World,no

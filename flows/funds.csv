@@ -47,3 +47,45 @@ IE00BWBXMB69,Europe,State Street SPDR S&P U.S. Utilities Select Sector UCITS ETF
 IE00BJ38QD84,Europe,State Street SPDR Russell 2000 U.S. Small Cap UCITS ETF (Acc),ssga,zprr-gy,USD,no,us,https://www.ssga.com/library-content/products/fund-data/etfs/emea/navhist-emea-en-zprr-gy.xlsx
 IE00BSPLC520,Europe,State Street SPDR MSCI USA Value UCITS ETF,ssga,zpru-gy,USD,no,us,https://www.ssga.com/library-content/products/fund-data/etfs/emea/navhist-emea-en-zpru-gy.xlsx
 IE00BSPLC413,Europe,State Street SPDR MSCI USA Small Cap Value Weighted UCITS ETF,ssga,zprv-gy,USD,no,us,https://www.ssga.com/library-content/products/fund-data/etfs/emea/navhist-emea-en-zprv-gy.xlsx
+642320,Japan,Amova インデックスファンドNYダウ30（アメリカ株式）,amova_trust,642320,JPY,no,us,https://www.amova-am.com/api/fund-export?funds%5B%5D=642320
+645013,Japan,Amova インデックスファンドNASDAQ100（アメリカ株式）,amova_trust,645013,JPY,no,us,https://www.amova-am.com/api/fund-export?funds%5B%5D=645013
+645067,Japan,Amova インデックスファンドS&P500（アメリカ株式）,amova_trust,645067,JPY,no,us,https://www.amova-am.com/api/fund-export?funds%5B%5D=645067
+645073,Japan,Amova Tracers S&P500配当貴族インデックス（米国株式）,amova_trust,645073,JPY,no,us,https://www.amova-am.com/api/fund-export?funds%5B%5D=645073
+645115,Japan,Amova Tracers S&P500トップ10インデックス（米国株式）,amova_trust,645115,JPY,no,us,https://www.amova-am.com/api/fund-export?funds%5B%5D=645115
+645127,Japan,Amova Tracers S&P1000インデックス（米国中小型株式）,amova_trust,645127,JPY,no,us,https://www.amova-am.com/api/fund-export?funds%5B%5D=645127
+645143,Japan,Amova Tracers DJ USディビデンド100（米国高配当株式）年４回分配型,amova_trust,645143,JPY,no,us,https://www.amova-am.com/api/fund-export?funds%5B%5D=645143
+645150,Japan,Amova ＤＣ米国株式（高配当）インデックスファンド,amova_trust,645150,JPY,no,us,https://www.amova-am.com/api/fund-export?funds%5B%5D=645150
+645184,Japan,Amova Tracers NASDAQ100インデックス（毎月決算・予想分配金提示型）,amova_trust,645184,JPY,no,us,https://www.amova-am.com/api/fund-export?funds%5B%5D=645184
+654353,Japan,Amova 日興ＵＳグローイング・ベンチャーファンド,amova_trust,654353,JPY,no,us,https://www.amova-am.com/api/fund-export?funds%5B%5D=654353
+940259,Japan,Amova インデックスファンド海外株式ヘッジなし（ＤＣ専用）,amova_trust,940259,JPY,no,global,https://www.amova-am.com/api/fund-export?funds%5B%5D=940259
+945083,Japan,Amova インデックスファンドMSCIオール・カントリー（全世界株式）,amova_trust,945083,JPY,no,global,https://www.amova-am.com/api/fund-export?funds%5B%5D=945083
+945084,Japan,Amova Tracers MSCIオール・カントリー・インデックス（全世界株式）,amova_trust,945084,JPY,no,global,https://www.amova-am.com/api/fund-export?funds%5B%5D=945084
+958387,Japan,Amova インデックスファンド海外株式（ヘッジなし）,amova_trust,958387,JPY,no,global,https://www.amova-am.com/api/fund-export?funds%5B%5D=958387
+SMD.166305,Japan,SMDS 三井住友・ＮＹダウ・ジョーンズ指数オープン（為替ヘッジなし）,smdam,166305,JPY,no,us,https://www.smd-am.co.jp/fund/166305/
+SMD.188802,Japan,SMDS ドナルド・スミス米国ディープバリュー株式ファンド Ｂコース（為替ヘッジなし）,smdam,188802,JPY,no,us,https://www.smd-am.co.jp/fund/188802/
+SMD.0858,Japan,SMDS ＳＭＢＣファンドラップ・米国株,smdam,0858,JPY,no,us,https://www.smd-am.co.jp/fund/0858/
+SMD.173905,Japan,SMDS ＵＳテクノロジー・イノベーターズ・ファンド,smdam,173905,JPY,no,us,https://www.smd-am.co.jp/fund/173905/
+SMD.164003,Japan,SMDS 三井住友・ＮＹダウ・ジョーンズ・インデックスファンド（為替ノーヘッジ型）,smdam,164003,JPY,no,us,https://www.smd-am.co.jp/fund/164003/
+SMD.166205,Japan,SMDS 三井住友・ＮＹダウ・ジョーンズ指数オープン（為替ヘッジあり）,smdam,166205,JPY,yes,us,https://www.smd-am.co.jp/fund/166205/
+SMD.183902,Japan,SMDS ＭＦＳ米国中型成長株式ファンド（為替ヘッジなし）,smdam,183902,JPY,no,us,https://www.smd-am.co.jp/fund/183902/
+SMD.164405,Japan,SMDS 三井住友・ＮＹダウ・ジョーンズ・インデックスオープン,smdam,164405,JPY,no,us,https://www.smd-am.co.jp/fund/164405/
+SMD.168409,Japan,SMDS 三井住友・米国ハイクオリティ株式ファンド（為替ヘッジなし）,smdam,168409,JPY,no,us,https://www.smd-am.co.jp/fund/168409/
+SMD.188702,Japan,SMDS ドナルド・スミス米国ディープバリュー株式ファンド Ａコース（為替ヘッジあり）,smdam,188702,JPY,yes,us,https://www.smd-am.co.jp/fund/188702/
+SMD.178206,Japan,SMDS ロックフェラー米国中小型イノベーターズ・ファンド,smdam,178206,JPY,no,us,https://www.smd-am.co.jp/fund/178206/
+SMD.176105,Japan,SMDS ＵＳテクノロジー・イノベーターズ・ファンド（為替ヘッジあり）,smdam,176105,JPY,yes,us,https://www.smd-am.co.jp/fund/176105/
+SMD.153209,Japan,SMDS 米国小型ハイクオリティファンド（毎月決算型）,smdam,153209,JPY,no,us,https://www.smd-am.co.jp/fund/153209/
+SMD.189309,Japan,SMDS 米国株式これ1本（Ｓ＆Ｐ500・ＮＹダウ・ナスダック100）,smdam,189309,JPY,no,us,https://www.smd-am.co.jp/fund/189309/
+SMD.183802,Japan,SMDS ＭＦＳ米国中型成長株式ファンド（為替ヘッジあり）,smdam,183802,JPY,yes,us,https://www.smd-am.co.jp/fund/183802/
+SMD.153309,Japan,SMDS 米国小型ハイクオリティファンド（資産成長型）,smdam,153309,JPY,no,us,https://www.smd-am.co.jp/fund/153309/
+SMD.168309,Japan,SMDS 三井住友・米国ハイクオリティ株式ファンド（為替ヘッジあり）,smdam,168309,JPY,yes,us,https://www.smd-am.co.jp/fund/168309/
+SMD.202402,Japan,SMDS ラップ専用・三井住友ＤＳ・米国株式セクター戦略ファンド,smdam,202402,JPY,no,us,https://www.smd-am.co.jp/fund/202402/
+SMD.202502,Japan,SMDS ラップ専用・三井住友ＤＳ・米国株式ファクター戦略ファンド,smdam,202502,JPY,no,us,https://www.smd-am.co.jp/fund/202502/
+SMD.182809,Japan,SMDS ＳＭＢＣ・ＤＣインデックスファンド（Ｓ＆Ｐ５００）,smdam,182809,JPY,no,us,https://www.smd-am.co.jp/fund/182809/
+JP.449A,Japan,State Street SPDR S&P 500 ETF Japan,ssga_jp,449A,JPY,no,us,https://www.ssga.com/library-content/products/fund-data/etfs/apac/navhist-jp-ja-449a.xlsx
+JP.450A,Japan,State Street SPDR S&P 500 JPY Hedged ETF,ssga_jp,450A,JPY,yes,us,https://www.ssga.com/library-content/products/fund-data/etfs/apac/navhist-jp-ja-450a.xlsx
+JP.451A,Japan,State Street SPDR S&P 500 High Dividend ETF,ssga_jp,451A,JPY,no,us,https://www.ssga.com/library-content/products/fund-data/etfs/apac/navhist-jp-ja-451a.xlsx
+IE00BYYW2S15,Europe,State Street SPDR S&P 500 GBP Hdg UCITS ETF (Dist),ssga,sppgx-i2,GBP,yes,us,https://www.ssga.com/library-content/products/fund-data/etfs/emea/navhist-emea-en-sppgx-i2.xlsx
+IE000Q4EBR54,Europe,State Street SPDR S&P 400 U.S. Mid Cap Leaders UCITS ETF (Acc),ssga,400x-gy,USD,no,us,https://www.ssga.com/library-content/products/fund-data/etfs/emea/navhist-emea-en-400x-gy.xlsx
+IE000QQRIWN4,Europe,State Street Kempen US Small Cap Active Equity UCITS ETF (Acc),ssga,skus-gy,USD,no,us,https://www.ssga.com/library-content/products/fund-data/etfs/emea/navhist-emea-en-skus-gy.xlsx
+IE000G8WOLX8,Europe,State Street SPDR S&P 400 U.S. Mid Cap EUR Hdg UCITS ETF (Dist),ssga,us4e-gy,EUR,yes,us,https://www.ssga.com/library-content/products/fund-data/etfs/emea/navhist-emea-en-us4e-gy.xlsx
+IE000DD75KQ5,Europe,State Street SPDR MSCI All Country World Investable Market UCITS ETF (Dist),ssga,spsa-gy,USD,no,global,https://www.ssga.com/library-content/products/fund-data/etfs/emea/navhist-emea-en-spsa-gy.xlsx
