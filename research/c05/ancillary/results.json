@@ -1,0 +1,126 @@
+{
+  "after": {
+    "node_passed": 235,
+    "site_sha256": {
+      "style.css": "179a53933cbfb7516fedd660f592d1a7b235a6e7bc34e6e2a2070e727686d73e",
+      "technical-chart-studies.js": "a5eb17349638384a5fd5489179c638731f6e3cedb9edd176313a3a7275dfc9b2",
+      "technical-charts.js": "db8860f5385587f80cdf01f14ca3bbf9fcb1a9706ffbbed414f12d5fde02b25a",
+      "technicals.js": "1555a19dd440bb598088fe0c2f7b4fe487eef83ed00ec8f46f453b63b1baede2",
+      "trend.js": "ee3c6d2681f8bce3d3c1ce79aa239a9ad1b866bcc26e9e33563c563112743e26"
+    },
+    "standalone_exit": {
+      "scripts/tests_a16/test_site_strike.mjs": 0,
+      "tests/history_chart.cjs": 0,
+      "tests/history_export.cjs": 0,
+      "tests/hybrid_render.mjs": 0,
+      "tests/share_gate.cjs": 0,
+      "tests/trades_render.cjs": 0,
+      "tests/vol_render.mjs": 0
+    },
+    "standalone_passed": 7,
+    "test_groups": {
+      "a59": {
+        "exit": 0,
+        "fail": 0,
+        "pass": 11,
+        "skipped": 0,
+        "tests": 11
+      },
+      "charts": {
+        "exit": 0,
+        "fail": 0,
+        "pass": 13,
+        "skipped": 0,
+        "tests": 13
+      },
+      "history": {
+        "exit": 0,
+        "fail": 0,
+        "pass": 88,
+        "skipped": 0,
+        "tests": 88
+      },
+      "shared": {
+        "exit": 0,
+        "fail": 0,
+        "pass": 121,
+        "skipped": 0,
+        "tests": 121
+      },
+      "timing": {
+        "exit": 0,
+        "fail": 0,
+        "pass": 2,
+        "skipped": 0,
+        "tests": 2
+      }
+    }
+  },
+  "before": {
+    "node_passed": 235,
+    "site_sha256": {
+      "style.css": "380d1b276d897ac7943aa810a6c78a92ba8e1934e3fd0a5f98f843a3c228a63d",
+      "technical-chart-studies.js": "3f8ac2e4a449e4263d0036e8cb70eac2d4de35bee3233f122df4ee1a7c6ec57f",
+      "technical-charts.js": "633c8a13bb75151227abb40caf52216175543eecfb7186c48daf16a0d17733de",
+      "technicals.js": "b02d3ad08ecbb7b9466fb18f726b39327182f8a9540cd99486744e916f77f672",
+      "trend.js": "a84d681b3f2eb036592d2b2027669934ab23d71332f1689dc7c53d64689b86b7"
+    },
+    "standalone_exit": {
+      "scripts/tests_a16/test_site_strike.mjs": 0,
+      "tests/history_chart.cjs": 0,
+      "tests/history_export.cjs": 0,
+      "tests/hybrid_render.mjs": 0,
+      "tests/share_gate.cjs": 0,
+      "tests/trades_render.cjs": 0,
+      "tests/vol_render.mjs": 0
+    },
+    "standalone_passed": 7,
+    "test_groups": {
+      "a59": {
+        "exit": 0,
+        "fail": 0,
+        "pass": 11,
+        "skipped": 0,
+        "tests": 11
+      },
+      "charts": {
+        "exit": 0,
+        "fail": 0,
+        "pass": 13,
+        "skipped": 0,
+        "tests": 13
+      },
+      "history": {
+        "exit": 0,
+        "fail": 0,
+        "pass": 88,
+        "skipped": 0,
+        "tests": 88
+      },
+      "shared": {
+        "exit": 0,
+        "fail": 0,
+        "pass": 121,
+        "skipped": 0,
+        "tests": 121
+      },
+      "timing": {
+        "exit": 0,
+        "fail": 0,
+        "pass": 2,
+        "skipped": 0,
+        "tests": 2
+      }
+    }
+  },
+  "node": "v24.22.3",
+  "omitted": [
+    "a59_order_timing SQLite query",
+    "dash-ingest database tests"
+  ],
+  "public_snapshot_sha256": {
+    "hybrid": "360023bbc43594a003cec32f20fafb51d65339abbb4146877eb6aa3a0e5941ac",
+    "vol": "370fab28935cb8c3d6fa3037f19a9e0eb6edec4085dcb00f2a98e2ab4e1f99b1"
+  },
+  "seed": 20261215
+}
