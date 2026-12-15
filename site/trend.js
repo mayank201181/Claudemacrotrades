@@ -8,7 +8,7 @@
   const CLASS_NAME = { fx: 'FX', rates: 'Rates', commodities: 'Commodities', equities: 'Equities' };
   const STATES = ['STRONG_UP', 'UP', 'NEUTRAL', 'DOWN', 'STRONG_DOWN'];
   const STATE_NAME = { STRONG_UP: 'Strong up', UP: 'Up', NEUTRAL: 'Neutral', DOWN: 'Down', STRONG_DOWN: 'Strong down' };
-  const cache = {}; let gen = 0; const open = {};
+  const cache = {}; let gen = 0, unsubscribe; const open = {};
 
   // Round half away from zero on the number's shortest decimal form, as the report does (2.675 → 2.68).
   const fnum = (x, dp) => {
@@ -84,9 +84,12 @@
     const kv = (k, v) => `<div>${esc(k)}</div><div>${v}</div>`;
     const px = (x) => esc(fnum(x, r.px_dp));
     const rates = r.asset_class === 'rates';
+    const range = [r.level,r.high_52w,r.low_52w].every(x=>x!=null && Number.isFinite(Number(x))) &&
+      Number(r.high_52w)!==Number(r.low_52w) ?
+      100*(Number(r.level)-Number(r.low_52w))/(Number(r.high_52w)-Number(r.low_52w)) : null;
     return `<div class="tr-detail"><div class="kv">
       ${kv('Asset', `<b>${esc(r.asset_id)}</b> · ${esc(r.asset_class)} · ${statusPill(r.status, esc)}${r.bar_final === 'N' ? ' <span class="muted small">last bar not confirmed final</span>' : ''}`)}
-      ${kv('Last bar', `${esc(r.last_date || 'NA')} · ${rates ? 'yield' : 'close'} ${px(r.level)}${rates ? '%' : ''} · ${esc(sgn(r.dist200_sig,2))}σ vs 200d`)}
+      ${kv('Last bar', `${esc(r.last_date || 'NA')} · ${rates ? 'yield' : 'close'} ${px(r.level)}${rates ? '%' : ''} · ${esc(sgn(r.dist200_sig,2))}σ vs 200d${rates ? " in bond terms" : ""}`)}
       ${kv('State', `${esc(r.state || 'NA')} for ${esc(String(r.state_age ?? 'NA'))} sessions · t-1 ${esc(r.prev_state || 'NA')}`)}
       ${kv('Ensembles', `<span class="tr-sigs">all ${esc(sgn(r.all_ens, 2))} = mean(MA ${esc(sgn(r.ma_ens, 2))}, TS ${esc(sgn(r.ts_ens, 2))}, Donchian ${esc(sgn(r.don_ens, 2))})</span>`)}
       ${kv('MA', `<span class="tr-sigs">10/50 ${sig(r.ma_10_50)} · 20/100 ${sig(r.ma_20_100)} · 50/200 ${sig(r.ma_50_200)}</span>`)}
@@ -94,7 +97,7 @@
       ${kv('Donchian', `<span class="tr-sigs">20 ${sig(r.don_20)} · 55 ${sig(r.don_55)} · 120 ${sig(r.don_120)} · 250 ${sig(r.don_250)}</span>`)}
       ${kv('Stretch', `dist200 ${esc(sgn(r.dist200_sig, 2))} sigma <span class="muted small">(distance from the 200-session average in 21-session sigmas)</span>`)}
       ${kv('Realised vol', `rv20 ${esc(fnum(r.rv20, 1))} · rv60 ${esc(fnum(r.rv60, 1))} ${rvUnit(r)} · rv20 percentile ${esc(fnum(r.rv20_pct3y, 0))} of 3 years (${esc(sgn(r.rv20_pct_chg5d, 0))} in 5 sessions)`)}
-      ${kv('52 weeks', `high ${px(r.high_52w)} · low ${px(r.low_52w)}${r.new_52w_high ? ' · <b>new high</b>' : ''}${r.new_52w_low ? ' · <b>new low</b>' : ''}${rates ? ' <span class="muted small">(in bond-price terms: the high is the lowest yield)</span>' : ''}`)}
+      ${kv('Prior 52 weeks', `${pct(range,1)} of prior range · high ${px(r.high_52w)} · low ${px(r.low_52w)}${r.new_52w_high ? ' · <b>new high</b>' : ''}${r.new_52w_low ? ' · <b>new low</b>' : ''}${rates ? ' <span class="muted small">(in bond-price terms: the high is the lowest yield)</span>' : ''}`)}
 
     </div></div>`;
   }
@@ -249,10 +252,272 @@
     draw();
   }
 
+
+  const names = { all:'All', g10_fx:'G10 FX', asia_fx:'Asia FX', em_fx:'EM FX', rates:'Rates',
+    equities:'Indices', commodities:'Commodities', ratio:'Ratios', volatility:'Vol', other:'Other' };
+  const views = { read:'Desk read', breadth:'Breadth', strength:'FX strength', divergence:'Divergence' };
+  const ui = { view:'read', group:'all', search:'', order:'change', desc:true, more:false };
+  const readFile = name => fetch(TL_URL.replace('labels.json',name),{cache:'no-cache',credentials:'omit'})
+    .then(r=>{ if (!r.ok) throw Error(name); return r.json(); });
+  const signed = (x,d=1) => Number.isFinite(x) ? sgn(x,d) : '—';
+  const rank = x => Number.isFinite(x) ? 'p'+num(x) : '—';
+  const pct = (x,d=0) => Number.isFinite(x) ? num(x,d)+'%' : '—';
+  const arrow = x => x === 1 ? '<b class="pos">↑</b>' : x === -1 ? '<b class="neg">↓</b>' : x===0 ? '•' : '—';
+  const deltaText = x => [x.atr == null ? '' : signed(x.atr,2)+' ATR',
+    x.pct == null ? '' : signed(x.pct,2)+'%'].filter(Boolean).join(' / ') || '—';
+  const measure = (heading,value,extra='') => `<div><span>${heading}</span><strong>${value}</strong><small>${extra}</small></div>`;
+  function dateLine(r, lag = r.sessions_behind) {
+    const day = isDay(r.last_bar_date) ? r.last_bar_date : '';
+    const state = lag > 0 ? `${num(lag)} behind` : r.status === 'partial' ? 'Partial' : lag === 0 ? 'Current' : 'Lag unknown';
+    return `<small class="dr-clock${!day || lag !== 0 || r.status === 'partial' ? ' warn' : ''}">${day ? day+' · '+state : 'Unavailable'}</small>`;
+  }
+  function readable(s, lab) {
+    return s?.schema === 1 && Number.isFinite(Date.parse(s.as_of)) && s.as_of === lab?.generated_utc &&
+      Array.isArray(s.rows) && s.rows.length > 0 && s.n_rows === s.rows.length &&
+      new Set(s.rows.map(x=>x.asset)).size === s.n_rows && s.rows.every(r => /^[A-Z0-9_]+$/.test(r.asset) &&
+        Object.hasOwn(names, r.cls) && r.as_of === s.as_of && (r.last_bar_date == null ? r.status === 'unavailable' :
+          isDay(r.last_bar_date) && r.last_bar_date <= s.as_of.slice(0,10) &&
+          Number.isInteger(r.sessions_behind) && r.sessions_behind >= 0));
+  }
+  function breadthHtml(doc, esc) {
+    const labels = {primary_up:'Primary up', short_up:'Short up', turned_week:'Turned this week'};
+    const html = Object.entries(doc.breadth || {}).map(([k,r])=>`<section class="dr-group">
+      <h4>${esc(names[k] || k)} <span>${num(r.n_fresh)} / ${num(r.n_members)} covered${r.partial?' · partial':''}</span></h4>
+      ${dateLine(r,liveLag({...r,cls:k}))}
+      <div class="dr-metrics">${Object.entries(labels).map(([key,label])=>{
+        const x = r[key] || {};
+        return measure(label, `${pct(x.share_pct,1)} · ${rank(x.pct5y)}`,
+          `n ${num(x.n)} · ${num(x.n5y)} prior<br>1w ${signed(x.delta_1w_pp)} pp (${num(x.n_1w)})<br>1m ${signed(x.delta_1m_pp)} pp (${num(x.n_1m)})`);
+      }).join('')}</div></section>`).join('');
+    return html?'<p>Participation · changes over 5 and 20 sessions in percentage points · prior 5y rank. n counts eligible members.</p>'+html:'<p>Breadth unavailable.</p>';
+  }
+  function strengthHtml(doc, esc) {
+    const html = Object.entries(doc.strength || {}).map(([ccy,r])=>`<section class="dr-group">
+      <h4>${esc(ccy)} <span>${num(r.n_pairs)} peers${r.partial?' · partial':''}</span></h4>
+      ${dateLine(r,liveLag({...r,cls:'fx'}))}<div class="dr-metrics">${[5,20,60].map(w=>{
+        const v=r.windows?.[w]||{};
+        return measure(w+' sessions', `${signed(v.log_pct,2)}% · z ${signed(v.z2y,2)}`,
+          `Ahead of ${pct(v.stronger_pct)}<br>${num(v.n)} peers · ${num(v.n2y)} prior`);
+      }).join('')}</div></section>`).join('');
+    return html?'<p>Equal-weight log return vs available crosses · z vs prior 2 years. Positive means stronger. Each window shows the share of peers outperformed.</p>'+html:'<p>Strength unavailable.</p>';
+  }
+  function gapHtml(d, esc, full = false) {
+    if (!d || !['ok','partial'].includes(d.status)) return `<span class="muted">Residual unavailable · ${esc((d?.status || 'outside coverage').replaceAll('_',' '))}</span>`;
+    return `<div class="dr-metrics dr-two">${['1d','5d'].map(w=>{
+      const x=d[w];
+      if (!x) return measure(w,'Unavailable');
+      const parts = Object.entries(x.contributions_pct || {}).map(([key,v])=>
+        `${esc(key)} ${signed(v,2)} pp (${esc(x.driver_dates?.[key] || '—')})`);
+      return measure(`${w} actual vs implied`, `${signed(x.actual_pct,2)}% vs ${signed(x.implied_pct,2)}%`,
+        `<b class="${x.flag?'warn':''}">${signed(x.residual_atr,2)} ATR · z ${signed(x.z,2)}${x.flag?' · flagged':''}</b> · n ${num(x.n)}`+
+        (full?`<br>${esc(x.beta_source)} through ${esc(x.fit_to)}<br>${parts.join(' · ')}`:''));
+    }).join('')}</div>`;
+  }
+  function ladderHtml(f,esc) {
+    if (!f) return '';
+    const models = list=>list.map(x=>esc(x.toUpperCase().replace('_','/'))).join(' + ');
+    const rows = side=>(f[side] || []).map(m=>`<li>${models(m.models)} · ${deltaText(m)} · ${num(m.count)} here, ${num(m.cumulative)} through</li>`).join('');
+    const slow=f.tsmom_12_1;
+    return `<details><summary>Flip ladder · public price proxy</summary>
+      <p>Crosses require a move beyond the boundary. Actual CTA holdings and flows are unknown. Yield percentages are relative changes in yield.</p>
+      ${['up','down'].map(side=>`<b>${side==='up'?'Higher':'Lower'} close</b><ul>${rows(side)||'<li>No measured reversal</li>'}</ul>`).join('')}
+      ${f.roll_through.map(v=>`<p>${models([v.model])} reverses on an unchanged next close. ${v.cancel_in_domain?'Cancellation at '+deltaText(v):'Cancellation outside the positive range.'}</p>`).join('')}
+      ${slow?`<p>12–1 momentum ${arrow(slow.sign)} · next ${arrow(slow.next_sign)}. The next close enters in ${num(slow.applies_in)} sessions at a boundary ${deltaText(slow)} away.</p>`:''}</details>`;
+  }
+  function contextHtml(data,r,esc,manifest) {
+    const a=data.rows?.find(x=>x.asset===r.asset), pool=data.pools?.[a?.pool_key];
+    if (data.as_of!==r.as_of || data.as_of!==manifest.as_of || !data.definitions_sha256 ||
+        data.definitions_sha256!==manifest.definitions_sha256 || !a || a.last_bar_date!==r.last_bar_date || !pool ||
+        pool.last_bar_date!==a.last_bar_date || data.min_dates!==40) throw Error('Mixed release');
+    const table=(row,label)=>{
+      if (row.cells?.length!==12 || row.as_of!==data.as_of) throw Error('Grid unavailable');
+      return `<h4>${label} · ${esc(row.last_bar_date)}</h4><div class="dr-grid">${row.cells.map(c=>{
+        const current=a.short===c.short && a.tercile===c.tercile;
+        const range=(v,d=2)=>v.map(x=>num(x,d)).join(' to ');
+        return `<div class="dr-cell${current?' dr-current':''}">
+          <b>${c.short===1?'Up':'Down'} · ${esc(c.tercile)} · ${num(c.horizon)} sessions</b>
+          <small>n ${num(c.n)} dates · ${num(c.n_moves)} moves</small>
+          ${c.n<40||c.status!=='ok'?'<strong>too few</strong>':
+          `<strong>Median ${signed(c.median_atr,2)} ATR</strong>Middle 50% ${range([c.p25_atr,c.p75_atr])}
+          <br>90% CI ${range(c.median_ci90_atr)}<br>Hit ${pct(c.hit_pct,1)} · 90% CI ${range(c.hit_ci90_pct,1)}%`}
+          <small>CONTEXT ONLY · A58/C01 found no tradable edge</small></div>`;
+      }).join('')}</div>`;
+    };
+    return `<p>Short state × MA20 extension tercile. Signed moves in starting ATR20. A hit follows the short state. Non-overlapping dates, 90% block bootstrap intervals. The current cells are outlined.</p>`+
+      table(a,esc(r.asset))+table(pool,esc(names[r.cls])+' pool');
+  }
+
+  function deskDetails(r, doc, esc) {
+    const c=r.confluence, a=r.agreement, cot=r.cftc, peer=r.laggard, y=r.range52;
+    const ratio=doc.ratios?.[r.asset];
+    const notes=[r.bar_note, r.roll_sensitive && 'Unadjusted front contract. Rolls affect comparisons.',
+      r.history_warning && 'History includes a flagged source anomaly.', ratio?.up_means, ratio?.source].filter(Boolean);
+    const exts=['20','100','200'].map(n=>{
+      const x=r.extension?.[n];
+      return measure('MA'+n, `${x?.atr!=null ? signed(x.atr,2)+' ATR · ' : ''}${rank(x?.pct)}`, `${num(x?.n)} prior sessions`);
+    });
+    const age=r.ages||{};
+    const time=a ? `Daily ${arrow(a.daily)} · weekly ${arrow(a.weekly)} ${esc(a.weekly_date||'—')} · monthly ${arrow(a.monthly)} ${esc(a.monthly_date||'—')} · sum ${signed(a.score,0)} / 3` : '';
+    return `<p><strong>${esc(r.line)}</strong></p>
+      ${notes.length?`<p class="warn">${notes.map(x=>esc(x)).join(' · ')}</p>`:''}
+      <p>${esc(r.read?shortRead(r.read):'No read')} · read age ${num(age.read?.days)}d · ${rank(age.read?.pct)} vs ${num(age.read?.n)} prior spells</p>
+      <p>${esc(({tl1:'TL1',technicals:'Technicals',technicals_then_tl1:'Technicals + TL1',ratio:'Ratio'})[r.origin]||'No history')} · ${num(r.bars)} bars · ${esc(sgt(r.as_of))}</p>
+      <div class="dr-metrics">${['primary','short','momentum'].map(k=>{
+        const t=age[k];
+        return measure(esc(r[k]||'—'),t?`${t.left_censored?'≥':''}${num(t.days)}d · ${rank(t.pct)}`:'—', `${num(t?.n)} past spells`);
+      }).join('')}${exts.join('')}
+      ${measure('RSI 14',rank(r.rsi14?.pct),num(r.rsi14?.n)+' prior')}
+      ${measure('RV 20',rank(r.rv20?.pct),num(r.rv20?.n)+' prior')}
+      ${measure('52w range',pct(y?.pct,1),y?`High ${num(y.days_high)}d · low ${num(y.days_low)}d`:'—')}</div>
+      <p>${time}</p>
+      ${c?`<p>Technicals ${esc(c.last_bar_date)} · ${c.matched?'aligned':'<b class="warn">separate or stale bar</b>'}
+        · net ${signed(c.net,0)}/5 · 1d ${signed(c.change_1,0)} · 5d ${signed(c.change_5,0)} · new ${esc(c.new.join(', ')||'none')}</p>`:''}
+      ${cot?`<p>CFTC ${esc(cot.contract)} · ${cot.group==='mm'?'managed money':'leveraged'} · ${esc(cot.report_date)}
+        ${cot.late?'<b class="warn"> delayed</b>':''} · quote z ${signed(cot.quote_z3y,2)} vs contract z ${signed(cot.net_z3y,2)} (3y)</p>`:''}
+      ${peer?`<p>Peers ${esc(peer.horizon)} · ${esc(peer.flag||'inside band')} · quote z ${signed(peer.quote_z,2)} · ${esc(peer.last_bar_date)} ${peer.matched?'':'· unmatched'}</p>`:''}
+      ${r.divergence?`<details><summary>Driver contributions and dates</summary>${gapHtml(r.divergence,esc,true)}</details>`:''}
+      ${ladderHtml(r.flips,esc)}
+      ${doc.context && r.bars ? '<details data-context><summary>State context · A58/C01 found no tradable edge</summary><div></div></details>' : ''}`;
+  }
+  function stripHtml(r,doc,esc) {
+    const e=r.extension?.['20'],t=r.ages?.short,f=r.flips,b=doc.breadth?.[r.cls],d=r.divergence;
+    const top=`<div class="dr-asset"><b>${esc(r.asset)}${r.bar_note?' <span class="warn">~</span>':''}</b>${dateLine(r,r.lag)}</div>`;
+    const pill=(k,v)=>`<span><span class="dr-key">${k} </span>${v}</span>`;
+    const up=r.primary==='Flat'?0:r.primary==='Up'?1:r.primary==='Down'?-1:null;
+    const q=f?.nearest_up,p=f?.nearest_down;
+    const turn=r.momentum?momShort(r.momentum):'—';
+    const breadth=b?.last_bar_date===r.last_bar_date && b.sessions_behind===0?b.short_up:null;
+    const z=w=>d?.[w]?.z==null?'—':signed(d[w].z,1)+(d[w].flag?'!':'');
+    const main=`${top}
+      <div class="dr-state">${pill('20/100',arrow(up))} ${pill('5/35',arrow(r.agreement?.daily)+' '+(t?num(t.days)+'d':''))}
+        <small class="${turn==='Turned'?'warn':''}">${esc(turn)} · ${esc(r.read?shortRead(r.read):'—')}</small></div>
+      <div>${pill(r.asset==='VIX'?'VIX':'MA20',`<b>${rank(r.asset==='VIX'?doc.ratios?.VIX?.close_pct_5y:e?.pct)}</b>`)}${e?.atr!=null?'<small>'+signed(e.atr)+' ATR</small>':''}</div>
+      <div>${pill('Flips',`${signed(q?.atr)} / ${signed(p?.atr)}`)}<small><span class="dr-desktop">higher / lower ATR</span><span class="dr-mobile">↑ / ↓ ATR</span></small></div>
+      <div>${pill('Short ↑',pct(breadth?.share_pct))}${breadth?`<small>${rank(breadth.pct5y)} · n ${num(breadth.n)}</small>`:''}</div>
+      <div class="${d?.flag?'warn':''}">${pill('z',z('1d')+' / '+z('5d'))}<small>1d / 5d</small></div>`;
+    const gap=ui.view==='divergence';
+    return `<details class="dr-row${r.lag===0 && r.status==='fresh'?'':' dr-delayed'}" data-desk-asset="${esc(r.asset)}">
+      <summary class="${gap?'dr-gap':''}">${gap?top+gapHtml(d,esc):main}</summary>
+      <div class="dr-expand"></div></details>`;
+  }
+  function mountDesk(box,data,esc) {
+    if (!box) return;
+    const doc=data.summary;
+    if (!readable(doc,data.labels)) {
+      box.innerHTML='<p role="status" class="note">Desk read unavailable for this release. Refresh for matching labels and comparisons.</p>';
+      return;
+    }
+    const rows=doc.rows.map(r=>({...r,lag:liveLag(r)})), index=new Map(rows.map(r=>[r.asset,r]));
+    const active=r=>r?.status==='fresh' && r.lag===0;
+    const events=(doc.changes||[]).filter(e=>e.as_of===doc.as_of && e.sessions_behind===0 &&
+      (e.asset?active(index.get(e.asset)) && index.get(e.asset).last_bar_date===e.last_bar_date:liveLag(e)===0));
+    const eventRank=new Map(events.slice().reverse().map(e=>[e.asset,e.rank]));
+    const sizes=rows.filter(active).length, missing=rows.filter(r=>!r.last_bar_date).length;
+    const blocked=Object.entries(doc.ratios||{}).filter(([,r])=>!r.last_bar_date).map(([id,r])=>id.replaceAll("_"," ")+" · "+r.status.replaceAll("_"," "));
+    const notice=[...(doc.missing_inputs||[]).map(x=>x+' unavailable'),...blocked];
+    const eventHtml=()=>events.slice(0,ui.more?events.length:4).map(e=>
+      `<li><b>${esc(e.asset||names[e.cls])}</b><span>${esc(e.line)}</span><time title="${esc(sgt(e.as_of))}">${esc(e.last_bar_date.slice(5))}</time></li>`).join('') ||
+      '<li class="muted">No eligible new changes in this release.</li>';
+    const greatest=(values,cmp)=>{const xs=values.filter(Number.isFinite).map(x=>Math.abs(x));return xs.length?cmp(...xs):null;};
+    const orders={
+      change:['Changes first',r=>eventRank.has(r.asset)?-eventRank.get(r.asset):null],
+      asset:['Market',r=>r.asset],ext:['MA20 percentile',r=>r.extension?.['20']?.pct],
+      age:['Age percentile',r=>r.ages?.short?.pct], near:['Nearest flip',r=>greatest([r.flips?.nearest_up?.atr,r.flips?.nearest_down?.atr],Math.min)],
+      net:['Net / 5',r=>r.confluence?.matched?r.confluence.net:null],
+      residual:['Residual |z|',r=>greatest(['1d','5d'].map(w=>r.divergence?.[w]?.z),Math.max)],
+      mtf:['Agreement',r=>r.agreement?.score],lag:['Sessions behind',r=>r.lag],
+    };
+    const showEvents=()=>{
+      box.querySelector('ol').innerHTML=eventHtml();
+      const b=box.querySelector('[data-more]');
+      if (b) b.textContent=ui.more?'Show four':'All '+events.length;
+    };
+    box.innerHTML=`<section class="dr-events">
+      <header><h3>What changed today</h3>${events.length>4?'<button class="small" data-more></button>':''}</header>
+      <div class="muted">${esc(sgt(doc.as_of))} · ${sizes}/${rows.length} current · ${rows.length-sizes-missing} delayed or partial · ${missing} missing</div>
+      <ol></ol>${notice.length?`<div class="warn">${esc(notice.join(' · '))}</div>`:''}</section>
+      <nav class="dr-nav" aria-label="Comparison views">${Object.entries(views).map(([k,v])=>`<button data-view="${k}">${v}</button>`).join('')}</nav>
+      <div class="dr-controls"><div class="dr-groups" aria-label="Market class">${Object.entries(names).filter(([k])=>k==='all'||rows.some(r=>r.cls===k))
+        .map(([k,v])=>`<button data-class="${k}">${v}</button>`).join('')}</div>
+      <div class="dr-tools"><input type="search" aria-label="Find a market" placeholder="Find a market" maxlength="32">
+        <select aria-label="Sort market rows">${Object.entries(orders).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('')}</select>
+        <button data-dir aria-label="Reverse sort"></button><span class="muted" aria-live="polite"></span>
+      </div></div><div class="dr-results"></div>`;
+    showEvents();
+    const more=box.querySelector('[data-more]');
+    if (more) more.onclick=()=>{ui.more=!ui.more;showEvents();};
+    const pane=box.querySelector('.dr-results'),search=box.querySelector('input');
+    const sort=box.querySelector('select'),reverse=box.querySelector('[data-dir]');
+    search.value=ui.search;
+    let context;
+    function draw() {
+      const grouped=['read','divergence'].includes(ui.view);
+      box.querySelector('.dr-controls').hidden=!grouped;
+      box.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===ui.view));
+      box.querySelectorAll('[data-class]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.class===ui.group));
+      if (!grouped) {
+        pane.innerHTML=ui.view==='breadth'?breadthHtml(doc,esc):strengthHtml(doc,esc);
+        return;
+      }
+      const list=rows.filter(r=>(ui.group==='all'||r.cls===ui.group)&&r.asset.includes(ui.search.trim().toUpperCase())&&
+        (ui.view!=='divergence'||r.divergence));
+      const key=orders[ui.order][1];
+      list.sort((a,b)=>{
+        const x=key(a),y=key(b);
+        return (ui.order!=='lag'&&ui.order!=='asset'?Number(active(b))-Number(active(a)):0)||
+          Number(x==null)-Number(y==null)||(x<y?-1:x>y?1:0)*(ui.desc?-1:1)||a.asset.localeCompare(b.asset);
+      });
+      sort.value=ui.order;
+      reverse.textContent=ui.desc?'↓':'↑';
+      box.querySelector('.dr-tools span').textContent=list.length+' / '+rows.length;
+      const legend=ui.view==='read'?'↑ = quote or yield up. Flips are price proxies. Actual CTA positions are unknown. ~ marks a bar note. Tap a row for details.':
+        'Actual vs implied · signed residual in ATR. A flag requires more than 2σ vs prior residuals. The fit ends before the measured move.';
+      pane.innerHTML=`<p class="dr-guide">${legend}</p>`+(list.map(r=>stripHtml(r,doc,esc)).join('')||'<p>No matching markets in this view.</p>');
+    }
+    pane.addEventListener('toggle',async e=>{
+      const el=e.target;
+      if (!el.open) return;
+      if (el.matches('[data-desk-asset]')) {
+        const detail=el.querySelector('.dr-expand');
+        if (!detail.innerHTML) detail.innerHTML=deskDetails(index.get(el.dataset.deskAsset),doc,esc);
+      } else if (el.matches('[data-context]')) {
+        const root=el.querySelector('div'),row=index.get(el.closest('[data-desk-asset]').dataset.deskAsset);
+        root.textContent='Loading context…';
+        try {
+          context ||= readFile('ta_context.json');
+          root.innerHTML=contextHtml(await context,row,esc,doc.context);
+        } catch {
+          context=null;
+          root.textContent='No matching state context. Refresh to retry.';
+        }
+      }
+    },true);
+    box.querySelectorAll('[data-class]').forEach(b=>b.onclick=()=>{ui.group=b.dataset.class;draw();});
+    box.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{
+      ui.view=b.dataset.view;
+      if(ui.view==='divergence'){ui.order='residual';ui.desc=true;}
+      draw();
+    });
+    search.oninput=()=>{ui.search=search.value;draw();};
+    sort.onchange=()=>{ui.order=sort.value;ui.desc=!['asset','near'].includes(ui.order);draw();};
+    reverse.onclick=()=>{ui.desc=!ui.desc;draw();};
+    draw();
+  }
+
+
   function render(el, deps) {
     // deps: rpc(fn, args), esc(s), store(k, v), active() — true while this tab is still showing.
     const { rpc, esc, store, active } = deps;
     injectStyle();
+    unsubscribe?.();
+    const refreshAge = () => {
+      if (live() && !want && !document.hidden && Date.now() - (cache.latest?.at || 0) > 300000) {
+        delete cache.latest;
+        render(el,deps);
+      }
+    };
+    document.addEventListener?.('visibilitychange',refreshAge);
+    unsubscribe = () => document.removeEventListener?.('visibilitychange',refreshAge);
     const my = ++gen;
     const live = () => gen === my && active();
     const want = store('trenddate') || ''; // '' = the latest run
@@ -261,12 +526,25 @@
       const run = d.run, states = (d.states || []).map(r => ({
         ...r, delay: run?.fetch_errors?.['_lag_' + r.asset_id],
       })), events = d.events || [], barriers = d.barriers || [];
-      const toolbar = `<div class="toolbar"><h2 class="sec" style="margin:0">Trend Monitor</h2>
-        <input type="date" id="trDate" value="${esc(want || run?.run_date || '')}" style="font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)">
+      const toolbar = `<div class="toolbar dr-bar"><h2 class="sec" style="margin:0">Trend</h2>
+        <input type="date" id="trDate" aria-label="Stored TM1 run date" value="${esc(want || run?.run_date || '')}" style="font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)">
         <button id="trLatest" class="ghost small"${want ? '' : ' disabled'}>Latest</button>
         <button id="trRefresh" class="ghost small">Refresh</button></div>`;
+      const scanner = want ? '<p class="note">Stored TM1 run. Select Latest for the desk read.</p>' :
+        '<section class="dr" id="trendDesk"></section>' + labelsHtml(d.labels);
+      const mount = byId => {
+        if (want) return;
+        try {
+          mountDesk(el.querySelector('#trendDesk'),d,esc);
+        } catch {
+          const desk=el.querySelector('#trendDesk');
+          if (desk) desk.textContent='Could not validate this desk read. Refresh for a matching release.';
+        }
+        mountLabels(el.querySelector('#tlBox'),d.labels,byId,esc);
+      };
       if (!run) {
-        el.innerHTML = toolbar + `<div class="card empty">${want ? `No run stored for ${esc(want)}.` : 'No Trend Monitor run stored yet. The dash-trend job runs at 08:30 SGT, Tuesday to Saturday.'}</div>`;
+        el.innerHTML = toolbar + scanner + `<div class="card empty">${d.tmError ? "Stored TM1 board unavailable." : want ? `No run stored for ${esc(want)}.` : 'No Trend Monitor run stored yet. The dash-trend job runs at 08:30 SGT, Tuesday to Saturday.'}</div>`;
+        mount({});
         return wire(d);
       }
       const byId = Object.fromEntries(states.map((r) => [r.asset_id, r]));
@@ -300,10 +578,10 @@
           <td class="num">${esc(evVal(e, r, 'prev'))} → ${esc(evVal(e, r, 'value'))}</td>
           <td>${r?.state ? `<span class="pill closed">${esc(r.state)}</span> <span class="muted small">age ${esc(String(r.state_age ?? 'NA'))}</span>` : '<span class="muted">NA</span>'}</td>
           <td class="num hide-sm">${esc(sgn(r?.dist200_sig, 2))}</td><td class="num hide-sm">${esc(fnum(r?.rv20_pct3y, 0))}</td>
-          <td class="num hide-sm">${esc(fnum(r?.oos_hit21, 3))}</td><td>${r ? statusPill(r.status, esc) : ''}</td></tr>`;
+          <td>${r ? statusPill(r.status, esc) : ''}</td></tr>`;
       }).join('');
 
-            const cell = (b, dp) => {
+      const cell = (b, dp) => {
         if (!b) return '<td class="num">—</td>';
         const adj = Number(b.vol_mult) !== 1;
         const t = `barrier ${fnum(b.barrier, dp)} (${b.side} ${fnum(b.k, 1)} sigma over 21 sessions); touch probability ${fnum(b.p_model, 3)} on rv60, ${fnum(b.p_adj, 3)} with vol_mult ${fnum(b.vol_mult, 2)}${b.lookup_hit === 'Y' ? '' : ' (no lookup line)'}`;
@@ -349,12 +627,7 @@
         ${shErrs.length ? `<details><summary>${esc(sh.params_version)} fetch notes (${shErrs.length})</summary><ul class="small" style="margin:6px 0 0;padding-left:18px">${shErrs.map(([k, v]) => `<li><b>${esc(k)}</b> ${esc(v)}</li>`).join('')}</ul></details>` : ''}`;
       }
 
-      const hits = d.hit_rates || [];
-      const hitTable = `<div class="tablewrap" style="margin-top:8px"><table class="grid"><thead><tr><th>Class</th>${STATES.map((s) => `<th class="num">${STATE_NAME[s]}</th>`).join('')}</tr></thead><tbody>
-        ${CLASSES.map((c) => `<tr><td>${CLASS_NAME[c]}</td>${STATES.map((s) => { const h = hits.find((x) => x.asset_class === c && x.state === s); return `<td class="num">${esc(fnum(h?.hit21, 3))}</td>`; }).join('')}</tr>`).join('')}
-      </tbody></table></div>`;
-
-      el.innerHTML = toolbar + labelsHtml(d.labels) + `
+      el.innerHTML = toolbar + scanner + `<div class="dr-stored">
         <h2 class="sec" style="margin-top:16px">Trend Monitor TM1 <span style="text-transform:none;letter-spacing:0">(old; slow: MA 10/50 to 50/200, 1–12 month momentum, 20–250 day breakouts, so it lags the 5/35 short trend above)</span></h2>
         <div class="card" style="margin-bottom:12px">
           ${missed ? `<div role="alert"><b>Stale run · expected ${expected}. Showing the last available snapshot.</b></div>` : ''}
@@ -373,16 +646,21 @@
         <p class="note" style="margin:0 0 8px">State = the mean of three ensembles (moving-average crosses, time-series momentum, Donchian breakouts) on the log price, or on minus the yield for rates, so "up" for a rate means bonds rallying. Each chip shows the last bar, prior state, current age, stretch vs the 200-session average and three-year RV20 percentile. Tap a chip for its signals.</p>
         ${board}
         <h2 class="sec" style="margin-top:16px">Events (${esc(String(events.length))})</h2>
-        <div class="tablewrap"><table class="grid"><thead><tr><th>Asset</th><th>Event</th><th class="num">Prev → now</th><th>State</th><th class="num hide-sm">dist200</th><th class="num hide-sm" title="rv20 percentile of 3 years">rv20 pct</th><th class="num hide-sm">oos hit21</th><th>Status</th></tr></thead>
-          <tbody>${evRows || '<tr><td colspan="8" class="muted">No events in this run.</td></tr>'}</tbody></table></div>
+        <div class="tablewrap"><table class="grid"><thead><tr><th>Asset</th><th>Event</th><th class="num">Prev → now</th><th>State</th><th class="num hide-sm">dist200</th><th class="num hide-sm" title="rv20 percentile of 3 years">rv20 pct</th><th>Status</th></tr></thead>
+          <tbody>${evRows || '<tr><td colspan="7" class="muted">No events in this run.</td></tr>'}</tbody></table></div>
         <h2 class="sec" style="margin-top:16px">FX barrier board <span style="text-transform:none;letter-spacing:0">(21 sessions, rv60, zero drift)</span></h2>
         <div class="tablewrap"><table class="grid">${barHead}
           <tbody>${barRows || '<tr><td colspan="7" class="muted">No usable FX pair in this run.</td></tr>'}</tbody></table></div>
         <p class="note">Each cell: the one-touch barrier, and below it the fair value per 100 paid at touch: 100 × 2Φ(−k ÷ vol_mult). <span class="tr-mark">×1.15</span> marks a cell where the touch lookup scales the rv60 vol (vol_mult ≠ 1). Zero drift: the forward is ignored, so USDINR and USDIDR are not dealer-comparable without a forward adjustment.</p>
         ${shadowHtml}
-        <details style="margin-top:10px"><summary>Hit rates (${esc(run.params_version)})</summary>${hitTable}</details>
-        <details style="margin-top:6px"><summary>Text report</summary><pre class="tr-report mono">${esc(run.report || '')}</pre></details>`;
-      mountLabels(el.querySelector('#tlBox'), d.labels, byId, esc);
+        <details style="margin-top:6px"><summary>Text report</summary><pre class="tr-report mono">${esc(run.report || '')}</pre></details></div>`;
+      mount(byId);
+      el.querySelectorAll('.dr-stored table').forEach(table=>{
+        const heads = Array.from(table.querySelectorAll('thead th'),h=>h.textContent);
+        table.querySelectorAll('tbody tr').forEach(tr=>Array.from(tr.cells).forEach((c,i)=>{
+          if (c.colSpan===1) c.dataset.field=heads[i]||'';
+        }));
+      });
       el.querySelectorAll('.tr-chip').forEach((b) => (b.onclick = () => {
         const r = byId[b.dataset.a]; if (!r) return;
         open[r.asset_class] = open[r.asset_class] === r.asset_id ? null : r.asset_id;
@@ -397,12 +675,19 @@
       if (latest) latest.onclick = () => { store('trenddate', ''); render(el, deps); };
       el.querySelector('#trRefresh').onclick = () => { delete cache[want || 'latest']; render(el, deps); };
     };
-    // A run is written once a day; keep it for 30 minutes.
+    // A dated TM1 run is immutable. New labels may arrive during the day.
     const key = want || 'latest', hit = cache[key];
-    if (hit && Date.now() - hit.at < 30 * 60 * 1000) return draw(hit.d);
+    if (hit && Date.now() - hit.at < (want ? 30 : 5) * 60 * 1000) return draw(hit.d);
     el.innerHTML = '<div class="muted">Loading…</div>';
-    Promise.all([rpc('dash_trend', { p_run_date: want || null }), want ? Promise.resolve(null) : fetchLabels().catch((e) => ({ error: e.message || String(e) }))])
-      .then(([d, labels]) => { d = { ...d, labels: labels || { error: 'labels show for the latest run only' } }; cache[key] = { d, at: Date.now() }; draw(d); })
+    const labels=want ? null : fetchLabels().catch(()=>({error:'Latest labels unavailable'}));
+    const summary=want ? null : readFile('ta_summary.json').catch(()=>null);
+    Promise.all([Promise.resolve().then(()=>rpc('dash_trend',{p_run_date:want||null})).catch(()=>({tmError:true})),labels,summary])
+      .then(([stored,labels,summary])=>{
+        if (!live()) return;
+        const d={...stored,labels,summary};
+        if (!d.tmError && (want || readable(summary,labels))) cache[key]={d,at:Date.now()};
+        draw(d);
+      })
       .catch((e) => { if (live()) el.innerHTML = `<div class="card empty">Could not load: ${esc(e.message || e)}</div>`; });
   }
 
