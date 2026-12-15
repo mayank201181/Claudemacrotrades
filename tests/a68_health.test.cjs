@@ -1,0 +1,27 @@
+const {test} = require('node:test');
+const assert = require('node:assert/strict');
+const {readFileSync} = require('node:fs');
+const {JSDOM} = require('jsdom');
+
+test('Drivers and flows failures share one alert and clear independently', t => {
+  const {window:w} = new JSDOM('<nav id="mainTabs"><button data-tab="drivers">Drivers</button></nav>',
+    {runScripts:'outside-only'});
+  t.after(() => w.close());
+  w.fetch = async () => ({ok:false});
+  w.eval(readFileSync(require.resolve('../site/health.js'), 'utf8'));
+  const button = w.document.querySelector('button');
+  const show = (drivers, flows) => w.MacroDeskHealth.mark({checked_sgt:'07:16',tabs:[
+    {tab:'Flows',status:flows,error:'Missed collection'}, {tab:'Drivers',status:drivers,error:'Missing quotes'}
+  ]});
+  show('ok','fail');
+  assert.equal(button.textContent, 'Drivers ⚠');
+  assert.match(button.title, /Missed collection/);
+  show('fail','fail');
+  assert.match(button.title, /Missing quotes.*Missed collection/);
+  show('fail','ok');
+  assert.equal(button.textContent, 'Drivers ⚠');
+  assert.doesNotMatch(button.title, /Missed collection/);
+  show('ok','warn');
+  assert.equal(button.textContent, 'Drivers');
+  assert.equal(button.title, '');
+});

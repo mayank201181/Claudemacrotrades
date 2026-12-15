@@ -32,9 +32,9 @@ API = f"https://api.github.com/repos/{REPO}"
 SGT = ZoneInfo("Asia/Singapore")
 WORKFLOW = dict(technicals="technicals.yml", hybrid="hybrid.yml", vol="vol.yml", drivers="drivers.yml",
                 countries="countries.yml", cftc="cftc.yml", trend="trendlabels.yml", history="history.yml",
-                alt="alt.yml")
+                alt="alt.yml", flows="flows.yml")
 TAB = dict(technicals="Technicals", hybrid="Hybrid", vol="Vol", drivers="Drivers", countries="Countries",
-           cftc="CFTC", trend="Trend", history="History", alt="Alt data")
+           cftc="CFTC", trend="Trend", history="History", alt="Alt data", flows="Flows")
 # The 06:07 SGT push starts the jobs after the 17:00 New York close; give them until 07:15 SGT before the new
 # session counts as due. Before that the previous session is the bar.
 DUE_SGT = (7, 15)
@@ -210,8 +210,58 @@ def trend_tab(doc, expected):
                 note="FX labels dated by the oldest FX pair; Asia closes and yields can lag a session")
 
 
+def flows_enabled():
+    # Set by the watchdog only when both the collector and publication guard are on main.
+    return os.environ.get("CHECK_FLOWS", "").lower() == "true"
+
+
+def flow_run_due(now):
+    """Latest collection deadline, with the desk's 68 min grace after 06:07 SGT."""
+    cutoff = now.astimezone(UTC) - timedelta(minutes=68)
+    return max(t for day in (cutoff, cutoff - timedelta(days=1))
+               for h, m in ((12, 37), (22, 7))
+               if (t := day.replace(hour=h, minute=m, second=0, microsecond=0)) <= cutoff)
+
+
+def flows_tab(doc, now):
+    """Separate a missed collection from an on-time run waiting on publishers."""
+    due = flow_run_due(now)
+    generated = datetime.fromisoformat(doc["generated_utc"])
+    if generated.tzinfo is None:
+        raise ValueError("Missing collection timezone")
+    generated = generated.astimezone(UTC)
+    asof, week = date.fromisoformat(doc["as_of"]), date.fromisoformat(doc["week_end"])
+    if doc["version"] != 1 or generated > now or max(asof, week) > generated.date() or week.weekday() != 4:
+        raise ValueError("Invalid flows receipt")
+    covered, stale = 0, []
+    for origin in ("Japan", "Europe", "Korea", "Taiwan", "Canada", "Australia", "Other"):
+        row = doc["origins"].get(origin)
+        if row is None or (row["status"] == "unavailable" and not row["as_of"] and not row.get("due")):
+            continue
+        observed, expected = iso(row["as_of"]), iso(row["due"])
+        if observed and observed > generated.date():
+            raise ValueError("Future origin")
+        covered += 1
+        if (row["status"] != "ok" or not observed or (expected and observed < expected)
+                or (row.get("next_due_utc") and datetime.fromisoformat(row["next_due_utc"]) <= now)):
+            stale.append(origin)
+    missed = generated < due
+    status = "fail" if missed or covered == len(stale) else ("warn" if stale else "ok")
+    out = dict(tab=TAB["flows"], branch="flows", status=status, as_of=asof.isoformat(),
+               expected=due.isoformat(timespec="minutes"), generated_utc=generated.isoformat(timespec="seconds"),
+               rows=covered, stale=stale, repair=WORKFLOW["flows"] if missed else None,
+               # The marker starts Technicals and flows together. Give its FX history
+               # one catch-up after 08:00 SGT within the existing dispatch cap.
+               refresh=WORKFLOW["flows"] if stale and not missed else None)
+    if missed:
+        out["error"] = "Missed flows collection"
+    elif status == "fail":
+        out["error"] = "No current origin"
+    return out
+
+
 def runs(workflow, token):
-    suffix = "&branch=main" if workflow == WORKFLOW["history"] else ""
+    suffix = "&branch=main" if workflow in (WORKFLOW["history"], WORKFLOW["flows"]) else ""
     return get(f"{API}/actions/workflows/{workflow}/runs?per_page=10{suffix}", token)["workflow_runs"]
 
 
@@ -327,6 +377,8 @@ def failing_runs(token):
     """Data jobs whose latest completed run on main failed."""
     out = []
     for branch, wf in WORKFLOW.items():
+        if branch == "flows" and not flows_enabled():
+            continue
         try:
             last = next((r for r in runs(wf, token) if r["status"] == "completed" and r["head_branch"] == "main"), None)
         except Exception as e:  # noqa: BLE001
@@ -363,6 +415,13 @@ def check(now, token=None, previous=None, do_repair=False, work=None):
         except Exception as e:  # noqa: BLE001
             tabs.append(dict(tab=TAB[branch], branch=branch, status="fail", as_of=None, expected=None,
                              error=f"{type(e).__name__}: {str(e)[:200]}", repair=None))
+    if flows_enabled():
+        try:
+            tabs.append(flows_tab(get(f"{RAW}/flows-data/flows.json"), now))
+        except Exception:  # Never echo raw values, parse errors or publisher text into health-data.
+            tabs.append(dict(tab=TAB["flows"], branch="flows", status="fail", as_of=None,
+                             expected=flow_run_due(now).isoformat(timespec="minutes"),
+                             error="Flows receipt missing or invalid", repair=WORKFLOW["flows"]))
     try:
         tabs.append(history_tab(token, expected, now))
     except Exception as e:  # noqa: BLE001  keep checking other jobs even during a GitHub API outage

@@ -1,0 +1,103 @@
+name: Foreign equity flows
+on:
+  schedule:
+    # After Asia NAVs and after Europe / the New York FX cut. Observation date
+    # and availability come from the issuer. The marker also starts this at 22:07 UTC.
+    - cron: '37 12,22 * * *'
+  push:
+    branches: [main]
+    paths: ['flows/**', 'scripts/flows_release.py', 'scripts/flows_private.py', 'site/api/technicals/flows-archive.mjs', 'site/lib/flows-store.mjs', 'scripts/freshness.py', 'scripts/freshness_requirements.txt', '.github/actions/restore-technical-fx/**', '.github/workflows/flows.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  id-token: write
+concurrency:
+  group: flows-data
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main' && github.repository == 'mayank201181/Claudemacrotrades'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Check for the independently reversible collector
+        id: layer
+        run: |
+          if [[ -f flows/build.py && -f flows/audit.py ]]; then
+            echo "active=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Collector and audit are required. Publication disabled."
+          fi
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        if: steps.layer.outputs.active == 'true'
+        with:
+          python-version: '3.12'
+      - name: Install collector and session calendar dependencies
+        if: steps.layer.outputs.active == 'true'
+        run: >-
+          python -m pip install -q numpy==2.3.5 pandas==2.2.3 scipy==1.17.0
+          requests==2.34.2 beautifulsoup4==4.14.3 lxml==6.1.1 openpyxl==3.1.5
+          cryptography==46.0.3 xlrd==2.0.1 pypdf==6.21.4 exchange-calendars==4.13.4 -r scripts/freshness_requirements.txt
+      - name: Restore the Technicals NY-close history for read-only conversion
+        if: steps.layer.outputs.active == 'true'
+        uses: ./.github/actions/restore-technical-fx
+        with:
+          encryption-key: ${{ secrets.HYBRID_CACHE_KEY }}
+      - name: Check for the retained currency histories
+        if: steps.layer.outputs.active == 'true'
+        run: |
+          for file in coverage.csv bars/USDJPY.csv bars/EURUSD.csv bars/GBPUSD.csv bars/DXY.csv; do
+            test -s "${NY17_TECHNICALS_ROOT:?}/$file" ||
+              { echo "::error::FX history unavailable. Previous release retained."; exit 1; }
+          done
+      - name: Restore private prospective book and reserve at most one capture per day
+        if: steps.layer.outputs.active == 'true'
+        run: python -m scripts.flows_private restore
+      - name: Build and validate an isolated aggregate commit
+        if: steps.layer.outputs.active == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          release="$RUNNER_TEMP/flows-release"
+          git init -q -b flows-data "$release"
+          ref=refs/heads/flows-data
+          origin="https://github.com/${GITHUB_REPOSITORY}.git"
+          previous=()
+          # Only an empty successful listing authorises first publication.
+          existing=$(git ls-remote --heads "$origin" "$ref")
+          if [[ -n "$existing" ]]; then
+            git -C "$release" fetch -q --no-tags --depth=1 "$origin" "$ref"
+            git -C "$release" reset --soft FETCH_HEAD
+            git -C "$release" show HEAD:flows.json > "$RUNNER_TEMP/previous.json"
+            python -m flows.audit "$RUNNER_TEMP/previous.json" >/dev/null 2>&1
+            previous=(--previous "$RUNNER_TEMP/previous.json")
+          fi
+          # Never stream provider responses, raw fields or tracebacks to public logs.
+          mkdir out
+          python -m flows.build --out out "${previous[@]}" >/dev/null 2>&1 ||
+            { echo "::error::Collector failed. Previous release retained."; exit 1; }
+          python -m flows.audit out/flows.json >/dev/null 2>&1 ||
+            { echo "::error::Aggregate audit failed. Previous release retained."; exit 1; }
+          cp out/flows.json "$release/flows.json"
+          mkdir "$release/site"
+          echo '{"git":{"deploymentEnabled":false}}' > "$release/site/vercel.json"
+          git -C "$release" add -- flows.json site/vercel.json
+          git -C "$release" -c user.name='flows bot' -c user.email='actions@users.noreply.github.com' commit --allow-empty -q -m "Foreign equity flows $(date -u +%FT%TZ)"
+          python -m scripts.flows_release "$release" out/flows.json "${previous[@]}"
+      - name: Confirm private state before publishing any derived result
+        if: steps.layer.outputs.active == 'true' && env.A68_PRIVATE_STATE != ''
+        run: python -m scripts.flows_private persist
+      - name: Remove private working files
+        if: always() && steps.layer.outputs.active == 'true'
+        run: rm -f -- "${RUNNER_TEMP:?}/a68-private/state.json" "$RUNNER_TEMP/a68-private/receipt"
+      - name: Fast-forward only the validated flows-data head
+        if: success() && steps.layer.outputs.active == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git -C "$RUNNER_TEMP/flows-release" -c credential.helper='!gh auth git-credential' \
+            push -q "https://github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/flows-data
