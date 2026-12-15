@@ -18,3 +18,12 @@ The Bundesbank API host is outside the environment allowlist. These are daily re
 |DE 30Y|[Bundesbank CSV](https://api.statistiken.bundesbank.de/rest/data/BBSSY/D.REN.EUR.A640.000000WT3030.A?format=csv)|
 
 Investing.com and RBNZ are `source_blocked` and excluded. The [USDKRW hourly archive coverage check](https://datafeed.dukascopy.com/datafeed/USDKRW/2026/10/BID_candles_hour_1.bi5) stopped at HTTP 429. See [FX notes](fx_notes.md).
+
+## Additional curve files
+
+The following official BoE requests returned HTTP 403. Staging either file would extend the tenors available in [curve coverage](curves_notes.md).
+
+- [glcnominalddata.zip](https://www.bankofengland.co.uk/-/media/boe/files/statistics/yield-curves/glcnominalddata.zip) supplies the historical UK nominal curve.
+- [boe_uk_named.csv](https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=01%2FJan%2F1990&Dateto=14%2FDec%2F2026&SeriesCodes=IUDSNPY%2CIUDSNZC%2CIUDMNZC&CSVF=TN&UsingCodes=Y) covers three individual series.
+
+The corresponding Bundesbank file names are `DE2Y.csv`, `DE5Y.csv`, `DE10Y.csv` and `DE30Y.csv` with their full BBSSY headers.
