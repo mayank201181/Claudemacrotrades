@@ -38,6 +38,7 @@ import csv
 import datetime as dt
 import io
 import json
+import math
 import sys
 import time
 import urllib.error
@@ -216,10 +217,10 @@ def _num(x):
 def hourly_url(sym, day):
     end = int(dt.datetime.combine(day, dt.time(17), NY).timestamp())
     return (f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.request.quote(sym, safe='')}"
-            f"?period1={end - 2 * 86400}&period2={end}&interval=60m")
+            f"?period1={end - 9 * 86400}&period2={end}&interval=60m")
 
 
-def completed_overnight(res, sym, day, now_utc):
+def _observed_hours(res, sym, day, now_utc):
     """Current dated Yahoo D1 can already be the next session. Use observed hours only.
 
     Shared with Technicals. The six NYMEX/COMEX series have a one-hour
@@ -247,8 +248,50 @@ def completed_overnight(res, sym, day, now_utc):
         rows[t] = values
     if len(rows) != hours:
         return None
-    return (rows[required[0]][0], max(x[1] for x in rows.values()),
-            min(x[2] for x in rows.values()), rows[required[-1]][3])
+    return [rows[t] for t in required]
+
+
+def _candle(hours):
+    if hours:
+        return hours[0][0], max(x[1] for x in hours), min(x[2] for x in hours), hours[-1][3]
+
+
+def completed_overnight(res, sym, day, now_utc):
+    return _candle(_observed_hours(res, sym, day, now_utc))
+
+
+PROVISIONAL = "Provisional 17:00 NY close from completed hourly bars, pending daily publication"
+UNVERIFIED = "Hourly futures contract unverified against daily history or dated leg"
+
+
+def dated_contract(meta):
+    """Resolve only a named delivery in the correct market. No inferred front month."""
+    code = meta["symbol"][:2]
+    venue = {"CL": "NYM", "NG": "NYM", "BZ": "NYM", "GC": "CMX", "SI": "CMX", "HG": "CMX"}.get(code)
+    name = (meta.get("shortName") or "").split()
+    months = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+    if (not venue or meta.get("exchangeName") != venue or len(name) < 3 or name[-2] not in months
+            or len(name[-1]) != 2 or not name[-1].isdigit()):
+        return None
+    return code + "FGHJKMNQUVXZ"[months.index(name[-2])] + name[-1] + "." + venue
+
+
+def checked_overnight(res, sym, day, now_utc, prior, read_contract):
+    """Reject mixed contracts. A settlement can differ from the last hourly trade."""
+    hours = _observed_hours(res, sym, day, now_utc)
+    if not hours:
+        return None, "Incomplete hourly tail"
+    if sym != "DX-Y.NYB":
+        contract = dated_contract(res["meta"])
+        prev = prior and completed_overnight(res, sym, prior[0], now_utc)
+        if not contract or not prev or any(
+                not _num(a) or not math.isclose(a, b, rel_tol=1e-8, abs_tol=1e-10)
+                for a, b in zip(prior[1:], prev[1:3], strict=True)):
+            return None, UNVERIFIED
+        leg = _observed_hours(read_contract(contract), contract, day, now_utc)
+        if hours != leg:
+            return None, UNVERIFIED
+    return _candle(hours), PROVISIONAL
 
 
 def yahoo_daily(sym, now_utc, a, years=5):
@@ -273,7 +316,7 @@ def yahoo_daily(sym, now_utc, a, years=5):
         d = dt.datetime.fromtimestamp(t, tz).date()
         if d > exp or d.weekday() >= 5:
             continue
-        if overnight and d == exp and (d == now_utc.astimezone(NY).date() or (quote and quote.date() == d)):
+        if overnight and d == exp and d == now_utc.astimezone(NY).date():
             continue
         c, h, l_ = q["close"][i], q["high"][i], q["low"][i]
         # Yahoo often leaves the latest daily bar's close empty for hours after the session (11 Dec 2026: Nikkei,
@@ -292,16 +335,15 @@ def yahoo_daily(sym, now_utc, a, years=5):
         bars[d] = (c, h if ok else None, l_ if ok else None)
     if overnight and exp not in bars:
         try:
-            result = json.loads(http(hourly_url(sym, exp)))["chart"]["result"][0]
-            bar = completed_overnight(result, sym, exp, now_utc)
+            def read(symbol):
+                return json.loads(http(hourly_url(symbol, exp)))["chart"]["result"][0]
+            prior = (max(bars), *bars[max(bars)][1:]) if bars else None
+            bar, meta["tail_note"] = checked_overnight(read(sym), sym, exp, now_utc, prior, read)
         except (OSError, RuntimeError, KeyError, ValueError, IndexError, TypeError) as exc:
             bar = None
             meta["tail_note"] = "source_blocked" if str(exc) == "source_blocked" else "hourly tail unavailable"
         if bar:
             bars[exp] = (bar[3], bar[1], bar[2])
-            meta["tail_note"] = "latest bar from completed hourly session through 17:00 NY"
-        else:
-            meta.setdefault("tail_note", "incomplete hourly tail")
     return [(d, *bars[d]) for d in sorted(bars)], res["meta"]
 
 
@@ -535,13 +577,18 @@ def changes(prev, r):
     if prev is None:
         return out
     if r["short"] != prev["short"]:
-        out.append(f"short trend flipped {'up' if r['short'] > 0 else 'down'}"
-                   f" ({'with' if r['short'] == r['primary'] else 'against'} the {'up' if (r['primary'] or 0) > 0 else 'down'} primary trend)")
+        if r["primary"]:
+            relative = "with" if r["short"] == r["primary"] else "against"
+            context = f"{relative} the {'up' if r['primary'] > 0 else 'down'} primary trend"
+        else:
+            context = "primary trend unavailable" if r["primary"] is None else "primary trend flat"
+        out.append(f"short trend flipped {'up' if r['short'] > 0 else 'down'} ({context})")
     if r["mom"] == -2 * r["short"] and prev["mom"] != r["mom"]:
         out.append(f"momentum turned {'down' if r['mom'] < 0 else 'up'} against the short trend "
                    f"({'below the prior 5-day low' if r['mom'] < 0 else 'above the prior 5-day high'})")
     if r["primary"] is not None and prev["primary"] is not None and r["primary"] != prev["primary"]:
-        out.append(f"primary trend (MA20 vs MA100) flipped {'up' if r['primary'] > 0 else 'down'}")
+        change = {1: "flipped up", -1: "flipped down", 0: "is now flat"}[r["primary"]]
+        out.append(f"primary trend (MA20 vs MA100) {change}")
     return out
 
 

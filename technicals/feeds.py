@@ -9,7 +9,7 @@ from itertools import combinations
 from datetime import timezone, datetime, timedelta
 import pandas as pd
 from hybrid import collect, market_sources, transport, duka_guard
-from scripts.trendlabels.trendlabels import completed_overnight, hourly_url
+from scripts.trendlabels.trendlabels import checked_overnight, dated_contract, hourly_url
 from vol import source_bars
 from . import sdr_feed
 from .swap_feed import SWAPS
@@ -107,7 +107,7 @@ def _checked_chart(file, data, *, restored=False):
     return data
 
 
-def fetch(url, file, headers=None):
+def fetch(url, file, headers=None, *, contract=None):
     data = transport.get_bytes(url, timeout=18, headers=headers or {})
     # Never promote an error envelope to a valid private-cache window.
     try:
@@ -117,7 +117,8 @@ def fetch(url, file, headers=None):
             result = json.loads(data)["chart"]["result"]
             if not result or not result[0].get("timestamp"):
                 raise ValueError("Missing Yahoo candle list")
-            if not yahoo_matches(file.parent.name, result[0]["meta"]):
+            meta = result[0]["meta"]
+            if not (meta["symbol"] == contract if contract else yahoo_matches(file.parent.name, meta)):
                 raise ValueError("Yahoo instrument mismatch")
         elif url.startswith(market_sources.INVESTING):
             obj = json.loads(data)
@@ -293,7 +294,40 @@ def fetch_yahoo(s, root, now, mode, hourly):
         day = root / "raw" / "yahoo_overnight" / s / f"{session}.json.gz"
         if mode == "refresh" or not day.exists():
             fetch(hourly_url(ticker, session), day, {"User-Agent": "Mozilla/5.0"})
+        if s in FUTURES:
+            info = json.loads(gzip.decompress(day.read_bytes()))["chart"]["result"][0]["meta"]
+            symbol = dated_contract(info)
+            if symbol:
+                leg = contract_file(root, s, session, symbol)
+                if mode == "refresh" or not leg.exists():
+                    fetch(hourly_url(symbol, session), leg, {"User-Agent": "Mozilla/5.0"}, contract=symbol)
     return len(r.get("timestamp", []))
+
+
+def contract_file(root, asset, session, contract):
+    return root / "raw" / "yahoo_contract" / asset / f"{session}_{contract}.json.gz"
+
+
+def provisional_tail(root, s, tail, frame):
+    """A failed optional quote check never discards the audited D1 history."""
+    session = pd.Timestamp(tail.name[:10])
+    fetched = tail.with_suffix("").with_suffix(".fetched")
+    valid = frame.dropna()
+    if not fetched.is_file() or (not valid.empty and session <= valid.index[-1]):
+        return
+    try:
+        def read(contract):
+            path = contract_file(root, s, session.date(), contract)
+            return json.loads(gzip.decompress(path.read_bytes()))["chart"]["result"][0]
+        result = json.loads(gzip.decompress(tail.read_bytes()))["chart"]["result"][0]
+        at = datetime.fromtimestamp(int(fetched.read_text()), UTC)
+        prior = (valid.index[-1].date(), float(valid.high.iloc[-1]), float(valid.low.iloc[-1])) if len(valid) else None
+        bar, note = checked_overnight(result, yahoo_ticker(s), session.date(), at, prior, read)
+        if bar:
+            frame.loc[session, OHLC] = bar
+        frame.attrs["tail_note"] = note
+    except (OSError, KeyError, ValueError, IndexError, TypeError, EOFError) as exc:
+        frame.attrs["tail_note"] = "Hourly verification failed: " + type(exc).__name__
 
 
 def forming_day(meta, zone, fetched):
@@ -342,15 +376,8 @@ def yahoo_frame(s, root, hourly, *, carry_quiet=True):
         # A settled native D1 always wins. Only the newest date can be provisional.
         tail = max((root / "raw" / "yahoo_overnight" / s).glob("*.json.gz"), default=None)
         if tail is not None:
-            session = pd.Timestamp(tail.name[:10])
-            fetched = tail.with_suffix("").with_suffix(".fetched")
-            if fetched.is_file() and (frame.dropna().empty or session > frame.dropna().index[-1]):
-                result = json.loads(gzip.decompress(tail.read_bytes()))["chart"]["result"][0]
-                at = datetime.fromtimestamp(int(fetched.read_text()), UTC)
-                bar = completed_overnight(result, yahoo_ticker(s), session.date(), at)
-                if bar is not None:
-                    frame.loc[session, OHLC] = bar
-                    frame = frame.sort_index()
+            provisional_tail(root, s, tail, frame)
+            frame = frame.sort_index()
     if hourly and carry_quiet:
         frame = fill_quiet_hours(frame)
     return frame, zone

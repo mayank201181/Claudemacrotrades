@@ -369,7 +369,10 @@ def get(s, root, now, mode):
                     reason = str(exc)
             try:
                 daily, zone = f.yahoo_frame(s, root, False)
-            except Exception:
+                if daily.attrs.get("tail_note"):
+                    src += " | " + daily.attrs["tail_note"]
+            except Exception as exc:
+                reason += f"; daily chart rejected ({type(exc).__name__})"
                 daily = pd.DataFrame(columns=OHLC, index=pd.DatetimeIndex([]))
             if (
                 target in daily.index
@@ -416,11 +419,13 @@ def get(s, root, now, mode):
                 y = f.yahoo_frame(s, root, True)[0]
                 # Yahoo can interpret range=730d as trading days. Limit fallback candle history to the requested 730 calendar days.
                 y = y.loc[now - pd.Timedelta(days=730) : now]
-            except Exception:
+            except Exception as exc:
+                reason += f"; hourly chart rejected ({type(exc).__name__})"
                 y = pd.DataFrame(columns=OHLC, index=pd.DatetimeIndex([], tz="UTC"))
             try:
                 d = f.duka_frame(s, root)
-            except Exception:
+            except Exception as exc:
+                reason += f"; Dukascopy chart rejected ({type(exc).__name__})"
                 d = pd.DataFrame(columns=OHLC, index=pd.DatetimeIndex([], tz="UTC"))
             src = "Dukascopy BID hourly -> 17:00 America/New_York"
             # Guard the chart service returning a foreign or stale instrument for an unsupported symbol.

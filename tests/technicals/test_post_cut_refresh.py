@@ -122,9 +122,22 @@ def test_overnight_heads_are_observed_then_replaced_by_settled_history(tmp_path)
     hourly = dict(meta=dict(meta, dataGranularity="1h"),
                   timestamp=[int(t.timestamp()) for t in pd.date_range(end=END, periods=24, freq="h")],
                   indicators={"quote": [{k: [4.] * 23 + [11.] for k in feeds.OHLC}]})
+    hourly["meta"].update(exchangeName="NYM", shortName="Crude Oil Jan 27")
+    prior = END - pd.Timedelta(days=3)
+    hourly["timestamp"].extend(int(t.timestamp()) for t in pd.date_range(end=prior, periods=24, freq="h")[:-1])
+    for column in hourly["indicators"]["quote"][0].values():
+        column.extend([3.] * 23)
     _cache(tmp_path / "raw/yahoo_overnight/WTI" / f"{DAY}.json.gz", hourly, NOW)
     body, _ = feeds.yahoo_frame(symbol, tmp_path, False)
-    assert body.loc[DAY, "close"] == 4
+    assert str(body.index[-1].date()) == PREV
+    contract = tl.dated_contract(hourly["meta"])
+    leg = feeds.contract_file(tmp_path, symbol, DAY, contract)
+    _cache(leg, dict(hourly, meta=dict(hourly["meta"], symbol=contract)), NOW)
+    body, _ = feeds.yahoo_frame(symbol, tmp_path, False)
+    assert body.loc[DAY, "close"] == 4 and body.attrs["tail_note"] == tl.PROVISIONAL
+    leg.write_bytes(b"corrupt optional tail")
+    body, _ = feeds.yahoo_frame(symbol, tmp_path, False)
+    assert str(body.index[-1].date()) == PREV
     _cache(head, daily, NOW + pd.Timedelta(days=1))
     body, _ = feeds.yahoo_frame(symbol, tmp_path, False)
     assert body.loc[DAY, "close"] == 9

@@ -28,7 +28,7 @@ def spec_hash(asset=None):
     # per-week eligibility fix. Never reuse a mixed panel across this change.
     # The no-argument API identifies the original native-only kernel.
     if asset in {None, "DE2Y", "DE10Y"} and fingerprint == (
-        "1052df5db00272000d95289f4bb3ef7c8cd666df34b3d61c5b2c37ff90b22ca8"
+        "c76cfee96ff83c53a39ee74cb6fc1244d21b6bc93773235e38d8beb655a6496c"
     ):
         fingerprint = "2c57784fd285f5979e5f5dae9229ef4a919b823e674bb6a211b615da2446715a"
     if fingerprint in {

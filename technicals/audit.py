@@ -21,11 +21,13 @@ from .publish import (
     ASSET_COLUMNS,
     GROUPS,
     INDEX_COLUMNS,
+    PROVISIONAL,
     SPREAD_DETAIL,
     STALE_DETAIL,
     STATE_KEYS,
     SYMBOL,
     TIMEFRAMES,
+    UNVERIFIED,
     make_brief,
     rank_key,
     signal_catalog,
@@ -156,7 +158,10 @@ def audit_output(root, *, allow_legacy=False):
             "weekly",
             "weeklyStatus",
         ]
-        fields(item, keys + ["expected", "barType", *CLOCK_KEYS], keys)
+        fields(item, keys + ["expected", "barType", "bar_note", *CLOCK_KEYS], keys)
+        if "bar_note" in item:
+            require(item["bar_note"] == (PROVISIONAL if item["status"] == "fresh" else UNVERIFIED),
+                    "invalid bar verification note")
         require(
             item.get("barType") in (None, "ohlc", "close-only", "unavailable"),
             "invalid input type",

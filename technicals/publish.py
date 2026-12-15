@@ -15,6 +15,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from hybrid.audit_output import public_error
+from scripts.trendlabels.trendlabels import PROVISIONAL, UNVERIFIED
 
 from .data import weekly_bars
 from .release_clock import CLOCK_KEYS, due, row_clock
@@ -335,6 +336,10 @@ def generate_shard(root, row, catalog, stats, as_of, frames=None):
         "weekly": week_date,
         "weeklyStatus": week_status,
     }
+    # Only vetted constant strings can cross the private/public boundary.
+    note = PROVISIONAL if fresh else UNVERIFIED
+    if row.get("source", "").endswith(" | " + note):
+        meta["bar_note"] = note
     shard = {
         "asset": asset,
         **timing,

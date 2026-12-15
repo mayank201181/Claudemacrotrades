@@ -55,11 +55,33 @@ def test_yahoo_reopening_live_price_never_becomes_last_close(monkeypatch, symbol
     daily["meta"]["regularMarketTime"] = int((END + HOUR).timestamp())
     daily["indicators"]["quote"][0]["close"][-1] = 999
     hourly = reply(sym, [END - HOUR * k for k in range(hours, -3, -1)])
+    contract = "CLF27.NYM"
+    dated = reply(contract, [END - HOUR * k for k in range(hours, -3, -1)])
+    if symbol != "DXY":
+        hourly["meta"].update(exchangeName="NYM", shortName="Crude Oil Jan 27")
+        prev = reply(sym, [END - HOUR * (72 + k) for k in range(hours, 0, -1)])
+        hourly["timestamp"] += prev["timestamp"]
+        for k, v in hourly["indicators"]["quote"][0].items():
+            v.extend(prev["indicators"]["quote"][0][k])
+        daily["indicators"]["quote"][0]["high"][0] = 10 + hours
     # Even a bounded response can contain the first trades of the next session.
-    monkeypatch.setattr(tl, "http", lambda url: encode(hourly if "60m" in url else daily))
+    def read(url):
+        if contract in url:
+            return encode(dated)
+        return encode(hourly if "60m" in url else daily)
+    monkeypatch.setattr(tl, "http", read)
     bars, meta = tl.yahoo_daily(sym, END + 2 * HOUR, asset)
     assert bars[-1] == (DAY, 9 + hours, 10 + hours, 9)
     assert "17:00" in meta["tail_note"]
+    if symbol != "DXY":
+        # A single intraday switch to the next delivery can preserve H/L and close.
+        dated["indicators"]["quote"][0]["open"][5] -= 1
+        bars, meta = tl.yahoo_daily(sym, END + 2 * HOUR, asset)
+        assert bars[-1][0] < DAY and meta["tail_note"] == tl.UNVERIFIED
+        dated["indicators"]["quote"][0]["open"][5] += 1
+        daily["indicators"]["quote"][0]["high"][0] += 1
+        bars, meta = tl.yahoo_daily(sym, END + 2 * HOUR, asset)
+        assert bars[-1][0] < DAY and meta["tail_note"] == tl.UNVERIFIED
     assert not tl.completed_overnight(hourly, sym, DAY, END - HOUR)
     hourly["indicators"]["quote"][0]["high"][3] = None
     bars, _ = tl.yahoo_daily(sym, END + 2 * HOUR, asset)
@@ -67,6 +89,15 @@ def test_yahoo_reopening_live_price_never_becomes_last_close(monkeypatch, symbol
     hourly["meta"]["symbol"] = "other"
     with pytest.raises(ValueError):
         tl.completed_overnight(hourly, sym, DAY, END + HOUR)
+
+
+def test_no_inferred_delivery_or_exchange():
+    meta = dict(symbol="BZ=F", exchangeName="NYM", shortName="Brent Crude Oil Last Day Financ")
+    assert tl.dated_contract(meta) is None
+    meta.update(symbol="SI=F", shortName="Silver Mar 27")
+    assert tl.dated_contract(meta) is None
+    meta["exchangeName"] = "CMX"
+    assert tl.dated_contract(meta) == "SIH27.CMX"
 
 
 def test_calendar_cut_and_equity_exception():

@@ -82,7 +82,8 @@ def audit_indicator_output(root, legacy, *, allow_legacy=False):
     sizes = []
     for meta, original in zip(idx["assets"], legacy["assets"]):
         asset = original["id"]
-        require(type(meta) is dict and set(meta) - {"historyWarning", "retained"} == {*META_KEYS, "weeklySession", *keys},
+        require(type(meta) is dict and set(meta) - {"historyWarning", "retained", "bar_note"} == {*META_KEYS, "weeklySession", *keys}
+                and meta.get("bar_note") == original.get("bar_note"),
                 "indicator asset metadata")
         clocks[asset] = row_clock(idx["as_of"], asset, meta["daily"], original.get("expected"))
         require(legacy_clock or clock_matches(meta, clocks[asset]), "indicator clock mismatch")

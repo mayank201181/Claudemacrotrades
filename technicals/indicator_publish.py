@@ -153,7 +153,8 @@ def write_indicator_files(stage, legacy, assets, cards):
         "as_of": legacy["as_of"],
         "snapshot_utc": legacy["snapshot_utc"],
         "studies": CATALOG,
-        "assets": [{**a, **clocks[a["id"]]} for a in assets],
+        "assets": [{**a, **clocks[a["id"]], **({"bar_note": r["bar_note"]} if "bar_note" in r else {})}
+                   for a, r in zip(assets, legacy["assets"], strict=True)],
         "confluence": {},
         "leaders": {},
     }
