@@ -1,0 +1,11 @@
+ticker,source,months,end,measure,usd_m,filing_label,pretax_m
+AMZN,AMZN_Q,9,2025-09-30,Private-company upward marks,7312,Upward adjustments relating to equity investments in private companies,70706
+AMZN,AMZN_Q,9,2026-09-30,Private-company upward marks,62853,Upward adjustments relating to equity investments in private companies,147560
+GOOGL,GOOGL_Q,9,2025-09-30,Unrealized non-marketable equity marks,19736,Unrealized net gain (loss) on non-marketable equity securities accounted for under the measurement alternative,119709
+GOOGL,GOOGL_Q,9,2026-09-30,Unrealized non-marketable equity marks,116316,Unrealized net gain (loss) on non-marketable equity securities accounted for under the measurement alternative,248520
+GOOGL,GOOGL_Q,9,2025-09-30,Common equity proceeds,0,"Proceeds from issuance of common stock, net of costs",
+GOOGL,GOOGL_Q,9,2026-09-30,Common equity proceeds,42870,"Proceeds from issuance of common stock, net of costs",
+GOOGL,GOOGL_Q,9,2025-09-30,Mandatory convertible proceeds,0,"Proceeds from issuance of mandatory convertible preferred stock, net of costs",
+GOOGL,GOOGL_Q,9,2026-09-30,Mandatory convertible proceeds,19063,"Proceeds from issuance of mandatory convertible preferred stock, net of costs",
+META,META_Q,9,2025-09-30,Tax provision,22888,Provision for income taxes,60578
+META,META_Q,9,2026-09-30,Tax provision,1028,Provision for income taxes,53509

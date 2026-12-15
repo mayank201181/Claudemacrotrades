@@ -161,7 +161,7 @@ def fiscal_lines(ticker, text, annual):
              "Repayments of debt, maturities of 90 days or less"], optional=not annual)
     if not all((values[k] > 0).all() for k in FIELDS[:5]):
         raise ValueError(f"Check statement signs {ticker}")
-    return pd.DataFrame(values)
+    return pd.DataFrame(values).replace(-0.0, 0.0)
 
 
 def cover_shares(ticker, text):
@@ -196,8 +196,7 @@ def filing_receipts(raw):
     for ticker in FIRMS:
         for suffix in ("Q", "K", "Y"):
             key = ticker + "_" + suffix
-            file_key = key + "_" + str({"AMZN":120000, "GOOGL":191000,
-                                        "META":365000, "MSFT":172000}[ticker] if suffix == "K" else 0)
+            file_key = key + "_" + str(INDEX[key][1][0])
             text = receipt(raw, file_key)
             info = filing_info(raw, key, text)
             statement.append(info)
@@ -299,22 +298,24 @@ def quotes(raw, cutoff, start, fetch):
 def valuations(rolls, shares, weights, prices):
     """Common stock proxy and fixed opening holdings return decomposition."""
     ends = sorted(rolls.end.unique())
-    if weights.opening_date.unique().tolist() != ends[:1]:
+    if sorted(weights.opening_date.unique()) != ends:
         raise ValueError("Opening fund weights and accounting period mismatch")
     beginning, end = map(pd.Timestamp, ends)
     last = min(v.index.max() for v in prices.values())
     if end > last or beginning >= end:
         raise ValueError("No aligned end date for the reporting period")
     data, attribution = [], []
-    for day in dict.fromkeys([end, last]):
-        frame = weights.copy()
+    for first_day, day in [(beginning, end), (end, last)]:
+        if first_day >= day:
+            continue
+        frame = weights.loc[weights.opening_date == first_day.date().isoformat()].copy()
         frame["end"] = day.date().isoformat()
         for i, s in frame.security.items():
             p = prices[s]
-            frame.loc[i, "total_return_pct"] = (p.loc[day, "adj"] / p.loc[beginning, "adj"] - 1) * 100
+            frame.loc[i, "total_return_pct"] = (p.loc[day, "adj"] / p.loc[first_day, "adj"] - 1) * 100
         frame["contribution_pp"] = frame.weight_pct * frame.total_return_pct / 100
         portfolio = prices["SPY"]
-        frame["fund_total_return_pct"] = (portfolio.loc[day, "adj"] / portfolio.loc[beginning, "adj"] - 1) * 100
+        frame["fund_total_return_pct"] = (portfolio.loc[day, "adj"] / portfolio.loc[first_day, "adj"] - 1) * 100
         attribution.append(frame[["opening_date", "end", "security", "weight_pct", "total_return_pct",
                                   "contribution_pp", "fund_total_return_pct"]])
     for firm in FIRMS:
@@ -431,8 +432,9 @@ def obligations(raw, info):
 def supplier(raw):
     """Separate fiscal calendar. Preserve NVIDIA's actual 52/53-week dates."""
     receipts, facts = [], []
-    for suffix, offset in [("Q", 0), ("K", 241000), ("Y", 0)]:
+    for suffix in ("Q", "K", "Y"):
         key = "NVDA_" + suffix
+        offset = INDEX[key][1][0]
         text = receipt(raw, f"{key}_{offset}")
         receipt_row = filing_info(raw, key, text)
         receipts.append(receipt_row)
@@ -462,8 +464,8 @@ def supplier_analysis(inputs, sources, prices, asof):
         values = {k: annual[k] + ytd.loc[0, k] - ytd.loc[1, k] for k in cols}
         rows.append(dict(end=report_date[label], **values))
     out = pd.DataFrame(rows)
-    out["share_date"] = inputs.share_date.iloc[0]
-    out["market_date"] = asof.date().isoformat()
+    out.loc[1, "share_date"] = inputs.share_date.iloc[0]
+    out.loc[1, "market_date"] = asof.date().isoformat()
     cap = prices["NVDA"].loc[asof, "price"] * inputs.common_m.iloc[0]
     out.loc[1, "equity_value_m"] = cap
     out.loc[1, "market_to_net_income_x"] = cap / out.loc[1, "net_income"]
@@ -487,6 +489,35 @@ def equity_event(raw):
         initial_forward_shares_m=parse_usd(forward[1])/1e6)])
 
 
+def valuation_context(raw, info):
+    """Do not subtract pre-tax gains directly from after-tax earnings."""
+    rows = []
+    specs = (
+        ("AMZN", "Upward adjustments relating to equity investments in private companies",
+         "Private-company upward marks", 4),
+        ("GOOGL", "Unrealized net gain (loss) on non-marketable equity securities "
+         "accounted for under the measurement alternative", "Unrealized non-marketable equity marks", 4),
+        ("GOOGL", "Proceeds from issuance of common stock, net of costs", "Common equity proceeds", 2),
+        ("GOOGL", "Proceeds from issuance of mandatory convertible preferred stock, net of costs",
+         "Mandatory convertible proceeds", 2),
+        ("META", "Provision for income taxes", "Tax provision", 4),
+    )
+    for ticker, label, measure, width in specs:
+        key = ticker + "_Q"
+        full = "\n".join(receipt(raw, f"{key}_{off}") for off in INDEX[key][1])
+        values = numeric(full, label, width)[-2:]
+        earnings = numeric(full, "Income before income taxes", 4)[-2:]
+        end = pd.Timestamp(info.loc[info.source == key, "period"].item())
+        if ticker == "META":
+            values, earnings = values[::-1], earnings[::-1]
+        for i, (x, pre) in enumerate(zip(values, earnings)):
+            day = end - pd.DateOffset(years=1-i)
+            rows.append(dict(ticker=ticker, source=key, months=9, end=day.date().isoformat(),
+                             measure=measure, usd_m=x, filing_label=label,
+                             pretax_m=pre if width == 4 else None))
+    return pd.DataFrame(rows)
+
+
 def extract(raw, cutoff):
     for key, (url, offsets) in INDEX.items():
         for offset in offsets:
@@ -494,6 +525,18 @@ def extract(raw, cutoff):
                 raise ValueError("Unexpected public document " + key)
     sources, facts, shares = filing_receipts(raw)
     series = ttm(facts)
+    # Amazon also publishes outright trailing-year cash flows in the latest
+    # quarter. Reconcile them to the two independently bridged annual results.
+    check = series[series.ticker == "AMZN"].sort_values("end")
+    q = receipt(raw, "AMZN_Q_0")
+    for name, field, sign in (
+        ("Purchases of property and equipment", "cash_capex", -1),
+        ("Net cash provided by (used in) operating activities", "operating_cash", 1),
+        ("Net cash provided by (used in) financing activities", "net_financing", 1),
+        ("Net income", "net_income", 1),
+    ):
+        if not np.array_equal(numeric(q, name, 6)[-2:] * sign, check[field].values):
+            raise ValueError("Amazon trailing-year reconciliation failed for " + field)
     reporting = sources.copy()
     fund0, weights0 = portfolio_snapshot(raw, "SPY")
     fund1, weights1 = portfolio_snapshot(raw, "SPY_END")
@@ -506,7 +549,7 @@ def extract(raw, cutoff):
         raise ValueError("Future-dated release")
     archives = []
     for key in reporting.source:
-        paths = sorted((raw / "index").glob(key + "_[0-9]*.txt"))
+        paths = [raw / "index" / f"{key}_{off}.txt" for off in INDEX[key][1]]
         more = list((raw / "index").glob(key + "_IDX_0.txt"))
         if key == "CENSUS":
             more.append(raw / "index" / "CENSUS_DATE_0.txt")
@@ -518,6 +561,7 @@ def extract(raw, cutoff):
     return {
         "ai_filing_flows":facts, "ai_share_counts":shares,
         "ai_lease_commitments":obligations(raw, reporting),
+        "ai_valuation_context":valuation_context(raw, reporting),
         "ai_fund_weights":pd.concat([weights0, weights1], ignore_index=True),
         "ai_macro_inputs":macro_data, "ai_nvda_flows":supplier_data, "ai_post_quarter":event_data,
         "ai_public_sources":reporting, "ai_excerpt_hashes":pd.DataFrame(archives),
@@ -530,7 +574,8 @@ def write_table(frame, file):
 
 def read_inputs(path):
     keys = ("ai_public_sources", "ai_share_counts", "ai_filing_flows", "ai_fund_weights", "ai_macro_inputs",
-            "ai_lease_commitments", "ai_nvda_flows", "ai_post_quarter", "ai_excerpt_hashes")
+            "ai_lease_commitments", "ai_nvda_flows", "ai_post_quarter", "ai_excerpt_hashes",
+            "ai_valuation_context")
     return {k:pd.read_csv(path / (k + ".csv")) for k in keys}
 
 
@@ -554,7 +599,8 @@ def build(raw: Path, output: Path, cutoff: pd.Timestamp, fetch=False, inputs=Non
         security_close = quotes_in[row.security].loc[pd.Timestamp(row.opening_date), "price"]
         if abs(security_close * row.held_shares / row.holding_usd - 1) > .002:
             raise ValueError(f"Fund price mismatch {row.opening_date} {row.security}")
-    market, attribution = valuations(flows, initial["ai_share_counts"], opening, quotes_in)
+    weights["weight_pct"] = weights.holding_usd / weights.net_assets_usd * 100
+    market, attribution = valuations(flows, initial["ai_share_counts"], weights, quotes_in)
     gdp = initial["ai_macro_inputs"].query("source == 'GDP'")
     result = combined(flows, market, gdp)
     asof = pd.Timestamp(market.market_date.max())
@@ -569,6 +615,11 @@ def build(raw: Path, output: Path, cutoff: pd.Timestamp, fetch=False, inputs=Non
         write_table(frame, dest / (name + ".csv"))
     (output / "ai_spend.md").write_text(report)
     return result
+
+
+def usd(millions):
+    sign = "−" if millions < 0 else ""
+    return f"{sign}" + "$" + f"{abs(millions)/1000:,.1f}bn"
 
 
 def document(tables_by_name, cutoff):
@@ -605,13 +656,28 @@ def document(tables_by_name, cutoff):
     total_return = aligned.fund_total_return_pct.iloc[0]
     biggest = buyer.capex_change.idxmax()
     label = pd.Timestamp(dates[-1]).to_period("Q")
+    context = t["ai_valuation_context"].pivot(index="measure", columns="end", values="usd_m")
+    amazon_mark = context.loc["Private-company upward marks", dates[-1]]
+    alphabet_mark = context.loc["Unrealized non-marketable equity marks", dates[-1]]
+    tax = context.loc["Tax provision"]
+    issues = context.loc[["Common equity proceeds","Mandatory convertible proceeds"], dates[-1]]
+    since = attribution[attribution.opening_date == dates[-1]]
+    update = []
+    if not since.empty:
+        post = since.loc[since.security != "NVDA", "contribution_pp"].sum()
+        vendor_post = since.loc[since.security == "NVDA", "contribution_pp"].item()
+        update = [
+            f"From {dates[-1]} to {n.market_date}, SPY returned {since.fund_total_return_pct.iloc[0]:+.2f}%. "
+            f"Using the new opening weights, the four buyers contributed {post:+.2f} points "
+            f"and NVIDIA {vendor_post:+.2f} points.", "",
+        ]
     lines = [
         "# AI infrastructure spending and financing", "",
-        f"**{label} reporting window.** Four buyers spent **${n.cash_capex/1000:,.1f}bn** "
+        f"**{label} reporting window.** Four infrastructure buyers spent **{usd(n.cash_capex)}** "
         f"on property and equipment in cash over the twelve months to {dates[-1]}, "
-        f"{n.cash_capex_yoy_pct:+.1f}% year on year. Operating cash rose "
+        f"{n.cash_capex_yoy_pct:+.1f}% year on year. Operating cash flow changed "
         f"{n.operating_cash_yoy_pct:+.1f}%. Cash left after purchases moved from "
-        f"${o.cash_after_capex/1000:,.1f}bn to **${n.cash_after_capex/1000:,.1f}bn**. "
+        f"{usd(o.cash_after_capex)} to **{usd(n.cash_after_capex)}**. "
         f"{gap_note}", "",
         "This measures the global businesses of four large US buyers of computing infrastructure. "
         "Cash purchases also fund warehouses, offices and other activities. The filings do not "
@@ -632,21 +698,24 @@ def document(tables_by_name, cutoff):
         f"{o.capex_to_operating_cash_pct:.1f}%. {' and '.join(big.index)} accounted for "
         f"{big.sum()/n.cash_capex*100:.1f}% of spending. {biggest} alone supplied "
         f"{now.loc[biggest, 'increment_share_pct']:.1f}% of the dollar increase.", "",
-        f"¹ Reported cash borrowing less repayments moved from ${o.net_borrowing/1000:.1f}bn to "
-        f"${n.net_borrowing/1000:.1f}bn. Net financing cash flow, including buybacks, dividends and equity, "
-        f"moved from ${o.net_financing/1000:.1f}bn to ${n.net_financing/1000:.1f}bn. These are "
-        "company-wide financing lines. Cash is fungible and issuance cannot be earmarked to a project.", "",
-        f"Uncommenced lease payments across the four went from ${leases[dates[0]].sum()/1000:.1f}bn "
-        f"to **${leases[dates[1]].sum()/1000:.1f}bn**. They cover multiple years, include infrastructure "
-        "beyond AI and can be contingent. The [issuer breakdown](ai_inputs/ai_lease_commitments.csv) "
+        f"¹ Reported cash borrowing less repayments moved from {usd(o.net_borrowing)} to "
+        f"{usd(n.net_borrowing)}. Net financing cash flow, including buybacks, dividends and equity, "
+        f"moved from {usd(o.net_financing)} to {usd(n.net_financing)}. These are "
+        "company-wide cash flows. The statements do not assign proceeds to specific projects. "
+        f"[Alphabet]({src.loc['GOOGL_Q','url']}) raised {usd(issues.iloc[0])} from common stock and "
+        f"{usd(issues.iloc[1])} from mandatory convertibles in the nine months through {dates[-1]}.", "",
+        f"Uncommenced lease payments across the four went from {usd(leases[dates[0]].sum())} "
+        f"to **{usd(leases[dates[1]].sum())}**. This gross sum spans multiple years, includes "
+        "infrastructure beyond AI and can include contingent commitments. "
+        "The [issuer breakdown](ai_inputs/ai_lease_commitments.csv) "
         "keeps those obligations separate from current spending and recognized debt.", "",
         f"After quarter end, [Meta]({src.loc['META_FWD','url']}) closed a mandatory convertible "
-        f"preferred issue on {financing.closed} with ${financing.base_liquidation_preference_m/1000:.1f}bn "
+        f"preferred issue on {financing.closed} with {usd(financing.base_liquidation_preference_m)} "
         "of base liquidation preference before any overallotment. A separate forward covered "
         f"{financing.initial_forward_shares_m:.0f}m shares initially and supplied no initial cash to Meta.", "",
         "## Domestic scale", "",
         f"The [Census construction survey]({src.loc['CENSUS','url']}) reports private US data centers "
-        f"at a ${construction/1000:.1f}bn annual rate in {label}, **{construction/gdp.value_m*100:.2f}%** "
+        f"at a {usd(construction)} annual rate in {label}, **{construction/gdp.value_m*100:.2f}%** "
         f"of matching [BEA nominal GDP]({src.loc['GDP','url']}). {last_month.period[:7]} was "
         f"{annual_change:+.1f}% year on year. This domestic measure includes other builders and "
         "focuses on construction. It excludes most movable servers and accelerator purchases.", "",
@@ -666,13 +735,21 @@ def document(tables_by_name, cutoff):
                      f"{q.net_income_yoy_pct:+.1f}% | {q.ttm_price_pct:+.1f}% | {q.market_to_net_income_x:.1f}× |")
     lines.extend([
         "", f"Group operating profit changed {n.operating_profit_yoy_pct:+.1f}% against "
-        f"{n.net_income_yoy_pct:+.1f}% for net income. Investment revaluations can make reported "
-        "earnings a poor measure of underlying operating performance.", "",
+        f"{n.net_income_yoy_pct:+.1f}% for net income. The four traded at a combined "
+        f"{n.market_to_net_income_x:.1f}× trailing net income on the closing-price snapshot.", "",
+        f"**Why the multiples need care.** In the nine months to {dates[-1]}, "
+        f"[Amazon]({src.loc['AMZN_Q','url']}) reported {usd(amazon_mark)} in upward adjustments "
+        f"to private investments. [Alphabet]({src.loc['GOOGL_Q','url']}) recorded "
+        f"{usd(alphabet_mark)} of net unrealized gains on non-marketable equities. "
+        "Both enter pre-tax earnings. "
+        f"[Meta’s]({src.loc['META_Q','url']}) nine-month tax provision fell from "
+        f"{usd(tax.iloc[0])} to {usd(tax.iloc[1])}. The [filing lines](ai_inputs/ai_valuation_context.csv) "
+        "show why the operating comparison matters.", "",
         f"The four buyers’ combined weight in SPY moved from {closing.iloc[0]:.2f}% to "
         f"{closing.iloc[-1]:.2f}%. Holding their starting weights fixed, they contributed "
         f"**{group_contribution:+.2f} percentage points** of the fund’s {total_return:+.2f}% total "
         f"return over the reporting interval. [NVIDIA]({src.loc['NVDA_Q','url']}) added "
-        f"{vendor.contribution_pp:+.2f} points separately.", "",
+        f"{vendor.contribution_pp:+.2f} points separately.", "", *update,
         f"NVIDIA is a supplier and sits outside the buyer totals. Its fiscal trailing year to "
         f"{chip.end} saw sales {chip.sales_yoy_pct:+.1f}%, operating profit "
         f"{chip.operating_profit_yoy_pct:+.1f}% and net income {chip.net_income_yoy_pct:+.1f}% "
@@ -694,16 +771,25 @@ def document(tables_by_name, cutoff):
         f"- **Concentration** uses SPY [opening]({src.loc['SPY','url']}) and "
         f"[closing]({src.loc['SPY_END','url']}) annual reports. Starting weights times adjusted security "
         "returns approximate contribution. Rebalancing and tracking differences remain. "
-        "Both listed Alphabet classes count once each. See [security returns](ai_equity_contribution.csv).",
+        "Both listed Alphabet classes count once each. The filed holdings and their market values "
+        "cross-check opening and closing prices within 20 bp. See [security returns](ai_equity_contribution.csv).",
         "- **GDP basis** uses the mean of four nominal quarterly annual rates. The domestic calculation "
         "takes the average of three monthly annual rates divided by the matching quarterly annual rate.",
+        "- **Units** in the CSVs are USD millions for statement amounts, millions for issuer share "
+        "counts and USD for the fund holdings. Returns are percentages and contributions are percentage points. "
+        "Blank fields indicate unavailable or inapplicable comparisons.",
         "- **Rebuild** using [ai_spend.py](../code/ai_spend.py). The published input receipts keep selected "
         "statement amounts, filing URLs and extraction digests. Raw SEC text and market histories stay "
-        "outside Git. A market refresh uses the same filings until the statement inputs are renewed.",
+        "outside Git. The market refresh uses the same filings until the statement inputs are renewed. "
+        "From the repository root, change the cutoff for a new market snapshot.", "",
+        "```bash",
+        "python research/c04/code/ai_spend.py --inputs research/c04/phase4/ai_inputs "
+        f"--cutoff {cutoff.isoformat()} --raw ../c04-private/ai_spend --output ../c04-private/ai_report --fetch",
+        "```",
         "", "[Financial bridge](ai_ttm.csv) · [Supplier](ai_supplier.csv) · "
         "[Market source ledger](ai_market_sources.csv) · [Statement inputs](ai_inputs/ai_filing_flows.csv)", "",
     ])
-    return "\n".join(lines)
+    return "\n".join(lines).replace("$", r"\$")
 
 
 if __name__ == "__main__":

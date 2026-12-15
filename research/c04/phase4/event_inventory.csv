@@ -1,0 +1,199 @@
+clock,event,cohort,anchor_date,description,interrupted,source,segment,current_segment,current_anchor,is_current,age_days
+Fed,first_hike,policy,1994-02-04,Fed first hike,False,https://www.federalreserve.gov/monetarypolicy/openmarket.htm,0,True,2026-09-17,False,88
+Fed,hawkish,policy,1994-02-04,Fed hawkish turn,False,https://www.federalreserve.gov/monetarypolicy/openmarket.htm,0,True,2026-09-17,False,88
+Fed,first_cut,policy,1995-07-06,Fed first cut,False,https://www.federalreserve.gov/monetarypolicy/openmarket.htm,0,True,2025-09-18,False,452
+Fed,first_hike,policy,1997-03-25,Fed first hike,False,https://www.federalreserve.gov/monetarypolicy/openmarket.htm,0,True,2026-09-17,False,88
+Fed,hawkish,policy,1997-03-25,Fed hawkish turn,False,https://www.federalreserve.gov/monetarypolicy/openmarket.htm,0,True,2026-09-17,False,88
+Fed,first_cut,policy,1998-09-29,Fed first cut,False,https://www.federalreserve.gov/monetarypolicy/openmarket.htm,0,True,2025-09-18,False,452
+Fed,first_hike,policy,1999-06-30,Fed first hike,False,https://www.federalreserve.gov/monetarypolicy/openmarket.htm,0,True,2026-09-17,False,88
+Fed,hawkish,policy,1999-06-30,Fed hawkish turn,False,https://www.federalreserve.gov/monetarypolicy/openmarket.htm,0,True,2026-09-17,False,88
+Fed,first_cut,policy,2001-01-03,Fed first cut,False,https://www.federalreserve.gov/monetarypolicy/openmarket.htm,0,True,2025-09-18,False,452
+Fed,first_cut,policy,2002-11-06,Fed first cut,False,https://www.federalreserve.gov/monetarypolicy/openmarket.htm,0,True,2025-09-18,False,452
+Fed,first_cut,policy,2003-06-25,Fed first cut,False,https://www.federalreserve.gov/monetarypolicy/openmarket.htm,0,True,2025-09-18,False,452
+Fed,first_hike,policy,2004-06-30,Fed first hike,False,https://www.federalreserve.gov/monetarypolicy/openmarket.htm,0,True,2026-09-17,False,88
+Fed,hawkish,policy,2004-06-30,Fed hawkish turn,False,https://www.federalreserve.gov/monetarypolicy/openmarket.htm,0,True,2026-09-17,False,88
+Fed,first_cut,policy,2007-09-18,Fed first cut,False,https://www.federalreserve.gov/monetarypolicy/openmarket.htm,0,True,2025-09-18,False,452
+Fed,first_hike,policy,2015-12-17,Fed first hike,False,https://www.federalreserve.gov/monetarypolicy/openmarket.htm,0,True,2026-09-17,False,88
+Fed,hawkish,policy,2015-12-17,Fed hawkish turn,False,https://www.federalreserve.gov/monetarypolicy/openmarket.htm,0,True,2026-09-17,False,88
+Fed,first_hike,policy,2016-12-15,Fed first hike,False,https://www.federalreserve.gov/monetarypolicy/openmarket.htm,0,True,2026-09-17,False,88
+Fed,first_hike,policy,2017-12-14,Fed first hike,False,https://www.federalreserve.gov/monetarypolicy/openmarket.htm,0,True,2026-09-17,False,88
+Fed,first_cut,policy,2019-08-01,Fed first cut,False,https://www.federalreserve.gov/monetarypolicy/openmarket.htm,0,True,2025-09-18,False,452
+Fed,first_hike,policy,2022-03-17,Fed first hike,False,https://www.federalreserve.gov/monetarypolicy/openmarket.htm,0,True,2026-09-17,False,88
+Fed,hawkish,policy,2022-03-17,Fed hawkish turn,False,https://www.federalreserve.gov/monetarypolicy/openmarket.htm,0,True,2026-09-17,False,88
+Fed,first_cut,policy,2024-09-19,Fed first cut,False,https://www.federalreserve.gov/monetarypolicy/openmarket.htm,0,True,2025-09-18,False,452
+Fed,first_cut,policy,2025-09-18,Fed first cut,False,https://www.federalreserve.gov/monetarypolicy/openmarket.htm,0,True,2025-09-18,True,452
+Fed,first_hike,policy,2026-09-17,Fed first hike,False,https://www.federalreserve.gov/monetarypolicy/openmarket.htm,0,True,2026-09-17,True,88
+Fed,hawkish,policy,2026-09-17,Fed hawkish turn,False,https://www.federalreserve.gov/monetarypolicy/openmarket.htm,0,True,2026-09-17,True,88
+ECB,first_cut,policy,1999-01-22,ECB first cut,False,https://data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.4F.KR.DFR.LEV?format=csvdata,0,True,2024-06-12,False,915
+ECB,first_hike,policy,1999-11-05,ECB first hike,False,https://data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.4F.KR.DFR.LEV?format=csvdata,0,True,2026-06-17,False,180
+ECB,hawkish,policy,1999-11-05,ECB hawkish turn,False,https://data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.4F.KR.DFR.LEV?format=csvdata,0,True,2026-06-17,False,180
+ECB,first_cut,policy,2001-05-11,ECB first cut,False,https://data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.4F.KR.DFR.LEV?format=csvdata,0,True,2024-06-12,False,915
+ECB,first_cut,policy,2002-12-06,ECB first cut,False,https://data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.4F.KR.DFR.LEV?format=csvdata,0,True,2024-06-12,False,915
+ECB,first_hike,policy,2005-12-06,ECB first hike,False,https://data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.4F.KR.DFR.LEV?format=csvdata,0,True,2026-06-17,False,180
+ECB,hawkish,policy,2005-12-06,ECB hawkish turn,False,https://data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.4F.KR.DFR.LEV?format=csvdata,0,True,2026-06-17,False,180
+ECB,first_hike,policy,2008-07-09,ECB first hike,False,https://data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.4F.KR.DFR.LEV?format=csvdata,0,True,2026-06-17,False,180
+ECB,first_cut,policy,2008-10-08,ECB first cut,False,https://data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.4F.KR.DFR.LEV?format=csvdata,0,True,2024-06-12,False,915
+ECB,first_hike,policy,2008-10-09,ECB first hike,False,https://data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.4F.KR.DFR.LEV?format=csvdata,0,True,2026-06-17,False,180
+ECB,hawkish,policy,2008-10-09,ECB hawkish turn,False,https://data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.4F.KR.DFR.LEV?format=csvdata,0,True,2026-06-17,False,180
+ECB,first_cut,policy,2008-11-12,ECB first cut,False,https://data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.4F.KR.DFR.LEV?format=csvdata,0,True,2024-06-12,False,915
+ECB,first_hike,policy,2011-04-13,ECB first hike,False,https://data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.4F.KR.DFR.LEV?format=csvdata,0,True,2026-06-17,False,180
+ECB,hawkish,policy,2011-04-13,ECB hawkish turn,False,https://data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.4F.KR.DFR.LEV?format=csvdata,0,True,2026-06-17,False,180
+ECB,first_cut,policy,2011-11-09,ECB first cut,False,https://data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.4F.KR.DFR.LEV?format=csvdata,0,True,2024-06-12,False,915
+ECB,first_cut,policy,2012-07-11,ECB first cut,False,https://data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.4F.KR.DFR.LEV?format=csvdata,0,True,2024-06-12,False,915
+ECB,first_cut,policy,2014-06-11,ECB first cut,False,https://data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.4F.KR.DFR.LEV?format=csvdata,0,True,2024-06-12,False,915
+ECB,first_cut,policy,2015-12-09,ECB first cut,False,https://data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.4F.KR.DFR.LEV?format=csvdata,0,True,2024-06-12,False,915
+ECB,first_cut,policy,2019-09-18,ECB first cut,False,https://data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.4F.KR.DFR.LEV?format=csvdata,0,True,2024-06-12,False,915
+ECB,first_hike,policy,2022-07-27,ECB first hike,False,https://data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.4F.KR.DFR.LEV?format=csvdata,0,True,2026-06-17,False,180
+ECB,hawkish,policy,2022-07-27,ECB hawkish turn,False,https://data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.4F.KR.DFR.LEV?format=csvdata,0,True,2026-06-17,False,180
+ECB,first_cut,policy,2024-06-12,ECB first cut,False,https://data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.4F.KR.DFR.LEV?format=csvdata,0,True,2024-06-12,True,915
+ECB,first_hike,policy,2026-06-17,ECB first hike,False,https://data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.4F.KR.DFR.LEV?format=csvdata,0,True,2026-06-17,True,180
+ECB,hawkish,policy,2026-06-17,ECB hawkish turn,False,https://data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.4F.KR.DFR.LEV?format=csvdata,0,True,2026-06-17,True,180
+BoE,first_hike,policy,1998-06-04,BoE first hike,False,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,0,True,2026-11-05,False,39
+BoE,first_cut,policy,1998-10-08,BoE first cut,False,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,0,True,2024-08-01,False,865
+BoE,first_hike,policy,1999-09-08,BoE first hike,False,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,0,True,2026-11-05,False,39
+BoE,hawkish,policy,1999-09-08,BoE hawkish turn,False,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,0,True,2026-11-05,False,39
+BoE,first_cut,policy,2001-02-08,BoE first cut,False,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,0,True,2024-08-01,False,865
+BoE,first_cut,policy,2003-02-06,BoE first cut,False,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,0,True,2024-08-01,False,865
+BoE,first_hike,policy,2003-11-06,BoE first hike,False,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,0,True,2026-11-05,False,39
+BoE,hawkish,policy,2003-11-06,BoE hawkish turn,False,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,0,True,2026-11-05,False,39
+BoE,first_cut,policy,2005-08-04,BoE first cut,False,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,0,True,2024-08-01,False,865
+BoE,first_hike,policy,2006-08-03,BoE first hike,False,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,0,True,2026-11-05,False,39
+BoE,hawkish,policy,2006-08-03,BoE hawkish turn,False,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,0,True,2026-11-05,False,39
+BoE,first_cut,policy,2007-12-06,BoE first cut,False,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,0,True,2024-08-01,False,865
+BoE,first_cut,policy,2008-10-08,BoE first cut,False,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,0,True,2024-08-01,False,865
+BoE,first_cut,policy,2016-08-04,BoE first cut,False,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,0,True,2024-08-01,False,865
+BoE,first_hike,policy,2017-11-02,BoE first hike,False,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,0,True,2026-11-05,False,39
+BoE,hawkish,policy,2017-11-02,BoE hawkish turn,False,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,0,True,2026-11-05,False,39
+BoE,first_hike,policy,2018-08-02,BoE first hike,False,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,0,True,2026-11-05,False,39
+BoE,first_cut,policy,2020-03-11,BoE first cut,False,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,0,True,2024-08-01,False,865
+BoE,first_hike,policy,2021-12-16,BoE first hike,False,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,0,True,2026-11-05,False,39
+BoE,hawkish,policy,2022-02-03,BoE hawkish turn,False,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,0,True,2026-11-05,False,39
+BoE,first_cut,policy,2024-08-01,BoE first cut,False,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,0,True,2024-08-01,True,865
+BoE,first_hike,policy,2026-11-05,BoE first hike,False,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,0,True,2026-11-05,True,39
+BoE,hawkish,policy,2026-11-05,BoE hawkish turn,False,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,0,True,2026-11-05,True,39
+BoJ,first_hike,policy,2007-02-21,BoJ first hike,False,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,2,False,2025-12-22,False,357
+BoJ,first_cut,policy,2008-10-31,BoJ first cut,False,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,2,False,,False,
+BoJ,first_cut,policy,2010-10-05,BoJ first cut,False,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,2,False,,False,
+BoJ,first_hike,policy,2025-12-22,BoJ first hike,False,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,3,True,2025-12-22,True,357
+RBA,first_cut,policy,1993-03-23,RBA first cut,False,https://www.rba.gov.au/statistics/cash-rate/,0,True,2025-02-19,False,663
+RBA,first_hike,policy,1994-08-17,RBA first hike,False,https://www.rba.gov.au/statistics/cash-rate/,0,True,2026-02-04,False,313
+RBA,hawkish,policy,1994-08-17,RBA hawkish turn,False,https://www.rba.gov.au/statistics/cash-rate/,0,True,2026-02-04,False,313
+RBA,first_cut,policy,1996-07-31,RBA first cut,False,https://www.rba.gov.au/statistics/cash-rate/,0,True,2025-02-19,False,663
+RBA,first_cut,policy,1998-12-02,RBA first cut,False,https://www.rba.gov.au/statistics/cash-rate/,0,True,2025-02-19,False,663
+RBA,first_hike,policy,1999-11-03,RBA first hike,False,https://www.rba.gov.au/statistics/cash-rate/,0,True,2026-02-04,False,313
+RBA,hawkish,policy,1999-11-03,RBA hawkish turn,False,https://www.rba.gov.au/statistics/cash-rate/,0,True,2026-02-04,False,313
+RBA,first_cut,policy,2001-02-07,RBA first cut,False,https://www.rba.gov.au/statistics/cash-rate/,0,True,2025-02-19,False,663
+RBA,first_hike,policy,2002-05-08,RBA first hike,False,https://www.rba.gov.au/statistics/cash-rate/,0,True,2026-02-04,False,313
+RBA,hawkish,policy,2002-05-08,RBA hawkish turn,False,https://www.rba.gov.au/statistics/cash-rate/,0,True,2026-02-04,False,313
+RBA,first_hike,policy,2003-11-05,RBA first hike,False,https://www.rba.gov.au/statistics/cash-rate/,0,True,2026-02-04,False,313
+RBA,first_hike,policy,2005-03-02,RBA first hike,False,https://www.rba.gov.au/statistics/cash-rate/,0,True,2026-02-04,False,313
+RBA,first_hike,policy,2006-05-03,RBA first hike,False,https://www.rba.gov.au/statistics/cash-rate/,0,True,2026-02-04,False,313
+RBA,first_hike,policy,2007-08-08,RBA first hike,False,https://www.rba.gov.au/statistics/cash-rate/,0,True,2026-02-04,False,313
+RBA,first_cut,policy,2008-09-03,RBA first cut,False,https://www.rba.gov.au/statistics/cash-rate/,0,True,2025-02-19,False,663
+RBA,first_hike,policy,2009-10-07,RBA first hike,False,https://www.rba.gov.au/statistics/cash-rate/,0,True,2026-02-04,False,313
+RBA,hawkish,policy,2009-10-07,RBA hawkish turn,False,https://www.rba.gov.au/statistics/cash-rate/,0,True,2026-02-04,False,313
+RBA,first_hike,policy,2010-11-03,RBA first hike,False,https://www.rba.gov.au/statistics/cash-rate/,0,True,2026-02-04,False,313
+RBA,first_cut,policy,2011-11-02,RBA first cut,False,https://www.rba.gov.au/statistics/cash-rate/,0,True,2025-02-19,False,663
+RBA,first_cut,policy,2015-02-04,RBA first cut,False,https://www.rba.gov.au/statistics/cash-rate/,0,True,2025-02-19,False,663
+RBA,first_cut,policy,2016-05-04,RBA first cut,False,https://www.rba.gov.au/statistics/cash-rate/,0,True,2025-02-19,False,663
+RBA,first_cut,policy,2019-06-05,RBA first cut,False,https://www.rba.gov.au/statistics/cash-rate/,0,True,2025-02-19,False,663
+RBA,first_cut,policy,2020-11-04,RBA first cut,False,https://www.rba.gov.au/statistics/cash-rate/,0,True,2025-02-19,False,663
+RBA,first_hike,policy,2022-05-04,RBA first hike,False,https://www.rba.gov.au/statistics/cash-rate/,0,True,2026-02-04,False,313
+RBA,hawkish,policy,2022-05-04,RBA hawkish turn,False,https://www.rba.gov.au/statistics/cash-rate/,0,True,2026-02-04,False,313
+RBA,first_cut,policy,2025-02-19,RBA first cut,False,https://www.rba.gov.au/statistics/cash-rate/,0,True,2025-02-19,True,663
+RBA,first_hike,policy,2026-02-04,RBA first hike,False,https://www.rba.gov.au/statistics/cash-rate/,0,True,2026-02-04,True,313
+RBA,hawkish,policy,2026-02-04,RBA hawkish turn,False,https://www.rba.gov.au/statistics/cash-rate/,0,True,2026-02-04,True,313
+BoC,first_hike,policy,1999-11-17,BoC first hike,False,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,0,True,2026-10-29,False,46
+BoC,hawkish,policy,1999-11-17,BoC hawkish turn,False,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,0,True,2026-10-29,False,46
+BoC,first_cut,policy,2001-01-23,BoC first cut,False,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,0,True,2025-09-18,False,452
+BoC,first_hike,policy,2002-04-16,BoC first hike,False,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,0,True,2026-10-29,False,46
+BoC,hawkish,policy,2002-04-16,BoC hawkish turn,False,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,0,True,2026-10-29,False,46
+BoC,first_hike,policy,2003-03-04,BoC first hike,False,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,0,True,2026-10-29,False,46
+BoC,first_cut,policy,2003-07-15,BoC first cut,False,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,0,True,2025-09-18,False,452
+BoC,first_hike,policy,2004-09-08,BoC first hike,False,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,0,True,2026-10-29,False,46
+BoC,hawkish,policy,2004-09-08,BoC hawkish turn,False,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,0,True,2026-10-29,False,46
+BoC,first_hike,policy,2005-09-07,BoC first hike,False,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,0,True,2026-10-29,False,46
+BoC,first_hike,policy,2007-07-10,BoC first hike,False,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,0,True,2026-10-29,False,46
+BoC,first_cut,policy,2007-12-04,BoC first cut,False,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,0,True,2025-09-18,False,452
+BoC,first_hike,policy,2010-06-01,BoC first hike,False,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,0,True,2026-10-29,False,46
+BoC,hawkish,policy,2010-06-01,BoC hawkish turn,False,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,0,True,2026-10-29,False,46
+BoC,first_cut,policy,2015-01-21,BoC first cut,False,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,0,True,2025-09-18,False,452
+BoC,first_hike,policy,2017-07-12,BoC first hike,False,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,0,True,2026-10-29,False,46
+BoC,hawkish,policy,2017-07-12,BoC hawkish turn,False,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,0,True,2026-10-29,False,46
+BoC,first_cut,policy,2020-03-04,BoC first cut,False,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,0,True,2025-09-18,False,452
+BoC,first_hike,policy,2022-03-03,BoC first hike,False,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,0,True,2026-10-29,False,46
+BoC,hawkish,policy,2022-03-03,BoC hawkish turn,False,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,0,True,2026-10-29,False,46
+BoC,first_cut,policy,2024-06-06,BoC first cut,False,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,0,True,2025-09-18,False,452
+BoC,first_cut,policy,2025-09-18,BoC first cut,False,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,0,True,2025-09-18,True,452
+BoC,first_hike,policy,2026-10-29,BoC first hike,False,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,0,True,2026-10-29,True,46
+BoC,hawkish,policy,2026-10-29,BoC hawkish turn,False,https://data.bis.org/static/bulk/WS_CBPOL_csv_flat.zip,0,True,2026-10-29,True,46
+US,inauguration,first,1789-04-30,George Washington,False,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,0,True,2025-01-20,False,693
+US,inauguration,return,1793-03-04,George Washington,False,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,0,True,2025-01-20,False,693
+US,inauguration,first,1797-03-04,John Adams,False,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,0,True,2025-01-20,False,693
+US,inauguration,first,1801-03-04,Thomas Jefferson,False,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,0,True,2025-01-20,False,693
+US,inauguration,return,1805-03-04,Thomas Jefferson,False,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,0,True,2025-01-20,False,693
+US,inauguration,first,1809-03-04,James Madison,False,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,0,True,2025-01-20,False,693
+US,inauguration,return,1813-03-04,James Madison,False,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,0,True,2025-01-20,False,693
+US,inauguration,first,1817-03-04,James Monroe,False,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,0,True,2025-01-20,False,693
+US,inauguration,return,1821-03-04,James Monroe,False,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,0,True,2025-01-20,False,693
+US,inauguration,first,1825-03-04,John Quincy Adams,False,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,0,True,2025-01-20,False,693
+US,inauguration,first,1829-03-04,Andrew Jackson,False,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,0,True,2025-01-20,False,693
+US,inauguration,return,1833-03-04,Andrew Jackson,False,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,0,True,2025-01-20,False,693
+US,inauguration,first,1837-03-04,Martin van Buren,False,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,0,True,2025-01-20,False,693
+US,inauguration,first,1841-03-04,William Henry Harrison,False,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,0,True,2025-01-20,False,693
+US,inauguration,first,1845-03-04,James K. Polk,False,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,0,True,2025-01-20,False,693
+US,inauguration,first,1849-03-05,Zachary Taylor,False,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,0,True,2025-01-20,False,693
+US,inauguration,first,1853-03-04,Franklin Pierce,False,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,0,True,2025-01-20,False,693
+US,inauguration,first,1857-03-04,James Buchanan,False,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,0,True,2025-01-20,False,693
+US,inauguration,first,1861-03-04,Abraham Lincoln,False,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,0,True,2025-01-20,False,693
+US,inauguration,return,1865-03-04,Abraham Lincoln,False,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,0,True,2025-01-20,False,693
+US,inauguration,first,1869-03-04,Ulysses S. Grant,False,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,0,True,2025-01-20,False,693
+US,inauguration,return,1873-03-04,Ulysses S. Grant,False,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,0,True,2025-01-20,False,693
+US,inauguration,first,1877-03-05,Rutherford B. Hayes,False,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,0,True,2025-01-20,False,693
+US,inauguration,first,1881-03-04,James Garfield,False,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,0,True,2025-01-20,False,693
+US,inauguration,first,1885-03-04,Grover Cleveland,False,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,0,True,2025-01-20,False,693
+US,inauguration,first,1889-03-04,Benjamin Harrison,False,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,0,True,2025-01-20,False,693
+US,inauguration,return,1893-03-04,Grover Cleveland,True,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,0,True,2025-01-20,False,693
+US,inauguration,first,1897-03-04,William McKinley,False,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,0,True,2025-01-20,False,693
+US,inauguration,return,1901-03-04,William McKinley,False,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,0,True,2025-01-20,False,693
+US,inauguration,first,1905-03-04,Theodore Roosevelt,False,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,0,True,2025-01-20,False,693
+US,inauguration,first,1909-03-04,William Howard Taft,False,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,0,True,2025-01-20,False,693
+US,inauguration,first,1913-03-04,Woodrow Wilson,False,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,0,True,2025-01-20,False,693
+US,inauguration,return,1917-03-04,Woodrow Wilson,False,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,0,True,2025-01-20,False,693
+US,inauguration,first,1921-03-04,Warren G. Harding,False,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,0,True,2025-01-20,False,693
+US,inauguration,first,1925-03-04,Calvin Coolidge,False,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,0,True,2025-01-20,False,693
+US,inauguration,first,1929-03-04,Herbert Hoover,False,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,0,True,2025-01-20,False,693
+US,inauguration,first,1933-03-04,Franklin D. Roosevelt,False,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,0,True,2025-01-20,False,693
+US,inauguration,return,1937-01-20,Franklin D. Roosevelt,False,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,0,True,2025-01-20,False,693
+US,inauguration,return,1941-01-20,Franklin D. Roosevelt,False,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,0,True,2025-01-20,False,693
+US,inauguration,return,1945-01-20,Franklin D. Roosevelt,False,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,0,True,2025-01-20,False,693
+US,inauguration,first,1949-01-20,Harry S. Truman,False,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,0,True,2025-01-20,False,693
+US,inauguration,first,1953-01-20,Dwight D. Eisenhower,False,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,0,True,2025-01-20,False,693
+US,inauguration,return,1957-01-21,Dwight D. Eisenhower,False,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,0,True,2025-01-20,False,693
+US,inauguration,first,1961-01-20,John F. Kennedy,False,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,0,True,2025-01-20,False,693
+US,inauguration,first,1965-01-20,Lyndon B. Johnson,False,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,0,True,2025-01-20,False,693
+US,inauguration,first,1969-01-20,Richard Nixon,False,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,0,True,2025-01-20,False,693
+US,inauguration,return,1973-01-20,Richard Nixon,False,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,0,True,2025-01-20,False,693
+US,inauguration,first,1977-01-20,Jimmy Carter,False,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,0,True,2025-01-20,False,693
+US,inauguration,first,1981-01-20,Ronald Reagan,False,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,0,True,2025-01-20,False,693
+US,inauguration,return,1985-01-21,Ronald Reagan,False,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,0,True,2025-01-20,False,693
+US,inauguration,first,1989-01-20,George Bush,False,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,0,True,2025-01-20,False,693
+US,inauguration,first,1993-01-20,William J. Clinton,False,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,0,True,2025-01-20,False,693
+US,inauguration,return,1997-01-20,William J. Clinton,False,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,0,True,2025-01-20,False,693
+US,inauguration,first,2001-01-20,George W. Bush,False,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,0,True,2025-01-20,False,693
+US,inauguration,return,2005-01-20,George W. Bush,False,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,0,True,2025-01-20,False,693
+US,inauguration,first,2009-01-20,Barack Obama,False,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,0,True,2025-01-20,False,693
+US,inauguration,return,2013-01-21,Barack Obama,False,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,0,True,2025-01-20,False,693
+US,inauguration,first,2017-01-20,Donald J. Trump,False,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,0,True,2025-01-20,False,693
+US,tariff,increase,2018-07-06,US and China Impose First Phase of June 15 Tariff Lists,False,https://www.piie.com/sites/default/files/documents/trump-trade-war-timeline.pdf,0,True,2025-04-10,False,613
+US,tariff,increase,2018-08-23,US and China Impose Second Phase of $50 Billion Tariffs,False,https://www.piie.com/sites/default/files/documents/trump-trade-war-timeline.pdf,0,True,2025-04-10,False,613
+US,tariff,increase,2018-09-24,Next Phase of Tariffs Goes into Effect,False,https://www.piie.com/sites/default/files/documents/trump-trade-war-timeline.pdf,0,True,2025-04-10,False,613
+US,tariff,increase,2019-05-10,US Raises Tariff Rate on Previous List,False,https://www.piie.com/sites/default/files/documents/trump-trade-war-timeline.pdf,0,True,2025-04-10,False,613
+US,tariff,increase,2019-09-01,US tranche on remaining imports,False,https://www.piie.com/sites/default/files/documents/trump-trade-war-timeline.pdf,0,True,2025-04-10,False,613
+US,inauguration,first,2021-01-20,Joseph R. Biden,False,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,0,True,2025-01-20,False,693
+US,inauguration,return,2025-01-20,Donald J. Trump,True,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/inaugural-addresses,0,True,2025-01-20,True,693
+US,tariff,increase,2025-02-04,US duty on China,False,https://www.piie.com/research/piie-charts/2019/us-china-trade-war-tariffs-date-chart,0,True,2025-04-10,False,613
+US,tariff,increase,2025-03-04,US duty on China,False,https://www.piie.com/research/piie-charts/2019/us-china-trade-war-tariffs-date-chart,0,True,2025-04-10,False,613
+US,tariff,increase,2025-04-05,US duty on China,False,https://www.piie.com/research/piie-charts/2019/us-china-trade-war-tariffs-date-chart,0,True,2025-04-10,False,613
+US,tariff,increase,2025-04-09,US duty on China,False,https://www.piie.com/research/piie-charts/2019/us-china-trade-war-tariffs-date-chart,0,True,2025-04-10,False,613
+US,tariff,increase,2025-04-10,US duty on China,False,https://www.piie.com/research/piie-charts/2019/us-china-trade-war-tariffs-date-chart,0,True,2025-04-10,True,613

@@ -1,0 +1,9 @@
+ticker,end,source,uncommenced_lease_m,locator
+AMZN,2025-09-30,AMZN_Y,75021,"Commitments, leases not yet commenced, total column"
+AMZN,2026-09-30,AMZN_Q,164922,"Commitments, leases not yet commenced, total column"
+GOOGL,2025-09-30,GOOGL_Y,42600,"Leases, future payments for uncommenced leases"
+GOOGL,2026-09-30,GOOGL_Q,130500,"Leases, future payments for uncommenced leases"
+META,2025-09-30,META_Y,58140,"Commitments, operating and finance leases not yet commenced"
+META,2026-09-30,META_Q,355730,"Commitments, operating and finance leases not yet commenced"
+MSFT,2025-09-30,MSFT_Y,106200,"Leases, additional datacenter leases subject to conditions"
+MSFT,2026-09-30,MSFT_Q,364600,"Leases, additional datacenter leases subject to conditions"
