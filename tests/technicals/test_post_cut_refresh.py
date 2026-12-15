@@ -169,3 +169,11 @@ def test_cash_index_blank_revision_never_erases_a_proven_close(tmp_path, monkeyp
     assert not feeds.previous_cash_bar(s, tmp_path, target, daily)
     data.atomic_csv(pd.DataFrame([prior]), tmp_path / "coverage.csv")
     assert data.get(s, tmp_path, NOW, "replay")[0]["status"] == "stale"
+
+
+def test_expired_deadline_publishes_late_cohort(tmp_path, monkeypatch):
+    rows = [_row(SYMBOL, DAY), _row("WTI", PREV, "continuous_front_future", "Commodities")]
+    monkeypatch.setattr(daily.SHARED, "remaining", lambda: 0)
+    monkeypatch.setattr(data, "run", lambda *a, **k: pytest.fail("no retry without budget"))
+    out = daily.retry_late(rows, tmp_path, NOW, 1)
+    assert out["late_cohorts"] == ["front futures"] and out["requested"] == []

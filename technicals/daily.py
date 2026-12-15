@@ -47,14 +47,18 @@ def retry_late(coverage, root, now, workers):
         retry = [r["asset"] for r in coverage if r["asset"] not in fresh
                  and (r["asset"] in missing or
                       (pause == 15 and r["instrument_type"] in {"spot_fx", "index", "continuous_front_future"}))]
-        if pause is None or not retry or (not missing and SHARED.remaining() <= pause + 5):
+        if pause is None or not retry or SHARED.remaining() <= pause + 5:
             # Never abort the release for a late cohort: a shortened session or a forbidden provider cannot be
             # cured by waiting, and each row still publishes its own last_bar_date and sessions_behind.
             return {"requested": attempts, "current": len(fresh), "late_cohorts": sorted(set(missing.values()))}
         attempts.append(len(retry))
-        SHARED.pause(pause)
-        fixing_feed._current_us_curve.cache_clear()
-        updates = data.run(root, now, "refresh", symbols=retry, workers=workers)
+        try:
+            SHARED.pause(pause)
+            fixing_feed._current_us_curve.cache_clear()
+            updates = data.run(root, now, "refresh", symbols=retry, workers=workers)
+        except TimeoutError:
+            # Out of acquisition budget: publish what we have, late cohorts named.
+            return {"requested": attempts, "current": len(fresh), "late_cohorts": sorted(set(missing.values()))}
         fx_tail.complete(updates, root, now)
         sovereign_tail.complete(updates, root, now)
         replacements = {r["asset"]: r for r in updates}
