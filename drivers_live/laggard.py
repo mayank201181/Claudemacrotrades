@@ -222,6 +222,12 @@ def changes(df, h, kind, sign=None):
     return ch
 
 
+def residual_stats(history):
+    """Comparable residual dispersion over the desk window, ending at the caller's chosen cutoff."""
+    window = history.tail(FIT)
+    return int(window.count()), float(window.mean()), float(window.std())
+
+
 def analyse(df, kind, groups, sign=None, asof=None, raw=None):
     """Per market: moves, peer moves, betas, residual z per horizon, flag, catch-up direction (+1 = level/USD up)."""
     asof = asof if asof is not None else df.index[-1]
@@ -251,7 +257,8 @@ def analyse(df, kind, groups, sign=None, asof=None, raw=None):
             zc = ch / sd                                   # each market's move in its own sd at this horizon
             peer = zc[peers].mean(axis=1, skipna=True)     # vol-adjusted peer basket
             res = zc[col] - beta * peer
-            sd_r, sd_p = res.std(), peer.std()
+            _, _, sd_r = residual_stats(res)
+            sd_p = peer.std()
             last = ch.index[-1]
             if not (np.isfinite(ch[col].iloc[-1]) and np.isfinite(peer.iloc[-1]) and sd_r > 0 and sd_p > 0):
                 continue

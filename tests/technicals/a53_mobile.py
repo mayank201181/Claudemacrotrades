@@ -141,6 +141,9 @@ class Fixture:
         url = urlsplit(request.url)
         if url.hostname == "raw.githubusercontent.com":
             path = self.output / url.path.split("/technicals-data/", 1)[1]
+            if path.name == "ta_comparisons.json" and not path.exists():
+                # This fixture builds the indicator cube alone. Exercise the optional file fallback.
+                return route.fulfill(status=404, body="")
             return route.fulfill(path=path, content_type="application/json")
         assert url.hostname == "desk.test", f"Unexpected external request: {url.hostname}"
         if url.path == "/":

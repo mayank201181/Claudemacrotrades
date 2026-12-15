@@ -166,11 +166,18 @@ def yahoo(sym):
         if series.empty or series.index[-1] < FX_NATIVE_FROM:
             raise ValueError("No verified NY close in hourly FX history")
         return series
+    key = next(k for k, (_, code, _) in YAHOO.items() if code == sym)
+    return completed_daily_series(res, key, NOW)
+
+
+def completed_daily_series(res, key, now):
+    """Completed daily closes for a non-FX Drivers instrument."""
+    if YAHOO[key][1].endswith("=X"):
+        raise ValueError("FX requires hourly quotes")
     tz = res["meta"].get("exchangeTimezoneName") or "UTC"
     idx = pd.to_datetime(res.get("timestamp", []), unit="s", utc=True).tz_convert(tz).date
     s = pd.Series(res["indicators"]["quote"][0]["close"], index=pd.Index(idx, name="date"), dtype="float64").dropna()
-    key = next(k for k, (_, code, _) in YAHOO.items() if code == sym)
-    due = completed_day(key, NOW, res["meta"])
+    due = completed_day(key, now, res["meta"])
     calendar = symbol_calendar(key, "drivers")
     s = s[~s.index.duplicated(keep="last")].sort_index()
     s = s[[d <= due and is_session(calendar, d) for d in s.index]]
@@ -342,6 +349,31 @@ def linked_weights(returns):
     return (1 + returns / 100).cumprod().shift(1, fill_value=1)
 
 
+def fit_model(y, x):
+    """Fit on the supplied common changes only. Attribution leaves the intercept in the residual."""
+    design = np.column_stack([np.ones(len(y)), x])
+    b, _, rank, _ = np.linalg.lstsq(design, y, rcond=None)
+    return b, y - design @ b, rank == design.shape[1]
+
+
+def prior_fits(ch):
+    """The preceding five slope vectors, in model.drivers order, dated by the last fitted change.
+
+    The divergence board freezes slopes before each measured move. No proxy FX
+    history qualifies, including the base of the first return in each fit.
+    """
+    fx = any(YAHOO.get(k, ("", ""))[1].endswith("=X") for k in ch.columns)
+    fits = {}
+    for stop in range(max(LONG + 1, len(ch) - 5), len(ch)):
+        if fx and pd.Timestamp(ch.index[stop - LONG - 1]).date() < FX_NATIVE_FROM:
+            continue
+        w = ch.iloc[stop - LONG:stop].to_numpy()
+        b, _, full_rank = fit_model(w[:, 0], w[:, 1:])
+        if full_rank and np.isfinite(b).all():
+            fits[pd.Timestamp(ch.index[stop - 1]).date().isoformat()] = [rnd(v, 8) for v in b[1:]]
+    return fits
+
+
 def weekly_spark(series, n_weeks=52):
     s = series.dropna()
     if s.empty:
@@ -435,10 +467,8 @@ def build(out_dir):
                 # rolling R2 every 5 sessions over the history window (cheap), plus the last day exactly
                 pos = [i for i in range(LONG, len(ch) + 1, 5) if idx[i - 1] >= hist_start] + [len(ch)]
                 for i in sorted(set(pos)):
-                    xx = np.column_stack([np.ones(LONG), X[i - LONG:i]])
                     yy = Y[i - LONG:i]
-                    b, *_ = np.linalg.lstsq(xx, yy, rcond=None)
-                    res = yy - xx @ b
+                    b, res, _ = fit_model(yy, X[i - LONG:i])
                     tss = ((yy - yy.mean()) ** 2).sum()
                     r2s.append(1 - (res ** 2).sum() / tss if tss > 0 else np.nan)
                     if i == len(ch):
@@ -461,7 +491,8 @@ def build(out_dir):
                 model = {"drivers": mk, "r2_60": rnd(r2_last, 2), "r2_pct5y": pct_rank(r2s[:-1], r2_last),
                          "r2_med5y": rnd(float(np.nanmedian(r2s[:-1])), 2), "act_1m": rnd(act, 3), "fit_1m": rnd(fit, 3),
                          "resid_1m": rnd(act - fit, 3), "parts": parts, "sessions": n, "to": ch.index[-1].isoformat(),
-                         "r2_spark": [rnd(v, 2) for v in r2s[-52:]]}
+                         "r2_spark": [rnd(v, 2) for v in r2s[-52:]], "prior_fits": prior_fits(ch),
+                         "fit_first": ch.index[-LONG-1].isoformat()}
         targets_out.append({"key": tkey, "name": tname, "group": group, "unit": DRIVER_UNIT[kinds[tkey]],
                             "last_date": levels[tkey].index[-1].isoformat(), "moves": tmoves, "drivers": rows, "model": model})
 

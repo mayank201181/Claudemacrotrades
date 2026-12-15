@@ -50,3 +50,33 @@ def test_clocks_and_short_exchange_week(tmp_path):
             audit.audit_output(out)
         file.write_bytes(original)
     audit.audit_output(out)
+
+
+def test_comparison_sidecar_matches_the_generation(tmp_path):
+    from technicals import comparisons
+
+    now = pd.Timestamp(str(20261215), tz="UTC") - pd.Timedelta(hours=1)
+    day, week = data.clock("EURUSD", now)
+    dates = pd.bdate_range(end=day, periods=400)
+    panel = pd.DataFrame({"open": 2., "high": 4., "low": 1., "close": 3.}, index=dates)
+    private, out = tmp_path / "native", tmp_path / "release"
+    data.atomic_csv(panel.rename_axis("date"), private / "bars/EURUSD.csv", index=True)
+    row = dict(asset="EURUSD", asset_class="FX G10", last=str(day.date()), expected=str(day.date()),
+               last_week=str(week.date()), status="fresh", reason="")
+    data.atomic_csv(pd.DataFrame([row]), private / "coverage.csv")
+    args = private, out, Path("technicals/base_rates.csv"), str(day.date()), now.isoformat()
+    publish.publish(*args)
+    path = out / "ta_comparisons.json"
+    doc = comparisons.build(private, out)
+    encoded = publish.encoded(doc)
+    path.write_bytes(encoded)
+    audit.audit_output(out)
+    for bad in [dict(net=10), dict(prior_date=str(day.date())), dict(extension20=[110, 300]),
+                dict(unknown=1), dict(new=["bogus"]), dict(close=[1, 2])]:
+        changed = json.loads(encoded)
+        changed["rows"]["EURUSD"]["D"].update(bad)
+        path.write_bytes(publish.encoded(changed))
+        with pytest.raises(ValueError):
+            audit.audit_output(out)
+    path.write_bytes(encoded)
+    publish.publish(*args)  # validate and replace a completed release

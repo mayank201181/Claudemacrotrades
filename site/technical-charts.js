@@ -4,7 +4,9 @@
 
   const VENDOR = '/vendor/lightweight-charts-5.3.0/lightweight-charts.standalone.production.js';
   const HORIZONS = ['1M', '3M', '6M', '1Y', '2Y', '5Y', '10Y', '20Y', 'ALL'];
-  const OVERLAYS = {sma50:'SMA 50', sma200:'SMA 200', bollinger:'Bollinger', ichimoku:'Ichimoku cloud'};
+  const WINDOWS = [20, 50, 100, 200];
+  const OVERLAYS = {...Object.fromEntries(WINDOWS.map(n => ['sma'+n, 'SMA '+n])),
+    bollinger:'Bollinger', ichimoku:'Ichimoku cloud'};
   const HISTORY_KEY = 'macroDeskPriceChart';
   const iso = value => {
     if (typeof value === 'string') return value;
@@ -12,6 +14,98 @@
     return value && [value.year, String(value.month).padStart(2,'0'), String(value.day).padStart(2,'0')].join('-');
   };
   const finite = Number.isFinite;
+  function signed(value) {
+    const magnitude = Math.abs(value);
+    return (value < 0 ? '−' : value > 0 ? '+' : '') +
+      (magnitude && magnitude < .01 ? magnitude.toPrecision(2) : magnitude.toFixed(2));
+  }
+  const change = (delta, reference, unit) => unit === 'bp' ? signed(delta) + ' bp' :
+    reference > 0 ? signed(100 * delta / reference) + '%' : signed(delta) + ' ' + (unit || 'pts');
+
+  // C05. Work only from the selected private tape. A chart and TL1 can have
+  // different closes, histories or rolls. Never infer a price from a public distance.
+  function dailyFlips(bars, unit) {
+    const last = bars.at(-1)[4], bp = unit === 'bp';
+    const tol = 16 * Number.EPSILON * Math.max(...bars.slice(-200).map(r => Math.abs(r[4])));
+    const inDomain = delta => bp || last <= 0 || delta > -last;
+    const sign = v => Math.abs(v) <= tol ? 0 : Math.sign(v);
+    const valid = ([,,h,l,c]) => finite(h) && finite(l) && h >= c && l <= c;
+    let atr = 0;
+    for (let i = bars.length - 20; i < bars.length; i++) {
+      const [,,h,l,c] = bars[i], prev = bars[i-1][4];
+      atr += valid(bars[i]) ? Math.max(h,prev) - Math.min(l,prev) :
+        h == null && l == null ? Math.abs(c - prev) : NaN;
+    }
+    atr /= 20;
+    const distance = d => change(d, last, unit) + (atr > 0 ? ' · ' + signed(d / atr) + ' ATR' : ' · ATR n/a');
+    const moves = bars.slice(-200).map(row => row[4] - last);
+    function total(n) {
+      // Compensated summation also handles decimal ties near a zero spread.
+      let sum = 0, error = 0;
+      for (const next of moves.slice(-n)) {
+        const t = sum + next;
+        error += Math.abs(sum) >= Math.abs(next) ? (sum-t)+next : (next-t)+sum;
+        sum = t;
+      }
+      return sum + error;
+    }
+    const levels = [], notes = [];
+    function add(name, side, delta) {
+      if (!inDomain(delta)) { notes.push(name + ' boundary outside positive prices.'); return; }
+      levels.push({name, side, delta, distance:distance(delta), change:change(delta,last,unit)});
+    }
+    function moving(name, current, delta) {
+      const state = sign(current), side = sign(delta);
+      if (!state) notes.push(name + ' flat. Neither direction would be a reversal.');
+      else if (side === state) notes.push(name + ' reverses on an unchanged close. ' +
+        (inDomain(delta) ? 'Cancellation boundary ' + distance(delta) + '.' :
+          'No positive close cancels it.'));
+      else add(name, -state, side ? delta : 0);
+    }
+    // Solve with the next close included and the outgoing observations removed.
+    for (const n of WINDOWS) if (bars.length >= n)
+      moving('MA'+n, -total(n)/n, total(n-1)/(n-1));
+    if (bars.length >= 35) moving('5/35', total(5)/5 - total(35)/35, (5*total(34) - 35*total(4))/30);
+    for (const n of [20,55]) {
+      if (bars.length < n) continue;
+      const ranges = bars.slice(-n).every(valid);
+      const name = 'Don'+n + (ranges ? '' : ' (C)');
+      const edges = end => {
+        const chunk = bars.slice(end - n, end);
+        const native = chunk.every(valid);
+        return [Math.max(...chunk.map(row => row[native ? 2 : 4])),
+          Math.min(...chunk.map(row => row[native ? 3 : 4]))];
+      };
+      // Test every close against the N-bar channel known one session earlier.
+      // A missing range rolling off must never change an earlier decision.
+      let state = 0;
+      for (let i = bars.length - 1; i >= n; i--) {
+        const [hi,lo] = edges(i), c = bars[i][4];
+        if (c > hi || c < lo) { state = c > hi ? 1 : -1; break; }
+      }
+      const [hi,lo] = edges(bars.length);
+      if (state) add(name, -state, (state > 0 ? lo : hi) - last);
+      else notes.push(name + ' has no prior break in this history. First boundary at ' +
+        [hi-last,lo-last].filter(inDomain).map(distance).join(' or ') + '.');
+    }
+    if (bars.length >= 253) {
+      const direction = (a,b) => ['down','flat','up'][1 + Math.sign(bars.at(a)[4] - bars.at(b)[4])];
+      notes.push('12−1 momentum ' + direction(-22,-253) + ' now, next sign already fixed ' + direction(-21,-252) +
+        '. The next close first counts at t+22 vs the t−230 close (' + distance(bars.at(-231)[4]-last) + ').');
+    } else notes.push('12−1 momentum needs 253 closes. Try a longer history.');
+    levels.sort((a,b) => Math.abs(a.delta) - Math.abs(b.delta));
+    const groups = [1,-1].map(side => {
+      const rungs = [];
+      for (const level of levels.filter(x => x.side === side)) {
+        const prior = rungs.at(-1);
+        if (prior && Math.abs(prior.delta - level.delta) <= Math.max(tol, Math.abs(level.delta)*1e-14))
+          prior.name += ' + ' + level.name;
+        else rungs.push(level);
+      }
+      return {side, rungs};
+    });
+    return {groups, notes};
+  }
   let loadLibrary;
   let sheet;
 
@@ -169,6 +263,7 @@
       '<div class="tc-stage"><div class="tc-plot" aria-label="Interactive chart"></div><div class="tc-message" role="status"></div></div>' +
       '<div class="tc-meta"><span class="tc-window"></span><span class="tc-unit"></span></div>' +
       '<div class="tc-overlay" role="group" aria-label="Chart overlays"></div>' +
+      '<div class="tc-flips" hidden></div>' +
       '<details class="tc-caution" hidden><summary>History caution</summary><p></p></details>' +
       '<div class="tc-credit"><a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer">TradingView Lightweight Charts™ · © 2025 TradingView, Inc.</a></div>';
     host.replaceChildren(root);
@@ -186,25 +281,109 @@
     const frames = find('[data-frames]'), horizons = find('.tc-horizons'), overlayGroup = find('.tc-overlay');
     const reset = find('[data-tc-reset]');
     const color = name => getComputedStyle(root).getPropertyValue('--' + name).trim();
+    const flipButton = button('Flip levels', 'tcFlips', '', false), flipPanel = find('.tc-flips');
+    const flipChoices = new Map(), flipLines = new Map();
+    let flipsOn = false, flipSeries, latestVisible = false;
+    const sideColor = side => color(side > 0 ? 'tc-line-1' : 'tc-line-2');
+    function paintLevels() {
+      if (!flipSeries) return;
+      for (const line of flipLines.values()) flipSeries.removePriceLine(line);
+      flipLines.clear();
+      const hint = flipPanel.querySelector('[data-tc-pan]');
+      if (hint) hint.hidden = latestVisible;
+      const bounds = [];
+      if (latestVisible) for (const [side, {level}] of flipChoices) {
+        const price = feed.bars.at(-1)[4] + level.delta;
+        const models = level.name.split(' + ');
+        const label = models.length === 1 ? level.name : models.length + ' models';
+        bounds.push(price);
+        flipLines.set(side,flipSeries.createPriceLine({price, color:sideColor(side), lineWidth:1,
+          lineStyle:api.LineStyle.Dashed, axisLabelVisible:true,
+          title:'Next ' + label + (side > 0 ? ' ↑ ' : ' ↓ ') + level.change}));
+      }
+      // Include selected boundaries even if outside this window's traded range.
+      flipSeries.applyOptions({autoscaleInfoProvider: original => {
+        const info = original();
+        if (!info?.priceRange || !bounds.length) return info;
+        return {...info, priceRange:{
+          minValue:Math.min(...bounds,info.priceRange.minValue),
+          maxValue:Math.max(...bounds,info.priceRange.maxValue)
+        }};
+      }});
+    }
+    function showFlips() {
+      const active = flipsOn && !flipButton.disabled;
+      flipButton.setAttribute('aria-pressed',String(active));
+      flipPanel.hidden = !active;
+      flipPanel.replaceChildren(); flipChoices.clear();
+      if (!active) { if (flipLines.size) paintLevels(); return; }
+      const {groups,notes} = dailyFlips(feed.bars,feed.unit);
+      const title = document.createElement('strong'), hint = document.createElement('div');
+      title.textContent = 'Next daily close vs ' + feed.bars.at(-1)[0] + ' · ATR20';
+      if (feed.bars.length < 200) title.textContent += ' · ' + feed.bars.length + ' of 200 closes';
+      hint.dataset.tcPan = '';
+      hint.textContent = 'Lines hidden while the latest close is off screen. Reset zoom to return.';
+      flipPanel.append(title,hint);
+      for (const {side, rungs} of groups) {
+        const row = document.createElement('div'), arrow = side > 0 ? '↑ ' : '↓ ';
+        row.className = 'tc-overlay';
+        row.setAttribute('role','group');
+        row.setAttribute('aria-label', side > 0 ? 'Higher close' : 'Lower close');
+        if (!rungs.length) row.textContent = arrow + 'No strict reversal';
+        rungs.forEach((level,i) => {
+          const b = button(arrow + level.name + ' · ' + level.distance, 'tcLevel', String(i), i === 0);
+          b.addEventListener('click', () => {
+            flipChoices.get(side).button.setAttribute('aria-pressed','false');
+            flipChoices.set(side,{level,button:b});
+            b.setAttribute('aria-pressed','true');
+            paintLevels();
+          });
+          if (!i) flipChoices.set(side,{level,button:b});
+          row.append(b);
+        });
+        flipPanel.append(row);
+      }
+      const explanation = document.createElement('div'), details = document.createElement('details');
+      explanation.className = details.className = 'tc-study-status';
+      explanation.textContent = 'Price-based proxy only. Actual CTA positions are unknown. ' +
+        'Choose one line per side. Reversals require a close beyond the line.';
+      details.innerHTML = '<summary>Model details and 12−1 lag</summary>';
+      for (const text of ['Simple MAs, plain 5/35 and opposite Donchian breaks. (C) uses closes only. ' +
+        'Calculated from this chart’s history, including warm-up bars.', ...notes]) {
+        const line = document.createElement('div');
+        line.textContent = text;
+        details.append(line);
+      }
+      flipPanel.append(explanation,details);
+      paintLevels();
+    }
+    flipButton.addEventListener('click', () => { flipsOn = !flipsOn; showFlips(); });
     const quoteEl = document.createElement('time');
+    const comparison = document.createElement('span'), previous = new Map();
     const sourceEl = document.createElement('span');
     sourceEl.className = 'tc-quote-source';
     const quoteNums = ['O','H','L','C','Prints'].map(label => {
       const item = document.createElement('span');
       const n = document.createElement('b');
-      const caption = document.createTextNode(label + ' ');
-      item.append(caption, n);
-      return {item,n,caption};
+      const caption = document.createTextNode(label + ' '), delta = document.createTextNode('');
+      item.append(caption, n, delta);
+      return {item,n,caption,delta};
     });
     function showStudyQuote() {
       if (!lastReadout || !studyChart) return;
       const date = lastReadout[0];
-      studyChart.readout(studyQuote,date);
+      const reference = value => finite(lastReadout[4]) ?
+        change(value - lastReadout[4], lastReadout[4], feed.unit) + (feed.printSessions ? ' vs median' : ' vs close') : '—';
+      studyChart.readout(studyQuote,date,reference,signed);
       for (const [id, overlay] of overlays) {
         const row = document.createElement('div'), name = document.createElement('strong');
         const value = overlay.values.get(date);
+        name.className = 'tc-component';
+        name.style.setProperty('--tc-swatch',color(overlay.color));
         name.textContent = OVERLAYS[id] + ' · ' + (finite(value) ? value.toFixed(precision) : '—');
-        row.dataset.quoteStudy = id; row.append(name); studyQuote.append(row);
+        row.dataset.quoteStudy = id; row.append(name);
+        if (finite(value)) row.append(reference(value));
+        studyQuote.append(row);
       }
     }
     function showQuote(row) {
@@ -215,13 +394,18 @@
         ? ['First','Max P90','Min P10','Last median','Prints in valid days']
         : ['First','P90','P10','Median','Prints']) : ['O','H','L','C'];
       const fields = quoteNums.slice(0, labels.length);
-      fields.forEach(({caption,n}, i) => {
+      const prior = previous.get(row[0]);
+      comparison.textContent = prior ? 'Δ vs ' + prior[0] + (feed.printSessions ? ' median' : ' close') : 'No prior observation';
+      fields.forEach(({caption,n,delta}, i) => {
         caption.textContent = labels[i] + ' ';
         const value = row[i + 1];
         n.textContent = finite(value) ? (i === 4 ? String(value) : value.toFixed(precision)) : '—';
         n.title = finite(value) ? String(value) : '';
+        delta.textContent = !finite(value) || !prior ? '' : i === 4 ?
+          (finite(prior[5]) ? ' (' + signed(value-prior[5]).replace(/\.00$/,'') + ')' : ' (no prior count)') :
+          ' ' + change(value - prior[4], prior[4], feed.unit);
       });
-      if (quote.firstChild !== quoteEl) quote.replaceChildren(quoteEl, ...fields.map(c => c.item), sourceEl);
+      if (quote.firstChild !== quoteEl) quote.replaceChildren(quoteEl, comparison, ...fields.map(c => c.item), sourceEl);
       const source = feed.yieldSources?.findLast(([from]) => from <= row[0])?.[1];
       sourceEl.hidden = !source;
       sourceEl.textContent = source ? (row[1] == null ? 'Close-only source · ' : 'Close source · ') + source : '';
@@ -243,6 +427,10 @@
         const b = button(label, 'tcOverlay', k, selected.has(k));
         b.disabled = !chart; return b;
       }));
+      flipButton.disabled = !chart || frame !== 'D' || !!feed.printSessions || feed.bars.length < 21;
+      flipButton.title = flipButton.disabled ? 'Requires 21 daily observations. DTCC print ranges are excluded.' : '';
+      flipButton.setAttribute('aria-pressed',String(flipsOn && !flipButton.disabled));
+      overlayGroup.append(flipButton);
       updateStudyControls();
       reset.disabled = !chart;
     }
@@ -252,7 +440,7 @@
         b.setAttribute('aria-pressed',String(selected.has(b.dataset.tcStudy)));
         b.disabled = !chart;
       }
-      for (const b of overlayGroup.children) b.setAttribute('aria-pressed',String(selected.has(b.dataset.tcOverlay)));
+      for (const b of overlayGroup.querySelectorAll('[data-tc-overlay]')) b.setAttribute('aria-pressed',String(selected.has(b.dataset.tcOverlay)));
       picker.querySelector('summary').textContent = selected.size ? 'Studies (' + selected.size + ')' : 'Studies';
       root.dataset.tcPane = Array.from(selected).find(studies.isLower) || '';
       root.dataset.studiesReady = String(Boolean(chart) && !pending.size && !errors.size);
@@ -276,6 +464,8 @@
       chart = base = studyChart = undefined; unsubscribeRange = unsubscribeCrosshair = undefined;
       for (const c of pending.values()) c.abort();
       pending.clear(); loaded.clear(); errors.clear(); localBands.clear();
+      previous.clear(); flipChoices.clear(); flipLines.clear(); flipSeries = undefined;
+      latestVisible = false; flipPanel.hidden = true; flipPanel.replaceChildren();
       overlays = new Map(); dates = []; breaksAfter.clear(); quote.replaceChildren(); studyQuote.replaceChildren(); lastReadout = null;
       find('.tc-window').textContent = ''; find('.tc-unit').textContent = '';
     }
@@ -296,15 +486,17 @@
       else if (lineMode) base.applyOptions({color:color('accent')});
       else base.applyOptions({upColor:color('pos'),downColor:color('neg'),wickUpColor:color('pos'),wickDownColor:color('neg')});
       if (mixed) mixed.applyOptions({color:color('accent')});
+      for (const overlay of overlays.values()) overlay.series.applyOptions({color:color(overlay.color)});
+      for (const [side,line] of flipLines) line.applyOptions({color:sideColor(side)});
       studyChart?.theme();
       showStudyQuote();
     }
-    // The two standalone A52 SMA toggles only need the existing 199-bar candle
+    // The standalone SMA toggles only need the existing 199-bar candle
     // warm-up. A51 study selections always use the engine's full-history result.
-    function standalone(id) { return id === 'sma50' || id === 'sma200'; }
+    function standalone(id) { return WINDOWS.some(n => id === 'sma'+n); }
     function addStandalone(id) {
-      const n = id === 'sma50' ? 50 : 200, rows = feed.bars;
-      const series = chart.addSeries(api.LineSeries, {color:id === 'sma50' ? '#b77e2b' : '#9878bc',
+      const n = Number(id.slice(3)), rows = feed.bars, ink = 'tc-line-' + (WINDOWS.indexOf(n)+1);
+      const series = chart.addSeries(api.LineSeries, {color:color(ink),
         lineWidth:1, priceLineVisible:false, lastValueVisible:false, crosshairMarkerVisible:false,
         priceFormat:priceFormat(rows, feed.unit, asset.group)});
       let sum = 0;
@@ -317,7 +509,7 @@
         points.push(i + 1 < n ? {time} : {time,value:sum / n,
           ...(breaksAfter.has(time) ? {color:'transparent'} : {})});
       }
-      series.setData(points); overlays.set(id,{series, values:new Map(points.map(p => [p.time, p.value]))});
+      series.setData(points); overlays.set(id,{series, color:ink, values:new Map(points.map(p => [p.time, p.value]))});
     }
     async function addStudy(id) {
       if (standalone(id)) { addStandalone(id); return; }
@@ -367,6 +559,11 @@
       if (first < 0) first = bars.length;
       const visible = bars.slice(first);
       const timeline = data.printSessions || visible;
+      let previousBar = first > 0 ? bars[first-1] : null;
+      for (const row of timeline) {
+        previous.set(row[0],previousBar);
+        if (finite(row[4])) previousBar = row;
+      }
       // Lightweight Charts colors the outgoing line segment from each point.
       // Preserve contiguous study lines and hide only segments crossing a gap.
       if (data.printSessions) timeline.forEach((row, i) => {
@@ -408,6 +605,7 @@
         mixed = chart.addSeries(api.LineSeries,{...style,lineVisible:false,pointMarkersVisible:true,pointMarkersRadius:2,lastValueVisible:labelOnPoint});
         mixed.setData(visible.map(row => candle(row) ? {time:row[0]} : {time:row[0],value:row[4]}));
       }
+      flipSeries = labelOnPoint ? mixed : base;
       studyChart = studies.renderer(chart, api, base, dates, format, catalog, color, cloudFill,
         i => mixed && !candle(visible[i]) ? mixed : base, breaksAfter);
       onTheme();
@@ -420,17 +618,28 @@
         const left = timeline[Math.max(0,Math.min(timeline.length - 1, Math.ceil(range.from)))][0];
         const right = timeline[Math.max(0,Math.min(timeline.length - 1, Math.floor(range.to)))][0];
         find('.tc-window').textContent = left === right ? left : left + ' – ' + right;
+        const showingLast = range.to >= timeline.length - 1;
+        if (showingLast !== latestVisible) {
+          latestVisible = showingLast;
+          if (flipChoices.size) paintLevels();
+        }
       };
       chart.timeScale().subscribeVisibleLogicalRangeChange(unsubscribeRange);
       const distributionLabel = frame === 'D' ? 'P10–P90 range, first left, median right'
         : 'Weekly range of daily P10–P90, first left, last median right';
-      const lastBar = timeline.length ? timeline[timeline.length - 1][0] : '';
-      const behind = frame === 'D' && window.MacroDeskLag ? window.MacroDeskLag(lastBar,asset.id) : 0;
-      const lagLabel = behind ? `STALE by ${behind} trading day${behind === 1 ? '' : 's'}, last bar ${lastBar}` : data.status && data.status !== 'fresh' ? data.status : '';
+      // A trailing DTCC gap has a date but is not a valid median.
+      const lastBar = bars.at(-1)?.[0];
+      const behind = options.sessionLag?.(frame) ?? (frame === 'D' ?
+        Math.max(window.MacroDeskLag?.(lastBar,asset.id) ?? 0,asset.sessions_behind ?? 0) : null);
+      const status = options.barStatus?.(frame) || data.status;
+      const stale = behind > 0 || Boolean(status && status !== 'fresh');
+      const lagLabel = (stale ? 'STALE · ' : '') + 'Last bar ' + (lastBar || 'unavailable') +
+        (finite(behind) ? ' · ' + behind + ' session' + (behind === 1 ? '' : 's') + ' behind' : '');
       find('.tc-unit').textContent = [data.printSessions ? 'DTCC 5Y print median, not a dealer close · ' + distributionLabel : lineMode ? 'Close only' : mixed ? 'Candles + close-only points' : 'OHLC', data.unit, lagLabel].filter(Boolean).join(' · ');
-      find('.tc-unit').classList.toggle('tc-lag', Boolean(behind));
+      find('.tc-unit').classList.toggle('tc-lag', stale);
       textStatus(''); updateControls(); chart.timeScale().fitContent();
       unsubscribeRange(chart.timeScale().getVisibleLogicalRange());
+      showFlips();
       showQuote(timeline.at(-1));
       root.dataset.state = 'ready';
     }
@@ -443,7 +652,12 @@
         const [kit,data] = await Promise.all([library(),load(query)]);
         if (disposed || sequence !== request) return;
         api = kit;
-        if (!data || data.asset !== asset.id || !['D','W'].includes(data.frame) || !Array.isArray(data.bars)) throw Error('Invalid chart response');
+        const end = query.frame === 'D' ? asset.daily : asset.weekly;
+        if (!data || data.asset !== asset.id || data.frame !== query.frame ||
+            (options.build && data.build !== options.build) || !Array.isArray(data.bars) ||
+            (data.bars.length && end && data.bars.at(-1)[0] !== end) ||
+            data.bars.some((r,i) => !finite(r[4]) || (i && data.bars[i-1][0] >= r[0])))
+          throw Error('Invalid chart response');
         show(data);
       } catch (err) {
         if (disposed || sequence !== request || err?.name === 'AbortError') return;
