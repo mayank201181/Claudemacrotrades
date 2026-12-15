@@ -299,3 +299,24 @@ def test_local_fx_holiday_does_not_count_as_a_missing_session():
     now = (t + pd.Timedelta(hours=23)).tz_localize("UTC").isoformat()
     result = board.build_divergence(f, {"USDINR": "asia_fx"}, now)["USDINR"]
     assert result["sessions_behind"] == 0 and result["status"] == "ok"
+
+
+def test_summary_wires_only_eligible_driver_windows():
+    from scripts.trendlabels import desk, ta_summary as ta, ta_metrics as m, trendlabels as tl
+
+    f = panel()
+    key = "GBPUSD"
+    spec = next(s for s in tl.ASSETS if s["id"] == key)
+    stamp = pd.Timestamp(clock(f))
+    row = tl.make_row(spec, m.tl_bars(f[key]), "synthetic", None, stamp)
+    labels = dict(rows=[row], generated_utc=stamp.isoformat(), run_date=stamp.date().isoformat())
+    p = ta.Panel(labels, {key: f[key]}, {key: "g10_fx"}, {key: "tl1"}, {"drivers": published(f)})
+    desk.add_drivers(p, {k: v for k, v in f.items() if k != key})
+    summary = ta.build(p)
+    ta.guard(summary)
+    assert len(summary["rows"]) == 1
+    assert summary["rows"][0]["divergence"] == asset(f, drivers=published(f))
+    row["note"] = "thin FX, final print preceded the roll"
+    gap = ta.build(p)["rows"][0]["divergence"]
+    assert gap["status"] == "thin_close"
+    assert gap["flag"] is gap["1d"] is gap["5d"] is None

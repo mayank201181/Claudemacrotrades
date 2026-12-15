@@ -3,7 +3,7 @@ import argparse
 import json
 from pathlib import Path
 
-from . import ratio_rows, ta_sources, ta_summary, trendlabels as tl
+from . import divergence, ratio_rows, ta_sources, ta_summary, trendlabels as tl
 
 
 def add_ratios(panel, *, read=ratio_rows._download):
@@ -12,6 +12,11 @@ def add_ratios(panel, *, read=ratio_rows._download):
     for symbol, info in panel.ratios.items():
         if info["last_bar_date"]:
             panel.origins[symbol] = "ratio" if symbol != "VIX" else "technicals"
+
+
+def add_drivers(panel, extra=None):
+    """The optional SOX series is transient and never enters the public universe."""
+    panel.drivers = extra if extra is not None else divergence.extra_driver_frames(panel.as_of, panel.frames)
 
 
 def publish(out, panel):
@@ -44,6 +49,7 @@ def main():
     data = ta_sources.histories(args.root, as_of, current)
     panel = ta_summary.Panel.from_inputs(doc, bars, data, inputs)
     add_ratios(panel)
+    add_drivers(panel)
     publish(args.out, panel)
 
 

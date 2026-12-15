@@ -15,6 +15,7 @@ from . import trendlabels as tl
 from .flip_distances import PROXY_NOTE, flip_distances
 from .breadth import build_breadth
 from .ratio_rows import SPECS
+from .divergence import build_divergence
 
 LIMIT = 12_000
 STUDIES = {s["id"] for s in CATALOG}
@@ -31,6 +32,7 @@ class Panel:
     companions: dict = field(default_factory=dict)
     native: dict = field(default_factory=dict)
     ratios: dict = field(default_factory=dict)
+    drivers: dict = field(default_factory=dict)
 
     @property
     def as_of(self):
@@ -173,6 +175,18 @@ def build(panel):
     doc["ratios"] = panel.ratios
     behind = {r["asset"]: r["sessions_behind"] for r in rows}
     doc.update(build_breadth(panel.frames, panel.classes, panel.as_of, states=panel.states, behind=behind))
+    gaps = build_divergence({**panel.frames, **panel.drivers}, panel.classes, panel.as_of,
+                            panel.inputs.get("drivers"), behind=behind)
+    for row in rows:
+        gap = row["divergence"] = gaps.get(row["asset"])
+        if gap is None:
+            continue
+        # A local liquidity cutoff earlier than the FX fixing cannot be
+        # explained by NY factors measured after the final observation.
+        if (row.get("bar_note") or "").startswith("thin FX,"):
+            gap.update(status="thin_close", flag=None, **{"1d": None, "5d": None})
+        elif gap["last_bar_date"] != row["last_bar_date"]:
+            gap.update(status="clock_mismatch", flag=None, **{"1d": None, "5d": None})
     return doc
 
 

@@ -60,7 +60,8 @@ def verify(frames, asset, row, h, drivers, errors):
         additive = key in ("US2Y", "UST10Y", "VIX", "DIFF_EUR", "DIFF_JPY")
         x.append(np.diff(v) if additive else np.diff(v) / v[:-1] * 100)
     x = np.column_stack(x)
-    cal = symbol_calendar(asset, "technicals") if asset in ("SPX", "NDX", "NKY") else "FX"
+    # Match the instrument's native holiday set (including the INR market).
+    cal = symbol_calendar("N225" if asset == "NKY" else asset, "technicals")
     gaps = np.array([u > v for u, v in zip([prior_close(t, cal, "daily") for t in dates.date[1:]], dates.date[:-1])])
     history = []
     for end in range(h + 60, len(t)):
@@ -83,7 +84,7 @@ def verify(frames, asset, row, h, drivers, errors):
         resid = actual - implied
         if pos[end] < len(dates) - h:
             history.append(resid)
-    assert len(history) == rec["n"]
+    assert len(history) == rec["n"], (asset, h, len(history), rec["n"], cal)
     mean, sigma = statistics.mean(history), statistics.stdev(history)
     z = (resid - mean) / sigma
     assert rec["flag"] == bool(abs(z) > 2)
