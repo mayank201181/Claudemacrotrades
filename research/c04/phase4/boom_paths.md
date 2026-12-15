@@ -66,7 +66,7 @@ A local market and SPX on the same event can move in opposite directions. Do not
 
 ## Equities, credit, rates and currencies
 
-Rows show changes from the main marker. Each link opens all available markers for that market, including earlier milestones and later funding or policy shocks. The final column identifies the series used for the current comparison.
+Rows show changes from the main marker. Each link opens the first page for that market. Use Next when more than five markers are available. The final column identifies the series used for the current comparison.
 
 <a id="US_TELECOM"></a>
 
@@ -259,7 +259,7 @@ Japan bank CD less bill vs US AA financial paper less bill. Historical tenors va
 
 - The 42 marker records are sourced in [the evidence ledger](boom_anchors.csv). Only one marker per story enters the main comparison. Other dates describe the sequence within that story. The main line label on a chart identifies the comparison anchor. Several months can be shared across the plotted paths.
 - The first book aligns to the marker month, including the last month of a reported quarter or year. A calendar month for an annual high would be false precision. Treat December as a plotting convention. The monthly source dates identify the reference period end. A month-end close may already reflect events later in the same month. For Shanghai, exchange holidays beyond the ordinary seven-day cutoff require an independent check of the last XSHG session. This admits no fabricated closes.
-- One chart month equals one calendar period for monthly data. In the daily book the x coordinate is actual elapsed days divided by 365.2425 / 12, with zero at the matched close. The displayed change is relative to that close. The CSV standard-deviation units divide by a single-period sample standard deviation, using up to 24 prior monthly changes or 60 prior daily changes. The stage charts alone use exactly 12 monthly changes. All dated paths retain the available lead-in.
+- One chart month equals one calendar period for monthly data. In the daily book the x coordinate is actual elapsed days divided by 365.2425 / 12, with zero at the matched close. The displayed change is relative to that close. The CSV standard-deviation units divide by a single-period sample standard deviation, using up to 24 prior monthly changes or 60 prior daily changes. The equity stage search uses exactly 12 monthly changes. Some companion series start later. All dated paths retain the available lead-in.
 - Historical shares, funds and credit prices are in local units. Rates and spreads use positive bp for a rise. A positive USD/JPY or USD/CNY change means weaker local currency. USD in sterling is GBP per dollar. The [BIS currency series](boom_inputs.csv) use monthly references. All daily currency pairs use 17:00 New York. No pre-digital quote is presented as a daily New York bar.
 - The long paper series changes instrument and maturity. [Credit segments](../phase3/credit_segments.csv) identify the boundaries. The later GZ spread and excess bond premium use Federal Reserve staff calculations, [Favara, Gilchrist, Lewis and Zakrajšek](https://doi.org/10.17016/2380-7172.1836). These are revised US measures. Fund price changes include duration and exclude distributions. Call money and prime paper measure different risks.
 - The books contain 110 monthly market pages, 82 price-stage pages and 42 session pages. Open the downloaded HTML locally, select the series and tap the dated legend to isolate a path. The chart map gives the plot position. Gaps stay absent.

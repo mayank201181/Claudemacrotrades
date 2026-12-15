@@ -556,8 +556,8 @@ def build(work,output,cutoff):
     L+=['','A local market and SPX on the same event can move in opposite directions. '
         'Do not transfer a sector outcome to the broad US index. [All daily continuations](boom_daily.csv).','',
         '## Equities, credit, rates and currencies','',
-        'Rows show changes from the main marker. Each link opens all available markers for that market, including earlier milestones '
-        'and later funding or policy shocks. The final column identifies the series used for the current comparison.','']
+        'Rows show changes from the main marker. Each link opens the first page for that market. Use Next when more than five markers are available. '
+        'The final column identifies the series used for the current comparison.','']
     for eid,e in stages.iterrows():
         a=anchors[(anchors.episode_id==eid)&(anchors.role=='main')].iloc[0]
         group=y[(y.episode_id==eid)&(y.role=='main')]
@@ -604,7 +604,7 @@ def build(work,output,cutoff):
         '- One chart month equals one calendar period for monthly data. In the daily book the x coordinate is actual elapsed days divided by '
         '365.2425 / 12, with zero at the matched close. The displayed change is relative to that close. '
         'The CSV standard-deviation units divide by a single-period sample standard deviation, using up to 24 prior monthly changes '
-        'or 60 prior daily changes. The stage charts alone use exactly 12 monthly changes. All dated paths retain the available lead-in.',
+        'or 60 prior daily changes. The equity stage search uses exactly 12 monthly changes. Some companion series start later. All dated paths retain the available lead-in.',
         '- Historical shares, funds and credit prices are in local units. Rates and spreads use positive bp for a rise. A positive USD/JPY or '
         'USD/CNY change means weaker local currency. USD in sterling is GBP per dollar. The [BIS currency series](boom_inputs.csv) use monthly '
         'references. All daily currency pairs use 17:00 New York. No pre-digital quote is presented as a daily New York bar.',
