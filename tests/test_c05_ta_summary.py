@@ -149,6 +149,12 @@ def test_labels_and_text(tmp_path):
     data = json.loads((tmp_path/"ta_summary.json").read_text())
     row = next(r for r in data["rows"] if r["asset"] == "EURUSD")
     assert row["status"] == "fresh" and row["confluence"]["matched"] and "ATR" in row["line"]
+    assert "proxy" in data["flip_note"] and row["flips"]["proxy"] == "price_only"
+    for side in ("up", "down"):
+        ladder = row["flips"][side]
+        assert row["flips"]["nearest_"+side] == (ladder[0] if ladder else None)
+        assert all(k["cumulative"] == sum(len(v["models"]) for v in ladder[:i+1])
+                   for i, k in enumerate(ladder))
     assert row["ages"]["short"]["days"] == label["short_days"]
     for key in ("primary", "short", "momentum", "mom_state", "read"):
         assert row[key] == label[key] and row["ages"][key]["days"] > 0

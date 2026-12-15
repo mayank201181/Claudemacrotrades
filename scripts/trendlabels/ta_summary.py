@@ -12,6 +12,7 @@ from technicals.feeds import FUTURES
 from . import ta_metrics as m
 from . import ta_sources as sources
 from . import trendlabels as tl
+from .flip_distances import PROXY_NOTE, flip_distances
 
 LIMIT = 12_000
 STUDIES = {s["id"] for s in CATALOG}
@@ -116,7 +117,7 @@ def row_for(panel, symbol, label):
                roll_sensitive=key in FUTURES, bar_note=note,
                history_warning=bool(tech_meta.get("history_warning")),
                primary=None, short=None, momentum=None, mom_state=None, read=None, ages={},
-               extension={}, rsi14=None, rv20=None, range52=None, agreement=None,
+               flips=None, extension={}, rsi14=None, rv20=None, range52=None, agreement=None,
                confluence=c, cftc=sources.positioning(symbol, panel.inputs.get("cftc", {}), panel.as_of),
                laggard=sources.laggard(symbol, panel.inputs.get("laggards", {}), last))
     if f is not None:
@@ -139,6 +140,9 @@ def row_for(panel, symbol, label):
         row.update(m.label_fields(symbol, cls, hist, label))
         row.update(m.measurements(f, bp=cls == "rates"))
         row["range52"] = m.year_range(f)
+        if symbol != "VIX":
+            spread = symbol in {"US2Y10Y", "US5Y30Y", "US2Y30Y"}
+            row["flips"] = flip_distances(f, signed=spread, yield_rate=cls == "rates" and not spread)
         row["agreement"] = m.agreement(symbol, cls, f, hist[-1]["short"] if hist else None)
     row["line"] = sentence(row)
     return row
@@ -149,7 +153,7 @@ def build(panel):
     rows = [row_for(panel, key, by_id.get(key)) for key in sorted(panel.classes)]
     if not by_id.keys() <= {r["asset"] for r in rows}:
         raise ValueError("Missing TL1 instrument")
-    doc = dict(schema=1, as_of=panel.as_of, run_date=panel.labels["run_date"],
+    doc = dict(schema=1, flip_note=PROXY_NOTE, as_of=panel.as_of, run_date=panel.labels["run_date"],
                technical_build=panel.inputs.get("technical", {}).get("build_id"),
                missing_inputs=sorted(set(sources.INPUTS) - panel.inputs.keys()),
                n_rows=len(rows), rows=rows)

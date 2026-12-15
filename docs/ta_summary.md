@@ -36,3 +36,17 @@ Ranks use 100 × (prior observations below + half the ties) / prior valid observ
 After the shared UTC stamp and any change list there is one line per asset. `YYMMDD/lag` identifies the bar. The signs show primary, short and signed momentum (0, ±1, ±2). `days@rank` is short age. `net/d1/d5` counts families. `ATR@rank` measures MA20 extension. Optional columns show RSI and volatility ranks, range position, agreement, quote-aligned CFTC z and peer flag. Late weekly reports and unmatched peer or Technicals data are suppressed. Tilde marks a bar note and asterisk marks a rolling contract. The UTF-8 file must be strictly below 12,000 bytes. Optional columns drop together before any asset can be omitted.
 
 Run `python -m pytest -q scripts/trendlabels tests/test_c05_*.py` with the Technicals and Hybrid requirements. The publication guard rejects price-level keys recursively, non-finite values, inconsistent clocks and duplicates. Only explicitly listed derived files are staged. Public-input reproduction and limitations are in `research/c05/`.
+
+## Flip distances
+
+**Price-based model proxy only. Actual CTA holdings and flow are unobserved.**
+
+Each eligible row has `flips`. The two ladders `up` and `down` list **strict reversals** for a hypothetical next completed close. Distances are signed changes from the latest observation in percent and in units of today's TL1 ATR20. A positive value is a higher quote or yield. On positive outright yields, percent means change relative to today's yield. Signed spreads and nonpositive bases have no percentage. Both yield and spread models can cross zero. Zero ATR leaves ATR distances null. `nearest_up` and `nearest_down` are null when no model on that side has a measurable reversal. Crossing a rung requires moving strictly beyond it. At each rung `count` is the number of tied models and `cumulative` counts all distinct reversals through that rung.
+
+- Price vs a simple moving average of N closes changes sign at the mean of the latest N−1 closes, for N of 20, 50, 100 and 200. Both the new close and the oldest roll-off matter.
+- The plain 5/35 cross has no TL1 band. With S(k) the sum of the last k closes, the equality boundary is (5 S(34) − 35 S(4)) / 30. The public file retains distances only.
+- Donchian 20 and 55 hold the last strict close beyond the previous N highs or lows. The next boundaries include today. For every decision, if at least one of the preceding N bars lacks a valid high or low, that decision uses the preceding N closes. Each state records the basis for the next decision. A change of basis never rewrites earlier breaks.
+- `roll_through` lists reversals already implied by an unchanged next close. Its distance is the boundary that cancels that reversal. A false `cancel_in_domain` means cancellation is outside the positive-price range. `entries` start from neutral, `continuation` breaks are in the existing direction, and `nonpositive` separates boundaries outside the positive-price domain. All are excluded from rung counts.
+- `tsmom_12_1` compares closes at t−21 and t−252. Its next sign is known today. The next close first enters at t+22 against t−230. Distances to that delayed boundary sit outside the two immediate ladders.
+
+Use `python -m scripts.trendlabels.check_flip_distances CACHE/tl1 CACHE/tech --sessions 60` to verify populated histories with an independent root solver.
