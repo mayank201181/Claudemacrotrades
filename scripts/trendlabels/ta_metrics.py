@@ -96,8 +96,7 @@ def measurements(frame, bp=False):
         e = (x - x.rolling(length).mean()) / atr
         pct, n = rank(e)
         ext[str(length)] = dict(atr=scalar(e.iloc[-1]), pct=pct, n=n)
-        if length == 20:
-            ext["20"]["prior_pct"] = rank(e.iloc[:-1])[0]
+        ext[str(length)]["prior_pct"] = rank(e.iloc[:-1])[0]
     delta = x.diff()
     gain, loss = _wilder(delta.clip(lower=0), 14), _wilder((-delta).clip(lower=0), 14)
     rsi = (100 * gain / (gain + loss)).mask((gain + loss).eq(0), 0)
@@ -134,33 +133,53 @@ def year_range(x):
 
 def calendar_for(asset):
     key = TECH_ID.get(asset, asset)
-    if key == "DXY":
-        return "FX"
-    if key in {"XAUUSD", "XAGUSD"}:
-        return "XCME"
     return freshness.symbol_calendar(key, "technicals")
 
 
-def agreement(asset, cls, frame, state):
-    """TL1 5/35 with the same hysteresis on completed weeks and months."""
+def _periods(frame, cal, rule):
+    """Work in actual session dates. Weekends are part of the week that just ended."""
+    start = frame.index[0].to_period(rule).start_time
+    end = frame.index[-1].to_period(rule).end_time.normalize()
+    days = pd.date_range(start, end)
+    expected = days[[freshness.is_session(cal, d) for d in days.date]]
+    x = frame.reindex(expected)[["high", "low", "close"]].copy()
+    # No interpolation, no partial H/L or future observations. Date the latest
+    # missing expected session even when enough older periods remain to compute.
+    x["session"] = expected
+    x["complete"] = np.isfinite(x.close)
+    x["ranged"] = (np.isfinite(x.high) & np.isfinite(x.low)
+                   & (x.high >= x.close) & (x.low <= x.close))
+    x["missing"] = x.session.where(~x.complete)
+    bars = x.groupby(expected.to_period(rule)).agg(
+        high=("high", "max"), low=("low", "min"), close=("close", "last"),
+        session=("session", "last"), complete=("complete", "all"),
+        ranged=("ranged", "all"), any_range=("ranged", "any"), missing=("missing", "last"))
+    bars = bars.set_index("session").loc[:frame.index[-1]]
+    due, last_missing = (bars.index[-1] if len(bars) else None), bars.missing.max()
+    full = bars.loc[bars.complete].copy()
+    # On a mixed period use the close-only convention, never extrema
+    # gathered from an incomplete set of sessions.
+    full.loc[~full.ranged, ["high", "low"]] = np.nan
+    basis = ("high_low" if full.ranged.all() else "mixed" if full.any_range.any() else "close")
+    coverage = dict(periods=len(full), skipped=len(bars)-len(full), basis=basis if len(full) else None,
+                    due=due.date().isoformat() if due is not None else None,
+                    last_missing=None if pd.isna(last_missing) else last_missing.date().isoformat())
+    return full, coverage
+
+
+def agreement(asset, cls, frame, state, *, calendar=None):
+    """TL1 5/35 on completed periods. Missing latest due period suppresses that horizon."""
     result = {"daily": state, "weekly": None, "monthly": None, "score": None}
     if frame.empty:
         return result
-    cal = calendar_for(asset)
-    # Use the last scheduled day, not the nominal Friday/month-end label. A
-    # missing final observation makes that horizon unavailable, never current.
-    for rule, field in (("W-FRI", "weekly"), ("ME", "monthly")):
-        bars = frame.assign(session=frame.index).resample(rule).agg(
-            {"high": "max", "low": "min", "close": "last", "session": "last"})
-        ends = pd.DatetimeIndex([freshness.prior_close((d + pd.Timedelta(days=1)).date(), cal, "daily")
-                                 for d in bars.index])
-        due = ends[ends <= frame.index[-1]]
-        bars = bars.loc[(bars.session == ends) & (ends <= frame.index[-1])]
-        if len(bars) < 35 or not len(due) or bars.session.iloc[-1] != due[-1]:
+    cal = calendar or ("FX" if cls in FX else calendar_for(asset))
+    for rule, field in (("W-SUN", "weekly"), ("M", "monthly")):
+        bars, coverage = _periods(frame, cal, rule)
+        result[field + "_coverage"] = coverage
+        if len(bars) < 35 or bars.index[-1].date().isoformat() != coverage["due"]:
             continue
-        bars.index = bars.session
         result[field] = states_for(asset, cls, bars)[-1]["short"]
-        result[field + "_date"] = bars.index[-1].date().isoformat()
+        result[field + "_date"] = coverage["due"]
     values = [result[k] for k in ("daily", "weekly", "monthly")]
     if None not in values:
         result["score"] = sum(values)
@@ -183,5 +202,6 @@ def label_fields(asset, cls, hist, existing=None):
     return dict(primary=primary, short=short, momentum=momentum, mom_state=m, read=tag,
                 ages=dict(primary=ages(x["primary"] for x in hist),
                           short=ages(x["short"] for x in hist),
+                          mom_state=ages(x["mom"] for x in hist),
                           momentum=ages(tl.mom_label(x["short"], x["mom"]) for x in hist),
                           read=ages(tl.read_tag(a, x) if x["primary"] is not None else None for x in hist)))
