@@ -68,7 +68,7 @@ def test_retry_updates_complete_manifest_but_only_refetches_late_symbols(tmp_pat
     assert len(merged) == 3 and merged.state_last.eq(DAY).all()
 
 
-def test_forex_or_futures_failure_holds_previous_release_even_with_fresh_etf(tmp_path, monkeypatch):
+def test_late_futures_cohort_is_retried_then_published_as_late(tmp_path, monkeypatch):
     rows = [_row(SYMBOL, DAY), _row("CPER", DAY, "etf", "Commodities"),
             _row("WTI", PREV, "continuous_front_future", "Commodities")]
     calls = []
@@ -80,10 +80,10 @@ def test_forex_or_futures_failure_holds_previous_release_even_with_fresh_etf(tmp
 
     monkeypatch.setattr(daily.SHARED, "pause", lambda *_: None)
     monkeypatch.setattr(data, "run", refresh)
-    monkeypatch.setattr(daily, "publish", lambda *a, **k: pytest.fail("publication should be blocked"))
-    with pytest.raises(RuntimeError, match="front futures"):
-        daily.run(tmp_path, tmp_path / "out", None, NOW)
-    assert calls == [None, ["WTI"], ["WTI"]]
+    out = daily.retry_late(rows, tmp_path, NOW, 1)
+    assert calls == [["WTI"], ["WTI"]]
+    # A cohort that stays late is published with its own stale dates, never an aborted release.
+    assert out["late_cohorts"] == ["front futures"] and out["current"] == 2
 
 
 def test_acquisition_grace_is_local_and_bounded_across_dst(monkeypatch):

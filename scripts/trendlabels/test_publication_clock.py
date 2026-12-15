@@ -154,8 +154,8 @@ def test_no_current_fx_cohort_cannot_be_hidden_by_dxy(monkeypatch):
                 for i in range(180, -1, -1)], "fixture", None
 
     monkeypatch.setattr(tl, "fetch", fetch)
-    with pytest.raises(RuntimeError, match="G10 FX"):
-        tl.build(END, live=True)
+    out = tl.build(END, live=True)
+    assert "G10 FX" in out["late_cohorts"]
     assert calls.count("EURUSD") == 3 and calls.count("DXY") == 1
     assert tl.build(END)["errors"] == {"EURUSD": "OSError"}
 

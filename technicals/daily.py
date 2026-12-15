@@ -46,13 +46,11 @@ def retry_late(coverage, root, now, workers):
         missing, fresh = _late(coverage)
         retry = [r["asset"] for r in coverage if r["asset"] not in fresh
                  and (r["asset"] in missing or
-                      (pause == 15 and r["instrument_type"] in {"spot_fx", "index", "continuous_front_future"}))
-                 and not any(code in r.get("reason", "") for code in ("HTTP Error 403", "HTTP Error 401"))]
+                      (pause == 15 and r["instrument_type"] in {"spot_fx", "index", "continuous_front_future"}))]
         if pause is None or not retry or (not missing and SHARED.remaining() <= pause + 5):
-            if missing:
-                raise RuntimeError("No current observations in: " + ", ".join(sorted(set(missing.values())))
-                                   + ". Retaining previous release.")
-            return {"requested": attempts, "current": len(fresh)}
+            # Never abort the release for a late cohort: a shortened session or a forbidden provider cannot be
+            # cured by waiting, and each row still publishes its own last_bar_date and sessions_behind.
+            return {"requested": attempts, "current": len(fresh), "late_cohorts": sorted(set(missing.values()))}
         attempts.append(len(retry))
         SHARED.pause(pause)
         fixing_feed._current_us_curve.cache_clear()
@@ -104,6 +102,7 @@ def run(root, out, rates, now, workers=6):
         snapshot_utc=now.isoformat(),
         fresh=fresh,
         refetch_counts=retried["requested"],
+        late_cohorts=retried["late_cohorts"],
         treasury_par_spreads=par_spreads,
         fx_supplement=fx_supplement,
         stale=sum(r["status"] != "unavailable" for r in coverage) - fresh,

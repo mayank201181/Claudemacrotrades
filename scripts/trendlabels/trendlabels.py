@@ -663,6 +663,7 @@ def build(now_utc=None, *, bars_by_id=None, live=False):
         raise ValueError("Timezone required")
     now_utc = now_utc.astimezone(UTC).replace(microsecond=0)
     records, errors, accepted = {}, {}, {}
+    late = []
     _collect(ASSETS, now_utc, records, errors, accepted)
     if live:
         groups = {a["id"]: (a["cls"], a["src"] == "yahoo_fx") for a in ASSETS}
@@ -672,8 +673,9 @@ def build(now_utc=None, *, bars_by_id=None, live=False):
             pending = [a for a in ASSETS if a["id"] not in fresh and errors.get(a["id"]) != "source_blocked"
                        and (a["id"] in missing or (pause == 15 and a["src"].startswith("yahoo")))]
             if pause is None or not pending:
-                if missing:
-                    raise RuntimeError("No current observations in: " + ", ".join(sorted(set(missing.values()))))
+                # Publish anyway: a shortened session or a blocked source cannot be fixed by waiting,
+                # and every row already carries its own last_date and sessions_behind (stale rows are greyed).
+                late = sorted(set(missing.values()))
                 break
             time.sleep(pause)
             _collect(pending, now_utc, records, errors, accepted)
@@ -682,7 +684,7 @@ def build(now_utc=None, *, bars_by_id=None, live=False):
     rows = [records[a["id"]] for a in ASSETS if a["id"] in records]
     sgt = (now_utc + dt.timedelta(hours=8)).date()
     return dict(version=VERSION, spec=SPEC, run_date=sgt.isoformat(), generated_utc=now_utc.isoformat(),
-                n_assets=len(ASSETS), n_rows=len(rows), n_stale=sum(r["stale"] for r in rows), errors=errors,
+                n_assets=len(ASSETS), n_rows=len(rows), n_stale=sum(r["stale"] for r in rows), late_cohorts=late, errors=errors,
                 rows=rows, reversals=reversals(rows))
 
 
