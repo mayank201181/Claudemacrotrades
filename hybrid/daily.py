@@ -95,7 +95,9 @@ def build_summary(out,raw_meta,as_of,best,unusual,patterns,extension=None):
             brief[name]=[{k:r[k] for k in ev_keys} for r in evolution[name][:10]]
         if evolution.get('attention') is not None:
             from .attention import balanced
-            shortlist=monitor.load(out/"evolving"/"attention"/"1Y.json",{}).get('rows',[])
+            # Same default as the tab: vol indices against their own underlying are left out.
+            shortlist=[r for r in monitor.load(out/"evolving"/"attention"/"1Y.json",{}).get('rows',[])
+                       if 'vol' not in (r.get('ac'),r.get('bc'))]
             brief['attention']=[{k:r[k] for k in ('a','adir','b','bdir','tenor','cohort','signal','score','why','end')}
                                 for r in balanced(shortlist,10)]
         ranked=option_summary.get('top_abs',sorted((r for r in option_summary.get('eligible',option_summary['top'])
