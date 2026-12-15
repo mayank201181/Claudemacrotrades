@@ -10,7 +10,7 @@ from math import isfinite
 import re
 from zoneinfo import ZoneInfo
 
-from scripts.freshness import prior_close, symbol_calendar
+from scripts.freshness import is_session, prior_close, symbol_calendar
 
 PRIORITY = dict(primary_flip=0, short_flip=1, momentum_turn=2, new_high=3, new_low=3,
                 confluence=4, extension=5, breadth=6, divergence=7)
@@ -78,27 +78,38 @@ def _eligible(row, now):
     return True
 
 
-def _state_change(row, hist, last):
+def _previous(row, hist):
+    """A transition needs consecutive completed sessions on the instrument's clock."""
+    last = _day(row["last_bar_date"])
+    if len(hist) < 2 or _day(hist[-1].get("date")) != last:
+        return None
+    if row["cls"] == "ratio":
+        from .ratio_rows import SPECS
+        spec = SPECS.get(row["asset"])
+        if spec is None:
+            return None
+        market = spec.calendar  # e.g. HSI/SPX needs both Hong Kong and New York
+    elif row["cls"].endswith("_fx"):
+        market = "FX"
+    else:
+        try:
+            market = symbol_calendar(row.get("technical_id") or row["asset"], "technicals")
+        except ValueError:
+            return None
+    previous = prior_close(last, market, "daily")
+    if is_session(market, last) and _day(hist[-2].get("date")) == previous:
+        return previous
+    return None
+
+
+def _state_change(row, hist):
     """Match the TL1 against-trend turn, including its persistent +/-2 states."""
-    if len(hist) < 2 or _day(hist[-1]["date"]) != last:
-        return
     old, new = hist[-2:]
-    prev = _day(old["date"])
-    if not prev or prev >= last:
-        return
     # Refuse a mismatched private history, even when its final date matches.
     if (("primary" in row and row["primary"] != {-1: "Down", 0: "Flat", 1: "Up"}.get(new.get("primary")))
             or ("short" in row and row["short"] != {-1: "Trend down", 1: "Trend up"}.get(new.get("short")))
             or ("mom_state" in row and row["mom_state"] != new.get("mom"))):
         return
-    if row["cls"] != "ratio":
-        key = row.get("technical_id") or row["asset"]
-        try:
-            market = "FX" if row["cls"].endswith("_fx") else symbol_calendar(key, "technicals")
-        except ValueError:
-            return
-        if prev != prior_close(last, market, "daily"):
-            return
     for field, noun in (("primary", "Primary"), ("short", "Short")):
         a, b = old.get(field), new.get(field)
         if a in SIGN and b in SIGN and a != b:
@@ -109,18 +120,22 @@ def _state_change(row, hist, last):
         yield "momentum_turn", None, f"Momentum turned {SIGN[-short]} against short trend", 0
 
 
-def _asset_changes(row, history, now):
+def _asset_changes(row, history, now, previous):
     last = _day(row["last_bar_date"])
     if history and _day(history[-1].get("date")) != last:
         return
-    yield from _state_change(row, history, last)
+    # Today's observed 52w extreme does not require a change since yesterday.
     band = row.get("range52") or {}
     for side in ("high", "low"):
         if band.get("new_" + side) is True and band.get("days_" + side) == 0 and _pct(band.get("pct")):
             basis = "closing " if band.get("basis") == "close" else ""
             yield "new_" + side, None, f"New 52w {basis}{side}, close at {band['pct']:g}% of range", 0
+    if previous is None:
+        return
+    yield from _state_change(row, history)
     c = row.get("confluence") or {}
     if (c.get("matched") is True and _fresh(c, now, last, earlier=True)
+            and _day(c.get("prior_date")) == previous
             and (not row["cls"].endswith("_fx") or last == _fx_day(_clock(c["as_of"])))):
         n, d = c.get("net"), c.get("change_1")
         if (type(n) is int and type(d) is int and abs(n) <= 5 and abs(n-d) <= 5 and abs(d) >= 2):
@@ -146,12 +161,13 @@ def _asset_changes(row, history, now):
                 yield "divergence", h, f"{h} residual vs drivers {atr:+.2f} ATR (z {z:+.2f})", abs(z)
 
 
-def _breadth_changes(row):
+def _breadth_changes(row, previous):
     """No tail entry from a partial class or an unmatched denominator."""
     size = row.get("n_members")
     prev = _day(row.get("prior_date"))
     if (row.get("partial") is not False or type(size) is not int or size < 1 or row.get("n_fresh") != size
-            or not prev or prev >= _day(row["last_bar_date"])):
+            or not prev or prev >= _day(row["last_bar_date"]) or len(previous) < size
+            or any(day != prev for day in previous)):
         return
     for key, label in METRICS.items():
         m = row.get(key) or {}
@@ -175,6 +191,7 @@ def build_changes(doc, states):
             raise ValueError("Invalid change symbol")
         latest[cls] = max(latest.get(cls, date.min), _day(row["last_bar_date"]))
 
+    previous = {cls: [] for cls in latest}
     events = []
 
     def append(cls, asset, changes):
@@ -190,10 +207,13 @@ def build_changes(doc, states):
         # Do not recycle Friday's change as a Monday event when only one
         # member of the class was closed or only Asia has reported.
         if _day(row["last_bar_date"]) == latest[cls]:
-            append(cls, name, _asset_changes(row, states.get(name, []), now))
+            history = states.get(name, [])
+            prior = _previous(row, history)
+            previous[cls].append(prior)
+            append(cls, name, _asset_changes(row, history, now, prior))
     for cls, row in (doc.get("breadth") or {}).items():
         if cls in CLASS_NAMES and cls in latest and _fresh(row, now, latest[cls]):
-            append(cls, None, _breadth_changes(row))
+            append(cls, None, _breadth_changes(row, previous[cls]))
     events.sort(key=lambda pair: pair[0])
     return [dict(rank=i, **event) for i, (_, event) in enumerate(events, 1)]
 

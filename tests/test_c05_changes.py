@@ -2,6 +2,8 @@
 from copy import deepcopy
 from datetime import UTC, datetime, timedelta
 import json
+import sys
+from types import SimpleNamespace
 from zoneinfo import ZoneInfo
 
 import pytest
@@ -20,7 +22,7 @@ def timing(day=DAY):
 
 
 def sample():
-    confluence = dict(**timing(), matched=True, net=1, change_1=2, change_5=-1)
+    confluence = dict(**timing(), matched=True, net=1, change_1=2, change_5=-1, prior_date=PREV.isoformat())
     confluence["as_of"] = (NOW - timedelta(minutes=5)).isoformat()
     div = dict(**timing(), status="ok", flag=True, **{
         "1d": dict(flag=True, z=2.8, residual_atr=1.21), "5d": dict(flag=False, z=1.11, residual_atr=.55)})
@@ -225,3 +227,57 @@ def test_inconsistent_labels_intraday_fx_and_forward_fit_are_excluded():
     events[0]["sessions_behind"] = 1
     with pytest.raises(ValueError):
         changes_text(events)
+
+
+def test_missing_session_suppresses_transitions_but_keeps_observed_52w_extreme():
+    doc, states = sample()
+    earlier = freshness.prior_close(PREV, "FX", "daily")
+    states["EURUSD"][0]["date"] = earlier
+    doc["breadth"]["g10_fx"]["prior_date"] = earlier.isoformat()
+    assert [e["kind"] for e in build_changes(doc, states)] == ["new_high"]
+    states["EURUSD"][0]["date"] = PREV
+    assert not select(doc, states, "breadth")
+    assert select(doc, states, "primary_flip")
+    for day in (None, earlier.isoformat(), DAY.isoformat()):
+        doc["rows"][0]["confluence"]["prior_date"] = day
+        assert not select(doc, states, "confluence")
+
+
+def test_ratio_joint_holiday_and_missing_joint_session(monkeypatch):
+    # The E4 dependency is supplied by the integrated job. This fixture uses
+    # real joint sessions so this item can also be tested in isolation.
+    market = "XNYS+XHKG"
+    fixture = SimpleNamespace(SPECS={"HSI_SPX": SimpleNamespace(calendar=market)})
+    monkeypatch.setitem(sys.modules, "scripts.trendlabels.ratio_rows", fixture)
+    doc, states = sample()
+    hist = states.pop("EURUSD")
+    states["HSI_SPX"] = hist
+    today = DAY
+    for j in range(366):
+        today = DAY - timedelta(days=j)
+        if not freshness.is_session(market, today):
+            continue
+        prev = freshness.prior_close(today, market, "daily")
+        if prev != freshness.prior_close(today, "XNYS", "daily"):
+            break
+    else:
+        pytest.fail("Expected a Hong Kong closure on a US cash session")
+    hist[0]["date"], hist[1]["date"] = prev, today
+    r = doc["rows"][0]
+    r.update(asset="HSI_SPX", cls="ratio", last_bar_date=today.isoformat())
+    doc["as_of"] = r["as_of"] = (NOW - timedelta(days=j)).isoformat()
+    assert select(doc, states, "primary_flip") and select(doc, states, "extension")
+    hist[0]["date"] = freshness.prior_close(prev, market, "daily")
+    assert [e["kind"] for e in build_changes(doc, states)] == ["new_high"]
+
+
+def test_rounded_display_boundary_is_not_a_tail_entry():
+    doc, states = sample()
+    row = doc["rows"][0]
+    # Nearest possible midrank just above p5 that would print as 5.00.
+    p = next(50*k/n for n in range(252, 1261) for k in [n//10+1] if round(50*k/n, 2) == 5)
+    row["extension"]["100"]["pct"] = round(p, 4)
+    row["extension"]["20"]["pct"] = round(100-p, 4)
+    doc["breadth"]["g10_fx"]["primary_up"]["pct5y"] = round(100-p, 4)
+    assert not select(doc, states, "extension")
+    assert not select(doc, states, "breadth")

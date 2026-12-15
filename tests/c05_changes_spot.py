@@ -28,26 +28,33 @@ def crossed(prior, now):
     return bool(bucket(now) and bucket(prior) is not None and bucket(prior) != bucket(now))
 
 
-def expected(rows, state, frames, classes):
+def consecutive(row, state):
+    name = row["asset"]
+    old, cur = state[name][-2:]
+    calendar = "FX" if row["cls"] in metrics.FX else metrics.calendar_for(name)
+    return (freshness.is_session(calendar, cur["date"])
+            and old["date"] == freshness.prior_close(cur["date"], calendar, "daily"))
+
+
+def expected(rows, state, frames):
     events = set()
     for row in rows:
         name = row["asset"]
         f = frames[name]
-        day = f.index[-1].date()
         old, cur = state[name][-2:]
-        cal = "FX" if classes[name] in metrics.FX else metrics.calendar_for(name)
-        if old["date"] == freshness.prior_close(day, cal, "daily"):
-            for key in ("primary", "short"):
-                if old[key] and old[key] == -cur[key]:
-                    events.add((name, key+"_flip", None))
-            if old["mom"] != cur["mom"] and cur["mom"] * cur["short"] == -2:
-                events.add((name, "momentum_turn", None))
         window = f.loc[f.index[-1] - pd.Timedelta(weeks=52):]
         closing = window[["high", "low"]].isna().any().any()
         for field, fn in (("high", max), ("low", min)):
             x = window["close" if closing else field]
             if fn(x.iloc[:-1]) != fn(x):
                 events.add((name, "new_"+field, None))
+        if not consecutive(row, state):
+            continue
+        for key in ("primary", "short"):
+            if old[key] and old[key] == -cur[key]:
+                events.add((name, key+"_flip", None))
+        if old["mom"] != cur["mom"] and cur["mom"] * cur["short"] == -2:
+            events.add((name, "momentum_turn", None))
         for length, value in row["extension"].items():
             if crossed(value["prior_pct"], value["pct"]):
                 events.add((name, "extension", length))
@@ -101,10 +108,15 @@ def run(cache, snapshots, count):
                                              prior_pct=metrics.rank(ext.iloc[:-1])[0])
             if name in ("EURUSD", "SPX"):
                 c = comparisons.study_comparison(frame, "D")
-                row["confluence"] = dict(**clock, matched=True, net=c["net"], change_1=c["change_1"])
+                row["confluence"] = dict(**clock, matched=True, net=c["net"], change_1=c["change_1"],
+                                         prior_date=c["prior_date"])
             rows.append(row)
-        want = expected(rows, states, frames, groups)
+        want = expected(rows, states, frames)
         for cls, aggregate in b.items():
+            cohort = [r for r in rows if r["cls"] == cls]
+            if any(not consecutive(r, states)
+                   or states[r["asset"]][-2]["date"].isoformat() != aggregate["prior_date"] for r in cohort):
+                continue
             for key in ("primary_up", "short_up", "turned_week"):
                 m = aggregate[key]
                 if (not aggregate["partial"] and not m["prior_partial"] and m["n"] == aggregate["n_members"]
