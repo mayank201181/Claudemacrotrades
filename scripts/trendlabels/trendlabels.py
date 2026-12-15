@@ -36,6 +36,7 @@ last-bar date and how many completed sessions it is behind; anything behind is g
 import argparse
 import csv
 import datetime as dt
+from http.client import HTTPException
 import io
 import json
 import math
@@ -202,11 +203,12 @@ def http(url, timeout=40, tries=3):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
                 return r.read()
-        except Exception as e:  # network or HTTP error: retry with backoff
+        except (OSError, HTTPException) as e:  # network or HTTP error
             if isinstance(e, urllib.error.HTTPError) and e.code in (401, 403):
                 raise RuntimeError("source_blocked") from None
             err = e
-            time.sleep(2 * 2 ** i)
+            if i + 1 < tries:
+                time.sleep(2 * 2 ** i)
     raise RuntimeError(f"{url.split('/')[2]}: {err}")
 
 
@@ -412,9 +414,10 @@ def mof(now_utc=None):
     for url in (f"{base}/historical/jgbcme_all.csv", f"{base}/jgbcme.csv"):
         try:
             raw = http(url)
-        except Exception:
-            if url.endswith("jgbcme.csv"):
+        except (OSError, RuntimeError) as exc:
+            if url.endswith("jgbcme.csv") or str(exc) == "source_blocked":
                 raise
+            print("::warning::MOF history unavailable. Trying the current publication only.", file=sys.stderr)
             continue
         try:
             txt = raw.decode("utf-8")
@@ -427,8 +430,12 @@ def mof(now_utc=None):
             try:
                 y_, m_, d_ = map(int, r[0].strip().replace("-", "/").split("/"))
                 d = dt.date(y_, m_, d_)
-            except Exception:
-                continue  # era-dated history rows (pre-2019) and notes: not needed for a 4-year window
+            except (ValueError, IndexError):
+                # Era-dated pre-2019 observations and footnotes are outside
+                # the history. Never silently drop a malformed modern date.
+                if r and r[0].strip()[:4].isdigit():
+                    raise ValueError("Invalid MOF observation date") from None
+                continue
             v = (r[ci] if ci < len(r) else "").strip()
             if v not in ("", "-"):
                 bars[d] = float(v)
