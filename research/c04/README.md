@@ -1,40 +1,41 @@
-# C04 · Historical analog atlas
+# Historical analogs · C04
 
-Start with [the daily atlas](phase1/analogs_now.md), [six markets on the same dates](phase1/basket_now.md) or [equities against sterling and the euro](phase1/divergence_now.md). For a different asset or window, download [the interactive atlas](phase1/atlas.html) and open the file locally. It works offline.
+Start with [the risk scenarios and what would change the reading](phase5/synthesis.md). [The study](study.md) gives the main conclusions, prior research and missing histories. [The definitions](definitions.md) explain how an episode qualifies.
 
-For every daily length from five sessions to three years, use the [expanded universe and chart books](phase1/wide/analogs_now.md). The [window lookup](code/read_windows.py) reads the compact selections locally.
+**Reading the charts.** The dark line stops at the match point. Coloured lines show earlier paths and what happened next. The legend identifies the first and last dates of each lookback. A match can be distant, and several lenses can lead to the same episode. Counts describe these particular histories. They do not estimate probabilities or test a strategy.
 
-The [long-history release](phase2/history.md) adds the Shiller, Dow, BoE, NBER and gold comparisons. The [annual JST book](phase2/jst_world.md) uses separate total-return and rate conventions. The [macro comparisons](phase3/macro_state.md) overlay the state variables as well as subsequent market paths. The [event clock book](phase4/event_time.md) includes the interrupted presidency.
+|Question|Start here|Explore the data|
+|---|---|---|
+|Which market charts looked like this?|[Asset pages](phase1/analogs_now.md) · [Basket](phase1/basket_now.md) · [Overnight divergence](phase1/divergence_now.md)|[Interactive core atlas](phase1/atlas.html) · [Every length](phase1/wide/analogs_now.md) · [Outcomes](phase1/analogs_now.csv) · [Dispersion](phase1/analogs_spread.csv)|
+|What changes over centuries?|[Long histories](phase2/history.md) · [JST annual comparisons](phase2/jst_world.md)|[All windows](phase2/history_paths.html) · [Sources and frequencies](phase2/history_coverage.csv)|
+|Which economies looked similar?|[Monthly comparisons](phase3/macro_state.md) · [What differs](phase3/macro_contrast.md)|[Economic inputs](phase3/macro_signatures.html) · [Market outcomes](phase3/macro_paths.html)|
+|How far into the investment cycle?|[Issuers](phase4/capex_comparison.md) · [Market stages](phase4/boom_paths.md) · [Spending](phase4/ai_spend.md)|[Dated investment evidence](phase4/capex_charts.md) · [Policy and political events](phase4/event_time.md) · [Timing limits](phase4/event_cautions.md)|
+|What separated recoveries from deeper declines?|[First week](phase5/early.md) · [Desk indicators](phase5/desk_balance.md) · [Calendar effects](phase5/seasonal.md)|[Individual cases](phase5/case_paths.html) · [All daily references](phase5/daily_evidence.md) · [Monthly evidence](phase5/monthly_evidence.md) · [Other markets](phase5/companions.md)|
 
-Each overlay compares the path up to the black endpoint with earlier paths and shows what actually followed them. No similarity calculation uses the subsequent move. The five histories can be correlated, and the closest match can still be distant. No predictive performance or trade recommendation is implied.
+GitHub displays the Markdown and PNGs directly. For an interactive chart, download the HTML file and open it locally. The data are embedded. A fragment after `#` identifies a particular panel. The [window reader](code/read_windows.py) also extracts daily matches from the compact tables.
 
-- [Observation starts, latest closes and gaps](phase1/coverage.csv) · [Window availability](phase1/search_coverage.csv)
-- [Selection rules, units and column guide](phase1/method.md) · [Verification](phase1/checks.csv)
-- [All historical matches](phase1/analogs_now.csv) · [Medians, ranges and counts](phase1/analogs_spread.csv)
-- [Prior research](study.md) · [Alternative approaches](methods_catalogue.md) · [Source gaps and staged files](sources_wanted.md)
+[Coverage](coverage.csv) · [Requested files and blocked sources](sources_wanted.md) · [Checks](checks.csv) · [SHA-256 inventory](manifest.json) · [Other analog ideas](methods_catalogue.md)
 
-## Refresh
+## Weekly refresh
 
-Use Python 3.12 in the repository checkout. The package versions in [requirements.txt](requirements.txt) are the versions used for this release. The runner imports repository feed code and verifies the pinned C01 source dependencies by SHA-256. When a dependency is absent from the local Git object store, an online run requests it from its public commit. No account or key is needed.
+Use Python 3.12 from this repository checkout. Only derived outputs belong in the public tree. Use a new private working directory for a new cutoff. Keep it for replay. No login or key is needed.
 
 ```bash
 cd research/c04
 python -m pip install -r requirements.txt
 work=$(mktemp -d)
-python code/run_current.py --work "$work"
+python code/run_current.py --work "$work" --all --verify
+python code/release.py --root "$work/release"
 ```
 
-Add `--wide` for the broader daily scan. Its public files live in the `wide` subdirectory. It also reads the [public staging folder](sources_wanted.md) for optional historical inputs. The core release and the expanded tables carry separate manifests.
-
-Add `--verify-wide` to `--wide` to rerun the [independent ranking and outcome checks](phase1/wide_checks.csv). The [source flags](phase1/wide_flags.csv) identify the historical shape matches whose volatility scales include two isolated AU 5Y yield observations as printed in RBA F2. Those observations are outside the match paths and subsequent returns. The comparison keeps the official observations.
-
-The default starts at the current UTC second. An explicit `--as-of` can be a UTC date or an ISO timestamp. A date without a time uses the end of that UTC date, limited to the time the command runs. The last observation on each completed market clock is shown. This is a snapshot of the public sources at retrieval. Revisions, publication delays and vendor truncation can change the data available on another run.
-
-Use an empty work folder for every new cutoff. All raw responses, cleaned panels and working copies stay there. Override `--output` to keep the checked-in release unchanged. Preserve that work folder for exact replay. To rebuild from the same downloads, compare files and verify the historical search independently, run the following after a successful refresh.
+- The full build writes all five folders to `$work/release`. Use `--output` for another clean destination. The script checks the pinned C01 dependencies by digest and reads the public history branch. See the [input register](sources_wanted.md) for exact publisher files, staging names and restricted series. A required live input that cannot be retrieved or verified can stop the affected build. The market scan finishes before the additional economic exports are requested.
+- The default cutoff is the current UTC second. `--as-of` accepts an ISO timestamp or the end of a UTC date, capped at runtime. Market sessions, release dates, audited statements, desk publications and long historical averages have different clocks. A new download can revise the past. A date argument does not reconstruct the vintage available on that date.
+- A fresh run can use `--prior /path/to/older-work` for verified closed histories and the dated UK rate archive. It still requires the current economic exports. New corporate filings, milestones and political dates need verified additions to the evidence register. Market prices can advance independently.
+- For the daily scan alone, omit `--all --verify` and specify `--output "$work/daily"`. Add `--wide --verify-wide` for every daily tenor. Without an output argument the daily-only command renders into the checkout’s phase 1 folder.
+- On the original workspace `--render-only` reuses constructed panels. `--replay` rebuilds the panels from archived responses with the original clock. Neither obtains new prices. To check a second build, run the commands below after a verified full build. The final command without a work argument checks published hashes only.
 
 ```bash
-python code/run_current.py --work "$work" --replay --build-name twin --output "$work/second"
-python code/audit_atlas.py "$work/core" phase1 --twin "$work/second"
+python code/run_current.py --work "$work" --all --verify --replay --output "$work/second"
+python code/release.py --work "$work" --root "$work/release" --twin "$work/second"
+python code/release.py --root "$work/release"
 ```
-
-The audit checks distances with an independent forward-time recursion. It verifies episode selection, spacing, separation, dates, moves and excursions. It never treats any observation as a live trade. The [release manifest](phase1/manifest.json) hashes the rendered files before the independent audit, which writes the separate checks table.

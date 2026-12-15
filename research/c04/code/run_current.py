@@ -240,6 +240,8 @@ def main():
         refresh_phases.publish(work,root,cutoff,not (a.replay or a.render_only))
         if a.verify:
             refresh_phases.verify(work,root,cutoff)
+        import release
+        release.finish(work,root,cutoff,a.verify)
         print('Read',root/'phase5/synthesis.md')
 
 

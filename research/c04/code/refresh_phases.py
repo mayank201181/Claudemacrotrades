@@ -122,6 +122,9 @@ def publish(work,root,cutoff,fetch=False):
     crosscheck(work,root,cutoff)
     import synthesis
     synthesis.build(work,root/'phase5',cutoff)
+    import source_limits,release
+    source_limits.build(work,root,cutoff)
+    release.overview(work,root,cutoff)
 
 
 def verify(work,root,cutoff):

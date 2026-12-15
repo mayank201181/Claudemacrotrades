@@ -1,0 +1,5 @@
+check,status,detail
+Policy change dates,PASS,128 starts verified against policy-rate changes.
+Event outcomes,PASS,"6,367 windows and native returns across 29 series."
+Event plots,PASS,"1,684 pages reconciled to full event dates."
+Event replay,PASS,"Independent offline rebuild from public receipts, including PNG and HTML bytes."

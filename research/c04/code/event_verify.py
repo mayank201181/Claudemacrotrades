@@ -10,6 +10,7 @@ import re
 
 import numpy as np
 import pandas as pd
+import event_figures
 import event_policy
 import event_time
 
@@ -83,21 +84,45 @@ def charts(frame,target):
     mapped = links.set_index(["chart_id","slot"]).to_dict("index")
     for view in payload["views"]:
         assert 1<=len(view["past"])<=5
+        now = view["current"]
+        age = (pd.Timestamp(now["match"])-pd.Timestamp(now["anchor"])).days
         for i,path in enumerate([view["current"]]+view["past"]):
             days,moves = payload["traces"][path["key"]]
             assert len(days)==len(moves) and days[0]>0 and moves[0]==0
             assert 0<=path["i"]<=path["j"]<len(days)
+            match = path["i"]
+            assert days[match]==(pd.Timestamp(path["match"])-pd.Timestamp(path["anchor"])).days
+            if view["immediate"]:
+                assert match==0 and path["match"]==path["start"]
+            # Recover the original levels up to an arbitrary scale, then
+            # calculate the exact change measured from the comparison close.
+            n = path["j"]+1
+            xx,yy = event_figures.coordinates(payload,view,path)
+            raw_x,raw_y = event_figures.coordinates(payload,view,path,matched=False)
+            np.testing.assert_allclose(raw_x*payload["month_days"],days[:n],rtol=0,atol=1e-9)
+            assert np.array_equal(raw_y,moves[:n])
+            assert xx[match]==age/payload["month_days"] and yy[match]==0
+            np.testing.assert_allclose(xx-xx[match],raw_x-raw_x[match],rtol=0,atol=1e-9)
+            if view["unit"]=="%":
+                level = 1+raw_y/100
+                expected = 100*(level/level[match]-1)
+            else:
+                expected = raw_y-raw_y[match]
+            np.testing.assert_allclose(yy,expected,rtol=0,atol=1e-9)
             if i:
                 m = mapped[(view["id"],i)]
                 assert (path["anchor"],path["start"],path["match"],path["last"])==(
                     m["anchor_date"],m["start_date"],m["end_date"],m["through_60"])
                 assert path["j"]-path["i"]==60
                 assert pd.Timestamp(path["last"])==pd.Timestamp(path["anchor"])+pd.Timedelta(days=days[path["j"]])
+                # Paths and cells are rounded separately for the HTML payload.
+                np.testing.assert_allclose(yy[match+np.asarray(event_time.HORIZONS)],path["moves"],
+                                           rtol=0,atol=1e-4)
             else:
                 assert path["j"]-path["i"]<=60
     md = (target/"event_time.md").read_text()
     assert set(re.findall(r"event_paths.html#([^)]+)",md)).issubset(set(frame.chart_id))
-    print("All chart IDs, comparison dates and continuations verified",len(payload["views"]),"pages")
+    print("All chart IDs, dates, matched and elapsed paths verified",len(payload["views"]),"pages")
 
 
 def audit(panels,target,cutoff):

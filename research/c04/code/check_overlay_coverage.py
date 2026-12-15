@@ -53,8 +53,9 @@ def same(a, b, tolerance=1e-5):
 
 
 class Audit:
-    def __init__(self, root):
+    def __init__(self, root, pending_metadata=False):
         self.root = root.resolve()
+        self.pending_metadata = pending_metadata
         self.count, self.bad, self.examples = Counter(), Counter(), defaultdict(list)
         self.refs, self.books, self.ledger = {}, {}, {}
         self.outputs = Counter()
@@ -312,6 +313,7 @@ class Audit:
             "phase4/boom_stage_map.csv": "boom_stage",
             "phase5/seasonal_charts.csv": "seasonal",
             "phase5/scenario_charts.csv": "scenarios",
+            "phase5/case_charts.csv": "case_paths",
             "phase5/companions_charts.csv": "companions",
             "phase5/diagnostic_charts.csv": "diagnostic_paths",
         }
@@ -502,6 +504,9 @@ class Audit:
             return True
         dest = (path.parent / unquote(uri.path)).resolve()
         frag = unquote(uri.fragment)
+        # Two final metadata files depend on the output of this audit.
+        if self.pending_metadata and not frag and dest in (self.root/"checks.csv", self.root/"manifest.json"):
+            return True
         if not dest.exists():
             return False
         if not frag or dest.suffix not in (".md",".html"):

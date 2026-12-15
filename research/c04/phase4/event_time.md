@@ -8,9 +8,7 @@ Through the US equity close on 2026-12-14. Two clocks can point to the same date
 
 [Download all overlays](event_paths.html) · [Chart map](event_chart_map.csv) · [Selected charts](#selected-overlays)
 
-Open the downloaded HTML file locally. Choose the clock, alignment, market and page. The chart map gives each comparison a page and slot. All overlays start at event time zero. The first full close after the event sets the baseline. The dots mark the comparison dates and the dashed lines trace the following sessions. The display converts calendar days to months using 365.2425 / 12. The actual dates govern alignment.
-
-## Where each clock starts
+Open the downloaded HTML file locally. Choose the clock, alignment, market and page. The chart map gives each comparison a page and slot. **Matched close** sets each move to zero at its comparison close and shifts each path by the difference in elapsed calendar days. The dots coincide at the current event’s age. Dashed lines show subsequent closes. **Zoom forward** isolates the continuation. **Event time** keeps original day counts and measures change from the first full close after each event. The immediate panel uses that first close as its comparison and reports the actual observed end date. One month equals 365.2425 / 12 days. All legend dates and tabulated moves are unchanged.\n\n## Where each clock starts
 
 Dates are effective dates. Ages use calendar days. A cut clock keeps running when the bank starts hiking. A dash means the current uninterrupted policy record contains no qualifying move of that kind.
 

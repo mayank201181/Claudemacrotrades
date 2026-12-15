@@ -51,7 +51,7 @@ Documented marker comparison,PASS,"Marker rank by path distance, 1 closest. UK_R
 Same selected month,PASS,Checked 75
 Missing stage windows,PASS,Checked 216
 Stage market coverage,PASS,"75 synchronized comparisons, 2 with abbreviated leads."
-Report file targets,PASS,Checked 135
+Report file targets,PASS,Checked 136
 Reported tables,PASS,Checked 112
 Report coverage,PASS,Checked 1
 Reported equity counts,PASS,One-year counts and medians across 7 distinct equity clocks.

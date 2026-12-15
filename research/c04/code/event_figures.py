@@ -93,7 +93,28 @@ def chart_data(history,series,summary):
     return dict(traces=pool,views=views,colors=list(COLORS),month_days=MONTH_DAYS),pd.DataFrame(links)
 
 
-def _preview(model,view,path):
+def coordinates(model, view, trace, matched=True):
+    """Only the display changes. Keep all dates, moves and the trace store intact."""
+    days, values = model["traces"][trace["key"]]
+    i, stop = trace["i"], trace["j"] + 1
+    t = np.asarray(days[:stop], dtype=int)
+    v = np.asarray(values[:stop], dtype=float)
+    if matched:
+        now = view["current"]
+        age = model["traces"][now["key"]][0][now["i"]]
+        t = t - t[i] + age
+        # The stored series contains changes since the first observed close.
+        # Percentage paths require a new denominator at the comparison close.
+        if view["unit"] == "%":
+            if v[i] <= -100:
+                raise ValueError("Nonpositive level at match " + trace["key"])
+            v = 100 * (v - v[i]) / (100 + v[i])
+        else:
+            v = v - v[i]
+    return t / model["month_days"], v
+
+
+def _preview(model, view, path):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -108,37 +129,43 @@ def _preview(model,view,path):
         tag = "   ·   Narrative only" if view["disjoint"]<5 else ""
         fig.text(.06,.914,view["basis"]+"   ·   page "+str(view["part"])+" of "+str(view["pages"])+tag,
                  fontsize=11.5,color="#37536e")
-        fig.text(.06,.875,"Change from the first observed close ("+view["unit"]+")",fontsize=10,color="#37536e")
         paths = [view["current"]]+view["past"]
-        for k,trace in reversed(list(enumerate(paths))):
-            days,values = model["traces"][trace["key"]]
-            i,j = trace["i"],trace["j"]
-            x = np.array(days[:j+1])/MONTH_DAYS
-            y = np.array(values[:j+1])
-            if k==0:
-                ax.axvline(x[i],color="#7b899a",lw=1.2,dashes=(3,3))
+        projected = [coordinates(model,view,r) for r in paths]
+        age = projected[0][0][paths[0]["i"]]
+        what = "first full close" if view["immediate"] else "matched close"
+        fig.text(.06,.875,f"Change from each {what} ({view['unit']})   ·   Aligned at {age:.2f} months",
+                 fontsize=10,color="#37536e")
+        # The first quote can shift a few days left of zero. Preserve it.
+        left = min(0., min(x[0] for x,y in projected))
+        right = max(x[-1] for x,y in projected)
+        ax.set_xlim(left, right + .015 * (right - left))
+        ax.axvspan(age,right,facecolor="#eaf3f7",zorder=0)
+        ax.axvline(age,color="#4d657b",lw=1.1,dashes=(3,3))
+        ax.axhline(0,color="#8696a6",linewidth=.8)
+        for k in range(len(paths)-1,-1,-1):
+            i = paths[k]["i"]
+            x,y = projected[k]
+            assert x[i]==age and y[i]==0
             ax.plot(x[:i+1],y[:i+1],lw=2.6 if k==0 else 1.6,color=COLORS[k])
             ax.plot(x[i:],y[i:],lw=2.2 if k==0 else 1.5,color=COLORS[k],dashes=(4,2))
-            ax.scatter([x[i]],[y[i]],s=29,color=COLORS[k],edgecolor="white",zorder=6)
-        ax.axhline(0,color="#8696a6",linewidth=.7)
+        ax.scatter([age],[0],s=40,color=COLORS[0],edgecolor="white",zorder=6)
         ax.xaxis.set_major_locator(MaxNLocator(nbins=6,min_n_ticks=3))
         ax.yaxis.set_major_locator(MaxNLocator(nbins=6))
-        ax.set_xlim(left=0)
-        ax.set_xlabel("Months since event")
+        ax.set_xlabel("Months since the current event")
         ax.spines[["top","right"]].set_visible(False)
         ax.grid(axis="y",color="#dae3ec",linewidth=.6)
         ax.set_axisbelow(True)
-        for x,label in ((.06,"Event date"),(.278,"Observed start → match"),(.78,"Through")):
+        for x,label in ((.06,"Event date"),(.278,"First close → match"),(.78,"Through")):
             fig.text(x,.432,label,fontsize=10.5,weight="bold")
         for k,row in enumerate(paths):
             z=.397-k*.053
             fig.text(.06,z,row["anchor"],color=COLORS[k],fontsize=10,weight="bold")
             fig.text(.278,z,row["start"]+" → "+row["match"],color=COLORS[k],fontsize=10)
             fig.text(.78,z,row["last"],color=COLORS[k],fontsize=10)
-        fig.text(.06,.087,"Navy shows the current period. Dots mark the comparison closes.",fontsize=9.8)
-        fig.text(.06,.062,"Dashed paths extend for 60 observed sessions. No dates are filled.",fontsize=9.8)
+        fig.text(.06,.087,"Navy shows the current period. The dot aligns all comparison closes.",fontsize=9.6)
+        fig.text(.06,.062,"Dashes show later closes. Dates above are actual observation dates.",fontsize=9.6)
         note = ("Railway-inclusive Dow predecessor. Saturday sessions included." if view["asset"]=="USH_DOW_D"
-                else "The x-axis starts on the event date. One month equals 365.2425 / 12 days.")
+                else "Select Event time in the offline file for unshifted calendar ages.")
         fig.text(.06,.035,note,fontsize=9.4,color="#37536e")
         fig.savefig(path,dpi=156,metadata={"Software":"C04"})
         plt.close(fig)
@@ -177,7 +204,36 @@ td:first-child,th:first-child{text-align:left}
 #caveat{background:#fbf1dc;border-radius:5px;padding:5px 8px;color:#674609}
 #legend button{padding:0 4px;min-height:30px;color:inherit;border:0}
 #legend button[aria-pressed="false"]{text-decoration:line-through;opacity:.55}
-@media(max-width:480px){td,th{padding:7px 2px}#legend td:nth-child(2){white-space:normal}#legend td:nth-child(2) span{display:block}}
+.grid label{min-width:0}
+.modes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin:14px 0 8px}
+.modes button{font-size:14px;padding:7px 4px;line-height:1.15}
+.modes button[aria-pressed=true]{background:#123751;border-color:#123751;color:white}
+.modes #zoom{border-color:#127369;color:#006e63}
+.modes #zoom[aria-pressed=true]{background:#006e63;color:white}
+.modes #zoom:disabled{background:#f3f6f8;color:#708598;border-color:#c3d0db}
+#unit{font-size:16px;margin:10px 0 0}
+#detail{font-size:13px;color:#37536e;margin:5px 0 7px}
+#legend th{white-space:normal;vertical-align:middle}
+#legend tr[data-current=true]{background:#f1f7fa;font-weight:600}
+#legend button{padding:4px 2px;min-height:36px;background:transparent}
+#legend .shift{display:block;font-size:11px;color:#5a6974;font-weight:400}
+#legend td:first-child{width:25%}
+#legend td:last-child{width:24%}
+#legend td:nth-child(2) span{white-space:nowrap}
+#legend .match{font-weight:650}
+#plot{overflow:hidden}
+@media(max-width:480px){
+ td,th{padding:6px 2px}
+ #legend td:nth-child(2){white-space:normal}
+ #legend td:nth-child(2) span{display:block}
+ #legend td:first-child{width:31%}
+ #legend td:last-child{width:29%}
+ #legend td{font-size:13px}
+ .modes button{font-size:12.5px}
+ #moves td{font-size:11.5px}
+ #unit{font-size:15px}
+}
+@media(max-width:355px){#legend td{font-size:12px}#moves td{font-size:10.4px}.modes button{font-size:11.5px}}
 </style></head><body>
 <main>
 <div class="head">C04 · EVENT CLOCKS</div><h1 id="title">Historical overlays</h1>
@@ -188,16 +244,23 @@ td:first-child,th:first-child{text-align:left}
 <label>Market<select id="asset"></select></label>
 <div id="page"><button id="back" aria-label="Previous page">←</button><span id="part"></span><button id="next" aria-label="Next page">→</button></div>
 </div>
+<div class="modes" aria-label="Display controls">
+<button id="matched" aria-pressed="true">Matched close</button>
+<button id="elapsed" aria-pressed="false">Event time</button>
+<button id="zoom" aria-pressed="false">Zoom forward</button>
+</div>
 <h2 id="unit"></h2>
-<svg id="plot" viewBox="0 0 540 352" role="img" aria-label="Observed market paths from the event, with follow-through"></svg>
-<p id="detail"></p>
+<p id="detail" aria-live="polite"></p>
+<svg id="plot" viewBox="0 0 540 352" role="img" aria-label="Observed market paths with historical continuations"></svg>
 <p id="caveat" hidden></p>
-<div class="scroll"><table id="legend"><thead><tr><th>Event</th><th>Start → match</th><th>Through</th></tr></thead><tbody></tbody></table></div>
-<p class="sub">Navy marks the current period. Dots mark comparison closes. Dashed lines show later observations. Tap an event date to toggle its path.</p>
-<h2>Changes after each historical match</h2>
-<div class="scroll"><table id="moves"><thead><tr><th>Match</th><th>+5</th><th>+10</th><th>+20</th><th>+30</th><th>+60</th></tr></thead><tbody></tbody></table></div>
+<div class="scroll"><table id="legend"><thead><tr><th>Event</th><th id="firstLabel">First close → match</th><th>Through</th></tr></thead><tbody></tbody></table></div>
+<p class="sub">Navy marks the reference period. Dots mark comparison closes. Dashes trace later observations. Tap an event date to hide or restore its path.</p>
+<h2 id="movesTitle">Changes after each historical match</h2>
+<div class="scroll"><table id="moves"><thead><tr><th id="moveLabel">Match</th><th>+5</th><th>+10</th><th>+20</th><th>+30</th><th>+60</th></tr></thead><tbody></tbody></table></div>
 <p class="sub" id="units"></p>
-<p class="sub">The axis starts at the actual event. Days are divided by 365.2425 / 12 for the display. Paths begin at the first observed close after the event. Only observed sessions enter. A holiday may move a dot a few days before the nominal age.</p>
+<p class="sub"><b>Matched close</b> sets every change to zero at its own comparison close and shifts the path by the difference in calendar days so those closes coincide. The horizontal axis uses the current event’s clock. An early point can shift just before month zero.</p>
+<p class="sub"><b>Event time</b> keeps the original day count since each event. Changes start at the first observed close after that event. Holidays and calendar alignment can leave dots at slightly different ages.</p>
+<p class="sub">One display month equals 365.2425 / 12 days. The dates in the legend and observations in the table stay fixed in both views.</p>
 <p class="sub">All panels are in this file and work offline. Each page holds at most five historical matches, newest first. Nearby windows can overlap. Counts are descriptive.</p>
 <noscript>Enable JavaScript to switch charts in this offline viewer.</noscript>
 </main>
@@ -225,7 +288,122 @@ function selection(){
  go(set.find(v=>v.asset===el("asset").value)||set.find(v=>v.asset==="SPX")||set[0]);
 }
 function step(delta){go(views.find(q=>q.group===current.group&&q.part===current.part+delta))}
+let matched=true,zoomed=false;
+const hidden=new Set();
+function coordinates(v,r,align){
+ const [days,moves]=model.traces[r.key];
+ const shift=align?model.traces[v.current.key][0][v.current.i]-days[r.i]:0;
+ const base=align?moves[r.i]:0;
+ // Each stored percent is from a positive first close. Rebase the
+ // denominator to the observed match. Rate changes remain in bp.
+ if(align && v.unit==="%" && base<=-100)throw new Error("Nonpositive match");
+ const factor=align && v.unit==="%"?100/(100+base):1;
+ const x=[],y=[];
+ for(let i=0;i<=r.j;i++){
+  x.push((days[i]+shift)/model.month_days);
+  y.push((moves[i]-base)*factor);
+ }
+ return {x,y,shift}
+}
+function ticks(lo,hi,count){
+ const raw=(hi-lo)/count, scale=10**Math.floor(Math.log10(raw));
+ const step=[1,2,2.5,5,10].find(n=>n*scale>=raw)*scale;
+ const vals=[];
+ for(let i=Math.ceil(lo/step-1e-9);i*step<=hi+1e-9;i++)vals.push(Number((i*step).toFixed(6)));
+ return vals
+}
+function draw(){
+ const v=current,forward=zoomed&&!v.immediate;
+ const rows=[v.current,...v.past], curves=rows.map(r=>coordinates(v,r,matched));
+ const age=curves[0].x[rows[0].i], ageTag=age.toFixed(2)+" months";
+ const first=v.immediate?"first post-event close":"matched close";
+ el("matched").textContent=v.immediate?"First closes":"Matched close";
+ el("matched").setAttribute("aria-pressed",String(matched));
+ el("elapsed").setAttribute("aria-pressed",String(!matched));
+ el("zoom").setAttribute("aria-pressed",String(forward));
+ el("zoom").disabled=v.immediate;
+ el("zoom").textContent=forward?"Full path":"Zoom forward";
+ el("unit").textContent="Change from "+(matched?first:"first post-event close")+" ("+v.unit+")";
+ el("units").textContent=(v.unit==="bp"?"Values are yield changes in bp.":"Values are percentage changes in the quoted asset.")+" Horizons count observed sessions after each "+first+".";
+ el("firstLabel").textContent=v.immediate?"First full close":"First close → match";
+ el("moveLabel").textContent=v.immediate?"First close":"Match";
+ el("movesTitle").textContent=v.immediate?"After each first post-event close":"Changes after each historical match";
+ el("detail").textContent=v.immediate?
+   "Immediate comparison. Reference "+v.current.start+" through "+v.current.last+" ("+(v.current.j-v.current.i)+" subsequent sessions). "+(matched?"First closes coincide.":"Actual calendar ages."):
+   (matched?"Each comparison close is zero at "+ageTag+" on the current clock.":"Actual event ages. The vertical line marks the reference close at "+ageTag+".")
+   +(forward?" Showing only the follow-through.":" Historical paths extend 60 sessions.");
+ let lo=forward?Infinity:0,hi=-Infinity,minY=0,maxY=0;
+ rows.forEach((r,k)=>{
+  const a=curves[k],start=forward?r.i:0;
+  lo=Math.min(lo,a.x[start]);hi=Math.max(hi,a.x[r.j]);
+  for(let t=start;t<=r.j;t++){minY=Math.min(minY,a.y[t]);maxY=Math.max(maxY,a.y[t])}
+ });
+ const pad=.09*(maxY-minY||1);minY-=pad;maxY+=pad;
+ const element=el("plot");
+ const W=Math.max(332,Math.min(770,Math.floor(element.clientWidth))),H=W<450?289:339;
+ const left=W<450?45:56,right=W-17,top=25,bottom=H-54;
+ element.setAttribute("viewBox","0 0 "+W+" "+H);
+ const x=t=>left+(right-left)*(t-lo)/(hi-lo),y=t=>top+(bottom-top)*(maxY-t)/(maxY-minY);
+ const axis=(a,b,c,d,color,dash="")=>'<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+color+'" stroke-dasharray="'+dash+'"/>';
+ const label=(a,b,t,anchor="middle",size=12)=>'<text x="'+a+'" y="'+b+'" text-anchor="'+anchor+'" font-size="'+size+'" fill="#37536e">'+t+'</text>';
+ const compare=x(age);
+ let svg="";
+ if(matched)svg+='<rect x="'+compare+'" y="'+top+'" width="'+Math.max(0,right-compare)+'" height="'+(bottom-top)+'" fill="#edf6fa"/>';
+ for(const t of ticks(minY,maxY,5)){
+  const value=String(t).replace("-","−");
+  svg+=axis(left,y(t),right,y(t),"#d4dfe8")+label(left-6,y(t)+4,value,"end",value.length>6?10:12);
+ }
+ svg+=axis(left,top,left,bottom,"#8296a9")+axis(left,y(0),right,y(0),"#8296a9");
+ for(const t of ticks(lo,hi,W<450?4:6))svg+=label(x(t),bottom+20,t);
+ svg+=label((left+right)/2,H-7,matched?"Months since the current event":"Months since each event","middle",13);
+ svg+=axis(compare,top,compare,bottom,"#4a637d","5 4");
+ svg+=label(Math.max(left+40,Math.min(right-42,compare)),15,v.immediate?"First close":(matched?"Match":"Reference"),"middle",12);
+ for(let k=rows.length-1;k>=0;k--){
+  const r=rows[k],a=curves[k];
+  const point=i=>x(a.x[i]).toFixed(2)+","+y(a.y[i]).toFixed(2);
+  const line=(start,end,dash)=>{
+   if(start>=end)return "";
+   let d="M"+point(start);
+   for(let i=start+1;i<=end;i++)d+=" L"+point(i);
+   return '<path fill="none" d="'+d+'" stroke="'+colors[k]+'" stroke-width="'+(k?1.8:2.8)+'" stroke-linejoin="round" stroke-dasharray="'+dash+'"/>';
+  };
+  svg+='<g id="trace'+k+'" data-shift="'+a.shift+'" style="display:'+(hidden.has(k)?"none":"inline")+'">'
+       +line(forward?r.i:0,r.i,"")+line(r.i,r.j,"5 3")
+       +'<circle cx="'+x(a.x[r.i])+'" cy="'+y(a.y[r.i])+'" r="4.2" stroke="white" stroke-width="1.3" fill="'+colors[k]+'"/></g>';
+ }
+ element.innerHTML=svg;
+ const body=el("legend").tBodies[0],moves=el("moves").tBodies[0];
+ body.replaceChildren();moves.replaceChildren();
+ for(let k=0;k<rows.length;k++){
+  const r=rows[k],tr=body.insertRow();
+  tr.style.color=colors[k];tr.dataset.current=String(!k);
+  const b=document.createElement("button");
+  b.textContent=r.anchor;
+  b.setAttribute("aria-pressed",String(!hidden.has(k)));
+  b.setAttribute("aria-label","Toggle "+(k?"historical":"reference")+" path from "+r.anchor);
+  b.onclick=()=>{
+   const z=el("trace"+k);
+   if(hidden.has(k))hidden.delete(k);else hidden.add(k);
+   z.style.display=hidden.has(k)?"none":"inline";
+   b.setAttribute("aria-pressed",String(!hidden.has(k)))
+  };
+  const tag=tr.insertCell();tag.append(b);
+  const delta=curves[k].shift;
+  if(delta){
+   const d=document.createElement("span");d.className="shift";
+   d.textContent=(delta>0?"+":"")+delta+"d shift";tag.append(d)
+  }
+  tr.insertCell().innerHTML=(v.immediate?"":"<span>"+r.start+" → </span>")+'<span class="match">'+r.match+"</span>";
+  tr.insertCell().textContent=r.last;
+  if(k){
+   const mr=moves.insertRow();mr.style.color=colors[k];
+   mr.insertCell().textContent=r.match;
+   for(const a of r.moves)mr.insertCell().textContent=(a>0?"+":"")+a.toFixed(v.unit==="bp"?1:2);
+  }
+ }
+}
 function render(v){
+ if(!current||v.id!==current.id)hidden.clear();
  current=v;
  choose("clock",clocks,v.clock);
  const same=views.filter(q=>q.clock===v.clock);
@@ -237,68 +415,15 @@ function render(v){
  el("next").disabled=v.part===v.pages;
  el("title").textContent=v.asset+" · "+v.clock;
  el("subtitle").textContent=v.basis+"  ·  "+v.n+" complete historical windows · "+v.disjoint+" nonoverlapping";
- el("unit").textContent="Change from the first observed close ("+v.unit+")";
- el("units").textContent=(v.unit==="bp"?"Values are yield changes in bp.":"Values are percentage changes in the quoted asset.")+" Horizons count observed sessions after the match.";
- el("detail").textContent=(v.immediate?
- "The comparison starts at each first complete close after the event. The current trace stops at its latest available close or session 60.":
- "The vertical line marks the current comparison close. Each historical path continues for 60 sessions after its own marked close.");
  let caveat=v.asset==="USH_DOW_D"?"One interrupted term. The Dow predecessor includes railways and Saturday sessions.":(["HYG","LQD"].includes(v.asset)?"ETF price only. Rates exposure is included and cash distributions are excluded.":"");
  if(v.disjoint<5)caveat+=" Narrative only. Fewer than five nonoverlapping prior windows.";
  el("caveat").textContent=caveat;el("caveat").hidden=!caveat;
- const rows=[v.current,...v.past];
- let maxX=0,minY=0,maxY=0;
- for(const r of rows){
-  const [x,y]=model.traces[r.key];
-  maxX=Math.max(maxX,x[r.j]/model.month_days);
-  for(let i=0;i<=r.j;i++){minY=Math.min(minY,y[i]);maxY=Math.max(maxY,y[i])}
- }
- const pad=.1*(maxY-minY||1); minY-=pad;maxY+=pad;
- const x=t=>67+460*t/maxX,y=t=>17+270*(maxY-t)/(maxY-minY);
- const axis=(a,b,c,d,color,dash="")=>'<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+color+'" stroke-dasharray="'+dash+'"/>';
- const label=(a,b,t,anchor="middle")=>'<text x="'+a+'" y="'+b+'" text-anchor="'+anchor+'" font-size="17" fill="#37536e">'+t+'</text>';
- let svg="";
- const stepY=(maxY-minY)/5,precision=stepY<.1?2:stepY<1?1:0;
- for(let n=0;n<=5;n++){
-  let t=minY+n*stepY;
-  svg+=axis(67,y(t),527,y(t),"#d4dfe8")+label(59,y(t)+6,t.toFixed(precision),"end");
- }
- svg+=axis(67,17,67,287,"#8296a9")+axis(67,y(0),527,y(0),"#8296a9");
- const interval=[.25,.5,1,2,3,4,6,12,18,24,36,48,60].find(z=>z>=maxX/6)||Math.ceil(maxX/5);
- for(let t=0;t<maxX*1.001;t+=interval){svg+=label(x(t),313,String(t))}
- svg+=label(297,343,"Months since event");
- const compare=x(model.traces[v.current.key][0][v.current.i]/model.month_days);
- svg+=axis(compare,17,compare,287,"#4a637d","5 4");
- for(let k=rows.length-1;k>=0;k--){
-  let r=rows[k], [dx,dy]=model.traces[r.key];
-  const point=i=>x(dx[i]/model.month_days).toFixed(2)+","+y(dy[i]).toFixed(2);
-  const line=(a,b,dash)=>{
-   let d="M"+point(a);
-   for(let i=a+1;i<=b;i++)d+=" L"+point(i);
-   return '<path fill="none" d="'+d+'" stroke="'+colors[k]+'" stroke-width="'+(k?2.05:3.2)+'" stroke-linejoin="round" stroke-dasharray="'+dash+'"/>';
-  };
-  svg+='<g id="trace'+k+'">'+line(0,r.i,"")+line(r.i,r.j,"5 3")
-       +'<circle cx="'+x(dx[r.i]/model.month_days)+'" cy="'+y(dy[r.i])+'" r="4.6" stroke="white" stroke-width="1.5" fill="'+colors[k]+'"/></g>';
- }
- el("plot").innerHTML=svg;
- const body=el("legend").tBodies[0],moves=el("moves").tBodies[0];
- body.replaceChildren();moves.replaceChildren();
- for(let k=0;k<rows.length;k++){
-  const r=rows[k],tr=body.insertRow();
-  tr.style.color=colors[k];
-  const b=document.createElement("button");
-  b.textContent=r.anchor;
-  b.setAttribute("aria-pressed","true");
-  b.onclick=()=>{const z=el("trace"+k);z.style.display=z.style.display==="none"?"":"none";b.setAttribute("aria-pressed",String(z.style.display!=="none"))};
-  tr.insertCell().append(b);
-  tr.insertCell().innerHTML="<span>"+r.start+" → </span>"+r.match;
-  tr.insertCell().textContent=r.last;
-  if(k){
-   const mr=moves.insertRow();mr.style.color=colors[k];
-   mr.insertCell().textContent=r.match;
-   for(const a of r.moves)mr.insertCell().textContent=(a>0?"+":"")+a.toFixed(v.unit==="bp"?1:2);
-  }
- }
+ draw();
 }
+el("matched").onclick=()=>{matched=true;draw()};
+el("elapsed").onclick=()=>{matched=false;draw()};
+el("zoom").onclick=()=>{zoomed=!zoomed;draw()};
+window.addEventListener("resize",()=>{if(current)draw()});
 for(const k of ["clock","basis","asset"])el(k).addEventListener("change",selection);
 el("back").onclick=()=>step(-1);el("next").onclick=()=>step(1);
 function fromURL(){render(views.find(v=>v.id===location.hash.slice(1))||views.find(v=>v.id===model.initial)||views[0])}
@@ -400,10 +525,13 @@ def finish(panels,target,events,banks,history,coverage,today,series,summarize):
                     "[Download all overlays](event_paths.html) · [Chart map](event_chart_map.csv) · "
                     "[Selected charts](#selected-overlays)\n\n"
                     "Open the downloaded HTML file locally. Choose the clock, alignment, market and page. "
-                    "The chart map gives each comparison a page and slot. All overlays start at event time zero. "
-                    "The first full close after the event sets the baseline. The dots mark the comparison dates "
-                    "and the dashed lines trace the following sessions. The display converts calendar days to "
-                    "months using 365.2425 / 12. The actual dates govern alignment.\n\n"
+                    "The chart map gives each comparison a page and slot. **Matched close** sets each move "
+                    "to zero at its comparison close and shifts each path by the difference in elapsed calendar "
+                    "days. The dots coincide at the current event’s age. Dashed lines show subsequent closes. "
+                    "**Zoom forward** isolates the continuation. **Event time** keeps original day counts and "
+                    "measures change from the first full close after each event. The immediate panel uses "
+                    "that first close as its comparison and reports the actual observed end date. "
+                    "One month equals 365.2425 / 12 days. All legend dates and tabulated moves are unchanged.\\n\\n"
                     "## Where each clock starts")
     (target/"event_time.md").write_text(md+"\n"+gallery,encoding="utf8")
     return history
