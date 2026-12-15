@@ -25,13 +25,13 @@ DATA = {
     "vol-data/brief.json": {"as_of": "2026-12-10", "iv_high": [
         {"symbol": "USDJPY", "tenor": 21, "reading": "USDJPY 1M 12.00% IV ranks at the 95.0 percentile.", "date": "2026-12-09"}],
         "travelling_more": [
-        {"symbol": "KOSPI", "tenor": 21, "recent": 24.8, "full": 7.0, "change_pct": 254}]},
+        {"symbol": "KOSPI", "tenor": 21, "recent": 24.8, "full": 7.0, "change_pct": 254, "end": "2026-12-10"}]},
     "hybrid-data/brief.json": {"as_of": "2026-12-14", "unusual_now": [{"reading": "Over 3M, STI fell 16%.", "end": "2026-12-11"}]},
     "hybrid-data/evolving/corr_shift.json": {"as_of": "2026-12-14", "pairs": 10, "significant": 1,
                                              "email": [{"title": "1. Daily correlation", "lines": ["MOVE / US5Y: rho flipped"]}]},
     "drivers-data/laggards.json": {"built_at": "2026-12-14T22:11:13+00:00", "expected_session": "2026-12-11", "fx": [
         {"label": "USDSGD", "flag": "laggard", "horizon": "3m", "direction": "USD up",
-         "h": {"1w": {"z": -0.7}, "1m": {"z": -1.5}, "3m": {"z": -3.4}}, "trigger": {"status": "TRIGGERED", "date": "2026-12-14"}},
+         "h": {"1w": {"z": -0.7}, "1m": {"z": -1.5}, "3m": {"z": -3.4}}, "trigger": {"status": "TRIGGERED", "date": "2026-12-14"}, "obs_date": "2026-12-14"},
         {"label": "USDJPY", "flag": "", "h": {}}], "rates": {"1Y": []}},
 }
 
@@ -61,6 +61,7 @@ def test_build():
     assert "95.0 percentile. [observed 2026-12-09: STALE by 3 weekdays]" in text
     assert "USDSGD | LAGGARD | 3m | USD up | -0.7/-1.5/-3.4 | TRIGGERED (2026-12-14)" in text and "USDJPY | " not in text.split("2f LAGGARDS")[1].split("2g")[0]
     assert "(built today)" in text
+    assert "(+254%) [through 2026-12-10: STALE by 2 weekdays]" in text
     assert "Over 3M, STI fell 16%. [through 2026-12-11: STALE by 1 weekday]" in text
     assert "LEAD L1 test" in text
     assert "3c EXTREMES SCANNER" in text and "OLDER THAN 30 H, not inlined" in text and "old scan" not in text

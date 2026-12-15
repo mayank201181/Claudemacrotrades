@@ -130,6 +130,14 @@ def fresh(asof, today):
     return f"STALE by {n} weekday{'s' if n != 1 else ''}"
 
 
+def dated(d, today):
+    """' [through <date>: STALE ...]' when an observation's own date is older than the expected session, else ''."""
+    if not d:
+        return ""
+    st = fresh(d, today)
+    return "" if st == "current" else f" [through {str(d)[:10]}: {st}]"
+
+
 def f2(x, nd=2):
     try:
         return f"{float(x):+.{nd}f}"
@@ -219,7 +227,8 @@ def vol(today):
         parts = []
         for r in rows[:10]:
             if "recent" in r:
-                parts.append(f"{r.get('symbol')} {r.get('tenor')}d {r.get('recent'):.1f} vs {r.get('full'):.1f} usual ({f2(r.get('change_pct'), 0)}%)")
+                parts.append(f"{r.get('symbol')} {r.get('tenor')}d {r.get('recent'):.1f} vs {r.get('full'):.1f} usual "
+                             f"({f2(r.get('change_pct'), 0)}%){dated(r.get('end'), today)}")
             else:
                 # IV rows keep their own observation date: a report-based DTCC print can be older than the build
                 # (Codex P1, PR #494), so each one carries its date and freshness, not the file's as_of.
@@ -237,9 +246,7 @@ def hybrid(today):
         rows = d.get(key) or []
         out.append(f"{title}: " + ("none" if not rows else ""))
         for r in rows[:10]:
-            end = r.get("end")
-            st = fresh(end, today) if end else "current"
-            out.append(f"- {r.get('reading') or r}" + ("" if st == "current" else f" [through {end}: {st}]"))
+            out.append(f"- {r.get('reading') or r}{dated(r.get('end'), today)}")
     c = get("hybrid-data/evolving/corr_shift.json")
     out.append(f"### 2e CORRELATION SHIFTS (20 sessions vs 250) as of {c.get('as_of')} ({fresh(c.get('as_of'), today)}) · "
                f"{c.get('significant')} significant of {c.get('pairs')} pairs")
@@ -258,7 +265,7 @@ def laggards(today):
         bstate = "STALE (no build time)"
     out = [f"### 2f LAGGARDS (who has not followed a broad move; Drivers tab, R90) built {str(d.get('built_at'))[:16]}Z ({bstate}), "
            f"expected session {d.get('expected_session')}",
-           "market | flag | horizon | direction to catch up | residual z (1w/1m/3m) | trigger"]
+           "market | flag | horizon | direction to catch up | residual z (1w/1m/3m) | trigger (a STALE tag = the row's last print is older than the expected session)"]
     rows = list(d.get("fx") or [])
     for tenor, rr in (d.get("rates") or {}).items():
         rows += rr
@@ -269,7 +276,7 @@ def laggards(today):
         z = "/".join(f2((r.get("h") or {}).get(h, {}).get("z"), 1) for h in ("1w", "1m", "3m"))
         t = r.get("trigger") or {}
         out.append(" | ".join(str(x) for x in (r.get("label"), r.get("flag").upper(), r.get("horizon"), r.get("direction"), z,
-                                               f"{t.get('status', '-')} ({t.get('date', '-')})")))
+                                               f"{t.get('status', '-')} ({t.get('date', '-')}){dated(r.get('obs_date'), today)}")))
         n += 1
     if not n:
         out.append("none flagged")
