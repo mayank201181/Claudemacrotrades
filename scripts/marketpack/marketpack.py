@@ -2149,14 +2149,30 @@ def section_i(outdir, dlines):
     try:
         cf = _cftc_usd()
         d, last = cf[-1]
+        # Twice-weekly COT from 14 Dec 2026 (Monday and Wednesday positions): percentiles use one report per
+        # Monday-Sunday week (the last; the newest report is always the last point); 1w/4w = the report nearest
+        # 7/28 days back, within three days.
+        wk = []
+        for dd, v in cf:
+            if wk and dt.date.fromisoformat(wk[-1][0]).isocalendar()[:2] == dt.date.fromisoformat(dd).isocalendar()[:2]:
+                wk[-1] = (dd, v)
+            else:
+                wk.append((dd, v))
+
+        def _back(days):
+            t = dt.date.fromisoformat(d) - dt.timedelta(days=days)
+            near = [(abs((dt.date.fromisoformat(x) - t).days), x, v) for x, v in cf[:-1]
+                    if abs((dt.date.fromisoformat(x) - t).days) <= 3]
+            return min(near, key=lambda z: (z[0], z[1]))[2] if near else None
+        b1, b4 = _back(7), _back(28)
         for k, nm in (("lev", "leveraged funds"), ("am", "asset managers")):
-            xs = [v[k] for _, v in cf][-157:]
-            w1 = last[k] - cf[-2][1][k] if len(cf) > 1 else None
-            w4 = last[k] - cf[-5][1][k] if len(cf) > 4 else None
+            xs = [v[k] for _, v in wk][-157:]
+            w1 = last[k] - b1[k] if b1 else None
+            w4 = last[k] - b4[k] if b4 else None
             L.append(f"CFTC net USD vs 7 G10 futures, {nm}: {last[k]:+.1f}bn ({d}) · 1w {fmt(w1, 1)} · 4w {fmt(w4, 1)}bn · 3y pct {_pct(xs, last[k]):.0f}")
             row[f"cftc_{k}"] = f"{last[k]:.1f}"
             row[f"cftc_{k}_pct"] = f"{_pct(xs, last[k]):.0f}"
-        p = _pct([v["lev"] for _, v in cf][-157:], last["lev"])
+        p = _pct([v["lev"] for _, v in wk][-157:], last["lev"])
         if p >= 90 or p <= 10:
             tag_bits.append(f"CFTC USD {'long' if p >= 90 else 'short'} extreme (lev funds pct {p:.0f})")
     except Exception as e:  # noqa: BLE001

@@ -1,4 +1,11 @@
-"""CFTC tab: weekly Commitments of Traders positioning, derived statistics only.
+"""CFTC tab: Commitments of Traders positioning, derived statistics only.
+
+Cadence: weekly (Tuesday positions, released Friday) until 8 Dec 2026; from the 14 Dec 2026 report the CFTC publishes
+twice a week: Monday positions on Wednesday and Wednesday positions on Friday, 15:30 New York (CFTC press release
+Oct 2026, release schedule page). History stays comparable because every statistic is computed on a WEEKLY series:
+the last report of each Monday-Sunday week, so a Tuesday before the switch and a Wednesday after it each count once,
+and the newest report (a Monday one too) is always the last point. "chg" stays the one-week change (the report
+nearest seven days earlier); "chg_last" is the change since the previous report, whatever its gap.
 
 Source: CFTC Public Reporting API (Socrata, public domain), futures-only reports:
   TFF   gpe5-46if  financial futures: dealers, asset managers, leveraged funds
@@ -26,11 +33,14 @@ import time
 import pandas as pd
 import requests
 
+from cftc_live.schedule import RELEASE_SHIFT, SEMIWEEKLY_FROM, expected_report, release_utc  # noqa: F401
+
 BASE = "https://publicreporting.cftc.gov/resource/"
 DS = {"tff": "gpe5-46if", "legacy": "6dca-aqww", "disagg": "72hh-3qpy"}
 DATE, CODE = "report_date_as_yyyy_mm_dd", "cftc_contract_market_code"
 SINCE = "2019-06-01"
-WIN = {"1y": 52, "3y": 156, "5y": 260}
+WIN = {"1y": 52, "3y": 156, "5y": 260}  # in weeks of the weekly series
+# schedule constants and release helpers live in cftc_live/schedule.py (stdlib only, used by the health watchdog)
 
 # key, name, CFTC code, asset, group, report ("tff" or "disagg"), side note
 MARKETS = [
@@ -155,19 +165,30 @@ def stats(series):
     return out
 
 
-def expected_report(now):
-    """Tuesday positions date that should be out by now: released Friday 15:30 ET (20:30 UTC in
-    winter). Holiday delays are not modelled here; the page gives three days' grace."""
-    now = now.astimezone(dt.timezone.utc)
-    d = now.date()
-    for back in range(0, 14):
-        tue = d - dt.timedelta(days=back)
-        if tue.weekday() != 1:
-            continue
-        rel = dt.datetime.combine(tue + dt.timedelta(days=3), dt.time(20, 30), dt.timezone.utc)
-        if rel <= now:
-            return tue.isoformat(), rel.isoformat()
-    return None, None
+def weekly_idx(dates):
+    """Positions of the last report in each Monday-Sunday week (dates ISO, sorted). The newest report is always last."""
+    keep, wk = [], None
+    for i, d in enumerate(dates):
+        w = dt.date.fromisoformat(d).isocalendar()[:2]
+        if keep and w == wk:
+            keep[-1] = i
+        else:
+            keep.append(i)
+        wk = w
+    return keep
+
+
+def week_ago(dates):
+    """Index of the report nearest seven days before the newest (4 to 10 days back), or None."""
+    last = dt.date.fromisoformat(dates[-1])
+    best = None
+    for i in range(len(dates) - 2, -1, -1):
+        gap = (last - dt.date.fromisoformat(dates[i])).days
+        if gap > 10:
+            break
+        if gap >= 4 and (best is None or abs(gap - 7) < abs(best[1] - 7)):
+            best = (i, gap)
+    return best[0] if best else None
 
 
 def build(out_dir):
@@ -190,30 +211,45 @@ def build(out_dir):
             continue
         dates = list(base.index)
         latest_all.append(dates[-1])
-        oi = [float(v) for v in base["open_interest_all"].fillna(0)]
+        wi = weekly_idx(dates)          # weekly series: last report of each week, newest report last
+        wa = week_ago(dates)            # report about one week back, for the one-week change
+        wdates = [dates[i] for i in wi]
+        oi_all = [float(v) for v in base["open_interest_all"].fillna(0)]
+        oi = [oi_all[i] for i in wi]
         g_keys = (["lev", "am", "dealer"] if report == "tff" else ["mm", "pm", "sd"]) + ["nc", "cm"]
-        groups, h = {}, {"d": dates[-260:], "oi": [int(v) for v in oi[-260:]]}
+        groups, h = {}, {"d": wdates[-260:], "oi": [int(v) for v in oi[-260:]]}
         for gk in g_keys:
             rep, lc, sc, _ = GROUPS[gk]
             df = frames[rep].reindex(dates)
             lng = df[lc].astype(float)
             sht = df[sc].astype(float)
-            net = (lng - sht)
-            if net.dropna().empty:
+            net_all = (lng - sht)
+            if net_all.dropna().empty:
                 continue
+            net = net_all.iloc[wi]
             s = [float(v) for v in net.dropna()]
             chg = [b - a for a, b in zip(s[:-1], s[1:])]
             last_oi = oi[-1] or None
+            nl = net_all.iloc[-1]
+
+            def diff(j):
+                return int(nl - net_all.iloc[j]) if j is not None and pd.notna(nl) and pd.notna(net_all.iloc[j]) else None
             g = {
-                "net": int(net.iloc[-1]) if pd.notna(net.iloc[-1]) else None,
-                "chg": int(net.iloc[-1] - net.iloc[-2]) if len(net) > 1 and pd.notna(net.iloc[-2]) and pd.notna(net.iloc[-1]) else None,
+                "net": int(nl) if pd.notna(nl) else None,
+                "chg": diff(wa),
+                "chg_last": diff(len(dates) - 2 if len(dates) > 1 else None),
                 "long": int(lng.iloc[-1]) if pd.notna(lng.iloc[-1]) else None,
                 "short": int(sht.iloc[-1]) if pd.notna(sht.iloc[-1]) else None,
-                "poi": round(100 * float(net.iloc[-1]) / last_oi, 1) if last_oi and pd.notna(net.iloc[-1]) else None,
+                "poi": round(100 * float(nl) / last_oi, 1) if last_oi and pd.notna(nl) else None,
             }
             g.update(stats(s))
             w = chg[-156:]
-            g["fz"] = zscore(w) if len(w) >= 100 else None
+            # flow z: the one-week change against the 3y spread of week-on-week changes of the weekly series
+            g["fz"] = None
+            if len(w) >= 100 and g["chg"] is not None:
+                m = sum(w) / len(w)
+                sd = math.sqrt(sum((v - m) ** 2 for v in w) / (len(w) - 1))
+                g["fz"] = round((g["chg"] - m) / sd, 2) if sd else None
             pois = [100 * float(a) / b for a, b in zip(net, oi) if pd.notna(a) and b]
             g["poi_p3y"] = pct_rank(pois[-156:]) if len(pois) >= 125 else None
             groups[gk] = g
@@ -221,7 +257,9 @@ def build(out_dir):
         rows.append({
             "key": key, "name": name, "code": code, "asset": asset, "grp": grp, "report": report, "note": note,
             "d": dates[-1], "prev": dates[-2] if len(dates) > 1 else None,
-            "oi": int(oi[-1]), "oi_chg": int(oi[-1] - oi[-2]) if len(oi) > 1 else None,
+            "wk_ago": dates[wa] if wa is not None else None,
+            "oi": int(oi_all[-1]), "oi_chg": int(oi_all[-1] - oi_all[wa]) if wa is not None else None,
+            "oi_chg_last": int(oi_all[-1] - oi_all[-2]) if len(oi_all) > 1 else None,
             "oi_p1y": pct_rank(oi[-52:]), "oi_p3y": pct_rank(oi[-156:]) if len(oi) >= 125 else None,
             "oi_p5y": pct_rank(oi[-260:]) if len(oi) >= 208 else None,
             "g": groups, "spark": h.get("lev" if report == "tff" else "mm", [])[-52:],
@@ -237,6 +275,11 @@ def build(out_dir):
         "groups": {k: v[3] for k, v in GROUPS.items()},
         "source": "CFTC Public Reporting API, futures only (TFF gpe5-46if, Legacy 6dca-aqww, Disaggregated 72hh-3qpy)",
         "windows": WIN,
+        "cadence": "semiweekly" if report_date >= SEMIWEEKLY_FROM.isoformat() else "weekly",
+        "schedule": ("Monday positions released Wednesday, Wednesday positions released Friday, 15:30 New York "
+                     "(Tuesday positions released Friday until 8 Dec 2026)"),
+        "series": "statistics and charts use one report per week (the last of each Monday-Sunday week); "
+                  "chg = one-week change, chg_last = change since the previous report",
     }
     import os
     os.makedirs(out_dir, exist_ok=True)

@@ -1,4 +1,4 @@
-/* Macro Desk — CFTC tab (12 Dec 2026). Weekly Commitments of Traders, futures only, from the CFTC public API.
+/* Macro Desk — CFTC tab (12 Dec 2026; twice-weekly COT from 14 Dec 2026). Commitments of Traders, futures only, from the CFTC public API.
    The GitHub job cftc_live/build.py publishes derived numbers to the cftc-data branch (cftc.json, hist.json);
    this file only reads and draws them. Financial futures use the TFF report (leveraged funds, asset managers,
    dealers), commodities the Disaggregated report (managed money, producers, swap dealers); every market also
@@ -29,16 +29,27 @@
   const zcell = (v) => `<td class="num"${fin(v) && Math.abs(v) >= 2 ? ' style="font-weight:700;color:var(--warn)"' : ''}>${z(v)}</td>`;
   const gk = (r, slot) => SLOTS[slot][r.report];
 
-  // Tuesday positions are published Friday 15:30 New York (20:30 UTC in winter, 19:30 in summer; 20:30 is used).
-  // A US federal holiday moves the release to the next business day, so the first 3.5 days after a missed
-  // release show LATE, after that STALE with the number of days.
+  // Release schedule. Until 8 Dec 2026: Tuesday positions out Friday. From 14 Dec 2026 (twice weekly): Monday
+  // positions out Wednesday, Wednesday positions out Friday. All at 15:30 New York (20:30 UTC in winter, 19:30 in
+  // summer; 20:30 is used). Holiday moves the CFTC announced: Wed 23 Dec 2026 positions out Wed 30 Dec, Wed 30 Dec
+  // out Mon 4 Jan 2027 (same table as cftc_live/build.py). A missed release shows LATE for 3.5 days, then STALE.
+  const SEMI = '2026-12-14';
+  const SHIFT = { '2026-12-23': '2026-12-30', '2026-12-30': '2027-01-04' };
+  const DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const dow = (iso) => (iso ? DOW[new Date(`${iso}T00:00:00Z`).getUTCDay()] : '');
+  function releaseOf(d) {
+    const iso = d.toISOString().slice(0, 10), w = d.getUTCDay();
+    let rel = null;
+    if (iso >= SEMI) { if (w === 1 || w === 3) rel = SHIFT[iso] ? new Date(`${SHIFT[iso]}T00:00:00Z`) : new Date(d.getTime() + 2 * 86400000); }
+    else if (w === 2) rel = new Date(d.getTime() + 3 * 86400000);
+    return rel ? new Date(rel.getTime() + 20.5 * 3600000) : null;
+  }
   function freshness(reportDate, now = new Date()) {
     let exp = null, rel = null;
-    for (let back = 0; back < 15 && !exp; back++) {
+    for (let back = 0; back < 21 && !exp; back++) {
       const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() - back));
-      if (d.getUTCDay() !== 2) continue;
-      const r = new Date(d.getTime() + 3 * 86400000 + 20.5 * 3600000);
-      if (r <= now) { exp = d.toISOString().slice(0, 10); rel = r; }
+      const r = releaseOf(d);
+      if (r && r <= now) { exp = d.toISOString().slice(0, 10); rel = r; }
     }
     if (!exp || !reportDate || reportDate >= exp) return { state: 'ok', exp };
     const days = Math.floor((now - rel) / 86400000);
@@ -79,10 +90,10 @@
 
   function detail(r, esc) {
     const order = r.report === 'tff' ? ['lev', 'am', 'dealer', 'nc', 'cm'] : ['mm', 'pm', 'sd', 'nc', 'cm'];
-    const rows = order.filter((k) => r.g[k]).map((k) => { const g = r.g[k]; return `<tr><td>${SHORT[k]}</td><td class="num">${fmt(g.long)}</td><td class="num">${fmt(g.short)}</td><td class="num"><b>${fmt(g.net, true)}</b></td><td class="num">${fmt(g.chg, true)}</td><td class="num">${fin(g.poi) ? g.poi.toFixed(1) + '%' : '—'}</td>${pcell(g.poi_p3y)}${pcell(g.p1y)}${pcell(g.p3y)}${pcell(g.p5y)}${zcell(g.z1y)}${zcell(g.z3y)}${zcell(g.z5y)}${zcell(g.fz)}</tr>`; }).join('');
+    const rows = order.filter((k) => r.g[k]).map((k) => { const g = r.g[k]; return `<tr><td>${SHORT[k]}</td><td class="num">${fmt(g.long)}</td><td class="num">${fmt(g.short)}</td><td class="num"><b>${fmt(g.net, true)}</b></td><td class="num">${fmt(g.chg, true)}</td><td class="num">${fmt(g.chg_last, true)}</td><td class="num">${fin(g.poi) ? g.poi.toFixed(1) + '%' : '—'}</td>${pcell(g.poi_p3y)}${pcell(g.p1y)}${pcell(g.p3y)}${pcell(g.p5y)}${zcell(g.z1y)}${zcell(g.z3y)}${zcell(g.z5y)}${zcell(g.fz)}</tr>`; }).join('');
     const h = hist && hist[r.key];
-    return `<div class="tablewrap"><table class="grid"><thead><tr><th>Group</th><th>Long</th><th>Short</th><th>Net</th><th>Δ wk</th><th>Net % OI</th><th title="percentile of net % OI, 3 years">%OI pct 3y</th><th>Pct 1y</th><th>Pct 3y</th><th>Pct 5y</th><th>z 1y</th><th>z 3y</th><th>z 5y</th><th title="this week's change over the 3-year standard deviation of weekly changes">Flow z</th></tr></thead><tbody>${rows}</tbody></table></div>
-      <div class="muted small" style="margin:4px 0 8px">${esc(r.name)} · CFTC code <span class="mono">${esc(r.code)}</span> · ${esc(r.note || 'long = long the contract')} · OI ${fmt(r.oi)} (${fmt(r.oi_chg, true)} wk; pct 1y ${pc(r.oi_p1y)}, 3y ${pc(r.oi_p3y)}, 5y ${pc(r.oi_p5y)})${r.key.startsWith('UST') || ['ULTRA', 'BOND', 'ULTRA10'].includes(r.key) ? ' · leveraged funds in Treasury futures are mostly the cash-futures basis trade (short futures against long cash), not a view on yields; asset managers hold the other side' : ''}</div>
+    return `<div class="tablewrap"><table class="grid"><thead><tr><th>Group</th><th>Long</th><th>Short</th><th>Net</th><th title="change over about one week">Δ wk</th><th title="change since the previous report">Δ last</th><th>Net % OI</th><th title="percentile of net % OI, 3 years">%OI pct 3y</th><th>Pct 1y</th><th>Pct 3y</th><th>Pct 5y</th><th>z 1y</th><th>z 3y</th><th>z 5y</th><th title="one-week change over the 3-year standard deviation of weekly changes">Flow z</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <div class="muted small" style="margin:4px 0 8px">${esc(r.name)} · CFTC code <span class="mono">${esc(r.code)}</span> · ${esc(r.note || 'long = long the contract')} · OI ${fmt(r.oi)} (${fmt(r.oi_chg, true)} wk, ${fmt(r.oi_chg_last, true)} since last report; pct 1y ${pc(r.oi_p1y)}, 3y ${pc(r.oi_p3y)}, 5y ${pc(r.oi_p5y)})${r.key.startsWith('UST') || ['ULTRA', 'BOND', 'ULTRA10'].includes(r.key) ? ' · leveraged funds in Treasury futures are mostly the cash-futures basis trade (short futures against long cash), not a view on yields; asset managers hold the other side' : ''}</div>
       ${h ? chart(h, r, order.filter((k) => h[k])) : '<span class="muted">Loading 5-year chart…</span>'}`;
   }
 
@@ -103,9 +114,9 @@
       const ncExt = data.rows.filter((r) => ext((r.g.nc || {}).p3y));
       const flows = data.rows.filter((r) => Math.abs((r.g[gk(r, 'spec')] || {}).fz ?? 0) >= 2);
       const stat = (k, v, s) => `<div class="stat"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
-      const fresh = f.state === 'ok' ? `positions Tue ${esc(m.report_date)}, released Fri 15:30 ET · current`
-        : f.state === 'late' ? `<span class="pill open">LATE</span> expected Tue ${esc(f.exp)} report; a US holiday can push the release to Monday`
-        : `<span class="pill missed">STALE by ${f.days} days</span> expected Tue ${esc(f.exp)} report`;
+      const fresh = f.state === 'ok' ? `positions ${dow(m.report_date)} ${esc(m.report_date)} · current · ${m.cadence === 'semiweekly' ? 'twice weekly (Mon out Wed, Wed out Fri)' : 'weekly'}`
+        : f.state === 'late' ? `<span class="pill open">LATE</span> expected ${dow(f.exp)} ${esc(f.exp)} report; a US holiday can push the release a day or two`
+        : `<span class="pill missed">STALE by ${f.days} days</span> expected ${dow(f.exp)} ${esc(f.exp)} report`;
       const names = (list) => esc(list.slice(0, 6).map((r) => r.key).join(', ')) + (list.length > 6 ? '…' : '');
       el.innerHTML = `
         <div class="analytics">
@@ -115,7 +126,7 @@
           ${stat('Big weekly spec flows', flows.length, flows.length ? names(flows) : 'no |flow z| ≥ 2 this week')}
         </div>
         ${m.lagging && m.lagging.length ? `<p class="note"><span class="pill void">LAGGING</span> ${esc(m.lagging.join(', '))} not in the latest report.</p>` : ''}
-        <p class="note">Futures only. Net = longs minus shorts in contracts; long means long the contract (currency futures are the currency against USD, so long JPY = short USDJPY; DXY long = long USD; Treasury futures long = yields lower). Percentiles rank this week's net against the last 52 / 156 / 260 weekly reports (0 = window low, 100 = high); z-scores use the same windows; flow z is this week's change against the 3-year spread of weekly changes. Bold amber = at or beyond the 90th/10th percentile or |z| ≥ 2. Commodities have no TFF report, so their "spec" is managed money (Disaggregated). Tap a row for every trader group and a 5-year chart.</p>
+        <p class="note">Futures only. Net = longs minus shorts in contracts; long means long the contract (currency futures are the currency against USD, so long JPY = short USDJPY; DXY long = long USD; Treasury futures long = yields lower). Since 14 Dec 2026 the CFTC reports twice a week (Monday and Wednesday positions); history before that is Tuesdays. To keep the history comparable, percentiles and z-scores rank the newest net against one report per week over the last 52 / 156 / 260 weeks (0 = window low, 100 = high); Δ wk is the change over about one week, Δ last the change since the previous report (in the row detail); flow z is the one-week change against the 3-year spread of weekly changes; charts plot one point per week. Bold amber = at or beyond the 90th/10th percentile or |z| ≥ 2. Commodities have no TFF report, so their "spec" is managed money (Disaggregated). Tap a row for every trader group and a 5-year chart.</p>
         <div class="toolbar" style="margin-top:10px;flex-wrap:wrap;gap:6px">
           <div class="seg" id="cfA">${ASSETS.map((a) => `<button data-v="${a}" class="${a === asset ? 'active' : ''}">${a}</button>`).join('')}</div>
           <div class="seg" id="cfS">${Object.entries(SLOTS).map(([k, s]) => `<button data-v="${k}" class="${k === slot ? 'active' : ''}" title="${esc(s.lbl)}">${esc({ spec: 'Lev funds / MM', inst: 'Asset mgr / Producer', dealer: 'Dealer / Swap', nc: 'Legacy spec', cm: 'Legacy comm' }[k])}</button>`).join('')}</div>
@@ -124,7 +135,7 @@
           <button id="cfRefresh" class="ghost small">Refresh</button>
         </div>
         <div class="tablewrap"><table class="grid"><thead><tr>
-          <th>Market</th><th title="net contracts, this group">Net</th><th>Δ wk</th><th>Net % OI</th><th>Pct 1y</th><th>Pct 3y</th><th>Pct 5y</th><th>z 3y</th><th title="this week's change over the 3-year standard deviation of weekly changes">Flow z</th>
+          <th>Market</th><th title="net contracts, this group">Net</th><th title="change over about one week">Δ wk</th><th>Net % OI</th><th>Pct 1y</th><th>Pct 3y</th><th>Pct 5y</th><th>z 3y</th><th title="one-week change over the 3-year standard deviation of weekly changes">Flow z</th>
           <th>Open interest</th><th>OI Δ wk</th><th title="open interest percentile, 3 years">OI pct 3y</th><th title="spec net (lev funds / managed money), last 52 weeks">52w spec</th></tr></thead><tbody>
           ${rows.map((r) => {
             const x = g(r); const id = r.key; const isOpen = open.has(id);
@@ -135,7 +146,7 @@
               ${isOpen ? `<tr class="detail"><td colspan="13" id="cfd-${esc(id)}">${detail(r, esc)}</td></tr>` : ''}`;
           }).join('') || '<tr><td colspan="13" class="muted">No markets.</td></tr>'}
         </tbody></table></div>
-        <p class="note">Source: ${esc(m.source)}. Market list follows the CFTC Positioning Monitor. The CFTC publishes the Tuesday positions on Friday at 15:30 New York; the job checks after every release and daily.</p>`;
+        <p class="note">Source: ${esc(m.source)}. Market list follows the CFTC Positioning Monitor. The CFTC publishes Monday positions on Wednesday and Wednesday positions on Friday, 15:30 New York (Tuesday positions on Friday until 8 Dec 2026); the job checks after every release and daily.</p>`;
       const bind = (sel, key) => el.querySelectorAll(`${sel} button`).forEach((b) => (b.onclick = () => { store(key, b.dataset.v); draw(); }));
       bind('#cfA', 'cftcAsset'); bind('#cfS', 'cftcSlot'); bind('#cfO', 'cftcSort');
       el.querySelector('#cfRefresh').onclick = () => { data = null; hist = null; render(el, deps); };
