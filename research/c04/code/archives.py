@@ -404,7 +404,7 @@ def guide(output,allrows,lenses,finds,pages,cutoff):
         'One annual observation spans twelve months on the horizontal axis. The Dow daily view uses the actual trading dates.','',
         f'Each of the {len(pages):,} populated selections has an offline overlay. Open the HTML locally and choose a chart ID. '
         'Tap a date to isolate the path and see each intermediate move. The current line stops at zero. '
-        'The plain PNGs below show the primary length.','',
+        'The plain PNGs below show the primary length. The [independent audit](checks.csv) counts rankings indistinguishable at machine precision. In short histories and stepwise policy series, a near-perfect shape may describe more than one episode.','',
         '![US equity comparisons](charts/US_STOCK.png)','',
         '## Monthly comparisons','',
         'The table uses the prior twelve monthly changes. Each outcome is measured in the matched market or series, '

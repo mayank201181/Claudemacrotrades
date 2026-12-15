@@ -1,0 +1,48 @@
+check,status,detail
+Common cutoff,PASS,2026-12-14T23:53:42+00:00
+Shiller download,PASS,1 checks
+Native coverage,PASS,31 checks
+Dow overlap,PASS,"7,028 common days. Median discrepancy 0.00022927 bp, largest 4.591%."
+Dow vendor link,PASS,"Unscaled archive closes before 1992-01-02, Yahoo industrial closes from 1992-01-02."
+Daily comparator cutoff,PASS,11 checks
+Lens inventory,PASS,34 comparisons and 48 source rows. Separate JST panel excluded.
+Receipt hash,PASS,1 checks
+Dow receipt,PASS,2 checks
+Chart inventory,PASS,"2,838 decoded pages and 17,028 dated curves."
+Unique rows,PASS,1 checks
+Chart index size,PASS,1 checks
+Distribution size,PASS,1 checks
+Libraries,PASS,34 checks
+Period completion,PASS,34 checks
+Library boundaries,PASS,48 checks
+Comparator dates,PASS,48 checks
+Basis and frequency,PASS,48 checks
+Requested windows,PASS,34 checks
+Search counts,PASS,"2,910 requests, 2,838 populated. 4,210,713 finite distances."
+Unpopulated cases,PASS,"2,910 checks"
+Single-source path and continuation,PASS,No crossing between distinct libraries. Publisher composites and documented Dow handoff retained.
+Spacing,PASS,"14,190 checks"
+Independent rank,PASS,"All 14,190 selected ranks. 43 alternative minima within tolerance 2e-10. Worst difference 8.88e-16."
+Source selection,PASS,"14,190 checks"
+Score columns,PASS,RMS and chronological DTW. Squared standardized Euclidean distance divided by 2n checked against 1 minus correlation.
+Sample volatility,PASS,"14,190 checks"
+Search exhaustion,PASS,"2,910 checks"
+Chart coverage,PASS,"2,838 checks"
+Chart clock,PASS,"17,028 checks"
+Chart ordinates,PASS,"428,598 plotted points, max rounding difference 4.9999e-06."
+Chart period labels,PASS,"Earliest selected endpoints. annual 1259-12-31, daily 1893-05-10, monthly 1696-05-31"
+Chart directory,PASS,"17,028 checks"
+Current boundary,PASS,"Each present path ends at zero, with no forward line."
+Current reference,PASS,"14,190 checks"
+Disjoint risk history,PASS,"14,190 checks"
+No internal gaps,PASS,"14,190 checks"
+Match dates,PASS,"14,190 checks"
+Embargo,PASS,"14,190 checks"
+Forward period labels,PASS,"42,630 checks"
+All forward moves,PASS,Moves and all ordered pairs for excursions. Largest error relative to 1 + |value| = 4.34e-10. Compressed CSV has 10 significant digits.
+Chart and CSV units,PASS,"42,630 checks"
+Native chart annotation,PASS,"42,630 checks"
+Distribution fields,PASS,"8,526 checks"
+Signed counts,PASS,"8,526 checks"
+Complete gold years,PASS,22 annual means using twelve jointly observed months from 2004 to 2025.
+PNG coverage,PASS,Primary PNG names only. Numerical checks use all paths embedded in the HTML.
