@@ -7,10 +7,15 @@
   const FRAMES = {D: 'Daily', W: 'Weekly'};
   const SIDES = {bull: 'Bullish', bear: 'Bearish', neutral: 'Neutral'};
   const TITLES = {bull: 'Top bullish', bear: 'Top bearish', fresh: 'Most flagged, latest bars'};
-  // Fresh window in bars (owner's ask, 12 Dec 2026): 1, 2 (the original count) or 3; fresh1/fresh3 come from the
-  // publisher, an older index without them falls back to the 2-bar count.
+  // Only offer windows the publisher measured for this release.
   const freshKey = (win) => (win === 2 ? 'fresh' : 'fresh' + win);
-  const freshOf = (vote, win) => vote[freshKey(win)] ?? vote.fresh;
+  const freshOf = (vote, win) => vote[freshKey(win)];
+  const SORTS = {high: 'Extension p ↓', low: 'Extension p ↑', new: 'Newly flagged'};
+  const continuous = study => !['Pattern','Direction','Count'].includes(study.unit);
+  // The published DeMark identifiers and signs stay intact. Describe the move on screen.
+  const description = (study, text) => study.id === 'td' ?
+    String(text ?? '').replace(/\bbuy\b/ig,'Downside').replace(/\bsell\b/ig,'Upside') : text;
+  const limits = frame => frame === 'D' ? [252,1260] : [52,260];
   const DASH = '—';
   const US_CURVE_LEGS = {US2Y10Y: '10Y minus 2Y', US5Y30Y: '30Y minus 5Y', US2Y30Y: '30Y minus 2Y'};
   const HISTORY_NOTES = {
@@ -32,11 +37,29 @@
   const sgtToday = () => Math.floor((Date.now() + 8 * 3600000) / DAY) * DAY;
   const iso = t => new Date(t).toISOString().slice(0, 10);
   const fxHoliday = t => ['01-01', '12-25'].includes(iso(t).slice(5));
+  const ny = new Intl.DateTimeFormat('en-US', {timeZone:'America/New_York', year:'numeric',
+    month:'numeric', day:'numeric', hour:'numeric', hourCycle:'h23'});
+  let rollHour, rollDate, localHour;
+  function nyClose(bell) {
+    const hour = Math.floor(Date.now() / 3600000);
+    if (rollHour !== hour) {
+      const p = Object.fromEntries(ny.formatToParts(Date.now()).map(v => [v.type,v.value]));
+      rollDate = Date.UTC(+p.year, p.month - 1, +p.day);
+      localHour = +p.hour;
+      rollHour = hour;
+    }
+    return rollDate - (localHour < bell ? DAY : 0);
+  }
   function sessionLag(asset, frame) {
     const date = frameDate(asset, frame);
-    if (!date) return null;
+    if (!date || !Number.isFinite(Date.parse(date))) return null;
+    const floor = frame === 'D' && Number.isInteger(asset.sessions_behind) ? asset.sessions_behind : 0;
     const fx = asset.group?.startsWith('FX') && asset.id !== 'DXY';
     let due = sgtToday() - DAY;
+    const bell = asset.id === 'MOVE' ? 18 :
+      /^(SPX|NDX|RTY|EWZ|CPER|TLT|GLD|USO)$/.test(asset.id) ? 16 :
+      fx || /^(DXY|XAUUSD|XAGUSD|WTI|BRENT|NATGAS|GOLD_FUT|SILVER_FUT|COPPER|VIX|VXN|OVX|US\d+Y(?:\d+Y)?)$/.test(asset.id) ? 17 : 0;
+    if (bell) due = Math.min(due, nyClose(bell));
     if (frame === 'W') {
       due -= ((new Date(due).getUTCDay() + 2) % 7) * DAY;
       while (fx && [0,1,2,3,4].some(i => fxHoliday(due - i * DAY))) due -= 7 * DAY;
@@ -45,7 +68,7 @@
       // Difference through the Friday label counts the actual last session
       // for each venue, including weeks with a Thursday close.
       const lag = d => window.MacroDeskLag(d, asset.id);
-      return Math.max(0, lag(date) - lag(iso(due)));
+      return Math.max(0, floor, lag(date) - lag(iso(due)));
     }
     // Standalone or rolling deployment with an older shared helper.
     let n = 0;
@@ -53,14 +76,41 @@
       const w = new Date(t).getUTCDay();
       if (w && w < 6 && !(fx && fxHoliday(t))) n++;
     }
-    return n;
+    return Math.max(floor, n);
   }
 
-  async function fetchFile(path, build) {
+  async function fetchFile(path, build, signal) {
     const url = BASE + path + (build ? '?v=' + encodeURIComponent(build) : '');
-    const response = await fetch(url, {cache: 'no-cache', credentials: 'omit'});
+    const response = await fetch(url, {cache: 'no-cache', credentials: 'omit', signal});
     if (!response.ok) throw Error('HTTP ' + response.status);
     return response.json();
+  }
+
+  // A stale CDN result must never lend a current percentile to a different bar.
+  function matches(snapshot, extra) {
+    if (extra?.schema !== 1 || extra.build_id !== snapshot.build_id || !snapshot.snapshot_utc ||
+        extra.as_of !== snapshot.snapshot_utc || !extra.rows) return false;
+    const catalog = new Map(snapshot.studies.map(s => [s.id, s]));
+    return snapshot.assets.every(asset => {
+      const row = extra.rows[asset.id];
+      if (!row || row.as_of !== extra.as_of || row.last_bar_date !== asset.daily ||
+          row.sessions_behind !== asset.sessions_behind || row.status !== asset.status) return false;
+      return Object.keys(FRAMES).every(frame => {
+        const item = row[frame], vote = snapshot.confluence[frame][asset.id];
+        if (!item) return item === null && !frameDate(asset, frame);
+        const [min, max] = limits(frame);
+        const rank = pair => Array.isArray(pair) && pair.length === 2 &&
+          Number.isInteger(pair[1]) && pair[1] >= 0 && pair[1] <= max && (pair[0] === null ||
+          (pair[1] >= min && Number.isFinite(pair[0]) && pair[0] >= 0 && pair[0] <= 100));
+        return item.net === (vote.available ? vote.net : null) &&
+          [item.change_1,item.change_5].every(d => d === null || (Number.isInteger(d) && Math.abs(d) <= 10)) &&
+          Array.isArray(item.new) && new Set(item.new).size === item.new.length &&
+          item.new.every(id => catalog.has(id)) && (asset.retained || vote.fresh1 == null ||
+          new Set(item.new.map(id => catalog.get(id).family)).size === vote.fresh1) &&
+          rank(item.extension20) && item.ranks && typeof item.ranks === 'object' && !Array.isArray(item.ranks) &&
+          Object.entries(item.ranks).every(([id,r]) => catalog.has(id) && continuous(catalog.get(id)) && rank(r));
+      });
+    });
   }
 
   // Short chip labels so every study fits on a phone in a few wrapped rows (owner, 5 Dec 2026); full name in the title.
@@ -91,16 +141,25 @@
     const here = () => el.contains(host) && active();
     const safe = value => esc(String(value ?? ''));
     let index, studies, assets, currentStudy = '', assetId = '', tf = 'D', group = 'All', freshWin = 2;
+    let comparisons, issue, sort = '';
     let version = 0, cache = new Map(), restoreRow = '', restoreScroll = 0;
     let disposeChart;
     const expanded = new Set();
     function status(asset, frame) {
       const state = frame === 'D' ? asset.status : asset.weeklyStatus;
+      if (!frameDate(asset, frame)) return 'unavailable';
+      if (asset.retained || (frame === 'D' && asset.sessions_behind > 0)) return 'stale';
       // Offline snapshots without the dashboard clock retain their as-of ranking.
       if (state !== 'fresh' || !index.snapshot_utc || !window.MacroDeskLag) return state;
       const n = sessionLag(asset, frame);
       return n === null ? 'unavailable' : n ? 'stale' : 'fresh';
     }
+
+    const fields = (a, frame) => a.retained ? null : comparisons?.[a.id]?.[frame];
+    const pickerStatus = a => {
+      const s = status(a,tf);
+      return s === 'fresh' ? '' : ' · ' + FRAMES[tf] + ' ' + safe(s || 'unavailable');
+    };
 
     const chips = (kind, choices, selected) => choices.map(([id, label]) =>
       `<button type="button" data-${kind}="${safe(id)}" aria-pressed="${selected === id}"${kind === 'study' && studies.has(id) ? ` title="${safe(studies.get(id).name)}"` : ''}>${safe(label)}</button>`
@@ -108,22 +167,27 @@
     const picker = () => '<label class="ti-picker"><span>Asset card</span><select data-picker>' +
       '<option value="">Choose an asset</option>' + GROUPS.slice(1).map(g =>
         `<optgroup label="${safe(g)}">${index.assets.filter(a => a.group === g).map(a =>
-          `<option value="${safe(a.id)}"${a.id === assetId ? ' selected' : ''}>${safe(a.id)}${a.name && a.name !== a.id ? ' · ' + safe(a.name) : ''}</option>`
+          `<option value="${safe(a.id)}"${a.id === assetId ? ' selected' : ''}>${safe(a.id)}${pickerStatus(a)}${a.name && a.name !== a.id ? ' · ' + safe(a.name) : ''}</option>`
         ).join('')}</optgroup>`).join('') + '</select></label>';
 
     function controls() {
       const studyChoices = [['', 'Confluence'], ...index.studies.map(s => [s.id, SHORT[s.id] || s.name])];
-      return `<header class="ti-heading"><h1>Technicals</h1><p class="ti-asof">Snapshot <time>${safe(index.snapshot_utc ? index.snapshot_utc.slice(0, 16).replace('T', ' ') + ' UTC' : index.as_of)}</time></p></header>
-        <div class="ti-nav"><div class="ti-rail" role="group" aria-label="Study">${chips('study', studyChoices, currentStudy)}</div>
+      const order = !assetId && comparisons ? `<label class="ti-picker"><span>Sort by</span><select data-sort>
+        <option value="">${currentStudy ? 'Reading' : 'Leaders'}</option>${Object.entries(SORTS).map(([id,title]) =>
+          `<option value="${id}"${id === sort ? ' selected' : ''}>${title}</option>`).join('')}</select></label>` : '';
+      return `<header class="ti-heading"><h1>Technicals</h1>
         <div class="ti-frames" role="group" aria-label="Timeframe">${Object.entries(FRAMES).map(([id, name]) =>
-          `<button type="button" data-frame="${id}" title="${assetId ? 'Asset cards show both timeframes' : name}" aria-label="${name}" aria-pressed="${Boolean(assetId) || id === tf}"${assetId ? ' disabled' : ''}>${id}</button>`).join('')}</div></div>
-        <div class="ti-filters">${assetId ? '' : `<div class="ti-groups" role="group" aria-label="Asset class">${chips('group', GROUPS.map(g => [g,g]), group)}</div>`}${picker()}</div>`;
+          `<button type="button" data-frame="${id}" title="${assetId ? 'Asset cards show both timeframes' : name}" aria-label="${name}" aria-pressed="${Boolean(assetId) || id === tf}"${assetId ? ' disabled' : ''}>${id}</button>`).join('')}</div>
+        <p class="ti-asof">Snapshot <time>${safe(index.snapshot_utc ? index.snapshot_utc.slice(0, 16).replace('T', ' ') + ' UTC' : index.as_of)}</time></p></header>
+        <div class="ti-nav"><div class="ti-rail" role="group" aria-label="Study">${chips('study', studyChoices, currentStudy)}</div></div>
+        <div class="ti-filters">${assetId ? '' : `<div class="ti-groups" role="group" aria-label="Asset class">${chips('group', GROUPS.map(g => [g,g]), group)}</div>`}${order}${picker()}</div>
+        ${issue ? `<div class="ti-comparison-issue" role="status">${safe(issue)} ${index.assets.some(a => 'sessions_behind' in a) ? '<button type="button" data-refresh-comparisons>Retry</button>' : ''}</div>` : ''}`;
     }
 
     function barStamp(asset, timeframe) {
       const s = status(asset, timeframe);
       const n = s === 'stale' && sessionLag(asset, timeframe);
-      const label = s === 'fresh' ? '' : n ? `stale by ${n} trading day${n === 1 ? '' : 's'}` : (s || 'unavailable');
+      const label = s === 'fresh' ? '' : n ? `stale by ${n} trading day${n === 1 ? '' : 's'}` : s === 'stale' ? 'source stale' : 'unavailable';
       return `<small class="ti-stamp"><time>${safe(frameDate(asset, timeframe) || DASH)}</time>${label ? ' · <b class="ti-lag">' + safe(label) + '</b>' : ''}</small>`;
     }
     function chartButton(asset) {
@@ -132,16 +196,17 @@
     function assetLabel(a, timeframe) {
       const note = historyNote(a,timeframe);
       const warning = note ? '<small class="ti-warning" title="' + safe(note) + '">History caution</small>' : '';
-      return `<button type="button" class="ti-open" data-open="${safe(a.id)}" aria-label="Open ${safe(a.id)} asset card">${safe(a.id)}</button>${chartButton(a)}${barStamp(a,timeframe)}${warning}`;
+      const bar = a.bar_note && frameDate(a,timeframe) === a.daily ? `<small class="ti-warning">${safe(a.bar_note)}</small>` : '';
+      return `<button type="button" class="ti-open" data-open="${safe(a.id)}" aria-label="Open ${safe(a.id)} asset card">${safe(a.id)}</button>${chartButton(a)}${barStamp(a,timeframe)}${warning}${bar}`;
     }
     function badge(state) {
       return state && SIDES[state] ? `<span class="ti-badge ti-${safe(state)}">${SIDES[state]}</span>` : '<span class="ti-muted">Unavailable</span>';
     }
     function flagText(study, ids) {
-      return ids.length ? ids.map(id => safe(study.flags[id].label)).join(' · ') : DASH;
+      return ids.length ? ids.map(id => safe(description(study,study.flags[id].label))).join(' · ') : DASH;
     }
     function ages(study, cell) {
-      return Object.entries(study.flags).map(([id, def], i) => [id, def.label, cell[3][i]]);
+      return Object.entries(study.flags).map(([id, def], i) => [id, description(study,def.label), cell[3][i]]);
     }
     function lastFlag(study, cell) {
       const previous = ages(study,cell).filter(([, , age]) => Number.isInteger(age));
@@ -150,11 +215,40 @@
       return `<span>${safe(previous.filter(([, ,age]) => age === recent).map(([,label]) => label).join(' · '))}</span>
         <small>${recent === 0 ? 'This bar' : recent + (recent === 1 ? ' bar ago' : ' bars ago')}</small>`;
     }
-    function coverage() {
-      const affected = index.assets.filter(a => (group === 'All' || a.group === group) && status(a,tf) !== 'fresh');
-      if (!affected.length) return '';
-      return `<details class="ti-coverage"><summary>Stale or unavailable · ${affected.length}</summary><ul>${affected.map(a =>
-        `<li>${assetLabel(a,tf)}</li>`).join('')}</ul></details>`;
+    function coverage(excluded, study) {
+      const all = index.assets.filter(a => group === 'All' || a.group === group);
+      const affected = all.filter(a => status(a,tf) !== 'fresh' || !index.confluence[tf][a.id].available);
+      const n = excluded?.length ?? affected.length;
+      const tally = `${FRAMES[tf]} · ${all.length - n}/${all.length} eligible`;
+      if (!n) return `<p class="ti-coverage">${tally}</p>`;
+      const old = all.filter(a => status(a,tf) === 'stale').length;
+      const missing = all.filter(a => status(a,tf) === 'unavailable').length;
+      const reasons = [old && old + ' stale', missing && missing + ' unavailable',
+        n > old + missing && (n-old-missing) + ' unranked'].filter(Boolean);
+      const list = study ? studyRows(excluded,study,'Stale or unranked') :
+        `<ul>${affected.map(a => `<li>${assetLabel(a,tf)}${status(a,tf) === 'fresh' ? '<small>No studies available</small>' : ''}</li>`).join('')}</ul>`;
+      return `<details class="ti-coverage"><summary>${tally} · <span class="ti-lag">${reasons.join(' · ')}</span></summary>${list}</details>`;
+    }
+    function prior(rank, frame, kind) {
+      const [pct,n] = rank || [], [min] = limits(frame);
+      if (pct == null) return `<small class="ti-prior">${n < min ? 'Short history · ' + n + '/' + min : 'No percentile'}</small>`;
+      const shown = pct > 0 && pct < .05 ? '&lt;0.1' : pct > 99.95 && pct < 100 ? '&gt;99.9' : Number(pct.toFixed(1));
+      return `<small class="ti-prior" title="p${pct}" data-${kind}-rank="${pct}">${kind === 'ext' ? 'Ext ' : ''}<b>p${shown}</b> <span>n=${n}</span></small>`;
+    }
+    function own(asset, study, cell, frame) {
+      if (!comparisons || !continuous(study) || !Number.isFinite(cell[0])) return '';
+      return prior(fields(asset,frame)?.ranks[study.id], frame, 'own');
+    }
+    function deltas(item, frame) {
+      if (item?.net == null) return '';
+      const d = n => n == null ? DASH : signed(n), unit = frame === 'D' ? 'd' : 'w';
+      return `<small class="ti-delta">Δ1${unit} ${d(item.change_1)} <span>Δ5${unit} ${d(item.change_5)}</span></small>`;
+    }
+    function guide(confluence) {
+      const defs = confluence ? 'Net counts bullish minus bearish families from −5 to +5. Each family counts once per side. Δ is the change in net. Fresh counts flagged families in the last two bars unless another window is selected. An earlier directional flag drops out if the latest bar has an opposing state or flag. Neutral flags carry through the window.' : '';
+      const ranks = comparisons ? 'Each p compares a reading to its own prior values, up to 1,260 daily or 260 weekly observations. We require 252 daily or 52 weekly readings. Ties count half. Ext compares the signed distance from SMA20 in ATR20. Newly flagged counts distinct studies on the latest bar, including neutral flags.' : '';
+      if (!defs && !ranks) return '';
+      return `<details class="ti-guide"><summary>${confluence ? 'Family counts' : ''}${confluence && comparisons ? ' · ' : ''}${comparisons ? 'p vs own history · up to 5y' : ''}</summary><p>${defs} ${ranks}</p></details>`;
     }
     function jumpLinks(items) {
       return '<nav class="ti-jumps" aria-label="Jump to section">' + items.map(([id,title]) =>
@@ -167,30 +261,59 @@
       return `<table class="${className}" aria-label="${safe(title)}"><thead><tr>${names.map(n =>
         `<th scope="col">${safe(n)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>`;
     }
+    function ordered(rows, study) {
+      const newly = sort === 'new';
+      const title = newly ? 'Newly flagged · latest bar' : 'MA20 extension · ' + (sort === 'high' ? 'highest' : 'lowest') + ' percentile';
+      const selected = [];
+      for (const row of rows) {
+        const item = fields(row.asset,tf);
+        if (!item) continue;
+        const value = !newly ? item.extension20[0] : study ? row.cell[2].length : item.new.length;
+        if (value != null && (!newly || value > 0)) selected.push({...row, item, value});
+      }
+      selected.sort((a,b) => (sort === 'low' ? 1 : -1) * (a.value - b.value) || compareId(a.asset.id,b.asset.id));
+      if (!selected.length) {
+        const why = !rows.length ? 'No current readings for this selection.' :
+          newly ? 'No new flags on the latest completed bar.' : 'No current readings with enough history for an extension percentile.';
+        return block('sorted', title, `<p class="ti-empty">${why}</p>`);
+      }
+      const show = expanded.has('sorted'), visible = show ? selected : selected.slice(0, 20);
+      const more = selected.length > 20 ? `<button type="button" class="ti-more" data-more="sorted" aria-expanded="${show}">${show ? 'Show 20' : 'Show all ' + selected.length}</button>` : '';
+      const table = study ? studyRows(visible,study,title) :
+        makeTable('ti-compare',title,['Asset','MA20 ext.','New','Net','Latest flags by study'],visible.map(({asset,vote,item}) =>
+          `<tr data-row="${safe(asset.id)}"><th scope="row">${assetLabel(asset,tf)}</th><td>${prior(item.extension20,tf,'ext')}</td>
+            <td>${item.new.length}/${vote.available}</td><td>${signed(item.net)}${deltas(item,tf)}</td>
+            <td class="ti-agree">${item.new.map(id => safe(studies.get(id).name)).join(' · ') || DASH}</td></tr>`).join(''));
+      return block('sorted', `${title} · ${selected.length}/${rows.length}`, table + more);
+    }
     function boards() {
       const rows = index.assets.filter(a => status(a,tf) === 'fresh' && (group === 'All' || a.group === group))
         .map(asset => ({asset, vote:index.confluence[tf][asset.id]})).filter(r => r.vote.available > 0);
+      const top = `${coverage()}<div class="ti-intro"><h2>Confluence</h2>${guide(true)}</div>`;
+      if (sort) return top + ordered(rows);
+      const windows = [1,2,3].filter(n => rows.every(r => Number.isInteger(freshOf(r.vote, n))));
+      if (!windows.includes(freshWin)) freshWin = 2;
       const sections = Object.entries(TITLES).map(([side,title]) => {
         const fresh = side === 'fresh', win = fresh ? freshWin : 2;
         const leaders = sortBoard(rows, side, win);
         const body = leaders.map(({asset,vote}) => {
           const agreeing = (side === 'bull' ? vote.bull_studies : side === 'bear' ? vote.bear_studies : vote.fresh_studies);
-          const names = fresh && win !== 2 ? '' : agreeing.map(id => safe(studies.get(id).name)).join(' · ');
+          const ids = fresh && win !== 2 ? (win === 1 ? fields(asset,tf)?.new : null) : agreeing;
+          const names = ids?.map(id => safe(studies.get(id).name)).join(' · ');
           return `<tr data-row="${safe(asset.id)}"><th scope="row">${assetLabel(asset,tf)}<small class="ti-class">${safe(asset.group)}</small></th>
-            <td class="ti-net">${signed(vote.net)}</td><td>${vote.bull}</td><td>${vote.bear}</td><td>${freshOf(vote, win)}</td><td class="ti-agree">${names || (fresh && win !== 2 ? 'see the 2-bar view for study names' : DASH)}</td></tr>`;
+            <td class="ti-net">${signed(vote.net)}</td><td>${vote.bull}</td><td>${vote.bear}</td><td>${freshOf(vote, win)}</td><td class="ti-agree">${names || (fresh && win !== 2 ? 'see the 2-bar view for study names' : DASH)}${deltas(fields(asset,tf),tf)}</td></tr>`;
         }).join('');
         const label = fresh ? `Most flagged, last ${win} bar${win > 1 ? 's' : ''}` : title;
-        const picker = fresh ? `<div class="ti-groups" role="group" aria-label="Fresh window" style="margin:.3rem 0 .5rem">${[1, 2, 3].map(n => `<button type="button" data-fresh="${n}" aria-pressed="${n === win}">${n} bar${n > 1 ? 's' : ''}</button>`).join('')}</div>` : '';
+        const picker = fresh ? `<div class="ti-groups" role="group" aria-label="Fresh window" style="margin:.3rem 0 .5rem">${windows.map(n => `<button type="button" data-fresh="${n}" aria-pressed="${n === win}">${n} bar${n > 1 ? 's' : ''}</button>`).join('')}</div>` : '';
         return block(side, label, picker + (body ? makeTable('ti-leaders',label,['Asset','Net','Bull','Bear','Fresh',fresh ? `New flags by study (${win} bar${win > 1 ? 's' : ''})` : 'Agreeing studies'],body) : '<p class="ti-empty">No qualifying assets in this selection.</p>'));
       }).join('');
-      return `<div class="ti-intro"><h2>Confluence</h2><p>Bullish families minus bearish families. Each family counts once per side. Fresh counts families with a new flag on the latest completed bars (pick 1, 2 or 3 on the Most flagged board), including neutral flags; a flag from an earlier bar in the window drops out once it has reversed.</p></div>
-        ${jumpLinks(Object.entries(TITLES))}${sections}${coverage()}`;
+      return top + jumpLinks(Object.entries(TITLES)) + sections;
     }
     function studyRows(entries, study, title) {
       if (!entries.length) return '<p class="ti-empty">No matching assets.</p>';
-      return makeTable('ti-ranks',title,['Asset','Reading · ' + study.unit,'State','Latest-bar flags','Last flag'],entries.map(({asset,cell}) =>
-        `<tr data-row="${safe(asset.id)}" class="${status(asset,tf) === 'fresh' ? '' : 'ti-stale'}"><th scope="row">${assetLabel(asset,tf)}</th>
-          <td class="ti-number" title="${safe(cell[0])}">${reading(cell[0])}</td><td>${badge(cell[1])}</td><td class="ti-flag">${flagText(study,cell[2])}</td><td class="ti-last">${lastFlag(study,cell)}</td></tr>`
+      return makeTable('ti-ranks',title,['Asset','Reading · ' + study.unit,'State','Latest-bar flags','Last flag'],entries.map(({asset,cell,item}) =>
+        `<tr data-row="${safe(asset.id)}" class="${status(asset,tf) === 'fresh' ? '' : 'ti-stale'}"><th scope="row">${assetLabel(asset,tf)}${item && sort !== 'new' ? prior(item.extension20,tf,'ext') : ''}</th>
+          <td class="ti-number" title="${safe(cell[0])}">${reading(cell[0])}${own(asset,study,cell,tf)}</td><td>${badge(cell[1])}</td><td class="ti-flag">${flagText(study,cell[2])}</td><td class="ti-last">${lastFlag(study,cell)}</td></tr>`
       ).join(''));
     }
     function ranking(entries, study, side, direction) {
@@ -208,16 +331,18 @@
       const ranked = e => status(e.asset,tf) === 'fresh' && Number.isFinite(e.cell[0]) && e.cell[1] != null;
       const usable = entries.filter(ranked);
       const unranked = entries.filter(e => !ranked(e));
+      const help = study.id === 'td' ? 'Downside exhaustion counts are positive, upside counts negative. A 9 completes a consecutive setup. A qualified 13 completes a nonconsecutive countdown.' : study.help;
+      const top = `${coverage(unranked,study)}<div class="ti-intro"><h2>${safe(study.name)}</h2><p>${safe(help)}</p>${guide(false)}</div>`;
+      if (sort) return top + ordered(sort === 'new' ? fresh : usable, study);
       const directions = Object.keys(SIDES).map(side => {
         const matches = fresh.filter(({cell}) => cell[2].some(id => study.flags[id].side === side))
           .sort((a,b) => compareId(a.asset.id,b.asset.id));
         if (side === 'neutral' && !matches.length) return '';
         return `<div class="ti-flag-section" data-side="${side}"><h4>${SIDES[side]} <span>${matches.length}</span></h4>${studyRows(matches,study,SIDES[side] + ' flags')}</div>`;
       }).join('');
-      return `<div class="ti-intro"><h2>${safe(study.name)}</h2><p>${safe(study.help)}</p></div>
-        ${jumpLinks([['high','Highest'],['low','Lowest'],['flags','Flagging today']])}
-        ${ranking(usable,study,'high',-1)}${ranking(usable,study,'low',1)}${block('flags','Flagging today',directions)}
-        ${unranked.length ? `<details class="ti-coverage"><summary>Stale or unranked · ${unranked.length}</summary>${studyRows(unranked,study,'Stale or unranked')}</details>` : ''}`;
+      const latest = tf === 'D' ? 'Latest daily flags' : 'Latest weekly flags';
+      return top + jumpLinks([['high','Highest'],['low','Lowest'],['flags',latest]]) +
+        ranking(usable,study,'high',-1) + ranking(usable,study,'low',1) + block('flags',latest,directions);
     }
 
     function assetCard(shard) {
@@ -228,28 +353,33 @@
         : US_CURVE_LEGS[asset.id] ? 'US Treasury par curve, ' + US_CURVE_LEGS[asset.id] + ' in bp. Both yields come from the same dated Treasury observation.'
         : asset.barType === 'close-only' ? 'The latest observation is close-only. Moving averages and crossovers use observed closes. Studies that need a high or low show a dash.' : '';
       const totals = Object.keys(FRAMES).map(frame => {
-        const vote = index.confluence[frame][asset.id];
+        const vote = index.confluence[frame][asset.id], item = fields(asset,frame);
         return `<div class="ti-tally ${status(asset,frame) === 'fresh' ? '' : 'ti-stale'}"><strong>${FRAMES[frame]}</strong> ${barStamp(asset,frame)}
-          <p>Net <b>${vote.available ? signed(vote.net) : DASH}</b> · Bull ${vote.bull} · Bear ${vote.bear} · Fresh ${vote.fresh}</p></div>`;
+          <p>Net <b>${vote.available ? signed(vote.net) : DASH}</b> · Bull ${vote.bull} · Bear ${vote.bear} · Fresh ${vote.fresh}</p>
+          ${deltas(item,frame)}${item ? prior(item.extension20,frame,'ext') : ''}</div>`;
       }).join('');
       function detail(study, frame) {
         const cell = shard.rows[study.id][frame];
         const flags = cell[2].length ? `<div class="ti-card-flags">${flagText(study,cell[2])}</div>` : '';
         const history = ages(study,cell);
         return `<td class="${status(asset,frame) === 'fresh' ? '' : 'ti-stale'}">
-          <b class="ti-number" title="${safe(cell[0])}">${reading(cell[0])}</b> ${badge(cell[1])}${barStamp(asset,frame)}<div class="ti-card-text">${safe(cell[4])}</div>${flags}
+          <b class="ti-number" title="${safe(cell[0])}">${reading(cell[0])}</b> ${badge(cell[1])}${own(asset,study,cell,frame)}${barStamp(asset,frame)}<div class="ti-card-text">${safe(description(study,cell[4]))}</div>${flags}
           ${history.length ? `<details class="ti-history"><summary>Flag ages</summary><dl>${history.map(([,label,age]) =>
             `<dt>${safe(label)}</dt><dd>${Number.isInteger(age) ? age + (age === 1 ? ' bar' : ' bars') : '—'}</dd>`).join('')}</dl></details>` : ''}</td>`;
       }
       const rows = index.studies.map(study => `<tr><th scope="row">${safe(study.name)}<small>${safe(study.unit)}</small></th>${detail(study,'D')}${detail(study,'W')}</tr>`).join('');
       return `<button type="button" class="ti-back" data-back>← Back to ${safe(studies.get(currentStudy)?.name || 'Confluence')}</button><div class="ti-intro">
         <h2 tabindex="-1" data-card-title>${safe(asset.id)}${asset.name && asset.name !== asset.id ? ' · ' + safe(asset.name) : ''}</h2>${chartButton(asset)}<p>${safe(asset.group)}</p>${dataNote ? '<p>' + safe(dataNote) + '</p>' : ''}${note ? '<p class="ti-warning" role="note"><strong>History caution.</strong> ' + safe(note) + '</p>' : ''}</div>
-        <div data-asset-chart></div><div class="ti-tallies">${totals}</div>${makeTable('ti-card-table',asset.id + ' studies',['Study','Daily','Weekly'],rows)}`;
+        ${asset.bar_note ? `<p class="ti-warning">${safe(asset.bar_note)}</p>` : ''}
+        ${asset.retained ? '<p class="ti-warning">Retained readings. Source history unavailable.</p>' : ''}
+        <div data-asset-chart></div><div class="ti-tallies">${totals}</div>${guide(true)}
+        ${makeTable('ti-card-table',asset.id + ' studies',['Study','Daily','Weekly'],rows)}`;
     }
 
     function chartOptions(asset) {
       return {load:loadChart, build:index.build_id, owner:host, catalog:index.studies,
-        historyNote: frame => historyNote(asset, frame)};
+        sessionLag: frame => sessionLag(asset,frame), barStatus: frame => status(asset,frame),
+        historyNote: frame => [historyNote(asset, frame), frameDate(asset,frame) === asset.daily && asset.bar_note].filter(Boolean).join(' ')};
     }
     function body(html) {
       host.querySelector('[data-content]').innerHTML = html;
@@ -263,6 +393,23 @@
         throw Error('Unsupported snapshot');
       }
       if (!stillCurrent()) return;
+      let rows, notice;
+      // Legacy releases predate both the row clocks and the comparison file.
+      if (snapshot.assets.some(a => 'sessions_behind' in a)) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 5000);
+        try {
+          const extra = await fetchFile('ta_comparisons.json',snapshot.build_id,controller.signal);
+          if (matches(snapshot,extra)) rows = extra.rows;
+          else notice = 'Comparison data does not match this snapshot. Showing original studies only.';
+        } catch {
+          notice = 'Comparison history unavailable. Showing original studies only.';
+        } finally { clearTimeout(timer); }
+      } else notice = 'This snapshot predates comparison history.';
+      if (!stillCurrent()) return;
+      comparisons = rows;
+      issue = notice;
+      if (!rows) sort = '';
       index = {...snapshot, assets: snapshot.assets.filter(a => !PEGGED.has(a.id))};
       assets = new Map(index.assets.map(a => [a.id,a]));
       studies = new Map(index.studies.map(s => [s.id,s]));
@@ -358,7 +505,7 @@
         heading?.scrollIntoView?.({block:'start'});
         return;
       }
-      if ('retry' in data) { await start(); return; }
+      if ('retry' in data || 'refreshComparisons' in data) { await start(); return; }
       if ('more' in data) {
         if (expanded.has(data.more)) expanded.delete(data.more); else expanded.add(data.more);
       } else if ('group' in data) { group = data.group; expanded.clear(); }
@@ -371,17 +518,24 @@
       const next = [...host.querySelectorAll('[data-' + key + ']')].find(b => b.dataset[key] === data[key]);
       next?.focus({preventScroll:true});
     });
-    host.addEventListener('change', event => {
+    host.addEventListener('change', async event => {
+      if (event.target.matches('[data-sort]')) {
+        sort = event.target.value;
+        expanded.clear();
+        await draw();
+        if (here()) host.querySelector('[data-sort]')?.focus({preventScroll:true});
+      }
       if (event.target.matches('[data-picker]')) {
         if (event.target.value) openCard(event.target.value,'');
         else if (assetId) { assetId = ''; draw(); }
       }
     });
-    let checked = sgtToday();
+    const clock = () => [sgtToday(), nyClose(16), nyClose(17), nyClose(18)].join('/');
+    let checked = clock();
     function resume() {
       if (!here()) document.removeEventListener('visibilitychange', resume);
-      else if (!document.hidden && index && checked !== sgtToday()) {
-        checked = sgtToday();
+      else if (!document.hidden && index && checked !== clock()) {
+        checked = clock();
         draw();
       }
     }

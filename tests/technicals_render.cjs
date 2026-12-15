@@ -10,6 +10,8 @@ const script = fs.readFileSync(path.join(site, 'technicals.js'), 'utf8');
 const groups = ['All', 'FX G10', 'FX Asia/EM', 'Metals', 'Indices', 'Commodities', 'Rates'];
 const safe = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const sides = ['bull','bear','fresh'];
+const labelOf = (study,text) => study.id === 'td'
+  ? text.replace(/\bbuy\b/gi,'Downside').replace(/\bsell\b/gi,'Upside') : text;
 const labels = {bull:'Bullish',bear:'Bearish',neutral:'Neutral'};
 const errors = [], report = [];
 const shown = n => n == null ? '—' : String(Number(n.toFixed(n && Math.abs(n)<0.001 ? 6 : 3)));
@@ -109,7 +111,12 @@ const q=(ctx,s)=>ctx.host.querySelector(s);
 const all=(ctx,s)=>[...ctx.host.querySelectorAll(s)];
 function click(ctx,s){const el=q(ctx,s);assert.ok(el,s);el.click();}
 function compareStamp(tr,asset,t){assert.equal(tr.querySelector('time').textContent,stamp(asset,t));
-  if(tr.matches('tr')) assert.equal(Boolean(tr.querySelector('.ti-warning')),Boolean(asset.historyWarning && (asset.id!=='AUDCNH' || t==='W')));}
+  if(tr.matches('tr')) {
+    const notices=[...tr.querySelectorAll('.ti-warning')].map(x=>x.textContent);
+    assert.equal(notices.includes('History caution'),Boolean(asset.historyWarning && (asset.id!=='AUDCNH' || t==='W')));
+    if (asset.bar_note && stamp(asset,t)===asset.daily) assert.ok(notices.includes(asset.bar_note));
+  }
+}
 function board(ctx,idx,t,group) {
   for (const side of sides) {
     const expected=expectedBoard(idx,t,group,side), rows=all(ctx,'[data-block="'+side+'"] tr[data-row]');
@@ -119,7 +126,7 @@ function board(ctx,idx,t,group) {
       assert.deepEqual(Array.from(tr.cells).slice(1,5).map(td=>Number(td.textContent)),[v.net,v.bull,v.bear,v.fresh]);
       assert.equal(tr.querySelector('.ti-class').textContent,a.group);
       compareStamp(tr,a,t);
-      assert.equal(tr.cells[5].textContent,v[side+'_studies'].map(id=>idx.studies.find(s=>s.id===id).name).join(' · ')||'—');
+      assert.equal(tr.cells[5].firstChild.textContent,v[side+'_studies'].map(id=>idx.studies.find(s=>s.id===id).name).join(' · ')||'—');
     }
   }
 }
@@ -137,7 +144,9 @@ function studyView(ctx,read,idx,id,t,group,expandHigh=false) {
     assert.deepEqual(rows.map(tr=>tr.dataset.row),want.map(a=>a.id),s.name+' '+side);
     for (const [i,tr] of rows.entries()) {
       const a=want[i], c=shard.rows[a.id][t];
-      assert.equal(tr.cells[1].textContent,shown(c[0]));
+      assert.equal(tr.cells[1].firstChild.textContent,shown(c[0]));
+      const rank=idx.extra?.[a.id]?.[t]?.ranks[id];
+      if(rank?.[0]!=null) assert.equal(tr.cells[1].querySelector('.ti-prior')?.dataset.ownRank,String(rank[0]));
       assert.equal(tr.cells[1].title,String(c[0]));
       assert.equal(tr.cells[2].textContent,labels[c[1]]||'Unavailable');
       assert.equal(tr.cells[3].textContent,c[2].map(id=>s.flags[id].label).join(' · ')||'—');
@@ -182,9 +191,9 @@ function testCard(ctx,read,idx,id) {
       compareStamp(cell,asset,t);
       assert.equal(cell.querySelector('.ti-number').textContent,shown(actual[0]));
       assert.equal(cell.querySelector('.ti-badge,.ti-muted').textContent,labels[actual[1]]||'Unavailable');
-      assert.equal(cell.querySelector('.ti-card-text').textContent,actual[4]);
-      assert.equal(cell.querySelector('.ti-card-flags')?.textContent||'',actual[2].map(k=>s.flags[k].label).join(' · '));
-      assert.deepEqual([...cell.querySelectorAll('dt')].map(x=>x.textContent),Object.values(s.flags).map(f=>f.label));
+      assert.equal(cell.querySelector('.ti-card-text').textContent,labelOf(s,actual[4]));
+      assert.equal(cell.querySelector('.ti-card-flags')?.textContent||'',actual[2].map(k=>labelOf(s,s.flags[k].label)).join(' · '));
+      assert.deepEqual([...cell.querySelectorAll('dt')].map(x=>x.textContent),Object.values(s.flags).map(f=>labelOf(s,f.label)));
       assert.deepEqual([...cell.querySelectorAll('dd')].map(x=>x.textContent),actual[3].map(n=>n==null?'—':n+(n===1?' bar':' bars')));
     }
   }
@@ -194,13 +203,16 @@ async function runData(read,label) {
   const published=read('indicators.json');
   // The desk excludes these managed pairs from the rankings, boards and picker.
   const idx={...published,assets:published.assets.filter(a=>!['USDHKD','USDTRY'].includes(a.id))};
+  const modern = idx.assets.some(a=>'sessions_behind' in a);
+  if (modern) idx.extra=read('ta_comparisons.json').rows;
   const name=id=>idx.studies.find(s=>s.id===id).name;
   for(const theme of ['light','dark']) {
     const ctx=setup(read,theme);
     await ctx.w.MacroDeskTechnicals.render(ctx.host,{esc:safe,active:()=>true});
     assert.equal(ctx.d.documentElement.dataset.theme,theme);
     assert.equal(ctx.w.innerWidth,390);assert.equal(ctx.w.innerHeight,844);
-    assert.deepEqual(ctx.requests,['indicators.json']);
+    assert.deepEqual(ctx.requests,modern?['indicators.json','ta_comparisons.json']:['indicators.json']);
+    assert.equal(!!q(ctx,'[data-sort]'),modern);
     assert.deepEqual(all(ctx,'[data-study]').map(b=>b.title||b.textContent),['Confluence',...idx.studies.map(s=>s.name)]);
     assert.deepEqual(all(ctx,'[data-group]').map(b=>b.textContent),groups);
     assert.deepEqual(all(ctx,'[data-picker] option').slice(1).map(op=>op.value).sort(),idx.assets.map(a=>a.id).sort());

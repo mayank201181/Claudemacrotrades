@@ -40,6 +40,8 @@
   const SHORT_FLAGS = {golden:'50/200', death:'50/200', price_up:'P/200', price_down:'P/200',
     zero_up:'0', zero_down:'0', signal_up:'Sig', signal_down:'Sig', inside_bar:'IB', nr4:'NR4', nr7:'NR7',
     buy9:'9', buy13:'13', sell9:'9', sell13:'13'};
+  const TD_FLAGS = {buy9:'Downside setup 9', sell9:'Upside setup 9',
+    buy13:'Downside countdown 13', sell13:'Upside countdown 13'};
 
   const isLower = id => STUDIES[id]?.[0] === pane;
   const label = id => STUDIES[id][1];
@@ -190,7 +192,7 @@
       updateMarkers();
     }
 
-    function readout(host, date) {
+    function readout(host, date, reference = () => 'no close', signed = n => n.toFixed(2)) {
       const i = lookup.get(date), rows = [];
       if (i != null) for (const [id, {data, flags}] of entries) {
         const row = document.createElement('div');
@@ -198,8 +200,11 @@
         const heading = document.createElement('strong');
         const fields = STUDIES[id][2], unit = catalog.get(id)?.unit;
         const value = data.reading[i];
+        const comparison = series => Number.isFinite(series[i-1]) ?
+          signed(series[i]-series[i-1]) + ' vs prior' : 'no prior';
         const suffix = unit && !label(id).includes(unit) ? ' ' + unit : '';
-        heading.textContent = label(id) + ' · ' + (Number.isFinite(value) ? String(value) + suffix : '—');
+        heading.textContent = label(id) + ' · ' + (Number.isFinite(value) ?
+          String(value) + suffix + ' · ' + comparison(data.reading) : '—');
         row.append(heading);
         for (const [index, field] of fields.entries()) {
           if (field === 'reading') continue;
@@ -209,14 +214,16 @@
           const tint = field === 'macd_hist' ? color(component < 0 ? 'neg' : 'pos') : lineColor(index);
           item.style.setProperty('--tc-swatch', tint);
           item.className = 'tc-component';
-          item.textContent = FIELD_NAMES[field] + ' ' + Number(component.toFixed(format.precision));
+          item.textContent = FIELD_NAMES[field] + ' ' + Number(component.toFixed(format.precision)) +
+            ' · ' + (isLower(id) ? comparison(valueAt(data,field)) : reference(component));
           item.title = String(component);
           row.append(item);
         }
         for (const flag of flags.get(i) || []) {
           const note = document.createElement('span');
           note.className = 'tc-event';
-          note.textContent = flagMeta(id, flag)?.label || flag.replaceAll('_', ' ');
+          note.textContent = id === 'td' && Object.hasOwn(TD_FLAGS,flag) ? TD_FLAGS[flag] :
+            flagMeta(id, flag)?.label || flag.replaceAll('_', ' ');
           row.append(note);
         }
         rows.push(row);
