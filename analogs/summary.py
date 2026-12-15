@@ -63,12 +63,14 @@ def _choose(x, sd, five, twenty, h):
     return keep, "SPX120", note
 
 
-def _tells(series, x, idx, left):
+def _tells(series, x, idx, left, final):
     """Report only subsequent SPX changes, with a separate denominator for each comparison."""
     rows = []
     def add(label, yes, valid=True, note=""):
         a, b = left[valid & yes], left[valid & ~yes]
         rows.append(dict(label=label, yes_n=len(a), no_n=len(b), yes=_median(a), no=_median(b),
+                         up_yes=int((valid & yes & (final>=0)).sum()), up_n=int((valid & (final>=0)).sum()),
+                         down_yes=int((valid & yes & (final<0)).sum()), down_n=int((valid & (final<0)).sum()),
                          note=note if len(a)+len(b) else "No eligible observations. "+note))
 
     def move(asset, base=None):
@@ -167,8 +169,15 @@ def _rolling(series, now):
     idx = np.array(sorted(keep, key=lambda i: (np.sum((scaled(i, 0)-today)**2), i)))
     path = 100*(p[idx[:, None]+np.arange(h+1)] / p[idx, None]-1)
     final, low = path[:, -1], path.min(axis=1)
+    # Use the same comparison dates. This cut is set by the VIX tape,
+    # independent of what happened after the matches.
+    vix = series.get("VIX")
+    if vix is not None and len(vix) and sample == "BOTH":
+        subset = final[x.index[idx] >= vix.index.min()]
+        if 0 < len(subset) < len(idx):
+            summary["recent"] = dict(n=len(subset), up=int((subset >= 0).sum()), median=_median(subset))
     after = 100*(p[idx+h]/p[idx+5]-1)
-    summary.update(median=_median(final), low=_median(low), tells=_tells(series, x, idx, after))
+    summary.update(median=_median(final), low=_median(low), tells=_tells(series, x, idx, after, final))
     labels = (("Stabilise or rebound", "Keep falling", "Much worse") if sample == "BOTH"
               else ("Flat or higher", "Smaller loss", "Loss of at least one horizon SD"))
     outcome = np.where(final >= 0, 0, np.where(final <= -sd[idx]*np.sqrt(h), 2, 1))
@@ -209,11 +218,13 @@ def _archive(folder):
     brief = (folder/"brief.html").read_text(encoding="utf-8")
     charts = json.loads(re.search(r'<script type="application/json" id="book">(.*?)</script>', brief, re.S)[1])
     cases = pd.read_csv(folder/"daily_cases.csv")
+    recent = cases[(cases["sample"] == "BOTH_VIX") & (cases.scenario == "All")].iloc[0]
     cases = cases[cases["sample"] == "BOTH"].set_index("scenario")
     early = pd.read_csv(folder/"early_conditions.csv")
     early = early[(early["sample"] == "BOTH") & (early.day == 5) & (early.initial_spx == "All")].set_index("flag")
     summary = {k: clock[k] for k in ("through", "sessions", "first_five", "first_month_end", "prior_5", "prior_20")}
     summary.update(as_of=clock["spx_close"], sample="BOTH", n=int(cases.at["All", "n"]),
+                   recent=dict(n=int(recent.n), up=int(recent.rebound), median=_median([recent.final])),
                    threshold=clock["one_horizon_sd_pct"], median=cases.at["All", "final"], low=cases.at["All", "min_pct"],
                    cases=[], tells=[], note="Archived C04 comparison. Both 5- and 20-session losses matched "
                    "in percent and volatility units. The outcomes describe earlier episodes only.")
@@ -238,6 +249,7 @@ def _archive(folder):
         r = early.loc[flag]
         note = "Historical AA financial paper less Treasury bills." if flag == "cp" else ""
         summary["tells"].append(dict(label=r.condition, yes_n=int(r.yes), no_n=int(r.no),
+                                      up_yes=int(r.yes_r), up_n=int(r.n_r), down_yes=int(r.yes_fall), down_n=int(r.n_fall),
                                      yes=r.median_yes, no=r.median_no, note=note))
     data = json.dumps(dict(summary=summary, pages=pages), ensure_ascii=False, allow_nan=False, separators=(",", ":"))
     BASELINE.write_text(data+"\n", encoding="utf-8")

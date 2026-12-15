@@ -55,9 +55,13 @@
         note:rank && count<h ? `Stops at +${count}. Full history would cross a gap or the reference window.` : ''};
     }
     const lines = [line(lead,0,null,0), ...group.refs.map(([j,d,l],r)=>line(j,r+1,d,l))];
+    const joint = book.legs.length===1 ? null : book.legs.map((name,col)=>({
+      name,unit:book.units[col],moves:group.refs.map(([i,,tail])=>tail>=h?book.traces[i].legs[col].moves[h]:null)
+    }));
     return {title:meta.projected ? meta.symbol+' → SPX' : book.legs[k],
       unit:state.native ? unit : 'Daily vol units', clock:'Sessions from match', lines,
-      daily:true, native:unit, h, w, n:group.n, method:state.method, source:meta.source};
+      daily:true, native:unit, h, w, n:group.n, method:state.method, joint,
+      source:meta.source+' · history from '+day(meta.first)};
   }
 
   function validSummary(s) {
@@ -107,7 +111,7 @@
       if (!alive() || !index) return;
       for (const tag of root.querySelectorAll('[data-age]')) {
         const m=assets.get(tag.dataset.age);
-        const text=m?.last ? age(index,m,Date.now()) : '';
+        const text=m?.last ? age(index,{...m,last:tag.dataset.close||m.last},Date.now()) : '';
         tag.textContent=text;
         tag.hidden=!text;
       }
@@ -165,7 +169,7 @@
       } finally { clearTimeout(timeout); requests.delete(control); }
     }
 
-    const ageTag = symbol => `<span class="ag-stale" data-age="${e(symbol)}" hidden></span>`;
+    const ageTag = (symbol,close='') => `<span class="ag-stale" data-age="${e(symbol)}" data-close="${e(close)}" hidden></span>`;
     const options = (pairs,selected)=>pairs.map(([k,label])=>
       `<option value="${e(k)}"${String(k)===String(selected)?' selected':''}>${e(label)}</option>`).join('');
     const seg = (key,menu,selection=state[key],label=key)=>
@@ -178,7 +182,9 @@
       return `<details class="ag-tells"><summary>${e(short(s.first_five))} tells · fifth close</summary>
         <p>Median SPX move from the fifth close to session ${s.sessions}. Each comparison uses the episodes with both observations.</p>
         <table><thead><tr><th>At the fifth close</th><th>Yes</th><th>No</th></tr></thead><tbody>
-        ${s.tells.map(t=>`<tr><td>${e(t.label)}${t.note?`<small>${e(t.note)}</small>`:''}</td>
+        ${s.tells.map(t=>`<tr><td>${e(t.label)}
+          ${t.up_n && t.down_n?`<small>Seen in ${e(t.up_yes)}/${e(t.up_n)} flat or up endings and ${e(t.down_yes)}/${e(t.down_n)} losses</small>`:''}
+          ${t.note?`<small>${e(t.note)}</small>`:''}</td>
           <td>${entry(t.yes_n,t.yes)}</td><td>${entry(t.no_n,t.no)}</td></tr>`).join('')}</tbody></table>
         <p>${e(s.note)} The third group lost at least one horizon standard deviation, using each episode’s prior volatility.
         For the reference close that distance was ${signed(-s.threshold)}.</p></details>`;
@@ -192,15 +198,20 @@
             ${c.n?'':'disabled'} class="ag-case ag-case${i}" title="${e(c.label)}">
           <span>${labels[i]}</span><strong>${c.n}<small> / ${s.n}</small></strong>
           <span class="ag-terminal">${signed(c.final)}</span>
-          <small>Low ${signed(c.low,'%',1)}</small></button>`;
+          <small>+5 · ${signed(c.five,'%',1)}</small><small>Low ${signed(c.low,'%',1)}</small></button>`;
       }).join('');
+      const context=s.recent?`<p class="ag-context">Full-sample median <b>${signed(s.median)}</b>.
+        Since VIX history began, ${e(s.recent.up)}/${e(s.recent.n)} finished flat or higher.
+        Median <b>${signed(s.recent.median)}</b>.</p>`:'';
       const copy=s.n ? `<div class="ag-row ag-syn-date"><b>SPX through ${e(day(s.through))}</b>
           <span>${s.sessions} sessions · ${s.n} episodes</span></div>
-        <p>${s.sample==='BOTH'?`SPX fell ${signed(-s.prior_5).replace('+','')} over 5 sessions and ${signed(-s.prior_20).replace('+','')} over 20. Both moves matched in percent and volatility units.`:
+        <p>${state.archive?'The December study favoured an attempt to stabilise. Support for a lasting January rebound was weaker.':
+          s.sample==='BOTH'?`SPX fell ${signed(-s.prior_5).replace('+','')} over 5 sessions and ${signed(-s.prior_20).replace('+','')} over 20. Both moves matched in percent and volatility units.`:
           'Joint loss sample unavailable. Using the closest 120-session SPX histories.'}
          Select a path for its overlays.</p>
         <div class="ag-tiles">${cards}</div>
-        <div class="ag-foot">Counts · median final move · median low from match</div>
+        <div class="ag-foot">Counts · median finish, fifth close and low from match</div>
+        ${context}
         ${tells(s)}` : `<p>${e(s.note)}</p>`;
       $('.ag-brief').innerHTML=`<div class="ag-row ag-head"><div><h2>Three paths</h2>
         <div class="ag-ref">${state.archive?'Archived':'Weekly'} · ${e(day(s.as_of))} ${state.archive?'':ageTag('SPX')}</div></div>
@@ -283,7 +294,7 @@
       const symbol=v==='macro'?p.id.slice(('macro-'+state.panel+'-').length):'SPX';
       const ageKey=assets.has(symbol)?symbol:null;
       $('.ag-local').innerHTML=html+`<select aria-label="${label}" data-input="${key}">${sel}</select>
-        <div class="ag-ref">${isFixed?'Fixed comparison':'Reference'} · ${e(day(p.lines[0].end))} ${isFixed||!ageKey?'':ageTag(ageKey)}</div>
+        <div class="ag-ref">${isFixed?'Fixed comparison':'Reference'} · ${e(day(p.lines[0].end))} ${isFixed||!ageKey?'':ageTag(ageKey,p.lines[0].end)}</div>
         <p>${e(p.subtitle)}</p>`;
       updateAges();
       return p;
@@ -336,6 +347,12 @@
       brief(); show();
     }
 
+    function scrollToChart() {
+      const top=$('.ag-explore').getBoundingClientRect().top;
+      const bar=document.querySelector('.topbar')?.getBoundingClientRect().height || 0;
+      window.scrollBy({top:top-bar-8,behavior:'instant'});
+    }
+
     async function load(mayReload=true) {
       const ticket=++epoch;
       chartStop?.();
@@ -354,7 +371,7 @@
           {timeZone:'Asia/Singapore',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
         root.innerHTML=`<div class="ag-bar ag-row"><div><h1>Analogs</h1>
           <span>${e(stamp)} SGT · ${count} charts</span></div>
-          <button data-action="retry">Refresh</button></div>
+          <div class="ag-tools"><button data-action="chart">Chart ↓</button><button data-action="retry">Refresh</button></div></div>
           <section class="ag-brief" aria-label="SPX summary"></section>
           <section class="ag-explore" aria-label="Overlay explorer">
             <div class="ag-choose"></div><div class="ag-stage"></div></section>
@@ -376,6 +393,7 @@
       const b=ev.target.closest('button');
       if (!b || !root.contains(b) || b.disabled) return;
       if (b.dataset.action==='retry') return load();
+      if (b.dataset.action==='chart') return scrollToChart();
       if (b.dataset.set) return change(b.dataset.set,b.dataset.value);
       if (b.dataset.action==='find') {
         const panel=$('.ag-find');
@@ -389,7 +407,7 @@
       if (b.dataset.case) {
         state.caseId=b.dataset.case;
         change('view','cases');
-        $('.ag-explore').scrollIntoView({block:'start'});
+        scrollToChart();
       }
     });
     root.addEventListener('change',ev=>{
@@ -413,6 +431,19 @@
       }
     });
     load();
+  }
+
+  function allLegs(p,e) {
+    if (!p.joint) return '';
+    const heading=p.lines.slice(1).map((l,i)=>`<th class="ag-line${i+1}"><i></i>
+      ${e(short(l.end))}<br>${e(l.end.slice(0,4))}</th>`).join('');
+    const body=p.joint.map(({name,unit,moves})=>{
+      const cells=moves.map(v=>`<td>${signed(v,'',unit==='bp'?1:2)}</td>`).join('');
+      return `<tr class="${name===p.title?'ag-current':''}"><th>${e(name)}<small>${e(unit)}</small></th>${cells}</tr>`;
+    }).join('');
+    return `<details class="ag-joint"><summary>All six legs at +${p.h}</summary>
+      <p>Each column follows one joint match. Yield changes are in basis points.</p>
+      <div><table><thead><tr><th>Match</th>${heading}</tr></thead><tbody>${body}</tbody></table></div></details>`;
   }
 
   function plot(box,p,e) {
@@ -455,7 +486,7 @@
        </div>
        <div class="ag-axis">${e(p.clock)}</div>
        <div class="ag-row ag-hint"><span>Drag to inspect · pinch to zoom</span><button data-unhide>Show all</button></div>
-       ${stats}<div class="ag-leghead"><span>Start to match · tap to hide</span>
+       ${stats}${p.daily?allLegs(p,e):''}<div class="ag-leghead"><span>Start to match · tap to hide</span>
        <span>${p.daily?'+'+p.h+' move':'Calendar dates'}</span></div>
        <div class="ag-legend">${rows}</div>
        <div class="ag-foot">${e(p.source)}${p.daily?' · reference '+e(day(asOf)):''}</div>`;

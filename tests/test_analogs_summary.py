@@ -66,9 +66,17 @@ def test_joint_losses_order_spacing_and_case_paths():
     above = [i for i in selected if x.iloc[i+5] > x.iloc[i+1:i+6].mean()]
     flag = summary["tells"][0]
     assert flag["yes_n"] == len(above)
+    assert flag["up_yes"] == sum(x.iloc[i+h] >= x.iloc[i] for i in above)
+    assert flag["down_yes"] == len(above)-flag["up_yes"]
+    assert flag["up_n"] + flag["down_n"] == len(selected)
     rem = [100*(x.iloc[i+h]/x.iloc[i+5]-1) for i in above]
     assert flag["yes"] == pytest.approx(np.median(rem), abs=1e-5)
     assert summary["tells"][2]["yes"] is None
+    era = selected[len(selected)//2]
+    cut, _ = build({"SPX": x, "VIX": x.iloc[era:]}, CLOSE.iloc[-1])
+    moves = [100*(x.iloc[i+h]/x.iloc[i]-1) for i in selected if i>=era]
+    assert cut["recent"] == dict(n=len(moves), up=sum(a >= 0 for a in moves), median=round(float(np.median(moves)),5))
+    assert cut["cases"] == summary["cases"]
 
 
 def test_short_exchange_month_no_joint_loss_and_delayed_funding():

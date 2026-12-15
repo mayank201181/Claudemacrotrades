@@ -23,10 +23,13 @@
 .ag :is(p,small,.ag-ref,.ag-hint,.ag-foot,.ag-axis,.ag-bar span) { color: var(--muted); font-size: 12px; }
 .ag small { display: block; }
 .ag p { line-height: 1.5; }
+.ag .ag-context { color: var(--ink); }
 .ag-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
 .ag-bar { margin: 0 0 12px; }
 .ag-bar h1 { display: inline-block; margin-right: 12px; }
 .ag-bar button { border: 0; color: var(--accent); font-weight: 600; }
+.ag-tools { flex: none; }
+.ag-tools [data-action=chart] { display: none; }
 .ag :is(.ag-stale, .ag-stale p) { color: var(--warn); font-weight: 600; }
 .ag-stale:not(:empty) { margin-left: 4px; }
 .ag-brief, .ag-explore { background: var(--panel); border: 1px solid var(--line);
@@ -113,6 +116,13 @@
   font-size: 13px; border-radius: 7px; margin-bottom: 8px; }
 .ag-leghead { display: flex; color: var(--muted); font-size: 12px; justify-content: space-between;
   border-bottom: 1px solid var(--line); padding: 6px 2px; }
+.ag-joint > div { overflow-x: auto; }
+.ag-joint table { width: 100%; border-collapse: collapse; margin-top: 5px; }
+.ag-joint th, .ag-joint td { text-align: right; font-size: 11px; padding: 5px 3px;
+  white-space: nowrap; border-bottom: 1px solid var(--line); }
+.ag-joint tr > :first-child { text-align: left; }
+.ag-joint th i { display: block; width: 17px; background: var(--trace); height: 3px; margin-left: auto; }
+.ag-joint .ag-current { background: var(--accent-soft); }
 .ag-legend { margin: 0 0 8px; }
 .ag-entry i, .ag-tip i { display: block; width: 18px; height: 3px; border-radius: 2px; background: var(--trace); }
 .ag-tip i { width: 10px; }
@@ -130,13 +140,18 @@
   .ag-tiles { grid-template-columns: minmax(0,1fr); }
   .ag .ag-case { grid-template-columns: 1fr auto; align-items: center; }
   .ag-case strong { font-size: 20px; justify-self: end; }
-  .ag-case small { justify-self: end; }
-  .ag-case .ag-terminal { margin: 0; }
+  .ag-case > small { justify-self: end; }
+  .ag-case .ag-terminal { margin: 0; grid-row: 2 / 4; align-self: center; }
 }
 @media (max-width: 1040px) {
   .ag-groups { grid-template-columns: minmax(0,1fr); }
   .ag-groups > div { display: grid; grid-template-columns: 65px minmax(0,1fr); align-items: center; }
   .ag-groups > div > span { margin: 0; }
+}
+@media (max-width: 899px) {
+  .ag-tools [data-action=chart] { display: inline-block; }
+  .ag-tools button { padding: 4px; }
+  .ag-bar h1 { display: block; }
 }
 @media (max-width: 640px) {
   .ag-open #mainTabs { order: 10; flex-basis: 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }

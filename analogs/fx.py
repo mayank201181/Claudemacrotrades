@@ -14,8 +14,10 @@ from hybrid import duka_guard, transport
 from technicals import data, feeds
 
 
-PAIRS = tuple(sorted(s for s, (group, _) in feeds.assets().items()
-                     if group.startswith("FX ") and len(s) == 6))
+# Run both queues in desk order. Never silently drop a less liquid pair.
+CORE = ("EURUSD", "GBPUSD", "USDJPY", "AUDUSD", "USDCAD", "USDCNH", "USDKRW", "EURGBP", "AUDJPY")
+PAIRS = CORE + tuple(sorted(s for s, (group, _) in feeds.assets().items()
+                            if group.startswith("FX ") and len(s) == 6 and s not in CORE))
 REFUSED = {401, 403, 429, 451}
 
 

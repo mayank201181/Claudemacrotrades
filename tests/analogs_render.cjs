@@ -161,6 +161,10 @@ async function charts(){
   await p.check('[data-flag=native]');
   await show();
   assert.match(await p.locator('.ag-plot-head').innerText(),/bp/);
+  await p.click('.ag-joint summary');
+  assert.equal(await p.locator('.ag-joint tbody tr').count(),6);
+  assert.match(await p.locator('.ag-joint .ag-current th').innerText(),/US10Y/);
+  assert.equal(await p.locator('.ag-joint .ag-current td').count(),(await p.locator('.ag-entry').count())-1);
   await cmd('view','macro');await show();
   await cmd('view','capex');await show();
   await cmd('edition','archive');
