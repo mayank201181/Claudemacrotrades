@@ -30,6 +30,9 @@
     "current_tercile_differences": [],
     "definitions_sha256": "9a6d1e9c6bbf164d90635d944967f75377cb2acb1863a57a0950f7edc6c4ccdb",
     "e1_vs_tl1_tercile_differences": {
+      "US2Y10Y": 2,
+      "US2Y30Y": 1,
+      "US5Y30Y": 2,
       "UST10Y": 1
     },
     "histories": 129,
