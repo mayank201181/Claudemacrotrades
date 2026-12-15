@@ -1,0 +1,13 @@
+event,release_date,provider,capture_utc,channel,source_url,basis,timezone,proposed_release_utc,proposed_conference_utc,published_utc,caveat
+ID_BI,2026-12-16,Bank Indonesia,2026-12-15T00:26:03Z,exa_search,https://www.bi.go.id/en/publikasi/kalender/Default.aspx,issuer_date,Asia/Jakarta,,,,no_hour
+ID_BI,2026-12-16,FXStreet,2026-12-15T00:26:30Z,exa_search,https://www.fxstreet.com/economic-calendar/event/d7bcbb07-b8d9-4d2d-ba25-acb0ab854975,calendar,Asia/Jakarta,2026-12-16T07:30:00Z,,,conflicting_vendor_hours
+ID_BI,2026-12-16,Sonsero,2026-12-15T00:26:31Z,exa_search,https://sonsero.com/regions/economic-calendar/bank-indonesia-interest-rate-decision/,tradingview_calendar,Asia/Jakarta,2026-12-16T07:30:00Z,,,conflicting_vendor_hours
+ID_BI,2026-12-16,For-Ex.News,2026-12-15T00:26:31Z,exa_search,https://for-ex.news/en/calendar/event/id-interest-rate-decision/,calendar,Asia/Jakarta,2026-12-16T07:30:00Z,,,conflicting_vendor_hours
+ID_BI,2026-12-16,Kabar Palangka Raya,2026-12-15T00:26:31Z,exa_search,https://kabarpalangkaraya.id/detail/27672/bi-gelar-rdg-terakhir-2026-pada-15-16-desember-bi-rate-diumumkan-rabu-siang,usual_hour_only,Asia/Jakarta,2026-12-16T07:00:00Z,,2026-12-09T06:54:31Z,approximate|not_scheduled
+SE_RIKS,2026-12-16,Sveriges Riksbank,2026-12-15T00:26:05Z,exa_search,https://www.riksbank.se/en-gb/press-and-published/calendar/calendar-2026/,issuer_exact,Europe/Stockholm,2026-12-16T08:30:00Z,2026-12-16T10:00:00Z,,announcement_after_meeting
+PH_BSP,2026-12-17,Bangko Sentral ng Pilipinas,2026-12-15T00:26:31Z,exa_search,https://www.bsp.gov.ph/Pages/PriceStability/ScheduleOfMeetingsOfTheAdvisoryCommitteeAndMonetaryBoardOnMonetaryPolicy.aspx,issuer_date,Asia/Manila,,,,no_hour
+PH_BSP,2026-12-17,FXStreet,2026-12-15T00:26:31Z,exa_search,https://www.fxstreet.com/economic-calendar/event/4b4678ac-3b17-49bc-b0c1-91a413d3ba61,calendar,Asia/Manila,2026-12-17T07:00:00Z,,,conflicting_vendor_hours
+PH_BSP,2026-12-17,CreditEQ,2026-12-15T00:26:31Z,exa_search,https://crediteq.com/ahead,calendar,Asia/Manila,2026-12-17T06:30:00Z,2026-12-17T07:30:00Z,,conflicting_vendor_hours
+TH_BOT,2026-12-23,Bank of Thailand,2026-12-15T00:26:04Z,exa_search,https://www.bot.or.th/en/our-roles/monetary-policy/mpc-meeting.html,issuer_date,Asia/Bangkok,,,,combine_with_standard_time
+TH_BOT,2026-12-23,Bank of Thailand,2026-12-15T00:26:04Z,exa_search,https://www.bot.or.th/en/news-and-media/news/mpc.html,issuer_standard,Asia/Bangkok,2026-12-23T07:00:00Z,2026-12-23T07:30:00Z,,combine_with_issuer_date
+TH_BOT,2026-12-23,FXMacroData,2026-12-15T00:26:39Z,exa_search,https://fxmacrodata.com/central-bank-decisions/bot,calendar,Asia/Bangkok,2026-12-23T07:00:00Z,,,planned_only
