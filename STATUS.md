@@ -2170,8 +2170,12 @@ a compliance view). Details in `docs/history.md`.
     column (`scripts/trendlabels/trend_stats.py`): counter-trend close vs MA20 percentile, P95/P98/max, past episodes at
     this depth realigned vs flipped first, realigned and held 30 sessions; aligned MA5-MA35 gap percentile; plus
     **Attention** and **Strength** sorts, **4H** column and Daily x 4H agree/split filter, **Unreviewed changes** and
-    **Mark all reviewed** (browser-local). Open: 4H and trend stats are dashboard only, not yet in the desk pack or input
-    bundle (same-facts rule: add both together if wanted); FX trend stats rest on ~2.7y of history.
+    **Mark all reviewed** (browser-local). IN THE TAKEAWAYS (PR #550 merged eccfd59, Codex clear after 3 P1s): the
+    4H job also writes `h4_digest.txt` (`technicals/h4_digest.py`, < 14 KB, price free: current 4H rows by |strength|;
+    Trend statistics per TL1 row with its own bar date and STALE lag) to `technicals-h4-data`; desk pack section T2
+    (Fable, Opus) and input bundle section 2i (Gemini three) print it, judging the 4H build (3 h) and the labels
+    snapshot (26 h) apart. Yield-spread statistics in native bp. Project copies of deskpack.py and bundle.py = main.
+    FX trend stats rest on ~2.7y of history.
 
 87. **Hybrid Evolving: Rankings table + Attention Scanner (15 Dec 2026; owner's ask, thread "Upgrade Hybrid evolving
     and attention views", from two photos of his office hybrids dashboard).** LIVE (PR #545, Codex P1 fixed then clear).
