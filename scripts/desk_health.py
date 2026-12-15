@@ -166,8 +166,8 @@ def countries_tab(doc, report, now, expected):
 def cftc_tab(doc, now):
     meta = doc["meta"]
     # Newest position date whose release (15:30 ET, 20:30 UTC used) is more than 6 h old, on the CFTC schedule:
-    # Tuesday out Friday until 8 Dec 2026, then Monday out Wednesday and Wednesday out Friday (cftc_live.build).
-    from cftc_live.build import expected_report
+    # Tuesday out Friday until 8 Dec 2026, then Monday out Wednesday and Wednesday out Friday (stdlib-only module).
+    from cftc_live.schedule import expected_report
     exp, _ = expected_report(now - timedelta(hours=6))
     expected = iso(exp)
     got = iso(meta.get("report_date"))
