@@ -523,6 +523,38 @@ def investing_index(s, root, now, mode):
     return f[~f.index.duplicated(keep="last")].sort_index()
 
 
+def previous_cash_bar(s, root, target, daily):
+    """Restore an entire already-closed native print when a revision blanks it.
+
+    Only the same day's prior, successful acquisition qualifies. Never join
+    OHLC columns across sources, use the next session's quote or replace a
+    revised observation. The ordinary candle validator still runs afterwards.
+    """
+    ledger, bars = root / "coverage.csv", root / "bars" / f"{s}.csv"
+    if (s not in market_sources.INDEX or s == "MOVE" or target not in daily.index
+            or not daily.loc[target, OHLC].isna().any() or not ledger.is_file() or not bars.is_file()):
+        return False
+    proof = pd.read_csv(ledger, dtype=str, keep_default_na=False).set_index("asset")
+    if s not in proof.index or proof.index.has_duplicates:
+        return False
+    row = proof.loc[s]
+    source = f"Yahoo chart | {yahoo_ticker(s)} exchange daily OHLC"
+    date = str(target.date())
+    if (row.get("source") not in {source, source + "; last cash quote verified vs same-date Investing close"}
+            or row.get("status") != "fresh" or row.get("bar_type") != "ohlc"
+            or not all(row.get(k) == date for k in ("last", "state_last", "expected"))):
+        return False
+    old = pd.read_csv(bars, index_col="date", float_precision="round_trip")
+    if old.empty or old.index[-1] != date or old.index.has_duplicates:
+        return False
+    saved = old.loc[date, OHLC]
+    observed = daily.loc[target, OHLC].dropna()
+    if saved.isna().any() or not saved.loc[observed.index].eq(observed).all():
+        return False
+    daily.loc[target, OHLC] = saved
+    return True
+
+
 def verified_last_close(s, root, target, mode, as_of=None):
     """Supply a missing Yahoo D1 close only with the same ticker's latest cash-index quote,
     its actual local session date and a separate same-day cash-index closing print."""

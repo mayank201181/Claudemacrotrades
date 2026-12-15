@@ -126,8 +126,7 @@ def clock(s, now):
 
 WEEK_CALENDARS = {
     **EXCHANGES,
-    **{s: "CMES" for s in f.FUTURES if s != "BRENT"},
-    "BRENT": "ICE",
+    **{s: "CMES" for s in f.FUTURES},  # BZ=F is the NYMEX financial contract.
     "DXY": "ICE",
     "HUF5YIRS": "MNB_VIBER",
 }
@@ -386,6 +385,12 @@ def get(s, root, now, mode):
                         src += "; last cash quote verified vs same-date Investing close"
                 except Exception as exc:
                     reason += f"; missing latest close verification: {exc}"
+            if mode == "refresh" and s in f.market_sources.INDEX:
+                try:
+                    if f.previous_cash_bar(s, root, target, daily):
+                        reason += "; prior completed same-session index candle"
+                except (OSError, KeyError, TypeError, ValueError) as exc:
+                    reason += f"; prior candle check unavailable ({type(exc).__name__})"
             if (s == "MOVE" or len(daily) < 100) and s in f.market_sources.INDEX:
                 try:
                     primary = f.investing_index(s, root, now, mode)

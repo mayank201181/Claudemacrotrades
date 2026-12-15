@@ -68,7 +68,7 @@ def test_retry_updates_complete_manifest_but_only_refetches_late_symbols(tmp_pat
     assert len(merged) == 3 and merged.state_last.eq(DAY).all()
 
 
-def test_forex_or_futures_failure_holds_previous_release_even_with_fresh_etf(tmp_path, monkeypatch):
+def test_late_futures_cohort_is_retried_then_published_as_late(tmp_path, monkeypatch):
     rows = [_row(SYMBOL, DAY), _row("CPER", DAY, "etf", "Commodities"),
             _row("WTI", PREV, "continuous_front_future", "Commodities")]
     calls = []
@@ -80,10 +80,10 @@ def test_forex_or_futures_failure_holds_previous_release_even_with_fresh_etf(tmp
 
     monkeypatch.setattr(daily.SHARED, "pause", lambda *_: None)
     monkeypatch.setattr(data, "run", refresh)
-    monkeypatch.setattr(daily, "publish", lambda *a, **k: pytest.fail("publication should be blocked"))
-    with pytest.raises(RuntimeError, match="front futures"):
-        daily.run(tmp_path, tmp_path / "out", None, NOW)
-    assert calls == [None, ["WTI"], ["WTI"]]
+    out = daily.retry_late(rows, tmp_path, NOW, 1)
+    assert calls == [["WTI"], ["WTI"]]
+    # A cohort that stays late is published with its own stale dates, never an aborted release.
+    assert out["late_cohorts"] == ["front futures"] and out["current"] == 2
 
 
 def test_acquisition_grace_is_local_and_bounded_across_dst(monkeypatch):
@@ -141,3 +141,39 @@ def test_overnight_heads_are_observed_then_replaced_by_settled_history(tmp_path)
     _cache(head, daily, NOW + pd.Timedelta(days=1))
     body, _ = feeds.yahoo_frame(symbol, tmp_path, False)
     assert body.loc[DAY, "close"] == 9
+
+
+@pytest.mark.parametrize("s", ["ASX200", "SX5E"])
+def test_cash_index_blank_revision_never_erases_a_proven_close(tmp_path, monkeypatch, s):
+    target, _ = data.clock(s, NOW)
+    dates = pd.bdate_range(end=target, periods=130)
+    daily = pd.DataFrame({"close": range(11, len(dates) + 11)}, index=dates).astype(float)
+    daily["open"] = daily.close
+    daily["high"] = daily.close + 1
+    daily["low"] = daily.close - 1
+    monkeypatch.setattr(feeds, "fetch_yahoo", lambda *a: None)
+    monkeypatch.setattr(feeds, "verified_last_close", lambda *a, **kw: None)
+    monkeypatch.setattr(feeds, "yahoo_frame", lambda *a: (daily.copy(), None))
+    prior, _ = data.get(s, tmp_path, NOW, "refresh")
+    assert prior["status"] == "fresh"
+    data.atomic_csv(pd.DataFrame([prior]), tmp_path / "coverage.csv")
+    daily.loc[target, feeds.OHLC if s == "ASX200" else ["close"]] = float("nan")
+    refreshed, _ = data.get(s, tmp_path, NOW, "refresh")
+    assert refreshed["status"] == "fresh" and "prior completed" in refreshed["reason"]
+    mismatched = daily.copy()
+    mismatched.loc[target, "high"] = 99.
+    assert not feeds.previous_cash_bar(s, tmp_path, target, mismatched)
+    data.atomic_csv(pd.DataFrame([dict(prior, source="other")]), tmp_path / "coverage.csv")
+    assert not feeds.previous_cash_bar(s, tmp_path, target, daily)
+    data.atomic_csv(pd.DataFrame([dict(prior, expected=PREV)]), tmp_path / "coverage.csv")
+    assert not feeds.previous_cash_bar(s, tmp_path, target, daily)
+    data.atomic_csv(pd.DataFrame([prior]), tmp_path / "coverage.csv")
+    assert data.get(s, tmp_path, NOW, "replay")[0]["status"] == "stale"
+
+
+def test_expired_deadline_publishes_late_cohort(tmp_path, monkeypatch):
+    rows = [_row(SYMBOL, DAY), _row("WTI", PREV, "continuous_front_future", "Commodities")]
+    monkeypatch.setattr(daily.SHARED, "remaining", lambda: 0)
+    monkeypatch.setattr(data, "run", lambda *a, **k: pytest.fail("no retry without budget"))
+    out = daily.retry_late(rows, tmp_path, NOW, 1)
+    assert out["late_cohorts"] == ["front futures"] and out["requested"] == []

@@ -154,7 +154,35 @@ def test_no_current_fx_cohort_cannot_be_hidden_by_dxy(monkeypatch):
                 for i in range(180, -1, -1)], "fixture", None
 
     monkeypatch.setattr(tl, "fetch", fetch)
-    with pytest.raises(RuntimeError, match="G10 FX"):
-        tl.build(END, live=True)
+    out = tl.build(END, live=True)
+    assert "G10 FX" in out["late_cohorts"]
     assert calls.count("EURUSD") == 3 and calls.count("DXY") == 1
     assert tl.build(END)["errors"] == {"EURUSD": "OSError"}
+
+
+def test_mof_history_warning_and_unparseable_modern_date(monkeypatch, capsys):
+    def load(url):
+        if "historical/" in url:
+            raise RuntimeError("non-public detail")
+        return ("Date,10Y\nNote,\n" + DAY.isoformat() + ",0\n").encode()
+
+    monkeypatch.setattr(tl, "http", load)
+    assert tl.mof(END)[-1][0] == DAY
+    notice = capsys.readouterr().err
+    assert "history unavailable" in notice and "non-public" not in notice
+    monkeypatch.setattr(tl, "http", lambda url: f"Date,10Y\n{DAY.year}/13/32,0\n".encode())
+    with pytest.raises(ValueError, match="Invalid MOF"):
+        tl.mof(END)
+
+
+def test_mof_does_not_retry_refused_archive(monkeypatch):
+    calls = []
+
+    def refused(url):
+        calls.append(url)
+        raise RuntimeError("source_blocked")
+
+    monkeypatch.setattr(tl, "http", refused)
+    with pytest.raises(RuntimeError, match="source_blocked"):
+        tl.mof(END)
+    assert len(calls) == 1

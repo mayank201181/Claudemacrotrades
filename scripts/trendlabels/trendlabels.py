@@ -36,6 +36,7 @@ last-bar date and how many completed sessions it is behind; anything behind is g
 import argparse
 import csv
 import datetime as dt
+from http.client import HTTPException
 import io
 import json
 import math
@@ -202,11 +203,12 @@ def http(url, timeout=40, tries=3):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
                 return r.read()
-        except Exception as e:  # network or HTTP error: retry with backoff
+        except (OSError, HTTPException) as e:  # network or HTTP error
             if isinstance(e, urllib.error.HTTPError) and e.code in (401, 403):
                 raise RuntimeError("source_blocked") from None
             err = e
-            time.sleep(2 * 2 ** i)
+            if i + 1 < tries:
+                time.sleep(2 * 2 ** i)
     raise RuntimeError(f"{url.split('/')[2]}: {err}")
 
 
@@ -412,9 +414,10 @@ def mof(now_utc=None):
     for url in (f"{base}/historical/jgbcme_all.csv", f"{base}/jgbcme.csv"):
         try:
             raw = http(url)
-        except Exception:
-            if url.endswith("jgbcme.csv"):
+        except (OSError, RuntimeError) as exc:
+            if url.endswith("jgbcme.csv") or str(exc) == "source_blocked":
                 raise
+            print("::warning::MOF history unavailable. Trying the current publication only.", file=sys.stderr)
             continue
         try:
             txt = raw.decode("utf-8")
@@ -427,8 +430,12 @@ def mof(now_utc=None):
             try:
                 y_, m_, d_ = map(int, r[0].strip().replace("-", "/").split("/"))
                 d = dt.date(y_, m_, d_)
-            except Exception:
-                continue  # era-dated history rows (pre-2019) and notes: not needed for a 4-year window
+            except (ValueError, IndexError):
+                # Era-dated pre-2019 observations and footnotes are outside
+                # the history. Never silently drop a malformed modern date.
+                if r and r[0].strip()[:4].isdigit():
+                    raise ValueError("Invalid MOF observation date") from None
+                continue
             v = (r[ci] if ci < len(r) else "").strip()
             if v not in ("", "-"):
                 bars[d] = float(v)
@@ -656,6 +663,7 @@ def build(now_utc=None, *, bars_by_id=None, live=False):
         raise ValueError("Timezone required")
     now_utc = now_utc.astimezone(UTC).replace(microsecond=0)
     records, errors, accepted = {}, {}, {}
+    late = []
     _collect(ASSETS, now_utc, records, errors, accepted)
     if live:
         groups = {a["id"]: (a["cls"], a["src"] == "yahoo_fx") for a in ASSETS}
@@ -665,8 +673,9 @@ def build(now_utc=None, *, bars_by_id=None, live=False):
             pending = [a for a in ASSETS if a["id"] not in fresh and errors.get(a["id"]) != "source_blocked"
                        and (a["id"] in missing or (pause == 15 and a["src"].startswith("yahoo")))]
             if pause is None or not pending:
-                if missing:
-                    raise RuntimeError("No current observations in: " + ", ".join(sorted(set(missing.values()))))
+                # Publish anyway: a shortened session or a blocked source cannot be fixed by waiting,
+                # and every row already carries its own last_date and sessions_behind (stale rows are greyed).
+                late = sorted(set(missing.values()))
                 break
             time.sleep(pause)
             _collect(pending, now_utc, records, errors, accepted)
@@ -675,7 +684,7 @@ def build(now_utc=None, *, bars_by_id=None, live=False):
     rows = [records[a["id"]] for a in ASSETS if a["id"] in records]
     sgt = (now_utc + dt.timedelta(hours=8)).date()
     return dict(version=VERSION, spec=SPEC, run_date=sgt.isoformat(), generated_utc=now_utc.isoformat(),
-                n_assets=len(ASSETS), n_rows=len(rows), n_stale=sum(r["stale"] for r in rows), errors=errors,
+                n_assets=len(ASSETS), n_rows=len(rows), n_stale=sum(r["stale"] for r in rows), late_cohorts=late, errors=errors,
                 rows=rows, reversals=reversals(rows))
 
 
