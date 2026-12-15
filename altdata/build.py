@@ -1,0 +1,132 @@
+"""Alternative data tab: fetch each series in registry.SERIES, compute its comparisons (core.py) and publish
+derived numbers to the alt-data branch, which site/altdata.js and the Takeaways desk pack / input bundle read.
+
+Run: python -m altdata.build --out out
+Writes out/alt.json (every panel) and out/alt_summary.txt (one line per series for the digests). A series that
+fails to fetch keeps the panel with an error line; the job fails only when every series failed.
+"""
+import argparse
+import datetime as dt
+import json
+import pathlib
+import sys
+import traceback
+
+from . import core
+from .registry import SERIES
+
+SGT = dt.timezone(dt.timedelta(hours=8))
+
+
+def pc(x, nd=1, signed=True):
+    if x is None:
+        return "n/a"
+    return f"{x * 100:+.{nd}f}%" if signed else f"{x * 100:.{nd}f}%"
+
+
+def ordinal_pct(p):
+    if p is None:
+        return "pct n/a"
+    n = int(round(p))
+    suf = "th" if 10 <= n % 100 <= 20 else {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th")
+    return f"{n}{suf} pct"
+
+
+def state(latest_date, max_lag, today):
+    age = (today - dt.date.fromisoformat(latest_date)).days
+    return ("current" if age <= max_lag else f"STALE by {age - max_lag} days"), age
+
+
+def read(spec, res):
+    """One plain sentence per series: the comparison, never a raw level alone."""
+    L = res["latest"]
+    k = spec["kind"]
+    if k == "daily":
+        m = L.get("mtd") or {}
+        yrs = L.get("seasonal_years") or []
+        rank = (f"; this week's 7-day average ranks {L['seasonal_rank']} of {len(yrs)} clean years (1 = highest) "
+                f"({', '.join(str(y) for y in yrs)})") if L.get("seasonal_rank") else ""
+        mtd = (f"; month to date ({m['days']} days) {m['diff']:+,} people / {pc(m['yoy'])} day-of-week aligned, "
+               f"{pc(m['yoy_adj'])} holiday-adjusted") if m else ""
+        return (f"7-day YoY {pc(L['yoy7_adj'])} holiday-adjusted ({pc(L['yoy7'])} day-aligned; "
+                f"{ordinal_pct(L['pct_yoy7_adj'])} since {L['pct_start'][:4]}), 28-day {pc(L['yoy28_adj'])}, "
+                f"91-day {pc(L['yoy91'])} ({ordinal_pct(L['pct_yoy91'])}); vs 2019 {pc(L['vs2019_7'])}{mtd}{rank}"
+                + (f". Inside the {L['holiday']} window: comparator is the same day relative to last year's holiday" if L.get("holiday") else ""))
+    if k == "weekly":
+        lvl = ""
+        if res.get("level"):
+            lv = res["level"]["latest"]
+            lvl = f"; 4-week level at the {ordinal_pct(lv['pct'])} since {lv['pct_start'][:4]} (pandemic excluded)"
+        return (f"4-week avg YoY {pc(L['yoy4'])} ({ordinal_pct(L['pct_yoy4'])} since {L['pct_start'][:4]}), "
+                f"13-week {pc(L['yoy13'])} ({ordinal_pct(L['pct_yoy13'])}); week YoY {pc(L['wk_yoy'])}; "
+                f"4-week average ranks {L['seasonal_rank']} of {len(L['seasonal_years'])} for this week of the year{lvl}")
+    p = spec.get("params", {})
+    if p.get("base"):
+        return (f"{pc(L['vs_base'])} vs 1 Feb 2020; YoY {pc(L['yoy'])}; {L['chg']:+.1f} pts over {L['chg_days']} days; "
+                f"level at the {ordinal_pct(L['pct'])} since Feb 2020 (pandemic excluded)")
+    return (f"{L['value']:.2f} vs {L['value'] - L['yoy_diff']:.2f} a year ago; {L['chg']:+.2f} over {L['chg_days']} days; "
+            f"{ordinal_pct(L['pct'])} since {L['pct_start'][:4]} (pandemic excluded)")
+
+
+def one(spec, today):
+    s = spec["fetch"]()
+    k = spec["kind"]
+    if k == "daily":
+        res = core.daily(s)
+    elif k == "weekly":
+        res = core.weekly(s)
+        if spec["id"] == "claims":
+            s4 = s.rolling(4).mean().dropna()
+            res["level"] = core.level(s4, pct_start=dt.date(2000, 1, 1), chart_days=0)
+            res["level"].pop("hist", None)
+    else:
+        res = core.level(s, **spec.get("params", {}))
+    st, age = state(res["latest"]["date"], spec["max_lag"], today)
+    return dict(res, state=st, age_days=age, read=read(spec, res))
+
+
+def summary_line(p):
+    head = f"{p['id']} | {p['name']} ({p['country']}) | as of {p.get('as_of', 'n/a')} | max lag {p['max_lag']}d | "
+    if p.get("error"):
+        return head + f"UNAVAILABLE ({p['error']})"
+    return head + f"{p['state']} | {p['read']}"
+
+
+def build(today=None):
+    now = dt.datetime.now(dt.timezone.utc)
+    today = today or now.astimezone(SGT).date()
+    panels, errors = [], []
+    for spec in SERIES:
+        meta = {k: spec[k] for k in ("id", "name", "group", "country", "kind", "unit", "better", "max_lag", "source", "url", "why")}
+        try:
+            res = one(spec, today)
+            panels.append(dict(meta, as_of=res["latest"]["date"], **res))
+        except Exception as e:  # noqa: BLE001
+            traceback.print_exc()
+            errors.append(spec["id"])
+            panels.append(dict(meta, error=f"{type(e).__name__}: {str(e)[:160]}"))
+    doc = dict(built_at=now.isoformat(timespec="seconds"), today_sgt=today.isoformat(), series=panels, errors=errors)
+    lines = [f"ALT DATA {now:%Y-%m-%dT%H:%MZ} (built {today.isoformat()} SGT) | one line per series: id | name | as of | "
+             "max lag | state at build | comparison read. Descriptive context, no tested edge; recompute STALE from "
+             "'as of' + 'max lag' against your own date."]
+    lines += [summary_line(p) for p in panels]
+    return doc, "\n".join(lines) + "\n"
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default="out")
+    a = ap.parse_args()
+    out = pathlib.Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    doc, txt = build()
+    (out / "alt.json").write_text(json.dumps(doc, separators=(",", ":")) + "\n")
+    (out / "alt_summary.txt").write_text(txt)
+    print(txt)
+    if len(doc["errors"]) == len(SERIES):
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
