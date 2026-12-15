@@ -1,6 +1,8 @@
 """Synthetic, offline C05 release invariants. Public replay lives in research/c05."""
 import datetime as dt
 import json
+import re
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -224,3 +226,18 @@ def test_stale_nulls_duplicates_and_clock(tmp_path):
     data.update(rows=[dict(r, asset="S"+str(i)) for i in range(150)], as_of=r["as_of"])
     txt = ta.text(data, "events\n" * 300)
     assert len(txt.encode()) < ta.LIMIT and all("\nS"+str(i)+" " in txt for i in range(150))
+
+
+def test_pairing_of_late_publication_passes():
+    # Compare the actual weekday slots with the upstream job's timeout.
+    folder = Path(__file__).resolve().parents[1] / ".github/workflows"
+    def slots(name):
+        job = (folder / (name + ".yml")).read_text()
+        return ({int(hour)*60 + int(minute) for minute, hour in
+                 re.findall(r"cron: '(\d+) (\d+) \* \* 1-5'", job)},
+                int(re.search(r"timeout-minutes: (\d+)", job).group(1)))
+    source, timeout = slots("technicals")
+    consumers, _ = slots("trendlabels")
+    for hour in (1, 10):
+        start = next(t for t in source if t // 60 == hour)
+        assert any(timeout < t - start < 60 for t in consumers)
