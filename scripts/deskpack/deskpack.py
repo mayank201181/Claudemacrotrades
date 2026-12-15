@@ -196,10 +196,11 @@ def main():
     try:
         tas = get("trend-data/ta_summary.txt", as_json=False)
         # Freshness from each asset's own bar date, not the build stamp (Codex P1, PR #530).
-        bars = {m.group(1): m.group(2) for m in re.finditer(r"(?m)^(\S+) (\d{6})/\d+ ", tas.split("\nAsset ", 1)[-1])}
+        bars = {m.group(1): m.group(2) for m in re.finditer(r"(?m)^(\S+) (\d{6})/\d+[~*]* ", tas.split("\nAsset ", 1)[-1])}
         def _iso(s):
             return f"20{s[:2]}-{s[2:4]}-{s[4:]}"
-        stale = sorted(a for a, b in bars.items() if fresh_label(_iso(b), today) != "FRESH")
+        stale = sorted([a for a, b in bars.items() if fresh_label(_iso(b), today) != "FRESH"]
+                       + re.findall(r"(?m)^(\S+) \. unavailable", tas.split("\nAsset ", 1)[-1]))
         newest = max(bars.values()) if bars else None
         tas_state = (f"newest bar {_iso(newest)} ({fresh_label(_iso(newest), today)}), {len(stale)} of {len(bars)} assets stale"
                      + (f": {', '.join(stale[:30])}" if stale else "")) if newest else "no asset rows (STALE)"

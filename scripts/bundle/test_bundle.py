@@ -40,14 +40,15 @@ DATA = {
 
 TA = ("TA 2026-12-15T03:07:57+00:00 | legend\nChanges 1/1 as of 2026-12-15T03:07:57+00:00 | YYMMDD bars\n"
       "261214 GBPUSD Short trend up to down\nAsset YYMMDD/lag primary/short/mom\nGBPUSD 261214/0 +/-/-1\n"
-      "AU10Y 261209/3 -/-/-2\n")
+      "AU10Y 261209/3 -/-/-2\nWTI 261211/0* +/+/1\nKOSPI 261211/1~ +/+/1\nNZ10Y . unavailable\n")
 bundle.get_text = lambda path, timeout=60: TA
 
 
 def test_ta_summary_inlined():
     out = bundle.ta_summary(dt.date(2026, 12, 15))
     assert "2h TA SUMMARY" in out[0] and "newest bar 2026-12-14 (current)" in out[0]
-    assert "1 assets stale at bundle time: AU10Y" in out[0]
+    assert "4 assets stale at bundle time: AU10Y, WTI, KOSPI, NZ10Y" in out[0]
+    assert "WTI 261211/0* +/+/1 | STALE by 1 weekday" in out[1]
     assert "GBPUSD 261214/0 +/-/-1\n" in out[1] + "\n" and "AU10Y 261209/3 -/-/-2 | STALE by 3 weekdays" in out[1]
     # the same file read the next morning: every row stale, whatever the build stamp says
     later = bundle.ta_summary(dt.date(2026, 12, 16))

@@ -300,7 +300,9 @@ def ta_summary(today):
             in_assets = True
             out_lines.append(ln + " | bundle-time state")
             continue
-        m = re.match(r"^(\S+) (\d{6})/\d+ ", ln) if in_assets else None
+        m = re.match(r"^(\S+) (\d{6})/\d+[~*]* ", ln) if in_assets else None
+        if in_assets and re.match(r"^\S+ \. unavailable", ln):
+            stale.append(ln.split()[0])
         if m:
             d = dt.date(2000 + int(m.group(2)[:2]), int(m.group(2)[2:4]), int(m.group(2)[4:]))
             newest = d if newest is None or d > newest else newest
