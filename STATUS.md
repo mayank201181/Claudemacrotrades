@@ -2020,6 +2020,14 @@ a compliance view). Details in `docs/history.md`.
     15 Dec, verified (freeze before scoring, hashes match, files only under research/c02), draft PR #489 kept as record:
     Nov CPI headline 3.87% vs 3.7% calendars (holdout beats basket, DM p 0.007; not robust to BH), labour no edge.
     CHECK Wed 16 Dec: score C02 against the actual prints.
+    C02b (15 Dec 02:00 SGT): against a public consensus archive the model LOSES (holdout MAE 0.14 vs 0.10pp headline;
+    model 0.1-0.2pp above consensus -> print above consensus 0/7); upside flag withdrawn, he acknowledged. Lesson: score
+    nowcasts against consensus before flagging. 15 Dec his steers: scan first (tests only on ideas he picks); daily batch
+    aims at thin-consensus Asia data, reaction, scans; analogs (C04) and Technicals/Trend (C05) run in their own threads.
+    C03 surprise-to-price reaction table (PR #508, verified freeze + hashes): 47 event types, no 5-day drift survives
+    16,448 tests; day-0 sensitivities descriptive; compact copies in project files codex/c03/ feed the shared Takeaways
+    bundle (sections 3h-3j). Daily scans are Dnn: D01 15 Dec (PR #512), project files codex/daily/latest.json.
+    Findings log: project files codex/findings_log.md. Draft PRs #479, #489, #508, #512 kept as records, not merged.
 
 79. **Deep dive: AMFX-style forward-looking analysis from the desk (14 Dec 2026; owner's ask, thread "Make Fable write
     AMFX-style analysis").** Gap found in the 14 Dec Fable edition: breadth without one argued setup; the week's biggest
