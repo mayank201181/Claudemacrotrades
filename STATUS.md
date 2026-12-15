@@ -2133,8 +2133,10 @@ a compliance view). Details in `docs/history.md`.
     five Takeaways); study lead MA-20261215-SPX (R81). Findings: bounce likely into year-end, durable January rebound
     weakly supported; tells by 21 Dec (SPX above 5-session mean, CP-bill narrowing, DXY down with AUDJPY up);
     hyperscaler capex/OCF 90.9% vs SBC 2000 91.8%. Seen-it acks: sterling check, capex; synthesis card open.
-    NEXT: Analogs tab (his ask) requested from Codex as a separate draft PR `astra/c04-analogs-tab` (data branch
-    `analogs-data`, weekly job, ?view=analogs); verify, Codex review, merge.
+    Synthesis acked 15 Dec. ANALOGS TAB (his ask) MERGED 15 Dec via PR #534 (Codex-built; 70 Python + browser render
+    tests pass; Codex review clear): `analogs/` builder, `.github/workflows/analogs.yml` (Sun 10:37 SGT + dispatch) writes
+    public branch `analogs-data` (<20 MB), `site/analogs.js` at ?view=analogs (sign-in; keyed link uses the whole-dashboard
+    gate). Bundle 3k inlines `analogs_c04/phase*/synthesis.md`. First seed run dispatched 15 Dec 13:43 SGT.
 
 86. **Alt data tab (15 Dec 2026; owner's ask, thread "Build alternative data tab", from an X post on TSA numbers).**
     LIVE (PR #535 merged 4f4df90, Codex clear). Job `alt.yml` (06:15 SGT, +22:30, 01:30) runs `altdata/build.py`,
