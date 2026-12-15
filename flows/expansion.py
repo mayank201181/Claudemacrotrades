@@ -1,0 +1,169 @@
+"""Point-in-time UCITS observations and separate, optional full-history imports."""
+import csv
+from datetime import date
+import json
+import math
+import os
+from pathlib import Path
+import re
+from urllib.parse import urlsplit
+
+import pandas as pd
+
+from .sources import ROOT, register, download, parse
+
+
+def catalogue(path):
+    with path.open(encoding='utf-8-sig', newline='') as f:
+        rows = list(csv.DictReader(f))
+    if len({r['id'] for r in rows}) != len(rows):
+        raise ValueError('Duplicate class')
+    return rows
+
+
+def history(get=download):
+    """One request per file. A refusal stops the entire optional publisher."""
+    baseline = register()
+    optional = catalogue(ROOT/'mufg.csv')
+    if len({r['url'] for r in baseline + optional}) != len(baseline) + len(optional):
+        raise ValueError('Duplicate source file')
+    frames = {r['id']: parse(get(r['url']), r) for r in baseline}
+    return add_optional(baseline, frames, optional, get)
+
+
+def add_optional(funds, frames, optional, get):
+    from . import mufg
+    refused = False
+    failed = 0
+    for f in optional:
+        if f['id'] in frames:
+            raise ValueError('Duplicate identifier')
+        if refused:
+            failed += 1
+            continue
+        try:
+            frame = mufg.parse(get(f['url']), f)
+            if frame.empty:
+                raise ValueError('Empty')
+            frames[f['id']] = frame
+            funds.append(f)
+        except PermissionError:
+            refused = True
+            failed += 1
+        except Exception:
+            # Never echo a provider response, class, or valuation to a log.
+            failed += 1
+    return funds, frames, {'registered':len(optional),'failed':failed,'refused':refused}
+
+
+def append(book, fund, row, today):
+    """Save a dated observation once. A revised prior observation needs review."""
+    key = fund['id']
+    if not re.fullmatch(r'[A-Z]{2}[A-Z0-9]{9}[0-9]',key) or len(row)!=1:
+        raise ValueError('Single verified class required')
+    stamp = row.index[0]
+    if stamp.tz is not None or stamp!=stamp.normalize() or stamp.weekday()>4 or stamp.date()>today:
+        raise ValueError('Bad valuation date')
+    item = dict(date=stamp.date().isoformat(),currency=fund['currency'],
+                nav=float(row.nav.iloc[0]),shares=float(row.shares.iloc[0]))
+    if any(not math.isfinite(item[k]) or not 0 < item[k] < 2**53 for k in ['nav','shares']):
+        raise ValueError('Invalid class values')
+    rows = book.get(key,[])
+    if rows and (rows[-1]['currency']!=item['currency'] or rows[-1]['date']>item['date']):
+        raise ValueError('Snapshot regression')
+    if rows and rows[-1]['date']==item['date']:
+        if rows[-1]!=item:
+            raise ValueError('Revised observation')
+        return False
+    book.setdefault(key,[]).append(item)
+    return True
+
+
+def observe(funds, frames, rows, book, capture, today, get=download):
+    """Reuse pilot histories, keep licensed daily-only additions separate until day two."""
+    from . import ucits
+    stats = {}
+    blocked = set()
+    for f in rows:
+        key = f['id']
+        if not ucits.eligible(f):
+            continue
+        pilot = key in frames
+        host = urlsplit(f['url']).netloc
+        if capture and host not in blocked:
+            try:
+                frame = frames[key].tail(1) if pilot else ucits.parse(get(f['url']),f)
+                append(book,f,frame,today)
+            except PermissionError:
+                blocked.add(host)
+            except (ValueError,KeyError,TypeError,RuntimeError,OSError,IndexError):
+                # Retain the previous observed date. It will age as usual.
+                pass
+        history = book.get(key,[])
+        if history:
+            stats[key] = {'start':history[0]['date'],'last':history[-1]['date'],
+                          'active':len(history)>1}
+        if pilot or len(history)<2:
+            continue
+        frame = pd.DataFrame(history)
+        if not frame.currency.eq(f['currency']).all():
+            raise ValueError('Unverified currency')
+        frame.index = pd.to_datetime(frame.pop('date'),format='%Y-%m-%d')
+        if not frame.index.is_monotonic_increasing or not frame.index.is_unique:
+            raise ValueError('Date order')
+        frame = frame[['nav','shares']].astype(float)
+        frame['assets'] = frame.nav * frame.shares
+        frames[key] = frame
+        funds.append(dict(f,prospective=True))
+    return stats
+
+
+def private_capture(funds, frames, now, previous):
+    state_path = os.getenv('A68_PRIVATE_STATE')
+    booked = {}
+    if state_path:
+        path = Path(state_path)
+        state = json.loads(path.read_bytes())
+        if state['version'] != 1:
+            raise ValueError('Private format')
+        capture = os.getenv('A68_CAPTURE')=='1'
+        booked = observe(funds, frames, catalogue(ROOT/'prospective.csv'),
+                         state['funds'], capture, now.date())
+        if capture:
+            # The workflow supplies a pre-created 0600 file outside the checkout.
+            path.write_text(json.dumps(state, allow_nan=False, separators=(',',':')))
+    prev = (previous or {}).get('coverage',{}).get('prospective',{})
+    for key, old in prev.items():
+        if (key not in booked or booked[key]['start']!=old['start'] or
+                booked[key]['last'] < old['last'] or (old['active'] and not booked[key]['active'])):
+            raise ValueError('Prospective history lost')
+    return booked, bool(state_path)
+
+
+def coverage(funds, frames, rates, stamp, optional=None, booked=None, ready=False):
+    """Amounts sum dedicated mandates once, separately from weighted world funds."""
+    by_origin = {'Japan':0.,'Europe':0.}
+    hedged = 0.
+    n = 0
+    for f in funds:
+        if f['bucket']!='us':
+            continue
+        prior = frames[f['id']].loc[:stamp]
+        if prior.empty or (f.get('prospective') and len(prior)<2):
+            continue
+        d = prior.index[-1]
+        local = float(prior.assets.iloc[-1])
+        spot = 1. if f['currency']=='USD' else float(rates[f['currency']].get(d,float('nan')))
+        if not (math.isfinite(spot) and spot>0 and math.isfinite(local) and local>=0):
+            raise ValueError('Unpriced coverage')
+        dollars = local / spot / 1e9
+        by_origin[f['origin']] += dollars
+        if f['hedge']=='yes':
+            hedged += dollars
+        n += 1
+    total = sum(by_origin.values())
+    amounts = dict(**by_origin, total=total, hedged=hedged, unhedged=total-hedged,
+                   pct=total/16.)
+    return dict(as_of=stamp.date().isoformat(), classes=n, **{k:round(v,9) for k,v in amounts.items()},
+                prospective=booked or {}, private_ready=ready,
+                mufg=optional or {'registered':0,'failed':0,'refused':False})
