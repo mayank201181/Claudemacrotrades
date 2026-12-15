@@ -13,7 +13,7 @@ from pathlib import Path
 import re
 
 INDEX_LIMIT = 2_000_000
-BRIEF_LIMIT = 30_000
+BRIEF_LIMIT = 40_000  # 30k until 15 Dec 2026; the attention shortlist adds ~2.5 KB
 ANCHOR_LIMIT = 400_000
 PAIR_LIMIT = 50_000
 SYMBOL = re.compile(r'[A-Z][A-Z0-9_]{0,29}\Z')
@@ -235,13 +235,16 @@ def index_document(doc):
 def brief_document(doc,idx):
     keys='as_of build_id stale_series anchors unusual_now patterns'
     extra=['strengthening','breaking_down','implied_gaps'] if idx.get('schema')==2 else []
-    keys+=' '+' '.join(extra)
-    fields(doc,keys,keys.split(),['anchors','stale_series','unusual_now','patterns',*extra])
+    keys+=' '+' '.join(extra)+(' attention' if extra else '')
+    fields(doc,keys,keys.split(),['anchors','stale_series','unusual_now','patterns','attention',*extra])
     if extra:
         from . import audit_dependence as dep
         assets={a['symbol'] for a in idx['universe']}
         for key in ('strengthening','breaking_down'):dep.ranks(doc[key],10,assets,compact=True)
         dep.implied_items(doc['implied_gaps'],10,assets,compact=True)
+        for row in bounded_list(doc.get('attention',[]),10):
+            fields(row,'a adir b bdir tenor cohort signal score why end',['a','b','signal','why'])
+            require(row['a'] in assets and row['b'] in assets,'unknown attention symbols in brief')
     require(doc['build_id']==idx['build_id'] and doc['as_of']==idx['as_of'], 'brief and index come from different runs')
     for asset in bounded_list(doc['stale_series'],500):
         if type(asset) is str:
@@ -321,7 +324,7 @@ def audit_output(path,sample=False):
         rel=item.relative_to(path).as_posix()
         require(not item.is_symlink(),'symlink in branch output')
         if item.is_dir():
-            require(rel in ('anchors','pairs','site','evolving','evolving/charts','evolving/ranks','implied'),'unknown publication directory'); continue
+            require(rel in ('anchors','pairs','site','evolving','evolving/charts','evolving/ranks','evolving/attention','implied'),'unknown publication directory'); continue
         require(item.is_file() and (item.stat().st_mode & 0o111)==0,'unexpected non-data file')
         by_name[rel]=item
     require({'hybrid.json','brief.json'}<=by_name.keys(),'missing dashboard index/brief')
@@ -348,6 +351,7 @@ def audit_output(path,sample=False):
             elif rel.startswith('evolving/charts/'):rolling_months+=dep.chart_doc(record,stem,assets)
             elif rel.startswith('evolving/ranks/'):dep.rank_doc(record,stem,assets)
             elif rel=='evolving/corr_shift.json':dep.corr_shift_doc(record,assets)
+            elif rel.startswith('evolving/attention/'):dep.attention_doc(record,stem,assets)
             elif re.fullmatch(r'implied/rank_[1-9][0-9]*\.json',rel):
                 fields(record,'v as_of build_id rows',['rows'],['rows']);dep.implied_items(record['rows'],100,assets)
             elif rel.startswith('implied/'):dep.implied_shard(record,stem,assets)
@@ -381,6 +385,10 @@ def audit_output(path,sample=False):
                 for cohort in (dep.COHORTS[1:] if t==21 else dep.COHORTS[1:3]):
                     for metric in dep.METRICS:all_new.add(f'evolving/ranks/{t}_{cohort}_{metric}.json')
             all_new.add('evolving/corr_shift.json')
+            # The attention scanner is optional: a failed build publishes without it, never a partial set.
+            attention={f'evolving/attention/{c}.json' for c in dep.COHORTS[1:]}
+            require(not (new&attention) or attention<=new,'partial attention publication')
+            all_new|=new&attention
             options=read_json(by_name['implied.json'],ANCHOR_LIMIT)
             all_new.update(options.get('eligible_pages',[]));usd=options['usd_symbols']
             for a in usd:

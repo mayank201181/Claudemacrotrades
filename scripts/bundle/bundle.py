@@ -255,6 +255,14 @@ def hybrid(today):
         out.append(f"{title}: " + ("none" if not rows else ""))
         for r in rows[:10]:
             out.append(f"- {r.get('reading') or r}{dated(r.get('end'), today)}")
+    # Attention scanner (15 Dec 2026): balanced top 10, 1Y vs full, all tenors; "legs" = both legs trended,
+    # "correl" = the co-movement itself changed.
+    att = d.get("attention") or []
+    if att:
+        out.append("Attention shortlist (1Y vs full, balanced top 10):")
+        for r in att[:10]:
+            out.append(f"- {r.get('a')} {r.get('adir')} / {r.get('b')} {r.get('bdir')} {r.get('tenor')}d "
+                       f"[{r.get('signal')}, score {r.get('score')}]: {r.get('why')}{dated(r.get('end'), today)}")
     c = get("hybrid-data/evolving/corr_shift.json")
     out.append(f"### 2e CORRELATION SHIFTS (20 sessions vs 250) as of {c.get('as_of')} ({fresh(c.get('as_of'), today)}) · "
                f"{c.get('significant')} significant of {c.get('pairs')} pairs")

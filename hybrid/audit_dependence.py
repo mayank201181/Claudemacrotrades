@@ -20,7 +20,11 @@ TENORS = [21, 63, 126]
 METRICS = ['excess', 'joint', 'conditional', 'lift']
 EV_COLS = 'ci ti si side move target end n a c j effJ effC rho nr dlift dcond liftlo lifthi condlo condhi dexc exclo exchi djoint jointlo jointhi stale'.split()
 CHART_COLS = 'ord side ti month n a c j rho nr'.split()
-RANK = 'a adir b bdir amove bmove tenor cohort metric full recent delta lo hi sig n neff end related reading'.split()
+RANK = 'a adir b bdir amove bmove tenor cohort metric full recent delta lo hi sig n neff end related reading jf jr exf exr rf rr ac bc'.split()
+RANK_LIMIT = 150
+ATTENTION = ('a adir b bdir amove bmove tenor cohort signal signals score jf jr dj dleg exf exr dex rf rr drho pj px hits win '
+             'neff zj zx end related ac bc why').split()
+ATTENTION_SIGNALS = ['joint_surge', 'joint_drop', 'correl_rise', 'correl_fall', 'rho_flip', 'extreme']
 IMPLIED = ('a adir b bdir tenor amove bmove status reason quote_date expiry cross age_days iv_a iv_b iv_cross '
            'n_a n_b n_cross rho t_years implied_joint forward_joint forward_ratio_a forward_ratio_b related spot_timing value_date realised_end '
            'realised_full realised_2y realised_1y gap_full gap_2y gap_1y').split()
@@ -113,12 +117,40 @@ def chart_doc(doc,stem,assets):
 
 
 def rank_doc(doc,stem,assets):
-    fields(doc,'v as_of build_id tenor cohort metric unrelated all',['tenor','cohort','metric','unrelated','all'],['unrelated','all'])
+    fields(doc,'v as_of build_id tenor cohort metric counts unrelated all',['tenor','cohort','metric','unrelated','all'],['counts','unrelated','all'])
+    if 'counts' in doc:
+        fields(doc['counts'],'unrelated all',[],['unrelated','all'])
+        for group in doc['counts'].values():
+            fields(group,'strengthening breaking_down',[],['strengthening','breaking_down'])
+            require(all(type(v) is int and v>=0 for v in group.values()),'invalid ranking counts')
     require(stem==f"{doc['tenor']}_{doc['cohort']}_{doc['metric']}" and doc['tenor'] in TENORS and doc['metric'] in METRICS and doc['cohort'] in COHORTS[1:], 'invalid change ranking')
     require(doc['tenor']==21 or doc['cohort'] not in ['6M','3M'],'underpowered tenor/span')
     for tag in ('unrelated','all'):
         group=doc[tag];fields(group,'strengthening breaking_down',['strengthening','breaking_down'],['strengthening','breaking_down'])
-        for k,rows in group.items():ranks(rows,50,assets)
+        for k,rows in group.items():ranks(rows,RANK_LIMIT,assets)
+
+
+def attention_doc(doc,stem,assets):
+    nested=['signals','labels','counts','totals','rows','related_rows']
+    fields(doc,['v','as_of','build_id','cohort',*nested],['cohort','rows'],nested)
+    require(stem==doc['cohort'] and doc['cohort'] in COHORTS[1:],'invalid attention cohort')
+    require(doc['signals']==ATTENTION_SIGNALS,'unknown attention signals')
+    fields(doc['labels'],ATTENTION_SIGNALS,ATTENTION_SIGNALS)
+    for group in ('counts','totals'):
+        fields(doc[group],'unrelated related',[],['unrelated','related'])
+    for k,v in doc['totals'].items():require(type(v) is int and v>=0,'invalid attention totals')
+    for k,v in doc['counts'].items():
+        fields(v,ATTENTION_SIGNALS)
+        require(all(type(n) is int and n>=0 for n in v.values()),'invalid attention counts')
+    for key,limit in (('rows',200),('related_rows',40)):
+        for row in bounded_list(doc.get(key,[]),limit):
+            fields(row,ATTENTION,['a','adir','b','bdir','tenor','signal','signals','score','why'],['signals'])
+            require(row['a'] in assets and row['b'] in assets and row['a']!=row['b'],'unknown attention symbols')
+            require(row['adir'] in ('up','down') and row['bdir'] in ('up','down') and row['tenor'] in TENORS,'invalid attention contract')
+            require(row['signal'] in ATTENTION_SIGNALS and isinstance(row['signals'],list) and row['signals']
+                    and set(row['signals'])<=set(ATTENTION_SIGNALS) and row['signal']==row['signals'][0],'invalid attention signal')
+            require(numeric(row['score']) and 0<=row['score']<=100 and type(row['related']) is bool,'invalid attention score')
+            require((row['related'] if key=='related_rows' else not row['related']),'attention list mixes related pairs')
 
 
 def corr_shift_doc(doc,assets):

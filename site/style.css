@@ -632,3 +632,24 @@ button.link { background: none; border: 0; padding: 0; color: var(--accent, #256
   .dr-stored .tablewrap .grid td[data-field]::before { content:attr(data-field); margin-right:auto; color:var(--muted); font:12px var(--sans); }
   .dr-stored .tr-detail .kv { grid-template-columns:86px minmax(0,1fr); overflow-wrap:anywhere; }
 }
+/* Hybrid Evolving: Rankings table + Attention Scanner (15 Dec 2026) */
+.hy .hy-seg { display: inline-flex; gap: .18rem; padding: .2rem; margin: .5rem .4rem .3rem 0; background: var(--panel-2); border-radius: 8px; flex-wrap: wrap; }
+.hy .hy-seg button { border: 0; background: transparent; color: var(--muted); padding: .45rem .8rem; font-size: .88rem; border-radius: 6px; min-height: 38px; }
+.hy .hy-seg [aria-pressed="true"] { color: #fff; background: var(--accent); font-weight: 650; }
+.hy .hy-evtable { max-height: 75vh; overflow: auto; border: 1px solid var(--line); border-radius: 7px; }
+.hy .hy-evtable table { font-size: .83rem; }
+.hy .hy-evtable thead th { position: sticky; top: 0; background: var(--panel-2); z-index: 1; white-space: nowrap; }
+.hy .hy-evtable td.num, .hy .hy-evtable th.num { text-align: right; white-space: nowrap; }
+.hy .hy-evtable td:first-child { color: var(--muted); }
+.hy .hy-sort { border: 0; background: none; padding: 0; font: inherit; color: inherit; cursor: pointer; white-space: nowrap; }
+.hy .hy-sort[aria-pressed="true"] { color: var(--ink); font-weight: 650; }
+.hy tr.hy-click { cursor: pointer; }
+.hy tr.hy-click:hover, .hy tr.hy-click.open { background: var(--accent-soft); }
+.hy tr.hy-detailrow > td { background: var(--panel); padding: .4rem .6rem .8rem; }
+.hy .hy-leg { white-space: nowrap; font-weight: 600; }
+.hy .hy-pill { display: inline-block; padding: .1rem .45rem; border-radius: 5px; font-size: .78rem; font-weight: 650; white-space: nowrap; background: var(--accent-soft); color: var(--accent); }
+.hy .hy-pill-joint_surge, .hy .hy-pill-correl_rise { background: #1f8a4c22; color: #1f8a4c; }
+.hy .hy-pill-joint_drop, .hy .hy-pill-correl_fall { background: #c2410c22; color: #c2410c; }
+.hy .hy-pill-rho_flip { background: #7c3aed22; color: #7c3aed; }
+.hy .hy-date { white-space: nowrap; }
+.hy tr.hy-detailrow > td > div { position: sticky; left: 0; max-width: min(1040px, calc(100vw - 3rem)); }
