@@ -36,7 +36,7 @@ def _snapshot(directory, stem, url, mode, window, *, fixed=False):
     path = directory / (name + ".gz")
     lock_key = "Treasury" if stem.startswith("ust") else stem
     with _LOCKS[lock_key]:
-        if path.is_file():
+        if path.is_file() and not (mode == "refresh" and stem in ECB):
             return gzip.decompress(path.read_bytes())
         if mode == "replay":
             candidates = sorted(directory.glob(stem + "_*.gz"))

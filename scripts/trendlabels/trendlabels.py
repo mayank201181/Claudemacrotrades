@@ -279,9 +279,12 @@ def yahoo_daily(sym, now_utc, a, years=5):
         # Yahoo often leaves the latest daily bar's close empty for hours after the session (11 Dec 2026: Nikkei,
         # Euro Stoxx, 510300.SS) while meta carries it: fill that one bar from regularMarketPrice/DayHigh/DayLow when
         # meta's quote time falls in the same session date. This is why TM1 read equities a day late.
-        if (not overnight and not _num(c) and i == len(ts) - 1 and _num(meta.get("regularMarketPrice"))
+        # HK's closing auction terminates at a random point from 16:08
+        # through 16:10. A new, still-empty index slot can already follow d.
+        auction = dt.time(16, 8) if a["id"] in {"HSI", "HSCEI"} else dt.time.fromisoformat(a["close"])
+        if (not overnight and not _num(c) and d == exp and _num(meta.get("regularMarketPrice"))
                 and quote and quote.date() == d and quote <= now_utc
-                and quote >= dt.datetime.combine(d, dt.time.fromisoformat(a["close"]), ZoneInfo(a["tz"]))):
+                and quote >= dt.datetime.combine(d, auction, ZoneInfo(a["tz"]))):
             c, h, l_ = meta["regularMarketPrice"], meta.get("regularMarketDayHigh"), meta.get("regularMarketDayLow")
         if not _num(c) or c <= 0 and a["cls"] != "commodities":
             continue

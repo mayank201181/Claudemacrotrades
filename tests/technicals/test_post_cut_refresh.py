@@ -1,0 +1,130 @@
+"""The provider's backward cursor is exclusive. A retry must reach the wire."""
+from datetime import datetime, timedelta
+import gzip
+import json
+from urllib.parse import parse_qs, urlsplit
+
+import pandas as pd
+import pytest
+
+from scripts.trendlabels import trendlabels as tl
+from technicals import daily, data, feeds
+
+
+END = pd.Timestamp("2026-12-14T22:00:00Z")  # incident cut
+NOW = END + pd.Timedelta(minutes=15)
+DAY = str(END.date())
+PREV = str((END - pd.offsets.BDay()).date())
+SYMBOL = "EURUSD"
+
+
+def test_exclusive_cursor_retries_a_warm_head_in_the_same_hour(tmp_path, monkeypatch):
+    wire = []
+    # Keep the warm window short. A second, historical request is not necessary.
+    data.atomic_csv(pd.DataFrame({"date": [PREV]}), tmp_path / "bars/EURUSD.csv")
+
+    def request(url, **_):
+        cursor = int(parse_qs(urlsplit(url).query)["last_update"][0])
+        wire.append(cursor)
+        stamps = pd.date_range(end=END, periods=25, freq="h")
+        if len(wire) == 1:
+            stamps = stamps[:-2]  # publisher omitted the most recent hour
+        rows = [[int(t.timestamp()*1000), 1., 1.02, .99, 1., 1]
+                for t in [END - pd.Timedelta(days=27), *stamps] if t.timestamp()*1000 < cursor]
+        return ("a45(" + json.dumps(rows) + ");").encode()
+
+    monkeypatch.setattr(feeds.transport, "get_bytes", request)
+    for n in (1, 2):
+        feeds.fetch_duka(SYMBOL, tmp_path, NOW, "refresh")
+        assert len(wire) == n
+        frame = feeds.duka_frame(SYMBOL, tmp_path)
+        sessions = data.ny_daily(frame, SYMBOL, NOW, [])
+        assert (pd.Timestamp(DAY) in sessions.index) == (n == 2)
+        assert wire[-1] == int(END.timestamp() - 1)*1000
+        assert END not in frame.index
+
+
+def _row(s, day, kind="spot_fx", group="FX G10"):
+    return dict(asset=s, last=day, expected=DAY, state_last=day, reason="",
+                status="fresh" if day == DAY else "stale",
+                instrument_type=kind, asset_class=group)
+
+
+def test_retry_updates_complete_manifest_but_only_refetches_late_symbols(tmp_path, monkeypatch):
+    initial = [_row("DXY", DAY, "index"), _row(SYMBOL, PREV), _row("GBPUSD", PREV)]
+    asked = []
+
+    def refresh(root, now, mode, symbols, workers):
+        assert now == NOW and mode == "refresh"
+        asked.append(symbols)
+        return [_row(s, DAY) for s in symbols]
+
+    monkeypatch.setattr(daily.SHARED, "pause", lambda *_: None)
+    monkeypatch.setattr(data, "run", refresh)
+    receipt = daily.retry_late(initial, tmp_path, NOW, 3)
+    assert asked == [[SYMBOL, "GBPUSD"]]
+    assert receipt["requested"] == [2] and receipt["current"] == 3
+    merged = pd.read_csv(tmp_path / "coverage.csv")
+    assert len(merged) == 3 and merged.state_last.eq(DAY).all()
+
+
+def test_forex_or_futures_failure_holds_previous_release_even_with_fresh_etf(tmp_path, monkeypatch):
+    rows = [_row(SYMBOL, DAY), _row("CPER", DAY, "etf", "Commodities"),
+            _row("WTI", PREV, "continuous_front_future", "Commodities")]
+    calls = []
+
+    def refresh(*args, **kwargs):
+        symbols = kwargs.get("symbols")
+        calls.append(symbols)
+        return [row for row in rows if not symbols or row["asset"] in symbols]
+
+    monkeypatch.setattr(daily.SHARED, "pause", lambda *_: None)
+    monkeypatch.setattr(data, "run", refresh)
+    monkeypatch.setattr(daily, "publish", lambda *a, **k: pytest.fail("publication should be blocked"))
+    with pytest.raises(RuntimeError, match="front futures"):
+        daily.run(tmp_path, tmp_path / "out", None, NOW)
+    assert calls == [None, ["WTI"], ["WTI"]]
+
+
+def test_acquisition_grace_is_local_and_bounded_across_dst(monkeypatch):
+    for period in [END, END - pd.Timedelta(weeks=20)]:
+        now = period.tz_convert(tl.NY).replace(hour=17, minute=7)
+        delays = []
+
+        class Clock(datetime):
+            @classmethod
+            def now(cls, tz):
+                return now.astimezone(tz) + timedelta(seconds=sum(delays))
+
+        with monkeypatch.context() as m:
+            m.setattr(tl.dt, "datetime", Clock)
+            m.setattr(tl.time, "sleep", delays.append)
+            assert tl.acquisition_time().astimezone(tl.NY).minute == 15
+        assert delays == [8 * 60]
+
+
+def _cache(path, result, when):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(gzip.compress(json.dumps({"chart": {"result": [result]}}).encode()))
+    path.with_suffix("").with_suffix(".fetched").write_text(str(int(when.timestamp())))
+
+
+def test_overnight_heads_are_observed_then_replaced_by_settled_history(tmp_path):
+    symbol = "WTI"
+    meta = dict(symbol=feeds.yahoo_ticker(symbol), exchangeTimezoneName=tl.NY.key)
+    head = tmp_path / "raw/yahoo_day/WTI/warm.json.gz"
+    dates = [int(pd.Timestamp(d, tz=tl.NY).timestamp()) for d in (PREV, DAY)]
+    daily = dict(meta=meta, timestamp=dates,
+                 indicators={"quote": [{k: [3., 9.] for k in feeds.OHLC}]})
+    _cache(head, daily, NOW)
+    body, _ = feeds.yahoo_frame(symbol, tmp_path, False)
+    assert str(body.index[-1].date()) == PREV
+    hourly = dict(meta=dict(meta, dataGranularity="1h"),
+                  timestamp=[int(t.timestamp()) for t in pd.date_range(end=END, periods=24, freq="h")],
+                  indicators={"quote": [{k: [4.] * 23 + [11.] for k in feeds.OHLC}]})
+    _cache(tmp_path / "raw/yahoo_overnight/WTI" / f"{DAY}.json.gz", hourly, NOW)
+    body, _ = feeds.yahoo_frame(symbol, tmp_path, False)
+    assert body.loc[DAY, "close"] == 4
+    _cache(head, daily, NOW + pd.Timedelta(days=1))
+    body, _ = feeds.yahoo_frame(symbol, tmp_path, False)
+    assert body.loc[DAY, "close"] == 9

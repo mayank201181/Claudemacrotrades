@@ -9,6 +9,7 @@ from itertools import combinations
 from datetime import timezone, datetime, timedelta
 import pandas as pd
 from hybrid import collect, market_sources, transport, duka_guard
+from scripts.trendlabels.trendlabels import completed_overnight, hourly_url
 from vol import source_bars
 from . import sdr_feed
 from .swap_feed import SWAPS
@@ -160,7 +161,7 @@ def week_file(now):
     )
 
 
-def duka_request(s, root, cut, limit, bucket=None):
+def duka_request(s, root, cut, limit, bucket=None, *, refresh=False):
     q = dict(
         path="chart/json3",
         instrument=s[:3] + "/" + s[3:],
@@ -178,7 +179,7 @@ def duka_request(s, root, cut, limit, bucket=None):
     if bucket:
         f = f.with_name(bucket)
     url_file = f.with_suffix("").with_suffix(".url")
-    reuse = f.exists() and (
+    reuse = not refresh and f.exists() and (
         not bucket or url_file.exists() and url_file.read_text().strip() == url
     )
     data = (
@@ -208,7 +209,9 @@ def fetch_duka(s, root, now, mode):
         if backfill
         else now - pd.Timedelta(days=days)
     )
-    cut = int(now.floor("h").timestamp()) - 3600
+    # last_update is exclusive of an hour starting exactly at the cursor.
+    # Asking for 16:00 NY used to end at 15:00 and exclude the closing hour.
+    cut = int(now.floor("h").timestamp()) - 1
     num = 30000 if backfill or not existing else min(30000, days * 24 + 24)
     earliest = None
     for _ in range(35):
@@ -217,7 +220,8 @@ def fetch_duka(s, root, now, mode):
             if mode == "refresh" and existing and days <= 35 and earliest is None
             else None
         )
-        rec = duka_request(s, root, cut, num, bucket)
+        rec = duka_request(s, root, cut, num, bucket,
+                           refresh=mode == "refresh" and earliest is None)
         if not rec:
             break
         stamp = min(int(r[0]) for r in rec) // 1000
@@ -278,11 +282,17 @@ def fetch_yahoo(s, root, now, mode, hourly):
     warm = mode == "refresh" and existing and days <= 30
     if warm:
         f = f.with_name(week_file(now))
-    if warm or not f.exists():
+    if mode == "refresh" or not f.exists():
         fetch(url, f, {"User-Agent": "Mozilla/5.0"})
     r = json.loads(gzip.decompress(f.read_bytes()))["chart"]["result"][0]
     if not yahoo_matches(s, r["meta"]):
         raise ValueError("Yahoo ticker mismatch")
+    if not hourly and (s in FUTURES or s == "DXY"):
+        from .data import clock
+        session = clock(s, now)[0].date()
+        day = root / "raw" / "yahoo_overnight" / s / f"{session}.json.gz"
+        if mode == "refresh" or not day.exists():
+            fetch(hourly_url(ticker, session), day, {"User-Agent": "Mozilla/5.0"})
     return len(r.get("timestamp", []))
 
 
@@ -314,6 +324,13 @@ def yahoo_frame(s, root, hourly, *, carry_quiet=True):
         one = pd.DataFrame({k: r["indicators"]["quote"][0][k] for k in OHLC}, index=idx)
         stamp = f.with_suffix("").with_suffix(".fetched")
         fetched = int(stamp.read_text().strip() or 0) if stamp.exists() else None
+        if hourly and fetched:
+            # An incomplete hour in a private cache never matures into a close.
+            one = one.loc[one.index + pd.Timedelta(hours=1) <= pd.Timestamp(fetched, unit="s", tz="UTC")]
+        if not hourly and fetched and (s in FUTURES or s == "DXY"):
+            # A D1 row labelled today can contain the *next* session's quote.
+            local = pd.Timestamp(fetched, unit="s", tz="America/New_York")
+            one = one.loc[one.index < local.tz_localize(None).normalize()]
         if not hourly and len(one) and forming_day(r["meta"], zone, fetched) == one.index[-1]:
             one = one.iloc[:-1]  # A57-016: a candle still trading when fetched is never archived as a close
         frames.append(one)
@@ -321,6 +338,19 @@ def yahoo_frame(s, root, hourly, *, carry_quiet=True):
         raise ValueError("No Yahoo raw response")
     frame = pd.concat(frames)
     frame = frame[~frame.index.duplicated(keep="last")].sort_index()
+    if not hourly and (s in FUTURES or s == "DXY"):
+        # A settled native D1 always wins. Only the newest date can be provisional.
+        tail = max((root / "raw" / "yahoo_overnight" / s).glob("*.json.gz"), default=None)
+        if tail is not None:
+            session = pd.Timestamp(tail.name[:10])
+            fetched = tail.with_suffix("").with_suffix(".fetched")
+            if fetched.is_file() and (frame.dropna().empty or session > frame.dropna().index[-1]):
+                result = json.loads(gzip.decompress(tail.read_bytes()))["chart"]["result"][0]
+                at = datetime.fromtimestamp(int(fetched.read_text()), UTC)
+                bar = completed_overnight(result, yahoo_ticker(s), session.date(), at)
+                if bar is not None:
+                    frame.loc[session, OHLC] = bar
+                    frame = frame.sort_index()
     if hourly and carry_quiet:
         frame = fill_quiet_hours(frame)
     return frame, zone
