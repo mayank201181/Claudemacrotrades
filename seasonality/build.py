@@ -108,11 +108,14 @@ def build(index, rows, out: Path):
     (out / "deep").mkdir(exist_ok=True)
     series_meta, upcoming, bt, analog, calendars = [], {}, {}, {}, {}
     skipped = dict(short=0, error=0)
+    short_ids = []
     for m, d, c in rows:
         try:
             s = core.Series(m, d, c)
-            if s.n < 260 * 3 + 20:
+            # Three full prior years at today's calendar day, by calendar span (row counts vary with holidays).
+            if s.n < 500 or s.d[0].astype(object) > core.shift_year(asof, 3) - timedelta(days=7):
                 skipped["short"] += 1
+                short_ids.append([m["id"], str(s.d[0]) if s.n else "", int(s.n)])
                 continue
             sid = m["id"]
             g = group_of(m)
@@ -147,6 +150,7 @@ def build(index, rows, out: Path):
                 hits=core.HITS, meds=core.MEDS, bt_sessions=core.BT_SESSIONS, paths=core.PATHS,
                 analog_fwd=core.ANALOG_FWD, years=core.YEARS,
                 coverage=dict(index=len(index.get("series", [])), loaded=len(rows), built=len(series_meta), **skipped),
+                short=sorted(short_ids),
                 groups=[dict(name=g, file=f"calendar_{slug(g)}.json",
                              count=sum(x["group"] == g for x in series_meta)) for g in groups],
                 series=series_meta, seconds=round(time.time() - t0))

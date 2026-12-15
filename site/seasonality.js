@@ -103,7 +103,7 @@
     const stale = meta.series.filter((s) => s.last < meta.asof).length;
     const cov = meta.coverage || {};
     return `<div class="toolbar" style="margin:0 0 4px"><span class="small">Closes through <b>${esc(meta.asof)}</b> (History database, FX at the 17:00 New York close) · built ${esc(built)} SGT ·
-      ${meta.series.length} instruments with 3+ years${cov.short ? ` · ${cov.short} too short` : ''}${cov.error ? ` · ${cov.error} failed` : ''}${stale ? ` · ${stale} behind the latest close` : ''}</span>
+      ${meta.series.length} instruments with 3+ years${cov.short ? ` · <details style="display:inline"><summary style="display:inline;cursor:pointer">${cov.short} with under 3 years left out</summary><span class="small muted">${(meta.short || []).map(([id, first]) => `${esc(id)} (from ${esc(first)})`).join(', ')}</span></details>` : ''}${cov.error ? ` · ${cov.error} failed` : ''}${stale ? ` · ${stale} behind the latest close` : ''}</span>
       ${late ? `<span class="pill missed">STALE by ${missed} session${missed > 1 ? 's' : ''}: last close ${esc(meta.asof)}, due ${esc(dueIso)}</span>` : ''}</div>`;
   }
 
