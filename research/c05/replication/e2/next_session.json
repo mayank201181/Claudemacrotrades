@@ -1,0 +1,29 @@
+{
+  "errors": {},
+  "first": [],
+  "maximum": {
+    "pct_atr_gap": 3.13623441139227e-07
+  },
+  "seed": 20261215,
+  "stats": {
+    "channel_checks": 20400,
+    "channel_crossed": 340,
+    "counted_flips": 70732,
+    "cuts": 10200,
+    "files": 159,
+    "ma_checks": 51000,
+    "neutral": 2,
+    "nonpositive": 36,
+    "price_cuts": 8880,
+    "ratio_series": 11,
+    "rebase": 1020,
+    "roll_through": 630,
+    "rungs": 70194,
+    "spread_cuts": 420,
+    "too_short": 4,
+    "ts_observed": 6630,
+    "tsmom": 10200,
+    "unavailable_ratios": 1,
+    "yield_cuts": 900
+  }
+}
