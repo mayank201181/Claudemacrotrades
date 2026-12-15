@@ -62,6 +62,6 @@ Missing companion closes stay out,PASS,45 checks.
 Individual companion close dates and return units,PASS,"1,488 checks."
 Rebuilt local terminal counts and medians,PASS,225 checks.
 Companion chart routing and counts,PASS,45 checks.
-Internal markdown links and images,PASS,377 checks.
+Internal markdown links and images,PASS,379 checks.
 Every referenced chart key resolves,PASS,321 checks.
 External links match source register,PASS,29 checks. Attribution and URL matching only. No claim of current remote availability.

@@ -406,6 +406,7 @@ td:last-child,th:last-child{text-align:right}th{font-size:12px;color:#526776}td 
 #missing{vertical-align:middle}footer{font-size:13px}details{margin-top:10px}summary{cursor:pointer;color:#005c8c}
 @media(max-width:460px){main{padding:16px 8px}section{padding:13px 9px}body{font-size:14px}td,td small{font-size:12px}
 #control{gap:6px 8px}select{padding:4px;font-size:15px}#totals{gap:4px}button em{font-size:14px}}
+@media(max-width:370px){#control{grid-template-columns:minmax(0,41fr) minmax(0,59fr)}}
 @media(max-width:340px){td,td small,th{font-size:11px}select{font-size:14px}button em{font-size:13px}}
 </style></head><body><main>
 <header><b>Cross-market paths</b><small id="now"></small></header>
@@ -522,6 +523,11 @@ def report(output, dates, panel, coverage, summary, clock, n_pages):
         "[Browse by date set, SPX outcome, market and horizon](companions_index.html) · "
         "[Dated overlays](companions.html) · [All medians](companions_summary.csv) · "
         "[Observation dates](companions_dates.csv) · [Coverage](companions_coverage.csv)",
+        "",
+        "In the full release, download the [cross-market book](companions.html) and tap **Compare two dates**. "
+        "Choose a pair and switch between markets where both have a path. Each date keeps the actual local "
+        "observation. The indicator panel separates the reference date from the date of availability. "
+        "The [starting example](two_dates.png) is a retrospective comparison.",
         "",
         f"The current SPX close is dated **{clock['spx_close']}**. The {h}-session clock runs to "
         f"**{clock['through']}** on the [current calendar](clock.json). Each historical comparison ends "

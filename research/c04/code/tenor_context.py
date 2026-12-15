@@ -404,6 +404,7 @@ canvas{display:block;width:100%;height:36px;cursor:pointer;margin-top:10px;borde
 summary{cursor:pointer;font-size:14px;font-weight:650;color:#005d93}
 @media(max-width:470px){main{padding:16px 8px}body{font-size:14px}section{padding:12px 9px}
 table{font-size:13px}th,td{padding:9px 2px}th{font-size:11px}.controls{gap:8px}}
+@media(max-width:415px){.controls{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:365px){table{font-size:11px}th{font-size:10px}th,td{padding:8px 1px}}
 </style></head>
 <body><main>

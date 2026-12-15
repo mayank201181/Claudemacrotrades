@@ -136,6 +136,23 @@ def png(p,path,dpi=150):
         txt(f,.105,y,l['label'],min(10.5,96/max(1,len(l['label']))),INK,'bold' if not i else 'normal')
         txt(f,.338,y,label_line(l),10.3,INK,'bold' if not i else 'normal')
         txt(f,.94,y,readable(l['through']) if i else '—',10.1,CALM,'normal','right')
+    if "two_dates" in p:
+        # The two-row example leaves space for the historical daily changes.
+        h=p["two_dates"]["sessions"]
+        indexes=[i for i,k in enumerate((1,3,5,10,20)) if k<h]+[5]
+        positions=np.linspace(.27,.94,len(indexes))
+        line(f,.205)
+        txt(f,.056,.178,"SPX",10.7,INK,"bold")
+        for i,xpos in zip(indexes,positions):
+            txt(f,xpos,.178,"+"+str((1,3,5,10,20,h)[i]),10,CALM,"bold","right")
+        for j,(label,changes) in enumerate(p["two_dates"]["rows"]):
+            y=.147-.035*j
+            line(f,y,.056,.09,COLORS[j+1],3)
+            txt(f,.105,y,label,10.5,INK,"bold")
+            for i,xpos in zip(indexes,positions):
+                v=changes[i]
+                value="—" if v is None else f"{v:+.2f}%".replace("-","−")
+                txt(f,xpos,y,value,10,INK,"normal","right")
     line(f,.086)
     txt(f,.055,.05,'\n'.join(wrap(p['foot'] or
         'The black line ends at 0. Each coloured history continues beyond its own match.',68)[:3]),

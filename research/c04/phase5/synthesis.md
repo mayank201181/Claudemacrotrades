@@ -49,6 +49,10 @@ The chart orders the last 20 sessions within this sample by volatility-adjusted 
 
 I chose [24 Jun 2002](case_paths.html#All-1) and [24 Sep 2002](case_paths.html#All-1) from the first five by distance because they came from the same year and finished at opposite extremes. The first table uses the [diagnostic publication rules](diagnostics.md), including revised monthly credit data. The second shows what changed over the next five sessions.
 
+![Current SPX and two earlier paths with the same match year](two_dates.png)
+
+The overlay gives 60 sessions of context in percent. The ranking above uses the last 20 in volatility units. In the [downloaded cross-market book](companions.html), tap **Compare two dates** to see this pair in the other markets, change either date or hide the continuation. Each legend retains the actual local dates.
+
 |At the match|Today|24 Jun 2002|24 Sep 2002|
 |---|---:|---:|---:|
 |SPX · 20 sessions (%)|−7.63|−8.41|−13.57|

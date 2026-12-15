@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import argparse
 from pathlib import Path
-from itertools import combinations
+import compare_dates
 import json
 import numpy as np
 import pandas as pd
@@ -63,12 +63,10 @@ def lead(v,modern,clock,dual):
 
 def case_pair(entries,read,clock):
     # Deliberate, retrospective contrast. Never change a path ranking.
-    pair=next(((i,j) for i,j in combinations(range(min(len(entries),5)),2)
-               if entries.match.iat[i][:4]==entries.match.iat[j][:4]
-               and {entries.scenario.iat[i],entries.scenario.iat[j]}=={'Rebound','Worse'}),None)
-    if pair is None:
+    pair, contrast=compare_dates.pair_default(entries)
+    if not contrast:
         return []
-    x=entries.iloc[list(pair)].sort_values('match')
+    x=entries[entries.match.isin(pair)].sort_values('match')
     a,b=x.iloc[0],x.iloc[1]
     c=read('diagnostic_matches.csv.gz')
     t=read('diagnostic_now.csv').set_index('metric')
@@ -79,6 +77,10 @@ def case_pair(entries,read,clock):
        f'I chose {linked(a)} and {linked(b)} from the first five by distance because they came from the same year '
        'and finished at opposite extremes. The first table uses the [diagnostic publication rules](diagnostics.md), '
        'including revised monthly credit data. The second shows what changed over the next five sessions.','',
+       '![Current SPX and two earlier paths with the same match year](two_dates.png)','',
+       'The overlay gives 60 sessions of context in percent. The ranking above uses the last 20 in volatility units. '
+       'In the [downloaded cross-market book](companions.html), tap **Compare two dates** to see this pair in the other '
+       'markets, change either date or hide the continuation. Each legend retains the actual local dates.','',
        f'|At the match|Today|{date(a.match)}|{date(b.match)}|','|---|---:|---:|---:|']
     for key in ['mom20','vix','curve','usd21','GZ_SPREAD3']:
         if key not in z.index:
@@ -526,6 +528,7 @@ def build(work,out,cutoff):
     info,y,sets,counts,ledger,z,monthly,era=evidence(work,out)
     if pd.Timestamp(info['as_of_utc'])!=cutoff:
         raise ValueError('Synthesis cutoff mismatch')
+    compare_dates.build(out)
     sums=read('scenario_summary.csv')
     main=keyset(sets)
     base=counts[counts.scenario.eq('All')].set_index('sample')

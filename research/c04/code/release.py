@@ -255,6 +255,8 @@ def aggregate(root,verified):
                 detail+=f" {r['failed_groups']:,} groups failed. {r['example']}"
             append("code/check_overlay_coverage.py",r["check"],detail,r["result"])
         extras={k:int(v) for k,v in a.outputs.items()}
+        from check_pairs import audit as inspect_pairs
+        combined.extend(inspect_pairs(root))
     else:
         append("code/run_current.py","Full refresh verification","Use --all --verify to repeat independent checks.","NOT RUN")
     for folder in ("phase1","phase1/wide"):

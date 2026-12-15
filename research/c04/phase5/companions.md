@@ -8,6 +8,8 @@ US 10-year yields in the same order moved [−4.0 bp (47)](companions_index.html
 
 [Browse by date set, SPX outcome, market and horizon](companions_index.html) · [Dated overlays](companions.html) · [All medians](companions_summary.csv) · [Observation dates](companions_dates.csv) · [Coverage](companions_coverage.csv)
 
+In the full release, download the [cross-market book](companions.html) and tap **Compare two dates**. Choose a pair and switch between markets where both have a path. Each date keeps the actual local observation. The indicator panel separates the reference date from the date of availability. The [starting example](two_dates.png) is a retrospective comparison.
+
 The current SPX close is dated **2026-12-14**. The 31-session clock runs to **2027-01-29** on the [current calendar](clock.json). Each historical comparison ends after the same number of observed US sessions. The [source ledger](scenarios.csv) supplies every classification.
 
 ## Which dates enter?
