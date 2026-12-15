@@ -38,6 +38,19 @@ DATA = {
 }
 
 
+TA = ("TA 2026-12-15T03:07:57+00:00 | legend\nChanges 1/1 as of 2026-12-15T03:07:57+00:00 | YYMMDD bars\n"
+      "261214 GBPUSD Short trend up to down\nAsset YYMMDD/lag primary/short/mom\nGBPUSD 261214 Up/Down/Down\n")
+bundle.get_text = lambda path, timeout=60: TA
+
+
+def test_ta_summary_inlined():
+    out = bundle.ta_summary(dt.date(2026, 12, 15))
+    assert "2h TA SUMMARY" in out[0] and "(current)" in out[0]
+    assert "GBPUSD 261214" in out[1]
+    stale = bundle.ta_summary(dt.date(2026, 12, 18))[0]
+    assert "STALE by 2 weekdays" in stale
+
+
 def test_build():
     bundle.get = lambda path, timeout=60: DATA[path]
     bundle.deskpack = lambda: ["### 2g DESK PACK", "stub"]

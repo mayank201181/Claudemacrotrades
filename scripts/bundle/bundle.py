@@ -107,6 +107,11 @@ def get(path, timeout=60):
         return json.loads(r.read())
 
 
+def get_text(path, timeout=60):
+    with urllib.request.urlopen(urllib.request.Request(RAW + path, headers=UA), timeout=timeout) as r:
+        return r.read().decode("utf-8", "replace")
+
+
 def expected_day(today):
     """The previous weekday: a dashboard file is current when its as-of date is that day or later."""
     d = today - dt.timedelta(days=1)
@@ -283,6 +288,18 @@ def laggards(today):
     return out
 
 
+def ta_summary(today):
+    """C05 E1 digest from the Trend labels job, inlined whole (~11 KB) because Gemini cannot read GitHub branches.
+    Freshness is recomputed here from the file's own as-of, never taken from the job."""
+    txt = get_text("trend-data/ta_summary.txt").rstrip()
+    first = txt.splitlines()[0] if txt else ""
+    asof = first.split()[1][:10] if first.startswith("TA ") and len(first.split()) > 1 else None
+    state = fresh(asof, today) if asof else "STALE (no as-of)"
+    return [f"### 2h TA SUMMARY (Technicals + Trend state per asset, C05) as of {asof} ({state}); descriptive context only, "
+            "A58/C01 found no stand-alone edge. What changed first, then one line per asset (header row starts 'Asset').",
+            txt]
+
+
 def deskpack():
     path = os.path.join(HERE, "..", "deskpack", "deskpack.py")
     spec = importlib.util.spec_from_file_location("deskpack", path)
@@ -298,6 +315,10 @@ def deskpack():
         if ln.startswith("2 VOL"):
             skip = True
             lines.append("2 VOL: see section 2c of this bundle (same readings, each with its own observation date)")
+            continue
+        if ln.startswith("T TA SUMMARY"):  # printed whole as section 2h of this bundle
+            skip = True
+            lines.append("T TA SUMMARY: see section 2h of this bundle (the whole file, not only the changes)")
             continue
         if skip and ln[:2] in ("3 ", "4 ", "R "):
             skip = False
@@ -345,7 +366,7 @@ def build(root, now):
     today = now.date()
     status = {}
     out += ["", "## 2 DASHBOARD TABS (public data branches; Gemini cannot reach them directly)"]
-    for fn in (trend, technicals, vol, hybrid, laggards):
+    for fn in (trend, technicals, vol, hybrid, laggards, ta_summary):
         lines, st = run_section(fn, today)
         status[fn.__name__] = st
         out += lines + [""]
