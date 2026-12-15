@@ -2119,7 +2119,14 @@ a compliance view). Details in `docs/history.md`.
     (4.5% of Nomura's universe; MUFG refused Astra's IP), replication fails, placebos beat the 1w lead, TIC nowcast 13%
     better than last value (20 months). Draft PRs #529 (flows/ data + study), #528 (flows.yml + health), #527 (Drivers
     section), not merged. Follow-up 1 sent 12:12 SGT (`A68_followup1_coverage.md`): eMAXIS + other Japan trusts,
-    prospective UCITS capture, desk DXY, coverage shown on screen, re-run. NEXT: verify, Codex review, merge. Our own first cut (eMAXIS Slim S&P500 + All Country, MUFG daily CSVs, 2019-): weekly flow has no
+    prospective UCITS capture, desk DXY, coverage shown on screen, re-run. Follow-up 1 result still DESCRIPTIVE ONLY
+    (replication 47%, placebos win, Japan->USDJPY min adj p 0.25). MERGED 15 Dec after Codex: #529, #527, #528, #539
+    (Astra first-run fix: fixed reason codes, per-issuer HTTP counts) and Claude's #540 (calendar starts at the sealed
+    FX vault's history, which is ~2021 not 2016 because Yahoo hourly keeps 730 days; published rows carried forward).
+    LIVE 15 Dec 06:51 UTC run 49482706698: flows-data/flows.json as of 14 Dec, week 11 Dec, 80 classes, $84.9bn
+    (5.3% of Nomura's universe), daily from 8 Mar 2021, Japan + Europe ok. MUFG eMAXIS refuses GitHub runners too
+    (policy 403), so Japan trusts stay out; Korea/Taiwan/Canada/Australia unavailable. Job 12:37 and 22:37 UTC.
+    OPEN: MUFG via another route (cloud container gets 200) if he wants wider Japan coverage. Our own first cut (eMAXIS Slim S&P500 + All Country, MUFG daily CSVs, 2019-): weekly flow has no
     correlation with DXY or USDJPY, same week or 1-4 weeks ahead (|r| < 0.08); Japan NISA flows are steady instalments.
 
 85. **Analogs built many ways, Codex C04 (15 Dec 2026; owner's ask, thread "Run analog studies many ways in Codex").**
