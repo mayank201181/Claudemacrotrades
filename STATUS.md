@@ -2199,8 +2199,9 @@ a compliance view). Details in `docs/history.md`.
     last step of the History job (read-only, `continue-on-error`), uploads artifact `seasonality`; `seasonality.yml`
     (on History completion + :11/:41 backstop) publishes to `seasonality-data`; tab **Seasonality** (`site/seasonality.js`):
     Briefing, Upcoming, Multi-table, Alignment, Analogs, Deep dive, with a binomial Luck column, expected-by-luck count and a
-    1Y walk-forward. First build 15 Dec (closes to 14 Dec): 352 of 896 series; 544 left out as under 3 years, PR #552
-    (calendar-span test + list of those left out) waits on Codex. Not yet in the desk pack or Takeaways (`seasonality_summary.txt`
+    1Y walk-forward. Build of 15 Dec 09:05 UTC (closes to 14 Dec, History run 49496341906, after PR #552 merged 93099d1):
+    353 of 896 series; 543 left out as genuinely under 3 years of history (DTCC vols, forward points, curve spreads; first
+    dates 2024-26), listed in the tab header and `meta.json` `short`. Not yet in the desk pack or Takeaways (`seasonality_summary.txt`
     is ready for that). `docs/seasonality.md`.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
