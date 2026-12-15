@@ -640,7 +640,10 @@ def make_row(a, bars, source, note, now_utc, *, expected=None, behind=None):
                  for h in hist[-30:]],
     )
     try:
-        row["stats"] = trend_stats.stats(hist, a["cls"], row["changes"]) if trend_stats else None
+        # Yield spreads (US2Y10Y, US_JP_2Y, ...) are built in bp by ratio_rows: measure them in native bp, never in %
+        # of a level near 0 and never x100 like outright yields (Codex P1, PR #550).
+        kind = "bp" if a["cls"] != "rates" and "in bp" in (a.get("up") or "") else a["cls"]
+        row["stats"] = trend_stats.stats(hist, kind, row["changes"]) if trend_stats else None
     except Exception as e:  # noqa: BLE001  descriptive extra: never blocks the labels
         row["stats"] = None
         row["stats_error"] = type(e).__name__

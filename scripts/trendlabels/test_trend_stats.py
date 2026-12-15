@@ -46,3 +46,9 @@ def test_aligned_max_ignores_counter_bars():
     hist += [_h(i, 1, 1, 101, 100, ma5=100 + i * .1, ma35=100) for i in range(1, 20)]
     st = ts.stats(hist, "fx")
     assert st["kind"] == "aligned" and st["max"] < 10 and st["max_date"] != "2024-01-01"
+
+
+def test_native_bp_spread_scale():
+    hist = [_h(i, 1, 1, 50, 45, ma5=50 + i * .1, ma35=35) for i in range(30)]
+    st = ts.stats(hist, "bp")
+    assert st["unit"] == "bp" and 15 <= st["gap"] < 20  # native bp gap, not x100

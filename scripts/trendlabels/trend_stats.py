@@ -42,13 +42,13 @@ def _quantile(values, q):
 def _dev(h, rates):
     if h["ma20"] in (None, 0):
         return None
-    return (h["level"] - h["ma20"]) * 100 if rates else (h["level"] / h["ma20"] - 1) * 100
+    return (h["level"] - h["ma20"]) * rates if rates else (h["level"] / h["ma20"] - 1) * 100
 
 
 def _gap(h, rates):
     if h["ma35"] in (None, 0):
         return None
-    return (h["ma5"] - h["ma35"]) * 100 if rates else (h["ma5"] / h["ma35"] - 1) * 100
+    return (h["ma5"] - h["ma35"]) * rates if rates else (h["ma5"] / h["ma35"] - 1) * 100
 
 
 def episodes(hist, rates):
@@ -90,7 +90,9 @@ def episodes(hist, rates):
 def stats(hist, cls, changes=()):
     if not hist:
         return None
-    rates = cls == "rates"
+    # Scale of a level difference: yields in % points -> x100 bp; yield spreads are already in bp (ratio_rows
+    # builds them from legs in bp) -> x1; anything else 0 = % change of the level.
+    rates = {"rates": 100, "bp": 1}.get(cls, 0)
     unit = "bp" if rates else "%"
     last = hist[-1]
     p, s = last["primary"], last["short"]

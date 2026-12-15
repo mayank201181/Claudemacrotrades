@@ -200,6 +200,30 @@ def alt_data(today):
     return out, n_stale, head[2] if len(head) > 2 else "?"
 
 
+def _ages(txt, now):
+    """(hours since the 4H build, hours since the labels build) from the digest's own stamps, None if absent."""
+    out = []
+    for pat in (r"4H \+ TREND STATS built (\d{4}-\d\d-\d\d \d\d:\d\d) UTC", r"labels built (\d{4}-\d\d-\d\d \d\d:\d\d) UTC"):
+        m = re.search(pat, txt)
+        out.append((now - dt.datetime.strptime(m.group(1), "%Y-%m-%d %H:%M").replace(tzinfo=dt.timezone.utc)
+                    ).total_seconds() / 3600 if m else None)
+    return out
+
+
+def _h4_state(txt, now):
+    a4, al = _ages(txt, now)
+    s4 = "4H: no build stamp (STALE)" if a4 is None else f"4H built {a4:.1f} h ago ({'CURRENT' if a4 <= 3 else 'STALE: 4H rows are old'})"
+    sl = ("trend stats: no labels stamp (STALE)" if al is None else
+          f"trend stats from labels built {al:.1f} h ago ({'CURRENT' if al <= 26 else 'STALE: labels snapshot is old'})")
+    return s4 + "; " + sl
+
+
+def h4_digest(now=None):
+    """4H frame + Trend statistics digest (15 Dec 2026). Ages from its own stamps at read time (4H and labels apart)."""
+    txt = get("technicals-h4-data/h4_digest.txt", as_json=False)
+    return txt, _h4_state(txt, now or dt.datetime.now(dt.timezone.utc))
+
+
 def main():
     today = sgt_today()
     index, body = [], []
@@ -225,6 +249,12 @@ def main():
         index.append(f"trend-data/ta_summary.txt: {tas_state}")
     except Exception as e:
         index.append(f"trend-data/ta_summary.txt: FAILED ({type(e).__name__})")
+    h4d = None
+    try:
+        h4d, h4_state = h4_digest()
+        index.append(f"technicals-h4-data/h4_digest.txt: {h4_state}")
+    except Exception as e:
+        index.append(f"technicals-h4-data/h4_digest.txt: FAILED ({type(e).__name__})")
     alt = None
     try:
         alt, alt_stale, alt_head = alt_data(today)
@@ -268,6 +298,14 @@ def main():
             open("/tmp/mt/ta_summary.txt", "w").write(tas)
         except Exception:
             pass
+    else:
+        print("unavailable this run")
+    print()
+    print("T2 4-HOUR FRAME + TREND STATISTICS (Technicals 4H job, hourly; same file in the input bundle 2i for the Gemini three;")
+    print("  descriptive context, not tested as a signal)")
+    if h4d:
+        print(f"State now: {h4_state}.")
+        print(h4d.rstrip())
     else:
         print("unavailable this run")
     print()
