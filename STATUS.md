@@ -2115,7 +2115,11 @@ a compliance view). Details in `docs/history.md`.
     hedged classes split out, MOF weekly / KSD / TIC cross-checks, Nomura replication plus lead, reverse-causality,
     regime, per-currency and TIC-nowcast tests with placebos; Drivers tab section, job `flows.yml`, aggregates only on
     `flows-data`. Draft PRs `astra/a68-*` only. PASTED 15 Dec ~10:45 SGT (Astra Pro, sha256 305b3526... verified):
-    https://chatgpt.com/c/6b20a882-7654-83ec-9815-f0dd48948784 . NEXT: verify its drafts, Codex review, merge. Our own first cut (eMAXIS Slim S&P500 + All Country, MUFG daily CSVs, 2019-): weekly flow has no
+    https://chatgpt.com/c/6b20a882-7654-83ec-9815-f0dd48948784 . Delivered 12:10 SGT: DESCRIPTIVE ONLY on $72.6bn
+    (4.5% of Nomura's universe; MUFG refused Astra's IP), replication fails, placebos beat the 1w lead, TIC nowcast 13%
+    better than last value (20 months). Draft PRs #529 (flows/ data + study), #528 (flows.yml + health), #527 (Drivers
+    section), not merged. Follow-up 1 sent 12:12 SGT (`A68_followup1_coverage.md`): eMAXIS + other Japan trusts,
+    prospective UCITS capture, desk DXY, coverage shown on screen, re-run. NEXT: verify, Codex review, merge. Our own first cut (eMAXIS Slim S&P500 + All Country, MUFG daily CSVs, 2019-): weekly flow has no
     correlation with DXY or USDJPY, same week or 1-4 weeks ahead (|r| < 0.08); Japan NISA flows are steady instalments.
 
 85. **Analogs built many ways, Codex C04 (15 Dec 2026; owner's ask, thread "Run analog studies many ways in Codex").**
