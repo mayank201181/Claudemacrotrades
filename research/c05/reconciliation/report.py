@@ -1,6 +1,7 @@
 """Generate the reviewer notes and reproducible findings from the derived tables."""
 import argparse
 import csv
+import datetime as dt
 import json
 import subprocess
 from itertools import combinations
@@ -8,6 +9,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from collect_policy import policy_url
 from reconcile import KEYS
 from tm1_check import window
 
@@ -66,6 +68,34 @@ def generate(repo, data, out):
     total = a.sum(numeric_only=True)
     replayed = x[x.A51_replay != "short_or_missing"]
     dir_diff = (tl.TL1_short!=tl.A51_fast).sum()
+    detail = json.loads((out/"tm1_coverage.json").read_text())
+    fields = read("tm1_fields").set_index("field")
+    counts = fields.n
+    assert counts.sum() == detail["n_checked"]
+    assert fields.different.sum() == detail["mismatches"] == 0
+    assert len(v) == detail["n_assets"] and min(detail["distinct_sessions"].values()) >= 60
+    assert counts["states.state"] == len(v)*detail["n_runs"] == counts["forecasts.rows.trend"]
+    assert counts["events.event_type"] == sum(detail["events_by_kind"].values())
+    assert counts["machine.FORECAST.combined"] == counts["states.state"]
+    assert sum(detail["statuses"].values()) == counts["states.state"]
+    policy_date = dt.datetime.fromisoformat(detail["anchor_utc"]).date()
+    coverage = detail["policy_coverage"]
+    assert len(coverage) == detail["n_policy_areas"]
+    caveat = ""
+    if coverage:
+        area, oldest = min(coverage.items(), key=lambda item: item[1]["last"])
+        age = (policy_date - dt.date.fromisoformat(oldest["last"])).days
+        caveat = (f'The oldest final observation was {area} on {oldest["last"]}, {age} calendar days before '
+                  f'{policy_date}. TM1 uses the latest available observations without a per-area recency check. '
+                  'An observation gap does not itself establish a policy change.')
+    missing_areas = ", ".join(detail["missing_areas"]) or "none"
+    machine_count = counts[counts.index.str.startswith("machine.")].sum()
+    table_rows = []
+    for section, main in (("meta", "run_date"), ("states", "state"), ("events", "event_type"),
+                          ("barriers", "pair"), ("forecasts", "rows.trend")):
+        largest = detail["maxima"][section]
+        table_rows.append(f'| {section} | {counts[section+"."+main]:,} | {largest:.4g} |')
+    detail_table = "\n".join(table_rows)
 
     (out/"README.md").write_text(f"""# C05 trend reconciliation and independent TL1 audit
 
@@ -123,6 +153,20 @@ Each source has its own cutoff, observation date and lag. The unprefixed ones be
 - [er_median.csv](er_median.csv) compares TL1's documented field name with the conventional even-sample median. [stress.json](stress.json) records seed {stress["seed"]} and deterministic counterexamples. Appending a close-only suffix changed {stress["changed_momentum"]}/{stress["historical_rows"]} earlier momentum states under the pinned code. Uniform histories avoid this defect.
 - [tm1_diffs.csv](tm1_diffs.csv) checks the independent Python state, score and components against the untouched pure TypeScript implementation on {v.n.sum():,} instrument dates across {len(v)} assets. All state differences and numerical maxima were zero. The exercise covers the state ensemble, separate from the Carver sizing forecasts.
 
+### Detailed TM1 replay
+
+The [field comparison](tm1_fields.csv) adds status, age, lag, volatility, stretch, events, FX barriers and Carver calculations to the ensemble check. The [coverage receipt](tm1_coverage.json) includes every instrument's last 60 observations. The union of their session dates produces {detail["n_runs"]} pseudo-runs at the TL1 reference time of day from {detail["from_utc"]} through {detail["through_utc"]}. A closed venue can have the same observation on consecutive runs, so these row counts include repeats.
+
+| Section | Rows | Largest absolute difference |
+|---|---:|---:|
+{detail_table}
+
+The Python and TypeScript outputs had {detail["mismatches"]:,} differences in {detail["n_checked"]:,} field comparisons, including nulls. Numerical tolerance was {detail["tolerance"]:g}. This includes {machine_count:,} exact formatted string comparisons for META, STATE, EVENT, BARRIER and FORECAST. The per-field table leaves the numerical maximum blank for strings and all-null fields. Python uses rolling windows, an independent EW variance seed, a separate pooled correlation calculation and the complementary error function for touch probabilities. The test takes configured hit-rate and multiplier tables as fixed parameters. It verifies their use without re-estimating them.
+
+[BIS WS_CBPOL]({policy_url(policy_date)}) supplied {detail["n_policy_areas"]} policy-rate areas. Missing area codes were {missing_areas}. {caveat}
+
+Both implementations selected observations dated no later than each cutoff. There were {fields.observed["forecasts.rows.carry"]:,} non-null carry calculations and {fields.observed["forecasts.rows.trend"]:,} non-null trends. An absent rate leaves FX carry blank. These inputs are later data vintages with no guarantee of historical publication timing. The fixed inputs, proxies and NY17 convention above validate the arithmetic only. No live monitor rows or private histories were accessed.
+
 ## Reproduce
 
 Pinned main `{sha(repo)}`, trend-data `{sha(data/"trend-data")}`, technicals-data `{sha(data/"technicals-data")}`. Use Python 3.12 with the baseline research dependencies, pandas, NumPy, holidays and exchange_calendars, plus Node 24 for the pure TypeScript differential. Set T to a checkout of pinned main, D to the directory containing the two branch checkouts and C to working storage outside all checkouts. Start here in the reconciliation directory. Public endpoints can revise observations, restrict access or retire data.
@@ -130,6 +174,7 @@ Pinned main `{sha(repo)}`, trend-data `{sha(data/"trend-data")}`, technicals-dat
 ```sh
 python collect_tl1.py --repo "$T" --labels "$D/trend-data/labels.json" --cache "$C/tl1"
 python collect_tm1.py --repo "$T" --labels "$D/trend-data/labels.json" --cache "$C/tm1"
+python collect_policy.py --labels "$D/trend-data/labels.json" --cache "$C/tm1-policy"
 R="$PWD/.."
 (cd "$T" && PYTHONPATH=. python "$R/collect_technicals.py" "$D/technicals-data" "$C")
 (cd "$T" && PYTHONPATH=. python "$R/collect_sovereign.py" "$D/technicals-data" "$C")
@@ -137,6 +182,7 @@ python collect_extra.py --repo "$T" --cache "$C" --data "$D/technicals-data"
 python tl1_check.py --repo "$T" --cache "$C/tl1" --release "$D/trend-data" --out .
 python session_check.py --repo "$T" --cache "$C/tl1" --out .
 python tm1_check.py --repo "$T" --cache "$C" --release "$D/trend-data" --out .
+python tm1_detail.py --repo "$T" --cache "$C" --release "$D/trend-data" --out .
 python reconcile.py --repo "$T" --cache "$C" --data "$D" --out .
 python stress.py --repo "$T" --cache "$C/tl1" --release "$D/trend-data" --out .
 python report.py --repo "$T" --data "$D" --out .

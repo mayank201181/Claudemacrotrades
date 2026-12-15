@@ -71,6 +71,24 @@ Each source has its own cutoff, observation date and lag. The unprefixed ones be
 - [er_median.csv](er_median.csv) compares TL1's documented field name with the conventional even-sample median. [stress.json](stress.json) records seed 20261215 and deterministic counterexamples. Appending a close-only suffix changed 158/166 earlier momentum states under the pinned code. Uniform histories avoid this defect.
 - [tm1_diffs.csv](tm1_diffs.csv) checks the independent Python state, score and components against the untouched pure TypeScript implementation on 18,500 instrument dates across 38 assets. All state differences and numerical maxima were zero. The exercise covers the state ensemble, separate from the Carver sizing forecasts.
 
+### Detailed TM1 replay
+
+The [field comparison](tm1_fields.csv) adds status, age, lag, volatility, stretch, events, FX barriers and Carver calculations to the ensemble check. The [coverage receipt](tm1_coverage.json) includes every instrument's last 60 observations. The union of their session dates produces 67 pseudo-runs at the TL1 reference time of day from 2026-09-11T23:47:24+00:00 through 2026-12-14T23:47:24+00:00. A closed venue can have the same observation on consecutive runs, so these row counts include repeats.
+
+| Section | Rows | Largest absolute difference |
+|---|---:|---:|
+| meta | 67 | 0 |
+| states | 2,546 | 6.43e-13 |
+| events | 1,243 | 1.292e-13 |
+| barriers | 3,996 | 7.276e-12 |
+| forecasts | 2,546 | 5.329e-14 |
+
+The Python and TypeScript outputs had 0 differences in 364,021 field comparisons, including nulls. Numerical tolerance was 1e-09. This includes 181,188 exact formatted string comparisons for META, STATE, EVENT, BARRIER and FORECAST. The per-field table leaves the numerical maximum blank for strings and all-null fields. Python uses rolling windows, an independent EW variance seed, a separate pooled correlation calculation and the complementary error function for touch probabilities. The test takes configured hit-rate and multiplier tables as fixed parameters. It verifies their use without re-estimating them.
+
+[BIS WS_CBPOL](https://stats.bis.org/api/v1/data/WS_CBPOL/D.US+JP+XM+GB+AU+NZ+CA+CH+CN+KR+IN+TW+ID+SG/all?startPeriod=2026-06-17&endPeriod=2026-12-14&detail=dataonly&format=csv) supplied 12 policy-rate areas. Missing area codes were SG, TW. The oldest final observation was IN on 2026-10-19, 56 calendar days before 2026-12-14. TM1 uses the latest available observations without a per-area recency check. An observation gap does not itself establish a policy change.
+
+Both implementations selected observations dated no later than each cutoff. There were 865 non-null carry calculations and 2,538 non-null trends. An absent rate leaves FX carry blank. These inputs are later data vintages with no guarantee of historical publication timing. The fixed inputs, proxies and NY17 convention above validate the arithmetic only. No live monitor rows or private histories were accessed.
+
 ## Reproduce
 
 Pinned main `eed500e1b9c5bb4d12012614fe01866e47274f96`, trend-data `56112c9f0bab07ff4cffe1b75776beaf8fac30f3`, technicals-data `e45a674ba0ea5776791c3fcd9a7f1a564c99bf84`. Use Python 3.12 with the baseline research dependencies, pandas, NumPy, holidays and exchange_calendars, plus Node 24 for the pure TypeScript differential. Set T to a checkout of pinned main, D to the directory containing the two branch checkouts and C to working storage outside all checkouts. Start here in the reconciliation directory. Public endpoints can revise observations, restrict access or retire data.
@@ -78,6 +96,7 @@ Pinned main `eed500e1b9c5bb4d12012614fe01866e47274f96`, trend-data `56112c9f0bab
 ```sh
 python collect_tl1.py --repo "$T" --labels "$D/trend-data/labels.json" --cache "$C/tl1"
 python collect_tm1.py --repo "$T" --labels "$D/trend-data/labels.json" --cache "$C/tm1"
+python collect_policy.py --labels "$D/trend-data/labels.json" --cache "$C/tm1-policy"
 R="$PWD/.."
 (cd "$T" && PYTHONPATH=. python "$R/collect_technicals.py" "$D/technicals-data" "$C")
 (cd "$T" && PYTHONPATH=. python "$R/collect_sovereign.py" "$D/technicals-data" "$C")
@@ -85,6 +104,7 @@ python collect_extra.py --repo "$T" --cache "$C" --data "$D/technicals-data"
 python tl1_check.py --repo "$T" --cache "$C/tl1" --release "$D/trend-data" --out .
 python session_check.py --repo "$T" --cache "$C/tl1" --out .
 python tm1_check.py --repo "$T" --cache "$C" --release "$D/trend-data" --out .
+python tm1_detail.py --repo "$T" --cache "$C" --release "$D/trend-data" --out .
 python reconcile.py --repo "$T" --cache "$C" --data "$D" --out .
 python stress.py --repo "$T" --cache "$C/tl1" --release "$D/trend-data" --out .
 python report.py --repo "$T" --data "$D" --out .
