@@ -214,7 +214,11 @@ def weekly_bars(daily_df, last_week):
         ~(full & fully_observed.reindex(bars.index, fill_value=False)),
         ["open", "high", "low"],
     ] = np.nan
-    return bars.loc[close_known].dropna(subset=["close"])
+    # Judge each week independently. A later close-only fixing must not
+    # resurrect a previously incomplete week of native candles. A week
+    # containing a fixing still has a close if its final session is observed.
+    eligible = close_known & (full | ~fully_observed)
+    return bars.loc[eligible].dropna(subset=["close"])
 
 
 def record(log, s, indices, action, reason):

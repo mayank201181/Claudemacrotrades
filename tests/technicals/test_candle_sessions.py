@@ -84,6 +84,22 @@ class TestSessions(unittest.TestCase):
         weekly = weekly_bars(frame, "2026-11-27")
         self.assertListEqual(list(weekly.index), [pd.Timestamp("2026-11-20")])
 
+    def test_later_fixing_cannot_rewrite_an_incomplete_native_week(self):
+        # Monday start from the existing fixture's schedule. Omit a
+        # Tuesday, then append a close-only observation in a later week.
+        d = pd.bdate_range("2026-11-16", periods=25)
+        x = np.arange(len(d), dtype=float)
+        bars = pd.DataFrame(dict(open=x, high=x+1, low=x-1, close=x), index=d).drop(d[6])
+        bars.attrs.update(asset="US10Y", asset_class="Rates")
+        before = weekly_bars(bars.iloc[:-5], d[-6])
+        self.assertNotIn(d[9], before.index)
+        bars.loc[d[-1], ["open", "high", "low"]] = np.nan
+        after = weekly_bars(bars, d[-1])
+        pd.testing.assert_frame_equal(before, after.iloc[:-1], check_freq=False)
+        self.assertEqual(after.index[-1], d[-1])
+        self.assertEqual(after.iloc[-1].close, bars.iloc[-1].close)
+        self.assertTrue(after.iloc[-1][["open", "high", "low"]].isna().all())
+
     def test_yahoo_alias_requires_identity(self):
         self.assertTrue(
             yahoo_matches("USDJPY", dict(symbol="JPY=X", shortName="USD/JPY"))
@@ -94,6 +110,12 @@ class TestSessions(unittest.TestCase):
         self.assertFalse(
             yahoo_matches("EURJPY", dict(symbol="JPY=X", shortName="USD/JPY"))
         )
+
+    def test_mixed_week_fix_invalidates_only_potentially_affected_proofs(self):
+        from technicals.indicator_retention import spec_hash
+        from technicals.sovereign_tail import FALLBACK
+        self.assertTrue(all(spec_hash(s) == spec_hash() for s in ("DE2Y", "DE10Y")))
+        self.assertTrue(all(spec_hash(s) != spec_hash() for s in FALLBACK))
 
 
 if __name__ == "__main__":
