@@ -333,7 +333,7 @@ def _line(table, target, unit, label, note, historical=False, gaps=False):
         moves *= 100/abs(values[PRE])
     start, end, through = (span.date.iloc[i].date().isoformat() for i in (0, PRE, -1))
     return dict(label=label, start=start, end=end, through=through, zero=PRE, note=note,
-                dates=[d.date().isoformat() for d in span.date],
+                dates=[d.date().isoformat() if pd.notna(d) else None for d in span.date],
                 x=list(range(-PRE, len(span)-PRE)),
                 y=[round(float(a), 5) if np.isfinite(a) else None for a in moves])
 

@@ -11,6 +11,7 @@ import pandas as pd
 import pytest
 
 from analogs import macro as m
+from analogs import publish
 
 SEED = 20261215
 NOW = pd.to_datetime(str(SEED), format="%Y%m%d", utc=True)
@@ -121,6 +122,22 @@ def test_reduced_panel_no_market_reranking_or_forward_overlap():
     check = m._panel(x, sparse, DAY, m.BROAD, due={"SPX": DAY, "NDX": DAY})
     assert not any(p["id"] == "macro-broad-SPX" for p in check)
     assert any(p["id"] == "macro-broad-NDX" for p in check)
+
+
+def test_missing_state_month_has_no_readout_or_value():
+    idx = pd.period_range(end=END, periods=360, freq="M")
+    rng = np.random.default_rng(SEED)
+    x = pd.DataFrame({k: rng.normal(size=len(idx)) for g in m.BROAD for k in g}, index=idx)
+    pages = m._panel(x.drop(END-5), {}, DAY, m.BROAD)
+    assert pages
+    for page in pages:
+        publish.check_page(page)
+        line = page["lines"][0]
+        gap = line["x"].index(-5)
+        assert line["dates"][gap] is None and line["y"][gap] is None
+    line["y"][gap] = 0
+    with pytest.raises(ValueError, match="inspection dates"):
+        publish.check_page(page)
 
 
 def test_monthly_close_and_partial_month():

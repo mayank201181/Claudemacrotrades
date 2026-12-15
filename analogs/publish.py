@@ -132,9 +132,11 @@ def check_page(page):
                 "Bad path origin")
         require(start <= end <= through and all(a < b for a,b in zip(x, x[1:])), "Path order")
         if "dates" in line:
-            stamps = [date.fromisoformat(d) for d in line["dates"]]
+            stamps = [date.fromisoformat(d) if d is not None else None for d in line["dates"]]
+            observed = [d for d in stamps if d is not None]
             require(len(stamps) == len(x) and (stamps[0], stamps[zero], stamps[-1]) == (start, end, through)
-                    and all(a < b for a,b in zip(stamps, stamps[1:])), "Invalid inspection dates")
+                    and all(d is not None or v is None for d,v in zip(stamps, y))
+                    and all(a < b for a,b in zip(observed, observed[1:])), "Invalid inspection dates")
         require(all(v is None or math.isfinite(v) for v in y), "Invalid chart value")
         require((not i and end == through and x[-1] == 0) or
                 (i and end < through and x[-1] > 0), "Missing or spurious future")
