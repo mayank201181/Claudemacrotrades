@@ -88,27 +88,26 @@ def plot(ax,record,small=False):
     ax.margins(y=.09)
 
 
-def card(r,path,first):
+def card(r,path,first,dpi=170):
     init()
     fig=plt.figure(figsize=(6.6,9.6))
     assets=r['asset']
     stale=int(r.get('stale_days',0))
     title=r['name']
     section(fig,r['group'].upper()+'    /    '+assets,when(r['as_of']),.962)
-    txt(fig,.055,.902,title,23.5,INK,'bold')
-    desc=(f"{r['w']} sessions   ·   {when(r['current_start'])} to {when(r['as_of'])}")
+    txt(fig,.055,.902,title,min(23.5,710/max(1,len(title))),INK,'bold')
+    desc=(f"{r['w']} sessions   ·   Rebased to 0 at the match   ·   Daily σ")
     if stale:
-        desc+=f"   ·   {stale}d stale"
+        desc=f"{r['w']} sessions   ·   Daily σ   ·   {stale} days stale"
     txt(fig,.056,.852,desc,10.9,RED if stale else CALM)
     line(fig,.822)
     matches=r['matches']
     w=r['w']
     line(fig,.795,.057,.100,INK,2.45)
-    txt(fig,.114,.795,'Current path',11.2,INK,'bold')
+    txt(fig,.114,.795,f"Current   {when(r['current_start'])} – {when(r['as_of'])}",10.3,INK,'bold')
     if matches:
-        fig.add_artist(Line2D([.379,.426],[.795,.795],linestyle=(0,(3,2)),color=INK,lw=1.6,transform=fig.transFigure))
-        txt(fig,.441,.795,'Median after match',10.6)
-        txt(fig,.946,.795,'Daily σ',10.4,CALM,'bold','right')
+        fig.add_artist(Line2D([.658,.709],[.795,.795],linestyle=(0,(3,2)),color=INK,lw=1.6,transform=fig.transFigure))
+        txt(fig,.735,.795,'Median after 0',10.6)
     else:
         txt(fig,.946,.795,'Daily σ',10.4,CALM,'bold','right')
     ax=fig.add_axes([.113,.485,.82,.283])
@@ -117,8 +116,8 @@ def card(r,path,first):
         txt(fig,.057,.415,'Historical moves',15.4,INK,'bold')
         unit=r['unit']
         txt(fig,.948,.415,'Basis points' if unit=='bp' else 'Percent',11,CALM,align='right')
-        xpos=[.477,.631,.786,.942]
-        txt(fig,.058,.377,'Match end',10.8,CALM,'bold')
+        xpos=[.563,.69,.817,.946]
+        txt(fig,.058,.377,'Start – match date',10.8,CALM,'bold')
         for x,h in zip(xpos,[5,10,20,60]):
             txt(fig,x,.377,f'+{h}',11,CALM,'bold','right')
         line(fig,.356)
@@ -126,9 +125,9 @@ def card(r,path,first):
         for k,m in enumerate(matches):
             pos=.331-.0395*k
             line(fig,pos,.057,.092,PALETTE[k],3.2)
-            txt(fig,.11,pos,when(m['end']),11.2,INK)
+            txt(fig,.108,pos,f"{when(m['start'])} – {when(m['end'])}",10.0,INK)
             for x,value in zip(xpos,m['moves']):
-                txt(fig,x,pos,fmt(value,unit),11.4,GREEN if value>0 else RED if value<0 else CALM,align='right')
+                txt(fig,x,pos,fmt(value,unit),10.7,GREEN if value>0 else RED if value<0 else CALM,align='right')
         fig.add_artist(Rectangle((.041,.077),.92,.075,transform=fig.transFigure,fc=PANEL,ec='none',zorder=0))
         for y,head,vals in [(.132,'Median',np.median(matrix,axis=0)),(.096,'Higher',(matrix>0).sum(axis=0))]:
             txt(fig,.057,y,head,11,INK,'bold')
@@ -142,7 +141,7 @@ def card(r,path,first):
         line(fig,.228)
         txt(fig,.056,.183,'The chart ends at the last complete close.\nNo sessions were filled to create a match.',11,CALM,linespacing=1.5)
         txt(fig,.056,.06,f'Observed history from {when(first)}',10.7,CALM)
-    fig.savefig(path,metadata={'Software':'C04 · Matplotlib'})
+    fig.savefig(path,dpi=dpi,metadata={'Software':'C04 · Matplotlib'})
     plt.close(fig)
 
 
@@ -153,11 +152,13 @@ def basket_card(records,path):
     section(fig,'CROSS-MARKET PATHS',when(one['as_of']),.966)
     txt(fig,.054,.917,'Six markets on the same dates',19.5,INK,'bold')
     txt(fig,.055,.877,'Each panel uses its own daily σ. The right side is historical.',11.4,CALM)
-    for i,a in enumerate(one['matches']):
-        x=.056+(i%3)*.305
-        y=.835-(i//3)*.032
-        line(fig,y,x,x+.026,PALETTE[i],2.8)
-        txt(fig,x+.042,y,when(a['end']),10.5,INK)
+    legend=[(INK,one['current_start'],one['as_of'])]+[
+        (PALETTE[i],a['start'],a['end']) for i,a in enumerate(one['matches'])]
+    for i,(color,start,end) in enumerate(legend):
+        x=.056+(i%2)*.456
+        y=.845-(i//2)*.030
+        line(fig,y,x,x+.028,color,2.8)
+        txt(fig,x+.041,y,when(start)+' – '+when(end),10.1,INK,'bold' if i==0 else 'normal')
     for idx,r in enumerate(records):
         row,col=divmod(idx,2)
         left=.10+col*.46
