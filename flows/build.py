@@ -75,9 +75,18 @@ def markets(root, now, *, gbp=False):
                     raise diag.Fault('fx_metadata')
                 series[sym] = pd.Series({pd.Timestamp(k): v.close for k, v in bars.items()},
                                         dtype=float).sort_index()
-        if not len(series[sym]) or series[sym].index[0] > (pd.Timestamp('2025-08-27') if sym=='GBPUSD' else START):
+        # The sealed vault can hold less than the study's 2016 panel (capped hourly
+        # sources). Publish from the shared FX start instead of failing, but never
+        # with under ~13 months of history.
+        if not len(series[sym]) or series[sym].index[0] > pd.Timestamp(now.date()) - pd.Timedelta(days=400):
             raise diag.Fault('fx_history_short')
     return series
+
+
+def calendar_start(quotes):
+    """START, or the first Monday on which every FX quote exists, whichever is later."""
+    first = max([START] + [q.index[0] for q in quotes.values() if len(q)])
+    return first if first.weekday()==0 else first + pd.offsets.Week(weekday=0)
 
 
 def distribution(v):
@@ -140,7 +149,8 @@ def document(funds, frames, quotes, now, previous=None, *, optional=None, booked
         for currency in {f['currency'] for f in members} - {'USD'}:
             last = min(last, rates[currency].index[-1])
         origins[origin] = dict(**deadline(*CLOCKS[origin],last.date(),now), pair=pair)
-    daily, weekly, _, _ = aggregate(funds,frames,rates,cutoff,START)
+    start = calendar_start(quotes)
+    daily, weekly, _, _ = aggregate(funds,frames,rates,cutoff,start)
     # Later-inception Japanese coverage can leave long Europe-only prefixes.
     # They are not valid observations for the two-origin rank or z-score.
     for panel in (daily, weekly):

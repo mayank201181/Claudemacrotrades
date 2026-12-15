@@ -76,7 +76,7 @@ def test_vault_matches_the_native_writer(vault):
     ('DXY','rows','10','fx_metadata'),
     ('USDJPY','last','2026-01-01','fx_metadata'),
     ('EURUSD','source','unapproved snapshot','fx_source'),
-    ('GBPUSD','first','2025-08-28','fx_history_short')])
+    ('GBPUSD','first','2026-06-01','fx_history_short')])
 def test_vault_failures_have_fixed_codes(vault, tmp_path, symbol, column, value, reason):
     import shutil
     root = tmp_path / 'copy'
@@ -239,3 +239,12 @@ def test_first_market_failure_preserves_reason_and_counts_mufg_once(tmp_path,mon
     assert diag.render(safe,'startup')=='fx_metadata mufg_files_200=1 mufg_policy_404=1'
     assert not (tmp_path/'out').exists()
     sources.robots.cache_clear()
+
+
+def test_short_vault_starts_calendar_late_instead_of_failing():
+    idx = pd.bdate_range('2024-01-03', '2026-12-14')
+    quotes = {'USDJPY': pd.Series(1., idx), 'DXY': pd.Series(1., pd.bdate_range('2016-07-11', '2026-12-14'))}
+    start = build.calendar_start(quotes)
+    assert start == pd.Timestamp('2024-01-08') and start.weekday() == 0
+    full = {'DXY': pd.Series(1., pd.bdate_range('2016-07-11', '2026-12-14'))}
+    assert build.calendar_start(full) == build.START
