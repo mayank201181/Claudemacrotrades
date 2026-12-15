@@ -26,10 +26,10 @@ def spec_hash(asset=None):
     # Only the two German series have no close-only fallback. Their
     # all-OHLC branch and the paired chart proof are unchanged by the
     # per-week eligibility fix. Never reuse a mixed panel across this change.
-    # The explanatory paragraph before the catalogue affects no study values.
+    # Neither the Treasury-spread ranking nor the BZ=F calendar affects German yields.
     # The no-argument API identifies the original native-only kernel.
     if asset in {None, "DE2Y", "DE10Y"} and fingerprint == (
-        "2f87b3bd42294d066f5302243115603440fc04a22bf0e0b12119f9df2a772fad"
+        "69e944fb8311c1e9a7822bfa31247381a46b497a88427c3dc4465d46de6cac2c"
     ):
         fingerprint = "2c57784fd285f5979e5f5dae9229ef4a919b823e674bb6a211b615da2446715a"
     if fingerprint in {

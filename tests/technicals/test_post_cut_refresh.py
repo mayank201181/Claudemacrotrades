@@ -141,3 +141,31 @@ def test_overnight_heads_are_observed_then_replaced_by_settled_history(tmp_path)
     _cache(head, daily, NOW + pd.Timedelta(days=1))
     body, _ = feeds.yahoo_frame(symbol, tmp_path, False)
     assert body.loc[DAY, "close"] == 9
+
+
+@pytest.mark.parametrize("s", ["ASX200", "SX5E"])
+def test_cash_index_blank_revision_never_erases_a_proven_close(tmp_path, monkeypatch, s):
+    target, _ = data.clock(s, NOW)
+    dates = pd.bdate_range(end=target, periods=130)
+    daily = pd.DataFrame({"close": range(11, len(dates) + 11)}, index=dates).astype(float)
+    daily["open"] = daily.close
+    daily["high"] = daily.close + 1
+    daily["low"] = daily.close - 1
+    monkeypatch.setattr(feeds, "fetch_yahoo", lambda *a: None)
+    monkeypatch.setattr(feeds, "verified_last_close", lambda *a, **kw: None)
+    monkeypatch.setattr(feeds, "yahoo_frame", lambda *a: (daily.copy(), None))
+    prior, _ = data.get(s, tmp_path, NOW, "refresh")
+    assert prior["status"] == "fresh"
+    data.atomic_csv(pd.DataFrame([prior]), tmp_path / "coverage.csv")
+    daily.loc[target, feeds.OHLC if s == "ASX200" else ["close"]] = float("nan")
+    refreshed, _ = data.get(s, tmp_path, NOW, "refresh")
+    assert refreshed["status"] == "fresh" and "prior completed" in refreshed["reason"]
+    mismatched = daily.copy()
+    mismatched.loc[target, "high"] = 99.
+    assert not feeds.previous_cash_bar(s, tmp_path, target, mismatched)
+    data.atomic_csv(pd.DataFrame([dict(prior, source="other")]), tmp_path / "coverage.csv")
+    assert not feeds.previous_cash_bar(s, tmp_path, target, daily)
+    data.atomic_csv(pd.DataFrame([dict(prior, expected=PREV)]), tmp_path / "coverage.csv")
+    assert not feeds.previous_cash_bar(s, tmp_path, target, daily)
+    data.atomic_csv(pd.DataFrame([prior]), tmp_path / "coverage.csv")
+    assert data.get(s, tmp_path, NOW, "replay")[0]["status"] == "stale"
