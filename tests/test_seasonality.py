@@ -10,7 +10,7 @@ def series(unit="price", start="2000-01-03", end="2026-12-11", seed=1):
     days = np.arange(np.datetime64(start), np.datetime64(end) + np.timedelta64(1, "D"))
     days = days[np.is_busday(days)]
     rng = np.random.default_rng(seed)
-    c = 100 * np.exp(np.cumsum(rng.normal(0, 0.01, days.size))) if unit == "price" else 3 + np.cumsum(rng.normal(0, 0.05, days.size))
+    c = 100 * np.exp(np.cumsum(rng.normal(0, 0.01, days.size))) if unit in ("price", "%") else 3 + np.cumsum(rng.normal(0, 0.05, days.size))
     return core.Series(dict(id="X", unit=unit, asset_class="Rates" if unit == "bp" else "FX"), days, c)
 
 
@@ -22,11 +22,15 @@ def test_window_matches_manual_move():
     assert abs(v[0] - s.window(date(2025, 12, 11), 5)) < 1e-12 and np.isnan(v[1])
 
 
-def test_yields_in_percent_become_bp():
-    s = series("bp")
+def test_rate_units_follow_history():
+    s = series("bp")  # History stores unit "bp" levels in bp: a move stays in bp, even for a quiet series
     assert s.label == "bp"
     i = s.at_or_before(date(2024, 6, 3))
-    assert abs(s.window(date(2024, 6, 3), 3) - (s.c[i + 3] - s.c[i]) * 100) < 1e-9
+    assert abs(s.window(date(2024, 6, 3), 3) - (s.c[i + 3] - s.c[i])) < 1e-9
+    p = series("%")
+    p = core.Series(dict(id="Y", unit="%", asset_class="Rates"), p.d, p.c)
+    j = p.at_or_before(date(2024, 6, 3))
+    assert p.label == "bp" and abs(p.window(date(2024, 6, 3), 3) - (p.c[j + 3] - p.c[j]) * 100) < 1e-9
 
 
 def test_incomplete_month_and_week_left_out():

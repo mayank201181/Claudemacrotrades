@@ -63,6 +63,9 @@
   const pctTxt = (p) => (p >= 0.995 ? '≈1' : p < 0.001 ? '<0.1%' : (p * 100).toFixed(p < 0.1 ? 1 : 0) + '%');
   const arrow = (sign) => (sign > 0 ? '<span class="pos">▲</span>' : sign < 0 ? '<span class="neg">▼</span>' : '');
   const hitCell = (x, strong) => (x ? `<b${strong ? '' : ' class="muted"'}>${Math.round(x.rate * 100)}%</b> <span class="small muted">${x.hit}/${x.n}</span> ${arrow(x.sign)}` : '<span class="muted">—</span>');
+  // Rows whose own last close is older than the latest History close: say so on the row (AGENTS.md timeliness).
+  const behindDays = (s, meta) => Math.round((Date.parse(meta.asof) - Date.parse(s.last)) / 86400000);
+  const behind = (s, meta, esc) => (s.last < meta.asof ? ` <span class="pill missed" title="this instrument's own last close">stale by ${behindDays(s, meta)}d · last ${esc(s.last)}</span>` : '');
   const tone = (v) => (v > 0 ? 'pos' : v < 0 ? 'neg' : '');
 
   // ---- shared -----------------------------------------------------------------------------------------------
@@ -146,7 +149,7 @@
       <th class="num">${st.lb}Y median</th><th class="num">${st.lb}Y avg</th><th class="num" title="best and worst year in the lookback">Best / worst</th>
       <th class="num" title="chance a coin gives at least this hit rate in either direction">Luck</th>
       <th class="num" title="last ${meta.bt_sessions} sessions: every close where this exact rule fired, traded ${st.h} sessions in its direction, non-overlapping, before costs; won/completed">1Y walk-fwd</th></tr></thead><tbody>
-      ${rows.map((o, i) => `<tr><td class="muted">${i + 1}</td><td><span class="ss-id" data-sid="${esc(o.s.id)}">${esc(o.s.id)}</span> <span class="small muted">${esc(o.s.name === o.s.id ? o.s.sub : o.s.name)}</span>${o.s.last < meta.asof ? ' <span class="pill missed">behind</span>' : ''}</td>
+      ${rows.map((o, i) => `<tr><td class="muted">${i + 1}</td><td><span class="ss-id" data-sid="${esc(o.s.id)}">${esc(o.s.id)}</span> <span class="small muted">${esc(o.s.name === o.s.id ? o.s.sub : o.s.name)}</span>${behind(o.s, meta, esc)}</td>
         <td class="num">${o.agree}/4</td>${o.all.map((y, j) => `<td class="num">${hitCell(y, y && y.n >= meta.lookbacks[j])}</td>`).join('')}
         <td class="num ${tone(o.x.med)}">${fmt(o.x.med, o.s)}</td><td class="num ${tone(o.x.avg)}">${fmt(o.x.avg, o.s)}</td>
         <td class="num small">${fmt(o.x.max, o.s)} / ${fmt(o.x.min, o.s)}</td><td class="num">${pctTxt(o.luck)}</td><td class="num">${btCell(meta, bt, o.s.id)}</td></tr>`).join('') || `<tr><td colspan="12" class="muted">Nothing passes this filter.</td></tr>`}
@@ -171,7 +174,7 @@
       <div class="ss-lead"><b>${rows.length}</b> instruments have a window opening in the next ${st.next} weekdays. Best window per instrument out of ${K} entry days, so luck is worse than in the Briefing:
       about <b>${L.exp.toFixed(0)}</b> of ${L.tested} instrument-days pass by chance (rows here overlap days, so compare with care).</div>
       <div class="tablewrap"><table class="grid"><thead><tr><th>Instrument</th><th>Entry (close)</th><th>Exit ≈</th><th class="num">Hit</th><th class="num">Average</th><th class="num">Median</th><th class="num">Years</th><th class="num">Luck</th></tr></thead><tbody>
-      ${rows.map((o) => `<tr><td><span class="ss-id" data-sid="${esc(o.s.id)}">${esc(o.s.id)}</span> <span class="small muted">${esc(o.s.group)}</span></td>
+      ${rows.map((o) => `<tr><td><span class="ss-id" data-sid="${esc(o.s.id)}">${esc(o.s.id)}</span> <span class="small muted">${esc(o.s.group)}</span>${behind(o.s, meta, esc)}</td>
         <td>${esc(meta.entries[o.k])}</td><td>${esc(addWeekdays(meta.entries[o.k], st.h))}</td><td class="num">${hitCell(o.x, true)}</td>
         <td class="num ${tone(o.x.avg)}">${fmt(o.x.avg, o.s)}</td><td class="num ${tone(o.x.med)}">${fmt(o.x.med, o.s)}</td><td class="num">${o.x.n}/${st.lb}</td><td class="num">${pctTxt(luck(o.x.hit, o.x.n))}</td></tr>`).join('') || '<tr><td colspan="8" class="muted">Nothing passes this filter.</td></tr>'}
       </tbody></table></div><p class="note">Entry dates are weekdays from the latest close; a market holiday moves that year's entry to the close before. Exit is ${st.h} sessions later.</p>`;
@@ -254,7 +257,7 @@
         ${Object.entries(breadth).map(([k, b]) => `<tr><td>${esc(k)}</td><td class="num pos">${b.up}</td><td class="num neg">${b.dn}</td><td class="num">${b.n}</td></tr>`).join('')}</tbody></table></div></div></div>
         <h3 style="margin:12px 0 4px">Aligned instruments</h3><div class="tablewrap"><table class="grid"><thead><tr><th>Instrument</th><th>Market</th><th>Direction</th>
         <th class="num">${MON[m]} hit</th><th class="num">${MON[m]} median</th><th class="num">W${w + 1} hit</th><th class="num">W${w + 1} median</th></tr></thead><tbody>
-        ${rows.map((r) => `<tr><td><span class="ss-id" data-sid="${esc(r.s.id)}">${esc(r.s.id)}</span></td><td class="small">${esc(r.s.group)}</td><td>${arrow(r.sign)} ${r.sign > 0 ? 'Higher' : 'Lower'}</td>
+        ${rows.map((r) => `<tr><td><span class="ss-id" data-sid="${esc(r.s.id)}">${esc(r.s.id)}</span>${behind(r.s, meta, esc)}</td><td class="small">${esc(r.s.group)}</td><td>${arrow(r.sign)} ${r.sign > 0 ? 'Higher' : 'Lower'}</td>
           <td class="num">${hitCell(r.xm, true)}</td><td class="num ${tone(r.xm.med)}">${fmt(r.xm.med, r.s)}</td><td class="num">${hitCell(r.xw, true)}</td><td class="num ${tone(r.xw.med)}">${fmt(r.xw.med, r.s)}</td></tr>`).join('') || '<tr><td colspan="7" class="muted">Nothing aligned.</td></tr>'}</tbody></table></div>`;
     }).catch((e) => { el.innerHTML = bar + `<div class="card empty">${esc(e.message)}</div>`; });
   }
@@ -273,11 +276,11 @@
     const pick = st.sort && rows.find((r) => r.s.id === st.sort);
     el.innerHTML = `<div class="ss-bar">${groupSeg(meta)}${seg('path', meta.paths.map((p) => [p, { 21: '1M', 42: '2M', 63: '3M' }[p] || p + 'd']), st.path, 'Path length')}
       ${seg('dist', [[0.1, '0.10'], [0.15, '0.15'], [0.2, '0.20'], [0.3, '0.30']], st.dist, 'Max distance')}</div>
-      <div class="ss-lead">Shape matches of the last ${st.path} sessions against every earlier path that ended more than a year ago (distance = 1 − correlation; 0.2 ≈ 0.8 correlation). Five best, non-overlapping. The forward columns say what followed: treat a 3/5 or 4/5 split as a coin.</div>
+      <div class="ss-lead">Shape matches of each instrument's last ${st.path} sessions (ending at its own last close, flagged when older than ${esc(meta.asof)}) against every earlier path that ended more than a year ago (distance = 1 − correlation; 0.2 ≈ 0.8 correlation). Five best, non-overlapping. The forward columns say what followed: treat a 3/5 or 4/5 split as a coin.</div>
       <div class="tablewrap"><table class="grid"><thead><tr><th>Instrument</th><th class="num">Best distance</th><th class="num">Within cutoff</th><th>Closest analog</th><th class="num">Next 1M: up</th><th class="num">Next 1M median</th></tr></thead><tbody>
-      ${rows.map((r) => `<tr><td><span class="ss-id" data-pick="${esc(r.s.id)}">${esc(r.s.id)}</span> <span class="small muted">${esc(r.s.group)}</span></td><td class="num">${r.best.dist.toFixed(3)}</td><td class="num">${r.within.length}/5</td>
+      ${rows.map((r) => `<tr><td><span class="ss-id" data-pick="${esc(r.s.id)}">${esc(r.s.id)}</span> <span class="small muted">${esc(r.s.group)} · path to ${esc(r.s.last)}</span>${behind(r.s, meta, esc)}</td><td class="num">${r.best.dist.toFixed(3)}</td><td class="num">${r.within.length}/5</td>
         <td class="small">${esc(r.best.start)} → ${esc(r.best.end)}</td><td class="num">${r.n21 ? r.up + '/' + r.n21 : '—'}</td><td class="num ${r.med21 ? tone(r.med21.med) : ''}">${r.med21 ? fmt(r.med21.med, r.s) : '—'}</td></tr>
-        ${pick && pick.s.id === r.s.id ? `<tr class="detail"><td colspan="6"><table class="grid"><thead><tr><th>Analog window</th><th class="num">Distance</th><th class="num" title="path volatility vs today's">Size vs now</th>${meta.analog_fwd.map((f) => `<th class="num">Next ${f}D</th>`).join('')}</tr></thead><tbody>
+        ${pick && pick.s.id === r.s.id ? `<tr class="detail"><td colspan="6"><table class="grid"><thead><tr><th>Analog window</th><th class="num">Distance</th><th class="num" title="path volatility vs the latest path (ending ${esc(r.s.last)})">Size vs latest</th>${meta.analog_fwd.map((f) => `<th class="num">Next ${f}D</th>`).join('')}</tr></thead><tbody>
           ${r.a.map((x) => `<tr class="${x.dist > st.dist ? 'ss-faded' : ''}"><td>${esc(x.start)} → ${esc(x.end)}</td><td class="num">${x.dist.toFixed(3)}</td><td class="num">${x.amp == null ? '—' : x.amp.toFixed(2) + '×'}</td>${x.fwd.map((v) => `<td class="num ${tone(v)}">${fmt(v, r.s)}</td>`).join('')}</tr>`).join('')}</tbody></table>
           <span class="ss-id small" data-sid="${esc(r.s.id)}">Open the deep dive</span></td></tr>` : ''}`).join('') || '<tr><td colspan="6" class="muted">No analogs.</td></tr>'}
       </tbody></table></div>`;

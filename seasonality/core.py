@@ -31,12 +31,10 @@ def kind(meta, closes):
     sid = meta.get("id") or ""
     if sid.startswith("FWD_") or unit == "pips":
         return "pips", 100, lambda a, b: b - a
-    if cls == "Rates" and unit != "price":
-        # Stored levels are percent for most yields; a few feeds store bp. Decide from the data: the typical
-        # non-zero daily change of a yield in percent is well under 0.5.
-        d = np.abs(np.diff(closes))
-        d = d[np.isfinite(d) & (d > 0)]
-        factor = 100.0 if (d.size == 0 or np.median(d) < 0.5) else 1.0
+    if cls == "Rates" and unit in ("bp", "%"):
+        # History stores unit "bp" series already in basis points (history/sources.py, country_feed.py) and unit "%"
+        # rate series in percent; same convention as the app's History chart.
+        factor = 1.0 if unit == "bp" else 100.0
         return "bp", 10, lambda a, b: (b - a) * factor
     if unit in ("%", "vol_pt") or cls == "Vol":
         return "pts", 100, lambda a, b: b - a
