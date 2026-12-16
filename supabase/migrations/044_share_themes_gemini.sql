@@ -4,7 +4,7 @@
 -- share_themes_key link stays Grok-only, as before. What the visitor gets, per edition: the 60 seconds, themes, tape,
 -- radar, synthesis and open questions, each run through dash.share_strip_g (drops sentences naming cards, R, EV,
 -- entry/stop/target, "the book"). Whole sections titled TRADE BOOK, POSITIONS, PORTFOLIO or LEDGER (book P&L) are
--- left out, and so is the email intro. Gemini also names structural cards Sxx: dash.share_strip_g rewrites those ids
+-- left out, and so is the email intro; section titles and the subject go through the same filter. Gemini also names structural cards Sxx: dash.share_strip_g rewrites those ids
 -- to a Pxx-shaped marker first, so dash.share_strip drops their sentences too (Codex P1 on PR #572).
 begin;
 
@@ -39,9 +39,9 @@ begin
             from dash.feeds f where f.family = 'grok' and f.d = p_d);
   end if;
   if p_family = 'takeaways' and dash.th_pair_ok(p_k) then
-    return (select coalesce(jsonb_agg(jsonb_build_object('family', f.family, 'source', f.source, 'd', f.d, 'subject', f.subject,
+    return (select coalesce(jsonb_agg(jsonb_build_object('family', f.family, 'source', f.source, 'd', f.d, 'subject', dash.share_strip_g(f.subject),
               'sent_at', f.sent_at, 'intro', null,
-              'sections', (select coalesce(jsonb_agg(jsonb_build_object('title', s->>'title', 'html', dash.share_strip_g(s->>'html')) order by o), '[]')
+              'sections', (select coalesce(jsonb_agg(jsonb_build_object('title', dash.share_strip_g(s->>'title'), 'html', dash.share_strip_g(s->>'html')) order by o), '[]')
                            from jsonb_array_elements(case when jsonb_typeof(f.sections) = 'array' then f.sections else '[]' end) with ordinality e(s, o)
                            where coalesce(s->>'title', '') !~* 'TRADE BOOK|POSITIONS|PORTFOLIO|LEDGER'))
               order by f.source, f.sent_at), '[]')
