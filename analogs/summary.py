@@ -37,10 +37,10 @@ def _choose(x, sd, five, twenty, h):
             ok &= (five / sd <= five[-1] / sd[-1]) & (twenty / sd <= twenty[-1] / sd[-1])
         prev, keep = -60, []
         for i in np.flatnonzero(ok[:max(0, n-121)]):
-            if i >= prev+60:
+            # An unusable risk or continuation window cannot reserve a slot.
+            if i >= prev+60 and runs[i-60] == runs[i+max(h, 20)]:
+                keep.append(i)
                 prev = i
-                if runs[i-60] == runs[i+max(h, 20)]:
-                    keep.append(i)
         if keep:
             return keep, "BOTH", ("Both 5- and 20-session losses were at least as large in percent "
                                   "and volatility units. First eligible dates at least 60 sessions apart.")

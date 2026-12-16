@@ -6,7 +6,7 @@
   const penalties = [0.25, 0.5, 1, 2];
   const finite = Number.isFinite;
   const presets = [
-    ['Risk-parity trio','SPX','US10Y','DXY'],
+    ['Equal-vol trio','SPX','US10Y','DXY'],
     ['60/40','SPX','US10Y'],
     ['Stagflation','SPX','US10Y','BRENT'],
     ['Dollar smile','SPX','DXY','GOLD'],
@@ -293,7 +293,7 @@
           x,y,zero:w,dates,move,distance:line.distance,note:partial+dd};
       });
       const title=book?'Portfolio':(l.direction<0?'Short ':'Long ')+nickname(l);
-      const mode=book?(s.rescale?'Rescaled to today’s vol':'Historical %')+' · % NAV':
+      const mode=book?(s.rescale?'Rescaled to reference vol':'Historical %')+' · % NAV':
         (s.native?unit:'Daily vol units')+(bond?` · duration ${l.duration}y`:'');
       const source=book?'Fixed notionals · no carry, fees or rebalancing':'Signed move · '+(unit==='bp'?'bp':'%');
       return {daily:true,method:s.method,title,unit:mode,native:unit,
@@ -327,7 +327,7 @@
           <p>Historical % applies these notionals to the observed moves. Rescaling multiplies each leg’s moves by its reference vol divided by its own vol at that match. Drawdown uses the running NAV high from the match close. Linear losses can exceed NAV.</p>
           <p>The median and range include every available path at each step, including hidden lines. Longer paths may overlap one another. Weights and durations travel in copied links.</p>
         </details>
-        ${select('scale',{raw:'Historical %',rescaled:'Rescaled to today’s vol'},s.rescale?'rescaled':'raw','Portfolio comparison')}
+        ${select('scale',{raw:'Historical %',rescaled:'Rescaled to reference vol'},s.rescale?'rescaled':'raw','Portfolio comparison')}
         </section>`;
     }
 
