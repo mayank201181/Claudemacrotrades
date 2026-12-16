@@ -7,7 +7,7 @@
     if (!d || !d.assets) return d;
     const now = new Date(Date.now()), age = (now - Date.parse(d.generated_utc)) / 36e5;
     const max = now.getUTCDay() === 6 || (now.getUTCDay() === 0 && now.getUTCHours() < 23) ? 30 : 3;
-    if (!(age <= max)) { Object.values(d.assets).forEach((a) => { a.current = false; }); d.expired = true; }
+    if (!(age >= 0 && age <= max)) d.expired = true;
     return d;
   }
 
@@ -154,10 +154,23 @@
     let ovSide = 'all', ovSort = 'abs', ovDir = -1, ovFlip = 0, ovTf = '', h4doc, h4err = '';
     const H4_URL = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/technicals-h4-data/h4.json';
     function loadH4() {
-      if (h4doc || h4doc === null) return;
+      if (h4doc || h4doc === null || h4err) return;
       h4doc = null;
       fetch(H4_URL, {cache:'no-cache', credentials:'omit'}).then(r => { if (!r.ok) throw Error('HTTP ' + r.status); return r.json(); })
-        .then(d => { h4doc = h4Expire(d); h4err = h4doc && h4doc.expired ? '4-hour data is stale (last built ' + String(h4doc.generated_utc || '').slice(0, 16).replace('T', ' ') + ' UTC).' : ''; }, e => { h4doc = undefined; h4err = '4-hour data unavailable (' + e.message + ').'; })
+        .then(d => {
+          if (!d?.assets) throw Error('Missing 4-hour snapshot');
+          h4doc = h4Expire(d);
+          if (!h4doc.expired && here()) {
+            const timer = window.setInterval(() => {
+              if (!here() || h4doc !== d) window.clearInterval(timer);
+              else if (h4Expire(d).expired) {
+                window.clearInterval(timer);
+                if (!assetId && !currentStudy && ovTf === 'H4') draw();
+              }
+            }, 60000);
+          }
+        })
+        .catch(() => { h4doc = undefined; h4err = '4-hour data unavailable.'; })
         .finally(() => { if (here() && !assetId && !currentStudy) draw(); });
     }
     let version = 0, cache = new Map(), restoreRow = '', restoreScroll = 0;
@@ -211,7 +224,13 @@
     function chartButton(asset) {
       return `<button type="button" class="ti-chart-button" data-chart="${safe(asset.id)}" aria-label="Open ${safe(asset.id)} chart" title="Open chart"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 3v4m0 6v5m7-13v6m0 5v5m7-19v5m0 5v6"/><path d="M3 7h4v6H3zM10 11h4v5h-4zM17 7h4v5h-4z"/></svg></button>`;
     }
-    function assetLabel(a, timeframe) {
+    function assetLabel(a, timeframe, h4row) {
+      if (timeframe === 'H4') {
+        const end = h4row?.last_bar_end_utc;
+        const stamp = end ? safe(end.slice(0,16).replace('T',' ')) + ' UTC' : 'Bar time unavailable';
+        return `<button type="button" class="ti-open" data-open="${safe(a.id)}" aria-label="Open ${safe(a.id)} daily asset card">${safe(a.id)}</button>
+          <small class="ti-stamp"><time>${stamp}</time></small>`;
+      }
       const note = historyNote(a,timeframe);
       const warning = note ? '<small class="ti-warning" title="' + safe(note) + '">History caution</small>' : '';
       const bar = a.bar_note && frameDate(a,timeframe) === a.daily ? `<small class="ti-warning">${safe(a.bar_note)}</small>` : '';
@@ -311,17 +330,28 @@
     function overview() {
       const frame = ovTf || tf;
       const frameBtns = `<div class="ti-groups" role="group" aria-label="Overview timeframe">${[['D','Daily'],['W','Weekly'],['H4','4-hour']].map(([id,l]) => `<button type="button" data-ovtf="${id}" aria-pressed="${frame === id}">${l}</button>`).join('')}</div>`;
-      const all = index.assets.filter(a => group === 'All' || a.group === group);
-      let live;
+      const all = index.assets.filter(a => (group === 'All' || a.group === group) && (frame !== 'H4' || a.group !== 'Rates'));
+      let live, gaps = '';
       if (frame === 'H4') {
-        if (!h4doc) { loadH4(); return block('overview', 'Market overview · 4-hour', frameBtns + `<p class="ti-empty" role="status">${safe(h4err || 'Loading 4-hour bars…')}</p>`); }
+        if (h4Expire(h4doc)?.expired) h4err = '4-hour data is stale. Last built ' + String(h4doc.generated_utc || '').slice(0, 16).replace('T', ' ') + ' UTC.';
+        if (!h4doc || h4err) {
+          loadH4();
+          return block('overview', 'Market overview · 4-hour', frameBtns + `<p class="ti-empty" role="status">${safe(h4err || 'Loading 4-hour bars…')}
+            ${h4err ? '<button type="button" data-retry-h4>Retry</button>' : ''}</p>`);
+        }
         live = all.map(asset => ({asset, h:h4doc.assets?.[asset.id]})).filter(r => r.h && r.h.current)
           .map(r => ({asset:r.asset, v:r.h.confluence, h:r.h})).filter(r => r.v && r.v.available > 0 && Number.isFinite(r.v.strength));
+        const missing = all.filter(a => !h4doc.assets[a.id]?.current);
+        if (missing.length) gaps = `<details class="ti-coverage"><summary class="ti-lag">${missing.length} stale or unavailable on 4-hour bars</summary><ul>${missing.map(a => {
+          const h = h4doc.assets[a.id];
+          return `<li>${assetLabel(a,frame,h)} · ${h ? 'stale' : 'unavailable'}</li>`;
+        }).join('')}</ul></details>`;
       } else {
         live = all.filter(a => status(a,frame) === 'fresh').map(asset => ({asset, v:index.confluence[frame]?.[asset.id]}))
           .filter(r => r.v && r.v.available > 0 && Number.isFinite(r.v.strength));
       }
-      if (!live.length) return frame === 'H4' ? block('overview','Market overview · 4-hour', frameBtns + `<p class="ti-empty">${safe(h4err || 'No current 4-hour bars in this selection.')}</p>`) : '';
+      if (!live.length) return frame === 'H4' ? block('overview','Market overview · 4-hour', frameBtns + gaps +
+        `<p class="ti-empty">${group === 'Rates' ? 'Rates have no 4-hour coverage.' : 'No current 4-hour bars in this selection.'}</p>`) : '';
       const neutral = v => v.available - v.bull_raw - v.bear_raw;
       const key = {name:r => r.asset.id, abs:r => Math.abs(r.v.strength) * 1000 + r.v.strength / 1000,
         raw:r => r.v.bull_raw - r.v.bear_raw, bull:r => r.v.bull_raw, bear:r => r.v.bear_raw, neutral:r => neutral(r.v),
@@ -334,19 +364,19 @@
       const bull = live.filter(r => r.v.strength > 0).length, bear = live.filter(r => r.v.strength < 0).length;
       const fresh = live.filter(r => r.v.fresh_s1 > 0).length;
       const tile = (label, n, note, cls) => `<div class="ti-tile ${cls}"><span>${safe(label)}</span><b>${n}</b><small>${safe(note)}</small></div>`;
-      const tiles = `<div class="ti-tiles">${tile('Bullish',bull,'positive confluence strength','ti-up')}${tile('Bearish',bear,'negative confluence strength','ti-down')}${tile('Fresh signals',fresh,'a flip on the last bar','')}${tile('Coverage',live.length + ' / ' + all.length,'markets with the latest bar','')}</div>`;
+      const tiles = `<div class="ti-tiles">${tile('Bullish',bull,'positive confluence strength','ti-up')}${tile('Bearish',bear,'negative confluence strength','ti-down')}${tile('Fresh signals',fresh,'flagged on the last bar','')}${tile('Coverage',live.length + ' / ' + all.length,'markets with the latest bar','')}</div>`;
       const bar = st => `<span class="ti-sbar" aria-hidden="true"><i style="${st >= 0 ? 'left:50%' : 'right:50%'};width:${Math.abs(st) / 2}%" class="${st >= 0 ? 'ti-up' : 'ti-down'}"></i></span>`;
       const fc = n => `<td class="ti-fresh${n ? ' ti-on' : ''}">${n}</td>`;
       const show = expanded.has('overview'), visible = show ? rows : rows.slice(0, 25);
-      const body = visible.map(({asset,v}) => `<tr data-row="${safe(asset.id)}"><th scope="row">${assetLabel(asset,tf)}<small class="ti-class">${safe(asset.group)}</small></th>
+      const body = visible.map(({asset,v,h}) => `<tr data-row="${safe(asset.id)}"><th scope="row">${assetLabel(asset,frame,h)}<small class="ti-class">${safe(asset.group)}</small></th>
         <td class="ti-net ${v.strength > 0 ? 'ti-up' : v.strength < 0 ? 'ti-down' : ''}">${signed(Number(v.strength.toFixed(1)))} ${bar(v.strength)}</td><td>${signed(v.bull_raw - v.bear_raw)}</td>
         <td>${v.bull_raw}</td><td>${v.bear_raw}</td><td>${neutral(v)}</td>${fc(v.fresh_s1)}${fc(v.fresh_s2)}${fc(v.fresh_s3)}${fc(v.fresh_s5)}<td>${v.available} / ${index.studies.length}</td></tr>`).join('');
       const head = `<thead><tr>${OV_COLS.map(([id,label]) => `<th scope="col"><button type="button" class="ti-sort" data-ovsort="${id}" aria-pressed="${ovSort === id}">${safe(label)}${ovSort === id ? (ovDir < 0 ? ' ↓' : ' ↑') : ''}</button></th>`).join('')}</tr></thead>`;
       const filters = `<div class="ti-groups" role="group" aria-label="Side">${[['all','All signals'],['bull','Bullish'],['bear','Bearish']].map(([id,l]) => `<button type="button" data-ovside="${id}" aria-pressed="${ovSide === id}">${l}</button>`).join('')}</div>
-        <div class="ti-groups" role="group" aria-label="Flipped in">${[[0,'Any candle'],[1,'Flipped last bar'],[2,'Last 2'],[3,'Last 3'],[5,'Last 5']].map(([n,l]) => `<button type="button" data-ovflip="${n}" aria-pressed="${ovFlip === n}">${l}</button>`).join('')}</div>`;
+        <div class="ti-groups" role="group" aria-label="Flagged in">${[[0,'Any candle'],[1,'Flagged last bar'],[2,'Last 2'],[3,'Last 3'],[5,'Last 5']].map(([n,l]) => `<button type="button" data-ovflip="${n}" aria-pressed="${ovFlip === n}">${l}</button>`).join('')}</div>`;
       const more = rows.length > 25 ? `<button type="button" class="ti-more" data-more="overview" aria-expanded="${show}">${show ? 'Show 25' : 'Show all ' + rows.length}</button>` : '';
-      const note = '<details class="ti-guide"><summary>How strength is counted</summary><p>Strength = (bullish − bearish studies) ÷ (bullish + bearish studies) × 100, from each study\'s state on the latest completed bar; neutral studies do not dilute it. Fresh = studies with a flag in the last 1, 2, 3 or 5 bars that has not since reversed. Descriptive only: no back-tested edge.</p></details>';
-      const h4note = frame === 'H4' ? `<p class="ti-note">4-hour bars on the New York 17:00 grid from Yahoo 60m (spot gold and silver use the COMEX front future) · built ${safe(String(h4doc.generated_utc || '').slice(0,16).replace('T',' '))} UTC · ${live.length} current of ${all.length}. Rows open the daily asset card.</p>` : '';
+      const note = '<details class="ti-guide"><summary>How strength is counted</summary><p>Strength = (bullish − bearish studies) ÷ (bullish + bearish studies) × 100. Neutral studies do not dilute it. Fresh counts studies flagged in the last 1, 2, 3 or 5 bars, including neutral flags. Only opposition on the latest bar suppresses an earlier directional flag. Descriptive only.</p></details>';
+      const h4note = frame === 'H4' ? `<p class="ti-note">4-hour bars on the New York 17:00 grid from Yahoo 60m · built ${safe(String(h4doc.generated_utc || '').slice(0,16).replace('T',' '))} UTC · ${live.length} current of ${all.length}. Rates excluded. XAUUSD and XAGUSD repeat the COMEX futures in GOLD_FUT and SILVER_FUT. Rows open the daily asset card.</p>${gaps}` : '';
       return tiles + block('overview', `Market overview · ${{D:'Daily',W:'Weekly',H4:'4-hour'}[frame]} · ${rows.length} of ${live.length} current`, frameBtns + h4note + filters + note +
         `<div class="ti-ov-wrap"><table class="ti-overview" aria-label="Market overview">${head}<tbody>${body}</tbody></table></div>` + more);
     }
@@ -570,6 +600,7 @@
         heading?.scrollIntoView?.({block:'start'});
         return;
       }
+      if ('retryH4' in data) { h4doc = undefined; h4err = ''; await draw(); return; }
       if ('retry' in data || 'refreshComparisons' in data) { await start(); return; }
       if ('ovsort' in data || 'ovside' in data || 'ovflip' in data || 'ovtf' in data) {
         if ('ovtf' in data) ovTf = data.ovtf;
@@ -609,7 +640,7 @@
     let checked = clock();
     function resume() {
       if (!here()) document.removeEventListener('visibilitychange', resume);
-      else if (!document.hidden && index && checked !== clock()) {
+      else if (!document.hidden && index && (checked !== clock() || (ovTf === 'H4' && h4Expire(h4doc)?.expired))) {
         checked = clock();
         draw();
       }
