@@ -54,3 +54,21 @@ def test_stalled_daily_panel_cannot_pass_by_size(monkeypatch):
     assert exc.value.code == 2
     targets[0]["last_date"] = "2026-12-11"
     dv.main()
+
+
+def test_futures_clock_ignores_whole_day_period_and_fills_null_close(monkeypatch):
+    # 16 Dec 2026 01:18Z: Yahoo gave GC=F a 00:00-23:59 regular period, an empty
+    # 15 Dec close and a live next-session bar stamped 15 Dec 20:28 New York.
+    monkeypatch.setattr(dv, "NOW", datetime.fromisoformat("2026-12-16T01:18Z"))
+    daily = dict(meta={"exchangeTimezoneName": "America/New_York", "currentTradingPeriod": {"regular": {
+        "end": epoch("2026-12-16T04:59Z")}}},
+        timestamp=[epoch("2026-12-14T05:00Z"), epoch("2026-12-15T05:00Z"), epoch("2026-12-16T01:28Z")],
+        indicators={"quote": [{"close": [3689.6, None, 3707.0]}]})
+    hourly = dict(timestamp=[epoch("2026-12-15T20:00Z"), epoch("2026-12-15T21:00Z"), epoch("2026-12-15T23:00Z")],
+                  indicators={"quote": [{"close": [3720.0, 3724.9, 3707.0]}]})
+    assert dv.completed_day("GOLD", dv.NOW, daily["meta"]).isoformat() == "2026-12-15"
+    s = dv.completed_daily_series(daily, "GOLD", dv.NOW, lambda: hourly)
+    assert str(s.index[-1]) == "2026-12-15" and s.iloc[-1] == 3724.9
+    # Without an hourly bar at the close the date stays missing; the live bar is never used.
+    s = dv.completed_daily_series(daily, "GOLD", dv.NOW, lambda: dict(timestamp=[], indicators={"quote": [{"close": []}]}))
+    assert str(s.index[-1]) == "2026-12-14"

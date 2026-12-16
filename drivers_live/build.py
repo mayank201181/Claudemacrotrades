@@ -139,18 +139,26 @@ def completed_fx_series(daily, hourly, now):
     return pd.concat([historical, observed]).sort_index()
 
 
+def venue_close(key):
+    """Venue time zone and regular close (hour, minute) used for a Drivers daily bar."""
+    zone = ZoneInfo("Asia/Tokyo") if key == "NKY" else NY
+    return zone, ((15, 30) if key == "NKY" else (16, 0) if key in ("SPX", "SOX") else (17, 0))
+
+
 def completed_day(key, now, meta=None):
     """Last eligible date at the venue, including the current session only after close."""
-    zone = ZoneInfo("Asia/Tokyo") if key == "NKY" else NY
+    zone, (h, m) = venue_close(key)
     local = now.astimezone(zone)
-    h, m = (15, 30) if key == "NKY" else (16, 0) if key in ("SPX", "SOX") else (17, 0)
     close = local.replace(hour=h, minute=m, second=0, microsecond=0)
     regular = ((meta or {}).get("currentTradingPeriod") or {}).get("regular") or {}
     if regular.get("end"):
-        # Use the publisher's session end for shortened days. After the bell
+        # Use the publisher's session end for shortened days only. After the bell
         # Yahoo can already describe tomorrow's session, so require same date.
+        # For CME futures and DX-Y.NYB Yahoo reports the whole calendar day
+        # (00:00-23:59 New York), which must not push the 17:00 close later
+        # (16 Dec 2026: Gold, DXY, Brent, Copper read one session behind).
         end = datetime.fromtimestamp(regular["end"], zone)
-        if end.date() == local.date() and end.hour >= 12:
+        if end.date() == local.date() and end.hour >= 12 and end < close:
             close = end
     boundary = local.date() + timedelta(days=int(local >= close))
     return prior_close(boundary, symbol_calendar(key, "drivers"), "daily")
@@ -167,20 +175,53 @@ def yahoo(sym):
             raise ValueError("No verified NY close in hourly FX history")
         return series
     key = next(k for k, (_, code, _) in YAHOO.items() if code == sym)
-    return completed_daily_series(res, key, NOW)
+
+    def hourly():
+        return yahoo_chart(sym, "range=5d&interval=60m", timeout=20, tries=2)
+    return completed_daily_series(res, key, NOW, hourly)
 
 
-def completed_daily_series(res, key, now):
+def hourly_session_close(hourly, key, day, now):
+    """Close of the last finished 60m bar that covers the venue close on `day`, else None."""
+    zone, (h, m) = venue_close(key)
+    close = datetime.combine(day, datetime.min.time(), tzinfo=zone).replace(hour=h, minute=m)
+    quote = (hourly.get("indicators", {}).get("quote") or [{}])[0]
+    last = None
+    for ts, px in zip(hourly.get("timestamp") or [], quote.get("close") or [], strict=True):
+        start = datetime.fromtimestamp(ts, timezone.utc).astimezone(zone)
+        if (start.date() == day and close - timedelta(hours=1) <= start < close and min(start + timedelta(hours=1), close) <= now
+                and px is not None and np.isfinite(px) and px > 0):
+            last = float(px)
+    return last
+
+
+def completed_daily_series(res, key, now, hourly=None):
     """Completed daily closes for a non-FX Drivers instrument."""
     if YAHOO[key][1].endswith("=X"):
         raise ValueError("FX requires hourly quotes")
     tz = res["meta"].get("exchangeTimezoneName") or "UTC"
-    idx = pd.to_datetime(res.get("timestamp", []), unit="s", utc=True).tz_convert(tz).date
-    s = pd.Series(res["indicators"]["quote"][0]["close"], index=pd.Index(idx, name="date"), dtype="float64").dropna()
+    stamps = pd.to_datetime(res.get("timestamp", []), unit="s", utc=True).tz_convert(tz)
+    _, close_hm = venue_close(key)
+    # Yahoo appends the live bar of the next futures session (CME, ICE DX) stamped
+    # on the current date after the 17:00 close; it is not that date's close.
+    keep = [close_hm != (17, 0) or (t.hour, t.minute) < close_hm for t in stamps]
+    s = pd.Series(res["indicators"]["quote"][0]["close"], index=pd.Index(stamps.date, name="date"), dtype="float64")[keep].dropna()
     due = completed_day(key, now, res["meta"])
     calendar = symbol_calendar(key, "drivers")
     s = s[~s.index.duplicated(keep="last")].sort_index()
     s = s[[d <= due and is_session(calendar, d) for d in s.index]]
+    if hourly is not None and due not in s.index and is_session(calendar, due):
+        # Yahoo often leaves the latest daily close empty for hours after the
+        # session (Nikkei, Gold, DXY on 16 Dec 2026): use the 60m bar at the close.
+        try:
+            px = hourly_session_close(hourly(), key, due, now)
+        except Exception as e:  # noqa: BLE001
+            log("hourly close fill failed", key, e)
+            px = None
+        if px is not None:
+            s.loc[due] = px
+            s = s.sort_index()
+            log("filled", key, due, "from the 60m bar at the close")
     if s.empty:
         raise ValueError("No completed session")
     return s
