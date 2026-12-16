@@ -121,7 +121,10 @@ export const cleanText = (html: string) => stripTags(html.replace(/</g, ' <')).r
 export function parseGeminiTrades(sectionHtml: string, editionDate?: string | null, warnings?: string[]): GeminiTrade[] {
   const text = cleanText(sectionHtml);
   // Split before trying to interpret a side or instrument. Even an unreadable card must end the previous one.
-  const starts = [...text.matchAll(/\b[PS]\d{2,}(?=\s*(?:[:·|—–-]|LONG|SHORT))/gi)];
+  const starts = [...text.matchAll(/\b[PS]\d{2,}(?=\s*(?:[:·|—–-]|LONG|SHORT))/gi)]
+    // A rationale can refer to an ID just before the next field ("linked to S83 · KILL: ...").
+    .filter(m => !/^\s*[·|—–-]\s*(?:WHY|RATIONALE|THESIS|KILL|INVALIDATION|INVALIDATED IF|SIGNPOSTS)\s*:/i
+      .test(text.slice(m.index! + m[0].length, m.index! + m[0].length + 40)));
   const out = new Map<string, GeminiTrade>();
   starts.forEach((start, i) => {
     let seg = text.slice(start.index!, Math.min(starts[i + 1]?.index ?? text.length, start.index! + 900));

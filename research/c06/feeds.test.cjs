@@ -100,6 +100,9 @@ test('a partial card cannot acquire another instrument’s levels across a new o
   }
   const [held] = parseGeminiTrades(row('P98', 'OPEN') + ' S99 | UNKNOWN | WHY: other');
   assert.equal(held.thesis, null);
+  const [linked] = parseGeminiTrades(row('P98', 'WHY: linked to S83 · KILL: break · PENDING'));
+  assert.equal(linked.status, 'pending');
+  assert.equal(linked.invalidation, 'break');
 });
 
 test('an explicit missed first-hour fill or void is never auto-filled on the edition date', () => {
