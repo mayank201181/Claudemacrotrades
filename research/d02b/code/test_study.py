@@ -1,14 +1,19 @@
 """Offline tests. The end-to-end fixture uses fabricated prices in a temporary directory."""
 import json
+import os
+import tempfile
 from pathlib import Path
+from unittest.mock import patch
 
 import numpy as np
 import pandas as pd
 import pytest
 from scipy.stats import false_discovery_control
 
-import panel
-import run
+# Isolate collection from the real study directory and from repo-wide test runs.
+with tempfile.TemporaryDirectory() as scratch, patch.dict(os.environ, {"D02B_ROOT": scratch}):
+    import panel
+    import run
 from experiment import (PRIMARY, cooldown, crosses, deciles, endpoints, features, first_hit,
                         race_paths, verdict)
 from inference import benjamini_hochberg, compare, match, nw, wilson
