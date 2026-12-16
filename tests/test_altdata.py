@@ -163,6 +163,38 @@ def test_desk_health_alt_tab():
     assert t["status"] == "fail" and t["repair"] == "alt.yml"
 
 
+def test_taipower_parser_calendar_and_guards():
+    from pathlib import Path
+    import pytest
+    from altdata.sources import taipower
+    from altdata.registry import SERIES
+
+    raw = (Path(__file__).parent / "fixtures/taipower_synthetic.csv").read_bytes()
+    assert taipower.parse(b"\xef\xbb\xbf" + raw) == {D(2024, 2, 28): 30000.0, D(2024, 2, 29): 34000.0}
+    for src, bad in [(b"10.00", b"0"), (b"10.00", b"nan"), (b"20240229", b"20240228"),
+                     (b"20240229", b"20230229"), (b"300.0", b"30000"), (b"%", b"bp")]:
+        with pytest.raises(ValueError):
+            taipower.parse(raw.replace(src, bad))
+    h = next(p for p in SERIES if p["id"] == "tw_peak")["params"]["holidays"]
+    assert comparator(D(2026, 2, 17), table=h) == (D(2025, 1, 29), "Lunar New Year")
+    assert comparator(D(2026, 10, 1), table=h)[1] is None
+
+
+def test_taipower_completed_days():
+    import pytest
+    from altdata.sources.taipower import combine
+
+    days = {t.date(): 35000.0 for t in pd.date_range("2023-01-01", "2025-12-31")}
+    today = D(2026, 1, 2)
+    assert len(combine(days, {D(2026, 1, 1): 32000.0}, today)) == 1097
+    for current in [{today: 34500.0}, {D(2025, 12, 31): 39000.0}]:
+        with pytest.raises(ValueError):
+            combine(days, current, today)
+    days.pop(D(2024, 12, 31))
+    with pytest.raises(ValueError):
+        combine(days, {}, today)
+
+
 def test_lunar_new_year_comparator_and_plain():
     from altdata import holidays as h
     assert comparator(D(2026, 2, 20), 1, h.ASIA) == (D(2025, 2, 1), "Lunar New Year")  # LNY+3 vs LNY+3
