@@ -183,6 +183,9 @@ def yahoo(sym):
 
 def hourly_session_close(hourly, key, day, now):
     """Close of the last finished 60m bar that covers the venue close on `day`, else None."""
+    meta = hourly.get("meta") or {}
+    if meta.get("symbol") != YAHOO[key][1] or meta.get("dataGranularity") not in ("60m", "1h"):
+        return None
     zone, (h, m) = venue_close(key)
     close = datetime.combine(day, datetime.min.time(), tzinfo=zone).replace(hour=h, minute=m)
     quote = (hourly.get("indicators", {}).get("quote") or [{}])[0]

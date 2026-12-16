@@ -11,7 +11,8 @@
   // Laggard scan (14 Dec 2026): own file on the same branch, built by drivers_live/laggard.py; optional.
   const LAG_URL = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/drivers-data/laggards.json';
   const GROUPS = [['all', 'All'], ['usd', 'Dollar'], ['g10', 'G10'], ['asia', 'Asia'], ['other', 'Gold & equities']];
-  let gen = 0, cache = null, openKey = null, lagCache = null;
+  let gen = 0, cache = null, openKey = null, lagCache = null, stopLagClock;
+  const LAG_TTL = 30 * 3600000, DAY = 86400000;
 
   const ok = (x) => typeof x === 'number' && Number.isFinite(x);
   const f = (x, dp = 2) => (ok(x) ? x.toFixed(dp) : '—');
@@ -119,22 +120,22 @@
 
   // Markets that have not followed a broad move: residual z against a beta-weighted peer basket, the catch-up
   // direction and the momentum-turn trigger (close beyond MA5 or the prior 5-day close range). A flag, never a gate.
-  function laggardBox(L, esc) {
+  function laggardBox(L, esc, now) {
     const heading = '<h2 class="sec dv-sec">Laggards: who has not followed the move</h2>';
-    const age = Date.now() - Date.parse(L?.built_at);
+    const age = now - Date.parse(L?.built_at);
     if (!ok(age)) return heading + '<p class="ti-lag">Laggard scan unavailable.</p>';
-    if (age > 30 * 3600000) return heading +
+    if (age > LAG_TTL) return heading +
       `<p class="ti-lag">Stale scan · built ${sgt(L.built_at)} · over 30 hours old. Flags withheld.</p>`;
     // A failed build can leave the prior file in place. Recheck each
     // observation on the same UTC weekday clock as market pack L.
-    const day = 86400000, today = Math.floor(Date.now() / day);
+    const today = Math.floor(now / DAY);
     const stamp = r => r.obs_date || r.h?.[r.horizon]?.date || r.trigger?.date;
     function expired(r) {
-      const d = Date.parse(stamp(r)) / day;
+      const d = Date.parse(stamp(r)) / DAY;
       if (!Number.isInteger(d) || d > today) return true;
       let n = 0;
       for (let i = today - 1; i > d; i--) {
-        const weekday = new Date(i * day).getUTCDay();
+        const weekday = new Date(i * DAY).getUTCDay();
         if (weekday > 0 && weekday < 6 && ++n > (L.thresholds?.max_overdue_sessions ?? 1)) return true;
       }
       return false;
@@ -173,6 +174,32 @@
       ${leaders.length ? `<p class="note small">Leaders (ran ahead of their peers): ${esc(leaders.join(', '))}.</p>` : ''}${fails}`;
   }
 
+  // Recheck the rows at UTC midnight and the file at the first millisecond
+  // past the pack's age limit. A sleeping tab can miss either deadline.
+  function mountLaggards(box, scan, {active, esc}) {
+    stopLagClock?.();
+    const expires = Date.parse(scan?.built_at) + LAG_TTL + 1;
+    let timer, shown;
+    function stop() {
+      window.clearTimeout(timer);
+      document.removeEventListener('visibilitychange', check);
+      if (stopLagClock === stop) stopLagClock = null;
+    }
+    function check() {
+      if (!box.isConnected || !active()) return stop();
+      const now = Date.now(), markup = laggardBox(scan, esc, now);
+      if (markup !== shown) box.innerHTML = shown = markup;
+      if (!ok(expires) || now >= expires) return stop();
+      window.clearTimeout(timer);
+      const midnight = (Math.floor(now / DAY) + 1) * DAY;
+      timer = window.setTimeout(check, Math.min(expires, midnight) - now);
+    }
+    if (!box?.isConnected) return;
+    stopLagClock = stop;
+    document.addEventListener('visibilitychange', check);
+    check();
+  }
+
   function draw(el, d, deps) {
     const { esc, store } = deps;
     const grp = store('drivers.group') || 'all';
@@ -191,7 +218,7 @@
     el.innerHTML = `<div class="toolbar"><h2 class="sec" style="margin:0">Drivers</h2><button id="dvRefresh" class="ghost small">Refresh</button></div>
       ${dollarBox(d, null, esc)}
       <section id="dvFlows" aria-label="Foreign flows into US equity funds"></section>
-      ${laggardBox(lagCache, esc)}
+      <section id="dvLaggards" aria-label="Laggards"></section>
       <h2 class="sec dv-sec">What's moving each market</h2>
       <p class="note" style="margin:0 0 6px">Ranked by absolute correlation over 60 common changes. The sign follows the quoted pair. Strength compares squared correlation with its five-year history (80th percentile or above, 20th or below). Tap a row for the regression and contributions. Separate driver moves use each market’s own dates. Fits use common dates, so 21 changes can span different periods.</p>
       ${chips}
@@ -210,12 +237,14 @@
       </ul></details>`;
     el.querySelectorAll('tr.click[data-k]').forEach((tr) => (tr.onclick = () => { openKey = openKey === tr.dataset.k ? null : tr.dataset.k; draw(el, d, deps); }));
     el.querySelectorAll('.dv-chips button').forEach((b) => (b.onclick = () => { store('drivers.group', b.dataset.g); draw(el, d, deps); }));
+    mountLaggards(el.querySelector('#dvLaggards'), lagCache, deps);
     window.MacroDeskFlows?.mount(el.querySelector('#dvFlows'), deps);
     el.querySelector('#dvRefresh').onclick = () => { cache = null; window.MacroDeskFlows?.reset(); render(el, deps); };
   }
 
   function render(el, deps) {
     const { esc, active } = deps;
+    stopLagClock?.();
     injectStyle();
     const my = ++gen, live = () => gen === my && active();
     if (cache && Date.now() - cache.at < 15 * 60 * 1000) return draw(el, cache.d, deps);

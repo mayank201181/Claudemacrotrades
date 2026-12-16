@@ -140,7 +140,7 @@
   });
   function bell(id) {
     if (/^(SPX|SOX|DJI|NDX|RTY|GLD|TLT|CPER|EWZ|USO|EEM|FXI)$/.test(id)) return 16;
-    if (/^(FX|DXY|XAUUSD|XAGUSD|GOLD|BRENT|COPPER|WTI|NATGAS|(?:WTI|BRENT|GOLD|SILVER|NATGAS)_FUT|DIFF_EUR|DIFF_JPY|UST10|US\d+Y(?:\d+Y)?)$/.test(id)) return 17;
+    if (/^(FX|DXY|VIX|XAUUSD|XAGUSD|GOLD|BRENT|COPPER|WTI|NATGAS|(?:WTI|BRENT|GOLD|SILVER|NATGAS)_FUT|DIFF_EUR|DIFF_JPY|UST10|US\d+Y(?:\d+Y)?)$/.test(id)) return 17;
     if (/^[A-Z]{6}$/.test(id) && !Object.hasOwn(venues,id)) return 17;
     return 0;
   }

@@ -20,12 +20,16 @@ test('badge waits for NY roll, while calendar differences, Tokyo and venue holid
     assert.equal(lag(yesterday, 'USDKRW'), '');
     assert.equal(lag(yesterday, 'NKY', 'USDJPY'), '');
     assert.equal(lag(yesterday, 'SPX', 'DXY'), '');
+    assert.equal(lag(yesterday, 'VIX'), '');
+    assert.equal(lag(yesterday, 'NKY', 'VIX'), '');
     assert.match(lag(iso(date-2*day), 'USDJPY'), /stale by 1 trading day/);
     assert.match(lag(yesterday, 'SPX'), /stale by 1 trading day/);
     assert.match(lag(yesterday, 'NKY'), /stale by 1 trading day/);
     now++;
     assert.match(lag(yesterday, 'USDJPY'), /stale by 1 trading day/);
     assert.match(lag(yesterday, 'NKY', 'USDJPY'), /stale by 1 trading day/);
+    assert.match(lag(yesterday, 'VIX'), /stale by 1 trading day/);
+    assert.match(lag(yesterday, 'NKY', 'VIX'), /stale by 1 trading day/);
     now -= 3600001;
     assert.equal(lag(yesterday, 'SPX'), '');
     now++;

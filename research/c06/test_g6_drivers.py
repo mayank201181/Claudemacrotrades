@@ -74,7 +74,8 @@ def test_tokyo_previous_session_is_needed_after_todays_asian_close():
 
     def hourly():
         calls.append(1)
-        return {"timestamp": [int((d + timedelta(hours=6)).timestamp()) for d in dates],
+        return {"meta": {"symbol": "^N225", "dataGranularity": "1h"},
+                "timestamp": [int((d + timedelta(hours=6)).timestamp()) for d in dates],
                 "indicators": {"quote": [{"close": [5., 2., 6.]}]}}
 
     got = drivers.completed_daily_series(daily, "NKY", clock, hourly)
@@ -83,6 +84,14 @@ def test_tokyo_previous_session_is_needed_after_todays_asian_close():
     assert list(got) == [1., 2., 3.]
     # No valid close in the hourly response means the gap stays empty.
     assert len(drivers.completed_daily_series(daily, "NKY", clock, lambda: {})) == 2
+    # A matching timestamp alone cannot establish the instrument or bar length.
+    for meta in (None, {"symbol": "^N225"}, {"dataGranularity": "1h"},
+                 {"symbol": "^GSPC", "dataGranularity": "60m"},
+                 {"symbol": "^N225", "dataGranularity": "1d"}):
+        bars = hourly()
+        bars["meta"] = meta
+        for session in dates[1:]:
+            assert drivers.hourly_session_close(bars, "NKY", session.date(), clock) is None
 
 
 def test_cftc_weekly_tail_drops_buffer_and_never_carries_a_stopped_spot(monkeypatch):

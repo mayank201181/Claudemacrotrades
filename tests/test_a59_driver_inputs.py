@@ -64,7 +64,8 @@ def test_futures_clock_ignores_whole_day_period_and_fills_null_close(monkeypatch
         "end": epoch("2026-12-16T04:59Z")}}},
         timestamp=[epoch("2026-12-14T05:00Z"), epoch("2026-12-15T05:00Z"), epoch("2026-12-16T01:28Z")],
         indicators={"quote": [{"close": [3689.6, None, 3707.0]}]})
-    hourly = dict(timestamp=[epoch("2026-12-15T20:00Z"), epoch("2026-12-15T21:00Z"), epoch("2026-12-15T23:00Z")],
+    hourly = dict(meta={"symbol": "GC=F", "dataGranularity": "60m"},
+                  timestamp=[epoch("2026-12-15T20:00Z"), epoch("2026-12-15T21:00Z"), epoch("2026-12-15T23:00Z")],
                   indicators={"quote": [{"close": [3720.0, 3724.9, 3707.0]}]})
     assert dv.completed_day("GOLD", dv.NOW, daily["meta"]).isoformat() == "2026-12-15"
     s = dv.completed_daily_series(daily, "GOLD", dv.NOW, lambda: hourly)

@@ -1,5 +1,5 @@
 // Run from repo root. No connections to the desk or external sources.
-const {test} = require('node:test');
+const {test, afterEach} = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const {JSDOM} = require('../../tests/node_modules/jsdom');
@@ -8,10 +8,20 @@ const hour = 3600000;
 const now = Date.UTC(Math.floor(seed / 10000), Math.floor(seed / 100) % 100 - 1, seed % 100, 10);
 const iso = ms => new Date(ms).toISOString();
 const date = days => iso(now - days*24*hour).slice(0,10);
+const windows = new Set();
+afterEach(() => {
+  for (const w of windows) w.close();
+  windows.clear();
+});
 
-async function render(laggards, drivers = {targets: []}, flows) {
+async function render(laggards, drivers = {targets: []}, flows, clock) {
   const {window:w} = new JSDOM('<main></main>', {runScripts:'outside-only'});
-  w.Date.now = () => now;
+  windows.add(w);
+  w.Date.now = () => clock?.at ?? now;
+  if (clock) {
+    w.setTimeout = (fn, ms) => (clock.timer = {fn, ms});
+    w.clearTimeout = id => { if (clock.timer === id) clock.timer = null; };
+  }
   w.AbortSignal.timeout = () => new w.AbortController().signal;
   w.fetch = async url => ({ok:true, json:async()=>url.includes('laggards') ? laggards :
     url.includes('flows-data') ? flows : drivers});
@@ -36,6 +46,50 @@ test('expired builds never leave the old trigger visible', async () => {
   assert.match(el.textContent, /Stale scan/);
   assert.doesNotMatch(el.textContent,/TRIGGERED|ARMED/);
   assert.match((await render(null)).textContent, /scan unavailable/);
+});
+
+test('idle and suspended scans expire without remounting flows or the market table', async () => {
+  const row = {key:'EURUSD', flag:'laggard', obs_date:date(1), horizon:'1w',
+    h:{'1w':{date:date(1)}}, trigger:{status:'ARMED',date:date(1)}};
+  for (const resume of [false, true]) {
+    const clock = {at:now};
+    const el = await render({fx:[row],built_at:iso(now-30*hour)}, undefined, undefined, clock);
+    const w = el.ownerDocument.defaultView;
+    const box = el.querySelector('#dvLaggards'), table = box.querySelector('table');
+    const flows = el.querySelector('#dvFlows'), market = el.querySelector('.dv-chips');
+    const visible = () => w.document.dispatchEvent(new w.Event('visibilitychange'));
+    assert.match(table.textContent,/ARMED/);
+    visible();
+    assert.equal(box.querySelector('table'),table);
+    assert.equal(clock.timer.ms,1);
+    clock.at += resume ? hour : 1;
+    if (resume) visible();
+    else clock.timer.fn();
+    assert.match(box.textContent,/Stale scan/);
+    assert.doesNotMatch(box.textContent,/ARMED/);
+    assert.equal(el.querySelector('#dvFlows'),flows);
+    assert.equal(el.querySelector('.dv-chips'),market);
+    assert.equal(clock.timer,null);
+  }
+});
+
+test('UTC midnight expires only overdue rows, then schedules the file deadline', async () => {
+  const row = (key, days) => ({key, flag:'laggard', obs_date:date(days), horizon:'1w',
+    h:{'1w':{date:date(days)}}, trigger:{status:'ARMED',date:date(days)}});
+  const clock = {at:now};
+  const scan = {fx:[row('USDJPY',2),row('EURUSD',1)],built_at:iso(now)};
+  const el = await render(scan, undefined, undefined, clock);
+  const table = () => el.querySelector('#dvLaggards table').textContent;
+  assert.match(table(),/USDJPY/);
+  assert.equal(clock.timer.ms,14*hour);
+  clock.at += clock.timer.ms;
+  clock.timer.fn();
+  assert.doesNotMatch(table(),/USDJPY/);
+  assert.match(table(),/EURUSD/);
+  assert.equal(clock.timer.ms,16*hour+1);
+  el.replaceChildren();
+  clock.timer.fn();
+  assert.equal(clock.timer,null);
 });
 
 test('UTC session expiry rechecked independently for each row', async () => {
