@@ -2217,6 +2217,15 @@ a compliance view). Details in `docs/history.md`.
     dates 2024-26), listed in the tab header and `meta.json` `short`. Not yet in the desk pack or Takeaways (`seasonality_summary.txt`
     is ready for that). `docs/seasonality.md`.
 
+90. **Themes-only code link (16 Dec 2026; owner's ask, thread "Give friend a working Macro Desk link").** /?view=th&k=
+    <share_th_key in dash.config, never in repo>: the Themes tab alone, read only, same name + 8-character code gate as the
+    Trades/all/scan links (rows md5('th:'||device) tagged " · Themes", Access.gs mails the code, Revoke in "Code link
+    access"); each open also logged in "Who opened the share links". Reads send '<key>.<device>' to the Themes share
+    functions; dash.share_ok accepts it only for an approved device; Grok feed reads moved to dash.share_key_ok (Codex P1).
+    The old open ?view=themes&k= link is unchanged. Migration 043 applied 16 Dec 08:13 SGT on his card yes, PR #561
+    merged after Codex clear; LIVE, tested end to end (name, code, Themes only, reopen goes straight in, visit logged);
+    test row "Claude test · Themes" approved (he can Revoke). For his friend Piyush.
+
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
 - 15 Dec: CSI 300 up × USDCNH up spot-struck dual digital evaluated (owner's ask): cheap only because the forward prices about 3% a year of CNY strength. Risk-neutral at long-run correlation of about 9% (3M) and 7% (6M); realised correlation is +0.3 short-run but -0.2 to -0.3 long-run. Lean: not a core trade; bid only at 11x or better (3M), ideally after the Trump-Xi meeting. Note in project files `hybrid_dd/csi300_up_usdcnh_up_dual_digital_15dec2026.md`.
