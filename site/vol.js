@@ -174,6 +174,8 @@
         const ranked=col.endsWith('_p'),k=col.replace('_p',''),label=METRICS[k]+(ranked?' %ile':k==='range'?' % / bp':'');
         return descriptor(col,label,(x,r)=>{const z=ranked?num(x,1):valueFmt(x,FIELDS[k],uv(r.symbol));
           const lag=['ratio','iv','ivrv'].includes(k)?ivLag(r.symbol,state.tenor,r.iv_date,r.iv_status):'';
+          if(ranked&&!valid(x)&&valid(r.values?.[ix(k)])&&r.counts?.[hist]?.[ix(k)]===0)
+            return z+sub('No eligible history')+lag;
           if(!ranked&&k==='iv'){
             const last=dtccPrint(r.symbol,state.tenor);
             if(last){

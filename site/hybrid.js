@@ -305,6 +305,8 @@
       const on=state.evSort===col;
       return '<button type="button" class="hy-sort" data-action="ev-sort" data-col="'+col+'"'+(title?' title="'+text(title)+'"':'')+' aria-pressed="'+on+'">'+label+(on?(state.evDesc==='1'?' ▾':' ▴'):'')+'</button>';
     }
+    const through=r=>'<span class="hy-date">'+text(r.end||'—')+'</span><span class="hy-meta">'+fixingLabel(r.end,r.a,r.b)+pairLag(r.end,r.a,r.b)+'</span>';
+    const firstLeg=r=>leg(r.a,r.adir)+(r.stale?' '+warn('stale'):'')+'<div class="hy-near-date hy-meta">'+through(r)+'</div>';
     function evTableView(rows,cols,total,kept) {
       const shown=rows.slice(0,evVisible);
       const head='<thead><tr><th>#</th>'+cols.map(c=>'<th scope="col"'+(c.num?' class="num"':'')+'>'+(c.sort?sortHead(c.sort,c.label,c.title):c.label)+'</th>').join('')+'</tr></thead>';
@@ -368,7 +370,7 @@
       const name={lift:'lift',conditional:'conditional HR',excess:'excess joint',joint:'joint HR'}[m];
       const total=counts?.[sideKey];
       const cols=[
-        {label:'Leg 1',cell:r=>leg(r.a,r.adir)+(r.stale?' '+warn('stale'):'')},
+        {label:'Leg 1',cell:firstLeg},
         {label:'Leg 2',cell:r=>leg(r.b,r.bdir)+'<div class="hy-meta">'+fmt(r.bmove,2)+' '+text(unit(r.b))+'</div>'+reasonNote(r.a,r.b)},
         {label:'Δ '+name,sort:'delta',num:true,title:'Recent cohort minus full history',cell:r=>'<strong>'+deltaFmt(r.delta,m)+'</strong>'+(r.sig?'':'<div class="hy-meta">not sig.</div>')},
         {label:'Recent',sort:'recent',num:true,cell:r=>metricFmt(r.recent,m)},
@@ -379,7 +381,7 @@
         {label:'Daily ρ full → recent',sort:'drho',num:true,cell:r=>rho(r.rf)+' → '+rho(r.rr)},
         {label:'95% CI',num:true,cell:r=>band(r.lo,r.hi,m)},
         {label:'n_eff',sort:'neff',num:true,cell:r=>fmt(r.neff)},
-        {label:'Through',cell:r=>'<span class="hy-date">'+text(r.end||'—')+'</span><span class="hy-meta">'+fixingLabel(r.end,r.a,r.b)+pairLag(r.end,r.a,r.b)+'</span>'}];
+        {label:'Through',cell:through}];
       const tabs='<div class="hy-seg" role="group" aria-label="Direction of change">'+[['strengthening','Strengthening'],['breaking_down','Weakening']].map(([k,l])=>
         '<button type="button" data-action="ev-side" data-side="'+k+'" aria-pressed="'+(sideKey===k)+'">'+l+' ('+fmt(pool[k].length,0)+(counts&&state.evC1==='any'&&state.evC2==='any'&&counts[k]>pool[k].length?' of '+fmt(counts[k],0):'')+')</button>').join('')+'</div>';
       body.innerHTML=evControls()+'<div class="hy-section-head"><h2>Rankings · change in '+name+'</h2>'+meta(evTenorLabel(+t)+' tenor · '+s+' vs full history · through '+text(index.as_of))+'</div>'+
@@ -416,7 +418,7 @@
       const list=state.atList==='b50'?balanced(rows,50):state.atList==='all'?rows:balanced(rows,20);
       const pill=r=>'<span class="hy-pill hy-pill-'+text(r.signal)+'">'+text(labels[r.signal]||r.signal)+'</span>'+((r.signals||[]).length>1?'<div class="hy-meta">+ '+r.signals.slice(1).map(k=>text(labels[k]||k)).join(', ')+'</div>':'');
       const cols=[
-        {label:'Leg 1',cell:r=>leg(r.a,r.adir)},
+        {label:'Leg 1',cell:firstLeg},
         {label:'Leg 2',cell:r=>leg(r.b,r.bdir)+'<div class="hy-meta">'+fmt(r.bmove,2)+' '+text(unit(r.b))+'</div>'+reasonNote(r.a,r.b)},
         {label:'Tenor',cell:r=>text(evTenorLabel(r.tenor))},
         {label:'Signal',cell:pill},
@@ -426,7 +428,7 @@
         {label:'Correl Δ (pp)',num:true,cell:r=>pp(r.dcorr)},
         {label:'Pctl',num:true,title:'Latest rolling 1Y joint HR (excess joint for correl and ρ signals) as a percentile of its own monthly history',cell:r=>{const v=['correl_rise','correl_fall','rho_flip'].includes(r.signal)?r.px:r.pj;return Number.isFinite(v)?fmt(v,0):'—';}},
         {label:'Hits / windows',num:true,cell:r=>fmt(r.hits,0)+' / '+fmt(r.win,0)},
-        {label:'Through',cell:r=>'<span class="hy-date">'+text(r.end||'—')+'</span><span class="hy-meta">'+fixingLabel(r.end,r.a,r.b)+pairLag(r.end,r.a,r.b)+'</span>'}];
+        {label:'Through',cell:through}];
       const total=(doc.totals?.unrelated||0)+(state.related==='show'?doc.totals?.related||0:0);
       const kept=(doc.rows?.length||0)+(state.related==='show'?doc.related_rows?.length||0:0);
       const tenor=state.atTenor!=='all'?evTenorLabel(+state.atTenor):['3M','6M'].includes(state.atSpan)?'1M':'1M / 3M / 6M';
@@ -479,11 +481,12 @@
         '<div class="hy-controls">'+select('group','Anchor & direction',groups.map(k=>[k,k.split('|').join(' ')]))+'</div>'+
         (partners.length?'<div class="hy-list">'+partners.map(r=>
           '<details class="hy-row"><summary><div class="hy-head"><span class="hy-rank">'+fmt(r.rank,0)+'</span><span class="hy-name">'+text(r.partner)+' '+text(r.partner_direction)+'</span></div>'+reasonNote(r.anchor,r.partner)+
-          metrics([['Full joint','<strong>'+pct(r.joint_full_pct)+'</strong>'],['Independent',pct(r.independent_full_pct)],['Gain',points(r.gain_full_pp)],['3Y joint',pct(r.joint_3y_pct)],['n / n_eff',fmt(r.n_full,0)+' / '+fmt(r.n_eff)]])+'</summary>'+
+          metrics([['Full joint','<strong>'+pct(r.joint_full_pct)+'</strong>'],['Independent',pct(r.independent_full_pct)],['Gain',points(r.gain_full_pp)],['3Y joint',pct(r.joint_3y_pct)],['n / n_eff',fmt(r.n_full,0)+' / '+fmt(r.n_eff)]])+
+          '<span class="hy-meta">Pair through '+text(r.pair_end||'unavailable')+fixingLabel(r.pair_end,r.anchor,r.partner)+pairLag(r.pair_end,r.anchor,r.partner)+(r.stale?' · '+warn('stale'):'')+'</span></summary>'+
           table('Same direction in both samples',['Sample','Joint','Independent','Gain','Windows'],[
             ['Full',pct(r.joint_full_pct),pct(r.independent_full_pct),points(r.gain_full_pp),fmt(r.n_full,0)],
             ['3Y',pct(r.joint_3y_pct),pct(r.independent_3y_pct),points(r.gain_3y_pp),fmt(r.n_3y,0)]])+
-          '<p class="hy-meta">Pair through '+text(r.pair_end||'unavailable')+fixingLabel(r.pair_end,r.anchor,r.partner)+pairLag(r.pair_end,r.anchor,r.partner)+(r.stale?' · '+warn('stale'):'')+'</p></details>').join('')+'</div>' :'<p class="hy-meta">No eligible anchor rankings.</p>')+'</section>'+
+          '</details>').join('')+'</div>' :'<p class="hy-meta">No eligible anchor rankings.</p>')+'</section>'+
         '<section class="hy-section"><h2>Unusual now</h2>'+(unusual.length?'<ol class="hy-brief">'+unusual.map(r=>'<li><b>'+text(r.a)+' / '+text(r.b)+'</b> · '+text(r.reading)+' '+meta('Rarity '+fmt(r.rarity_pct)+' percentile · '+text(r.end))+fixingLabel(r.end,r.a,r.b)+pairLag(r.end,r.a,r.b)+' '+reasonNote(r.a,r.b)+'</li>').join('')+'</ol>':'<p class="hy-meta">No current pair met the rarity cutoff.</p>')+'</section>';
     }
     // Plackett's bivariate-normal identity, integrated in angular coordinates.

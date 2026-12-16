@@ -666,4 +666,9 @@ button.link { background: none; border: 0; padding: 0; color: var(--accent, #256
 .hy .hy-pill-joint_drop, .hy .hy-pill-correl_fall { background: #c2410c22; color: #c2410c; }
 .hy .hy-pill-rho_flip { background: #7c3aed22; color: #7c3aed; }
 .hy .hy-date { white-space: nowrap; }
+.hy .hy-near-date { display: none; }
+@media (max-width:680px) {
+  .hy .hy-near-date { display: block; }
+  .hy .hy-evtable thead th:last-child, .hy .hy-evtable tr[data-evrow] td:last-child { display: none; }
+}
 .hy tr.hy-detailrow > td > div { position: sticky; left: 0; max-width: min(1040px, calc(100vw - 3rem)); }
