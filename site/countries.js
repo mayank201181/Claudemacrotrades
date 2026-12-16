@@ -50,7 +50,7 @@
     early_exports_20d: 'Exports, first 20 days', real_gdp_qoq: 'Real GDP q/q', real_gdp_yoy: 'Real GDP y/y', industrial_production: 'Industrial production',
     retail_sales: 'Retail sales', unemployment: 'Unemployment rate', employment: 'Employment', exports: 'Exports', pmi: 'Manufacturing PMI',
     business_confidence: 'Business confidence', consumer_confidence: 'Consumer confidence', cpi_yoy: 'CPI y/y', cpi_mom: 'CPI m/m',
-    core_cpi_yoy: 'Core CPI y/y', core_cpi_mom: 'Core CPI m/m', biweekly_cpi_yoy: 'CPI y/y, fortnightly', biweekly_core_cpi_yoy: 'Core CPI y/y, fortnightly',
+    core_cpi_yoy: 'Core CPI y/y', core_cpi_mom: 'Core CPI, m/m or q/q', biweekly_cpi_yoy: 'CPI y/y, fortnightly', biweekly_core_cpi_yoy: 'Core CPI y/y, fortnightly',
     ppi: 'Producer prices', inflation_expectations: 'Inflation expectations', wages: 'Wages', policy_rate: 'Policy rate',
     last_rate_change: 'Last rate change', next_meeting: 'Next decision', cb_balance_sheet: 'Central bank balance sheet',
     budget_balance_gdp: 'Budget balance, % GDP', budget_forecast_gdp: 'Budget forecast, % GDP', government_debt_gdp: 'Government debt, % GDP',
@@ -84,6 +84,7 @@
     ara: 'ARA', dram: 'DRAM', rmb: 'RMB', nfc: 'NFC', usd: 'USD', us: 'US', eu: 'EU', asean: 'ASEAN', yoy: 'y/y', m1: 'M1', m2: 'M2', m3: 'M3', '3m': '3m',
     '10y': '10y', '2y': '2y', '5y': '5y', '30y': '30y', '10d': '10d', '20d': '20d', fdi: 'FDI', niip: 'NIIP', hs6: 'HS6' };
   const lbl = (i) => LABEL[i] || i.split('_').map((w, n) => ACR[w] || (n ? w : w[0].toUpperCase() + w.slice(1))).join(' ');
+  const rowLabel = (r) => r.i === 'core_cpi_mom' ? (/^quarter/i.test(r.f) ? 'Core CPI q/q' : 'Core CPI m/m') : lbl(r.i);
   let data = null, loading = null, gen = 0, win = '10';
   try { win = localStorage.getItem('md.cty.win') || win; } catch (_) {}
   const WINS = ['1', '2', '5', '10', '20'];
@@ -153,6 +154,7 @@
       @media (max-width: 640px) {
         .cty-row, .cty-head { grid-template-columns: 1fr auto; gap: 2px 10px; }
         .cty-head { display: none; }
+        .cty-row .chg:not(:empty)::before { content: '3m '; color: var(--muted); }
         .cty-row .d { grid-column: 1; } .cty-row .chg { grid-column: 2; text-align: right; }
         .cty-row .pc { grid-column: 1 / -1; }
         .cty-row .v.txt { grid-column: 1 / -1; max-width: none; text-align: left; }
@@ -233,7 +235,7 @@
       : `<div class="pctbar ${p >= 90 ? 'hi' : p <= 10 ? 'lo' : ''}"><i style="left:${p}%"></i></div><span class="pcttxt">${ord(Math.round(p))} pct, ${win}y</span>`;
     const kept = !['ok', 'calendar'].includes(r.st);
     const stale = r.age != null && r.age > (r.b === 'credit' ? 300 : staleDays(r.f)); // BIS credit and property prints lag about six months
-    const name = withCountry ? `${esc(CODE[r.c] || r.c)} · ${esc(r.c)}` : esc(lbl(r.i));
+    const name = withCountry ? `${esc(CODE[r.c] || r.c)} · ${esc(r.c)}` : esc(rowLabel(r));
     const cp = compo(r.v);
     if (cp != null) return `<div class="cty-row cty-txt${kept ? ' kept' : ''}" data-k="${esc(r.c + '|' + r.i)}"><div>${name}${sessionBadge(r, esc)}</div>
       <div class="v txt">${esc(cp)}<span class="u">${esc(r.u)} · ${esc(ddate(r.d))}</span></div></div>`;
@@ -265,12 +267,16 @@
       + (soon.length ? `<div class="gl-new"><b>Due in the next 14 days:</b> ${soon.map((e) => `${esc(dayName(e.d))} ${esc(shortEv(e))}`).join(' · ')}</div>` : '');
     if (!items && !fresh.length && !ahead) return '';
     return `<div class="card cty-glance">${items}${ahead}
-      ${fresh.length ? `<div class="gl-new"><b>Past 7 days · periods matched to scheduled releases:</b> ${fresh.map((r) => `${esc(dayName(r.scheduled))} ${esc(lbl(r.i))} ${esc(fmt(r.v))}`).join(' · ')}</div>` : ''}</div>`;
+      ${fresh.length ? `<div class="gl-new"><b>Past 7 days · periods matched to scheduled releases:</b> ${fresh.map((r) => `${esc(dayName(r.scheduled))} ${esc(rowLabel(r))} ${esc(fmt(r.v))}`).join(' · ')}</div>` : ''}</div>`;
   }
   const shortUnit = (r) => {
     const u = r.u || '';
     if (/^pp/.test(u)) return 'pp'; if (/^bp/.test(u)) return 'bp';
-    if (/3m annualised/.test(u)) return '% 3m ann.'; if (/GDP/i.test(u)) return '% GDP'; if (/y\/y|yoy/.test(u)) return '% y/y'; if (/%|labour force/i.test(u)) return '%';
+    if (/3m annualised/.test(u)) return '% 3m ann.';
+    if (/y\/y|yoy/i.test(u)) return '% y/y';
+    if (/q\/q|qoq/i.test(u)) return /\bannualised|\bannualized|SAAR/i.test(u) ? '% q/q ann.' : '% q/q';
+    if (/m\/m|\bmom\b/i.test(u)) return '% m/m';
+    if (/GDP/i.test(u)) return '% GDP'; if (/%|labour force/i.test(u)) return '%';
     return u.slice(0, 18);
   };
   const moreHtml = (r, esc) => `<div class="cty-more">${esc(r.ag)} · ${esc(r.sj && r.i === 'policy_rate' ? 'daily effective rate, earlier history via BIS' : r.f)}${r.st === 'retained' ? ' · last fetch failed, value kept from the last good run' : ''}
@@ -311,6 +317,12 @@
         : (await loadHist(r.c))[r.i];
     } catch (e) { box.innerHTML = `<span class="muted">History not available yet (${esc(String(e.message || e))}).</span>`; return; }
     if (!h || !h.p || h.p.length < 2) { box.innerHTML = '<span class="muted">No history kept for this line yet.</span>'; return; }
+    if (r.d && h.p[h.p.length - 1][0] !== r.d) {
+      delete histCache[r.c];
+      box.innerHTML = '<span class="muted">History and row dates differ. Reopen to retry.</span>';
+      return;
+    }
+    const unit = r.u || h.u || '';
     const draw = () => {
       const last = h.p[h.p.length - 1][0], cut = new Date(last + 'T00:00:00Z'); cut.setUTCFullYear(cut.getUTCFullYear() - +histWin);
       const p = h.p.filter((x) => Date.parse(x[0]) > cut.getTime());
@@ -318,14 +330,14 @@
       box.innerHTML = `<div class="hist-tools"><div class="seg">${WINS.map((w) => `<button data-hw="${w}" class="${w === histWin ? 'active' : ''}">${w}y</button>`).join('')}</div>
         <button class="hcsv">Download CSV</button></div>
         ${p.length > 1 ? chartSvg(p) : '<div class="muted">Too few points in this window.</div>'}
-        <div class="small muted">${p.length} observations · ${esc(h.u)}${r.sj ? ` · publisher's own release from ${esc(ddate(r.sj))}, aggregator before` : ''}${Date.parse(first) > cut.getTime() + 45 * 864e5 ? ` · history starts ${esc(ddate(first))}` : ''}</div>
+        <div class="small muted">${p.length} observations · ${esc(unit)}${r.sj ? ` · publisher's own release from ${esc(ddate(r.sj))}, aggregator before` : ''}${Date.parse(first) > cut.getTime() + 45 * 864e5 ? ` · history starts ${esc(ddate(first))}` : ''}</div>
         <div class="htable"><table><thead><tr><th>Date</th><th>Value</th></tr></thead><tbody>
         ${p.slice().reverse().slice(0, 600).map((x) => `<tr><td>${esc(x[0])}</td><td>${esc(fmt(x[1]))}</td></tr>`).join('')}</tbody></table>
         ${p.length > 600 ? `<div class="small muted">Table shows the latest 600; the CSV has all ${p.length}.</div>` : ''}</div>`;
       box.querySelectorAll('[data-hw]').forEach((b) => (b.onclick = (ev) => { ev.stopPropagation(); histWin = b.dataset.hw; try { localStorage.setItem('md.cty.hwin', histWin); } catch (_) {} draw(); }));
       box.querySelector('.hcsv').onclick = (ev) => {
         ev.stopPropagation();
-        const csv = `date,${r.i} (${(h.u || '').replace(/[,\n]/g, ' ')})\n` + p.map((x) => `${x[0]},${x[1]}`).join('\n') + '\n';
+        const csv = `date,${r.i} (${unit.replace(/[,\r\n"]/g, ' ')})\n` + p.map((x) => `${x[0]},${x[1]}`).join('\n') + '\n';
         const a = document.createElement('a');
         a.href = window.URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
         a.download = `${slug(r.c)}_${r.i}_${histWin}y.csv`; document.body.appendChild(a); a.click(); a.remove();
@@ -348,7 +360,7 @@
       if (!r || compo(r.v) != null || typeof r.v !== 'number') return '';
       const p = pctOf(r);
       const warning = warningText(r);
-      return `${lbl(i)} ${fmt(r.v)} ${shortUnit(r)} (${ddate(r.d)})${warning ? ' · ' + warning : ''}${p == null ? '' : `, ${ord(Math.round(p))} pct`}`;
+      return `${rowLabel(r)} ${fmt(r.v)} ${shortUnit(r)} (${ddate(r.d)})${warning ? ' · ' + warning : ''}${p == null ? '' : `, ${ord(Math.round(p))} pct`}`;
     }).filter(Boolean);
     return parts.length ? `<div class="now">Last observed · ${esc(parts.join(' · '))}</div>` : '';
   }

@@ -2,7 +2,7 @@
 Use only confirmed Treasury daily curves and effective policy rate histories.
 """
 import csv
-from datetime import date, datetime, timedelta
+from datetime import datetime, timedelta
 import io
 import math
 from zoneinfo import ZoneInfo
@@ -45,5 +45,5 @@ def parse(body, row):
         if not math.isfinite(v) or (day in output and output[day] != v):
             raise ValueError('Invalid or conflicting official rates')
         output[day] = v
-    # Verify the latest three months of overlap without replacing older history.
+    # Limit the candidate tail to 90 observations. The caller verifies overlap.
     return [(day.isoformat(), output[day]) for day in sorted(output)[-90:]]

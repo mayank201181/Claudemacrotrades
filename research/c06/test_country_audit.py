@@ -202,7 +202,7 @@ def test_policy_splice_checks_overlap_and_updates_change_date(monkeypatch):
         assert retained['observation_date'] == '2026-12-15' and retained['state'] == 'retained'
 
 
-@pytest.mark.skipif(not os.getenv('C06_G4_CACHE'), reason='requires public publisher replay cache')
+@pytest.mark.skipif(not (os.getenv('C06_G4_CACHE') and os.getenv('C06_CACHE')), reason='requires public publisher replay cache')
 def test_official_tails_against_public_pinned_inputs():
     import hashlib
     import official_rates
@@ -230,3 +230,46 @@ def test_official_tails_against_public_pinned_inputs():
             assert len(overlap) > 3 and all(base[d] == tail[d] for d in overlap)
         verified.append(key)
     assert len(verified) == 10
+
+
+def test_glance_and_calendar_distinguish_growth_from_gdp_share():
+    row = dict(c='Australia', i='real_gdp_yoy', b='growth_slow', st='ok', d=DAY.isoformat(),
+               f='quarterly', v=1, u='Real GDP, production measure, seasonally adjusted, y/y %')
+    rows = [row, dict(row, i='core_cpi_mom', b='inflation', u='Quarterly trimmed mean CPI, q/q %'),
+            dict(row, i='current_account_gdp', b='external', u='% of GDP')]
+    event = dict(c=row['c'], i=[r['i'] for r in rows], d=row['d'], k='data', ev='Test')
+    doc = dict(rows=rows, cal=[event], as_of=row['d'], ok=len(rows), total=len(rows))
+    country = view(doc, row['c'])
+    glance = country.split('cty-glance')[1].split('cty-block')[0]
+    assert '% y/y' in glance and glance.count('% GDP') == 1
+    assert 'Core CPI q/q' in country
+    calendar = view(doc, row['c'], mode='calendar')
+    assert 'Core CPI q/q 1.00 % q/q' in calendar and '1.00 % y/y' in calendar and '1.00 % GDP' in calendar
+
+
+def test_history_and_csv_use_full_row_definition():
+    code = """
+const fs = require('fs'), vm = require('vm');
+const h = {u:'percentage balance',p:[['2025-03-31',99], ['2025-06-30',100]]};
+const button = {}, box = {querySelectorAll:()=>[],querySelector:()=>button};
+const anchor = {click(){},remove(){}};
+let csv;
+const ctx = {document:{createElement:()=>anchor,body:{appendChild(){}}},
+  window:{URL:{createObjectURL:b=>{csv=b;}}}, Blob,
+  fetch:async()=>({ok:true,json:async()=>({consumer_confidence:h})})};
+vm.createContext(ctx);
+vm.runInContext(fs.readFileSync('site/countries.js','utf8').replace('{ render };','{ render, histPanel };'),ctx);
+const row = {c:'New Zealand',i:'consumer_confidence',d:h.p[1][0],u:'Index, Westpac'};
+(async()=>{
+  const panel = ctx.window.MacroDeskCountries.histPanel;
+  await panel(box,row,String);
+  console.log(box.innerHTML);
+  button.onclick({stopPropagation(){}});
+  console.log(await csv.text());
+  await panel(box,{...row,d:h.p[0][0]},String);
+  console.log(box.innerHTML);
+})();
+"""
+    result = subprocess.run(['node', '-e', code], cwd=ROOT, text=True, capture_output=True, check=True).stdout
+    assert 'observations · Index, Westpac' in result and 'date,consumer_confidence (Index  Westpac)' in result
+    assert 'percentage balance' not in result and 'History and row dates differ' in result
