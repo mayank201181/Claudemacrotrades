@@ -227,7 +227,11 @@
     async function assetEvolution(a){
       const c=a.tenors?.[state.tenor],m=state.evMetric,rows=Object.entries(c?.evolving||{}).map(([cohort,metrics])=>({cohort,...metrics[m]}));
       const cols=[descriptor('cohort','Entry cohort',e),descriptor('value','Value',x=>evDisplay(x,m,a.unit)),descriptor('delta','Change',x=>evDelta(x,m,a.unit)),descriptor('lo','95% low',x=>evDelta(x,m,a.unit)),descriptor('hi','95% high',x=>evDelta(x,m,a.unit)),descriptor('significant','Significant',x=>x==null?'—':x?'Yes':'No'),descriptor('n','n',x=>num(x,0)),descriptor('neff','n_eff',x=>num(x,1),undefined,{weak:r=>!valid(r.neff)||r.neff<8})];
-      return evControls()+'<h2>'+e(a.symbol)+' · '+evNames[m]+'</h2>'+note('Fixed threshold '+sizeFmt(c?.fixed,a.unit)+' · '+TENORS[state.tenor]+' · through '+e(a.date||'—')+fixingLabel(a.date,a.symbol)+(window.MacroDeskLagLabel?.(a.date,a.symbol)?' · '+window.MacroDeskLagLabel(a.date,a.symbol):'')+(a.stale?' · '+tag('Stale',true):'')+'. Change intervals use paired circular blocks of tenor length.')+table('ev_asset',evNames[m]+' · matured windows',cols,rows)+(c?await chartPanel(a,state.tenor):'');
+      const full=c?.evolving?.full?.[m],usesRange=!['terminal_abs','terminal_hit'].includes(m);
+      const priorRange=c?.percentiles?.range?.full?.last;
+      const through=full?.n?(full.end||(usesRange&&!valid(c.current?.range)?priorRange:a.date)):null;
+      const lag=window.MacroDeskLagLabel?.(through,a.symbol);
+      return evControls()+'<h2>'+e(a.symbol)+' · '+evNames[m]+'</h2>'+note('Fixed threshold '+sizeFmt(c?.fixed,a.unit)+' · '+TENORS[state.tenor]+' · through '+e(through||'—')+fixingLabel(through,a.symbol)+(lag?' · '+lag:'')+(a.stale?' · '+tag('Stale',true):'')+'. Change intervals use paired circular blocks of tenor length.')+table('ev_asset',evNames[m]+' · matured windows',cols,rows)+(c?await chartPanel(a,state.tenor):'');
     }
     function panel(){return root.querySelector('.vd-content');}
     const notices=new Set();

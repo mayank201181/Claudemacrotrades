@@ -344,6 +344,9 @@ def _hits(o,iv,t,fixed,cut):
 
 def _evolving(o,t,fixed,cut,symbol,unit,stale):
     matrix=np.column_stack((o["terminal_abs"],o["range"],hit_values(o,fixed,fixed)))
+    # A close can arrive without a high/low. The last usable expiry belongs to
+    # the metric, not the instrument. Each non-empty cohort is a suffix.
+    through=[iso(o["end"][mask][-1]) if mask.any() else None for mask in np.isfinite(matrix).T]
     labels=dict(list(EPOCHS.items())[:5 if t<=21 else 3])
     first=o["start"].searchsorted(boundaries(cut,labels))
     res=summaries(matrix,[1,1]+[0]*len(HITS),first,t,DRAWS)
@@ -354,7 +357,7 @@ def _evolving(o,t,fixed,cut,symbol,unit,stale):
             val,n,ne,delta,lo,hi=v
             significant=bool(lo>0 or hi<0) if np.isfinite(lo) and np.isfinite(hi) else None
             cells[label]=dict(value=num(val),n=int(n),neff=num(ne),delta=num(delta),lo=num(lo),hi=num(hi),
-                              significant=significant)
+                              significant=significant,end=through[k] if n else None)
             if gi==0 or not n or stale:continue
             full,_,fullne=res[0,k,:3]
             if (significant is None or not np.isfinite(ne) or ne<8 or
@@ -369,7 +372,7 @@ def _evolving(o,t,fixed,cut,symbol,unit,stale):
                          f"The block interval {'excludes' if significant else 'includes'} zero.")
             ranks.append(dict(symbol=symbol,tenor=t,cohort=name,metric=label,full=num(full),recent=num(val),
                          delta=num(delta),change_pct=num(change),lo=num(lo),hi=num(hi),sig=significant,
-                         n=int(n),neff=num(ne),end=iso(o["end"][-1]),unit=unit,reading=reading,stale=False))
+                         n=int(n),neff=num(ne),end=through[k],unit=unit,reading=reading,stale=False))
         ans[name]=cells
     return ans,ranks
 
