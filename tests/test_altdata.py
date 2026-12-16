@@ -26,6 +26,45 @@ def test_comparator_holidays_and_plain_days():
     assert c.weekday() == D(2026, 12, 8).weekday() and abs((c - D(2019, 12, 8)).days) <= 3
 
 
+def test_aemo_daily_boundaries_and_validation():
+    from pathlib import Path
+    import pytest
+    from altdata.sources import aemo
+
+    # Synthetic settlement intervals. Midnight is the prior day's final interval.
+    raw = (Path(__file__).parent / "fixtures" / "aemo_nsw.csv").read_text()
+    september = D(2021, 9, 1)
+    assert aemo.parse(raw, september).to_dict() == {D(2021, 9, 30): 7024.5}
+    assert aemo.parse(raw.rsplit("\n", 2)[0], september).empty
+    for corrupt in (raw + raw.splitlines()[1], raw.replace("NSW1", "QLD1", 1),
+                    raw.replace("TRADE", "FORECAST", 1), raw.replace("7001", "NaN", 1),
+                    raw.replace("00:30", "00:32", 1), raw.replace("7001", "0", 1)):
+        with pytest.raises(ValueError):
+            aemo.parse(corrupt, september)
+    with pytest.raises(ValueError):
+        aemo.parse(raw, D(2021, 10, 1))
+
+    stamps = pd.date_range("2021-10-01 00:05", periods=288, freq="5min")
+    sample = raw.splitlines()[0] + "\n" + "".join(
+        f"NSW1,{t:%Y/%m/%d %H:%M:%S},7500,-2,TRADE\n" for t in stamps)
+    assert aemo.parse(sample, D(2021, 10, 1)).to_dict() == {D(2021, 10, 1): 7500.0}
+    assert aemo.pct_start(D(2026, 12, 16)) == D(2024, 1, 1)
+
+
+def test_nsw_power_holidays():
+    from altdata.holidays import NSW
+    for now, then, name in (
+        (D(2026, 1, 26), D(2025, 1, 27), "Australia Day"),
+        (D(2026, 1, 1), D(2025, 1, 1), "Christmas / New Year"),
+        (D(2026, 4, 3), D(2025, 4, 18), "Easter"),
+        (D(2026, 4, 25), D(2025, 4, 25), "Anzac Day"),
+        (D(2026, 6, 8), D(2025, 6, 9), "King's Birthday"),
+        (D(2026, 10, 5), D(2025, 10, 6), "Labour Day"),
+        (D(2026, 11, 26), D(2025, 11, 27), None),
+    ):
+        assert comparator(now, 1, NSW) == (then, name)
+
+
 def _synthetic(growth):
     """Weekly pattern x yearly growth, Christmas spike on the 25th: holiday-adjusted YoY must equal the growth."""
     days = pd.date_range("2018-01-01", "2026-12-31").date
