@@ -61,3 +61,19 @@ input bundle carries it inside 2g (Gemini Carbon, Neon, Pipeline Neon). Desk hea
 | Redbook same-store sales | weekly US retail | **paid** (Redbook Research); headline only in press |
 | STR hotel occupancy | travel demand | **paid** (CostarSTR); headline only in weekly releases |
 | MBA mortgage applications | housing demand | **paid** detail; headline in press |
+
+## A69 · reading the evidence
+
+Use the economy selector to filter current alerts and series. The collapsible table is a fixed historical study as of 16 December 2026.
+Only aggregates are stored here. It does not refresh with the live panels. Dates refer to the activity period. Click a cell for the input and n.
+An absent winner stays hidden until its source is available in the registry.
+
+Each cell maximises absolute Pearson correlation over matched inputs and shifts from −3 to +3 months, while keeping the sign.
+Positive k means the alternative period ends k months before the official period. It says nothing about the actual release calendar.
+Monthly means or rolling three-month means are compared year over year. Signed indexes and unemployment use changes in points.
+Comparisons affected by March 2020 to March 2022 in either period are excluded. The minimum is 12 paired periods.
+US air, fuel, wage, vacancy and price detail appears separately. The largest values are selection-biased.
+
+The independent check uses day 21 or the named trade cutoff. An expanding regression predicts the corresponding official YoY
+before release, against last print and AR(1), with a holdout from 2024. Revised histories and estimated publication dates
+prevent a genuine vintage replay. No market rule met the 5% gate. Thresholds and R93 are unchanged.
