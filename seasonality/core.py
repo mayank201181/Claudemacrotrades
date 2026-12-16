@@ -203,7 +203,10 @@ def backtest(s: Series, years=YEARS):
     for hi, h in enumerate(HORIZONS):
         # R[t, j-1]: move of the window that started j years before t's date.
         targets = [shift_year(dt, j) for dt in tdates for j in range(1, years + 1)]
-        R = s.windows(targets, h).reshape(len(ts), years)
+        # The scanner consumes per_year() rounded to integer display ticks. Select
+        # historical signals on exactly that grid. A quoted yield change of 2 bp
+        # otherwise straddles the inclusive cut depending on float subtraction.
+        R = np.rint(s.windows(targets, h).reshape(len(ts), years) * s.scale)
         fwd = np.array([s.move(t, t + h) if t + h < n else np.nan for t in ts])
         for li, lb in enumerate(LOOKBACKS):
             sub = R[:, :lb]
@@ -216,7 +219,7 @@ def backtest(s: Series, years=YEARS):
             rate = np.where(cnt > 0, same / np.maximum(cnt, 1) * 100, 0)
             for ki, hit in enumerate(HITS):
                 for mi, m in enumerate(MEDS):
-                    thr = threshold(s.label, m)
+                    thr = round(threshold(s.label, m) * s.scale)
                     fire = full & (sgn != 0) & (rate >= hit - 1e-9) & (np.abs(med) >= thr)
                     idx = np.flatnonzero(fire)
                     if not idx.size:
