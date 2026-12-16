@@ -1,0 +1,33 @@
+indicator,pinned,check_date,period,check,decimals,agrees,basis,source
+employment,2026-11-01,2026-11-01,2026-11,same_at_precision,4,True,B-1 seasonally adjusted payrolls y/y,b1
+employment_change,2026-11-30,2026-11-30,2026-11,same_at_precision,0,True,B-1 monthly change confirmed by summary B,b1
+participation_rate,2026-11-30,2026-11-30,2026-11,same_at_precision,1,True,Household summary A seasonally adjusted,payrolls
+unemployment,2026-11-01,2026-11-01,2026-11,same_at_precision,1,True,Household summary A seasonally adjusted,payrolls
+hours_worked,2026-11-30,2026-11-30,2026-11,same_at_precision,1,True,"Summary B private payrolls, all employees",payrolls
+wages,2026-11-01,2026-11-01,2026-11,same_at_precision,4,True,Summary B private payrolls earnings y/y,payrolls
+hourly_earnings_all,2026-11-30,2026-11-30,2026-11,same_at_precision,4,True,Summary B private payrolls earnings y/y,payrolls
+hourly_earnings,2026-11-30,2026-11-30,2026-11,same_at_precision,4,True,B-8 production and nonsupervisory earnings y/y,pays
+cpi_mom,2026-11-01,2026-11-01,2026-11,same_at_precision,1,True,Table A seasonally adjusted m/m,cpi
+cpi_yoy,2026-11-01,2026-11-01,2026-11,same_at_precision,1,True,Table A unadjusted 12 months,cpi
+core_cpi_mom,2026-11-01,2026-11-01,2026-11,same_at_precision,1,True,Table A seasonally adjusted m/m,cpi
+core_cpi_yoy,2026-11-01,2026-11-01,2026-11,same_at_precision,1,True,Table A unadjusted 12 months,cpi
+ppi,2026-11-01,2026-11-01,2026-11,different_adjustment,1,True,Unadjusted headline vs adjusted PPIFIS,ppi
+rent_cpi,2026-11-30,2026-11-30,2026-11,different_adjustment,1,True,Unadjusted Table 1 vs adjusted CUSR0000SEHA,cpi
+vacancies,2026-10-31,2026-10-31,2026-10,same_at_precision,4,True,JOLTS table 1 seasonally adjusted y/y,jobs1
+vacancy_rate,2026-10-31,2026-10-31,2026-10,same_at_precision,1,True,JOLTS table 1 seasonally adjusted rate,jobs1
+layoffs,2026-10-31,2026-10-31,2026-10,same_at_precision,0,True,JOLTS table 5 adjusted thousands,jobs5
+household_saving_rate,2026-10-31,2026-10-31,2026-10,same_at_precision,1,True,Personal saving as a share of disposable income,personal
+real_gdp_qoq,2026-07-01,2026-07-01,2026-07,matches_reannualised,1,True,Q3 start. Reannualise dashboard q/q to one decimal,gdp
+trade_balance,2026-10-01,2026-10-01,2026-10,same_at_precision,-2,True,"Deficit sign, USD millions at 0.1bn precision",trade
+nominal_retail_sales,2026-11-30,2026-11-30,2026-11,same_at_precision,1,True,Census advance nominal retail plus food services y/y,retail
+retail_sales,2026-11-01,2026-11-01,2026-11,same_at_precision,1,True,Census advance nominal retail plus food services y/y,retail
+inventories,2026-09-30,2026-10-31,2026-10,caught_up,1,True,October on 16 Dec. Later public refresh includes it,invent
+building_permits,2026-10-31,2026-10-31,2026-10,vintage_unresolved,4,False,"Dashboard minus first release +0.1411 pp. First November 18, 2026, revised file November 25, 2026. Revised value unverified",house
+housing_starts,2026-10-31,2026-10-31,2026-10,same_at_precision,4,True,Same-month SAAR ratio from two published levels,house
+house_sales,2026-10-31,2026-10-31,2026-10,same_at_precision,4,True,Same-month SAAR ratio from two published levels,home
+factory_orders,2026-10-31,2026-10-31,2026-10,period_only,,,"Table 2 prior October is unadjusted, cannot backfill adjusted base",orders
+machinery_orders,2026-10-31,2026-10-31,2026-10,period_only,,,"Table 2 prior October is unadjusted, cannot backfill adjusted base",orders
+weekly_claims,2026-12-05,2026-12-05,2026-12-05,same_at_precision,0,True,"DOL advance initial claims, seasonally adjusted",claims
+jobless_claims,2026-12-05,2026-12-05,2026-12-05,same_at_precision,0,True,"DOL advance initial claims, seasonally adjusted",claims
+fed_wei,2026-12-05,2026-12-05,2026-12-05,same_at_precision,2,True,Dallas Fed four-quarter GDP scale,frb
+financial_conditions_index,2026-12-11,2026-12-11,2026-12-11,year_not_printed,2,True,Chicago Fed dated by day and month. No year on the update,nfci

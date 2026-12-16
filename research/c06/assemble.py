@@ -174,7 +174,7 @@ def document(rows, groups, tabs):
         "",
         "[Findings and specifications](findings.csv) · [Prior art](prior_art.md) · [Data revisions](refs.csv) · "
         "[File hashes](snapshot.csv) · [Consistency](consistency.csv) · [390 px review](ui/README.md) · "
-        "[C05 ledger](g1/carryover.csv) · [Test record](validation.md)",
+        "[C05 ledger](g1/carryover.csv) · [Test record](validation.md) · [Evidence by ID](evidence.csv) · [Tested revisions](changes.csv)",
         "",
         "## Coverage and disposition",
         "",

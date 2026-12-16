@@ -10,6 +10,8 @@ The baseline replay used the following corrections with application code unchang
 
 [Baseline results](baseline_tests.csv) and [combined results before A69](integration_tests.csv) cover the same application suites and include the individual public renderers. These runs passed 1,338 general Python cases plus 19 subtests, 17 separate Asia tests, six bundle tests, the standalone pack, 313 Node tests, nine share checks, six Trades checks, generated Analogs, public Hybrid and Vol. The latter two covered 111 and 136 assets. The earlier combined tree also passed 133 new Python tests and 70 new Node tests. Group totals overlap with these runs. Do not sum them.
 
+**Latest compatibility run.** [Main with the fixture corrections](main_tests.csv) and [all eleven code drafts](combined_tests.csv) each passed 1,350 general Python cases and 19 subtests, 17 Asia cases, six bundle tests, the standalone pack, 313 Node tests, nine share checks and six Trades checks. The additional C06 suites passed 138 Python cases and 70 Node cases. Alt economy and study filters also passed. [The tested revisions](changes.csv) identify each incremental diff. [The evidence index](evidence.csv) links each register ID to its scripts and results, including tests in the corresponding draft and the separate C04 study branch.
+
 **Workbook isolation.** An initial concurrent LibreOffice process exceeded the test timeout. Rerunning that suite alone on the baseline and the combined tree passed without extending it. Each XLSX reader checked 5,135 cells in the year fixture and 91,406 in the long fixture. CSV comparisons covered 4,035 and 65,290 cells. The data is generated locally.
 
 **Integration.** A disposable detached checkout received only the code diffs, in order G1, G2, digest, G3 through G10, using `git apply --3way`. The test checkout contained the actual shared files, including both changes to each pack reader and both sets of `site/app.js` changes. It excluded this research tree. No PR or branch was merged. The first combined review used main at `9a73870`. The latest one uses `5acdcf8`, including the separately published A69 work in #611. The [Alt compatibility receipt](g8/compatibility.json) identifies the second public edition. The four-hour Technicals sample and weekly Analogs public replay use pinned source revisions. No mark in the gated site was requested.
@@ -36,6 +38,23 @@ python research/c06/ui/report.py "$PINNED" "$AFTER"
 ```
 
 For the A69 base run `node tests/altdata_ui.js` in both trees and retain each stdout as `19.log` in the corresponding log directory. Pass `--a69` to [validation.py](validation.py). The new test file is absent at the original pin. The [UI review](ui/README.md) explains the separate 390 px cases and the 70 public files they exercise.
+
+## Verify the review tree
+
+[verify_delivery.py](verify_delivery.py) checks the task hash, issue and proposal ordering, required draft coverage, cited files, internal links and code scope. It also checks the exact Git index of the tested combined checkout when supplied. Fetch the study and named revisions in [changes.csv](changes.csv) first. Use a new `AFTER` folder. All diffs apply locally and no worktree is pushed.
+
+```sh
+git fetch origin astra/c04-analogs
+git worktree add --detach "$AFTER" 5acdcf8128934337caf1587f83e8bf33e3eba2ce
+tail -n +2 research/c06/changes.csv | while IFS=, read -r pr branch head base files added removed
+do
+  git fetch origin "$branch" || exit 1
+  git diff --binary "$base" "$head" | git -C "$AFTER" apply --3way || exit 1
+done
+python research/c06/verify_delivery.py --combined "$AFTER"
+```
+
+For independent review, `python research/c06/verify_delivery.py` omits only the combined checkout check. The source locations refer to the pinned checkout. Use the original audit branch and a full Git history. In a later merged checkout the scope test would also encounter unrelated changes.
 
 ## Boundary checks
 
