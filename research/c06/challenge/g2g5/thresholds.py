@@ -33,7 +33,9 @@ def rates(cut, first):
                     for sym,v in ticks.items():
                         q = row.get(f"{sym[2:-1]} Yr","")
                         if q not in {"","N/A"}:
-                            v[d] = int(Decimal(q)*100)
+                            ticks_bp = Decimal(q)*100
+                            assert ticks_bp == int(ticks_bp), "Treasury quote exceeds replay precision"
+                            v[d] = int(ticks_bp)
     prices = {s:{d:v/100 for d,v in vals.items()} for s,vals in ticks.items()}
     for lo,hi in [(2,10),(2,30),(5,30)]:
         for book in (ticks,prices):

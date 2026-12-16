@@ -90,6 +90,22 @@ async function trend(dir,ref) {
   return out;
 }
 
+async function neutral(dir,ref) {
+  const labels=read('trend/labels'), clock=Date.parse(labels.generated_utc);
+  const sample=labels.rows.find(x=>x.asset==='UST2Y');
+  labels.rows=[1,-1,0].map((p,i)=>({...sample,asset:['UP_TO_FLAT','DOWN_TO_FLAT','STILL_FLAT'][i],
+    primary:'Flat',short:'Trend up',momentum:'Momentum up',read:'Trend intact',stats:null,
+    changes:p?['primary trend (MA20 vs MA100) is now flat']:[],stale:false,sessions_behind:0,
+    history:sample.history.slice(-2).map(({d},j)=>({d,p:j?0:p,s:1,m:1}))}));
+  const ui=page(dir,ref,['trend'],clock,{'labels.json':labels});
+  await ui.w.MacroDeskTrend.render(ui.el,deps); await settled();
+  const out={notices:ui.count('.tl-rev li'),deltas:Object.fromEntries(
+    [...ui.el.querySelectorAll('.tl-grid tbody tr')].map(row=>
+      [row.querySelector('.tl-name').dataset.full,row.querySelector('.tl-chg').textContent.trim()]))};
+  ui.close();
+  return out;
+}
+
 // Exercise both drafts together. Use the real session helper, including the live-date floor.
 async function technicals(dir,ref) {
   const h=read('technicals-h4/h4'), idx=read('technicals/indicators');
@@ -117,6 +133,7 @@ async function technicals(dir,ref) {
 (async()=>{
   const report={};
   for(const [dir,ref,fn] of [[main,base,driver],[g6,null,driver],[main,base,trend],[g1,null,trend],
+                             [main,base,neutral],[g1,null,neutral],
                              [main,base,technicals],[g1,null,technicals]]) {
     const sha=git(dir,'rev-parse','--short',ref||'HEAD');
     report[fn.name+'_'+sha]=await fn(dir,ref);

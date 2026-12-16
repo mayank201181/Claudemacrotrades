@@ -53,13 +53,29 @@
     ],
     "h4_controls_after_idle_resume": 3
   },
-  "trend_c713d3f": {
+  "trend_502506f": {
     "reported_changes": 24,
     "displayed": 20,
     "agreement_selection": [
       "GOLD"
     ],
     "h4_controls_after_idle_resume": 0
+  },
+  "neutral_6ca027b": {
+    "notices": 2,
+    "deltas": {
+      "DOWN_TO_FLAT": "",
+      "UP_TO_FLAT": "",
+      "STILL_FLAT": ""
+    }
+  },
+  "neutral_502506f": {
+    "notices": 2,
+    "deltas": {
+      "DOWN_TO_FLAT": "Flat",
+      "UP_TO_FLAT": "Flat",
+      "STILL_FLAT": ""
+    }
   },
   "technicals_6ca027b": {
     "weekly": 122,
@@ -69,7 +85,7 @@
     "eligible": "97 / 140",
     "on_resume": 97
   },
-  "technicals_c713d3f": {
+  "technicals_502506f": {
     "weekly": 122,
     "wrong_date": 0,
     "intraday": 97,

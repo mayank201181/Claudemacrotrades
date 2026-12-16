@@ -1,6 +1,6 @@
 # G1 and G6 independent challenge
 
-**All 33 entries survive with the qualifications below.** Three draft gaps were corrected in G6 at `f86847b`. The scan now ages while open, the VIX badge waits for its regular cut, and fallback bars require matching hourly metadata. G1 was tested at `c713d3f`. Both were compared with `6ca027b`. No private histories or authenticated services were used.
+**All 33 entries survive with the qualifications below.** Three draft gaps were corrected in G6 at `f86847b`. The scan now ages while open, the VIX badge waits for its regular cut, and fallback bars require matching hourly metadata. G1 at `502506f` also distinguishes a primary tie from no change. Both were compared with `6ca027b`. No private histories or authenticated services were used.
 
 ## G1 · Technicals and Trend
 
@@ -14,7 +14,7 @@ The [C05 ledger](../../g1/carryover.csv) contains each earlier ID once with its 
 | G1-04 | A suspended tab can miss a clock event. After four hours the resumed Technicals table retained 97 rows and Trend still had its three filters on main. Both clear on the fixes. [UI replay](../../g1/ui_fix.json) separately covers refresh and failed requests. |
 | G1-05 | The fixture pairs a late daily row with a current intraday bar and tests an equivalent futures alias. Only the current GOLD row survives agreement filtering. The five aliases follow the [documented ID map](../../../../docs/ta_summary.md). |
 | G1-06 | The source counts neutral flags, including contraction. A latest opposing state can suppress an older flag, with no permanent cancellation rule. The selected four-hour denominator drops from 140 to 109 by excluding Rates. Repeated proxies are disclosed. |
-| G1-07 | An artificial event two sessions back yields 24 eligible markets and one stale row. Main reports zero above a 20-row list. The draft reports 24 and still limits the display to 20. |
+| G1-07 | An artificial event two sessions back yields 24 eligible markets and one stale row. Main reports zero above a 20-row list. The draft reports 24 and still limits the display to 20. A separate pair of transitions from up and down into a primary tie both generated notices but blank cells on main. Both cells now show Flat. An unchanged control stays blank. A two-session window containing a short flip still scores +3. |
 | G1-08 | A tie between two genuine directional episodes used to count as a second flip. Only one survives. The arithmetic bp spread from zero is allowed. The zero-valued FX denominator is still withheld. No claim of a live tie. |
 | G1-09 | An offline 403 previously triggered three attempts and exported the synthetic exception detail. The draft stops on the first refusal. The verified JPY alias is explicitly retained. No evidence of an actual disclosure. |
 | G1-10 | Body width alone misses the failure. [Cell and row tests](../../g1/mobile_fix.json) measure the inner wrappers and preserve all 54 TL1 rows. The old TM1 table was already usable. |
@@ -62,4 +62,4 @@ python -B research/c06/challenge/g1g6/fx_window.py
 node research/c06/challenge/g1g6/screens.cjs ../g1 ../g6
 ```
 
-Compare with [main](edges_main.json), [fixes](edges_fix.json), [FX dates](fx_window.json) and [screens](screens.json). The G6 amendment passed the focused 50 Python and 21 Node tests, including the pinned public files and the 390 px Chromium checks. The preceding draft passed 50 Python and 19 Node tests.
+Compare with [main](edges_main.json), [fixes](edges_fix.json), [FX dates](fx_window.json) and [screens](screens.json). The G1 amendment passed 308 Python tests with 19 subtests, 15 Node tests and six overview rendering groups. The primary tie regression failed on the preceding draft at `c713d3f`. The G6 amendment passed the focused 50 Python and 21 Node tests, including the pinned public files and the 390 px Chromium checks. The preceding G6 draft passed 50 Python and 19 Node tests.

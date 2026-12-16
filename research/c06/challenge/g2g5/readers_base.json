@@ -1,12 +1,18 @@
 {
   "bundle": {
+    "both_dates_visible": 7,
     "different_cut_undated": 3,
     "not_file_cut": 14,
+    "older_iv": 7,
+    "older_iv_by_week": 2,
+    "older_iv_without_warning": 7,
     "older_without_warning": 0,
     "own_date_visible": 42,
     "ranges": 20,
+    "ratios": 20,
     "selected": 60,
     "tested_row_cap": 10,
+    "unit_on_both_sides": 0,
     "unit_visible": 0
   },
   "correlation_denominator": {
@@ -16,13 +22,19 @@
     "unrelated_significant": 607
   },
   "deskpack": {
+    "both_dates_visible": 2,
     "different_cut_undated": 6,
     "not_file_cut": 6,
+    "older_iv": 2,
+    "older_iv_by_week": 0,
+    "older_iv_without_warning": 2,
     "older_without_warning": 4,
     "own_date_visible": 2,
     "ranges": 8,
+    "ratios": 8,
     "selected": 24,
     "tested_row_cap": 4,
+    "unit_on_both_sides": 0,
     "unit_visible": 8
   }
 }

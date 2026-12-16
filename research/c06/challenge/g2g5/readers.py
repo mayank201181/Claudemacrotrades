@@ -95,6 +95,17 @@ def vol_check():
                 if travel:
                     counts["ranges"] += 1
                     counts["unit_visible"] += bool(re.search(r"\d\s*(?:%|bp)\s*(?:vs|/|usual)",line))
+                    unit = re.escape(row["unit"])
+                    counts["unit_on_both_sides"] += bool(re.search(r"\d\s*"+unit+r"\s+vs\s+[\d.]+\s*"+unit,line))
+                elif k.startswith("iv_rv_"):
+                    counts["ratios"] += 1
+                    dates = re.findall(r"\b\d{4}-\d\d-\d\d\b",row["reading"])
+                    if dates:
+                        assert len(dates)==2 and dates[0]<dates[1]==stamp
+                        counts["older_iv"] += 1
+                        counts["both_dates_visible"] += all(d in line for d in dates)
+                        counts["older_iv_without_warning"] += "STALE" not in line
+                        counts["older_iv_by_week"] += (cut-date.fromisoformat(dates[0])).days>=7
     header = next(ln for ln in bundle.hybrid(today) if ln.startswith("### 2e"))
     info["correlation_denominator"] = dict(all_pairs=corr["pairs"],unrelated_significant=corr["significant"],
         mixed_denominator=f"{corr['significant']} significant of {corr['pairs']} pairs" in header,
