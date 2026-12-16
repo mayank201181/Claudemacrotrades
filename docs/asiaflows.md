@@ -1,0 +1,37 @@
+# Asia flows tab
+
+Built 16 Dec 2026 on the owner's ask, after the ChatGPT-built SEIBro flows dashboard stopped refreshing.
+
+**Why the SEIBro dashboard stopped:** since about Nov 2026 SEIBro (seibro.or.kr, Korea Securities Depository) serves a
+"SERVICE NOTICE: Access Restrictions for Overseas IP Addresses" page to every non-Korean IP. Any server outside Korea
+(Cloudflare, GitHub, our cloud) gets it. Do not route around the block with Korean proxies.
+
+| Flow | Source | Frequency | Units at source | Reaches from overseas |
+|---|---|---|---|---|
+| Foreigners / retail / institutions in KOSPI, foreigners in KOSDAQ | KRX via Naver (`m.stock.naver.com/api/index/{KOSPI,KOSDAQ}/trend?bizdate=`) | daily, after 15:30 KST | 100m KRW | yes, keyless |
+| Foreigners on the TWSE (incl. foreign dealers) | TWSE `rwd/en/fund/BFI82U?type=day` | daily | TWD | yes; firewall blocks weekend dates and fast request rates (one request per 4 s) |
+| FPI into Indian equity and debt (General, VRR, FAR) | NSDL `Reports/Latest.aspx`, `Reports/Archive.aspx` (one postback = one month) | daily (reporting date = trade date + 1) | USD mn as NSDL converts | yes, needs a browser-like User-Agent; archive month summaries ("Total for ...") are skipped |
+| Japan: non-residents in Japanese stocks and long bonds; residents in foreign stocks and long bonds | MOF `itn_transactions_in_securities/week.csv` | weekly, Thursday | 100m JPY | yes |
+| FX for USD conversion | Yahoo, completed 17:00 New York closes (hourly bar 16:00-17:00 NY; before the ~730-day hourly history, the next day's open) for KRW=X, TWD=X, JPY=X, INR=X; the unfinished session is never used | daily | local per USD | yes |
+
+Not covered: Korea residents' overseas stock and bond buying (SEIBro). The KSD API
+`apis.data.go.kr/1160100/GetDrForeSecuSettInfoService_V2/getForeSecuSettInfo_V2` answers from overseas but needs a
+data.go.kr service key; its fields are not yet checked.
+
+**Code:** `asiaflows/sources.py` (fetchers and parsers), `asiaflows/build.py` (carry, backfill, USD conversion,
+statistics), job `.github/workflows/asiaflows.yml` (four runs a day), branch `asiaflows-data` (`asiaflows.json` for
+the site, `asiaflows_state.json` = raw rows carried between runs, `asiaflows_summary.txt` one line per flow),
+`site/asiaflows.js`, desk health `asiaflows_tab`. Tests `tests/test_asiaflows.py`.
+
+**History:** daily flows from 2 Jan 2024, filled over the first runs (Naver 320 days a run, TWSE 70); MOF weekly since
+2005. Percentiles rank the rolling sum (20 days / 4 weeks, 60 days / 13 weeks) against every same-length window
+in that history.
+
+**Freshness:** each series is compared with the latest print its publisher should have made by now: Korea and
+Taiwan after 16:30 SGT on an exchange session (python-holidays XKRX / XTAI plus days the job found closed), NSDL after
+21:00 SGT on an XNSE session, MOF on Thursday 09:00 SGT for the week ending the Saturday before. A series behind that
+shows "BEHIND by n sessions" (no grace period); the file is stale when the job has not run for 12 hours.
+
+**Reading:** positive = net buying. fx_sign +1 = inflow for the local currency, -1 = outflow (Japanese residents buying
+abroad), 0 = domestic investors (not an FX flow). Each row also shows the currency's move over the same window and
+whether it agreed with the flow. Descriptive only: no flow here has been tested as a trading signal.

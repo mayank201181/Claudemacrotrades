@@ -1,0 +1,468 @@
+"""Asia flows tab: daily and weekly portfolio flows for Korea, Taiwan, India and Japan, in USD mn, each read against
+its own history. Publishes to the asiaflows-data branch (asiaflows.json for the site, asiaflows_state.json as the carry, asiaflows_summary.txt), which
+site/asiaflows.js draws.
+
+Run: python -m asiaflows.build --out out [--previous prev.json]
+The previous published file is the carry: each run refreshes the latest days and backfills older days in capped
+batches (per-day sources: Naver, TWSE), so the first runs fill history over a few passes. A source that fails keeps
+its carried rows and is listed in errors; the job fails only when every source failed and nothing was carried.
+
+Descriptive only: none of these has been tested here as a trading signal.
+"""
+import argparse
+import bisect
+import datetime as dt
+import json
+import pathlib
+import sys
+import time
+import traceback
+import urllib.request
+
+import holidays
+
+from . import sources as S
+
+SGT = dt.timezone(dt.timedelta(hours=8))
+PREV_URL = "https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/asiaflows-data/asiaflows_state.json"
+START = dt.date(2024, 1, 2)          # daily history start (Korea, Taiwan, India)
+REFRESH_DAYS = 7                      # weekdays re-read every run (late prints, revisions)
+CAP = dict(kospi=320, kosdaq=320, twse=70)   # per-day requests per run for backfill
+PAUSE = dict(kospi=0.15, kosdaq=0.15, twse=4.0)
+
+# One entry per series. fx_sign: +1 when a positive number (net buying) supports the local currency (inflow), -1
+# when it weighs on it (residents buying abroad). src/key pick the raw field; conv converts it to USD mn.
+SERIES = [
+    dict(id="kr_foreign_kospi", name="Foreigners in KOSPI", country="Korea", ccy="KRW", src="kospi", key="foreign",
+         freq="daily", fx_sign=1, source="KRX via Naver Pay Securities (investor trend)",
+         url="https://m.stock.naver.com/domestic/index/KOSPI/investor",
+         why="Foreign net buying of Korean listed stocks: the equity leg of USDKRW. Weekly sums matter more than days; "
+             "foreigners often hedge part of it, so the FX effect is smaller than the gross."),
+    dict(id="kr_foreign_kosdaq", name="Foreigners in KOSDAQ", country="Korea", ccy="KRW", src="kosdaq", key="foreign",
+         freq="daily", fx_sign=1, source="KRX via Naver Pay Securities (investor trend)",
+         url="https://m.stock.naver.com/domestic/index/KOSDAQ/investor",
+         why="Smaller-cap, more retail-driven market; foreign flow here is noisier and smaller than KOSPI."),
+    dict(id="kr_retail_kospi", name="Korean retail in KOSPI", country="Korea", ccy="KRW", src="kospi", key="personal",
+         freq="daily", fx_sign=0, source="KRX via Naver Pay Securities (investor trend)",
+         url="https://m.stock.naver.com/domestic/index/KOSPI/investor",
+         why="Domestic individuals: usually the other side of foreign flow. Not an FX flow itself, but heavy retail "
+             "selling of local stocks often goes with buying US stocks (the SEIBro line this tab cannot reach)."),
+    dict(id="kr_inst_kospi", name="Korean institutions in KOSPI", country="Korea", ccy="KRW", src="kospi",
+         key="institutional", freq="daily", fx_sign=0,
+         source="KRX via Naver Pay Securities (investor trend)", url="https://m.stock.naver.com/domestic/index/KOSPI/investor",
+         why="Domestic institutions incl. NPS and funds: the rebalancing side; not an FX flow itself."),
+    dict(id="tw_foreign", name="Foreigners on the TWSE", country="Taiwan", ccy="TWD", src="twse", key="foreign",
+         freq="daily", fx_sign=1, source="TWSE (BFI82U, foreign investors incl. dealers)",
+         url="https://www.twse.com.tw/en/trading/foreign/bfi82u.html",
+         why="Foreign net buying of Taiwan stocks, dominated by TSMC and AI names: the main daily driver of USDTWD. "
+             "Lifer hedging and exporter conversion are not in it."),
+    dict(id="in_fpi_equity", name="FPI into Indian equity", country="India", ccy="INR", src="nsdl", key="equity",
+         freq="daily", fx_sign=1, source="NSDL daily trends in FPI investments (USD as NSDL converts)",
+         url="https://www.fpi.nsdl.co.in/web/Reports/Latest.aspx",
+         why="Foreign portfolio flow into Indian stocks incl. primary market (IPOs, blocks). NSDL dates are the "
+             "reporting day, one trading day after the trade."),
+    dict(id="in_fpi_debt", name="FPI into Indian debt", country="India", ccy="INR", src="nsdl", key="debt",
+         freq="daily", fx_sign=1, source="NSDL daily trends in FPI investments (General, VRR, FAR)",
+         url="https://www.fpi.nsdl.co.in/web/Reports/Latest.aspx",
+         why="Foreign flow into Indian bonds, mostly FAR (index-eligible G-secs): the index-inclusion channel. "
+             "Lumpy around index rebalances and coupon dates."),
+    dict(id="jp_nonres_equity", name="Foreigners in Japanese stocks", country="Japan", ccy="JPY", src="mof",
+         key="nonres_equity", freq="weekly", fx_sign=1,
+         source="MOF weekly international transactions in securities (designated major investors)",
+         url="https://www.mof.go.jp/english/policy/international_policy/reference/itn_transactions_in_securities/index.htm",
+         why="Non-residents' net purchases of Japanese equity and fund shares. Much of it is currency-hedged, so it "
+             "is weaker for JPY than the size suggests."),
+    dict(id="jp_nonres_bonds", name="Foreigners in Japanese long bonds", country="Japan", ccy="JPY", src="mof",
+         key="nonres_bonds", freq="weekly", fx_sign=1,
+         source="MOF weekly international transactions in securities (designated major investors)",
+         url="https://www.mof.go.jp/english/policy/international_policy/reference/itn_transactions_in_securities/index.htm",
+         why="Non-residents' net purchases of JGBs and other long-term Japanese debt; often FX-hedged basis trades."),
+    dict(id="jp_res_equity", name="Japanese buying foreign stocks", country="Japan", ccy="JPY", src="mof",
+         key="res_equity", freq="weekly", fx_sign=-1,
+         source="MOF weekly international transactions in securities (designated major investors)",
+         url="https://www.mof.go.jp/english/policy/international_policy/reference/itn_transactions_in_securities/index.htm",
+         why="Residents' net purchases of foreign equity and funds: NISA and investment trusts (toshin), mostly "
+             "unhedged, so a steady JPY outflow."),
+    dict(id="jp_res_bonds", name="Japanese buying foreign long bonds", country="Japan", ccy="JPY", src="mof",
+         key="res_bonds", freq="weekly", fx_sign=-1,
+         source="MOF weekly international transactions in securities (designated major investors)",
+         url="https://www.mof.go.jp/english/policy/international_policy/reference/itn_transactions_in_securities/index.htm",
+         why="Residents' net purchases of foreign long-term bonds: lifers, banks and pension funds. Hedge ratios vary "
+             "with the FX-hedge cost, so read with USDJPY carry."),
+]
+# Freshness (Codex P1, 16 Dec): each series is compared with the latest session its publisher should have printed
+# by now, not a blanket grace period. venue = exchange calendar (python-holidays financial calendars) plus the days
+# this job itself found closed; ready = SGT hour:minute after which that day's print is out.
+VENUE = dict(kospi=("XKRX", (16, 30)), kosdaq=("XKRX", (16, 30)), twse=("XTAI", (16, 30)), nsdl=("XNSE", (21, 0)))
+MOF_READY = (3, (9, 0))               # Thursday 09:00 SGT (08:50 JST + margin) for the week ending the Saturday before
+FX_SYM = dict(KRW="KRW=X", TWD="TWD=X", JPY="JPY=X", INR="INR=X")
+GAPS = [
+    "Korea residents' overseas stock and bond buying (SEIBro): since about Nov 2026 SEIBro blocks every non-Korean "
+    "IP address. The KSD API on data.go.kr answers from overseas but needs a service key. Not shown until then.",
+]
+
+
+# ---------------------------------------------------------------- carry and fetch
+def now_sgt():
+    return dt.datetime.now(SGT)
+
+
+def ready_passed(src, now):
+    hh, mm = VENUE[src][1]
+    return (now.hour, now.minute) >= (hh, mm)
+
+
+def is_session(src, d, closed):
+    cal = holidays.financial_holidays(VENUE[src][0], years=d.year)
+    return d.weekday() < 5 and d not in cal and d.isoformat() not in closed
+
+
+def expected_asof(src, now, closed):
+    """Latest date whose print should be out by now (SGT): a session day of the venue, today only after its ready
+    time. MOF: the Saturday ending the week published on the most recent Thursday at or before now."""
+    if src == "mof":
+        d = now.date()
+        while d.weekday() != MOF_READY[0] or (d == now.date() and (now.hour, now.minute) < MOF_READY[1]):
+            d -= dt.timedelta(days=1)
+        return d - dt.timedelta(days=(d.weekday() - 5) % 7)          # Saturday before that Thursday
+    d = now.date() if ready_passed(src, now) else now.date() - dt.timedelta(days=1)
+    while not is_session(src, d, closed):
+        d -= dt.timedelta(days=1)
+    return d
+
+
+def overdue(src, as_of, expected, closed):
+    """Sessions (weeks for MOF) the publisher should have printed after as_of, up to expected."""
+    a = dt.date.fromisoformat(as_of)
+    if expected <= a:
+        return 0
+    if src == "mof":
+        return (expected - a).days // 7
+    n, d = 0, a + dt.timedelta(days=1)
+    while d <= expected:
+        n += is_session(src, d, closed)
+        d += dt.timedelta(days=1)
+    return n
+
+
+def weekdays(a, b):
+    d = a
+    while d <= b:
+        if d.weekday() < 5:
+            yield d
+        d += dt.timedelta(days=1)
+
+
+def load_previous(path):
+    try:
+        if path:
+            return json.loads(pathlib.Path(path).read_text())
+        with urllib.request.urlopen(urllib.request.Request(PREV_URL, headers=S.UA), timeout=60) as r:
+            return json.loads(r.read())
+    except Exception as e:  # noqa: BLE001
+        print(f"no previous file ({type(e).__name__}: {e}); starting fresh", file=sys.stderr)
+        return {}
+
+
+def per_day(name, raw, done, today, fetch):
+    """Fill raw[date] for weekdays START..today: the last REFRESH_DAYS weekdays every run, then the newest missing
+    days first, up to CAP[name] requests. done holds dates already known to be non-trading days."""
+    # Codex P1 (16 Dec): today's session is read only after its publication cutoff. Before it, Naver/TWSE can hold
+    # intraday partial flows, which must not enter completed-day figures; a partial row carried by mistake is dropped.
+    if today == now_sgt().date() and not ready_passed(name, now_sgt()):
+        raw.pop(today.isoformat(), None)
+        today -= dt.timedelta(days=1)
+    days = list(weekdays(START, today))
+    recent = days[-REFRESH_DAYS:]
+    missing = [d for d in reversed(days[:-REFRESH_DAYS]) if d.isoformat() not in raw and d.isoformat() not in done]
+    todo = recent + missing[:max(0, CAP[name] - len(recent))]
+    n_ok, n_err = 0, 0
+    for d in todo:
+        try:
+            v = fetch(d)
+        except Exception as e:  # noqa: BLE001
+            n_err += 1
+            print(f"{name} {d}: {type(e).__name__}: {str(e)[:120]}", file=sys.stderr)
+            if n_err >= 8 and n_ok == 0:
+                raise RuntimeError(f"{name}: {n_err} failures in a row") from e
+            if "security page" in str(e):         # TWSE firewall: stop for this run, carry what we have
+                break
+            time.sleep(PAUSE[name] * 4)
+            continue
+        if v is None:
+            if d < today or ready_passed(name, now_sgt()):
+                done.add(d.isoformat())
+        else:
+            raw[d.isoformat()] = v
+            done.discard(d.isoformat())
+        n_ok += 1
+        time.sleep(PAUSE[name])
+    if n_ok == 0 and n_err:
+        raise RuntimeError(f"{name}: every request failed this run ({n_err})")
+    left = len(missing) - max(0, CAP[name] - len(recent))
+    return max(0, left)
+
+
+def nsdl_fill(raw, today, months_done):
+    """India: the archive returns a whole month per request, so backfill every missing month at once; refresh the
+    current and previous month and the Latest page every run."""
+    months = []
+    m = dt.date(START.year, START.month, 1)
+    while m <= today:
+        months.append(m)
+        m = dt.date(m.year + (m.month == 12), m.month % 12 + 1, 1)
+    for m in months:
+        key = m.strftime("%Y-%m")
+        recent = m >= dt.date(today.year, today.month, 1) - dt.timedelta(days=31)
+        if key in months_done and not recent:
+            continue
+        last = min(today, dt.date(m.year + (m.month == 12), m.month % 12 + 1, 1) - dt.timedelta(days=1))
+        got = S.nsdl_month(last)
+        raw.update(got)
+        if got and not recent:
+            months_done.add(key)
+        time.sleep(1.0)
+    raw.update(S.nsdl_latest())
+
+
+def fetch_all(prev, today):
+    raw = {k: dict(v) for k, v in (prev.get("raw") or {}).items()}
+    done = {k: set(v) for k, v in (prev.get("closed_days") or {}).items()}
+    nsdl_months = set(prev.get("nsdl_months") or [])
+    errors, backlog = {}, {}
+    for name, fn in (("kospi", lambda d: S.naver_day("KOSPI", d)), ("kosdaq", lambda d: S.naver_day("KOSDAQ", d)),
+                     ("twse", S.twse_day)):
+        r, c = raw.setdefault(name, {}), done.setdefault(name, set())
+        try:
+            backlog[name] = per_day(name, r, c, today, fn)
+        except Exception as e:  # noqa: BLE001
+            traceback.print_exc()
+            errors[name] = f"{type(e).__name__}: {str(e)[:160]}"
+    try:
+        nsdl_fill(raw.setdefault("nsdl", {}), today, nsdl_months)
+    except Exception as e:  # noqa: BLE001
+        traceback.print_exc()
+        errors["nsdl"] = f"{type(e).__name__}: {str(e)[:160]}"
+    try:
+        raw["mof"] = S.mof_weekly()
+    except Exception as e:  # noqa: BLE001
+        traceback.print_exc()
+        errors["mof"] = f"{type(e).__name__}: {str(e)[:160]}"
+    fx = {}
+    for ccy, sym in FX_SYM.items():
+        try:
+            fx[ccy] = S.yahoo_fx(sym)
+        except Exception as e:  # noqa: BLE001
+            traceback.print_exc()
+            errors[f"fx_{ccy}"] = f"{type(e).__name__}: {str(e)[:160]}"
+            fx[ccy] = (prev.get("fx") or {}).get(ccy) or {}
+    return raw, {k: sorted(v) for k, v in done.items()}, sorted(nsdl_months), fx, errors, backlog
+
+
+# ---------------------------------------------------------------- statistics
+FX_MAX_AGE = 5                         # calendar days between a flow date and the FX close used to convert it
+
+
+def fx_at(fx, day):
+    """Latest close on or before day, at most FX_MAX_AGE days older (Codex P1, 16 Dec: a failed FX feed must not
+    convert new flows at an old rate). None when no close is close enough: that flow is left unconverted, so the
+    series stops at the last convertible date and shows BEHIND. A one-day slip between Yahoo's UTC bar date and the
+    local session does not matter for a USD conversion."""
+    keys = fx.get("_keys")
+    if keys is None:
+        keys = fx["_keys"] = sorted(k for k in fx if not k.startswith("_"))
+    i = bisect.bisect_right(keys, day) - 1
+    if i < 0 or (dt.date.fromisoformat(day) - dt.date.fromisoformat(keys[i])).days > FX_MAX_AGE:
+        return None
+    return fx[keys[i]]
+
+
+def to_usd(spec, raw, fx):
+    """USD mn by date, sorted."""
+    rows = raw.get(spec["src"]) or {}
+    out = []
+    for d in sorted(rows):
+        v = rows[d].get(spec["key"]) if isinstance(rows[d], dict) else None
+        if v is None:
+            continue
+        if spec["src"] == "nsdl":
+            usd = v                                   # NSDL already gives USD mn
+        else:
+            rate = fx_at(fx.get(spec["ccy"]) or {}, d)
+            if not rate:
+                continue
+            if spec["src"] in ("kospi", "kosdaq", "mof"):
+                usd = v * 100.0 / rate                # 100m local units -> USD mn
+            else:
+                usd = v / rate / 1e6                  # TWD -> USD mn
+        out.append((d, round(usd, 2)))
+    return out
+
+
+def align(spec, rows, closed):
+    """Codex P1 (16 Dec): put each series on its publisher's session calendar from its first to its last row, with
+    None where a session is missing (a failed request, a failed FX conversion), so rolling windows never treat the
+    remaining rows as consecutive. NSDL comes in whole months and is left as is. Returns (rows, n_missing)."""
+    if not rows or spec["src"] == "nsdl":
+        return rows, 0
+    have = dict(rows)
+    a, b = dt.date.fromisoformat(rows[0][0]), dt.date.fromisoformat(rows[-1][0])
+    if spec["src"] == "mof":
+        # MOF prints no week ending in the first days of January: the next print covers two weeks (since 2005).
+        exp = [x.isoformat() for x in (a + dt.timedelta(days=7 * i) for i in range((b - a).days // 7 + 1))
+               if not (x.month == 1 and x.day <= 7)]
+    else:
+        exp = [d.isoformat() for d in weekdays(a, b) if is_session(spec["src"], d, closed)]
+    days = sorted(set(exp) | set(have))
+    out = [(d, have.get(d)) for d in days]
+    return out, sum(1 for _, v in out if v is None)
+
+
+def pct_rank(vals, x):
+    if not vals:
+        return None
+    below = sum(1 for v in vals if v < x)
+    equal = sum(1 for v in vals if v == x)
+    return round(100.0 * (below + 0.5 * equal) / len(vals), 1)
+
+
+def rolling(vals, n):
+    """Sum of the last n sessions; None when the window is short or holds a missing session."""
+    out = []
+    for i in range(len(vals)):
+        w = vals[i - n + 1:i + 1] if i >= n - 1 else None
+        out.append(round(sum(w), 2) if w is not None and None not in w else None)
+    return out
+
+
+def stats(spec, rows, fx, today):
+    if not rows:
+        return None
+    d = [r[0] for r in rows]
+    v = [r[1] for r in rows]
+    short, mid, long_ = (5, 20, 60) if spec["freq"] == "daily" else (1, 4, 13)
+    r_short, r_mid, r_long = rolling(v, short), rolling(v, mid), rolling(v, long_)
+    mids = [x for x in r_mid if x is not None]
+    longs = [x for x in r_long if x is not None]
+    last = d[-1]
+    y = int(last[:4])
+    # YTD only when the history reaches the year's first week (not during the first backfill runs).
+    def total(sel):
+        xs = [x for dd, x in rows if sel(dd)]
+        return None if None in xs else round(sum(xs), 1)
+    ytd = total(lambda dd: dd[:4] == str(y)) if d[0] <= f"{y}-01-10" else None
+    cut = f"{y - 1}{last[4:]}"
+    ytd_prev = total(lambda dd: dd[:4] == str(y - 1) and dd <= cut) if d[0] <= f"{y - 1}-01-15" else None
+    streak = 0
+    sign = (v[-1] > 0) - (v[-1] < 0)
+    for x in reversed(v):
+        if x is not None and sign and ((x > 0) - (x < 0)) == sign:
+            streak += 1
+        else:
+            break
+    fxc = None
+    f = fx.get(spec["ccy"]) or {}
+    if len(d) > mid and f:
+        a, b = fx_at(f, d[-mid - 1]), fx_at(f, last)
+        if a and b:
+            fxc = round((b / a - 1) * 100, 2)          # % change in local per USD: + = local currency weaker
+    n_hist = min(len(d), 260 if spec["freq"] == "daily" else 156)
+    return dict(
+        as_of=last, last=v[-1], sum_short=r_short[-1], sum_mid=r_mid[-1], sum_long=r_long[-1],
+        n_short=short, n_mid=mid, n_long=long_,
+        pct_mid=pct_rank(mids, r_mid[-1]) if r_mid[-1] is not None else None,
+        pct_long=pct_rank(longs, r_long[-1]) if r_long[-1] is not None else None,
+        pct_last=pct_rank([x for x in v if x is not None], v[-1]), hist_start=d[0], n_obs=sum(1 for x in v if x is not None), ytd=ytd, ytd_prev=ytd_prev,
+        streak=streak * sign, fx_chg_mid=fxc,
+        hist=dict(d=d[-n_hist:], v=v[-n_hist:], mid=r_mid[-n_hist:]),
+    )
+
+
+def fmt_usd(x):
+    if x is None:
+        return "n/a"
+    return f"{x / 1000:+.2f}bn" if abs(x) >= 1000 else f"{x:+.0f}m"
+
+
+def ordinal(p):
+    if p is None:
+        return "n/a"
+    n = int(round(p))
+    return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
+
+
+def read(spec, st):
+    unit = "days" if spec["freq"] == "daily" else "weeks"
+    s = (f"{fmt_usd(st['sum_mid'])} over {st['n_mid']} {unit} ({ordinal(st['pct_mid'])} pct since "
+         f"{st['hist_start'][:7]}), {fmt_usd(st['sum_long'])} over {st['n_long']} ({ordinal(st['pct_long'])} pct); "
+         f"latest {fmt_usd(st['last'])}")
+    if st["streak"] and abs(st["streak"]) >= 3:
+        s += f", {abs(st['streak'])} {unit} of {'buying' if st['streak'] > 0 else 'selling'} in a row"
+    if st["ytd"] is not None:
+        s += f"; YTD {fmt_usd(st['ytd'])}" + (f" vs {fmt_usd(st['ytd_prev'])} same point last year" if st["ytd_prev"] is not None else "")
+    if st["fx_chg_mid"] is not None and spec["fx_sign"]:
+        c = st["fx_chg_mid"]
+        s += f". {spec['ccy']} {'weakened' if c > 0 else 'strengthened'} {abs(c):.1f}% vs USD over the same {st['n_mid']} {unit}"
+        flow = st["sum_mid"] or 0
+        supportive = flow * spec["fx_sign"] > 0
+        agree = supportive == (c < 0)
+        s += " (flow and currency agree)" if agree else " (currency moved against the flow)"
+    return s
+
+
+def build(prev, today=None):
+    now = dt.datetime.now(dt.timezone.utc)
+    today = today or now.astimezone(SGT).date()
+    raw, closed, months, fx, errors, backlog = fetch_all(prev, today)
+    panels = []
+    for spec in SERIES:
+        meta = {k: spec[k] for k in ("id", "name", "country", "ccy", "freq", "fx_sign", "source", "url", "why")}
+        err = "; ".join(e for e in (errors.get(spec["src"]), None if spec["src"] == "nsdl" else
+                                      errors.get(f"fx_{spec['ccy']}")) if e) or None
+        rows, n_miss = align(spec, to_usd(spec, raw, fx), set(closed.get(spec["src"], [])))
+        if n_miss:
+            gap = f"{n_miss} session{'s' if n_miss > 1 else ''} missing in history; sums, percentiles and YTD over them are withheld"
+            err = f"{err}; {gap}" if err else gap
+        st = stats(spec, rows, fx, today)
+        if not st:
+            panels.append(dict(meta, error=err or "no data yet"))
+            continue
+        exp = expected_asof(spec["src"], now.astimezone(SGT), set(closed.get(spec["src"], [])))
+        late = overdue(spec["src"], st["as_of"], exp, set(closed.get(spec["src"], [])))
+        unit = "week" if spec["freq"] == "weekly" else "session"
+        panels.append(dict(meta, **st, expected=exp.isoformat(), overdue=late,
+                           state="current" if not late else f"BEHIND by {late} {unit}{'s' if late > 1 else ''} (expected {exp.isoformat()})",
+                           read=read(spec, st), warning=err, backlog=backlog.get(spec["src"]) or 0,
+                           missing=n_miss))
+    fx_small = {c: {k: v for k, v in f.items() if not k.startswith("_")} for c, f in fx.items()}
+    doc = dict(built_at=now.isoformat(timespec="seconds"), today_sgt=today.isoformat(), series=panels,
+               errors=sorted(errors), error_text=errors, gaps=GAPS, backlog=backlog)
+    state = dict(built_at=doc["built_at"], raw=raw, closed_days=closed, nsdl_months=months, fx=fx_small)
+    lines = [f"ASIA FLOWS {now:%Y-%m-%dT%H:%MZ} (built {today.isoformat()} SGT) | USD mn | id | name | as of | state | "
+             "read. Descriptive only, no tested edge. Positive = net buying."]
+    for p in panels:
+        head = f"{p['id']} | {p['name']} | as of {p.get('as_of', 'n/a')} | "
+        warn = f" | WARNING this run: {p['warning']}" if p.get("warning") else ""
+        lines.append(head + (f"UNAVAILABLE ({p['error']})" if p.get("error") else f"{p['state']} | {p['read']}{warn}"))
+    lines += [f"GAP: {g}" for g in GAPS]
+    return doc, state, "\n".join(lines) + "\n"
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default="out")
+    ap.add_argument("--previous", default=None, help="path of a previous asiaflows_state.json (default: the published one)")
+    a = ap.parse_args()
+    out = pathlib.Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    doc, state, txt = build(load_previous(a.previous))
+    (out / "asiaflows.json").write_text(json.dumps(doc, separators=(",", ":")) + "\n")
+    (out / "asiaflows_state.json").write_text(json.dumps(state, separators=(",", ":")) + "\n")
+    (out / "asiaflows_summary.txt").write_text(txt)
+    print(txt)
+    ok = [p for p in doc["series"] if not p.get("error")]
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

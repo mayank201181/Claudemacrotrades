@@ -32,9 +32,9 @@ API = f"https://api.github.com/repos/{REPO}"
 SGT = ZoneInfo("Asia/Singapore")
 WORKFLOW = dict(technicals="technicals.yml", hybrid="hybrid.yml", vol="vol.yml", drivers="drivers.yml",
                 countries="countries.yml", cftc="cftc.yml", trend="trendlabels.yml", history="history.yml",
-                alt="alt.yml", flows="flows.yml")
+                alt="alt.yml", flows="flows.yml", asiaflows="asiaflows.yml")
 TAB = dict(technicals="Technicals", hybrid="Hybrid", vol="Vol", drivers="Drivers", countries="Countries",
-           cftc="CFTC", trend="Trend", history="History", alt="Alt data", flows="Flows")
+           cftc="CFTC", trend="Trend", history="History", alt="Alt data", flows="Flows", asiaflows="Asia flows")
 # The 06:07 SGT push starts the jobs after the 17:00 New York close; give them until 07:15 SGT before the new
 # session counts as due. Before that the previous session is the bar.
 DUE_SGT = (7, 15)
@@ -194,6 +194,20 @@ def alt_tab(doc, now):
                 as_of=built.astimezone(SGT).date().isoformat(), expected=None, generated_utc=doc["built_at"],
                 stale=late[:20], repair="alt.yml" if behind else None,
                 note="each series has its own publisher lag; a series past it is listed, the job re-runs after 30 h")
+
+
+def asiaflows_tab(doc, now):
+    """Asia flows: the job decides each series' lateness against its publisher's calendar (overdue sessions). The
+    tab is behind when the job has not run for 12 h (it runs four times a day) or every series failed."""
+    built = datetime.fromisoformat(doc["built_at"].replace("Z", "+00:00"))
+    late = [f'{p["id"]} unavailable' if p.get("error") else f'{p["id"]} {p["as_of"]}'
+            for p in doc.get("series", []) if p.get("error") or p.get("overdue")]
+    series = doc.get("series", [])
+    behind = now - built > timedelta(hours=12) or (series and all(p.get("error") for p in series))
+    return dict(tab=TAB["asiaflows"], branch="asiaflows", status="fail" if behind else ("warn" if late else "ok"),
+                as_of=built.astimezone(SGT).date().isoformat(), expected=None, generated_utc=doc["built_at"],
+                stale=late[:20], repair=WORKFLOW["asiaflows"] if behind else None,
+                note="each series is checked against the latest print its publisher should have made (venue holidays included)")
 
 
 def trend_tab(doc, expected):
@@ -409,7 +423,8 @@ def check(now, token=None, previous=None, do_repair=False, work=None):
                                  error=f"{type(e).__name__}: {str(e)[:200]}", repair=None))
     for branch, name, fn in (("cftc", "cftc.json", lambda d: cftc_tab(d, now)),
                              ("trend", "labels.json", lambda d: trend_tab(d, expected)),
-                             ("alt", "alt.json", lambda d: alt_tab(d, now))):
+                             ("alt", "alt.json", lambda d: alt_tab(d, now)),
+                             ("asiaflows", "asiaflows.json", lambda d: asiaflows_tab(d, now))):
         try:
             tabs.append(fn(get(f"{RAW}/{branch}-data/{name}")))
         except Exception as e:  # noqa: BLE001

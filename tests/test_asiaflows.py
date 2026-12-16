@@ -1,0 +1,140 @@
+"""Parsers and statistics of the Asia flows tab (asiaflows/). Offline: fixtures are trimmed copies of the
+publishers' own layouts as read on 16 Dec 2026."""
+import datetime as dt
+
+from asiaflows import build as B
+from asiaflows import sources as S
+
+
+def test_num():
+    assert S.num("1,234.5") == 1234.5
+    assert S.num("(110.97)") == -110.97
+    assert S.num("+16,974") == 16974
+    assert S.num("-") is None
+
+
+def test_twse_foreign_includes_dealers():
+    j = {"stat": "OK", "data": [
+        ["Securities Investment Trust Companies", "1", "2", "-1,000"],
+        ["Foreign Investors include Mainland Area Investors(Foreign Dealers excluded)", "9", "8", "55,664,051"],
+        ["Foreign Dealers", "0", "0", "100"], ["Total", "0", "0", "0"]]}
+    v = S.parse_twse(j)
+    assert v["foreign"] == 55664151 and v["trusts"] == -1000
+    assert S.parse_twse({"stat": "很抱歉，沒有符合條件的資料!"}) is None
+
+
+NSDL = """<td>01-Dec-2026</td><td>Equity</td><td>Stock Exchange</td><td>79313.60</td><td>69439.69</td><td>9873.91</td>
+<td>1066.64</td><td>Rs.92.5699</td><td>Primary market &amp; others</td><td>283.46</td><td>11.28</td><td>272.18</td><td>29.40</td>
+<td>Sub-total</td><td>79597.06</td><td>69450.97</td><td>10146.09</td><td>1096.04</td>
+<td>Debt-General Limit</td><td>Sub-total</td><td>78.06</td><td>230.85</td><td>(152.79)</td><td>(16.51)</td>
+<td>Debt-FAR</td><td>Sub-total</td><td>541.22</td><td>5427.29</td><td>(4886.07)</td><td>(527.82)</td>
+<td>Hybrid</td><td>Sub-total</td><td>27.46</td><td>142.56</td><td>(115.10)</td><td>(12.43)</td>
+<td>Total</td><td>80417.36</td><td>75362.71</td><td>5054.65</td><td>546.03</td>
+<td>Total for December</td><td>Equity</td><td>Sub-total</td><td>1</td><td>1</td><td>999999</td><td>99999</td>
+<td>Total</td><td>1</td><td>1</td><td>1</td><td>99999</td>
+<td>01-Dec-2026</td><td>Index Futures</td><td>9025.00</td>"""
+
+
+def test_nsdl_parse_skips_month_total():
+    r = S.parse_nsdl(NSDL)
+    assert list(r) == ["2026-12-01"]
+    v = r["2026-12-01"]
+    assert v["equity"] == 1096.04 and round(v["debt"], 2) == -544.33 and v["total"] == 546.03
+
+
+MOF = ("period,a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,t,u,v\n"
+       '2025．12．28〜1．3,"1,000 ",900 ,100 ,0,0,-50 ,0,0,0,0,0,0,0,"-2,608 ",0,0,"19,403 ",0,0,0,0,0\n'
+       '2026．11．29〜12．5,"44,776 ","37,950 ","6,826 ","105,171 ","113,067 ","-7,896 ",0,0,0,0,0,0,0,"-2,608 ",0,0,"19,403 ",0,0,0,0,0\n')
+
+
+def test_mof_parse_and_year_cross():
+    r = S.parse_mof(MOF)
+    assert sorted(r) == ["2026-01-03", "2026-12-05"]
+    assert r["2026-12-05"] == dict(res_equity=6826, res_bonds=-7896, nonres_equity=-2608, nonres_bonds=19403)
+
+
+def test_usd_conversion_and_stats():
+    fx = {"KRW": {f"2026-01-{d:02d}": 1400.0 for d in range(1, 31)}, "TWD": {"2026-01-01": 32.0}}
+    raw = {"kospi": {f"2026-01-{d:02d}": {"foreign": 100.0} for d in range(2, 31)},
+           "twse": {"2026-01-02": {"foreign": 3.2e9}}}
+    spec = next(s for s in B.SERIES if s["id"] == "kr_foreign_kospi")
+    rows = B.to_usd(spec, raw, fx)
+    assert rows[0][1] == round(100 * 100 / 1400, 2)            # 100 x 100m KRW at 1400 = USD 7.14m
+    tw = B.to_usd(next(s for s in B.SERIES if s["id"] == "tw_foreign"), raw, fx)
+    assert tw == [("2026-01-02", 100.0)]                         # TWD 3.2bn at 32 = USD 100m
+    st = B.stats(spec, rows, fx, dt.date(2026, 1, 31))
+    assert st["streak"] == len(rows) and st["sum_mid"] == round(20 * rows[0][1], 2)
+
+
+def test_expected_print_and_overdue():
+    at = lambda *a: dt.datetime(*a, tzinfo=B.SGT)  # noqa: E731
+    wed_eve, wed_noon = at(2026, 12, 16, 20, 0), at(2026, 12, 16, 12, 0)
+    assert B.expected_asof("kospi", wed_eve, set()) == dt.date(2026, 12, 16)
+    assert B.expected_asof("kospi", wed_noon, set()) == dt.date(2026, 12, 15)
+    # Codex P1: Monday's data on Wednesday evening is two sessions behind, no grace period.
+    assert B.overdue("kospi", "2026-12-14", dt.date(2026, 12, 16), set()) == 2
+    assert B.overdue("kospi", "2026-12-16", dt.date(2026, 12, 16), set()) == 0
+    # A venue holiday is not expected (Christmas, Friday 25 Dec 2026), nor a day the job found closed.
+    assert B.expected_asof("kospi", at(2026, 12, 25, 20, 0), set()) == dt.date(2026, 12, 24)
+    assert B.expected_asof("twse", wed_eve, {"2026-12-16"}) == dt.date(2026, 12, 15)
+    # MOF: published Thursday for the week ending the Saturday before.
+    assert B.expected_asof("mof", wed_eve, set()) == dt.date(2026, 12, 5)
+    assert B.expected_asof("mof", at(2026, 12, 17, 10, 0), set()) == dt.date(2026, 12, 12)
+    assert B.overdue("mof", "2026-12-05", dt.date(2026, 12, 12), set()) == 1
+
+
+def test_stale_fx_does_not_convert_new_flows():
+    # Codex P1: FX ending a month earlier must not convert a new flow; the series stops at the last convertible day.
+    fx = {"KRW": {"2026-11-16": 1400.0}}
+    raw = {"kospi": {"2026-11-17": {"foreign": 100.0}, "2026-12-16": {"foreign": 100.0}}}
+    spec = next(s for s in B.SERIES if s["id"] == "kr_foreign_kospi")
+    assert [d for d, _ in B.to_usd(spec, raw, fx)] == ["2026-11-17"]
+
+
+def test_fx_uses_completed_ny_close_only():
+    """Codex P1 16 Dec: only completed 17:00 New York closes convert flows; the unfinished session is left out."""
+    import datetime as dt
+    from asiaflows.sources import completed_fx, NY
+
+    def ts(y, m, d, h):
+        return int(dt.datetime(y, m, d, h, tzinfo=NY).timestamp())
+
+    daily = {"meta": {"exchangeTimezoneName": "Europe/London"},
+             "timestamp": [int(dt.datetime(2026, 12, d, tzinfo=dt.timezone.utc).timestamp()) for d in (14, 15, 16)],
+             "indicators": {"quote": [{"open": [1300.0, 1310.0, 1320.0]}]}}
+    hourly = {"timestamp": [ts(2026, 12, 15, 15), ts(2026, 12, 15, 16), ts(2026, 12, 16, 16)],
+              "indicators": {"quote": [{"close": [1333.0, 1335.0, 1399.0]}]}}
+    now = dt.datetime(2026, 12, 16, 12, 30, tzinfo=NY)          # 16 Dec session not finished
+    fx = completed_fx(daily, hourly, now)
+    assert fx["2026-12-15"] == 1335.0                           # the 16:00-17:00 NY bar close
+    assert "2026-12-16" not in fx                               # live quote never used
+    assert fx["2026-12-14"] == 1310.0                           # before the hourly history: next-day open proxy
+
+
+def test_today_skipped_before_cutoff(monkeypatch):
+    """Codex P1 16 Dec: an intraday partial session is never stored before the venue's publication cutoff."""
+    import datetime as dt
+    from asiaflows import build as B
+
+    morning = dt.datetime(2026, 12, 16, 9, 50, tzinfo=B.SGT)
+    monkeypatch.setattr(B, "now_sgt", lambda: morning)
+    monkeypatch.setattr(B, "START", dt.date(2026, 12, 14))
+    monkeypatch.setattr(B.time, "sleep", lambda s: None)
+    seen = []
+    raw = {"2026-12-16": {"foreign": 9.0}}
+    B.per_day("kospi", raw, set(), morning.date(), lambda d: seen.append(d) or {"foreign": 1.0})
+    assert dt.date(2026, 12, 16) not in seen and "2026-12-16" not in raw
+    assert raw["2026-12-15"] == {"foreign": 1.0}
+
+
+def test_missing_session_withholds_windows():
+    """Codex P1 16 Dec: a hole in the history is a missing session, not a shorter window."""
+    from asiaflows import build as B
+    spec = dict(src="kospi", freq="daily", ccy="KRW", fx_sign=1)
+    days = ["2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11", "2026-12-15", "2026-12-16"]
+    rows, miss = B.align(spec, [(d, 1.0) for d in days], set())           # 14 Dec absent
+    assert miss == 1 and ("2026-12-14", None) in rows
+    st = B.stats(spec, rows, {}, None)
+    assert st["sum_short"] is None and st["streak"] == 2 and st["n_obs"] == 7
+    rows, miss = B.align(spec, [(d, 1.0) for d in days], {"2026-12-14"})  # a known closed day is not a hole
+    assert miss == 0 and B.stats(spec, rows, {}, None)["sum_short"] == 5.0
