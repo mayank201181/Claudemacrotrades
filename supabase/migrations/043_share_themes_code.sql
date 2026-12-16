@@ -7,8 +7,10 @@
 --   update dash.config set value = to_jsonb(replace(gen_random_uuid()::text, '-', '')) where key = 'share_th_key';
 -- Rows live in dash.trade_access (id = md5('th:' || device token), name tagged " · Themes").
 -- Reads: the page sends p_k = '<key>.<device>' to the existing Themes read functions (dash_share_index,
--- dash_share_digest), which all check dash.share_ok(). share_ok now also accepts that pair when the device is
--- approved. The open key-only Themes link (share_themes_key) works exactly as before. Additive only.
+-- dash_share_digest), which check dash.share_ok(). share_ok now also accepts that pair when the device is approved.
+-- The Grok feed reads (dash_share_feed_index, dash_share_feed, 024) move to dash.share_key_ok(), the old key-only
+-- check, so a Themes-code visitor cannot read the Grok archive. The open key-only Themes link (share_themes_key)
+-- and the Grok link work exactly as before.
 begin;
 
 insert into dash.config (key, value)
@@ -19,6 +21,29 @@ create or replace function dash.th_key_ok(p_k text) returns boolean
 language sql stable security definer set search_path = dash, public as $$
   select coalesce(length(p_k) >= 24 and p_k = (select value #>> '{}' from dash.config where key = 'share_th_key'), false);
 $$;
+
+-- The old key-only check, kept for the Grok feed reads.
+create or replace function dash.share_key_ok(p_k text) returns boolean
+language sql stable security definer set search_path = dash, public as $$
+  select coalesce(length(p_k) >= 24 and p_k = (select value #>> '{}' from dash.config where key = 'share_themes_key'), false);
+$$;
+
+create or replace function public.dash_share_feed_index(p_k text, p_family text) returns jsonb
+language plpgsql stable security definer set search_path = dash, public as $$
+begin
+  if not dash.share_key_ok(p_k) or p_family is distinct from 'grok' then raise exception 'not authorised'; end if;
+  return (select coalesce(jsonb_agg(jsonb_build_object('d', d, 'sources', sources) order by d desc), '[]')
+          from (select d, jsonb_agg(distinct source) sources from dash.feeds where family = 'grok' group by d) x);
+end $$;
+
+create or replace function public.dash_share_feed(p_k text, p_family text, p_d date) returns jsonb
+language plpgsql stable security definer set search_path = dash, public as $$
+begin
+  if not dash.share_key_ok(p_k) or p_family is distinct from 'grok' then raise exception 'not authorised'; end if;
+  return (select coalesce(jsonb_agg(jsonb_build_object('family', f.family, 'source', f.source, 'd', f.d, 'subject', f.subject,
+            'sent_at', f.sent_at, 'intro', f.intro, 'sections', f.sections) order by f.source, f.sent_at), '[]')
+          from dash.feeds f where f.family = 'grok' and f.d = p_d);
+end $$;
 
 create or replace function dash.share_ok(p_k text) returns boolean
 language sql stable security definer set search_path = dash, public as $$
@@ -70,6 +95,9 @@ end $$;
 
 revoke all on function dash.th_key_ok(text) from public, anon, authenticated;
 revoke all on function dash.share_ok(text) from public, anon, authenticated;
+revoke all on function dash.share_key_ok(text) from public, anon, authenticated;
+grant execute on function public.dash_share_feed_index(text, text) to anon, authenticated;
+grant execute on function public.dash_share_feed(text, text, date) to anon, authenticated;
 grant execute on function public.dash_th_access(text, text, text) to anon, authenticated;
 grant execute on function public.dash_th_unlock(text, text, text) to anon, authenticated;
 
