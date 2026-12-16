@@ -9,22 +9,35 @@
    MacroDeskSeasonality.render(el, deps). */
 (() => {
   const BASE = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/seasonality-data/';
-  const cache = {}; let gen = 0;
+  let gen = 0, stop = () => {};
   const st = { view: 'briefing', group: 'FX', h: 5, lb: 3, hit: 100, med: 0.2, next: 10, metric: 'med', clb: 3,
     period: 'mw', month: null, week: null, path: 42, dist: 0.2, sid: '', dh: 5, sort: null };
   const VIEWS = [['briefing', 'Briefing'], ['upcoming', 'Upcoming'], ['multi', 'Multi-table'], ['align', 'Alignment'],
     ['analogs', 'Analogs'], ['deep', 'Deep dive']];
   const MON = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
 
-  const get = (name) => {
-    if (!cache[name]) {
-      const bust = Math.floor(Date.now() / 600000);
-      cache[name] = fetch(BASE + name + '?t=' + bust, { credentials: 'omit', cache: 'no-cache' })
-        .then((r) => { if (!r.ok) throw new Error(name + ' HTTP ' + r.status); return r.json(); })
-        .catch((e) => { delete cache[name]; throw e; });
-    }
-    return cache[name];
-  };
+  // Keep the cache local to one edition. Never date a later file with an old header.
+  function edition() {
+    const cache = new Map();
+    const build = Date.now();
+    return (name, meta) => {
+      if (!cache.has(name)) {
+        const hash = meta?.sha256?.[name];
+        const req = fetch(BASE + name + '?t=' + (hash || build), { credentials: 'omit', cache: 'no-cache' })
+          .then(async r => {
+            if (!r.ok) throw new Error(name + ' HTTP ' + r.status);
+            if (!meta?.sha256) return r.json(); // transition from editions before file hashes
+            const bytes = await r.arrayBuffer();
+            const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+            if (Array.from(digest, b => b.toString(16).padStart(2, '0')).join('') !== hash)
+              throw new Error('Seasonality edition changed. Refresh to reload all views.');
+            return JSON.parse(new TextDecoder().decode(bytes));
+          }).catch(e => { cache.delete(name); throw e; });
+        cache.set(name, req);
+      }
+      return cache.get(name);
+    };
+  }
   const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
 
   // ---- numbers -------------------------------------------------------------------------------------------
@@ -50,7 +63,7 @@
   const C = (n, k) => { let r = 1; for (let i = 1; i <= k; i++) r = (r * (n - k + i)) / i; return r; };
   // Chance a fair coin gives a hit rate >= k/n in either direction.
   function luck(k, n) {
-    if (!n) return 1;
+    if (!n || 2 * k <= n) return 1; // ties or a flat median cannot imply an extreme sign count
     const kk = Math.max(k, n - k); let p = 0;
     for (let i = kk; i <= n; i++) p += C(n, i);
     p /= 2 ** n;
@@ -65,7 +78,11 @@
   const hitCell = (x, strong) => (x ? `<b${strong ? '' : ' class="muted"'}>${Math.round(x.rate * 100)}%</b> <span class="small muted">${x.hit}/${x.n}</span> ${arrow(x.sign)}` : '<span class="muted">—</span>');
   // Rows whose own last close is older than the latest History close: say so on the row (AGENTS.md timeliness).
   const behindDays = (s, meta) => Math.round((Date.parse(meta.asof) - Date.parse(s.last)) / 86400000);
-  const behind = (s, meta, esc) => (s.last < meta.asof ? ` <span class="pill missed" title="this instrument's own last close">stale by ${behindDays(s, meta)}d · last ${esc(s.last)}</span>` : '');
+  const behind = (s, meta, esc) => {
+    const stamp = s.last < meta.asof ? `<span class="pill missed">${behindDays(s, meta)}d behind · last ${esc(s.last)}</span>`
+      : `<span class="small muted">${esc(s.last)}</span>`;
+    return ' ' + stamp + (s.status === 'mismatch' ? ' <span class="pill missed">source mismatch</span>' : '');
+  };
   const tone = (v) => (v > 0 ? 'pos' : v < 0 ? 'neg' : '');
 
   // ---- shared -----------------------------------------------------------------------------------------------
@@ -77,6 +94,8 @@
     .ss .ss-bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;margin:4px 0 8px}
     .ss .ss-f{display:flex;flex-direction:column;gap:3px;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
     .ss .ss-f .seg button{font-size:12px;text-transform:none;letter-spacing:0}
+    .ss .ss-f{max-width:100%}
+    .ss .ss-f .seg{display:flex;flex-wrap:wrap}
     .ss table.grid td.num,.ss table.grid th.num{text-align:right;white-space:nowrap}
     .ss .ss-id{cursor:pointer;color:var(--accent);font-weight:600;text-decoration:underline dotted}
     .ss .ss-heat td{font-size:11.5px;text-align:right;white-space:nowrap;padding:2px 5px}
@@ -88,23 +107,28 @@
     .ss select,.ss input{font:inherit;font-size:13px;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)}
   </style>`;
 
+  // Same global FX calendar as scripts/freshness.py. Give the NY 17:00 close three hours.
+  const session = d => d.getUTCDay() % 6 && !['01-01', '12-25'].includes(d.toISOString().slice(5, 10));
+  function dueClose(now) {
+    const ny = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York',
+      year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', hourCycle: 'h23' })
+      .formatToParts(now).map(({ type, value }) => [type, Number(value)]));
+    const due = new Date(Date.UTC(ny.year, ny.month - 1, ny.day - Number(ny.hour < 20)));
+    while (!session(due)) due.setUTCDate(due.getUTCDate() - 1);
+    return due;
+  }
   function head(meta, esc) {
     const built = new Date(meta.generated).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Singapore' });
-    // Due = the latest completed New York 17:00 close, with three hours for History and this build (desk health
-    // treats a tab as due from 07:15 SGT). Weekends roll back to Friday; market holidays are not modelled, so a
-    // holiday shows as one session behind, never the other way round.
-    const ny = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/New_York' }));
-    const due = new Date(Date.UTC(ny.getFullYear(), ny.getMonth(), ny.getDate()));
-    if (ny.getHours() < 20) due.setUTCDate(due.getUTCDate() - 1);
-    while (due.getUTCDay() % 6 === 0) due.setUTCDate(due.getUTCDate() - 1);
+    const due = dueClose(new Date());
     const dueIso = due.toISOString().slice(0, 10);
-    let missed = 0; for (const d = new Date(meta.asof + 'T00:00:00Z'); d < due;) { d.setUTCDate(d.getUTCDate() + 1); if (d.getUTCDay() % 6) missed++; }
+    let missed = 0; for (const d = new Date(meta.asof + 'T00:00:00Z'); d < due;) { d.setUTCDate(d.getUTCDate() + 1); if (session(d)) missed++; }
     const late = meta.asof < dueIso;
     const stale = meta.series.filter((s) => s.last < meta.asof).length;
     const cov = meta.coverage || {};
     return `<div class="toolbar" style="margin:0 0 4px"><span class="small">Closes through <b>${esc(meta.asof)}</b> (History database, FX at the 17:00 New York close) · built ${esc(built)} SGT ·
-      ${meta.series.length} instruments with 3+ years${cov.short ? ` · <details style="display:inline"><summary style="display:inline;cursor:pointer">${cov.short} with under 3 years left out</summary><span class="small muted">${(meta.short || []).map(([id, first]) => `${esc(id)} (from ${esc(first)})`).join(', ')}</span></details>` : ''}${cov.error ? ` · ${cov.error} failed` : ''}${stale ? ` · ${stale} behind the latest close` : ''}</span>
-      ${late ? `<span class="pill missed">STALE by ${missed} session${missed > 1 ? 's' : ''}: last close ${esc(meta.asof)}, due ${esc(dueIso)}</span>` : ''}</div>`;
+      ${meta.series.length} instruments with 3+ years${cov.short ? ` · <details style="display:inline"><summary style="display:inline;cursor:pointer">${cov.short} below the 3Y + 7d / 500-row minimum</summary><span class="small muted">${(meta.short || []).map(([id, first]) => `${esc(id)} (from ${esc(first)})`).join(', ')}</span></details>` : ''}${cov.error ? ` · ${cov.error} failed` : ''}${stale ? ` · ${stale} behind the latest close` : ''}</span>
+      ${late ? `<span class="pill missed">STALE by ${missed} session${missed > 1 ? 's' : ''}: last close ${esc(meta.asof)}, due ${esc(dueIso)}</span>` : ''}
+      <button class="ghost small" data-ss-refresh>Refresh</button></div>`;
   }
 
   // ---- Briefing + Upcoming -------------------------------------------------------------------------------------
@@ -112,13 +136,13 @@
   function rowStats(r, k, hi, lb) { return stats(r[k][hi].slice(0, lb)); }
   function passes(s, x, lb) { return x && x.n >= lb && x.sign && x.rate * 100 >= st.hit - 1e-9 && Math.abs(x.med) >= thr(s, st.med); }
   function btCell(meta, bt, sid) {
-    const f = bt && bt[sid]; if (!f) return '<span class="muted">…</span>';
+    const f = bt && bt[sid]; if (!f) return bt === null ? '<span class="muted">…</span>' : 'Unavailable';
     const L = meta.lookbacks.indexOf(st.lb), H = hIdx(meta, st.h), K = meta.hits.indexOf(st.hit), M = meta.meds.indexOf(st.med);
     const at = (((L * meta.horizons.length + H) * meta.hits.length + K) * meta.meds.length + M) * 3;
     const [won, done, pend] = f.slice(at, at + 3);
     if (!done && !pend) return '<span class="muted">no fires</span>';
     const r = done ? won / done : null;
-    return `<b class="${r == null ? '' : r > 0.5 ? 'pos' : r < 0.5 ? 'neg' : ''}">${done ? won + '/' + done : '0/0'}</b>${pend ? ` <span class="small muted">${pend} live</span>` : ''}`;
+    return `<b class="${r == null ? '' : r > 0.5 ? 'pos' : r < 0.5 ? 'neg' : ''}">${done ? won + '/' + done : '0/0'}</b>${pend ? ` <span class="small muted">${pend} pending at last</span>` : ''}`;
   }
   function luckFooter(meta, ups, k, hi, n) {
     let exp = 0, tested = 0;
@@ -149,7 +173,7 @@
     const exit = addWeekdays(meta.entries[0], st.h);
     el.innerHTML = filterBar(meta) + `
       <div class="ss-lead"><b>${rows.length}</b> signals for entry at the ${esc(meta.asof)} close, ${st.h} sessions out (exit ≈ ${esc(exit)}).
-      A coin flip would hand you about <b>${L.exp.toFixed(0)}</b> of the ${L.tested} instruments tested at this filter. ${rows.length <= L.exp * 1.5 ? '<b>That is no better than luck: treat the list as noise unless 10Y/20Y agree and the 1-year walk-forward is positive.</b>' : 'More than luck alone, but rank by Agree and the walk-forward, not by the 3Y hit.'}</div>
+      Fair signs alone imply about <b>${L.exp.toFixed(0)}</b> of ${L.tested} eligible instruments at the hit cutoff, before applying the median filter. Shared exposures and overlapping years limit inference.</div>
       <div class="tablewrap"><table class="grid"><thead><tr><th>#</th><th>Instrument</th>
       <th class="num" title="lookbacks (3/5/10/20Y) that point the same way at the min hit rate">Agree</th>
       ${meta.lookbacks.map((l) => `<th class="num">${l}Y hit</th>`).join('')}
@@ -178,8 +202,8 @@
     rows.sort((a, b) => Math.abs(b.x.med) / b.s.scale * (b.s.unit === 'bp' ? 0.1 : 1) - Math.abs(a.x.med) / a.s.scale * (a.s.unit === 'bp' ? 0.1 : 1));
     const L = luckFooter(meta, ups, K, hi);
     el.innerHTML = filterBar(meta, seg('next', [[5, '5D'], [10, '10D']], st.next, 'Entries over')) + `
-      <div class="ss-lead"><b>${rows.length}</b> instruments have a window opening in the next ${st.next} weekdays. Best window per instrument out of ${K} entry days, so luck is worse than in the Briefing:
-      about <b>${L.exp.toFixed(0)}</b> of ${L.tested} instrument-days pass by chance (rows here overlap days, so compare with care).</div>
+      <div class="ss-lead"><b>${rows.length}</b> instruments have a window from this close through the next ${st.next} weekdays. Largest absolute median of ${K} entry dates per instrument.
+      Fair signs alone imply about <b>${L.exp.toFixed(0)}</b> of ${L.tested} instrument-days before the median filter and selection of a single date per instrument.</div>
       <div class="tablewrap"><table class="grid"><thead><tr><th>Instrument</th><th>Entry (close)</th><th>Exit ≈</th><th class="num">Hit</th><th class="num">Average</th><th class="num">Median</th><th class="num">Years</th><th class="num">Luck</th></tr></thead><tbody>
       ${rows.map((o) => `<tr><td><span class="ss-id" data-sid="${esc(o.s.id)}">${esc(o.s.id)}</span> <span class="small muted">${esc(o.s.group)}</span>${behind(o.s, meta, esc)}</td>
         <td>${esc(meta.entries[o.k])}</td><td>${esc(addWeekdays(meta.entries[o.k], st.h))}</td><td class="num">${hitCell(o.x, true)}</td>
@@ -210,7 +234,7 @@
       const asof = new Date(meta.asof + 'T00:00:00Z'); const curM = asof.getUTCMonth(); const curW = isoWeek(asof) - 1;
       const ser = meta.series.filter((s) => s.group === g && cal[s.id]);
       const table = (key, cols, labels, cur) => `<div class="tablewrap"><table class="grid ss-heat"><thead><tr><th>Instrument</th>${labels.map((l, i) => `<th class="${i === cur ? 'cur' : ''}">${l}</th>`).join('')}</tr></thead><tbody>
-        ${ser.map((s) => `<tr><td><span class="ss-id" data-sid="${esc(s.id)}">${esc(s.id)}</span></td>${Array.from({ length: cols }, (_, c) => {
+        ${ser.map((s) => `<tr><td><span class="ss-id" data-sid="${esc(s.id)}">${esc(s.id)}</span>${behind(s, meta, esc)}</td>${Array.from({ length: cols }, (_, c) => {
           const x = cellStats(cal[s.id][key], c, st.clb); if (!x) return `<td class="${c === cur ? 'cur' : ''}"></td>`;
           const v = st.metric === 'hit' ? (x.up / x.n) * 100 : st.metric === 'avg' ? x.avg : x.med;
           const txt = st.metric === 'hit' ? Math.round(v) + '%' : fmt(v, s, s.unit === 'bp' ? 0 : 2);
@@ -247,7 +271,8 @@
         sign > 0 ? b.up++ : b.dn++;
         rows.push({ s, sign, xm, xw, min: Math.min(...parts.map((x) => x.rate)) });
       }
-      rows.sort((a, b) => b.min - a.min || Math.abs(b.xm.med) / b.s.scale - Math.abs(a.xm.med) / a.s.scale);
+      const magnitude = r => Math.abs((st.period === 'w' ? r.xw : r.xm).med) / r.s.scale;
+      rows.sort((a, b) => b.min - a.min || magnitude(b) - magnitude(a));
       // FX currency themes from aligned spot pairs (six letters): base stronger when the pair is higher.
       const cur = {};
       for (const r of rows) { const id = r.s.id; if (r.s.group !== 'FX' || !/^[A-Z]{6}$/.test(id)) continue;
@@ -256,8 +281,9 @@
       const curRows = Object.entries(cur).sort((a, b) => (b[1].s.length - b[1].w.length) - (a[1].s.length - a[1].w.length));
       const nElig = Object.values(breadth).reduce((a, b) => a + b.n, 0);
       const pl = passLuck(st.clb, st.hit); const exp = nElig * (st.period === 'mw' ? (pl * pl) / 2 : pl);
-      el.innerHTML = bar + `<div class="ss-lead"><b>${rows.length}</b> aligned of ${nElig} instruments with ${st.clb} full years (${MON[m]}${st.period !== 'm' ? ' + W' + (w + 1) : ''}).
-        By luck alone about <b>${exp.toFixed(0)}</b>${st.period === 'mw' ? ' (month and week treated as independent coin flips that must agree; real overlap makes this a floor)' : ''}.</div>
+      const label = st.period === 'w' ? 'W' + (w + 1) : MON[m] + (st.period === 'mw' ? ' + W' + (w + 1) : '');
+      el.innerHTML = bar + `<div class="ss-lead"><b>${rows.length}</b> aligned of ${nElig} instruments with ${st.clb} complete occurrences (${label}).
+        Independent fair signs imply about <b>${exp.toFixed(0)}</b>${st.period === 'mw' ? ' (overlapping month and week returns can be dependent)' : ''}.</div>
         <div class="ss-two"><div><h3 style="margin:6px 0 4px">FX currency themes</h3><div class="tablewrap"><table class="grid"><thead><tr><th>Currency</th><th>Bias</th><th>Stronger vs</th><th>Weaker vs</th></tr></thead><tbody>
         ${curRows.map(([k, v]) => `<tr><td><b>${k}</b></td><td class="${v.s.length > v.w.length ? 'pos' : v.s.length < v.w.length ? 'neg' : 'warn'}">${v.s.length > v.w.length ? 'Strength' : v.s.length < v.w.length ? 'Weakness' : 'Mixed'}</td><td class="small">${v.s.join(', ') || '—'}</td><td class="small">${v.w.join(', ') || '—'}</td></tr>`).join('') || '<tr><td colspan="4" class="muted">No aligned FX pairs.</td></tr>'}</tbody></table></div></div>
         <div><h3 style="margin:6px 0 4px">Breadth</h3><div class="tablewrap"><table class="grid"><thead><tr><th>Market</th><th class="num">Higher</th><th class="num">Lower</th><th class="num">Eligible</th></tr></thead><tbody>
@@ -265,7 +291,7 @@
         <h3 style="margin:12px 0 4px">Aligned instruments</h3><div class="tablewrap"><table class="grid"><thead><tr><th>Instrument</th><th>Market</th><th>Direction</th>
         <th class="num">${MON[m]} hit</th><th class="num">${MON[m]} median</th><th class="num">W${w + 1} hit</th><th class="num">W${w + 1} median</th></tr></thead><tbody>
         ${rows.map((r) => `<tr><td><span class="ss-id" data-sid="${esc(r.s.id)}">${esc(r.s.id)}</span>${behind(r.s, meta, esc)}</td><td class="small">${esc(r.s.group)}</td><td>${arrow(r.sign)} ${r.sign > 0 ? 'Higher' : 'Lower'}</td>
-          <td class="num">${hitCell(r.xm, true)}</td><td class="num ${tone(r.xm.med)}">${fmt(r.xm.med, r.s)}</td><td class="num">${hitCell(r.xw, true)}</td><td class="num ${tone(r.xw.med)}">${fmt(r.xw.med, r.s)}</td></tr>`).join('') || '<tr><td colspan="7" class="muted">Nothing aligned.</td></tr>'}</tbody></table></div>`;
+          <td class="num">${hitCell(r.xm, true)}</td><td class="num ${tone(r.xm?.med)}">${fmt(r.xm?.med, r.s)}</td><td class="num">${hitCell(r.xw, true)}</td><td class="num ${tone(r.xw?.med)}">${fmt(r.xw?.med, r.s)}</td></tr>`).join('') || '<tr><td colspan="7" class="muted">Nothing aligned.</td></tr>'}</tbody></table></div>`;
     }).catch((e) => { el.innerHTML = bar + `<div class="card empty">${esc(e.message)}</div>`; });
   }
 
@@ -283,11 +309,11 @@
     const pick = st.sort && rows.find((r) => r.s.id === st.sort);
     el.innerHTML = `<div class="ss-bar">${groupSeg(meta)}${seg('path', meta.paths.map((p) => [p, { 21: '1M', 42: '2M', 63: '3M' }[p] || p + 'd']), st.path, 'Path length')}
       ${seg('dist', [[0.1, '0.10'], [0.15, '0.15'], [0.2, '0.20'], [0.3, '0.30']], st.dist, 'Max distance')}</div>
-      <div class="ss-lead">Shape matches of each instrument's last ${st.path} sessions (ending at its own last close, flagged when older than ${esc(meta.asof)}) against every earlier path that ended more than a year ago (distance = 1 − correlation; 0.2 ≈ 0.8 correlation). Five best, non-overlapping. The forward columns say what followed: treat a 3/5 or 4/5 split as a coin.</div>
+      <div class="ss-lead">Shape matches of each instrument's last ${st.path} sessions (ending at its own last close, flagged when older than ${esc(meta.asof)}) against paths whose full ${Math.max(...meta.analog_fwd)}-session follow-up ended at least 252 observations earlier. Distance = 1 − correlation. Up to five non-overlapping matches. Forward windows can overlap.</div>
       <div class="tablewrap"><table class="grid"><thead><tr><th>Instrument</th><th class="num">Best distance</th><th class="num">Within cutoff</th><th>Closest analog</th><th class="num">Next 1M: up</th><th class="num">Next 1M median</th></tr></thead><tbody>
-      ${rows.map((r) => `<tr><td><span class="ss-id" data-pick="${esc(r.s.id)}">${esc(r.s.id)}</span> <span class="small muted">${esc(r.s.group)} · path to ${esc(r.s.last)}</span>${behind(r.s, meta, esc)}</td><td class="num">${r.best.dist.toFixed(3)}</td><td class="num">${r.within.length}/5</td>
+      ${rows.map((r) => `<tr><td><span class="ss-id" data-pick="${esc(r.s.id)}">${esc(r.s.id)}</span> <span class="small muted">${esc(r.s.group)} · through</span>${behind(r.s, meta, esc)}</td><td class="num">${r.best.dist.toFixed(3)}</td><td class="num">${r.within.length}/${r.a.length}</td>
         <td class="small">${esc(r.best.start)} → ${esc(r.best.end)}</td><td class="num">${r.n21 ? r.up + '/' + r.n21 : '—'}</td><td class="num ${r.med21 ? tone(r.med21.med) : ''}">${r.med21 ? fmt(r.med21.med, r.s) : '—'}</td></tr>
-        ${pick && pick.s.id === r.s.id ? `<tr class="detail"><td colspan="6"><table class="grid"><thead><tr><th>Analog window</th><th class="num">Distance</th><th class="num" title="path volatility vs the latest path (ending ${esc(r.s.last)})">Size vs latest</th>${meta.analog_fwd.map((f) => `<th class="num">Next ${f}D</th>`).join('')}</tr></thead><tbody>
+        ${pick && pick.s.id === r.s.id ? `<tr class="detail"><td colspan="6"><table class="grid"><thead><tr><th>Analog window</th><th class="num">Distance</th><th class="num" title="Standard deviation of path levels (log for prices) vs the latest path (ending ${esc(r.s.last)})">Size vs latest</th>${meta.analog_fwd.map((f) => `<th class="num">Next ${f}D</th>`).join('')}</tr></thead><tbody>
           ${r.a.map((x) => `<tr class="${x.dist > st.dist ? 'ss-faded' : ''}"><td>${esc(x.start)} → ${esc(x.end)}</td><td class="num">${x.dist.toFixed(3)}</td><td class="num">${x.amp == null ? '—' : x.amp.toFixed(2) + '×'}</td>${x.fwd.map((v) => `<td class="num ${tone(v)}">${fmt(v, r.s)}</td>`).join('')}</tr>`).join('')}</tbody></table>
           <span class="ss-id small" data-sid="${esc(r.s.id)}">Open the deep dive</span></td></tr>` : ''}`).join('') || '<tr><td colspan="6" class="muted">No analogs.</td></tr>'}
       </tbody></table></div>`;
@@ -297,20 +323,27 @@
   function pathChart(d, s) {
     const ys = Object.keys(d.paths).map(Number).sort((a, b) => b - a); if (ys.length < 3) return '';
     const cur = ys[0] === +d.asof.slice(0, 4) ? ys[0] : null; const past = ys.filter((y) => y !== cur);
-    const avg = (n) => Array.from({ length: 52 }, (_, i) => { const v = past.slice(0, n).map((y) => d.paths[y][i]).filter(fin); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; });
-    const lines = [[5, avg(5), '#eb6834'], [10, avg(10), '#6250d6'], [20, avg(Math.min(20, past.length)), 'var(--muted)']];
+    const samples = [...new Set([5, 10, 20].map(n => Math.min(n, past.length)))];
+    const lines = samples.map((n, j) => {
+      const weeks = Array.from({ length: 52 }, (_, i) => past.slice(0, n).map(y => d.paths[y][i]).filter(fin));
+      const sizes = weeks.map(v => v.length);
+      const lo = Math.min(...sizes), hi = Math.max(...sizes);
+      const label = (lo === hi ? hi : lo + '–' + hi) + 'Y average';
+      return [label, weeks.map(v => v.length ? v.reduce((a, b) => a + b, 0) / v.length : null),
+        ['#eb6834', '#6250d6', 'var(--muted)'][j]];
+    });
     if (cur) lines.push(['now', d.paths[cur], 'var(--accent)']);
     const all = lines.flatMap((l) => l[1].filter(fin)); if (!all.length) return '';
     const lo = Math.min(0, ...all), hi = Math.max(0, ...all), W = 680, H = 220, Lm = 52, R = 10, T = 10, B = 22;
     const X = (i) => Lm + (i / 51) * (W - Lm - R), Y = (v) => T + (1 - (v - lo) / (hi - lo || 1)) * (H - T - B);
-    const p = (arr) => arr.map((v, i) => (fin(v) ? `${X(i).toFixed(1)},${Y(v).toFixed(1)}` : null)).filter(Boolean).join(' ');
+    const p = arr => arr.map((v, i) => fin(v) ? `${fin(arr[i - 1]) ? 'L' : 'M'}${X(i).toFixed(1)},${Y(v).toFixed(1)}` : '').join(' ');
     return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${W}px;height:auto"><line x1="${Lm}" x2="${W - R}" y1="${Y(0)}" y2="${Y(0)}" stroke="currentColor" opacity=".3"/>
       ${MON.map((m, i) => `<text x="${X(i * 52 / 12) + 2}" y="${H - 6}" font-size="10" fill="currentColor" opacity=".6">${m}</text>`).join('')}
       <text x="2" y="${T + 8}" font-size="10" fill="currentColor" opacity=".6">${fmt(hi, s, 1)}</text><text x="2" y="${H - B}" font-size="10" fill="currentColor" opacity=".6">${fmt(lo, s, 1)}</text>
-      ${lines.map(([, arr, c], j) => `<polyline points="${p(arr)}" fill="none" stroke="${c}" stroke-width="${j === 3 ? 2.2 : 1.4}"/>`).join('')}</svg>
-      <div class="small">${lines.map(([n, , c]) => `<span style="color:${c}">■</span> ${n === 'now' ? cur + ' so far' : n + 'Y average'}`).join(' &nbsp; ')} · cumulative from the prior year-end close, weekly.</div>`;
+      ${lines.map(([n, arr, c]) => `<path d="${p(arr)}" fill="none" stroke="${c}" stroke-width="${n === 'now' ? 2.2 : 1.4}"/>`).join('')}</svg>
+      <div class="small">${lines.map(([n, , c]) => `<span style="color:${c}">■</span> ${n === 'now' ? cur + ' so far' : n}`).join(' &nbsp; ')} · cumulative from the prior year-end close, weekly. Ranges give years available per point.</div>`;
   }
-  function deep(el, meta, esc, rerender) {
+  function deep(el, meta, esc, get) {
     const opts = meta.series.map((s) => `<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('');
     const sid = st.sid || (meta.series.find((s) => s.id === 'USDJPY') || meta.series[0]).id;
     const s = meta.series.find((x) => x.id === sid) || meta.series.find((x) => x.id.toUpperCase() === sid.toUpperCase());
@@ -320,17 +353,18 @@
     el.innerHTML = bar + '<div class="muted">Loading…</div>';
     get('deep/' + slug(s.id) + '.json').then((d) => {
       if (!el.isConnected) return;
+      if (d.asof !== meta.asof || d.id !== s.id) throw new Error('Seasonality edition changed. Refresh to reload all views.');
       const hi = meta.horizons.indexOf(st.dh); const w = d.windows[hi];
       const lbs = [3, 5, 10, 20, 40];
       const yrs = Object.keys(d.months).map(Number).sort((a, b) => b - a);
-      el.innerHTML = bar + `<h3 style="margin:8px 0 2px">${esc(s.id)} <span class="muted small">${esc(s.name)} · ${esc(s.group)} · ${esc(s.unit)} · history from ${esc(s.first)} · last ${esc(s.last)}</span></h3>
+      el.innerHTML = bar + `<h3 style="margin:8px 0 2px">${esc(s.id)} <span class="muted small">${esc(s.name)} · ${esc(s.group)} · ${esc(s.unit)} · history from ${esc(s.first)} · through</span>${behind(s, meta, esc)}</h3>
         ${pathChart(d, s)}
         <h3 style="margin:12px 0 4px">Enter at the ${esc(meta.asof)} close, hold ${st.dh} sessions</h3>
         <div class="tablewrap"><table class="grid"><thead><tr><th>Lookback</th><th class="num">Hit</th><th class="num">Median</th><th class="num">Average</th><th class="num">Luck</th></tr></thead><tbody>
-        ${lbs.map((lb) => { const x = stats(w.slice(0, lb)); return x ? `<tr><td>${lb === 40 ? 'All (≤40Y)' : lb + 'Y'}</td><td class="num">${hitCell(x, x.n >= Math.min(lb, s.years))}</td><td class="num ${tone(x.med)}">${fmt(x.med, s)}</td><td class="num ${tone(x.avg)}">${fmt(x.avg, s)}</td><td class="num">${pctTxt(luck(x.hit, x.n))}</td></tr>` : ''; }).join('')}</tbody></table></div>
+        ${lbs.map((lb) => { const x = stats(w.slice(0, lb)); return x ? `<tr><td>${lb === 40 ? 'All (≤40Y)' : lb + 'Y'}${x.n < lb ? ' (' + x.n + ' usable)' : ''}</td><td class="num">${hitCell(x, x.n >= lb)}</td><td class="num ${tone(x.med)}">${fmt(x.med, s)}</td><td class="num ${tone(x.avg)}">${fmt(x.avg, s)}</td><td class="num">${x.sign ? pctTxt(luck(x.hit, x.n)) : '—'}</td></tr>` : ''; }).join('')}</tbody></table></div>
         <div class="small" style="margin:6px 0;line-height:1.9">${w.map((v, j) => (fin(v) ? `<span style="display:inline-block;min-width:92px">${d.years[j]} <b class="${tone(v)}">${fmt(v, s)}</b></span>` : '')).join('')}</div>
         <h3 style="margin:12px 0 4px">Monthly moves by year</h3><div class="tablewrap"><table class="grid ss-heat"><thead><tr><th>Year</th>${MON.map((x) => `<th>${x}</th>`).join('')}</tr></thead><tbody>
-        ${[3, 5, 10, 20].map((lb) => `<tr><td><b>${lb}Y med</b></td>${MON.map((_, c) => { const x = cellStats(d.months, c, lb); return x ? `<td style="${heat(x.med, s, 'med')}" title="${x.up}/${x.n} up"><b>${fmt(x.med, s, s.unit === 'bp' ? 0 : 2)}</b></td>` : '<td></td>'; }).join('')}</tr>`).join('')}
+        ${[3, 5, 10, 20].map((lb) => `<tr><td><b>≤${lb}Y med</b></td>${MON.map((_, c) => { const x = cellStats(d.months, c, lb); return x ? `<td style="${heat(x.med, s, 'med')}" title="${x.up}/${x.n} up"><b>${fmt(x.med, s, s.unit === 'bp' ? 0 : 2)}</b> <small>n=${x.n}</small></td>` : '<td></td>'; }).join('')}</tr>`).join('')}
         ${yrs.map((y) => `<tr><td>${y}</td>${d.months[y].map((v) => `<td style="${heat(v, s, 'med')}">${fin(v) ? fmt(v, s, s.unit === 'bp' ? 0 : 2) : ''}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     }).catch((e) => { el.innerHTML = bar + `<div class="card empty">${esc(e.message)}</div>`; });
   }
@@ -339,22 +373,50 @@
   function render(el, deps) {
     const { esc, active } = deps;
     const my = ++gen; const live = () => gen === my && active();
-    const calP = (g) => get('calendar_' + slug(g) + '.json');
+    stop();
+    const get = edition(), opened = Date.now();
+    const refresh = () => { if (live()) render(el, deps); };
+    const recheck = () => {
+      if (!live()) { stop(); return; }
+      if (!document.hidden && Date.now() - opened >= 15 * 60000) refresh();
+    };
+    const timer = setInterval(recheck, 15 * 60000);
+    document.addEventListener('visibilitychange', recheck);
+    stop = () => { clearInterval(timer); document.removeEventListener('visibilitychange', recheck); };
     el.innerHTML = '<div class="muted">Loading seasonality…</div>';
-    Promise.all([get('meta.json'), get('upcoming.json')]).then(([meta, ups]) => {
+    get('meta.json').then(async meta => {
+      if (!live()) return;
+      const read = name => get(name, meta);
+      const calP = g => read('calendar_' + slug(g) + '.json');
+      const ups = await read('upcoming.json');
       if (!live()) return;
       if (!meta.groups.some((g) => g.name === st.group) && st.group !== 'All') st.group = meta.groups.some((g) => g.name === 'FX') ? 'FX' : 'All';
       const draw = () => {
         if (!live()) return;
         el.innerHTML = `<div class="ss">${STYLE}${head(meta, esc)}<div class="ss-views">${VIEWS.map(([k, l]) => `<button data-view="${k}" class="${k === st.view ? 'active' : ''}">${l}</button>`).join('')}</div><div id="ssBody"></div></div>`;
         const body = el.querySelector('#ssBody');
+        el.querySelector('[data-ss-refresh]').onclick = refresh;
         el.querySelectorAll('[data-view]').forEach((b) => (b.onclick = () => { st.view = b.dataset.view; draw(); }));
-        if (st.view === 'briefing') { briefing(body, meta, ups, null, esc); get('bt.json').then((bt) => { if (live() && st.view === 'briefing' && body.isConnected) { briefing(body, meta, ups, bt, esc); wire(body); } }).catch(() => {}); }
+        if (st.view === 'briefing') {
+          briefing(body, meta, ups, null, esc);
+          read('bt.json').then(bt => {
+            if (live() && body.isConnected) briefing(body, meta, ups, bt, esc);
+          }).catch(e => {
+            if (!live() || !body.isConnected) return;
+            briefing(body, meta, ups, {}, esc);
+            body.insertAdjacentHTML('afterbegin', `<div class="pill missed">Walk-forward unavailable · ${esc(e.message)}</div>`);
+          });
+        }
         else if (st.view === 'upcoming') upcoming(body, meta, ups, esc);
         else if (st.view === 'multi') multi(body, meta, calP, esc);
         else if (st.view === 'align') align(body, meta, calP, esc);
-        else if (st.view === 'analogs') { body.innerHTML = '<div class="muted">Loading…</div>'; get('analogs.json').then((an) => { if (live() && body.isConnected) { analogsView(body, meta, an, esc); wire(body); } }); }
-        else deep(body, meta, esc);
+        else if (st.view === 'analogs') {
+          body.innerHTML = '<div class="muted">Loading…</div>';
+          read('analogs.json').then(an => {
+            if (live() && body.isConnected) analogsView(body, meta, an, esc);
+          }).catch(e => { if (live() && body.isConnected) body.textContent = 'Analogs unavailable · ' + e.message; });
+        }
+        else deep(body, meta, esc, read);
         wire(body);
         // Views that load more data re-wire once drawn.
         const mo = new MutationObserver(() => wire(body)); mo.observe(body, { childList: true });
@@ -368,8 +430,12 @@
         body.querySelectorAll('.ss-id[data-pick]').forEach((x) => (x.onclick = () => { st.sort = st.sort === x.dataset.pick ? null : x.dataset.pick; draw(); }));
       };
       draw();
-    }).catch((e) => { if (live()) el.innerHTML = `<div class="card empty">Seasonality data not published yet or unreachable: ${esc(e.message || e)}</div>`; });
+    }).catch(e => {
+      if (!live()) return;
+      el.innerHTML = `<div class="card empty">Seasonality unavailable · ${esc(e.message || e)} <button data-ss-refresh>Retry</button></div>`;
+      el.querySelector('[data-ss-refresh]').onclick = refresh;
+    });
   }
 
-  window.MacroDeskSeasonality = { render, _test: { stats, luck, passLuck } };
+  window.MacroDeskSeasonality = { render, _test: { stats, luck, passLuck, dueClose } };
 })();
