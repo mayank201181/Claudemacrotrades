@@ -12,6 +12,15 @@ Earlier: 2026-12-07 (RESEARCH RADAR SCREEN: daily 20:07 SGT task trig_01B654g11A
 
 ## Part 0 — entries since 10 Nov 2026 (newest first)
 
+**17 Dec 2026, 01:15 SGT — angle sweep and blind-spot check (R94).** He asked whether more tweets and Grok schedules
+would cover more macro angles (memory prices, AI earnings forecasts, rate sensitivity by economy and curves, KBWB, the
+Fed on AI inflation vs AI deflation). The coordinator's lean, which he accepted: the gap is assignment, not volume, so one
+targeted sweep keyed to an editable angle list plus a check of big moves no Takeaways named. Built cloud-only (no Grok
+routine: those need his hands in the xAI app; Exa returns X posts through mirror sites with handle, time and
+engagement): `scripts/angle_sweep/`, task `trig_01BLxeMZw7XNYkcHjuDN7dee` 06:11 SGT, Drive `angle_sweep_latest`, input
+bundle 3l, R94 in force at once, completeness gate requires "Angle sweep:". Dry run of the moves check on the 16 Dec
+closes: USDKRW +1.16% (z +2.0) ON DESK; Sandisk +7.9% OFF DESK; LQD -0.5% FEEDS ONLY. `docs/angle_sweep.md`.
+
 **14 Dec 2026, morning: desk data jobs start without a daily card (thread "Stop daily trigger-push approval").** The
 06:07 SGT task's push to branch `desk-jobs-trigger` was blocked by the safety check on 13 and 14 Dec, and each block
 became a decision card for the owner. Moving the start to GitHub's own schedule was checked and rejected: the run
