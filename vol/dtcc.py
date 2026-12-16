@@ -12,6 +12,7 @@ from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 import csv
 from datetime import date, datetime, timedelta, timezone
+from functools import lru_cache
 import gzip
 import hashlib
 import itertools
@@ -46,6 +47,14 @@ def configure():
     return symbols
 
 
+@lru_cache(maxsize=1)
+def _inverse_symbols():
+    """Vol lists extra crosses where the shared parser defaults to alphabetical order."""
+    from .sources import fx_universe
+    listed=fx_universe()
+    return {s[3:]+s[:3]:s for s in listed if s[3:]+s[:3] not in listed}
+
+
 def parse_row(r,day,lookup):
     if r is None:raise tape.Rejected('malformed')
     if r['action'].upper() not in ('NEWT','NEW') or r['event'].upper() not in ('TRAD','TRADE'):
@@ -62,6 +71,9 @@ def parse_row(r,day,lookup):
             r[k]=r[k].upper().replace('CNY','CNH')
     sym=tape._pair(r)
     if sym is None:raise tape.Rejected('no_pair')
+    # Interpret raw spot, forwards, strike, side, notionals and premium in
+    # one orientation. Do not relabel any already-inverted or cached IV.
+    sym=_inverse_symbols().get(sym,sym)
     try:expiry=date.fromisoformat(r['expiry'][:10])
     except ValueError:raise tape.Rejected('expiry')
     ts=tape._ts(r['exec'])
