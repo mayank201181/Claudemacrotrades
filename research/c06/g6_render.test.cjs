@@ -53,3 +53,18 @@ test('UTC session expiry rechecked independently for each row', async () => {
   assert.match(el.querySelector('table').textContent, /USDJPY.*ARMED/s);
   assert.doesNotMatch(el.querySelector('table').textContent, /EURUSD/);
 });
+
+test('dollar headline, pair correlation, driver move and position each carry their own cut', async () => {
+  const driver = {key:'SPX', name:'SPX', unit:'%', last_common:date(2), driver_1m:1};
+  const dxy = {key:'DXY', name:'DXY', last_date:date(1), moves:{}, drivers:[driver]};
+  const el = await render(null, {
+    as_of:date(0), input_dates:{SPX:date(1)}, targets:[dxy],
+    dollar:{cftc:{lev:{as_of:date(30)}}}
+  });
+  assert.ok(el.querySelector('.dv-box .row').textContent.includes('DXY to '+date(1)));
+  assert.match(el.querySelector('.dv-box').textContent, /expected/);
+  el.querySelector('[data-k="DXY"]').click();
+  const cells = el.querySelector('.dv-detail tbody tr').cells;
+  assert.ok(cells[0].textContent.includes(date(2)));
+  assert.ok(cells[7].textContent.includes(date(1)));
+});

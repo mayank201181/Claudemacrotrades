@@ -66,23 +66,25 @@
     if (dxy) L.push(`<b>DXY</b> 1d ${mv(dxy.moves['1d'], '%')} · 1w ${mv(dxy.moves['1w'], '%')} · 1m ${mv(dxy.moves['1m'], '%')} · 3m ${mv(dxy.moves['3m'], '%')} <span class="muted small">to ${esc(dxy.last_date)}</span> ${window.MacroDeskLagLabel?.(dxy.last_date, dxy.key) || ''}`);
     for (const r of D.rates || []) {
       L.push(`<b>2y USD−${esc(r.ccy)}</b> ${f(r.diff_bp, 0)}bp <span class="muted small">(US ${f(r.us_2y)}%, ${esc(r.ccy)} ${f(r.other_2y)}% ${esc(r.source || '')})</span> ${through(r.as_of, esc, 'DIFF_' + r.ccy)}
-        <span class="small">US through ${esc(r.us_last)} ${window.MacroDeskLagLabel?.(r.us_last, 'US2Y') || ''} · ${esc(r.ccy)} through ${esc(r.other_last)} ${window.MacroDeskLagLabel?.(r.other_last, r.ccy === 'EUR' ? 'XECB' : 'JPY') || ''}</span> · 1d ${s(r.chg_1d, 0)} · 1w ${s(r.chg_1w, 0)} · 1m ${s(r.chg_1m, 0)}bp ${through(r.fit_to, esc, 'DIFF_' + r.ccy, 'FX')} · ${ord(r.pct_1y)} of 1y <span title="Spread percentile in its trailing year">${spark(r.spread_pct_spark, 70, 18)}</span>`
+        <span class="small">Separate releases · US through ${esc(r.us_last)} ${window.MacroDeskLagLabel?.(r.us_last, 'US2Y') || ''} · ${esc(r.ccy)} through ${esc(r.other_last)} ${window.MacroDeskLagLabel?.(r.other_last, r.ccy === 'EUR' ? 'XECB' : 'JPY') || ''}</span> · 1d ${s(r.chg_1d, 0)} · 1w ${s(r.chg_1w, 0)} · 1m ${s(r.chg_1m, 0)}bp ${through(r.fit_to, esc, 'DIFF_' + r.ccy, 'FX')} · ${ord(r.pct_1y)} of 1y <span title="Spread percentile in its trailing year">${spark(r.spread_pct_spark, 70, 18)}</span>`
         + `<br><span class="small">USD vs ${esc(r.ccy)} 1m ${mv(r.usd_1m, '%')}, of which the rate model explains ${mv(r.rate_model_1m, '%')} <span class="muted">(daily fit over 120 sessions, corr ${f(r.corr120)})</span>${ok(r.usd_1m) && ok(r.rate_model_1m) && Math.abs(r.usd_1m) >= 0.3 ? (Math.sign(r.usd_1m) === Math.sign(r.rate_model_1m) && Math.abs(r.rate_model_1m) >= Math.abs(r.usd_1m) / 2 ? ' · <b>rates explain most of it</b>' : ' · <b>most of the move is not rates</b>') : ''}</span>`);
     }
     const rk = D.risk || {};
-    if (ok(rk.hedge60) || ok(rk.hedge20)) L.push(`<b>Haven test</b>: DXY per −1% S&P on S&P down days ${s(rk.hedge20)}% (20d), ${s(rk.hedge60)}% (60d) <span class="muted small">· ${through(rk.to, esc, 'SPX')} · 60d is the ${ord(rk.hedge60_pct5y)} of 5y, 5y median ${s(rk.hedge60_med5y)}% · + = dollar acts as a haven</span>`);
+    if (ok(rk.hedge60) || ok(rk.hedge20)) L.push(`<b>Haven test</b>: DXY per −1% S&P on S&P down days ${s(rk.hedge20)}% (20d), ${s(rk.hedge60)}% (60d) <span class="muted small">· ${through(rk.to, esc, 'SPX', 'DXY')} · 60d is the ${ord(rk.hedge60_pct5y)} of 5y, 5y median ${s(rk.hedge60_med5y)}% · + = dollar acts as a haven</span>`);
     const sa = D.sell_america;
-    if (sa) L.push(`<b>Sell-America days</b> (S&P −0.5% or worse, UST 10y yield up, DXY down) in the last 20 sessions: ${sa.count20}${sa.dates?.length ? ` <span class="muted small">(${esc(sa.dates.join(', '))})</span>` : ''} <span class="muted small">${through(sa.to, esc, 'SPX', 'US2Y')} · 5y average ${f(sa.avg5y, 1)}, ${ord(sa.pct5y)}</span>`);
+    if (sa) L.push(`<b>Sell-America days</b> (S&P down more than 0.5%, UST 10y yield up, DXY down) in the last 20 sessions: ${sa.count20}${sa.dates?.length ? ` <span class="muted small">(${esc(sa.dates.join(', '))})</span>` : ''} <span class="muted small">${through(sa.to, esc, 'SPX', 'UST10', 'DXY')} · 5y average ${f(sa.avg5y, 1)}, ${ord(sa.pct5y)}</span>`);
     const cf = D.cftc || {};
     for (const [k, nm] of [['lev', 'leveraged funds'], ['am', 'asset managers']]) {
       const c = cf[k]; if (!c) continue;
-      L.push(`<b>CFTC net USD</b>, ${nm}: ${s(c.usd_bn, 1)}bn <span class="muted small">(${esc(c.as_of)}, 7 G10 futures)</span> · 1w ${s(c.chg_1w, 1)} · 4w ${s(c.chg_4w, 1)}bn · ${ord(c.pct_3y)} of 3y ${spark(c.spark, 70, 18)}`);
+      const report = window.MacroDeskCftc?.freshness?.(c.as_of, new Date(Date.now()));
+      const late = report?.exp && report.exp > c.as_of ? ` <b class="ti-lag">${esc(report.state)} · expected ${esc(report.exp)}</b>` : '';
+      L.push(`<b>CFTC net USD</b>, ${nm}: ${s(c.usd_bn, 1)}bn <span class="muted small">(${esc(c.as_of)}, 7 G10 futures)</span>${late} · 1w ${s(c.chg_1w, 1)} · 4w ${s(c.chg_4w, 1)}bn · ${ord(c.pct_3y)} of 3y ${spark(c.spark, 70, 18)}`);
     }
     return `<div class="card dv-box" style="margin-bottom:12px">
-      <div class="row"><b>What's driving the dollar</b> <span class="muted small">data to ${esc(d.as_of || '—')} · built ${esc(sgt(d.built_at))}</span></div>
+      <div class="row"><b>What's driving the dollar</b> <span class="muted small">DXY to ${esc(dxy?.last_date || '—')} · built ${esc(sgt(d.built_at))}</span></div>
       <div class="dv-tag">${esc(R.tag || '—')}</div>
       <ul class="dv-lines">${L.map((x) => `<li>${x}</li>`).join('')}</ul>
-      <p class="note" style="margin:8px 0 0">Tag is mechanical, same bars as the Takeaways' DOLLAR DRIVERS block (R37): rates-led = the 2y differential moved with USD over 1m (USD move 0.3% or more); risk-off hedge = DXY up 0.10% or more per −1% S&P over 60 sessions; hedge broken = down 0.10% or more over 20; sell-America 3 or more of 20; CFTC extreme = 3y 10th or 90th percentile.</p>
+      <p class="note" style="margin:8px 0 0">The tag uses R37 thresholds. Rates-led means the 2y spread moved with USD over 1m (USD move ≥0.3%). The haven tests use ±0.10% per −1% S&amp;P over 60 and 20 sessions respectively. Sell-America requires 3 of 20 days. CFTC extremes use the bottom and top deciles. Here both official rate legs must share a date. Market pack I can carry or extend a leg with a live change.</p>
     </div>`;
   }
 
@@ -91,13 +93,13 @@
     return `<span class="dv-cell"><b>${esc(r.name)}</b> ${through(r.last_common, esc, target, r.key)} <span class="${tone(r.corr60)}">${s(r.corr60)}</span></span><span class="dv-cell">${usual(r.strength_pct5y)} <span class="muted">5y med ${s(r.corr60_med5y)}</span></span>`;
   }
 
-  function detail(t, esc) {
+  function detail(t, esc, dates) {
     const rows = t.drivers.map((r) => `<tr><td><b>${esc(r.name)}</b> ${through(r.last_common, esc, t.key, r.key)}</td>
       <td class="num ${tone(r.corr20)}">${s(r.corr20)}</td><td class="num ${tone(r.corr60)}"><b>${s(r.corr60)}</b></td>
       <td class="num">${s(r.corr60_1m_ago)}</td><td class="num">${s(r.corr60_med5y)}</td>
       <td class="num">${ord(r.strength_pct5y)}<div class="small">${usual(r.strength_pct5y)}</div></td>
       <td class="num">${ok(r.beta60) ? s(r.beta60, Math.abs(r.beta60) < 0.1 ? 3 : 2) : '—'} <span class="muted small">${esc(t.unit)}/${esc(r.unit)}</span></td>
-      <td class="num">${mv(r.driver_1m, r.unit)}</td><td>${spark(r.spark)}</td></tr>`).join('');
+      <td class="num">${mv(r.driver_1m, r.unit)}<div>${through(dates?.[r.key], esc, r.key)}</div></td><td>${spark(r.spark)}</td></tr>`).join('');
     const m = t.model;
     let model = '';
     if (m) {
@@ -183,7 +185,7 @@
         <td class="num">${mv(t.moves['1m'], t.unit)}<div class="muted small">1w ${mv(t.moves['1w'], t.unit)}</div></td>
         <td>${cell(t.drivers[0], esc, t.key)}</td><td>${cell(t.drivers[1], esc, t.key)}</td>
         <td class="hide-sm">${cell(t.drivers[2], esc, t.key)}</td>
-        <td class="num">${m ? `${f(m.r2_60)}<div>${through(m.to, esc, t.key, ...m.drivers)}</div><div class="muted small">5y med ${f(m.r2_med5y)}</div>` : '—'}</td></tr>${on ? detail(t, esc) : ''}`;
+        <td class="num">${m ? `${f(m.r2_60)}<div>${through(m.to, esc, t.key, ...m.drivers)}</div><div class="muted small">5y med ${f(m.r2_med5y)}</div>` : '—'}</td></tr>${on ? detail(t, esc, d.input_dates) : ''}`;
     }).join('');
     const fails = (d.failures || []).length ? `<p class="note" style="color:var(--warn)">Not loaded this run: ${esc(d.failures.join('; '))}. Rows that need it are left out.</p>` : '';
     el.innerHTML = `<div class="toolbar"><h2 class="sec" style="margin:0">Drivers</h2><button id="dvRefresh" class="ghost small">Refresh</button></div>
@@ -191,7 +193,7 @@
       <section id="dvFlows" aria-label="Foreign flows into US equity funds"></section>
       ${laggardBox(lagCache, esc)}
       <h2 class="sec dv-sec">What's moving each market</h2>
-      <p class="note" style="margin:0 0 6px">The three drivers most correlated with each market over the last 60 sessions (daily changes), with the sign, and whether that link is stronger or weaker than its own five-year history (80th percentile or above, 20th or below). FX is quoted as the pair: + means the pair rises when the driver rises. Model R² = how much of the daily moves a small regression explains now, against its 5y median. Tap a row for every driver and what explained the last month.</p>
+      <p class="note" style="margin:0 0 6px">Ranked by absolute correlation over 60 common changes. The sign follows the quoted pair. Strength compares squared correlation with its five-year history (80th percentile or above, 20th or below). Tap a row for the regression and contributions. Separate driver moves use each market’s own dates. Fits use common dates, so 21 changes can span different periods.</p>
       ${chips}
       <div class="tablewrap"><table class="grid"><thead><tr><th>Market</th><th class="num">1m move</th><th>Driver 1 (corr 60d)</th><th>Driver 2</th><th class="hide-sm">Driver 3</th><th class="num" title="R² of the 60-session regression">Model R²</th></tr></thead>
       <tbody>${rows || '<tr><td colspan="6" class="muted">No rows.</td></tr>'}</tbody></table></div>
@@ -199,7 +201,7 @@
       <details style="margin-top:10px"><summary class="small">How this is built</summary><ul class="small" style="margin:6px 0 0;padding-left:18px">
         <li>The market correlations, betas and regressions of daily changes are descriptive. The flows study has its own tests. Nothing here moves a card.</li>
         <li>Windows ${d.windows?.short ?? 20} and ${d.windows?.long ?? 60} sessions; every 60d read is compared with the same statistic over the last ${d.windows?.history_years ?? 5} years.</li>
-        <li>From 1 June 2026 FX uses completed Yahoo hourly bars ending at 17:00 New York. Earlier history uses the next calendar day’s open as a proxy when available (no Monday open for Friday). Other daily inputs use completed venue sessions. Asian equity closes are earlier than the US ones, so links between them are understated.</li>
+        <li>From 1 June 2026 FX uses completed Yahoo hourly bars ending at 17:00 New York. Earlier history uses the next calendar day’s open as a proxy when available (no Monday open for Friday). Other daily inputs use completed venue sessions. Same-date fits can pair a Tokyo close with a later US move. They measure association across those different cuts.</li>
         <li>Rates: US 2y from the US Treasury par curve (FRED DGS2 for history), EUR 2y from the ECB AAA curve, JPY 2y from Japan's MOF; the spread uses same-date observations. The 1m rate and FX moves use the last 21 joint changes. Contributions link daily beta effects using the target’s prior cumulative return. USDCNY is Yahoo's onshore series (no daily CNH history there).</li>
         <li>Each market is excluded from its own basket. G10 rates use G10 peers, Asia and EM rates use G10 and Asia, and FX uses the other available USD pairs. Divide each move by its own trailing two-year standard deviation before averaging. Fit β on non-overlapping weeks, bounded at 0 and 3. Multiply β by the basket mean and the market’s own horizon volatility to get the expected move. Divide the residual by its trailing standard deviation for z. Thin DTCC days pool up to three report days. The weak historical catch-up results in docs/laggard_scan.md used the earlier unscaled basket.</li>
         <li>CFTC: net USD of leveraged funds and asset managers against seven G10 futures, USD bn at weekly spot.</li>

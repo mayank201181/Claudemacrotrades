@@ -1,4 +1,5 @@
 """Synthetic regressions for the Drivers refresh and publication boundary."""
+import json
 from datetime import UTC, datetime, timedelta
 
 import pandas as pd
@@ -59,3 +60,58 @@ def test_failed_scan_preserves_the_restored_file(monkeypatch, tmp_path):
     with pytest.raises(ValueError, match="No usable laggard comparisons"):
         laggard.build(tmp_path, tmp_path)
     assert snapshot.read_text() == '{"old":true}'
+
+
+def test_tokyo_previous_session_is_needed_after_todays_asian_close():
+    # Three adjacent Tokyo weekdays. The current day must not hide a
+    # missing previous close needed for the US pairing.
+    clock = NOW + timedelta(hours=10)
+    dates = [NOW - timedelta(days=n) for n in (2, 1, 0)]
+    daily = {"meta": {"exchangeTimezoneName": "Asia/Tokyo"},
+             "timestamp": [int(d.timestamp()) for d in dates[::2]],
+             "indicators": {"quote": [{"close": [1., 3.]}]}}
+    calls = []
+
+    def hourly():
+        calls.append(1)
+        return {"timestamp": [int((d + timedelta(hours=6)).timestamp()) for d in dates],
+                "indicators": {"quote": [{"close": [5., 2., 6.]}]}}
+
+    got = drivers.completed_daily_series(daily, "NKY", clock, hourly)
+    assert calls == [1]
+    assert list(got.index) == [d.date() for d in dates]
+    assert list(got) == [1., 2., 3.]
+    # No valid close in the hourly response means the gap stays empty.
+    assert len(drivers.completed_daily_series(daily, "NKY", clock, lambda: {})) == 2
+
+
+def test_cftc_weekly_tail_drops_buffer_and_never_carries_a_stopped_spot(monkeypatch):
+    last = NOW.date()
+    dates = list(pd.date_range(end=last, periods=165, freq="W-WED").date)
+    dates.insert(-1, last - timedelta(days=2))
+    rows = []
+    for i, d in enumerate(dates):
+        for _, code, *_ in drivers.CFTC_FX:
+            # First eight and the extra Monday lie below the final USD
+            # observation. None belongs in the trailing weekly rank.
+            long = 2 if i < 8 or d == dates[-2] else int(d == last)
+            rows.append(dict(cftc_contract_market_code=code, report_date_as_yyyy_mm_dd=str(d),
+                             lev_money_positions_long=long, lev_money_positions_short=0,
+                             asset_mgr_positions_long=0, asset_mgr_positions_short=long))
+    prices = pd.Series(1., index=dates)
+    monkeypatch.setattr(drivers, "NOW", NOW)
+    monkeypatch.setattr(drivers, "get", lambda *a, **kw: json.dumps(rows))
+    monkeypatch.setattr(drivers, "yahoo", lambda sym: prices)
+    px = {k: prices for _, _, _, k, _ in drivers.CFTC_FX if k}
+    out = drivers.cftc_usd(px)
+    assert out["lev"]["pct_3y"] == round(100/157)
+    assert out["am"]["pct_3y"] == 100
+    assert out["lev"]["as_of"] == str(last)
+    px["USDJPY"] = prices.iloc[:-1]
+    with pytest.raises(ValueError, match="incomplete"):
+        drivers.cftc_usd(px)
+
+
+def test_flat_spread_has_no_against_rates_tag():
+    rates = [{"chg_1m": 0., "usd_1m": 1., "ccy": "EUR"}]
+    assert drivers.regime({"rates": rates})["bits"] == []
