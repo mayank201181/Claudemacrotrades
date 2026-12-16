@@ -1,0 +1,7 @@
+Generated paired 20/60 correlations, previous-month correlation and 60 beta 137
+Centred OLS 60, dates, R² and linked 21-change totals 15 factor contributions 46
+120-session official-spread models incl exact reciprocal 2
+Down-day betas and sell-America dates matched on common sample
+Lag bp weekly beta windows 20 horizon checks 60 nonempty flags 16
+Lag % weekly beta windows 21 horizon checks 63 nonempty flags 4
+MA5 crosses, ties and strict 5-close breakouts 1458 of 1458

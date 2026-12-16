@@ -1,0 +1,57 @@
+{
+  "checked_at": "2026-12-16T17:54:08.868688+00:00",
+  "series": {
+    "AU10Y": {
+      "as_of_observed": false,
+      "latest_through_cut": "2026-12-09",
+      "published": {
+        "AU10Y": "2026-12-09"
+      }
+    },
+    "BRENT_FUT": {
+      "as_of_observed": true,
+      "latest_through_cut": "2026-12-15",
+      "published": {
+        "BRENT_FUT/range": "2026-12-14"
+      }
+    },
+    "COPPER": {
+      "published": {
+        "COPPER": "2026-12-14"
+      },
+      "reason": "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      "status": "source_blocked"
+    },
+    "FXI": {
+      "as_of_observed": true,
+      "latest_through_cut": "2026-12-15",
+      "published": {
+        "FXI/range": "2026-12-14"
+      }
+    },
+    "UK10Y": {
+      "as_of_observed": false,
+      "latest_through_cut": "2026-12-14",
+      "published": {
+        "UK10Y": "2026-12-14"
+      }
+    },
+    "XAGUSD": {
+      "published": {
+        "XAGUSD": "2026-12-14",
+        "XAGUSD/range": "2026-12-14"
+      },
+      "reason": "HTTP Error 403: Forbidden",
+      "status": "source_blocked"
+    },
+    "XAUUSD": {
+      "published": {
+        "XAUUSD": "2026-12-14",
+        "XAUUSD/range": "2026-12-14"
+      },
+      "reason": "HTTP Error 403: Forbidden",
+      "status": "source_blocked"
+    }
+  },
+  "through": "2026-12-15"
+}
