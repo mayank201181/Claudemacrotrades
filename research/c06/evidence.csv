@@ -18,6 +18,8 @@ G5-14,research/c06/challenge/g2g5/thresholds_fixed.json,https://github.com/mayan
 G4-34,research/c06/challenge/imf/structural.py,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/challenge/imf/structural.py
 G4-34,research/c06/challenge/imf/structural.csv,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/challenge/imf/structural.csv
 G4-34,research/c06/challenge/imf/sources.csv,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/challenge/imf/sources.csv
+G4-34,research/c06/challenge/imf/april.py,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/challenge/imf/april.py
+G4-34,research/c06/challenge/imf/april.csv,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/challenge/imf/april.csv
 G4-34,research/c06/test_country_audit.py,https://github.com/mayank201181/Claudemacrotrades/blob/1abb25ce76b7cbcadbf1164537e3598dfe53d860/research/c06/test_country_audit.py
 G4-02,research/c06/policy/extract.mjs,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/policy/extract.mjs
 G4-02,research/c06/policy/decisions.csv,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/policy/decisions.csv

@@ -20,6 +20,9 @@ def sources():
     for r in read_rows(ROOT / "challenge/imf/checks.csv"):
         if r["check"] == "agrees":
             yield "imf/checks", r["country"]+"/"+r["indicator"], r["published_date"]
+    for r in read_rows(ROOT / "challenge/imf/april.csv"):
+        if r["check"] == "agrees":
+            yield "imf/april", r["country"]+"/"+r["indicator"], r["observation"]
     for r in read_rows(ROOT / "challenge/wdi/checks.csv"):
         if r["check"] == "agrees" and r["scope"] == "current":
             assert r["edition_year"] == r["last_year"]

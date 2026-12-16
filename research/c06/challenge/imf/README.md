@@ -30,6 +30,14 @@ Financing needs changed by −9.1 pp for Japan, −6.7 pp for Singapore and −5
 
 Run `python research/c06/challenge/imf/structural.py ../g4` with the cache below and the two later Countries builds. The script checks the original text hashes and merged column counts before matching. It reads real printed cells. The draft tests use a synthetic compressed PDF to exercise the existing decoder and both failure stages. No successful live binary PDF refresh is asserted.
 
+## Check the retained April edition separately
+
+The [IMF eLibrary](https://www.elibrary.imf.org/display/book/9798229042512/CH004.xml) gives 15 April 2026 as the print date. All 62 retained dates agree. The [full April book](https://www.imf.org/-/media/files/publications/fiscal-monitor/2026/april/english/text.pdf) confirms [61 of the 62 values](april.csv). Of these 61, 51 differ in October and ten remain the same at printed precision. This check tests the edition and numbers that were displayed. The October comparison tests whether the dashboard used the latest edition.
+
+**Do not infer an Australia error.** The extracted A23 text leaves Australia’s financing need blank and shows the displayed number on the adjacent Austria line. It also orders financing need and term to maturity differently in A23 and A24. The check follows each table’s own headings and requires the expected units. There is no verified visual or binary comparison of that blank with the mapped appendix. The Australia row remains unresolved. Its displayed number still differs from the October table. That is why 52 dashboard entries differ from October but only 51 changes have verified printed figures at both dates.
+
+Run [april.mjs](april.mjs) with the Exa text reader. Save the metadata under `$C06_CACHE/apr-paper/0.md` and the tables under `$C06_CACHE/full-april/432417.md`. Run `python research/c06/challenge/imf/april.py` and compare the [two receipts](april_sources.csv). Text offsets depend on extraction and may change. Neither check validates a live PDF download by the dashboard.
+
 ## Reproduction
 
 After the shared snapshot, pass Exa’s public fetch function to `readEditions` in [fetch.mjs](fetch.mjs). Save each returned string under `C06_CACHE/imf-paper/<key>.md` outside Git. Run `python research/c06/challenge/imf/check.py`. The [manifest](sources.csv) records the original publication, text offset, time cached and SHA-256. Text extraction may change table layouts. The parser checks the year headings and rejects duplicated fiscal matches. Rows headed by individual member states must never inherit the euro-area aggregate label.

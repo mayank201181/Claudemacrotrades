@@ -3,6 +3,7 @@ Australia/budget_balance_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf
 Australia/exports_top5_partners,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 Australia/exports_top5_products,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 Australia/fao_food_price_index,2026-11-30,www.fao.org,source_blocked,challenge/fao/checks.csv,1
+Australia/government_debt_average_maturity,2026-04-15,api.imf.org,source_blocked,challenge/imf/april.csv,1
 Australia/government_debt_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
 Australia/government_revenue_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
 Australia/government_spending_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
@@ -18,13 +19,16 @@ Australia/imports_top5_partners,2023-12-31,wits.worldbank.org,source_blocked,cha
 Australia/imports_top5_products,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 Australia/main_commodity_export,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 Australia/net_fdi_inflows_gdp,2025-12-31,api.worldbank.org,source_blocked,challenge/wdi/checks.csv,1
+Australia/nonresident_government_debt_share,2026-04-15,api.imf.org,source_blocked,challenge/imf/april.csv,1
 Brazil/budget_balance_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
 Brazil/exports_top5_partners,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 Brazil/exports_top5_products,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 Brazil/fao_food_price_index,2026-11-30,www.fao.org,source_blocked,challenge/fao/checks.csv,1
+Brazil/government_debt_average_maturity,2026-04-15,api.imf.org,source_blocked,challenge/imf/april.csv,1
 Brazil/government_debt_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
 Brazil/government_revenue_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
 Brazil/government_spending_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Brazil/gross_financing_need_gdp,2026-04-15,api.imf.org,source_blocked,challenge/imf/april.csv,1
 Brazil/imf_budget_balance_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
 Brazil/imf_budget_balance_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
 Brazil/imf_government_debt_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
@@ -37,13 +41,16 @@ Brazil/imports_top5_partners,2023-12-31,wits.worldbank.org,source_blocked,challe
 Brazil/imports_top5_products,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 Brazil/main_commodity_export,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 Brazil/net_fdi_inflows_gdp,2025-12-31,api.worldbank.org,source_blocked,challenge/wdi/checks.csv,1
+Brazil/nonresident_government_debt_share,2026-04-15,api.imf.org,source_blocked,challenge/imf/april.csv,1
 Canada/budget_balance_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,2
 Canada/exports_top5_partners,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 Canada/exports_top5_products,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 Canada/fao_food_price_index,2026-11-30,www.fao.org,source_blocked,challenge/fao/checks.csv,1
+Canada/government_debt_average_maturity,2026-04-15,api.imf.org,source_blocked,challenge/imf/april.csv,1
 Canada/government_debt_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,2
 Canada/government_revenue_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
 Canada/government_spending_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Canada/gross_financing_need_gdp,2026-04-15,api.imf.org,source_blocked,challenge/imf/april.csv,1
 Canada/imf_budget_balance_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,2
 Canada/imf_budget_balance_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,2
 Canada/imf_government_debt_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,2
@@ -56,10 +63,12 @@ Canada/imports_top5_partners,2023-12-31,wits.worldbank.org,source_blocked,challe
 Canada/imports_top5_products,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 Canada/main_commodity_export,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 Canada/net_fdi_inflows_gdp,2025-12-31,api.worldbank.org,source_blocked,challenge/wdi/checks.csv,1
+Canada/nonresident_government_debt_share,2026-04-15,api.imf.org,source_blocked,challenge/imf/april.csv,1
 China/budget_balance_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
 China/exports_top5_partners,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 China/exports_top5_products,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 China/fao_food_price_index,2026-11-30,www.fao.org,source_blocked,challenge/fao/checks.csv,1
+China/government_debt_average_maturity,2026-04-15,api.imf.org,source_blocked,challenge/imf/april.csv,1
 China/government_debt_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
 China/government_revenue_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
 China/government_spending_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
@@ -74,6 +83,7 @@ China/imf_inflation_this_year,2026-10-13,api.imf.org,source_blocked,challenge/im
 China/imports_top5_partners,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 China/imports_top5_products,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 China/net_fdi_inflows_gdp,2025-12-31,api.worldbank.org,source_blocked,challenge/wdi/checks.csv,1
+China/nonresident_government_debt_share,2026-04-15,api.imf.org,source_blocked,challenge/imf/april.csv,1
 Euro area/budget_balance_gdp,2026-06-30,ec.europa.eu,source_blocked,challenge/euro/matches.csv,1
 Euro area/capital_goods_output,2026-10-31,ec.europa.eu,source_blocked,challenge/euro/matches.csv,1
 Euro area/employment,2026-09-30,ec.europa.eu,source_blocked,challenge/euro/matches.csv,1
@@ -102,29 +112,37 @@ Euro area/retail_sales,2026-10-31,ec.europa.eu,source_blocked,challenge/euro/mat
 Euro area/unemployment,2026-10-31,ec.europa.eu,source_blocked,challenge/euro/matches.csv,1
 France/exports_top5_partners,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 France/exports_top5_products,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
+France/government_debt_average_maturity,2026-04-15,api.imf.org,source_blocked,challenge/imf/april.csv,1
+France/gross_financing_need_gdp,2026-04-15,api.imf.org,source_blocked,challenge/imf/april.csv,1
 France/house_prices_quarterly,2026-06-30,ec.europa.eu,source_blocked,challenge/euro/matches.csv,1
 France/household_saving_rate,2026-06-30,ec.europa.eu,source_blocked,challenge/euro/matches.csv,1
 France/imports_top5_partners,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 France/imports_top5_products,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 France/main_commodity_export,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 France/manufacturing_selling_prices_survey,2026-11-30,economy-finance.ec.europa.eu,source_blocked,challenge/euro/matches.csv,1
+France/nonresident_government_debt_share,2026-04-15,api.imf.org,source_blocked,challenge/imf/april.csv,1
 France/services_demand_survey,2026-11-30,economy-finance.ec.europa.eu,source_blocked,challenge/euro/matches.csv,1
 Germany/exports_top5_partners,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 Germany/exports_top5_products,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
+Germany/government_debt_average_maturity,2026-04-15,api.imf.org,source_blocked,challenge/imf/april.csv,1
+Germany/gross_financing_need_gdp,2026-04-15,api.imf.org,source_blocked,challenge/imf/april.csv,1
 Germany/house_prices_quarterly,2026-06-30,ec.europa.eu,source_blocked,challenge/euro/matches.csv,1
 Germany/household_saving_rate,2026-06-30,ec.europa.eu,source_blocked,challenge/euro/matches.csv,1
 Germany/imports_top5_partners,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 Germany/imports_top5_products,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 Germany/manufacturing_confidence,2026-11-30,economy-finance.ec.europa.eu,source_blocked,challenge/euro/matches.csv,1
+Germany/nonresident_government_debt_share,2026-04-15,api.imf.org,source_blocked,challenge/imf/april.csv,1
 Germany/services_confidence,2026-11-30,economy-finance.ec.europa.eu,source_blocked,challenge/euro/matches.csv,1
 Germany/services_demand_survey,2026-11-30,economy-finance.ec.europa.eu,source_blocked,challenge/euro/matches.csv,1
 India/budget_balance_gdp,2025-03-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
 India/exports_top5_partners,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 India/exports_top5_products,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 India/fao_food_price_index,2026-11-30,www.fao.org,source_blocked,challenge/fao/checks.csv,1
+India/government_debt_average_maturity,2026-04-15,api.imf.org,source_blocked,challenge/imf/april.csv,1
 India/government_debt_gdp,2025-03-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
 India/government_revenue_gdp,2025-03-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
 India/government_spending_gdp,2025-03-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+India/gross_financing_need_gdp,2026-04-15,api.imf.org,source_blocked,challenge/imf/april.csv,1
 India/imf_budget_balance_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
 India/imf_budget_balance_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
 India/imf_government_debt_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
@@ -137,13 +155,16 @@ India/imports_top5_partners,2023-12-31,wits.worldbank.org,source_blocked,challen
 India/imports_top5_products,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 India/main_commodity_export,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 India/net_fdi_inflows_gdp,2025-12-31,api.worldbank.org,source_blocked,challenge/wdi/checks.csv,1
+India/nonresident_government_debt_share,2026-04-15,api.imf.org,source_blocked,challenge/imf/april.csv,1
 Indonesia/budget_balance_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
 Indonesia/exports_top5_partners,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 Indonesia/exports_top5_products,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 Indonesia/fao_food_price_index,2026-11-30,www.fao.org,source_blocked,challenge/fao/checks.csv,1
+Indonesia/government_debt_average_maturity,2026-04-15,api.imf.org,source_blocked,challenge/imf/april.csv,1
 Indonesia/government_debt_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
 Indonesia/government_revenue_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
 Indonesia/government_spending_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Indonesia/gross_financing_need_gdp,2026-04-15,api.imf.org,source_blocked,challenge/imf/april.csv,1
 Indonesia/imf_budget_balance_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
 Indonesia/imf_budget_balance_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
 Indonesia/imf_government_debt_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
@@ -156,13 +177,17 @@ Indonesia/imports_top5_partners,2023-12-31,wits.worldbank.org,source_blocked,cha
 Indonesia/imports_top5_products,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 Indonesia/main_commodity_export,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 Indonesia/net_fdi_inflows_gdp,2025-12-31,api.worldbank.org,source_blocked,challenge/wdi/checks.csv,1
+Indonesia/nonresident_government_debt_share,2026-04-15,api.imf.org,source_blocked,challenge/imf/april.csv,1
 Italy/exports_top5_partners,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 Italy/exports_top5_products,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
+Italy/government_debt_average_maturity,2026-04-15,api.imf.org,source_blocked,challenge/imf/april.csv,1
+Italy/gross_financing_need_gdp,2026-04-15,api.imf.org,source_blocked,challenge/imf/april.csv,1
 Italy/house_prices_quarterly,2026-06-30,ec.europa.eu,source_blocked,challenge/euro/matches.csv,1
 Italy/household_saving_rate,2026-06-30,ec.europa.eu,source_blocked,challenge/euro/matches.csv,1
 Italy/imports_top5_partners,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 Italy/imports_top5_products,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 Italy/main_commodity_export,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
+Italy/nonresident_government_debt_share,2026-04-15,api.imf.org,source_blocked,challenge/imf/april.csv,1
 Italy/rent_cpi,2026-10-31,ec.europa.eu,source_blocked,challenge/euro/matches.csv,1
 Italy/services_confidence,2026-11-30,economy-finance.ec.europa.eu,source_blocked,challenge/euro/matches.csv,1
 Italy/services_demand_survey,2026-11-30,economy-finance.ec.europa.eu,source_blocked,challenge/euro/matches.csv,1
@@ -170,9 +195,11 @@ Japan/budget_balance_gdp,2024-12-31,api.imf.org,source_blocked,challenge/imf/che
 Japan/exports_top5_partners,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 Japan/exports_top5_products,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 Japan/fao_food_price_index,2026-11-30,www.fao.org,source_blocked,challenge/fao/checks.csv,1
+Japan/government_debt_average_maturity,2026-04-15,api.imf.org,source_blocked,challenge/imf/april.csv,1
 Japan/government_debt_gdp,2024-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,2
 Japan/government_revenue_gdp,2024-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
 Japan/government_spending_gdp,2024-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Japan/gross_financing_need_gdp,2026-04-15,api.imf.org,source_blocked,challenge/imf/april.csv,1
 Japan/imf_budget_balance_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,2
 Japan/imf_budget_balance_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,2
 Japan/imf_government_debt_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,2
@@ -184,12 +211,14 @@ Japan/imf_inflation_this_year,2026-10-13,api.imf.org,source_blocked,challenge/im
 Japan/imports_top5_partners,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 Japan/imports_top5_products,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 Japan/net_fdi_inflows_gdp,2025-12-31,api.worldbank.org,source_blocked,challenge/wdi/checks.csv,1
+Japan/nonresident_government_debt_share,2026-04-15,api.imf.org,source_blocked,challenge/imf/april.csv,1
 Japan/trade_openness_gdp,2024-12-31,api.worldbank.org,source_blocked,challenge/wdi/checks.csv,1
 Japan/wages,2026-09-30,www.e-stat.go.jp,source_blocked,challenge/releases/checks.json,1
 Malaysia/budget_balance_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
 Malaysia/exports_top5_partners,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 Malaysia/exports_top5_products,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 Malaysia/fao_food_price_index,2026-11-30,www.fao.org,source_blocked,challenge/fao/checks.csv,1
+Malaysia/government_debt_average_maturity,2026-04-15,api.imf.org,source_blocked,challenge/imf/april.csv,1
 Malaysia/government_debt_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
 Malaysia/government_revenue_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
 Malaysia/government_spending_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
@@ -205,13 +234,16 @@ Malaysia/imports_top5_partners,2023-12-31,wits.worldbank.org,source_blocked,chal
 Malaysia/imports_top5_products,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 Malaysia/main_commodity_export,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 Malaysia/net_fdi_inflows_gdp,2025-12-31,api.worldbank.org,source_blocked,challenge/wdi/checks.csv,1
+Malaysia/nonresident_government_debt_share,2026-04-15,api.imf.org,source_blocked,challenge/imf/april.csv,1
 Mexico/budget_balance_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
 Mexico/exports_top5_partners,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 Mexico/exports_top5_products,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 Mexico/fao_food_price_index,2026-11-30,www.fao.org,source_blocked,challenge/fao/checks.csv,1
+Mexico/government_debt_average_maturity,2026-04-15,api.imf.org,source_blocked,challenge/imf/april.csv,1
 Mexico/government_debt_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
 Mexico/government_revenue_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
 Mexico/government_spending_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Mexico/gross_financing_need_gdp,2026-04-15,api.imf.org,source_blocked,challenge/imf/april.csv,1
 Mexico/imf_budget_balance_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
 Mexico/imf_budget_balance_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
 Mexico/imf_government_debt_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
@@ -224,9 +256,12 @@ Mexico/imports_top5_partners,2023-12-31,wits.worldbank.org,source_blocked,challe
 Mexico/imports_top5_products,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 Mexico/main_commodity_export,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 Mexico/net_fdi_inflows_gdp,2025-12-31,api.worldbank.org,source_blocked,challenge/wdi/checks.csv,1
+Mexico/nonresident_government_debt_share,2026-04-15,api.imf.org,source_blocked,challenge/imf/april.csv,1
 New Zealand/exports_top5_partners,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 New Zealand/exports_top5_products,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 New Zealand/fao_food_price_index,2026-11-30,www.fao.org,source_blocked,challenge/fao/checks.csv,1
+New Zealand/government_debt_average_maturity,2026-04-15,api.imf.org,source_blocked,challenge/imf/april.csv,1
+New Zealand/gross_financing_need_gdp,2026-04-15,api.imf.org,source_blocked,challenge/imf/april.csv,1
 New Zealand/imf_growth_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,2
 New Zealand/imf_growth_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,2
 New Zealand/imf_inflation_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
@@ -235,14 +270,17 @@ New Zealand/imports_top5_partners,2023-12-31,wits.worldbank.org,source_blocked,c
 New Zealand/imports_top5_products,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 New Zealand/main_commodity_export,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 New Zealand/net_fdi_inflows_gdp,2025-12-31,api.worldbank.org,source_blocked,challenge/wdi/checks.csv,1
+New Zealand/nonresident_government_debt_share,2026-04-15,api.imf.org,source_blocked,challenge/imf/april.csv,1
 New Zealand/trade_openness_gdp,2024-12-31,api.worldbank.org,source_blocked,challenge/wdi/checks.csv,1
 Philippines/budget_balance_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
 Philippines/exports_top5_partners,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 Philippines/exports_top5_products,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 Philippines/fao_food_price_index,2026-11-30,www.fao.org,source_blocked,challenge/fao/checks.csv,1
+Philippines/government_debt_average_maturity,2026-04-15,api.imf.org,source_blocked,challenge/imf/april.csv,1
 Philippines/government_debt_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
 Philippines/government_revenue_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
 Philippines/government_spending_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Philippines/gross_financing_need_gdp,2026-04-15,api.imf.org,source_blocked,challenge/imf/april.csv,1
 Philippines/imf_budget_balance_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
 Philippines/imf_budget_balance_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
 Philippines/imf_government_debt_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
@@ -255,9 +293,12 @@ Philippines/imports_top5_partners,2023-12-31,wits.worldbank.org,source_blocked,c
 Philippines/imports_top5_products,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 Philippines/main_commodity_export,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 Philippines/net_fdi_inflows_gdp,2025-12-31,api.worldbank.org,source_blocked,challenge/wdi/checks.csv,1
+Philippines/nonresident_government_debt_share,2026-04-15,api.imf.org,source_blocked,challenge/imf/april.csv,1
 Singapore/exports_top5_partners,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 Singapore/exports_top5_products,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 Singapore/fao_food_price_index,2026-11-30,www.fao.org,source_blocked,challenge/fao/checks.csv,1
+Singapore/government_debt_average_maturity,2026-04-15,api.imf.org,source_blocked,challenge/imf/april.csv,1
+Singapore/gross_financing_need_gdp,2026-04-15,api.imf.org,source_blocked,challenge/imf/april.csv,1
 Singapore/imf_growth_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,2
 Singapore/imf_growth_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,2
 Singapore/imf_inflation_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
@@ -266,14 +307,17 @@ Singapore/imports_top5_partners,2023-12-31,wits.worldbank.org,source_blocked,cha
 Singapore/imports_top5_products,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 Singapore/main_commodity_export,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 Singapore/net_fdi_inflows_gdp,2025-12-31,api.worldbank.org,source_blocked,challenge/wdi/checks.csv,1
+Singapore/nonresident_government_debt_share,2026-04-15,api.imf.org,source_blocked,challenge/imf/april.csv,1
 South Africa/budget_balance_gdp,2024-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
 South Africa/current_account_gdp,2026-09-30,custom.resbank.co.za,source_blocked,challenge/releases/checks.json,1
 South Africa/exports_top5_partners,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 South Africa/exports_top5_products,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 South Africa/fao_food_price_index,2026-11-30,www.fao.org,source_blocked,challenge/fao/checks.csv,1
+South Africa/government_debt_average_maturity,2026-04-15,api.imf.org,source_blocked,challenge/imf/april.csv,1
 South Africa/government_debt_gdp,2024-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
 South Africa/government_revenue_gdp,2024-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
 South Africa/government_spending_gdp,2024-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+South Africa/gross_financing_need_gdp,2026-04-15,api.imf.org,source_blocked,challenge/imf/april.csv,1
 South Africa/imf_budget_balance_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
 South Africa/imf_budget_balance_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
 South Africa/imf_government_debt_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
@@ -286,13 +330,16 @@ South Africa/imports_top5_partners,2023-12-31,wits.worldbank.org,source_blocked,
 South Africa/imports_top5_products,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 South Africa/main_commodity_export,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 South Africa/net_fdi_inflows_gdp,2025-12-31,api.worldbank.org,source_blocked,challenge/wdi/checks.csv,1
+South Africa/nonresident_government_debt_share,2026-04-15,api.imf.org,source_blocked,challenge/imf/april.csv,1
 South Korea/budget_balance_gdp,2024-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
 South Korea/exports_top5_partners,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 South Korea/exports_top5_products,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 South Korea/fao_food_price_index,2026-11-30,www.fao.org,source_blocked,challenge/fao/checks.csv,1
+South Korea/government_debt_average_maturity,2026-04-15,api.imf.org,source_blocked,challenge/imf/april.csv,1
 South Korea/government_debt_gdp,2024-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
 South Korea/government_revenue_gdp,2024-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
 South Korea/government_spending_gdp,2024-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+South Korea/gross_financing_need_gdp,2026-04-15,api.imf.org,source_blocked,challenge/imf/april.csv,1
 South Korea/imf_budget_balance_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
 South Korea/imf_budget_balance_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
 South Korea/imf_government_debt_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
@@ -305,8 +352,11 @@ South Korea/imports_top5_partners,2023-12-31,wits.worldbank.org,source_blocked,c
 South Korea/imports_top5_products,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 South Korea/main_commodity_export,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 South Korea/net_fdi_inflows_gdp,2025-12-31,api.worldbank.org,source_blocked,challenge/wdi/checks.csv,1
+South Korea/nonresident_government_debt_share,2026-04-15,api.imf.org,source_blocked,challenge/imf/april.csv,1
 Spain/exports_top5_partners,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 Spain/exports_top5_products,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
+Spain/government_debt_average_maturity,2026-04-15,api.imf.org,source_blocked,challenge/imf/april.csv,1
+Spain/gross_financing_need_gdp,2026-04-15,api.imf.org,source_blocked,challenge/imf/april.csv,1
 Spain/house_prices_quarterly,2026-06-30,ec.europa.eu,source_blocked,challenge/euro/matches.csv,1
 Spain/household_saving_rate,2026-06-30,ec.europa.eu,source_blocked,challenge/euro/matches.csv,1
 Spain/imports_top5_partners,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
@@ -315,13 +365,16 @@ Spain/main_commodity_export,2023-12-31,wits.worldbank.org,source_blocked,challen
 Spain/manufacturing_confidence,2026-11-30,economy-finance.ec.europa.eu,source_blocked,challenge/euro/matches.csv,1
 Spain/manufacturing_order_books,2026-11-30,economy-finance.ec.europa.eu,source_blocked,challenge/euro/matches.csv,1
 Spain/manufacturing_selling_prices_survey,2026-11-30,economy-finance.ec.europa.eu,source_blocked,challenge/euro/matches.csv,1
+Spain/nonresident_government_debt_share,2026-04-15,api.imf.org,source_blocked,challenge/imf/april.csv,1
 Switzerland/budget_balance_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
 Switzerland/exports_top5_partners,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 Switzerland/exports_top5_products,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 Switzerland/fao_food_price_index,2026-11-30,www.fao.org,source_blocked,challenge/fao/checks.csv,1
+Switzerland/government_debt_average_maturity,2026-04-15,api.imf.org,source_blocked,challenge/imf/april.csv,1
 Switzerland/government_debt_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
 Switzerland/government_revenue_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
 Switzerland/government_spending_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Switzerland/gross_financing_need_gdp,2026-04-15,api.imf.org,source_blocked,challenge/imf/april.csv,1
 Switzerland/imf_budget_balance_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
 Switzerland/imf_budget_balance_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
 Switzerland/imf_government_debt_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
@@ -334,6 +387,7 @@ Switzerland/imports_top5_partners,2023-12-31,wits.worldbank.org,source_blocked,c
 Switzerland/imports_top5_products,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 Switzerland/main_commodity_export,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 Switzerland/net_fdi_inflows_gdp,2025-12-31,api.worldbank.org,source_blocked,challenge/wdi/checks.csv,1
+Switzerland/nonresident_government_debt_share,2026-04-15,api.imf.org,source_blocked,challenge/imf/april.csv,1
 Taiwan/fao_food_price_index,2026-11-30,www.fao.org,source_blocked,challenge/fao/checks.csv,1
 Taiwan/imf_growth_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
 Taiwan/imf_growth_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
@@ -343,6 +397,7 @@ Thailand/budget_balance_gdp,2025-09-30,api.imf.org,source_blocked,challenge/imf/
 Thailand/exports_top5_partners,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 Thailand/exports_top5_products,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 Thailand/fao_food_price_index,2026-11-30,www.fao.org,source_blocked,challenge/fao/checks.csv,1
+Thailand/government_debt_average_maturity,2026-04-15,api.imf.org,source_blocked,challenge/imf/april.csv,1
 Thailand/government_debt_gdp,2025-09-30,api.imf.org,source_blocked,challenge/imf/checks.csv,1
 Thailand/government_revenue_gdp,2025-09-30,api.imf.org,source_blocked,challenge/imf/checks.csv,1
 Thailand/government_spending_gdp,2025-09-30,api.imf.org,source_blocked,challenge/imf/checks.csv,1
@@ -358,13 +413,16 @@ Thailand/imports_top5_partners,2023-12-31,wits.worldbank.org,source_blocked,chal
 Thailand/imports_top5_products,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 Thailand/main_commodity_export,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 Thailand/net_fdi_inflows_gdp,2025-12-31,api.worldbank.org,source_blocked,challenge/wdi/checks.csv,1
+Thailand/nonresident_government_debt_share,2026-04-15,api.imf.org,source_blocked,challenge/imf/april.csv,1
 United Kingdom/budget_balance_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,2
 United Kingdom/exports_top5_partners,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 United Kingdom/exports_top5_products,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 United Kingdom/fao_food_price_index,2026-11-30,www.fao.org,source_blocked,challenge/fao/checks.csv,1
+United Kingdom/government_debt_average_maturity,2026-04-15,api.imf.org,source_blocked,challenge/imf/april.csv,1
 United Kingdom/government_debt_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,2
 United Kingdom/government_revenue_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
 United Kingdom/government_spending_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+United Kingdom/gross_financing_need_gdp,2026-04-15,api.imf.org,source_blocked,challenge/imf/april.csv,1
 United Kingdom/imf_budget_balance_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,2
 United Kingdom/imf_budget_balance_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,2
 United Kingdom/imf_government_debt_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,2
@@ -377,6 +435,7 @@ United Kingdom/imports_top5_partners,2023-12-31,wits.worldbank.org,source_blocke
 United Kingdom/imports_top5_products,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 United Kingdom/main_commodity_export,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 United Kingdom/net_fdi_inflows_gdp,2025-12-31,api.worldbank.org,source_blocked,challenge/wdi/checks.csv,1
+United Kingdom/nonresident_government_debt_share,2026-04-15,api.imf.org,source_blocked,challenge/imf/april.csv,1
 United States/budget_balance_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,2
 United States/core_cpi_mom,2026-11-01,fred.stlouisfed.org,source_blocked,challenge/us/checks.csv,1
 United States/core_cpi_yoy,2026-11-01,fred.stlouisfed.org,source_blocked,challenge/us/checks.csv,1
@@ -388,9 +447,11 @@ United States/exports_top5_partners,2023-12-31,wits.worldbank.org,source_blocked
 United States/exports_top5_products,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 United States/fao_food_price_index,2026-11-30,www.fao.org,source_blocked,challenge/fao/checks.csv,1
 United States/fed_wei,2026-12-05,fred.stlouisfed.org,source_blocked,challenge/us/checks.csv,1
+United States/government_debt_average_maturity,2026-04-15,api.imf.org,source_blocked,challenge/imf/april.csv,1
 United States/government_debt_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,2
 United States/government_revenue_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
 United States/government_spending_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+United States/gross_financing_need_gdp,2026-04-15,api.imf.org,source_blocked,challenge/imf/april.csv,1
 United States/hourly_earnings,2026-11-30,fred.stlouisfed.org,source_blocked,challenge/us/checks.csv,1
 United States/hourly_earnings_all,2026-11-30,fred.stlouisfed.org,source_blocked,challenge/us/checks.csv,1
 United States/hours_worked,2026-11-30,fred.stlouisfed.org,source_blocked,challenge/us/checks.csv,1
