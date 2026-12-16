@@ -109,6 +109,13 @@ G6-03,research/c06/g6/adversarial.py,https://github.com/mayank201181/Claudemacro
 G6-03,research/c06/g6/adversarial.txt,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/g6/adversarial.txt
 G7-01,research/c06/g7/adversarial.py,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/g7/adversarial.py
 G7-01,research/c06/g7/adversarial.txt,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/g7/adversarial.txt
+G7-01,research/c06/g7/release_files.py,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/g7/release_files.py
+G7-01,research/c06/g7/files_main.json,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/g7/files_main.json
+G7-01,research/c06/g7/files_fix.json,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/g7/files_fix.json
+G7-01,research/c06/g7/sample.py,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/g7/sample.py
+G7-01,research/c06/g7/availability.csv,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/g7/availability.csv
+G7-01,research/c06/g7/transition.py,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/g7/transition.py
+G7-01,research/c06/g7/actual.json,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/g7/actual.json
 G7-02,research/c06/g7/coverage.py,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/g7/coverage.py
 G7-02,research/c06/g7/coverage.txt,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/g7/coverage.txt
 G7-02,research/c06/g7/public_replay.py,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/g7/public_replay.py
