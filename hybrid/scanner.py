@@ -138,6 +138,19 @@ def _load_input(raw_dir, metadata, as_of, previous_meta=None):
             prices[sym] = s
     return by_id,prices
 
+def _rate_move(start, end):
+    """Preserve inclusive bp strikes on a 0.01 bp quote grid.
+
+    US curves may already contain the roundoff from subtracting two yields.
+    Allow that noise at each endpoint only. Use the kernel's bp / 100
+    convention so 10.1 bp in the score and in the strike compare identically.
+    """
+    a, b = np.rint(start*10000), np.rint(end*10000)
+    tol = 8*np.finfo(float).eps  # absolute percentage points, well below a quoted tick
+    grid = (np.abs(start-a/10000) <= tol) & (np.abs(end-b/10000) <= tol)
+    return np.where(grid, ((b-a)/100)/100, end-start)
+
+
 def _regimes(series,meta):
     """At least three available matching start-date factors for current desk/A37."""
     s = lambda symbol: series.get(symbol, pd.Series(dtype=float))
@@ -151,7 +164,8 @@ def _regimes(series,meta):
             mean = x.rolling(50,min_periods=50).mean()
         return (x>mean).astype(float).where(mean.notna())
     vix = s("VIX")
-    slope = (s("US10Y") - s("US2Y"))*100
+    short, long = s("US2Y").align(s("US10Y"))
+    slope = pd.Series(_rate_move(short.to_numpy(), long.to_numpy())*100, index=short.index)
     vclass = pd.Series(np.where(vix<15,0,np.where(vix<=20,1,2)),index=vix.index)
     yclass = pd.Series(np.where(slope<0,0,np.where(slope<=50,1,2)),index=slope.index)
     table = pd.concat([trend("DXY"),vclass.where(vix.notna()),yclass.where(slope.notna()),trend("SPX")],
@@ -166,7 +180,7 @@ def _regimes(series,meta):
 def _changes(levels, tenor, is_rate):
     start, end = levels[:-tenor], levels[tenor:]
     if is_rate:
-        return np.ascontiguousarray(end-start)
+        return np.ascontiguousarray(_rate_move(start, end))
     return np.ascontiguousarray(np.divide(end-start,np.abs(start),out=np.full(len(start),np.nan),
                                           where=start!=0)*100)
 

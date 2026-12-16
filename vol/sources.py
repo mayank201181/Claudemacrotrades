@@ -274,7 +274,12 @@ def refresh(root, as_of, hybrid_cache=None, now=None, workers=6, offline=False, 
         recheck=sym in METALS and old_meta.get("ohlc_rows",0)==0 and (not old_meta.get("last_native_attempt") or (as_of-date.fromisoformat(old_meta["last_native_attempt"])).days>=1)
         attempt=old_meta.get("last_native_attempt")
         providers=[]
-        already_verified=bool(old) and old_meta.get("status")=="ok" and old_meta.get("as_of")==str(as_of) and since>b.START
+        # A prior "ok" can be several days behind. A rerun for the same
+        # desk date still needs to check for a late close or missing range.
+        last=max(old,default="")
+        needs_range=old_meta.get("provider") in ("Yahoo Finance","Dukascopy")
+        complete=last>=str(as_of) and (not needs_range or None not in old[last][1:3])
+        already_verified=complete and old_meta.get("status")=="ok" and old_meta.get("as_of")==str(as_of) and since>b.START
         # A matching Hybrid generation can carry a newly posted or corrected
         # official curve even when this Vol cache has the same service date.
         if already_verified and not recheck and sym not in RATES:

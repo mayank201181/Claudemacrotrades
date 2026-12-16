@@ -12,6 +12,7 @@ import gzip
 import json
 import math
 from datetime import date, datetime, timedelta
+from decimal import Decimal
 from pathlib import Path
 from statistics import median
 import numpy as np
@@ -75,6 +76,8 @@ def split_after(dates,meta):
 def history(dates,bars,T,bp=False,breaks=()):
     """Scalar iteration from first admissible entry; the entry high/low is excluded."""
     out=[];breaks=set(breaks)
+    if bp:
+        bars=[[Decimal(str(x)) if number(x) is not None else None for x in bar] for bar in bars]
     for i in range(len(bars)-T):
         sub=bars[i:i+T+1];close=[r[0] for r in sub]
         first,last=close[0],close[-1]
@@ -84,22 +87,22 @@ def history(dates,bars,T,bp=False,breaks=()):
             out.append(row)
             continue
         if bp or (first>0 and last>0):
-            value=100*abs(last-first) if bp else 100*abs(math.log(last/first))
+            value=float(100*abs(last-first)) if bp else 100*abs(math.log(last/first))
             row["terminal_abs"]=value
             row["rv"]=value*math.sqrt(math.pi*.5*252/T)
         if bp or first>0:
-            row["spot_move"]=100*abs(last-first)/(1 if bp else first)
+            row["spot_move"]=value if bp else 100*abs(last-first)/first
         if bp or min(close)>0:
             increments=[100*(y-x) if bp else 100*math.log(y/x) for x,y in zip(close,close[1:])]
             row["classic_rv"]=math.sqrt(252*sum(d*d for d in increments)/T)
         if (bp or first>0) and all(h is not None and l is not None and l<=c<=h for c,h,l in sub[1:]):
             high=max([first]+[h for c,h,l in sub[1:]])
             low=min([first]+[l for c,h,l in sub[1:]])
-            row["range"]=100*(high-low)/(1 if bp else first)
-            row["up"]=100*(high-first)/(1 if bp else first)
-            row["down"]=100*(first-low)/(1 if bp else first)
+            row["range"]=float(100*(high-low)/(1 if bp else first))
+            row["up"]=float(100*(high-first)/(1 if bp else first))
+            row["down"]=float(100*(first-low)/(1 if bp else first))
             if bp or (high>0 and low>0):
-                span=100*(high-low) if bp else 100*math.log(high/low)
+                span=row["range"] if bp else 100*math.log(high/low)
                 row["parkinson"]=span*math.sqrt(252/(T*4*math.log(2)))
         out.append(row)
     return out

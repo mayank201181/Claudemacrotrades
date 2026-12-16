@@ -76,7 +76,7 @@ def brief_and_coverage(out, metadata, result, as_of, previous=None):
                 if field=='iv_rv' and cur['iv_date']!=close_date:
                     base+=f" IV {cur['iv_date']}, realised through {close_date}."
                 extremes[field].append(dict(symbol=symbol,tenor=t,metric=field,value=cur[field],p=p,n=n,
-                                            date=close_date,reading=base))
+                                            date=close_date,iv_date=cur['iv_date'],reading=base))
     brief=dict(as_of=as_of)
     for field,rows in extremes.items():
         # Wide historical support breaks percentile ties; symbol then tenor keeps the feed stable.

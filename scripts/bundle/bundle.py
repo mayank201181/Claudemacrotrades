@@ -141,12 +141,12 @@ def fresh(asof, today):
     return f"STALE by {n} weekday{'s' if n != 1 else ''}"
 
 
-def dated(d, today):
-    """' [through <date>: STALE ...]' when an observation's own date is older than the expected session, else ''."""
+def dated(d, today, always=False):
+    """Show the actual row date when requested, otherwise show only stale dates."""
     if not d:
-        return ""
+        return " [through unknown: STALE (no date)]" if always else ""
     st = fresh(d, today)
-    return "" if st == "current" else f" [through {str(d)[:10]}: {st}]"
+    return "" if not always and st == "current" else f" [through {str(d)[:10]}: {st}]"
 
 
 def f2(x, nd=2):
@@ -238,13 +238,23 @@ def vol(today):
         parts = []
         for r in rows[:10]:
             if "recent" in r:
-                parts.append(f"{r.get('symbol')} {r.get('tenor')}d {r.get('recent'):.1f} vs {r.get('full'):.1f} usual "
-                             f"({f2(r.get('change_pct'), 0)}%){dated(r.get('end'), today)}")
+                unit = r.get("unit") or " (unit unavailable)"
+                parts.append(f"{r.get('symbol')} {r.get('tenor')}d {r.get('recent'):.1f}{unit} vs {r.get('full'):.1f}{unit} usual "
+                             f"({f2(r.get('change_pct'), 0)}%){dated(r.get('end'), today, always=True)}")
             else:
                 # IV rows keep their own observation date: a report-based DTCC print can be older than the build
                 # (Codex P1, PR #494), so each one carries its date and freshness, not the file's as_of.
                 obs = r.get("date")
-                parts.append(f"{r.get('reading') or r.get('symbol')} [observed {obs or 'no date'}: {fresh(obs, today) if obs else 'STALE (no date)'}]")
+                reading = r.get("reading") or r.get("symbol")
+                if key.startswith("iv_rv_"):
+                    # Older briefs put the two dates only in the reading.
+                    match = re.search(r"\bIV (\d{4}-\d\d-\d\d), realised through (\d{4}-\d\d-\d\d)\.", reading or "")
+                    iv = r.get("iv_date", match[1] if match and match[2] == obs else obs)
+                    if iv != obs:
+                        parts.append(f"{reading} [observed {obs or 'no date'} RV: {fresh(obs, today)}"
+                                     f" | IV {iv or 'no date'}: {fresh(iv, today)}]")
+                        continue
+                parts.append(f"{reading} [observed {obs or 'no date'}: {fresh(obs, today) if obs else 'STALE (no date)'}]")
         out.append(f"{title}: " + "; ".join(parts))
     return out
 
@@ -257,7 +267,8 @@ def hybrid(today):
         rows = d.get(key) or []
         out.append(f"{title}: " + ("none" if not rows else ""))
         for r in rows[:10]:
-            out.append(f"- {r.get('reading') or r}{dated(r.get('end'), today)}")
+            end = r.get('realised_end') if key == 'implied_gaps' else r.get('end')
+            out.append(f"- {r.get('reading') or r}{dated(end, today, always=True)}")
     # Attention scanner (15 Dec 2026): balanced top 10, 1Y vs full, all tenors; "legs" = both legs trended,
     # "correl" = the co-movement itself changed.
     att = d.get("attention") or []
@@ -265,10 +276,10 @@ def hybrid(today):
         out.append("Attention shortlist (1Y vs full, balanced top 10):")
         for r in att[:10]:
             out.append(f"- {r.get('a')} {r.get('adir')} / {r.get('b')} {r.get('bdir')} {r.get('tenor')}d "
-                       f"[{r.get('signal')}, score {r.get('score')}]: {r.get('why')}{dated(r.get('end'), today)}")
+                       f"[{r.get('signal')}, score {r.get('score')}]: {r.get('why')}{dated(r.get('end'), today, always=True)}")
     c = get("hybrid-data/evolving/corr_shift.json")
     out.append(f"### 2e CORRELATION SHIFTS (20 sessions vs 250) as of {c.get('as_of')} ({fresh(c.get('as_of'), today)}) · "
-               f"{c.get('significant')} significant of {c.get('pairs')} pairs")
+               f"{c.get('pairs')} total tested, including related pairs · {c.get('significant')} unrelated pairs with nominal p < 0.05")
     for blk in (c.get("email") or [])[:2]:
         out.append(blk.get("title", ""))
         out += [f"- {x}" for x in (blk.get("lines") or [])[:12]]

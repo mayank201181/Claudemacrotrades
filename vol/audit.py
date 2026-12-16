@@ -152,7 +152,11 @@ def asset(doc):
         for cohort in d['evolving'].values():
             exact_keys(cohort,E_METRICS)
             for metric,x in cohort.items():
-                record(x,'value n neff delta lo hi significant')
+                record(x,'value n neff delta lo hi significant end')
+                if 'end' in x:
+                    require(bool(x['end'])==bool(x['n']) and
+                            (not x['end'] or bool(doc.get('date')) and x['end']<=doc['date']),
+                            'invalid last usable expiry')
                 number(x.get('value'),0,1 if metric not in ('range','terminal_abs') else None)
                 for k in ('delta','lo','hi'):number(x.get(k))
         record(d['swap'],SWAPS)
@@ -176,7 +180,7 @@ def brief(doc,universe,stamped):
                 for metric in ('full','recent','delta','change_pct','lo','hi'):number(row[metric])
                 require(row['cohort'] in views.EPOCHS and row['unit'] in ('%','bp'),'invalid brief units or horizon')
             else:
-                record(row,'symbol tenor metric value p n date reading',('symbol','tenor','metric','value','p','n'))
+                record(row,'symbol tenor metric value p n date iv_date reading',('symbol','tenor','metric','value','p','n'))
                 require(row['metric'] in ('iv','iv_rv'),"invalid extreme metric");number(row['value'],0)
             require(row['symbol'] in universe and row['tenor'] in TENORS,"brief references unknown asset or tenor")
 

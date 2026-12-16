@@ -15,7 +15,8 @@ Signals (a row can carry several; the first in SIGNALS order is its headline):
   correl_rise  excess joint flips from negative to positive, change >= 5 pp, interval above zero
   correl_fall  excess joint flips from positive to negative, change <= -5 pp, interval below zero
   rho_flip     daily return correlation changes sign, |recent| >= 0.2 and |change| >= 0.3
-  extreme      latest rolling one-year joint HR at or beyond the 2nd/98th percentile of its own monthly history
+  extreme      latest rolling one-year joint HR at or beyond the 2nd/98th percentile of its own monthly history,
+               with |z| >= 1.96 on the joint or excess change (z estimated from the block interval width)
 Score 0-100 = 35 x magnitude + 30 x significance + 20 x rarity (percentile distance from the median) + 15 x depth (n_eff).
 """
 from __future__ import annotations
@@ -64,7 +65,7 @@ class Charts:
         self.stage = Path(stage)
         self.cache = {}
 
-    def series(self, anchor, partner, adir, ti):
+    def pctl(self, anchor, partner, adir, ti):
         a, b = sorted((anchor, partner))
         if (a, b) not in self.cache:
             path = self.stage / "evolving" / "charts" / f"{a}__{b}.json"
@@ -80,21 +81,13 @@ class Charts:
                         joint = r["j"] / n
                         groups[r["ord"], r["side"], r["ti"]].append(
                             (r["month"], joint, joint - (r["a"] / n) * (r["c"] / n)))
-            for v in groups.values():
-                v.sort()
-            self.cache[a, b] = groups
-            if len(self.cache) > 4000:
-                self.cache.pop(next(iter(self.cache)))
+            # Only the two midranks need to survive until the reversed orientation.
+            self.cache[a, b] = {}
+            for key, values in groups.items():
+                _, joints, excess = zip(*sorted(values))
+                self.cache[a, b][key] = (_percentile(joints, joints[-1]), _percentile(excess, excess[-1]))
         order = 0 if anchor == a else 1
-        return self.cache[a, b].get((order, adir, ti), [])
-
-    def pctl(self, anchor, partner, adir, ti):
-        rows = self.series(anchor, partner, adir, ti)
-        if not rows:
-            return None, None
-        joints = [r[1] for r in rows]
-        excess = [r[2] for r in rows]
-        return _percentile(joints, joints[-1]), _percentile(excess, excess[-1])
+        return self.cache[a, b].get((order, adir, ti), (None, None))
 
 
 def _z(delta, lo, hi):
@@ -103,7 +96,7 @@ def _z(delta, lo, hi):
     return abs(delta) / ((hi - lo) / 3.92)
 
 
-def evaluate(anchor, adir, partner, ti, full, recent, pctl_j=None, pctl_x=None):
+def evaluate(anchor, adir, partner, ti, full, recent, pctl_j=None, pctl_x=None, *, charts=None):
     """Return the attention record for one contract and cohort, or None when it does not qualify."""
     if recent["stale"] or full["stale"] or not recent["n"] or not full["n"]:
         return None
@@ -115,8 +108,13 @@ def evaluate(anchor, adir, partner, ti, full, recent, pctl_j=None, pctl_x=None):
         return None
     indf = (full["a"] / nf) * (full["c"] / nf)
     indr = (recent["a"] / nr) * (recent["c"] / nr)
-    exf, exr = jf - indf, jr - indr
-    dj, dleg, dex = jr - jf, indr - indf, exr - exf
+    # Compare counts before dividing. An exactly independent sample has no
+    # sign, even when j/n - (a/n)*(c/n) has a floating-point remainder.
+    xf = full["j"] * nf - full["a"] * full["c"]
+    xr = recent["j"] * nr - recent["a"] * recent["c"]
+    exf, exr = xf / nf**2, xr / nr**2
+    dj = (recent["j"] * nf - full["j"] * nr) / (nr * nf)
+    dleg, dex = indr - indf, (xr * nf**2 - xf * nr**2) / (nr * nf)**2
     rf, rr = _num(full["rho"]), _num(recent["rho"])
     drho = rr - rf if rf is not None and rr is not None else None
     jlo, jhi = _num(recent["jointlo"]), _num(recent["jointhi"])
@@ -133,7 +131,10 @@ def evaluate(anchor, adir, partner, ti, full, recent, pctl_j=None, pctl_x=None):
     if drho is not None and rf * rr < 0 and abs(rr) >= .2 and abs(drho) >= .3:
         signals.append("rho_flip")
     zj, zx = _z(dj, jlo, jhi), _z(dex, xlo, xhi)
-    if pctl_j is not None and (pctl_j >= 98 or pctl_j <= 2) and ((zj or 0) >= 1.96 or (zx or 0) >= 1.96):
+    could_be_extreme = max(zj or 0, zx or 0) >= 1.96
+    if charts is not None and (signals or could_be_extreme):
+        pctl_j, pctl_x = charts.pctl(anchor, partner, adir, ti)
+    if could_be_extreme and pctl_j is not None and (pctl_j >= 98 or pctl_j <= 2):
         signals.append("extreme")
     if not signals:
         return None
@@ -191,11 +192,7 @@ def build(stage, meta, related, as_of):
             if full is None:
                 continue
             partner = cands[ci]
-            quick = evaluate(anchor, adir, partner, ti, full, recent)
-            if quick is None:
-                continue
-            pj, px = charts.pctl(anchor, partner, adir, ti)
-            rec = evaluate(anchor, adir, partner, ti, full, recent, pj, px)
+            rec = evaluate(anchor, adir, partner, ti, full, recent, charts=charts)
             if rec is None:
                 continue
             rel = related.get("__".join(sorted((anchor, partner))), [])
