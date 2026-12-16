@@ -2229,6 +2229,10 @@ a compliance view). Details in `docs/history.md`.
     The old open ?view=themes&k= link is unchanged. Migration 043 applied 16 Dec 08:13 SGT on his card yes, PR #561
     merged after Codex clear; LIVE, tested end to end (name, code, Themes only, reopen goes straight in, visit logged);
     test row "Claude test · Themes" approved (he can Revoke). For his friend Piyush.
+    GEMINI ADDED 16 Dec 10:35 SGT (his ask, Piyush): the th link shows the Gemini model too (Carbon/Neon/Pipeline Neon,
+    dash.feeds 'takeaways'), served only to an approved th device; TRADE BOOK/POSITIONS/PORTFOLIO/LEDGER sections dropped,
+    html, titles and subject through dash.share_strip_g (also drops Gemini Sxx ids). Migration 044 on his card yes,
+    PR #572 merged after two Codex P1 fixes; tested live (no card ids, no book).
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
