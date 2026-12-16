@@ -259,7 +259,8 @@
       : `<div class="pctbar ${p >= 90 ? 'hi' : p <= 10 ? 'lo' : ''}"><i style="left:${p}%"></i></div><span class="pcttxt">${ord(Math.round(p))} pct, ${win}y</span>`;
     const kept = !['ok', 'calendar'].includes(r.st);
     const stale = r.age != null && r.age > (r.b === 'credit' ? 300 : staleDays(r.f)); // BIS credit and property prints lag about six months
-    const basis = areaBasis(r);
+    const basis = r.c === 'United States' && r.i.startsWith('tic_net_us_')
+      ? 'All Countries · excludes international and regional organisations' : areaBasis(r);
     const name = (withCountry ? `${esc(CODE[r.c] || r.c)} · ${esc(r.c)}` : esc(rowLabel(r)))
       + (basis ? `<div class="muted small">${basis}</div>` : '');
     const cp = compo(r.v);
@@ -308,8 +309,14 @@
   const moreHtml = (r, esc) => `<div class="cty-more">${esc(r.ag)} · ${esc(r.c !== 'India' && r.sj && r.i === 'policy_rate' ? 'daily effective rate, earlier history via BIS' : r.f)}${r.st === 'retained' ? ' · last fetch failed, value kept from the last good run' : ''}
     ${r.c === 'Euro area' && r.i === 'policy_rate' ? '<br>Current instrument is the ECB deposit facility. Earlier BIS policy history also covers other instruments.' : ''}
     ${areaBasis(r).includes('changing') ? '<br>A year-on-year change can span a change in membership. Check coverage before comparing with fixed EA21 series.' : ''}
-    ${r.note ? `<br>${esc(r.note)}` : ''}${r.src ? `<br><a href="${esc(r.src)}" target="_blank" rel="noopener">source</a>` : ''}
+    ${r.note ? `<br>${esc(sourceNote(r))}` : ''}${r.src ? `<br><a href="${esc(r.src)}" target="_blank" rel="noopener">source</a>` : ''}
     ${typeof r.v === 'number' ? '<div class="hist"><span class="muted">Loading history…</span></div>' : ''}</div>`;
+  function sourceNote(r) {
+    if (r.c === 'India' || !r.i.startsWith('tic_net_us_')) return r.note;
+    // Older editions described the country subtotal as the full foreign universe.
+    return r.note.replace('US card shows all foreign counterparties.',
+      'The US card uses All Countries (69995) excluding international and regional organisations.');
+  }
   // ---------- history panel (owner's ask 29 Nov 2026): last 1-20 years as a chart, a table and a CSV ----------
   const HIST_URL = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/countries-data/hist/';
   const histCache = {};

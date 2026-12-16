@@ -63,6 +63,27 @@ def test_euro_membership_on_public_labour_rows():
     assert html.count('EA21 · fixed membership') >= 3
 
 
+def test_us_tic_labels_preserve_the_country_subtotal(tmp_path):
+    key = 'tic_net_us_equities'
+    raw = {'United States/'+key: dict(country='United States', indicator=key, state='ok',
+           unit='USD millions', observation_date=DAY.isoformat(), value=1, frequency='monthly')}
+    doc = slim(tmp_path,raw)
+    row = doc['rows'][0]
+    assert row['v'] == 1 and 'All Countries (69995)' in row['note']
+    assert 'international and regional organisations' in row['note']
+    assert 'All Countries · excludes' in view(doc,'United States')
+    rows = [r for r in feeds.read_map() if r['country']=='United States' and r['indicator'].startswith('tic_net_us_')]
+    assert len(rows)==3 and all(r['params']['country_name']=='All Countries' for r in rows)
+
+
+@pytest.mark.skipif(not os.getenv('C06_CACHE'), reason='requires public compact')
+def test_existing_us_tic_edition_discloses_coverage():
+    doc = json.loads((Path(os.environ['C06_CACHE'])/'countries/countries.json').read_bytes())
+    html = view(doc,'United States')
+    assert html.count('All Countries · excludes') == 3
+    assert 'All Countries · excludes' not in view(doc,'Canada')
+
+
 def test_older_leg_controls_both_receipt_and_sgt_rollover(tmp_path, monkeypatch):
     rows = [r for r in feeds.read_map() if r['country'] in ('United States', 'Japan')
             and r['indicator'] == 'yield_10y']
