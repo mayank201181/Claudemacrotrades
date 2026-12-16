@@ -64,3 +64,20 @@ def test_usd_conversion_and_stats():
     assert tw == [("2026-01-02", 100.0)]                         # TWD 3.2bn at 32 = USD 100m
     st = B.stats(spec, rows, fx, dt.date(2026, 1, 31))
     assert st["streak"] == len(rows) and st["sum_mid"] == round(20 * rows[0][1], 2)
+
+
+def test_expected_print_and_overdue():
+    at = lambda *a: dt.datetime(*a, tzinfo=B.SGT)  # noqa: E731
+    wed_eve, wed_noon = at(2026, 12, 16, 20, 0), at(2026, 12, 16, 12, 0)
+    assert B.expected_asof("kospi", wed_eve, set()) == dt.date(2026, 12, 16)
+    assert B.expected_asof("kospi", wed_noon, set()) == dt.date(2026, 12, 15)
+    # Codex P1: Monday's data on Wednesday evening is two sessions behind, no grace period.
+    assert B.overdue("kospi", "2026-12-14", dt.date(2026, 12, 16), set()) == 2
+    assert B.overdue("kospi", "2026-12-16", dt.date(2026, 12, 16), set()) == 0
+    # A venue holiday is not expected (Christmas, Friday 25 Dec 2026), nor a day the job found closed.
+    assert B.expected_asof("kospi", at(2026, 12, 25, 20, 0), set()) == dt.date(2026, 12, 24)
+    assert B.expected_asof("twse", wed_eve, {"2026-12-16"}) == dt.date(2026, 12, 15)
+    # MOF: published Thursday for the week ending the Saturday before.
+    assert B.expected_asof("mof", wed_eve, set()) == dt.date(2026, 12, 5)
+    assert B.expected_asof("mof", at(2026, 12, 17, 10, 0), set()) == dt.date(2026, 12, 12)
+    assert B.overdue("mof", "2026-12-05", dt.date(2026, 12, 12), set()) == 1

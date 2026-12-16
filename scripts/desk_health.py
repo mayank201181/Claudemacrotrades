@@ -197,9 +197,17 @@ def alt_tab(doc, now):
 
 
 def asiaflows_tab(doc, now):
-    """Asia flows: same shape as Alt data (per-series max_lag); behind when the job has not run for 30 h."""
-    r = alt_tab(doc, now)
-    return dict(r, tab=TAB["asiaflows"], branch="asiaflows", repair=WORKFLOW["asiaflows"] if r["repair"] else None)
+    """Asia flows: the job decides each series' lateness against its publisher's calendar (overdue sessions). The
+    tab is behind when the job has not run for 12 h (it runs four times a day) or every series failed."""
+    built = datetime.fromisoformat(doc["built_at"].replace("Z", "+00:00"))
+    late = [f'{p["id"]} unavailable' if p.get("error") else f'{p["id"]} {p["as_of"]}'
+            for p in doc.get("series", []) if p.get("error") or p.get("overdue")]
+    series = doc.get("series", [])
+    behind = now - built > timedelta(hours=12) or (series and all(p.get("error") for p in series))
+    return dict(tab=TAB["asiaflows"], branch="asiaflows", status="fail" if behind else ("warn" if late else "ok"),
+                as_of=built.astimezone(SGT).date().isoformat(), expected=None, generated_utc=doc["built_at"],
+                stale=late[:20], repair=WORKFLOW["asiaflows"] if behind else None,
+                note="each series is checked against the latest print its publisher should have made (venue holidays included)")
 
 
 def trend_tab(doc, expected):

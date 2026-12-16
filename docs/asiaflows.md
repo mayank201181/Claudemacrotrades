@@ -27,6 +27,11 @@ the site, `asiaflows_state.json` = raw rows carried between runs, `asiaflows_sum
 2005. Percentiles rank the rolling sum (20 days / 4 weeks, 60 days / 13 weeks) against every same-length window
 in that history.
 
+**Freshness:** each series is compared with the latest print its publisher should have made by now: Korea and
+Taiwan after 16:30 SGT on an exchange session (python-holidays XKRX / XTAI plus days the job found closed), NSDL after
+21:00 SGT on an XNSE session, MOF on Thursday 09:00 SGT for the week ending the Saturday before. A series behind that
+shows "BEHIND by n sessions" (no grace period); the file is stale when the job has not run for 12 hours.
+
 **Reading:** positive = net buying. fx_sign +1 = inflow for the local currency, -1 = outflow (Japanese residents buying
 abroad), 0 = domestic investors (not an FX flow). Each row also shows the currency's move over the same window and
 whether it agreed with the flow. Descriptive only: no flow here has been tested as a trading signal.

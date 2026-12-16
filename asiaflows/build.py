@@ -19,6 +19,8 @@ import time
 import traceback
 import urllib.request
 
+import holidays
+
 from . import sources as S
 
 SGT = dt.timezone(dt.timedelta(hours=8))
@@ -32,62 +34,67 @@ PAUSE = dict(kospi=0.15, kosdaq=0.15, twse=4.0)
 # when it weighs on it (residents buying abroad). src/key pick the raw field; conv converts it to USD mn.
 SERIES = [
     dict(id="kr_foreign_kospi", name="Foreigners in KOSPI", country="Korea", ccy="KRW", src="kospi", key="foreign",
-         freq="daily", fx_sign=1, max_lag=4, source="KRX via Naver Pay Securities (investor trend)",
+         freq="daily", fx_sign=1, source="KRX via Naver Pay Securities (investor trend)",
          url="https://m.stock.naver.com/domestic/index/KOSPI/investor",
          why="Foreign net buying of Korean listed stocks: the equity leg of USDKRW. Weekly sums matter more than days; "
              "foreigners often hedge part of it, so the FX effect is smaller than the gross."),
     dict(id="kr_foreign_kosdaq", name="Foreigners in KOSDAQ", country="Korea", ccy="KRW", src="kosdaq", key="foreign",
-         freq="daily", fx_sign=1, max_lag=4, source="KRX via Naver Pay Securities (investor trend)",
+         freq="daily", fx_sign=1, source="KRX via Naver Pay Securities (investor trend)",
          url="https://m.stock.naver.com/domestic/index/KOSDAQ/investor",
          why="Smaller-cap, more retail-driven market; foreign flow here is noisier and smaller than KOSPI."),
     dict(id="kr_retail_kospi", name="Korean retail in KOSPI", country="Korea", ccy="KRW", src="kospi", key="personal",
-         freq="daily", fx_sign=0, max_lag=4, source="KRX via Naver Pay Securities (investor trend)",
+         freq="daily", fx_sign=0, source="KRX via Naver Pay Securities (investor trend)",
          url="https://m.stock.naver.com/domestic/index/KOSPI/investor",
          why="Domestic individuals: usually the other side of foreign flow. Not an FX flow itself, but heavy retail "
              "selling of local stocks often goes with buying US stocks (the SEIBro line this tab cannot reach)."),
     dict(id="kr_inst_kospi", name="Korean institutions in KOSPI", country="Korea", ccy="KRW", src="kospi",
-         key="institutional", freq="daily", fx_sign=0, max_lag=4,
+         key="institutional", freq="daily", fx_sign=0,
          source="KRX via Naver Pay Securities (investor trend)", url="https://m.stock.naver.com/domestic/index/KOSPI/investor",
          why="Domestic institutions incl. NPS and funds: the rebalancing side; not an FX flow itself."),
     dict(id="tw_foreign", name="Foreigners on the TWSE", country="Taiwan", ccy="TWD", src="twse", key="foreign",
-         freq="daily", fx_sign=1, max_lag=4, source="TWSE (BFI82U, foreign investors incl. dealers)",
+         freq="daily", fx_sign=1, source="TWSE (BFI82U, foreign investors incl. dealers)",
          url="https://www.twse.com.tw/en/trading/foreign/bfi82u.html",
          why="Foreign net buying of Taiwan stocks, dominated by TSMC and AI names: the main daily driver of USDTWD. "
              "Lifer hedging and exporter conversion are not in it."),
     dict(id="in_fpi_equity", name="FPI into Indian equity", country="India", ccy="INR", src="nsdl", key="equity",
-         freq="daily", fx_sign=1, max_lag=5, source="NSDL daily trends in FPI investments (USD as NSDL converts)",
+         freq="daily", fx_sign=1, source="NSDL daily trends in FPI investments (USD as NSDL converts)",
          url="https://www.fpi.nsdl.co.in/web/Reports/Latest.aspx",
          why="Foreign portfolio flow into Indian stocks incl. primary market (IPOs, blocks). NSDL dates are the "
              "reporting day, one trading day after the trade."),
     dict(id="in_fpi_debt", name="FPI into Indian debt", country="India", ccy="INR", src="nsdl", key="debt",
-         freq="daily", fx_sign=1, max_lag=5, source="NSDL daily trends in FPI investments (General, VRR, FAR)",
+         freq="daily", fx_sign=1, source="NSDL daily trends in FPI investments (General, VRR, FAR)",
          url="https://www.fpi.nsdl.co.in/web/Reports/Latest.aspx",
          why="Foreign flow into Indian bonds, mostly FAR (index-eligible G-secs): the index-inclusion channel. "
              "Lumpy around index rebalances and coupon dates."),
     dict(id="jp_nonres_equity", name="Foreigners in Japanese stocks", country="Japan", ccy="JPY", src="mof",
-         key="nonres_equity", freq="weekly", fx_sign=1, max_lag=12,
+         key="nonres_equity", freq="weekly", fx_sign=1,
          source="MOF weekly international transactions in securities (designated major investors)",
          url="https://www.mof.go.jp/english/policy/international_policy/reference/itn_transactions_in_securities/index.htm",
          why="Non-residents' net purchases of Japanese equity and fund shares. Much of it is currency-hedged, so it "
              "is weaker for JPY than the size suggests."),
     dict(id="jp_nonres_bonds", name="Foreigners in Japanese long bonds", country="Japan", ccy="JPY", src="mof",
-         key="nonres_bonds", freq="weekly", fx_sign=1, max_lag=12,
+         key="nonres_bonds", freq="weekly", fx_sign=1,
          source="MOF weekly international transactions in securities (designated major investors)",
          url="https://www.mof.go.jp/english/policy/international_policy/reference/itn_transactions_in_securities/index.htm",
          why="Non-residents' net purchases of JGBs and other long-term Japanese debt; often FX-hedged basis trades."),
     dict(id="jp_res_equity", name="Japanese buying foreign stocks", country="Japan", ccy="JPY", src="mof",
-         key="res_equity", freq="weekly", fx_sign=-1, max_lag=12,
+         key="res_equity", freq="weekly", fx_sign=-1,
          source="MOF weekly international transactions in securities (designated major investors)",
          url="https://www.mof.go.jp/english/policy/international_policy/reference/itn_transactions_in_securities/index.htm",
          why="Residents' net purchases of foreign equity and funds: NISA and investment trusts (toshin), mostly "
              "unhedged, so a steady JPY outflow."),
     dict(id="jp_res_bonds", name="Japanese buying foreign long bonds", country="Japan", ccy="JPY", src="mof",
-         key="res_bonds", freq="weekly", fx_sign=-1, max_lag=12,
+         key="res_bonds", freq="weekly", fx_sign=-1,
          source="MOF weekly international transactions in securities (designated major investors)",
          url="https://www.mof.go.jp/english/policy/international_policy/reference/itn_transactions_in_securities/index.htm",
          why="Residents' net purchases of foreign long-term bonds: lifers, banks and pension funds. Hedge ratios vary "
              "with the FX-hedge cost, so read with USDJPY carry."),
 ]
+# Freshness (Codex P1, 16 Dec): each series is compared with the latest session its publisher should have printed
+# by now, not a blanket grace period. venue = exchange calendar (python-holidays financial calendars) plus the days
+# this job itself found closed; ready = SGT hour:minute after which that day's print is out.
+VENUE = dict(kospi=("XKRX", (16, 30)), kosdaq=("XKRX", (16, 30)), twse=("XTAI", (16, 30)), nsdl=("XNSE", (21, 0)))
+MOF_READY = (3, (9, 0))               # Thursday 09:00 SGT (08:50 JST + margin) for the week ending the Saturday before
 FX_SYM = dict(KRW="KRW=X", TWD="TWD=X", JPY="JPY=X", INR="INR=X")
 GAPS = [
     "Korea residents' overseas stock and bond buying (SEIBro): since about Nov 2026 SEIBro blocks every non-Korean "
@@ -96,6 +103,48 @@ GAPS = [
 
 
 # ---------------------------------------------------------------- carry and fetch
+def now_sgt():
+    return dt.datetime.now(SGT)
+
+
+def ready_passed(src, now):
+    hh, mm = VENUE[src][1]
+    return (now.hour, now.minute) >= (hh, mm)
+
+
+def is_session(src, d, closed):
+    cal = holidays.financial_holidays(VENUE[src][0], years=d.year)
+    return d.weekday() < 5 and d not in cal and d.isoformat() not in closed
+
+
+def expected_asof(src, now, closed):
+    """Latest date whose print should be out by now (SGT): a session day of the venue, today only after its ready
+    time. MOF: the Saturday ending the week published on the most recent Thursday at or before now."""
+    if src == "mof":
+        d = now.date()
+        while d.weekday() != MOF_READY[0] or (d == now.date() and (now.hour, now.minute) < MOF_READY[1]):
+            d -= dt.timedelta(days=1)
+        return d - dt.timedelta(days=(d.weekday() - 5) % 7)          # Saturday before that Thursday
+    d = now.date() if ready_passed(src, now) else now.date() - dt.timedelta(days=1)
+    while not is_session(src, d, closed):
+        d -= dt.timedelta(days=1)
+    return d
+
+
+def overdue(src, as_of, expected, closed):
+    """Sessions (weeks for MOF) the publisher should have printed after as_of, up to expected."""
+    a = dt.date.fromisoformat(as_of)
+    if expected <= a:
+        return 0
+    if src == "mof":
+        return (expected - a).days // 7
+    n, d = 0, a + dt.timedelta(days=1)
+    while d <= expected:
+        n += is_session(src, d, closed)
+        d += dt.timedelta(days=1)
+    return n
+
+
 def weekdays(a, b):
     d = a
     while d <= b:
@@ -136,7 +185,7 @@ def per_day(name, raw, done, today, fetch):
             time.sleep(PAUSE[name] * 4)
             continue
         if v is None:
-            if d < today - dt.timedelta(days=3):
+            if d < today or ready_passed(name, now_sgt()):
                 done.add(d.isoformat())
         else:
             raw[d.isoformat()] = v
@@ -334,16 +383,18 @@ def build(prev, today=None):
     raw, closed, months, fx, errors, backlog = fetch_all(prev, today)
     panels = []
     for spec in SERIES:
-        meta = {k: spec[k] for k in ("id", "name", "country", "ccy", "freq", "fx_sign", "max_lag", "source", "url", "why")}
+        meta = {k: spec[k] for k in ("id", "name", "country", "ccy", "freq", "fx_sign", "source", "url", "why")}
         err = errors.get(spec["src"])
         st = stats(spec, to_usd(spec, raw, fx), fx, today)
         if not st:
             panels.append(dict(meta, error=err or "no data yet"))
             continue
-        age = (today - dt.date.fromisoformat(st["as_of"])).days
-        panels.append(dict(meta, **st, age_days=age, state="current" if age <= spec["max_lag"] else
-                           f"STALE by {age - spec['max_lag']} days", read=read(spec, st),
-                           warning=err, backlog=backlog.get(spec["src"]) or 0))
+        exp = expected_asof(spec["src"], now.astimezone(SGT), set(closed.get(spec["src"], [])))
+        late = overdue(spec["src"], st["as_of"], exp, set(closed.get(spec["src"], [])))
+        unit = "week" if spec["freq"] == "weekly" else "session"
+        panels.append(dict(meta, **st, expected=exp.isoformat(), overdue=late,
+                           state="current" if not late else f"BEHIND by {late} {unit}{'s' if late > 1 else ''} (expected {exp.isoformat()})",
+                           read=read(spec, st), warning=err, backlog=backlog.get(spec["src"]) or 0))
     fx_small = {c: {k: v for k, v in f.items() if not k.startswith("_")} for c, f in fx.items()}
     doc = dict(built_at=now.isoformat(timespec="seconds"), today_sgt=today.isoformat(), series=panels,
                errors=sorted(errors), error_text=errors, gaps=GAPS, backlog=backlog)

@@ -13,12 +13,12 @@
   const pcell = (p) => `<td class="num"${ext(p) ? ' style="font-weight:700;color:var(--warn)"' : ''}>${fin(p) ? Math.round(p) : '—'}</td>`;
   const vcell = (v) => `<td class="num" style="${tone(v)}">${usd(v)}</td>`;
 
-  function fresh(p) {
+  // Freshness is decided by the job against each publisher's own calendar (latest session it should have printed,
+  // exchange holidays and observed closed days); the file itself is stale when the job has not run for 12 hours.
+  function fresh(p, builtAt) {
     if (!p.as_of) return { ok: false, txt: 'no data' };
-    const today = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Singapore' }));
-    const t0 = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
-    const age = Math.round((t0 - Date.parse(p.as_of + 'T00:00:00Z')) / 86400000);
-    return age <= p.max_lag ? { ok: true, txt: p.as_of } : { ok: false, txt: `STALE ${p.as_of}` };
+    if (Date.now() - Date.parse(builtAt) > 12 * 3600 * 1000) return { ok: false, txt: `${p.as_of} (job not run for 12h)` };
+    return p.overdue ? { ok: false, txt: `${p.as_of}, ${p.overdue} behind` } : { ok: true, txt: p.as_of };
   }
 
   // Bars = each day's (week's) net flow; line = rolling sum (20 days / 4 weeks) on its own scale.
@@ -44,13 +44,13 @@
     </svg><div class="small"><span style="color:var(--pos)">■</span>/<span style="color:var(--neg)">■</span> ${p.freq === 'daily' ? 'daily' : 'weekly'} net (left scale) &nbsp; <span style="color:var(--accent)">■</span> ${lab} (right scale)</div>`;
   }
 
-  function row(p, esc) {
-    const f = fresh(p); const isOpen = open.has(p.id);
+  function row(p, esc, builtAt) {
+    const f = fresh(p, builtAt); const isOpen = open.has(p.id);
     if (p.error) return `<tr><td><b>${esc(p.name)}</b></td><td colspan="8" class="muted small">Unavailable this run: ${esc(p.error)}</td></tr>`;
     const fxs = p.fx_sign ? (fin(p.fx_chg_mid) ? `<td class="num" title="% change in ${esc(p.ccy)} per USD over the same window; + = ${esc(p.ccy)} weaker">${p.fx_chg_mid > 0 ? '+' : ''}${p.fx_chg_mid.toFixed(1)}%</td>` : '<td class="num">—</td>') : '<td class="num muted">n/a</td>';
     const unit = p.freq === 'daily' ? 'd' : 'w';
     return `<tr class="click" data-id="${esc(p.id)}"><td><b>${esc(p.name)}</b><div class="muted small">${esc(p.country)} · ${p.freq} · ${p.fx_sign > 0 ? `inflow for ${esc(p.ccy)}` : p.fx_sign < 0 ? `outflow from ${esc(p.ccy)}` : 'domestic, not an FX flow'}</div></td>
-      <td class="small">${f.ok ? esc(f.txt) : `<span class="pill missed">${esc(f.txt)}</span>`}</td>
+      <td class="small"${p.expected ? ` title="latest print expected: ${esc(p.expected)}"` : ''}>${f.ok ? esc(f.txt) : `<span class="pill missed">${esc(f.txt)}</span>`}</td>
       ${vcell(p.last)}${vcell(p.sum_short)}${vcell(p.sum_mid)}${pcell(p.pct_mid)}${vcell(p.sum_long)}${pcell(p.pct_long)}${fxs}</tr>
       <tr><td colspan="9" class="small muted" style="border-top:0;padding-top:0">${esc(p.read || '')}${p.backlog ? ` · still filling history (${p.backlog} days to go)` : ''}${p.warning ? ` · <span class="pill missed">source failed this run, rows carried</span>` : ''}</td></tr>
       ${isOpen ? `<tr class="detail"><td colspan="9">${chart(p)}<p class="note">${esc(p.why)} History since ${esc(p.hist_start)} (${p.n_obs} ${unit === 'd' ? 'days' : 'weeks'}); percentiles rank the rolling sum against every same-length window in that history. YTD ${usd(p.ytd)}${fin(p.ytd_prev) ? `, same point last year ${usd(p.ytd_prev)}` : ''}. <span class="muted">Source: <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.source)}</a>.</span></p></td></tr>` : ''}`;
@@ -68,7 +68,7 @@
         <p class="note">Who is buying and selling Asian assets, in USD mn (positive = net buying). Every flow is read against its own history: rolling sums with their percentile since the series starts, YTD against the same point last year, and the currency's move over the same window so you can see whether price and flow agree. Inflows (foreigners buying local assets) support the local currency; residents buying abroad (Japan) weigh on it. Korea retail and institutions are the domestic other side, not FX flows. Amber percentiles are at or beyond the 90th/10th. Tap a row for the chart. Descriptive only: not tested here as a trading signal.</p>
         <div class="toolbar" style="margin-top:6px"><span class="muted small">${data.series.length} flows · built ${esc(built)} SGT${data.errors && data.errors.length ? ` · <span class="pill missed">failed this run: ${esc(data.errors.join(', '))}</span>` : ''}</span> <button id="afRefresh" class="ghost small">Refresh</button></div>
         ${countries.map((c) => { const ps = data.series.filter((p) => p.country === c); const fq = ps[0].freq;
-          return `<h3 style="margin:14px 0 4px">${esc(c)}</h3><div class="tablewrap"><table class="grid"><thead><tr>${head(fq)}</tr></thead><tbody>${ps.map((p) => row(p, esc)).join('')}</tbody></table></div>`; }).join('')}
+          return `<h3 style="margin:14px 0 4px">${esc(c)}</h3><div class="tablewrap"><table class="grid"><thead><tr>${head(fq)}</tr></thead><tbody>${ps.map((p) => row(p, esc, data.built_at)).join('')}</tbody></table></div>`; }).join('')}
         ${(data.gaps || []).map((g) => `<p class="note muted small">Not shown: ${esc(g)}</p>`).join('')}`;
       el.querySelector('#afRefresh').onclick = () => { data = null; render(el, deps); };
       el.querySelectorAll('tr.click[data-id]').forEach((tr) => (tr.onclick = () => { const id = tr.dataset.id; open.has(id) ? open.delete(id) : open.add(id); draw(); }));
