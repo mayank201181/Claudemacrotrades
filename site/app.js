@@ -687,7 +687,13 @@
     $('#tradeDate').innerHTML = days.map((d, i) => `<option value="${i ? d : ''}" ${(i ? d : null) === state.asof ? 'selected' : ''}>${dayLabel(d)}${i ? '' : ' · latest'}</option>`).join('');
     const book = state.asof ? bookAsOf(full, state.asof) : full;
     // YTD (owner's ask, 14 Dec 2026): the year alone, a trade carried over from 31 Dec counting from its year-end mark.
-    const data = state.period === 'ytd' && window.MacroDeskYTD ? window.MacroDeskYTD.ytdView(book, state.asof || sgtToday()) : book;
+    const data = state.period === 'ytd' ? window.MacroDeskYTD?.ytdView?.(book, state.asof || sgtToday()) : book;
+    if (!data) {
+      syncPeriod({});
+      $('#periodNote').textContent = 'YTD unavailable';
+      $('#tradesBody').textContent = 'Reload the page or choose ITD.';
+      return;
+    }
     syncPeriod(data);
     renderAnalytics(data);
     if (state.sub === 'entered') renderEntered(data); else renderTested(data);
@@ -696,7 +702,10 @@
     document.querySelectorAll('#periodSeg button').forEach((b) => b.classList.toggle('active', b.dataset.p === state.period));
     const p = data.period;
     $('#periodNote').innerHTML = !p ? 'inception to date: every trade since the book began'
-      : `year to date: ${p.year} only${p.carried ? ` · ${p.carried} trade${p.carried === 1 ? '' : 's'} carried in from ${p.year - 1}, counted from the 31 Dec mark` : ''}${p.unmarked.length ? ` · <b class="ti-lag">no year-end mark: ${esc(p.unmarked.join(', '))} (full R shown)</b>` : ''}`;
+      : `year to date: ${p.year} only${p.carried ? ` · ${p.carried} trade${p.carried === 1 ? '' : 's'} carried in from ${p.year - 1}` : ''}`
+      + (data.asof?.endsWith('-12-31') ? ' · frozen year-end marks where available. Timed fills and exits before 08:00 SGT on 1 Jan count here.' : '')
+      + (p.fallback?.length ? ` · <b class="ti-lag">book mark used for ${esc(p.fallback.join(', '))} (see dates below)</b>` : '')
+      + (p.unmarked.length ? ` · <b class="ti-lag">no year-end mark: ${esc(p.unmarked.join(', '))} (full R shown)</b>` : '');
   }
   document.querySelectorAll('#periodSeg button').forEach((b) => (b.onclick = () => { state.period = b.dataset.p; store('period', state.period); state.open.clear(); renderTrades(); }));
   $('#tradeDate').onchange = (e) => { state.asof = e.target.value || null; state.open.clear(); renderTrades(); };
@@ -713,6 +722,12 @@
     const set = new Set([sgtToday()]);
     for (const t of data.trades || []) {
       [startOf(t), endOf(t), d10(t.filled)].forEach((d) => d && set.add(d));
+      if (window.MacroDeskYTD?.annualDay) {
+        for (const stamp of [t.filled, t.closed || t.last_seen]) {
+          if (stamp) set.add(window.MacroDeskYTD.annualDay(stamp));
+        }
+        for (const k of Object.keys(t.meta || {})) if (/^ye\d{4}$/.test(k)) set.add(k.slice(2) + '-12-31');
+      }
       for (const m of t.marks || []) if (m.d) set.add(d10(m.d));
     }
     for (const x of data.tested || []) if (x.d) set.add(d10(x.d));
@@ -720,18 +735,31 @@
   }
   function bookAsOf(data, D) {
     const trades = [];
+    // The annual view includes the last session's stamped fills and exits.
+    // An ITD snapshot continues to use Singapore calendar dates.
+    const annual = state.period === 'ytd' && D.endsWith('-12-31') && window.MacroDeskYTD?.annualDay;
+    const day = annual || d10;
     for (const t of data.trades || []) {
       const st = startOf(t);
       if (!st || st > D) continue;
       const marks = (t.marks || []).filter((m) => d10(m.d) <= D);
-      const end = endOf(t);
+      const end = day(t.closed || t.last_seen);
       const log = (t.log || []).filter((l) => l.d && d10(l.d) <= D);
       // The RPC has one current twin, without a daily version history. Keep the proposal only.
       const meta = { ...t.meta };
-      for (const k of Object.keys(meta)) if (k.startsWith('twin_')) delete meta[k];
+      for (const k of Object.keys(meta)) {
+        if (k.startsWith('twin_') || (/^ye\d{4}$/.test(k) &&
+            (k.slice(2) + '-12-31' > D || d10(meta[k]?.d) > D))) delete meta[k];
+      }
       const view = { ...t, marks, log, meta, live: null };
       if (isFinal(t) && end && end <= D) { trades.push(view); continue; }
-      const filled = d10(t.filled) && d10(t.filled) <= D;
+      const filled = day(t.filled) && day(t.filled) <= D;
+      if (t.tclass === 'macro') delete meta.why;
+      const freeze = annual && filled && meta['ye' + D.slice(0, 4)];
+      if (freeze && Number.isFinite(n(freeze.r)) && freeze.d) {
+        view.marks = [...marks.filter(m => d10(m.d) < freeze.d),
+          {d:freeze.d, mark:freeze.mark, r:freeze.r, note:'Year-end mark · ' + (freeze.basis || 'closing mark')}];
+      }
       trades.push({ ...view, status: filled ? 'open' : 'pending', filled: filled ? t.filled : null,
         entry: !filled && t.filled ? null : t.entry, closed: null, result_r: null, exit_reason: null, asofOpen: true });
     }
@@ -908,13 +936,15 @@
     else if (!st) line = '<span class="muted">not priced yet (the hourly scorer prices it after the fill)</span>';
     else if (/^skipped/.test(st)) line = `<span class="warn">${esc(st)}</span>`;
     else {
-      const r = n(g.twin_r), cr = curR(t);
+      // Twins run from the fill. Compare the same period on the underlying card.
+      const r = n(g.twin_r), current = curR(t);
+      const cr = t.itd && current != null ? n(isClosed(t) ? t.itd.result_r : t.itd.live_r) : current;
       const what = st === 'open' ? `value ${esc(g.twin_v)}% · ${esc(g.twin_left)} sessions left`
         : st === 'touch' ? `touched at ${esc(g.twin_px)}`
         : st === 'expiry' ? `settled at ${esc(g.twin_px)}, paid ${esc(g.twin_v)}%`
         : `closed with the card at ${esc(g.twin_px)}, value ${esc(g.twin_v)}%`;
       const tv = g.twin_tv ? ` (theoretical value ${esc(g.twin_tv)}%${g.twin_vol ? ` at ${esc(g.twin_vol)} vol` : ''})` : g.twin_vol ? ` at ${esc(g.twin_vol)} vol` : '';
-      line = `premium ${esc(g.twin_p0)}% of payout${tv}, bought at ${esc(g.twin_fill)} · ${what} · <b class="${cls(r)}">${fmtR(r)}</b> on the premium against <b class="${cls(cr)}">${fmtR(cr)}</b> on the card <span class="muted">(${esc(sgtTime(g.twin_asof))})</span>`;
+      line = `premium ${esc(g.twin_p0)}% of payout${tv}, bought at ${esc(g.twin_fill)} · ${what} · <b class="${cls(r)}">${fmtR(r)}</b> on the premium against <b class="${cls(cr)}">${fmtR(cr)}</b> on the card${t.itd ? ' · both since inception' : ''} <span class="muted">(${esc(sgtTime(g.twin_asof))})</span>`;
     }
     return `<h4 style="margin-top:10px">Option twin (R18 trial, not in the book)</h4><div class="mono small">${esc(g.twin_terms || g.twin)}</div><div>${line}</div>`;
   }
@@ -943,7 +973,7 @@
     $('#analytics').innerHTML = [
       staleBanner(data),
       stat('Closed', `${scored.length}`, `${wins} win${wins === 1 ? '' : 's'} · ${missed.length} missed${noRes ? ` · ${noRes} no result, not counted` : ''}`),
-      stat(data.period ? `Realised ${data.period.year}` : 'Realised', fmtR(cum), `sum of closed ${cx ? 'linear ' : ''}trades, 1R each${data.period ? ', carried ones from their 31 Dec mark' : ''}${sizedSum(scored, (t) => t.result_r)}`, cls(cum)),
+      stat(data.period ? `Realised ${data.period.year}` : 'Realised', fmtR(cum), `sum of closed ${cx ? 'linear ' : ''}trades, 1R each${data.period ? ', carry basis shown per trade' : ''}${sizedSum(scored, (t) => t.result_r)}`, cls(cum)),
       // The count is every open trade, as the Open chip below counts them; durable and convexity ones are named in
       // brackets and kept out of the marked R, which is the daily linear book's (his ask, 3 Dec 2026).
       (() => {
@@ -954,7 +984,7 @@
         return stat('Open', v, !open.length ? (inner ? 'no daily trade open' : 'none open') : unmarked ? `${unmarked} of ${open.length} not marked yet` : `${what ? what + ' ' : ''}marked ${fmtR(openR)} ${data.asof ? 'at that day\'s marks' : 'now'}${note}${sizedSum(fresh, curR)}`, cls(openR));
       })(),
       cx ? stat('Convexity', fmtR(cx.cum), `${cx.html} · 1R = premium, never summed with linear R`, cls(cx.cum)) : '',
-      tw ? stat('FX option twins', tw.n ? `${fmtR(tw.twin)} vs ${fmtR(tw.card)}` : '—', `average R of the option against its card, ${tw.n} finished pair${tw.n === 1 ? '' : 's'} · ${tw.running} running · R18 trial, outside the book`) : '',
+      tw ? stat('FX option twins', tw.n ? `${fmtR(tw.twin)} vs ${fmtR(tw.card)}` : '—', `average R since inception of the option against its card, ${tw.n} finished pair${tw.n === 1 ? '' : 's'} · ${tw.running} running · R18 trial, outside the book`) : '',
       dur.length ? (() => {
         const dc = dur.filter(isClosed), dop = dur.filter((t) => t.status === 'open'), dpe = dur.filter((t) => t.status === 'pending');
         const ds = dc.filter((t) => !noResult(t)), dno = dc.length - ds.length;
@@ -975,7 +1005,8 @@
   const TFILTERS = {
     all: { label: 'All', test: () => true },
     newday: { label: 'New today', test: (t) => startOf(t) === viewDay() },
-    closedday: { label: 'Closed today', test: (t) => isFinal(t) && endOf(t) === viewDay() },
+    closedday: { label: 'Closed today', test: (t) => isFinal(t) && (endOf(t) === viewDay() ||
+      (state.period === 'ytd' && window.MacroDeskYTD?.annualDay?.(t.closed || t.last_seen) === viewDay())) },
     open: { label: 'Open', test: (t) => t.status === 'open' },
     pending: { label: 'Pending', test: (t) => t.status === 'pending' },
     won: { label: 'Won', test: (t) => isClosed(t) && n(t.result_r) > 0 },

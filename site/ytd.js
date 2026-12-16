@@ -11,26 +11,21 @@
   const d10 = (x) => String(x || '').slice(0, 10);
   const num = (x) => (x == null || x === '' || !Number.isFinite(Number(x)) ? null : Number(x));
   const isFinal = (t) => !/^(open|pending)$/.test(t.status || '');
-  const endOf = (t) => (isFinal(t) ? d10(t.closed) || d10(t.last_seen) : '');
-  // A close stamped "YYYY-MM-DD HH:MM SGT" before 08:00 SGT on 1 Jan (00:00 UTC, the marker's year-end capture point)
-  // happened in the 31 Dec session (an FX card closed before the New York close), so it belongs to the earlier year.
-  // Codex P1 on #468. Date-only closes keep the date rule.
-  function endedBefore(t, B) {
-    if (!isFinal(t)) return false;
-    const s = String(t.closed || t.last_seen || '');
-    const m = s.match(/^(\d{4}-\d{2}-\d{2})\s+(\d{1,2}):(\d{2})\s*SGT/);
-    if (m) return Date.parse(m[1] + 'T00:00:00Z') - 8 * 3600000 + (Number(m[2]) * 60 + Number(m[3])) * 60000 < Date.parse(B + 'T00:00:00Z');
-    const end = endOf(t);
-    return !!end && end < B;
+  // The writer captures at 00:00 UTC. A stamped fill or close before 08:00 SGT on
+  // 1 Jan belongs to the prior year, even while a missing mark is being retried.
+  // Date-only records keep their stated day.
+  function annualDay(value) {
+    const m = String(value || '').match(/^(\d{4})-01-01\s+(\d{1,2}):[0-5]\d\s*SGT/);
+    return m && Number(m[2]) < 8 ? `${Number(m[1])-1}-12-31` : d10(value);
   }
 
   // The year-end mark a carried trade starts the year from, or null.
   // `prevEnd`: the last day of the earlier year (a simulation passes another day).
   function carryOf(t, year, prevEnd = `${year - 1}-12-31`) {
     const ye = (t.meta || {})[`ye${year - 1}`];
-    if (ye && num(ye.r) != null) return { r: num(ye.r), mark: num(ye.mark), d: d10(ye.d) || prevEnd, basis: ye.basis || 'year-end close', src: 'year-end mark' };
+    if (ye && num(ye.r) != null && d10(ye.d) <= prevEnd) return { r: num(ye.r), mark: num(ye.mark), d: d10(ye.d) || prevEnd, basis: ye.basis || 'year-end close', src: 'year-end mark' };
     const marks = (t.marks || []).filter((m) => m.d && d10(m.d) <= prevEnd && num(m.r) != null);
-    const m = marks[marks.length - 1];
+    const m = marks.reduce((last, x) => !last || d10(x.d) >= d10(last.d) ? x : last, null);
     if (m) return { r: num(m.r), mark: num(m.mark), d: d10(m.d), basis: 'book mark', src: 'book mark (no year-end mark written)' };
     return null;
   }
@@ -43,11 +38,13 @@
     const prevEnd = new Date(Date.parse(B + 'T00:00:00Z') - 86400000).toISOString().slice(0, 10);
     const trades = [], carried = [], unmarked = [];
     for (const t of data.trades || []) {
-      if (endedBefore(t, B)) continue; // ended in an earlier year: that year's P&L
-      const fd = d10(t.filled);
+      const end = annualDay(t.closed || t.last_seen);
+      if (isFinal(t) && end && end < B) continue;
+      const fd = annualDay(t.filled);
       // The marker's year-end mark is authoritative: an FX card filled early on 1 Jan SGT, before the 31 Dec New York
-      // close, carries one and is rebased on it (Codex P1 on #468). Without one, the fill date decides.
-      const hasYe = !sim && num(((t.meta || {})[`ye${year - 1}`] || {}).r) != null;
+      // close, carries one and is rebased on it (Codex P1 on #468).
+      const ye = t.meta?.[`ye${year - 1}`];
+      const hasYe = !sim && num(ye?.r) != null && d10(ye.d) <= prevEnd;
       if (!hasYe && (!fd || fd >= B || t.status === 'pending')) { trades.push(t); continue; } // a new-year trade: all of it counts
       const c = carryOf(t, year, prevEnd);
       const itd = { result_r: t.result_r, live_r: t.live?.r ?? null, live_daily_r: t.live?.daily_r ?? null };
@@ -64,10 +61,11 @@
       trades.push(v);
     }
     const tested = (data.tested || []).filter((x) => d10(x.d) >= B);
-    return { ...data, trades, tested, period: { kind: 'ytd', year, carried: carried.length, carriedR: carried.reduce((a, t) => a + t.carry.r, 0), unmarked } };
+    const fallback = carried.filter(t => t.carry.src !== 'year-end mark').map(t => t.pid);
+    return { ...data, trades, tested, period: { kind: 'ytd', year, carried: carried.length, carriedR: carried.reduce((a, t) => a + t.carry.r, 0), fallback, unmarked } };
   }
 
-  const api = { ytdView, carryOf };
+  const api = { ytdView, carryOf, annualDay };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.MacroDeskYTD = api;
 })(typeof window !== 'undefined' ? window : globalThis);
