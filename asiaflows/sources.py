@@ -9,6 +9,7 @@ import datetime as dt
 import io
 import re
 import time
+from zoneinfo import ZoneInfo
 
 import requests
 
@@ -190,18 +191,53 @@ def mof_weekly():
     return parse_mof(raw.decode("cp932", errors="replace"))
 
 
-# ---------------------------------------------------------------- FX: Yahoo daily closes (USD per unit of local)
-def yahoo_fx(sym):
-    """Daily closes of a Yahoo FX symbol (e.g. KRW=X = KRW per USD), full history (the MOF weekly series runs from
-    2005), keyed by ISO date."""
-    r = get(f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?period1=1104537600&period2={int(time.time())}&interval=1d", timeout=60)
-    res = r.json()["chart"]["result"][0]
-    ts = res.get("timestamp") or []
-    cl = res["indicators"]["quote"][0].get("close") or []
+# ---------------------------------------------------------------- FX: completed 17:00 New York closes
+NY = ZoneInfo("America/New_York")
+
+
+def _chart(sym, query, timeout=60):
+    r = get(f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?{query}", timeout=timeout)
+    return r.json()["chart"]["result"][0]
+
+
+def completed_fx(daily, hourly, now):
+    """Completed 17:00 New York closes keyed by ISO New York date (AGENTS.md: FX closes at 17:00 NY; a live quote must
+    never stand in for a close). From the hourly bars: the close of the bar that starts 16:00 NY, once that bar has
+    finished. Older days (before the hourly history, ~730 days) use the same proxy as Drivers: the next calendar
+    day's daily open, weekdays only, so a Monday open never stands in for Friday. Unfinished sessions are never
+    included."""
     out = {}
-    for t, c in zip(ts, cl):
-        if c:
-            out[dt.datetime.fromtimestamp(t, dt.timezone.utc).date().isoformat()] = float(c)
+    tz = ZoneInfo(daily.get("meta", {}).get("exchangeTimezoneName") or "UTC")
+    q = daily["indicators"]["quote"][0]
+    opens = {}
+    for t, o in zip(daily.get("timestamp") or [], q.get("open") or []):
+        d = dt.datetime.fromtimestamp(t, dt.timezone.utc).astimezone(tz).date()
+        if o and d not in opens:
+            opens[d] = float(o)
+    hq = (hourly.get("indicators", {}).get("quote") or [{}])[0]
+    native = {}
+    for t, c in zip(hourly.get("timestamp") or [], hq.get("close") or []):
+        start = dt.datetime.fromtimestamp(t, dt.timezone.utc).astimezone(NY)
+        if (start.hour, start.minute) == (16, 0) and start + dt.timedelta(hours=1) <= now and c:
+            native[start.date()] = float(c)
+    cut = min(native) if native else None
+    for d, o in opens.items():
+        prev = d - dt.timedelta(days=1)
+        if prev.weekday() < 5 and (cut is None or prev < cut) and (prev + dt.timedelta(days=1)) <= now.astimezone(NY).date():
+            out[prev.isoformat()] = o
+    for d, c in native.items():
+        if d.weekday() < 5:
+            out[d.isoformat()] = c
+    return dict(sorted(out.items()))
+
+
+def yahoo_fx(sym, now=None):
+    """Completed 17:00 NY closes of a Yahoo FX symbol (e.g. KRW=X = KRW per USD) since 2005 (the MOF weekly series
+    runs from 2005), keyed by ISO date."""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    daily = _chart(sym, f"period1=1104537600&period2={int(time.time())}&interval=1d")
+    hourly = _chart(sym, "range=730d&interval=60m")
+    out = completed_fx(daily, hourly, now)
     if not out:
-        raise RuntimeError(f"no Yahoo closes for {sym}")
+        raise RuntimeError(f"no completed Yahoo closes for {sym}")
     return out

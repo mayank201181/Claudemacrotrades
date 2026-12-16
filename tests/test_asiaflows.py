@@ -89,3 +89,23 @@ def test_stale_fx_does_not_convert_new_flows():
     raw = {"kospi": {"2026-11-17": {"foreign": 100.0}, "2026-12-16": {"foreign": 100.0}}}
     spec = next(s for s in B.SERIES if s["id"] == "kr_foreign_kospi")
     assert [d for d, _ in B.to_usd(spec, raw, fx)] == ["2026-11-17"]
+
+
+def test_fx_uses_completed_ny_close_only():
+    """Codex P1 16 Dec: only completed 17:00 New York closes convert flows; the unfinished session is left out."""
+    import datetime as dt
+    from asiaflows.sources import completed_fx, NY
+
+    def ts(y, m, d, h):
+        return int(dt.datetime(y, m, d, h, tzinfo=NY).timestamp())
+
+    daily = {"meta": {"exchangeTimezoneName": "Europe/London"},
+             "timestamp": [int(dt.datetime(2026, 12, d, tzinfo=dt.timezone.utc).timestamp()) for d in (14, 15, 16)],
+             "indicators": {"quote": [{"open": [1300.0, 1310.0, 1320.0]}]}}
+    hourly = {"timestamp": [ts(2026, 12, 15, 15), ts(2026, 12, 15, 16), ts(2026, 12, 16, 16)],
+              "indicators": {"quote": [{"close": [1333.0, 1335.0, 1399.0]}]}}
+    now = dt.datetime(2026, 12, 16, 12, 30, tzinfo=NY)          # 16 Dec session not finished
+    fx = completed_fx(daily, hourly, now)
+    assert fx["2026-12-15"] == 1335.0                           # the 16:00-17:00 NY bar close
+    assert "2026-12-16" not in fx                               # live quote never used
+    assert fx["2026-12-14"] == 1310.0                           # before the hourly history: next-day open proxy

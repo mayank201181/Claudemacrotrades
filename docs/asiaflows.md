@@ -12,7 +12,7 @@ Built 16 Dec 2026 on the owner's ask, after the ChatGPT-built SEIBro flows dashb
 | Foreigners on the TWSE (incl. foreign dealers) | TWSE `rwd/en/fund/BFI82U?type=day` | daily | TWD | yes; firewall blocks weekend dates and fast request rates (one request per 4 s) |
 | FPI into Indian equity and debt (General, VRR, FAR) | NSDL `Reports/Latest.aspx`, `Reports/Archive.aspx` (one postback = one month) | daily (reporting date = trade date + 1) | USD mn as NSDL converts | yes, needs a browser-like User-Agent; archive month summaries ("Total for ...") are skipped |
 | Japan: non-residents in Japanese stocks and long bonds; residents in foreign stocks and long bonds | MOF `itn_transactions_in_securities/week.csv` | weekly, Thursday | 100m JPY | yes |
-| FX for USD conversion | Yahoo daily closes KRW=X, TWD=X, JPY=X | daily | local per USD | yes |
+| FX for USD conversion | Yahoo, completed 17:00 New York closes (hourly bar 16:00-17:00 NY; before the ~730-day hourly history, the next day's open) for KRW=X, TWD=X, JPY=X, INR=X; the unfinished session is never used | daily | local per USD | yes |
 
 Not covered: Korea residents' overseas stock and bond buying (SEIBro). The KSD API
 `apis.data.go.kr/1160100/GetDrForeSecuSettInfoService_V2/getForeSecuSettInfo_V2` answers from overseas but needs a
