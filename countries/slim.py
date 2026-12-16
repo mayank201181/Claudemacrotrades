@@ -137,7 +137,7 @@ for code, s in sorted(snap['series'].items()):
         'note': (m.get('notes') or '')[:220],
         # Why the last fetch failed ("HTTP 403", TLS error), for the daily desk health check (13 Dec 2026).
         'e': (str(s.get('error'))[:90] if s.get('state') != 'ok' and s.get('error') else None),
-        **({'last_good_utc': s['last_success_utc']} if s.get('state') == 'retained'
+        **({'last_good_utc': s['last_success_utc']} if s['country'] != 'India' and s.get('state') == 'retained'
            and s.get('last_success_utc') else {}),
         **({'benchmark_date': s['benchmark_date']} if s.get('benchmark_date') else {}),
     })
@@ -287,13 +287,15 @@ for r in csv.DictReader((ROOT / 'cb_meetings.csv').open(encoding='utf-8')):
     standard = r['country'] == 'United States' and not r['decision_time_local']
     d, t = when(r['decision_date'], '14:00' if standard else r['decision_time_local'], r['tz'])
     done = d < today or (d == today and t and _now is not None and _now.strftime('%H:%M') >= t)
+    # An untimed meeting is unconfirmed throughout the publisher's day.
+    # Use that same clock when switching to the completed-meeting warning.
+    if _now and not t and r['tz'] and r['country'] != 'India':
+        local_day = _now.astimezone(ZoneInfo(r['tz'])).date().isoformat()
+        done = r['decision_date'] < local_day
+        if r['decision_date'] == local_day:
+            untimed_today[r['country']] = r['decision_date']
     if done and r['decision_date'] > decided.get(r['country'], ''):
         decided[r['country']] = r['decision_date']
-    # Untimed meetings can be live before the SGT date turns. Warn on
-    # that local day without asserting that a decision has already printed.
-    if (_now and not t and r['tz'] and r['country'] != 'India'
-            and r['decision_date'] == _now.astimezone(ZoneInfo(r['tz'])).date().isoformat()):
-        untimed_today[r['country']] = r['decision_date']
 for row in rows:
     if row['i'] in ('policy_rate', 'rates_curve_policy_rate') and 'daily' in (row.get('f') or '').lower() and row.get('d'):
         last = decided.get(row['c'])

@@ -162,6 +162,10 @@ def test_pinned_overdue_policy_and_glance(tmp_path):
     assert 'kept' in glance and 'newer period scheduled' in glance
     us = view(doc, 'United States', now=raw['fetch_utc'])
     assert '2y less policy' in us and 'Priced path' not in us
+    current = next(r for r in doc['rows'] if (r['c'],r['i'])==('United States','industrial_production'))
+    prior = next(r for r in old['rows'] if (r['c'],r['i'])==('United States','industrial_production'))
+    assert '2017' not in current['u'] and current['u'].startswith('% y/y')
+    assert (current['d'],current['v'],current['chg']) == (prior['d'],prior['v'],prior['chg'])
 
 
 def test_treasury_curve_identity_and_completed_close():
@@ -197,6 +201,15 @@ def test_policy_splice_checks_overlap_and_updates_change_date(monkeypatch):
     assert kept['series']['United Kingdom/last_rate_change']['value'] == '2026-12-11'
     raised = collect(official.replace(b'15 Dec 2026,4', b'15 Dec 2026,5'))
     assert raised['series']['United Kingdom/last_rate_change']['value'] == '2026-12-15'
+    repeated = collect(official.replace(b'15 Dec 2026,4', b'15 Dec 2026,5'), raised)
+    lr = repeated['series']['United Kingdom/last_rate_change']
+    assert lr['state']=='ok' and lr['value']=='2026-12-15' and 'error' not in lr
+    assert lr['source_agency']=='Bank of England'
+    # A later print cannot advance the change date if the merged feed
+    # lost the previously accepted observation and is rolled back.
+    partial = collect(official.replace(b'15 Dec 2026,4', b'16 Dec 2026,5'), kept)['series']
+    assert partial['United Kingdom/policy_rate']['state']=='retained'
+    assert partial['United Kingdom/last_rate_change']['value']=='2026-12-11'
     for invalid in [official.replace(b'14 Dec 2026,4', b'14 Dec 2026,4.01'),
                     official.replace(b'11 Dec 2026,4\n', b'')]:
         assert collect(invalid)['series']['United Kingdom/policy_rate']['observation_date'] == '2026-12-14'
@@ -387,3 +400,61 @@ def test_public_eligible_prior_count_and_dates():
             assert prior['change'] == points[-1][1]-points[-2][1]
             dated += 1
     assert dated == 27
+
+
+def test_auction_expiry_uses_publisher_date():
+    rows = [dict(c=c,i='auction_calendar',b='fiscal_detail',v=DAY.isoformat(),d=DAY.isoformat(),
+                 st='ok',u='local date',f='daily schedule') for c in ('Japan','Taiwan','Canada')]
+    doc = dict(rows=rows,as_of=DAY.isoformat(),ok=3,total=3)
+    # The Singapore date has rolled over, but Canada is still on the auction date.
+    for c in ('Japan','Taiwan'):
+        assert 'unavailable' in view(doc,c,now='2026-12-16T17:47:30Z')
+    assert DAY.isoformat() in view(doc,'Canada',now='2026-12-17T01:00:00Z')
+    assert 'unavailable' in view(doc,'Canada',now='2026-12-17T05:00:00Z')
+
+
+def test_treasury_first_january_session_requires_prior_year_overlap(monkeypatch):
+    rows = [r for r in feeds.read_map() if r['country']=='United States'
+            and r['indicator'] in ('yield_10y','yield_10y__pub')]
+    for row in rows:
+        if row['module']=='official_rates':
+            row['url']=row['url'][:-8]+'2026.csv'
+    old = b'Date,2 Yr,5 Yr,10 Yr,30 Yr\n12/29/2025,1,2,3,4\n12/30/2025,1,2,3,4\n12/31/2025,1,2,3,4\n'
+    new = b'Date,2 Yr,5 Yr,10 Yr,30 Yr\n01/02/2026,2,3,4,5\n'
+    hist = b'observation_date,DGS10\n2025-12-29,3\n2025-12-30,3\n2025-12-31,3\n'
+    utc='2026-01-02T22:15:00Z'
+
+    def collect(december):
+        def get(keys,*_):
+            out={}
+            for key in keys:
+                body=hist if 'fred.stlouisfed.org' in key[1] else december if key[1].endswith('2025.csv') else new
+                out[key]=(body,dict(http=200,fetch_utc=utc,sha256='digest')) if body else (
+                    b'',dict(http=404,fetch_utc=utc,error='failed'))
+            return out
+        monkeypatch.setattr(feeds,'get_batches',get)
+        return feeds.refresh(rows,{},'2026-01-03',1,None,utc)[0]['series']['United States/yield_10y']
+
+    assert collect(old)['observation_date']=='2026-01-02'
+    assert collect(old)['publisher']['prior_year_sha256']=='digest'
+    assert collect(old.replace(b',3,4',b',3.01,4'))['observation_date']=='2025-12-31'
+    assert collect(None)['observation_date']=='2025-12-31'
+
+
+@pytest.mark.parametrize('country',['Brazil','New Zealand'])
+def test_untimed_decision_uses_same_local_clock_before_and_after(tmp_path,country):
+    from zoneinfo import ZoneInfo
+    with (ROOT/'countries/cb_meetings.csv').open() as f:
+        event = next(r for r in csv.DictReader(f) if r['country']==country and
+                     r['event_type']=='policy decision' and not r['decision_time_local'])
+    d = event['decision_date']
+    local = datetime.fromisoformat(d+'T23:59').replace(tzinfo=ZoneInfo(event['tz']))
+    obs = (local.date()-timedelta(days=1)).isoformat()
+    source = {country+'/policy_rate':dict(country=country,indicator='policy_rate',observation_date=obs,
+                 observation_age_days=1,state='ok',value=1,unit='%',frequency='daily observations; weekly publication')}
+    def row(t):
+        sgt=t.astimezone(ZoneInfo('Asia/Singapore'))
+        return slim(tmp_path,source,sgt.date(),sgt.isoformat())['rows'][0]
+    before = row(local)
+    assert before.get('policy_check')==d and not before.get('pending')
+    assert row(local+timedelta(minutes=2)).get('pending')==d

@@ -190,6 +190,8 @@ def splice(rows, output, pts, cutoff):
         if r['module'] == 'official_rates' or (c != 'India' and tgt in ('policy_rate','rates_curve_policy_rate')):
             base['source_agency'] = r['agency']
             base['publisher']['feed_sha256'] = feed.get('evidence_sha256')
+            if feed.get('prior_year_sha256'):
+                base['publisher']['prior_year_sha256'] = feed['prior_year_sha256']
 def follow_rate_changes(output, pts, cutoff):
     """A policy rate spliced from its publisher can be newer than the aggregator's last_rate_change (16 Dec 2026:
     India's 4 Dec and Canada's 9 Dec moves). Take the change date from the merged series when it is newer."""
@@ -200,7 +202,14 @@ def follow_rate_changes(output, pts, cutoff):
         series = [(d, v) for d, v in pts.get((c, 'policy_rate')) or [] if isinstance(v, (int, float))]
         moved = [d for (_, a), (d, b) in zip(series, series[1:]) if abs(a - b) > 1e-9]
         lr = output.get(c + '/last_rate_change')
-        if not moved or not lr or str(lr.get('value') or '') >= moved[-1]:
+        if not moved or not lr:
+            continue
+        previous = str(lr.get('value') or '')
+        # An accepted tail may confirm the same change again while BIS
+        # still stops earlier. This also clears a retained BIS fallback.
+        confirmed = (c != 'India' and lr.get('state') == 'retained'
+                     and base.get('splice_date') and moved[-1] >= base['splice_date'])
+        if previous > moved[-1] or (previous == moved[-1] and not confirmed):
             continue
         lr.update(value=moved[-1], observation_date=moved[-1], state='ok',
                   observation_age_days=(date.fromisoformat(cutoff) - date.fromisoformat(moved[-1])).days,
@@ -312,7 +321,15 @@ def atomic_write(path,obj):
         json.dump(obj,f,ensure_ascii=False,sort_keys=True,indent=1,allow_nan=False);f.write('\n')
     os.replace(f.name,path)
 def refresh(rows,previous,cutoff,workers,raw,requested_on):
-    base=get_batches([spec(r) for r in rows],workers,raw)
+    # The January Treasury file may contain too few dates for the overlap
+    # guard. Read the adjoining official vintage without relaxing that guard.
+    prior_year = {}
+    for r in rows:
+        if r['module'] == 'official_rates' and r['params']['source'] == 'treasury':
+            ny = datetime.fromisoformat(requested_on).astimezone(ZoneInfo('America/New_York'))
+            if ny.month == 1 and r['url'].endswith(f'-{ny.year}.csv'):
+                prior_year[spec(r)] = spec(r, r['url'].replace(f'-{ny.year}.csv', f'-{ny.year-1}.csv'))
+    base=get_batches([spec(r) for r in rows] + list(set(prior_year.values())),workers,raw)
     modules={r['module']:importlib.import_module(r['module']) for r in rows}
     resolved={};errors={}
     for r in rows:
@@ -364,6 +381,14 @@ def refresh(rows,previous,cutoff,workers,raw,requested_on):
             if r['module'] == 'official_rates':
                 parsed_row['_fetched_utc'] = meta['fetch_utc']
             data=modules[r['module']].parse(body, parsed_row)
+            previous_hash = None
+            if spec(r) in prior_year and data:
+                prior_body, receipt = base[prior_year[spec(r)]]
+                if not receipt.get('error'):
+                    tail = modules[r['module']].parse(prior_body, parsed_row)
+                    if tail and all(d.startswith(str(ny.year - 1)) for d, _ in tail):
+                        data = (tail + data)[-90:]
+                        previous_hash = receipt.get('sha256')
             points={}
             for d,v in data:
                 d=str(d); date.fromisoformat(d)
@@ -374,6 +399,8 @@ def refresh(rows,previous,cutoff,workers,raw,requested_on):
             if not points: raise ValueError('No valid observation at or before '+cutoff)
             series,unit=derive.apply(sorted(points.items()),{**r,'indicator':r.get('splice_into') or r['indicator']})
             out=metrics(series,r); out['unit']=unit
+            if previous_hash:
+                out['prior_year_sha256'] = previous_hash
             if last.get('observation_date','')>out['observation_date']:
                 source=(finals.get(k) or resolved.get(k) or spec(r))[1]
                 # Compare a previously spliced release with the *merged* series.
@@ -395,7 +422,8 @@ def refresh(rows,previous,cutoff,workers,raw,requested_on):
             out['source_url'] = last['source_url']
         output[code]=out
     splice(rows,output,pts,cutoff)
-    follow_rate_changes(output,pts,cutoff)
+    # The separately managed India publisher path retains its existing order.
+    follow_rate_changes({k:v for k,v in output.items() if k.startswith('India/')}, pts, cutoff)
     for key, previous_row in pending.items():
         code = '/'.join(key)
         current = output[code]
@@ -411,6 +439,9 @@ def refresh(rows,previous,cutoff,workers,raw,requested_on):
                                                       date.fromisoformat(previous_row['observation_date'])).days,
                                 as_of=cutoff, http=current['http'],
                                 publisher={**current.get('publisher', {}), 'used': False})
+    # Only an accepted tail can move the last-change date. In particular a
+    # partial publisher response may omit yesterday while adding today.
+    follow_rate_changes({k:v for k,v in output.items() if not k.startswith('India/')}, pts, cutoff)
     # Desk lines computed from the lines above (29 Nov 2026 review); a line that cannot be computed today keeps its last value.
     adjustments={(r['country'],r['indicator']):r.get('adjustment','') for r in rows}
     # Withheld lines (withheld.csv: wrong or unverified series) feed no desk line and get no public history file.
