@@ -51,6 +51,7 @@
       new Date(checked + 8 * 3600000).toISOString().slice(0,16).replace('T',' ') + ' SGT.' : '';
     const jobs = Array.isArray(d?.failing_jobs) ? d.failing_jobs : [];
     const monitored = new Set(Array.isArray(d?.monitored) ? d.monitored : []);
+    let changed = false;
     for (const [key,names] of Object.entries(BUTTONS)) {
       const b = document.querySelector(`#mainTabs button[data-tab="${key}"]`);
       if (!b) continue;
@@ -72,7 +73,8 @@
           issues.push(`${name} behind or unavailable. Data as of ${t.as_of || 'unknown'}${t.expected ? ', due ' + t.expected : ''}${t.error ? ' (' + t.error + ')' : ''}.${retry}`);
         }
       }
-      b.textContent = b.dataset.label + (issues.length ? ' ⚠' : '');
+      const label = b.dataset.label + (issues.length ? ' ⚠' : '');
+      if (label !== b.textContent) { b.textContent = label; changed = true; }
       b.style.color = issues.length ? 'var(--bad, #c62828)' : '';
       b.title = issues.length ? issues.join(' ') + stamp : '';
       if (key === 'history') {
@@ -81,6 +83,7 @@
         if (t) b.title += (issues.length ? ' Last count: ' : '') + historyCounts(t).title;
       }
     }
+    if (changed) window.MacroDeskHistory?.revealTab?.();
   }
 
   let request = 0;

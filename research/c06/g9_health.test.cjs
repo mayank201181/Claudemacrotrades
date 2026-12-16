@@ -74,3 +74,23 @@ test('Failure and recovery on each shared button remain independent', t => {
   mark(d);
   assert.equal(button('drivers').textContent, 'Drivers');
 });
+
+test('late CSS or a new warning brings the active History button fully into view', t => {
+  const {w,button,mark} = setup(t);
+  w.eval(readFileSync(require.resolve('../../site/history.js'),'utf8'));
+  const history = button('history'), strip = history.parentElement;
+  history.hidden = false;
+  history.classList.add('active');
+  Object.defineProperties(strip, {clientWidth:{value:390},scrollWidth:{value:680}});
+  strip.getBoundingClientRect = () => ({left:0,right:390});
+  history.getBoundingClientRect = () => ({left:335-strip.scrollLeft,right:420-strip.scrollLeft});
+  const css = w.document.querySelector('link[href="./history.css"]');
+  css.onload();
+  assert.ok(history.getBoundingClientRect().right <= 390);
+  strip.scrollLeft = 0;
+  mark(null);
+  assert.ok(history.getBoundingClientRect().right <= 390);
+  strip.scrollLeft = 0;
+  mark(null);
+  assert.equal(strip.scrollLeft, 0); // unchanged receipt does not move a manual scroll
+});
