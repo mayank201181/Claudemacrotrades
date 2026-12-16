@@ -197,3 +197,26 @@ def test_thin_fx_uses_last_bar_before_close_only_after_close():
     hourly = {"timestamp": [ts(15, 11), ts(15, 18), ts(16, 9)], "indicators": {"quote": [{"close": [25000.0, 25100.0, 25200.0]}]}}
     fx = completed_fx(daily, hourly, dt.datetime(2026, 12, 16, 12, 0, tzinfo=NY))
     assert fx == {"2026-12-15": 25000.0}           # 11:00 bar (no 16:00 trade); 18:00 bar ignored; 16 Dec not closed
+
+
+def test_nxt_null_day_is_kept_as_gap(monkeypatch):
+    """Codex P1 16 Dec: an all-zero NXT day must not abort the Korean refresh; the combined day becomes a gap."""
+    from asiaflows import sources as S
+
+    def page(venue, n):
+        if n:
+            return {"content": []}
+        amt = [] if venue == "NXT" else [{"investorGubun": "9000", "diffValue": "100000000"}]
+        return {"content": [{"bizdate": "20261215", "netAmounts": amt}]}
+
+    class R:
+        def __init__(self, j):
+            self.j = j
+
+        def json(self):
+            return self.j
+
+    monkeypatch.setattr(S, "get", lambda url, timeout=0: R(page("NXT" if "NXT" in url else "KRX", "startIdx=0" not in url)))
+    monkeypatch.setattr(S.time, "sleep", lambda s: None)
+    got = S.naver_bulk("KOSPI", "2026-01-01")["2026-12-15"]
+    assert got["foreign"] is None and got["foreign_nxt"] is None

@@ -35,8 +35,10 @@ the site, `asiaflows_state.json` = raw rows carried between runs, `asiaflows_sum
 2005. Percentiles rank the rolling sum (20 days / 4 weeks, 60 days / 13 weeks) against every same-length window
 in that history.
 
-**Freshness:** each series is compared with the latest print its publisher should have made by now: Korea and
-Taiwan after 16:30 SGT on an exchange session (python-holidays XKRX / XTAI plus days the job found closed), NSDL after
+**Freshness:** each series is compared with the latest print its publisher should have made by now: Korea after
+19:30 SGT (Nextrade's after-market ends 19:00 SGT), Taiwan after 16:30 SGT, Hong Kong southbound after 17:30 SGT (HK
+and Shanghai both open), Vietnam after 17:00 SGT, each on an exchange session (python-holidays calendars plus days the
+source shows closed); today's row is never taken before that time. NSDL after
 21:00 SGT on an XNSE session, MOF on Thursday 09:00 SGT for the week ending the Saturday before. A series behind that
 shows "BEHIND by n sessions" (no grace period); the file is stale when the job has not run for 12 hours.
 

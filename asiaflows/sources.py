@@ -89,7 +89,7 @@ def naver_bulk(market, since):
                 for k in ("foreign", "personal", "institutional"):
                     o[k] = None if o[k] is None or v[k] is None else round(o[k] + v[k], 2)
                 if venue == "NXT":
-                    o["foreign_nxt"] = round(v["foreign"], 2)
+                    o["foreign_nxt"] = None if v["foreign"] is None else round(v["foreign"], 2)
             if min(got) < since:
                 break
             page += 1

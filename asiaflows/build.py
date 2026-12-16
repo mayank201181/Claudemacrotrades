@@ -105,7 +105,8 @@ SERIES = [
 # Freshness (Codex P1, 16 Dec): each series is compared with the latest session its publisher should have printed
 # by now, not a blanket grace period. venue = exchange calendar (python-holidays financial calendars) plus the days
 # this job itself found closed; ready = SGT hour:minute after which that day's print is out.
-VENUE = dict(kospi=("XKRX", (16, 30)), kosdaq=("XKRX", (16, 30)), twse=("XTAI", (16, 30)), nsdl=("XNSE", (21, 0)),
+# Korea is KRX + Nextrade: NXT's after-market runs to 20:00 KST (19:00 SGT), so a day is complete from 19:30 SGT.
+VENUE = dict(kospi=("XKRX", (19, 30)), kosdaq=("XKRX", (19, 30)), twse=("XTAI", (16, 30)), nsdl=("XNSE", (21, 0)),
              hk=(("XHKG", "XSHG"), (17, 30)), vn=("XSTC", (17, 0)))   # southbound trades only when HK and Shanghai are open
 BULK_START = "2019-01-02"             # full-history sources fetched whole every run (Hong Kong, Vietnam)
 BULK = dict(kospi=lambda since: S.naver_bulk("KOSPI", since), kosdaq=lambda since: S.naver_bulk("KOSDAQ", since),
