@@ -90,6 +90,9 @@
       "different_cut": 2,
       "match": 2
     },
+    "US TIC population": {
+      "different_basis": 1
+    },
     "USD basket": {
       "different_basis": 2
     },
@@ -112,9 +115,9 @@
       "match": 15
     }
   },
-  "rows": 1100,
+  "rows": 1101,
   "verdicts": {
-    "different_basis": 38,
+    "different_basis": 39,
     "different_cut": 64,
     "match": 706,
     "newer_decision": 4,

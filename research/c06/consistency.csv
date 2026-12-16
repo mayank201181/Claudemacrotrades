@@ -719,6 +719,7 @@ Two-year input,EUR/Euro area,Drivers,Countries,2026-12-14,2026-12-15,different_c
 Yield differential,JPY,Drivers component yields,Drivers spread,2026-12-15,2026-12-15,match,-0.0,bp,"US minus other, both two-year yields at the last common date."
 Two-year input,JPY/United States,Drivers,Countries,2026-12-15,2026-12-14,different_cut,-5.0,bp,Common-date leg compared to the latest single-country release. Delta spans different sessions.
 Two-year input,JPY/Japan,Drivers,Countries,2026-12-15,2026-12-15,match,0.0,bp,Common-date leg compared to the latest single-country release. Same cut.
+US TIC population,US equities,Countries,Flows study definition,2026-09-30,2026-09-30,different_basis,313,USD millions,"TIC All Countries 69995 excludes international and regional organisations. The study defines Grand Total 99996. The difference uses the rounded Treasury release, not a stored study estimate or the live fund panel."
 Initial claims,jobless_claims,US Countries,Alt data,2026-12-05,2026-12-05,match,,,"Initial claims, persons. Same week ending date."
 Initial claims,weekly_claims,US Countries,Alt data,2026-12-05,2026-12-05,match,,,"Initial claims, persons. Same week ending date."
 MOF inward,bond,Japan Countries,Asia flows,2026-12-05,2026-12-05,match,,,"Nonresident net buying in JPY 100m, before USD conversion. Resident purchases abroad are the other direction."

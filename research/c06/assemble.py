@@ -238,7 +238,7 @@ def document(rows, groups, tabs):
         "",
         "- All 125 eligible Technicals and Trend daily confluence joins agreed. All 185 CFTC long-minus-short checks and 28 Trend mappings agreed. "
         "Positioning’s private history is unverified. A report-count rank and a calendar-window rank need separate labels.",
-        "- [Drivers and Trend](challenge/g1g6/fx_window.json) used different session starts in six of thirty tested FX comparisons. "
+        "- [US equity flows](g4/tic.json) in the country subtotal exclude international and regional organisations. The Flows study uses Treasury’s broader Grand Total. A published country subtotal cannot serve as an identical substitute.\n- [Drivers and Trend](challenge/g1g6/fx_window.json) used different session starts in six of thirty tested FX comparisons. "
         "Five differences exceeded rounding. The start-date evidence is public. The missing private closes prevent full revaluation.",
         "- Drivers and Countries agreed on all 18 policy inputs at the common cut. Four official decisions were newer. "
         f"The later [roll-forward](g4/rollforward.csv) closes the Canada and India gaps under {link(599)}. "

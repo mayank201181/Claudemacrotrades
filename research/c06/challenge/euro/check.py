@@ -156,6 +156,42 @@ def ecb():
         compare(EA,field,"ECB equivalent",key,rows,meta,0,1,adj)
 
 
+def households():
+    raw,meta = load("QSA","Q.Y.DE+FR+ES+IT+I10..S1M....B6G+D8+B8G.........")
+    for area,country in dict(DE="Germany",FR="France",IT="Italy",I10=EA).items():
+        rows = [r for r in raw if r["REF_AREA"]==area]
+        assert all(r["COMPILING_ORG"]=="4D0" and r["UNIT_MULT"]=="6" for r in rows)
+        ratios = []
+        for t in sorted({r["TIME_PERIOD"] for r in rows}):
+            period = [r for r in rows if r["TIME_PERIOD"]==t]
+            tab = {r["STO"]+r["ACCOUNTING_ENTRY"]:D(r["OBS_VALUE"])
+                   for r in period if r["UNIT_MEASURE"]=="XDC"}
+            pension = tab["D8B"] if area=="I10" else tab["D8C"]-tab["D8D"]
+            rate = 100*tab["B8GB"]/(tab["B6GB"]+pension)
+            if area=="I10":
+                direct = next(r for r in period if r["UNIT_MEASURE"]=="XDC_R_B6GA")
+                assert abs(rate-D(direct["OBS_VALUE"]))<D("0.000005")
+            assert len({r["OBS_STATUS"] for r in period})==1
+            ratios.append(dict(TIME_PERIOD=t,OBS_STATUS=period[0]["OBS_STATUS"],OBS_VALUE=str(rate)))
+        compare(country,"household_saving_rate","Eurostat via ECB",
+                f"QSA.Q.Y.{area}.W0.S1M.S1 B8G / (B6G + net D8)",ratios,meta,0,2,"SCA")
+    # Spain publishes D8 receivable, with no debit in the ECB feed. Cross-check
+    # through the gross saving plus individual consumption identity instead.
+    spanish,meta = load("QSA","Q.Y.ES..S1M.............")
+    ratios = []
+    for t in sorted({r["TIME_PERIOD"] for r in spanish}):
+        period = [r for r in spanish if r["TIME_PERIOD"]==t and r["STO"] in ("B8G","P31","B6G","D8")]
+        assert all(r["COMPILING_ORG"]=="4D0" and r["UNIT_MULT"]=="6" and r["UNIT_MEASURE"]=="XDC"
+                   for r in period)
+        assert len({r["OBS_STATUS"] for r in period})==1
+        vals = {r["STO"]+r["ACCOUNTING_ENTRY"]:D(r["OBS_VALUE"]) for r in period}
+        total = vals["B8GB"]+vals["P31D"]
+        assert total==vals["B6GB"]+vals["D8C"]-vals.get("D8D",0)
+        ratios.append(dict(TIME_PERIOD=t,OBS_STATUS=period[0]["OBS_STATUS"],OBS_VALUE=str(100*vals["B8GB"]/total)))
+    compare("Spain","household_saving_rate","Eurostat via ECB",
+            "QSA.Q.Y.ES.W0.S1M.S1 B8G / (B8G + P31)",ratios,meta,0,2,"SCA")
+
+
 def oecd():
     raw, meta = fetch(OECD_URL)
     series = defaultdict(list)
@@ -253,6 +289,7 @@ def gaps():
 
 if __name__=="__main__":
     ecb()
+    households()
     oecd()
     exclusions()
     gaps()

@@ -1,6 +1,6 @@
 # G4 independent challenge
 
-**All 26 entries survive with the limits below.** Review code spans #599 (`9a73870`), the first fixes (`290f26f`) the revised fixes (`5027254`) and EA composition notes (`9c1f82a`). The two observed builds are `c105724` and `88fc7de`. The later build includes #599. The checks on the draft use local code against frozen public inputs or synthetic outages. Primary notices and decision extracts were reviewed from the existing evidence. Blocked publishers were not contacted.
+**All 27 entries survive with the limits below.** Review code spans #599 (`9a73870`), the first fixes (`290f26f`), the revised fixes (`5027254`), EA notes (`9c1f82a`) and TIC coverage (`1509e53`). The two observed builds are `c105724` and `88fc7de`. The later build includes #599. The checks on the draft use local code against frozen public inputs or synthetic outages. Primary notices and decision extracts were reviewed from the existing evidence. Blocked publishers were not contacted.
 
 | ID | Conclusion |
 |---|---|
@@ -30,16 +30,17 @@
 | G4-24 | Retain third. Confirmed 210 one-point and 145 no-public-chart rows among the missing defaults. Require common units and vintages for comparisons. |
 | G4-25 | Retain fourth. All three UK observations match the dated survey annex despite RSS discovery failures. Preserve both transport status and release evidence. |
 | G4-26 | Context only. Changing Eurostat EA and fixed EA21 have different coverage. In the [hours control](../euro/composition.csv) even combining archived and fixed vintages leaves a difference. Compiler and vintage risk prevent attributing the whole difference to membership. The UI tests verify both labels and refuse to infer one without matching metadata. |
+| G4-27 | The [Treasury codes](../../g4/tic.json) define All Countries as excluding international and regional organisations. Even with the full rounding allowance, 11 of 12 broader monthly totals differ. The August equities control falls inside that tolerance. A difference is not proof of an incorrect underlying value. Only the scope claim is wrong. |
 
 ## Reproduction
 
-Use the [G4 public caches](../../g4/README.md), the audit checkout and a sibling Countries fixes checkout containing all three commits. Run offline. The [early](edge_before.json) and [final](edge_after.json) cases compare local clocks, tails and protected India fields. [Receipts](receipts.json) independently parse cached official releases and recompute coverage. [Views](views.json) exercises the country renderer and the affected public survey exports. The phone layout observation refers to [UI coverage](../../ui/coverage.csv).
+Use the [G4 public caches](../../g4/README.md), the audit checkout and a sibling Countries fixes checkout containing the revisions below. Run offline. The [early](edge_before.json) and [final](edge_after.json) cases compare local clocks, tails and protected India fields. [Receipts](receipts.json) independently parse cached official releases and recompute coverage. [Views](views.json) exercises the country renderer and the affected public survey exports. The phone layout observation refers to [UI coverage](../../ui/coverage.csv).
 
 ```sh
 export C06_CACHE="$PWD/../data" C06_G4_CACHE="$PWD/../c06-g4-cache"
 p=research/c06/challenge/g4
 python -B "$p/edge.py" ../g4 290f26f | cmp - "$p/edge_before.json"
-python -B "$p/edge.py" ../g4 5027254 | cmp - "$p/edge_after.json"
-python -B "$p/receipts.py" ../g4 5027254 | cmp - "$p/receipts.json"
-node "$p/views.mjs" ../g4 5027254 | cmp - "$p/views.json"
+python -B "$p/edge.py" ../g4 1509e53 | cmp - "$p/edge_after.json"
+python -B "$p/receipts.py" ../g4 1509e53 | cmp - "$p/receipts.json"
+node "$p/views.mjs" ../g4 1509e53 | cmp - "$p/views.json"
 ```

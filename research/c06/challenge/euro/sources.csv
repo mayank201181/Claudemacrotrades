@@ -8,6 +8,8 @@ utc,url,http,size,sha256
 2026-12-16T18:46:20+00:00,https://data-api.ecb.europa.eu/service/data/MNA/Q.Y.I10.....B1GQ......?format=csvdata&startPeriod=2024-10,200,26299,c11a9723b83a916b366d29dd342f7b77ae3c7234e5c3b0be2b2689125f2f2a61
 2026-12-16T18:48:16+00:00,https://data-api.ecb.europa.eu/service/data/MNA/Q.Y.I10.....EMP+ULC_HW......?format=csvdata&startPeriod=2024-10,200,76270,c0750b4c98a042293a8435a449e518229f7b5dc4b3eecc19b1343ed4388d82d0
 2026-12-16T18:49:36+00:00,https://data-api.ecb.europa.eu/service/data/MNA/Q.Y.I9.W2.S1.S1._Z.EMP+ULC_HW.._T....?format=csvdata&startPeriod=2024-10,200,11541,ed9175cb43798d89177febc835ae782f6b08b947bb02433121e1aeb5bdedc9cf
+2026-12-16T18:54:54+00:00,https://data-api.ecb.europa.eu/service/data/QSA/Q.Y.DE+FR+ES+IT+I10..S1M....B6G+D8+B8G.........?format=csvdata&startPeriod=2024-10,200,94596,7e65613a1f11753e83b1ab8dd979639b651352ac19e872ced789452c4f1ad766
+2026-12-16T18:56:14+00:00,https://data-api.ecb.europa.eu/service/data/QSA/Q.Y.ES..S1M.............?format=csvdata&startPeriod=2024-10,200,87360,11ece7493a38d2830ee7ff7c181124e8179fd176525f1b58676fa1f4ac774dcb
 2026-12-16T18:46:12+00:00,https://data-api.ecb.europa.eu/service/data/RESR/Q.DE+FR+IT+ES+U2+CH._T.N._TR.TVAL.4D0.TB.N.IX?format=csvdata&startPeriod=2024-10,200,12633,9b4de235e6f0f8f50afdbba203aa1cc35ca8f51b110a60e01dad6c986b9acc21
 2026-12-16T18:47:50+00:00,https://data-api.ecb.europa.eu/service/data/STBS/M.FR+IT+ES+DE+U2+I10.Y.....?format=csvdata&startPeriod=2024-10,200,4010432,18360591e092a2f2daa4fcc6a8af01b26df0a5e7f8af482d323a0def8dec0a2a
 2026-12-16T18:48:50+00:00,https://data-api.ecb.europa.eu/service/data/STBS/M.I10.N.....?format=csvdata&startPeriod=2024-10,200,7220054,f279b3132daa3f09a1f8dc89af6c6b7b75877a022678cd36bf2ab2d8b89c4185

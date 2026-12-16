@@ -20,6 +20,8 @@ python "$g/rollforward.py" 88fc7de2904b4c3da82a89f6ec2509d5b5d3528d
 python "$g/ledger.py"
 node "$g/ui.mjs"
 python "$g/summary.py"
+python "$g/tic.py"
+python research/c06/challenge/euro/check.py
 ```
 
 The ledger obtains the compact file, snapshot and all public per-country histories by pinned SHA via the snapshot helper. Map and alternative captures use uncredentialled public GETs with an explicit list of permitted hosts. The cache stores the raw responses and checks SHA-256 before reuse. Source results record UTC and short digests where available. Fresh requests will reflect revisions. Use a fresh external cache for a later vintage. Never use a refusal as a reason to impersonate a browser.
@@ -28,6 +30,7 @@ To refresh [decisions](../policy/decisions.csv), use the [primary-document proce
 
 ## How to interpret the evidence
 
+- [TIC coverage](tic.json) compares the pinned US country aggregate with the Treasury release. Its [country codes](https://home.treasury.gov/data/treasury-international-capital-tic-system-home-page/contact-tic-using-tic/country-names-and-country-codes-reference-lists) distinguish All Countries 69995 from Grand Total 99996. Use release lines 3, 5+10 and 8+13 for domestic securities, Treasury notes and bonds, and equities respectively. The tolerance is USD 50 million per printed line. Separately run `python research/c06/g4/tic.py "$FIX"` against the Countries draft. The only receipt difference should be the count of original descriptions, 72 down to 3 India references left under the exclusion. See [34 supplemental euro-area and national checks](../challenge/euro/README.md) for the treatment of related releases.
 - [Feed checks](feed_checks.csv) cover the 818 approved mapped inputs out of 2,915 active source-map rows. Of the 691 matches, 672 use independent readers and 19 replay an existing reader. This input count includes hidden curves, publisher tails and raw inputs. The [visible row totals](summary.json) apply the selected source and add alternatives. Do not add the two counts.
 - [Daily](daily.csv) compares rates by observation date. Fed H.15 uses observations with status A, excluding ND holiday placeholders. Treasury real and nominal columns are distinct. The BoE database agreed with SONIA on 14 Dec, which cannot establish what an intraday licensed source distributed. Historical BIS and ECB deposit rates disagree through 17 Sep 2024. The recent 84 shared observations agree. The older instrument mix remains in history.
 - [Alternatives](alternatives.csv) maps G.17 IP to the reference month start and SLOOS to the surveyed quarter start. The raw G.17 unit confirms the newer index base while the displayed annual growth matches. OECD checks on four ten-year monthly averages verify the intermediary convention. The [annex](annex.csv) checks UK credit availability for the past three months, matching the signed series definitions.
@@ -38,7 +41,7 @@ To refresh [decisions](../policy/decisions.csv), use the [primary-document proce
 
 ## Regression suite
 
-Run in the fix checkout with the two external cache variables above. All 50 targeted tests passed, including public history and official source replays. In a fresh clone the optional real-data cases need those caches. [Edge probes](../challenge/g4/edge_after.json) independently checked all 206 India source-map entries, eight protected series under success, repeat and outage, accepted and rejected UK rate changes, January Treasury overlap and auction time zones.
+Run in the fix checkout with the two external cache variables above. All 52 targeted tests passed, including public history and official source replays. In a fresh clone the optional real-data cases need those caches. [Edge probes](../challenge/g4/edge_after.json) independently checked all 206 India source-map entries, eight protected series under success, repeat and outage, accepted and rejected UK rate changes, January Treasury overlap and auction time zones.
 
 ```sh
 python -m pytest -q research/c06/test_country_audit.py tests/test_a57_countries.py tests/test_a59_country*.py tests/test_freshness.py tests/test_freshness_provider.py tests/test_country_market_history.py

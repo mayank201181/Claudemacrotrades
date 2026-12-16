@@ -1,17 +1,4 @@
 {
-  "5027254": {
-    "rows": 2766,
-    "missingRetained": 0,
-    "falseKept": 0,
-    "gdpShareLabels": 0,
-    "quarterlyAsMonthly": 0,
-    "pricedPath": 0,
-    "indexLabelsChecked": 7,
-    "chartErrors": 0,
-    "csvErrors": 0,
-    "clippingRule": false,
-    "phoneHorizon": true
-  },
   "9a73870": {
     "rows": 2766,
     "missingRetained": 4,
@@ -24,5 +11,18 @@
     "csvErrors": 7,
     "clippingRule": true,
     "phoneHorizon": false
+  },
+  "1509e53": {
+    "rows": 2766,
+    "missingRetained": 0,
+    "falseKept": 0,
+    "gdpShareLabels": 0,
+    "quarterlyAsMonthly": 0,
+    "pricedPath": 0,
+    "indexLabelsChecked": 7,
+    "chartErrors": 0,
+    "csvErrors": 0,
+    "clippingRule": false,
+    "phoneHorizon": true
   }
 }

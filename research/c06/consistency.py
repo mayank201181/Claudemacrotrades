@@ -231,6 +231,14 @@ def policy_and_rates():
 
 
 def flows(cc):
+    tic=json.loads((HERE/"g4/tic.json").read_bytes())
+    term=tic["study_last_month"]
+    eq=next(r for r in tic["comparisons"] if r["indicator"]=="tic_net_us_equities" and r["period"][:7]==term)
+    assert tic["countries_code"]!=tic["broader_code"] and eq["period"]<=cc["United States","tic_net_us_equities"]["d"]
+    note("US TIC population","US equities","Countries","Flows study definition",eq["period"],eq["period"],
+         "different_basis","TIC All Countries 69995 excludes international and regional organisations. "
+         "The study defines Grand Total 99996. The difference uses the rounded Treasury release, "
+         "not a stored study estimate or the live fund panel.",eq["countries_minus_broader_usd_m"],"USD millions")
     claims=rows(read("alt"),"series","id")["claims"]["latest"]
     for k in ("jobless_claims","weekly_claims"):
         co=cc["United States",k]
