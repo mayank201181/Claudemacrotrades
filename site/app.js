@@ -499,11 +499,14 @@
   const feedState = {};
 
   async function renderFeed(family, force = false) {
+    if (feedTab() !== family) return; // a previous family's date control may still be settling
     const my = ++seq;
     const fs = (feedState[family] ||= { index: null, date: null, source: null, rows: {} });
     const active = () => my === seq && feedTab() === family;
     if (force || !fs.index?.length || Date.now() - fs.at >= refreshAfter) {
       $('#feedMeta').textContent = '';
+      $('#feedDate').innerHTML = '';
+      $('#feedDate').onchange = $('#feedPrev').onclick = $('#feedNext').onclick = null;
       $('#sourceSeg').innerHTML = '';
       $('#feedBody').innerHTML = '<div class="muted">Loading…</div>';
       try {
@@ -516,7 +519,7 @@
         fs.rows = {};
       } catch {
         if (active()) {
-          $('#feedDate').innerHTML = '';
+          fs.at = 0;
           failedRead('feed', () => renderFeed(family, true));
         }
         return;
@@ -532,6 +535,7 @@
     $('#feedBody').innerHTML = '<div class="muted">Loading…</div>';
     const key = fs.date;
     $('#feedMeta').textContent = '';
+    $('#sourceSeg').innerHTML = '';
     try {
       const next = fs.rows[key] || await rpc('dash_feed', { p_family: family, p_d: key });
       if (!active()) return;
@@ -542,10 +546,14 @@
       return;
     }
     const rows = fs.rows[key] || [];
+    if (!rows.length) {
+      $('#feedBody').innerHTML = '<div class="card empty">Nothing for this date.</div>';
+      return;
+    }
     const sources = [...new Set(rows.map((r) => r.source))];
     const pref = [fs.source, state.model, 'preny', 'prelondon', 'carbon', 'opus', 'fable', 'chatgpt', 'grokbot', 'gemini', 'claude'];
     const src = pref.find((s) => s && sources.includes(s)) || sources[0];
-    fs.source = src;
+    // Only a click pins a source. An automatic Pre-London choice should advance when Pre-NY arrives.
     $('#sourceSeg').innerHTML = sources.length > 1 ? sources.map((s) => `<button data-src="${s}" class="${s === src ? 'active' : ''}">${esc(SOURCE_NAME[s] || s)}</button>`).join('') : '';
     $('#sourceSeg').hidden = sources.length < 2;
     document.querySelectorAll('#sourceSeg button').forEach((b) => (b.onclick = () => { fs.source = b.dataset.src; renderFeed(family); }));
@@ -553,11 +561,16 @@
     $('#feedMeta').textContent = `${SOURCE_NAME[src] || src} · ${parts.length > 1 ? parts.length + ' emails' : (parts[0]?.subject || '').replace(/^.*?—\s*/, '').slice(0, 80)}`;
     const qOnly = family === 'takeaways' && state.tab === 'questions';
     const openRe = qOnly ? /question|qxx/i : FEEDS[family].open;
+    const included = s => !qOnly || /question|qxx|brier|scorecard/i.test(s.title);
+    if (!parts.some(r => (!qOnly && r.intro?.trim()) || (r.sections || []).some(included))) {
+      $('#feedBody').innerHTML = `<div class="card empty">${qOnly ? 'No questions section' : 'No displayable sections'} in this edition.</div>`;
+      return;
+    }
     if (family === 'takeaways' && state.tab === 'themes') { $('#feedBody').innerHTML = parts.map((r) => geminiThemes(r, parts.length > 1)).join('') || '<div class="card empty">Nothing for this date.</div>'; return; }
     $('#feedBody').innerHTML = (qOnly ? '<p class="note">Gemini keeps its own open questions; they are shown as each edition printed them (not scored here).</p>' : '') + parts.map((r) => `
       ${parts.length > 1 ? `<h2 class="sec">${esc(r.subject)}</h2>` : ''}
       ${r.intro && !qOnly ? `<div class="card rich small" style="margin-bottom:12px">${r.intro}</div>` : ''}
-      ${(r.sections || []).filter((s) => !qOnly || /question|qxx|brier|scorecard/i.test(s.title)).map((s, i) => `<div class="card" style="margin-bottom:10px"><details ${openRe.test(s.title) || (i === 0 && !r.sections.some((x) => openRe.test(x.title))) ? 'open' : ''}>
+      ${(r.sections || []).filter(included).map((s, i) => `<div class="card" style="margin-bottom:10px"><details ${openRe.test(s.title) || (i === 0 && !r.sections.some((x) => openRe.test(x.title))) ? 'open' : ''}>
         <summary><b>${esc(s.title || 'Digest')}</b></summary><div class="rich">${s.html}</div></details></div>`).join('')}
     `).join('') || '<div class="card empty">Nothing for this date.</div>';
   }
@@ -650,6 +663,7 @@
       ${sub ? `<div class="subject">Odds moved: ${esc(sub)}</div>` : ''}
       <div class="card sixty"><h2 class="sec">The last 24h in 60 seconds</h2>${(g.sections || []).filter((s) => s.key === 'sixty_intro').map((s) => `<div class="rich small">${s.html}</div>`).join('')}<ol class="rich">${(g.sixty || []).map((li) => `<li>${li}</li>`).join('')}</ol></div>
       <h2 class="sec">Themes</h2>
+      ${!SHARE ? (g.sections || []).filter(s => s.key === 'themes_intro').map(s => `<div class="card rich">${s.html}</div>`).join('') : ''}
       ${(g.themes || []).map((t) => `
         <article class="card theme">
           <h3>${t.n}. ${esc(t.title)}</h3>

@@ -127,3 +127,76 @@ test('a two-leg instrument or FX option never inherits the first underlying’s 
   assert.equal(geminiProxy('AAA/BBB Spot (0.5R · long-vol)').proxy, 'AAABBB=X');
   assert.equal(geminiProxy('AAA/BBB (1M NDF)').proxy, 'AAABBB=X');
 });
+
+const { parseFeed } = require('../../supabase/functions/_shared/feeds.ts');
+const { parseDigest } = require('../../supabase/functions/_shared/parse.ts');
+const dayLabel = d => new Date(d).toLocaleDateString('en-GB', { dateStyle: 'medium', timeZone: 'UTC' });
+const message = (subject, htmlBody) => ({
+  id: 'synthetic', subject, htmlBody, date: new Date(+day - 3600000).toISOString(),
+});
+
+test('intraday automatic choice advances on same-day delivery but a manual choice and older date stick', async t => {
+  const { sources, $, state, render, advance, refreshIndex } = desk(t, 'themes');
+  state.model = 'intraday';
+  const london = 'PRE-LONDON', ny = 'PRE-NEW YORK';
+  let editions = [london];
+  sources.dash_feed_index = () => [0, -1].map(k => ({ d: isoDay(k) }));
+  sources.dash_feed = ({ p_d }) => editions.map(x => parseFeed(message(
+    'MACRO TOP LIST [' + x + '] ' + dayLabel(p_d), '<h2>Edition</h2><p>' + x + '</p>')));
+  await render();
+  assert.match($('#feedBody').textContent, /PRE-LONDON/);
+  editions.push(ny);
+  advance();
+  await refreshIndex();
+  assert.match($('#feedBody').textContent, /PRE-NEW YORK/);
+  $('#sourceSeg [data-src=prelondon]').click();
+  advance();
+  await refreshIndex();
+  assert.match($('#feedBody').textContent, /PRE-LONDON/);
+  $('#feedPrev').click();
+  advance();
+  await refreshIndex();
+  assert.equal($('#feedDate').value, isoDay(-1));
+});
+
+test('an empty selected day never renders an undefined source or a white panel', async t => {
+  const { sources, $, render, advance, refreshIndex } = desk(t, 'substack');
+  sources.dash_feed_index = () => [{ d: isoDay(0) }];
+  sources.dash_feed = () => [];
+  await render();
+  assert.doesNotMatch($('#feedMeta').textContent, /undefined/);
+  assert.match($('#feedBody').textContent, /Nothing for this date/);
+  sources.dash_feed = () => [parseFeed(message('Email Digest ' + isoDay(0), '<h2>Noise</h2><p>omitted</p>'))];
+  advance();
+  await refreshIndex();
+  assert.match($('#feedBody').textContent, /No displayable sections/);
+  assert.doesNotMatch($('#feedBody').textContent, /omitted/);
+});
+
+test('a delayed click on old date controls cannot strand the new family on Loading', async t => {
+  const { sources, $, state, render } = desk(t, 'youtube');
+  const first = [{ d: isoDay(0) }, { d: isoDay(-1) }];
+  sources.dash_feed_index = () => first;
+  sources.dash_feed = ({ p_family }) => [{ source: 'opus', sections: [{ title: p_family, html: '' }] }];
+  await render();
+  const oldNext = $('#feedPrev').onclick;
+  const deferred = Promise.withResolvers();
+  sources.dash_feed_index = () => deferred.promise;
+  state.tab = 'podcast';
+  const pending = render();
+  oldNext();
+  deferred.resolve(first);
+  await pending;
+  assert.match($('#feedBody').textContent, /podcast/);
+});
+
+test('Themes shows the sanitized unnumbered section the parser preserved', async t => {
+  const { sources, $, state, render } = desk(t, 'themes');
+  const body = '<h2>THEMES</h2><p>Unnumbered example section with enough words to be saved.</p>';
+  const digest = parseDigest(message('MACRO TAKEAWAYS [Fable] ' + dayLabel(day), body));
+  assert.equal(digest.sections[0].key, 'themes_intro');
+  state.index.digests.push({ model: digest.model, d: digest.d });
+  sources.dash_digest = () => digest;
+  await render();
+  assert.match($('#themesBody').textContent, /Unnumbered example/);
+});
