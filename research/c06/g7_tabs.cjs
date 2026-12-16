@@ -166,3 +166,102 @@ test('Positioning does not chart a same-day revision or two observations in the 
     assert.equal(el.querySelector('svg[role=img]'),null);
   }
 });
+
+// No second render() call. Advance either the visible tab's own timer or a
+// suspended tab's visibility event, including across a release inside the TTL.
+function heldOpen(start) {
+  const w = setup(start), el = w.document.querySelector('main'), timers = new Map();
+  let hidden = false, seq = 0, active = true;
+  Object.defineProperty(w.document,'hidden',{get:()=>hidden});
+  w.setTimeout = fn => { timers.set(++seq,fn); return seq; };
+  w.clearTimeout = id => timers.delete(id);
+  async function advance(ms, visibility) {
+    const now = w.Date.now() + ms;
+    w.Date.now = () => now;
+    if (visibility !== undefined) {
+      hidden = !visibility;
+      w.document.dispatchEvent(new w.Event('visibilitychange'));
+    } else for (const [id,fn] of [...timers]) { timers.delete(id); fn(); }
+    await flush();
+    assert.ok(timers.size <= 1);
+  }
+  return {w, el, advance, deps:{...dependencies,active:()=>active},
+    leave:async()=>{active=false;await advance(60000);assert.equal(timers.size,0);w.close();}};
+}
+
+test('an open COT table loses its current label on release and picks up the report after cache expiry', async () => {
+  const {w,el,advance,deps,leave} = heldOpen('2026-12-16T20:29Z');
+  let reads=0;
+  w.fetch=async()=>({ok:true,json:async()=>sample(++reads<3?'2026-12-08':'2026-12-14',1)});
+  w.MacroDeskCftc.render(el,deps);await flush();
+  assert.match(el.querySelector('.stat .s').textContent,/current/);
+  await advance(60000);
+  assert.equal(reads,2);
+  assert.match(el.querySelector('.stat .s').textContent,/LATE/);
+  assert.equal(el.querySelectorAll('.stat .v')[1].textContent,'—');
+  await advance(60000,false);
+  await advance(31*60000);
+  assert.equal(reads,2);
+  await advance(0,true);
+  assert.equal(reads,3);
+  assert.match(el.querySelector('.stat .s').textContent,/current/);
+  await leave();
+});
+
+test('Positioning on resume checks the release. Expiry hides old counts even inside a fresh client cache', async () => {
+  const {w,el,advance,deps,leave} = heldOpen('2026-12-16T20:29Z');
+  let reads=0;
+  const rpc=async()=>({asof:new Date(w.Date.now()-89*60000).toISOString(),
+    rows:[cot(++reads===1?'2026-12-08':'2026-12-14')]});
+  w.MacroDeskPositioning.render(el,{...deps,rpc});await flush();
+  assert.ok(el.querySelector('[data-jump]'));
+  await advance(0,false);
+  await advance(2*60000,true);
+  assert.equal(reads,2);
+  assert.match(el.querySelector('[data-jump]').textContent,/2026-12-14/);
+  await advance(2*60000);
+  assert.equal(reads,2);
+  assert.equal(el.querySelector('.stat .v').textContent,'—');
+  assert.equal(el.querySelector('[data-jump]'),null);
+  await leave();
+});
+
+test('matching history can prove duplicate weeks outside the last four lags. A new snapshot can clear them', async () => {
+  const w = setup('2027-01-22T21:30Z'), el = w.document.querySelector('main');
+  let version=0;
+  const row=cot('2027-01-20',{n3:126,d4:'2026-12-23'});
+  function series() {
+    const first=Date.parse('2026-12-14'), end=Date.parse(row.d);
+    const dates=Array.from({length:row.n3},(_,i)=>end-(row.n3-1-i)*7*86400000)
+      .map(t=>t<first?t-86400000:t);
+    if (!version) dates[0]=first;
+    return dates.sort((a,b)=>a-b).map((t,i)=>[new Date(t).toISOString().slice(0,10),
+      i<117?0:i===117||i===dates.length-1?row.v:row.v+1]);
+  }
+  const rpc=async name=>name==='dash_positioning' ?
+    {rows:[row],asof:new Date(w.Date.now()-(1-version)*60000).toISOString()} :
+    {id:row.id,pts:series()};
+  w.MacroDeskPositioning.render(el,{...dependencies,rpc});await flush();
+  assert.ok(el.querySelector('[data-jump]'));
+  el.querySelector('tr[data-series]').click();await flush();
+  assert.equal(el.querySelector('[data-jump]'),null);
+  assert.match(el.querySelector('tr[data-series]').textContent,/Mixed CFTC cadence/);
+  assert.equal(el.querySelector('.stat .v').textContent,'0');
+  el.querySelector('#posRefresh').click();await flush();
+  assert.equal(el.querySelector('[data-jump]'),null);
+  version++;
+  el.querySelector('#posRefresh').click();await flush();
+  assert.ok(el.querySelector('[data-jump]'));
+  assert.ok(el.querySelector('svg[role=img]'));
+});
+
+test('unrelated history cannot disqualify an otherwise eligible cached signal', async () => {
+  const row=cot('2026-12-14',{n3:126});
+  for (const history of [{id:'other'}, {id:row.id}]) {
+    const {el,click}=await board([{rows:[row]}],{...history,
+      pts:[['2026-12-07',1],['2026-12-08',2],[row.d,row.v]]});
+    await click('tr[data-series]');
+    assert.match(el.textContent,/Chart unavailable/);
+    assert.ok(el.querySelector('[data-jump]'));
+  }
+});

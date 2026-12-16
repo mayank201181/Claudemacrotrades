@@ -8,7 +8,8 @@
     basis: 'basis trade', vol: 'implied vol', oi: 'open interest', official: 'official', pricing: 'pricing' };
   const DIRECTIONAL = new Set(['spec', 'retail', 'flow', 'sentiment', 'skew', 'leverage', 'pricing']);
   let board = null, boardAt = 0, gen = 0, hist = Object.create(null), problem = '';
-  const open = new Set();
+  const open = new Set(), mixedHistory = new Set();
+  let stopClock;
   // python -m scripts.positioning_calendar
   const configured = 75;
   const closures = {
@@ -50,7 +51,7 @@
     const maxWeeks = week(last) - week(start.getTime() + day) + 1;
     // The cached RPC supplies observations, not a promise of weekly resampling.
     // Four lagged reports spanning fewer than four ISO weeks prove duplicate weeks.
-    if ((r.d4 && week(last) - week(Date.parse(r.d4)) < 4) || r.n3 > maxWeeks) {
+    if (mixedHistory.has(r.id) || (r.d4 && week(last) - week(Date.parse(r.d4)) < 4) || r.n3 > maxWeeks) {
       return {...r, stale:true, mixed:true, delay:'Mixed CFTC cadence · comparisons withheld',
         c1:null, c4:null, pct:null, pct_prev:null, pct_all:null, z:null, move_win:null, z_win:null,
         p10:null, p50:null, p90:null, ext:0, div:0, rec:null, read:''};
@@ -167,16 +168,20 @@
 
   // History chart: the ranked reading over 3 years with today's 10th/50th/90th percentile lines,
   // and the market's close on its own scale (thin line).
+  const points = h => (h.pts || []).filter(([, v]) => v != null).map(([d, v]) => [Date.parse(d), Number(v)])
+    .filter(([t, v]) => Number.isFinite(t) && Number.isFinite(v));
+  const duplicateWeeks = pts => new Set(pts.map(([t]) => week(t))).size < pts.length;
+  const readingValue = r => num(r.basis === 'change' ? r.x : r.v);
   function chart(h, r, esc) {
     if (h.unavailable || (h.id && h.id !== r.id)) return '<span class="muted">Chart unavailable.</span>';
-    const pts = (h.pts || []).filter(([, v]) => v != null).map(([d, v]) => [Date.parse(d), Number(v)]).filter(([t, v]) => Number.isFinite(t) && Number.isFinite(v));
+    const pts = points(h);
     if (pts.length && pts[pts.length - 1][0] !== Date.parse(r.d)) {
       return `<span class="muted">Chart unavailable. Last point ${new Date(pts[pts.length - 1][0]).toISOString().slice(0, 10)}, board ${esc(r.d)}.</span>`;
     }
-    const value = num(r.basis === 'change' ? r.x : r.v);
+    const value = readingValue(r);
     if (pts.length && value != null && pts.at(-1)[1] !== value)
       return '<span class="muted">Chart unavailable. Reading revised since this snapshot.</span>';
-    if (isCftc(r) && new Set(pts.map(([t]) => week(t))).size < pts.length)
+    if (isCftc(r) && duplicateWeeks(pts))
       return '<span class="muted">Chart unavailable. Multiple CFTC observations in one week.</span>';
     if (pts.length < 2) return '<span class="muted">Not enough history to chart.</span>';
     const px = (h.px || []).map(([d, v]) => [Date.parse(d), Number(v)]).filter(([t, v]) => Number.isFinite(t) && Number.isFinite(v));
@@ -226,10 +231,17 @@
   }
 
   function render(el, deps) {
+    stopClock?.();
     // deps: rpc(fn, args), esc(s), store(k, v), active() — true while this tab is still showing.
     const { rpc, esc, store, active } = deps;
     const my = ++gen;
     const live = () => gen === my && active();
+    const pending = new Set();
+    const clock = now => {
+      const hour = Number(ny.format(now)), age = now - Date.parse(board.asof);
+      return [Math.floor((now + 8 * 3600000) / day), hour >= 16, hour >= 17,
+        age < -60000, age > 90 * 60000].join('/');
+    };
     const draw = () => {
       if (!live() || !board) return;
       const grp = GROUPS.includes(store('posgrp')) ? store('posgrp') : 'All';
@@ -302,25 +314,48 @@
       // Fill open detail rows, fetching each series' history once.
       rows.filter((r) => open.has(`pos-${r.id}`)).forEach(async (r) => {
         const cell = el.querySelector(`#pd-${r.id.replace(/[^A-Za-z0-9_]/g, '_')}`); if (!cell) return;
-        if (r.mixed) { cell.innerHTML = esc(r.delay); return; }
+        if (r.mixed) { cell.innerHTML = 'Chart unavailable. ' + esc(r.delay); return; }
         cell.innerHTML = detail(r, hist[r.id], esc);
-        if (hist[r.id]) return;
+        if (hist[r.id] || pending.has(r.id)) return;
+        pending.add(r.id);
         let result;
         try { result = await rpc('dash_positioning_series', { p_series: r.id }); }
         catch { result = null; }
+        pending.delete(r.id);
         if (!live()) return;
         hist[r.id] = result || { unavailable: true };
+        // A gap can offset a duplicate week in the total count. Once the
+        // matching detail confirms it, also withdraw the cached table signal.
+        if (isCftc(r) && result && (!result.id || result.id === r.id)) {
+          const pts = points(result), last = pts.at(-1);
+          if (last && last[0] === Date.parse(r.d) && last[1] === readingValue(r) &&
+              (r.n3 == null || pts.length === num(r.n3)) && duplicateWeeks(pts)) {
+            mixedHistory.add(r.id);
+            draw();
+            return;
+          }
+        }
         const again = el.querySelector(`#pd-${r.id.replace(/[^A-Za-z0-9_]/g, '_')}`); if (again && live()) again.innerHTML = detail(r, hist[r.id], esc);
       });
     };
     // The page is cheap to recompute but the data changes at most a few times a day.
-    if (board && Date.now() - boardAt < 30 * 60 * 1000) return draw();
+    function display() {
+      draw();
+      let shown = clock(Date.now());
+      stopClock = window.MacroDeskCftc?.watch?.(live, boardAt || Date.now(),
+        () => { boardAt = 0; render(el, deps); },
+        now => {
+          const next = clock(now);
+          if (next !== shown) { shown = next; draw(); }
+        });
+    }
+    if (board && Date.now() - boardAt < 30 * 60 * 1000) return display();
     el.innerHTML = '<div class="muted">Loading…</div>';
     function failed(why) {
       problem = why + (board?.rows.length ? ' Showing the previous snapshot.' : ' No observations available.');
       if (!board) board = { rows: [] };
       boardAt = 0;
-      draw();
+      display();
     }
     rpc('dash_positioning').then((d) => {
       if (!live()) return;
@@ -328,11 +363,12 @@
       if (!Number.isFinite(Date.parse(d.asof)) || Date.parse(d.asof) > Date.now() + 60000)
         return failed('Unverified refresh timestamp.');
       if (Date.parse(d.asof) < Date.parse(board?.asof)) return failed('Older refresh.');
+      if (board?.asof !== d.asof) mixedHistory.clear();
       board = d;
       boardAt = Date.now();
       hist = Object.create(null);
       problem = '';
-      draw();
+      display();
     }, () => { if (live()) failed('Refresh failed.'); });
   }
 

@@ -15,7 +15,8 @@
     cm: { lbl: 'Legacy commercial', tff: 'cm', disagg: 'cm' },
   };
   const SHORT = { lev: 'Lev funds', am: 'Asset mgrs', dealer: 'Dealers', mm: 'Managed money', pm: 'Producers', sd: 'Swap dealers', nc: 'Legacy non-comm', cm: 'Legacy comm' };
-  let data = null; let dataAt = 0; let hist = null; let gen = 0; const open = new Set();
+  let data = null; let dataAt = 0; let hist = null; let gen = 0; let stopClock; const open = new Set();
+  const cacheMs = 30 * 60000;
 
   const fin = (v) => v != null && Number.isFinite(Number(v));
   const fmt = (v, signed = false) => {
@@ -60,13 +61,17 @@
     const winter = rel.getTime() + 20.5 * 3600000;
     return new Date(winter + (15 - Number(nyHour.format(winter))) * 3600000);
   }
-  function freshness(reportDate, now = new Date(Date.now())) {
+  function expected(now) {
     let exp = null, rel = null;
     for (let back = 0; back < 21 && !exp; back++) {
       const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() - back));
       const r = releaseOf(d);
       if (r && r <= now) { exp = d.toISOString().slice(0, 10); rel = r; }
     }
+    return {exp, rel};
+  }
+  function freshness(reportDate, now = new Date(Date.now())) {
+    let {exp, rel} = expected(now);
     const start = Date.parse(`${reportDate}T00:00:00Z`);
     if (!exp || !Number.isFinite(start) || start > now || new Date(start).toISOString().slice(0, 10) !== reportDate)
       return { state: 'unverified', exp };
@@ -77,6 +82,37 @@
     }
     const days = Math.floor((now - rel) / 86400000);
     return { state: (now - rel) / 86400000 > 3.5 ? 'stale' : 'late', exp, days };
+  }
+
+  // Both boards can stay open across a release, including the standalone CFTC view.
+  // Recheck clocks locally on the minute. Read only at a new release or cache expiry.
+  function watch(live, loadedAt, refresh, recheck) {
+    const doc = window.document;
+    if (!doc) return;
+    const initial = expected(new Date(loadedAt)).exp;
+    let timer;
+    function stop() {
+      window.clearTimeout(timer);
+      doc.removeEventListener('visibilitychange', tick);
+      window.removeEventListener('focus', tick);
+    }
+    function tick() {
+      window.clearTimeout(timer);
+      if (!live()) return stop();
+      if (doc.hidden) return;
+      const now = Date.now();
+      if (now - loadedAt >= cacheMs || expected(new Date(now)).exp !== initial) {
+        stop();
+        refresh();
+        return;
+      }
+      timer = window.setTimeout(tick, 60000 - now % 60000);
+      recheck(now);
+    }
+    doc.addEventListener('visibilitychange', tick);
+    window.addEventListener('focus', tick);
+    tick();
+    return stop;
   }
 
   function spark(vals) {
@@ -137,15 +173,17 @@
   }
 
   function render(el, deps) {
+    stopClock?.();
     const { esc, store, active } = deps;
     const my = ++gen; const live = () => gen === my && active();
-    let pending = false, historyError = false;
+    let pending = false, historyError = false, shown;
     const draw = () => {
       if (!live() || !data) return;
       const asset = ASSETS.includes(store('cftcAsset')) ? store('cftcAsset') : 'All';
       const slot = SLOTS[store('cftcSlot')] ? store('cftcSlot') : 'spec';
       const sort = ['mkt', 'ext', 'flow'].includes(store('cftcSort')) ? store('cftcSort') : 'mkt';
       const m = data.meta; const f = freshness(m.report_date);
+      shown = f;
       let rows = data.rows.filter((r) => asset === 'All' || r.asset === asset);
       const g = (r) => group(r, gk(r, slot));
       if (sort === 'ext') rows = rows.slice().sort((a, b) => Math.abs((g(b).p3y ?? 50) - 50) - Math.abs((g(a).p3y ?? 50) - 50));
@@ -210,13 +248,20 @@
           .catch(() => { if (live()) { historyError = true; draw(); } });
       }
     };
-    if (data && Date.now() - dataAt < 30 * 60 * 1000) return draw();
+    function display() {
+      draw();
+      stopClock = watch(live, dataAt, () => { dataAt = 0; render(el, deps); }, () => {
+        const f = freshness(data.meta.report_date);
+        if (shown.state !== f.state || shown.days !== f.days) draw();
+      });
+    }
+    if (data && Date.now() - dataAt < cacheMs) return display();
     el.innerHTML = '<div class="muted">Loading CFTC positioning…</div>';
     fetch(BASE + 'cftc.json?t=' + Math.floor(Date.now() / 600000), { credentials: 'omit', cache: 'no-cache' })
       .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then((d) => { if (!live()) return; data = d; hist = null; dataAt = Date.now(); draw(); })
+      .then((d) => { if (!live()) return; data = d; hist = null; dataAt = Date.now(); display(); })
       .catch((e) => { if (live()) el.innerHTML = `<div class="card empty">Could not load the CFTC data: ${esc(e.message || e)}</div>`; });
   }
 
-  window.MacroDeskCftc = { render, freshness };
+  window.MacroDeskCftc = { render, freshness, watch };
 })();
