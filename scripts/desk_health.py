@@ -253,6 +253,8 @@ def publication_tab(branch, doc, now):
         weekend = now.weekday() == 5 or (now.weekday() == 6 and now.hour < 23)
         due = now - timedelta(hours=30 if weekend else 3)
         observed = built = datetime.fromisoformat(doc["generated_utc"])
+        if built > now:
+            raise ValueError("Future 4H publication")
         rows = len(doc["assets"])
     if not rows or built > now + timedelta(minutes=5):
         raise ValueError("Empty or future publication")

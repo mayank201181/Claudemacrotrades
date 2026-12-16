@@ -70,12 +70,16 @@ test('Prior snapshots never reveal later exits or year-end marks. YTD freezes at
   const close = bookAsOf(book,day(0));
   assert.equal(curR(close.trades[0]), freeze.r);
   assert.equal(close.trades[1].status, 'closed-stop');
+  const sameMorning = {...early, opened:day(1), filled:stamp('07:01')};
+  assert.equal(bookAsOf({trades:[sameMorning]},day(0)).trades[0].status, early.status);
+  assert.equal(bookAsOf({trades:[{...sameMorning, filled:day(1)}]},day(0)).trades.length, 0);
   assert.equal(view(book.trades).trades.length, 1);
   state.asof = day(0);
   await renderTrades();
   assert.match(text('analytics'), /-1\.00R/);
   assert.match(text('periodNote'), /08:00 SGT/);
   state.period = 'itd';
+  assert.equal(bookAsOf({trades:[sameMorning]},day(0)).trades.length, 0);
   assert.equal(bookAsOf(book,day(0)).trades[1].status, 'open');
   assert.equal(card.meta.why,'future exit');
   state.period = 'ytd';

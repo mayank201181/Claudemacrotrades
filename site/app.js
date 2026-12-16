@@ -740,8 +740,11 @@
     const annual = state.period === 'ytd' && D.endsWith('-12-31') && window.MacroDeskYTD?.annualDay;
     const day = annual || d10;
     for (const t of data.trades || []) {
-      const st = startOf(t);
-      if (!st || st > D) continue;
+      const st = day(t.opened || t.first_seen);
+      // A same-morning fill can have a date-only opening record. The fill
+      // time proves the card already existed by the annual cutoff.
+      const early = annual && startOf(t) === d10(t.filled) && day(t.filled) === D;
+      if (!st || (st > D && !early)) continue;
       const marks = (t.marks || []).filter((m) => d10(m.d) <= D);
       const end = day(t.closed || t.last_seen);
       const log = (t.log || []).filter((l) => l.d && d10(l.d) <= D);
@@ -973,7 +976,7 @@
     $('#analytics').innerHTML = [
       staleBanner(data),
       stat('Closed', `${scored.length}`, `${wins} win${wins === 1 ? '' : 's'} · ${missed.length} missed${noRes ? ` · ${noRes} no result, not counted` : ''}`),
-      stat(data.period ? `Realised ${data.period.year}` : 'Realised', fmtR(cum), `sum of closed ${cx ? 'linear ' : ''}trades, 1R each${data.period ? ', carry basis shown per trade' : ''}${sizedSum(scored, (t) => t.result_r)}`, cls(cum)),
+      stat(data.period ? `Realised ${data.period.year}` : 'Realised', fmtR(cum), `sum of closed ${cx ? 'linear ' : ''}trades, 1R each${data.period ? ', carried ones from their 31 Dec mark' : ''}${sizedSum(scored, (t) => t.result_r)}`, cls(cum)),
       // The count is every open trade, as the Open chip below counts them; durable and convexity ones are named in
       // brackets and kept out of the marked R, which is the daily linear book's (his ask, 3 Dec 2026).
       (() => {

@@ -35,6 +35,8 @@ def test_publication_clocks_are_independent_and_never_dispatch():
         limit = current - timedelta(hours=hours)
         assert publication("technicals-h4", limit, current) == "ok"
         assert publication("technicals-h4", limit - timedelta(seconds=1), current) == "fail"
+        with pytest.raises(ValueError, match="Future 4H"):
+            publication("technicals-h4", current + timedelta(seconds=1), current)
     # The new year includes a desk holiday and a weekend. Only the pending release matters.
     next_day = YEAR_END + UTC_DAY
     assert publication("seasonality", YEAR_END - UTC_DAY, next_day) == "ok"
@@ -88,4 +90,3 @@ def test_skipped_run_does_not_clear_last_failed_main_run(monkeypatch):
         job("success", "test"), job("skipped"), job("failure" if wf == "technicals.yml" else "success")])
     errors = health.failing_runs(None)
     assert len(errors) == 1 and errors[0].startswith("technicals.yml: last run failure")
-
