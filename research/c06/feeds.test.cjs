@@ -340,3 +340,50 @@ test('the whole instrument header controls proxy eligibility, including alternat
   const [fund] = parseGeminiTrades('P98 Long Example Fund ETF (ABC) ' + levels() + ' · WHY: pair spread');
   assert.equal(fund.proxy, 'ABC');
 });
+
+test('future, missing or invalid hourly timestamps do not show a live price, return or touch', async t => {
+  const { sources, $, render, state } = desk(t, 'trades');
+  const now = day.toISOString(), ahead = new Date(+day + 3600000).toISOString();
+  const r = 1 / 4, label = r.toFixed(2) + 'R';
+  const sample = (tclass, live) => ({ pid:'X', model:'fable', status:'open', tclass,
+    opened:isoDay(-4), filled:isoDay(-3), live:{r, price:+seed.slice(-2), ...live} });
+  state.open.add('fable-X');
+  for (const [tclass,live] of [
+    ['tactical',{as_of:ahead}], ['macro',{as_of:isoDay(0)}], ['tactical',{as_of:'invalid'}],
+    ['convexity',{as_of:now,touched_at:ahead}], ['convexity',{as_of:now,touched_at:'invalid'}],
+    ['convexity',{as_of:ahead,settled_px:+seed.slice(-2)}], ['tactical',{}],
+  ]) {
+    sources.dash_trades = () => ({ trades: [sample(tclass, live)] });
+    await render();
+    assert.ok(!$('#analytics').textContent.includes(label));
+    assert.ok(!$('#tradesBody').textContent.includes(label));
+    assert.match($('#tradesBody tr.click').textContent, /hourly mark excluded/i);
+    assert.doesNotMatch($('#tradesBody').textContent, /NaN|[−-]\d+m ago|Since fill/);
+  }
+  for (const as_of of [now, now.replace('Z', '000+00:00'), isoDay(0) + 'T08:00:00+08:00']) {
+    sources.dash_trades = () => ({ trades: [sample('tactical', {as_of})] });
+    await render();
+    assert.ok($('#analytics').textContent.includes(label));
+    assert.ok($('#tradesBody tr.click').textContent.includes(label));
+  }
+  const prior = new Date(+day - 6 * 3600000).toISOString();
+  for (const frozen of [{ touched_at: prior }, { settled_px:+seed.slice(-2) }]) {
+    sources.dash_trades = () => ({ trades: [sample('convexity', {as_of:prior, ...frozen})] });
+    await render();
+    assert.ok($('#analytics').textContent.includes(label));
+  }
+});
+
+test('only a valid sleeve observation after the fill can stand in for a bad hourly mark', async t => {
+  const { sources, $, render } = desk(t, 'trades');
+  const label = (1 / 4).toFixed(2) + 'R';
+  for (const d of [isoDay(-4), isoDay(-1) + 'oops', isoDay(-1)]) {
+    const sleeve = {pid:'X',model:'fable',tclass:'macro',status:'open',opened:isoDay(-5),filled:isoDay(-3),
+      marks:[{d,r:1/4}],live:{r:1/2,as_of:new Date(+day + 3600000).toISOString()}};
+    sources.dash_trades = () => ({trades:[sleeve]});
+    await render();
+    assert.equal($('#analytics').textContent.includes(label), d === isoDay(-1));
+    assert.equal($('#tradesBody tr.click').textContent.includes(label), d === isoDay(-1));
+    assert.ok(!$('#analytics').textContent.includes((1/2).toFixed(2)+'R'));
+  }
+});

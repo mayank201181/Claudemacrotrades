@@ -758,13 +758,26 @@
   }
 
   const isClosed = (t) => /^closed/.test(t.status || '');
-  const hasLiveR = t => Number.isFinite(n(t.live?.r)) && Number.isFinite(Date.parse(t.live.as_of));
+  const markDay = d => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d)
+    && Number.isFinite(Date.parse(d)) && new Date(d).toISOString().slice(0, 10) === d;
+  // An hourly stamp needs a zone. Check a touch too, before granting the frozen-mark exception.
+  const observed = s => markDay(d10(s)) && /[T ](?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z|[+-]\d\d:\d\d)$/.test(s)
+    && Date.parse(s) <= Date.now();
+  const liveMark = t => observed(t.live?.as_of) && (t.live.touched_at == null || observed(t.live.touched_at)) ? t.live : null;
+  const markedR = r => (typeof r === 'number' || (typeof r === 'string' && r.trim() !== '')) && Number.isFinite(Number(r));
+  const hasLiveR = t => markedR(liveMark(t)?.r);
   // A sleeve without an hourly price can use its Sunday book mark. Keep the observation date beside that R.
+  const weeklyDate = (t, m) => {
+    if (!markDay(m?.d) || m.d > sgtToday()) return false;
+    const fill = d10(t.filled);
+    // A fill before 08:00 SGT can still be in the prior UTC session.
+    const early = /^\d{4}-\d\d-\d\d\s+0?[0-7]:[0-5]\d\s*SGT/.test(t.filled);
+    return !markDay(fill) || Date.parse(m.d) >= Date.parse(fill) - (early ? 86400000 : 0);
+  };
   const weeklyMark = t => {
     if (t.status !== 'open' || t.asofOpen || t.tclass !== 'macro' || hasLiveR(t)) return null;
-    const m = t.marks?.at(-1), d = d10(m?.d), ms = Date.parse(d);
-    return Number.isFinite(ms) && new Date(ms).toISOString().slice(0, 10) === d && d <= sgtToday()
-      && Number.isFinite(n(m.r)) ? m : null;
+    const m = t.marks?.at(-1);
+    return weeklyDate(t, m) && markedR(m.r) ? m : null;
   };
   const curR = (t) => {
     if (isClosed(t)) return n(t.result_r);
@@ -803,7 +816,7 @@
     return h < 2 ? '' : `stale by ${Math.floor(h)} h`;
   }
   // The hourly mark of an open trade in the latest book; a frozen convexity mark (touched or settled) does not age.
-  const liveAsOf = (t) => (t.status === 'open' && t.live?.as_of && t.live.touched_at == null && t.live.settled_px == null ? new Date(t.live.as_of).getTime() : NaN);
+  const liveAsOf = (t) => (t.status === 'open' && hasLiveR(t) && t.live.touched_at == null && t.live.settled_px == null ? Date.parse(t.live.as_of) : NaN);
   const staleTxt = (t) => markAgeLabel(liveAsOf(t), Date.now(), t);
   const staleTag = (t) => { const s = staleTxt(t); return s ? ` <b class="ti-lag" title="Hourly mark of ${esc(sgtTime(t.live.as_of))}; expected within the last 2 market hours">${s}</b>` : ''; };
   function staleBanner(data) {
@@ -827,7 +840,8 @@
   const sizedSum = (set, f) => (set.some((t) => sizeOf(t) != null) ? ` · sized ${fmtR(set.reduce((a, t) => a + (sizedR(t, f(t)) || 0), 0))}` : '');
   // A closed trade with no booked result (some Gemini closes) is "no result": never summed as 0R, never counted.
   const noResult = (t) => isClosed(t) && n(t.result_r) == null;
-  const rCell = (t, r) => (noResult(t) ? '<span class="muted">no result</span>' : `<b>${fmtR(r)}</b>${sizedTag(t, r)}`);
+  const rCell = (t, r) => (noResult(t) ? '<span class="muted">no result</span>' : `<b>${fmtR(r)}</b>${sizedTag(t, r)}`)
+    + (t.status === 'open' && t.live && !hasLiveR(t) ? '<div class="ti-lag small">Hourly mark excluded</div>' : '');
 
   // ---------- convexity cards (rule R01): 1R = the premium, R = the model value; never summed with linear R ----------
   const isConvex = (t) => t.tclass === 'convexity';
@@ -880,7 +894,7 @@
   // (at most 0.005 × p0fill, about 0.15 point).
   const paidOf = (t) => {
     const r = n(t.itd ? t.itd.result_r : t.result_r), p0f = p0fillOf(t);
-    if (t.live?.paid != null) return n(t.live.paid);
+    if (liveMark(t)?.paid != null) return n(t.live.paid);
     if (r == null) return null;
     if (!isSpreadCard(t) && /^closed-(touch|expiry)$/.test(t.status || '')) return r > 0 ? 1 : 0;
     return p0f == null ? null : Math.min(1, Math.max(0, (r + 1) * p0f));
@@ -1042,7 +1056,7 @@
       : trades;
     const rows = ordered.map((t) => {
       if (isConvex(t)) return convexRow(t);
-      const r = curR(t); const lv = t.live, weekly = weeklyMark(t);
+      const r = curR(t); const lv = liveMark(t), weekly = weeklyMark(t);
       const flags = lv && t.status === 'open' ? [lv.stop_closed_h ? '<span class="neg">stop closed (hourly)</span>' : lv.stop_closed ? '<span class="neg">stop closed (daily)</span>' : lv.stop_touched ? '<span class="warn">stop touched intraday</span>' : '', lv.target_touched ? '<span class="pos">target touched</span>' : lv.target_closed ? '<span class="pos">target closed</span>' : ''].filter(Boolean).join(' · ') : '';
       const id = `${t.model}-${t.pid}`; const isOpen = state.open.has(id);
       return `<tr class="click" data-id="${id}">
@@ -1071,7 +1085,7 @@
 
   // A convexity row: Stop —, Target = strike or barrier and its distance, R = the model mark, next = cut · left n.
   function convexRow(t) {
-    const r = curR(t); const lv = t.live; const g = cmeta(t);
+    const r = curR(t); const lv = liveMark(t); const g = cmeta(t);
     const live = lv && t.status === 'open';
     const mark = live ? n(lv.price) : null;
     const st = g.struct || '';
@@ -1116,10 +1130,11 @@
   }
 
   function tradeDetail(t) {
-    const marks = (t.marks || []).slice().reverse().map((m) => `<tr><td class="mono">${esc(m.d)}</td><td class="num">${lvl(m.mark)}</td><td class="num ${cls(m.r)}">${fmtR(m.r)}</td><td>${esc(m.note || '')}</td></tr>`).join('');
+    const visibleMarks = t.tclass === 'macro' && !t.asofOpen ? (t.marks || []).filter(m => weeklyDate(t, m)) : t.marks;
+    const marks = (visibleMarks || []).slice().reverse().map((m) => `<tr><td class="mono">${esc(m.d)}</td><td class="num">${lvl(m.mark)}</td><td class="num ${cls(m.r)}">${fmtR(m.r)}</td><td>${esc(m.note || '')}</td></tr>`).join('');
     const log = (t.log || []).slice().reverse().map((l) => `<li><span class="mono">${esc(l.d)}</span> — ${esc(l.text)}</li>`).join('');
     const meta = t.meta || {};
-    const lv = t.live;
+    const lv = liveMark(t);
     return `<div class="dgrid">
       <div><h4>Why — thesis</h4><div>${esc(t.thesis || '—')}</div>
         <h4 style="margin-top:10px">Invalidation</h4><div>${esc(t.invalidation || '—')}</div>
