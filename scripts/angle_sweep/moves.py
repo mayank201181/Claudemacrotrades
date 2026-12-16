@@ -99,6 +99,13 @@ def daily(sym):
     for t, c in zip(res.get("timestamp", []), res["indicators"]["quote"][0]["close"]):
         if c is not None:
             out.append((dt.datetime.fromtimestamp(t, tz).date().isoformat(), float(c)))
+    # a run fired while the market is open must not treat the forming bar as a close
+    reg = (res["meta"].get("currentTradingPeriod") or {}).get("regular") or {}
+    now = time.time()
+    if out and reg.get("start", 0) <= now < reg.get("end", 0):
+        today = dt.datetime.fromtimestamp(now, tz).date().isoformat()
+        if out[-1][0] == today:
+            out.pop()
     return out
 
 
