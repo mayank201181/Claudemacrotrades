@@ -30,28 +30,42 @@
   const gk = (r, slot) => SLOTS[slot][r.report];
 
   // Release schedule. Until 8 Dec 2026: Tuesday positions out Friday. From 14 Dec 2026 (twice weekly): Monday
-  // positions out Wednesday, Wednesday positions out Friday. All at 15:30 New York (20:30 UTC in winter, 19:30 in
-  // summer; 20:30 is used). Holiday moves the CFTC announced: Wed 23 Dec 2026 positions out Wed 30 Dec, Wed 30 Dec
-  // out Mon 4 Jan 2027 (same table as cftc_live/build.py). A missed release shows LATE for 3.5 days, then STALE.
+  // positions out Wednesday, Wednesday positions out Friday. 15:30 New York. Tentative holiday moves through 2027
+  // mirror cftc_live/schedule.py. LATE for 3.5 days from the first missed release, then STALE.
   const SEMI = '2026-12-14';
-  const SHIFT = { '2026-12-23': '2026-12-30', '2026-12-30': '2027-01-04' };
+  const SHIFT = {
+    '2026-12-23': '2026-12-30', '2026-12-30': '2027-01-04',
+    '2027-06-16': '2027-06-21', '2027-11-10': '2027-11-15',
+    '2027-11-24': '2027-11-29', '2027-12-22': '2027-12-27',
+  };
+  const nyHour = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hourCycle: 'h23', hour: '2-digit' });
   const DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   const dow = (iso) => (iso ? DOW[new Date(`${iso}T00:00:00Z`).getUTCDay()] : '');
   function releaseOf(d) {
     const iso = d.toISOString().slice(0, 10), w = d.getUTCDay();
     let rel = null;
+    if (iso === '2027-12-29') return null; // no 31 Dec release listed
     if (iso >= SEMI) { if (w === 1 || w === 3) rel = SHIFT[iso] ? new Date(`${SHIFT[iso]}T00:00:00Z`) : new Date(d.getTime() + 2 * 86400000); }
     else if (w === 2) rel = new Date(d.getTime() + 3 * 86400000);
-    return rel ? new Date(rel.getTime() + 20.5 * 3600000) : null;
+    if (!rel) return null;
+    const winter = rel.getTime() + 20.5 * 3600000;
+    return new Date(winter + (15 - Number(nyHour.format(winter))) * 3600000);
   }
-  function freshness(reportDate, now = new Date()) {
+  function freshness(reportDate, now = new Date(Date.now())) {
     let exp = null, rel = null;
     for (let back = 0; back < 21 && !exp; back++) {
       const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() - back));
       const r = releaseOf(d);
       if (r && r <= now) { exp = d.toISOString().slice(0, 10); rel = r; }
     }
-    if (!exp || !reportDate || reportDate >= exp) return { state: 'ok', exp };
+    const start = Date.parse(`${reportDate}T00:00:00Z`);
+    if (!exp || !Number.isFinite(start) || start > now || new Date(start).toISOString().slice(0, 10) !== reportDate)
+      return { state: 'unverified', exp };
+    if (reportDate >= exp) return { state: 'ok', exp };
+    for (let step = 1; step <= 14; step++) {
+      const missed = releaseOf(new Date(start + step * 86400000));
+      if (missed && missed < rel) rel = missed;
+    }
     const days = Math.floor((now - rel) / 86400000);
     return { state: (now - rel) / 86400000 > 3.5 ? 'stale' : 'late', exp, days };
   }

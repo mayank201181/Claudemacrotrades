@@ -11,6 +11,21 @@ import pytest
 from cftc_live import build as b
 
 
+@pytest.mark.parametrize("pos, utc", [
+    ("2026-12-14", "2026-12-16T20:30:00+00:00"),
+    ("2027-03-15", "2027-03-17T19:30:00+00:00"),
+    ("2027-06-16", "2027-06-21T19:30:00+00:00"),
+    ("2027-11-10", "2027-11-15T20:30:00+00:00"),
+    ("2027-11-24", "2027-11-29T20:30:00+00:00"),
+    ("2027-12-22", "2027-12-27T20:30:00+00:00"),
+])
+def test_release_boundaries(pos, utc):
+    moment = dt.datetime.fromisoformat(utc)
+    assert b.release_utc(dt.date.fromisoformat(pos)) == moment
+    assert b.expected_report(moment)[0] == pos
+    assert b.expected_report(moment - dt.timedelta(seconds=1))[0] < pos
+
+
 @pytest.fixture
 def reports():
     dates = list(pd.date_range(end=b.SEMIWEEKLY_FROM, periods=275, freq="W-TUE").date)
