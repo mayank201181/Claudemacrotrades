@@ -82,3 +82,48 @@ test('an old request cannot replace a more recent cache entry or a different tab
   await pending;
   assert.equal($('#scoresBody').textContent, 'different tab');
 });
+
+const { parseGeminiTrades, geminiProxy } = require('../../supabase/functions/_shared/gemini.ts');
+const levels = (base = +seed.slice(-2)) =>
+  'Entry ' + base + ' | Stop ' + (base - 1) + ' | Target ' + (base + 2);
+const row = (id, status) => id + ' Long AAA/BBB Spot (0.5R) ' + levels() + ' | ' + status;
+
+test('a partial card cannot acquire another instrument’s levels across a new or malformed ID', () => {
+  const lead = '<p>P98 Long XXX/YYY (0.5R) no levels yet</p>';
+  for (const title of ['S99 — Long AAA/BBB', 'P100: Long AAA/BBB', 'S99 | Long AAA/BBB']) {
+    const cards = parseGeminiTrades(lead + '<p>' + title + ' (0.5R) ' + levels() + '</p>');
+    assert.deepEqual(cards.map(x => x.pid), [title.split(/[ :]/)[0]]);
+    assert.equal(cards[0].proxy, 'AAABBB=X');
+  }
+  for (const title of ['S99 | UNKNOWN', 'S99 Long ?']) {
+    assert.deepEqual(parseGeminiTrades(lead + '<p>' + title + ' | ' + levels() + '</p>'), []);
+  }
+  const [held] = parseGeminiTrades(row('P98', 'OPEN') + ' S99 | UNKNOWN | WHY: other');
+  assert.equal(held.thesis, null);
+});
+
+test('an explicit missed first-hour fill or void is never auto-filled on the edition date', () => {
+  for (const status of ['MISSED at first-hour fill', 'VOID', 'PENDING FIRST-HOUR FILL · MISSED at first-hour fill']) {
+    const [card] = parseGeminiTrades(row('P98', status), isoDay(0));
+    assert.equal(card.status, status === 'VOID' ? 'void' : 'missed');
+    assert.equal(card.filled, null);
+    assert.equal(card.meta.filled_basis, null);
+  }
+  for (const status of ['PENDING FIRST-HOUR FILL · VOID IF late', 'OPEN — HOLD · missed earlier entry', 'OPEN · add-on MISSED']) {
+    const [card] = parseGeminiTrades(row('P98', status), isoDay(0));
+    assert.equal(card.status, status.split(' ')[0].toLowerCase());
+    assert.equal(card.filled, status.startsWith('OPEN') ? isoDay(0) : null);
+  }
+});
+
+test('a two-leg instrument or FX option never inherits the first underlying’s spot proxy', () => {
+  for (const s of ['AAA/BBB put spread', 'AAA/BBB Option', 'AAA/BBB vs CCC/DDD (DDD=X)',
+    'Fund (ABC) / SHORT Fund (DEF)', 'AAA/BBB 1M ' + seed.slice(-2) + '.00 Call']) {
+    assert.equal(geminiProxy(s).proxy, null);
+    const [card] = parseGeminiTrades('P98 · Long ' + s + ' ' + levels());
+    assert.equal(card.proxy, null);
+    assert.equal(card.meta.proxy_unmapped, true);
+  }
+  assert.equal(geminiProxy('AAA/BBB Spot (0.5R · long-vol)').proxy, 'AAABBB=X');
+  assert.equal(geminiProxy('AAA/BBB (1M NDF)').proxy, 'AAABBB=X');
+});
