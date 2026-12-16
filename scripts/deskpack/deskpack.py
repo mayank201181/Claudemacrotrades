@@ -187,9 +187,19 @@ def alt_data(today):
     recomputed here against today's Singapore date, never taken from the build."""
     txt = get("alt-data/alt_summary.txt", as_json=False)
     out, n_stale = [], 0
+    pat = r"^(\S+) \| (.+?) \| as of (\S+) \| max lag (\d+)d \| (?:current|STALE by \d+ days) \| (.*)$"
+    stale_ids = set()
     for ln in txt.splitlines()[1:]:
-        m = re.match(r"^(\S+) \| (.+?) \| as of (\S+) \| max lag (\d+)d \| (?:current|STALE by \d+ days) \| (.*)$", ln)
+        m = re.match(pat, ln)
+        if m:
+            age = age_days(m.group(3), today)
+            if age is None or age > int(m.group(4)):
+                stale_ids.add(m.group(1))
+    for ln in txt.splitlines()[1:]:
+        m = re.match(pat, ln)
         if not m:
+            if ln.startswith("! ") and ln[2:].split(" | ")[0] in stale_ids:
+                ln += " [STALE today: ignore this alert]"
             out.append("- " + ln)
             continue
         age = age_days(m.group(3), today)

@@ -154,3 +154,5 @@ def test_deskpack_keeps_alert_lines_and_touches():
         "pw_exp_kor | Korea seaborne exports (KOR) | as of 2026-12-11 | max lag 12d | current | 28-day YoY -9.0% | touches: KRW, KOSPI\n")
     out, n, _ = dp.alt_data(D(2026, 12, 17))
     assert out[1].startswith("- ! pw_exp_kor") and out[2].endswith("touches: KRW, KOSPI") and n == 0
+    out, n, _ = dp.alt_data(D(2026, 12, 25))  # past the 12-day lag: the alert is marked, not presented as today's
+    assert n == 1 and out[1].endswith("[STALE today: ignore this alert]")
