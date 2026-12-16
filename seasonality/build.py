@@ -11,6 +11,7 @@ only, never a price level.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -123,16 +124,10 @@ def build(index, rows, out: Path):
             first = s.d[0].astype(object)
             full_years = sum(1 for j in range(1, core.DEEP_YEARS + 1)
                              if first <= core.shift_year(asof, j) - timedelta(days=7))
-            series_meta.append(dict(id=sid, name=m.get("name") or sid, group=g, sub=m.get("sub_class") or "",
-                                    region=m.get("region") or "", unit=s.label, scale=s.scale,
-                                    first=str(s.d[0]), last=last, status=m.get("status") or "",
-                                    stale=m.get("stale") or 0, years=full_years))
-            upcoming[sid] = core.per_year(s, entries)
-            bt[sid] = core.backtest(s)
-            analog[sid] = core.analogs(s)
+            windows = core.per_year(s, entries)
+            replay = core.backtest(s)
+            matches = core.analogs(s)
             months, weeks = core.calendar_years(s, asof)
-            calendars.setdefault(g, {})[sid] = dict(m={str(k): v for k, v in months.items()},
-                                                   w={str(k): v for k, v in weeks.items()})
             dm, _ = core.calendar_years(s, asof, core.DEEP_YEARS)
             deep = dict(id=sid, asof=index["asof"], unit=s.label, scale=s.scale,
                         years=[asof.year - j for j in range(1, core.DEEP_YEARS + 1)],
@@ -140,6 +135,14 @@ def build(index, rows, out: Path):
                         months={str(k): v for k, v in dm.items() if any(x is not None for x in v)},
                         paths={str(k): v for k, v in core.year_paths(s, asof).items()})
             write(out / "deep" / f"{slug(sid)}.json", deep)
+            # Advertise only series with all six views, including the per-symbol file.
+            series_meta.append(dict(id=sid, name=m.get("name") or sid, group=g, sub=m.get("sub_class") or "",
+                                    region=m.get("region") or "", unit=s.label, scale=s.scale,
+                                    first=str(s.d[0]), last=last, status=m.get("status") or "",
+                                    stale=m.get("stale") or 0, years=full_years))
+            upcoming[sid], bt[sid], analog[sid] = windows, replay, matches
+            calendars.setdefault(g, {})[sid] = dict(m={str(k): v for k, v in months.items()},
+                                                   w={str(k): v for k, v in weeks.items()})
         except Exception as exc:  # noqa: BLE001
             skipped["error"] += 1
             print(f"error {m.get('id')}: {type(exc).__name__}", file=sys.stderr)
@@ -154,12 +157,20 @@ def build(index, rows, out: Path):
                 groups=[dict(name=g, file=f"calendar_{slug(g)}.json",
                              count=sum(x["group"] == g for x in series_meta)) for g in groups],
                 series=series_meta, seconds=round(time.time() - t0))
-    write(out / "meta.json", meta)
+    if not series_meta:
+        raise ValueError("No complete seasonality series")
     write(out / "upcoming.json", upcoming)
     write(out / "bt.json", bt)
     write(out / "analogs.json", analog)
     for g in groups:
         write(out / f"calendar_{slug(g)}.json", calendars.get(g, {}))
+    # The public branch can advance while a reader has an older edition open.
+    # Hash only the derived files for this edition, never any History inputs.
+    files = ["upcoming.json", "bt.json", "analogs.json"]
+    files.extend(g["file"] for g in meta["groups"])
+    files.extend(f"deep/{slug(s['id'])}.json" for s in series_meta)
+    meta["sha256"] = {p: hashlib.sha256((out / p).read_bytes()).hexdigest() for p in files}
+    write(out / "meta.json", meta)
     summary(out, meta, upcoming)
     return meta
 
@@ -172,6 +183,7 @@ def summary(out, meta, upcoming):
     """Plain-text top list for the desk pack: 3Y and 5Y 100% hit, 5D from today, |median| >= 0.4 (x10 for bp)."""
     lines = [f"SEASONALITY as of {meta['asof']} (entry at that close, per-year windows, own-history only)"]
     hits = []
+    eligible = 0
     for x in meta["series"]:
         r = upcoming.get(x["id"])
         if not r:
@@ -181,16 +193,23 @@ def summary(out, meta, upcoming):
         st5, st3 = core.stats(vals5), core.stats(vals3)
         if not st5 or st5["n"] < 5 or not st3 or st3["n"] < 3:
             continue
+        eligible += 1
         thr = core.threshold(x["unit"], 0.4) * x["scale"]
         if st5["hit"] == 5 and st3["sign"] == st5["sign"] and abs(st5["med"]) >= thr:
             hits.append((abs(st5["med"]) / x["scale"], x, st5))
     hits.sort(key=lambda t: -t[0])
     for _, x, st in hits[:25]:
         u = x["unit"]
+        flags = []
+        if x['last'] < meta['asof']:
+            flags.append('older close')
+        if x['status'] != 'ok':
+            flags.append(x['status'] or 'unconfirmed')
+        suffix = ', '.join([x['last'], *flags])
         lines.append(f"{x['id']} {'UP' if st['sign'] > 0 else 'DOWN'} 5D: 5/5 years, median {st['med'] / x['scale']:+.2f}"
-                     f"{'%' if u == '%' else ' ' + u}")
-    lines.append(f"{len(hits)} of {len(meta['series'])} series pass; ~{len(meta['series']) * 2 / 32:.0f} expected "
-                 "by luck alone at 5/5 (coin flip, either direction).")
+                     f"{'%' if u == '%' else ' ' + u} ({suffix})")
+    lines.append(f"{len(hits)} of {eligible} eligible series pass both filters. "
+                 f"Fair signs alone imply ~{eligible * 2 / 32:.0f} at 5/5 before the magnitude filter.")
     (out / "seasonality_summary.txt").write_text("\n".join(lines) + "\n")
 
 

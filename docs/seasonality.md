@@ -11,20 +11,31 @@ failure never fails History (`continue-on-error`).
 
 **Method.** A seasonal window enters at the close on or before the same calendar day in each prior year and exits H
 sessions later in that market's own calendar (H = 3/5/10/20). Lookback nY = the n prior years, all required. Moves in
-% for prices, bp for yields and spreads (level stored in percent is detected from the data), points for vols, pips
-for forwards. Months and ISO weeks: previous period's last close to this period's last close, completed periods only.
+% for strictly positive prices, bp for yields and spreads (History's declared rate unit determines the conversion),
+points for vols and prices with a nonpositive observation, pips for forwards. The minimum magnitude uses the same
+numeric cutoff in %, points and pips and ten times that number in bp.
+Months and ISO weeks run from the previous period's last close to this period's last close. At the end of a series,
+the calendar and year paths stop before the next unobserved History market session. A scheduled closure can complete
+a period. Trade-driven series still use the latest print, since a session can pass without a trade. Existing
+nearest-prior-close tolerances still apply.
 
 **Honesty columns** (not on the Bloomberg screens): *Luck* = chance a fair coin gives at least this hit rate in
-either direction (3/3 = 25%, 5/5 = 6%); the banner gives the count of signals expected by luck alone at the filter.
+either direction (3/3 = 25%, 5/5 = 6.25%). The banner gives a sign-only expectation before any size filter.
+The paired month/week illustration assumes independence even when returns overlap.
 *1Y walk-fwd* = every close in the last 252 sessions where the exact rule (lookback, H, min hit, min median) fired on
 the years before that date, traded H sessions in its direction, non-overlapping, before costs: won/completed. On
-random walks it comes out near 50% (tests/test_seasonality.py).
+random walks it comes out near 50% (tests/test_seasonality.py). Historical rule inputs use the same integer
+grid as the scanner, including equality at the magnitude cutoff. Realized outcomes use the original move.
 
 **Views.** Briefing (entry at the latest close), Upcoming (best entry over the next 5 or 10 weekdays), Multi-table
 (month and ISO-week heatmaps by market), Alignment (month and week agree, FX currency themes, breadth), Analogs (shape
 match of the last 1M/2M/3M against paths ending over a year ago, with what followed), Deep dive (one instrument:
-average year path 5/10/20Y vs this year, the window by lookback, every year's move, monthly table).
+average paths up to 5/10/20 available years vs this year, the window by lookback, every year's move, monthly table).
+The scanner uses calendar years, whereas the calendar tables use completed occurrences. Week 53 is sparse.
 
 **Files on seasonality-data.** `meta.json`, `upcoming.json` (per series [entry day][horizon][year]), `bt.json`
 (flat won/completed/pending triples, order lookback, horizon, hit, median), `analogs.json`,
 `calendar_<market>.json`, `deep/<id>.json`, `seasonality_summary.txt`, `source.txt` (artifact id).
+The optional `meta.sha256` map covers each derived JSON payload. The tab checks these before combining files
+and refreshes on re-entry, manually or after 15 minutes open in the foreground. A calendar gap beside a row
+can reflect a market closure or publication lag. A History source mismatch is flagged separately.
