@@ -206,3 +206,42 @@ def test_dukascopy_request_reaches_the_last_complete_hour(monkeypatch, specs):
         pass
     last_bar = int(pd.Timestamp("2026-12-15T21:00:00Z").timestamp())
     assert cuts and last_bar < cuts[0] < last_bar + 3600
+
+
+def test_withheld_session_keeps_the_stored_row_instead_of_failing(monkeypatch, specs):
+    spec = specs["ES"]
+    days = ["2026-12-10", "2026-12-11", "2026-12-14", "2026-12-15"]
+    item, data, _ = engine.merge(spec, None, dict(primary=[[d, 1.0, 2.0, 0.5, 1.5] for d in days]), days[-1])
+    fresh = [[d, 1.0, 2.0, 0.5, 1.6] for d in days[:-1]]
+    with pytest.raises(ValueError, match="regressed"):
+        engine.merge(spec, data, dict(primary=fresh), days[-1])
+    item, merged, _ = engine.merge(spec, data, dict(primary=fresh, held_session=days[-1]), days[-1])
+    assert merged["d"][-1] == days[-1] and merged["c"][-1] == 1.5 and merged["c"][-2] == 1.6
+    # Only the withheld session itself may be missing.
+    with pytest.raises(ValueError, match="regressed"):
+        engine.merge(spec, data, dict(primary=fresh[:-1], held_session=days[-1]), days[-1])
+
+
+def test_yahoo_reports_reopened_and_voided_sessions_as_held(monkeypatch):
+    zone = "America/New_York"
+    tz = sources.ZoneInfo(zone)
+    days = [date(2026, 12, 14), date(2026, 12, 15)]
+    stamps = [int(sources.datetime.combine(d, sources.time(0, 0), tz).timestamp()) for d in days]
+    reopen = int(sources.datetime.combine(days[1], sources.time(18, 0), tz).timestamp())
+    quote = dict(open=[10, 10], high=[12, 12], low=[9, 9], close=[11, 11], volume=[1, 1])
+    meta = dict(currentTradingPeriod={"regular": {"start": stamps[1], "end": stamps[1] + 86399}},
+                regularMarketTime=reopen + 600, regularMarketPrice=11)
+    monkeypatch.setattr(sources.transport, "get_bytes", lambda url, **_: _chart("ES=F", zone, stamps, quote, meta))
+    rows, info = sources._yahoo_daily("ES=F", days[0], days[1], pd.Timestamp(reopen + 700, unit="s", tz="UTC"))
+    assert [r[0] for r in rows] == ["2026-12-14"] and info["held_session"] == "2026-12-15"
+    # ASX 200 during the next session: the previous bar is all null and the forming bar is dropped.
+    zone = "Australia/Sydney"
+    tz = sources.ZoneInfo(zone)
+    days = [date(2026, 12, 11), date(2026, 12, 14), date(2026, 12, 15)]
+    stamps = [int(sources.datetime.combine(d, sources.time(10, 0), tz).timestamp()) for d in days]
+    quote = dict(open=[10, None, 10], high=[12, None, 12], low=[9, None, 9], close=[11, None, 11], volume=[1, 0, 1])
+    meta = dict(currentTradingPeriod={"regular": {"start": stamps[2], "end": stamps[2] + 6 * 3600}},
+                regularMarketTime=stamps[2] + 1800, regularMarketPrice=11)
+    monkeypatch.setattr(sources.transport, "get_bytes", lambda url, **_: _chart("^AXJO", zone, stamps, quote, meta))
+    rows, info = sources._yahoo_daily("^AXJO", days[0], days[2], pd.Timestamp(stamps[2] + 1900, unit="s", tz="UTC"))
+    assert [r[0] for r in rows] == ["2026-12-11"] and info["held_session"] == "2026-12-14"

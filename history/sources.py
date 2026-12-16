@@ -156,6 +156,7 @@ def _yahoo_daily(ticker, start, end, now):
     q = r["indicators"]["quote"][0]
     result = {}
     stamps = r["timestamp"]
+    held = None
     # Raw Close only, never Yahoo Adj Close. Distinct from the live quote.
     for i, (stamp, *prices) in enumerate(zip(stamps, *(q[k] for k in feeds.OHLC), strict=True)):
         day = datetime.fromtimestamp(stamp, zone).date()
@@ -165,10 +166,19 @@ def _yahoo_daily(ticker, start, end, now):
             if prices[3] is None:
                 prices[3] = _settled_close(meta, zone, day)
             elif _reopened(ticker, meta, day, prices[3]):
+                held = day.isoformat()
                 continue
+        if all(v is None for v in prices) and day == max(
+                (datetime.fromtimestamp(t, zone).date() for t in stamps
+                 if active is None or datetime.fromtimestamp(t, zone).date() < active.date()), default=None):
+            # Yahoo voids the previous session's bar while the next one trades (ASX 200 at 07:50 SGT).
+            held = day.isoformat()
         row = _raw(day.isoformat(), prices, signed=ticker.endswith("=F"))
         if row:
             result[row[0]] = row
+    if held and (not result or max(result) < held):
+        # The publisher withholds this session for now: keep a stored row, do not call the series regressed.
+        meta = dict(meta, held_session=held)
     return list(sorted(result.values())), meta
 
 
@@ -466,7 +476,10 @@ def _load(ctx, spec, feed, symbol, start, end, *, warnings=None):
     if feed == "yjp" and sym == "TOPIX" and symbol == "998405.T":
         return _topix()
     if feed == "yahoo":
-        return _yahoo_daily(symbol, start, end, ctx.now)[0]
+        rows, meta = _yahoo_daily(symbol, start, end, ctx.now)
+        if meta.get("held_session") and warnings is not None:
+            warnings.append("held_session=" + meta["held_session"])
+        return rows
     if feed == "investing":
         if spec["feed"] == feed or spec.get("second_feed") != feed or not local_comparisons():
             raise ValueError("Restricted source is local comparison only")
@@ -539,6 +552,8 @@ def fetch(ctx, spec, start, end):
     warnings, rolls, second, prefix = [], [], [], []
     if feed == "yahoo" and ticker.endswith("=F"):
         primary, meta = _yahoo_daily(ticker, lo, hi, ctx.now)
+        if meta.get("held_session"):
+            warnings.append("held_session=" + meta["held_session"])
         try:
             rolls = _active_roll(ticker, primary, meta, hi, ctx.now)
         except Exception:
@@ -572,4 +587,8 @@ def fetch(ctx, spec, start, end):
             warnings.append("prefix_unavailable")
         if not prefix:
             warnings.append("no_prefix_observations")
-    return dict(primary=primary, secondary=second, prefix=prefix, rolls=rolls, warnings=warnings)
+    held = [w.split("=", 1)[1] for w in warnings if w.startswith("held_session=")]
+    batch = dict(primary=primary, secondary=second, prefix=prefix, rolls=rolls, warnings=warnings)
+    if held:
+        batch["held_session"] = held[-1]
+    return batch
