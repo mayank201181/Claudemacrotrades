@@ -22,7 +22,7 @@ Use [fetch.mjs](fetch.mjs) with the Exa public text reader. For each URL in `sou
 
 ```sh
 python research/c06/challenge/wits/check.py
-node research/c06/challenge/wits/render.mjs ../g4 4f7f2a8 | cmp - research/c06/challenge/wits/render.json
+node research/c06/challenge/wits/render.mjs ../g4 3939674 | cmp - research/c06/challenge/wits/render.json
 ```
 
-The additional fixture and observed-data tests are in [the Countries draft](https://github.com/mayank201181/Claudemacrotrades/blob/4f7f2a8/research/c06/test_country_audit.py).
+The additional fixture and observed-data tests are in [the Countries draft](https://github.com/mayank201181/Claudemacrotrades/blob/3939674/research/c06/test_country_audit.py).

@@ -177,6 +177,7 @@ Japan/imports_top5_partners,2023-12-31,wits.worldbank.org,source_blocked,challen
 Japan/imports_top5_products,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 Japan/net_fdi_inflows_gdp,2025-12-31,api.worldbank.org,source_blocked,challenge/wdi/checks.csv,1
 Japan/trade_openness_gdp,2024-12-31,api.worldbank.org,source_blocked,challenge/wdi/checks.csv,1
+Japan/wages,2026-09-30,www.e-stat.go.jp,source_blocked,challenge/releases/checks.json,1
 Malaysia/budget_balance_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
 Malaysia/exports_top5_partners,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 Malaysia/exports_top5_products,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
@@ -253,6 +254,7 @@ Singapore/imports_top5_products,2023-12-31,wits.worldbank.org,source_blocked,cha
 Singapore/main_commodity_export,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 Singapore/net_fdi_inflows_gdp,2025-12-31,api.worldbank.org,source_blocked,challenge/wdi/checks.csv,1
 South Africa/budget_balance_gdp,2024-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+South Africa/current_account_gdp,2026-09-30,custom.resbank.co.za,source_blocked,challenge/releases/checks.json,1
 South Africa/exports_top5_partners,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 South Africa/exports_top5_products,2023-12-31,wits.worldbank.org,source_blocked,challenge/wits/checks.csv,1
 South Africa/government_debt_gdp,2024-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1

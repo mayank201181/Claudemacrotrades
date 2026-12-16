@@ -1,6 +1,6 @@
 # G4 independent challenge
 
-**All 31 entries survive with the limits below.** Review code spans #599 (`9a73870`), the first fixes (`290f26f`), the revised fixes (`5027254`), EA notes (`9c1f82a`), TIC coverage (`1509e53`), WEO labels (`549c216`) and trade breakdowns (`4f7f2a8`). The public builds are `c105724`, `88fc7de` and `5bac41e`. The last two include #599. The checks on the draft use local code against frozen public inputs or synthetic outages. Primary notices and decision extracts were reviewed from the existing evidence. Blocked publishers were not contacted.
+**All 33 entries survive with the limits below.** Review code spans #599 (`9a73870`), the first fixes (`290f26f`), the revised fixes (`5027254`), EA notes (`9c1f82a`), TIC coverage (`1509e53`), WEO labels (`549c216`), trade breakdowns (`4f7f2a8`) and revision checks (`3939674`). The public builds are `c105724`, `88fc7de` and `5bac41e`. The last two include #599. The checks on the draft use local code against frozen public inputs or synthetic outages. Primary notices and decision extracts were reviewed from the existing evidence. Blocked publishers were not contacted.
 
 | ID | Conclusion |
 |---|---|
@@ -18,13 +18,13 @@
 | G4-12 | Source attribution corrected. Omission of a previously accepted date can no longer advance the change date, and repeated confirmation stays successful. |
 | G4-13 | Label correction upheld on ten views. The spread calculation stands. |
 | G4-14 | Both direct slopes match their hidden inputs. The displayed monthly averages are different instruments. The fallback must not inherit the direct curve label. |
-| G4-15 | All seven chart and CSV conflicts clear. G.17 confirms the changed index base and the unchanged growth calculation. The date guard cannot detect same-date revisions. |
+| G4-15 | All seven chart and CSV conflicts clear. G.17 confirms the changed index base and the unchanged growth calculation. G4-33 separately tests same-date changes. |
 | G4-16 | All eight auction schedules now pass issuer-local expiry, including Japan and Taiwan after their local midnight. |
 | G4-17 | Ten false retention labels become zero. Unavailable and retained remain distinct. |
 | G4-18 | The 390 px evidence shows two clipped units in the country view. The renderer now wraps units and supplies a mobile comparison horizon. |
 | G4-19 | Confirmed 405 of 2,554 numeric rows lack both defaults. This includes transformed values. Exactly 27 eligible public rows have dated alternatives outside India. |
-| G4-20 | Period gap supported. Keep the Japanese preliminary vintage separate pending comparable e-Stat scope and revision checks. |
-| G4-21 | Period gaps supported. Neither a GDP share nor a seasonally adjusted domestic headline supplies the required balance directly. |
+| G4-20 | The September final figure agrees after a −0.2 pp revision. Keep the newer preliminary vintage separate pending e-Stat series confirmation. |
+| G4-21 | Both periods advanced. The SARB print release supplies the rounded rand balance, without a complete revised workbook. The Stats NZ release gives a different seasonal basis and currency. |
 | G4-22 | Retain first. Separate announcement, effective date and prior change. Require instrument continuity before showing a change. |
 | G4-23 | Retain second. The 35 calendar flags are scheduled-period tests. A verified release and revised prior require separate evidence. |
 | G4-24 | Retain third. Confirmed 210 one-point and 145 no-public-chart rows among the missing defaults. Require common units and vintages for comparisons. |
@@ -35,6 +35,8 @@
 | G4-29 | [All 107 annual rows](../wits/checks.csv) agreed with the printed rankings. The units were different on screen. All 23 scale conflicts clear, and 18 non-India commodity comparisons require a same-date rank. |
 | G4-30 | The [142 age labels](../wits/render.json) are independent of retention and release status. Negative checks show that a newer title year can have no data. Seven excluded India rows render identically. |
 | G4-31 | Synthetic failure only. All 29 current entries have an import. Dropping one while preserving an explicit zero and a separate import-only row confirms the display defect and correction. |
+| G4-32 | [Quarterly revisions](../releases/checks.json) changed the three-month comparison beyond rounding even though the last ratio agreed. Other countries and alternative sources have no SARB label. |
+| G4-33 | [All 1,882 public chart controls](../releases/render.json) pass. The draft rejects the same-date mismatches across both compact rounding scales, including a successful retry in the synthetic tests. |
 
 ## Reproduction
 
@@ -44,7 +46,7 @@ Use the [G4 public caches](../../g4/README.md), the audit checkout and a sibling
 export C06_CACHE="$PWD/../data" C06_G4_CACHE="$PWD/../c06-g4-cache"
 p=research/c06/challenge/g4
 python -B "$p/edge.py" ../g4 290f26f | cmp - "$p/edge_before.json"
-python -B "$p/edge.py" ../g4 4f7f2a8 | cmp - "$p/edge_after.json"
-python -B "$p/receipts.py" ../g4 4f7f2a8 | cmp - "$p/receipts.json"
-node "$p/views.mjs" ../g4 4f7f2a8 | cmp - "$p/views.json"
+python -B "$p/edge.py" ../g4 3939674 | cmp - "$p/edge_after.json"
+python -B "$p/receipts.py" ../g4 3939674 | cmp - "$p/receipts.json"
+node "$p/views.mjs" ../g4 3939674 | cmp - "$p/views.json"
 ```

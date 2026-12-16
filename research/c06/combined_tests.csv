@@ -10,7 +10,7 @@ suite,coverage,result
 8,Asia flows,17 passed
 9,Hybrid public render,"111 assets, 22 checks, 12 states"
 10,Vol public render,"136 assets, 14 checks, 16 states"
-11,C06 Python,144 passed
+11,C06 Python,147 passed
 12,C06 Node,70 passed
 13,Hybrid and Vol synthetic,both passed
 14,Hybrid and Vol public,both passed

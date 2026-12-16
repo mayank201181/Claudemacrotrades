@@ -1,5 +1,6 @@
 """Join like-for-like secondary checks without erasing any primary access failure."""
 from collections import Counter, defaultdict
+import json
 from pathlib import Path
 import sys
 
@@ -27,6 +28,10 @@ def sources():
         if r["check"] == "agrees":
             assert r["date"][:4] == r["year_latest_text"]
             yield "wits/checks", r["country"]+"/"+r["indicator"], r["date"]
+    wages, balance, _ = json.loads((ROOT / "challenge/releases/checks.json").read_text())
+    assert wages["newer_preliminary"] and balance["ratio_agrees_at_two_places"]
+    yield "releases/checks", wages["key"], wages["matched_final"]
+    yield "releases/checks", balance["key"]+"_gdp", balance["current_period"]
 
 
 def main():
@@ -40,8 +45,10 @@ def main():
     for key, group in sorted(matches.items()):
         r = blocked[key]
         assert len(group) == 1
+        source = next(iter(group))
+        suffix = ".json" if source=="releases/checks" else ".csv"
         out.append(dict(key=key,observation=r["observation"],mapped_host=r["endpoint"],
-                        primary=r["source_status"],evidence="challenge/"+next(iter(group))+".csv",
+                        primary=r["source_status"],evidence="challenge/"+source+suffix,
                         comparisons=sum(group.values())))
     write_rows(ROOT/"g4/secondary.csv",out)
     print(Counter(r["evidence"] for r in out))
