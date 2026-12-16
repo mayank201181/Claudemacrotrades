@@ -299,6 +299,25 @@ def to_usd(spec, raw, fx):
     return out
 
 
+def align(spec, rows, closed):
+    """Codex P1 (16 Dec): put each series on its publisher's session calendar from its first to its last row, with
+    None where a session is missing (a failed request, a failed FX conversion), so rolling windows never treat the
+    remaining rows as consecutive. NSDL comes in whole months and is left as is. Returns (rows, n_missing)."""
+    if not rows or spec["src"] == "nsdl":
+        return rows, 0
+    have = dict(rows)
+    a, b = dt.date.fromisoformat(rows[0][0]), dt.date.fromisoformat(rows[-1][0])
+    if spec["src"] == "mof":
+        # MOF prints no week ending in the first days of January: the next print covers two weeks (since 2005).
+        exp = [x.isoformat() for x in (a + dt.timedelta(days=7 * i) for i in range((b - a).days // 7 + 1))
+               if not (x.month == 1 and x.day <= 7)]
+    else:
+        exp = [d.isoformat() for d in weekdays(a, b) if is_session(spec["src"], d, closed)]
+    days = sorted(set(exp) | set(have))
+    out = [(d, have.get(d)) for d in days]
+    return out, sum(1 for _, v in out if v is None)
+
+
 def pct_rank(vals, x):
     if not vals:
         return None
@@ -308,12 +327,11 @@ def pct_rank(vals, x):
 
 
 def rolling(vals, n):
-    out, s = [], 0.0
-    for i, v in enumerate(vals):
-        s += v
-        if i >= n:
-            s -= vals[i - n]
-        out.append(round(s, 2) if i >= n - 1 else None)
+    """Sum of the last n sessions; None when the window is short or holds a missing session."""
+    out = []
+    for i in range(len(vals)):
+        w = vals[i - n + 1:i + 1] if i >= n - 1 else None
+        out.append(round(sum(w), 2) if w is not None and None not in w else None)
     return out
 
 
@@ -329,13 +347,16 @@ def stats(spec, rows, fx, today):
     last = d[-1]
     y = int(last[:4])
     # YTD only when the history reaches the year's first week (not during the first backfill runs).
-    ytd = round(sum(x for dd, x in rows if dd[:4] == str(y)), 1) if d[0] <= f"{y}-01-10" else None
+    def total(sel):
+        xs = [x for dd, x in rows if sel(dd)]
+        return None if None in xs else round(sum(xs), 1)
+    ytd = total(lambda dd: dd[:4] == str(y)) if d[0] <= f"{y}-01-10" else None
     cut = f"{y - 1}{last[4:]}"
-    ytd_prev = round(sum(x for dd, x in rows if dd[:4] == str(y - 1) and dd <= cut), 1) if d[0] <= f"{y - 1}-01-15" else None
+    ytd_prev = total(lambda dd: dd[:4] == str(y - 1) and dd <= cut) if d[0] <= f"{y - 1}-01-15" else None
     streak = 0
     sign = (v[-1] > 0) - (v[-1] < 0)
     for x in reversed(v):
-        if sign and ((x > 0) - (x < 0)) == sign:
+        if x is not None and sign and ((x > 0) - (x < 0)) == sign:
             streak += 1
         else:
             break
@@ -351,7 +372,7 @@ def stats(spec, rows, fx, today):
         n_short=short, n_mid=mid, n_long=long_,
         pct_mid=pct_rank(mids, r_mid[-1]) if r_mid[-1] is not None else None,
         pct_long=pct_rank(longs, r_long[-1]) if r_long[-1] is not None else None,
-        pct_last=pct_rank(v, v[-1]), hist_start=d[0], n_obs=len(v), ytd=ytd, ytd_prev=ytd_prev,
+        pct_last=pct_rank([x for x in v if x is not None], v[-1]), hist_start=d[0], n_obs=sum(1 for x in v if x is not None), ytd=ytd, ytd_prev=ytd_prev,
         streak=streak * sign, fx_chg_mid=fxc,
         hist=dict(d=d[-n_hist:], v=v[-n_hist:], mid=r_mid[-n_hist:]),
     )
@@ -398,7 +419,11 @@ def build(prev, today=None):
         meta = {k: spec[k] for k in ("id", "name", "country", "ccy", "freq", "fx_sign", "source", "url", "why")}
         err = "; ".join(e for e in (errors.get(spec["src"]), None if spec["src"] == "nsdl" else
                                       errors.get(f"fx_{spec['ccy']}")) if e) or None
-        st = stats(spec, to_usd(spec, raw, fx), fx, today)
+        rows, n_miss = align(spec, to_usd(spec, raw, fx), set(closed.get(spec["src"], [])))
+        if n_miss:
+            gap = f"{n_miss} session{'s' if n_miss > 1 else ''} missing in history; sums, percentiles and YTD over them are withheld"
+            err = f"{err}; {gap}" if err else gap
+        st = stats(spec, rows, fx, today)
         if not st:
             panels.append(dict(meta, error=err or "no data yet"))
             continue
@@ -407,7 +432,8 @@ def build(prev, today=None):
         unit = "week" if spec["freq"] == "weekly" else "session"
         panels.append(dict(meta, **st, expected=exp.isoformat(), overdue=late,
                            state="current" if not late else f"BEHIND by {late} {unit}{'s' if late > 1 else ''} (expected {exp.isoformat()})",
-                           read=read(spec, st), warning=err, backlog=backlog.get(spec["src"]) or 0))
+                           read=read(spec, st), warning=err, backlog=backlog.get(spec["src"]) or 0,
+                           missing=n_miss))
     fx_small = {c: {k: v for k, v in f.items() if not k.startswith("_")} for c, f in fx.items()}
     doc = dict(built_at=now.isoformat(timespec="seconds"), today_sgt=today.isoformat(), series=panels,
                errors=sorted(errors), error_text=errors, gaps=GAPS, backlog=backlog)

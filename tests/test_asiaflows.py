@@ -125,3 +125,16 @@ def test_today_skipped_before_cutoff(monkeypatch):
     B.per_day("kospi", raw, set(), morning.date(), lambda d: seen.append(d) or {"foreign": 1.0})
     assert dt.date(2026, 12, 16) not in seen and "2026-12-16" not in raw
     assert raw["2026-12-15"] == {"foreign": 1.0}
+
+
+def test_missing_session_withholds_windows():
+    """Codex P1 16 Dec: a hole in the history is a missing session, not a shorter window."""
+    from asiaflows import build as B
+    spec = dict(src="kospi", freq="daily", ccy="KRW", fx_sign=1)
+    days = ["2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11", "2026-12-15", "2026-12-16"]
+    rows, miss = B.align(spec, [(d, 1.0) for d in days], set())           # 14 Dec absent
+    assert miss == 1 and ("2026-12-14", None) in rows
+    st = B.stats(spec, rows, {}, None)
+    assert st["sum_short"] is None and st["streak"] == 2 and st["n_obs"] == 7
+    rows, miss = B.align(spec, [(d, 1.0) for d in days], {"2026-12-14"})  # a known closed day is not a hole
+    assert miss == 0 and B.stats(spec, rows, {}, None)["sum_short"] == 5.0
