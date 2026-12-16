@@ -41,6 +41,18 @@
     return {label, title};
   }
 
+  // Narrow History and Analogs use a horizontal scroller. Late style or
+  // warning updates can move the selected button past its visible edge.
+  function revealTab() {
+    const button = document.querySelector('#mainTabs [data-tab="history"].active, #mainTabs [data-tab="analogs"].active');
+    if (!button || button.hidden) return;
+    const strip = button.parentElement;
+    if (strip.scrollWidth <= strip.clientWidth) return;
+    const bounds = strip.getBoundingClientRect(), r = button.getBoundingClientRect();
+    if (r.left < bounds.left || r.right > bounds.right)
+      strip.scrollLeft += (r.left + r.right - bounds.left - bounds.right) / 2;
+  }
+
   function mark(d) {
     const tabs = Array.isArray(d?.tabs) ? d.tabs : [];
     const checked = Date.parse(d?.checked_utc);
@@ -83,7 +95,7 @@
         if (t) b.title += (issues.length ? ' Last count: ' : '') + historyCounts(t).title;
       }
     }
-    if (changed) window.MacroDeskHistory?.revealTab?.();
+    if (changed) revealTab();
   }
 
   let request = 0;
@@ -103,5 +115,5 @@
     document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
-  window.MacroDeskHealth = { load, mark };
+  window.MacroDeskHealth = { load, mark, revealTab };
 })();

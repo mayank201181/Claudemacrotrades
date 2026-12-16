@@ -93,4 +93,12 @@ test('late CSS or a new warning brings the active History button fully into view
   strip.scrollLeft = 0;
   mark(null);
   assert.equal(strip.scrollLeft, 0); // unchanged receipt does not move a manual scroll
+  history.classList.remove('active');
+  const analogs = button('analogs');
+  analogs.hidden = false;
+  analogs.classList.add('active');
+  analogs.getBoundingClientRect = history.getBoundingClientRect;
+  delete w.MacroDeskHistory;
+  mark(receipt());
+  assert.ok(analogs.getBoundingClientRect().right <= 390);
 });

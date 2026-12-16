@@ -4,20 +4,8 @@
   const style = document.createElement('link');
   style.rel = 'stylesheet';
   style.href = './history.css';
-  style.onload = revealTab;
+  style.onload = () => window.MacroDeskHealth?.revealTab?.();
   document.head.append(style);
-
-  // Mobile History turns the tab strip into a scroller. Its CSS and the
-  // watchdog's warning text can both arrive after the first render.
-  function revealTab() {
-    const button = document.querySelector('#mainTabs [data-tab="history"].active');
-    if (!button || button.hidden) return;
-    const strip = button.parentElement;
-    if (strip.scrollWidth <= strip.clientWidth) return;
-    const bounds = strip.getBoundingClientRect(), r = button.getBoundingClientRect();
-    if (r.left < bounds.left || r.right > bounds.right)
-      strip.scrollLeft += (r.left + r.right - bounds.left - bounds.right) / 2;
-  }
 
   const periods = { '1M': 1, '3M': 3, '6M': 6, '1Y': 12, '2Y': 24, '5Y': 60, '10Y': 120, '20Y': 240, Max: 0 };
   const pageSize = 50;
@@ -641,7 +629,7 @@
 
   async function render(el, {esc, session, active}) {
     unmount();
-    revealTab();
+    window.MacroDeskHealth?.revealTab?.();
     const auth = await session();
     if (!active()) return;
     if (!auth?.access_token || !auth.user?.id) {
@@ -1309,5 +1297,5 @@
     drawBasket();
     timer = setInterval(freshness, 60000);
   }
-  window.MacroDeskHistory = { render, unmount, clear, timing, quarantineRows, revealTab };
+  window.MacroDeskHistory = { render, unmount, clear, timing, quarantineRows };
 })();
