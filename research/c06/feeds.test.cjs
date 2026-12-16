@@ -9,9 +9,9 @@ const seed = '20261216';
 const day = new Date(Date.UTC(+seed.slice(0, 4), +seed.slice(4, 6) - 1, +seed.slice(6)));
 const isoDay = offset => new Date(+day + offset * 86400000).toISOString().slice(0, 10);
 
-function desk(t, tab) {
+function desk(t, tab, view = '') {
   const { window: w } = new JSDOM(read('site/index.html'), {
-    url: 'https://example.invalid/', runScripts: 'outside-only', pretendToBeVisual: true,
+    url: 'https://example.invalid/?view=' + view, runScripts: 'outside-only', pretendToBeVisual: true,
   });
   t.after(() => w.close());
   const $ = sel => w.document.querySelector(sel);
@@ -385,5 +385,29 @@ test('only a valid sleeve observation after the fill can stand in for a bad hour
     assert.equal($('#analytics').textContent.includes(label), d === isoDay(-1));
     assert.equal($('#tradesBody tr.click').textContent.includes(label), d === isoDay(-1));
     assert.ok(!$('#analytics').textContent.includes((1/2).toFixed(2)+'R'));
+  }
+});
+
+test('unnumbered Themes remain owner-only even if the heading also mentions the odds board', async t => {
+  const body = '<h2>THEMES · ODDS BOARD</h2><p>Example unnumbered material long enough to retain as a complete section.</p>'
+    + '<p>Admin flags: discardedExample</p><p>Parent portal discardedExample</p>';
+  const digest = parseDigest(message('MACRO TAKEAWAYS [Fable] ' + dayLabel(day), body));
+  for (const mode of ['themes', 'th', 'all', '']) {
+    const { sources, state, $, render } = desk(t, 'themes', mode);
+    state.index.digests.push({ model: digest.model, d: digest.d });
+    sources.dash_share_all = sources.dash_share_digest = sources.dash_digest = () => digest;
+    await render();
+    const text = $('#themesBody').textContent;
+    assert.equal((text.match(/Example unnumbered/g) || []).length, mode ? 0 : 1);
+    assert.ok(!text.includes('discardedExample'));
+    assert.ok(text.includes('The last 24h'));
+  }
+});
+
+test('a missing or impossible subject date cannot become a delivery-day or reference-day edition', () => {
+  const impossible = isoDay(0).slice(0, -2) + '00';
+  for (const ending of ['', impossible, impossible + ' | prior ' + dayLabel(day)]) {
+    assert.equal(parseFeed(message('GROK FULL CONSOLIDATED — ' + ending, '')), null);
+    assert.equal(parseDigest(message('MACRO TAKEAWAYS [Opus] ' + ending, '')), null);
   }
 });

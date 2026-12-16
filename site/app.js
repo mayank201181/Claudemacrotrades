@@ -657,7 +657,8 @@
     if (!g) { $('#themesBody').innerHTML = '<div class="card empty">Not found.</div>'; return; }
     $('#digestMeta').textContent = `built ${g.built || '—'} SGT`;
     const sub = (g.subject || '').split('|').slice(1).join('|').trim();
-    const secs = (g.sections || []).filter((s) => ['radar', 'tape', 'ledger', 'synthesis', 'stances', 'odds'].includes(s.key) || /ODDS BOARD/i.test(s.title || ''));
+    const secs = (g.sections || []).filter((s) => s.key !== 'themes_intro' &&
+      (['radar', 'tape', 'ledger', 'synthesis', 'stances', 'odds'].includes(s.key) || /ODDS BOARD/i.test(s.title || '')));
     const nameOf = { radar: 'Radar', tape: 'Tape', ledger: 'Ledger', synthesis: 'Cross-theme synthesis & caveats', stances: 'Stance shifts', odds: 'Open questions · odds board' };
     $('#themesBody').innerHTML = `
       ${sub ? `<div class="subject">Odds moved: ${esc(sub)}</div>` : ''}
