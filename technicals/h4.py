@@ -5,8 +5,8 @@ Standalone and price-free on output: Yahoo 60m bars (up to 730 days) are grouped
 same 23 studies as the daily frame are evaluated on them. Published per asset: the confluence tally (same function
 as D and W), the TL1 trend states on 4-hour bars (MA20/MA100 primary, MA5/MA35 short, momentum), and clocks.
 
-A bar is current when the last completed 4-hour bar ends within 5 hours of the source's own last trade time
-(Yahoo regularMarketTime), so markets that are shut (weekends, equity nights) are not called stale.
+Freshness checks the gap to the last trade, the market's quiet allowance and, for cash indices
+and ETFs, the latest due local session. A stopped feed must not look like an overnight closure.
 
 Run: python -m technicals.h4 --out DIR   (writes DIR/h4.json)
 """
@@ -18,6 +18,7 @@ import json
 import sys
 import time
 import urllib.parse
+import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -30,7 +31,7 @@ import numpy as np
 from .indicators import CATALOG, Tape, _down, _latest_cell, _up, evaluate
 
 RAW = "https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/technicals-data/indicators.json"
-UA = {"User-Agent": "Mozilla/5.0"}
+UA = {"User-Agent": "MacroDesk/Technicals-4H"}
 SKIP_GROUPS = {"Rates"}
 SLACK = pd.Timedelta(hours=5)
 
@@ -49,17 +50,28 @@ def get_json(url, tries=3):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=40) as r:
                 return json.loads(r.read())
-        except Exception:  # noqa: BLE001
-            if k == tries - 1:
+        except Exception as exc:  # noqa: BLE001
+            if _refused(exc) or k == tries - 1:
                 raise
             time.sleep(2 + 3 * k)
 
 
+def _refused(exc):
+    return isinstance(exc, urllib.error.HTTPError) and exc.code in (401, 403, 429, 451)
+
+
 def hourly(sym):
+    from .feeds import yahoo_matches
+
     q = urllib.parse.urlencode({"interval": "60m", "range": "730d", "includePrePost": "false"})
     d = get_json(f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}?{q}")
     res = d["chart"]["result"][0]
     meta, ts = res["meta"], res.get("timestamp") or []
+    # Yahoo can return JPY=X for USDJPY=X. Accept that only with the matching pair name.
+    if meta.get("dataGranularity") not in ("1h", "60m") or not (
+        meta.get("symbol") == sym or (sym.endswith("=X") and yahoo_matches(sym[:-2], meta))
+    ):
+        raise ValueError("Unexpected hourly instrument or cadence")
     qd = res["indicators"]["quote"][0]
     df = pd.DataFrame({"open": qd["open"], "high": qd["high"], "low": qd["low"], "close": qd["close"]},
                       index=pd.to_datetime(ts, unit="s", utc=True)).dropna()
@@ -68,7 +80,7 @@ def hourly(sym):
     return df, last_trade, meta.get("symbol", sym)
 
 
-def four_hour(df, now):
+def four_hour(df, now, *, fx=False):
     """Group hourly candles into completed 4-hour bars on the New York 17:00 grid.
 
     Each source candle is placed by its END (start + 1 hour), so an offset candle such as a US index's 12:30-13:30
@@ -80,15 +92,22 @@ def four_hour(df, now):
     df = df[ends <= now]
     if df.empty:
         return df
-    ny = (df.index + pd.Timedelta(hours=1)).tz_convert("America/New_York")
-    shifted = ny - pd.Timedelta(hours=17) - pd.Timedelta(microseconds=1)
-    start = shifted.floor("4h") + pd.Timedelta(hours=17)
-    g = df.groupby(start)
+    zone = "America/New_York"
+    if fx:
+        # Match TL1's hourly FX cut. Yahoo sometimes includes flat Friday
+        # post-close quotes and irregular ticks outside the hourly tape.
+        local = df.index.tz_convert(zone).tz_localize(None)
+        df = df[((local + pd.Timedelta(hours=7)).weekday < 5) & (local == local.floor("h"))]
+        if df.empty:
+            return df
+    hour = pd.Timedelta(hours=1)
+    # Only hour duration is elapsed time. Build the 01/05/.../21 grid in
+    # New York wall time so Sunday's DST switch cannot shift Monday's bars.
+    local_end = (df.index + hour).tz_convert(zone).tz_localize(None)
+    grid = (local_end - hour).ceil("4h") + hour
+    g = df.groupby(grid.tz_localize(zone, ambiguous=False).tz_convert("UTC"))
     bars = pd.DataFrame({"open": g.open.first(), "high": g.high.max(), "low": g.low.min(), "close": g.close.last()})
-    bar_end = bars.index + pd.Timedelta(hours=4)
-    bars = bars[bar_end.tz_convert("UTC") <= now]
-    bars.index = (bars.index + pd.Timedelta(hours=4)).tz_convert("UTC")  # label by bar end
-    return bars
+    return bars[bars.index <= now]
 
 
 # How long a source may go without a trade before its 4-hour reading stops being current (Codex P1 on #543): the
@@ -105,9 +124,15 @@ def weekend(now):
     return (d == 4 and h >= 17) or d == 5 or (d == 6 and h < 19)
 
 
-def is_current(cls, now, last_trade, last_end):
+def is_current(cls, now, last_trade, last_end, asset_id=None):
+    from .data import CLOCKS, EXCHANGES, clock
+
     if last_trade - last_end >= SLACK:
         return False
+    if asset_id in EXCHANGES:
+        zone = CLOCKS.get(asset_id, ("America/New_York",))[0]
+        if last_trade.tz_convert(zone).date() < clock(asset_id, now)[0].date():
+            return False
     if cls in ("fx", "commodities") and weekend(now):
         ny = now.tz_convert("America/New_York")
         fri_close = (ny - pd.Timedelta(days=(ny.weekday() - 4) % 7)).normalize() + pd.Timedelta(hours=17)
@@ -143,7 +168,7 @@ def h4_readings(bars):
 def one(asset, now):
     sym = ticker(asset["id"])
     df, last_trade, got = hourly(sym)
-    bars = four_hour(df, now)
+    bars = four_hour(df, now, fx=sym.endswith("=X"))
     if len(bars) < 60:
         raise RuntimeError(f"only {len(bars)} 4-hour bars")
     cells = {}
@@ -159,7 +184,7 @@ def one(asset, now):
     except Exception:  # noqa: BLE001
         trend = None
     return dict(id=asset["id"], source=f"Yahoo {got} 60m -> 4h NY grid", last_bar_end_utc=last_end.isoformat(),
-                last_trade_utc=last_trade.isoformat(), current=bool(is_current(cls, now, last_trade, last_end)), bars=len(bars),
+                last_trade_utc=last_trade.isoformat(), current=bool(is_current(cls, now, last_trade, last_end, asset["id"])), bars=len(bars),
                 confluence={k: v for k, v in conf.items() if not k.endswith("_studies")},
                 bull_studies=conf["bull_studies"], bear_studies=conf["bear_studies"],
                 fresh_studies=conf["fresh_studies"], trend=trend)
@@ -176,7 +201,7 @@ def build(now=None, assets=None, workers=6):
         try:
             return a["id"], one(a, now), None
         except Exception as e:  # noqa: BLE001
-            return a["id"], None, f"{type(e).__name__}: {str(e)[:80]}"
+            return a["id"], None, "source_blocked" if _refused(e) else type(e).__name__
 
     with ThreadPoolExecutor(workers) as ex:
         for aid, row, err in ex.map(run, assets):
