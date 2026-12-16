@@ -62,6 +62,7 @@ test('overview weekly and H4 clocks follow the local selector and expire during 
   await ui.click('[data-ovtf=H4]');
   assert.ok(ui.q(row).textContent.includes(stamp(iso(1))));
   assert.doesNotMatch(ui.q('[data-block=overview]').textContent,/Flipped last bar|not since reversed/);
+  assert.match(ui.q('[data-block=overview]').textContent,/1,512 bars/);
   ui.later();
   await ui.click('[data-ovsort=name]');
   assert.equal(ui.all(row).length,0);
