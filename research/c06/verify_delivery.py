@@ -14,7 +14,7 @@ from assemble import HERE, ROOT, PIN, REPO, collect, key, read_rows, write_rows
 
 MAIN = "5acdcf8128934337caf1587f83e8bf33e3eba2ce"
 C04 = "08c2989f3e15f18dacade5fdb538ee58a260e86b"
-INDEX_HASH = "a0fbe3a1fcebebf946749947f9c615fe61ad53832512d1ea8d94f9801c6e36a8"
+INDEX_HASH = "a121932cbeb7446b324a8e520ae1600e32002537c5421db795b5d8aa2ab68101"
 AUDIT = "astra/c06-audit"
 PREFIX = "research/c06/"
 PATHS = re.compile(r"[\w./-]+\.(?:jsonl?|csv|txt|cjs|mjs|py|js|md|ts|html|yml)\b")

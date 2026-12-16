@@ -1,6 +1,6 @@
 # G4 independent challenge
 
-**All 27 entries survive with the limits below.** Review code spans #599 (`9a73870`), the first fixes (`290f26f`), the revised fixes (`5027254`), EA notes (`9c1f82a`) and TIC coverage (`1509e53`). The two observed builds are `c105724` and `88fc7de`. The later build includes #599. The checks on the draft use local code against frozen public inputs or synthetic outages. Primary notices and decision extracts were reviewed from the existing evidence. Blocked publishers were not contacted.
+**All 28 entries survive with the limits below.** Review code spans #599 (`9a73870`), the first fixes (`290f26f`), the revised fixes (`5027254`), EA notes (`9c1f82a`), TIC coverage (`1509e53`) and the WEO labels (`549c216`). The public builds are `c105724`, `88fc7de` and `5bac41e`. The last two include #599. The checks on the draft use local code against frozen public inputs or synthetic outages. Primary notices and decision extracts were reviewed from the existing evidence. Blocked publishers were not contacted.
 
 | ID | Conclusion |
 |---|---|
@@ -31,6 +31,7 @@
 | G4-25 | Retain fourth. All three UK observations match the dated survey annex despite RSS discovery failures. Preserve both transport status and release evidence. |
 | G4-26 | Context only. Changing Eurostat EA and fixed EA21 have different coverage. In the [hours control](../euro/composition.csv) even combining archived and fixed vintages leaves a difference. Compiler and vintage risk prevent attributing the whole difference to membership. The UI tests verify both labels and refuse to infer one without matching metadata. |
 | G4-27 | The [Treasury codes](../../g4/tic.json) define All Countries as excluding international and regional organisations. Even with the full rounding allowance, 11 of 12 broader monthly totals differ. The August equities control falls inside that tolerance. A difference is not proof of an incorrect underlying value. Only the scope claim is wrong. |
+| G4-28 | Correct at the pinned cut. [Seven New Year cases](../weo_red/README.md) confirm a target-year conflict on full success, mixed target availability and old retained snapshots. The draft reports a verified absolute year or explicitly marks it unverified. |
 
 ## Reproduction
 
@@ -40,7 +41,7 @@ Use the [G4 public caches](../../g4/README.md), the audit checkout and a sibling
 export C06_CACHE="$PWD/../data" C06_G4_CACHE="$PWD/../c06-g4-cache"
 p=research/c06/challenge/g4
 python -B "$p/edge.py" ../g4 290f26f | cmp - "$p/edge_before.json"
-python -B "$p/edge.py" ../g4 1509e53 | cmp - "$p/edge_after.json"
-python -B "$p/receipts.py" ../g4 1509e53 | cmp - "$p/receipts.json"
-node "$p/views.mjs" ../g4 1509e53 | cmp - "$p/views.json"
+python -B "$p/edge.py" ../g4 549c216 | cmp - "$p/edge_after.json"
+python -B "$p/receipts.py" ../g4 549c216 | cmp - "$p/receipts.json"
+node "$p/views.mjs" ../g4 549c216 | cmp - "$p/views.json"
 ```

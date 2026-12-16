@@ -112,6 +112,7 @@ def main():
                 check("flow z", z(n.diff().tail(156), diff) if diff is not None else None, g["fz"])
     print("comparisons", sum(checks.values()), dict(checks))
     print("mismatches", sum(bad.values()), dict(bad))
+    return checks, bad
 
 
 if __name__ == "__main__":

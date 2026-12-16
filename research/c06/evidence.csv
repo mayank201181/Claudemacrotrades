@@ -363,10 +363,10 @@ G4-08,research/c06/g4/legs.py,https://github.com/mayank201181/Claudemacrotrades/
 G4-08,research/c06/g4/legs.csv,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/g4/legs.csv
 G4-09,research/c06/g4/notices.mjs,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/g4/notices.mjs
 G4-09,research/c06/g4/notices.csv,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/g4/notices.csv
-G4-09,research/c06/test_country_audit.py,https://github.com/mayank201181/Claudemacrotrades/blob/1509e5304d399281dd6998d8d58a6394634cd791/research/c06/test_country_audit.py
+G4-09,research/c06/test_country_audit.py,https://github.com/mayank201181/Claudemacrotrades/blob/549c216b5f4b4460f40be8f6cfb774957441c97e/research/c06/test_country_audit.py
 G4-10,research/c06/g4/rollforward.py,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/g4/rollforward.py
 G4-10,research/c06/g4/rollforward.csv,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/g4/rollforward.csv
-G4-10,research/c06/test_country_audit.py,https://github.com/mayank201181/Claudemacrotrades/blob/1509e5304d399281dd6998d8d58a6394634cd791/research/c06/test_country_audit.py
+G4-10,research/c06/test_country_audit.py,https://github.com/mayank201181/Claudemacrotrades/blob/549c216b5f4b4460f40be8f6cfb774957441c97e/research/c06/test_country_audit.py
 G4-11,research/c06/g4/daily.py,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/g4/daily.py
 G4-11,research/c06/g4/daily.csv,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/g4/daily.csv
 G4-12,research/c06/g4/rollforward.py,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/g4/rollforward.py
@@ -409,6 +409,9 @@ G4-26,research/c06/challenge/euro/composition.csv,https://github.com/mayank20118
 G4-27,research/c06/g4/tic.py,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/g4/tic.py
 G4-27,research/c06/g4/tic.json,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/g4/tic.json
 G4-27,flows/methods.md,https://github.com/mayank201181/Claudemacrotrades/blob/6ca027bde8cb4d2ed9a12dcd4545f297efb6fb85/flows/methods.md
+G4-28,research/c06/challenge/weo_red/roll.py,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/challenge/weo_red/roll.py
+G4-28,research/c06/challenge/weo_red/base.json,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/challenge/weo_red/base.json
+G4-28,research/c06/challenge/weo_red/fixed.json,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/challenge/weo_red/fixed.json
 G5-03,research/c06/g5/fresh.py,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/g5/fresh.py
 G5-03,research/c06/g5/fresh.json,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/g5/fresh.json
 G5-03,research/c06/test_g5_vol.py,https://github.com/mayank201181/Claudemacrotrades/blob/18c3141278c32bc113b0f2956e09b4cc404c460b/research/c06/test_g5_vol.py

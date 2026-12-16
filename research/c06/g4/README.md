@@ -17,6 +17,7 @@ python "$g/annex.py" --fetch
 python "$g/alternatives.py" --fetch
 python "$g/legs.py"
 python "$g/rollforward.py" 88fc7de2904b4c3da82a89f6ec2509d5b5d3528d
+python "$g/later.py"
 python "$g/ledger.py"
 node "$g/ui.mjs"
 python "$g/summary.py"
@@ -32,6 +33,8 @@ To refresh [decisions](../policy/decisions.csv), use the [primary-document proce
 
 - [TIC coverage](tic.json) compares the pinned US country aggregate with the Treasury release. Its [country codes](https://home.treasury.gov/data/treasury-international-capital-tic-system-home-page/contact-tic-using-tic/country-names-and-country-codes-reference-lists) distinguish All Countries 69995 from Grand Total 99996. Use release lines 3, 5+10 and 8+13 for domestic securities, Treasury notes and bonds, and equities respectively. The tolerance is USD 50 million per printed line. Separately run `python research/c06/g4/tic.py "$FIX"` against the Countries draft. The only receipt difference should be the count of original descriptions, 72 down to 3 India references left under the exclusion. See [34 supplemental euro-area and national checks](../challenge/euro/README.md) for the treatment of related releases.
 - [Feed checks](feed_checks.csv) cover the 818 approved mapped inputs out of 2,915 active source-map rows. Of the 691 matches, 672 use independent readers and 19 replay an existing reader. This input count includes hidden curves, publisher tails and raw inputs. The [visible row totals](summary.json) apply the selected source and add alternatives. Do not add the two counts.
+- [Later edition](later.json) checks the public build at 19:10 UTC. The 2,843 values and dates were unchanged from 17:47. Forty rows recovered and 26 moved to retained, including nine India rows. A backward policy update was rejected. The call, TREPS and FX fixing statuses remained OK. This checks retention without independently certifying fixing levels. The remaining decision gaps were unchanged.
+- [IMF statistical tables](../challenge/imf/README.md) agree with 214 distinct mapped observations at print precision. The [target-year challenge](../challenge/weo_red/README.md) checks successful, partial and failed January updates to the same WEO edition.
 - [US press tables](../challenge/us/README.md) cover 32 of the 45 displayed US series where the mapped FRED feed was unavailable. Of these, 25 agree at comparable precision and inventories matched on the second build. October permits remain a vintage question. These checks supplement the original ledger without changing its access classifications.
 - [Daily](daily.csv) compares rates by observation date. Fed H.15 uses observations with status A, excluding ND holiday placeholders. Treasury real and nominal columns are distinct. The BoE database agreed with SONIA on 14 Dec, which cannot establish what an intraday licensed source distributed. Historical BIS and ECB deposit rates disagree through 17 Sep 2024. The recent 84 shared observations agree. The older instrument mix remains in history.
 - [Alternatives](alternatives.csv) maps G.17 IP to the reference month start and SLOOS to the surveyed quarter start. The raw G.17 unit confirms the newer index base while the displayed annual growth matches. OECD checks on four ten-year monthly averages verify the intermediary convention. The [annex](annex.csv) checks UK credit availability for the past three months, matching the signed series definitions.
@@ -42,7 +45,7 @@ To refresh [decisions](../policy/decisions.csv), use the [primary-document proce
 
 ## Regression suite
 
-Run in the fix checkout with the two external cache variables above. All 52 targeted tests passed, including public history and official source replays. In a fresh clone the optional real-data cases need those caches. [Edge probes](../challenge/g4/edge_after.json) independently checked all 206 India source-map entries, eight protected series under success, repeat and outage, accepted and rejected UK rate changes, January Treasury overlap and auction time zones.
+Run in the fix checkout with the two external cache variables above. All 55 targeted tests passed, including public history and official source replays. In a fresh clone the optional real-data cases need those caches. [Edge probes](../challenge/g4/edge_after.json) independently checked all 206 India source-map entries, eight protected series under success, repeat and outage, accepted and rejected UK rate changes, January Treasury overlap and auction time zones.
 
 ```sh
 python -m pytest -q research/c06/test_country_audit.py tests/test_a57_countries.py tests/test_a59_country*.py tests/test_freshness.py tests/test_freshness_provider.py tests/test_country_market_history.py
