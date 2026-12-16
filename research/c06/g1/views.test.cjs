@@ -118,6 +118,32 @@ function inspectDetails(t) {
   return (r,doc={})=>w.MacroDeskTrend.deskDetails(r,doc,String);
 }
 
+test('an expanded COT detail expires at the release and keeps any producer warning', t=>{
+  const {window:w} = new JSDOM('<main></main>',{runScripts:'outside-only'});
+  t.after(()=>w.close());
+  let now=utc+5.5*HOUR-1;
+  w.Date.now=()=>now;
+  w.eval(fs.readFileSync('site/cftc.js','utf8'));
+  w.eval(fs.readFileSync('site/trend.js','utf8').replace('MacroDeskTrend = { render };',
+    'MacroDeskTrend = { render, deskDetails, updateCot };'));
+  const root=w.document.querySelector('main'), api=w.MacroDeskTrend;
+  const r={asset:'NKY',cftc:{contract:'NKY',report_date:day(8),late:false}};
+  root.innerHTML=api.deskDetails(r,{},String);
+  const label=root.querySelector('[data-tr-cot]');
+  assert.equal(label.textContent,'');
+  now++; api.updateCot(root);
+  assert.equal(label.textContent,'delayed · expected '+day(2));
+  assert.match(api.deskDetails(r,{},String),/delayed · expected/);
+  assert.equal(r.cftc.late,false);
+  r.cftc.report_date=day(2);
+  assert.doesNotMatch(api.deskDetails(r,{},String),/delayed/);
+  r.cftc.late=true;
+  assert.match(api.deskDetails(r,{},String),/delayed/);
+  delete w.MacroDeskCftc;
+  r.cftc.late=false;
+  assert.match(api.deskDetails(r,{},String),/report date unverified/);
+});
+
 test('peer scan time, sign and weekly COT limit are explicit in the expanded state', t=>{
   const inspect = inspectDetails(t);
   const peer = {horizon:'1w',flag:null,as_of:iso(4),last_bar_date:day(1),matched:true,quote_z:0};

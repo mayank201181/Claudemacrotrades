@@ -431,6 +431,18 @@
       table(a,esc(r.asset))+table(pool,esc(names[r.cls])+' pool');
   }
 
+  function cotLabel(day, late) {
+    const f = window.MacroDeskCftc?.freshness?.(day, new Date(Date.now()));
+    if (f?.exp && day && day < f.exp) return 'delayed · expected ' + f.exp;
+    if (late) return 'delayed';
+    return day && f?.exp === day && f.state === 'ok' ? '' : 'report date unverified';
+  }
+  function updateCot(el) {
+    for (const node of el.querySelectorAll('[data-tr-cot]')) {
+      const value = cotLabel(node.dataset.trCot, node.dataset.late === '1');
+      if (node.textContent !== value) node.textContent = value;
+    }
+  }
   function deskDetails(r, doc, esc) {
     const c=r.confluence, a=r.agreement, cot=r.cftc, peer=r.laggard, y=r.range52;
     const scan = peer && Number.isFinite(Date.parse(peer.as_of)) ? esc(sgt(peer.as_of)) : 'time unverified';
@@ -458,7 +470,7 @@
       ${c?`<p>Technicals ${esc(c.last_bar_date)} · ${c.matched?'aligned':'<b class="warn">separate or stale bar</b>'}
         · net ${signed(c.net,0)}/5 · 1d ${signed(c.change_1,0)} · 5d ${signed(c.change_5,0)} · new ${esc(c.new.join(', ')||'none')}</p>`:''}
       ${cot?`<p>CFTC ${esc(cot.contract)} · ${cot.group==='mm'?'managed money':'leveraged'} · ${esc(cot.report_date)}
-        ${cot.late?'<b class="warn"> delayed</b>':''} · quote z ${signed(cot.quote_z3y,2)} vs contract z ${signed(cot.net_z3y,2)} · up to 156 weekly reports, gaps can extend the window</p>`:''}
+        <b class="warn" data-tr-cot="${esc(cot.report_date||'')}" data-late="${cot.late?1:0}">${esc(cotLabel(cot.report_date,cot.late))}</b> · quote z ${signed(cot.quote_z3y,2)} vs contract z ${signed(cot.net_z3y,2)} · up to 156 weekly reports, gaps can extend the window</p>`:''}
       ${peer?`<p>Peers ${esc(peer.horizon)} · ${esc(peer.flag||'inside band')} · quote z ${signed(peer.quote_z,2)} · ${esc(peer.last_bar_date)} ${peer.matched?'':'· unmatched'}
         <br>Laggards scan ${scan} · later scans can revise the same date${r.asset.endsWith('USD')?' · sign reversed from USD strength':''}</p>`:''}
       ${r.divergence?`<details><summary>Driver contributions and dates</summary>${gapHtml(r.divergence,esc,true)}</details>`:''}
@@ -566,6 +578,7 @@
       if (el.matches('[data-desk-asset]')) {
         const detail=el.querySelector('.dr-expand');
         if (!detail.innerHTML) detail.innerHTML=deskDetails(index.get(el.dataset.deskAsset),doc,esc);
+        else updateCot(detail);
       } else if (el.matches('[data-context]')) {
         const root=el.querySelector('div'),row=index.get(el.closest('[data-desk-asset]').dataset.deskAsset);
         root.textContent='Loading context…';
@@ -598,6 +611,7 @@
     unsubscribe?.();
     const refreshAge = () => {
       const built = cache.latest?.at || 0;
+      if (live() && !want) updateCot(el);
       if (live() && !want && !document.hidden && (Date.now()-built > 300000 ||
           Math.floor(Date.now()/3600000) !== Math.floor(built/3600000))) {
         delete cache.latest;
@@ -605,10 +619,22 @@
       }
     };
     document.addEventListener?.('visibilitychange',refreshAge);
-    unsubscribe = () => document.removeEventListener?.('visibilitychange',refreshAge);
+    let reportTimer;
+    unsubscribe = () => {
+      document.removeEventListener?.('visibilitychange',refreshAge);
+      window.clearTimeout?.(reportTimer);
+    };
     const my = ++gen;
     const live = () => gen === my && active();
     const want = store('trenddate') || ''; // '' = the latest run
+    // The summary's late flag is fixed at build time. An already expanded
+    // detail can cross the Wednesday or Friday release before the next build.
+    function reportTick() {
+      if (!live()) return;
+      updateCot(el);
+      reportTimer = window.setTimeout(reportTick, 60000 - Date.now() % 60000);
+    }
+    if (!want && window.MacroDeskCftc?.freshness && window.setTimeout) reportTick();
     // Memoize only for this render. Refresh must also fetch a new H4 release.
     let h4Request;
     const loadH4 = () => h4Request ||= fetch(H4_URL, {cache:'no-cache', credentials:'omit'})
