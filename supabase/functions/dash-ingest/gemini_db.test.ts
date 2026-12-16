@@ -6,7 +6,7 @@ const url = Deno.env.get('PG_TEST_URL');
 const SCHEMA = `drop schema if exists dash cascade; create schema dash;
 create table dash.config (key text primary key, value jsonb not null);
 create table dash.raw (id bigserial primary key, kind text not null, model text, d date, source_id text, received_at timestamptz not null default now(), payload jsonb not null, unique (kind, source_id));
-create table dash.feeds (gmail_id text primary key, family text not null check (family in ('youtube','podcast','grok','substack','takeaways')), source text, d date, subject text,
+create table dash.feeds (gmail_id text primary key, family text not null check (family in ('youtube','podcast','grok','substack','takeaways','intraday')), source text, d date, subject text,
   sent_at timestamptz, intro text, sections jsonb, stances text, parsed_at timestamptz);
 create table dash.trades (model text not null, pid text not null, title text, status text, asset_class text, direction smallint, tclass text, proxy text, opened text,
   filled text, closed text, ref numeric, entry numeric, stop numeric, target numeric, rr numeric, p numeric, p0 numeric, ev numeric, result_r numeric, exit_reason text,

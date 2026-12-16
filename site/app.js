@@ -354,6 +354,7 @@
   const canOpenAnalogs = () => ANALOGS ? analogApproved : (!SHARE || ALL) && !!state.index;
   function syncChrome() {
     // Intraday top lists (Pre-London 13:00, Pre-New York 19:00 SGT; 16 Dec 2026): a Themes-only button, owner view only.
+    // Their feed family 'intraday' is not readable through any share RPC (044 serves only grok and takeaways).
     if (state.model === 'intraday' && (state.tab !== 'themes' || SHARE)) state.model = 'fable';
     const ib = document.querySelector('#modelSeg button[data-model="intraday"]');
     if (ib) ib.hidden = !!SHARE || state.tab !== 'themes';
@@ -479,26 +480,24 @@
     substack: { name: 'Newsletters (from the Email Digest)', open: /market/i },
     // Not a tab: the Gemini Takeaways editions, shown on Themes and Questions when the Gemini button is on.
     takeaways: { name: 'Gemini Macro Takeaways', open: /top line|trade book|positions/i },
+    // Not a tab either: the intraday top lists, shown on Themes when the Pre-London / Pre-NY button is on. All sections open.
+    intraday: { name: 'Pre-London / Pre-New York', open: /[\s\S]?/ },
   };
   // The feed a tab shows: its own, or the Gemini editions on Themes and Questions (the Gemini book is on Trades).
   function feedTab() {
-    if (FEEDS[state.tab] && state.tab !== 'takeaways') return state.tab;
+    if (FEEDS[state.tab] && state.tab !== 'takeaways' && state.tab !== 'intraday') return state.tab;
+    if (state.model === 'intraday' && state.tab === 'themes') return 'intraday';
     if (state.model === 'gemini' && (state.tab === 'themes' || state.tab === 'questions')) return 'takeaways';
-    if (state.model === 'intraday' && state.tab === 'themes') return 'takeaways';
     return null;
   }
   const SOURCE_NAME = { fable: 'Fable 5.2', opus: 'Opus 5.5', chatgpt: 'ChatGPT', gemini: 'Gemini', claude: 'Claude', crowding: 'Crowding check', grokbot: 'Grok Bot',
     carbon: 'Carbon', neon: 'Neon', pipeline_neon: 'Pipeline Neon', prelondon: 'Pre-London 13:00', preny: 'Pre-New York 19:00' };
-  // The intraday top lists share the 'takeaways' family with the Gemini editions; each view shows only its own sources.
-  const INTRA = ['prelondon', 'preny'];
   const feedState = {};
 
   async function renderFeed(family, force = false) {
     const my = ++seq;
-    const fkey = family === 'takeaways' && state.model === 'intraday' ? 'intraday' : family;
-    const mine = (src) => family !== 'takeaways' || (fkey === 'intraday') === INTRA.includes(src);
-    const fs = (feedState[fkey] ||= { index: null, date: null, source: null, rows: {} });
-    const active = () => my === seq && feedTab() === family && (state.model === 'intraday') === (fkey === 'intraday');
+    const fs = (feedState[family] ||= { index: null, date: null, source: null, rows: {} });
+    const active = () => my === seq && feedTab() === family;
     if (force || !fs.index?.length || Date.now() - fs.at >= refreshAfter) {
       $('#feedMeta').textContent = '';
       $('#sourceSeg').innerHTML = '';
@@ -519,8 +518,8 @@
         return;
       }
     }
-    const ds = fs.index.filter((x) => (x.sources || []).some(mine)).map((x) => x.d);
-    if (!ds.length) { $('#feedBody').innerHTML = `<div class="card empty">No ${esc(fkey === 'intraday' ? 'Pre-London / Pre-New York' : FEEDS[family].name)} emails ingested yet.</div>`; $('#feedDate').innerHTML = ''; $('#sourceSeg').innerHTML = ''; return; }
+    const ds = fs.index.map((x) => x.d);
+    if (!ds.length) { $('#feedBody').innerHTML = `<div class="card empty">No ${esc(FEEDS[family].name)} emails ingested yet.</div>`; $('#feedDate').innerHTML = ''; $('#sourceSeg').innerHTML = ''; return; }
     if (!fs.date || !ds.includes(fs.date)) fs.date = ds[0];
     $('#feedDate').innerHTML = ds.map((d) => `<option value="${d}" ${d === fs.date ? 'selected' : ''}>${dayLabel(d)}${d === ds[0] ? ' · latest' : ''}</option>`).join('');
     $('#feedDate').onchange = (e) => { fs.date = e.target.value; renderFeed(family); };
@@ -538,7 +537,7 @@
       if (active()) failedRead('feed', () => renderFeed(family, true));
       return;
     }
-    const rows = (fs.rows[key] || []).filter((r) => mine(r.source));
+    const rows = fs.rows[key] || [];
     const sources = [...new Set(rows.map((r) => r.source))];
     const pref = [fs.source, state.model, 'preny', 'prelondon', 'carbon', 'opus', 'fable', 'chatgpt', 'grokbot', 'gemini', 'claude'];
     const src = pref.find((s) => s && sources.includes(s)) || sources[0];
@@ -549,8 +548,8 @@
     const parts = rows.filter((r) => r.source === src);
     $('#feedMeta').textContent = `${SOURCE_NAME[src] || src} · ${parts.length > 1 ? parts.length + ' emails' : (parts[0]?.subject || '').replace(/^.*?—\s*/, '').slice(0, 80)}`;
     const qOnly = family === 'takeaways' && state.tab === 'questions';
-    const openRe = qOnly ? /question|qxx/i : fkey === 'intraday' ? /[\s\S]?/ : FEEDS[family].open;
-    if (family === 'takeaways' && state.tab === 'themes' && fkey !== 'intraday') { $('#feedBody').innerHTML = parts.map((r) => geminiThemes(r, parts.length > 1)).join('') || '<div class="card empty">Nothing for this date.</div>'; return; }
+    const openRe = qOnly ? /question|qxx/i : FEEDS[family].open;
+    if (family === 'takeaways' && state.tab === 'themes') { $('#feedBody').innerHTML = parts.map((r) => geminiThemes(r, parts.length > 1)).join('') || '<div class="card empty">Nothing for this date.</div>'; return; }
     $('#feedBody').innerHTML = (qOnly ? '<p class="note">Gemini keeps its own open questions; they are shown as each edition printed them (not scored here).</p>' : '') + parts.map((r) => `
       ${parts.length > 1 ? `<h2 class="sec">${esc(r.subject)}</h2>` : ''}
       ${r.intro && !qOnly ? `<div class="card rich small" style="margin-bottom:12px">${r.intro}</div>` : ''}

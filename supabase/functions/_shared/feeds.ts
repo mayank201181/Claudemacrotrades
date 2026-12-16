@@ -5,7 +5,7 @@
 import { sanitize, stripTags, decodeEntities, scrubPersonal, privacy } from './parse.ts';
 import { cleanText } from './gemini.ts';
 
-export type Family = 'youtube' | 'podcast' | 'grok' | 'substack' | 'takeaways';
+export type Family = 'youtube' | 'podcast' | 'grok' | 'substack' | 'takeaways' | 'intraday';
 export interface FeedSection { title: string; html: string; }
 export interface Feed {
   family: Family; source: string; d: string; gmail_id: string; subject: string; sent_at: string;
@@ -15,8 +15,9 @@ export interface Feed {
 export function feedFamily(subject: string): Family | null {
   // The Gemini Takeaways editions are kept whole like a feed; the Fable and Opus ones are parsed as digests (parse.ts).
   if (/^MACRO TAKEAWAYS/i.test(subject)) return /^MACRO TAKEAWAYS \[(Gemini|Pipeline)/i.test(subject) ? 'takeaways' : null;
-  // The intraday top lists (16 Dec 2026, his ask): Pre-London 13:00 and Pre-New York 19:00 SGT, Themes > Intraday button.
-  if (/^MACRO TOP LIST \[PRE-(LONDON|NEW YORK)/i.test(subject)) return 'takeaways';
+  // The intraday top lists (16 Dec 2026, his ask): Pre-London 13:00 and Pre-New York 19:00 SGT, Themes > Pre-London / Pre-NY.
+  // Own family 'intraday' (migration 045) so the share RPCs, which serve only grok and takeaways, never return them.
+  if (/^MACRO TOP LIST \[PRE-(LONDON|NEW YORK)/i.test(subject)) return 'intraday';
   if (/YouTube Digest/i.test(subject)) return 'youtube';
   if (/Podcast Digest/i.test(subject)) return 'podcast';
   if (/GROK FULL CONSOLIDATED|GROK CROWDING CHECK/i.test(subject)) return 'grok';
