@@ -57,11 +57,18 @@ def ratios(a,b):
     return a/b if b else 0.
 
 
+def rate_change(a,b):
+    # Independent scalar version. Preserve true off-grid differences.
+    if abs(a-round(a,4)) <= 8*sys.float_info.epsilon and abs(b-round(b,4)) <= 8*sys.float_info.epsilon:
+        return round((b-a)*100, 2)/100
+    return b-a
+
+
 def changes(x,t,rate):
     def change(a,b):
         if a==0:
             return None
-        return b-a if rate else (b-a)/abs(a)*100.
+        return rate_change(a,b) if rate else (b-a)/abs(a)*100.
     return [change(a,b) for a,b in zip(x,x[t:])]
 
 
@@ -94,9 +101,11 @@ def regimes(frame):
         return {day:(x[day]>avg) for day,avg in v.dropna().items()}
     def col(s):
         return frame[s] if s in frame else pd.Series(dtype=float)
+    two, ten = col("US2Y").align(col("US10Y"),join="inner")
+    slopes = ((d,rate_change(a,b)) for d,a,b in zip(two.index,two,ten) if pd.notna(a) and pd.notna(b))
     factors=[above(col("DXY")),above(col("SPX")),
              {day:0 if x<15 else 1 if x<=20 else 2 for day,x in col("VIX").dropna().items()},
-             {day:0 if x<0 else 1 if x<=50 else 2 for day,x in (100*(col("US10Y")-col("US2Y"))).dropna().items()}]
+             {day:0 if x<0 else 1 if x<=.5 else 2 for day,x in slopes}]
     latest=next((d for d in reversed(frame.index) if sum(d in f for f in factors)>=3),None)
     return {d:sum(d in f and latest in f and f[d]==f[latest] for f in factors)>=3 for d in frame.index}
 

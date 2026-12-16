@@ -84,7 +84,12 @@ def load_observations(cache,sym):
 
 
 def change(x,y,unit):
-    return 100*(y-x) if unit=="bp" else 100*((y-x)/np.abs(x))
+    if unit!="bp":
+        return 100*((y-x)/np.abs(x))
+    # Score published basis-point strikes in bp, independently of scanner calibration.
+    quoted=lambda v:np.abs(v-np.round(v,4))<=8*np.finfo(float).eps
+    bp=100*(y-x)
+    return np.where(quoted(x)&quoted(y),np.round(bp,2),bp)
 
 
 def hac_neff(a,c,h):
