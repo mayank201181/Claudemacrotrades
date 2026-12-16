@@ -178,7 +178,7 @@ def weekly_idx(dates):
     return keep
 
 
-def report_spans(dates):
+def report_spans(dates, windows=WIN):
     """Observed counts and elapsed calendar weeks when nominal report windows are sparse."""
     if not dates:
         return {}
@@ -187,7 +187,7 @@ def report_spans(dates):
         return day - dt.timedelta(days=day.weekday())
     end = monday(dates[-1])
     spans = {}
-    for k, n in WIN.items():
+    for k, n in windows.items():
         w = dates[-n:]
         weeks = 1 + (end - monday(w[0])).days // 7
         if weeks != len(w) or len(w) < n:
@@ -267,7 +267,8 @@ def build(out_dir):
             # A lagging release can leave Legacy one report behind TFF/Disaggregated.
             # Keep the historical series, but never pass the previous rank off as current.
             g.update(stats(s if pd.notna(nl) else []))
-            g["spans"] = report_spans(list(net.dropna().index))
+            valid_dates = list(net.dropna().index)
+            g["spans"] = report_spans(valid_dates)
             w = chg[-156:]
             # flow z: the one-week change against the 3y spread of week-on-week changes of the weekly series
             g["fz"] = None
@@ -275,8 +276,20 @@ def build(out_dir):
                 m = sum(w) / len(w)
                 sd = math.sqrt(sum((v - m) ** 2 for v in w) / (len(w) - 1))
                 g["fz"] = round((g["chg"] - m) / sd, 2) if sd else None
-            pois = [100 * float(a) / b for a, b in zip(net, oi) if pd.notna(a) and b]
-            g["poi_p3y"] = pct_rank(pois[-156:]) if g["poi"] is not None and len(pois) >= 125 else None
+            # 156 changes need 157 levels. A gap at the extra observation
+            # can make flow sparse without affecting the net percentile.
+            if g["fz"] is not None:
+                flow = report_spans(valid_dates, {"3y": WIN["3y"] + 1})
+                if flow:
+                    g["flow_span"] = flow["3y"]
+            pois = [(d, 100 * float(a) / b) for d, a, b in zip(wdates, net, oi) if pd.notna(a) and b]
+            g["poi_p3y"] = None
+            if g["poi"] is not None and len(pois) >= 125:
+                poi_dates, values = zip(*pois[-156:])
+                g["poi_p3y"] = pct_rank(values)
+                ratio = report_spans(poi_dates, {"3y": WIN["3y"]})
+                if ratio and ratio["3y"] != g["spans"].get("3y"):
+                    g["poi_span"] = ratio["3y"]
             groups[gk] = g
             h[gk] = [None if pd.isna(v) else int(v) for v in net.iloc[-260:]]
         rows.append({
@@ -289,6 +302,10 @@ def build(out_dir):
             "spans": report_spans(wdates),
             "g": groups, "spark": h.get("lev" if report == "tff" else "mm", [])[-52:],
         })
+        if oi_present and len(oi_present) < len(wdates):
+            coverage = report_spans([d for d, v in zip(wdates, oi) if v is not None])
+            if coverage and coverage != rows[-1]["spans"]:
+                rows[-1]["oi_spans"] = coverage
         hist[key] = h
 
     report_date = max(latest_all)

@@ -34,7 +34,12 @@
   const gap = (r) => !r.wk_ago && r.prev && Date.parse(r.d) - Date.parse(r.prev) > 10 * 86400000;
   const sparse = (r, k) => gap(r) || spans(r, k)['3y'];
   function coverage(r, k) {
-    const text = Object.entries(spans(r, k)).map(([label, s]) => `${label} ${s.reports} reports in ${s.weeks} weeks`);
+    const span = s => `${s.reports} reports in ${s.weeks} weeks`;
+    const text = Object.entries(spans(r, k)).map(([label, s]) => `${label} ${span(s)}`);
+    const g = r.g[k];
+    if (g?.flow_span) text.push(`Flow ${g.flow_span.reports - 1} changes from ${span(g.flow_span)}`);
+    if (g?.poi_span) text.push(`Net %OI 3y ${span(g.poi_span)}`);
+    for (const [label, s] of Object.entries(r.oi_spans || {})) text.push(`OI ${label} ${span(s)}`);
     if (gap(r)) text.unshift(`prior report ${r.prev}`);
     return text.length ? 'Sparse · ' + text.join(' · ') : '';
   }
@@ -191,9 +196,15 @@
       const current = (r, k) => r.d === m.report_date && !sparse(r, k) ? group(r, k) : {};
       const specExt = data.rows.filter((r) => ext(current(r, gk(r, 'spec')).p3y));
       const ncExt = data.rows.filter((r) => ext(current(r, 'nc').p3y));
-      const flows = data.rows.filter((r) => Math.abs(current(r, gk(r, 'spec')).fz ?? 0) >= 2);
+      const flows = data.rows.filter(r => {
+        const spec = current(r, gk(r, 'spec'));
+        return !spec.flow_span && Math.abs(spec.fz ?? 0) >= 2;
+      });
       const unavailable = data.rows.filter(r => !fin(r.oi) || Object.keys(SLOTS).some(k => !fin(r.g[gk(r, k)]?.net)));
-      const thin = data.rows.filter(r => Object.keys(SLOTS).some(k => sparse(r, gk(r, k))));
+      const thin = data.rows.filter(r => r.oi_spans || Object.keys(SLOTS).some(slot => {
+        const k = gk(r, slot);
+        return sparse(r, k) || r.g[k]?.flow_span || r.g[k]?.poi_span;
+      }));
       const stat = (k, v, s) => `<div class="stat"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
       const fresh = f.state === 'unverified' ? '<span class="pill void">Unverified report date</span>'
         : f.state === 'ok' ? `positions ${dow(m.report_date)} ${esc(m.report_date)} · current · ${m.cadence === 'semiweekly' ? 'twice weekly (Mon out Wed, Wed out Fri)' : 'weekly'}`
@@ -212,7 +223,7 @@
         ${m.lagging && m.lagging.length ? `<p class="note"><span class="pill void">LAGGING</span> ${esc(m.lagging.join(', '))} not in the latest report.</p>` : ''}
         ${m.missing?.length ? `<p class="note" role="alert">Missing markets · ${esc(m.missing.join(', '))}</p>` : ''}
         ${unavailable.length ? `<p class="note" role="alert">Incomplete groups or OI · ${names(unavailable)}</p>` : ''}
-        ${thin.length ? `<p class="note">Sparse history · ${names(thin)}. Summaries exclude incomplete 3y windows, missing nets and lagging reports.</p>` : ''}
+        ${thin.length ? `<p class="note">Sparse history · ${names(thin)}. Summaries require a current net and 156 consecutive weekly reports for ranks or 157 for flows.</p>` : ''}
         <p class="note">Futures only. Net = longs minus shorts in contracts; long means long the contract (currency futures are the currency against USD, so long JPY = short USDJPY; DXY long = long USD; Treasury futures long = yields lower). Mon and Wed positions since 14 Dec 2026, Tuesdays before. Net ranks and z-scores include the latest report from each observed week. 1y / 3y / 5y mean up to 52 / 156 / 260 reports. Gaps extend the span. Δ wk uses the report nearest seven days back, Δ last the previous report. Flow z standardizes Δ wk against up to 156 successive changes in the weekly series. Bold amber = at or beyond the 90th/10th percentile or |z| ≥ 2. Commodities have no TFF report, so their "spec" is managed money (Disaggregated). Tap a row for all trader groups, comparison dates and up to 260 reports.</p>
         <div class="toolbar" style="margin-top:10px;flex-wrap:wrap;gap:6px">
           <div class="seg filterseg" id="cfA">${ASSETS.map((a) => `<button data-v="${a}" class="${a === asset ? 'active' : ''}">${a}</button>`).join('')}</div>

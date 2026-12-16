@@ -84,6 +84,26 @@ def test_missing_open_interest(monkeypatch, tmp_path, reports):
         assert all(g["poi"] is None and g["poi_p3y"] is None and g["net"] is not None for g in r["g"].values())
 
 
+def test_flow_uses_one_more_level_than_net_rank(monkeypatch, tmp_path, reports):
+    missing = b.weekly_idx(reports)[-157]
+    rows, _ = build(monkeypatch, tmp_path, reports[:missing] + reports[missing+1:])
+    for row in rows:
+        for g in row["g"].values():
+            assert g["fz"] is not None and g["p3y"] is not None
+            assert g["flow_span"] == {"reports": 157, "weeks": 158}
+            assert "3y" not in g["spans"]
+
+
+def test_prior_oi_gap_only_marks_oi_and_ratios(monkeypatch, tmp_path, reports):
+    rows, _ = build(monkeypatch, tmp_path, reports, oi_gap=reports[-10])
+    for row in rows:
+        assert row["oi_spans"]["3y"] == {"reports": 156, "weeks": 157}
+        assert row["oi_p3y"] is not None and not row["spans"]
+        for g in row["g"].values():
+            assert g["poi_p3y"] is not None and g["poi_span"] == row["oi_spans"]["3y"]
+            assert "flow_span" not in g and not g["spans"]
+
+
 def test_two_reports_only_one_observation_per_week(monkeypatch, tmp_path, reports):
     rows, hist = build(monkeypatch, tmp_path, reports)
     for r in rows:

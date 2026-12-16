@@ -55,6 +55,18 @@ test('missing current category, sparse spans and lagging markets cannot make the
   assert.match(el.textContent,/Incomplete groups/);
   assert.match(el.querySelector('tr[data-id=UNIT]').textContent,/2026-12-14/);
 });
+test('sparse flow, net/OI and OI windows do not disqualify a complete net rank', async () => {
+  const latest = sample('2026-12-14',4), r = latest.rows[0];
+  r.oi_spans = {'3y':{reports:156,weeks:157}};
+  r.g.lev.flow_span = {reports:157,weeks:158};
+  r.g.lev.poi_span = r.oi_spans['3y'];
+  const {el} = await table(() => latest);
+  assert.deepEqual([...el.querySelectorAll('.stat .v')].slice(1).map(x=>x.textContent),['1','1','0']);
+  const text = el.querySelector('tr[data-id] td').textContent;
+  assert.match(text,/Flow 156 changes from 157 reports in 158 weeks/);
+  assert.match(text,/Net %OI 3y 156 reports in 157 weeks/);
+  assert.match(text,/· OI 3y 156 reports in 157 weeks/);
+});
 test('Refresh requests a new chart and a late response cannot poison the replacement', async () => {
   let finish, count = 0;
   const {el,click} = await table(history => !history ? sample('2026-12-14',4)
