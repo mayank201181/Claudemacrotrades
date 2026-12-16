@@ -1,0 +1,33 @@
+{
+  "commit": "b5897603ab774461e11ac91d48f5e1d6a3c79847",
+  "mode": "public",
+  "generated": "2026-12-16T09:29:59Z",
+  "checked_utc": "2026-12-16T20:45:58+00:00",
+  "sha256": {
+    "cftc": "179b8276caa0972a49c5092aa6c78c89e34539bcf8c583f3a473e19bb10a353d",
+    "hist": "24069a7c121fc24c00f3007c05905e4511bea521ee773d69e8f1079fa66104cf"
+  },
+  "report": "2026-12-08",
+  "cadence": "weekly",
+  "expected": "2026-12-08",
+  "lagging": [],
+  "checks": 3441,
+  "mismatches": {},
+  "weekly_histories": 37,
+  "current": 37,
+  "current_groups": 185,
+  "same_prior_and_week": 36,
+  "all_original_row_fields_identical": true,
+  "phone": {
+    "themes": 2,
+    "per_theme": {
+      "groups": 5,
+      "dated": 185,
+      "older": 0,
+      "missingDates": 0,
+      "sparse": 5,
+      "bad": 0,
+      "width": 390
+    }
+  }
+}

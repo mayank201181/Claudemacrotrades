@@ -28,6 +28,9 @@ def sources():
         if r["check"] == "agrees":
             assert r["date"][:4] == r["year_latest_text"]
             yield "wits/checks", r["country"]+"/"+r["indicator"], r["date"]
+    for r in read_rows(ROOT / "challenge/fao/checks.csv"):
+        if r["check"] == "agrees":
+            yield "fao/checks", r["country"]+"/"+r["indicator"], r["observation"]
     wages, balance, _ = json.loads((ROOT / "challenge/releases/checks.json").read_text())
     assert wages["newer_preliminary"] and balance["ratio_agrees_at_two_places"]
     yield "releases/checks", wages["key"], wages["matched_final"]

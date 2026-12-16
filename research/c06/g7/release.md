@@ -18,7 +18,15 @@ For each missing group the original producer populated three net ranks, three ne
 
 **Scope.** This is evidence of a mixed input state and a reproducible defect. The scheduled [dashboard job](https://github.com/mayank201181/Claudemacrotrades/blob/6ca027b/.github/workflows/cftc.yml#L7-L10) starts at 20:45 UTC on Wednesday. No evidence here places that job inside the partial interval. No job was run or changed for this review.
 
+## Production code and public output
+
+At 20:45:25 UTC the [production builder run locally](producer.json) read the live API without fixtures. It selected the semiweekly cadence and 14 December report. All 3,441 checks passed, and all 37 histories contained at most one observation per calendar week. Each 390 px theme showed 180 current and five older group rows with their own dates. All five older rows belonged to USD Nikkei.
+
+The [public file at 20:45:58 UTC](published_before.json) was still the morning build. It correctly reflected the previous report as of its own generation time. The 20:45 job start is a schedule, not a guarantee of completion. This observation alone gives no evidence of a missed update.
+
 ## Reproduce
+
+From the combined application checkout run `python /path/to/research/c06/g7/published.py SHA` using the full public commit in the corresponding receipt. For the live producer use `--local` in place of the SHA during the first release window. That mode runs the builder in a temporary directory. The [offline renderer](published.cjs) fixes the clock to each file’s generation time and counts five group views per theme. A [separate check](../follow/cot_clock.json) advances the clock across the release in downstream views.
 
 From each application checkout use the paths to this research checkout. First run [transition.py](transition.py) with `--actual` for the publisher API history. Then run [release_files.py](release_files.py) for the independent file comparison and partial states. The direct files rotate. The script requires the original 14 December downloads in `$C06_CACHE/first-release` once they roll. It refuses to silently substitute later data. The receipts give their SHA-256 values. The API-only replay remains available independently, subject to publisher revisions.
 
