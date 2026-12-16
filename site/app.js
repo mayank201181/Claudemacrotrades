@@ -758,10 +758,12 @@
       if (isFinal(t) && end && end <= D) { trades.push(view); continue; }
       const filled = day(t.filled) && day(t.filled) <= D;
       if (t.tclass === 'macro') delete meta.why;
-      const freeze = annual && filled && meta['ye' + D.slice(0, 4)];
-      if (freeze && Number.isFinite(n(freeze.r)) && freeze.d) {
-        view.marks = [...marks.filter(m => d10(m.d) < freeze.d),
-          {d:freeze.d, mark:freeze.mark, r:freeze.r, note:'Year-end mark · ' + (freeze.basis || 'closing mark')}];
+      if (annual && filled) {
+        // Resolve once using exactly the next year's opening basis. An
+        // out-of-order, future or empty last row must not alter the split.
+        const close = window.MacroDeskYTD.carryOf(view, Number(D.slice(0, 4)) + 1, D);
+        view.marks = close ? [...marks.filter(m => d10(m.d) < close.d),
+          {d:close.d, mark:close.mark, r:close.r, note:close.src + ' · ' + close.basis}] : [];
       }
       trades.push({ ...view, status: filled ? 'open' : 'pending', filled: filled ? t.filled : null,
         entry: !filled && t.filled ? null : t.entry, closed: null, result_r: null, exit_reason: null, asofOpen: true });

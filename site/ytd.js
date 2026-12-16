@@ -19,12 +19,20 @@
     return m && Number(m[2]) < 8 ? `${Number(m[1])-1}-12-31` : d10(value);
   }
 
+  function usable(m, cutoff) {
+    const d = d10(m?.d), timestamp = Date.parse(d + 'T00:00:00Z');
+    return Number.isFinite(timestamp) && new Date(timestamp).toISOString().slice(0, 10) === d
+      && d <= cutoff && num(m?.r) != null;
+  }
+  // The writer accepts only a closing session within a week of year end.
+  const validFreeze = (m, end) => usable(m, end) && Date.parse(end) - Date.parse(d10(m.d)) <= 7 * 86400000;
+
   // The year-end mark a carried trade starts the year from, or null.
   // `prevEnd`: the last day of the earlier year (a simulation passes another day).
   function carryOf(t, year, prevEnd = `${year - 1}-12-31`) {
     const ye = (t.meta || {})[`ye${year - 1}`];
-    if (ye && num(ye.r) != null && d10(ye.d) <= prevEnd) return { r: num(ye.r), mark: num(ye.mark), d: d10(ye.d) || prevEnd, basis: ye.basis || 'year-end close', src: 'year-end mark' };
-    const marks = (t.marks || []).filter((m) => m.d && d10(m.d) <= prevEnd && num(m.r) != null);
+    if (validFreeze(ye, prevEnd)) return { r: num(ye.r), mark: num(ye.mark), d: d10(ye.d), basis: ye.basis || 'year-end close', src: 'year-end mark' };
+    const marks = (t.marks || []).filter(m => usable(m, prevEnd));
     const m = marks.reduce((last, x) => !last || d10(x.d) >= d10(last.d) ? x : last, null);
     if (m) return { r: num(m.r), mark: num(m.mark), d: d10(m.d), basis: 'book mark', src: 'book mark (no year-end mark written)' };
     return null;
@@ -44,7 +52,7 @@
       // The marker's year-end mark is authoritative: an FX card filled early on 1 Jan SGT, before the 31 Dec New York
       // close, carries one and is rebased on it (Codex P1 on #468).
       const ye = t.meta?.[`ye${year - 1}`];
-      const hasYe = !sim && num(ye?.r) != null && d10(ye.d) <= prevEnd;
+      const hasYe = !sim && validFreeze(ye, prevEnd);
       if (!hasYe && (!fd || fd >= B || t.status === 'pending')) { trades.push(t); continue; } // a new-year trade: all of it counts
       const c = carryOf(t, year, prevEnd);
       const itd = { result_r: t.result_r, live_r: t.live?.r ?? null, live_daily_r: t.live?.daily_r ?? null };

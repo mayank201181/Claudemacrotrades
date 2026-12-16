@@ -89,6 +89,20 @@ test('Prior snapshots never reveal later exits or year-end marks. YTD freezes at
   assert.equal(text('analytics'), '');
 });
 
+test('Both sides select the same last usable mark despite invalid freezes, unsorted or null rows', t => {
+  const {bookAsOf, curR} = app(t, []);
+  const latest = {d:day(-1),r:0};
+  for (const d of [undefined, '', 'bad', year+'-02-30', day(1), day(-8), day(0)]) {
+    const record = {...base, meta:{[key]:{...freeze,d}}, marks:[latest,{d:day(-3),r:-1},{d:day(0),r:null}]};
+    const expected = d === day(0) ? freeze.r : latest.r;
+    assert.equal(curR(bookAsOf({trades:[record]},day(0)).trades[0]), expected);
+    assert.equal(view([record]).trades[0].carry.r, expected);
+  }
+  const missing = {...base, marks:[{d:day(0),r:null},{d:'',r:1}]};
+  assert.equal(curR(bookAsOf({trades:[missing]},day(0)).trades[0]), null);
+  assert.deepEqual(view([missing]).period.unmarked, [base.pid]);
+});
+
 test('Both twin comparisons use inception R, while annual R remains rebased', t => {
   const {twinHtml,twinStat} = app(t, []);
   for (const closed of [false,true]) {
