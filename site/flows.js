@@ -131,7 +131,7 @@
       const title = key === 'Europe' ? 'Europe UCITS' : key;
       const pair = /^[A-Z]{6}$/.test(o?.pair || '') ? o.pair : '';
       if (age === 'unavailable' && !num(s.value) && !num(s.avg4)) return '';
-      return `<tr><th scope="row">${title}<small>${date(o?.as_of)}</small>
+      return `<tr><th scope="row">${title}<small>Latest report ${date(o?.as_of)}</small>
         ${age ? '<small class="eqf-alert">' + age + '</small>' : ''}</th>
         <td>${val(s.value, s.pct, s.z)}</td><td>${val(s.avg4, s.pct4, s.z4)}</td>
         <td>${pair && num(s.fx_pct) ? signed(s.fx_pct) + '%<small>' + esc(pair) + ' ' +
@@ -143,7 +143,8 @@
       return `<tr><th scope="row">${label}</th><td>${val(s.value, s.pct, s.z)}</td><td>${val(s.avg4, s.pct4, s.z4)}</td><td>—</td></tr>`;
     }).join('');
     return `<div><table aria-label="Unhedged flows by origin and separate buckets, USD billions">
-      <thead><tr><th scope="col">Origin · as of</th><th scope="col">Week</th><th scope="col">4w avg</th><th scope="col">FX w/w</th></tr></thead>
+      <caption>Week ended ${date(w.date)} · flows and FX</caption>
+      <thead><tr><th scope="col">Origin</th><th scope="col">Week</th><th scope="col">4w avg</th><th scope="col">FX w/w</th></tr></thead>
       <tbody>${body}${other}</tbody></table>
       <p class="eqf-sub">USD bn. Each number ranks against its own history (p = percentile, σ = z-score). FX follows the quoted pair. Hedged and US-weighted global funds are separate.</p>
       ${absent.length ? '<p class="eqf-sub">Unavailable · ' + absent.join(', ') + '.</p>' : ''}</div>`;
@@ -288,7 +289,7 @@
         <div class="eqf-key"><span class="eqf-bars">Week</span><span>4w avg</span>
           <span class="eqf-dxy"></span></div>
         <div class="eqf-chart"></div>
-        <div class="eqf-verdict"><b>DESCRIPTIVE ONLY</b> · ${esc(d.finding || 'No validated lead.')} ${LINK}</div>
+        <div class="eqf-verdict"><b>DESCRIPTIVE ONLY</b> · Frozen study sample · ${esc(d.finding || 'No validated lead.')} ${LINK}</div>
       </div>${breakdown(d, last, ages, esc)}</div>
       ${detail(d)}`;
     plot(el, rows);
