@@ -520,7 +520,13 @@
       disposeChart = undefined;
       host.innerHTML = controls() + '<div data-content aria-live="off"></div>';
       host.querySelector('.ti-rail').scrollLeft = railOffset;
-      if (!assetId && !currentStudy) { body(boards()); return; }
+      if (!assetId && !currentStudy) {
+        body(boards());
+        host.querySelectorAll('.ti-overview tbody tr').forEach(tr => Array.from(tr.cells).forEach((td,i) => {
+          if (i) td.dataset.field = OV_COLS[i][1].replace(/^(2|3|5)$/, 'Fresh $1');
+        }));
+        return;
+      }
       const id = assetId || currentStudy, type = assetId ? 'asset' : 'study';
       const path = (assetId ? 'indicator-assets/' : 'indicator-studies/') + encodeURIComponent(id) + '.json';
       body('<p class="ti-empty" role="status">Loading readings…</p>');

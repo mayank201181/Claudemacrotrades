@@ -300,6 +300,11 @@
         </tr></thead><tbody>${body}</tbody></table></div>
         ${hasStats ? '<p class="note">Aligned gaps are signed in the short trend’s direction. Counter-trend p ranks the signed deviation across bars. P95 and max measure adverse distances only. TL1 takes the upper middle ER60 observation for even samples.</p>' : ''}
         <p class="note">Tap a header to sort (again to reverse); the 1d/2d/3d buttons set the Δ window for both the list and the table. Rates are yields (▲ = yields up); USDxxx ▲ = USD up. 20/100 = primary trend (MA20 vs MA100); 5/35 = short trend (MA5 vs MA35), with days in state. Δ = what changed inside the window, split by direction (+up / −down): 5/35 flip 3, 20/100 flip 2, momentum turned 2, softening 1, back with trend 1, each toward the way it points; +3 toward the 20/100 direction if it now reads "counter fading"; blank = nothing changed. Tap Δ to sort by most active (Σ), net up (+), then net down (−). The "What to notice" list names each change. Dated rows marked * are behind the latest session. Hover or long-press a row for the full read, source and TM1 state. <a href="https://claude.ai/artifact/CLMHW2Z7NeV8gvwjax3wr3" target="_blank" rel="noopener">Spec</a>.</p>`;
+      // Keep phone labels in step with the optional H4 and statistics columns.
+      const headings = Array.from(box.querySelectorAll('.tl-grid th'), th => th.textContent.replace(/ [↑↓]$/, ''));
+      box.querySelectorAll('.tl-grid tbody tr').forEach(tr => Array.from(tr.cells).forEach((td,i) => {
+        if (i) td.dataset.field = headings[i];
+      }));
       box.querySelectorAll('th.tl-th').forEach((e) => (e.onclick = () => {
         const k2 = e.dataset.k;
         if (k2 === 'dx') { if (tl.sort === 'act') { tl.sort = 'chg'; tl.dir = -1; } else if (tl.sort === 'chg' && tl.dir < 0) tl.dir = 1; else { tl.sort = 'act'; tl.dir = -1; } return draw(); }
