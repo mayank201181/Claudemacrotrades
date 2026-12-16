@@ -826,6 +826,14 @@
   // Durable: the three-month sleeve (Fable Mnn, class macro) and Gemini's Sxx structural book. Kept out of the daily
   // book's figures, with their own score box (the sleeve's rule: never in the daily book's cum R).
   const isDurable = (t) => t.tclass === 'macro' || t.tclass === 'structural';
+  // The weekly scorecard's flat band applies to the daily linear books only (docs/weekly_review.md).
+  const closeClass = (t) => {
+    const r = n(t.result_r);
+    if (!isClosed(t) || !Number.isFinite(r)) return null;
+    const daily = (t.model || state.model) !== 'gemini' && !isDurable(t) && !isConvex(t);
+    if (!r || (daily && Math.abs(r) < 0.1)) return 'flat';
+    return r > 0 ? 'won' : 'lost';
+  };
   const isActive = (t) => t.status === 'open' || t.status === 'pending';
   const cmeta = (t) => t.meta || {};
   const isSpreadCard = (t) => /^(cs|ps)$/.test(cmeta(t).struct || '');
@@ -940,11 +948,13 @@
     const trades = all.filter((t) => !isConvex(t) && !isDurable(t));
     const dur = all.filter(isDurable);
     const closed = trades.filter(isClosed), open = trades.filter((t) => t.status === 'open'), pending = trades.filter((t) => t.status === 'pending');
-    const missed = trades.filter((t) => /missed|void|vetoed/.test(t.status || ''));
+    const count = status => trades.filter(t => t.status === status).length;
+    const missed = count('missed'), voided = count('void'), vetoed = count('vetoed');
     const cx = convexityStat(all, data.asof);
     const tw = twinStat(trades);
     const scored = closed.filter((t) => !noResult(t)), noRes = closed.length - scored.length;
-    const wins = scored.filter((t) => n(t.result_r) > 0).length;
+    const wins = scored.filter(t => closeClass(t) === 'won').length;
+    const flats = scored.filter(t => closeClass(t) === 'flat').length;
     const cum = scored.reduce((a, t) => a + n(t.result_r), 0);
     const { fresh, unmarked, total: openR, note } = openMarks(open, data.asof);
     const notCarded = tested.filter((x) => x.verdict === 'not carded');
@@ -957,7 +967,7 @@
     const stat = (k, v, s, c = '') => `<div class="stat"><div class="k">${k}</div><div class="v ${c}">${v}</div><div class="s">${s}</div></div>`;
     $('#analytics').innerHTML = [
       staleBanner(data),
-      stat('Closed', `${scored.length}`, `${wins} win${wins === 1 ? '' : 's'} · ${missed.length} missed${noRes ? ` · ${noRes} no result, not counted` : ''}`),
+      stat('Closed', `${scored.length}`, `${wins} win${wins === 1 ? '' : 's'}${flats ? ` · ${flats} flat` : ''} · ${missed} missed${voided ? ` · ${voided} void` : ''}${vetoed ? ` · ${vetoed} vetoed` : ''}${noRes ? ` · ${noRes} no result, not counted` : ''}`),
       stat(data.period ? `Realised ${data.period.year}` : 'Realised', fmtR(cum), `sum of closed ${cx ? 'linear ' : ''}trades, 1R each${data.period ? ', carried ones from their 31 Dec mark' : ''}${sizedSum(scored, (t) => t.result_r)}`, cls(cum)),
       // The count is every open trade, as the Open chip below counts them; durable and convexity ones are named in
       // brackets and kept out of the marked R, which is the daily linear book's (his ask, 3 Dec 2026).
@@ -993,9 +1003,10 @@
     closedday: { label: 'Closed today', test: (t) => isFinal(t) && endOf(t) === viewDay() },
     open: { label: 'Open', test: (t) => t.status === 'open' },
     pending: { label: 'Pending', test: (t) => t.status === 'pending' },
-    won: { label: 'Won', test: (t) => isClosed(t) && n(t.result_r) > 0 },
-    lost: { label: 'Lost', test: (t) => isClosed(t) && n(t.result_r) != null && n(t.result_r) <= 0 },
-    missed: { label: 'Missed / void', test: (t) => /missed|void|vetoed/.test(t.status || '') },
+    won: { label: 'Won', test: t => closeClass(t) === 'won' },
+    lost: { label: 'Lost', test: t => closeClass(t) === 'lost' },
+    flat: { label: 'Flat', test: t => closeClass(t) === 'flat' },
+    missed: { label: 'Missed / void / vetoed', test: (t) => /missed|void|vetoed/.test(t.status || '') },
     durable: { label: 'Durable (3-month)', test: (t) => isDurable(t) },
   };
   // Entry and exit dates under the status, so they show on a phone too (his ask 1 Dec 2026).
@@ -1040,9 +1051,10 @@
     $('#tradesBody').innerHTML = `${asofNote}${chips}${trades.length ? '' : '<div class="card empty">No trades in this group.</div>'}<div class="tablewrap" ${trades.length ? '' : 'hidden'}><table class="grid"><thead><tr>
       <th>P</th><th>Trade</th><th>Status</th><th class="hide-sm">Opened</th><th>Entry</th><th>Stop</th><th>Target</th><th class="hide-sm">R:R</th><th class="hide-sm">p / EV</th><th>Mark</th><th>R</th>
       </tr></thead><tbody>${rows}</tbody></table></div>
-      ${state.model === 'gemini' ? '<p class="note">Gemini book (Pxx tactical, Sxx 3-month structural), lifted from the Carbon edition each morning. Open trades: Gemini\'s levels (forwards and NDFs shifted to spot by the card\'s spot ref), R marked hourly with our own prices, not Gemini\'s. Closed P01-P18, S01 and S05: R as Gemini booked them. A trade the book stops listing for three days is closed at our last mark.</p>' : ''}
+      ${state.model === 'gemini' ? '<p class="note">The Gemini book reads Carbon and Pipeline Neon. A pending order waits for the edition reporting its fill. Hourly R uses desk prices. Imported history keeps its original booked R. Forward and NDF levels shift to spot when the card supplies a spot reference. A dropped open card needs a recent mark to record a result. Wins and losses use the sign of the selected period’s R.</p>' : `<p class="note">Daily linear cards use the selected period’s R. A win starts at +0.10R and a loss at −0.10R. Closes inside the band are flat. Durable and convexity filters use the sign of R.</p>`}
       ${all.some((t) => t.tclass === 'macro') ? '<p class="note">Durable (Mnn): the three-month sleeve, carded by the Sunday task from the fundamentals base and loaded each week from its Drive file. Stop and target are judged on daily closes; R is the hourly mark where a Yahoo price exists, else the sleeve\'s own weekly mark. Never in the daily book\'s totals.</p>' : ''}
-      <p class="note">Levels are exactly as carded and never edited except by a logged roll. R on open trades is the latest hourly mark; the book's official exits use daily closes (trade_book_spec), so an intraday touch is flagged, not booked.${anyCx ? ' · convexity: 1R = premium, R = model value' : ''}</p>`;
+      ${state.model !== 'gemini' ? '<p class="note">Daily linear exits use a target touch and a stop on an hourly close. If both occur in the same bar the stop takes precedence. The flags show what the marker observed. The book records the exit.</p>' : ''}
+      ${anyCx ? '<p class="note">For convexity, 1R is the premium. Open R uses the model mark.</p>' : ''}`;
     bindRows(data);
     document.querySelectorAll('#tfilterSeg button').forEach((b) => (b.onclick = () => { state.tfilter = b.dataset.f; store('tfilter', state.tfilter); state.open.clear(); renderEntered(data); }));
   }

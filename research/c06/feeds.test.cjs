@@ -200,3 +200,35 @@ test('Themes shows the sanitized unnumbered section the parser preserved', async
   await render();
   assert.match($('#themesBody').textContent, /Unnumbered example/);
 });
+
+test('daily linear chips and the headline respect the scorecard flat band and cancellation status', async t => {
+  const { sources, $, render } = desk(t, 'trades');
+  const band = +read('docs/weekly_review.md').match(/win is a card closed at \+([\d.]+)R/)[1];
+  const results = [-band, -band / 2, 0, band / 2, band, null];
+  const trades = [...results.map(result_r => ({ status: 'closed-view', result_r })),
+    ...['missed', 'void', 'vetoed'].map(status => ({ status }))].map((x, pid) => ({
+    model: 'fable', pid: 'X' + pid, tclass: 'tactical', ...x,
+  }));
+  sources.dash_trades = () => ({ trades });
+  await render();
+  const chipCount = name => Number($('[data-f="' + name + '"] span').textContent);
+  assert.equal(chipCount('won'), results.filter(x => x >= band).length);
+  assert.equal(chipCount('lost'), results.filter(x => x <= -band).length);
+  assert.equal(chipCount('flat'), results.filter(x => x != null && Math.abs(x) < band).length);
+  const first = $('#analytics .stat').textContent;
+  assert.match(first, /1 win · 3 flat · 1 missed · 1 void · 1 vetoed · 1 no result/);
+  assert.match($('#tradesBody').textContent, /hourly close/);
+  assert.doesNotMatch($('#tradesBody').textContent, /official exits use daily closes/);
+});
+
+test('no flat band is silently imposed on the independent books', async t => {
+  const { sources, $, state, render } = desk(t, 'trades');
+  state.model = 'gemini';
+  sources.dash_trades = () => ({ trades: ['tactical', 'structural'].map((tclass, pid) => ({
+    pid: 'X' + pid, model: state.model, tclass, status: 'closed-view', result_r: 1 / 20,
+  })) });
+  await render();
+  assert.equal($('[data-f=won] span').textContent, '2');
+  assert.match($('#tradesBody').textContent, /Pipeline Neon/);
+  assert.doesNotMatch($('#tradesBody').textContent, /official exits use daily closes/);
+});
