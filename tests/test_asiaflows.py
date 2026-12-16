@@ -144,10 +144,43 @@ def test_hk_vn_parsers_and_usd():
     from asiaflows import build as B, sources as S
     rows, pages = S.parse_em({"result": {"pages": 3, "data": [
         {"TRADE_DATE": "2026-12-15 00:00:00", "NET_DEAL_AMT": 7313.23}, {"TRADE_DATE": "2026-12-14 00:00:00", "NET_DEAL_AMT": None}]}})
-    assert rows == {"2026-12-15": 7313.23} and pages == 3
+    assert rows == {"2026-12-15": 7313.23, "2026-12-14": None} and pages == 3
     fx = {"HKD": {"2026-12-15": 7.8}, "VND": {"2026-12-15": 25000.0}}
     hk = next(s for s in B.SERIES if s["id"] == "hk_southbound")
     vn = next(s for s in B.SERIES if s["id"] == "vn_foreign")
     assert B.to_usd(hk, {"hk": {"2026-12-15": {"south": 7800.0}}}, fx) == [("2026-12-15", 1000.0)]
     assert B.to_usd(vn, {"vn": {"2026-12-15": {"foreign": -2.5e12}}}, fx) == [("2026-12-15", -100.0)]
     assert B.is_session("hk", __import__("datetime").date(2026, 10, 1), set()) is False   # China National Day
+
+
+def test_naver_trend_codes():
+    """KRX investor codes: foreigners 9000+9001, individuals 8000, institutions 1000-7000, 7100 left out."""
+    from asiaflows.sources import parse_naver_trend
+    row = {"bizdate": "20261215", "netAmounts": [
+        {"investorGubun": c, "diffValue": str(int(v * 1e8))} for c, v in
+        (("9000", -28246), ("9001", 213), ("8000", 16974), ("7100", 8133), ("1000", 8412), ("2000", -349),
+         ("3000", -4037), ("3100", -2654), ("4000", 5), ("5000", 176), ("6000", 1372), ("7000", 0))]}
+    got = parse_naver_trend({"content": [row]})["2026-12-15"]
+    assert got == {"foreign": -28033.0, "personal": 16974.0, "institutional": 2925.0}
+
+
+def test_bulk_null_is_gap_not_closure(monkeypatch):
+    """Codex P1 16 Dec: a listed day with a null leg is a missing session; only an unlisted weekday is a closure."""
+    import datetime as dt
+    from asiaflows import build as B
+
+    rows = {"2026-12-10": dict(south=1.0), "2026-12-11": dict(south=1.0), "2026-12-14": dict(south=None),
+            "2026-12-15": dict(south=1.0), "2026-12-16": dict(south=1.0)}               # 9 Dec not listed
+    monkeypatch.setattr(B, "BULK", {"hk": lambda since: rows})
+    monkeypatch.setattr(B, "BULK_START", "2026-12-09")
+    monkeypatch.setattr(B, "FX_SYM", {})
+    for f in ("nsdl_fill",):
+        monkeypatch.setattr(B, f, lambda *a: None)
+    monkeypatch.setattr(B.S, "mof_weekly", lambda: {})
+    monkeypatch.setattr(B, "per_day", lambda *a: 0)
+    raw, closed, *_ = B.fetch_all({}, dt.date(2026, 12, 16))
+    assert closed["hk"] == ["2026-12-09"]
+    spec = next(s for s in B.SERIES if s["id"] == "hk_southbound")
+    fx = {"HKD": {d: 7.8 for d in rows}}
+    al, miss = B.align(spec, B.to_usd(spec, raw, fx), set(closed["hk"]))
+    assert miss == 1 and B.stats(spec, al, fx, None)["sum_short"] is None

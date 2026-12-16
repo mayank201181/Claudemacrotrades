@@ -14,7 +14,7 @@ URLS = [
     "https://www.pse.com.ph/market-report/",
     "https://edge.pse.com.ph/",
     "https://www.twse.com.tw/rwd/en/fund/BFI82U?type=day&dayDate=20261215&response=json",
-    "https://m.stock.naver.com/api/index/KOSPI/trend?bizdate=20261215",
+    "https://stock.naver.com/api/domestic/market/trend/daily?tradeType=NXT&marketType=KOSPI&bizdate=20261216&startIdx=0&pageSize=2",
 ]
 for u in URLS:
     try:

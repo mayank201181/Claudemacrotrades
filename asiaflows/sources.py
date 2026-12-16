@@ -45,16 +45,58 @@ def num(x):
 
 
 # ---------------------------------------------------------------- Korea: Naver investor trend (KRX data)
-def naver_day(market, day):
-    """KOSPI or KOSDAQ net buying by investor on one day, in 100m KRW (억원). None on a non-trading day
-    (Naver answers all zeros)."""
-    r = get(f"https://m.stock.naver.com/api/index/{market}/trend?bizdate={day:%Y%m%d}", timeout=30)
-    j = r.json()
-    v = dict(personal=num(j.get("personalValue")), foreign=num(j.get("foreignValue")),
-             institutional=num(j.get("institutionalValue")))
-    if all(not x for x in v.values()):
-        return None
-    return v
+# Whole history by investor type, KRX and Nextrade (NXT, since 4 Mar 2025) separately, from the API behind
+# stock.naver.com/market/stock/kr/trend/trader. KRX investor codes: 9000 foreigners, 9001 other foreigners,
+# 8000 individuals, 1000-7000 institutions (financial investment, insurance, trusts, private funds, banks, other
+# financial, pensions, state), 7100 other corporations (not in any of the three lines).
+NAVER_TREND = ("https://stock.naver.com/api/domestic/market/trend/daily?tradeType={venue}&marketType={market}"
+               "&bizdate={today}&startIdx={page}&pageSize=200")
+INST_CODES = ("1000", "2000", "3000", "3100", "4000", "5000", "6000", "7000")
+
+
+def parse_naver_trend(doc):
+    """{date: {foreign, personal, institutional}} in 100m KRW from one page."""
+    out = {}
+    for r in doc.get("content") or []:
+        v = {a["investorGubun"]: float(a.get("diffValue") or 0) / 1e8 for a in r.get("netAmounts") or []}
+        d = r["bizdate"]
+        if not v or not any(v.values()):            # a listed day with no numbers: a gap, not a closure
+            out[f"{d[:4]}-{d[4:6]}-{d[6:]}"] = dict(foreign=None, personal=None, institutional=None)
+            continue
+        out[f"{d[:4]}-{d[4:6]}-{d[6:]}"] = dict(
+            foreign=v.get("9000", 0.0) + v.get("9001", 0.0), personal=v.get("8000", 0.0),
+            institutional=sum(v.get(c, 0.0) for c in INST_CODES))
+    return out
+
+
+def naver_bulk(market, since):
+    """KOSPI or KOSDAQ net buying by investor, KRX + NXT summed, 100m KRW, trade dates from since."""
+    today = dt.date.today().strftime("%Y%m%d")
+    out = {}
+    for venue in ("KRX", "NXT"):
+        page = 0
+        while page < 40:
+            got = parse_naver_trend(get(NAVER_TREND.format(venue=venue, market=market, today=today, page=page),
+                                        timeout=60).json())
+            if not got:
+                break
+            for d, v in got.items():
+                if d < since:
+                    continue
+                if venue == "NXT" and d not in out:
+                    continue                               # an NXT day without a KRX day is not a market day
+                o = out.setdefault(d, dict(foreign=0.0, personal=0.0, institutional=0.0, foreign_nxt=0.0))
+                for k in ("foreign", "personal", "institutional"):
+                    o[k] = None if o[k] is None or v[k] is None else round(o[k] + v[k], 2)
+                if venue == "NXT":
+                    o["foreign_nxt"] = round(v["foreign"], 2)
+            if min(got) < since:
+                break
+            page += 1
+            time.sleep(0.3)
+        if venue == "KRX" and not out:
+            raise RuntimeError(f"no Naver KRX rows for {market}")
+    return out
 
 
 # ---------------------------------------------------------------- Taiwan: TWSE BFI82U
@@ -201,9 +243,8 @@ def parse_em(doc):
     res = doc.get("result") or {}
     out = {}
     for r in res.get("data") or []:
-        if r.get("NET_DEAL_AMT") is None:
-            continue
-        out[r["TRADE_DATE"][:10]] = float(r["NET_DEAL_AMT"])
+        v = r.get("NET_DEAL_AMT")
+        out[r["TRADE_DATE"][:10]] = None if v is None else float(v)      # a null is a gap, not a closure
     return out, int(res.get("pages") or 0)
 
 
@@ -223,10 +264,13 @@ def hk_southbound(since):
             time.sleep(0.5)
         legs[leg] = rows
     out = {}
+    # A date with a record in either leg was a trading day; if a leg is absent or null the day is kept with None
+    # (a missing session, so windows over it are withheld), never treated as a closure (Codex P1).
     for d in sorted(set(legs["sse"]) | set(legs["szse"])):
-        if d < since or d not in legs["sse"] or d not in legs["szse"]:
+        if d < since:
             continue
-        out[d] = dict(south=round(legs["sse"][d] + legs["szse"][d], 2), sse=legs["sse"][d], szse=legs["szse"][d])
+        a, b = legs["sse"].get(d), legs["szse"].get(d)
+        out[d] = dict(south=None if a is None or b is None else round(a + b, 2), sse=a, szse=b)
     if not out:
         raise RuntimeError("no Eastmoney southbound rows")
     return out
@@ -240,8 +284,8 @@ def vn_foreign(since):
            "&sort=tradingDate:desc&size=5000")
     out = {}
     for r in get(url, timeout=60).json().get("data") or []:
-        if r.get("netVal") is not None:
-            out[r["tradingDate"][:10]] = dict(foreign=float(r["netVal"]), buy=r.get("buyVal"), sell=r.get("sellVal"))
+        v = r.get("netVal")
+        out[r["tradingDate"][:10]] = dict(foreign=None if v is None else float(v), buy=r.get("buyVal"), sell=r.get("sellVal"))
     if not out:
         raise RuntimeError("no VNDirect foreign rows")
     return out

@@ -8,7 +8,7 @@ Built 16 Dec 2026 on the owner's ask, after the ChatGPT-built SEIBro flows dashb
 
 | Flow | Source | Frequency | Units at source | Reaches from overseas |
 |---|---|---|---|---|
-| Foreigners / retail / institutions in KOSPI, foreigners in KOSDAQ | KRX via Naver (`m.stock.naver.com/api/index/{KOSPI,KOSDAQ}/trend?bizdate=`) | daily, after 15:30 KST | 100m KRW | yes, keyless |
+| Foreigners / retail / institutions in KOSPI, foreigners in KOSDAQ | KRX + Nextrade (NXT, since 4 Mar 2025) via Naver (`stock.naver.com/api/domestic/market/trend/daily?tradeType={KRX,NXT}&marketType=`, 200 days a page, history to ~2005); foreigners = codes 9000+9001, individuals 8000, institutions 1000-7000 (other corporations 7100 excluded) | daily, after 15:30 KST | KRW | yes, keyless; whole history each run (since 2019) |
 | Foreigners on the TWSE (incl. foreign dealers) | TWSE `rwd/en/fund/BFI82U?type=day` | daily | TWD | yes; firewall blocks weekend dates and fast request rates (one request per 4 s) |
 | Hong Kong: mainland buying via Stock Connect southbound (Shanghai + Shenzhen) | Eastmoney `datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_MUTUAL_DEAL_HISTORY` (MUTUAL_TYPE 002, 004), equal to HKEX's own daily statistics (HKEX keeps only ~6 months of `data_tab_daily_YYYYMMDDe.js`) | daily, same evening | HKD mn | yes, keyless; whole history each run (since 2019) |
 | Vietnam: foreigners on HOSE (VNINDEX) | VNDirect `api-finfo.vndirect.com.vn/v4/foreigns?q=code:VNINDEX` (equals CafeF's daily foreign report) | daily | VND | yes, keyless; whole history each run (since 2019) |
@@ -31,7 +31,7 @@ statistics), job `.github/workflows/asiaflows.yml` (four runs a day), branch `as
 the site, `asiaflows_state.json` = raw rows carried between runs, `asiaflows_summary.txt` one line per flow),
 `site/asiaflows.js`, desk health `asiaflows_tab`. Tests `tests/test_asiaflows.py`.
 
-**History:** daily flows from 2 Jan 2024, filled over the first runs (Naver 320 days a run, TWSE 70); MOF weekly since
+**History:** Korea, Hong Kong and Vietnam from 2 Jan 2019, fetched whole every run; Taiwan and India from 2 Jan 2024, Taiwan filled over the first runs (70 days a run); MOF weekly since
 2005. Percentiles rank the rolling sum (20 days / 4 weeks, 60 days / 13 weeks) against every same-length window
 in that history.
 

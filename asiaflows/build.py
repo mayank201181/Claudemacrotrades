@@ -34,22 +34,22 @@ PAUSE = dict(kospi=0.15, kosdaq=0.15, twse=4.0)
 # when it weighs on it (residents buying abroad). src/key pick the raw field; conv converts it to USD mn.
 SERIES = [
     dict(id="kr_foreign_kospi", name="Foreigners in KOSPI", country="Korea", ccy="KRW", src="kospi", key="foreign",
-         freq="daily", fx_sign=1, source="KRX via Naver Pay Securities (investor trend)",
-         url="https://m.stock.naver.com/domestic/index/KOSPI/investor",
+         freq="daily", fx_sign=1, source="KRX + Nextrade via Naver Pay Securities (investor trend)",
+         url="https://stock.naver.com/market/stock/kr/trend/trader",
          why="Foreign net buying of Korean listed stocks: the equity leg of USDKRW. Weekly sums matter more than days; "
              "foreigners often hedge part of it, so the FX effect is smaller than the gross."),
     dict(id="kr_foreign_kosdaq", name="Foreigners in KOSDAQ", country="Korea", ccy="KRW", src="kosdaq", key="foreign",
-         freq="daily", fx_sign=1, source="KRX via Naver Pay Securities (investor trend)",
-         url="https://m.stock.naver.com/domestic/index/KOSDAQ/investor",
+         freq="daily", fx_sign=1, source="KRX + Nextrade via Naver Pay Securities (investor trend)",
+         url="https://stock.naver.com/market/stock/kr/trend/trader",
          why="Smaller-cap, more retail-driven market; foreign flow here is noisier and smaller than KOSPI."),
     dict(id="kr_retail_kospi", name="Korean retail in KOSPI", country="Korea", ccy="KRW", src="kospi", key="personal",
-         freq="daily", fx_sign=0, source="KRX via Naver Pay Securities (investor trend)",
-         url="https://m.stock.naver.com/domestic/index/KOSPI/investor",
+         freq="daily", fx_sign=0, source="KRX + Nextrade via Naver Pay Securities (investor trend)",
+         url="https://stock.naver.com/market/stock/kr/trend/trader",
          why="Domestic individuals: usually the other side of foreign flow. Not an FX flow itself, but heavy retail "
              "selling of local stocks often goes with buying US stocks (the SEIBro line this tab cannot reach)."),
     dict(id="kr_inst_kospi", name="Korean institutions in KOSPI", country="Korea", ccy="KRW", src="kospi",
          key="institutional", freq="daily", fx_sign=0,
-         source="KRX via Naver Pay Securities (investor trend)", url="https://m.stock.naver.com/domestic/index/KOSPI/investor",
+         source="KRX + Nextrade via Naver Pay Securities (investor trend)", url="https://stock.naver.com/market/stock/kr/trend/trader",
          why="Domestic institutions incl. NPS and funds: the rebalancing side; not an FX flow itself."),
     dict(id="tw_foreign", name="Foreigners on the TWSE", country="Taiwan", ccy="TWD", src="twse", key="foreign",
          freq="daily", fx_sign=1, source="TWSE (BFI82U, foreign investors incl. dealers)",
@@ -108,7 +108,8 @@ SERIES = [
 VENUE = dict(kospi=("XKRX", (16, 30)), kosdaq=("XKRX", (16, 30)), twse=("XTAI", (16, 30)), nsdl=("XNSE", (21, 0)),
              hk=(("XHKG", "XSHG"), (17, 30)), vn=("XSTC", (17, 0)))   # southbound trades only when HK and Shanghai are open
 BULK_START = "2019-01-02"             # full-history sources fetched whole every run (Hong Kong, Vietnam)
-BULK = dict(hk=S.hk_southbound, vn=S.vn_foreign)
+BULK = dict(kospi=lambda since: S.naver_bulk("KOSPI", since), kosdaq=lambda since: S.naver_bulk("KOSDAQ", since),
+            hk=S.hk_southbound, vn=S.vn_foreign)
 MOF_READY = (3, (9, 0))               # Thursday 09:00 SGT (08:50 JST + margin) for the week ending the Saturday before
 FX_SYM = dict(KRW="KRW=X", TWD="TWD=X", JPY="JPY=X", INR="INR=X", HKD="HKD=X", VND="VND=X")
 GAPS = [
@@ -251,8 +252,7 @@ def fetch_all(prev, today):
     done = {k: set(v) for k, v in (prev.get("closed_days") or {}).items()}
     nsdl_months = set(prev.get("nsdl_months") or [])
     errors, backlog = {}, {}
-    for name, fn in (("kospi", lambda d: S.naver_day("KOSPI", d)), ("kosdaq", lambda d: S.naver_day("KOSDAQ", d)),
-                     ("twse", S.twse_day)):
+    for name, fn in (("twse", S.twse_day),):
         r, c = raw.setdefault(name, {}), done.setdefault(name, set())
         try:
             backlog[name] = per_day(name, r, c, today, fn)
@@ -266,8 +266,11 @@ def fetch_all(prev, today):
             r.update(got)
             if today == now_sgt().date() and not ready_passed(name, now_sgt()):
                 r.pop(today.isoformat(), None)            # never a partial session (Codex P1)
-            # weekdays inside the fetched range with no row are closed days (holidays, typhoons, Connect closures)
+            # Closure evidence (Codex P1): a weekday the source lists no record for at all, inside the fetched range,
+            # is a closed day (holidays, typhoons, Connect closures). A listed day with a null or partial value is
+            # kept with None and counts as a missing session.
             c = done.setdefault(name, set())
+            c -= set(r)
             last = max(r)
             for d in weekdays(dt.date.fromisoformat(BULK_START), dt.date.fromisoformat(last)):
                 if d.isoformat() not in r:
