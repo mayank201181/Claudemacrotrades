@@ -1,0 +1,19 @@
+country,observation,decision,official_minus_published_bp,url
+Australia,2026-12-03,2026-12-08,0,https://www.rba.gov.au/media-releases/2026/mr-26-33.html
+Brazil,2026-12-10,2026-12-09,0,https://bcb.gov.br/en/monetarypolicy/copomstatements
+Canada,2026-12-08,2026-12-09,25,https://www.bankofcanada.ca/2026/12/opening-statement-2026-12-09/
+Euro area,2026-12-10,2026-10-29,0,https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html
+India,2026-10-19,2026-12-04,50,https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116
+Indonesia,2026-12-09,2026-12-16,25,https://www.bi.go.id/en/publikasi/ruang-media/news-release/Pages/sp_2827126.aspx
+Japan,2026-12-10,2026-10-30,0,https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261030a.pdf
+Malaysia,2026-11-05,2026-11-05,0,https://www.bnm.gov.my/news/monetary-policy-statement-147/
+Mexico,2026-12-10,2026-11-05,0,https://www.banxico.org.mx/publications-and-press/announcements-of-monetary-policy-decisions/%7B2E04D4F1-397A-2B77-F666-252D80D8EC69%7D.pdf
+New Zealand,2026-12-04,2026-12-09,25,https://www.rbnz.govt.nz/news-and-events/news/2026/12/ocr-increased-by-25-basis-points-to-3-percent
+Philippines,2026-12-04,2026-10-22,0,https://www.bsp.gov.ph/SitePages/PriceStability/MonetaryPolicyDecision.aspx
+South Africa,2026-12-09,2026-11-19,0,https://www.resbank.co.za/content/dam/sarb/publications/statements/monetary-policy-statements/2026/november/november-statement.pdf
+South Korea,2026-11-26,2026-11-26,0,https://www.bok.or.kr/eng/bbs/E0000634/view.do?menuNo=400423&nttId=11067086&programType=newsDataEng
+Switzerland,2026-12-10,2026-12-10,0,https://www.snb.ch/en/publications/communication/press-releases-restricted/pre_20261210
+Taiwan,2024-03-22,2026-09-17,0,https://www.cbc.gov.tw/en/cp-448-192883-c5fa1-2.html
+Thailand,2026-12-03,2026-10-28,0,https://www.bot.or.th/en/news-and-media/news/mpc/news-20261028-5FWvBPSf.html
+United Kingdom,2026-12-09,2026-11-05,0,https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/november-2026
+United States,2026-12-10,2026-12-09,0,https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm
