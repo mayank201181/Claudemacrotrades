@@ -121,6 +121,20 @@ for name, sid, touch in CHOKE:
             "draft limits show here first. Small daily counts swing by single ships; read the 28-day line. "
             "'Better = up' here means more traffic, not better for every market."))
 
+# Taipower updates daily through yesterday. Allow the current morning before declaring yesterday missing.
+from .sources import taipower  # noqa: E402
+
+SERIES.append(dict(
+    id="tw_peak", name="Taiwan estimated daily peak power demand", country="TWN",
+    group="Taiwan", kind="daily", fetch=taipower.fetch, unit="MW", better="up", max_lag=2, compact=True,
+    params=dict(holidays={"Lunar New Year": holidays.ASIA["Lunar New Year"]}, pct_start=dt.date(2024, 1, 1)),
+    source="Taiwan Power Company, adapted from open data 24945 + 25850 (OGDL-Taiwan 1.0)",
+    url="https://data.gov.tw/dataset/25850", touches="TWD, TAIEX, semis",
+    why="Estimated system peak in MW from operating reserve divided by the published reserve ratio. "
+        "Useful for factory demand, but temperature, holidays and rounded inputs matter. "
+        "This is an instantaneous peak across users, not chips alone. Lunar New Year adjusted."))
+
+
 SERIES += [
     dict(id="hk_mainland", name="Hong Kong arrivals: Mainland visitors", group="Asia consumer: travel", country="HK",
          kind="daily", fetch=lambda: hkimmd.fetch("Mainland Visitors", "Arrival"), unit="arrivals / day", better="up",
