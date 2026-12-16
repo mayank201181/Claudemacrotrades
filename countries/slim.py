@@ -270,6 +270,24 @@ for r in csv.DictReader((ROOT / 'calendar.csv').open(encoding='utf-8')):
         recent[key] = max(recent.get(key, ''), released.isoformat())
 
 cal = sorted(groups.values(), key=lambda g: (g['d'], g['t'] or '99', g['c']))
+# Decision check (16 Dec 2026, India showed 5.50 after the 4 Dec hike to 6.00): a scheduled policy decision that has
+# passed but is newer than a daily policy line's last observation means the source has not caught up (BIS publishes
+# weekly and can lag weeks). The line keeps its value and is flagged, never shown as current.
+decided = {}
+_now = datetime.fromisoformat(snap['fetch_utc']).astimezone(SGT) if snap.get('fetch_utc') else None
+for r in csv.DictReader((ROOT / 'cb_meetings.csv').open(encoding='utf-8')):
+    if r['event_type'] != 'policy decision' or not r['decision_date']:
+        continue
+    standard = r['country'] == 'United States' and not r['decision_time_local']
+    d, t = when(r['decision_date'], '14:00' if standard else r['decision_time_local'], r['tz'])
+    done = d < today or (d == today and t and _now is not None and _now.strftime('%H:%M') >= t)
+    if done and r['decision_date'] > decided.get(r['country'], ''):
+        decided[r['country']] = r['decision_date']
+for row in rows:
+    if row['i'] in ('policy_rate', 'rates_curve_policy_rate') and 'daily' in (row.get('f') or '').lower() and row.get('d'):
+        last = decided.get(row['c'])
+        if last and last > row['d']:
+            row['pending'] = last
 instant = datetime.fromisoformat(snap['fetch_utc']).astimezone(SGT) if snap.get('fetch_utc') else None
 clock = instant.strftime('%H:%M') if instant and instant.date() == today else ''
 for row in rows:

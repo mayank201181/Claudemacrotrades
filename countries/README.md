@@ -25,3 +25,14 @@ Merged 29 Nov 2026 night (Astra A30, expanded dashboard v2): `source_map.csv` is
 rows, 37 audit columns added) plus our `port_cargo_yoy` rows; where our line passed and Astra's failed from its cloud,
 ours is kept (Korea KOSPI and foreign equity flow). `fetch_all.py` is Astra's v2 with our `derive` hooks and unit
 retention; `--map` picks another map. Lines that repeat others (`rates_curve_*`, `slope_2s10s`) are hidden on the page.
+
+Added 16 Dec 2026 (stale India lines, a friend of the owner): BIS policy rates lag decisions by days to weeks (India
+showed 5.50 after the 4 Dec MPC hike to 6.00; Canada 2.50 after the 9 Dec hike to 2.75). Publisher feeds now splice
+onto BIS: India (RBI home page + MPC resolution, `mod/rbi_live.py`), Canada (Valet V39079), Australia (RBA F1
+FIRMMCRTD), euro area (ECB DFR from 18 Sep 2024) and Brazil (SGS 432); `follow_rate_changes` moves last_rate_change
+with them; a splice ignores mismatches within 3 days of a rate change. India overnight = RBI WACR (call money, the
+operating target) and TREPS from the daily Money Market Operations release (T-1; history `mod/rbi_mmo_history.json`
+from the RBI archive since 2016, each run adds the newer releases). India FX = RBI/FBIL reference rate from the RBI
+archive since 2004 (July 2018 to early 2022 missing there, filled with the ECB cross). New derived line
+`overnight_less_policy` (bp). `slim.py` sets `pending` on a daily policy line when a scheduled decision in
+`cb_meetings.csv` has passed but the source has not printed it; the page shows "decision of ... not in source yet".

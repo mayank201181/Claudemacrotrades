@@ -217,6 +217,9 @@ DERIVED = [
      'Policy rate on the CPI date less core CPI y/y (headline where no core is fetched). Positive = restrictive in real terms. Computed by the desk from the two lines on this page.'),
     ('y2_less_policy', 'markets', 'daily', 'bp, 2y yield less policy rate',
      'What the 2y prices beyond today\'s policy rate: negative = cuts priced, positive = hikes or term premium. Computed by the desk.'),
+    ('overnight_less_policy', 'rates_curve', 'daily', 'bp, overnight rate less policy rate',
+     'Overnight market rate on this page less the policy rate in force that day: above zero = liquidity tight or a hike '
+     'being traded, below = surplus liquidity. Computed by the desk (16 Dec 2026).'),
     ('curve_2s10s', 'markets', 'daily', 'bp, 10y less 2y',
      'Government curve slope: the publisher\'s own matched-date 10y less 2y where it prints one; else computed by the desk from the 2y and 10y lines on this page (same date, or the 2y up to 7 days earlier; a monthly-average 10y against the same month\'s mean 2y, monthly).'),
     ('spread_10y_ust', 'markets', 'daily', 'bp, 10y less US 10y',
@@ -264,6 +267,15 @@ def derive(pts, countries, adjustments, money_pts=None, money_rows=None):
             r = [(d.isoformat(), round(100 * (v - p), 2)) for d, v in y2 if (p := _asof(pol, d, gap)) is not None]
             if r:
                 out[(c, 'y2_less_policy')] = r
+        on = _ser(pts.get((c, 'overnight_fix'), []))
+        if pol and on:
+            owner = c if pts.get((c, 'policy_rate')) else 'Euro area'
+            frequency = (money_rows or {}).get((owner, 'policy_rate'), {}).get('frequency', '').lower()
+            # A policy rate stays in force between decisions; 45 days covers a BIS publication lag (India, Dec 2026).
+            gap = 4000 if frequency in ('on change', 'on mpc decision') else 45
+            r = [(d.isoformat(), round(100 * (v - p), 2)) for d, v in on if (p := _asof(pol, d, gap)) is not None]
+            if r:
+                out[(c, 'overnight_less_policy')] = r
         # A57-018: a publisher's matched-date 2s10s (slope_2s10s, bp) wins; else a monthly 10y (AU: OECD average) is
         # set against the same month's mean 2y and keeps its monthly cadence; else matched dates within 7 days.
         slope = _ser(pts.get((c, 'slope_2s10s'), []))

@@ -153,6 +153,11 @@ def splice(rows, output, pts, cutoff):
         if not new or (feed or {}).get('state') != 'ok':
             base['publisher'] = {**info, 'used': False, 'why': 'publisher feed failed today'}; continue
         hd = dict(hist); bad = [d for d, v in new if d in hd and not _close(v, hd[d], base.get('unit'))]
+        if tgt in ('policy_rate', 'rates_curve_policy_rate'):
+            # Publisher and BIS can date a rate change a day or two apart (ECB: announcement vs effective day,
+            # 17/18 Sep 2024); a mismatch within 3 days of a change in either series is not a disagreement.
+            moves = {date.fromisoformat(d) for s in (hist, new) for (_, a), (d, b) in zip(s, s[1:]) if a != b}
+            bad = [d for d in bad if not any(abs((date.fromisoformat(d) - m).days) <= 3 for m in moves)]
         if bad:
             base['publisher'] = {**info, 'used': False, 'why': f'publisher and aggregator disagree on {bad[-1]}'}; continue
         last = hist[-1][0] if hist else ''
@@ -165,6 +170,21 @@ def splice(rows, output, pts, cutoff):
         base.update(m); base.update(state='ok', source_url=feed.get('source_url'), last_success_utc=feed.get('last_success_utc'),
                     observation_age_days=(date.fromisoformat(cutoff) - date.fromisoformat(m['observation_date'])).days,
                     aggregator_date=last, splice_date=add[0][0], publisher={**info, 'used': True, 'added': len(add)})
+def follow_rate_changes(output, pts, cutoff):
+    """A policy rate spliced from its publisher can be newer than the aggregator's last_rate_change (16 Dec 2026:
+    India's 4 Dec and Canada's 9 Dec moves). Take the change date from the merged series when it is newer."""
+    for code, base in output.items():
+        c, i = code.split('/', 1)
+        if i != 'policy_rate' or not (base.get('publisher') or {}).get('used'):
+            continue
+        series = [(d, v) for d, v in pts.get((c, 'policy_rate')) or [] if isinstance(v, (int, float))]
+        moved = [d for (_, a), (d, b) in zip(series, series[1:]) if abs(a - b) > 1e-9]
+        lr = output.get(c + '/last_rate_change')
+        if not moved or not lr or str(lr.get('value') or '') >= moved[-1]:
+            continue
+        lr.update(value=moved[-1], observation_date=moved[-1], state='ok',
+                  observation_age_days=(date.fromisoformat(cutoff) - date.fromisoformat(moved[-1])).days,
+                  source_url=base.get('source_url'), publisher={'used': True, 'why': 'change date from the publisher policy rate'})
 def read_map(path=None):
     with (path or ROOT/'source_map.csv').open(encoding='utf-8',newline='') as f:
         rows=[r for r in csv.DictReader(f) if r['status']=='PASS']
@@ -335,6 +355,7 @@ def refresh(rows,previous,cutoff,workers,raw,requested_on):
                    last_attempt_utc=meta['fetch_utc'],evidence_sha256=meta.get('sha256'),http=meta['http'],source_url=(finals.get(k) or resolved.get(k) or spec(r))[1])
         output[code]=out
     splice(rows,output,pts,cutoff)
+    follow_rate_changes(output,pts,cutoff)
     for key, previous_row in pending.items():
         code = '/'.join(key)
         current = output[code]

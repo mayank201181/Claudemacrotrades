@@ -43,6 +43,8 @@
   let openBlocks = new Set();
   try { openBlocks = new Set(JSON.parse(localStorage.getItem('md.cty.open') || '[]')); } catch (_) {}
   const LABEL = {
+    overnight_fix: 'Overnight rate', overnight_treps: 'Overnight secured (TREPS)', overnight_less_policy: 'Overnight less policy rate',
+    fx_fix: 'Official FX fix', interbank_3m: 'Interbank 3m (monthly avg)',
     fast_tracker: 'Weekly activity tracker', port_cargo_yoy: 'Port cargo volume, 4 wk y/y', nowcast: 'Official nowcast', nyfed_nowcast: 'NY Fed nowcast', jobless_claims: 'Initial jobless claims',
     fed_wei: 'Weekly economic index', advance_monthly_gdp: 'Advance monthly GDP', early_exports_10d: 'Exports, first 10 days',
     early_exports_20d: 'Exports, first 20 days', real_gdp_qoq: 'Real GDP q/q', real_gdp_yoy: 'Real GDP y/y', industrial_production: 'Industrial production',
@@ -219,10 +221,10 @@
     const cp = compo(r.v);
     if (cp != null) return `<div class="cty-row cty-txt${kept ? ' kept' : ''}" data-k="${esc(r.c + '|' + r.i)}"><div>${name}${sessionBadge(r, esc)}</div>
       <div class="v txt">${esc(cp)}<span class="u">${esc(r.u)} · ${esc(ddate(r.d))}</span></div></div>`;
-    return `<div class="cty-row${kept ? ' kept' : ''}${stale || sessionWarning(r) ? ' stale' : ''}" data-k="${esc(r.c + '|' + r.i)}">
+    return `<div class="cty-row${kept ? ' kept' : ''}${stale || r.pending || sessionWarning(r) ? ' stale' : ''}" data-k="${esc(r.c + '|' + r.i)}">
       <div>${name}${sessionBadge(r, esc)}</div>
       <div class="v">${esc(fmt(r.v))}<span class="u">${esc(r.u)}</span></div>
-      <div class="d">${esc(ddate(r.d))}${kept ? ' · kept' : ''}${r.lag ? `<span class="lagtag" title="Check the scheduled release against the source">newer period scheduled: ${esc(r.lag)}</span>` : ''}</div>
+      <div class="d">${esc(ddate(r.d))}${kept ? ' · kept' : ''}${r.pending ? `<span class="lagtag" title="A scheduled decision has passed; the source has not printed it yet">decision of ${esc(ddate(r.pending))} not in source yet</span>` : ''}${r.lag ? `<span class="lagtag" title="Check the scheduled release against the source">newer period scheduled: ${esc(r.lag)}</span>` : ''}</div>
       <div class="chg ${r.dir === 'up' ? 'pos' : r.dir === 'down' ? 'neg' : ''}">${esc(chg)}</div>
       <div class="pc">${pc}</div></div>`;
   }
