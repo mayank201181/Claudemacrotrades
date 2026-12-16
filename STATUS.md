@@ -2038,7 +2038,8 @@ a compliance view). Details in `docs/history.md`.
     16,448 tests; day-0 sensitivities descriptive; compact copies in project files codex/c03/ feed the shared Takeaways
     bundle (sections 3h-3j). Daily scans are Dnn: D01 15 Dec (PR #512), project files codex/daily/latest.json.
     Findings log: project files codex/findings_log.md. Draft PRs #479, #489, #508, #512, #565 kept as records, not merged.
-    D02 16 Dec (PR #565, 8 topics, about 1 point of weekly limit): AUD Dec-Jan seasonal (11/15) not reproduced (6/15);
+    D02 16 Dec (PR #565, 8 topics, about 1 point of weekly limit): AUD seasonal mismatch was a prompt label error (scanner
+    20-session window re-checked 9-10/15, fragile);
     several series came from third-party GitHub mirrors because FRED returned 503 and ECOS/KRX/ChinaBond/RBI/BPS are
     outside the Codex allowlist (open: widen the allowlist). C03 upcoming refresh needs pip exchange_calendars.
 
