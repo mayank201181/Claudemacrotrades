@@ -108,6 +108,56 @@ def test_weo_public_reference_year_matches_edition(tmp_path):
     assert 'WEO target year unverified' in view(doc, 'Australia')
 
 
+def test_trade_breakdown_shows_display_units_age_and_matching_rank_only():
+    products = [dict(product=f'P{n}',hs6=str(400000+n),usd_thousands=n*1000000) for n in (5,3,4,2,1)]
+    base = dict(c='Mexico', i='exports_top5_products', b='trade_detail', st='ok',
+                d=(DAY-timedelta(days=501)).isoformat(), f='annual', age=501,
+                v=json.dumps(products), u='ranked names, USD and shares')
+    other = dict(base, b='energy_commodities', i='main_commodity_export',
+                 v=json.dumps(products[1]), u='HS6 name/code and USD thousands')
+    doc = dict(rows=[base,other], cal=[], as_of=DAY.isoformat(), ok=2, total=2)
+    html = view(doc,'Mexico')
+    assert 'P3 3.0 bn' in html and 'USD bn · #3 of 5 HS6 exports' in html
+    assert 'USD thousands' not in html and html.count('observation 501d old') == 2
+    for bad in [dict(base, d=DAY.isoformat()),dict(base, c='Canada'),dict(base,v='['),
+                dict(base,v=json.dumps(products[:-1]+[products[0]])),
+                dict(base,v=json.dumps([dict(p,usd_thousands=p['usd_thousands']+1) for p in products]))]:
+        doc['rows'][0] = bad
+        assert 'export rank unverified' in view(doc, 'Mexico')
+
+
+def test_trade_breakdown_age_is_distinct_from_retention_and_missing_is_not_zero():
+    row = dict(c='China', i='imports_top5_partners_monthly', b='trade_detail', st='retained',
+               d=(DAY-timedelta(days=75)).isoformat(), f='monthly', age=75,
+               v=json.dumps([dict(partner='A', share_pct=2)]), u='ranked partners and USD')
+    customs = dict(row, i='china_customs_by_partner_preliminary', u='JSON object, USD millions',
+                   v=json.dumps(dict(A=dict(exports_usd_million=1000),B=dict(imports_usd_million=0))))
+    doc = dict(rows=[row,customs],cal=[],as_of=DAY.isoformat(),ok=0,total=2)
+    html = view(doc,'China')
+    assert 'Share of imports' in html and 'A 2.0%' in html
+    assert 'kept' in html and '75d old' not in html and 'USD millions' not in html
+    assert 'A exp 1.0 / imp — bn' in html and 'B exp — / imp 0.0 bn' in html
+    row.update(age=76,st='ok',d=(DAY-timedelta(days=76)).isoformat())
+    assert view(doc,'China').count('observation 76d old') == 1
+
+
+@pytest.mark.skipif(not os.getenv('C06_CACHE'), reason='requires pinned trade observations')
+def test_public_trade_breakdown_and_india_control():
+    doc = json.loads((Path(os.environ['C06_CACHE'])/'countries/countries.json').read_bytes())
+    for c in ('Australia','France','Philippines','United States','India'):
+        item = next(r for r in doc['rows'] if r['c']==c and r['i']=='main_commodity_export')
+        html = view(doc,c)
+        if c=='India':
+            assert item['u'] in html and 'of 5 HS6 exports' not in html
+            continue
+        items = next(r for r in doc['rows'] if r['c']==c and r['i']=='exports_top5_products')
+        x = json.loads(item['v'])
+        assert item['d']==items['d']
+        rank = json.loads(items['v']).index(x)+1
+        assert f'USD bn · #{rank} of 5 HS6 exports' in html
+        assert f"observation {item['age']}d old" in html and 'USD thousands' not in html
+
+
 def test_composition_label_follows_source_not_country_name():
     row = dict(c='Euro area', i='hours_worked', b='labour', st='ok', d=DAY.isoformat(),
                f='quarterly', v=1, u='% y/y', note='reporting geography EA.')

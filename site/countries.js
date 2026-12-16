@@ -89,6 +89,7 @@
   const weoTarget = (r) => hasTarget(r) ? 'WEO ' + r.weo_year : 'WEO target year unverified';
   const rowLabel = (r) => {
     if (weo(r)) return lbl(r.i.replace(/_(this|next)_year$/, '')) + ' · ' + weoTarget(r);
+    if (r.i === 'main_commodity_export' && r.c !== 'India') return 'Commodity in top five exports';
     return r.i === 'core_cpi_mom' ? (/^quarter/i.test(r.f) ? 'Core CPI q/q' : 'Core CPI m/m') : lbl(r.i);
   };
   let data = null, loading = null, gen = 0, win = '10';
@@ -193,7 +194,31 @@
     };
     if (Array.isArray(j)) return j.slice(0, 5).map(one).join(' · ');
     if (j.product || j.partner || j.name) return one(j);
-    return Object.entries(j).slice(0, 5).map(([k, o]) => `${short(k)} ${o && o.exports_usd_million != null ? `exp ${(o.exports_usd_million / 1e3).toFixed(1)} / imp ${((o.imports_usd_million || 0) / 1e3).toFixed(1)} bn` : ''}`).join(' · ');
+    const amount = (x) => Number.isFinite(x) ? (x / 1e3).toFixed(1) : '—';
+    return Object.entries(j).slice(0, 5).map(([k, o]) =>
+      `${short(k)} exp ${amount(o?.exports_usd_million)} / imp ${amount(o?.imports_usd_million)} bn`).join(' · ');
+  }
+  // Source units describe the JSON. Show the scale and denominator used by compo().
+  function compositionUnit(r, text) {
+    if (r.c === 'India') return r.u;
+    if (r.i === 'main_commodity_export') {
+      const other = data.rows.find(x => x.c === r.c && x.i === 'exports_top5_products' && x.d && x.d === r.d);
+      const unavailable = 'USD bn · export rank unverified';
+      if (!other || other.st === 'unavailable') return unavailable;
+      try {
+        const list = JSON.parse(other.v), item = JSON.parse(r.v);
+        if (!item.hs6 || !Array.isArray(list) || list.length !== 5 || new Set(list.map(x => x.hs6)).size !== 5 ||
+            !list.every(x => x.hs6 && Number.isFinite(x.usd_thousands)) ||
+            !list.some(x => x.hs6 === item.hs6 && x.usd_thousands === item.usd_thousands)) return unavailable;
+        const rank = 1 + list.filter(x => x.usd_thousands > item.usd_thousands).length;
+        return `USD bn · #${rank} of 5 HS6 exports`;
+      } catch (_) { return unavailable; }
+    }
+    if (r.i === 'china_customs_by_partner_preliminary') return 'USD bn · first five listed';
+    if (text.endsWith('%') && /^(ex|im)ports_top5_partners/.test(r.i)) {
+      return r.i.startsWith('exports') ? 'Share of exports' : 'Share of imports';
+    }
+    return text.endsWith(' bn') ? 'USD bn' : r.u;
   }
   const ddate = (d) => (d ? new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: '2-digit', timeZone: 'UTC' }) : '—');
   // A line is old for its frequency when it is well past its next expected print.
@@ -271,8 +296,11 @@
     const name = (withCountry ? `${esc(CODE[r.c] || r.c)} · ${esc(r.c)}` : esc(rowLabel(r)))
       + (basis ? `<div class="muted small">${basis}</div>` : '');
     const cp = compo(r.v);
-    if (cp != null) return `<div class="cty-row cty-txt${kept ? ' kept' : ''}" data-k="${esc(r.c + '|' + r.i)}"><div>${name}${sessionBadge(r, esc)}</div>
-      <div class="v txt">${esc(cp)}<span class="u">${esc(r.u)} · ${esc(ddate(r.d))}</span></div></div>`;
+    if (cp != null) {
+      const age = stale && r.c !== 'India' ? `<span class="lagtag">observation ${esc(String(r.age))}d old</span>` : '';
+      return `<div class="cty-row cty-txt${kept ? ' kept' : ''}" data-k="${esc(r.c + '|' + r.i)}"><div>${name}${sessionBadge(r, esc)}${age}</div>
+      <div class="v txt">${esc(cp)}<span class="u">${esc(compositionUnit(r, cp))} · ${esc(ddate(r.d))}</span></div></div>`;
+    }
     return `<div class="cty-row${kept ? ' kept' : ''}${stale || r.pending || sessionWarning(r) ? ' stale' : ''}" data-k="${esc(r.c + '|' + r.i)}">
       <div>${name}${sessionBadge(r, esc)}</div>
       <div class="v">${esc(fmt(r.v))}<span class="u">${esc(r.u)}</span></div>
