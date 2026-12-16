@@ -106,6 +106,20 @@ for flow, isos in (("export", EXPORTS), ("import", IMPORTS)):
             why=PW_WHY.format(flow=flow + "s", n=NAMES[iso], lny=" Lunar New Year and Golden Week windows are compared "
                               "with the same days around last year's holiday." if lunar else adjustment)))
 
+from .sources import destatis  # noqa: E402
+
+# Thursdays: prior Saturday is five days old, then up to twelve before the next release.
+SERIES.append(dict(
+    id="de_truck", name="Germany truck toll mileage", country="DEU", group="Germany: industry",
+    kind="daily", fetch=destatis.fetch, unit="index (2021 = 100, calendar and seasonally adjusted)",
+    better="up", max_lag=12, compact=True, touches="EUR, Bund 2y, DAX",
+    params=dict(holidays=holidays.PLAIN, pct_start=dt.date(2010, 1, 1)),
+    source="Destatis, Deutsche Bundesbank and BALM (42191-b01, KSB)", url=destatis.REPORT + ".html",
+    why="Mileage of trucks with at least four axles on German motorways can flag a turn in industrial output. "
+        "Destatis updates daily readings on Thursdays. Germany's calendar effects are already adjusted. "
+        "Cross-border traffic, rerouting and revisions to the experimental adjustment can distort the read."))
+
+
 CHOKE = (
     ("Strait of Hormuz", "hormuz", "Brent/Dubai spreads, tanker rates, JPY/KRW/INR (oil importers), Gulf risk"),
     ("Bab el-Mandeb Strait", "bab", "Red Sea security, Europe-Asia freight, Brent"),

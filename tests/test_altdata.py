@@ -86,6 +86,39 @@ def test_ordinal_and_read_never_bare_level():
     assert "YoY" in txt and "holiday-adjusted" in txt
 
 
+def test_destatis_daily_mileage():
+    import io
+    from zipfile import ZipFile
+    import pytest
+    from altdata.sources import destatis
+
+    # Synthetic fragment of 42191-b01. D is raw and F is centred. Only E is valid.
+    table = """<worksheet><sheetData>
+    <row r="1"><c r="A1" t="s"><v>0</v></c></row><row r="2"/><row r="3"/>
+    <row r="4"><c r="A4" t="s"><v>1</v></c><c r="E4" t="s"><v>2</v></c></row>
+    <row r="5"><c r="A5"><v>39448</v></c><c r="D5"><v>7</v></c>
+    <c r="E5"><v>88.1</v></c><c r="F5"><v>99.2</v></c></row>
+    <row r="6"><c r="A6"><v>39449</v></c><c r="E6"><v>95.4</v></c></row>
+    <row r="7"><c r="A7" t="s"><v>3</v></c></row></sheetData></worksheet>"""
+
+    def book(fragment):
+        b = io.BytesIO()
+        with ZipFile(b, "w") as z:
+            z.writestr("xl/workbook.xml", '<workbook xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
+                       '<sheets><sheet name="42191-b01" r:id="id4"/></sheets></workbook>')
+            z.writestr("xl/_rels/workbook.xml.rels", '<Relationships><Relationship Id="id4" Target="worksheets/s.xml"/></Relationships>')
+            z.writestr("xl/sharedStrings.xml", "<sst><si>Lkw-Maut-Fahrleistungsindex (2021=100)</si><si>Datum</si>"
+                       "<si>Kalender- und saisonbereinigt (KSB)</si><si>Ende der Tabelle.</si></sst>")
+            z.writestr("xl/worksheets/s.xml", fragment)
+        return b.getvalue()
+
+    assert destatis.parse(book(table)).to_dict() == {D(2008, 1, 1): 88.1, D(2008, 1, 2): 95.4}
+    for old, bad in [("39449", "39448"), ("39449", "39450"), ("95.4", "nan"), ("88.1", "0"),
+                     ('"E4" t="s"><v>2', '"E4" t="s"><v>1')]:
+        with pytest.raises(ValueError):
+            destatis.parse(book(table.replace(old, bad)))
+
+
 def _load(path, name):
     spec = importlib.util.spec_from_file_location(name, os.path.join(ROOT, path))
     mod = importlib.util.module_from_spec(spec)
