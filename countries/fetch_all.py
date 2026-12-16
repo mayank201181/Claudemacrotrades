@@ -180,7 +180,7 @@ def splice(rows, output, pts, cutoff):
         base.update(m); base.update(state='ok', source_url=feed.get('source_url'), last_success_utc=feed.get('last_success_utc'),
                     observation_age_days=(date.fromisoformat(cutoff) - date.fromisoformat(m['observation_date'])).days,
                     aggregator_date=last, splice_date=add[0][0], publisher={**info, 'used': True, 'added': len(add)})
-        if r['module'] == 'official_rates':
+        if r['module'] == 'official_rates' or (c != 'India' and tgt in ('policy_rate','rates_curve_policy_rate')):
             base['source_agency'] = r['agency']
             base['publisher']['feed_sha256'] = feed.get('evidence_sha256')
 def follow_rate_changes(output, pts, cutoff):

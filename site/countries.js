@@ -31,7 +31,7 @@
   const rank = (i) => (LAST.has(i) ? 1e4 : ORDER.includes(i) ? ORDER.indexOf(i) : 5e3);
   // The five-line read at the top of each country (29 Nov 2026 review): first line found in each list wins.
   const GLANCE = [['Growth', ['real_gdp_yoy']], ['Inflation', ['core_cpi_3m_ann', 'core_cpi_yoy', 'cpi_yoy']], ['Real policy rate', ['real_policy_rate']],
-    ['Priced path', ['y2_less_policy']], ['Jobs', ['unemployment']], ['External', ['current_account_gdp']], ['Fiscal', ['budget_balance_gdp']],
+    ['2y less policy', ['y2_less_policy']], ['Jobs', ['unemployment']], ['External', ['current_account_gdp']], ['Fiscal', ['budget_balance_gdp']],
     ['Real FX (REER)', ['reer_monthly']]];
   // The eight core blocks are open; the A30 detail blocks (29 Nov 2026) start closed and remember being opened.
   const BLOCKS = [['growth_fast', 'Growth, fast'], ['growth_slow', 'Growth'], ['inflation', 'Inflation'], ['policy', 'Policy'], ['credit', 'Credit and housing'],

@@ -228,7 +228,7 @@ DERIVED = [
     ('real_policy_rate', 'policy', 'monthly', 'pp, policy rate less core CPI y/y',
      'Policy rate on the CPI date less core CPI y/y (headline where no core is fetched). Positive = restrictive in real terms. Computed by the desk from the two lines on this page.'),
     ('y2_less_policy', 'markets', 'daily', 'bp, 2y yield less policy rate',
-     'What the 2y prices beyond today\'s policy rate: negative = cuts priced, positive = hikes or term premium. Computed by the desk.'),
+     'The 2y yield less the policy rate on the observation date. Both signs can reflect term, credit and liquidity premia as well as rate expectations.'),
     ('overnight_less_policy', 'rates_curve', 'daily', 'bp, overnight rate less policy rate',
      'Overnight market rate on this page less the policy rate in force that day: above zero = liquidity tight or a hike '
      'being traded, below = surplus liquidity. Computed by the desk (16 Dec 2026).'),

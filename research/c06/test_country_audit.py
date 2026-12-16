@@ -160,6 +160,8 @@ def test_pinned_overdue_policy_and_glance(tmp_path):
     glance = html.split('cty-glance')[1].split('cty-block')[0]
     assert 'Historical · verify' in html
     assert 'kept' in glance and 'newer period scheduled' in glance
+    us = view(doc, 'United States', now=raw['fetch_utc'])
+    assert '2y less policy' in us and 'Priced path' not in us
 
 
 def test_treasury_curve_identity_and_completed_close():
@@ -312,6 +314,7 @@ def test_brazil_policy_date_does_not_cross_midnight_with_singapore(monkeypatch):
     after = build('2026-12-17T03:00:00+00:00', {})
     assert after['series']['Brazil/policy_rate']['observation_date'] == '2026-12-17'
     assert after['series']['Brazil/last_rate_change']['value'] == '2026-12-17'
+    assert after['series']['Brazil/last_rate_change']['source_agency'] == 'Banco Central do Brasil'
     before = build('2026-12-16T17:47:30+00:00', after)
     for i in ('policy_rate', 'rates_curve_policy_rate'):
         assert before['series']['Brazil/' + i]['observation_date'] == '2026-12-16'
