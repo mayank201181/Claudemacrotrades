@@ -15,6 +15,8 @@ export interface Feed {
 export function feedFamily(subject: string): Family | null {
   // The Gemini Takeaways editions are kept whole like a feed; the Fable and Opus ones are parsed as digests (parse.ts).
   if (/^MACRO TAKEAWAYS/i.test(subject)) return /^MACRO TAKEAWAYS \[(Gemini|Pipeline)/i.test(subject) ? 'takeaways' : null;
+  // The intraday top lists (16 Dec 2026, his ask): Pre-London 13:00 and Pre-New York 19:00 SGT, Themes > Intraday button.
+  if (/^MACRO TOP LIST \[PRE-(LONDON|NEW YORK)/i.test(subject)) return 'takeaways';
   if (/YouTube Digest/i.test(subject)) return 'youtube';
   if (/Podcast Digest/i.test(subject)) return 'podcast';
   if (/GROK FULL CONSOLIDATED|GROK CROWDING CHECK/i.test(subject)) return 'grok';
@@ -28,6 +30,8 @@ export function feedSource(subject: string): string {
     if (/\[Neon\]/i.test(subject)) return 'neon';
     if (/\[Carbon\]/i.test(subject)) return 'carbon';
   }
+  if (/^MACRO TOP LIST \[PRE-LONDON/i.test(subject)) return 'prelondon';
+  if (/^MACRO TOP LIST \[PRE-NEW YORK/i.test(subject)) return 'preny';
   if (/GROK CROWDING CHECK/i.test(subject)) return 'crowding'; // Grok Bot weekly routine (docs/grok_crowding_routine.md)
   if (/Grok Bot/i.test(subject)) return 'grokbot'; // console built by Grok Bot instead of ChatGPT (docs/grok_console_routine.md)
   if (/\[Fable[^\]]*\]/i.test(subject)) return 'fable';
