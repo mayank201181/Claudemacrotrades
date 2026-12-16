@@ -167,6 +167,11 @@ def load_previous(path):
 def per_day(name, raw, done, today, fetch):
     """Fill raw[date] for weekdays START..today: the last REFRESH_DAYS weekdays every run, then the newest missing
     days first, up to CAP[name] requests. done holds dates already known to be non-trading days."""
+    # Codex P1 (16 Dec): today's session is read only after its publication cutoff. Before it, Naver/TWSE can hold
+    # intraday partial flows, which must not enter completed-day figures; a partial row carried by mistake is dropped.
+    if today == now_sgt().date() and not ready_passed(name, now_sgt()):
+        raw.pop(today.isoformat(), None)
+        today -= dt.timedelta(days=1)
     days = list(weekdays(START, today))
     recent = days[-REFRESH_DAYS:]
     missing = [d for d in reversed(days[:-REFRESH_DAYS]) if d.isoformat() not in raw and d.isoformat() not in done]

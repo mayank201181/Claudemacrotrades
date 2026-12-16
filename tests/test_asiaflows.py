@@ -109,3 +109,19 @@ def test_fx_uses_completed_ny_close_only():
     assert fx["2026-12-15"] == 1335.0                           # the 16:00-17:00 NY bar close
     assert "2026-12-16" not in fx                               # live quote never used
     assert fx["2026-12-14"] == 1310.0                           # before the hourly history: next-day open proxy
+
+
+def test_today_skipped_before_cutoff(monkeypatch):
+    """Codex P1 16 Dec: an intraday partial session is never stored before the venue's publication cutoff."""
+    import datetime as dt
+    from asiaflows import build as B
+
+    morning = dt.datetime(2026, 12, 16, 9, 50, tzinfo=B.SGT)
+    monkeypatch.setattr(B, "now_sgt", lambda: morning)
+    monkeypatch.setattr(B, "START", dt.date(2026, 12, 14))
+    monkeypatch.setattr(B.time, "sleep", lambda s: None)
+    seen = []
+    raw = {"2026-12-16": {"foreign": 9.0}}
+    B.per_day("kospi", raw, set(), morning.date(), lambda d: seen.append(d) or {"foreign": 1.0})
+    assert dt.date(2026, 12, 16) not in seen and "2026-12-16" not in raw
+    assert raw["2026-12-15"] == {"foreign": 1.0}
