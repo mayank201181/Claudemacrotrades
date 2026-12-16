@@ -1,6 +1,6 @@
 # C06 · Whole-dashboard audit
 
-**146 findings across 22 navigation tabs and four related views, 37 high and 0 critical.** The ten fix drafts address 140 findings through corrections or visible safeguards. [#599](https://github.com/mayank201181/Claudemacrotrades/pull/599) independently addressed 2 more. 4 remain outside a fix. The largest risks were cross-card contamination, mixed observation dates and threshold arithmetic. The separate [#601](https://github.com/mayank201181/Claudemacrotrades/pull/601) adds the only small upgrade. The other 37 are proposals.
+**147 findings across 22 navigation tabs and four related views, 38 high and 0 critical.** The ten fix drafts address 141 findings through corrections or visible safeguards. [#599](https://github.com/mayank201181/Claudemacrotrades/pull/599) independently addressed 2 more. 4 remain outside a fix. The largest risks were cross-card contamination, mixed observation dates and threshold arithmetic. The separate [#601](https://github.com/mayank201181/Claudemacrotrades/pull/601) adds the only small upgrade. The other 37 are proposals.
 
 **Review basis.** 16 December 2026, UTC. Code at [`6ca027b`](https://github.com/mayank201181/Claudemacrotrades/tree/6ca027bde8cb4d2ed9a12dcd4545f297efb6fb85). Countries also tested after [#599](https://github.com/mayank201181/Claudemacrotrades/pull/599) at `9a73870`. Alt data compatibility checked after [#611](https://github.com/mayank201181/Claudemacrotrades/pull/611) at `5acdcf8`. Verified brief SHA-256 `5d2eb24959c30ac902f27f79539d80f107818f1eb03522c2bb121836fe89b5b2`. Seed `20261216`. Public data only. Private History and the authenticated tabs were assessed from code, checked-in examples and controlled fixtures. A reproduced failure establishes the code path. It cannot establish how often private records took it.
 
@@ -15,14 +15,14 @@ An issue counts once in its owning group. C/H/M/L refer to issue severity. Upgra
 | [G1](#group-1) | Technicals and Trend | 0 | 4 | 8 | 1 | 2 | 1 | 0 | [#602](https://github.com/mayank201181/Claudemacrotrades/pull/602) | [Checks](challenge/g1g6/README.md) |
 | [G2](#group-2) | Seasonality | 0 | 2 | 10 | 0 | 3 | 1 | 0 | [#600](https://github.com/mayank201181/Claudemacrotrades/pull/600) | [Checks](challenge/g2g5/README.md) |
 | [G3](#group-3) | Analogs | 0 | 1 | 4 | 2 | 2 | 1 | 0 | [#607](https://github.com/mayank201181/Claudemacrotrades/pull/607) | [Checks](challenge/g3g7/README.md) |
-| [G4](#group-4) | Countries | 0 | 6 | 23 | 0 | 3 | 1 | 0 | [#609](https://github.com/mayank201181/Claudemacrotrades/pull/609) | [Checks](challenge/g4/README.md) |
+| [G4](#group-4) | Countries | 0 | 7 | 23 | 0 | 3 | 1 | 0 | [#609](https://github.com/mayank201181/Claudemacrotrades/pull/609) | [Checks](challenge/g4/README.md) |
 | [G5](#group-5) | Hybrid and Vol | 0 | 4 | 9 | 1 | 2 | 2 | 0 | [#605](https://github.com/mayank201181/Claudemacrotrades/pull/605) | [Checks](challenge/g2g5/README.md) |
 | [G6](#group-6) | Drivers, Laggards, Flows | 0 | 3 | 10 | 2 | 4 | 0 | 0 | [#603](https://github.com/mayank201181/Claudemacrotrades/pull/603) | [Checks](challenge/g1g6/README.md) |
 | [G7](#group-7) | CFTC and Positioning | 0 | 5 | 9 | 2 | 3 | 1 | 0 | [#608](https://github.com/mayank201181/Claudemacrotrades/pull/608) | [Checks](challenge/g3g7/README.md) |
 | [G8](#group-8) | Alt data and Asia flows | 0 | 2 | 10 | 2 | 3 | 1 | 0 | [#610](https://github.com/mayank201181/Claudemacrotrades/pull/610) | [Checks](challenge/g8/README.md) |
 | [G9](#group-9) | History, YTD, Health | 0 | 6 | 8 | 0 | 2 | 1 | 0 | [#606](https://github.com/mayank201181/Claudemacrotrades/pull/606) | [Checks](challenge/g9g10/README.md) |
 | [G10](#group-10) | Feeds and reviews | 0 | 4 | 8 | 0 | 4 | 1 | 0 | [#604](https://github.com/mayank201181/Claudemacrotrades/pull/604) | [Checks](challenge/g9g10/README.md) |
-| **All** | **Unique IDs** | 0 | 37 | 99 | 10 | 28 | 10 | 0 | [#601](https://github.com/mayank201181/Claudemacrotrades/pull/601) digest | |
+| **All** | **Unique IDs** | 0 | 38 | 99 | 10 | 28 | 10 | 0 | [#601](https://github.com/mayank201181/Claudemacrotrades/pull/601) digest | |
 
 **Per tab.** A shared issue appears on every affected tab below. Use the group table to count unique IDs. Laggards and Flows sit within Drivers, YTD within Trades, and Health across the navigation bar. The [tab counts](counts.csv) include all four.
 
@@ -32,7 +32,7 @@ An issue counts once in its owning group. C/H/M/L refer to issue severity. Upgra
 | Trend | 0 | 3 | 6 | 0 | 0 | 0 | 0 |
 | Seasonality | 0 | 2 | 10 | 0 | 3 | 1 | 0 |
 | Analogs | 0 | 1 | 4 | 2 | 2 | 1 | 0 |
-| Countries | 0 | 6 | 23 | 0 | 3 | 1 | 0 |
+| Countries | 0 | 7 | 23 | 0 | 3 | 1 | 0 |
 | Hybrid | 0 | 1 | 5 | 0 | 1 | 1 | 0 |
 | Vol | 0 | 3 | 4 | 1 | 1 | 1 | 0 |
 | Laggards | 0 | 2 | 2 | 1 | 1 | 0 | 0 |
@@ -61,7 +61,7 @@ An issue counts once in its owning group. C/H/M/L refer to issue severity. Upgra
 2. **G10-01** Seven incomplete synthetic cards took the next instrument’s levels. The revised parser kept every readable successor and borrowed none.
 3. **G10-02** Four of five terminal-state fixtures became false fills. Explicit MISSED and VOID now leave the fill empty.
 4. **G5-14** At fixed strikes, 105 of 396 Treasury counts disagreed with tick arithmetic, including 31 joint counts. All reconciled after the change.
-5. **G5-01** Strict terminal breaches included exact Treasury moves. Six counts and 17 ranks changed across the two curves.
+5. **G4-34** The IMF selector forced October back to April. The October tables differ on 52 of 62 retained rows. India remains report only.
 6. **G4-02** Indonesia and New Zealand showed policy observations 25 bp below announced decisions. The draft flags affected comparisons pending effective fixings.
 7. **G4-03** Six US yield rows missed the latest available Treasury session. Eleven spreads carried an older US leg without saying so.
 8. **G2-01** Changing only the units altered selection in 536 of 2,560 seasonal replay settings. All 7,040 tested published moves themselves agreed.
@@ -106,7 +106,7 @@ The [register](consistency.csv) records 706 matches, 14 policy values matching d
 - **G8-13 · medium · M** NSDL initializes subtotals to zero. A malformed equity subtotal followed by a valid total survives as a zero observation. A missing report also bypasses calendar alignment. Review the equity and debt layouts on accessible dated NSDL releases, distinguishing optional categories, true zeros and missing reports. Only then introduce subtotal presence and coverage checks by reporting date. India-specific code left unchanged. This is separate from the Countries policy, call and reference exclusions.
 - **G8-14 · low · S** STATUS item 92 and docs/altdata.md promise a market tag on every line. Two EIA and ten Indeed rows have empty tags. STATUS overstates export coverage by one. Correct the coverage wording and agree neutral market tags for the 12 rows before changing digest content. Retain all existing definitions and avoid adding a fictitious economy.
 - **Partial safeguards.** Drafts flag stale policy inputs, quarantine demonstrably mixed Positioning history and stop future raw Asia FX publication. They cannot reconstruct an unavailable fixing, guarantee one observation per week in the private producer or remove past vendor data from Git history.
-- **Source limits.** Revisions, blocked releases, raw DTCC prints, private History, live ingestion and upstream stored records remain outside verified coverage. No production change, workflow execution, data repair, migration or deployment is included.
+- **Source limits.** The October Fiscal Monitor selector is corrected outside India. The direct PDF request remains unverified after an access failure. Revisions, blocked releases, raw DTCC prints, private History, live ingestion and upstream stored records remain outside verified coverage. No production change, workflow execution, data repair, migration or deployment is included.
 
 ---
 
@@ -173,13 +173,14 @@ The [register](consistency.csv) records 706 matches, 14 policy values matching d
 - **Coverage.** [All 2,766 displayed rows](g4/ledger.csv) across 20 economies plus DE, FR, IT and ES were classified. The 66 hidden duplicates are recorded separately. Of 637 source matches, 353 are publisher checks and 284 intermediary checks. Nine feeds were newer. [Seven additional notices](g4/notices.csv) distinguish published periods from interchangeable figures. **1,742 mapped rows remain source_blocked**, including 1,692 outside approved direct hosts. [Separate publications](g4/secondary.csv) corroborate 403 of those rows at the pinned dates, including [21 World Bank indicators](challenge/wdi/README.md) and [107 trade rows](challenge/wits/README.md). See [alternatives](g4/blocked.csv). All 2,165 public chart endpoints, 1,562 three-month changes and 7,636 percentile checks reconciled. The [supplemental pass](challenge/public_legs/README.md) added 38 recomputations, including 15 using the dashboard’s broad-money series and a separate GDP input. Of 343 desk calculations, 224 now recompute, two match published slopes, 50 pass internal identities only and 67 lack inputs. All 88 altered-target controls failed as expected.
 - **Trade rankings.** WITS’ latest public text still gives 2023. In 23 non-India breakdowns the numbers were converted to billions alongside a label in millions or thousands. The draft corrects the units, shows the age of 142 older breakdowns and locates each of 18 commodities among its economy’s five leading exports. Synthetic China customs gaps now leave a dash and preserve genuine zeros.
 - **Revisions.** [SARB’s release](challenge/releases/README.md) agrees with the latest API ratio but differs on four earlier quarters. The three-month change differs by 0.1508 pp, above rounding. Both bases are now labelled. The separate chart guard preserves 1,882 public histories and blocks all simulated same-date value mismatches beyond display precision. September Japanese wages agree with the final reading after a −0.2 pp revision.
+- **Fiscal Monitor.** The code forced October back to April. [Tables A23 and A24](challenge/imf/structural.csv) change 52 of 62 retained entries, including 49 of 59 outside India. The draft selects the October appendix, identifies month-end as an edition convention and preserves the prior link through outages. HTTP 403 is a separate obstacle.
 - **IMF targets.** [Print tables](challenge/imf/README.md) confirm 214 distinct values to release precision. The [January replay](challenge/weo_red/README.md) shows the old target year in all 150 non-India forecast notes after a complete roll. The draft keeps each selected year with its value, including after partial refreshes.
 - **US releases.** [Agency tables](challenge/us/README.md) confirm 25 rows with a blocked intermediary. October inventories caught up between builds. October permits differ from the preliminary release by 0.1411 pp, but the subsequent revision is unverified.
 - **Euro area.** In [Q3 hours](challenge/euro/composition.csv) the changing EA series grew 2.1787 pp faster than fixed EA21. Employment and GDP use the latter. The draft identifies coverage on screen. Membership alone cannot explain the entire difference. [Supplementary checks](challenge/euro/README.md) match 34 latest observations, including 21 ECB republications of Eurostat data. Five earlier budget comparisons differ by 0.1 pp.
 - **US securities.** [Treasury’s All Countries](g4/tic.json) excludes international and regional organisations. The Flows study uses Grand Total. Eleven of twelve July–October comparisons differ beyond release rounding. The draft corrects the US label and 69 non-India notes without changing selectors. Three inherited references on India are untouched.
 - **Challenges.** All 20 BIS NEER observations and BoE database SONIA matched their latest feeds despite session warnings. Three ECB stress rows caught up between builds. Three UK lending rows matched the survey annex after the release left RSS. The [independent replay](challenge/g4/edge_after.json) also checks rejected tails, January overlap, local day changes and the India exclusion.
 
-**Ranked next.** First, pair decisions with effective fixings and prior changes. Second, distinguish first releases from revisions. Third, add same-vintage fiscal and rate comparisons where a valid history is missing. Fourth, separate transport failures from verified release currency. All four are M. The small implementation already dates eligible prior changes on 27 non-India public levels. [Reproduction and limits](g4/README.md) cover the 61 targeted checks, outstanding Japanese wage vintage and unresolved South African and New Zealand quarterly files.
+**Ranked next.** First, pair decisions with effective fixings and prior changes. Second, distinguish first releases from revisions. Third, add same-vintage fiscal and rate comparisons where a valid history is missing. Fourth, separate transport failures from verified release currency. All four are M. The small implementation already dates eligible prior changes on 27 non-India public levels. [Reproduction and limits](g4/README.md) cover the 63 targeted checks, outstanding Japanese wage vintage and unresolved South African and New Zealand quarterly files.
 
 ---
 

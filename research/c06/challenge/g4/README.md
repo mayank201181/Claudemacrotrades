@@ -1,6 +1,6 @@
 # G4 independent challenge
 
-**All 33 entries survive with the limits below.** Review code spans #599 (`9a73870`), the first fixes (`290f26f`), the revised fixes (`5027254`), EA notes (`9c1f82a`), TIC coverage (`1509e53`), WEO labels (`549c216`), trade breakdowns (`4f7f2a8`) and revision checks (`3939674`). The public builds are `c105724`, `88fc7de` and `5bac41e`. The last two include #599. The checks on the draft use local code against frozen public inputs or synthetic outages. Primary notices and decision extracts were reviewed from the existing evidence. Blocked publishers were not contacted.
+**All 34 entries survive with the limits below.** Review code spans #599 (`9a73870`), the first fixes (`290f26f`), the revised fixes (`5027254`), EA notes (`9c1f82a`), TIC coverage (`1509e53`), WEO labels (`549c216`), trade breakdowns (`4f7f2a8`), revision checks (`3939674`) and fiscal edition routing (`1abb25c`). The public builds are `c105724`, `88fc7de` and `5bac41e`. The last two include #599. The checks on the draft use local code against frozen public inputs or synthetic outages. Primary notices and decision extracts were reviewed from the existing evidence. Blocked publishers were not contacted.
 
 | ID | Conclusion |
 |---|---|
@@ -37,6 +37,7 @@
 | G4-31 | Synthetic failure only. All 29 current entries have an import. Dropping one while preserving an explicit zero and a separate import-only row confirms the display defect and correction. |
 | G4-32 | [Quarterly revisions](../releases/checks.json) changed the three-month comparison beyond rounding even though the last ratio agreed. Other countries and alternative sources have no SARB label. |
 | G4-33 | [All 1,882 public chart controls](../releases/render.json) pass. The draft rejects the same-date mismatches across both compact rounding scales, including a successful retry in the synthetic tests. |
+| G4-34 | The [October appendix](../imf/README.md) was published despite chapter-only briefing language. Independent extraction agreed on 52 revisions, including all three India values. Automatic reversion to April persists even if access recovers on the original code. Tests distinguish catalogue failure, PDF failure and a successful refresh. |
 
 ## Reproduction
 
@@ -46,7 +47,7 @@ Use the [G4 public caches](../../g4/README.md), the audit checkout and a sibling
 export C06_CACHE="$PWD/../data" C06_G4_CACHE="$PWD/../c06-g4-cache"
 p=research/c06/challenge/g4
 python -B "$p/edge.py" ../g4 290f26f | cmp - "$p/edge_before.json"
-python -B "$p/edge.py" ../g4 3939674 | cmp - "$p/edge_after.json"
-python -B "$p/receipts.py" ../g4 3939674 | cmp - "$p/receipts.json"
-node "$p/views.mjs" ../g4 3939674 | cmp - "$p/views.json"
+python -B "$p/edge.py" ../g4 1abb25c | cmp - "$p/edge_after.json"
+python -B "$p/receipts.py" ../g4 1abb25c | cmp - "$p/receipts.json"
+node "$p/views.mjs" ../g4 1abb25c | cmp - "$p/views.json"
 ```

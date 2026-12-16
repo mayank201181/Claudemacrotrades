@@ -38,7 +38,7 @@ PRIORITIES = {
     "G10-01": "Seven incomplete synthetic cards took the next instrument’s levels. The revised parser kept every readable successor and borrowed none.",
     "G10-02": "Four of five terminal-state fixtures became false fills. Explicit MISSED and VOID now leave the fill empty.",
     "G5-14": "At fixed strikes, 105 of 396 Treasury counts disagreed with tick arithmetic, including 31 joint counts. All reconciled after the change.",
-    "G5-01": "Strict terminal breaches included exact Treasury moves. Six counts and 17 ranks changed across the two curves.",
+    "G4-34": "The IMF selector forced October back to April. The October tables differ on 52 of 62 retained rows. India remains report only.",
     "G4-02": "Indonesia and New Zealand showed policy observations 25 bp below announced decisions. The draft flags affected comparisons pending effective fixings.",
     "G4-03": "Six US yield rows missed the latest available Treasury session. Eleven spreads carried an older US leg without saying so.",
     "G2-01": "Changing only the units altered selection in 536 of 2,560 seasonal replay settings. All 7,040 tested published moves themselves agreed.",
@@ -254,7 +254,8 @@ def document(rows, groups, tabs):
     out += [
         "- **Partial safeguards.** Drafts flag stale policy inputs, quarantine demonstrably mixed Positioning history and stop future raw Asia FX publication. "
         "They cannot reconstruct an unavailable fixing, guarantee one observation per week in the private producer or remove past vendor data from Git history.",
-        "- **Source limits.** Revisions, blocked releases, raw DTCC prints, private History, live ingestion and upstream stored records remain outside verified coverage. "
+        "- **Source limits.** The October Fiscal Monitor selector is corrected outside India. The direct PDF request remains unverified after an access failure. "
+        "Revisions, blocked releases, raw DTCC prints, private History, live ingestion and upstream stored records remain outside verified coverage. "
         "No production change, workflow execution, data repair, migration or deployment is included.",
         "",
         "---",

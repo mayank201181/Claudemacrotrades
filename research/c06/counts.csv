@@ -3,7 +3,7 @@ G1,Technicals,0,4,3,1,2,1,0
 G1,Trend,0,3,6,0,0,0,0
 G2,Seasonality,0,2,10,0,3,1,0
 G3,Analogs,0,1,4,2,2,1,0
-G4,Countries,0,6,23,0,3,1,0
+G4,Countries,0,7,23,0,3,1,0
 G5,Hybrid,0,1,5,0,1,1,0
 G5,Vol,0,3,4,1,1,1,0
 G6,Laggards,0,2,2,1,1,0,0

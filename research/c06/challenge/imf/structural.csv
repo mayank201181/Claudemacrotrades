@@ -1,0 +1,63 @@
+country,indicator,table,observation,selector_before,selector_after,comparison,status
+United States,gross_financing_need_gdp,A23,2026-04-15,april,october,same_at_print_precision,retained
+United States,government_debt_average_maturity,A23,2026-04-15,april,october,same_at_print_precision,retained
+United Kingdom,gross_financing_need_gdp,A23,2026-04-15,april,october,differs,retained
+United Kingdom,government_debt_average_maturity,A23,2026-04-15,april,october,differs,retained
+United Kingdom,nonresident_government_debt_share,A23,2026-04-15,april,october,differs,retained
+Japan,gross_financing_need_gdp,A23,2026-04-15,april,october,differs,retained
+Japan,government_debt_average_maturity,A23,2026-04-15,april,october,differs,retained
+Japan,nonresident_government_debt_share,A23,2026-04-15,april,october,differs,retained
+Canada,gross_financing_need_gdp,A23,2026-04-15,april,october,differs,retained
+Canada,government_debt_average_maturity,A23,2026-04-15,april,october,same_at_print_precision,retained
+Canada,nonresident_government_debt_share,A23,2026-04-15,april,october,differs,retained
+Australia,gross_financing_need_gdp,A23,2026-04-15,april,october,differs,retained
+Australia,government_debt_average_maturity,A23,2026-04-15,april,october,same_at_print_precision,retained
+Australia,nonresident_government_debt_share,A23,2026-04-15,april,october,differs,retained
+New Zealand,gross_financing_need_gdp,A23,2026-04-15,april,october,differs,retained
+New Zealand,government_debt_average_maturity,A23,2026-04-15,april,october,differs,retained
+New Zealand,nonresident_government_debt_share,A23,2026-04-15,april,october,differs,retained
+Switzerland,gross_financing_need_gdp,A23,2026-04-15,april,october,differs,retained
+Switzerland,government_debt_average_maturity,A23,2026-04-15,april,october,differs,retained
+Switzerland,nonresident_government_debt_share,A23,2026-04-15,april,october,differs,retained
+China,government_debt_average_maturity,A24,2026-04-15,april,october,differs,retained
+China,nonresident_government_debt_share,A24,2026-04-15,april,october,differs,retained
+South Korea,gross_financing_need_gdp,A23,2026-04-15,april,october,differs,retained
+South Korea,government_debt_average_maturity,A23,2026-04-15,april,october,differs,retained
+South Korea,nonresident_government_debt_share,A23,2026-04-15,april,october,differs,retained
+India,gross_financing_need_gdp,A24,2026-04-15,april,april,differs,retained
+India,government_debt_average_maturity,A24,2026-04-15,april,april,differs,retained
+India,nonresident_government_debt_share,A24,2026-04-15,april,april,differs,retained
+Indonesia,gross_financing_need_gdp,A24,2026-04-15,april,october,differs,retained
+Indonesia,government_debt_average_maturity,A24,2026-04-15,april,october,differs,retained
+Indonesia,nonresident_government_debt_share,A24,2026-04-15,april,october,differs,retained
+Philippines,gross_financing_need_gdp,A24,2026-04-15,april,october,differs,retained
+Philippines,government_debt_average_maturity,A24,2026-04-15,april,october,differs,retained
+Philippines,nonresident_government_debt_share,A24,2026-04-15,april,october,differs,retained
+Malaysia,government_debt_average_maturity,A24,2026-04-15,april,october,differs,retained
+Malaysia,nonresident_government_debt_share,A24,2026-04-15,april,october,differs,retained
+Singapore,gross_financing_need_gdp,A23,2026-04-15,april,october,differs,retained
+Singapore,government_debt_average_maturity,A23,2026-04-15,april,october,differs,retained
+Singapore,nonresident_government_debt_share,A23,2026-04-15,april,october,same_at_print_precision,retained
+Thailand,government_debt_average_maturity,A24,2026-04-15,april,october,same_at_print_precision,retained
+Thailand,nonresident_government_debt_share,A24,2026-04-15,april,october,differs,retained
+Brazil,gross_financing_need_gdp,A24,2026-04-15,april,october,differs,retained
+Brazil,government_debt_average_maturity,A24,2026-04-15,april,october,differs,retained
+Brazil,nonresident_government_debt_share,A24,2026-04-15,april,october,differs,retained
+Mexico,gross_financing_need_gdp,A24,2026-04-15,april,october,differs,retained
+Mexico,government_debt_average_maturity,A24,2026-04-15,april,october,differs,retained
+Mexico,nonresident_government_debt_share,A24,2026-04-15,april,october,differs,retained
+South Africa,gross_financing_need_gdp,A24,2026-04-15,april,october,differs,retained
+South Africa,government_debt_average_maturity,A24,2026-04-15,april,october,differs,retained
+South Africa,nonresident_government_debt_share,A24,2026-04-15,april,october,differs,retained
+Germany,gross_financing_need_gdp,A23,2026-04-15,april,october,differs,retained
+Germany,government_debt_average_maturity,A23,2026-04-15,april,october,same_at_print_precision,retained
+Germany,nonresident_government_debt_share,A23,2026-04-15,april,october,differs,retained
+France,gross_financing_need_gdp,A23,2026-04-15,april,october,differs,retained
+France,government_debt_average_maturity,A23,2026-04-15,april,october,differs,retained
+France,nonresident_government_debt_share,A23,2026-04-15,april,october,differs,retained
+Italy,gross_financing_need_gdp,A23,2026-04-15,april,october,differs,retained
+Italy,government_debt_average_maturity,A23,2026-04-15,april,october,same_at_print_precision,retained
+Italy,nonresident_government_debt_share,A23,2026-04-15,april,october,same_at_print_precision,retained
+Spain,gross_financing_need_gdp,A23,2026-04-15,april,october,differs,retained
+Spain,government_debt_average_maturity,A23,2026-04-15,april,october,same_at_print_precision,retained
+Spain,nonresident_government_debt_share,A23,2026-04-15,april,october,differs,retained
