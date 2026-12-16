@@ -420,6 +420,53 @@ def test_glance_and_calendar_distinguish_growth_from_gdp_share():
     assert 'Core CPI q/q 1.00 % q/q' in calendar and '1.00 % y/y' in calendar and '1.00 % GDP' in calendar
 
 
+def test_sarb_series_basis_requires_matching_publisher():
+    row = dict(c='South Africa',i='current_account_gdp',ag='South African Reserve Bank',b='external',
+               st='ok',v=1,chg=1,f='quarterly',u='% of GDP',d=DAY.isoformat(),
+               src='https://custom.resbank.co.za/series')
+    doc = dict(rows=[row],cal=[],as_of=DAY.isoformat(),ok=1,total=1)
+    html = view(doc, row['c'])
+    assert html.count('SARB API · history can differ from release tables') == 2
+    for alt in (dict(row,ag='Other'),dict(row,src=''),dict(row,c='Canada'),dict(row,i='current_account')):
+        doc['rows']=[alt]
+        assert 'SARB API' not in view(doc,alt['c'])
+
+
+@pytest.mark.skipif(not os.getenv('C06_CACHE'), reason='requires the public South Africa sources')
+def test_public_sarb_amount_and_ratio_have_different_vintages():
+    doc = json.loads((Path(os.environ['C06_CACHE'])/'countries/countries.json').read_bytes())
+    lines = {r['i']:r for r in doc['rows'] if r['c']=='South Africa'}
+    amount,ratio = lines['current_account'],lines['current_account_gdp']
+    assert amount['d'] < ratio['d'] and amount['e']=='HTTP 404'
+    html = view(doc,'South Africa')
+    assert 'SARB release workbook' in html and 'SARB API' in html
+
+
+def test_history_same_date_two_rounding_scales_and_retry():
+    code = """
+const fs=require('fs'),vm=require('vm');
+const day='2026-06-30', points=[1.00004,1.00007,10.005,10.006,null,-9.99999];
+let n=0;
+const env = {window:{},fetch:async()=>{
+  const x=points[n++];
+  return {ok:true,json:async()=>({a:{p:[['2026-03-31',1],[day,x]]}})};
+}};
+vm.createContext(env);
+vm.runInContext(fs.readFileSync('site/countries.js','utf8').replace('{ render };','{ render, histPanel };'),env);
+(async()=>{
+  const output = [];
+  for (const [c,v] of [['A',1],['B',1],['B',10],['C',10],['D',0],['E',-10]]) {
+    const box={querySelectorAll:()=>[],querySelector:()=>({})};
+    await env.window.MacroDeskCountries.histPanel(box,{c,i:'a',d:day,v,u:'test'},String);
+    output.push(box.innerHTML.includes('Download CSV')?'ok':box.innerHTML.includes('values differ')?'mismatch':'other');
+  }
+  console.log(JSON.stringify([n,...output]));
+})();
+"""
+    result = subprocess.run(['node','-e',code],cwd=ROOT,text=True,capture_output=True,check=True)
+    assert json.loads(result.stdout)==[6,'ok','mismatch','ok','mismatch','mismatch','ok']
+
+
 def test_history_and_csv_use_full_row_definition():
     code = """
 const fs = require('fs'), vm = require('vm');

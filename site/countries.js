@@ -237,6 +237,14 @@
     const n = r.lag_sessions + dates.filter((d) => d > (r.benchmark_date || r.d) && d < todaySgt()).length;
     return n ? `stale by ${n} trading day${n === 1 ? '' : 's'}` : '';
   }
+  function sarbBasis(r) {
+    if (r.c !== 'South Africa' || r.ag !== 'South African Reserve Bank') return '';
+    if (r.i === 'current_account_gdp' && r.src?.startsWith('https://custom.resbank.co.za/'))
+      return 'SARB API · history can differ from release tables';
+    if (r.i === 'current_account' && r.src?.startsWith('https://www.resbank.co.za/') && /\.xlsx$/i.test(r.src))
+      return 'SARB release workbook';
+    return '';
+  }
   const warningText = (r) => {
     const label = { spread_10y_bund: 'Bund', spread_10y_ust: 'UST', curve_2s10s: '2y' }[r.i];
     const base = r.benchmark_date && label ? `${label} ${ddate(r.benchmark_date)}` : '';
@@ -246,7 +254,7 @@
       : r.st === 'unavailable' && !r.session ? 'unavailable' : '';
     const decision = r.pending ? `decision of ${ddate(r.pending)} not in source yet` : r.policy_check ? `Historical · verify ${ddate(r.policy_check)} decision` : '';
     const scheduled = r.lag ? `newer period scheduled: ${r.lag}` : '';
-    return [decision, state, base, sessionWarning(r), scheduled].filter(Boolean).join(' · ');
+    return [decision, state, base, sessionWarning(r), scheduled, sarbBasis(r)].filter(Boolean).join(' · ');
   };
   const sessionBadge = (r, esc) => {
     const warning = warningText(r);
@@ -341,10 +349,16 @@
     if (/GDP/i.test(u)) return '% GDP'; if (/%|labour force/i.test(u)) return '%';
     return u.slice(0, 18);
   };
+  const sourceLink = (r, esc) => {
+    if (!r.src) return '';
+    if (sarbBasis(r) && r.i === 'current_account' && r.st === 'retained' && r.e === 'HTTP 404')
+      return '<br>Latest workbook request returned 404. The balance refers to an earlier release.';
+    return `<br><a href="${esc(r.src)}" target="_blank" rel="noopener">source</a>`;
+  };
   const moreHtml = (r, esc) => `<div class="cty-more">${esc(r.ag)} · ${esc(r.c !== 'India' && r.sj && r.i === 'policy_rate' ? 'daily effective rate, earlier history via BIS' : r.f)}${r.st === 'retained' ? ' · last fetch failed, value kept from the last good run' : ''}
     ${r.c === 'Euro area' && r.i === 'policy_rate' ? '<br>Current instrument is the ECB deposit facility. Earlier BIS policy history also covers other instruments.' : ''}
     ${areaBasis(r).includes('changing') ? '<br>A year-on-year change can span a change in membership. Check coverage before comparing with fixed EA21 series.' : ''}
-    ${r.note ? `<br>${esc(sourceNote(r))}` : ''}${r.src ? `<br><a href="${esc(r.src)}" target="_blank" rel="noopener">source</a>` : ''}
+    ${r.note ? `<br>${esc(sourceNote(r))}` : ''}${sourceLink(r, esc)}
     ${typeof r.v === 'number' ? '<div class="hist"><span class="muted">Loading history…</span></div>' : ''}</div>`;
   function sourceNote(r) {
     if (weo(r) && !hasTarget(r)) return 'WEO target year unverified. Date is the WEO publication date.';
@@ -378,11 +392,12 @@
       <polyline points="${pts}" fill="none" stroke="var(--accent)" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>`;
   }
   async function histPanel(box, r, esc) {
-    let h;
+    let h, privateSeries;
     try {
       const country = slug(r.c);
       const receipt = data?.privateHistory?.[country];
-      h = receipt?.keys.includes(r.i)
+      privateSeries = receipt?.keys.includes(r.i);
+      h = privateSeries
         ? await window.MacroDeskChartData.loadCountry(country, r.i, receipt.sha)
         : (await loadHist(r.c))[r.i];
     } catch (e) { box.innerHTML = `<span class="muted">History not available yet (${esc(String(e.message || e))}).</span>`; return; }
@@ -391,6 +406,17 @@
       delete histCache[r.c];
       box.innerHTML = '<span class="muted">History and row dates differ. Reopen to retry.</span>';
       return;
+    }
+    // A separate refresh can revise the same date. Allow slim.py's two
+    // compact precisions and only test public numeric endpoints.
+    if (r.c !== 'India' && Number.isFinite(r.v) && !privateSeries) {
+      const tail = h.p[h.p.length - 1][1];
+      const tolerance = (Math.abs(tail) < 10 ? 0.00005 : 0.005) + Number.EPSILON * Math.max(1, Math.abs(tail));
+      if (!Number.isFinite(tail) || Math.abs(tail - r.v) > tolerance) {
+        delete histCache[r.c];
+        box.innerHTML = '<span class="muted">History and row values differ. Reopen to retry.</span>';
+        return;
+      }
     }
     const unit = r.u || h.u || '';
     const draw = () => {
