@@ -295,9 +295,11 @@
         const [, , id, r, lead, n, freq] = cell;
         const shade = r > 0 ? '25,147,136' : '222,132,59';
         const k = lead > 0 ? '+' + lead : String(lead);
+        // Fewer than 24 pairs: the best of seven shifts reaches |r| 0.5 by chance often, so the cell is dimmed.
+        const thin = n < 24;
         const label = byId[id].name + ' vs ' + columns[key] + ' · r ' + r.toFixed(3) + ' · lead ' + k +
-          ' months · ' + n + (freq === 'Q' ? ' quarters' : ' months');
-        return `<td class="num" style="background:rgba(${shade},${0.06 + 0.43 * Math.abs(r)})">
+          ' months · ' + n + (freq === 'Q' ? ' quarters' : ' months') + (thin ? ' · under 24 pairs, likely noise' : '');
+        return `<td class="num${thin ? ' muted' : ''}" style="background:rgba(${shade},${thin ? 0.04 : 0.06 + 0.43 * Math.abs(r)})">
           <button type="button" class="ghost small" data-heat="${esc(label)}" title="${esc(label)}"
             aria-label="${esc(label)}" style="color:inherit;white-space:nowrap;border:0;padding:3px">${r.toFixed(2)} · ${k}m</button></td>`;
       };
@@ -310,7 +312,7 @@
       <p class="small">Each cell shows the strongest absolute correlation across series and shifts from −3 to +3 months.
         Teal is positive, orange negative. A positive month count means the activity period came first.
         Publication can come later. Full periods, YoY or point changes, at least 12 pairs, pandemic and affected annual bases excluded.
-        Selecting the best fit exaggerates its strength. Latest vintages include revisions.</p>
+        Selecting the best fit exaggerates its strength; cells with under 24 pairs are greyed out as likely noise. Latest vintages include revisions.</p>
       <p class="small"><b>Forecast check.</b> Korea’s first 20 days of imports cut squared error by 38% against AR(1) and 39% against the last print across 33 months from 2024.
         First-20-day exports lost to the last print. No market alert cleared both placebos and the 5% multiple-testing gate. Descriptive only.</p>
       <div role="status" class="small" id="altCell" style="padding:6px 0">Select a cell for the series and sample size. A dash means no eligible comparison.</div>
