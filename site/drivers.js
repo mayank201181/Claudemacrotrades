@@ -11,7 +11,7 @@
   // Laggard scan (14 Dec 2026): own file on the same branch, built by drivers_live/laggard.py; optional.
   const LAG_URL = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/drivers-data/laggards.json';
   const GROUPS = [['all', 'All'], ['usd', 'Dollar'], ['g10', 'G10'], ['asia', 'Asia'], ['other', 'Gold & equities']];
-  let gen = 0, cache = null, openKey = null, lagCache = null, stopLagClock;
+  let gen = 0, cache = null, openKey = null, lagCache = null, stopLagClock, stopReportClock;
   const LAG_TTL = 30 * 3600000, DAY = 86400000;
 
   const ok = (x) => typeof x === 'number' && Number.isFinite(x);
@@ -77,8 +77,7 @@
     const cf = D.cftc || {};
     for (const [k, nm] of [['lev', 'leveraged funds'], ['am', 'asset managers']]) {
       const c = cf[k]; if (!c) continue;
-      const report = window.MacroDeskCftc?.freshness?.(c.as_of, new Date(Date.now()));
-      const late = report?.exp && report.exp > c.as_of ? ` <b class="ti-lag">${esc(report.state)} · expected ${esc(report.exp)}</b>` : '';
+      const late = ` <b class="ti-lag" data-dv-cot="${k}"></b>`;
       L.push(`<b>CFTC net USD</b>, ${nm}: ${s(c.usd_bn, 1)}bn <span class="muted small">(${esc(c.as_of)}, 7 G10 futures)</span>${late} · 1w ${s(c.chg_1w, 1)} · 4w ${s(c.chg_4w, 1)}bn · ${ord(c.pct_3y)} of 3y ${spark(c.spark, 70, 18)}`);
     }
     return `<div class="card dv-box" style="margin-bottom:12px">
@@ -200,6 +199,43 @@
     check();
   }
 
+  // This edition can stay open through a COT release. Update just the two
+  // report badges and the COT part of the headline, leaving other drivers intact.
+  function mountReportClock(box, dollar, active) {
+    stopReportClock?.();
+    const cf = dollar?.cftc || {}, tag = dollar?.regime?.tag || '—';
+    const bits = tag.split('; '), isCot = bit => bit.startsWith('CFTC ');
+    if (!box?.isConnected || (!cf.lev && !cf.am && !bits.some(isCot))) return;
+    let timer;
+    function stop() {
+      window.clearTimeout(timer);
+      document.removeEventListener('visibilitychange', check);
+      if (stopReportClock === stop) stopReportClock = null;
+    }
+    function check() {
+      if (!box.isConnected || !active()) return stop();
+      const now = Date.now();
+      const warning = k => {
+        const day = cf[k]?.as_of;
+        const f = window.MacroDeskCftc?.freshness?.(day, new Date(now));
+        if (!day || !f?.exp || f.state === 'unverified' || day > f.exp) return 'report date unverified';
+        return day < f.exp ? f.state + ' · expected ' + f.exp : '';
+      };
+      for (const node of box.querySelectorAll('[data-dv-cot]')) {
+        const label = warning(node.dataset.dvCot);
+        if (node.textContent !== label) node.textContent = label;
+      }
+      const lev = warning('lev'), headline = box.querySelector('.dv-tag');
+      const value = lev ? bits.map(bit => isCot(bit) ? 'CFTC signal withheld · ' + lev : bit).join('; ') : tag;
+      if (headline.textContent !== value) headline.textContent = value;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(check, 60000 - now % 60000);
+    }
+    stopReportClock = stop;
+    document.addEventListener('visibilitychange', check);
+    check();
+  }
+
   function draw(el, d, deps) {
     const { esc, store } = deps;
     const grp = store('drivers.group') || 'all';
@@ -237,6 +273,7 @@
       </ul></details>`;
     el.querySelectorAll('tr.click[data-k]').forEach((tr) => (tr.onclick = () => { openKey = openKey === tr.dataset.k ? null : tr.dataset.k; draw(el, d, deps); }));
     el.querySelectorAll('.dv-chips button').forEach((b) => (b.onclick = () => { store('drivers.group', b.dataset.g); draw(el, d, deps); }));
+    mountReportClock(el.querySelector('.dv-box'), d.dollar, deps.active);
     mountLaggards(el.querySelector('#dvLaggards'), lagCache, deps);
     window.MacroDeskFlows?.mount(el.querySelector('#dvFlows'), deps);
     el.querySelector('#dvRefresh').onclick = () => { cache = null; window.MacroDeskFlows?.reset(); render(el, deps); };
@@ -244,6 +281,7 @@
 
   function render(el, deps) {
     const { esc, active } = deps;
+    stopReportClock?.();
     stopLagClock?.();
     injectStyle();
     const my = ++gen, live = () => gen === my && active();

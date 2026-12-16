@@ -33,6 +33,39 @@ async function render(laggards, drivers = {targets: []}, flows, clock) {
   return el;
 }
 
+test('COT expiry removes the stale headline bit on the minute and after resume', async () => {
+  const release = now + 10.5 * hour;
+  for (const resumed of [false,true]) {
+    const clock = {at:release-1};
+    const tag='test A; CFTC USD test; test B';
+    const dollar = {regime:{tag}, cftc:{lev:{as_of:date(8)},am:{as_of:date(8)}}};
+    const el = await render(null, {targets:[],dollar}, undefined,clock);
+    const w = el.ownerDocument.defaultView, title = el.querySelector('.dv-tag');
+    const flows = el.querySelector('#dvFlows');
+    assert.equal(title.textContent,tag);
+    assert.equal(clock.timer.ms,1);
+    clock.at = release;
+    if (resumed) w.document.dispatchEvent(new w.Event('visibilitychange'));
+    else clock.timer.fn();
+    assert.equal(title.textContent,'test A; CFTC signal withheld · late · expected '+date(2)+'; test B');
+    assert.equal(el.querySelectorAll('[data-dv-cot]').length,2);
+    for(const b of el.querySelectorAll('[data-dv-cot]')) assert.ok(b.textContent.includes(date(2)));
+    assert.equal(flows,el.querySelector('#dvFlows'));
+    assert.equal(dollar.regime.tag,tag);
+  }
+});
+
+test('a delayed manager row never invalidates a current leveraged reading', async () => {
+  const tag='CFTC USD test';
+  const dollar={regime:{tag}, cftc:{lev:{as_of:date(8)},am:{as_of:date(15)}}};
+  const el=await render(null,{targets:[],dollar});
+  assert.equal(el.querySelector('.dv-tag').textContent,tag);
+  assert.equal(el.querySelector('[data-dv-cot="lev"]').textContent,'');
+  assert.ok(el.querySelector('[data-dv-cot="am"]').textContent.includes(date(8)));
+  const unverified=await render(null,{targets:[],dollar:{regime:{tag}}});
+  assert.match(unverified.querySelector('.dv-tag').textContent,/signal withheld.*unverified/);
+});
+
 test('expired builds never leave the old trigger visible', async () => {
   const observation = date(1);
   const row = {
@@ -157,4 +190,11 @@ if (process.env.C06_CACHE) test('pinned public Drivers and Flows sections render
   assert.ok(el.querySelector('.eqf caption').textContent.includes('Week ended'));
   assert.ok(el.querySelector('.eqf table').textContent.includes('Latest report'));
   assert.doesNotMatch(el.textContent,/NaN|undefined|Infinity/);
+  const clock = {at:now+10.5*hour};
+  const later=await render(null,doc,undefined,clock);
+  assert.ok(doc.dollar.regime.bits.some(bit=>bit.startsWith('CFTC ')));
+  assert.ok(later.querySelector('.dv-tag').textContent.includes('CFTC signal withheld'));
+  for (const bit of doc.dollar.regime.bits.filter(bit=>!bit.startsWith('CFTC '))) {
+    assert.ok(later.querySelector('.dv-tag').textContent.includes(bit));
+  }
 });
