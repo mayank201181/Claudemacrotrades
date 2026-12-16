@@ -253,7 +253,7 @@ def seasonality(today):
         same = f"{sum(v*mid > 0 for v in older)}/{len(older)}" if older else "n/a"
         hits.append((-len(older), ident, f"- {ident} through {cut} | median {mid/scale:+.2f} {unit} | earlier five same sign {same}"))
     note = (f"Calendar {target}, next 5 local sessions. {len(hits)}/{eligible} eligible with 5/5 same sign and "
-            f"|median| ≥0.4 units (4 bp for rates). Fair signs imply ~{eligible/16:.1f} before the size filter. "
+            f"|median| ≥0.4 units (4 bp for yields and spreads). Fair signs imply ~{eligible/16:.1f} before the size filter. "
             "Up to six by earlier sample depth then ID. Only confirmed inputs current at the stated cut.")
     return state, [note] + [line for _, _, line in sorted(hits)[:6]]
 

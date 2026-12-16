@@ -48,6 +48,7 @@ def test_two_blocks_and_prior_morning(fixtures):
     state, lines = deskpack.seasonality(TODAY)
     assert "STALE" not in state and len(lines)==2
     assert "1/3 eligible" in lines[0] and "AAA" in lines[1]
+    assert "4 bp for yields and spreads" in lines[0]
     assert "+4.00 bp" in lines[1] and "0/5" in lines[1]
     state, lines = deskpack.seasonality(TODAY+DAY)
     assert "STALE" in state and "Upcoming" in state
