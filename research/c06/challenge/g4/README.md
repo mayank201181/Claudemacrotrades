@@ -1,6 +1,6 @@
 # G4 independent challenge
 
-**All 28 entries survive with the limits below.** Review code spans #599 (`9a73870`), the first fixes (`290f26f`), the revised fixes (`5027254`), EA notes (`9c1f82a`), TIC coverage (`1509e53`) and the WEO labels (`549c216`). The public builds are `c105724`, `88fc7de` and `5bac41e`. The last two include #599. The checks on the draft use local code against frozen public inputs or synthetic outages. Primary notices and decision extracts were reviewed from the existing evidence. Blocked publishers were not contacted.
+**All 31 entries survive with the limits below.** Review code spans #599 (`9a73870`), the first fixes (`290f26f`), the revised fixes (`5027254`), EA notes (`9c1f82a`), TIC coverage (`1509e53`), WEO labels (`549c216`) and trade breakdowns (`4f7f2a8`). The public builds are `c105724`, `88fc7de` and `5bac41e`. The last two include #599. The checks on the draft use local code against frozen public inputs or synthetic outages. Primary notices and decision extracts were reviewed from the existing evidence. Blocked publishers were not contacted.
 
 | ID | Conclusion |
 |---|---|
@@ -32,6 +32,9 @@
 | G4-26 | Context only. Changing Eurostat EA and fixed EA21 have different coverage. In the [hours control](../euro/composition.csv) even combining archived and fixed vintages leaves a difference. Compiler and vintage risk prevent attributing the whole difference to membership. The UI tests verify both labels and refuse to infer one without matching metadata. |
 | G4-27 | The [Treasury codes](../../g4/tic.json) define All Countries as excluding international and regional organisations. Even with the full rounding allowance, 11 of 12 broader monthly totals differ. The August equities control falls inside that tolerance. A difference is not proof of an incorrect underlying value. Only the scope claim is wrong. |
 | G4-28 | Correct at the pinned cut. [Seven New Year cases](../weo_red/README.md) confirm a target-year conflict on full success, mixed target availability and old retained snapshots. The draft reports a verified absolute year or explicitly marks it unverified. |
+| G4-29 | [All 107 annual rows](../wits/checks.csv) agreed with the printed rankings. The units were different on screen. All 23 scale conflicts clear, and 18 non-India commodity comparisons require a same-date rank. |
+| G4-30 | The [142 age labels](../wits/render.json) are independent of retention and release status. Negative checks show that a newer title year can have no data. Seven excluded India rows render identically. |
+| G4-31 | Synthetic failure only. All 29 current entries have an import. Dropping one while preserving an explicit zero and a separate import-only row confirms the display defect and correction. |
 
 ## Reproduction
 
@@ -41,7 +44,7 @@ Use the [G4 public caches](../../g4/README.md), the audit checkout and a sibling
 export C06_CACHE="$PWD/../data" C06_G4_CACHE="$PWD/../c06-g4-cache"
 p=research/c06/challenge/g4
 python -B "$p/edge.py" ../g4 290f26f | cmp - "$p/edge_before.json"
-python -B "$p/edge.py" ../g4 549c216 | cmp - "$p/edge_after.json"
-python -B "$p/receipts.py" ../g4 549c216 | cmp - "$p/receipts.json"
-node "$p/views.mjs" ../g4 549c216 | cmp - "$p/views.json"
+python -B "$p/edge.py" ../g4 4f7f2a8 | cmp - "$p/edge_after.json"
+python -B "$p/receipts.py" ../g4 4f7f2a8 | cmp - "$p/receipts.json"
+node "$p/views.mjs" ../g4 4f7f2a8 | cmp - "$p/views.json"
 ```

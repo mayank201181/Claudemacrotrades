@@ -23,6 +23,10 @@ def sources():
         if r["check"] == "agrees" and r["scope"] == "current":
             assert r["edition_year"] == r["last_year"]
             yield "wdi/checks", r["country"]+"/"+r["indicator"], r["last_year"]+"-12-31"
+    for r in read_rows(ROOT / "challenge/wits/checks.csv"):
+        if r["check"] == "agrees":
+            assert r["date"][:4] == r["year_latest_text"]
+            yield "wits/checks", r["country"]+"/"+r["indicator"], r["date"]
 
 
 def main():
