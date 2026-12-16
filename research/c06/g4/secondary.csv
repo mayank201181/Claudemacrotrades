@@ -1,0 +1,295 @@
+key,observation,mapped_host,primary,evidence,comparisons
+Australia/budget_balance_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Australia/government_debt_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Australia/government_revenue_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Australia/government_spending_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Australia/imf_budget_balance_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Australia/imf_budget_balance_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Australia/imf_government_debt_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Australia/imf_government_debt_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Australia/imf_growth_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,2
+Australia/imf_growth_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,2
+Australia/imf_inflation_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Australia/imf_inflation_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Australia/net_fdi_inflows_gdp,2025-12-31,api.worldbank.org,source_blocked,challenge/wdi/checks.csv,1
+Brazil/budget_balance_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Brazil/government_debt_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Brazil/government_revenue_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Brazil/government_spending_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Brazil/imf_budget_balance_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Brazil/imf_budget_balance_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Brazil/imf_government_debt_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Brazil/imf_government_debt_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Brazil/imf_growth_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Brazil/imf_growth_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Brazil/imf_inflation_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Brazil/imf_inflation_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Brazil/net_fdi_inflows_gdp,2025-12-31,api.worldbank.org,source_blocked,challenge/wdi/checks.csv,1
+Canada/budget_balance_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,2
+Canada/government_debt_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,2
+Canada/government_revenue_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Canada/government_spending_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Canada/imf_budget_balance_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,2
+Canada/imf_budget_balance_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,2
+Canada/imf_government_debt_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,2
+Canada/imf_government_debt_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,2
+Canada/imf_growth_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Canada/imf_growth_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Canada/imf_inflation_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Canada/imf_inflation_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Canada/net_fdi_inflows_gdp,2025-12-31,api.worldbank.org,source_blocked,challenge/wdi/checks.csv,1
+China/budget_balance_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+China/government_debt_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+China/government_revenue_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+China/government_spending_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+China/imf_budget_balance_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+China/imf_budget_balance_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+China/imf_government_debt_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+China/imf_government_debt_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+China/imf_growth_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,2
+China/imf_growth_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,2
+China/imf_inflation_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+China/imf_inflation_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+China/net_fdi_inflows_gdp,2025-12-31,api.worldbank.org,source_blocked,challenge/wdi/checks.csv,1
+Euro area/budget_balance_gdp,2026-06-30,ec.europa.eu,source_blocked,challenge/euro/matches.csv,1
+Euro area/capital_goods_output,2026-10-31,ec.europa.eu,source_blocked,challenge/euro/matches.csv,1
+Euro area/employment,2026-09-30,ec.europa.eu,source_blocked,challenge/euro/matches.csv,1
+Euro area/employment_change,2026-09-30,ec.europa.eu,source_blocked,challenge/euro/matches.csv,1
+Euro area/government_debt_gdp,2026-06-30,ec.europa.eu,source_blocked,challenge/euro/matches.csv,1
+Euro area/government_revenue_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Euro area/government_spending_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Euro area/house_prices_quarterly,2026-06-30,ec.europa.eu,source_blocked,challenge/euro/matches.csv,1
+Euro area/household_saving_rate,2026-06-30,ec.europa.eu,source_blocked,challenge/euro/matches.csv,1
+Euro area/imf_budget_balance_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,2
+Euro area/imf_budget_balance_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,2
+Euro area/imf_government_debt_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,2
+Euro area/imf_government_debt_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,2
+Euro area/imf_growth_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Euro area/imf_growth_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Euro area/imf_inflation_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Euro area/imf_inflation_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Euro area/industrial_production,2026-10-31,ec.europa.eu,source_blocked,challenge/euro/matches.csv,1
+Euro area/nominal_retail_sales,2026-10-31,ec.europa.eu,source_blocked,challenge/euro/matches.csv,1
+Euro area/ppi,2026-10-31,ec.europa.eu,source_blocked,challenge/euro/matches.csv,1
+Euro area/real_gdp_qoq,2026-09-30,ec.europa.eu,source_blocked,challenge/euro/matches.csv,1
+Euro area/real_gdp_yoy,2026-09-30,ec.europa.eu,source_blocked,challenge/euro/matches.csv,1
+Euro area/rent_cpi,2026-10-31,ec.europa.eu,source_blocked,challenge/euro/matches.csv,1
+Euro area/retail_sales,2026-10-31,ec.europa.eu,source_blocked,challenge/euro/matches.csv,1
+Euro area/unemployment,2026-10-31,ec.europa.eu,source_blocked,challenge/euro/matches.csv,1
+France/house_prices_quarterly,2026-06-30,ec.europa.eu,source_blocked,challenge/euro/matches.csv,1
+France/household_saving_rate,2026-06-30,ec.europa.eu,source_blocked,challenge/euro/matches.csv,1
+France/manufacturing_selling_prices_survey,2026-11-30,economy-finance.ec.europa.eu,source_blocked,challenge/euro/matches.csv,1
+France/services_demand_survey,2026-11-30,economy-finance.ec.europa.eu,source_blocked,challenge/euro/matches.csv,1
+Germany/house_prices_quarterly,2026-06-30,ec.europa.eu,source_blocked,challenge/euro/matches.csv,1
+Germany/household_saving_rate,2026-06-30,ec.europa.eu,source_blocked,challenge/euro/matches.csv,1
+Germany/manufacturing_confidence,2026-11-30,economy-finance.ec.europa.eu,source_blocked,challenge/euro/matches.csv,1
+Germany/services_confidence,2026-11-30,economy-finance.ec.europa.eu,source_blocked,challenge/euro/matches.csv,1
+Germany/services_demand_survey,2026-11-30,economy-finance.ec.europa.eu,source_blocked,challenge/euro/matches.csv,1
+India/budget_balance_gdp,2025-03-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+India/government_debt_gdp,2025-03-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+India/government_revenue_gdp,2025-03-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+India/government_spending_gdp,2025-03-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+India/imf_budget_balance_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+India/imf_budget_balance_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+India/imf_government_debt_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+India/imf_government_debt_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+India/imf_growth_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,2
+India/imf_growth_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,2
+India/imf_inflation_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+India/imf_inflation_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+India/net_fdi_inflows_gdp,2025-12-31,api.worldbank.org,source_blocked,challenge/wdi/checks.csv,1
+Indonesia/budget_balance_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Indonesia/government_debt_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Indonesia/government_revenue_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Indonesia/government_spending_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Indonesia/imf_budget_balance_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Indonesia/imf_budget_balance_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Indonesia/imf_government_debt_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Indonesia/imf_government_debt_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Indonesia/imf_growth_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,2
+Indonesia/imf_growth_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,2
+Indonesia/imf_inflation_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Indonesia/imf_inflation_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Indonesia/net_fdi_inflows_gdp,2025-12-31,api.worldbank.org,source_blocked,challenge/wdi/checks.csv,1
+Italy/house_prices_quarterly,2026-06-30,ec.europa.eu,source_blocked,challenge/euro/matches.csv,1
+Italy/household_saving_rate,2026-06-30,ec.europa.eu,source_blocked,challenge/euro/matches.csv,1
+Italy/rent_cpi,2026-10-31,ec.europa.eu,source_blocked,challenge/euro/matches.csv,1
+Italy/services_confidence,2026-11-30,economy-finance.ec.europa.eu,source_blocked,challenge/euro/matches.csv,1
+Italy/services_demand_survey,2026-11-30,economy-finance.ec.europa.eu,source_blocked,challenge/euro/matches.csv,1
+Japan/budget_balance_gdp,2024-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,2
+Japan/government_debt_gdp,2024-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,2
+Japan/government_revenue_gdp,2024-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Japan/government_spending_gdp,2024-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Japan/imf_budget_balance_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,2
+Japan/imf_budget_balance_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,2
+Japan/imf_government_debt_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,2
+Japan/imf_government_debt_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,2
+Japan/imf_growth_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,2
+Japan/imf_growth_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,2
+Japan/imf_inflation_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Japan/imf_inflation_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Japan/net_fdi_inflows_gdp,2025-12-31,api.worldbank.org,source_blocked,challenge/wdi/checks.csv,1
+Japan/trade_openness_gdp,2024-12-31,api.worldbank.org,source_blocked,challenge/wdi/checks.csv,1
+Malaysia/budget_balance_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Malaysia/government_debt_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Malaysia/government_revenue_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Malaysia/government_spending_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Malaysia/imf_budget_balance_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Malaysia/imf_budget_balance_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Malaysia/imf_government_debt_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Malaysia/imf_government_debt_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Malaysia/imf_growth_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,2
+Malaysia/imf_growth_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,2
+Malaysia/imf_inflation_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Malaysia/imf_inflation_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Malaysia/net_fdi_inflows_gdp,2025-12-31,api.worldbank.org,source_blocked,challenge/wdi/checks.csv,1
+Mexico/budget_balance_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Mexico/government_debt_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Mexico/government_revenue_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Mexico/government_spending_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Mexico/imf_budget_balance_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Mexico/imf_budget_balance_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Mexico/imf_government_debt_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Mexico/imf_government_debt_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Mexico/imf_growth_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Mexico/imf_growth_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Mexico/imf_inflation_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Mexico/imf_inflation_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Mexico/net_fdi_inflows_gdp,2025-12-31,api.worldbank.org,source_blocked,challenge/wdi/checks.csv,1
+New Zealand/imf_growth_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,2
+New Zealand/imf_growth_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,2
+New Zealand/imf_inflation_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+New Zealand/imf_inflation_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+New Zealand/net_fdi_inflows_gdp,2025-12-31,api.worldbank.org,source_blocked,challenge/wdi/checks.csv,1
+New Zealand/trade_openness_gdp,2024-12-31,api.worldbank.org,source_blocked,challenge/wdi/checks.csv,1
+Philippines/budget_balance_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Philippines/government_debt_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Philippines/government_revenue_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Philippines/government_spending_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Philippines/imf_budget_balance_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Philippines/imf_budget_balance_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Philippines/imf_government_debt_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Philippines/imf_government_debt_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Philippines/imf_growth_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,2
+Philippines/imf_growth_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,2
+Philippines/imf_inflation_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Philippines/imf_inflation_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Philippines/net_fdi_inflows_gdp,2025-12-31,api.worldbank.org,source_blocked,challenge/wdi/checks.csv,1
+Singapore/imf_growth_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,2
+Singapore/imf_growth_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,2
+Singapore/imf_inflation_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Singapore/imf_inflation_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Singapore/net_fdi_inflows_gdp,2025-12-31,api.worldbank.org,source_blocked,challenge/wdi/checks.csv,1
+South Africa/budget_balance_gdp,2024-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+South Africa/government_debt_gdp,2024-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+South Africa/government_revenue_gdp,2024-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+South Africa/government_spending_gdp,2024-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+South Africa/imf_budget_balance_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+South Africa/imf_budget_balance_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+South Africa/imf_government_debt_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+South Africa/imf_government_debt_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+South Africa/imf_growth_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+South Africa/imf_growth_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+South Africa/imf_inflation_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+South Africa/imf_inflation_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+South Africa/net_fdi_inflows_gdp,2025-12-31,api.worldbank.org,source_blocked,challenge/wdi/checks.csv,1
+South Korea/budget_balance_gdp,2024-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+South Korea/government_debt_gdp,2024-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+South Korea/government_revenue_gdp,2024-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+South Korea/government_spending_gdp,2024-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+South Korea/imf_budget_balance_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+South Korea/imf_budget_balance_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+South Korea/imf_government_debt_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+South Korea/imf_government_debt_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+South Korea/imf_growth_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,2
+South Korea/imf_growth_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,2
+South Korea/imf_inflation_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+South Korea/imf_inflation_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+South Korea/net_fdi_inflows_gdp,2025-12-31,api.worldbank.org,source_blocked,challenge/wdi/checks.csv,1
+Spain/house_prices_quarterly,2026-06-30,ec.europa.eu,source_blocked,challenge/euro/matches.csv,1
+Spain/household_saving_rate,2026-06-30,ec.europa.eu,source_blocked,challenge/euro/matches.csv,1
+Spain/manufacturing_confidence,2026-11-30,economy-finance.ec.europa.eu,source_blocked,challenge/euro/matches.csv,1
+Spain/manufacturing_order_books,2026-11-30,economy-finance.ec.europa.eu,source_blocked,challenge/euro/matches.csv,1
+Spain/manufacturing_selling_prices_survey,2026-11-30,economy-finance.ec.europa.eu,source_blocked,challenge/euro/matches.csv,1
+Switzerland/budget_balance_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Switzerland/government_debt_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Switzerland/government_revenue_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Switzerland/government_spending_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Switzerland/imf_budget_balance_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Switzerland/imf_budget_balance_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Switzerland/imf_government_debt_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Switzerland/imf_government_debt_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Switzerland/imf_growth_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Switzerland/imf_growth_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Switzerland/imf_inflation_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Switzerland/imf_inflation_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Switzerland/net_fdi_inflows_gdp,2025-12-31,api.worldbank.org,source_blocked,challenge/wdi/checks.csv,1
+Taiwan/imf_growth_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Taiwan/imf_growth_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Taiwan/imf_inflation_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Taiwan/imf_inflation_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Thailand/budget_balance_gdp,2025-09-30,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Thailand/government_debt_gdp,2025-09-30,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Thailand/government_revenue_gdp,2025-09-30,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Thailand/government_spending_gdp,2025-09-30,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Thailand/imf_budget_balance_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Thailand/imf_budget_balance_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Thailand/imf_government_debt_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Thailand/imf_government_debt_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Thailand/imf_growth_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,2
+Thailand/imf_growth_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,2
+Thailand/imf_inflation_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Thailand/imf_inflation_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+Thailand/net_fdi_inflows_gdp,2025-12-31,api.worldbank.org,source_blocked,challenge/wdi/checks.csv,1
+United Kingdom/budget_balance_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,2
+United Kingdom/government_debt_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,2
+United Kingdom/government_revenue_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+United Kingdom/government_spending_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+United Kingdom/imf_budget_balance_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,2
+United Kingdom/imf_budget_balance_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,2
+United Kingdom/imf_government_debt_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,2
+United Kingdom/imf_government_debt_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,2
+United Kingdom/imf_growth_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+United Kingdom/imf_growth_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+United Kingdom/imf_inflation_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+United Kingdom/imf_inflation_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+United Kingdom/net_fdi_inflows_gdp,2025-12-31,api.worldbank.org,source_blocked,challenge/wdi/checks.csv,1
+United States/budget_balance_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,2
+United States/core_cpi_mom,2026-11-01,fred.stlouisfed.org,source_blocked,challenge/us/checks.csv,1
+United States/core_cpi_yoy,2026-11-01,fred.stlouisfed.org,source_blocked,challenge/us/checks.csv,1
+United States/cpi_mom,2026-11-01,fred.stlouisfed.org,source_blocked,challenge/us/checks.csv,1
+United States/cpi_yoy,2026-11-01,fred.stlouisfed.org,source_blocked,challenge/us/checks.csv,1
+United States/employment,2026-11-01,fred.stlouisfed.org,source_blocked,challenge/us/checks.csv,1
+United States/employment_change,2026-11-30,fred.stlouisfed.org,source_blocked,challenge/us/checks.csv,1
+United States/fed_wei,2026-12-05,fred.stlouisfed.org,source_blocked,challenge/us/checks.csv,1
+United States/government_debt_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,2
+United States/government_revenue_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+United States/government_spending_gdp,2025-12-31,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+United States/hourly_earnings,2026-11-30,fred.stlouisfed.org,source_blocked,challenge/us/checks.csv,1
+United States/hourly_earnings_all,2026-11-30,fred.stlouisfed.org,source_blocked,challenge/us/checks.csv,1
+United States/hours_worked,2026-11-30,fred.stlouisfed.org,source_blocked,challenge/us/checks.csv,1
+United States/house_sales,2026-10-31,fred.stlouisfed.org,source_blocked,challenge/us/checks.csv,1
+United States/household_saving_rate,2026-10-31,fred.stlouisfed.org,source_blocked,challenge/us/checks.csv,1
+United States/housing_starts,2026-10-31,fred.stlouisfed.org,source_blocked,challenge/us/checks.csv,1
+United States/imf_budget_balance_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,2
+United States/imf_budget_balance_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,2
+United States/imf_government_debt_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,2
+United States/imf_government_debt_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,2
+United States/imf_growth_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+United States/imf_growth_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+United States/imf_inflation_next_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+United States/imf_inflation_this_year,2026-10-13,api.imf.org,source_blocked,challenge/imf/checks.csv,1
+United States/jobless_claims,2026-12-05,fred.stlouisfed.org,source_blocked,challenge/us/checks.csv,1
+United States/layoffs,2026-10-31,fred.stlouisfed.org,source_blocked,challenge/us/checks.csv,1
+United States/net_fdi_inflows_gdp,2025-12-31,api.worldbank.org,source_blocked,challenge/wdi/checks.csv,1
+United States/nominal_retail_sales,2026-11-30,fred.stlouisfed.org,source_blocked,challenge/us/checks.csv,1
+United States/participation_rate,2026-11-30,fred.stlouisfed.org,source_blocked,challenge/us/checks.csv,1
+United States/real_gdp_qoq,2026-07-01,fred.stlouisfed.org,source_blocked,challenge/us/checks.csv,1
+United States/retail_sales,2026-11-01,fred.stlouisfed.org,source_blocked,challenge/us/checks.csv,1
+United States/trade_balance,2026-10-01,fred.stlouisfed.org,source_blocked,challenge/us/checks.csv,1
+United States/trade_openness_gdp,2024-12-31,api.worldbank.org,source_blocked,challenge/wdi/checks.csv,1
+United States/unemployment,2026-11-01,fred.stlouisfed.org,source_blocked,challenge/us/checks.csv,1
+United States/vacancies,2026-10-31,fred.stlouisfed.org,source_blocked,challenge/us/checks.csv,1
+United States/vacancy_rate,2026-10-31,fred.stlouisfed.org,source_blocked,challenge/us/checks.csv,1
+United States/wages,2026-11-01,fred.stlouisfed.org,source_blocked,challenge/us/checks.csv,1
+United States/weekly_claims,2026-12-05,fred.stlouisfed.org,source_blocked,challenge/us/checks.csv,1
