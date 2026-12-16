@@ -57,7 +57,8 @@ def test_history_distinct_overdue_or_failed_sources_through_jobs_api(monkeypatch
     assert tab["top_sources"] == {"investing": 3, "boe": 1, "dtcc_vol": 1}
 
     # Exercise the real Actions check with local variables, including the empty case.
-    script = textwrap.dedent(job.split(label, 1)[1].split("run: |\n", 1)[1])
+    # Run only this step's indented shell. A later workflow step is not shell input.
+    script = textwrap.dedent(re.search(r"run: \|\n((?:          [^\n]*\n)+)", job.split(label, 1)[1])[1])
     for text, ok in ((value, True), ("0", True), ("4 investing=4", True), ("4 url=x", False)):
         result = subprocess.run(["bash", "-eu", "-c", script], env={"ISSUES": text}, check=False)
         assert (result.returncode == 0) == ok
@@ -131,8 +132,12 @@ def test_missed_history_reaches_health_output_without_leaking_details(monkeypatc
             return {"meta": {"report_date": "2026-12-08"}}
         if url.endswith("/labels.json"):
             return {"rows": [dict(asset="USDJPY", cls="fx", last_date=EXPECTED.isoformat())]}
+        if url.endswith(("/alt.json", "/asiaflows.json")):
+            return {"built_at": NOW.isoformat(), "series": [
+                dict(id="fixture_row", as_of=EXPECTED.isoformat(), max_lag=7)]}
         return actions(url, token)
 
+    monkeypatch.setenv("CHECK_FLOWS", "false")  # Separate integration in test_a68_flows_job.py.
     monkeypatch.setattr(h, "get", get)
     monkeypatch.setattr(h, "remote", remote)
     monkeypatch.setattr(h, "failing_runs", lambda _: [])
@@ -161,7 +166,16 @@ def test_history_workflow_is_private_and_dispatch_is_main_only():
     assert "if: github.ref == 'refs/heads/main'" in job and "id-token: write" in job
     assert "default: full" in job and "inputs.mode || 'full'" in job
     assert "contents: read" in job and "persist-credentials: false" in job
-    assert all(x not in job for x in ("git push", "upload-artifact", "actions/cache/save", "contents: write"))
+    assert all(x not in job for x in ("git push", "actions/cache/save", "contents: write"))
+    # Only the guarded derived Seasonality directory may leave the runner.
+    assert job.count("upload-artifact") == 1
+    assert """        if: steps.seasonality.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: seasonality
+          path: ${{ runner.temp }}/seasonality
+""" in job
+    assert 'out="$RUNNER_TEMP/seasonality"' in job and 'python -m seasonality.build --out "$out"' in job
     assert "'History'" in (WORKFLOWS / "desk-health.yml").read_text()
     # Parse the actual dynamic step label so a rename cannot silently strand the watchdog.
     label = next(line.split("name: ")[1] for line in job.splitlines() if "- name: History " in line)
