@@ -6,6 +6,7 @@ import datetime as dt
 import urllib.parse
 
 import pandas as pd
+from pandas.tseries.holiday import USFederalHolidayCalendar
 
 from .http import get
 
@@ -28,19 +29,22 @@ def _pages(table, flt, amt):
         page += 1
 
 
-def withheld_weekly():
+def withheld_weekly(today=None):
+    today = today or dt.date.today()
     old = _pages("federal_tax_deposits", "tax_deposit_type:eq:Withheld Income and Employment Taxes",
                  "tax_deposit_today_amt")
     new = _pages("deposits_withdrawals_operating_cash", "transaction_catg:eq:Taxes - Withheld Individual/FICA",
                  "transaction_today_amt")
     daily = {**{d: v for d, v in old.items() if d < dt.date(2023, 2, 14)}, **new}
-    s = pd.Series(daily).sort_index()
-    if len(s) < 4000 or max(s.index) < dt.date.today() - dt.timedelta(days=10):
+    s = pd.Series(daily).dropna().sort_index()
+    if len(s) < 4000 or max(s.index) < today - dt.timedelta(days=10):
         raise RuntimeError(f"DTS withheld: {len(s)} days, last {max(s.index) if len(s) else None}")
     s.index = pd.to_datetime(s.index)
-    last = s.index.max()
-    w = s.resample("W-FRI").agg(["sum", "count"])
-    w = w[w["count"] > 0]
-    if last.weekday() != 4:  # drop the unfinished week
-        w = w[w.index < last]
-    return pd.Series(w["sum"].values, index=[d.date() for d in w.index]).astype(float)
+    w = s.resample("W-FRI").sum(min_count=1).dropna()
+    # Require each ordinary weekday. Retain actual receipts on observed holidays
+    # and allow a Thursday finish when Friday is a holiday and has arrived.
+    days = pd.bdate_range(w.index[0] - pd.Timedelta(days=4), w.index[-1])
+    closed = USFederalHolidayCalendar().holidays(days[0], days[-1])
+    missing = days.difference(closed).difference(s.index).to_period("W-FRI")
+    w = w[(w.index <= pd.Timestamp(today)) & ~w.index.to_period("W-FRI").isin(missing)]
+    return pd.Series(w.values, index=w.index.date).astype(float)

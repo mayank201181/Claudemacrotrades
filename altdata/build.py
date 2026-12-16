@@ -70,9 +70,13 @@ def read(spec, res):
                 f"{rank}{lvl}")
     p = spec.get("params", {})
     if p.get("base"):
-        return (f"{pc(L['vs_base'])} vs 1 Feb 2020; YoY {pc(L['yoy'])}; {L['chg']:+.1f} pts over {L['chg_days']} days; "
+        change = f"{L['chg']:+.1f} pts" if L["chg"] is not None else "n/a"
+        return (f"{pc(L['vs_base'])} vs 1 Feb 2020; YoY {pc(L['yoy'])}; {change} over {L['chg_days']} days; "
                 f"level at the {ordinal_pct(L['pct'])} since Feb 2020 (pandemic excluded)")
-    return (f"{L['value']:.2f} vs {L['value'] - L['yoy_diff']:.2f} a year ago; {L['chg']:+.2f} over {L['chg_days']} days; "
+    prior = f"{L['value'] - L['yoy_diff']:.2f}" if L["yoy_diff"] is not None else "n/a"
+    unit = "pp" if spec.get("id") == "wei" else spec.get("unit", "units")
+    change = f"{L['chg']:+.2f} {unit}" if L["chg"] is not None else "n/a"
+    return (f"{L['value']:.2f} vs {prior} a year ago; {change} over {L['chg_days']} days; "
             f"{ordinal_pct(L['pct'])} since {L['pct_start'][:4]} (pandemic excluded)")
 
 
@@ -83,9 +87,10 @@ def one(spec, today):
         res = core.daily(s, **spec.get("params", {}))
     elif k == "weekly":
         res = core.weekly(s, **spec.get("params", {}))
-        if spec["id"] == "claims":
-            s4 = s.rolling(4).mean().dropna()
-            res["level"] = core.level(s4, pct_start=dt.date(2000, 1, 1), chart_days=0)
+        if spec["id"] == "claims" and res["latest"]["avg4"] is not None:
+            s4 = s.sort_index().rolling(4).mean().dropna()
+            s4 = s4[[all(d - dt.timedelta(weeks=k) in s.index for k in (1, 2, 3)) for d in s4.index]]
+            res["level"] = core.level(s4, pct_start=dt.date(2000, 1, 1), chart_days=0, window_days=28)
             res["level"].pop("hist", None)
     else:
         res = core.level(s, **spec.get("params", {}))

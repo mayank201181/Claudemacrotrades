@@ -50,7 +50,8 @@ SERIES = [
 ] + [
     dict(id=f"indeed_{c.lower()}", name=f"Indeed job postings, {n}", group="Labour demand", country=c, kind="level",
          fetch=(lambda c=c: indeed.fetch(c)), unit="index, 1 Feb 2020 = 100 (SA)", better="up", max_lag=16,
-         params=dict(yoy_lag_days=364, pct_start=dt.date(2020, 2, 1), base=100.0, change_days=91, stride=7),
+         params=dict(yoy_lag_days=364, pct_start=dt.date(2020, 2, 1), base=100.0, change_days=91, stride=7,
+                     window_days=7),
          source="Indeed Hiring Lab (CC BY 4.0)", url="https://github.com/hiring-lab/job_postings_tracker",
          why="Postings on Indeed, a 7-day trailing average: labour demand weeks before JOLTS or national vacancy "
              "surveys. Indeed's own share of the market moves the level, so read the change and the cross-country "
