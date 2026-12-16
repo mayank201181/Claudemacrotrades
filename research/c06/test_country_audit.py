@@ -102,3 +102,63 @@ def test_published_spreads():
         assert row['value'] == round(100 * (local['value'] - base['value']), 2)
         count += 1
     assert count > 0
+
+
+def test_policy_warning_uses_actual_release_instant_and_exempts_change_only(tmp_path):
+    with (ROOT / 'countries/cb_meetings.csv').open() as f:
+        release = next(x for x in csv.DictReader(f) if x['country'] == 'Canada')
+    from zoneinfo import ZoneInfo
+    when = datetime.fromisoformat(release['decision_date'] + 'T' + release['decision_time_local']).replace(
+        tzinfo=ZoneInfo(release['tz'])).astimezone(ZoneInfo('Asia/Singapore'))
+    d = (when.date() - timedelta(days=1)).isoformat()
+    entries = {'Canada/' + i: dict(country='Canada', indicator=i, observation_date=d,
+                                   observation_age_days=1, state='ok', value=1, unit='%',
+                                   frequency='daily observations; weekly publication')
+               for i in ('policy_rate', 'last_rate_change', 'y2_less_policy')}
+    def pack(at):
+        return slim(tmp_path, entries, at.date(), at.isoformat())['rows']
+
+    assert all('policy_check' not in row for row in pack(when - timedelta(minutes=1)))
+    assert all((row.get('policy_check') or row.get('pending')) == release['decision_date'] for row in pack(when))
+    entries['Canada/policy_rate']['frequency'] = 'on change'
+    assert all('policy_check' not in row for row in pack(when))
+    entries['Canada/policy_rate'].update(frequency='daily observations; weekly publication',
+                                         observation_date=release['decision_date'])
+    assert all('policy_check' not in row for row in pack(when))
+
+
+def test_all_surfaces_distinguish_retention_and_unavailable():
+    old = (DAY - timedelta(days=17)).isoformat()
+    row = dict(c='Canada', i='cpi_yoy', b='inflation', st='retained', d=old, f='monthly',
+               last_good_utc=old + 'T00:00:00Z', v=1, lag='pending release', u='% y/y')
+    rows = [row, dict(row, i='exports_top5_partners_monthly', b='trade_detail',
+                      v='[{"partner":"test","share_pct":2}]'),
+            dict(row, i='auction_calendar', v=old, b='fiscal_detail', lag=None)]
+    event = dict(c='Canada', i=['cpi_yoy'], d=DAY.isoformat(), k='data', ev='CPI')
+    doc = dict(rows=rows, cal=[event], as_of=DAY.isoformat(), ok=0, total=len(rows))
+    html = view(doc, 'Canada')
+    assert html.count('kept · last fetch succeeded 17d ago') == 3
+    assert 'unavailable' in html and old not in html
+    assert 'pending release' in html.split('cty-glance')[1].split('cty-block')[0]
+    calendar = view(doc, 'Canada', mode='calendar')
+    assert 'Last observed' in calendar and 'kept · last fetch succeeded 17d ago' in calendar
+
+
+@pytest.mark.skipif(not os.getenv('C06_CACHE'), reason='requires the pinned G4 public inputs')
+def test_pinned_overdue_policy_and_glance(tmp_path):
+    folder = Path(os.environ['C06_CACHE']) / 'countries'
+    raw = json.loads((folder / 'snapshot.json').read_bytes())
+    old = json.loads((folder / 'countries.json').read_bytes())
+    doc = slim(tmp_path, raw['series'], date.fromisoformat(raw['as_of']), raw['fetch_utc'])
+    flagged = {r['c'] for r in doc['rows'] if r['i'] == 'policy_rate' and (r.get('policy_check') or r.get('pending'))}
+    assert {'New Zealand', 'Canada', 'Indonesia'} <= flagged
+    assert 'Taiwan' not in flagged
+    assert not any(r.get('policy_check') for r in doc['rows'] if r['c'] == 'India')
+    fields = ('st', 'd', 'v', 'u', 'f')
+    before = {r['i']: tuple(r[k] for k in fields) for r in old['rows'] if r['c'] == 'India'}
+    after = {r['i']: tuple(r[k] for k in fields) for r in doc['rows'] if r['c'] == 'India'}
+    assert before == after
+    html = view(doc, 'Indonesia', now=raw['fetch_utc'])
+    glance = html.split('cty-glance')[1].split('cty-block')[0]
+    assert 'Historical · verify' in html
+    assert 'kept' in glance and 'newer period scheduled' in glance

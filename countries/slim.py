@@ -135,6 +135,8 @@ for code, s in sorted(snap['series'].items()):
         'note': (m.get('notes') or '')[:220],
         # Why the last fetch failed ("HTTP 403", TLS error), for the daily desk health check (13 Dec 2026).
         'e': (str(s.get('error'))[:90] if s.get('state') != 'ok' and s.get('error') else None),
+        **({'last_good_utc': s['last_success_utc']} if s.get('state') == 'retained'
+           and s.get('last_success_utc') else {}),
         **({'benchmark_date': s['benchmark_date']} if s.get('benchmark_date') else {}),
     })
 rows=prepare_money_rows(rows)
@@ -275,6 +277,7 @@ cal = sorted(groups.values(), key=lambda g: (g['d'], g['t'] or '99', g['c']))
 # passed but is newer than a daily policy line's last observation means the source has not caught up (BIS publishes
 # weekly and can lag weeks). The line keeps its value and is flagged, never shown as current.
 decided = {}
+untimed_today = {}
 _now = datetime.fromisoformat(snap['fetch_utc']).astimezone(SGT) if snap.get('fetch_utc') else None
 for r in csv.DictReader((ROOT / 'cb_meetings.csv').open(encoding='utf-8')):
     if r['event_type'] != 'policy decision' or not r['decision_date']:
@@ -284,6 +287,11 @@ for r in csv.DictReader((ROOT / 'cb_meetings.csv').open(encoding='utf-8')):
     done = d < today or (d == today and t and _now is not None and _now.strftime('%H:%M') >= t)
     if done and r['decision_date'] > decided.get(r['country'], ''):
         decided[r['country']] = r['decision_date']
+    # Untimed meetings can be live before the SGT date turns. Warn on
+    # that local day without asserting that a decision has already printed.
+    if (_now and not t and r['tz'] and r['country'] != 'India'
+            and r['decision_date'] == _now.astimezone(ZoneInfo(r['tz'])).date().isoformat()):
+        untimed_today[r['country']] = r['decision_date']
 for row in rows:
     if row['i'] in ('policy_rate', 'rates_curve_policy_rate') and 'daily' in (row.get('f') or '').lower() and row.get('d'):
         last = decided.get(row['c'])
@@ -293,6 +301,17 @@ instant = datetime.fromisoformat(snap['fetch_utc']).astimezone(SGT) if snap.get(
 clock = instant.strftime('%H:%M') if instant and instant.date() == today else ''
 for row in rows:
     key = row['c'], row['i']
+    if row['c'] != 'India' and row['i'] in ('policy_rate', 'last_rate_change', 'rates_curve_policy_rate',
+                                               'y2_less_policy', 'overnight_less_policy'):
+        owner = 'Euro area' if row['c'] in derive.EURO else row['c']
+        policy = snap['series'].get(owner + '/policy_rate', {})
+        through = policy.get('observation_date')
+        # A change-only source can legitimately be old. The daily BIS
+        # history, published weekly, is verified only up to its last point.
+        decision = untimed_today.get(owner) or decided.get(owner)
+        if (decision and not row.get('pending') and through and through < decision
+                and 'weekly publication' in policy.get('frequency', '').lower()):
+            row['policy_check'] = decision
     if key in lag:
         scheduled, period = lag[key]
         row['lag'] = f'{period} due {scheduled}'

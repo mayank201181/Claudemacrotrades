@@ -203,16 +203,28 @@
     const n = r.lag_sessions + dates.filter((d) => d > (r.benchmark_date || r.d) && d < todaySgt()).length;
     return n ? `stale by ${n} trading day${n === 1 ? '' : 's'}` : '';
   }
-  const sessionBadge = (r, esc) => {
+  const warningText = (r) => {
     const label = { spread_10y_bund: 'Bund', spread_10y_ust: 'UST', curve_2s10s: '2y' }[r.i];
     const base = r.benchmark_date && label ? `${label} ${ddate(r.benchmark_date)}` : '';
-    const warning = [base, sessionWarning(r)].filter(Boolean).join(' · ');
+    const good = Date.parse(r.last_good_utc);
+    const since = Number.isFinite(good) ? Math.max(0, Math.floor((Date.now() - good) / 864e5)) : 0;
+    const state = r.st === 'retained' ? (since ? `kept · last fetch succeeded ${since}d ago` : 'kept')
+      : r.st === 'unavailable' && !r.session ? 'unavailable' : '';
+    const decision = r.pending ? `decision of ${ddate(r.pending)} not in source yet` : r.policy_check ? `Historical · verify ${ddate(r.policy_check)} decision` : '';
+    const scheduled = r.lag ? `newer period scheduled: ${r.lag}` : '';
+    return [decision, state, base, sessionWarning(r), scheduled].filter(Boolean).join(' · ');
+  };
+  const sessionBadge = (r, esc) => {
+    const warning = warningText(r);
     return warning ? `<span class="lagtag">${esc(warning)}</span>` : '';
   };
 
   function rowHtml(r, esc, withCountry) {
     if (r.i === 'next_meeting' && r.v && !upcoming({ d: r.v, t: r.scheduled_time })) {
       r = { ...r, v: null, d: null, st: 'unavailable' };
+    }
+    if (r.i === 'auction_calendar' && r.v && r.v < new Date(Date.now()).toISOString().slice(0, 10)) {
+      r = { ...r, v: null, st: 'unavailable' };
     }
     const arrow = r.dir === 'up' ? '▲' : r.dir === 'down' ? '▼' : r.dir === 'flat' ? '■' : '';
     const chg = r.chg == null ? '' : `${arrow} ${r.chg > 0 ? '+' : ''}${fmt(r.chg)}`;
@@ -228,7 +240,7 @@
     return `<div class="cty-row${kept ? ' kept' : ''}${stale || r.pending || sessionWarning(r) ? ' stale' : ''}" data-k="${esc(r.c + '|' + r.i)}">
       <div>${name}${sessionBadge(r, esc)}</div>
       <div class="v">${esc(fmt(r.v))}<span class="u">${esc(r.u)}</span></div>
-      <div class="d">${esc(ddate(r.d))}${kept ? ' · kept' : ''}${r.pending ? `<span class="lagtag" title="A scheduled decision has passed; the source has not printed it yet">decision of ${esc(ddate(r.pending))} not in source yet</span>` : ''}${r.lag ? `<span class="lagtag" title="Check the scheduled release against the source">newer period scheduled: ${esc(r.lag)}</span>` : ''}</div>
+      <div class="d">${esc(ddate(r.d))}</div>
       <div class="chg ${r.dir === 'up' ? 'pos' : r.dir === 'down' ? 'neg' : ''}">${esc(chg)}</div>
       <div class="pc">${pc}</div></div>`;
   }
@@ -240,8 +252,8 @@
       if (!r) return '';
       const p = pctOf(r);
       const arrow = r.dir === 'up' ? '▲' : r.dir === 'down' ? '▼' : '';
-      return `<div class="gl"><b>${esc(name)}</b><span class="v">${esc(fmt(r.v))}</span><span class="u">${esc(shortUnit(r))}</span>${sessionBadge(r, esc)}
-        <span class="w ${p >= 90 ? 'neg' : p <= 10 ? 'pos' : ''}">${p == null ? '' : `${esc(word(p))}, ${ord(Math.round(p))} pct ${win}y`} ${arrow}</span></div>`;
+      return `<div class="gl"><b>${esc(name)}</b><span class="v">${esc(fmt(r.v))}</span><span class="u">${esc(shortUnit(r))} · ${r.i === 'real_policy_rate' ? 'CPI date ' : ''}${esc(ddate(r.d))}</span>${sessionBadge(r, esc)}
+        <span class="w ${p == null ? '' : p >= 90 ? 'neg' : p <= 10 ? 'pos' : ''}">${p == null ? '' : `${esc(word(p))}, ${ord(Math.round(p))} pct ${win}y`} ${arrow}</span></div>`;
     }).join('');
     const fresh = rows.filter((r) => r.st === 'ok' && r.scheduled && daysTo(r.scheduled) >= -7 && daysTo(r.scheduled) <= 0)
       .sort((a, b) => rank(a.i) - rank(b.i));
@@ -334,9 +346,10 @@
       const r = d.rows.find((x) => x.c === e.c && x.i === i);
       if (!r || compo(r.v) != null || typeof r.v !== 'number') return '';
       const p = pctOf(r);
-      return `${lbl(i)} ${fmt(r.v)} ${shortUnit(r)}${sessionWarning(r) ? ' · ' + sessionWarning(r) : ''}${p == null ? '' : `, ${ord(Math.round(p))} pct`}`;
+      const warning = warningText(r);
+      return `${lbl(i)} ${fmt(r.v)} ${shortUnit(r)} (${ddate(r.d)})${warning ? ' · ' + warning : ''}${p == null ? '' : `, ${ord(Math.round(p))} pct`}`;
     }).filter(Boolean);
-    return parts.length ? `<div class="now">Now: ${esc(parts.join(' · '))}</div>` : '';
+    return parts.length ? `<div class="now">Last observed · ${esc(parts.join(' · '))}</div>` : '';
   }
   function calendarHtml(d, esc) {
     const t0 = todaySgt();
