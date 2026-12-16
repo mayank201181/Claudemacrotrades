@@ -24,10 +24,13 @@
   // through dash_share_all, which only calls the read functions it names (no owner list, no writes).
   // ?view=cftc (12 Dec 2026): the CFTC tab alone, name-gated like Vol and Hybrid (public CFTC data, no key needed).
   // ?view=scan&k=<key> (own key, 6 Dec 2026): "Technicals scan", the Technicals tab alone behind the same name + code gate.
+  // ?view=th&k=<key> (own key, 16 Dec 2026): the Themes tab alone behind the same name + code gate; reads send
+  // '<key>.<device>' to the Themes share functions, which accept it only for an approved device (migration 043).
   // The bare Analogs link uses sign-in. A keyed link uses the full-dashboard gate
   // and opens only this tab. The existing credential still grants dashboard access.
   const analogLink = qs.get('view') === 'analogs';
-  const SHARE = analogLink && qs.has('k') ? 'analogs'
+  const TH = qs.get('view') === 'th';
+  const SHARE = analogLink && qs.has('k') ? 'analogs' : TH ? 'themes'
     : ['countries', 'hybrid', 'vol', 'technicals', 'cftc', 'themes', 'grok', 'trades', 'all', 'scan'].includes(qs.get('view')) ? qs.get('view') : null;
   const shareKey = qs.get('k') || '';
   qs.delete('k');
@@ -60,7 +63,7 @@
   const rpc = async (fn, args) => {
     if (ANALOGS) throw new Error('No dashboard reads on this view');
     if (ALL) { const { data, error } = await sb.rpc('dash_share_all', { p_k: shareKey, p_device: tradesDevice, p_fn: fn, p_args: args || {} }); if (error) throw error; return data; }
-    if (SHARE) { if (!SHARE_RPC[fn]) throw new Error('not shared'); fn = SHARE_RPC[fn]; args = { p_k: shareKey, ...(SHARE === 'trades' ? { p_device: tradesDevice } : {}), ...(args || {}) }; }
+    if (SHARE) { if (!SHARE_RPC[fn]) throw new Error('not shared'); fn = SHARE_RPC[fn]; args = { p_k: TH ? `${shareKey}.${tradesDevice}` : shareKey, ...(SHARE === 'trades' ? { p_device: tradesDevice } : {}), ...(args || {}) }; }
     const { data, error } = await sb.rpc(fn, args); if (error) throw error; return data;
   };
 
@@ -185,7 +188,7 @@
   // Trades share link: name once, then an 8-character code that only the owner receives (by email and in his
   // visitor list). The server approves this device when the code matches; every later open is checked there.
   async function tradesGate() {
-    const ACC = ALL || ANALOGS ? 'dash_all_access' : SCAN ? 'dash_scan_access' : 'dash_trades_access', UNL = ALL || ANALOGS ? 'dash_all_unlock' : SCAN ? 'dash_scan_unlock' : 'dash_trades_unlock';
+    const ACC = ALL || ANALOGS ? 'dash_all_access' : SCAN ? 'dash_scan_access' : TH ? 'dash_th_access' : 'dash_trades_access', UNL = ALL || ANALOGS ? 'dash_all_unlock' : SCAN ? 'dash_scan_unlock' : TH ? 'dash_th_unlock' : 'dash_trades_unlock';
     tradesDevice = store('tradesDevice') || '';
     if (tradesDevice.length < 24) {
       tradesDevice = (window.crypto?.randomUUID ? crypto.randomUUID() + crypto.randomUUID() : `${Math.random()}${Math.random()}${Math.random()}`).replace(/[^0-9a-z]/gi, '').slice(0, 48);
@@ -241,12 +244,13 @@
     }
     $('#login').hidden = true; $('#app').hidden = ANALOGS;
     if (SCAN) { document.title = 'Technicals scan'; document.querySelectorAll('.login-card h1, .brand').forEach((h) => (h.textContent = 'Technicals scan')); }
-    if (SHARE === 'trades' || ALL || SCAN || ANALOGS) {
+    if (SHARE === 'trades' || ALL || SCAN || ANALOGS || TH) {
       if (!(await tradesGate())) return;
       analogApproved = ANALOGS;
     } else await nameGate();
     // The scan link also logs each open in the visitor list under the Countries tab, like the name-gated links.
     if (SCAN) sb.rpc('dash_country_visit', { p_name: (store('visitorName') || 'Guest').slice(0, 42) + ' · Technicals scan', p_device: 'ts-' + tradesDevice.slice(0, 40) }).then(() => {}, () => {});
+    if (TH) sb.rpc('dash_country_visit', { p_name: (store('visitorName') || 'Guest').slice(0, 50) + ' · Themes', p_device: 'th-' + tradesDevice.slice(0, 40) }).then(() => {}, () => {});
     document.body.classList.add('share');
     $('#signout').hidden = true;
     if (ALL) {
@@ -406,7 +410,7 @@
     const act = (v) => v.state === 'approved' ? `<button class="link" data-acc="${esc(v.id)}" data-to="revoked">Revoke</button>` : v.state === 'revoked' || v.state === 'locked' ? `<button class="link" data-acc="${esc(v.id)}" data-to="approved">Allow</button>` : '';
     box.innerHTML = `<details class="card visitors" ${waiting ? 'open' : ''}><summary>Code link access <span class="muted small">(${list.length} ${list.length === 1 ? 'person' : 'people'}${waiting ? `, ${waiting} waiting for a code` : ''})</span></summary>
       ${list.length ? `<div class="tablewrap"><table class="visitors-t"><thead><tr><th>Name</th><th>Status</th><th>Asked</th><th>Last opened</th><th>Visits</th><th></th></tr></thead><tbody>${list.map((v) => `<tr><td>${esc(v.name)}</td><td>${status(v)}</td><td>${when(v.requested)}</td><td>${v.visits ? when(v.last) : '—'}</td><td>${v.visits}</td><td>${act(v)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="muted small">Nobody has asked yet.</p>'}
-      <p class="muted small">Give the code only to the person you expect. A device opens a Trades, whole-dashboard or Technicals scan link only after its code is typed in; Revoke cuts it off.</p></details>`;
+      <p class="muted small">Give the code only to the person you expect. A device opens a Trades, whole-dashboard, Themes or Technicals scan link only after its code is typed in; Revoke cuts it off.</p></details>`;
     box.querySelectorAll('button[data-acc]').forEach((b) => (b.onclick = async () => { b.disabled = true; await sb.rpc('dash_trade_access_set', { p_id: b.dataset.acc, p_state: b.dataset.to }); tradeAccess(); }));
   }
   async function renderHistory() {
