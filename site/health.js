@@ -1,11 +1,18 @@
 /* Macro Desk — behind-tab marker (13 Dec 2026). The GitHub job "Desk health" (scripts/desk_health.py, twice an
    hour) checks every GitHub-fed tab against the session it should carry, re-runs a job that is behind and publishes
    health-data/health.json (dates, counts and series ids only). The owner asked for no extra tab: this file only
-   puts "⚠" on the button of a tab that is behind, with the reason in its tooltip. Tabs that are current are left
-   exactly as they are; lines lagging inside a current tab are labelled by the tab itself. */
+   puts "⚠" on the button if its job failed, its publication is behind or its check is unavailable.
+   Lines lagging inside a current tab are labelled by the tab itself. */
 (() => {
   const URL_ = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/health-data/health.json';
-  const KEY = { Technicals: 'technicals', Hybrid: 'hybrid', Vol: 'vol', Drivers: 'drivers', Countries: 'countries', CFTC: 'cftc', History: 'history', Trend: 'trend', 'Alt data': 'altdata', 'Asia flows': 'asiaflows' };
+  // A button can depend on multiple jobs. Never clear one alert with a healthy sibling.
+  const BUTTONS = {
+    technicals:['Technicals','Technicals 4H'], trend:['Trend','Technicals 4H'], drivers:['Drivers','Flows'],
+    hybrid:['Hybrid'], vol:['Vol'], countries:['Countries'], cftc:['CFTC'], history:['History'],
+    altdata:['Alt data'], asiaflows:['Asia flows'], seasonality:['Seasonality'], analogs:['Analogs']
+  };
+  const WORKFLOW = {Trend:'trendlabels', 'Alt data':'alt', 'Asia flows':'asiaflows', 'Technicals 4H':'technicals_h4'};
+  const MAX_AGE = 2 * 3600000; // Four missed half-hourly checks. Unknown does not mean the feed is late.
   const SOURCES = {
     asianbondsonline: 'AsianBondsOnline', asx_rba: 'ASX / RBA', bcb: 'BCB', bnm: 'Bank Negara Malaysia',
     boc: 'Bank of Canada', boe: 'Bank of England', bot: 'Bank of Thailand', bundesbank: 'Bundesbank',
@@ -35,38 +42,63 @@
   }
 
   function mark(d) {
-    // Flows is a section of Drivers. Preserve an independent failure of either feed.
-    const flows = (d.tabs || []).find(t => t.tab === 'Flows' && t.status === 'fail');
-    for (const t of d.tabs || []) {
-      if (t.tab === 'Flows') continue;
-      const b = document.querySelector(`#mainTabs button[data-tab="${KEY[t.tab]}"]`);
+    const tabs = Array.isArray(d?.tabs) ? d.tabs : [];
+    const checked = Date.parse(d?.checked_utc);
+    const age = Date.now() - checked;
+    const unknown = !Number.isFinite(age) || age < -300000 ? 'Watchdog unavailable or invalid.'
+      : age > MAX_AGE ? 'Watchdog stale for over 2 hours.' : '';
+    const stamp = Number.isFinite(checked) ? ' Checked ' +
+      new Date(checked + 8 * 3600000).toISOString().slice(0,16).replace('T',' ') + ' SGT.' : '';
+    const jobs = Array.isArray(d?.failing_jobs) ? d.failing_jobs : [];
+    const monitored = new Set(Array.isArray(d?.monitored) ? d.monitored : []);
+    for (const [key,names] of Object.entries(BUTTONS)) {
+      const b = document.querySelector(`#mainTabs button[data-tab="${key}"]`);
       if (!b) continue;
       if (b.dataset.label == null) b.dataset.label = b.textContent;
-      const flowIssue = t.tab === 'Drivers' && flows;
-      const behind = t.status === 'fail' || flowIssue;
-      b.textContent = behind ? `${b.dataset.label} ⚠` : b.dataset.label;
-      b.title = t.status === 'fail'
-        ? `Behind: data as of ${t.as_of || 'unknown'}, due ${t.expected || '?'}${t.error ? ` (${t.error})` : ''}.${t.repair ? ' A re-run has been started automatically.' : ''} Checked ${d.checked_sgt} SGT.`
-        : '';
-      if (flowIssue) {
-        b.title += (b.title ? ' ' : '') + `Foreign flows: ${flows.error || 'behind'}. Data as of ${flows.as_of || 'unknown'}. Checked ${d.checked_sgt} SGT.`;
+      const issues = unknown ? [unknown + ' Freshness unknown.'] : [];
+      for (const name of names) {
+        const wf = (WORKFLOW[name] || name.toLowerCase()) + '.yml';
+        const job = jobs.find(s => typeof s === 'string' && s.startsWith(wf + ':'));
+        if (job) issues.push(name + (job.includes('run list unavailable') ? ' job status unknown.' : ' last run failed.'));
+        const rows = tabs.filter(t => t?.tab === name);
+        // Older receipts did not monitor the secondary jobs. Flows is optional.
+        if (!rows.length && name !== names[0] && !monitored.has(name)) continue;
+        const t = rows[0];
+        if (rows.length !== 1 || !['ok','warn','fail'].includes(t.status)) {
+          if (!unknown) issues.push(name + ' check missing or invalid.');
+        } else if (t.status === 'fail') {
+          const attempt = Array.isArray(d.repairs) && d.repairs.find(x => x?.workflow === wf && x.utc === d.checked_utc);
+          const retry = attempt?.result === 'dispatched' ? ' Re-run dispatched.' : '';
+          issues.push(`${name} behind or unavailable. Data as of ${t.as_of || 'unknown'}${t.expected ? ', due ' + t.expected : ''}${t.error ? ' (' + t.error + ')' : ''}.${retry}`);
+        }
       }
-      b.style.color = behind ? 'var(--bad, #c62828)' : '';
-      if (t.tab === 'History') {
-        const count = historyCounts(t);
-        // Owner's ask (13 Dec 2026): series counts never go on the button. The History tab lists stale and
-        // failed series at the bottom of its own page. Only a History job that is itself behind keeps the plain ⚠.
-        b.title += (behind ? ' Last count: ' : '') + count.title;
+      b.textContent = b.dataset.label + (issues.length ? ' ⚠' : '');
+      b.style.color = issues.length ? 'var(--bad, #c62828)' : '';
+      b.title = issues.length ? issues.join(' ') + stamp : '';
+      if (key === 'history') {
+        // Series counts belong in the tooltip only.
+        const t = tabs.find(row => row?.tab === 'History');
+        if (t) b.title += (issues.length ? ' Last count: ' : '') + historyCounts(t).title;
       }
     }
   }
 
+  let request = 0;
   async function load() {
-    const r = await fetch(`${URL_}?t=${Date.now()}`, { cache: 'no-store' });
-    if (!r.ok) return;
-    mark(await r.json());
+    const ticket = ++request;
+    try {
+      const r = await fetch(`${URL_}?t=${Date.now()}`, {cache:'no-store', signal:AbortSignal.timeout?.(20000)});
+      const doc = r.ok && await r.json();
+      if (ticket === request) mark(doc);
+    } catch {
+      if (ticket === request) mark(null);
+    }
   }
-  const boot = () => { load().catch(() => {}); setInterval(() => load().catch(() => {}), 15 * 60e3); };
+  const boot = () => {
+    load();
+    setInterval(load, 15 * 60e3);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+  };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
   window.MacroDeskHealth = { load, mark };
 })();

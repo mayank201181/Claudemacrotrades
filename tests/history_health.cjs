@@ -11,7 +11,7 @@ test('Health count distinguishes stale series and a failed run', t => {
   w.fetch = async () => ({ok:false});
   w.eval(readFileSync(require.resolve('../site/health.js'), 'utf8'));
   const button = $('#mainTabs [data-tab=history]');
-  const mark = (status, stale) => w.MacroDeskHealth.mark({tabs: [{tab:'History', status, stale}]});
+  const mark = (status, stale) => w.MacroDeskHealth.mark({checked_utc:new Date().toISOString(), tabs: [{tab:'History', status, stale}]});
   mark('warn', 3);
   assert.equal(button.textContent, 'History');
   assert.match(button.title, /3 stale/);
@@ -32,7 +32,7 @@ test('History warning counts each affected series once and lists only approved s
     top_sources:{investing:3, boe:1, dtcc_vol:1}};
   w.fetch = async url => {
     requests.push(url);
-    return {ok:true, json:async () => ({tabs:[current]})};
+    return {ok:true, json:async () => ({checked_utc:new Date().toISOString(), tabs:[current]})};
   };
   w.eval(readFileSync(require.resolve('../site/health.js'), 'utf8'));
   await new Promise(setImmediate);
@@ -44,7 +44,7 @@ test('History warning counts each affected series once and lists only approved s
   assert.match(button.title, /3 stale · 3 failed/);
   assert.match(button.title, /Investing\.com \(3\), Bank of England \(1\), DTCC FX volatility \(1\)/);
 
-  const show = values => w.MacroDeskHealth.mark({tabs:[{tab:'History', status:'warn', ...values}]});
+  const show = values => w.MacroDeskHealth.mark({checked_utc:new Date().toISOString(), tabs:[{tab:'History', status:'warn', ...values}]});
   show({stale:0, failed:1, affected:1, top_sources:{rbnz:1, private:1, constructor:1, eia:'private'}});
   assert.equal(button.textContent, 'History');
   assert.match(button.title, /1 failed/);

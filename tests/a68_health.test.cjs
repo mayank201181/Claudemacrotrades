@@ -10,7 +10,7 @@ test('Drivers and flows failures share one alert and clear independently', t => 
   w.fetch = async () => ({ok:false});
   w.eval(readFileSync(require.resolve('../site/health.js'), 'utf8'));
   const button = w.document.querySelector('button');
-  const show = (drivers, flows) => w.MacroDeskHealth.mark({checked_sgt:'07:16',tabs:[
+  const show = (drivers, flows) => w.MacroDeskHealth.mark({checked_utc:new Date().toISOString(),tabs:[
     {tab:'Flows',status:flows,error:'Missed collection'}, {tab:'Drivers',status:drivers,error:'Missing quotes'}
   ]});
   show('ok','fail');

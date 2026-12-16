@@ -124,17 +124,23 @@ def test_missed_history_reaches_health_output_without_leaking_details(monkeypatc
         if branch == "countries":
             (root / branch).mkdir()
             (root / branch / "countries.json").write_text(json.dumps(dict(
-                fetch_utc=NOW.isoformat(), rows=[], as_of=EXPECTED.isoformat())))
+                fetch_utc=NOW.isoformat(), rows=[dict(st="ok", d=EXPECTED.isoformat())], as_of=EXPECTED.isoformat())))
         return {"series": [dict(id="USDJPY", calendar="FX", status="fresh", last=EXPECTED.isoformat())]}
 
     def get(url, token=None):
         if url.endswith("/cftc.json"):
-            return {"meta": {"report_date": "2026-12-08"}}
+            return {"meta": {"report_date": "2026-12-08"}, "rows": [dict(d="2026-12-08")]}
         if url.endswith("/labels.json"):
             return {"rows": [dict(asset="USDJPY", cls="fx", last_date=EXPECTED.isoformat())]}
         if url.endswith(("/alt.json", "/asiaflows.json")):
             return {"built_at": NOW.isoformat(), "series": [
                 dict(id="fixture_row", as_of=EXPECTED.isoformat(), max_lag=7)]}
+        if url.endswith("/seasonality-data/meta.json"):
+            return dict(generated=NOW.isoformat(), asof=EXPECTED.isoformat(), series=[{}])
+        if url.endswith("/analogs-data/index.json"):
+            return dict(cutoff=NOW.isoformat(), universe=[{"rev": "v1"}])
+        if url.endswith("/technicals-h4-data/h4.json"):
+            return dict(generated_utc=NOW.isoformat(), assets={"X": {}})
         return actions(url, token)
 
     monkeypatch.setenv("CHECK_FLOWS", "false")  # Separate integration in test_a68_flows_job.py.

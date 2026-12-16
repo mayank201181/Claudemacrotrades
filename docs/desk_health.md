@@ -6,15 +6,22 @@ Owner's ask: the Macro Desk app is to be his one daily place, so every tab must 
 
 - **GitHub job `Desk health`** (`.github/workflows/desk-health.yml`, `scripts/desk_health.py`): at :23 and :53 every
   hour, and right after the 06:07 SGT desk-jobs start. Checks Technicals, Hybrid, Vol, Drivers, Countries, CFTC,
-  Trend and History against the session each should carry (FX close of the previous Singapore weekday, due from 07:15 SGT; CFTC:
-  the Tuesday report 6 h after its Friday release). A tab that is behind gets its workflow dispatched on main with
+  Trend, History, foreign equity flows, Alt data and Asia flows. The previous FX close is due from 07:15 SGT.
+  CFTC has a six-hour grace after the scheduled release. From 16 Dec 2026, Monday positions are released on
+  Wednesday and Wednesday positions on Friday, subject to holiday exceptions. Eligible late jobs are retried on main with
   `GITHUB_TOKEN` (no Claude run, no safety-check prompt): never while a run is queued, running or under 45 min old,
   at most 3 per workflow per Singapore day. Vol is re-run whenever it is older than Hybrid (a dispatched Hybrid run
   starts no `workflow_run`). A tab that is current but still has 10 or more lines one session behind
   (`source_lag` / `no_new_fx_observation`: the 06:07 run beat the sources to the New York close) is re-run once per
   Singapore day from 08:00 SGT, inside the same cap; Vol's waits for a Hybrid run started in the same round. Publishes `health-data/health.json`: dates, counts and series ids only, no levels.
-- **No extra tab** (owner, 13 Dec): `site/health.js` reads `health.json` and puts "⚠" on the button of a tab that is
-  behind, with the reason in its tooltip. Current tabs look unchanged.
+- **Report-only checks** cover the Seasonality artifact after 20:00 New York on desk FX sessions, the weekly
+  Analogs edition after Sunday's 02:37 UTC run plus its 75-minute window, and 4H Technicals using the app's
+  three-hour limit (30 hours on Saturday and before 23:00 Sunday UTC). None requests a dispatch.
+- **No extra tab**. `site/health.js` puts “⚠” on a button for a late or missing publication, a failed job or an
+  unknown check. Flows is on Drivers. The 4H feed is on both Technicals and Trend. A missing or invalid receipt,
+  a timestamp more than five minutes ahead, or over two hours without an update (four missed half-hourly checks)
+  means freshness is unknown. The tooltip distinguishes this from a late publication. A re-run is shown only
+  when the repair log confirms a dispatch on that check.
 - **Morning check 07:55 SGT** (Claude task, see STATUS): reads `health.json` and the database-fed tabs (Themes,
   Trades, Grok, Positioning, marks) and emails the owner only when something is wrong or newly broken.
 
@@ -37,7 +44,7 @@ Desk health reads two step names from the last successful main run. The first ca
 series count, stale count and failure count. The second counts distinct series that failed or were overdue
 after the publisher's normal lag. It includes the top three sources by affected series. A failed series that
 is also overdue counts once. Infrequent trading and a lack of eligible prints carry no penalty. A failed tape
-still counts. The History button gets the count and tooltip from the existing health file at startup.
+still counts. The History tooltip gives the counts. The button itself never shows counts.
 
 An older run or an invalid second marker leaves the stale and failed counts separate. A missing or invalid
 first marker means the check failed and does not authorize a retry. A failed or overdue run is red even when
@@ -51,7 +58,9 @@ failure at an individual source only raises a warning. All histories and detaile
 - `warn` current, with gaps: the tab is current but some lines lag beyond those (listed). For Countries this lists
   headline lines whose last fetch failed (the page shows them "kept") and lines a release behind their usual lag
   (`source_map.csv` `release_lag_days_median_8` + one period + 14 days).
-- `fail` behind: the tab's own as-of date is older than due, or the job's last run failed. Repaired automatically.
+- `fail` means a publication is behind or its check failed. A failed job can also set the overall status to
+  `fail` when its last published data still passes. The button checks both the tab and the job. Only a
+  nonempty `repair` field requests a retry, subject to the limits above.
 
 ## Found on 13 Dec 2026
 

@@ -32,9 +32,11 @@ API = f"https://api.github.com/repos/{REPO}"
 SGT = ZoneInfo("Asia/Singapore")
 WORKFLOW = dict(technicals="technicals.yml", hybrid="hybrid.yml", vol="vol.yml", drivers="drivers.yml",
                 countries="countries.yml", cftc="cftc.yml", trend="trendlabels.yml", history="history.yml",
-                alt="alt.yml", flows="flows.yml", asiaflows="asiaflows.yml")
+                alt="alt.yml", flows="flows.yml", asiaflows="asiaflows.yml",
+                seasonality="seasonality.yml", analogs="analogs.yml", **{"technicals-h4": "technicals_h4.yml"})
 TAB = dict(technicals="Technicals", hybrid="Hybrid", vol="Vol", drivers="Drivers", countries="Countries",
-           cftc="CFTC", trend="Trend", history="History", alt="Alt data", flows="Flows", asiaflows="Asia flows")
+           cftc="CFTC", trend="Trend", history="History", alt="Alt data", flows="Flows", asiaflows="Asia flows",
+           seasonality="Seasonality", analogs="Analogs", **{"technicals-h4": "Technicals 4H"})
 # The 06:07 SGT push starts the jobs after the 17:00 New York close; give them until 07:15 SGT before the new
 # session counts as due. Before that the previous session is the bar.
 DUE_SGT = (7, 15)
@@ -94,7 +96,11 @@ def fx_row_date(report, ids):
 def market_tab(branch, report, expected):
     series = report["series"]
     spot = {r["id"] for r in series if "/" not in r["id"] and r["calendar"] == "FX"}
-    as_of = fx_row_date(report, spot) or max((iso(r["last"]) for r in series if r["last"]), default=None)
+    as_of = fx_row_date(report, spot)
+    if not as_of:
+        if branch != "countries":
+            raise ValueError("No dated FX rows")
+        as_of = max((iso(r["last"]) for r in series if r["last"]), default=None)
     stale = [r for r in series if r["status"] == "stale"]
     def odd_row(r):
         base = r["id"].split("/")[0]
@@ -147,6 +153,8 @@ def countries_tab(doc, report, now, expected):
                     overdue.append(f'{r["c"]}/{r["i"]} last {r["d"]}, next print due about {(due - timedelta(days=14)).isoformat()}')
                 break
     fetched = datetime.fromisoformat(doc["fetch_utc"])
+    if not rows or fetched > now + timedelta(minutes=5):
+        raise ValueError("Empty or future publication")
     behind = now - fetched > timedelta(hours=26)
     market = market_tab("countries", report, expected)
     by_country = {}
@@ -181,7 +189,7 @@ def cftc_tab(doc, now):
 def alt_tab(doc, now):
     """Alt data: each series has its own publication lag (registry max_lag), so the tab is behind only when the job
     itself has not run for 30 h or every series failed; a series past its own lag is a warning, shown on the tab."""
-    built = datetime.fromisoformat(doc["built_at"].replace("Z", "+00:00"))
+    built = series_build(doc, now)
     day = now.astimezone(SGT).date()
     late = []
     for p in doc.get("series", []):
@@ -189,7 +197,7 @@ def alt_tab(doc, now):
             late.append(f'{p["id"]} unavailable')
         elif (day - iso(p["as_of"])).days > p["max_lag"]:
             late.append(f'{p["id"]} {p["as_of"]}')
-    behind = now - built > timedelta(hours=30) or len(doc.get("errors", [])) == len(doc.get("series", [])) > 0
+    behind = now - built > timedelta(hours=30) or len(doc.get("errors", [])) == len(doc["series"])
     return dict(tab="Alt data", branch="alt", status="fail" if behind else ("warn" if late else "ok"),
                 as_of=built.astimezone(SGT).date().isoformat(), expected=None, generated_utc=doc["built_at"],
                 stale=late[:20], repair="alt.yml" if behind else None,
@@ -199,9 +207,9 @@ def alt_tab(doc, now):
 def asiaflows_tab(doc, now):
     """Asia flows: the job decides each series' lateness against its publisher's calendar (overdue sessions). The
     tab is behind when the job has not run for 12 h (it runs four times a day) or every series failed."""
-    built = datetime.fromisoformat(doc["built_at"].replace("Z", "+00:00"))
-    late = [f'{p["id"]} unavailable' if p.get("error") else f'{p["id"]} {p["as_of"]}'
-            for p in doc.get("series", []) if p.get("error") or p.get("overdue")]
+    built = series_build(doc, now)
+    late = [f'{p["id"]} unavailable' if p.get("error") or not p.get("as_of") else f'{p["id"]} {p["as_of"]}'
+            for p in doc["series"] if p.get("error") or not p.get("as_of") or p.get("overdue")]
     series = doc.get("series", [])
     behind = now - built > timedelta(hours=12) or (series and all(p.get("error") for p in series))
     return dict(tab=TAB["asiaflows"], branch="asiaflows", status="fail" if behind else ("warn" if late else "ok"),
@@ -210,11 +218,56 @@ def asiaflows_tab(doc, now):
                 note="each series is checked against the latest print its publisher should have made (venue holidays included)")
 
 
+def series_build(doc, now):
+    if not doc.get("series") or not any(p.get("as_of") or p.get("error") for p in doc["series"]):
+        raise ValueError("No dated series or failure reports")
+    built = datetime.fromisoformat(doc["built_at"])
+    if built > now + timedelta(minutes=5):
+        raise ValueError("Future publication")
+    return built
+
+
+def publication_tab(branch, doc, now):
+    """Monitor these public editions only. No dispatch or retry policy for them."""
+    now = now.astimezone(UTC)
+    if branch == "seasonality":
+        # The derived artifact follows History. Match the site's 20:00 NY grace.
+        ny = now.astimezone(ZoneInfo("America/New_York"))
+        due = prior_close(ny.date() + timedelta(days=int(ny.hour >= 20)), "FX", "daily")
+        built = datetime.fromisoformat(doc["generated"])
+        observed = iso(doc["asof"])
+        rows = len(doc["series"])
+        if observed > prior_close(ny.date() + timedelta(days=int(ny.hour >= 17)), "FX", "daily"):
+            raise ValueError("Future close")
+    elif branch == "analogs":
+        # Weekly analogs, Sunday 02:37 UTC. Allow the workflow its 75-minute run window.
+        cutoff = now - timedelta(minutes=75)
+        due = (cutoff - timedelta(days=(cutoff.weekday() + 1) % 7)).replace(
+            hour=2, minute=37, second=0, microsecond=0)
+        if due > cutoff:
+            due -= timedelta(days=7)
+        observed = built = datetime.fromisoformat(doc["cutoff"])
+        rows = sum(bool(x.get("rev")) for x in doc["universe"])
+    else:
+        # Same expiry rule as both H4 consumers, including the Saturday collection gap.
+        weekend = now.weekday() == 5 or (now.weekday() == 6 and now.hour < 23)
+        due = now - timedelta(hours=30 if weekend else 3)
+        observed = built = datetime.fromisoformat(doc["generated_utc"])
+        rows = len(doc["assets"])
+    if not rows or built > now + timedelta(minutes=5):
+        raise ValueError("Empty or future publication")
+    return dict(tab=TAB[branch], branch=branch, status="fail" if observed < due else "ok",
+                as_of=observed.isoformat(), expected=due.isoformat(), generated_utc=built.isoformat(),
+                rows=rows, repair=None)
+
+
 def trend_tab(doc, expected):
     """Recomputed per asset at check time: the saved stale flags were set when the file was published."""
     rows = [r for r in doc["rows"] if r.get("last_date")]
     fx = [iso(r["last_date"]) for r in rows if r.get("cls") == "fx"]
-    as_of = min(fx) if fx else max((iso(r["last_date"]) for r in rows), default=None)
+    if rows and not fx:
+        raise ValueError("No dated FX labels")
+    as_of = min(fx) if fx else None
     behind = as_of is None or as_of < expected
     stale = [f'{r["asset"]} {r["last_date"]}' for r in rows if iso(r["last_date"]) < expected]
     return dict(tab="Trend", branch="trend", status="fail" if behind else ("warn" if stale or doc.get("errors") else "ok"),
@@ -394,11 +447,12 @@ def failing_runs(token):
         if branch == "flows" and not flows_enabled():
             continue
         try:
-            last = next((r for r in runs(wf, token) if r["status"] == "completed" and r["head_branch"] == "main"), None)
+            last = next((r for r in runs(wf, token) if r["status"] == "completed" and r["head_branch"] == "main"
+                         and r["conclusion"] != "skipped"), None)
         except Exception as e:  # noqa: BLE001
             out.append(f"{wf}: run list unavailable ({type(e).__name__})")
             continue
-        if last and last["conclusion"] not in ("success", "skipped"):
+        if last and last["conclusion"] != "success":
             out.append(f'{wf}: last run {last["conclusion"]} at {last["created_at"]} {last["html_url"]}')
     return out
 
@@ -420,16 +474,25 @@ def check(now, token=None, previous=None, do_repair=False, work=None):
                     tabs.append(market_tab(branch, report, expected))
             except Exception as e:  # noqa: BLE001
                 tabs.append(dict(tab=TAB[branch], branch=branch, status="fail", as_of=None, expected=expected.isoformat(),
-                                 error=f"{type(e).__name__}: {str(e)[:200]}", repair=None))
+                                 error=f"Check unavailable ({type(e).__name__})", repair=None))
     for branch, name, fn in (("cftc", "cftc.json", lambda d: cftc_tab(d, now)),
                              ("trend", "labels.json", lambda d: trend_tab(d, expected)),
                              ("alt", "alt.json", lambda d: alt_tab(d, now)),
                              ("asiaflows", "asiaflows.json", lambda d: asiaflows_tab(d, now))):
         try:
-            tabs.append(fn(get(f"{RAW}/{branch}-data/{name}")))
+            doc = get(f"{RAW}/{branch}-data/{name}")
+            if branch == "cftc" and not any(r.get("d") == doc["meta"]["report_date"] for r in doc["rows"]):
+                raise ValueError("No rows for the published report")
+            tabs.append(fn(doc))
         except Exception as e:  # noqa: BLE001
             tabs.append(dict(tab=TAB[branch], branch=branch, status="fail", as_of=None, expected=None,
-                             error=f"{type(e).__name__}: {str(e)[:200]}", repair=None))
+                             error=f"Check unavailable ({type(e).__name__})", repair=None))
+    for branch, name in (("seasonality", "meta.json"), ("analogs", "index.json"), ("technicals-h4", "h4.json")):
+        try:
+            tabs.append(publication_tab(branch, get(f"{RAW}/{branch}-data/{name}"), now))
+        except Exception:
+            tabs.append(dict(tab=TAB[branch], branch=branch, status="fail", as_of=None, expected=None,
+                             error="Publication missing or invalid", repair=None))
     if flows_enabled():
         try:
             tabs.append(flows_tab(get(f"{RAW}/flows-data/flows.json"), now))
@@ -458,6 +521,7 @@ def check(now, token=None, previous=None, do_repair=False, work=None):
     return dict(schema=1, checked_utc=now.isoformat(timespec="seconds"),
                 checked_sgt=now.astimezone(SGT).strftime("%Y-%m-%d %H:%M"), expected_session=expected.isoformat(),
                 status=worst, tabs=tabs, failing_jobs=jobs, repairs=repairs, seen=seen,
+                monitored=[name for branch, name in TAB.items() if branch != "flows" or flows_enabled()],
                 new_today=sorted(k for k, v in seen.items() if v["first"] == today and v["last"] == today))
 
 
