@@ -172,3 +172,17 @@ SERIES += [
              "Paydays and month-ends move single weeks, so read the 4- and 13-week lines; January withholding-table "
              "changes and the Feb 2023 statement redesign (spliced here) bend the YoY."),
 ]
+
+
+# MOEA calendar through 2027: January 2027 due 24 Feb, so the Dec print remains valid
+# for 31 + 24 - 1 days. Month ends fall within core.level's six-day YoY / quarter tolerance.
+from .sources import moea_orders  # noqa: E402
+
+SERIES.append(dict(
+    id="tw_orders", name="Taiwan monthly export orders", country="TWN", group="Taiwan",
+    kind="level", fetch=moea_orders.fetch, unit="US$ million", better="up", max_lag=54,
+    params=dict(pct_start=dt.date(1984, 1, 1)), source="Taiwan MOEA, adapted from open data 6845 (OGDL-Taiwan 1.0)",
+    url="https://data.gov.tw/dataset/6845", touches="TWD, TAIEX, semis",
+    why="Monthly USD orders received by Taiwan firms, released around the 20th of the next month. "
+        "Look for changes versus a year ago. Offshore production, pricing, holiday timing and cancellations "
+        "can separate orders from domestic shipments. Nominal levels trend, so level alerts are off."))

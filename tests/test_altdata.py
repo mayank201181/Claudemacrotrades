@@ -242,3 +242,32 @@ def test_deskpack_keeps_alert_lines_and_touches():
     assert out[1].startswith("- ! pw_exp_kor") and out[2].endswith("touches: KRW, KOSPI") and n == 0
     out, n, _ = dp.alt_data(D(2026, 12, 25))  # past the 12-day lag: the alert is marked, not presented as today's
     assert n == 1 and out[1].endswith("[STALE today: ignore this alert]")
+
+
+def test_tw_moea_orders_parser():
+    from pathlib import Path
+    import pytest
+    from altdata.sources import moea_orders
+
+    raw = (Path(__file__).parent / "fixtures/moea_orders_synthetic.csv").read_bytes()
+    assert moea_orders.parse(raw).to_dict() == {D(1984, 1, 31): 100, D(2024, 2, 29): 130}
+    for src, bad in [(b"11302", b"11313"), (b"11302", b"07301"), (b"11302", b"202402"),
+                     (b"130", b"nan"), (b"130", b"0"), ("百萬美元".encode(), b"USD"),
+                     ("資料期".encode(), b"Period")]:
+        with pytest.raises(ValueError):
+            moea_orders.parse(raw.replace(src, bad))
+
+
+def test_tw_moea_orders_coverage_and_comparators():
+    import pytest
+    from altdata.sources.moea_orders import validate
+
+    values = pd.Series(range(1, 38), index=pd.date_range("2021-02-28", periods=37, freq="ME").date)
+    today = D(2024, 3, 1)
+    latest = core.level(validate(values, today))["latest"]
+    assert latest["yoy_date"] == "2023-02-28" and latest["chg"] == 3.0
+    for bad in [values.drop(D(2023, 2, 28)), values.iloc[-35:]]:
+        with pytest.raises(ValueError):
+            validate(bad, today)
+    with pytest.raises(ValueError):
+        validate(values, D(2024, 2, 29))
