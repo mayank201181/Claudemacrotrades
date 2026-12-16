@@ -92,15 +92,19 @@ IMPORTS = ("CHN", "USA", "IND", "DEU", "JPN", "KOR")
 for flow, isos in (("export", EXPORTS), ("import", IMPORTS)):
     for iso in isos:
         lunar = iso in ASIA_LNY
+        windows = {"IND": holidays.INDIA, "JPN": holidays.JAPAN}.get(
+            iso, holidays.ASIA if lunar else holidays.PLAIN)
+        adjustment = {"IND": " Compared at the same offset from Diwali in the festival window.",
+                      "JPN": " Japan Golden Week is aligned from 29 April to 6 May."}.get(iso, "")
         SERIES.append(dict(
             id=f"pw_{flow[:3]}_{iso.lower()}", name=f"{NAMES[iso]} seaborne {flow}s", country=iso if iso != "WLD" else "World",
             group=GROUP[iso] if flow == "export" else "Trade volumes: imports (domestic demand, ship-tracked)",
             kind="daily", fetch=(lambda iso=iso, flow=flow: portwatch.trade(iso, flow)), unit="tonnes / day", better="up",
             max_lag=12, compact=True,
-            params=dict(holidays=holidays.ASIA if lunar else holidays.PLAIN, pct_start=dt.date(2020, 1, 1)),
+            params=dict(holidays=windows, pct_start=dt.date(2020, 1, 1)),
             source="IMF PortWatch (Daily_Trade_Data_REG)", url=PW_URL, touches=TOUCH[iso],
             why=PW_WHY.format(flow=flow + "s", n=NAMES[iso], lny=" Lunar New Year and Golden Week windows are compared "
-                              "with the same days around last year's holiday." if lunar else "")))
+                              "with the same days around last year's holiday." if lunar else adjustment)))
 
 CHOKE = (
     ("Strait of Hormuz", "hormuz", "Brent/Dubai spreads, tanker rates, JPY/KRW/INR (oil importers), Gulf risk"),

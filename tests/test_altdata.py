@@ -49,6 +49,27 @@ def test_daily_holiday_adjusted_yoy_recovers_growth():
     assert res["hist"]["d"][-1] == "2026-12-24"
 
 
+def test_portwatch_holiday_windows():
+    from altdata import holidays as h
+    from altdata.registry import SERIES
+
+    for day, prior, window in [
+        (D(2026, 11, 3), D(2025, 10, 15), "Diwali"),
+        (D(2026, 11, 13), D(2025, 10, 25), "Diwali"),
+        (D(2026, 11, 14), D(2025, 11, 15), None),
+        (D(2030, 11, 1), D(2029, 11, 2), None),
+    ]:
+        assert comparator(day, table=h.INDIA) == (prior, window)
+    for day in (D(2026, 4, 29), D(2026, 5, 6)):
+        assert comparator(day, table=h.JAPAN) == (day.replace(year=2025), "Japan Golden Week")
+    assert comparator(D(2026, 5, 7), table=h.JAPAN)[1] is None
+    assert comparator(D(2026, 10, 1), table=h.JAPAN)[1] is None
+    for iso, table in [("ind", h.INDIA), ("jpn", h.JAPAN), ("chn", h.ASIA)]:
+        for flow in ["exp", "imp"]:
+            spec = next(p for p in SERIES if p["id"] == f"pw_{flow}_{iso}")
+            assert spec["params"]["holidays"] is table
+
+
 def test_weekly_and_level():
     idx = [D(2010, 1, 1) + dt.timedelta(weeks=i) for i in range(900)]
     s = pd.Series([100.0 * 1.02 ** (i / 52) for i in range(900)], index=idx)
