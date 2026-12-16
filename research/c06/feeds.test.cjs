@@ -226,14 +226,22 @@ test('daily linear chips and the headline respect the scorecard flat band and ca
 
 test('no flat band is silently imposed on the independent books', async t => {
   const { sources, $, state, render } = desk(t, 'trades');
-  state.model = 'gemini';
-  sources.dash_trades = () => ({ trades: ['tactical', 'structural'].map((tclass, pid) => ({
-    pid: 'X' + pid, model: state.model, tclass, status: 'closed-view', result_r: 1 / 20,
-  })) });
-  await render();
-  assert.equal($('[data-f=won] span').textContent, '2');
-  assert.match($('#tradesBody').textContent, /Pipeline Neon/);
-  assert.doesNotMatch($('#tradesBody').textContent, /official exits use daily closes/);
+  const half = +read('docs/weekly_review.md').match(/win is a card closed at \+([\d.]+)R/)[1] / 2;
+  for (const [model, tclass, expected] of [
+    ['gemini', 'tactical', [1, 1, 1]], ['gemini', 'structural', [1, 1, 1]],
+    ['opus', 'macro', [1, 1, 1]], ['fable', 'convexity', [1, 1, 1]],
+    ['opus', 'tactical', [0, 0, 3]],
+  ]) {
+    state.model = model;
+    sources.dash_trades = () => ({ trades: [-half, 0, half].map((result_r, pid) => ({
+      pid: 'X' + pid, model, tclass, status: 'closed-view', result_r,
+    })) });
+    await render();
+    assert.deepEqual(['won', 'lost', 'flat'].map(k => Number($('[data-f=' + k + '] span')?.textContent || 0)),
+      expected, model + ' ' + tclass);
+    if (model === 'gemini') assert.match($('#tradesBody').textContent, /Pipeline Neon/);
+    assert.doesNotMatch($('#tradesBody').textContent, /official exits use daily closes/);
+  }
 });
 
 const { extractQuestions } = require('../../supabase/functions/_shared/questions.ts');
