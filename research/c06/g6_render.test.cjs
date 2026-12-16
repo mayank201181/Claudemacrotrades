@@ -12,6 +12,7 @@ const date = days => iso(now - days*24*hour).slice(0,10);
 async function render(laggards, drivers = {targets: []}, flows) {
   const {window:w} = new JSDOM('<main></main>', {runScripts:'outside-only'});
   w.Date.now = () => now;
+  w.AbortSignal.timeout = () => new w.AbortController().signal;
   w.fetch = async url => ({ok:true, json:async()=>url.includes('laggards') ? laggards :
     url.includes('flows-data') ? flows : drivers});
   for (const name of ['lag','cftc','drivers',...(flows ? ['flows'] : [])])
