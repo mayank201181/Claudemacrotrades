@@ -5,8 +5,9 @@ def discover(body,row):
  dates={r['PUBLICATION_DATE'][:10] for r in csv.DictReader(io.StringIO(body.decode('utf-8-sig'))) if r.get('PUBLICATION_DATE')}
  if not dates:raise ValueError('No IMF WEO issue date in catalogue')
  vintage=datetime.date.fromisoformat(max(dates));year,month=vintage.year,vintage.month
- # The October 2026 special edition published a chapter, without the statistical appendix.
- if (year,month)==(2026,10):month=4
+ # The October 2026 statistical appendix includes A23 and A24. Keep the
+ # separately managed India selector on its existing edition.
+ if (year,month)==(2026,10) and row.get('country')=='India':month=4
  if month not in (4,10):raise ValueError('Outside the verified IMF regular-issue calendar')
  row['params']['_year']=year;row['params']['_month']=month
  return 'https://www.imf.org/-/media/files/publications/fiscal-monitor/'+str(year)+'/'+calendar.month_name[month].lower()+'/english/msa.pdf'

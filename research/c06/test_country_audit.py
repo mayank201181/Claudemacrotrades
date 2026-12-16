@@ -42,6 +42,81 @@ ctx.window.MacroDeskCountries.render(el,{esc:String,active:()=>true}).then(()=>c
     return subprocess.run(['node', '-e', code], cwd=ROOT, input=raw, text=True, capture_output=True, check=True).stdout
 
 
+def test_structural_monitor_refresh_and_retention(tmp_path, monkeypatch):
+    import zlib
+    import fd_fm_pdf
+    rows = [r for r in feeds.read_map() if r['module']=='fd_fm_pdf' and r['country']=='Japan']
+    assert len(rows)==3
+
+    def pdf(n):
+        tokens = ['Table A23. Advanced Economies: Structural Fiscal Indicators', 'Financing Need,',
+                  'Maturity,', 'Nonresident', 'Japan'] + [f'{i + n}.0' for i in range(12)]
+        stream = zlib.compress(''.join('('+t+') Tj\n' for t in tokens).encode())
+        return b'%PDF\n1 0 obj\n/FlateDecode\nstream\n'+stream+b'\nendstream\nendobj'
+
+    def refresh(previous, month, failure=None):
+        catalogue = ('PUBLICATION_DATE\n'+date(DAY.year, month, 1).isoformat()+'\n').encode()
+        def batches(specs, *_):
+            result = {}
+            for key in specs:
+                detail = key[1].endswith('msa.pdf')
+                failed = failure == ('pdf' if detail else 'catalogue')
+                meta = dict(fetch_utc=STAMP,http=200)
+                if failed:
+                    meta.update(http=403,error='HTTP 403')
+                result[key] = (b'' if failed else pdf(month) if detail else catalogue),meta
+            return result
+        monkeypatch.setattr(feeds,'get_batches',batches)
+        result = feeds.refresh(rows, previous, DAY.isoformat(), 1, None, STAMP)[0]
+        compact = slim(tmp_path,result['series'])
+        visible = [r for r in compact['rows'] if r['c']=='Japan']
+        assert len(visible)==len(rows)
+        assert all('month-end' in r['note'] and r['note'].endswith('.') for r in visible)
+        return result
+
+    april = refresh({},4)
+    october = refresh(april,10)
+    for issue, month, day, part in ((april,4,15,'april'), (october,10,31,'october')):
+        for row in rows:
+            current = issue['series']['Japan/'+row['indicator']]
+            assert current['state']=='ok' and current['value']==month+row['params']['col']
+            assert current['observation_date']==date(DAY.year,month,day).isoformat()
+            assert f'/{part}/' in current['source_url']
+        for fail in ('pdf','catalogue'):
+            held = refresh(issue,10,fail)
+            for key, latest in issue['series'].items():
+                carry = held['series'][key]
+                assert carry['state']=='retained'
+                for field in ('value','observation_date','source_url','last_success_utc'):
+                    assert carry[field]==latest[field]
+    with pytest.raises(ValueError, match='not a PDF'):
+        fd_fm_pdf.parse(b'error',rows[0])
+
+
+def test_structural_monitor_public_edition_selection():
+    import fd_fm_pdf
+    if 'C06_CACHE' not in os.environ:
+        pytest.skip('set C06_CACHE to the pinned public snapshot')
+    doc = json.loads((Path(os.environ['C06_CACHE'])/'countries/countries.json').read_bytes())
+    month = {r['d'] for r in doc['rows'] if r['i']=='imf_growth_this_year'}
+    assert len(month)==1
+    catalogue = ('PUBLICATION_DATE\n'+month.pop()+'\n').encode()
+    old = {(r['c'],r['i']):r for r in doc['rows']}
+    rows = [r for r in feeds.read_map() if r['module']=='fd_fm_pdf']
+    assert len(rows)==62
+    for row in rows:
+        pinned = old[row['country'],row['indicator']]
+        assert pinned['st']=='retained' and '/april/' in pinned['src']
+        selected = fd_fm_pdf.discover(catalogue,row)
+        if row['country']=='India':
+            assert selected==pinned['src']
+        else:
+            assert '/october/' in selected and selected.endswith('/english/msa.pdf')
+            assert 'without these tables' not in row['notes']
+        with pytest.raises(ValueError, match='verified IMF'):
+            fd_fm_pdf.discover(('PUBLICATION_DATE\n'+STAMP+'\n').encode(),row)
+
+
 def test_weo_reference_year_survives_rollover_and_failure(tmp_path, monkeypatch):
     from types import SimpleNamespace
     from datetime import timezone

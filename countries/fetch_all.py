@@ -420,7 +420,9 @@ def refresh(rows,previous,cutoff,workers,raw,requested_on):
         out.update(country=r['country'],indicator=r['indicator'],unit=out.get('unit') or r['unit'],frequency=r['frequency'],as_of=cutoff,
                    observation_age_days=(date.fromisoformat(cutoff)-date.fromisoformat(out['observation_date'])).days if out.get('observation_date') else None,
                    last_attempt_utc=meta['fetch_utc'],evidence_sha256=meta.get('sha256'),http=meta['http'],source_url=(finals.get(k) or resolved.get(k) or spec(r))[1])
-        if out['state'] == 'retained' and last.get('source_agency') and last.get('source_url'):
+        # A failed request for a new appendix must not move the old print's link.
+        preserve_edition = r['module'] == 'fd_fm_pdf' and r['country'] != 'India'
+        if out['state'] == 'retained' and last.get('source_url') and (last.get('source_agency') or preserve_edition):
             out['source_url'] = last['source_url']
         output[code]=out
     splice(rows,output,pts,cutoff)
