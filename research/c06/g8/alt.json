@@ -1,0 +1,252 @@
+{
+  "built": "2026-12-16T15:54:12+00:00",
+  "checked_at": "2026-12-16T18:32:59.029859+00:00",
+  "gasoline": {
+    "history_release_and_next": [
+      "2026-12-09",
+      "2026-12-16"
+    ],
+    "latest_publisher": "2026-12-04",
+    "periods": {
+      "4": {
+        "affected_comparisons": 3,
+        "clean_pct": 74.9,
+        "new_count": 720,
+        "old_count": 723,
+        "old_pct": 74.6,
+        "yoy_matches": true
+      },
+      "13": {
+        "affected_comparisons": 12,
+        "clean_pct": 50.6,
+        "new_count": 711,
+        "old_count": 723,
+        "old_pct": 49.7,
+        "yoy_matches": true
+      }
+    },
+    "through": "2026-12-04"
+  },
+  "indeed": {
+    "indeed_au": {
+      "clean_n": 1732,
+      "discrepancies": [],
+      "latest_publisher": "2026-12-04",
+      "matches": [
+        "yoy",
+        "chg",
+        "pct",
+        "pct_n",
+        "vs_base"
+      ],
+      "old_n": 1738,
+      "overlapping_dates": 6,
+      "rank_changed": true,
+      "through": "2026-12-04"
+    },
+    "indeed_ca": {
+      "clean_n": 1732,
+      "discrepancies": [],
+      "latest_publisher": "2026-12-04",
+      "matches": [
+        "yoy",
+        "chg",
+        "pct",
+        "pct_n",
+        "vs_base"
+      ],
+      "old_n": 1738,
+      "overlapping_dates": 6,
+      "rank_changed": true,
+      "through": "2026-12-04"
+    },
+    "indeed_de": {
+      "clean_n": 1732,
+      "discrepancies": [],
+      "latest_publisher": "2026-12-04",
+      "matches": [
+        "yoy",
+        "chg",
+        "pct",
+        "pct_n",
+        "vs_base"
+      ],
+      "old_n": 1738,
+      "overlapping_dates": 6,
+      "rank_changed": false,
+      "through": "2026-12-04"
+    },
+    "indeed_es": {
+      "clean_n": 1732,
+      "discrepancies": [],
+      "latest_publisher": "2026-12-04",
+      "matches": [
+        "yoy",
+        "chg",
+        "pct",
+        "pct_n",
+        "vs_base"
+      ],
+      "old_n": 1738,
+      "overlapping_dates": 6,
+      "rank_changed": true,
+      "through": "2026-12-04"
+    },
+    "indeed_fr": {
+      "clean_n": 1732,
+      "discrepancies": [],
+      "latest_publisher": "2026-12-04",
+      "matches": [
+        "yoy",
+        "chg",
+        "pct",
+        "pct_n",
+        "vs_base"
+      ],
+      "old_n": 1738,
+      "overlapping_dates": 6,
+      "rank_changed": false,
+      "through": "2026-12-04"
+    },
+    "indeed_gb": {
+      "clean_n": 1732,
+      "discrepancies": [],
+      "latest_publisher": "2026-12-04",
+      "matches": [
+        "yoy",
+        "chg",
+        "pct",
+        "pct_n",
+        "vs_base"
+      ],
+      "old_n": 1738,
+      "overlapping_dates": 6,
+      "rank_changed": false,
+      "through": "2026-12-04"
+    },
+    "indeed_ie": {
+      "clean_n": 1732,
+      "discrepancies": [],
+      "latest_publisher": "2026-12-04",
+      "matches": [
+        "yoy",
+        "chg",
+        "pct",
+        "pct_n",
+        "vs_base"
+      ],
+      "old_n": 1738,
+      "overlapping_dates": 6,
+      "rank_changed": true,
+      "through": "2026-12-04"
+    },
+    "indeed_it": {
+      "clean_n": 1732,
+      "discrepancies": [],
+      "latest_publisher": "2026-12-04",
+      "matches": [
+        "yoy",
+        "chg",
+        "pct",
+        "pct_n",
+        "vs_base"
+      ],
+      "old_n": 1738,
+      "overlapping_dates": 6,
+      "rank_changed": false,
+      "through": "2026-12-04"
+    },
+    "indeed_nl": {
+      "clean_n": 1732,
+      "discrepancies": [],
+      "latest_publisher": "2026-12-04",
+      "matches": [
+        "yoy",
+        "chg",
+        "pct",
+        "pct_n",
+        "vs_base"
+      ],
+      "old_n": 1738,
+      "overlapping_dates": 6,
+      "rank_changed": false,
+      "through": "2026-12-04"
+    },
+    "indeed_us": {
+      "clean_n": 1732,
+      "discrepancies": [],
+      "latest_publisher": "2026-12-04",
+      "matches": [
+        "yoy",
+        "chg",
+        "pct",
+        "pct_n",
+        "vs_base"
+      ],
+      "old_n": 1738,
+      "overlapping_dates": 6,
+      "rank_changed": true,
+      "through": "2026-12-04"
+    }
+  },
+  "indeed_method": "https://raw.githubusercontent.com/hiring-lab/job_postings_tracker/master/README.md",
+  "indeed_ranks_changed": 5,
+  "jet": {
+    "history_release_and_next": [
+      "2026-12-09",
+      "2026-12-16"
+    ],
+    "latest_publisher": "2026-12-04",
+    "periods": {
+      "4": {
+        "affected_comparisons": 3,
+        "clean_pct": 25.8,
+        "new_count": 720,
+        "old_count": 723,
+        "old_pct": 25.7,
+        "yoy_matches": true
+      },
+      "13": {
+        "affected_comparisons": 12,
+        "clean_pct": 42.7,
+        "new_count": 711,
+        "old_count": 723,
+        "old_pct": 42.0,
+        "yoy_matches": true
+      }
+    },
+    "through": "2026-12-04"
+  },
+  "snapshot": {
+    "alerts_checked": 14,
+    "counts": {
+      "daily": 42,
+      "daily_with_364_day_reference": 42,
+      "level": 11,
+      "no_touches": 12,
+      "overlays_with_2022": 42,
+      "passages": 7,
+      "ports_economies": 26,
+      "ports_imports": 6,
+      "ports_world": 1,
+      "seasonal_ranks_with_2022": 0,
+      "weekly": 4,
+      "with_2019": 41
+    },
+    "missing_touches": [
+      "jet",
+      "gasoline",
+      "indeed_us",
+      "indeed_gb",
+      "indeed_ca",
+      "indeed_au",
+      "indeed_de",
+      "indeed_fr",
+      "indeed_ie",
+      "indeed_it",
+      "indeed_es",
+      "indeed_nl"
+    ],
+    "stale_alerts": 0
+  }
+}

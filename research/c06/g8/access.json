@@ -1,0 +1,81 @@
+{
+  "checked_at": "2026-12-16T18:01:56.927138+00:00",
+  "publishers": {
+    "DOL": {
+      "checked_at": "2026-12-16T18:22:19.580360+00:00",
+      "reason": "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      "status": "source_blocked"
+    },
+    "DTS": {
+      "reason": "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      "status": "source_blocked"
+    },
+    "EIA_release_table": {
+      "checked_at": "2026-12-16T18:30:16.950399+00:00",
+      "reason": "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      "status": "source_blocked"
+    },
+    "HK": {
+      "reason": "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      "status": "source_blocked"
+    },
+    "HK_arrivals": {
+      "reason": "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      "status": "source_blocked"
+    },
+    "HK_mirror": {
+      "checked_at": "2026-12-16T18:22:19.580378+00:00",
+      "reason": "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      "status": "source_blocked"
+    },
+    "IN": {
+      "reason": "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      "status": "source_blocked"
+    },
+    "Indeed": {
+      "status": "accessible"
+    },
+    "JP": {
+      "status": "accessible"
+    },
+    "KR": {
+      "reason": "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      "status": "source_blocked"
+    },
+    "PH": {
+      "reason": "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      "status": "source_blocked"
+    },
+    "PortWatch": {
+      "reason": "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      "status": "source_blocked"
+    },
+    "TSA": {
+      "reason": "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      "status": "source_blocked"
+    },
+    "TW": {
+      "status": "accessible"
+    },
+    "VN": {
+      "reason": "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      "status": "source_blocked"
+    },
+    "WEI_NY": {
+      "checked_at": "2026-12-16T18:22:19.580375+00:00",
+      "reason": "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      "status": "source_blocked"
+    },
+    "WEI_publisher": {
+      "reason": "<urlopen error Tunnel connection failed: 403 Forbidden>",
+      "status": "source_blocked"
+    },
+    "claims": {
+      "reason": "HTTP Error 503: Service Unavailable",
+      "status": "source_blocked"
+    },
+    "jet": {
+      "status": "accessible"
+    }
+  }
+}

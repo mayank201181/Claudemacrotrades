@@ -1,0 +1,320 @@
+{
+  "built": "2026-12-16T13:07:42+00:00",
+  "chart": {
+    "latest": [
+      "kr_foreign_kospi"
+    ],
+    "opposite": 770,
+    "panels": {
+      "hk_southbound": {
+        "latest_opposite": false,
+        "older_missing_sessions": 0,
+        "opposite_side_of_guide": 91,
+        "plotted": 260
+      },
+      "in_fpi_debt": {
+        "latest_opposite": false,
+        "older_missing_sessions": 0,
+        "opposite_side_of_guide": 5,
+        "plotted": 260
+      },
+      "in_fpi_equity": {
+        "latest_opposite": false,
+        "older_missing_sessions": 0,
+        "opposite_side_of_guide": 57,
+        "plotted": 260
+      },
+      "jp_nonres_bonds": {
+        "latest_opposite": false,
+        "older_missing_sessions": 2,
+        "opposite_side_of_guide": 76,
+        "plotted": 156
+      },
+      "jp_nonres_equity": {
+        "latest_opposite": false,
+        "older_missing_sessions": 2,
+        "opposite_side_of_guide": 51,
+        "plotted": 156
+      },
+      "jp_res_bonds": {
+        "latest_opposite": false,
+        "older_missing_sessions": 2,
+        "opposite_side_of_guide": 54,
+        "plotted": 156
+      },
+      "jp_res_equity": {
+        "latest_opposite": false,
+        "older_missing_sessions": 2,
+        "opposite_side_of_guide": 6,
+        "plotted": 156
+      },
+      "kr_foreign_kosdaq": {
+        "latest_opposite": false,
+        "older_missing_sessions": 0,
+        "opposite_side_of_guide": 49,
+        "plotted": 260
+      },
+      "kr_foreign_kospi": {
+        "latest_opposite": true,
+        "older_missing_sessions": 0,
+        "opposite_side_of_guide": 171,
+        "plotted": 260
+      },
+      "kr_inst_kospi": {
+        "latest_opposite": false,
+        "older_missing_sessions": 0,
+        "opposite_side_of_guide": 62,
+        "plotted": 260
+      },
+      "kr_retail_kospi": {
+        "latest_opposite": false,
+        "older_missing_sessions": 0,
+        "opposite_side_of_guide": 98,
+        "plotted": 260
+      },
+      "ph_foreign": {
+        "latest_opposite": false,
+        "older_missing_sessions": 0,
+        "opposite_side_of_guide": 11,
+        "plotted": 260
+      },
+      "tw_foreign": {
+        "latest_opposite": false,
+        "older_missing_sessions": 0,
+        "opposite_side_of_guide": 5,
+        "plotted": 107
+      },
+      "vn_foreign": {
+        "latest_opposite": false,
+        "older_missing_sessions": 7,
+        "opposite_side_of_guide": 34,
+        "plotted": 260
+      }
+    },
+    "points": 3071
+  },
+  "checked_at": "2026-12-16T18:20:09.157421+00:00",
+  "checks": {
+    "hk_southbound": {
+      "as_published_differences": [],
+      "fx_end": "2026-12-15",
+      "fx_start": "2026-11-18",
+      "history_match": true,
+      "missing": 0,
+      "through": "2026-12-16"
+    },
+    "in_fpi_debt": {
+      "as_published_differences": [],
+      "fx_end": "2026-12-15",
+      "fx_start": "2026-11-17",
+      "history_match": true,
+      "missing": 0,
+      "through": "2026-12-16"
+    },
+    "in_fpi_equity": {
+      "as_published_differences": [],
+      "fx_end": "2026-12-15",
+      "fx_start": "2026-11-17",
+      "history_match": true,
+      "missing": 0,
+      "through": "2026-12-16"
+    },
+    "jp_nonres_bonds": {
+      "as_published_differences": [],
+      "fx_end": "2026-12-04",
+      "fx_start": "2026-11-06",
+      "history_match": true,
+      "missing": 2,
+      "through": "2026-12-05"
+    },
+    "jp_nonres_equity": {
+      "as_published_differences": [],
+      "fx_end": "2026-12-04",
+      "fx_start": "2026-11-06",
+      "history_match": true,
+      "missing": 2,
+      "through": "2026-12-05"
+    },
+    "jp_res_bonds": {
+      "as_published_differences": [],
+      "fx_end": "2026-12-04",
+      "fx_start": "2026-11-06",
+      "history_match": true,
+      "missing": 2,
+      "through": "2026-12-05"
+    },
+    "jp_res_equity": {
+      "as_published_differences": [],
+      "fx_end": "2026-12-04",
+      "fx_start": "2026-11-06",
+      "history_match": true,
+      "missing": 2,
+      "through": "2026-12-05"
+    },
+    "kr_foreign_kosdaq": {
+      "as_published_differences": [],
+      "fx_end": "2026-12-15",
+      "fx_start": "2026-11-18",
+      "history_match": true,
+      "missing": 0,
+      "through": "2026-12-16"
+    },
+    "kr_foreign_kospi": {
+      "as_published_differences": [],
+      "fx_end": "2026-12-15",
+      "fx_start": "2026-11-18",
+      "history_match": true,
+      "missing": 0,
+      "through": "2026-12-16"
+    },
+    "kr_inst_kospi": {
+      "as_published_differences": [],
+      "fx_end": "2026-12-15",
+      "fx_start": "2026-11-18",
+      "history_match": true,
+      "missing": 0,
+      "through": "2026-12-16"
+    },
+    "kr_retail_kospi": {
+      "as_published_differences": [],
+      "fx_end": "2026-12-15",
+      "fx_start": "2026-11-18",
+      "history_match": true,
+      "missing": 0,
+      "through": "2026-12-16"
+    },
+    "ph_foreign": {
+      "as_published_differences": [],
+      "fx_end": "2026-12-11",
+      "fx_start": "2026-11-11",
+      "history_match": true,
+      "missing": 0,
+      "through": "2026-12-11"
+    },
+    "tw_foreign": {
+      "as_published_differences": [],
+      "fx_end": "2026-12-15",
+      "fx_start": "2026-11-18",
+      "history_match": true,
+      "missing": 0,
+      "through": "2026-12-16"
+    },
+    "vn_foreign": {
+      "as_published_differences": [],
+      "fx_end": "2026-12-15",
+      "fx_start": "2026-11-17",
+      "history_match": true,
+      "missing": 7,
+      "through": "2026-12-16"
+    }
+  },
+  "daily_with_earlier_fx_end": [
+    "kr_foreign_kospi",
+    "kr_foreign_kosdaq",
+    "tw_foreign",
+    "hk_southbound",
+    "vn_foreign",
+    "in_fpi_equity",
+    "in_fpi_debt"
+  ],
+  "hk_both_legs_reconcile": 1836,
+  "hourly_ny_end": {
+    "HKD": {
+      "last": "2026-12-15",
+      "last_match": true,
+      "matched": 22,
+      "n": 22
+    },
+    "INR": {
+      "last": "2026-12-15",
+      "last_match": true,
+      "matched": 22,
+      "n": 22
+    },
+    "JPY": {
+      "last": "2026-12-15",
+      "last_match": true,
+      "matched": 22,
+      "n": 22
+    },
+    "KRW": {
+      "last": "2026-12-15",
+      "last_match": true,
+      "matched": 22,
+      "n": 22
+    },
+    "PHP": {
+      "last": "2026-12-15",
+      "last_match": true,
+      "matched": 22,
+      "n": 22
+    },
+    "TWD": {
+      "last": "2026-12-15",
+      "last_match": true,
+      "matched": 22,
+      "n": 22
+    },
+    "VND": {
+      "last": "2026-12-15",
+      "last_match": true,
+      "matched": 22,
+      "n": 22
+    }
+  },
+  "mof": {
+    "all_second_year": true,
+    "corrected_field_differences": {
+      "n_obs": 4,
+      "pct_last": 4,
+      "pct_long": 2,
+      "pct_mid": 2,
+      "ytd": 4,
+      "ytd_prev": 4
+    },
+    "first": "2005-01-08",
+    "last": "2026-12-05",
+    "omitted": [
+      "2007-01-06",
+      "2008-01-05",
+      "2009-01-03",
+      "2010-01-02",
+      "2011-01-01",
+      "2013-01-05",
+      "2014-01-04",
+      "2015-01-03",
+      "2016-01-02",
+      "2018-01-06",
+      "2019-01-05",
+      "2020-01-04",
+      "2021-01-02",
+      "2022-01-01",
+      "2024-01-06",
+      "2025-01-04",
+      "2026-01-03"
+    ],
+    "weeks": 1144
+  },
+  "raw_fx_counts": {
+    "HKD": 4703,
+    "INR": 4702,
+    "JPY": 4704,
+    "KRW": 4704,
+    "PHP": 4700,
+    "TWD": 4419,
+    "VND": 4702
+  },
+  "raw_fx_total": 32634,
+  "source_rows": {
+    "hk": 1836,
+    "kosdaq": 1954,
+    "kospi": 1954,
+    "mof": 1127,
+    "nsdl": 712,
+    "ph": 381,
+    "twse": 126,
+    "vn": 1980
+  },
+  "twse_direct_dealer_inclusive_match": true,
+  "vn_net_equals_buy_minus_sell": 1980
+}

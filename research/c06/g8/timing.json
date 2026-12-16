@@ -1,0 +1,343 @@
+{
+  "anchors": {
+    "anchor_days": {
+      "Christmas": 180,
+      "Easter": 135,
+      "Golden Week": 117,
+      "Independence Day": 99,
+      "Labor Day": 54,
+      "Lunar New Year": 513,
+      "Memorial Day": 54,
+      "Thanksgiving": 135
+    },
+    "korean_day_differs": [
+      2027,
+      2028
+    ],
+    "sg_lunar_anchors": 12
+  },
+  "daily_calendar_conditional": {
+    "Lunar and Golden Week 2020-01-01 2026-12-11": {
+      "as_of": "2026-12-11",
+      "calendar_checks": {
+        "7": {
+          "eligible_post_exclusion": 1346,
+          "legacy_windows_touching_exclusion": 0
+        },
+        "28": {
+          "eligible_post_exclusion": 1325,
+          "legacy_windows_touching_exclusion": 20
+        },
+        "91": {
+          "eligible_post_exclusion": 1262,
+          "legacy_windows_touching_exclusion": 83
+        }
+      },
+      "examined": 345,
+      "legacy_7d_published": 1345,
+      "legacy_post_exclusion": 1345,
+      "min_distinct_prior_dates": 20,
+      "series": 10,
+      "windows_reusing_a_comparator": 54
+    },
+    "Lunar and Golden Week 2024-03-01 2026-12-15": {
+      "as_of": "2026-12-15",
+      "calendar_checks": {
+        "7": {
+          "eligible_post_exclusion": 1020,
+          "legacy_windows_touching_exclusion": 0
+        },
+        "28": {
+          "eligible_post_exclusion": 1020,
+          "legacy_windows_touching_exclusion": 0
+        },
+        "91": {
+          "eligible_post_exclusion": 1020,
+          "legacy_windows_touching_exclusion": 0
+        }
+      },
+      "examined": 349,
+      "legacy_7d_published": 1020,
+      "legacy_post_exclusion": 1020,
+      "min_distinct_prior_dates": 20,
+      "series": 1,
+      "windows_reusing_a_comparator": 54
+    },
+    "US 2023-01-01 2026-12-15": {
+      "as_of": "2026-12-15",
+      "calendar_checks": {
+        "7": {
+          "eligible_post_exclusion": 1350,
+          "legacy_windows_touching_exclusion": 0
+        },
+        "28": {
+          "eligible_post_exclusion": 1329,
+          "legacy_windows_touching_exclusion": 20
+        },
+        "91": {
+          "eligible_post_exclusion": 1266,
+          "legacy_windows_touching_exclusion": 83
+        }
+      },
+      "examined": 349,
+      "legacy_7d_published": 1349,
+      "legacy_post_exclusion": 1349,
+      "min_distinct_prior_dates": 14,
+      "series": 1,
+      "windows_reusing_a_comparator": 91
+    },
+    "plain 2020-01-01 2026-12-11": {
+      "as_of": "2026-12-11",
+      "calendar_checks": {
+        "7": {
+          "eligible_post_exclusion": 1346,
+          "legacy_windows_touching_exclusion": 0
+        },
+        "28": {
+          "eligible_post_exclusion": 1325,
+          "legacy_windows_touching_exclusion": 20
+        },
+        "91": {
+          "eligible_post_exclusion": 1262,
+          "legacy_windows_touching_exclusion": 83
+        }
+      },
+      "examined": 345,
+      "legacy_7d_published": 1345,
+      "legacy_post_exclusion": 1345,
+      "min_distinct_prior_dates": 28,
+      "series": 23,
+      "windows_reusing_a_comparator": 0
+    },
+    "plain 2020-01-01 2026-12-13": {
+      "as_of": "2026-12-13",
+      "calendar_checks": {
+        "7": {
+          "eligible_post_exclusion": 1348,
+          "legacy_windows_touching_exclusion": 0
+        },
+        "28": {
+          "eligible_post_exclusion": 1327,
+          "legacy_windows_touching_exclusion": 20
+        },
+        "91": {
+          "eligible_post_exclusion": 1264,
+          "legacy_windows_touching_exclusion": 83
+        }
+      },
+      "examined": 347,
+      "legacy_7d_published": 1347,
+      "legacy_post_exclusion": 1347,
+      "min_distinct_prior_dates": 28,
+      "series": 7,
+      "windows_reusing_a_comparator": 0
+    }
+  },
+  "limits": "Observation weeks, latest vintage. Friday paired with Saturday for claims/WEI. A +4 offset pairs X with Y four weeks later. Phases overlap one another. No historical availability clock or inferential test. These are cross-checks, not predictive leads.",
+  "paired_histories": {
+    "tsa_to_gasoline": {
+      "first_difference_by_target_week_offset": {
+        "-4": [
+          0.212,
+          0.084,
+          -0.166,
+          0.493
+        ],
+        "0": [
+          -0.208,
+          -0.012,
+          -0.102,
+          -0.459
+        ],
+        "4": [
+          0.075,
+          -0.071,
+          0.4,
+          0.482
+        ]
+      },
+      "from_x": "2024-10-11",
+      "matched_weeks": 109,
+      "observations_per_phase": [
+        28,
+        27,
+        27,
+        27
+      ],
+      "pearson_by_target_week_offset": {
+        "-4": [
+          0.125,
+          0.131,
+          -0.064,
+          0.299
+        ],
+        "0": [
+          0.008,
+          0.054,
+          0.013,
+          -0.067
+        ],
+        "4": [
+          0.093,
+          0.06,
+          0.274,
+          0.267
+        ]
+      },
+      "through_x": "2026-11-06"
+    },
+    "tsa_to_jet": {
+      "first_difference_by_target_week_offset": {
+        "-4": [
+          0.42,
+          0.211,
+          -0.42,
+          0.033
+        ],
+        "0": [
+          -0.189,
+          0.097,
+          0.505,
+          0.126
+        ],
+        "4": [
+          0.234,
+          -0.175,
+          -0.039,
+          -0.044
+        ]
+      },
+      "from_x": "2024-10-11",
+      "matched_weeks": 109,
+      "observations_per_phase": [
+        28,
+        27,
+        27,
+        27
+      ],
+      "pearson_by_target_week_offset": {
+        "-4": [
+          0.248,
+          0.139,
+          -0.12,
+          0.069
+        ],
+        "0": [
+          0.03,
+          0.081,
+          0.331,
+          0.109
+        ],
+        "4": [
+          0.07,
+          -0.115,
+          0.01,
+          0.028
+        ]
+      },
+      "through_x": "2026-11-06"
+    },
+    "us_postings_to_claims": {
+      "first_difference_by_target_week_offset": {
+        "-4": [
+          -0.121,
+          -0.035,
+          -0.063,
+          -0.233
+        ],
+        "0": [
+          -0.071,
+          -0.237,
+          -0.257,
+          0.093
+        ],
+        "4": [
+          0.022,
+          0.234,
+          0.294,
+          0.035
+        ]
+      },
+      "from_x": "2023-05-26",
+      "matched_weeks": 181,
+      "observations_per_phase": [
+        46,
+        45,
+        45,
+        45
+      ],
+      "pearson_by_target_week_offset": {
+        "-4": [
+          -0.685,
+          -0.661,
+          -0.68,
+          -0.705
+        ],
+        "0": [
+          -0.717,
+          -0.704,
+          -0.726,
+          -0.716
+        ],
+        "4": [
+          -0.72,
+          -0.676,
+          -0.696,
+          -0.719
+        ]
+      },
+      "through_x": "2026-11-06"
+    },
+    "withheld_to_wei": {
+      "first_difference_by_target_week_offset": {
+        "-4": [
+          0.04,
+          -0.024,
+          -0.031,
+          -0.128
+        ],
+        "0": [
+          -0.16,
+          0.355,
+          -0.046,
+          0.023
+        ],
+        "4": [
+          -0.009,
+          -0.289,
+          0.073,
+          0.205
+        ]
+      },
+      "from_x": "2023-05-26",
+      "matched_weeks": 181,
+      "observations_per_phase": [
+        46,
+        45,
+        45,
+        45
+      ],
+      "pearson_by_target_week_offset": {
+        "-4": [
+          0.193,
+          0.209,
+          0.192,
+          0.141
+        ],
+        "0": [
+          0.087,
+          0.385,
+          0.236,
+          0.253
+        ],
+        "4": [
+          0.117,
+          0.194,
+          0.331,
+          0.335
+        ]
+      },
+      "through_x": "2026-11-06"
+    }
+  }
+}
