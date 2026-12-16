@@ -32,7 +32,7 @@ def unit_text(country, ind, unit, agency):
     if ind == 'participation_rate' and u.startswith('Percentage of working age population'):
         return '% of population aged 15 to 64 (OECD definition; national headlines often use 15+)'
     if ind in ('yield_10y', 'rates_curve_yield_10y') and oecd:
-        return '% p.a., monthly average'
+        return '% p.a., OECD monthly average' if country in ('Australia', 'South Korea') else '% p.a., monthly average'
     if u.lower() in ('%', 'percent', 'per cent'):
         if ind == 'real_gdp_qoq':
             return '% q/q (unannualised)'
@@ -124,17 +124,34 @@ for code, s in sorted(snap['series'].items()):
     if isinstance(v, float):
         v = round(v, 4 if abs(v) < 10 else 2)
     chg = s.get('three_month_change')
+    note = (m.get('notes') or '')[:220]
+    target = None
+    if s['country'] != 'India' and s['indicator'].startswith('imf_') and s['indicator'].endswith(('_this_year','_next_year')):
+        # An outage at New Year can leave the prior target in one slot only.
+        # Neither today's date nor the WEO issue date determines the retained target.
+        year = s.get('weo_year')
+        if isinstance(year,int) and 1900 <= year <= 9999:
+            target = year
+        note = ('WEO reference year ' + (str(target) if target else 'unverified')
+                + '. Date is the WEO publication date. Fiscal years follow IMF labels.'
+                + (' Inflation is the annual average.' if s['indicator'].startswith('imf_inflation_') else ''))
     rows.append({
         'c': s['country'], 'b': m.get('block', ''), 'i': s['indicator'], 'v': v, 'u': (m.get('unit_text') if str(m.get('row_origin','')).upper().startswith('A46') else '') or unit_text(s['country'], s['indicator'], s.get('unit'), m.get('agency', '')),
         'd': s.get('observation_date'), 'age': s.get('observation_age_days'), 'dir': s.get('three_month_direction'),
         'chg': round(chg, 4) if isinstance(chg, float) else chg, 'pct': s.get('percentile_10y'), 'pcts': s.get('percentile') or {}, 'n10': s.get('n_10y'),
-        'st': s.get('state'), 'f': s.get('frequency') or '', 'ag': (pub_ag.get((s['country'], s['indicator'])) if s.get('splice_date') else None) or m.get('agency', ''),
+        'st': s.get('state'), 'f': s.get('frequency') or '', 'ag': s.get('source_agency') or (pub_ag.get((s['country'], s['indicator'])) if s.get('splice_date') else None) or m.get('agency', ''),
         # The map's fallback column is a readable page on some rows and plain text on others: only a URL makes a link.
         'src': s.get('source_url', '') if s.get('splice_date') or not (m.get('fallback') or '').startswith('http') else m['fallback'],
         'sj': s.get('splice_date'),
-        'note': (m.get('notes') or '')[:220],
+        **({'prev': s['previous_observation']} if s.get('previous_observation')
+           and chg is None and not s.get('percentile') and s['country'] != 'India' else {}),
+        'note': note,
+        **({'weo_year': target} if target else {}),
         # Why the last fetch failed ("HTTP 403", TLS error), for the daily desk health check (13 Dec 2026).
         'e': (str(s.get('error'))[:90] if s.get('state') != 'ok' and s.get('error') else None),
+        **({'last_good_utc': s['last_success_utc']} if s['country'] != 'India' and s.get('state') == 'retained'
+           and s.get('last_success_utc') else {}),
+        **({'benchmark_date': s['benchmark_date']} if s.get('benchmark_date') else {}),
     })
 rows=prepare_money_rows(rows)
 # Calendar (Astra A30, 29 Nov 2026): data releases and central bank decisions, next 120 days, times in SGT.
@@ -274,6 +291,7 @@ cal = sorted(groups.values(), key=lambda g: (g['d'], g['t'] or '99', g['c']))
 # passed but is newer than a daily policy line's last observation means the source has not caught up (BIS publishes
 # weekly and can lag weeks). The line keeps its value and is flagged, never shown as current.
 decided = {}
+untimed_today = {}
 _now = datetime.fromisoformat(snap['fetch_utc']).astimezone(SGT) if snap.get('fetch_utc') else None
 for r in csv.DictReader((ROOT / 'cb_meetings.csv').open(encoding='utf-8')):
     if r['event_type'] != 'policy decision' or not r['decision_date']:
@@ -281,6 +299,13 @@ for r in csv.DictReader((ROOT / 'cb_meetings.csv').open(encoding='utf-8')):
     standard = r['country'] == 'United States' and not r['decision_time_local']
     d, t = when(r['decision_date'], '14:00' if standard else r['decision_time_local'], r['tz'])
     done = d < today or (d == today and t and _now is not None and _now.strftime('%H:%M') >= t)
+    # An untimed meeting is unconfirmed throughout the publisher's day.
+    # Use that same clock when switching to the completed-meeting warning.
+    if _now and not t and r['tz'] and r['country'] != 'India':
+        local_day = _now.astimezone(ZoneInfo(r['tz'])).date().isoformat()
+        done = r['decision_date'] < local_day
+        if r['decision_date'] == local_day:
+            untimed_today[r['country']] = r['decision_date']
     if done and r['decision_date'] > decided.get(r['country'], ''):
         decided[r['country']] = r['decision_date']
 for row in rows:
@@ -292,6 +317,17 @@ instant = datetime.fromisoformat(snap['fetch_utc']).astimezone(SGT) if snap.get(
 clock = instant.strftime('%H:%M') if instant and instant.date() == today else ''
 for row in rows:
     key = row['c'], row['i']
+    if row['c'] != 'India' and row['i'] in ('policy_rate', 'last_rate_change', 'rates_curve_policy_rate',
+                                               'y2_less_policy', 'overnight_less_policy'):
+        owner = 'Euro area' if row['c'] in derive.EURO else row['c']
+        policy = snap['series'].get(owner + '/policy_rate', {})
+        through = policy.get('observation_date')
+        # A change-only source can legitimately be old. The daily BIS
+        # history, published weekly, is verified only up to its last point.
+        decision = untimed_today.get(owner) or decided.get(owner)
+        if (decision and not row.get('pending') and through and through < decision
+                and 'weekly publication' in policy.get('frequency', '').lower()):
+            row['policy_check'] = decision
     if key in lag:
         scheduled, period = lag[key]
         row['lag'] = f'{period} due {scheduled}'

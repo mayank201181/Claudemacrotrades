@@ -63,11 +63,18 @@ def parse(body,row):
             if not m:raise ValueError('Missing export value and USD unit')
             return [(period.isoformat(),float(m[1].replace(' ','')))]
         if p['tag']=='INPP':
-            m=re.search(r'INPP total, incluido petr.leo, (.{1,110}?) a tasa anual',summary,re.I)
-            n=re.search(r'(-?\d+(?:[.,]\d+)?) ?%(?: a tasa)?$',m[1].strip()) if m else None
-            if not n:raise ValueError('Unrecognized INPP total y/y comparator')
-            v=float(n[1].replace(',','.'))
-            if any(a in m[1].lower() for a in ['disminuy','disminu','cay','reduj','decrec']):raise ValueError('Annual sign requires review')
+            # The total including oil can fall m/m while rising y/y. An
+            # explicit annual verb takes priority over a shared monthly one.
+            verbs = {'aumentó':1,'creció':1,'incrementó':1,'subió':1,
+                     'disminuyó':-1,'decreció':-1,'cayó':-1,'bajó':-1,'redujo':-1}
+            verb = r'(?:se )?(' + '|'.join(verbs) + ')'
+            number = r'\d+(?:[.,]\d+)?'
+            m = re.search(r'inpp total, incluido petróleo, (?:' + verb + ' ' + number
+                          + r' ?% a tasa mensual (?:y|e) )?(?:' + verb + r' )?(' + number
+                          + r') ?% a tasa anual\b', summary.lower())
+            if not m or not (m[2] or m[1]):
+                raise ValueError('Unrecognized INPP total y/y comparator')
+            v = float(m[3].replace(',','.')) * verbs[m[2] or m[1]]
             return [(period.isoformat(),v)]
     if p['kind']=='mx_sheet':
         rows=list(sheet_rows(body,p['sheet']))

@@ -174,13 +174,25 @@ def _mmean(series):
     return {k: sum(x) / len(x) for k, x in acc.items()}
 
 
-def _spread(y, base):
+def _spread(y, base, details=None, monthly=None):
     """y less base in bp: a daily line on the same date (base up to 7 days earlier); a monthly-average line against
     the base's mean over the same calendar month, so an average is never set against a single day."""
-    if _monthly(y) and not _monthly(base):
+    if monthly is None:
+        monthly = _monthly(y) and not _monthly(base)
+    if monthly:
+        if details is not None:
+            details['frequency'] = 'monthly'
         mm = _mmean(base)
         return [(d.isoformat(), round(100 * (v - mm[(d.year, d.month)]), 2)) for d, v in y if (d.year, d.month) in mm]
-    return [(d.isoformat(), round(100 * (v - b), 2)) for d, v in y if (b := _asof(base, d, 7)) is not None]
+    result = [(d.isoformat(), round(100 * (v - b), 2)) for d, v in y if (b := _asof(base, d, 7)) is not None]
+    # Keep the established local observation date. A carried leg can be older
+    # and must age independently on the page and in the publication receipt.
+    if details is not None and result:
+        last = _d(result[-1][0])
+        benchmark = next(day for day, _ in reversed(base) if day <= last)
+        if benchmark < last:
+            details['benchmark_date'] = benchmark.isoformat()
+    return result
 
 
 def _ser(points):
@@ -216,7 +228,7 @@ DERIVED = [
     ('real_policy_rate', 'policy', 'monthly', 'pp, policy rate less core CPI y/y',
      'Policy rate on the CPI date less core CPI y/y (headline where no core is fetched). Positive = restrictive in real terms. Computed by the desk from the two lines on this page.'),
     ('y2_less_policy', 'markets', 'daily', 'bp, 2y yield less policy rate',
-     'What the 2y prices beyond today\'s policy rate: negative = cuts priced, positive = hikes or term premium. Computed by the desk.'),
+     'The 2y yield less the policy rate on the observation date. Both signs can reflect term, credit and liquidity premia as well as rate expectations.'),
     ('overnight_less_policy', 'rates_curve', 'daily', 'bp, overnight rate less policy rate',
      'Overnight market rate on this page less the policy rate in force that day: above zero = liquidity tight or a hike '
      'being traded, below = surplus liquidity. Computed by the desk (16 Dec 2026).'),
@@ -238,9 +250,11 @@ NOTES = {}
 DERIVED.extend(money.DEFINITIONS)
 
 
-def derive(pts, countries, adjustments, money_pts=None, money_rows=None):
+def derive(pts, countries, adjustments, money_pts=None, money_rows=None, spread_info=None):
     """pts: {(country, indicator): [(iso_date, value)]} after transforms. Returns {(country, indicator): points}."""
     out = {}
+    if spread_info is None:
+        spread_info = {}
     us10 = _ser(pts.get(('United States', 'yield_10y'), []))
     de10 = _ser(pts.get(('Germany', 'yield_10y'), []))
     for c in countries:
@@ -281,22 +295,22 @@ def derive(pts, countries, adjustments, money_pts=None, money_rows=None):
         slope = _ser(pts.get((c, 'slope_2s10s'), []))
         if slope:
             out[(c, 'curve_2s10s')] = [(d.isoformat(), round(v, 2)) for d, v in slope]
+            agency = (money_rows or {}).get((c, 'slope_2s10s'), {}).get('agency')
+            if agency == 'Reserve Bank of Australia':
+                spread_info[(c, 'curve_2s10s')] = {'curve_basis': 'RBA daily zero-coupon'}
+            if agency == 'Asian Development Bank / AsianBondsOnline' and c == 'South Korea':
+                spread_info[(c, 'curve_2s10s')] = {'curve_basis': 'ADB daily close'}
         elif y2 and y10:
-            if _spacing(y10) > 20 and _spacing(y2) < 10:
-                months = {}
-                for d, v in y2:
-                    months.setdefault((d.year, d.month), []).append(v)
-                r = [(d.isoformat(), round(100 * (v - sum(m) / len(m)), 2)) for d, v in y10 if (m := months.get((d.year, d.month)))]
-            else:
-                r = [(d.isoformat(), round(100 * (v - b), 2)) for d, v in y10 if (b := _asof(y2, d, 7)) is not None]
+            r = _spread(y10, y2, spread_info.setdefault((c, 'curve_2s10s'), {}),
+                        monthly=_spacing(y10) > 20 and _spacing(y2) < 10)
             if r:
                 out[(c, 'curve_2s10s')] = r
         if c != 'United States' and us10 and y10:
-            r = _spread(y10, us10)
+            r = _spread(y10, us10, spread_info.setdefault((c, 'spread_10y_ust'), {}))
             if r:
                 out[(c, 'spread_10y_ust')] = r
         if c in EURO and c != 'Germany' and de10 and y10:
-            r = _spread(y10, de10)
+            r = _spread(y10, de10, spread_info.setdefault((c, 'spread_10y_bund'), {}))
             if r:
                 out[(c, 'spread_10y_bund')] = r
         mom = pts.get((c, 'core_cpi_mom'), [])

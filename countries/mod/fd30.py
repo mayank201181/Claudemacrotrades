@@ -49,7 +49,11 @@ def parse(body,row):
  if k=='travel':
   return sorted((end(r['TIME_PERIOD']),float(r['OBS_VALUE'])) for r in rr if r['INDICATOR']==p['s'] and r['FREQUENCY']=='A' and r['BOP_ACCOUNTING_ENTRY']=='CD_T')
  if k=='weforecast':
-  fiscal_year=today.year+int(p['offset']);return sorted((r['PUBLICATION_DATE'][:10],float(r['OBS_VALUE'])) for r in rr if r['INDICATOR']==p['s'] and int(r['TIME_PERIOD'])==fiscal_year)
+  fiscal_year=today.year+int(p['offset'])
+  # The selected reference year can change while PUBLICATION_DATE stays fixed.
+  # Return the selection via this parse's private copy of the source row.
+  if p['c']!='IND':row['_weo_year']=fiscal_year
+  return sorted((r['PUBLICATION_DATE'][:10],float(r['OBS_VALUE'])) for r in rr if r['INDICATOR']==p['s'] and int(r['TIME_PERIOD'])==fiscal_year)
  if k=='weactual':
   out=[]
   for r in rr:

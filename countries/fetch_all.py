@@ -80,6 +80,13 @@ def metrics(points, row):
         i = opts[-1]; delta=value-points[i][1]
         out.update(three_month_direction='up' if delta>0 else 'down' if delta<0 else 'flat',
                    three_month_change=delta,comparison_date=dates[i].isoformat())
+    elif (row.get('country') != 'India' and len(points) >= 2 and dates[-2] < latest
+          and isinstance(points[-2][1], (float, int)) and row['indicator'] in {
+              'fx_turnover', 'policy_rate', 'loan_to_deposit', 'npl_ratio',
+              'consumer_confidence', 'exports_to_china_share', 'monthly_fiscal'}):
+        # These public levels include surveys and change-only policy series.
+        # Keep the dated prior separate from the existing three-month fields.
+        out['previous_observation'] = dict(date=dates[-2].isoformat(), change=value-points[-2][1])
     # Percentile of the latest value in its own last 1, 2, 5 and 10 years (owner's ask 28 Nov 2026: a window switch on
     # the page). Each window needs the history to reach back to its start and about 90% of the points its frequency
     # gives (the 10-year rule Astra set, scaled by years); annual series get 5 and 10 years only.
@@ -152,8 +159,18 @@ def splice(rows, output, pts, cutoff):
             base['publisher'] = {**info, 'used': False, 'why': 'aggregator line failed today'}; continue
         if not new or (feed or {}).get('state') != 'ok':
             base['publisher'] = {**info, 'used': False, 'why': 'publisher feed failed today'}; continue
-        hd = dict(hist); bad = [d for d, v in new if d in hd and not _close(v, hd[d], base.get('unit'))]
-        if tgt in ('policy_rate', 'rates_curve_policy_rate'):
+        hd = dict(hist)
+        if r['module'] == 'official_rates':
+            # These series use identical units, maturities and instruments.
+            # Never bridge a regime break, sparse overlap or even a 1 bp revision.
+            overlap = [(d, v) for d, v in new if d in hd]
+            if len(overlap) < 3 or (date.fromisoformat(hist[-1][0]) - date.fromisoformat(overlap[-1][0])).days > 7:
+                base['publisher'] = {**info, 'used': False, 'why': 'no recent rate overlap'}
+                continue
+            bad = [d for d, v in overlap if abs(v - hd[d]) > 1e-6]
+        else:
+            bad = [d for d, v in new if d in hd and not _close(v, hd[d], base.get('unit'))]
+        if r['module'] != 'official_rates' and tgt in ('policy_rate', 'rates_curve_policy_rate'):
             # Publisher and BIS can date a rate change a day or two apart (ECB: announcement vs effective day,
             # 17/18 Sep 2024); a mismatch within 3 days of a change in either series is not a disagreement.
             moves = {date.fromisoformat(d) for s in (hist, new) for (_, a), (d, b) in zip(s, s[1:]) if a != b}
@@ -170,6 +187,11 @@ def splice(rows, output, pts, cutoff):
         base.update(m); base.update(state='ok', source_url=feed.get('source_url'), last_success_utc=feed.get('last_success_utc'),
                     observation_age_days=(date.fromisoformat(cutoff) - date.fromisoformat(m['observation_date'])).days,
                     aggregator_date=last, splice_date=add[0][0], publisher={**info, 'used': True, 'added': len(add)})
+        if r['module'] == 'official_rates' or (c != 'India' and tgt in ('policy_rate','rates_curve_policy_rate')):
+            base['source_agency'] = r['agency']
+            base['publisher']['feed_sha256'] = feed.get('evidence_sha256')
+            if feed.get('prior_year_sha256'):
+                base['publisher']['prior_year_sha256'] = feed['prior_year_sha256']
 def follow_rate_changes(output, pts, cutoff):
     """A policy rate spliced from its publisher can be newer than the aggregator's last_rate_change (16 Dec 2026:
     India's 4 Dec and Canada's 9 Dec moves). Take the change date from the merged series when it is newer."""
@@ -180,15 +202,28 @@ def follow_rate_changes(output, pts, cutoff):
         series = [(d, v) for d, v in pts.get((c, 'policy_rate')) or [] if isinstance(v, (int, float))]
         moved = [d for (_, a), (d, b) in zip(series, series[1:]) if abs(a - b) > 1e-9]
         lr = output.get(c + '/last_rate_change')
-        if not moved or not lr or str(lr.get('value') or '') >= moved[-1]:
+        if not moved or not lr:
+            continue
+        previous = str(lr.get('value') or '')
+        # An accepted tail may confirm the same change again while BIS
+        # still stops earlier. This also clears a retained BIS fallback.
+        confirmed = (c != 'India' and lr.get('state') == 'retained'
+                     and base.get('splice_date') and moved[-1] >= base['splice_date'])
+        if previous > moved[-1] or (previous == moved[-1] and not confirmed):
             continue
         lr.update(value=moved[-1], observation_date=moved[-1], state='ok',
                   observation_age_days=(date.fromisoformat(cutoff) - date.fromisoformat(moved[-1])).days,
                   source_url=base.get('source_url'), publisher={'used': True, 'why': 'change date from the publisher policy rate'})
+        if base.get('source_agency'):
+            lr.update(source_agency=base['source_agency'], splice_date=moved[-1],
+                      last_success_utc=base['last_success_utc'])
+            lr.pop('error', None)
 def read_map(path=None):
     with (path or ROOT/'source_map.csv').open(encoding='utf-8',newline='') as f:
         rows=[r for r in csv.DictReader(f) if r['status']=='PASS']
     for r in rows:
+        if r['module'] == 'official_rates' and '{year}' in r['url']:
+            r['url'] = r['url'].format(year=datetime.now(ZoneInfo('America/New_York')).year)
         for k,default in [('params',{}),('headers',{}),('payload',None),('discover',False),('discover_second',False),('detail_headers',{})]:
             if not r.get(k):r[k]=default
             else:
@@ -286,7 +321,15 @@ def atomic_write(path,obj):
         json.dump(obj,f,ensure_ascii=False,sort_keys=True,indent=1,allow_nan=False);f.write('\n')
     os.replace(f.name,path)
 def refresh(rows,previous,cutoff,workers,raw,requested_on):
-    base=get_batches([spec(r) for r in rows],workers,raw)
+    # The January Treasury file may contain too few dates for the overlap
+    # guard. Read the adjoining official vintage without relaxing that guard.
+    prior_year = {}
+    for r in rows:
+        if r['module'] == 'official_rates' and r['params']['source'] == 'treasury':
+            ny = datetime.fromisoformat(requested_on).astimezone(ZoneInfo('America/New_York'))
+            if ny.month == 1 and r['url'].endswith(f'-{ny.year}.csv'):
+                prior_year[spec(r)] = spec(r, r['url'].replace(f'-{ny.year}.csv', f'-{ny.year-1}.csv'))
+    base=get_batches([spec(r) for r in rows] + list(set(prior_year.values())),workers,raw)
     modules={r['module']:importlib.import_module(r['module']) for r in rows}
     resolved={};errors={}
     for r in rows:
@@ -320,22 +363,44 @@ def refresh(rows,previous,cutoff,workers,raw,requested_on):
         k=(r['country'],r['indicator']); code='/'.join(k)
         body,meta=known[finals.get(k) or resolved.get(k) or spec(r)]
         last=prior.get(code) or {}
+        horizon = cutoff
+        # SGS 432 can include the next local policy day after midnight SGT.
+        # Keep the published desk date but cap observations in Brasilia time.
+        if r['country'] == 'Brazil' and (r.get('splice_into') or r['indicator']) in (
+                'policy_rate', 'rates_curve_policy_rate', 'last_rate_change'):
+            local = datetime.fromisoformat(meta['fetch_utc']).astimezone(ZoneInfo('America/Sao_Paulo'))
+            horizon = min(cutoff, local.date().isoformat())
+            if (last.get('observation_date') or '') > horizon:
+                last = {}
         # A line whose source was replaced starts clean: the old source's value is never carried under the new one,
         # and its date never blocks the new one (30 Nov 2026: five A36 lines showed the old aggregator value).
         if (last.get('module') and last['module']!=r['module']) or last.get('last_success_utc','')<changed.get(k,''): last={}
         try:
             if k in errors or meta.get('error'):raise ValueError(errors.get(k) or meta['error'])
-            data=modules[r['module']].parse(body,{**r,'indicator':r.get('parser_indicator') or r['indicator']})
+            parsed_row = {**r, 'indicator': r.get('parser_indicator') or r['indicator']}
+            if r['module'] == 'official_rates':
+                parsed_row['_fetched_utc'] = meta['fetch_utc']
+            data=modules[r['module']].parse(body, parsed_row)
+            previous_hash = None
+            if spec(r) in prior_year and data:
+                prior_body, receipt = base[prior_year[spec(r)]]
+                if not receipt.get('error'):
+                    tail = modules[r['module']].parse(prior_body, parsed_row)
+                    if tail and all(d.startswith(str(ny.year - 1)) for d, _ in tail):
+                        data = (tail + data)[-90:]
+                        previous_hash = receipt.get('sha256')
             points={}
             for d,v in data:
                 d=str(d); date.fromisoformat(d)
-                if d>cutoff:continue
+                if d>horizon:continue
                 if isinstance(v,(float,int)) and not math.isfinite(v):continue
                 if d in points and points[d]!=v:raise ValueError('Conflicting observations on '+d)
                 points[d]=v
             if not points: raise ValueError('No valid observation at or before '+cutoff)
             series,unit=derive.apply(sorted(points.items()),{**r,'indicator':r.get('splice_into') or r['indicator']})
             out=metrics(series,r); out['unit']=unit
+            if previous_hash:
+                out['prior_year_sha256'] = previous_hash
             if last.get('observation_date','')>out['observation_date']:
                 source=(finals.get(k) or resolved.get(k) or spec(r))[1]
                 # Compare a previously spliced release with the *merged* series.
@@ -347,15 +412,22 @@ def refresh(rows,previous,cutoff,workers,raw,requested_on):
                     raise ValueError('Upstream observation date went backwards')
             pts[k]=series  # A57-017: only a series that passed its checks feeds the derived lines
             out.update(state='ok',last_success_utc=meta['fetch_utc'],module=r['module'])
+            if r['country'] != 'India' and '_weo_year' in parsed_row:
+                out['weo_year'] = parsed_row['_weo_year']
         except Exception as e:
             out=dict(last);out.update(state='retained' if last.get('observation_date') else 'unavailable',error=str(e))
         # A retained line keeps the unit it was computed in, so an old raw level is never shown under a new y/y unit.
         out.update(country=r['country'],indicator=r['indicator'],unit=out.get('unit') or r['unit'],frequency=r['frequency'],as_of=cutoff,
                    observation_age_days=(date.fromisoformat(cutoff)-date.fromisoformat(out['observation_date'])).days if out.get('observation_date') else None,
                    last_attempt_utc=meta['fetch_utc'],evidence_sha256=meta.get('sha256'),http=meta['http'],source_url=(finals.get(k) or resolved.get(k) or spec(r))[1])
+        # A failed request for a new appendix must not move the old print's link.
+        preserve_edition = r['module'] == 'fd_fm_pdf' and r['country'] != 'India'
+        if out['state'] == 'retained' and last.get('source_url') and (last.get('source_agency') or preserve_edition):
+            out['source_url'] = last['source_url']
         output[code]=out
     splice(rows,output,pts,cutoff)
-    follow_rate_changes(output,pts,cutoff)
+    # The separately managed India publisher path retains its existing order.
+    follow_rate_changes({k:v for k,v in output.items() if k.startswith('India/')}, pts, cutoff)
     for key, previous_row in pending.items():
         code = '/'.join(key)
         current = output[code]
@@ -371,6 +443,9 @@ def refresh(rows,previous,cutoff,workers,raw,requested_on):
                                                       date.fromisoformat(previous_row['observation_date'])).days,
                                 as_of=cutoff, http=current['http'],
                                 publisher={**current.get('publisher', {}), 'used': False})
+    # Only an accepted tail can move the last-change date. In particular a
+    # partial publisher response may omit yesterday while adding today.
+    follow_rate_changes({k:v for k,v in output.items() if not k.startswith('India/')}, pts, cutoff)
     # Desk lines computed from the lines above (29 Nov 2026 review); a line that cannot be computed today keeps its last value.
     adjustments={(r['country'],r['indicator']):r.get('adjustment','') for r in rows}
     # Withheld lines (withheld.csv: wrong or unverified series) feed no desk line and get no public history file.
@@ -379,7 +454,8 @@ def refresh(rows,previous,cutoff,workers,raw,requested_on):
     shown={k:v for k,v in pts.items() if k not in held}
     row_by_key={(r['country'],r['indicator']):r for r in rows}
     money_pts={k:v for k,v in shown.items() if output.get('/'.join(k),{}).get('state')=='ok'}
-    made=derive.derive(shown,sorted({r['country'] for r in rows}),adjustments,money_pts,row_by_key)
+    spread_info = {}
+    made=derive.derive(shown,sorted({r['country'] for r in rows}),adjustments,money_pts,row_by_key,spread_info)
     # A directly certified publisher calculation takes precedence over an equivalent derived name.
     direct_money={k for k,row in row_by_key.items() if k[1] in derive.money.DERIVED_NAMES and derive.money.verified(row)}
     for k in direct_money:
@@ -424,9 +500,19 @@ def refresh(rows,previous,cutoff,workers,raw,requested_on):
                 if (c,ind) not in made and not derive.money.configured(c,ind,row_by_key,held):continue
             unit=derive.UNITS.get((c,ind),unit)
             note=derive.NOTES.get((c,ind),last.get('meta',{}).get('notes',note) if (c,ind) not in made else note)
+            info = spread_info.get((c, ind), {}) if (c, ind) in made else last
+            if ind in ('spread_10y_ust', 'spread_10y_bund', 'curve_2s10s') and info.get('frequency') == 'monthly':
+                freq = 'monthly'
+                unit += ', monthly averages'
+            if ind == 'curve_2s10s' and info.get('curve_basis'):
+                unit += ', ' + info['curve_basis']
             row=dict(country=c,indicator=ind,frequency=freq,unit=unit)
             if (c,ind) in made:
                 out=metrics(made[(c,ind)],row); out.update(state='ok',last_success_utc=requested_on)
+                if info.get('benchmark_date'):
+                    out['benchmark_date'] = info['benchmark_date']
+                if info.get('curve_basis'):
+                    out['curve_basis'] = info['curve_basis']
                 if ind == 'y2_less_policy':
                     out['policy_join_checked'] = True
             elif last.get('observation_date'):

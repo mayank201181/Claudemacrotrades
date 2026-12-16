@@ -31,7 +31,7 @@
   const rank = (i) => (LAST.has(i) ? 1e4 : ORDER.includes(i) ? ORDER.indexOf(i) : 5e3);
   // The five-line read at the top of each country (29 Nov 2026 review): first line found in each list wins.
   const GLANCE = [['Growth', ['real_gdp_yoy']], ['Inflation', ['core_cpi_3m_ann', 'core_cpi_yoy', 'cpi_yoy']], ['Real policy rate', ['real_policy_rate']],
-    ['Priced path', ['y2_less_policy']], ['Jobs', ['unemployment']], ['External', ['current_account_gdp']], ['Fiscal', ['budget_balance_gdp']],
+    ['2y less policy', ['y2_less_policy']], ['Jobs', ['unemployment']], ['External', ['current_account_gdp']], ['Fiscal', ['budget_balance_gdp']],
     ['Real FX (REER)', ['reer_monthly']]];
   // The eight core blocks are open; the A30 detail blocks (29 Nov 2026) start closed and remember being opened.
   const BLOCKS = [['growth_fast', 'Growth, fast'], ['growth_slow', 'Growth'], ['inflation', 'Inflation'], ['policy', 'Policy'], ['credit', 'Credit and housing'],
@@ -50,7 +50,7 @@
     early_exports_20d: 'Exports, first 20 days', real_gdp_qoq: 'Real GDP q/q', real_gdp_yoy: 'Real GDP y/y', industrial_production: 'Industrial production',
     retail_sales: 'Retail sales', unemployment: 'Unemployment rate', employment: 'Employment', exports: 'Exports', pmi: 'Manufacturing PMI',
     business_confidence: 'Business confidence', consumer_confidence: 'Consumer confidence', cpi_yoy: 'CPI y/y', cpi_mom: 'CPI m/m',
-    core_cpi_yoy: 'Core CPI y/y', core_cpi_mom: 'Core CPI m/m', biweekly_cpi_yoy: 'CPI y/y, fortnightly', biweekly_core_cpi_yoy: 'Core CPI y/y, fortnightly',
+    core_cpi_yoy: 'Core CPI y/y', core_cpi_mom: 'Core CPI, m/m or q/q', biweekly_cpi_yoy: 'CPI y/y, fortnightly', biweekly_core_cpi_yoy: 'Core CPI y/y, fortnightly',
     ppi: 'Producer prices', inflation_expectations: 'Inflation expectations', wages: 'Wages', policy_rate: 'Policy rate',
     last_rate_change: 'Last rate change', next_meeting: 'Next decision', cb_balance_sheet: 'Central bank balance sheet',
     budget_balance_gdp: 'Budget balance, % GDP', budget_forecast_gdp: 'Budget forecast, % GDP', government_debt_gdp: 'Government debt, % GDP',
@@ -84,6 +84,14 @@
     ara: 'ARA', dram: 'DRAM', rmb: 'RMB', nfc: 'NFC', usd: 'USD', us: 'US', eu: 'EU', asean: 'ASEAN', yoy: 'y/y', m1: 'M1', m2: 'M2', m3: 'M3', '3m': '3m',
     '10y': '10y', '2y': '2y', '5y': '5y', '30y': '30y', '10d': '10d', '20d': '20d', fdi: 'FDI', niip: 'NIIP', hs6: 'HS6' };
   const lbl = (i) => LABEL[i] || i.split('_').map((w, n) => ACR[w] || (n ? w : w[0].toUpperCase() + w.slice(1))).join(' ');
+  const weo = (r) => r.c !== 'India' && /^imf_.*_(this|next)_year$/.test(r.i);
+  const hasTarget = (r) => Number.isInteger(r.weo_year) && r.weo_year >= 1900 && r.weo_year <= 9999;
+  const weoTarget = (r) => hasTarget(r) ? 'WEO ' + r.weo_year : 'WEO target year unverified';
+  const rowLabel = (r) => {
+    if (weo(r)) return lbl(r.i.replace(/_(this|next)_year$/, '')) + ' · ' + weoTarget(r);
+    if (r.i === 'main_commodity_export' && r.c !== 'India') return 'Commodity in top five exports';
+    return r.i === 'core_cpi_mom' ? (/^quarter/i.test(r.f) ? 'Core CPI q/q' : 'Core CPI m/m') : lbl(r.i);
+  };
   let data = null, loading = null, gen = 0, win = '10';
   try { win = localStorage.getItem('md.cty.win') || win; } catch (_) {}
   const WINS = ['1', '2', '5', '10', '20'];
@@ -104,9 +112,10 @@
         padding: 6px 8px; border-top: 1px solid var(--line); cursor: pointer; }
       .cty-row:first-of-type { border-top: none; }
       .cty-row .v { font-family: var(--mono); font-size: 13px; }
-      .cty-row .u { color: var(--muted); font-size: 11px; display: block; font-family: var(--sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .cty-row .u { color: var(--muted); font-size: 11px; display: block; font-family: var(--sans); white-space: normal; overflow-wrap: anywhere; }
       .cty-row .d { font-size: 12px; color: var(--muted); }
       .cty-row .chg { font-family: var(--mono); font-size: 12px; white-space: nowrap; }
+      .cty-row .chg small, .cty-row .chg.no-base { display: block; color: var(--muted); font-family: var(--sans); font-size: 11px; white-space: normal; }
       .cty-row.kept .v { color: var(--muted); }
       .lagtag { display: block; font-size: 10.5px; color: var(--warn); }
       .cty-row.stale .d { color: var(--warn); }
@@ -153,6 +162,7 @@
       @media (max-width: 640px) {
         .cty-row, .cty-head { grid-template-columns: 1fr auto; gap: 2px 10px; }
         .cty-head { display: none; }
+        .cty-row .chg.three::before { content: '3m '; color: var(--muted); }
         .cty-row .d { grid-column: 1; } .cty-row .chg { grid-column: 2; text-align: right; }
         .cty-row .pc { grid-column: 1 / -1; }
         .cty-row .v.txt { grid-column: 1 / -1; max-width: none; text-align: left; }
@@ -184,7 +194,31 @@
     };
     if (Array.isArray(j)) return j.slice(0, 5).map(one).join(' · ');
     if (j.product || j.partner || j.name) return one(j);
-    return Object.entries(j).slice(0, 5).map(([k, o]) => `${short(k)} ${o && o.exports_usd_million != null ? `exp ${(o.exports_usd_million / 1e3).toFixed(1)} / imp ${((o.imports_usd_million || 0) / 1e3).toFixed(1)} bn` : ''}`).join(' · ');
+    const amount = (x) => Number.isFinite(x) ? (x / 1e3).toFixed(1) : '—';
+    return Object.entries(j).slice(0, 5).map(([k, o]) =>
+      `${short(k)} exp ${amount(o?.exports_usd_million)} / imp ${amount(o?.imports_usd_million)} bn`).join(' · ');
+  }
+  // Source units describe the JSON. Show the scale and denominator used by compo().
+  function compositionUnit(r, text) {
+    if (r.c === 'India') return r.u;
+    if (r.i === 'main_commodity_export') {
+      const other = data.rows.find(x => x.c === r.c && x.i === 'exports_top5_products' && x.d && x.d === r.d);
+      const unavailable = 'USD bn · export rank unverified';
+      if (!other || other.st === 'unavailable') return unavailable;
+      try {
+        const list = JSON.parse(other.v), item = JSON.parse(r.v);
+        if (!item.hs6 || !Array.isArray(list) || list.length !== 5 || new Set(list.map(x => x.hs6)).size !== 5 ||
+            !list.every(x => x.hs6 && Number.isFinite(x.usd_thousands)) ||
+            !list.some(x => x.hs6 === item.hs6 && x.usd_thousands === item.usd_thousands)) return unavailable;
+        const rank = 1 + list.filter(x => x.usd_thousands > item.usd_thousands).length;
+        return `USD bn · #${rank} of 5 HS6 exports`;
+      } catch (_) { return unavailable; }
+    }
+    if (r.i === 'china_customs_by_partner_preliminary') return 'USD bn · first five listed';
+    if (text.endsWith('%') && /^(ex|im)ports_top5_partners/.test(r.i)) {
+      return r.i.startsWith('exports') ? 'Share of exports' : 'Share of imports';
+    }
+    return text.endsWith(' bn') ? 'USD bn' : r.u;
   }
   const ddate = (d) => (d ? new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: '2-digit', timeZone: 'UTC' }) : '—');
   // A line is old for its frequency when it is well past its next expected print.
@@ -200,32 +234,86 @@
       unavailable: 'unavailable'})[r.session_status] || 'freshness unverified';
     const dates = data.sessions && data.sessions[r.session];
     if (!dates || daysTo(data.as_of) < -31) return 'freshness unverified';
-    const n = r.lag_sessions + dates.filter((d) => d > r.d && d < todaySgt()).length;
+    const n = r.lag_sessions + dates.filter((d) => d > (r.benchmark_date || r.d) && d < todaySgt()).length;
     return n ? `stale by ${n} trading day${n === 1 ? '' : 's'}` : '';
   }
-  const sessionBadge = (r, esc) => sessionWarning(r)
-    ? `<span class="lagtag">${esc(sessionWarning(r))}</span>` : '';
+  function sarbBasis(r) {
+    if (r.c !== 'South Africa' || r.ag !== 'South African Reserve Bank') return '';
+    if (r.i === 'current_account_gdp' && r.src?.startsWith('https://custom.resbank.co.za/'))
+      return 'SARB API · history can differ from release tables';
+    if (r.i === 'current_account' && r.src?.startsWith('https://www.resbank.co.za/') && /\.xlsx$/i.test(r.src))
+      return 'SARB release workbook';
+    return '';
+  }
+  const warningText = (r) => {
+    const label = { spread_10y_bund: 'Bund', spread_10y_ust: 'UST', curve_2s10s: '2y' }[r.i];
+    const base = r.benchmark_date && label ? `${label} ${ddate(r.benchmark_date)}` : '';
+    const good = Date.parse(r.last_good_utc);
+    const since = Number.isFinite(good) ? Math.max(0, Math.floor((Date.now() - good) / 864e5)) : 0;
+    const state = r.st === 'retained' ? (since ? `kept · last fetch succeeded ${since}d ago` : 'kept')
+      : r.st === 'unavailable' && !r.session ? 'unavailable' : '';
+    const decision = r.pending ? `decision of ${ddate(r.pending)} not in source yet` : r.policy_check ? `Historical · verify ${ddate(r.policy_check)} decision` : '';
+    const scheduled = r.lag ? `newer period scheduled: ${r.lag}` : '';
+    return [decision, state, base, sessionWarning(r), scheduled, sarbBasis(r)].filter(Boolean).join(' · ');
+  };
+  const sessionBadge = (r, esc) => {
+    const warning = warningText(r);
+    return warning ? `<span class="lagtag">${esc(warning)}</span>` : '';
+  };
+  const auctionZone = {
+    'United States': 'America/New_York', Canada: 'America/Toronto', Germany: 'Europe/Berlin',
+    Spain: 'Europe/Madrid', France: 'Europe/Paris', Japan: 'Asia/Tokyo',
+    Taiwan: 'Asia/Taipei', 'New Zealand': 'Pacific/Auckland',
+  };
+  const auctionDay = (country) => new Intl.DateTimeFormat('sv-SE', {
+    timeZone: auctionZone[country] || 'UTC', year: 'numeric', month: '2-digit', day: '2-digit',
+  }).format(Date.now());
+
+  // Membership is a source attribute. Do not infer it from a growth rate or from the country name.
+  function areaBasis(r) {
+    if (r.c !== 'Euro area' || !['employment', 'employment_change', 'real_gdp_qoq', 'real_gdp_yoy',
+      'hours_worked', 'unit_labour_costs'].includes(r.i)) return '';
+    if (/\breporting geography EA\b/i.test(r.note)) return 'EA · changing membership';
+    if (/\bEA21 fixed composition\b/i.test(r.note)) return 'EA21 · fixed membership';
+    return '';
+  }
 
   function rowHtml(r, esc, withCountry) {
     if (r.i === 'next_meeting' && r.v && !upcoming({ d: r.v, t: r.scheduled_time })) {
       r = { ...r, v: null, d: null, st: 'unavailable' };
     }
+    if (r.i === 'auction_calendar' && r.v && r.v < auctionDay(r.c)) {
+      r = { ...r, v: null, st: 'unavailable' };
+    }
     const arrow = r.dir === 'up' ? '▲' : r.dir === 'down' ? '▼' : r.dir === 'flat' ? '■' : '';
-    const chg = r.chg == null ? '' : `${arrow} ${r.chg > 0 ? '+' : ''}${fmt(r.chg)}`;
+    const previous = r.chg == null && r.prev && Number.isFinite(r.prev.change) && r.prev.date < r.d;
+    const rate = r.i === 'policy_rate';
+    const delta = previous ? r.prev.change * (rate ? 100 : 1) : r.chg;
+    const suffix = !previous ? '' : rate ? ' bp' : /%|percent/i.test(r.u) ? ' pp' : '';
+    const chg = delta == null ? '' : `${arrow} ${delta > 0 ? '+' : ''}${fmt(delta)}${suffix}`;
     const p = pctOf(r);
-    const pc = p == null ? `<span class="pcttxt">no ${win}y base</span>`
+    const alt = WINS.slice().reverse().find((w) => r.pcts?.[w] != null);
+    const noBase = r.c !== 'India' && typeof r.v === 'number' && p == null && delta == null;
+    const pc = p == null ? `<span class="pcttxt">no ${win}y base${noBase && alt ? ' · ' + alt + 'y available' : ''}</span>`
       : `<div class="pctbar ${p >= 90 ? 'hi' : p <= 10 ? 'lo' : ''}"><i style="left:${p}%"></i></div><span class="pcttxt">${ord(Math.round(p))} pct, ${win}y</span>`;
     const kept = !['ok', 'calendar'].includes(r.st);
     const stale = r.age != null && r.age > (r.b === 'credit' ? 300 : staleDays(r.f)); // BIS credit and property prints lag about six months
-    const name = withCountry ? `${esc(CODE[r.c] || r.c)} · ${esc(r.c)}` : esc(lbl(r.i));
+    const basis = r.c === 'United States' && r.i.startsWith('tic_net_us_')
+      ? 'All Countries · excludes international and regional organisations'
+      : withCountry && weo(r) ? weoTarget(r) : areaBasis(r);
+    const name = (withCountry ? `${esc(CODE[r.c] || r.c)} · ${esc(r.c)}` : esc(rowLabel(r)))
+      + (basis ? `<div class="muted small">${basis}</div>` : '');
     const cp = compo(r.v);
-    if (cp != null) return `<div class="cty-row cty-txt${kept ? ' kept' : ''}" data-k="${esc(r.c + '|' + r.i)}"><div>${name}${sessionBadge(r, esc)}</div>
-      <div class="v txt">${esc(cp)}<span class="u">${esc(r.u)} · ${esc(ddate(r.d))}</span></div></div>`;
+    if (cp != null) {
+      const age = stale && r.c !== 'India' ? `<span class="lagtag">observation ${esc(String(r.age))}d old</span>` : '';
+      return `<div class="cty-row cty-txt${kept ? ' kept' : ''}" data-k="${esc(r.c + '|' + r.i)}"><div>${name}${sessionBadge(r, esc)}${age}</div>
+      <div class="v txt">${esc(cp)}<span class="u">${esc(compositionUnit(r, cp))} · ${esc(ddate(r.d))}</span></div></div>`;
+    }
     return `<div class="cty-row${kept ? ' kept' : ''}${stale || r.pending || sessionWarning(r) ? ' stale' : ''}" data-k="${esc(r.c + '|' + r.i)}">
       <div>${name}${sessionBadge(r, esc)}</div>
       <div class="v">${esc(fmt(r.v))}<span class="u">${esc(r.u)}</span></div>
-      <div class="d">${esc(ddate(r.d))}${kept ? ' · kept' : ''}${r.pending ? `<span class="lagtag" title="A scheduled decision has passed; the source has not printed it yet">decision of ${esc(ddate(r.pending))} not in source yet</span>` : ''}${r.lag ? `<span class="lagtag" title="Check the scheduled release against the source">newer period scheduled: ${esc(r.lag)}</span>` : ''}</div>
-      <div class="chg ${r.dir === 'up' ? 'pos' : r.dir === 'down' ? 'neg' : ''}">${esc(chg)}</div>
+      <div class="d">${esc(ddate(r.d))}</div>
+      <div class="chg ${noBase ? 'no-base' : r.chg != null ? 'three' : ''} ${r.dir === 'up' ? 'pos' : r.dir === 'down' ? 'neg' : ''}">${noBase ? 'No 3m change' : esc(chg)}${previous ? `<small>vs ${esc(ddate(r.prev.date))}</small>` : ''}</div>
       <div class="pc">${pc}</div></div>`;
   }
   // Top read: one line per area with where it sits in its own history, then what was released in the last 7 days.
@@ -236,8 +324,8 @@
       if (!r) return '';
       const p = pctOf(r);
       const arrow = r.dir === 'up' ? '▲' : r.dir === 'down' ? '▼' : '';
-      return `<div class="gl"><b>${esc(name)}</b><span class="v">${esc(fmt(r.v))}</span><span class="u">${esc(shortUnit(r))}</span>${sessionBadge(r, esc)}
-        <span class="w ${p >= 90 ? 'neg' : p <= 10 ? 'pos' : ''}">${p == null ? '' : `${esc(word(p))}, ${ord(Math.round(p))} pct ${win}y`} ${arrow}</span></div>`;
+      return `<div class="gl"><b>${esc(name)}</b><span class="v">${esc(fmt(r.v))}</span><span class="u">${esc(shortUnit(r))} · ${r.i === 'real_policy_rate' ? 'CPI date ' : ''}${esc(ddate(r.d))}</span>${sessionBadge(r, esc)}
+        <span class="w ${p == null ? '' : p >= 90 ? 'neg' : p <= 10 ? 'pos' : ''}">${p == null ? '' : `${esc(word(p))}, ${ord(Math.round(p))} pct ${win}y`} ${arrow}</span></div>`;
     }).join('');
     const fresh = rows.filter((r) => r.st === 'ok' && r.scheduled && daysTo(r.scheduled) >= -7 && daysTo(r.scheduled) <= 0)
       .sort((a, b) => rank(a.i) - rank(b.i));
@@ -249,17 +337,36 @@
       + (soon.length ? `<div class="gl-new"><b>Due in the next 14 days:</b> ${soon.map((e) => `${esc(dayName(e.d))} ${esc(shortEv(e))}`).join(' · ')}</div>` : '');
     if (!items && !fresh.length && !ahead) return '';
     return `<div class="card cty-glance">${items}${ahead}
-      ${fresh.length ? `<div class="gl-new"><b>Past 7 days · periods matched to scheduled releases:</b> ${fresh.map((r) => `${esc(dayName(r.scheduled))} ${esc(lbl(r.i))} ${esc(fmt(r.v))}`).join(' · ')}</div>` : ''}</div>`;
+      ${fresh.length ? `<div class="gl-new"><b>Past 7 days · periods matched to scheduled releases:</b> ${fresh.map((r) => `${esc(dayName(r.scheduled))} ${esc(rowLabel(r))} ${esc(fmt(r.v))}`).join(' · ')}</div>` : ''}</div>`;
   }
   const shortUnit = (r) => {
     const u = r.u || '';
     if (/^pp/.test(u)) return 'pp'; if (/^bp/.test(u)) return 'bp';
-    if (/3m annualised/.test(u)) return '% 3m ann.'; if (/GDP/i.test(u)) return '% GDP'; if (/y\/y|yoy/.test(u)) return '% y/y'; if (/%|labour force/i.test(u)) return '%';
+    if (/3m annualised/.test(u)) return '% 3m ann.';
+    if (/y\/y|yoy/i.test(u)) return '% y/y';
+    if (/q\/q|qoq/i.test(u)) return /\bannualised|\bannualized|SAAR/i.test(u) ? '% q/q ann.' : '% q/q';
+    if (/m\/m|\bmom\b/i.test(u)) return '% m/m';
+    if (/GDP/i.test(u)) return '% GDP'; if (/%|labour force/i.test(u)) return '%';
     return u.slice(0, 18);
   };
-  const moreHtml = (r, esc) => `<div class="cty-more">${esc(r.ag)} · ${esc(r.f)}${r.st === 'retained' ? ' · last fetch failed, value kept from the last good run' : ''}
-    ${r.note ? `<br>${esc(r.note)}` : ''}${r.src ? `<br><a href="${esc(r.src)}" target="_blank" rel="noopener">source</a>` : ''}
+  const sourceLink = (r, esc) => {
+    if (!r.src) return '';
+    if (sarbBasis(r) && r.i === 'current_account' && r.st === 'retained' && r.e === 'HTTP 404')
+      return '<br>Latest workbook request returned 404. The balance refers to an earlier release.';
+    return `<br><a href="${esc(r.src)}" target="_blank" rel="noopener">source</a>`;
+  };
+  const moreHtml = (r, esc) => `<div class="cty-more">${esc(r.ag)} · ${esc(r.c !== 'India' && r.sj && r.i === 'policy_rate' ? 'daily effective rate, earlier history via BIS' : r.f)}${r.st === 'retained' ? ' · last fetch failed, value kept from the last good run' : ''}
+    ${r.c === 'Euro area' && r.i === 'policy_rate' ? '<br>Current instrument is the ECB deposit facility. Earlier BIS policy history also covers other instruments.' : ''}
+    ${areaBasis(r).includes('changing') ? '<br>A year-on-year change can span a change in membership. Check coverage before comparing with fixed EA21 series.' : ''}
+    ${r.note ? `<br>${esc(sourceNote(r))}` : ''}${sourceLink(r, esc)}
     ${typeof r.v === 'number' ? '<div class="hist"><span class="muted">Loading history…</span></div>' : ''}</div>`;
+  function sourceNote(r) {
+    if (weo(r) && !hasTarget(r)) return 'WEO target year unverified. Date is the WEO publication date.';
+    if (r.c === 'India' || !r.i.startsWith('tic_net_us_')) return r.note;
+    // Older editions described the country subtotal as the full foreign universe.
+    return r.note.replace('US card shows all foreign counterparties.',
+      'The US card uses All Countries (69995) excluding international and regional organisations.');
+  }
   // ---------- history panel (owner's ask 29 Nov 2026): last 1-20 years as a chart, a table and a CSV ----------
   const HIST_URL = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/countries-data/hist/';
   const histCache = {};
@@ -285,15 +392,33 @@
       <polyline points="${pts}" fill="none" stroke="var(--accent)" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>`;
   }
   async function histPanel(box, r, esc) {
-    let h;
+    let h, privateSeries;
     try {
       const country = slug(r.c);
       const receipt = data?.privateHistory?.[country];
-      h = receipt?.keys.includes(r.i)
+      privateSeries = receipt?.keys.includes(r.i);
+      h = privateSeries
         ? await window.MacroDeskChartData.loadCountry(country, r.i, receipt.sha)
         : (await loadHist(r.c))[r.i];
     } catch (e) { box.innerHTML = `<span class="muted">History not available yet (${esc(String(e.message || e))}).</span>`; return; }
     if (!h || !h.p || h.p.length < 2) { box.innerHTML = '<span class="muted">No history kept for this line yet.</span>'; return; }
+    if (r.d && h.p[h.p.length - 1][0] !== r.d) {
+      delete histCache[r.c];
+      box.innerHTML = '<span class="muted">History and row dates differ. Reopen to retry.</span>';
+      return;
+    }
+    // A separate refresh can revise the same date. Allow slim.py's two
+    // compact precisions and only test public numeric endpoints.
+    if (r.c !== 'India' && Number.isFinite(r.v) && !privateSeries) {
+      const tail = h.p[h.p.length - 1][1];
+      const tolerance = (Math.abs(tail) < 10 ? 0.00005 : 0.005) + Number.EPSILON * Math.max(1, Math.abs(tail));
+      if (!Number.isFinite(tail) || Math.abs(tail - r.v) > tolerance) {
+        delete histCache[r.c];
+        box.innerHTML = '<span class="muted">History and row values differ. Reopen to retry.</span>';
+        return;
+      }
+    }
+    const unit = r.u || h.u || '';
     const draw = () => {
       const last = h.p[h.p.length - 1][0], cut = new Date(last + 'T00:00:00Z'); cut.setUTCFullYear(cut.getUTCFullYear() - +histWin);
       const p = h.p.filter((x) => Date.parse(x[0]) > cut.getTime());
@@ -301,14 +426,14 @@
       box.innerHTML = `<div class="hist-tools"><div class="seg">${WINS.map((w) => `<button data-hw="${w}" class="${w === histWin ? 'active' : ''}">${w}y</button>`).join('')}</div>
         <button class="hcsv">Download CSV</button></div>
         ${p.length > 1 ? chartSvg(p) : '<div class="muted">Too few points in this window.</div>'}
-        <div class="small muted">${p.length} observations · ${esc(h.u)}${r.sj ? ` · publisher's own release from ${esc(ddate(r.sj))}, aggregator before` : ''}${Date.parse(first) > cut.getTime() + 45 * 864e5 ? ` · history starts ${esc(ddate(first))}` : ''}</div>
+        <div class="small muted">${p.length} observations · ${esc(unit)}${r.sj ? ` · publisher's own release from ${esc(ddate(r.sj))}, aggregator before` : ''}${Date.parse(first) > cut.getTime() + 45 * 864e5 ? ` · history starts ${esc(ddate(first))}` : ''}</div>
         <div class="htable"><table><thead><tr><th>Date</th><th>Value</th></tr></thead><tbody>
         ${p.slice().reverse().slice(0, 600).map((x) => `<tr><td>${esc(x[0])}</td><td>${esc(fmt(x[1]))}</td></tr>`).join('')}</tbody></table>
         ${p.length > 600 ? `<div class="small muted">Table shows the latest 600; the CSV has all ${p.length}.</div>` : ''}</div>`;
       box.querySelectorAll('[data-hw]').forEach((b) => (b.onclick = (ev) => { ev.stopPropagation(); histWin = b.dataset.hw; try { localStorage.setItem('md.cty.hwin', histWin); } catch (_) {} draw(); }));
       box.querySelector('.hcsv').onclick = (ev) => {
         ev.stopPropagation();
-        const csv = `date,${r.i} (${(h.u || '').replace(/[,\n]/g, ' ')})\n` + p.map((x) => `${x[0]},${x[1]}`).join('\n') + '\n';
+        const csv = `date,${r.i} (${unit.replace(/[,\r\n"]/g, ' ')})\n` + p.map((x) => `${x[0]},${x[1]}`).join('\n') + '\n';
         const a = document.createElement('a');
         a.href = window.URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
         a.download = `${slug(r.c)}_${r.i}_${histWin}y.csv`; document.body.appendChild(a); a.click(); a.remove();
@@ -330,9 +455,10 @@
       const r = d.rows.find((x) => x.c === e.c && x.i === i);
       if (!r || compo(r.v) != null || typeof r.v !== 'number') return '';
       const p = pctOf(r);
-      return `${lbl(i)} ${fmt(r.v)} ${shortUnit(r)}${sessionWarning(r) ? ' · ' + sessionWarning(r) : ''}${p == null ? '' : `, ${ord(Math.round(p))} pct`}`;
+      const warning = warningText(r);
+      return `${rowLabel(r)} ${fmt(r.v)} ${shortUnit(r)} (${ddate(r.d)})${warning ? ' · ' + warning : ''}${p == null ? '' : `, ${ord(Math.round(p))} pct`}`;
     }).filter(Boolean);
-    return parts.length ? `<div class="now">Now: ${esc(parts.join(' · '))}</div>` : '';
+    return parts.length ? `<div class="now">Last observed · ${esc(parts.join(' · '))}</div>` : '';
   }
   function calendarHtml(d, esc) {
     const t0 = todaySgt();
@@ -396,7 +522,7 @@
         <span class="small muted">as of ${esc(d.as_of)} · ${d.ok} of ${d.total} lines fetched · ${d.rows.filter(sessionWarning).length} daily alerts
         ${failed ? '<span class="lagtag">Refresh failed · cached</span>' : ''}
         ${d.as_of < todaySgt() ? '<span class="lagtag">Older snapshot</span>' : ''}</span></div>`;
-      const colHead = (first) => `<div class="cty-head"><div>${first}</div><div>Latest</div><div>Date</div><div>3m change</div><div>${win}y range</div></div>`;
+      const colHead = (first) => `<div class="cty-head"><div>${first}</div><div>Latest</div><div>Date</div><div>Change · 3m unless dated</div><div>${win}y range</div></div>`;
       let body;
       if (view === 'country') {
         const rows = d.rows.filter((r) => r.c === sel && !HIDE.has(r.i));
@@ -415,10 +541,11 @@
       } else {
         const rs = COUNTRIES.map((c) => d.rows.find((r) => r.c === c && r.i === ind)).filter(Boolean);
         const missing = COUNTRIES.filter((c) => !rs.some((r) => r.c === c));
-        body = `<div class="card cty-block"><h3>${esc(lbl(ind))}</h3>${colHead('Economy')}${rs.map((r) => rowHtml(r, esc, true)).join('')}
-          ${missing.length ? `<p class="note">No free official series: ${missing.map((c) => esc(CODE[c])).join(', ')}.</p>` : ''}</div>`;
+        const title = rs.some(weo) ? lbl(ind.replace(/_(this|next)_year$/, '')) + ' · check each WEO target' : lbl(ind);
+        body = `<div class="card cty-block"><h3>${esc(title)}</h3>${colHead('Economy')}${rs.map((r) => rowHtml(r, esc, true)).join('')}
+          ${missing.length ? `<p class="note">No row for ${missing.map((c) => esc(CODE[c])).join(', ')}.</p>` : ''}</div>`;
       }
-      el.innerHTML = head + body + `<p class="note">Percentile is the latest value's place in its own history over the chosen window (1, 2, 5, 10 or 20 years; shown only when the series covers the whole window, a quarterly series has just 4 points in 1 year, annual series only 5 and 10 years; red at 90th and above, green at 10th and below, whatever the indicator). "kept" means today's fetch failed and the last good value is shown. Dates in amber are older than the series' usual release gap. Tap a line for its source and up to 20 years of history (chart, table, CSV).</p>`;
+      el.innerHTML = head + body + `<p class="note">Percentile is the latest value's place in its own history over the chosen window (1, 2, 5, 10 or 20 years; shown only when the series covers the whole window, a quarterly series has just 4 points in 1 year, annual series only 5 and 10 years; red at 90th and above, green at 10th and below, whatever the indicator). "kept" means today's fetch failed and the last good value is shown. Daily lags count scheduled sessions before the current Singapore date. A local market may still be open. Tap a line for its source and up to 20 years of history (chart, table, CSV).</p>`;
       el.querySelectorAll('#ctyView button').forEach((b) => (b.onclick = () => { view = b.dataset.v; try { localStorage.setItem('md.cty.view', view); } catch (_) {} draw(); }));
       el.querySelectorAll('#ctyWin button').forEach((b) => (b.onclick = () => { win = b.dataset.w; try { localStorage.setItem('md.cty.win', win); } catch (_) {} draw(); }));
       el.querySelectorAll('.cty-chips button').forEach((b) => (b.onclick = () => { sel = b.dataset.c; try { localStorage.setItem('md.cty.sel', sel); } catch (_) {} draw(); }));

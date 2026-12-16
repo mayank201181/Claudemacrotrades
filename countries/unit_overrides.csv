@@ -2,6 +2,7 @@ country,indicator,unit
 Canada,trade_balance,"USD, customs basis (the Statistics Canada headline is on a balance-of-payments basis)"
 Switzerland,unemployment,"% of labour force, ILO definition (the SECO registered rate is lower)"
 United States,policy_rate,"% p.a., midpoint of the target range"
+United States,industrial_production,"% y/y, seasonally adjusted industrial production"
 United States,rates_curve_policy_rate,"% p.a., midpoint of the target range"
 Euro area,policy_rate,"% p.a., ECB deposit facility rate"
 Euro area,rates_curve_policy_rate,"% p.a., ECB deposit facility rate"
