@@ -157,6 +157,14 @@ def closes_rows(path):
 
 def rank(a):
     built, rows = closes_rows(a.closes)
+    try:
+        age_h = (dt.datetime.now(SGT) - dt.datetime.fromisoformat(built)).total_seconds() / 3600
+    except Exception:  # noqa: BLE001
+        age_h = None
+    if age_h is None or age_h > 20:  # the 06:04 feeder failed: yesterday's moves are not the last session
+        for r in rows:
+            r["citable"] = False
+            r["stale"] = f"closes_latest built {built[:16] or 'unknown'}"
     for label, sym, what in EXTRA:
         rows.append({"label": label, "sym": sym, "yld": False, "chg": None, "session": None, "src": "yahoo",
                      "what": what, "citable": True})
@@ -175,6 +183,11 @@ def rank(a):
                 r["close"] = bars[-1][1]
                 hist = changes(bars[:-1], False)
             else:  # closes row: volatility from bars before the row's session
+                # an exchange-traded row (not FX, whose 17:00 New York day Yahoo's periods do not describe) whose
+                # session is older than its exchange's latest completed session is stale, never ranked
+                if not r["sym"].endswith("=X") and (r["session"] or "") < expected:
+                    r["citable"] = False
+                    r["stale"] = f"session {r['session']}, expected {expected}"
                 prior = [b for b in bars if b[0] < (r["session"] or "9999")]
                 hist = changes(prior, r["yld"])
             s = sd(hist[-WINDOW:])
@@ -258,7 +271,7 @@ def report(a):
     if m["errors"]:
         lines.append("Fetch errors: " + "; ".join(m["errors"]))
     if m["not_citable"]:
-        lines.append("Left out (not citable in closes_latest, or angle ticker STALE): " + ", ".join(m["not_citable"]))
+        lines.append("Left out (not citable in closes_latest, or STALE): " + ", ".join(m["not_citable"]))
     print("\n".join(lines))
     return 0
 
