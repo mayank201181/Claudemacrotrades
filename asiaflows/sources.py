@@ -291,6 +291,57 @@ def vn_foreign(since):
     return out
 
 
+# ---------------------------------------------------------------- Philippines: PSE weekly report (daily net foreign)
+PSE_URL = "https://documents.pse.com.ph/wp-content/uploads/sites/15/{y}/{m:02d}/page01_PSEWeeklyReport{wy}_wk{wk:02d}.pdf"
+_PSE_ROW = re.compile(r"^(\d{2})-([A-Z][a-z]{2})(?:-(\d{2}))?\b(.*)$")
+_MON = {m: i for i, m in enumerate(("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"), 1)}
+
+
+def parse_pse(text, wy, wk):
+    """Daily rows of the PSEi table on page 1 of the PSE weekly report: {date: {"foreign": net foreign buying, PHP
+    thousand}} and the days marked "Trading Holiday" (a date line with no numbers). The first table on the page is the
+    PSEi + Daily Foreign Transactions block; its numeric tokens are open, high, low, close, change, % change, net
+    foreign, total foreign, foreign activity % (pypdf drops the buying and selling columns)."""
+    rows, closed = {}, set()
+    for line in text.splitlines():
+        m = _PSE_ROW.match(line.strip())
+        if not m:
+            continue
+        dd, mon, yy, rest = m.groups()
+        month = _MON.get(mon)
+        if not month:
+            continue
+        y = 2000 + int(yy) if yy else wy - (month == 12 and wk <= 2) + (month == 1 and wk >= 52)
+        day = dt.date(y, month, int(dd))
+        if day.isocalendar()[:2] != (wy, wk) or day.weekday() > 4:
+            continue                                   # dates elsewhere on the page (other tables, as-of notes)
+        d = day.isoformat()
+        if d in rows or d in closed:
+            continue                                   # later tables on the page repeat the dates
+        toks = [t for t in rest.split() if re.fullmatch(r"\(?-?[\d,]+(?:\.\d+)?\)?", t)]
+        if not toks:
+            closed.add(d)
+        elif len(toks) >= 8:
+            rows[d] = dict(foreign=num(toks[6]), total=num(toks[7]))
+    return rows, closed
+
+
+def pse_week(wy, wk):
+    """One ISO week's PSE weekly report, or None if it is not posted. It is filed under the month of that week's
+    Friday (published that Friday ~16:00-18:30 SGT); the next and previous month folders are tried too."""
+    import pypdf                                    # only this source needs it
+    fri = dt.date.fromisocalendar(wy, wk, 5)
+    tries = [fri, fri + dt.timedelta(days=10), fri - dt.timedelta(days=10)]
+    for t in tries:
+        r = requests.get(PSE_URL.format(y=t.year, m=t.month, wy=wy, wk=wk), headers=UA, timeout=60)
+        if r.status_code == 404 or not r.content.startswith(b"%PDF"):
+            continue
+        r.raise_for_status()
+        text = pypdf.PdfReader(io.BytesIO(r.content)).pages[0].extract_text()
+        return parse_pse(text, wy, wk)
+    return None
+
+
 # ---------------------------------------------------------------- FX: completed 17:00 New York closes
 NY = ZoneInfo("America/New_York")
 

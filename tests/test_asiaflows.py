@@ -174,7 +174,7 @@ def test_bulk_null_is_gap_not_closure(monkeypatch):
     monkeypatch.setattr(B, "BULK", {"hk": lambda since: rows})
     monkeypatch.setattr(B, "BULK_START", "2026-12-09")
     monkeypatch.setattr(B, "FX_SYM", {})
-    for f in ("nsdl_fill",):
+    for f in ("nsdl_fill", "ph_fill"):
         monkeypatch.setattr(B, f, lambda *a: None)
     monkeypatch.setattr(B.S, "mof_weekly", lambda: {})
     monkeypatch.setattr(B, "per_day", lambda *a: 0)
@@ -220,3 +220,26 @@ def test_nxt_null_day_is_kept_as_gap(monkeypatch):
     monkeypatch.setattr(S.time, "sleep", lambda s: None)
     got = S.naver_bulk("KOSPI", "2026-01-01")["2026-12-15"]
     assert got["foreign"] is None and got["foreign_nxt"] is None
+
+
+def test_pse_weekly_parse_and_freshness():
+    """PSE weekly report page 1 (pypdf text): net foreign is the 7th number; a bare date line is a holiday."""
+    import datetime as dt
+    from asiaflows import build as B
+    from asiaflows.sources import parse_pse
+    text = """Point % Foreign
+07-Dec-26          5,551.39    5,608.30   5,503.87     5,608.30        63.62          1.15                 337,253                      5,079,742           60.73
+08-Dec-26
+09-Dec-26          5,622.50    5,662.43   5,528.52     5,662.43        54.13          0.97                (109,111)                    12,665,969           69.07
+07-Dec-26 436,397,545 4,181,993,485 77,668
+12-Dec-26"""
+    rows, closed = parse_pse(text, 2026, 50)
+    assert rows == {"2026-12-07": {"foreign": 337253.0, "total": 5079742.0},
+                    "2026-12-09": {"foreign": -109111.0, "total": 12665969.0}}
+    assert closed == {"2026-12-08"}
+    fx = {"PHP": {"2026-12-07": 50.0}}
+    assert B.to_usd(next(s for s in B.SERIES if s["id"] == "ph_foreign"), {"ph": rows}, fx)[0] == ("2026-12-07", 6.75)
+    wed = dt.datetime(2026, 12, 16, 12, 0, tzinfo=B.SGT)
+    assert B.expected_asof("ph", wed, set()) == dt.date(2026, 12, 11)          # last Friday's posting
+    fri = dt.datetime(2026, 12, 18, 20, 0, tzinfo=B.SGT)
+    assert B.expected_asof("ph", fri, set()) == dt.date(2026, 12, 18)

@@ -1,4 +1,4 @@
-/* Macro Desk — Asia flows tab (16 Dec 2026). Daily and weekly portfolio flows for Korea, Taiwan, Hong Kong, Vietnam, India and Japan in
+/* Macro Desk — Asia flows tab (16 Dec 2026). Daily and weekly portfolio flows for Korea, Taiwan, Hong Kong, Vietnam, the Philippines, India and Japan in
    USD mn, each against its own history (rolling sums, percentiles, YTD vs last year, the currency over the same
    window). The GitHub job asiaflows/build.py publishes to the asiaflows-data branch; this file only reads and draws.
    Owner's rule: no raw level on its own. app.js calls MacroDeskAsiaFlows.render(el, deps). */
