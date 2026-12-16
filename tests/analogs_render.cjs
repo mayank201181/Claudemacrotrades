@@ -45,6 +45,14 @@ async function open(url, {gate='approved', signed=false, deny=false, mixed=false
     }
     if (u.hostname==='cdn.jsdelivr.net' && u.pathname.endsWith('/supabase.min.js'))
       return r.fulfill({contentType:'application/javascript',body:mock});
+    // Explicitly model a healthy receipt. A refused watchdog request now adds a
+    // warning to the tab, independently of the permission state tested here.
+    if (u.hostname==='raw.githubusercontent.com' && u.pathname==='/mayank201181/Claudemacrotrades/health-data/health.json') {
+      const headers=r.request().headers();
+      if (r.request().url().includes(key) || headers.authorization || headers.cookie || (headers.referer||'').includes(key))
+        leaks.push('health');
+      return r.fulfill({json:{checked_utc:new Date().toISOString(),tabs:[{tab:'Analogs',status:'ok'}]}});
+    }
     if (u.hostname==='raw.githubusercontent.com' && u.pathname.startsWith(branch)) {
       const rel=u.pathname.slice(branch.length), headers=r.request().headers();
       if (r.request().url().includes(key) || headers.referer || headers.authorization || headers.cookie) leaks.push(rel);

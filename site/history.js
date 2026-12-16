@@ -4,6 +4,7 @@
   const style = document.createElement('link');
   style.rel = 'stylesheet';
   style.href = './history.css';
+  style.onload = () => window.MacroDeskHealth?.revealTab?.();
   document.head.append(style);
 
   const periods = { '1M': 1, '3M': 3, '6M': 6, '1Y': 12, '2Y': 24, '5Y': 60, '10Y': 120, '20Y': 240, Max: 0 };
@@ -572,6 +573,7 @@
     const factor = meta.unit === '%' ? 100 : 1;
     const start = data.c[indexes[0]], end = data.c[indexes.at(-1)];
     const deltas = [];
+    let printGaps = 0;
     const held = [...heldDays(meta)].sort();
     let at = 0;
     let high = -Infinity, low = Infinity, highDay, lowDay;
@@ -583,12 +585,23 @@
       // A move across a withheld session is not a one-day return.
       while (at < held.length && held[at] <= data.d[i-1]) at++;
       if (at < held.length && held[at] < data.d[i]) continue;
+      if (meta.cadence === 'print') {
+        // No holiday calendar for past prints travels with the file. Use only
+        // adjacent days or a Friday-to-Monday pair for a one-session change.
+        const prevDay = new Date(data.d[i-1]);
+        const days = (Date.parse(data.d[i]) - prevDay.getTime()) / 86400000;
+        if (days !== 1 && !(days === 3 && prevDay.getUTCDay() === 5)) {
+          printGaps++;
+          continue;
+        }
+      }
       const x = data.c[i], prev = data.c[i - 1];
       deltas.push(absolute ? (x - prev) * factor : x > 0 && prev > 0 ? Math.log(x / prev) * 100 : NaN);
     }
     const move = absolute ? (end - start) * factor : start > 0 ? (end / start - 1) * 100 : null;
     const rank = 100 * data.c.reduce((n, x) => n + (x <= end), 0) / data.c.length;
-    return { move, rank, high, low, highDay, lowDay, vol: sampleVol(deltas), unit: forward(meta) ? ' pips' : yieldSeries ? ' bp' : '%' };
+    return { move, rank, high, low, highDay, lowDay, vol: sampleVol(deltas), volPairs:deltas.length, printGaps,
+      unit: forward(meta) ? ' pips' : yieldSeries ? ' bp' : '%' };
   }
 
   let currentUser, cleanup;
@@ -616,6 +629,7 @@
 
   async function render(el, {esc, session, active}) {
     unmount();
+    window.MacroDeskHealth?.revealTab?.();
     const auth = await session();
     if (!active()) return;
     if (!auth?.access_token || !auth.user?.id) {
@@ -997,9 +1011,10 @@
       const x = stats(selected.data, selected.meta, rows);
       const change = x.move == null ? '—' : (x.move > 0 ? '+' : '') + x.move.toFixed(2) + x.unit;
       const vol = x.vol == null ? '—' : x.vol.toFixed(2) + x.unit;
+      const gaps = x.printGaps ? ` <small>${x.volPairs} daily move${x.volPairs === 1 ? '' : 's'} · ${x.printGaps} gap${x.printGaps === 1 ? '' : 's'} skipped</small>` : '';
       return `<dl class="hist-summary">
         <div><dt>Change</dt><dd class="${x.move > 0 ? 'pos' : x.move < 0 ? 'neg' : ''}">${change}</dd></div>
-        <div title="Annualised standard deviation at 252 sessions, using log returns, yield changes in bp or forward-point changes in pips"><dt>Vol · ann.</dt><dd>${vol}</dd></div>
+        <div title="Annualised standard deviation at 252 sessions, using log returns, yield changes in bp or forward-point changes in pips"><dt>Vol · ann.</dt><dd>${vol}${gaps}</dd></div>
         <div title="Percentage of all closes at or below the selected range’s final close"><dt>Percentile</dt><dd>${x.rank.toFixed(1)}%</dd></div>
         <div><dt>High</dt><dd>${num(x.high)} <small>${esc(x.highDay)}</small></dd></div>
         <div><dt>Low</dt><dd>${num(x.low)} <small>${esc(x.lowDay)}</small></dd></div>
@@ -1177,6 +1192,7 @@
           ${dates.length ? `<p class="hist-rolls">Roll dates · ${esc(dates.join(', '))}</p>` : ''}
           <p>${esc(m.licence)}</p>
           <p>High and low include closes on days without a range. Vol uses 252 sessions and daily log returns, yield changes in bp or forward-point changes in pips. Percentile compares the final close with all historical closes.</p>
+          ${m.cadence === 'print' ? '<p>Print volatility uses adjacent days and Friday to Monday only. Other gaps, including holidays, are excluded. At least two daily moves are needed.</p>' : ''}
         </details>
         <div class="hist-tenors">${tenors.map(t => `<button data-range="${t}">${t}</button>`).join('')}</div>
         <div class="hist-dates">${['from', 'to'].map(key => `

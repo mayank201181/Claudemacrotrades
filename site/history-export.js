@@ -135,8 +135,13 @@
     const reference = meta.accuracy?.reference;
     const prefix = meta.bar_type === 'close' ? (meta.prefix || 'Prior source') : 'Close only';
     const last = meta.last || data.d.at(-1);
-    const primary = meta.primary_first || (meta.prefix_last ? '' : data.d[0]);
-    const earlier = meta.prefix_last ? data.d[0] + ' – ' + meta.prefix_last : 'Unused';
+    // Curve workbooks pass only the selected snapshots. Source coverage still
+    // belongs to the index, even if this extract starts years after a splice.
+    const first = meta.first || data.d[0];
+    const primary = meta.primary_first || (meta.prefix_last ? '' : first);
+    const earlier = meta.prefix_last && first ? first + ' – ' + meta.prefix_last : 'Unused';
+    const extract = !rows.length ? 'No observations in extract' :
+      rows.at(-1)[0] !== last ? 'Extract through ' + rows.at(-1)[0] : '';
     const notes = [
       join(meta.id,meta.name,forward && meta.sub_class),
       join(meta.source,meta.symbol,primary && primary + ' – ' + last,meta.source_note),
@@ -147,7 +152,7 @@
       join(meta.second_source_url,reference?.url),
       join(meta.convention,forward && data.method),
       meta.unit, meta.splice ? prefix + ' before ' + meta.splice : 'None', meta.roll_note || 'None',
-      clock?.note || join(last,lag,warning)
+      join(clock?.note || join(last,lag,warning),extract)
     ];
     if (events.length) notes.push(...(window.MacroDeskHistory?.quarantineRows?.(meta)
       || events.map(e => [e.date,e.source,e.reason,e.action].join(' · '))));

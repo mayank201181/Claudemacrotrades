@@ -96,6 +96,12 @@
       schedule.normal_lag = Math.max(...required.map(x => x.meta.normal_lag));
       schedule.allowances = (slowest.meta.next || []).map((_,i) =>
         Math.max(...required.map(x => x.meta.allowances?.[i] ?? x.meta.normal_lag)));
+      // An intraday publication or a holiday pause applies to the spread too.
+      // Inherit only a shared calendar. Never borrow one leg's exceptions for another.
+      const clock = m => JSON.stringify([m.calendar, m.expected, m.next, m.release]);
+      if (slowest.meta.release && required.every(x => clock(x.meta) === clock(slowest.meta))) {
+        schedule.release = slowest.meta.release;
+      }
     }
     const notes = required.map(({meta:m}) => [m.id,m.source,m.source_url,m.source_note,m.second,m.second_source_url,
       m.prefix_last && (m.prefix + ' through ' + m.prefix_last + ' ' + (m.prefix_url || ''))].filter(Boolean).join(' · '));
@@ -109,7 +115,7 @@
         first:d[0], primary_first:d[0], last, rows:d.length, checked:'', second:'', splice:'', prefix:'',
         checkInputs:required.map(({meta:m}) => ({id:m.id,accuracy:m.accuracy,quarantine:m.quarantine})),
         roll_note:'', ...schedule, next:slowest.meta.next || [],
-        stale:schedule.cadence === 'print' ? 0 : Math.max(0,lag(slowest) - (schedule.normal_lag || 0)),
+        stale:schedule.cadence === 'print' ? 0 : Math.max(0,lag(slowest) - (schedule.release?.lag ?? schedule.normal_lag ?? 0)),
         status, failure_code:failureCode,
       },
       data:{id,d,c,o:missing,h:missing,l:missing,rolls:[]},
@@ -117,11 +123,13 @@
   }
   function workbookItems(legs, columns) {
     const dates = [...new Set(columns.map(c => c.day).filter(Boolean))].sort();
-    return legs.filter(x => x.data).map(({meta,data,lookup}) => {
-      const indices = dates.filter(d => lookup.has(d)).map(d => lookup.get(d));
+    return legs.map(({meta,data,lookup}) => {
+      const indices = data ? dates.filter(d => lookup.has(d)).map(d => lookup.get(d)) : [];
       const subset = {id:meta.id,rolls:[]};
       for (const key of 'dohlc') subset[key] = indices.map(i => data[key][i]);
-      return {meta:{...meta, convention:[meta.convention,'Dated curve snapshots. Blank cells mean no observed quote.',
+      const note = data ? 'Blank cells mean no observed quote.' :
+        meta.rows ? 'Load failed. No quotes exported for this tenor.' : 'No stored quotes for this tenor.';
+      return {meta:{...meta, convention:[meta.convention,'Dated curve snapshots.',note,
         columns.map(c => c.label + ' ' + (c.day || 'unavailable')).join(' · ')].filter(Boolean).join(' ')},data:subset};
     });
   }
@@ -331,7 +339,8 @@
         const clock = window.MacroDeskHistory?.timing?.(leg.meta);
         const alert = caution(leg,clock);
         if (alert && (!note || leg.meta.id !== meta.id || !leg.data)) warnings.push(leg.tenor + ' ' + alert);
-        $('[data-observed="' + i + '"]').textContent = clock?.note || leg.meta.last || 'unavailable';
+        const stored = clock?.note || leg.meta.last || 'unavailable';
+        $('[data-observed="' + i + '"]').textContent = !leg.data && leg.meta.rows ? 'Load failed · ' + stored : stored;
       });
       issue.textContent = warnings.join(' · ');
     }
