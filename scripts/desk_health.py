@@ -173,15 +173,17 @@ def countries_tab(doc, report, now, expected):
 
 def cftc_tab(doc, now):
     meta = doc["meta"]
-    # Newest position date whose release (15:30 ET, 20:30 UTC used) is more than 6 h old, on the CFTC schedule:
+    # Newest position date whose release (15:30 New York) is at least six hours old on the CFTC schedule:
     # Tuesday out Friday until 8 Dec 2026, then Monday out Wednesday and Wednesday out Friday (stdlib-only module).
     from cftc_live.schedule import expected_report
     exp, _ = expected_report(now - timedelta(hours=6))
     expected = iso(exp)
     got = iso(meta.get("report_date"))
     behind = got is None or (expected is not None and got < expected)
-    return dict(tab="CFTC", branch="cftc", status="fail" if behind else ("warn" if meta.get("lagging") else "ok"),
+    incomplete = meta.get("lagging") or meta.get("missing")
+    return dict(tab="CFTC", branch="cftc", status="fail" if behind else ("warn" if incomplete else "ok"),
                 as_of=meta.get("report_date"), expected=exp, generated_utc=meta.get("generated"),
+                missing=meta.get("missing", [])[:20],
                 lagging=meta.get("lagging", [])[:20], repair="cftc.yml" if behind else None,
                 note="twice weekly since 16 Dec 2026: CFTC releases Monday positions on Wednesday and Wednesday positions on Friday, 15:30 New York; a US holiday moves a release")
 

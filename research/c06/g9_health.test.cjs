@@ -39,6 +39,7 @@ test('Missing, expired, unreadable and future checks differ from a healthy publi
     w.fetch = fail;
     await load();
     assert.ok(warned('history'));
+    assert.ok(warned('analogs'));
   }
   for (const tab of ['History','Flows','Technicals 4H','Seasonality','Analogs']) {
     mark({...receipt(), tabs:receipt().tabs.filter(x => x.tab !== tab)});

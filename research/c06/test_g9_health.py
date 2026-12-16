@@ -57,6 +57,14 @@ def test_missing_publications_fail_without_repair_or_publisher_details(monkeypat
     assert "not-for-redistribution" not in str(doc)
 
 
+def test_cot_missing_market_warns_even_when_other_markets_are_current():
+    day = health.cftc_tab({"meta": {}}, YEAR_END)["expected"]
+    meta = dict(report_date=day, lagging=[])
+    assert health.cftc_tab({"meta": meta}, YEAR_END)["status"] == "ok"
+    row = health.cftc_tab({"meta": dict(meta, missing=["TEST"])}, YEAR_END)
+    assert row["status"] == "warn" and row["missing"] == ["TEST"] and row["repair"] is None
+
+
 def test_a_dated_equity_row_cannot_replace_missing_fx(monkeypatch):
     day = YEAR_END.date()
     equity = dict(last=day.isoformat(), id="INDEX", calendar="XNYS", status="fresh")
