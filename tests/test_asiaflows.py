@@ -243,3 +243,43 @@ def test_pse_weekly_parse_and_freshness():
     assert B.expected_asof("ph", wed, set()) == dt.date(2026, 12, 11)          # last Friday's posting
     fri = dt.datetime(2026, 12, 18, 20, 0, tzinfo=B.SGT)
     assert B.expected_asof("ph", fri, set()) == dt.date(2026, 12, 18)
+
+
+def test_naver_null_investor_and_missing_nxt(monkeypatch):
+    """Codex P1 16 Dec: a null investor amount is a gap, not a zero; a post-launch day without NXT is a gap; an
+    empty NXT feed fails the source."""
+    from asiaflows import sources as S
+    row = {"bizdate": "20261215", "netAmounts": [{"investorGubun": "9000", "diffValue": None},
+                                                  {"investorGubun": "9001", "diffValue": "0"},
+                                                  {"investorGubun": "8000", "diffValue": "500000000"}]}
+    got = S.parse_naver_trend({"content": [row]})["2026-12-15"]
+    assert got["foreign"] is None and got["personal"] == 5.0 and got["institutional"] is None
+
+    full = [{"investorGubun": c, "diffValue": "100000000"} for c in ("9000", "9001", "8000") + S.INST_CODES]
+    krx = {"content": [{"bizdate": "20261215", "netAmounts": full}, {"bizdate": "20250102", "netAmounts": full}]}
+
+    class R:
+        def __init__(self, j):
+            self.j = j
+
+        def json(self):
+            return self.j
+
+    def fake(nxt_rows):
+        def get(url, timeout=0):
+            if "startIdx=0" not in url:
+                return R({"content": []})
+            return R(krx if "KRX" in url else {"content": nxt_rows})
+        return get
+
+    monkeypatch.setattr(S.time, "sleep", lambda s: None)
+    monkeypatch.setattr(S, "get", fake([{"bizdate": "20261214", "netAmounts": full}]))
+    out = S.naver_bulk("KOSPI", "2025-01-01")
+    assert out["2026-12-15"]["foreign"] is None                  # NXT row missing after launch
+    assert out["2025-01-02"]["foreign"] == 2.0                   # before NXT: KRX is the whole market
+    monkeypatch.setattr(S, "get", fake([]))
+    try:
+        S.naver_bulk("KOSPI", "2025-01-01")
+        raise AssertionError("empty NXT feed must fail")
+    except RuntimeError:
+        pass

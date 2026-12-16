@@ -54,48 +54,61 @@ NAVER_TREND = ("https://stock.naver.com/api/domestic/market/trend/daily?tradeTyp
 INST_CODES = ("1000", "2000", "3000", "3100", "4000", "5000", "6000", "7000")
 
 
+NXT_START = "2025-03-04"               # Nextrade's first trading day: from here a Korean day needs both venues
+
+
+def _sum(v, codes):
+    """Sum of the listed investor codes; None if any is absent or null (a gap, never a zero)."""
+    xs = [v.get(c) for c in codes]
+    return None if any(x is None for x in xs) else round(sum(xs), 2)
+
+
 def parse_naver_trend(doc):
-    """{date: {foreign, personal, institutional}} in 100m KRW from one page."""
+    """{date: {foreign, personal, institutional}} in 100m KRW from one page. A null or absent investor amount makes
+    every line that includes it None; a listed day with no numbers at all is None throughout."""
     out = {}
     for r in doc.get("content") or []:
-        v = {a["investorGubun"]: float(a.get("diffValue") or 0) / 1e8 for a in r.get("netAmounts") or []}
+        v = {a["investorGubun"]: (None if a.get("diffValue") in (None, "") else float(a["diffValue"]) / 1e8)
+             for a in r.get("netAmounts") or []}
         d = r["bizdate"]
-        if not v or not any(v.values()):            # a listed day with no numbers: a gap, not a closure
-            out[f"{d[:4]}-{d[4:6]}-{d[6:]}"] = dict(foreign=None, personal=None, institutional=None)
-            continue
-        out[f"{d[:4]}-{d[4:6]}-{d[6:]}"] = dict(
-            foreign=v.get("9000", 0.0) + v.get("9001", 0.0), personal=v.get("8000", 0.0),
-            institutional=sum(v.get(c, 0.0) for c in INST_CODES))
+        if not any(v.values()):
+            v = {}
+        out[f"{d[:4]}-{d[4:6]}-{d[6:]}"] = dict(foreign=_sum(v, ("9000", "9001")), personal=_sum(v, ("8000",)),
+                                                institutional=_sum(v, INST_CODES))
     return out
 
 
 def naver_bulk(market, since):
-    """KOSPI or KOSDAQ net buying by investor, KRX + NXT summed, 100m KRW, trade dates from since."""
+    """KOSPI or KOSDAQ net buying by investor, KRX + NXT summed, 100m KRW, trade dates from since. From NXT_START a
+    day without an NXT row is a gap (None), never KRX alone; an empty NXT feed fails the source (carried rows stay)."""
     today = dt.date.today().strftime("%Y%m%d")
-    out = {}
+    venues = {}
     for venue in ("KRX", "NXT"):
-        page = 0
+        rows, page = {}, 0
         while page < 40:
             got = parse_naver_trend(get(NAVER_TREND.format(venue=venue, market=market, today=today, page=page),
                                         timeout=60).json())
             if not got:
                 break
-            for d, v in got.items():
-                if d < since:
-                    continue
-                if venue == "NXT" and d not in out:
-                    continue                               # an NXT day without a KRX day is not a market day
-                o = out.setdefault(d, dict(foreign=0.0, personal=0.0, institutional=0.0, foreign_nxt=0.0))
-                for k in ("foreign", "personal", "institutional"):
-                    o[k] = None if o[k] is None or v[k] is None else round(o[k] + v[k], 2)
-                if venue == "NXT":
-                    o["foreign_nxt"] = None if v["foreign"] is None else round(v["foreign"], 2)
+            rows.update({d: v for d, v in got.items() if d >= since})
             if min(got) < since:
                 break
             page += 1
             time.sleep(0.3)
-        if venue == "KRX" and not out:
-            raise RuntimeError(f"no Naver KRX rows for {market}")
+        venues[venue] = rows
+    krx, nxt = venues["KRX"], venues["NXT"]
+    if not krx:
+        raise RuntimeError(f"no Naver KRX rows for {market}")
+    if any(d >= NXT_START for d in krx) and not nxt:
+        raise RuntimeError(f"no Naver NXT rows for {market}")
+    out = {}
+    for d, k in krx.items():
+        n = nxt.get(d) if d >= NXT_START else dict(foreign=0.0, personal=0.0, institutional=0.0)
+        o = {}
+        for f in ("foreign", "personal", "institutional"):
+            o[f] = None if n is None or k[f] is None or n[f] is None else round(k[f] + n[f], 2)
+        o["foreign_nxt"] = None if n is None else n["foreign"]
+        out[d] = o
     return out
 
 
