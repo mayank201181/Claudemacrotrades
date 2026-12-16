@@ -462,8 +462,10 @@ def build(prev, today=None):
         err = "; ".join(e for e in (errors.get(spec["src"]), None if spec["src"] == "nsdl" else
                                       errors.get(f"fx_{spec['ccy']}")) if e) or None
         rows, n_miss = align(spec, to_usd(spec, raw, fx), set(closed.get(spec["src"], [])))
-        if n_miss:
-            gap = f"{n_miss} session{'s' if n_miss > 1 else ''} missing in history; sums, percentiles and YTD over them are withheld"
+        recent = sum(1 for _, x in rows[-(60 if spec["freq"] == "daily" else 13):] if x is None)
+        if recent:                     # a hole inside the longest window: the headline numbers are affected
+            gap = (f"{recent} session{'s' if recent > 1 else ''} missing in the latest window; sums, percentiles and "
+                   f"YTD over them are withheld")
             err = f"{err}; {gap}" if err else gap
         st = stats(spec, rows, fx, today)
         if not st:
@@ -475,7 +477,7 @@ def build(prev, today=None):
         panels.append(dict(meta, **st, expected=exp.isoformat(), overdue=late,
                            state="current" if not late else f"BEHIND by {late} {unit}{'s' if late > 1 else ''} (expected {exp.isoformat()})",
                            read=read(spec, st), warning=err, backlog=backlog.get(spec["src"]) or 0,
-                           missing=n_miss))
+                           missing=n_miss))          # all holes since the series starts (older ones only thin the percentiles)
     fx_small = {c: {k: v for k, v in f.items() if not k.startswith("_")} for c, f in fx.items()}
     doc = dict(built_at=now.isoformat(timespec="seconds"), today_sgt=today.isoformat(), series=panels,
                errors=sorted(errors), error_text=errors, gaps=GAPS, backlog=backlog)

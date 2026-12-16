@@ -184,3 +184,16 @@ def test_bulk_null_is_gap_not_closure(monkeypatch):
     fx = {"HKD": {d: 7.8 for d in rows}}
     al, miss = B.align(spec, B.to_usd(spec, raw, fx), set(closed["hk"]))
     assert miss == 1 and B.stats(spec, al, fx, None)["sum_short"] is None
+
+
+def test_thin_fx_uses_last_bar_before_close_only_after_close():
+    import datetime as dt
+    from asiaflows.sources import completed_fx, NY
+
+    def ts(d, h):
+        return int(dt.datetime(2026, 12, d, h, tzinfo=NY).timestamp())
+
+    daily = {"meta": {}, "timestamp": [], "indicators": {"quote": [{"open": []}]}}
+    hourly = {"timestamp": [ts(15, 11), ts(15, 18), ts(16, 9)], "indicators": {"quote": [{"close": [25000.0, 25100.0, 25200.0]}]}}
+    fx = completed_fx(daily, hourly, dt.datetime(2026, 12, 16, 12, 0, tzinfo=NY))
+    assert fx == {"2026-12-15": 25000.0}           # 11:00 bar (no 16:00 trade); 18:00 bar ignored; 16 Dec not closed

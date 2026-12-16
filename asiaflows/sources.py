@@ -302,8 +302,8 @@ def _chart(sym, query, timeout=60):
 
 def completed_fx(daily, hourly, now):
     """Completed 17:00 New York closes keyed by ISO New York date (AGENTS.md: FX closes at 17:00 NY; a live quote must
-    never stand in for a close). From the hourly bars: the close of the bar that starts 16:00 NY, once that bar has
-    finished. Older days (before the hourly history, ~730 days) use the same proxy as Drivers: the next calendar
+    never stand in for a close). From the hourly bars: the close of the bar that starts 16:00 NY (or the last earlier
+    bar of that day when 16:00 has no trade), once that day's 17:00 close has passed. Older days (before the hourly history, ~730 days) use the same proxy as Drivers: the next calendar
     day's daily open, weekdays only, so a Monday open never stands in for Friday. Unfinished sessions are never
     included."""
     out = {}
@@ -315,18 +315,20 @@ def completed_fx(daily, hourly, now):
         if o and d not in opens:
             opens[d] = float(o)
     hq = (hourly.get("indicators", {}).get("quote") or [{}])[0]
-    native = {}
+    # Thin pairs (VND) often have no 16:00 bar: then the last finished bar of that New York day before 17:00 is the
+    # close (the last traded rate at the close), never a bar from after 17:00 or an unfinished one.
+    native, at = {}, {}
     for t, c in zip(hourly.get("timestamp") or [], hq.get("close") or []):
         start = dt.datetime.fromtimestamp(t, dt.timezone.utc).astimezone(NY)
-        if (start.hour, start.minute) == (16, 0) and start + dt.timedelta(hours=1) <= now and c:
-            native[start.date()] = float(c)
+        if start.hour <= 16 and start + dt.timedelta(hours=1) <= now and c and start >= at.get(start.date(), start):
+            native[start.date()], at[start.date()] = float(c), start
     cut = min(native) if native else None
     for d, o in opens.items():
         prev = d - dt.timedelta(days=1)
         if prev.weekday() < 5 and (cut is None or prev < cut) and (prev + dt.timedelta(days=1)) <= now.astimezone(NY).date():
             out[prev.isoformat()] = o
     for d, c in native.items():
-        if d.weekday() < 5:
+        if d.weekday() < 5 and dt.datetime(d.year, d.month, d.day, 17, tzinfo=NY) <= now:   # that day has closed
             out[d.isoformat()] = c
     return dict(sorted(out.items()))
 
