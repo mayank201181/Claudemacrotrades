@@ -136,10 +136,10 @@ def fetch(report, codes):
 
 def pct_rank(w):
     """Percentile of the last value in its window, 0-100."""
-    x = w[-1]
     n = len(w)
     if n < 2:
         return None
+    x = w[-1]
     below = sum(1 for v in w if v < x)
     ties = sum(1 for v in w if v == x)
     return round(100 * (below + 0.5 * ties - 0.5) / (n - 1), 1)
@@ -178,6 +178,23 @@ def weekly_idx(dates):
     return keep
 
 
+def report_spans(dates):
+    """Observed counts and elapsed calendar weeks when nominal report windows are sparse."""
+    if not dates:
+        return {}
+    def monday(d):
+        day = dt.date.fromisoformat(d)
+        return day - dt.timedelta(days=day.weekday())
+    end = monday(dates[-1])
+    spans = {}
+    for k, n in WIN.items():
+        w = dates[-n:]
+        weeks = 1 + (end - monday(w[0])).days // 7
+        if weeks != len(w) or len(w) < n:
+            spans[k] = {"reports": len(w), "weeks": weeks}
+    return spans
+
+
 def week_ago(dates):
     """Index of the report nearest seven days before the newest (4 to 10 days back), or None."""
     last = dt.date.fromisoformat(dates[-1])
@@ -214,10 +231,15 @@ def build(out_dir):
         wi = weekly_idx(dates)          # weekly series: last report of each week, newest report last
         wa = week_ago(dates)            # report about one week back, for the one-week change
         wdates = [dates[i] for i in wi]
-        oi_all = [float(v) for v in base["open_interest_all"].fillna(0)]
+        oi_all = [int(v) if pd.notna(v) else None for v in base["open_interest_all"]]
         oi = [oi_all[i] for i in wi]
+        oi_present = [v for v in oi if v is not None] if oi[-1] is not None else []
+
+        def oi_diff(j):
+            return oi_all[-1] - oi_all[j] if j is not None and oi_all[-1] is not None and oi_all[j] is not None else None
+
         g_keys = (["lev", "am", "dealer"] if report == "tff" else ["mm", "pm", "sd"]) + ["nc", "cm"]
-        groups, h = {}, {"d": wdates[-260:], "oi": [int(v) for v in oi[-260:]]}
+        groups, h = {}, {"d": wdates[-260:], "oi": oi[-260:]}
         for gk in g_keys:
             rep, lc, sc, _ = GROUPS[gk]
             df = frames[rep].reindex(dates)
@@ -242,7 +264,10 @@ def build(out_dir):
                 "short": int(sht.iloc[-1]) if pd.notna(sht.iloc[-1]) else None,
                 "poi": round(100 * float(nl) / last_oi, 1) if last_oi and pd.notna(nl) else None,
             }
-            g.update(stats(s))
+            # A lagging release can leave Legacy one report behind TFF/Disaggregated.
+            # Keep the historical series, but never pass the previous rank off as current.
+            g.update(stats(s if pd.notna(nl) else []))
+            g["spans"] = report_spans(list(net.dropna().index))
             w = chg[-156:]
             # flow z: the one-week change against the 3y spread of week-on-week changes of the weekly series
             g["fz"] = None
@@ -251,17 +276,17 @@ def build(out_dir):
                 sd = math.sqrt(sum((v - m) ** 2 for v in w) / (len(w) - 1))
                 g["fz"] = round((g["chg"] - m) / sd, 2) if sd else None
             pois = [100 * float(a) / b for a, b in zip(net, oi) if pd.notna(a) and b]
-            g["poi_p3y"] = pct_rank(pois[-156:]) if len(pois) >= 125 else None
+            g["poi_p3y"] = pct_rank(pois[-156:]) if g["poi"] is not None and len(pois) >= 125 else None
             groups[gk] = g
             h[gk] = [None if pd.isna(v) else int(v) for v in net.iloc[-260:]]
         rows.append({
             "key": key, "name": name, "code": code, "asset": asset, "grp": grp, "report": report, "note": note,
             "d": dates[-1], "prev": dates[-2] if len(dates) > 1 else None,
             "wk_ago": dates[wa] if wa is not None else None,
-            "oi": int(oi_all[-1]), "oi_chg": int(oi_all[-1] - oi_all[wa]) if wa is not None else None,
-            "oi_chg_last": int(oi_all[-1] - oi_all[-2]) if len(oi_all) > 1 else None,
-            "oi_p1y": pct_rank(oi[-52:]), "oi_p3y": pct_rank(oi[-156:]) if len(oi) >= 125 else None,
-            "oi_p5y": pct_rank(oi[-260:]) if len(oi) >= 208 else None,
+            "oi": oi_all[-1], "oi_chg": oi_diff(wa), "oi_chg_last": oi_diff(-2 if len(oi_all) > 1 else None),
+            "oi_p1y": pct_rank(oi_present[-52:]), "oi_p3y": pct_rank(oi_present[-156:]) if len(oi_present) >= 125 else None,
+            "oi_p5y": pct_rank(oi_present[-260:]) if len(oi_present) >= 208 else None,
+            "spans": report_spans(wdates),
             "g": groups, "spark": h.get("lev" if report == "tff" else "mm", [])[-52:],
         })
         hist[key] = h
@@ -272,6 +297,7 @@ def build(out_dir):
         "generated": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "report_date": report_date,
         "expected_report": exp, "expected_release_utc": rel,
         "lagging": sorted(r["key"] for r in rows if r["d"] < report_date),
+        "missing": sorted({m[0] for m in MARKETS} - set(hist)),
         "groups": {k: v[3] for k, v in GROUPS.items()},
         "source": "CFTC Public Reporting API, futures only (TFF gpe5-46if, Legacy 6dca-aqww, Disaggregated 72hh-3qpy)",
         "windows": WIN,
