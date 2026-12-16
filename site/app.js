@@ -335,6 +335,7 @@
       if (feed) await renderFeed(feed, true);
       else if (state.tab === 'themes') await renderThemes();
       else if (state.tab === 'trades') await renderTrades();
+      else if (SCORES[state.tab]) await renderScores(state.tab, true);
     } finally {
       refreshing = false;
     }
@@ -1249,15 +1250,26 @@
   const verdictPill = (v) => (v ? `<span class="pill ${v === 'HIT' ? 'open' : v === 'MISS' ? 'missed' : 'closed'}">${esc(v)}</span>` : '<span class="muted">—</span>');
   const statBox = (k, v, s, c = '') => `<div class="stat"><div class="k">${k}</div><div class="v ${c}">${v}</div><div class="s">${s}</div></div>`;
 
-  async function renderScores(tab) {
+  async function renderScores(tab, force = false) {
     const body = $('#scoresBody');
     body.innerHTML = '<div class="muted">Loading…</div>';
-    const my = ++seq;
+    const my = ++seq, active = () => my === seq && state.tab === tab;
     const key = tab === 'voices' ? `voices:${vscope()}` : tab;
-    try { if (!scoreCache[key]) scoreCache[key] = await rpc(SCORES[tab], tab === 'voices' ? { p_scope: vscope() } : undefined); }
-    catch (e) { if (my === seq) body.innerHTML = `<div class="card empty">Could not load: ${esc(e.message || e)}</div>`; return; }
-    if (my !== seq || state.tab !== tab) return;
-    const d = scoreCache[key];
+    if (force || !scoreCache[key] || Date.now() - scoreCache[key].at >= refreshAfter) {
+      try {
+        const data = await rpc(SCORES[tab], tab === 'voices' ? { p_scope: vscope() } : undefined);
+        if (!active()) return; // guard the cache as well as the visible panel
+        if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error();
+        scoreCache[key] = { at: Date.now(), data };
+      } catch {
+        if (active()) {
+          delete scoreCache[key];
+          failedRead('scores', () => renderScores(tab, true));
+        }
+        return;
+      }
+    }
+    const d = scoreCache[key].data;
     if (tab === 'questions') renderQuestions(d); else if (tab === 'voices') renderVoices(d); else renderReview(d);
   }
 
@@ -1313,7 +1325,7 @@
       <h2 class="sec" style="margin-top:18px">New-scenario themes printed (red blocks)</h2>
       <div class="tablewrap"><table class="grid"><thead><tr><th>T</th><th>Theme</th><th>First</th><th>Last</th><th>Printed</th><th>Indep. sources</th></tr></thead>
         <tbody>${(d.themes || []).filter((t) => t.model === state.model).map((t) => `<tr><td class="mono">${esc(t.tid)}</td><td>${esc(t.label || '')}${t.becomes_if ? `<div class="muted small">becomes a question if: ${esc(t.becomes_if)}</div>` : ''}</td><td class="num">${esc(t.first)}</td><td class="num">${esc(t.last)}</td><td class="num">${t.printed}</td><td class="num">${t.indep ?? '—'}</td></tr>`).join('') || '<tr><td colspan="6" class="muted">none</td></tr>'}</tbody></table></div>`;
-    bindScoreRows();
+    bindScoreRows(d);
   }
 
   function questionDetail(q) {
@@ -1409,7 +1421,7 @@
       ${attentionTable(d.attention || [])}`;
     document.querySelectorAll('#vminSeg button').forEach((b) => (b.onclick = () => { store('vmin', b.dataset.k); renderVoices(d); }));
     document.querySelectorAll('#vscopeSeg button').forEach((b) => (b.onclick = () => { store('vscope', b.dataset.s); state.open.clear(); renderScores('voices'); }));
-    bindScoreRows();
+    bindScoreRows(d);
     document.querySelectorAll('#scoresBody tr.click[data-voice]').forEach(async (tr) => {
       if (!state.open.has(tr.dataset.id)) return;
       const cell = document.getElementById(`vd-${tr.dataset.voice}`);
@@ -1484,11 +1496,10 @@
       ${lessons.map((l) => `<div class="card" style="margin-bottom:10px"><div class="row"><b>Week of ${esc(l.wk)}</b> <span class="muted">${esc(l.title || '')}</span></div><div class="rich">${para(l.body)}</div></div>`).join('') || '<div class="card empty">The first weekly review runs on Saturday.</div>'}`;
   }
 
-  function bindScoreRows() {
+  function bindScoreRows(d) {
     document.querySelectorAll('#scoresBody tr.click').forEach((tr) => (tr.onclick = (e) => {
       if (e.target.closest('a')) return;
       const id = tr.dataset.id; state.open.has(id) ? state.open.delete(id) : state.open.add(id);
-      const d = scoreCache[state.tab === 'voices' ? `voices:${vscope()}` : state.tab];
       if (state.tab === 'questions') renderQuestions(d); else if (state.tab === 'voices') renderVoices(d);
     }));
   }
