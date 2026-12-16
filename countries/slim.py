@@ -124,6 +124,17 @@ for code, s in sorted(snap['series'].items()):
     if isinstance(v, float):
         v = round(v, 4 if abs(v) < 10 else 2)
     chg = s.get('three_month_change')
+    note = (m.get('notes') or '')[:220]
+    target = None
+    if s['country'] != 'India' and s['indicator'].startswith('imf_') and s['indicator'].endswith(('_this_year','_next_year')):
+        # An outage at New Year can leave the prior target in one slot only.
+        # Neither today's date nor the WEO issue date determines the retained target.
+        year = s.get('weo_year')
+        if isinstance(year,int) and 1900 <= year <= 9999:
+            target = year
+        note = ('WEO reference year ' + (str(target) if target else 'unverified')
+                + '. Date is the WEO publication date. Fiscal years follow IMF labels.'
+                + (' Inflation is the annual average.' if s['indicator'].startswith('imf_inflation_') else ''))
     rows.append({
         'c': s['country'], 'b': m.get('block', ''), 'i': s['indicator'], 'v': v, 'u': (m.get('unit_text') if str(m.get('row_origin','')).upper().startswith('A46') else '') or unit_text(s['country'], s['indicator'], s.get('unit'), m.get('agency', '')),
         'd': s.get('observation_date'), 'age': s.get('observation_age_days'), 'dir': s.get('three_month_direction'),
@@ -134,7 +145,8 @@ for code, s in sorted(snap['series'].items()):
         'sj': s.get('splice_date'),
         **({'prev': s['previous_observation']} if s.get('previous_observation')
            and chg is None and not s.get('percentile') and s['country'] != 'India' else {}),
-        'note': (m.get('notes') or '')[:220],
+        'note': note,
+        **({'weo_year': target} if target else {}),
         # Why the last fetch failed ("HTTP 403", TLS error), for the daily desk health check (13 Dec 2026).
         'e': (str(s.get('error'))[:90] if s.get('state') != 'ok' and s.get('error') else None),
         **({'last_good_utc': s['last_success_utc']} if s['country'] != 'India' and s.get('state') == 'retained'

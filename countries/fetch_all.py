@@ -412,6 +412,8 @@ def refresh(rows,previous,cutoff,workers,raw,requested_on):
                     raise ValueError('Upstream observation date went backwards')
             pts[k]=series  # A57-017: only a series that passed its checks feeds the derived lines
             out.update(state='ok',last_success_utc=meta['fetch_utc'],module=r['module'])
+            if r['country'] != 'India' and '_weo_year' in parsed_row:
+                out['weo_year'] = parsed_row['_weo_year']
         except Exception as e:
             out=dict(last);out.update(state='retained' if last.get('observation_date') else 'unavailable',error=str(e))
         # A retained line keeps the unit it was computed in, so an old raw level is never shown under a new y/y unit.

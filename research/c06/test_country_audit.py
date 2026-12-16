@@ -42,6 +42,72 @@ ctx.window.MacroDeskCountries.render(el,{esc:String,active:()=>true}).then(()=>c
     return subprocess.run(['node', '-e', code], cwd=ROOT, input=raw, text=True, capture_output=True, check=True).stdout
 
 
+def test_weo_reference_year_survives_rollover_and_failure(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+    from datetime import timezone
+    import fd30
+    country = 'Australia'
+    keys = ['imf_growth_this_year', 'imf_growth_next_year']
+    rows = [r for r in feeds.read_map() if r['country'] == country and r['indicator'] in keys]
+    assert len(rows) == 2
+    p = rows[0]['params']
+    publication = DAY.isoformat()
+    years = [DAY.year + i for i in range(3)]
+
+    def refresh(previous, moment, n):
+        clock = SimpleNamespace(datetime=SimpleNamespace(now=lambda tz: moment.astimezone(tz)), timezone=timezone)
+        monkeypatch.setattr(fd30, 'dt', clock)
+        stamp = moment.isoformat()
+        body = 'COUNTRY,INDICATOR,TIME_PERIOD,OBS_VALUE,PUBLICATION_DATE\n' + ''.join(
+            f"{p['c']},{p['s']},{yr},{idx + 1},{publication}\n" for idx,yr in enumerate(years[:n]))
+        meta = dict(fetch_utc=stamp, http=200) if n else dict(fetch_utc=stamp,http=503,error='fixture')
+        monkeypatch.setattr(feeds, 'get_batches', lambda specs, *_: {k:(body.encode(),meta) for k in specs})
+        result = feeds.refresh(rows, previous, moment.date().isoformat(), 1, None, stamp)[0]
+        doc = slim(tmp_path, result['series'], moment.date(), stamp)
+        compact = {r['i']:r for r in doc['rows'] if r['c'] == country}
+        for i in keys:
+            assert compact[i]['weo_year'] == result['series'][country + '/' + i]['weo_year']
+            assert compact[i]['d'] == publication
+            assert str(compact[i]['weo_year']) in compact[i]['note']
+        return result, [compact[k] for k in keys]
+
+    turn = datetime(years[1],1,1,tzinfo=timezone.utc)
+    opening, pair = refresh({}, turn - timedelta(hours=1), 2)
+    assert [r['weo_year'] for r in pair] == years[:2]
+    partial, pair = refresh(opening, turn, 2)
+    assert [(r['weo_year'],r['st'],r['v']) for r in pair] == [(years[1],'ok',2),(years[1],'retained',2)]
+    fresh, pair = refresh(partial, turn + timedelta(hours=1), 3)
+    assert [r['weo_year'] for r in pair] == years[1:]
+    _, held = refresh(fresh, turn + timedelta(days=1), 0)
+    assert [(r['weo_year'],r['st']) for r in held] == [(y,'retained') for y in years[1:]]
+    screen = view(dict(rows=held, as_of=turn.date().isoformat(), cal=[]), country)
+    assert all(f'WEO {y}' in screen for y in years[1:])
+
+
+def test_weo_legacy_note_does_not_prove_retained_target(tmp_path):
+    key = 'imf_growth_this_year'
+    entries = {c+'/'+key:dict(country=c,indicator=key,frequency='Semiannual vintage',state='retained',
+                              observation_date=DAY.isoformat(),value=1,unit='% y/y') for c in ['Australia','India']}
+    doc = slim(tmp_path, entries)
+    rows = {r['c']:r for r in doc['rows'] if r['i']==key}
+    assert all('weo_year' not in r for r in rows.values())
+    assert 'unverified' in rows['Australia']['note'] and 'unverified' not in rows['India']['note']
+    assert 'WEO target year unverified' in view(doc, 'Australia')
+
+
+def test_weo_public_reference_year_matches_edition(tmp_path):
+    cache = os.environ.get('C06_CACHE')
+    if not cache:
+        pytest.skip('requires pinned public Countries files')
+    doc = json.loads((Path(cache)/'countries/countries.json').read_text())
+    pairs = [r for r in doc['rows'] if r['i'].startswith('imf_') and r['i'].endswith('_year') and r['c']!='India']
+    assert len(pairs) == 150
+    year = datetime.fromisoformat(doc['fetch_utc']).year
+    assert all(f"reference year {year + int(r['i'].endswith('_next_year'))}" in r['note'] for r in pairs)
+    # Older files do not carry the year selected by the live parser.
+    assert 'WEO target year unverified' in view(doc, 'Australia')
+
+
 def test_composition_label_follows_source_not_country_name():
     row = dict(c='Euro area', i='hours_worked', b='labour', st='ok', d=DAY.isoformat(),
                f='quarterly', v=1, u='% y/y', note='reporting geography EA.')
