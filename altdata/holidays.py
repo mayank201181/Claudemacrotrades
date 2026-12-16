@@ -66,6 +66,18 @@ ASIA = {
 }
 
 
+# Use the main festival day in India. Dates can vary regionally.
+# https://www.timeanddate.com/holidays/india/diwali
+_DIWALI = {
+    2018: (11, 7), 2019: (10, 27), 2020: (11, 14), 2021: (11, 4),
+    2022: (10, 24), 2023: (11, 12), 2024: (10, 31), 2025: (10, 20),
+    2026: (11, 8), 2027: (10, 29), 2028: (10, 17),
+}
+INDIA = {"Diwali": (lambda y: dt.date(y, *_DIWALI[y]), -5, 5)}
+# Showa Day through the substitute holiday after Children's Day.
+JAPAN = {"Japan Golden Week": (lambda y: dt.date(y, 4, 29), 0, 7)}
+
+
 def comparator(d, lag_years=1, table=None):
     """(comparator date, holiday name or None) for date d, lag_years back. table: holiday set (default US travel)."""
     table = HOLIDAYS if table is None else table
