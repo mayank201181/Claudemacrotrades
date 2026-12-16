@@ -20,7 +20,7 @@ const read = file=>process.argv[2] ? JSON.parse(fs.readFileSync(path.join(proces
 async function render(tab, state, fetch) {
   const dom = new JSDOM('<main></main>', {runScripts:'outside-only'});
   const w=dom.window, main=w.document.querySelector('main');
-  w.Response=Response;
+  w.Response=Response; w.DecompressionStream=DecompressionStream;
   w.fetch=async url=>new Response(JSON.stringify(fetch(new URL(url).pathname.split('/'+tab+'-data/')[1])));
   w.eval(fs.readFileSync('site/'+tab+'.js','utf8'));
   await w[tab==='hybrid'?'MacroDeskHybrid':'MacroDeskVol'].render(main,{
@@ -51,4 +51,32 @@ async function hybrid() {
   console.log('Hybrid filter and coverage counts PASS', {rows:rows.length,extreme:matches.length,forward:n});
 }
 
-hybrid().catch(err=>{ console.error(err); process.exitCode=1; });
+async function vol() {
+  const prior=new Date(Date.parse(date)-86400000).toISOString().slice(0,10);
+  const synthetic={
+    'vol.json':{...stamp,universe:[asset(a)]},
+    ['assets/'+a+'.json']:{...stamp,symbol:a,date,tenors:{21:{
+      current:{end:date,range:null},hits:{basis:'FIXED',breakeven:2,sigma_move:2},
+      evolving:{full:{range:{n:30,end:prior},touch_either:{n:30,end:prior}}}
+    }}}
+  };
+  const test=async (sym,source,through)=>{
+    const hits=await render('vol',{view:'outcomes',asset:sym},source);
+    assert.ok(hits.main.textContent.includes('Fixed terminal threshold'));
+    assert.ok(!hits.main.textContent.includes('Straddle breakeven'));
+    assert.ok(hits.main.textContent.includes('extremes through '+through));
+    hits.close();
+    const chart=await render('vol',{view:'evolving',asset:sym,evUniverse:'asset'},source);
+    assert.ok(chart.main.querySelector('.vd-note').textContent.includes('through '+through));
+    chart.close();
+  };
+  await test(a,file=>synthetic[file],prior);
+  if(process.argv[3]){
+    const load=file=>JSON.parse(fs.readFileSync(path.join(process.argv[3],file)));
+    const meta=load('vol.json').universe.find(r=>r.symbol==='BRENT_FUT');
+    await test(meta.symbol,load,meta.range_last);
+  }
+  console.log('Vol fixed thresholds and range dates PASS');
+}
+
+Promise.all([hybrid(),vol()]).catch(err=>{ console.error(err); process.exitCode=1; });
