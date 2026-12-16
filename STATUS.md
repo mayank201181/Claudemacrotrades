@@ -2045,6 +2045,8 @@ a compliance view). Details in `docs/history.md`.
     outside the Codex allowlist (open: widen the allowlist). C03 upcoming refresh needs pip exchange_calendars.
     D02b USDKRW fade test (owner's pick, PR #574, frozen definitions, holdout 2017-26): NO EDGE either way; +/-1.4%
     race up-first 9/23 pooled (39%, CI 22-59%) vs ~48% matched; n tiny, holdout events all higher-vol than 15 Dec.
+    C02 scored 16 Dec: Nov CPI 3.6 (C02 3.87, cons 3.7), core 2.8 (3.08/2.9), services 3.7 (3.93/3.8); unemployment
+    4.7 (4.54/4.6), regular pay 3.4 (3.43): consensus beat the model on CPI, as C02b said.
 
 79. **Deep dive: AMFX-style forward-looking analysis from the desk (14 Dec 2026; owner's ask, thread "Make Fable write
     AMFX-style analysis").** Gap found in the 14 Dec Fable edition: breadth without one argued setup; the week's biggest
