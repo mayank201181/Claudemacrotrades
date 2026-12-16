@@ -7,15 +7,20 @@ max_lag  - calendar days from the latest observation to today (SGT) before the p
            publisher's own schedule.
 better   - "up" or "down": which way is stronger activity (claims: down).
 why      - one line on the macro read and the main caveat.
+touches  - the markets a move in the series bears on (FX, rates, equity, commodity), for the Takeaways and cards.
+params   - passed to the comparison in core.py (daily: holidays = holiday set, pct_start; level: see core.level).
+compact  - True: one short summary line (the 28- and 91-day comparisons) instead of the full daily read.
 """
 import datetime as dt
 
-from .sources import eia, fred, indeed, tsa
+from . import holidays
+from .sources import dts, eia, fred, hkimmd, indeed, portwatch, tsa
 
 SERIES = [
     dict(id="tsa", name="TSA checkpoint throughput", group="US consumer: travel", country="US", kind="daily",
          fetch=tsa.fetch, unit="people / day", better="up", max_lag=4,
          source="TSA (tsa.gov/travel/passenger-volumes)", url="https://www.tsa.gov/travel/passenger-volumes",
+         touches="USD, UST front end, airlines/US consumer discretionary, jet fuel cracks",
          why="Daily count of people screened at US airports: discretionary services demand, business travel and "
              "leisure. Not seasonally adjusted, never revised. Weather, airline outages and shutdown-era FAA flight "
              "cuts move single weeks; read the 28- and 91-day lines for trend and confirm with jet fuel demand."),
@@ -32,11 +37,12 @@ SERIES = [
              "gains pull the trend down about 0.5-1% a year."),
     dict(id="claims", name="Initial jobless claims", group="US labour", country="US", kind="weekly",
          fetch=lambda: fred.fetch("ICSA"), unit="claims / week (SA)", better="down", max_lag=12, seasonal=False,
-         source="US Department of Labor via FRED (ICSA)", url="https://fred.stlouisfed.org/series/ICSA",
+         touches="UST 2y, Fed path, USD", source="US Department of Labor via FRED (ICSA)", url="https://fred.stlouisfed.org/series/ICSA",
          why="Weekly layoffs. Rising claims lead payrolls; seasonal adjustment struggles around Thanksgiving, "
              "Christmas and the January reset, so lean on the 4-week line and the YoY."),
     dict(id="wei", name="NY Fed Weekly Economic Index", group="US activity", country="US", kind="level",
          fetch=lambda: fred.fetch("WEI", "2008-01-01"), unit="% (4-quarter GDP growth scale)", better="up", max_lag=12,
+         alert=True, touches="UST 2y, Fed path, USD, SPX",
          params=dict(yoy_lag_days=364, pct_start=dt.date(2008, 1, 1), change_days=91),
          source="Federal Reserve Bank of New York via FRED (WEI)", url="https://fred.stlouisfed.org/series/WEI",
          why="Ten weekly series (claims, fuel sales, steel, rail, retail, payroll tax) scaled to read as year-on-year "
@@ -49,5 +55,88 @@ SERIES = [
          why="Postings on Indeed, a 7-day trailing average: labour demand weeks before JOLTS or national vacancy "
              "surveys. Indeed's own share of the market moves the level, so read the change and the cross-country "
              "ranking more than the level.")
-    for c, n in (("US", "US"), ("GB", "UK"), ("CA", "Canada"), ("AU", "Australia"), ("DE", "Germany"), ("FR", "France"))
+    for c, n in (("US", "US"), ("GB", "UK"), ("CA", "Canada"), ("AU", "Australia"), ("DE", "Germany"), ("FR", "France"),
+                 ("IE", "Ireland"), ("IT", "Italy"), ("ES", "Spain"), ("NL", "Netherlands"))
+]
+
+# --- Multi-economy additions (16 Dec 2026, owner's ask: alt data for different economies, used by the Takeaways) ---
+
+TOUCH = {  # markets a country's trade volumes bear on
+    "CHN": "CNH, AUD, iron ore/copper, HSI/CSI300, CGB", "JPN": "JPY, Nikkei/TOPIX, JGB", "KOR": "KRW, KOSPI, KTB",
+    "TWN": "TWD, TAIEX, semis", "SGP": "SGD (S$NEER), STI", "HKG": "HKD, HSI", "IND": "INR, Nifty, IGB",
+    "IDN": "IDR, JCI, coal", "MYS": "MYR, KLCI, palm oil/LNG", "THA": "THB, SET", "VNM": "VND, USD/CNH supply chains",
+    "PHL": "PHP, PSEi", "AUS": "AUD, ASX200, ACGB, iron ore/LNG/coal", "NZL": "NZD, dairy", "DEU": "EUR, DAX, Bund",
+    "NLD": "EUR, Rotterdam energy/containers", "GBR": "GBP, FTSE, gilts", "FRA": "EUR, CAC, OAT", "ITA": "EUR, BTP spread",
+    "USA": "USD, SPX, UST", "CAN": "CAD, TSX, crude", "BRA": "BRL, IBOV, iron ore/soy", "MEX": "MXN, MEXBOL, nearshoring",
+    "ZAF": "ZAR, JSE, metals", "NOR": "NOK, Brent", "CHL": "CLP, copper", "WLD": "global cyclicals, AUD/KRW/TWD beta, freight",
+}
+NAMES = {"CHN": "China", "JPN": "Japan", "KOR": "Korea", "TWN": "Taiwan", "SGP": "Singapore", "HKG": "Hong Kong",
+         "IND": "India", "IDN": "Indonesia", "MYS": "Malaysia", "THA": "Thailand", "VNM": "Vietnam", "PHL": "Philippines",
+         "AUS": "Australia", "NZL": "New Zealand", "DEU": "Germany", "NLD": "Netherlands", "GBR": "UK", "FRA": "France",
+         "ITA": "Italy", "USA": "US", "CAN": "Canada", "BRA": "Brazil", "MEX": "Mexico", "ZAF": "South Africa",
+         "NOR": "Norway", "CHL": "Chile", "WLD": "World"}
+ASIA_LNY = {"CHN", "KOR", "TWN", "SGP", "HKG", "VNM", "MYS", "IDN"}
+GROUP = {**{k: "Trade volumes: Asia (ship-tracked)" for k in ("CHN", "JPN", "KOR", "TWN", "SGP", "HKG", "IND", "IDN",
+                                                               "MYS", "THA", "VNM", "PHL", "AUS", "NZL")},
+         **{k: "Trade volumes: Europe (ship-tracked)" for k in ("DEU", "NLD", "GBR", "FRA", "ITA", "NOR")},
+         **{k: "Trade volumes: Americas, Africa, world (ship-tracked)" for k in ("USA", "CAN", "BRA", "MEX", "ZAF", "CHL", "WLD")}}
+PW_WHY = ("Seaborne {flow} in tonnes estimated by IMF PortWatch from ship positions (AIS): the earliest read of {n}'s "
+          "goods trade, weeks before customs data. Tonnes, not value: bulk and oil dominate the weight, so a price-led "
+          "move in customs data will not show here, and a coal or ore swing can swamp containers. Daily data are noisy "
+          "and the last days are revised as late ship tracks land; read the 28- and 91-day lines.{lny}")
+PW_URL = "https://portwatch.imf.org/pages/cb5856222a5b4105adc6ee7e880a1730"
+EXPORTS = ("CHN", "JPN", "KOR", "TWN", "SGP", "HKG", "IND", "IDN", "MYS", "THA", "VNM", "PHL", "AUS", "NZL", "DEU", "NLD",
+           "GBR", "FRA", "ITA", "NOR", "USA", "CAN", "BRA", "MEX", "ZAF", "CHL", "WLD")
+IMPORTS = ("CHN", "USA", "IND", "DEU", "JPN", "KOR")
+
+for flow, isos in (("export", EXPORTS), ("import", IMPORTS)):
+    for iso in isos:
+        lunar = iso in ASIA_LNY
+        SERIES.append(dict(
+            id=f"pw_{flow[:3]}_{iso.lower()}", name=f"{NAMES[iso]} seaborne {flow}s", country=iso if iso != "WLD" else "World",
+            group=GROUP[iso] if flow == "export" else "Trade volumes: imports (domestic demand, ship-tracked)",
+            kind="daily", fetch=(lambda iso=iso, flow=flow: portwatch.trade(iso, flow)), unit="tonnes / day", better="up",
+            max_lag=12, compact=True,
+            params=dict(holidays=holidays.ASIA if lunar else holidays.PLAIN, pct_start=dt.date(2020, 1, 1)),
+            source="IMF PortWatch (Daily_Trade_Data_REG)", url=PW_URL, touches=TOUCH[iso],
+            why=PW_WHY.format(flow=flow + "s", n=NAMES[iso], lny=" Lunar New Year and Golden Week windows are compared "
+                              "with the same days around last year's holiday." if lunar else "")))
+
+CHOKE = (
+    ("Strait of Hormuz", "hormuz", "Brent/Dubai spreads, tanker rates, JPY/KRW/INR (oil importers), Gulf risk"),
+    ("Bab el-Mandeb Strait", "bab", "Red Sea security, Europe-Asia freight, Brent"),
+    ("Suez Canal", "suez", "Europe-Asia freight, EGP, euro-area goods inflation"),
+    ("Panama Canal", "panama", "US Gulf-Asia LNG/grain, freight, PAB/COP"),
+    ("Malacca Strait", "malacca", "Asia oil and container flows, SGD, MYR"),
+    ("Taiwan Strait", "taiwan", "TWD, regional risk premium, China coastal trade"),
+    ("Cape of Good Hope", "cape", "rerouting around the Red Sea, freight, ZAR"),
+)
+for name, sid, touch in CHOKE:
+    SERIES.append(dict(
+        id=f"pw_cp_{sid}", name=f"{name} transits", group="Shipping chokepoints (ship-tracked)", country="Global",
+        kind="daily", fetch=(lambda name=name: portwatch.chokepoint(name)), unit="ships / day", better="up",
+        max_lag=12, compact=True, params=dict(holidays=holidays.PLAIN, pct_start=dt.date(2020, 1, 1)),
+        source="IMF PortWatch (Daily_Chokepoints_Data)", url="https://portwatch.imf.org/pages/chokepoints", touches=touch,
+        why="Daily count of ships through the passage (all types), from AIS: security shocks, rerouting and canal "
+            "draft limits show here first. Small daily counts swing by single ships; read the 28-day line. "
+            "'Better = up' here means more traffic, not better for every market."))
+
+SERIES += [
+    dict(id="hk_mainland", name="Hong Kong arrivals: Mainland visitors", group="Asia consumer: travel", country="HK",
+         kind="daily", fetch=lambda: hkimmd.fetch("Mainland Visitors", "Arrival"), unit="arrivals / day", better="up",
+         max_lag=4, params=dict(holidays=holidays.ASIA, pct_start=dt.date(2024, 3, 1)),
+         source="Hong Kong Immigration Department (data.gov.hk)",
+         url="https://data.gov.hk/en-data/dataset/hk-immd-set5-statistics-daily-passenger-traffic",
+         touches="HSI (consumer, Macau-linked), HKD, CNY consumer sentiment",
+         why="Daily Mainland arrivals at every Hong Kong control point: Chinese discretionary spending and Hong "
+             "Kong retail and hotel demand, ahead of monthly retail sales. Day trips dominate the count, so spend per "
+             "visitor can diverge; 2023 reopening distorts YoY until 2024, so percentiles start Mar 2024."),
+    dict(id="dts_withheld", name="US withheld income and payroll taxes", group="US labour", country="US",
+         kind="weekly", fetch=dts.withheld_weekly, unit="$m / week", better="up", max_lag=10,
+         source="US Treasury Daily Treasury Statement (FiscalData API)",
+         url="https://fiscaldata.treasury.gov/datasets/daily-treasury-statement/",
+         touches="UST 2y, Fed path, USD, US consumer",
+         why="Taxes withheld from pay, deposited daily: nominal wage bill (jobs x hours x pay) with no survey. "
+             "Paydays and month-ends move single weeks, so read the 4- and 13-week lines; January withholding-table "
+             "changes and the Feb 2023 statement redesign (spliced here) bend the YoY."),
 ]

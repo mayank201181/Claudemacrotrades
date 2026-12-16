@@ -86,12 +86,13 @@ def test_deskpack_recomputes_state():
     assert n == 1 and "(STALE by 2 days)" in out[0]
 
 
-def test_bundle_keeps_alt_section():
+def test_bundle_keeps_alt_section(monkeypatch):
     import types
     bundle = _load("scripts/bundle/bundle.py", "bundle_alt")
     fake = types.SimpleNamespace(main=lambda: print("0 INDEX\n\nT TA SUMMARY\nta row\n\nA ALT DATA (x)\n- TSA row\n\nR DESK REFERENCE"))
-    bundle.importlib.util.module_from_spec = lambda spec: fake
-    bundle.importlib.util.spec_from_file_location = lambda *a: types.SimpleNamespace(loader=types.SimpleNamespace(exec_module=lambda m: None))
+    monkeypatch.setattr(bundle.importlib.util, "module_from_spec", lambda spec: fake)
+    monkeypatch.setattr(bundle.importlib.util, "spec_from_file_location",
+                        lambda *a: types.SimpleNamespace(loader=types.SimpleNamespace(exec_module=lambda m: None)))
     out = "\n".join(bundle.deskpack())
     assert "- TSA row" in out and "ta row" not in out
 
@@ -106,3 +107,52 @@ def test_desk_health_alt_tab():
     assert t["status"] == "warn" and t["repair"] is None and t["stale"] == ["jet 2026-11-20", "wei unavailable"]
     t = h.alt_tab(dict(doc, built_at="2026-12-13T08:00:00+00:00"), now)
     assert t["status"] == "fail" and t["repair"] == "alt.yml"
+
+
+def test_lunar_new_year_comparator_and_plain():
+    from altdata import holidays as h
+    assert comparator(D(2026, 2, 20), 1, h.ASIA) == (D(2025, 2, 1), "Lunar New Year")  # LNY+3 vs LNY+3
+    assert comparator(D(2026, 6, 1), 1, h.ASIA) == (D(2025, 6, 2), None)
+    assert comparator(D(2026, 12, 25), 1, h.PLAIN) == (D(2025, 12, 26), None)          # no US holidays on PLAIN
+
+
+def _lunar_synthetic(growth):
+    from altdata.holidays import LNY
+    vals = {}
+    for d in pd.date_range("2019-01-01", "2026-12-31").date:
+        base = 1.0e6 * (1 + growth) ** (d.year - 2019)
+        off = (d - LNY[d.year]).days
+        if -7 <= off <= 14:
+            base *= 0.4  # factories shut around the holiday
+        vals[d] = base
+    return pd.Series(vals)
+
+
+def test_daily_asia_lny_adjusted_and_alerts():
+    from altdata import holidays as h
+    from altdata.build import alerts
+    s = _lunar_synthetic(0.05)
+    res = core.daily(s[s.index <= D(2026, 2, 28)], holidays=h.ASIA, pct_start=D(2020, 1, 1))
+    L = res["latest"]
+    assert abs(L["yoy28_adj"] - 0.05) < 1e-9 and L["holiday"] == "Lunar New Year"
+    plain = core.daily(s[s.index <= D(2026, 2, 28)], holidays=h.PLAIN, pct_start=D(2020, 1, 1))["latest"]
+    assert abs(plain["yoy28_adj"] - 0.05) > 0.05  # LNY 19 days later than 2025: unadjusted YoY is badly distorted
+    txt = read(dict(kind="daily", compact=True), res)
+    assert txt.startswith("28-day YoY +5.0%")
+    p = dict(id="x", name="X", country="KOR", kind="daily", state="current", as_of="2026-02-28", touches="KRW",
+             latest=dict(L, pct_yoy28_adj=97.0, pct_yoy91=85.0, flip28=None))
+    assert alerts([p]) and "touches: KRW" in alerts([p])[0]
+    assert not alerts([dict(p, latest=dict(L, pct_yoy28_adj=97.0, pct_yoy91=50.0, flip28=None))])
+    assert not alerts([dict(p, kind="level", latest=dict(pct=1.0, value=70.0))])  # level percentile only with alert=True
+
+
+def test_deskpack_keeps_alert_lines_and_touches():
+    dp = _load("scripts/deskpack/deskpack.py", "deskpack_alt2")
+    dp.get = lambda path, as_json=True, timeout=60: (
+        "ALT DATA 2026-12-16T22:20Z (built 2026-12-17 SGT) | header\nALERTS (1): text\n"
+        "! pw_exp_kor | Korea seaborne exports (KOR) | as of 2026-12-11 | 28-day YoY -9% | touches: KRW\n"
+        "pw_exp_kor | Korea seaborne exports (KOR) | as of 2026-12-11 | max lag 12d | current | 28-day YoY -9.0% | touches: KRW, KOSPI\n")
+    out, n, _ = dp.alt_data(D(2026, 12, 17))
+    assert out[1].startswith("- ! pw_exp_kor") and out[2].endswith("touches: KRW, KOSPI") and n == 0
+    out, n, _ = dp.alt_data(D(2026, 12, 25))  # past the 12-day lag: the alert is marked, not presented as today's
+    assert n == 1 and out[1].endswith("[STALE today: ignore this alert]")

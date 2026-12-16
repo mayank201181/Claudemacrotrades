@@ -1,6 +1,7 @@
 name: Alt data
 # Builds the Alternative data tab (altdata/build.py) from public sources: TSA checkpoint numbers, EIA weekly
-# product supplied, FRED (jobless claims, NY Fed WEI) and Indeed Hiring Lab postings. Publishes derived comparisons
+# product supplied, FRED (jobless claims, NY Fed WEI), Indeed Hiring Lab postings, IMF PortWatch ship-tracked trade
+# and chokepoints, Hong Kong Immigration arrivals and the Daily Treasury Statement (withheld taxes). Publishes derived comparisons
 # to the alt-data branch, which site/altdata.js and the desk pack (section A, also inside the input bundle as 2g) read.
 # TSA posts the previous day around 09:00 New York (weekend days on Monday); EIA on Wednesday, claims and WEI on
 # Thursday. 22:15 UTC is 06:15 SGT, ahead of the 06:46 SGT input bundle.
@@ -22,7 +23,7 @@ jobs:
   refresh:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     env:
       PYTHONUNBUFFERED: 1
     steps:

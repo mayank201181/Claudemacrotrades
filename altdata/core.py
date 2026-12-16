@@ -17,7 +17,7 @@ import math
 
 import pandas as pd
 
-from .holidays import comparator
+from .holidays import comparator as _comparator
 
 COVID = (dt.date(2020, 3, 1), dt.date(2022, 3, 31))  # comparisons touching this span are left out of percentiles
 
@@ -41,8 +41,16 @@ def _clean(d, lag_days):
     return not (COVID[0] <= d <= COVID[1] or COVID[0] <= c <= COVID[1])
 
 
-def daily(s, pct_start=dt.date(2023, 1, 1), chart_days=800):
-    """s: pandas Series of floats indexed by datetime.date, one row per day (gaps allowed)."""
+def daily(s, pct_start=dt.date(2023, 1, 1), chart_days=800, holidays=None, flip_days=14):
+    """s: pandas Series of floats indexed by datetime.date, one row per day (gaps allowed). holidays: holiday set
+    from holidays.py (None = US travel holidays; PLAIN = none; ASIA = Lunar New Year and Golden Week)."""
+    if holidays is not None:
+        tbl = holidays
+
+        def comparator(d, lag_years=1):  # noqa: F811 - the same comparison with this series' holiday set
+            return _comparator(d, lag_years, tbl)
+    else:
+        comparator = _comparator
     s = s.dropna().sort_index()
     v = {d: float(x) for d, x in s.items()}
     days = sorted(v)
@@ -117,11 +125,21 @@ def daily(s, pct_start=dt.date(2023, 1, 1), chart_days=800):
     rank = 1 + sum(a > a_now for a in same_week.values()) if a_now else None
 
     y7, y91 = yoy_adj(last, 7), yoy_plain(last, 91)
+    y28 = yoy_adj(last, 28)
+    p28 = []
+    for d in days:
+        if d >= pct_start and _clean(d, 371) and d >= days[0] + dt.timedelta(days=364 + 35):
+            p28.append(yoy_adj(d, 28))
+    then = yoy_adj(last - dt.timedelta(days=flip_days), 28)
+    flip = None
+    if y28 is not None and then is not None and (y28 > 0) != (then > 0):
+        flip = "up" if y28 > 0 else "down"
     latest = dict(
         date=last.isoformat(), value=v[last],
         day_yoy=_r(v[last] / v[last - lag] - 1) if last - lag in v else None,
         day_comp=(last - lag).isoformat(),
-        yoy7=_r(yoy_plain(last, 7)), yoy7_adj=_r(y7), yoy28_adj=_r(yoy_adj(last, 28)), yoy91=_r(y91),
+        yoy7=_r(yoy_plain(last, 7)), yoy7_adj=_r(y7), yoy28_adj=_r(y28), yoy91=_r(y91),
+        pct_yoy28_adj=pct_rank(p28, y28), flip28=flip, flip_days=flip_days,
         yoy91_adj=_r(yoy_adj(last, 91)),
         avg7=_r(a_now, 0), avg91=_r(avg(last, 91), 0),
         pct_yoy7_adj=pct_rank(p7, y7), pct_yoy91=pct_rank(p91, y91), pct_n=len([x for x in p7 if x is not None]),
