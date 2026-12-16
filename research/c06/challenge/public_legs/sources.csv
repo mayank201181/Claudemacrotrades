@@ -1,0 +1,5 @@
+agency,utc,sha256,url
+OECD QNA,2026-12-16T18:42:22+00:00,5367e182db96bd27b5b61e0475e8428c5bad5c0f4a60df4e03e53938b2c4983a,"https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA_EXPENDITURE_NATIO_CURR,1.1/Q..AUS+BRA+CAN+CHN+EA20+EA21+DEU+FRA+GBR+IDN+IND+ITA+JPN+KOR+MEX+NZL+ZAF+CHE+ESP+USA...B1GQ.......?startPeriod=2018-Q1&format=csvfile"
+ECB composition,2026-12-16T18:42:07+00:00,324cdc256826bc47682f08c3b5122de07cdaed8e94a62ebcbc2bfa39131c6511,https://data-api.ecb.europa.eu/service/codelist/ECB/CL_AREA_EE/latest
+ECB MNA,2026-12-16T18:41:33+00:00,42cdfc1fb83cceef2512fae93c989e3ea0a89b74eabaa1b70d1310b01580bb1c,https://data-api.ecb.europa.eu/service/data/MNA/Q.Y..W2.S1.S1.B.B1GQ._Z._Z._Z.EUR.V.N?startPeriod=2022-Q1&format=csvdata
+BIS CBTA,2026-12-16T18:43:27+00:00,6695b183943100cedbed5ce380bcf35a0775a958e2ce1a11fe35abfee5ba0ec9,https://stats.bis.org/api/v1/data/WS_CBTA/M.CH+CN+ZA+MY....?detail=full&format=csv&startPeriod=2018-01

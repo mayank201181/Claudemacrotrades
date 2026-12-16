@@ -2,6 +2,8 @@
 
 ## Reproduction
 
+The original sample predates #611. For a separate compatibility replay run `python research/c06/g8/compatibility.py` from the audit checkout with the same `C06_CACHE`. It leaves the original files intact, exports only a [receipt](compatibility.json) to stdout and creates the cache subdirectory `compatibility/<public_revision>`. In the current fixes checkout run `node research/c06/g8_render.cjs "$C06_CACHE/compatibility/9742687756e78a780244b64f7981a57579996d8b"` and `node tests/altdata_ui.js`. All 67 panels rendered, including the ten new source rows. Both editions retained the same twelve missing market tags. The new series and lead study were not part of the original publisher audit.
+
 Use the pinned public branch commits in `../refs.csv`. Alt was built at 15:54:12 UTC and Asia flows at 13:07:42 UTC on 16 December 2026. Tests use seed 20261216. The scripts read via `../snapshot.py` using `C06_CACHE` outside the checkout. The historical Asia state contains raw vendor quotes. Keep the cache local. None of the reports writes a quote series.
 
 From `research/c06/g8/` on the audit checkout, with `BASE` pointing to clean commit `6ca027b` and `FIX` pointing to the G8 worktree, run the following. Fresh publisher downloads can revise or become unavailable. The access receipt records each refusal. Do not retry a denied host with another identity.

@@ -1,0 +1,156 @@
+key,day,original,status,method,benchmark_date,inputs,panel_size,controls
+Australia/broad_money_gdp,2026-10-31,internal_inputs,external_inputs,stock_over_four_quarters,2026-09-30,mapped stock + OECD QNA,5,
+Australia/cb_assets_gdp,2026-12-09,internal_inputs,external_inputs,stock_over_four_quarters,2026-09-30,mapped stock + OECD QNA,5,
+Australia/excess_money_growth,2026-09-30,internal_inputs,public_plus_feed,headline_less_quarterly_nominal_growth,2026-09-30,headline + OECD QNA,3,
+Australia/monetary_base_gdp,2026-10-31,internal_inputs,external_inputs,stock_over_four_quarters,2026-09-30,mapped stock + OECD QNA,5,
+Brazil/broad_money_3m_ann,2026-10-31,internal_inputs,identity_only,recovered_stock_momentum,2026-09-30,broad_money_gdp + OECD QNA,64,
+Brazil/broad_money_gdp,2026-10-31,internal_inputs,unresolved,,,,,stock_source_blocked|release_rate_vs_revised_stock
+Brazil/credit_households_3m_ann,2026-10-31,internal_inputs,unresolved,,,,,release_rate_vs_revised_stock
+Brazil/credit_impulse,2026-10-31,internal_inputs,identity_only,stock_ratio_second_difference,2026-09-30,three stock ratios + OECD QNA,3,mapped_flow_or_GDP_unavailable
+Brazil/credit_nfc_3m_ann,2026-10-31,internal_inputs,unresolved,,,,,release_rate_vs_revised_stock
+Brazil/excess_money_growth,2026-09-30,internal_inputs,public_plus_feed,headline_less_quarterly_nominal_growth,2026-09-30,headline + OECD QNA,3,
+Brazil/m1_3m_ann,2026-10-31,internal_inputs,unresolved,,,,,release_rate_vs_revised_stock
+Brazil/m2_3m_ann,2026-10-31,internal_inputs,unresolved,,,,,release_rate_vs_revised_stock
+Brazil/m3_3m_ann,2026-10-31,internal_inputs,unresolved,,,,,release_rate_vs_revised_stock
+Brazil/monetary_base_3m_ann,2026-10-31,internal_inputs,unresolved,,,,,stock_history_basis_or_precision|release_rate_vs_revised_stock
+Brazil/monetary_base_gdp,2026-10-31,internal_inputs,unresolved,,,,,stock_source_blocked|release_rate_vs_revised_stock
+Brazil/private_credit_3m_ann,2026-10-31,internal_inputs,identity_only,recovered_stock_momentum,2026-09-30,private_credit_stock_gdp + OECD QNA,64,
+Brazil/private_credit_stock_gdp,2026-10-31,internal_inputs,unresolved,,,,,stock_source_blocked|release_rate_vs_revised_stock
+Canada/broad_money_3m_ann,2026-09-30,internal_inputs,identity_only,recovered_stock_momentum,2026-09-30,broad_money_gdp + OECD QNA,4,
+Canada/broad_money_gdp,2026-09-30,internal_inputs,identity_only,seasonally_adjusted_stock_bridge,2026-09-30,prior-quarter ratio + published SA growth + OECD QNA,2,stock_source_blocked
+Canada/cb_assets_3m_ann,2026-12-09,internal_inputs,identity_only,recovered_stock_momentum,2026-09-30,cb_assets_gdp + OECD QNA,64,
+Canada/cb_assets_gdp,2026-12-09,internal_inputs,unresolved,,,,,stock_source_blocked|growth_basis_or_frequency
+Canada/credit_households_3m_ann,2026-09-30,internal_inputs,identity_only,annual_chain_NSA,,credit_households_yoy,52,
+Canada/credit_impulse,2026-09-30,internal_inputs,identity_only,stock_ratio_second_difference,2026-09-30,three stock ratios + OECD QNA,3,mapped_flow_or_GDP_unavailable
+Canada/credit_nfc_3m_ann,2026-09-30,internal_inputs,identity_only,annual_chain_NSA,,credit_nfc_yoy,52,
+Canada/excess_money_growth,2026-09-30,internal_inputs,public_plus_feed,headline_less_quarterly_nominal_growth,2026-09-30,headline + OECD QNA,3,
+Canada/m1_3m_ann,2026-09-30,internal_inputs,unresolved,,,,,annual_rate_precision_or_basis
+Canada/m2_3m_ann,2026-09-30,internal_inputs,identity_only,annual_chain_SA,,m2_yoy + prior annualized growth,3,
+Canada/monetary_base_3m_ann,2026-09-30,internal_inputs,identity_only,recovered_stock_momentum,2026-09-30,monetary_base_gdp + OECD QNA,4,
+Canada/monetary_base_gdp,2026-09-30,internal_inputs,identity_only,seasonally_adjusted_stock_bridge,2026-09-30,prior-quarter ratio + published SA growth + OECD QNA,2,stock_source_blocked
+Canada/private_credit_3m_ann,2026-09-30,internal_inputs,identity_only,recovered_stock_momentum,2026-09-30,private_credit_stock_gdp + OECD QNA,64,
+Canada/private_credit_stock_gdp,2026-09-30,internal_inputs,identity_only,annual_stock_bridge,2026-09-30,last-year ratio + annual growth + OECD QNA,2,stock_source_blocked
+Canada/y2_less_policy,2026-12-08,missing_leg,unresolved,,,,,two_year_source_blocked
+China/broad_money_gdp,2026-11-30,internal_inputs,unresolved,,,,,stock_source_blocked|growth_precision_or_vintage
+China/cb_assets_gdp,2026-11-30,internal_inputs,identity_only,annual_stock_bridge,2026-09-30,last-year ratio + annual growth + OECD QNA,2,stock_source_blocked|BIS_does_not_cover_date
+China/excess_money_growth,2026-09-30,internal_inputs,public_plus_feed,headline_less_quarterly_nominal_growth,2026-09-30,headline + OECD QNA,3,
+China/monetary_base_gdp,2026-11-30,internal_inputs,identity_only,annual_stock_bridge,2026-09-30,last-year ratio + annual growth + OECD QNA,2,stock_source_blocked
+China/private_credit_stock_gdp,2026-11-30,internal_inputs,unresolved,,,,,stock_source_blocked|growth_precision_or_vintage
+Euro area/broad_money_gdp,2026-10-31,internal_inputs,external_inputs,stock_over_four_quarters,2026-09-30,mapped stock + ECB MNA EA21,5,
+Euro area/cb_assets_gdp,2026-12-11,internal_inputs,external_inputs,stock_over_four_quarters,2026-09-30,mapped stock + ECB MNA EA21,5,
+Euro area/credit_impulse,2026-10-31,internal_inputs,external_inputs,change_in_annual_transactions,2026-09-30,mapped credit + ECB MNA EA21,28,
+Euro area/excess_money_growth,2026-09-30,internal_inputs,public_plus_feed,headline_less_quarterly_nominal_growth,2026-09-30,headline + ECB MNA EA21,3,
+Euro area/monetary_base_gdp,2026-12-11,internal_inputs,external_inputs,stock_over_four_quarters,2026-09-30,mapped stock + ECB MNA EA21,5,
+Euro area/private_credit_stock_gdp,2026-10-31,internal_inputs,external_inputs,stock_over_four_quarters,2026-09-30,mapped stock + ECB MNA EA21,5,
+Euro area/y2_less_policy,2026-12-10,missing_leg,external_inputs,historical_yield_minus_policy,2026-12-10,mapped two-year + BIS daily,2,
+France/spread_10y_bund,2026-11-30,monthly_private_benchmark,unresolved,,,,,nonidentical_OECD_benchmark|daily_Bund_source_blocked
+Germany/broad_money_gdp,2026-10-31,internal_inputs,unresolved,,,,,stock_source_blocked|no_matching_growth
+Germany/credit_impulse,2026-10-31,internal_inputs,identity_only,stock_ratio_second_difference,2026-09-30,three stock ratios + OECD QNA,3,mapped_flow_or_GDP_unavailable
+Germany/private_credit_stock_gdp,2026-10-31,internal_inputs,unresolved,,,,,stock_source_blocked|no_matching_growth
+Germany/y2_less_policy,2026-12-10,missing_leg,unresolved,,,,,two_year_source_blocked
+India/broad_money_gdp,2026-11-15,internal_inputs,unresolved,,,,,stock_source_blocked|growth_basis_or_frequency
+India/credit_impulse,2026-10-31,internal_inputs,identity_only,stock_ratio_second_difference,2026-09-30,three stock ratios + OECD QNA,3,mapped_flow_or_GDP_unavailable
+India/excess_money_growth,2026-09-30,internal_inputs,public_plus_feed,headline_less_quarterly_nominal_growth,2026-09-30,headline + OECD QNA,3,
+India/monetary_base_3m_ann,2026-11-15,internal_inputs,unresolved,,,,,incomplete_ratio_panel|annual_frequency_or_day
+India/monetary_base_gdp,2026-11-15,internal_inputs,unresolved,,,,,stock_source_blocked|growth_basis_or_frequency
+India/private_credit_stock_gdp,2026-10-31,internal_inputs,unresolved,,,,,stock_source_blocked|growth_precision_or_vintage
+Indonesia/broad_money_3m_ann,2026-10-31,internal_inputs,identity_only,recovered_stock_momentum,2026-09-30,broad_money_gdp + OECD QNA,64,
+Indonesia/broad_money_gdp,2026-10-31,internal_inputs,unresolved,,,,,stock_source_blocked|growth_precision_or_vintage
+Indonesia/excess_money_growth,2026-09-30,internal_inputs,public_plus_feed,headline_less_quarterly_nominal_growth,2026-09-30,headline + OECD QNA,3,
+Indonesia/m1_3m_ann,2026-10-31,internal_inputs,unresolved,,,,,annual_rate_precision_or_basis
+Indonesia/monetary_base_gdp,2026-11-30,internal_inputs,identity_only,annual_stock_bridge,2026-09-30,last-year ratio + annual growth + OECD QNA,2,stock_source_blocked
+Italy/broad_money_3m_ann,2026-10-31,internal_inputs,identity_only,recovered_stock_momentum,2026-09-30,broad_money_gdp + OECD QNA,64,
+Italy/broad_money_gdp,2026-10-31,internal_inputs,identity_only,annual_stock_bridge,2026-09-30,last-year ratio + annual growth + OECD QNA,2,stock_source_blocked
+Italy/excess_money_growth,2026-09-30,internal_inputs,public_plus_feed,headline_less_quarterly_nominal_growth,2026-09-30,headline + OECD QNA,3,
+Italy/m1_3m_ann,2026-10-31,internal_inputs,identity_only,annual_chain_NSA,,m1_yoy,52,
+Italy/m2_3m_ann,2026-10-31,internal_inputs,identity_only,annual_chain_NSA,,m2_yoy,52,
+Italy/spread_10y_bund,2026-10-31,monthly_private_benchmark,unresolved,,,,,nonidentical_OECD_benchmark|daily_Bund_source_blocked
+Japan/broad_money_3m_ann,2026-11-30,internal_inputs,identity_only,recovered_stock_momentum,2026-09-30,broad_money_gdp + OECD QNA,64,
+Japan/broad_money_gdp,2026-11-30,internal_inputs,unresolved,,,,,stock_source_blocked|growth_precision_or_vintage
+Japan/cb_assets_gdp,2026-12-10,internal_inputs,unresolved,,,,,stock_source_blocked|growth_basis_or_frequency
+Japan/credit_impulse,2026-11-30,internal_inputs,identity_only,stock_ratio_second_difference,2026-09-30,three stock ratios + OECD QNA,3,mapped_flow_or_GDP_unavailable
+Japan/excess_money_growth,2026-09-30,internal_inputs,public_plus_feed,headline_less_quarterly_nominal_growth,2026-09-30,headline + OECD QNA,3,
+Japan/m1_3m_ann,2026-11-30,internal_inputs,unresolved,,,,,annual_rate_precision_or_basis
+Japan/m3_3m_ann,2026-11-30,internal_inputs,unresolved,,,,,annual_rate_precision_or_basis
+Japan/monetary_base_3m_ann,2026-11-30,internal_inputs,identity_only,recovered_stock_momentum,2026-09-30,monetary_base_gdp + OECD QNA,64,
+Japan/monetary_base_gdp,2026-11-30,internal_inputs,unresolved,,,,,stock_source_blocked|growth_precision_or_vintage
+Japan/private_credit_3m_ann,2026-11-30,internal_inputs,identity_only,recovered_stock_momentum,2026-09-30,private_credit_stock_gdp + OECD QNA,64,
+Japan/private_credit_stock_gdp,2026-11-30,internal_inputs,unresolved,,,,,stock_source_blocked|growth_precision_or_vintage
+Japan/y2_less_policy,2026-12-10,missing_leg,external_inputs,historical_yield_minus_policy,2026-12-10,mapped two-year + BIS daily,2,
+Malaysia/broad_money_3m_ann,2026-10-31,internal_inputs,unresolved,,,,,annual_rate_precision_or_basis
+Malaysia/cb_assets_3m_ann,2026-11-30,internal_inputs,unresolved,,,,,annual_frequency_or_day
+Malaysia/cb_assets_gdp,2026-11-30,internal_inputs,unresolved,,,,,missing_nominal_GDP
+Malaysia/excess_money_growth,2026-09-30,internal_inputs,unresolved,,,,,missing_nominal_GDP
+Malaysia/m1_3m_ann,2026-10-31,internal_inputs,unresolved,,,,,annual_rate_precision_or_basis
+Malaysia/m2_3m_ann,2026-10-31,internal_inputs,unresolved,,,,,annual_rate_precision_or_basis
+Malaysia/monetary_base_3m_ann,2026-10-31,internal_inputs,unresolved,,,,,annual_rate_precision_or_basis
+Mexico/broad_money_gdp,2026-10-31,internal_inputs,unresolved,,,,,stock_source_blocked|growth_basis_or_frequency
+Mexico/credit_impulse,2026-10-31,internal_inputs,identity_only,stock_ratio_second_difference,2026-09-30,three stock ratios + OECD QNA,3,mapped_flow_or_GDP_unavailable
+Mexico/monetary_base_gdp,2026-11-30,internal_inputs,unresolved,,,,,stock_source_blocked|growth_basis_or_frequency
+Mexico/private_credit_stock_gdp,2026-10-31,internal_inputs,unresolved,,,,,stock_source_blocked|growth_basis_or_frequency
+New Zealand/cb_assets_gdp,2026-10-31,internal_inputs,external_inputs,stock_over_four_quarters,2026-06-30,mapped stock + OECD QNA,5,
+Singapore/broad_money_3m_ann,2026-10-31,internal_inputs,unresolved,,,,,annual_rate_precision_or_basis
+Singapore/broad_money_gdp,2026-10-31,internal_inputs,unresolved,,,,,missing_nominal_GDP
+Singapore/excess_money_growth,2026-09-30,internal_inputs,unresolved,,,,,missing_nominal_GDP
+Singapore/m1_3m_ann,2026-10-31,internal_inputs,identity_only,annual_chain_NSA,,m1_yoy,52,
+Singapore/m3_3m_ann,2026-10-31,internal_inputs,identity_only,annual_chain_NSA,,m3_yoy,52,
+South Africa/broad_money_3m_ann,2026-10-31,internal_inputs,unresolved,,,,,different_adjustment_or_stock
+South Africa/broad_money_gdp,2026-10-31,internal_inputs,identity_only,annual_stock_bridge,2026-09-30,last-year ratio + annual growth + OECD QNA,2,stock_source_blocked
+South Africa/cb_assets_3m_ann,2026-11-30,internal_inputs,identity_only,recovered_stock_momentum,2026-09-30,cb_assets_gdp + OECD QNA,64,
+South Africa/cb_assets_gdp,2026-11-30,internal_inputs,identity_only,annual_stock_bridge,2026-09-30,last-year ratio + annual growth + OECD QNA,2,stock_source_blocked|BIS_does_not_cover_date
+South Africa/credit_households_3m_ann,2026-10-31,internal_inputs,identity_only,annual_chain_NSA,,credit_households_yoy,52,
+South Africa/credit_impulse,2026-10-31,internal_inputs,identity_only,stock_ratio_second_difference,2026-09-30,three stock ratios + OECD QNA,3,mapped_flow_or_GDP_unavailable
+South Africa/excess_money_growth,2026-09-30,internal_inputs,public_plus_feed,headline_less_quarterly_nominal_growth,2026-09-30,headline + OECD QNA,3,
+South Africa/m1_3m_ann,2026-10-31,internal_inputs,unresolved,,,,,annual_rate_precision_or_basis
+South Africa/m2_3m_ann,2026-10-31,internal_inputs,unresolved,,,,,annual_rate_precision_or_basis
+South Africa/monetary_base_3m_ann,2026-11-30,internal_inputs,identity_only,recovered_stock_momentum,2026-09-30,monetary_base_gdp + OECD QNA,64,
+South Africa/monetary_base_gdp,2026-11-30,internal_inputs,identity_only,annual_stock_bridge,2026-09-30,last-year ratio + annual growth + OECD QNA,2,stock_source_blocked
+South Africa/private_credit_3m_ann,2026-10-31,internal_inputs,unresolved,,,,,different_adjustment_or_stock
+South Africa/private_credit_stock_gdp,2026-10-31,internal_inputs,identity_only,annual_stock_bridge,2026-09-30,last-year ratio + annual growth + OECD QNA,2,stock_source_blocked
+South Korea/broad_money_3m_ann,2026-10-31,internal_inputs,unresolved,,,,,different_adjustment_or_stock
+South Korea/broad_money_gdp,2026-10-31,internal_inputs,unresolved,,,,,stock_source_blocked|growth_precision_or_vintage
+South Korea/excess_money_growth,2026-09-30,internal_inputs,public_plus_feed,headline_less_quarterly_nominal_growth,2026-09-30,headline + OECD QNA,3,
+South Korea/m1_3m_ann,2026-10-31,internal_inputs,unresolved,,,,,different_adjustment_or_stock
+South Korea/monetary_base_3m_ann,2026-11-30,internal_inputs,identity_only,recovered_stock_momentum,2026-09-30,monetary_base_gdp + OECD QNA,64,
+South Korea/monetary_base_gdp,2026-11-30,internal_inputs,unresolved,,,,,stock_source_blocked|growth_precision_or_vintage
+Spain/broad_money_3m_ann,2026-10-31,internal_inputs,identity_only,recovered_stock_momentum,2026-09-30,broad_money_gdp + OECD QNA,64,
+Spain/broad_money_gdp,2026-10-31,internal_inputs,unresolved,,,,,stock_source_blocked|growth_precision_or_vintage
+Spain/excess_money_growth,2026-09-30,internal_inputs,public_plus_feed,headline_less_quarterly_nominal_growth,2026-09-30,headline + OECD QNA,3,
+Spain/spread_10y_bund,2026-11-30,monthly_private_benchmark,unresolved,,,,,nonidentical_OECD_benchmark|daily_Bund_source_blocked
+Switzerland/broad_money_3m_ann,2026-10-31,internal_inputs,identity_only,recovered_stock_momentum,2026-09-30,broad_money_gdp + OECD QNA,64,
+Switzerland/broad_money_gdp,2026-10-31,internal_inputs,identity_only,annual_stock_bridge,2026-09-30,last-year ratio + annual growth + OECD QNA,2,stock_source_blocked
+Switzerland/cb_assets_3m_ann,2026-10-31,internal_inputs,external_inputs,central_bank_seasonal_momentum,2026-10-31,BIS CBTA monthly inputs,64,
+Switzerland/cb_assets_gdp,2026-10-31,internal_inputs,external_inputs,central_bank_stock_over_four_quarters,2026-09-30,BIS CBTA + OECD QNA,5,stock_source_blocked
+Switzerland/excess_money_growth,2026-09-30,internal_inputs,public_plus_feed,headline_less_quarterly_nominal_growth,2026-09-30,headline + OECD QNA,3,
+Switzerland/m1_3m_ann,2026-10-31,internal_inputs,identity_only,annual_chain_NSA,,m1_yoy,52,
+Switzerland/m2_3m_ann,2026-10-31,internal_inputs,identity_only,annual_chain_NSA,,m2_yoy,52,
+Switzerland/monetary_base_gdp,2026-10-31,internal_inputs,identity_only,annual_stock_bridge,2026-09-30,last-year ratio + annual growth + OECD QNA,2,stock_source_blocked
+Taiwan/broad_money_3m_ann,2026-10-31,internal_inputs,unresolved,,,,,annual_rate_precision_or_basis
+Taiwan/broad_money_gdp,2026-10-31,internal_inputs,unresolved,,,,,missing_nominal_GDP
+Taiwan/credit_impulse,2026-10-31,internal_inputs,unresolved,,,,,mapped_flow_or_GDP_unavailable|annual_rate_precision_or_basis
+Taiwan/excess_money_growth,2026-09-30,internal_inputs,unresolved,,,,,missing_nominal_GDP
+Taiwan/m1_3m_ann,2026-10-31,internal_inputs,unresolved,,,,,annual_rate_precision_or_basis
+Taiwan/monetary_base_3m_ann,2026-10-31,internal_inputs,unresolved,,,,,annual_rate_precision_or_basis
+Taiwan/monetary_base_gdp,2026-10-31,internal_inputs,unresolved,,,,,missing_nominal_GDP
+Taiwan/private_credit_3m_ann,2026-10-31,internal_inputs,unresolved,,,,,annual_rate_precision_or_basis
+Taiwan/private_credit_stock_gdp,2026-10-31,internal_inputs,unresolved,,,,,missing_nominal_GDP
+Thailand/broad_money_3m_ann,2026-10-31,internal_inputs,identity_only,annual_chain_NSA,,broad_money_headline_yoy,52,
+Thailand/broad_money_gdp,2026-10-31,internal_inputs,unresolved,,,,,missing_nominal_GDP
+Thailand/credit_impulse,2026-10-31,internal_inputs,identity_only,credit_growth_chain,,stock ratio + two annual growth rates,3,mapped_flow_or_GDP_unavailable
+Thailand/excess_money_growth,2026-09-30,internal_inputs,unresolved,,,,,missing_nominal_GDP
+Thailand/m1_3m_ann,2026-10-31,internal_inputs,identity_only,annual_chain_NSA,,m1_yoy,52,
+Thailand/monetary_base_3m_ann,2026-10-31,internal_inputs,identity_only,annual_chain_NSA,,monetary_base_yoy,52,
+Thailand/monetary_base_gdp,2026-10-31,internal_inputs,unresolved,,,,,missing_nominal_GDP
+Thailand/private_credit_stock_gdp,2026-10-31,internal_inputs,unresolved,,,,,missing_nominal_GDP
+United Kingdom/broad_money_gdp,2026-10-31,internal_inputs,external_inputs,stock_over_four_quarters,2026-09-30,mapped stock + OECD QNA,5,
+United Kingdom/credit_impulse,2026-10-31,internal_inputs,external_inputs,change_in_annual_transactions,2026-09-30,mapped credit + OECD QNA,28,
+United Kingdom/excess_money_growth,2026-09-30,internal_inputs,public_plus_feed,headline_less_quarterly_nominal_growth,2026-09-30,headline + OECD QNA,3,
+United Kingdom/monetary_base_gdp,2026-12-09,internal_inputs,external_inputs,stock_over_four_quarters,2026-09-30,mapped stock + OECD QNA,5,
+United Kingdom/private_credit_stock_gdp,2026-10-31,internal_inputs,external_inputs,stock_over_four_quarters,2026-09-30,mapped stock + OECD QNA,5,
+United Kingdom/y2_less_policy,2026-12-09,missing_leg,external_inputs,historical_yield_minus_policy,2026-12-09,mapped two-year + BIS daily,2,
+United States/broad_money_gdp,2026-10-31,internal_inputs,external_inputs,stock_over_four_quarters,2026-09-30,mapped stock + OECD QNA,5,
+United States/cb_assets_gdp,2026-12-09,internal_inputs,external_inputs,stock_over_four_quarters,2026-09-30,mapped stock + OECD QNA,5,
+United States/credit_impulse,2026-11-30,internal_inputs,external_inputs,second_stock_difference,2026-09-30,mapped credit + OECD QNA,7,
+United States/excess_money_growth,2026-09-30,internal_inputs,public_plus_feed,headline_less_quarterly_nominal_growth,2026-09-30,headline + OECD QNA,3,
+United States/monetary_base_gdp,2026-10-31,internal_inputs,external_inputs,stock_over_four_quarters,2026-09-30,mapped stock + OECD QNA,5,
+United States/private_credit_stock_gdp,2026-11-30,internal_inputs,external_inputs,stock_over_four_quarters,2026-09-30,mapped stock + OECD QNA,5,

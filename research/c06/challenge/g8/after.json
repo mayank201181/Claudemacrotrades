@@ -1,0 +1,67 @@
+{
+  "alt": {
+    "extra_indeed_endpoints_per_series": 0,
+    "holiday_28d_eligible_count_matches": true,
+    "indeed_series_with_7d_exclusions": 10,
+    "weekly_gap_cases": 33,
+    "weekly_gaps_withheld": 33,
+    "weekly_intact_fields": 3
+  },
+  "compare": {
+    "earlier_daily_fx_ends": 7,
+    "independent_short_ranks": 14,
+    "unchanged_latest_and_short_medium_long_sums": 14
+  },
+  "early_history": {
+    "complete_ytd_available": 8,
+    "empty_prior_saturday_correctly_withheld": 1,
+    "first_print_missing_but_ytd_published": 0
+  },
+  "endpoints": {
+    "clocks": 208,
+    "matched": 208,
+    "rejected_instrument_or_interval": 14,
+    "valid_aliases": 14
+  },
+  "inventory": {
+    "all_span_new_year": true,
+    "alt_within_own_age_limit": 57,
+    "alt_without_tags": 12,
+    "asia_due_and_dated": 14,
+    "covered": 71,
+    "explicit_year_signed_controls_matched": 17,
+    "export_countries": 26,
+    "hk_leg_sum_conflicts": 0,
+    "nsdl_xnse_differences_not_proven_missing": 18,
+    "observed_zero_nsdl_subtotals": 0,
+    "omitted_mof_weeks": 17,
+    "ph_absolute_net_exceeds_total": 0,
+    "usd_native_nsdl_sign_conflicts": 0,
+    "vn_buy_minus_sell_conflicts": 0
+  },
+  "nsdl": {
+    "artificial_report_gap_count": 0,
+    "malformed_subtotals_as_zero": 2,
+    "negative_controls": 2
+  },
+  "recovery": {
+    "changed_source_or_closure_rejected": 2,
+    "offline_carries_dated_and_flagged": 2,
+    "raw_quote_maps_written": 0,
+    "recovered_to_new_print": true
+  },
+  "source_controls": {
+    "blank_arrivals_counted_as_zero": false,
+    "incomplete_latest_week_removed": true,
+    "interior_week_dts_horizons_withheld": 2,
+    "null_dts_ordinary_weekday_still_ranked": false,
+    "real_zero_arrivals_preserved": true,
+    "unchanged_current_week_yoy": true
+  },
+  "timing": {
+    "phase_checks": 24,
+    "phase_correlations_matched": 24,
+    "repeated_28d_prior_dates_asia_shipping": 54,
+    "repeated_28d_prior_dates_us": 91
+  }
+}

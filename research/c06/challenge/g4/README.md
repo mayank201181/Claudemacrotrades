@@ -1,6 +1,6 @@
 # G4 independent challenge
 
-**All 25 findings survive with the limits below.** Review code spans #599 (`9a73870`), the first fixes (`290f26f`) and the revised fixes (`5027254`). The two observed builds are `c105724` and `88fc7de`. The later build includes #599. The checks on the draft use local code against frozen public inputs or synthetic outages. Primary notices and decision extracts were reviewed from the existing evidence. Blocked publishers were not contacted.
+**All 26 entries survive with the limits below.** Review code spans #599 (`9a73870`), the first fixes (`290f26f`) the revised fixes (`5027254`) and EA composition notes (`9c1f82a`). The two observed builds are `c105724` and `88fc7de`. The later build includes #599. The checks on the draft use local code against frozen public inputs or synthetic outages. Primary notices and decision extracts were reviewed from the existing evidence. Blocked publishers were not contacted.
 
 | ID | Conclusion |
 |---|---|
@@ -29,6 +29,7 @@
 | G4-23 | Retain second. The 35 calendar flags are scheduled-period tests. A verified release and revised prior require separate evidence. |
 | G4-24 | Retain third. Confirmed 210 one-point and 145 no-public-chart rows among the missing defaults. Require common units and vintages for comparisons. |
 | G4-25 | Retain fourth. All three UK observations match the dated survey annex despite RSS discovery failures. Preserve both transport status and release evidence. |
+| G4-26 | Context only. Changing Eurostat EA and fixed EA21 have different coverage. In the [hours control](../euro/composition.csv) even combining archived and fixed vintages leaves a difference. Compiler and vintage risk prevent attributing the whole difference to membership. The UI tests verify both labels and refuse to infer one without matching metadata. |
 
 ## Reproduction
 

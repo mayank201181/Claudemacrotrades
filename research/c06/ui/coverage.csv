@@ -288,8 +288,8 @@ review,baseline,technicals,weekly-study,390,0,0,0,38,38,38,38,in width,none,in w
 review,baseline,drivers,open,390,0,2,0,24,15,15,15,in width,in width,in width,in width,False,0,0,0,False,0,0,0,0,0,False,False,0,5,0
 review,baseline,drivers,flows,390,0,2,0,29,15,15,15,in width,in width,in width,in width,False,0,0,0,False,0,0,0,0,0,False,False,0,5,0
 review,baseline,drivers,market,390,0,2,0,42,15,15,15,in width,in width,in width,in width,False,0,0,0,False,0,0,0,0,0,False,False,0,5,0
-review,baseline,altdata,open,390,0,11,0,116,57,57,57,in width,none,none,none,False,0,0,0,False,0,0,0,0,0,False,False,0,0,0
-review,baseline,altdata,detail,390,0,11,0,117,57,57,57,in width,none,none,none,False,0,0,0,False,0,0,0,0,0,False,False,0,0,0
+review,baseline,altdata,open,390,0,38,0,116,57,57,57,in width,none,none,none,False,0,0,0,False,0,0,0,0,0,False,False,0,0,0
+review,baseline,altdata,detail,390,0,38,0,117,57,57,57,in width,none,none,none,False,0,0,0,False,0,0,0,0,0,False,False,0,0,0
 review,baseline,asiaflows,open,390,0,7,0,29,14,14,14,in width,none,none,scroll,False,28,0,0,False,0,14,4,10,0,False,False,0,0,0
 review,baseline,asiaflows,detail,390,0,7,0,30,14,14,14,in width,none,none,scroll,False,28,0,0,True,0,14,4,10,0,False,False,0,0,0
 review,baseline,seasonality,open,390,0,1,0,28,28,28,28,in width,in width,in width,none,False,0,0,0,False,0,0,0,0,0,False,False,0,0,0
@@ -323,7 +323,7 @@ review,late,vol,open,390,0,1,0,108,108,108,108,in width,in width,in width,none,T
 review,late,analogs,open,390,0,0,0,0,6,6,6,in width,in width,in width,none,True,0,0,0,False,0,0,0,0,0,False,False,0,0,0
 review,late,technicals,open,390,0,0,0,0,0,0,0,in width,none,in width,in width,True,0,0,0,False,0,0,0,0,0,False,False,0,0,0
 review,late,drivers,open,390,0,1,0,19,15,15,15,in width,in width,in width,in width,True,0,0,0,False,0,0,0,0,0,False,False,0,15,0
-review,late,altdata,open,390,0,11,0,116,57,57,57,in width,in width,in width,none,True,0,0,0,False,0,0,0,0,0,False,False,0,17,0
+review,late,altdata,open,390,0,38,0,116,57,57,57,in width,in width,in width,none,True,0,0,0,False,0,0,0,0,0,False,False,0,17,0
 review,late,asiaflows,open,390,0,7,0,29,14,14,14,in width,in width,in width,scroll,True,28,0,0,False,0,14,4,10,0,False,False,0,14,0
 review,late,seasonality,open,390,0,1,0,28,28,28,28,in width,in width,in width,none,True,0,0,0,False,0,0,0,0,0,False,False,0,0,0
 review,late,youtube,open,390,0,0,0,0,0,0,0,selected day,none,none,none,True,0,0,0,False,0,0,0,0,0,False,False,0,0,0
@@ -383,9 +383,9 @@ review,delayed,technicals,expired,390,0,0,0,85,85,85,85,in width,none,in width,i
 review,delayed,drivers,fail,390,0,2,0,24,15,15,15,in width,in width,in width,in width,False,0,0,0,False,0,0,0,0,0,False,False,0,5,0
 review,delayed,drivers,missing,390,0,2,0,24,15,15,15,in width,in width,in width,in width,False,0,0,0,False,0,0,0,0,0,False,False,0,5,0
 review,delayed,drivers,expired,390,0,2,0,24,15,15,15,in width,in width,in width,in width,False,0,0,0,False,0,0,0,0,0,False,False,0,5,0
-review,delayed,altdata,fail,390,0,11,0,116,57,57,57,in width,none,in width,none,False,0,0,0,False,0,0,0,0,0,False,False,0,0,0
-review,delayed,altdata,missing,390,0,11,0,116,57,57,57,in width,none,in width,none,False,0,0,0,False,0,0,0,0,0,False,False,0,0,0
-review,delayed,altdata,expired,390,0,11,0,116,57,57,57,in width,none,in width,none,False,0,0,0,False,0,0,0,0,0,False,False,0,0,0
+review,delayed,altdata,fail,390,0,38,0,116,57,57,57,in width,none,in width,none,False,0,0,0,False,0,0,0,0,0,False,False,0,0,0
+review,delayed,altdata,missing,390,0,38,0,116,57,57,57,in width,none,in width,none,False,0,0,0,False,0,0,0,0,0,False,False,0,0,0
+review,delayed,altdata,expired,390,0,38,0,116,57,57,57,in width,none,in width,none,False,0,0,0,False,0,0,0,0,0,False,False,0,0,0
 review,delayed,asiaflows,fail,390,0,7,0,29,14,14,14,in width,none,in width,scroll,False,28,0,0,False,0,14,4,10,0,False,False,0,0,0
 review,delayed,asiaflows,missing,390,0,7,0,29,14,14,14,in width,none,in width,scroll,False,28,0,0,False,0,14,4,10,0,False,False,0,0,0
 review,delayed,asiaflows,expired,390,0,7,0,29,14,14,14,in width,none,in width,scroll,False,28,0,0,False,0,14,4,10,0,False,False,0,0,0
