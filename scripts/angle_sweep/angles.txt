@@ -1,0 +1,13 @@
+# ANGLE LIST for the morning angle sweep (owner's ask 17 Dec 2026). EDIT FREELY: one angle per line.
+# Live copy: /mnt/project-files/angle_sweep/angles.txt (the task reads that one; keep this repo copy in step).
+# Format:  id | angle (what to watch) | search hints (handles, terms, tickers) | desk link (instruments it moves)
+# Lines starting with # are ignored. Add a line to add an angle; put # in front to pause one. Keep ids stable.
+A01 | Memory / DRAM / HBM / NAND prices (spot vs contract, TrendForce, DRAMeXchange) | DRAM contract price, DDR5 spot, HBM, NAND, TrendForce, Micron, SK hynix, Samsung, @jukan05 | KOSPI, TAIEX, USDKRW, USDTWD, SOX
+A02 | AI stocks earnings forecasts and revisions (consensus EPS/revenue moves, guidance, pre-announcements) | AI earnings revisions, EPS estimate cut/raise, Nvidia, Broadcom, Oracle, CoreWeave, AMD guidance | NDX, SOX, SPX, KOSPI, TAIEX
+A03 | Rate sensitivity by economy (who is hurt or helped by higher-for-longer; mortgage resets, floating-rate debt) and what it does to each curve | rate sensitive economy, mortgage reset, variable rate, housing, Australia Canada Korea Sweden New Zealand, curve steepening | AUD, CAD, NZD, KRW, SEK; 2s10s by country
+A04 | US bank equities and credit plumbing (KBWB, KRE, regional banks, deposit flight, CRE, private credit marks) | KBWB, KRE, regional banks, bank stocks selloff, private credit, CRE loans, deposit | SPX, RUT, UST curve, USD, VIX
+A05 | Fed and AI: Fed officials on AI inflation (capex, power, wages) vs AI deflation (productivity, prices) | Fed AI inflation, AI productivity, Fed speaker artificial intelligence, Powell AI, Warsh AI | UST2Y, UST10Y, USD, NDX
+A06 | Semis supply chain and pricing (foundry, packaging, equipment orders, export controls) | TSMC, CoWoS, ASML orders, semiconductor export controls, chip tariffs | TAIEX, KOSPI, SOX, USDTWD, N225
+A07 | Credit spreads (IG and HY, CDX, AI-related issuance, hyperscaler bonds, private credit) | credit spreads widening, CDX HY, investment grade issuance, hyperscaler bond, Oracle CDS, Meta bond | SPX, UST curve, USD, VIX
+A08 | Hyperscaler capex (Microsoft, Alphabet, Amazon, Meta, Oracle; guidance, data centre spend, power) | hyperscaler capex, data center spending, capex guidance, power demand, Stargate | NDX, SOX, copper, KOSPI, TAIEX
+A09 | Central bank speakers on AI beyond the Fed (ECB, BoE, BoJ, RBA, BoK, BIS) | ECB AI productivity, BoE AI, BoJ AI, BIS AI, central bank artificial intelligence speech | EUR, GBP, JPY, AUD, KRW rates
