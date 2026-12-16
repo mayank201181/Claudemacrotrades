@@ -255,14 +255,21 @@ def fetch_all(prev, today):
 
 
 # ---------------------------------------------------------------- statistics
+FX_MAX_AGE = 5                         # calendar days between a flow date and the FX close used to convert it
+
+
 def fx_at(fx, day):
-    """Latest close on or before day (Yahoo FX bars are stamped by UTC date; a day's slip does not matter for a
-    USD conversion)."""
+    """Latest close on or before day, at most FX_MAX_AGE days older (Codex P1, 16 Dec: a failed FX feed must not
+    convert new flows at an old rate). None when no close is close enough: that flow is left unconverted, so the
+    series stops at the last convertible date and shows BEHIND. A one-day slip between Yahoo's UTC bar date and the
+    local session does not matter for a USD conversion."""
     keys = fx.get("_keys")
     if keys is None:
         keys = fx["_keys"] = sorted(k for k in fx if not k.startswith("_"))
     i = bisect.bisect_right(keys, day) - 1
-    return fx[keys[i]] if i >= 0 else None
+    if i < 0 or (dt.date.fromisoformat(day) - dt.date.fromisoformat(keys[i])).days > FX_MAX_AGE:
+        return None
+    return fx[keys[i]]
 
 
 def to_usd(spec, raw, fx):
@@ -384,7 +391,8 @@ def build(prev, today=None):
     panels = []
     for spec in SERIES:
         meta = {k: spec[k] for k in ("id", "name", "country", "ccy", "freq", "fx_sign", "source", "url", "why")}
-        err = errors.get(spec["src"])
+        err = "; ".join(e for e in (errors.get(spec["src"]), None if spec["src"] == "nsdl" else
+                                      errors.get(f"fx_{spec['ccy']}")) if e) or None
         st = stats(spec, to_usd(spec, raw, fx), fx, today)
         if not st:
             panels.append(dict(meta, error=err or "no data yet"))
@@ -403,7 +411,8 @@ def build(prev, today=None):
              "read. Descriptive only, no tested edge. Positive = net buying."]
     for p in panels:
         head = f"{p['id']} | {p['name']} | as of {p.get('as_of', 'n/a')} | "
-        lines.append(head + (f"UNAVAILABLE ({p['error']})" if p.get("error") else f"{p['state']} | {p['read']}"))
+        warn = f" | WARNING this run: {p['warning']}" if p.get("warning") else ""
+        lines.append(head + (f"UNAVAILABLE ({p['error']})" if p.get("error") else f"{p['state']} | {p['read']}{warn}"))
     lines += [f"GAP: {g}" for g in GAPS]
     return doc, state, "\n".join(lines) + "\n"
 

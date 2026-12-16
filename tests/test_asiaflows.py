@@ -54,7 +54,7 @@ def test_mof_parse_and_year_cross():
 
 
 def test_usd_conversion_and_stats():
-    fx = {"KRW": {"2026-01-01": 1400.0}, "TWD": {"2026-01-01": 32.0}}
+    fx = {"KRW": {f"2026-01-{d:02d}": 1400.0 for d in range(1, 31)}, "TWD": {"2026-01-01": 32.0}}
     raw = {"kospi": {f"2026-01-{d:02d}": {"foreign": 100.0} for d in range(2, 31)},
            "twse": {"2026-01-02": {"foreign": 3.2e9}}}
     spec = next(s for s in B.SERIES if s["id"] == "kr_foreign_kospi")
@@ -81,3 +81,11 @@ def test_expected_print_and_overdue():
     assert B.expected_asof("mof", wed_eve, set()) == dt.date(2026, 12, 5)
     assert B.expected_asof("mof", at(2026, 12, 17, 10, 0), set()) == dt.date(2026, 12, 12)
     assert B.overdue("mof", "2026-12-05", dt.date(2026, 12, 12), set()) == 1
+
+
+def test_stale_fx_does_not_convert_new_flows():
+    # Codex P1: FX ending a month earlier must not convert a new flow; the series stops at the last convertible day.
+    fx = {"KRW": {"2026-11-16": 1400.0}}
+    raw = {"kospi": {"2026-11-17": {"foreign": 100.0}, "2026-12-16": {"foreign": 100.0}}}
+    spec = next(s for s in B.SERIES if s["id"] == "kr_foreign_kospi")
+    assert [d for d, _ in B.to_usd(spec, raw, fx)] == ["2026-11-17"]

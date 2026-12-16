@@ -52,7 +52,7 @@
     return `<tr class="click" data-id="${esc(p.id)}"><td><b>${esc(p.name)}</b><div class="muted small">${esc(p.country)} · ${p.freq} · ${p.fx_sign > 0 ? `inflow for ${esc(p.ccy)}` : p.fx_sign < 0 ? `outflow from ${esc(p.ccy)}` : 'domestic, not an FX flow'}</div></td>
       <td class="small"${p.expected ? ` title="latest print expected: ${esc(p.expected)}"` : ''}>${f.ok ? esc(f.txt) : `<span class="pill missed">${esc(f.txt)}</span>`}</td>
       ${vcell(p.last)}${vcell(p.sum_short)}${vcell(p.sum_mid)}${pcell(p.pct_mid)}${vcell(p.sum_long)}${pcell(p.pct_long)}${fxs}</tr>
-      <tr><td colspan="9" class="small muted" style="border-top:0;padding-top:0">${esc(p.read || '')}${p.backlog ? ` · still filling history (${p.backlog} days to go)` : ''}${p.warning ? ` · <span class="pill missed">source failed this run, rows carried</span>` : ''}</td></tr>
+      <tr><td colspan="9" class="small muted" style="border-top:0;padding-top:0">${esc(p.read || '')}${p.backlog ? ` · still filling history (${p.backlog} days to go)` : ''}${p.warning ? ` · <span class="pill missed">failed this run: ${esc(p.warning)}</span>` : ''}</td></tr>
       ${isOpen ? `<tr class="detail"><td colspan="9">${chart(p)}<p class="note">${esc(p.why)} History since ${esc(p.hist_start)} (${p.n_obs} ${unit === 'd' ? 'days' : 'weeks'}); percentiles rank the rolling sum against every same-length window in that history. YTD ${usd(p.ytd)}${fin(p.ytd_prev) ? `, same point last year ${usd(p.ytd_prev)}` : ''}. <span class="muted">Source: <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.source)}</a>.</span></p></td></tr>` : ''}`;
   }
 
