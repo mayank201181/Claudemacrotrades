@@ -128,7 +128,7 @@ for code, s in sorted(snap['series'].items()):
         'c': s['country'], 'b': m.get('block', ''), 'i': s['indicator'], 'v': v, 'u': (m.get('unit_text') if str(m.get('row_origin','')).upper().startswith('A46') else '') or unit_text(s['country'], s['indicator'], s.get('unit'), m.get('agency', '')),
         'd': s.get('observation_date'), 'age': s.get('observation_age_days'), 'dir': s.get('three_month_direction'),
         'chg': round(chg, 4) if isinstance(chg, float) else chg, 'pct': s.get('percentile_10y'), 'pcts': s.get('percentile') or {}, 'n10': s.get('n_10y'),
-        'st': s.get('state'), 'f': s.get('frequency') or '', 'ag': (pub_ag.get((s['country'], s['indicator'])) if s.get('splice_date') else None) or m.get('agency', ''),
+        'st': s.get('state'), 'f': s.get('frequency') or '', 'ag': s.get('source_agency') or (pub_ag.get((s['country'], s['indicator'])) if s.get('splice_date') else None) or m.get('agency', ''),
         # The map's fallback column is a readable page on some rows and plain text on others: only a URL makes a link.
         'src': s.get('source_url', '') if s.get('splice_date') or not (m.get('fallback') or '').startswith('http') else m['fallback'],
         'sj': s.get('splice_date'),

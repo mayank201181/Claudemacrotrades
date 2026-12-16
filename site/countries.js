@@ -273,7 +273,8 @@
     if (/3m annualised/.test(u)) return '% 3m ann.'; if (/GDP/i.test(u)) return '% GDP'; if (/y\/y|yoy/.test(u)) return '% y/y'; if (/%|labour force/i.test(u)) return '%';
     return u.slice(0, 18);
   };
-  const moreHtml = (r, esc) => `<div class="cty-more">${esc(r.ag)} · ${esc(r.f)}${r.st === 'retained' ? ' · last fetch failed, value kept from the last good run' : ''}
+  const moreHtml = (r, esc) => `<div class="cty-more">${esc(r.ag)} · ${esc(r.sj && r.i === 'policy_rate' ? 'daily effective rate, earlier history via BIS' : r.f)}${r.st === 'retained' ? ' · last fetch failed, value kept from the last good run' : ''}
+    ${r.c === 'Euro area' && r.i === 'policy_rate' ? '<br>Current instrument is the ECB deposit facility. Earlier BIS policy history also covers other instruments.' : ''}
     ${r.note ? `<br>${esc(r.note)}` : ''}${r.src ? `<br><a href="${esc(r.src)}" target="_blank" rel="noopener">source</a>` : ''}
     ${typeof r.v === 'number' ? '<div class="hist"><span class="muted">Loading history…</span></div>' : ''}</div>`;
   // ---------- history panel (owner's ask 29 Nov 2026): last 1-20 years as a chart, a table and a CSV ----------

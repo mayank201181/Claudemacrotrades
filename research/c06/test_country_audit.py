@@ -1,6 +1,5 @@
 """G4 regression checks. The optional observed-data check reads pinned public data locally."""
 import csv
-import io
 import json
 import os
 from datetime import date, datetime, timedelta
@@ -13,7 +12,6 @@ import pytest
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'countries'))
 import fetch_all as feeds
-import derive
 from scripts import freshness
 
 DAY = date(2026, 12, 16)
@@ -162,3 +160,73 @@ def test_pinned_overdue_policy_and_glance(tmp_path):
     glance = html.split('cty-glance')[1].split('cty-block')[0]
     assert 'Historical · verify' in html
     assert 'kept' in glance and 'newer period scheduled' in glance
+
+
+def test_treasury_curve_identity_and_completed_close():
+    import official_rates
+    nominal = b'Date,2 Yr,5 Yr,10 Yr,30 Yr\n12/16/2026,4,5,6,7\n12/15/2026,2,4,3,5\n'
+    real = b'Date,5 YR,10 YR,30 YR\n12/16/2026,1,2,3\n12/15/2026,2,3,4\n'
+    row = dict(params=dict(source='treasury', tenors=['10 YR', '2 YR']), _fetched_utc=STAMP)
+    assert official_rates.parse(nominal, row) == [('2026-12-15', 100)]
+    row['_fetched_utc'] = '2026-12-16T22:00:00Z'
+    assert official_rates.parse(nominal, row)[-1] == ('2026-12-16', 200)
+    with pytest.raises(ValueError, match='Unexpected'):
+        official_rates.parse(real, row)
+    row['params'].update(real=True, tenors=['10 YR'])
+    assert official_rates.parse(real, row)[-1] == ('2026-12-16', 2)
+    with pytest.raises(ValueError, match='Unexpected'):
+        official_rates.parse(nominal, row)
+    with pytest.raises(ValueError, match='conflicting'):
+        official_rates.parse(real + b'12/16/2026,1,3,4\n', row)
+
+
+def test_policy_splice_checks_overlap_and_updates_change_date(monkeypatch):
+    rows = [r for r in feeds.read_map() if r['country'] == 'United Kingdom'
+            and r['indicator'] in ('policy_rate', 'policy_rate__pub', 'last_rate_change')]
+    daily = b'TIME_PERIOD,OBS_VALUE\n2026-12-10,3\n2026-12-11,4\n2026-12-14,4\n'
+    official = b'DATE,IUDBEDR\n10 Dec 2026,3\n11 Dec 2026,4\n14 Dec 2026,4\n15 Dec 2026,4\n'
+    def collect(body, prior=None):
+        monkeypatch.setattr(feeds, 'get_batches', lambda keys, *_:
+                            {key: (body if 'bankofengland.co.uk' in key[1] else daily,
+                                   {'http': 200, 'fetch_utc': STAMP}) for key in keys})
+        return feeds.refresh(rows, prior or {}, DAY.isoformat(), 1, None, STAMP)[0]
+    kept = collect(official)
+    assert kept['series']['United Kingdom/policy_rate']['observation_date'] == '2026-12-15'
+    assert kept['series']['United Kingdom/last_rate_change']['value'] == '2026-12-11'
+    raised = collect(official.replace(b'15 Dec 2026,4', b'15 Dec 2026,5'))
+    assert raised['series']['United Kingdom/last_rate_change']['value'] == '2026-12-15'
+    for invalid in [official.replace(b'14 Dec 2026,4', b'14 Dec 2026,4.01'),
+                    official.replace(b'11 Dec 2026,4\n', b'')]:
+        assert collect(invalid)['series']['United Kingdom/policy_rate']['observation_date'] == '2026-12-14'
+        retained = collect(invalid, kept)['series']['United Kingdom/policy_rate']
+        assert retained['observation_date'] == '2026-12-15' and retained['state'] == 'retained'
+
+
+@pytest.mark.skipif(not os.getenv('C06_G4_CACHE'), reason='requires public publisher replay cache')
+def test_official_tails_against_public_pinned_inputs():
+    import hashlib
+    import official_rates
+    cache = Path(os.environ['C06_G4_CACHE'])
+    folder = Path(os.environ['C06_CACHE']) / 'countries'
+    observed = json.loads((folder / 'snapshot.json').read_bytes())['series']
+    verified = []
+    for row in feeds.read_map():
+        if row['module'] != 'official_rates':
+            continue
+        key = row['country'] + '/' + row['splice_into']
+        source = feeds.spec(row)
+        digest = hashlib.sha256(json.dumps(source).encode()).hexdigest()
+        meta = json.loads((cache / (digest + '.json')).read_bytes())
+        body = (cache / (digest + '.body')).read_bytes()
+        assert hashlib.sha256(body).hexdigest() == meta['sha256']
+        tail = dict(official_rates.parse(body, dict(row, _fetched_utc=meta['fetch_utc'])))
+        old = observed[key]
+        assert max(tail) > old['observation_date']
+        assert tail[old['observation_date']] == pytest.approx(old['value'], abs=1e-6)
+        if row['splice_into'] == 'policy_rate':
+            slug = row['country'].lower().replace(' ', '_')
+            base = dict(json.loads((folder / 'hist' / (slug + '.json')).read_bytes())['policy_rate']['p'])
+            overlap = set(base) & set(tail)
+            assert len(overlap) > 3 and all(base[d] == tail[d] for d in overlap)
+        verified.append(key)
+    assert len(verified) == 10
