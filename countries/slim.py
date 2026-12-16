@@ -32,7 +32,7 @@ def unit_text(country, ind, unit, agency):
     if ind == 'participation_rate' and u.startswith('Percentage of working age population'):
         return '% of population aged 15 to 64 (OECD definition; national headlines often use 15+)'
     if ind in ('yield_10y', 'rates_curve_yield_10y') and oecd:
-        return '% p.a., monthly average'
+        return '% p.a., OECD monthly average' if country in ('Australia', 'South Korea') else '% p.a., monthly average'
     if u.lower() in ('%', 'percent', 'per cent'):
         if ind == 'real_gdp_qoq':
             return '% q/q (unannualised)'
@@ -132,6 +132,8 @@ for code, s in sorted(snap['series'].items()):
         # The map's fallback column is a readable page on some rows and plain text on others: only a URL makes a link.
         'src': s.get('source_url', '') if s.get('splice_date') or not (m.get('fallback') or '').startswith('http') else m['fallback'],
         'sj': s.get('splice_date'),
+        **({'prev': s['previous_observation']} if s.get('previous_observation')
+           and chg is None and not s.get('percentile') and s['country'] != 'India' else {}),
         'note': (m.get('notes') or '')[:220],
         # Why the last fetch failed ("HTTP 403", TLS error), for the daily desk health check (13 Dec 2026).
         'e': (str(s.get('error'))[:90] if s.get('state') != 'ok' and s.get('error') else None),

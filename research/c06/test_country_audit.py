@@ -319,3 +319,71 @@ def test_brazil_policy_date_does_not_cross_midnight_with_singapore(monkeypatch):
     for i in ('policy_rate', 'rates_curve_policy_rate'):
         assert before['series']['Brazil/' + i]['observation_date'] == '2026-12-16'
     assert before['series']['Brazil/last_rate_change']['value'] == '2026-12-11'
+
+
+def test_dated_change_is_separate_from_three_month_and_ignores_private_series(tmp_path):
+    points = [('2025-03-10', 1), ('2026-12-15', 1.25)]
+    r = dict(country='Taiwan', indicator='policy_rate', frequency='on change', unit='% p.a.')
+    metric = feeds.metrics(points,r)
+    assert metric['three_month_change'] is metric['comparison_date'] is None
+    assert metric['previous_observation'] == {'date':points[0][0], 'change':0.25}
+    for row in (dict(r,country='India'),dict(r,indicator='yield_2y'),dict(r,indicator='nowcast')):
+        assert 'previous_observation' not in feeds.metrics(points,row)
+    assert 'previous_observation' not in feeds.metrics(points[1:],r)
+    assert 'previous_observation' not in feeds.metrics([('2026-09-15',1),points[1]],r)
+    doc = slim(tmp_path, {'Taiwan/policy_rate':dict(r,**metric,state='ok')})
+    html = view(doc,'Taiwan')
+    assert '+25.00 bp' in html and 'vs 10 Mar 25' in html
+    del doc['rows'][0]['prev']
+    doc['rows'][0]['pcts']={'5':0}
+    html = view(doc,'Taiwan')
+    assert 'No 3m change' in html and '5y available' in html
+
+
+def test_matched_curve_label_is_not_used_for_a_fallback_monthly_average(tmp_path,monkeypatch):
+    rows = [r for r in feeds.read_map() if r['country'] in ('Australia','South Korea')
+            and r['indicator'] in ('slope_2s10s','yield_10y')]
+    monkeypatch.setattr(feeds,'get_batches',lambda keys,*_:
+                        {k:(b'',{'http':200,'fetch_utc':STAMP}) for k in keys})
+    for row in rows:
+        module = feeds.importlib.import_module(row['module'])
+        monkeypatch.setattr(module,'parse',lambda body,r: [(DAY.isoformat(),1)])
+    result = feeds.refresh(rows,{},DAY.isoformat(),1,None,STAMP)[0]['series']
+    for c,description in [('Australia','RBA daily zero-coupon'),('South Korea','ADB daily close')]:
+        assert description in result[c+'/curve_2s10s']['unit']
+    cleaned = slim(tmp_path, result)['rows']
+    assert all('OECD monthly average' in r['u'] for r in cleaned if r['i']=='yield_10y')
+    info = {}
+    months = [(DAY.replace(month=m,day=1).isoformat(),1) for m in range(1,7)]
+    dates = [((DAY.replace(month=1,day=1)+timedelta(days=n)).isoformat(),0.75) for n in range(181)]
+    feeds.derive.derive({('Australia','yield_10y'):months,('Australia','yield_2y'):dates},
+                        ['Australia'],{},spread_info=info)
+    assert info['Australia','curve_2s10s'] == {'frequency':'monthly'}
+
+
+@pytest.mark.skipif(not os.getenv('C06_CACHE'), reason='requires pinned public histories')
+def test_public_eligible_prior_count_and_dates():
+    from countries import market_history
+    folder = Path(os.environ['C06_CACHE']) / 'countries'
+    data = json.loads((folder/'countries.json').read_bytes())['rows']
+    allowed = market_history.macro_keys()
+    local = {}
+    dated = 0
+    for row in data:
+        c,i = row['c'],row['i']
+        if row['chg'] is not None or row['pcts'] or c=='India':
+            continue
+        slug = market_history.slug(c)
+        if slug not in local:
+            local[slug] = json.loads((folder/'hist'/(slug+'.json')).read_bytes())
+        points = local[slug].get(i,{}).get('p',[])
+        if not points:
+            continue
+        result = feeds.metrics(points,dict(country=c,indicator=i,frequency=row['f']))
+        if result.get('previous_observation'):
+            assert (slug,i) in allowed
+            prior = result['previous_observation']
+            assert prior['date'] == points[-2][0] < row['d'] == points[-1][0]
+            assert prior['change'] == points[-1][1]-points[-2][1]
+            dated += 1
+    assert dated == 27

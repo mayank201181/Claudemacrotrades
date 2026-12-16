@@ -80,6 +80,13 @@ def metrics(points, row):
         i = opts[-1]; delta=value-points[i][1]
         out.update(three_month_direction='up' if delta>0 else 'down' if delta<0 else 'flat',
                    three_month_change=delta,comparison_date=dates[i].isoformat())
+    elif (row.get('country') != 'India' and len(points) >= 2 and dates[-2] < latest
+          and isinstance(points[-2][1], (float, int)) and row['indicator'] in {
+              'fx_turnover', 'policy_rate', 'loan_to_deposit', 'npl_ratio',
+              'consumer_confidence', 'exports_to_china_share', 'monthly_fiscal'}):
+        # These public levels include surveys and change-only policy series.
+        # Keep the dated prior separate from the existing three-month fields.
+        out['previous_observation'] = dict(date=dates[-2].isoformat(), change=value-points[-2][1])
     # Percentile of the latest value in its own last 1, 2, 5 and 10 years (owner's ask 28 Nov 2026: a window switch on
     # the page). Each window needs the history to reach back to its start and about 90% of the points its frequency
     # gives (the 10-year rule Astra set, scaled by years); annual series get 5 and 10 years only.
@@ -462,11 +469,15 @@ def refresh(rows,previous,cutoff,workers,raw,requested_on):
             if ind in ('spread_10y_ust', 'spread_10y_bund', 'curve_2s10s') and info.get('frequency') == 'monthly':
                 freq = 'monthly'
                 unit += ', monthly averages'
+            if ind == 'curve_2s10s' and info.get('curve_basis'):
+                unit += ', ' + info['curve_basis']
             row=dict(country=c,indicator=ind,frequency=freq,unit=unit)
             if (c,ind) in made:
                 out=metrics(made[(c,ind)],row); out.update(state='ok',last_success_utc=requested_on)
                 if info.get('benchmark_date'):
                     out['benchmark_date'] = info['benchmark_date']
+                if info.get('curve_basis'):
+                    out['curve_basis'] = info['curve_basis']
                 if ind == 'y2_less_policy':
                     out['policy_join_checked'] = True
             elif last.get('observation_date'):

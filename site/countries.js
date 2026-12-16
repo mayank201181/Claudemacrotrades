@@ -105,9 +105,10 @@
         padding: 6px 8px; border-top: 1px solid var(--line); cursor: pointer; }
       .cty-row:first-of-type { border-top: none; }
       .cty-row .v { font-family: var(--mono); font-size: 13px; }
-      .cty-row .u { color: var(--muted); font-size: 11px; display: block; font-family: var(--sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .cty-row .u { color: var(--muted); font-size: 11px; display: block; font-family: var(--sans); white-space: normal; overflow-wrap: anywhere; }
       .cty-row .d { font-size: 12px; color: var(--muted); }
       .cty-row .chg { font-family: var(--mono); font-size: 12px; white-space: nowrap; }
+      .cty-row .chg small, .cty-row .chg.no-base { display: block; color: var(--muted); font-family: var(--sans); font-size: 11px; white-space: normal; }
       .cty-row.kept .v { color: var(--muted); }
       .lagtag { display: block; font-size: 10.5px; color: var(--warn); }
       .cty-row.stale .d { color: var(--warn); }
@@ -154,7 +155,7 @@
       @media (max-width: 640px) {
         .cty-row, .cty-head { grid-template-columns: 1fr auto; gap: 2px 10px; }
         .cty-head { display: none; }
-        .cty-row .chg:not(:empty)::before { content: '3m '; color: var(--muted); }
+        .cty-row .chg.three::before { content: '3m '; color: var(--muted); }
         .cty-row .d { grid-column: 1; } .cty-row .chg { grid-column: 2; text-align: right; }
         .cty-row .pc { grid-column: 1 / -1; }
         .cty-row .v.txt { grid-column: 1 / -1; max-width: none; text-align: left; }
@@ -229,9 +230,15 @@
       r = { ...r, v: null, st: 'unavailable' };
     }
     const arrow = r.dir === 'up' ? '▲' : r.dir === 'down' ? '▼' : r.dir === 'flat' ? '■' : '';
-    const chg = r.chg == null ? '' : `${arrow} ${r.chg > 0 ? '+' : ''}${fmt(r.chg)}`;
+    const previous = r.chg == null && r.prev && Number.isFinite(r.prev.change) && r.prev.date < r.d;
+    const rate = r.i === 'policy_rate';
+    const delta = previous ? r.prev.change * (rate ? 100 : 1) : r.chg;
+    const suffix = !previous ? '' : rate ? ' bp' : /%|percent/i.test(r.u) ? ' pp' : '';
+    const chg = delta == null ? '' : `${arrow} ${delta > 0 ? '+' : ''}${fmt(delta)}${suffix}`;
     const p = pctOf(r);
-    const pc = p == null ? `<span class="pcttxt">no ${win}y base</span>`
+    const alt = WINS.slice().reverse().find((w) => r.pcts?.[w] != null);
+    const noBase = r.c !== 'India' && typeof r.v === 'number' && p == null && delta == null;
+    const pc = p == null ? `<span class="pcttxt">no ${win}y base${noBase && alt ? ' · ' + alt + 'y available' : ''}</span>`
       : `<div class="pctbar ${p >= 90 ? 'hi' : p <= 10 ? 'lo' : ''}"><i style="left:${p}%"></i></div><span class="pcttxt">${ord(Math.round(p))} pct, ${win}y</span>`;
     const kept = !['ok', 'calendar'].includes(r.st);
     const stale = r.age != null && r.age > (r.b === 'credit' ? 300 : staleDays(r.f)); // BIS credit and property prints lag about six months
@@ -243,7 +250,7 @@
       <div>${name}${sessionBadge(r, esc)}</div>
       <div class="v">${esc(fmt(r.v))}<span class="u">${esc(r.u)}</span></div>
       <div class="d">${esc(ddate(r.d))}</div>
-      <div class="chg ${r.dir === 'up' ? 'pos' : r.dir === 'down' ? 'neg' : ''}">${esc(chg)}</div>
+      <div class="chg ${noBase ? 'no-base' : r.chg != null ? 'three' : ''} ${r.dir === 'up' ? 'pos' : r.dir === 'down' ? 'neg' : ''}">${noBase ? 'No 3m change' : esc(chg)}${previous ? `<small>vs ${esc(ddate(r.prev.date))}</small>` : ''}</div>
       <div class="pc">${pc}</div></div>`;
   }
   // Top read: one line per area with where it sits in its own history, then what was released in the last 7 days.
@@ -426,7 +433,7 @@
         <span class="small muted">as of ${esc(d.as_of)} · ${d.ok} of ${d.total} lines fetched · ${d.rows.filter(sessionWarning).length} daily alerts
         ${failed ? '<span class="lagtag">Refresh failed · cached</span>' : ''}
         ${d.as_of < todaySgt() ? '<span class="lagtag">Older snapshot</span>' : ''}</span></div>`;
-      const colHead = (first) => `<div class="cty-head"><div>${first}</div><div>Latest</div><div>Date</div><div>3m change</div><div>${win}y range</div></div>`;
+      const colHead = (first) => `<div class="cty-head"><div>${first}</div><div>Latest</div><div>Date</div><div>Change · 3m unless dated</div><div>${win}y range</div></div>`;
       let body;
       if (view === 'country') {
         const rows = d.rows.filter((r) => r.c === sel && !HIDE.has(r.i));
@@ -446,7 +453,7 @@
         const rs = COUNTRIES.map((c) => d.rows.find((r) => r.c === c && r.i === ind)).filter(Boolean);
         const missing = COUNTRIES.filter((c) => !rs.some((r) => r.c === c));
         body = `<div class="card cty-block"><h3>${esc(lbl(ind))}</h3>${colHead('Economy')}${rs.map((r) => rowHtml(r, esc, true)).join('')}
-          ${missing.length ? `<p class="note">No free official series: ${missing.map((c) => esc(CODE[c])).join(', ')}.</p>` : ''}</div>`;
+          ${missing.length ? `<p class="note">No row for ${missing.map((c) => esc(CODE[c])).join(', ')}.</p>` : ''}</div>`;
       }
       el.innerHTML = head + body + `<p class="note">Percentile is the latest value's place in its own history over the chosen window (1, 2, 5, 10 or 20 years; shown only when the series covers the whole window, a quarterly series has just 4 points in 1 year, annual series only 5 and 10 years; red at 90th and above, green at 10th and below, whatever the indicator). "kept" means today's fetch failed and the last good value is shown. Dates in amber are older than the series' usual release gap. Tap a line for its source and up to 20 years of history (chart, table, CSV).</p>`;
       el.querySelectorAll('#ctyView button').forEach((b) => (b.onclick = () => { view = b.dataset.v; try { localStorage.setItem('md.cty.view', view); } catch (_) {} draw(); }));
