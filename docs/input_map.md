@@ -16,6 +16,7 @@ Times are SGT. "Both" = the Fable and Opus Takeaways (every rule in force is sco
 | Exa sweep | Claude task `trig_01GdJdKD…` | 05:51 | Drive `exa_sweep_latest` | both | R40 |
 | Bloomberg headlines | Claude task `trig_01Dxx6Vy…` | 05:56 | Drive `bloomberg_headlines_latest` | both | R61 (from Sun 6 Dec) |
 | Inbox sweep | Claude task `trig_01MHVCje…` | 06:02 | Drive `inbox_sweep_latest` | all five Takeaways | R49, Gemini prompts, Pipeline Neon |
+| Angle sweep (owner-editable macro angles on X and the web + biggest moves no Takeaways named) | Claude task `trig_01BLxeMZw7XNYkcHjuDN7dee` (`scripts/angle_sweep/`, prompt and angle list in project files `angle_sweep/`) | 06:11 | Drive `angle_sweep_latest`; inline in the input bundle 3l | all five Takeaways | R94 (both Claude books, in force 17 Dec); Gemini editions via the input bundle |
 | Extremes scanner | Claude feeder `trig_015XKVVp…` | 06:10 | Drive `extremes_latest` | both | R25 |
 | Study leads (desk study, scanner, seasonal, CFTC, Gemini analog candidates, manual) | Claude task `trig_01SLK6sk…` (`scripts/study_leads/`) | 06:31 | Drive `study_leads_latest` | both | R81 (from Mon 14 Dec) |
 | Hybrid brief, correlation shifts | GitHub workflow `hybrid.yml` (Astra A43-A44) | 05:10 / 06:20 | branch `hybrid-data` | both | R55, R58, R59 (from Sun 6 Dec) |

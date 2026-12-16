@@ -11,7 +11,7 @@ read some Gemini files. This script writes ONE Drive file, input_bundle_latest, 
   2 DASHBOARD TABS (Gemini cannot reach them): Trend (TL1 label, momentum, turn flags), Technicals signals that
     turned today (marker new), Vol, Hybrid and correlation shifts, Laggards, plus the desk pack (Countries, Vol,
     Astra reference), each with its as-of date.
-  3 CLAUDE SCANS INLINE (small daily outputs kept in project files): study leads, papers radar, extremes scanner,
+  3 CLAUDE SCANS INLINE (small daily outputs kept in project files): study leads, papers radar, extremes scanner, angle sweep,
     prediction-market odds, GDELT attention, the latest deep dive, verified Codex research findings.
 
 Data only: this file never tells a reader what to trade. Usage:
@@ -57,6 +57,9 @@ READ_LIST = [
      "scanner/extremes_latest.md"),
     ("Asia sweep (about 50 regional feeds)", "Claude task", "06:13", f"Drive asia_sweep_latest in {DRIVE}",
      "asia_sweep/sweeps/asia_sweep_*.txt"),
+    ("Angle sweep (owner's fixed macro angles on X and the web + biggest moves no Takeaways named; leads for R94)",
+     "Claude task", "06:11", f"Drive angle_sweep_latest in {DRIVE}; inline in section 3",
+     "angle_sweep/sweeps/angle_sweep_*.txt"),
     ("Prediction-market odds (Polymarket, Kalshi)", "Claude feeder", "06:20", f"Drive predmkt_latest in {DRIVE}; inline in section 3",
      "predmkt/predmkt_latest.md"),
     ("Study leads (desk studies, scanner, seasonals, CFTC, analogs)", "Claude task", "06:31",
@@ -447,7 +450,8 @@ def build(root, now):
                                 ("codex/daily/latest.json", "3h CODEX DAILY SCAN (each item has n, caveat and as_of)", 30),
                                 ("codex/c03/upcoming.json", "3i REACTION TABLE: UPCOMING RELEASES (C03)", 24 * 8),
                                 ("codex/c03/reaction_table.csv", "3j REACTION TABLE: HOW FAR MARKETS MOVE ON EACH RELEASE (C03)", 24 * 8),
-                                ("analogs_c04/phase*/synthesis.md", "3k CODEX C04 ANALOGS: SYNTHESIS (full Doc: analogs_latest)", 24 * 8)):
+                                ("analogs_c04/phase*/synthesis.md", "3k CODEX C04 ANALOGS: SYNTHESIS (full Doc: analogs_latest)", 24 * 8),
+                                ("angle_sweep/sweeps/angle_sweep_*.txt", "3l ANGLE SWEEP: MACRO ANGLES + MOVES NOBODY EXPLAINED (R94 leads)", 30)):
         out += inline(root, pattern, title, now, age) + [""]
     failed = [k for k, v in status.items() if v != "ok"]
     out.insert(1, "Section 2 status: " + ("all ok" if not failed else "FAILED " + ", ".join(failed)))
