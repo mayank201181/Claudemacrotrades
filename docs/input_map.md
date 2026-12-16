@@ -25,6 +25,7 @@ Times are SGT. "Both" = the Fable and Opus Takeaways (every rule in force is sco
 | TA summary (C05) | Trend labels job `trendlabels.yml` (writes `ta_summary.json`/`.txt`, `ta_context.json`) | with Trend labels | branch `trend-data` | both via desk pack section T (R62); Gemini editions via the Drive input bundle | what-changed list first; context-only tables, never a signal |
 | Technicals 4H | GitHub workflow `technicals_h4.yml` (`technicals/h4.py`) | hourly at :12 | branch `technicals-h4-data` (`h4.json`, `h4_digest.txt` = 4H rows + Trend statistics) | dashboard; all five Takeaways via desk pack T2 (Fable, Opus) and input bundle 2i (Gemini three) | Yahoo 60m on the NY 17:00 grid; price-free |
 | Alt data (TSA, EIA fuel demand, claims, NY Fed WEI, Indeed postings) | GitHub job `alt.yml` (`altdata/build.py`) | 06:15 SGT (+22:30, 01:30) | branch `alt-data` (`alt.json`, `alt_summary.txt`) | both via desk pack section A (R62); Gemini editions via the input bundle 2g | comparisons only (YoY, holiday-adjusted, percentiles); descriptive, no tested edge; `docs/altdata.md` |
+| Seasonality | History's derived Seasonality artifact | after History | `seasonality-data/meta.json` and `upcoming.json` | desk pack S and input bundle 2g | Previous FX session's calendar date, next 5 local observations. Descriptive only. |
 | Astra study base rates | `scripts/deskpack/build_reference.py` from `astra_results/VERIFICATION_*.md` (re-run when a new Astra result is verified) | static | `scripts/deskpack/desk_reference.md` on `main` | both | R62 desk pack, section R |
 | Prediction markets | Claude feeder `trig_019jXUYg…` | 06:20 | Drive `predmkt_latest` | both | R12 |
 | MSD brief | Claude task `trig_01RrYqBa…` | 06:30 | email | both | spec 1.11 |
@@ -51,8 +52,13 @@ Times are SGT. "Both" = the Fable and Opus Takeaways (every rule in force is sco
 file), reads the public derived files above and prints: 0 INDEX (data-branch freshness), 1 COUNTRIES (releases due
 yesterday or today with the page's latest value, 10-year macro extremes, central bank and data calendar), 2 VOL (IV,
 IV/RV and range extremes with at least 60 prior observations), 3 HYBRID and CORRELATIONS (freshness), 4 TECHNICALS
-(freshness, never cited), R DESK REFERENCE. Because the run itself builds it, nothing is written twice and nothing
+(freshness, never cited), T and T2, A ALT DATA, S SEASONALITY, R DESK REFERENCE. Because the run itself builds it, nothing is written twice and nothing
 waits on a clock. Test locally with `python3 -I scripts/deskpack/deskpack.py`.
+
+S uses only confirmed rows through the stated file date and checks the Upcoming file against its published hash.
+It pairs the five prior years' median with agreement in the preceding five and gives the eligible denominator.
+The morning bundle may precede publication. One weekday behind, it uses only the next historical calendar window
+and labels the lag. It withholds older, unverified or inconsistent editions. No reader rule or schedule changes.
 
 To refresh the reference card after a new Astra verification note lands in project files:
 `python3 -I scripts/deskpack/build_reference.py /mnt/project-files/astra_results > scripts/deskpack/desk_reference.md`,
