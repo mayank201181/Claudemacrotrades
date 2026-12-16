@@ -2,10 +2,16 @@
 -- button on Themes (Carbon, Neon, Pipeline Neon editions from dash.feeds family 'takeaways').
 -- Only an approved Themes-code device ('<share_th_key>.<device>', migration 043) reads 'takeaways'; the open
 -- share_themes_key link stays Grok-only, as before. What the visitor gets, per edition: the 60 seconds, themes, tape,
--- radar, synthesis and open questions, each run through dash.share_strip (drops sentences naming cards, R, EV,
+-- radar, synthesis and open questions, each run through dash.share_strip_g (drops sentences naming cards, R, EV,
 -- entry/stop/target, "the book"). Whole sections titled TRADE BOOK, POSITIONS, PORTFOLIO or LEDGER (book P&L) are
--- left out, and so is the email intro.
+-- left out, and so is the email intro. Gemini also names structural cards Sxx: dash.share_strip_g rewrites those ids
+-- to a Pxx-shaped marker first, so dash.share_strip drops their sentences too (Codex P1 on PR #572).
 begin;
+
+create or replace function dash.share_strip_g(h text) returns text
+language sql immutable set search_path = dash, public as $$
+  select dash.share_strip(regexp_replace(h, '\mS[0-9]{1,3}\M', 'P0', 'g'));
+$$;
 
 create or replace function dash.th_pair_ok(p_k text) returns boolean
 language sql stable security definer set search_path = dash, public as $$
@@ -35,7 +41,7 @@ begin
   if p_family = 'takeaways' and dash.th_pair_ok(p_k) then
     return (select coalesce(jsonb_agg(jsonb_build_object('family', f.family, 'source', f.source, 'd', f.d, 'subject', f.subject,
               'sent_at', f.sent_at, 'intro', null,
-              'sections', (select coalesce(jsonb_agg(jsonb_build_object('title', s->>'title', 'html', dash.share_strip(s->>'html')) order by o), '[]')
+              'sections', (select coalesce(jsonb_agg(jsonb_build_object('title', s->>'title', 'html', dash.share_strip_g(s->>'html')) order by o), '[]')
                            from jsonb_array_elements(case when jsonb_typeof(f.sections) = 'array' then f.sections else '[]' end) with ordinality e(s, o)
                            where coalesce(s->>'title', '') !~* 'TRADE BOOK|POSITIONS|PORTFOLIO|LEDGER'))
               order by f.source, f.sent_at), '[]')
@@ -45,6 +51,7 @@ begin
 end $$;
 
 revoke all on function dash.th_pair_ok(text) from public, anon, authenticated;
+revoke all on function dash.share_strip_g(text) from public, anon, authenticated;
 grant execute on function public.dash_share_feed_index(text, text) to anon, authenticated;
 grant execute on function public.dash_share_feed(text, text, date) to anon, authenticated;
 
