@@ -42,6 +42,27 @@ ctx.window.MacroDeskCountries.render(el,{esc:String,active:()=>true}).then(()=>c
     return subprocess.run(['node', '-e', code], cwd=ROOT, input=raw, text=True, capture_output=True, check=True).stdout
 
 
+def test_composition_label_follows_source_not_country_name():
+    row = dict(c='Euro area', i='hours_worked', b='labour', st='ok', d=DAY.isoformat(),
+               f='quarterly', v=1, u='% y/y', note='reporting geography EA.')
+    doc = dict(rows=[row], cal=[], as_of=DAY.isoformat(), ok=1, total=1)
+    assert 'EA · changing membership' in view(doc, row['c'])
+    row['note'] = 'reporting geography EA21.'
+    assert 'changing membership' not in view(doc, row['c'])
+    row['note'] = 'EA21 fixed composition.'
+    assert 'EA21 · fixed membership' in view(doc, row['c'])
+    row['c'] = 'Germany'
+    assert 'membership' not in view(doc, row['c'])
+
+
+@pytest.mark.skipif(not os.getenv('C06_CACHE'), reason='requires pinned public compact')
+def test_euro_membership_on_public_labour_rows():
+    doc = json.loads((Path(os.environ['C06_CACHE'])/'countries/countries.json').read_bytes())
+    html = view(doc, 'Euro area')
+    assert html.count('EA · changing membership') == 2
+    assert html.count('EA21 · fixed membership') >= 3
+
+
 def test_older_leg_controls_both_receipt_and_sgt_rollover(tmp_path, monkeypatch):
     rows = [r for r in feeds.read_map() if r['country'] in ('United States', 'Japan')
             and r['indicator'] == 'yield_10y']

@@ -230,6 +230,15 @@
     timeZone: auctionZone[country] || 'UTC', year: 'numeric', month: '2-digit', day: '2-digit',
   }).format(Date.now());
 
+  // Membership is a source attribute. Do not infer it from a growth rate or from the country name.
+  function areaBasis(r) {
+    if (r.c !== 'Euro area' || !['employment', 'employment_change', 'real_gdp_qoq', 'real_gdp_yoy',
+      'hours_worked', 'unit_labour_costs'].includes(r.i)) return '';
+    if (/\breporting geography EA\b/i.test(r.note)) return 'EA · changing membership';
+    if (/\bEA21 fixed composition\b/i.test(r.note)) return 'EA21 · fixed membership';
+    return '';
+  }
+
   function rowHtml(r, esc, withCountry) {
     if (r.i === 'next_meeting' && r.v && !upcoming({ d: r.v, t: r.scheduled_time })) {
       r = { ...r, v: null, d: null, st: 'unavailable' };
@@ -250,7 +259,9 @@
       : `<div class="pctbar ${p >= 90 ? 'hi' : p <= 10 ? 'lo' : ''}"><i style="left:${p}%"></i></div><span class="pcttxt">${ord(Math.round(p))} pct, ${win}y</span>`;
     const kept = !['ok', 'calendar'].includes(r.st);
     const stale = r.age != null && r.age > (r.b === 'credit' ? 300 : staleDays(r.f)); // BIS credit and property prints lag about six months
-    const name = withCountry ? `${esc(CODE[r.c] || r.c)} · ${esc(r.c)}` : esc(rowLabel(r));
+    const basis = areaBasis(r);
+    const name = (withCountry ? `${esc(CODE[r.c] || r.c)} · ${esc(r.c)}` : esc(rowLabel(r)))
+      + (basis ? `<div class="muted small">${basis}</div>` : '');
     const cp = compo(r.v);
     if (cp != null) return `<div class="cty-row cty-txt${kept ? ' kept' : ''}" data-k="${esc(r.c + '|' + r.i)}"><div>${name}${sessionBadge(r, esc)}</div>
       <div class="v txt">${esc(cp)}<span class="u">${esc(r.u)} · ${esc(ddate(r.d))}</span></div></div>`;
@@ -296,6 +307,7 @@
   };
   const moreHtml = (r, esc) => `<div class="cty-more">${esc(r.ag)} · ${esc(r.c !== 'India' && r.sj && r.i === 'policy_rate' ? 'daily effective rate, earlier history via BIS' : r.f)}${r.st === 'retained' ? ' · last fetch failed, value kept from the last good run' : ''}
     ${r.c === 'Euro area' && r.i === 'policy_rate' ? '<br>Current instrument is the ECB deposit facility. Earlier BIS policy history also covers other instruments.' : ''}
+    ${areaBasis(r).includes('changing') ? '<br>A year-on-year change can span a change in membership. Check coverage before comparing with fixed EA21 series.' : ''}
     ${r.note ? `<br>${esc(r.note)}` : ''}${r.src ? `<br><a href="${esc(r.src)}" target="_blank" rel="noopener">source</a>` : ''}
     ${typeof r.v === 'number' ? '<div class="hist"><span class="muted">Loading history…</span></div>' : ''}</div>`;
   // ---------- history panel (owner's ask 29 Nov 2026): last 1-20 years as a chart, a table and a CSV ----------
