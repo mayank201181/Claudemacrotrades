@@ -1,4 +1,4 @@
-"""Asia flows tab: daily and weekly portfolio flows for Korea, Taiwan, India and Japan, in USD mn, each read against
+"""Asia flows tab: daily and weekly portfolio flows for Korea, Taiwan, Hong Kong, Vietnam, the Philippines, India and Japan, in USD mn, each read against
 its own history. Publishes to the asiaflows-data branch (asiaflows.json for the site, asiaflows_state.json as the carry, asiaflows_summary.txt), which
 site/asiaflows.js draws.
 
@@ -34,28 +34,46 @@ PAUSE = dict(kospi=0.15, kosdaq=0.15, twse=4.0)
 # when it weighs on it (residents buying abroad). src/key pick the raw field; conv converts it to USD mn.
 SERIES = [
     dict(id="kr_foreign_kospi", name="Foreigners in KOSPI", country="Korea", ccy="KRW", src="kospi", key="foreign",
-         freq="daily", fx_sign=1, source="KRX via Naver Pay Securities (investor trend)",
-         url="https://m.stock.naver.com/domestic/index/KOSPI/investor",
+         freq="daily", fx_sign=1, source="KRX + Nextrade via Naver Pay Securities (investor trend)",
+         url="https://stock.naver.com/market/stock/kr/trend/trader",
          why="Foreign net buying of Korean listed stocks: the equity leg of USDKRW. Weekly sums matter more than days; "
              "foreigners often hedge part of it, so the FX effect is smaller than the gross."),
     dict(id="kr_foreign_kosdaq", name="Foreigners in KOSDAQ", country="Korea", ccy="KRW", src="kosdaq", key="foreign",
-         freq="daily", fx_sign=1, source="KRX via Naver Pay Securities (investor trend)",
-         url="https://m.stock.naver.com/domestic/index/KOSDAQ/investor",
+         freq="daily", fx_sign=1, source="KRX + Nextrade via Naver Pay Securities (investor trend)",
+         url="https://stock.naver.com/market/stock/kr/trend/trader",
          why="Smaller-cap, more retail-driven market; foreign flow here is noisier and smaller than KOSPI."),
     dict(id="kr_retail_kospi", name="Korean retail in KOSPI", country="Korea", ccy="KRW", src="kospi", key="personal",
-         freq="daily", fx_sign=0, source="KRX via Naver Pay Securities (investor trend)",
-         url="https://m.stock.naver.com/domestic/index/KOSPI/investor",
+         freq="daily", fx_sign=0, source="KRX + Nextrade via Naver Pay Securities (investor trend)",
+         url="https://stock.naver.com/market/stock/kr/trend/trader",
          why="Domestic individuals: usually the other side of foreign flow. Not an FX flow itself, but heavy retail "
              "selling of local stocks often goes with buying US stocks (the SEIBro line this tab cannot reach)."),
     dict(id="kr_inst_kospi", name="Korean institutions in KOSPI", country="Korea", ccy="KRW", src="kospi",
          key="institutional", freq="daily", fx_sign=0,
-         source="KRX via Naver Pay Securities (investor trend)", url="https://m.stock.naver.com/domestic/index/KOSPI/investor",
+         source="KRX + Nextrade via Naver Pay Securities (investor trend)", url="https://stock.naver.com/market/stock/kr/trend/trader",
          why="Domestic institutions incl. NPS and funds: the rebalancing side; not an FX flow itself."),
     dict(id="tw_foreign", name="Foreigners on the TWSE", country="Taiwan", ccy="TWD", src="twse", key="foreign",
          freq="daily", fx_sign=1, source="TWSE (BFI82U, foreign investors incl. dealers)",
          url="https://www.twse.com.tw/en/trading/foreign/bfi82u.html",
          why="Foreign net buying of Taiwan stocks, dominated by TSMC and AI names: the main daily driver of USDTWD. "
              "Lifer hedging and exporter conversion are not in it."),
+    dict(id="hk_southbound", name="Mainland buying of HK stocks (southbound)", country="Hong Kong", ccy="HKD",
+         src="hk", key="south", freq="daily", fx_sign=1,
+         source="HKEX Stock Connect daily statistics, Shanghai + Shenzhen southbound (via Eastmoney)",
+         url="https://www.hkex.com.hk/Mutual-Market/Stock-Connect/Statistics/Historical-Daily?sc_lang=en",
+         why="Mainland investors buying Hong Kong stocks: the largest steady buyer of HK equity since 2023, and a "
+             "flow of RMB into HKD assets (HKD liquidity, HIBOR). Settles in HKD or RMB, so the FX effect on the peg is "
+             "indirect; read it as equity demand. China's northbound net is no longer published (since Aug 2024)."),
+    dict(id="vn_foreign", name="Foreigners on HOSE (Vietnam)", country="Vietnam", ccy="VND", src="vn", key="foreign",
+         freq="daily", fx_sign=1, source="HOSE foreign trading via VNDirect (matches CafeF daily report)",
+         url="https://s.cafef.vn/du-lieu/giao-dich-nha-dau-tu-nuoc-ngoai.chn",
+         why="Foreign net buying of Ho Chi Minh City listed stocks (frontier market; index-upgrade flows show up "
+             "here). Matters for USDVND alongside the SBV's managed band."),
+    dict(id="ph_foreign", name="Foreigners on the PSE (Philippines)", country="Philippines", ccy="PHP", src="ph",
+         key="foreign", freq="daily", fx_sign=1,
+         source="PSE weekly report, Daily Foreign Transactions (net foreign buying), posted each Friday",
+         url="https://www.pse.com.ph/market-report/",
+         why="Foreign net buying of Philippine stocks. Daily numbers, but PSE posts them once a week (Friday "
+             "evening), so this line is up to a week behind by design. Small market: read the 20- and 60-day sums."),
     dict(id="in_fpi_equity", name="FPI into Indian equity", country="India", ccy="INR", src="nsdl", key="equity",
          freq="daily", fx_sign=1, source="NSDL daily trends in FPI investments (USD as NSDL converts)",
          url="https://www.fpi.nsdl.co.in/web/Reports/Latest.aspx",
@@ -93,12 +111,23 @@ SERIES = [
 # Freshness (Codex P1, 16 Dec): each series is compared with the latest session its publisher should have printed
 # by now, not a blanket grace period. venue = exchange calendar (python-holidays financial calendars) plus the days
 # this job itself found closed; ready = SGT hour:minute after which that day's print is out.
-VENUE = dict(kospi=("XKRX", (16, 30)), kosdaq=("XKRX", (16, 30)), twse=("XTAI", (16, 30)), nsdl=("XNSE", (21, 0)))
+# Korea is KRX + Nextrade: NXT's after-market runs to 20:00 KST (19:00 SGT), so a day is complete from 19:30 SGT.
+VENUE = dict(kospi=("XKRX", (19, 30)), kosdaq=("XKRX", (19, 30)), twse=("XTAI", (16, 30)), nsdl=("XNSE", (21, 0)),
+             hk=(("XHKG", "XSHG"), (17, 30)), vn=("XSTC", (17, 0)), ph=("XPHS", (19, 0)))
+PH_START = (2023, 1)                  # PSE weekly reports: ISO year and week of the first one read
+PH_CAP = 80                           # weekly PDFs read per run for backfill   # southbound trades only when HK and Shanghai are open
+BULK_START = "2019-01-02"             # full-history sources fetched whole every run (Hong Kong, Vietnam)
+BULK = dict(kospi=lambda since: S.naver_bulk("KOSPI", since), kosdaq=lambda since: S.naver_bulk("KOSDAQ", since),
+            hk=S.hk_southbound, vn=S.vn_foreign)
 MOF_READY = (3, (9, 0))               # Thursday 09:00 SGT (08:50 JST + margin) for the week ending the Saturday before
-FX_SYM = dict(KRW="KRW=X", TWD="TWD=X", JPY="JPY=X", INR="INR=X")
+FX_SYM = dict(KRW="KRW=X", TWD="TWD=X", JPY="JPY=X", INR="INR=X", HKD="HKD=X", VND="VND=X", PHP="PHP=X")
 GAPS = [
     "Korea residents' overseas stock and bond buying (SEIBro): since about Nov 2026 SEIBro blocks every non-Korean "
     "IP address. The KSD API on data.go.kr answers from overseas but needs a service key. Not shown until then.",
+    "China northbound (foreigners buying A-shares): HKEX stopped publishing daily net buying in Aug 2024; only "
+    "turnover is out, so no flow line.",
+    "Thailand: SET sells its investor-type data (paid API). Indonesia (IDX) and Malaysia (Bursa) block servers "
+    "outside a browser (Cloudflare), including GitHub's.",
 ]
 
 
@@ -113,8 +142,10 @@ def ready_passed(src, now):
 
 
 def is_session(src, d, closed):
-    cal = holidays.financial_holidays(VENUE[src][0], years=d.year)
-    return d.weekday() < 5 and d not in cal and d.isoformat() not in closed
+    cals = VENUE[src][0]
+    cals = (cals,) if isinstance(cals, str) else cals
+    return (d.weekday() < 5 and d.isoformat() not in closed
+            and not any(d in holidays.financial_holidays(c, years=d.year) for c in cals))
 
 
 def expected_asof(src, now, closed):
@@ -126,6 +157,9 @@ def expected_asof(src, now, closed):
             d -= dt.timedelta(days=1)
         return d - dt.timedelta(days=(d.weekday() - 5) % 7)          # Saturday before that Thursday
     d = now.date() if ready_passed(src, now) else now.date() - dt.timedelta(days=1)
+    if src == "ph":                   # PSE posts the week's days on Friday evening: last session up to that Friday
+        while d.weekday() != 4:
+            d -= dt.timedelta(days=1)
     while not is_session(src, d, closed):
         d -= dt.timedelta(days=1)
     return d
@@ -225,19 +259,76 @@ def nsdl_fill(raw, today, months_done):
     raw.update(S.nsdl_latest())
 
 
+def ph_fill(raw, done, today):
+    """Philippines: the last two ISO weeks every run (the current one appears on Friday), then missing weeks newest
+    first up to PH_CAP PDFs. done["ph_weeks"] holds weeks already read; a posted week's holidays go into done["ph"]."""
+    weeks, d = [], dt.date.fromisocalendar(*PH_START, 1)
+    while d <= today:
+        weeks.append(d.isocalendar()[:2])
+        d += dt.timedelta(days=7)
+    have = done.setdefault("ph_weeks", set())
+    recent = weeks[-2:]
+    todo = recent + [w for w in reversed(weeks[:-2]) if f"{w[0]}-W{w[1]:02d}" not in have][:PH_CAP]
+    n_ok = n_err = 0
+    for wy, wk in todo:
+        try:
+            got = S.pse_week(wy, wk)
+        except Exception as e:  # noqa: BLE001
+            n_err += 1
+            print(f"ph {wy}-W{wk}: {type(e).__name__}: {str(e)[:120]}", file=sys.stderr)
+            continue
+        n_ok += 1
+        if got is None:
+            continue                               # not posted (yet, or ever): the freshness check says so
+        rows, closed = got
+        raw.update(rows)
+        c = done.setdefault("ph", set())
+        c |= closed
+        c -= set(rows)
+        if (wy, wk) not in recent:
+            have.add(f"{wy}-W{wk:02d}")
+        time.sleep(0.3)
+    if n_ok == 0 and n_err:
+        raise RuntimeError(f"ph: every request failed this run ({n_err})")
+    return max(0, sum(1 for w in weeks[:-2] if f"{w[0]}-W{w[1]:02d}" not in have))
+
+
 def fetch_all(prev, today):
     raw = {k: dict(v) for k, v in (prev.get("raw") or {}).items()}
     done = {k: set(v) for k, v in (prev.get("closed_days") or {}).items()}
     nsdl_months = set(prev.get("nsdl_months") or [])
     errors, backlog = {}, {}
-    for name, fn in (("kospi", lambda d: S.naver_day("KOSPI", d)), ("kosdaq", lambda d: S.naver_day("KOSDAQ", d)),
-                     ("twse", S.twse_day)):
+    for name, fn in (("twse", S.twse_day),):
         r, c = raw.setdefault(name, {}), done.setdefault(name, set())
         try:
             backlog[name] = per_day(name, r, c, today, fn)
         except Exception as e:  # noqa: BLE001
             traceback.print_exc()
             errors[name] = f"{type(e).__name__}: {str(e)[:160]}"
+    for name, fn in BULK.items():
+        try:
+            got = fn(BULK_START)
+            r = raw.setdefault(name, {})
+            r.update(got)
+            if today == now_sgt().date() and not ready_passed(name, now_sgt()):
+                r.pop(today.isoformat(), None)            # never a partial session (Codex P1)
+            # Closure evidence (Codex P1): a weekday the source lists no record for at all, inside the fetched range,
+            # is a closed day (holidays, typhoons, Connect closures). A listed day with a null or partial value is
+            # kept with None and counts as a missing session.
+            c = done.setdefault(name, set())
+            c -= set(r)
+            last = max(r)
+            for d in weekdays(dt.date.fromisoformat(BULK_START), dt.date.fromisoformat(last)):
+                if d.isoformat() not in r:
+                    c.add(d.isoformat())
+        except Exception as e:  # noqa: BLE001
+            traceback.print_exc()
+            errors[name] = f"{type(e).__name__}: {str(e)[:160]}"
+    try:
+        backlog["ph"] = ph_fill(raw.setdefault("ph", {}), done, today)
+    except Exception as e:  # noqa: BLE001
+        traceback.print_exc()
+        errors["ph"] = f"{type(e).__name__}: {str(e)[:160]}"
     try:
         nsdl_fill(raw.setdefault("nsdl", {}), today, nsdl_months)
     except Exception as e:  # noqa: BLE001
@@ -293,8 +384,12 @@ def to_usd(spec, raw, fx):
                 continue
             if spec["src"] in ("kospi", "kosdaq", "mof"):
                 usd = v * 100.0 / rate                # 100m local units -> USD mn
+            elif spec["src"] == "hk":
+                usd = v / rate                        # HKD mn -> USD mn
+            elif spec["src"] == "ph":
+                usd = v / rate / 1000.0               # PHP thousand -> USD mn
             else:
-                usd = v / rate / 1e6                  # TWD -> USD mn
+                usd = v / rate / 1e6                  # TWD, VND -> USD mn
         out.append((d, round(usd, 2)))
     return out
 
@@ -420,8 +515,10 @@ def build(prev, today=None):
         err = "; ".join(e for e in (errors.get(spec["src"]), None if spec["src"] == "nsdl" else
                                       errors.get(f"fx_{spec['ccy']}")) if e) or None
         rows, n_miss = align(spec, to_usd(spec, raw, fx), set(closed.get(spec["src"], [])))
-        if n_miss:
-            gap = f"{n_miss} session{'s' if n_miss > 1 else ''} missing in history; sums, percentiles and YTD over them are withheld"
+        recent = sum(1 for _, x in rows[-(60 if spec["freq"] == "daily" else 13):] if x is None)
+        if recent:                     # a hole inside the longest window: the headline numbers are affected
+            gap = (f"{recent} session{'s' if recent > 1 else ''} missing in the latest window; sums, percentiles and "
+                   f"YTD over them are withheld")
             err = f"{err}; {gap}" if err else gap
         st = stats(spec, rows, fx, today)
         if not st:
@@ -433,7 +530,7 @@ def build(prev, today=None):
         panels.append(dict(meta, **st, expected=exp.isoformat(), overdue=late,
                            state="current" if not late else f"BEHIND by {late} {unit}{'s' if late > 1 else ''} (expected {exp.isoformat()})",
                            read=read(spec, st), warning=err, backlog=backlog.get(spec["src"]) or 0,
-                           missing=n_miss))
+                           missing=n_miss))          # all holes since the series starts (older ones only thin the percentiles)
     fx_small = {c: {k: v for k, v in f.items() if not k.startswith("_")} for c, f in fx.items()}
     doc = dict(built_at=now.isoformat(timespec="seconds"), today_sgt=today.isoformat(), series=panels,
                errors=sorted(errors), error_text=errors, gaps=GAPS, backlog=backlog)

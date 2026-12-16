@@ -45,16 +45,71 @@ def num(x):
 
 
 # ---------------------------------------------------------------- Korea: Naver investor trend (KRX data)
-def naver_day(market, day):
-    """KOSPI or KOSDAQ net buying by investor on one day, in 100m KRW (억원). None on a non-trading day
-    (Naver answers all zeros)."""
-    r = get(f"https://m.stock.naver.com/api/index/{market}/trend?bizdate={day:%Y%m%d}", timeout=30)
-    j = r.json()
-    v = dict(personal=num(j.get("personalValue")), foreign=num(j.get("foreignValue")),
-             institutional=num(j.get("institutionalValue")))
-    if all(not x for x in v.values()):
-        return None
-    return v
+# Whole history by investor type, KRX and Nextrade (NXT, since 4 Mar 2025) separately, from the API behind
+# stock.naver.com/market/stock/kr/trend/trader. KRX investor codes: 9000 foreigners, 9001 other foreigners,
+# 8000 individuals, 1000-7000 institutions (financial investment, insurance, trusts, private funds, banks, other
+# financial, pensions, state), 7100 other corporations (not in any of the three lines).
+NAVER_TREND = ("https://stock.naver.com/api/domestic/market/trend/daily?tradeType={venue}&marketType={market}"
+               "&bizdate={today}&startIdx={page}&pageSize=200")
+INST_CODES = ("1000", "2000", "3000", "3100", "4000", "5000", "6000", "7000")
+
+
+NXT_START = "2025-03-04"               # Nextrade's first trading day: from here a Korean day needs both venues
+
+
+def _sum(v, codes):
+    """Sum of the listed investor codes; None if any is absent or null (a gap, never a zero)."""
+    xs = [v.get(c) for c in codes]
+    return None if any(x is None for x in xs) else round(sum(xs), 2)
+
+
+def parse_naver_trend(doc):
+    """{date: {foreign, personal, institutional}} in 100m KRW from one page. A null or absent investor amount makes
+    every line that includes it None; a listed day with no numbers at all is None throughout."""
+    out = {}
+    for r in doc.get("content") or []:
+        v = {a["investorGubun"]: (None if a.get("diffValue") in (None, "") else float(a["diffValue"]) / 1e8)
+             for a in r.get("netAmounts") or []}
+        d = r["bizdate"]
+        if not any(v.values()):
+            v = {}
+        out[f"{d[:4]}-{d[4:6]}-{d[6:]}"] = dict(foreign=_sum(v, ("9000", "9001")), personal=_sum(v, ("8000",)),
+                                                institutional=_sum(v, INST_CODES))
+    return out
+
+
+def naver_bulk(market, since):
+    """KOSPI or KOSDAQ net buying by investor, KRX + NXT summed, 100m KRW, trade dates from since. From NXT_START a
+    day without an NXT row is a gap (None), never KRX alone; an empty NXT feed fails the source (carried rows stay)."""
+    today = dt.date.today().strftime("%Y%m%d")
+    venues = {}
+    for venue in ("KRX", "NXT"):
+        rows, page = {}, 0
+        while page < 40:
+            got = parse_naver_trend(get(NAVER_TREND.format(venue=venue, market=market, today=today, page=page),
+                                        timeout=60).json())
+            if not got:
+                break
+            rows.update({d: v for d, v in got.items() if d >= since})
+            if min(got) < since:
+                break
+            page += 1
+            time.sleep(0.3)
+        venues[venue] = rows
+    krx, nxt = venues["KRX"], venues["NXT"]
+    if not krx:
+        raise RuntimeError(f"no Naver KRX rows for {market}")
+    if any(d >= NXT_START for d in krx) and not nxt:
+        raise RuntimeError(f"no Naver NXT rows for {market}")
+    out = {}
+    for d, k in krx.items():
+        n = nxt.get(d) if d >= NXT_START else dict(foreign=0.0, personal=0.0, institutional=0.0)
+        o = {}
+        for f in ("foreign", "personal", "institutional"):
+            o[f] = None if n is None or k[f] is None or n[f] is None else round(k[f] + n[f], 2)
+        o["foreign_nxt"] = None if n is None else n["foreign"]
+        out[d] = o
+    return out
 
 
 # ---------------------------------------------------------------- Taiwan: TWSE BFI82U
@@ -191,6 +246,115 @@ def mof_weekly():
     return parse_mof(raw.decode("cp932", errors="replace"))
 
 
+# ---------------------------------------------------------------- Hong Kong: Stock Connect southbound (Eastmoney)
+EM_URL = ("https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_MUTUAL_DEAL_HISTORY"
+          "&columns=TRADE_DATE,NET_DEAL_AMT,BUY_AMT,SELL_AMT&source=WEB&sortColumns=TRADE_DATE&sortTypes=-1"
+          "&pageSize=500&pageNumber={page}&filter=(MUTUAL_TYPE%3D%22{kind}%22)")
+
+
+def parse_em(doc):
+    res = doc.get("result") or {}
+    out = {}
+    for r in res.get("data") or []:
+        v = r.get("NET_DEAL_AMT")
+        out[r["TRADE_DATE"][:10]] = None if v is None else float(v)      # a null is a gap, not a closure
+    return out, int(res.get("pages") or 0)
+
+
+def hk_southbound(since):
+    """Mainland investors' net buying of Hong Kong stocks via Stock Connect (Shanghai + Shenzhen southbound), HKD mn
+    by trade date, from Eastmoney's mirror of HKEX daily statistics (matches HKEX data_tab_daily buy/sell turnover).
+    HKEX's own daily files only go back ~6 months."""
+    legs = {}
+    for kind, leg in (("002", "sse"), ("004", "szse")):
+        page, pages, rows = 1, 1, {}
+        while page <= pages:
+            got, pages = parse_em(get(EM_URL.format(page=page, kind=kind), timeout=60).json())
+            rows.update(got)
+            if not got or min(got) < since:
+                break
+            page += 1
+            time.sleep(0.5)
+        legs[leg] = rows
+    out = {}
+    # A date with a record in either leg was a trading day; if a leg is absent or null the day is kept with None
+    # (a missing session, so windows over it are withheld), never treated as a closure (Codex P1).
+    for d in sorted(set(legs["sse"]) | set(legs["szse"])):
+        if d < since:
+            continue
+        a, b = legs["sse"].get(d), legs["szse"].get(d)
+        out[d] = dict(south=None if a is None or b is None else round(a + b, 2), sse=a, szse=b)
+    if not out:
+        raise RuntimeError("no Eastmoney southbound rows")
+    return out
+
+
+# ---------------------------------------------------------------- Vietnam: foreign net on HOSE (VNDirect)
+def vn_foreign(since):
+    """Foreign investors' net buying on HOSE (VNINDEX), VND, by trade date, from VNDirect's market data API (matches
+    the CafeF daily foreign trading report)."""
+    url = ("https://api-finfo.vndirect.com.vn/v4/foreigns?q=code:VNINDEX~tradingDate:gte:" + since +
+           "&sort=tradingDate:desc&size=5000")
+    out = {}
+    for r in get(url, timeout=60).json().get("data") or []:
+        v = r.get("netVal")
+        out[r["tradingDate"][:10]] = dict(foreign=None if v is None else float(v), buy=r.get("buyVal"), sell=r.get("sellVal"))
+    if not out:
+        raise RuntimeError("no VNDirect foreign rows")
+    return out
+
+
+# ---------------------------------------------------------------- Philippines: PSE weekly report (daily net foreign)
+PSE_URL = "https://documents.pse.com.ph/wp-content/uploads/sites/15/{y}/{m:02d}/page01_PSEWeeklyReport{wy}_wk{wk:02d}.pdf"
+_PSE_ROW = re.compile(r"^(\d{2})-([A-Z][a-z]{2})(?:-(\d{2}))?\b(.*)$")
+_MON = {m: i for i, m in enumerate(("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"), 1)}
+
+
+def parse_pse(text, wy, wk):
+    """Daily rows of the PSEi table on page 1 of the PSE weekly report: {date: {"foreign": net foreign buying, PHP
+    thousand}} and the days marked "Trading Holiday" (a date line with no numbers). The first table on the page is the
+    PSEi + Daily Foreign Transactions block; its numeric tokens are open, high, low, close, change, % change, net
+    foreign, total foreign, foreign activity % (pypdf drops the buying and selling columns)."""
+    rows, closed = {}, set()
+    for line in text.splitlines():
+        m = _PSE_ROW.match(line.strip())
+        if not m:
+            continue
+        dd, mon, yy, rest = m.groups()
+        month = _MON.get(mon)
+        if not month:
+            continue
+        y = 2000 + int(yy) if yy else wy - (month == 12 and wk <= 2) + (month == 1 and wk >= 52)
+        day = dt.date(y, month, int(dd))
+        if day.isocalendar()[:2] != (wy, wk) or day.weekday() > 4:
+            continue                                   # dates elsewhere on the page (other tables, as-of notes)
+        d = day.isoformat()
+        if d in rows or d in closed:
+            continue                                   # later tables on the page repeat the dates
+        toks = [t for t in rest.split() if re.fullmatch(r"\(?-?[\d,]+(?:\.\d+)?\)?", t)]
+        if not toks:
+            closed.add(d)
+        elif len(toks) >= 8:
+            rows[d] = dict(foreign=num(toks[6]), total=num(toks[7]))
+    return rows, closed
+
+
+def pse_week(wy, wk):
+    """One ISO week's PSE weekly report, or None if it is not posted. It is filed under the month of that week's
+    Friday (published that Friday ~16:00-18:30 SGT); the next and previous month folders are tried too."""
+    import pypdf                                    # only this source needs it
+    fri = dt.date.fromisocalendar(wy, wk, 5)
+    tries = [fri, fri + dt.timedelta(days=10), fri - dt.timedelta(days=10)]
+    for t in tries:
+        r = requests.get(PSE_URL.format(y=t.year, m=t.month, wy=wy, wk=wk), headers=UA, timeout=60)
+        if r.status_code == 404 or not r.content.startswith(b"%PDF"):
+            continue
+        r.raise_for_status()
+        text = pypdf.PdfReader(io.BytesIO(r.content)).pages[0].extract_text()
+        return parse_pse(text, wy, wk)
+    return None
+
+
 # ---------------------------------------------------------------- FX: completed 17:00 New York closes
 NY = ZoneInfo("America/New_York")
 
@@ -202,8 +366,8 @@ def _chart(sym, query, timeout=60):
 
 def completed_fx(daily, hourly, now):
     """Completed 17:00 New York closes keyed by ISO New York date (AGENTS.md: FX closes at 17:00 NY; a live quote must
-    never stand in for a close). From the hourly bars: the close of the bar that starts 16:00 NY, once that bar has
-    finished. Older days (before the hourly history, ~730 days) use the same proxy as Drivers: the next calendar
+    never stand in for a close). From the hourly bars: the close of the bar that starts 16:00 NY (or the last earlier
+    bar of that day when 16:00 has no trade), once that day's 17:00 close has passed. Older days (before the hourly history, ~730 days) use the same proxy as Drivers: the next calendar
     day's daily open, weekdays only, so a Monday open never stands in for Friday. Unfinished sessions are never
     included."""
     out = {}
@@ -215,18 +379,20 @@ def completed_fx(daily, hourly, now):
         if o and d not in opens:
             opens[d] = float(o)
     hq = (hourly.get("indicators", {}).get("quote") or [{}])[0]
-    native = {}
+    # Thin pairs (VND) often have no 16:00 bar: then the last finished bar of that New York day before 17:00 is the
+    # close (the last traded rate at the close), never a bar from after 17:00 or an unfinished one.
+    native, at = {}, {}
     for t, c in zip(hourly.get("timestamp") or [], hq.get("close") or []):
         start = dt.datetime.fromtimestamp(t, dt.timezone.utc).astimezone(NY)
-        if (start.hour, start.minute) == (16, 0) and start + dt.timedelta(hours=1) <= now and c:
-            native[start.date()] = float(c)
+        if start.hour <= 16 and start + dt.timedelta(hours=1) <= now and c and start >= at.get(start.date(), start):
+            native[start.date()], at[start.date()] = float(c), start
     cut = min(native) if native else None
     for d, o in opens.items():
         prev = d - dt.timedelta(days=1)
         if prev.weekday() < 5 and (cut is None or prev < cut) and (prev + dt.timedelta(days=1)) <= now.astimezone(NY).date():
             out[prev.isoformat()] = o
     for d, c in native.items():
-        if d.weekday() < 5:
+        if d.weekday() < 5 and dt.datetime(d.year, d.month, d.day, 17, tzinfo=NY) <= now:   # that day has closed
             out[d.isoformat()] = c
     return dict(sorted(out.items()))
 

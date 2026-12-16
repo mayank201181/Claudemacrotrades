@@ -138,3 +138,148 @@ def test_missing_session_withholds_windows():
     assert st["sum_short"] is None and st["streak"] == 2 and st["n_obs"] == 7
     rows, miss = B.align(spec, [(d, 1.0) for d in days], {"2026-12-14"})  # a known closed day is not a hole
     assert miss == 0 and B.stats(spec, rows, {}, None)["sum_short"] == 5.0
+
+
+def test_hk_vn_parsers_and_usd():
+    from asiaflows import build as B, sources as S
+    rows, pages = S.parse_em({"result": {"pages": 3, "data": [
+        {"TRADE_DATE": "2026-12-15 00:00:00", "NET_DEAL_AMT": 7313.23}, {"TRADE_DATE": "2026-12-14 00:00:00", "NET_DEAL_AMT": None}]}})
+    assert rows == {"2026-12-15": 7313.23, "2026-12-14": None} and pages == 3
+    fx = {"HKD": {"2026-12-15": 7.8}, "VND": {"2026-12-15": 25000.0}}
+    hk = next(s for s in B.SERIES if s["id"] == "hk_southbound")
+    vn = next(s for s in B.SERIES if s["id"] == "vn_foreign")
+    assert B.to_usd(hk, {"hk": {"2026-12-15": {"south": 7800.0}}}, fx) == [("2026-12-15", 1000.0)]
+    assert B.to_usd(vn, {"vn": {"2026-12-15": {"foreign": -2.5e12}}}, fx) == [("2026-12-15", -100.0)]
+    assert B.is_session("hk", __import__("datetime").date(2026, 10, 1), set()) is False   # China National Day
+
+
+def test_naver_trend_codes():
+    """KRX investor codes: foreigners 9000+9001, individuals 8000, institutions 1000-7000, 7100 left out."""
+    from asiaflows.sources import parse_naver_trend
+    row = {"bizdate": "20261215", "netAmounts": [
+        {"investorGubun": c, "diffValue": str(int(v * 1e8))} for c, v in
+        (("9000", -28246), ("9001", 213), ("8000", 16974), ("7100", 8133), ("1000", 8412), ("2000", -349),
+         ("3000", -4037), ("3100", -2654), ("4000", 5), ("5000", 176), ("6000", 1372), ("7000", 0))]}
+    got = parse_naver_trend({"content": [row]})["2026-12-15"]
+    assert got == {"foreign": -28033.0, "personal": 16974.0, "institutional": 2925.0}
+
+
+def test_bulk_null_is_gap_not_closure(monkeypatch):
+    """Codex P1 16 Dec: a listed day with a null leg is a missing session; only an unlisted weekday is a closure."""
+    import datetime as dt
+    from asiaflows import build as B
+
+    rows = {"2026-12-10": dict(south=1.0), "2026-12-11": dict(south=1.0), "2026-12-14": dict(south=None),
+            "2026-12-15": dict(south=1.0), "2026-12-16": dict(south=1.0)}               # 9 Dec not listed
+    monkeypatch.setattr(B, "BULK", {"hk": lambda since: rows})
+    monkeypatch.setattr(B, "BULK_START", "2026-12-09")
+    monkeypatch.setattr(B, "FX_SYM", {})
+    for f in ("nsdl_fill", "ph_fill"):
+        monkeypatch.setattr(B, f, lambda *a: None)
+    monkeypatch.setattr(B.S, "mof_weekly", lambda: {})
+    monkeypatch.setattr(B, "per_day", lambda *a: 0)
+    raw, closed, *_ = B.fetch_all({}, dt.date(2026, 12, 16))
+    assert closed["hk"] == ["2026-12-09"]
+    spec = next(s for s in B.SERIES if s["id"] == "hk_southbound")
+    fx = {"HKD": {d: 7.8 for d in rows}}
+    al, miss = B.align(spec, B.to_usd(spec, raw, fx), set(closed["hk"]))
+    assert miss == 1 and B.stats(spec, al, fx, None)["sum_short"] is None
+
+
+def test_thin_fx_uses_last_bar_before_close_only_after_close():
+    import datetime as dt
+    from asiaflows.sources import completed_fx, NY
+
+    def ts(d, h):
+        return int(dt.datetime(2026, 12, d, h, tzinfo=NY).timestamp())
+
+    daily = {"meta": {}, "timestamp": [], "indicators": {"quote": [{"open": []}]}}
+    hourly = {"timestamp": [ts(15, 11), ts(15, 18), ts(16, 9)], "indicators": {"quote": [{"close": [25000.0, 25100.0, 25200.0]}]}}
+    fx = completed_fx(daily, hourly, dt.datetime(2026, 12, 16, 12, 0, tzinfo=NY))
+    assert fx == {"2026-12-15": 25000.0}           # 11:00 bar (no 16:00 trade); 18:00 bar ignored; 16 Dec not closed
+
+
+def test_nxt_null_day_is_kept_as_gap(monkeypatch):
+    """Codex P1 16 Dec: an all-zero NXT day must not abort the Korean refresh; the combined day becomes a gap."""
+    from asiaflows import sources as S
+
+    def page(venue, n):
+        if n:
+            return {"content": []}
+        amt = [] if venue == "NXT" else [{"investorGubun": "9000", "diffValue": "100000000"}]
+        return {"content": [{"bizdate": "20261215", "netAmounts": amt}]}
+
+    class R:
+        def __init__(self, j):
+            self.j = j
+
+        def json(self):
+            return self.j
+
+    monkeypatch.setattr(S, "get", lambda url, timeout=0: R(page("NXT" if "NXT" in url else "KRX", "startIdx=0" not in url)))
+    monkeypatch.setattr(S.time, "sleep", lambda s: None)
+    got = S.naver_bulk("KOSPI", "2026-01-01")["2026-12-15"]
+    assert got["foreign"] is None and got["foreign_nxt"] is None
+
+
+def test_pse_weekly_parse_and_freshness():
+    """PSE weekly report page 1 (pypdf text): net foreign is the 7th number; a bare date line is a holiday."""
+    import datetime as dt
+    from asiaflows import build as B
+    from asiaflows.sources import parse_pse
+    text = """Point % Foreign
+07-Dec-26          5,551.39    5,608.30   5,503.87     5,608.30        63.62          1.15                 337,253                      5,079,742           60.73
+08-Dec-26
+09-Dec-26          5,622.50    5,662.43   5,528.52     5,662.43        54.13          0.97                (109,111)                    12,665,969           69.07
+07-Dec-26 436,397,545 4,181,993,485 77,668
+12-Dec-26"""
+    rows, closed = parse_pse(text, 2026, 50)
+    assert rows == {"2026-12-07": {"foreign": 337253.0, "total": 5079742.0},
+                    "2026-12-09": {"foreign": -109111.0, "total": 12665969.0}}
+    assert closed == {"2026-12-08"}
+    fx = {"PHP": {"2026-12-07": 50.0}}
+    assert B.to_usd(next(s for s in B.SERIES if s["id"] == "ph_foreign"), {"ph": rows}, fx)[0] == ("2026-12-07", 6.75)
+    wed = dt.datetime(2026, 12, 16, 12, 0, tzinfo=B.SGT)
+    assert B.expected_asof("ph", wed, set()) == dt.date(2026, 12, 11)          # last Friday's posting
+    fri = dt.datetime(2026, 12, 18, 20, 0, tzinfo=B.SGT)
+    assert B.expected_asof("ph", fri, set()) == dt.date(2026, 12, 18)
+
+
+def test_naver_null_investor_and_missing_nxt(monkeypatch):
+    """Codex P1 16 Dec: a null investor amount is a gap, not a zero; a post-launch day without NXT is a gap; an
+    empty NXT feed fails the source."""
+    from asiaflows import sources as S
+    row = {"bizdate": "20261215", "netAmounts": [{"investorGubun": "9000", "diffValue": None},
+                                                  {"investorGubun": "9001", "diffValue": "0"},
+                                                  {"investorGubun": "8000", "diffValue": "500000000"}]}
+    got = S.parse_naver_trend({"content": [row]})["2026-12-15"]
+    assert got["foreign"] is None and got["personal"] == 5.0 and got["institutional"] is None
+
+    full = [{"investorGubun": c, "diffValue": "100000000"} for c in ("9000", "9001", "8000") + S.INST_CODES]
+    krx = {"content": [{"bizdate": "20261215", "netAmounts": full}, {"bizdate": "20250102", "netAmounts": full}]}
+
+    class R:
+        def __init__(self, j):
+            self.j = j
+
+        def json(self):
+            return self.j
+
+    def fake(nxt_rows):
+        def get(url, timeout=0):
+            if "startIdx=0" not in url:
+                return R({"content": []})
+            return R(krx if "KRX" in url else {"content": nxt_rows})
+        return get
+
+    monkeypatch.setattr(S.time, "sleep", lambda s: None)
+    monkeypatch.setattr(S, "get", fake([{"bizdate": "20261214", "netAmounts": full}]))
+    out = S.naver_bulk("KOSPI", "2025-01-01")
+    assert out["2026-12-15"]["foreign"] is None                  # NXT row missing after launch
+    assert out["2025-01-02"]["foreign"] == 2.0                   # before NXT: KRX is the whole market
+    monkeypatch.setattr(S, "get", fake([]))
+    try:
+        S.naver_bulk("KOSPI", "2025-01-01")
+        raise AssertionError("empty NXT feed must fail")
+    except RuntimeError:
+        pass
