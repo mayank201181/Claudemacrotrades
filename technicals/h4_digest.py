@@ -26,8 +26,9 @@ def h4_line(aid, r):
     c, t = r.get("confluence") or {}, r.get("trend") or {}
     trend = (f"{SIGN.get(t.get('p'))}/{SIGN.get(t.get('s'))}{t.get('s_bars', '.')}"
              f"{'!' if t.get('flipped') else ''}{'^' if t.get('turned') else ''}") if t else "."
+    end = str(r.get("last_bar_end_utc") or "")[:16].replace("T", " ")
     return (f"{aid} {_n(c.get('strength'))} {c.get('bull_raw', '.')}/{c.get('bear_raw', '.')} "
-            f"{c.get('fresh_s1', '.')}/{c.get('fresh_s5', '.')} {trend}")
+            f"{c.get('fresh_s1', '.')}/{c.get('fresh_s5', '.')} {trend}" + (f" {end}" if end else ""))
 
 
 def stats_line(r):
@@ -56,12 +57,15 @@ def render(h4, labels):
                  key=lambda a: -abs((rows[a].get("confluence") or {}).get("strength") or 0))
     out = [f"4H + TREND STATS built {built} UTC | descriptive context, not tested as a signal",
            "A 4-HOUR FRAME (New York 17:00 grid, completed bars; same 23 studies as daily). Columns: asset strength(-100..+100,"
-           " bull-bear share of study states) bull/bear votes fresh flips last bar/last 5 bars "
-           "TL1 on 4h bars primary/short+bars (! short flipped on the last bar, ^ momentum turned). Sorted by |strength|."]
+           " bull-bear share of study states) bull/bear votes flagged studies last bar/last 5 bars (includes neutral flags) "
+           "TL1 on 4h bars primary/short+bars (! short flipped on the last bar, ^ momentum turned) bar end UTC. "
+           "XAUUSD/XAGUSD use the same COMEX futures as GOLD_FUT/SILVER_FUT. Sorted by |strength|."]
     out += [h4_line(a, rows[a]) for a in cur]
     stale = sorted(a for a, r in rows.items() if not r.get("current"))
     if stale:
         out.append("4H not current: " + ", ".join(stale))
+    if h4.get("errors"):
+        out.append("4H unavailable: " + ", ".join(sorted(h4["errors"])))
     lrows = sorted((r for r in (labels.get("rows") or []) if r.get("stats")),
                    key=lambda r: -(r["stats"].get("attention") or 0))
     lb = str(labels.get("generated_utc") or "")[:16].replace("T", " ") or "unknown"
@@ -102,7 +106,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     h4 = json.loads(Path(a.h4).read_text())
     try:
-        with urllib.request.urlopen(urllib.request.Request(LABELS, headers={"User-Agent": "Mozilla/5.0"}), timeout=40) as r:
+        with urllib.request.urlopen(urllib.request.Request(LABELS, headers={"User-Agent": "MacroDesk/Technicals-4H"}), timeout=40) as r:
             labels = json.loads(r.read())
     except Exception as e:  # noqa: BLE001  the 4H block must still publish
         labels = {"rows": [], "run_date": f"unavailable ({type(e).__name__})"}

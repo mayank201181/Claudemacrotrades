@@ -40,13 +40,13 @@ def _quantile(values, q):
 
 
 def _dev(h, rates):
-    if h["ma20"] in (None, 0):
+    if h["ma20"] is None or (not rates and h["ma20"] == 0):
         return None
     return (h["level"] - h["ma20"]) * rates if rates else (h["level"] / h["ma20"] - 1) * 100
 
 
 def _gap(h, rates):
-    if h["ma35"] in (None, 0):
+    if h["ma35"] is None or (not rates and h["ma35"] == 0):
         return None
     return (h["ma5"] - h["ma35"]) * rates if rates else (h["ma5"] / h["ma35"] - 1) * 100
 
@@ -68,6 +68,9 @@ def episodes(hist, rates):
             i += 1
         if i >= n:
             outcome, end = "pending", None
+        elif not hist[i]["primary"]:
+            # An exact tie ends the episode without either directional outcome.
+            outcome, end = "flat", i
         elif hist[i]["primary"] != p:
             outcome, end = "flipped", i
         else:
@@ -96,6 +99,8 @@ def stats(hist, cls, changes=()):
     unit = "bp" if rates else "%"
     last = hist[-1]
     p, s = last["primary"], last["short"]
+    if not p or not s:
+        return None  # No directional comparison for a flat or warming-up primary.
     since = hist[0]["date"].isoformat()
     devs = [d for d in (_dev(h, rates) for h in hist) if d is not None]
     res = dict(unit=unit, since=since, n_bars=len(hist))
@@ -106,7 +111,7 @@ def stats(hist, cls, changes=()):
             return None
         depth = -cur * p
         eps = [e for e in episodes(hist, rates)[:-1] if any(d is not None and d >= depth for d in e["depths"])]
-        done = [e for e in eps if e["outcome"] != "pending"]
+        done = [e for e in eps if e["outcome"] in ("realigned", "flipped")]
         realigned = [e for e in done if e["outcome"] == "realigned"]
         against = [-d * p for d in devs]  # history of depth in this primary direction's sense
         rank = _pct_rank(devs, cur)

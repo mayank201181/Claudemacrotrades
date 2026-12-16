@@ -618,12 +618,6 @@ button.link { background: none; border: 0; padding: 0; color: var(--accent, #256
   #tlBox table.tl-grid td,#tlBox table.tl-grid th { padding:5px 3px; font-size:12px; white-space:normal; overflow-wrap:anywhere; }
   #tlBox .tl-name { overflow-wrap:anywhere; }
   #tlBox .dr-clock { font-size:12px; letter-spacing:-.02em; }
-  #tlBox table.tl-grid { table-layout:fixed; }
-  #tlBox table.tl-grid :is(td,th):first-child { width:25%; }
-  #tlBox table.tl-grid :is(td,th):nth-child(2) { width:13%; }
-  #tlBox table.tl-grid :is(td,th):nth-child(3) { width:12%; }
-  #tlBox table.tl-grid :is(td,th):nth-child(4) { width:18%; }
-  #tlBox table.tl-grid :is(td,th):last-child { width:9%; }
   .dr-stored .tablewrap .grid,.dr-stored .tablewrap .grid tbody,.dr-stored .tablewrap .grid tr { display:block; }
   .dr-stored .tablewrap .grid thead { display:none; }
   .dr-stored .tablewrap .grid tr { padding:6px 10px; border-bottom:1px solid var(--line); }
@@ -646,6 +640,34 @@ button.link { background: none; border: 0; padding: 0; color: var(--accent, #256
 .ti-sbar { display:inline-block; position:relative; width:3.5rem; height:.4rem; background:var(--line); border-radius:2px; vertical-align:middle; margin-left:.3rem; }
 .ti-sbar i { position:absolute; top:0; bottom:0; border-radius:2px; background:currentColor; }
 .ti-fresh { text-align:center !important; opacity:.45; } .ti-fresh.ti-on { opacity:1; background:rgba(255,193,7,.18); }
+/* Keep each market and its dates together when H4 and statistics are present. */
+@media(max-width:640px) {
+  #tlBox .tl-grid,.ti table.ti-overview,
+  #tlBox .tl-grid :is(thead,tbody),.ti .ti-overview :is(thead,tbody) { display:block; min-width:0; }
+  #tlBox .tl-grid thead tr,.ti .ti-overview thead tr { display:flex; flex-wrap:wrap; gap:4px; padding:6px; }
+  #tlBox table.tl-grid thead th,.ti .ti-overview thead th { position:static; border:none; padding:0; }
+  #tlBox table.tl-grid thead th:not([data-k]) { display:none; }
+  #tlBox table.tl-grid thead th[data-k],.ti .ti-overview .ti-sort {
+    display:inline-flex; align-items:center; padding:5px 8px; border:1px solid var(--line);
+    border-radius:8px; font:600 12px var(--sans); min-height:32px; box-sizing:border-box;
+  }
+  #tlBox .tl-grid tbody tr,.ti .ti-overview tbody tr {
+    display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); padding:5px;
+    border-top:1px solid var(--line); align-items:start;
+  }
+  #tlBox table.tl-grid tbody td,.ti .ti-overview tbody :is(th,td) {
+    min-width:0; padding:4px; border:none; text-align:left; white-space:normal;
+    overflow-wrap:anywhere; font-size:13px; line-height:1.35;
+  }
+  #tlBox .tl-grid [data-field]::before,.ti .ti-overview [data-field]::before {
+    display:block; content:attr(data-field); color:var(--muted); font:12px var(--sans); margin-bottom:2px;
+  }
+  #tlBox .tl-grid tbody :is(td:first-child,.tl-tag,.tl-hourly),.ti .ti-overview tbody th { grid-column:span 2; }
+  #tlBox .tl-grid tbody td.tl-stats { grid-column:1 / -1; order:1; }
+  .ti .ti-overview tbody td:last-child { grid-column:4; grid-row:1; }
+  .ti .ti-overview .ti-sbar { display:block; margin:4px 0; }
+  .ti .ti-overview .ti-fresh { opacity:1; }
+}
 /* Hybrid Evolving: Rankings table + Attention Scanner (15 Dec 2026) */
 .hy .hy-seg { display: inline-flex; gap: .18rem; padding: .2rem; margin: .5rem .4rem .3rem 0; background: var(--panel-2); border-radius: 8px; flex-wrap: wrap; }
 .hy .hy-seg button { border: 0; background: transparent; color: var(--muted); padding: .45rem .8rem; font-size: .88rem; border-radius: 6px; min-height: 38px; }
