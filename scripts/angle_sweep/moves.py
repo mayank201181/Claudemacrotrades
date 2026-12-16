@@ -106,7 +106,27 @@ def daily(sym):
         today = dt.datetime.fromtimestamp(now, tz).date().isoformat()
         if out[-1][0] == today:
             out.pop()
-    return out
+    expected = expected_session(reg, tz, now)
+    # Yahoo's 6-month daily series can lag a session (null close on the newest bar); the quote block then still
+    # carries that session's final price, which closes the gap. Anything older stays stale for the caller.
+    meta = res["meta"]
+    mt, mp = meta.get("regularMarketTime"), meta.get("regularMarketPrice")
+    in_session = reg.get("start", 0) <= now < reg.get("end", 0)
+    if out and mt and mp and not in_session and out[-1][0] < expected:
+        if dt.datetime.fromtimestamp(mt, tz).date().isoformat() == expected:
+            out.append((expected, float(mp)))
+    return out, expected
+
+
+def expected_session(reg, tz, now):
+    """Latest completed weekday session for this exchange: today once its regular session has ended, else the
+    previous weekday. Exchange holidays make a row look stale; it is then left out and named, never ranked."""
+    d = dt.datetime.fromtimestamp(now, tz).date()
+    if not (reg.get("end") and now >= reg["end"] and d.weekday() < 5):
+        d -= dt.timedelta(days=1)
+        while d.weekday() >= 5:
+            d -= dt.timedelta(days=1)
+    return d.isoformat()
 
 
 def sd(xs):
@@ -143,10 +163,13 @@ def rank(a):
 
     def work(r):
         try:
-            bars = daily(r["sym"])
+            bars, expected = daily(r["sym"])
             if r["chg"] is None:  # angle ticker: last completed bar vs the one before
                 if len(bars) < 2:
                     raise ValueError("no bars")
+                if bars[-1][0] < expected:  # Yahoo is missing the latest session: never rank an old move
+                    r["citable"] = False
+                    r["stale"] = f"last bar {bars[-1][0]}, expected {expected}"
                 r["chg"] = (bars[-1][1] / bars[-2][1] - 1) * 100
                 r["session"] = bars[-1][0]
                 r["close"] = bars[-1][1]
@@ -172,7 +195,7 @@ def rank(a):
     out = {"built": dt.datetime.now(SGT).isoformat(timespec="minutes"), "closes_built": built, "z_big": Z_BIG,
            "window": WINDOW, "big": big, "n_rows": len(rows), "n_ranked": len(ok),
            "errors": [f"{r['label']} ({r['sym']}): {r['err']}" for r in rows if r.get("err")],
-           "not_citable": [r["label"] for r in rows if not r["citable"]]}
+           "not_citable": [r["label"] + (f" (STALE: {r['stale']})" if r.get("stale") else "") for r in rows if not r["citable"]]}
     json.dump(out, open(a.out, "w"), indent=1)
     print(coverage_sql(big))
     return 0
@@ -235,7 +258,7 @@ def report(a):
     if m["errors"]:
         lines.append("Fetch errors: " + "; ".join(m["errors"]))
     if m["not_citable"]:
-        lines.append("Left out (not citable in closes_latest): " + ", ".join(m["not_citable"]))
+        lines.append("Left out (not citable in closes_latest, or angle ticker STALE): " + ", ".join(m["not_citable"]))
     print("\n".join(lines))
     return 0
 
