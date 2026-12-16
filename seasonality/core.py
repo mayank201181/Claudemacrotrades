@@ -12,6 +12,8 @@ from datetime import date, timedelta
 
 import numpy as np
 
+from scripts.freshness import is_session
+
 HORIZONS = (3, 5, 10, 20)
 OFFSETS = 11            # entries today and on the next 10 weekdays
 YEARS = 20              # per-year detail kept for the scanners (lookbacks 3/5/10/20)
@@ -123,9 +125,28 @@ def per_year(s: Series, entries, years=YEARS):
     return out
 
 
+def _complete_through(s: Series, asof: date, slack: int):
+    """Stop at the first missing market session, within the existing lookup tolerance."""
+    stop = int(np.searchsorted(s.d, np.datetime64(asof), side="right"))
+    if stop == 0:
+        return date.min
+    last = s.d[stop - 1].astype(object)
+    cal = s.meta.get("calendar")
+    # A trade-driven tape has no guaranteed daily print. Keep its last-print convention.
+    limit = last + timedelta(days=slack)
+    end = min(asof, limit) if s.meta.get("cadence") == "print" else last
+    while end < limit:
+        day = end + timedelta(days=1)
+        open_day = is_session(cal, day) if cal else day.weekday() < 5
+        if open_day:
+            break
+        end = day
+    return end
+
+
 def calendar_years(s: Series, asof: date, years=YEARS):
     """Completed calendar-month and ISO-week moves, per year (newest year first)."""
-    last = s.d[-1].astype(object)
+    through = _complete_through(s, asof, 4)
     months, weeks = {}, {}
     y0 = asof.year
     for y in range(y0, y0 - years - 1, -1):
@@ -133,11 +154,10 @@ def calendar_years(s: Series, asof: date, years=YEARS):
         for m in range(1, 13):
             end = (date(y + (m == 12), m % 12 + 1, 1) - timedelta(days=1))
             start = date(y, m, 1) - timedelta(days=1)
-            last_wd = end - timedelta(days=max(0, end.weekday() - 4))
-            if last_wd > asof or end > last + timedelta(days=4):
+            if end > through:
                 mrow.append(None)
                 continue
-            i, j = s.at_or_before(start, 10), s.at_or_before(end, 10)
+            i, j = s.at_or_before(start, 10), s.at_or_before(min(end, asof), 10)
             mrow.append(None if i is None or j is None or j <= i else s.q(s.move(i, j)))
         months[y] = mrow
         wrow = []
@@ -148,10 +168,10 @@ def calendar_years(s: Series, asof: date, years=YEARS):
                 continue
             sunday = date.fromisocalendar(y, w, 7)
             prev = sunday - timedelta(days=7)
-            if sunday - timedelta(days=2) > asof or sunday > last + timedelta(days=4):
+            if sunday > through:
                 wrow.append(None)
                 continue
-            i, j = s.at_or_before(prev, 4), s.at_or_before(sunday, 4)
+            i, j = s.at_or_before(prev, 4), s.at_or_before(min(sunday, asof), 4)
             wrow.append(None if i is None or j is None or j <= i else s.q(s.move(i, j)))
         weeks[y] = wrow
     return months, weeks
@@ -159,6 +179,7 @@ def calendar_years(s: Series, asof: date, years=YEARS):
 
 def year_paths(s: Series, asof: date, years=DEEP_YEARS):
     """Cumulative move from the prior year-end close at 52 weekly points, per year (completed points only)."""
+    through = min(asof, _complete_through(s, asof, 6))
     out = {}
     for y in range(asof.year, asof.year - years - 1, -1):
         base = s.at_or_before(date(y - 1, 12, 31), 10)
@@ -167,7 +188,7 @@ def year_paths(s: Series, asof: date, years=DEEP_YEARS):
         row = []
         for k in range(1, 53):
             t = date(y, 1, 1) + timedelta(days=7 * k - 1)
-            if t > asof:
+            if t > through:
                 row.append(None)
                 continue
             j = s.at_or_before(t, 6)

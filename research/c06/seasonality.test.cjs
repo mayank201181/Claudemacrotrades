@@ -95,3 +95,24 @@ test('global FX holiday is not an overdue session at 20:00 NY', t => {
   assert.equal(before, after);
   assert.ok(dueClose(new Date(+at + 25*3600000)) > dueClose(new Date(+at + 25*3600000 - 1)));
 });
+
+test('both scanners show the actual cut for points and pips', async t => {
+  const {el, render, files, meta, until} = fixture(t);
+  const grid = meta.meds[0];
+  for (const unit of ['pts', 'pips']) {
+    const series = {...meta.series[0], id:unit, unit};
+    meta.series.push(series);
+    files['upcoming.json'][unit] = [[[grid * series.scale, grid * series.scale, grid * series.scale]]];
+    files['bt.json'][unit] = files['bt.json'][meta.series[0].id];
+  }
+  render();
+  for (const view of ['briefing', 'upcoming']) {
+    if (view === 'upcoming') el.querySelector('[data-view=upcoming]').click();
+    await until(() => el.querySelector('[data-sid=pips]'));
+    assert.ok(el.querySelector('[data-sid=pts]'));
+    const label = el.querySelector('[data-k=med] button').textContent;
+    assert.ok(label.includes(grid + ' pts/pips'));
+    assert.ok(label.includes(grid + '%'));
+    assert.ok(label.includes(grid * 10 + ' bp'));
+  }
+});

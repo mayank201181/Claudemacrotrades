@@ -11,8 +11,13 @@ failure never fails History (`continue-on-error`).
 
 **Method.** A seasonal window enters at the close on or before the same calendar day in each prior year and exits H
 sessions later in that market's own calendar (H = 3/5/10/20). Lookback nY = the n prior years, all required. Moves in
-% for positive prices, bp for yields and spreads (History's declared rate unit determines the conversion), points for vols, pips
-for forwards. Months and ISO weeks: previous period's last close to this period's last close, completed periods only.
+% for strictly positive prices, bp for yields and spreads (History's declared rate unit determines the conversion),
+points for vols and prices with a nonpositive observation, pips for forwards. The minimum magnitude uses the same
+numeric cutoff in %, points and pips and ten times that number in bp.
+Months and ISO weeks run from the previous period's last close to this period's last close. At the end of a series,
+the calendar and year paths stop before the next unobserved History market session. A scheduled closure can complete
+a period. Trade-driven series still use the latest print, since a session can pass without a trade. Existing
+nearest-prior-close tolerances still apply.
 
 **Honesty columns** (not on the Bloomberg screens): *Luck* = chance a fair coin gives at least this hit rate in
 either direction (3/3 = 25%, 5/5 = 6.25%). The banner gives a sign-only expectation before any size filter.

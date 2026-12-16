@@ -155,7 +155,7 @@
       ${seg('h', meta.horizons.map((h) => [h, h + 'D']), st.h, 'Forward')}
       ${seg('lb', meta.lookbacks.map((l) => [l, l + 'Y']), st.lb, 'Lookback')}
       ${seg('hit', meta.hits.map((h) => [h, h + '%']), st.hit, 'Min hit')}
-      ${seg('med', meta.meds.map((m) => [m, m + '% · ' + m * 10 + 'bp']), st.med, 'Min |median|')}</div>`;
+      ${seg('med', meta.meds.map((m) => [m, m + '% · ' + m * 10 + ' bp · ' + m + ' pts/pips']), st.med, 'Min |median|')}</div>`;
 
   function briefing(el, meta, ups, bt, esc) {
     const hi = hIdx(meta, st.h); const rows = [];
@@ -185,7 +185,7 @@
         <td class="num ${tone(o.x.med)}">${fmt(o.x.med, o.s)}</td><td class="num ${tone(o.x.avg)}">${fmt(o.x.avg, o.s)}</td>
         <td class="num small">${fmt(o.x.max, o.s)} / ${fmt(o.x.min, o.s)}</td><td class="num">${pctTxt(o.luck)}</td><td class="num">${btCell(meta, bt, o.s.id)}</td></tr>`).join('') || `<tr><td colspan="12" class="muted">Nothing passes this filter.</td></tr>`}
       </tbody></table></div>
-      <p class="note">Each year: enter at the close on or before ${esc(meta.asof.slice(5))} and exit ${st.h} sessions later in that market's own calendar; ${st.lb}Y = the ${st.lb} prior years (${+meta.asof.slice(0, 4) - st.lb}-${+meta.asof.slice(0, 4) - 1}), all required. Moves in % for prices, bp for yields and spreads, points for vols, pips for forwards; bp thresholds are ten times the % ones. Agree counts lookbacks with at least 80% of their years. Faded hit cells have partial history.</p>`;
+      <p class="note">Each year, enter at the close on or before ${esc(meta.asof.slice(5))} and exit ${st.h} sessions later in that market's own calendar. ${st.lb}Y requires all ${st.lb} prior years (${+meta.asof.slice(0, 4) - st.lb}-${+meta.asof.slice(0, 4) - 1}). Price moves use % for strictly positive histories and points otherwise. Yields and spreads use bp, vols use points and forwards use pips. Agree counts lookbacks with at least 80% of their years. Faded hit cells have partial history.</p>`;
   }
 
   function addWeekdays(iso, n) { const d = new Date(iso + 'T00:00:00Z'); let k = 0; while (k < n) { d.setUTCDate(d.getUTCDate() + 1); if (d.getUTCDay() % 6) k++; } return d.toISOString().slice(0, 10); }

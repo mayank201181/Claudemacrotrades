@@ -61,3 +61,52 @@ def test_summary_counts_the_eligible_sample_and_dates_the_observations(tmp_path)
     body = (tmp_path / "seasonality_summary.txt").read_text()
     assert "1 of 1 eligible" in body and "before the magnitude filter" in body
     assert str(days[-2]) in body and "older close" in body and "mismatch" in body and "BBB" not in body
+
+
+def test_partial_week_month_and_path_require_the_last_market_session():
+    anchor = date.fromisoformat(str(SEED))
+    month = anchor.replace(day=1) - timedelta(days=1)
+    friday = anchor - timedelta(days=(anchor.weekday() - 4) % 7)
+    week = friday.isocalendar().week - 1
+    path = (friday - friday.replace(month=1, day=1)).days // 7
+    end = friday.replace(month=1, day=1) + timedelta(days=7 * path + 6)
+    first = anchor.replace(month=1, day=1) - timedelta(days=8)
+
+    def through(close):
+        days = np.arange(np.datetime64(first), np.datetime64(close + timedelta(days=1)))
+        days = days[np.is_busday(days)]
+        return core.Series(dict(unit="bp", asset_class="Rates", calendar="AUD"), days, np.arange(days.size))
+
+    def weekly(close, cut=anchor):
+        return core.calendar_years(through(close), cut, years=0)[1][anchor.year]
+
+    assert weekly(friday)[week] is not None
+    assert weekly(friday, friday - timedelta(days=1))[week] is None
+    assert weekly(friday - timedelta(days=2))[week] is None
+    assert weekly(friday - timedelta(days=2))[week - 1] is not None
+    future = core.Series(dict(calendar="AUD"), [friday - timedelta(days=d) for d in (7, 2, -3)], [1, 2, 3])
+    assert core.calendar_years(future, friday, years=0)[1][anchor.year][week] is None
+    future.meta["cadence"] = "print"
+    assert core.calendar_years(future, friday, years=0)[1][anchor.year][week] is not None
+    assert core.calendar_years(future, friday - timedelta(days=1), years=0)[1][anchor.year][week] is None
+    for close, missing in [(month, False), (month - timedelta(days=3), True)]:
+        months = core.calendar_years(through(close), anchor, years=0)[0]
+        assert (months[month.year][month.month - 1] is None) == missing
+    for close, missing in [(end, False), (end - timedelta(days=1), True)]:
+        points = core.year_paths(through(close), anchor, years=0)[anchor.year]
+        assert (points[path] is None) == missing
+
+
+def test_holiday_friday_retains_thursday_but_not_wednesday():
+    from scripts.freshness import is_session
+
+    anchor = date.fromisoformat(str(SEED))
+    friday = next(d for i in range(360) if (d := anchor - timedelta(days=i)).weekday() == 4
+                  and not is_session("AUD", d) and is_session("AUD", d - timedelta(days=1)))
+    prev = friday - timedelta(days=7)
+    iso = friday.isocalendar()
+    for lag in (1, 2):
+        last = friday - timedelta(days=lag)
+        s = core.Series(dict(calendar="AUD"), [prev, last], [1, 2])
+        rows = core.calendar_years(s, friday)[1]
+        assert (rows[iso.year][iso.week - 1] is not None) == (lag == 1)
