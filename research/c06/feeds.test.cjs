@@ -260,3 +260,22 @@ test('the subject edition date wins over a later ISO reference and UTC delivery 
   const digest = parseDigest(message('MACRO TAKEAWAYS [Opus] ' + isoDay(0) + ' | prior ' + dayLabel(isoDay(-1)), ''));
   assert.equal(digest.d, isoDay(0));
 });
+
+test('the weekly sleeve fallback carries its observation date and cannot use undated or future R', async t => {
+  const { sources, $, render } = desk(t, 'trades');
+  const r = 1 / 4;
+  for (const d of [isoDay(-10), undefined, isoDay(1)]) {
+    sources.dash_trades = () => ({ trades: [{ pid: 'X', tclass: 'macro', status: 'open',
+      opened: isoDay(-12), marks: [{ d, r }] }] });
+    await render();
+    const text = $('#tradesBody tr.click').textContent;
+    const totals = $('#analytics').textContent;
+    if (d && d < isoDay(0)) {
+      assert.ok(text.includes('weekly mark ' + d));
+      assert.ok(totals.includes('weekly mark ' + d));
+    } else {
+      assert.ok(!text.includes(r.toFixed(2) + 'R'));
+      assert.ok(!totals.includes(r.toFixed(2) + 'R'));
+    }
+  }
+});

@@ -758,12 +758,20 @@
   }
 
   const isClosed = (t) => /^closed/.test(t.status || '');
+  const hasLiveR = t => Number.isFinite(n(t.live?.r)) && Number.isFinite(Date.parse(t.live.as_of));
+  // A sleeve without an hourly price can use its Sunday book mark. Keep the observation date beside that R.
+  const weeklyMark = t => {
+    if (t.status !== 'open' || t.asofOpen || t.tclass !== 'macro' || hasLiveR(t)) return null;
+    const m = t.marks?.at(-1), d = d10(m?.d), ms = Date.parse(d);
+    return Number.isFinite(ms) && new Date(ms).toISOString().slice(0, 10) === d && d <= sgtToday()
+      && Number.isFinite(n(m.r)) ? m : null;
+  };
   const curR = (t) => {
     if (isClosed(t)) return n(t.result_r);
     if (t.status !== 'open') return null; // pending, missed, void, vetoed carry no R
-    if (t.live?.r != null && Number.isFinite(Number(t.live.r)) && Number.isFinite(Date.parse(t.live.as_of))) return n(t.live.r);
+    if (hasLiveR(t)) return n(t.live.r);
     // Only a historical view or the weekly sleeve can use a book mark.
-    if (!t.asofOpen && t.tclass !== 'macro') return null;
+    if (!t.asofOpen) return n(weeklyMark(t)?.r);
     return t.marks?.length ? n(t.marks[t.marks.length - 1].r) : null;
   };
 
@@ -883,7 +891,9 @@
     const stale = rows.length - fresh.length;
     const unmarked = rows.filter((t) => curR(t) == null).length;
     const total = unmarked || !fresh.length ? null : fresh.reduce((a, t) => a + curR(t), 0);
-    const note = stale ? ` <b class="ti-lag">(${stale} stale excluded)</b>` : '';
+    const weekly = fresh.map(t => d10(weeklyMark(t)?.d)).filter(Boolean).sort();
+    const note = (stale ? ` <b class="ti-lag">(${stale} stale excluded)</b>` : '')
+      + (weekly.length ? ` · ${weekly.length > 1 ? 'oldest ' : ''}weekly mark ${esc(weekly[0])}` : '');
     return { fresh, unmarked, total, note };
   }
   function convexityStat(trades, asof) {
@@ -1032,7 +1042,7 @@
       : trades;
     const rows = ordered.map((t) => {
       if (isConvex(t)) return convexRow(t);
-      const r = curR(t); const lv = t.live;
+      const r = curR(t); const lv = t.live, weekly = weeklyMark(t);
       const flags = lv && t.status === 'open' ? [lv.stop_closed_h ? '<span class="neg">stop closed (hourly)</span>' : lv.stop_closed ? '<span class="neg">stop closed (daily)</span>' : lv.stop_touched ? '<span class="warn">stop touched intraday</span>' : '', lv.target_touched ? '<span class="pos">target touched</span>' : lv.target_closed ? '<span class="pos">target closed</span>' : ''].filter(Boolean).join(' · ') : '';
       const id = `${t.model}-${t.pid}`; const isOpen = state.open.has(id);
       return `<tr class="click" data-id="${id}">
@@ -1043,7 +1053,7 @@
           <td class="num">${lvl(t.entry)}</td><td class="num">${lvl(t.stop)}</td><td class="num">${lvl(t.target)}</td>
           <td class="num hide-sm">${fmt(t.rr)}</td>
           <td class="num hide-sm">${t.p != null ? `${fmt(t.p, 0)}%` : '—'} / ${fmtR(t.ev)}${thinTag(t)}</td>
-          <td class="num">${t.status === 'open' && lv ? px(lv.price) : isClosed(t) ? 'closed' : t.asofOpen && t.marks?.length ? lvl(t.marks[t.marks.length - 1].mark) : '—'}<div class="muted small">${t.status === 'open' && lv ? ago(lv.as_of) + staleTag(t) : t.asofOpen && t.marks?.length ? 'mark ' + esc(d10(t.marks[t.marks.length - 1].d)) : esc((t.closed || '').slice(0, 10))}</div></td>
+          <td class="num">${weekly ? lvl(weekly.mark) : t.status === 'open' && lv ? px(lv.price) : isClosed(t) ? 'closed' : t.asofOpen && t.marks?.length ? lvl(t.marks[t.marks.length - 1].mark) : '—'}<div class="muted small">${weekly ? 'weekly mark ' + esc(d10(weekly.d)) : t.status === 'open' && lv ? ago(lv.as_of) + staleTag(t) : t.asofOpen && t.marks?.length ? 'mark ' + esc(d10(t.marks[t.marks.length - 1].d)) : esc((t.closed || '').slice(0, 10))}</div></td>
           <td class="num ${cls(r)}">${rCell(t, r)}</td>
         </tr>${isOpen ? `<tr class="detail"><td colspan="11">${tradeDetail(t)}</td></tr>` : ''}`;
     }).join('');
