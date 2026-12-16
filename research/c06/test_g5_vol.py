@@ -1,11 +1,53 @@
 """A valid close does not imply a usable high/low window."""
 import json
+from datetime import datetime, timezone
 
 import numpy as np
 import pandas as pd
 import pytest
 
-from vol import audit, engine, publish, verify
+from vol import audit, engine, publish, sources, verify
+
+
+@pytest.mark.parametrize("symbol", ["FXI", "BRENT_FUT"])
+def test_same_cut_refresh_retries_only_missing_close_and_range(monkeypatch, tmp_path, symbol):
+    dates = pd.bdate_range(end=pd.Timestamp(str(20261216)), periods=2)
+    older, cut = dates.strftime("%Y-%m-%d")
+    now = datetime.fromisoformat(cut).replace(tzinfo=timezone.utc)
+    hybrid, vol = tmp_path/"hybrid", tmp_path/"vol"
+    monkeypatch.setattr(sources, "fx_universe", lambda: set())
+    monkeypatch.setattr(sources, "RATES", set())
+    monkeypatch.setattr(sources, "MARKETS", {symbol: sources.MARKETS[symbol]})
+    monkeypatch.setattr(sources, "METALS", set())
+    sources.write_json(hybrid/"ny17"/"manifest.json", dict(as_of=cut, fx_history="ny17-v1", symbols=[]))
+    first, last = (.5, 1., .5, 1.), (1., 2., 1., 2.)
+    calls = []
+
+    def copper(*args):
+        calls.append("COPPER")
+        row = (older, first[-1]) if calls.count("COPPER")==1 else (cut, last[-1])
+        return ({row[0]: (None, None, None, row[1])},
+                {"provider": "fixture", "fixing":"fixture", "range_source":sources.NO_RANGE})
+
+    def yahoo(*args):
+        calls.append(symbol)
+        row = (None, None, None, last[-1]) if calls.count(symbol)==1 else last
+        return {older: first, cut: row}, {"provider":"Yahoo Finance", "fixing":"fixture", "range_source":"fixture"}
+
+    monkeypatch.setattr(sources.b, "copper", copper)
+    monkeypatch.setattr(sources.b, "yahoo", yahoo)
+
+    def refresh():
+        return {r["symbol"]: r for r in sources.refresh(vol, cut, hybrid, now=now, workers=1)}
+
+    initial = refresh()
+    assert initial[symbol]["status"] == initial["COPPER"]["status"] == "ok"
+    assert initial[symbol]["last_date"] == cut
+    assert initial[symbol]["range_last"] == initial["COPPER"]["last_date"] == older
+    for _ in range(2):
+        complete = refresh()
+        assert complete[symbol]["range_last"] == complete["COPPER"]["last_date"] == cut
+    assert calls.count(symbol) == calls.count("COPPER") == 2
 
 
 @pytest.mark.parametrize("tenths", [0, 1])
