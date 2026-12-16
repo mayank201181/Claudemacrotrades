@@ -261,9 +261,10 @@
     }
     document.querySelectorAll('#mainTabs button').forEach((b) => { b.hidden = b.dataset.tab !== (SCAN ? 'technicals' : SHARE); });
     // The Trades link shows all three books (Gemini added 1 Dec 2026); the other links have no Gemini view.
-    if (SHARE !== 'trades') document.querySelectorAll('#modelSeg button').forEach((b) => { if (b.dataset.model === 'gemini') b.hidden = true; });
+    // The Themes-only code link (?view=th) shows Gemini too (16 Dec 2026): migration 044 serves its editions stripped.
+    if (SHARE !== 'trades' && !TH) document.querySelectorAll('#modelSeg button').forEach((b) => { if (b.dataset.model === 'gemini') b.hidden = true; });
     $('#signout').hidden = true;
-    if (state.model === 'gemini' && SHARE !== 'trades') state.model = 'fable';
+    if (state.model === 'gemini' && SHARE !== 'trades' && !TH) state.model = 'fable';
     if (SHARE === 'themes') {
       try { state.index = await rpc('dash_index'); indexAt = Date.now(); } catch (e) {
         $('#themesBody').innerHTML = '<div class="card empty">This link is not active.</div>'; return;
