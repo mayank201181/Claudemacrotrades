@@ -89,6 +89,25 @@ EXPORTS = ("CHN", "JPN", "KOR", "TWN", "SGP", "HKG", "IND", "IDN", "MYS", "THA",
            "GBR", "FRA", "ITA", "NOR", "USA", "CAN", "BRA", "MEX", "ZAF", "CHL", "WLD")
 IMPORTS = ("CHN", "USA", "IND", "DEU", "JPN", "KOR")
 
+from .sources import china_mot  # noqa: E402
+
+# Weekly MoT reports generally appear on Monday or Tuesday for the Sunday just ended.
+# Allow a second weekend for holiday carry-over. Omitted reports are never interpolated.
+for _field, _label, _unit, _why in (
+    ("teu", "China monitored ports, container throughput", "TEU / week",
+     "Measures container handling rather than tonnes. Transhipment and empty boxes enter the count."),
+    ("parcels", "China express parcel collections", "pieces / week",
+     "Tracks e-commerce dispatches. Promotions change timing and counts do not measure spend.")):
+    SERIES.append(dict(
+        id=f"cn_mot_{_field}", name=_label, country="CHN", group="China", kind="weekly",
+        fetch=lambda field=_field: china_mot.fetch(field), unit=_unit, better="up", max_lag=14,
+        params=dict(pct_start=dt.date(2024, 1, 1), holidays=holidays.ASIA),
+        source="China Ministry of Transport, weekly logistics bulletins", url=china_mot.URL,
+        touches="CNH, AUD, HSI, CGB", why=_why + " Weekly comparisons use the Sunday nearest "
+        "the corresponding Lunar New Year or Golden Week date in holiday windows. "
+        "A missing release removes the affected comparisons. Percentiles use the available rolling archive."))
+
+
 for flow, isos in (("export", EXPORTS), ("import", IMPORTS)):
     for iso in isos:
         lunar = iso in ASIA_LNY

@@ -128,6 +128,41 @@ def _lunar_synthetic(growth):
     return pd.Series(vals)
 
 
+def test_mot_units_and_calendar():
+    from pathlib import Path
+    import pytest
+    from altdata.sources import china_mot as mot
+
+    text = (Path(__file__).parent / "fixtures/china_mot_synthetic.html").read_text(encoding="utf8")
+    d = D(2026, 1, 4)
+    assert list(mot.links(text)) == [d]
+    assert mot.parse(text, d) == {"teu": 5321000, "parcels": 2345000000}
+    assert mot.parse(text.replace("揽收量", "投递量"), d)["parcels"] is None
+    for old, bad in [("万标箱", "万吨"), ("亿件", "万件"), ("29日", "28日")]:
+        with pytest.raises(ValueError):
+            mot.parse(text.replace(old, bad), d)
+    with pytest.raises(ValueError):
+        mot.parse(text, D(2025, 1, 5))
+
+
+def test_mot_missing_weeks_and_lunar_alignment():
+    from altdata import holidays
+
+    end = D(2026, 2, 22)  # five days after LNY. Nearest prior Sunday to Feb 3, 2025 is Feb 2.
+    series = pd.Series(100.0, index=pd.date_range(end=end, periods=170, freq="W-SUN").date)
+    series[D(2025, 2, 2)] = 200.0
+    series.drop(D(2025, 7, 13), inplace=True)  # unrelated gap cannot move the comparison
+    r = core.weekly(series, holidays=holidays.ASIA)["latest"]
+    assert r["wk_yoy"] == -0.5 and r["yoy4"] == -0.2
+    series.drop(D(2025, 2, 2), inplace=True)
+    r = core.weekly(series, holidays=holidays.ASIA)["latest"]
+    assert r["wk_yoy"] is None and r["yoy4"] is None
+    series.drop(D(2026, 2, 15), inplace=True)
+    res = core.weekly(series, holidays=holidays.ASIA)
+    assert res["latest"]["avg4"] is None and res["latest"]["seasonal_rank"] is None
+    assert "4-week rank unavailable" in read(dict(kind="weekly"), res)
+
+
 def test_daily_asia_lny_adjusted_and_alerts():
     from altdata import holidays as h
     from altdata.build import alerts
