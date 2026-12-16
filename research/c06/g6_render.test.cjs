@@ -68,3 +68,38 @@ test('dollar headline, pair correlation, driver move and position each carry the
   assert.ok(cells[0].textContent.includes(date(2)));
   assert.ok(cells[7].textContent.includes(date(1)));
 });
+
+test('a superseded render cannot replace the Drivers cache when its scan arrives last', async () => {
+  const {window:w} = new JSDOM('<main></main>', {runScripts:'outside-only'});
+  w.eval(fs.readFileSync('site/drivers.js','utf8'));
+  const el = w.document.querySelector('main');
+  const render = () => w.MacroDeskDrivers.render(el,{esc:String,active:()=>true,store:()=>null});
+  let resolve, label = 'old release';
+  w.fetch = async url => {
+    if (url.includes('laggards')) return label === 'old release'
+      ? new Promise(done => {resolve = done;}) : {ok:false};
+    const d = {targets:[], dollar:{regime:{tag:label}}};
+    return {ok:true,json:async()=>d};
+  };
+  render();
+  label = 'new release';
+  render();
+  await new Promise(done => setImmediate(done));
+  resolve({ok:false});
+  await new Promise(done => setImmediate(done));
+  render();
+  assert.equal(el.querySelector('.dv-tag').textContent,label);
+});
+
+// Optional real check using public C06 receipts downloaded by snapshot.py.
+if (process.env.C06_CACHE) test('pinned public Drivers and Flows sections render together',async () => {
+  const get = key => JSON.parse(fs.readFileSync(process.env.C06_CACHE+'/'+key+'.json','utf8'));
+  const doc = get('drivers/drivers');
+  const el = await render(get('drivers/laggards'),doc,get('flows/flows'));
+  assert.equal(el.querySelectorAll('[data-k]').length, doc.targets.length);
+  const dxy = doc.targets.find(r => r.key === 'DXY');
+  assert.ok(el.querySelector('.dv-box .row').textContent.includes(dxy.last_date));
+  assert.ok(el.querySelector('.eqf caption').textContent.includes('Week ended'));
+  assert.ok(el.querySelector('.eqf table').textContent.includes('Latest report'));
+  assert.doesNotMatch(el.textContent,/NaN|undefined|Infinity/);
+});

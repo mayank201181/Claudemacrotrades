@@ -203,7 +203,8 @@
         <li>Windows ${d.windows?.short ?? 20} and ${d.windows?.long ?? 60} sessions; every 60d read is compared with the same statistic over the last ${d.windows?.history_years ?? 5} years.</li>
         <li>From 1 June 2026 FX uses completed Yahoo hourly bars ending at 17:00 New York. Earlier history uses the next calendar day’s open as a proxy when available (no Monday open for Friday). Other daily inputs use completed venue sessions. Same-date fits can pair a Tokyo close with a later US move. They measure association across those different cuts.</li>
         <li>Rates: US 2y from the US Treasury par curve (FRED DGS2 for history), EUR 2y from the ECB AAA curve, JPY 2y from Japan's MOF; the spread uses same-date observations. The 1m rate and FX moves use the last 21 joint changes. Contributions link daily beta effects using the target’s prior cumulative return. USDCNY is Yahoo's onshore series (no daily CNH history there).</li>
-        <li>Each market is excluded from its own basket. G10 rates use G10 peers, Asia and EM rates use G10 and Asia, and FX uses the other available USD pairs. Divide each move by its own trailing two-year standard deviation before averaging. Fit β on non-overlapping weeks, bounded at 0 and 3. Multiply β by the basket mean and the market’s own horizon volatility to get the expected move. Divide the residual by its trailing standard deviation for z. Thin DTCC days pool up to three report days. The weak historical catch-up results in docs/laggard_scan.md used the earlier unscaled basket.</li>
+        <li>Each market is excluded from its own basket. G10 rates use G10 peers, Asia and EM rates use G10 and Asia, and FX uses the other available USD pairs. Divide each move by its own trailing two-year standard deviation before averaging. Fit β on non-overlapping weeks, bounded at 0 and 3. Multiply β by the basket mean and the market’s own horizon volatility to get the expected move. Divide the residual by its trailing standard deviation for z.</li>
+        <li>Laggards use 5, 21 and 63 weekdays. Earlier marks can carry for one weekday in FX and two in rates. A carried latest mark cannot flag. Thin DTCC days pool up to three report days. The market table counts observed closes, so gaps can change the period. The weak historical catch-up results in docs/laggard_scan.md used the earlier unscaled basket.</li>
         <li>CFTC: net USD of leveraged funds and asset managers against seven G10 futures, USD bn at weekly spot.</li>
         <li>Rebuilt by a GitHub job after the New York close (about 06:40 SGT) and after the Asia close (about 18:40 SGT). The October 2026 drivers engine snapshot that failed its holdout is retired.</li>
       </ul></details>`;
@@ -224,7 +225,12 @@
       .then((r) => (r.ok ? r.json() : null)).catch(() => null);
     fetch(URL + '?t=' + Math.floor(Date.now() / 300000), { credentials: 'omit', cache: 'no-cache' })
       .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then((d) => lagP.then((l) => { lagCache = l; cache = { d, at: Date.now() }; if (live()) draw(el, d, deps); }))
+      .then((d) => lagP.then((l) => {
+        if (!live()) return;
+        lagCache = l;
+        cache = { d, at: Date.now() };
+        draw(el, d, deps);
+      }))
       .catch((e) => { if (live()) el.innerHTML = `<div class="card empty">Could not load the live drivers: ${esc(e.message || e)}</div>`; });
   }
 
