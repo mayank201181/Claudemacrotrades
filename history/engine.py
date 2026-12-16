@@ -258,7 +258,12 @@ def merge(spec, old, feed, end, full=False, prior_meta=None):
                 or (prior_meta.get("prefix_last") or "") >= end):
             raise ValueError("Missing same-session KOSPI 200 anchor")
         primary[end] = prior[end]
-    if not primary or (prior and max(primary) < max(prior)):
+    held = feed.get("held_session")
+    # A session the publisher is withholding for now (a live futures bar after the reopen, an intraday-voided
+    # Yahoo bar) keeps its stored row; the next clean run revises it inside the ten-session window.
+    before = max((d for d in prior if d < held), default=None) if held and prior else None
+    withheld = bool(held and prior and primary and max(prior) == held and max(primary) == before)
+    if not primary or (prior and max(primary) < max(prior) and not withheld):
         raise ValueError("Primary unavailable or regressed")
     audit = compare(spec, primary, secondary, expected=end)
     if forming:
