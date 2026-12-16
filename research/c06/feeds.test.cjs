@@ -290,3 +290,53 @@ test('the weekly sleeve fallback carries its observation date and cannot use und
     }
   }
 });
+
+test('a rationale ending in a cited ID retains the actual status and cannot borrow another row', () => {
+  for (const [word, expected] of [['PENDING','pending'],['CLOSED','closed-view'],['VOID','void'],['OPEN','open']]) {
+    const [t] = parseGeminiTrades(row('P98', 'WHY: hedge for S83 · ' + word), isoDay(0));
+    assert.equal(t.status, expected);
+    assert.equal(t.thesis, 'hedge for S83');
+    if (expected === 'pending' || expected === 'void') assert.equal(t.filled, null);
+  }
+  for (const [start,end] of [['<p>','</p>'],['<tr><td>','</td></tr>'],['','<br>']]) {
+    const previous = start + 'P98 Long XXX/YYY (0.5R) no levels' + end;
+    for (const title of ['S99 UNKNOWN','<b>S99</b><b>UNKNOWN</b>', '• S99 AAA/BBB']) {
+      assert.deepEqual(parseGeminiTrades(previous + start + title + ' ' + levels() + end), []);
+    }
+  }
+});
+
+test('terminal status words in commentary do not override the explicit decision', () => {
+  for (const field of ['WHY', 'KILL', 'THESIS', 'INVALIDATION']) {
+    for (const word of ['MISSED', 'VOID']) {
+      const [t] = parseGeminiTrades(row('P98', field + ': previous attempt ' + word + ' · OPEN'), isoDay(0));
+      assert.equal(t.status, 'open');
+      assert.equal(t.filled, isoDay(0));
+    }
+  }
+  for (const status of ['MISSED: first-hour fill', 'MISSED - first-hour fill', 'Status: VOID']) {
+    const [t] = parseGeminiTrades(row('P98', status), isoDay(0));
+    assert.equal(t.status, status.startsWith('MISSED') ? 'missed' : 'void');
+    assert.equal(t.filled, null);
+  }
+  const [table] = parseGeminiTrades('<tr><td>P98 Long AAA/BBB</td><td>' + levels() +
+    '</td><td><b>MISSED</b> at first-hour fill</td></tr>', isoDay(0));
+  assert.equal(table.status, 'missed');
+});
+
+test('the whole instrument header controls proxy eligibility, including alternate leg separators', () => {
+  for (const instrument of ['AAA/BBB One-Touch', 'AAA/BBB 1M Risk Reversal', 'AAA/BBB Variance',
+    'AAA/BBB Implied Volatility', 'AAA/BBB | Put Spread', 'AAA/BBB (AAABBB=X) · SHORT CCC/DDD',
+    'Fund (ABC) / Fund (DEF)', 'Fund (ABC) / Fund (DEF) Ratio', 'Fund (ABC) hedged with SHORT Fund (DEF)']) {
+    const [t] = parseGeminiTrades('P98 · Long ' + instrument + ' ' + levels());
+    assert.equal(t.proxy, null, instrument);
+    assert.equal(t.meta.proxy_unmapped, true);
+  }
+  for (const instrument of ['AAA/BBB (0.5R · long-vol)', 'AAA/BBB (short-vol)', 'AAA/BBB (1M NDF)',
+    'AAA/BBB Spot | Size 0.5R · long-vol']) {
+    const [t] = parseGeminiTrades('P98 · Long ' + instrument + ' ' + levels() + ' · WHY: option hedge');
+    assert.equal(t.proxy, 'AAABBB=X', instrument);
+  }
+  const [fund] = parseGeminiTrades('P98 Long Example Fund ETF (ABC) ' + levels() + ' · WHY: pair spread');
+  assert.equal(fund.proxy, 'ABC');
+});
