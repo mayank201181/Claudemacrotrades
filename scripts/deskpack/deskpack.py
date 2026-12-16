@@ -11,15 +11,17 @@ no second writer of anything. Every section prints its own failure line instead 
 Sections: 0 INDEX (data-branch freshness), 1 COUNTRIES (releases due yesterday/today with the latest value and its
 comparison, 10-year extremes, central bank and data calendar for the next 7 days), 2 VOL (IV and IV/RV extremes,
 ranges travelling more or less than usual), 3 HYBRID and CORRELATIONS (freshness only; R55, R58, R59 read them),
-4 TECHNICALS (freshness only; information only by the owner's rule, never cited), T TA SUMMARY (C05 per-asset technical state, what changed today), A ALT DATA (US high-frequency reads + ship-tracked trade for 27 economies and 7 chokepoints, HK arrivals; ALERTS first; comparisons only), R DESK REFERENCE (Astra base rates).
+4 TECHNICALS (freshness only; information only by the owner's rule, never cited), T TA SUMMARY (C05 per-asset technical state, what changed today), A ALT DATA (US high-frequency reads + ship-tracked trade for 27 economies and 7 chokepoints, HK arrivals; ALERTS first; comparisons only), S SEASONALITY (calendar context), R DESK REFERENCE (Astra base rates).
 """
 import datetime as dt
+import hashlib
 import json
 import re
+from statistics import median
 import urllib.request
 
 RAW = "https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/"
-UA = {"User-Agent": "Mozilla/5.0"}
+UA = {"User-Agent": "MacroDesk/DeskPack"}
 # Daily market series are already in the market pack; the Countries section keeps the macro releases.
 MARKET_BLOCKS = {"markets", "fx_detail", "rates_curve", "energy_commodities", "financial_conditions"}
 SLOW = ("annual", "semiannual", "fiscal monitor", "triennial", "budget", "event", "on change", "schedule")
@@ -210,6 +212,52 @@ def alt_data(today):
     return out, n_stale, head[2] if len(head) > 2 else "?"
 
 
+def seasonality(today):
+    """Historical calendar windows only. The morning bundle can precede publication by one session."""
+    meta = get("seasonality-data/meta.json", timeout=15)
+    cut = dt.date.fromisoformat(meta["asof"])
+    target = today - dt.timedelta(days=1)
+    while target.weekday() >= 5 or (target.month, target.day) in {(1, 1), (12, 25)}:
+        target -= dt.timedelta(days=1)
+    entries = meta["entries"]
+    if cut > target or not entries or entries[0] != cut.isoformat():
+        raise ValueError("invalid edition")
+    state = f"history through {cut}"
+    if target.isoformat() not in entries[:2]:
+        return state + f" (STALE, window for {target} withheld)", []
+    idx = entries.index(target.isoformat())
+    if idx:
+        state += " (STALE by one weekday, Upcoming calendar only)"
+    digest = meta.get("sha256", {}).get("upcoming.json")
+    if not digest:
+        return state + " (unverified edition, rows withheld)", []
+    text = get("seasonality-data/upcoming.json", as_json=False, timeout=15)
+    if hashlib.sha256(text.encode()).hexdigest() != digest:
+        raise ValueError("mixed editions")
+    data = json.loads(text)
+    h = meta["horizons"].index(5)
+    hits, eligible = [], 0
+    for row in meta["series"]:
+        ident, unit, scale = row["id"], row["unit"], row["scale"]
+        if (row["last"] != meta["asof"] or row["status"] != "ok" or row.get("stale")
+                or unit not in ("%", "bp", "pts", "pips") or not re.fullmatch(r"[A-Z0-9_.+-]{1,40}", ident)):
+            continue
+        sample = data[ident][idx][h][:10]
+        if len(sample) < 5 or not all(type(x) is int for x in sample[:5]):
+            continue
+        eligible += 1
+        mid = median(sample[:5])
+        if abs(mid) < (4 if unit == "bp" else 0.4) * scale or any(v*mid <= 0 for v in sample[:5]):
+            continue
+        older = [x for x in sample[5:] if type(x) is int]
+        same = f"{sum(v*mid > 0 for v in older)}/{len(older)}" if older else "n/a"
+        hits.append((-len(older), ident, f"- {ident} through {cut} | median {mid/scale:+.2f} {unit} | earlier five same sign {same}"))
+    note = (f"Calendar {target}, next 5 local sessions. {len(hits)}/{eligible} eligible with 5/5 same sign and "
+            f"|median| ≥0.4 units (4 bp for rates). Fair signs imply ~{eligible/16:.1f} before the size filter. "
+            "Up to six by earlier sample depth then ID. Only confirmed inputs current at the stated cut.")
+    return state, [note] + [line for _, _, line in sorted(hits)[:6]]
+
+
 def _ages(txt, now):
     """(hours since the 4H build, hours since the labels build) from the digest's own stamps, None if absent."""
     out = []
@@ -272,6 +320,11 @@ def main():
     except Exception as e:
         index.append(f"alt-data/alt_summary.txt: FAILED ({type(e).__name__})")
     try:
+        seasonal_state, seasonal_rows = seasonality(today)
+    except Exception as e:
+        seasonal_state, seasonal_rows = f"unavailable ({type(e).__name__})", []
+    index.append("seasonality-data: " + seasonal_state)
+    try:
         ref = get("main/scripts/deskpack/desk_reference.md", as_json=False)
         index.append("main/scripts/deskpack/desk_reference.md: ok")
     except Exception as e:
@@ -323,6 +376,9 @@ def main():
     print("  seven chokepoints; each against a year earlier, its own history or a base; descriptive, none tested as a signal;")
     print("  ALERTS first = extremes and turns; 'touches' = markets each bears on; use under R93)")
     print("\n".join(alt) if alt else "unavailable this run")
+    print()
+    print("S SEASONALITY (historical context only) — " + seasonal_state)
+    print("\n".join(seasonal_rows))
     print()
     heads = [l[3:].split(":")[0].split(" (")[0] for l in ref.splitlines() if l.startswith("## ")]
     print("R DESK REFERENCE (Astra base rates): " + "; ".join(heads) + ".")
