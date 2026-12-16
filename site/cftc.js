@@ -28,6 +28,15 @@
   const pcell = (p) => `<td class="num${ext(p) ? ' ext' : ''}"${ext(p) ? ' style="font-weight:700;color:var(--warn)"' : ''}>${pc(p)}</td>`;
   const zcell = (v) => `<td class="num"${fin(v) && Math.abs(v) >= 2 ? ' style="font-weight:700;color:var(--warn)"' : ''}>${z(v)}</td>`;
   const gk = (r, slot) => SLOTS[slot][r.report];
+  const group = (r, k) => fin(r.g[k]?.net) ? r.g[k] : {};
+  const spans = (r, k) => r.g[k]?.spans || r.spans || {};
+  const gap = (r) => !r.wk_ago && r.prev && Date.parse(r.d) - Date.parse(r.prev) > 10 * 86400000;
+  const sparse = (r, k) => gap(r) || spans(r, k)['3y'];
+  function coverage(r, k) {
+    const text = Object.entries(spans(r, k)).map(([label, s]) => `${label} ${s.reports} reports in ${s.weeks} weeks`);
+    if (gap(r)) text.unshift(`prior report ${r.prev}`);
+    return text.length ? 'Sparse · ' + text.join(' · ') : '';
+  }
 
   // Release schedule. Until 8 Dec 2026: Tuesday positions out Friday. From 14 Dec 2026 (twice weekly): Monday
   // positions out Wednesday, Wednesday positions out Friday. 15:30 New York. Tentative holiday moves through 2027
@@ -78,42 +87,58 @@
     return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><line x1="0" x2="${w}" y1="${y(0)}" y2="${y(0)}" stroke="currentColor" opacity=".25"/><polyline points="${pts}" fill="none" stroke="var(--accent)" stroke-width="1.4"/></svg>`;
   }
 
-  // 5-year chart: net of each trader group (left scale) and open interest (shaded, right scale).
+  // Up to 260 reports. Use elapsed time, leaving missing weeks and unavailable legs blank.
   function chart(h, r, groups) {
     if (!h || !h.d) return '<span class="muted">No history.</span>';
+    if (h.d.at(-1) !== r.d || (h.oi?.at(-1) ?? null) !== (r.oi ?? null) ||
+        groups.some(k => (h[k]?.at(-1) ?? null) !== (r.g[k]?.net ?? null)))
+      return '<span class="pill void">Chart unavailable. Table and history differ. Refresh to retry.</span>';
     const W = 680, H = 220, L = 46, R = 46, T = 10, B = 22, n = h.d.length;
     const cols = ['var(--accent)', '#eb6834', '#1baf7a', '#6250d6', '#e87ba4'];
     const all = groups.flatMap((g) => (h[g] || []).filter(fin)); if (!all.length) return '';
     const lo = Math.min(...all, 0), hi = Math.max(...all, 0), span = hi - lo || 1;
     const oi = h.oi || [], oiHi = Math.max(...oi.filter(fin), 1);
-    const X = (i) => L + (i / Math.max(1, n - 1)) * (W - L - R);
+    const dates = h.d.map(d => Date.parse(d));
+    const X = (i) => L + ((dates[i] - dates[0]) / Math.max(1, dates[n-1] - dates[0])) * (W - L - R);
     const Y = (v) => T + (1 - (v - lo) / span) * (H - T - B);
     const YO = (v) => T + (1 - v / oiHi) * (H - T - B);
-    const line = (arr) => arr.map((v, i) => (fin(v) ? `${X(i).toFixed(1)},${Y(v).toFixed(1)}` : null)).filter(Boolean).join(' ');
-    const oiPath = `M${X(0)},${YO(0)} ` + oi.map((v, i) => `L${X(i).toFixed(1)},${YO(fin(v) ? v : 0).toFixed(1)}`).join(' ') + ` L${X(n - 1)},${YO(0)} Z`;
+    const path = (arr, shade = false) => {
+      const parts = [];
+      arr.forEach((v, i) => {
+        if (!fin(v)) return;
+        const x = X(i).toFixed(1), y = (shade ? YO(v) : Y(v)).toFixed(1);
+        if (!fin(arr[i-1]) || dates[i] - dates[i-1] > 10 * 86400000) {
+          parts.push(shade ? `M${x},${YO(0)}` : `M${x},${y}`);
+        }
+        parts.push(`L${x},${y}`);
+        if (shade && (!fin(arr[i+1]) || dates[i+1] - dates[i] > 10 * 86400000)) parts.push(`L${x},${YO(0)}Z`);
+      });
+      return parts.join(' ');
+    };
     const years = []; h.d.forEach((d, i) => { if (i && d.slice(0, 4) !== h.d[i - 1].slice(0, 4)) years.push([i, d.slice(0, 4)]); });
-    return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${W}px;height:auto" role="img" aria-label="${r.key} net positions, 5 years">
-      <path d="${oiPath}" fill="currentColor" opacity=".07"/>
+    return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${W}px;height:auto" role="img" aria-label="Net positions by report date">
+      <path d="${path(oi, true)}" fill="currentColor" opacity=".07"/>
       <line x1="${L}" x2="${W - R}" y1="${Y(0)}" y2="${Y(0)}" stroke="currentColor" opacity=".35"/>
       ${years.map(([i, y]) => `<line x1="${X(i)}" x2="${X(i)}" y1="${T}" y2="${H - B}" stroke="currentColor" opacity=".08"/><text x="${X(i) + 2}" y="${H - 6}" font-size="10" fill="currentColor" opacity=".6">${y}</text>`).join('')}
       <text x="2" y="${T + 8}" font-size="10" fill="currentColor" opacity=".6">${fmt(hi)}</text><text x="2" y="${H - B}" font-size="10" fill="currentColor" opacity=".6">${fmt(lo)}</text>
       <text x="${W - R + 4}" y="${T + 8}" font-size="10" fill="currentColor" opacity=".45">OI ${fmt(oiHi)}</text>
-      ${groups.map((g, k) => (h[g] ? `<polyline points="${line(h[g])}" fill="none" stroke="${cols[k % cols.length]}" stroke-width="${k ? 1.2 : 1.8}"/>` : '')).join('')}
+      ${groups.map((g, k) => (h[g] ? `<path d="${path(h[g])}" fill="none" stroke-linecap="round" stroke="${cols[k % cols.length]}" stroke-width="${k ? 1.2 : 1.8}"/>` : '')).join('')}
     </svg><div class="small">${groups.map((g, k) => `<span style="color:${cols[k % cols.length]}">■</span> ${SHORT[g]}`).join(' &nbsp; ')} &nbsp; <span class="muted">shaded: open interest</span></div>`;
   }
 
-  function detail(r, esc) {
+  function detail(r, esc, historyError) {
     const order = r.report === 'tff' ? ['lev', 'am', 'dealer', 'nc', 'cm'] : ['mm', 'pm', 'sd', 'nc', 'cm'];
-    const rows = order.filter((k) => r.g[k]).map((k) => { const g = r.g[k]; return `<tr><td>${SHORT[k]}</td><td class="num">${fmt(g.long)}</td><td class="num">${fmt(g.short)}</td><td class="num"><b>${fmt(g.net, true)}</b></td><td class="num">${fmt(g.chg, true)}</td><td class="num">${fmt(g.chg_last, true)}</td><td class="num">${fin(g.poi) ? g.poi.toFixed(1) + '%' : '—'}</td>${pcell(g.poi_p3y)}${pcell(g.p1y)}${pcell(g.p3y)}${pcell(g.p5y)}${zcell(g.z1y)}${zcell(g.z3y)}${zcell(g.z5y)}${zcell(g.fz)}</tr>`; }).join('');
+    const rows = order.filter((k) => r.g[k]).map((k) => { const g = group(r, k); return `<tr><td>${SHORT[k]}${coverage(r, k) ? `<div class="muted small">${esc(coverage(r, k))}</div>` : ""}</td><td class="num">${fmt(g.long)}</td><td class="num">${fmt(g.short)}</td><td class="num"><b>${fmt(g.net, true)}</b></td><td class="num">${fmt(g.chg, true)}</td><td class="num">${fmt(g.chg_last, true)}</td><td class="num">${fin(g.poi) ? g.poi.toFixed(1) + '%' : '—'}</td>${pcell(g.poi_p3y)}${pcell(g.p1y)}${pcell(g.p3y)}${pcell(g.p5y)}${zcell(g.z1y)}${zcell(g.z3y)}${zcell(g.z5y)}${zcell(g.fz)}</tr>`; }).join('');
     const h = hist && hist[r.key];
-    return `<div class="tablewrap"><table class="grid"><thead><tr><th>Group</th><th>Long</th><th>Short</th><th>Net</th><th title="change over about one week">Δ wk</th><th title="change since the previous report">Δ last</th><th>Net % OI</th><th title="percentile of net % OI, 3 years">%OI pct 3y</th><th>Pct 1y</th><th>Pct 3y</th><th>Pct 5y</th><th>z 1y</th><th>z 3y</th><th>z 5y</th><th title="one-week change over the 3-year standard deviation of weekly changes">Flow z</th></tr></thead><tbody>${rows}</tbody></table></div>
-      <div class="muted small" style="margin:4px 0 8px">${esc(r.name)} · CFTC code <span class="mono">${esc(r.code)}</span> · ${esc(r.note || 'long = long the contract')} · OI ${fmt(r.oi)} (${fmt(r.oi_chg, true)} wk, ${fmt(r.oi_chg_last, true)} since last report; pct 1y ${pc(r.oi_p1y)}, 3y ${pc(r.oi_p3y)}, 5y ${pc(r.oi_p5y)})${r.key.startsWith('UST') || ['ULTRA', 'BOND', 'ULTRA10'].includes(r.key) ? ' · leveraged funds in Treasury futures are mostly the cash-futures basis trade (short futures against long cash), not a view on yields; asset managers hold the other side' : ''}</div>
-      ${h ? chart(h, r, order.filter((k) => h[k])) : '<span class="muted">Loading 5-year chart…</span>'}`;
+    return `<div class="tablewrap"><table class="grid"><thead><tr><th>Group</th><th>Long</th><th>Short</th><th>Net</th><th title="change over about one week">Δ wk</th><th title="change since the previous report">Δ last</th><th>Net % OI</th><th title="percentile of net % OI, 3 years">%OI pct 3y</th><th>Pct 1y</th><th>Pct 3y</th><th>Pct 5y</th><th>z 1y</th><th>z 3y</th><th>z 5y</th><th title="one-week change minus mean, divided by sample SD of up to 156 successive weekly-report changes">Flow z</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <div class="muted small" style="margin:4px 0 8px">${esc(r.name)} · ${esc(r.d)} · Δ wk vs ${esc(r.wk_ago || "—")} · Δ last vs ${esc(r.prev || "—")} · CFTC code <span class="mono">${esc(r.code)}</span> · ${esc(r.note || 'long = long the contract')} · OI ${fmt(r.oi)} (${fmt(r.oi_chg, true)} wk, ${fmt(r.oi_chg_last, true)} since last report; pct 1y ${pc(r.oi_p1y)}, 3y ${pc(r.oi_p3y)}, 5y ${pc(r.oi_p5y)})${r.key.startsWith('UST') || ['ULTRA', 'BOND', 'ULTRA10'].includes(r.key) ? ' · leveraged funds in Treasury futures are mostly the cash-futures basis trade (short futures against long cash), not a view on yields; asset managers hold the other side' : ''}</div>
+      ${h ? chart(h, r, order) : historyError || hist ? '<span class="muted">Chart unavailable. Refresh to retry.</span>' : '<span class="muted">Loading chart…</span>'}`;
   }
 
   function render(el, deps) {
     const { esc, store, active } = deps;
     const my = ++gen; const live = () => gen === my && active();
+    let pending = false, historyError = false;
     const draw = () => {
       if (!live() || !data) return;
       const asset = ASSETS.includes(store('cftcAsset')) ? store('cftcAsset') : 'All';
@@ -121,43 +146,52 @@
       const sort = ['mkt', 'ext', 'flow'].includes(store('cftcSort')) ? store('cftcSort') : 'mkt';
       const m = data.meta; const f = freshness(m.report_date);
       let rows = data.rows.filter((r) => asset === 'All' || r.asset === asset);
-      const g = (r) => r.g[gk(r, slot)] || {};
+      const g = (r) => group(r, gk(r, slot));
       if (sort === 'ext') rows = rows.slice().sort((a, b) => Math.abs((g(b).p3y ?? 50) - 50) - Math.abs((g(a).p3y ?? 50) - 50));
       if (sort === 'flow') rows = rows.slice().sort((a, b) => Math.abs(g(b).fz ?? 0) - Math.abs(g(a).fz ?? 0));
-      const specExt = data.rows.filter((r) => ext((r.g[gk(r, 'spec')] || {}).p3y));
-      const ncExt = data.rows.filter((r) => ext((r.g.nc || {}).p3y));
-      const flows = data.rows.filter((r) => Math.abs((r.g[gk(r, 'spec')] || {}).fz ?? 0) >= 2);
+      const current = (r, k) => r.d === m.report_date && !sparse(r, k) ? group(r, k) : {};
+      const specExt = data.rows.filter((r) => ext(current(r, gk(r, 'spec')).p3y));
+      const ncExt = data.rows.filter((r) => ext(current(r, 'nc').p3y));
+      const flows = data.rows.filter((r) => Math.abs(current(r, gk(r, 'spec')).fz ?? 0) >= 2);
+      const unavailable = data.rows.filter(r => !fin(r.oi) || Object.keys(SLOTS).some(k => !fin(r.g[gk(r, k)]?.net)));
+      const thin = data.rows.filter(r => Object.keys(SLOTS).some(k => sparse(r, gk(r, k))));
       const stat = (k, v, s) => `<div class="stat"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
-      const fresh = f.state === 'ok' ? `positions ${dow(m.report_date)} ${esc(m.report_date)} · current · ${m.cadence === 'semiweekly' ? 'twice weekly (Mon out Wed, Wed out Fri)' : 'weekly'}`
+      const fresh = f.state === 'unverified' ? '<span class="pill void">Unverified report date</span>'
+        : f.state === 'ok' ? `positions ${dow(m.report_date)} ${esc(m.report_date)} · current · ${m.cadence === 'semiweekly' ? 'twice weekly (Mon out Wed, Wed out Fri)' : 'weekly'}`
         : f.state === 'late' ? `<span class="pill open">LATE</span> expected ${dow(f.exp)} ${esc(f.exp)} report; a US holiday can push the release a day or two`
         : `<span class="pill missed">STALE by ${f.days} days</span> expected ${dow(f.exp)} ${esc(f.exp)} report`;
       const names = (list) => esc(list.slice(0, 6).map((r) => r.key).join(', ')) + (list.length > 6 ? '…' : '');
+      const summary = (title, list) => f.state === 'ok' ? stat(title, list.length, names(list) || 'none in eligible rows')
+        : stat(title, '—', 'awaiting current report');
       el.innerHTML = `
         <div class="analytics">
           ${stat('COT report date', esc(m.report_date), fresh)}
-          ${stat('Spec extremes (3y)', specExt.length, specExt.length ? names(specExt) : 'none at the 90th/10th percentile')}
-          ${stat('Legacy spec extremes (3y)', ncExt.length, ncExt.length ? names(ncExt) : 'none')}
-          ${stat('Big weekly spec flows', flows.length, flows.length ? names(flows) : 'no |flow z| ≥ 2 this week')}
+          ${summary('Spec extremes (3y)', specExt)}
+          ${summary('Legacy spec extremes (3y)', ncExt)}
+          ${summary('Big weekly spec flows', flows)}
         </div>
         ${m.lagging && m.lagging.length ? `<p class="note"><span class="pill void">LAGGING</span> ${esc(m.lagging.join(', '))} not in the latest report.</p>` : ''}
-        <p class="note">Futures only. Net = longs minus shorts in contracts; long means long the contract (currency futures are the currency against USD, so long JPY = short USDJPY; DXY long = long USD; Treasury futures long = yields lower). Since 14 Dec 2026 the CFTC reports twice a week (Monday and Wednesday positions); history before that is Tuesdays. To keep the history comparable, percentiles and z-scores rank the newest net against one report per week over the last 52 / 156 / 260 weeks (0 = window low, 100 = high); Δ wk is the change over about one week, Δ last the change since the previous report (in the row detail); flow z is the one-week change against the 3-year spread of weekly changes; charts plot one point per week. Bold amber = at or beyond the 90th/10th percentile or |z| ≥ 2. Commodities have no TFF report, so their "spec" is managed money (Disaggregated). Tap a row for every trader group and a 5-year chart.</p>
+        ${m.missing?.length ? `<p class="note" role="alert">Missing markets · ${esc(m.missing.join(', '))}</p>` : ''}
+        ${unavailable.length ? `<p class="note" role="alert">Incomplete groups or OI · ${names(unavailable)}</p>` : ''}
+        ${thin.length ? `<p class="note">Sparse history · ${names(thin)}. Summaries exclude incomplete 3y windows, missing nets and lagging reports.</p>` : ''}
+        <p class="note">Futures only. Net = longs minus shorts in contracts; long means long the contract (currency futures are the currency against USD, so long JPY = short USDJPY; DXY long = long USD; Treasury futures long = yields lower). Mon and Wed positions since 14 Dec 2026, Tuesdays before. Net ranks and z-scores include the latest report from each observed week. 1y / 3y / 5y mean up to 52 / 156 / 260 reports. Gaps extend the span. Δ wk uses the report nearest seven days back, Δ last the previous report. Flow z standardizes Δ wk against up to 156 successive changes in the weekly series. Bold amber = at or beyond the 90th/10th percentile or |z| ≥ 2. Commodities have no TFF report, so their "spec" is managed money (Disaggregated). Tap a row for all trader groups, comparison dates and up to 260 reports.</p>
         <div class="toolbar" style="margin-top:10px;flex-wrap:wrap;gap:6px">
-          <div class="seg" id="cfA">${ASSETS.map((a) => `<button data-v="${a}" class="${a === asset ? 'active' : ''}">${a}</button>`).join('')}</div>
-          <div class="seg" id="cfS">${Object.entries(SLOTS).map(([k, s]) => `<button data-v="${k}" class="${k === slot ? 'active' : ''}" title="${esc(s.lbl)}">${esc({ spec: 'Lev funds / MM', inst: 'Asset mgr / Producer', dealer: 'Dealer / Swap', nc: 'Legacy spec', cm: 'Legacy comm' }[k])}</button>`).join('')}</div>
-          <div class="seg" id="cfO"><button data-v="mkt" class="${sort === 'mkt' ? 'active' : ''}">by market</button><button data-v="ext" class="${sort === 'ext' ? 'active' : ''}" title="furthest from the 3-year median first">most extreme</button><button data-v="flow" class="${sort === 'flow' ? 'active' : ''}" title="largest |flow z| first">biggest flow</button></div>
+          <div class="seg filterseg" id="cfA">${ASSETS.map((a) => `<button data-v="${a}" class="${a === asset ? 'active' : ''}">${a}</button>`).join('')}</div>
+          <div class="seg filterseg" id="cfS">${Object.entries(SLOTS).map(([k, s]) => `<button data-v="${k}" class="${k === slot ? 'active' : ''}" title="${esc(s.lbl)}">${esc({ spec: 'Lev funds / MM', inst: 'Asset mgr / Producer', dealer: 'Dealer / Swap', nc: 'Legacy spec', cm: 'Legacy comm' }[k])}</button>`).join('')}</div>
+          <div class="seg filterseg" id="cfO"><button data-v="mkt" class="${sort === 'mkt' ? 'active' : ''}">by market</button><button data-v="ext" class="${sort === 'ext' ? 'active' : ''}" title="furthest from the 3-year median first">most extreme</button><button data-v="flow" class="${sort === 'flow' ? 'active' : ''}" title="largest |flow z| first">biggest flow</button></div>
           <span class="muted small">${rows.length} markets · ${esc(SLOTS[slot].lbl)} · built ${esc(new Date(m.generated).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Singapore' }))} SGT</span>
           <button id="cfRefresh" class="ghost small">Refresh</button>
         </div>
         <div class="tablewrap"><table class="grid"><thead><tr>
-          <th>Market</th><th title="net contracts, this group">Net</th><th title="change over about one week">Δ wk</th><th>Net % OI</th><th>Pct 1y</th><th>Pct 3y</th><th>Pct 5y</th><th>z 3y</th><th title="one-week change over the 3-year standard deviation of weekly changes">Flow z</th>
-          <th>Open interest</th><th>OI Δ wk</th><th title="open interest percentile, 3 years">OI pct 3y</th><th title="spec net (lev funds / managed money), last 52 weeks">52w spec</th></tr></thead><tbody>
+          <th>Market</th><th title="net contracts, this group">Net</th><th title="change over about one week">Δ wk</th><th>Net % OI</th><th>Pct 1y</th><th>Pct 3y</th><th>Pct 5y</th><th>z 3y</th><th title="one-week change minus mean, divided by sample SD of up to 156 successive weekly-report changes">Flow z</th>
+          <th>Open interest</th><th>OI Δ wk</th><th title="open interest percentile, 3 years">OI pct 3y</th><th title="spec net (lev funds / managed money), last 52 weekly observations">52 obs spec</th></tr></thead><tbody>
           ${rows.map((r) => {
             const x = g(r); const id = r.key; const isOpen = open.has(id);
-            return `<tr class="click" data-id="${esc(id)}"><td><b>${esc(r.key)}</b> <span class="muted small">${esc(r.grp)}</span><div class="muted small">${esc(r.name)}${r.d !== m.report_date ? ` · <span class="pill void">as of ${esc(r.d)}</span>` : ''}${slot !== 'nc' && slot !== 'cm' ? ` · ${SHORT[gk(r, slot)]}` : ''}</div></td>
+            return `<tr class="click" data-id="${esc(id)}"><td><b>${esc(r.key)}</b> <span class="muted small">${esc(r.grp)}</span><div class="muted small">${esc(r.name)} · ${r.d !== m.report_date ? `<span class="pill void">as of ${esc(r.d)}</span>` : esc(r.d)}${!fin(x.net) ? ' <span class="pill void">unavailable</span>' : ''}${coverage(r, gk(r, slot)) ? `<div>${esc(coverage(r, gk(r, slot)))}</div>` : ''}${slot !== 'nc' && slot !== 'cm' ? ` · ${SHORT[gk(r, slot)]}` : ''}</div></td>
               <td class="num"><b>${fmt(x.net, true)}</b></td><td class="num">${fmt(x.chg, true)}</td><td class="num">${fin(x.poi) ? x.poi.toFixed(1) + '%' : '—'}</td>
               ${pcell(x.p1y)}${pcell(x.p3y)}${pcell(x.p5y)}${zcell(x.z3y)}${zcell(x.fz)}
-              <td class="num">${fmt(r.oi)}</td><td class="num">${fmt(r.oi_chg, true)}</td>${pcell(r.oi_p3y)}<td>${spark(r.spark)}</td></tr>
-              ${isOpen ? `<tr class="detail"><td colspan="13" id="cfd-${esc(id)}">${detail(r, esc)}</td></tr>` : ''}`;
+              <td class="num">${fmt(r.oi)}</td><td class="num">${fmt(r.oi_chg, true)}</td>${pcell(r.oi_p3y)}<td>${sparse(r, gk(r, 'spec')) ? 'Sparse' : spark(r.spark)}</td></tr>
+              ${isOpen ? `<tr class="detail"><td colspan="13" id="cfd-${esc(id)}">${detail(r, esc, historyError)}</td></tr>` : ''}`;
           }).join('') || '<tr><td colspan="13" class="muted">No markets.</td></tr>'}
         </tbody></table></div>
         <p class="note">Source: ${esc(m.source)}. Market list follows the CFTC Positioning Monitor. The CFTC publishes Monday positions on Wednesday and Wednesday positions on Friday, 15:30 New York (Tuesday positions on Friday until 8 Dec 2026); the job checks after every release and daily.</p>`;
@@ -166,19 +200,20 @@
       el.querySelector('#cfRefresh').onclick = () => { data = null; hist = null; render(el, deps); };
       el.querySelectorAll('tr.click[data-id]').forEach((tr) => (tr.onclick = () => {
         const id = tr.dataset.id; open.has(id) ? open.delete(id) : open.add(id); draw();
-        if (open.has(id) && !hist) {
-          fetch(BASE + 'hist.json?v=' + encodeURIComponent(data.meta.generated), { credentials: 'omit' })
-            .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-            .then((h) => { hist = h; draw(); })
-            .catch((e) => { const c = el.querySelector(`#cfd-${CSS.escape(id)}`); if (c) c.insertAdjacentHTML('beforeend', `<div class="muted small">Chart unavailable: ${esc(e.message || e)}</div>`); });
-        }
       }));
+      if (!pending && !hist && !historyError && rows.some(r => open.has(r.key))) {
+        pending = true;
+        fetch(BASE + 'hist.json?v=' + encodeURIComponent(data.meta.generated), { credentials: 'omit' })
+          .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+          .then((h) => { if (live()) { hist = h; historyError = !h; draw(); } })
+          .catch(() => { if (live()) { historyError = true; draw(); } });
+      }
     };
     if (data && Date.now() - dataAt < 30 * 60 * 1000) return draw();
     el.innerHTML = '<div class="muted">Loading CFTC positioning…</div>';
     fetch(BASE + 'cftc.json?t=' + Math.floor(Date.now() / 600000), { credentials: 'omit', cache: 'no-cache' })
       .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then((d) => { data = d; dataAt = Date.now(); draw(); })
+      .then((d) => { if (!live()) return; data = d; hist = null; dataAt = Date.now(); draw(); })
       .catch((e) => { if (live()) el.innerHTML = `<div class="card empty">Could not load the CFTC data: ${esc(e.message || e)}</div>`; });
   }
 
