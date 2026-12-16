@@ -1,0 +1,19 @@
+key,publisher,fetched,digest,published_date,published_match,latest,newer,overlap,disagreements,last_difference,recent_overlap,recent_disagreements
+United States/yield_2y,Fed H.15,2026-12-16T17:36:20+00:00,585e7603e69fc3bf,2026-12-14,True,2026-12-14,False,0,0,,0,0
+United States/yield_5y,Fed H.15,2026-12-16T17:36:20+00:00,585e7603e69fc3bf,2026-12-14,True,2026-12-14,False,0,0,,0,0
+United States/yield_10y,Fed H.15,2026-12-16T17:36:20+00:00,585e7603e69fc3bf,2026-12-14,True,2026-12-14,False,0,0,,0,0
+United States/yield_30y,Fed H.15,2026-12-16T17:36:20+00:00,585e7603e69fc3bf,2026-12-14,True,2026-12-14,False,0,0,,0,0
+United States/real_yield_10y,Fed H.15,2026-12-16T17:36:20+00:00,585e7603e69fc3bf,2026-12-14,True,2026-12-14,False,0,0,,0,0
+United States/slope_2s10s,Fed H.15,2026-12-16T17:36:20+00:00,585e7603e69fc3bf,2026-12-14,True,2026-12-14,False,0,0,,0,0
+United States/yield_2y,U.S. Treasury par,2026-12-16T17:34:49+00:00,d69d0e462a5e7754,2026-12-14,True,2026-12-15,True,238,0,,89,0
+United States/yield_5y,U.S. Treasury par,2026-12-16T17:34:49+00:00,d69d0e462a5e7754,2026-12-14,True,2026-12-15,True,238,0,,89,0
+United States/yield_10y,U.S. Treasury par,2026-12-16T17:34:49+00:00,d69d0e462a5e7754,2026-12-14,True,2026-12-15,True,238,0,,89,0
+United States/yield_30y,U.S. Treasury par,2026-12-16T17:34:49+00:00,d69d0e462a5e7754,2026-12-14,True,2026-12-15,True,238,0,,89,0
+United States/curve_2s10s,U.S. Treasury par,2026-12-16T17:34:49+00:00,d69d0e462a5e7754,2026-12-14,True,2026-12-15,True,238,0,,89,0
+United States/slope_2s10s,U.S. Treasury par,2026-12-16T17:34:49+00:00,d69d0e462a5e7754,2026-12-14,True,2026-12-15,True,238,0,,89,0
+United States/real_yield_10y,U.S. Treasury real,2026-12-16T17:34:49+00:00,42ccbf0eb5feed39,2026-12-14,True,2026-12-15,True,238,0,,89,0
+United States/breakeven_10y,U.S. Treasury real + par,2026-12-16T17:34:49+00:00,42ccbf0eb5feed39,2026-12-15,True,2026-12-15,False,0,0,,0,0
+United Kingdom/overnight_fix,Bank of England SONIA,2026-12-16T17:34:50+00:00,e4e3b66fb850af0b,2026-12-14,True,2026-12-14,False,0,0,,0,0
+United Kingdom/policy_rate,Bank of England Bank Rate,2026-12-16T17:41:23+00:00,176a39c9f0b364bf,2026-12-09,True,2026-12-15,True,746,0,,86,0
+Australia/policy_rate,RBA F1,2026-12-16T17:34:51+00:00,beaad1e4b638c101,2026-12-03,True,2026-12-15,True,4031,0,,82,0
+Euro area/policy_rate,ECB DFR,2026-12-16T17:41:25+00:00,c51f80592112f0be,2026-12-10,True,2026-12-16,True,1043,261,2024-09-17,84,0

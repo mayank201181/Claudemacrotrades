@@ -50,14 +50,25 @@ const levels = ' Entry ' + n + ' | Stop ' + (n - 1) + ' | Target ' + (n + 2);
 const prior = 'P91 Long XXX/YYY (0.5R) watch only. ';
 const headers = ['S92 — LONG AAA/BBB', 'P101 Long AAA/BBB', 'S92 | Long AAA/BBB', 'P92 Long ?'];
 const pairs = headers.map(title => parseGeminiTrades(prior + title + ' (0.5R)' + levels, day(0)));
-const skipped = ['MISSED at first-hour fill', 'VOID', 'PENDING FIRST-HOUR FILL · MISSED at first-hour fill'];
+for (const title of ['S92 UNKNOWN', '<b>S92</b><b>UNKNOWN</b>', '• S92 AAA/BBB']) {
+  pairs.push(parseGeminiTrades('<p>' + prior + '</p><p>' + title + levels + '</p>', day(0)));
+}
+const skipped = ['MISSED at first-hour fill', 'VOID', 'PENDING FIRST-HOUR FILL · MISSED at first-hour fill',
+  'MISSED: first-hour fill', 'MISSED - first-hour fill'];
 const terminal = skipped.map(status => parseGeminiTrades('P91 Long AAA/BBB' + levels + ' | ' + status, day(0))[0]);
+const controls = [['WHY: hedge for S92 · PENDING', 'pending'], ['WHY: hedge for S92 · CLOSED', 'closed-view'],
+  ['WHY: previous attempt MISSED · KILL: break · OPEN', 'open'], ['OPEN · add-on MISSED', 'open'],
+  ['PENDING FIRST-HOUR FILL · VOID IF late', 'pending']];
 const structures = ['AAA/BBB put spread', 'AAA/BBB vs CCC/DDD (DDD=X)', 'Fund (ABC) / SHORT Fund (DEF)',
-  'AAA/BBB 1M ' + n + '.00 Call'];
+  'AAA/BBB 1M ' + n + '.00 Call', 'AAA/BBB One-Touch', 'AAA/BBB 1M Risk Reversal', 'AAA/BBB Variance',
+  'AAA/BBB Implied Volatility', 'AAA/BBB | Put Spread', 'AAA/BBB (AAABBB=X) · SHORT CCC/DDD',
+  'Fund (ABC) / Fund (DEF)', 'Fund (ABC) / Fund (DEF) Ratio', 'Fund (ABC) hedged with SHORT Fund (DEF)'];
 const unsupported = structures.map(x => parseGeminiTrades('P91 Long ' + x + levels, day(0))[0]);
 report.cards = { adjacentCases: pairs.length, borrowed: pairs.filter(p => p.some(t => t.pid === 'P91')).length,
   validNext: pairs.filter(p => p.some(t => t.proxy === 'AAABBB=X')).length,
   skippedCases: skipped.length, falseFills: terminal.filter(t => t.status === 'open' || t.filled != null).length,
+  controls: controls.length, statusPreserved: controls.filter(([text, state]) =>
+    parseGeminiTrades('P91 Long AAA/BBB' + levels + ' | ' + text, day(0))[0]?.status === state).length,
   structureCases: structures.length, singleLeg: unsupported.filter(t => t.proxy != null).length };
 const entry = '<span style="background-color:#fff0a0">[1] Q99 NET ↑ Sample? · resolves ' + day(24)
   + ' · Implied: unknown · ↑↑ item (policy · official) · ↓ item (data · print)</span>';
@@ -73,7 +84,10 @@ report.questions = { variants: variants.length, parsed: decoded.filter(Boolean).
 const feed = parseFeed(message('GROK FULL CONSOLIDATED — ' + local + ' | prior ' + day(-1), ''));
 const digest = parseDigest(message('MACRO TAKEAWAYS [Fable] ' + day(0) + ' | prior ' +
   new Date(day(-1)).toLocaleDateString('en-GB', { dateStyle: 'medium', timeZone: 'UTC' }), ''));
-report.editions = { writtenFirst: feed.d, isoFirst: digest.d };
+const badDate = day(0).slice(0,-2) + '00';
+report.editions = { writtenFirst: feed.d, isoFirst: digest.d,
+  impossibleAccepted: !!parseFeed(message('GROK FULL CONSOLIDATED — ' + badDate, '')),
+  undatedAccepted: !!parseFeed(message('GROK FULL CONSOLIDATED', '')) };
 
 const { window: w } = new JSDOM(read('site/index.html'), { url: 'https://example.invalid/',
   pretendToBeVisual: true, runScripts: 'outside-only' });
@@ -144,14 +158,24 @@ async function exercise() {
     results.filter(x => Math.abs(x) < band).length, 1], shown: ['won', 'lost', 'flat'].map(chip)
     .concat(Number(tile.match(/(\d+) missed/)[1])), dailyExitClaim: note.includes('official exits use daily closes') };
   const weekly = [];
-  for (const d of [day(-10), undefined, day(1)]) {
+  for (const d of [day(-10), undefined, day(1), day(-1)+'oops', day(-13)]) {
     source.dash_trades = () => ({ trades: [{ pid: 'X', model: 'fable', status: 'open', tclass: 'macro',
-      marks: [{ d, r: 1 / 4 }] }] });
+      filled: day(-12), marks: [{ d, r: 1 / 4 }] }] });
     await tab('trades');
     weekly.push($('#tradesBody tr.click').textContent);
   }
+  const hourly = [];
+  const asOf = h => new Date(now + h * hour).toISOString();
+  for (const [tclass, live] of [['tactical',{as_of:asOf(1)}], ['macro',{as_of:day(0)}],
+    ['convexity',{as_of:asOf(0), touched_at:asOf(1)}], ['convexity',{as_of:asOf(1),settled_px:n}],
+    ['tactical',{as_of:asOf(-6)}], ['convexity',{as_of:asOf(-6),touched_at:asOf(-6)}]]) {
+    source.dash_trades = () => ({trades: [{pid:'X', model:'fable', status:'open', tclass, live:{r:1/4,...live}}]});
+    await tab('trades');
+    hourly.push($('#analytics').textContent.includes((1 / 4).toFixed(2)+'R'));
+  }
   report.weekly = { visibleDate: weekly[0].includes(day(-10)),
-    invalidRetained: weekly.slice(1).filter(txt => txt.includes((1 / 4).toFixed(2) + 'R')).length };
+    invalidRetained: weekly.slice(1).filter(txt => txt.includes((1 / 4).toFixed(2) + 'R')).length,
+    invalidHourlyRetained: hourly.slice(0,4).filter(Boolean).length, staleHourlyRetained: hourly[4], frozenTouchRetained: hourly[5] };
   const familyTabs = ['youtube', 'podcast', 'grok', 'substack'];
   const drawn = [];
   const context = { deliveryState: 0 };

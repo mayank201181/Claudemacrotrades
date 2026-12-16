@@ -1,0 +1,56 @@
+{
+  "reference_risk": {
+    "reference_date": "2026-12-14",
+    "legs": 3,
+    "all_long": true,
+    "reference_matches_target": true,
+    "equal_standalone_risk": true,
+    "equal_variance_shares": false,
+    "matched_covariances": 5,
+    "remaining_annual_vol_gaps_over_one_bp": 5
+  },
+  "cross_view_repetition": {
+    "SPX": {
+      "appearances": 75,
+      "distinct_endpoints": 60,
+      "max_repetition": 3,
+      "adjacent_overlapping_60_session_windows": 18
+    },
+    "DXY": {
+      "appearances": 75,
+      "distinct_endpoints": 56,
+      "max_repetition": 5,
+      "adjacent_overlapping_60_session_windows": 28
+    },
+    "US10Y": {
+      "appearances": 75,
+      "distinct_endpoints": 59,
+      "max_repetition": 3,
+      "adjacent_overlapping_60_session_windows": 17
+    },
+    "EURUSD": {
+      "appearances": 75,
+      "distinct_endpoints": 53,
+      "max_repetition": 5,
+      "adjacent_overlapping_60_session_windows": 34
+    },
+    "WTI": {
+      "appearances": 75,
+      "distinct_endpoints": 52,
+      "max_repetition": 4,
+      "adjacent_overlapping_60_session_windows": 21
+    },
+    "NKY": {
+      "appearances": 75,
+      "distinct_endpoints": 60,
+      "max_repetition": 3,
+      "adjacent_overlapping_60_session_windows": 22
+    },
+    "BASKET": {
+      "appearances": 75,
+      "distinct_endpoints": 48,
+      "max_repetition": 4,
+      "adjacent_overlapping_60_session_windows": 26
+    }
+  }
+}

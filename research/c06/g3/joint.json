@@ -1,0 +1,97 @@
+{
+  "seed": 20261216,
+  "selections": [
+    [
+      "SPX",
+      "US10Y",
+      "DXY"
+    ],
+    [
+      "SPX",
+      "US10Y"
+    ],
+    [
+      "SPX",
+      "US10Y",
+      "BRENT"
+    ],
+    [
+      "SPX",
+      "DXY",
+      "GOLD"
+    ],
+    [
+      "NKY",
+      "USDJPY",
+      "JP10Y"
+    ],
+    [
+      "KOSPI",
+      "USDKRW",
+      "US10Y"
+    ],
+    [
+      "SOX",
+      "US10Y",
+      "DXY"
+    ],
+    [
+      "US2Y",
+      "US5Y",
+      "US30Y"
+    ],
+    [
+      "WTI",
+      "AUDJPY",
+      "EURUSD"
+    ],
+    [
+      "AU2Y",
+      "JP5Y",
+      "US30Y"
+    ]
+  ],
+  "skipped": [
+    {
+      "symbols": [
+        "KOSPI",
+        "USDKRW",
+        "US10Y"
+      ],
+      "missing": [
+        "USDKRW"
+      ]
+    }
+  ],
+  "checks": {
+    "eligible_distances": 596721,
+    "aligned_paths": 432,
+    "native_moves": 362267,
+    "vols": 1248,
+    "signed_correlations": 1200,
+    "winning_distances": 360,
+    "notionals": 832,
+    "annual_target_or_custom_vol": 288,
+    "risk_shares": 832,
+    "portfolio_points": 307702,
+    "drawdown": 1440,
+    "contributions": 16448,
+    "envelope": 98064,
+    "portfolio_runs": 288,
+    "searches": 72,
+    "turns": 9
+  },
+  "max_abs": {
+    "native_moves": 2.842170943040401e-14,
+    "vols": 8.881784197001252e-16,
+    "signed_correlations": 4.440892098500626e-16,
+    "winning_distances": 7.105427357601002e-15,
+    "notionals": 1.1368683772161603e-13,
+    "annual_target_or_custom_vol": 2.1316282072803006e-14,
+    "risk_shares": 1.1368683772161603e-13,
+    "portfolio_points": 5.684341886080802e-14,
+    "drawdown": 2.842170943040401e-14,
+    "contributions": 2.842170943040401e-14,
+    "envelope": 5.684341886080802e-14
+  }
+}

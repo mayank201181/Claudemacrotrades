@@ -1,0 +1,44 @@
+# G4 independent challenge
+
+**All 25 findings survive with the limits below.** Review code spans #599 (`9a73870`), the first fixes (`290f26f`) and the revised fixes (`5027254`). The two observed builds are `c105724` and `88fc7de`. The later build includes #599. The checks on the draft use local code against frozen public inputs or synthetic outages. Primary notices and decision extracts were reviewed from the existing evidence. Blocked publishers were not contacted.
+
+| ID | Conclusion |
+|---|---|
+| G4-01 | Closed by #599. Canada’s decision preceded its effective date. Both Canada and India gaps close in the second build. |
+| G4-02 | Warning fix only. Indonesia and New Zealand remain below announced levels. Rechecked the untimed local day, the Auckland midnight gap and the timed Canadian announcement. |
+| G4-03 | Confirmed one completed US session. Each of five series matches all 238 shared Fed and Treasury dates. The revised January splice passes the first four session tests and rejects early, missing-overlap and disagreeing inputs. Only the publisher slope requires both legs on one date. |
+| G4-04 | Confirmed 11 carried benchmarks. Seven-day carry is permitted. The Singapore counter showed two scheduled sessions at 12:47 New York, while just one further US session had closed. |
+| G4-05 | Confirmed two retained Indonesian overview items, four unmarked breakdowns and 118 retained rows aged at least 14 days. The warnings do not certify the newer CPI value. |
+| G4-06 | Replayed both growth-as-share errors and the quarterly CPI heading. All three corrected. |
+| G4-07 | Report only. All 206 India map entries, eight protected publication series across three refresh scenarios and nine source-panel texts match #599. The RBI label cannot independently establish FBIL history. |
+| G4-08 | Cadence error confirmed. Seven monthly UST spreads reconcile independently. Three monthly Bund calculations lack a second public benchmark here. |
+| G4-09 | The retained sign-review error and mixed-sign INEGI notice support the parser change. The live API body remains unverified. |
+| G4-10 | Confirmed the local-date mismatch. Both live-day and earlier replay ceilings now reject future Selic observations on failure. |
+| G4-11 | All 746 common Bank Rate observations agree. The problem was the date. A failed publisher update must retain a validated date. |
+| G4-12 | Source attribution corrected. Omission of a previously accepted date can no longer advance the change date, and repeated confirmation stays successful. |
+| G4-13 | Label correction upheld on ten views. The spread calculation stands. |
+| G4-14 | Both direct slopes match their hidden inputs. The displayed monthly averages are different instruments. The fallback must not inherit the direct curve label. |
+| G4-15 | All seven chart and CSV conflicts clear. G.17 confirms the changed index base and the unchanged growth calculation. The date guard cannot detect same-date revisions. |
+| G4-16 | All eight auction schedules now pass issuer-local expiry, including Japan and Taiwan after their local midnight. |
+| G4-17 | Ten false retention labels become zero. Unavailable and retained remain distinct. |
+| G4-18 | The 390 px evidence shows two clipped units in the country view. The renderer now wraps units and supplies a mobile comparison horizon. |
+| G4-19 | Confirmed 405 of 2,554 numeric rows lack both defaults. This includes transformed values. Exactly 27 eligible public rows have dated alternatives outside India. |
+| G4-20 | Period gap supported. Keep the Japanese preliminary vintage separate pending comparable e-Stat scope and revision checks. |
+| G4-21 | Period gaps supported. Neither a GDP share nor a seasonally adjusted domestic headline supplies the required balance directly. |
+| G4-22 | Retain first. Separate announcement, effective date and prior change. Require instrument continuity before showing a change. |
+| G4-23 | Retain second. The 35 calendar flags are scheduled-period tests. A verified release and revised prior require separate evidence. |
+| G4-24 | Retain third. Confirmed 210 one-point and 145 no-public-chart rows among the missing defaults. Require common units and vintages for comparisons. |
+| G4-25 | Retain fourth. All three UK observations match the dated survey annex despite RSS discovery failures. Preserve both transport status and release evidence. |
+
+## Reproduction
+
+Use the [G4 public caches](../../g4/README.md), the audit checkout and a sibling Countries fixes checkout containing all three commits. Run offline. The [early](edge_before.json) and [final](edge_after.json) cases compare local clocks, tails and protected India fields. [Receipts](receipts.json) independently parse cached official releases and recompute coverage. [Views](views.json) exercises the country renderer and the affected public survey exports. The phone layout observation refers to [UI coverage](../../ui/coverage.csv).
+
+```sh
+export C06_CACHE="$PWD/../data" C06_G4_CACHE="$PWD/../c06-g4-cache"
+p=research/c06/challenge/g4
+python -B "$p/edge.py" ../g4 290f26f | cmp - "$p/edge_before.json"
+python -B "$p/edge.py" ../g4 5027254 | cmp - "$p/edge_after.json"
+python -B "$p/receipts.py" ../g4 5027254 | cmp - "$p/receipts.json"
+node "$p/views.mjs" ../g4 5027254 | cmp - "$p/views.json"
+```

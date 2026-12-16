@@ -39,7 +39,8 @@ def quote_stops():
     times = [CLOCK-2*DAY, CLOCK-DAY, CLOCK]
     daily = dict(meta={"exchangeTimezoneName":"Asia/Tokyo"}, timestamp=[int(t.timestamp()) for t in times[::2]],
                  indicators={"quote":[{"close":[1.,3.]}]})
-    hourly = dict(timestamp=[int((times[1]+timedelta(hours=6)).timestamp())],
+    hourly = dict(meta={"symbol":"^N225","dataGranularity":"60m"},
+                  timestamp=[int((times[1]+timedelta(hours=6)).timestamp())],
                   indicators={"quote":[{"close":[2.]}]})
     with redirect_stderr(StringIO()):
         got = d.completed_daily_series(daily,"NKY",CLOCK+timedelta(hours=10),lambda:hourly)

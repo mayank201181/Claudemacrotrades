@@ -1,0 +1,54 @@
+{
+  "pages": 24,
+  "rendered": 2766,
+  "duplicateKeys": 0,
+  "missingRetention": [
+    "China|exports_top5_partners_monthly",
+    "China|imports_top5_partners_monthly",
+    "Philippines|exports_top5_products_monthly",
+    "Philippines|imports_top5_products_monthly"
+  ],
+  "falseKept": [
+    "France|broad_money_headline_yoy",
+    "France|m3_yoy",
+    "Philippines|broad_money_headline_yoy",
+    "Philippines|cb_balance_sheet_yoy",
+    "Philippines|credit_households_yoy",
+    "Philippines|m1_yoy",
+    "Philippines|m2_yoy",
+    "Philippines|m3_yoy",
+    "Philippines|monetary_base_yoy",
+    "Philippines|private_credit_yoy_monthly"
+  ],
+  "growthAsShare": [
+    "New Zealand",
+    "Switzerland"
+  ],
+  "quarterlyAsMonthly": [
+    "Australia|core_cpi_mom"
+  ],
+  "keptOverview": [
+    "Indonesia|cpi_yoy",
+    "Indonesia|real_policy_rate"
+  ],
+  "mislabeledPath": [
+    "Australia",
+    "Canada",
+    "Euro area",
+    "Germany",
+    "Japan",
+    "Malaysia",
+    "South Korea",
+    "Switzerland",
+    "United Kingdom",
+    "United States"
+  ],
+  "pastAuction": [
+    "France|auction_calendar 2026-11-30",
+    "Germany|auction_calendar 2026-12-08"
+  ],
+  "calendarOnly": [
+    "Indonesia|next_meeting"
+  ],
+  "hidden": 66
+}

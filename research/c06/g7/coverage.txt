@@ -1,0 +1,4 @@
+expected 2026-12-08 observed 2026-12-08 lagging []
+row dates Counter({('2026-12-08', '2026-12-01', '2026-12-01'): 36, ('2026-12-08', None, '2026-03-03'): 1})
+history lengths Counter({260: 36, 248: 1})
+NKY rows 248 nulls 0 gaps >10d 20 max gap 280 last gap 280 years at nominal 3y/5y [5.17, 7.51] last three ['2025-10-07', '2026-03-03', '2026-12-08']

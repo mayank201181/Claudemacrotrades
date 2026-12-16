@@ -1,0 +1,82 @@
+{
+  "g1": "c713d3f",
+  "g6": "f86847b",
+  "C05": {
+    "fixed": 33,
+    "mitigated_quiet_carry": 1,
+    "protected_convention": 1,
+    "partial_regression": 1,
+    "vintage_unresolved": 1,
+    "preserved_convention": 1
+  },
+  "G1-01": {
+    "expected_bars": 1560,
+    "missing_or_wrong_close": 0,
+    "extra_labels": 0,
+    "equity_offset_grid_hour_NY": 17
+  },
+  "G1-02": {
+    "current_before_bell": true,
+    "current_after_bell": false
+  },
+  "G1-09": {
+    "attempts": 1,
+    "blocked": true,
+    "exposes_detail": false
+  },
+  "G1-08": {
+    "completed_episodes": 1,
+    "realignments": 0,
+    "flips": 1,
+    "flat_suppressed": true,
+    "zero_native_bp": true,
+    "zero_denominator_fx": false
+  },
+  "G1-13": {
+    "D": {
+      "directional": 118,
+      "opposite": 14,
+      "flat_or_opposite": 26,
+      "initially_flat": 7
+    },
+    "W": {
+      "directional": 121,
+      "opposite": 9,
+      "flat_or_opposite": 36,
+      "initially_flat": 3
+    }
+  },
+  "G6-02-0": {
+    "today_published": false,
+    "own_count": 0
+  },
+  "G6-02-1": {
+    "today_published": true,
+    "own_count": 2
+  },
+  "G6-06": {
+    "missing_accepted": false,
+    "wrong_symbol_accepted": false,
+    "wrong_interval_accepted": false,
+    "valid_accepted": true
+  },
+  "G6-10": {
+    "cases": 15,
+    "mismatches": 0
+  },
+  "G6-15": {
+    "sparse_cases": 128,
+    "mismatches": 0
+  },
+  "G6-11": {
+    "closed_fridays": 2,
+    "accepted_weds": 0,
+    "accepted_thurs": 2
+  },
+  "G6-12": {
+    "lost_prefix_fx": 0,
+    "lost_prefix_dxy": 0,
+    "unexpected_internal_fills": 0,
+    "overlap_rebased_consistently": true
+  }
+}

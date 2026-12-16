@@ -21,7 +21,7 @@ FILES = {
     "alt": "alt", "analogs": "index", "asiaflows": "asiaflows", "cftc": "cftc hist",
     "countries": "countries snapshot freshness", "drivers": "drivers freshness laggards",
     "flows": "flows", "health": "health", "hybrid": "hybrid brief evolving implied freshness",
-    "seasonality": "meta upcoming bt analogs", "technicals": "index indicators brief freshness",
+    "seasonality": "meta upcoming bt analogs", "technicals": "index indicators brief freshness ta_comparisons",
     "technicals-h4": "h4", "trend": "labels ta_summary ta_context", "vol": "vol brief freshness",
 }
 

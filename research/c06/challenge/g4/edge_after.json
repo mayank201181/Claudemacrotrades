@@ -1,0 +1,137 @@
+{
+  "commit": "5027254",
+  "observed": "2026-12-16T17:47:30+00:00",
+  "india": {
+    "source_map_identical": true,
+    "source_rows": 206,
+    "fixtures": {
+      "success": {
+        "series": 8,
+        "snapshot_fields_changed": [],
+        "compact_fields_changed": {}
+      },
+      "repeat": {
+        "series": 8,
+        "snapshot_fields_changed": [],
+        "compact_fields_changed": {}
+      },
+      "failure": {
+        "series": 8,
+        "snapshot_fields_changed": [],
+        "compact_fields_changed": {}
+      }
+    }
+  },
+  "uk": {
+    "confirmed_again": "ok",
+    "prior_change": "2026-12-03",
+    "rate_date": "2026-12-08",
+    "rate_state": "retained",
+    "change_date": "2026-12-03",
+    "change_state": "ok",
+    "orphan_change": false
+  },
+  "brazil": {
+    "local": "2026-12-16",
+    "published": "2026-12-17",
+    "future_rows_default": 0,
+    "future_rows_earlier_ceiling": 0
+  },
+  "january": {
+    "sessions": [
+      "2027-01-04",
+      "2027-01-05",
+      "2027-01-06",
+      "2027-01-07"
+    ],
+    "accepted_after_close": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "accepted_before_close": false,
+    "mismatched_overlap_accepted": false,
+    "absent_overlap_accepted": false
+  },
+  "screens": {
+    "auction_rows": 8,
+    "auction_exceptions": [],
+    "india_source_panels": 9,
+    "changed_source_panels": []
+  },
+  "decisions": {
+    "Indonesia": {
+      "prior": {
+        "pending": 0,
+        "verify": 0
+      },
+      "local_due": {
+        "pending": 0,
+        "verify": 4
+      },
+      "local_late": {
+        "pending": 0,
+        "verify": 4
+      },
+      "next": {
+        "pending": 1,
+        "verify": 3
+      }
+    },
+    "New Zealand": {
+      "prior": {
+        "pending": 0,
+        "verify": 0
+      },
+      "local_due": {
+        "pending": 0,
+        "verify": 4
+      },
+      "local_late": {
+        "pending": 0,
+        "verify": 4
+      },
+      "next": {
+        "pending": 1,
+        "verify": 3
+      }
+    },
+    "Brazil": {
+      "prior": {
+        "pending": 0,
+        "verify": 0
+      },
+      "local_due": {
+        "pending": 0,
+        "verify": 4
+      },
+      "local_late": {
+        "pending": 0,
+        "verify": 4
+      },
+      "next": {
+        "pending": 1,
+        "verify": 3
+      }
+    },
+    "Canada": {
+      "prior": {
+        "pending": 0,
+        "verify": 0
+      },
+      "local_due": {
+        "pending": 1,
+        "verify": 3
+      },
+      "local_late": {
+        "pending": 1,
+        "verify": 3
+      },
+      "next": {
+        "pending": 1,
+        "verify": 3
+      }
+    }
+  }
+}

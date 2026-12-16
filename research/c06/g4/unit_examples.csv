@@ -1,0 +1,8 @@
+country,indicator,table,chart
+Australia,consumer_confidence,index less 100 (Westpac-Melbourne Institute),percentage balance
+Brazil,consumer_confidence,index (FGV consumer confidence),percentage balance
+China,consumer_confidence,index (NBS consumer confidence),percentage balance
+Japan,consumer_confidence,index (Cabinet Office consumer confidence),percentage balance
+New Zealand,consumer_confidence,index (Westpac consumer confidence),percentage balance
+South Africa,business_confidence,"index, 0 to 100 (BER business confidence)",percentage balance
+South Korea,consumer_confidence,index less 100 (Bank of Korea CCSI),percentage balance

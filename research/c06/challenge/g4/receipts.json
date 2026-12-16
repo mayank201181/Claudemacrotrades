@@ -1,0 +1,54 @@
+{
+  "commit": "5027254",
+  "official_curves": {
+    "yield_2y": {
+      "shared": 238,
+      "published": "2026-12-14",
+      "official": "2026-12-15"
+    },
+    "yield_5y": {
+      "shared": 238,
+      "published": "2026-12-14",
+      "official": "2026-12-15"
+    },
+    "yield_10y": {
+      "shared": 238,
+      "published": "2026-12-14",
+      "official": "2026-12-15"
+    },
+    "yield_30y": {
+      "shared": 238,
+      "published": "2026-12-14",
+      "official": "2026-12-15"
+    },
+    "real_yield_10y": {
+      "shared": 238,
+      "published": "2026-12-14",
+      "official": "2026-12-15"
+    }
+  },
+  "ny_time": "2026-12-16T12:47:30-05:00",
+  "published_sgt_lag": 2,
+  "completed_us_sessions": 1,
+  "monthly_ust": 7,
+  "carried_daily_ust": 11,
+  "ip": {
+    "published": "% y/y (from index (2017=100))",
+    "fed": "Index:_2022_100",
+    "growth_agrees": true
+  },
+  "bank_rate_common": 746,
+  "boe_annex": 3,
+  "comparisons": {
+    "visible": 2766,
+    "due": 35,
+    "numeric": 2554,
+    "without_default": 405,
+    "no_public": 145,
+    "prior": 32,
+    "dated": 27,
+    "retained_14d": 118,
+    "one": 210,
+    "other_window": 18
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "briefing": {
+    "label": "0.2% · 2bp",
+    "filtered": {
+      "%": 43,
+      "bp": 21,
+      "pts": 1
+    }
+  },
+  "upcoming": {
+    "label": "0.2% · 2bp",
+    "filtered": {
+      "%": 162,
+      "pts": 16,
+      "bp": 85
+    }
+  }
+}

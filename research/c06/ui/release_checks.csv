@@ -1,0 +1,9 @@
+series,field,comparator,populated,paired
+alt daily,value,day_yoy,42,42
+alt weekly,value,wk_yoy,4,4
+alt level,value,yoy_diff,11,11
+Asia flows,last,pct_last,14,14
+Asia flows,sum_short,pct_short,14,0
+Asia flows,sum_mid,pct_mid,14,14
+Asia flows,sum_long,pct_long,14,14
+Asia flows,ytd,ytd_prev,13,12

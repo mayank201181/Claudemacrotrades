@@ -1,0 +1,11 @@
+view,field,populated,missing_rank,zero_sample,another_rank
+open,ratio,32,0,0,0
+open,range,108,15,15,0
+open,iv,32,0,0,0
+open,rv,108,0,0,0
+open,iv_rv,32,0,0,0
+cross,ratio,9,0,0,0
+cross,range,23,0,0,0
+cross,iv,10,0,0,0
+cross,rv,30,0,0,0
+cross,iv_rv,10,0,0,0
