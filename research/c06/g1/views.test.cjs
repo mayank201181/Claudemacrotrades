@@ -109,3 +109,39 @@ test('Trend counts selected sessions, matches aliases and excludes late daily co
   assert.equal(ui.hits(),2);
   assert.match(ui.q('#tlBox').textContent,/stale/i);
 });
+
+function inspectDetails(t) {
+  const {window:w} = new JSDOM('',{runScripts:'outside-only'});
+  t.after(()=>w.close());
+  w.eval(fs.readFileSync('site/trend.js','utf8').replace('MacroDeskTrend = { render };',
+    'MacroDeskTrend = { render, deskDetails };'));
+  return (r,doc={})=>w.MacroDeskTrend.deskDetails(r,doc,String);
+}
+
+test('peer scan time, sign and weekly COT limit are explicit in the expanded state', t=>{
+  const inspect = inspectDetails(t);
+  const peer = {horizon:'1w',flag:null,as_of:iso(4),last_bar_date:day(1),matched:true,quote_z:0};
+  const r = {asset:'EURUSD',as_of:iso(),laggard:peer};
+  assert.match(inspect(r), /Laggards scan .*19:00 SGT.*sign reversed from USD strength/);
+  assert.doesNotMatch(inspect({...r,asset:'USDJPY'}), /sign reversed/);
+  assert.match(inspect({...r,laggard:{...peer,as_of:'bad'}}), /scan time unverified/);
+  const cot = {contract:'NKY',group:'lev',report_date:day(8),late:true,net_z3y:1,quote_z3y:1};
+  const text = inspect({asset:'NKY',as_of:iso(),cftc:cot});
+  assert.match(text,/delayed.*156 weekly reports/);
+  assert.doesNotMatch(text,/\(3y\)|Laggards scan/);
+});
+
+test('pinned Trend peer edition and COT horizon are visible', {skip:!process.env.C06_CACHE}, t=>{
+  const inspect = inspectDetails(t);
+  const read = file=>JSON.parse(fs.readFileSync(path.join(process.env.C06_CACHE,file),'utf8'));
+  const summary = read('trend/ta_summary.json'), scan = read('drivers/laggards.json');
+  const expected = new Date(scan.built_at).toLocaleString('en-GB',
+    {hour:'2-digit',minute:'2-digit',timeZone:'Asia/Singapore'})+' SGT';
+  const peers = summary.rows.filter(r=>r.laggard), positions = summary.rows.filter(r=>r.cftc);
+  assert.ok(peers.length && positions.some(r=>r.cftc.contract==='NKY'));
+  for(const r of peers) {
+    assert.equal(r.laggard.as_of,scan.built_at);
+    assert.ok(inspect(r,summary).split('Laggards scan ')[1].includes(expected));
+  }
+  for(const r of positions) assert.match(inspect(r,summary),/156 weekly reports/);
+});

@@ -433,6 +433,7 @@
 
   function deskDetails(r, doc, esc) {
     const c=r.confluence, a=r.agreement, cot=r.cftc, peer=r.laggard, y=r.range52;
+    const scan = peer && Number.isFinite(Date.parse(peer.as_of)) ? esc(sgt(peer.as_of)) : 'time unverified';
     const ratio=doc.ratios?.[r.asset];
     const notes=[r.bar_note, r.roll_sensitive && 'Unadjusted front contract. Rolls affect comparisons.',
       r.history_warning && 'History includes a flagged source anomaly.', ratio?.up_means, ratio?.source].filter(Boolean);
@@ -457,8 +458,9 @@
       ${c?`<p>Technicals ${esc(c.last_bar_date)} · ${c.matched?'aligned':'<b class="warn">separate or stale bar</b>'}
         · net ${signed(c.net,0)}/5 · 1d ${signed(c.change_1,0)} · 5d ${signed(c.change_5,0)} · new ${esc(c.new.join(', ')||'none')}</p>`:''}
       ${cot?`<p>CFTC ${esc(cot.contract)} · ${cot.group==='mm'?'managed money':'leveraged'} · ${esc(cot.report_date)}
-        ${cot.late?'<b class="warn"> delayed</b>':''} · quote z ${signed(cot.quote_z3y,2)} vs contract z ${signed(cot.net_z3y,2)} (3y)</p>`:''}
-      ${peer?`<p>Peers ${esc(peer.horizon)} · ${esc(peer.flag||'inside band')} · quote z ${signed(peer.quote_z,2)} · ${esc(peer.last_bar_date)} ${peer.matched?'':'· unmatched'}</p>`:''}
+        ${cot.late?'<b class="warn"> delayed</b>':''} · quote z ${signed(cot.quote_z3y,2)} vs contract z ${signed(cot.net_z3y,2)} · up to 156 weekly reports, gaps can extend the window</p>`:''}
+      ${peer?`<p>Peers ${esc(peer.horizon)} · ${esc(peer.flag||'inside band')} · quote z ${signed(peer.quote_z,2)} · ${esc(peer.last_bar_date)} ${peer.matched?'':'· unmatched'}
+        <br>Laggards scan ${scan} · later scans can revise the same date${r.asset.endsWith('USD')?' · sign reversed from USD strength':''}</p>`:''}
       ${r.divergence?`<details><summary>Driver contributions and dates</summary>${gapHtml(r.divergence,esc,true)}</details>`:''}
       ${ladderHtml(r.flips,esc)}
       ${doc.context && r.bars ? '<details data-context><summary>State context · A58/C01 found no tradable edge</summary><div></div></details>' : ''}`;
