@@ -30,6 +30,11 @@ function addDays(d: string, n: number): string {
 // "10 Oct", "Fri 9 Oct", "tonight", "tomorrow" → ISO date, relative to the digest date.
 export function dateNear(s: string | null | undefined, ref: string): string | null {
   if (!s) return null;
+  const explicit = s.match(/^\s*(?:(?:on|[a-z]{3,9}),?\s+)?(\d{4}-\d{2}-\d{2})(?!\d)/i)?.[1];
+  if (explicit) {
+    const ms = Date.parse(explicit);
+    return Number.isFinite(ms) && new Date(ms).toISOString().slice(0, 10) === explicit ? explicit : null;
+  }
   if (/\b(today|tonight)\b/i.test(s)) return ref;
   if (/\btomorrow\b/i.test(s)) return addDays(ref, 1);
   const m = s.match(/\b(\d{1,2})\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\b(?:\s+(\d{4}))?/i);
@@ -101,9 +106,16 @@ export function resolvedTags(t: string): QEvent[] {
   }));
 }
 
+// Normalize only the delimiters before splitting the HTML. Keep links and escaped markup intact.
+const glyphs: Record<string, string> = { middot: '·', nbsp: ' ', uarr: '↑', darr: '↓', harr: '↔', rarr: '→' };
+const delimiters = (html: string) => html.replace(/&(middot|nbsp|[udhr]arr|#(?:[xX][\da-fA-F]+|\d+));/g, (entity, name) => {
+  const char = glyphs[name] ?? decodeEntities(entity);
+  return char === '\u00a0' ? ' ' : ' ·↑↓↔→'.includes(char) ? char : entity;
+});
+
 // One yellow tag → a move (the question's odds moved today), or null for a resolution tag.
 export function parseYellowTag(inner: string, d: string): { move?: QMove } | null {
-  const h = inner.replace(/&middot;|&#183;|&#xb7;/gi, '·');
+  const h = delimiters(inner);
   const t = text(h);
   const hm = t.match(/^\[(\d+)\]\s*(Q\d{2,})\s+NET\s*(↑↑|↓↓|↑|↓|↔)/i);
   if (!hm) return null;
@@ -129,7 +141,7 @@ export function parseYellowTag(inner: string, d: string): { move?: QMove } | nul
     move: {
       qid: hm[2].toUpperCase(), tag_n: Number(hm[1]), net, net_val, question,
       // Tags without a "resolves" field still carry the deadline in the question ("… by 9 Oct?").
-      resolves: dateNear(resolves_text, d) ?? dateNear(question?.match(/\b(?:by|through|before)\s+(?:[A-Z][a-z]{2}\s+)?(\d{1,2}\s+[A-Z][a-z]{2,8}(?:\s+\d{4})?)/)?.[1], d), // A14 TS-13: a written year is kept
+      resolves: dateNear(resolves_text, d) ?? dateNear(question?.match(/\b(?:by|through|before)\s+(?:[A-Z][a-z]{2}\s+)?(\d{4}-\d{2}-\d{2}|\d{1,2}\s+[A-Z][a-z]{2,8}(?:\s+\d{4})?)/)?.[1], d), // A14 TS-13: a written year is kept
       resolves_text, implied, priced, evidence,
     },
   };
@@ -172,7 +184,7 @@ function footerEvents(t: string, d: string): { events: QEvent[]; scorecard: Reco
 export function legacyBrief(body: string, d: string): QMove[] {
   const out: QMove[] = [];
   for (const pm of body.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)) {
-    const lines = pm[1].replace(/&middot;|&#183;/gi, '·').split(/<br\s*\/?>/i);
+    const lines = delimiters(pm[1]).split(/<br\s*\/?>/i);
     const hm = text(lines[0]).match(/^\d+\.\s*(Q\d{2,})\s*·\s*(.+?)(?:\s*·\s*resolves\s+(.+))?$/);
     const netLine = lines.map(text).find((l) => /^NET\s*(↑↑|↓↓|↑|↓|↔)/.test(l));
     if (!hm || !netLine) continue;
@@ -200,11 +212,11 @@ export function extractQuestions(html: string, d: string): DigestQuestions {
   for (const inner of balanced(body, 'span', YELLOW)) {
     const r = parseYellowTag(inner, d);
     if (r?.move && !moves.has(r.move.qid)) moves.set(r.move.qid, r.move);
-    events.push(...resolvedTags(text(inner.replace(/&middot;|&#183;/gi, '·'))));
+    events.push(...resolvedTags(text(delimiters(inner))));
   }
   for (const mv of legacyBrief(body, d)) if (!moves.has(mv.qid)) moves.set(mv.qid, mv);
   for (const inner of balanced(body, 'div', RED)) {
-    const t = text(inner.replace(/&middot;|&#183;/gi, '·'));
+    const t = text(delimiters(inner));
     const m = t.match(/^\[(\d+)\]\s*NEW SCENARIO\s+(T\d{2,})\s*(?:·\s*)?(Update:\s*)?(.*?)\s*(?:[—–]\s|$)/i);
     if (!m) continue;
     const indep = t.match(/independent sources(?: to date)?\s*:?\s*(\d+)/i);
@@ -214,7 +226,7 @@ export function extractQuestions(html: string, d: string): DigestQuestions {
       becomes_if: becomes ? becomes[1].slice(0, 300) : null, text: t.slice(0, 900),
     } });
   }
-  const all = text(body.replace(/&middot;|&#183;/gi, '·'));
+  const all = text(delimiters(body));
   for (const m of all.matchAll(/\[(\d+)\]\s*CROWD EXTREME\s*:\s*(.+?)(?=\s\[\d+\]\s|$)/gi)) {
     events.push({ qid: `C${m[1]}`, kind: 'crowd', body: { tag_n: Number(m[1]), text: m[2].slice(0, 600) } });
   }

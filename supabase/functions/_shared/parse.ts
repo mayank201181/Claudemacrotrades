@@ -135,10 +135,12 @@ export interface Digest {
 const MONTHS: Record<string, number> = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
 
 export function digestDate(subject: string): string | null {
-  const m = subject.match(/(\d{1,2})\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+(\d{4})/i);
+  // The edition precedes references in the subject. A later ISO date cannot displace a written edition date.
+  const m = subject.match(/(?<!\d)(?:(\d{4}-\d{2}-\d{2})|(\d{1,2})\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+(\d{4}))(?!\d)/i);
   if (!m) return null;
-  const mo = MONTHS[m[2].toLowerCase().slice(0, 3)];
-  return `${m[3]}-${String(mo).padStart(2, '0')}-${String(Number(m[1])).padStart(2, '0')}`;
+  // An impossible edition date is unusable. Never promote a later reference or the message timestamp.
+  const d = m[1] || [m[4], String(MONTHS[m[3].toLowerCase().slice(0, 3)]).padStart(2, '0'), m[2].padStart(2, '0')].join('-');
+  return Number.isFinite(Date.parse(d)) && new Date(d).toISOString().slice(0, 10) === d ? d : null;
 }
 
 function sectionKey(title: string): string {

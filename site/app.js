@@ -335,6 +335,7 @@
       if (feed) await renderFeed(feed, true);
       else if (state.tab === 'themes') await renderThemes();
       else if (state.tab === 'trades') await renderTrades();
+      else if (SCORES[state.tab]) await renderScores(state.tab, true);
     } finally {
       refreshing = false;
     }
@@ -498,11 +499,14 @@
   const feedState = {};
 
   async function renderFeed(family, force = false) {
+    if (feedTab() !== family) return; // a previous family's date control may still be settling
     const my = ++seq;
     const fs = (feedState[family] ||= { index: null, date: null, source: null, rows: {} });
     const active = () => my === seq && feedTab() === family;
     if (force || !fs.index?.length || Date.now() - fs.at >= refreshAfter) {
       $('#feedMeta').textContent = '';
+      $('#feedDate').innerHTML = '';
+      $('#feedDate').onchange = $('#feedPrev').onclick = $('#feedNext').onclick = null;
       $('#sourceSeg').innerHTML = '';
       $('#feedBody').innerHTML = '<div class="muted">Loading…</div>';
       try {
@@ -515,7 +519,7 @@
         fs.rows = {};
       } catch {
         if (active()) {
-          $('#feedDate').innerHTML = '';
+          fs.at = 0;
           failedRead('feed', () => renderFeed(family, true));
         }
         return;
@@ -531,6 +535,7 @@
     $('#feedBody').innerHTML = '<div class="muted">Loading…</div>';
     const key = fs.date;
     $('#feedMeta').textContent = '';
+    $('#sourceSeg').innerHTML = '';
     try {
       const next = fs.rows[key] || await rpc('dash_feed', { p_family: family, p_d: key });
       if (!active()) return;
@@ -541,10 +546,14 @@
       return;
     }
     const rows = fs.rows[key] || [];
+    if (!rows.length) {
+      $('#feedBody').innerHTML = '<div class="card empty">Nothing for this date.</div>';
+      return;
+    }
     const sources = [...new Set(rows.map((r) => r.source))];
     const pref = [fs.source, state.model, 'preny', 'prelondon', 'carbon', 'opus', 'fable', 'chatgpt', 'grokbot', 'gemini', 'claude'];
     const src = pref.find((s) => s && sources.includes(s)) || sources[0];
-    fs.source = src;
+    // Only a click pins a source. An automatic Pre-London choice should advance when Pre-NY arrives.
     $('#sourceSeg').innerHTML = sources.length > 1 ? sources.map((s) => `<button data-src="${s}" class="${s === src ? 'active' : ''}">${esc(SOURCE_NAME[s] || s)}</button>`).join('') : '';
     $('#sourceSeg').hidden = sources.length < 2;
     document.querySelectorAll('#sourceSeg button').forEach((b) => (b.onclick = () => { fs.source = b.dataset.src; renderFeed(family); }));
@@ -552,11 +561,16 @@
     $('#feedMeta').textContent = `${SOURCE_NAME[src] || src} · ${parts.length > 1 ? parts.length + ' emails' : (parts[0]?.subject || '').replace(/^.*?—\s*/, '').slice(0, 80)}`;
     const qOnly = family === 'takeaways' && state.tab === 'questions';
     const openRe = qOnly ? /question|qxx/i : FEEDS[family].open;
+    const included = s => !qOnly || /question|qxx|brier|scorecard/i.test(s.title);
+    if (!parts.some(r => (!qOnly && r.intro?.trim()) || (r.sections || []).some(included))) {
+      $('#feedBody').innerHTML = `<div class="card empty">${qOnly ? 'No questions section' : 'No displayable sections'} in this edition.</div>`;
+      return;
+    }
     if (family === 'takeaways' && state.tab === 'themes') { $('#feedBody').innerHTML = parts.map((r) => geminiThemes(r, parts.length > 1)).join('') || '<div class="card empty">Nothing for this date.</div>'; return; }
     $('#feedBody').innerHTML = (qOnly ? '<p class="note">Gemini keeps its own open questions; they are shown as each edition printed them (not scored here).</p>' : '') + parts.map((r) => `
       ${parts.length > 1 ? `<h2 class="sec">${esc(r.subject)}</h2>` : ''}
       ${r.intro && !qOnly ? `<div class="card rich small" style="margin-bottom:12px">${r.intro}</div>` : ''}
-      ${(r.sections || []).filter((s) => !qOnly || /question|qxx|brier|scorecard/i.test(s.title)).map((s, i) => `<div class="card" style="margin-bottom:10px"><details ${openRe.test(s.title) || (i === 0 && !r.sections.some((x) => openRe.test(x.title))) ? 'open' : ''}>
+      ${(r.sections || []).filter(included).map((s, i) => `<div class="card" style="margin-bottom:10px"><details ${openRe.test(s.title) || (i === 0 && !r.sections.some((x) => openRe.test(x.title))) ? 'open' : ''}>
         <summary><b>${esc(s.title || 'Digest')}</b></summary><div class="rich">${s.html}</div></details></div>`).join('')}
     `).join('') || '<div class="card empty">Nothing for this date.</div>';
   }
@@ -643,12 +657,14 @@
     if (!g) { $('#themesBody').innerHTML = '<div class="card empty">Not found.</div>'; return; }
     $('#digestMeta').textContent = `built ${g.built || '—'} SGT`;
     const sub = (g.subject || '').split('|').slice(1).join('|').trim();
-    const secs = (g.sections || []).filter((s) => ['radar', 'tape', 'ledger', 'synthesis', 'stances', 'odds'].includes(s.key) || /ODDS BOARD/i.test(s.title || ''));
+    const secs = (g.sections || []).filter((s) => s.key !== 'themes_intro' &&
+      (['radar', 'tape', 'ledger', 'synthesis', 'stances', 'odds'].includes(s.key) || /ODDS BOARD/i.test(s.title || '')));
     const nameOf = { radar: 'Radar', tape: 'Tape', ledger: 'Ledger', synthesis: 'Cross-theme synthesis & caveats', stances: 'Stance shifts', odds: 'Open questions · odds board' };
     $('#themesBody').innerHTML = `
       ${sub ? `<div class="subject">Odds moved: ${esc(sub)}</div>` : ''}
       <div class="card sixty"><h2 class="sec">The last 24h in 60 seconds</h2>${(g.sections || []).filter((s) => s.key === 'sixty_intro').map((s) => `<div class="rich small">${s.html}</div>`).join('')}<ol class="rich">${(g.sixty || []).map((li) => `<li>${li}</li>`).join('')}</ol></div>
       <h2 class="sec">Themes</h2>
+      ${!SHARE ? (g.sections || []).filter(s => s.key === 'themes_intro').map(s => `<div class="card rich">${s.html}</div>`).join('') : ''}
       ${(g.themes || []).map((t) => `
         <article class="card theme">
           <h3>${t.n}. ${esc(t.title)}</h3>
@@ -776,12 +792,33 @@
   }
 
   const isClosed = (t) => /^closed/.test(t.status || '');
+  const markDay = d => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d)
+    && Number.isFinite(Date.parse(d)) && new Date(d).toISOString().slice(0, 10) === d;
+  // An hourly stamp needs a zone. Check a touch too, before granting the frozen-mark exception.
+  const observed = s => markDay(d10(s)) && /[T ](?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z|[+-]\d\d:\d\d)$/.test(s)
+    && Date.parse(s) <= Date.now();
+  const liveMark = t => observed(t.live?.as_of) && (t.live.touched_at == null || observed(t.live.touched_at)) ? t.live : null;
+  const markedR = r => (typeof r === 'number' || (typeof r === 'string' && r.trim() !== '')) && Number.isFinite(Number(r));
+  const hasLiveR = t => markedR(liveMark(t)?.r);
+  // A sleeve without an hourly price can use its Sunday book mark. Keep the observation date beside that R.
+  const weeklyDate = (t, m) => {
+    if (!markDay(m?.d) || m.d > sgtToday()) return false;
+    const fill = d10(t.filled);
+    // A fill before 08:00 SGT can still be in the prior UTC session.
+    const early = /^\d{4}-\d\d-\d\d\s+0?[0-7]:[0-5]\d\s*SGT/.test(t.filled);
+    return !markDay(fill) || Date.parse(m.d) >= Date.parse(fill) - (early ? 86400000 : 0);
+  };
+  const weeklyMark = t => {
+    if (t.status !== 'open' || t.asofOpen || t.tclass !== 'macro' || hasLiveR(t)) return null;
+    const m = t.marks?.at(-1);
+    return weeklyDate(t, m) && markedR(m.r) ? m : null;
+  };
   const curR = (t) => {
     if (isClosed(t)) return n(t.result_r);
     if (t.status !== 'open') return null; // pending, missed, void, vetoed carry no R
-    if (t.live?.r != null && Number.isFinite(Number(t.live.r)) && Number.isFinite(Date.parse(t.live.as_of))) return n(t.live.r);
+    if (hasLiveR(t)) return n(t.live.r);
     // Only a historical view or the weekly sleeve can use a book mark.
-    if (!t.asofOpen && t.tclass !== 'macro') return null;
+    if (!t.asofOpen) return n(weeklyMark(t)?.r);
     return t.marks?.length ? n(t.marks[t.marks.length - 1].r) : null;
   };
 
@@ -813,7 +850,7 @@
     return h < 2 ? '' : `stale by ${Math.floor(h)} h`;
   }
   // The hourly mark of an open trade in the latest book; a frozen convexity mark (touched or settled) does not age.
-  const liveAsOf = (t) => (t.status === 'open' && t.live?.as_of && t.live.touched_at == null && t.live.settled_px == null ? new Date(t.live.as_of).getTime() : NaN);
+  const liveAsOf = (t) => (t.status === 'open' && hasLiveR(t) && t.live.touched_at == null && t.live.settled_px == null ? Date.parse(t.live.as_of) : NaN);
   const staleTxt = (t) => markAgeLabel(liveAsOf(t), Date.now(), t);
   const staleTag = (t) => { const s = staleTxt(t); return s ? ` <b class="ti-lag" title="Hourly mark of ${esc(sgtTime(t.live.as_of))}; expected within the last 2 market hours">${s}</b>` : ''; };
   function staleBanner(data) {
@@ -837,13 +874,22 @@
   const sizedSum = (set, f) => (set.some((t) => sizeOf(t) != null) ? ` · sized ${fmtR(set.reduce((a, t) => a + (sizedR(t, f(t)) || 0), 0))}` : '');
   // A closed trade with no booked result (some Gemini closes) is "no result": never summed as 0R, never counted.
   const noResult = (t) => isClosed(t) && n(t.result_r) == null;
-  const rCell = (t, r) => (noResult(t) ? '<span class="muted">no result</span>' : `<b>${fmtR(r)}</b>${sizedTag(t, r)}`);
+  const rCell = (t, r) => (noResult(t) ? '<span class="muted">no result</span>' : `<b>${fmtR(r)}</b>${sizedTag(t, r)}`)
+    + (t.status === 'open' && t.live && !hasLiveR(t) ? '<div class="ti-lag small">Hourly mark excluded</div>' : '');
 
   // ---------- convexity cards (rule R01): 1R = the premium, R = the model value; never summed with linear R ----------
   const isConvex = (t) => t.tclass === 'convexity';
   // Durable: the three-month sleeve (Fable Mnn, class macro) and Gemini's Sxx structural book. Kept out of the daily
   // book's figures, with their own score box (the sleeve's rule: never in the daily book's cum R).
   const isDurable = (t) => t.tclass === 'macro' || t.tclass === 'structural';
+  // The weekly scorecard's flat band applies to the daily linear books only (docs/weekly_review.md).
+  const closeClass = (t) => {
+    const r = n(t.result_r);
+    if (!isClosed(t) || !Number.isFinite(r)) return null;
+    const daily = (t.model || state.model) !== 'gemini' && !isDurable(t) && !isConvex(t);
+    if (!r || (daily && Math.abs(r) < 0.1)) return 'flat';
+    return r > 0 ? 'won' : 'lost';
+  };
   const isActive = (t) => t.status === 'open' || t.status === 'pending';
   const cmeta = (t) => t.meta || {};
   const isSpreadCard = (t) => /^(cs|ps)$/.test(cmeta(t).struct || '');
@@ -882,7 +928,7 @@
   // (at most 0.005 × p0fill, about 0.15 point).
   const paidOf = (t) => {
     const r = n(t.itd ? t.itd.result_r : t.result_r), p0f = p0fillOf(t);
-    if (t.live?.paid != null) return n(t.live.paid);
+    if (liveMark(t)?.paid != null) return n(t.live.paid);
     if (r == null) return null;
     if (!isSpreadCard(t) && /^closed-(touch|expiry)$/.test(t.status || '')) return r > 0 ? 1 : 0;
     return p0f == null ? null : Math.min(1, Math.max(0, (r + 1) * p0f));
@@ -893,7 +939,9 @@
     const stale = rows.length - fresh.length;
     const unmarked = rows.filter((t) => curR(t) == null).length;
     const total = unmarked || !fresh.length ? null : fresh.reduce((a, t) => a + curR(t), 0);
-    const note = stale ? ` <b class="ti-lag">(${stale} stale excluded)</b>` : '';
+    const weekly = fresh.map(t => d10(weeklyMark(t)?.d)).filter(Boolean).sort();
+    const note = (stale ? ` <b class="ti-lag">(${stale} stale excluded)</b>` : '')
+      + (weekly.length ? ` · ${weekly.length > 1 ? 'oldest ' : ''}weekly mark ${esc(weekly[0])}` : '');
     return { fresh, unmarked, total, note };
   }
   function convexityStat(trades, asof) {
@@ -960,11 +1008,13 @@
     const trades = all.filter((t) => !isConvex(t) && !isDurable(t));
     const dur = all.filter(isDurable);
     const closed = trades.filter(isClosed), open = trades.filter((t) => t.status === 'open'), pending = trades.filter((t) => t.status === 'pending');
-    const missed = trades.filter((t) => /missed|void|vetoed/.test(t.status || ''));
+    const count = status => trades.filter(t => t.status === status).length;
+    const missed = count('missed'), voided = count('void'), vetoed = count('vetoed');
     const cx = convexityStat(all, data.asof);
     const tw = twinStat(trades);
     const scored = closed.filter((t) => !noResult(t)), noRes = closed.length - scored.length;
-    const wins = scored.filter((t) => n(t.result_r) > 0).length;
+    const wins = scored.filter(t => closeClass(t) === 'won').length;
+    const flats = scored.filter(t => closeClass(t) === 'flat').length;
     const cum = scored.reduce((a, t) => a + n(t.result_r), 0);
     const { fresh, unmarked, total: openR, note } = openMarks(open, data.asof);
     const notCarded = tested.filter((x) => x.verdict === 'not carded');
@@ -977,8 +1027,8 @@
     const stat = (k, v, s, c = '') => `<div class="stat"><div class="k">${k}</div><div class="v ${c}">${v}</div><div class="s">${s}</div></div>`;
     $('#analytics').innerHTML = [
       staleBanner(data),
-      stat('Closed', `${scored.length}`, `${wins} win${wins === 1 ? '' : 's'} · ${missed.length} missed${noRes ? ` · ${noRes} no result, not counted` : ''}`),
-      stat(data.period ? `Realised ${data.period.year}` : 'Realised', fmtR(cum), `sum of closed ${cx ? 'linear ' : ''}trades, 1R each${data.period ? ', carried ones from their 31 Dec mark' : ''}${sizedSum(scored, (t) => t.result_r)}`, cls(cum)),
+      stat('Closed', `${scored.length}`, `${wins} win${wins === 1 ? '' : 's'}${flats ? ` · ${flats} flat` : ''} · ${missed} missed${voided ? ` · ${voided} void` : ''}${vetoed ? ` · ${vetoed} vetoed` : ''}${noRes ? ` · ${noRes} no result, not counted` : ''}`),
+      stat(data.period ? `Realised ${data.period.year}` : 'Realised', fmtR(cum), `sum of closed ${cx ? 'linear ' : ''}trades, 1R each${data.period ? ', carry basis shown per trade' : ''}${sizedSum(scored, (t) => t.result_r)}`, cls(cum)),
       // The count is every open trade, as the Open chip below counts them; durable and convexity ones are named in
       // brackets and kept out of the marked R, which is the daily linear book's (his ask, 3 Dec 2026).
       (() => {
@@ -1014,9 +1064,10 @@
       (state.period === 'ytd' && window.MacroDeskYTD?.annualDay?.(t.closed || t.last_seen) === viewDay())) },
     open: { label: 'Open', test: (t) => t.status === 'open' },
     pending: { label: 'Pending', test: (t) => t.status === 'pending' },
-    won: { label: 'Won', test: (t) => isClosed(t) && n(t.result_r) > 0 },
-    lost: { label: 'Lost', test: (t) => isClosed(t) && n(t.result_r) != null && n(t.result_r) <= 0 },
-    missed: { label: 'Missed / void', test: (t) => /missed|void|vetoed/.test(t.status || '') },
+    won: { label: 'Won', test: t => closeClass(t) === 'won' },
+    lost: { label: 'Lost', test: t => closeClass(t) === 'lost' },
+    flat: { label: 'Flat', test: t => closeClass(t) === 'flat' },
+    missed: { label: 'Missed / void / vetoed', test: (t) => /missed|void|vetoed/.test(t.status || '') },
     durable: { label: 'Durable (3-month)', test: (t) => isDurable(t) },
   };
   // Entry and exit dates under the status, so they show on a phone too (his ask 1 Dec 2026).
@@ -1042,7 +1093,7 @@
       : trades;
     const rows = ordered.map((t) => {
       if (isConvex(t)) return convexRow(t);
-      const r = curR(t); const lv = t.live;
+      const r = curR(t); const lv = liveMark(t), weekly = weeklyMark(t);
       const flags = lv && t.status === 'open' ? [lv.stop_closed_h ? '<span class="neg">stop closed (hourly)</span>' : lv.stop_closed ? '<span class="neg">stop closed (daily)</span>' : lv.stop_touched ? '<span class="warn">stop touched intraday</span>' : '', lv.target_touched ? '<span class="pos">target touched</span>' : lv.target_closed ? '<span class="pos">target closed</span>' : ''].filter(Boolean).join(' · ') : '';
       const id = `${t.model}-${t.pid}`; const isOpen = state.open.has(id);
       return `<tr class="click" data-id="${id}">
@@ -1053,7 +1104,7 @@
           <td class="num">${lvl(t.entry)}</td><td class="num">${lvl(t.stop)}</td><td class="num">${lvl(t.target)}</td>
           <td class="num hide-sm">${fmt(t.rr)}</td>
           <td class="num hide-sm">${t.p != null ? `${fmt(t.p, 0)}%` : '—'} / ${fmtR(t.ev)}${thinTag(t)}</td>
-          <td class="num">${t.status === 'open' && lv ? px(lv.price) : isClosed(t) ? 'closed' : t.asofOpen && t.marks?.length ? lvl(t.marks[t.marks.length - 1].mark) : '—'}<div class="muted small">${t.status === 'open' && lv ? ago(lv.as_of) + staleTag(t) : t.asofOpen && t.marks?.length ? 'mark ' + esc(d10(t.marks[t.marks.length - 1].d)) : esc((t.closed || '').slice(0, 10))}</div></td>
+          <td class="num">${weekly ? lvl(weekly.mark) : t.status === 'open' && lv ? px(lv.price) : isClosed(t) ? 'closed' : t.asofOpen && t.marks?.length ? lvl(t.marks[t.marks.length - 1].mark) : '—'}<div class="muted small">${weekly ? 'weekly mark ' + esc(d10(weekly.d)) : t.status === 'open' && lv ? ago(lv.as_of) + staleTag(t) : t.asofOpen && t.marks?.length ? 'mark ' + esc(d10(t.marks[t.marks.length - 1].d)) : esc((t.closed || '').slice(0, 10))}</div></td>
           <td class="num ${cls(r)}">${rCell(t, r)}</td>
         </tr>${isOpen ? `<tr class="detail"><td colspan="11">${tradeDetail(t)}</td></tr>` : ''}`;
     }).join('');
@@ -1061,16 +1112,17 @@
     $('#tradesBody').innerHTML = `${asofNote}${chips}${trades.length ? '' : '<div class="card empty">No trades in this group.</div>'}<div class="tablewrap" ${trades.length ? '' : 'hidden'}><table class="grid"><thead><tr>
       <th>P</th><th>Trade</th><th>Status</th><th class="hide-sm">Opened</th><th>Entry</th><th>Stop</th><th>Target</th><th class="hide-sm">R:R</th><th class="hide-sm">p / EV</th><th>Mark</th><th>R</th>
       </tr></thead><tbody>${rows}</tbody></table></div>
-      ${state.model === 'gemini' ? '<p class="note">Gemini book (Pxx tactical, Sxx 3-month structural), lifted from the Carbon edition each morning. Open trades: Gemini\'s levels (forwards and NDFs shifted to spot by the card\'s spot ref), R marked hourly with our own prices, not Gemini\'s. Closed P01-P18, S01 and S05: R as Gemini booked them. A trade the book stops listing for three days is closed at our last mark.</p>' : ''}
+      ${state.model === 'gemini' ? '<p class="note">The Gemini book reads Carbon and Pipeline Neon. A pending order waits for the edition reporting its fill. Hourly R uses desk prices. Imported history keeps its original booked R. Forward and NDF levels shift to spot when the card supplies a spot reference. A dropped open card needs a recent mark to record a result. Wins and losses use the sign of the selected period’s R.</p>' : `<p class="note">Daily linear cards use the selected period’s R. A win starts at +0.10R and a loss at −0.10R. Closes inside the band are flat. Durable and convexity filters use the sign of R.</p>`}
       ${all.some((t) => t.tclass === 'macro') ? '<p class="note">Durable (Mnn): the three-month sleeve, carded by the Sunday task from the fundamentals base and loaded each week from its Drive file. Stop and target are judged on daily closes; R is the hourly mark where a Yahoo price exists, else the sleeve\'s own weekly mark. Never in the daily book\'s totals.</p>' : ''}
-      <p class="note">Levels are exactly as carded and never edited except by a logged roll. R on open trades is the latest hourly mark; the book's official exits use daily closes (trade_book_spec), so an intraday touch is flagged, not booked.${anyCx ? ' · convexity: 1R = premium, R = model value' : ''}</p>`;
+      ${state.model !== 'gemini' ? '<p class="note">Daily linear exits use a target touch and a stop on an hourly close. If both occur in the same bar the stop takes precedence. The flags show what the marker observed. The book records the exit.</p>' : ''}
+      ${anyCx ? '<p class="note">For convexity, 1R is the premium. Open R uses the model mark.</p>' : ''}`;
     bindRows(data);
     document.querySelectorAll('#tfilterSeg button').forEach((b) => (b.onclick = () => { state.tfilter = b.dataset.f; store('tfilter', state.tfilter); state.open.clear(); renderEntered(data); }));
   }
 
   // A convexity row: Stop —, Target = strike or barrier and its distance, R = the model mark, next = cut · left n.
   function convexRow(t) {
-    const r = curR(t); const lv = t.live; const g = cmeta(t);
+    const r = curR(t); const lv = liveMark(t); const g = cmeta(t);
     const live = lv && t.status === 'open';
     const mark = live ? n(lv.price) : null;
     const st = g.struct || '';
@@ -1115,10 +1167,11 @@
   }
 
   function tradeDetail(t) {
-    const marks = (t.marks || []).slice().reverse().map((m) => `<tr><td class="mono">${esc(m.d)}</td><td class="num">${lvl(m.mark)}</td><td class="num ${cls(m.r)}">${fmtR(m.r)}</td><td>${esc(m.note || '')}</td></tr>`).join('');
+    const visibleMarks = t.tclass === 'macro' && !t.asofOpen ? (t.marks || []).filter(m => weeklyDate(t, m)) : t.marks;
+    const marks = (visibleMarks || []).slice().reverse().map((m) => `<tr><td class="mono">${esc(m.d)}</td><td class="num">${lvl(m.mark)}</td><td class="num ${cls(m.r)}">${fmtR(m.r)}</td><td>${esc(m.note || '')}</td></tr>`).join('');
     const log = (t.log || []).slice().reverse().map((l) => `<li><span class="mono">${esc(l.d)}</span> — ${esc(l.text)}</li>`).join('');
     const meta = t.meta || {};
-    const lv = t.live;
+    const lv = liveMark(t);
     return `<div class="dgrid">
       <div><h4>Why — thesis</h4><div>${esc(t.thesis || '—')}</div>
         <h4 style="margin-top:10px">Invalidation</h4><div>${esc(t.invalidation || '—')}</div>
@@ -1285,15 +1338,26 @@
   const verdictPill = (v) => (v ? `<span class="pill ${v === 'HIT' ? 'open' : v === 'MISS' ? 'missed' : 'closed'}">${esc(v)}</span>` : '<span class="muted">—</span>');
   const statBox = (k, v, s, c = '') => `<div class="stat"><div class="k">${k}</div><div class="v ${c}">${v}</div><div class="s">${s}</div></div>`;
 
-  async function renderScores(tab) {
+  async function renderScores(tab, force = false) {
     const body = $('#scoresBody');
     body.innerHTML = '<div class="muted">Loading…</div>';
-    const my = ++seq;
+    const my = ++seq, active = () => my === seq && state.tab === tab;
     const key = tab === 'voices' ? `voices:${vscope()}` : tab;
-    try { if (!scoreCache[key]) scoreCache[key] = await rpc(SCORES[tab], tab === 'voices' ? { p_scope: vscope() } : undefined); }
-    catch (e) { if (my === seq) body.innerHTML = `<div class="card empty">Could not load: ${esc(e.message || e)}</div>`; return; }
-    if (my !== seq || state.tab !== tab) return;
-    const d = scoreCache[key];
+    if (force || !scoreCache[key] || Date.now() - scoreCache[key].at >= refreshAfter) {
+      try {
+        const data = await rpc(SCORES[tab], tab === 'voices' ? { p_scope: vscope() } : undefined);
+        if (!active()) return; // guard the cache as well as the visible panel
+        if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error();
+        scoreCache[key] = { at: Date.now(), data };
+      } catch {
+        if (active()) {
+          delete scoreCache[key];
+          failedRead('scores', () => renderScores(tab, true));
+        }
+        return;
+      }
+    }
+    const d = scoreCache[key].data;
     if (tab === 'questions') renderQuestions(d); else if (tab === 'voices') renderVoices(d); else renderReview(d);
   }
 
@@ -1349,7 +1413,7 @@
       <h2 class="sec" style="margin-top:18px">New-scenario themes printed (red blocks)</h2>
       <div class="tablewrap"><table class="grid"><thead><tr><th>T</th><th>Theme</th><th>First</th><th>Last</th><th>Printed</th><th>Indep. sources</th></tr></thead>
         <tbody>${(d.themes || []).filter((t) => t.model === state.model).map((t) => `<tr><td class="mono">${esc(t.tid)}</td><td>${esc(t.label || '')}${t.becomes_if ? `<div class="muted small">becomes a question if: ${esc(t.becomes_if)}</div>` : ''}</td><td class="num">${esc(t.first)}</td><td class="num">${esc(t.last)}</td><td class="num">${t.printed}</td><td class="num">${t.indep ?? '—'}</td></tr>`).join('') || '<tr><td colspan="6" class="muted">none</td></tr>'}</tbody></table></div>`;
-    bindScoreRows();
+    bindScoreRows(d);
   }
 
   function questionDetail(q) {
@@ -1445,7 +1509,7 @@
       ${attentionTable(d.attention || [])}`;
     document.querySelectorAll('#vminSeg button').forEach((b) => (b.onclick = () => { store('vmin', b.dataset.k); renderVoices(d); }));
     document.querySelectorAll('#vscopeSeg button').forEach((b) => (b.onclick = () => { store('vscope', b.dataset.s); state.open.clear(); renderScores('voices'); }));
-    bindScoreRows();
+    bindScoreRows(d);
     document.querySelectorAll('#scoresBody tr.click[data-voice]').forEach(async (tr) => {
       if (!state.open.has(tr.dataset.id)) return;
       const cell = document.getElementById(`vd-${tr.dataset.voice}`);
@@ -1520,11 +1584,10 @@
       ${lessons.map((l) => `<div class="card" style="margin-bottom:10px"><div class="row"><b>Week of ${esc(l.wk)}</b> <span class="muted">${esc(l.title || '')}</span></div><div class="rich">${para(l.body)}</div></div>`).join('') || '<div class="card empty">The first weekly review runs on Saturday.</div>'}`;
   }
 
-  function bindScoreRows() {
+  function bindScoreRows(d) {
     document.querySelectorAll('#scoresBody tr.click').forEach((tr) => (tr.onclick = (e) => {
       if (e.target.closest('a')) return;
       const id = tr.dataset.id; state.open.has(id) ? state.open.delete(id) : state.open.add(id);
-      const d = scoreCache[state.tab === 'voices' ? `voices:${vscope()}` : state.tab];
       if (state.tab === 'questions') renderQuestions(d); else if (state.tab === 'voices') renderVoices(d);
     }));
   }

@@ -193,7 +193,7 @@ async function writeGeminiBook(sql: Db, d: string, sentAt: string, sections: { t
       proxy: t.proxy, opened: t.opened, filled: t.filled, ref: t.ref, entry: t.entry, stop: t.stop, target: t.target, rr: t.rr,
       // A card Gemini prints as closed has no machine-readable exit: result_r is written as null (never 0) and
       // meta.close_basis says why. dash.trades.result_r is not touched on a re-ingest either.
-      closed: live ? null : d, exit_reason: live ? null : 'view', result_r: null, structure: t.structure,
+      closed: live ? null : d, exit_reason: t.status === 'closed-view' ? 'view' : null, result_r: null, structure: t.structure,
       thesis: t.thesis, invalidation: t.invalidation,
       meta: sql.json(meta), first_seen: d, last_seen: d,
     };
