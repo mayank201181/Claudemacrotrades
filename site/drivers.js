@@ -118,34 +118,55 @@
   // Markets that have not followed a broad move: residual z against a beta-weighted peer basket, the catch-up
   // direction and the momentum-turn trigger (close beyond MA5 or the prior 5-day close range). A flag, never a gate.
   function laggardBox(L, esc) {
-    if (!L) return '';
+    const heading = '<h2 class="sec dv-sec">Laggards: who has not followed the move</h2>';
+    const age = Date.now() - Date.parse(L?.built_at);
+    if (!ok(age)) return heading + '<p class="ti-lag">Laggard scan unavailable.</p>';
+    if (age > 30 * 3600000) return heading +
+      `<p class="ti-lag">Stale scan · built ${sgt(L.built_at)} · over 30 hours old. Flags withheld.</p>`;
+    // A failed build can leave the prior file in place. Recheck each
+    // observation on the same UTC weekday clock as market pack L.
+    const day = 86400000, today = Math.floor(Date.now() / day);
+    const stamp = r => r.obs_date || r.h?.[r.horizon]?.date || r.trigger?.date;
+    function expired(r) {
+      const d = Date.parse(stamp(r)) / day;
+      if (!Number.isInteger(d) || d > today) return true;
+      let n = 0;
+      for (let i = today - 1; i > d; i--) {
+        const weekday = new Date(i * day).getUTCDay();
+        if (weekday > 0 && weekday < 6 && ++n > (L.thresholds?.max_overdue_sessions ?? 1)) return true;
+      }
+      return false;
+    }
+    const all = [...Object.values(L.rates || {}).flat(), ...(L.fx || [])].filter(r => r.flag);
+    const current = all.filter(r => r.flag !== 'stale' && r.trigger?.status !== 'STALE' && !expired(r));
+    const dated = r => `${r.key} (${stamp(r) || 'undated'})`;
     const lvl = (x, kind) => (ok(x) ? (kind === 'bp' ? x.toFixed(3) + '%' : x.toFixed(x >= 100 ? 2 : 4)) : '—');
     const row = (r, kind) => {
       const v = r.h[r.horizon] || {}, t = r.trigger || {}, u = kind === 'bp' ? 'bp' : '%', dp = kind === 'bp' ? 0 : 2;
-      const st = t.status === 'TRIGGERED' ? '<b style="color:var(--warn)">TRIGGERED</b>' : t.status ? '<b>ARMED</b>' : '—';
+      const st = t.status === 'TRIGGERED' ? '<b style="color:var(--warn)">TRIGGERED</b>' : t.status === 'ARMED' ? '<b>ARMED</b>' : '—';
       const lvls = t.rule ? `${esc(t.rule)}: MA5 ${lvl(t.ma5, kind)}, prior 5d ${lvl(t.prior5_low, kind)} to ${lvl(t.prior5_high, kind)}; last ${lvl(t.last, kind)}` : '';
       return `<tr><td><b>${esc(r.label || r.key)}</b><div class="muted small">to ${esc(v.date || t.date || '')} ${window.MacroDeskLagLabel?.(v.date || t.date) || ''}</div></td>
         <td>${esc(r.horizon || '')}</td>
-        <td class="num">${mv(v.move, u, dp)}<div class="muted small">peers ${mv(v.peer, u, dp)} · β ${f(r.beta)} → exp ${mv(v.expected, u, dp)}</div></td>
+        <td class="num">${mv(v.move, u, dp)}<div class="muted small">plain peer mean ${mv(v.peer, u, dp)}</div>
+          <div class="muted small">vol-adjusted basket ${s(v.peer_z, 1)}σ · β ${f(r.beta)} · exp ${mv(v.expected, u, dp)}</div></td>
         <td class="num">${s(v.z, 1)}</td>
         <td><b>${esc(r.direction || '')}</b></td>
         <td>${st}<div class="muted small">${lvls}</div>${ok(r.prints_5d) ? `<div class="muted small">DTCC prints 5d: ${r.prints_5d}</div>` : ''}</td></tr>`;
     };
-    const lag = [];
-    Object.entries(L.rates || {}).forEach(([ten, rows]) => (rows || []).filter((r) => r.flag === 'laggard').forEach((r) => lag.push(row({ ...r, label: `${r.key}`, }, 'bp'))));
-    (L.fx || []).filter((r) => r.flag === 'laggard').forEach((r) => lag.push(row(r, '%')));
-    const leaders = [...Object.values(L.rates || {}).flat(), ...(L.fx || [])].filter((r) => r.flag === 'leader').map((r) => r.key);
-    const thin = Object.values(L.rates || {}).flat().filter((r) => r.flag === 'thin').map((r) => r.key);
-    const stale = [...Object.values(L.rates || {}).flat(), ...(L.fx || [])].filter((r) => r.flag === 'stale').map((r) => `${r.key} (last data ${r.obs_date || 'n/a'})`);
-    const near = [...Object.values(L.rates || {}).flat(), ...(L.fx || [])].filter((r) => r.flag === 'near' && r.h?.[r.horizon])
-      .map((r) => `${r.key} ${r.horizon} z ${s(r.h[r.horizon].z, 1)}`);
+    const lag = current.filter(r => r.flag === 'laggard').map(r => row(r, L.fx?.includes(r) ? '%' : 'bp'));
+    const leaders = current.filter(r => r.flag === 'leader').map(dated);
+    const thin = current.filter(r => r.flag === 'thin').map(dated);
+    const stale = all.filter(r => !current.includes(r)).map(dated);
+    const near = current.filter(r => r.flag === 'near' && r.h?.[r.horizon])
+      .map(r => `${dated(r)} ${r.horizon} z ${s(r.h[r.horizon].z, 1)}`);
     const fails = (L.failures || []).length ? `<p class="note small" style="color:var(--warn)">Not loaded: ${esc(L.failures.join('; '))}.</p>` : '';
-    return `<h2 class="sec dv-sec">Laggards: who has not followed the move</h2>
-      <p class="note" style="margin:0 0 6px">Rates: 1Y and 2Y swap/OIS medians from the DTCC public trade tape. FX: USD pairs at 17:00 New York, + = USD up. Every move is vol-adjusted (divided by that market's own two-year realised sd) before comparing. A laggard's move over 1w, 1m or 3m sits ${L.thresholds?.z ?? 1.5}+ sd away from what its beta to the peer basket implied, against a peer move of ${L.thresholds?.peer_z ?? 1} sd or more. Catch-up = the peers' direction. ARMED until the momentum turn; TRIGGERED when the latest close crossed MA5 or the prior 5-day close range that way. Built ${sgt(L.built_at)}. A flag for judgment, not a signal: catch-up base rates are thin (Method below).</p>
+    return `${heading}
+      <p class="note" style="margin:0 0 6px">DTCC 1Y and 2Y swap/OIS medians use UTC trade dates. FX uses 17:00 New York log changes, positive for USD strength. The expected move uses a volatility-adjusted peer basket. The plain mean is for comparison only. Flags require residuals of at least ${L.thresholds?.z ?? 1.5}σ against a basket move of at least ${L.thresholds?.peer_z ?? 1}σ. A turn requires the latest close to cross MA5 or break the prior five closes’ range in the catch-up direction. Built ${sgt(L.built_at)}.</p>
       <div class="tablewrap"><table class="grid"><thead><tr><th>Market</th><th>Horizon</th><th class="num">Move vs peers</th><th class="num">Resid z</th><th>Catch-up</th><th>Status and trigger</th></tr></thead>
-      <tbody>${lag.join('') || '<tr><td colspan="6" class="muted">No laggard clears the bar today.</td></tr>'}</tbody></table></div>
+      <tbody>${lag.join('') || '<tr><td colspan="6" class="muted">No current laggard among available comparisons.</td></tr>'}</tbody></table></div>
       ${near.length ? `<p class="note small">Near the bar, watch only (residual z ${L.thresholds?.near_z ?? 1}–${L.thresholds?.z ?? 1.5}): ${esc(near.join(', '))}.</p>` : ''}
-      ${stale.length ? `<p class="note small">Stale, not armed (the market's own data stopped before the last completed session${L.expected_session ? ' ' + esc(L.expected_session) : ''}): ${esc(stale.join(', '))}.</p>` : ''}
+      ${stale.length ? `<p class="ti-lag">Stale · flags withheld for ${esc(stale.join(', '))}.</p>` : ''}
+      ${L.notes?.length ? `<p class="note small">History · ${esc(L.notes.join('. '))}.</p>` : ''}
       ${thin.length ? `<p class="note small">Thin DTCC tape (under ${L.thresholds?.min_prints_5d ?? 10} prints in 5 days), would flag but not shown as one: ${esc(thin.join(', '))}.</p>` : ''}
       ${leaders.length ? `<p class="note small">Leaders (ran ahead of their peers): ${esc(leaders.join(', '))}.</p>` : ''}${fails}`;
   }
@@ -180,7 +201,7 @@
         <li>Windows ${d.windows?.short ?? 20} and ${d.windows?.long ?? 60} sessions; every 60d read is compared with the same statistic over the last ${d.windows?.history_years ?? 5} years.</li>
         <li>From 1 June 2026 FX uses completed Yahoo hourly bars ending at 17:00 New York. Earlier history uses the next calendar day’s open as a proxy when available (no Monday open for Friday). Other daily inputs use completed venue sessions. Asian equity closes are earlier than the US ones, so links between them are understated.</li>
         <li>Rates: US 2y from the US Treasury par curve (FRED DGS2 for history), EUR 2y from the ECB AAA curve, JPY 2y from Japan's MOF; the spread uses same-date observations. The 1m rate and FX moves use the last 21 joint changes. Contributions link daily beta effects using the target’s prior cumulative return. USDCNY is Yahoo's onshore series (no daily CNH history there).</li>
-        <li>Laggards: beta = slope of the market's weekly changes on the mean of its peers' (G10 rates against G10; Asia, MXN and ZAR rates against G10 + Asia; each FX pair against the other 20 pairs) over two years; residual = move − β × peer move; z = residual ÷ its own two-year sd at that horizon. Thin DTCC days pool the last three report days. Base rates in docs/laggard_scan.md: FX 1w laggards caught up a little (about +0.1 sd, 55% of cases), 1m and 3m not on their own; a 1m laggard entered on the MA5 trigger did about +0.15 sd over 10 sessions against −0.01 for all MA5 triggers; prior desk studies (A3, A4) found Asia residuals do not revert.</li>
+        <li>Each market is excluded from its own basket. G10 rates use G10 peers, Asia and EM rates use G10 and Asia, and FX uses the other available USD pairs. Divide each move by its own trailing two-year standard deviation before averaging. Fit β on non-overlapping weeks, bounded at 0 and 3. Multiply β by the basket mean and the market’s own horizon volatility to get the expected move. Divide the residual by its trailing standard deviation for z. Thin DTCC days pool up to three report days. The weak historical catch-up results in docs/laggard_scan.md used the earlier unscaled basket.</li>
         <li>CFTC: net USD of leveraged funds and asset managers against seven G10 futures, USD bn at weekly spot.</li>
         <li>Rebuilt by a GitHub job after the New York close (about 06:40 SGT) and after the Asia close (about 18:40 SGT). The October 2026 drivers engine snapshot that failed its holdout is retired.</li>
       </ul></details>`;
