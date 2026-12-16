@@ -273,3 +273,23 @@ const row = {c:'New Zealand',i:'consumer_confidence',d:h.p[1][0],u:'Index, Westp
     result = subprocess.run(['node', '-e', code], cwd=ROOT, text=True, capture_output=True, check=True).stdout
     assert 'observations · Index, Westpac' in result and 'date,consumer_confidence (Index  Westpac)' in result
     assert 'percentage balance' not in result and 'History and row dates differ' in result
+
+
+def test_inegi_inpp_extracts_annual_direction_in_mixed_sentences():
+    import us_other
+
+    def change(sentence):
+        # INEGI 11501 structure with synthetic values. Month and year can differ in sign.
+        payload = [{"periodoInformacion": "Noviembre de 2026", "tituloIngles": "PPI",
+                    "resumenNoticia": "El INPP total, incluido petróleo, " + sentence + " a tasa anual."}]
+        row = dict(params=dict(kind='mx_release', tag='INPP'))
+        return us_other.parse(json.dumps(payload).encode(), row)[0]
+
+    assert change('disminuyó 2 % a tasa mensual e incrementó 3.5 %') == ('2026-11-30', 3.5)
+    assert change('creció 2% a tasa mensual y 3,5%')[1] == 3.5
+    assert change('aumentó 2% a tasa mensual y disminuyó 3,5%')[1] == -3.5
+    assert change('disminuyó 2% a tasa mensual y 3,5%')[1] == -3.5
+    assert change('cayó 3.5%')[1] == -3.5
+    for unknown in ('se movió 3.5%', '3.5%', 'creció -3.5%', 'aumentó 2% a tasa mensual y varió 3,5%'):
+        with pytest.raises(ValueError, match='INPP'):
+            change(unknown)
