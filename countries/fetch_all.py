@@ -339,6 +339,15 @@ def refresh(rows,previous,cutoff,workers,raw,requested_on):
         k=(r['country'],r['indicator']); code='/'.join(k)
         body,meta=known[finals.get(k) or resolved.get(k) or spec(r)]
         last=prior.get(code) or {}
+        horizon = cutoff
+        # SGS 432 can include the next local policy day after midnight SGT.
+        # Keep the published desk date but cap observations in Brasilia time.
+        if r['country'] == 'Brazil' and (r.get('splice_into') or r['indicator']) in (
+                'policy_rate', 'rates_curve_policy_rate', 'last_rate_change'):
+            local = datetime.fromisoformat(meta['fetch_utc']).astimezone(ZoneInfo('America/Sao_Paulo'))
+            horizon = min(cutoff, local.date().isoformat())
+            if (last.get('observation_date') or '') > local.date().isoformat():
+                last = {}
         # A line whose source was replaced starts clean: the old source's value is never carried under the new one,
         # and its date never blocks the new one (30 Nov 2026: five A36 lines showed the old aggregator value).
         if (last.get('module') and last['module']!=r['module']) or last.get('last_success_utc','')<changed.get(k,''): last={}
@@ -351,7 +360,7 @@ def refresh(rows,previous,cutoff,workers,raw,requested_on):
             points={}
             for d,v in data:
                 d=str(d); date.fromisoformat(d)
-                if d>cutoff:continue
+                if d>horizon:continue
                 if isinstance(v,(float,int)) and not math.isfinite(v):continue
                 if d in points and points[d]!=v:raise ValueError('Conflicting observations on '+d)
                 points[d]=v

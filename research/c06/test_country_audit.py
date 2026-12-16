@@ -293,3 +293,26 @@ def test_inegi_inpp_extracts_annual_direction_in_mixed_sentences():
     for unknown in ('se movió 3.5%', '3.5%', 'creció -3.5%', 'aumentó 2% a tasa mensual y varió 3,5%'):
         with pytest.raises(ValueError, match='INPP'):
             change(unknown)
+
+
+def test_brazil_policy_date_does_not_cross_midnight_with_singapore(monkeypatch):
+    rows = [r for r in feeds.read_map() if r['country'] == 'Brazil'
+            and r['indicator'] in ('policy_rate', 'policy_rate__pub', 'rates_curve_policy_rate',
+                                   'rates_curve_policy_rate__pub', 'last_rate_change')]
+    bis = b'TIME_PERIOD,OBS_VALUE\n2026-12-10,3\n2026-12-11,4\n2026-12-14,4\n'
+    br = json.dumps([dict(data=f'{d}/12/2026', valor='3' if d==10 else '5' if d==17 else '4')
+                     for d in (10,11,14,15,16,17)]).encode()
+
+    def build(utc, prior):
+        monkeypatch.setattr(feeds, 'get_batches', lambda keys, *_:
+                            {key: (br if 'bcb.gov.br' in key[1] else bis,
+                                   {'http': 200, 'fetch_utc': utc}) for key in keys})
+        return feeds.refresh(rows, prior, '2026-12-17', 1, None, utc)[0]
+
+    after = build('2026-12-17T03:00:00+00:00', {})
+    assert after['series']['Brazil/policy_rate']['observation_date'] == '2026-12-17'
+    assert after['series']['Brazil/last_rate_change']['value'] == '2026-12-17'
+    before = build('2026-12-16T17:47:30+00:00', after)
+    for i in ('policy_rate', 'rates_curve_policy_rate'):
+        assert before['series']['Brazil/' + i]['observation_date'] == '2026-12-16'
+    assert before['series']['Brazil/last_rate_change']['value'] == '2026-12-11'
