@@ -75,6 +75,18 @@ test('same-date revision or different chart date fails closed', async () => {
     assert.equal(el.querySelector('svg[role=img]'),null);
   }
 });
+test('no false chart endpoints when gross exposure or OI is unavailable', async () => {
+  const doc = sample('2026-12-14',4), h = series('2026-12-14',4);
+  doc.rows[0].spark = [1,2,3,null];
+  doc.rows[0].g.lev.net = null;
+  doc.rows[0].oi = null;
+  h.UNIT.lev[1] = null;
+  h.UNIT.oi = [null,null];
+  const {el,click} = await table(history => history ? h : doc);
+  assert.equal(el.querySelector('tr[data-id] svg'),null);
+  await click('tr.click');
+  assert.match(el.querySelector('svg[role=img]').textContent,/OI —/);
+});
 test('automatic cache expiry reloads the expanded chart', async () => {
   let count = 0;
   const {el,click,render,w} = await table(history => history ? series('2026-12-14',++count) : sample('2026-12-14',count+1));

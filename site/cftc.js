@@ -80,7 +80,8 @@
   }
 
   function spark(vals) {
-    const v = (vals || []).filter(fin); if (v.length < 3) return '';
+    if (!vals?.length || vals.some(v => !fin(v))) return '—';
+    const v = vals; if (v.length < 3) return '';
     const lo = Math.min(...v, 0), hi = Math.max(...v, 0), w = 80, h = 20, span = hi - lo || 1;
     const y = (x) => (h - 2 - ((x - lo) / span) * (h - 4)).toFixed(1);
     const pts = v.map((x, i) => `${((i / (v.length - 1)) * w).toFixed(1)},${y(x)}`).join(' ');
@@ -97,11 +98,11 @@
     const cols = ['var(--accent)', '#eb6834', '#1baf7a', '#6250d6', '#e87ba4'];
     const all = groups.flatMap((g) => (h[g] || []).filter(fin)); if (!all.length) return '';
     const lo = Math.min(...all, 0), hi = Math.max(...all, 0), span = hi - lo || 1;
-    const oi = h.oi || [], oiHi = Math.max(...oi.filter(fin), 1);
+    const oi = h.oi || [], oiHi = oi.some(fin) ? Math.max(...oi.filter(fin)) : null;
     const dates = h.d.map(d => Date.parse(d));
     const X = (i) => L + ((dates[i] - dates[0]) / Math.max(1, dates[n-1] - dates[0])) * (W - L - R);
     const Y = (v) => T + (1 - (v - lo) / span) * (H - T - B);
-    const YO = (v) => T + (1 - v / oiHi) * (H - T - B);
+    const YO = (v) => T + (1 - v / (oiHi || 1)) * (H - T - B);
     const path = (arr, shade = false) => {
       const parts = [];
       arr.forEach((v, i) => {
