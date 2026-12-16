@@ -200,11 +200,15 @@
       unavailable: 'unavailable'})[r.session_status] || 'freshness unverified';
     const dates = data.sessions && data.sessions[r.session];
     if (!dates || daysTo(data.as_of) < -31) return 'freshness unverified';
-    const n = r.lag_sessions + dates.filter((d) => d > r.d && d < todaySgt()).length;
+    const n = r.lag_sessions + dates.filter((d) => d > (r.benchmark_date || r.d) && d < todaySgt()).length;
     return n ? `stale by ${n} trading day${n === 1 ? '' : 's'}` : '';
   }
-  const sessionBadge = (r, esc) => sessionWarning(r)
-    ? `<span class="lagtag">${esc(sessionWarning(r))}</span>` : '';
+  const sessionBadge = (r, esc) => {
+    const label = { spread_10y_bund: 'Bund', spread_10y_ust: 'UST', curve_2s10s: '2y' }[r.i];
+    const base = r.benchmark_date && label ? `${label} ${ddate(r.benchmark_date)}` : '';
+    const warning = [base, sessionWarning(r)].filter(Boolean).join(' · ');
+    return warning ? `<span class="lagtag">${esc(warning)}</span>` : '';
+  };
 
   function rowHtml(r, esc, withCountry) {
     if (r.i === 'next_meeting' && r.v && !upcoming({ d: r.v, t: r.scheduled_time })) {

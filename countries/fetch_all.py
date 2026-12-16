@@ -379,7 +379,8 @@ def refresh(rows,previous,cutoff,workers,raw,requested_on):
     shown={k:v for k,v in pts.items() if k not in held}
     row_by_key={(r['country'],r['indicator']):r for r in rows}
     money_pts={k:v for k,v in shown.items() if output.get('/'.join(k),{}).get('state')=='ok'}
-    made=derive.derive(shown,sorted({r['country'] for r in rows}),adjustments,money_pts,row_by_key)
+    spread_info = {}
+    made=derive.derive(shown,sorted({r['country'] for r in rows}),adjustments,money_pts,row_by_key,spread_info)
     # A directly certified publisher calculation takes precedence over an equivalent derived name.
     direct_money={k for k,row in row_by_key.items() if k[1] in derive.money.DERIVED_NAMES and derive.money.verified(row)}
     for k in direct_money:
@@ -424,9 +425,15 @@ def refresh(rows,previous,cutoff,workers,raw,requested_on):
                 if (c,ind) not in made and not derive.money.configured(c,ind,row_by_key,held):continue
             unit=derive.UNITS.get((c,ind),unit)
             note=derive.NOTES.get((c,ind),last.get('meta',{}).get('notes',note) if (c,ind) not in made else note)
+            info = spread_info.get((c, ind), {}) if (c, ind) in made else last
+            if ind in ('spread_10y_ust', 'spread_10y_bund', 'curve_2s10s') and info.get('frequency') == 'monthly':
+                freq = 'monthly'
+                unit += ', monthly averages'
             row=dict(country=c,indicator=ind,frequency=freq,unit=unit)
             if (c,ind) in made:
                 out=metrics(made[(c,ind)],row); out.update(state='ok',last_success_utc=requested_on)
+                if info.get('benchmark_date'):
+                    out['benchmark_date'] = info['benchmark_date']
                 if ind == 'y2_less_policy':
                     out['policy_join_checked'] = True
             elif last.get('observation_date'):

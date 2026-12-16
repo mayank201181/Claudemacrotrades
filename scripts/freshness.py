@@ -457,6 +457,8 @@ def countries(doc, root, day):
         cadence = "daily" if freq.startswith("daily") else "source_schedule"
         # Some rows carry the release/as-of date even when no observation exists.
         last = a["d"] if a.get("v") is not None else None
+        if last and a.get("benchmark_date"):
+            last = min(last, a["benchmark_date"])
         yield row(
             day,
             "/".join((country, b, i)),
