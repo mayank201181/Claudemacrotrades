@@ -215,7 +215,7 @@
         (attention?'':select('evMetric','Rank by',[['excess','Δ excess (correl)'],['joint','Δ joint HR'],['conditional','Δ conditional'],['lift','Δ lift']]))+
         select('evC1','Leg 1 class',classOptions())+select('evC2','Leg 2 class',classOptions())+'</div>'+
         (state.evScope==='anchor'?inputList('hy-ev-assets',[...assets.keys()]):'')+
-        '<p class="hy-meta">'+(attention?'Shortlist of contracts whose co-movement changed most against full history, across tenors. <b>Legs</b> = change in the independence product (both legs simply trended); <b>correl</b> = change in excess joint (the co-movement itself). Joint change = legs + correl. Pctl = where the latest rolling one-year joint HR sits in its own monthly history.':
+        '<p class="hy-meta">'+(attention?'Joint change = <b>legs</b> (change in the product of marginal hit rates) + <b>correl</b> (change in excess joint). Pctl compares the latest rolling year with monthly history. It uses excess joint for correl and ρ headlines, joint HR otherwise. Extreme requires joint HR at or beyond the 2nd or 98th percentile and an estimated |z| ≥ 1.96 on either change.':
           'Excess joint = joint hit rate minus the product of the two individual hit rates (what independence would give): the correlation component, in points. Cohorts use entry dates and matured expiries at fixed full-history strikes. Short 3M and 6M cohorts use the 1M tenor to retain enough distinct expiry windows. Click a row for cohorts and rolling charts.')+'</p>';
     }
     function checked(doc) {
@@ -407,12 +407,12 @@
       if(state.evScope==='anchor')rows=rows.filter(r=>r.a===state.evAnchor||r.b===state.evAnchor);
       if(state.atTenor!=='all')rows=rows.filter(r=>r.tenor===+state.atTenor);
       rows=rows.filter(classMatch);
-      const bySignal=new Map();rows.forEach(r=>bySignal.set(r.signal,(bySignal.get(r.signal)||0)+1));
+      const matches=(row,signal)=>(row.signals||[row.signal]).includes(signal);
       const correlDriven=rows.filter(r=>Number.isFinite(r.dcorr)&&Number.isFinite(r.dlegs)&&Math.abs(r.dcorr)>Math.abs(r.dlegs));
       const signalItems=[['all','All signals ('+fmt(rows.length,0)+')'],['correl','Correl-driven ('+fmt(correlDriven.length,0)+')'],
-        ...(doc.signals||[]).map(k=>[k,(labels[k]||k)+' ('+fmt(bySignal.get(k)||0,0)+')'])];
+        ...(doc.signals||[]).map(k=>[k,(labels[k]||k)+' ('+fmt(rows.filter(r=>matches(r,k)).length,0)+')'])];
       if(!signalItems.some(([k])=>k===state.atSignal))state.atSignal='all';
-      if(state.atSignal==='correl')rows=correlDriven;else if(state.atSignal!=='all')rows=rows.filter(r=>(r.signals||[r.signal]).includes(state.atSignal));
+      if(state.atSignal==='correl')rows=correlDriven;else if(state.atSignal!=='all')rows=rows.filter(r=>matches(r,state.atSignal));
       const list=state.atList==='b50'?balanced(rows,50):state.atList==='all'?rows:balanced(rows,20);
       const pill=r=>'<span class="hy-pill hy-pill-'+text(r.signal)+'">'+text(labels[r.signal]||r.signal)+'</span>'+((r.signals||[]).length>1?'<div class="hy-meta">+ '+r.signals.slice(1).map(k=>text(labels[k]||k)).join(', ')+'</div>':'');
       const cols=[
@@ -426,11 +426,13 @@
         {label:'Correl Δ (pp)',num:true,cell:r=>pp(r.dcorr)},
         {label:'Pctl',num:true,title:'Latest rolling 1Y joint HR (excess joint for correl and ρ signals) as a percentile of its own monthly history',cell:r=>{const v=['correl_rise','correl_fall','rho_flip'].includes(r.signal)?r.px:r.pj;return Number.isFinite(v)?fmt(v,0):'—';}},
         {label:'Hits / windows',num:true,cell:r=>fmt(r.hits,0)+' / '+fmt(r.win,0)},
-        {label:'Through',cell:r=>'<span class="hy-date">'+text(r.end||'—')+'</span><span class="hy-meta">'+pairLag(r.end,r.a,r.b)+'</span>'}];
+        {label:'Through',cell:r=>'<span class="hy-date">'+text(r.end||'—')+'</span><span class="hy-meta">'+fixingLabel(r.end,r.a,r.b)+pairLag(r.end,r.a,r.b)+'</span>'}];
       const total=(doc.totals?.unrelated||0)+(state.related==='show'?doc.totals?.related||0:0);
-      body.innerHTML=evControls()+'<div class="hy-section-head"><h2>Attention shortlist</h2>'+meta((state.atTenor==='all'?'1M / 3M / 6M':evTenorLabel(+state.atTenor))+' · '+text(state.atSpan)+' vs full history · through '+text(doc.as_of||index.as_of))+'</div>'+
+      const kept=(doc.rows?.length||0)+(state.related==='show'?doc.related_rows?.length||0:0);
+      const tenor=state.atTenor!=='all'?evTenorLabel(+state.atTenor):['3M','6M'].includes(state.atSpan)?'1M':'1M / 3M / 6M';
+      body.innerHTML=evControls()+'<div class="hy-section-head"><h2>Attention shortlist</h2>'+meta(tenor+' · '+text(state.atSpan)+' vs full history · through '+text(doc.as_of||index.as_of))+'</div>'+
         '<div class="hy-controls">'+select('atSignal','Signal',signalItems)+select('atList','Shortlist',[['b20','Balanced 20'],['b50','Balanced 50'],['all','All by score']])+'</div>'+
-        '<p class="hy-meta">'+fmt(total,0)+' qualifying pairs (one row per pair and tenor), top '+fmt(doc.rows?.length||0,0)+' by score kept. Balanced lists cap each asset at two rows and give every signal a share. Score = 35% size of change, 30% significance, 20% rarity versus its own history, 15% sample depth.</p>'+
+        '<p class="hy-meta">'+fmt(total,0)+' qualifying pair-tenor combinations before filters, '+fmt(kept,0)+' kept by score. Signal counts include secondary flags before balancing. Balanced lists cap each asset at two rows. Score = 35% size of change, 30% significance, 20% rarity versus its own history, 15% sample depth.</p>'+
         evTableView(list,cols,null,0);
       attachRows(body,list,current,version,cols.length+1);
     }
@@ -546,16 +548,15 @@
         if(priceable(a)&&gap(a)!==gap(b))return (state.imOrder==='high'?-1:1)*(gap(a)-gap(b));
         return (a.a+a.b+a.adir+a.bdir).localeCompare(b.a+b.b+b.adir+b.bdir)||a.tenor-b.tenor;
       });
-      const eligible=doc.eligible||doc.top||[];
-      const count=doc.coverage?.eligible_rows??eligible.filter(r=>r.status==='ok'&&Number.isFinite(r.implied_joint)).length;
+      const count=rows.filter(r=>manual?r.status==='ok':priceable(r)).length;
       scenarioRows.clear();
       const id=r=>[r.a,r.adir,r.b,r.tenor].join('|');
       if(manual)for(const r of rows)if(r.status==='ok')scenarioRows.set(id(r),r);
       const c=doc.coverage||{};
       const notes=Object.entries(c).filter(([key,v])=>['number','string'].includes(typeof v)&&!['reason','note'].includes(key))
         .map(([key,v])=>'<span>'+text(key.replace(/_/g,' '))+' '+text(v)+'</span>').join(' · ');
-      body.innerHTML=controls+'<div class="hy-section-head"><h2>Implied minus realised joint HR</h2>'+meta(fmt(count,0)+' priced directional cells · '+text(index.as_of))+'</div>'+
-        '<p class="hy-meta">Matched ATM FX option triangles from DTCC SDR. Negative gaps mean the model assigns a lower joint probability than the historical frequency.</p>'+
+      body.innerHTML=controls+'<div class="hy-section-head"><h2>Implied minus realised joint HR</h2>'+meta(fmt(count,0)+(manual?' cells available for scenarios':' priced directional cells')+' · '+text(index.as_of))+'</div>'+
+        '<p class="hy-meta">DTCC ATM proxy from three option medians with the same trade date and expiry. The model assumes flat smiles. Negative gaps mean the model assigns a lower joint probability than the historical frequency.</p>'+
         (notes?'<details class="hy-history"><summary>Quote coverage</summary><p class="hy-meta">'+notes+'</p></details>':'')+
         (manual?'<p class="hy-note">Hypothetical F/S scenario. Open a priced pair and enter both forward-to-spot ratios. Results stay in this row and are excluded from market rankings.</p>':'')+
         (state.imBasis==='forward'?'<p class="hy-note">Forward basis requires matched F/S ratios for both legs. Missing forwards leave this model unavailable.</p>':'')+
