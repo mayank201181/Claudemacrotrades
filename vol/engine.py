@@ -162,6 +162,17 @@ def outcomes(f,row,t):
     if not m:
         return {"start":start,"end":finish,**{k:np.array([],dtype=float) for k in
                 ("terminal_abs","spot_abs","range","up","down","rv","classic_rv","parkinson")}}
+    # Keep exact rate-grid changes through subtraction and rolling sums of
+    # squares. E.g. a 10bp change must tie other 10bp changes and never beat
+    # a strict 10bp barrier. Finer, off-grid observations stay unrounded.
+    per_bp=1.
+    if rate:
+        ticks=[np.rint(x*10000) for x in (p,hi,lo)]
+        if all(np.array_equal(u/10000,x,equal_nan=True) for u,x in zip(ticks,(p,hi,lo))):
+            p,hi,lo=ticks
+            per_bp=100.
+        else:
+            per_bp=.01
     a,b=p[:-t],p[t:]
     okbar=np.isfinite(hi)&np.isfinite(lo)&(lo<=p)&(p<=hi)
     h=pd.Series(np.where(okbar,hi,np.nan)).rolling(t,min_periods=t).max().to_numpy()[t:]
@@ -169,9 +180,9 @@ def outcomes(f,row,t):
     h=np.maximum(h,a);l=np.minimum(l,a)
     with np.errstate(divide="ignore",invalid="ignore"):
         if rate:
-            move=np.abs(b-a)*100;cash=move.copy()
-            travel=(h-l)*100; up=(h-a)*100; down=(a-l)*100
-            width=travel.copy(); daily=np.diff(p)*100
+            move=np.abs(b-a)/per_bp;cash=move.copy()
+            travel=(h-l)/per_bp; up=(h-a)/per_bp; down=(a-l)/per_bp
+            width=travel.copy(); daily=np.diff(p)
         else:
             move=np.where((a>0)&(b>0),np.abs(np.log(b/a))*100,np.nan)
             cash=np.where(a>0,np.abs(b-a)/a*100,np.nan)
@@ -183,7 +194,7 @@ def outcomes(f,row,t):
     ann=math.sqrt(252/t)
     out=dict(terminal_abs=move,spot_abs=cash,range=travel,up=up,down=down,
              rv=move*math.sqrt(math.pi/2)*ann,parkinson=width*ann/math.sqrt(4*math.log(2)),
-             classic_rv=np.sqrt(252*sq))
+             classic_rv=np.sqrt(252*sq)/per_bp)
     breaks=set(row.get("coverage_breaks") or [])
     gap=row.get("backfill_gap")
     if isinstance(gap,(list,tuple)) and len(gap)==2:

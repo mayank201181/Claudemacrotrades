@@ -5,7 +5,34 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from vol import audit, engine, publish
+from vol import audit, engine, publish, verify
+
+
+@pytest.mark.parametrize("tenths", [0, 1])
+def test_grid_yield_ties_are_strict_terminal_and_inclusive_touch(tenths):
+    # Repeated +/- 10bp changes with different endpoints on a bp or tenth-bp grid.
+    ticks = np.tile([0, 100, 200, 300, 400, 300, 200, 100], 60) + tenths
+    prices = ticks / 1000
+    dates = pd.bdate_range(end=pd.Timestamp(str(20261216)), periods=len(prices))
+    frame = pd.DataFrame(dict(close=prices, high=prices, low=prices), index=dates)
+    values = engine.outcomes(frame, {"unit": "bp"}, 1)
+    hit = engine.hit_values(values, 10, 10)
+    assert (hit[:, engine.HITS.index("terminal")] == 0).all()
+    assert (hit[:, engine.HITS.index("either_1")] == 1).all()
+    for name in ("terminal_abs", "classic_rv", "rv", "range"):
+        history = values[name]
+        end = values["end"]
+        assert engine._percentiles(history[-1], end, history, end[-1])["full"]["p"] == 50
+    scalar = verify.history(dates, frame.values.tolist(), 1, bp=True)
+    assert {x["spot_move"] for x in scalar} == {10}
+
+
+def test_sub_tick_yield_changes_remain_distinct():
+    prices = [0, .1-1e-9, 0, .1+1e-9]
+    frame = pd.DataFrame(dict(close=prices, high=np.nan, low=np.nan),
+                         index=pd.bdate_range(end=pd.Timestamp(str(20261216)), periods=len(prices)))
+    values = engine.outcomes(frame, {"unit": "bp"}, 1)
+    assert engine.hit_values(values, 10, 10)[:, 0].tolist() == [0, 0, 1]
 
 
 def test_evolving_dates_follow_each_observable_expiry(tmp_path):
