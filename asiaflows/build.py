@@ -1,4 +1,4 @@
-"""Asia flows tab: daily and weekly portfolio flows for Korea, Taiwan, India and Japan, in USD mn, each read against
+"""Asia flows tab: daily and weekly portfolio flows for Korea, Taiwan, Hong Kong, Vietnam, India and Japan, in USD mn, each read against
 its own history. Publishes to the asiaflows-data branch (asiaflows.json for the site, asiaflows_state.json as the carry, asiaflows_summary.txt), which
 site/asiaflows.js draws.
 
@@ -56,6 +56,18 @@ SERIES = [
          url="https://www.twse.com.tw/en/trading/foreign/bfi82u.html",
          why="Foreign net buying of Taiwan stocks, dominated by TSMC and AI names: the main daily driver of USDTWD. "
              "Lifer hedging and exporter conversion are not in it."),
+    dict(id="hk_southbound", name="Mainland buying of HK stocks (southbound)", country="Hong Kong", ccy="HKD",
+         src="hk", key="south", freq="daily", fx_sign=1,
+         source="HKEX Stock Connect daily statistics, Shanghai + Shenzhen southbound (via Eastmoney)",
+         url="https://www.hkex.com.hk/Mutual-Market/Stock-Connect/Statistics/Historical-Daily?sc_lang=en",
+         why="Mainland investors buying Hong Kong stocks: the largest steady buyer of HK equity since 2023, and a "
+             "flow of RMB into HKD assets (HKD liquidity, HIBOR). Settles in HKD or RMB, so the FX effect on the peg is "
+             "indirect; read it as equity demand. China's northbound net is no longer published (since Aug 2024)."),
+    dict(id="vn_foreign", name="Foreigners on HOSE (Vietnam)", country="Vietnam", ccy="VND", src="vn", key="foreign",
+         freq="daily", fx_sign=1, source="HOSE foreign trading via VNDirect (matches CafeF daily report)",
+         url="https://s.cafef.vn/du-lieu/giao-dich-nha-dau-tu-nuoc-ngoai.chn",
+         why="Foreign net buying of Ho Chi Minh City listed stocks (frontier market; index-upgrade flows show up "
+             "here). Matters for USDVND alongside the SBV's managed band."),
     dict(id="in_fpi_equity", name="FPI into Indian equity", country="India", ccy="INR", src="nsdl", key="equity",
          freq="daily", fx_sign=1, source="NSDL daily trends in FPI investments (USD as NSDL converts)",
          url="https://www.fpi.nsdl.co.in/web/Reports/Latest.aspx",
@@ -93,12 +105,19 @@ SERIES = [
 # Freshness (Codex P1, 16 Dec): each series is compared with the latest session its publisher should have printed
 # by now, not a blanket grace period. venue = exchange calendar (python-holidays financial calendars) plus the days
 # this job itself found closed; ready = SGT hour:minute after which that day's print is out.
-VENUE = dict(kospi=("XKRX", (16, 30)), kosdaq=("XKRX", (16, 30)), twse=("XTAI", (16, 30)), nsdl=("XNSE", (21, 0)))
+VENUE = dict(kospi=("XKRX", (16, 30)), kosdaq=("XKRX", (16, 30)), twse=("XTAI", (16, 30)), nsdl=("XNSE", (21, 0)),
+             hk=(("XHKG", "XSHG"), (17, 30)), vn=("XSTC", (17, 0)))   # southbound trades only when HK and Shanghai are open
+BULK_START = "2019-01-02"             # full-history sources fetched whole every run (Hong Kong, Vietnam)
+BULK = dict(hk=S.hk_southbound, vn=S.vn_foreign)
 MOF_READY = (3, (9, 0))               # Thursday 09:00 SGT (08:50 JST + margin) for the week ending the Saturday before
-FX_SYM = dict(KRW="KRW=X", TWD="TWD=X", JPY="JPY=X", INR="INR=X")
+FX_SYM = dict(KRW="KRW=X", TWD="TWD=X", JPY="JPY=X", INR="INR=X", HKD="HKD=X", VND="VND=X")
 GAPS = [
     "Korea residents' overseas stock and bond buying (SEIBro): since about Nov 2026 SEIBro blocks every non-Korean "
     "IP address. The KSD API on data.go.kr answers from overseas but needs a service key. Not shown until then.",
+    "China northbound (foreigners buying A-shares): HKEX stopped publishing daily net buying in Aug 2024; only "
+    "turnover is out, so no flow line.",
+    "Thailand (SET), Indonesia (IDX), Malaysia (Bursa) and the Philippines publish daily foreign net trading, but "
+    "their sites refuse cloud servers; being worked on.",
 ]
 
 
@@ -113,8 +132,10 @@ def ready_passed(src, now):
 
 
 def is_session(src, d, closed):
-    cal = holidays.financial_holidays(VENUE[src][0], years=d.year)
-    return d.weekday() < 5 and d not in cal and d.isoformat() not in closed
+    cals = VENUE[src][0]
+    cals = (cals,) if isinstance(cals, str) else cals
+    return (d.weekday() < 5 and d.isoformat() not in closed
+            and not any(d in holidays.financial_holidays(c, years=d.year) for c in cals))
 
 
 def expected_asof(src, now, closed):
@@ -238,6 +259,22 @@ def fetch_all(prev, today):
         except Exception as e:  # noqa: BLE001
             traceback.print_exc()
             errors[name] = f"{type(e).__name__}: {str(e)[:160]}"
+    for name, fn in BULK.items():
+        try:
+            got = fn(BULK_START)
+            r = raw.setdefault(name, {})
+            r.update(got)
+            if today == now_sgt().date() and not ready_passed(name, now_sgt()):
+                r.pop(today.isoformat(), None)            # never a partial session (Codex P1)
+            # weekdays inside the fetched range with no row are closed days (holidays, typhoons, Connect closures)
+            c = done.setdefault(name, set())
+            last = max(r)
+            for d in weekdays(dt.date.fromisoformat(BULK_START), dt.date.fromisoformat(last)):
+                if d.isoformat() not in r:
+                    c.add(d.isoformat())
+        except Exception as e:  # noqa: BLE001
+            traceback.print_exc()
+            errors[name] = f"{type(e).__name__}: {str(e)[:160]}"
     try:
         nsdl_fill(raw.setdefault("nsdl", {}), today, nsdl_months)
     except Exception as e:  # noqa: BLE001
@@ -293,8 +330,10 @@ def to_usd(spec, raw, fx):
                 continue
             if spec["src"] in ("kospi", "kosdaq", "mof"):
                 usd = v * 100.0 / rate                # 100m local units -> USD mn
+            elif spec["src"] == "hk":
+                usd = v / rate                        # HKD mn -> USD mn
             else:
-                usd = v / rate / 1e6                  # TWD -> USD mn
+                usd = v / rate / 1e6                  # TWD, VND -> USD mn
         out.append((d, round(usd, 2)))
     return out
 

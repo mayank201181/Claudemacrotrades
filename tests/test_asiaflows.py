@@ -138,3 +138,16 @@ def test_missing_session_withholds_windows():
     assert st["sum_short"] is None and st["streak"] == 2 and st["n_obs"] == 7
     rows, miss = B.align(spec, [(d, 1.0) for d in days], {"2026-12-14"})  # a known closed day is not a hole
     assert miss == 0 and B.stats(spec, rows, {}, None)["sum_short"] == 5.0
+
+
+def test_hk_vn_parsers_and_usd():
+    from asiaflows import build as B, sources as S
+    rows, pages = S.parse_em({"result": {"pages": 3, "data": [
+        {"TRADE_DATE": "2026-12-15 00:00:00", "NET_DEAL_AMT": 7313.23}, {"TRADE_DATE": "2026-12-14 00:00:00", "NET_DEAL_AMT": None}]}})
+    assert rows == {"2026-12-15": 7313.23} and pages == 3
+    fx = {"HKD": {"2026-12-15": 7.8}, "VND": {"2026-12-15": 25000.0}}
+    hk = next(s for s in B.SERIES if s["id"] == "hk_southbound")
+    vn = next(s for s in B.SERIES if s["id"] == "vn_foreign")
+    assert B.to_usd(hk, {"hk": {"2026-12-15": {"south": 7800.0}}}, fx) == [("2026-12-15", 1000.0)]
+    assert B.to_usd(vn, {"vn": {"2026-12-15": {"foreign": -2.5e12}}}, fx) == [("2026-12-15", -100.0)]
+    assert B.is_session("hk", __import__("datetime").date(2026, 10, 1), set()) is False   # China National Day

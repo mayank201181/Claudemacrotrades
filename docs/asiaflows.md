@@ -10,13 +10,21 @@ Built 16 Dec 2026 on the owner's ask, after the ChatGPT-built SEIBro flows dashb
 |---|---|---|---|---|
 | Foreigners / retail / institutions in KOSPI, foreigners in KOSDAQ | KRX via Naver (`m.stock.naver.com/api/index/{KOSPI,KOSDAQ}/trend?bizdate=`) | daily, after 15:30 KST | 100m KRW | yes, keyless |
 | Foreigners on the TWSE (incl. foreign dealers) | TWSE `rwd/en/fund/BFI82U?type=day` | daily | TWD | yes; firewall blocks weekend dates and fast request rates (one request per 4 s) |
+| Hong Kong: mainland buying via Stock Connect southbound (Shanghai + Shenzhen) | Eastmoney `datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_MUTUAL_DEAL_HISTORY` (MUTUAL_TYPE 002, 004), equal to HKEX's own daily statistics (HKEX keeps only ~6 months of `data_tab_daily_YYYYMMDDe.js`) | daily, same evening | HKD mn | yes, keyless; whole history each run (since 2019) |
+| Vietnam: foreigners on HOSE (VNINDEX) | VNDirect `api-finfo.vndirect.com.vn/v4/foreigns?q=code:VNINDEX` (equals CafeF's daily foreign report) | daily | VND | yes, keyless; whole history each run (since 2019) |
 | FPI into Indian equity and debt (General, VRR, FAR) | NSDL `Reports/Latest.aspx`, `Reports/Archive.aspx` (one postback = one month) | daily (reporting date = trade date + 1) | USD mn as NSDL converts | yes, needs a browser-like User-Agent; archive month summaries ("Total for ...") are skipped |
 | Japan: non-residents in Japanese stocks and long bonds; residents in foreign stocks and long bonds | MOF `itn_transactions_in_securities/week.csv` | weekly, Thursday | 100m JPY | yes |
-| FX for USD conversion | Yahoo, completed 17:00 New York closes (hourly bar 16:00-17:00 NY; before the ~730-day hourly history, the next day's open) for KRW=X, TWD=X, JPY=X, INR=X; the unfinished session is never used | daily | local per USD | yes |
+| FX for USD conversion | Yahoo, completed 17:00 New York closes (hourly bar 16:00-17:00 NY; before the ~730-day hourly history, the next day's open) for KRW=X, TWD=X, JPY=X, INR=X, HKD=X, VND=X; the unfinished session is never used | daily | local per USD | yes |
 
 Not covered: Korea residents' overseas stock and bond buying (SEIBro). The KSD API
 `apis.data.go.kr/1160100/GetDrForeSecuSettInfoService_V2/getForeSecuSettInfo_V2` answers from overseas but needs a
-data.go.kr service key; its fields are not yet checked.
+data.go.kr service key; its fields are not yet checked. China northbound: HKEX stopped publishing daily net buying in
+Aug 2024. Thailand (SET investor-type data is a paid product), Indonesia (IDX), Malaysia (Bursa) and the Philippines
+(PSE) refuse cloud servers or sell the data; `asiaflows/probe.py` (manual dispatch of the workflow on a feature
+branch) checks what GitHub's runners can reach.
+
+**Gaps in a series:** each series is put on its publisher's session calendar (`align`); a missing session makes every
+rolling sum, percentile and YTD that spans it n/a, and the panel says how many are missing.
 
 **Code:** `asiaflows/sources.py` (fetchers and parsers), `asiaflows/build.py` (carry, backfill, USD conversion,
 statistics), job `.github/workflows/asiaflows.yml` (four runs a day), branch `asiaflows-data` (`asiaflows.json` for

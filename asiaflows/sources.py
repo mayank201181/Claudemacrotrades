@@ -191,6 +191,62 @@ def mof_weekly():
     return parse_mof(raw.decode("cp932", errors="replace"))
 
 
+# ---------------------------------------------------------------- Hong Kong: Stock Connect southbound (Eastmoney)
+EM_URL = ("https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_MUTUAL_DEAL_HISTORY"
+          "&columns=TRADE_DATE,NET_DEAL_AMT,BUY_AMT,SELL_AMT&source=WEB&sortColumns=TRADE_DATE&sortTypes=-1"
+          "&pageSize=500&pageNumber={page}&filter=(MUTUAL_TYPE%3D%22{kind}%22)")
+
+
+def parse_em(doc):
+    res = doc.get("result") or {}
+    out = {}
+    for r in res.get("data") or []:
+        if r.get("NET_DEAL_AMT") is None:
+            continue
+        out[r["TRADE_DATE"][:10]] = float(r["NET_DEAL_AMT"])
+    return out, int(res.get("pages") or 0)
+
+
+def hk_southbound(since):
+    """Mainland investors' net buying of Hong Kong stocks via Stock Connect (Shanghai + Shenzhen southbound), HKD mn
+    by trade date, from Eastmoney's mirror of HKEX daily statistics (matches HKEX data_tab_daily buy/sell turnover).
+    HKEX's own daily files only go back ~6 months."""
+    legs = {}
+    for kind, leg in (("002", "sse"), ("004", "szse")):
+        page, pages, rows = 1, 1, {}
+        while page <= pages:
+            got, pages = parse_em(get(EM_URL.format(page=page, kind=kind), timeout=60).json())
+            rows.update(got)
+            if not got or min(got) < since:
+                break
+            page += 1
+            time.sleep(0.5)
+        legs[leg] = rows
+    out = {}
+    for d in sorted(set(legs["sse"]) | set(legs["szse"])):
+        if d < since or d not in legs["sse"] or d not in legs["szse"]:
+            continue
+        out[d] = dict(south=round(legs["sse"][d] + legs["szse"][d], 2), sse=legs["sse"][d], szse=legs["szse"][d])
+    if not out:
+        raise RuntimeError("no Eastmoney southbound rows")
+    return out
+
+
+# ---------------------------------------------------------------- Vietnam: foreign net on HOSE (VNDirect)
+def vn_foreign(since):
+    """Foreign investors' net buying on HOSE (VNINDEX), VND, by trade date, from VNDirect's market data API (matches
+    the CafeF daily foreign trading report)."""
+    url = ("https://api-finfo.vndirect.com.vn/v4/foreigns?q=code:VNINDEX~tradingDate:gte:" + since +
+           "&sort=tradingDate:desc&size=5000")
+    out = {}
+    for r in get(url, timeout=60).json().get("data") or []:
+        if r.get("netVal") is not None:
+            out[r["tradingDate"][:10]] = dict(foreign=float(r["netVal"]), buy=r.get("buyVal"), sell=r.get("sellVal"))
+    if not out:
+        raise RuntimeError("no VNDirect foreign rows")
+    return out
+
+
 # ---------------------------------------------------------------- FX: completed 17:00 New York closes
 NY = ZoneInfo("America/New_York")
 
