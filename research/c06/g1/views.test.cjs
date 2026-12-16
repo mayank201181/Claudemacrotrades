@@ -13,7 +13,7 @@ const day = n=>iso(24*n).slice(0,10);
 const stamp = s=>s.slice(0,16).replace('T',' ');
 const settle = ()=>new Promise(r=>setImmediate(r));
 
-async function fixture(t,tab,fail=false) {
+async function fixture(t,tab,fail=false,editRows) {
   const dom=new JSDOM('<main></main>',{runScripts:'outside-only',pretendToBeVisual:true,url:'https://example.invalid/'});
   t.after(()=>dom.window.close());
   const w=dom.window, root=w.document.querySelector('main');
@@ -32,6 +32,7 @@ async function fixture(t,tab,fail=false) {
     asset,last_date:day(1),sessions_behind:i===5?1:0,stale:i===5,cls:'equities',short:'Trend up',primary:'Up',
     short_days:2,momentum:'Momentum up',read:'Trend intact',changes:[],source:'fixture',
     history:[{d:day(3),s:-1,p:1,m:1},{d:day(2),s:1,p:1,m:1},{d:day(1),s:1,p:1,m:1}]}));
+  editRows?.(rows);
   const files={'indicators.json':idx,'h4.json':h4,'labels.json':{rows,generated_utc:iso()}};
   w.fetch=async(url,opts)=>{
     assert.equal(opts.credentials,'omit');
@@ -77,6 +78,21 @@ test('failed H4 request is retried only on demand',async t=>{
   await ui.click('[data-retry-h4]');
   assert.equal(ui.hits(),2);
   assert.ok(ui.q('.ti-overview'));
+});
+
+test('A primary tie shows Flat without adding directional points. An unchanged cell stays blank.',async t=>{
+  const ui=await fixture(t,'trend',false,([r])=>{
+    r.history.at(-1).p=0;
+    r.primary='Flat';
+    r.changes=['primary trend (MA20 vs MA100) is now flat'];
+  });
+  const delta=id=>ui.all('.tl-grid tbody tr').find(row=>row.querySelector('.tl-name').dataset.full===id)
+    .querySelector('.tl-chg').textContent.trim();
+  assert.match(ui.q('.tl-rev').textContent,/GOLD.*primary flat/);
+  assert.equal(delta('GOLD'),'Flat');
+  assert.equal(delta('SILVER'),'');
+  await ui.click('[data-w="2"]');
+  assert.equal(delta('GOLD'),'+3');
 });
 
 test('Trend counts selected sessions, matches aliases and excludes late daily comparisons',async t=>{

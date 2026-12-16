@@ -258,7 +258,7 @@
         const proxy = { WTI:'USO', BRENT:'BNO', NATGAS:'UNG', GOLD:'GLD', SILVER:'SLV', COPPER:'CPER' }[r.asset];
         const note = r.cls === 'rates' ? 'bond price direction, up means yield down' : proxy ? proxy+' ETF proxy' : 'stored quote';
         const tip = `${r.read}. Up = ${r.up_means}. Last bar ${r.last_date}${r.sessions_behind ? ` (${r.sessions_behind} session behind)` : ''}. ${r.source}. MA5−MA35 ${fnum(r.spread_atr, 2)} ATR (flip ±${r.band_atr}). TM1 ${t?.state || 'NA'} (${note}, ${t?.last_date || 'date unavailable'}).${x.c[2].out.length ? ' Last 3 sessions: ' + x.c[2].out.join('; ') : ''}`;
-        const chg = () => `<td class="num tl-chg">${pm(x.c[tl.win - 1])}</td>`;
+        const chg = x.c[tl.win - 1];
         const st = r.stats;
         const frame = h4of(x), t4 = frame?.trend;
         const when = frame?.last_bar_end_utc ? esc(frame.last_bar_end_utc.slice(0,16).replace('T',' ')) + ' UTC' : 'Bar time unavailable';
@@ -270,7 +270,7 @@
           <td>${arr(x.s)}<span class="muted"> ${esc(String(r.short_days))}d</span></td>
           <td class="${x.mom === 'Turned' ? 'tl-fading' : x.mom === 'Softening' ? 'tl-pull' : ''}">${esc(x.mom)}</td>
           <td class="tl-tag ${x.read === 'Counter fading' ? 'tl-fading' : x.read.startsWith('Pullback') ? 'tl-pull' : x.read.startsWith('Counter') ? 'tl-run' : ''}">${esc(x.read)}</td>
-          ${chg()}${h4Cell}${statCells}</tr>`;
+          <td class="num tl-chg">${pm(chg) || (chg.score ? 'Flat' : '')}</td>${h4Cell}${statCells}</tr>`;
       }).join('');
       // Notice board: top 20 by changes in the chosen window.
       const n = tl.win, changed = list.filter((x) => !x.r.stale && x.c[n - 1].score > 0);
@@ -299,7 +299,7 @@
           ${hasStats ? `<th title="Counter-trend: close vs MA20 against the primary trend, its percentile, and what past episodes this deep did (short trend realigned first vs primary flipped first; realigned and held 30 sessions). Aligned: MA5−MA35 gap and its stretch percentile.">Trend statistics</th>${th('att', 'Attention', 'sorting score: 6 short flip, 5 momentum turned, 4 primary flip, 3/2 depth or stretch at p95/p90, 2 counter with realign rate ≥60% on 10+ episodes, + |MA5−MA35| ATR up to 3')}${th('str', 'Strength', 'MA5−MA35 spread in ATR, signed by the short trend')}` : ''}
         </tr></thead><tbody>${body}</tbody></table></div>
         ${hasStats ? '<p class="note">Aligned gaps are signed in the short trend’s direction. Counter-trend p ranks the signed deviation across bars. P95 and max measure adverse distances only. TL1 takes the upper middle ER60 observation for even samples.</p>' : ''}
-        <p class="note">Tap a header to sort (again to reverse); the 1d/2d/3d buttons set the Δ window for both the list and the table. Rates are yields (▲ = yields up); USDxxx ▲ = USD up. 20/100 = primary trend (MA20 vs MA100); 5/35 = short trend (MA5 vs MA35), with days in state. Δ = what changed inside the window, split by direction (+up / −down): 5/35 flip 3, 20/100 flip 2, momentum turned 2, softening 1, back with trend 1, each toward the way it points; +3 toward the 20/100 direction if it now reads "counter fading"; blank = nothing changed. Tap Δ to sort by most active (Σ), net up (+), then net down (−). The "What to notice" list names each change. Dated rows marked * are behind the latest session. Hover or long-press a row for the full read, source and TM1 state. <a href="https://claude.ai/artifact/CLMHW2Z7NeV8gvwjax3wr3" target="_blank" rel="noopener">Spec</a>.</p>`;
+        <p class="note">Tap a header to sort (again to reverse); the 1d/2d/3d buttons set the Δ window for both the list and the table. Rates are yields (▲ = yields up); USDxxx ▲ = USD up. 20/100 = primary trend (MA20 vs MA100); 5/35 = short trend (MA5 vs MA35), with days in state. Δ = what changed inside the window, split by direction (+up / −down): 5/35 flip 3, 20/100 flip 2, momentum turned 2, softening 1, back with trend 1, each toward the way it points; +3 toward the 20/100 direction if it now reads "counter fading". Flat means the primary trend turned neutral with no directional points. A blank means nothing changed. Tap Δ to sort by most active (Σ), net up (+), then net down (−). The "What to notice" list names each change. Dated rows marked * are behind the latest session. Hover or long-press a row for the full read, source and TM1 state. <a href="https://claude.ai/artifact/CLMHW2Z7NeV8gvwjax3wr3" target="_blank" rel="noopener">Spec</a>.</p>`;
       // Keep phone labels in step with the optional H4 and statistics columns.
       const headings = Array.from(box.querySelectorAll('.tl-grid th'), th => th.textContent.replace(/ [↑↓]$/, ''));
       box.querySelectorAll('.tl-grid tbody tr').forEach(tr => Array.from(tr.cells).forEach((td,i) => {
