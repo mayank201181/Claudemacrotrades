@@ -2308,6 +2308,21 @@ a compliance view). Details in `docs/history.md`.
     line (RBI home page carries GS 2029/2036 and T-bill yields, a candidate). Refresh `rbi_mmo_history.json` once a
     year so each run fetches few releases.
 
+95. **Whole-dashboard audit C06 (17 Dec 2026 SGT; owner's ask, thread "Audit every dashboard tab with Codex").** Codex 6.3
+    Persistent ran brief `astra_tasks/C06_whole_dashboard_audit.md` (PR #597) 01:19-04:58 SGT: 149 findings (0 critical,
+    39 high, 100 medium, 10 low) + 38 upgrade proposals, register `research/c06/findings.csv` and `audit.md` (research
+    PR #598, draft, kept unmerged). Verified independently before merge: Asia flows' public carry held 32,634 raw Yahoo FX
+    closes (vendor terms; fixed #610, branch is force-pushed so the next run drops them); Countries US yields read FRED
+    H.15 (14 Dec) while Treasury had 16 Dec (now Treasury par curve tail, `countries/mod/official_rates.py`). MERGED 17 Dec
+    ~06:10 SGT, all Codex-review clear, combined suites green (1,439 Python, 49/51 JS: hybrid/vol render tests need a
+    sample_out fixture and fail on main too, 13 _shared TS files): #602 Technicals/Trend, #600 + #601 Seasonality (+ desk
+    pack/bundle section), #607 Analogs, #609 Countries (India lines untouched), #605 Hybrid/Vol, #603 Drivers/laggards/
+    flows, #608 CFTC/Positioning, #610 Alt data/Asia flows, #606 History/YTD/Health, #604 parsers (site + supabase).
+    OPEN: `dash-ingest` NOT yet redeployed with #604 (auto mode blocked the stub re-pin 7f2bfe9 -> f414d1d; owner asked
+    on a card); until then the live ingest runs the old Gemini parser. Still open per Codex: G4-20 Japan wage vintages,
+    G4-21 SA/NZ current account revisions, G8-13 NSDL zero subtotals (India code), G8-14 EIA/Indeed tags. Upgrades:
+    owner picks from the ranked ten in #598.
+
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
 - 15 Dec: CSI 300 up × USDCNH up spot-struck dual digital evaluated (owner's ask): cheap only because the forward prices about 3% a year of CNY strength. Risk-neutral at long-run correlation of about 9% (3M) and 7% (6M); realised correlation is +0.3 short-run but -0.2 to -0.3 long-run. Lean: not a core trade; bid only at 11x or better (3M), ideally after the Trump-Xi meeting. Note in project files `hybrid_dd/csi300_up_usdcnh_up_dual_digital_15dec2026.md`.
