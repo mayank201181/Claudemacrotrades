@@ -77,6 +77,37 @@ SUMMARY = ("ALT DATA 2026-12-15T04:30Z (built 2026-12-15 SGT) | header\n"
            "jet | Jet fuel (US) | as of n/a | max lag 13d | UNAVAILABLE (HTTPError: 503)\n")
 
 
+def test_kcs_windows_and_units():
+    from pathlib import Path
+    import pytest
+    from altdata.sources import kcs_flash as source
+
+    text = (Path(__file__).parent / "fixtures/kcs_synthetic.html").read_text(encoding="utf8")
+    d = D(2025, 6, 10)
+    assert list(source.links(text)) == [d]
+    assert source.parse(text, d) == (13511, 11181)
+    assert source.parse(text.split("단위:")[0], d) == (13500, 11200)
+    with pytest.raises(ValueError):
+        source.parse(text, D(2025, 6, 20))
+    for original, bad in [("13,511", "310,000"), ("2025.06.11", "2025.05.11"), ("112억", "112만")]:
+        with pytest.raises(ValueError):
+            source.parse(text.replace(original, bad), d)
+
+
+def test_kcs_separate_cutoffs(monkeypatch):
+    import pytest
+    from altdata.sources import kcs_flash as source
+
+    rows = {D(d.year, d.month, day): (day + 1, day + 2)
+            for d in pd.date_range("2023-01-01", periods=40, freq="MS") for day in (10, 20)}
+    monkeypatch.setattr(source, "_batch", lambda: rows)
+    assert source.fetch(10, "export").iloc[-1] == 11
+    assert source.fetch(20, "import").iloc[-1] == 22
+    rows.pop(D(2024, 3, 10))
+    with pytest.raises(ValueError):
+        source.fetch(10, "export")
+
+
 def test_deskpack_recomputes_state():
     dp = _load("scripts/deskpack/deskpack.py", "deskpack_alt")
     dp.get = lambda path, as_json=True, timeout=60: SUMMARY
