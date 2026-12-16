@@ -70,7 +70,7 @@
     if (p.kind === 'daily') return [vcell(L.yoy7_adj, b), pcell(L.pct_yoy7_adj), vcell(L.yoy28_adj, b), vcell(L.yoy91, b), pcell(L.pct_yoy91),
       `<td class="small">MTD ${pc(L.mtd && L.mtd.yoy_adj)} · vs 2019 ${pc(L.vs2019_7)}${L.seasonal_rank ? ` · rank ${L.seasonal_rank}/${(L.seasonal_years || []).length}` : ''}</td>`];
     if (p.kind === 'weekly') return [vcell(L.yoy4, b), pcell(L.pct_yoy4), vcell(L.wk_yoy, b), vcell(L.yoy13, b), pcell(L.pct_yoy13),
-      `<td class="small">${p.level ? `4w level pct ${pctl(p.level.latest.pct)} since ${p.level.latest.pct_start.slice(0, 4)}` : `rank ${L.seasonal_rank}/${(L.seasonal_years || []).length} this week of year`}</td>`];
+      `<td class="small">${p.level ? `4w level pct ${pctl(p.level.latest.pct)} since ${p.level.latest.pct_start.slice(0, 4)}` : !fin(L.seasonal_rank) ? '4w rank unavailable' : `rank ${L.seasonal_rank}/${(L.seasonal_years || []).length} this week of year`}</td>`];
     const isIdx = fin(L.vs_base);
     return [isIdx ? vcell(L.yoy, b) : vcell(L.yoy_diff, b, (v) => (fin(v) ? `${v > 0 ? '+' : ''}${v.toFixed(2)}` : '—')), pcell(L.pct),
       vcell(L.chg, b, (v) => (fin(v) ? `${v > 0 ? '+' : ''}${v.toFixed(isIdx ? 1 : 2)}` : '—')), '<td class="num">—</td>', '<td class="num">—</td>',

@@ -63,9 +63,11 @@ def read(spec, res):
         if res.get("level"):
             lv = res["level"]["latest"]
             lvl = f"; 4-week level at the {ordinal_pct(lv['pct'])} since {lv['pct_start'][:4]} (pandemic excluded)"
+        rank = (f"4-week average ranks {L['seasonal_rank']} of {len(L['seasonal_years'])} for this week of the year"
+                if L.get("seasonal_rank") else "4-week rank unavailable")
         return (f"4-week avg YoY {pc(L['yoy4'])} ({ordinal_pct(L['pct_yoy4'])} since {L['pct_start'][:4]}), "
                 f"13-week {pc(L['yoy13'])} ({ordinal_pct(L['pct_yoy13'])}); week YoY {pc(L['wk_yoy'])}; "
-                f"4-week average ranks {L['seasonal_rank']} of {len(L['seasonal_years'])} for this week of the year{lvl}")
+                f"{rank}{lvl}")
     p = spec.get("params", {})
     if p.get("base"):
         return (f"{pc(L['vs_base'])} vs 1 Feb 2020; YoY {pc(L['yoy'])}; {L['chg']:+.1f} pts over {L['chg_days']} days; "
@@ -80,7 +82,7 @@ def one(spec, today):
     if k == "daily":
         res = core.daily(s, **spec.get("params", {}))
     elif k == "weekly":
-        res = core.weekly(s)
+        res = core.weekly(s, **spec.get("params", {}))
         if spec["id"] == "claims":
             s4 = s.rolling(4).mean().dropna()
             res["level"] = core.level(s4, pct_start=dt.date(2000, 1, 1), chart_days=0)
