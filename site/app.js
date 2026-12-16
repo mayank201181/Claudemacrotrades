@@ -353,11 +353,12 @@
   // ---------- chrome ----------
   const canOpenAnalogs = () => ANALOGS ? analogApproved : (!SHARE || ALL) && !!state.index;
   function syncChrome() {
-    // Intraday top lists (Pre-London 13:00, Pre-New York 19:00 SGT; 16 Dec 2026): a Themes-only button, owner view only.
-    // Their feed family 'intraday' is not readable through any share RPC (044 serves only grok and takeaways).
-    if (state.model === 'intraday' && (state.tab !== 'themes' || SHARE)) state.model = 'fable';
+    // Intraday top lists (Pre-London 13:00, Pre-New York 19:00 SGT; 16 Dec 2026): a Themes-only button for the owner and
+    // the whole-dashboard link (?view=all reads every feed by design, 030). The Themes-only links cannot read family
+    // 'intraday' (044 serves only grok and takeaways), so the button stays hidden there.
+    if (state.model === 'intraday' && (state.tab !== 'themes' || (SHARE && !ALL))) state.model = 'fable';
     const ib = document.querySelector('#modelSeg button[data-model="intraday"]');
-    if (ib) ib.hidden = !!SHARE || state.tab !== 'themes';
+    if (ib) ib.hidden = (!!SHARE && !ALL) || state.tab !== 'themes';
     document.querySelectorAll('#mainTabs button').forEach((b) => {
       if (b.dataset.tab === 'history') b.hidden = !!SHARE || !state.index;
       if (b.dataset.tab === 'analogs') b.hidden = !canOpenAnalogs();

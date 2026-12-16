@@ -3,7 +3,7 @@
 -- "[PRE-NEW YORK ...]") are stored as dash.feeds family 'intraday' (sources prelondon / preny) and shown on Themes
 -- behind the owner-only "Pre-London / Pre-NY" button. Owner reads go through dash_feed_index / dash_feed (003),
 -- which take any family behind dash.allowed(). The share RPCs (044) serve only 'grok' and 'takeaways', so no share
--- link can read this family.
+-- link can read this family. The whole-dashboard link (030, ?view=all) reads every feed family by design, this one too.
 begin;
 alter table dash.feeds drop constraint feeds_family_check;
 alter table dash.feeds add constraint feeds_family_check
