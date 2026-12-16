@@ -161,15 +161,17 @@ def vol(today, out, index):
         index.append("vol-data/brief.json: FAILED")
         return
     index.append(f"vol-data/brief.json: as of {v.get('as_of')} ({fresh_label(v.get('as_of'), today)})")
+    def observed(stamp):
+        return f" [through {stamp or 'undated'}: {fresh_label(stamp, today)}]"
     out.append("Only rankings over at least 60 prior observations. Percentiles are the asset's own history; IV from DTCC "
                "or the listed index, RV realised. Use beside the pricer and R18 twins; never a trade by itself.")
     for key, title in (("iv_high", "IV HIGH"), ("iv_low", "IV LOW"), ("iv_rv_high", "IV/RV RICH"), ("iv_rv_low", "IV/RV CHEAP")):
         items = [x for x in v.get(key) or [] if (x.get("n") or 0) >= 60][:4]
-        out.append(f"{title}: " + ("; ".join(x.get("reading", "") for x in items) if items else "none"))
+        out.append(f"{title}: " + ("; ".join(x.get("reading", "") + observed(x.get("date")) for x in items) if items else "none"))
     for key, title in (("travelling_more", "RANGES WIDER THAN USUAL"), ("travelling_less", "RANGES NARROWER THAN USUAL")):
         items = [x for x in v.get(key) or [] if x.get("sig")][:4]
         out.append(f"{title}: " + ("; ".join(f"{x.get('symbol')} {x.get('tenor')}d median range {fmt(x.get('recent'))}{x.get('unit', '')} "
-                                             f"vs {fmt(x.get('full'))} ({x.get('cohort')})" for x in items) if items else "none"))
+                                             f"vs {fmt(x.get('full'))}{x.get('unit', '')} ({x.get('cohort')}){observed(x.get('end'))}" for x in items) if items else "none"))
 
 
 def freshness(path, label, today, index, out, note):
