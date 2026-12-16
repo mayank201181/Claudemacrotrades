@@ -161,18 +161,38 @@ def daily(s, pct_start=dt.date(2023, 1, 1), chart_days=800, holidays=None, flip_
     return dict(latest=latest, hist=hist, overlay=dict(series=overlay, end_offset=30, len=120))
 
 
-def weekly(s, pct_start=dt.date(2010, 1, 1)):
+def weekly(s, pct_start=dt.date(2010, 1, 1), holidays=None):
     """s: Series of floats indexed by week-ending datetime.date (one row per week)."""
     s = s.dropna().sort_index()
+    # Opt-in weekly calendars only. Keep a missing report missing, rather than moving all
+    # following 52-week matches forward by one row. A weekly anchor maps to the closest
+    # same weekday relative to the previous holiday (at most three days off).
+    if holidays is not None:
+        first, final = s.index[0], s.index[-1]
+        if any((day - first).days % 7 for day in s.index):
+            raise ValueError("Inconsistent week-ending day")
+        s = s.reindex(pd.date_range(first, final, freq="7D").date)
+        pct_start = max(first + dt.timedelta(weeks=65), pct_start)
     d = list(s.index)
     x = [float(t) for t in s.values]
     n = len(x)
 
     def mean(i, k):
-        return sum(x[i - k + 1:i + 1]) / k if i - k + 1 >= 0 else None
+        if i + 1 < k:
+            return None
+        value = sum(x[i - k + 1:i + 1]) / k
+        return value if math.isfinite(value) else None
+
+    def prior(i, years=1):
+        j = i - 52 * years
+        if holidays is not None:
+            match, name = _comparator(d[i], years, holidays)
+            if name:
+                j = ((match - d[0]).days + 3) // 7
+        return j
 
     def yoy(i, k):
-        a, b = mean(i, k), mean(i - 52, k) if i - 52 >= 0 else None
+        a, b = mean(i, k), mean(prior(i), k)
         return a / b - 1 if a and b else None
 
     hist = {"d": [], "yoy4": [], "yoy13": []}
@@ -191,18 +211,21 @@ def weekly(s, pct_start=dt.date(2010, 1, 1)):
     i = n - 1
     same = {}
     for k in range(1, 11):
-        j = i - 52 * k
+        j = prior(i, k)
         if j < 3:
             break
         if COVID[0] <= d[j] <= COVID[1]:
             continue
-        same[d[j].year] = mean(j, 4)
+        avg = mean(j, 4)
+        if avg is not None:
+            same[d[j].year] = avg
     a4 = mean(i, 4)
-    latest = dict(date=d[i].isoformat(), value=x[i], wk_yoy=_r(x[i] / x[i - 52] - 1) if i >= 52 else None,
+    wk_yoy = x[i] / x[i - 52] - 1 if i >= 52 and x[i - 52] else None
+    latest = dict(date=d[i].isoformat(), value=x[i], wk_yoy=_r(yoy(i, 1) if holidays is not None else wk_yoy),
                   avg4=_r(a4, 1), yoy4=_r(yoy(i, 4)), yoy13=_r(yoy(i, 13)),
                   pct_yoy4=pct_rank(p4, yoy(i, 4)), pct_yoy13=pct_rank(p13, yoy(i, 13)), pct_start=pct_start.isoformat(),
                   pct_n=len([t for t in p4 if t is not None]),
-                  seasonal_rank=1 + sum(a > a4 for a in same.values()) if a4 else None,
+                  seasonal_rank=1 + sum(a > a4 for a in same.values()) if a4 and (same or holidays is None) else None,
                   seasonal_years=sorted(same) + [d[i].year])
     return dict(latest=latest, hist=hist)
 

@@ -66,6 +66,18 @@ ASIA = {
 }
 
 
+# Use the main festival day in India. Dates can vary regionally.
+# https://www.timeanddate.com/holidays/india/diwali
+_DIWALI = {
+    2018: (11, 7), 2019: (10, 27), 2020: (11, 14), 2021: (11, 4),
+    2022: (10, 24), 2023: (11, 12), 2024: (10, 31), 2025: (10, 20),
+    2026: (11, 8), 2027: (10, 29), 2028: (10, 17),
+}
+INDIA = {"Diwali": (lambda y: dt.date(y, *_DIWALI[y]), -5, 5)}
+# Showa Day through the substitute holiday after Children's Day.
+JAPAN = {"Japan Golden Week": (lambda y: dt.date(y, 4, 29), 0, 7)}
+
+
 def comparator(d, lag_years=1, table=None):
     """(comparator date, holiday name or None) for date d, lag_years back. table: holiday set (default US travel)."""
     table = HOLIDAYS if table is None else table
@@ -86,3 +98,21 @@ def comparator(d, lag_years=1, table=None):
         cal = d.replace(year=d.year - lag_years, day=28)
     shift = (d.weekday() - cal.weekday() + 3) % 7 - 3
     return cal + dt.timedelta(days=shift), None
+
+
+def _australia_day(y):
+    d = dt.date(y, 1, 26)
+    return d + dt.timedelta(days=7 - d.weekday()) if d.weekday() >= 5 else d
+
+
+# NSW public holiday windows for the NSW1 grid. Includes ACT demand,
+# but does not attempt to adjust for additional ACT-only holidays.
+# https://www.nsw.gov.au/about-nsw/public-holidays
+NSW = {
+    "Christmas / New Year": (lambda y: dt.date(y, 12, 25), -2, 9),
+    "Australia Day": (_australia_day, -1, 1),
+    "Easter": (easter, -2, 1),
+    "Anzac Day": (lambda y: dt.date(y, 4, 25), 0, 0),
+    "King's Birthday": (lambda y: _nth_weekday(y, 6, 0, 2), -2, 0),
+    "Labour Day": (lambda y: _nth_weekday(y, 10, 0, 1), -2, 0),
+}

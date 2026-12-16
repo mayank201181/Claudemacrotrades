@@ -6,6 +6,7 @@
    draws any panel by its kind (daily, weekly, level). app.js calls MacroDeskAlt.render(el, deps). */
 (() => {
   const URL_ = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/alt-data/alt.json';
+  let focus = ''; let studyOpen = false;
   let data = null; let dataAt = 0; let gen = 0; const open = new Set(['tsa', 'pw_exp_wld']);
 
   const fin = (v) => v != null && Number.isFinite(Number(v));
@@ -70,7 +71,7 @@
     if (p.kind === 'daily') return [vcell(L.yoy7_adj, b), pcell(L.pct_yoy7_adj), vcell(L.yoy28_adj, b), vcell(L.yoy91, b), pcell(L.pct_yoy91),
       `<td class="small">MTD ${pc(L.mtd && L.mtd.yoy_adj)} · vs 2019 ${pc(L.vs2019_7)}${L.seasonal_rank ? ` · rank ${L.seasonal_rank}/${(L.seasonal_years || []).length}` : ''}</td>`];
     if (p.kind === 'weekly') return [vcell(L.yoy4, b), pcell(L.pct_yoy4), vcell(L.wk_yoy, b), vcell(L.yoy13, b), pcell(L.pct_yoy13),
-      `<td class="small">${p.level ? `4w level pct ${pctl(p.level.latest.pct)} since ${p.level.latest.pct_start.slice(0, 4)}` : `rank ${L.seasonal_rank}/${(L.seasonal_years || []).length} this week of year`}</td>`];
+      `<td class="small">${p.level ? `4w level pct ${pctl(p.level.latest.pct)} since ${p.level.latest.pct_start.slice(0, 4)}` : !fin(L.seasonal_rank) ? '4w rank unavailable' : `rank ${L.seasonal_rank}/${(L.seasonal_years || []).length} this week of year`}</td>`];
     const isIdx = fin(L.vs_base);
     return [isIdx ? vcell(L.yoy, b) : vcell(L.yoy_diff, b, (v) => (fin(v) ? `${v > 0 ? '+' : ''}${v.toFixed(2)}` : '—')), pcell(L.pct),
       vcell(L.chg, b, (v) => (fin(v) ? `${v > 0 ? '+' : ''}${v.toFixed(isIdx ? 1 : 2)}` : '—')), '<td class="num">—</td>', '<td class="num">—</td>',
@@ -98,23 +99,251 @@
     return `${chart}<p class="note">${esc(p.why)}${p.touches ? ` <b>Touches:</b> ${esc(p.touches)}.` : ''} <span class="muted">Source: <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.source)}</a>.</span></p>`;
   }
 
+
+  const areas = {
+    CHN: 'China', JPN: 'Japan', KOR: 'Korea', TWN: 'Taiwan', HKG: 'Hong Kong', HK: 'Hong Kong',
+    IND: 'India', IDN: 'Indonesia', SGP: 'Singapore', THA: 'Thailand', MYS: 'Malaysia', PHL: 'Philippines',
+    VNM: 'Vietnam', AUS: 'Australia', AU: 'Australia', NZL: 'New Zealand', DEU: 'Germany', DE: 'Germany',
+    FRA: 'France', FR: 'France', GBR: 'UK', GB: 'UK', NL: 'Netherlands', NLD: 'Netherlands',
+    ES: 'Spain', IE: 'Ireland', ITA: 'Italy', IT: 'Italy', NOR: 'Norway', US: 'US', USA: 'US',
+    CAN: 'Canada', CA: 'Canada', BRA: 'Brazil', CHL: 'Chile', MEX: 'Mexico', ZAF: 'South Africa',
+    Global: 'World', World: 'World'
+  };
+  const economy = (p) => Object.hasOwn(areas, p.country) ? areas[p.country] : (p.country || 'Other');
+
+  // A69 snapshot, 16 Dec 2026. Clean full-period correlations, only aggregate results.
+  // [economy, indicator, series id, signed r, alt lead in months, paired periods, target frequency]
+  const columns = {"EXP": "Exports", "IMP": "Imports", "EXVOL": "Exp vol", "IMVOL": "Imp vol", "IP": "Industry", "RET": "Retail", "EMP": "Jobs", "UNE": "Jobless", "GDP": "GDP", "CPI": "CPI", "PMI": "PMI", "ORDERS": "PMI orders", "AIR": "Air pax", "JET": "Jet", "GAS": "Petrol", "EARN": "Wages", "VACS": "Vacancies", "GASPRICE": "Fuel CPI", "AIRFARE": "Fare CPI"};
+  const snapshots = [
+    ["China", "EXP", "cn_mot_teu", -0.524, 1, 24, "M"],
+    ["China", "IMP", "pw_imp_chn", -0.694, -2, 44, "M"],
+    ["China", "EXVOL", "pw_exp_chn", 0.468, 1, 12, "Q"],
+    ["China", "IMVOL", "pw_imp_chn", 0.493, 0, 13, "Q"],
+    ["China", "RET", "cn_mot_parcels", 0.859, 3, 20, "M"],
+    ["China", "GDP", "pw_exp_chn", -0.537, -2, 14, "Q"],
+    ["China", "CPI", "pw_imp_chn", -0.374, -3, 43, "M"],
+    ["China", "PMI", "pw_exp_chn", -0.28, -3, 27, "M"],
+    ["China", "ORDERS", "pw_exp_chn", -0.14, -3, 27, "M"],
+    ["Japan", "EXP", "pw_exp_jpn", -0.325, -3, 43, "M"],
+    ["Japan", "IMP", "pw_imp_jpn", -0.28, -3, 43, "M"],
+    ["Japan", "EXVOL", "pw_exp_jpn", 0.602, 3, 12, "Q"],
+    ["Japan", "IMVOL", "pw_imp_jpn", 0.722, 3, 12, "Q"],
+    ["Japan", "IP", "pw_exp_jpn", -0.672, -3, 14, "M"],
+    ["Japan", "RET", "pw_exp_jpn", -0.72, -2, 12, "M"],
+    ["Japan", "GDP", "pw_exp_jpn", 0.617, 3, 13, "Q"],
+    ["Japan", "CPI", "pw_imp_jpn", 0.18, 2, 40, "M"],
+    ["Korea", "EXP", "kr_exp20", 0.922, 0, 64, "M"],
+    ["Korea", "IMP", "kr_imp20", 0.895, 0, 64, "M"],
+    ["Korea", "EXVOL", "kr_exp10", 0.415, -1, 16, "Q"],
+    ["Korea", "IMVOL", "kr_imp20", -0.437, 3, 17, "Q"],
+    ["Korea", "IP", "pw_exp_kor", 0.654, -2, 14, "M"],
+    ["Korea", "RET", "pw_exp_kor", -0.526, 3, 40, "M"],
+    ["Korea", "GDP", "pw_exp_kor", 0.749, -2, 14, "Q"],
+    ["Korea", "CPI", "pw_imp_kor", 0.262, 2, 42, "M"],
+    ["Taiwan", "EXP", "tw_orders", 0.888, 0, 200, "M"],
+    ["Taiwan", "EXVOL", "tw_orders", 0.869, 0, 69, "Q"],
+    ["Taiwan", "IP", "tw_orders", 0.806, 0, 321, "M"],
+    ["Taiwan", "RET", "pw_exp_twn", -0.403, 3, 40, "M"],
+    ["Taiwan", "GDP", "pw_exp_twn", -0.483, 3, 13, "Q"],
+    ["Hong Kong", "EXP", "pw_exp_hkg", 0.631, -3, 43, "M"],
+    ["Hong Kong", "RET", "hk_mainland", 0.579, -2, 42, "M"],
+    ["Hong Kong", "GDP", "pw_exp_hkg", 0.481, -2, 14, "Q"],
+    ["Hong Kong", "CPI", "hk_mainland", 0.323, -2, 42, "M"],
+    ["India", "EXP", "pw_exp_ind", 0.671, 0, 44, "M"],
+    ["India", "IMP", "pw_imp_ind", 0.24, -2, 44, "M"],
+    ["India", "IP", "pw_imp_ind", 0.593, -2, 13, "Q"],
+    ["India", "GDP", "pw_exp_ind", 0.527, -3, 13, "Q"],
+    ["India", "CPI", "pw_imp_ind", 0.49, -3, 43, "M"],
+    ["Singapore", "EXP", "pw_exp_sgp", -0.296, 1, 42, "M"],
+    ["Singapore", "EXVOL", "pw_exp_sgp", 0.199, 1, 12, "Q"],
+    ["Indonesia", "EXP", "pw_exp_idn", -0.582, 3, 38, "M"],
+    ["Indonesia", "EXVOL", "pw_exp_idn", 0.498, 0, 13, "Q"],
+    ["Indonesia", "GDP", "pw_exp_idn", -0.362, -1, 14, "Q"],
+    ["Malaysia", "EXP", "pw_exp_mys", -0.59, 2, 39, "M"],
+    ["Malaysia", "EXVOL", "pw_exp_mys", -0.752, -2, 13, "Q"],
+    ["Malaysia", "IP", "pw_exp_mys", -0.596, 2, 41, "M"],
+    ["Malaysia", "RET", "pw_exp_mys", 0.483, -2, 44, "M"],
+    ["Malaysia", "GDP", "pw_exp_mys", -0.392, -1, 12, "Q"],
+    ["Thailand", "EXP", "pw_exp_tha", 0.344, 0, 43, "M"],
+    ["Thailand", "EXVOL", "pw_exp_tha", 0.423, 1, 12, "Q"],
+    ["Thailand", "GDP", "pw_exp_tha", -0.254, 2, 13, "Q"],
+    ["Vietnam", "EXP", "pw_exp_vnm", -0.35, -3, 43, "M"],
+    ["Vietnam", "EXVOL", "pw_exp_vnm", -0.506, -3, 13, "Q"],
+    ["Vietnam", "IP", "pw_exp_vnm", -0.49, -3, 26, "M"],
+    ["Philippines", "EXP", "pw_exp_phl", -0.286, 2, 39, "M"],
+    ["Philippines", "EXVOL", "pw_exp_phl", -0.515, -1, 13, "Q"],
+    ["Philippines", "GDP", "pw_exp_phl", 0.28, 2, 13, "Q"],
+    ["Australia", "EXP", "pw_exp_aus", -0.261, -1, 43, "M"],
+    ["Australia", "EXVOL", "pw_exp_aus", -0.419, 3, 12, "Q"],
+    ["Australia", "IP", "au_nsw_demand", 0.269, 0, 230, "M"],
+    ["Australia", "RET", "au_nsw_demand", 0.279, 0, 269, "M"],
+    ["Australia", "EMP", "indeed_au", -0.826, -3, 41, "M"],
+    ["Australia", "UNE", "indeed_au", -0.183, 3, 40, "M"],
+    ["Australia", "GDP", "indeed_au", 0.732, 3, 13, "Q"],
+    ["New Zealand", "EXP", "pw_exp_nzl", -0.336, 2, 40, "M"],
+    ["New Zealand", "EXVOL", "pw_exp_nzl", 0.238, 0, 13, "Q"],
+    ["New Zealand", "RET", "pw_exp_nzl", -0.292, -2, 14, "Q"],
+    ["New Zealand", "GDP", "pw_exp_nzl", -0.437, -3, 13, "Q"],
+    ["Germany", "EXP", "de_truck", 0.645, -1, 175, "M"],
+    ["Germany", "IMP", "pw_imp_deu", 0.43, 0, 43, "M"],
+    ["Germany", "EXVOL", "pw_exp_deu", 0.497, -1, 13, "Q"],
+    ["Germany", "IMVOL", "pw_imp_deu", 0.791, 3, 12, "Q"],
+    ["Germany", "IP", "de_truck", 0.862, 1, 175, "M"],
+    ["Germany", "RET", "pw_imp_deu", 0.644, 1, 43, "M"],
+    ["Germany", "EMP", "indeed_de", 0.591, 3, 13, "Q"],
+    ["Germany", "UNE", "indeed_de", -0.751, 3, 40, "M"],
+    ["Germany", "GDP", "de_truck", 0.942, 1, 56, "Q"],
+    ["Germany", "CPI", "pw_imp_deu", -0.431, -1, 45, "M"],
+    ["UK", "EXP", "pw_exp_gbr", 0.414, 2, 39, "M"],
+    ["UK", "EXVOL", "pw_exp_gbr", 0.414, 3, 12, "Q"],
+    ["UK", "IP", "pw_exp_gbr", -0.341, 1, 43, "M"],
+    ["UK", "RET", "pw_exp_gbr", 0.117, 2, 41, "M"],
+    ["UK", "EMP", "indeed_gb", 0.095, -3, 41, "M"],
+    ["UK", "UNE", "indeed_gb", -0.143, 3, 38, "M"],
+    ["UK", "GDP", "indeed_gb", 0.363, 1, 13, "Q"],
+    ["France", "EXP", "pw_exp_fra", 0.415, 1, 41, "M"],
+    ["France", "EXVOL", "pw_exp_fra", 0.46, 0, 13, "Q"],
+    ["France", "IP", "pw_exp_fra", 0.418, -2, 44, "M"],
+    ["France", "RET", "pw_exp_fra", 0.35, 1, 43, "M"],
+    ["France", "EMP", "indeed_fr", -0.524, 1, 12, "Q"],
+    ["France", "UNE", "indeed_fr", -0.259, 0, 43, "M"],
+    ["France", "GDP", "indeed_fr", 0.533, 3, 13, "Q"],
+    ["Italy", "EXP", "pw_exp_ita", 0.217, -1, 43, "M"],
+    ["Italy", "EXVOL", "pw_exp_ita", -0.327, 3, 12, "Q"],
+    ["Italy", "IP", "pw_exp_ita", 0.305, -1, 45, "M"],
+    ["Italy", "RET", "pw_exp_ita", -0.338, 2, 41, "M"],
+    ["Italy", "EMP", "indeed_it", 0.518, 3, 13, "Q"],
+    ["Italy", "UNE", "indeed_it", 0.473, -2, 42, "M"],
+    ["Italy", "GDP", "indeed_it", -0.567, -2, 13, "Q"],
+    ["Netherlands", "EXP", "pw_exp_nld", 0.357, 0, 43, "M"],
+    ["Netherlands", "EXVOL", "pw_exp_nld", 0.487, 3, 12, "Q"],
+    ["Netherlands", "IP", "pw_exp_nld", 0.248, 1, 43, "M"],
+    ["Netherlands", "RET", "pw_exp_nld", 0.44, 1, 43, "M"],
+    ["Netherlands", "EMP", "indeed_nl", -0.358, 1, 13, "Q"],
+    ["Netherlands", "UNE", "indeed_nl", 0.39, -3, 41, "M"],
+    ["Netherlands", "GDP", "pw_exp_nld", 0.63, 3, 13, "Q"],
+    ["Ireland", "EMP", "indeed_ie", -0.841, 0, 14, "Q"],
+    ["Ireland", "UNE", "indeed_ie", 0.418, 1, 42, "M"],
+    ["Ireland", "GDP", "indeed_ie", -0.139, 3, 13, "Q"],
+    ["Spain", "EMP", "indeed_es", -0.62, -3, 13, "Q"],
+    ["Spain", "UNE", "indeed_es", 0.439, 3, 40, "M"],
+    ["Spain", "GDP", "indeed_es", -0.566, 1, 13, "Q"],
+    ["Norway", "EXP", "pw_exp_nor", -0.504, 1, 42, "M"],
+    ["Norway", "EXVOL", "pw_exp_nor", -0.557, 3, 12, "Q"],
+    ["Norway", "IP", "pw_exp_nor", -0.264, 3, 40, "M"],
+    ["Norway", "RET", "pw_exp_nor", -0.377, 2, 41, "M"],
+    ["Norway", "GDP", "pw_exp_nor", -0.713, 3, 12, "Q"],
+    ["US", "EXP", "pw_exp_usa", 0.557, 0, 43, "M"],
+    ["US", "IMP", "pw_imp_usa", 0.598, 2, 39, "M"],
+    ["US", "EXVOL", "pw_exp_usa", 0.74, -3, 13, "Q"],
+    ["US", "IMVOL", "pw_imp_usa", 0.75, 3, 12, "Q"],
+    ["US", "IP", "claims", -0.772, 2, 666, "M"],
+    ["US", "RET", "tsa", -0.804, 2, 42, "M"],
+    ["US", "EMP", "tsa", 0.901, -2, 44, "M"],
+    ["US", "UNE", "claims", 0.832, 3, 662, "M"],
+    ["US", "GDP", "indeed_us", -0.821, 3, 13, "Q"],
+    ["US", "CPI", "pw_imp_usa", -0.193, 3, 39, "M"],
+    ["US", "AIR", "tsa", 0.936, 0, 43, "M"],
+    ["US", "JET", "jet", 0.685, 0, 378, "M"],
+    ["US", "GAS", "gasoline", 0.57, 0, 378, "M"],
+    ["US", "EARN", "dts_withheld", -0.148, -2, 196, "M"],
+    ["US", "VACS", "indeed_us", 0.862, -1, 43, "M"],
+    ["US", "GASPRICE", "gasoline", -0.256, 0, 380, "M"],
+    ["US", "AIRFARE", "tsa", -0.746, -1, 43, "M"],
+    ["Canada", "EXP", "pw_exp_can", -0.26, 1, 41, "M"],
+    ["Canada", "EXVOL", "pw_exp_can", -0.378, 1, 12, "Q"],
+    ["Canada", "IP", "pw_exp_can", 0.412, 0, 13, "M"],
+    ["Canada", "RET", "pw_exp_can", 0.402, 0, 13, "M"],
+    ["Canada", "EMP", "indeed_ca", -0.886, -3, 41, "M"],
+    ["Canada", "UNE", "indeed_ca", -0.846, 3, 41, "M"],
+    ["Canada", "GDP", "pw_exp_can", 0.5, 0, 14, "Q"],
+    ["Brazil", "EXP", "pw_exp_bra", 0.367, 0, 44, "M"],
+    ["Brazil", "EXVOL", "pw_exp_bra", 0.805, -1, 13, "Q"],
+    ["Brazil", "IP", "pw_exp_bra", -0.488, -3, 14, "M"],
+    ["Brazil", "RET", "pw_exp_bra", -0.617, -1, 14, "M"],
+    ["Brazil", "GDP", "pw_exp_bra", -0.518, -3, 13, "Q"],
+    ["Mexico", "EXP", "pw_exp_mex", -0.315, -2, 44, "M"],
+    ["Mexico", "EXVOL", "pw_exp_mex", -0.673, 3, 12, "Q"],
+    ["Mexico", "RET", "pw_exp_mex", 0.766, -2, 14, "M"],
+    ["Mexico", "GDP", "pw_exp_mex", 0.731, 3, 13, "Q"],
+    ["Chile", "EXP", "pw_exp_chl", 0.218, 3, 39, "M"],
+    ["Chile", "EXVOL", "pw_exp_chl", 0.794, -1, 13, "Q"],
+    ["Chile", "IP", "pw_exp_chl", 0.669, 1, 12, "M"],
+    ["Chile", "GDP", "pw_exp_chl", 0.639, -1, 14, "Q"],
+    ["South Africa", "EXP", "pw_exp_zaf", 0.243, 0, 43, "M"],
+    ["South Africa", "EXVOL", "pw_exp_zaf", 0.338, 0, 13, "Q"],
+    ["South Africa", "RET", "pw_exp_zaf", 0.425, -2, 14, "M"],
+    ["South Africa", "GDP", "pw_exp_zaf", 0.607, 0, 14, "Q"],
+    ["World", "EXP", "pw_cp_hormuz", -0.896, -3, 43, "M"],
+    ["World", "IMP", "pw_cp_hormuz", -0.859, -3, 43, "M"],
+    ["World", "IP", "pw_cp_hormuz", -0.541, -3, 40, "M"],
+    ["World", "GDP", "pw_exp_wld", -0.367, 3, 12, "Q"]
+  ];
+
+  function heat(byId, focus, esc) {
+    const rows = snapshots.filter(([name, , id]) => byId[id] && (!focus || focus === name));
+    if (!rows.length) return '';
+    const grid = (keys, onlyUS) => {
+      const used = rows.filter((r) => keys.includes(r[1]));
+      if (!used.length) return '';
+      const countries = [...new Set(used.map((r) => r[0]))];
+      const keysUsed = keys.filter((k) => used.some((r) => r[1] === k));
+      const names = keysUsed.map((k) => '<th>' + esc(columns[k]) + '</th>').join('');
+      const line = (name, key) => {
+        const cell = used.find((v) => v[0] === name && v[1] === key);
+        if (!cell) return '<td class="muted num">—</td>';
+        const [, , id, r, lead, n, freq] = cell;
+        const shade = r > 0 ? '25,147,136' : '222,132,59';
+        const k = lead > 0 ? '+' + lead : String(lead);
+        // Fewer than 24 pairs: the best of seven shifts reaches |r| 0.5 by chance often, so the cell is dimmed.
+        const thin = n < 24;
+        const label = byId[id].name + ' vs ' + columns[key] + ' · r ' + r.toFixed(3) + ' · lead ' + k +
+          ' months · ' + n + (freq === 'Q' ? ' quarters' : ' months') + (thin ? ' · under 24 pairs, likely noise' : '');
+        return `<td class="num${thin ? ' muted' : ''}" style="background:rgba(${shade},${thin ? 0.04 : 0.06 + 0.43 * Math.abs(r)})">
+          <button type="button" class="ghost small" data-heat="${esc(label)}" title="${esc(label)}"
+            aria-label="${esc(label)}" style="color:inherit;white-space:nowrap;border:0;padding:3px">${r.toFixed(2)} · ${k}m</button></td>`;
+      };
+      return `<div class="tablewrap"><table class="grid"><thead><tr><th>${onlyUS ? 'US detail' : 'Economy'}</th>${names}</tr></thead>
+        <tbody>${countries.map((name) => '<tr><th scope="row">' + esc(name) + '</th>' + keysUsed.map((k) => line(name, k)).join('') + '</tr>').join('')}</tbody></table></div>`;
+    };
+    const keys = Object.keys(columns);
+    return `<details id="altStudy" class="card" style="margin:8px 0;padding:8px 10px">
+      <summary style="cursor:pointer"><b>Does it lead?</b> &nbsp; Activity vs official prints · 16 Dec 2026</summary>
+      <p class="small">Each cell shows the strongest absolute correlation across series and shifts from −3 to +3 months.
+        Teal is positive, orange negative. A positive month count means the activity period came first.
+        Publication can come later. Full periods, YoY or point changes, at least 12 pairs, pandemic and affected annual bases excluded.
+        Selecting the best fit exaggerates its strength; cells with under 24 pairs are greyed out as likely noise. Latest vintages include revisions.</p>
+      <p class="small"><b>Forecast check.</b> Korea’s first 20 days of imports cut squared error by 38% against AR(1) and 39% against the last print across 33 months from 2024.
+        First-20-day exports lost to the last print. No market alert cleared both placebos and the 5% multiple-testing gate. Descriptive only.</p>
+      <div role="status" class="small" id="altCell" style="padding:6px 0">Select a cell for the series and sample size. A dash means no eligible comparison.</div>
+      ${grid(keys.slice(0, 12), false)}${grid(keys.slice(12), true)}</details>`;
+  }
+
   function render(el, deps) {
     const { esc, active } = deps;
     const my = ++gen; const live = () => gen === my && active();
     const draw = () => {
       if (!live() || !data) return;
-      const groups = [...new Set(data.series.map((p) => p.group))];
+      const all = [...new Set(data.series.map(economy))].sort();
+      if (!all.includes(focus)) focus = '';
+      const groups = focus ? [focus] : all;
+      const selected = data.series.filter((p) => !focus || economy(p) === focus);
       // Alerts were decided at build time: keep only those whose series is still inside its own publication lag today.
       const byId = Object.fromEntries(data.series.map((p) => [p.id, p]));
-      const alerts = (data.alerts || []).filter((a) => { const s = byId[a.replace(/^! /, '').split(' | ')[0]]; return s && fresh(s).ok; });
+      const alerts = (data.alerts || []).filter((a) => { const s = byId[a.replace(/^! /, '').split(' | ')[0]]; return s && (!focus || economy(s) === focus) && fresh(s).ok; });
       const built = new Date(data.built_at).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Singapore' });
       const head = '<th>Series</th><th>As of</th><th title="main comparison: daily = 7-day YoY holiday-adjusted; weekly = 4-week average YoY; index = YoY; WEI = change vs a year ago">YoY (main)</th><th title="percentile of the main comparison against its own history">Pct</th><th title="daily: 28-day YoY holiday-adjusted; weekly: this week YoY; level: change over 91 days">Shorter / change</th><th title="daily: 91-day YoY; weekly: 13-week average YoY">Trend YoY</th><th>Pct</th><th>Context</th>';
       el.innerHTML = `
-        <p class="note">Unorthodox high-frequency reads of the economy. Every number is a comparison, never a level on its own: daily series against the same weekday a year earlier, with a holiday-adjusted version (Thanksgiving, Christmas, Easter, July 4 and the Monday holidays move between years, so inside each holiday window a day is compared with the same day relative to last year's holiday); weekly series by 4- and 13-week averages against the same weeks a year earlier; indexes by YoY, percentile and distance from a base. Percentiles leave out comparisons that touch Mar 2020 to Mar 2022. Green = stronger activity, red = weaker; amber percentiles are at or beyond the 90th/10th. Tap a row for charts and how to read it. Descriptive only: none of these has been tested as a trading signal here.</p>
-        ${alerts.length ? `<div class="card" style="margin:8px 0;padding:8px 10px;border-left:3px solid var(--warn)"><b>Alerts today (${alerts.length})</b> <span class="muted small">daily series: 28-day YoY at the 95th/5th percentile of its own history with the 91-day on the same side, or turning sign; weekly: 4-week YoY at the 90th/10th. Facts for the Takeaways (R93), not tested signals.</span><ul class="small" style="margin:4px 0 0 16px;padding:0">${alerts.map((a) => { const f = a.replace(/^! /, '').split(' | '); return `<li><b>${esc(f[1] || '')}</b> (${esc((f[2] || '').replace('as of ', 'as of '))}): ${esc(f[3] || '')}${f[4] ? ` <span class="muted">${esc(f[4])}</span>` : ''}</li>`; }).join('')}</ul></div>` : ''}
+        <div class="toolbar"><label>Economy &nbsp;<select id="altCountry"><option value="">All economies</option>
+          ${all.map((g) => `<option value="${esc(g)}" ${focus === g ? 'selected' : ''}>${esc(g)}</option>`).join('')}</select></label>
+          <span class="muted small">${selected.length} of ${data.series.length} series</span></div>
+        <p class="note">Daily reads compare aligned weekdays and holiday windows. Weekly reads compare 4 and 13 weeks with last year.
+          Green means stronger activity. Amber marks extremes. Select a series for its history, source and caveats.</p>
+        ${heat(byId, focus, esc)}
+        ${alerts.length ? `<div class="card" style="margin:8px 0;padding:8px 10px;border-left:3px solid var(--warn)"><b>Alerts today (${alerts.length})</b> <span class="muted small">daily series: 28-day YoY at the 95th/5th percentile of its own history with the 91-day on the same side, or turning sign; weekly: 4-week YoY at the 90th/10th. Descriptive context for the Takeaways (R93).</span><ul class="small" style="margin:4px 0 0 16px;padding:0">${alerts.map((a) => { const f = a.replace(/^! /, '').split(' | '); return `<li><b>${esc(f[1] || '')}</b> (${esc((f[2] || '').replace('as of ', 'as of '))}): ${esc(f[3] || '')}${f[4] ? ` <span class="muted">${esc(f[4])}</span>` : ''}</li>`; }).join('')}</ul></div>` : ''}
         <div class="toolbar" style="margin-top:6px"><span class="muted small">${data.series.length} series · built ${esc(built)} SGT${data.errors && data.errors.length ? ` · <span class="pill missed">failed: ${esc(data.errors.join(', '))}</span>` : ''}</span> <button id="altRefresh" class="ghost small">Refresh</button></div>
         ${groups.map((g) => `<h3 style="margin:14px 0 4px">${esc(g)}</h3><div class="tablewrap"><table class="grid"><thead><tr>${head}</tr></thead><tbody>
-          ${data.series.filter((p) => p.group === g).map((p) => {
+          ${data.series.filter((p) => economy(p) === g).map((p) => {
             const f = fresh(p); const isOpen = open.has(p.id);
             if (p.error) return `<tr><td><b>${esc(p.name)}</b></td><td colspan="7" class="muted small">Unavailable this run: ${esc(p.error)}</td></tr>`;
             return `<tr class="click" data-id="${esc(p.id)}"><td><b>${esc(p.name)}</b><div class="muted small">${esc(p.country)} · ${esc(p.unit)}</div></td>
@@ -122,6 +351,16 @@
               <tr><td colspan="8" class="small muted" style="border-top:0;padding-top:0">${esc(p.read || '')}</td></tr>
               ${isOpen ? `<tr class="detail"><td colspan="8">${detail(p, esc)}</td></tr>` : ''}`;
           }).join('')}</tbody></table></div>`).join('')}`;
+      const selector = el.querySelector('#altCountry');
+      selector.onchange = () => { focus = selector.value; draw(); el.querySelector('#altCountry').focus(); };
+      const study = el.querySelector('#altStudy');
+      if (study) {
+        study.open = studyOpen;
+        study.ontoggle = () => { if (study.isConnected) studyOpen = study.open; };
+        study.querySelectorAll('button[data-heat]').forEach((btn) => {
+          btn.onclick = () => { study.querySelector('#altCell').textContent = btn.dataset.heat; };
+        });
+      }
       el.querySelector('#altRefresh').onclick = () => { data = null; render(el, deps); };
       el.querySelectorAll('tr.click[data-id]').forEach((tr) => (tr.onclick = () => { const id = tr.dataset.id; open.has(id) ? open.delete(id) : open.add(id); draw(); }));
     };

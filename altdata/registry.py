@@ -59,6 +59,20 @@ SERIES = [
                  ("IE", "Ireland"), ("IT", "Italy"), ("ES", "Spain"), ("NL", "Netherlands"))
 ]
 
+from .sources import aemo  # noqa: E402
+
+SERIES.append(dict(
+    id="au_nsw_demand", name="Australia electricity demand: New South Wales and ACT", group="Australia",
+    country="AUS", kind="daily", fetch=aemo.fetch, unit="MW (daily mean)", better="up", max_lag=1,
+    compact=True, params=dict(holidays=holidays.NSW, pct_start=aemo.pct_start()),
+    source="Australian Energy Market Operator (AEMO), aggregated price and demand, NSW1",
+    url="https://www.aemo.com.au/energy-systems/electricity/national-electricity-market-nem/data-nem/aggregated-data",
+    touches="AUD, ACGB 2y, ASX200",
+    why="Mean scheduled grid demand over a full NEM day in NSW and the ACT. Activity and industrial shifts "
+        "can move it ahead of national data. Temperature, rooftop solar and outages can dominate. Regional "
+        "coverage only. End-of-day files use fixed AEST. Percentiles use two full years plus the current year."))
+
+
 # --- Multi-economy additions (16 Dec 2026, owner's ask: alt data for different economies, used by the Takeaways) ---
 
 TOUCH = {  # markets a country's trade volumes bear on
@@ -75,6 +89,24 @@ NAMES = {"CHN": "China", "JPN": "Japan", "KOR": "Korea", "TWN": "Taiwan", "SGP":
          "AUS": "Australia", "NZL": "New Zealand", "DEU": "Germany", "NLD": "Netherlands", "GBR": "UK", "FRA": "France",
          "ITA": "Italy", "USA": "US", "CAN": "Canada", "BRA": "Brazil", "MEX": "Mexico", "ZAF": "South Africa",
          "NOR": "Norway", "CHL": "Chile", "WLD": "World"}
+from .sources import kcs_flash  # noqa: E402
+
+# Same release window next month (at most 31 days), then the 11th or 21st with holiday delays.
+# A posting lag of up to seven days occurs in the public archive.
+for _end in (10, 20):
+    for _flow in ("export", "import"):
+        SERIES.append(dict(
+            id=f"kr_{_flow[:3]}{_end}", name=f"Korea {_flow}s, first {_end} days",
+            country="KOR", group="Korea", kind="level", unit="US$ million", better="up", max_lag=36,
+            fetch=lambda day=_end, flow=_flow: kcs_flash.fetch(day, flow),
+            source="Korea Customs Service, provisional trade (KOGL Type 1)", url=kcs_flash.BOARD,
+            touches="KRW, KOSPI, KTB 2y",
+            why=f"Customs {_flow}s for days 1–{_end} of the month. Compare the same cut last year. "
+                "Working days, Lunar New Year, chip and energy prices distort nominal totals. "
+                "First 20 days include days 1–10. USD millions, rounded to the nearest 100m "
+                "where KCS publishes only a headline. Level alerts off."))
+
+
 ASIA_LNY = {"CHN", "KOR", "TWN", "SGP", "HKG", "VNM", "MYS", "IDN"}
 GROUP = {**{k: "Trade volumes: Asia (ship-tracked)" for k in ("CHN", "JPN", "KOR", "TWN", "SGP", "HKG", "IND", "IDN",
                                                                "MYS", "THA", "VNM", "PHL", "AUS", "NZL")},
@@ -89,18 +121,55 @@ EXPORTS = ("CHN", "JPN", "KOR", "TWN", "SGP", "HKG", "IND", "IDN", "MYS", "THA",
            "GBR", "FRA", "ITA", "NOR", "USA", "CAN", "BRA", "MEX", "ZAF", "CHL", "WLD")
 IMPORTS = ("CHN", "USA", "IND", "DEU", "JPN", "KOR")
 
+from .sources import china_mot  # noqa: E402
+
+# Weekly MoT reports generally appear on Monday or Tuesday for the Sunday just ended.
+# Allow a second weekend for holiday carry-over. Omitted reports are never interpolated.
+for _field, _label, _unit, _why in (
+    ("teu", "China monitored ports, container throughput", "TEU / week",
+     "Measures container handling rather than tonnes. Transhipment and empty boxes enter the count."),
+    ("parcels", "China express parcel collections", "pieces / week",
+     "Tracks e-commerce dispatches. Promotions change timing and counts do not measure spend.")):
+    SERIES.append(dict(
+        id=f"cn_mot_{_field}", name=_label, country="CHN", group="China", kind="weekly",
+        fetch=lambda field=_field: china_mot.fetch(field), unit=_unit, better="up", max_lag=14,
+        params=dict(pct_start=dt.date(2024, 1, 1), holidays=holidays.ASIA),
+        source="China Ministry of Transport, weekly logistics bulletins", url=china_mot.URL,
+        touches="CNH, AUD, HSI, CGB", why=_why + " Weekly comparisons use the Sunday nearest "
+        "the corresponding Lunar New Year or Golden Week date in holiday windows. "
+        "A missing release removes the affected comparisons. Percentiles use the available rolling archive."))
+
+
 for flow, isos in (("export", EXPORTS), ("import", IMPORTS)):
     for iso in isos:
         lunar = iso in ASIA_LNY
+        windows = {"IND": holidays.INDIA, "JPN": holidays.JAPAN}.get(
+            iso, holidays.ASIA if lunar else holidays.PLAIN)
+        adjustment = {"IND": " Compared at the same offset from Diwali in the festival window.",
+                      "JPN": " Japan Golden Week is aligned from 29 April to 6 May."}.get(iso, "")
         SERIES.append(dict(
             id=f"pw_{flow[:3]}_{iso.lower()}", name=f"{NAMES[iso]} seaborne {flow}s", country=iso if iso != "WLD" else "World",
             group=GROUP[iso] if flow == "export" else "Trade volumes: imports (domestic demand, ship-tracked)",
             kind="daily", fetch=(lambda iso=iso, flow=flow: portwatch.trade(iso, flow)), unit="tonnes / day", better="up",
             max_lag=12, compact=True,
-            params=dict(holidays=holidays.ASIA if lunar else holidays.PLAIN, pct_start=dt.date(2020, 1, 1)),
+            params=dict(holidays=windows, pct_start=dt.date(2020, 1, 1)),
             source="IMF PortWatch (Daily_Trade_Data_REG)", url=PW_URL, touches=TOUCH[iso],
             why=PW_WHY.format(flow=flow + "s", n=NAMES[iso], lny=" Lunar New Year and Golden Week windows are compared "
-                              "with the same days around last year's holiday." if lunar else "")))
+                              "with the same days around last year's holiday." if lunar else adjustment)))
+
+from .sources import destatis  # noqa: E402
+
+# Thursdays: prior Saturday is five days old, then up to twelve before the next release.
+SERIES.append(dict(
+    id="de_truck", name="Germany truck toll mileage", country="DEU", group="Germany: industry",
+    kind="daily", fetch=destatis.fetch, unit="index (2021 = 100, calendar and seasonally adjusted)",
+    better="up", max_lag=12, compact=True, touches="EUR, Bund 2y, DAX",
+    params=dict(holidays=holidays.PLAIN, pct_start=dt.date(2010, 1, 1)),
+    source="Destatis, Deutsche Bundesbank and BALM (42191-b01, KSB)", url=destatis.REPORT + ".html",
+    why="Mileage of trucks with at least four axles on German motorways can flag a turn in industrial output. "
+        "Destatis updates daily readings on Thursdays. Germany's calendar effects are already adjusted. "
+        "Cross-border traffic, rerouting and revisions to the experimental adjustment can distort the read."))
+
 
 CHOKE = (
     ("Strait of Hormuz", "hormuz", "Brent/Dubai spreads, tanker rates, JPY/KRW/INR (oil importers), Gulf risk"),
@@ -121,6 +190,20 @@ for name, sid, touch in CHOKE:
             "draft limits show here first. Small daily counts swing by single ships; read the 28-day line. "
             "'Better = up' here means more traffic, not better for every market."))
 
+# Taipower updates daily through yesterday. Allow the current morning before declaring yesterday missing.
+from .sources import taipower  # noqa: E402
+
+SERIES.append(dict(
+    id="tw_peak", name="Taiwan estimated daily peak power demand", country="TWN",
+    group="Taiwan", kind="daily", fetch=taipower.fetch, unit="MW", better="up", max_lag=2, compact=True,
+    params=dict(holidays={"Lunar New Year": holidays.ASIA["Lunar New Year"]}, pct_start=dt.date(2024, 1, 1)),
+    source="Taiwan Power Company, adapted from open data 24945 + 25850 (OGDL-Taiwan 1.0)",
+    url="https://data.gov.tw/dataset/25850", touches="TWD, TAIEX, semis",
+    why="Estimated system peak in MW from operating reserve divided by the published reserve ratio. "
+        "Useful for factory demand, but temperature, holidays and rounded inputs matter. "
+        "This is an instantaneous peak across users, not chips alone. Lunar New Year adjusted."))
+
+
 SERIES += [
     dict(id="hk_mainland", name="Hong Kong arrivals: Mainland visitors", group="Asia consumer: travel", country="HK",
          kind="daily", fetch=lambda: hkimmd.fetch("Mainland Visitors", "Arrival"), unit="arrivals / day", better="up",
@@ -140,3 +223,17 @@ SERIES += [
              "Paydays and month-ends move single weeks, so read the 4- and 13-week lines; January withholding-table "
              "changes and the Feb 2023 statement redesign (spliced here) bend the YoY."),
 ]
+
+
+# MOEA calendar through 2027: January 2027 due 24 Feb, so the Dec print remains valid
+# for 31 + 24 - 1 days. Month ends fall within core.level's six-day YoY / quarter tolerance.
+from .sources import moea_orders  # noqa: E402
+
+SERIES.append(dict(
+    id="tw_orders", name="Taiwan monthly export orders", country="TWN", group="Taiwan",
+    kind="level", fetch=moea_orders.fetch, unit="US$ million", better="up", max_lag=54,
+    params=dict(pct_start=dt.date(1984, 1, 1)), source="Taiwan MOEA, adapted from open data 6845 (OGDL-Taiwan 1.0)",
+    url="https://data.gov.tw/dataset/6845", touches="TWD, TAIEX, semis",
+    why="Monthly USD orders received by Taiwan firms, released around the 20th of the next month. "
+        "Look for changes versus a year ago. Offshore production, pricing, holiday timing and cancellations "
+        "can separate orders from domestic shipments. Nominal levels trend, so level alerts are off."))
