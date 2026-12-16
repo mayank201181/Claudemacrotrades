@@ -8,7 +8,8 @@
     basis: 'basis trade', vol: 'implied vol', oi: 'open interest', official: 'official', pricing: 'pricing' };
   const DIRECTIONAL = new Set(['spec', 'retail', 'flow', 'sentiment', 'skew', 'leverage', 'pricing']);
   let board = null, boardAt = 0, gen = 0, hist = Object.create(null), problem = '';
-  const open = new Set();
+  const open = new Set(), mixedHistory = new Set();
+  let stopClock;
   // python -m scripts.positioning_calendar
   const configured = 75;
   const closures = {
@@ -39,6 +40,29 @@
     })[r.market] || 'XNYS';
   }
 
+  const isCftc = r => /^CFTC/.test(r.label || '') || /\.POS_(CFTC|TFF|COT)_/.test(r.id || '');
+  const day = 86400000;
+  const week = t => Math.floor((t + 3 * day) / (7 * day)); // Monday boundary
+  const ny = new Intl.DateTimeFormat('en-US', {timeZone:'America/New_York', hour:'2-digit', hourCycle:'h23'});
+  function cotStatus(r, last) {
+    const release = window.MacroDeskCftc?.freshness?.(r.d, new Date(Date.now()));
+    const start = new Date(last);
+    start.setUTCFullYear(start.getUTCFullYear() - 3);
+    const maxWeeks = week(last) - week(start.getTime() + day) + 1;
+    // The cached RPC supplies observations, not a promise of weekly resampling.
+    // Four lagged reports spanning fewer than four ISO weeks prove duplicate weeks.
+    if (mixedHistory.has(r.id) || (r.d4 && week(last) - week(Date.parse(r.d4)) < 4) || r.n3 > maxWeeks) {
+      return {...r, stale:true, mixed:true, delay:'Mixed CFTC cadence · comparisons withheld',
+        c1:null, c4:null, pct:null, pct_prev:null, pct_all:null, z:null, move_win:null, z_win:null,
+        p10:null, p50:null, p90:null, ext:0, div:0, rec:null, read:''};
+    }
+    if (!release || release.state !== 'ok') {
+      const delay = release?.exp ? `${release.state.toUpperCase()} · expected ${release.exp}` : 'CFTC date unverified';
+      return {...r, stale:true, delay};
+    }
+    return r;
+  }
+
   // Daily age is versus the prior venue session, separate from SQL's publication flag.
   function checked(r, today) {
     const last = Date.parse(r.d);
@@ -46,9 +70,13 @@
         new Date(last).toISOString().slice(0, 10) !== r.d || last > today) {
       return { ...r, stale: true, delay: 'unverified date' };
     }
+    if (isCftc(r)) return cotStatus(r, last);
     if (r.f !== 'D') return r;
     let n = 0;
-    const closed = closures[market(r)];
+    const venue = market(r), closed = closures[venue];
+    // Singapore midnight is still midday in New York.
+    const cutoff = venue === 'XNYS' ? 16 : venue === 'XSIF' ? 17 : 0;
+    if (cutoff && Date.now() < today && Number(ny.format(Date.now())) < cutoff) today -= day;
     for (let t = last + 86400000; t < today; t += 86400000) {
       const d = new Date(t), year = d.getUTCFullYear();
       if (year < years[0] || year > years[1]) return { ...r, stale: true, delay: 'calendar unavailable' };
@@ -57,7 +85,7 @@
     return n ? { ...r, stale: true, delay: `stale by ${n} day${n === 1 ? '' : 's'}` } : r;
   }
 
-  const num = (v) => (v == null || v === '' ? null : Number(v));
+  const num = (v) => (v == null || v === '' || !Number.isFinite(Number(v)) ? null : Number(v));
   // Compact numbers: contracts and currency flows run from fractions to tens of billions.
   const fmt = (v, signed = false) => {
     const x = num(v); if (x == null || Number.isNaN(x)) return '—';
@@ -70,12 +98,22 @@
   const pctTxt = (p) => (num(p) == null ? '—' : String(Math.round(num(p) * 100)));
   const move = (r, v) => { const x = num(v); if (x == null) return '—'; return r.rates ? `${x > 0 ? '+' : ''}${x.toFixed(0)}bp` : `${x > 0 ? '+' : ''}${x.toFixed(1)}%`; };
   const notable = (r) => (num(r.ext) || 0) !== 0 || (num(r.div) || 0) !== 0 || (r.rec && r.kind !== 'oi' && r.kind !== 'official');
-  const periods = (r) => (r.f === 'M' ? ['1m', '3m'] : r.f === 'Q' ? ['1 period', '2 periods'] : ['1w', '4w']);
+  const periods = (r) => isCftc(r) ? ['1 report', '4 reports']
+    : (r.f === 'M' ? ['1m', '3m'] : r.f === 'Q' ? ['1 period', '2 periods'] : ['1w', '4w']);
+
+  // Some cached descriptions use a superlative for every top/bottom decile observation.
+  // Only rec identifies a full-history high/low (ties included).
+  function reading(r) {
+    const e = num(r.ext);
+    if (!e) return r.rec ? '' : r.read || '';
+    const name = r.basis === 'change' ? `${periods(r)[1]} change` : 'Reading';
+    return `${name} in the ${e > 0 ? 'top' : 'bottom'} decile over 3 years`;
+  }
 
   function pills(r, esc) {
     const out = [];
     const e = num(r.ext) || 0;
-    if (r.rec && r.kind !== 'oi' && r.kind !== 'official') out.push(`<span class="pill missed" title="beyond its full history (${esc(String(r.yrs_all ?? ''))} years)">RECORD ${esc(r.rec.toUpperCase())}</span>`);
+    if (r.rec && r.kind !== 'oi' && r.kind !== 'official') out.push(`<span class="pill missed" title="at its full-history extreme, including ties (${esc(String(r.yrs_all ?? ''))} years)">RECORD ${esc(r.rec.toUpperCase())}</span>`);
     if (e && (DIRECTIONAL.has(r.kind) || r.kind === 'basis')) out.push(`<span class="pill missed" title="at or beyond the ${e > 0 ? '90th' : '10th'} percentile of its own last 3 years">EXTREME</span>`);
     else if (e && r.kind === 'vol') out.push(`<span class="pill ${e > 0 ? 'missed' : 'closed'}">VOL ${e > 0 ? 'HIGH' : 'LOW'}</span>`);
     else if (e && r.kind === 'oi') out.push(`<span class="pill closed">OI ${e > 0 ? 'HIGH' : 'LOW'}</span>`);
@@ -86,6 +124,7 @@
 
   // 0-100 bar with the 10th and 90th percentile marks and a dot at today's reading.
   function pctBar(r) {
+    if (r.mixed) return '—';
     const p = num(r.pct); if (p == null) return '<span class="muted small" title="needs two-thirds of a 3-year history">short history</span>';
     const prev = num(r.pct_prev);
     const col = p >= 0.9 || p <= 0.1 ? 'var(--warn)' : 'var(--accent)';
@@ -107,7 +146,7 @@
   function row(r, esc) {
     const id = `pos-${r.id}`; const isOpen = open.has(id);
     const [p1, p4] = periods(r);
-    const latest = r.basis === 'change' ? `<span title="change over ${p4}">${fmt(r.x, true)}</span> <span class="muted small">chg ${p4}</span>` : fmt(r.v);
+    const latest = r.mixed ? '—' : r.basis === 'change' ? `<span title="change over ${p4}">${fmt(r.x, true)}</span> <span class="muted small">chg ${p4}</span>` : fmt(r.v);
     const chg = r.kind === 'flow' && r.basis !== 'change'
       ? `<span title="cumulative flow over ${p4}">${fmt(r.mv, true)}</span> <span class="muted small">${p4} cum</span>`
       : `${fmt(r.c1, true)} · ${fmt(r.c4, true)}`;
@@ -115,7 +154,7 @@
       ? `${move(r, r.move_win)}<span class="muted small"> ${p4}</span>${r.move_since != null ? ` · ${move(r, r.move_since)}<span class="muted small"> since</span>` : ''}`
       : '<span class="muted">—</span>';
     return `<tr class="click" data-id="${esc(id)}" data-series="${esc(r.id)}">
-      <td><b>${esc(r.asset || r.market)}</b><div class="muted small">${esc(r.px_lbl || '')}</div></td>
+      <td><b>${esc(r.asset || r.market)}</b><div class="muted small">${esc(r.px_lbl || '')} · ${esc(r.d || '—')}</div>${r.stale ? `<div class="pill void">${esc(r.delay || 'STALE')}</div>` : ''}</td>
       <td style="min-width:220px">${esc(r.label)}<div class="muted small"><span class="pill closed"${r.caveat ? ` title="${esc(r.caveat)}"` : ''}>${esc(KIND[r.kind] || r.kind)}${r.caveat ? ' ⓘ' : ''}</span>${r.kind === 'basis' ? ' not a view on yields' : ''}</div></td>
       <td class="num">${latest}<div class="muted small">${esc(r.d || '')}${r.age != null ? ` · ${esc(String(r.age))}d` : ''}</div></td>
       <td class="num">${chg}<div class="muted small">${r.kind === 'flow' && r.basis !== 'change' ? '' : `${p1} · ${p4}`}</div></td>
@@ -123,18 +162,27 @@
       <td class="num">${num(r.z) == null ? '—' : `${num(r.z) > 0 ? '+' : ''}${num(r.z).toFixed(1)}`}</td>
       <td class="num">${r.pct_all == null ? '—' : pctTxt(r.pct_all)}${r.yrs_all ? `<div class="muted small">${esc(String(r.yrs_all))}y</div>` : ''}</td>
       <td class="num">${px}</td>
-      <td>${esc(r.read || '')} ${pills(r, esc)}</td>
+      <td>${esc(reading(r))} ${pills(r, esc)}</td>
     </tr>${isOpen ? `<tr class="detail"><td colspan="9" id="pd-${esc(r.id.replace(/[^A-Za-z0-9_]/g, '_'))}"><span class="muted">Loading…</span></td></tr>` : ''}`;
   }
 
   // History chart: the ranked reading over 3 years with today's 10th/50th/90th percentile lines,
   // and the market's close on its own scale (thin line).
+  const points = h => (h.pts || []).filter(([, v]) => v != null).map(([d, v]) => [Date.parse(d), Number(v)])
+    .filter(([t, v]) => Number.isFinite(t) && Number.isFinite(v));
+  const duplicateWeeks = pts => new Set(pts.map(([t]) => week(t))).size < pts.length;
+  const readingValue = r => num(r.basis === 'change' ? r.x : r.v);
   function chart(h, r, esc) {
     if (h.unavailable || (h.id && h.id !== r.id)) return '<span class="muted">Chart unavailable.</span>';
-    const pts = (h.pts || []).filter(([, v]) => v != null).map(([d, v]) => [Date.parse(d), Number(v)]).filter(([t, v]) => Number.isFinite(t) && Number.isFinite(v));
+    const pts = points(h);
     if (pts.length && pts[pts.length - 1][0] !== Date.parse(r.d)) {
       return `<span class="muted">Chart unavailable. Last point ${new Date(pts[pts.length - 1][0]).toISOString().slice(0, 10)}, board ${esc(r.d)}.</span>`;
     }
+    const value = readingValue(r);
+    if (pts.length && value != null && pts.at(-1)[1] !== value)
+      return '<span class="muted">Chart unavailable. Reading revised since this snapshot.</span>';
+    if (isCftc(r) && duplicateWeeks(pts))
+      return '<span class="muted">Chart unavailable. Multiple CFTC observations in one week.</span>';
     if (pts.length < 2) return '<span class="muted">Not enough history to chart.</span>';
     const px = (h.px || []).map(([d, v]) => [Date.parse(d), Number(v)]).filter(([t, v]) => Number.isFinite(t) && Number.isFinite(v));
     const W = 760, H = 220, L = 54, R = 54, T = 10, B = 22;
@@ -183,10 +231,17 @@
   }
 
   function render(el, deps) {
+    stopClock?.();
     // deps: rpc(fn, args), esc(s), store(k, v), active() — true while this tab is still showing.
     const { rpc, esc, store, active } = deps;
     const my = ++gen;
     const live = () => gen === my && active();
+    const pending = new Set();
+    const clock = now => {
+      const hour = Number(ny.format(now)), age = now - Date.parse(board.asof);
+      return [Math.floor((now + 8 * 3600000) / day), hour >= 16, hour >= 17,
+        age < -60000, age > 90 * 60000].join('/');
+    };
     const draw = () => {
       if (!live() || !board) return;
       const grp = GROUPS.includes(store('posgrp')) ? store('posgrp') : 'All';
@@ -206,33 +261,38 @@
       const ext = dir.filter((r) => num(r.ext));
       const div = dir.filter((r) => num(r.div));
       const vol = all.filter((r) => r.kind === 'vol' && num(r.ext) && !r.stale);
-      const cftc = all.filter((r) => /^CFTC/.test(r.label || '')).map((r) => r.d).sort().pop();
+      const showSignals = !expired && !problem;
+      const cot = all.filter(isCftc);
+      const dates = [...new Set(cot.map(r => r.d).filter(Boolean))].sort();
+      const cftc = dates.length > 1 ? `${dates[0]} → ${dates.at(-1)}` : dates[0];
+      const delayed = cot.filter(r => r.stale);
+      const cotWarning = delayed.length ? `${delayed.length}/${cot.length} flagged · ${delayed[0].delay || 'stale'}` : '';
       const stale = all.filter((r) => r.stale);
       const stand = expired || problem ? [] : all.filter((r) => !r.dup_of && !r.stale && notable(r) && r.kind !== 'oi' && r.kind !== 'official');
       const stat = (k, v, s) => `<div class="stat"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
       el.innerHTML = `
         ${warnings.length ? `<div class="card" role="alert"><b>${esc(warnings.join(' '))}</b></div>` : ''}
         <div class="analytics">
-          ${stat('Crowd and flow extremes', ext.length, `of ${dir.length} directional series at a 3-year 90th/10th percentile`)}
-          ${stat('Divergences', div.length, 'positioning moving against price over the window')}
-          ${stat('Implied vol extremes', vol.length, 'top or bottom decile of 3 years')}
-          ${stat('CFTC as of', esc(cftc || '—'), 'Mon and Wed positions, out Wed and Fri 15:30 ET (Tue/Fri until 8 Dec 2026)')}
-          ${stat('Stale', stale.length, stale.length ? esc(stale.map((r) => r.asset + ' ' + (KIND[r.kind] || r.kind)).slice(0, 3).join(', ')) : 'no flags among returned rows')}
+          ${stat('Crowd and flow extremes', showSignals ? ext.length : '—', `of ${dir.length} directional series at a 3-year 90th/10th percentile`)}
+          ${stat('Divergences', showSignals ? div.length : '—', 'positioning moving against price over the window')}
+          ${stat('Implied vol extremes', showSignals ? vol.length : '—', 'top or bottom decile of 3 years')}
+          ${stat('CFTC as of', esc(cftc || '—'), cotWarning ? esc(cotWarning) : 'Mon and Wed positions, out Wed and Fri 15:30 ET (Tue/Fri until 8 Dec 2026)')}
+          ${stat('Stale', showSignals ? stale.length : '—', stale.length ? esc(stale.map((r) => r.asset + ' ' + (KIND[r.kind] || r.kind)).slice(0, 3).join(', ')) : showSignals ? 'no flags among returned rows' : 'snapshot unavailable or expired')}
         </div>
-        <p class="note">Each series is ranked against its own last 3 years (percentile 0-100, the 3-year low to the high); "10y" ranks it against its full history since 2015. Everything is in market terms: for USDJPY "long JPY", for bonds "long" means long the bond (yields lower). EXTREME = at or beyond the 90th or 10th percentile. DIVERGENCE = over the last 4 weeks (20 sessions, or 3 months for monthly data) the positioning moved at least half its usual amount one way while the price moved at least 0.5 sigma the other. Leveraged funds' Treasury futures are the cash-futures basis trade, shown but never read as a view on yields. Click a row for the 3-year chart.</p>
+        <p class="note">Each series is ranked against its own last 3 years (percentile 0-100, the 3-year low to the high); "History" uses all available observations, with years shown per series. CFTC FX uses Legacy non-commercial net as % of OI. Rates and equity futures use TFF contracts, commodities use managed money. This board uses three calendar years of observations. The CFTC tab uses up to 156 weekly reports. Everything is in market terms: for USDJPY "long JPY", for bonds "long" means long the bond (yields lower). EXTREME = at or beyond the 90th or 10th percentile. DIVERGENCE = over the last 4 weeks (20 sessions, or 3 months for monthly data) the positioning moved at least half its usual amount one way while the price moved at least 0.5 sigma the other. Leveraged funds' Treasury futures are the cash-futures basis trade, shown but never read as a view on yields. Click a row for the 3-year chart.</p>
         ${stand.length ? `<h2 class="sec" style="margin-top:14px">What stands out</h2>
-        <div class="tablewrap"><table class="grid"><thead><tr><th>Market</th><th>Series</th><th>Read</th><th title="percentile in its own last 3 years">3y pct</th><th title="percentile in its full history">10y pct</th><th>As of</th><th>Price since</th></tr></thead><tbody>
-          ${stand.map((r) => `<tr class="click" data-jump="${esc(r.id)}"><td><b>${esc(r.asset || r.market)}</b></td><td>${esc(r.label)}</td><td>${esc(r.read || '')} ${pills(r, esc)}</td><td class="num">${pctTxt(r.pct)}</td><td class="num">${pctTxt(r.pct_all)}</td><td class="mono" style="white-space:nowrap">${esc(r.d || '')}</td><td class="num">${r.move_since != null ? `${esc(r.px_lbl || '')} ${move(r, r.move_since)}` : '—'}</td></tr>`).join('')}
+        <div class="tablewrap"><table class="grid"><thead><tr><th>Market</th><th>Series</th><th>Read</th><th title="percentile in its own last 3 years">3y pct</th><th title="percentile in its full history">History pct</th><th>As of</th><th>Price since</th></tr></thead><tbody>
+          ${stand.map((r) => `<tr class="click" data-jump="${esc(r.id)}"><td><b>${esc(r.asset || r.market)}</b><div class="muted small">${esc(r.d || "—")}</div></td><td>${esc(r.label)}</td><td>${esc(reading(r))} ${pills(r, esc)}</td><td class="num">${pctTxt(r.pct)}</td><td class="num">${pctTxt(r.pct_all)}</td><td class="mono" style="white-space:nowrap">${esc(r.d || '')}</td><td class="num">${r.move_since != null ? `${esc(r.px_lbl || '')} ${move(r, r.move_since)}` : '—'}</td></tr>`).join('')}
         </tbody></table></div>` : ''}
         <div class="toolbar" style="margin-top:16px"><h2 class="sec" style="margin:0">All series</h2>
-          <div class="seg" id="posGrp">${GROUPS.map((g) => `<button data-g="${g}" class="${g === grp ? 'active' : ''}">${g}</button>`).join('')}</div>
-          <div class="seg" id="posOnly"><button data-o="0" class="${only ? '' : 'active'}">all</button><button data-o="1" class="${only ? 'active' : ''}" title="extremes, records and divergences only">notable</button></div>
-          <div class="seg" id="posSort"><button data-s="grp" class="${sort === 'grp' ? 'active' : ''}">by market</button><button data-s="ext" class="${sort === 'ext' ? 'active' : ''}" title="furthest from the 3-year median first">most extreme</button></div>
-          <span class="muted small">${rows.length} series · computed ${esc(new Date(board.asof).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Singapore' }))} SGT</span>
+          <div class="seg filterseg" id="posGrp">${GROUPS.map((g) => `<button data-g="${g}" class="${g === grp ? 'active' : ''}">${g}</button>`).join('')}</div>
+          <div class="seg filterseg" id="posOnly"><button data-o="0" class="${only ? '' : 'active'}">all</button><button data-o="1" class="${only ? 'active' : ''}" title="extremes, records and divergences only">notable</button></div>
+          <div class="seg filterseg" id="posSort"><button data-s="grp" class="${sort === 'grp' ? 'active' : ''}">by market</button><button data-s="ext" class="${sort === 'ext' ? 'active' : ''}" title="furthest from the 3-year median first">most extreme</button></div>
+          <span class="muted small">${rows.length} series · ${Number.isFinite(age) ? `computed ${esc(new Date(board.asof).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Singapore' }))} SGT` : 'computation time unavailable'}</span>
           <button id="posRefresh" class="ghost small">Refresh</button></div>
         <div class="tablewrap"><table class="grid"><thead><tr>
           <th>Market</th><th>Series</th><th title="latest reading (for 'chg' series, its change over the window)">Latest</th><th title="change over 1 and 4 periods; flows show the cumulative flow over the window">Change</th>
-          <th title="percentile in its own last 3 years; the hollow dot is where it was one window ago">3y pct</th><th title="z-score against the last 3 years">z</th><th title="percentile in its full history">10y pct</th>
+          <th title="percentile in its own last 3 years; the hollow dot is where it was one window ago">3y pct</th><th title="z-score against the last 3 years">z</th><th title="percentile in its full history">History pct</th>
           <th title="the market over the same window, then since the reading's date">Price</th><th>Read</th></tr></thead>
           <tbody>${rows.map((r) => row(r, esc)).join('') || '<tr><td colspan="9" class="muted">No matching observations.</td></tr>'}</tbody></table></div>
         <h2 class="sec" style="margin-top:18px">Not covered</h2>
@@ -254,34 +314,61 @@
       // Fill open detail rows, fetching each series' history once.
       rows.filter((r) => open.has(`pos-${r.id}`)).forEach(async (r) => {
         const cell = el.querySelector(`#pd-${r.id.replace(/[^A-Za-z0-9_]/g, '_')}`); if (!cell) return;
+        if (r.mixed) { cell.innerHTML = 'Chart unavailable. ' + esc(r.delay); return; }
         cell.innerHTML = detail(r, hist[r.id], esc);
-        if (hist[r.id]) return;
+        if (hist[r.id] || pending.has(r.id)) return;
+        pending.add(r.id);
         let result;
         try { result = await rpc('dash_positioning_series', { p_series: r.id }); }
         catch { result = null; }
+        pending.delete(r.id);
         if (!live()) return;
         hist[r.id] = result || { unavailable: true };
+        // A gap can offset a duplicate week in the total count. Once the
+        // matching detail confirms it, also withdraw the cached table signal.
+        if (isCftc(r) && result && (!result.id || result.id === r.id)) {
+          const pts = points(result), last = pts.at(-1);
+          if (last && last[0] === Date.parse(r.d) && last[1] === readingValue(r) &&
+              (r.n3 == null || pts.length === num(r.n3)) && duplicateWeeks(pts)) {
+            mixedHistory.add(r.id);
+            draw();
+            return;
+          }
+        }
         const again = el.querySelector(`#pd-${r.id.replace(/[^A-Za-z0-9_]/g, '_')}`); if (again && live()) again.innerHTML = detail(r, hist[r.id], esc);
       });
     };
     // The page is cheap to recompute but the data changes at most a few times a day.
-    if (board && Date.now() - boardAt < 30 * 60 * 1000) return draw();
+    function display() {
+      draw();
+      let shown = clock(Date.now());
+      stopClock = window.MacroDeskCftc?.watch?.(live, boardAt || Date.now(),
+        () => { boardAt = 0; render(el, deps); },
+        now => {
+          const next = clock(now);
+          if (next !== shown) { shown = next; draw(); }
+        });
+    }
+    if (board && Date.now() - boardAt < 30 * 60 * 1000) return display();
     el.innerHTML = '<div class="muted">Loading…</div>';
     function failed(why) {
       problem = why + (board?.rows.length ? ' Showing the previous snapshot.' : ' No observations available.');
       if (!board) board = { rows: [] };
       boardAt = 0;
-      draw();
+      display();
     }
     rpc('dash_positioning').then((d) => {
       if (!live()) return;
       if (!Array.isArray(d?.rows) || !d.rows.length) return failed('Empty refresh.');
+      if (!Number.isFinite(Date.parse(d.asof)) || Date.parse(d.asof) > Date.now() + 60000)
+        return failed('Unverified refresh timestamp.');
       if (Date.parse(d.asof) < Date.parse(board?.asof)) return failed('Older refresh.');
+      if (board?.asof !== d.asof) mixedHistory.clear();
       board = d;
       boardAt = Date.now();
       hist = Object.create(null);
       problem = '';
-      draw();
+      display();
     }, () => { if (live()) failed('Refresh failed.'); });
   }
 

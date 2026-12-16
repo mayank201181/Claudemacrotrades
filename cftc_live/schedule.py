@@ -4,26 +4,30 @@ Until 8 Dec 2026: Tuesday positions released Friday. From 14 Dec 2026 (twice wee
 Wednesday, Wednesday positions released Friday. All 15:30 New York.
 """
 import datetime as dt
+from zoneinfo import ZoneInfo
 
 SEMIWEEKLY_FROM = dt.date(2026, 12, 14)  # first Monday report, released Wed 16 Dec 2026
-# Release dates the CFTC moved for US holidays beyond the normal two-day lag (CFTC release schedule page, Dec 2026:
-# Dec 16, 18, 23, 30; Jan 04* 2027). Wed 23 Dec positions: Fri 25 Dec holiday, out Wed 30 Dec; Wed 30 Dec positions:
-# Fri 1 Jan holiday, out Mon 4 Jan. Other holidays fall inside the page's LATE grace.
-RELEASE_SHIFT = {dt.date(2026, 12, 23): dt.date(2026, 12, 30), dt.date(2026, 12, 30): dt.date(2027, 1, 4)}
+NY = ZoneInfo("America/New_York")
+# CFTC tentative dates, through 2027. Mirror in site/cftc.js.
+# https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm
+RELEASE_SHIFT = {
+    dt.date(2026, 12, 23): dt.date(2026, 12, 30), dt.date(2026, 12, 30): dt.date(2027, 1, 4),
+    dt.date(2027, 6, 16): dt.date(2027, 6, 21), dt.date(2027, 11, 10): dt.date(2027, 11, 15),
+    dt.date(2027, 11, 24): dt.date(2027, 11, 29), dt.date(2027, 12, 22): dt.date(2027, 12, 27),
+}
 
 
 def release_utc(pos):
-    """Release time (UTC) of the report for position date pos, or None if pos is not a report day. 20:30 UTC is
-    15:30 New York in winter (19:30 in summer; 20:30 is used all year, so the check is never early)."""
+    """15:30 New York converted to UTC, or None for a non-report day or unannounced holiday move."""
     if pos >= SEMIWEEKLY_FROM:
-        if pos.weekday() not in (0, 2):
+        if pos.weekday() not in (0, 2) or pos == dt.date(2027, 12, 29):  # no 31 Dec release listed
             return None
         rel = RELEASE_SHIFT.get(pos, pos + dt.timedelta(days=2))
     else:
         if pos.weekday() != 1:
             return None
         rel = pos + dt.timedelta(days=3)
-    return dt.datetime.combine(rel, dt.time(20, 30), dt.timezone.utc)
+    return dt.datetime.combine(rel, dt.time(15, 30), NY).astimezone(dt.timezone.utc)
 
 
 def expected_report(now):
