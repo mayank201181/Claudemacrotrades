@@ -183,6 +183,9 @@ def yahoo(sym):
 
 def hourly_session_close(hourly, key, day, now):
     """Close of the last finished 60m bar that covers the venue close on `day`, else None."""
+    meta = hourly.get("meta") or {}
+    if meta.get("symbol") != YAHOO[key][1] or meta.get("dataGranularity") not in ("60m", "1h"):
+        return None
     zone, (h, m) = venue_close(key)
     close = datetime.combine(day, datetime.min.time(), tzinfo=zone).replace(hour=h, minute=m)
     quote = (hourly.get("indicators", {}).get("quote") or [{}])[0]
@@ -210,18 +213,21 @@ def completed_daily_series(res, key, now, hourly=None):
     calendar = symbol_calendar(key, "drivers")
     s = s[~s.index.duplicated(keep="last")].sort_index()
     s = s[[d <= due and is_session(calendar, d) for d in s.index]]
-    if hourly is not None and due not in s.index and is_session(calendar, due):
-        # Yahoo often leaves the latest daily close empty for hours after the
-        # session (Nikkei, Gold, DXY on 16 Dec 2026): use the 60m bar at the close.
+    # After Tokyo closes the prior session can still be missing. That
+    # session is the endpoint shared with US inputs until New York closes.
+    # Check both sessions with a single hourly request.
+    missing = [day for day in (prior_close(due, calendar, "daily"), due) if day not in s.index]
+    if hourly is not None and missing:
         try:
-            px = hourly_session_close(hourly(), key, due, now)
+            bars = hourly()
+            for day in missing:
+                px = hourly_session_close(bars, key, day, now)
+                if px is not None:
+                    s.loc[day] = px
+                    log("filled", key, day, "from the 60m bar at the close")
         except Exception as e:  # noqa: BLE001
             log("hourly close fill failed", key, e)
-            px = None
-        if px is not None:
-            s.loc[due] = px
-            s = s.sort_index()
-            log("filled", key, due, "from the 60m bar at the close")
+        s = s.sort_index()
     if s.empty:
         raise ValueError("No completed session")
     return s
@@ -318,6 +324,10 @@ def cftc_usd(px):
         s = s[s.index <= d]
         if s.empty or any(r.get(f) in (None, "") for f in cols.split(",")[2:]):
             continue
+        # A stopped quote cannot price a new weekly position. Before
+        # hourly coverage, the proxy intentionally skips some weekdays.
+        if d >= FX_NATIVE_FROM and s.index[-1] != prior_close(d + timedelta(days=1), "FX", "daily"):
+            continue
         usd_per = float(s.iloc[-1]) if xxxusd else 1.0 / float(s.iloc[-1])
         if not math.isfinite(usd_per) or usd_per <= 0:
             continue
@@ -341,7 +351,9 @@ def cftc_usd(px):
             weekly.append((d, v))
     out = {}
     for k in ("lev", "am"):
-        xs = [v[k] for _, v in weekly]
+        # Match market pack I. The extra 60 days in the query are a
+        # coverage buffer, not part of the three-year comparison.
+        xs = [v[k] for _, v in weekly[-157:]]
         last = xs[-1]
 
         def change(weeks):
@@ -627,7 +639,7 @@ def regime(d):
     """Mechanical tag, same bars as market pack section I / R37. A starting point, never the call."""
     bits = []
     for r in d.get("rates", []):
-        if r.get("chg_1m") is None or r.get("usd_1m") is None or abs(r["usd_1m"]) < 0.3:
+        if not r.get("chg_1m") or r.get("usd_1m") is None or abs(r["usd_1m"]) < 0.3:
             continue
         bits.append(("rates-led vs " if r["chg_1m"] * r["usd_1m"] > 0 else "against rates vs ") + r["ccy"])
     rk = d.get("risk", {})

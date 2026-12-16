@@ -111,11 +111,10 @@
     }
     return ['FX'];
   }
-  window.MacroDeskLag = (date,...symbols) => {
+  function count(date, symbols, today) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date || '')) return null;
     const last = Date.parse(date + 'T00:00:00Z');
     if (!Number.isFinite(last) || new Date(last).toISOString().slice(0,10) !== date) return null;
-    const today = Math.floor((Date.now() + 8 * 3600000) / DAY) * DAY;
     const codes = symbols.length ? symbols.flatMap(markets) : ['FX'];
     let n = 0;
     for (let t = last + DAY; t < today; t += DAY) {
@@ -130,10 +129,30 @@
       if (codes.every(open)) n++;
     }
     return n;
-  };
+  }
+  // Flows, Trend and Technicals difference calendar counts between two
+  // dates. Preserve that API. Only live badges need the unfinished NY cut.
+  const singapore = now => Math.floor((now + 8 * 3600000) / DAY) * DAY;
+  window.MacroDeskLag = (date,...symbols) => count(date, symbols, singapore(Date.now()));
   window.MacroDeskLag.calendar = true;
+  const ny = new Intl.DateTimeFormat('en-CA', {
+    timeZone:'America/New_York', hourCycle:'h23', hour:'2-digit', year:'numeric', month:'2-digit', day:'2-digit'
+  });
+  function bell(id) {
+    if (/^(SPX|SOX|DJI|NDX|RTY|GLD|TLT|CPER|EWZ|USO|EEM|FXI)$/.test(id)) return 16;
+    if (/^(FX|DXY|VIX|XAUUSD|XAGUSD|GOLD|BRENT|COPPER|WTI|NATGAS|(?:WTI|BRENT|GOLD|SILVER|NATGAS)_FUT|DIFF_EUR|DIFF_JPY|UST10|US\d+Y(?:\d+Y)?)$/.test(id)) return 17;
+    if (/^[A-Z]{6}$/.test(id) && !Object.hasOwn(venues,id)) return 17;
+    return 0;
+  }
   window.MacroDeskLagLabel = (date,...symbols) => {
-    const n = window.MacroDeskLag(date,...symbols);
+    const now = Date.now();
+    let limit = singapore(now);
+    const cutoff = symbols.length ? Math.max(...symbols.map(bell)) : 17;
+    if (cutoff) {
+      const p = Object.fromEntries(ny.formatToParts(now).map(v => [v.type, v.value]));
+      if (+p.hour < cutoff) limit = Math.min(limit, Date.UTC(+p.year, +p.month - 1, +p.day));
+    }
+    const n = count(date, symbols, limit);
     return n ? '<b class="ti-lag" title="Last observation ' + date +
       ', measured in completed sessions before today in Singapore">stale by ' + n +
       ' trading day' + (n === 1 ? '' : 's') + '</b>' : '';

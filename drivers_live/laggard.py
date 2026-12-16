@@ -186,17 +186,19 @@ def rate_series(held, key, tenor, pool=3, min_n=3):
     days = sorted(held)
     lv, nn = {}, {}
     for i, d in enumerate(days):
-        xs = held[d].get(f"{key}|{tenor}", [])
-        own = len(xs)  # the day's own prints: the liquidity count (a pooled sample would count a print up to 3 times)
+        today = xs = held[d].get(f"{key}|{tenor}", [])
+        own = len(today)  # the day's own prints: the liquidity count (a pooled sample would count a print up to 3 times)
         if len(xs) < min_n:
             xs = [x for dd in days[max(0, i - pool + 1): i + 1] for x in held[dd].get(f"{key}|{tenor}", [])]
-            if not held[d].get(f"{key}|{tenor}"):
+            if not today:
                 continue  # a day with no print of its own carries no new level
         if len(xs) < min_n:
             continue
         m = _median(xs)
         xs = [x for x in xs if abs(x - m) <= 0.25]
-        if len(xs) >= min_n:
+        # A pooled median made exclusively of prior prints is a carried
+        # level, even if there was an off-market trade today.
+        if len(xs) >= min_n and any(abs(x - m) <= 0.25 for x in today):
             lv[date.fromisoformat(d)] = _median(xs)
             nn[date.fromisoformat(d)] = own
     return pd.Series(lv, dtype="float64").sort_index(), pd.Series(nn, dtype="float64").sort_index()
@@ -284,7 +286,7 @@ def analyse(df, kind, groups, sign=None, asof=None, raw=None):
 def trigger(series, up):
     """Momentum-turn trigger on the quoted level, close basis. up=True: catch-up needs the level to rise."""
     s = series.dropna()
-    if len(s) < 7:
+    if len(s) < 6:  # five prior closes and today's close
         return None
     last, prev = float(s.iloc[-1]), float(s.iloc[-2])
     ma5, ma5_prev = float(s.iloc[-5:].mean()), float(s.iloc[-6:-1].mean())
@@ -357,6 +359,10 @@ def rows_out(res, df, kind, sign, labels, counts=None, raw=None, now=None):
         if rec["flag"] == "laggard" and rec.get("prints_5d", MIN_PRINTS) < MIN_PRINTS:
             rec["flag"] = "thin"  # a thin tape's last median is partly noise, which reverts by itself (base-rate study)
         obs = max((v.get("date") for v in row["h"].values() if v.get("date")), default=None)
+        if not obs and raw is not None:
+            last = raw[col].last_valid_index()
+            if last is not None:
+                obs = last.date().isoformat()
         if obs:
             rec["obs_date"] = obs
             rec["overdue_sessions"] = overdue_sessions(obs, now)
@@ -369,6 +375,19 @@ def rows_out(res, df, kind, sign, labels, counts=None, raw=None, now=None):
     order = {"laggard": 0, "thin": 1, "near": 2, "leader": 3, "stale": 4, "": 5}
     out.sort(key=lambda r: (order[r["flag"]], -max((abs(v["z"] or 0) for v in r["h"].values()), default=0)))
     return out
+
+
+def missing_windows(raw, rows):
+    """Distinguish no test from no flag, including exclusions before the beta fit."""
+    by_key = {r["key"]: r["h"] for r in rows}
+    gaps = []
+    for key in raw:
+        missing = [h for h, _ in HORIZONS if h not in by_key.get(key, {})]
+        if missing:
+            last = raw[key].last_valid_index()
+            stamp = last.date().isoformat() if last is not None else "unavailable"
+            gaps.append(f"{key}: no {', '.join(missing)} comparison (last {stamp})")
+    return gaps
 
 
 def build(out_dir, cache_dir):
@@ -392,6 +411,7 @@ def build(out_dir, cache_dir):
             df, raw = panel(lv, "bp", with_raw=True)
             res = analyse(df, "bp", groups, raw=raw)
             doc["rates"][f"{t}Y"] = rows_out(res, df, "bp", None, {}, cnt, raw)
+            doc["failures"].extend(missing_windows(raw, doc["rates"][f"{t}Y"]))
     except Exception as e:  # noqa: BLE001
         log("rates failed", repr(e))
         doc["failures"].append(f"rates: {type(e).__name__}")
@@ -416,11 +436,16 @@ def build(out_dir, cache_dir):
         df, raw = panel(lv, "%", with_raw=True)
         res = analyse(df, "%", {k: "g10" for k in groups}, sign, raw=raw)  # one broad-dollar peer basket
         doc["fx"] = rows_out(res, df, "%", sign, {}, None, raw)
+        doc["failures"].extend(missing_windows(raw, doc["fx"]))
         for r in doc["fx"]:
             r["group"] = groups[r["key"]]
     except Exception as e:  # noqa: BLE001
         log("fx failed", repr(e))
         doc["failures"].append(f"fx: {type(e).__name__}")
+    # The workflow has restored the prior file. Do not overwrite it on
+    # a failed scan and only then signal failure to the caller.
+    if not any(r["h"] for rows in [doc["fx"], *doc["rates"].values()] for r in rows):
+        raise ValueError("No usable laggard comparisons")
     audit(doc)
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
@@ -476,8 +501,6 @@ def main():
     a = ap.parse_args()
     doc = build(a.out, Path(a.cache))
     print("\n".join(lines(doc)) or "no laggard flags")
-    if not doc["fx"] and not doc["rates"]:
-        sys.exit(2)
 
 
 if __name__ == "__main__":

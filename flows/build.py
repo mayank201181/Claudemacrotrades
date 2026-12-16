@@ -11,7 +11,7 @@ import pandas as pd
 
 from drivers_live.build import completed_day
 from hybrid.ny_fx import _canonical_rows, DUKA, YAHOO
-from scripts.freshness import is_session
+from scripts.freshness import prior_close
 from .engine import PAIRS, CLOCKS, aggregate, deadline
 from . import expansion, diagnostics as diag
 from .desk_clock import completed_dxy, ice_weekly_close
@@ -117,13 +117,14 @@ def weekly_close(prices, is_fx):
     out = {}
     for stamp, value in prices.items():
         f = stamp + pd.offsets.Week(weekday=4) if stamp.weekday()!=4 else stamp
-        if stamp == f or not is_session('FX', f.date()):
-            if (f-stamp).days <= 3:
-                out[f] = value
+        # A holiday Friday requires the immediately preceding session.
+        # A missing Thursday does not authorise a Wednesday close.
+        if stamp.date() == prior_close((f + pd.Timedelta(days=1)).date(), 'FX', 'daily'):
+            out[f] = value
     return pd.Series(out, dtype=float)
 
 
-def statistics(df, markets=None):
+def statistics(df, markets=None, previous=()):
     rows = {d:dict(date=d.date().isoformat(), series={}) for d in df.index}
     for key, v in df.items():
         stats = distribution(v)
@@ -132,14 +133,31 @@ def statistics(df, markets=None):
             stats[['avg4','pct4','z4']] = a
             pair = PAIRS.get(key)
             if pair in markets:
-                m = weekly_close(markets[pair], True).reindex(v.index).pct_change(fill_method=None)*100
+                closes = weekly_close(markets[pair], True).reindex(v.index)
+                m = closes.pct_change(fill_method=None)*100
+                start = markets[pair].index[0]
+                if previous and start > v.index[0]:
+                    # Carry published returns whose base rolled out of the
+                    # source. Keep new gaps inside its coverage missing.
+                    old = pd.Series({pd.Timestamp(r['date']): r['series'][key]['fx_pct']
+                                     for r in previous}, dtype=float)
+                    rolled = (v.index - pd.Timedelta(weeks=1) < start)
+                    m = m.mask(m.isna() & rolled & ((v.index < start) | closes.notna()), old)
                 stats['fx_pct'], stats['fx_rank'] = m, m.rank(pct=True)*100
         for d, vals in zip(v.index, stats.to_numpy()):
             rows[d]['series'][key] = dict(zip(stats.columns, map(finite, vals)))
     if markets is not None:
         px = weekly_close(markets['DXY'], False).reindex(df.index)
-        ref = px.dropna().iloc[0]
-        for d, v in (px/ref*100).items():
+        index = px/px.dropna().iloc[0]*100
+        start = markets['DXY'].index[0]
+        if previous and start > df.index[0]:
+            old = pd.Series({pd.Timestamp(r['date']): r['dxy'] for r in previous}, dtype=float).reindex(df.index)
+            # Join only at a common observation, on the existing index base.
+            anchor = index.where(old.notna()).first_valid_index()
+            if anchor is None:
+                raise diag.Fault('history_lost')
+            index = (index * (old.at[anchor] / index.at[anchor])).mask(df.index < start, old)
+        for d, v in index.items():
             rows[d]['dxy'] = finite(v)
     return list(rows.values())
 
@@ -182,7 +200,8 @@ def document(funds, frames, quotes, now, previous=None, *, optional=None, booked
                as_of=str(daily.index[-1].date()), week_end=str(weekly.index[-1].date()),
                verdict=LABEL, scope=scope(excluded), finding=FINDING, origins=origins,
                issuer_http=diag.counts, excluded_issuers=list(excluded),
-               thresholds={'low':None,'high':None}, daily=statistics(daily), weekly=statistics(weekly,quotes))
+               thresholds={'low':None,'high':None}, daily=statistics(daily),
+               weekly=statistics(weekly, quotes, (previous or {}).get('weekly', ())))
     if previous:
         old_mu = previous['coverage']['mufg']
         mu = cov['mufg']
