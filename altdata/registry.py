@@ -59,6 +59,20 @@ SERIES = [
                  ("IE", "Ireland"), ("IT", "Italy"), ("ES", "Spain"), ("NL", "Netherlands"))
 ]
 
+from .sources import aemo  # noqa: E402
+
+SERIES.append(dict(
+    id="au_nsw_demand", name="Australia electricity demand: New South Wales and ACT", group="Australia",
+    country="AUS", kind="daily", fetch=aemo.fetch, unit="MW (daily mean)", better="up", max_lag=1,
+    compact=True, params=dict(holidays=holidays.NSW, pct_start=aemo.pct_start()),
+    source="Australian Energy Market Operator (AEMO), aggregated price and demand, NSW1",
+    url="https://www.aemo.com.au/energy-systems/electricity/national-electricity-market-nem/data-nem/aggregated-data",
+    touches="AUD, ACGB 2y, ASX200",
+    why="Mean scheduled grid demand over a full NEM day in NSW and the ACT. Activity and industrial shifts "
+        "can move it ahead of national data. Temperature, rooftop solar and outages can dominate. Regional "
+        "coverage only. End-of-day files use fixed AEST. Percentiles use two full years plus the current year."))
+
+
 # --- Multi-economy additions (16 Dec 2026, owner's ask: alt data for different economies, used by the Takeaways) ---
 
 TOUCH = {  # markets a country's trade volumes bear on

@@ -98,3 +98,21 @@ def comparator(d, lag_years=1, table=None):
         cal = d.replace(year=d.year - lag_years, day=28)
     shift = (d.weekday() - cal.weekday() + 3) % 7 - 3
     return cal + dt.timedelta(days=shift), None
+
+
+def _australia_day(y):
+    d = dt.date(y, 1, 26)
+    return d + dt.timedelta(days=7 - d.weekday()) if d.weekday() >= 5 else d
+
+
+# NSW public holiday windows for the NSW1 grid. Includes ACT demand,
+# but does not attempt to adjust for additional ACT-only holidays.
+# https://www.nsw.gov.au/about-nsw/public-holidays
+NSW = {
+    "Christmas / New Year": (lambda y: dt.date(y, 12, 25), -2, 9),
+    "Australia Day": (_australia_day, -1, 1),
+    "Easter": (easter, -2, 1),
+    "Anzac Day": (lambda y: dt.date(y, 4, 25), 0, 0),
+    "King's Birthday": (lambda y: _nth_weekday(y, 6, 0, 2), -2, 0),
+    "Labour Day": (lambda y: _nth_weekday(y, 10, 0, 1), -2, 0),
+}
