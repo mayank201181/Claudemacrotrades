@@ -239,6 +239,13 @@ def _features(series, src, day):
     """Apply exact observation-month lags. Daily features alone use the live month."""
     today = day.to_period("M")
     prices = {k: _market(series[k], day) for k in MARKETS if k in series}
+    # A state may be dated today while its market input ended yesterday.
+    # Preserve the source dates for all three possible reference months.
+    observed = {}
+    def remember(field, tape):
+        observed[field] = {str(m): stamp.date().isoformat()
+                           for m, stamp in tape.loc[today-2:today, "date"].items()}
+
     country = src.get("country", {})
     x = {k: v.shift(2 if k == "IP" else 1, freq="M") for k, v in country.items() if k != "Balance"}
     if "Balance" in country and "GDP" in src:
@@ -261,12 +268,16 @@ def _features(series, src, day):
         x["ΔFed"].iat[-1] = x["Fed"].iat[-1]-policy(t-pd.DateOffset(months=6)).iat[-1]
     for key, tape in src.get("H15", {}).items():
         if key in ("CP", "TIPS"):
-            x[key] = _market(tape, day, 5 if key == "CP" else 10).v
+            monthly = _market(tape, day, 5 if key == "CP" else 10)
+            remember(key, monthly)
+            x[key] = monthly.v
     if "US2Y10Y" in prices:
         x["2s10s"] = prices["US2Y10Y"].v.round(9)
+        remember("2s10s", prices["US2Y10Y"])
     for name, code in (("DXY", "DXY"), ("Oil", "WTI")):
         if code in prices:
             m = prices[code]
+            remember(name, m)
             base = m.v.shift(6, freq="M")
             if today in m.index:
                 anchor = m.at[today, "date"]-pd.DateOffset(months=6)
@@ -293,6 +304,7 @@ def _features(series, src, day):
             x["ΔCPI"].loc[join:join+5] = np.nan  # no cross-source difference
     frame = pd.DataFrame(x).sort_index().loc[:today].replace([np.inf, -np.inf], np.nan)
     frame.attrs["only_shiller_cpi"] = "CPI" not in country
+    frame.attrs["daily_observations"] = observed
     return frame, prices
 
 
@@ -377,10 +389,12 @@ def _panel(x, prices, day, design, rank=False, *, due=None):
         source += " Shiller CPI throughout."
     out = []
 
-    def add(key, name, table, unit, current, note, gaps=False):
+    def add(key, name, table, unit, current, note, gaps=False, observation=None):
         live = _line(table, current, unit, "Reference", note, gaps=gaps)
         if not live:
             return
+        if observation:
+            live["observation"] = observation
         lines = [live]
         for n, (m, d) in enumerate(picked, start=1):
             if m+POST >= current-PRE:
@@ -427,7 +441,8 @@ def _panel(x, prices, day, design, rank=False, *, due=None):
                 note = "12-month Treasury deficit / four-quarter NSA nominal GDP, lagged one and three months"
             key = field.replace("Δ", "delta-").replace(" ", "-")
             name = "CAPE, lagged" if field == "CAPE" else names.get(field, field)
-            add("input-"+key, name, tape, units.get(field, "pp"), anchor, note, True)
+            observed = x.attrs.get("daily_observations", {}).get(field, {}).get(str(anchor))
+            add("input-"+key, name, tape, units.get(field, "pp"), anchor, note, True, observation=observed)
     return out
 
 
