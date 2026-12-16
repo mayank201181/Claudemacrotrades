@@ -332,6 +332,15 @@ def test_brazil_policy_date_does_not_cross_midnight_with_singapore(monkeypatch):
     for i in ('policy_rate', 'rates_curve_policy_rate'):
         assert before['series']['Brazil/' + i]['observation_date'] == '2026-12-16'
     assert before['series']['Brazil/last_rate_change']['value'] == '2026-12-11'
+    # An explicit historical replay can end earlier than today's local date.
+    # Failure must not reintroduce a future print via the retained snapshot.
+    later = '2026-12-17T03:15:00+00:00'
+    monkeypatch.setattr(feeds, 'get_batches', lambda keys, *_:
+                        {key: (b'', dict(http=503, fetch_utc=later, error='offline')) for key in keys})
+    past = feeds.refresh(rows, after, '2026-12-15', 1, None, later)[0]
+    for indicator in ('policy_rate', 'rates_curve_policy_rate', 'last_rate_change'):
+        row = past['series']['Brazil/' + indicator]
+        assert row['state'] == 'unavailable' and row['observation_age_days'] is None
 
 
 def test_dated_change_is_separate_from_three_month_and_ignores_private_series(tmp_path):

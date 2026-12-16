@@ -370,7 +370,7 @@ def refresh(rows,previous,cutoff,workers,raw,requested_on):
                 'policy_rate', 'rates_curve_policy_rate', 'last_rate_change'):
             local = datetime.fromisoformat(meta['fetch_utc']).astimezone(ZoneInfo('America/Sao_Paulo'))
             horizon = min(cutoff, local.date().isoformat())
-            if (last.get('observation_date') or '') > local.date().isoformat():
+            if (last.get('observation_date') or '') > horizon:
                 last = {}
         # A line whose source was replaced starts clean: the old source's value is never carried under the new one,
         # and its date never blocks the new one (30 Nov 2026: five A36 lines showed the old aggregator value).
