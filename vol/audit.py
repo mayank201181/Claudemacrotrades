@@ -180,7 +180,7 @@ def brief(doc,universe,stamped):
                 for metric in ('full','recent','delta','change_pct','lo','hi'):number(row[metric])
                 require(row['cohort'] in views.EPOCHS and row['unit'] in ('%','bp'),'invalid brief units or horizon')
             else:
-                record(row,'symbol tenor metric value p n date reading',('symbol','tenor','metric','value','p','n'))
+                record(row,'symbol tenor metric value p n date iv_date reading',('symbol','tenor','metric','value','p','n'))
                 require(row['metric'] in ('iv','iv_rv'),"invalid extreme metric");number(row['value'],0)
             require(row['symbol'] in universe and row['tenor'] in TENORS,"brief references unknown asset or tenor")
 

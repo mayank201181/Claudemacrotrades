@@ -242,7 +242,16 @@ def vol(today):
                 # IV rows keep their own observation date: a report-based DTCC print can be older than the build
                 # (Codex P1, PR #494), so each one carries its date and freshness, not the file's as_of.
                 obs = r.get("date")
-                parts.append(f"{r.get('reading') or r.get('symbol')} [observed {obs or 'no date'}: {fresh(obs, today) if obs else 'STALE (no date)'}]")
+                reading = r.get("reading") or r.get("symbol")
+                if key.startswith("iv_rv_"):
+                    # Older briefs put the two dates only in the reading.
+                    match = re.search(r"\bIV (\d{4}-\d\d-\d\d), realised through (\d{4}-\d\d-\d\d)\.", reading or "")
+                    iv = r.get("iv_date", match[1] if match and match[2] == obs else obs)
+                    if iv != obs:
+                        parts.append(f"{reading} [observed {obs or 'no date'} RV: {fresh(obs, today)}"
+                                     f" | IV {iv or 'no date'}: {fresh(iv, today)}]")
+                        continue
+                parts.append(f"{reading} [observed {obs or 'no date'}: {fresh(obs, today) if obs else 'STALE (no date)'}]")
         out.append(f"{title}: " + "; ".join(parts))
     return out
 

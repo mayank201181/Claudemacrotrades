@@ -161,13 +161,22 @@ def vol(today, out, index):
         index.append("vol-data/brief.json: FAILED")
         return
     index.append(f"vol-data/brief.json: as of {v.get('as_of')} ({fresh_label(v.get('as_of'), today)})")
-    def observed(stamp):
+    def observed(stamp, ratio=None):
+        if ratio:
+            # Older briefs put the two dates only in the reading.
+            match = re.search(r"\bIV (\d{4}-\d\d-\d\d), realised through (\d{4}-\d\d-\d\d)\.", ratio.get("reading") or "")
+            iv = ratio.get("iv_date", match[1] if match and match[2] == stamp else stamp)
+            if iv != stamp:
+                return (f" [through {stamp or 'undated'} RV: {fresh_label(stamp, today)}"
+                        f" | IV {iv or 'undated'}: {fresh_label(iv, today)}]")
         return f" [through {stamp or 'undated'}: {fresh_label(stamp, today)}]"
     out.append("Only rankings over at least 60 prior observations. Percentiles are the asset's own history; IV from DTCC "
                "or the listed index, RV realised. Use beside the pricer and R18 twins; never a trade by itself.")
     for key, title in (("iv_high", "IV HIGH"), ("iv_low", "IV LOW"), ("iv_rv_high", "IV/RV RICH"), ("iv_rv_low", "IV/RV CHEAP")):
         items = [x for x in v.get(key) or [] if (x.get("n") or 0) >= 60][:4]
-        out.append(f"{title}: " + ("; ".join(x.get("reading", "") + observed(x.get("date")) for x in items) if items else "none"))
+        rows = [(x.get("reading") or "") + observed(x.get("date"), x if key.startswith("iv_rv_") else None)
+                for x in items]
+        out.append(f"{title}: " + ("; ".join(rows) if rows else "none"))
     for key, title in (("travelling_more", "RANGES WIDER THAN USUAL"), ("travelling_less", "RANGES NARROWER THAN USUAL")):
         items = [x for x in v.get(key) or [] if x.get("sig")][:4]
         out.append(f"{title}: " + ("; ".join(f"{x.get('symbol')} {x.get('tenor')}d median range {fmt(x.get('recent'))}{x.get('unit', '')} "
