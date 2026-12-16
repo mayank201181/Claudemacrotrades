@@ -44,14 +44,14 @@ G1-02,research/c06/g1/public.py,https://github.com/mayank201181/Claudemacrotrade
 G1-02,research/c06/g1/public.json,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/g1/public.json
 G1-02,research/c06/g1/h4_replay.py,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/g1/h4_replay.py
 G1-02,research/c06/g1/h4_main.json,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/g1/h4_main.json
-G1-02,research/c06/g1/spot.py,https://github.com/mayank201181/Claudemacrotrades/blob/e25eb94cbba64906f7056a650b1ab560b7a753e1/research/c06/g1/spot.py
+G1-02,research/c06/g1/spot.py,https://github.com/mayank201181/Claudemacrotrades/blob/af533bb90fed8990c78f85669772d0764381d358/research/c06/g1/spot.py
 G1-02,research/c06/g1/spot.json,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/g1/spot.json
 G1-03,research/c06/g1/ui.cjs,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/g1/ui.cjs
 G1-03,research/c06/g1/ui_main.json,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/g1/ui_main.json
 G1-03,research/c06/g1/ui_fix.json,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/g1/ui_fix.json
 G1-03,research/c06/g1/public.py,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/g1/public.py
 G1-03,research/c06/g1/public.json,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/g1/public.json
-G1-03,research/c06/g1/spot.py,https://github.com/mayank201181/Claudemacrotrades/blob/e25eb94cbba64906f7056a650b1ab560b7a753e1/research/c06/g1/spot.py
+G1-03,research/c06/g1/spot.py,https://github.com/mayank201181/Claudemacrotrades/blob/af533bb90fed8990c78f85669772d0764381d358/research/c06/g1/spot.py
 G1-03,research/c06/g1/spot.json,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/g1/spot.json
 G1-04,research/c06/g1/ui.cjs,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/g1/ui.cjs
 G1-04,research/c06/g1/ui_main.json,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/g1/ui_main.json
@@ -107,6 +107,10 @@ G6-02,research/c06/g6/adversarial.py,https://github.com/mayank201181/Claudemacro
 G6-02,research/c06/g6/adversarial.txt,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/g6/adversarial.txt
 G6-03,research/c06/g6/adversarial.py,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/g6/adversarial.py
 G6-03,research/c06/g6/adversarial.txt,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/g6/adversarial.txt
+G6-20,research/c06/follow/cot_clock.cjs,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/follow/cot_clock.cjs
+G6-20,research/c06/follow/cot_clock.json,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/follow/cot_clock.json
+G6-20,research/c06/g7/actual.json,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/g7/actual.json
+G6-20,research/c06/g6_render.test.cjs,https://github.com/mayank201181/Claudemacrotrades/blob/fe49020cf744efc656a5e82f0182297c26d75103/research/c06/g6_render.test.cjs
 G7-01,research/c06/g7/adversarial.py,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/g7/adversarial.py
 G7-01,research/c06/g7/adversarial.txt,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/g7/adversarial.txt
 G7-01,research/c06/g7/release_files.py,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/g7/release_files.py
@@ -299,7 +303,7 @@ G1-08,research/c06/g1/sources.json,https://github.com/mayank201181/Claudemacrotr
 G1-09,research/c06/g1/legacy_checks.py,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/g1/legacy_checks.py
 G1-09,research/c06/g1/legacy_checks.json,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/g1/legacy_checks.json
 G1-09,research/c06/g1/legacy_fix.json,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/g1/legacy_fix.json
-G1-09,research/c06/g1/test_frames.py,https://github.com/mayank201181/Claudemacrotrades/blob/e25eb94cbba64906f7056a650b1ab560b7a753e1/research/c06/g1/test_frames.py
+G1-09,research/c06/g1/test_frames.py,https://github.com/mayank201181/Claudemacrotrades/blob/af533bb90fed8990c78f85669772d0764381d358/research/c06/g1/test_frames.py
 G1-09,research/c06/g1/h4_replay.py,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/g1/h4_replay.py
 G1-09,research/c06/g1/h4_fix.json,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/g1/h4_fix.json
 G1-10,research/c06/g1/mobile.py,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/g1/mobile.py
@@ -313,6 +317,10 @@ G1-16,research/c06/follow/compare.py,https://github.com/mayank201181/Claudemacro
 G1-16,research/c06/follow/summary.json,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/follow/summary.json
 G1-16,research/c06/follow/render.mjs,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/follow/render.mjs
 G1-16,research/c06/follow/render.json,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/follow/render.json
+G1-17,research/c06/follow/cot_clock.cjs,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/follow/cot_clock.cjs
+G1-17,research/c06/follow/cot_clock.json,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/follow/cot_clock.json
+G1-17,research/c06/g7/actual.json,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/g7/actual.json
+G1-17,research/c06/g1/views.test.cjs,https://github.com/mayank201181/Claudemacrotrades/blob/af533bb90fed8990c78f85669772d0764381d358/research/c06/g1/views.test.cjs
 G2-03,research/c06/g2/check.py,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/g2/check.py
 G2-03,research/c06/g2/checks.json,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/g2/checks.json
 G2-03,research/c06/g2/view.cjs,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/g2/view.cjs
@@ -486,7 +494,7 @@ G5-18,research/c06/challenge/g2g5/readers_fixed.json,https://github.com/mayank20
 G5-18,hybrid/corr_shift.py,https://github.com/mayank201181/Claudemacrotrades/blob/6ca027bde8cb4d2ed9a12dcd4545f297efb6fb85/hybrid/corr_shift.py
 G6-04,research/c06/g6/screen.cjs,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/g6/screen.cjs
 G6-04,research/c06/g6/screen.txt,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/g6/screen.txt
-G6-04,research/c06/g6_clock.test.cjs,https://github.com/mayank201181/Claudemacrotrades/blob/f86847bd3f8301afe51df7f1ec2f9edde0a531eb/research/c06/g6_clock.test.cjs
+G6-04,research/c06/g6_clock.test.cjs,https://github.com/mayank201181/Claudemacrotrades/blob/fe49020cf744efc656a5e82f0182297c26d75103/research/c06/g6_clock.test.cjs
 G6-04,research/c06/challenge/g1g6/screens.cjs,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/challenge/g1g6/screens.cjs
 G6-04,research/c06/challenge/g1g6/screens.json,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/challenge/g1g6/screens.json
 G6-05,research/c06/g6/recompute.py,https://github.com/mayank201181/Claudemacrotrades/blob/astra/c06-audit/research/c06/g6/recompute.py

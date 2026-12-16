@@ -11,6 +11,12 @@
 
 The [full counts](summary.json) separate matches, same dates, different builds, rounding, different instruments, excluded observations and inaccessible records. The first and second runs overlap and must not be added together.
 
+## CFTC expiry across tabs
+
+[All 12 browser cases](cot_clock.json) use two published snapshots, two code trees and three ways of crossing the [first release](../g7/release.md). Open details were tested at one millisecond before the deadline and at the release. A fresh visit and an immediate resume were tested separately. The first edition used a light phone and the second a dark phone. Both were 390 px wide.
+
+At the release the earlier observation can still be shown if its date and delay are clear. The original Trend details supplied only the date. The draft warned on all 28. Drivers also showed an old CFTC component in the headline until the next build. Both other components stayed visible when the draft withheld the CFTC component. The two report rows kept their figures with separate warnings. These tests use the calendar, so the warning starts when a report is due, even if the [API takes longer](../g7/availability.csv). The new release does not establish that the aggregate would have changed direction or classification.
+
 ## Reproduction
 
 Use the [pinned snapshot](../snapshot.py) including the extra G8 state input described in [its methods](../g8/methods.md). Keep the public cache outside the checkout. The capture uses the existing edition file when present. It does not refresh or overwrite the primary inputs. The [comparison](compare.py) reruns the original join code against the changed documents and validates every new exception. The final test renders the expanded Trend panel offline.
@@ -18,5 +24,6 @@ Use the [pinned snapshot](../snapshot.py) including the extra G8 state input des
 ```sh
 python research/c06/follow/capture.py
 python research/c06/follow/compare.py
-node research/c06/follow/render.mjs ../g1 e25eb94 | cmp - research/c06/follow/render.json
+node research/c06/follow/render.mjs ../g1 af533bb | cmp - research/c06/follow/render.json
+node research/c06/follow/cot_clock.cjs ../combined | cmp - research/c06/follow/cot_clock.json
 ```

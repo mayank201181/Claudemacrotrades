@@ -1,6 +1,6 @@
 # G1 and G6 independent challenge
 
-**All 35 entries survive with the qualifications below.** Three draft gaps were corrected in G6 at `f86847b`. The scan now ages while open, the VIX badge waits for its regular cut, and fallback bars require matching hourly metadata. G1 at `502506f` also distinguishes a primary tie from no change. Both were compared with `6ca027b`. No private histories or authenticated services were used.
+**All 37 entries survive with the qualifications below.** Three draft gaps were corrected in G6 at `f86847b`. The scan now ages while open, the VIX badge waits for its regular cut, and fallback bars require matching hourly metadata. G1 at `502506f` also distinguishes a primary tie from no change. Both were compared with `6ca027b`. No private histories or authenticated services were used.
 
 ## G1 · Technicals and Trend
 
@@ -24,6 +24,7 @@ The [C05 ledger](../../g1/carryover.csv) contains each earlier ID once with its 
 | G1-14 | Retain as a lineage proposal. Two retained cards do not establish a same-date historical revision. A row date or a build ID alone cannot reconstruct the historical candle mix. |
 | G1-15 | [Two scans](../../follow/peers.csv) agree on all dates and flags but differ on 11 peer scores. The earlier edition matches every Trend import. This is a timing disclosure. |
 | G1-16 | [All 28 Trend imports](../../follow/render.json) used the year label. CFTC corrections alone do not change the Trend detail. The sparse NKY sample spans 271 weeks. |
+| G1-17 | The [observed release](../../g7/actual.json) followed both Trend builds. The producer flag was valid when written. Six post-release checks now date the warning on every detail and no pre-release comparison warns. |
 
 ## G6 · Drivers, laggards and flows
 
@@ -52,6 +53,7 @@ The [date proof](fx_window.json) puts the five-close start on 4 December. The we
 | G6-17 | Retain the frozen-fit proposal. Rolling betas legitimately include the attributed window. [Independent decomposition](../../g6/models.txt) supports the current arithmetic. A prior fit would isolate the effect of coefficient changes. |
 | G6-18 | Retain the peer sensitivity proposal. Ten carried comparisons establish varying endpoint quality. They do not prove a flag would change. A sensitivity check needs an explicit minimum sample. |
 | G6-19 | Retain the constant-class comparison. The 41 unavailable histories are optional. Neither the live footprint nor the historical register guarantees coverage for each comparison period. Separate missing vintages from launch and mandate changes. |
+| G6-20 | [Both public editions](../../follow/cot_clock.json) contain a CFTC component. Six post-release headline checks withdrew it without dropping an unrelated bit. A delayed manager row alone leaves a current leveraged reading intact. The checks establish the expiry of the input, with no inference on the result of the next conversion. |
 
 ## Reproduction
 
@@ -64,4 +66,4 @@ python -B research/c06/challenge/g1g6/fx_window.py
 node research/c06/challenge/g1g6/screens.cjs ../g1 ../g6
 ```
 
-Compare with [main](edges_main.json), [fixes](edges_fix.json), [FX dates](fx_window.json) and [screens](screens.json). The G1 amendment passed 308 Python tests with 19 subtests, 17 Node tests and six overview rendering groups. The primary tie regression failed on the preceding draft at `c713d3f`. The G6 amendment passed the focused 50 Python and 21 Node tests, including the pinned public files and the 390 px Chromium checks. The preceding G6 draft passed 50 Python and 19 Node tests.
+Compare with [main](edges_main.json), [fixes](edges_fix.json), [FX dates](fx_window.json) and [screens](screens.json). The G1 amendment passed 308 Python tests with 19 subtests, 18 Node tests and six overview rendering groups. The primary tie regression failed on the preceding draft at `c713d3f`. The G6 amendment passed the focused 50 Python and 21 Node tests, including the pinned public files and the 390 px Chromium checks. The preceding G6 draft passed 50 Python and 19 Node tests. The final COT changes at `af533bb` and `fe49020` passed the [release boundary review](../../follow/README.md). The expanded G6 run passed 101 Python and 27 Node tests.

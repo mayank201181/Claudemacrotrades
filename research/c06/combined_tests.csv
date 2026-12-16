@@ -11,7 +11,7 @@ suite,coverage,result
 9,Hybrid public render,"111 assets, 22 checks, 12 states"
 10,Vol public render,"136 assets, 14 checks, 16 states"
 11,C06 Python,149 passed
-12,C06 Node,72 passed
+12,C06 Node,75 passed
 13,Hybrid and Vol synthetic,both passed
 14,Hybrid and Vol public,both passed
 15,Asia and Alt synthetic,1 flow and 4 Alt panels

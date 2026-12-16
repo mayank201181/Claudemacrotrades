@@ -1,13 +1,13 @@
 group,tab,critical,high,medium,low,upgrade_high,upgrade_medium,upgrade_low
 G1,Technicals,0,4,3,1,2,1,0
-G1,Trend,0,3,6,0,0,0,0
+G1,Trend,0,3,7,0,0,0,0
 G2,Seasonality,0,2,10,0,3,1,0
 G3,Analogs,0,1,4,2,2,1,0
 G4,Countries,0,7,23,0,3,1,0
 G5,Hybrid,0,1,5,0,1,1,0
 G5,Vol,0,3,4,1,1,1,0
 G6,Laggards,0,2,2,1,1,0,0
-G6,Drivers,0,1,6,0,2,0,0
+G6,Drivers,0,2,6,0,2,0,0
 G6,Flows,0,0,2,1,1,0,0
 G7,CFTC,0,2,5,1,2,1,0
 G7,Positioning,0,3,4,1,1,0,0
