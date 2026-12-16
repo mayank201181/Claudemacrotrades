@@ -35,10 +35,13 @@ def _r(x, nd=4):
     return None if x is None or (isinstance(x, float) and (math.isnan(x) or math.isinf(x))) else round(float(x), nd)
 
 
-def _clean(d, lag_days):
-    """True when neither the date nor its comparator sits in the pandemic span."""
-    c = d - dt.timedelta(days=lag_days)
-    return not (COVID[0] <= d <= COVID[1] or COVID[0] <= c <= COVID[1])
+def _clean(first, last):
+    """The entire inclusive interval must lie outside the excluded span."""
+    return last < COVID[0] or first > COVID[1]
+
+
+def _relative(current, base):
+    return current / base - 1 if current is not None and base not in (None, 0) else None
 
 
 def daily(s, pct_start=dt.date(2023, 1, 1), chart_days=800, holidays=None, flip_days=14):
@@ -56,25 +59,25 @@ def daily(s, pct_start=dt.date(2023, 1, 1), chart_days=800, holidays=None, flip_
     days = sorted(v)
     last = days[-1]
     lag = dt.timedelta(days=364)
+    positions = {d: i for i, d in enumerate(days)}
+    prior = {d: comparator(d)[0] for d in days}
 
     def window(end, n):
-        ds = [end - dt.timedelta(days=i) for i in range(n)]
-        return ds if all(d in v for d in ds) else None
-
-    def yoy_plain(end, n):
-        ds = window(end, n)
-        if not ds or not all(d - lag in v for d in ds):
+        i = positions.get(end)
+        if i is None or i + 1 < n or (end - days[i + 1 - n]).days != n - 1:
             return None
-        return sum(v[d] for d in ds) / sum(v[d - lag] for d in ds) - 1
+        return days[i + 1 - n:i + 1][::-1]
 
-    def yoy_adj(end, n):
+    def yoy(end, n, adjusted=True):
+        """Relative change and percentile eligibility using the actual comparator dates."""
         ds = window(end, n)
         if not ds:
-            return None
-        cs = [comparator(d)[0] for d in ds]
+            return None, False
+        cs = [prior[d] for d in ds] if adjusted else [d - lag for d in ds]
         if not all(c in v for c in cs):
-            return None
-        return sum(v[d] for d in ds) / sum(v[c] for c in cs) - 1
+            return None, False
+        clean = _clean(ds[-1], end) and all(_clean(c, c) for c in cs)
+        return _relative(sum(v[d] for d in ds), sum(v[c] for c in cs)), clean
 
     def avg(end, n):
         ds = window(end, n)
@@ -82,33 +85,35 @@ def daily(s, pct_start=dt.date(2023, 1, 1), chart_days=800, holidays=None, flip_
 
     # history of the YoY readings (for percentiles and the chart)
     hist = {"d": [], "yoy7_adj": [], "yoy28_adj": [], "yoy91": [], "vs2019_7": []}
-    p7, p91 = [], []
+    p7, p28, p91 = [], [], []
+    chart_start = last - dt.timedelta(days=chart_days)
     for d in days:
-        if d < days[0] + dt.timedelta(days=364 + 91):
+        if d < min(chart_start, pct_start):
             continue
-        y7, y28, y91 = yoy_adj(d, 7), yoy_adj(d, 28), yoy_plain(d, 91)
-        if d >= pct_start and _clean(d, 371):
-            p7.append(y7)
-            p91.append(y91)
-        if d >= last - dt.timedelta(days=chart_days):
+        (y7, c7), (y28, c28), (y91, c91) = yoy(d, 7), yoy(d, 28), yoy(d, 91, False)
+        if d >= pct_start:
+            for sample, value, clean in ((p7, y7, c7), (p28, y28, c28), (p91, y91, c91)):
+                if clean and value is not None:
+                    sample.append(value)
+        if d >= chart_start:
             a7 = avg(d, 7)
             b7 = avg(comparator(d, d.year - 2019)[0], 7) if d.year > 2019 else None
             hist["d"].append(d.isoformat())
             hist["yoy7_adj"].append(_r(y7))
             hist["yoy28_adj"].append(_r(y28))
             hist["yoy91"].append(_r(y91))
-            hist["vs2019_7"].append(_r(a7 / b7 - 1 if a7 and b7 else None))
+            hist["vs2019_7"].append(_r(_relative(a7, b7)))
 
     # month to date against last year: day-of-week aligned and holiday adjusted
     mtd = [d for d in days if d.year == last.year and d.month == last.month and d <= last]
     mtd_ly = [d - lag for d in mtd]
-    mtd_adj = [comparator(d)[0] for d in mtd]
+    mtd_adj = [prior[d] for d in mtd]
     mtd_out = None
-    if mtd and all(d in v for d in mtd_ly) and all(d in v for d in mtd_adj):
+    if len(mtd) == last.day and all(d in v for d in mtd_ly) and all(d in v for d in mtd_adj):
         cur = sum(v[d] for d in mtd)
-        mtd_out = dict(days=len(mtd), start=mtd[0].isoformat(), diff=round(cur - sum(v[d] for d in mtd_ly)),
-                       yoy=_r(cur / sum(v[d] for d in mtd_ly) - 1),
-                       diff_adj=round(cur - sum(v[d] for d in mtd_adj)), yoy_adj=_r(cur / sum(v[d] for d in mtd_adj) - 1))
+        ly, adj = sum(v[d] for d in mtd_ly), sum(v[d] for d in mtd_adj)
+        mtd_out = dict(days=len(mtd), start=mtd[0].isoformat(), diff=round(cur - ly),
+                       yoy=_r(_relative(cur, ly)), diff_adj=round(cur - adj), yoy_adj=_r(_relative(cur, adj)))
 
     # seasonal rank: this week's 7-day average against the same aligned week of every clean earlier year
     a_now = avg(last, 7)
@@ -117,32 +122,29 @@ def daily(s, pct_start=dt.date(2023, 1, 1), chart_days=800, holidays=None, flip_
         d0 = comparator(last, k)[0]
         if d0 < days[0]:
             break
-        if COVID[0] <= d0 <= COVID[1] + dt.timedelta(days=270):  # 2020 and 2021 travel was not a demand signal
+        # At New Year the same weekday can actually fall in the adjacent calendar year.
+        if COVID[0].year <= last.year - k <= COVID[1].year:
             continue
         a = avg(d0, 7)
-        if a:
-            same_week[d0.year] = a
-    rank = 1 + sum(a > a_now for a in same_week.values()) if a_now else None
+        if a is not None:
+            same_week[last.year - k] = a
+    rank = 1 + sum(a > a_now for a in same_week.values()) if a_now is not None else None
 
-    y7, y91 = yoy_adj(last, 7), yoy_plain(last, 91)
-    y28 = yoy_adj(last, 28)
-    p28 = []
-    for d in days:
-        if d >= pct_start and _clean(d, 371) and d >= days[0] + dt.timedelta(days=364 + 35):
-            p28.append(yoy_adj(d, 28))
-    then = yoy_adj(last - dt.timedelta(days=flip_days), 28)
+    y7, y28, y91 = yoy(last, 7)[0], yoy(last, 28)[0], yoy(last, 91, False)[0]
+    then = yoy(last - dt.timedelta(days=flip_days), 28)[0]
     flip = None
-    if y28 is not None and then is not None and (y28 > 0) != (then > 0):
+    if y28 is not None and then is not None and y28 * then < 0:
         flip = "up" if y28 > 0 else "down"
     latest = dict(
         date=last.isoformat(), value=v[last],
-        day_yoy=_r(v[last] / v[last - lag] - 1) if last - lag in v else None,
+        day_yoy=_r(_relative(v[last], v.get(last - lag))),
         day_comp=(last - lag).isoformat(),
-        yoy7=_r(yoy_plain(last, 7)), yoy7_adj=_r(y7), yoy28_adj=_r(y28), yoy91=_r(y91),
+        yoy7=_r(yoy(last, 7, False)[0]), yoy7_adj=_r(y7), yoy28_adj=_r(y28), yoy91=_r(y91),
         pct_yoy28_adj=pct_rank(p28, y28), flip28=flip, flip_days=flip_days,
-        yoy91_adj=_r(yoy_adj(last, 91)),
+        yoy91_adj=_r(yoy(last, 91)[0]),
         avg7=_r(a_now, 0), avg91=_r(avg(last, 91), 0),
-        pct_yoy7_adj=pct_rank(p7, y7), pct_yoy91=pct_rank(p91, y91), pct_n=len([x for x in p7 if x is not None]),
+        pct_yoy7_adj=pct_rank(p7, y7), pct_yoy91=pct_rank(p91, y91),
+        pct_n=len(p7), pct_n_28=len(p28), pct_n_91=len(p91),
         pct_start=pct_start.isoformat(),
         vs2019_7=hist["vs2019_7"][-1] if hist["vs2019_7"] else None,
         holiday=comparator(last)[1],
@@ -153,11 +155,11 @@ def daily(s, pct_start=dt.date(2023, 1, 1), chart_days=800, holidays=None, flip_
     overlay = {}
     for k in range(0, 8):
         end = (comparator(last, k)[0] if k else last) + dt.timedelta(days=30)
-        if k and COVID[0] <= end <= COVID[1] + dt.timedelta(days=270):
+        if k and COVID[0].year <= last.year - k <= COVID[1].year:
             continue
         row = [avg(end - dt.timedelta(days=i), 7) for i in range(119, -1, -1)]
-        if any(row):
-            overlay[str((end - dt.timedelta(days=30)).year)] = [_r(x, 0) for x in row]
+        if any(a is not None for a in row):
+            overlay[str(last.year - k)] = [_r(x, 0) for x in row]
     return dict(latest=latest, hist=hist, overlay=dict(series=overlay, end_offset=30, len=120))
 
 
@@ -173,64 +175,59 @@ def weekly(s, pct_start=dt.date(2010, 1, 1), holidays=None):
             raise ValueError("Inconsistent week-ending day")
         s = s.reindex(pd.date_range(first, final, freq="7D").date)
         pct_start = max(first + dt.timedelta(weeks=65), pct_start)
-    d = list(s.index)
-    x = [float(t) for t in s.values]
-    n = len(x)
+    values = {d: float(t) for d, t in s.items()}
+    last = max(values)
+    lag = dt.timedelta(weeks=52)
 
-    def mean(i, k):
-        if i + 1 < k:
-            return None
-        value = sum(x[i - k + 1:i + 1]) / k
-        return value if math.isfinite(value) else None
-
-    def prior(i, years=1):
-        j = i - 52 * years
+    def prior(end, years=1):
         if holidays is not None:
-            match, name = _comparator(d[i], years, holidays)
+            match, name = _comparator(end, years, holidays)
             if name:
-                j = ((match - d[0]).days + 3) // 7
-        return j
+                # Nearest week-end on this series' actual reporting weekday.
+                return end + dt.timedelta(weeks=((match - end).days + 3) // 7)
+        return end - years * lag
 
-    def yoy(i, k):
-        a, b = mean(i, k), mean(prior(i), k)
-        return a / b - 1 if a and b else None
+    def mean(end, k):
+        window = [values.get(end - dt.timedelta(weeks=i)) for i in reversed(range(k))]
+        return sum(window) / k if all(x is not None and math.isfinite(x) for x in window) else None
+
+    def yoy(end, k):
+        return _relative(mean(end, k), mean(prior(end), k))
+
+    def clean(end, k):
+        return _clean(end - dt.timedelta(days=k * 7 - 1), end)
 
     hist = {"d": [], "yoy4": [], "yoy13": []}
     p4, p13 = [], []
-    for i in range(n):
-        if i < 52 + 13:
-            continue
-        y4, y13 = yoy(i, 4), yoy(i, 13)
-        if d[i] >= pct_start and _clean(d[i], 371):
-            p4.append(y4)
-            p13.append(y13)
-        if d[i] >= d[-1] - dt.timedelta(days=5 * 365):
-            hist["d"].append(d[i].isoformat())
+    for d in values:
+        y4, y13 = yoy(d, 4), yoy(d, 13)
+        if d >= pct_start:
+            for sample, value, k in ((p4, y4, 4), (p13, y13, 13)):
+                if value is not None and clean(d, k) and clean(prior(d), k):
+                    sample.append(value)
+        if d >= last - dt.timedelta(days=5 * 365):
+            hist["d"].append(d.isoformat())
             hist["yoy4"].append(_r(y4))
             hist["yoy13"].append(_r(y13))
-    i = n - 1
     same = {}
     for k in range(1, 11):
-        j = prior(i, k)
-        if j < 3:
-            break
-        if COVID[0] <= d[j] <= COVID[1]:
-            continue
-        avg = mean(j, 4)
-        if avg is not None:
-            same[d[j].year] = avg
-    a4 = mean(i, 4)
-    wk_yoy = x[i] / x[i - 52] - 1 if i >= 52 and x[i - 52] else None
-    latest = dict(date=d[i].isoformat(), value=x[i], wk_yoy=_r(yoy(i, 1) if holidays is not None else wk_yoy),
-                  avg4=_r(a4, 1), yoy4=_r(yoy(i, 4)), yoy13=_r(yoy(i, 13)),
-                  pct_yoy4=pct_rank(p4, yoy(i, 4)), pct_yoy13=pct_rank(p13, yoy(i, 13)), pct_start=pct_start.isoformat(),
-                  pct_n=len([t for t in p4 if t is not None]),
-                  seasonal_rank=1 + sum(a > a4 for a in same.values()) if a4 and (same or holidays is None) else None,
-                  seasonal_years=sorted(same) + [d[i].year])
+        earlier = prior(last, k)
+        a = mean(earlier, 4)
+        if a is not None and clean(earlier, 4):
+            same[earlier.year] = a
+    a4 = mean(last, 4)
+    y4, y13 = yoy(last, 4), yoy(last, 13)
+    latest = dict(date=last.isoformat(), value=values[last], wk_yoy=_r(yoy(last, 1)),
+                  avg4=_r(a4, 1), yoy4=_r(y4), yoy13=_r(y13),
+                  pct_yoy4=pct_rank(p4, y4), pct_yoy13=pct_rank(p13, y13), pct_start=pct_start.isoformat(),
+                  pct_n=len(p4), pct_n_13=len(p13),
+                  seasonal_rank=1 + sum(a > a4 for a in same.values()) if a4 is not None and (same or holidays is None) else None,
+                  seasonal_years=sorted(same) + [last.year])
     return dict(latest=latest, hist=hist)
 
 
-def level(s, yoy_lag_days=364, pct_start=None, base=None, chart_days=5 * 365, change_days=91, stride=1):
+def level(s, yoy_lag_days=364, pct_start=None, base=None, chart_days=5 * 365, change_days=91, stride=1,
+          window_days=1):
     """Index or rate series. YoY (or change) against yoy_lag_days back, change over change_days, percentile of the
     level since pct_start (pandemic span excluded), distance from a base value (e.g. Indeed's 1 Feb 2020 = 100)."""
     s = s.dropna().sort_index()
@@ -247,7 +244,8 @@ def level(s, yoy_lag_days=364, pct_start=None, base=None, chart_days=5 * 365, ch
 
     ly = near(last - dt.timedelta(days=yoy_lag_days))
     ch = near(last - dt.timedelta(days=change_days))
-    sample = [v[d] for d in days if (pct_start is None or d >= pct_start) and not (COVID[0] <= d <= COVID[1])]
+    span = dt.timedelta(days=window_days - 1)
+    sample = [v[d] for d in days if (pct_start is None or d >= pct_start) and _clean(d - span, d)]
     hist = {"d": [], "v": []}
     for d in days[::-1][::stride][::-1]:
         if d >= last - dt.timedelta(days=chart_days):

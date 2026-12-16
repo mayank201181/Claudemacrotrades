@@ -18,7 +18,8 @@ def fetch(column="Mainland Visitors", direction="Arrival"):
     vcol = next(c for c in df.columns if c.lower() == column.lower())
     df = df[df[acol].astype(str).str.strip().str.lower() == direction.lower()]
     df["d"] = pd.to_datetime(df[dcol], format="%d-%m-%Y").dt.date
-    s = df.groupby("d")[vcol].apply(lambda x: pd.to_numeric(x, errors="coerce").sum()).astype(float)
+    # Preserve a reported zero. A day without any numeric control point is a gap.
+    s = pd.to_numeric(df[vcol], errors="coerce").groupby(df["d"]).sum(min_count=1).dropna().astype(float)
     if len(s) < 700:
         raise RuntimeError(f"HK immigration: only {len(s)} days")
     return s.sort_index()

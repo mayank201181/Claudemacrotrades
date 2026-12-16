@@ -26,14 +26,22 @@ the workflow on a feature branch).
 
 **Gaps in a series:** each series is put on its publisher's session calendar (`align`); a missing session makes every
 rolling sum, percentile and YTD that spans it n/a, and the panel says how many are missing.
+For TWSE a no-record response on an expected trading day remains overdue until a later print establishes
+the gap inside the reported range. Missing dealers, mismatched dates and unknown response codes are errors.
+During historical backfill, the first session or Saturday of each comparison year must be present before
+showing YTD. NSDL uses its existing monthly reporting-date convention.
 
 **Code:** `asiaflows/sources.py` (fetchers and parsers), `asiaflows/build.py` (carry, backfill, USD conversion,
 statistics), job `.github/workflows/asiaflows.yml` (four runs a day), branch `asiaflows-data` (`asiaflows.json` for
 the site, `asiaflows_state.json` = raw rows carried between runs, `asiaflows_summary.txt` one line per flow),
 `site/asiaflows.js`, desk health `asiaflows_tab`. Tests `tests/test_asiaflows.py`.
 
+The public carry stores flow data and derived panels only. The legacy `fx` map stays empty. If an FX feed fails,
+reuse the previous dated panel only when the underlying rows and closures through its endpoint are unchanged.
+Later flows remain unconverted until a successful FX refresh. NSDL already supplies USD amounts.
+
 **History:** Korea, Hong Kong and Vietnam from 2 Jan 2019, fetched whole every run; Taiwan and India from 2 Jan 2024, Taiwan filled over the first runs (70 days a run); MOF weekly since
-2005. Percentiles rank the rolling sum (20 days / 4 weeks, 60 days / 13 weeks) against every same-length window
+2005, including weeks straddling New Year. MOF amounts enter YTD by the Saturday ending each reporting week. Percentiles rank the latest observation and the rolling sums (5 days / 1 week, 20 days / 4 weeks, 60 days / 13 weeks) against every same-length window
 in that history.
 
 **Freshness:** each series is compared with the latest print its publisher should have made by now: Korea after
@@ -44,6 +52,8 @@ source shows closed); today's row is never taken before that time. NSDL after
 21:00 SGT on an XNSE session, MOF on Thursday 09:00 SGT for the week ending the Saturday before. A series behind that
 shows "BEHIND by n sessions" (no grace period); the file is stale when the job has not run for 12 hours.
 
-**Reading:** positive = net buying. fx_sign +1 = inflow for the local currency, -1 = outflow (Japanese residents buying
-abroad), 0 = domestic investors (not an FX flow). Each row also shows the currency's move over the same window and
-whether it agreed with the flow. Descriptive only: no flow here has been tested as a trading signal.
+**Reading** Positive means net buying. A positive foreign purchase is an inflow and a positive Japanese resident
+purchase abroad is an outflow. Korean domestic flows have no FX comparison. USD/local FX changes use the last
+completed NY observation at or before each endpoint of the middle flow window, up to five calendar days earlier.
+Rows give the actual dates and omit directional agreement for missing or flat flows or flat FX. These comparisons
+describe historical transactions. No predictive relationship has been established.

@@ -7,6 +7,7 @@ Each fetcher returns plain dicts keyed by ISO date. Units are the publisher's ow
 import csv
 import datetime as dt
 import io
+import math
 import re
 import time
 from zoneinfo import ZoneInfo
@@ -118,19 +119,22 @@ TWSE_FOREIGN = "Foreign Investors include Mainland Area Investors"
 
 def parse_twse(j):
     if j.get("stat") != "OK":
-        return None
+        status = str(j.get("stat", "")).lower()
+        if any(text in status for text in ("沒有符合條件的資料", "no data", "no record")):
+            return None
+        raise ValueError("TWSE returned an unrecognised status")
     out = {}
     for row in j.get("data", []):
         name = row[0]
-        if name.startswith(TWSE_FOREIGN):
+        if name.startswith(TWSE_FOREIGN) and "foreign dealers excluded" in name.lower():
             out["foreign"] = num(row[3])
         elif name == "Foreign Dealers":
             out["foreign_dealers"] = num(row[3])
         elif name.startswith("Securities Investment Trust"):
             out["trusts"] = num(row[3])
-    if out.get("foreign") is None:
-        return None
-    out["foreign"] += out.get("foreign_dealers") or 0.0
+    if any(out.get(k) is None or not math.isfinite(out[k]) for k in ("foreign", "foreign_dealers")):
+        raise ValueError("TWSE foreign total needs both investors and dealers")
+    out["foreign"] += out["foreign_dealers"]
     return out
 
 
@@ -140,7 +144,10 @@ def twse_day(day):
     r = get(f"https://www.twse.com.tw/rwd/en/fund/BFI82U?type=day&dayDate={day:%Y%m%d}&response=json", timeout=30)
     if not r.text.lstrip().startswith("{"):
         raise RuntimeError("TWSE security page")
-    return parse_twse(r.json())
+    doc = r.json()
+    if doc.get("stat") == "OK" and str(doc.get("date")) != day.strftime("%Y%m%d"):
+        raise ValueError("TWSE returned a different or missing trade date")
+    return parse_twse(doc)
 
 
 # ---------------------------------------------------------------- India: NSDL daily FPI trends
@@ -217,7 +224,8 @@ def nsdl_month(day):
 
 # ---------------------------------------------------------------- Japan: MOF weekly securities transactions
 MOF = "https://www.mof.go.jp/policy/international_policy/reference/itn_transactions_in_securities/week.csv"
-PERIOD_RE = re.compile(r"(\d{4})\s*[．.]\s*(\d{1,2})\s*[．.]\s*(\d{1,2})\s*[〜～~]\s*(\d{1,2})\s*[．.]\s*(\d{1,2})")
+PERIOD_RE = re.compile(r"(\d{4})\s*[．.]\s*(\d{1,2})\s*[．.]\s*(\d{1,2})\s*[〜～~]\s*"
+                       r"(?:(\d{4})\s*[．.]\s*)?(\d{1,2})\s*[．.]\s*(\d{1,2})")
 
 
 def parse_mof(text):
@@ -231,8 +239,10 @@ def parse_mof(text):
         m = PERIOD_RE.search(row[0])
         if not m or len(row) < 18:
             continue
-        y, m1, _d1, m2, d2 = map(int, m.groups())
-        end = dt.date(y + (1 if m2 < m1 else 0), m2, d2)
+        y, m1, d1, y2, m2, d2 = map(int, m.groups(default="0"))
+        end = dt.date(y2 or y + (m2 < m1), m2, d2)
+        if end - dt.date(y, m1, d1) != dt.timedelta(days=6) or end.weekday() != 5:
+            raise ValueError("Unexpected MOF weekly period")
         vals = dict(res_equity=num(row[3]), res_bonds=num(row[6]), nonres_equity=num(row[14]),
                     nonres_bonds=num(row[17]))
         if any(v is None for v in vals.values()):
@@ -243,7 +253,10 @@ def parse_mof(text):
 
 def mof_weekly():
     raw = get(MOF, timeout=60).content
-    return parse_mof(raw.decode("cp932", errors="replace"))
+    rows = parse_mof(raw.decode("cp932", errors="replace"))
+    if not rows:
+        raise ValueError("No weekly MOF periods in response")
+    return rows
 
 
 # ---------------------------------------------------------------- Hong Kong: Stock Connect southbound (Eastmoney)
@@ -364,7 +377,7 @@ def _chart(sym, query, timeout=60):
     return r.json()["chart"]["result"][0]
 
 
-def completed_fx(daily, hourly, now):
+def completed_fx(daily, hourly, now, *, require_hourly=False):
     """Completed 17:00 New York closes keyed by ISO New York date (AGENTS.md: FX closes at 17:00 NY; a live quote must
     never stand in for a close). From the hourly bars: the close of the bar that starts 16:00 NY (or the last earlier
     bar of that day when 16:00 has no trade), once that day's 17:00 close has passed. Older days (before the hourly history, ~730 days) use the same proxy as Drivers: the next calendar
@@ -376,7 +389,7 @@ def completed_fx(daily, hourly, now):
     opens = {}
     for t, o in zip(daily.get("timestamp") or [], q.get("open") or []):
         d = dt.datetime.fromtimestamp(t, dt.timezone.utc).astimezone(tz).date()
-        if o and d not in opens:
+        if o and o > 0 and math.isfinite(o) and d not in opens:
             opens[d] = float(o)
     hq = (hourly.get("indicators", {}).get("quote") or [{}])[0]
     # Thin pairs (VND) often have no 16:00 bar: then the last finished bar of that New York day before 17:00 is the
@@ -384,8 +397,13 @@ def completed_fx(daily, hourly, now):
     native, at = {}, {}
     for t, c in zip(hourly.get("timestamp") or [], hq.get("close") or []):
         start = dt.datetime.fromtimestamp(t, dt.timezone.utc).astimezone(NY)
-        if start.hour <= 16 and start + dt.timedelta(hours=1) <= now and c and start >= at.get(start.date(), start):
+        close = start.replace(hour=17, minute=0, second=0, microsecond=0)
+        if (start + dt.timedelta(hours=1) <= min(now, close) and c and c > 0 and math.isfinite(c)
+                and start >= at.get(start.date(), start)):
             native[start.date()], at[start.date()] = float(c), start
+    if require_hourly and not any(d.weekday() < 5 and dt.datetime(d.year,d.month,d.day,17,tzinfo=NY) <= now
+                                  for d in native):
+        raise ValueError("No completed hourly FX observations")
     cut = min(native) if native else None
     for d, o in opens.items():
         prev = d - dt.timedelta(days=1)
@@ -403,7 +421,12 @@ def yahoo_fx(sym, now=None):
     now = now or dt.datetime.now(dt.timezone.utc)
     daily = _chart(sym, f"period1=1104537600&period2={int(time.time())}&interval=1d")
     hourly = _chart(sym, "range=730d&interval=60m")
-    out = completed_fx(daily, hourly, now)
+    for doc, allowed in ((daily, ("1d",)), (hourly, ("60m", "1h"))):
+        meta = doc.get("meta") or {}
+        # Yahoo can return the full USD pair for a short alias, e.g. JPY=X.
+        if meta.get("symbol") not in (sym, "USD"+sym) or meta.get("dataGranularity") not in allowed:
+            raise ValueError(f"Unexpected FX instrument or interval for {sym}")
+    out = completed_fx(daily, hourly, now, require_hourly=True)
     if not out:
         raise RuntimeError(f"no completed Yahoo closes for {sym}")
     return out

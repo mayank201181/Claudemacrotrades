@@ -211,6 +211,7 @@ def per_day(name, raw, done, today, fetch):
     missing = [d for d in reversed(days[:-REFRESH_DAYS]) if d.isoformat() not in raw and d.isoformat() not in done]
     todo = recent + missing[:max(0, CAP[name] - len(recent))]
     n_ok, n_err = 0, 0
+    empty = []
     for d in todo:
         try:
             v = fetch(d)
@@ -224,8 +225,7 @@ def per_day(name, raw, done, today, fetch):
             time.sleep(PAUSE[name] * 4)
             continue
         if v is None:
-            if d < today or ready_passed(name, now_sgt()):
-                done.add(d.isoformat())
+            empty.append(d)
         else:
             raw[d.isoformat()] = v
             done.discard(d.isoformat())
@@ -233,8 +233,16 @@ def per_day(name, raw, done, today, fetch):
         time.sleep(PAUSE[name])
     if n_ok == 0 and n_err:
         raise RuntimeError(f"{name}: every request failed this run ({n_err})")
-    left = len(missing) - max(0, CAP[name] - len(recent))
-    return max(0, left)
+    # Keep the same closure rule as the bulk feeds. At the leading edge an
+    # expected but unpublished session must still count as BEHIND.
+    through = max(raw, default="")
+    for d in empty:
+        key = d.isoformat()
+        if key not in raw and (key < through or not is_session(name, d, set())):
+            done.add(key)
+        else:
+            done.discard(key)
+    return sum(d.isoformat() not in raw and d.isoformat() not in done for d in missing)
 
 
 def nsdl_fill(raw, today, months_done):
@@ -346,7 +354,7 @@ def fetch_all(prev, today):
         except Exception as e:  # noqa: BLE001
             traceback.print_exc()
             errors[f"fx_{ccy}"] = f"{type(e).__name__}: {str(e)[:160]}"
-            fx[ccy] = (prev.get("fx") or {}).get(ccy) or {}
+            fx[ccy] = {}  # Never convert a new flow with a failed feed.
     return raw, {k: sorted(v) for k, v in done.items()}, sorted(nsdl_months), fx, errors, backlog
 
 
@@ -354,18 +362,21 @@ def fetch_all(prev, today):
 FX_MAX_AGE = 5                         # calendar days between a flow date and the FX close used to convert it
 
 
-def fx_at(fx, day):
-    """Latest close on or before day, at most FX_MAX_AGE days older (Codex P1, 16 Dec: a failed FX feed must not
-    convert new flows at an old rate). None when no close is close enough: that flow is left unconverted, so the
-    series stops at the last convertible date and shows BEHIND. A one-day slip between Yahoo's UTC bar date and the
-    local session does not matter for a USD conversion."""
+def fx_date(fx, day):
+    """Date of the completed FX observation, capped at FX_MAX_AGE calendar days."""
     keys = fx.get("_keys")
     if keys is None:
         keys = fx["_keys"] = sorted(k for k in fx if not k.startswith("_"))
     i = bisect.bisect_right(keys, day) - 1
     if i < 0 or (dt.date.fromisoformat(day) - dt.date.fromisoformat(keys[i])).days > FX_MAX_AGE:
         return None
-    return fx[keys[i]]
+    return keys[i]
+
+
+def fx_at(fx, day):
+    """No conversion if the last available close is too old."""
+    stamp = fx_date(fx, day)
+    return fx[stamp] if stamp else None
 
 
 def to_usd(spec, raw, fx):
@@ -403,9 +414,8 @@ def align(spec, rows, closed):
     have = dict(rows)
     a, b = dt.date.fromisoformat(rows[0][0]), dt.date.fromisoformat(rows[-1][0])
     if spec["src"] == "mof":
-        # MOF prints no week ending in the first days of January: the next print covers two weeks (since 2005).
-        exp = [x.isoformat() for x in (a + dt.timedelta(days=7 * i) for i in range((b - a).days // 7 + 1))
-               if not (x.month == 1 and x.day <= 7)]
+        # The MOF weekly file includes the Saturday straddling New Year.
+        exp = [(a + dt.timedelta(weeks=i)).isoformat() for i in range((b - a).days // 7 + 1)]
     else:
         exp = [d.isoformat() for d in weekdays(a, b) if is_session(spec["src"], d, closed)]
     days = sorted(set(exp) | set(have))
@@ -430,13 +440,14 @@ def rolling(vals, n):
     return out
 
 
-def stats(spec, rows, fx, today):
+def stats(spec, rows, fx, today, closed=frozenset()):
     if not rows:
         return None
     d = [r[0] for r in rows]
     v = [r[1] for r in rows]
     short, mid, long_ = (5, 20, 60) if spec["freq"] == "daily" else (1, 4, 13)
     r_short, r_mid, r_long = rolling(v, short), rolling(v, mid), rolling(v, long_)
+    shorts = [x for x in r_short if x is not None]
     mids = [x for x in r_mid if x is not None]
     longs = [x for x in r_long if x is not None]
     last = d[-1]
@@ -444,7 +455,19 @@ def stats(spec, rows, fx, today):
     # YTD only when the history reaches the year's first week (not during the first backfill runs).
     def total(sel):
         xs = [x for dd, x in rows if sel(dd)]
-        return None if None in xs else round(sum(xs), 1)
+        if not xs or None in xs:
+            return None
+        # align() fills interior gaps only. If the first observation is in
+        # this YTD, check for any earlier session missing from the prefix.
+        if sel(d[0]) and spec["src"] != "nsdl":
+            first = dt.date.fromisoformat(d[0])
+            start = first.replace(month=1, day=1)
+            if spec["src"] == "mof":
+                if first > start + dt.timedelta(days=(5 - start.weekday()) % 7):
+                    return None
+            elif any(is_session(spec["src"], day, closed) for day in weekdays(start, first - dt.timedelta(days=1))):
+                return None
+        return round(sum(xs), 1)
     ytd = total(lambda dd: dd[:4] == str(y)) if d[0] <= f"{y}-01-10" else None
     cut = f"{y - 1}{last[4:]}"
     ytd_prev = total(lambda dd: dd[:4] == str(y - 1) and dd <= cut) if d[0] <= f"{y - 1}-01-15" else None
@@ -455,20 +478,25 @@ def stats(spec, rows, fx, today):
             streak += 1
         else:
             break
-    fxc = None
+    fxc = start = None
     f = fx.get(spec["ccy"]) or {}
+    end = fx_date(f, last) if f else None
     if len(d) > mid and f:
-        a, b = fx_at(f, d[-mid - 1]), fx_at(f, last)
+        start = fx_date(f, d[-mid - 1])
+        a, b = f.get(start), f.get(end)
         if a and b:
             fxc = round((b / a - 1) * 100, 2)          # % change in local per USD: + = local currency weaker
     n_hist = min(len(d), 260 if spec["freq"] == "daily" else 156)
     return dict(
         as_of=last, last=v[-1], sum_short=r_short[-1], sum_mid=r_mid[-1], sum_long=r_long[-1],
         n_short=short, n_mid=mid, n_long=long_,
+        pct_short=pct_rank(shorts, r_short[-1]) if r_short[-1] is not None else None,
         pct_mid=pct_rank(mids, r_mid[-1]) if r_mid[-1] is not None else None,
         pct_long=pct_rank(longs, r_long[-1]) if r_long[-1] is not None else None,
         pct_last=pct_rank([x for x in v if x is not None], v[-1]), hist_start=d[0], n_obs=sum(1 for x in v if x is not None), ytd=ytd, ytd_prev=ytd_prev,
         streak=streak * sign, fx_chg_mid=fxc,
+        fx_window_start=start, fx_window_end=end,
+        fx_conversion_date=end if spec["src"] != "nsdl" else None,
         hist=dict(d=d[-n_hist:], v=v[-n_hist:], mid=r_mid[-n_hist:]),
     )
 
@@ -476,6 +504,8 @@ def stats(spec, rows, fx, today):
 def fmt_usd(x):
     if x is None:
         return "n/a"
+    if 0 < abs(x) < 1:
+        return f"{x:+.2f}m"
     return f"{x / 1000:+.2f}bn" if abs(x) >= 1000 else f"{x:+.0f}m"
 
 
@@ -490,40 +520,64 @@ def read(spec, st):
     unit = "days" if spec["freq"] == "daily" else "weeks"
     s = (f"{fmt_usd(st['sum_mid'])} over {st['n_mid']} {unit} ({ordinal(st['pct_mid'])} pct since "
          f"{st['hist_start'][:7]}), {fmt_usd(st['sum_long'])} over {st['n_long']} ({ordinal(st['pct_long'])} pct); "
-         f"latest {fmt_usd(st['last'])}")
+         f"latest {fmt_usd(st['last'])} ({ordinal(st['pct_last'])} pct)")
     if st["streak"] and abs(st["streak"]) >= 3:
         s += f", {abs(st['streak'])} {unit} of {'buying' if st['streak'] > 0 else 'selling'} in a row"
     if st["ytd"] is not None:
-        s += f"; YTD {fmt_usd(st['ytd'])}" + (f" vs {fmt_usd(st['ytd_prev'])} same point last year" if st["ytd_prev"] is not None else "")
+        s += (f". YTD {fmt_usd(st['ytd'])} vs {fmt_usd(st['ytd_prev'])} same point last year"
+              if st["ytd_prev"] is not None else ". No comparison, prior YTD unavailable")
+    if st.get("fx_conversion_date") and st["fx_conversion_date"] != st["as_of"]:
+        s += f". Latest USD conversion uses the {st['fx_conversion_date']} FX close"
     if st["fx_chg_mid"] is not None and spec["fx_sign"]:
         c = st["fx_chg_mid"]
-        s += f". {spec['ccy']} {'weakened' if c > 0 else 'strengthened'} {abs(c):.1f}% vs USD over the same {st['n_mid']} {unit}"
-        flow = st["sum_mid"] or 0
-        supportive = flow * spec["fx_sign"] > 0
-        agree = supportive == (c < 0)
-        s += " (flow and currency agree)" if agree else " (currency moved against the flow)"
+        s += f". USD/{spec['ccy']} {c:+.2f}% from {st['fx_window_start']} to {st['fx_window_end']}"
+        if c and st["sum_mid"]:
+            agree = st["sum_mid"] * spec["fx_sign"] * c < 0
+            s += " (flow and currency agree)" if agree else " (currency moved against the flow)"
     return s
+
+
+def _prior_panel(prev, spec, raw, closed):
+    """Permit an aggregate carry only if all source observations and closures
+    through its endpoint still match. Newer trades remain unconverted."""
+    item = (prev.get("panels") or {}).get(spec["id"])
+    if not item:
+        return None
+    src, end = spec["src"], item["stats"]["as_of"]
+    def inputs(rows, dates):
+        return ({k:v for k,v in rows.get(src, {}).items() if k <= end},
+                {k for k in dates.get(src, []) if k <= end})
+    prior = inputs(prev.get("raw", {}), prev.get("closed_days", {}))
+    return item if end in prior[0] and prior == inputs(raw, closed) else None
 
 
 def build(prev, today=None):
     now = dt.datetime.now(dt.timezone.utc)
     today = today or now.astimezone(SGT).date()
     raw, closed, months, fx, errors, backlog = fetch_all(prev, today)
-    panels = []
+    panels, derived = [], {}
     for spec in SERIES:
         meta = {k: spec[k] for k in ("id", "name", "country", "ccy", "freq", "fx_sign", "source", "url", "why")}
-        err = "; ".join(e for e in (errors.get(spec["src"]), None if spec["src"] == "nsdl" else
-                                      errors.get(f"fx_{spec['ccy']}")) if e) or None
-        rows, n_miss = align(spec, to_usd(spec, raw, fx), set(closed.get(spec["src"], [])))
-        recent = sum(1 for _, x in rows[-(60 if spec["freq"] == "daily" else 13):] if x is None)
+        failed_fx = errors.get(f"fx_{spec['ccy']}")
+        needs_fx = spec["src"] != "nsdl"
+        err = "; ".join(e for e in (errors.get(spec["src"]), failed_fx) if e) or None
+        prior = _prior_panel(prev, spec, raw, closed) if failed_fx and needs_fx else None
+        if prior:
+            st, n_miss, recent = prior["stats"], prior["missing"], prior["recent"]
+            err += f"; FX unavailable, carried panel through {st['as_of']}"
+        else:
+            rows, n_miss = align(spec, to_usd(spec, raw, fx), set(closed.get(spec["src"], [])))
+            recent = sum(1 for _, x in rows[-(60 if spec["freq"] == "daily" else 13):] if x is None)
+            st = stats(spec, rows, fx, today, closed=set(closed.get(spec["src"], [])))
         if recent:                     # a hole inside the longest window: the headline numbers are affected
             gap = (f"{recent} session{'s' if recent > 1 else ''} missing in the latest window; sums, percentiles and "
                    f"YTD over them are withheld")
             err = f"{err}; {gap}" if err else gap
-        st = stats(spec, rows, fx, today)
         if not st:
             panels.append(dict(meta, error=err or "no data yet"))
             continue
+        if needs_fx:
+            derived[spec["id"]] = dict(stats=st, missing=n_miss, recent=recent)
         exp = expected_asof(spec["src"], now.astimezone(SGT), set(closed.get(spec["src"], [])))
         late = overdue(spec["src"], st["as_of"], exp, set(closed.get(spec["src"], [])))
         unit = "week" if spec["freq"] == "weekly" else "session"
@@ -531,10 +585,11 @@ def build(prev, today=None):
                            state="current" if not late else f"BEHIND by {late} {unit}{'s' if late > 1 else ''} (expected {exp.isoformat()})",
                            read=read(spec, st), warning=err, backlog=backlog.get(spec["src"]) or 0,
                            missing=n_miss))          # all holes since the series starts (older ones only thin the percentiles)
-    fx_small = {c: {k: v for k, v in f.items() if not k.startswith("_")} for c, f in fx.items()}
     doc = dict(built_at=now.isoformat(timespec="seconds"), today_sgt=today.isoformat(), series=panels,
                errors=sorted(errors), error_text=errors, gaps=GAPS, backlog=backlog)
-    state = dict(built_at=doc["built_at"], raw=raw, closed_days=closed, nsdl_months=months, fx=fx_small)
+    # The public carry can retain the same derived panel as the tab. Keep the
+    # legacy map empty so no raw vendor prices leave the build.
+    state = dict(built_at=doc["built_at"], raw=raw, closed_days=closed, nsdl_months=months, fx={}, panels=derived)
     lines = [f"ASIA FLOWS {now:%Y-%m-%dT%H:%MZ} (built {today.isoformat()} SGT) | USD mn | id | name | as of | state | "
              "read. Descriptive only, no tested edge. Positive = net buying."]
     for p in panels:
