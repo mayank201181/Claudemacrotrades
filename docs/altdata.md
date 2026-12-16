@@ -25,18 +25,36 @@ input bundle carries it inside 2g (Gemini Carbon, Neon, Pipeline Neon). Desk hea
 2. Add one entry to `altdata/registry.py` (kind, unit, better = up/down, max_lag in days from the publisher's own
    schedule, source, url, one-line macro read and caveat). The tab, the summary line and desk health pick it up.
 
-## Live series (15 Dec 2026)
+## Live series
 
-TSA checkpoint throughput; EIA jet fuel and gasoline product supplied; initial jobless claims; NY Fed WEI; Indeed
-postings for the US, UK, Canada, Australia, Germany, France.
+- 15 Dec 2026: TSA checkpoint throughput; EIA jet fuel and gasoline product supplied; initial jobless claims; NY Fed
+  WEI; Indeed postings for the US, UK, Canada, Australia, Germany, France.
+- 16 Dec 2026 (owner's ask: alt data for different economies, used by the Takeaways and cards):
+  - **Ship-tracked trade volumes** (IMF PortWatch `Daily_Trade_Data_REG`, AIS-based estimates in tonnes, public
+    ArcGIS service, about weekly with a 4-7 day lag): exports for China, Japan, Korea, Taiwan, Singapore, Hong Kong,
+    India, Indonesia, Malaysia, Thailand, Vietnam, Philippines, Australia, New Zealand, Germany, Netherlands, UK,
+    France, Italy, Norway, US, Canada, Brazil, Mexico, South Africa, Chile and the world; imports for China, US,
+    India, Germany, Japan, Korea. Kind `daily` with the Lunar New Year / Golden Week comparator for the Chinese-
+    calendar economies (`holidays.ASIA`) and no holiday window elsewhere (`holidays.PLAIN`).
+  - **Chokepoint transits** (PortWatch `Daily_Chokepoints_Data`): Hormuz, Bab el-Mandeb, Suez, Panama, Malacca,
+    Taiwan Strait, Cape of Good Hope.
+  - **Hong Kong Mainland visitor arrivals** (Immigration Department open data, daily, LNY-adjusted).
+  - **US withheld income and payroll taxes** (Daily Treasury Statement, FiscalData API; Federal Tax Deposits table to
+    13 Feb 2023 spliced with the redesigned statement from 14 Feb 2023; weeks ending Friday).
+  - Indeed postings for Ireland, Italy, Spain, Netherlands.
+- Each registry entry carries `touches` (the markets it bears on). The summary starts with **ALERTS**: daily series
+  with the 28-day YoY at the 95th/5th percentile of its own history and the 91-day on the same side (80th/20th), or a
+  28-day YoY sign change in the last 14 days that leaves it at least 2% from zero; weekly series at the 90th/10th on
+  the 4-week YoY; level series only where `alert=True` (WEI). The Takeaways use them under rule R93.
+- Caveats seen on the first build: India's export and import tonnage stepped up about 60% from Apr 2026 (cause not
+  verified: rerouting after the Hormuz closure or a model change); Hormuz transits are a few a day against about 100
+  before the 2026 war, so its YoY is pinned near -100%.
 
 ## Candidates (free unless marked; each to be checked before it is added)
 
 | Series | Why | Source and access |
 |---|---|---|
-| Withheld income and employment taxes (Daily Treasury Statement) | US wage bill, daily, official | FiscalData API, free, no key |
 | Chicago Fed CARTS (advance retail sales) | weekly nowcast of retail sales ex autos | Chicago Fed site, free |
-| Hong Kong control-point arrivals | mainland visitors and HK consumption, daily (HKD, HSI) | data.gov.hk CSV, free |
 | Korea first-10/20-day exports | earliest monthly trade read in Asia (KRW, KOSPI, chips) | Korea Customs Service release |
 | Box office (US daily) | discretionary leisure spending | Box Office Mojo pages |
 | OpenTable seated diners | restaurant demand | public page; not confirmed it still updates |

@@ -46,13 +46,37 @@ HOLIDAYS = {
 }
 
 
-def comparator(d, lag_years=1):
-    """(comparator date, holiday name or None) for date d, lag_years back."""
-    for name, (fn, lo, hi) in HOLIDAYS.items():
+# Lunar New Year (first day of the first lunar month). Asian shipping, factory output and Hong Kong arrivals
+# collapse for two to four weeks around it, and it moves by up to 19 days between years.
+LNY = {2017: dt.date(2017, 1, 28), 2018: dt.date(2018, 2, 16), 2019: dt.date(2019, 2, 5), 2020: dt.date(2020, 1, 25),
+       2021: dt.date(2021, 2, 12), 2022: dt.date(2022, 2, 1), 2023: dt.date(2023, 1, 22), 2024: dt.date(2024, 2, 10),
+       2025: dt.date(2025, 1, 29), 2026: dt.date(2026, 2, 17), 2027: dt.date(2027, 2, 6), 2028: dt.date(2028, 1, 26)}
+
+
+def lny(y):
+    return LNY[y]
+
+
+# Holiday sets by economy. PLAIN: no window, every day against t-364 (shipping lanes, chokepoints). ASIA: Lunar New
+# Year (-21 to +35 days: factories close before, ports refill after) and China's October Golden Week.
+PLAIN = {}
+ASIA = {
+    "Lunar New Year": (lny, -21, 35),
+    "Golden Week": (lambda y: dt.date(y, 10, 1), -3, 9),
+}
+
+
+def comparator(d, lag_years=1, table=None):
+    """(comparator date, holiday name or None) for date d, lag_years back. table: holiday set (default US travel)."""
+    table = HOLIDAYS if table is None else table
+    for name, (fn, lo, hi) in table.items():
         for y in (d.year, d.year - 1):  # early January sits in the previous year's Christmas window
-            off = (d - fn(y)).days
-            if lo <= off <= hi:
-                return fn(y - lag_years) + dt.timedelta(days=off), name
+            try:
+                off = (d - fn(y)).days
+                if lo <= off <= hi:
+                    return fn(y - lag_years) + dt.timedelta(days=off), name
+            except KeyError:  # outside the lunar table: fall back to the plain comparison
+                break
     if lag_years == 1:
         return d - dt.timedelta(days=364), None
     # several years back: the same weekday nearest the same calendar date (364*k days drifts k*1.25 days a year)

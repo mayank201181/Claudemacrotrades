@@ -11,7 +11,7 @@ no second writer of anything. Every section prints its own failure line instead 
 Sections: 0 INDEX (data-branch freshness), 1 COUNTRIES (releases due yesterday/today with the latest value and its
 comparison, 10-year extremes, central bank and data calendar for the next 7 days), 2 VOL (IV and IV/RV extremes,
 ranges travelling more or less than usual), 3 HYBRID and CORRELATIONS (freshness only; R55, R58, R59 read them),
-4 TECHNICALS (freshness only; information only by the owner's rule, never cited), T TA SUMMARY (C05 per-asset technical state, what changed today), A ALT DATA (TSA, fuel demand, claims, WEI, Indeed postings: comparisons only), R DESK REFERENCE (Astra base rates).
+4 TECHNICALS (freshness only; information only by the owner's rule, never cited), T TA SUMMARY (C05 per-asset technical state, what changed today), A ALT DATA (US high-frequency reads + ship-tracked trade for 27 economies and 7 chokepoints, HK arrivals; ALERTS first; comparisons only), R DESK REFERENCE (Astra base rates).
 """
 import datetime as dt
 import json
@@ -309,8 +309,9 @@ def main():
     else:
         print("unavailable this run")
     print()
-    print("A ALT DATA (Alt data tab: high-frequency activity reads, each against a year earlier, its own history or a base;")
-    print("  descriptive, none tested as a signal here; daily TSA YoY is holiday-adjusted, weekly lines use 4/13-week averages)")
+    print("A ALT DATA (Alt data tab: high-frequency activity reads for the US and, by ship tracking, 27 economies' trade and")
+    print("  seven chokepoints; each against a year earlier, its own history or a base; descriptive, none tested as a signal;")
+    print("  ALERTS first = extremes and turns; 'touches' = markets each bears on; use under R93)")
     print("\n".join(alt) if alt else "unavailable this run")
     print()
     heads = [l[3:].split(":")[0].split(" (")[0] for l in ref.splitlines() if l.startswith("## ")]

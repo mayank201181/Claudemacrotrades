@@ -41,12 +41,18 @@ def read(spec, res):
     """One plain sentence per series: the comparison, never a raw level alone."""
     L = res["latest"]
     k = spec["kind"]
+    if k == "daily" and spec.get("compact"):
+        flip = f"; 28-day YoY turned {L['flip28']} in the last {L['flip_days']} days" if L.get("flip28") else ""
+        return (f"28-day YoY {pc(L['yoy28_adj'])} ({ordinal_pct(L.get('pct_yoy28_adj'))} since {L['pct_start'][:4]}), "
+                f"91-day {pc(L['yoy91'])} ({ordinal_pct(L['pct_yoy91'])}), 7-day {pc(L['yoy7_adj'])}; "
+                f"vs 2019 {pc(L['vs2019_7'])}{flip}"
+                + (f" ({L['holiday']} window: same days around last year's holiday)" if L.get("holiday") else ""))
     if k == "daily":
         m = L.get("mtd") or {}
         yrs = L.get("seasonal_years") or []
         rank = (f"; this week's 7-day average ranks {L['seasonal_rank']} of {len(yrs)} clean years (1 = highest) "
                 f"({', '.join(str(y) for y in yrs)})") if L.get("seasonal_rank") else ""
-        mtd = (f"; month to date ({m['days']} days) {m['diff']:+,} people / {pc(m['yoy'])} day-of-week aligned, "
+        mtd = (f"; month to date ({m['days']} days) {m['diff']:+,} {spec.get('unit', '').split(' /')[0] or 'units'} / {pc(m['yoy'])} day-of-week aligned, "
                f"{pc(m['yoy_adj'])} holiday-adjusted") if m else ""
         return (f"7-day YoY {pc(L['yoy7_adj'])} holiday-adjusted ({pc(L['yoy7'])} day-aligned; "
                 f"{ordinal_pct(L['pct_yoy7_adj'])} since {L['pct_start'][:4]}), 28-day {pc(L['yoy28_adj'])}, "
@@ -72,7 +78,7 @@ def one(spec, today):
     s = spec["fetch"]()
     k = spec["kind"]
     if k == "daily":
-        res = core.daily(s)
+        res = core.daily(s, **spec.get("params", {}))
     elif k == "weekly":
         res = core.weekly(s)
         if spec["id"] == "claims":
@@ -89,7 +95,40 @@ def summary_line(p):
     head = f"{p['id']} | {p['name']} ({p['country']}) | as of {p.get('as_of', 'n/a')} | max lag {p['max_lag']}d | "
     if p.get("error"):
         return head + f"UNAVAILABLE ({p['error']})"
-    return head + f"{p['state']} | {p['read']}"
+    return head + f"{p['state']} | {p['read']}" + (f" | touches: {p['touches']}" if p.get("touches") else "")
+
+
+def alerts(panels):
+    """Series at an extreme of their own history or turning. Facts for the Takeaways, not signals: none is tested.
+    Daily series: 28-day YoY at or beyond the 95th/5th percentile with the 91-day YoY on the same side (80th/20th),
+    or the 28-day YoY changed sign in the last 14 days and now sits at least 2% from zero. Weekly series: 4-week
+    YoY at or beyond the 90th/10th percentile. Level series (Indeed, WEI) only where the registry sets alert=True:
+    postings indexes trend for years, so their level percentile is not news."""
+    out = []
+    for p in panels:
+        if p.get("error") or p.get("state") != "current":
+            continue
+        L = p.get("latest") or {}
+        why = []
+        if p["kind"] == "daily":
+            v, pct, p91 = L.get("yoy28_adj"), L.get("pct_yoy28_adj"), L.get("pct_yoy91")
+            if pct is not None and p91 is not None and ((pct >= 95 and p91 >= 80) or (pct <= 5 and p91 <= 20)):
+                why.append(f"28-day YoY {pc(v)} at the {ordinal_pct(pct)} of its own history, 91-day {pc(L.get('yoy91'))} "
+                           f"({ordinal_pct(p91)})")
+            if L.get("flip28") and v is not None and abs(v) >= 0.02:
+                why.append(f"28-day YoY turned {L['flip28']} to {pc(v)} in the last {L['flip_days']} days")
+        elif p["kind"] == "weekly":
+            v, pct = L.get("yoy4"), L.get("pct_yoy4")
+            if pct is not None and (pct >= 90 or pct <= 10):
+                why.append(f"4-week YoY {pc(v)} at the {ordinal_pct(pct)} of its own history")
+        elif p.get("alert"):
+            pct = L.get("pct")
+            if pct is not None and (pct >= 90 or pct <= 10):
+                why.append(f"level {L.get('value')} at the {ordinal_pct(pct)} since {L.get('pct_start', '')[:4]}")
+        if why:
+            out.append(f"! {p['id']} | {p['name']} ({p['country']}) | as of {p['as_of']} | " + "; ".join(why)
+                       + (f" | touches: {p['touches']}" if p.get("touches") else ""))
+    return out
 
 
 def build(today=None):
@@ -98,6 +137,8 @@ def build(today=None):
     panels, errors = [], []
     for spec in SERIES:
         meta = {k: spec[k] for k in ("id", "name", "group", "country", "kind", "unit", "better", "max_lag", "source", "url", "why")}
+        meta["touches"] = spec.get("touches", "")
+        meta["alert"] = bool(spec.get("alert"))
         try:
             res = one(spec, today)
             panels.append(dict(meta, as_of=res["latest"]["date"], **res))
@@ -109,6 +150,12 @@ def build(today=None):
     lines = [f"ALT DATA {now:%Y-%m-%dT%H:%MZ} (built {today.isoformat()} SGT) | one line per series: id | name | as of | "
              "max lag | state at build | comparison read. Descriptive context, no tested edge; recompute STALE from "
              "'as of' + 'max lag' against your own date."]
+    al = alerts(panels)
+    doc["alerts"] = al
+    lines.append(f"ALERTS ({len(al)}): daily series with the 28-day YoY at the 95th/5th percentile of their own history "
+                 "(91-day on the same side) or turning sign; weekly series with the 4-week YoY at the 90th/10th. Check each against the theme and any card on "
+                 "the markets it touches (R93).")
+    lines += al or ["! none today"]
     lines += [summary_line(p) for p in panels]
     return doc, "\n".join(lines) + "\n"
 

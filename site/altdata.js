@@ -1,11 +1,12 @@
 /* Macro Desk — Alternative data tab (15 Dec 2026). Unorthodox high-frequency series (TSA checkpoint throughput,
-   EIA fuel demand, jobless claims, NY Fed WEI, Indeed postings). The GitHub job altdata/build.py publishes derived
+   EIA fuel demand, jobless claims, NY Fed WEI, Indeed postings; from 16 Dec ship-tracked trade volumes for 27
+   economies and seven chokepoints (IMF PortWatch), Hong Kong Mainland arrivals, US withheld taxes). The GitHub job altdata/build.py publishes derived
    comparisons to the alt-data branch (alt.json); this file only reads and draws them. Owner's rule: no raw level on
    its own, every number sits next to a comparison. New series are added in altdata/registry.py only: this file
    draws any panel by its kind (daily, weekly, level). app.js calls MacroDeskAlt.render(el, deps). */
 (() => {
   const URL_ = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/alt-data/alt.json';
-  let data = null; let dataAt = 0; let gen = 0; const open = new Set(['tsa']);
+  let data = null; let dataAt = 0; let gen = 0; const open = new Set(['tsa', 'pw_exp_wld']);
 
   const fin = (v) => v != null && Number.isFinite(Number(v));
   const pc = (v, nd = 1) => (fin(v) ? `${v > 0 ? '+' : ''}${(v * 100).toFixed(nd)}%` : '—');
@@ -82,9 +83,9 @@
     if (p.kind === 'daily') {
       chart = lines(p.hist, ['yoy7_adj', 'yoy28_adj', 'yoy91'], ['7-day YoY, holiday-adjusted', '28-day YoY, holiday-adjusted', '91-day YoY'], { zero: true, pct: true })
         + overlay(p.overlay);
-      const m = L.mtd;
-      chart = `<div class="small" style="margin:4px 0">Latest day ${esc(L.date)}: ${big(L.value)} people, ${pc(L.day_yoy)} vs ${esc(L.day_comp)} (same weekday).
-        ${m ? ` Month to date (${m.days} days from ${esc(m.start)}): ${m.diff > 0 ? '+' : ''}${m.diff.toLocaleString('en-US')} people (${pc(m.yoy)}) day-of-week aligned, ${m.diff_adj > 0 ? '+' : ''}${m.diff_adj.toLocaleString('en-US')} (${pc(m.yoy_adj)}) holiday-adjusted.` : ''}
+      const m = L.mtd; const u = esc((p.unit || '').split(' /')[0] || 'units');
+      chart = `<div class="small" style="margin:4px 0">Latest day ${esc(L.date)}: ${big(L.value)} ${u}, ${pc(L.day_yoy)} vs ${esc(L.day_comp)} (same weekday).
+        ${m ? ` Month to date (${m.days} days from ${esc(m.start)}): ${m.diff > 0 ? '+' : ''}${m.diff.toLocaleString('en-US')} ${u} (${pc(m.yoy)}) day-of-week aligned, ${m.diff_adj > 0 ? '+' : ''}${m.diff_adj.toLocaleString('en-US')} (${pc(m.yoy_adj)}) holiday-adjusted.` : ''}
         ${L.holiday ? ` Inside the ${esc(L.holiday)} window: each day is compared with the same day relative to last year's holiday.` : ''}
         7-day average ${big(L.avg7)}, 91-day ${big(L.avg91)}. Percentiles rank the YoY against every day since ${esc(L.pct_start)} (n=${L.pct_n}).</div>` + chart;
     } else if (p.kind === 'weekly') {
@@ -94,7 +95,7 @@
       chart = `<div class="small" style="margin:4px 0">${esc(L.date)}: ${fin(L.value) ? L.value.toFixed(2) : '—'} ${esc(p.unit)}; a year earlier (${esc(L.yoy_date || '—')}) ${fin(L.value) && fin(L.yoy_diff) ? (L.value - L.yoy_diff).toFixed(2) : '—'}; percentile since ${esc(L.pct_start)} (pandemic left out, n=${L.pct_n}).</div>`
         + lines(p.hist, ['v'], [esc(p.unit)], {});
     }
-    return `${chart}<p class="note">${esc(p.why)} <span class="muted">Source: <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.source)}</a>.</span></p>`;
+    return `${chart}<p class="note">${esc(p.why)}${p.touches ? ` <b>Touches:</b> ${esc(p.touches)}.` : ''} <span class="muted">Source: <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.source)}</a>.</span></p>`;
   }
 
   function render(el, deps) {
@@ -107,6 +108,7 @@
       const head = '<th>Series</th><th>As of</th><th title="main comparison: daily = 7-day YoY holiday-adjusted; weekly = 4-week average YoY; index = YoY; WEI = change vs a year ago">YoY (main)</th><th title="percentile of the main comparison against its own history">Pct</th><th title="daily: 28-day YoY holiday-adjusted; weekly: this week YoY; level: change over 91 days">Shorter / change</th><th title="daily: 91-day YoY; weekly: 13-week average YoY">Trend YoY</th><th>Pct</th><th>Context</th>';
       el.innerHTML = `
         <p class="note">Unorthodox high-frequency reads of the economy. Every number is a comparison, never a level on its own: daily series against the same weekday a year earlier, with a holiday-adjusted version (Thanksgiving, Christmas, Easter, July 4 and the Monday holidays move between years, so inside each holiday window a day is compared with the same day relative to last year's holiday); weekly series by 4- and 13-week averages against the same weeks a year earlier; indexes by YoY, percentile and distance from a base. Percentiles leave out comparisons that touch Mar 2020 to Mar 2022. Green = stronger activity, red = weaker; amber percentiles are at or beyond the 90th/10th. Tap a row for charts and how to read it. Descriptive only: none of these has been tested as a trading signal here.</p>
+        ${data.alerts && data.alerts.length ? `<div class="card" style="margin:8px 0;padding:8px 10px;border-left:3px solid var(--warn)"><b>Alerts today (${data.alerts.length})</b> <span class="muted small">daily series: 28-day YoY at the 95th/5th percentile of its own history with the 91-day on the same side, or turning sign; weekly: 4-week YoY at the 90th/10th. Facts for the Takeaways (R93), not tested signals.</span><ul class="small" style="margin:4px 0 0 16px;padding:0">${data.alerts.map((a) => { const f = a.replace(/^! /, '').split(' | '); return `<li><b>${esc(f[1] || '')}</b> (${esc((f[2] || '').replace('as of ', 'as of '))}): ${esc(f[3] || '')}${f[4] ? ` <span class="muted">${esc(f[4])}</span>` : ''}</li>`; }).join('')}</ul></div>` : ''}
         <div class="toolbar" style="margin-top:6px"><span class="muted small">${data.series.length} series · built ${esc(built)} SGT${data.errors && data.errors.length ? ` · <span class="pill missed">failed: ${esc(data.errors.join(', '))}</span>` : ''}</span> <button id="altRefresh" class="ghost small">Refresh</button></div>
         ${groups.map((g) => `<h3 style="margin:14px 0 4px">${esc(g)}</h3><div class="tablewrap"><table class="grid"><thead><tr>${head}</tr></thead><tbody>
           ${data.series.filter((p) => p.group === g).map((p) => {
