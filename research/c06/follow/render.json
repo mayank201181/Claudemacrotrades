@@ -1,0 +1,51 @@
+{
+  "ref": "e25eb94",
+  "primary": {
+    "before": {
+      "peerDates": 21,
+      "peerBuilds": 0,
+      "baseUsdReversed": 0,
+      "quoteUsdReversed": 0,
+      "quoteUsd": 4,
+      "cot": 28,
+      "reportLabel": 0,
+      "oldCalendarLabel": 28,
+      "nikkeiReportLabel": false
+    },
+    "after": {
+      "peerDates": 21,
+      "peerBuilds": 21,
+      "baseUsdReversed": 0,
+      "quoteUsdReversed": 4,
+      "quoteUsd": 4,
+      "cot": 28,
+      "reportLabel": 28,
+      "oldCalendarLabel": 0,
+      "nikkeiReportLabel": true
+    }
+  },
+  "second": {
+    "before": {
+      "peerDates": 21,
+      "peerBuilds": 0,
+      "baseUsdReversed": 0,
+      "quoteUsdReversed": 0,
+      "quoteUsd": 4,
+      "cot": 28,
+      "reportLabel": 0,
+      "oldCalendarLabel": 28,
+      "nikkeiReportLabel": false
+    },
+    "after": {
+      "peerDates": 21,
+      "peerBuilds": 21,
+      "baseUsdReversed": 0,
+      "quoteUsdReversed": 4,
+      "quoteUsd": 4,
+      "cot": 28,
+      "reportLabel": 28,
+      "oldCalendarLabel": 0,
+      "nikkeiReportLabel": true
+    }
+  }
+}

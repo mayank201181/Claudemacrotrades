@@ -1,5 +1,5 @@
 pr,branch,head,base,files,added,removed
-602,astra/c06-technicals-fixes,502506fa2929fc2485e5cafc67d2a77adca288ea,6ca027bde8cb4d2ed9a12dcd4545f297efb6fb85,10,486,66
+602,astra/c06-technicals-fixes,e25eb94cbba64906f7056a650b1ab560b7a753e1,6ca027bde8cb4d2ed9a12dcd4545f297efb6fb85,10,526,68
 600,astra/c06-seasonality-fixes,458b964b579d7b6f149a0d852c0c4589c86ddc3f,6ca027bde8cb4d2ed9a12dcd4545f297efb6fb85,6,430,80
 601,astra/c06-seasonality-digest,4e1b5be173f28900b6c27a0819d67ff5aa061380,6ca027bde8cb4d2ed9a12dcd4545f297efb6fb85,4,162,4
 607,astra/c06-analogs-fixes,8241fa39573ef9dea753e0335ab6415f90cc48b2,6ca027bde8cb4d2ed9a12dcd4545f297efb6fb85,8,230,20

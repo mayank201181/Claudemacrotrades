@@ -1,6 +1,6 @@
 group,tab,critical,high,medium,low,upgrade_high,upgrade_medium,upgrade_low
 G1,Technicals,0,4,3,1,2,1,0
-G1,Trend,0,3,4,0,0,0,0
+G1,Trend,0,3,6,0,0,0,0
 G2,Seasonality,0,2,10,0,3,1,0
 G3,Analogs,0,1,4,2,2,1,0
 G4,Countries,0,6,23,0,3,1,0

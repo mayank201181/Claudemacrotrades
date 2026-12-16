@@ -240,9 +240,10 @@ def document(rows, groups, tabs):
         "Positioning’s private history is unverified. A report-count rank and a calendar-window rank need separate labels.",
         "- [US equity flows](g4/tic.json) in the country subtotal exclude international and regional organisations. The Flows study uses Treasury’s broader Grand Total. A published country subtotal cannot serve as an identical substitute.\n- [Drivers and Trend](challenge/g1g6/fx_window.json) used different session starts in six of thirty tested FX comparisons. "
         "Five differences exceeded rounding. The start-date evidence is public. The missing private closes prevent full revaluation.",
-        "- Drivers and Countries agreed on all 18 policy inputs at the common cut. Four official decisions were newer. "
+        "- The two Countries views agreed on all 18 policy inputs. Drivers has two-year yield differentials and no policy-rate counterpart. Four official decisions were newer. "
         f"The later [roll-forward](g4/rollforward.csv) closes the Canada and India gaps under {link(599)}. "
         "The other two still require a matching effective series. A meeting date alone cannot replace a fixing.",
+        "- [Second snapshot](follow/README.md). Five public branches changed. All 1,101 checks were repeated. Eleven peer scores matched the earlier scan embedded in Trend and differed from a subsequent build on the same observation day. A 0.04 bp difference on the ECB two-year yield disappears at the precision used by Drivers.",
         "",
         "### Open work",
         "",

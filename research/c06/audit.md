@@ -1,6 +1,6 @@
 # C06 · Whole-dashboard audit
 
-**144 findings across 22 navigation tabs and four related views, 37 high and 0 critical.** The ten fix drafts address 138 findings through corrections or visible safeguards. [#599](https://github.com/mayank201181/Claudemacrotrades/pull/599) independently addressed 2 more. 4 remain outside a fix. The largest risks were cross-card contamination, mixed observation dates and threshold arithmetic. The separate [#601](https://github.com/mayank201181/Claudemacrotrades/pull/601) adds the only small upgrade. The other 37 are proposals.
+**146 findings across 22 navigation tabs and four related views, 37 high and 0 critical.** The ten fix drafts address 140 findings through corrections or visible safeguards. [#599](https://github.com/mayank201181/Claudemacrotrades/pull/599) independently addressed 2 more. 4 remain outside a fix. The largest risks were cross-card contamination, mixed observation dates and threshold arithmetic. The separate [#601](https://github.com/mayank201181/Claudemacrotrades/pull/601) adds the only small upgrade. The other 37 are proposals.
 
 **Review basis.** 16 December 2026, UTC. Code at [`6ca027b`](https://github.com/mayank201181/Claudemacrotrades/tree/6ca027bde8cb4d2ed9a12dcd4545f297efb6fb85). Countries also tested after [#599](https://github.com/mayank201181/Claudemacrotrades/pull/599) at `9a73870`. Alt data compatibility checked after [#611](https://github.com/mayank201181/Claudemacrotrades/pull/611) at `5acdcf8`. Verified brief SHA-256 `5d2eb24959c30ac902f27f79539d80f107818f1eb03522c2bb121836fe89b5b2`. Seed `20261216`. Public data only. Private History and the authenticated tabs were assessed from code, checked-in examples and controlled fixtures. A reproduced failure establishes the code path. It cannot establish how often private records took it.
 
@@ -12,7 +12,7 @@ An issue counts once in its owning group. C/H/M/L refer to issue severity. Upgra
 
 | Group | Scope | C | H | M | L | Upgrade H | M | L | Draft | Challenge |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
-| [G1](#group-1) | Technicals and Trend | 0 | 4 | 6 | 1 | 2 | 1 | 0 | [#602](https://github.com/mayank201181/Claudemacrotrades/pull/602) | [Checks](challenge/g1g6/README.md) |
+| [G1](#group-1) | Technicals and Trend | 0 | 4 | 8 | 1 | 2 | 1 | 0 | [#602](https://github.com/mayank201181/Claudemacrotrades/pull/602) | [Checks](challenge/g1g6/README.md) |
 | [G2](#group-2) | Seasonality | 0 | 2 | 10 | 0 | 3 | 1 | 0 | [#600](https://github.com/mayank201181/Claudemacrotrades/pull/600) | [Checks](challenge/g2g5/README.md) |
 | [G3](#group-3) | Analogs | 0 | 1 | 4 | 2 | 2 | 1 | 0 | [#607](https://github.com/mayank201181/Claudemacrotrades/pull/607) | [Checks](challenge/g3g7/README.md) |
 | [G4](#group-4) | Countries | 0 | 6 | 23 | 0 | 3 | 1 | 0 | [#609](https://github.com/mayank201181/Claudemacrotrades/pull/609) | [Checks](challenge/g4/README.md) |
@@ -22,14 +22,14 @@ An issue counts once in its owning group. C/H/M/L refer to issue severity. Upgra
 | [G8](#group-8) | Alt data and Asia flows | 0 | 2 | 10 | 2 | 3 | 1 | 0 | [#610](https://github.com/mayank201181/Claudemacrotrades/pull/610) | [Checks](challenge/g8/README.md) |
 | [G9](#group-9) | History, YTD, Health | 0 | 6 | 8 | 0 | 2 | 1 | 0 | [#606](https://github.com/mayank201181/Claudemacrotrades/pull/606) | [Checks](challenge/g9g10/README.md) |
 | [G10](#group-10) | Feeds and reviews | 0 | 4 | 8 | 0 | 4 | 1 | 0 | [#604](https://github.com/mayank201181/Claudemacrotrades/pull/604) | [Checks](challenge/g9g10/README.md) |
-| **All** | **Unique IDs** | 0 | 37 | 97 | 10 | 28 | 10 | 0 | [#601](https://github.com/mayank201181/Claudemacrotrades/pull/601) digest | |
+| **All** | **Unique IDs** | 0 | 37 | 99 | 10 | 28 | 10 | 0 | [#601](https://github.com/mayank201181/Claudemacrotrades/pull/601) digest | |
 
 **Per tab.** A shared issue appears on every affected tab below. Use the group table to count unique IDs. Laggards and Flows sit within Drivers, YTD within Trades, and Health across the navigation bar. The [tab counts](counts.csv) include all four.
 
 | Tab | C | H | M | L | Upgrade H | M | L |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Technicals | 0 | 4 | 3 | 1 | 2 | 1 | 0 |
-| Trend | 0 | 3 | 4 | 0 | 0 | 0 | 0 |
+| Trend | 0 | 3 | 6 | 0 | 0 | 0 | 0 |
 | Seasonality | 0 | 2 | 10 | 0 | 3 | 1 | 0 |
 | Analogs | 0 | 1 | 4 | 2 | 2 | 1 | 0 |
 | Countries | 0 | 6 | 23 | 0 | 3 | 1 | 0 |
@@ -96,7 +96,8 @@ The [register](consistency.csv) records 706 matches, 14 policy values matching d
 - All 125 eligible Technicals and Trend daily confluence joins agreed. All 185 CFTC long-minus-short checks and 28 Trend mappings agreed. Positioning’s private history is unverified. A report-count rank and a calendar-window rank need separate labels.
 - [US equity flows](g4/tic.json) in the country subtotal exclude international and regional organisations. The Flows study uses Treasury’s broader Grand Total. A published country subtotal cannot serve as an identical substitute.
 - [Drivers and Trend](challenge/g1g6/fx_window.json) used different session starts in six of thirty tested FX comparisons. Five differences exceeded rounding. The start-date evidence is public. The missing private closes prevent full revaluation.
-- Drivers and Countries agreed on all 18 policy inputs at the common cut. Four official decisions were newer. The later [roll-forward](g4/rollforward.csv) closes the Canada and India gaps under [#599](https://github.com/mayank201181/Claudemacrotrades/pull/599). The other two still require a matching effective series. A meeting date alone cannot replace a fixing.
+- The two Countries views agreed on all 18 policy inputs. Drivers has two-year yield differentials and no policy-rate counterpart. Four official decisions were newer. The later [roll-forward](g4/rollforward.csv) closes the Canada and India gaps under [#599](https://github.com/mayank201181/Claudemacrotrades/pull/599). The other two still require a matching effective series. A meeting date alone cannot replace a fixing.
+- [Second snapshot](follow/README.md). Five public branches changed. All 1,101 checks were repeated. Eleven peer scores matched the earlier scan embedded in Trend and differed from a subsequent build on the same observation day. A 0.04 bp difference on the ECB two-year yield disappears at the precision used by Drivers.
 
 ### Open work
 
@@ -117,6 +118,7 @@ The [register](consistency.csv) records 706 matches, 14 policy values matching d
 
 - **Bar construction.** A [five-market replay](g1/h4_main.json) reproduced all five published confluences at the 16 Dec 15:19 UTC cutoff. The old grid included 146 closed-weekend FX hours for EURUSD and 48 for USDJPY. It also shifted 16 historical bar labels across clock changes, including four in N225. Both FX short-trend ages and one spread differed from independent calculations. [After correction](g1/h4_fix.json) all 20 tested trend fields agreed. The final published bar ends alone would have missed this error.
 - **Clocks.** SET was marked current on four-hour bars even after the next local close was due. The provider still ended on 15 Dec. The [real-file check](g1/spot.json) removes it and dates all 98 remaining current digest rows. On the same unmodified inputs [the two views](g1/ui_main.json) put the wrong date on 122 weekly rows and left 97 four-hour rows undated. Trend omitted five alias joins. Refresh retained expired cells. [Fixed replay](g1/ui_fix.json) cleared these defects and reconciled all three change windows. [A move to flat](challenge/g1g6/screens.json) now reads Flat and an unchanged trend stays blank. Neutral flags no longer read as reversals. The selected universe excludes USDTRY and USDHKD, so its coverage differs from the full file.
+- **Joined comparisons.** A [later scan](follow/README.md) revised 11 of 21 peer scores at unchanged observation dates. All 21 match the earlier edition that Trend actually consumed. The draft dates that input separately, names the USD sign reversal and labels CFTC windows in weekly reports. The 156-report USD Nikkei sample covered 271 weeks.
 - **Legibility.** At 390 px five new Trend columns measured 17 px each. A single row reached 1,873 px despite no body overflow. The [revised layout](g1/mobile_fix.json) takes at most 242 px per row at 390 px. It also fits 320, 360 and 1,366 px. Legacy TM1 passed before the change.
 - **Checks that held.** [Reconstruction](g1/public.json) matched 2,272 tally checks and 3,266 clocks across 23 studies and 142 markets. Of those markets 125 were fresh, 16 late and one unavailable. All 125 comparable summary joins matched. The [official-source check](g1/sources.json) reproduced 37 Treasury statistics across four tenors. Japan MOF still had 15 Dec when queried, supporting the late flag. Flat and zero-base cases were reproduced synthetically. Public provider-text exposure was a synthetic failure path. No live leak was established.
 

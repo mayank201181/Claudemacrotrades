@@ -1,6 +1,6 @@
 # G1 and G6 independent challenge
 
-**All 33 entries survive with the qualifications below.** Three draft gaps were corrected in G6 at `f86847b`. The scan now ages while open, the VIX badge waits for its regular cut, and fallback bars require matching hourly metadata. G1 at `502506f` also distinguishes a primary tie from no change. Both were compared with `6ca027b`. No private histories or authenticated services were used.
+**All 35 entries survive with the qualifications below.** Three draft gaps were corrected in G6 at `f86847b`. The scan now ages while open, the VIX badge waits for its regular cut, and fallback bars require matching hourly metadata. G1 at `502506f` also distinguishes a primary tie from no change. Both were compared with `6ca027b`. No private histories or authenticated services were used.
 
 ## G1 · Technicals and Trend
 
@@ -22,6 +22,8 @@ The [C05 ledger](../../g1/carryover.csv) contains each earlier ID once with its 
 | G1-12 | Retain the calendar-year comparator as a proposal. C05 E2 covers model flip distances. Here the question is how much calendar time the intraday vote actually spans. Require a dated anniversary observation and a tolerance. |
 | G1-13 | Retain the family-dependence proposal. Omitting one family can reverse 14 of 118 fresh directional daily totals and 9 of 121 weekly totals. Including ties gives 26 and 36. This checks the entire eligible release before UI filters. C05 E3 tracks class breadth. |
 | G1-14 | Retain as a lineage proposal. Two retained cards do not establish a same-date historical revision. A row date or a build ID alone cannot reconstruct the historical candle mix. |
+| G1-15 | [Two scans](../../follow/peers.csv) agree on all dates and flags but differ on 11 peer scores. The earlier edition matches every Trend import. This is a timing disclosure. |
+| G1-16 | [All 28 Trend imports](../../follow/render.json) used the year label. CFTC corrections alone do not change the Trend detail. The sparse NKY sample spans 271 weeks. |
 
 ## G6 · Drivers, laggards and flows
 
@@ -62,4 +64,4 @@ python -B research/c06/challenge/g1g6/fx_window.py
 node research/c06/challenge/g1g6/screens.cjs ../g1 ../g6
 ```
 
-Compare with [main](edges_main.json), [fixes](edges_fix.json), [FX dates](fx_window.json) and [screens](screens.json). The G1 amendment passed 308 Python tests with 19 subtests, 15 Node tests and six overview rendering groups. The primary tie regression failed on the preceding draft at `c713d3f`. The G6 amendment passed the focused 50 Python and 21 Node tests, including the pinned public files and the 390 px Chromium checks. The preceding G6 draft passed 50 Python and 19 Node tests.
+Compare with [main](edges_main.json), [fixes](edges_fix.json), [FX dates](fx_window.json) and [screens](screens.json). The G1 amendment passed 308 Python tests with 19 subtests, 17 Node tests and six overview rendering groups. The primary tie regression failed on the preceding draft at `c713d3f`. The G6 amendment passed the focused 50 Python and 21 Node tests, including the pinned public files and the 390 px Chromium checks. The preceding G6 draft passed 50 Python and 19 Node tests.
