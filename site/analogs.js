@@ -355,10 +355,21 @@
       const sel=options(pages.map(z=>[z.id,z.title]),p.id);
       const isFixed=p.fixed || (v==='cases'&&state.archive);
       const symbol=v==='macro'?p.id.slice(('macro-'+state.panel+'-').length):'SPX';
-      const ageKey=assets.has(symbol)?symbol:null;
+      const ref=p.lines[0], input=symbol.startsWith('input-');
+      const field={'input-DXY':'DXY','input-Oil':'WTI','input-2s10s':'US2Y10Y'}[symbol];
+      const h15=['input-TIPS','input-CP'].includes(symbol);
+      // Older editions lack the input clock. The matching book is usable only
+      // when its final observation falls in the same month by the state date.
+      const last=field && assets.get(field)?.last;
+      const observed=ref.observation || (last && last<=ref.end && last.slice(0,7)===ref.end.slice(0,7) ? last : null);
+      const ageKey=field || (h15?'US10Y':symbol);
+      const close=input?observed:ref.end;
+      const age=!isFixed && close && assets.has(ageKey)?ageTag(ageKey,close):'';
+      const clock=field||h15 ? (observed?` · ${field||'H.15'} through ${e(day(observed))}`:' · daily input date unavailable') : '';
+      const older=v==='macro' && !input && ref.end.slice(0,7)<p.subtitle.slice(0,7);
       $('.ag-local').innerHTML=html+`<select aria-label="${label}" data-input="${key}">${sel}</select>
-        <div class="ag-ref">${isFixed?'Fixed comparison':'Reference'} · ${e(day(p.lines[0].end))} ${isFixed||!ageKey?'':ageTag(ageKey,p.lines[0].end)}</div>
-        <p>${e(p.subtitle)}</p>`;
+        <div class="ag-ref">${isFixed?'Fixed comparison':input?'State':'Reference'} · ${e(day(ref.end))}${clock} ${age}</div>
+        <p>${e(p.subtitle)}${older?' The reference ends a month before the state. Historical lines end their lead-in in the matched month.':''}${h15 && observed?' Lag uses the US Treasury close. H.15 publication can follow it.':''}</p>`;
       updateAges();
       return p;
     }
@@ -457,7 +468,7 @@
           <section class="ag-explore" aria-label="Overlay explorer">
             <div class="ag-choose"></div><div class="ag-stage"></div></section>
           <details class="ag-guide"><summary>Reading the comparisons</summary>
-            <p>Dates are local session labels. The edition stamp is Singapore time. The weekly file uses completed closes, including 17:00 New York for spot FX. Stale days are calendar days behind each expected close.</p>
+            <p>Dates are local session labels. The edition stamp is Singapore time. The weekly file uses completed closes, including 17:00 New York for spot FX. Stale days are calendar days behind each expected close. The exchange clock retains its regular cutoff on early-close days.</p>
             <p>Every eligible date can match. Each line meets its own reference at zero. Scaling uses the last 60 daily changes at each endpoint. The vol-scaled score measures the RMS gap. Shape uses one minus correlation. DTW permits local timing shifts of up to five sessions. Displayed paths keep their original timing.</p>
             <p>The turn is the latest high or low with a three-volatility-unit move on each side within ten sessions. For the basket, SPX sets the turn on common dates. Each of the six legs has equal weight.</p>
             <p>Up to five matches sit at least 60 observations apart in the matching market. Each needs 60 later closes before the reference window and volatility sample. Longer continuations and projected SPX paths can overlap. They stop before a data break or the reference period. “Require full” ranks only dates with enough history.</p>
@@ -517,18 +528,22 @@
   }
 
   function outcomes(p,e) {
-    const monthly=p.clock.startsWith('Months');
+    const monthly=p.clock.startsWith('Months'), levels=p.clock==='Months from period end';
     if (!p.joint && !monthly) return '';
     const heading=p.lines.slice(1).map((l,i)=>`<th class="ag-line${i+1}"><i></i>
-      ${e(short(l.end))}<br>${e(l.end.slice(0,4))}</th>`).join('');
+      ${levels?e(l.label)+'<br>':''}${e(short(l.end))}<br>${e(l.end.slice(0,4))}</th>`).join('');
     if (monthly) {
-      const macro=p.id.startsWith('macro-'), levels=p.clock==='Months from period end';
+      const macro=p.id.startsWith('macro-');
       const steps=(macro?[1,3,6]:[12,24,36,48]).filter(x=>p.lines.some(l=>l.x.includes(x)));
       const rows=steps.map(x=>`<tr><th>+${x}m</th>${p.lines.slice(1).map(l=>{
         const v=l.y[l.x.indexOf(x)];
-        return '<td>'+(!finite(v)?'—':levels?v.toFixed(2):signed(v,''))+'</td>';
+        if (!finite(v)) return '<td>—</td>';
+        if (!levels) return '<td>'+signed(v,'')+'</td>';
+        const diff=signed(v-l.y[l.zero],p.unit==='%'?' pp':' pts');
+        return `<td>${v.toFixed(2)}<small>${diff}</small></td>`;
       }).join('')}</tr>`).join('');
       return `<details class="ag-joint" data-type="${macro?'macro':'capex'}"><summary>${levels?'Reported levels':'Changes from match'} · ${e(p.unit)}</summary>
+        ${levels?'<p>Change from each issuer’s matched period appears below its reported value.</p>':''}
         <div><table><thead><tr><th>Match</th>${heading}</tr></thead><tbody>${rows}</tbody></table></div></details>`;
     }
     const body=p.joint.map(({name,unit,moves})=>{
@@ -559,13 +574,13 @@
     const leadLabel = p.daily && !p.lines[0].note?'Reference':p.lines[0].label;
     const rows=lines.map((l,i)=>{
       const caption=`${day(l.start)} – ${day(l.end)}`;
-      const distance=finite(l.distance)?` · ${p.method==='shape'?(joint?'mean ρ ':'ρ ')+(1-l.distance).toFixed(3):'gap '+l.distance.toFixed(2)}`:'';
+      const distance=finite(l.distance)?` · ${p.method==='shape'?(joint||p.joint?'mean ρ ':'ρ ')+(1-l.distance).toFixed(3):'gap '+l.distance.toFixed(2)}`:'';
       const detail=`${i?'Through '+day(l.through)+distance:leadLabel}`;
       const move=p.daily?(i?nativeValue(l.move):'—'):'';
       return `<button class="ag-entry ag-line${i}" data-line="${i}" aria-pressed="true" aria-label="Toggle ${e(l.label)} ${e(caption)}">
         <i></i><span><strong>${e(caption)}</strong>
         <small>${i&&!p.daily?e(l.label)+' · ':''}${e(detail)}</small>
-        ${l.note?`<small>${e(l.note)}</small>`:''}</span>
+        ${l.note?`<small>${e(l.note.replace(/(stale by \d+ days?) vs last completed close/,'$1 at build'))}</small>`:''}</span>
         <b>${e(move)}</b></button>`;
     }).join('');
     const title=p.daily?`${e(p.title)} · ${p.w} sessions`:e(p.title.replace(/ · \d{4}-\d\d-\d\d$/,''));
@@ -621,7 +636,9 @@
         if (!finite(y)) return;
         dots+=`<circle class="ag-line${i}" cx="${px}" cy="${yScale(y)}" r="3.4"/>`;
         const stamp=l.dates?.[point] ?? (x===0?l.end:point===0?l.start:point===l.x.length-1?l.through:null);
-        const value=p.clock==='Months from period end'?y.toFixed(2)+suffix:signed(y,suffix);
+        const value=p.clock==='Months from period end'
+          ? y.toFixed(2)+suffix+' · '+signed(y-l.y[l.zero],p.unit==='%'?' pp':' pts')
+          : signed(y,suffix);
         content+=`<div class="ag-line${i}"><i></i>${e(stamp!=null?day(stamp):l.label)}<b>${value}</b></div>`;
       });
       if (band && finite(band.mid[x])) {
