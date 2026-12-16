@@ -353,6 +353,12 @@
   // ---------- chrome ----------
   const canOpenAnalogs = () => ANALOGS ? analogApproved : (!SHARE || ALL) && !!state.index;
   function syncChrome() {
+    // Intraday top lists (Pre-London 13:00, Pre-New York 19:00 SGT; 16 Dec 2026): a Themes-only button for the owner and
+    // the whole-dashboard link (?view=all reads every feed by design, 030). The Themes-only links cannot read family
+    // 'intraday' (044 serves only grok and takeaways), so the button stays hidden there.
+    if (state.model === 'intraday' && (state.tab !== 'themes' || (SHARE && !ALL))) state.model = 'fable';
+    const ib = document.querySelector('#modelSeg button[data-model="intraday"]');
+    if (ib) ib.hidden = (!!SHARE && !ALL) || state.tab !== 'themes';
     document.querySelectorAll('#mainTabs button').forEach((b) => {
       if (b.dataset.tab === 'history') b.hidden = !!SHARE || !state.index;
       if (b.dataset.tab === 'analogs') b.hidden = !canOpenAnalogs();
@@ -475,15 +481,18 @@
     substack: { name: 'Newsletters (from the Email Digest)', open: /market/i },
     // Not a tab: the Gemini Takeaways editions, shown on Themes and Questions when the Gemini button is on.
     takeaways: { name: 'Gemini Macro Takeaways', open: /top line|trade book|positions/i },
+    // Not a tab either: the intraday top lists, shown on Themes when the Pre-London / Pre-NY button is on. All sections open.
+    intraday: { name: 'Pre-London / Pre-New York', open: /[\s\S]?/ },
   };
   // The feed a tab shows: its own, or the Gemini editions on Themes and Questions (the Gemini book is on Trades).
   function feedTab() {
-    if (FEEDS[state.tab] && state.tab !== 'takeaways') return state.tab;
+    if (FEEDS[state.tab] && state.tab !== 'takeaways' && state.tab !== 'intraday') return state.tab;
+    if (state.model === 'intraday' && state.tab === 'themes') return 'intraday';
     if (state.model === 'gemini' && (state.tab === 'themes' || state.tab === 'questions')) return 'takeaways';
     return null;
   }
   const SOURCE_NAME = { fable: 'Fable 5.2', opus: 'Opus 5.5', chatgpt: 'ChatGPT', gemini: 'Gemini', claude: 'Claude', crowding: 'Crowding check', grokbot: 'Grok Bot',
-    carbon: 'Carbon', neon: 'Neon', pipeline_neon: 'Pipeline Neon' };
+    carbon: 'Carbon', neon: 'Neon', pipeline_neon: 'Pipeline Neon', prelondon: 'Pre-London 13:00', preny: 'Pre-New York 19:00' };
   const feedState = {};
 
   async function renderFeed(family, force = false) {
@@ -531,7 +540,7 @@
     }
     const rows = fs.rows[key] || [];
     const sources = [...new Set(rows.map((r) => r.source))];
-    const pref = [fs.source, state.model, 'carbon', 'opus', 'fable', 'chatgpt', 'grokbot', 'gemini', 'claude'];
+    const pref = [fs.source, state.model, 'preny', 'prelondon', 'carbon', 'opus', 'fable', 'chatgpt', 'grokbot', 'gemini', 'claude'];
     const src = pref.find((s) => s && sources.includes(s)) || sources[0];
     fs.source = src;
     $('#sourceSeg').innerHTML = sources.length > 1 ? sources.map((s) => `<button data-src="${s}" class="${s === src ? 'active' : ''}">${esc(SOURCE_NAME[s] || s)}</button>`).join('') : '';
