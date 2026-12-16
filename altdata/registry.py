@@ -89,6 +89,24 @@ NAMES = {"CHN": "China", "JPN": "Japan", "KOR": "Korea", "TWN": "Taiwan", "SGP":
          "AUS": "Australia", "NZL": "New Zealand", "DEU": "Germany", "NLD": "Netherlands", "GBR": "UK", "FRA": "France",
          "ITA": "Italy", "USA": "US", "CAN": "Canada", "BRA": "Brazil", "MEX": "Mexico", "ZAF": "South Africa",
          "NOR": "Norway", "CHL": "Chile", "WLD": "World"}
+from .sources import kcs_flash  # noqa: E402
+
+# Same release window next month (at most 31 days), then the 11th or 21st with holiday delays.
+# A posting lag of up to seven days occurs in the public archive.
+for _end in (10, 20):
+    for _flow in ("export", "import"):
+        SERIES.append(dict(
+            id=f"kr_{_flow[:3]}{_end}", name=f"Korea {_flow}s, first {_end} days",
+            country="KOR", group="Korea", kind="level", unit="US$ million", better="up", max_lag=36,
+            fetch=lambda day=_end, flow=_flow: kcs_flash.fetch(day, flow),
+            source="Korea Customs Service, provisional trade (KOGL Type 1)", url=kcs_flash.BOARD,
+            touches="KRW, KOSPI, KTB 2y",
+            why=f"Customs {_flow}s for days 1–{_end} of the month. Compare the same cut last year. "
+                "Working days, Lunar New Year, chip and energy prices distort nominal totals. "
+                "First 20 days include days 1–10. USD millions, rounded to the nearest 100m "
+                "where KCS publishes only a headline. Level alerts off."))
+
+
 ASIA_LNY = {"CHN", "KOR", "TWN", "SGP", "HKG", "VNM", "MYS", "IDN"}
 GROUP = {**{k: "Trade volumes: Asia (ship-tracked)" for k in ("CHN", "JPN", "KOR", "TWN", "SGP", "HKG", "IND", "IDN",
                                                                "MYS", "THA", "VNM", "PHL", "AUS", "NZL")},
