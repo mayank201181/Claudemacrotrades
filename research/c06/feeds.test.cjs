@@ -232,3 +232,31 @@ test('no flat band is silently imposed on the independent books', async t => {
   assert.match($('#tradesBody').textContent, /Pipeline Neon/);
   assert.doesNotMatch($('#tradesBody').textContent, /official exits use daily closes/);
 });
+
+const { extractQuestions } = require('../../supabase/functions/_shared/questions.ts');
+
+test('HTML entity variants preserve question direction, evidence and the explicit deadline', () => {
+  const deadline = isoDay(25);
+  const tag = '<span style="background-color:#fff0a0">[1] Q98 NET ↑ Example? · resolves ' + deadline +
+    ' · Implied: unknown · ↑↑ item (policy · official) · ↓ item (data · print) · Priced: sample</span>';
+  for (const html of [tag, tag.replaceAll('↑', '&#8593;').replaceAll('↓', '&#x2193;'),
+    tag.replaceAll(' · ', '&nbsp;&middot;&nbsp;').replaceAll('↑', '&uarr;').replaceAll('↓', '&darr;')]) {
+    const { moves } = extractQuestions(html, isoDay(0));
+    assert.equal(moves.length, 1);
+    const [m] = moves;
+    assert.equal(m.net_val, 1);
+    assert.deepEqual(m.evidence.map(e => e.val), [2, -1]);
+    assert.equal(m.implied, 'unknown');
+    assert.equal(m.priced, 'sample');
+    assert.equal(m.resolves, deadline);
+  }
+});
+
+test('the subject edition date wins over a later ISO reference and UTC delivery date', () => {
+  const subject = 'Grok Bot — GROK FULL CONSOLIDATED — ' + dayLabel(day) + ' | prior ' + isoDay(-1);
+  const fixture = message(subject, '<h2>Coverage</h2><p>test</p>');
+  assert.notEqual(fixture.date.slice(0, 10), isoDay(0));
+  assert.equal(parseFeed(fixture).d, isoDay(0));
+  const digest = parseDigest(message('MACRO TAKEAWAYS [Opus] ' + isoDay(0) + ' | prior ' + dayLabel(isoDay(-1)), ''));
+  assert.equal(digest.d, isoDay(0));
+});

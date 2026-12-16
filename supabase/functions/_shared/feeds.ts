@@ -2,7 +2,7 @@
 // Each email is kept as its own sections (sanitised HTML), so format changes in the
 // digests never break the page. The Substack tab is the newsletter part of the Email
 // Digest only: personal, admin, trash and spam sections are dropped here, before storage.
-import { sanitize, stripTags, decodeEntities, scrubPersonal, privacy } from './parse.ts';
+import { sanitize, stripTags, decodeEntities, digestDate, scrubPersonal, privacy } from './parse.ts';
 import { cleanText } from './gemini.ts';
 
 export type Family = 'youtube' | 'podcast' | 'grok' | 'substack' | 'takeaways' | 'intraday';
@@ -42,13 +42,8 @@ export function feedSource(subject: string): string {
   return 'claude'; // untagged Claude copies from before the 24 Sep A/B split
 }
 
-const MON: Record<string, string> = { jan: '01', feb: '02', mar: '03', apr: '04', may: '05', jun: '06', jul: '07', aug: '08', sep: '09', oct: '10', nov: '11', dec: '12' };
-
 export function feedDate(subject: string): string | null {
-  const iso = subject.match(/(\d{4})-(\d{2})-(\d{2})/);
-  if (iso) return `${iso[1]}-${iso[2]}-${iso[3]}`;
-  const m = subject.match(/(\d{1,2})\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+(\d{4})/i);
-  return m ? `${m[3]}-${MON[m[2].toLowerCase().slice(0, 3)]}-${m[1].padStart(2, '0')}` : null;
+  return digestDate(subject);
 }
 
 // Newsletter sections of the Email Digest; everything else (action items, family, trash, spam, noise) is personal.
