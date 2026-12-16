@@ -1,0 +1,66 @@
+"""Parsers and statistics of the Asia flows tab (asiaflows/). Offline: fixtures are trimmed copies of the
+publishers' own layouts as read on 16 Dec 2026."""
+import datetime as dt
+
+from asiaflows import build as B
+from asiaflows import sources as S
+
+
+def test_num():
+    assert S.num("1,234.5") == 1234.5
+    assert S.num("(110.97)") == -110.97
+    assert S.num("+16,974") == 16974
+    assert S.num("-") is None
+
+
+def test_twse_foreign_includes_dealers():
+    j = {"stat": "OK", "data": [
+        ["Securities Investment Trust Companies", "1", "2", "-1,000"],
+        ["Foreign Investors include Mainland Area Investors(Foreign Dealers excluded)", "9", "8", "55,664,051"],
+        ["Foreign Dealers", "0", "0", "100"], ["Total", "0", "0", "0"]]}
+    v = S.parse_twse(j)
+    assert v["foreign"] == 55664151 and v["trusts"] == -1000
+    assert S.parse_twse({"stat": "很抱歉，沒有符合條件的資料!"}) is None
+
+
+NSDL = """<td>01-Dec-2026</td><td>Equity</td><td>Stock Exchange</td><td>79313.60</td><td>69439.69</td><td>9873.91</td>
+<td>1066.64</td><td>Rs.92.5699</td><td>Primary market &amp; others</td><td>283.46</td><td>11.28</td><td>272.18</td><td>29.40</td>
+<td>Sub-total</td><td>79597.06</td><td>69450.97</td><td>10146.09</td><td>1096.04</td>
+<td>Debt-General Limit</td><td>Sub-total</td><td>78.06</td><td>230.85</td><td>(152.79)</td><td>(16.51)</td>
+<td>Debt-FAR</td><td>Sub-total</td><td>541.22</td><td>5427.29</td><td>(4886.07)</td><td>(527.82)</td>
+<td>Hybrid</td><td>Sub-total</td><td>27.46</td><td>142.56</td><td>(115.10)</td><td>(12.43)</td>
+<td>Total</td><td>80417.36</td><td>75362.71</td><td>5054.65</td><td>546.03</td>
+<td>Total for December</td><td>Equity</td><td>Sub-total</td><td>1</td><td>1</td><td>999999</td><td>99999</td>
+<td>Total</td><td>1</td><td>1</td><td>1</td><td>99999</td>
+<td>01-Dec-2026</td><td>Index Futures</td><td>9025.00</td>"""
+
+
+def test_nsdl_parse_skips_month_total():
+    r = S.parse_nsdl(NSDL)
+    assert list(r) == ["2026-12-01"]
+    v = r["2026-12-01"]
+    assert v["equity"] == 1096.04 and round(v["debt"], 2) == -544.33 and v["total"] == 546.03
+
+
+MOF = ("period,a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,t,u,v\n"
+       '2025．12．28〜1．3,"1,000 ",900 ,100 ,0,0,-50 ,0,0,0,0,0,0,0,"-2,608 ",0,0,"19,403 ",0,0,0,0,0\n'
+       '2026．11．29〜12．5,"44,776 ","37,950 ","6,826 ","105,171 ","113,067 ","-7,896 ",0,0,0,0,0,0,0,"-2,608 ",0,0,"19,403 ",0,0,0,0,0\n')
+
+
+def test_mof_parse_and_year_cross():
+    r = S.parse_mof(MOF)
+    assert sorted(r) == ["2026-01-03", "2026-12-05"]
+    assert r["2026-12-05"] == dict(res_equity=6826, res_bonds=-7896, nonres_equity=-2608, nonres_bonds=19403)
+
+
+def test_usd_conversion_and_stats():
+    fx = {"KRW": {"2026-01-01": 1400.0}, "TWD": {"2026-01-01": 32.0}}
+    raw = {"kospi": {f"2026-01-{d:02d}": {"foreign": 100.0} for d in range(2, 31)},
+           "twse": {"2026-01-02": {"foreign": 3.2e9}}}
+    spec = next(s for s in B.SERIES if s["id"] == "kr_foreign_kospi")
+    rows = B.to_usd(spec, raw, fx)
+    assert rows[0][1] == round(100 * 100 / 1400, 2)            # 100 x 100m KRW at 1400 = USD 7.14m
+    tw = B.to_usd(next(s for s in B.SERIES if s["id"] == "tw_foreign"), raw, fx)
+    assert tw == [("2026-01-02", 100.0)]                         # TWD 3.2bn at 32 = USD 100m
+    st = B.stats(spec, rows, fx, dt.date(2026, 1, 31))
+    assert st["streak"] == len(rows) and st["sum_mid"] == round(20 * rows[0][1], 2)

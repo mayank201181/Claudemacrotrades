@@ -1,0 +1,52 @@
+name: Asia flows
+# Builds the Asia flows tab (asiaflows/build.py): foreign, retail and institutional flows in Korea (KRX via Naver),
+# foreign flows on the TWSE, FPI flows into India (NSDL) and MOF weekly portfolio flows for Japan, in USD mn against
+# their own history. Publishes to the asiaflows-data branch, which site/asiaflows.js reads. The published state file
+# (asiaflows_state.json) is the carry: each run refreshes the last days and backfills older ones in capped batches
+# (TWSE's firewall allows only a slow request rate). Korea and Taiwan print after their 15:30 local close, NSDL the next morning
+# IST, MOF on Thursday 08:50 JST. 22:20 UTC = 06:20 SGT, 10:20 UTC = 18:20 SGT.
+on:
+  schedule:
+    - cron: '20 22 * * *'
+    - cron: '50 1 * * *'
+    - cron: '20 10 * * *'
+    - cron: '20 14 * * *'
+  push:
+    branches: [main]
+    paths: ['asiaflows/**', '.github/workflows/asiaflows.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: asiaflows-data
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PYTHONUNBUFFERED: 1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install requests==2.32.3 pytest==8.3.4
+      - name: Parser tests
+        run: python -m pytest -q tests/test_asiaflows.py
+      - name: Build asiaflows.json and asiaflows_summary.txt
+        run: python -m asiaflows.build --out out
+      - name: Publish to asiaflows-data
+        env:
+          PUBLISH_TOKEN: ${{ github.token }}
+        run: |
+          cd out
+          # Data-only branch: turn Vercel deployments off for it (root directory is site/).
+          mkdir -p site && echo '{"git":{"deploymentEnabled":false}}' > site/vercel.json
+          git init -q -b asiaflows-data
+          git add asiaflows.json asiaflows_state.json asiaflows_summary.txt site/vercel.json
+          git -c user.name='asiaflows-data bot' -c user.email='actions@users.noreply.github.com' commit -q -m "Asia flows $(date -u +%FT%TZ)"
+          git push -q --force "https://x-access-token:${PUBLISH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/asiaflows-data

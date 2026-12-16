@@ -1,0 +1,207 @@
+"""Fetchers for the Asia flows tab. Every source here answers from outside its home country (checked 16 Dec 2026
+from a cloud machine); SEIBro (Korea residents' overseas buying) does not: since about Nov 2026 it serves a
+"SERVICE NOTICE: Access Restrictions for Overseas IP Addresses" page to every non-Korean IP, so it is not used.
+
+Each fetcher returns plain dicts keyed by ISO date. Units are the publisher's own; build.py converts to USD mn.
+"""
+import csv
+import datetime as dt
+import io
+import re
+import time
+
+import requests
+
+UA = {"User-Agent": "Mozilla/5.0 (Macintosh; MacroDesk-asiaflows/1.0)"}
+
+
+def get(url, *, timeout=60, tries=3, session=None, **kw):
+    err = None
+    s = session or requests
+    for k in range(tries):
+        try:
+            r = s.get(url, headers=UA, timeout=timeout, **kw)
+            r.raise_for_status()
+            return r
+        except Exception as e:  # noqa: BLE001
+            err = e
+            time.sleep(3 * (k + 1))
+    raise err
+
+
+def num(x):
+    """Publisher number text -> float: commas, '+', parentheses for negatives, blanks."""
+    x = str(x).strip().replace(",", "").replace("+", "")
+    if not x or x in ("-", "--"):
+        return None
+    neg = x.startswith("(") and x.endswith(")")
+    x = x.strip("()")
+    try:
+        v = float(x)
+    except ValueError:
+        return None
+    return -v if neg else v
+
+
+# ---------------------------------------------------------------- Korea: Naver investor trend (KRX data)
+def naver_day(market, day):
+    """KOSPI or KOSDAQ net buying by investor on one day, in 100m KRW (억원). None on a non-trading day
+    (Naver answers all zeros)."""
+    r = get(f"https://m.stock.naver.com/api/index/{market}/trend?bizdate={day:%Y%m%d}", timeout=30)
+    j = r.json()
+    v = dict(personal=num(j.get("personalValue")), foreign=num(j.get("foreignValue")),
+             institutional=num(j.get("institutionalValue")))
+    if all(not x for x in v.values()):
+        return None
+    return v
+
+
+# ---------------------------------------------------------------- Taiwan: TWSE BFI82U
+TWSE_FOREIGN = "Foreign Investors include Mainland Area Investors"
+
+
+def parse_twse(j):
+    if j.get("stat") != "OK":
+        return None
+    out = {}
+    for row in j.get("data", []):
+        name = row[0]
+        if name.startswith(TWSE_FOREIGN):
+            out["foreign"] = num(row[3])
+        elif name == "Foreign Dealers":
+            out["foreign_dealers"] = num(row[3])
+        elif name.startswith("Securities Investment Trust"):
+            out["trusts"] = num(row[3])
+    if out.get("foreign") is None:
+        return None
+    out["foreign"] += out.get("foreign_dealers") or 0.0
+    return out
+
+
+def twse_day(day):
+    """Net buying by foreign investors (incl. foreign dealers) on the TWSE, in TWD. None on holidays.
+    TWSE's firewall answers weekend dates with a security page, so callers ask for weekdays only."""
+    r = get(f"https://www.twse.com.tw/rwd/en/fund/BFI82U?type=day&dayDate={day:%Y%m%d}&response=json", timeout=30)
+    if not r.text.lstrip().startswith("{"):
+        raise RuntimeError("TWSE security page")
+    return parse_twse(r.json())
+
+
+# ---------------------------------------------------------------- India: NSDL daily FPI trends
+NSDL = "https://www.fpi.nsdl.co.in/web/Reports/"
+DATE_RE = re.compile(r"^\d{2}-[A-Z][a-z]{2}-\d{4}$")
+
+
+def _tokens(html):
+    t = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", html, flags=re.S | re.I)
+    t = re.sub(r"<[^>]+>", "|", t).replace("&nbsp;", " ")
+    return [x.strip() for x in t.split("|") if x.strip()]
+
+
+def parse_nsdl(html):
+    """Daily FPI net investment (USD mn as NSDL converts it, and INR crore) per reporting date: equity, debt
+    (every Debt* category: General limit, VRR, FAR), and total. NSDL reports T-1 trades on date T."""
+    tok = _tokens(html)
+    out, cur, cat = {}, None, None
+    i = 0
+    while i < len(tok):
+        x = tok[i]
+        if x.startswith("Daily Trends in FPI Derivative"):
+            break
+        if x.lower().startswith("total for"):          # archive month summary: not a reporting date
+            cur, cat = None, None
+            i += 1
+            continue
+        if DATE_RE.match(x) and i + 1 < len(tok) and tok[i + 1] in ("Equity", "Debt", "Debt-General Limit"):
+            cur = dt.datetime.strptime(x, "%d-%b-%Y").date().isoformat()
+            out[cur] = dict(equity=0.0, debt=0.0, total=None, equity_inr=0.0, debt_inr=0.0)
+            cat = None
+        elif cur and (x in ("Equity", "Hybrid", "Mutual Funds", "AIFs") or x.startswith("Debt")):
+            cat = x
+        elif cur and x in ("Sub-total", "Total"):
+            nums = [num(v) for v in tok[i + 1:i + 5]]
+            if len(nums) == 4 and all(v is not None for v in nums):
+                if x == "Total":
+                    out[cur]["total"] = nums[3]
+                    cat = None
+                elif cat == "Equity":
+                    out[cur]["equity"] += nums[3]
+                    out[cur]["equity_inr"] += nums[2]
+                elif cat and cat.startswith("Debt"):
+                    out[cur]["debt"] += nums[3]
+                    out[cur]["debt_inr"] += nums[2]
+                i += 4
+        i += 1
+    return {d: v for d, v in out.items() if v["total"] is not None}
+
+
+def nsdl_latest():
+    return parse_nsdl(get(NSDL + "Latest.aspx", timeout=60, tries=4).text)
+
+
+def nsdl_month(day):
+    """NSDL archive: every reporting date of day's month up to day (one postback per month)."""
+    s = requests.Session()
+    u = NSDL + "Archive.aspx"
+    h = get(u, session=s, timeout=60, tries=4).text
+    form = dict(re.findall(r'name="(__[A-Z]+)" id="__[A-Z]+" value="([^"]*)"', h))
+    d = day.strftime("%d-%b-%Y")
+    form.update(__EVENTTARGET="btnSubmit1", __EVENTARGUMENT="", hdnDate=d, txtDate=d)
+    err = None
+    for k in range(3):
+        try:
+            r = s.post(u, data=form, headers=UA, timeout=90)
+            r.raise_for_status()
+            return parse_nsdl(r.text)
+        except Exception as e:  # noqa: BLE001
+            err = e
+            time.sleep(4 * (k + 1))
+    raise err
+
+
+# ---------------------------------------------------------------- Japan: MOF weekly securities transactions
+MOF = "https://www.mof.go.jp/policy/international_policy/reference/itn_transactions_in_securities/week.csv"
+PERIOD_RE = re.compile(r"(\d{4})\s*[．.]\s*(\d{1,2})\s*[．.]\s*(\d{1,2})\s*[〜～~]\s*(\d{1,2})\s*[．.]\s*(\d{1,2})")
+
+
+def parse_mof(text):
+    """Weekly net purchases in 100m JPY, keyed by the week's last day (Saturday). Columns: residents' purchases of
+    foreign equity (3) and long-term debt (6); non-residents' purchases of Japanese equity (14) and long-term debt
+    (17). Positive = net acquisition."""
+    out = {}
+    for row in csv.reader(io.StringIO(text)):
+        if not row:
+            continue
+        m = PERIOD_RE.search(row[0])
+        if not m or len(row) < 18:
+            continue
+        y, m1, _d1, m2, d2 = map(int, m.groups())
+        end = dt.date(y + (1 if m2 < m1 else 0), m2, d2)
+        vals = dict(res_equity=num(row[3]), res_bonds=num(row[6]), nonres_equity=num(row[14]),
+                    nonres_bonds=num(row[17]))
+        if any(v is None for v in vals.values()):
+            continue
+        out[end.isoformat()] = vals
+    return out
+
+
+def mof_weekly():
+    raw = get(MOF, timeout=60).content
+    return parse_mof(raw.decode("cp932", errors="replace"))
+
+
+# ---------------------------------------------------------------- FX: Yahoo daily closes (USD per unit of local)
+def yahoo_fx(sym):
+    """Daily closes of a Yahoo FX symbol (e.g. KRW=X = KRW per USD), full history (the MOF weekly series runs from
+    2005), keyed by ISO date."""
+    r = get(f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?period1=1104537600&period2={int(time.time())}&interval=1d", timeout=60)
+    res = r.json()["chart"]["result"][0]
+    ts = res.get("timestamp") or []
+    cl = res["indicators"]["quote"][0].get("close") or []
+    out = {}
+    for t, c in zip(ts, cl):
+        if c:
+            out[dt.datetime.fromtimestamp(t, dt.timezone.utc).date().isoformat()] = float(c)
+    if not out:
+        raise RuntimeError(f"no Yahoo closes for {sym}")
+    return out
