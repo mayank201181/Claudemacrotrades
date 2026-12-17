@@ -485,3 +485,51 @@ test('G10-17 structured headings only, no message content, no misreading claim',
   assert.match(shown, /2\/3 missing headings · gap -1 to 3 · 2 unknown/);
   assert.doesNotMatch(shown, /private-body/);
 });
+
+test('G10-17 tagged card subsets require an unambiguous model, date, identifier and rationale', t => {
+  const { ruleSample, ruleTest } = desk(t, 'review');
+  const card = closed('P1', -4, -1, { rr: 2, p: 50, model: 'fable', meta: {crowd: 'with'} });
+  const other = { ...card, model: 'opus', result_r: 4 };
+  const tag = { covered_by: card.pid, d: card.opened, model: 'fable', verdict: 'carded', reason: 'cal-negative · crowd with (CFTC, no haircut, R68)' };
+  for (const id of ['R52', 'R68']) {
+    const r = rule(id);
+    assert.ok(ruleTest(r));
+    const sample = tested => ruleSample(r, [{trades: [card], tested}, {trades: [other], tested}], [day(-5),day(-1)], false);
+    const x = sample([tag]);
+    assert.ok(x.incomplete);
+    assert.match(x.text, /1\/2 tagged and usable/);
+    assert.match(x.text, id === 'R52' ? /-1\.00R per card · gap -0.70R/ : /-1.50R per card · gap -1.00R/);
+    assert.equal(sample([tag,tag]).n,0);
+    assert.equal(sample([{...tag,d: day(-3)}]).n,0);
+    assert.equal(sample([{...tag,reason: 'not cal-negative · crowd with (CFTC and other sources)'}]).n,0);
+  }
+});
+test('G10-17 parsed continuity compares the same days and shields unrelated digest content', async t => {
+  const { state, src, render, $, ruleTest } = desk(t, 'review');
+  for (const id of ['R33','R38','R92']) assert.equal(ruleTest(rule(id)).content,'sections');
+  const rules = [rule('R33', {scope: 'fable'}), rule('R46', {scope: 'fable'})];
+  const days = Array.from({length: 18},(_,i) => day(-18 + i));
+  state.index.digests = days.map(d => ({d,model:'fable'}));
+  src.dash_review = () => ({rules});
+  src.dash_digest = ({p_model, p_d}) => ({
+    d: p_d, model: p_model, sent_at: p_d + 'T00:12:00Z',
+    sections: [{key:'other',html:'<span>[8] Q12 NET ↑</span> private-body'}],
+    themes: p_d === day(-3) ? [] : [{html: 'private-theme'}],
+    sixty: ['private-text'],
+  });
+  src.dash_questions = () => ({ questions: [
+    {model:'fable',qid:'Q12', days:days.filter(d => d !== day(-1)).map(d => ({d,net:d === day(-3) ? 'D' : 'U'}))},
+    {model:'opus',qid:'Q12', days:[{d:day(-1),net:'U'}]},
+  ] });
+  await render();
+  for (const i of [0,1]) {
+    const el = $('[data-check-rule="' + i + '"]');
+    await el.onclick();
+    const shown = el.nextElementSibling.textContent;
+    assert.match(shown,/5\/5 matched edition days/);
+    assert.match(shown,/Before .*0\/5 days affected.*After .*1\/5 days affected/);
+    assert.match(shown,i ? /1\/5 moves absent.*1 conflicting tags/ : /1\/10 stable sections absent/);
+    assert.doesNotMatch(shown,/private-|Q12/);
+  }
+  assert.match($('.rule-evidence').textContent,/fable 5\/5 before, 5\/5 after/);
+});

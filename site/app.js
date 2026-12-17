@@ -2037,9 +2037,7 @@
       <td class="num ${cls(x.z_now)}">${x.z_now == null ? (x.short_hist ? '<span class="muted small" title="short price history">n/a</span>' : '—') : `${zf(x.z_now)} <span class="muted">(${x.elapsed} sess${x.stale ? ', stale feed' : ''})</span>`}</td></tr>`).join('')}</tbody></table>`;
   }
 
-  // The weekly-review RPC carries prose, not a general outcome table. Recognize
-  // only declared tests with a source in dash_trades or dash_digest. Never
-  // substitute a generic book return for e.g. an accuracy or availability test.
+  // Recognize declared tests only when the reader exposes their inputs.
   const scopes = r => r.scope === 'both' ? ['fable', 'opus'] : ['fable', 'opus'].filter(k => k === r.scope);
   const decided = r => observed(r.decided_at) ? d10(sgtTime(r.decided_at)) : null;
   function ruleTest(r) {
@@ -2057,6 +2055,26 @@
       case 'R30': case 'R31':
         if (/^Revert if 5 thematic cards opened under this rule stop out in a row,/.test(text))
           return { name: 'Longest streak of thematic stop exits in close order ≥ 5', need: 5 };
+        break;
+      case 'R33': case 'R38': case 'R92':
+        if (/^Revert if the dashboard loses (?:or garbles )?a section/.test(text))
+          return { name: 'Parsed section continuity on paired dates · missing output cannot establish email clipping or cause',
+            days: 14, content: 'sections', excerpt: true };
+        break;
+      case 'R46':
+        if (/^Revert if the dashboard Questions page loses moves on a day the board printed them,/.test(text))
+          return { name: 'Retained NET tags missing on Questions · ≥ 1 affected day · unreadable tags and original mail unavailable',
+            days: 14, content: 'moves', excerpt: true };
+        break;
+      case 'R52':
+        if (/cards that were cal-negative or would have failed on costs show realised R at or below -0\.3R per card over 15 or more closes\./.test(text))
+          return { name: 'Explicit cal-negative tags · booked mean ≤ −0.30R · costs-only cases and R23 review status unavailable',
+            need: 15 };
+        break;
+      case 'R68':
+        if (r.scope === 'both' && /R09 20-close calibration if closed WITH cards whose evidence was CFTC only show realised R at least 0\.5R below their plain EV/.test(text))
+          return { name: 'Explicit CFTC-only WITH tags · mean booked less plain EV ≤ −0.50R · pooled · R09 calibration clock unavailable',
+            need: 20, pooled: true };
         break;
       case 'R60':
         if (/^Revert if, after 15 limit fills or at 31 Jan 2027, limit-filled cards show realised R at or below -0\.3R per card\.$/.test(text))
@@ -2155,7 +2173,25 @@
       (!markDay(d10(t.closed)) || d10(t.closed) < t.opened || (d10(t.closed) <= end && !markedR(t.result_r))))).length;
     const none = 'no comparable closes';
     let n = cards.length, value = none, incomplete = invalid > 0;
-    if (r.rid === 'R85') {
+    if (r.rid === 'R52' || r.rid === 'R68') {
+      const cftc = r.rid === 'R68', eligible = cftc ? cards.filter(t => /^with\b/i.test(t.meta?.crowd || '')) : cards;
+      const selected = eligible.filter(t => {
+        const book = books.find(b => b.trades.includes(t));
+        const tags = (book?.tested || []).filter(x => x.covered_by === t.pid && x.d === t.opened && x.verdict === 'carded'
+          && (!x.model || x.model === t.model));
+        if (tags.length !== 1 || typeof tags[0].reason !== 'string') return false;
+        if (!cftc) return /(?:^|[·,;]\s*)cal-negative(?:\s*[·,;]|$)/i.test(tags[0].reason);
+        return /\bcrowd with \(CFTC, no haircut, R68\)/i.test(tags[0].reason)
+          && probability(t) && markedR(t.rr) && t.rr > 0;
+      });
+      n = selected.length;
+      const mean = avg(selected, t => +t.result_r - (cftc ? t.p / 100 * (+t.rr + 1) - 1 : 0));
+      value = (n ? `${fmtR(mean)} per card · gap ${fmtR(mean + (cftc ? .5 : .3))}` : 'no verified tags')
+        + ` · ${n}/${eligible.length} tagged and usable · subset only`;
+      incomplete = true;
+      const sample = cftc ? eligible.length : n;
+      return { n, sample, incomplete, text: `${start} – ${end} · ${value}${invalid ? ` · ${invalid} invalid records` : ''}` };
+    } else if (r.rid === 'R85') {
       const rated = cards.filter(probability);
       // R71: retain booked R on indeterminate bars but exclude them from calibration.
       const ambiguous = rated.filter(t => /indeterminate/i.test([t.status, t.exit_reason, t.review, t.title,
@@ -2248,6 +2284,89 @@
       + ` · ${lost} ≥ 1h late · ${unknown} missing or unknown` };
   }
 
+  // Count only retained section types and explicit NET tags (questions.ts).
+  // Read each authorized edition on demand. Never store or display its body.
+  function digestEvidence(row) {
+    if (!Array.isArray(row.sections) || !Array.isArray(row.themes) || !Array.isArray(row.sixty)) return null;
+    const parts = [...row.sections, ...row.themes];
+    if (parts.some(s => typeof s?.html !== 'string') || row.sixty.some(s => typeof s !== 'string')) return null;
+    const keys = new Set(row.sections.map(s => s.key).filter(k => /^(tape|radar|ledger|synthesis|stances|footer)$/.test(k)));
+    if (row.sixty.length) keys.add('sixty');
+    if (row.themes.length) keys.add('themes');
+    const code = { '↑↑': 'UU', '↑': 'U', '↔': 'N', '↓': 'D', '↓↓': 'DD' };
+    const tags = new Map();
+    for (const html of [...row.sixty, ...parts.map(s => s.html)]) {
+      const s = html.replace(/<[^>]*>|&nbsp;|&#160;/gi, ' ');
+      for (const [, id, arrow] of s.matchAll(/\[\d+\]\s*(Q\d{2,})\s+NET\s*(↑↑|↓↓|↑|↓|↔)(?![↑↓↔])/gi)) {
+        const qid = id.toUpperCase(), net = code[arrow];
+        if (tags.has(qid) && tags.get(qid) !== net) return null;
+        tags.set(qid, net);
+      }
+    }
+    return keys.size || tags.size ? { keys, tags, d: row.d } : null;
+  }
+
+  async function contentComparison(model, window, active, check) {
+    const index = new Set(datesFor(model)), moves = new Map(), questions = check.content === 'moves';
+    async function read(d) {
+      if (!active()) throw new Error();
+      if (!index.has(d)) return null;
+      const row = await rpc('dash_digest', { p_model: model, p_d: d });
+      if (row?.d !== d || row.model !== model || !observed(row.sent_at) || d10(sgtTime(row.sent_at)) !== d) return null;
+      return digestEvidence(row);
+    }
+    let anchor = '', stable;
+    if (questions) {
+      const data = await rpc('dash_questions', {});
+      const current = data?.questions?.filter(q => q.model === model);
+      if (!current?.length || current.some(q => !q.qid || !Array.isArray(q.days) || q.days.some(m => !markDay(m?.d)))) throw new Error();
+      for (const q of current) {
+        for (const m of q.days) if (markDay(m.d) && m.d >= window.before[0] && m.d <= window.after[1]) {
+          const key = m.d + '/' + q.qid;
+          moves.set(key, moves.has(key) || !/^(?:UU|U|N|D|DD)$/.test(m.net) ? null : m.net);
+        }
+      }
+    } else {
+      // A dropped section needs an independent, complete pre-window baseline.
+      const first = shiftDay(window.before[0], -7);
+      anchor = ` · stable types from ${first} – ${shiftDay(window.before[0], -1)}`;
+      for (let i = 0; i < 7; i++) {
+        const baseline = await read(shiftDay(first, i));
+        if (!baseline) { stable = []; break; }
+        stable = stable ? stable.filter(k => baseline.keys.has(k)) : [...baseline.keys];
+      }
+      anchor += ` · ${stable.length} comparable types`;
+    }
+    const a = [], b = [];
+    for (let i = 0; i < window.days; i++) {
+      const pair = await Promise.all([window.before, window.after].map(h => read(shiftDay(h[0], i))));
+      if (!pair.every(x => x && (questions ? x.tags.size : stable.length))) continue;
+      a.push(pair[0]); b.push(pair[1]);
+    }
+    const describe = (records, dates) => {
+      let failures = 0, total = 0, missing = 0, changed = 0;
+      for (const item of records) {
+        const start = missing;
+        if (questions) {
+          for (const [id, sign] of item.tags) {
+            const key = item.d + '/' + id;
+            total++;
+            if (!moves.has(key)) missing++;
+            else if (moves.get(key) !== sign) changed++;
+          }
+        } else {
+          total += stable.length;
+          missing += stable.filter(k => !item.keys.has(k)).length;
+        }
+        if (missing > start) failures++;
+      }
+      const n = records.length;
+      const summary = n ? `${failures}/${n} days affected · ${missing}/${total} ${questions ? 'moves' : 'stable sections'} absent · gap ${failures - 1} to 1 day` : 'no comparable days';
+      return { n, incomplete: true, text: `${dates.join(' – ')} · ${summary}${changed ? ` · ${changed} conflicting tags` : ''}` };
+    };
+    return [describe(a, window.before), describe(b, window.after), ` · ${a.length}/${window.days} matched edition days${anchor}`];
+  }
+
   // A comparison is explicitly requested on the gated page. No history of
   // private cards or email content is persisted or passed into the markup.
   function bindRuleChecks(entries) {
@@ -2264,7 +2383,10 @@
           const models = check.fableOnly ? ['fable'] : scopes(r);
           const results = await Promise.all((check.pooled ? [models] : models.map(m => [m])).map(async group => {
             let a, b, sync = '';
-            if (check.timing) {
+            if (check.content) {
+              if (indexFailed) throw new Error();
+              [a, b, sync] = await contentComparison(group[0], window, active, check);
+            } else if (check.timing) {
               if (indexFailed) throw new Error();
               [a, b] = await Promise.all([window.before, window.after].map(span => landingSample(group[0], span, active, check)));
               if (check.mean) {
@@ -2294,7 +2416,7 @@
               b.incomplete ||= stale;
             }
             const dateReview = check.alternative && window.after[1] >= check.alternative;
-            const short = check.need ? !dateReview && b.n < check.need : window.days < check.days;
+            const short = check.need ? !dateReview && (b.sample ?? b.n) < check.need : !check.excerpt && window.days < check.days;
             if (dateReview) sync += ' · review cutoff reached';
             const status = short ? 'Too early' : !a.n || !b.n || a.incomplete || b.incomplete ? 'Incomplete comparison' : 'Sample available';
             return `<b>${esc(group.join(' + '))} · ${status}</b>${sync}<div>Before ${a.text}</div><div>After ${b.text}</div>`;
@@ -2319,15 +2441,21 @@
     const changes = concurrent.map(x => `${esc(x.rid)} · ${esc(x.status)} · ${decided(x)}`).join('<br>');
     const compare = !activated ? 'Activation unknown' : !window ? 'No complete observation window'
       : !check ? 'No structured observations for the declared condition' : '';
+    const availability = !window || indexFailed || !Array.isArray(state.index?.digests) ? '' : scopes(r).map(model => {
+      const dates = [...new Set(datesFor(model))];
+      const count = ([a, b]) => dates.filter(d => d >= a && d <= b).length;
+      return `${model} ${count(window.before)}/${window.days} before, ${count(window.after)}/${window.days} after`;
+    }).join(' · ');
     return `<details class="rule-evidence small">
       <summary>${dates} · ${compare ? 'unscored' : 'compare samples'}</summary>
       <div>Declared outcome and threshold · ${esc(r.revert_if || 'unknown')}</div>
       ${window ? `<div>Before ${window.before.join(' – ')} · after ${window.after.join(' – ')}</div>
+        ${availability ? `<div>Edition index coverage · ${availability} · outcomes checked separately</div>` : ''}
         <details><summary>${concurrent.length} overlapping changes · ${others.filter(x => !decided(x)).length} undated</summary>
         Same-scope decisions inside either window or on activation day. Only the latest decision survives.<br>${changes}</details>` : ''}
       ${compare ? `<div>Before and after unavailable · ${compare} · no judgment</div>`
-        : `<div>${esc(check.name)} · ${check.need ? check.need + ' observations' : check.days + ' complete days'}${check.alternative ? ' or ' + check.alternative : ''}</div>
-          <button class="ghost small" data-check-rule="${i}">${check.heading ? 'Check headings' : check.timing ? 'Check sends' : 'Check book records'}</button>
+        : `<div>${esc(check.name)} · ${check.excerpt ? 'first 14-day sample' : check.need ? check.need + ' observations' : check.days + ' complete days'}${check.alternative ? ' or ' + check.alternative : ''}</div>
+          <button class="ghost small" data-check-rule="${i}">${check.content ? 'Check parsed coverage' : check.heading ? 'Check headings' : check.timing ? 'Check sends' : 'Check book records'}</button>
           <div aria-live="polite"></div>`}
     </details>`;
   }
