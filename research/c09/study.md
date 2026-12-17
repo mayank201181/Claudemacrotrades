@@ -92,6 +92,18 @@ Gross changes begin at the first later close. Each pair below is **case / matche
 
 Only two of the fifteen directional shares beat their controls. The strongest difference was steeper 2s10s over 21 sessions after PMI turned up. The advantage disappeared by 63 sessions. A 63-session rise in S&P total return after steepening was bigger in median size but less frequent. DXY downside was less frequent at all three horizons.
 
+**A correctly anticipated peak can still leave the dollar higher.** The [session calendars](replication.md#when-the-market-window-ended) put 13 of 14 qualifying dollar peaks after the 63-session endpoint. Of 14 occasions when DXY finished lower at 63 sessions, 11 came from false alarms. Even at 126 sessions only three of the 14 eventual peak cases finished lower. For L1, the IP trough had occurred in 12 of 17 cases by session 126, but none had been confirmed.
+
+| Original comparison | Target occurred by end | Confirmed by end | Indicated move on eventual hits | Same move on false alarms |
+|---|---:|---:|---:|---:|
+| L1 · steeper 2s10s, 21 sessions | 1/17 | 0/17 | 10/17 | 8/14 |
+| L2 · higher S&P total return, 63 | 3/9 | 3/9 | 4/9 | 9/11 |
+| L2 · lower SPX realised volatility, 126 | 8/15 | 8/15 | 1/15 | 8/12 |
+| L3 · lower DXY, 63 | 1/14 | 1/14 | 3/14 | 11/18 |
+| L3 · lower DXY, 126 | 8/14 | 7/14 | 3/14 | 12/18 |
+
+The split uses only matched cases. [All 15 comparisons](alarm_support.csv) reconcile to the published total and false-alarm counts. Whether an alarm would prove correct was unknown at the start.
+
 [Forward distributions](forward.csv) include the full alarm, market-coverage and matching waterfall, raw positive shares, quartiles and separate false-alarm controls. Unlike the event placebo, the forward comparator excludes same-direction turns and returns overlapping a case on that leg. Volatility reserves its 63-session lookback too. Total return uses SP500TR from January 1988. The price-index volatility history starts earlier. The total-return source diverges from SPX by more than one percentage point on 24 and 25 January 1990. Both observations are retained.
 
 ## B | What survived the wider search?

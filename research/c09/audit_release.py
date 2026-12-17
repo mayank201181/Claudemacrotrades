@@ -1460,6 +1460,50 @@ def inherited_replay():
     print("Of 44,547 inherited records, 39,673 agree with underlying inputs, 1,024 have timing checks only.")
 
 
+def alarm_replay():
+    """Only C08 signs, observed market dates and the already published A4 shares."""
+    subprocess.run([sys.executable, "-I", "-W", "error", str(ROOT/"alarm_windows.py"), "--check"],
+                   check=True, stdout=subprocess.PIPE)
+    dates = keyed("alarm_dates", "lead", "first_release")
+    summary = keyed("alarm_support", "leg", "sessions")
+    actual = keyed("forward", "leg", "sessions")
+    counts = Counter()
+    dropped = []
+    assert actual.keys() == summary.keys() and len(summary) == 15
+    with gzip.open(ROOT/"alarm_windows.csv.gz", "rt") as f:
+        for r in csv.DictReader(f):
+            counts[r["role"]] += 1
+            pair = r["lead"], r["release"]
+            assert (pair in dates) == (r["fresh"] == "1")
+            if pair in dates:
+                a = dates[pair]
+                assert (a["first_target"], a["known"], a["alarm"]) == (r["target"], r["known"], r["alarm"])
+                if r["role"] == "insufficient":
+                    dropped.append((r["leg"], r["sessions"], r["release"]))
+            if r["role"] in ("control", "case"):
+                assert r["eligible"] == "1" and r["phase"]
+                assert r["from_date"] <= r["first"] < r["end"] <= str(CUT)
+                assert r["release"] < r["first"]
+    assert counts.total() == 13035 and counts["case"] == 427 and counts["control"] == 2337
+    assert dropped == ([("SPX_RV63", "126", d) for d in ("2012-05-07", "2023-05-07")]
+                       + [("DXY", h, "1972-12-01") for h in ("21", "63", "126")])
+    for key, r in summary.items():
+        observed = actual[key]
+        assert all(r[k] == observed[k] for k in r if k.startswith("n_"))
+        h, f = int(r["matched_hits"]), int(r["n_false_matched"])
+        equal(int(r["hits_in_direction"])+int(r["false_in_direction"]), int(r["in_direction"]))
+        equal(float(r["hits_expected"])+float(r["false_expected"]), float(r["control_expected"]))
+        equal((int(r["in_direction"])-float(r["control_expected"]))*100/(h+f), observed["directional_delta_pp"])
+        assert 0 <= int(r["known_by_end"]) <= int(r["target_by_end"]) <= h
+    for leg, horizon, expected in (("US2Y", "126", [17, 12, 0, 9, 6]), ("SP500TR", "63", [9, 3, 3, 4, 9]),
+                                   ("SPX_RV63", "126", [15, 8, 8, 1, 8]), ("DXY", "63", [14, 1, 1, 3, 11]),
+                                   ("DXY", "126", [14, 8, 7, 3, 12])):
+        r = summary[leg, horizon]
+        assert [int(r[k]) for k in ("matched_hits", "target_by_end", "known_by_end",
+                                    "hits_in_direction", "false_in_direction")] == expected
+    print("13,035 release windows, 427 matched case uses and 2,337 control uses reconcile to A4.")
+
+
 def control_replay():
     """Check published US match pools, including dates outside the original cases."""
     subprocess.run([sys.executable, "-I", "-W", "error", str(ROOT/"control_dates.py"), "--check"],
@@ -1587,6 +1631,7 @@ def main():
     phase_replay()
     publication_prefixes()
     inherited_replay()
+    alarm_replay()
     control_replay()
     archive(args.full)
     strict_count()
