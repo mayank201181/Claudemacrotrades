@@ -197,6 +197,28 @@ The [date reconstruction](replay_dates.cpp) materialised **97,547,904,000 date a
 
 The [matching file](matching.csv) gives these counts by batch and locked ID. A stratum of size N with k cases contributes k²/N expected case dates to its k matched draws, because each of the k original cases has selection probability k/N. Q09 has two exhausted strata, including one case with a positive return and one with a negative return. The expected overlap was 4.03 case dates per 22-date draw. The observed average in the 1,000 simulations was 3.968. Overlap is part of the fixed comparator. Neither a separate out-of-sample test nor a fresh historical era can be inferred from it.
 
+### Spacing of the comparison dates
+
+The historical episodes keep a strict minimum gap. The registered placebo draws dates without replacement within month and prior-day phase. It does not apply that gap. The [red team](redteam.md) observed at least one close pair in 998, 995 and 969 of 1,000 sampled sets for L1, L2 and L3. The [exact calculation](spacing.csv) counts every possible set under the same design. No market direction, test threshold or return is needed.
+
+| Question | Observations | Eligible dates in used strata | Expected pairs within the gap | Sets meeting the gap | Sets avoiding all case dates |
+|---|---:|---:|---:|---:|---:|
+| L1 | 27 | 283 | 5.86 | 0.0955% | 1.57% |
+| L2 | 20 | 4,891 | 5.11 | 0.2285% | 91.17% |
+| L3 | 16 | 4,610 | 3.16 | 2.6511% | 94.41% |
+| Q09 | 22 | 229 | 4.54 | 0.4746% | 0% |
+
+The two rightmost columns are separate comparisons. A date used by the original case can still satisfy the gap. For 17 of 20 forward questions fewer than one in 1,000 possible sets meet that question's episode gap. For seven, avoiding all cases is impossible. Overlap is part of a randomisation comparison with cases included. Serial dependence could affect the tail in either direction. These counts cannot supply a different p-value or change a grade.
+
+The denominator multiplies the binomial coefficients for selecting each quota k from its N dates. To exclude all case dates, use N−k in each coefficient. For the spacing count, sort all eligible dates in the used strata. Count the ways to meet the quotas through each date. Either omit it, or take it and count the ways to meet the remaining quotas strictly before its gap begins. Drop partial counts that cannot reach a quota with the dates left. This recursion uses arbitrary-precision integers, checks the same count in reverse time and agrees with exhaustive enumeration on small calendars. The expected number of close pairs sums joint inclusion probabilities over every unordered pair within the gap.
+
+With the [pinned C08 directory](README.md#test-suite) available, run the [date-only check](spacing.py) in a scratch directory.
+
+```sh
+python research/c09/spacing.py --work "$C09_WORK" --out "$C09_WORK/spacing.csv"
+cmp "$C09_WORK/spacing.csv" research/c09/spacing.csv
+```
+
 ## Rechecking archived US publications
 
 **13,294 of 13,802 US assessment records could be independently reconstructed for 19 inherited series. All 13,294 agreed on reference month, issue date, sign and quality.** The total covers 33 clocks, including later sample starts. The remaining 508 records correspond to 254 unique assessment months by series. Each appears under two starts. The primary grid continues to use the original C08 assessment throughout.

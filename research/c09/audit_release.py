@@ -673,8 +673,28 @@ def dated_replay():
     assert sum(int(r["sets"]) for r in batches) == 10_693_082_000
     boots = read("archive_audit")["bootstrap_replay"]["bootstrap_statistics"]
     assert sum(int(v["bootstrap_defined"]) for v in vectors) == boots
+    gaps = keyed("spacing", "id")
+    assert len(gaps) == 23
+    for q in rows("primary"):
+        case = gaps[q["lead"]]
+        assert int(case["dates"]) == int(q["controls"])+int(q["n_episodes"])
+        assert int(case["spacing_days"]) == 270 and case["episodes"] == q["n_episodes"]
+    for case in gaps.values():
+        denominator = int(case["total_sets"])
+        spaced, disjoint = int(case["sets_spaced"]), int(case["sets_without_cases"])
+        assert 0 < spaced <= denominator and 0 <= disjoint < denominator
+        assert (disjoint == 0) == (int(case["min_case_overlap"]) > 0)
+        equal(spaced/denominator, case["share_spaced"])
+        equal(disjoint/denominator, case["share_without_cases"])
+    assert sum(1000*int(gaps[r["id"]]["sets_spaced"]) < int(gaps[r["id"]]["total_sets"])
+               for r in selected) == 17
+    assert sum(int(gaps[r["id"]]["sets_without_cases"]) == 0 for r in selected) == 7
     for r, q in zip(selected, rows("shortlist"), strict=True):
         assert (r["id"], r["cell"], r["episodes"]) == (q["id"], q["cell"], q["n_episodes"])
+        case = gaps[r["id"]]
+        assert case["episodes"] == r["episodes"]
+        assert int(case["spacing_days"]) == max(270, int(q["to_days"])-int(q["from_days"]))
+        equal(case["expected_case_overlap"], r["expected_case_overlap"])
         assert int(r["whole_pool"]) == int(q["n_episodes"])-int(q["free"])
         assert int(r["release_uses"]) == int(r["episodes"])*(1 + int(q["confirm"] != "-1"))
     assert [sum(int(r[k]) for r in selected) for k in ("whole_pool", "same_sign", "variable")] == [8, 6, 472]

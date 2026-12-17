@@ -353,6 +353,10 @@ def full(data):
         "observations exhaust their comparison pools. The expected overlap is 4.03 of the original dates "
         "per matched set, including those two. Across all 20 questions, 472 of 486 observations are in "
         "pools where the number of hits can vary. [Date audit](matching.csv)",
+        "The actual episodes satisfy a minimum gap. The random dates can bunch together. For Q09 only "
+        "0.47% of all matched sets keep the 22 dates more than 270 days apart. For 17 questions the "
+        "share is below 0.1%. This describes the comparison design. It gives no direction for the effect "
+        "on the p-value. [Exact counts](spacing.csv) · [Method](replication.md#spacing-of-the-comparison-dates)",
         "## What the state already explains",
         "Of 368 fresh observations with a state filter, 149 came when the state changed with no new "
         "qualifying release. **State base** restricts all covered dates to the required state. **Same state** "
