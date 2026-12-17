@@ -51,7 +51,7 @@ def test_shared_flip_digest_uses_only_dated_verified_samples(monkeypatch):
     assert "1/2 eligible" in note and "median 0 names (0–1)" in note
     assert "AAA" in line and "0/5" in line
     assert "11–20 10/10" in line and "drop one +4.000 to +4.000 bp" in line
-    assert "4 sessions to month-end -1.00 bp" in line
+    assert "4 sessions to month-end matched median -1.00 bp (5 paired years)" in line
     for wrong in [dict(n=4), dict(entry=str(CUT-timedelta(days=1))), dict(medians=[10,40])]:
         row["month_end_5d"] = [dict(dict(entry=str(CUT), n=5, medians=[40,-10], left=4),**wrong)]
         assert "month-end" not in deskpack.seasonality(CUT+timedelta(days=1))[1][1]

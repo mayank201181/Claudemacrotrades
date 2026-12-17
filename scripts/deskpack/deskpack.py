@@ -282,7 +282,8 @@ def seasonality(today):
             values = match.get("medians")
             if (isinstance(values, list) and len(values) == 2 and values[0] == mid
                     and type(values[1]) is int):
-                context = f" | {match['left']} session{'' if match['left']==1 else 's'} to month-end {values[1]/scale:+.2f} {unit} (5/5)"
+                context = (f" | {match['left']} session{'' if match['left']==1 else 's'} to month-end"
+                           f" matched median {values[1]/scale:+.2f} {unit} (5 paired years)")
         hits.append((-len(older), ident, f"- {ident} through {cut} | median {mid/scale:+.2f} {unit}"
                      f" | drop one {min(leave):+.3f} to {max(leave):+.3f} {unit}"
                      f" | earlier five same sign {same}, years 11–20 {prior}{context}"))
