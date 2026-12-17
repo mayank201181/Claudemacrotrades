@@ -18,7 +18,7 @@ def main():
         run(name)
     from data import boundaries
     run('replicate_independent','--certified-through',str(boundaries()[1].date()))
-    for name in ('reconcile','model','score','sensitivity','episodes','placebo','redteam','sources','report','audit'):
+    for name in ('reconcile','model','curve_bound','score','sensitivity','episodes','placebo','redteam','sources','report','audit'):
         run(name)
     if '--check' in sys.argv:checksums()
 if __name__=='__main__':main()

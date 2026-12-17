@@ -1929,5 +1929,42 @@
   "first_over_25": null,
   "first_over_50": null,
   "peak_p5": 0.1774793134901946,
-  "peak_close": 163.49
+  "peak_close": 163.49,
+  "continuous_check": [
+    {
+      "horizon": 1,
+      "peak_close": 163.243609328439,
+      "peak_probability": 0.0272564841217235,
+      "tail_logit_slope": -0.6215425309068021,
+      "real_candidates_above_current": 2,
+      "crosses_25": false,
+      "crosses_50": false,
+      "n_hit_episodes": 11,
+      "interpretation": "A mathematical check only. Sample support is by episode. Outside historical closes the equation extrapolates."
+    },
+    {
+      "horizon": 5,
+      "peak_close": 163.49244194197718,
+      "peak_probability": 0.1774794962093887,
+      "tail_logit_slope": -0.958421246324349,
+      "real_candidates_above_current": 2,
+      "crosses_25": false,
+      "crosses_50": false,
+      "n_hit_episodes": 11,
+      "interpretation": "A mathematical check only. Sample support is by episode. Outside historical closes the equation extrapolates."
+    },
+    {
+      "horizon": 10,
+      "peak_close": 163.3660460512939,
+      "peak_probability": 0.2998848739551231,
+      "tail_logit_slope": -1.0425981466503056,
+      "real_candidates_above_current": 2,
+      "crosses_25": true,
+      "crosses_50": false,
+      "n_hit_episodes": 11,
+      "interpretation": "A mathematical check only. Sample support is by episode. Outside historical closes the equation extrapolates."
+    }
+  ],
+  "threshold_note": "No five-session crossing on the full upward ray under A. Mathematical extrapolation beyond observed levels.",
+  "maximum_sample_close": 163.84
 }

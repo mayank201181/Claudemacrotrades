@@ -12,7 +12,7 @@
 | 164.5 | 2.36% | 15.39% | 25.31% |
 | 165.0 | 2.11% | 13.28% | 21.67% |
 
-**Peak 17.75% at 163.49**. Neither 25% nor 50% is reached from here through 178.39. The two-year reference is 163.384. Closes above 163.84 exceed the observed range. Only the final close changes, BoJ on. The calculated speed and volatility change too. Higher volatility pulls the curve down above the peak. That decline says little about MoF tolerance.
+**Peak 17.75% at 163.49**. Neither 25% nor 50% is reached at any higher close in this [fitted equation](curve_bound.csv). The two-year reference is 163.384. Closes above 163.84 exceed the observed range. Only the final close changes, BoJ on. The calculated speed and volatility change too. Higher volatility pulls the curve down above the peak. That decline says little about MoF tolerance.
 
 **Use as a risk zone.** The regime fit spans 12 episodes (11 with positive five-session windows). Leaving one out gives 9.34%–13.83% now. Out of sample it averaged 7.67% against 3.36% realised, with just 5 hit episodes. All-day B gives 3.68% / 15.98% / 25.45%. Using disclosed operations only gives B 7.63% at five sessions and leaves A without positive examples.
 

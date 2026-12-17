@@ -1,0 +1,4 @@
+horizon,peak_close,peak_probability,tail_logit_slope,real_candidates_above_current,crosses_25,crosses_50,n_hit_episodes,interpretation
+1,163.243609328439,0.02725648412172355,-0.6215425309068021,2,False,False,11,A mathematical check only. Sample support is by episode. Outside historical closes the equation extrapolates.
+5,163.49244194197718,0.17747949620938877,-0.958421246324349,2,False,False,11,A mathematical check only. Sample support is by episode. Outside historical closes the equation extrapolates.
+10,163.3660460512939,0.2998848739551231,-1.0425981466503056,2,True,False,11,A mathematical check only. Sample support is by episode. Outside historical closes the equation extrapolates.

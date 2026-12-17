@@ -8,10 +8,10 @@
 
 ## Where the risk sits
 
-- Spot is 0.74% below **163.384**, the highest pre-purchase mark in two years. The five-day move of +0.70% is 2.47 daily standard deviations at 4.51% realised vol. A slow-looking move qualifies as fast under the literal rule.
+- Spot is 0.74% below **163.384**, the highest pre-purchase mark in two years. The five-session move of +0.70% is 2.47 daily standard deviations at 4.51% realised vol. A slow-looking move qualifies as fast under the literal rule.
 - **The hump is mechanical.** Replacing only the last mark raises annualised vol from 5.64% at the peak to 8.09% at 165.0. Its negative coefficient outweighs the price effect. The local level slope remains positive. No reason to reduce tail protection above the peak. [Decomposition](redteam_curve.csv)
 - [Money markets](https://www.newsquawk.com/headlines/preview-boj-rate-decision-scheduled-for-friday-18th-december-2026-anytime-after-0230gmt2130est) implied 97% for a hike by the 17 Dec 15:26 Singapore preview. [All 70 surveyed](https://www.investing.com/news/economy-news/boj-to-raise-rates-in-december-and-twice-more-to-reach-2-next-year-reuters-poll-5077661) expected +25 bp to 1.5%. [USDJPY at 15:38 Singapore](https://fx.minkabu.jp/news/387447) showed 7.50 one-week vol and -1.46 one-month 25Δ risk reversal favouring JPY calls.
-- [CME leveraged funds](https://www.cftc.gov/files/dea/cotarchives/2026/futures/financial_lf121426.htm) sold a net 20,240 contracts to reach 20,884 short JPY on 2026-12-14, released 17 Dec. Net was more long JPY than 72.6% of three-year readings. This is fresh selling without an extreme short. A selloff on weak guidance would test the line. Sustained yen strength would remove that setup.
+- [CME leveraged funds](https://www.cftc.gov/files/dea/cotarchives/2026/futures/financial_lf121426.htm) sold a net 20,240 contracts to reach 20,884 short JPY on 2026-12-14, released 17 Dec. Net was more long JPY than 72.6% of three-year readings. This is fresh selling without an extreme short. A yen selloff on weak guidance would test the line. Sustained yen strength would remove that setup.
 
 ## Desk reconciliation and timing
 
@@ -21,7 +21,7 @@ On certified NY observations since 2022, near is **16/111** against **9/632** el
 
 ## Annual walk-forward | 2011–26
 
-A starts at a purchase and runs 365 calendar days. B includes every session. A has no eligible test rows before 2022. Each cell gives Brier / log loss, lower is better. **n = episodes**, shown as hit blocks / all blocks. Day counts overlap.
+A covers each purchase close and the following 365 calendar days. B includes every session. A has no eligible test rows before 2022. Each cell gives Brier / log loss, lower is better. **n = episodes**, shown as hit blocks / all blocks. Day counts overlap.
 
 | Sample · sessions | Hits/days | n | Base | Level | Full |
 |---|---:|---:|---:|---:|---:|
@@ -33,7 +33,7 @@ A starts at a purchase and runs 365 calendar days. B includes every session. A h
 | B · 10 | 70/4082 | 6/6 | 0.01707 / 0.0910 | 0.01623 / 0.0741 | 0.01653 / 0.0689 |
 
 - **Five sessions in A.** Time since purchase is USEFUL over level. Both speeds, realised vol, BoJ and US dates are COIN FLIP. Each gap alone is COIN FLIP against base in A. The standardised distance is USEFUL in B. The full A change in Brier versus level has a 90% block range of [-0.0134, +0.0032]. [All verdicts](verdicts.csv)
-- **Calibration is fragile.** In the 10–20% forecast band, 3/84 windows hit, from 1 episode. Dropping one block at a time gives 9.34%–13.83% now. Fitting only 2022 onward gives 0.42% with 5 hit episodes. January 1992 alone contributes 63/122 positive training windows. [Calibration](calibration.csv) · [Refits](current_sensitivity.csv)
+- **Calibration is fragile.** In the 10–20% forecast band, 3/84 windows hit, all from one episode. Dropping one block at a time gives 9.34%–13.83% now. Fitting only 2022 onward gives 0.42% with 5 hit episodes. January 1992 alone contributes 63/122 positive training windows. [Calibration](calibration.csv) · [Refits](current_sensitivity.csv)
 - **Publication matters.** A assumes prompt recognition. Waiting for quarterly dates leaves zero hits across 567 windows. Published-date B gives 7.63% today and loses to base out of sample. On B days with a disclosed line the near advantage remains 5.72 points. [Red team](redteam.md)
 - **Warnings.** GDELT was inaccessible. [Katayama on 11 Dec](https://www.mof.go.jp/public_relations/conference/my20261211.html) puts the separate MoF/FSA proxy in tier 3. Its five-session A hit rate was 14/80 (4 episodes), yet adding it to level scored DEAD on matched data. [Coverage](coverage.csv) · [Warning leads](warning_hits.csv)
 

@@ -30,4 +30,3 @@ def retry(year):
 if __name__ == "__main__":
     for year in missing().date.dt.year.unique():
         retry(year)
-
