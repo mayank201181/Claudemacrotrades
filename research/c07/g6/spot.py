@@ -90,7 +90,13 @@ def frozen(levels, now):
     from contextlib import redirect_stderr
     from drivers_live.audit import audit
 
-    symbols = {d.YAHOO[k][1]: v for k, v in levels.items() if k in d.YAHOO}
+    # The archives can carry Treasury yields over bond holidays. Match
+    # completed_daily_series before replacing the production fetcher.
+    symbols = {}
+    for k, series in levels.items():
+        if k in d.YAHOO:
+            cal, due = d.symbol_calendar(k, "drivers"), d.completed_day(k, now)
+            symbols[d.YAHOO[k][1]] = series[[day <= due and d.is_session(cal, day) for day in series.index]]
 
     def unavailable(*_):
         raise ValueError("Outside replay universe")
@@ -105,8 +111,11 @@ def frozen(levels, now):
     target = next(t for t in doc["targets"] if t["key"] == "SPX")
     out, model = target["freeze"], target["model"]
     assert "reason" not in out, out.get("reason")
-    table = pd.DataFrame({k: levels[k] for k in ["SPX", *model["drivers"]]}).dropna().tail(82)
-    assert str(table.index[0]) == out["first"] and str(table.index[-22]) == out["base"]
+    keys = ["SPX", *model["drivers"]]
+    table = pd.DataFrame({k: levels[k] for k in keys}).dropna()
+    calendars = {d.symbol_calendar(k, "drivers") for k in keys}
+    table = table[[all(d.is_session(c, day) for c in calendars) for day in table.index]].tail(82)
+    assert [str(table.index[i]) for i in (0, -22, -1)] == [out["first"], out["base"], out["to"]]
     z = table.diff()
     z["UST10"] *= 100
     z[["SPX", "BRENT"]] = table[["SPX", "BRENT"]].pct_change() * 100

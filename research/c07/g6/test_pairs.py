@@ -76,6 +76,11 @@ def test_freeze_uses_no_measured_change_and_compares_linked_return():
     assert after["residual"] + after["fit"] == pytest.approx(expected, abs=.00051)
 
 
+def test_archive_replay_excludes_carried_holiday_rows():
+    from research.c07.g6.spot import frozen
+    frozen(inputs(["SPX", *d.MODEL["SPX"]], periods=520), NOW)
+
+
 def test_no_freeze_for_replaced_factor_or_expected_missing_session():
     levels = inputs(["SPX", *d.MODEL["SPX"]])
     levels["BRENT"] = levels["BRENT"].drop(NOW.date() - timedelta(days=1))
