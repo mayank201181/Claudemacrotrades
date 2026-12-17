@@ -248,6 +248,9 @@ def seasonality(today):
     data = json.loads(text)
     h = meta["horizons"].index(5)
     hits, eligible = [], 0
+    # At 5/5, a nonzero sample qualifies in just its own sign pattern
+    # and the reverse. The absolute median is then the median magnitude.
+    flips = [0] * 32
     for row in meta["series"]:
         ident, unit, scale = row["id"], row["unit"], row["scale"]
         if (row["last"] != meta["asof"] or row["status"] != "ok" or row.get("stale")
@@ -257,14 +260,21 @@ def seasonality(today):
         if len(sample) < 5 or not all(type(x) is int for x in sample[:5]):
             continue
         eligible += 1
-        mid = median(sample[:5])
-        if abs(mid) < (4 if unit == "bp" else 0.4) * scale or any(v*mid <= 0 for v in sample[:5]):
+        recent = sample[:5]
+        floor = (4 if unit == "bp" else 0.4) * scale
+        if 0 not in recent and median(map(abs, recent)) >= floor:
+            mask = sum(1 << i for i, x in enumerate(recent) if x > 0)
+            flips[mask] += 1
+            flips[31 ^ mask] += 1
+        mid = median(recent)
+        if abs(mid) < floor or any(v*mid <= 0 for v in recent):
             continue
         older = [x for x in sample[5:] if type(x) is int]
         same = f"{sum(v*mid > 0 for v in older)}/{len(older)}" if older else "n/a"
         hits.append((-len(older), ident, f"- {ident} through {cut} | median {mid/scale:+.2f} {unit} | earlier five same sign {same}"))
     note = (f"Calendar {target}, next 5 local sessions. {len(hits)}/{eligible} eligible with 5/5 same sign and "
-            f"|median| ≥0.4 units (4 bp for yields and spreads). Fair signs imply ~{eligible/16:.1f} before the size filter. "
+            f"|median| ≥0.4 units (4 bp for yields and spreads). "
+            f"32 shared annual sign flips incl. size, median {median(flips):g} names ({min(flips)}–{max(flips)}). "
             "Up to six by earlier sample depth then ID. Only confirmed inputs current at the stated cut.")
     return state, [note] + [line for _, _, line in sorted(hits)[:6]]
 

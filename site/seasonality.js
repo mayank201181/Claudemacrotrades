@@ -134,7 +134,114 @@
   // ---- Briefing + Upcoming -------------------------------------------------------------------------------------
   const hIdx = (meta, h) => meta.horizons.indexOf(h);
   function rowStats(r, k, hi, lb) { return stats(r[k][hi].slice(0, lb)); }
-  function passes(s, x, lb) { return x && x.n >= lb && x.sign && x.rate * 100 >= st.hit - 1e-9 && Math.abs(x.med) >= thr(s, st.med); }
+  function passes(s, x, lb, filter = st) {
+    return x && x.n >= lb && x.sign && x.rate * 100 >= filter.hit - 1e-9 && Math.abs(x.med) >= thr(s, filter.med);
+  }
+  // One sign per calendar target year, shared by every instrument and tested
+  // date. Reversing all signs leaves two-sided selection and date ties intact.
+  function signMasks(years) {
+    const pairs = 2 ** (years - 1);
+    if (pairs <= 1024) return Array.from({length:pairs}, (_, i) => i);
+    let seed = 20261217;
+    const sample = new Set();
+    while (sample.size < 512) {
+      seed ^= seed << 13;
+      seed ^= seed >>> 17;
+      seed ^= seed << 5;
+      sample.add((seed >>> 0) >>> (33 - years));
+    }
+    return [...sample];
+  }
+  // Generate in descending order of magnitude once. For a strict majority
+  // both central observations have its sign, so we need only that side's
+  // middle order statistics. A tie cannot pass any offered hit threshold.
+  function signedMedian(window, signs, filter) {
+    const {lb, hit} = filter;
+    const need = Math.ceil(lb * hit / 100 - 1e-9);
+    const pos = (window.positive ^ signs) & window.nonzero;
+    let n = 0;
+    for (let bits = pos; bits; bits &= bits - 1) n++;
+    const negative = window.size - n;
+    const count = Math.max(n, negative);
+    if (count < need || 2 * count <= lb) return null;
+    const sign = n > negative ? 1 : -1;
+    const mask = sign === 1 ? pos : window.nonzero ^ pos;
+    const middle = Math.floor(lb / 2);
+    let seen = 0, last = 0;
+    for (const [bit, magnitude] of window.ordered) {
+      if (!(bit & mask)) continue;
+      if (seen++ === middle) {
+        const med = sign * (lb % 2 ? magnitude : (last + magnitude) / 2);
+        return {n:lb, sign, med, rate:count/lb};
+      }
+      last = magnitude;
+    }
+    return null;
+  }
+  function breadth(meta, ups, K, filter) {
+    const {lb, group, h} = filter, hi = hIdx(meta, h);
+    const dates = meta.entries.slice(0, K);
+    const years = dates.map(day => Number(day.slice(0, 4)));
+    const latest = Math.max(...years), span = latest - Math.min(...years) + lb;
+    if (![3,5,10,20].includes(lb) || !Number.isInteger(span) || span > 21 || hi < 0) return null;
+    const markets = [];
+    for (const s of meta.series) {
+      if (group !== 'All' && s.group !== group) continue;
+      const windows = [];
+      for (let k = 0; k < dates.length; k++) {
+        const vals = ups[s.id]?.[k]?.[hi]?.slice(0, lb);
+        if (vals?.length !== lb || !vals.every(fin)) continue;
+        let positive = 0, nonzero = 0;
+        const ordered = [];
+        vals.forEach((v, i) => {
+          if (v === 0) return;
+          const bit = 1 << (latest - years[k] + i);
+          if (v > 0) positive |= bit;
+          nonzero |= bit;
+          ordered.push([bit, Math.abs(v)]);
+        });
+        ordered.sort((a,b) => b[1] - a[1]);
+        windows.push({k, ordered, positive, nonzero, size:ordered.length});
+      }
+      if (windows.length) markets.push({s, windows});
+    }
+    if (!markets.length) return null;
+    const select = signs => {
+      let n = 0;
+      for (const {s, windows} of markets) {
+        let best = null;
+        for (const win of windows) {
+          const x = signedMedian(win, signs, filter);
+          if (passes(s, x, lb, filter) && (!best || Math.abs(x.med) > Math.abs(best.med))) best = x;
+        }
+        if (best) n++;
+      }
+      return n;
+    };
+    const masks = signMasks(span);
+    const counts = masks.map(select).sort((a,b) => a-b);
+    const older = markets.filter(({s}) => s.last !== meta.asof || s.status !== 'ok' || s.stale).length;
+    return {observed:select(0), counts, eligible:markets.length, older, span, first:Math.min(...years)-lb, last:latest-1};
+  }
+  const breadthCache = new WeakMap();
+  function breadthPanel(meta, ups, K, observed, esc) {
+    const key = [st.group, st.h, st.lb, st.hit, st.med, K].join('|');
+    if (!breadthCache.has(ups)) breadthCache.set(ups, new Map());
+    const cache = breadthCache.get(ups);
+    if (!cache.has(key)) cache.set(key, breadth(meta, ups, K, st));
+    const b = cache.get(key);
+    if (!b || b.observed !== observed) return '<div class="note">No comparable sign distribution available.</div>';
+    const {counts, eligible, older, span, first, last} = b;
+    const exact = counts.length === 2 ** (span-1);
+    const q = p => counts[Math.ceil(counts.length*p)-1];
+    const intro = exact ? 'All' : 'Sampled with seed 20261217,';
+    return `<details class="ss-breadth">
+      <summary>${esc(meta.asof)} · <b>${observed}/${eligible}</b> names vs annual sign flips · median <b>${stats(counts).med}</b>, range ${counts[0]}–${q(1)}</summary>
+      <div>10th–90th percentiles ${q(.1)}–${q(.9)} names. ${intro} ${counts.length*2} sign patterns (${counts.length} reversal pairs, ${new Set(counts).size} distinct counts).
+      One sign flip per target year (${first}–${last}) across dependent markets and ${K} date${K===1?'':'s'}, before local holiday rolls.
+      Assumes annual sign symmetry. The same hit and size filters apply, zeros count against both signs, and one date per name survives by largest absolute median, earliest on ties.
+      ${older} eligible names have an older or unconfirmed input. Descriptive only.</div></details>`;
+  }
   function btCell(meta, bt, sid) {
     const f = bt && bt[sid]; if (!f) return bt === null ? '<span class="muted">…</span>' : 'Unavailable';
     const L = meta.lookbacks.indexOf(st.lb), H = hIdx(meta, st.h), K = meta.hits.indexOf(st.hit), M = meta.meds.indexOf(st.med);
@@ -174,6 +281,7 @@
     el.innerHTML = filterBar(meta) + `
       <div class="ss-lead"><b>${rows.length}</b> signals for entry at the ${esc(meta.asof)} close, ${st.h} sessions out (exit ≈ ${esc(exit)}).
       Fair signs alone imply about <b>${L.exp.toFixed(0)}</b> of ${L.tested} eligible instruments at the hit cutoff, before applying the median filter. Shared exposures and overlapping years limit inference.</div>
+      ${breadthPanel(meta, ups, 1, rows.length, esc)}
       <div class="tablewrap"><table class="grid"><thead><tr><th>#</th><th>Instrument</th>
       <th class="num" title="lookbacks (3/5/10/20Y) that point the same way at the min hit rate">Agree</th>
       ${meta.lookbacks.map((l) => `<th class="num">${l}Y hit</th>`).join('')}
@@ -204,6 +312,7 @@
     el.innerHTML = filterBar(meta, seg('next', [[5, '5D'], [10, '10D']], st.next, 'Entries over')) + `
       <div class="ss-lead"><b>${rows.length}</b> instruments have a window from this close through the next ${st.next} weekdays. Largest absolute median of ${K} entry dates per instrument.
       Fair signs alone imply about <b>${L.exp.toFixed(0)}</b> of ${L.tested} instrument-days before the median filter and selection of a single date per instrument.</div>
+      ${breadthPanel(meta, ups, K, rows.length, esc)}
       <div class="tablewrap"><table class="grid"><thead><tr><th>Instrument</th><th>Entry (close)</th><th>Exit ≈</th><th class="num">Hit</th><th class="num">Average</th><th class="num">Median</th><th class="num">Years</th><th class="num">Luck</th></tr></thead><tbody>
       ${rows.map((o) => `<tr><td><span class="ss-id" data-sid="${esc(o.s.id)}">${esc(o.s.id)}</span> <span class="small muted">${esc(o.s.group)}</span>${behind(o.s, meta, esc)}</td>
         <td>${esc(meta.entries[o.k])}</td><td>${esc(addWeekdays(meta.entries[o.k], st.h))}</td><td class="num">${hitCell(o.x, true)}</td>
@@ -437,5 +546,5 @@
     });
   }
 
-  window.MacroDeskSeasonality = { render, _test: { stats, luck, passLuck, dueClose } };
+  window.MacroDeskSeasonality = { render, _test: { stats, luck, passLuck, dueClose, breadth, signMasks } };
 })();
