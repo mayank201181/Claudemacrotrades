@@ -66,7 +66,8 @@ jobs:
           cd out
           mkdir -p site && echo '{"git":{"deploymentEnabled":false}}' > site/vercel.json
           git init -q -b technicals-h4-data
-          git add -- h4.json site/vercel.json $(ls h4_digest.txt 2>/dev/null)
+          git add -- h4.json site/vercel.json
+          if test -s h4_digest.txt; then git add -- h4_digest.txt; fi
           if test -s attention.json; then git add -- attention.json; fi
           git -c user.name='technicals-h4 bot' -c user.email='actions@users.noreply.github.com' commit -q -m "Technicals 4H $(date -u +%FT%TZ)"
           git push -q --force "https://x-access-token:${PUBLISH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/technicals-h4-data
