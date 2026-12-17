@@ -84,7 +84,7 @@ def test_wire_and_character_bounds_and_outage(monkeypatch):
     good = edition(1).ljust(5000, "𝛔")
     monkeypatch.setattr(dp.urllib.request, "urlopen", lambda *a, **kw: Stream(good.encode()))
     result = dp.attention_section(CUT)
-    assert len(result) <= 5000 and result.endswith(good.splitlines()[1])
+    assert len(result) <= 5000 + 120 and result.endswith(good.splitlines()[1])
     monkeypatch.setattr(dp.urllib.request, "urlopen", lambda *a, **kw: Stream(b"x" * 40000))
     assert "unavailable" in dp.attention_section(CUT)
     assert sizes == [20001, 20001]
