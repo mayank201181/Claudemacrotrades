@@ -15,6 +15,16 @@ LIMIT = 300_000
 META_KEYS = ("id", "name", "group", "daily", "weekly", "status", "weeklyStatus", "barType")
 
 
+def attention_scanner():
+    """Isolate optional dependencies from both normal releases."""
+    try:
+        from .attention import Scanner
+        return Scanner()
+    except Exception as exc:
+        print("::warning::Technicals attention unavailable", type(exc).__name__)
+        return None
+
+
 def pack_cell(study, cell):
     return [
         cell["reading"],
