@@ -33,13 +33,12 @@ import time
 import pandas as pd
 import requests
 
-from cftc_live.schedule import RELEASE_SHIFT, SEMIWEEKLY_FROM, expected_report, release_utc  # noqa: F401
+from cftc_live.schedule import RELEASE_SHIFT, SEMIWEEKLY_FROM, WIN, expected_report, release_utc, week  # noqa: F401
 
 BASE = "https://publicreporting.cftc.gov/resource/"
 DS = {"tff": "gpe5-46if", "legacy": "6dca-aqww", "disagg": "72hh-3qpy"}
 DATE, CODE = "report_date_as_yyyy_mm_dd", "cftc_contract_market_code"
 SINCE = "2019-06-01"
-WIN = {"1y": 52, "3y": 156, "5y": 260}  # in weeks of the weekly series
 # schedule constants and release helpers live in cftc_live/schedule.py (stdlib only, used by the health watchdog)
 
 # key, name, CFTC code, asset, group, report ("tff" or "disagg"), side note
@@ -215,11 +214,6 @@ def week_ago(dates):
         if gap >= 4 and (best is None or abs(gap - 7) < abs(best[1] - 7)):
             best = (i, gap)
     return best[0] if best else None
-
-
-def week(d):
-    day = dt.date.fromisoformat(d)
-    return (day.toordinal() - 1) // 7  # Monday = day 1
 
 
 def counts(values):

@@ -2,8 +2,9 @@
 
     python -m attention.desk --out OUT [--root LOCAL_MIRROR | --feeds TEMP]
 
-Each branch contributes one file. A local mirror uses subdirectories named
-after SOURCES (no -data suffix). Never read a cache of raw market series here.
+The C11 ranking takes one alert file per branch. C14 reads additional public
+statistics and calendar files only after selection. A local mirror uses
+subdirectories named after each branch without the -data suffix.
 """
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
@@ -197,7 +198,7 @@ def _size(r):
     return max((abs(v) for v in vals if _number(v)), default=0.0)
 
 
-def build(docs, now):
+def build(docs, now, *, peer_rows=None):
     if not now.tzinfo:
         raise ValueError("Require a dated cutoff with zone")
     now = now.astimezone(SGT)
@@ -209,6 +210,8 @@ def build(docs, now):
         except (KeyError, TypeError, ValueError, IndexError, AttributeError, OverflowError):
             sources[source] = {"state": "missing" if doc is None else "invalid"}
             continue
+        if peer_rows is not None:
+            peer_rows.extend(rows)  # C14 also checks changes outside the desk's 50 seats.
         (technicals if source in ("technicals", H4) else candidates).extend(rows)
     if not any(s["state"] == "ok" for s in sources.values()):
         raise ValueError("No current input. Preserve the previous edition and its timestamp.")
@@ -315,11 +318,14 @@ def main():
     if args.now and not args.root:
         p.error("--now requires --root")
     docs = collect(args.root, args.feeds)
-    doc = build(docs, _time(args.now) if args.now else datetime.now(SGT))
+    peers = []
+    doc = build(docs, _time(args.now) if args.now else datetime.now(SGT), peer_rows=peers)
     text = render(doc)
     write_report(args.out / "desk_attention.json", doc)
     (args.out / "desk_attention.txt").write_text(text, encoding="utf-8")
     print(text.splitlines()[0])
+    from .catalysts import publish
+    publish(doc, peers, args.root, args.out)
 
 
 if __name__ == "__main__":

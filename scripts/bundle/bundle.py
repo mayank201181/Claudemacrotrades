@@ -67,6 +67,8 @@ READ_LIST = [
      f"Drive study_leads_latest in {DRIVE}; inline in section 3", "study_leads/leads/study_leads_*.txt"),
     ("Desk attention top 20 of 50 (unusual vs own history)", "GitHub attention.yml", "before 06:40",
      "attention-data/desk_attention.txt, inline in section 2g B", None),
+    ("Potential trades (extreme + catalyst)", "GitHub attention.yml", "before 06:40",
+     "attention-data/potential_trades.txt, inline in section 2g B2", None),
     ("Market pack (price action A-L incl. futures, DTCC vol, dollar drivers, Asia rates, laggards, facts block)",
      "Claude feeder", "06:38", f"Drive market_pack_latest in {DRIVE}", "marketpack/market_pack_latest.md"),
     ("Fundamentals pack", "Claude task", "Sun 18:41", "market pack section G", "fundpack/fund_pack_latest.md"),
@@ -475,7 +477,8 @@ def deskpack(now=None):
             continue
         # T2 contains "A 4-HOUR FRAME". Keep the dated matched line in 2i
         # only, and the daily/weekly family check in the embedded section 4.
-        if skip and ln.startswith(("3 HYBRID", "4 TECHNICALS", "A ALT DATA", "B DESK ATTENTION", "S SEASONALITY", "R DESK REFERENCE")):
+        if skip and ln.startswith(("3 HYBRID", "4 TECHNICALS", "A ALT DATA", "B DESK ATTENTION", "B2 POTENTIAL TRADES",
+                                   "S SEASONALITY", "R DESK REFERENCE")):
             skip = False
         if not skip:
             lines.append(ln)

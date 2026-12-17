@@ -120,8 +120,10 @@ def test_monthly_and_daily_publication_round_trip(tmp_path):
         folder.mkdir(parents=True)
         (folder / "desk_attention.json").write_text(json.dumps({"fixture": label}))
         (folder / "desk_attention.txt").write_text(label)
+        (folder / "potential_trades.json").write_text(json.dumps({"potential": label}))
+        (folder / "potential_trades.txt").write_text(label + " potential")
         (folder / "unpublished").touch()
-        run("bash", "-eu", "-c", step(DAILY, "- name: Publish the two desk files"),
+        run("bash", "-eu", "-c", step(DAILY, "- name: Publish both desk editions"),
             RUNNER_TEMP=str(folder.parent), PREVIOUS=prior)
 
     def prepare(label, data):
@@ -136,10 +138,13 @@ def test_monthly_and_daily_publication_round_trip(tmp_path):
 
     def check(label):
         assert set(published("ls-tree", "-r", "--name-only", BRANCH).splitlines()) == {
-            "desk_attention.json", "desk_attention.txt", "site/vercel.json", "forward_table.json"}
+            "desk_attention.json", "desk_attention.txt", "potential_trades.json", "potential_trades.txt",
+            "site/vercel.json", "forward_table.json"}
         assert json.loads(published("show", BRANCH + ":site/vercel.json")) == {"git": {"deploymentEnabled": False}}
         assert json.loads(published("show", BRANCH + ":desk_attention.json")) == {"fixture": label}
         assert published("show", BRANCH + ":desk_attention.txt") == label
+        assert json.loads(published("show", BRANCH + ":potential_trades.json")) == {"potential": label}
+        assert published("show", BRANCH + ":potential_trades.txt") == label + " potential"
         assert published("show", BRANCH + ":forward_table.json") == snapshot
 
     assert lease() == ""

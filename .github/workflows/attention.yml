@@ -45,9 +45,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python -m attention.morning --started "$STARTED"
-      - name: Rank only current alerts and identify omitted inputs
+      - name: Rank current alerts and check catalysts on the same cutoff
         run: python -m attention.desk --feeds "$RUNNER_TEMP/feeds" --out "$RUNNER_TEMP/edition"
-      - name: Publish the two desk files and retain the monthly table
+      - name: Publish both desk editions and retain the monthly table
         env:
           PUBLISH_TOKEN: ${{ github.token }}
           PREVIOUS: ${{ steps.prior.outputs.oid }}
@@ -60,6 +60,7 @@ jobs:
           echo '{"git":{"deploymentEnabled":false}}' > site/vercel.json
           git init -q -b attention-data
           git add -- desk_attention.json desk_attention.txt site/vercel.json
+          git add -- potential_trades.json potential_trades.txt
           # The daily edition is an orphan. Carry only the monthly aggregate
           # from the leased parent. A failed fetch must leave the branch intact.
           if [[ -n "$PREVIOUS" ]]; then

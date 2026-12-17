@@ -30,6 +30,7 @@ Times are SGT. "Both" = the Fable and Opus Takeaways (every rule in force is sco
 | Prediction markets | Claude feeder `trig_019jXUYg…` | 06:20 | Drive `predmkt_latest` | both | R12 |
 | MSD brief | Claude task `trig_01RrYqBa…` | 06:30 | email | both | spec 1.11 |
 | Desk attention top 50 (digest prints 20) | GitHub workflow `attention.yml` after the morning marker | before 06:40 | `attention-data/desk_attention.json` and `desk_attention.txt` | all five Takeaways | desk pack B and bundle 2g, one dated edition |
+| Potential trades (attention extremes and large reading changes with a named catalyst) | GitHub workflow `attention.yml` with the desk list | before 06:40 | `attention-data/potential_trades.json` and `potential_trades.txt` | Attention → Potential trades and all five Takeaways | desk pack B2 and bundle 2g |
 | Market pack | Claude feeder `trig_01TLpx3Z…` | 06:38 | Drive `market_pack_latest` | both | spec 2.1, R53 last look |
 | Morning input bundle (read list of every input + dashboard tabs + small Claude scans; same facts for all five) | Claude feeder (feeder thread, `feeder.py bundle`) | 06:46 | Drive `input_bundle_latest` | all five Takeaways | Fable and Opus rule, Gemini prompts, Pipeline Neon; `docs/bundle.md` |
 | Closes snapshot (market pack A + self-check + K: the desk's one set of closes) | Claude feeder (feeder thread, `feeder.py closes`) | 06:04 | Drive `closes_latest` | Gemini Marker, Carbon, Neon, Gemini digests and USD pulses, Pipeline Neon (from 15 Dec, side by side to 21 Dec) | their prompts; `docs/closes.md` |
@@ -54,8 +55,12 @@ Times are SGT. "Both" = the Fable and Opus Takeaways (every rule in force is sco
 file), reads the public derived files above and prints: 0 INDEX (data-branch freshness), 1 COUNTRIES (releases due
 yesterday or today with the page's latest value, 10-year macro extremes, central bank and data calendar), 2 VOL (IV,
 IV/RV and range extremes with at least 60 prior observations), 3 HYBRID and CORRELATIONS (freshness), 4 TECHNICALS
-(freshness, never cited), T and T2, A ALT DATA, B DESK ATTENTION, S SEASONALITY, R DESK REFERENCE. Because the run itself builds it, nothing is written twice and nothing
+(freshness, never cited), T and T2, A ALT DATA, B DESK ATTENTION, B2 POTENTIAL TRADES, S SEASONALITY, R DESK REFERENCE. Because the run itself builds it, nothing is written twice and nothing
 waits on a clock. Test locally with `python3 -I scripts/deskpack/deskpack.py`.
+
+Sections B and B2 check each edition's build time independently. They withhold rows older than 20 hours or built
+after the cutoff. B2 carries up to 3,000 characters from the ranked file. Use it for judgment and name the
+catalyst when discussing a run-up or event. Do not reprint the list.
 
 S uses only confirmed rows through the stated file date and checks the Upcoming file against its published hash.
 It pairs the five prior years' median with agreement in the preceding five and gives the eligible denominator.
