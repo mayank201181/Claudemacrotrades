@@ -1,6 +1,6 @@
 # C09 | Reading and checking the research
 
-**Start with [the study](study.md) for the original three leads or [the first 15 conditions](leads_for_pm.md) for the prospective questions.** The [odds map](odds_map.md) includes all 20 locked questions, era and regime cuts, miss costs and dated reversals. Its [CSV](odds_map.csv) carries the same order and joins to the [16 December 2026 snapshot](odds_now.csv) on ID.
+**Start with the [16 December snapshot](odds_now.svg), [the study](study.md) for the original three leads or [the first 15 conditions](leads_for_pm.md) for the prospective questions.** The [odds map](odds_map.md) includes all 20 locked questions, era and regime cuts, miss costs and dated reversals. Its [CSV](odds_map.csv) carries the same order and joins to the [16 December 2026 observations](odds_now.csv) on ID.
 
 ## What each file counts
 

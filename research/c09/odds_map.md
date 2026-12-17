@@ -18,6 +18,8 @@ SPX was below its 200-session average, the Fed phase was hiking and VIX was high
 
 ## Flags at the cut
 
+![Seven switched on, six off and seven unknown. All six repeats had less lift than fresh episodes.](odds_now.svg)
+
 The December observation is provisional. One fresh onset, five continuations and a return before the minimum spacing elapsed. Six were off. Seven had insufficient coverage or stale releases. An opposite print is dated even if it arrived too recently to enter the window. All market and publication dates, quality flags and the inactive or unknown reasons appear in [odds_now.csv](odds_now.csv). DXY ends on 15 December, one US session behind.
 
 | ID | Grade | Flag | Market · sessions | Start · month | Later opposite print | Like-for-like history | Lift pp |

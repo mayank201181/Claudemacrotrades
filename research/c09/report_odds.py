@@ -173,7 +173,7 @@ def front(data):
         "The outcome counts sessions from the first close after the decision. Growth means year over year. "
         "The [release checks](odds_map.md#could-the-desk-have-seen-the-turn) separate dated inputs "
         "from revised history. For Q09 the dated permits archive covers the current turn and 11/22 US cases. "
-        "The right comparison for a repeated flag is in the [as-of table](odds_now.csv). "
+        "For the six repeats see [lift by current status](odds_now.svg) and the [as-of table](odds_now.csv). "
         "The table below always describes fresh US episodes. The held column is the change against "
         "the matched rate in other markets, in percentage points.",
         table(["Rank · ID", "Condition", "Market · sessions", "US hits vs matched", "Held pp", "At cut", "Main limitation"],
@@ -219,6 +219,7 @@ def at_cut(data):
                      f"vs {pct(r.analogue_matched)}", pts(r.analogue_lift_pp)])
     return [
         "## Flags at the cut",
+        "![Seven switched on, six off and seven unknown. All six repeats had less lift than fresh episodes.](odds_now.svg)",
         "The December observation is provisional. One fresh onset, five continuations and a return before "
         "the minimum spacing elapsed. Six were off. Seven had insufficient coverage or stale releases. "
         "An opposite print is dated even if it arrived too recently to enter the window. "

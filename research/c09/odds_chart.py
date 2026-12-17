@@ -288,6 +288,127 @@ def horizon_chart(order, counts):
     return "\n".join(out)+"\n"
 
 
+def snapshot(order, now):
+    """Compare published onset lifts to the histories for each current status."""
+    by_id = {r["id"]: r for r in order}
+    assert len(by_id) == len(now) == 20 and set(by_id) == set(r["id"] for r in now)
+    for r in now:
+        assert r["as_of"] == "2026-12-16" and r["partial_month"] == "True"
+        assert all(r[k] == by_id[r["id"]][k] for k in ("grade", "market", "direction", "horizon_sessions"))
+    on = [r for r in now if r["switched_on"] == "True"]
+    off = [r for r in now if r["switched_on"] == "False"]
+    unknown = [r for r in now if not r["switched_on"]]
+    assert [r["status"] for r in on] == ["fresh"] + ["continuing"] * 5 + ["cooldown"]
+    assert on[0]["id"] == "Q09" and len(off) == 6 and len(unknown) == 7
+    assert all(r["status"] == "inactive" for r in off)
+    assert all(r["status"] == "unknown" for r in unknown)
+    assert all(not r["analogue_lift_pp"] for r in off + unknown)
+    out = ['<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="934" '
+           'viewBox="0 0 1200 934" role="img" aria-labelledby="title desc">',
+           '<title id="title">The twenty conditions at the 16 December 2026 close</title>',
+           '<desc id="desc">Only Q09 is fresh. Five conditions continue and Q16 returned too early. '
+           'Compare lift over matched US months at a fresh onset with lift for the current status. '
+           'The lists below separate six inactive conditions from seven with missing evidence.</desc>',
+           '<rect width="1200" height="934" fill="#fff"/>',
+           '<g font-family="Arial, Liberation Sans, sans-serif" fill="#132f42">']
+
+    def text(a, b, s, size=17, color=INK, weight=400, anchor="start"):
+        out.append(f'<text x="{a}" y="{b}" font-size="{size}" font-weight="{weight}" '
+                   f'fill="{color}" text-anchor="{anchor}">{escape(str(s))}</text>')
+
+    def line(a, b, c, d, color=RULE, width=1):
+        out.append(f'<line x1="{a}" x2="{c}" y1="{b}" y2="{d}" stroke="{color}" stroke-width="{width}"/>')
+
+    def box(a, b, w, h, fill):
+        out.append(f'<rect x="{a}" y="{b}" width="{w}" height="{h}" fill="{fill}"/>')
+
+    def marker(a, b, c, fill):
+        out.append(f'<circle cx="{a}" cy="{b}" r="6" stroke="{c}" stroke-width="2.5" fill="{fill}"/>')
+
+    def target(r):
+        return f"{r['market']} {'↑' if r['direction'] == 'up' else '↓'}   {r['horizon_sessions']}"
+
+    def coordinate(value):
+        assert -25 <= value <= 45
+        return round(734 + 4 * value, 2)
+
+    text(26, 34, "C09    /    US CONDITIONS", 15, POS, 700)
+    text(1174, 34, "16 DEC 2026    •    PROVISIONAL    /    DXY THROUGH 15 DEC", 15, MUTED, 700, "end")
+    text(26, 76, "Only the 21-session SPX downside signal is fresh.", 34, INK, 700)
+    text(26, 108, "Five flags continued and one returned too early. All six had less lift on repeats than at onset.", 20, MUTED)
+    marker(34, 142, US, "#fff")
+    text(50, 148, "Fresh episodes", 17, US, 700)
+    marker(228, 142, POS, POS)
+    text(244, 148, "Same status as now", 17, POS, 700)
+    text(1174, 148, "Lift in percentage points over the matched US rate", 17, MUTED, 400, "end")
+    box(17, 166, 1166, 39, "#eaf0f4")
+    for left, label in [(27, "ID / Grade"), (120, "Input"), (369, "Sessions"), (491, "Flag · month")]:
+        text(left, 191, label, 15, INK, 700)
+    for tick in [-20, 0, 20, 40]:
+        text(coordinate(tick), 191, signed(tick, 0), 15, MUTED, 700, "middle")
+    for right, label in [(984, "Fresh"), (1064, "As now"), (1172, "Hits / total")]:
+        text(right, 191, label, 15, INK, 700, "end")
+    for i in range(7):
+        if i == 0 or i % 2 == 0:
+            box(17, 205 + i*40, 1166, 40, "#fff1cf" if i == 0 else "#f3f7f9")
+    for tick in [-20, 0, 20, 40]:
+        u = coordinate(tick)
+        line(u, 205, u, 485, "#8098a6" if tick == 0 else RULE)
+    for i, r in enumerate(on):
+        q = r["id"]
+        fresh, same = float(by_id[q]["lift_pp"]), float(r["analogue_lift_pp"])
+        assert (abs(same - fresh) < 1e-8 if i == 0 else fresh > same)
+        y = 225 + 40 * i
+        c = POS if same > 0 else NEG
+        text(27, y+6, q, 17, INK, 700)
+        text(83, y+6, r["grade"], 17, MUTED, 700)
+        text(120, y+6, LABEL[q])
+        text(369, y+6, target(r), 17, INK, 700)
+        status = {"fresh": "Fresh", "continuing": "Ongoing", "cooldown": "Early repeat"}[r["status"]]
+        text(491, y+6, f"{status}  ·  {r['run_month_number']}", 16)
+        a, b = coordinate(fresh), coordinate(same)
+        line(a, y, b, y, "#9db1bd", 3)
+        marker(a, y, US, "#fff")
+        marker(b, y, c, c)
+        text(984, y+6, signed(fresh), 17, US, 400, "end")
+        text(1064, y+6, signed(same), 17, c, 700, "end")
+        text(1172, y+6, f"{r['analogue_hits']} / {r['analogue_n']}", 17, INK, 400, "end")
+    text(26, 513, "Grades apply to fresh episodes. Hits count observations with the same flag status, across all run lengths.", 17, INK, 700)
+    text(26, 539, "Repeated months overlap. The 259 Q12 months came from 23 runs. Only two runs reached month 28 with a measured return.", 17, MUTED)
+    text(26, 565, "Q09 began when SPX entered a 10% drawdown. Its permits turn was 120 days old and had already reversed.", 17, MUTED)
+    line(20, 588, 1180, 588)
+    line(594, 603, 594, 873)
+    text(26, 622, "Off   /   6", 22, INK, 700)
+    text(616, 622, "Insufficient evidence   /   7", 22, INK, 700)
+    reasons = {
+        "Q03": "Factory hours had no qualifying downturn",
+        "Q08": "No confidence upturn. NDX trend test fails",
+        "Q13": "Orders signal needs SPX above 200d mean",
+        "Q17": "No downturn in joint SPX and DXY hits",
+        "Q04": "Baa signal needs RUT above 200d mean",
+        "Q06": "No qualifying 2s10s steepening",
+        "Q02": "Initial claims growth has 4 of 7 assessments",
+        "Q07": "ISM jobs and orders stale",
+        "Q11": "ISM orders stale. 4 of 5 assessments",
+        "Q14": "Continuing claims growth has 4 of 7",
+        "Q15": "Sahm measure has 6 of 7 assessments",
+        "Q20": "ISM jobs stale",
+        "Q05": "Continuing claims growth has 4 of 7",
+    }
+    assert set(reasons) == {r["id"] for r in off + unknown}
+    for left, rows in [(26, off), (616, unknown)]:
+        for i, r in enumerate(rows):
+            y = 654 + 33*i
+            text(left, y, r["id"], 16, INK, 700)
+            text(left+49, y, r["grade"], 16, MUTED, 700)
+            text(left+81, y, target(r), 16, INK)
+            text(left+190, y, reasons[r["id"]], 16, MUTED)
+    box(0, 888, 1200, 46, INK)
+    text(26, 917, "Moves use target sessions from the next close. Q09 needs a 10% or deeper drawdown at month-end to remain on.", 17, "#fff", 700)
+    out += ["</g>", "</svg>"]
+    return "\n".join(out) + "\n"
+
+
 if __name__ == "__main__":
     with (ROOT / "odds_map.csv").open() as source:
         order = list(csv.DictReader(source))
@@ -298,3 +419,6 @@ if __name__ == "__main__":
     with (ROOT / "horizon_counts.csv").open() as source:
         counts = {r["id"]: r for r in csv.DictReader(source)}
     (ROOT / "horizon_chart.svg").write_text(horizon_chart(order, counts))
+    with (ROOT / "odds_now.csv").open() as source:
+        now = list(csv.DictReader(source))
+    (ROOT / "odds_now.svg").write_text(snapshot(order, now))

@@ -18,7 +18,7 @@ All 15 are **B**. Each had at least 10 pp of US lift and positive geographic tra
 
 **The size of a miss matters.** In Q12, Q15, Q16 and Q17 the index rose on average despite a negative median over 126 sessions. Two of the largest misses describe the same Nasdaq rally. [All five six-month equity distributions](equity_paths.svg)
 
-The outcome counts sessions from the first close after the decision. Growth means year over year. The [release checks](odds_map.md#could-the-desk-have-seen-the-turn) separate dated inputs from revised history. For Q09 the dated permits archive covers the current turn and 11/22 US cases. The right comparison for a repeated flag is in the [as-of table](odds_now.csv). The table below always describes fresh US episodes. The held column is the change against the matched rate in other markets, in percentage points.
+The outcome counts sessions from the first close after the decision. Growth means year over year. The [release checks](odds_map.md#could-the-desk-have-seen-the-turn) separate dated inputs from revised history. For Q09 the dated permits archive covers the current turn and 11/22 US cases. For the six repeats see [lift by current status](odds_now.svg) and the [as-of table](odds_now.csv). The table below always describes fresh US episodes. The held column is the change against the matched rate in other markets, in percentage points.
 
 | Rank · ID | Condition | Market · sessions | US hits vs matched | Held pp | At cut | Main limitation |
 | --- | --- | --- | --- | --- | --- | --- |
