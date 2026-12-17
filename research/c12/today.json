@@ -67,7 +67,7 @@
     },
     "nearest_hit_rate": 0.6,
     "n": 10,
-    "caveat": "Last pre-decision 17:00 NY close to one observed session after the first strictly later close. Hit = home FX down. Same-bank descriptive sample. Surprise unknown. Conditional signs are scenarios only. fixed-tenor dilution BoE and ECB in the same day-0 window. BoJ falls inside +1. Unconditional ten by realized decision include 10 × hold. Target pricing is outside their [-3.3, +8.0] bp range. Some neighbours lack target fields. See matched_fields in nearest.csv.",
+    "caveat": "Last pre-decision 17:00 NY close to one observed session after the first strictly later close. Hit = home FX down. Same-bank descriptive sample. Surprise unknown. Conditional signs are scenarios only. Pricing limitations include fixed-tenor dilution. BoE and ECB in the same day-0 window. BoJ falls inside +1. The unconditional ten include 10 holds. No exact zero surprises in this bank’s history. The zero scenario preserves the baseline ranks. Target pricing is outside their [-3.3, +8.0] bp range. Some neighbours lack target fields. See matched_fields in nearest.csv.",
     "as_of": "2026-12-17T11:42:03Z"
   },
   {
@@ -138,7 +138,7 @@
     },
     "nearest_hit_rate": 0.6,
     "n": 10,
-    "caveat": "Last pre-decision 17:00 NY close to one observed session after the first strictly later close. Hit = home FX down. Same-bank descriptive sample. Surprise unknown. Conditional signs are scenarios only. third-party OIS model BoE and ECB in the same day-0 window. BoJ falls inside +1. Unconditional ten by realized decision include 10 × hold. Target pricing is outside their [-2.6, +7.0] bp range. Some neighbours lack target fields. See matched_fields in nearest.csv.",
+    "caveat": "Last pre-decision 17:00 NY close to one observed session after the first strictly later close. Hit = home FX down. Same-bank descriptive sample. Surprise unknown. Conditional signs are scenarios only. Pricing limitations include third-party OIS model. BoE and ECB in the same day-0 window. BoJ falls inside +1. The unconditional ten include 10 holds. Target pricing is outside their [-2.6, +7.0] bp range. Some neighbours lack target fields. See matched_fields in nearest.csv.",
     "as_of": "2026-12-17T11:42:03Z"
   },
   {
@@ -209,7 +209,7 @@
     },
     "nearest_hit_rate": 0.7,
     "n": 10,
-    "caveat": "Last pre-decision 17:00 NY close to one observed session after the first strictly later close. Hit = home FX down. Same-bank descriptive sample. Surprise unknown. Conditional signs are scenarios only. Release time unfixed. Japan CPI shares the day-0 window. Provisional 16 Dec snapshot. Refresh at the actual pre-decision close. fixed-tenor dilution Unconditional ten by realized decision include 6 × hold, 3 × hike, 1 × non-rate. Some neighbours lack target fields. See matched_fields in nearest.csv.",
+    "caveat": "Last pre-decision 17:00 NY close to one observed session after the first strictly later close. Hit = home FX down. Same-bank descriptive sample. Surprise unknown. Conditional signs are scenarios only. Release time unfixed. Japan CPI shares the day-0 window. Provisional 16 Dec snapshot. Refresh at the actual pre-decision close. Pricing limitations include fixed-tenor dilution. The unconditional ten include 6 holds, 3 hikes, 1 non-rate decision. Some neighbours lack target fields. See matched_fields in nearest.csv.",
     "as_of": "2026-12-17T11:42:03Z"
   },
   {
@@ -280,7 +280,7 @@
     },
     "nearest_hit_rate": 0.5,
     "n": 10,
-    "caveat": "Last pre-decision 17:00 NY close to one observed session after the first strictly later close. Hit = home FX down. Same-bank descriptive sample. Surprise unknown. Conditional signs are scenarios only. Provisional 16 Dec snapshot. Refresh at the actual pre-decision close. No comparable weekly repricing. Pricing stale by 1 calendar day(s). Yield stale by 1 calendar day(s). multi-meeting/dilution | intervening decision or reset Unconditional ten by realized decision include 8 × hold, 1 × hike, 1 × cut. Some neighbours lack target fields. See matched_fields in nearest.csv.",
+    "caveat": "Last pre-decision 17:00 NY close to one observed session after the first strictly later close. Hit = home FX down. Same-bank descriptive sample. Surprise unknown. Conditional signs are scenarios only. Provisional 16 Dec snapshot. Refresh at the actual pre-decision close. No comparable weekly repricing. Pricing stale by 1 calendar day. Yield stale by 1 calendar day. Pricing limitations include multi-meeting/dilution, intervening decision or reset. The unconditional ten include 8 holds, 1 hike, 1 cut. No exact zero surprises in this bank’s history. The zero scenario preserves the baseline ranks. Some neighbours lack target fields. See matched_fields in nearest.csv.",
     "as_of": "2026-12-17T11:42:03Z"
   },
   {
@@ -351,7 +351,7 @@
     },
     "nearest_hit_rate": 0.4,
     "n": 10,
-    "caveat": "Last pre-decision 17:00 NY close to one observed session after the first strictly later close. Hit = home FX down. Same-bank descriptive sample. Surprise unknown. Conditional signs are scenarios only. Daily DXY proxy for USD. Provisional 16 Dec snapshot. Refresh at the actual pre-decision close. No comparable weekly repricing. intervening decision or reset Unconditional ten by realized decision include 6 × hold, 4 × hike. Some neighbours lack target fields. See matched_fields in nearest.csv.",
+    "caveat": "Last pre-decision 17:00 NY close to one observed session after the first strictly later close. Hit = home FX down. Same-bank descriptive sample. Surprise unknown. Conditional signs are scenarios only. Daily DXY proxy for USD. Provisional 16 Dec snapshot. Refresh at the actual pre-decision close. No comparable weekly repricing. Pricing limitations include intervening decision or reset. The unconditional ten include 6 holds, 4 hikes. Some neighbours lack target fields. See matched_fields in nearest.csv.",
     "as_of": "2026-12-17T11:42:03Z"
   },
   {
@@ -422,7 +422,7 @@
     },
     "nearest_hit_rate": 0.6,
     "n": 10,
-    "caveat": "Last pre-decision 17:00 NY close to one observed session after the first strictly later close. Hit = home FX down. Same-bank descriptive sample. Surprise unknown. Conditional signs are scenarios only. Provisional 16 Dec snapshot. Refresh at the actual pre-decision close. Unconditional ten by realized decision include 10 × hold. Target pricing is outside their [-3.3, +8.0] bp range. Some neighbours lack target fields. See matched_fields in nearest.csv.",
+    "caveat": "Last pre-decision 17:00 NY close to one observed session after the first strictly later close. Hit = home FX down. Same-bank descriptive sample. Surprise unknown. Conditional signs are scenarios only. Provisional 16 Dec snapshot. Refresh at the actual pre-decision close. The unconditional ten include 10 holds. No exact zero surprises in this bank’s history. The zero scenario preserves the baseline ranks. Target pricing is outside their [-3.3, +8.0] bp range. Some neighbours lack target fields. See matched_fields in nearest.csv.",
     "as_of": "2026-12-17T11:42:03Z"
   },
   {
@@ -493,7 +493,7 @@
     },
     "nearest_hit_rate": 0.6,
     "n": 10,
-    "caveat": "Last pre-decision 17:00 NY close to one observed session after the first strictly later close. Hit = home FX down. Same-bank descriptive sample. Surprise unknown. Conditional signs are scenarios only. Provisional 16 Dec snapshot. Refresh at the actual pre-decision close. third-party OIS model less Dec Unconditional ten by realized decision include 10 × hold. Some neighbours lack target fields. See matched_fields in nearest.csv.",
+    "caveat": "Last pre-decision 17:00 NY close to one observed session after the first strictly later close. Hit = home FX down. Same-bank descriptive sample. Surprise unknown. Conditional signs are scenarios only. Provisional 16 Dec snapshot. Refresh at the actual pre-decision close. Pricing limitations include third-party OIS model less Dec. The unconditional ten include 10 holds. Some neighbours lack target fields. See matched_fields in nearest.csv.",
     "as_of": "2026-12-17T11:42:03Z"
   },
   {
@@ -564,7 +564,7 @@
     },
     "nearest_hit_rate": 0.6,
     "n": 10,
-    "caveat": "Last pre-decision 17:00 NY close to one observed session after the first strictly later close. Hit = home FX down. Same-bank descriptive sample. Surprise unknown. Conditional signs are scenarios only. Provisional 16 Dec snapshot. Refresh at the actual pre-decision close. Incomplete two-year yield history at this close. multi-meeting/dilution Unconditional ten by realized decision include 10 × hold. Some neighbours lack target fields. See matched_fields in nearest.csv.",
+    "caveat": "Last pre-decision 17:00 NY close to one observed session after the first strictly later close. Hit = home FX down. Same-bank descriptive sample. Surprise unknown. Conditional signs are scenarios only. Provisional 16 Dec snapshot. Refresh at the actual pre-decision close. Incomplete two-year yield history at this close. Pricing limitations include multi-meeting/dilution. The unconditional ten include 10 holds. Some neighbours lack target fields. See matched_fields in nearest.csv.",
     "as_of": "2026-12-17T11:42:03Z"
   },
   {
@@ -635,7 +635,7 @@
     },
     "nearest_hit_rate": 0.6,
     "n": 10,
-    "caveat": "Last pre-decision 17:00 NY close to one observed session after the first strictly later close. Hit = home FX down. Same-bank descriptive sample. Surprise unknown. Conditional signs are scenarios only. Provisional 16 Dec snapshot. Refresh at the actual pre-decision close. No comparable weekly repricing. Pricing stale by 1 calendar day(s). Yield stale by 1 calendar day(s). multi-meeting/dilution | intervening decision or reset Unconditional ten by realized decision include 6 × hold, 3 × hike, 1 × cut. Some neighbours lack target fields. See matched_fields in nearest.csv.",
+    "caveat": "Last pre-decision 17:00 NY close to one observed session after the first strictly later close. Hit = home FX down. Same-bank descriptive sample. Surprise unknown. Conditional signs are scenarios only. Provisional 16 Dec snapshot. Refresh at the actual pre-decision close. No comparable weekly repricing. Pricing stale by 1 calendar day. Yield stale by 1 calendar day. Pricing limitations include multi-meeting/dilution, intervening decision or reset. The unconditional ten include 6 holds, 3 hikes, 1 cut. Some neighbours lack target fields. See matched_fields in nearest.csv.",
     "as_of": "2026-12-17T11:42:03Z"
   }
 ]

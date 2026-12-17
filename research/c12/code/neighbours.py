@@ -84,9 +84,10 @@ def readouts(decisions, pending):
         for key, desc in [('price_date', 'Pricing'), ('y2_date', 'Yield')]:
             if pd.notna(r[key]) and r[key] < r.pre_date:
                 lag = (pd.Timestamp(r.pre_date) - pd.Timestamp(r[key])).days
-                caveats.append(f'{desc} stale by {lag} calendar day(s).')
+                unit = 'day' if lag == 1 else 'days'
+                caveats.append(f'{desc} stale by {lag} calendar {unit}.')
         if pd.notna(r.get('price_note')):
-            caveats.append(r.price_note)
+            caveats.append('Pricing limitations include ' + r.price_note.replace(' | ', ', ') + '.')
         if r.date == '2026-12-17':
             caveats.append('BoE and ECB in the same day-0 window. BoJ falls inside +1.')
         plain = None
@@ -107,9 +108,11 @@ def readouts(decisions, pending):
                 frame[f'down_{h}_of_10'] = matches[f'fx_{h}_pct'].lt(0).sum()
             tables.append(frame)
         assert plain is not None
-        counts = plain.action.fillna('non-rate').value_counts()
-        caveats.append('Unconditional ten by realized decision include ' +
-                       ', '.join(f'{n} × {act}' for act, n in counts.items()) + '.')
+        counts = plain.action.fillna('non-rate decision').value_counts()
+        mix = [f"{n} {act}{'s' if n != 1 else ''}" for act, n in counts.items()]
+        caveats.append('The unconditional ten include ' + ', '.join(mix) + '.')
+        if not decisions.loc[decisions.bank.eq(r.bank), 'surprise_sign'].eq(0).any():
+            caveats.append('No exact zero surprises in this bank’s history. The zero scenario preserves the baseline ranks.')
         if pd.notna(r.priced_bp):
             lo, hi = plain.priced_bp.min(), plain.priced_bp.max()
             if r.priced_bp < lo or r.priced_bp > hi:

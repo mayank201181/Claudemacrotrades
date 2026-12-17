@@ -164,6 +164,37 @@ def ledger(e):
     print('D03 ledger, early clock diagnostic and UK replication passed.')
 
 
+def report_checks(e, targets):
+    """Check the small samples, rounding and denominators cited in the note."""
+    uk = e[e.kind.eq('decision') & e.bank.eq('BoE')]
+    today = targets[targets.bank.eq('BoE') & targets.date.eq('2026-12-17')].iloc[0]
+    assert uk.z_5d.le(today.z_5d).sum() == 2 and uk.z_5d.count() == 281
+    assert not uk.loc[uk.z_5d.le(today.z_5d), 'action'].eq('hike').any()
+    assert uk.tff_pctile.le(today.tff_pctile).sum() == 3 and uk.tff_pctile.count() == 151
+    assert today.tff_net == -6549 and today.tff_change == -13693 and today.tff_n == 157
+    euro = targets[targets.bank.eq('ECB') & targets.date.eq('2026-12-17')].iloc[0]
+    cross = 100 * ((100 + today.fx_5d_pct) / (100 + euro.fx_5d_pct) - 1)
+    assert round(cross, 2) == -.22
+    assert round(today.priced_bp, 1) == 17.7 and round(today.repricing_bp, 1) == 2.8
+    same = uk[uk.price_method.eq(today.price_method) & uk.priced_bp.ge(17.5)]
+    assert len(same) == 16 and same.action.eq('hike').all()
+    table = read('splits.csv')
+    for h in WINDOWS:
+        a = table[table['sample'].eq('scheduled') & table.horizon.eq(h) & table.feature.eq('rv_ratio')]
+        assert a.loc[a.group.eq('All'), ['hit_rank', 'median_rank']].eq(1).all().all()
+        if h == 1:
+            assert len(a) == 8 and a.hit_gap_pp.lt(0).all()
+    n = read('nearest.csv')
+    dec = n[n.scenario.eq('unknown') & n.date.str.startswith('2026-12')]
+    for bank, high in [('BoE', 8.0), ('ECB', 7.0)]:
+        g = dec[dec.event.eq(bank)]
+        assert len(g) == 10 and g.action.eq('hold').all() and round(g.priced_bp.max(), 1) == high
+    assert dec[dec.event.eq('BoE')].tff_pctile.isna().sum() == 6
+    jpy = dec[dec.event.eq('BoJ') & dec.action.eq('hike')]
+    assert len(jpy) == 3 and jpy.fx_1_pct.lt(0).all()
+    print('Report denominators and rare-state claims checked.')
+
+
 def check_history(e, targets):
     """Use index positions and NumPy slices instead of the rolling pandas estimator."""
     from panel import load_panels
@@ -242,6 +273,7 @@ def main():
     clocks(e, targets)
     publication(e, targets)
     ledger(e)
+    report_checks(e, targets)
     if args.cache:
         check_history(e, targets)
 

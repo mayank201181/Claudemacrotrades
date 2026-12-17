@@ -202,7 +202,8 @@ def similar(n, pending):
            'For +1 use the last pre-decision 17:00 NY close → one observed session after the first strictly later close. '
            'US uses daily DXY. **Unknown** omits surprise. The other columns add the standardized sign of '
            'delivered less priced as a distance coordinate. Each shows **falls / 10 · same-sign count**. '
-           'These are hypothetical rerankings, so a zero-sign target can have no exact zeros among its ten.', '',
+           'These are hypothetical rerankings. BoE and BoC have no exact zero surprises. Their zero targets '
+           'add the same squared distance to every candidate and leave the baseline ranking unchanged.', '',
            '| Target | Unknown | Negative | Zero | Positive |',
            '|---|---:|---:|---:|---:|']
     for (event, date), g in n.groupby(['event', 'date'], sort=False):
