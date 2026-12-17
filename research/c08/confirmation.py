@@ -49,7 +49,7 @@ def reference():
 def read_prices():
     """Collect aligned, unfilled observations. Require explicit availability for markets."""
     def table(stem):
-        x = pd.read_csv(CACHE / (stem + ".csv"), index_col="date", parse_dates=["date"],
+        x = pd.read_csv(CACHE / (stem + ".csv"), index_col="date", parse_dates=["date"], low_memory=False,
                         float_precision="round_trip")
         if not x.index.is_unique or not x.index.is_monotonic_increasing:
             raise ValueError(f"Bad ordering in {stem}")
