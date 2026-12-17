@@ -14,6 +14,17 @@ def period(value):
 def es_data(body):return json.loads(body)
 @lru_cache(maxsize=3)
 def oc_data(body):return list(csv.DictReader(io.StringIO(body.decode('utf-8-sig'))))
+def ilo_rows(rows,keys):
+    """ILOSTAT rplumber CSV (type=both) -> SDMX-CSV rows. sdmx.ilo.org answers 403 to cloud runners since 14 Dec 2026.
+    The flow, frequency and classification are fixed by the request URL; SOURCE is matched by area, because rplumber
+    labels sources in English where the SDMX feed used the survey's own name, so an area with two sources is refused."""
+    area=keys.get('REF_AREA');mine=[r for r in rows if r.get('ref_area')==area]
+    if len({r.get('source') for r in mine})>1:raise ValueError('ILO area has more than one source: '+str(area))
+    out=[]
+    for r in mine:
+        t=r['time'];t=t[:4]+'-'+t[4:] if len(t)>4 and t[4] in 'QM' else t
+        out.append({**{k:v for k,v in keys.items()},'TIME_PERIOD':t,'OBS_VALUE':r.get('obs_value',''),'OBS_STATUS':r.get('obs_status','')})
+    return out
 def parse(body,row):
     p=row['params']
     if p.get('format')=='es':
@@ -33,8 +44,9 @@ def parse(body,row):
             values=j['value'];v=values.get(str(idx)) if isinstance(values,dict) else values[idx]
             if v is not None:out[period(code)]=float(v)
     else:
-        out={}
-        for r in oc_data(body):
+        out={};rows=oc_data(body)
+        if rows and 'ref_area' in rows[0]:rows=ilo_rows(rows,p['keys'])
+        for r in rows:
             if any(r.get(k)!=v for k,v in p['keys'].items()):continue
             if r.get('OBS_STATUS') in ['L','M'] or not r.get('OBS_VALUE'):continue
             d=period(r['TIME_PERIOD']);v=float(r['OBS_VALUE'])*(10**int(r.get('UNIT_MULT',0) or 0) if p.get('natural_unit') else 1)
