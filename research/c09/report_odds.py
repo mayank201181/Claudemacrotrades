@@ -2,13 +2,10 @@
 from __future__ import annotations
 
 from collections import Counter
-from datetime import date, timedelta
-from functools import lru_cache
 
 import pandas as pd
 
 from evidence import HERE, ERAS, REGIMES, load
-from turn_attribution import assess, rows as records
 
 
 def pct(x):
@@ -71,22 +68,6 @@ def anchor(qid):
     return f"[{qid}](#{qid.lower()})"
 
 
-@lru_cache(1)
-def permit_window():
-    """Only age releases already public at the cut. No later data or market state."""
-    through = date(2026, 12, 16)
-    end = date(2026, 12, 31)
-    days = timedelta(days=1)
-    assert end-30*days <= through
-    tape = [(date.fromisoformat(r["available"]), int(r["direction"]), r["eligible"] == "1")
-            for r in records("discovery_clocks.csv.gz") if r["signal"] == "2378"]
-    assert max(t[0] for t in tape) <= through
-    result = assess(tape, 1, end, end-270*days, end-30*days)
-    assert result["turn"] == date(2026, 8, 18) and result["reports"] == 8
-    assert result["opposite_in_window"] + 30*days == date(2026, 12, 18)
-    return result
-
-
 def topline(data):
     # Keep the dated prose coupled to exact record identities.
     now, us, x = data["now"], data["by_id"], data["episodes"]
@@ -112,7 +93,9 @@ def topline(data):
     assert not too_soon.quality_1.any() and not too_soon.unchanged.any()
     assert today.latest_turn_still_opposite and int(clocks.unchanged.sum()) == 10
     assert int(clocks.last_sign_opposite.sum()) == 9
-    assert today.leg1_signal_id == 2378 and permit_window()["reports"] >= today.min_assessments
+    aging = data["calendar"].loc["Q09"]
+    assert today.leg1_signal_id == 2378 and aging.leg1_reports_at_end == 8
+    assert aging.leg1_turn_at_end == "2026-08-18" and aging.leg1_later_opposite_at_end == "2026-11-18"
     comparison = data["challenges"].loc["Q09"]
     return (
         "**Only Q09 was newly active at the 16 December 2026 close.** It suggests a small, short-lived "
@@ -135,9 +118,10 @@ def topline(data):
         f"SPX ended {move(similar.change.iloc[0])} over that horizon. "
         "Only [five of the 22 cases](permit_history.svg) finished lower at all three horizons.",
         "**What would change the reading?** The reversal reaches 30 days on 18 December. "
-        "Both turns would be inside the 31 December window, which already has eight known reports. "
-        "The August upturn remains eligible. A month-end drawdown smaller than 10% would switch Q09 off. "
-        "Only a completed month-end matches the historical decisions."
+        "Both turns still fit the 31 December window. A month-end drawdown smaller than 10% would "
+        "switch Q09 off. Above the 200-session average, Q13 could turn on in the opposite direction. "
+        "Both can coexist. Only a completed month-end matches the historical decisions. "
+        "[Month-end conditions](odds_map.md#month-end-conditions)"
     )
 
 
@@ -229,6 +213,39 @@ def at_cut(data):
         "with only +2.0 pp of lift over 25 continuing months. Q16 restarted too soon and has six "
         "historical recurrences. These rows cannot be combined into a single probability.",
     ]
+
+def calendar_conditions(data):
+    info = data["calendar"]
+    possible = info.query("conditional_category == 'fresh'")
+    assert list(possible.index) == ["Q09", "Q13", "Q04"]
+    assert list(possible.state) == ["dd10", "bull", "above_ma"]
+    assert list(possible.leg1_turn_at_end) == ["2026-08-18", "2026-11-07", "2026-07-07"]
+    assert (info.release_side_asof == info.release_side_at_end).all()
+    assert info.loc["Q10", "leg1_turn_at_end"] == "2026-11-17"
+    assert set(info.query("conditional_category == 'unresolved'").index) == {
+        "Q02", "Q05", "Q07", "Q11", "Q14", "Q15", "Q20"}
+    return [
+        "## Month-end conditions",
+        "**Q09 and Q13 already meet the release and spacing requirements for 31 December.** "
+        "The 30-day minimum excludes prints after 1 December. This table shows which 21-session "
+        "conditions could be fresh, assuming the archived release dates hold. The market close, "
+        "data freshness and prior-day phase still have to be observed.",
+        table(["SPX at the 31 December close", "Drawdown at least 10%", "Drawdown below 10%"],
+              [["At or below its 200-session mean", "Q09 down", "Neither"],
+               ["Above its 200-session mean", "Q09 down and Q13 up", "Q13 up"]]),
+        "The 18 August upturn in permits growth and the 7 November downturn in the annual change in "
+        "Philly Fed new orders both fit. Q13’s 22/23 history relies on a revised survey, an assumed "
+        "publication lag and selection from the full search. "
+        "The two conditions have separate estimates. No joint probability was tested. "
+        "For the Russell 2000, Q04 (C) could be fresh if the index is above its own 200-session mean. "
+        "Its 7 July Baa narrowing still fits the 180-day limit. Its geographic lift was negative.",
+        "On the archived ledger, aging the prints alone changes no question’s release qualification. "
+        "Q10's qualifying turn would move from 18 September to 17 November, still a continuation if "
+        "the state holds. Q03, Q06, Q08 and Q17 lack a required turn. Q02, Q05 and Q14 have stale "
+        "claims data, Q07, Q11 and Q20 have stale survey histories and Q15 has six of seven required "
+        "assessments. Keep those seven unresolved. [All 20 release windows](month_end.csv)",
+    ]
+
 
 def local_support(data):
     near = data["support"]
@@ -331,6 +348,7 @@ def full(data):
         "[First 15](leads_for_pm.md) · [Full CSV](odds_map.csv) · [Snapshot](odds_now.csv) · "
         "[Transfers](holdout.csv) · [All paths](odds_episodes.csv) · [Failures](#misses) · [Study](study.md)",
         *at_cut(data),
+        *calendar_conditions(data),
         "## The 20 locked questions",
         grades,
         "Rank preserves the [discovery order](shortlist.csv) within grade. **US hits** count distinct "
@@ -477,6 +495,7 @@ def data_for_report():
                 cells.extend(["up" if c.quote_sign == 1 else "down", picture(c), pts(c.lift_pp)])
             spot.append(cells)
     return dict(rows=rows, by_id=by_id, spot=spot, now=load("odds_now"),
+                calendar=load("month_end").set_index("id"),
                 transfer_dates=load("transfer_dates"), matching=load("matching").set_index("id"),
                 support=load("neighbour_support").set_index("id"), members=load("neighbour_cells"),
                 timing=load("turn_attribution"), challenges=load("redteam_b").set_index("id"),

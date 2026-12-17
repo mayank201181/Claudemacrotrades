@@ -8,7 +8,7 @@ Since 2018 the lift was +2.2 pp in just three cases. Across held markets it was 
 
 SPX was below its 200-session average, the Fed phase was hiking and VIX was high. Of the 22 cases, only 29 April 2022 had all three readings recorded together. SPX ended -1.30% over that horizon. Only [five of the 22 cases](permit_history.svg) finished lower at all three horizons.
 
-**What would change the reading?** The reversal reaches 30 days on 18 December. Both turns would be inside the 31 December window, which already has eight known reports. The August upturn remains eligible. A month-end drawdown smaller than 10% would switch Q09 off. Only a completed month-end matches the historical decisions.
+**What would change the reading?** The reversal reaches 30 days on 18 December. Both turns still fit the 31 December window. A month-end drawdown smaller than 10% would switch Q09 off. Above the 200-session average, Q13 could turn on in the opposite direction. Both can coexist. Only a completed month-end matches the historical decisions. [Month-end conditions](odds_map.md#month-end-conditions)
 
 **16 B, four C, no A or D.** All 20 passed the three-era and neighbourhood checks. Sixteen transferred with positive lift to the sealed economies. None cleared the full search. The US median lift of +31.4 pp fell to +5.4 pp abroad and +0.2 pp across other active US months. These selected conditional frequencies would overstate the evidence if used as forecast probabilities.
 
@@ -33,6 +33,19 @@ The December observation is provisional. One fresh onset, five continuations and
 Of 486 US onsets, 81 had a later opposing turn inside the lookback. Another 44 already had one by the decision, too recent to enter the lookback. The last known turn still opposed at least one required leg in 112 cases. For Q09 this was 9/22. For Q10 at the cut an October reversal had itself reversed by 17 November. [Trace every decision](turn_attribution.csv).
 
 The grade belongs to the fresh condition. For continuations the counts are active months following another active month. Cooldown counts restarts too close to the previous retained onset. Both sets of months may overlap. For example, the opposing SPX reading in Q18 is continuing, with only +2.0 pp of lift over 25 continuing months. Q16 restarted too soon and has six historical recurrences. These rows cannot be combined into a single probability.
+
+## Month-end conditions
+
+**Q09 and Q13 already meet the release and spacing requirements for 31 December.** The 30-day minimum excludes prints after 1 December. This table shows which 21-session conditions could be fresh, assuming the archived release dates hold. The market close, data freshness and prior-day phase still have to be observed.
+
+| SPX at the 31 December close | Drawdown at least 10% | Drawdown below 10% |
+| --- | --- | --- |
+| At or below its 200-session mean | Q09 down | Neither |
+| Above its 200-session mean | Q09 down and Q13 up | Q13 up |
+
+The 18 August upturn in permits growth and the 7 November downturn in the annual change in Philly Fed new orders both fit. Q13’s 22/23 history relies on a revised survey, an assumed publication lag and selection from the full search. The two conditions have separate estimates. No joint probability was tested. For the Russell 2000, Q04 (C) could be fresh if the index is above its own 200-session mean. Its 7 July Baa narrowing still fits the 180-day limit. Its geographic lift was negative.
+
+On the archived ledger, aging the prints alone changes no question’s release qualification. Q10's qualifying turn would move from 18 September to 17 November, still a continuation if the state holds. Q03, Q06, Q08 and Q17 lack a required turn. Q02, Q05 and Q14 have stale claims data, Q07, Q11 and Q20 have stale survey histories and Q15 has six of seven required assessments. Keep those seven unresolved. [All 20 release windows](month_end.csv)
 
 ## The 20 locked questions
 

@@ -25,6 +25,7 @@
 | [shortlist.csv](shortlist.csv), [holdout.csv](holdout.csv) | The exact discovery lock, then each question's separate comparison. Map rank only changes the display order by grade |
 | [holdout_surface.csv](holdout_surface.csv) | Aggregate comparisons for every other cell by family, mode and projection. No unshortlisted individual validation result is released |
 | [odds_map.csv](odds_map.csv), [odds_now.csv](odds_now.csv) | A graded question, then its distinct reading at the cut. A blank switched_on is unknown |
+| [month_end.csv](month_end.csv) | The same 20 release windows aged to 31 December, using only information available at the cut. Category is conditional on observing the required market state, current data and a valid phase. No later market observation enters |
 | [flag_history.csv.gz](flag_history.csv.gz), [run_support.csv](run_support.csv) | All 4,192 active US month-ends through November, including 240 without measurable outcomes. The summary separates onsets, continuations and early restarts |
 | [odds_splits.csv](odds_splits.csv), [odds_moves.csv](odds_moves.csv) | The US samples rematched within era or regime, and raw forward changes by ID |
 | [odds_comparisons.csv](odds_comparisons.csv), [transfer_markets.csv](transfer_markets.csv) | Pooled comparisons then their country components, including unavailable markets |
@@ -58,6 +59,7 @@ The example IDs are the three retrospective anchors and Q09. To rebuild the map 
 python research/c09/failure_paths.py
 python research/c09/evidence.py
 python -I research/c09/turn_attribution.py
+python research/c09/month_end.py
 python -I research/c09/odds_chart.py
 python research/c09/permit_history.py
 python research/c09/report_odds.py

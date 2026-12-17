@@ -287,6 +287,33 @@ def assess():
     assert displayed == list(table)[:15]
     print("Grade and rank, all era and regime comparisons, snapshot and top 15 agree.")
 
+def known_dates():
+    snapshot, calendar = keyed("odds_now", "id"), keyed("month_end", "id")
+    assert list(snapshot) == list(calendar)
+    last = date(2026, 12, 31)
+    for q, r in calendar.items():
+        now = snapshot[q]
+        assert now["as_of"] == r["as_of"] == str(CUT) and r["calendar_end"] == str(last)
+        assert r["status_asof"] == now["status"] and r["active_in_november"] == now["prior_active"]
+        assert r["release_side_asof"] == now["releases_met"] == r["release_side_at_end"]
+        assert r["required_per_leg"] == now["min_assessments"]
+        assert r["earliest"] < r["latest"] <= str(CUT)
+        assert (last-date.fromisoformat(r["latest"])).days >= 30
+        for stem in ("leg1_", "leg2_"):
+            assert r[stem+"reports_asof"] == now[stem+"reports"]
+            assert r[stem+"turn_asof"] == now[stem+"qualifying_turn"]
+            assert r[stem+"last_assessment_asof"] == now[stem+"latest_assessment"] <= str(CUT)
+            if r[stem+"turn_at_end"]:
+                assert r["earliest"] <= r[stem+"turn_at_end"] <= r["latest"]
+        if r["conditional_category"] == "fresh":
+            assert r["release_side_at_end"] == "True" and r["active_in_november"] == "False"
+            assert r["stale_without_updates"] == "False"
+            assert (last-date.fromisoformat(r["previous_retained"])).days > int(now["spacing_days"])
+    assert [q for q in calendar if calendar[q]["conditional_category"] == "fresh"] == ["Q09", "Q13", "Q04"]
+    assert calendar["Q09"]["leg1_later_opposite_at_end"] == "2026-11-18"
+    print("The conditional month-end table uses only dates already known at the cut.")
+
+
 def run_history():
     support = keyed("run_support", "id", "status")
     snapshot = keyed("odds_now", "id")
@@ -789,6 +816,7 @@ def main():
     allocation()
     original_three()
     assess()
+    known_dates()
     run_history()
     neighbours()
     reuse()
