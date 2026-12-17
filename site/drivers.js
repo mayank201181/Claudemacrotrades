@@ -67,17 +67,22 @@
     return `<svg class="dv-spark" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true">${zero}<polyline fill="none" stroke="var(--accent)" stroke-width="1.4" points="${v.map((y, i) => `${X(i).toFixed(1)},${Y(y).toFixed(1)}`).join(' ')}"/><circle cx="${X(v.length - 1)}" cy="${Y(v[v.length - 1])}" r="2" fill="var(--accent)"/></svg>`;
   }
 
+  function ageBadge(date, ...symbols) {
+    const keys = [date, ...symbols].map(encodeURIComponent).join(' ');
+    return `<span data-dv-age="${keys}">${window.MacroDeskLagLabel?.(date, ...symbols) || ''}</span>`;
+  }
+
   function through(date, esc, ...symbols) {
-    return date ? `<span class="muted small">to ${esc(date)}</span> ${window.MacroDeskLagLabel?.(date, ...symbols) || ''}` : '';
+    return date ? `<span class="muted small">to ${esc(date)}</span> ${ageBadge(date, ...symbols)}` : '';
   }
 
   function dollarBox(d, t, esc) {
     const D = d.dollar || {}, R = D.regime || {}, L = [];
     const dxy = (d.targets || []).find((x) => x.key === 'DXY');
-    if (dxy) L.push(`<b>DXY</b> 1d ${mv(dxy.moves['1d'], '%')} · 1w ${mv(dxy.moves['1w'], '%')} · 1m ${mv(dxy.moves['1m'], '%')} · 3m ${mv(dxy.moves['3m'], '%')} <span class="muted small">to ${esc(dxy.last_date)}</span> ${window.MacroDeskLagLabel?.(dxy.last_date, dxy.key) || ''}`);
+    if (dxy) L.push(`<b>DXY</b> 1d ${mv(dxy.moves['1d'], '%')} · 1w ${mv(dxy.moves['1w'], '%')} · 1m ${mv(dxy.moves['1m'], '%')} · 3m ${mv(dxy.moves['3m'], '%')} <span class="muted small">to ${esc(dxy.last_date)}</span> ${ageBadge(dxy.last_date, dxy.key)}`);
     for (const r of D.rates || []) {
       L.push(`<b>2y USD−${esc(r.ccy)}</b> ${f(r.diff_bp, 0)}bp <span class="muted small">(US ${f(r.us_2y)}%, ${esc(r.ccy)} ${f(r.other_2y)}% ${esc(r.source || '')})</span> ${through(r.as_of, esc, 'DIFF_' + r.ccy)}
-        <span class="small">Separate releases · US through ${esc(r.us_last)} ${window.MacroDeskLagLabel?.(r.us_last, 'US2Y') || ''} · ${esc(r.ccy)} through ${esc(r.other_last)} ${window.MacroDeskLagLabel?.(r.other_last, r.ccy === 'EUR' ? 'XECB' : 'JPY') || ''}</span> · 1d ${s(r.chg_1d, 0)} · 1w ${s(r.chg_1w, 0)} · 1m ${s(r.chg_1m, 0)}bp ${through(r.fit_to, esc, 'DIFF_' + r.ccy, 'FX')} · ${ord(r.pct_1y)} of 1y <span title="Spread percentile in its trailing year">${spark(r.spread_pct_spark, 70, 18)}</span>`
+        <span class="small">Separate releases · US through ${esc(r.us_last)} ${ageBadge(r.us_last, 'US2Y')} · ${esc(r.ccy)} through ${esc(r.other_last)} ${ageBadge(r.other_last, r.ccy === 'EUR' ? 'XECB' : 'JPY')}</span> · 1d ${s(r.chg_1d, 0)} · 1w ${s(r.chg_1w, 0)} · 1m ${s(r.chg_1m, 0)}bp ${through(r.fit_to, esc, 'DIFF_' + r.ccy, 'FX')} · ${ord(r.pct_1y)} of 1y <span title="Spread percentile in its trailing year">${spark(r.spread_pct_spark, 70, 18)}</span>`
         + `<br><span class="small">USD vs ${esc(r.ccy)} 1m ${mv(r.usd_1m, '%')}, of which the rate model explains ${mv(r.rate_model_1m, '%')} <span class="muted">(daily fit over 120 sessions, corr ${f(r.corr120)})</span>${ok(r.usd_1m) && ok(r.rate_model_1m) && Math.abs(r.usd_1m) >= 0.3 ? (Math.sign(r.usd_1m) === Math.sign(r.rate_model_1m) && Math.abs(r.rate_model_1m) >= Math.abs(r.usd_1m) / 2 ? ' · <b>rates explain most of it</b>' : ' · <b>most of the move is not rates</b>') : ''}</span>`);
     }
     const rk = D.risk || {};
@@ -287,12 +292,18 @@
     function stop() {
       window.clearTimeout(timer);
       document.removeEventListener('visibilitychange', check);
+      window.removeEventListener('focus', check);
       if (stopLagClock === stop) stopLagClock = null;
     }
     function check() {
       if (!box.isConnected || !active()) return stop();
       const now = Date.now(), markup = laggardBox(scan, esc, now);
-      if (markup !== shown) box.innerHTML = shown = markup;
+      if (markup !== shown) {
+        const market = d => d.querySelector(':scope > summary b')?.textContent;
+        const expanded = new Set(Array.from(box.querySelectorAll('details[open]'), market));
+        box.innerHTML = shown = markup;
+        for (const d of box.querySelectorAll('details')) d.open = expanded.has(market(d));
+      }
       if (!ok(expires) || now >= expires) return stop();
       window.clearTimeout(timer);
       const midnight = (Math.floor(now / DAY) + 1) * DAY;
@@ -301,25 +312,32 @@
     if (!box?.isConnected) return;
     stopLagClock = stop;
     document.addEventListener('visibilitychange', check);
+    window.addEventListener('focus', check);
     check();
   }
 
-  // This edition can stay open through a COT release. Update just the two
-  // report badges and the COT part of the headline, leaving other drivers intact.
-  function mountReportClock(box, dollar, active) {
+  // Session rolls and COT releases can arrive while a detail is open.
+  function mountReportClock(el, dollar, active) {
     stopReportClock?.();
+    const box = el.querySelector('.dv-box');
     const cf = dollar?.cftc || {}, tag = dollar?.regime?.tag || '—';
     const bits = tag.split('; '), isCot = bit => bit.startsWith('CFTC ');
-    if (!box?.isConnected || (!cf.lev && !cf.am && !bits.some(isCot))) return;
+    if (!box?.isConnected || (!el.querySelector('[data-dv-age]') && !cf.lev && !cf.am && !bits.some(isCot))) return;
     let timer;
     function stop() {
       window.clearTimeout(timer);
       document.removeEventListener('visibilitychange', check);
+      window.removeEventListener('focus', check);
       if (stopReportClock === stop) stopReportClock = null;
     }
     function check() {
       if (!box.isConnected || !active()) return stop();
       const now = Date.now();
+      for (const node of el.querySelectorAll('[data-dv-age]')) {
+        const keys = node.dataset.dvAge.split(' ').map(decodeURIComponent);
+        const badge = window.MacroDeskLagLabel?.(...keys) || '';
+        if (node.innerHTML !== badge) node.innerHTML = badge;
+      }
       const warning = k => {
         const day = cf[k]?.as_of;
         const f = window.MacroDeskCftc?.freshness?.(day, new Date(now));
@@ -338,6 +356,7 @@
     }
     stopReportClock = stop;
     document.addEventListener('visibilitychange', check);
+    window.addEventListener('focus', check);
     check();
   }
 
@@ -349,7 +368,7 @@
     const rows = ts.map((t) => {
       const on = openKey === t.key, m = t.model;
       return `<tr class="click${on ? ' on' : ''}" data-k="${esc(t.key)}" title="tap for every driver and the 1m attribution">
-        <td><b>${esc(t.name)}</b><div class="muted small">to ${esc(t.last_date)} ${window.MacroDeskLagLabel?.(t.last_date, t.key) || ''}</div></td>
+        <td><b>${esc(t.name)}</b><div class="muted small">to ${esc(t.last_date)} ${ageBadge(t.last_date, t.key)}</div></td>
         <td class="num">${mv(t.moves['1m'], t.unit)}<div class="muted small">1w ${mv(t.moves['1w'], t.unit)}</div></td>
         <td>${cell(t.drivers[0], esc, t.key)}</td><td>${cell(t.drivers[1], esc, t.key)}</td>
         <td class="hide-sm">${cell(t.drivers[2], esc, t.key)}</td>
@@ -378,7 +397,7 @@
       </ul></details>`;
     el.querySelectorAll('tr.click[data-k]').forEach((tr) => (tr.onclick = () => { openKey = openKey === tr.dataset.k ? null : tr.dataset.k; draw(el, d, deps); }));
     el.querySelectorAll('.dv-chips button').forEach((b) => (b.onclick = () => { store('drivers.group', b.dataset.g); draw(el, d, deps); }));
-    mountReportClock(el.querySelector('.dv-box'), d.dollar, deps.active);
+    mountReportClock(el, d.dollar, deps.active);
     mountLaggards(el.querySelector('#dvLaggards'), lagCache, deps);
     window.MacroDeskFlows?.mount(el.querySelector('#dvFlows'), deps);
     el.querySelector('#dvRefresh').onclick = () => { cache = null; window.MacroDeskFlows?.reset(); render(el, deps); };

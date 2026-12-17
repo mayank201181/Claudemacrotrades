@@ -16,10 +16,11 @@ function start(w, {docs, at}) {
   w.MacroDeskDrivers.render(w.document.querySelector('main'),
     {esc:s=>String(s).replaceAll('<','&lt;'), active:()=>true, store:()=>null});
 }
-async function replay(t, docs=source, at=now) {
+async function replay(t, docs=source, at=now, setup) {
   const w = new JSDOM('<main></main>', {runScripts:'outside-only'}).window;
   t.after(() => w.close());
   for (const script of scripts) w.eval(script);
+  setup?.(w);
   start(w, {docs, at});
   await new Promise(resolve=>setImmediate(resolve));
   w.document.querySelector('[data-k="NKY"]').click();
@@ -41,6 +42,41 @@ test('Tokyo windows, both residuals, peer counts, flips and the matched cash bri
   assert.match(flows.textContent, /Cash Δ.*entrants.*excluded/);
   assert.match(flows.textContent, /1\/3 classes/);
   assert.doesNotMatch(flows.textContent, /EU Core|JP Core|NaN|undefined/);
+});
+
+test('active and resumed tabs age in place at the NY close and issuer deadlines', async t => {
+  const due = Date.parse(source.flows.origins.Japan.next_due_utc), bell = due - 15*60000;
+  const timers = new Map();
+  const doc = await replay(t, source, bell-1, w => {
+    w.AbortSignal.timeout = () => new w.AbortController().signal;
+    w.setTimeout = (fn, ms) => { timers.set(fn, ms); return fn; };
+    w.clearTimeout = key => timers.delete(key);
+  });
+  const w = doc.defaultView, one = s => doc.querySelector(s);
+  const details = [...doc.querySelectorAll('.dv-check details, .eqf-more details')];
+  details.forEach(d => d.open = true);
+  one('[data-weeks="6M"]').click();
+  const chart = one('.eqf-plot'), rows = () => one('.eqf-more').textContent;
+  const initial = rows();
+  const tick = at => { w.Date.now = () => at; for (const fn of [...timers.keys()]) fn(); };
+  assert.equal(one('.dv-check .ti-lag'), null);
+  assert.equal(Math.min(...timers.values()), 1);
+  tick(bell);
+  assert.equal(doc.querySelectorAll('.dv-check .ti-lag').length, 2);
+  tick(due-1);
+  assert.equal(rows(), initial);
+  tick(due);
+  assert.notEqual(rows(), initial);
+  const next = due + 4*86400000;
+  w.Date.now = () => next;
+  doc.dispatchEvent(new w.Event('visibilitychange'));
+  const fresh = await replay(t, source, next);
+  for (const sel of ['.dv-detail', '.eqf-more']) assert.equal(one(sel).textContent, fresh.querySelector(sel).textContent);
+  assert.ok(details.length === 3 && details.every(d => d.isConnected && d.open));
+  assert.equal(one('.eqf-plot'), chart);
+  one('main').replaceChildren();
+  w.dispatchEvent(new w.Event('focus'));
+  assert.equal(timers.size, 0);
 });
 
 test('age, mismatched factor order and invalid samples fail visibly', async t => {

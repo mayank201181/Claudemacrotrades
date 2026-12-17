@@ -10,7 +10,7 @@
   const venues = { Japan: 'XJPX', Europe: 'XLON', Korea: 'XKRX', Taiwan: 'XTAI', Canada: 'CAD', Australia: 'XASX', Other: 'FX' };
   const origins = Object.keys(venues);
   const ranges = { '6M': 26, '1Y': 52, '2Y': 104, Max: Infinity };
-  let request, range = '1Y';
+  let request, stopClock, range = '1Y';
 
   const num = Number.isFinite;
   const day = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) &&
@@ -132,7 +132,7 @@
       const pair = /^[A-Z]{6}$/.test(o?.pair || '') ? o.pair : '';
       if (age === 'unavailable' && !num(s.value) && !num(s.avg4)) return '';
       return `<tr><th scope="row">${title}<small>Latest report ${date(o?.as_of)}</small>
-        ${age ? '<small class="eqf-alert">' + age + '</small>' : ''}</th>
+        <small data-eqf-age="${key}"></small></th>
         <td>${val(s.value, s.pct, s.z)}</td><td>${val(s.avg4, s.pct4, s.z4)}</td>
         <td>${pair && num(s.fx_pct) ? signed(s.fx_pct) + '%<small>' + esc(pair) + ' ' +
           (rank(s.fx_rank) || 'no baseline') + '</small>' : '—'}</td></tr>`;
@@ -150,7 +150,7 @@
       ${absent.length ? '<p class="eqf-sub">Unavailable · ' + absent.join(', ') + '.</p>' : ''}</div>`;
   }
 
-  function matched(d, ages) {
+  function matched(d) {
     const m = d.matched_4w;
     if (!m) return '';
     const unavailable = '<p class="eqf-alert">Matched 4w comparison unavailable.</p>';
@@ -173,7 +173,7 @@
           a.open_classes,b.open_classes,a.missing,b.missing].every(v => Number.isInteger(v) && v >= 0) ||
           r.matched + r.entries + r.excluded !== r.eligible) return unavailable;
       const label = `<th scope="row">${key}<small>${r.matched}/${classes(r.eligible)}</small>
-        ${ages[key] ? `<small class="eqf-alert">${ages[key]}</small>` : ''}</th>`;
+        <small data-eqf-age="${key}"></small></th>`;
       let delta = 0, share = 'No matched denominator.';
       if (!r.matched) {
         rows.push(`<tr>${label}<td colspan="3">No complete class</td></tr>`);
@@ -326,10 +326,9 @@
       throw new Error('Invalid aggregate snapshot');
     }
     const ages = Object.fromEntries(origins.map(k => [k, late(d.origins[k], k)]));
-    const overdue = origins.filter(k => ages[k] && ages[k] !== 'unavailable');
     const last = rows.at(-1);
     el.innerHTML = `<div class="eqf-head">${HEADING}<span class="eqf-sub">Week ended ${date(last.date)}</span></div>
-      ${overdue.length ? '<p class="eqf-alert">' + overdue.map(k => k + ' ' + ages[k]).join(' · ') + '</p>' : ''}
+      <p data-eqf-age="summary"></p>
       <p class="eqf-main">${summary(rows)}</p>
       ${coverage(d)}
       <p class="eqf-sub">${esc(d.scope)}</p>
@@ -343,13 +342,42 @@
         <div class="eqf-chart"></div>
         <div class="eqf-verdict"><b>DESCRIPTIVE ONLY</b> · Frozen study sample · ${esc(d.finding || 'No validated lead.')} ${LINK}</div>
       </div>${breakdown(d, last, ages, esc)}</div>
-      ${matched(d, ages)}${detail(d)}`;
+      ${matched(d)}${detail(d)}`;
     plot(el, rows);
+  }
+
+  function mountClock(el, d, active) {
+    let timer;
+    function stop() {
+      window.clearTimeout(timer);
+      document.removeEventListener('visibilitychange', check);
+      window.removeEventListener('focus', check);
+      if (stopClock === stop) stopClock = null;
+    }
+    function check() {
+      if (!el.isConnected || !active()) return stop();
+      const ages = Object.fromEntries(origins.map(k => [k, late(d.origins[k], k)]));
+      ages.summary = origins.filter(k => ages[k] && ages[k] !== 'unavailable').map(k => k + ' ' + ages[k]).join(' · ');
+      for (const node of el.querySelectorAll('[data-eqf-age]')) {
+        const text = ages[node.dataset.eqfAge];
+        if (node.textContent !== text) node.textContent = text;
+        node.hidden = !text;
+        node.classList.toggle('eqf-alert', !!text);
+      }
+      window.clearTimeout(timer);
+      if (d.matched_4w) timer = window.setTimeout(check, 60000 - Date.now() % 60000);
+    }
+    stopClock?.();
+    stopClock = stop;
+    document.addEventListener('visibilitychange', check);
+    window.addEventListener('focus', check);
+    check();
   }
 
   // Each draw receives a new parent. A late response cannot overwrite a newer
   // render or another tab. The optional request never blocks the Drivers fetch.
   async function mount(el, {esc, active}) {
+    stopClock?.();
     el.className = 'eqf';
     el.innerHTML = HEADING + '<p class="eqf-sub">Loading flows…</p>';
     let current;
@@ -362,7 +390,10 @@
       }
       current = request;
       const d = await current.result;
-      if (el.isConnected && active() && current === request) show(el, d, esc);
+      if (el.isConnected && active() && current === request) {
+        show(el, d, esc);
+        mountClock(el, d, active);
+      }
     } catch {
       if (el.isConnected && active() && (!current || current === request)) {
         request = null;
@@ -371,5 +402,5 @@
       }
     }
   }
-  window.MacroDeskFlows = { mount, reset: () => { request = null; } };
+  window.MacroDeskFlows = { mount, reset: () => { stopClock?.(); request = null; } };
 })();
