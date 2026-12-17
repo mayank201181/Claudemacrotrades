@@ -42,6 +42,7 @@ def test_turn_is_counted_once_with_prior_only_combination_evidence():
     assert result["x"]["atr_units"] < 0 and "ATR" in result["reason"]
     assert result["id"] == result["x"]["instrument"] == "EURUSD"
     assert result["obs_date"] == labels["rows"][0]["last_date"] and not result["stale"]
+    assert datetime.fromisoformat(result["x"]["stale_after"]) == NOW.astimezone(tl.NY).replace(hour=17)
     # An unseen subsequent bar must not change a TL1 state or a TM1 vote.
     native["EURUSD"].append((NOW.date() + timedelta(days=1), 999, None, None))
     assert doc == strip.build(labels, native)
@@ -62,6 +63,10 @@ def test_tm1_states_have_explicit_basis_and_rates_point_in_bond_direction():
 
 
 def test_clock_boundary_and_thin_fallback():
+    # A Friday after close should expire at Monday's US cash close.
+    friday = (NOW + timedelta(days=1)).replace(hour=23, second=29)
+    monday = (friday + timedelta(days=3)).astimezone(tl.NY).replace(hour=16, second=0)
+    assert datetime.fromisoformat(strip._expiry("NDX_SPX", friday)) == monday
     labels, native = sample(behind=2)
     doc = strip.build(labels, native)
     row, = doc["rows"]

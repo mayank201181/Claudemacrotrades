@@ -14,10 +14,42 @@ import math
 from pathlib import Path
 import subprocess
 
+import pandas as pd
+
 from attention.score import write_report
+from scripts.freshness import is_session
 from scripts.trendlabels import attention_strip as strip, desk, ratio_rows, ta_sources, ta_summary, trendlabels as tl
 
 REPO = Path(__file__).resolve().parents[2]
+
+
+def verify_fx(rows, native):
+    """Independently reconstruct FX distances, rank, MAD and changes in pandas."""
+    verified = []
+    for r in rows:
+        a, metric = r["id"], r["x"]["metric"]
+        if r["x"]["cls"] != "fx" or metric not in ("primary", "momentum"):
+            continue
+        frame = pd.DataFrame(native[a], columns=["date", "close", "high", "low"]).set_index("date")
+        close = frame.close
+        gap = (close.rolling(20).mean() - close.rolling(100).mean() if metric == "primary"
+               else close - close.rolling(5).mean())
+        cal = strip.ta_metrics.calendar_for(a)
+        grid = [d.date() for d in pd.date_range(*frame.index[[0, -1]]) if is_session(cal, d.date())]
+        # TL1 publishes no states until the 35-session mean is available.
+        s = (gap / strip.ta_metrics.tr20(frame)).iloc[34:].reindex(grid[-1261:])
+        prev, v = s.iloc[:-1].dropna(), s.iloc[-1]
+        p = 100 * ((prev < v).sum() + .5 * (prev == v).sum()) / len(prev)
+        assert abs(p - r["pctl"]) <= .0051 and len(prev) == r["x"]["n"]
+        if r["z"] is not None:
+            z = (v - prev.median()) / ((prev - prev.median()).abs().median() * 1.4826)
+            assert abs(z - r["z"]) <= .00051
+        for key, lag in (("chg_1w_sd", 5), ("chg_1m_sd", 21)):
+            if r[key] is not None:
+                diff = s.diff(lag)
+                assert abs(diff.iloc[-1] / diff.iloc[:-1].std() - r[key]) <= .00051
+        verified.append(a)
+    print("FX primary and momentum distances checked", verified)
 
 
 def verify_tm1(series, cutoff):
@@ -90,6 +122,7 @@ def check(labels, work, technicals=None, test_tm=False):
     for row in scan["rows"][:3]:
         assert row["id"] not in changed and row["obs_date"] == expected[row["id"]]["last_date"]
         print(row["obs_date"], row["label"], row["score"], row["reason"])
+    verify_fx(scan["rows"], native)
     if test_tm:
         verify_tm1(native, now)
     write_report(work / "attention.json", scan)

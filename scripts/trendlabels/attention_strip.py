@@ -6,7 +6,7 @@ instead of ETF proxies. Rates in TL1 point up with yields. In TM1 they point
 up with bonds. Never substitute this replay for a stored TM1 observation.
 """
 from collections import Counter
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 import math
 
 import numpy as np
@@ -71,14 +71,31 @@ def _rare_turn(slots):
         return dict(hits=hits, n=len(pairs))
 
 
+def _expected(asset, stamp):
+    if asset in ratio_rows.SPECS:
+        return ratio_rows._due(ratio_rows.SPECS[asset], stamp)
+    return tl.expected_session(NATIVE[asset], stamp)
+
+
+def _expiry(asset, cutoff):
+    """First minute the expected session advances, including venue holidays and DST."""
+    stamp = cutoff.replace(second=0, microsecond=0)
+    due = _expected(asset, stamp)
+    lo, hi = 0, 32 * 24 * 60
+    while hi - lo > 1:
+        mid = (lo + hi) // 2
+        if _expected(asset, stamp + timedelta(minutes=mid)) > due:
+            hi = mid
+        else:
+            lo = mid
+    return (stamp + timedelta(minutes=hi)).isoformat()
+
+
 def _scan(row, bars, cutoff):
     asset, cls = row["asset"], row["cls"]
     day = date.fromisoformat(row["last_date"])
-    if cls == "ratio":
-        spec = ratio_rows.SPECS[asset]
-        cal, due = spec.calendar, ratio_rows._due(spec, cutoff)
-    else:
-        cal, due = ta_metrics.calendar_for(asset), tl.expected_session(NATIVE[asset], cutoff)
+    cal = ratio_rows.SPECS[asset].calendar if cls == "ratio" else ta_metrics.calendar_for(asset)
+    due = _expected(asset, cutoff)
     # TL1 permits a thin-market fallback before the FX cut. Keep its label
     # intact, but never rank a partial close against NY 17:00 observations.
     if (day > due or not is_session(cal, day) or datetime.fromisoformat(row["as_of"]) != cutoff
@@ -185,5 +202,7 @@ def build(labels, native, panel=None):
     classes = Counter(r["x"]["cls"] for r in rows)
     doc = report(rows, labels["run_date"], built_at=labels["generated_utc"],
                  class_counts=dict(classes), n_stale=sum(r["stale"] for r in rows))
+    for row in doc["rows"]:
+        row["x"]["stale_after"] = _expiry(row["id"], cutoff)
     ta_summary.guard(doc)
     return doc
