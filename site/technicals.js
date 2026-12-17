@@ -148,6 +148,7 @@
     host.innerHTML = '<p role="status">Loading technical studies…</p>';
     el.replaceChildren(host);
     const here = () => el.contains(host) && active();
+    const attention = window.MacroDeskAttention?.create('technicals',here);
     const safe = value => esc(String(value ?? ''));
     let index, studies, assets, currentStudy = '', assetId = '', tf = 'D', group = 'All', freshWin = 2;
     let comparisons, issue, sort = '';
@@ -171,7 +172,11 @@
           }
         })
         .catch(() => { h4doc = undefined; h4err = '4-hour data unavailable.'; })
-        .finally(() => { if (here() && !assetId && !currentStudy) draw(); });
+        .finally(() => {
+          if (!here()) return;
+          if (!assetId && !currentStudy && ovTf === 'H4') draw();
+          else mountAttention();
+        });
     }
     let version = 0, cache = new Map(), restoreRow = '', restoreScroll = 0;
     let disposeChart;
@@ -210,6 +215,7 @@
         <div class="ti-frames" role="group" aria-label="Timeframe">${Object.entries(FRAMES).map(([id, name]) =>
           `<button type="button" data-frame="${id}" title="${assetId ? 'Asset cards show both timeframes' : name}" aria-label="${name}" aria-pressed="${Boolean(assetId) || id === tf}"${assetId ? ' disabled' : ''}>${id}</button>`).join('')}</div>
         <p class="ti-asof">Snapshot <time>${safe(index.snapshot_utc ? index.snapshot_utc.slice(0, 16).replace('T', ' ') + ' UTC' : index.as_of)}</time></p></header>
+        <div data-attention></div>
         <div class="ti-nav"><div class="ti-rail" role="group" aria-label="Study">${chips('study', studyChoices, currentStudy)}</div></div>
         <div class="ti-filters">${assetId ? '' : `<div class="ti-groups" role="group" aria-label="Asset class">${chips('group', GROUPS.map(g => [g,g]), group)}</div>`}${order}${picker()}</div>
         ${issue ? `<div class="ti-comparison-issue" role="status">${safe(issue)} ${index.assets.some(a => 'sessions_behind' in a) ? '<button type="button" data-refresh-comparisons>Retry</button>' : ''}</div>` : ''}`;
@@ -232,6 +238,44 @@
     const currentH4 = h => h?.current && !h.calendar_year?.blocked && (h.last_bar_end_utc
       ? /(?:Z|\+00:00)$/.test(h.last_bar_end_utc) && Date.parse(h.last_bar_end_utc) <= Date.parse(h4doc.generated_utc)
       : !h.calendar_year && !h.confluence?.without_family);
+    function mountAttention() {
+      if (!attention) return;
+      const four = r => h4doc.assets[r.id];
+      attention(host.querySelector('[data-attention]'), [
+        validBuild() && {
+          name:'D/W', built:index.snapshot_utc, build:index.build_id,
+          match:r => assets.has(r.id) && Object.hasOwn(FRAMES,r.x.frame) &&
+            frameDate(assets.get(r.id),r.x.frame) === r.obs_date,
+          lag:r => sessionLag(assets.get(r.id),r.x.frame) || status(assets.get(r.id),r.x.frame) !== 'fresh',
+        },
+        h4doc && {
+          name:'4H', built:h4doc.generated_utc, h4:true,
+          match:r => r.x.frame === 'H4' && assets.has(r.id) && typeof r.x.bar_end_utc === 'string' &&
+            four(r)?.last_bar_end_utc === r.x.bar_end_utc && Date.parse(r.x.bar_end_utc) <= Date.parse(h4doc.generated_utc),
+          lag:r => h4Expire(h4doc).expired || !currentH4(four(r)),
+        },
+      ], async ({id,x}) => {
+        const reveal = window.MacroDeskAttention.reveal;
+        if (x.frame === 'H4') {
+          assetId = currentStudy = sort = '';
+          group = 'All'; ovTf = 'H4'; ovSide = 'all'; ovFlip = 0;
+          expanded.add('overview');
+          await draw();
+          if (!here() || ovTf !== 'H4' || assetId || currentStudy) return;
+          const overview = host.querySelector('[data-block="overview"]');
+          const button = [...overview.querySelectorAll('[data-open]')].find(b => b.dataset.open === id);
+          const gaps = button?.closest('details.ti-coverage');
+          if (gaps) gaps.open = true;
+          reveal(button?.closest('tr,li') || overview.querySelector('h3'));
+        } else {
+          await openCard(id,id);
+          if (!here() || assetId !== id) return;
+          const study = [...host.querySelectorAll('[data-card-study]')].find(tr => tr.dataset.cardStudy === x.study);
+          reveal(study || host.querySelector('[data-card-title],.ti-error'));
+        }
+      });
+      loadH4();
+    }
     function calendarYear(y, bars) {
       if (!y) return '';
       const direction = state => ({bull:'Up',bear:'Down',neutral:'Flat'})[state] || DASH;
@@ -583,7 +627,7 @@
           ${history.length ? `<details class="ti-history"><summary>Flag ages</summary><dl>${history.map(([,label,age]) =>
             `<dt>${safe(label)}</dt><dd>${Number.isInteger(age) ? age + (age === 1 ? ' bar' : ' bars') : '—'}</dd>`).join('')}</dl></details>` : ''}</td>`;
       }
-      const rows = index.studies.map(study => `<tr><th scope="row">${safe(study.name)}<small>${safe(study.unit)}</small></th>${detail(study,'D')}${detail(study,'W')}</tr>`).join('');
+      const rows = index.studies.map(study => `<tr data-card-study="${safe(study.id)}"><th scope="row">${safe(study.name)}<small>${safe(study.unit)}</small></th>${detail(study,'D')}${detail(study,'W')}</tr>`).join('');
       return `<button type="button" class="ti-back" data-back>← Back to ${safe(studies.get(currentStudy)?.name || 'Confluence')}</button><div class="ti-intro">
         <h2 tabindex="-1" data-card-title>${safe(asset.id)}${asset.name && asset.name !== asset.id ? ' · ' + safe(asset.name) : ''}</h2>${chartButton(asset)}<p>${safe(asset.group)}</p>${dataNote ? '<p>' + safe(dataNote) + '</p>' : ''}${note ? '<p class="ti-warning" role="note"><strong>History caution.</strong> ' + safe(note) + '</p>' : ''}</div>
         ${asset.bar_note ? `<p class="ti-warning">${safe(asset.bar_note)}</p>` : ''}
@@ -641,6 +685,7 @@
       disposeChart?.();
       disposeChart = undefined;
       host.innerHTML = controls() + '<div data-content aria-live="off"></div>';
+      mountAttention();
       host.querySelector('.ti-rail').scrollLeft = railOffset;
       if (!assetId && !currentStudy) {
         body(boards());

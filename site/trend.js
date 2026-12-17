@@ -334,6 +334,14 @@
         }, 60000);
       }
     });
+    return row => {
+      const find = () => [...box.querySelectorAll('.tl-name')].find(el => el.dataset.full === row.id);
+      if (!find()) {
+        Object.assign(tl,{cls:'all',unrev:false,x4:'any'});
+        draw();
+      }
+      window.MacroDeskAttention.reveal(find()?.closest('tr'));
+    };
   }
 
 
@@ -627,6 +635,7 @@
     const my = ++gen;
     const live = () => gen === my && active();
     const want = store('trenddate') || ''; // '' = the latest run
+    const attention = !want && window.MacroDeskAttention?.create('trend',live);
     // The summary's late flag is fixed at build time. An already expanded
     // detail can cross the Wednesday or Friday release before the next build.
     function reportTick() {
@@ -649,7 +658,7 @@
         <button id="trLatest" class="ghost small"${want ? '' : ' disabled'}>Latest</button>
         <button id="trRefresh" class="ghost small">Refresh</button></div>`;
       const scanner = want ? '<p class="note">Stored TM1 run. Select Latest for the desk read.</p>' :
-        '<section class="dr" id="trendDesk"></section>' + labelsHtml(d.labels);
+        '<div data-attention></div><section class="dr" id="trendDesk"></section>' + labelsHtml(d.labels);
       const mount = byId => {
         if (want) return;
         try {
@@ -658,7 +667,13 @@
           const desk=el.querySelector('#trendDesk');
           if (desk) desk.textContent='Could not validate this desk read. Refresh for a matching release.';
         }
-        mountLabels(el.querySelector('#tlBox'),d.labels,byId,esc,loadH4);
+        const jump = mountLabels(el.querySelector('#tlBox'),d.labels,byId,esc,loadH4);
+        if (!jump || !attention) return;
+        const market = row => d.labels.rows.find(r => r.asset === row.id && r.last_date === row.obs_date);
+        attention(el.querySelector('[data-attention]'), [{
+          built:d.labels.generated_utc, day:d.labels.run_date,
+          match:market, lag:row => liveLag(market(row)) ?? true,
+        }], jump);
       };
       if (!run) {
         el.innerHTML = toolbar + scanner + `<div class="card empty">${d.tmError ? "Stored TM1 board unavailable." : want ? `No run stored for ${esc(want)}.` : 'No Trend Monitor run stored yet. The dash-trend job runs at 08:30 SGT, Tuesday to Saturday.'}</div>`;

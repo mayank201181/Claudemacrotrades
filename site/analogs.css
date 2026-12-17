@@ -137,7 +137,7 @@
 .ag-empty { text-align: center; padding: 36px 8px; color: var(--muted); }
 @media (min-width: 900px) {
   .ag { display: grid; grid-template-columns: minmax(290px,31%) minmax(0,1fr); column-gap: 16px; align-items: start; }
-  .ag-bar,.ag-guide { grid-column: span 2; }
+  .ag-bar,.ag-guide,.ag > [data-attention] { grid-column: span 2; }
   .ag-explore { margin-top: 0; }
   .ag-tiles { grid-template-columns: minmax(0,1fr); }
   .ag .ag-case { grid-template-columns: 1fr auto; align-items: center; }

@@ -1,0 +1,180 @@
+/* Render only inside an already open tab. No page-level listeners, share parameters or navigation URLs. */
+(() => {
+  'use strict';
+  const BASE = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/';
+  const day = s => /^\d{4}-\d\d-\d\d$/.test(s) && Number.isFinite(Date.parse(s)) &&
+    new Date(s).toISOString().slice(0,10) === s;
+  const stamp = s => typeof s === 'string' && day(s.slice(0,10)) && /(?:Z|[+-]\d\d:\d\d)$/.test(s) &&
+    Date.parse(s) <= Date.now();
+  const today = () => new Date(Date.now() + 8*3600000).toISOString().slice(0,10);
+  const scale = n => Number.isFinite(n) && n >= 0 && n <= 100;
+  const text = s => typeof s === 'string' && s.trim().length > 0;
+  const node = (tag, name, value) => {
+    const el = document.createElement(tag);
+    el.className = name;
+    if (value != null) el.textContent = value;
+    if (tag === 'button') el.type = 'button';
+    return el;
+  };
+  const names = {cftc:'Market', trend:'Market', technicals:'Market', countries:'Indicator', analogs:'Market'};
+
+  // Ignore propagation races. An older feed can never borrow the tab's new date.
+  async function read(tab, source) {
+    if (source.read) return source.read(); // Analogs checks a SHA-256 from its index
+    const branch = source.h4 ? 'technicals-h4' : tab;
+    const url = BASE + branch + '-data/attention.json?v=' + encodeURIComponent(source.built);
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 6000);
+    try {
+      const res = await fetch(url, {cache:'no-cache', credentials:'omit', referrerPolicy:'no-referrer',
+        redirect:'error', signal:ctl.signal});
+      if (res.ok) return await res.json();
+    } finally { clearTimeout(timer); }
+  }
+  function matches(d,s) {
+    return d && day(d.as_of) && d.as_of <= today() && (!s.day || d.as_of === s.day) &&
+      stamp(d.built_at) && d.built_at === s.built && (!s.build || s.build === d.build_id) &&
+      Number.isSafeInteger(d.count) && Array.isArray(d.rows) && d.count >= d.rows.length && d.rows.length <= 10;
+  }
+  function valid(r,tab,d) {
+    return r?.tab === tab && [r.id,r.label,r.reason,r.signal].every(text) &&
+      day(r.obs_date) && r.obs_date <= d.as_of && scale(r.score) && (r.pctl === null || scale(r.pctl)) &&
+      Number.isSafeInteger(r.age) && r.age >= 0 && typeof r.stale === 'boolean' &&
+      r.x && typeof r.x === 'object' && !Array.isArray(r.x);
+  }
+
+  // Publisher lags and overdue session counts differ by market. A current
+  // monthly observation or semiweekly report need not have zero raw age.
+  function warning(r, source, doc) {
+    const lag = source.lag(r);
+    if (typeof lag === 'string' && lag.startsWith('stale by ')) return lag;
+    if (!r.stale && !lag && (!r.x.stale_after || Date.parse(r.x.stale_after) > Date.now())) return '';
+    if (source.h4) return 'stale · ' + Math.floor((Date.now()-Date.parse(r.x.bar_end_utc))/36e5) + 'h old';
+    if (Number.isInteger(lag) && lag > 0) return 'stale by ' + lag + ' trading day' + (lag === 1 ? '' : 's');
+    if (r.age && doc.as_of === today()) return 'stale · ' + r.age + ' session' + (r.age === 1 ? '' : 's') + ' old';
+    return 'stale · ' + Math.round((Date.parse(today()) - Date.parse(r.obs_date))/86400000) + 'd old';
+  }
+  function rank(tab, feeds) {
+    const list = [], notes = [];
+    for (const {doc, source} of feeds) {
+      if (!matches(doc,source)) continue;
+      const rows = [];
+      for (const r of doc.rows) {
+        if (valid(r,tab,doc) && source.match(r,doc)) rows.push({r, note:warning(r,source,doc)});
+      }
+      if (doc.count && !rows.length) continue;
+      list.push(...rows);
+      const count = source.name ? source.name + ' ' + doc.count : doc.count + ' flagged';
+      notes.push(doc.as_of + ' · ' + count);
+      if (tab === 'trend' && doc.class_counts) {
+        const classes = Object.entries(doc.class_counts).filter(([,v])=>Number.isInteger(v) && v>0);
+        notes.push(...classes.map(([k,v])=>k.toUpperCase() + ' ' + v));
+      }
+    }
+    list.sort((a,b) => Boolean(a.note) - Boolean(b.note) || b.r.score - a.r.score);
+    const seen = new Set();
+    const rows = list.filter(({r}) => !seen.has(r.id) && seen.add(r.id)).slice(0,10);
+    return {rows, notes};
+  }
+
+  function draw(box, tab, result, jump, expanded) {
+    const {rows, notes} = result;
+    box.replaceChildren();
+    box.hidden = !notes.length;
+    if (box.hidden) return;
+    const title = node('h2','', 'Attention Scanner');
+    title.title = 'Unusual vs own history · 35% magnitude, 30% significance, 20% rarity, 15% depth';
+    const head = node('div','at-head');
+    head.append(title, node('span','at-info',notes.join(' · ')));
+    box.append(head);
+    if (!rows.length) return;
+    const labels = node('div','at-grid at-keys');
+    labels.setAttribute('aria-hidden','true');
+    ['Signal',names[tab],'Score','Pctl','Why it stands out','Observed'].forEach((label,i) =>
+      labels.append(node('span',['at-chip','at-label','at-score','at-pctl','at-why','at-date'][i],label)));
+    box.append(labels);
+    for (const {r,note} of rows) {
+      const button = node('button','at-grid at-row' + (note ? ' at-stale' : ''));
+      const chip = node('span','at-chip hy-pill',r.signal);
+      const score = r.score.toFixed(1), pctl = r.pctl == null ? '—' : r.pctl.toFixed(1);
+      const date = node('time','at-date',r.x.bar_end_utc ? r.x.bar_end_utc.slice(0,16).replace('T',' ') + ' UTC' : r.obs_date);
+      date.dateTime = r.x.bar_end_utc || r.obs_date;
+      if (note) date.append(node('span','',note));
+      chip.dataset.signal = r.signal;
+      button.setAttribute('aria-label', [r.label,r.signal,'Score ' + score + ' of 100','Percentile ' + pctl,
+        r.reason,r.obs_date,note].filter(Boolean).join(' · '));
+      button.append(chip, node('strong','at-label',r.label), node('strong','at-score',score),
+        node('span','at-pctl',pctl), node('span','at-why',r.reason), date);
+      button.onclick = () => jump(r);
+      box.append(button);
+    }
+    if (rows.length <= 5) return;
+    const more = node('button','at-more');
+    const set = () => {
+      more.textContent = expanded.on ? 'Show 5 −' : 'Show ' + rows.length + ' +';
+      more.setAttribute('aria-expanded',String(expanded.on));
+      box.querySelectorAll('.at-row').forEach((b,i) => { b.hidden = !expanded.on && i >= 5; });
+    };
+    more.onclick = () => { expanded.on = !expanded.on; set(); };
+    head.append(more);
+    set();
+  }
+
+  // The caller owns the tab's lifetime. Preserve expansion, outstanding reads
+  // and the rendered DOM through filtering and re-draws within that tab.
+  function create(tab, active) {
+    const box = node('section','at-strip');
+    box.setAttribute('aria-label','Attention Scanner');
+    box.hidden = true;
+    const expanded = {on:window.innerWidth > 680}, pending = new Map();
+    let generation = 0, timer;
+    return (slot, sources, jump) => {
+      if (!slot || !active()) return;
+      const ticket = ++generation;
+      const live = () => ticket === generation && active() && box.isConnected;
+      const feeds = [];
+      let previous;
+      slot.replaceChildren(box);
+      function paint() {
+        if (!live()) return;
+        try {
+          const result = rank(tab,feeds);
+          const key = JSON.stringify(result);
+          if (key === previous) return;
+          draw(box,tab,result,r => { if (live()) jump(r); },expanded);
+          previous = key;
+        } catch { box.hidden = true; }
+      }
+      function tick() {
+        if (!live()) return;
+        paint();
+        timer = window.setTimeout(tick, 60000 - Date.now() % 60000);
+      }
+      window.clearTimeout(timer);
+      for (const source of sources) {
+        if (!source || !stamp(source.built)) continue;
+        const name = source.name || tab;
+        const key = source.built + '/' + (source.build || source.buildKey || '');
+        if (pending.get(name)?.key !== key) {
+          const record = {key};
+          record.request = read(tab,source).catch(() => null).then(doc => { record.doc = doc; });
+          pending.set(name,record);
+        }
+        const record = pending.get(name);
+        feeds.push({source, get doc() { return record.doc; }});
+        record.request.then(paint);
+      }
+      tick();
+    };
+  }
+
+  // Move to a row even inside a horizontal table or a sticky-header layout.
+  function reveal(el) {
+    if (!el) return;
+    el.tabIndex = -1;
+    el.classList.add('at-target');
+    el.addEventListener('blur',() => el.classList.remove('at-target'),{once:true});
+    el.focus({preventScroll:true});
+    el.scrollIntoView?.({block:'center',inline:'nearest'});
+  }
+  window.MacroDeskAttention = {create,reveal};
+})();
