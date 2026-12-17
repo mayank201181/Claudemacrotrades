@@ -40,16 +40,21 @@ def build(get=download, now=None):
         if frame.empty:
             raise ValueError('Empty MUFG history')
         frames[f['id']] = frame
-    end = max(q.index[-1] for q in frames.values())
-    for key, q in list(frames.items()):
-        # A class that stopped publishing (closed or merged) contributes nothing
-        # afterwards. Its zero-asset days are excluded by the engine as closures.
-        if len(pd.bdate_range(q.index[-1], end)) > 10:
-            tail = pd.bdate_range(q.index[-1], end)[1:]
+    # Only issuer-confirmed redemptions (mufg_closed.csv) are zero-filled. Any other
+    # class that stops publishing holds the whole relay at its last report.
+    redeemed = {r['id']: r for r in catalogue(ROOT / 'mufg_closed.csv')}
+    live = [q.index[-1] for k, q in frames.items() if k not in redeemed]
+    end = min(live)
+    for key, row in redeemed.items():
+        q = frames.get(key)
+        if q is None or str(q.index[-1].date()) != row['last_report']:
+            raise ValueError('MUFG closure record does not match the file')
+        tail = pd.bdate_range(q.index[-1], end)[1:]
+        if len(tail):
             extra = pd.DataFrame({'nav': q.nav.iloc[-1], 'tr': q.tr.iloc[-1], 'cash': 0.,
                                   'assets': 0.}, index=tail)
             frames[key] = pd.concat([q, extra])
-            closed.append(key)
+        closed.append(key)
     days = pd.bdate_range(START, end)
     fx = {'JPY': pd.Series(YEN, index=pd.bdate_range(min(q.index[0] for q in frames.values()), end))}
     daily, _, _, _ = engine.aggregate(funds, frames, fx, end, START)

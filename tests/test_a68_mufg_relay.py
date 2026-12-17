@@ -103,3 +103,33 @@ def test_trailing_null_rows_do_not_advance_freshness():
     out = expansion.relay(get=lambda url: json.dumps(d).encode())
     last = d['buckets']['us']['rows'][-2][0]
     assert all(str(q.index[-1].date()) == last for _, q in out)
+
+
+def test_relay_buckets_never_count_as_matched():
+    from flows.matched import matched
+    days = pd.bdate_range('2026-09-01', '2026-12-11')
+    q = pd.DataFrame({'flow': 1.5, 'assets': 1e12}, index=days)
+    fund = dict(id='mufg_relay_us', origin='Japan', currency='JPY', hedge='no', bucket='us',
+                members=16, relay=True)
+    rates = {'JPY': pd.Series(150., index=days)}
+    daily, weekly, events, frame = engine.aggregate([fund], {fund['id']: q}, rates, days[-1], days[0])
+    weekly['Europe'] = float('nan')
+    out = matched([fund], {fund['id']: q}, rates, events, frame, weekly)['origins']['Japan']
+    assert out['matched'] == 0 and out['excluded'] == 1
+
+
+def test_unconfirmed_stale_class_holds_the_relay(monkeypatch):
+    from flows import mufg_relay
+    import io
+    cat = expansion.catalogue(__import__('flows.sources', fromlist=['ROOT']).ROOT / 'mufg.csv')[:2]
+    monkeypatch.setattr(mufg_relay, 'catalogue',
+                        lambda p: cat if p.name == 'mufg.csv' else [])
+    frames = {cat[0]['id']: pd.bdate_range('2016-01-04', '2026-12-11'),
+              cat[1]['id']: pd.bdate_range('2016-01-04', '2026-10-07')}
+    def parse(raw, f):
+        idx = frames[f['id']]
+        return pd.DataFrame({'nav': 1., 'tr': 1., 'cash': 0., 'assets': 1e10}, index=idx)
+    monkeypatch.setattr(mufg_relay.mufg, 'parse', parse)
+    monkeypatch.setattr(mufg_relay, 'BUCKETS', {'us': ('Japan', 'us', 'no')})
+    doc = mufg_relay.build(get=lambda url: b'')
+    assert doc['as_of'] == '2026-10-07' and doc['closed'] == 0

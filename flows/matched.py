@@ -61,7 +61,10 @@ def matched(funds, frames, rates, events, frame, weekly):
         # closures at zero. Launches and event exclusions are missing, never 0.
         dollars = frame.reindex(index=days, columns=ids)
         valid = np.isfinite(dollars).all()
-        same = [k for k in ids if valid[k] and assets[base].get(k) and assets[mid].get(k)]
+        # Relay buckets (MUFG) hide constituent launches and quarantines, so they can
+        # never count as the same classes over both periods: they fall under excluded.
+        same = [k for k in ids if valid[k] and assets[base].get(k) and assets[mid].get(k)
+                and not direct[k].get("relay")]
         entries = [k for k in ids if starts[k] > base]
         excluded = [k for k in ids if k not in same and k not in entries]
         full = change(weekly[origin].reindex(weeks))

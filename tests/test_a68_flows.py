@@ -89,7 +89,7 @@ def test_no_unexpected_register_columns():
         weights=list(csv.DictReader(file))
         assert all(w['first_use']>w['as_of'] and 0<float(w['us_weight'])<1 for w in weights)
     assert {p.suffix for p in sources.ROOT.iterdir() if p.is_file()} <= {'.py','.md','.csv'}
-    assert {p.name for p in sources.ROOT.glob('*.csv')} <= {'funds.csv','weights.csv','prior_research.csv','mufg.csv','prospective.csv'}
+    assert {p.name for p in sources.ROOT.glob('*.csv')} <= {'funds.csv','weights.csv','prior_research.csv','mufg.csv','mufg_closed.csv','prospective.csv'}
 
 
 def test_daily_weekly_accounting_and_injection(monkeypatch,tmp_path):
