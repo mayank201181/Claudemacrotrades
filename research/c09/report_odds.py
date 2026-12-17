@@ -1,0 +1,332 @@
+"""Render a compact PM view and the full map from the signed-off CSVs only."""
+from __future__ import annotations
+
+from collections import Counter
+
+import pandas as pd
+
+from evidence import HERE, ERAS, REGIMES, load
+
+
+def pct(x):
+    return f"{100*x:.1f}%" if pd.notna(x) else "—"
+
+
+def move(x):
+    return f"{x:+.2f}%" if pd.notna(x) else "—"
+
+
+def pts(x):
+    return f"{x:+.1f}" if pd.notna(x) else "—"
+
+
+def prob(x):
+    return f"{x:.3g}" if pd.notna(x) else "—"
+
+
+def count(h, n):
+    return f"{int(h)}/{int(n)}" if n > 0 else "—"
+
+
+def table(header, rows):
+    def line(cells):
+        return "| " + " | ".join(str(c).replace("|", "&#124;") for c in cells) + " |"
+    result = [line(header), line(["---"] * len(header))]
+    for row in rows:
+        assert len(row) == len(header)
+        result.append(line(row))
+    return "\n".join(result)
+
+
+def target(r):
+    return f"{r['market']} {r['direction']} · {r['horizon_sessions']}"
+
+
+def picture(r, stem="", matched=True):
+    n = r[stem + "n_episodes"]
+    if not n:
+        return "—"
+    h = r[stem + "hits"]
+    out = f"{count(h,n)} · {pct(r[stem + 'hit_rate'])}"
+    if matched:
+        out += " vs " + pct(r[stem + "matched"])
+    return out
+
+
+def spread(r, stem, fmt):
+    lo, mid, hi = [r[stem + "_" + k] for k in ("p25", "median", "p75")]
+    if pd.isna(mid):
+        return "—"
+    return f"{fmt(mid)} ({fmt(lo)} to {fmt(hi)})"
+
+
+def period_table(rows, splits, headings):
+    return table(["ID", *headings], [[r["id"], *[picture(r, s + "_") for s in splits]] for r in rows])
+
+
+def anchor(qid):
+    return f"[{qid}](#{qid.lower()})"
+
+
+def topline(data):
+    # Keep the dated prose coupled to exact record identities.
+    now, us, x = data["now"], data["by_id"], data["episodes"]
+    current = now[now.status == "fresh"]
+    assert current.id.tolist() == ["Q09"]
+    today = current.iloc[0]
+    r = us["Q09"]
+    assert today.as_of == "2026-12-16" and today.grade == "B" and today.partial_month
+    assert (today.leg1_qualifying_turn, today.leg1_opposite_since) == ("2026-08-18", "2026-11-18")
+    assert today.prior_releases_met and not today.prior_state_met and today.leg1_reports == 7
+    assert today.spx_trend == "bear" and today.fed_phase == "hiking" and today.vix_regime == "high_vix"
+    similar = x[(x.id == "Q09") & (x["sample"] == "discovery") & (x.trend == "bear")
+                & (x.fed == "hiking") & (x.vix == "high")]
+    assert similar.decision.to_list() == ["2022-04-29"]
+    assert r["n_episodes"] == 22 and r["hits"] == 17 and r["2018plus_n_episodes"] == 3
+    return (
+        "**Only Q09 was newly active at the 16 December 2026 close.** It suggests a small, short-lived "
+        "tilt towards a lower S&P 500. SPX crossed into a 10% drawdown with an earlier upturn in permits growth "
+        f"still in the window. SPX fell over 21 sessions in 17/22 fresh episodes ({pct(r['hit_rate'])}) "
+        f"against {pct(r['matched'])} matched. The median move was {move(r['move_median'])}, "
+        f"versus {move(r['matched_move_median'])} matched. Its five misses had a median {move(r['false_move_median'])}.",
+        "**Why only a small tilt?** The upturn was published on 18 August. Permits turned down again on "
+        "18 November, 28 days before the cut and just outside the 30-day minimum. A later reversal does "
+        "not erase a qualifying print. The drawdown switched on the condition. Since 2018 the lift was "
+        f"{pts(r['2018plus_lift_pp'])} pp in just three cases. Across held markets it was "
+        f"{pts(r['odd_lift_pp'])} pp on the same 22 dates and {pts(r['odd_equal_time_lift_pp'])} pp "
+        "giving each time block equal weight. The search-adjusted p is 1.00.",
+        "SPX was below its 200-session average, the Fed phase was hiking and VIX was high. Of the 22 cases, "
+        "only 29 April 2022 had all three readings recorded together. "
+        f"SPX ended {move(similar.change.iloc[0])} over that horizon. A recovery inside the drawdown threshold "
+        "or lost release coverage by month-end would remove this provisional reading. A completed month-end "
+        "is required for historical comparability."
+    )
+
+
+def front(data):
+    rows, now = data["rows"], data["now"].set_index("id")
+    top = rows[:15]
+    assert len(top) == 15 and {r["grade"] for r in top} == {"B"}
+    cautions = {
+        "Q02": "The direct AUD and yen comparisons both lost lift.",
+        "Q03": "Factory hours are revised. The eight misses rose a median 9.57%.",
+        "Q07": "Only ten held dates. Since 2018 the US lift was 3.3 pp.",
+        "Q08": "The confidence history is revised and lagged.",
+        "Q09": "The November reversal weakens the current read.",
+        "Q10": "Only six of 14 held markets beat their base.",
+        "Q11": "A one-day publication delay takes 13/13 to 8/12.",
+        "Q12": "The eight misses rose a median 18.53%.",
+        "Q13": "Revised survey. A 30-day delay cuts lift to 6.9 pp.",
+        "Q14": "Eight onsets came from the state changing with no new qualifying turn.",
+        "Q15": "Only 52% fell in the US and 49% abroad.",
+        "Q16": "The US hit rate was even. Eleven misses rose a median 17.89%.",
+        "Q17": "One extra day changes the result to 10/22.",
+        "Q18": "24/28 cases were state changes with no new qualifying turn.",
+        "Q19": "Only two US misses, down a median 9.54%.",
+    }
+    assert set(cautions) == {r["id"] for r in top}
+    lines = [
+        "# C09 | The first 15 conditions",
+        *topline(data),
+        "## Ranked by the locked discovery order within grade",
+        "All 15 are **B**. Each had at least 10 pp of US lift and positive geographic transfer. "
+        "None survived the search across 11,350,976 questions. The estimates are selected historical "
+        "frequencies. Treat repeated flags separately and avoid counting related conditions as independent evidence.",
+        "The outcome counts sessions from the first close after the decision. Growth means year over year. "
+        "The right comparison for a repeated flag is in the [as-of table](odds_now.csv). "
+        "The table below always describes fresh US episodes. The held column is the change against "
+        "the matched rate in other markets, in percentage points.",
+        table(["Rank · ID", "Condition", "Market · sessions", "US hits vs matched", "Held pp", "At cut", "Main limitation"],
+            [[f"{r['rank']} · [{r['id']}](odds_map.md#{r['id'].lower()})", r["condition"], target(r),
+              picture(r), pts(r["odd_lift_pp"]), now.loc[r["id"], "status"], cautions[r["id"]]] for r in top]),
+        "The S&P 500, Nasdaq-100, Russell 2000 and dollar index appear as SPX, NDX, RUT and DXY. "
+        "The joint upside measures use completed 63-session windows. Q17 counts both markets exceeding "
+        "their thresholds together. Q19 multiplies the two separate hit rates. The held equity test uses "
+        "local indices. The currency test uses domestic effective exchange rates in appreciation-positive terms.",
+        "[All 20 grades and regimes](odds_map.md) · [Dated misses and paths](failure_paths.csv) · "
+        "[Held comparisons](holdout.csv) · [Original three questions](study.md) · [Timing challenge](redteam_b.md)",
+    ]
+    return "\n\n".join(lines) + "\n"
+
+
+def at_cut(data):
+    now = data["now"]
+    active = now[now.status.isin(["fresh", "continuing", "cooldown"])]
+    assert Counter(now.status) == dict(fresh=1, continuing=5, cooldown=1, unknown=7, inactive=6)
+    rows = []
+    for r in active.itertuples():
+        dates = ", ".join(t for t in (r.leg1_opposite_since, r.leg2_opposite_since) if pd.notna(t)) or "—"
+        rows.append([anchor(r.id), r.grade, r.status, f"{r.market} {r.direction} · {r.horizon_sessions}",
+                     r.run_start, dates, f"{count(r.analogue_hits, r.analogue_n)} · {pct(r.analogue_share)} "
+                     f"vs {pct(r.analogue_matched)}", pts(r.analogue_lift_pp)])
+    return [
+        "## Flags at the cut",
+        "The December observation is provisional. One fresh onset, five continuations and a return before "
+        "the minimum spacing elapsed. Six were off. Seven had insufficient coverage or stale releases. "
+        "An opposite print is dated even if it arrived too recently to enter the window. "
+        "All market and publication dates, quality flags and the inactive or unknown reasons appear in "
+        "[odds_now.csv](odds_now.csv). DXY ends on 15 December, one US session behind.",
+        table(["ID", "Grade", "Flag", "Market · sessions", "Run since", "Later opposite print", "Like-for-like history", "Lift pp"], rows),
+        "The grade belongs to the fresh condition. For continuations the counts are active months following "
+        "another active month. Cooldown counts restarts too close to the previous retained onset. "
+        "Both sets of months may overlap. For example, the opposing SPX reading in Q18 is continuing, "
+        "with only +2.0 pp of lift over 25 continuing months. Q16 restarted too soon and has six "
+        "historical recurrences. These rows cannot be combined into a single probability.",
+    ]
+
+def full(data):
+    rows = data["rows"]
+    failed = data["failures"]
+    assert len(rows) == 20 and Counter(r["grade"] for r in rows) == dict(B=16, C=4)
+    assert len(failed) == 105 and failed.first_favourable.notna().sum() == 89
+    grades = (
+        "**A** requires search p below 5% and positive transfer. **B** requires one of those with "
+        "at least 10 pp of US lift. **C** requires neither, positive lift in all three usable eras and a "
+        "strict majority of at least five measurable neighbours. **D** denotes a fragile reading and appears "
+        "only from 15 pp of lift. Each transfer needs at least ten episodes, five multiyear alternatives "
+        "and five common time blocks. Transfer credit depends on sign alone. "
+        "The [protocol](definitions_v2.md) and [grid](grid.md) fixed the criteria before discovery."
+    )
+    lines = [
+        "# C09 | Which conditions changed the odds?",
+        *topline(data),
+        "**16 B, four C, no A or D.** All 20 passed the three-era and neighbourhood checks. "
+        "Sixteen transferred with positive lift to the sealed economies. None cleared the full search. "
+        "The US median lift of +31.4 pp fell to +5.4 pp abroad and +0.2 pp across other active US months. "
+        "These selected conditional frequencies would overstate the evidence if used as forecast probabilities.",
+        "[First 15](leads_for_pm.md) · [Full CSV](odds_map.csv) · [Snapshot](odds_now.csv) · "
+        "[Transfers](holdout.csv) · [All paths](odds_episodes.csv) · [Failures](#misses) · [Study](study.md)",
+        *at_cut(data),
+        "## The 20 locked questions",
+        grades,
+        "Rank preserves the [discovery order](shortlist.csv) within grade. **US hits** count distinct "
+        "fresh episodes. **On** counts covered active month-ends before pruning. **Base** uses the same "
+        "observable market and horizon before requiring the condition. **Matched** reweights that pool "
+        "to each episode's month and previous-day phase. The case itself stays in the pool. Lift is the "
+        "conditional share less matched in percentage points. Each ID links to its dated misses.",
+        table(["Rank · ID", "Grade", "Condition at month-end", "Outcome · sessions", "On", "Base", "US hits vs matched", "Lift pp"],
+            [[f"{r['rank']} · {anchor(r['id'])}", r["grade"], r["condition"], target(r), int(r["n_events"]),
+              pct(r["base"]), picture(r), pts(r["lift_pp"])] for r in rows]),
+        "Growth means year over year. Hours use the difference in hours from a year earlier. "
+        "The surveys refer to US manufacturing. Dates refer to confirmation prints, including the "
+        "publication allowances. Q10 can trigger while annual growth remains positive. "
+        "SPX, NDX, RUT and DXY denote the S&P 500, Nasdaq-100, Russell 2000 and dollar index. "
+        "Trend includes the current close. High realised volatility uses the previous 252 observations "
+        "as its reference. Q17 counts joint upside hits and Q19 multiplies separate hit rates on the same "
+        "matured pairs. Both use a 5% SPX move and the other market's expanding, lagged, frequency-matched "
+        "threshold. See [joint clocks](joint_inputs.py).",
+        "## What the state already explains",
+        "Of 368 fresh observations with a state filter, 149 came when the state changed with no new "
+        "qualifying release. **State base** restricts all covered dates to the required state. **Same state** "
+        "reweights these dates to the case month and phase. **Same switch** also matches the prior month's "
+        "state. **Free** counts anchors with an alternative in that last comparison. These descriptive "
+        "cuts leave the primary base and order unchanged.",
+        table(["ID", "State base", "Same state matched", "Same state pp", "Same switch pp", "Free", "Continuing pp"],
+            [[anchor(r["id"]), pct(r["state_base"]), pct(r["state_matched"]), pts(r["state_lift_pp"]),
+              pts(r["same_transition_lift_pp"]), f"{int(r['same_transition_free'])}/{int(r['n_episodes'])}",
+              pts(r["continuing_lift_pp"])] for r in rows if r["state"] != "all"]),
+        "## Across eras and economies",
+        "Each cell gives hits/episodes, the resulting rate and its own matched control. Era controls "
+        "are rebuilt within each era, dropping any outcome that crosses the end. Missing evidence is shown "
+        "as a dash. Thin groups can coincide with their own controls. [All denominators](odds_splits.csv) "
+        "include the number of cases with a free multiyear alternative.",
+        period_table(rows, ERAS, ["Before 2000", "2000–17", "2018 onward"]),
+        "Even and odd refer to the [hash split](manifest_b.json). The even countries give context. The odd "
+        "countries determine the transfer sign. Both carry the US signal to national benchmarks or "
+        "appreciation-positive domestic effective exchange rates. Local markets differ from the US indices. "
+        "A country comparison shares global shocks and sometimes the complete US calendar. "
+        "Shared dates count exact overlap with the same US question. Blocks are common 270-day intervals.",
+        table(["ID", "Even discovery", "Odd holdout", "Held pp", "Held 90% range, pp", "Positive markets",
+               "Shared dates / dates", "Blocks", "Equal block pp"],
+            [[anchor(r["id"]), picture(r, "even_"), picture(r, "odd_"), pts(r["odd_lift_pp"]),
+              f"{pts(r['odd_lo90_pp'])} to {pts(r['odd_hi90_pp'])}", count(r["odd_positive_markets"], r["odd_n_markets_used"]),
+              count(r["odd_shared_us_dates"], r["odd_n_dates"]), int(r["odd_n_time_blocks"]),
+              pts(r["odd_equal_time_lift_pp"])] for r in rows]),
+        "Percentile ranges use 2,000 common draws of centred block contributions. They exclude "
+        "selection uncertainty. Seven of the sixteen positive intervals include zero. The 4,338 held "
+        "observations occupy just 76 common blocks across all questions. Q20 flips sign under equal country "
+        "or equal time weights. The early US comparison produced five cases in total. "
+        "[National coverage](transfer_markets.csv) · [Pooled comparisons](odds_comparisons.csv) · "
+        "[Concentration checks](redteam_transfer.md)",
+        "### Direct currency checks",
+        "Each test carries the domestic appreciation direction to AUD and JPY. A DXY rise corresponds to "
+        "AUDUSD up and USDJPY down in this comparison. A falling DXY reverses both. These diagnostics "
+        "do not alter the grade. Ten of twelve lost lift.",
+        table(["ID", "DXY direction", "AUDUSD", "AUD hits vs matched", "AUD pp", "USDJPY", "JPY hits vs matched", "JPY pp"],
+              data["spot"]),
+        "## US regimes",
+        "Each cell gives hits/episodes, the resulting rate and a control matched again within the regime. "
+        "Bull means SPX above its 200-session average. Bear includes equality. High VIX is above the 80th "
+        "percentile of the prior 252 closes. A drawdown can coexist with a bull reading. The policy and "
+        "VIX histories start later than several of the return histories. Missing observations stay missing.",
+        period_table(rows, ["bull", "bear", "high_vix", "low_vix"], ["SPX bull", "SPX bear", "High VIX", "Low VIX"]),
+        period_table(rows, ["hiking", "cutting", "pause"], ["Fed hiking", "Fed cutting", "Fed pause"]),
+        "## Typical moves, timing and cost of a miss",
+        "Raw index changes run from the first strictly later close through the stated number of sessions. "
+        "Direction is always the sign of the quoted index. Each range is the 25th to 75th percentile. "
+        "A miss includes a flat close. Timing is in calendar days to the first close on the indicated side "
+        "**among terminal hits**. The release date is the later qualifying confirmation for a pair. "
+        "The delay from release includes the waiting window. There is no claim to date the market extreme.",
+        table(["ID", "Outcome · sessions", "Median move (IQR)", "Matched median", "Misses", "Median miss (IQR)"],
+              [[anchor(r["id"]), target(r), spread(r, "move", move), move(r["matched_move_median"]),
+                count(r["n_false"], r["n_episodes"]), spread(r, "false_move", move)] for r in rows]),
+        "For Q11 the US miss cost is unobserved. The held sample has 19 misses. A one-day change "
+        "to the publication clock cuts its US result from 13/13 to 8/12. For Q12 a high directional hit "
+        "share coexists with very large wrong-way moves. [Move details](odds_moves.csv)",
+        table(["ID", "Release age at decision", "Decision to first favourable", "Release to first favourable"],
+            [[anchor(r["id"]), *[spread(r, k, lambda x: f"{x:g}") for k in
+               ("turn_age_days", "decision_to_first_days", "turn_to_first_days")]] for r in rows]),
+        "## How strong is the evidence?",
+        "The first p-value is the exact matched tail. BH q, stepdown and selection p use the entire "
+        "11,350,976-cell family. The state permutation is a separate twelve-month block placebo. "
+        "Neighbour counts exclude the question itself and require a measurable alternative. "
+        "The final column gives the held matched tail. It conditions on country counts and can overstate "
+        "precision when markets share dates. Use the common-block ranges above to read dispersion.",
+        table(["ID", "Matched p", "BH q", "Stepdown p", "Selection p", "State p", "Neighbours positive", "Held p"],
+              [[anchor(r["id"]), *[prob(r[k]) for k in ("placebo_p", "bh_q", "rw_p", "selection_p", "state_perm_p")],
+                count(r["agree"], r["neighbours"]), prob(r["odd_placebo_p"])] for r in rows]),
+        "The evidence is especially sensitive to onset timing and release quality. Read the "
+        "[clock, cycle and horizon checks](redteam_b.md) alongside the [replication record](replication.md).",
+        "## Misses",
+        "**89 of 105 US misses first moved in the indicated direction.** The entries below describe each "
+        "US miss by decision date and terminal date. Each shows the best intervening close in the indicated "
+        "direction where one occurred. This identifies reversals without assigning a news cause. "
+        "SPX is the comparison for DXY, NDX and RUT. DXY accompanies SPX. US2Y shows the yield direction. "
+        "Comparisons use the same session count and omit end dates later than the miss or over seven days "
+        "earlier. [All 3,920 misses](failure_paths.csv) include every held, even, early and spot case, "
+        "with comparison dates. [All 8,906 paths](odds_episodes.csv) include the release and entry dates.",
+    ]
+    for r in rows:
+        q = r["id"]
+        misses = failed[failed.id == q]
+        assert len(misses) == r["n_false"]
+        lines += [f"### {q}", f"**{target(r)} sessions** · {r['condition']}."]
+        if len(misses):
+            lines.append(table(["Decision", "End", "Regime and path"],
+                               [[x.decision, x.end, x.description] for x in misses.itertuples()]))
+        else:
+            lines.append("No US misses observed. The cost of a miss is unknown.")
+    return "\n\n".join(lines) + "\n"
+
+
+def data_for_report():
+    rows = load("odds_map").to_dict(orient="records")
+    assert [r["rank"] for r in rows] == list(range(1, 21))
+    by_id = {r["id"]: r for r in rows}
+    spot = []
+    comparison = load("odds_comparisons").set_index(["id", "sample"])
+    for r in rows:
+        if r["market"] == "DXY":
+            cells = [anchor(r["id"]), r["direction"]]
+            for role in ["AUD", "JPY"]:
+                c = comparison.loc[r["id"], role]
+                cells.extend(["up" if c.quote_sign == 1 else "down", picture(c), pts(c.lift_pp)])
+            spot.append(cells)
+    return dict(rows=rows, by_id=by_id, spot=spot, now=load("odds_now"),
+                episodes=load("odds_episodes"), failures=load("failure_paths").query("sample == 'discovery'"))
+
+
+if __name__ == "__main__":
+    materials = data_for_report()
+    (HERE / "leads_for_pm.md").write_text(front(materials))
+    (HERE / "odds_map.md").write_text(full(materials))

@@ -1,0 +1,526 @@
+# C09 | Which conditions changed the odds?
+
+**Only Q09 was newly active at the 16 December 2026 close.** It suggests a small, short-lived tilt towards a lower S&P 500. SPX crossed into a 10% drawdown with an earlier upturn in permits growth still in the window. SPX fell over 21 sessions in 17/22 fresh episodes (77.3%) against 45.1% matched. The median move was -2.48%, versus +0.52% matched. Its five misses had a median +3.21%.
+
+**Why only a small tilt?** The upturn was published on 18 August. Permits turned down again on 18 November, 28 days before the cut and just outside the 30-day minimum. A later reversal does not erase a qualifying print. The drawdown switched on the condition. Since 2018 the lift was +2.2 pp in just three cases. Across held markets it was +12.7 pp on the same 22 dates and +4.4 pp giving each time block equal weight. The search-adjusted p is 1.00.
+
+SPX was below its 200-session average, the Fed phase was hiking and VIX was high. Of the 22 cases, only 29 April 2022 had all three readings recorded together. SPX ended -1.30% over that horizon. A recovery inside the drawdown threshold or lost release coverage by month-end would remove this provisional reading. A completed month-end is required for historical comparability.
+
+**16 B, four C, no A or D.** All 20 passed the three-era and neighbourhood checks. Sixteen transferred with positive lift to the sealed economies. None cleared the full search. The US median lift of +31.4 pp fell to +5.4 pp abroad and +0.2 pp across other active US months. These selected conditional frequencies would overstate the evidence if used as forecast probabilities.
+
+[First 15](leads_for_pm.md) · [Full CSV](odds_map.csv) · [Snapshot](odds_now.csv) · [Transfers](holdout.csv) · [All paths](odds_episodes.csv) · [Failures](#misses) · [Study](study.md)
+
+## Flags at the cut
+
+The December observation is provisional. One fresh onset, five continuations and a return before the minimum spacing elapsed. Six were off. Seven had insufficient coverage or stale releases. An opposite print is dated even if it arrived too recently to enter the window. All market and publication dates, quality flags and the inactive or unknown reasons appear in [odds_now.csv](odds_now.csv). DXY ends on 15 December, one US session behind.
+
+| ID | Grade | Flag | Market · sessions | Run since | Later opposite print | Like-for-like history | Lift pp |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| [Q09](#q09) | B | fresh | SPX down · 21 | 2026-12-16 | 2026-11-18 | 17/22 · 77.3% vs 45.1% | +32.2 |
+| [Q10](#q10) | B | continuing | DXY up · 21 | 2026-05-29 | 2026-10-16 | 81/156 · 51.9% vs 46.4% | +5.5 |
+| [Q12](#q12) | B | continuing | NDX down · 126 | 2024-09-30 | 2026-07-17 | 64/259 · 24.7% vs 25.3% | -0.6 |
+| [Q18](#q18) | B | continuing | SPX up · 21 | 2026-11-30 | 2025-11-07 | 16/25 · 64.0% vs 62.0% | +2.0 |
+| [Q19](#q19) | B | continuing | RUT up · 63 | 2026-11-30 | — | 162/278 · 58.3% vs 62.4% | -4.1 |
+| [Q01](#q01) | C | continuing | DXY down · 63 | 2026-11-30 | — | 35/59 · 59.3% vs 50.4% | +8.9 |
+| [Q16](#q16) | B | cooldown | NDX down · 126 | 2026-12-16 | 2026-11-02 | 0/6 · 0.0% vs 21.4% | -21.4 |
+
+The grade belongs to the fresh condition. For continuations the counts are active months following another active month. Cooldown counts restarts too close to the previous retained onset. Both sets of months may overlap. For example, the opposing SPX reading in Q18 is continuing, with only +2.0 pp of lift over 25 continuing months. Q16 restarted too soon and has six historical recurrences. These rows cannot be combined into a single probability.
+
+## The 20 locked questions
+
+**A** requires search p below 5% and positive transfer. **B** requires one of those with at least 10 pp of US lift. **C** requires neither, positive lift in all three usable eras and a strict majority of at least five measurable neighbours. **D** denotes a fragile reading and appears only from 15 pp of lift. Each transfer needs at least ten episodes, five multiyear alternatives and five common time blocks. Transfer credit depends on sign alone. The [protocol](definitions_v2.md) and [grid](grid.md) fixed the criteria before discovery.
+
+Rank preserves the [discovery order](shortlist.csv) within grade. **US hits** count distinct fresh episodes. **On** counts covered active month-ends before pruning. **Base** uses the same observable market and horizon before requiring the condition. **Matched** reweights that pool to each episode's month and previous-day phase. The case itself stays in the pool. Lift is the conditional share less matched in percentage points. Each ID links to its dated misses.
+
+| Rank · ID | Grade | Condition at month-end | Outcome · sessions | On | Base | US hits vs matched | Lift pp |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 · [Q02](#q02) | B | US initial claims growth turned up 30–270 days earlier, with DXY above its 200-session average at the decision | DXY up · 21 | 226 | 47.3% | 24/30 · 80.0% vs 49.1% | +30.9 |
+| 2 · [Q03](#q03) | B | The 12-month change in US factory hours turned down 30–270 days earlier | NDX down · 63 | 267 | 30.3% | 15/23 · 65.2% vs 29.8% | +35.4 |
+| 3 · [Q07](#q07) | B | ISM employment turned up and ISM new orders turned up, both 90–450 days earlier, with SPX above its 200-session average at the decision | DXY down · 21 | 280 | 52.4% | 20/24 · 83.3% vs 49.9% | +33.5 |
+| 4 · [Q08](#q08) | B | OECD US business confidence turned up 30–270 days earlier, with NDX above its 200-session average at the decision | NDX up · 21 | 185 | 59.7% | 23/25 · 92.0% vs 61.8% | +30.2 |
+| 5 · [Q09](#q09) | B | Growth in US building permits turned up 30–270 days earlier, with SPX at least 10% below its running high at the decision | SPX down · 21 | 192 | 40.4% | 17/22 · 77.3% vs 45.1% | +32.2 |
+| 6 · [Q10](#q10) | B | The three-month change in US industrial production growth crossed below its prior 36-month mean 30–270 days earlier, with DXY above its 200-session average at the decision | DXY up · 21 | 186 | 46.4% | 19/23 · 82.6% vs 46.7% | +35.9 |
+| 7 · [Q11](#q11) | B | Philly Fed activity turned up and ISM new orders turned down, both 30–180 days earlier, with SPX at least 10% below its running high at the decision | SPX down · 21 | 31 | 41.4% | 13/13 · 100.0% vs 45.5% | +54.5 |
+| 8 · [Q12](#q12) | B | US industrial production growth turned down 60–365 days earlier, with US 10-year yield above the 2-year at the decision | NDX down · 126 | 286 | 25.8% | 14/22 · 63.6% vs 27.5% | +36.1 |
+| 9 · [Q13](#q13) | B | The 12-month change in Philly Fed new orders turned down with four months of confirmation 30–270 days earlier, with SPX above its 200-session average at the decision | SPX up · 21 | 149 | 59.8% | 22/23 · 95.7% vs 61.1% | +34.5 |
+| 10 · [Q14](#q14) | B | US continuing claims growth turned up 30–270 days earlier, with SPX above its 200-session average at the decision | SPX up · 63 | 238 | 65.4% | 27/30 · 90.0% vs 67.9% | +22.1 |
+| 11 · [Q15](#q15) | B | The real-time Sahm measure turned down 30–270 days earlier, with US 10-year yield above the 2-year at the decision | NDX down · 126 | 253 | 25.9% | 13/25 · 52.0% vs 25.8% | +26.2 |
+| 12 · [Q16](#q16) | B | ISM prices paid turned down and Growth in US petroleum products supplied turned up, both 30–270 days earlier | NDX down · 126 | 180 | 22.3% | 11/22 · 50.0% vs 20.0% | +30.0 |
+| 13 · [Q17](#q17) | B | The frequency of joint 63-session SPX and DXY upside hits turned down over 756 matured pairs 60–365 days earlier | SPX down · 126 | 342 | 27.5% | 14/21 · 66.7% vs 29.7% | +37.0 |
+| 14 · [Q18](#q18) | B | US 3m10y turned flatter 90–450 days earlier, with 20-session SPX realised volatility above its trailing 80th percentile at the decision | SPX up · 21 | 78 | 62.5% | 23/28 · 82.1% vs 61.3% | +20.9 |
+| 15 · [Q19](#q19) | B | The product of separate SPX and NDX 63-session upside hit rates turned down over 252 matured pairs 30–270 days earlier | RUT up · 63 | 307 | 62.6% | 25/27 · 92.6% vs 64.5% | +28.0 |
+| 16 · [Q20](#q20) | B | ISM employment turned down 30–270 days earlier, with US 10-year yield above the 2-year at the decision | RUT down · 126 | 184 | 31.4% | 11/17 · 64.7% vs 34.1% | +30.6 |
+| 17 · [Q01](#q01) | C | The 12-month change in Philly Fed activity turned up 30–180 days earlier, with SPX at or below its 200-session average at the decision | DXY down · 63 | 96 | 48.6% | 26/29 · 89.7% vs 50.5% | +39.1 |
+| 18 · [Q04](#q04) | C | The US Baa spread over 10-year Treasuries turned narrower 30–180 days earlier, with RUT above its 200-session average at the decision | RUT down · 21 | 140 | 39.3% | 21/30 · 70.0% vs 41.4% | +28.6 |
+| 19 · [Q05](#q05) | C | US continuing claims growth turned up 30–270 days earlier, with DXY above its 200-session average at the decision | DXY up · 21 | 162 | 47.2% | 22/27 · 81.5% vs 52.2% | +29.3 |
+| 20 · [Q06](#q06) | C | ISM prices paid turned up and US 2s10s turned steeper, both 30–270 days earlier | DXY down · 126 | 170 | 45.9% | 21/25 · 84.0% vs 52.0% | +32.0 |
+
+Growth means year over year. Hours use the difference in hours from a year earlier. The surveys refer to US manufacturing. Dates refer to confirmation prints, including the publication allowances. Q10 can trigger while annual growth remains positive. SPX, NDX, RUT and DXY denote the S&P 500, Nasdaq-100, Russell 2000 and dollar index. Trend includes the current close. High realised volatility uses the previous 252 observations as its reference. Q17 counts joint upside hits and Q19 multiplies separate hit rates on the same matured pairs. Both use a 5% SPX move and the other market's expanding, lagged, frequency-matched threshold. See [joint clocks](joint_inputs.py).
+
+## What the state already explains
+
+Of 368 fresh observations with a state filter, 149 came when the state changed with no new qualifying release. **State base** restricts all covered dates to the required state. **Same state** reweights these dates to the case month and phase. **Same switch** also matches the prior month's state. **Free** counts anchors with an alternative in that last comparison. These descriptive cuts leave the primary base and order unchanged.
+
+| ID | State base | Same state matched | Same state pp | Same switch pp | Free | Continuing pp |
+| --- | --- | --- | --- | --- | --- | --- |
+| [Q02](#q02) | 52.6% | 57.7% | +22.3 | +7.5 | 14/30 | +3.4 |
+| [Q07](#q07) | 49.9% | 48.0% | +35.4 | +29.3 | 16/24 | -4.5 |
+| [Q08](#q08) | 60.8% | 65.0% | +27.0 | +15.6 | 17/25 | +0.4 |
+| [Q09](#q09) | 45.2% | 51.5% | +25.8 | +20.3 | 14/22 | +4.5 |
+| [Q10](#q10) | 52.1% | 54.6% | +28.0 | +13.8 | 16/23 | +5.5 |
+| [Q11](#q11) | 48.0% | 62.8% | +37.2 | +25.5 | 9/13 | -17.7 |
+| [Q12](#q12) | 25.5% | 26.4% | +37.3 | +23.5 | 15/22 | -0.6 |
+| [Q13](#q13) | 62.5% | 63.3% | +32.4 | +26.5 | 21/23 | +1.1 |
+| [Q14](#q14) | 69.3% | 74.4% | +15.6 | +11.1 | 24/30 | +1.5 |
+| [Q15](#q15) | 25.6% | 27.1% | +24.9 | +14.2 | 20/25 | -6.6 |
+| [Q18](#q18) | 66.1% | 71.8% | +10.3 | +6.0 | 14/28 | +2.0 |
+| [Q20](#q20) | 30.5% | 33.0% | +31.7 | +21.7 | 15/17 | -5.9 |
+| [Q01](#q01) | 56.8% | 72.7% | +17.0 | +6.4 | 11/29 | +8.9 |
+| [Q04](#q04) | 41.5% | 43.9% | +26.1 | +18.5 | 22/30 | +3.4 |
+| [Q05](#q05) | 52.6% | 59.3% | +22.2 | +9.6 | 19/27 | +4.6 |
+
+## Across eras and economies
+
+Each cell gives hits/episodes, the resulting rate and its own matched control. Era controls are rebuilt within each era, dropping any outcome that crosses the end. Missing evidence is shown as a dash. Thin groups can coincide with their own controls. [All denominators](odds_splits.csv) include the number of cases with a free multiyear alternative.
+
+| ID | Before 2000 | 2000–17 | 2018 onward |
+| --- | --- | --- | --- |
+| Q02 | 12/16 · 75.0% vs 48.0% | 6/7 · 85.7% vs 55.6% | 5/6 · 83.3% vs 51.1% |
+| Q03 | 5/8 · 62.5% vs 20.5% | 6/9 · 66.7% vs 43.5% | 4/5 · 80.0% vs 52.0% |
+| Q07 | 13/15 · 86.7% vs 47.1% | 5/5 · 100.0% vs 71.9% | 2/4 · 50.0% vs 46.7% |
+| Q08 | 9/9 · 100.0% vs 68.2% | 8/10 · 80.0% vs 53.2% | 5/5 · 100.0% vs 70.4% |
+| Q09 | 9/11 · 81.8% vs 45.5% | 6/8 · 75.0% vs 44.2% | 2/3 · 66.7% vs 64.4% |
+| Q10 | 8/11 · 72.7% vs 44.5% | 6/6 · 100.0% vs 56.1% | 5/6 · 83.3% vs 55.2% |
+| Q11 | 8/8 · 100.0% vs 48.2% | 3/3 · 100.0% vs 57.1% | 2/2 · 100.0% vs 62.5% |
+| Q12 | 4/8 · 50.0% vs 20.1% | 7/10 · 70.0% vs 43.6% | 3/3 · 100.0% vs 32.2% |
+| Q13 | 10/11 · 90.9% vs 57.1% | 8/8 · 100.0% vs 64.8% | 4/4 · 100.0% vs 66.2% |
+| Q14 | 14/15 · 93.3% vs 69.1% | 7/8 · 87.5% vs 66.4% | 4/5 · 80.0% vs 68.0% |
+| Q15 | 4/9 · 44.4% vs 21.5% | 6/12 · 50.0% vs 39.3% | 3/4 · 75.0% vs 32.5% |
+| Q16 | 1/3 · 33.3% vs 27.8% | 6/11 · 54.5% vs 28.3% | 4/7 · 57.1% vs 29.3% |
+| Q17 | 6/10 · 60.0% vs 25.6% | 4/7 · 57.1% vs 35.8% | 4/4 · 100.0% vs 38.0% |
+| Q18 | 12/13 · 92.3% vs 67.1% | 8/11 · 72.7% vs 60.1% | 3/4 · 75.0% vs 71.7% |
+| Q19 | 9/10 · 90.0% vs 68.5% | 11/12 · 91.7% vs 64.0% | 5/5 · 100.0% vs 81.0% |
+| Q20 | 4/7 · 57.1% vs 21.4% | 4/7 · 57.1% vs 29.8% | 3/3 · 100.0% vs 61.7% |
+| Q01 | 13/15 · 86.7% vs 51.1% | 8/8 · 100.0% vs 62.6% | 5/6 · 83.3% vs 48.0% |
+| Q04 | 6/9 · 66.7% vs 49.0% | 11/15 · 73.3% vs 54.6% | 4/6 · 66.7% vs 48.1% |
+| Q05 | 12/15 · 80.0% vs 50.4% | 6/7 · 85.7% vs 57.2% | 3/4 · 75.0% vs 52.5% |
+| Q06 | 11/12 · 91.7% vs 60.6% | 5/7 · 71.4% vs 37.1% | 5/6 · 83.3% vs 47.4% |
+
+Even and odd refer to the [hash split](manifest_b.json). The even countries give context. The odd countries determine the transfer sign. Both carry the US signal to national benchmarks or appreciation-positive domestic effective exchange rates. Local markets differ from the US indices. A country comparison shares global shocks and sometimes the complete US calendar. Shared dates count exact overlap with the same US question. Blocks are common 270-day intervals.
+
+| ID | Even discovery | Odd holdout | Held pp | Held 90% range, pp | Positive markets | Shared dates / dates | Blocks | Equal block pp |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [Q02](#q02) | 142/261 · 54.4% vs 50.6% | 158/280 · 56.4% vs 53.1% | +3.4 | -1.3 to +7.8 | 8/14 | 9/131 | 38 | +4.0 |
+| [Q03](#q03) | 120/210 · 57.1% vs 39.7% | 142/247 · 57.5% vs 43.7% | +13.8 | +3.1 to +24.2 | 12/15 | 23/32 | 32 | +11.3 |
+| [Q07](#q07) | 68/129 · 52.7% vs 48.8% | 76/138 · 55.1% vs 48.8% | +6.2 | +1.1 to +11.1 | 10/14 | 10/10 | 10 | +6.3 |
+| [Q08](#q08) | 127/226 · 56.2% vs 57.2% | 149/243 · 61.3% vs 57.1% | +4.2 | -1.9 to +10.2 | 9/14 | 19/93 | 45 | +3.1 |
+| [Q09](#q09) | 88/137 · 64.2% vs 47.7% | 104/165 · 63.0% vs 50.3% | +12.7 | +0.3 to +26.0 | 12/15 | 22/22 | 22 | +4.4 |
+| [Q10](#q10) | 126/248 · 50.8% vs 51.0% | 139/270 · 51.5% vs 49.9% | +1.6 | -3.5 to +6.6 | 6/14 | 11/119 | 38 | +3.8 |
+| [Q11](#q11) | 52/62 · 83.9% vs 55.3% | 63/82 · 76.8% vs 49.0% | +27.8 | +18.4 to +39.1 | 14/15 | 13/13 | 13 | +15.1 |
+| [Q12](#q12) | 92/184 · 50.0% vs 37.7% | 105/208 · 50.5% vs 39.6% | +10.9 | +0.3 to +21.2 | 13/14 | 22/25 | 25 | +5.7 |
+| [Q13](#q13) | 119/181 · 65.7% vs 59.7% | 147/209 · 70.3% vs 58.2% | +12.1 | +4.2 to +19.3 | 15/15 | 23/23 | 23 | +13.3 |
+| [Q14](#q14) | 154/221 · 69.7% vs 63.2% | 183/250 · 73.2% vs 63.0% | +10.2 | +0.0 to +19.5 | 13/15 | 30/30 | 30 | +12.0 |
+| [Q15](#q15) | 111/229 · 48.5% vs 35.3% | 123/252 · 48.8% vs 37.5% | +11.3 | +1.6 to +21.3 | 14/15 | 25/29 | 29 | +5.0 |
+| [Q16](#q16) | 115/241 · 47.7% vs 36.3% | 119/256 · 46.5% vs 37.4% | +9.1 | -1.2 to +19.4 | 14/15 | 22/22 | 22 | +7.5 |
+| [Q17](#q17) | 83/146 · 56.8% vs 38.6% | 102/166 · 61.4% vs 39.8% | +21.6 | +12.5 to +31.3 | 13/14 | 21/21 | 21 | +15.0 |
+| [Q18](#q18) | 133/200 · 66.5% vs 59.4% | 129/213 · 60.6% vs 55.9% | +4.6 | -2.6 to +11.4 | 9/13 | 16/105 | 46 | +6.6 |
+| [Q19](#q19) | 170/258 · 65.9% vs 61.6% | 181/282 · 64.2% vs 59.6% | +4.6 | -5.2 to +13.6 | 10/15 | 27/27 | 27 | +6.4 |
+| [Q20](#q20) | 69/154 · 44.8% vs 37.4% | 72/174 · 41.4% vs 37.5% | +3.9 | -4.9 to +13.8 | 9/15 | 17/24 | 24 | -0.9 |
+| [Q01](#q01) | 84/192 · 43.8% vs 47.0% | 73/206 · 35.4% vs 47.6% | -12.1 | -17.3 to -7.1 | 2/14 | 15/15 | 15 | -12.1 |
+| [Q04](#q04) | 113/256 · 44.1% vs 41.0% | 107/273 · 39.2% vs 41.3% | -2.1 | -9.7 to +4.9 | 6/14 | 25/88 | 48 | +3.5 |
+| [Q05](#q05) | 113/211 · 53.6% vs 50.4% | 117/230 · 50.9% vs 52.2% | -1.3 | -6.8 to +4.4 | 8/14 | 10/90 | 31 | -6.7 |
+| [Q06](#q06) | 90/181 · 49.7% vs 50.4% | 83/194 · 42.8% vs 48.5% | -5.7 | -11.9 to +0.9 | 4/14 | 14/14 | 14 | -5.3 |
+
+Percentile ranges use 2,000 common draws of centred block contributions. They exclude selection uncertainty. Seven of the sixteen positive intervals include zero. The 4,338 held observations occupy just 76 common blocks across all questions. Q20 flips sign under equal country or equal time weights. The early US comparison produced five cases in total. [National coverage](transfer_markets.csv) · [Pooled comparisons](odds_comparisons.csv) · [Concentration checks](redteam_transfer.md)
+
+### Direct currency checks
+
+Each test carries the domestic appreciation direction to AUD and JPY. A DXY rise corresponds to AUDUSD up and USDJPY down in this comparison. A falling DXY reverses both. These diagnostics do not alter the grade. Ten of twelve lost lift.
+
+| ID | DXY direction | AUDUSD | AUD hits vs matched | AUD pp | USDJPY | JPY hits vs matched | JPY pp |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| [Q02](#q02) | up | up | 8/17 · 47.1% vs 48.6% | -1.5 | down | 6/16 · 37.5% vs 46.8% | -9.3 |
+| [Q07](#q07) | down | down | 4/9 · 44.4% vs 48.1% | -3.7 | up | 3/9 · 33.3% vs 50.2% | -16.9 |
+| [Q10](#q10) | up | up | 6/16 · 37.5% vs 47.5% | -10.0 | down | 7/15 · 46.7% vs 45.7% | +1.0 |
+| [Q01](#q01) | down | down | 2/10 · 20.0% vs 45.2% | -25.2 | up | 5/10 · 50.0% vs 61.4% | -11.4 |
+| [Q05](#q05) | up | up | 7/12 · 58.3% vs 55.4% | +3.0 | down | 4/11 · 36.4% vs 46.9% | -10.5 |
+| [Q06](#q06) | down | down | 5/13 · 38.5% vs 53.5% | -15.1 | up | 5/12 · 41.7% vs 53.5% | -11.8 |
+
+## US regimes
+
+Each cell gives hits/episodes, the resulting rate and a control matched again within the regime. Bull means SPX above its 200-session average. Bear includes equality. High VIX is above the 80th percentile of the prior 252 closes. A drawdown can coexist with a bull reading. The policy and VIX histories start later than several of the return histories. Missing observations stay missing.
+
+| ID | SPX bull | SPX bear | High VIX | Low VIX |
+| --- | --- | --- | --- | --- |
+| Q02 | 19/24 · 79.2% vs 51.6% | 5/6 · 83.3% vs 49.4% | 5/6 · 83.3% vs 66.7% | 11/14 · 78.6% vs 54.4% |
+| Q03 | 10/18 · 55.6% vs 28.0% | 5/5 · 100.0% vs 57.3% | 3/3 · 100.0% vs 88.9% | 10/17 · 58.8% vs 27.9% |
+| Q07 | 20/24 · 83.3% vs 48.0% | — | — | 12/14 · 85.7% vs 52.0% |
+| Q08 | 22/24 · 91.7% vs 64.3% | 1/1 · 100.0% vs 66.7% | 1/1 · 100.0% vs 75.0% | 19/21 · 90.5% vs 64.8% |
+| Q09 | 5/7 · 71.4% vs 37.9% | 12/15 · 80.0% vs 64.4% | 4/5 · 80.0% vs 60.0% | 5/7 · 71.4% vs 45.3% |
+| Q10 | 14/17 · 82.4% vs 49.4% | 5/6 · 83.3% vs 57.2% | 3/3 · 100.0% vs 66.7% | 12/14 · 85.7% vs 54.7% |
+| Q11 | 4/4 · 100.0% vs 38.5% | 9/9 · 100.0% vs 58.5% | 2/2 · 100.0% vs 75.0% | 3/3 · 100.0% vs 46.9% |
+| Q12 | 11/18 · 61.1% vs 25.3% | 3/4 · 75.0% vs 54.2% | 1/1 · 100.0% vs 66.7% | 9/17 · 52.9% vs 26.2% |
+| Q13 | 22/23 · 95.7% vs 63.3% | — | 2/3 · 66.7% vs 55.6% | 14/14 · 100.0% vs 64.3% |
+| Q14 | 27/30 · 90.0% vs 74.4% | — | 1/3 · 33.3% vs 50.0% | 18/18 · 100.0% vs 70.8% |
+| Q15 | 10/19 · 52.6% vs 25.4% | 3/6 · 50.0% vs 38.5% | 1/1 · 100.0% vs 100.0% | 11/22 · 50.0% vs 27.1% |
+| Q16 | 8/18 · 44.4% vs 18.8% | 3/4 · 75.0% vs 52.1% | 1/3 · 33.3% vs 33.3% | 10/19 · 52.6% vs 22.6% |
+| Q17 | 7/13 · 53.8% vs 26.0% | 7/8 · 87.5% vs 60.6% | 4/6 · 66.7% vs 44.4% | 4/7 · 57.1% vs 31.0% |
+| Q18 | 15/16 · 93.8% vs 65.8% | 8/12 · 66.7% vs 48.6% | 8/11 · 72.7% vs 65.2% | 10/12 · 83.3% vs 67.8% |
+| Q19 | 17/18 · 94.4% vs 64.6% | 8/9 · 88.9% vs 79.6% | 5/6 · 83.3% vs 75.0% | 17/18 · 94.4% vs 65.0% |
+| Q20 | 7/12 · 58.3% vs 32.0% | 4/5 · 80.0% vs 37.3% | 0/1 · 0.0% vs 0.0% | 9/14 · 64.3% vs 35.4% |
+| Q01 | — | 26/29 · 89.7% vs 72.7% | 6/7 · 85.7% vs 64.3% | 9/9 · 100.0% vs 50.0% |
+| Q04 | 18/27 · 66.7% vs 40.8% | 3/3 · 100.0% vs 65.3% | 1/1 · 100.0% vs 100.0% | 18/27 · 66.7% vs 39.2% |
+| Q05 | 17/21 · 81.0% vs 54.0% | 5/6 · 83.3% vs 53.6% | 4/6 · 66.7% vs 50.0% | 10/12 · 83.3% vs 61.1% |
+| Q06 | 14/17 · 82.4% vs 50.6% | 7/8 · 87.5% vs 57.5% | 3/3 · 100.0% vs 66.7% | 9/12 · 75.0% vs 45.5% |
+
+| ID | Fed hiking | Fed cutting | Fed pause |
+| --- | --- | --- | --- |
+| Q02 | 5/5 · 100.0% vs 76.0% | 5/6 · 83.3% vs 70.0% | 4/7 · 57.1% vs 45.6% |
+| Q03 | 6/8 · 75.0% vs 55.8% | 5/5 · 100.0% vs 61.6% | 2/5 · 40.0% vs 47.0% |
+| Q07 | 5/6 · 83.3% vs 69.4% | 2/2 · 100.0% vs 41.7% | 3/4 · 75.0% vs 54.2% |
+| Q08 | 4/5 · 80.0% vs 73.0% | 5/5 · 100.0% vs 61.0% | 8/9 · 88.9% vs 69.8% |
+| Q09 | 2/3 · 66.7% vs 58.3% | 5/5 · 100.0% vs 86.7% | 2/4 · 50.0% vs 56.2% |
+| Q10 | 4/5 · 80.0% vs 51.3% | 3/3 · 100.0% vs 61.7% | 6/7 · 85.7% vs 70.2% |
+| Q11 | 2/2 · 100.0% vs 83.3% | 2/2 · 100.0% vs 87.5% | 1/1 · 100.0% vs 50.0% |
+| Q12 | 3/5 · 60.0% vs 45.7% | 4/5 · 80.0% vs 54.7% | 3/6 · 50.0% vs 15.0% |
+| Q13 | 6/6 · 100.0% vs 68.1% | 2/2 · 100.0% vs 90.0% | 6/7 · 85.7% vs 57.4% |
+| Q14 | 7/7 · 100.0% vs 82.9% | 3/3 · 100.0% vs 66.7% | 6/8 · 75.0% vs 73.8% |
+| Q15 | 3/6 · 50.0% vs 37.8% | 3/4 · 75.0% vs 45.8% | 4/10 · 40.0% vs 18.8% |
+| Q16 | 3/6 · 50.0% vs 25.0% | 4/5 · 80.0% vs 63.3% | 3/10 · 30.0% vs 13.1% |
+| Q17 | 1/3 · 33.3% vs 13.3% | 4/5 · 80.0% vs 75.0% | 3/5 · 60.0% vs 24.4% |
+| Q18 | 9/10 · 90.0% vs 74.0% | 2/2 · 100.0% vs 53.6% | 5/9 · 55.6% vs 61.8% |
+| Q19 | 9/10 · 90.0% vs 74.7% | 7/8 · 87.5% vs 75.2% | 4/4 · 100.0% vs 65.6% |
+| Q20 | 1/2 · 50.0% vs 16.7% | 4/5 · 80.0% vs 56.7% | 3/6 · 50.0% vs 41.5% |
+| Q01 | 6/6 · 100.0% vs 64.4% | 7/7 · 100.0% vs 78.1% | 2/3 · 66.7% vs 61.7% |
+| Q04 | 7/10 · 70.0% vs 36.3% | 6/9 · 66.7% vs 62.4% | 3/6 · 50.0% vs 48.7% |
+| Q05 | 5/5 · 100.0% vs 68.7% | 3/4 · 75.0% vs 68.8% | 4/6 · 66.7% vs 57.3% |
+| Q06 | 5/6 · 83.3% vs 50.0% | 3/3 · 100.0% vs 61.1% | 4/6 · 66.7% vs 38.8% |
+
+## Typical moves, timing and cost of a miss
+
+Raw index changes run from the first strictly later close through the stated number of sessions. Direction is always the sign of the quoted index. Each range is the 25th to 75th percentile. A miss includes a flat close. Timing is in calendar days to the first close on the indicated side **among terminal hits**. The release date is the later qualifying confirmation for a pair. The delay from release includes the waiting window. There is no claim to date the market extreme.
+
+| ID | Outcome · sessions | Median move (IQR) | Matched median | Misses | Median miss (IQR) |
+| --- | --- | --- | --- | --- | --- |
+| [Q02](#q02) | DXY up · 21 | +1.02% (+0.47% to +2.65%) | -0.03% | 6/30 | -0.68% (-1.38% to -0.47%) |
+| [Q03](#q03) | NDX down · 63 | -2.14% (-13.94% to +9.07%) | +2.93% | 8/23 | +9.57% (+8.68% to +12.16%) |
+| [Q07](#q07) | DXY down · 21 | -1.20% (-1.91% to -0.41%) | +0.02% | 4/24 | +1.06% (+0.47% to +1.57%) |
+| [Q08](#q08) | NDX up · 21 | +3.57% (+1.43% to +5.99%) | +1.43% | 2/25 | -1.86% (-2.04% to -1.68%) |
+| [Q09](#q09) | SPX down · 21 | -2.48% (-6.07% to -0.03%) | +0.52% | 5/22 | +3.21% (+2.46% to +5.56%) |
+| [Q10](#q10) | DXY up · 21 | +1.17% (+0.54% to +2.08%) | -0.17% | 4/23 | -0.55% (-2.03% to -0.22%) |
+| [Q11](#q11) | SPX down · 21 | -3.56% (-4.92% to -1.30%) | +0.30% | 0/13 | — |
+| [Q12](#q12) | NDX down · 126 | -3.89% (-8.70% to +13.08%) | +8.21% | 8/22 | +18.53% (+10.01% to +28.08%) |
+| [Q13](#q13) | SPX up · 21 | +2.51% (+0.96% to +5.09%) | +1.26% | 1/23 | -5.41% (-5.41% to -5.41%) |
+| [Q14](#q14) | SPX up · 63 | +3.71% (+1.60% to +7.93%) | +2.06% | 3/30 | -3.31% (-7.58% to -1.25%) |
+| [Q15](#q15) | NDX down · 126 | -0.12% (-3.92% to +8.53%) | +8.63% | 12/25 | +8.58% (+7.31% to +18.40%) |
+| [Q16](#q16) | NDX down · 126 | -0.71% (-6.33% to +17.89%) | +9.93% | 11/22 | +17.89% (+7.32% to +21.82%) |
+| [Q17](#q17) | SPX down · 126 | -3.27% (-4.84% to +2.58%) | +4.60% | 7/21 | +6.46% (+2.58% to +17.67%) |
+| [Q18](#q18) | SPX up · 21 | +2.39% (+0.46% to +4.04%) | +0.86% | 5/28 | -4.32% (-7.46% to -3.74%) |
+| [Q19](#q19) | RUT up · 63 | +5.12% (+3.08% to +8.09%) | +3.06% | 2/27 | -9.54% (-16.72% to -2.36%) |
+| [Q20](#q20) | RUT down · 126 | -3.92% (-10.88% to +6.29%) | +3.88% | 6/17 | +9.97% (+6.29% to +15.94%) |
+| [Q01](#q01) | DXY down · 63 | -2.54% (-4.36% to -1.12%) | -0.07% | 3/29 | +4.46% (+2.96% to +5.64%) |
+| [Q04](#q04) | RUT down · 21 | -1.15% (-5.42% to +0.48%) | +0.75% | 9/30 | +1.66% (+0.59% to +2.77%) |
+| [Q05](#q05) | DXY up · 21 | +0.92% (+0.16% to +1.73%) | +0.13% | 5/27 | -0.77% (-1.38% to -0.72%) |
+| [Q06](#q06) | DXY down · 126 | -2.01% (-6.22% to -1.02%) | -0.34% | 4/25 | +2.15% (+0.85% to +7.23%) |
+
+For Q11 the US miss cost is unobserved. The held sample has 19 misses. A one-day change to the publication clock cuts its US result from 13/13 to 8/12. For Q12 a high directional hit share coexists with very large wrong-way moves. [Move details](odds_moves.csv)
+
+| ID | Release age at decision | Decision to first favourable | Release to first favourable |
+| --- | --- | --- | --- |
+| [Q02](#q02) | 86 (50.75 to 145.5) | 5.5 (4 to 7) | 92 (55.75 to 158.75) |
+| [Q03](#q03) | 56 (55 to 57) | 4 (3.5 to 8) | 60 (59 to 65) |
+| [Q07](#q07) | 120.5 (91 to 148.5) | 4 (2 to 10) | 125.5 (95 to 154) |
+| [Q08](#q08) | 61 (60 to 119) | 5 (2 to 8) | 75 (62.5 to 125.5) |
+| [Q09](#q09) | 51.5 (42.25 to 152) | 4 (3 to 6) | 64 (45 to 158) |
+| [Q10](#q10) | 105 (46.5 to 163.5) | 5 (4 to 7.5) | 126 (51 to 177) |
+| [Q11](#q11) | 55 (52 to 60) | 5 (4 to 6) | 59 (56 to 80) |
+| [Q12](#q12) | 76 (75.25 to 77) | 3.5 (2 to 14.75) | 81.5 (78.25 to 146) |
+| [Q13](#q13) | 54 (53 to 54.5) | 4 (2 to 5) | 57.5 (56.25 to 63.75) |
+| [Q14](#q14) | 54 (47.25 to 67.25) | 5 (2 to 9) | 56 (53.5 to 82) |
+| [Q15](#q15) | 56 (56 to 59) | 5 (2 to 11) | 66 (61 to 117) |
+| [Q16](#q16) | 58 (52.25 to 60) | 5 (2 to 8) | 62 (44.5 to 79.5) |
+| [Q17](#q17) | 61 (60 to 89) | 3.5 (2 to 10.75) | 68 (63.25 to 93.75) |
+| [Q18](#q18) | 235.5 (174.75 to 356.5) | 5 (3 to 6.5) | 239 (179.5 to 316.5) |
+| [Q19](#q19) | 60 (56 to 60) | 4 (2 to 5) | 63 (60 to 64) |
+| [Q20](#q20) | 59 (53 to 61) | 4 (2 to 8) | 62 (58 to 175) |
+| [Q01](#q01) | 55 (54 to 116) | 3.5 (2 to 5) | 84 (57 to 144.5) |
+| [Q04](#q04) | 54 (53 to 84.75) | 6 (5 to 7) | 60 (59 to 93) |
+| [Q05](#q05) | 54 (47.5 to 133.5) | 5.5 (4 to 7.75) | 89.5 (53.25 to 155) |
+| [Q06](#q06) | 54 (53 to 58) | 4 (2 to 7) | 62 (58 to 64) |
+
+## How strong is the evidence?
+
+The first p-value is the exact matched tail. BH q, stepdown and selection p use the entire 11,350,976-cell family. The state permutation is a separate twelve-month block placebo. Neighbour counts exclude the question itself and require a measurable alternative. The final column gives the held matched tail. It conditions on country counts and can overstate precision when markets share dates. Use the common-block ranges above to read dispersion.
+
+| ID | Matched p | BH q | Stepdown p | Selection p | State p | Neighbours positive | Held p |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| [Q02](#q02) | 0.000244 | 1 | 0.982 | 1 | 0.000999 | 11/11 | 0.111 |
+| [Q03](#q03) | 0.000174 | 1 | 0.948 | 1 | — | 11/11 | 1.14e-06 |
+| [Q07](#q07) | 0.000183 | 1 | 0.982 | 1 | 0.005 | 11/11 | 0.0613 |
+| [Q08](#q08) | 0.000452 | 1 | 1 | 1 | 0.000999 | 10/11 | 0.0813 |
+| [Q09](#q09) | 0.000819 | 1 | 0.998 | 1 | 0.002 | 11/11 | 0.000176 |
+| [Q10](#q10) | 0.00022 | 1 | 0.98 | 1 | 0.000999 | 385/431 | 0.297 |
+| [Q11](#q11) | 2.28e-05 | 1 | 0.861 | 0.965 | 0.000999 | 11/11 | 3.73e-08 |
+| [Q12](#q12) | 0.000205 | 1 | 0.977 | 1 | 0.000999 | 288/431 | 0.000179 |
+| [Q13](#q13) | 0.000127 | 1 | 0.989 | 1 | 0.00899 | 340/431 | 4.16e-05 |
+| [Q14](#q14) | 0.00288 | 1 | 1 | 1 | 0.00699 | 11/11 | 9.72e-05 |
+| [Q15](#q15) | 0.00302 | 1 | 1 | 1 | 0.00599 | 10/11 | 2.53e-05 |
+| [Q16](#q16) | 0.000381 | 1 | 0.998 | 1 | — | 10/11 | 0.00036 |
+| [Q17](#q17) | 0.000317 | 1 | 0.977 | 1 | — | 10/11 | 4.03e-10 |
+| [Q18](#q18) | 0.0105 | 1 | 1 | 1 | 0.00899 | 11/11 | 0.0735 |
+| [Q19](#q19) | 0.000385 | 1 | 0.998 | 1 | — | 11/11 | 0.0413 |
+| [Q20](#q20) | 0.00437 | 1 | 1 | 1 | 0.000999 | 11/11 | 0.132 |
+| [Q01](#q01) | 2.32e-06 | 1 | 0.585 | 1 | 0.000999 | 367/431 | 1 |
+| [Q04](#q04) | 0.000449 | 1 | 0.99 | 1 | 0.00599 | 10/11 | 0.807 |
+| [Q05](#q05) | 0.000999 | 1 | 1 | 1 | 0.000999 | 11/11 | 0.704 |
+| [Q06](#q06) | 0.000352 | 1 | 0.99 | 1 | — | 11/11 | 0.969 |
+
+The evidence is especially sensitive to onset timing and release quality. Read the [clock, cycle and horizon checks](redteam_b.md) alongside the [replication record](replication.md).
+
+## Misses
+
+**89 of 105 US misses first moved in the indicated direction.** The entries below describe each US miss by decision date and terminal date. Each shows the best intervening close in the indicated direction where one occurred. This identifies reversals without assigning a news cause. SPX is the comparison for DXY, NDX and RUT. DXY accompanies SPX. US2Y shows the yield direction. Comparisons use the same session count and omit end dates later than the miss or over seven days earlier. [All 3,920 misses](failure_paths.csv) include every held, even, early and spot case, with comparison dates. [All 8,906 paths](odds_episodes.csv) include the release and entry dates.
+
+### Q02
+
+**DXY up · 21 sessions** · US initial claims growth turned up 30–270 days earlier, with DXY above its 200-session average at the decision.
+
+| Decision | End | Regime and path |
+| --- | --- | --- |
+| 1976-07-30 | 1976-08-31 | SPX bull, Fed unknown, VIX unknown. DXY reached +0.46% before finishing -0.24%. SPX fell, US2Y fell. |
+| 1989-05-31 | 1989-06-30 | SPX bull, Fed unknown, VIX unknown. DXY reached +2.72% before finishing -0.77%. SPX fell, US2Y fell. |
+| 1995-08-31 | 1995-10-02 | SPX bull, Fed cutting, VIX low. DXY reached +1.85% before finishing -1.38%. |
+| 1996-11-29 | 1996-12-31 | SPX bull, Fed pause, VIX low. DXY reached +0.29% before finishing -0.47%. |
+| 2011-09-30 | 2011-11-01 | SPX bear, Fed pause, VIX high. DXY reached +0.19% before finishing -2.76%. SPX rose. |
+| 2021-06-30 | 2021-08-02 | SPX bull, Fed pause, VIX low. DXY reached +0.40% before finishing -0.59%. SPX rose, US2Y fell. |
+
+### Q03
+
+**NDX down · 63 sessions** · The 12-month change in US factory hours turned down 30–270 days earlier.
+
+| Decision | End | Regime and path |
+| --- | --- | --- |
+| 1986-07-31 | 1986-10-30 | SPX bull, Fed unknown, VIX unknown. NDX reached -6.42% before finishing +0.41%. SPX rose. |
+| 1992-10-30 | 1993-02-02 | SPX bull, Fed unknown, VIX low. NDX reached -1.32% before finishing +14.26%. SPX rose. |
+| 1993-07-30 | 1993-10-29 | SPX bull, Fed unknown, VIX low. NDX never closed in the indicated direction and finished +10.06%. SPX rose. |
+| 2010-10-29 | 2011-02-01 | SPX bull, Fed pause, VIX low. NDX reached -1.63% before finishing +9.23%. SPX rose. |
+| 2012-01-31 | 2012-05-02 | SPX bull, Fed pause, VIX low. NDX never closed in the indicated direction and finished +9.91%. SPX rose, US2Y rose. |
+| 2014-04-30 | 2014-07-31 | SPX bull, Fed pause, VIX low. NDX reached -1.50% before finishing +8.29%. SPX rose, US2Y rose. |
+| 2017-11-30 | 2018-03-06 | SPX bull, Fed hiking, VIX low. NDX reached -1.17% before finishing +9.07%. SPX rose, US2Y rose. |
+| 2023-03-31 | 2023-07-05 | SPX bull, Fed hiking, VIX low. NDX reached -3.22% before finishing +15.63%. SPX rose, US2Y rose. |
+
+### Q07
+
+**DXY down · 21 sessions** · ISM employment turned up and ISM new orders turned up, both 90–450 days earlier, with SPX above its 200-session average at the decision.
+
+| Decision | End | Regime and path |
+| --- | --- | --- |
+| 1972-06-30 | 1972-08-02 | SPX bull, Fed unknown, VIX unknown. DXY reached -0.14% before finishing +0.19%. SPX rose. |
+| 1982-08-31 | 1982-10-01 | SPX bull, Fed unknown, VIX unknown. DXY reached -1.04% before finishing +1.76%. SPX rose, US2Y fell. |
+| 2019-02-28 | 2019-04-01 | SPX bull, Fed hiking, VIX low. DXY reached -0.80% before finishing +0.75%. SPX rose, US2Y fell. |
+| 2020-12-31 | 2021-02-03 | SPX bull, Fed pause, VIX low. DXY reached -0.49% before finishing +1.38%. SPX rose, US2Y flat. |
+
+### Q08
+
+**NDX up · 21 sessions** · OECD US business confidence turned up 30–270 days earlier, with NDX above its 200-session average at the decision.
+
+| Decision | End | Regime and path |
+| --- | --- | --- |
+| 2006-01-31 | 2006-03-03 | SPX bull, Fed hiking, VIX low. NDX never closed in the indicated direction and finished -1.68%. SPX rose, US2Y rose. |
+| 2013-05-31 | 2013-07-02 | SPX bull, Fed pause, VIX low. NDX reached +0.18% before finishing -2.04%. SPX fell, US2Y rose. |
+
+### Q09
+
+**SPX down · 21 sessions** · Growth in US building permits turned up 30–270 days earlier, with SPX at least 10% below its running high at the decision.
+
+| Decision | End | Regime and path |
+| --- | --- | --- |
+| 1971-11-30 | 1971-12-31 | SPX bear, Fed unknown, VIX unknown. SPX never closed in the indicated direction and finished +6.97%. |
+| 1980-03-31 | 1980-05-01 | SPX bear, Fed unknown, VIX unknown. SPX reached -2.33% before finishing +3.21%. DXY fell, US2Y fell. |
+| 2000-11-30 | 2001-01-03 | SPX bear, Fed pause, VIX high. SPX reached -3.84% before finishing +2.46%. DXY fell, US2Y fell. |
+| 2004-05-28 | 2004-07-01 | SPX bull, Fed pause, VIX low. SPX reached -0.41% before finishing +0.69%. DXY fell, US2Y rose. |
+| 2023-05-31 | 2023-07-03 | SPX bull, Fed hiking, VIX low. SPX never closed in the indicated direction and finished +5.56%. DXY fell, US2Y rose. |
+
+### Q10
+
+**DXY up · 21 sessions** · The three-month change in US industrial production growth crossed below its prior 36-month mean 30–270 days earlier, with DXY above its 200-session average at the decision.
+
+| Decision | End | Regime and path |
+| --- | --- | --- |
+| 1979-05-31 | 1979-07-02 | SPX bear, Fed unknown, VIX unknown. DXY never closed in the indicated direction and finished -3.23%. SPX rose, US2Y fell. |
+| 1983-01-31 | 1983-03-03 | SPX bull, Fed unknown, VIX unknown. DXY reached +1.07% before finishing -0.83%. SPX rose, US2Y fell. |
+| 1999-11-30 | 1999-12-30 | SPX bull, Fed hiking, VIX low. DXY reached +0.42% before finishing -0.26%. |
+| 2021-09-30 | 2021-11-01 | SPX bull, Fed pause, VIX low. DXY reached +0.51% before finishing -0.17%. SPX rose. |
+
+### Q11
+
+**SPX down · 21 sessions** · Philly Fed activity turned up and ISM new orders turned down, both 30–180 days earlier, with SPX at least 10% below its running high at the decision.
+
+No US misses observed. The cost of a miss is unknown.
+
+### Q12
+
+**NDX down · 126 sessions** · US industrial production growth turned down 60–365 days earlier, with US 10-year yield above the 2-year at the decision.
+
+| Decision | End | Regime and path |
+| --- | --- | --- |
+| 1990-12-31 | 1991-07-02 | SPX bear, Fed unknown, VIX low. NDX reached -4.04% before finishing +28.20%. SPX rose. |
+| 1992-10-30 | 1993-05-04 | SPX bull, Fed unknown, VIX low. NDX reached -1.32% before finishing +6.95%. SPX rose. |
+| 1995-03-31 | 1995-10-02 | SPX bull, Fed hiking, VIX low. NDX reached -1.91% before finishing +27.96%. SPX rose, US2Y fell. |
+| 1998-07-31 | 1999-02-02 | SPX bull, Fed pause, VIX low. NDX reached -17.51% before finishing +51.90%. SPX rose. |
+| 2003-07-31 | 2004-02-02 | SPX bull, Fed cutting, VIX low. NDX reached -4.51% before finishing +17.68%. SPX rose. |
+| 2007-03-30 | 2007-10-01 | SPX bull, Fed pause, VIX low. NDX never closed in the indicated direction and finished +19.38%. SPX rose, US2Y fell. |
+| 2015-04-30 | 2015-10-29 | SPX bull, Fed pause, VIX low. NDX reached -10.33% before finishing +4.28%. SPX fell. |
+| 2017-11-30 | 2018-06-05 | SPX bull, Fed hiking, VIX low. NDX reached -1.17% before finishing +13.08%. SPX rose, US2Y rose. |
+
+### Q13
+
+**SPX up · 21 sessions** · The 12-month change in Philly Fed new orders turned down with four months of confirmation 30–270 days earlier, with SPX above its 200-session average at the decision.
+
+| Decision | End | Regime and path |
+| --- | --- | --- |
+| 1997-09-30 | 1997-10-30 | SPX bull, Fed pause, VIX high. SPX reached +2.90% before finishing -5.41%. DXY fell. |
+
+### Q14
+
+**SPX up · 63 sessions** · US continuing claims growth turned up 30–270 days earlier, with SPX above its 200-session average at the decision.
+
+| Decision | End | Regime and path |
+| --- | --- | --- |
+| 1984-08-31 | 1984-12-03 | SPX bull, Fed unknown, VIX unknown. SPX reached +3.35% before finishing -1.25%. |
+| 2015-06-30 | 2015-09-30 | SPX bull, Fed pause, VIX high. SPX reached +2.45% before finishing -7.58%. DXY rose, US2Y fell. |
+| 2021-11-30 | 2022-03-03 | SPX bull, Fed pause, VIX high. SPX reached +6.28% before finishing -3.31%. DXY rose, US2Y rose. |
+
+### Q15
+
+**NDX down · 126 sessions** · The real-time Sahm measure turned down 30–270 days earlier, with US 10-year yield above the 2-year at the decision.
+
+| Decision | End | Regime and path |
+| --- | --- | --- |
+| 1986-10-31 | 1987-05-05 | SPX bull, Fed unknown, VIX unknown. NDX reached -3.64% before finishing +31.02%. SPX rose. |
+| 1991-11-29 | 1992-06-02 | SPX bear, Fed unknown, VIX low. NDX never closed in the indicated direction and finished +7.93%. SPX rose. |
+| 1994-07-29 | 1995-01-30 | SPX bear, Fed hiking, VIX low. NDX reached -1.72% before finishing +7.53%. SPX rose. |
+| 1995-11-30 | 1996-06-03 | SPX bull, Fed cutting, VIX low. NDX reached -8.96% before finishing +17.42%. SPX rose, US2Y rose. |
+| 1998-07-31 | 1999-02-02 | SPX bull, Fed pause, VIX low. NDX reached -17.51% before finishing +51.90%. SPX rose. |
+| 2004-09-30 | 2005-04-04 | SPX bear, Fed hiking, VIX low. NDX reached -1.91% before finishing +1.64%. SPX rose. |
+| 2007-03-30 | 2007-10-01 | SPX bull, Fed pause, VIX low. NDX never closed in the indicated direction and finished +19.38%. SPX rose, US2Y fell. |
+| 2009-11-30 | 2010-06-03 | SPX bull, Fed pause, VIX low. NDX reached -3.06% before finishing +6.04%. SPX fell, US2Y rose. |
+| 2012-12-31 | 2013-07-03 | SPX bull, Fed pause, VIX low. NDX reached -1.66% before finishing +7.10%. SPX rose, US2Y rose. |
+| 2014-08-29 | 2015-03-04 | SPX bull, Fed pause, VIX low. NDX reached -8.07% before finishing +8.53%. SPX rose. |
+| 2017-02-28 | 2017-08-29 | SPX bull, Fed hiking, VIX low. NDX reached -1.08% before finishing +8.74%. SPX rose, US2Y rose. |
+| 2020-11-30 | 2021-06-03 | SPX bull, Fed pause, VIX low. NDX reached -1.25% before finishing +8.63%. SPX rose, US2Y fell. |
+
+### Q16
+
+**NDX down · 126 sessions** · ISM prices paid turned down and Growth in US petroleum products supplied turned up, both 30–270 days earlier.
+
+| Decision | End | Regime and path |
+| --- | --- | --- |
+| 1995-05-31 | 1995-11-29 | SPX bull, Fed hiking, VIX low. NDX never closed in the indicated direction and finished +22.12%. SPX rose. |
+| 1996-12-31 | 1997-07-02 | SPX bull, Fed pause, VIX high. NDX reached -3.88% before finishing +19.66%. SPX rose. |
+| 2011-11-30 | 2012-06-04 | SPX bear, Fed pause, VIX low. NDX reached -4.07% before finishing +7.32%. SPX rose, US2Y fell. |
+| 2012-08-31 | 2013-03-08 | SPX bull, Fed pause, VIX low. NDX reached -8.93% before finishing +1.16%. SPX rose. |
+| 2013-10-31 | 2014-05-06 | SPX bull, Fed pause, VIX low. NDX reached -1.73% before finishing +5.23%. SPX rose. |
+| 2014-08-29 | 2015-03-04 | SPX bull, Fed pause, VIX low. NDX reached -8.07% before finishing +8.53%. SPX rose. |
+| 2016-10-31 | 2017-05-04 | SPX bull, Fed pause, VIX low. NDX reached -2.23% before finishing +18.03%. SPX rose. |
+| 2017-07-31 | 2018-01-31 | SPX bull, Fed hiking, VIX low. NDX reached -1.84% before finishing +17.89%. SPX rose. |
+| 2020-10-30 | 2021-05-05 | SPX bull, Fed pause, VIX high. NDX never closed in the indicated direction and finished +21.82%. SPX rose, US2Y flat. |
+| 2023-01-31 | 2023-08-03 | SPX bull, Fed hiking, VIX low. NDX reached -4.31% before finishing +24.19%. SPX rose, US2Y rose. |
+| 2025-10-31 | 2026-05-06 | SPX bull, Fed cutting, VIX low. NDX reached -11.63% before finishing +10.11%. SPX rose, US2Y rose. |
+
+### Q17
+
+**SPX down · 126 sessions** · The frequency of joint 63-session SPX and DXY upside hits turned down over 756 matured pairs 60–365 days earlier.
+
+| Decision | End | Regime and path |
+| --- | --- | --- |
+| 1976-03-31 | 1976-09-30 | SPX bull, Fed unknown, VIX unknown. SPX reached -3.53% before finishing +2.93%. DXY rose. |
+| 1985-09-30 | 1986-04-02 | SPX bear, Fed unknown, VIX unknown. SPX reached -1.73% before finishing +27.36%. DXY fell. |
+| 1996-04-30 | 1996-10-29 | SPX bull, Fed cutting, VIX high. SPX reached -4.27% before finishing +7.17%. DXY fell. |
+| 1997-10-31 | 1998-05-06 | SPX bull, Fed pause, VIX high. SPX reached -3.52% before finishing +17.67%. |
+| 2000-01-31 | 2000-08-01 | SPX bull, Fed hiking, VIX low. SPX reached -5.39% before finishing +2.05%. DXY rose, US2Y fell. |
+| 2006-03-31 | 2006-10-02 | SPX bull, Fed hiking, VIX low. SPX reached -5.71% before finishing +2.58%. DXY fell, US2Y fell. |
+| 2016-06-30 | 2016-12-30 | SPX bull, Fed pause, VIX low. SPX reached -0.85% before finishing +6.46%. |
+
+### Q18
+
+**SPX up · 21 sessions** · US 3m10y turned flatter 90–450 days earlier, with 20-session SPX realised volatility above its trailing 80th percentile at the decision.
+
+| Decision | End | Regime and path |
+| --- | --- | --- |
+| 1998-08-31 | 1998-10-01 | SPX bear, Fed pause, VIX high. SPX reached +7.22% before finishing -0.79%. DXY fell, US2Y fell. |
+| 2000-10-31 | 2000-12-01 | SPX bear, Fed hiking, VIX low. SPX reached +0.77% before finishing -7.46%. DXY fell, US2Y fell. |
+| 2010-05-28 | 2010-06-30 | SPX bear, Fed pause, VIX high. SPX reached +4.37% before finishing -3.74%. DXY fell, US2Y fell. |
+| 2011-08-31 | 2011-10-03 | SPX bear, Fed pause, VIX high. SPX reached +0.96% before finishing -8.73%. DXY rose, US2Y rose. |
+| 2021-12-31 | 2022-02-02 | SPX bull, Fed pause, VIX low. SPX never closed in the indicated direction and finished -4.32%. DXY fell, US2Y rose. |
+
+### Q19
+
+**RUT up · 63 sessions** · The product of separate SPX and NDX 63-session upside hit rates turned down over 252 matured pairs 30–270 days earlier.
+
+| Decision | End | Regime and path |
+| --- | --- | --- |
+| 1994-10-31 | 1995-02-01 | SPX bull, Fed hiking, VIX low. RUT reached +0.26% before finishing -2.36%. SPX rose. |
+| 2008-10-31 | 2009-02-04 | SPX bear, Fed cutting, VIX high. RUT reached +1.39% before finishing -16.72%. SPX fell. |
+
+### Q20
+
+**RUT down · 126 sessions** · ISM employment turned down 30–270 days earlier, with US 10-year yield above the 2-year at the decision.
+
+| Decision | End | Regime and path |
+| --- | --- | --- |
+| 1992-12-31 | 1993-07-02 | SPX bull, Fed unknown, VIX low. RUT reached -1.01% before finishing +6.58%. SPX rose. |
+| 1995-01-31 | 1995-08-02 | SPX bull, Fed hiking, VIX low. RUT never closed in the indicated direction and finished +20.34%. SPX rose, US2Y fell. |
+| 1996-01-31 | 1996-08-01 | SPX bull, Fed cutting, VIX low. RUT reached -3.01% before finishing +0.66%. SPX rose, US2Y rose. |
+| 2011-08-31 | 2012-03-05 | SPX bear, Fed pause, VIX high. RUT reached -14.03% before finishing +13.36%. SPX rose. |
+| 2012-10-31 | 2013-05-06 | SPX bull, Fed pause, VIX low. RUT reached -7.05% before finishing +15.94%. SPX rose. |
+| 2016-11-30 | 2017-06-05 | SPX bull, Fed pause, VIX low. RUT never closed in the indicated direction and finished +6.29%. SPX rose, US2Y rose. |
+
+### Q01
+
+**DXY down · 63 sessions** · The 12-month change in Philly Fed activity turned up 30–180 days earlier, with SPX at or below its 200-session average at the decision.
+
+| Decision | End | Regime and path |
+| --- | --- | --- |
+| 1978-10-31 | 1979-02-02 | SPX bear, Fed unknown, VIX unknown. DXY reached -0.21% before finishing +2.96%. SPX rose, US2Y rose. |
+| 1982-04-30 | 1982-08-02 | SPX bear, Fed unknown, VIX unknown. DXY reached -1.62% before finishing +5.64%. SPX fell, US2Y fell. |
+| 2022-02-28 | 2022-05-31 | SPX bear, Fed pause, VIX high. DXY reached -0.02% before finishing +4.46%. SPX fell, US2Y rose. |
+
+### Q04
+
+**RUT down · 21 sessions** · The US Baa spread over 10-year Treasuries turned narrower 30–180 days earlier, with RUT above its 200-session average at the decision.
+
+| Decision | End | Regime and path |
+| --- | --- | --- |
+| 1994-12-30 | 1995-02-01 | SPX bull, Fed hiking, VIX low. RUT reached -0.28% before finishing +0.11%. SPX rose. |
+| 1997-05-30 | 1997-07-01 | SPX bull, Fed hiking, VIX low. RUT reached -0.22% before finishing +2.77%. SPX rose, US2Y fell. |
+| 1998-12-31 | 1999-02-03 | SPX bull, Fed cutting, VIX low. RUT reached -0.28% before finishing +0.59%. SPX rose, US2Y rose. |
+| 2003-04-30 | 2003-06-02 | SPX bull, Fed cutting, VIX low. RUT never closed in the indicated direction and finished +10.98%. SPX rose, US2Y fell. |
+| 2005-01-31 | 2005-03-03 | SPX bull, Fed hiking, VIX low. RUT reached -1.63% before finishing +1.62%. SPX rose, US2Y rose. |
+| 2009-06-30 | 2009-07-31 | SPX bull, Fed pause, VIX low. RUT reached -7.38% before finishing +7.59%. SPX rose, US2Y rose. |
+| 2016-07-29 | 2016-08-30 | SPX bull, Fed pause, VIX low. RUT reached -1.38% before finishing +2.21%. SPX rose, US2Y rose. |
+| 2020-09-30 | 2020-10-30 | SPX bull, Fed pause, VIX low. RUT never closed in the indicated direction and finished +0.48%. SPX fell. |
+| 2025-10-31 | 2025-12-03 | SPX bull, Fed cutting, VIX low. RUT reached -6.72% before finishing +1.66%. SPX fell. |
+
+### Q05
+
+**DXY up · 21 sessions** · US continuing claims growth turned up 30–270 days earlier, with DXY above its 200-session average at the decision.
+
+| Decision | End | Regime and path |
+| --- | --- | --- |
+| 1989-05-31 | 1989-06-30 | SPX bull, Fed unknown, VIX unknown. DXY reached +2.72% before finishing -0.77%. SPX fell, US2Y fell. |
+| 1993-07-30 | 1993-08-31 | SPX bull, Fed unknown, VIX low. DXY reached +0.68% before finishing -0.72%. SPX rose, US2Y fell. |
+| 1995-08-31 | 1995-10-02 | SPX bull, Fed cutting, VIX low. DXY reached +1.85% before finishing -1.38%. |
+| 2011-09-30 | 2011-11-01 | SPX bear, Fed pause, VIX high. DXY reached +0.19% before finishing -2.76%. SPX rose. |
+| 2021-11-30 | 2021-12-31 | SPX bull, Fed pause, VIX high. DXY reached +0.54% before finishing -0.40%. SPX rose, US2Y rose. |
+
+### Q06
+
+**DXY down · 126 sessions** · ISM prices paid turned up and US 2s10s turned steeper, both 30–270 days earlier.
+
+| Decision | End | Regime and path |
+| --- | --- | --- |
+| 1984-05-31 | 1984-12-04 | SPX bear, Fed unknown, VIX unknown. DXY reached -0.38% before finishing +11.72%. SPX rose, US2Y fell. |
+| 2013-09-30 | 2014-04-02 | SPX bull, Fed pause, VIX low. DXY reached -1.15% before finishing +0.15%. SPX rose. |
+| 2015-07-31 | 2016-02-01 | SPX bull, Fed pause, VIX low. DXY reached -4.29% before finishing +1.55%. |
+| 2018-05-31 | 2018-11-29 | SPX bull, Fed hiking, VIX low. DXY reached -0.84% before finishing +2.75%. SPX rose. |
