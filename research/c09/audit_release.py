@@ -1419,6 +1419,46 @@ def publication_prefixes():
     print("Every earlier assessment agreed across 2,495,312 as-of calculations on 5,763 constructed clocks.")
 
 
+def inherited_replay():
+    """Identify the records checked against inputs, as distinct from the original calendar."""
+    data = keyed("inherited_check", "signal", "start")
+    assert len(data) == 175 and len({r["series"] for r in data.values()}) == 84
+    with gzip.open(ROOT/"prefix_clocks.csv.gz", "rt") as f:
+        assert data.keys() == {(r["signal"], r["start"]) for r in csv.DictReader(f) if r["inherited"] == "1"}
+    registers = {(r["signal"], r["discovery_start"][:4]): r for name in ("signals", "common_signals") for r in rows(name)}
+    original = keyed("release_check", "signal", "start")
+    for k, r in data.items():
+        m = registers[k]
+        assert all(m[x] == r[y] for x, y in (("series", "series"), ("verified", "flagged"), ("n", "assessments"),
+                                             ("up", "up"), ("down", "down")))
+        n, full, dates, only = [int(r[x]) for x in ("assessments", "from_inputs", "only_schedule", "signed_calendar_only")]
+        assert n == full+dates+only and min(full, dates, only) >= 0
+        if r["route"] == "release_check":
+            historic = original.pop(k)
+            assert historic["checked"] == r["from_inputs"] and historic["original_only"] == r["signed_calendar_only"]
+        elif r["route"] == "monthly_dates":
+            assert n == dates
+        elif r["route"] == "signed_calendar":
+            assert n == only
+        else:
+            assert r["route"] in ("postings", "country", "metals", "shipping", "macro_inputs") and n == full
+    assert not original
+    assert [sum(int(r[k]) for r in data.values()) for k in
+            ("assessments", "from_inputs", "only_schedule", "signed_calendar_only")] == [44547, 39673, 1024, 3850]
+    with gzip.open(ROOT/"inherited_inputs.csv.gz", "rt") as f:
+        files = list(csv.DictReader(f))
+    assert len(files) == len({r["file"] for r in files}) == len({r["url"] for r in files}) == 240
+    for r in files:
+        assert r["url"].startswith(("https://raw.githubusercontent.com/", "https://api.github.com/"))
+        assert re.fullmatch("[a-f0-9]{64}", r["sha256"])
+        if r["issue"]:
+            assert r["issue"] <= str(CUT) and 0 <= int(r["added"]) <= int(r["sa_rows"])
+    for country, captures in (("FR", 68), ("GB", 69), ("NL", 18), ("US", 69)):
+        q = [r for r in files if r["file"].startswith("indeed/"+country+"_")]
+        assert len(q) == captures and sum(int(r["added"]) for r in q) == 2499
+    print("Of 44,547 inherited records, 39,673 agree with underlying inputs, 1,024 have timing checks only.")
+
+
 def archive(full):
     check = read("archive_audit")
     blocks = check["bootstrap_replay"]
@@ -1499,6 +1539,7 @@ def main():
     slope_replay()
     phase_replay()
     publication_prefixes()
+    inherited_replay()
     archive(args.full)
     strict_count()
     score_range()

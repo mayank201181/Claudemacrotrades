@@ -464,3 +464,30 @@ To reproduce, set `C09_WORK` to the private root containing the captured monthly
 ```sh
 python research/c09/audit_prefix.py --private "$C09_WORK/chronology" --threads 3
 ```
+
+### Inherited discovery records
+
+**All 44,547 records match their C08 source calendar.** The underlying observations were available for an additional check on 39,673. Another 1,024 support a check of the calendar and quality flag only. For 3,850 the evidence here ends at the signed C08 assessment. The 175 histories span 84 series. Repeated starting dates count separately because they enter different tests.
+
+| Input path | Clocks | Checked from observations | Schedule only | C08 assessment only |
+|---|---:|---:|---:|---:|
+| US classic and alternative [release archive](release_check.csv) | 33 | 13,294 | 0 | 508 |
+| OECD and US macro inputs | 50 | 24,536 | 0 | 0 |
+| Taiwan industrial production and Mexican PMI | 4 | 498 | 0 | 0 |
+| Indeed Hiring Lab | 8 | 208 | 0 | 0 |
+| Baltic Dry and copper relative to gold | 6 | 1,137 | 0 | 0 |
+| Six other national monthly inputs | 12 | 0 | 1,024 | 0 |
+| Remaining alternatives | 62 | 0 | 0 | 3,342 |
+
+[By signal](inherited_check.csv) · [Additional source inventory](inherited_inputs.csv.gz) · [Replay](inherited.py)
+
+* Each reconstruction respects the original aggregation frequency, coverage floor, last usable observation, publication lag, latest dependency, first usable month and unique issue day. A year-ago denominator can precede launch when the observation was in a published history. All seven reference months must be live. The checks read the pinned C08 calendar directly and compare reference date, issue date, sign and eligibility. A full input reconstruction may use the same revised history or proxy clock. It provides no guarantee that those values were visible in real time.
+* [Indeed Hiring Lab, CC BY 4.0](https://github.com/hiring-lab/job_postings_tracker/tree/783e77fd9dde68e3144043dbc051fd327e05fe4c) supplied the seasonally adjusted total postings series. All 13 retained commit lists and 224 archived CSVs for France, Great Britain, the Netherlands and the US have the original C08 hashes. Use the first commit sampled per month and the last eligible one, limited to the files captured by C08. Ignore files without an adjusted series. Take the first supplied observation on each date and date it one calendar day after the commit. Each country has 2,499 daily observations, including prelaunch history. The study uses monthly changes over a year. It distributes only metadata and derived results.
+* The [pinned country histories](https://github.com/mayank201181/Claudemacrotrades/tree/80d9f8f7e589d6fbc9c4e85a56e189579ee82b69/hist) preserve the original two-month and one-month revision allowances respectively. The Baltic history is the pinned public secondary archive. The copper and gold check uses the original co-observed closes. These additional checks are confined to discovery.
+* Publisher hosts for the remaining monthly surveys and Malaysian production fall outside the permitted list. The [C08 release dates](https://github.com/mayank201181/Claudemacrotrades/blob/8846f188b0bd13b90871bacee41f002330182bb3/research/c08/macro_dates.csv.gz) permit a seven-month clock check with missing months and no fabricated values. For the remaining alternatives the unavailable hosts include the PortWatch service, Treasury Fiscal Data, TSA, Hong Kong Immigration and Taiwan's economic and power agencies. The closest permissible record is the [C08 signed archive](https://github.com/mayank201181/Claudemacrotrades/blob/8846f188b0bd13b90871bacee41f002330182bb3/research/c08/lead_calendar.csv.gz). Both archives have [pinned hashes](manifest.json). The separate US gaps are claims observations described [above](#rechecking-archived-us-publications).
+
+Place the additional source files below `$ORIGINAL` using the paths and hashes in the inventory. The script reads the earlier release audit results and the clock identifiers from the cutoff replay. The underlying US release captures can be checked separately with `replay_releases.py`.
+
+```sh
+python research/c09/inherited.py --work "$C09_WORK" --source "$ORIGINAL" --check
+```
