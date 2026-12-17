@@ -26,8 +26,8 @@ def sample():
     return pd.DataFrame({"open":c-.1, "high":c+.2, "low":c-.2, "close":c, "source":NATIVE}, index=index)
 
 
-def release(root, frame, at):
-    vault, out = root/"private", root/"public"
+def release(root, frame, at, output="public"):
+    vault, out = root/"private", root/output
     folder = vault/"states"
     folder.mkdir(parents=True, exist_ok=True)
     row = dict(asset="US10Y", asset_class="Rates", status="unavailable", expected=str(at.date()),
@@ -84,6 +84,22 @@ def test_retained_acquisition_does_not_advance_and_unmatched_history_is_hidden(t
     assert missing["windows"] == {} and missing["stamp"] == held["stamp"]
 
 
+def test_retreating_week_preserves_daily_revision_and_digest(tmp_path):
+    frame = sample()
+    old, _ = release(tmp_path, frame, END)
+    frame.loc[END, ["open","high","low","close"]] += 1
+    frame.loc[NEXT] = frame.loc[END]
+    frame = frame.drop(frame.index[-3])
+    report, _ = release(tmp_path, frame, NEXT)
+    d, w = (report["windows"][tf]["ALL"] for tf in ("D","W"))
+    assert d["prior"] == old["windows"]["D"]["ALL"]["now"] and d["effect"]
+    assert w["prior"] is w["first_change"] is w["effect"] is None
+    index = json.loads((tmp_path/"public/indicators.json").read_bytes())
+    assert index["assets"][0]["input_change"]["first"] == d["first_change"] == str((END-pd.offsets.BDay()).date())
+    repeat, _ = release(tmp_path, frame, NEXT + pd.Timedelta(hours=1))
+    assert not repeat["windows"]["D"]["ALL"]["first_change"]
+
+
 def test_publish_guard_rejects_nested_leaks_even_with_recomputed_generation(tmp_path):
     report, cells = release(tmp_path, sample(), END)
     out = tmp_path/"public"
@@ -122,7 +138,9 @@ def test_kernel_change_and_future_cache_withhold_attribution(tmp_path, monkeypat
     assert revised["previous_kernel"] == old["kernel"] and revised["kernel"] != revised["previous_kernel"]
     history = revised["windows"]["D"]["ALL"]
     assert history["first_change"] and history["effect"] is None
-    older, _ = release(tmp_path, sample(), END + pd.Timedelta(hours=1))
+    with pytest.raises(ValueError, match="older snapshot"):
+        release(tmp_path, sample(), END + pd.Timedelta(hours=1))
+    older, _ = release(tmp_path, sample(), END + pd.Timedelta(hours=1), "isolated")
     assert older["previous"] is None and older["windows"]["D"]["ALL"]["prior"] is None
     assert release(tmp_path, frame, END + pd.Timedelta(hours=3))[0]["previous"] == revised["stamp"]
 

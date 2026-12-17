@@ -438,7 +438,9 @@ def publish(root, out, rates_path, as_of, snapshot_utc=None, *, expected_assets=
         if (out / "indicators.json").is_file():
             previous_indicators = json.loads((out / "indicators.json").read_bytes())["build_id"]
         previous = json.loads((out / "index.json").read_bytes())
-        if previous["as_of"] > as_of:
+        prior = previous.get("snapshot_utc")
+        if previous["as_of"] > as_of or (previous["as_of"] == as_of and prior and
+                (not snapshot_utc or lineage.snapshot(prior)[1] > lineage.snapshot(snapshot_utc)[1])):
             raise ValueError(
                 "Cannot replace the current release with an older snapshot"
             )

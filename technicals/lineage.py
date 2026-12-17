@@ -109,6 +109,10 @@ def _impact(asset, frame, old, current, states, edits):
 
 def _windows(asset, frame, panel, previous, same_kernel):
     old = previous["inputs"].get(frame, {}) if previous else {}
+    # An incomplete week can retreat while the daily tape advances. Never
+    # borrow its lost endpoint or discard the other frame's revision check.
+    if old and max(old) > max(panel):
+        old = {}
     cutoff = max(old) if old else None
     # Revisions include corrected values, source/coverage switches, removals
     # and historical additions. Pure appends do not qualify.
@@ -180,9 +184,10 @@ def describe(root, meta, frames, card, build, pending):
     if previous:
         if previous["stamp"] == stamp and previous["inputs"] == inputs and previous["kernel"] == kernel:
             return previous["report"]
-        if not retained.earlier(snapshot(previous["stamp"]), snapshot(stamp)) or any(
-                rows and max(rows) > max(inputs[tf], default="") for tf,rows in previous["inputs"].items()):
+        if not retained.earlier(snapshot(previous["stamp"]), snapshot(stamp)):
             previous, save = None, False
+        elif max(previous["inputs"]["D"]) > max(inputs["D"]):
+            save = False  # retain the latest verified daily card during a rollback
     same = previous is not None and previous["kernel"] == kernel
     windows = {tf:_windows(asset, tf, rows, previous, same) for tf,rows in inputs.items() if rows}
     report = dict(stamp=stamp, kernel=kernel, previous=previous["stamp"] if previous else None,
