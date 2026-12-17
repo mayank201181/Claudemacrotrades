@@ -13,7 +13,7 @@ import numpy as np
 
 from .audit_output import (RAW_KEY, bounded_list, check_string, fields, numeric,
                            require, symbols)
-from .mechanical import REASONS
+from .mechanical import REASONS, shared_components
 
 COHORTS = ['full', '2Y', '1Y', '6M', '3M']
 TENORS = [21, 63, 126]
@@ -39,7 +39,9 @@ def ranks(items, limit, assets, compact=False):
 
 
 def related(doc, assets):
-    fields(doc,'pairs reasons',['pairs','reasons'],['pairs','reasons'])
+    fields(doc,'pairs reasons shared',['pairs','reasons'],['pairs','reasons','shared'])
+    if 'shared' in doc:
+        require(doc['shared'] == shared_components(assets), 'unverified shared spread components')
     require(doc['reasons']==REASONS, 'unknown mechanical reason code')
     for k, codes in doc['pairs'].items():
         a,b=k.split('__')
@@ -154,17 +156,66 @@ def attention_doc(doc,stem,assets):
 
 
 def corr_shift_doc(doc,assets):
-    fields(doc,'v as_of build_id recent base pairs significant unrelated all email',['unrelated','all'],['unrelated','all','email'])
+    enriched = 'adjustment' in doc
+    keys = 'v as_of build_id recent base pairs significant unrelated all email'
+    if enriched:
+        keys += ' adjustment calendar'
+    fields(doc,keys,['unrelated','all'],['unrelated','all','email','calendar','adjustment'])
     for sec in bounded_list(doc.get('email',[]),6):
         fields(sec,'title lines',['title','lines'],['lines'])
         for line in bounded_list(sec['lines'],50):check_string(line)
     require(doc['recent']==20 and doc['base']==250 and type(doc['pairs']) is int,'invalid correlation shift header')
+    extra = ['intervals','lag20','lag250','bh','by','flip'] if enriched else []
+    if enriched:
+        family = doc['adjustment']
+        counts = ['nominal', 'bh', 'by', 'flips', 'flips_by', 'shared']
+        names = counts + ['first_end', 'last_end']
+        fields(family, names, names)
+        require(all(type(family[k]) is int and 0 <= family[k] <= doc['pairs'] for k in counts)
+                and family['flips_by'] <= family['by'] <= family['bh'] <= family['nominal']
+                and family['flips_by'] <= family['flips'], 'invalid family counts')
+        require(family['shared'] <= len(shared_components(assets)), 'impossible shared pair count')
+        if doc['pairs']:
+            first, last = family['first_end'], family['last_end']
+            require(all(type(d) is str and date.fromisoformat(d).isoformat()==d for d in (first,last,doc['as_of']))
+                    and first <= last <= doc['as_of'], 'invalid family endpoints')
+        calendar = bounded_list(doc['calendar'], 27000)
+        for interval in calendar:
+            require(len(bounded_list(interval, 2)) == 2 and
+                    all(type(v) is str and date.fromisoformat(v).isoformat() == v for v in interval)
+                    and interval[0] < interval[1] <= doc['as_of'], 'invalid paired dates')
     for tag in ('unrelated','all'):
         for r in bounded_list(doc[tag],50):
-            fields(r,'a b r250 r20 delta p sig n20 n250 end related',[],[])
+            fields(r,'a b r250 r20 delta p sig n20 n250 end related'.split() + extra, extra, extra[:3])
             require(r['a'] in assets and r['b'] in assets and r['a']<r['b'],'unknown correlation shift symbols')
             require(all(numeric(r[k]) and -1<=r[k]<=1 for k in ('r250','r20','p')) and abs(r['delta'])<=2,'invalid correlation shift value')
             require(type(r['sig']) is bool and type(r['related']) is bool and type(r['n20']) is int and type(r['n250']) is int,'invalid correlation shift flag')
+            if not enriched:
+                continue
+            require(type(r['flip']) is bool and numeric(r['bh']) and numeric(r['by'])
+                    and 0 <= r['bh'] <= r['by'] <= 1 and 0 <= r['p'] <= r['bh']+5.1e-7,
+                    'invalid adjusted probabilities')
+            product = r['r250'] * r['r20']
+            require((not product or r['flip'] == (product<0))
+                    and abs(r['r20']-r['r250']-r['delta']) < .00016, 'invalid shift sign or change')
+            slots = bounded_list(r['intervals'], 270)
+            require(len(slots) == 270 and (r['n250'], r['n20']) == (250, 20)
+                    and all(type(x) is int and 0 <= x < len(calendar) for x in slots), 'invalid interval index')
+            days = [calendar[x] for x in slots]
+            require(all(a[1] <= b[0] for a, b in zip(days, days[1:])) and
+                    family['first_end'] <= r['end'] == days[-1][1] <= family['last_end'], 'unmatched shift date')
+            for label, block in [('lag250', days[:250]), ('lag20', days[250:])]:
+                lag = r[label]
+                rho = ['same', 'a_leads', 'b_leads']
+                fields(lag, ['n', 'gaps', *rho], ['n', 'gaps', *rho], ['gaps'])
+                gaps = bounded_list(lag['gaps'], len(block))
+                require(all(type(j) is int and 0 <= j < len(block) for j in gaps)
+                        and sorted(set(gaps)) == gaps, 'invalid gap index')
+                adjacent = sum(a[1] == b[0] and i not in gaps and i+1 not in gaps
+                               for i, (a, b) in enumerate(zip(block, block[1:])))
+                require(type(lag['n']) is int and lag['n'] == adjacent
+                        and all(lag[k] is None or (lag['n'] >= 8 and numeric(lag[k]) and abs(lag[k]) <= 1)
+                                for k in rho), 'invalid lag comparison')
 
 
 def aggregate_coverage(doc):

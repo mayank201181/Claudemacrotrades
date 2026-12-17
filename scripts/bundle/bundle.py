@@ -175,6 +175,13 @@ def read_list(root, now):
 
 
 # ---------- section 2 ----------
+def _sample_line(doc, today, kind, now=None):
+    try:
+        return _deskpack_module().sample_line(doc, today, kind, fresh, now)
+    except Exception:  # A missing or older deskpack must not break sections 2c and 2e.
+        return f"{kind} unavailable on {today} · check the deskpack version"
+
+
 def trend(today):
     """Freshness is recomputed here against today's bundle (previous weekday rule), never taken from the job's own
     stale flags: if the Trend job stops publishing, its old file must not read as current (Codex P1, PR #494)."""
@@ -228,6 +235,8 @@ def technicals(today):
 def vol(today, now=None):
     d = get("vol-data/brief.json")
     out = [f"### 2c VOL (Vol tab) built as of {d.get('as_of')} ({fresh(d.get('as_of'), today)}); IV rows carry their own observation date"]
+    if d.get("dtcc_compare"):
+        out.append(_sample_line(d, today, "dtcc_compare", now))
     for key, title in (("iv_high", "IV high vs own history"), ("iv_low", "IV low"), ("iv_rv_high", "IV/RV high"),
                        ("iv_rv_low", "IV/RV low"), ("travelling_more", "Ranges travelling MORE than usual"),
                        ("travelling_less", "Ranges travelling LESS than usual")):
@@ -280,6 +289,8 @@ def hybrid(today):
     c = get("hybrid-data/evolving/corr_shift.json")
     out.append(f"### 2e CORRELATION SHIFTS (20 sessions vs 250) as of {c.get('as_of')} ({fresh(c.get('as_of'), today)}) · "
                f"{c.get('pairs')} total tested, including related pairs · {c.get('significant')} unrelated pairs with nominal p < 0.05")
+    if c.get("adjustment") and c.get("pairs"):
+        out.append(_sample_line(c, today, "adjustment"))
     for blk in (c.get("email") or [])[:2]:
         out.append(blk.get("title", ""))
         out += [f"- {x}" for x in (blk.get("lines") or [])[:12]]
@@ -399,6 +410,8 @@ def deskpack(now=None):
         if ln.startswith("2 VOL"):
             skip = True
             lines.append("2 VOL: see section 2c of this bundle (same readings, each with its own observation date)")
+            continue
+        if ln.startswith("- 20 vs prior 250 · all "):  # one snapshot of adjusted counts, in 2e
             continue
         if ln.startswith("T TA SUMMARY"):  # printed whole as section 2h of this bundle
             skip = True

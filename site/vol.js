@@ -100,6 +100,42 @@
     const dtccPrint=(symbol,tenor)=>assets.get(symbol)?.dtcc_last_print?.[tenor];
     const printLabel=date=>'last DTCC print '+date;
     const proxyNote='FX IV is a DTCC trade median within the tenor bucket (35–65 absolute forward delta, unadjusted). Expiries can differ. It measures near-ATM vol only. No skew or risk reversal is inferred.';
+    function sampleGuide(){
+      const c=idx.brief?.dtcc_compare;
+      if(!c)return '';
+      const late=c.due_date!==c.report_date, deskLag=window.MacroDeskLagLabel?.(idx.as_of,'FX');
+      return note('DTCC · '+(c.report_date?'UTC report '+e(c.report_date)+' vs '+e(c.prior_date):'No verified recent report')+
+        (late?' · '+tag('Report lag · due '+c.due_date,true):'')+(deskLag?' · Desk date '+deskLag:'')+'. '+
+        (c.report_date?num(c.matched,0)+' FX pair-tenors with a comparable week. ':'')+
+        'The status describes this report. An older mark may still be visible.')+
+        '<details class="vd-method"><summary>Print mix and weekly comparison</summary>'+
+        note('DTE is the median calendar life at execution. MAD is median absolute deviation in annual vol points. Fwd is the share with prior forward observations. Three prints are required for a mark. Thin Asian NDO samples can pool across reports.')+
+        note('The weekly move compares single-day samples exactly seven days apart. Match calendar DTE, NDO status, forward or spot basis, side and five-point absolute unadjusted forward-delta band. Take the median of within-group IV median changes, weighted by the smaller print count. The sum of weights is comparable n. Below three, on stale marks or without verified inputs there is no move.')+'</details>';
+    }
+    function printMix(symbol,tenor,expand=false){
+      const x=assets.get(symbol)?.dtcc_samples?.[tenor],c=idx.brief?.dtcc_compare;
+      if(!x||!c)return '';
+      if(x.state==='unsupported')return sub(tag('Unsupported spot route',true));
+      const state={unverified:'Report or spot unverified',none:'No eligible trade',thin:'Insufficient prints · '+num(x.n,0)+'/3',
+        pooled:'NDO pool · '+num(x.n,0)+' on report',observed:'Single report'};
+      const last=dtccPrint(symbol,tenor);
+      let out=(x.stale?sub(tag('Stale IV',true)):last&&last<c.report_date?sub(tag('Earlier mark',true)):'')+
+        '<small class="vd-activity">'+e(state[x.state]||'Unknown')+(c.report_date?' · '+e(c.report_date):'')+'</small>';
+      const a=x.sample,b=x.reference;
+      const statsLine=q=>num(q.dte,Number.isInteger(q.dte)?0:1)+'d DTE · '+rate(q.forward_share,0)+' fwd · MAD '+num(q.mad,2);
+      const detail=q=>sub(e(q.date)+' · '+num(q.n,0)+' prints · '+statsLine(q))+
+        sub('Expiry '+e(q.expiry_min)+(q.expiry_min===q.expiry_max?'':' to '+e(q.expiry_max)))+
+        sub('Pool '+e(q.dates.join(', ')));
+      const validWeek=x.state==='observed'&&!x.stale&&!assets.get(symbol).stale&&a&&b&&x.matched>=3&&
+        a.dates.length===1&&b.dates.length===1&&x.matched<=Math.min(a.n,b.n)&&valid(x.move)&&
+        a.date===c.report_date&&b.date===c.prior_date&&Date.parse(a.date)-Date.parse(b.date)===604800000;
+      if(validWeek)out+=sub('1W '+signed(x.move)+' vol pts · n '+num(x.matched,0))+sub(e(c.report_date)+' vs '+e(c.prior_date));
+      else if(a)out+=sub('1W unavailable'+(valid(x.matched)?' · comparable n '+num(x.matched,0):''));
+      if(!a&&!valid(x.n)&&!valid(x.prior_n))return out;
+      const counts=c.report_date?sub('Daily prints · '+e(c.report_date)+' '+num(x.n,0)+' vs '+e(c.prior_date)+' '+num(x.prior_n,0)):'';
+      return out+'<details class="vd-mix"'+(expand?' open':'')+'><summary>'+(a?statsLine(a):'Report counts')+'</summary>'+
+        counts+(a?detail(a)+(b?detail(b):sub('Prior-week mix unavailable')):'')+'</details>';
+    }
     // Only daily Cboe series use the XNYS clock. DTCC is last-print data.
     function ivLag(symbol,tenor,date,status) {
       const spec=(idx.cboe||[]).find(x=>x.symbol===symbol&&Number(x.session_tenor)===Number(tenor));
@@ -125,6 +161,7 @@
       if(rec)result+=table('dist','Outcome distribution · '+eraLabel[state.look], [descriptor('label','Measure',e),descriptor('value','Latest',(x,r)=>valueFmt(x,r.k,unit)),descriptor('p','Percentile',x=>num(x,1)),descriptor('n','History n',x=>num(x,0)),descriptor('first','History from',x=>e(x||'—')),descriptor('last','History through',x=>e(x||'—'))],rows);
       const tradeDate=iv.provider==='DTCC CFTC FX cumulative'?(iv.history_end||iv.date):null;
       result+='<h3>Implied coverage</h3>'+stats([['Source',e(iv.provider||'—')],['Mark date',e(iv.date||'—')+ivLag(a.symbol,state.tenor,iv.date,iv.status)],['Available date',e(iv.available_date||'—')],['Prints in mark',num(iv.n,0)],['History n',num(iv.history_n,0)],['History from',e(iv.history_start||'—')],['History through',e(iv.history_end||'—')]])+note(e(tradeDate?printLabel(tradeDate):iv.status||'No implied history')+(assets.get(a.symbol)?.asset_class==='fx'?' · FX reference window: 2Y history.':''));
+      if(assets.get(a.symbol)?.asset_class==='fx')result+=sampleGuide()+printMix(a.symbol,state.tenor,true);
       if(tradeDate){
         const f=iv.n_forward,n=iv.n;
         result+=note(proxyNote+' Black-76 uses the latest completed hourly spot, up to two hours old. '+(valid(f)&&valid(n)?num(f,0)+' of '+num(n,0)+' prints used same-day forward points from nearby maturities at or before execution. '+num(Math.max(0,n-f),0)+' used the hourly spot as forward.':'Forward provenance count unavailable.')+' Unit discount factor.'+(valid(iv.pool_sessions)?' Pool of '+num(iv.pool_sessions,0)+' report sessions.':'')+(valid(iv.n_ndo)?' '+num(iv.n_ndo,0)+' NDO prints.':''));
@@ -178,10 +215,12 @@
             return z+sub('No eligible history')+lag;
           if(!ranked&&k==='iv'){
             const last=dtccPrint(r.symbol,state.tenor);
+            const sample=printMix(r.symbol,state.tenor);
             if(last){
               const used=valid(x)&&r.iv_date&&r.iv_date!==last?' · mark used '+r.iv_date:'';
-              return z+sub((valid(x)&&valid(r.iv_n)?num(r.iv_n,0)+' prints · ':'')+e(printLabel(last)+used));
+              return z+sub((valid(x)&&valid(r.iv_n)?num(r.iv_n,0)+' prints · ':'')+e(printLabel(last)+used))+sample;
             }
+            if(sample)return z+sample;
             if(valid(x))return z+sub((valid(r.iv_n)?num(r.iv_n,0)+' prints · ':'')+e(r.iv_date||'—'))+lag;
           }
           if(ranked&&k==='iv'&&valid(x))return z+sub('n '+num(r.counts?.[hist]?.[ix('iv')],0)+' · from '+e(r.firsts?.[hist]?.[ix('iv')]||'—'))+lag;
@@ -192,7 +231,7 @@
           return (k==='iv'?'IV mark '+(r.iv_date||'—')+' · history begins '+(r.iv_first||'—')+' · ':'')+rank;}});
       })];
       const s=scope?'Cross-asset snapshot':'FX & metals snapshot';
-      return controls(tenorControl(),lookControl(),markControl())+(scope?'':groups())+preferences()+'<div class="vd-title"><h2>'+s+'</h2><span>'+num(rows.length,0)+' instruments</span></div>'+note('Ratio = estimated ATM straddle cost at current IV (IV·√(T/252)·0.8) ÷ high-low range over the same tenor just past. The driftless ratio of expected cost to expected range is about 0.5. RV is annualised close-to-close RMS. IV/RV uses current IV. '+(scope?'IV uses Cboe option-strip indices. ':proxyNote+' ')+(state.mark==='provisional'?'Provisional marks use the latest observed partial session. ':'')+'Green marks lower historical percentiles and red marks higher ones. Tap an instrument for dates, both ratio bases and hit rates.')+table(scope?'cross':'snap',s,columns,rows,p);
+      return controls(tenorControl(),lookControl(),markControl())+(scope?'':groups())+preferences()+'<div class="vd-title"><h2>'+s+'</h2><span>'+num(rows.length,0)+' instruments</span></div>'+note('Ratio = estimated ATM straddle cost at current IV (IV·√(T/252)·0.8) ÷ high-low range over the same tenor just past. The driftless ratio of expected cost to expected range is about 0.5. RV is annualised close-to-close RMS. IV/RV uses current IV. '+(scope?'IV uses Cboe option-strip indices. ':proxyNote+' ')+(state.mark==='provisional'?'Provisional marks use the latest observed partial session. ':'')+'Green marks lower historical percentiles and red marks higher ones. Tap an instrument for dates, both ratio bases and hit rates.')+(scope?'':sampleGuide())+table(scope?'cross':'snap',s,columns,rows,p);
     }
     const scopeControl=()=>select('scope','Universe',[['all','All assets'],['fx','FX & metals'],['cross','Cross-asset']]);
     function scoped(r){const c=assets.get(r.symbol)?.asset_class;return state.scope==='all'||(state.scope==='cross'?c!=='fx':(['fx','metals'].includes(c)&&groupMatch(r.symbol)));}
@@ -203,7 +242,7 @@
         cols.push(descriptor(t+'_'+j,TENORS[t]+' '+name,(v,r)=>{
           const last=j===0&&dtccPrint(r.symbol,t);
           return valueFmt(v,j===2?'iv_rv':'rv',uv(r.symbol))+sub('p '+num(p(r),1))+(last?sub(e(printLabel(last))):'')+
-            (j===1?'':ivLag(r.symbol,t,r.levels?.[i]?.[3]));
+            (j===1?'':ivLag(r.symbol,t,r.levels?.[i]?.[3]))+(j===0?printMix(r.symbol,t):'');
         },val,{percentile:p,tip:r=>'IV date '+(r.levels[i][3]||'—')+' · RV through '+(r.levels[i][4]||'—')}));
       });});
       const hasCloseSlopes=d.rv_basis==='classic_rv',slopes=[];
@@ -211,7 +250,7 @@
         if(metric==='rv'&&!hasCloseSlopes)continue;
         slopes.push({symbol:r.symbol,short,structure:TENORS[short]+' − '+TENORS[long],metric:metric.toUpperCase(),value,date,p:ps[hi]});
       }
-      let content=controls(scopeControl(),lookControl())+(state.scope==='fx'?groups():'')+'<h2>'+names[d.group]+' term structure</h2>'+note((state.scope==='cross'?'':proxyNote+' ')+'Levels use each tenor’s latest eligible mark. Slopes use the latest common observation date, which can be earlier.')+table('term_'+d.group,'Annual IV, close-to-close RV and IV/RV · own historical percentile',cols,rs)+'<h3>Short minus long slopes</h3>'+(hasCloseSlopes?'':note('Awaiting close-to-close RV slopes in the next publication.'))+table('slope_'+d.group,'Matched-date annual volatility slopes',[assetCol(),descriptor('structure','Tenors',e),descriptor('metric','Measure',e),descriptor('value','Slope',(x,r)=>valid(x)?num(x,2)+(uv(r.symbol)==='bp'?' bp':' vol pts'):'—',undefined,{percentile:r=>r.p}),descriptor('p','Slope %ile',x=>num(x,1),undefined,{percentile:r=>r.p}),descriptor('date','Through',(x,r)=>e(x||'—')+(r.metric==='IV'?ivLag(r.symbol,r.short,x):''))],slopes);
+      let content=controls(scopeControl(),lookControl())+(state.scope==='fx'?groups():'')+'<h2>'+names[d.group]+' term structure</h2>'+note((state.scope==='cross'?'':proxyNote+' ')+'Levels use each tenor’s latest eligible mark. Slopes use the latest common observation date, which can be earlier.')+(state.scope==='cross'?'':sampleGuide())+table('term_'+d.group,'Annual IV, close-to-close RV and IV/RV · own historical percentile',cols,rs)+'<h3>Short minus long slopes</h3>'+(hasCloseSlopes?'':note('Awaiting close-to-close RV slopes in the next publication.'))+table('slope_'+d.group,'Matched-date annual volatility slopes',[assetCol(),descriptor('structure','Tenors',e),descriptor('metric','Measure',e),descriptor('value','Slope',(x,r)=>valid(x)?num(x,2)+(uv(r.symbol)==='bp'?' bp':' vol pts'):'—',undefined,{percentile:r=>r.p}),descriptor('p','Slope %ile',x=>num(x,1),undefined,{percentile:r=>r.p}),descriptor('date','Through',(x,r)=>e(x||'—')+(r.metric==='IV'?ivLag(r.symbol,r.short,x):''))],slopes);
       if(d.group==='short'){
         const nine=(idx.cboe||[]).find(x=>x.index==='VIX9D');if(nine)content+='<h3>Native short-date IV</h3>'+stats([['Index','VIX9D'],['Underlying',e(nine.symbol||'SPX')],['Calendar tenor',e(nine.calendar_days)+' days'],['Annual IV',percent(nine.last_iv,2)],['Mark date',e(nine.last_date||'—')+ivLag(nine.symbol,null,nine.last_date,nine.status)],['Full percentile',num(nine.last_percentile,1)]])+note('SPX 9-calendar-day option index. Its native tenor is shown separately from the 5- and 10-session buckets.');
       }

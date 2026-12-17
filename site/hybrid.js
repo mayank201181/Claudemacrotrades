@@ -49,7 +49,7 @@
     const token=++visit;
     const alive=()=>token===visit && active();
     const text=x=>esc(String(x ?? ''));
-    const initial={view:'evolving',rank:'lift',related:'hide',evScope:'global',evTenor:'21',evSpan:'1Y',evMetric:'excess',evAnchor:'AUDUSD',evDir:'down',evMode:'rank',evSide:'strengthening',evC1:'xvol',evC2:'xvol',evSort:'delta',evDesc:'1',atTenor:'all',atSpan:'1Y',atSignal:'all',atList:'b20',imTenor:'all',imPeriod:'full',imBasis:'spot',imShow:'ranked',imAnchor:'AUDUSD',imDir:'down',imOrder:'high',anchor:'AUDUSD',direction:'down',tenor:'63',strike:'',target:'match',method:'app',
+    const initial={view:'evolving',evExcludeShared:'hide',rank:'lift',related:'hide',evScope:'global',evTenor:'21',evSpan:'1Y',evMetric:'excess',evAnchor:'AUDUSD',evDir:'down',evMode:'rank',evSide:'strengthening',evC1:'xvol',evC2:'xvol',evSort:'delta',evDesc:'1',atTenor:'all',atSpan:'1Y',atSignal:'all',atList:'b20',imTenor:'all',imPeriod:'full',imBasis:'spot',imShow:'ranked',imAnchor:'AUDUSD',imDir:'down',imOrder:'high',anchor:'AUDUSD',direction:'down',tenor:'63',strike:'',target:'match',method:'app',
       group:'USDCNH|up',pa:'AUDUSD',pb:'USDCNH',sa:'down',sb:'flat',period:'1'};
     let saved={};
     try {saved=JSON.parse(store('hybrid.filters.v2') || '{}') || {};} catch {}
@@ -199,10 +199,20 @@
     const CLASS_LABEL={xvol:'Any ex vol',any:'Any incl. vol',fx:'FX',rates:'Rates',equities:'Equities',commodities:'Commodities',vol:'Vol'};
     const classOptions=()=>Object.entries(CLASS_LABEL);
     function evModeBar() {
-      return '<div class="hy-seg" role="group" aria-label="Evolving view">'+[['rank','Rankings'],['attention','Attention Scanner']].map(([k,l])=>
+      return '<div class="hy-seg" role="group" aria-label="Evolving view">'+[['rank','Rankings'],['attention','Attention Scanner'],['shifts','Daily ρ shifts']].map(([k,l])=>
         '<button type="button" data-action="ev-mode" data-mode="'+k+'" aria-pressed="'+(state.evMode===k)+'">'+l+'</button>').join('')+'</div>';
     }
+    const shared=r=>index.related?.shared?.[pairKey(r.a,r.b)]||[];
+    const badge=r=>shared(r).length?'<div><span class="hy-pill">Shared '+text(shared(r).join(' · '))+'</span></div>':'';
+    const keepSpread=r=>state.evExcludeShared!=='show'||!shared(r).length;
+    function sharedControl(rows) {
+      if(!index.related?.shared)return meta('Shared spread components unavailable in this edition.');
+      const n=rows.filter(r=>!shared(r).length).length;
+      return '<label class="hy-switch"><input data-key="evExcludeShared" type="checkbox"'+(state.evExcludeShared==='show'?' checked':'')+
+        '>Exclude shared spread legs</label> '+meta('Retained rows after other filters · '+fmt(rows.length,0)+' → '+fmt(n,0)+' without shared legs.');
+    }
     function evControls() {
+      if(state.evMode==='shifts')return evModeBar();
       const attention=state.evMode==='attention';
       const short=attention?(state.atTenor==='21'||state.atTenor==='all'):state.evTenor==='21';
       const span=attention?'atSpan':'evSpan';
@@ -306,7 +316,7 @@
       return '<button type="button" class="hy-sort" data-action="ev-sort" data-col="'+col+'"'+(title?' title="'+text(title)+'"':'')+' aria-pressed="'+on+'">'+label+(on?(state.evDesc==='1'?' ▾':' ▴'):'')+'</button>';
     }
     const through=r=>'<span class="hy-date">'+text(r.end||'—')+'</span><span class="hy-meta">'+fixingLabel(r.end,r.a,r.b)+pairLag(r.end,r.a,r.b)+'</span>';
-    const firstLeg=r=>leg(r.a,r.adir)+(r.stale?' '+warn('stale'):'')+'<div class="hy-near-date hy-meta">'+through(r)+'</div>';
+    const firstLeg=r=>leg(r.a,r.adir)+badge(r)+(r.stale?' '+warn('stale'):'')+'<div class="hy-near-date hy-meta">'+through(r)+'</div>';
     function evTableView(rows,cols,total,kept) {
       const shown=rows.slice(0,evVisible);
       const head='<thead><tr><th>#</th>'+cols.map(c=>'<th scope="col"'+(c.num?' class="num"':'')+'>'+(c.sort?sortHead(c.sort,c.label,c.title):c.label)+'</th>').join('')+'</tr></thead>';
@@ -363,7 +373,8 @@
       }
       if(!current())return;
       const sideKey=state.evSide==='breaking_down'?'breaking_down':'strengthening';
-      const pool={strengthening:(result.strengthening||[]).map(enrich).filter(classMatch),breaking_down:(result.breaking_down||[]).map(enrich).filter(classMatch)};
+      const before={strengthening:(result.strengthening||[]).map(enrich).filter(classMatch),breaking_down:(result.breaking_down||[]).map(enrich).filter(classMatch)};
+      const pool={strengthening:before.strengthening.filter(keepSpread),breaking_down:before.breaking_down.filter(keepSpread)};
       const valid=['delta','recent','full','jr','dcorr','dlegs','drho','neff'];
       if(!valid.includes(state.evSort))state.evSort='delta';
       const rows=sortRows(pool[sideKey],state.evSort,state.evDesc==='1',!['delta','dcorr','dlegs','drho'].includes(state.evSort)||state.evSort==='neff');
@@ -386,7 +397,7 @@
         '<button type="button" data-action="ev-side" data-side="'+k+'" aria-pressed="'+(sideKey===k)+'">'+l+' ('+fmt(pool[k].length,0)+(counts&&state.evC1==='any'&&state.evC2==='any'&&counts[k]>pool[k].length?' of '+fmt(counts[k],0):'')+')</button>').join('')+'</div>';
       body.innerHTML=evControls()+'<div class="hy-section-head"><h2>Rankings · change in '+name+'</h2>'+meta(evTenorLabel(+t)+' tenor · '+s+' vs full history · through '+text(index.as_of))+'</div>'+
         '<p class="hy-meta">'+(scope==='anchor'?'All candidates for one anchor, including thin samples.':'Both cohorts need joint HR ≥ 3%, n_eff ≥ 8 and a block interval.')+'</p>'+tabs+
-        evTableView(rows,cols,scope==='anchor'?null:total,150);
+        sharedControl(before[sideKey])+evTableView(rows,cols,scope==='anchor'?null:total,150);
       attachRows(body,rows,current,version,cols.length+1);
     }
     function balanced(rows,n,perAsset=2) {
@@ -410,11 +421,15 @@
       if(state.atTenor!=='all')rows=rows.filter(r=>r.tenor===+state.atTenor);
       rows=rows.filter(classMatch);
       const matches=(row,signal)=>(row.signals||[row.signal]).includes(signal);
-      const correlDriven=rows.filter(r=>Number.isFinite(r.dcorr)&&Number.isFinite(r.dlegs)&&Math.abs(r.dcorr)>Math.abs(r.dlegs));
+      const correl=r=>Number.isFinite(r.dcorr)&&Number.isFinite(r.dlegs)&&Math.abs(r.dcorr)>Math.abs(r.dlegs);
+      const before=rows;
+      rows=rows.filter(keepSpread);
+      const correlDriven=rows.filter(correl);
       const signalItems=[['all','All signals ('+fmt(rows.length,0)+')'],['correl','Correl-driven ('+fmt(correlDriven.length,0)+')'],
         ...(doc.signals||[]).map(k=>[k,(labels[k]||k)+' ('+fmt(rows.filter(r=>matches(r,k)).length,0)+')'])];
       if(!signalItems.some(([k])=>k===state.atSignal))state.atSignal='all';
-      if(state.atSignal==='correl')rows=correlDriven;else if(state.atSignal!=='all')rows=rows.filter(r=>matches(r,state.atSignal));
+      const selected=r=>state.atSignal==='all'||(state.atSignal==='correl'?correl(r):matches(r,state.atSignal));
+      rows=rows.filter(selected);
       const list=state.atList==='b50'?balanced(rows,50):state.atList==='all'?rows:balanced(rows,20);
       const pill=r=>'<span class="hy-pill hy-pill-'+text(r.signal)+'">'+text(labels[r.signal]||r.signal)+'</span>'+((r.signals||[]).length>1?'<div class="hy-meta">+ '+r.signals.slice(1).map(k=>text(labels[k]||k)).join(', ')+'</div>':'');
       const cols=[
@@ -435,12 +450,56 @@
       body.innerHTML=evControls()+'<div class="hy-section-head"><h2>Attention shortlist</h2>'+meta(tenor+' · '+text(state.atSpan)+' vs full history · through '+text(doc.as_of||index.as_of))+'</div>'+
         '<div class="hy-controls">'+select('atSignal','Signal',signalItems)+select('atList','Shortlist',[['b20','Balanced 20'],['b50','Balanced 50'],['all','All by score']])+'</div>'+
         '<p class="hy-meta">'+fmt(total,0)+' qualifying pair-tenor combinations before filters, '+fmt(kept,0)+' kept by score. Signal counts include secondary flags before balancing. Balanced lists cap each asset at two rows. Score = 35% size of change, 30% significance, 20% rarity versus its own history, 15% sample depth.</p>'+
-        evTableView(list,cols,null,0);
+        sharedControl(before.filter(selected))+evTableView(list,cols,null,0);
       attachRows(body,list,current,version,cols.length+1);
+    }
+    async function shiftView(body,current,version) {
+      const d=await aggregate('evolving/corr_shift.json',version);
+      if(!current())return;
+      const family=d.adjustment, before=state.related==='show'?d.all:d.unrelated;
+      const signed=v=>Number.isFinite(v)?(v>0?'+':'')+fmt(v,4):'—';
+      const prob=(v,sig=v<.05)=>!Number.isFinite(v)?'—':v<.000001?'&lt;0.000001':sig&&+v.toPrecision(4)>=.05?'&lt;0.05':v.toPrecision(4);
+      const detail=r=>{
+        const dates=(r.intervals||[]).map(i=>d.calendar?.[i]);
+        if(dates.length!==270||dates.some(x=>x?.length!==2)||!r.lag250||!r.lag20)
+          return meta('Exact dates and lag sensitivity unavailable in this edition.');
+        const sections=[['Prior 250',dates.slice(0,250),r.lag250],['Last 20',dates.slice(250),r.lag20]];
+        const targetAt=(ds,x,i)=>i && ds[i-1][1]===ds[i][0] && !x.gaps?.includes(i) && !x.gaps?.includes(i-1);
+        return table('Adjacent paired intervals in each window',
+          ['Window','n','Same date',text(r.a)+' earlier',text(r.b)+' earlier'],
+          sections.map(([label,ds,x])=>{
+            const target=ds.filter((_,i)=>targetAt(ds,x,i));
+            return [label+(target.length?'<br>'+meta('Through '+text(target.at(-1)[1])):''),fmt(x.n,0),signed(x.same),signed(x.a_leads),signed(x.b_leads)];
+          }))+
+          '<p class="hy-meta">Earlier means t−1 against the other leg at t. All three columns use the same t dates. Skipped intervals and window boundaries break adjacency. At least eight pairs and variation required.</p>'+
+          sections.map(([label,ds,x])=>'<details class="hy-history"><summary>'+label+' · '+text(ds[0][0])+' to '+text(ds.at(-1)[1])+'</summary>'+
+            table('Paired intervals',['Start','End','Lag target'],
+              ds.map(([a,b],i)=>[text(a),text(b),targetAt(ds,x,i)?'Yes':x.gaps?.includes(i)?'Gap':'—']))+'</details>').join('');
+      };
+      const selected=before.filter(keepSpread);
+      const row=(r,i)=>'<details class="hy-row" data-shift="'+i+'"><summary><span class="hy-name">'+text(r.a)+' / '+text(r.b)+'</span> '+through(r)+
+        '<div>ρ '+signed(r.r250)+' → '+signed(r.r20)+' · Δ '+signed(r.delta)+(r.flip?' · sign flip':'')+'</div>'+
+        '<div class="hy-meta">p '+prob(r.p,r.sig)+' · BH '+prob(r.bh)+' · BY '+prob(r.by)+'</div>'+badge(r)+'</summary>'+
+        reasonNote(r.a,r.b)+'<div data-lag></div></details>';
+      body.innerHTML=evModeBar()+'<h2>Daily return correlation · prior 250 → last 20</h2>'+
+        '<p class="hy-meta">Same dated intervals on both native calendars. Local closes can differ in time. Ordered by absolute change. Tap a pair for dates and a one-session timing check.</p>'+
+        (family&&d.pairs?'<p>'+fmt(d.pairs,0)+' eligible pairs · ends '+text(family.first_end)+' to '+text(family.last_end)+
+          '. Below 5% · nominal '+fmt(family.nominal,0)+' · BH '+fmt(family.bh,0)+' · BY '+fmt(family.by,0)+
+          '. Sign flips · '+fmt(family.flips_by,0)+' of '+fmt(family.flips,0)+' below 5% BY.</p>'+
+          '<p class="hy-meta">Two-sided Fisher p. Benjamini–Hochberg (BH) and dependence-conservative Benjamini–Yekutieli (BY) adjust across all eligible pairs, including related pairs, before the top 50. Serial dependence can still distort p.</p>':
+          meta(d.pairs?'Family adjustment unavailable in this edition.':'No eligible pairs.'))+
+        sharedControl(before)+'<div class="hy-list">'+selected.map(row).join('')+'</div>';
+      body.querySelectorAll('details[data-shift]').forEach(node=>{
+        node.ontoggle=()=>{
+          const target=node.querySelector('[data-lag]');
+          if(node.open&&!target.firstChild)target.innerHTML=detail(selected[+node.dataset.shift]);
+        };
+      });
     }
     async function evolving(body,current,version) {
       body.innerHTML=evControls()+'<p role="status">Loading…</p>';
-      if(state.evMode==='attention')await attentionView(body,current,version);
+      if(state.evMode==='shifts')await shiftView(body,current,version);
+      else if(state.evMode==='attention')await attentionView(body,current,version);
       else await rankings(body,current,version);
     }
     function patternControls() {
@@ -596,7 +655,7 @@
         ['Rarity','The percentile of the latest point’s distance to its nearest historical neighbours. A high reading means that combination was sparsely observed.']
       ];
       body.innerHTML='<h2>Method & coverage</h2>'+table('Reading the results',['Measure','Definition'],about)+
-        '<section class="hy-section"><h2>Related pairs</h2><p>'+fmt(universePairs-Object.keys(related).length,0)+' of '+fmt(universePairs,0)+' distinct pairs remain in the default universe after the following screens. Remaining pairs have no flagged shared exposure or correlation threshold breach. Shared USD on opposite sides can remain eligible.</p>'+
+        '<section class="hy-section"><h2>Related pairs</h2><p>'+fmt(universePairs-Object.keys(related).length,0)+' of '+fmt(universePairs,0)+' distinct pairs remain in the default universe after the following screens. Shared USD on opposite sides and spreads sharing a declared leg can remain eligible. The Evolving spread filter is separate and leaves the original rankings intact.</p>'+
         table('Excluded pairs by reason · a pair can have several reasons',['Reason','Distinct pairs'],Object.entries(catalog).map(([code,name])=>[text(name)+' <code>'+text(code)+'</code>',fmt(Object.values(related).filter(x=>x.includes(code)).length,0)]))+'</section>'+
         '<div class="hy-section-head"><h2>Source dates</h2>'+meta(fmt(sources.length,0)+' instruments · '+(stale?warn(fmt(stale,0)+' stale'):'0 stale'))+'</div>'+
         '<div class="hy-sources">'+table('Latest observation for each instrument',['Asset','Source / fixing','Observation dates','Status'],sources.map(r=>[
@@ -690,7 +749,7 @@
       } else if(button.dataset.action==='retry') {
         if(index) paint();else start();
       } else if(button.dataset.action==='more'){visible+=15;paint();}
-      else if(button.dataset.action==='ev-mode'&&['rank','attention'].includes(button.dataset.mode)){state.evMode=button.dataset.mode;evVisible=50;save();paint();}
+      else if(button.dataset.action==='ev-mode'&&['rank','attention','shifts'].includes(button.dataset.mode)){state.evMode=button.dataset.mode;evVisible=50;save();paint();}
       else if(button.dataset.action==='ev-side'&&['strengthening','breaking_down'].includes(button.dataset.side)){state.evSide=button.dataset.side;evVisible=50;save();paint();}
       else if(button.dataset.action==='ev-sort'&&button.dataset.col){
         if(state.evSort===button.dataset.col)state.evDesc=state.evDesc==='1'?'0':'1';else{state.evSort=button.dataset.col;state.evDesc='1';}

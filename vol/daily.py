@@ -52,6 +52,7 @@ def rebuild_hybrid_if_needed(directory, as_of, budget):
 def run(cache,hybrid_cache,previous,out,as_of,workers,offline=False,timing=None,audit_path=None):
     from . import sources, dtcc
     from .audit import audit
+    from .print_mix import PrintMix
     from .views import write_views
     if previous and (previous/'vol.json').is_file() and load_json(previous/'vol.json')['as_of']>as_of:
         raise ValueError('Previous publication has a later as-of date')
@@ -81,10 +82,11 @@ def run(cache,hybrid_cache,previous,out,as_of,workers,offline=False,timing=None,
         engine.dump(state_path,cvr)
     ivs=publish.cboe_rows(marks,cb_rows)
     fxfile=private/'iv/fx_dtcc.csv'
+    routes=dtcc.configure()
     fx=[]
     if fxfile.is_file():
         with fxfile.open(newline='') as f:
-            fx=[r for r in csv.DictReader(f) if r['date']<=as_of]
+            fx=[r for r in csv.DictReader(f) if r['date']<=as_of and dtcc.routable(r['symbol'],routes)]
         ivs.extend(fx)
     long_bucket=[r for r in fx if int(r['tenor'])==252]
     cvr.update(quote_pairs=len({r['symbol'] for r in fx}),pooled_rows=sum(int(r['pool_sessions'])>1 for r in fx),
@@ -99,7 +101,8 @@ def run(cache,hybrid_cache,previous,out,as_of,workers,offline=False,timing=None,
         stage=Path(temp)/'publication'
         result=engine.build(private,metadata,ivs,as_of,stage,workers=workers,previous=previous,known_on=known_on)
         stamp('statistics_ready_s')
-        universe,coverage,brief=publish.brief_and_coverage(stage,metadata,result,as_of,previous=previous)
+        samples=PrintMix(private,fx,as_of,known_on,routes)
+        universe,coverage,brief=publish.brief_and_coverage(stage,metadata,result,as_of,previous=previous,samples=samples)
         if not coverage['with_outcome']:raise ValueError('No completed window was available for publication')
         extra=write_views(stage,metadata,result)
         idx=dict(schema=1,as_of=as_of,fx_history="ny17-v1",universe=universe,coverage=coverage,cboe=publish.public_cboe(cb_rows),

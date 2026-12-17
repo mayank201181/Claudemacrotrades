@@ -9,8 +9,10 @@ import itertools
 import math
 
 import numpy as np
+from scipy.stats import false_discovery_control
 
 from . import evolving
+from .mechanical import shared_components
 
 RECENT, BASE, TOP = 20, 250, 50
 
@@ -37,17 +39,87 @@ def _p_two_sided(z):
     return math.erfc(abs(z) / math.sqrt(2))
 
 
+def _intervals(left, right):
+    days, ia, ib = np.intersect1d(left[0], right[0], assume_unique=True, return_indices=True)
+    if len(days) < RECENT + BASE + 5:
+        return None
+    return evolving._corr_series(days, left[1][ia], right[1][ib], left[5][ia], right[5][ib],
+                                 left[2], right[2], ia, ib)
+
+
+def _calendars(symbols):
+    from scripts.freshness import symbol_calendar
+    try:
+        meta = (evolving.CTX['meta'][s] for s in symbols)
+        return tuple(symbol_calendar(m['symbol'], 'hybrid',
+                     '' if m.get('fx_history') == 'ny17-v1' else m.get('fixing') or '') for m in meta)
+    except (KeyError, ValueError):
+        return ()
+
+
+def _lag(start, end, moves, calendars=()):
+    """Same targets for both shifts. Never bridge a skipped interval or a window boundary."""
+    from datetime import date, timedelta
+    from scripts.freshness import is_session
+    epoch = date(1970, 1, 1)
+    # Two tapes can both omit the same trading day. A weekend or joint
+    # holiday is harmless, any intervening session invalidates both uses.
+    gaps = [int(j) for j in np.flatnonzero(end-start > 1)
+            if not calendars or any(is_session(cal, epoch + timedelta(days=t))
+                                    for t in range(int(start[j])+1, int(end[j])) for cal in calendars)]
+    valid = np.ones(len(end), dtype=bool)
+    valid[gaps] = False
+    i = np.flatnonzero((end[:-1] == start[1:]) & valid[:-1] & valid[1:]) + 1
+    a, b = moves.T
+
+    def rho(x, y):
+        if len(i) < 8 or np.ptp(x) == 0 or np.ptp(y) == 0:
+            return None
+        return round(float(np.corrcoef(x, y)[0, 1]), 4)
+
+    return dict(n=len(i), gaps=gaps, same=rho(a[i], b[i]), a_leads=rho(a[i-1], b[i]), b_leads=rho(a[i], b[i-1]))
+
+
+def _adjust(rows, probabilities):
+    """Adjust unrounded two-sided Fisher p across ALL eligible pairs, including related ones."""
+    if rows:
+        for method in ('bh', 'by'):
+            adjusted = false_discovery_control(probabilities, method=method)
+            for row, q in zip(rows, adjusted, strict=True):
+                row[method] = float(q)
+    ends = [r['end'] for r in rows]
+    return dict(first_end=min(ends, default=None), last_end=max(ends, default=None),
+                nominal=sum(r['sig'] for r in rows),
+                bh=sum(r['bh'] < .05 for r in rows), by=sum(r['by'] < .05 for r in rows),
+                flips=sum(r['flip'] for r in rows), flips_by=sum(r['flip'] and r['by'] < .05 for r in rows))
+
+
+def _details(books, selected):
+    # A shared dictionary of actual (start, end) dates keeps the lazy shard small.
+    # Revisit only the displayed pairs. No returns, observations or index levels leave this function.
+    calendar = {}
+    for r in selected:
+        if 'intervals' in r:
+            continue
+        start, end, prefix = _intervals(books[r['a']], books[r['b']])
+        start, end = start[-BASE-RECENT:], end[-BASE-RECENT:]
+        moves = np.diff(prefix[-BASE-RECENT-1:, :2], axis=0)
+        r['intervals'] = [calendar.setdefault((s, e), len(calendar)) for s, e in zip(start, end)]
+        calendars = _calendars((r['a'], r['b']))
+        r['lag250'] = _lag(start[:BASE], end[:BASE], moves[:BASE], calendars)
+        r['lag20'] = _lag(start[BASE:], end[BASE:], moves[BASE:], calendars)
+    return [[evolving.scanner._iso(int(s)), evolving.scanner._iso(int(e))] for s, e in calendar]
+
+
 def build(mechanical):
     """Rank pairs by |rho_20 - rho_250| after evolving.build has filled evolving.CTX."""
     books = evolving.CTX["assets"]
-    rows = []
+    rows, probabilities = [], []
     for a, b in itertools.combinations(sorted(s for s in books if not excluded(s)), 2):
-        left, right = books[a], books[b]
-        days, ia, ib = np.intersect1d(left[0], right[0], assume_unique=True, return_indices=True)
-        if len(days) < RECENT + BASE + 5:
+        sample = _intervals(books[a], books[b])
+        if sample is None:
             continue
-        start, end, prefix = evolving._corr_series(days, left[1][ia], right[1][ib], left[5][ia], right[5][ib],
-                                                   left[2], right[2], ia, ib)
+        start, end, prefix = sample
         n = len(end)
         if n < RECENT + BASE or evolving.pair_overdue(a, b, int(end[-1])):
             continue
@@ -58,13 +130,18 @@ def build(mechanical):
         z = (math.atanh(max(-.999999, min(.999999, r20))) - math.atanh(max(-.999999, min(.999999, r250)))) \
             / math.sqrt(1 / (n20 - 3) + 1 / (n250 - 3))
         p = _p_two_sided(z)
-        rows.append(dict(a=a, b=b, r250=round(r250, 4), r20=round(r20, 4), delta=round(r20 - r250, 4),
+        probabilities.append(p)
+        rows.append(dict(a=a, b=b, flip=bool(r20 * r250 < 0), r250=round(r250, 4), r20=round(r20, 4), delta=round(r20 - r250, 4),
                          p=round(p, 6), sig=bool(p < 0.05), n20=n20, n250=n250,
                          end=evolving.scanner._iso(int(end[-1])), related=bool(mechanical.get(a + "__" + b))))
+    adjustment = _adjust(rows, probabilities)
+    shared = shared_components(books)
+    adjustment['shared'] = sum(r['a'] + '__' + r['b'] in shared for r in rows)
     rows.sort(key=lambda r: (-abs(r["delta"]), r["a"], r["b"]))
     unrelated = [r for r in rows if not r["related"]]
     return dict(v=1, as_of=evolving.CTX["as_of"], recent=RECENT, base=BASE, pairs=len(rows),
                 significant=sum(r["sig"] for r in unrelated),
+                adjustment=adjustment, calendar=_details(books, unrelated[:TOP] + rows[:TOP]),
                 unrelated=unrelated[:TOP], all=rows[:TOP])
 
 
