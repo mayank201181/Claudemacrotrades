@@ -18,6 +18,8 @@ A asks how often an event **had** a preceding turn. The odds map asks how often 
 
 The lookback is 30–270 calendar days inclusive, with at least seven available assessments. Join adjacent eligible events up to 270 days apart transitively and keep the first event even if it misses. Assign only the latest qualifying publication. Distinct latest publications before clustering number 22, 22 and 16. After clustering no release repeats. Match by calendar month and exact previous-day phase, including the source. The base includes the case. [Episode dates](episodes.csv) · [Estimates and control counts](primary.csv) · [Definitions](definitions.md)
 
+Other [market archives](replication.md#do-other-archives-support-the-event-dates) corroborate the fixed windows for all 36 SPX and DXY episode starts. One file confirms the November 2024 dollar peak six days earlier. Two call the January 2015 peak into question within an episode already counted.
+
 The inferred trough or peak belongs to its economic date. Confirmation came a median 170 days later for IP and eight days later for DXY. The S&P recovery is observable at the qualifying close. These dates cannot all be recognised at the extreme.
 
 ## A1 and A2 | How often would the scan do this by chance?

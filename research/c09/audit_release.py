@@ -1303,6 +1303,58 @@ def fed_replay():
     print("All 93 Fed notices have dated times, including nine month-ends with 17 onsets.")
 
 
+def event_marks():
+    """Link comparisons back to all eligible L2/L3 dates and their locked representatives."""
+    files = {Path(r["file"]).stem: r["file"][:3] for r in rows("path_files")}
+    files["SP500"] = "SPX"
+    events = keyed("event_marks", "lead", "event", "source")
+    counts = Counter((l, r["check"]) for (l, _, _), r in events.items())
+    assert counts == {("L2", "same"): 43, ("L2", "missing"): 1,
+                      ("L3", "same"): 42, ("L3", "lookback"): 4,
+                      ("L3", "cancelled"): 2, ("L3", "earlier"): 1}
+    linked = defaultdict(set)
+    agrees = set()
+    for (lead, event, source), r in events.items():
+        assert files[source] == {"L2": "SPX", "L3": "DXY"}[lead]
+        assert r["start"] < event <= r["known"]
+        linked[lead, r["anchor"]].add(event)
+        status = r["check"]
+        if status == "same":
+            agrees.add((lead, event))
+        assert (int(r["missing"]) > 0) == (status in ("missing", "lookback"))
+        assert 0 <= int(r["missing"]) < int(r["required"])
+        if lead == "L2":
+            assert r["start"] < r["breach"] <= r["trough"] < event == r["known"]
+            assert not any(r[k] for k in ("weekdays", "conflict", "fixed_sigma", "peak_gap_bp"))
+            continue
+        assert int(r["weekdays"]) in (21, 42, 63)
+        assert float(r["original_reversal"]) >= 1
+        assert r["fixed_sigma"] == ("same" if status == "lookback" else status)
+        if status == "lookback":
+            assert not r["archive_reversal"]
+        else:
+            assert (float(r["archive_reversal"]) >= 1) == (status != "cancelled")
+        if status == "cancelled":
+            assert (r["anchor"], event, r["conflict"]) == ("2014-10-03", "2015-01-23", "2015-01-26")
+            assert -25.3 < float(r["peak_gap_bp"]) < -25
+            assert float(r["archive_at_conflict"]) <= 0 < float(r["original_at_conflict"]) < 1
+        elif status == "earlier":
+            assert r["anchor"] == event == "2024-11-22" and r["conflict"] == "2024-11-29"
+            assert r["known"] == "2024-12-05" and round(float(r["peak_gap_bp"]), 2) == 5.58
+            assert round(float(r["original_at_conflict"]), 3) == .997
+            assert round(float(r["archive_at_conflict"]), 3) == 1.030
+        else:
+            assert not any(r[k] for k in ("conflict", "original_at_conflict", "archive_at_conflict"))
+    for e in rows("episodes"):
+        if e["lead"] in ("L2", "L3"):
+            days = linked.pop((e["lead"], e["event"]))
+            assert len(days) == int(e["events"]) and min(days) == e["event"] and max(days) == e["cluster_end"]
+            assert (e["lead"], e["event"]) in agrees
+    assert not linked
+    assert {(l, d) for l, d, _ in events} - agrees == {("L3", "2015-01-23")}
+    print("Fixed windows corroborate all 20 SPX and 16 DXY anchors. One DXY recognition date differs by source.")
+
+
 def market_paths():
     """Reconcile every fixed US entry, horizon, sign, first mark and comparison receipt."""
     files = list(rows("path_files"))
@@ -2179,6 +2231,7 @@ def main():
     permit_inputs()
     fed_replay()
     market_replay()
+    event_marks()
     market_paths()
     slope_replay()
     phase_replay()

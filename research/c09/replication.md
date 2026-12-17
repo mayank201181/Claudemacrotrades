@@ -22,6 +22,20 @@ The independent [A2 estimates](replication.csv) were sealed on 17 December 2026 
 * The exact marginal tail comes from multiplying integer polynomials that count subsets of dates within each month and phase. Their first two moments equal the algebraic hypergeometric moments in exact rational arithmetic.
 * For Romano–Wolf, the replay assigns each centred episode residual to its calendar block and shares the same 2,000 multinomial draws across leads. In descending t order, L3, L1, L2, the remaining maxima reached the observed t on 4, 4 and 3 draws. The plus-one adjustment and monotonicity give 5/2,001 throughout. Centred episode errors varied less than draws from matched dates here. This explains why these stepdown probabilities can be below the separate matched probabilities. Neither calculation adjusts for the C08 search.
 
+### Do other archives support the event dates?
+
+**At least one complete archive supports each of the 20 SPX and 16 DXY dates counted in A2.** Two DXY dates deserve a caveat. The [comparison by date](event_marks.csv) covers all 42 eligible SPX stabilisations and 29 eligible DXY peaks, including the later events within each episode. The archives can share upstream data.
+
+| Original event | What varies across the files | Relevance to A2 |
+|---|---|---|
+| DXY, 23 January 2015 | Two archives mark the peak about 25 bp lower. Both already exceed that high on 26 January. Neither reaches a one-sigma decline on 3 February. A third file agrees with the original using the original volatility but lacks the full prior year. | Later peak in the 3 October 2014 episode. It carries no separate weight. |
+| DXY, 22 November 2024 | One file marks the peak 5.58 bp higher. Its 29 November reversal is 1.030 sigma against 0.997 in C08. The other complete archive agrees with C08 on 5 December. | The peak date is the same. The recognition date differs by six calendar days. |
+
+* **SPX.** Given the original peak, check the first 10% breach, last lowest close and first subsequent close strictly above the prior 20. All 43 complete comparisons agree across 42 distinct dates. The historical file ends in October 2018 during one drawdown. FRED covers the January 2019 recovery.
+* **DXY.** Given the original start and 21, 42 or 63 weekdays to the peak, check the two-sigma impulse, highest close and first one-sigma reversal within the next 21 weekdays. On the same observation dates, 42 of 45 complete comparisons agree through recognition. The other three comparisons are the two dates above. All four incomplete volatility histories agree on the price path test using the original scale. Holding volatility fixed also reproduces all three discrepancies.
+
+The [check](event_marks.py) reads only the prescribed windows. It does not establish that a fresh full-history search would select the same starts or horizons. No calendar or score changes. In the CSV, `peak_gap_bp` is the relative difference between closes in basis points. Reversals at the original recognition and at the first conflict are log declines divided by the 21-weekday volatility estimated at the start. A negative value means a higher close. Use the [same archive files as for the US paths](#how-much-do-the-paths-depend-on-the-price-source) and the pinned C08 events, then run `python research/c09/event_marks.py --work "$C09_WORK"`.
+
 ### When the market window ended
 
 The [date reconstruction](alarm_windows.py) checks the 15 A4 comparisons without computing a price change. It uses [presence flags and dated assessments](alarm_inputs.csv.gz) with five session calendars that reproduce the original SHA-256 values, the original C08 [support masks](c08_support.json.gz) and the [alarm labels](alarm_dates.csv). To check the public files use `python -I research/c09/alarm_windows.py --check`. Adding `--extract WORK` also compares with the pinned C08 publications, previous-day phases and original observation dates in the capture directory.

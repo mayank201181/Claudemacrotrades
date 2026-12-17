@@ -8,6 +8,7 @@
 |---|---|
 | [results.csv](results.csv) | One of three retrospective event questions with the assigned separate sample, original label and retrospective grade |
 | [primary.csv](primary.csv), [episodes.csv](episodes.csv) | Full C08 US event test and the representative dates with their assigned publications |
+| [Market event checks](event_marks.csv) | [Archived closes on the original dates](replication.md#do-other-archives-support-the-event-dates) for each of the 42 eligible SPX recoveries and 29 DXY peaks. A row is one event in one comparison archive |
 | [null_top3.csv](null_top3.csv), [selection.json](selection.json) | C08 screen on each of 1,000 rotations and the observed ranking probabilities |
 | [rotation_check.csv](rotation_check.csv), [digests](rotation_check.json) | [Independent comparison](replay_selection.md#every-shifted-comparison) of all C08 shifted period rows and assigned dates, including questions outside the ranking |
 | [Shift counts](shift_audit.csv.gz) | [Actual circular displacements](replication.md#how-far-did-the-dates-move) on all 154 original and 5,938 wider-search histories, including both legs of paired conditions |
