@@ -22,7 +22,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import core
+from . import alignment, core
 
 SKIP_STATUS = {"source_blocked", "blocked", "unavailable"}
 
@@ -134,12 +134,14 @@ def build(index, rows, out: Path):
                         windows=core.per_year(s, entries[:1], core.DEEP_YEARS)[0],
                         months={str(k): v for k, v in dm.items() if any(x is not None for x in v)},
                         paths={str(k): v for k, v in core.year_paths(s, asof).items()})
+            deep["month_end"] = alignment.month_end(s, entries, asof)
             write(out / "deep" / f"{slug(sid)}.json", deep)
             # Advertise only series with all six views, including the per-symbol file.
             series_meta.append(dict(id=sid, name=m.get("name") or sid, group=g, sub=m.get("sub_class") or "",
                                     region=m.get("region") or "", unit=s.label, scale=s.scale,
                                     first=str(s.d[0]), last=last, status=m.get("status") or "",
-                                    stale=m.get("stale") or 0, years=full_years))
+                                    stale=m.get("stale") or 0, years=full_years,
+                                    month_end_5d=alignment.digest5(deep["month_end"])))
             upcoming[sid], bt[sid], analog[sid] = windows, replay, matches
             calendars.setdefault(g, {})[sid] = dict(m={str(k): v for k, v in months.items()},
                                                    w={str(k): v for k, v in weeks.items()})

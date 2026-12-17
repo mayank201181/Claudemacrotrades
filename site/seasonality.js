@@ -108,6 +108,9 @@
     .ss .ss-drawer{position:sticky;left:8px;width:min(710px,80vw);white-space:normal;overflow-wrap:anywhere}
     .ss .ss-blocks{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin:8px 0}
     .ss .ss-blocks>div{border:1px solid var(--line);padding:6px 10px;border-radius:6px}
+    .ss .ss-drawer .ss-month{border-top:1px solid var(--line);margin-top:9px;padding-top:8px}
+    .ss .ss-pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,295px),1fr));gap:10px;padding:0;list-style:none}
+    .ss .ss-pairs li{border-top:1px solid var(--line);padding:6px 0;font-variant-numeric:tabular-nums}
     .ss [data-compare]{display:block;font-size:12px;margin-top:5px;padding:4px 7px;white-space:nowrap}
     .ss .ss-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:12px}
     .ss select,.ss input{font:inherit;font-size:13px;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)}
@@ -273,17 +276,48 @@
     const move = m => esc(fmt(m, s, (s.unit === 'bp' ? 1 : 2) + Number(!Number.isInteger(m))));
     const parts = blocks.map(b => `<div>Years ${b.label} · ${b.from}–${b.to}
       <br><b>${b.x ? move(b.x.med) : '—'}</b> median
-      <br>${b.same == null || !b.vals.length ? 'No sign comparison' : b.same+'/'+b.vals.length+' match years 1–5'}
+      <br>${b.same == null || !b.vals.length ? 'No sign comparison' : b.same+'/'+b.vals.length+(b===blocks[0]?' share median sign':' match years 1–5')}
       <br><span class="muted">${b.vals.length} usable · ${b.loss} missing</span></div>`);
     return `<div class="ss-blocks">${parts.join('')}</div>
       ${!base ? 'Incomplete selected lookback.' : `${lb}Y median <b>${move(base.med)}</b> · omit one year at a time
       <b>${move(range.min)} to ${move(range.max)}</b>.
       ${extreme.change ? `Largest shift ${move(extreme.change)} without ${extreme.year}.` : 'The median never changes.'}
       ${range.min <= 0 && range.max >= 0 ? 'Includes a flat median or a switch in sign.' : ''}`}
-      <p class="note">Windows end ${st.h} local sessions after each historical entry. Blocks use the sign of the first five years’ available median. Flat years count in the denominator only. Agree uses nested lookbacks.</p>`;
+      <p class="note">Windows end ${st.h} local sessions after each historical entry. Each block is compared with the median sign in years 1–5. Flat years count in the denominator only. Agree uses nested lookbacks.</p>`;
   }
-  const compareButton = (s,k,esc) => `<button type="button" class="ghost" data-compare="${esc(s.id)}" data-entry="${k}" aria-expanded="false">Compare years</button>`;
-  function toggleComparison(btn, meta, ups, esc) {
+  const compareButton = (s,k,esc) => `<button type="button" class="ghost" aria-label="Compare years for ${esc(s.id)}" data-compare="${esc(s.id)}" data-entry="${k}" aria-expanded="false">Compare years</button>`;
+  function monthEnd(d, s, meta, k, hi, values, lb, esc) {
+    const data = d.month_end;
+    if (!data || data.unavailable) return esc(data?.unavailable || 'No month-end comparison in this edition.');
+    const row = data.entries?.[k];
+    if (!row) return 'No scheduled close yet in the target month.';
+    const entry = meta.entries[k];
+    if (row.entry !== entry || d.asof !== meta.asof || d.id !== s.id ||
+        s.scale !== d.scale || s.unit !== d.unit) return 'Inconsistent month-end inputs. Comparison withheld.';
+    const move = m => esc(fmt(m, s, (s.unit === 'bp' ? 1 : 2) + Number(!Number.isInteger(m))));
+    const sessions = n => Number.isInteger(n) && n>=0 && n<31 ? n+' session'+(n===1?'':'s') : 'Unknown offset';
+    const common = [];
+    const list = row.years.slice(0,lb).map((y,i) => {
+      const a = y.original?.ends[hi], b = y.aligned?.ends[hi];
+      const dates = leg => `${esc(leg.start)} → ${esc(leg.ends[hi][0])}`;
+      const valid = (leg, end) => end && Number.isInteger(end[1]) && end[0] > leg.start && end[0] <= meta.asof;
+      if (!valid(y.original,a) || !valid(y.aligned,b) || a[1] !== values[i])
+        return `<li>${esc(y.target)} · no complete pair</li>`;
+      const days = (Date.parse(y.aligned.start)-Date.parse(y.original.start))/86400000;
+      common.push([a[1],b[1]]);
+      return `<li><b>${esc(y.target)}</b> · shifted ${days>0?'+':''}${days} calendar day${Math.abs(days)===1?'':'s'}
+        <br>Original · ${sessions(y.left)} left · ${move(a[1])}<br>${dates(y.original)}
+        <br>Matched · ${sessions(row.left)} left · ${move(b[1])}<br>${dates(y.aligned)}</li>`;
+    });
+    const med = idx => move(stats(common.map(p => p[idx])).med);
+    return `<b>${esc(data.calendar)} · ${sessions(row.left)} to month-end</b>
+      <div>Scheduled local entry ${esc(row.reference)} for ${esc(entry)}. ${common.length}/${lb} years paired.
+      ${common.length ? `Median over ${meta.horizons[hi]} sessions, calendar <b>${med(0)}</b> vs matched <b>${med(1)}</b>.` : 'Medians withheld.'}</div>
+      <details><summary>Historical local closes and day offsets</summary>
+      <p class="note">Both entries must fall in that month and have every scheduled close through exit. No missing sessions are filled.</p>
+      <ul class="ss-pairs">${list.join('')}</ul></details>`;
+  }
+  function toggleComparison(btn, meta, ups, esc, read) {
     const tr = btn.closest('tr');
     if (btn.getAttribute('aria-expanded') === 'true') {
       tr.nextElementSibling.remove();
@@ -299,9 +333,19 @@
     td.innerHTML = `<section class="ss-drawer">
       <b>${esc(s.id)} · ${esc(entry)} · ${st.h} sessions</b> · through${behind(s,meta,esc)}
       ${samples(s,values,entry,st.lb,esc)}
+      <div class="ss-month">Checking month-end comparison…</div>
       </section>`;
     tr.after(detail);
     btn.setAttribute('aria-expanded','true');
+    const panel = td.querySelector('.ss-month'), path = 'deep/'+slug(s.id)+'.json';
+    if (!meta.sha256?.[path]) {
+      panel.textContent = 'Month-end comparison unavailable for this edition.';
+      return;
+    }
+    const hi = hIdx(meta,st.h), lb = st.lb;
+    read(path).then(d => {
+      if (panel.isConnected) panel.innerHTML = monthEnd(d,s,meta,k,hi,values,lb,esc);
+    }).catch(() => { panel.textContent = 'Month-end comparison unverified. Refresh to retry.'; });
   }
   function btCell(meta, bt, sid) {
     const f = bt && bt[sid]; if (!f) return bt === null ? '<span class="muted">…</span>' : 'Unavailable';
@@ -529,6 +573,7 @@
       const yrs = Object.keys(d.months).map(Number).sort((a, b) => b - a);
       el.innerHTML = bar + `<h3 style="margin:8px 0 2px">${esc(s.id)} <span class="muted small">${esc(s.name)} · ${esc(s.group)} · ${esc(s.unit)} · history from ${esc(s.first)} · through</span>${behind(s, meta, esc)}</h3>
         ${pathChart(d, s)}
+        ${meta.sha256?.['deep/'+slug(s.id)+'.json'] ? `<div class="ss-month ss-lead">${monthEnd(d,s,meta,0,hi,w,20,esc)}</div>` : ''}
         <h3 style="margin:12px 0 4px">Enter at the ${esc(meta.asof)} close, hold ${st.dh} sessions</h3>
         <div class="tablewrap"><table class="grid"><thead><tr><th>Lookback</th><th class="num">Hit</th><th class="num">Median</th><th class="num">Average</th><th class="num">Luck</th></tr></thead><tbody>
         ${lbs.map((lb) => { const x = stats(w.slice(0, lb)); return x ? `<tr><td>${lb === 40 ? 'All (≤40Y)' : lb + 'Y'}${x.n < lb ? ' (' + x.n + ' usable)' : ''}</td><td class="num">${hitCell(x, x.n >= lb)}</td><td class="num ${tone(x.med)}">${fmt(x.med, s)}</td><td class="num ${tone(x.avg)}">${fmt(x.avg, s)}</td><td class="num">${x.sign ? pctTxt(luck(x.hit, x.n)) : '—'}</td></tr>` : ''; }).join('')}</tbody></table></div>
@@ -574,7 +619,7 @@
             const open = new Set([...body.querySelectorAll('[data-compare][aria-expanded=true]')].map(x=>x.dataset.compare));
             briefing(body, meta, ups, bt, esc);
             for (const b of body.querySelectorAll('[data-compare]')) {
-              if (open.has(b.dataset.compare)) toggleComparison(b, meta, ups, esc);
+              if (open.has(b.dataset.compare)) toggleComparison(b, meta, ups, esc, read);
             }
           };
           read('bt.json').then(complete).catch(e => {
@@ -603,7 +648,7 @@
         }));
         body.querySelectorAll('[data-sel]').forEach((x) => (x.onchange = () => { const k = x.dataset.sel; st[k] = k === 'sid' ? x.value.trim() : +x.value; draw(); }));
         body.querySelectorAll('.ss-id[data-sid]').forEach((x) => (x.onclick = () => { st.sid = x.dataset.sid; st.view = 'deep'; st.dh = st.h; draw(); }));
-        body.querySelectorAll('[data-compare]').forEach(b => b.onclick = () => toggleComparison(b,meta,ups,esc));
+        body.querySelectorAll('[data-compare]').forEach(b => b.onclick = () => toggleComparison(b,meta,ups,esc,read));
         body.querySelectorAll('.ss-id[data-pick]').forEach((x) => (x.onclick = () => { st.sort = st.sort === x.dataset.pick ? null : x.dataset.pick; draw(); }));
       };
       draw();
@@ -614,5 +659,5 @@
     });
   }
 
-  window.MacroDeskSeasonality = { render, _test: { stats, luck, passLuck, dueClose, breadth, signMasks, disjoint } };
+  window.MacroDeskSeasonality = { render, _test: { stats, luck, passLuck, dueClose, breadth, signMasks, disjoint, monthEnd } };
 })();

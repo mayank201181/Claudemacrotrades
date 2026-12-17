@@ -40,7 +40,8 @@ def run(monkeypatch, meta, data):
 
 
 def test_shared_flip_digest_uses_only_dated_verified_samples(monkeypatch):
-    row = dict(id="AAA", status="ok", stale=0, last=str(CUT), unit="bp", scale=10)
+    row = dict(id="AAA", status="ok", stale=0, last=str(CUT), unit="bp", scale=10,
+               month_end_5d=[dict(entry=str(CUT), n=5, medians=[40,-10], left=4)])
     data = json.dumps({"AAA": [[[40] * 5 + [-10] * 5 + [10] * 10]],
                        "BBB": [[[0, 40, 40, 40, 40]]], "OLD": [[[50] * 5]]})
     meta = dict(asof=str(CUT), entries=[str(CUT)], horizons=[5],
@@ -49,6 +50,11 @@ def test_shared_flip_digest_uses_only_dated_verified_samples(monkeypatch):
     note, line = run(monkeypatch, meta, data)
     assert "1/2 eligible" in note and "median 0 names (0–1)" in note
     assert "AAA" in line and "0/5" in line
+    assert "11–20 10/10" in line and "drop one +4.000 to +4.000 bp" in line
+    assert "4 sessions to month-end -1.00 bp" in line
+    for wrong in [dict(n=4), dict(entry=str(CUT-timedelta(days=1))), dict(medians=[10,40])]:
+        row["month_end_5d"] = [dict(dict(entry=str(CUT), n=5, medians=[40,-10], left=4),**wrong)]
+        assert "month-end" not in deskpack.seasonality(CUT+timedelta(days=1))[1][1]
 
 
 @pytest.mark.skipif(not os.getenv("C07_CACHE"), reason="optional public snapshot")

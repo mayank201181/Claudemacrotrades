@@ -171,3 +171,32 @@ test('G2-13 · drawer follows the selected date into the next year and preserves
   assert.ok(panel.includes((cut.getUTCFullYear()-4)+'–'+cut.getUTCFullYear()));
   assert.match(main.textContent,/16 sign patterns/);
 });
+
+test('G2-14 · manual local pairs, mixed samples, future exits and mixed edition rejection', async t=>{
+  const files=book(), meta=files['meta.json'];
+  const shift = n => iso(new Date(+cut+n*86400000));
+  const a={start:shift(-365),ends:[[shift(-358),20]]};
+  const b={start:shift(-364),ends:[[shift(-357),-30]]};
+  const one={target:shift(-365),left:1,original:a,aligned:b};
+  const years=[one, {...one,aligned:null}, {...one,original:{...a,ends:[[shift(1),20]]}}];
+  const deep={id,asof:fx.last,unit:'%',scale:100,month_end:{calendar:'FX',
+    entries:[{entry:fx.last,reference:fx.last,left:0,years}]}};
+  const key='deep/test.json';
+  files[key]=deep;
+  meta.sha256=Object.fromEntries(Object.entries(files).map(([k,v])=>[k,
+    createHash('sha256').update(JSON.stringify(v)).digest('hex')]));
+  const {main,until,click}=await fixture(t,files);
+  click('[data-compare]');
+  await until('1/3 years paired');
+  const panel=main.querySelector('.ss-month').textContent;
+  assert.match(panel,/\+0\.20% vs matched -0\.30%/);
+  assert.match(panel,/shifted \+1 calendar day/);
+  assert.match(panel,/no complete pair/);
+  assert.ok(panel.includes(b.start) && !panel.includes(shift(1)));
+  const compare = data => api.monthEnd(data,fx,meta,0,0,[20,20,20],3,String);
+  assert.match(compare({...deep,scale:10}), /withheld/);
+  assert.match(compare({...deep,asof:shift(-1)}), /withheld/);
+  assert.match(compare({...deep,id:'OTHER'}), /withheld/);
+  assert.match(compare({...deep,month_end:{unavailable:'Unknown calendar'}}), /Unknown calendar/);
+  assert.match(api.monthEnd(deep,fx,meta,0,0,[10,10,10],3,String), /0\/3 years paired/);
+});

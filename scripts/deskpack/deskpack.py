@@ -274,9 +274,18 @@ def seasonality(today):
         same = f"{sum(v*mid > 0 for v in older)}/{len(older)}" if older else "n/a"
         prior = f"{sum(v*mid > 0 for v in early)}/{len(early)}" if early else "n/a"
         leave = [median(recent[:i]+recent[i+1:])/scale for i in range(5)]
+        control = row.get("month_end_5d") or []
+        match = control[idx] if isinstance(control, list) and idx < len(control) else None
+        context = ""
+        if (isinstance(match, dict) and match.get("entry") == entries[idx] and
+                type(match.get("left")) is int and 0 <= match["left"] < 31 and match.get("n") == 5):
+            values = match.get("medians")
+            if (isinstance(values, list) and len(values) == 2 and values[0] == mid
+                    and type(values[1]) is int):
+                context = f" | {match['left']} session{'' if match['left']==1 else 's'} to month-end {values[1]/scale:+.2f} {unit} (5/5)"
         hits.append((-len(older), ident, f"- {ident} through {cut} | median {mid/scale:+.2f} {unit}"
                      f" | drop one {min(leave):+.3f} to {max(leave):+.3f} {unit}"
-                     f" | earlier five same sign {same}, years 11–20 {prior}"))
+                     f" | earlier five same sign {same}, years 11–20 {prior}{context}"))
     note = (f"Calendar {target}, next 5 local sessions. {len(hits)}/{eligible} eligible with 5/5 same sign and "
             f"|median| ≥0.4 units (4 bp for yields and spreads). "
             f"32 shared annual sign flips incl. size, median {median(flips):g} names ({min(flips)}–{max(flips)}). "
