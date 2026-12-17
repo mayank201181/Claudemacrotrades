@@ -279,3 +279,19 @@ def test_publication_clock_against_dated_replay():
                 if required.issubset(seen):
                     expected[k] = today
         pd.testing.assert_index_equal(latest, pd.DatetimeIndex(expected))
+
+
+def test_action_clock_whole_days_with_incomplete_windows():
+    # Missing dates must not participate in float scaling. Check negative
+    # Unix days, a delayed earlier print and the recovery of complete windows.
+    dates = pd.date_range(end=c.END - pd.DateOffset(years=65), periods=18)
+    issued = pd.Series(dates)
+    issued.iloc[2] = dates[5]
+    issued.iloc[10] = pd.NaT
+    expected = pd.Series(dates)
+    expected.iloc[:5] = pd.NaT
+    expected.iloc[10:16] = pd.NaT
+    with np.errstate(all="raise"):
+        pd.testing.assert_index_equal(c.action_clock(dates, issued, 6), pd.DatetimeIndex(expected))
+        absent = c.action_clock(dates, pd.Series(pd.NaT, index=range(len(dates))), 6)
+    assert absent.isna().all() and len(absent) == len(dates)

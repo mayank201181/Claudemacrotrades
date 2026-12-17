@@ -92,7 +92,12 @@ def action_clock(dates, available, size):
     stamps = pub.to_numpy()[order]
     last = np.searchsorted(stamps, ready.fillna(-np.inf), side="right") - 1
     live = np.maximum.accumulate(order)[last] == np.arange(len(dates))
-    return pd.DatetimeIndex(pd.to_datetime(ready.where(admissible & live), unit="D"))
+    # These are whole civil days. Only convert finite days, keeping missing
+    # windows out of pandas' float-to-nanoseconds conversion.
+    take = (admissible & live).to_numpy()
+    resolved = np.full(len(dates), np.datetime64("NaT"), dtype="datetime64[ns]")
+    resolved[take] = ready.to_numpy()[take].astype("int64").astype("datetime64[D]")
+    return pd.DatetimeIndex(resolved)
 
 
 def price_turns(x):
