@@ -12,6 +12,7 @@ import json
 import math
 from pathlib import Path
 import re
+from statistics import median, quantiles
 import subprocess
 
 ROOT = Path(__file__).resolve().parent
@@ -521,6 +522,26 @@ def paths():
         assert len(set(r["decision"] for r in records)) == int(total["n_dates"])
         assert len(set(r["time_block"] for r in records)) == int(total["n_time_blocks"])
         equal(math.fsum(float(r["matched"]) for r in records), total["expected"])
+    for q, mapped in keyed("odds_map", "id").items():
+        records = stats[q, "discovery"]
+        hit = [r for r in records if r["hit"] == "True"]
+        miss = [r for r in records if r["hit"] == "False"]
+        for label, group in (("hit", hit), ("miss", miss)):
+            contribution = math.fsum(float(r["change"]) for r in group)/len(records)
+            equal(contribution, mapped[label+"_contribution_pct"])
+        equal(math.fsum(float(r["change"]) for r in records)/len(records), mapped["move_mean"])
+        for k, value in zip(("p25", "median", "p75"),
+                            quantiles([float(r["change"]) for r in hit], method="inclusive"), strict=True):
+            equal(value, mapped["hit_move_"+k])
+        adverse = [float(r["adverse_extreme"])*int(r["sign"]) for r in hit]
+        positive = [float(r["favourable_extreme"])*int(r["sign"]) for r in miss]
+        equal(median(adverse), mapped["hit_opposite_move_median"])
+        assert sum(v != 0 for v in adverse) == int(mapped["hits_with_opposite_close"])
+        assert sum(v != 0 for v in positive) == int(mapped["misses_with_favourable_close"])
+        if positive:
+            equal(median(positive), mapped["miss_favourable_move_median"])
+        else:
+            assert q == "Q11" and not mapped["miss_favourable_move_median"]
     assert len(seen) == 8906 and len(missed) == 3920 and set(missed) <= seen
     print(f"{len(seen):,} episode records and {len(missed):,} misses reconcile with no reused release per leg.")
 

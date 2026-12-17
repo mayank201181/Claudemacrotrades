@@ -112,6 +112,8 @@ The [date overlap audit](neighbour_support.csv) found only five distinct episode
 
 For 16 of the 20 forward questions the neighbourhood varies only the time window and horizon. The median of the 20 neighbour medians is +12.0 pp, against +31.4 pp on the selected definitions. Q09's 11 alternatives all have positive lift, but they use just four calendars. On its 22 original dates SPX was down 17 times at 21 sessions, 10 at 63 and seven at 126. [Horizon comparison](odds_map.md#how-broad-is-the-support)
 
+**The long-horizon downside results were asymmetric.** In four of the five 126-session equity conditions, the average index change was positive despite a negative median. Q12 had 14 Nasdaq-100 declines in 22 cases. The eight rallies contributed +7.70 percentage points to the average, outweighing −7.56 from the declines. The largest rally also appears in Q15. [All 107 observations](equity_paths.svg) · [Move and path details](odds_map.md#typical-moves-timing-and-cost-of-a-miss)
+
 ### Multiplicity
 
 * **158,498** exact matched tails were strictly below .05. **Zero** survived BH at 10% (minimum q = 1), **zero** survived Romano–Wolf at 10% (minimum p = .2079) and **zero** survived the selection test at 5% (minimum p = .3506). The best observed score of .3328 sits inside the 5th–95th percentile range of shifted maxima, .3098–.3545. The sum of the top three has p = .3117. [Full-grid shifts](null_top3_b.csv) · [Original corrections](corrections_b.json)

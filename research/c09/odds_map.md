@@ -245,30 +245,36 @@ Each cell gives hits/episodes, the resulting rate and a control matched again wi
 
 Raw index changes run from the first strictly later close through the stated number of sessions. Direction is always the sign of the quoted index. Each range is the 25th to 75th percentile. A miss includes a flat close. Timing is in calendar days to the first close on the indicated side **among terminal hits**. The release date is the later qualifying confirmation for a pair. The delay from release includes the waiting window. There is no claim to date the market extreme.
 
-| ID | Outcome · sessions | Median move (IQR) | Matched median | Misses | Median miss (IQR) |
-| --- | --- | --- | --- | --- | --- |
-| [Q02](#q02) | DXY up · 21 | +1.02% (+0.47% to +2.65%) | -0.03% | 6/30 | -0.68% (-1.38% to -0.47%) |
-| [Q03](#q03) | NDX down · 63 | -2.14% (-13.94% to +9.07%) | +2.93% | 8/23 | +9.57% (+8.68% to +12.16%) |
-| [Q07](#q07) | DXY down · 21 | -1.20% (-1.91% to -0.41%) | +0.02% | 4/24 | +1.06% (+0.47% to +1.57%) |
-| [Q08](#q08) | NDX up · 21 | +3.57% (+1.43% to +5.99%) | +1.43% | 2/25 | -1.86% (-2.04% to -1.68%) |
-| [Q09](#q09) | SPX down · 21 | -2.48% (-6.07% to -0.03%) | +0.52% | 5/22 | +3.21% (+2.46% to +5.56%) |
-| [Q10](#q10) | DXY up · 21 | +1.17% (+0.54% to +2.08%) | -0.17% | 4/23 | -0.55% (-2.03% to -0.22%) |
-| [Q11](#q11) | SPX down · 21 | -3.56% (-4.92% to -1.30%) | +0.30% | 0/13 | — |
-| [Q12](#q12) | NDX down · 126 | -3.89% (-8.70% to +13.08%) | +8.21% | 8/22 | +18.53% (+10.01% to +28.08%) |
-| [Q13](#q13) | SPX up · 21 | +2.51% (+0.96% to +5.09%) | +1.26% | 1/23 | -5.41% (-5.41% to -5.41%) |
-| [Q14](#q14) | SPX up · 63 | +3.71% (+1.60% to +7.93%) | +2.06% | 3/30 | -3.31% (-7.58% to -1.25%) |
-| [Q15](#q15) | NDX down · 126 | -0.12% (-3.92% to +8.53%) | +8.63% | 12/25 | +8.58% (+7.31% to +18.40%) |
-| [Q16](#q16) | NDX down · 126 | -0.71% (-6.33% to +17.89%) | +9.93% | 11/22 | +17.89% (+7.32% to +21.82%) |
-| [Q17](#q17) | SPX down · 126 | -3.27% (-4.84% to +2.58%) | +4.60% | 7/21 | +6.46% (+2.58% to +17.67%) |
-| [Q18](#q18) | SPX up · 21 | +2.39% (+0.46% to +4.04%) | +0.86% | 5/28 | -4.32% (-7.46% to -3.74%) |
-| [Q19](#q19) | RUT up · 63 | +5.12% (+3.08% to +8.09%) | +3.06% | 2/27 | -9.54% (-16.72% to -2.36%) |
-| [Q20](#q20) | RUT down · 126 | -3.92% (-10.88% to +6.29%) | +3.88% | 6/17 | +9.97% (+6.29% to +15.94%) |
-| [Q01](#q01) | DXY down · 63 | -2.54% (-4.36% to -1.12%) | -0.07% | 3/29 | +4.46% (+2.96% to +5.64%) |
-| [Q04](#q04) | RUT down · 21 | -1.15% (-5.42% to +0.48%) | +0.75% | 9/30 | +1.66% (+0.59% to +2.77%) |
-| [Q05](#q05) | DXY up · 21 | +0.92% (+0.16% to +1.73%) | +0.13% | 5/27 | -0.77% (-1.38% to -0.72%) |
-| [Q06](#q06) | DXY down · 126 | -2.01% (-6.22% to -1.02%) | -0.34% | 4/25 | +2.15% (+0.85% to +7.23%) |
+| ID | Outcome · sessions | Median move (IQR) | Matched median | Mean | Median hit | Misses | Median miss (IQR) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| [Q02](#q02) | DXY up · 21 | +1.02% (+0.47% to +2.65%) | -0.03% | +1.53% | +1.43% | 6/30 | -0.68% (-1.38% to -0.47%) |
+| [Q03](#q03) | NDX down · 63 | -2.14% (-13.94% to +9.07%) | +2.93% | -4.46% | -11.60% | 8/23 | +9.57% (+8.68% to +12.16%) |
+| [Q07](#q07) | DXY down · 21 | -1.20% (-1.91% to -0.41%) | +0.02% | -1.13% | -1.50% | 4/24 | +1.06% (+0.47% to +1.57%) |
+| [Q08](#q08) | NDX up · 21 | +3.57% (+1.43% to +5.99%) | +1.43% | +3.61% | +4.57% | 2/25 | -1.86% (-2.04% to -1.68%) |
+| [Q09](#q09) | SPX down · 21 | -2.48% (-6.07% to -0.03%) | +0.52% | -2.87% | -3.62% | 5/22 | +3.21% (+2.46% to +5.56%) |
+| [Q10](#q10) | DXY up · 21 | +1.17% (+0.54% to +2.08%) | -0.17% | +1.12% | +1.46% | 4/23 | -0.55% (-2.03% to -0.22%) |
+| [Q11](#q11) | SPX down · 21 | -3.56% (-4.92% to -1.30%) | +0.30% | -3.68% | -3.56% | 0/13 | — |
+| [Q12](#q12) | NDX down · 126 | -3.89% (-8.70% to +13.08%) | +8.21% | +0.14% | -6.73% | 8/22 | +18.53% (+10.01% to +28.08%) |
+| [Q13](#q13) | SPX up · 21 | +2.51% (+0.96% to +5.09%) | +1.26% | +2.77% | +2.75% | 1/23 | -5.41% (-5.41% to -5.41%) |
+| [Q14](#q14) | SPX up · 63 | +3.71% (+1.60% to +7.93%) | +2.06% | +4.88% | +4.66% | 3/30 | -3.31% (-7.58% to -1.25%) |
+| [Q15](#q15) | NDX down · 126 | -0.12% (-3.92% to +8.53%) | +8.63% | +3.94% | -3.92% | 12/25 | +8.58% (+7.31% to +18.40%) |
+| [Q16](#q16) | NDX down · 126 | -0.71% (-6.33% to +17.89%) | +9.93% | +2.64% | -6.33% | 11/22 | +17.89% (+7.32% to +21.82%) |
+| [Q17](#q17) | SPX down · 126 | -3.27% (-4.84% to +2.58%) | +4.60% | +0.28% | -4.09% | 7/21 | +6.46% (+2.58% to +17.67%) |
+| [Q18](#q18) | SPX up · 21 | +2.39% (+0.46% to +4.04%) | +0.86% | +1.89% | +2.76% | 5/28 | -4.32% (-7.46% to -3.74%) |
+| [Q19](#q19) | RUT up · 63 | +5.12% (+3.08% to +8.09%) | +3.06% | +5.84% | +5.26% | 2/27 | -9.54% (-16.72% to -2.36%) |
+| [Q20](#q20) | RUT down · 126 | -3.92% (-10.88% to +6.29%) | +3.88% | -2.10% | -7.45% | 6/17 | +9.97% (+6.29% to +15.94%) |
+| [Q01](#q01) | DXY down · 63 | -2.54% (-4.36% to -1.12%) | -0.07% | -2.33% | -2.79% | 3/29 | +4.46% (+2.96% to +5.64%) |
+| [Q04](#q04) | RUT down · 21 | -1.15% (-5.42% to +0.48%) | +0.75% | -1.73% | -2.19% | 9/30 | +1.66% (+0.59% to +2.77%) |
+| [Q05](#q05) | DXY up · 21 | +0.92% (+0.16% to +1.73%) | +0.13% | +1.06% | +1.12% | 5/27 | -0.77% (-1.38% to -0.72%) |
+| [Q06](#q06) | DXY down · 126 | -2.01% (-6.22% to -1.02%) | -0.34% | -3.15% | -3.03% | 4/25 | +2.15% (+0.85% to +7.23%) |
 
-For Q11 the US miss cost is unobserved. The held sample has 19 misses. A one-day change to the publication clock cuts its US result from 13/13 to 8/12. For Q12 a high directional hit share coexists with very large wrong-way moves. [Move details](odds_moves.csv)
+For Q11 the US miss cost is unobserved. The held sample has 19 misses. A one-day change to the publication clock cuts its US result from 13/13 to 8/12. The mean is the raw arithmetic average across fresh US episodes. Only the median control is shown. [Move details](odds_moves.csv) · [Path summaries](odds_map.csv)
+
+**Four of five six-month equity downside conditions had a positive average change.** For Q12, NDX fell a median 6.73% on 14 hits and rose 18.53% on eight misses. The declines contributed −7.56 percentage points and the rallies +7.70 to the average of +0.14%. The single rally after 31 July 1998 contributed +2.36 points. It also appears in Q15.
+
+![All 107 observations for the five 126-session equity questions. Only Q20 had a negative mean.](equity_paths.svg)
+
+**A correct endpoint can hide a move in the other direction.** Of 381 US hits, 295 had at least one close on the opposite side of the starting close. For Q09, 13 of the 17 declines had an interim gain. The median of the 17 peak gains was 0.96%, counting zero when SPX never rose above its starting close. SPX also closed below its starting value during three of the five misses. [Individual endpoints and extremes](odds_episodes.csv)
 
 | ID | Release age at decision | Decision to first favourable | Release to first favourable |
 | --- | --- | --- | --- |

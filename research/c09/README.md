@@ -28,6 +28,7 @@
 | [month_end.csv](month_end.csv) | The same 20 release windows aged to 31 December, using only information available at the cut. Category is conditional on observing the required market state, current data and a valid phase. No later market observation enters |
 | [flag_history.csv.gz](flag_history.csv.gz), [run_support.csv](run_support.csv) | All 4,192 active US month-ends through November, including 240 without measurable outcomes. The summary separates onsets, continuations and early restarts |
 | [odds_splits.csv](odds_splits.csv), [odds_moves.csv](odds_moves.csv) | The US samples rematched within era or regime, and raw forward changes by ID |
+| [Equity distributions](equity_paths.svg) | All 107 US question-date pairs for equity downside over 126 sessions. Horizontal position shows the signed move. Vertical offsets only prevent dots from covering one another |
 | [odds_comparisons.csv](odds_comparisons.csv), [transfer_markets.csv](transfer_markets.csv) | Pooled comparisons then their country components, including unavailable markets |
 | [transfer_dates.csv](transfer_dates.csv) | Every odd-country decision date per locked question, its US timing overlap and its contributions to the two published geographic weights |
 | [odds_episodes.csv](odds_episodes.csv) | Each original or transferred onset with decision, release, entry and terminal dates, gross move, control probability and path summary |
@@ -36,6 +37,7 @@
 | [failures.csv](failures.csv), [failure_paths.csv](failure_paths.csv) | Each recorded miss, then the same misses with maximum excursion and available concurrent US market directions |
 
 * **Formulas.** Shares and p-values use 0–1. Fields ending in pp are percentage points. The movement unit is a simple percentage change, a basis-point change or volatility points as printed. A positive raw change always means a higher quote. For the direct yen check the quote is USDJPY and the tested direction is inverted. For foreign comparisons the market column of the pooled record identifies the original question. Consult the national table for the actual local instrument.
+* **Size and path.** In the map, hit and miss contributions each divide the sum of the corresponding US index changes by the total number of episodes. They add to `move_mean`, the unweighted arithmetic mean. The median opposite excursion on hits and median favourable excursion on misses retain the sign of the raw index move. Both include the starting close, so a path that stayed entirely on the terminal side contributes zero. The two count fields require a strict move across the starting close. No time ordering between extremes is inferred.
 * **Independent episodes.** In the forward files n_events counts active eligible month-ends. n_episodes counts retained onsets with coverage, phase and the entire outcome. At the cut the analogue fields use fresh episodes only for fresh readings. Continuing and cooldown rows instead use overlapping months of that same type. Grade always describes the original fresh question. prior_day_phase is the matching label. It is separate from the Fed policy state. A positive quality flag refers to that assessment's constituent clocks and can reflect a publication convention.
 * **Aging.** Monthly signals older than 62 days from availability or 125 days from the end of the reference month are stale. Insufficient assessments, missing states and stale required inputs leave the reading unknown. Daily markets can be at most one completed US session behind. Both date and session ages appear in the snapshot. The side fields refer to oriented series. A later opposite turn can be outside the eligible lookback. The separate opposite_in_window field identifies that distinction.
 * **Runs.** Month one means an onset or early restart. Count consecutive on-months including the provisional December flag for the current age. The snapshot uses the existing historical sample of the same status. `analogue_runs` counts distinct run starts. `analogue_runs_reaching_age` counts starts with a measured observation at least as old as the current one. `analogue_prior_open` counts dates when the previous measured observation of the same status still had a terminal date strictly ahead. `analogue_current_run` counts measured observations already in today's run. The age and overlap counts describe dependence without conditioning the rate on age. The incomplete month contributes no outcomes.
@@ -61,6 +63,7 @@ python research/c09/evidence.py
 python -I research/c09/turn_attribution.py
 python research/c09/month_end.py
 python -I research/c09/odds_chart.py
+python research/c09/equity_paths.py
 python research/c09/permit_history.py
 python research/c09/report_odds.py
 ```

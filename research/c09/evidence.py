@@ -187,6 +187,26 @@ def transfer_dates(roster, episodes):
     return pd.DataFrame(result)
 
 
+def move_sizes(paths):
+    """Descriptive arithmetic on already published US terminal and path changes."""
+    assert paths["sample"].eq("discovery").all() and paths["unit"].eq("pct").all()
+    assert not paths.decision.duplicated().any() and paths.sign.nunique() == 1
+    assert paths.change.notna().all() and (paths.hit == (paths.change*paths.sign > 0)).all()
+    assert paths.adverse_extreme.le(0).all() and paths.favourable_extreme.ge(0).all()
+    hits, missed = paths[paths.hit], paths[~paths.hit]
+    n = len(paths)
+    hit_part = hits.change.sum()/n
+    miss_part = missed.change.sum()/n
+    assert abs(hit_part+miss_part-paths.change.mean()) < 1e-10
+    return dict(move_mean=paths.change.mean(), hit_move_median=hits.change.median(),
+                hit_move_p25=hits.change.quantile(.25), hit_move_p75=hits.change.quantile(.75),
+                hit_contribution_pct=hit_part, miss_contribution_pct=miss_part,
+                hits_with_opposite_close=int(hits.adverse_extreme.lt(0).sum()),
+                hit_opposite_move_median=(hits.adverse_extreme*hits.sign).median(),
+                misses_with_favourable_close=int(missed.favourable_extreme.gt(0).sum()),
+                miss_favourable_move_median=(missed.favourable_extreme*missed.sign).median())
+
+
 def summary():
     roster = load("shortlist")
     comp = load("odds_comparisons").set_index(["id", "sample"], verify_integrity=True)
@@ -243,7 +263,8 @@ def summary():
                         "decision_to_first_days_median decision_to_first_days_p25 decision_to_first_days_p75 "
                         "turn_to_first_days_median turn_to_first_days_p25 turn_to_first_days_p75 "
                         "turn_age_days_median turn_age_days_p25 turn_age_days_p75"),
-                    move_unit="pct", selection_p=row.selection_p, holdout_pass=held, selection_pass=sel,
+                    **move_sizes(focus[focus["sample"] == "discovery"]), move_unit="pct",
+                    selection_p=row.selection_p, holdout_pass=held, selection_pass=sel,
                     all_eras_positive=stable, neighbours=row.neighbours, agree=row.agree,
                     share_positive=row.share_positive, rankable_positive=row.rankable_positive,
                     placebo_p=row.placebo_p, bh_q=row.bh_q, rw_p=row.rw_p,

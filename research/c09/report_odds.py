@@ -137,7 +137,7 @@ def front(data):
         "Q09": "Lift falls from 32.2 pp to 11.1 at 63 sessions and 4.0 at 126.",
         "Q10": "Only six of 14 held markets beat their base.",
         "Q11": "A one-day publication delay takes 13/13 to 8/12.",
-        "Q12": "The eight misses rose a median 18.53%.",
+        "Q12": "Eight misses rose a median 18.53%. The full sample averaged +0.14%.",
         "Q13": "Revised survey. A 30-day delay cuts lift to 6.9 pp.",
         "Q14": "Eight onsets came from the state changing with no new qualifying turn.",
         "Q15": "Only 52% fell in the US and 49% abroad.",
@@ -154,6 +154,9 @@ def front(data):
         "All 15 are **B**. Each had at least 10 pp of US lift and positive geographic transfer. "
         "None survived the search across 11,350,976 questions. The estimates are selected historical "
         "frequencies. Treat repeated flags separately and avoid counting related conditions as independent evidence.",
+        "**The size of a miss matters.** In Q12, Q15, Q16 and Q17 the index rose on average despite "
+        "a negative median over 126 sessions. Two of the largest misses describe the same Nasdaq rally. "
+        "[All five six-month equity distributions](equity_paths.svg)",
         "The outcome counts sessions from the first close after the decision. Growth means year over year. "
         "The right comparison for a repeated flag is in the [as-of table](odds_now.csv). "
         "The table below always describes fresh US episodes. The held column is the change against "
@@ -433,12 +436,25 @@ def full(data):
         "A miss includes a flat close. Timing is in calendar days to the first close on the indicated side "
         "**among terminal hits**. The release date is the later qualifying confirmation for a pair. "
         "The delay from release includes the waiting window. There is no claim to date the market extreme.",
-        table(["ID", "Outcome · sessions", "Median move (IQR)", "Matched median", "Misses", "Median miss (IQR)"],
+        table(["ID", "Outcome · sessions", "Median move (IQR)", "Matched median", "Mean", "Median hit",
+               "Misses", "Median miss (IQR)"],
               [[anchor(r["id"]), target(r), spread(r, "move", move), move(r["matched_move_median"]),
+                move(r["move_mean"]), move(r["hit_move_median"]),
                 count(r["n_false"], r["n_episodes"]), spread(r, "false_move", move)] for r in rows]),
         "For Q11 the US miss cost is unobserved. The held sample has 19 misses. A one-day change "
-        "to the publication clock cuts its US result from 13/13 to 8/12. For Q12 a high directional hit "
-        "share coexists with very large wrong-way moves. [Move details](odds_moves.csv)",
+        "to the publication clock cuts its US result from 13/13 to 8/12. "
+        "The mean is the raw arithmetic average across fresh US episodes. Only the median control is "
+        "shown. [Move details](odds_moves.csv) · [Path summaries](odds_map.csv)",
+        "**Four of five six-month equity downside conditions had a positive average change.** "
+        "For Q12, NDX fell a median 6.73% on 14 hits and rose 18.53% on eight misses. The declines "
+        "contributed −7.56 percentage points and the rallies +7.70 to the average of +0.14%. "
+        "The single rally after 31 July 1998 contributed +2.36 points. It also appears in Q15.",
+        "![All 107 observations for the five 126-session equity questions. Only Q20 had a negative mean.](equity_paths.svg)",
+        "**A correct endpoint can hide a move in the other direction.** Of 381 US hits, 295 had at least one "
+        "close on the opposite side of the starting close. For Q09, 13 of the 17 declines had an interim "
+        "gain. The median of the 17 peak gains was 0.96%, counting zero when SPX never rose above its "
+        "starting close. SPX also closed below its starting value during three of the five misses. "
+        "[Individual endpoints and extremes](odds_episodes.csv)",
         table(["ID", "Release age at decision", "Decision to first favourable", "Release to first favourable"],
             [[anchor(r["id"]), *[spread(r, k, lambda x: f"{x:g}") for k in
                ("turn_age_days", "decision_to_first_days", "turn_to_first_days")]] for r in rows]),

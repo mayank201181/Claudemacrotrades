@@ -14,6 +14,8 @@ SPX was below its 200-session average, the Fed phase was hiking and VIX was high
 
 All 15 are **B**. Each had at least 10 pp of US lift and positive geographic transfer. None survived the search across 11,350,976 questions. The estimates are selected historical frequencies. Treat repeated flags separately and avoid counting related conditions as independent evidence.
 
+**The size of a miss matters.** In Q12, Q15, Q16 and Q17 the index rose on average despite a negative median over 126 sessions. Two of the largest misses describe the same Nasdaq rally. [All five six-month equity distributions](equity_paths.svg)
+
 The outcome counts sessions from the first close after the decision. Growth means year over year. The right comparison for a repeated flag is in the [as-of table](odds_now.csv). The table below always describes fresh US episodes. The held column is the change against the matched rate in other markets, in percentage points.
 
 | Rank · ID | Condition | Market · sessions | US hits vs matched | Held pp | At cut | Main limitation |
@@ -25,7 +27,7 @@ The outcome counts sessions from the first close after the decision. Growth mean
 | 5 · [Q09](odds_map.md#q09) | Growth in US building permits turned up 30–270 days earlier, with SPX at least 10% below its running high at the decision | SPX down · 21 | 17/22 · 77.3% vs 45.1% | +12.7 | fresh | Lift falls from 32.2 pp to 11.1 at 63 sessions and 4.0 at 126. |
 | 6 · [Q10](odds_map.md#q10) | The three-month change in US industrial production growth crossed below its prior 36-month mean 30–270 days earlier, with DXY above its 200-session average at the decision | DXY up · 21 | 19/23 · 82.6% vs 46.7% | +1.6 | continuing | Only six of 14 held markets beat their base. |
 | 7 · [Q11](odds_map.md#q11) | Philly Fed activity turned up and ISM new orders turned down, both 30–180 days earlier, with SPX at least 10% below its running high at the decision | SPX down · 21 | 13/13 · 100.0% vs 45.5% | +27.8 | unknown | A one-day publication delay takes 13/13 to 8/12. |
-| 8 · [Q12](odds_map.md#q12) | US industrial production growth turned down 60–365 days earlier, with US 10-year yield above the 2-year at the decision | NDX down · 126 | 14/22 · 63.6% vs 27.5% | +10.9 | continuing | The eight misses rose a median 18.53%. |
+| 8 · [Q12](odds_map.md#q12) | US industrial production growth turned down 60–365 days earlier, with US 10-year yield above the 2-year at the decision | NDX down · 126 | 14/22 · 63.6% vs 27.5% | +10.9 | continuing | Eight misses rose a median 18.53%. The full sample averaged +0.14%. |
 | 9 · [Q13](odds_map.md#q13) | The 12-month change in Philly Fed new orders turned down with four months of confirmation 30–270 days earlier, with SPX above its 200-session average at the decision | SPX up · 21 | 22/23 · 95.7% vs 61.1% | +12.1 | inactive | Revised survey. A 30-day delay cuts lift to 6.9 pp. |
 | 10 · [Q14](odds_map.md#q14) | US continuing claims growth turned up 30–270 days earlier, with SPX above its 200-session average at the decision | SPX up · 63 | 27/30 · 90.0% vs 67.9% | +10.2 | unknown | Eight onsets came from the state changing with no new qualifying turn. |
 | 11 · [Q15](odds_map.md#q15) | The real-time Sahm measure turned down 30–270 days earlier, with US 10-year yield above the 2-year at the decision | NDX down · 126 | 13/25 · 52.0% vs 25.8% | +11.3 | unknown | Only 52% fell in the US and 49% abroad. |
