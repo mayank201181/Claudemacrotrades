@@ -1,0 +1,390 @@
+"""Read-only audit of the C09 deliverables from a checkout. Standard library, no raw market data."""
+from __future__ import annotations
+
+from argparse import ArgumentParser
+from collections import Counter, defaultdict
+import csv
+from datetime import date, datetime
+from functools import lru_cache
+import gzip
+import hashlib
+import json
+import math
+from pathlib import Path
+import re
+import subprocess
+
+ROOT = Path(__file__).resolve().parent
+REPO = ROOT.parents[1]
+ROWS = 11_350_976
+CUT = date.fromisoformat("2026-12-16")
+BRIEFS = {
+    "C09_confirm_top3_turning_point_leads.md": "2f4a663479391a4d985e6c4a3ad5fd96bdb4084329100e5ad2bfbfc2e82e7794",
+    "C09_addendum_odds_map.md": "e9ecb5e1900e4d857700dff693c8d94bff72945d4c211cdf6a8d814e65a31bce",
+}
+ERAS = ("pre2000", "2000_17", "2018plus")
+REGIMES = ("bull", "bear", "hiking", "cutting", "pause", "high_vix", "low_vix")
+
+
+def equal(x, y):
+    if x == y:
+        return
+    assert math.isclose(float(x), float(y), abs_tol=2e-10, rel_tol=2e-12), (x, y)
+
+
+def rows(name):
+    with (ROOT / (name + ".csv")).open(newline="") as source:
+        header = next(csv.reader(source))
+        assert len(set(header)) == len(header)
+        for fields in csv.reader(source):
+            yield dict(zip(header, fields, strict=True))
+
+
+def keyed(name, *keys):
+    result = {}
+    for r in rows(name):
+        key = tuple(r[k] for k in keys) if len(keys) > 1 else r[keys[0]]
+        assert key not in result, (name, key)
+        result[key] = r
+    return result
+
+
+def read(name):
+    return json.loads((ROOT / (name + ".json")).read_text())
+
+
+@lru_cache(None)
+def sha(path):
+    with path.open("rb") as src:
+        return hashlib.file_digest(src, "sha256").hexdigest()
+
+
+def from_git(revision, name):
+    assert re.fullmatch("[0-9a-f]{40}", revision)
+    with subprocess.Popen(["git", "show", f"{revision}:research/c09/{name}"],
+                          cwd=REPO, stdout=subprocess.PIPE) as process:
+        result = hashlib.file_digest(process.stdout, "sha256").hexdigest()
+        assert process.wait() == 0
+    return result
+
+
+def check_map(proof, revision=None):
+    for name, expected in proof.items():
+        path = ROOT / name
+        assert path.resolve().is_relative_to(ROOT) and not path.is_symlink()
+        assert sha(path) == expected, name
+        if revision:
+            assert from_git(revision, name) == expected, (revision, name)
+
+
+def check_seals(history):
+    for path, expected in BRIEFS.items():
+        assert sha(REPO / "astra_tasks" / path) == expected
+    previous, prior_commit = None, None
+    for name in ("analysis_start", "analysis_start_v2", "primary_receipt", "grid_receipt",
+                 "discovery_receipt", "shortlist_receipt"):
+        receipt = read(name)
+        now = datetime.fromisoformat(receipt["utc"])
+        assert previous is None or now >= previous
+        assert datetime.fromisoformat(receipt["committed_utc"]) <= now
+        commit = receipt["commit"]
+        if history and prior_commit:
+            subprocess.run(["git", "merge-base", "--is-ancestor", prior_commit, commit], cwd=REPO, check=True)
+        check_map(receipt["sha256"], commit if history else None)
+        previous, prior_commit = now, commit
+    grid = read("grid")
+    check_map(grid["sha256"])
+    check_map(read("manifest_b")["protocol_sha256"])
+    check_map(read("corrections_b")["kernel"])
+    proof = read("opening")
+    assert proof["commit"] == prior_commit and proof["shortlist_recorded"] == receipt["utc"]
+    assert proof["discovery_receipt"] == sha(ROOT / "discovery_receipt.json")
+    assert proof["shortlist_sha256"] == sha(ROOT / "shortlist.csv") == (ROOT / "shortlist.sha256").read_text().split()[0]
+    check_map(proof["code"], proof["runner"] if history else None)
+    started = datetime.fromisoformat(proof["utc"])
+    assert previous < started
+    closed = read("opening_receipt")
+    assert closed["opened_sha256"] == sha(ROOT / "opening.json")
+    for item in ("A3", "A4", "B_questions", "B_projections"):
+        phase = closed["phases"][item]
+        start, finish = map(datetime.fromisoformat, (phase["start"], phase["end"]))
+        assert started <= start <= finish
+        started = finish
+        check_map(phase["sha256"])
+    assert started <= datetime.fromisoformat(closed["closed"])
+    if history:
+        for a, b in ((prior_commit, proof["runner"]), (proof["runner"], "HEAD")):
+            subprocess.run(["git", "merge-base", "--is-ancestor", a, b], cwd=REPO, check=True)
+    print("Verified both task hashes, six seals, the opening code and the four closed phases.")
+
+
+def allocation():
+    g = read("grid")
+    assert g["cells"] == ROWS and len(g["batches"]) == 16
+    info = read("manifest_b")["economies"]
+    for name, r in info.items():
+        b = hashlib.sha256(("C09|" + name).encode("ascii")).digest()[0]
+        assert r == {"first_byte": b, "sample": "HOLDOUT" if b % 2 else "DISCOVERY"}
+        assert (name in g["discovery"]) == (b % 2 == 0)
+        assert (name in g["reserved"]) == (b % 2 == 1)
+    for name in ("signals", "common_signals", "targets"):
+        for row in rows(name):
+            assert row["economy"] in g["discovery"]
+            assert row.get("instrument") not in {"AUDUSD", "USDJPY", "EURUSD"}
+    pools = {"even": set(g["discovery"]) - {"USA", "WLD"}, "odd": set(g["reserved"]) - {"EMU"}}
+    assert (len(pools["even"]), len(pools["odd"])) == (13, 16)
+    candidates = list(rows("shortlist"))
+    assert len(candidates) == len({r["cell"] for r in candidates}) == 20
+    assert [q["id"] for q in candidates] == [f"Q{i:02}" for i in range(1, 21)]
+    countries = defaultdict(set)
+    for row in rows("transfer_markets"):
+        if row["sample"] in pools:
+            countries[row["id"], row["sample"]].add(row["economy"])
+    for q in candidates:
+        for sample, markets in pools.items():
+            assert countries[q["id"], sample] == markets
+    for role in ("odd", "early", "AUD", "JPY"):
+        panels = [r for r in rows("holdout_surface") if r["role"] == role]
+        assert sum(int(r["questions"]) for r in panels) == ROWS - len(candidates)
+        for r in panels:
+            flow = [int(r[k]) for k in ("questions", "counterpart", "covered", "episodes_observed",
+                    "episodes_10_multi_5_blocks_5", "rankable_positive_with_support", "also_positive")]
+            assert flow == sorted(flow, reverse=True)
+            if flow[-2]:
+                equal(flow[-1] / flow[-2], r["same_sign_share"])
+    print("Allocation, market coverage and unshortlisted denominators agree.")
+
+
+def plus_one(null, hurdle):
+    return (1 + sum(float(x) + 1e-12 >= float(hurdle) for x in null)) / 1001
+
+
+def original_three():
+    results = keyed("results", "lead")
+    assert set(results) == {"L1", "L2", "L3"}
+    shifted = list(rows("null_top3"))
+    assert [int(r["draw"]) for r in shifted] == list(range(1, 1001))
+    selected = read("selection")
+    equal(plus_one([r["sum3"] for r in shifted], selected["sum3"]), selected["joint_p"])
+    assigned = [r for t in ("untouched", "crosscountry") for r in rows(t) if r["label_test"] == "True"]
+    assert sorted(r["lead"] for r in assigned) == sorted(results)
+    for k, r in results.items():
+        group = [e for e in rows("episodes") if e["lead"] == k]
+        n = len(group)
+        fired = [e for e in group if e["hit"] == "1"]
+        releases = {e["release"] for e in fired}
+        assert all(30 <= int(e["days"]) <= 270 for e in fired)
+        assert len(releases) == len(fired) == int(r["n_distinct_releases"]) == int(r["hits"])
+        assert n == int(r["n_episodes"]) and sum(int(e["events"]) for e in group) == int(r["n_events"])
+        equal(len(fired)/n, r["hit_rate"])
+        equal(sum(float(e["matched"]) for e in group)/n, r["matched"])
+        rank = "score_" + k[-1]
+        p = plus_one((d[rank] for d in shifted), selected[k]["score"])
+        equal(p, r["selection_rank_p"])
+        sample = next(t for t in assigned if t["lead"] == k)
+        assert sample["sample"] == r["transfer_sample"] == ("early" if k == "L2" else "pooled")
+        for v in ("n_episodes", "n_events", "hits", "matched", "hit_rate", "lift_pp", "n_time_blocks"):
+            equal(r["transfer_" + v], sample[v])
+        assert p >= .05 and float(r["rw_p"]) < .1 and float(sample["lift_pp"]) <= 0
+        assert r["legacy_label"] == "NO EDGE" and r["retrospective_grade"] == "C"
+        assert 2 * int(r["agree"]) > int(r["neighbours"]) >= 5
+        for period in ERAS:
+            start = "b_" + period + "_"
+            assert int(r[start + "n_episodes"]) >= 2 and int(r[start + "multiyear"]) >= 1
+            assert float(r[start + "lift_pp"]) > 1e-10
+    forwards = keyed("forward", "lead", "leg", "sessions")
+    assert len(forwards) == 15
+    for row in forwards.values():
+        assert int(row["n_alarms"]) == int(row["n_alarm_hits"]) + int(row["n_false_alarms"])
+        assert int(row["n_matched"]) + int(row["n_unmatched"]) == int(row["n_eligible"])
+        equal(float(row["matched_median"]) - float(row["control_median"]), row["median_delta"])
+        equal(100 * (float(row["matched_directional_share"]) - float(row["control_directional_share"])),
+              row["directional_delta_pp"])
+    print("All three event-grade records and 15 forward rows reconcile.")
+
+
+def assess():
+    roster = keyed("shortlist", "id")
+    hold = keyed("holdout", "id")
+    table = keyed("odds_map", "id")
+    now = keyed("odds_now", "id")
+    splits = keyed("odds_splits", "id", "sample")
+    scores = keyed("odds_comparisons", "id", "sample")
+    by_market = keyed("transfer_markets", "id", "sample", "economy")
+    assert set(hold) == set(roster) == set(table) == set(now)
+    assert list(table) == sorted(table, key=lambda i: (table[i]["grade"], int(roster[i]["discovery_rank"])))
+    review = keyed("redteam_b", "id")
+    for rank, k in enumerate(table, start=1):
+        row, sealed, result, flag = table[k], roster[k], hold[k], now[k]
+        assert int(row["rank"]) == int(flag["rank"]) == int(result["map_rank"]) == rank
+        assert row["condition"] == flag["condition"] == result["condition"]
+        assert row["cell"] == flag["cell"] == result["cell"] == sealed["cell"]
+        assert row["horizon_sessions"] == sealed["horizon"]
+        assert row["direction"] == ("up" if sealed["target_sign"] == "1" else "down")
+        for name in ("base", "matched", "hits", "n_episodes", "n_events", "hit_rate", "lift_pp",
+                     "placebo_p", "bh_q", "rw_p", "selection_p", "neighbours", "agree"):
+            equal(sealed[name], row[name])
+        for label in ERAS + REGIMES:
+            split = splits[k, label]
+            for field in ("hits", "n_episodes", "hit_rate", "matched", "lift_pp"):
+                equal(row[label + "_" + field], split[field])
+        for label in ("discovery", "even", "odd", "early"):
+            total = scores[k, label]
+            parts = [x for (q, s, _), x in by_market.items() if q == k and s == label]
+            for field in ("n_events", "n_base", "base_hits", "expected", "hits", "n_episodes", "multiyear"):
+                equal(sum(float(x[field]) for x in parts), total[field])
+            if label == "discovery":
+                continue
+            for field in ("hits", "n_episodes", "hit_rate", "matched", "lift_pp"):
+                equal(result[label + "_" + field], total[field])
+                equal(row[label + "_" + field], total[field])
+        odd = scores[k, "odd"]
+        assert odd["grade_sample"] == "True" and int(odd["n_episodes"]) >= 10
+        assert int(odd["multiyear"]) >= 5 and int(odd["n_time_blocks"]) >= 5
+        assert float(row["selection_p"]) >= .05 and float(row["lift_pp"]) >= 10
+        assert 2 * int(row["agree"]) > int(row["neighbours"]) >= 5
+        for era in ERAS:
+            period = splits[k, era]
+            assert float(period["lift_pp"]) > 1e-10
+            assert int(period["multiyear"]) >= 1 and int(period["n_episodes"]) >= 2
+        # All locked candidates meet the era and majority checks. None passed selection.
+        expected_grade = "B" if float(odd["lift_pp"]) > 1e-10 else "C"
+        assert expected_grade == row["grade"] == flag["grade"] == result["grade"]
+        assert (expected_grade == "B") == (row["holdout_pass"] == "True")
+        assert flag["partial_month"] == "True" and date.fromisoformat(flag["as_of"]) == CUT
+        assert int(flag["target_age_days"]) == (CUT - date.fromisoformat(flag["target_date"])).days
+        if flag["status"] in ("inactive", "unknown"):
+            assert not flag["analogue_n"] and not flag["analogue_lift_pp"]
+            assert flag["switched_on"] == ("" if flag["status"] == "unknown" else "False")
+        else:
+            assert flag["switched_on"] == "True" and int(flag["target_age_sessions"]) <= 1
+            if flag["status"] == "fresh":
+                equal(flag["analogue_lift_pp"], row["lift_pp"])
+            else:
+                for field in ("n", "hits", "share", "matched", "lift_pp"):
+                    equal(flag["analogue_" + field], review[k][flag["status"] + "_" + field])
+    pm = (ROOT / "leads_for_pm.md").read_text()
+    displayed = re.findall(r"\[(Q\d+)\]\(odds_map.md#q\d+\)", pm)
+    assert displayed == list(table)[:15]
+    print("Grade and rank, all era and regime comparisons, snapshot and top 15 agree.")
+
+def paths():
+    roster = keyed("shortlist", "id")
+    pooled = keyed("odds_comparisons", "id", "sample")
+    missed = keyed("failure_paths", "id", "sample", "economy", "decision")
+    baseline = keyed("failures", "id", "sample", "economy", "decision")
+    assert set(missed) == set(baseline)
+    stats, assigned, prior = defaultdict(list), set(), {}
+    seen = set()
+    for r in rows("odds_episodes"):
+        id_, sample, market = r["id"], r["sample"], r["economy"]
+        key = id_, sample, market
+        name = (*key, r["decision"])
+        q = roster[id_]
+        t, start, end = [date.fromisoformat(r[k]) for k in ("decision", "entry", "end")]
+        assert name not in seen and t < start < end <= CUT and (start - t).days <= 7
+        seen.add(name)
+        min_days, max_days = int(q["from_days"]), int(q["to_days"])
+        if key in prior:
+            assert (t - prior[key]).days > max(270, max_days - min_days)
+        prior[key] = t
+        assert r["cell"] == q["cell"] and r["horizon"] == q["horizon"]
+        sign = int(q["target_sign"]) * (-1 if sample == "JPY" else 1)
+        assert sign == int(r["sign"])
+        age = []
+        for i in (1, 2):
+            release = r[f"turn_{i}"]
+            assert bool(release) == (i == 1 or q["second"] != "")
+            if release:
+                unique = (*key, i, release)
+                assert unique not in assigned
+                assigned.add(unique)
+                age.append((t - date.fromisoformat(release)).days)
+        assert min(age) == int(r["age_days"]) and min_days <= min(age) and max(age) <= max_days
+        won = sign * float(r["change"]) > 0
+        assert won == (r["hit"] == "True")
+        assert won == (name not in missed) == (not r["reason"])
+        assert int(r["time_block"]) == (t - date(1900, 1, 1)).days // 270
+        if r["first_favourable"]:
+            when = date.fromisoformat(r["first_favourable"])
+            assert start < when <= end
+            assert min(age) + (when - t).days == int(r["release_to_first"])
+        if not won:
+            assert r["reason"] == baseline[name]["reason"]
+            assert r["end"] == missed[name]["end"] and r["entry"] == missed[name]["entry"]
+            equal(r["change"], missed[name]["raw_pct"])
+        stats[id_, sample].append(r)
+    for k, total in pooled.items():
+        records = stats[k]
+        assert len(records) == int(total["n_episodes"])
+        assert sum(r["hit"] == "True" for r in records) == int(total["hits"])
+        assert len(set(r["decision"] for r in records)) == int(total["n_dates"])
+        assert len(set(r["time_block"] for r in records)) == int(total["n_time_blocks"])
+        equal(math.fsum(float(r["matched"]) for r in records), total["expected"])
+    assert len(seen) == 8906 and len(missed) == 3920 and set(missed) <= seen
+    print(f"{len(seen):,} episode records and {len(missed):,} misses reconcile with no reused release per leg.")
+
+
+def body_hash(path):
+    h = hashlib.sha256()
+    lines = -1
+    with gzip.open(path, "rb") as stream:
+        while block := stream.read(1024 * 1024):
+            h.update(block)
+            lines += block.count(b"\n")
+    return h.hexdigest(), lines
+
+
+def archive(full):
+    index = list(rows("archive"))
+    assert index[0]["file"] == "sweep.csv.gz" and int(index[0]["rows"]) == ROWS
+    end = 0
+    for i, part in enumerate(index):
+        path = ROOT / part["file"]
+        assert sha(path) == part["sha256"] and path.stat().st_size == int(part["compressed_bytes"])
+        assert int(part["first_cell"]) == end
+        assert int(part["last_cell"]) == end + int(part["rows"]) - 1
+        if i:
+            end += int(part["rows"])
+        if full:
+            assert body_hash(path) == (part["csv_sha256"], int(part["rows"]))
+    assert end == ROWS
+    log = list(rows("sweep_log"))
+    reference = read("corrections_b")
+    total = 0
+    for batch, r in enumerate(log, 1):
+        assert batch == int(r["batch"]) and total == int(r["first_cell"])
+        total += int(r["cells"])
+        assert total == int(r["cumulative_cells"])
+        assert int(r["event"]) + int(r["forward"]) == int(r["cells"])
+    assert len(log) == 16 and total == ROWS
+    for k in ("cells", "nonempty", "measurable", "better", "rankable", "rankable_better",
+              "matched_05", "bh_10", "rw_10", "selection_05", "selection_and_rw", "all_three"):
+        assert sum(int(r[k]) for r in log) == reference[k], k
+    b = list(rows("null_top3_b"))
+    assert len(b) == 1001 and b[0]["kind"] == "observed"
+    equal(plus_one([r["sum3"] for r in b[1:]], b[0]["sum3"]), reference["selection"]["joint_p"])
+    equal(plus_one([r["rank_1"] for r in b[1:]], b[0]["rank_1"]), reference["minimum_selection"])
+    print("Archive index, compressed hashes, batch totals and joint p agree.")
+    if full:
+        print(f"Expanded and hashed all {ROWS:,} main rows and their aligned inference records.")
+
+
+def main():
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--git", action="store_true", help="Also compare sealed files with the named Git commits")
+    parser.add_argument("--full", action="store_true", help="Also decompress and hash every published discovery row")
+    args = parser.parse_args()
+    if not __debug__:
+        raise SystemExit("Run without Python optimization flags")
+    check_seals(args.git)
+    allocation()
+    original_three()
+    assess()
+    paths()
+    archive(args.full)
+    print("All public checks passed, without opening or computing any holdout outcomes.")
+
+
+if __name__ == "__main__":
+    main()
