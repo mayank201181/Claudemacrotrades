@@ -321,8 +321,9 @@ def h4_digest(now=None):
     return txt, _h4_state(txt, now or dt.datetime.now(dt.timezone.utc))
 
 
-def main():
-    today = sgt_today()
+def main(cutoff=None):
+    today = (cutoff.astimezone(dt.timezone.utc) + dt.timedelta(hours=8)).date() if cutoff else sgt_today()
+    cutoff = cutoff or dt.datetime.now(dt.timezone.utc)
     index, body = [], []
     sec1, sec2, sec3, sec4 = [], [], [], []
     countries(today, sec1, index)
@@ -416,7 +417,7 @@ def main():
     print("  ALERTS first = extremes and turns; 'touches' = markets each bears on; use under R93)")
     print("\n".join(alt) if alt else "unavailable this run")
     try:
-        cash = asia_cash(today)
+        cash = asia_cash(today, cutoff)
         if cash:
             print(cash)
     except Exception:

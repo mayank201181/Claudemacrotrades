@@ -28,15 +28,14 @@ def test_dated_comparisons_in_embedded_pack(monkeypatch):
         raise OSError("offline")
     monkeypatch.setattr(deskpack, "get", fetch)
     monkeypatch.setattr(deskpack, "sgt_today", lambda: today)
-    load = deskpack.asia_cash
-    monkeypatch.setattr(deskpack, "asia_cash", lambda t: load(t, stamp))
     monkeypatch.setattr("builtins.open", mock_open())
     spec = SimpleNamespace(loader=SimpleNamespace(exec_module=lambda mod:None))
     monkeypatch.setattr(bundle.importlib.util, "spec_from_file_location", lambda *a:spec)
     monkeypatch.setattr(bundle.importlib.util, "module_from_spec", lambda spec:deskpack)
-    body = bundle.deskpack()
+    body = bundle.deskpack(stamp)
     assert any(f"{len(lines)-1} summary lines, 0 dated lines past their publication lag" in line for line in body)
     for key in ("Demo calendar", "world export tonnes -20.0%", "US release checks", "TWSE "+d+" -1.000%"):
         hits = [line for line in body if key in line]
         assert len(hits)==1 and d in hits[0] and len(hits[0]) < 360
+    assert not any("TWSE "+d in line for line in bundle.deskpack(stamp-dt.timedelta(seconds=1)))
     assert deskpack.alt_data(today+dt.timedelta(days=13))[1] == 3

@@ -373,14 +373,19 @@ def h4_digest(today=None, now=None):
     return [head, txt]
 
 
-def deskpack():
+def _deskpack_module():
     path = os.path.join(HERE, "..", "deskpack", "deskpack.py")
     spec = importlib.util.spec_from_file_location("deskpack", path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
+    return mod
+
+
+def deskpack(now=None):
+    mod = _deskpack_module()
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf):
-        mod.main()
+        mod.main() if now is None else mod.main(now)
     lines, skip = [], False
     for ln in buf.getvalue().splitlines():
         # The desk pack's own "2 VOL" section dates rows by the file's as_of only; section 2c above carries the same
@@ -447,7 +452,7 @@ def build(root, now):
         lines, st = run_section(fn, today)
         status[fn.__name__] = st
         out += lines + [""]
-    lines, st = run_section(deskpack)
+    lines, st = run_section(deskpack, now)
     status["deskpack"] = st
     out += lines + [""]
     out += ["## 3 CLAUDE SCANS INLINE"]
