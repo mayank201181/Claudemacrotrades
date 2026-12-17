@@ -44,7 +44,7 @@
   try { openBlocks = new Set(JSON.parse(localStorage.getItem('md.cty.open') || '[]')); } catch (_) {}
   const LABEL = {
     overnight_fix: 'Overnight rate', overnight_treps: 'Overnight secured (TREPS)', overnight_less_policy: 'Overnight less policy rate',
-    fx_fix: 'Official FX fix', interbank_3m: 'Interbank 3m (monthly avg)',
+    fx_fix: 'Official FX fix', interbank_3m: 'Interbank 3m',
     fast_tracker: 'Weekly activity tracker', port_cargo_yoy: 'Port cargo volume, 4 wk y/y', nowcast: 'Official nowcast', nyfed_nowcast: 'NY Fed nowcast', jobless_claims: 'Initial jobless claims',
     fed_wei: 'Weekly economic index', advance_monthly_gdp: 'Advance monthly GDP', early_exports_10d: 'Exports, first 10 days',
     early_exports_20d: 'Exports, first 20 days', real_gdp_qoq: 'Real GDP q/q', real_gdp_yoy: 'Real GDP y/y', industrial_production: 'Industrial production',
@@ -88,6 +88,7 @@
   const hasTarget = (r) => Number.isInteger(r.weo_year) && r.weo_year >= 1900 && r.weo_year <= 9999;
   const weoTarget = (r) => hasTarget(r) ? 'WEO ' + r.weo_year : 'WEO target year unverified';
   const rowLabel = (r) => {
+    if (r.i === 'interbank_3m' && /^monthly\b/i.test(r.f)) return lbl(r.i) + ' (monthly avg)';
     if (weo(r)) return lbl(r.i.replace(/_(this|next)_year$/, '')) + ' · ' + weoTarget(r);
     if (r.i === 'main_commodity_export' && r.c !== 'India') return 'Commodity in top five exports';
     return r.i === 'core_cpi_mom' ? (/^quarter/i.test(r.f) ? 'Core CPI q/q' : 'Core CPI m/m') : lbl(r.i);
@@ -116,6 +117,9 @@
       .cty-row .d { font-size: 12px; color: var(--muted); }
       .cty-row .chg { font-family: var(--mono); font-size: 12px; white-space: nowrap; }
       .cty-row .chg small, .cty-row .chg.no-base { display: block; color: var(--muted); font-family: var(--sans); font-size: 11px; white-space: normal; }
+      .cty-context { grid-column: 1 / -1; min-width: 0; overflow-wrap: anywhere; font-size: 12px;
+        padding: 5px 8px; border-left: 2px solid var(--accent); background: var(--panel-2); line-height: 1.5; }
+      .cty-context a { color: var(--accent); }
       .cty-row.kept .v { color: var(--muted); }
       .lagtag { display: block; font-size: 10.5px; color: var(--warn); }
       .cty-row.stale .d { color: var(--warn); }
@@ -263,7 +267,7 @@
   const auctionZone = {
     'United States': 'America/New_York', Canada: 'America/Toronto', Germany: 'Europe/Berlin',
     Spain: 'Europe/Madrid', France: 'Europe/Paris', Japan: 'Asia/Tokyo',
-    Taiwan: 'Asia/Taipei', 'New Zealand': 'Pacific/Auckland',
+    Taiwan: 'Asia/Taipei', 'New Zealand': 'Pacific/Auckland', 'United Kingdom': 'Europe/London',
   };
   const auctionDay = (country) => new Intl.DateTimeFormat('sv-SE', {
     timeZone: auctionZone[country] || 'UTC', year: 'numeric', month: '2-digit', day: '2-digit',
@@ -276,6 +280,46 @@
     if (/\breporting geography EA\b/i.test(r.note)) return 'EA · changing membership';
     if (/\bEA21 fixed composition\b/i.test(r.note)) return 'EA21 · fixed membership';
     return '';
+  }
+
+  const evidence = (url, label, esc) => /^https:\/\/[^/\s]+\//.test(url || '')
+    ? `<a href="${esc(url)}" rel="noopener" target="_blank">${esc(label)}</a>` : esc(label);
+  function contextHtml(r, esc) {
+    if (r.c === 'India') return '';
+    const lines = [];
+    const precise = x => Number.isFinite(x)
+      ? x.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:4}) : '—';
+    const signed = x => (x > 0 ? '+' : '') + precise(x);
+    if (r.rate_context) {
+      const {basis, bp, date, meeting} = r.rate_context;
+      lines.push(esc(`${basis}${meeting ? ' · ' + meeting : ''} · ${Number.isFinite(bp) && date < r.d
+        ? signed(bp) + ' bp vs ' + date : 'comparable prior unavailable'}`));
+    }
+    if (r.fiscal_pair) {
+      const {year, basis, pp, following, missing} = r.fiscal_pair;
+      lines.push(missing ? 'No matching current / next-year WEO pair' : esc(
+        `${basis} ${year} → ${year + 1}: ${precise(r.v)} → ${precise(following)}% GDP · ${signed(pp)} pp · issued ${r.d}`));
+    }
+    if (r.profile) {
+      const p = r.profile;
+      const units = r.i === 'government_debt_average_maturity' ? 'years' : 'pp';
+      const timing = p.archive && r.i === 'nonresident_government_debt_share' ? ' · 2025 heading, Q4 2024 or latest available' : '';
+      const peers = precise(p.peer);
+      lines.push(p.missing ? 'Matched IMF editions unavailable' :
+        evidence(p.link, `IMF ${p.table} · ${p.issue.slice(0, 7)}${p.archive ? ' print' : ' edition'}`, esc) +
+        esc(` · ${precise(p.current)} vs ${precise(p.prior)} on ${p.previous} (${signed(p.current - p.prior)} ${units})` +
+          ` · same-table peer median ${peers}, n=${p.n} · ${r.u}${timing}`));
+    }
+    if (r.survey) {
+      const s = r.survey;
+      const late = s.due && s.due < auctionDay('United Kingdom');
+      const file = s.transport ? s.transport.slice(0, 16).replace('T', ' ') + ' UTC' : 'unverified';
+      lines.push(`BoE · ${evidence(s.link, s.quarter || 'quarter unverified', esc)} · verified publication ${esc(s.published || '—')}` +
+        ` · expected ${esc(s.due || '—')} · last workbook received ${esc(file)}` +
+        (late ? '<span class="lagtag">Next publication overdue</span>' : '') +
+        (s.concept_warning ? '<span class="lagtag">Survey concept changed or unverified · new reading withheld</span>' : ''));
+    }
+    return lines.length ? `<div class="cty-context">${lines.join('<br>')}</div>` : '';
   }
 
   function rowHtml(r, esc, withCountry) {
@@ -314,7 +358,7 @@
       <div class="v">${esc(fmt(r.v))}<span class="u">${esc(r.u)}</span></div>
       <div class="d">${esc(ddate(r.d))}</div>
       <div class="chg ${noBase ? 'no-base' : r.chg != null ? 'three' : ''} ${r.dir === 'up' ? 'pos' : r.dir === 'down' ? 'neg' : ''}">${noBase ? 'No 3m change' : esc(chg)}${previous ? `<small>vs ${esc(ddate(r.prev.date))}</small>` : ''}</div>
-      <div class="pc">${pc}</div></div>`;
+      <div class="pc">${pc}</div>${contextHtml(r, esc)}</div>`;
   }
   // Top read: one line per area with where it sits in its own history, then what was released in the last 7 days.
   const word = (p) => (p == null ? '' : p >= 90 ? 'very high' : p >= 70 ? 'high' : p > 30 ? 'middle' : p > 10 ? 'low' : 'very low');
@@ -335,8 +379,16 @@
     const soon = cal.filter((e) => e.k === 'data' && daysTo(e.d) <= 14).slice(0, 6);
     const ahead = (cb ? `<div class="gl-new"><b>Next policy decision:</b> ${esc(dayName(cb.d))}${cb.t ? ` ${esc(cb.t)} SGT${cb.standard ? ' (usual time)' : ''}` : ''} (in ${daysTo(cb.d)} days)</div>` : '')
       + (soon.length ? `<div class="gl-new"><b>Due in the next 14 days:</b> ${soon.map((e) => `${esc(dayName(e.d))} ${esc(shortEv(e))}`).join(' · ')}</div>` : '');
-    if (!items && !fresh.length && !ahead) return '';
-    return `<div class="card cty-glance">${items}${ahead}
+    const fiscal = c !== 'India' && rows.some(r => r.fiscal_pair || r.profile);
+    const missing = fiscal ? [
+      ['imf_budget_balance_this_year', 'WEO balance'], ['imf_government_debt_this_year', 'WEO debt'],
+      ['government_debt_average_maturity', 'maturity'], ['gross_financing_need_gdp', 'financing need'],
+      ['nonresident_government_debt_share', 'nonresident share']
+    ].filter(([id]) => !rows.some(r => r.i === id && (r.fiscal_pair || r.profile) && !(r.fiscal_pair || r.profile).missing))
+      .map(([, label]) => label) : [];
+    const coverage = missing.length ? `<div class="gl-new">IMF comparisons unavailable · ${missing.join(' · ')}</div>` : '';
+    if (!items && !fresh.length && !ahead && !coverage) return '';
+    return `<div class="card cty-glance">${items}${ahead}${coverage}
       ${fresh.length ? `<div class="gl-new"><b>Past 7 days · periods matched to scheduled releases:</b> ${fresh.map((r) => `${esc(dayName(r.scheduled))} ${esc(rowLabel(r))} ${esc(fmt(r.v))}`).join(' · ')}</div>` : ''}</div>`;
   }
   const shortUnit = (r) => {
@@ -556,7 +608,8 @@
         if (x.open) openBlocks.add(x.dataset.b); else openBlocks.delete(x.dataset.b);
         try { localStorage.setItem('md.cty.open', JSON.stringify([...openBlocks])); } catch (_) {}
       }));
-      el.querySelectorAll('.cty-row').forEach((row) => (row.onclick = () => {
+      el.querySelectorAll('.cty-row').forEach((row) => (row.onclick = (event) => {
+        if (event?.target?.closest?.('a')) return;
         const nx = row.nextElementSibling;
         if (nx && nx.classList.contains('cty-more')) { nx.remove(); return; }
         const [c, i] = row.dataset.k.split('|');

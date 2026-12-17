@@ -207,6 +207,9 @@ def parse(body,row):
             if val is None: continue
             date=r[p.get('date','TIME_PERIOD')]
             if p.get('period_end'): date=month_end(date)
+            if '_oecd' in row:
+                columns = ('FREQ','MEASURE','UNIT_MEASURE','UNIT_MULT','METHODOLOGY','OBS_STATUS')
+                row['_oecd'].setdefault(date, set()).add((val, *(r.get(k) for k in columns)))
             out[date]=val
         series=sorted(out.items())
         if row['indicator']=='last_rate_change':

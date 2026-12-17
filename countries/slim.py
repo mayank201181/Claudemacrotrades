@@ -6,6 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 import derive
+import comparisons
 snap = json.loads(Path(sys.argv[1]).read_text())
 _all = list(csv.DictReader((ROOT / 'source_map.csv').open(encoding='utf-8')))
 pub_ag = {(r['country'], r['splice_into']): r['agency'] for r in _all if r.get('splice_into') and r['status'] == 'PASS'}
@@ -143,6 +144,7 @@ for code, s in sorted(snap['series'].items()):
         # The map's fallback column is a readable page on some rows and plain text on others: only a URL makes a link.
         'src': s.get('source_url', '') if s.get('splice_date') or not (m.get('fallback') or '').startswith('http') else m['fallback'],
         'sj': s.get('splice_date'),
+        **({'survey': s['survey']} if s.get('survey') and s['country'] == 'United Kingdom' else {}),
         **({'prev': s['previous_observation']} if s.get('previous_observation')
            and chg is None and not s.get('percentile') and s['country'] != 'India' else {}),
         'note': note,
@@ -350,6 +352,7 @@ for row in rows:
                        ag='Policy calendar', note='Scheduled decision. Confirm time with the publisher.')
         else:
             row.update(v=None, d=None, age=None, st='unavailable', note='Next decision not confirmed.')
+comparisons.attach(rows, snap, meta)
 out = {'as_of': snap.get('as_of'), 'cal': cal, 'fetch_utc': snap.get('fetch_utc'), 'rows': rows,
        'ok': sum(r['st'] == 'ok' for r in rows), 'total': len(rows)}
 out['sessions'] = sessions

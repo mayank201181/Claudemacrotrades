@@ -33,6 +33,7 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / 'mod'))
 sys.path.insert(0, str(ROOT))
 import derive
+import comparisons
 # FRED times out when sixteen of its CSVs are asked for at once (28 Nov 2026, 39 rows lost): at most two at a time.
 from threading import BoundedSemaphore
 HOST_LIMIT = {host: BoundedSemaphore(limit) for host, limit in {
@@ -378,8 +379,16 @@ def refresh(rows,previous,cutoff,workers,raw,requested_on):
         try:
             if k in errors or meta.get('error'):raise ValueError(errors.get(k) or meta['error'])
             parsed_row = {**r, 'indicator': r.get('parser_indicator') or r['indicator']}
+            if (r['country'] != 'India' and r['indicator'] == 'interbank_3m'
+                    and urlsplit(r['url']).netloc == 'sdmx.oecd.org'):
+                # Ephemeral comparison metadata. Do not alter the existing level or history fields.
+                parsed_row['_oecd'] = r['_oecd'] = {}
             if r['module'] == 'official_rates':
                 parsed_row['_fetched_utc'] = meta['fetch_utc']
+            if r['module'] == 'detail_boe_survey':
+                local = datetime.fromisoformat(meta['fetch_utc']).astimezone(ZoneInfo('Europe/London'))
+                if not modules[r['module']].released(r['_survey'], cutoff, local):
+                    raise ValueError('Survey publication not yet due')
             data=modules[r['module']].parse(body, parsed_row)
             previous_hash = None
             if spec(r) in prior_year and data:
@@ -424,6 +433,20 @@ def refresh(rows,previous,cutoff,workers,raw,requested_on):
         preserve_edition = r['module'] == 'fd_fm_pdf' and r['country'] != 'India'
         if out['state'] == 'retained' and last.get('source_url') and (last.get('source_agency') or preserve_edition):
             out['source_url'] = last['source_url']
+        if r['module'] == 'detail_boe_survey':
+            # The archive and release page can answer while the file itself fails.
+            # A delivered but incompatible workbook is a transport success only.
+            previous_check = last.get('survey', {})
+            transport = previous_check.get('transport', last.get('last_success_utc'))
+            if k in finals and meta['http'] == 200 and modules[r['module']].workbook(body):
+                transport = meta['fetch_utc']
+            receipt = r['_survey'] if out['state'] == 'ok' else previous_check
+            warning = out.get('error') == modules[r['module']].CONCEPT
+            if out['state'] != 'ok':
+                warning = warning or previous_check.get('concept_warning', False)
+            out['survey'] = dict(receipt, transport=transport, concept_warning=warning)
+            if out['survey'].get('link'):
+                out['source_url'] = out['survey']['link']
         output[code]=out
     splice(rows,output,pts,cutoff)
     # The separately managed India publisher path retains its existing order.
@@ -523,6 +546,7 @@ def refresh(rows,previous,cutoff,workers,raw,requested_on):
                        observation_age_days=(date.fromisoformat(cutoff)-date.fromisoformat(out['observation_date'])).days,
                        last_attempt_utc=requested_on,http=None,source_url='',meta=dict(block=block,agency='Desk calculation',notes=note))
             output[code]=out
+    comparisons.capture(output, HIST, row_by_key, prior)
     if raw:
         atomic_write(raw/'requests.json',[{'method':k[0],'request_url':k[1],'headers':json.loads(k[2]),'payload':json.loads(k[3]),**m} for k,(_,m) in known.items()])
     return dict(as_of=cutoff,fetch_utc=requested_on,requests=len(known),series=output),len(known)+sum(len(m.get('previous_attempts',[])) for _,m in known.values())
