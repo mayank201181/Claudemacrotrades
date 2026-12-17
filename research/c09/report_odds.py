@@ -144,7 +144,7 @@ def front(data):
     assert len(top) == 15 and {r["grade"] for r in top} == {"B"}
     cautions = {
         "Q02": "Direct AUD and yen lost lift. [Only 6/10 recent turns](replication.md#when-the-claims-turns-disappear) survive in the decision vintage.",
-        "Q03": "[10/23 hours turns](replication.md#what-was-visible-in-the-survey-and-labour-data) were absent on the scheduled date. Misses rose a median 9.57%.",
+        "Q03": "[10/23 hours turns](replication.md#what-was-visible-in-the-survey-and-labour-data) were absent on schedule. They account for [21.5 pp](lift_breakdown.svg) of lift. Misses rose a median 9.57%.",
         "Q07": "Only ten held dates. [Both ISM legs](replication.md#how-much-of-the-ism-history-can-be-checked) have dated calendar support for 6/24 US cases.",
         "Q08": "The confidence history is revised and lagged.",
         "Q09": "Lift falls from 32.2 pp to 11.1 at 63 sessions and 4.0 at 126.",
@@ -441,6 +441,16 @@ def release_table(data):
 
 def drawdown(data):
     rows = data["transitions"]
+    totals = data["breakdown"].xs("all", level="pool")
+    different_state = totals.neither_pp + totals.turn_only_pp
+    assert set(different_state[different_state > totals.total_pp/2].index) == {
+        "Q01", "Q02", "Q05", "Q09", "Q10", "Q11", "Q18"}
+    assert round(totals.loc["Q03", "assigned_absent_pp"], 1) == 21.5
+    assert round(different_state["Q09"], 1) == 21.2
+    assert round(totals.loc["Q09", "no_turn_pp"], 1) == 5.3
+    assert round(totals.loc["Q09", "continuing_pp"] + totals.loc["Q09", "cooldown_pp"], 1) == 5.7
+    tight = data["breakdown"].loc["Q09", "same_transition"]
+    assert round(tight.no_turn_pp, 1) == 10 and round(tight.continuing_pp, 1) == 10.3
     entries = rows.xs(0, level="prior_state")
     assert tuple(entries[["cases", "free", "variable", "both_outside_cases"]].sum()) == (178, 68, 36, 7)
     q = rows.loc["Q09"]
@@ -472,6 +482,14 @@ def drawdown(data):
         "as the denominator. The 12 existing drawdowns were fresh signals because the permits condition "
         "became eligible.",
         table(["Match", "Baseline", "Total pp", "10 entries", "12 existing drawdowns"], breakdown),
+        "**How much came from comparing different conditions?** Of Q09’s original +32.2 pp, "
+        "21.2 came from comparison dates outside a 10% drawdown. Another 5.3 came from drawdowns "
+        "without the permits upturn and 5.7 from dates when the signal was already on. "
+        "After matching both drawdown states, the +20.3 pp split between 10.0 against no upturn "
+        "and 10.3 against continuing months. These contributions keep the full denominator. "
+        "For seven of the 15 questions with a state filter, more than half the original lift came "
+        "from dates outside that state. [All 20 questions](lift_breakdown.svg) · "
+        "[Calculation](replication.md#what-was-different-on-the-comparison-dates)",
         "The ten entries have just two outside dates after matching the switch. The August 1981 and "
         "August 1990 declines share August 1973 as their sole alternative. All three use assumed "
         "publication dates. November 2000 and its November 1973 comparison both missed. Seven entries, "
@@ -709,6 +727,7 @@ def data_for_report():
     return dict(rows=rows, by_id=by_id, spot=spot, now=load("odds_now"),
                 pairs=load("question_overlap").set_index(["first", "second"]),
                 transitions=load("transition_support").set_index(["id", "prior_state"]),
+                breakdown=load("lift_breakdown").set_index(["id", "pool"]),
                 calendar=load("month_end").set_index("id"),
                 transfer_dates=load("transfer_dates"), matching=load("matching").set_index("id"),
                 support=load("neighbour_support").set_index("id"), members=load("neighbour_cells"),

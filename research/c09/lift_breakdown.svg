@@ -1,0 +1,323 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1012" viewBox="0 0 1200 1012" role="img" aria-labelledby="title desc">
+<title id="title">Two decompositions of US lift</title>
+<desc id="desc">The bars group the matched dates by state and turn. The five right columns attribute the same lift to the evidence for the initial turn. Both use the original matched observations and weights.</desc>
+<rect width="1200" height="1012" fill="#fff"/>
+<g font-family="Arial, Liberation Sans, sans-serif">
+<text x="25" y="33" fill="#006c68" font-size="15" font-weight="700" text-anchor="start">C09    /    US FRESH EPISODES</text>
+<text x="1175" y="33" fill="#4c6675" font-size="15" font-weight="700" text-anchor="end">PERCENTAGE POINTS    •    THROUGH 16 DEC 2026</text>
+<text x="25" y="75" fill="#132f42" font-size="34" font-weight="700" text-anchor="start">Where did the lift come from?</text>
+<text x="25" y="107" fill="#4c6675" font-size="20" font-weight="400" text-anchor="start">In Q09, 21.2 of the 32.2 points came from comparison dates when SPX was outside a 10% drawdown.</text>
+<text x="25" y="140" fill="#132f42" font-size="17" font-weight="700" text-anchor="start">Each side adds to the same US total, before rounding. Both use the original months, phases and weights.</text>
+<rect x="18.000" y="158" width="1164.000" height="65" fill="#edf3f6"/>
+<text x="25" y="184" fill="#132f42" font-size="14" font-weight="700" text-anchor="start">US CONDITION</text>
+<text x="354" y="184" fill="#132f42" font-size="14" font-weight="700" text-anchor="start">WHAT WAS TRUE ON THE COMPARISON DATE?</text>
+<text x="820" y="184" fill="#132f42" font-size="14" font-weight="700" text-anchor="start">WHAT SUPPORTS THE TURN AT THE ONSET?</text>
+<text x="25" y="211" fill="#4c6675" font-size="15" font-weight="700" text-anchor="start">ID</text>
+<text x="79" y="211" fill="#4c6675" font-size="15" font-weight="700" text-anchor="start">Input</text>
+<text x="334" y="211" fill="#132f42" font-size="15" font-weight="700" text-anchor="end">Total</text>
+<text x="354.0" y="211" fill="#4c6675" font-size="14" font-weight="400" text-anchor="middle">0</text>
+<text x="443.0" y="211" fill="#4c6675" font-size="14" font-weight="400" text-anchor="middle">20</text>
+<text x="532.0" y="211" fill="#4c6675" font-size="14" font-weight="400" text-anchor="middle">40</text>
+<text x="576.5" y="211" fill="#4c6675" font-size="14" font-weight="400" text-anchor="middle">50</text>
+<text x="657" y="211" fill="#324b76" font-size="14" font-weight="700" text-anchor="end">State off</text>
+<text x="723" y="211" fill="#006c68" font-size="14" font-weight="700" text-anchor="end">No turn</text>
+<text x="787" y="211" fill="#97531d" font-size="14" font-weight="700" text-anchor="end">Repeat</text>
+<text x="870" y="211" fill="#132f42" font-size="14" font-weight="700" text-anchor="end">Archive</text>
+<text x="952" y="211" fill="#132f42" font-size="14" font-weight="700" text-anchor="end">Calendar</text>
+<text x="1024" y="211" fill="#132f42" font-size="14" font-weight="700" text-anchor="end">Market</text>
+<text x="1110" y="211" fill="#132f42" font-size="14" font-weight="700" text-anchor="end">Unverified</text>
+<text x="1173" y="211" fill="#a3451a" font-size="14" font-weight="700" text-anchor="end">Absent</text>
+<text x="25" y="245" fill="#132f42" font-size="16" font-weight="700" text-anchor="start">Q02</text>
+<text x="79" y="245" fill="#132f42" font-size="16" font-weight="400" text-anchor="start">Initial claims growth</text>
+<text x="334" y="245" fill="#132f42" font-size="16" font-weight="700" text-anchor="end">30.9</text>
+<rect x="354.000" y="233" width="81.672" height="14" fill="#324b76"/>
+<text x="657" y="245" fill="#324b76" font-size="16" font-weight="700" text-anchor="end">18.4</text>
+<rect x="435.672" y="233" width="23.815" height="14" fill="#006c68"/>
+<text x="723" y="245" fill="#006c68" font-size="16" font-weight="700" text-anchor="end">5.4</text>
+<rect x="459.487" y="233" width="31.882" height="14" fill="#97531d"/>
+<text x="787" y="245" fill="#97531d" font-size="16" font-weight="700" text-anchor="end">7.2</text>
+<text x="870" y="245" fill="#132f42" font-size="16" font-weight="400" text-anchor="end">11.2</text>
+<text x="952" y="245" fill="#4c6675" font-size="16" font-weight="400" text-anchor="end">·</text>
+<text x="1024" y="245" fill="#4c6675" font-size="16" font-weight="400" text-anchor="end">·</text>
+<text x="1110" y="245" fill="#132f42" font-size="16" font-weight="400" text-anchor="end">19.7</text>
+<text x="1173" y="245" fill="#4c6675" font-size="16" font-weight="700" text-anchor="end">·</text>
+<rect x="18.000" y="256" width="1164.000" height="32" fill="#f4f7fa"/>
+<text x="25" y="277" fill="#132f42" font-size="16" font-weight="700" text-anchor="start">Q03</text>
+<text x="79" y="277" fill="#132f42" font-size="16" font-weight="400" text-anchor="start">Factory hours change</text>
+<text x="334" y="277" fill="#132f42" font-size="16" font-weight="700" text-anchor="end">35.4</text>
+<text x="657" y="277" fill="#4c6675" font-size="16" font-weight="700" text-anchor="end">·</text>
+<rect x="354.000" y="265" width="79.064" height="14" fill="#006c68"/>
+<text x="723" y="277" fill="#006c68" font-size="16" font-weight="700" text-anchor="end">17.8</text>
+<rect x="433.064" y="265" width="78.677" height="14" fill="#97531d"/>
+<text x="787" y="277" fill="#97531d" font-size="16" font-weight="700" text-anchor="end">17.7</text>
+<text x="870" y="277" fill="#132f42" font-size="16" font-weight="400" text-anchor="end">13.9</text>
+<text x="952" y="277" fill="#4c6675" font-size="16" font-weight="400" text-anchor="end">·</text>
+<text x="1024" y="277" fill="#4c6675" font-size="16" font-weight="400" text-anchor="end">·</text>
+<text x="1110" y="277" fill="#4c6675" font-size="16" font-weight="400" text-anchor="end">·</text>
+<text x="1173" y="277" fill="#a3451a" font-size="16" font-weight="700" text-anchor="end">21.5</text>
+<text x="25" y="309" fill="#132f42" font-size="16" font-weight="700" text-anchor="start">Q07</text>
+<text x="79" y="309" fill="#132f42" font-size="16" font-weight="400" text-anchor="start">ISM employment and orders</text>
+<text x="334" y="309" fill="#132f42" font-size="16" font-weight="700" text-anchor="end">33.5</text>
+<rect x="354.000" y="297" width="39.110" height="14" fill="#324b76"/>
+<text x="657" y="309" fill="#324b76" font-size="16" font-weight="700" text-anchor="end">8.8</text>
+<rect x="393.110" y="297" width="41.095" height="14" fill="#006c68"/>
+<text x="723" y="309" fill="#006c68" font-size="16" font-weight="700" text-anchor="end">9.2</text>
+<rect x="434.205" y="297" width="68.732" height="14" fill="#97531d"/>
+<text x="787" y="309" fill="#97531d" font-size="16" font-weight="700" text-anchor="end">15.4</text>
+<text x="870" y="309" fill="#132f42" font-size="16" font-weight="400" text-anchor="end">3.1</text>
+<text x="952" y="309" fill="#132f42" font-size="16" font-weight="400" text-anchor="end">−1.2</text>
+<text x="1024" y="309" fill="#4c6675" font-size="16" font-weight="400" text-anchor="end">·</text>
+<text x="1110" y="309" fill="#132f42" font-size="16" font-weight="400" text-anchor="end">31.6</text>
+<text x="1173" y="309" fill="#4c6675" font-size="16" font-weight="700" text-anchor="end">·</text>
+<rect x="18.000" y="320" width="1164.000" height="32" fill="#f4f7fa"/>
+<text x="25" y="341" fill="#132f42" font-size="16" font-weight="700" text-anchor="start">Q08</text>
+<text x="79" y="341" fill="#132f42" font-size="16" font-weight="400" text-anchor="start">Business confidence</text>
+<text x="334" y="341" fill="#132f42" font-size="16" font-weight="700" text-anchor="end">30.2</text>
+<rect x="354.000" y="329" width="36.425" height="14" fill="#324b76"/>
+<text x="657" y="341" fill="#324b76" font-size="16" font-weight="700" text-anchor="end">8.2</text>
+<rect x="390.425" y="329" width="52.010" height="14" fill="#006c68"/>
+<text x="723" y="341" fill="#006c68" font-size="16" font-weight="700" text-anchor="end">11.7</text>
+<rect x="442.435" y="329" width="45.741" height="14" fill="#97531d"/>
+<text x="787" y="341" fill="#97531d" font-size="16" font-weight="700" text-anchor="end">10.3</text>
+<text x="870" y="341" fill="#132f42" font-size="16" font-weight="400" text-anchor="end">7.2</text>
+<text x="952" y="341" fill="#4c6675" font-size="16" font-weight="400" text-anchor="end">·</text>
+<text x="1024" y="341" fill="#4c6675" font-size="16" font-weight="400" text-anchor="end">·</text>
+<text x="1110" y="341" fill="#132f42" font-size="16" font-weight="400" text-anchor="end">23.0</text>
+<text x="1173" y="341" fill="#4c6675" font-size="16" font-weight="700" text-anchor="end">·</text>
+<rect x="18.000" y="352" width="1164.000" height="32" fill="#fff1cf"/>
+<text x="25" y="373" fill="#132f42" font-size="16" font-weight="700" text-anchor="start">Q09</text>
+<text x="79" y="373" fill="#132f42" font-size="16" font-weight="400" text-anchor="start">Permits growth</text>
+<text x="334" y="373" fill="#132f42" font-size="16" font-weight="700" text-anchor="end">32.2</text>
+<rect x="354.000" y="361" width="94.249" height="14" fill="#324b76"/>
+<text x="657" y="373" fill="#324b76" font-size="16" font-weight="700" text-anchor="end">21.2</text>
+<rect x="448.249" y="361" width="23.579" height="14" fill="#006c68"/>
+<text x="723" y="373" fill="#006c68" font-size="16" font-weight="700" text-anchor="end">5.3</text>
+<rect x="471.828" y="361" width="25.407" height="14" fill="#97531d"/>
+<text x="787" y="373" fill="#97531d" font-size="16" font-weight="700" text-anchor="end">5.7</text>
+<text x="870" y="373" fill="#132f42" font-size="16" font-weight="400" text-anchor="end">14.3</text>
+<text x="952" y="373" fill="#4c6675" font-size="16" font-weight="400" text-anchor="end">·</text>
+<text x="1024" y="373" fill="#4c6675" font-size="16" font-weight="400" text-anchor="end">·</text>
+<text x="1110" y="373" fill="#132f42" font-size="16" font-weight="400" text-anchor="end">17.9</text>
+<text x="1173" y="373" fill="#4c6675" font-size="16" font-weight="700" text-anchor="end">·</text>
+<rect x="18.000" y="384" width="1164.000" height="32" fill="#f4f7fa"/>
+<text x="25" y="405" fill="#132f42" font-size="16" font-weight="700" text-anchor="start">Q10</text>
+<text x="79" y="405" fill="#132f42" font-size="16" font-weight="400" text-anchor="start">Change in IP growth</text>
+<text x="334" y="405" fill="#132f42" font-size="16" font-weight="700" text-anchor="end">35.9</text>
+<rect x="354.000" y="393" width="96.542" height="14" fill="#324b76"/>
+<text x="657" y="405" fill="#324b76" font-size="16" font-weight="700" text-anchor="end">21.7</text>
+<rect x="450.542" y="393" width="25.594" height="14" fill="#006c68"/>
+<text x="723" y="405" fill="#006c68" font-size="16" font-weight="700" text-anchor="end">5.8</text>
+<rect x="476.136" y="393" width="37.534" height="14" fill="#97531d"/>
+<text x="787" y="405" fill="#97531d" font-size="16" font-weight="700" text-anchor="end">8.4</text>
+<text x="870" y="405" fill="#132f42" font-size="16" font-weight="400" text-anchor="end">35.9</text>
+<text x="952" y="405" fill="#4c6675" font-size="16" font-weight="400" text-anchor="end">·</text>
+<text x="1024" y="405" fill="#4c6675" font-size="16" font-weight="400" text-anchor="end">·</text>
+<text x="1110" y="405" fill="#4c6675" font-size="16" font-weight="400" text-anchor="end">·</text>
+<text x="1173" y="405" fill="#4c6675" font-size="16" font-weight="700" text-anchor="end">·</text>
+<text x="25" y="437" fill="#132f42" font-size="16" font-weight="700" text-anchor="start">Q11</text>
+<text x="79" y="437" fill="#132f42" font-size="16" font-weight="400" text-anchor="start">Philly Fed and ISM orders</text>
+<text x="334" y="437" fill="#132f42" font-size="16" font-weight="700" text-anchor="end">54.5</text>
+<rect x="354.000" y="425" width="170.350" height="14" fill="#324b76"/>
+<text x="657" y="437" fill="#324b76" font-size="16" font-weight="700" text-anchor="end">38.3</text>
+<rect x="524.350" y="425" width="55.333" height="14" fill="#006c68"/>
+<text x="723" y="437" fill="#006c68" font-size="16" font-weight="700" text-anchor="end">12.4</text>
+<rect x="579.684" y="425" width="16.830" height="14" fill="#97531d"/>
+<text x="787" y="437" fill="#97531d" font-size="16" font-weight="700" text-anchor="end">3.8</text>
+<text x="870" y="437" fill="#132f42" font-size="16" font-weight="400" text-anchor="end">5.8</text>
+<text x="952" y="437" fill="#4c6675" font-size="16" font-weight="400" text-anchor="end">·</text>
+<text x="1024" y="437" fill="#4c6675" font-size="16" font-weight="400" text-anchor="end">·</text>
+<text x="1110" y="437" fill="#132f42" font-size="16" font-weight="400" text-anchor="end">44.1</text>
+<text x="1173" y="437" fill="#a3451a" font-size="16" font-weight="700" text-anchor="end">4.6</text>
+<rect x="18.000" y="448" width="1164.000" height="32" fill="#f4f7fa"/>
+<text x="25" y="469" fill="#132f42" font-size="16" font-weight="700" text-anchor="start">Q12</text>
+<text x="79" y="469" fill="#132f42" font-size="16" font-weight="400" text-anchor="start">IP growth</text>
+<text x="334" y="469" fill="#132f42" font-size="16" font-weight="700" text-anchor="end">36.1</text>
+<rect x="354.000" y="457" width="10.256" height="14" fill="#324b76"/>
+<text x="657" y="469" fill="#324b76" font-size="16" font-weight="700" text-anchor="end">2.3</text>
+<rect x="364.256" y="457" width="41.617" height="14" fill="#006c68"/>
+<text x="723" y="469" fill="#006c68" font-size="16" font-weight="700" text-anchor="end">9.4</text>
+<rect x="405.873" y="457" width="108.853" height="14" fill="#97531d"/>
+<text x="787" y="469" fill="#97531d" font-size="16" font-weight="700" text-anchor="end">24.5</text>
+<text x="870" y="469" fill="#132f42" font-size="16" font-weight="400" text-anchor="end">36.1</text>
+<text x="952" y="469" fill="#4c6675" font-size="16" font-weight="400" text-anchor="end">·</text>
+<text x="1024" y="469" fill="#4c6675" font-size="16" font-weight="400" text-anchor="end">·</text>
+<text x="1110" y="469" fill="#4c6675" font-size="16" font-weight="400" text-anchor="end">·</text>
+<text x="1173" y="469" fill="#4c6675" font-size="16" font-weight="700" text-anchor="end">·</text>
+<text x="25" y="501" fill="#132f42" font-size="16" font-weight="700" text-anchor="start">Q13</text>
+<text x="79" y="501" fill="#132f42" font-size="16" font-weight="400" text-anchor="start">Philly Fed orders change</text>
+<text x="334" y="501" fill="#132f42" font-size="16" font-weight="700" text-anchor="end">34.5</text>
+<rect x="354.000" y="489" width="55.230" height="14" fill="#324b76"/>
+<text x="657" y="501" fill="#324b76" font-size="16" font-weight="700" text-anchor="end">12.4</text>
+<rect x="409.230" y="489" width="73.343" height="14" fill="#006c68"/>
+<text x="723" y="501" fill="#006c68" font-size="16" font-weight="700" text-anchor="end">16.5</text>
+<rect x="482.573" y="489" width="25.002" height="14" fill="#97531d"/>
+<text x="787" y="501" fill="#97531d" font-size="16" font-weight="700" text-anchor="end">5.6</text>
+<text x="870" y="501" fill="#132f42" font-size="16" font-weight="400" text-anchor="end">4.3</text>
+<text x="952" y="501" fill="#4c6675" font-size="16" font-weight="400" text-anchor="end">·</text>
+<text x="1024" y="501" fill="#4c6675" font-size="16" font-weight="400" text-anchor="end">·</text>
+<text x="1110" y="501" fill="#132f42" font-size="16" font-weight="400" text-anchor="end">30.2</text>
+<text x="1173" y="501" fill="#4c6675" font-size="16" font-weight="700" text-anchor="end">·</text>
+<rect x="18.000" y="512" width="1164.000" height="32" fill="#f4f7fa"/>
+<text x="25" y="533" fill="#132f42" font-size="16" font-weight="700" text-anchor="start">Q14</text>
+<text x="79" y="533" fill="#132f42" font-size="16" font-weight="400" text-anchor="start">Continuing claims growth</text>
+<text x="334" y="533" fill="#132f42" font-size="16" font-weight="700" text-anchor="end">22.1</text>
+<rect x="354.000" y="521" width="47.910" height="14" fill="#324b76"/>
+<text x="657" y="533" fill="#324b76" font-size="16" font-weight="700" text-anchor="end">10.8</text>
+<rect x="401.910" y="521" width="12.026" height="14" fill="#006c68"/>
+<text x="723" y="533" fill="#006c68" font-size="16" font-weight="700" text-anchor="end">2.7</text>
+<rect x="413.936" y="521" width="38.414" height="14" fill="#97531d"/>
+<text x="787" y="533" fill="#97531d" font-size="16" font-weight="700" text-anchor="end">8.6</text>
+<text x="870" y="533" fill="#132f42" font-size="16" font-weight="400" text-anchor="end">2.3</text>
+<text x="952" y="533" fill="#4c6675" font-size="16" font-weight="400" text-anchor="end">·</text>
+<text x="1024" y="533" fill="#4c6675" font-size="16" font-weight="400" text-anchor="end">·</text>
+<text x="1110" y="533" fill="#132f42" font-size="16" font-weight="400" text-anchor="end">19.8</text>
+<text x="1173" y="533" fill="#4c6675" font-size="16" font-weight="700" text-anchor="end">·</text>
+<text x="25" y="565" fill="#132f42" font-size="16" font-weight="700" text-anchor="start">Q15</text>
+<text x="79" y="565" fill="#132f42" font-size="16" font-weight="400" text-anchor="start">Sahm measure</text>
+<text x="334" y="565" fill="#132f42" font-size="16" font-weight="700" text-anchor="end">26.2</text>
+<rect x="354.000" y="553" width="16.950" height="14" fill="#324b76"/>
+<text x="657" y="565" fill="#324b76" font-size="16" font-weight="700" text-anchor="end">3.8</text>
+<rect x="370.950" y="553" width="43.779" height="14" fill="#006c68"/>
+<text x="723" y="565" fill="#006c68" font-size="16" font-weight="700" text-anchor="end">9.8</text>
+<rect x="414.728" y="553" width="55.652" height="14" fill="#97531d"/>
+<text x="787" y="565" fill="#97531d" font-size="16" font-weight="700" text-anchor="end">12.5</text>
+<text x="870" y="565" fill="#132f42" font-size="16" font-weight="400" text-anchor="end">2.2</text>
+<text x="952" y="565" fill="#4c6675" font-size="16" font-weight="400" text-anchor="end">·</text>
+<text x="1024" y="565" fill="#4c6675" font-size="16" font-weight="400" text-anchor="end">·</text>
+<text x="1110" y="565" fill="#132f42" font-size="16" font-weight="400" text-anchor="end">23.9</text>
+<text x="1173" y="565" fill="#4c6675" font-size="16" font-weight="700" text-anchor="end">·</text>
+<rect x="18.000" y="576" width="1164.000" height="32" fill="#f4f7fa"/>
+<text x="25" y="597" fill="#132f42" font-size="16" font-weight="700" text-anchor="start">Q16</text>
+<text x="79" y="597" fill="#132f42" font-size="16" font-weight="400" text-anchor="start">ISM prices and oil products</text>
+<text x="334" y="597" fill="#132f42" font-size="16" font-weight="700" text-anchor="end">30.0</text>
+<text x="657" y="597" fill="#4c6675" font-size="16" font-weight="700" text-anchor="end">·</text>
+<rect x="354.000" y="585" width="55.971" height="14" fill="#006c68"/>
+<text x="723" y="597" fill="#006c68" font-size="16" font-weight="700" text-anchor="end">12.6</text>
+<rect x="409.971" y="585" width="77.616" height="14" fill="#97531d"/>
+<text x="787" y="597" fill="#97531d" font-size="16" font-weight="700" text-anchor="end">17.4</text>
+<text x="870" y="597" fill="#4c6675" font-size="16" font-weight="400" text-anchor="end">·</text>
+<text x="952" y="597" fill="#132f42" font-size="16" font-weight="400" text-anchor="end">14.2</text>
+<text x="1024" y="597" fill="#4c6675" font-size="16" font-weight="400" text-anchor="end">·</text>
+<text x="1110" y="597" fill="#132f42" font-size="16" font-weight="400" text-anchor="end">15.8</text>
+<text x="1173" y="597" fill="#4c6675" font-size="16" font-weight="700" text-anchor="end">·</text>
+<text x="25" y="629" fill="#132f42" font-size="16" font-weight="700" text-anchor="start">Q17</text>
+<text x="79" y="629" fill="#132f42" font-size="16" font-weight="400" text-anchor="start">SPX and DXY joint hits</text>
+<text x="334" y="629" fill="#132f42" font-size="16" font-weight="700" text-anchor="end">37.0</text>
+<text x="657" y="629" fill="#4c6675" font-size="16" font-weight="700" text-anchor="end">·</text>
+<rect x="354.000" y="617" width="69.939" height="14" fill="#006c68"/>
+<text x="723" y="629" fill="#006c68" font-size="16" font-weight="700" text-anchor="end">15.7</text>
+<rect x="423.939" y="617" width="94.576" height="14" fill="#97531d"/>
+<text x="787" y="629" fill="#97531d" font-size="16" font-weight="700" text-anchor="end">21.3</text>
+<text x="870" y="629" fill="#4c6675" font-size="16" font-weight="400" text-anchor="end">·</text>
+<text x="952" y="629" fill="#4c6675" font-size="16" font-weight="400" text-anchor="end">·</text>
+<text x="1024" y="629" fill="#132f42" font-size="16" font-weight="400" text-anchor="end">37.0</text>
+<text x="1110" y="629" fill="#4c6675" font-size="16" font-weight="400" text-anchor="end">·</text>
+<text x="1173" y="629" fill="#4c6675" font-size="16" font-weight="700" text-anchor="end">·</text>
+<rect x="18.000" y="640" width="1164.000" height="32" fill="#f4f7fa"/>
+<text x="25" y="661" fill="#132f42" font-size="16" font-weight="700" text-anchor="start">Q18</text>
+<text x="79" y="661" fill="#132f42" font-size="16" font-weight="400" text-anchor="start">3m10y curve</text>
+<text x="334" y="661" fill="#132f42" font-size="16" font-weight="700" text-anchor="end">20.9</text>
+<rect x="354.000" y="649" width="74.968" height="14" fill="#324b76"/>
+<text x="657" y="661" fill="#324b76" font-size="16" font-weight="700" text-anchor="end">16.8</text>
+<rect x="428.968" y="649" width="6.683" height="14" fill="#006c68"/>
+<text x="723" y="661" fill="#006c68" font-size="16" font-weight="700" text-anchor="end">1.5</text>
+<rect x="435.651" y="649" width="11.180" height="14" fill="#97531d"/>
+<text x="787" y="661" fill="#97531d" font-size="16" font-weight="700" text-anchor="end">2.5</text>
+<text x="870" y="661" fill="#132f42" font-size="16" font-weight="400" text-anchor="end">6.6</text>
+<text x="952" y="661" fill="#4c6675" font-size="16" font-weight="400" text-anchor="end">·</text>
+<text x="1024" y="661" fill="#4c6675" font-size="16" font-weight="400" text-anchor="end">·</text>
+<text x="1110" y="661" fill="#132f42" font-size="16" font-weight="400" text-anchor="end">14.2</text>
+<text x="1173" y="661" fill="#4c6675" font-size="16" font-weight="700" text-anchor="end">·</text>
+<text x="25" y="693" fill="#132f42" font-size="16" font-weight="700" text-anchor="start">Q19</text>
+<text x="79" y="693" fill="#132f42" font-size="16" font-weight="400" text-anchor="start">SPX and NDX hit product</text>
+<text x="334" y="693" fill="#132f42" font-size="16" font-weight="700" text-anchor="end">28.0</text>
+<text x="657" y="693" fill="#4c6675" font-size="16" font-weight="700" text-anchor="end">·</text>
+<rect x="354.000" y="681" width="50.606" height="14" fill="#006c68"/>
+<text x="723" y="693" fill="#006c68" font-size="16" font-weight="700" text-anchor="end">11.4</text>
+<rect x="404.606" y="681" width="74.189" height="14" fill="#97531d"/>
+<text x="787" y="693" fill="#97531d" font-size="16" font-weight="700" text-anchor="end">16.7</text>
+<text x="870" y="693" fill="#4c6675" font-size="16" font-weight="400" text-anchor="end">·</text>
+<text x="952" y="693" fill="#4c6675" font-size="16" font-weight="400" text-anchor="end">·</text>
+<text x="1024" y="693" fill="#132f42" font-size="16" font-weight="400" text-anchor="end">28.0</text>
+<text x="1110" y="693" fill="#4c6675" font-size="16" font-weight="400" text-anchor="end">·</text>
+<text x="1173" y="693" fill="#4c6675" font-size="16" font-weight="700" text-anchor="end">·</text>
+<rect x="18.000" y="704" width="1164.000" height="32" fill="#f4f7fa"/>
+<text x="25" y="725" fill="#132f42" font-size="16" font-weight="700" text-anchor="start">Q20</text>
+<text x="79" y="725" fill="#132f42" font-size="16" font-weight="400" text-anchor="start">ISM employment</text>
+<text x="334" y="725" fill="#132f42" font-size="16" font-weight="700" text-anchor="end">30.6</text>
+<rect x="354.000" y="713" width="15.997" height="14" fill="#324b76"/>
+<text x="657" y="725" fill="#324b76" font-size="16" font-weight="700" text-anchor="end">3.6</text>
+<rect x="369.997" y="713" width="39.014" height="14" fill="#006c68"/>
+<text x="723" y="725" fill="#006c68" font-size="16" font-weight="700" text-anchor="end">8.8</text>
+<rect x="409.011" y="713" width="81.244" height="14" fill="#97531d"/>
+<text x="787" y="725" fill="#97531d" font-size="16" font-weight="700" text-anchor="end">18.3</text>
+<text x="870" y="725" fill="#132f42" font-size="16" font-weight="400" text-anchor="end">7.0</text>
+<text x="952" y="725" fill="#132f42" font-size="16" font-weight="400" text-anchor="end">5.0</text>
+<text x="1024" y="725" fill="#4c6675" font-size="16" font-weight="400" text-anchor="end">·</text>
+<text x="1110" y="725" fill="#132f42" font-size="16" font-weight="400" text-anchor="end">18.5</text>
+<text x="1173" y="725" fill="#4c6675" font-size="16" font-weight="700" text-anchor="end">·</text>
+<text x="25" y="757" fill="#132f42" font-size="16" font-weight="700" text-anchor="start">Q01</text>
+<text x="79" y="757" fill="#132f42" font-size="16" font-weight="400" text-anchor="start">Philly Fed activity change</text>
+<text x="334" y="757" fill="#132f42" font-size="16" font-weight="700" text-anchor="end">39.1</text>
+<rect x="354.000" y="745" width="147.179" height="14" fill="#324b76"/>
+<text x="657" y="757" fill="#324b76" font-size="16" font-weight="700" text-anchor="end">33.1</text>
+<rect x="501.179" y="745" width="17.826" height="14" fill="#006c68"/>
+<text x="723" y="757" fill="#006c68" font-size="16" font-weight="700" text-anchor="end">4.0</text>
+<rect x="519.006" y="745" width="9.052" height="14" fill="#97531d"/>
+<text x="787" y="757" fill="#97531d" font-size="16" font-weight="700" text-anchor="end">2.0</text>
+<text x="870" y="757" fill="#132f42" font-size="16" font-weight="400" text-anchor="end">5.4</text>
+<text x="952" y="757" fill="#4c6675" font-size="16" font-weight="400" text-anchor="end">·</text>
+<text x="1024" y="757" fill="#4c6675" font-size="16" font-weight="400" text-anchor="end">·</text>
+<text x="1110" y="757" fill="#132f42" font-size="16" font-weight="400" text-anchor="end">33.7</text>
+<text x="1173" y="757" fill="#4c6675" font-size="16" font-weight="700" text-anchor="end">·</text>
+<rect x="18.000" y="768" width="1164.000" height="32" fill="#f4f7fa"/>
+<text x="25" y="789" fill="#132f42" font-size="16" font-weight="700" text-anchor="start">Q04</text>
+<text x="79" y="789" fill="#132f42" font-size="16" font-weight="400" text-anchor="start">Baa spread</text>
+<text x="334" y="789" fill="#132f42" font-size="16" font-weight="700" text-anchor="end">28.6</text>
+<rect x="354.000" y="777" width="35.597" height="14" fill="#324b76"/>
+<text x="657" y="789" fill="#324b76" font-size="16" font-weight="700" text-anchor="end">8.0</text>
+<rect x="389.597" y="777" width="54.523" height="14" fill="#006c68"/>
+<text x="723" y="789" fill="#006c68" font-size="16" font-weight="700" text-anchor="end">12.3</text>
+<rect x="444.120" y="777" width="37.274" height="14" fill="#97531d"/>
+<text x="787" y="789" fill="#97531d" font-size="16" font-weight="700" text-anchor="end">8.4</text>
+<text x="870" y="789" fill="#132f42" font-size="16" font-weight="400" text-anchor="end">20.7</text>
+<text x="952" y="789" fill="#4c6675" font-size="16" font-weight="400" text-anchor="end">·</text>
+<text x="1024" y="789" fill="#4c6675" font-size="16" font-weight="400" text-anchor="end">·</text>
+<text x="1110" y="789" fill="#132f42" font-size="16" font-weight="400" text-anchor="end">7.9</text>
+<text x="1173" y="789" fill="#4c6675" font-size="16" font-weight="700" text-anchor="end">·</text>
+<text x="25" y="821" fill="#132f42" font-size="16" font-weight="700" text-anchor="start">Q05</text>
+<text x="79" y="821" fill="#132f42" font-size="16" font-weight="400" text-anchor="start">Continuing claims growth</text>
+<text x="334" y="821" fill="#132f42" font-size="16" font-weight="700" text-anchor="end">29.3</text>
+<rect x="354.000" y="809" width="77.422" height="14" fill="#324b76"/>
+<text x="657" y="821" fill="#324b76" font-size="16" font-weight="700" text-anchor="end">17.4</text>
+<rect x="431.422" y="809" width="30.448" height="14" fill="#006c68"/>
+<text x="723" y="821" fill="#006c68" font-size="16" font-weight="700" text-anchor="end">6.8</text>
+<rect x="461.871" y="809" width="22.322" height="14" fill="#97531d"/>
+<text x="787" y="821" fill="#97531d" font-size="16" font-weight="700" text-anchor="end">5.0</text>
+<text x="870" y="821" fill="#132f42" font-size="16" font-weight="400" text-anchor="end">5.3</text>
+<text x="952" y="821" fill="#4c6675" font-size="16" font-weight="400" text-anchor="end">·</text>
+<text x="1024" y="821" fill="#4c6675" font-size="16" font-weight="400" text-anchor="end">·</text>
+<text x="1110" y="821" fill="#132f42" font-size="16" font-weight="400" text-anchor="end">23.9</text>
+<text x="1173" y="821" fill="#4c6675" font-size="16" font-weight="700" text-anchor="end">·</text>
+<rect x="18.000" y="832" width="1164.000" height="32" fill="#f4f7fa"/>
+<text x="25" y="853" fill="#132f42" font-size="16" font-weight="700" text-anchor="start">Q06</text>
+<text x="79" y="853" fill="#132f42" font-size="16" font-weight="400" text-anchor="start">ISM prices and 2s10s</text>
+<text x="334" y="853" fill="#132f42" font-size="16" font-weight="700" text-anchor="end">32.0</text>
+<text x="657" y="853" fill="#4c6675" font-size="16" font-weight="700" text-anchor="end">·</text>
+<rect x="354.000" y="841" width="106.720" height="14" fill="#006c68"/>
+<text x="723" y="853" fill="#006c68" font-size="16" font-weight="700" text-anchor="end">24.0</text>
+<rect x="460.720" y="841" width="35.742" height="14" fill="#97531d"/>
+<text x="787" y="853" fill="#97531d" font-size="16" font-weight="700" text-anchor="end">8.0</text>
+<text x="870" y="853" fill="#4c6675" font-size="16" font-weight="400" text-anchor="end">·</text>
+<text x="952" y="853" fill="#132f42" font-size="16" font-weight="400" text-anchor="end">15.0</text>
+<text x="1024" y="853" fill="#4c6675" font-size="16" font-weight="400" text-anchor="end">·</text>
+<text x="1110" y="853" fill="#132f42" font-size="16" font-weight="400" text-anchor="end">17.0</text>
+<text x="1173" y="853" fill="#4c6675" font-size="16" font-weight="700" text-anchor="end">·</text>
+<rect x="803.000" y="158" width="1.500" height="706" fill="#d9e3e6"/>
+<rect x="18.000" y="874" width="1164.000" height="1.5" fill="#d9e3e6"/>
+<text x="25" y="903" fill="#132f42" font-size="17" font-weight="400" text-anchor="start">State off includes dates with or without a turn. No turn means the state requirement was met but a required turn was missing.</text>
+<text x="25" y="930" fill="#132f42" font-size="17" font-weight="400" text-anchor="start">Repeat covers ongoing flags and early restarts. Fresh dates cancel against one another. A dot means zero.</text>
+<text x="25" y="957" fill="#4c6675" font-size="16" font-weight="400" text-anchor="start">The right side uses the original release audit. Unverified means incomplete evidence. Absent means the dated issue lacked the turn.</text>
+<text x="25" y="983" fill="#132f42" font-size="16" font-weight="700" text-anchor="start">Q03 illustrates the distinction. Missing factory-hours turns account for 21.5 points of the 35.4-point lift.</text>
+</g>
+</svg>
