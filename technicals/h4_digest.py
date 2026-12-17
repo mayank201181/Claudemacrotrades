@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import urllib.request
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -56,7 +57,10 @@ def matched(rows, cutoff=None):
     """The same contract can appear twice. Conflicting versions count zero."""
     unique, dates = {}, {}
     for aid, row in rows.items():
-        if aid in {"USDTRY", "USDHKD"} or not row.get("current") or not row.get("underlying"):
+        vote, year = row.get("confluence") or {}, row.get("calendar_year") or {}
+        if (aid in {"USDTRY", "USDHKD"} or not row.get("current") or year.get("blocked")
+                or not row.get("underlying") or not vote.get("available")
+                or not isinstance(vote.get("strength"), (int, float)) or not math.isfinite(vote["strength"])):
             continue
         key = row["underlying"]
         try:
@@ -64,10 +68,9 @@ def matched(rows, cutoff=None):
             dated = end.utcoffset() == timedelta(0) and (not cutoff or end <= datetime.fromisoformat(cutoff))
         except (ValueError, TypeError):
             dated = False
-        if not dated or not row.get("confluence", {}).get("available"):
-            unique[key] = None
+        if not dated:
             continue
-        reading = (end.isoformat(), row["confluence"], row.get("calendar_year", {}).get("disagrees"))
+        reading = (end.isoformat(), vote, year)
         unique[key] = reading if unique.get(key, reading) == reading else None
     for item in unique.values():
         if item is not None:
@@ -76,9 +79,9 @@ def matched(rows, cutoff=None):
         return ""
     date = max(dates, key=lambda d: (len(dates[d]), d))
     splits, flips = [], []
-    for _, vote, differs in dates[date]:
-        if differs is not None:
-            splits.append(differs)
+    for _, vote, year in dates[date]:
+        if type(year.get("disagrees")) is bool:
+            splits.append(year["disagrees"])
         net = vote["bull_raw"] - vote["bear_raw"]
         scores = [p[0] for p in vote.get("without_family", {}).values() if p]
         if net and scores:
@@ -95,7 +98,7 @@ def matched(rows, cutoff=None):
 def render(h4, labels):
     built = str(h4.get("generated_utc", ""))[:16].replace("T", " ")
     rows = h4.get("assets") or {}
-    cur = sorted((a for a, r in rows.items() if r.get("current")),
+    cur = sorted((a for a, r in rows.items() if r.get("current") and not r.get("calendar_year", {}).get("blocked")),
                  key=lambda a: -abs((rows[a].get("confluence") or {}).get("strength") or 0))
     out = [f"4H + TREND STATS built {built} UTC | descriptive context, not tested as a signal",
            "A 4-HOUR FRAME (New York 17:00 grid, completed bars; same 23 studies as daily). Columns: asset strength(-100..+100,"
@@ -105,7 +108,7 @@ def render(h4, labels):
     out += [h4_line(a, rows[a]) for a in cur]
     if diagnostic := matched(rows, h4.get("generated_utc")):
         out.append(diagnostic)
-    stale = sorted(a for a, r in rows.items() if not r.get("current"))
+    stale = sorted(set(rows) - set(cur))
     if stale:
         out.append("4H not current: " + ", ".join(stale))
     if h4.get("errors"):

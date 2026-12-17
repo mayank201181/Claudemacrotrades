@@ -18,10 +18,12 @@ H4 = json.loads((CACHE / "technicals-h4/h4.json").read_bytes())
 
 
 def calendar():
-    # Independent cut at the NY roll, Tokyo bell and US cash close.
+    # Independent cuts including the final hour after continuous trading.
     cut = pd.Timestamp(H4["generated_utc"])
     print("G1-12", cut.isoformat())
     for asset_id, zone, hour, minute in (("EURUSD", "America/New_York", 17, 0),
+                                         ("ASX200", "Australia/Sydney", 16, 21),
+                                         ("VIX", "America/New_York", 16, 15),
                                          ("SPX", "America/New_York", 16, 0),
                                          ("N225", "Asia/Tokyo", 15, 30)):
         asset = next(a for a in INDEX["assets"] if a["id"] == asset_id)
@@ -42,6 +44,9 @@ def calendar():
         assert y["start"] == str(bell.date()) and y["days"] == (day.date() - bell.date()).days
         left = tape.loc[tape.index < bell].iloc[-1]
         assert left.name + timedelta(hours=1) >= bell
+        if asset_id in {"ASX200", "VIX"}:
+            assert left.name == bell.floor("h")
+            assert left.name == tape.index[tape.index.tz_convert(zone).date == bell.date()][-1]
         move = tape.loc[end, "close"] - left["close"]
         assert y["direction"] == ("bull" if move > 0 else "bear" if move < 0 else "neutral")
         assert (row["bars"] > 1512) == (y["fixed"] is not None)

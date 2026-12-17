@@ -79,9 +79,45 @@ def test_trading_day_roll_and_calendar_mask():
     monday = DAY + pd.offsets.Week(weekday=0)
     start = monday - pd.DateOffset(years=1)
     prev = pd.offsets.BDay().rollback(start)
-    stamps = pd.DatetimeIndex([prev + 16*HOUR, monday - 5*HOUR]).tz_localize(NY)
+    stamps = pd.DatetimeIndex([prev + 16*HOUR, monday - 4*HOUR]).tz_localize(NY)
     hours = tape(stamps)
     bars = h4.four_hour(hours, hours.index[-1] + 2*HOUR, fx=True)
     y = year.compare("EURUSD", "EURUSD=X", hours, bars, None)
     assert y["end"] == str(monday.date()) and y["start"] == str(prev.date())
     assert "direction" not in year.compare("unknown", "^?", hours, bars, None)
+
+
+@pytest.mark.parametrize("asset,zone,regular,short", [
+    ("ASX200", "Australia/Sydney", 16, 14), ("VIX", NY, 16, 13)])
+def test_final_print_after_continuous_trading(asset, zone, regular, short):
+    for day, hour in [(DAY, regular), (DAY.replace(day=24), short)]:
+        close = day.tz_localize(zone).replace(hour=hour, minute=21 if asset == "ASX200" and hour == short else 0)
+        anchor = close - pd.DateOffset(years=1)
+        times = pd.DatetimeIndex([anchor.floor("h")-HOUR, anchor, close.floor("h")-HOUR, close])
+        hours = tape(times, [1., 3., 4., 2.])
+        cut = hours.index[-1] + 5*HOUR
+        def check(data):
+            return year.compare(asset, h4.ticker(asset), data, h4.four_hour(data, cut), None, cut)
+        assert check(hours)["direction"] == "bear"
+        assert check(hours.drop(anchor))["missing"] == "no closing hour"
+        assert check(hours.drop(close))["blocked"]
+
+
+@pytest.mark.parametrize("hour", [13,17])
+def test_heartbeat_cannot_fill_missing_or_ambiguous_fx_inputs(monkeypatch, hour):
+    from technicals.h4_digest import matched, render
+    cut = DAY.tz_localize(NY).replace(hour=hour).tz_convert("UTC")
+    hours = tape(pd.date_range(end=cut-HOUR, periods=24*460, freq="h"))
+    duplicate = hours.iloc[[-1]] * 2
+    for bad in (hours.iloc[:-4], hours.iloc[:-3], pd.concat([hours, duplicate]), hours.iloc[::-1]):
+        monkeypatch.setattr(h4, "hourly", lambda sym: (bad, cut, sym))
+        row = h4.one({"id":"EURUSD", "group":"FX G10"}, cut)
+        assert row["current"] and row["calendar_year"]["blocked"]
+        assert "direction" not in row["calendar_year"] and not row["confluence"]["without_family"]
+        assert not matched({"EURUSD":row})
+        assert "4H not current: EURUSD" in render({"assets":{"EURUSD":row}}, {})
+    if hour == 17:
+        friday = cut + pd.offsets.Week(weekday=4)
+        hours = tape(hours.index + (friday-cut))
+        bars = h4.four_hour(hours, friday, fx=True)
+        assert year.compare("EURUSD", "EURUSD=X", hours, bars, None, friday+49*HOUR)["direction"]

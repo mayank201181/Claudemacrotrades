@@ -18,7 +18,8 @@ def inspect(asset, cut):
     zone = data.CLOCKS.get(key, ("America/New_York",))[0]
     bars = h4.four_hour(hours, cut, fx=fx)
     grid = bars.index[-1]
-    labels = hours.index[hours.index + pd.Timedelta(hours=1) <= grid].tz_convert(zone)
+    hours = h4._finished_hours(hours, grid, fx)
+    labels = hours.index.tz_convert(zone)
     labels = labels[labels.second == 0]
     shift = 7 if fx or sym.endswith("=F") or key == "DXY" else 0
     sessions = (labels.tz_localize(None) + pd.Timedelta(hours=shift)).normalize()
@@ -32,15 +33,22 @@ def inspect(asset, cut):
     else:
         anchor = pd.offsets.BDay().rollback(approx)
         expected = anchor.tz_localize(zone) + pd.Timedelta(hours=17)
-    from technicals.h4_calendar import compare
-    result = compare(key, sym, h4._finished_hours(hours, grid, fx), bars, None)
+    from technicals.h4_calendar import compare, _schedule
+    result = compare(key, sym, hours, bars, None, cut)
+    if key in {"ASX200","VIX"}:
+        bells = _schedule(venue, cut.year, key).dt.tz_convert(zone)
+        ends = sample.reindex(bells.index).dropna()
+        counts = Counter(zip(bells.loc[ends.index].dt.strftime("%H:%M:%S"), ends.dt.strftime("%H:%M")))
+        print(key, "scheduled cutoff vs last provider stamp", counts.most_common(8))
+    if fx and hours.index[-1] + pd.Timedelta(hours=1) != grid:
+        assert result.get("blocked")
     print(key, venue or "FX", Counter(sample.dt.strftime("%H:%M")).most_common(2),
           "reference", expected, "final stamp", sample.get(anchor), "matched", result.get("start", result.get("missing")))
 
 
 if __name__ == "__main__":
     selected = set("SPX EURUSD N225 XAUUSD HSI WTI DXY DAX SX5E MOVE VIX USDCNH NIFTY TAIEX SET "
-                   "BOVESPA KOSPI CSI300 FTSE ASX200 FTXIN9 STI HSTECH".split())
+                   "BOVESPA KOSPI CSI300 FTSE ASX200 FTXIN9 STI HSTECH USDINR USDIDR USDMYR".split())
     print("Completed through", H4["generated_utc"], "· reference is venue close, DXY uses the NY desk cut")
     for asset in INDEX["assets"]:
         if asset["id"] in selected:
