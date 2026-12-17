@@ -149,6 +149,8 @@ def test_h4_digest_age_at_bundle_time():
         out = bundle.h4_digest(None, now)
         assert out[0].startswith("### 2i 4-HOUR") and "4H built 0.6 h ago (CURRENT)" in out[0] and "EURUSD -100" in out[1]
         assert "STALE: labels snapshot is old" in out[0]
+        early = bundle.h4_digest(None, now - dt.timedelta(minutes=35))
+        assert "STALE: build after cutoff" in early[0] and "EURUSD" not in early[1]
         out = bundle.h4_digest(None, now + dt.timedelta(hours=10))
         assert "STALE: 4H rows are old" in out[0]
     finally:
