@@ -1,0 +1,48 @@
+# Rolling 48-hour event slice for outside trackers (Grok Data Desk reads it each morning).
+# Built from the Countries calendar (countries-data/countries.json) and the 2027 dash.event_cal
+# migrations; stdlib only, runs in seconds. Publishes next48h.txt and next48h.json to the branch
+# `events-data` (one commit, no history):
+#   https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/events-data/next48h.txt
+name: Events 48h
+on:
+  schedule:
+    - cron: '17 */3 * * *'    # every 3 hours; 05:17 SGT run precedes the Grok morning read
+    - cron: '47 22 * * *'     # 06:47 SGT, after the 05:40 Countries refresh
+  workflow_run:
+    workflows: ['countries']
+    types: [completed]
+  push:
+    branches: [main]
+    paths: ['scripts/events48h/**', '.github/workflows/events48h.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: events-data
+  cancel-in-progress: true
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_run'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build slice
+        run: python scripts/events48h/build.py --out out
+      - name: Publish to events-data
+        env:
+          PUBLISH_TOKEN: ${{ github.token }}
+        run: |
+          cd out
+          # Data-only branch: turn Vercel deployments off for it (root directory is site/).
+          mkdir -p site && echo '{"git":{"deploymentEnabled":false}}' > site/vercel.json
+          git init -q -b events-data
+          git add next48h.txt next48h.json site/vercel.json
+          git -c user.name='events-data bot' -c user.email='actions@users.noreply.github.com' commit -q -m "Events 48h $(date -u +%FT%TZ)"
+          git push -q --force "https://x-access-token:${PUBLISH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/events-data
