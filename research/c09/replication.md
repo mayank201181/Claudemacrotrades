@@ -72,3 +72,33 @@ The replays import no analysis functions from the production run. They do share 
 | Private independent discovery draws | `c12c87fac0e7f03c048be031bbe53a116004647b9fbcc9229657738dd378c03e` |
 | Audit menus, estimates | `4523c55078ed38800b35d80ad87831555044735b9df9a549874e5ffb42852dd5` |
 | Audit menus, draws | `db3855ef47b6f875ecaf37aa18f782c59281407f9a5b4bfd7592c722334aafcb` |
+
+## Checks against the completed discovery run
+
+The completed sweep produced the same statistics as the earlier audit menus on all 195 rows. Only the internal storage offsets changed. The production and audit draw files have the same SHA-256, `db3855ef47b6f875ecaf37aa18f782c59281407f9a5b4bfd7592c722334aafcb`. Comparing the independent estimates and draws against the completed sweep regenerated [the original comparison table](replication_b.csv) byte for byte. The separate [full-grid audit](replay_full.md) covers all 11,350,976 cells and records the small precision differences in thin-sample moment estimates.
+
+### Independent selection order
+
+**All 20 proposed IDs and their positions agreed, both before and after applying the caps.** The [order replay](replay_order.py) sealed its [selected rows](replay_order.csv) at 07:45:12 UTC on 17 December 2026 before reading the proposed list or the main neighbourhood and utility arrays. It used the frozen grid, discovery counts and expected hits, temporal flags and correction inputs. The rank calculation, source limits and calendar overlap comparisons were independent. Selection used discovery data alone.
+
+* The replay grouped 9,304,464 prospective cells into 431,624 neighbourhoods. It held source and direction together when canonicalising a pair. Ticker, target direction and state stayed fixed. It excluded the cell itself before calculating the two positive shares. All four counts agreed across all prospective cells.
+* Exactly 1,717,424 questions had positive lift and sufficient support. Their largest absolute utility difference was below 2.78 × 10⁻¹⁷ against the full-precision production array. Floating-point differences moved 42 uncapped positions. The first was position 168,358, long after the last examined position of 308. The largest utility gap at those differing positions was below 6.94 × 10⁻¹⁸.
+* The replay scanned until it had 20 selections. Counting the first binding limit in the replay, 99 questions exceeded the source cap, 94 repeated a source within a target family, 90 exceeded the ticker cap and five failed the overlap test. Each candidate that reached the overlap test had its eligible onset months independently rebuilt. The largest same-family overlap among retained questions was 59.26% of the smaller sample, below the 60% ceiling.
+* The [post-seal check](replay_order_check.py) confirmed all selected episode counts, multiyear counts, neighbour counts and correction inputs. The selected utilities agreed within 5 × 10⁻¹⁶ against the proposed CSV. A further return to staged historical inputs for these 20 questions reproduced all 13,260 assessments in 22 distinct clocks, all episode and hit counts, matched and unconditional rates, exact tails and applicable row-level rotation and state placebos.
+
+The order CSV shows the seven multiplier inputs, counts and maximum overlap with an earlier retained question in the same family. The onset digest uses ascending `YYYY-MM` labels, each with a trailing LF. The full eligible-order digest covers ascending rank order stored as unsigned little-endian 32-bit cell IDs. These checks concern discovery and supply no transfer evidence.
+
+| Sealed item | SHA-256 |
+|---|---|
+| Independent order program | `ab7f123cf6fcc60a7f67d2a79ef0eb37e73a563213e121c7aa576007f40daf0e` |
+| All eligible IDs in independent order | `6400b8a36a6a9b5e07023def31983085a45115d639fe799537aaf0067ea021b3` |
+| Independent 20 rows | `45d8676da7f191d72de541722918decca8f3eb1138649ccd4446c45cd753db21` |
+| Proposed discovery table compared | `e991db29b362747cbd3fae1298ef83b306d731b238769d4775c92ac284810c2f` |
+
+To reproduce this comparison, run in a fresh private directory with completed discovery records available.
+
+```sh
+python research/c09/replay_order.py --work "$C09_WORK" --private "$C09_WORK/replica/order"
+python research/c09/replay_order_check.py --work "$C09_WORK" --order "$C09_WORK/replica/order" \
+  --recheck "$C09_WORK/replica/ordered_source_check"
+```
