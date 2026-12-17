@@ -146,7 +146,7 @@
   function passes(s, x, lb, filter = st) {
     return x && x.n >= lb && x.sign && x.rate * 100 >= filter.hit - 1e-9 && Math.abs(x.med) >= thr(s, filter.med);
   }
-  // One sign per calendar target year, shared by every instrument and tested
+  // One sign per actual entry-close year, shared by every instrument and tested
   // date. Reversing all signs leaves two-sided selection and date ties intact.
   function signMasks(years) {
     const pairs = 2 ** (years - 1);
@@ -191,26 +191,31 @@
     const {lb, group, h} = filter, hi = hIdx(meta, h);
     const dates = meta.entries.slice(0, K);
     const years = dates.map(day => Number(day.slice(0, 4)));
-    const latest = Math.max(...years), span = latest - Math.min(...years) + lb;
-    if (![3,5,10,20].includes(lb) || !Number.isInteger(span) || span > 21 || hi < 0) return null;
+    const latest = Math.max(...years);
+    if (![3,5,10,20].includes(lb) || !Number.isInteger(latest) || latest - Math.min(...years) > 1 || hi < 0) return null;
     const markets = [];
+    let used = 0;
     for (const s of meta.series) {
       if (group !== 'All' && s.group !== group) continue;
       const windows = [];
       for (let k = 0; k < dates.length; k++) {
         const vals = ups[s.id]?.[k]?.[hi]?.slice(0, lb);
         if (vals?.length !== lb || !vals.every(fin)) continue;
+        const rolled = /-01-0[1-6]$/.test(dates[k]) ? s.year_rolls?.[k] : 0;
+        if (!Number.isInteger(rolled) || rolled < 0 || rolled >= 2**20) return null;
+        const shift = latest-years[k], rolls = rolled << shift;
         let positive = 0, nonzero = 0;
         const ordered = [];
         vals.forEach((v, i) => {
+          const bit = 1 << (shift + i);
+          used |= rolls & bit ? bit << 1 : bit;
           if (v === 0) return;
-          const bit = 1 << (latest - years[k] + i);
           if (v > 0) positive |= bit;
           nonzero |= bit;
           ordered.push([bit, Math.abs(v)]);
         });
         ordered.sort((a,b) => b[1] - a[1]);
-        windows.push({k, ordered, positive, nonzero, size:ordered.length});
+        windows.push({k, ordered, positive, nonzero, rolls, size:ordered.length});
       }
       if (windows.length) markets.push({s, windows});
     }
@@ -220,17 +225,21 @@
       for (const {s, windows} of markets) {
         let best = null;
         for (const win of windows) {
-          const x = signedMedian(win, signs, filter);
+          // Keep both observations when adjacent slots share the same year.
+          const local = (signs & ~win.rolls) | ((signs >>> 1) & win.rolls);
+          const x = signedMedian(win, local, filter);
           if (passes(s, x, lb, filter) && (!best || Math.abs(x.med) > Math.abs(best.med))) best = x;
         }
         if (best) n++;
       }
       return n;
     };
-    const masks = signMasks(span);
+    const offsets = Array.from({length:lb+2},(_,i)=>i).filter(i=>used & (1<<i));
+    const span = offsets.length, last = latest-1-offsets[0], first = latest-1-offsets.at(-1);
+    const masks = signMasks(span).map(mask=>offsets.reduce((m,j,i)=>m | (((mask>>>i)&1)<<j),0));
     const counts = masks.map(select).sort((a,b) => a-b);
     const older = markets.filter(({s}) => s.last !== meta.asof || s.status !== 'ok' || s.stale).length;
-    return {observed:select(0), counts, eligible:markets.length, older, span, first:Math.min(...years)-lb, last:latest-1};
+    return {observed:select(0), counts, eligible:markets.length, older, span, first, last};
   }
   const breadthCache = new WeakMap();
   function breadthPanel(meta, ups, K, observed, esc) {
@@ -247,7 +256,7 @@
     return `<details class="ss-breadth">
       <summary>${esc(meta.asof)} · <b>${observed}/${eligible}</b> names vs annual sign flips · median <b>${stats(counts).med}</b>, range ${counts[0]}–${q(1)}</summary>
       <div>10th–90th percentiles ${q(.1)}–${q(.9)} names. ${intro} ${counts.length*2} sign patterns (${counts.length} reversal pairs, ${new Set(counts).size} distinct counts).
-      One sign flip per target year (${first}–${last}) across dependent markets and ${K} date${K===1?'':'s'}, before local holiday rolls.
+      One sign flip per entry-close year (${first}–${last}) across dependent markets and ${K} date${K===1?'':'s'}, after local holiday rolls.
       Assumes annual sign symmetry. The same hit and size filters apply, zeros count against both signs, and one date per name survives by largest absolute median, earliest on ties.
       ${older} eligible names have an older or unconfirmed input. Descriptive only.</div></details>`;
   }
@@ -290,6 +299,7 @@
     const data = d.month_end;
     if (!data || data.unavailable) return esc(data?.unavailable || 'No month-end comparison in this edition.');
     const row = data.entries?.[k];
+    if (row?.unsupported) return esc(data.calendar) + ' · schedule unavailable for this year.';
     if (!row) return 'No scheduled close yet in the target month.';
     const entry = meta.entries[k];
     if (row.entry !== entry || d.asof !== meta.asof || d.id !== s.id ||
@@ -298,6 +308,7 @@
     const sessions = n => Number.isInteger(n) && n>=0 && n<31 ? n+' session'+(n===1?'':'s') : 'Unknown offset';
     const common = [];
     const list = row.years.slice(0,lb).map((y,i) => {
+      if (y.unsupported) return `<li>${esc(y.target)} · schedule unavailable</li>`;
       const a = y.original?.ends[hi], b = y.aligned?.ends[hi];
       const dates = leg => `${esc(leg.start)} → ${esc(leg.ends[hi][0])}`;
       const valid = (leg, end) => end && Number.isInteger(end[1]) && end[0] > leg.start && end[0] <= meta.asof;

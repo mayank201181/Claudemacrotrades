@@ -64,6 +64,30 @@ def test_unobserved_intermediate_session_and_future_close_withheld():
         assert row["years"][0]["aligned"]["ends"] == [None]*len(core.HORIZONS)
 
 
+def test_unsupported_calendar_years_are_local_to_the_affected_window():
+    assert not alignment._month("XSTO", 2023, 12)
+    assert alignment._month("XSTO", 2024, 12)
+    for calendar,year in [('FX+TWD',2027), ('HUF',2012), ('FX+CNY',2027), ('FX+INR',2017)]:
+        assert not alignment._month(calendar, year, 1)
+    study = alignment.month_end(fixture(calendar='XSTO'),[CUT],CUT)['entries'][0]
+    assert 'unsupported' not in study['years'][1]
+    assert study['years'][2]['unsupported']
+    assert alignment.month_end(fixture(calendar='FX+TWD'), [date(2027,1,6)],CUT)['entries'][0]['unsupported']
+    for year,days in alignment._BOT.items():
+        for month in range(1,13):
+            joint = alignment._month('FX+THB',year,month)
+            assert joint == tuple(d for d in alignment._month('FX',year,month)
+                                  if d.strftime('%m%d') not in days)
+
+
+def test_year_rolls_follow_actual_selected_closes_with_six_day_slack():
+    s = fixture()
+    entries = [date(2026,12,31), date(2027,1,1), date(2027,1,6), date(2027,1,7)]
+    masks = alignment.year_rolls(s, entries)
+    assert set(masks) == {'1','2'} and masks['2']==0
+    assert masks["1"] & 31 == 31
+
+
 def test_build_adds_only_derived_fields_and_compact_pairs(tmp_path):
     s=fixture()
     meta=build.build({"asof":str(CUT)},[(s.meta,s.d,s.c)],tmp_path)

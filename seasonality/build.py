@@ -141,6 +141,7 @@ def build(index, rows, out: Path):
                                     region=m.get("region") or "", unit=s.label, scale=s.scale,
                                     first=str(s.d[0]), last=last, status=m.get("status") or "",
                                     stale=m.get("stale") or 0, years=full_years,
+                                    year_rolls=alignment.year_rolls(s, entries),
                                     month_end_5d=alignment.digest5(deep["month_end"])))
             upcoming[sid], bt[sid], analog[sid] = windows, replay, matches
             calendars.setdefault(g, {})[sid] = dict(m={str(k): v for k, v in months.items()},

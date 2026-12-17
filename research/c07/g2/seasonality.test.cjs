@@ -16,7 +16,7 @@ test.after(() => dom.window.close());
 const id = 'TEST';
 const cut = new Date(String(20261217).replace(/(....)(..)(..)/,'$1-$2-$3')+'T00:00Z');
 const iso = d => d.toISOString().slice(0,10);
-const fx = {id, name:id, scale:100, unit:'%', status:'ok', group:'FX', last:iso(cut)};
+const fx = {id, name:id, scale:100, unit:'%', status:'ok', group:'FX', last:iso(cut), year_rolls:{1:0,2:0}};
 const rule = {lb:5, h:5, group:'All', med:0.4, hit:100};
 
 // Slow reference. Independently flip raw windows, recompute the median
@@ -70,6 +70,24 @@ test('G2-12 · shared calendar years across New Year, ties, gaps, median cut and
 });
 
 const cache = process.env.C07_CACHE;
+test('G2-12 · identical rolled closes share signs and repeated years keep both observations',()=>{
+  const years = {entries:['2026-12-31','2027-01-01'],series:[{...fx,year_rolls:{1:31}}],horizons:[5]};
+  const values = {[id]:[[[100,100,-100,100,100]],[[100,100,-100,100,100]]]};
+  const single = api.breadth(years,values,1,rule);
+  const both = api.breadth(years,values,2,rule);
+  assert.deepEqual([...both.counts],[...single.counts]);
+  assert.deepEqual([both.span,both.first,both.last],[5,2021,2025]);
+  years.series[0].year_rolls[1]=1;
+  values[id][0][0][0]=null;
+  const collision=api.breadth(years,values,2,rule);
+  assert.equal(collision.span,4);
+  assert.equal(collision.counts.filter(x=>x===1).length,1);
+  values[id][1][0][0]=-100;
+  assert.ok(api.breadth(years,values,2,rule).counts.every(x=>x===0));
+  delete years.series[0].year_rolls;
+  assert.equal(api.breadth(years,values,2,rule),null);
+});
+
 function publicFiles(){
   const dir = resolve(cache,'seasonality');
   const load = name => fs.readFileSync(resolve(dir,name));

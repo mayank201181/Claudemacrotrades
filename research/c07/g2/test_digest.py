@@ -57,6 +57,18 @@ def test_shared_flip_digest_uses_only_dated_verified_samples(monkeypatch):
         assert "month-end" not in deskpack.seasonality(CUT+timedelta(days=1))[1][1]
 
 
+def test_january_digest_preserves_equal_year_shocks_and_requires_roll_evidence(monkeypatch):
+    cut = date(2026,1,5)
+    row = dict(id="AAA", status="ok", stale=0, last=str(cut), unit="bp", scale=10, year_rolls={"0":1})
+    data = json.dumps({"AAA": [[[40,-40,40,40,40]]]})
+    meta = dict(asof=str(cut), entries=[str(cut)], horizons=[5],
+                sha256={"upcoming.json":hashlib.sha256(data.encode()).hexdigest()}, series=[row])
+    note, = run(monkeypatch, meta, data)
+    assert "16 shared" in note and "(0–0)" in note
+    del row["year_rolls"]
+    assert deskpack.seasonality(cut+timedelta(days=1))[1] == []
+
+
 @pytest.mark.skipif(not os.getenv("C07_CACHE"), reason="optional public snapshot")
 def test_public_digest_against_explicit_sign_flips(monkeypatch):
     root = Path(os.environ["C07_CACHE"]) / "seasonality"

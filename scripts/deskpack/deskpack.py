@@ -248,9 +248,9 @@ def seasonality(today):
     data = json.loads(text)
     h = meta["horizons"].index(5)
     hits, eligible = [], 0
-    # At 5/5, a nonzero sample qualifies in just its own sign pattern
-    # and the reverse. The absolute median is then the median magnitude.
-    flips = [0] * 32
+    # At 5/5 a qualifying sample has the median absolute magnitude. Reuse
+    # a single bit for observations rolled into the same calendar year.
+    universe, candidates = set(), []
     for row in meta["series"]:
         ident, unit, scale = row["id"], row["unit"], row["scale"]
         if (row["last"] != meta["asof"] or row["status"] != "ok" or row.get("stale")
@@ -261,11 +261,14 @@ def seasonality(today):
             continue
         eligible += 1
         recent = sample[:5]
+        rolls = (row.get("year_rolls") or {}).get(str(idx)) if target.month == 1 and target.day <= 6 else 0
+        if type(rolls) is not int or not 0 <= rolls < 2**20:
+            return state + " (entry years unverified, rows withheld)", []
+        years = [i + ((rolls >> i) & 1) for i in range(5)]
+        universe.update(years)
         floor = (4 if unit == "bp" else 0.4) * scale
         if 0 not in recent and median(map(abs, recent)) >= floor:
-            mask = sum(1 << i for i, x in enumerate(recent) if x > 0)
-            flips[mask] += 1
-            flips[31 ^ mask] += 1
+            candidates.append((years, recent))
         mid = median(recent)
         if abs(mid) < floor or any(v*mid <= 0 for v in recent):
             continue
@@ -287,9 +290,17 @@ def seasonality(today):
         hits.append((-len(older), ident, f"- {ident} through {cut} | median {mid/scale:+.2f} {unit}"
                      f" | drop one {min(leave):+.3f} to {max(leave):+.3f} {unit}"
                      f" | earlier five same sign {same}, years 11–20 {prior}{context}"))
+    if not eligible:
+        return state + " (no eligible observations)", []
+    bits = {y: 1 << i for i,y in enumerate(sorted(universe))}
+    flips = [0] * 2**len(bits)
+    for years, recent in candidates:
+        for mask in range(len(flips)):
+            if len({(x > 0) ^ bool(mask & bits[y]) for x,y in zip(recent,years)}) == 1:
+                flips[mask] += 1
     note = (f"Calendar {target}, next 5 local sessions. {len(hits)}/{eligible} eligible with 5/5 same sign and "
             f"|median| ≥0.4 units (4 bp for yields and spreads). "
-            f"32 shared annual sign flips incl. size, median {median(flips):g} names ({min(flips)}–{max(flips)}). "
+            f"{len(flips)} shared annual sign flips incl. size, median {median(flips):g} names ({min(flips)}–{max(flips)}). "
             "Up to six by earlier sample depth then ID. Only confirmed inputs current at the stated cut.")
     return state, [note] + [line for _, _, line in sorted(hits)[:6]]
 

@@ -5,17 +5,62 @@ from bisect import bisect_right
 from calendar import monthrange
 from datetime import date
 from functools import lru_cache
+import json
+from pathlib import Path
 from statistics import median
 
 from history.publication import policy
-from scripts.freshness import is_session
+from scripts.freshness import ISO, is_session
 from . import core
+
+
+# QuantLib 1.44 ql/time/calendars, including years omitted inside a table.
+# Missing lunar and special holidays otherwise silently become working days.
+# See research/c07/g2/verify_calendars.py for the public-source check.
+TABLES = {
+    'CNY': (2004,2026), 'HKD': (2004,2026), 'CNH': (2004,2026),
+    'IDR': (2005,2026), 'INR': (2005,2026), 'KRW': (2004,2050),
+    'MYR': (2015,2027), 'PHP': (2020,2027), 'SGD': (2004,2027),
+    'THB': (2005,2025), 'TWD': (2002,2026),
+}
+_BOT = {int(year): frozenset(days.split()) for year, days in
+        json.loads(Path(__file__).with_name('bot_holidays.json').read_text()).items()}
+
+
+@lru_cache(maxsize=2048)
+def supported(market, year):
+    import holidays
+    if market == 'THB' and year in _BOT:
+        return True
+    if market in TABLES:
+        start, end = TABLES[market]
+        if (market in ('INR', 'SGD') and 2015 <= year <= 2018) or (market == 'SGD' and year == 2011):
+            return False
+        return start <= year <= end
+    if market == 'HUF':
+        from technicals.swap_calendar import _exceptions
+        return year in _exceptions()[0]
+    if market in ('FR', 'DE', 'IT', 'ES', 'COP'):
+        book = holidays.country_holidays('CO' if market == 'COP' else market)
+    elif market == 'FX' or market in ISO - {'USD'}:
+        return True
+    else:
+        book = holidays.financial_holidays('XSIF' if market == 'USD' else market)
+    return (book.start_year or 1) <= year <= (book.end_year or 9999)
 
 
 @lru_cache(maxsize=4096)
 def _month(calendar, year, month):
+    parts = calendar.split('+')
+    if not all(supported(k, year) for k in parts):
+        return ()
+    def open_day(market, day):
+        # Bank of Thailand annual circulars and special Bangkok closings.
+        if market == 'THB' and year in _BOT:
+            return day.weekday() < 5 and day.strftime('%m%d') not in _BOT[year]
+        return is_session(market, day)
     dates = (date(year, month, i) for i in range(1, monthrange(year, month)[1] + 1))
-    return tuple(day for day in dates if is_session(calendar, day))
+    return tuple(day for day in dates if all(open_day(k, day) for k in parts))
 
 
 def _offset(calendar, target):
@@ -25,6 +70,22 @@ def _offset(calendar, target):
     # A closure at the start of a month could put the roll in the previous
     # month. There is then no in-month anchor for this comparison.
     return (days[n-1], len(days)-n) if n else (None, None)
+
+
+def year_rolls(s, entries):
+    """Bits by lookback slot. Only the first six January targets can roll across a year."""
+    rolled = {}
+    for k, entry in enumerate(entries):
+        if entry.month != 1 or entry.day > 6:
+            continue
+        mask = 0
+        for i in range(core.YEARS):
+            target = core.shift_year(entry, i+1)
+            index = s.at_or_before(target)
+            if index is not None and s.d[index].astype(object).year < target.year:
+                mask |= 1 << i
+        rolled[str(k)] = mask
+    return rolled
 
 
 def month_end(s: core.Series, entries, asof: date, years=core.YEARS):
@@ -68,6 +129,8 @@ def month_end(s: core.Series, entries, asof: date, years=core.YEARS):
     def pair(target, left):
         standard, offset = _offset(calendar, target)
         days = _month(calendar, target.year, target.month)
+        if not days:
+            return dict(target=target.isoformat(), unsupported=True, original=None, aligned=None, left=None)
         matched = days[-1-left] if len(days)>left else None
         original = leg(standard) if standard and (target-standard).days <= 6 else None
         return dict(target=target.isoformat(), left=offset, original=original, aligned=leg(matched))
@@ -75,6 +138,9 @@ def month_end(s: core.Series, entries, asof: date, years=core.YEARS):
     rows = []
     try:
         for entry in entries:
+            if not _month(calendar, entry.year, entry.month):
+                rows.append(dict(entry=entry.isoformat(), unsupported=True, years=[]))
+                continue
             reference, left = _offset(calendar, entry)
             if reference is None:
                 rows.append(None)
