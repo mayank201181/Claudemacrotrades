@@ -49,6 +49,7 @@
 | [Daily 2s10s check](slope_review.csv), [source inventory](slope_inputs.csv.gz) | [Which daily curve observations were documented by the decision date](replication.md#daily-curve-availability) for Q12, Q15 and Q20. Includes the prior date needed to assess a switch |
 | [US phase dates](phase_review.csv) | [Inputs behind each match](replication.md#which-phase-set-the-match) at the 63 original US episodes, 137 first alarms and 684 observation dates. Each row is a date, which can have several roles. The final fields describe the vintage comparison only |
 | [Overseas phase dates](international_phase.csv.gz) | [Daily control labels](replication.md#matching-outside-the-us) in the 13 other discovery countries and the OECD aggregate, grouped into intervals. Counts use the previous day at each scheduled month-end |
+| [Two selection tests](selection_ranks.svg), [directional breakdown](selection_mix.svg), [786 targets](selection_mix.csv) | [Direction of the shifted leaders](replication.md#why-the-search-favours-equity-downside), with identical forward eligibility for both sides of each target |
 | [selection_support.csv](selection_support.csv), [selection_limits.csv](selection_limits.csv) | Attainable score ranges with the observed matching margins fixed, across B and for the three B anchors and 20 forward questions |
 | [anchor_neighbours.csv](anchor_neighbours.csv), [surface.csv](surface.csv) | Original event neighbourhood cuts and grouped substitute distributions |
 | [neighbour_support.csv](neighbour_support.csv), [neighbour_cells.csv](neighbour_cells.csv) | Breadth and shared dates of the three B event neighbourhoods and 20 locked US forward questions. Each summary excludes its selected cell. The constituent file also marks the selected cell |
@@ -117,6 +118,7 @@ python -I research/c09/control_dates.py
 python research/c09/evidence.py
 python research/c09/lift_breakdown.py
 python research/c09/revision_path.py --chart
+python research/c09/selection_chart.py
 python research/c09/horizon_paths.py
 python research/c09/month_end.py
 python -I research/c09/odds_chart.py

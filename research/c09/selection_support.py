@@ -57,6 +57,97 @@ def read(name):
         return list(csv.DictReader(f))
 
 
+def leader_mix(work, cells, maximum, need):
+    """Describe all saved top-three slots, retaining duplicates and every direction.
+
+    Count feasible cells only with observed margins. Counts in the 1,000
+    rotations use their own eligibility and are independent of that bound.
+    """
+    from replay_null import RECORD
+    from sample_reuse import design
+
+    read_replay(work, "null", ["per_cell.bin", "ties.csv"])
+    sims = np.memmap(work / "null" / "per_cell.bin", dtype=RECORD, mode="r")
+    target, _, clock = design()
+    assets = read("targets")
+    j = len(assets)
+    assert len(sims) == len(cells) == len(target) == len(clock)
+    assert [int(r["target"]) for r in assets] == list(range(j))
+    forward = cells["forward"] == 1
+    ranked = cells["rankable"] == 1
+    assert np.array_equal(ranked, np.isfinite(sims["score"]))
+    ids = np.flatnonzero(forward)
+    assert np.array_equal(sims["rot_n"][ids[::2]], sims["rot_n"][ids[1::2]])
+    assert np.array_equal(sims["rot_n"][~forward], ranked[~forward].astype(int) * 1000)
+
+    def tally(mask):
+        return np.bincount(target[mask], minlength=j)
+
+    attempted = np.bincount(target, minlength=j)
+    rankable = tally(ranked)
+    within_n = tally(ranked & (need <= cells["n"]))
+    within_support = tally(ranked & (need <= maximum))
+    rotations = np.bincount(target, weights=sims["rot_n"], minlength=j).astype(np.int64)
+    assert rotations.sum() == int(sims["rot_n"].sum()) == 4276146204
+    matched = np.bincount(target[ranked], weights=cells["expected"][ranked] / cells["n"][ranked], minlength=j)
+    leaders = read("null_top3_b")
+    assert [int(r["draw"]) for r in leaders] == list(range(1001))
+    winners = np.array([[int(r[f"cell_{n}"]) for n in (1, 2, 3)] for r in leaders])
+    scores = np.array([[float(r[f"rank_{n}"]) for n in (1, 2, 3)] for r in leaders])
+    assert np.all(np.diff(scores, axis=1) <= 1e-12)
+    questions = target[winners]
+    keys = clock[winners]
+    identities = read("leader_identity")
+    assert len(identities) == len(leaders)
+
+    def counts(x):
+        return np.bincount(x, minlength=j)
+
+    for i, (row, ids, levels, code) in enumerate(zip(leaders, winners, scores, keys, strict=True)):
+        assert len(set(ids)) == 3
+        for a, b in ((0, 1), (0, 2), (1, 2)):
+            if code[a] == code[b]:
+                assert abs(levels[a] - levels[b]) <= 1e-12
+        known = identities[i]
+        assert known["draw"] == row["draw"] and int(known["target"]) == len(set(questions[i]))
+        assert int(known["design"]) == len(set(code))
+    # Verify whether the direction split depends on the deterministic third-place tie break.
+    with (work / "null" / "ties.csv").open() as f:
+        tied = list(csv.DictReader(f))
+    draws = np.array([int(r["draw"]) for r in tied])
+    indices = np.array([int(r["cell"]) for r in tied])
+    values = np.array([float(r["score"]) for r in tied])
+    assert (values >= scores[draws, 2]-1e-12).all()
+    assert np.array_equal(np.bincount(draws), [int(r["with_ties"]) for r in identities])
+    members = set(zip(draws, indices, strict=True))
+    assert len(members) == len(tied)
+    assert all((i,cell) in members for i,ids in enumerate(winners) for cell in ids)
+    inclusive = counts(target[indices[draws > 0]])
+    mix = []
+    hist = questions[1:]
+    slots = [counts(r) for r in hist.T]
+    for k, asset in enumerate(assets):
+        mix.append(
+            dict(
+                **asset,
+                cells=attempted[k],
+                rankable=rankable[k],
+                mean_matched=matched[k] / rankable[k] if rankable[k] else "",
+                within_n=within_n[k],
+                within_matched=within_support[k],
+                shifted_rankable=rotations[k],
+                shifted_first=slots[0][k],
+                shifted_second=slots[1][k],
+                shifted_third=slots[2][k],
+                shifted_slots=sum(slot[k] for slot in slots),
+                shifted_draws=int(np.any(hist == k, axis=1).sum()),
+                shifted_slots_with_ties=inclusive[k],
+                observed_slots=int((questions[0] == k).sum()),
+            )
+        )
+    return mix
+
+
 def tables(work):
     observed = read_replay(work, "observed", ["rows.bin"])
     null = read_replay(work, "null", ["leaders.csv"])
@@ -119,7 +210,9 @@ def tables(work):
         tally(batch, "forward", base & forward)
         tally(batch, "forward_positive", base & forward & better)
     tally(0, "locked", list(selected.values()))
-    return {"selection_support": counts, "selection_limits": specific}
+    mix = leader_mix(work, cells, maximum, need)
+    return {"selection_support": counts, "selection_limits": specific,
+            "selection_mix": mix}
 
 
 def render(rows):

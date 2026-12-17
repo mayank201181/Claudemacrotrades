@@ -399,6 +399,8 @@ The first p-value is the exact matched tail. BH q, stepdown and selection p use 
 
 **How demanding is the search?** With the observed counts and matched rates fixed, nine of 20 questions could never clear it, even with all hits. Q11 would need 15 hits from 13 episodes. Two more, Q09 and Q20, would require more hits than their comparison pools contain in the relevant strata. This limits what a high selection p can tell us about a small effect. [Score limits](study.md#could-these-samples-clear-the-search-threshold)
 
+**Why counting bearish signals can mislead.** Equities took [1,353 of the 3,000 places](selection_mix.svg) across the shifted searches, all on the downside. Both signs had equal eligibility. Low downside base rates make large positive lifts easier to attain. All five equity upside questions on this map would fall short of the cutoff even with perfect hits at their original matched rates. [Direction and the scoring formula](replication.md#why-the-search-favours-equity-downside)
+
 ## Could the desk have seen the turn?
 
 **Eleven assignments disagree with a dated issue. Another 239 lack a complete check in the original release audit.** All 486 onsets remain in the reported odds. The check applies to the exact signal inputs, including both releases for a pair. It says nothing about the accuracy of the terminal market move.

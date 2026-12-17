@@ -14,7 +14,9 @@ SPX was below its 200-session average, the Fed phase was hiking and VIX was high
 
 ## Ranked by the locked discovery order within grade
 
-All 15 are **B**. Each had at least 10 pp of US lift and positive geographic transfer. None survived the search across 11,350,976 questions. The estimates are selected historical frequencies. Treat repeated flags separately and avoid counting related conditions as independent evidence.
+All 15 are **B**. Each had at least 10 pp of US lift and positive geographic transfer. None survived the search across 11,350,976 questions. Repeated and related flags share evidence.
+
+**The search favours equity downside.** A low base rate leaves more room for lift. In 1,000 shifted searches, [all 1,353 equity appearances in the top three](selection_mix.svg) pointed down. Give little weight to the number of bearish flags alone.
 
 **The size of a miss matters.** In Q12, Q15, Q16 and Q17 the index rose on average despite a negative median over 126 sessions. Two of the largest misses describe the same Nasdaq rally. [All five six-month equity distributions](equity_paths.svg)
 

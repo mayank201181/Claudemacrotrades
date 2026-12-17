@@ -26,6 +26,8 @@ The inferred trough or peak belongs to its economic date. Confirmation came a me
 
 ## A1 and A2 | How often would the scan do this by chance?
 
+![The original trio fell below the median of the 1,000 shifted searches. The full discovery grid exceeded the median but fell short of the top five percent.](selection_ranks.svg)
+
 The pinned [C08 screen](https://github.com/mayank201181/Claudemacrotrades/tree/8846f188b0bd13b90871bacee41f002330182bb3/research/c08) ranked 3,710 combinations on four samples, 14,840 rows, within an original 87,291-test family. The subsequent joint supplement raised the full count to 1,121,205 without reranking the 15. The [reconstruction](replay_checks.csv) matched all 252,280 checked fields. Its 37 qualifying rows yielded 25 distinct series and economy pairs. A separate [independent replication](replay_selection.md) matched 25 fields per row, all 15 selected IDs and all 3,000 shifted leaders.
 
 | ID | Original ranking score | Rank p | Max p | Exact episode p | Simulated episode p | Three-way RW p | Assigned transfer pp | Grade · old label |
@@ -169,6 +171,8 @@ Q09 and Q20 face an additional constraint. A stratum can supply no more hits tha
 | Locked | 20 | 9 | 2 | 9 |
 
 The cutoff is the 50th largest full-grid maximum with ties counted against the claim. With 49 exceedances, the plus-one p is 50/1,001. The [calculation](selection_support.py) holds n, the pool and the stratum counts fixed. Actual rotations can change onsets and the matched mix. The table describes how restrictive the search was on these samples. It gives no power estimate and changes no grade. The [23 rows](selection_limits.csv) use B definitions throughout. A1 used the original C08 ranking. [Batch detail](selection_support.csv)
+
+**The search favours equity downside.** Both directions had 632,480 rankable cells. Only 17 upside cells could clear the cutoff with fixed matching counts, against 397,393 downside. Across the shifts, [all 1,353 equity appearances in the top three](selection_mix.svg) pointed down, despite identical eligibility. FX was close to balanced, at 130 down and 125 up. The count of nine bearish and five bullish equity conditions tells us little about market direction. [Mechanism and tie check](replication.md#why-the-search-favours-equity-downside)
 
 ### Sealed transfer
 

@@ -765,6 +765,89 @@ def strict_count():
     print("158,498 strict matched tails, 453 exact ties, 140 original nominal overcounts, none rankable.")
 
 
+def selection_composition():
+    """Decode the published three places in each rotation directly from the roster."""
+    mix = keyed("selection_mix", "target")
+    targets = keyed("targets", "target")
+    assert mix.keys() == targets.keys() and len(mix) == 786
+    for code, t in targets.items():
+        r = mix[code]
+        assert all(r[k] == t[k] for k in t)
+        assert 0 <= int(r["within_matched"]) <= int(r["within_n"]) <= int(r["rankable"]) <= int(r["cells"])
+        assert bool(r["mean_matched"]) == (int(r["rankable"]) > 0)
+        assert int(r["shifted_slots_with_ties"]) >= int(r["shifted_slots"])
+    saved = list(rows("null_top3_b"))
+    picks = sorted({int(r[f"cell_{i}"]) for r in saved for i in (1, 2, 3)}, reverse=True)
+    menu = keyed("menus", "menu", "slot")
+    ids = {}
+    with gzip.open(ROOT / "grid.csv.gz", "rt") as f:
+        for r in csv.DictReader(f):
+            first = int(r["first_cell"])
+            while picks and picks[-1] < first + int(r["size"]):
+                cell = picks.pop()
+                assert cell >= first
+                ids[cell] = menu[r["menu"], str(cell - first)]["target"]
+            if not picks:
+                break
+    assert not picks
+    ranks = [Counter() for _ in range(3)]
+    original = Counter()
+    equity = Counter()
+    draws = Counter()
+    for row in saved:
+        codes = [ids[int(row[f"cell_{i}"])] for i in (1, 2, 3)]
+        if row["kind"] == "observed":
+            original.update(codes)
+            continue
+        for k, c in enumerate(codes):
+            ranks[k][c] += 1
+        draws.update(set(codes))
+        flags = [
+            targets[c]["sign"]
+            for c in codes
+            if targets[c]["mode"] == "forward" and targets[c]["family"] == "equity"
+        ]
+        assert set(flags) <= {"-1"}
+        equity[len(flags)] += 1
+    assert equity == {0: 235, 1: 327, 2: 288, 3: 150}
+    for code, r in mix.items():
+        assert [rank[code] for rank in ranks] == [
+            int(r["shifted_" + key]) for key in ("first", "second", "third")
+        ]
+        assert sum(rank[code] for rank in ranks) == int(r["shifted_slots"])
+        assert int(r["shifted_draws"]) == draws[code] and int(r["observed_slots"]) == original[code]
+
+    def count(field, data):
+        return sum(int(r[field]) for r in data)
+
+    support = keyed("selection_support", "batch", "scope")
+    for scope in ("all", "event", "forward"):
+        data = [r for r in mix.values() if scope == "all" or r["mode"] == scope]
+        assert count("rankable", data) == int(support["0", scope]["rankable"])
+        assert count("within_matched", data) == int(support["0", scope]["within_matched"])
+        assert count("rankable", data) - count("within_n", data) == int(support["0", scope]["above_all_hits"])
+    ties = [r for r in rows("leader_identity") if r["draw"] != "0"]
+    assert count("shifted_slots_with_ties", mix.values()) == count("with_ties", ties) == 3134
+    assert count("shifted_rankable", mix.values()) == 4276146204
+    for code, t in targets.items():
+        if t["sign"] != "1":
+            continue
+        opposite = mix[str(int(code) + 1)]
+        assert opposite["sign"] == "-1"
+        for k in ("family", "instrument", "economy", "horizon", "cells", "rankable", "shifted_rankable"):
+            assert mix[code][k] == opposite[k]
+    for side, base, capacity, slots, inclusive in [("-1", 32.72, 397393, 1353, 1431), ("1", 67.28, 17, 0, 0)]:
+        group = [
+            r for r in mix.values() if r["family"] == "equity" and r["mode"] == "forward" and r["sign"] == side
+        ]
+        assert count("shifted_rankable", group) == 626561061 and count("rankable", group) == 632480
+        assert count("within_matched", group) == capacity
+        assert count("shifted_slots", group) == slots and count("shifted_slots_with_ties", group) == inclusive
+        weighted = sum(float(r["mean_matched"] or 0) * int(r["rankable"]) for r in group)
+        assert round(100 * weighted / count("rankable", group), 2) == base
+    print("Every top-three target and all 786 counts agree. All 1,353 shifted equity slots point down.")
+
+
 def score_range():
     limits = keyed("selection_limits", "id")
     totals = keyed("selection_support", "batch", "scope")
@@ -2661,6 +2744,7 @@ def main():
     archive(args.full)
     strict_count()
     score_range()
+    selection_composition()
     print("All public checks passed, without opening or computing any holdout outcomes.")
 
 
