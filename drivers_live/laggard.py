@@ -230,11 +230,67 @@ def residual_stats(history):
     return int(window.count()), float(window.mean()), float(window.std())
 
 
-def analyse(df, kind, groups, sign=None, asof=None, raw=None):
+def classification(z, peer_z, expected, residual, carried=False):
+    if carried or abs(peer_z) < Z_PEER or not expected:
+        return ""
+    opposite = np.sign(residual) != np.sign(expected)
+    if abs(z) >= Z_LAG:
+        return "laggard" if opposite else "leader"
+    return "near" if opposite and abs(z) >= Z_NEAR else ""
+
+
+def normalized(ch):
+    scale = ch.std()
+    return ch.div(scale.where(scale > 0)).replace([np.inf, -np.inf], np.nan)
+
+
+def refit(weeks, moves, col, peers, flag):
+    """Re-estimate both beta and dispersion. A peer needs both endpoints on each included date."""
+    def basket(panel):
+        cells = panel[peers]
+        return cells.mean(axis=1).where(cells.count(axis=1) >= 3)
+
+    x, y = basket(weeks), weeks[col]
+    p, m = basket(moves), moves[col]
+    paired = x.notna() & y.notna()
+    valid = p.notna() & m.notna()
+    out = dict(weeks=int(paired.sum()), n=int(valid.sum()), peers=int(moves[peers].iloc[-1].count()))
+    if not valid.iloc[-1]:
+        return dict(out, reason="missing own endpoint" if pd.isna(m.iloc[-1]) else "under 3 peers")
+    if out["weeks"] < 30 or out["n"] < 30:
+        return dict(out, reason="under 30 paired weeks or moves")
+    if not x[paired].var() > 0 or not p.std() > 0:
+        return dict(out, reason="flat basket")
+    beta = float(np.clip(y[paired].cov(x[paired]) / x[paired].var(), 0, 3))
+    residual = m - beta * p
+    if not residual.std() > 0:
+        return dict(out, reason="flat residual")
+    z = residual.iloc[-1] / residual.std()
+    state = classification(z, p.iloc[-1] / p.std(), beta * p.iloc[-1], residual.iloc[-1])
+    return dict(out, z=rnd(z), flag=state, changed=state != flag)
+
+
+def sensitivity(col, peers, weeks, moves, observed_weeks, observed_moves, flag, carried):
+    live = moves[peers].iloc[-1].dropna()
+    largest = live.abs().idxmax()
+    others = [k for k in peers if k != largest]
+    return dict(eligible=int(moves[peers].notna().any().sum()), current=len(live), largest=largest,
+                without=dict(reason="own mark carried") if carried else refit(weeks, moves, col, others, flag),
+                observed=refit(observed_weeks, observed_moves, col, peers, flag))
+
+
+def analyse(df, kind, groups, sign=None, asof=None, raw=None, observed=None):
     """Per market: moves, peer moves, betas, residual z per horizon, flag, catch-up direction (+1 = level/USD up)."""
     asof = asof if asof is not None else df.index[-1]
     hist = df.loc[:asof]
     wk = changes(hist.iloc[::-1].iloc[::5].iloc[::-1], 1, kind, sign)  # non-overlapping 5-session changes
+    # Strip pooling, carry and proxy history for the second refit only.
+    if observed is not None:
+        clean = observed.reindex_like(hist)
+        clean_wk = changes(clean.iloc[::-1].iloc[::5].iloc[::-1], 1, kind, sign)
+        weeks, clean_weeks = [normalized(v.tail(FIT // 5 + 1)) for v in (wk, clean_wk)]
+        panels = {h: [normalized(changes(v, h, kind, sign).tail(FIT))
+                      for v in (hist, clean)] for _, h in HORIZONS}
     rows = {}
     for col in df.columns:
         peers = [c for c in df.columns if c != col and groups[c] in PEERS[groups[col]]]
@@ -271,14 +327,16 @@ def analyse(df, kind, groups, sign=None, asof=None, raw=None):
             z, pz = rvz / sd_r, pvz / sd_p
             obs = (raw if raw is not None else df)[col].loc[:asof].last_valid_index()
             carried = int(len(df.loc[obs:asof].index) - 1) if obs is not None else 0
-            lag = (not carried) and abs(z) >= Z_LAG and abs(pz) >= Z_PEER and exp_ != 0 and np.sign(rv) != np.sign(exp_)
-            near = (not carried) and (Z_NEAR <= abs(z) < Z_LAG and abs(pz) >= Z_PEER and exp_ != 0 and np.sign(rv) != np.sign(exp_))
-            lead = (not carried) and abs(z) >= Z_LAG and abs(pz) >= Z_PEER and exp_ != 0 and np.sign(rv) == np.sign(exp_)
+            flag = classification(z, pz, exp_, rv, carried)
             out["h"][name] = {"move": mv, "peer": pv, "expected": exp_, "resid": rv, "z": z, "peer_z": pz, "own_sd": float(sd[col]),
-                              "flag": "laggard" if lag else "leader" if lead else "near" if near else "",
+                              "flag": flag,
                               # the market's own last observation, not the panel date: a level carried forward
                               # over a missing session keeps its real date so the stale label shows
                               "date": (obs or last).date().isoformat(), "carried_sessions": carried}
+            if observed is not None:
+                primary, strict = panels[h]
+                out["h"][name].update(sensitivity(col, peers, weeks, primary, clean_weeks, strict, flag, carried),
+                                      panel_date=str(last.date()))
         rows[col] = out
     return rows
 
@@ -391,7 +449,7 @@ def missing_windows(raw, rows):
 
 
 def build(out_dir, cache_dir):
-    from .build import get, yahoo  # shared fetchers and the 17:00 New York FX close
+    from .build import FX_NATIVE_FROM, get, yahoo  # shared fetchers and the 17:00 New York FX close
     doc = {"schema": 1, "built_at": NOW.isoformat(timespec="seconds"), "expected_session": expected_session().isoformat(), "horizons": [k for k, _ in HORIZONS],
            "thresholds": {"z": Z_LAG, "near_z": Z_NEAR, "peer_z": Z_PEER, "min_prints_5d": MIN_PRINTS, "max_overdue_sessions": MAX_OVERDUE}, "rates": {}, "fx": [], "failures": [], "notes": []}
     # Rates
@@ -399,17 +457,22 @@ def build(out_dir, cache_dir):
         held = update_cache(cache_dir, get)
         groups = {f"{k} {t}Y": RATES[k][2] for k in RATES for t in TENORS}
         for t in TENORS:
-            lv, cnt = {}, {}
+            lv, cnt, direct = {}, {}, {}
             for k in RATES:
                 s, n = rate_series(held, k, t)
                 if len(s) >= 120 and (NOW.date() - s.index[-1]).days <= 7:
                     lv[f"{k} {t}Y"] = s
+                    # rate_series pools only when fewer than three own trades
+                    # exist. An accepted >=3-print day is always unpooled.
+                    direct[f"{k} {t}Y"] = s.where(n >= 3)
                     last5 = sorted(held)[-5:]  # the last five report days, own prints only
                     cnt[f"{k} {t}Y"] = sum(len(held[d].get(f"{k}|{t}", [])) for d in last5)
                 else:
                     doc["failures"].append(f"{k} {t}Y: thin or stale DTCC history")
             df, raw = panel(lv, "bp", with_raw=True)
-            res = analyse(df, "bp", groups, raw=raw)
+            clean = pd.DataFrame(direct)
+            clean.index = pd.to_datetime(clean.index)
+            res = analyse(df, "bp", groups, raw=raw, observed=clean)
             doc["rates"][f"{t}Y"] = rows_out(res, df, "bp", None, {}, cnt, raw)
             doc["failures"].extend(missing_windows(raw, doc["rates"][f"{t}Y"]))
     except Exception as e:  # noqa: BLE001
@@ -417,10 +480,12 @@ def build(out_dir, cache_dir):
         doc["failures"].append(f"rates: {type(e).__name__}")
     # FX
     try:
-        lv, sign, groups = {}, {}, {}
+        lv, sign, groups, direct = {}, {}, {}, {}
         for k, (sym, sg, g) in FX.items():
             try:
                 s = yahoo(sym)
+                # Exclude next-open proxies and any onshore CNH splice.
+                direct[k] = s.loc[FX_NATIVE_FROM:]
                 if k == "USDCNH" and len(s) < FIT:
                     # Yahoo's CNH=X history here starts June 2026; earlier sessions come from USDCNY (CNY=X),
                     # level-matched at the join, for the beta and residual sd only (the trigger uses CNH closes).
@@ -434,7 +499,9 @@ def build(out_dir, cache_dir):
             except Exception as e:  # noqa: BLE001
                 doc["failures"].append(f"{k}: {type(e).__name__}")
         df, raw = panel(lv, "%", with_raw=True)
-        res = analyse(df, "%", {k: "g10" for k in groups}, sign, raw=raw)  # one broad-dollar peer basket
+        clean = pd.DataFrame(direct)
+        clean.index = pd.to_datetime(clean.index)
+        res = analyse(df, "%", {k: "g10" for k in groups}, sign, raw=raw, observed=clean)
         doc["fx"] = rows_out(res, df, "%", sign, {}, None, raw)
         doc["failures"].extend(missing_windows(raw, doc["fx"]))
         for r in doc["fx"]:

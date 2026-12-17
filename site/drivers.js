@@ -38,6 +38,8 @@
       .dv-chips button { font: inherit; font-size: 12.5px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
       .dv-chips button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
       .dv-cell { display: block; white-space: nowrap; }
+      .dv-peer { border-bottom:1px solid var(--line); padding:6px 0; font-size:13px; line-height:1.5; }
+      .dv-peer p { margin:8px 0; }
       .dv-cell .muted { font-size: 11.5px; }
       .dv-detail td { background: var(--panel-2); }
       .dv-detail table.grid { font-size: 12.5px; } .dv-detail table.grid th { position: static; }
@@ -169,6 +171,35 @@
       ${model}${tokyoView(t, esc)}${freezeView(t, esc)}</td></tr>`;
   }
 
+  function peerView(rows, expired, esc) {
+    const detail = (q) => {
+      const sample = ok(q?.n) ? ` · ${q.peers | 0} peers · ${q.weeks | 0} weeks / ${q.n | 0} moves` : '';
+      if (!ok(q?.z)) return `— ${esc(q?.reason || 'unavailable')}${sample}`;
+      const label = `${s(q.z)}σ · ${esc(q.flag || 'none')}`;
+      return (q.changed ? `<b class="dv-hi">changed · ${label}</b>` : label) + sample;
+    };
+    const markets = [];
+    for (const r of rows) {
+      if (expired(r) || r.flag === 'stale' || r.trigger?.status === 'STALE') continue;
+      const tests = Object.entries(r.h || {}).filter(([, v]) => v?.observed && v.without);
+      if (!tests.length) continue;
+      const changed = tests.some(([,v]) => v.without.changed || v.observed.changed);
+      markets.push(`<details class="dv-peer"><summary><b>${esc(r.label || r.key)}</b> ${through(r.obs_date, esc)}
+        ${changed ? '<b class="dv-hi">classification changed</b>' : ''}</summary>
+        ${tests.map(([h,v]) => `<p><b>${esc(h)} · ${s(v.z)}σ · ${esc(v.flag || 'none')}</b>
+          · ${v.current | 0}/${v.eligible | 0} peers at ${esc(v.panel_date)}
+          ${v.carried_sessions ? ' · own mark carried' : ''}<br>
+          Without ${esc(v.largest)} · ${detail(v.without)}<br>
+          Observed only · ${detail(v.observed)}</p>`).join('')}</details>`);
+    }
+    return markets.length ? `<details class="dv-sec"><summary>Peer sensitivity · ${markets.length} markets</summary>
+      <p class="note">Each horizon shows peers contributing now / peers with usable volatility.
+      Primary moves may include carry. Refit excluding the largest absolute move in own σ, then separately
+      using only unpooled, observed endpoints without FX proxies. Each refit needs 3 peers per date,
+      30 paired non-overlapping weeks and 30 paired horizon moves. Classifications precede liquidity and trigger checks.</p>
+      ${markets.join('')}</details>` : '';
+  }
+
   // Markets that have not followed a broad move: residual z against a beta-weighted peer basket, the catch-up
   // direction and the momentum-turn trigger (close beyond MA5 or the prior 5-day close range). A flag, never a gate.
   function laggardBox(L, esc, now) {
@@ -191,7 +222,8 @@
       }
       return false;
     }
-    const all = [...Object.values(L.rates || {}).flat(), ...(L.fx || [])].filter(r => r.flag);
+    const markets = [...Object.values(L.rates || {}).flat(), ...(L.fx || [])];
+    const all = markets.filter(r => r.flag);
     const current = all.filter(r => r.flag !== 'stale' && r.trigger?.status !== 'STALE' && !expired(r));
     const dated = r => `${r.key} (${stamp(r) || 'undated'})`;
     const lvl = (x, kind) => (ok(x) ? (kind === 'bp' ? x.toFixed(3) + '%' : x.toFixed(x >= 100 ? 2 : 4)) : '—');
@@ -222,7 +254,7 @@
       ${stale.length ? `<p class="ti-lag">Stale · flags withheld for ${esc(stale.join(', '))}.</p>` : ''}
       ${L.notes?.length ? `<p class="note small">History · ${esc(L.notes.join('. '))}.</p>` : ''}
       ${thin.length ? `<p class="note small">Thin DTCC tape (under ${L.thresholds?.min_prints_5d ?? 10} prints in 5 days), would flag but not shown as one: ${esc(thin.join(', '))}.</p>` : ''}
-      ${leaders.length ? `<p class="note small">Leaders (ran ahead of their peers): ${esc(leaders.join(', '))}.</p>` : ''}${fails}`;
+      ${leaders.length ? `<p class="note small">Leaders (ran ahead of their peers): ${esc(leaders.join(', '))}.</p>` : ''}${fails}${peerView(markets, expired, esc)}`;
   }
 
   // Recheck the rows at UTC midnight and the file at the first millisecond

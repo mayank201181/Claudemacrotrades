@@ -1,0 +1,78 @@
+"""Synthetic sensitivity and publication checks for G6-18."""
+import json
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from drivers_live import laggard as lag
+
+
+def panel(n=8):
+    rng = np.random.default_rng(20261217)
+    dates = pd.bdate_range(end=str(20261217), periods=600)
+    return pd.DataFrame(rng.normal(size=(len(dates), n)).cumsum(axis=0), index=dates,
+                        columns=[f"M{i}" for i in range(n)])
+
+
+def run(df, **args):
+    return lag.analyse(df, "bp", dict.fromkeys(df, "g10"), **args)
+
+
+def test_refits_match_direct_omission_and_no_new_primary_classifications():
+    raw = panel()
+    legacy = run(raw)
+    res = run(raw, raw=raw, observed=raw)
+    changes = 0
+    for key, item in res.items():
+        for h, v in item["h"].items():
+            assert all(v[k] == x for k, x in legacy[key]["h"][h].items())
+            assert v["current"] == v["eligible"] == len(raw.columns)-1
+            assert v["observed"]["z"] == pytest.approx(v["z"], abs=.00501)
+            assert not v["observed"]["changed"]
+            if v["without"]["changed"]:
+                changes += 1
+                direct = run(raw.drop(columns=v["largest"]))[key]["h"][h]
+                assert v["without"]["z"] == pytest.approx(direct["z"], abs=.00501)
+                assert v["without"]["flag"] == direct["flag"] != v["flag"]
+    assert changes
+    rows = lag.rows_out(res, raw, "bp", None, {})
+    lag.audit({"rates": {"1Y": rows}})
+    json.dumps(rows, allow_nan=False)
+
+
+def test_observed_endpoints_and_insufficient_coverage():
+    raw = panel(5)
+    # A thin pooled own close at one base and a missing peer at the other end.
+    direct = raw.copy()
+    direct.iloc[-22, 0] = np.nan
+    direct.iloc[-1, 1] = np.nan
+    res = run(raw, raw=raw, observed=direct)["M0"]["h"]
+    assert "own" in res["1m"]["observed"]["reason"]
+    assert res["1w"]["current"] == 4 and res["1w"]["observed"]["peers"] == 3
+    assert "z" in res["3m"]["observed"]
+    scarce = run(raw, observed=direct.tail(125))["M0"]["h"]["1w"]
+    assert scarce["observed"]["weeks"] < 30 and "z" not in scarce["observed"]
+    thin = run(raw.iloc[:, :4], observed=raw)["M0"]["h"]["1w"]
+    assert thin["without"]["peers"] == 2 and "z" not in thin["without"]
+    prefix = run(raw, raw=raw, observed=raw, asof=raw.index[-21])
+    raw.iloc[-20:] *= 100
+    assert run(raw, raw=raw, observed=raw, asof=raw.index[-21]) == prefix
+
+
+def test_observed_print_filter_propagates_through_publisher(monkeypatch, tmp_path):
+    raw = panel(6)
+    held = {}
+    names = list(lag.RATES)[:len(raw.columns)]
+    for day, row in raw.iterrows():
+        held[str(day.date())] = {f"{name}|{tenor}": [float(value)/1000]*3
+                                 for name, value in zip(names, row) for tenor in lag.TENORS}
+    own = names[0]
+    held[str(raw.index[-1].date())][f"{own}|1"] = [float(raw.iloc[-1, 0])/1000]
+    monkeypatch.setattr(lag, "update_cache", lambda *args: held)
+    monkeypatch.setattr(lag, "NOW", (raw.index[-1]+pd.Timedelta(days=1)).tz_localize("UTC"))
+    monkeypatch.setattr(lag, "FX", {})
+    doc = lag.build(tmp_path, tmp_path)
+    row = next(r for r in doc["rates"]["1Y"] if r["key"] == f"{own} 1Y")
+    assert row["h"]["1w"]["current"] == len(names)-1
+    assert row["h"]["1w"]["observed"]["reason"] == "missing own endpoint"

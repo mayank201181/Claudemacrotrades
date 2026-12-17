@@ -114,6 +114,47 @@ def frozen(levels, now):
     print("G6-17 SPX", out["first"], out["base"], out["to"], "frozen slopes and contributions", len(pp))
 
 
+def peers(levels, now):
+    from drivers_live import laggard as lag
+
+    names = ["USDJPY", "GBPUSD", "EURUSD", "AUDUSD", "USDCAD", "USDCHF"]
+    series = {k: levels[k] if k in levels else hourly(k, now) for k in names}
+    sign = {k: lag.FX[k][1] for k in names}
+    df, raw = lag.panel(series, "%", with_raw=True)
+    results = lag.analyse(df, "%", dict.fromkeys(names, "g10"), sign, raw=raw, observed=raw)
+    # Alternate real panel with observed NY closes throughout. In production
+    # the strict sample starts at FX_NATIVE_FROM and can initially be shorter.
+    def returns(q, h):
+        return np.log(q / q.shift(h)).mul(pd.Series(sign))
+
+    checked = 0
+    for target, result in results.items():
+        for name, h in lag.HORIZONS:
+            v = result["h"][name]
+            r = returns(df, h).tail(lag.FIT)
+            impact = (r.iloc[-1] / r.std()).drop(target).abs()
+            assert v["largest"] == impact.idxmax()
+            for panel, key, remove in ((raw, "observed", []), (df, "without", [v["largest"]])):
+                include = [k for k in names if k not in [target] + remove]
+
+                def paired(r):
+                    z = r / r.std()
+                    return z[target], z[include].sum(axis=1, min_count=3) / z[include].count(axis=1)
+
+                y, x = paired(returns(panel.iloc[::-5].iloc[::-1], 1).tail(lag.FIT//5+1))
+                mask = x.notna() & y.notna()
+                b = np.clip(np.polyfit(x[mask], y[mask], 1)[0], 0, 3)
+                own, basket = paired(returns(panel, h).tail(lag.FIT))
+                residual = own - b * basket
+                if not np.isfinite(residual.iloc[-1]):
+                    assert "reason" in v[key]
+                    continue
+                assert abs(v[key]["z"] - residual.iloc[-1]/residual.std()) < .00501
+                checked += 1
+    assert checked
+    print("G6-18 Dukascopy through", df.index[-1].date(), "FX refit checks", checked)
+
+
 def main():
     flow = json.loads(read(FLOW))
     cut = datetime.fromisoformat(flow["week_end"]).date()
@@ -125,6 +166,7 @@ def main():
     levels["USDJPY"] = hourly("USDJPY", now)
     tokyo(levels, now)
     frozen(levels, now)
+    peers(levels, now)
 
 
 if __name__ == "__main__":
