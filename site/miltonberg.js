@@ -17,7 +17,8 @@
     const ny = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/New_York' }));
     const d = new Date(ny); if (ny.getHours() < 18) d.setDate(d.getDate() - 1);
     while ([0, 6].includes(d.getDay())) d.setDate(d.getDate() - 1);
-    const due = d.toISOString().slice(0, 10);
+    const p2 = (x) => String(x).padStart(2, '0');
+    const due = `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;   // NY calendar date, no UTC shift
     if (!asOf) return 'no data';
     if (asOf >= due) return '';
     const days = Math.round((Date.parse(due) - Date.parse(asOf)) / 86400000);
