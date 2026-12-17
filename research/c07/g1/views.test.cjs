@@ -9,11 +9,11 @@ const end = new Date(Date.parse(stamp) - 3*3600000).toISOString();
 const wait = () => new Promise(resolve => setImmediate(resolve));
 const vote = {bull_raw:3, bear_raw:1, strength:50, available:4, net:1, bull:2, bear:1,
   bull_studies:[],bear_studies:[],fresh_studies:[],fresh:1,fresh_s1:1,fresh_s2:1,fresh_s3:1,fresh_s5:2};
-async function screen(t, inputs, shard) {
+async function screen(t, inputs, shard, clock=stamp) {
   const dom = new JSDOM('<main></main>', {runScripts:'outside-only',pretendToBeVisual:true});
   t.after(() => dom.window.close());
   const w = dom.window, el = w.document.querySelector('main');
-  w.Date.now = () => Date.parse(stamp);
+  w.Date.now = () => Date.parse(clock);
   const assets = Object.keys(inputs).map(id => ({id, daily:day, weekly:day, status:'fresh',
     weeklyStatus:'fresh', group:'Indices', ...inputs[id].meta}));
   const votes = Object.fromEntries(assets.map(a => [a.id, inputs[a.id].confluence || vote]));
@@ -71,11 +71,18 @@ test('matched bar and source totals separate spot from futures and mask directio
   assert.equal(ui.q('.ti-overview [data-row=SPX] .ti-net').textContent,'—');
 });
 
-test('two aliases with conflicting dates are excluded, not counted twice', async t => {
-  const ui=await screen(t,{GOLD_FUT:{},XAUUSD:{last_bar_end_utc:stamp},A:{}});
-  await ui.click('[data-ovtf=H4]');
-  assert.match(ui.q('.ti-tiles + details').textContent,/2 rows excluded/);
-  assert.equal(ui.q('.ti-tile b').textContent,'1');
+test('conflicting dates, family scores and calendar checks exclude both aliases', async t => {
+  for (const XAUUSD of [{last_bar_end_utc:stamp},{calendar_year:{disagrees:true}},
+    {confluence:{...vote,without_family:{trend:[0,0]}}}]) {
+    const ui=await screen(t,{GOLD_FUT:{},XAUUSD,A:{},GAP:{calendar_year:{blocked:true,missing:'end missing'}}});
+    await ui.click('[data-ovtf=H4]');
+    assert.match(ui.q('.ti-tiles + details').textContent,/2 rows excluded/);
+    assert.match(ui.q('[data-block=overview]').textContent,/stale · end missing/);
+    assert.equal(ui.q('.ti-tile b').textContent,'1');
+  }
+  const future=await screen(t,{A:{}},{},new Date(Date.parse(stamp)-60000).toISOString());
+  assert.equal(future.q('.ti-tile'),null);
+  assert.match(future.q('[data-block=overview]').textContent,/Future or invalid/);
 });
 
 test('retained inputs use their own clock and revision labels are escaped', async t => {

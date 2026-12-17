@@ -48,11 +48,15 @@ def test_matched_contracts_and_digest_once(monkeypatch):
                 D=dict(a,underlying="D",last_bar_end_utc=earlier), Q=dict(a,underlying="Q",current=False))
     diag = matched(rows)
     assert not matched({"A":a}, earlier)
+    assert "4H not current: A" in render(dict(assets={"A":a}, generated_utc=earlier), {})
     assert "2 distinct" in diag and "differ 1/2" in diag and "one family 2/2" in diag
     assert "1 distinct" in matched({**rows, "AA":dict(a,last_bar_end_utc=earlier)})
+    conflict = dict(vote, without_family={"momentum":[0,0]})
+    for alias in [dict(a,confluence=conflict), dict(a,calendar_year={"disagrees":False})]:
+        assert "1 distinct" in matched({**rows, "AA":alias})
     text = render(dict(assets=rows,generated_utc=STAMP.isoformat()), {})
     assert text.count(diag) == 1 and len(text.encode()) < 14_000
-    index = dict(as_of=DAY, assets=[dict(day,id=s,underlying=r["underlying"]) for s,r in rows.items()],
+    index = dict(as_of=DAY, snapshot_utc=STAMP.isoformat(), assets=[dict(day,id=s,underlying=r["underlying"]) for s,r in rows.items()],
                  confluence={"D":{s:vote for s in rows}})
     def get(path, **kwargs):
         if path == "technicals-data/indicators.json":
@@ -64,6 +68,9 @@ def test_matched_contracts_and_digest_once(monkeypatch):
     monkeypatch.setattr(deskpack, "sgt_today", lambda: STAMP.date())
     monkeypatch.setattr(bundle, "get_text", get)
     assert "4/4" in deskpack.technical_checks(STAMP.date())
+    index["snapshot_utc"] = (STAMP + timedelta(hours=1)).isoformat()
+    assert "STALE" in deskpack.technical_checks(STAMP.date(), STAMP)
+    index["snapshot_utc"] = STAMP.isoformat()
     assert "STALE" in deskpack.technical_checks(STAMP.date() + timedelta(days=5))
     spec = SimpleNamespace(loader=SimpleNamespace(exec_module=lambda mod:None))
     monkeypatch.setattr(bundle.importlib.util,"spec_from_file_location",lambda *args:spec)

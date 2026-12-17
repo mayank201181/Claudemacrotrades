@@ -226,8 +226,11 @@
     }
     // Older releases may omit the clock. Keep their original rows, but
     // require a dated bar for the new comparisons and market totals.
-    const currentH4 = h => h?.current && (h.last_bar_end_utc
-      ? Date.parse(h.last_bar_end_utc) <= Date.parse(h4doc.generated_utc)
+    const validBuild = () => index.snapshot_utc ? /(?:Z|\+00:00)$/.test(index.snapshot_utc) &&
+      Date.parse(index.snapshot_utc) <= Date.now() && (!index.as_of || index.snapshot_utc.slice(0,10) === index.as_of)
+      : !index.assets.some(a => a.underlying);
+    const currentH4 = h => h?.current && !h.calendar_year?.blocked && (h.last_bar_end_utc
+      ? /(?:Z|\+00:00)$/.test(h.last_bar_end_utc) && Date.parse(h.last_bar_end_utc) <= Date.parse(h4doc.generated_utc)
       : !h.calendar_year && !h.confluence?.without_family);
     function calendarYear(y, bars) {
       if (!y) return '';
@@ -370,17 +373,20 @@
     // COMEX contracts, but the daily/weekly spot histories are separate.
     function marketSample(live, frame) {
       const unique = new Map(), byDate = new Map();
+      // Compare the complete confluence and annual check like the digest.
+      // JSON object member order carries no meaning.
+      const canonical = (_, v) => v && typeof v === 'object' && !Array.isArray(v) ?
+        Object.fromEntries(Object.keys(v).sort().map(k => [k,v[k]])) : v;
       const metals = {GOLD_FUT:'GC=F', XAUUSD:'GC=F', SILVER_FUT:'SI=F', XAGUSD:'SI=F'};
       for (const {asset, v, h} of live) {
         const id = h ? h.underlying || metals[asset.id] || asset.id : asset.underlying || asset.id;
-        const date = h ? h.last_bar_end_utc : frameDate(asset, frame);
+        const date = h ? h.last_bar_end_utc && new Date(h.last_bar_end_utc).toISOString() : frameDate(asset, frame);
         const cut = h ? h4doc.generated_utc : index.as_of || index.snapshot_utc;
         const existing = unique.get(id);
-        if (!(Date.parse(date) <= Date.parse(cut)) || existing === null ||
-            (existing && (date !== existing.date || v.bull_raw !== existing.v.bull_raw ||
-             v.bear_raw !== existing.v.bear_raw || v.fresh_s1 !== existing.v.fresh_s1))) {
+        const signature = JSON.stringify([date, v, h?.calendar_year || {}], canonical);
+        if (!(Date.parse(date) <= Date.parse(cut)) || existing === null || (existing && signature !== existing.signature)) {
           unique.set(id, null);
-        } else unique.set(id, {date, v, count:(existing?.count || 0) + 1});
+        } else unique.set(id, {date, v, signature, count:(existing?.count || 0) + 1});
       }
       for (const entry of unique.values()) {
         if (!entry) continue;
@@ -400,7 +406,7 @@
       const first = dates[0];
       if (!first) return {caption:'No matched bar dates', details:'', n:0};
       const when = d => frame === 'H4' ? d.date.slice(0,16).replace('T',' ') + ' UTC' : d.date;
-      const caption = `Tiles · ${when(first)} · ${first.scored} scored of ${first.n} distinct markets in ${first.rows} rows`;
+      const caption = `Tiles · ${when(first)} · ${first.scored} scored of ${first.n} distinct market${first.n===1?'':'s'} in ${first.rows} row${first.rows===1?'':'s'}`;
       const skipped = live.length - dates.reduce((n,d) => n + d.rows, 0);
       const before = test => live.filter(r => test(r.v)).length;
       const details = `<details class="ti-guide"><summary>${safe(caption)}</summary>
@@ -426,9 +432,11 @@
         const missing = all.filter(a => !currentH4(h4doc.assets[a.id]));
         if (missing.length) gaps = `<details class="ti-coverage"><summary class="ti-lag">${missing.length} stale or unavailable on 4-hour bars</summary><ul>${missing.map(a => {
           const h = h4doc.assets[a.id];
-          return `<li>${assetLabel(a,frame,h)} · ${h ? 'stale' : 'unavailable'}</li>`;
+          return `<li>${assetLabel(a,frame,h)} · ${h ? 'stale' : 'unavailable'}${h?.calendar_year?.blocked ? ' · '+safe(h.calendar_year.missing) : ''}</li>`;
         }).join('')}</ul></details>`;
       } else {
+        if (!validBuild()) return block('overview','Market overview',frameBtns +
+          '<p class="ti-lag">Future or invalid snapshot. Comparisons withheld.</p>');
         const cutoff = Math.min(Date.now(),Date.parse(index.as_of || index.snapshot_utc));
         live = all.filter(a => status(a,frame) === 'fresh').map(asset => ({asset, v:index.confluence[frame]?.[asset.id]}))
           .filter(r => r.v && r.v.available > 0 && Number.isFinite(r.v.strength) &&
@@ -526,7 +534,7 @@
     }
 
     function inputHistory(asset, report) {
-      if (!report) return '';
+      if (!report || !validBuild() || !(Date.parse(report.stamp) <= Date.parse(index.snapshot_utc || index.as_of))) return '';
       const stamp = text => text?.includes('T') ? text.slice(0,19).replace('T',' ') + ' UTC' : text;
       const names = ids => ids.map(id => studies.get(id)?.name || id).join(', ');
       const stats = row => `${row.first} → ${row.last}${row.session && row.session !== row.last ? ' (session '+row.session+')' : ''}` +

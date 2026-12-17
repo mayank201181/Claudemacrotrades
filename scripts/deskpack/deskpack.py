@@ -269,17 +269,21 @@ def seasonality(today):
     return state, [note] + [line for _, _, line in sorted(hits)[:6]]
 
 
-def technical_checks(today):
+def technical_checks(today, now=None):
     """Largest common-close cohort before side filters. The bundle embeds section 4 once."""
     doc = get("technicals-data/indicators.json")
     date = dt.date.fromisoformat(doc["as_of"])
-    if date > today or fresh_label(str(date), today) != "FRESH":
+    stamp = dt.datetime.fromisoformat(doc["snapshot_utc"]) if doc.get("snapshot_utc") else None
+    if (not stamp or stamp.utcoffset() != dt.timedelta(0) or stamp.date() != date
+            or stamp > (now or dt.datetime.now(dt.timezone.utc)) or (stamp + dt.timedelta(hours=8)).date() > today
+            or fresh_label(str(date), today) != "FRESH"):
         return f"Family check unavailable · STALE or invalid build {date}"
     out, changes = [], []
     for frame, key, flag in (("D", "daily", "status"), ("W", "weeklySession", "weeklyStatus")):
         by_day, unique = {}, {}
         for a in doc["assets"]:
-            if a["id"] in {"USDHKD", "USDTRY"} or a.get("retained") or a[flag] != "fresh" or not a.get(key):
+            if (a["id"] in {"USDHKD", "USDTRY"} or a.get("retained") or a[flag] != "fresh" or not a.get(key)
+                    or (frame == "D" and (a.get("sessions_behind") or 0) > 0)):
                 continue
             bar = dt.date.fromisoformat(a[key])
             v = doc["confluence"][frame][a["id"]]
@@ -300,7 +304,9 @@ def technical_checks(today):
         if frame == "D":
             for a in doc["assets"]:
                 r = a.get("input_change")
-                if not r or a.get("retained") or a["status"] != "fresh" or a["daily"] != str(bar):
+                if (not r or a.get("retained") or a["status"] != "fresh" or a["daily"] != str(bar)
+                        or a["underlying"] not in unique or unique[a["underlying"]] is None
+                        or (a.get("sessions_behind") or 0) > 0):
                     continue
                 first, prior = dt.date.fromisoformat(r["first"]), dt.date.fromisoformat(r["prior"])
                 if first <= prior <= bar:

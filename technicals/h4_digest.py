@@ -53,24 +53,32 @@ def stats_line(r):
             f"(P90 {s['p90']}{u}{mx}, n {s['n']})")
 
 
+def _current_end(row, cutoff):
+    """An empty stamp preserves an undated legacy row, never a comparison."""
+    year = row.get("calendar_year") or {}
+    if not row.get("current") or year.get("blocked"):
+        return None
+    if not row.get("last_bar_end_utc") and not year and not (row.get("confluence") or {}).get("without_family"):
+        return ""
+    try:
+        end = datetime.fromisoformat(row.get("last_bar_end_utc"))
+        if end.utcoffset() == timedelta(0) and (not cutoff or end <= datetime.fromisoformat(cutoff)):
+            return end.isoformat()
+    except (ValueError, TypeError):
+        return None
+
+
 def matched(rows, cutoff=None):
     """The same contract can appear twice. Conflicting versions count zero."""
     unique, dates = {}, {}
     for aid, row in rows.items():
         vote, year = row.get("confluence") or {}, row.get("calendar_year") or {}
-        if (aid in {"USDTRY", "USDHKD"} or not row.get("current") or year.get("blocked")
-                or not row.get("underlying") or not vote.get("available")
-                or not isinstance(vote.get("strength"), (int, float)) or not math.isfinite(vote["strength"])):
+        end = _current_end(row, cutoff)
+        if (aid in {"USDTRY", "USDHKD"} or not end or not row.get("underlying") or not vote.get("available")
+                or type(vote.get("strength")) not in (int, float) or not math.isfinite(vote["strength"])):
             continue
         key = row["underlying"]
-        try:
-            end = datetime.fromisoformat(row.get("last_bar_end_utc"))
-            dated = end.utcoffset() == timedelta(0) and (not cutoff or end <= datetime.fromisoformat(cutoff))
-        except (ValueError, TypeError):
-            dated = False
-        if not dated:
-            continue
-        reading = (end.isoformat(), vote, year)
+        reading = (end, vote, year)
         unique[key] = reading if unique.get(key, reading) == reading else None
     for item in unique.values():
         if item is not None:
@@ -98,7 +106,7 @@ def matched(rows, cutoff=None):
 def render(h4, labels):
     built = str(h4.get("generated_utc", ""))[:16].replace("T", " ")
     rows = h4.get("assets") or {}
-    cur = sorted((a for a, r in rows.items() if r.get("current") and not r.get("calendar_year", {}).get("blocked")),
+    cur = sorted((a for a, r in rows.items() if _current_end(r, h4.get("generated_utc")) is not None),
                  key=lambda a: -abs((rows[a].get("confluence") or {}).get("strength") or 0))
     out = [f"4H + TREND STATS built {built} UTC | descriptive context, not tested as a signal",
            "A 4-HOUR FRAME (New York 17:00 grid, completed bars; same 23 studies as daily). Columns: asset strength(-100..+100,"
