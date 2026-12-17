@@ -18,15 +18,17 @@ SPX was below its 200-session average, the Fed phase was hiking and VIX was high
 
 The December observation is provisional. One fresh onset, five continuations and a return before the minimum spacing elapsed. Six were off. Seven had insufficient coverage or stale releases. An opposite print is dated even if it arrived too recently to enter the window. All market and publication dates, quality flags and the inactive or unknown reasons appear in [odds_now.csv](odds_now.csv). DXY ends on 15 December, one US session behind.
 
-| ID | Grade | Flag | Market · sessions | Run since | Later opposite print | Like-for-like history | Lift pp |
+| ID | Grade | Flag | Market · sessions | Start · month | Later opposite print | Like-for-like history | Lift pp |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| [Q09](#q09) | B | fresh | SPX down · 21 | 2026-12-16 | 2026-11-18 | 17/22 · 77.3% vs 45.1% | +32.2 |
-| [Q10](#q10) | B | continuing | DXY up · 21 | 2026-05-29 | 2026-10-16 · since reversed | 81/156 · 51.9% vs 46.4% | +5.5 |
-| [Q12](#q12) | B | continuing | NDX down · 126 | 2024-09-30 | 2026-07-17 | 64/259 · 24.7% vs 25.3% | -0.6 |
-| [Q18](#q18) | B | continuing | SPX up · 21 | 2026-11-30 | 2025-11-07 | 16/25 · 64.0% vs 62.0% | +2.0 |
-| [Q19](#q19) | B | continuing | RUT up · 63 | 2026-11-30 | — | 162/278 · 58.3% vs 62.4% | -4.1 |
-| [Q01](#q01) | C | continuing | DXY down · 63 | 2026-11-30 | — | 35/59 · 59.3% vs 50.4% | +8.9 |
-| [Q16](#q16) | B | cooldown | NDX down · 126 | 2026-12-16 | 2026-11-02 | 0/6 · 0.0% vs 21.4% | -21.4 |
+| [Q09](#q09) | B | fresh | SPX down · 21 | 2026-12-16 · 1 | 2026-11-18 | 17/22 · 77.3% vs 45.1% | +32.2 |
+| [Q10](#q10) | B | continuing | DXY up · 21 | 2026-05-29 · 8 | 2026-10-16 · since reversed | 81/156 · 51.9% vs 46.4% | +5.5 |
+| [Q12](#q12) | B | continuing | NDX down · 126 | 2024-09-30 · 28 | 2026-07-17 | 64/259 · 24.7% vs 25.3% | -0.6 |
+| [Q18](#q18) | B | continuing | SPX up · 21 | 2026-11-30 · 2 | 2025-11-07 | 16/25 · 64.0% vs 62.0% | +2.0 |
+| [Q19](#q19) | B | continuing | RUT up · 63 | 2026-11-30 · 2 | — | 162/278 · 58.3% vs 62.4% | -4.1 |
+| [Q01](#q01) | C | continuing | DXY down · 63 | 2026-11-30 · 2 | — | 35/59 · 59.3% vs 50.4% | +8.9 |
+| [Q16](#q16) | B | cooldown | NDX down · 126 | 2026-12-16 · 1 | 2026-11-02 | 0/6 · 0.0% vs 21.4% | -21.4 |
+
+**How many distinct runs?** Month counts include the provisional December reading when dating a run. Q12 is in month 28. Its 259 earlier measured continuations came from 23 runs, including 20 observations from the current run. Only two runs had any measured reading this late. At 244 of the 259 decisions, the previous continuation’s 126-session horizon was still open. Q10 is in month eight, a duration reached in 12 of 26 runs with measured continuations. These counts describe dependence. They leave the original frequencies unchanged. [Run counts](run_support.csv) · [Monthly dates and comparison pools](flag_history.csv.gz)
 
 Of 486 US onsets, 81 had a later opposing turn inside the lookback. Another 44 already had one by the decision, too recent to enter the lookback. The last known turn still opposed at least one required leg in 112 cases. For Q09 this was 9/22. For Q10 at the cut an October reversal had itself reversed by 17 November. [Trace every decision](turn_attribution.csv).
 

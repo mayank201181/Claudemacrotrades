@@ -287,6 +287,58 @@ def assess():
     assert displayed == list(table)[:15]
     print("Grade and rank, all era and regime comparisons, snapshot and top 15 agree.")
 
+def run_history():
+    support = keyed("run_support", "id", "status")
+    snapshot = keyed("odds_now", "id")
+    assert len(support) == 60
+    records = defaultdict(list)
+    with gzip.open(ROOT/"flag_history.csv.gz", "rt") as f:
+        for r in csv.DictReader(f):
+            records[r["id"], r["status"]].append(r)
+    observed = Counter()
+    for (q, status), counts in support.items():
+        sample = []
+        for row in records[q, status]:
+            assert row["cell"] == snapshot[q]["cell"]
+            start, d = map(date.fromisoformat, (row["run_start"], row["decision"]))
+            assert start <= d < CUT
+            assert int(row["month_number"]) == 12*(d.year-start.year)+d.month-start.month+1
+            assert (start != d) == (status == "continuing")
+            if row["measured"] == "False":
+                assert not row["hit"] and not row["match_n"] and not row["prior_open"]
+                continue
+            assert row["measured"] == "True" and d < date.fromisoformat(row["end"]) <= CUT
+            assert int(row["hit"]) <= int(row["match_hits"]) <= int(row["match_n"])
+            assert row["prior_end"] == (sample[-1]["end"] if sample else "")
+            assert row["prior_decision"] == (sample[-1]["decision"] if sample else "")
+            assert row["prior_open"] == str(row["prior_end"] > row["decision"])
+            sample.append(row)
+        runs = Counter(x["run_start"] for x in sample)
+        expected = math.fsum(int(x["match_hits"])/int(x["match_n"]) for x in sample)
+        n, hits = len(sample), sum(int(x["hit"]) for x in sample)
+        assert n == int(counts["measured"]) and hits == int(counts["hits"])
+        assert len(records[q, status])-n == int(counts["unmeasured"])
+        assert len(runs) == int(counts["runs"]) and max(runs.values(), default=0) == int(counts["one_run_max"])
+        assert sum(r["prior_open"] == "True" for r in sample) == int(counts["prior_open"])
+        equal(expected, counts["expected"])
+        observed[status] += n
+        flag = snapshot[q]
+        if flag["status"] == status:
+            start = date.fromisoformat(flag["run_start"])
+            age = 12*(CUT.year-start.year)+CUT.month-start.month+1
+            assert age == int(flag["run_month_number"])
+            assert n == int(flag["analogue_n"]) and hits == int(flag["analogue_hits"])
+            equal(expected/n, flag["analogue_matched"])
+            assert len(runs) == int(flag["analogue_runs"])
+            assert int(counts["prior_open"]) == int(flag["analogue_prior_open"])
+            assert runs[flag["run_start"]] == int(flag["analogue_current_run"])
+            aged = {r["run_start"] for r in sample if int(r["month_number"]) >= age}
+            assert len(aged) == int(flag["analogue_runs_reaching_age"])
+    assert observed == {"fresh": 486, "continuing": 3327, "cooldown": 139}
+    assert sum(map(len, records.values())) == 4192
+    print("Active US samples, run ages and open horizons reconcile on all 4,192 historical flags.")
+
+
 def neighbours():
     from statistics import median
     groups = defaultdict(list)
@@ -717,6 +769,7 @@ def main():
     allocation()
     original_three()
     assess()
+    run_history()
     neighbours()
     reuse()
     publication_dates()

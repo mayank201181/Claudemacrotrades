@@ -9,6 +9,7 @@ from detail import definition, first_entries, release_windows
 from panels_b import calculate_state, decisions, family, series, state_symbol
 from signals import FIRST, WINDOWS
 from evidence import load, save
+from run_history import HERE, at_cut, read_histories
 
 
 def iso(value):
@@ -203,11 +204,18 @@ def observe(row, challenged):
 
 def snapshot(odds, red):
     rows = [observe(r, red.loc[r.id]) for r in odds.itertuples(index=False)]
+    # Only annotate the completed status. The historical sample may contain
+    # overlapping months in the same run and cannot influence today's flag.
+    histories = read_histories(HERE/"flag_history.csv.gz")
+    assert set(histories) == {r["id"] for r in rows}
+    for r in rows:
+        r.update(at_cut(r, histories[r["id"]]))
     table = pd.DataFrame(rows)
     order = ["fresh", "continuing", "cooldown", "unknown", "inactive"]
     first = ("id rank grade as_of partial_month switched_on status market direction horizon_sessions "
              "condition reason later_opposite_turn latest_turn_still_opposite analogue analogue_n analogue_hits analogue_share "
-             "analogue_matched analogue_lift_pp").split()
+             "analogue_matched analogue_lift_pp run_month_number analogue_runs analogue_runs_reaching_age "
+             "analogue_prior_open analogue_current_run").split()
     table = table.reindex(columns=first + [k for k in table if k not in first])
     return (table.assign(idx=table.status.map(order.index))
             .sort_values(["idx", "rank"]).drop(columns="idx").reset_index(drop=True))

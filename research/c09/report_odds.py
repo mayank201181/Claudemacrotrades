@@ -191,13 +191,18 @@ def at_cut(data):
     now = data["now"]
     active = now[now.status.isin(["fresh", "continuing", "cooldown"])]
     assert Counter(now.status) == dict(fresh=1, continuing=5, cooldown=1, unknown=7, inactive=6)
+    benchmark = active.set_index("id").loc["Q12"]
+    assert (benchmark.analogue_n, benchmark.analogue_runs, benchmark.analogue_runs_reaching_age,
+            benchmark.run_month_number, benchmark.analogue_current_run, benchmark.analogue_prior_open
+            ) == (259, 23, 2, 28, 20, 244)
     rows = []
     for r in active.itertuples():
         dates = ", ".join(t for t in (r.leg1_opposite_since, r.leg2_opposite_since) if pd.notna(t)) or "—"
         if r.later_opposite_turn and not r.latest_turn_still_opposite:
             dates += " · since reversed"
         rows.append([anchor(r.id), r.grade, r.status, f"{r.market} {r.direction} · {r.horizon_sessions}",
-                     r.run_start, dates, f"{count(r.analogue_hits, r.analogue_n)} · {pct(r.analogue_share)} "
+                     f"{r.run_start} · {int(r.run_month_number)}", dates,
+                     f"{count(r.analogue_hits, r.analogue_n)} · {pct(r.analogue_share)} "
                      f"vs {pct(r.analogue_matched)}", pts(r.analogue_lift_pp)])
     return [
         "## Flags at the cut",
@@ -206,7 +211,14 @@ def at_cut(data):
         "An opposite print is dated even if it arrived too recently to enter the window. "
         "All market and publication dates, quality flags and the inactive or unknown reasons appear in "
         "[odds_now.csv](odds_now.csv). DXY ends on 15 December, one US session behind.",
-        table(["ID", "Grade", "Flag", "Market · sessions", "Run since", "Later opposite print", "Like-for-like history", "Lift pp"], rows),
+        table(["ID", "Grade", "Flag", "Market · sessions", "Start · month", "Later opposite print", "Like-for-like history", "Lift pp"], rows),
+        "**How many distinct runs?** Month counts include the provisional December reading when dating "
+        "a run. Q12 is in month 28. Its 259 earlier measured continuations came from 23 runs, including "
+        "20 observations from the current run. Only two runs had any measured reading this late. "
+        "At 244 of the 259 decisions, the previous continuation’s 126-session horizon was still open. "
+        "Q10 is in month eight, a duration reached in 12 of 26 runs with measured continuations. "
+        "These counts describe dependence. They leave the original frequencies unchanged. "
+        "[Run counts](run_support.csv) · [Monthly dates and comparison pools](flag_history.csv.gz)",
         "Of 486 US onsets, 81 had a later opposing turn inside the lookback. Another 44 already had "
         "one by the decision, too recent to enter the lookback. The last known turn still opposed at "
         "least one required leg in 112 cases. For Q09 this was 9/22. For Q10 at the cut an October "
