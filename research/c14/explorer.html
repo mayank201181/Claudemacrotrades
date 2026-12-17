@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>C14 • Conditional returns</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f2;color:#182d37;font:15px/1.45 system-ui,sans-serif}
+main{max-width:1180px;margin:auto;padding:18px}header{border-top:5px solid #086965;padding:16px 0}
+small{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#176864;font-weight:700}
+h1,h2{margin:4px 0;font-weight:620;line-height:1.2}h1{font-size:clamp(26px,4vw,38px);letter-spacing:-.03em}
+h2{font-size:20px}p{margin:8px 0;color:#465960;max-width:98ch}
+section{margin:18px 0}form,.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+label{display:grid;gap:3px;font-size:13px;color:#395465;flex:1 1 120px;min-width:0}
+.wide{flex:3 1 270px}.full{flex:1 0 100%}input,select{font:inherit;color:#123540;padding:9px;background:white;
+border:1px solid #aebfbd;border-radius:4px;max-width:100%;width:100%;font-size:15px}
+.scroll{overflow:auto;background:white;border:1px solid #d6dedb;margin:10px 0;border-radius:5px}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:8px;white-space:nowrap;border-bottom:1px solid #e5ece8;text-align:right}
+th:first-child,td:first-child{position:sticky;left:0;text-align:left;background:#fff}
+thead th,thead th:first-child{background:#203f49;color:white;font-weight:500}
+tr.hot td{background:#dfefea;color:#154c47;font-weight:600}
+tr:hover td{background:#edf5f4}button{font:inherit;color:#126866;text-decoration:underline;background:none;border:0;cursor:pointer}
+summary{cursor:pointer;font-weight:600}details{padding:10px 0}#hint{font-size:13px}
+#download{background:#096960;color:white;border-radius:5px;padding:10px 14px;text-decoration:none;font-size:14px}
+#download:disabled{background:#697d7a;cursor:default}
+@media(max-width:600px){main{padding:12px}th,td{padding:7px 5px}select,input{font-size:16px}}
+</style></head>
+<body><main>
+<header><small>C14 &nbsp; / &nbsp; Public observations through 16 Dec 2026</small>
+<h1>What followed the reading?</h1>
+<p>Compare a catalyst with its absence, all matched daily starts and all readings in the same cell. Each cell pools a row type, direction, market role, unit and score band across instruments.</p></header>
+<form id="filters">
+<label>Source<select id="tab"></select></label><label>Band<select id="band"></select></label>
+<label class="wide">Cell number or text<input type="search" id="query" placeholder="e.g. cftc, momentum, leg_a"></label>
+<label>Sample<select id="sample"><option value="1">Populated</option><option value="20">At least 20 at 2d</option><option value="0">Include empty</option></select></label>
+<label class="full">Reading<select id="cell"></select></label></form>
+<p id="hint"></p>
+<section>
+<div class="tools">
+<label class="wide">Catalyst<select id="test"></select></label>
+<label>Other catalysts<select id="mode"><option>Inclusive</option><option>Exact</option></select></label>
+<label>Detail<select id="half"><option>Whole sample</option><option>Earlier half</option><option>Later half</option></select></label>
+<button type="button" id="download" disabled>Save 87 rows as CSV</button>
+</div>
+<p id="note" role="status"></p>
+<div class="scroll" id="detail"></div>
+<details><summary>How to interpret the numbers</summary>
+<p>Returns are in horizon σ. Up and down are in the outcome quote. Flats remain in n. MFE and MAE are median excursions in the signal direction. For a direction-free row, up is favourable only by convention. Hybrid joint measures the weaker signed leg as a percentage of its own strike. Several outcomes can share one date.</p>
+<p>Below 20 observations is thin. A median outside the matched daily interquartile range is continuation when aligned with the signal and reversal when opposed. Inside the range reads nothing. These are overlapping descriptions. Several labels can identify exactly the same observations.</p>
+<p>Inclusive counts a catalyst or pair even when more fire. Exact requires all seven states observed and excludes supersets from both arms for singles and pairs. Without a pair means at least one member is absent among assessed cases. For 3+ the comparator has at most two. Missing evidence stays outside uncertain comparisons. The focal turn and leader-only turn exclude each other.</p>
+<p>Each arm splits at its own middle observation, with all ties on the split date in the later half. The change band includes extra CFTC participants and lower-score changes. Coverage varies by vintage. See the accompanying study for sources and clock conventions.</p>
+</details></section>
+<section><div class="tools"><h2>All 29 comparisons</h2>
+<label style="max-width:150px">Horizon<select id="horizon"><option>2</option><option selected>5</option><option>10</option></select></label></div>
+<p>Choose any row to inspect all horizons above. Medians use the whole sample. Excluded counts include unclassified events and, in exact mode, excluded supersets.</p>
+<div class="scroll" id="grid"></div></section></main>
+<script>
+'use strict';
+const labels=/*TESTS*/, fields=/*METRICS*/, columns=/*COLUMNS*/, catalog=/*DATA*/;
+const $=id=>document.getElementById(id), names=['','Meeting or speech','Data','Seasonal shift','MA5 turn','Peer turn','Change into event','Run-up'];
+const title=x=>x==='3+'?'3+ · Three or more':x+' · '+x.split('+').map(i=>names[i]).join(' + ');
+const write=(node,tag,text)=>{const el=document.createElement(tag);el.textContent=text;node.append(el);return el};
+const option=(id,text,value)=>{const o=write($(id),'option',text);o.value=value};
+const count=v=>Number(v).toLocaleString('en-US'), fmt=v=>v===''?'—':Number(v).toFixed(3);
+const line=r=>['#'+r[0],r[1],r[2],r[3],{'1':'↑','0':'neutral','-1':'↓'}[r[4]],r[5],r[6],r[7]].join(' · ');
+let token=0, current;
+function filter(){
+ const key=$('query').value.trim().toLowerCase(),prev=$('cell').value;
+ const rows=catalog.filter(r=>(!$('tab').value||r[1]===$('tab').value)&&(!$('band').value||r[7]===$('band').value)
+ &&r[8]>=Number($('sample').value)&&(!key||(/^#?\d+$/.test(key)?r[0]===key.replace('#',''):line(r).toLowerCase().includes(key))));
+ rows.sort((a,b)=>b[8]-a[8]);$('cell').replaceChildren();
+ for(const r of rows)option('cell',line(r)+' · 2d n '+count(r[8]),r[0]);
+ if(rows.some(r=>r[0]===prev))$('cell').value=prev;
+ $('hint').textContent=count(rows.length)+' matching cells, largest 2d samples first.';load();
+}
+async function load(){
+ const id=++token, r=catalog.find(x=>x[0]===$('cell').value);
+ current=null;$('download').disabled=true;$('detail').replaceChildren();$('grid').replaceChildren();
+ if(!r||!r[8]){$('note').textContent=r?'No observations in this cell at any horizon.':'No matching cell.';return}
+ try{
+ const bytes=Uint8Array.from(atob(r[9]),c=>c.charCodeAt(0));
+ const decoded=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
+ if(id!==token)return;
+ const [values,views]=decoded;
+ current=[values.map(v=>Object.fromEntries(fields.map((k,i)=>[k,v[i]]))),views];
+ $('download').disabled=false;draw();
+ }catch(e){$('note').textContent='This file needs a current browser with gzip support.'}
+}
+$('download').onclick=()=>{
+ if(!current)return;
+ const row=catalog.find(r=>r[0]===$('cell').value), [stats,views]=current, mode=$('mode').selectedIndex;
+ const lines=[columns];
+ views[mode].forEach((v,i)=>{
+  const arms=v.slice(6).flatMap(k=>fields.map(field=>stats[k][field]));
+  lines.push([...row.slice(0,8),labels[i%29],[2,5,10][Math.floor(i/29)],...v.slice(0,6),...arms]);
+ });
+ const csv=lines.map(r=>r.map(s=>'"'+String(s).replaceAll('"','""')+'"').join(',')).join('\r\n')+'\r\n';
+ const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+ const link=document.createElement('a');
+ link.href=url;link.download='c14-'+row[0]+'-'+(mode?'exact':'inclusive')+'.csv';link.click();
+ setTimeout(()=>URL.revokeObjectURL(url),10000);
+};
+function table(id,columns){
+ const box=$(id);box.replaceChildren();const t=write(box,'table',''),head=write(write(t,'thead',''),'tr','');
+ for(const c of columns)write(head,'th',c);const body=write(t,'tbody','');
+ return (values,active=false)=>{const tr=write(body,'tr','');if(active)tr.className='hot';for(const v of values)write(tr,'td',v);return tr};
+}
+function draw(){
+ if(!current)return;
+ const [stats,views]=current, view=views[$('mode').selectedIndex], selected=$('test').selectedIndex;
+ const prefix=['','first_','second_'][$('half').selectedIndex];
+ const detail=table('detail',['Days · sample','n','Mean σ','Median σ','Up','Down','MFE σ','MAE σ',prefix?'Read':'Dates','Read / split date']);
+ const arms=['With','Without','Daily base','All readings'];
+ const notes=[];
+ [2,5,10].forEach((h,i)=>{
+  const row=view[29*i+selected],reads=[row[1],row[2],'base',row[3]];
+  notes.push(h+'d excluded '+count(row[0]));
+  if(row[4]==='0'||Number(row[5]))notes.push(h+'d daily replay differs from C13');
+  row.slice(6).forEach((k,j)=>{
+    const s=stats[k], n=s[prefix+'n'], read=Number(n)<20?'thin':prefix?'—':reads[j];
+    detail([h+'d · '+arms[j],count(n),fmt(s[prefix+'mean']),fmt(s[prefix+'median']),count(s[prefix+'up']),count(s[prefix+'down']),
+      fmt(s[prefix+'mfe']),fmt(s[prefix+'mae']),prefix?read:count(s.dates),prefix?s.second_start||'—':read],j===0);
+  });
+ });
+ $('note').textContent=notes.join(' · ')+'. Compare the number of dates with n before interpreting the split.';
+ const add=table('grid',['Condition','With n','With σ','Without n','Without σ','Daily n','Daily σ','Excluded','Read']);
+ labels.forEach((label,i)=>{
+  const row=view[$('horizon').selectedIndex*29+i], [yes,no,base]=row.slice(6).map(k=>stats[k]);
+  const tr=add(['',count(yes.n),fmt(yes.median),count(no.n),fmt(no.median),count(base.n),fmt(base.median),count(row[0]),row[1]],i===selected);
+  write(tr.firstChild,'button',title(label)).onclick=()=>{$('test').selectedIndex=i;draw();$('test').scrollIntoView({block:'center'})};
+ });
+}
+for(const [id,i] of [['tab',1],['band',7]]){
+ option(id,'All','');for(const v of Array.from(new Set(catalog.map(r=>r[i]))).sort())option(id,v,v);
+}
+labels.forEach(x=>option('test',title(x),x));
+$('filters').onsubmit=e=>e.preventDefault();
+for(const id of ['query','tab','band','sample'])$(id).oninput=filter;
+$('cell').onchange=load;for(const id of ['mode','test','half','horizon'])$(id).onchange=draw;
+filter();
+</script></body></html>
