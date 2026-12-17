@@ -7,13 +7,13 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from analogs import capex, daily, markets, packed, paths, publish, summary
+from analogs import capex, daily, macro, markets, packed, paths, publish, summary
 
 
 NOW = pd.Timestamp(str(20261215), tz="UTC") + pd.Timedelta(hours=23)
 
 
-def make_edition():
+def make_edition(macro_pages=None):
     ix = pd.bdate_range(end=NOW.tz_localize(None).normalize(), periods=1100)
     rng = np.random.default_rng(20261215)
     groups = {"Equities":["SPX", "NDX", "SOX", "NKY", "KOSPI"],
@@ -52,7 +52,7 @@ def make_edition():
     def page(name):
         return [{**cases[0], "id":name}]
     return publish.build(NOW, rows, books, clocks, report,
-                         dict(cases=cases, macro=page("macro-broad-SPX"), capex=capex._filings(day)))
+                         dict(cases=cases, macro=macro_pages or page("macro-broad-SPX"), capex=capex._filings(day)))
 
 
 def write(folder, files):
@@ -90,6 +90,27 @@ def test_publication_deterministic_bounded_and_guarded(tmp_path):
     (tmp_path/"raw.csv").write_text("unlisted file")
     with pytest.raises(ValueError, match="Unexpected output"):
         publish.verify(tmp_path)
+
+
+def test_reject_unreleased_h15_even_with_matching_charts_digest_and_hashes(tmp_path):
+    # The synthetic edition is after the US close and that day's H.15 release.
+    # The latest eligible observation is still the previous session.
+    rng = np.random.default_rng(20261217)
+    day = NOW.tz_localize(None).normalize()
+    months = pd.period_range(end=day, periods=150, freq="M")
+    x = pd.DataFrame(rng.normal(size=(len(months), 6)), index=months,
+                     columns=["IP", "CPI", "Jobless", "Fed", "TIPS", "CP"])
+    for observed in (day-pd.Timedelta(days=1), day):
+        x.attrs["daily_observations"] = {k: {str(months[-1]): observed.date().isoformat()}
+                                         for k in ("CP", "TIPS")}
+        pages = macro._panel(x, {}, day, macro.BROAD)
+        files = make_edition(pages)
+        write(tmp_path, files)
+        if observed < day:
+            assert publish.verify(tmp_path) == json.loads(files["index.json"])["build_id"]
+        else:
+            with pytest.raises(ValueError, match="Daily state clock"):
+                publish.verify(tmp_path)
 
 
 def test_reject_corruption_and_mixed_builds(tmp_path):
