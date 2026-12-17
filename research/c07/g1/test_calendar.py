@@ -29,6 +29,11 @@ def test_gap_at_expected_anchor_is_not_replaced_with_previous_day():
     missing = year.compare("EURUSD", "EURUSD=X", without, bars, None)
     assert "direction" not in missing and "start" not in missing
     assert missing["observed"] == result["observed"] - 1
+    # Keep a partial terminal bar. Its last available quote must not stand
+    # in for a missing, already-due local close.
+    partial = tape(hours.index[:-1].append(pd.DatetimeIndex([hours.index[-1] - HOUR])))
+    masked = year.compare("EURUSD", "EURUSD=X", partial, h4.four_hour(partial, cut, fx=True), None)
+    assert masked["missing"] == "end closing hour absent" and "direction" not in masked
 
 
 @pytest.mark.parametrize("end", [DAY, DAY - pd.Timedelta(days=2)])
@@ -44,6 +49,7 @@ def test_source_hours_stop_at_last_completed_grid_bar(monkeypatch, end):
     row = h4.one({"id": "EURUSD", "group": "FX G10"}, cut.tz_convert("UTC"))
     check = row["calendar_year"]
     assert check["fixed_start_utc"] == closed.index[-1513].isoformat()
+    assert check["fixed_days"] == (end.date() - closed.index[-1513].tz_convert(NY).date()).days
     assert check["fixed"] == "bear" and check["direction"] == "bull" and check["disagrees"]
     assert "momentum12" in row["bear_studies"] and check["observed"] == check["scheduled"]
     assert pd.Timestamp(check["start_utc"]).tz_convert(NY).hour == 17

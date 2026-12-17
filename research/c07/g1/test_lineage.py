@@ -45,7 +45,8 @@ def release(root, frame, at):
     return shard["lineage"], shard["rows"]
 
 
-def test_revisions_do_not_borrow_an_appended_close(tmp_path):
+def test_revisions_do_not_borrow_an_appended_close(tmp_path, monkeypatch):
+    from scripts.deskpack import deskpack
     frame = sample()
     start, _ = release(tmp_path, frame, END)
     older = frame.index[-103]
@@ -64,6 +65,11 @@ def test_revisions_do_not_borrow_an_appended_close(tmp_path):
     assert "sma535" in month["effect"]["changed"] and "ichimoku" in month["effect"]["availability"]
     assert cells["sma535"]["D"][1] == "bull"  # new observation has undone the revision
     assert report["windows"]["W"]["ALL"]["now"]["close_only"] == 1
+    index = json.loads((tmp_path/"public/indicators.json").read_bytes())
+    monkeypatch.setattr(deskpack, "get", lambda *args: index)
+    digest = deskpack.technical_checks(NEXT.date())
+    assert f"US10Y {NEXT.date()} first edit {older.date()}" in digest and f"prior close {END.date()}" in digest
+    assert "states changed" in digest and len(digest.encode()) < 550
     assert release(tmp_path, frame, NEXT)[0] == report
     assert release(tmp_path, frame, NEXT + pd.Timedelta(hours=1))[0]["windows"]["D"]["ALL"]["first_change"] is None
 
@@ -119,3 +125,12 @@ def test_kernel_change_and_future_cache_withhold_attribution(tmp_path, monkeypat
     older, _ = release(tmp_path, sample(), END + pd.Timedelta(hours=1))
     assert older["previous"] is None and older["windows"]["D"]["ALL"]["prior"] is None
     assert release(tmp_path, frame, END + pd.Timedelta(hours=3))[0]["previous"] == revised["stamp"]
+
+
+def test_no_vault_writer_can_follow_a_link_into_public_output(tmp_path):
+    for d in ("private", "public"):
+        (tmp_path/d).mkdir()
+    (tmp_path/"private/indicator-lineage").symlink_to(tmp_path/"public", target_is_directory=True)
+    with pytest.raises(ValueError, match="lineage directory"):
+        release(tmp_path, sample(), END)
+    assert not list((tmp_path/"public").iterdir())

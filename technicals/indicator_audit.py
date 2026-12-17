@@ -137,7 +137,7 @@ def audit_indicator_output(root, legacy, *, allow_legacy=False):
     sizes = []
     for meta, original in zip(idx["assets"], legacy["assets"]):
         asset = original["id"]
-        require(type(meta) is dict and set(meta) - {"historyWarning", "retained", "bar_note", "underlying", "lineage_id"} == {*META_KEYS, "weeklySession", *keys}
+        require(type(meta) is dict and set(meta) - {"historyWarning", "retained", "bar_note", "underlying", "lineage_id", "input_change"} == {*META_KEYS, "weeklySession", *keys}
                 and meta.get("bar_note") == original.get("bar_note"),
                 "indicator asset metadata")
         if not allow_legacy or "underlying" in meta:
@@ -168,7 +168,7 @@ def audit_indicator_output(root, legacy, *, allow_legacy=False):
         sizes.append(card.stat().st_size)
         fields(shard, {"schema", "build_id", "asset", "rows", "lineage", *keys},
                "schema build_id asset rows".split(), ("rows","lineage"))
-        if "lineage" in shard or "lineage_id" in meta:
+        if "lineage" in shard or "lineage_id" in meta or "input_change" in meta:
             require(asset in lineage.SOVEREIGN and meta["daily"] and "lineage_id" in meta, "lineage scope")
             lineage.audit(shard.get("lineage"), meta, idx["snapshot_utc"] or idx["as_of"])
         elif not allow_legacy:

@@ -167,7 +167,7 @@ def build_token(index, cards):
 
 
 def write_indicator_files(stage, legacy, assets, cards, reports=None):
-    from .lineage import identifier
+    from .lineage import digest_fields, identifier
 
     reports = reports or {}
     # A retained card may have a different last bar. Add build-specific
@@ -193,7 +193,9 @@ def write_indicator_files(stage, legacy, assets, cards, reports=None):
         idx["leaders"][timeframe] = leaders(assets, counts, timeframe)
     for item in idx["assets"]:
         if item["id"] in reports:
-            item["lineage_id"] = identifier(reports[item["id"]])
+            report = reports[item["id"]]
+            item["lineage_id"] = identifier(report)
+            item.update(digest_fields(item, report))
     idx["build_id"] = build_token(idx, cards)
     header = {"schema": 1, "build_id": idx["build_id"]}
     (stage / "indicator-assets").mkdir()

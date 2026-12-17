@@ -83,6 +83,14 @@ def _coverage(asset, frame, panel, start):
                 vintage=identifier([asset, frame, window]))
 
 
+def _states(asset, frame, panel):
+    bars = pd.DataFrame.from_dict({day:row[:4] for day,row in panel.items()}, orient="index",
+                                  columns=["open", "high", "low", "close"], dtype=float).sort_index()
+    bars.index = pd.to_datetime(bars.index)
+    bars.attrs.update(asset=asset, asset_class="Rates")
+    return {key:cell["state"] for key,cell in latest(bars, frame).items()}
+
+
 def _impact(asset, frame, old, current, states, edits):
     """Counterfactual at the previous observed bar. Do not append new bars."""
     replay = dict(old)
@@ -93,11 +101,7 @@ def _impact(asset, frame, old, current, states, edits):
             replay.pop(day)
     if max(old) not in replay:
         return None
-    bars = pd.DataFrame.from_dict({day:row[:4] for day,row in replay.items()}, orient="index",
-                                  columns=["open", "high", "low", "close"], dtype=float).sort_index()
-    bars.index = pd.to_datetime(bars.index)
-    bars.attrs.update(asset=asset, asset_class="Rates")
-    next_states = {key:cell["state"] for key,cell in latest(bars, frame).items()}
+    next_states = _states(asset, frame, replay)
     comparable = {k for k in states if states[k] is not None and next_states[k] is not None}
     return dict(matched=len(comparable), changed=sorted(k for k in comparable if next_states[k] != states[k]),
                 availability=sorted(k for k in states if (states[k] is None) != (next_states[k] is None)))
@@ -109,6 +113,9 @@ def _windows(asset, frame, panel, previous, same_kernel):
     # Revisions include corrected values, source/coverage switches, removals
     # and historical additions. Pure appends do not qualify.
     changed = sorted(d for d in old.keys() | panel.keys() if cutoff and d <= cutoff and old.get(d) != panel.get(d))
+    if changed and same_kernel:
+        # The previous state must also reproduce under today's installation.
+        same_kernel = _states(asset, frame, old) == previous["states"][frame]
     effects, windows = {}, {}
     for name, months in WINDOWS.items():
         start = str((pd.Timestamp(max(panel)) - pd.DateOffset(months=months)).date()) if months else ""
@@ -155,6 +162,8 @@ def describe(root, meta, frames, card, build, pending):
     held = bool(meta.get("retained"))
     stamp = build
     path = root / "indicator-lineage" / f"{asset}.json.gz"
+    if path.parent.is_symlink():
+        raise ValueError("Invalid private lineage directory")
     previous = _read(path, asset)
     kernel = retained.spec_hash(asset)[:20]
     if held:
@@ -191,6 +200,18 @@ def remember(pending):
     for path, payload in pending.items():
         charts.private_dir(path.parent)
         charts.atomic_bytes(path, payload)
+
+
+def digest_fields(meta, report):
+    """A bounded delta for section 4 without another set of shard requests."""
+    day = report["windows"].get("D", {}).get("ALL")
+    if not day or not day["first_change"] or meta.get("retained") or meta["status"] != "fresh":
+        return {}
+    effect = day["effect"]
+    item = dict(first=day["first_change"], prior=day["prior"]["session"])
+    if effect:
+        item.update(matched=effect["matched"], changed=len(effect["changed"]), availability=len(effect["availability"]))
+    return {"input_change":item}
 
 
 def _token(text):
@@ -230,14 +251,18 @@ def audit(report, meta, build):
             or (meta.get("retained") and not windows)), "lineage frames")
     for tf, views in windows.items():
         require(type(views) is dict and "ALL" in views and set(views) <= WINDOWS.keys(), "lineage horizons")
-        for w in views.values():
+        for name, w in views.items():
             require(type(w) is dict and set(w) == {"now","prior","first_change","effect"}, "lineage window")
             _check_counts(w["now"], current[0], tf)
             session = ends[tf] if tf == "D" else meta["weeklySession"]
             require(w["now"]["last"] == ends[tf] and w["now"]["session"] == session, "lineage endpoint mismatch")
+            if months := WINDOWS[name]:
+                start = (pd.Timestamp(ends[tf]) - pd.DateOffset(months=months)).date().isoformat()
+                require(views["ALL"]["now"]["first"] <= start <= w["now"]["first"], "lineage horizon mismatch")
             old = w["prior"]
             if old is not None:
-                require(prior and old["last"] <= ends[tf], "lineage prior endpoint")
+                require(prior and old["last"] <= ends[tf] and (not months or old["first"] >= start),
+                        "lineage prior endpoint")
                 _check_counts(old, snapshot(prior)[0], tf)
             changed = w["first_change"]
             if changed is not None:
@@ -253,3 +278,5 @@ def audit(report, meta, build):
                 require(type(effect["matched"]) is int and not set(effect["changed"]) & set(effect["availability"])
                         and len(effect["changed"]) <= effect["matched"] <= len(STUDIES)-len(effect["availability"]),
                         "lineage state count")
+    summary = {"input_change":meta["input_change"]} if "input_change" in meta else {}
+    require(encoded(summary) == encoded(digest_fields(meta, report)), "lineage digest differs from the card")

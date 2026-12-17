@@ -37,7 +37,10 @@ def compare(asset, symbol, hours, bars, fixed):
     Session dates belong to the venue, not the NY grid or UTC date. For cash
     markets the last candle can be short (e.g. a half hour to the bell).
     """
-    result = {"fixed": fixed, "fixed_start_utc": bars.index[-1513].isoformat() if len(bars) > 1512 else None}
+    first = bars.index[-1513] if len(bars) > 1512 else None
+    result = {"fixed": fixed, "fixed_start_utc": first.isoformat() if first is not None else None}
+    if first is not None:
+        result["fixed_days"] = (bars.index[-1].tz_convert(NY).date() - first.tz_convert(NY).date()).days
     venue = "FX" if symbol.endswith("=X") else "CMES" if symbol.endswith("=F") else WEEK_CALENDARS.get(asset)
     if not venue or hours.empty or hours.index.has_duplicates or not hours.index.is_monotonic_increasing:
         return dict(result, missing="calendar or ordered hours unavailable")
@@ -69,6 +72,8 @@ def compare(asset, symbol, hours, bars, fixed):
     result.update(expected_start=str(start.date()), observed=int(seen.sum()), scheduled=len(bells))
     if not len(seen) or not seen[0]:
         return dict(result, missing="no closing hour")
+    if schedule.loc[end] <= bars.index[-1] and not seen[-1]:
+        return dict(result, missing="end closing hour absent")
     change = bars.close.iat[-1] - hours.close.iat[ix[0]]
     if not np.isfinite(change):
         return dict(result, missing="invalid change")

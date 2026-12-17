@@ -224,7 +224,12 @@
     function chartButton(asset) {
       return `<button type="button" class="ti-chart-button" data-chart="${safe(asset.id)}" aria-label="Open ${safe(asset.id)} chart" title="Open chart"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 3v4m0 6v5m7-13v6m0 5v5m7-19v5m0 5v6"/><path d="M3 7h4v6H3zM10 11h4v5h-4zM17 7h4v5h-4z"/></svg></button>`;
     }
-    function calendarYear(y) {
+    // Older releases may omit the clock. Keep their original rows, but
+    // require a dated bar for the new comparisons and market totals.
+    const currentH4 = h => h?.current && (h.last_bar_end_utc
+      ? Date.parse(h.last_bar_end_utc) <= Date.parse(h4doc.generated_utc)
+      : !h.calendar_year && !h.confluence?.without_family);
+    function calendarYear(y, bars) {
       if (!y) return '';
       const direction = state => ({bull:'Up',bear:'Down',neutral:'Flat'})[state] || DASH;
       const vs = y.disagrees == null ? '' : y.disagrees ? ' · split' : ' · agree';
@@ -232,7 +237,9 @@
         `${y.expected_start || y.anniversary || ''} ${y.missing || 'no valid match'}`;
       const coverage = Number.isInteger(y.scheduled) ? ` · ${y.observed}/${y.scheduled} scheduled closes observed` : '';
       const limit = y.venue ? ` · ${y.venue} · ≤${y.tolerance}d back from ${y.anniversary}` : '';
-      const fixed = y.fixed_start_utc ? '1,512 bars from ' + y.fixed_start_utc.slice(0,16).replace('T',' ') + ' UTC' : '1,512 bars unavailable';
+      const fixed = y.fixed_start_utc ? '1,512 bars from ' + y.fixed_start_utc.slice(0,16).replace('T',' ') +
+        ' UTC' + (Number.isInteger(y.fixed_days) ? ' · '+y.fixed_days+' NY calendar days' : '') :
+        '1,512 bars unavailable' + (Number.isInteger(bars) ? ' · '+bars+' of 1,513 closes required' : '');
       return `<details class="ti-sensitivity"><summary>1Y ${direction(y.direction)} · 1,512 ${direction(y.fixed)}${vs}</summary>
         ${safe(anchor + coverage + limit)}<br>${safe(fixed)}</details>`;
     }
@@ -241,7 +248,7 @@
         const end = h4row?.last_bar_end_utc;
         const stamp = end ? safe(end.slice(0,16).replace('T',' ')) + ' UTC' : 'Bar time unavailable';
         return `<button type="button" class="ti-open" data-open="${safe(a.id)}" aria-label="Open ${safe(a.id)} daily asset card">${safe(a.id)}</button>
-          <small class="ti-stamp"><time>${stamp}</time></small>${h4row?.current ? calendarYear(h4row.calendar_year) : ''}`;
+          <small class="ti-stamp"><time>${stamp}</time></small>${currentH4(h4row) ? calendarYear(h4row.calendar_year,h4row.bars) : ''}`;
       }
       const note = historyNote(a,timeframe);
       const warning = note ? '<small class="ti-warning" title="' + safe(note) + '">History caution</small>' : '';
@@ -367,9 +374,9 @@
       for (const {asset, v, h} of live) {
         const id = h ? h.underlying || metals[asset.id] || asset.id : asset.underlying || asset.id;
         const date = h ? h.last_bar_end_utc : frameDate(asset, frame);
-        const cut = h ? h4doc.generated_utc : index.as_of;
+        const cut = h ? h4doc.generated_utc : index.as_of || index.snapshot_utc;
         const existing = unique.get(id);
-        if (!Number.isFinite(Date.parse(date)) || Date.parse(date) > Date.parse(cut) || existing === null ||
+        if (!(Date.parse(date) <= Date.parse(cut)) || existing === null ||
             (existing && (date !== existing.date || v.bull_raw !== existing.v.bull_raw ||
              v.bear_raw !== existing.v.bear_raw || v.fresh_s1 !== existing.v.fresh_s1))) {
           unique.set(id, null);
@@ -400,7 +407,7 @@
         <p>Largest group with the same bar end, before signal filters. Each underlying counts once. ${skipped} rows excluded for conflicting inputs or missing dates.</p>
         <p>Before matching, across the dates below · ${live.length} current rows · ${before(v=>v.strength>0)} positive, ${before(v=>v.strength<0)} negative, ${before(v=>v.fresh_s1>0)} flagged</p>
         ${dates.map(d => `<p>${safe(when(d))} · ${d.n} markets / ${d.rows} rows · ${d.bull} positive, ${d.bear} negative, ${d.scored-d.bull-d.bear} tied, ${d.n-d.scored} unscored · ${d.fresh} flagged</p>`).join('')}</details>`;
-      return {...first, caption, details};
+      return {...first, caption, details, distinct:dates.reduce((n,d) => n+d.n, 0)};
     }
     function overview() {
       const frame = ovTf || tf;
@@ -414,16 +421,18 @@
           return block('overview', 'Market overview · 4-hour', frameBtns + `<p class="ti-empty" role="status">${safe(h4err || 'Loading 4-hour bars…')}
             ${h4err ? '<button type="button" data-retry-h4>Retry</button>' : ''}</p>`);
         }
-        live = all.map(asset => ({asset, h:h4doc.assets?.[asset.id]})).filter(r => r.h && r.h.current)
+        live = all.map(asset => ({asset, h:h4doc.assets?.[asset.id]})).filter(r => currentH4(r.h))
           .map(r => ({asset:r.asset, v:r.h.confluence, h:r.h})).filter(r => r.v && r.v.available > 0 && Number.isFinite(r.v.strength));
-        const missing = all.filter(a => !h4doc.assets[a.id]?.current);
+        const missing = all.filter(a => !currentH4(h4doc.assets[a.id]));
         if (missing.length) gaps = `<details class="ti-coverage"><summary class="ti-lag">${missing.length} stale or unavailable on 4-hour bars</summary><ul>${missing.map(a => {
           const h = h4doc.assets[a.id];
           return `<li>${assetLabel(a,frame,h)} · ${h ? 'stale' : 'unavailable'}</li>`;
         }).join('')}</ul></details>`;
       } else {
+        const cutoff = Math.min(Date.now(),Date.parse(index.as_of || index.snapshot_utc));
         live = all.filter(a => status(a,frame) === 'fresh').map(asset => ({asset, v:index.confluence[frame]?.[asset.id]}))
-          .filter(r => r.v && r.v.available > 0 && Number.isFinite(r.v.strength));
+          .filter(r => r.v && r.v.available > 0 && Number.isFinite(r.v.strength) &&
+            (!r.v.without_family || Date.parse(frameDate(r.asset,frame)) <= cutoff));
       }
       if (!live.length) return frame === 'H4' ? block('overview','Market overview · 4-hour', frameBtns + gaps +
         `<p class="ti-empty">${group === 'Rates' ? 'Rates have no 4-hour coverage.' : 'No current 4-hour bars in this selection.'}</p>`) : '';
@@ -453,7 +462,7 @@
       const more = rows.length > 25 ? `<button type="button" class="ti-more" data-more="overview" aria-expanded="${show}">${show ? 'Show 25' : 'Show all ' + rows.length}</button>` : '';
       const note = '<details class="ti-guide"><summary>How strength is counted</summary><p>Strength = (bullish − bearish studies) ÷ (bullish + bearish studies) × 100. Neutral studies do not dilute it. A tie is flat. Without directional votes there is no score. Drop one family recalculates both net raw votes and strength on the same bar, omitting cases with no votes left. Fresh counts studies flagged in the last 1, 2, 3 or 5 bars, including neutral flags. Only opposition on the latest bar suppresses an earlier directional flag. Descriptive only.</p></details>';
       const h4note = frame === 'H4' ? `<p class="ti-note">4-hour bars on the New York 17:00 grid from Yahoo 60m · built ${safe(String(h4doc.generated_utc || '').slice(0,16).replace('T',' '))} UTC · ${live.length} current of ${all.length}. Rates excluded. The momentum vote uses 1,512 bars. Its calendar span varies by market and short histories omit it. The separate 1Y check compares the same completed bar with the last scheduled local close on or before its session anniversary. A missing close stays blank. XAUUSD and XAGUSD repeat the COMEX futures in GOLD_FUT and SILVER_FUT. Rows open the daily asset card.</p>${gaps}` : '';
-      return tiles + block('overview', `Market overview · ${{D:'Daily',W:'Weekly',H4:'4-hour'}[frame]} · ${rows.length} of ${live.length} current`, frameBtns + h4note + filters + note +
+      return tiles + block('overview', `Market overview · ${{D:'Daily',W:'Weekly',H4:'4-hour'}[frame]} · ${rows.length} of ${live.length} current rows${sample.n ? ' · '+sample.distinct+' distinct before signal filters' : ''}`, frameBtns + h4note + filters + note +
         `<div class="ti-ov-wrap"><table class="ti-overview" aria-label="Market overview">${head}<tbody>${body}</tbody></table></div>` + more);
     }
     function boards() {
@@ -527,7 +536,7 @@
         const changed = check ? (check.matched ? `${check.changed.length}/${check.matched} matched states changed${check.changed.length ? ' · '+names(check.changed) : ''}` : 'No matched states') +
           (check.availability.length ? ' · availability changed for ' + names(check.availability) : '') : 'State effect unverified';
         const revision = w.first_change ? 'First change ' + w.first_change + ' · ' + changed :
-          w.prior ? 'No changes through the prior endpoint' : 'No previous comparison';
+          w.prior ? 'No revisions detected through the prior endpoint' : 'No previous comparison';
         const summary = `${label === 'ALL' ? 'Full history' : label} · ${revision}`;
         return `<details ${label === 'ALL' ? 'open' : ''}><summary>${safe(summary)}</summary>
           <p>Input · ${safe(stats(w.now))}</p>${w.prior ? `<p>Prior · ${safe(stats(w.prior))}</p>` : ''}</details>`;
@@ -541,7 +550,7 @@
         ${report.previous ? `<p>Prior input ${safe(stamp(report.previous))} · study version ${safe(report.previous_kernel)}</p>` : ''}
         ${report.previous_kernel && report.previous_kernel !== report.kernel ? '<p class="ti-warning">Study version changed. State attribution withheld.</p>' : ''}
         ${frames || '<p>Matching source history unavailable. Coverage withheld.</p>'}
-        ${frames ? '<p>Each window counts the inputs available from the same start. Weekly dates are Friday labels. The first change includes source switches, corrections, removals and backfills. The state check applies only changes inside the window at the prior endpoint. It excludes later bars.</p>' : ''}
+        ${frames ? '<p>Identifiers hash each window’s inputs. Both editions use the same window start. Weekly dates are Friday labels. The first change includes source switches, corrections, removals and backfills. The state check applies only changes inside the window at the prior endpoint. It excludes later bars.</p>' : ''}
         </details>`;
     }
     function assetCard(shard) {

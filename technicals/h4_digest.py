@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import json
 import urllib.request
+from datetime import datetime, timedelta
 from pathlib import Path
 
 LABELS = "https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/trend-data/labels.json"
@@ -27,7 +28,8 @@ def h4_line(aid, r):
     trend = (f"{SIGN.get(t.get('p'))}/{SIGN.get(t.get('s'))}{t.get('s_bars', '.')}"
              f"{'!' if t.get('flipped') else ''}{'^' if t.get('turned') else ''}") if t else "."
     end = str(r.get("last_bar_end_utc") or "")[:16].replace("T", " ")
-    return (f"{aid} {_n(c.get('strength'))} {c.get('bull_raw', '.')}/{c.get('bear_raw', '.')} "
+    score = None if c.get("bull_raw") == c.get("bear_raw") == 0 else c.get("strength")
+    return (f"{aid} {_n(score)} {c.get('bull_raw', '.')}/{c.get('bear_raw', '.')} "
             f"{c.get('fresh_s1', '.')}/{c.get('fresh_s5', '.')} {trend}" + (f" {end}" if end else ""))
 
 
@@ -50,14 +52,22 @@ def stats_line(r):
             f"(P90 {s['p90']}{u}{mx}, n {s['n']})")
 
 
-def matched(rows):
+def matched(rows, cutoff=None):
     """The same contract can appear twice. Conflicting versions count zero."""
     unique, dates = {}, {}
     for aid, row in rows.items():
         if aid in {"USDTRY", "USDHKD"} or not row.get("current") or not row.get("underlying"):
             continue
         key = row["underlying"]
-        reading = (row["last_bar_end_utc"], row["confluence"], row.get("calendar_year", {}).get("disagrees"))
+        try:
+            end = datetime.fromisoformat(row.get("last_bar_end_utc"))
+            dated = end.utcoffset() == timedelta(0) and (not cutoff or end <= datetime.fromisoformat(cutoff))
+        except (ValueError, TypeError):
+            dated = False
+        if not dated or not row.get("confluence", {}).get("available"):
+            unique[key] = None
+            continue
+        reading = (end.isoformat(), row["confluence"], row.get("calendar_year", {}).get("disagrees"))
         unique[key] = reading if unique.get(key, reading) == reading else None
     for item in unique.values():
         if item is not None:
@@ -93,7 +103,7 @@ def render(h4, labels):
            "TL1 on 4h bars primary/short+bars (! short flipped on the last bar, ^ momentum turned) bar end UTC. "
            "XAUUSD/XAGUSD use the same COMEX futures as GOLD_FUT/SILVER_FUT. Sorted by |strength|."]
     out += [h4_line(a, rows[a]) for a in cur]
-    if diagnostic := matched(rows):
+    if diagnostic := matched(rows, h4.get("generated_utc")):
         out.append(diagnostic)
     stale = sorted(a for a, r in rows.items() if not r.get("current"))
     if stale:

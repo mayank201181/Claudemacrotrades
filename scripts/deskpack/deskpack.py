@@ -275,7 +275,7 @@ def technical_checks(today):
     date = dt.date.fromisoformat(doc["as_of"])
     if date > today or fresh_label(str(date), today) != "FRESH":
         return f"Family check unavailable · STALE or invalid build {date}"
-    out = []
+    out, changes = [], []
     for frame, key, flag in (("D", "daily", "status"), ("W", "weeklySession", "weeklyStatus")):
         by_day, unique = {}, {}
         for a in doc["assets"]:
@@ -297,6 +297,18 @@ def technical_checks(today):
         if fresh_label(str(bar), limit) != "FRESH":
             out.append(f"{frame} {bar} STALE")
             continue
+        if frame == "D":
+            for a in doc["assets"]:
+                r = a.get("input_change")
+                if not r or a.get("retained") or a["status"] != "fresh" or a["daily"] != str(bar):
+                    continue
+                first, prior = dt.date.fromisoformat(r["first"]), dt.date.fromisoformat(r["prior"])
+                if first <= prior <= bar:
+                    effect = (f"{r['changed']}/{r['matched']} states changed" if r.get("matched")
+                              else "state effect unavailable")
+                    if r.get("availability"):
+                        effect += f", {r['availability']} availability changes"
+                    changes.append(f"{a['id']} {bar} first edit {first}, {effect} at prior close {prior}")
         flips = []
         for v in by_day[bar]:
             net = v["bull_raw"] - v["bear_raw"]
@@ -305,7 +317,10 @@ def technical_checks(today):
                 flips.append(any(net * score < 0 for score in scores))
         if flips:
             out.append(f"{frame} {bar} {sum(flips)}/{len(flips)}")
-    return "Raw sign reversals excluding one family · largest same-date group, non-flat only · " + " · ".join(out) if out else ""
+    lines = ["Raw sign reversals excluding one family · largest same-date group, non-flat only · " + " · ".join(out)] if out else []
+    if changes:
+        lines.append("Sovereign inputs · daily revisions, first two by ID · " + " · ".join(sorted(changes)[:2]))
+    return "\n".join(lines)
 
 
 def _ages(txt, now):

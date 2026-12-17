@@ -5,7 +5,7 @@ from unittest.mock import mock_open
 
 from scripts.bundle import bundle
 from scripts.deskpack import deskpack
-from technicals.h4_digest import matched, render
+from technicals.h4_digest import matched, render, h4_line
 from technicals.indicator_publish import confluence
 from technicals.indicators import CATALOG
 
@@ -26,6 +26,7 @@ def catalogue(key):
 
 def test_study_neutral_ties_and_missing_direction():
     assert set(votes({})["without_family"].values()) == {None}
+    assert h4_line("Flat", {"confluence":votes({})}).startswith("Flat . 0/0")
     assert votes({"rsi":"bear"})["without_family"]["momentum"] is None
     values = {"rsi":"bear", "cci":"bear", "sma535":"bull"}
     result = votes(values)
@@ -46,6 +47,7 @@ def test_matched_contracts_and_digest_once(monkeypatch):
     rows = dict(A=a, AA=a, B=dict(a,underlying="B",calendar_year={"disagrees":False}),
                 D=dict(a,underlying="D",last_bar_end_utc=earlier), Q=dict(a,underlying="Q",current=False))
     diag = matched(rows)
+    assert not matched({"A":a}, earlier)
     assert "2 distinct" in diag and "differ 1/2" in diag and "one family 2/2" in diag
     assert "1 distinct" in matched({**rows, "AA":dict(a,last_bar_end_utc=earlier)})
     text = render(dict(assets=rows,generated_utc=STAMP.isoformat()), {})
