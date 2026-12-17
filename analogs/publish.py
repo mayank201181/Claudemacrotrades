@@ -33,6 +33,23 @@ def encode(data):
                        separators=(",", ":"))+"\n").encode()
 
 
+def context(basket, pages):
+    """Small, public comparison for the shared digest. No client portfolio state."""
+    ends = [j for group in basket["groups"].values() for method in group.values()
+            for j,_,_ in method["60"]["refs"]]
+    dates = sorted(set(ends))
+    out = dict(appearances=len(ends), distinct=len(dates),
+               adjacent=sum(b-a < 60 for a,b in zip(dates,dates[1:])))
+    z = next((p["state_blocks"] for p in pages
+              if p["id"].startswith("macro-broad-") and p.get("state_blocks")),None)
+    if z:
+        counts = [r["retained"] for r in z["omissions"]]
+        inputs = list(z["observed"].values())
+        out["broad"] = dict(day=z["as_of"],blocks=len(counts),base=len(z["matches"]),
+                            low=min(counts),high=max(counts),oldest=min(inputs) if inputs and all(inputs) else None)
+    return out
+
+
 def build(now, universe, books, clocks, report, sections):
     """Load the small index first. Phone clients then fetch one chart book at a time."""
     files = {"site/vercel.json": encode(DISABLED)}
@@ -58,6 +75,8 @@ def build(now, universe, books, clocks, report, sections):
     tabs = {s: dict(rev=pack(s, v), pages=len(v)) for s, v in sections.items()}
     idx = dict(schema=SCHEMA, cutoff=cutoff, as_of=now.tz_convert("Asia/Singapore").date().isoformat(),
                universe=items, clocks=clocks, sections=tabs, summary=report)
+    if "BASKET" in books:
+        idx["analog_context"] = context(books["BASKET"],sections["macro"])
     idx["build_id"] = sha256(encode(idx)).hexdigest()[:24]
     files["index.json"] = encode(idx)
     return files
@@ -230,7 +249,10 @@ def verify(folder, previous=None):
         if "rev" not in item:
             require(item.get("issue") and "packed" not in item, "Missing reason or false availability")
             continue
-        check_book(item, get("assets/"+sym, item["rev"]))
+        book = get("assets/"+sym, item["rev"])
+        check_book(item, book)
+        if sym == "BASKET":
+            basket = book
         ready[sym] = item["last"]
 
     require(set(BASKET) | {"BASKET", "EURUSD", "GBPUSD", "USDJPY"} <= ready.keys(), "Core input missing")
@@ -244,6 +266,8 @@ def verify(folder, previous=None):
     page_ids = {}
     for kind, section in idx["sections"].items():
         pages = get(kind, section["rev"])
+        if kind == "macro" and "analog_context" in idx:
+            require(context(basket,pages) == idx["analog_context"],"Mismatched digest context")
         require(len(pages) == section["pages"] > 0, "Missing chart pages")
         for page in pages:
             check_page(page)

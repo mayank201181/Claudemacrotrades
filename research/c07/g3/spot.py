@@ -163,6 +163,8 @@ def states(folder, cache, index, series, refresh, preview):
         blob = publish.encode({**doc,"data":pages})
         (preview/"macro.json").write_bytes(blob)
         index["sections"]["macro"].update(rev=hashlib.sha256(blob).hexdigest(),pages=len(pages))
+        basket = json.loads((folder/"assets/BASKET.json").read_bytes())["data"]
+        index["analog_context"] = publish.context(basket,pages)
         del index["build_id"]
         index["build_id"] = hashlib.sha256(publish.encode(index)).hexdigest()[:24]
         (preview/"index.json").write_bytes(publish.encode(index))
