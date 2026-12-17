@@ -278,8 +278,10 @@ def build(ctx, names, output, *, check_coverage=True):
             for i, r in enumerate(rows, 1):
                 matched = forward.lookup(r, table)
                 if not matched:
-                    if check_coverage:
-                        raise ValueError(f"Unmapped live row in {source}: {r['id']}")
+                    # A new instrument (e.g. a fresh angle-sweep ticker) can appear between rebuilds. Report it and
+                    # fail only if a source is broadly unmapped; the row simply shows no "After similar".
+                    counts["unmapped"] += 1
+                    print(f"{source}: unmapped live row {r['id']}", flush=True)
                     continue
                 counts["mapped"] += 1
                 for outcome in (matched, *matched.get("others", [])):
@@ -289,6 +291,8 @@ def build(ctx, names, output, *, check_coverage=True):
                                        *identity, *samples])
                     if outcome is matched:
                         counts["thin" if 0 < samples[1] < 20 else "empty" if not samples[1] else "full"] += 1
+            if check_coverage and rows and counts["unmapped"] > max(2, len(rows) // 10):
+                raise ValueError(f"{source}: {counts['unmapped']} of {len(rows)} live rows unmapped")
             print(f"{source}: {counts['mapped']}/{len(rows)} primary 5d rows mapped, "
                   f"{counts['empty']} empty, {counts['thin']} thin, {counts['full']} n>=20", flush=True)
     data = json.dumps(table, ensure_ascii=False, allow_nan=False, sort_keys=True, separators=(",", ":")) + "\n"
