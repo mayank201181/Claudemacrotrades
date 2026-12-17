@@ -490,6 +490,8 @@
     takeaways: { name: 'Gemini Macro Takeaways', open: /top line|trade book|positions/i },
     // Not a tab either: the intraday top lists, shown on Themes when the Pre-London / Pre-NY button is on. All sections open.
     intraday: { name: 'Pre-London / Pre-New York', open: /[\s\S]?/ },
+    // The Mon/Thu deep dives (17 Dec 2026, his ask): every one on one page, newest first, call log on top.
+    deepdive: { name: 'Deep dive', open: /answer|call log/i },
   };
   // The feed a tab shows: its own, or the Gemini editions on Themes and Questions (the Gemini book is on Trades).
   function feedTab() {
@@ -512,6 +514,7 @@
     substack: { gemini: {}, chatgpt: {} },
     takeaways: { carbon: { start: '07:05' }, neon: { start: '07:20' }, pipeline_neon: { start: '06:45', approximate: true } },
     intraday: { prelondon: { target: '13:00' }, preny: { target: '19:00', weekdays: true } },
+    deepdive: { opus: {} },
   };
   const scheduled = (d, plan) => !plan.weekdays || ![0, 6].includes(new Date(d).getUTCDay());
   const mins = hm => Number(hm.slice(0, 2)) * 60 + Number(hm.slice(3, 5));
@@ -641,6 +644,7 @@
     const my = ++seq;
     const fs = (feedState[family] ||= { index: null, date: null, source: null, rows: {} });
     const active = () => my === seq && feedTab() === family;
+    if (family !== 'deepdive') $('#feedPrev').hidden = $('#feedNext').hidden = $('#feedDate').hidden = false;
     if (force || !fs.index?.length || Date.now() - fs.at >= refreshAfter) {
       $('#feedMeta').textContent = '';
       $('#feedDate').innerHTML = '';
@@ -665,6 +669,7 @@
       }
     }
     const ds = fs.index.map((x) => x.d);
+    if (family === 'deepdive' && ds.length) return renderDeepDives(ds, fs, active);
     if (!ds.length) { delivery(family, fs.index, null, [], active); $('#feedBody').innerHTML = `<div class="card empty">No ${esc(FEEDS[family].name)} emails ingested yet.</div>`; $('#feedDate').innerHTML = ''; $('#sourceSeg').innerHTML = ''; return; }
     if (!fs.date || !ds.includes(fs.date)) fs.date = ds[0];
     $('#feedDate').innerHTML = ds.map((d) => `<option value="${d}" ${d === fs.date ? 'selected' : ''}>${dayLabel(d)}${d === ds[0] ? ' · latest' : ''}</option>`).join('');
@@ -717,6 +722,48 @@
       ${(r.sections || []).filter(included).map((s, i) => `<div class="card" style="margin-bottom:10px"><details ${openRe.test(s.title) || (i === 0 && !r.sections.some((x) => openRe.test(x.title))) ? 'open' : ''}>
         <summary><b>${esc(s.title || 'Digest')}</b></summary><div class="rich">${s.html}</div></details></div>`).join('')}
     `).join('') || '<div class="card empty">Nothing for this date.</div>';
+  }
+
+  // Deep dives tab (17 Dec 2026, his ask): no date picker; every edition newest first, the newest open. On top, the
+  // call log: the newest edition's CALL LOG section (every call so far with its score; prompt step 6 from 21 Dec),
+  // or, for editions before it, each edition's own scored-past-calls section.
+  async function renderDeepDives(ds, fs, active) {
+    $('#feedDate').innerHTML = ''; $('#sourceSeg').innerHTML = ''; $('#sourceSeg').hidden = true;
+    $('#feedPrev').hidden = $('#feedNext').hidden = $('#feedDate').hidden = true;
+    $('#feedMeta').textContent = `${ds.length} deep dive${ds.length > 1 ? 's' : ''} · Mon and Thu 16:37 SGT · newest first`;
+    const need = ds.slice(0, 60).filter((d) => !fs.rows[d]);
+    if (need.length) $('#feedBody').innerHTML = '<div class="muted">Loading…</div>';
+    try {
+      const got = await Promise.all(need.map((d) => rpc('dash_feed', { p_family: 'deepdive', p_d: d })));
+      need.forEach((d, i) => { fs.rows[d] = (Array.isArray(got[i]) ? got[i] : []).filter((x) => x?.d === d && x.family === 'deepdive'); });
+    } catch {
+      if (active()) failedRead('feed', () => renderFeed('deepdive', true));
+      return;
+    }
+    if (!active()) return;
+    const eds = ds.slice(0, 60).flatMap((d) => [...fs.rows[d]].sort((a, b) => String(b.sent_at).localeCompare(String(a.sent_at))));
+    const isLog = (t) => /call log/i.test(t || '');
+    const isScored = (t) => /scor|past calls/i.test(t || '');
+    const day = (r) => new Date(`${r.d}T00:00:00Z`).toUTCString().slice(0, 11);
+    const title = (r) => esc(String(r.subject || '').replace(/^DEEP DIVE\s*[—–-]\s*/i, '').replace(/\s*\[[^\]]*\]\s*$/, ''));
+    const logEd = eds.find((r) => (r.sections || []).some((s) => isLog(s.title)));
+    let top;
+    if (logEd) {
+      const s = logEd.sections.find((x) => isLog(x.title));
+      top = `<div class="card" style="margin-bottom:12px"><details open><summary><b>Call log</b> <span class="muted small">as of ${esc(day(logEd))}</span></summary><div class="rich">${s.html}</div></details></div>`;
+    } else {
+      const scored = eds.map((r) => ({ r, s: (r.sections || []).find((x) => isScored(x.title)) })).filter((x) => x.s);
+      top = `<div class="card" style="margin-bottom:12px"><details open><summary><b>Call log</b></summary><div class="rich">${
+        scored.length ? scored.map(({ r, s }) => `<p class="muted small">Scored in the ${esc(day(r))} deep dive</p>${s.html}`).join('')
+          : '<p class="muted">The full call log (every call with its score) starts with the next deep dive; until then each deep dive scores the earlier calls inside its own note below.</p>'}</div></details></div>`;
+    }
+    $('#feedBody').innerHTML = top + eds.map((r, i) => {
+      const secs = (r.sections || []).filter((s) => !isLog(s.title));
+      const inner = `${r.intro ? `<div class="rich small" style="margin-bottom:8px">${r.intro}</div>` : ''}${secs.map((s) => s.title
+        ? `<details ${FEEDS.deepdive.open.test(s.title) ? 'open' : ''} style="margin:6px 0"><summary><b>${esc(s.title)}</b></summary><div class="rich">${s.html}</div></details>`
+        : `<div class="rich">${s.html}</div>`).join('')}`;
+      return `<div class="card" style="margin-bottom:10px"><details ${i === 0 ? 'open' : ''}><summary><b>${esc(day(r))}</b> · ${title(r)}</summary>${inner}</details></div>`;
+    }).join('') || '<div class="card empty">No deep dives ingested yet.</div>';
   }
 
   // A Gemini edition laid out like the Fable and Opus Themes page (28 Nov 2026, his ask): the 60-second summary

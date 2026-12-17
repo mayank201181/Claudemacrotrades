@@ -37,3 +37,15 @@ of the seven currencies (the DXY contract is too small to stand for the dollar).
 positioning (room to run), crowded trend (exhaustion risk), positioned against momentum (squeeze fuel), fast vs real
 money split. Standard library only, about 3 seconds. Yahoo FX bars are not 17:00 New York closes: percentiles only,
 never levels.
+
+## Deep dives tab and layout (17 Dec 2026, owner's ask)
+
+- Tab "Deep dives" in the app, after Trades: every deep dive email, newest first (newest open), with the call log on
+  top. The feeder stores emails whose subject starts "DEEP DIVE" as `dash.feeds` family `deepdive` (migration 046),
+  dated by the SGT send day because the subject names the event, not the edition. Owner and `?view=all` only.
+- Call log: from the 21 Dec run each email ends with a CALL LOG section (every call so far, status OPEN / RIGHT /
+  WRONG / VOID, signed score, record line); the tab shows the newest one on top. Older editions show their own
+  scored-past-calls section instead.
+- Layout (prompt STEP 6a): `<h2>` per section, a yellow READ FIRST box with the four-line answer, about a third of
+  the words bold (R92 band 25-40%), the lean and expression on blue, pain trade / swing voters / the disagreement in
+  purple, the deciding catalyst on yellow, status words green / red / amber, mechanics and sources grey.
