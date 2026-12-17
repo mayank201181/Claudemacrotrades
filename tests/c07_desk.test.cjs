@@ -444,6 +444,15 @@ test('G10-17 current week, rule-specific review date, and date changes without a
   const span = ruleWindow(r, ruleTest(r), day(0));
   assert.equal(span.after.join(','), [day(-7), day(-1)].join(','));
   assert.equal(span.before.join(','), [day(-27), day(-21)].join(','));
+  for (const id of ['R37','R39']) {
+    const h = rule(id, { decided_at: instant(-23) });
+    assert.equal(ruleWindow(h, ruleTest(h), day(0)).after.join(','), [day(-14), day(-1)].join(','));
+  }
+  const gate = rule('R52', {review_due: '2027-01-31'});
+  assert.equal(ruleWindow(gate, ruleTest(gate), '2027-02-02').after[1], '2027-01-30');
+  for (const [old, update] of [['40-close','50-close'], ['30 Jan','15 Jan']])
+    assert.equal(ruleTest({...gate, revert_if:gate.revert_if.replace(old, update)}), null);
+  assert.equal(ruleTest(rule('R68')).need, undefined);
   for (const rid of ['R60', 'R85']) {
     const actual = rule(rid);
     assert.ok(ruleTest(actual).alternative);
@@ -455,6 +464,8 @@ test('G10-17 current week, rule-specific review date, and date changes without a
     const check = ruleTest(rule(id));
     assert.equal(check.days, days);
     assert.equal(check.deadline, id === 'R86' ? '09:00' : '08:30');
+    const changed = rule(id).revert_if.replace('20 closes', '30 closes').replace(/(two|three) weeks/, 'twenty-$1 weeks');
+    assert.equal(ruleTest({...rule(id),revert_if:changed}), null);
   }
 });
 test('G10-17 four-week SGT send differences use paired offsets only and disclose absent days', async t => {
@@ -471,6 +482,7 @@ test('G10-17 four-week SGT send differences use paired offsets only and disclose
   const shown = $('[data-check-rule] + div').textContent;
   assert.match(shown, /Incomplete comparison · 27\/28 paired · Δ 6.00 min · gap to \+5 min 1.00 min/);
   assert.match(shown, /08:15 SGT.*08:21 SGT/);
+  assert.match(shown, /27 sends · 1 ≥ 1h late/);
 });
 test('G10-17 structured headings only, no message content, no misreading claim', async t => {
   const { state, src, render, $, ruleTest } = desk(t, 'review');
@@ -479,16 +491,31 @@ test('G10-17 structured headings only, no message content, no misreading claim',
   state.index.digests = [-4,-3,-2,-1].map(i => ({ d: day(i), model: 'fable' }));
   src.dash_review = () => ({ rules });
   src.dash_digest = ({ p_model, p_d }) => ({ d: p_d, model: p_model, sent_at: p_d+'T00:10:00Z',
-    sections: p_d === day(-2) ? [] : [{ title: p_d === day(-1) ? 'DOLLAR DRIVERS' : 'Example', html: 'private-body' }] });
+    sections: p_d === day(-2) ? [] : [{ title: p_d === day(-1) ? 'DOLLAR DRIVERS · am' : 'REVIEW OF DOLLAR DRIVERS', html: 'private-body' }] });
   await render(); await $('[data-check-rule]').onclick();
   const shown = $('[data-check-rule] + div').textContent;
   assert.match(shown, /2\/3 missing headings · gap -1 to 3 · 2 unknown/);
   assert.doesNotMatch(shown, /private-body/);
 });
+test('G10-17 current twin snapshots need a verified scoring date and disclose earlier overlaps', async t => {
+  const { state, src, render, $ } = desk(t, 'review');
+  const rules = [rule('R83', {decided_at: instant(-30)}), rule('R18', {decided_at:instant(-20),review_due:day(-4)})];
+  state.index.digests = [];
+  src.dash_review = () => ({rules});
+  src.dash_trades = ({p_model}) => ({book: {ingested_at: instant(-4), updated: day(-4)}, trades: [-21,-5].map(i => ({
+    pid: 'P' + -i, opened: day(i), status:'open', model:p_model,
+    meta: {twin:'terms',twin_state:'open',twin_asof:instant(i === -5 ? 1 : -18)}
+  }))});
+  await render();
+  assert.match($('.rule-evidence').textContent,/1 overlapping changes/);
+  const b = $('[data-check-rule="1"]');
+  await b.onclick();
+  assert.match(b.nextElementSibling.textContent, /Incomplete comparison.*freshness unverified.*After .*0\/1 skipped · gap — · 1 unscored/);
+});
 
 test('G10-17 tagged card subsets require an unambiguous model, date, identifier and rationale', t => {
   const { ruleSample, ruleTest } = desk(t, 'review');
-  const card = closed('P1', -4, -1, { rr: 2, p: 50, model: 'fable', meta: {crowd: 'with'} });
+  const card = closed('P1', -4, -1, { rr: 2, p: 50, proxy:'ABC',direction:1,model: 'fable', meta: {crowd: 'with'} });
   const other = { ...card, model: 'opus', result_r: 4 };
   const tag = { covered_by: card.pid, d: card.opened, model: 'fable', verdict: 'carded', reason: 'cal-negative · crowd with (CFTC, no haircut, R68)' };
   for (const id of ['R52', 'R68']) {
@@ -502,6 +529,11 @@ test('G10-17 tagged card subsets require an unambiguous model, date, identifier 
     assert.equal(sample([tag,tag]).n,0);
     assert.equal(sample([{...tag,d: day(-3)}]).n,0);
     assert.equal(sample([{...tag,reason: 'not cal-negative · crowd with (CFTC and other sources)'}]).n,0);
+    assert.equal(sample([{...tag,reason: 'not crowd with (CFTC, no haircut, R68)'}]).n,0);
+    for (const change of [{proxy:'XYZ'}, {direction:-1}, {p:40}, {rr:3}]) assert.equal(sample([{...tag,...change}]).n,0);
+    card.filled = day(-2);
+    assert.equal(sample([tag]).n,0);
+    delete card.filled;
   }
 });
 test('G10-17 parsed continuity compares the same days and shields unrelated digest content', async t => {
@@ -513,12 +545,14 @@ test('G10-17 parsed continuity compares the same days and shields unrelated dige
   src.dash_review = () => ({rules});
   src.dash_digest = ({p_model, p_d}) => ({
     d: p_d, model: p_model, sent_at: p_d + 'T00:12:00Z',
-    sections: [{key:'other',html:'<span>[8] Q12 NET ↑</span> private-body'}],
-    themes: p_d === day(-3) ? [] : [{html: 'private-theme'}],
+    sections: [{key:'other',html:'<span>[8]&nbsp;Q12 NET &#x2191;</span> private-body ' +
+      '[9] Q13 NET <b>↓</b>&darr; [10] Q14 NET &#9999999999; [11] Q15 NET &#8596; [12] Q16 NET &uarr;'}],
+    themes: [{html: p_d === day(-3) ? '<p>&nbsp;&#160;&#x200b;</p>' : 'private-theme'}],
     sixty: ['private-text'],
   });
   src.dash_questions = () => ({ questions: [
     {model:'fable',qid:'Q12', days:days.filter(d => d !== day(-1)).map(d => ({d,net:d === day(-3) ? 'D' : 'U'}))},
+    ...[['Q13','DD'], ['Q15','N'], ['Q16','U']].map(([qid,net])=>({model:'fable',qid,days:days.map(d => ({d,net}))})),
     {model:'opus',qid:'Q12', days:[{d:day(-1),net:'U'}]},
   ] });
   await render();
@@ -528,7 +562,7 @@ test('G10-17 parsed continuity compares the same days and shields unrelated dige
     const shown = el.nextElementSibling.textContent;
     assert.match(shown,/5\/5 matched edition days/);
     assert.match(shown,/Before .*0\/5 days affected.*After .*1\/5 days affected/);
-    assert.match(shown,i ? /1\/5 moves absent.*1 conflicting tags/ : /1\/10 stable sections absent/);
+    assert.match(shown,i ? /1\/20 moves absent.*1 conflicting tags/ : /1\/10 stable sections absent/);
     assert.doesNotMatch(shown,/private-|Q12/);
   }
   assert.match($('.rule-evidence').textContent,/fable 5\/5 before, 5\/5 after/);
