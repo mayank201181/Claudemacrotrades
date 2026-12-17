@@ -110,7 +110,7 @@ def test_h4_same_wall_hour_across_dst_and_verified_bar_only():
     ends = days.union(days + pd.Timedelta(hours=4)) + pd.Timedelta(hours=1)
     ix = ends.tz_localize(NY).tz_convert("UTC")
     frame = pd.DataFrame(index=ix)
-    values = pd.Series(np.where(ix.tz_convert(NY).hour == 1, 50., 99.), index=ix)
+    values = pd.Series(np.where(ix.tz_convert(NY).hour == 1, 50., 92. + np.arange(len(ix)) % 7), index=ix)
     values.iat[-1] = 70.
     tape = indicators.Tape(values, values * 0, {})
     meta = dict(id="EURUSD", last_bar_end_utc=ix[-1].isoformat(), current=True, calendar_year={})
@@ -120,6 +120,11 @@ def test_h4_same_wall_hour_across_dst_and_verified_bar_only():
     row = run()
     assert row["pctl"] == 0 and row["x"]["n"] == len(days)-1
     assert row["x"]["bar_end_utc"] == meta["last_bar_end_utc"] and not row["stale"]
+    assert row["chg_1w_sd"] is not None
+    gap = values.drop(ix[-11])  # No same-hour bar a week ago.
+    missing = attention.scan(meta, "H4", frame.loc[gap.index],
+                             {"rsi": indicators.Tape(gap, gap * 0, {})}, ix[-1].isoformat())
+    assert missing["chg_1w_sd"] is None and missing["x"]["n"] == len(days)-2
     assert attention.scan(meta, "H4", frame, {"rsi": tape}, ix[-2].isoformat()) is None
     meta["current"] = False
     assert run()["stale"]

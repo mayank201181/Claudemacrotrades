@@ -107,6 +107,7 @@ def scan(meta, tf, frame, tapes, stamp):
     end = frame.index[-1]
     now = pd.Timestamp(stamp)
     as_of = now.date()
+    calendar = freshness.symbol_calendar(asset, "technicals")
     x = dict(instrument=ALIASES.get(asset, asset), frame=tf)
     if tf == "H4":
         # Both metal spot stand-ins repeat the same COMEX contract.
@@ -115,7 +116,7 @@ def scan(meta, tf, frame, tapes, stamp):
         require(end == pd.Timestamp(meta["last_bar_end_utc"]), "4H bar mismatch")
         hour = frame.index.tz_convert("America/New_York").hour
         sample = np.flatnonzero(hour == hour[-1])
-        obs, age, stale = end.date(), None, not meta["current"]
+        obs, age, stale = end.date(), freshness.lag(calendar, end.date(), as_of), not meta["current"]
         x.update(bar_end_utc=end.isoformat())
     else:
         weekly = tf == "W"
@@ -123,20 +124,29 @@ def scan(meta, tf, frame, tapes, stamp):
         obs = date.fromisoformat(meta["weeklySession" if weekly else "daily"])
         sample = np.arange(len(frame))
         stale = meta["weeklyStatus" if weekly else "status"] != "fresh" or bool(meta["sessions_behind"])
-        age = (meta["sessions_behind"] or 0) + freshness.lag(
-            freshness.symbol_calendar(asset, "technicals"), obs, date.fromisoformat(meta["daily"]))
+        age = (meta["sessions_behind"] or 0) + freshness.lag(calendar, obs, date.fromisoformat(meta["daily"]))
     if len(sample) <= minimum or obs > as_of:
         return None
     sample = sample[-2*window-1:]
     dates = frame.index[sample].date
     dates[-1] = obs  # Actual observed Thursday on a Friday exchange holiday.
     require(all(a < b for a, b in zip(dates, dates[1:])), "Non-increasing study dates")
+    # Keep the A51 rank denominator. Insert empty periods for changes only.
+    # A NY slot can disappear for months when local trading hours shift.
+    prior = dates[-window-1:-1]
+    missing = {}
+    d = prior[0]
+    observed = set(prior)
+    while d < obs:
+        if d not in observed and (d.weekday() == 4 if tf == "W" else freshness.is_session(calendar, d)):
+            missing[d] = None
+        d += freshness.DAY
     settings = dict(tab="technicals", item_id=asset, label=asset, obs_date=obs, as_of=as_of,
                     stale=stale, age=age, min_n=minimum, lags=lags)
 
     def scored(series, sid, event=None, hits=None, state_only=False):
         values = series.to_numpy()[-window-1:]
-        return score(values[-1], zip(dates[-len(values):-1], values[:-1]),
+        return score(values[-1], missing | dict(zip(prior, values[:-1])),
                      x=dict(x, study=sid, event=event, hits=hits, state_only=state_only),
                      signal=("NEW" if not hits else "RARE EVENT") if event else None, **settings)
 
