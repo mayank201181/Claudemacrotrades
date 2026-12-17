@@ -380,6 +380,10 @@ def refresh(rows,previous,cutoff,workers,raw,requested_on):
             parsed_row = {**r, 'indicator': r.get('parser_indicator') or r['indicator']}
             if r['module'] == 'official_rates':
                 parsed_row['_fetched_utc'] = meta['fetch_utc']
+            if r['module'] == 'detail_boe_survey':
+                local = datetime.fromisoformat(meta['fetch_utc']).astimezone(ZoneInfo('Europe/London'))
+                if r['_survey']['published'] > min(cutoff, local.date().isoformat()):
+                    raise ValueError('Survey release dated in the future')
             data=modules[r['module']].parse(body, parsed_row)
             previous_hash = None
             if spec(r) in prior_year and data:
@@ -424,6 +428,17 @@ def refresh(rows,previous,cutoff,workers,raw,requested_on):
         preserve_edition = r['module'] == 'fd_fm_pdf' and r['country'] != 'India'
         if out['state'] == 'retained' and last.get('source_url') and (last.get('source_agency') or preserve_edition):
             out['source_url'] = last['source_url']
+        if r['module'] == 'detail_boe_survey':
+            # The archive and release page can answer while the file itself fails.
+            # A delivered but incompatible workbook is a transport success only.
+            previous_check = last.get('survey', {})
+            transport = previous_check.get('transport', last.get('last_success_utc'))
+            if k in finals and meta['http'] == 200:
+                transport = meta['fetch_utc']
+            receipt = r['_survey'] if out['state'] == 'ok' else previous_check
+            out['survey'] = dict(receipt, transport=transport, concept_warning=out.get('error') == modules[r['module']].CONCEPT)
+            if out['survey'].get('link'):
+                out['source_url'] = out['survey']['link']
         output[code]=out
     splice(rows,output,pts,cutoff)
     # The separately managed India publisher path retains its existing order.

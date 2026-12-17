@@ -143,6 +143,7 @@ for code, s in sorted(snap['series'].items()):
         # The map's fallback column is a readable page on some rows and plain text on others: only a URL makes a link.
         'src': s.get('source_url', '') if s.get('splice_date') or not (m.get('fallback') or '').startswith('http') else m['fallback'],
         'sj': s.get('splice_date'),
+        **({'survey': s['survey']} if s.get('survey') and s['country'] == 'United Kingdom' else {}),
         **({'prev': s['previous_observation']} if s.get('previous_observation')
            and chg is None and not s.get('percentile') and s['country'] != 'India' else {}),
         'note': note,

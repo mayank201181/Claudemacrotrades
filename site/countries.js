@@ -116,6 +116,9 @@
       .cty-row .d { font-size: 12px; color: var(--muted); }
       .cty-row .chg { font-family: var(--mono); font-size: 12px; white-space: nowrap; }
       .cty-row .chg small, .cty-row .chg.no-base { display: block; color: var(--muted); font-family: var(--sans); font-size: 11px; white-space: normal; }
+      .cty-context { grid-column: 1 / -1; min-width: 0; overflow-wrap: anywhere; font-size: 12px;
+        padding: 5px 8px; border-left: 2px solid var(--accent); background: var(--panel-2); line-height: 1.5; }
+      .cty-context a { color: var(--accent); }
       .cty-row.kept .v { color: var(--muted); }
       .lagtag { display: block; font-size: 10.5px; color: var(--warn); }
       .cty-row.stale .d { color: var(--warn); }
@@ -263,7 +266,7 @@
   const auctionZone = {
     'United States': 'America/New_York', Canada: 'America/Toronto', Germany: 'Europe/Berlin',
     Spain: 'Europe/Madrid', France: 'Europe/Paris', Japan: 'Asia/Tokyo',
-    Taiwan: 'Asia/Taipei', 'New Zealand': 'Pacific/Auckland',
+    Taiwan: 'Asia/Taipei', 'New Zealand': 'Pacific/Auckland', 'United Kingdom': 'Europe/London',
   };
   const auctionDay = (country) => new Intl.DateTimeFormat('sv-SE', {
     timeZone: auctionZone[country] || 'UTC', year: 'numeric', month: '2-digit', day: '2-digit',
@@ -276,6 +279,23 @@
     if (/\breporting geography EA\b/i.test(r.note)) return 'EA · changing membership';
     if (/\bEA21 fixed composition\b/i.test(r.note)) return 'EA21 · fixed membership';
     return '';
+  }
+
+  const evidence = (url, label, esc) => /^https:\/\/[^/\s]+\//.test(url || '')
+    ? `<a href="${esc(url)}" rel="noopener" target="_blank">${esc(label)}</a>` : esc(label);
+  function contextHtml(r, esc) {
+    if (r.c === 'India') return '';
+    const lines = [];
+    if (r.survey) {
+      const s = r.survey;
+      const late = s.due && s.due < auctionDay('United Kingdom');
+      const file = s.transport ? s.transport.slice(0, 16).replace('T', ' ') + ' UTC' : 'unverified';
+      lines.push(`BoE · ${evidence(s.link, s.quarter || 'quarter unverified', esc)} · verified publication ${esc(s.published || '—')}` +
+        ` · expected ${esc(s.due || '—')} · last workbook received ${esc(file)}` +
+        (late ? '<span class="lagtag">Next publication overdue</span>' : '') +
+        (s.concept_warning ? '<span class="lagtag">Survey concept changed or unverified · new reading withheld</span>' : ''));
+    }
+    return lines.length ? `<div class="cty-context">${lines.join('<br>')}</div>` : '';
   }
 
   function rowHtml(r, esc, withCountry) {
@@ -314,7 +334,7 @@
       <div class="v">${esc(fmt(r.v))}<span class="u">${esc(r.u)}</span></div>
       <div class="d">${esc(ddate(r.d))}</div>
       <div class="chg ${noBase ? 'no-base' : r.chg != null ? 'three' : ''} ${r.dir === 'up' ? 'pos' : r.dir === 'down' ? 'neg' : ''}">${noBase ? 'No 3m change' : esc(chg)}${previous ? `<small>vs ${esc(ddate(r.prev.date))}</small>` : ''}</div>
-      <div class="pc">${pc}</div></div>`;
+      <div class="pc">${pc}</div>${contextHtml(r, esc)}</div>`;
   }
   // Top read: one line per area with where it sits in its own history, then what was released in the last 7 days.
   const word = (p) => (p == null ? '' : p >= 90 ? 'very high' : p >= 70 ? 'high' : p > 30 ? 'middle' : p > 10 ? 'low' : 'very low');
@@ -556,7 +576,8 @@
         if (x.open) openBlocks.add(x.dataset.b); else openBlocks.delete(x.dataset.b);
         try { localStorage.setItem('md.cty.open', JSON.stringify([...openBlocks])); } catch (_) {}
       }));
-      el.querySelectorAll('.cty-row').forEach((row) => (row.onclick = () => {
+      el.querySelectorAll('.cty-row').forEach((row) => (row.onclick = (event) => {
+        if (event?.target?.closest?.('a')) return;
         const nx = row.nextElementSibling;
         if (nx && nx.classList.contains('cty-more')) { nx.remove(); return; }
         const [c, i] = row.dataset.k.split('|');
