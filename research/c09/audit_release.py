@@ -924,6 +924,33 @@ def joint_prefixes():
     print("All 21,796 joint-market cutoffs reconcile to both source summaries.")
 
 
+def fuel_history():
+    fuel = keyed("fuel_history", "available")
+    assert len(fuel) == 415
+    with gzip.open(ROOT/"discovery_clocks.csv.gz", "rt") as f:
+        signed = {date.fromisoformat(r["available"]).isoformat(): r
+                  for r in csv.DictReader(f) if r["signal"]=="2379"}
+    assert signed.keys() == fuel.keys()
+    for k, r in fuel.items():
+        assert date.fromisoformat(signed[k]["month"]) == date.fromisoformat(r["reference"])
+        assert signed[k]["direction"] == r["direction"]
+        assert int(r["prefix_reprinted"]) <= int(r["workbook_prefix"]) <= int(r["weeks"])
+        assert bool(r["asof_sign"]) == (r["prefix_reprinted"] == r["workbook_prefix"])
+        assert r["asof_sign"] in ("", r["direction"])
+        assert (signed[k]["eligible"] == "1") == (r["workbook_prefix"] == "0")
+    assert sum(bool(r["asof_sign"]) for r in fuel.values()) == 178
+    assert {k for k,r in fuel.items() if r["workbook_sign"] != r["direction"]} == {"2017-01-05", "2017-02-01"}
+    used = {k:r["decision"] for k,r in fuel.items() if r["decision"]}
+    assert len(used) == 23
+    assert used == {r["turn"]:r["decision"] for r in rows("release_evidence") if r["signal"]=="2379"}
+    assert sum(fuel[k]["asof_sign"]=="1" for k in used) == 14
+    assert all(fuel[k]["workbook_sign"]==fuel[k]["direction"]=="1" for k in used)
+    assert fuel["2012-05-02"]["prefix_reprinted"] == fuel["2012-05-02"]["workbook_prefix"] == "31"
+    assert fuel["2020-09-02"]["changed_by_then"] == "22"
+    assert fuel["2026-11-04"]["weeks"] == "62" and fuel["2026-11-04"]["changed_by_then"] == "0"
+    print("Archived EIA comparisons confirm 178 complete assessment signs, including 13 Q16 uses and the cut.")
+
+
 def curve_replay():
     """Check release provenance and the dated coverage of actual US inputs."""
     with gzip.open(ROOT/"curve_inputs.csv.gz", "rt") as f:
@@ -2293,6 +2320,7 @@ def main():
     timing()
     dated_replay()
     release_replay()
+    fuel_history()
     joint_prefixes()
     curve_replay()
     spread_history()

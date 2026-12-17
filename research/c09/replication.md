@@ -344,6 +344,16 @@ python research/c09/replay_releases.py --work "$C09_WORK" --inputs "$RAW" --priv
 
 The function reads source files and publication dates only. Agreement with an assumed clock cannot establish a release timestamp. The audit does not turn revised histories into first prints.
 
+### Q16 and the EIA reprints
+
+**The petroleum upturn on 4 November 2026 survives all three source checks.** The 62 Fridays behind it agree in the first issues, the latest values printed by that date and the historical workbook. The ISM prices reversal on 2 November concerns the other leg of Q16.
+
+* A previous-week or year-ago column can establish what was public before an assessment even if the first report is missing. For 2 May 2012, dated reports cover all 31 older weeks needed as well as the 30 first issues. That brings the number of Q16 historical uses with complete petroleum evidence by assessment to 13 of 22. Twelve have complete first issues. The [original quality labels](release_evidence.csv) still require first issues for this leg.
+* In the 801 [dated reports](release_inputs.csv.gz), 53 of 747 year-ago comparisons and two of 798 prior-week comparisons differ from the first print. Two printed changes involving 15 December 2023 do not reconcile to subtraction. All three printed weekly values for that Friday agree. The calculation uses those observations directly.
+* The [latest column available by each date](fuel_history.csv) gives the same sign on all 178 fully documented assessments, even on 2 September 2020 when 22 weekly inputs differ. The later workbook differs from 270 of the 801 first prints. It moves a downturn from 5 January to 1 February 2017. All 22 assigned upturns agree, although agreement with an older input taken from the same workbook is mechanical.
+
+The [replay](fuel_history.py) identifies the reference Friday printed above each column before matching it to a month. Year-ago columns cover 52 weeks earlier. The growth rate continues to compare whole months twelve months apart. The two missing Fridays stay excluded even where later records exist. With the same raw files and Poppler, run `python research/c09/fuel_history.py --raw "$RAW"`.
+
 ### When the claims turns disappear
 
 **Q02 requires saving the weekly first prints.** All ten recent initial-claims assignments reproduce with that history. Looking up the full series on the decision date would give the same turn in six cases and a different qualifying date in one. The other three decisions were 31 May 2018, 31 August 2023 and 31 October 2024. This matters when using the odds map beside a chart that incorporates revisions.
