@@ -467,12 +467,18 @@ def full(data):
         "## US regimes",
         "![Lift by era and regime with the count of episodes that have a free match](regime_chart.svg)",
         "**Read the small denominators first.** Only four of 20 high-VIX splits have at least five episodes "
-        "with a spare comparison year. Q09 has five high-VIX observations, but only three have that freedom. "
+        "with a spare comparison year. Q09 has five high-VIX observations. Only three have that freedom. "
+        "Two of the five, August 1998 and November 2000, predate the current VIX. "
         "The figures in the chart count available comparisons. The tables below count hits.",
         "Each cell gives hits/episodes, the resulting rate and a control matched again within the regime. "
         "Bull means SPX above its 200-session average. Bear includes equality. High VIX is above the 80th "
         "percentile of the prior 252 closes. A drawdown can coexist with a bull reading. The policy and "
         "VIX histories start later than several of the return histories. Missing observations stay missing.",
+        "Of 72 high-VIX onsets, **26 use backfilled history** from before the SPX-based index launched "
+        "on 22 September 2003. Six low readings use a window spanning launch. On 30 September 2024 the "
+        "FRED calendar gives high instead of low for Q12, Q15, Q16, Q19 and Q20. Using FRED on the original "
+        "dates restores low. [Date-by-date checks](state_review.csv) · "
+        "[Archive coverage](replication.md#checking-us-market-states-and-endpoints)",
         period_table(rows, ["bull", "bear", "high_vix", "low_vix"], ["SPX bull", "SPX bear", "High VIX", "Low VIX"]),
         period_table(rows, ["hiking", "cutting", "pause"], ["Fed hiking", "Fed cutting", "Fed pause"]),
         "## Typical moves, timing and cost of a miss",

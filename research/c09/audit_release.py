@@ -1146,6 +1146,88 @@ def fed_replay():
     print("All 93 Fed notices have dated times, including nine month-ends with 17 onsets.")
 
 
+def market_replay():
+    sources = keyed("market_inputs", "file")
+    assert len(sources) == 43 and "methodology.pdf" in sources
+    for name, r in sources.items():
+        assert re.fullmatch("[0-9a-f]{64}", r["sha256"])
+        if name == "methodology.pdf":
+            assert r["url"].startswith("https://cdn.cboe.com/")
+        else:
+            assert r["url"].startswith("https://fred.stlouisfed.org/graph/fredgraph.csv?id="+r["series"]+"&")
+            assert r["first"] <= r["last"] <= str(CUT) and int(r["observations"]) > 0
+    dates = keyed("state_review", "date")
+    assert len(dates) == len({d[:7] for d in dates}) == 684 and max(dates) == str(CUT)
+    items = keyed("odds_map", "id")
+    us = {(r["id"], r["decision"]): r for r in rows("odds_episodes") if r["sample"] == "discovery"}
+    assert len(us) == 486 and len({d for _, d in us}) == 318
+    uses = defaultdict(list)
+    for (key, stamp), e in us.items():
+        r = dates[stamp]
+        assert r["fed"] == e["fed"] and {"1": "bull", "0": "bear"}[r["spx_bull"]] == e["trend"]
+        assert {"1": "high", "0": "low", "": "unknown"}[r["vix_high"]] == e["vix"]
+        state = items[key]["state"]
+        if state in ("slope_pos", "dd10", "high_rv", "bull", "bear"):
+            field = {"slope_pos": "slope_pos", "bear": "spx_bull"}.get(state, "spx_"+state)
+            assert r[field] == str(int(state != "bear"))
+        if state == "above_ma" and e["market"] == "NDX":
+            assert r["ndx_above_ma"] == "1"
+        uses[stamp].append(key)
+    conflicts = {"1995-10-31": "1", "2024-09-30": "7"}
+    buckets = defaultdict(Counter)
+    for d, r in dates.items():
+        names = sorted(uses[d])
+        assert r["partial"] == str(int(d == str(CUT)))
+        assert int(r["n_onsets"]) == len(names) and r["onsets"] == "|".join(names)
+        start = r["vix_window_first"]
+        assert bool(start) == bool(r["vix_high"])
+        kind = ("missing" if not start else "prelaunch" if d < "2003-09-22"
+                else "mixed" if start < "2003-09-22" else "postlaunch")
+        assert r["vix_history"] == kind
+        if r["fred_vix_same_dates"]:
+            assert r["vix_high"] == r["fred_vix_same_dates"]
+        if d in conflicts:
+            assert r["vix_extra_dates"] == conflicts[d]
+            assert r["fred_vix_high"] == "1" and r["fred_vix_same_dates"] == "0"
+        for key in names:
+            buckets[key][kind] += 1
+            buckets[key]["high_prelaunch"] += kind == "prelaunch" and r["vix_high"] == "1"
+            buckets[key]["calendar_conflict"] += d in conflicts
+    for key, counts in buckets.items():
+        for label in ("prelaunch", "mixed", "postlaunch", "missing", "high_prelaunch", "calendar_conflict"):
+            assert int(items[key]["n_vix_"+label]) == counts[label]
+        assert counts["missing"] + sum(int(items[key][k+"_vix_n_episodes"]) for k in ("high", "low")) == int(items[key]["n_episodes"])
+    assert sum(buckets.values(), Counter()) == dict(prelaunch=132, mixed=6, postlaunch=225, missing=123,
+                                                   high_prelaunch=26, calendar_conflict=5)
+    for field, n in (("spx_bull", 111), ("spx_dd10", 120), ("spx_high_rv", 108), ("ndx_above_ma", 483),
+                     ("vix_high", 431), ("slope_pos", 607), ("slope_close", 607), ("slope_available", 607)):
+        pairs = {d: r for d, r in dates.items() if r[field] and r["fred_"+field]}
+        other = {"vix_high": set(conflicts), "ndx_above_ma": {"2003-02-28"}}.get(field, set())
+        assert len(pairs) == n and {d for d, r in pairs.items() if r[field] != r["fred_"+field]} == other
+    assert sum(bool(r["fred_vix_same_dates"]) for r in dates.values()) == 398
+    assert not dates[str(CUT)]["fred_vix_high"] and dates[str(CUT)]["vix_high"] == "1"
+    coverage = keyed("endpoint_audit", "symbol", "horizon")
+    assert len(coverage) == 12
+    assert [sum(int(r[k]) for r in coverage.values()) for k in
+            ("measured", "checked", "different", "mapped", "mapped_checked", "mapped_different")] == [
+                7148, 5450, 2, 254, 142, 0]
+    assert coverage["NDX", "21"]["disagreement_dates"] == "1994-11-30|2003-01-31"
+    mapped = keyed("endpoint_uses", "id", "decision")
+    assert set(mapped) == {k for k, r in us.items() if r["market"] in ("NDX", "SPX")}
+    for key, r in mapped.items():
+        e = us[key]
+        assert (r["symbol"], r["horizon"], r["entry"], r["end"]) == (e["market"], e["horizon"], e["entry"], e["end"])
+        assert (e["sign"] == r["direction"]) == (e["hit"] == "True")
+        assert bool(r["comparison"]) == bool(r["absolute_gap_pp"])
+        if r["comparison"]:
+            assert r["comparison"] == r["direction"] and float(r["absolute_gap_pp"]) >= 0
+    for key, r in coverage.items():
+        subset = [e for e in mapped.values() if (e["symbol"], e["horizon"]) == key]
+        assert len(subset) == int(r["mapped"])
+        assert sum(bool(e["comparison"]) for e in subset) == int(r["mapped_checked"])
+    print("All 684 US state dates reconciled. On original endpoints, 142/142 comparable mapped uses agree.")
+
+
 def archive(full):
     check = read("archive_audit")
     blocks = check["bootstrap_replay"]
@@ -1222,6 +1304,7 @@ def main():
     ip_replay()
     assigned_releases()
     fed_replay()
+    market_replay()
     archive(args.full)
     strict_count()
     score_range()

@@ -209,6 +209,24 @@ def move_sizes(paths):
                 miss_favourable_move_median=(missed.favourable_extreme*missed.sign).median())
 
 
+def vix_history(records):
+    """Count the origin of US regime labels, independently of selection and grades."""
+    by_id = {}
+    for r in records:
+        if not r["onsets"]:
+            continue
+        for key in r["onsets"].split("|"):
+            bucket = by_id.setdefault(key, dict(n_vix_prelaunch=0, n_vix_mixed=0,
+                                                n_vix_postlaunch=0, n_vix_missing=0,
+                                                n_vix_high_prelaunch=0, n_vix_calendar_conflict=0))
+            bucket["n_vix_"+r["vix_history"]] += 1
+            bucket["n_vix_high_prelaunch"] += r["vix_history"] == "prelaunch" and r["vix_high"] == "1"
+            if r["fred_vix_high"] and r["vix_high"] and r["vix_high"] != r["fred_vix_high"]:
+                assert r["fred_vix_same_dates"] == r["vix_high"]
+                bucket["n_vix_calendar_conflict"] += 1
+    return by_id
+
+
 def summary():
     roster = load("shortlist")
     comp = load("odds_comparisons").set_index(["id", "sample"], verify_integrity=True)
@@ -219,6 +237,7 @@ def summary():
     timeline = transfer_dates(roster, episodes)
     failed = load("failure_paths").query("sample == 'discovery'")
     notes = history_notes(release_rows("release_evidence"))
+    vix = vix_history(release_rows("state_review"))
     rows, refs = [], []
     for row in roster.itertuples(index=False):
         key = row.id
@@ -299,6 +318,8 @@ def summary():
         line["failure_file"] = "failure_paths.csv"
         assert sum(notes[key]["n_release_"+status] for status in STATUSES) == row.n_episodes
         line.update(notes[key])
+        assert sum(vix[key]["n_vix_"+k] for k in ("prelaunch", "mixed", "postlaunch", "missing")) == row.n_episodes
+        line.update(vix[key])
         rows.append(line)
     table = pd.DataFrame(rows).sort_values(["grade", "discovery_rank"])
     table.insert(0, "rank", np.arange(1, len(table) + 1))

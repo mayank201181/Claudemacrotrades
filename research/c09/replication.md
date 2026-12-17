@@ -353,3 +353,36 @@ For a fresh audit use the C08 ledger under `$C09_WORK/research/c08`. In `$FED`, 
 ```sh
 python research/c09/fed_timing.py --work "$C09_WORK" --source "$FED" --check
 ```
+
+### Checking US market states and endpoints
+
+The same endpoint direction can hide a material difference in the move. For the 22 Q12 Nasdaq episodes the **mean absolute difference of 0.055 percentage points** is smaller than the +0.141% raw mean. Even moving every discrepancy against that mean leaves it positive. Its unusual combination of many declines and a positive mean survives this source check. Some individual magnitudes are less secure.
+
+[Source inventory and hashes](market_inputs.csv) · [Daily overlap](market_overlap.csv) · [All dates](state_review.csv) · [Terminal comparisons](endpoint_audit.csv) · [US uses](endpoint_uses.csv)
+
+The [replay](market_checks.py) verifies the original staging hash before rebuilding the archived states with a separate implementation. The comparison uses FRED's published series on their own calendars for states and **the original dates** for forward signs. FRED often distributes the same underlying source. Agreement checks the data path and calendars. It provides no further trials or independent market evidence. The two rate series start here in 1976. The other inputs start in 1970 or later. No early US or foreign validation history enters this comparison.
+
+| Reading | Same / comparable decisions | Limit |
+|---|---:|---|
+| SPX above 200 closes | 111 / 111 | FRED's SP500 begins in December 2016 in this capture |
+| SPX at least 10% off its running high | 120 / 120 | Requires the recorded peak to fall within the comparison history |
+| High SPX realised volatility | 108 / 108 | Sample standard deviation of 20 log returns, compared with the preceding 252 rolling readings |
+| Nasdaq 100 above 200 closes | 482 / 483 | On 28 February 2003 the secondary history says above. The only mapped onset that day is Q01, which uses SPX trend |
+| High VIX | 429 / 431 | Two rolling calendars disagree. The 16 December cut is beyond the secondary archive |
+| Positive US 2s10s | 607 / 607 | Same chosen close and same modelled availability on the two final histories |
+
+These totals include the partial date where available. Both sources show the same SPX trend, drawdown, realised volatility, Nasdaq trend and curve state on 16 December. VIXCLS stops on 14 December, DGS2 and DGS10 on 15 December. The rate check applies the unchanged 14-calendar-day information lag through 1989 and one day thereafter, with availability dates kept in order. Agreement of latest histories alone cannot establish that a given day's quote was public on schedule.
+
+**Backfilled VIX.** The [Cboe methodology, section 5, page 8](https://cdn.cboe.com/resources/indices/governance/Volatility_Index_Methodology_Cboe_Volatility_Index.pdf) distinguishes the January 1990 history from the 22 September 2003 launch of the SPX-based index. At 132 of 486 US onsets the entire window predates launch (26 high, 106 low). Another six low labels include prelaunch readings in the threshold. Of the 225 wholly postlaunch labels, 46 are high. The remaining 123 onsets have no label. Onsets count repeated questions on one date separately. The first wholly postlaunch month-end is September 2004.
+
+* FRED gives high on 31 October 1995 and 30 September 2024 where the original gives low. Its 253 observations include one and seven additional dates respectively, displacing older observations. The latter window adds 23 November 2023, 15 January, 19 February, 27 May, 19 June, 4 July and 2 September 2024. This affects five onset labels on that date. The 1995 date has no mapped onset.
+* Sampling FRED on the exact original 253 dates resolves both differences. All 398 windows with complete coverage on those dates agree. A missing quote leaves the comparison empty. A change in a non-onset date can still affect controls. The sealed classifications remain intact.
+* The Cboe daily export redirects to a host outside the permitted list. The permitted substitute is the hashed VIXCLS history. The [FRED Russell notice](https://fred.stlouisfed.org/series/RU2000PR) explains why the series is unavailable. A broad dollar measure would change the DXY definition. Neither Russell nor DXY receives a like-for-like comparison here.
+
+**Endpoint audit.** Of 7,148 measured US date and horizon pairs for SPX, Nasdaq 100 and the two Treasury tenors at 21, 63 and 126 sessions, the second source has both closes for 5,450. Signs agree for 5,448. Both differences are 21-session Nasdaq observations, 30 November 1994 and 31 January 2003. Neither was a selected onset. All 117 Nasdaq and 25 of 137 SPX uses with both endpoints match in direction. Nine Nasdaq uses differ in size by over 0.10 percentage points, three by over 0.50. The largest gap is 1.634 points on Q08, 30 June 2003. Intervening paths and unobserved endpoints receive no assurance from this check.
+
+The 42 FRED captures in `$MARKETS` use the listed observation ranges. They are public CSV text as returned by the permitted reader, with LF line endings including one final LF. For a replay place them under the filenames in the inventory alongside the original methodology PDF. The independent staging input is `$C09_WORK/inputs/cash.csv`. The script uses `pdftotext` on page 8 and verifies the output bytes with `--check`.
+
+```sh
+python research/c09/market_checks.py --work "$C09_WORK" --source "$MARKETS" --check
+```
