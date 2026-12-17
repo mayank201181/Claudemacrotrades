@@ -2061,7 +2061,10 @@ a compliance view). Details in `docs/history.md`.
     His ask 19:40 SGT: split event reactions by PRE-EVENT price action (1w/1m move, trend, 2y, CFTC) plus nearest past
     setups; now a standard step of the daily batch. Quick BoE check: priced hikes after GBPUSD rose the prior week fell
     10/11, after it fell 5/9. C12 study launched 19:42 SGT (brief astra_tasks/C12_preevent_price_action_conditioning.md,
-    PR #674; output branch astra/c12-preevent, draft PR #676). Open: verify C12; C10 refresh after BoJ if he picks it.
+    PR #674; output branch astra/c12-preevent, draft PR #676). C12 DONE ~20:40 SGT (PR #676 draft, verified, definitions first): prior-week
+    direction barely separates post-decision FX (+1 falls 50.1% after up weeks vs 50.7%, n=1,816, 7 banks 2000-26);
+    realised vol above its 1y median ranked first; run-up features add 0.22% Brier in-sample. My quick BoE 10/11 vs 5/9
+    replicates only as 9/10 vs 6/11; the BoE fade turns on pricing vs delivery. C10 acked "Seen" (no re-run).
 
 79. **Deep dive: AMFX-style forward-looking analysis from the desk (14 Dec 2026; owner's ask, thread "Make Fable write
     AMFX-style analysis").** Gap found in the 14 Dec Fable edition: breadth without one argued setup; the week's biggest
