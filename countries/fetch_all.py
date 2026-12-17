@@ -451,9 +451,25 @@ def refresh(rows,previous,cutoff,workers,raw,requested_on):
     splice(rows,output,pts,cutoff)
     # The separately managed India publisher path retains its existing order.
     follow_rate_changes({k:v for k,v in output.items() if k.startswith('India/')}, pts, cutoff)
+    row_for = {(r['country'], r['indicator']): r for r in rows}
     for key, previous_row in pending.items():
         code = '/'.join(key)
         current = output[code]
+        prev_d, prev_v = previous_row['observation_date'], previous_row.get('value')
+        merged = dict(pts.get(key) or [])
+        # A publisher reader that returns only its latest release (RBI home page, PIB trade release) drops
+        # the print accepted on an earlier run once the next one lands (India Nov trade balance refused
+        # 15-17 Dec 2026). When today's merged series is strictly newer, keep that accepted print in place.
+        if (current.get('state') == 'ok' and (current.get('publisher') or {}).get('used')
+                and current['observation_date'] > prev_d and prev_d not in merged
+                and isinstance(prev_v, (int, float)) and not isinstance(prev_v, bool)):
+            merged[prev_d] = prev_v
+            series = sorted(merged.items())
+            pts[key] = series
+            m = metrics(series, row_for[key])
+            current.update(m)
+            current['observation_age_days'] = (date.fromisoformat(cutoff) - date.fromisoformat(m['observation_date'])).days
+            continue
         # Older snapshots had no separate aggregator watermark. Require the
         # previously accepted publisher observation to still be present.
         if (current['observation_date'] < previous_row['observation_date']

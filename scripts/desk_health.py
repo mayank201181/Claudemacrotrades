@@ -545,6 +545,13 @@ def check(now, token=None, previous=None, do_repair=False, work=None):
                 new_today=sorted(k for k, v in seen.items() if v["first"] == today and v["last"] == today))
 
 
+def line_id(x):
+    """Line name before its date: 'Euro area/vacancy_rate last 2025-12-31, ...' -> 'Euro area/vacancy_rate'
+    (country names can hold spaces; splitting on the first space turned them into 'Euro', 'New', 'South')."""
+    m = re.match(r"(.+?) (?:last )?\d{4}-\d{2}-\d{2}", x)
+    return m[1] if m else x.split(" ")[0]
+
+
 def issue_ids(tabs):
     out = []
     for t in tabs:
@@ -554,12 +561,12 @@ def issue_ids(tabs):
         if t.get("branch") == "history" and t["status"] == "warn":
             out.append("History: stale or unavailable series")
         for x in t.get("stale_unexplained", []) + t.get("market_stale_unexplained", []):
-            out.append(f"{name}: stale {x.split(' ')[0]}")
+            out.append(f"{name}: stale {line_id(x)}")
         for c, lines in (t.get("fetch_failed_by_country") or {}).items():
             out += [f"{name}: {c}/{x.split(':')[0]} fetch failing" for x in lines]
-        out += [f"{name}: {x.split(' ')[0]} print overdue" for x in t.get("overdue", [])]
+        out += [f"{name}: {line_id(x)} print overdue" for x in t.get("overdue", [])]
         if isinstance(t.get("stale"), list):
-            out += [f"{name}: {x.split(' ')[0]} behind" for x in t["stale"]]
+            out += [f"{name}: {line_id(x)} behind" for x in t["stale"]]
     return sorted(set(out))
 
 
