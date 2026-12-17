@@ -110,14 +110,15 @@
 
   const dayLabel = (d, esc) => `<time>${esc(d)}</time>`;
 
-  function tokyoView(t, esc) {
+  function tokyoView(t, esc, built) {
     const q = t.tokyo;
     if (!q) return '';
     const missing = q.missing?.length ? ` · omitted ${esc(q.missing.join(', '))}` : '';
     const warning = q.reason ? `<p class="note">${esc(q.reason)}</p>` : '';
     const title = `<b>Tokyo close · paired US sessions</b> · ${q.n | 0} common changes${missing}`;
     if (!q.rows?.length) return `<section class="dv-check">${title}${warning}</section>`;
-    if (q.n !== 60 || q.to > t.last_date || q.rows.some(r => !(r.prior_first < q.first && r.prior_start < q.start &&
+    if (!window.MacroDeskLag?.published?.(built, q.to) || q.n !== 60 || q.to > t.last_date ||
+        q.rows.some(r => !(r.prior_first < q.first && r.prior_start < q.start &&
         r.prior_last < q.to && r.shift === r.rank_later - r.rank_known && ok(r.known) && ok(r.later))))
       return '<section class="dv-check">Tokyo comparison withheld · inconsistent dates or coverage</section>';
     const spans = new Map();
@@ -143,11 +144,11 @@
       ${parts}${warning}</section>`;
   }
 
-  function freezeView(t, esc) {
+  function freezeView(t, esc, built) {
     const q = t.freeze, m = t.model;
     if (!q) return '';
     const heading = '<b>Rolling vs frozen · same 21 changes</b>';
-    if (q.reason || !m || q.to !== m.to || q.parts?.length !== m.parts.length ||
+    if (q.reason || !m || !window.MacroDeskLag?.published?.(built, q.to) || q.to !== m.to || q.parts?.length !== m.parts.length ||
         !(q.first < m.fit_first && m.fit_first < q.base && q.base < q.to) ||
         q.parts.some((p,i) => p.key !== m.parts[i].key || !ok(p.contrib)))
       return `<section class="dv-check">${heading}<br>Comparison withheld · ${esc(q.reason || 'inconsistent dates or coverage')}</section>`;
@@ -169,7 +170,8 @@
           <td>${s(q.parts[i].beta,4)}</td><td>${s(q.parts[i].shift,4)}</td></tr>`).join('')}</tbody></table></details></section>`;
   }
 
-  function detail(t, esc, dates) {
+  function detail(t, esc, report) {
+    const dates = report.input_dates;
     const rows = t.drivers.map((r) => `<tr><td><b>${esc(r.name)}</b> ${through(r.last_common, esc, t.key, r.key)}</td>
       <td class="num ${tone(r.corr20)}">${s(r.corr20)}</td><td class="num ${tone(r.corr60)}"><b>${s(r.corr60)}</b></td>
       <td class="num">${s(r.corr60_1m_ago)}</td><td class="num">${s(r.corr60_med5y)}</td>
@@ -190,10 +192,10 @@
     }
     return `<tr class="dv-detail"><td colspan="6">
       <div class="tablewrap"><table class="grid"><thead><tr><th>Driver</th><th class="num" title="correlation of daily changes, last 20 sessions">Corr 20d</th><th class="num" title="last 60 sessions">Corr 60d</th><th class="num" title="the 60d correlation a month ago">1m ago</th><th class="num" title="median 60d correlation over five years">5y median</th><th class="num" title="where today's strength (corr²) sits in its five-year history">Strength vs 5y</th><th class="num" title="60d beta: % (or bp) move of the market per unit move of the driver">Beta 60d</th><th class="num">Driver 1m</th><th title="60d correlation, weekly, last year">1y path</th></tr></thead><tbody>${rows}</tbody></table></div>
-      ${model}${tokyoView(t, esc)}${freezeView(t, esc)}</td></tr>`;
+      ${model}${tokyoView(t, esc, report.built_at)}${freezeView(t, esc, report.built_at)}</td></tr>`;
   }
 
-  function peerView(rows, expired, esc) {
+  function peerView(rows, expired, esc, built) {
     const usable = q => ok(q?.z) && q.peers >= 3 && q.weeks >= 30 && q.n >= 30 && !q.reason;
     const detail = (q) => {
       const sample = ok(q?.n) ? ` · ${q.peers | 0} peers · ${q.weeks | 0} weeks / ${q.n | 0} moves` : '';
@@ -206,7 +208,7 @@
       if (expired(r) || r.flag === 'stale' || r.trigger?.status === 'STALE') continue;
       const tests = Object.entries(r.h || {}).filter(([, v]) => v?.observed && v.without &&
         v.current > 0 && v.current <= v.eligible && v.date === r.obs_date &&
-        v.date <= v.panel_date && Date.parse(v.panel_date) <= Date.now());
+        v.date <= v.panel_date && window.MacroDeskLag?.published?.(built, v.panel_date));
       if (!tests.length) continue;
       const changed = tests.some(([,v]) => [v.without,v.observed].some(q => usable(q) && q.changed));
       markets.push(`<details class="dv-peer"><summary><b>${esc(r.label || r.key)}</b> ${through(r.obs_date, esc)}
@@ -280,7 +282,7 @@
       ${stale.length ? `<p class="ti-lag">Stale · flags withheld for ${esc(stale.join(', '))}.</p>` : ''}
       ${L.notes?.length ? `<p class="note small">History · ${esc(L.notes.join('. '))}.</p>` : ''}
       ${thin.length ? `<p class="note small">Thin DTCC tape (under ${L.thresholds?.min_prints_5d ?? 10} prints in 5 days), would flag but not shown as one: ${esc(thin.join(', '))}.</p>` : ''}
-      ${leaders.length ? `<p class="note small">Leaders (ran ahead of their peers): ${esc(leaders.join(', '))}.</p>` : ''}${fails}${peerView(markets, expired, esc)}`;
+      ${leaders.length ? `<p class="note small">Leaders (ran ahead of their peers): ${esc(leaders.join(', '))}.</p>` : ''}${fails}${peerView(markets, expired, esc, L.built_at)}`;
   }
 
   // Recheck the rows at UTC midnight and the file at the first millisecond
@@ -372,7 +374,7 @@
         <td class="num">${mv(t.moves['1m'], t.unit)}<div class="muted small">1w ${mv(t.moves['1w'], t.unit)}</div></td>
         <td>${cell(t.drivers[0], esc, t.key)}</td><td>${cell(t.drivers[1], esc, t.key)}</td>
         <td class="hide-sm">${cell(t.drivers[2], esc, t.key)}</td>
-        <td class="num">${m ? `${f(m.r2_60)}<div>${through(m.to, esc, t.key, ...m.drivers)}</div><div class="muted small">5y med ${f(m.r2_med5y)}</div>` : '—'}</td></tr>${on ? detail(t, esc, d.input_dates) : ''}`;
+        <td class="num">${m ? `${f(m.r2_60)}<div>${through(m.to, esc, t.key, ...m.drivers)}</div><div class="muted small">5y med ${f(m.r2_med5y)}</div>` : '—'}</td></tr>${on ? detail(t, esc, d) : ''}`;
     }).join('');
     const fails = (d.failures || []).length ? `<p class="note" style="color:var(--warn)">Not loaded this run: ${esc(d.failures.join('; '))}. Rows that need it are left out.</p>` : '';
     el.innerHTML = `<div class="toolbar"><h2 class="sec" style="margin:0">Drivers</h2><button id="dvRefresh" class="ghost small">Refresh</button></div>

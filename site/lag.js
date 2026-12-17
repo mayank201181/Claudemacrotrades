@@ -135,6 +135,13 @@
   const singapore = now => Math.floor((now + 8 * 3600000) / DAY) * DAY;
   window.MacroDeskLag = (date,...symbols) => count(date, symbols, singapore(Date.now()));
   window.MacroDeskLag.calendar = true;
+  // Drivers, laggards and flows issue UTC timestamps. Reject invalid calendar rollovers and naive clocks.
+  window.MacroDeskLag.published = (stamp, day) => {
+    const t = Date.parse(stamp), d = Date.parse(day);
+    return t <= Date.now() && d <= t && typeof stamp === 'string' &&
+      /^\d{4}-\d\d-\d\dT(?:[01]\d|2[0-3]):\d\d:\d\d(?:\.\d{1,3})?(?:Z|\+00:00)$/.test(stamp) &&
+      new Date(t).toISOString().slice(0,10) === stamp.slice(0,10) && new Date(d).toISOString().slice(0,10) === day;
+  };
   const ny = new Intl.DateTimeFormat('en-CA', {
     timeZone:'America/New_York', hourCycle:'h23', hour:'2-digit', year:'numeric', month:'2-digit', day:'2-digit'
   });

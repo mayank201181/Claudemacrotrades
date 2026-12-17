@@ -44,6 +44,17 @@ test('Tokyo windows, both residuals, peer counts, flips and the matched cash bri
   assert.doesNotMatch(flows.textContent, /EU Core|JP Core|NaN|undefined/);
 });
 
+test('comparisons exclude future and unzoned releases while keeping the base report', async t => {
+  for (const stamp of [new Date(now+1).toISOString(), new Date(now).toISOString().slice(0,-1)]) {
+    const docs = structuredClone(source);
+    docs.drivers.built_at = docs.laggards.built_at = docs.flows.generated_utc = stamp;
+    const el = await replay(t, docs);
+    assert.match(el.querySelector('.dv-detail').textContent, /Tokyo comparison withheld.*Comparison withheld/s);
+    assert.equal(el.querySelector('.dv-peer'), null);
+    assert.match(el.querySelector('#dvFlows').textContent, /Matched 4w comparison unavailable/);
+  }
+});
+
 test('active and resumed tabs age in place at the NY close and issuer deadlines', async t => {
   const due = Date.parse(source.flows.origins.Japan.next_due_utc), bell = due - 15*60000;
   const timers = new Map();

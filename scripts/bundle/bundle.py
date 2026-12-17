@@ -225,7 +225,7 @@ def technicals(today):
     return out
 
 
-def vol(today):
+def vol(today, now=None):
     d = get("vol-data/brief.json")
     out = [f"### 2c VOL (Vol tab) built as of {d.get('as_of')} ({fresh(d.get('as_of'), today)}); IV rows carry their own observation date"]
     for key, title in (("iv_high", "IV high vs own history"), ("iv_low", "IV low"), ("iv_rv_high", "IV/RV high"),
@@ -286,7 +286,43 @@ def hybrid(today):
     return out
 
 
-def peer_comparison(rows, today):
+def laggards(today, now=None):
+    d = get("drivers-data/laggards.json")
+    try:
+        stamp = d["built_at"]
+        if not re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,6})?(?:Z|\+00:00)", stamp):
+            raise ValueError
+        issued = dt.datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+        built = issued.astimezone(SGT).date()
+        if issued > (now or sgt_now()) or built > today:
+            raise ValueError
+        bstate = "built today" if built == today else f"STALE: built {built.isoformat()} SGT, not today"
+    except Exception:  # noqa: BLE001
+        bstate = "STALE (invalid or future build time)"
+    out = [f"### 2f LAGGARDS (who has not followed a broad move; Drivers tab, R90) built {str(d.get('built_at'))[:16]}Z ({bstate}), "
+           f"expected session {d.get('expected_session')}",
+           "market | flag | horizon | direction to catch up | residual z (1w/1m/3m) | trigger (a STALE tag = the row's last print is older than the expected session)"]
+    rows = list(d.get("fx") or [])
+    for tenor, rr in (d.get("rates") or {}).items():
+        rows += rr
+    n = 0
+    for r in rows:
+        if not r.get("flag"):
+            continue
+        z = "/".join(f2((r.get("h") or {}).get(h, {}).get("z"), 1) for h in ("1w", "1m", "3m"))
+        t = r.get("trigger") or {}
+        out.append(" | ".join(str(x) for x in (r.get("label"), r.get("flag").upper(), r.get("horizon"), r.get("direction"), z,
+                                               f"{t.get('status', '-')} ({t.get('date', '-')}){dated(r.get('obs_date'), today)}")))
+        n += 1
+    if not n:
+        out.append("none flagged")
+    peer = peer_comparison(rows, today, issued.date()) if bstate == "built today" else None
+    if peer:
+        out.append(peer)
+    return out
+
+
+def peer_comparison(rows, today, issued=None):
     """One current comparison, preferring classification changes then largest absolute residual."""
     def score(value):
         return type(value) in (int, float) and abs(value) < 100
@@ -308,7 +344,8 @@ def peer_comparison(rows, today):
                         (r.get("trigger") or {}).get("status") == "STALE" or
                         not all(re.fullmatch(r"[A-Za-z0-9 ]{1,18}", k) for k in (key, largest)) or
                         not (type(current) is type(eligible) is int and 0 < current <= eligible <= 100) or
-                        day != r["obs_date"] or dt.date.fromisoformat(day) > today or fresh(day, today) != "current"
+                        day != r["obs_date"] or not re.fullmatch(r"\d{4}-\d\d-\d\d", day) or
+                        dt.date.fromisoformat(day) > (issued or today) or fresh(day, today) != "current"
                         or not score(v["z"])):
                     continue
                 (a, changed_a), (b, changed_b) = refit(v["without"]), refit(v["observed"])
@@ -318,36 +355,6 @@ def peer_comparison(rows, today):
             except (KeyError, ValueError, TypeError, AttributeError):
                 continue
     return max(candidates)[-1] if candidates else None
-
-
-def laggards(today):
-    d = get("drivers-data/laggards.json")
-    try:
-        built = dt.datetime.fromisoformat(str(d.get("built_at")).replace("Z", "+00:00")).astimezone(SGT).date()
-        bstate = "built today" if built >= today else f"STALE: built {built.isoformat()} SGT, not today"
-    except Exception:  # noqa: BLE001
-        bstate = "STALE (no build time)"
-    out = [f"### 2f LAGGARDS (who has not followed a broad move; Drivers tab, R90) built {str(d.get('built_at'))[:16]}Z ({bstate}), "
-           f"expected session {d.get('expected_session')}",
-           "market | flag | horizon | direction to catch up | residual z (1w/1m/3m) | trigger (a STALE tag = the row's last print is older than the expected session)"]
-    rows = list(d.get("fx") or [])
-    for tenor, rr in (d.get("rates") or {}).items():
-        rows += rr
-    n = 0
-    for r in rows:
-        if not r.get("flag"):
-            continue
-        z = "/".join(f2((r.get("h") or {}).get(h, {}).get("z"), 1) for h in ("1w", "1m", "3m"))
-        t = r.get("trigger") or {}
-        out.append(" | ".join(str(x) for x in (r.get("label"), r.get("flag").upper(), r.get("horizon"), r.get("direction"), z,
-                                               f"{t.get('status', '-')} ({t.get('date', '-')}){dated(r.get('obs_date'), today)}")))
-        n += 1
-    if not n:
-        out.append("none flagged")
-    peer = peer_comparison(rows, today) if bstate == "built today" else None
-    if peer:
-        out.append(peer)
-    return out
 
 
 def ta_summary(today):
@@ -410,14 +417,19 @@ def h4_digest(today=None, now=None):
     return [head, txt]
 
 
-def deskpack():
+def _deskpack_module():
     path = os.path.join(HERE, "..", "deskpack", "deskpack.py")
     spec = importlib.util.spec_from_file_location("deskpack", path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
+    return mod
+
+
+def deskpack(now=None):
+    mod = _deskpack_module()
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf):
-        mod.main()
+        mod.main() if now is None else mod.main(now)
     lines, skip = [], False
     for ln in buf.getvalue().splitlines():
         # The desk pack's own "2 VOL" section dates rows by the file's as_of only; section 2c above carries the same
@@ -481,10 +493,10 @@ def build(root, now):
     status = {}
     out += ["", "## 2 DASHBOARD TABS (public data branches; Gemini cannot reach them directly)"]
     for fn in (trend, technicals, vol, hybrid, laggards, ta_summary, h4_digest):
-        lines, st = run_section(fn, today)
+        lines, st = run_section(fn, today, now) if fn in (vol, laggards) else run_section(fn, today)
         status[fn.__name__] = st
         out += lines + [""]
-    lines, st = run_section(deskpack)
+    lines, st = run_section(deskpack, now)
     status["deskpack"] = st
     out += lines + [""]
     out += ["## 3 CLAUDE SCANS INLINE"]

@@ -154,7 +154,7 @@
     const m = d.matched_4w;
     if (!m) return '';
     const unavailable = '<p class="eqf-alert">Matched 4w comparison unavailable.</p>';
-    if (m.end !== d.week_end || Date.parse(m.end) > Date.now() || !day(m.prior_end) || !day(m.base) ||
+    if (m.end !== d.week_end || !window.MacroDeskLag?.published?.(d.generated_utc, m.end) || !day(m.prior_end) || !day(m.base) ||
         Date.parse(m.end) - Date.parse(m.prior_end) !== 4*WEEK ||
         Date.parse(m.prior_end) - Date.parse(m.base) !== 4*WEEK) return unavailable;
     const rows = [], notes = [];

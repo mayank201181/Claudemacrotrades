@@ -292,6 +292,14 @@ def driver_comparisons(today, now=None):
     now = now or dt.datetime.now(dt.timezone.utc)
     out = []
 
+    def published(value):
+        if not re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,6})?(?:Z|\+00:00)", value):
+            raise ValueError
+        issued = dt.datetime.fromisoformat(value.replace("Z", "+00:00"))
+        if issued > now:
+            raise ValueError
+        return issued.date()
+
     def stamp(value):
         day = dt.date.fromisoformat(value)
         if day > today or day.isoformat() != value:
@@ -304,14 +312,16 @@ def driver_comparisons(today, now=None):
         return f"{a:+.3f} / {b:+.3f}"
 
     try:
-        targets = {t["key"]: t for t in get("drivers-data/drivers.json", timeout=10)["targets"]}
+        d = get("drivers-data/drivers.json", timeout=10)
+        issued = published(d["built_at"])
+        targets = {t["key"]: t for t in d["targets"]}
     except Exception:
         targets = {}
     try:
         p = targets["NKY"]["tokyo"]
         r = next(k for k in p["rows"] if k["key"] == "SPX")
         start, end = stamp(p["first"]), stamp(p["to"])
-        if p["n"] != 60 or start >= end or stamp(r["prior_last"]) >= end:
+        if p["n"] != 60 or not start < end <= issued or stamp(r["prior_last"]) >= end:
             raise ValueError
         out.append(f"NKY vs SPX, 60 common changes {start} to {end} ({fresh_label(end, today)}), "
                    f"prior US / later same-date correlation {pair(r['known'], r['later'], 1)}")
@@ -320,7 +330,7 @@ def driver_comparisons(today, now=None):
     try:
         q, m = targets["SPX"]["freeze"], targets["SPX"]["model"]
         base, end = stamp(q["base"]), stamp(q["to"])
-        if base >= end or q["to"] != m["to"] or [x["key"] for x in q["parts"]] != m["drivers"]:
+        if not base < end <= issued or q["to"] != m["to"] or [x["key"] for x in q["parts"]] != m["drivers"]:
             raise ValueError
         out.append(f"SPX 21-change residual {base} to {end} ({fresh_label(end, today)}), "
                    f"rolling / frozen {pair(m['resid_1m'], q['residual'], 1000)} pp")
@@ -330,7 +340,8 @@ def driver_comparisons(today, now=None):
         d = get("flows-data/flows.json", timeout=10)
         m = d["matched_4w"]
         prior, end = stamp(m["prior_end"]), stamp(m["end"])
-        if end - prior != dt.timedelta(weeks=4) or m["end"] != d["week_end"] or end.weekday() != 4:
+        if (end > published(d["generated_utc"]) or end - prior != dt.timedelta(weeks=4)
+                or m["end"] != d["week_end"] or end.weekday() != 4):
             raise ValueError
         for origin in ("Japan", "Europe"):
             q, status = m["origins"][origin], d["origins"][origin]
@@ -355,8 +366,9 @@ def h4_digest(now=None):
     return txt, _h4_state(txt, now or dt.datetime.now(dt.timezone.utc))
 
 
-def main():
-    today = sgt_today()
+def main(cutoff=None):
+    today = (cutoff.astimezone(dt.timezone.utc) + dt.timedelta(hours=8)).date() if cutoff else sgt_today()
+    cutoff = cutoff or dt.datetime.now(dt.timezone.utc)
     index, body = [], []
     sec1, sec2, sec3, sec4 = [], [], [], []
     countries(today, sec1, index)
@@ -423,7 +435,7 @@ def main():
     print("\n".join("- " + x for x in sec4))
     print()
     print("D DRIVERS (descriptive associations and flows)")
-    print("\n".join("- " + row for row in driver_comparisons(today)))
+    print("\n".join("- " + row for row in driver_comparisons(today, cutoff)))
     print()
     print("T TA SUMMARY (Technicals + Trend state per asset, C05; descriptive context, A58/C01 found no stand-alone edge)")
     if tas:

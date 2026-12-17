@@ -34,15 +34,22 @@ def test_digest_comparisons(monkeypatch):
     assert len(lines) == 4 and all(len(s) < 180 and "unavailable" not in s for s in lines)
     assert all(str(now.date()) in s for s in lines[:2])
     assert all(docs["flows"]["week_end"] in s for s in lines[2:])
-    assert any("Peer check" in s and "class changed" in s for s in bundle.laggards(today))
+    assert any("Peer check" in s and "class changed" in s for s in bundle.laggards(today, now))
     row = dict(docs["laggards"]["rates"]["1Y"][0], key="CNY repo 1Y")
     assert "CNY repo 1Y" in bundle.peer_comparison([row], today)
     assert bundle.peer_comparison([dict(row, key="Bad\nname")], today) is None
     old = today + timedelta(days=10)
-    assert not any("Peer check" in s for s in bundle.laggards(old))
+    assert not any("Peer check" in s for s in bundle.laggards(old, now + timedelta(days=10)))
     assert all("STALE" in s for s in deskpack.driver_comparisons(old, now + timedelta(days=10)))
+    before = now - timedelta(seconds=1)
+    assert all("unavailable" in s for s in deskpack.driver_comparisons(today, before))
+    assert not any("Peer check" in s for s in bundle.laggards(today, before))
     docs["flows"]["matched_4w"]["origins"]["Japan"]["latest"]["pct"] *= -1
     assert "unavailable" in deskpack.driver_comparisons(today, now)[2]
+    for stamp in (None, now.replace(tzinfo=None).isoformat(), "bad"):
+        docs["drivers"]["built_at"] = docs["laggards"]["built_at"] = docs["flows"]["generated_utc"] = stamp
+        assert all("unavailable" in s for s in deskpack.driver_comparisons(today, now))
+        assert not any("Peer check" in s for s in bundle.laggards(today, now))
     docs.clear()
     assert all("unavailable" in s for s in deskpack.driver_comparisons(today, now))
 
