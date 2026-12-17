@@ -117,7 +117,7 @@ jobs:
       - name: Wait for the production country-history route
         run: |
           endpoint=$(python -c 'from countries.market_history import ENDPOINT; print(ENDPOINT)')
-          for attempt in {1..24}; do
+          for _ in {1..24}; do
             status=$(curl --silent --show-error --max-time 8 --output "$RUNNER_TEMP/country-auth-check.json" \
               --write-out '%{http_code}' --header 'Content-Type: application/json' --data '{}' "$endpoint") || status=000
             if [[ "$status" == 401 ]] && jq -e '.error | type == "string"' "$RUNNER_TEMP/country-auth-check.json" >/dev/null; then
