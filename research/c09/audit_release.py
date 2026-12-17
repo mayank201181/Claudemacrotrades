@@ -1007,6 +1007,66 @@ def survey_replay():
     print("Six vintage checks cover 4,023 assessments, 138 historical assignments and three at the cut.")
 
 
+def survey_history():
+    """One report per month and complete as-of histories can yield different signs."""
+    with gzip.open(ROOT/"survey_reports.csv.gz", "rt") as f:
+        reports = list(csv.DictReader(f))
+    assert len({r["url"] for r in reports}) == len(reports) == 275
+    dated = set()
+    for r in reports:
+        assert re.fullmatch("[a-f0-9]{64}", r["sha256"])
+        if r["series"] == "BCICP":
+            assert r["url"].startswith("https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES@DF_CLI,4.0/")
+            continue
+        assert r["url"].startswith("https://alfred.stlouisfed.org/graph/alfredgraph.csv?id="+
+                                   r["series"]+"&vintage_date="+r["asof"]+"&cosd=")
+        assert r["url"].endswith("&coed="+r["reference"])
+        if r["available"] == "1":
+            dated.add((r["series"],r["reference"]))
+    assert Counter(k for k,d in dated) == {"GACDFSA066MSFRBPHI":139, "NOCDFSA066MSFRBPHI":77}
+    original = keyed("survey_vintages","id","scheduled")
+    with gzip.open(ROOT/"survey_history.csv.gz","rt") as f:
+        data = list(csv.DictReader(f))
+    panel = {(r["id"],r["source"],r["scheduled"]): r for r in data}
+    assert len(data) == len(panel) == 2013
+    shared = ("reference","sealed_sign","asof_sign","onset_uses","cut_uses")
+    for (q,s,t),r in panel.items():
+        assert all(r[k] == original[q,t][k] for k in shared)
+        if r["last_report"]:
+            assert r["reference"] <= r["last_report"] <= t
+        if s == "saved_ALFRED":
+            assert (original[q,t]["series"],r["reference"]) in dated
+        if q in ("Q01","Q11") and s != "FF":
+            assert panel[q,"FF",t]["possible"] == r["possible"]
+    for q,s,n,agree,uncertain in (("Q08","OECD_4.0",643,643,0),("Q01","FF",221,206,0),
+                                  ("Q11","FF",233,206,0),("Q13","Investing",121,104,14),
+                                  ("Q13","saved_ALFRED",55,49,3)):
+        v = [r for (a,b,t),r in panel.items() if (q,s) == (a,b)]
+        assert (len(v),sum(r["sealed_sign"] == r["possible"] for r in v),
+                sum("|" in r["possible"] for r in v)) == (n,agree,uncertain)
+    uses = keyed("survey_uses","id","decision")
+    for q,d in (("Q01","2011-12-30"),("Q11","2008-01-31"),("Q11","2022-04-29")):
+        window = uses[q,d]
+        signs = [r["possible"] for (a,b,t),r in panel.items()
+                 if (a,b) == (q,"FF") and window["earliest"] <= t <= window["latest"]]
+        assert len(signs) == int(window["assessments"]) == 5 and "1" not in signs
+    now = keyed("odds_now","id")
+    annotations = {q:r["leg1_saved_report_sign"] for q,r in now.items() if r["leg1_saved_report_sign"]}
+    assert annotations == {"Q01":"1","Q11":"1","Q13":"0"}
+    for q,v in annotations.items():
+        assert panel[q,"saved_ALFRED",now[q]["leg1_qualifying_turn"]]["possible"] == v
+    assert now["Q13"]["status"] == "inactive" and now["Q13"]["leg1_release_status"] == "archive"
+    for s in ("Investing","saved_ALFRED"):
+        assert min(r["reference"] for (q,b,t),r in panel.items()
+                   if (q,b) == ("Q13",s) and r["states_after"] == "1") == "2026-04-01"
+    for s in ("asof_2026-11-07","asof_2026-12-16","saved_ALFRED"):
+        window = uses["Q13","2026-12-16"]
+        signs = [r["possible"] for (q,b,t),r in panel.items()
+                 if (q,b) == ("Q13",s) and window["earliest"] <= t <= window["latest"]]
+        assert len(signs) == 8 and signs.count("-1") == int(s != "saved_ALFRED")
+    print("Stored survey reports and full histories compared at the original cut. Q13 depends on the history.")
+
+
 def ism_replay():
     manifest = keyed("ism_inputs", "file")
     assert set(manifest) == {"fedstl.dat", "fedstl.idx"}
@@ -2110,6 +2170,7 @@ def main():
     joint_prefixes()
     curve_replay()
     survey_replay()
+    survey_history()
     ism_replay()
     pmi_replay()
     ip_replay()

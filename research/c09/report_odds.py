@@ -130,8 +130,10 @@ def topline(data):
         "Only [five of the 22 cases](permit_history.svg) finished lower at all three horizons.",
         "**What would change the reading?** The reversal reaches 30 days on 18 December. "
         "Both turns still fit the 31 December window. A month-end drawdown smaller than 10% would "
-        "switch Q09 off. Above the 200-session average, Q13 could turn on in the opposite direction. "
-        "Both can coexist. Only a completed month-end matches the historical decisions. "
+        "switch Q09 off. Above the 200-session average, Q13 could point the other way. "
+        "Its survey turn is present in the full history available at the cut and disappears when "
+        "[each monthly report is saved separately](replication.md#what-changes-when-reports-are-saved-separately). "
+        "Only a completed month-end matches the historical decisions. "
         "[Month-end conditions](odds_map.md#month-end-conditions)"
     )
 
@@ -147,9 +149,9 @@ def front(data):
         "Q08": "The confidence history is revised and lagged.",
         "Q09": "Lift falls from 32.2 pp to 11.1 at 63 sessions and 4.0 at 126.",
         "Q10": "Only six of 14 held markets beat their base.",
-        "Q11": "One extra day takes 13/13 to 8/12. The April 2022 case relies on a revised Philly signal.",
+        "Q11": "One extra day takes 13/13 to 8/12. The calendar lacks a qualifying Philly turn in January 2008 and April 2022.",
         "Q12": "Eight misses rose a median 18.53%. The full sample averaged +0.14%.",
-        "Q13": "Only 3/23 turns have vintage support. A 30-day delay cuts lift to 6.9 pp.",
+        "Q13": "Only 3/23 turns have dated ALFRED support. A 30-day delay cuts lift to 6.9 pp.",
         "Q14": "Eight onsets came from the state changing with no new qualifying turn.",
         "Q15": "Only 52% fell in the US and 49% abroad.",
         "Q16": "The US hit rate was even. Eleven misses rose a median 17.89%.",
@@ -273,8 +275,11 @@ def calendar_conditions(data):
               [["At or below its 200-session mean", "Q09 down", "Neither"],
                ["Above its 200-session mean", "Q09 down and Q13 up", "Q13 up"]]),
         "The 18 August upturn in permits growth and the 7 November downturn in the annual change in "
-        "Philly Fed new orders both fit. Q13’s 22/23 history relies on a revised survey, an assumed "
-        "publication lag and selection from the full search. "
+        "Philly Fed new orders both fit. **Q13 is sensitive to revisions.** The complete ALFRED histories "
+        "on 7 November and 16 December show the downturn. Keeping the earliest captured value for each month "
+        "moves a prior upturn, leaving three months between turns where four are required. "
+        "[The sequence](replication.md#what-changes-when-reports-are-saved-separately) matters because "
+        "Q13’s 22/23 history relies on a revised survey and an assumed publication lag. "
         "Q09 and Q13 were both active on 23 prior month-ends. They were never fresh together. "
         "No joint probability was tested. "
         "For the Russell 2000, Q04 (C) could be fresh if the index is above its own 200-session mean. "
@@ -395,7 +400,7 @@ def release_table(data):
     assert totals == [486, 156, 32, 48, 239, 11]
     return [
         "## Could the desk have seen the turn?",
-        "**Eleven assignments disagree with a dated issue. Another 239 lack direct publication evidence.** "
+        "**Eleven assignments disagree with a dated issue. Another 239 lack a complete check in the original release audit.** "
         "All 486 onsets remain in the reported odds. The check applies to the exact signal inputs, "
         "including both releases for a pair. It says nothing about the accuracy of the terminal market move.",
         "**Archive** requires support for every leg from dated issues or report captures. "
@@ -418,9 +423,10 @@ def release_table(data):
         "For July 1998 the curve's availability is still uncertain.",
         "Q09's 18 August permit turn has dated support. Half of its historical assignments use the "
         "older revised series. For Q03, three of ten missing hours turns had a different qualifying "
-        "turn in the window and seven had none. Q11's January 2022 Philadelphia Fed turn remained "
-        "absent at the April decision. Q13's current new-orders turn appears in its dated issue, but "
-        "only three historical cases fall within that archive. "
+        "turn in the window and seven had none. For Q11 a separate "
+        "[survey calendar](replication.md#what-changes-when-reports-are-saved-separately) lacks any qualifying "
+        "activity upturn for January 2008 or April 2022. ALFRED covers the latter and also shows no turn. "
+        "The additional calendar check leaves the evidence counts above unchanged. "
         "[Each input and source](release_evidence.csv) · [Survey vintages](survey_uses.csv) · "
         "[Manufacturing calendars](ism_timing.csv)",
     ]

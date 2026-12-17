@@ -409,6 +409,44 @@ To reproduce, keep the two source series from `realtime_sources.csv` in `$C09_WO
 python research/c09/survey_vintages.py --issues "$SCHEDULED" --decisions "$DECISIONS" --check
 ```
 
+### What changes when reports are saved separately?
+
+**Q13 depends on the treatment of revisions.** Both ALFRED histories available on 7 November and 16 December 2026 support the assigned downturn in the annual change in Philadelphia Fed new orders. A record built from one early observation per month has no qualifying downturn on any of the eight assessments in the window. The market filter already held Q13 off on 16 December. This distinction matters if SPX finishes the month above its 200-session average.
+
+| Reference month | Scheduled assessment | Complete history on 7 Nov and 16 Dec | Separate monthly reports |
+|---|---|---|---|
+| Jun 2025 | 7 Jul 2025 | Down | Down |
+| Sep 2025 | 7 Oct 2025 | No candidate | Up candidate too soon after June |
+| Oct 2025 | 7 Nov 2025 | Up | No candidate |
+| Jul 2026 | 7 Aug 2026 | Up candidate repeats the last direction | Up |
+| Oct 2026 | 7 Nov 2026 | Down | Down candidate too soon after July |
+
+The required gap between opposite turns is four months. A one-month shift in the 2025 candidate changes which later turn the rule can accept. The same-date histories also agree with the full vintage at each scheduled assessment in this table. The distinction concerns the construction of the history. It does not show that the November turn was unavailable at the time.
+
+* **Coverage.** For each month we looked up the Philadelphia Fed release in the Forex Factory calendar, then took that month's observation in ALFRED. For orders the first query starts on 23 July 2020, a week after the calendar date. In November 2022 the two series first appeared in the checked archive on the 27th, ten days after the calendar date. The May 2015 activity observation remained missing through 7 June. We left that gap open. All 139 available activity reports agree with Forex Factory. All 73 overlapping orders reports agree with the dated Investing calendar. These are early archived readings. Corrections before archival remain possible.
+* **Missing history.** For the orders rule we considered every admissible prior state for each incomplete history. Remember the direction and age of the latest accepted turn and the age of the preceding opposite turn. Ages of 15 or more are equivalent under the 15-month minimum cycle. This leaves 141 starting states including no prior turn. All paths from the 77 monthly orders observations and, separately, from the 143 calendar observations converge by the April 2026 reference month. The July and October decisions therefore do not depend on the missing prefix. Two additional replays use the full history from January 1970 in the November and December vintages.
+* **Earlier warnings.** The Forex Factory series has no qualifying activity upturn in the five scheduled assessments behind Q11 in January 2008 or April 2022, or in the annual-change window behind Q01 in December 2011. The latter two findings also appear in the second calendar. ALFRED covers the April 2022 case and agrees. The dated orders calendar lacks the assigned September 2017 Q13 turn, but an earlier assessment in that window depends on prior history. These comparisons concern inputs at the original dates only. They leave the release classifications, rankings and grades intact.
+
+| Input and source | Covered assessments | Unique sign agrees with original | Sign uncertain from missing prefix | Assigned US signs agreeing / covered |
+|---|---:|---:|---:|---:|
+| Q01 · Activity change, Forex Factory | 221 | 206 | 0 | 7/8 |
+| Q11 · Activity, Forex Factory | 233 | 206 | 0 | 3/5 |
+| Q13 · Orders change, Investing | 121 | 104 | 14 | 3/5, one uncertain |
+| Q13 · Orders change, saved ALFRED observations | 55 | 49 | 3 | 2/2 |
+| Q08 · US business confidence, OECD version 4.0 | 643 | 643 | 0 | 23/23 |
+
+Both calendars use New York dates and omit placeholder times. The two activity calendars agree on dates throughout their 222-month overlap. They disagree on one value in March 2008, with no change in the overlapping signs. For Q08 all 889 monthly readings through January 2024 differ between the archived and current OECD versions but the turn dates agree. This checks stability across versions only. It provides no additional release dates and cannot verify the two latest assignments.
+
+[Scheduled signs](survey_history.csv.gz) · [274 ALFRED requests and OECD version 4.0](survey_reports.csv.gz) · [Original calendars](realtime_sources.csv) · [Method](survey_history.py)
+
+`candidate` precedes the alternation and spacing checks for Q13. `possible` lists the accepted signs across prior states, separated by a vertical bar. `states_after` counts distinct states remaining after the assessment. `last_report` dates the final input where available. Rows from the two full histories show January 2024 through October 2026, with the earlier prefix retained in the calculation. The `asof_sign` column is always the original check at the historical scheduled date. Calendar and earlier version rows need no market inputs.
+
+Use the existing survey directories above and the pinned calendar files in `$C09_WORK/usmacro`. Keep the extra ALFRED responses as JSON objects mapping URL to LF-terminated CSV under `$MONTHLY`, separate from the earlier queries. Save the earlier OECD response as `$OLD_BCI`.
+
+```sh
+python research/c09/survey_history.py --monthly "$MONTHLY" --issues "$SCHEDULED" --decisions "$DECISIONS" --oecd "$OLD_BCI" --check
+```
+
 ### Could the Sahm input have been calculated?
 
 **The unemployment data support all 25 Q15 assignments, including the 31 July 1998 miss.** The indicator's own vintage archive covers just two of them. For the other 23, the historical calculation uses data available by the relevant release, without evidence that anyone used this particular measure then. They retain their original publication flags.

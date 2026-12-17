@@ -211,17 +211,27 @@ def snapshot(odds, red):
     histories = read_histories(HERE/"flag_history.csv.gz")
     assert set(histories) == {r["id"] for r in rows}
     releases = list(release_rows("release_evidence"))
+    dated = pd.read_csv(HERE/"survey_history.csv.gz", dtype=str, keep_default_na=False)
+    saved = dated[(dated.source == "saved_ALFRED") & (dated.cut_uses == "1")].set_index("id")
+    assert saved.index.is_unique and set(saved.index) == {"Q01", "Q11", "Q13"}
     for r in rows:
         r["coverage_detail"] = explain(r)
         r.update(at_cut(r, histories[r["id"]]))
         r.update(cut_notes(releases, r))
+        if r["id"] in saved.index:
+            review = saved.loc[r["id"]]
+            assert review.scheduled == r["leg1_qualifying_turn"]
+            assert review.sealed_sign == str(r["leg1_required_side"])
+            r["leg1_saved_report_sign"] = review.possible
+        else:
+            r["leg1_saved_report_sign"] = ""
     table = pd.DataFrame(rows)
     order = ["fresh", "continuing", "cooldown", "unknown", "inactive"]
     first = ("id rank grade as_of partial_month switched_on status market direction horizon_sessions "
              "condition reason coverage_detail later_opposite_turn latest_turn_still_opposite analogue analogue_n analogue_hits analogue_share "
              "analogue_matched analogue_lift_pp run_month_number analogue_runs analogue_runs_reaching_age "
              "analogue_prior_open analogue_current_run").split()
-    notes = [k for k in table if k.endswith(("_release_status", "_release_method"))]
+    notes = [k for k in table if k.endswith(("_release_status", "_release_method", "_saved_report_sign"))]
     table = table.reindex(columns=first + [k for k in table if k not in first+notes] + notes)
     return (table.assign(idx=table.status.map(order.index))
             .sort_values(["idx", "rank"]).drop(columns="idx").reset_index(drop=True))

@@ -10,7 +10,7 @@ Since 2018 the lift was +2.2 pp in just three cases. Across held markets it was 
 
 SPX was below its 200-session average, the Fed phase was hiking and VIX was high. Of the 22 cases, only 29 April 2022 had all three readings recorded together. SPX ended -1.30% over that horizon. Only [five of the 22 cases](permit_history.svg) finished lower at all three horizons.
 
-**What would change the reading?** The reversal reaches 30 days on 18 December. Both turns still fit the 31 December window. A month-end drawdown smaller than 10% would switch Q09 off. Above the 200-session average, Q13 could turn on in the opposite direction. Both can coexist. Only a completed month-end matches the historical decisions. [Month-end conditions](odds_map.md#month-end-conditions)
+**What would change the reading?** The reversal reaches 30 days on 18 December. Both turns still fit the 31 December window. A month-end drawdown smaller than 10% would switch Q09 off. Above the 200-session average, Q13 could point the other way. Its survey turn is present in the full history available at the cut and disappears when [each monthly report is saved separately](replication.md#what-changes-when-reports-are-saved-separately). Only a completed month-end matches the historical decisions. [Month-end conditions](odds_map.md#month-end-conditions)
 
 **16 B, four C, no A or D.** All 20 passed the three-era and neighbourhood checks. Sixteen transferred with positive lift to the sealed economies. None cleared the full search. The US median lift of +31.4 pp fell to +5.4 pp abroad and +0.2 pp across other active US months. These selected conditional frequencies would overstate the evidence if used as forecast probabilities.
 
@@ -55,7 +55,7 @@ The 486 measured US onsets span 318 dates and 442 distinct market windows. For e
 | At or below its 200-session mean | Q09 down | Neither |
 | Above its 200-session mean | Q09 down and Q13 up | Q13 up |
 
-The 18 August upturn in permits growth and the 7 November downturn in the annual change in Philly Fed new orders both fit. Q13’s 22/23 history relies on a revised survey, an assumed publication lag and selection from the full search. Q09 and Q13 were both active on 23 prior month-ends. They were never fresh together. No joint probability was tested. For the Russell 2000, Q04 (C) could be fresh if the index is above its own 200-session mean. Its 7 July Baa narrowing still fits the 180-day limit. Its geographic lift was negative.
+The 18 August upturn in permits growth and the 7 November downturn in the annual change in Philly Fed new orders both fit. **Q13 is sensitive to revisions.** The complete ALFRED histories on 7 November and 16 December show the downturn. Keeping the earliest captured value for each month moves a prior upturn, leaving three months between turns where four are required. [The sequence](replication.md#what-changes-when-reports-are-saved-separately) matters because Q13’s 22/23 history relies on a revised survey and an assumed publication lag. Q09 and Q13 were both active on 23 prior month-ends. They were never fresh together. No joint probability was tested. For the Russell 2000, Q04 (C) could be fresh if the index is above its own 200-session mean. Its 7 July Baa narrowing still fits the 180-day limit. Its geographic lift was negative.
 
 On the archived ledger, aging the prints alone changes no question’s release qualification. Q10's qualifying turn would move from 18 September to 17 November, still a continuation if the state holds. Q03, Q06, Q08 and Q17 lack a required turn. [All 20 release windows](month_end.csv)
 
@@ -397,7 +397,7 @@ The first p-value is the exact matched tail. BH q, stepdown and selection p use 
 
 ## Could the desk have seen the turn?
 
-**Eleven assignments disagree with a dated issue. Another 239 lack direct publication evidence.** All 486 onsets remain in the reported odds. The check applies to the exact signal inputs, including both releases for a pair. It says nothing about the accuracy of the terminal market move.
+**Eleven assignments disagree with a dated issue. Another 239 lack a complete check in the original release audit.** All 486 onsets remain in the reported odds. The check applies to the exact signal inputs, including both releases for a pair. It says nothing about the accuracy of the terminal market move.
 
 **Archive** requires support for every leg from dated issues or report captures. **Calendar** includes at least one leg supported only by a dated calendar. **Market** uses the joint history rebuilt through each issue date. **Unverified** includes lagged revisions, incomplete archives and missing dates. **Absent** means a required turn was missing from the scheduled vintage. It takes precedence over an unverified second leg.
 
@@ -429,7 +429,7 @@ The first p-value is the exact matched tail. BH q, stepdown and selection p use 
 
 **Q15 is a special case.** Only two turns have direct indicator vintages. The [underlying unemployment releases](replication.md#could-the-sahm-input-have-been-calculated) reproduce all seven inputs for all 25 turns. The earlier 23 remain unverified as publications. For July 1998 the curve's availability is still uncertain.
 
-Q09's 18 August permit turn has dated support. Half of its historical assignments use the older revised series. For Q03, three of ten missing hours turns had a different qualifying turn in the window and seven had none. Q11's January 2022 Philadelphia Fed turn remained absent at the April decision. Q13's current new-orders turn appears in its dated issue, but only three historical cases fall within that archive. [Each input and source](release_evidence.csv) · [Survey vintages](survey_uses.csv) · [Manufacturing calendars](ism_timing.csv)
+Q09's 18 August permit turn has dated support. Half of its historical assignments use the older revised series. For Q03, three of ten missing hours turns had a different qualifying turn in the window and seven had none. For Q11 a separate [survey calendar](replication.md#what-changes-when-reports-are-saved-separately) lacks any qualifying activity upturn for January 2008 or April 2022. ALFRED covers the latter and also shows no turn. The additional calendar check leaves the evidence counts above unchanged. [Each input and source](release_evidence.csv) · [Survey vintages](survey_uses.csv) · [Manufacturing calendars](ism_timing.csv)
 
 The evidence is especially sensitive to onset timing and release quality. Read the [clock, cycle and horizon checks](redteam_b.md) alongside the [replication record](replication.md).
 
