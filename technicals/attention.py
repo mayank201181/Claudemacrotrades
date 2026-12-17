@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 
 from attention.score import expires_at, report, score, write_report
-from attention.score import TOP
+from attention.score import TOP, validate_forward
 from hybrid.audit_output import bounded_list, fields, numeric, require
 from scripts import freshness
 from scripts.trendlabels.ta_metrics import ALIASES, rank
@@ -110,14 +110,63 @@ def _explain(row):
     return label, " · ".join(reasons)
 
 
-def _breadth(values, window, minimum):
-    """Point-in-time tail count. Compare an identical set of studies at every eligible date."""
+def _percentiles(values, window, minimum):
+    """Point-in-time ranks and prior observation counts, including precise ties."""
     panel = pd.DataFrame(values)
     rolling = panel.rolling(window + 1, min_periods=minimum + 1)
     # Average rank counts the current observation. Subtract it from numerator
     # and denominator for the prior-only midrank even with clipped channel ties.
-    pct = 100 * (rolling.rank(method="average") - 1) / (rolling.count() - 1)
+    n = rolling.count() - 1
+    return 100 * (rolling.rank(method="average") - 1) / n, n
+
+
+def _breadth(values, window, minimum):
+    """Point-in-time tail count. Compare an identical set of studies at every eligible date."""
+    pct, _ = _percentiles(values, window, minimum)
     return ((pct <= 2) | (pct >= 98)).sum(axis=1).where(pct.notna().all(axis=1))
+
+
+def _reading(sid, tape, frame):
+    values = tape.reading.where(tape.reading.abs() <= 1e6)
+    if sid == "bollinger":
+        from .comparisons import band_order
+        ordered = band_order(frame, values)
+        if ordered is not values:  # Undo signed squaring after resolving whole-bp ties.
+            values = .5 + np.sign(ordered) * np.sqrt(ordered.abs()) / 4
+    return values
+
+
+def _direction(row):
+    """Direction of the reading, independent of the attention score."""
+    x = row["x"]
+    if x.get("event"):
+        flag = next(f for f in STUDIES[x["study"]]["flags"].values() if _event_label(f) == x["event"])
+        side = {"bull": 1, "bear": -1, "neutral": 0}[flag["side"]]
+        # TD displays the run that exhausted, not the contrarian buy/sell vote.
+        return -side if x["study"] == "td" else side
+    if x["study"] in {"adx", "contraction"}:
+        return 0  # A level or a count led by strength/width has no directional vote.
+    if row["signal"] == "CONFLUENCE":
+        return 1 if x["lead_pctl"] > 50 else -1
+    return {"EXTREME LOW": -1, "EXTREME HIGH": 1, "SURGE": 1, "DROP": -1}[row["signal"]]
+
+
+def _best(candidates, extremes, eligible, score_breadth):
+    """Same family, confluence and tie rules for a live bar and each replay prefix."""
+    if not candidates:
+        return None
+    families = len({STUDIES[sid]["family"] for sid in extremes})
+    if len(extremes) >= 3 and families >= 2:
+        leader = max((r for r in candidates if r["x"]["study"] in extremes), key=lambda r: r["score"])
+        item = score_breadth(leader["x"]["study"])
+        if item and item["signal"] in {"EXTREME HIGH", "SURGE"}:
+            item["signal"] = "CONFLUENCE"
+            item["x"]["lead_pctl"] = leader["pctl"]
+            candidates.append(item)
+    best = max(candidates, key=lambda row: (row["score"], row["signal"] == "CONFLUENCE"))
+    best["x"].update(tails=len(extremes), families=families, eligible=eligible, direction=_direction(best))
+    best["label"], best["reason"] = _explain(best)
+    return best
 
 
 def scan(meta, tf, frame, tapes, stamp):
@@ -177,13 +226,7 @@ def scan(meta, tf, frame, tapes, stamp):
     candidates, continuous, extremes = [], {}, []
     for sid, tape in tapes.items():
         study = STUDIES[sid]
-        values = tape.reading.where(tape.reading.abs() <= 1e6)
-        if sid == "bollinger":
-            from .comparisons import band_order
-            ordered = band_order(frame, values)
-            if ordered is not values:  # Undo signed squaring after resolving whole-bp ties.
-                values = .5 + np.sign(ordered) * np.sqrt(ordered.abs()) / 4
-        values = values.iloc[sample]
+        values = _reading(sid, tape, frame).iloc[sample]
         pc, n = rank(values, window, minimum)
         # Close-only curves can cross moving averages without supplying the
         # range needed to normalize a spread. Compare the actual state there.
@@ -212,21 +255,8 @@ def scan(meta, tf, frame, tapes, stamp):
             item = scored(values, sid, event, hits, state_only)
             if item and item["signal"]:
                 candidates.append(item)
-    if not candidates:
-        return None
-    families = len({STUDIES[sid]["family"] for sid in extremes})
-    if len(extremes) >= 3 and families >= 2:
-        breadth = _breadth(continuous, window, minimum)
-        leader = max((r for r in candidates if r["x"]["study"] in extremes), key=lambda r: r["score"])
-        item = scored(breadth, leader["x"]["study"])
-        if item and item["signal"] in {"EXTREME HIGH", "SURGE"}:
-            item["signal"] = "CONFLUENCE"
-            item["x"]["lead_pctl"] = leader["pctl"]
-            candidates.append(item)
-    best = max(candidates, key=lambda row: (row["score"], row["signal"] == "CONFLUENCE"))
-    best["x"].update(tails=len(extremes), families=families, eligible=len(continuous))
-    best["label"], best["reason"] = _explain(best)
-    return best
+    return _best(candidates, extremes, len(continuous),
+                 lambda sid: scored(_breadth(continuous, window, minimum), sid))
 
 
 def audit(doc, source):
@@ -243,7 +273,8 @@ def audit(doc, source):
             and doc["count"] <= len(assets), "Wrong shortlist count")
     for row in rows:
         keys = "tab id label signal score pctl z chg_1w_sd chg_1m_sd obs_date age stale reason link x"
-        fields(row, keys, keys.split(), ("x",))
+        fields(row, keys + " fwd", keys.split(), ("x", "fwd"))
+        validate_forward(row, doc["as_of"])
         asset, extra = row["id"], row["x"]
         require(asset in assets and asset not in PEGGED and row["tab"] == "technicals"
                 and row["link"] == "?view=technicals", "Invalid Technicals link")
@@ -251,7 +282,7 @@ def audit(doc, source):
         if row["signal"] == "CONFLUENCE":
             keys += " lead_pctl"
         keys += " stale_after bar_end_utc" if intraday else " stale_after"
-        fields(extra, keys, keys.split())
+        fields(extra, keys + " direction", keys.split())
         tf, meta = extra["frame"], assets[asset]
         require(extra["instrument"] == ALIASES.get(asset, asset) and extra["study"] in STUDIES
                 and tf in (("H4",) if intraday else ("D", "W")), "Unknown study")
@@ -278,6 +309,9 @@ def audit(doc, source):
         require(extra["event"] in {None, *map(_event_label, flags.values())}
                 and row["signal"] in {"NEW", "RARE EVENT", "EXTREME LOW", "EXTREME HIGH", "CONFLUENCE"}
                 and (row["label"], row["reason"]) == _explain(row), "Unexpected public text")
+        if "direction" in extra:
+            require(type(extra["direction"]) is int and extra["direction"] == _direction(row),
+                    "Invalid Technicals direction")
 
 
 class Scanner:

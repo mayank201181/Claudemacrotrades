@@ -345,7 +345,8 @@ def audit_output(path,sample=False):
             require(read_json(item,1000)=={'git':{'deploymentEnabled':False}},'invalid Vercel branch configuration'); continue
         stem=item.stem
         if generation and (rel in ('evolving.json','implied.json') or rel.startswith(('evolving/','implied/'))):
-            record=read_json(item,ANCHOR_LIMIT)
+            # The 1Y shortlist can embed three horizons for each leg and the joint outcome.
+            record=read_json(item,INDEX_LIMIT if rel=='evolving/attention/1Y.json' else ANCHOR_LIMIT)
             require(item.suffix=='.json' and record.get('as_of')==idx['as_of'] and record.get('build_id')==idx['build_id'],'mismatched dependence generation')
             if rel=='evolving.json':dep.ev_index(record,assets)
             elif rel=='implied.json':dep.implied_index(record,assets)

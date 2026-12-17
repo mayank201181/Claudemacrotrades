@@ -6,6 +6,7 @@ availability in the supplied vintage. A revised series cannot recover past vinta
 """
 from __future__ import annotations
 
+from bisect import bisect_left, bisect_right
 from collections.abc import Mapping
 from datetime import date, datetime, timedelta
 import json
@@ -142,17 +143,35 @@ def score(value, history, *, tab, item_id, label, obs_date, as_of, x=None,
         if d < obs:
             prior[d] = _number(v)
     slots = [prior[k] for k in sorted(prior)]
+    return _score_slots(current, slots, tab=tab, item_id=item_id, label=label, obs=obs, cutoff=cutoff,
+                        x=x, link=link, stale=stale, age=age, signal=signal, reason=reason, flip=flip,
+                        new=new, min_n=min_n, lags=lags, lookback=lookback, deltas=deltas)
+
+
+def _score_slots(current, slots, *, tab, item_id, label, obs, cutoff, x=None,
+                 link=None, stale=None, age=None, signal=None, reason=None, flip=False,
+                 new=False, min_n=20, lags=(5, 21), lookback=None, deltas=None):
+    """Shared calculation after date, uniqueness and value checks.
+
+    The C13 replay can validate an ordered tape once, then pass its prior
+    slices here. Slots are strictly before obs, finite floats or None, with
+    missing periods retained. General callers should use score().
+    """
     values = [v for v in slots if v is not None]
     n = len(values)
     if n < max(2, min_n):
         return None
 
-    pc = percentile(values, current)
-    center = median(values)
+    # Share the sorted prior sample between its median and midrank. Every
+    # slot has already been validated, including during historical replay.
+    ordered = sorted(values)
+    pc = 50.0 * (bisect_left(ordered, current) + bisect_right(ordered, current)) / n
+    center = ordered[n // 2] if n % 2 else (ordered[n // 2 - 1] + ordered[n // 2]) / 2
     # Subtraction can turn a perfectly constant step into a tiny, nonzero
     # variance. Use the precision of the underlying levels for both changes.
-    resolution = 4 * math.ulp(median(abs(v) for v in values))
-    mad = median(abs(v - center) for v in values)
+    scale = abs(center) if ordered[0] >= 0 or ordered[-1] <= 0 else median(abs(v) for v in ordered)
+    resolution = 4 * math.ulp(scale)
+    mad = median(abs(v - center) for v in ordered)
     z = _number((current - center) / (1.4826 * mad)) if mad > resolution else None
     mean, sd = _mean_sd(values)
     plain = _number((current - mean) / sd) if sd > resolution else None
@@ -203,12 +222,29 @@ def report(rows, as_of, *, limit=TOP, **extra):
     best = {}
     for r in ranked:
         best.setdefault(r["id"], r)
-    return dict(as_of=_date(as_of).isoformat(), count=len(best), rows=list(best.values())[:limit], **extra)
+    selected = list(best.values())[:limit]
+    day = _date(as_of).isoformat()
+    if "built_at" in extra:
+        # Attach only to a finished publication, after all ranking and caps.
+        from .forward import attach
+        selected = attach(selected, day)
+    return dict(as_of=day, count=len(best), rows=selected, **extra)
+
+
+def validate_forward(row, as_of):
+    """Optional on legacy reports, otherwise allow aggregate statistics only."""
+    if "fwd" in row:
+        from .forward import band, validate
+        validate(row["fwd"], as_of)
+        if row["fwd"]["band"] != band(row["score"]):
+            raise ValueError("Wrong attention score band")
 
 
 def write_report(path, doc):
     """Only replace a complete edition, and never serialize non-finite JSON."""
     path = Path(path)
+    for row in doc.get("rows", []):
+        validate_forward(row, doc.get("as_of"))
     data = json.dumps(doc, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
     path.parent.mkdir(parents=True, exist_ok=True)
     with NamedTemporaryFile("w", encoding="utf-8", dir=path.parent, delete=False) as tmp:

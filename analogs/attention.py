@@ -19,7 +19,7 @@ import numpy as np
 import pandas as pd
 from scipy.spatial.distance import cdist
 
-from attention.score import report, score, write_report
+from attention.score import report, score, validate_forward, write_report
 from . import packed, paths, publish
 
 WINDOW = 120
@@ -214,7 +214,14 @@ def check(folder, index, raw):
         return obj
 
     doc = json.loads(raw, object_pairs_hook=unique)
-    publish.require(publish.encode(doc) == publish.encode(build(folder, index)), "Inconsistent attention rows")
+    # A newer monthly table must not invalidate a previous verified edition.
+    # Recompute the C11 fields independently and validate any aggregate payload.
+    expected = build(folder, index)
+    for edition in (doc, expected):
+        for row in edition["rows"]:
+            validate_forward(row, edition["as_of"])
+            row.pop("fwd", None)
+    publish.require(publish.encode(doc) == publish.encode(expected), "Inconsistent attention rows")
 
 
 def attach(edition, out):

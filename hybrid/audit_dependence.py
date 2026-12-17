@@ -11,6 +11,7 @@ import re
 
 import numpy as np
 
+from attention.score import validate_forward
 from .audit_output import (RAW_KEY, bounded_list, check_string, fields, numeric,
                            require, symbols)
 from .mechanical import REASONS, shared_components
@@ -146,7 +147,8 @@ def attention_doc(doc,stem,assets):
         require(all(type(n) is int and n>=0 for n in v.values()),'invalid attention counts')
     for key,limit in (('rows',200),('related_rows',40)):
         for row in bounded_list(doc.get(key,[]),limit):
-            fields(row,ATTENTION,['a','adir','b','bdir','tenor','signal','signals','score','why'],['signals'])
+            fields(row,[*ATTENTION,'fwd'],['a','adir','b','bdir','tenor','signal','signals','score','why'],['signals','fwd'])
+            validate_forward(row,doc['as_of'])
             require(row['a'] in assets and row['b'] in assets and row['a']!=row['b'],'unknown attention symbols')
             require(row['adir'] in ('up','down') and row['bdir'] in ('up','down') and row['tenor'] in TENORS,'invalid attention contract')
             require(row['signal'] in ATTENTION_SIGNALS and isinstance(row['signals'],list) and row['signals']
