@@ -20,7 +20,7 @@
 Run at the repository root. Use the [pinned package versions](manifest.json). Paths below assume the repository root is on the Python module search path, as for the original build. No data account is required. The snapshot renderer itself uses only the Python standard library. The public checker also needs NumPy, pandas, SciPy and Pillow.
 
 ```bash
-export PYTHONPATH=".:$PYTHONPATH"
+export PYTHONPATH=".:${PYTHONPATH:-}"
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 python research/c08/freeze.py public
 python research/c08/run_current.py
@@ -32,7 +32,7 @@ The synthetic tests also import the repository's `technicals/` and `scripts/tren
 ```bash
 c01=$(python -c 'import json; print(json.load(open("research/c08/revisions.json"))["astra/c01-regime-signals"])')
 git cat-file -e "$c01:research/c01/features.py" 2>/dev/null || git fetch --no-tags --depth=1 origin "$c01"
-python -m pytest -p no:cacheprovider -q -W error research/c08/test_scan.py research/c08/test_confirmation.py research/c08/test_stabilisation.py
+PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest -p no:cacheprovider -q -W error research/c08/test_scan.py research/c08/test_confirmation.py research/c08/test_stabilisation.py
 ```
 
 The current report replays the committed cut. It never calls a live endpoint. Download the CSVs for analysis if the GitHub preview truncates a file. Blanks are unavailable estimates, including undefined rates on zero denominators. The reported BH flag uses the unrounded joint grid. A one in that column is a descriptive screen only.
