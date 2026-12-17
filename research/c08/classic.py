@@ -105,9 +105,15 @@ def make_series(with_metals=True):
     add("cap_goods","Core capital goods orders",fred("NEWORDER"),"yoy",1,"IP_USA",FRED+"NEWORDER",
         "Nondefense capital goods excluding aircraft. Revised nominal orders.",60,"revised")
     e = pd.read_excel(RAW/"WRPUPUS2w.xls", sheet_name="Data 1",skiprows=2).iloc[:,:2].dropna()
-    add("petroleum","Total petroleum products supplied",e.set_index(e.columns[0]).iloc[:,0],"yoy",1,
-        "IP_USA",EIA,"US weekly EIA total. Two-week publication allowance, historical revisions possible.",
-        14,freq="W")
+    fuel = pd.read_csv(CACHE/"alt/eia_weekly.csv",parse_dates=["date","available"]).set_index("date")
+    e = e.set_index(e.columns[0]).iloc[:,0]
+    e = e[e.index < fuel.index.min()]
+    path = pd.concat([e,fuel.petroleum])
+    clock = pd.concat([pd.Series(e.index+14*D,index=e.index),fuel.available])
+    source = pd.Series(np.where(path.index<fuel.index.min(),"revised","first"),index=path.index)
+    add("petroleum","Total petroleum products supplied",path,"yoy",1,
+        "IP_USA",EIA,"First weekly EIA readings via WPSR archive. Two-week revised prefix. No gap repair.",
+        14,freq="W",dates=clock,labels=source)
     add("kr_exports","Korean monthly exports",fred("XTEXVA01KRM667S"),"yoy",1,"IP_KOR",
         FRED+"XTEXVA01KRM667S","OECD via FRED. SA full month, distinct from the first twenty days.",
         90,"revised","KOR")

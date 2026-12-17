@@ -206,7 +206,7 @@ def implied():
     out = []
     for symbol in FX:
         packed = json.loads(blob("vol-data", f"assets/{symbol}.json"))
-        source = (packed["tenors"]["21"].get("current") or {}).get("iv_source") or ""
+        source = packed["tenors"]["21"]["iv_info"].get("provider") or ""
         if "DTCC" not in source:
             continue
         chart = packed["chart"]
