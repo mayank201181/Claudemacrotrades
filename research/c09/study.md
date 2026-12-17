@@ -8,6 +8,8 @@
 
 ## What the three leads measure
 
+![All three event leads lost their US advantage on transfer. Two of 15 directional comparisons beat their controls.](primary_readout.svg)
+
 A asks how often an event **had** a preceding turn. The odds map asks how often the specified market move **followed** a fresh condition. A high answer to the first question can coexist with many false alarms on the second. The separate grades preserve that distinction.
 
 | US event | Eligible events / calendar | Episodes | Assigned releases | Hit rate | Matched | Lift pp | Publication to event, median days (IQR) |
@@ -110,7 +112,7 @@ Only two of the fifteen directional shares beat their controls. The strongest di
 | L3 · lower DXY, 63 | 1/14 | 1/14 | 3/14 | 11/18 |
 | L3 · lower DXY, 126 | 8/14 | 7/14 | 3/14 | 12/18 |
 
-The split uses only matched cases. [All 15 comparisons](alarm_support.csv) reconcile to the published total and false-alarm counts. Whether an alarm would prove correct was unknown at the start.
+The split uses only matched cases. [All 15 comparisons](alarm_support.csv) reconcile to the published total and false-alarm counts. Whether an alarm would prove correct was unknown at the start. Among 15 matched steepenings followed by SPX stabilisation, none had lower realised volatility at all three closes. Five of 12 false alarms did. [Endpoint sequences](alarm_sequences.csv)
 
 [Forward distributions](forward.csv) include the full alarm, market-coverage and matching waterfall, raw positive shares, quartiles and separate false-alarm controls. Unlike the event placebo, the forward comparator excludes same-direction turns and returns overlapping a case on that leg. Volatility reserves its 63-session lookback too. Total return uses SP500TR from January 1988. The price-index volatility history starts earlier. The total-return source diverges from SPX by more than one percentage point on 24 and 25 January 1990. Both observations are retained.
 

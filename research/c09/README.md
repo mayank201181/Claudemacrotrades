@@ -1,11 +1,12 @@
 # C09 | Reading and checking the research
 
-**Start with the [16 December snapshot](odds_now.svg), [the study](study.md) for the original three leads or [the first 15 conditions](leads_for_pm.md) for the prospective questions.** The [odds map](odds_map.md) includes all 20 locked questions, era and regime cuts, miss costs and dated reversals. Its [CSV](odds_map.csv) carries the same order and joins to the [16 December 2026 observations](odds_now.csv) on ID.
+**Start with the [16 December snapshot](odds_now.svg), [the three original leads](primary_readout.svg), [the study](study.md) or [the first 15 conditions](leads_for_pm.md) for the prospective questions.** The [odds map](odds_map.md) includes all 20 locked questions, era and regime cuts, miss costs and dated reversals. Its [CSV](odds_map.csv) carries the same order and joins to the [16 December 2026 observations](odds_now.csv) on ID.
 
 ## What each file counts
 
 | File | Unit of observation |
 |---|---|
+| [Three leads](primary_readout.svg), [first-release outcomes](alarm_sequences.csv) | One row per release and market. Y and N identify whether the move had the indicated sign. M means no market window, U no usable match |
 | [results.csv](results.csv) | One of three retrospective event questions with the assigned separate sample, original label and retrospective grade |
 | [primary.csv](primary.csv), [episodes.csv](episodes.csv) | Full C08 US event test and the representative dates with their assigned publications |
 | [Exact A2 counts](primary_counts.csv) | [How often the placebo tail counts a publication twice](replication.md#how-much-of-each-placebo-tail-repeats-a-release). For each possible hit count, the final three columns partition the total into sets reusing a release, sets with distinct releases but close dates, and sets with every gap over 270 days. Read the counts as text or arbitrary-precision integers |
@@ -120,6 +121,7 @@ python research/c09/evidence.py
 python research/c09/lift_breakdown.py
 python research/c09/revision_path.py --chart
 python research/c09/selection_chart.py
+python research/c09/primary_picture.py
 python research/c09/transfer_attribution.py
 python research/c09/horizon_paths.py
 python research/c09/month_end.py

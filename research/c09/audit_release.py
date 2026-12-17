@@ -2575,6 +2575,15 @@ def alarm_changes(actual, measured):
         assert name == "TR-"+hashlib.sha256(r["url"].encode()).hexdigest()[:12]+".csv"
         assert r["first"] == "1988-01-04" and r["last"] <= str(CUT) and int(r["days"]) >= 9341
     fires = keyed("alarm_moves", "leg", "sessions", "release")
+    sequences = keyed("alarm_sequences", "leg", "release")
+    assert len(sequences) == 213 and sum(int(s["complete"]) for s in sequences.values()) == 141
+    for (leg, day), path in sequences.items():
+        for col in ("21", "63", "126"):
+            point = fires[leg, col, day]
+            assert (point["lead"], point["alarm"]) == (path["lead"], path["alarm"])
+            letter = {"missing": "M", "insufficient": "U"}.get(point["role"])
+            assert (letter or ("Y" if point["in_direction"] == "1" else "N")) == path["s"+col]
+        assert int(path["complete"]) == all(path["s"+k] in ("Y","N") for k in ("21","63","126"))
     with gzip.open(ROOT/"alarm_control_signs.csv.gz", "rt") as f:
         controls = {(r["leg"], r["sessions"], r["release"]): r for r in csv.DictReader(f)}
     assert len(fires) == 639 and len(controls) == 2337 and set(measured) == fires.keys() | controls.keys()
