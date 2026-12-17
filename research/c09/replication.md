@@ -455,7 +455,7 @@ The [source check](claims_audit.py) takes the original releases in `$C09_WORK/re
 
 ### How reliable were the permits turns?
 
-**Both 2026 turns are visible in the 16 December vintage.** The July reference month produced the 18 August upturn. October produced the 18 November downturn. Recomputing the seven growth rates entirely within each publication and again with information available at the cut confirms both signs.
+**The assigned upturn and latest reversal are visible in the 16 December vintage.** The July reference month produced the 18 August upturn. October produced the 18 November downturn. Recomputing the seven growth rates entirely within each publication and again with information available at the cut confirms both signs.
 
 The August 1981 and August 1990 cases supplied the entire positive contribution from [entering a drawdown](odds_map.md#entering-a-drawdown) under the closest match. Their earlier inputs are less secure.
 
@@ -474,6 +474,29 @@ The August 1981 and August 1990 cases supplied the entire positive contribution 
 * **Bounds.** At each cutoff, bracket each month by its smallest and largest captured estimates, allowing half a displayed unit either way. For each of the seven annual changes divide the low numerator by the high year-ago denominator and vice versa. Different months can come from different editions. Cancel shared terms in the centre and flank averages before taking differences. The final eight columns give low and high differences in percentage points for each flank less the centre, at the decision. A trough needs all four strictly positive. At the 11 decisions two sets of bounds support it throughout, one contradicts it, five are unresolved and three lack full coverage. No assignment, grade or hit count changed.
 
 For the source replay, retain the Fed PDFs by basename in `$C09_WORK/fed-books`, the 27 ALFRED issues as URL-to-CSV JSON dictionaries with LF line endings in `$C09_WORK/permit-vintages/issues` and the [older export](ism_inputs.csv) in `$C09_WORK/ism-audit`. Also use the dated construction calendar and full PERMIT series from the US release replay above. PDF pages count from one, including the cover. For horizontal tables the column counts numeric entries from one, including any annual and quarterly columns to the left. For vertical tables use the named month and rightmost field. Run `python research/c09/permit_audit.py --work "$C09_WORK"`.
+
+### The permits window at the cut
+
+**Two upturns qualify.** On 16 December the 30–270 day window contained seven assessments, exactly the minimum. Both 29 April and 18 August meet the directional test. Q09 keeps the latest. The 18 November downturn is 28 days old. It becomes eligible on 18 December without cancelling the upturns. All eight assessments fit on 31 December. They come from one series and produce at most one assignment.
+
+| Last reference | Publication in 2026 | Age on 16 Dec | Age on 31 Dec | Saved first reports | Single issue | 16 Dec history | Closest gap · lower bound, pp |
+|---|---|---:|---:|---|---|---|---:|
+| March | 29 Apr | 231 | 246 | Up | Up | Up | 1.544 · 1.499 |
+| April | 21 May | 209 | 224 | — | Down | Down | — |
+| May | 16 Jun | 183 | 198 | — | — | — | — |
+| June | 17 Jul | 152 | 167 | Down | — | — | 0.116 · 0.027 |
+| July | 18 Aug | 120 | 135 | Up | Up | Up | 0.148 · 0.055 |
+| August | 17 Sep | 90 | 105 | — | — | — | — |
+| September | 20 Oct | 57 | 72 | — | — | — | — |
+| October | 18 Nov | 28 | 43 | Down | Down | Down | 0.253 · 0.207 |
+
+* **What was saved.** The original clock keeps each monthly growth rate with the year-ago denominator available in that same report. Two months arrived together on 29 April. The latest complete assessment takes the date. A dash means no strict extremum. Recalculating all seven growth rates in each single issue places the intermediate downturn in May instead of July. The December history gives the same eight signs as the single issues. The two upturns and the latest reversal agree under all three readings.
+* **Precision.** Compare the centre of five overlapping three-month means of annual growth with all four flanks. Orient each difference toward the recorded sign. The last column gives the smallest margin on the saved reports and its worst case allowing half a displayed unit either way on each input, after cancelling repeated terms. All 36 dated upturns and 35 of 37 downturns remain strict throughout the rounding interval. The two uncertain downturns are in October 2008 and November 2014. Rounding bounds do not cover revisions.
+* **What changed later.** Of 73 signed assessments, 62 have the same sign when recomputed in their issue and 50 in the December 2026 history. Among the 11 dated historical assignments, only the 16 April 2004 upturn disappeared by its decision date. The first issue without it was 18 May, ten days before the decision. The upturns used in August 2008, August 2011 and February 2020 disappeared after the respective decisions. The July 2019 assessment was absent in May 2021, back in May 2023 and missing again in May 2025. These are publication checks only. The study keeps every original assignment.
+
+[318 assessments](permit_assessments.csv) · [Dated changes](permit_changes.csv) · [654 ALFRED queries and hashes](permit_editions.csv.gz) · [Reconstruction](permit_path.py)
+
+The reconstruction extends the 643 captured construction dates back to a common January 1998 reference and includes the additional decision dates and cut. It verifies every overlapping observation against the short extracts above. For each signed assessment and the other four December references, the change file records the first issue, any sign change, assigned decision and cut. A change dates the first observed difference between captured editions. For the raw check use the two preceding ALFRED input directories and store each extended CSV with LF endings and a final newline in URL-to-text JSON dictionaries in `$C09_WORK/permit-path/issues`. Run `python research/c09/permit_path.py --work "$C09_WORK" --check`. The public audit ties the signed rows back to the sealed clock without needing the raw files.
 
 ### When the US monthly spreads were available
 

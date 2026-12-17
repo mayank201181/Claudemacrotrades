@@ -97,6 +97,12 @@ def topline(data):
     aging = data["calendar"].loc["Q09"]
     assert today.leg1_signal_id == 2378 and aging.leg1_reports_at_end == 8
     assert aging.leg1_turn_at_end == "2026-08-18" and aging.leg1_later_opposite_at_end == "2026-11-18"
+    permits = pd.read_csv(HERE / "permit_assessments.csv").query("in_december_end == 1")
+    assert permits.frozen.tolist() == [1, 0, 0, -1, 1, 0, 0, -1]
+    assert permits.query("frozen != 0").scheduled.tolist() == [
+        "2026-04-29", "2026-07-17", "2026-08-18", "2026-11-18"]
+    assert permits.in_cut.sum() == today.leg1_reports
+    assert (permits.loc[permits.frozen != 0, "frozen_lower_pp"] > 0).all()
     comparison = data["challenges"].loc["Q09"]
     entry = data["transitions"].loc[("Q09", 0)]
     existing = data["transitions"].loc[("Q09", 1)]
@@ -116,10 +122,10 @@ def topline(data):
         "that moved the comparison both rely on August 1973. The Fed's historical tables leave the "
         "1981 turn uncertain and conflict with the 1990 turn. "
         "[How the lift breaks down](odds_map.md#entering-a-drawdown)",
-        "The permits upturn dates to 18 August. Permits turned down again on 18 November, "
-        "28 days before the cut and just outside the 30-day minimum. Both signs survive the "
-        "[16 December vintage check](replication.md#how-reliable-were-the-permits-turns). A reversal leaves the earlier "
-        "print in the window. None of the ten entries had its only reversal in those last 30 days. "
+        "Two [permits upturns](replication.md#the-permits-window-at-the-cut) qualify, on 29 April and "
+        "18 August. Permits growth turned down on 17 July and again on 18 November. The latest reversal "
+        "was 28 days old at the cut. None of the ten historical drawdown entries had a reversal "
+        "confined to the last 30 days after its assigned upturn. "
         "[Publication dates](turn_attribution.csv)\n\nSince 2018 the lift was "
         f"{pts(r['2018plus_lift_pp'])} pp in just three cases. Across held markets it was "
         f"{pts(r['odd_lift_pp'])} pp on the same 22 dates and {pts(r['odd_equal_time_lift_pp'])} pp "
@@ -128,8 +134,8 @@ def topline(data):
         "only 29 April 2022 had all three readings recorded together. "
         f"SPX ended {move(similar.change.iloc[0])} over that horizon. "
         "Only [five of the 22 cases](permit_history.svg) finished lower at all three horizons.",
-        "**What would change the reading?** The reversal reaches 30 days on 18 December. "
-        "Both turns still fit the 31 December window. A month-end drawdown smaller than 10% would "
+        "**What would change the reading?** The November reversal reaches 30 days on 18 December. "
+        "It leaves both upturns eligible on 31 December. A month-end drawdown smaller than 10% would "
         "switch Q09 off. Above the 200-session average, Q13 could point the other way. "
         "Its survey turn is present in the full history available at the cut and disappears when "
         "[each monthly report is saved separately](replication.md#what-changes-when-reports-are-saved-separately). "
@@ -283,8 +289,8 @@ def calendar_conditions(data):
         table(["SPX at the 31 December close", "Drawdown at least 10%", "Drawdown below 10%"],
               [["At or below its 200-session mean", "Q09 down", "Neither"],
                ["Above its 200-session mean", "Q09 down and Q13 up", "Q13 up"]]),
-        "The 18 August upturn in permits growth and the 7 November downturn in the annual change in "
-        "Philly Fed new orders both fit. **Q13 is sensitive to revisions.** The complete ALFRED histories "
+        "The latest qualifying upturn in permits growth dates to 18 August. The downturn in the annual change in "
+        "Philly Fed new orders dates to 7 November. **Q13 is sensitive to revisions.** The complete ALFRED histories "
         "on 7 November and 16 December show the downturn. Keeping the earliest captured value for each month "
         "moves a prior upturn, leaving three months between turns where four are required. "
         "[The sequence](replication.md#what-changes-when-reports-are-saved-separately) matters because "

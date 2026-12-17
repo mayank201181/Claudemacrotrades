@@ -2262,6 +2262,98 @@ def permit_inputs():
     print("All 22 permit assignments, the current reversal and upturn agree with the coverage and date ledger.")
 
 
+def permit_path_checks():
+    """Check every archived Q09 assessment, including the quiet months either side of the cut."""
+    from datetime import timedelta
+
+    with gzip.open(ROOT/"permit_editions.csv.gz", "rt") as src:
+        documents = list(csv.DictReader(src))
+    with gzip.open(ROOT/"release_inputs.csv.gz", "rt") as src:
+        pins = {Path(r["file"]).stem for r in csv.DictReader(src) if r["file"].startswith("PERMIT/")}
+    uses = {r["scheduled"]: r for r in rows("permit_audit") if r["original_first_print"] == "1"}
+    dates = pins | {r["decision"] for r in uses.values()}
+    assert len(uses) == 13 and len(pins) == 643 and len(dates) == 654
+    assert [r["issue"] for r in documents] == sorted(dates)
+    assert len({r["sha256"] for r in documents}) == len(dates)
+    for r in documents:
+        d, last = map(date.fromisoformat, (r["issue"], r["last"]))
+        assert int(r["release"]) == (str(d) in pins) and re.fullmatch("[0-9a-f]{64}", r["sha256"])
+        assert int(r["months"]) == 12*(last.year-1998)+last.month
+        end = min(d.replace(day=1)-timedelta(days=1), date(2026, 10, 1)).replace(day=1)
+        assert last <= end and last.day == 1
+        url = "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=PERMIT"
+        assert r["url"] == f"{url}&vintage_date={d}&cosd=1998-01-01&coed={end}"
+    tape = []
+    with gzip.open(ROOT/"discovery_clocks.csv.gz", "rt") as src:
+        for row in src:
+            if row.startswith("2378,"):
+                _, k, d, sign, flag = row.strip().split(",")
+                if flag == "1":
+                    tape.append((str(date.fromisoformat(d)), str(date.fromisoformat(k)), sign))
+    checks = keyed("permit_assessments", "scheduled")
+    assert [(t, r["reference"], r["frozen"]) for t, r in checks.items()] == tape
+    assert Counter(r["frozen"] for r in checks.values()) == {"1": 36, "-1": 37, "0": 245}
+    paths = defaultdict(list)
+    for r in rows("permit_changes"):
+        assert r["asof"] in dates and r["sign"] in ("-1", "0", "1")
+        paths[r["scheduled"]].append(r)
+    assert paths.keys() == {t for t, r in checks.items() if r["frozen"] != "0" or
+                            "1" in (r["in_cut"], r["in_december_end"])}
+    assert uses.keys() == {t for t, r in checks.items() if r["assigned"]}
+    rounding = Counter()
+    for t, r in checks.items():
+        age = (CUT-date.fromisoformat(t)).days
+        assert t in pins and int(r["age_days"]) == age
+        assert int(r["in_cut"]) == (30 <= age <= 270)
+        assert int(r["in_december_end"]) == (30 <= age+15 <= 270)
+        if t in uses:
+            previous = uses[t]
+            for old, new in (("sample", "assigned"), ("decision", "decision"), ("assigned_sign", "frozen"),
+                             ("same_issue_sign", "on_issue"), ("decision_issue_sign", "at_decision"),
+                             ("cut_history_sign", "at_cut")):
+                assert previous[old] == r[new]
+        else:
+            assert not r["decision"] and not r["at_decision"]
+        for kind, name in (("frozen", "frozen"), ("issue", "on_issue"), ("cut", "at_cut")):
+            gap, low = r[kind+"_gap_pp"], r[kind+"_lower_pp"]
+            if r["frozen"] == "0":
+                assert gap == low == ""
+            else:
+                assert float(low) <= float(gap)
+                assert (float(gap) > 0) == (r[name] == r["frozen"])
+                if kind == "frozen" and float(low) > 0:
+                    rounding[r[name]] += 1
+        if t not in paths:
+            continue
+        changes = paths[t]
+        assert changes[0]["asof"] == t and changes[0]["sign"] == r["on_issue"]
+        assert changes[-1]["asof"] == str(CUT) and changes[-1]["sign"] == r["at_cut"]
+        assert changes[0]["changed"] == "0"
+        assert all(z["reference"] == r["reference"] for z in changes)
+        if r["decision"]:
+            assert [z["sign"] for z in changes if z["asof"] == r["decision"]] == [r["at_decision"]]
+        for a, b in zip(changes, changes[1:]):
+            assert a["asof"] < b["asof"] and int(b["changed"]) == (a["sign"] != b["sign"])
+            assert b["changed"] == "1" or b["asof"] in (r["decision"], str(CUT))
+    assert rounding == {"1": 36, "-1": 35}
+    signed = [r for r in checks.values() if r["frozen"] != "0"]
+    assert [sum(r[k] == r["frozen"] for r in signed) for k in ("on_issue", "at_cut")] == [62, 50]
+    assert [r["scheduled"] for r in signed if float(r["frozen_lower_pp"]) <= 0] == [
+        "2008-10-17", "2014-11-19"]
+    assigned_changes = {t: [r["asof"] for r in paths[t] if r["changed"] == "1"] for t in uses}
+    assert {k: v for k, v in assigned_changes.items() if v} == {
+        "2004-04-16": ["2004-05-18"], "2008-07-17": ["2010-05-18"], "2011-07-19": ["2012-05-16"],
+        "2019-07-17": ["2021-05-18", "2023-05-17", "2025-05-16"]}
+    for field, count in (("in_cut", 7), ("in_december_end", 8)):
+        recent = [r for r in checks.values() if r[field] == "1"]
+        assert len(recent) == count
+        assert [r["scheduled"] for r in recent if r["frozen"] == "1"] == ["2026-04-29", "2026-08-18"]
+        assert all(float(r["frozen_lower_pp"]) > 0 for r in recent if r["frozen"] != "0")
+        for field_name in ("on_issue", "at_cut"):
+            assert [int(r[field_name]) for r in recent] == [1, -1, 0, 0, 1, 0, 0, -1][:count]
+    print("Verified 318 dated permits assessments against the Q09 clock and 654 ALFRED editions.")
+
+
 def overseas_phase_replay():
     """Use the public schedule to cross-check prior-day counts on every interval."""
     from bisect import bisect_left, bisect_right
@@ -2800,6 +2892,7 @@ def main():
     assigned_releases()
     claim_inputs()
     permit_inputs()
+    permit_path_checks()
     fed_replay()
     market_replay()
     event_marks()

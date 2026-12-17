@@ -4,13 +4,13 @@
 
 **The drawdown triggered the flag.** Adding the prior month's drawdown status to the match leaves +20.3 pp of lift. Of that, +17.3 pp came from 12 cases already in drawdown. Seven of the ten entries like this one had no other matching year. The only two entries that moved the comparison both rely on August 1973. The Fed's historical tables leave the 1981 turn uncertain and conflict with the 1990 turn. [How the lift breaks down](odds_map.md#entering-a-drawdown)
 
-The permits upturn dates to 18 August. Permits turned down again on 18 November, 28 days before the cut and just outside the 30-day minimum. Both signs survive the [16 December vintage check](replication.md#how-reliable-were-the-permits-turns). A reversal leaves the earlier print in the window. None of the ten entries had its only reversal in those last 30 days. [Publication dates](turn_attribution.csv)
+Two [permits upturns](replication.md#the-permits-window-at-the-cut) qualify, on 29 April and 18 August. Permits growth turned down on 17 July and again on 18 November. The latest reversal was 28 days old at the cut. None of the ten historical drawdown entries had a reversal confined to the last 30 days after its assigned upturn. [Publication dates](turn_attribution.csv)
 
 Since 2018 the lift was +2.2 pp in just three cases. Across held markets it was +12.7 pp on the same 22 dates and +4.4 pp giving each time block equal weight. The search-adjusted p is 1.00.
 
 SPX was below its 200-session average, the Fed phase was hiking and VIX was high. Of the 22 cases, only 29 April 2022 had all three readings recorded together. SPX ended -1.30% over that horizon. Only [five of the 22 cases](permit_history.svg) finished lower at all three horizons.
 
-**What would change the reading?** The reversal reaches 30 days on 18 December. Both turns still fit the 31 December window. A month-end drawdown smaller than 10% would switch Q09 off. Above the 200-session average, Q13 could point the other way. Its survey turn is present in the full history available at the cut and disappears when [each monthly report is saved separately](replication.md#what-changes-when-reports-are-saved-separately). Only a completed month-end matches the historical decisions. [Month-end conditions](odds_map.md#month-end-conditions)
+**What would change the reading?** The November reversal reaches 30 days on 18 December. It leaves both upturns eligible on 31 December. A month-end drawdown smaller than 10% would switch Q09 off. Above the 200-session average, Q13 could point the other way. Its survey turn is present in the full history available at the cut and disappears when [each monthly report is saved separately](replication.md#what-changes-when-reports-are-saved-separately). Only a completed month-end matches the historical decisions. [Month-end conditions](odds_map.md#month-end-conditions)
 
 ## Ranked by the locked discovery order within grade
 
