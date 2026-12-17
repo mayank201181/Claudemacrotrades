@@ -398,12 +398,18 @@ def _ages(txt, now):
     return out
 
 
-def _h4_state(txt, now):
+def _h4_edition(txt, now):
     a4, al = _ages(txt, now)
+    if any(a is not None and a < 0 for a in (a4, al)):
+        return "H4 edition withheld", f"STALE: build after cutoff {now.astimezone(dt.timezone.utc):%Y-%m-%d %H:%M:%S} UTC"
     s4 = "4H: no build stamp (STALE)" if a4 is None else f"4H built {a4:.1f} h ago ({'CURRENT' if a4 <= 3 else 'STALE: 4H rows are old'})"
     sl = ("trend stats: no labels stamp (STALE)" if al is None else
           f"trend stats from labels built {al:.1f} h ago ({'CURRENT' if al <= 26 else 'STALE: labels snapshot is old'})")
-    return s4 + "; " + sl
+    return txt, s4 + "; " + sl
+
+
+def _h4_state(txt, now):
+    return _h4_edition(txt, now)[1]
 
 
 def h4_digest(today=None, now=None):
@@ -411,7 +417,7 @@ def h4_digest(today=None, now=None):
     own stamps at bundle time, the 4H build and the daily labels build judged apart (Codex P1, PR #550); block B rows
     also say when their own daily bar is sessions behind."""
     txt = get_text("technicals-h4-data/h4_digest.txt").rstrip()
-    state = _h4_state(txt, now or dt.datetime.now(dt.timezone.utc))
+    txt, state = _h4_edition(txt, now or dt.datetime.now(dt.timezone.utc))
     head = (f"### 2i 4-HOUR FRAME + TREND STATISTICS (Technicals 4H job; Trend statistics from the Trend labels job) "
             f"{state}. Block B lines carry each asset's own daily bar date. Descriptive context, not tested as a signal.")
     return [head, txt]
@@ -493,7 +499,7 @@ def build(root, now):
     status = {}
     out += ["", "## 2 DASHBOARD TABS (public data branches; Gemini cannot reach them directly)"]
     for fn in (trend, technicals, vol, hybrid, laggards, ta_summary, h4_digest):
-        lines, st = run_section(fn, today, now) if fn in (vol, laggards) else run_section(fn, today)
+        lines, st = run_section(fn, today, now) if fn in (vol, laggards, h4_digest) else run_section(fn, today)
         status[fn.__name__] = st
         out += lines + [""]
     lines, st = run_section(deskpack, now)
