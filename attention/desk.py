@@ -25,6 +25,7 @@ from .score import TOP, report, session_age, write_report
 SGT = ZoneInfo("Asia/Singapore")
 RAW = "https://raw.githubusercontent.com/mayank201181/Claudemacrotrades"
 FEEDS = ("scanner", "moves")
+FLOOR_TABS, FLOOR = ("cftc", "trend", "technicals", "countries", "analogs", "hybrid"), 2
 H4 = "technicals-h4"
 SOURCES = ("cftc", "trend", "technicals", H4, "countries", "analogs", "hybrid", *FEEDS)
 NAMES = dict(cftc="CFTC", trend="Trend", technicals="Technicals", countries="Countries",
@@ -214,20 +215,33 @@ def build(docs, now):
         flags[key].add(row["tab"])
         best.setdefault(key, row)
     # Fix the winner *before* applying the cap: no lower-ranked duplicate can
-    # reintroduce an item crowded out of the winning tab's slots. Any one tab holds at most
-    # 40% of the digest top 20 (8) and of the full list of 50 (20); rows held back in the
-    # first pass compete again for ranks 21-50.
-    taken = set()
+    # reintroduce an item crowded out of the winning tab's slots.
+    # Owner 17 Dec 2026: every dashboard tab gets its best FLOOR rows into the digest top 20, whatever their
+    # score (scores are not rescaled; such rows carry floor=True). The other seats go by score. Any one tab
+    # holds at most 40% of the top 20 (8) and of the full list of 50 (20); rows held back from the top 20
+    # compete again for ranks 21-50.
+    order = {key: i for i, key in enumerate(best)}
+    taken, floor = set(), set()
+
+    def take(key, row):
+        taken.add(key)
+        counts[row["tab"]] += 1
+        # floor=True only where the seat was needed: the row ranks below 20th on score alone.
+        result.append(dict(row, floor=key in floor and order[key] >= DIGEST, also_flagged_by=sorted(flags[key] - {row["tab"]})))
+
+    for tab in FLOOR_TABS:
+        for key in [k for k, r in best.items() if r["tab"] == tab][:FLOOR]:
+            floor.add(key)
+            take(key, best[key])
     for size, cap in ((DIGEST, DIGEST * 2 // 5), (TOP, TOP * 2 // 5)):
         for key, row in best.items():
-            tab = row["tab"]
-            if key in taken or counts[tab] >= cap:
-                continue
-            taken.add(key)
-            counts[tab] += 1
-            result.append(dict(row, also_flagged_by=sorted(flags[key] - {tab})))
-            if len(result) == size:
+            if len(result) >= size:
                 break
+            if key in taken or counts[row["tab"]] >= cap:
+                continue
+            take(key, row)
+        if size == DIGEST:
+            result.sort(key=lambda r: order[canonical(r["x"]["instrument"])])
     return dict(as_of=str(now.date()), built_at=now.isoformat(timespec="seconds"),
                 sources=sources, count=len(result), rows=result)
 
@@ -252,6 +266,8 @@ def render(doc):
         # describes the change in probabilities, not its historical percentile.
         if r["pctl"] is not None and r["tab"] == "hybrid":
             s += f" · {r['x']['pctl_metric']} p{r['pctl']:.1f}"
+        if r.get("floor"):
+            s += " · tab floor"
         other = ", ".join(NAMES[k] for k in r["also_flagged_by"])
         parts.append((s + " · ", r["reason"], " · also flagged by " + other if other else ""))
     space = BUDGET - len(head) - 1 - sum(len(a) + len(c) + 1 for a, _, c in parts)

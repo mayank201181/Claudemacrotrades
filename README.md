@@ -88,7 +88,7 @@ A direct dispatch with a blank start time refreshes immediately from available t
 
 The workflow writes `desk_attention.json` and `desk_attention.txt` on `attention-data`.
 Only current observations qualify. The strongest score per instrument wins, with other tabs named
-on the same row. Each tab gets at most 8 of the top 20 the Takeaways print, and 20 of the 50 kept. Missing or expired sources are listed in the heading.
+on the same row. The best 2 rows of each dashboard tab (CFTC, Trend, Technicals, Countries, Analogs, Hybrid) always take seats in the top 20 (floor=true where the score alone would not have made it); the rest go by score. Each tab gets at most 8 of the top 20 and 20 of the 50 kept. Missing or expired sources are listed in the heading.
 If all sources fail, the previous edition retains its original date. Desk pack B and bundle section 2g
 read the same text and withhold it when over 20 hours old (so a failed morning publish never passes yesterday's rows on). Sync the project-folder copies of
 `scripts/deskpack/deskpack.py` and `scripts/bundle/bundle.py` together after review and merge.

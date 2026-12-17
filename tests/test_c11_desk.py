@@ -212,3 +212,20 @@ def test_desk_ties_break_on_move_size():
     small = {"z": 1.0, "chg_1w_sd": 2.0, "chg_1m_sd": None, "x": {}}
     big = {"z": None, "chg_1w_sd": -5.9, "chg_1m_sd": 1.0, "x": {"z_plain": 3.0}}
     assert _size(big) > _size(small) and _size({"z": None, "chg_1w_sd": None, "chg_1m_sd": None, "x": {}}) == 0
+
+
+def test_each_tab_keeps_two_seats_in_the_top_twenty():
+    docs = {
+        "technicals": source(*(row("technicals", f"T{i}", 100 - i/4) for i in range(30))),
+        "countries": source(*(row("countries", f"C{i}", 99 - i/4) for i in range(30))),
+        "cftc": source(row("cftc", "F1", 40), row("cftc", "F2", 30), row("cftc", "F3", 20)),
+        "trend": source(row("trend", "R1", 10)),
+    }
+    rows = desk.build(docs, NOW)["rows"]
+    top = rows[:desk.DIGEST]
+    assert {"F1", "F2", "R1"} <= {r["id"] for r in top}
+    assert not any(r["floor"] for r in top if r["tab"] in ("technicals", "countries"))
+    assert top == sorted(top, key=lambda r: -r["score"])
+    assert Counter(r["tab"] for r in top) == {"technicals": 8, "countries": 8, "cftc": 3, "trend": 1}
+    assert [r["id"] for r in top if r["floor"]] == ["F1", "F2", "R1"]
+    assert "tab floor" in desk.render(desk.build(docs, NOW))
