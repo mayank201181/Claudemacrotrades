@@ -64,6 +64,30 @@ def _sum(v, codes):
     return None if any(x is None for x in xs) else round(sum(xs), 2)
 
 
+def naver_cash(legs):
+    """One side of all investor trades on this board and venue, in 100m KRW.
+
+    The API's *Price fields are gross money amounts, rounded by investor to
+    KRW millions. Require every bucket and reconcile each net and both sides.
+    """
+    codes = set(INST_CODES) | {"7100", "8000", "9000", "9001"}
+    if len(legs) != len(codes) or {a.get("investorGubun") for a in legs} != codes:
+        return None
+    buys = sells = 0
+    try:
+        for a in legs:
+            b, s, net = (int(str(a[field])) for field in ("buyPrice", "sellPrice", "diffValue"))
+            if min(b, s) < 0 or b - s != net:
+                return None
+            buys += b
+            sells += s
+    except (KeyError, TypeError, ValueError, OverflowError):
+        return None
+    if buys and abs(buys - sells) <= min(len(codes) * 1_000_000, buys * .0001):
+        return buys / 1e8
+    return None
+
+
 def parse_naver_trend(doc):
     """{date: {foreign, personal, institutional}} in 100m KRW from one page. A null or absent investor amount makes
     every line that includes it None; a listed day with no numbers at all is None throughout."""
@@ -74,8 +98,13 @@ def parse_naver_trend(doc):
         d = r["bizdate"]
         if not any(v.values()):
             v = {}
-        out[f"{d[:4]}-{d[4:6]}-{d[6:]}"] = dict(foreign=_sum(v, ("9000", "9001")), personal=_sum(v, ("8000",)),
-                                                institutional=_sum(v, INST_CODES))
+        day = f"{d[:4]}-{d[4:6]}-{d[6:]}"
+        cash = naver_cash(r.get("netAmounts") or [])
+        duplicate = day in out
+        out[day] = dict(foreign=_sum(v, ("9000", "9001")), personal=_sum(v, ("8000",)),
+                        institutional=_sum(v, INST_CODES))
+        if cash and not duplicate:
+            out[day]["_cash"] = cash
     return out
 
 
@@ -91,6 +120,8 @@ def naver_bulk(market, since):
                                         timeout=60).json())
             if not got:
                 break
+            for d in rows.keys() & got.keys():
+                got[d].pop("_cash", None)
             rows.update({d: v for d, v in got.items() if d >= since})
             if min(got) < since:
                 break
@@ -103,18 +134,50 @@ def naver_bulk(market, since):
     if any(d >= NXT_START for d in krx) and not nxt:
         raise RuntimeError(f"no Naver NXT rows for {market}")
     out = {}
-    for d, k in krx.items():
+    # Either venue proves a session existed. Never let an NXT-only print be
+    # classified as a closed day by the downstream calendar.
+    for d in sorted(krx.keys() | {d for d in nxt if d >= NXT_START}):
+        k = krx.get(d, {})
         n = nxt.get(d) if d >= NXT_START else dict(foreign=0.0, personal=0.0, institutional=0.0)
         o = {}
         for f in ("foreign", "personal", "institutional"):
-            o[f] = None if n is None or k[f] is None or n[f] is None else round(k[f] + n[f], 2)
+            o[f] = None if n is None or k.get(f) is None or n[f] is None else round(k[f] + n[f], 2)
         o["foreign_nxt"] = None if n is None else n["foreign"]
+        if k.get("_cash") and (d < NXT_START or (n and n.get("_cash"))):
+            o["_cash"] = k["_cash"] + (n["_cash"] if d >= NXT_START else 0)
         out[d] = o
     return out
 
 
 # ---------------------------------------------------------------- Taiwan: TWSE BFI82U
 TWSE_FOREIGN = "Foreign Investors include Mainland Area Investors"
+
+
+def _twse_scope(doc):
+    """Both BFI82U and FMTQIK must explicitly cover the same trading sessions."""
+    endings = ("cover regular, odd-lot, after-hour fixed price, and block trading, ",
+               "cover regular trading, odd-lot, after-hour fixed price, block trading, ")
+    notes = {str(note).strip().lower() for note in doc.get("notes") or []}
+    return any(prefix + text + "but exclude auction and tender offers." in notes
+               for prefix in ("statistics ", "the statistics ", "statistics of today ") for text in endings)
+
+
+def twse_cash(day):
+    """Daily one-sided exchange turnover, TWD. Never retain index levels."""
+    doc = get(f"https://www.twse.com.tw/rwd/en/afterTrading/FMTQIK?date={day:%Y%m%d}&response=json",
+              timeout=15, tries=1).json()
+    if (doc.get("stat") != "OK" or doc.get("date") != day.strftime("%Y%m%d")
+            or doc.get("fields", [])[:3] != ["Date", "Trade Volume", "Trade Value"]
+            or doc.get("hints") != "(NT$,Share)" or not _twse_scope(doc)):
+        raise ValueError("TWSE turnover scope or date unavailable")
+    out = {}
+    for row in doc["data"]:
+        d = dt.datetime.strptime(row[0], "%Y/%m/%d").date()
+        if d.isoformat() in out or (d.year, d.month) != (day.year, day.month):
+            raise ValueError("ambiguous TWSE turnover date")
+        if d <= day:
+            out[d.isoformat()] = num(row[2])
+    return out
 
 
 def parse_twse(j):
@@ -135,6 +198,14 @@ def parse_twse(j):
     if any(out.get(k) is None or not math.isfinite(out[k]) for k in ("foreign", "foreign_dealers")):
         raise ValueError("TWSE foreign total needs both investors and dealers")
     out["foreign"] += out["foreign_dealers"]
+    if (j.get("fields") == ["Item", "Total Buy", "Total Sell", "Difference"]
+            and j.get("hints") == "(NT$)" and _twse_scope(j)):
+        legs = [r for r in j["data"] if r[0] == "Foreign Dealers" or r[0].startswith(TWSE_FOREIGN)]
+        if len(legs) == 2 and all(all(x is not None and math.isfinite(x) and x >= 0
+                                       for x in (num(r[1]), num(r[2])))
+                                  and num(r[1]) - num(r[2]) == num(r[3]) for r in legs):
+            out["_scope"] = True
+            out["_floor"] = max(sum(num(r[i]) for r in legs) for i in (1, 2))
     return out
 
 
@@ -323,14 +394,45 @@ _PSE_ROW = re.compile(r"^(\d{2})-([A-Z][a-z]{2})(?:-(\d{2}))?\b(.*)$")
 _MON = {m: i for i, m in enumerate(("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"), 1)}
 
 
-def parse_pse(text, wy, wk):
+def pse_cash(blocks):
+    """Reconcile the two same-date page-one rows. Return one-sided PHP thousands."""
+    if len(blocks) != 2:
+        return None
+    foreign, market = blocks
+    # pypdf can omit both foreign gross legs and the market component
+    # columns. The printed activity % independently checks the total.
+    if (len(foreign), len(market)) not in ((9, 3), (11, 9)):
+        return None
+    number = r"\d+(?:,\d{3})*(?:\.\d+)?"
+    if (not re.fullmatch(r"\d{1,3}\.\d{2}", foreign[-1])
+            or any(not re.fullmatch(fr"-?{number}|\({number}\)", v) for v in foreign+market)):
+        return None
+    flow, trades = list(map(num, foreign[6:])), list(map(num, market))
+    if (any(v is None or not math.isfinite(v) or not v.is_integer() for v in flow[:-1]+trades)
+            or min(trades) < 0 or min(trades[-3:]) <= 0):
+        return None
+    net, gross, percent = flow[-3:]
+    total = trades[-2]
+    if (abs(net) > gross or (gross+abs(net))*1000 > 2*total or not 0 <= percent <= 100
+            or (percent == 0 and len(flow) != 5)
+            or abs(50000*gross/total - percent) > .00500001):
+        return None
+    if len(flow) == 5:
+        buy, sell = flow[:2]
+        if (min(buy, sell) < 0 or abs(buy-sell-net) > 1 or abs(buy+sell-gross) > 1
+                or any(abs(trades[i]+trades[i+3]-trades[i+6]) > int(i == 1) for i in range(3))):
+            return None
+    return total / 1000
+
+
+def parse_pse(text, wy, wk, *, include_cash=False):
     """Daily rows of the PSEi table on page 1 of the PSE weekly report: {date: {"foreign": net foreign buying, PHP
     thousand}} and the days marked "Trading Holiday" (a date line with no numbers). The first table on the page is the
     PSEi + Daily Foreign Transactions block; its numeric tokens are open, high, low, close, change, % change, net
     foreign, total foreign, foreign activity % (pypdf drops the buying and selling columns)."""
-    rows, closed = {}, set()
+    rows, closed, blocks = {}, set(), {}
     for line in text.splitlines():
-        m = _PSE_ROW.match(line.strip())
+        m = _PSE_ROW.match(line.replace("|", " ").strip())
         if not m:
             continue
         dd, mon, yy, rest = m.groups()
@@ -342,13 +444,21 @@ def parse_pse(text, wy, wk):
         if day.isocalendar()[:2] != (wy, wk) or day.weekday() > 4:
             continue                                   # dates elsewhere on the page (other tables, as-of notes)
         d = day.isoformat()
+        blocks.setdefault(d, []).append(rest.split() if yy else [])
         if d in rows or d in closed:
             continue                                   # later tables on the page repeat the dates
         toks = [t for t in rest.split() if re.fullmatch(r"\(?-?[\d,]+(?:\.\d+)?\)?", t)]
         if not toks:
             closed.add(d)
         elif len(toks) >= 8:
-            rows[d] = dict(foreign=num(toks[6]), total=num(toks[7]))
+            i = 8 if len(toks) == 11 else 6
+            rows[d] = dict(foreign=num(toks[i]), total=num(toks[i+1]))
+    units = re.search(r"Daily Foreign Transactions\s*\(in\s+([^)]+)\)", text, re.I)
+    if include_cash and (not units or " ".join(units[1].lower().split()) == "thousand php"):
+        for d, row in rows.items():
+            cash = pse_cash(blocks[d])
+            if cash is not None:
+                row["_cash"] = cash
     return rows, closed
 
 
@@ -364,7 +474,7 @@ def pse_week(wy, wk):
             continue
         r.raise_for_status()
         text = pypdf.PdfReader(io.BytesIO(r.content)).pages[0].extract_text()
-        return parse_pse(text, wy, wk)
+        return parse_pse(text, wy, wk, include_cash=True)
     return None
 
 

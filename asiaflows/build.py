@@ -12,7 +12,9 @@ Descriptive only: none of these has been tested here as a trading signal.
 import argparse
 import bisect
 import datetime as dt
+import hashlib
 import json
+import math
 import pathlib
 import sys
 import time
@@ -115,6 +117,11 @@ SERIES = [
 VENUE = dict(kospi=("XKRX", (19, 30)), kosdaq=("XKRX", (19, 30)), twse=("XTAI", (16, 30)), nsdl=("XNSE", (21, 0)),
              hk=(("XHKG", "XSHG"), (17, 30)), vn=("XSTC", (17, 0)), ph=("XPHS", (19, 0)))
 PH_START = (2023, 1)                  # PSE weekly reports: ISO year and week of the first one read
+PH_CASH_WEEKS = 14                    # refresh published denominators without adding raw amounts to carry
+# Exceptional exchange closures outside XTAI (TWSE press releases).
+# https://www.twse.com.tw/staticFiles/news/news/tsecnews/8a8216d69ef76943019f46cbd3fd0112.pdf
+# https://www.twse.com.tw/staticFiles/news/news/tsecnews/8a8216d6a0fa351b01a16385573a0204.pdf
+CASH_CLOSURES = {"twse": {"2026-07-10", "2026-10-23"}}
 PH_CAP = 80                           # weekly PDFs read per run for backfill   # southbound trades only when HK and Shanghai are open
 BULK_START = "2019-01-02"             # full-history sources fetched whole every run (Hong Kong, Vietnam)
 BULK = dict(kospi=lambda since: S.naver_bulk("KOSPI", since), kosdaq=lambda since: S.naver_bulk("KOSDAQ", since),
@@ -165,6 +172,17 @@ def expected_asof(src, now, closed):
     return d
 
 
+def next_cash_print(src, expected, closed):
+    """First publisher cutoff after the expected trading date, in Singapore."""
+    if src == "ph":
+        d = expected + dt.timedelta(weeks=1, days=4-expected.weekday())
+    else:
+        d = expected + dt.timedelta(days=1)
+        while not is_session(src, d, closed):
+            d += dt.timedelta(days=1)
+    return dt.datetime.combine(d, dt.time(*VENUE[src][1]), SGT).isoformat()
+
+
 def overdue(src, as_of, expected, closed):
     """Sessions (weeks for MOF) the publisher should have printed after as_of, up to expected."""
     a = dt.date.fromisoformat(as_of)
@@ -209,10 +227,16 @@ def per_day(name, raw, done, today, fetch):
     days = list(weekdays(START, today))
     recent = days[-REFRESH_DAYS:]
     missing = [d for d in reversed(days[:-REFRESH_DAYS]) if d.isoformat() not in raw and d.isoformat() not in done]
-    todo = recent + missing[:max(0, CAP[name] - len(recent))]
+    # Recheck the trading-scope notes of legacy rows without starving the existing backfill.
+    checks = [d for d in reversed(days[:-REFRESH_DAYS]) if name == "twse" and
+              (today - d).days <= 400 and d.isoformat() in raw and not raw[d.isoformat()].get("_scope")][:16]
+    todo = recent + checks + missing[:max(0, CAP[name] - len(recent) - len(checks))]
     n_ok, n_err = 0, 0
     empty = []
     for d in todo:
+        if name == "twse" and d.isoformat() in raw:
+            # A failed refresh or withdrawn row must not inherit yesterday's match.
+            raw[d.isoformat()].pop("_scope", None)
         try:
             v = fetch(d)
         except Exception as e:  # noqa: BLE001
@@ -268,15 +292,16 @@ def nsdl_fill(raw, today, months_done):
 
 
 def ph_fill(raw, done, today):
-    """Philippines: the last two ISO weeks every run (the current one appears on Friday), then missing weeks newest
-    first up to PH_CAP PDFs. done["ph_weeks"] holds weeks already read; a posted week's holidays go into done["ph"]."""
+    """Read the current report, the last PH_CASH_WEEKS and missing weeks newest first up to the existing cap.
+    done["ph_weeks"] holds weeks already read. A posted week's holidays go into done["ph"]."""
     weeks, d = [], dt.date.fromisocalendar(*PH_START, 1)
     while d <= today:
         weeks.append(d.isocalendar()[:2])
         d += dt.timedelta(days=7)
     have = done.setdefault("ph_weeks", set())
     recent = weeks[-2:]
-    todo = recent + [w for w in reversed(weeks[:-2]) if f"{w[0]}-W{w[1]:02d}" not in have][:PH_CAP]
+    refresh = weeks[-(PH_CASH_WEEKS+1):-2]
+    todo = recent + [w for w in reversed(weeks[:-2]) if w in refresh or f"{w[0]}-W{w[1]:02d}" not in have][:PH_CAP]
     n_ok = n_err = 0
     for wy, wk in todo:
         try:
@@ -303,6 +328,9 @@ def ph_fill(raw, done, today):
 
 def fetch_all(prev, today):
     raw = {k: dict(v) for k, v in (prev.get("raw") or {}).items()}
+    for d in prev.get("twse_proof", {}):
+        if d in raw.get("twse", {}):
+            raw["twse"][d] = dict(raw["twse"][d], _scope=True)
     done = {k: set(v) for k, v in (prev.get("closed_days") or {}).items()}
     nsdl_months = set(prev.get("nsdl_months") or [])
     errors, backlog = {}, {}
@@ -551,10 +579,101 @@ def _prior_panel(prev, spec, raw, closed):
     return item if end in prior[0] and prior == inputs(raw, closed) else None
 
 
+def collect_cash(raw, today, proofs=None):
+    """Extract temporary local turnover before comparing or writing the public carry."""
+    cash = {src: {d: row.pop("_cash") for d, row in raw.get(src, {}).items() if "_cash" in row}
+            for src in ("kospi", "kosdaq", "ph")}
+    tw = raw.get("twse", {})
+    checked = sorted(d for d, row in tw.items() if row.pop("_scope", False))
+    floors = {d: row.pop("_floor", None) for d, row in tw.items()}
+    if proofs is None:
+        proofs = {}
+    prior = proofs.copy()
+    proofs.clear()
+    cash["twse"] = {}
+    months = {d[:7]: d for d in checked if d <= str(today)}
+    for month in sorted(months, reverse=True)[:13]:
+        time.sleep(PAUSE["twse"])
+        try:
+            cash["twse"].update(S.twse_cash(dt.date.fromisoformat(months[month])))
+        except Exception as e:  # a refused denominator never interrupts the USD panels
+            print(f"TWSE turnover {month} unavailable ({type(e).__name__})", file=sys.stderr)
+            break
+    # Keep dates from either feed, including a market print without a BFI82U
+    # report. Revalidate gross foreign purchases AND sales, or an exact prior
+    # match of this dated net and cash total. Never archive the turnover.
+    for d in checked:
+        value = cash["twse"].get(d)
+        if value is None or not math.isfinite(value) or value <= 0:
+            if d in prior and floors[d] is None:
+                proofs[d] = prior[d]
+            continue
+        key = hashlib.sha256(f"{d}/{tw[d]['foreign']}/{value}".encode()).hexdigest()
+        if (floors[d] is not None and floors[d] <= value) or (floors[d] is None and prior.get(d) == key):
+            proofs[d] = key
+    cash["twse"] = {d: v if d in proofs else None for d, v in cash["twse"].items()}
+    return cash, sorted(proofs)
+
+
+def cash_share(src, days, raw, cash):
+    """Ratio of sums on complete local sessions. No dollar conversion or cross-regime windows."""
+    if src in ("twse", "ph"):
+        groups = [("TWSE" if src == "twse" else "PSE", days)]
+    else:
+        groups = [("KRX", [d for d in days if d < S.NXT_START]),
+                  ("KRX + NXT", [d for d in days if d >= S.NXT_START])]
+    out = []
+    for venue, dates in groups:
+        if not dates:
+            continue
+        pairs = []
+        for d in dates:
+            net, total = raw.get(d, {}).get("foreign"), cash.get(d)
+            valid = (net is not None and total is not None and math.isfinite(net)
+                     and math.isfinite(total) and total > 0 and abs(net) <= total)
+            pairs.append((net, total) if valid else None)
+        windows = []
+        for n in (1, 5, 20, 60):
+            sample, latest = [], None
+            for i in range(n, len(dates) + 1):
+                w = pairs[i-n:i]
+                if None in w:
+                    continue
+                ratio = sum(a for a, _ in w) / sum(b for _, b in w)
+                sample.append(ratio)
+                if i == len(dates):
+                    latest = ratio
+            ranked = len(sample) > 1 and latest is not None
+            windows.append(dict(days=n, start=dates[-n] if len(dates) >= n else None,
+                                valid=len(sample), possible=max(0, len(dates) - n + 1),
+                                share=round(latest, 8) if ranked else None,
+                                pct=pct_rank(sample, latest) if ranked else None))
+        out.append(dict(venue=venue, first=dates[0], end=dates[-1], windows=windows))
+    return out
+
+
+def cash_days(src, rows, cash):
+    """A missing report is not proof of a market holiday. Check the official calendar too."""
+    start, end = (dt.date.fromisoformat(rows[i][0]) for i in (0, -1))
+    if src == "twse":
+        start = max(start, end - dt.timedelta(days=365))
+    if src == "ph":
+        start = max(start, end - dt.timedelta(weeks=PH_CASH_WEEKS-1, days=end.weekday()))
+    holidays_ = holidays.financial_holidays(VENUE[src][0], years=range(start.year, end.year + 1))
+    days = {str(d) for d in weekdays(start, end) if d not in holidays_}
+    days -= CASH_CLOSURES.get(src, set())
+    prints = {d for d, x in rows if x is not None} | cash.keys()
+    return sorted(days | {d for d in prints if str(start) <= d <= str(end)})
+
+
 def build(prev, today=None):
-    now = dt.datetime.now(dt.timezone.utc)
+    now = now_sgt().astimezone(dt.timezone.utc)
     today = today or now.astimezone(SGT).date()
     raw, closed, months, fx, errors, backlog = fetch_all(prev, today)
+    proofs = dict(prev.get("twse_proof", {}))
+    cash, checked = collect_cash(raw, today, proofs)
+    if "twse" in closed:
+        closed["twse"] = sorted(set(closed["twse"]) - cash["twse"].keys())
     panels, derived = [], {}
     for spec in SERIES:
         meta = {k: spec[k] for k in ("id", "name", "country", "ccy", "freq", "fx_sign", "source", "url", "why")}
@@ -580,6 +699,13 @@ def build(prev, today=None):
             derived[spec["id"]] = dict(stats=st, missing=n_miss, recent=recent)
         exp = expected_asof(spec["src"], now.astimezone(SGT), set(closed.get(spec["src"], [])))
         late = overdue(spec["src"], st["as_of"], exp, set(closed.get(spec["src"], [])))
+        src = spec["src"]
+        closures = CASH_CLOSURES.get(src, set())
+        if (spec["key"] == "foreign" and src in cash and not prior
+                and st["as_of"] == exp.isoformat() and exp == expected_asof(src, now.astimezone(SGT), closures)):
+            dates = cash_days(src, rows, cash[src])
+            meta["cash_share"] = cash_share(src, dates, raw[src], cash[src])
+            meta["cash_expires_at"] = next_cash_print(src, exp, closures)
         unit = "week" if spec["freq"] == "weekly" else "session"
         panels.append(dict(meta, **st, expected=exp.isoformat(), overdue=late,
                            state="current" if not late else f"BEHIND by {late} {unit}{'s' if late > 1 else ''} (expected {exp.isoformat()})",
@@ -589,7 +715,8 @@ def build(prev, today=None):
                errors=sorted(errors), error_text=errors, gaps=GAPS, backlog=backlog)
     # The public carry can retain the same derived panel as the tab. Keep the
     # legacy map empty so no raw vendor prices leave the build.
-    state = dict(built_at=doc["built_at"], raw=raw, closed_days=closed, nsdl_months=months, fx={}, panels=derived)
+    state = dict(built_at=doc["built_at"], raw=raw, closed_days=closed, nsdl_months=months, fx={}, panels=derived,
+                 twse_verified=checked, twse_proof=proofs)
     lines = [f"ASIA FLOWS {now:%Y-%m-%dT%H:%MZ} (built {today.isoformat()} SGT) | USD mn | id | name | as of | state | "
              "read. Descriptive only, no tested edge. Positive = net buying."]
     for p in panels:
