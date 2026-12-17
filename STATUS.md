@@ -2445,6 +2445,16 @@ a compliance view). Details in `docs/history.md`.
     via computer use in the background; its test run at 20:13 SGT read the link (30 events) and reported the BSP, CBC and BoE
     decisions. OPEN: Many CB decisions carry no time (cb_meetings.csv has none);
     check a Data Desk run on Fri 18 Dec (BoJ, Banxico) reports them.
+105. **Attention scanner across tabs, C11 (17 Dec 2026 SGT; owner's yes, thread "Add attention scanner to dashboard
+    tabs").** Codex built it (brief `astra_tasks/C11_attention_scanner_across_tabs.md`, PR #665; run 18:01-18:53 SGT).
+    One shared score `attention/score.py` ("unusual vs own history", Hybrid's 35/30/20/15 weights; `hybrid/attention.py`,
+    extremes scanner and angle-sweep moves emit the same row schema). Each tab job writes `attention.json` on its data
+    branch (CFTC, Trend incl. TM1, Technicals incl. 4H, Countries, Analogs = match quality only); `site/attention-strip.js`
+    shows a strip at the top of those five tabs. Desk top 10: `attention.yml` (dispatched by `desk-jobs-trigger.yml`,
+    waits for Hybrid/Trend/Technicals, done before 06:40 SGT) writes `attention-data/desk_attention.txt`/`.json`; desk
+    pack section B and bundle 2g read it, withheld if over 20 h old. PRs #666-#670 (Codex clear; one P1 fixed: stale
+    edition) merged ~19:45 SGT; jobs re-run, first desk edition 20:11 SGT checked; project copies of deskpack, bundle,
+    scanner, moves synced. OPEN: check the 06:40 SGT edition lands Fri 18 Dec and the Takeaways print section B.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
