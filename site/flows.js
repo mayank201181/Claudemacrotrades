@@ -179,7 +179,7 @@
         rows.push(`<tr>${label}<td colspan="3">No complete class</td></tr>`);
       } else {
         if (![a.cash,b.cash,a.pct,b.pct].every(num) || ![a.first,a.last,b.first,b.last].every(day) ||
-            ![a,b].every(v => v.open_classes <= r.eligible && v.open_classes >= r.matched + v.missing &&
+            ![a,b].every(v => v.cash * v.pct >= 0 && v.open_classes <= r.eligible && v.open_classes >= r.matched + v.missing &&
               (v.missing ? v.coverage === null : num(v.coverage) && v.coverage > 0 && v.coverage <= 100)) ||
             !(a.first <= a.last && a.last <= m.base && b.first <= b.last && b.last <= m.prior_end)) return unavailable;
         delta = b.cash - a.cash;

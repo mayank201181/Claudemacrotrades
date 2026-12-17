@@ -335,7 +335,8 @@ def driver_comparisons(today, now=None):
         for origin in ("Japan", "Europe"):
             q, status = m["origins"][origin], d["origins"][origin]
             n, total = q["matched"], q["eligible"]
-            if not (type(n) is type(total) is int and 0 < n <= total <= 5000):
+            if not (type(n) is type(total) is int and 0 < n <= total <= 5000 and
+                    all(q[p]["cash"] * q[p]["pct"] >= 0 for p in ("prior", "latest"))):
                 out.append(f"{origin} matched flow unavailable")
                 continue
             current = (status["status"] == "ok" and dt.datetime.fromisoformat(status["next_due_utc"]) > now

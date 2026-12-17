@@ -77,6 +77,7 @@ def check_matched(doc):
                 first, last = (date.fromisoformat(v[u]) for u in ("first", "last"))
                 cut = date.fromisoformat(m[stop])
                 require(cut - timedelta(days=14) <= first <= last <= cut and amount(v["cash"]) and amount(v["pct"]))
+                require(v["cash"] * v["pct"] >= 0)  # positive assets, either amount can round to zero
                 require(v["coverage"] is None if v["missing"] else amount(v["coverage"]) and 0 < v["coverage"] <= 100)
         require(q["prior"]["open_classes"] + q["entries"] == q["eligible"])
         require(q["latest"]["open_classes"] >= q["prior"]["open_classes"])

@@ -61,6 +61,10 @@ def test_coverage_and_signed_cash_contributions_with_issuance_and_exclusion():
         with pytest.raises(ValueError):
             audit.validate(doc)
         del jp["latest"][field]
+    eu["latest"]["pct"] *= -1
+    with pytest.raises(ValueError):
+        audit.validate(doc)
+    eu["latest"]["pct"] *= -1
     eu["entry_delta"] = 0.
     with pytest.raises(ValueError):
         audit.validate(doc)

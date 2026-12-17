@@ -52,6 +52,8 @@ def test_digest_comparisons(monkeypatch):
     old = today + timedelta(days=10)
     assert not any("Peer check" in s for s in bundle.laggards(old))
     assert all("STALE" in s for s in deskpack.driver_comparisons(old, now + timedelta(days=10)))
+    docs["flows"]["matched_4w"]["origins"]["Japan"]["latest"]["pct"] *= -1
+    assert "unavailable" in deskpack.driver_comparisons(today, now)[2]
     docs.clear()
     assert all("unavailable" in s for s in deskpack.driver_comparisons(today, now))
 
