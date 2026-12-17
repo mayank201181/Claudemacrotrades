@@ -1,0 +1,25 @@
+{
+  "bh10_count": 0,
+  "bh_max_abs_difference": 0.0,
+  "defined_bootstrap_scores": 18982550000,
+  "deflated_above_95": {
+    "five_to_nine": 2,
+    "one_to_four": 1056,
+    "rankable": 0,
+    "ten_plus": 0
+  },
+  "draws": 2000,
+  "marginal_mismatches": 0,
+  "max_abs_score": 16364.572237008972,
+  "max_zero_sum_error": 1.8943180357666733e-15,
+  "peak_deviation": 5.329070518200751e-15,
+  "rankable": 4308964,
+  "remaining_mismatches": 0,
+  "residuals": 95586700,
+  "score_sd": 11.927780676450967,
+  "selection_CDF_groups": 8,
+  "spa_peak_deviation": 5.329070518200751e-15,
+  "stepdown_mismatches": 0,
+  "testable": 9491275,
+  "tie_groups": 6769045
+}
