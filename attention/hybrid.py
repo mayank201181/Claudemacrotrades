@@ -26,13 +26,27 @@ def balanced(rows, n=20, per_asset=2):
     return picked
 
 
-def top_rows(doc):
+def correl_driven(r):
+    """The co-movement itself changed, not just two legs trending (owner's card, 17 Dec 2026).
+
+    True for correlation/return-rho signals, or when the excess-joint change explains at least half of the joint change.
+    """
+    if r.get("signal") in ("correl_rise", "correl_fall", "rho_flip"):
+        return True
+    dj, dex = r.get("dj"), r.get("dex")
+    if not isinstance(dj, (int, float)) or not isinstance(dex, (int, float)) or not dj:
+        return False
+    return abs(dex) >= 0.5 * abs(dj)
+
+
+def top_rows(doc, correl_only=False):
     """Same default as hybrid.daily. Preserve the contract, not just one leg.
 
     No level z or same-horizon changes can be inferred from block intervals.
     Keep the original joint/excess interval statistics as separate evidence.
     """
-    rows = [r for r in doc["rows"] if not r.get("related") and "vol" not in (r.get("ac"), r.get("bc"))]
+    rows = [r for r in doc["rows"] if not r.get("related") and "vol" not in (r.get("ac"), r.get("bc"))
+            and (not correl_only or correl_driven(r))]
     out = []
     for r in balanced(rows, 10):
         if r["end"] > doc["as_of"]:

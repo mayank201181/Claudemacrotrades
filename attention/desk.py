@@ -151,7 +151,7 @@ def _source(source, doc, now):
     if source == "hybrid":
         if doc["cohort"] != "1Y" or day > last_close(now):
             raise ValueError("Unfinished Hybrid cohort")
-        rows = top_rows(doc)
+        rows = top_rows(doc, correl_only=True)
         built, count, expired = None, len(rows), day < last_close(now)
     else:
         built, count, rows = _time(doc["built_at"]), doc["count"], doc["rows"]
@@ -183,6 +183,12 @@ def _source(source, doc, now):
     return valid, meta
 
 
+def _size(r):
+    """Largest absolute own-history z or standardized change on the row (0 when none is published)."""
+    vals = [r.get(k) for k in ("z", "chg_1w_sd", "chg_1m_sd")] + [r["x"].get("z_plain")]
+    return max((abs(v) for v in vals if _number(v)), default=0.0)
+
+
 def build(docs, now):
     if not now.tzinfo:
         raise ValueError("Require a dated cutoff with zone")
@@ -200,7 +206,8 @@ def build(docs, now):
         raise ValueError("No current input. Preserve the previous edition and its timestamp.")
     candidates.extend(report(technicals, now.date())["rows"])
     flags, best, counts, result = defaultdict(set), {}, Counter(), []
-    for row in sorted(candidates, key=lambda r: (-r["score"], r["tab"], r["id"], r["label"])):
+    # Ties (Technicals confluence often caps at 100) break on the size of the move, not on the id.
+    for row in sorted(candidates, key=lambda r: (-r["score"], -_size(r), r["tab"], r["id"], r["label"])):
         key = canonical(row["x"]["instrument"])
         flags[key].add(row["tab"])
         best.setdefault(key, row)
