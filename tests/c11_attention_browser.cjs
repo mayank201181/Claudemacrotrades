@@ -71,7 +71,7 @@ async function run(browser, tab, width) {
   const strip = p.locator('.at-strip');
   const docs = tab==='technicals' ? [tab,'technicals-h4'] : [tab];
   const inputs = docs.flatMap(rows);
-  const n = Math.min(10,new Set(inputs.map(r=>r.id)).size);
+  const n = Math.min(50,new Set(inputs.map(r=>r.id)).size), shown = Math.min(20,n);
   await strip.waitFor({state:'visible'});
   if (tab==='technicals') await p.waitForFunction(()=>{
     const text = document.querySelector('.at-info')?.textContent;
@@ -80,7 +80,7 @@ async function run(browser, tab, width) {
   assert.deepEqual(reads,new Set(docs));
   assert.deepEqual(errors,[]);
   const visible = p.locator('.at-row:visible');
-  assert.equal(await visible.count(),phone?Math.min(5,n):n,tab);
+  assert.equal(await visible.count(),shown,tab);
   const checkWidth = async () => {
     const defects = await strip.evaluate(box=>[box,...box.querySelectorAll('*')].filter(e =>
       e.clientWidth && (e.scrollWidth>e.clientWidth+1 || e.getBoundingClientRect().right>innerWidth+1))
@@ -90,10 +90,9 @@ async function run(browser, tab, width) {
   await checkWidth();
   await p.mouse.move(0,0);
   await strip.screenshot({path:path.join(out,tab+'-'+width+'.png')});
-  if (n>5) {
+  if (n>20) {
     await p.locator('.at-more').press('Enter');
-    assert.equal(await visible.count(),phone?n:5);
-    if (!phone) await p.locator('.at-more').click();
+    assert.equal(await visible.count(),n);
     await checkWidth();
   }
   if (!n) return p.close();

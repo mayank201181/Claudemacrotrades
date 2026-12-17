@@ -193,8 +193,8 @@ def test_unverified_survey_and_mixed_identity():
     assert not list(scan.candidates(*fixture))
 
 
-def test_count_one_global_line_and_limit_to_ten_current(tmp_path):
-    records = [edition(name=f"synthetic_{i}") for i in range(11)]
+def test_count_one_global_line_and_limit_to_fifty_current(tmp_path):
+    records = [edition(name=f"synthetic_{i}") for i in range(51)]
     records += [edition(name="carried", state="retained")]
     records += [edition(name="fao_food_price_index", country=c) for c in ("India", "Canada")]
     header = {k: records[0][3][k] for k in ("as_of", "fetch_utc")}
@@ -208,8 +208,8 @@ def test_count_one_global_line_and_limit_to_ten_current(tmp_path):
     (tmp_path / "countries.json").write_text(json.dumps(dict(header, rows=[x[0] for x in records])))
     (tmp_path / "snapshot.json").write_text(json.dumps(dict(header, series=series)))
     doc = scan.build(tmp_path)
-    assert doc["count"] == 13
-    assert len(doc["rows"]) == 10 and not any(r["stale"] for r in doc["rows"])
+    assert doc["count"] == 53
+    assert len(doc["rows"]) == 50 and not any(r["stale"] for r in doc["rows"])
 
 
 def test_one_jump_for_identical_publisher_fix_only(tmp_path):

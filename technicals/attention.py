@@ -12,6 +12,7 @@ import numpy as np
 import pandas as pd
 
 from attention.score import expires_at, report, score, write_report
+from attention.score import TOP
 from hybrid.audit_output import bounded_list, fields, numeric, require
 from scripts import freshness
 from scripts.trendlabels.ta_metrics import ALIASES, rank
@@ -237,8 +238,8 @@ def audit(doc, source):
     require(doc["built_at"] == stamp and doc["as_of"] == stamp[:10] and
             doc.get("build_id") == source.get("build_id"), "Wrong study edition")
     assets = source["assets"] if intraday else {m["id"]: m for m in source["assets"]}
-    rows = bounded_list(doc["rows"], 10)
-    require(len(rows) == len({r["id"] for r in rows}) == min(10, doc["count"])
+    rows = bounded_list(doc["rows"], TOP)
+    require(len(rows) == len({r["id"] for r in rows}) == min(TOP, doc["count"])
             and doc["count"] <= len(assets), "Wrong shortlist count")
     for row in rows:
         keys = "tab id label signal score pctl z chg_1w_sd chg_1m_sd obs_date age stale reason link x"

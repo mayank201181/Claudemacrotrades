@@ -2,6 +2,8 @@
 (() => {
   'use strict';
   const BASE = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/';
+  // Owner 17 Dec 2026: each tab keeps its top 50; the strip shows 20, "Show all" expands to 50.
+  const TOP = 50, SHOWN = 20;
   const day = s => typeof s === 'string' && /^\d{4}-\d\d-\d\d$/.test(s) && Number.isFinite(Date.parse(s)) &&
     new Date(s).toISOString().slice(0,10) === s;
   const instant = s => typeof s === 'string' && day(s.slice(0,10)) &&
@@ -34,7 +36,7 @@
   function matches(d,s) {
     return d && day(d.as_of) && d.as_of <= today() && (!s.day || d.as_of === s.day) &&
       stamp(d.built_at) && d.built_at === s.built && (!s.build || s.build === d.build_id) &&
-      Number.isSafeInteger(d.count) && Array.isArray(d.rows) && d.count >= d.rows.length && d.rows.length <= 10;
+      Number.isSafeInteger(d.count) && Array.isArray(d.rows) && d.count >= d.rows.length && d.rows.length <= 50;
   }
   function valid(r,tab,d,source) {
     return r?.tab === tab && [r.id,r.label,r.reason,r.signal].every(text) &&
@@ -79,7 +81,7 @@
     list.sort((a,b) => Boolean(a.note) - Boolean(b.note) || b.r.score - a.r.score ||
       compare(a.r.id,b.r.id) || compare(a.r.label,b.r.label) || compare(a.r.signal,b.r.signal));
     const seen = new Set();
-    const rows = list.filter(({r}) => !seen.has(r.id) && seen.add(r.id)).slice(0,10);
+    const rows = list.filter(({r}) => !seen.has(r.id) && seen.add(r.id)).slice(0,TOP);
     return {rows, notes};
   }
 
@@ -119,12 +121,12 @@
       button.onclick = () => jump(r);
       box.append(button);
     }
-    if (rows.length <= 5) return;
+    if (rows.length <= SHOWN) return;
     const more = node('button','at-more');
     const set = () => {
-      more.textContent = expanded.on ? 'Top 5 ▴' : 'Show ' + rows.length + ' ▾';
+      more.textContent = expanded.on ? 'Top ' + SHOWN + ' ▴' : 'Show all ' + rows.length + ' ▾';
       more.setAttribute('aria-expanded',String(expanded.on));
-      box.querySelectorAll('.at-row').forEach((b,i) => { b.hidden = !expanded.on && i >= 5; });
+      box.querySelectorAll('.at-row').forEach((b,i) => { b.hidden = !expanded.on && i >= SHOWN; });
     };
     more.onclick = () => { expanded.on = !expanded.on; set(); };
     head.append(more);
@@ -137,7 +139,7 @@
     const box = node('section','at-strip');
     box.setAttribute('aria-label','Attention Scanner');
     box.hidden = true;
-    const expanded = {on:window.innerWidth > 680}, pending = new Map();
+    const expanded = {on:false}, pending = new Map();
     let generation = 0, stop;
     return (slot, sources, jump) => {
       if (!slot?.isConnected || !active()) return;

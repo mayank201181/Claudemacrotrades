@@ -193,7 +193,10 @@ def score(value, history, *, tab, item_id, label, obs_date, as_of, x=None,
                     "rarity": round(rarity, 4), "depth": round(depth, 4)})
 
 
-def report(rows, as_of, *, limit=10, **extra):
+TOP = 50     # rows kept per tab edition (owner, 17 Dec 2026: top 50, 20 shown)
+
+
+def report(rows, as_of, *, limit=TOP, **extra):
     """Prefer a current alert to an old one. Count distinct flagged items."""
     ranked = sorted((r for r in rows if r and r["signal"]),
                     key=lambda r: (r["stale"], -r["score"], r["id"], r["label"], r["signal"]))

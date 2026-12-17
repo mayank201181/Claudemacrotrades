@@ -112,11 +112,11 @@ def test_age_and_atomic_report(tmp_path):
     valid = row(150, list(range(100)), as_of=monday, stale=False)
     assert old["stale"] and not valid["stale"] and valid["age"] == 1
     rows = [None, old, valid, row(2, [2]*40)]
-    rows.extend(dict(valid, id=str(i), score=i) for i in range(25))
+    rows.extend(dict(valid, id=str(i), score=i) for i in range(60))
     doc = report(rows, monday)
     assert doc == report(reversed(rows), monday)
-    assert doc["count"] == 26 and len(doc["rows"]) == 10
-    assert doc["rows"][0] == valid and doc["rows"][-1]["id"] == "16"
+    assert doc["count"] == 61 and len(doc["rows"]) == 50
+    assert doc["rows"][0] == valid and doc["rows"][-1]["id"] == "11"
     path = tmp_path / "attention.json"
     write_report(path, doc)
     with pytest.raises(ValueError):

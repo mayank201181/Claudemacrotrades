@@ -64,19 +64,23 @@ def test_normalization_aliases_contracts_and_unrelated_proxies():
 
 def test_one_technicals_strip_and_cap_after_dedup():
     docs = {
-        "technicals": source(*(row("technicals", i, 100-i) for i in range(10))),
-        H4: source(row(H4, 2, 99.5), row(H4, 10, 50)),
-        "trend": source(row("trend", 4, 95), row("trend", 10, 48)),
-        "scanner": source(*(row("scanner", i, 94-i) for i in range(11, 21))),
-        "moves": source(*(row("moves", i, 69.5-i) for i in range(21, 29))),
+        "technicals": source(*(row("technicals", i, 100-i/2) for i in range(50))),
+        H4: source(row(H4, 2, 99.5), row(H4, 60, 30)),
+        "trend": source(row("trend", 4, 99.2), row("trend", 60, 28)),
+        "scanner": source(*(row("scanner", i, 94-i/2) for i in range(61, 81))),
+        "moves": source(*(row("moves", i, 69.5-i/4) for i in range(81, 86))),
     }
     result = desk.build(docs, NOW)
-    assert [r["id"] for r in result["rows"]] == "0 2 1 3 11 12 13 14 21 10".split()
-    assert result["rows"][1]["x"]["frame"] == "H4"
-    # H4 #10 misses Technicals' combined shortlist, so it cannot defeat Trend #10.
-    assert result["rows"][-1]["tab"] == "trend"
-    assert result["count"] == 10
-    assert max(Counter(r["tab"] for r in result["rows"]).values()) == 4
+    rows, ids = result["rows"], [r["id"] for r in result["rows"]]
+    assert ids[:4] == ["0", "1", "2", "4"] and rows[2]["x"]["frame"] == "H4"
+    assert rows[3]["tab"] == "trend" and rows[3]["also_flagged_by"] == ["technicals"]
+    assert len(ids) == len(set(ids)) == 47  # 20 Technicals (capped) + 2 Trend + 20 scanner + 5 moves
+    head = Counter(r["tab"] for r in rows[:desk.DIGEST])
+    assert head["technicals"] == desk.DIGEST * 2 // 5 and max(head.values()) == head["technicals"]
+    assert Counter(r["tab"] for r in rows)["technicals"] == desk.TOP * 2 // 5
+    # H4 #60 misses Technicals' combined shortlist, so it cannot defeat Trend #60.
+    assert next(r for r in rows if r["id"] == "60")["tab"] == "trend"
+    assert result["count"] == len(rows)
 
 
 def test_cutoffs_expiry_delayed_report_and_h4_weekend():
@@ -158,15 +162,17 @@ def test_bounded_text_and_ranking_on_shuffled_long_inputs(monkeypatch):
         for tab in desk.SOURCES:
             if tab == "hybrid":
                 continue
-            sample = rng.sample(range(20), 10)
+            sample = rng.sample(range(40), 25)
             docs[tab] = source(*(row(tab, i, rng.randint(1, 100), label="x"*480, reason="σ"*500) for i in sample))
         d = desk.build(docs, NOW)
         rows = d["rows"]
-        assert len({r["id"] for r in rows}) == len(rows) <= 10
-        assert max(Counter(r["tab"] for r in rows).values()) <= 4
-        assert rows == sorted(rows, key=lambda r: -r["score"])
+        assert len({r["id"] for r in rows}) == len(rows) <= desk.TOP
+        assert max(Counter(r["tab"] for r in rows[:desk.DIGEST]).values()) <= desk.DIGEST * 2 // 5
+        assert max(Counter(r["tab"] for r in rows).values()) <= desk.TOP * 2 // 5
+        for part in (rows[:desk.DIGEST], rows[desk.DIGEST:]):
+            assert part == sorted(part, key=lambda r: -r["score"])
         text = desk.render(d)
-        assert len(text) <= 2500 and len(text.splitlines()) == len(rows) + 1
+        assert len(text) <= desk.BUDGET and len(text.splitlines()) == min(len(rows), desk.DIGEST) + 1
         monkeypatch.setattr(deskpack, "get", lambda *a, **kw: text)
         assert deskpack.attention_section(NOW).splitlines()[1:] == text.splitlines()[1:]
         for doc in docs.values():

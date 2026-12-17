@@ -23,7 +23,7 @@ import urllib.request
 RAW = "https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/"
 UA = {"User-Agent": "MacroDesk/DeskPack"}
 ATTENTION_PATH = "attention-data/desk_attention.txt"
-ATTENTION_LIMIT = 2500
+ATTENTION_LIMIT = 5000
 # Daily market series are already in the market pack; the Countries section keeps the macro releases.
 MARKET_BLOCKS = {"markets", "fx_detail", "rates_curve", "energy_commodities", "financial_conditions"}
 SLOW = ("annual", "semiannual", "fiscal monitor", "triennial", "budget", "event", "on change", "schedule")
@@ -246,7 +246,7 @@ def attention_section(now):
         if len(text) > ATTENTION_LIMIT:
             raise ValueError("Oversized edition")
         header, *rows = text.splitlines()
-        match = re.fullmatch(r"DESK ATTENTION \| (\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\+08:00) \| (10|\d) items?"
+        match = re.fullmatch(r"DESK ATTENTION \| (\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\+08:00) \| (20|1?\d) items?"
                              r"(?: \| omitted ([a-z4,-]{1,100}))?", header)
         if not match or len(rows) != int(match[2]):
             raise ValueError("Incomplete edition")

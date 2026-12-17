@@ -48,7 +48,7 @@ def top_rows(doc, correl_only=False):
     rows = [r for r in doc["rows"] if not r.get("related") and "vol" not in (r.get("ac"), r.get("bc"))
             and (not correl_only or correl_driven(r))]
     out = []
-    for r in balanced(rows, 10):
+    for r in balanced(rows, 20):
         if r["end"] > doc["as_of"]:
             continue
         age = session_age(r["end"], doc["as_of"])
