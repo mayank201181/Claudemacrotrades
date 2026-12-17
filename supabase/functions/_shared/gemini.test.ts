@@ -206,6 +206,11 @@ test('G10-15: a parenthesized forward without a spot basis stays identifiable', 
   assert.equal(t.meta.spot_ref, null);
   assert.equal(t.entry, 10);
   assert.equal(row('Spot').meta.gemini_forward, undefined);
+  for (const label of ['(3M) NDF', '(XYZ=X) 3M NDF', '(XYZ=X) (0.5R) (3M NDF)', '· 3M NDF', '| 3M Fwd']) {
+    assert.equal(row(label).meta.gemini_forward, true, label);
+  }
+  const spot = parseGeminiTrades('P92 Long USD/XYZ Entry 10 | Stop 9 | Target 13 | OPEN WHY: compare 3M NDF')[0];
+  assert.equal(spot.meta.gemini_forward, undefined);
 });
 
 test('A57-009: a printed SGT entry time is kept on the fill', () => {
