@@ -117,3 +117,34 @@ def test_fx_moves_need_completed_session_and_fresh_source(offset):
     assert bool(read(NOW)) == (offset == 0)
     assert not read(NOW-dt.timedelta(hours=21)) and not read(NOW+dt.timedelta(seconds=30))
     assert not read(NOW, 3)
+
+
+@pytest.mark.parametrize("primary,basis", [(True, "fx60"), (False, "fxday")])
+def test_public_flags_exclude_proxy_and_unverified_cache(tmp_path, monkeypatch, primary, basis):
+    # The legacy daily scanner can show a proxy with a fallback note. The
+    # derived file cannot establish an identical index or an hourly FX cut.
+    def bars():
+        for i, d in enumerate(dates(440)):
+            v = 100 + math.sin(i) + max(0, i-418)
+            yield d, v, v+1, v-1
+
+    def get(symbol, period):
+        if not primary and symbol == "000300.SS":
+            raise OSError
+        return list(bars())
+
+    monkeypatch.setattr(scanner, "ASSETS", [s for s in scanner.ASSETS if s[0] in ("EURUSD", "CSI300")])
+    monkeypatch.setattr(scanner.time, "sleep", lambda n: None)
+    monkeypatch.setattr(scanner, "now_ts", NOW.timestamp)
+    monkeypatch.setattr(scanner, "yahoo_bars", get)
+    monkeypatch.setattr(scanner, "fx_bars", lambda *a: (list(bars()), basis))
+    monkeypatch.setattr(scanner, "merge", lambda old, new: new)
+    monkeypatch.setattr(scanner, "cftc_fetch", lambda *a: {})
+    result = tmp_path / "alerts.json"
+    scanner.build(str(tmp_path), True, result)
+    assert {r["id"] for r in json.loads(result.read_bytes())["rows"]} == (
+        {"EURUSD", "CSI300"} if primary else set())
+    original = (tmp_path / "extremes_latest.md").read_text()
+    assert "EURUSD" in original and "CSI300" in original
+    scanner.build(str(tmp_path), False, result)
+    assert json.loads(result.read_bytes())["count"] == 0

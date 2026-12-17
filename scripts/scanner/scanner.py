@@ -373,7 +373,7 @@ def merge(old, new):
     return [r for r in rows if r[0] < today or (r[0] == today and today_seen)]
 
 
-def load_fx(outdir, label, syms, fetch, now):
+def load_fx(outdir, label, syms, fetch, now, confirmed=None):
     """An FX series on the 17:00 New York session from its own cache file (history/<label>.ny17.csv). A missing or
     short file is built whole (15 years); otherwise the last 3 months of hourly sessions are merged in. Rows from
     the old London-dated cache (history/<label>.csv) are never read, so the two bases cannot meet in one series."""
@@ -409,6 +409,9 @@ def load_fx(outdir, label, syms, fetch, now):
     if got:
         rows = merge(rows, got)
         write_cache(path, rows)
+        if (confirmed is not None and basis == "fx60" and rows and rows[-1][0] == got[-1][0]
+                and rows[-1][0] <= expected_fx_session(now).isoformat()):
+            confirmed.add(label)
     time.sleep(0.7)
     return rows
 
@@ -418,20 +421,25 @@ VENUE_DATES_MARK = "venue_dates_v1"  # A16 PY02: caches written before venue-dat
 
 def load_history(outdir, fetch=True):
     series = {}
+    confirmed = set()
     mark = os.path.join(outdir, "history", VENUE_DATES_MARK)
     rebuild = fetch and not os.path.exists(mark)
     rebuild_failed = False
     now = now_ts()
     for label, syms, kind, group in ASSETS:
         if is_fx(syms):
-            rows = load_fx(outdir, label, syms, fetch, now)
+            rows = load_fx(outdir, label, syms, fetch, now, confirmed)
             if len(rows) >= 300:
-                series[label] = {"kind": kind, "group": group, "rows": rows, "fx": True}
+                series[label] = {"kind": kind, "group": group, "rows": rows, "fx": True,
+                                 "attention_ok": label in confirmed}
             else:
                 note(f"{label}: only {len(rows)} bars, skipped")
             continue
         path = cache_path(outdir, label)
         rows = [] if rebuild else read_cache(path)
+        # Legacy multi-symbol caches have no record of which index supplied a
+        # bar. Only a clean, primary-symbol capture proves the series identity.
+        exact = "|" not in syms
         if fetch:
             rng = "15y" if len(rows) < 500 else "3mo"   # "max" serves sparse bars for some indices
             got = []
@@ -439,6 +447,7 @@ def load_history(outdir, fetch=True):
                 try:
                     got = fred_bars(sym[5:], rng) if sym.startswith("FRED:") else yahoo_bars(sym, rng)
                     if len(got) > (200 if rng == "15y" else 20):
+                        exact |= not rows and sym == syms.split("|")[0]
                         break
                 except Exception as e:      # noqa
                     note(f"{label}: {sym} {type(e).__name__}")
@@ -452,7 +461,7 @@ def load_history(outdir, fetch=True):
                 note(f"{label}: no bars fetched, cache of {len(rows)} used")
             time.sleep(0.7)
         if len(rows) >= 300:
-            series[label] = {"kind": kind, "group": group, "rows": rows}
+            series[label] = {"kind": kind, "group": group, "rows": rows, "attention_ok": exact}
         else:
             note(f"{label}: only {len(rows)} bars, skipped")
     if rebuild and not rebuild_failed:
@@ -1156,7 +1165,9 @@ def build(outdir, fetch, attention_out=None):
             sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
         from attention.feeds import extremes
         from attention.score import write_report
-        write_report(attention_out, extremes(flags, cftc, samples, now))
+        public_flags = [f for f in flags if all(series[leg].get("attention_ok", True)
+                                               for leg in f["asset"].split(" vs "))]
+        write_report(attention_out, extremes(public_flags, cftc, samples, now))
     print(f"ok: {os.path.join(outdir, 'extremes_latest.md')} {len(text.encode())} bytes · {len(series)} series · {len(flags)} flags · "
           f"{len(seas)} seasonal · {sum(1 for c in cftc if c.get('flag'))} positioning extremes")
     return 0

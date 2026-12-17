@@ -31,3 +31,5 @@ python -I scripts/angle_sweep/moves.py rank --closes "$WORK/closes/closes_latest
 ```
 
 Only derived `attention.json` rows are inputs to the desk ranking. Keep all downloaded history, caches, legacy outputs and provider responses in the temporary directory. The original extremes verdicts carry no weight. The moves adapter excludes uncitable or stale closes and padding below the native threshold.
+
+An FX scanner flag needs a confirmed 17:00 New York hourly close. A multi-symbol index needs an unmixed primary-symbol history. The optional output therefore omits those flags on unverified cache-only runs and omits pair alerts containing an unverified leg. Default CLI reports and caches retain their prior behavior.
