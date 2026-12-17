@@ -68,3 +68,11 @@ has the full event CSVs) and the same entries/horizons (2, 5, 10 sessions, sd un
 5. Fast tests pass: `tests/test_c11_*.py tests/test_c13_*.py`, new `tests/test_c14_*.py`, node c11/c13 tests.
 
 Open draft PRs (research separate from live code; keep large CSVs on the research branch only, not in the PR).
+
+## Addendum (PM, 18 Dec 01:37 SGT): the conditional backtest is the main deliverable
+Run it in full, not as a side table: every extreme event (C13 bands 60-75 up to 99-100, plus reading-change events
+under catalyst 6) x every catalyst alone (1-7), every pair, and "3 or more catalysts", at 2/5/10 sessions. Report
+each cell beside (a) the same extremes WITHOUT that catalyst and (b) the unconditional baseline, with n, mean,
+median, up/down, MFE/MAE, half-sample split. Answer first in `study.md`: does conditioning on a catalyst turn the
+C13 "nothing" into a consistent direction anywhere, and in which direction (continuation or reversal of the extreme)?
+Only catalysts knowable on the observation day count (no look-ahead on event dates added later or on outcomes).
