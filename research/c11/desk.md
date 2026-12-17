@@ -37,3 +37,9 @@ Supply `--now` with a timezone-aware ISO instant to replay a frozen mirror. Appe
 To prepare only the two temporary public inputs with network access, run `python -m attention.morning --prepare "$WORK/feeds"` once with a new directory and link its scanner and moves subdirectories into the mirror. Neither command starts a workflow, accesses the private feeder, nor publishes anything.
 
 For the site check run `node tests/c11_attention_browser.cjs "$PUBLIC" "$WORK/mirror" "$WORK/screens"` after installing the test dependencies and Playwright Chromium. Use complete matching local tab editions there, including the sealed Analogs index and files. The script intercepts all requests locally and verifies authorization, rows and jumps at 320, 390 and 1280 pixels.
+
+## Tuning (17 Dec 2026, owner's card "Yes, tune it")
+- Hybrid rows enter the desk top 10 only when the co-movement itself changed: a correlation or return-rho signal, or an
+  excess-joint change of at least half the joint change (`attention.hybrid.correl_driven`). Leg-driven joint surges stay
+  on the Hybrid tab's own scanner.
+- Equal scores (Technicals confluence often caps at 100) break on the largest own-history z or standardized change.

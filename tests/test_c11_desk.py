@@ -40,7 +40,7 @@ def source(*rows, built=NOW, **kw):
 
 def hybrid():
     a = dict(a="A", b="B", adir="up", bdir="down", cohort="1Y", end=DAY, tenor=21,
-             score=95.1, signal="joint_surge", why="Joint +10 pp", pj=99, px=89,
+             score=95.1, signal="joint_surge", why="Joint +10 pp", pj=99, px=89, dj=0.10, dex=0.06,
              win=126, neff=12, zj=3, zx=2)
     return dict(cohort="1Y", rows=[a], as_of=DAY)
 
@@ -190,3 +190,19 @@ def test_partial_http_read_does_not_abort_other_feeds(monkeypatch):
     collected = desk.collect()
     assert collected["trend"] == source_report and collected["countries"] is None
     assert desk.build(collected, NOW)["rows"][0]["tab"] == "trend"
+
+
+def test_desk_hybrid_keeps_only_correl_driven_rows():
+    """Owner's card 17 Dec 2026: leg-driven joint surges stay on the Hybrid tab, not in the desk top 10."""
+    from attention.hybrid import correl_driven
+    assert not correl_driven({"signal": "joint_surge", "dj": 0.55, "dex": -0.03})
+    assert correl_driven({"signal": "joint_surge", "dj": 0.30, "dex": 0.20})
+    assert correl_driven({"signal": "rho_flip", "dj": 0.30, "dex": 0.0})
+    assert not correl_driven({"signal": "joint_surge"})
+
+
+def test_desk_ties_break_on_move_size():
+    from attention.desk import _size
+    small = {"z": 1.0, "chg_1w_sd": 2.0, "chg_1m_sd": None, "x": {}}
+    big = {"z": None, "chg_1w_sd": -5.9, "chg_1m_sd": 1.0, "x": {"z_plain": 3.0}}
+    assert _size(big) > _size(small) and _size({"z": None, "chg_1w_sd": None, "chg_1m_sd": None, "x": {}}) == 0
