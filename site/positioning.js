@@ -249,7 +249,8 @@
       return ['Missing position close or local calendar · ' + (r.d || 'undated')];
     const release = window.MacroDeskCftc?.releaseOf?.(new Date(start));
     if (!release) return ['CFTC schedule unavailable · ' + r.d];
-    const lines = [`${r.px_lbl} · ${clock[2]} NY · ${r.d} positions${r.stale ? ' · stale' : ''}`,
+    const status = window.MacroDeskCftc.freshness(r.d,new Date(now)).state;
+    const lines = [`${r.px_lbl} · ${clock[2]} NY · ${r.d} positions${status === 'ok' ? '' : ' · '+status}`,
       `Scheduled ${isoDay(release)} 15:30 NY · publication time unconfirmed`];
     const fail = why => [...lines,why];
     if (release > now) return fail('Scheduled release pending');
@@ -303,6 +304,9 @@
         if (parts.length !== 3 || !parts[0].includes(' → ')) return `<div>${esc(line)}</div>`;
         return `<div class="cf-move"><div class="muted">${esc(parts[0])}</div>${esc(parts[1])} · <b>${esc(parts[2])}</b></div>`;
       }).join('')}</div>` : '';
+    // Mixed report cadence invalidates weekly statistics, but the bridge
+    // needs only the exact final observation and its daily price endpoints.
+    if (r.mixed) return timing + 'Chart unavailable. ' + esc(r.delay);
     return `${timing}<div class="dgrid"><div>${h ? chart(h, r, esc) : '<span class="muted">Loading chart…</span>'}</div>
       <div><h4>How to read it</h4><div class="kv">
         ${kv('Direction', esc(leanTxt(r)))}
@@ -400,7 +404,7 @@
       // Fill open detail rows, fetching each series' history once.
       rows.filter((r) => open.has(`pos-${r.id}`)).forEach(async (r) => {
         const cell = el.querySelector(`#pd-${r.id.replace(/[^A-Za-z0-9_]/g, '_')}`); if (!cell) return;
-        if (r.mixed) { cell.innerHTML = 'Chart unavailable. ' + esc(r.delay); return; }
+        if (r.mixed && !cut(r.market)) { cell.innerHTML = 'Chart unavailable. ' + esc(r.delay); return; }
         cell.innerHTML = detail(r, hist[r.id], esc);
         if (hist[r.id] || pending.has(r.id)) return;
         pending.add(r.id);
@@ -413,7 +417,7 @@
         hist[r.id] = result ? {...result, receivedAt} : { unavailable: true, receivedAt };
         // A gap can offset a duplicate week in the total count. Once the
         // matching detail confirms it, also withdraw the cached table signal.
-        if (isCftc(r) && result && (!result.id || result.id === r.id)) {
+        if (!r.mixed && isCftc(r) && result && (!result.id || result.id === r.id)) {
           const pts = points(result), last = pts.at(-1);
           if (last && last[0] === Date.parse(r.d) && last[1] === readingValue(r) &&
               (r.n3 == null || pts.length === num(r.n3)) && duplicateWeeks(pts)) {

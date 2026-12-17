@@ -30,7 +30,8 @@ async function render({market='FX_USDJPY',label='USDJPY',date=d,px=sample,now=tu
   const text = el.querySelector('.cf-timing')?.textContent;
   const original = el.querySelector('tr[data-series]').textContent;
   w.close();
-  return {text,original};
+  const detail = el.querySelector('tr.detail')?.textContent;
+  return {text,original,detail};
 }
 
 test('FX uses the displayed USDJPY quote, noon and next trading day, retains existing since move',async () => {
@@ -96,5 +97,18 @@ test('real 10Y COT and daily Treasury closes, two legs vs 11 December release',
     const bp = Math.round(quotes.get(b)*100) - Math.round(quotes.get(a)*100);
     assert.ok(Number.isFinite(bp));
     assert.ok(text.includes(`${a} → ${b} · ${bp>0?'+':''}${bp.toFixed(1)} bp`), text);
+  }
+});
+
+test('same-week COT reports retain exact-date bridge while the weekly chart stays withdrawn',async () => {
+  for (const d4 of ['2026-11-24','2026-11-17']) {
+    const date = '2026-12-16';
+    const {text,detail,original} = await render({market:'EQ_SPX',label:'S&P 500',date,now:'2026-12-22T22:00Z',
+      row:{d4},hist:{pts:[[d,3],[monday,2],[date,1]]},
+      px:[[date,100],['2026-12-18',110],['2026-12-22',121]]});
+    assert.match(text,/First → latest close/);
+    assert.match(original,/Mixed CFTC cadence/);
+    assert.match(detail,/Chart unavailable/);
+    assert.doesNotMatch(detail,/3-year range/);
   }
 });
