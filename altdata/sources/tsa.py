@@ -15,7 +15,10 @@ ROW = re.compile(r"<td[^>]*>\s*(\d{1,2})/(\d{1,2})/(\d{4})\s*</td>\s*<td[^>]*>\s
 def parse(html):
     out = {}
     for m, d, y, n in ROW.findall(html):
-        out[dt.date(int(y), int(m), int(d))] = float(n.replace(",", ""))
+        day = dt.date(int(y), int(m), int(d))
+        if day in out:
+            raise ValueError(f"Ambiguous TSA date {day}")
+        out[day] = float(n.replace(",", ""))
     return out
 
 
@@ -23,7 +26,10 @@ def fetch(today=None):
     today = today or dt.date.today()
     rows = parse(get(URL).text)
     for y in range(2019, today.year):
-        rows.update({d: x for d, x in parse(get(f"{URL}/{y}").text).items() if d not in rows})
+        prior = parse(get(f"{URL}/{y}").text)
+        if any(rows[d] != prior[d] for d in rows.keys() & prior.keys()):
+            raise ValueError("Conflicting TSA year tables")
+        rows.update(prior)
     if len(rows) < 2000:
         raise RuntimeError(f"TSA tables parsed only {len(rows)} days")
     return pd.Series(rows).sort_index()

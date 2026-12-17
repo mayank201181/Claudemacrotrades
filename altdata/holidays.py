@@ -116,3 +116,37 @@ NSW = {
     "King's Birthday": (lambda y: _nth_weekday(y, 6, 0, 2), -2, 0),
     "Labour Day": (lambda y: _nth_weekday(y, 10, 0, 1), -2, 0),
 }
+
+
+def gaps(table, years):
+    missing = []
+    for name, (fn, _, _) in (table or {}).items():
+        for year in sorted(years):
+            try:
+                fn(year)
+            except KeyError:
+                missing.append(f"{name} {year}")
+    return missing
+
+
+def calendar_note(spec, last):
+    table = spec.get("params", {}).get("holidays")
+    if table is None:
+        return {"daily": "US travel holidays", "weekly": "52 weeks", "level": "No holiday shift"}[spec["kind"]]
+    label = "Weekday only"
+    if table is ASIA or "Lunar New Year" in table:
+        label = "Regional Lunar New Year (Singapore anchor)"
+        if "Golden Week" in table:
+            label += " and China October Golden Week"
+        if spec["country"] == "KOR":
+            label += ". Korean Seollal differs in 2027 and 2028. No local override"
+    elif table is NSW:
+        label = "NSW public holidays (excludes ACT-only holidays)"
+    elif table:
+        label = ", ".join(table)
+    if spec["kind"] == "weekly":
+        label += ". Nearest matching week-end"
+    missing = gaps(table, {last.year-1, last.year, last.year+1})
+    if missing:
+        label += ". Missing anchors for " + ", ".join(missing) + ". Affected dates revert to weekday matching"
+    return label

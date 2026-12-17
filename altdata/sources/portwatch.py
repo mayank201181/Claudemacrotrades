@@ -7,10 +7,13 @@ import functools
 import urllib.parse
 
 import pandas as pd
+from requests import HTTPError
 
 from .http import get
 
 BASE = "https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/{svc}/FeatureServer/0/query"
+TYPES = ("container", "dry_bulk", "general_cargo", "roro", "tanker")
+PASSAGES = {"Suez": "Suez Canal", "Bab el-Mandeb": "Bab el-Mandeb Strait", "Cape": "Cape of Good Hope"}
 
 
 def _query(svc, where, fields, page=1000):
@@ -33,17 +36,30 @@ def _query(svc, where, fields, page=1000):
     return pd.DataFrame(rows)
 
 
-@functools.lru_cache(maxsize=None)
-def _economy(iso3):
-    df = _query("Daily_Trade_Data_REG", f"ISO3='{iso3}'", ["import", "export", "portcalls"])
+def _table(svc, where, fields, prefix=None):
+    try:
+        df = _query(svc, where, fields + ([prefix+t for t in TYPES if prefix+t not in fields] if prefix else []))
+    except (RuntimeError, HTTPError):
+        if not prefix:
+            raise
+        df = _query(svc, where, fields)  # preserve the existing panels if the breakdown disappears
     df.index = [dt.date.fromisoformat(str(x)[:10]) if isinstance(x, str) else
                 dt.datetime.fromtimestamp(x / 1000, dt.timezone.utc).date() for x in df["date"]]
+    df.attrs["duplicate"] = set(df.index[df.index.duplicated()])
     return df[~df.index.duplicated(keep="last")].sort_index()
+
+
+@functools.lru_cache(maxsize=None)
+def _economy(iso3):
+    return _table("Daily_Trade_Data_REG", f"ISO3='{iso3}'", ["import", "export", "portcalls"],
+                  "export_" if iso3 == "WLD" else None)
 
 
 def trade(iso3, flow):
     """flow: 'export' or 'import' (metric tonnes a day)."""
-    s = pd.to_numeric(_economy(iso3)[flow], errors="coerce").dropna()
+    frame = _economy(iso3)
+    s = pd.to_numeric(frame[flow], errors="coerce").dropna()
+    s.attrs["duplicate"] = frame.attrs.get("duplicate", set())
     if len(s) < 800:
         raise RuntimeError(f"PortWatch {iso3} {flow}: only {len(s)} days")
     return s.astype(float)
@@ -51,15 +67,15 @@ def trade(iso3, flow):
 
 @functools.lru_cache(maxsize=None)
 def _chokepoint(name):
-    df = _query("Daily_Chokepoints_Data", f"portname='{name}'", ["n_total", "n_tanker", "capacity"])
-    df.index = [dt.date.fromisoformat(str(x)[:10]) if isinstance(x, str) else
-                dt.datetime.fromtimestamp(x / 1000, dt.timezone.utc).date() for x in df["date"]]
-    return df[~df.index.duplicated(keep="last")].sort_index()
+    return _table("Daily_Chokepoints_Data", f"portname='{name}'", ["n_total", "n_tanker", "capacity"],
+                  "n_" if name in PASSAGES.values() else None)
 
 
 def chokepoint(name, field="n_total"):
     """Daily transits through a chokepoint (n_total = all ships, n_tanker = tankers, capacity = deadweight tonnes)."""
-    s = pd.to_numeric(_chokepoint(name)[field], errors="coerce").dropna()
+    frame = _chokepoint(name)
+    s = pd.to_numeric(frame[field], errors="coerce").dropna()
+    s.attrs["duplicate"] = frame.attrs.get("duplicate", set())
     if len(s) < 800:
         raise RuntimeError(f"PortWatch {name}: only {len(s)} days")
     return s.astype(float)

@@ -14,10 +14,11 @@ Percentile = (below + half of ties) / n * 100 over the stated sample, today incl
 """
 import datetime as dt
 import math
+from collections import Counter
 
 import pandas as pd
 
-from .holidays import comparator as _comparator
+from .holidays import comparator as _comparator, gaps
 
 COVID = (dt.date(2020, 3, 1), dt.date(2022, 3, 31))  # comparisons touching this span are left out of percentiles
 
@@ -44,6 +45,34 @@ def _relative(current, base):
     return current / base - 1 if current is not None and base not in (None, 0) else None
 
 
+def _alignment(v, last, n, table):
+    """Retain the existing per-day comparison. Also shift the whole block once
+    by the holiday covering most of its dates (latest wins a tie)."""
+    days = [last - dt.timedelta(days=i) for i in range(n)]
+    mapped = [_comparator(d, table=table) for d in days]
+    prior = [c for c, _ in mapped]
+    offsets = Counter((name, d-c) for d, (c, name) in zip(days, mapped) if name)
+    weekday = dt.timedelta(weeks=52)
+    anchor, shift = offsets.most_common(1)[0][0] if offsets else ("Weekday", weekday)
+    missing = gaps(table, {d.year-k for d in days for k in (0, 1)})
+
+    def compare(ref):
+        if all(d in v and math.isfinite(v[d]) for d in days + ref):
+            return _r(_relative(sum(v[d] for d in days), sum(v[d] for d in ref)))
+        return None
+
+    return dict(days=n, start=str(days[-1]), distinct=len(set(prior)),
+                mapped=compare(prior), weekday=compare([d-weekday for d in days]),
+                weekday_end=str(last-weekday), anchor=None if missing else anchor,
+                aligned=None if missing else compare([d-shift for d in days]),
+                aligned_end=None if missing else str(last-shift))
+
+
+def unambiguous(s):
+    duplicate = set(s.index[s.index.duplicated()]) | s.attrs.get("duplicate", set())
+    return s[~s.index.isin(duplicate)] if duplicate else s
+
+
 def daily(s, pct_start=dt.date(2023, 1, 1), chart_days=800, holidays=None, flip_days=14):
     """s: pandas Series of floats indexed by datetime.date, one row per day (gaps allowed). holidays: holiday set
     from holidays.py (None = US travel holidays; PLAIN = none; ASIA = Lunar New Year and Golden Week)."""
@@ -54,7 +83,7 @@ def daily(s, pct_start=dt.date(2023, 1, 1), chart_days=800, holidays=None, flip_
             return _comparator(d, lag_years, tbl)
     else:
         comparator = _comparator
-    s = s.dropna().sort_index()
+    s = unambiguous(s).dropna().sort_index()
     v = {d: float(x) for d, x in s.items()}
     days = sorted(v)
     last = days[-1]
@@ -148,6 +177,8 @@ def daily(s, pct_start=dt.date(2023, 1, 1), chart_days=800, holidays=None, flip_
         pct_start=pct_start.isoformat(),
         vs2019_7=hist["vs2019_7"][-1] if hist["vs2019_7"] else None,
         holiday=comparator(last)[1],
+        alignment={key: _alignment(v, last, n, holidays)
+                   for key, n in (("7d", 7), ("28d", 28), ("91d", 91), ("MTD", last.day))},
         seasonal_rank=rank, seasonal_years=sorted(same_week) + [last.year],
         mtd=mtd_out,
     )
