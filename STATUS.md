@@ -2163,7 +2163,12 @@ a compliance view). Details in `docs/history.md`.
     LIVE 15 Dec 06:51 UTC run 49482706698: flows-data/flows.json as of 14 Dec, week 11 Dec, 80 classes, $84.9bn
     (5.3% of Nomura's universe), daily from 8 Mar 2021, Japan + Europe ok. MUFG eMAXIS refuses GitHub runners too
     (policy 403), so Japan trusts stay out; Korea/Taiwan/Canada/Australia unavailable. Job 12:37 and 22:37 UTC.
-    OPEN: MUFG via another route (cloud container gets 200) if he wants wider Japan coverage. Our own first cut (eMAXIS Slim S&P500 + All Country, MUFG daily CSVs, 2019-): weekly flow has no
+    MUFG ADDED 17 Dec (his "add mufg"): PR #695 merged after 3 Codex rounds; `flows/mufg_relay.py` run by Claude cloud
+    task trig_01HzvxvLyb3UaXWiCqHGCi43 (12:07 and 22:07 UTC Mon-Sat) publishes three yen bucket totals to public branch
+    `flows-mufg`; the job uses them when MUFG refuses it (on 17 Dec 22:10 UTC MUFG answered the runner directly, 41 x 200).
+    Redemptions need issuer evidence (`flows/mufg_closed.csv`). BLOCKED 17 Dec 17:47-22:10 UTC: SMD AM website in planned
+    maintenance (503, no end time), the job fails closed and keeps the 15 Dec release. Check the next run once SMD is back.
+    Our own first cut (eMAXIS Slim S&P500 + All Country, MUFG daily CSVs, 2019-): weekly flow has no
     correlation with DXY or USDJPY, same week or 1-4 weeks ahead (|r| < 0.08); Japan NISA flows are steady instalments.
 
 85. **Analogs built many ways, Codex C04 (15 Dec 2026; owner's ask, thread "Run analog studies many ways in Codex").**
