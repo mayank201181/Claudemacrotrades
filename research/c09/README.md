@@ -13,6 +13,7 @@
 | [forward.csv](forward.csv) | One market and horizon after a fresh US publication. The matched columns describe cases, control columns describe weighted comparison dates |
 | [sweep_log.csv](sweep_log.csv), [distributions.csv](distributions.csv) | Discovery batch and mode, including nonestimable variants. Batch zero is the overall distribution |
 | [anchor_neighbours.csv](anchor_neighbours.csv), [surface.csv](surface.csv) | Original event neighbourhood cuts and grouped substitute distributions |
+| [neighbour_support.csv](neighbour_support.csv), [neighbour_cells.csv](neighbour_cells.csv) | Breadth and shared dates of the three B event neighbourhoods and 20 locked US forward questions. Each summary excludes its selected cell. The constituent file also marks the selected cell |
 | [shortlist.csv](shortlist.csv), [holdout.csv](holdout.csv) | The exact discovery lock, then each question's separate comparison. Map rank only changes the display order by grade |
 | [holdout_surface.csv](holdout_surface.csv) | Aggregate comparisons for every other cell by family, mode and projection. No unshortlisted individual validation result is released |
 | [odds_map.csv](odds_map.csv), [odds_now.csv](odds_now.csv) | A graded question, then its distinct reading at the cut. A blank switched_on is unknown |
@@ -69,6 +70,8 @@ python research/c09/replay_null.py --work "$C09_WORK" --private "$C09_WORK/null"
 python research/c09/replay_blocks.py --work "$C09_WORK" --private "$C09_WORK/blocks"
 python research/c09/audit_archive.py --work "$C09_WORK" --out "$C09_WORK/checked.json"
 ```
+
+After the public replay, `python research/c09/neighbour_support.py --work "$C09_WORK"` rebuilds the two neighbourhood tables from the fixed discovery ledgers. Dates are compared as sets. The Jaccard fraction is the size of the intersection divided by the size of the union with the anchor. The calendar hash covers ascending day offsets from 1900-01-01 encoded as unsigned little-endian 16-bit integers. The event anchors use the B partition, including the shorter US PMI sample.
 
 The last two commands need pandas and SciPy as well. They rebuild the calendar bootstrap and compare all 18 columns per cell against the compressed files. The full sequence uses about 3 GB of scratch space. It does not need the original production binaries or private inputs. The [comparison record](archive_audit.json) includes the actual release run's file digests and times. Numerical tolerances and ties are covered in the [replication note](replication.md#rebuilding-the-public-archives).
 

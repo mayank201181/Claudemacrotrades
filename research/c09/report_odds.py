@@ -2,10 +2,13 @@
 from __future__ import annotations
 
 from collections import Counter
+from datetime import date, timedelta
+from functools import lru_cache
 
 import pandas as pd
 
 from evidence import HERE, ERAS, REGIMES, load
+from turn_attribution import assess, rows as records
 
 
 def pct(x):
@@ -68,6 +71,22 @@ def anchor(qid):
     return f"[{qid}](#{qid.lower()})"
 
 
+@lru_cache(1)
+def permit_window():
+    """Only age releases already public at the cut. No later data or market state."""
+    through = date(2026, 12, 16)
+    end = date(2026, 12, 31)
+    days = timedelta(days=1)
+    assert end-30*days <= through
+    tape = [(date.fromisoformat(r["available"]), int(r["direction"]), r["eligible"] == "1")
+            for r in records("discovery_clocks.csv.gz") if r["signal"] == "2378"]
+    assert max(t[0] for t in tape) <= through
+    result = assess(tape, 1, end, end-270*days, end-30*days)
+    assert result["turn"] == date(2026, 8, 18) and result["reports"] == 8
+    assert result["opposite_in_window"] + 30*days == date(2026, 12, 18)
+    return result
+
+
 def topline(data):
     # Keep the dated prose coupled to exact record identities.
     now, us, x = data["now"], data["by_id"], data["episodes"]
@@ -90,6 +109,7 @@ def topline(data):
     assert not too_soon.quality_1.any() and not too_soon.unchanged.any()
     assert today.latest_turn_still_opposite and int(clocks.unchanged.sum()) == 10
     assert int(clocks.last_sign_opposite.sum()) == 9
+    assert today.leg1_signal_id == 2378 and permit_window()["reports"] >= today.min_assessments
     comparison = data["challenges"].loc["Q09"]
     return (
         "**Only Q09 was newly active at the 16 December 2026 close.** It suggests a small, short-lived "
@@ -101,17 +121,19 @@ def topline(data):
         "**Why only a small tilt?** The upturn was published on 18 August. Permits turned down again on "
         "18 November, 28 days before the cut and just outside the 30-day minimum. A later reversal does "
         "not erase a qualifying print. In 10 of 22 cases the drawdown activated an unchanged release. "
-        "Only two cases had an opposing turn exclusively inside the most recent 30 days. Both used "
-        "assumed dates (1971 and 1979) and neither had that drawdown switch. "
+        "In just two cases the only reversal was too recent to count. Both used assumed dates "
+        "(1971 and 1979) and neither had that drawdown switch. "
         "[Publication dates](turn_attribution.csv)\n\nSince 2018 the lift was "
         f"{pts(r['2018plus_lift_pp'])} pp in just three cases. Across held markets it was "
         f"{pts(r['odd_lift_pp'])} pp on the same 22 dates and {pts(r['odd_equal_time_lift_pp'])} pp "
         "giving each time block equal weight. The search-adjusted p is 1.00.",
         "SPX was below its 200-session average, the Fed phase was hiking and VIX was high. Of the 22 cases, "
         "only 29 April 2022 had all three readings recorded together. "
-        f"SPX ended {move(similar.change.iloc[0])} over that horizon. A recovery inside the drawdown threshold "
-        "or lost release coverage by month-end would remove this provisional reading. A completed month-end "
-        "is required for historical comparability."
+        f"SPX ended {move(similar.change.iloc[0])} over that horizon.",
+        "**What would change the reading?** The reversal reaches 30 days on 18 December. "
+        "Both turns would be inside the 31 December window, which already has eight known reports. "
+        "The August upturn remains eligible. A month-end drawdown smaller than 10% would switch Q09 off. "
+        "Only a completed month-end matches the historical decisions."
     )
 
 
@@ -124,7 +146,7 @@ def front(data):
         "Q03": "Factory hours are revised. The eight misses rose a median 9.57%.",
         "Q07": "Only ten held dates. Since 2018 the US lift was 3.3 pp.",
         "Q08": "The confidence history is revised and lagged.",
-        "Q09": "The November reversal weakens the current read.",
+        "Q09": "Lift falls from 32.2 pp to 11.1 at 63 sessions and 4.0 at 126.",
         "Q10": "Only six of 14 held markets beat their base.",
         "Q11": "A one-day publication delay takes 13/13 to 8/12.",
         "Q12": "The eight misses rose a median 18.53%.",
@@ -191,6 +213,36 @@ def at_cut(data):
         "with only +2.0 pp of lift over 25 continuing months. Q16 restarted too soon and has six "
         "historical recurrences. These rows cannot be combined into a single probability.",
     ]
+
+def local_support(data):
+    near = data["support"]
+    ids = [r["id"] for r in data["rows"]]
+    s = near.loc[ids]
+    assert (s.distinct_filters == 1).sum() == 16
+    q09 = data["members"].query("id == 'Q09'").set_index(["window", "horizon"])
+    assert len(q09) == 12 and q09.positive.all()
+    assert q09.calendar_sha256.nunique() == 4
+    assert q09.loc["30-270"].hits.tolist() == [17, 10, 7]
+    by_window = []
+    for label, block in q09.groupby(level="window", sort=False):
+        assert block.calendar_sha256.nunique() == 1
+        by_window.append([label.replace("-", "–"), int(block.overlap_dates.iloc[0]),
+                          *[f"{count(r.hits, r.n)} · {pts(r.lift_pp)}" for r in block.itertuples()]])
+    return [
+        "## How broad is the support?",
+        f"Median US lift is {pts(s.selected_lift_pp.median())} pp on the selected definitions and "
+        f"{pts(s.median_pp.median())} pp taking each question’s median across its other measurable definitions. "
+        "Sixteen questions vary only the window and horizon. Q01, Q10, Q12 and Q13 also vary "
+        "the transformation or turn rule. Even distinct definitions often share their onset dates. "
+        "[All 23 neighbourhoods](neighbour_support.csv) · [Constituent discovery cells](neighbour_cells.csv)",
+        "**Q09’s eleven positive neighbours use just four date sets and one permits filter.** "
+        "The 21-session result is the strongest in each window. On the same 22 dates, fewer than half "
+        "the outcomes were down by 63 sessions, even though that share still beat the matched rate. "
+        "Cells show downside hits / episodes and lift in pp. Shared counts measure overlap with the "
+        "30–270 day sample.",
+        table(["Lookback days", "Shared dates", "21 sessions", "63 sessions", "126 sessions"], by_window),
+    ]
+
 
 def full(data):
     rows = data["rows"]
@@ -299,6 +351,7 @@ def full(data):
         table(["ID", "Release age at decision", "Decision to first favourable", "Release to first favourable"],
             [[anchor(r["id"]), *[spread(r, k, lambda x: f"{x:g}") for k in
                ("turn_age_days", "decision_to_first_days", "turn_to_first_days")]] for r in rows]),
+        *local_support(data),
         "## How strong is the evidence?",
         "The first p-value is the exact matched tail. BH q, stepdown and selection p use the entire "
         "11,350,976-cell family. The state permutation is a separate twelve-month block placebo. "
@@ -346,6 +399,7 @@ def data_for_report():
                 cells.extend(["up" if c.quote_sign == 1 else "down", picture(c), pts(c.lift_pp)])
             spot.append(cells)
     return dict(rows=rows, by_id=by_id, spot=spot, now=load("odds_now"),
+                support=load("neighbour_support").set_index("id"), members=load("neighbour_cells"),
                 timing=load("turn_attribution"), challenges=load("redteam_b").set_index("id"),
                 episodes=load("odds_episodes"), failures=load("failure_paths").query("sample == 'discovery'"))
 

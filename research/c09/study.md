@@ -103,6 +103,10 @@ Measurable requires two episodes and one free multiyear alternative. Rankable re
 
 Each family has majority support, but the typical variant is much weaker than its hand-picked predecessor. The longer L1 window loses even the sign. The [anchor surface](anchor_neighbours.csv) splits by filter, turn, window and depth. [Substitutes](surface.csv) include regional Fed surveys, ISM subindices, confidence, 3m10y, 5s30s, real yields and Baa against alternative assets. The [US market menu](targets.csv) includes Nasdaq-100, Russell, equal weight, yields, multiple dollar series and metals. AUD and JPY remain in the sealed diagnostic.
 
+The [date overlap audit](neighbour_support.csv) found only five distinct episode calendars across L1's 147 neighbours. Of those neighbours, 104 use precisely the same anchors as the B definition. The lead filters can still assign different hits on those dates. The L2 and L3 neighbourhoods use 38 and 23 distinct calendars respectively. The [cell table](neighbour_cells.csv) identifies all alternatives.
+
+For 16 of the 20 forward questions the neighbourhood varies only the time window and horizon. The median of the 20 neighbour medians is +12.0 pp, against +31.4 pp on the selected definitions. Q09's 11 alternatives all have positive lift, but they use just four calendars. On its 22 original dates SPX was down 17 times at 21 sessions, 10 at 63 and seven at 126. [Horizon comparison](odds_map.md#how-broad-is-the-support)
+
 ### Multiplicity
 
 * **158,638** exact matched tails were below .05. **Zero** survived BH at 10% (minimum q = 1), **zero** survived Romano–Wolf at 10% (minimum p = .2079) and **zero** survived the selection test at 5% (minimum p = .3506). The best observed score of .3328 sits inside the 5th–95th percentile range of shifted maxima, .3098–.3545. The sum of the top three has p = .3117. [Full-grid shifts](null_top3_b.csv) · [Corrections](corrections_b.json)

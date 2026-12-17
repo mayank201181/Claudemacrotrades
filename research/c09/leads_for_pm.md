@@ -2,11 +2,13 @@
 
 **Only Q09 was newly active at the 16 December 2026 close.** It suggests a small, short-lived tilt towards a lower S&P 500. SPX crossed into a 10% drawdown with an earlier upturn in permits growth still in the window. SPX fell over 21 sessions in 17/22 fresh episodes (77.3%) against 45.1% matched or 51.5% when the match also requires the drawdown. The median move was -2.48%, versus +0.52% matched. Its five misses had a median +3.21%.
 
-**Why only a small tilt?** The upturn was published on 18 August. Permits turned down again on 18 November, 28 days before the cut and just outside the 30-day minimum. A later reversal does not erase a qualifying print. In 10 of 22 cases the drawdown activated an unchanged release. Only two cases had an opposing turn exclusively inside the most recent 30 days. Both used assumed dates (1971 and 1979) and neither had that drawdown switch. [Publication dates](turn_attribution.csv)
+**Why only a small tilt?** The upturn was published on 18 August. Permits turned down again on 18 November, 28 days before the cut and just outside the 30-day minimum. A later reversal does not erase a qualifying print. In 10 of 22 cases the drawdown activated an unchanged release. In just two cases the only reversal was too recent to count. Both used assumed dates (1971 and 1979) and neither had that drawdown switch. [Publication dates](turn_attribution.csv)
 
 Since 2018 the lift was +2.2 pp in just three cases. Across held markets it was +12.7 pp on the same 22 dates and +4.4 pp giving each time block equal weight. The search-adjusted p is 1.00.
 
-SPX was below its 200-session average, the Fed phase was hiking and VIX was high. Of the 22 cases, only 29 April 2022 had all three readings recorded together. SPX ended -1.30% over that horizon. A recovery inside the drawdown threshold or lost release coverage by month-end would remove this provisional reading. A completed month-end is required for historical comparability.
+SPX was below its 200-session average, the Fed phase was hiking and VIX was high. Of the 22 cases, only 29 April 2022 had all three readings recorded together. SPX ended -1.30% over that horizon.
+
+**What would change the reading?** The reversal reaches 30 days on 18 December. Both turns would be inside the 31 December window, which already has eight known reports. The August upturn remains eligible. A month-end drawdown smaller than 10% would switch Q09 off. Only a completed month-end matches the historical decisions.
 
 ## Ranked by the locked discovery order within grade
 
@@ -20,7 +22,7 @@ The outcome counts sessions from the first close after the decision. Growth mean
 | 2 · [Q03](odds_map.md#q03) | The 12-month change in US factory hours turned down 30–270 days earlier | NDX down · 63 | 15/23 · 65.2% vs 29.8% | +13.8 | inactive | Factory hours are revised. The eight misses rose a median 9.57%. |
 | 3 · [Q07](odds_map.md#q07) | ISM employment turned up and ISM new orders turned up, both 90–450 days earlier, with SPX above its 200-session average at the decision | DXY down · 21 | 20/24 · 83.3% vs 49.9% | +6.2 | unknown | Only ten held dates. Since 2018 the US lift was 3.3 pp. |
 | 4 · [Q08](odds_map.md#q08) | OECD US business confidence turned up 30–270 days earlier, with NDX above its 200-session average at the decision | NDX up · 21 | 23/25 · 92.0% vs 61.8% | +4.2 | inactive | The confidence history is revised and lagged. |
-| 5 · [Q09](odds_map.md#q09) | Growth in US building permits turned up 30–270 days earlier, with SPX at least 10% below its running high at the decision | SPX down · 21 | 17/22 · 77.3% vs 45.1% | +12.7 | fresh | The November reversal weakens the current read. |
+| 5 · [Q09](odds_map.md#q09) | Growth in US building permits turned up 30–270 days earlier, with SPX at least 10% below its running high at the decision | SPX down · 21 | 17/22 · 77.3% vs 45.1% | +12.7 | fresh | Lift falls from 32.2 pp to 11.1 at 63 sessions and 4.0 at 126. |
 | 6 · [Q10](odds_map.md#q10) | The three-month change in US industrial production growth crossed below its prior 36-month mean 30–270 days earlier, with DXY above its 200-session average at the decision | DXY up · 21 | 19/23 · 82.6% vs 46.7% | +1.6 | continuing | Only six of 14 held markets beat their base. |
 | 7 · [Q11](odds_map.md#q11) | Philly Fed activity turned up and ISM new orders turned down, both 30–180 days earlier, with SPX at least 10% below its running high at the decision | SPX down · 21 | 13/13 · 100.0% vs 45.5% | +27.8 | unknown | A one-day publication delay takes 13/13 to 8/12. |
 | 8 · [Q12](odds_map.md#q12) | US industrial production growth turned down 60–365 days earlier, with US 10-year yield above the 2-year at the decision | NDX down · 126 | 14/22 · 63.6% vs 27.5% | +10.9 | continuing | The eight misses rose a median 18.53%. |

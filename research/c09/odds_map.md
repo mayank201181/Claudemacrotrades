@@ -2,11 +2,13 @@
 
 **Only Q09 was newly active at the 16 December 2026 close.** It suggests a small, short-lived tilt towards a lower S&P 500. SPX crossed into a 10% drawdown with an earlier upturn in permits growth still in the window. SPX fell over 21 sessions in 17/22 fresh episodes (77.3%) against 45.1% matched or 51.5% when the match also requires the drawdown. The median move was -2.48%, versus +0.52% matched. Its five misses had a median +3.21%.
 
-**Why only a small tilt?** The upturn was published on 18 August. Permits turned down again on 18 November, 28 days before the cut and just outside the 30-day minimum. A later reversal does not erase a qualifying print. In 10 of 22 cases the drawdown activated an unchanged release. Only two cases had an opposing turn exclusively inside the most recent 30 days. Both used assumed dates (1971 and 1979) and neither had that drawdown switch. [Publication dates](turn_attribution.csv)
+**Why only a small tilt?** The upturn was published on 18 August. Permits turned down again on 18 November, 28 days before the cut and just outside the 30-day minimum. A later reversal does not erase a qualifying print. In 10 of 22 cases the drawdown activated an unchanged release. In just two cases the only reversal was too recent to count. Both used assumed dates (1971 and 1979) and neither had that drawdown switch. [Publication dates](turn_attribution.csv)
 
 Since 2018 the lift was +2.2 pp in just three cases. Across held markets it was +12.7 pp on the same 22 dates and +4.4 pp giving each time block equal weight. The search-adjusted p is 1.00.
 
-SPX was below its 200-session average, the Fed phase was hiking and VIX was high. Of the 22 cases, only 29 April 2022 had all three readings recorded together. SPX ended -1.30% over that horizon. A recovery inside the drawdown threshold or lost release coverage by month-end would remove this provisional reading. A completed month-end is required for historical comparability.
+SPX was below its 200-session average, the Fed phase was hiking and VIX was high. Of the 22 cases, only 29 April 2022 had all three readings recorded together. SPX ended -1.30% over that horizon.
+
+**What would change the reading?** The reversal reaches 30 days on 18 December. Both turns would be inside the 31 December window, which already has eight known reports. The August upturn remains eligible. A month-end drawdown smaller than 10% would switch Q09 off. Only a completed month-end matches the historical decisions.
 
 **16 B, four C, no A or D.** All 20 passed the three-era and neighbourhood checks. Sixteen transferred with positive lift to the sealed economies. None cleared the full search. The US median lift of +31.4 pp fell to +5.4 pp abroad and +0.2 pp across other active US months. These selected conditional frequencies would overstate the evidence if used as forecast probabilities.
 
@@ -257,6 +259,19 @@ For Q11 the US miss cost is unobserved. The held sample has 19 misses. A one-day
 | [Q04](#q04) | 54 (53 to 84.75) | 6 (5 to 7) | 60 (59 to 93) |
 | [Q05](#q05) | 54 (47.5 to 133.5) | 5.5 (4 to 7.75) | 89.5 (53.25 to 155) |
 | [Q06](#q06) | 54 (53 to 58) | 4 (2 to 7) | 62 (58 to 64) |
+
+## How broad is the support?
+
+Median US lift is +31.4 pp on the selected definitions and +12.0 pp taking each question’s median across its other measurable definitions. Sixteen questions vary only the window and horizon. Q01, Q10, Q12 and Q13 also vary the transformation or turn rule. Even distinct definitions often share their onset dates. [All 23 neighbourhoods](neighbour_support.csv) · [Constituent discovery cells](neighbour_cells.csv)
+
+**Q09’s eleven positive neighbours use just four date sets and one permits filter.** The 21-session result is the strongest in each window. On the same 22 dates, fewer than half the outcomes were down by 63 sessions, even though that share still beat the matched rate. Cells show downside hits / episodes and lift in pp. Shared counts measure overlap with the 30–270 day sample.
+
+| Lookback days | Shared dates | 21 sessions | 63 sessions | 126 sessions |
+| --- | --- | --- | --- | --- |
+| 30–180 | 16 | 14/23 · +21.5 | 10/23 · +8.2 | 8/23 · +6.3 |
+| 30–270 | 22 | 17/22 · +32.2 | 10/22 · +11.1 | 7/22 · +4.0 |
+| 60–365 | 11 | 14/19 · +27.3 | 7/19 · +5.0 | 6/19 · +2.3 |
+| 90–450 | 8 | 11/16 · +18.9 | 5/16 · +0.1 | 5/16 · +2.0 |
 
 ## How strong is the evidence?
 

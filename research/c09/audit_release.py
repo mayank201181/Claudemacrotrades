@@ -268,6 +268,39 @@ def assess():
     assert displayed == list(table)[:15]
     print("Grade and rank, all era and regime comparisons, snapshot and top 15 agree.")
 
+def neighbours():
+    from statistics import median
+    groups = defaultdict(list)
+    members = keyed("neighbour_cells", "cell")
+    summary = keyed("neighbour_support", "id")
+    assert len(members) == 2932 and len(summary) == 23
+    for r in members.values():
+        n = int(r["n"])
+        assert n > 0 and int(r["hits"]) <= n
+        equal(int(r["hits"])/n, r["hit_rate"])
+        equal(100*(float(r["hit_rate"])-float(r["matched"])), r["lift_pp"])
+        equal(int(r["overlap_dates"])/int(r["union_dates"]), r["date_jaccard"])
+        assert r["positive"] == str(float(r["lift_pp"]) > 1e-10)
+        if r["anchor"] == "False" and r["measurable"] == "True":
+            groups[r["id"]].append(r)
+    assert groups.keys() == summary.keys()
+    mapped = keyed("odds_map", "id")
+    for key, rows_in_group in groups.items():
+        s = summary[key]
+        chosen = members[s["cell"]]
+        assert chosen["anchor"] == "True" and chosen["id"] == key
+        assert len(rows_in_group) == int(s["neighbours"])
+        assert sum(r["positive"] == "True" for r in rows_in_group) == int(s["positive"])
+        assert len({r["calendar_sha256"] for r in rows_in_group}) == int(s["distinct_neighbour_calendars"])
+        assert sum(r["calendar_sha256"] == chosen["calendar_sha256"] for r in rows_in_group) == int(
+            s["identical_to_selected"])
+        equal(median(float(r["lift_pp"]) for r in rows_in_group), s["median_pp"])
+        if key in mapped:
+            assert mapped[key]["neighbours"] == s["neighbours"] and mapped[key]["agree"] == s["positive"]
+            equal(mapped[key]["lift_pp"], chosen["lift_pp"])
+    print("All 23 discovery neighbourhoods reconcile with their 2,932 constituent rows.")
+
+
 def publication_dates():
     dates = keyed("turn_attribution", "id", "decision")
     now = keyed("odds_now", "id")
@@ -434,6 +467,7 @@ def main():
     allocation()
     original_three()
     assess()
+    neighbours()
     publication_dates()
     paths()
     archive(args.full)
