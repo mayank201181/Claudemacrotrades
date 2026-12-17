@@ -243,7 +243,8 @@ def attention_section(now):
         if len(text) > ATTENTION_LIMIT:
             raise ValueError("Oversized edition")
         header, *rows = text.splitlines()
-        match = re.fullmatch(r"DESK ATTENTION \| (\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\+08:00) \| (10|\d) items?", header)
+        match = re.fullmatch(r"DESK ATTENTION \| (\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\+08:00) \| (10|\d) items?"
+                             r"(?: \| omitted ([a-z4,-]{1,100}))?", header)
         if not match or len(rows) != int(match[2]):
             raise ValueError("Incomplete edition")
         built = dt.datetime.fromisoformat(match[1])
@@ -253,6 +254,8 @@ def attention_section(now):
         heading = f"{title} · {built:%Y-%m-%d %H:%M} SGT · {age:.1f}h old"
         if age > 30:
             return heading + " · STALE (>30h), rows withheld"
+        if match[3]:
+            heading += " · omitted " + match[3]
         for i, row in enumerate(rows, 1):
             item = re.fullmatch(r"(\d+)\. (\d{4}-\d\d-\d\d) \S.*", row)
             if (not item or item[1] != str(i) or not row.isprintable()
