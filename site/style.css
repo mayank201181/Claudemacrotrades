@@ -488,6 +488,10 @@ button.link { background: none; border: 0; padding: 0; color: var(--accent, #256
 .ti .ti-intro,.ti .ti-block { margin:.7rem 0 .3rem; }
 .ti .ti-coverage,.ti .ti-guide,.ti .ti-comparison-issue { color:var(--muted); font-size:.9rem; margin:.45rem 0; }
 .ti .ti-coverage summary,.ti .ti-guide summary { color:var(--accent); }
+.ti .ti-lineage { overflow-wrap:anywhere; }
+.ti-lineage section { margin:.6rem 0; border-left:2px solid var(--line); padding-left:.7rem; }
+.ti-lineage summary { padding:.35rem 0; cursor:pointer; }
+.ti-lineage p { margin:.25rem 0 .5rem; }
 .ti .ti-coverage[open] > summary { margin-bottom:.4rem; }
 .ti .ti-prior,.ti .ti-delta { display:block; font:400 .86rem/1.45 var(--sans); color:var(--muted); font-variant-numeric:tabular-nums; }
 .ti .ti-prior b { color:var(--ink); }
@@ -643,6 +647,8 @@ button.link { background: none; border: 0; padding: 0; color: var(--accent, #256
 .ti-overview :is(th,td) { text-align:left; padding:.42rem .45rem; border-bottom:1px solid var(--line); white-space:nowrap; }
 .ti-overview tbody th { white-space:normal; min-width:8.5rem; } .ti-overview tbody tr { cursor:pointer; }
 .ti-overview td { font-family:var(--mono); }
+.ti-sensitivity { font:400 .75rem/1.4 var(--sans); color:var(--muted); white-space:normal; max-width:16rem; overflow-wrap:anywhere; margin-top:.25rem; }
+.ti-sensitivity summary { color:var(--accent); cursor:pointer; font-weight:600; }
 .ti-sort { all:unset; cursor:pointer; font-weight:600; font-size:.8rem; } .ti-sort[aria-pressed="true"] { text-decoration:underline; }
 .ti-sbar { display:inline-block; position:relative; width:3.5rem; height:.4rem; background:var(--line); border-radius:2px; vertical-align:middle; margin-left:.3rem; }
 .ti-sbar i { position:absolute; top:0; bottom:0; border-radius:2px; background:currentColor; }
@@ -671,6 +677,9 @@ button.link { background: none; border: 0; padding: 0; color: var(--accent, #256
   }
   #tlBox .tl-grid tbody :is(td:first-child,.tl-tag,.tl-hourly),.ti .ti-overview tbody th { grid-column:span 2; }
   #tlBox .tl-grid tbody td.tl-stats { grid-column:1 / -1; order:1; }
+  .ti .ti-overview tbody td.ti-raw { grid-column:1 / -1; order:1; }
+  .ti .ti-overview .ti-sensitivity { max-width:none; font-size:12px; }
+  .ti .ti-overview .ti-sensitivity summary { padding:.2rem 0; }
   .ti .ti-overview tbody td:last-child { grid-column:4; grid-row:1; }
   .ti .ti-overview .ti-sbar { display:block; margin:4px 0; }
   .ti .ti-overview .ti-fresh { opacity:1; }

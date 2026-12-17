@@ -400,6 +400,7 @@ def make_brief(index):
 
 
 def publish(root, out, rates_path, as_of, snapshot_utc=None, *, expected_assets=None):
+    from . import lineage
     from .audit import audit_output
     from .indicator_publish import completed_asset, write_indicator_files
     from .indicator_retention import remember, retained_card
@@ -437,7 +438,9 @@ def publish(root, out, rates_path, as_of, snapshot_utc=None, *, expected_assets=
         if (out / "indicators.json").is_file():
             previous_indicators = json.loads((out / "indicators.json").read_bytes())["build_id"]
         previous = json.loads((out / "index.json").read_bytes())
-        if previous["as_of"] > as_of:
+        prior = previous.get("snapshot_utc")
+        if previous["as_of"] > as_of or (previous["as_of"] == as_of and prior and
+                (not snapshot_utc or lineage.snapshot(prior)[1] > lineage.snapshot(snapshot_utc)[1])):
             raise ValueError(
                 "Cannot replace the current release with an older snapshot"
             )
@@ -445,7 +448,7 @@ def publish(root, out, rates_path, as_of, snapshot_utc=None, *, expected_assets=
         stage = Path(td) / "out"
         (stage / "assets").mkdir(parents=True)
         digest = hashlib.sha256()
-        indicator_assets, cards = [], {}
+        indicator_assets, cards, reports, pending = [], {}, {}, {}
         for row in coverage:
             if not SYMBOL.fullmatch(row["asset"]) or row["asset_class"] not in GROUPS:
                 raise ValueError("Unexpected asset ID or group")
@@ -457,6 +460,9 @@ def publish(root, out, rates_path, as_of, snapshot_utc=None, *, expected_assets=
             meta, shard, live, ended = generate_shard(root, row, internal, stats, as_of, frames)
             recovered = retained_card(private, meta, as_of, snapshot_utc)
             asset_meta, card = recovered if recovered is not None else completed_asset(meta, frames)
+            if meta["id"] in lineage.SOVEREIGN and asset_meta["daily"]:
+                reports[meta["id"]] = lineage.describe(private, asset_meta, frames, card,
+                                                        snapshot_utc or as_of, pending)
             indicator_assets.append(asset_meta)
             cards[meta["id"]] = card
             payload = encoded(shard)
@@ -479,7 +485,7 @@ def publish(root, out, rates_path, as_of, snapshot_utc=None, *, expected_assets=
         (stage / "site" / "vercel.json").write_bytes(
             encoded({"git": {"deploymentEnabled": False}})
         )
-        indicator_build = write_indicator_files(stage, index, indicator_assets, cards)
+        indicator_build = write_indicator_files(stage, index, indicator_assets, cards, reports)
         report = audit_output(stage)
         unchanged = previous and previous["build_id"] == index["build_id"] and previous_indicators == indicator_build
         if not unchanged:
@@ -493,6 +499,7 @@ def publish(root, out, rates_path, as_of, snapshot_utc=None, *, expected_assets=
                     old.rename(out)
                 raise
     report["indicator_rate_cards_saved"] = remember(private, as_of, snapshot_utc, indicator_assets, cards)
+    lineage.remember(pending)
     return report
 
 

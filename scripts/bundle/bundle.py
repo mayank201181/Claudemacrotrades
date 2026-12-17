@@ -225,7 +225,7 @@ def technicals(today):
     return out
 
 
-def vol(today):
+def vol(today, now=None):
     d = get("vol-data/brief.json")
     out = [f"### 2c VOL (Vol tab) built as of {d.get('as_of')} ({fresh(d.get('as_of'), today)}); IV rows carry their own observation date"]
     for key, title in (("iv_high", "IV high vs own history"), ("iv_low", "IV low"), ("iv_rv_high", "IV/RV high"),
@@ -286,7 +286,7 @@ def hybrid(today):
     return out
 
 
-def laggards(today):
+def laggards(today, now=None):
     d = get("drivers-data/laggards.json")
     try:
         built = dt.datetime.fromisoformat(str(d.get("built_at")).replace("Z", "+00:00")).astimezone(SGT).date()
@@ -354,12 +354,18 @@ def _ages(txt, now):
     return out
 
 
-def _h4_state(txt, now):
+def _h4_edition(txt, now):
     a4, al = _ages(txt, now)
+    if any(a is not None and a < 0 for a in (a4, al)):
+        return "H4 edition withheld", f"STALE: build after cutoff {now.astimezone(dt.timezone.utc):%Y-%m-%d %H:%M:%S} UTC"
     s4 = "4H: no build stamp (STALE)" if a4 is None else f"4H built {a4:.1f} h ago ({'CURRENT' if a4 <= 3 else 'STALE: 4H rows are old'})"
     sl = ("trend stats: no labels stamp (STALE)" if al is None else
           f"trend stats from labels built {al:.1f} h ago ({'CURRENT' if al <= 26 else 'STALE: labels snapshot is old'})")
-    return s4 + "; " + sl
+    return txt, s4 + "; " + sl
+
+
+def _h4_state(txt, now):
+    return _h4_edition(txt, now)[1]
 
 
 def h4_digest(today=None, now=None):
@@ -367,20 +373,25 @@ def h4_digest(today=None, now=None):
     own stamps at bundle time, the 4H build and the daily labels build judged apart (Codex P1, PR #550); block B rows
     also say when their own daily bar is sessions behind."""
     txt = get_text("technicals-h4-data/h4_digest.txt").rstrip()
-    state = _h4_state(txt, now or dt.datetime.now(dt.timezone.utc))
+    txt, state = _h4_edition(txt, now or dt.datetime.now(dt.timezone.utc))
     head = (f"### 2i 4-HOUR FRAME + TREND STATISTICS (Technicals 4H job; Trend statistics from the Trend labels job) "
             f"{state}. Block B lines carry each asset's own daily bar date. Descriptive context, not tested as a signal.")
     return [head, txt]
 
 
-def deskpack():
+def _deskpack_module():
     path = os.path.join(HERE, "..", "deskpack", "deskpack.py")
     spec = importlib.util.spec_from_file_location("deskpack", path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
+    return mod
+
+
+def deskpack(now=None):
+    mod = _deskpack_module()
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf):
-        mod.main()
+        mod.main() if now is None else mod.main(now)
     lines, skip = [], False
     for ln in buf.getvalue().splitlines():
         # The desk pack's own "2 VOL" section dates rows by the file's as_of only; section 2c above carries the same
@@ -397,7 +408,9 @@ def deskpack():
             skip = True
             lines.append("T2 4-HOUR FRAME + TREND STATISTICS: see section 2i of this bundle")
             continue
-        if skip and ln[:2] in ("3 ", "4 ", "A ", "R "):
+        # T2 contains "A 4-HOUR FRAME". Keep the dated matched line in 2i
+        # only, and the daily/weekly family check in the embedded section 4.
+        if skip and ln.startswith(("3 HYBRID", "4 TECHNICALS", "A ALT DATA", "S SEASONALITY", "R DESK REFERENCE")):
             skip = False
         if not skip:
             lines.append(ln)
@@ -444,10 +457,10 @@ def build(root, now):
     status = {}
     out += ["", "## 2 DASHBOARD TABS (public data branches; Gemini cannot reach them directly)"]
     for fn in (trend, technicals, vol, hybrid, laggards, ta_summary, h4_digest):
-        lines, st = run_section(fn, today)
+        lines, st = run_section(fn, today, now) if fn in (vol, laggards, h4_digest) else run_section(fn, today)
         status[fn.__name__] = st
         out += lines + [""]
-    lines, st = run_section(deskpack)
+    lines, st = run_section(deskpack, now)
     status["deskpack"] = st
     out += lines + [""]
     out += ["## 3 CLAUDE SCANS INLINE"]

@@ -10,7 +10,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import urllib.request
+from datetime import datetime, timedelta
 from pathlib import Path
 
 LABELS = "https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/trend-data/labels.json"
@@ -27,7 +29,8 @@ def h4_line(aid, r):
     trend = (f"{SIGN.get(t.get('p'))}/{SIGN.get(t.get('s'))}{t.get('s_bars', '.')}"
              f"{'!' if t.get('flipped') else ''}{'^' if t.get('turned') else ''}") if t else "."
     end = str(r.get("last_bar_end_utc") or "")[:16].replace("T", " ")
-    return (f"{aid} {_n(c.get('strength'))} {c.get('bull_raw', '.')}/{c.get('bear_raw', '.')} "
+    score = None if c.get("bull_raw") == c.get("bear_raw") == 0 else c.get("strength")
+    return (f"{aid} {_n(score)} {c.get('bull_raw', '.')}/{c.get('bear_raw', '.')} "
             f"{c.get('fresh_s1', '.')}/{c.get('fresh_s5', '.')} {trend}" + (f" {end}" if end else ""))
 
 
@@ -50,10 +53,60 @@ def stats_line(r):
             f"(P90 {s['p90']}{u}{mx}, n {s['n']})")
 
 
+def _current_end(row, cutoff):
+    """An empty stamp preserves an undated legacy row, never a comparison."""
+    year = row.get("calendar_year") or {}
+    if not row.get("current") or year.get("blocked"):
+        return None
+    if not row.get("last_bar_end_utc") and not year and not (row.get("confluence") or {}).get("without_family"):
+        return ""
+    try:
+        end = datetime.fromisoformat(row.get("last_bar_end_utc"))
+        if end.utcoffset() == timedelta(0) and (not cutoff or end <= datetime.fromisoformat(cutoff)):
+            return end.isoformat()
+    except (ValueError, TypeError):
+        return None
+
+
+def matched(rows, cutoff=None):
+    """The same contract can appear twice. Conflicting versions count zero."""
+    unique, dates = {}, {}
+    for aid, row in rows.items():
+        vote, year = row.get("confluence") or {}, row.get("calendar_year") or {}
+        end = _current_end(row, cutoff)
+        if (aid in {"USDTRY", "USDHKD"} or not end or not row.get("underlying") or not vote.get("available")
+                or type(vote.get("strength")) not in (int, float) or not math.isfinite(vote["strength"])):
+            continue
+        key = row["underlying"]
+        reading = (end, vote, year)
+        unique[key] = reading if unique.get(key, reading) == reading else None
+    for item in unique.values():
+        if item is not None:
+            dates.setdefault(item[0], []).append(item)
+    if not dates:
+        return ""
+    date = max(dates, key=lambda d: (len(dates[d]), d))
+    splits, flips = [], []
+    for _, vote, year in dates[date]:
+        if type(year.get("disagrees")) is bool:
+            splits.append(year["disagrees"])
+        net = vote["bull_raw"] - vote["bear_raw"]
+        scores = [p[0] for p in vote.get("without_family", {}).values() if p]
+        if net and scores:
+            flips.append(any(net * score < 0 for score in scores))
+
+    def count(values):
+        return f"{sum(values)}/{len(values)}" if values else "unavailable"
+
+    return (f"4H matched {date[:16].replace('T', ' ')} UTC · largest same-bar group, {len(dates[date])} distinct "
+            f"markets excluding USDHKD/TRY · calendar year vs 1,512 bars differ {count(splits)} · "
+            f"non-flat raw sign reverses excluding one family {count(flips)}")
+
+
 def render(h4, labels):
     built = str(h4.get("generated_utc", ""))[:16].replace("T", " ")
     rows = h4.get("assets") or {}
-    cur = sorted((a for a, r in rows.items() if r.get("current")),
+    cur = sorted((a for a, r in rows.items() if _current_end(r, h4.get("generated_utc")) is not None),
                  key=lambda a: -abs((rows[a].get("confluence") or {}).get("strength") or 0))
     out = [f"4H + TREND STATS built {built} UTC | descriptive context, not tested as a signal",
            "A 4-HOUR FRAME (New York 17:00 grid, completed bars; same 23 studies as daily). Columns: asset strength(-100..+100,"
@@ -61,7 +114,9 @@ def render(h4, labels):
            "TL1 on 4h bars primary/short+bars (! short flipped on the last bar, ^ momentum turned) bar end UTC. "
            "XAUUSD/XAGUSD use the same COMEX futures as GOLD_FUT/SILVER_FUT. Sorted by |strength|."]
     out += [h4_line(a, rows[a]) for a in cur]
-    stale = sorted(a for a, r in rows.items() if not r.get("current"))
+    if diagnostic := matched(rows, h4.get("generated_utc")):
+        out.append(diagnostic)
+    stale = sorted(set(rows) - set(cur))
     if stale:
         out.append("4H not current: " + ", ".join(stale))
     if h4.get("errors"):

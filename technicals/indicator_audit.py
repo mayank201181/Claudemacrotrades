@@ -4,7 +4,7 @@ from datetime import date, timedelta
 import re
 
 from hybrid.audit_output import fields, numeric, read_json, require
-from .feeds import CASH_ENERGY, assets as inventory
+from .feeds import CASH_ENERGY, YAHOO, assets as inventory
 from .indicators import CATALOG, format_reading
 from .indicator_publish import LIMIT, META_KEYS, build_token, confluence, leaders
 from .indicator_retention import date_bounds
@@ -110,6 +110,8 @@ def audit_comparisons(path, idx, cells):
 
 
 def audit_indicator_output(root, legacy, *, allow_legacy=False):
+    from . import lineage
+
     path = root / "indicators.json"
     idx = read_json(path, LIMIT)
     fields(idx, "schema build_id as_of snapshot_utc studies assets confluence leaders",
@@ -135,9 +137,11 @@ def audit_indicator_output(root, legacy, *, allow_legacy=False):
     sizes = []
     for meta, original in zip(idx["assets"], legacy["assets"]):
         asset = original["id"]
-        require(type(meta) is dict and set(meta) - {"historyWarning", "retained", "bar_note"} == {*META_KEYS, "weeklySession", *keys}
+        require(type(meta) is dict and set(meta) - {"historyWarning", "retained", "bar_note", "underlying", "lineage_id", "input_change"} == {*META_KEYS, "weeklySession", *keys}
                 and meta.get("bar_note") == original.get("bar_note"),
                 "indicator asset metadata")
+        if not allow_legacy or "underlying" in meta:
+            require(meta.get("underlying") == YAHOO.get(asset, asset), "unrecognized underlying")
         clocks[asset] = row_clock(idx["as_of"], asset, meta["daily"], original.get("expected"))
         require(legacy_clock or clock_matches(meta, clocks[asset]), "indicator clock mismatch")
         if "historyWarning" in meta:
@@ -162,7 +166,13 @@ def audit_indicator_output(root, legacy, *, allow_legacy=False):
         card = root / "indicator-assets" / f"{asset}.json"
         shard = read_json(card, LIMIT)
         sizes.append(card.stat().st_size)
-        fields(shard, {"schema", "build_id", "asset", "rows", *keys}, "schema build_id asset rows".split(), ("rows",))
+        fields(shard, {"schema", "build_id", "asset", "rows", "lineage", *keys},
+               "schema build_id asset rows".split(), ("rows","lineage"))
+        if "lineage" in shard or "lineage_id" in meta or "input_change" in meta:
+            require(asset in lineage.SOVEREIGN and meta["daily"] and "lineage_id" in meta, "lineage scope")
+            lineage.audit(shard.get("lineage"), meta, idx["snapshot_utc"] or idx["as_of"])
+        elif not allow_legacy:
+            require(asset not in lineage.SOVEREIGN or not meta["daily"], "missing sovereign lineage")
         require(legacy_clock or clock_matches(shard, clocks[asset]), "indicator shard clock mismatch")
         require(type(shard["schema"]) is int and shard["schema"] == 1 and shard["build_id"] == idx["build_id"]
                 and shard["asset"] == asset, "indicator card identity")
@@ -187,6 +197,9 @@ def audit_indicator_output(root, legacy, *, allow_legacy=False):
     coverage, current = {}, {}
     for tf in TIMEFRAMES:
         counts = {a: confluence(rows, tf) for a, rows in cells.items()}
+        if allow_legacy and all("underlying" not in a for a in idx["assets"]):
+            for row in counts.values():
+                row.pop("without_family")
         require(encoded(idx["confluence"][tf]) == encoded(counts), "invalid family tally")
         require(encoded(idx["leaders"][tf]) == encoded(leaders(idx["assets"], counts, tf)), "invalid indicator leaders")
         coverage[tf] = sum(c["available"] for c in counts.values())

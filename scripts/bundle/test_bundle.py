@@ -57,7 +57,7 @@ def test_ta_summary_inlined():
 
 def test_build():
     bundle.get = lambda path, timeout=60: DATA[path]
-    bundle.deskpack = lambda: ["### 2g DESK PACK", "stub"]
+    bundle.deskpack = lambda now: ["### 2g DESK PACK", "stub"]
     now = dt.datetime(2026, 12, 15, 6, 45, tzinfo=bundle.SGT)
     with tempfile.TemporaryDirectory() as root:
         os.makedirs(os.path.join(root, "study_leads/leads"))
@@ -94,7 +94,7 @@ def test_frozen_trend_job():
     data["trend-data/labels.json"] = dict(DATA["trend-data/labels.json"], run_date="2026-12-10", rows=[
         dict(DATA["trend-data/labels.json"]["rows"][0], last_date="2026-12-10", stale=False)])
     bundle.get = lambda path, timeout=60: data[path]
-    bundle.deskpack = lambda: ["stub"]
+    bundle.deskpack = lambda now: ["stub"]
     now = dt.datetime(2026, 12, 15, 6, 45, tzinfo=bundle.SGT)
     with tempfile.TemporaryDirectory() as root:
         text, _ = bundle.build(root, now)
@@ -123,7 +123,7 @@ def test_failure_isolated():
     def boom(path, timeout=60):
         raise OSError("down")
     bundle.get = boom
-    bundle.deskpack = lambda: ["stub"]
+    bundle.deskpack = lambda now: ["stub"]
     now = dt.datetime(2026, 12, 15, 6, 45, tzinfo=bundle.SGT)
     with tempfile.TemporaryDirectory() as root:
         text, failed = bundle.build(root, now)
@@ -149,6 +149,8 @@ def test_h4_digest_age_at_bundle_time():
         out = bundle.h4_digest(None, now)
         assert out[0].startswith("### 2i 4-HOUR") and "4H built 0.6 h ago (CURRENT)" in out[0] and "EURUSD -100" in out[1]
         assert "STALE: labels snapshot is old" in out[0]
+        early = bundle.h4_digest(None, now - dt.timedelta(minutes=35))
+        assert "STALE: build after cutoff" in early[0] and "EURUSD" not in early[1]
         out = bundle.h4_digest(None, now + dt.timedelta(hours=10))
         assert "STALE: 4H rows are old" in out[0]
     finally:

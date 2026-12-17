@@ -269,6 +269,66 @@ def seasonality(today):
     return state, [note] + [line for _, _, line in sorted(hits)[:6]]
 
 
+def technical_checks(today, now=None):
+    """Largest common-close cohort before side filters. The bundle embeds section 4 once."""
+    doc = get("technicals-data/indicators.json")
+    date = dt.date.fromisoformat(doc["as_of"])
+    stamp = dt.datetime.fromisoformat(doc["snapshot_utc"]) if doc.get("snapshot_utc") else None
+    if (not stamp or stamp.utcoffset() != dt.timedelta(0) or stamp.date() != date
+            or stamp > (now or dt.datetime.now(dt.timezone.utc)) or (stamp + dt.timedelta(hours=8)).date() > today
+            or fresh_label(str(date), today) != "FRESH"):
+        return f"Family check unavailable · STALE or invalid build {date}"
+    out, changes = [], []
+    for frame, key, flag in (("D", "daily", "status"), ("W", "weeklySession", "weeklyStatus")):
+        by_day, unique = {}, {}
+        for a in doc["assets"]:
+            if (a["id"] in {"USDHKD", "USDTRY"} or a.get("retained") or a[flag] != "fresh" or not a.get(key)
+                    or (frame == "D" and (a.get("sessions_behind") or 0) > 0)):
+                continue
+            bar = dt.date.fromisoformat(a[key])
+            v = doc["confluence"][frame][a["id"]]
+            if bar <= date and v["available"] and v.get("without_family"):
+                key_id = a["underlying"]
+                item = (bar, v)
+                unique[key_id] = item if unique.get(key_id, item) == item else None
+        for item in unique.values():
+            if item is not None:
+                by_day.setdefault(item[0], []).append(item[1])
+        if not by_day:
+            continue
+        bar = max(by_day, key=lambda day: (len(by_day[day]), day))
+        limit = today if frame == "D" else today - dt.timedelta(days=(today.weekday()-5) % 7)
+        if fresh_label(str(bar), limit) != "FRESH":
+            out.append(f"{frame} {bar} STALE")
+            continue
+        if frame == "D":
+            for a in doc["assets"]:
+                r = a.get("input_change")
+                if (not r or a.get("retained") or a["status"] != "fresh" or a["daily"] != str(bar)
+                        or a["underlying"] not in unique or unique[a["underlying"]] is None
+                        or (a.get("sessions_behind") or 0) > 0):
+                    continue
+                first, prior = dt.date.fromisoformat(r["first"]), dt.date.fromisoformat(r["prior"])
+                if first <= prior <= bar:
+                    effect = (f"{r['changed']}/{r['matched']} states changed" if r.get("matched")
+                              else "state effect unavailable")
+                    if r.get("availability"):
+                        effect += f", {r['availability']} availability changes"
+                    changes.append(f"{a['id']} {bar} first edit {first}, {effect} at prior close {prior}")
+        flips = []
+        for v in by_day[bar]:
+            net = v["bull_raw"] - v["bear_raw"]
+            scores = [row[0] for row in v["without_family"].values() if row]
+            if net and scores:
+                flips.append(any(net * score < 0 for score in scores))
+        if flips:
+            out.append(f"{frame} {bar} {sum(flips)}/{len(flips)}")
+    lines = ["Raw sign reversals excluding one family · largest same-date group, non-flat only · " + " · ".join(out)] if out else []
+    if changes:
+        lines.append("Sovereign inputs · daily revisions, first two by ID · " + " · ".join(sorted(changes)[:2]))
+    return "\n".join(lines)
+
+
 def _ages(txt, now):
     """(hours since the 4H build, hours since the labels build) from the digest's own stamps, None if absent."""
     out = []
@@ -279,22 +339,29 @@ def _ages(txt, now):
     return out
 
 
-def _h4_state(txt, now):
+def _h4_edition(txt, now):
     a4, al = _ages(txt, now)
+    if any(a is not None and a < 0 for a in (a4, al)):
+        return "H4 edition withheld", f"STALE: build after cutoff {now.astimezone(dt.timezone.utc):%Y-%m-%d %H:%M:%S} UTC"
     s4 = "4H: no build stamp (STALE)" if a4 is None else f"4H built {a4:.1f} h ago ({'CURRENT' if a4 <= 3 else 'STALE: 4H rows are old'})"
     sl = ("trend stats: no labels stamp (STALE)" if al is None else
           f"trend stats from labels built {al:.1f} h ago ({'CURRENT' if al <= 26 else 'STALE: labels snapshot is old'})")
-    return s4 + "; " + sl
+    return txt, s4 + "; " + sl
+
+
+def _h4_state(txt, now):
+    return _h4_edition(txt, now)[1]
 
 
 def h4_digest(now=None):
     """4H frame + Trend statistics digest (15 Dec 2026). Ages from its own stamps at read time (4H and labels apart)."""
     txt = get("technicals-h4-data/h4_digest.txt", as_json=False)
-    return txt, _h4_state(txt, now or dt.datetime.now(dt.timezone.utc))
+    return _h4_edition(txt, now or dt.datetime.now(dt.timezone.utc))
 
 
-def main():
-    today = sgt_today()
+def main(cutoff=None):
+    today = (cutoff.astimezone(dt.timezone.utc) + dt.timedelta(hours=8)).date() if cutoff else sgt_today()
+    cutoff = cutoff or dt.datetime.now(dt.timezone.utc)
     index, body = [], []
     sec1, sec2, sec3, sec4 = [], [], [], []
     countries(today, sec1, index)
@@ -303,6 +370,11 @@ def main():
     freshness("hybrid-data/evolving/corr_shift.json", "Correlation shifts", today, index, sec3, "Read and printed under R59 once in force.")
     freshness("technicals-data/brief.json", "Technicals", today, index, sec4,
               "Information only (owner's rule: nothing passed out of sample, Astra A49/A50). Never cite it on a card or theme.")
+    try:
+        if checks := technical_checks(today, cutoff):
+            sec4.append(checks)
+    except Exception:
+        sec4.append("Family check unavailable")
     tas = None
     try:
         tas = get("trend-data/ta_summary.txt", as_json=False)
@@ -320,7 +392,7 @@ def main():
         index.append(f"trend-data/ta_summary.txt: FAILED ({type(e).__name__})")
     h4d = None
     try:
-        h4d, h4_state = h4_digest()
+        h4d, h4_state = h4_digest(cutoff)
         index.append(f"technicals-h4-data/h4_digest.txt: {h4_state}")
     except Exception as e:
         index.append(f"technicals-h4-data/h4_digest.txt: FAILED ({type(e).__name__})")
