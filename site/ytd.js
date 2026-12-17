@@ -38,13 +38,64 @@
     return null;
   }
 
+  // Same card on each side, before and after rebasing. Re-read both valuations
+  // independently so the residual can expose drift, including rounding.
+  function reconcile(pairs, observe, day, start, prevEnd) {
+    const valid = d => typeof d === 'string' && /^\d{4}-\d\d-\d\d$/.test(d) &&
+      Number.isFinite(Date.parse(d)) && new Date(d).toISOString().slice(0,10) === d;
+    const bucket = () => ({dates:[], r:0});
+    const sleeves = new Map(), keys = new Map();
+    for (const [raw, t] of pairs) {
+      if (t.status !== 'open' && !/^closed/.test(t.status)) continue;
+      const before = observe(raw), after = observe(t), name = after.sleeve;
+      if (!sleeves.has(name)) sleeves.set(name, {name, n:0, paired:0, missing:0, stale:0, unpriced:0,
+        inception:0, opening:0, realised:bucket(), marked:bucket(), freezes:bucket(), books:bucket()});
+      const s = sleeves.get(name);
+      s.n++;
+      const key = JSON.stringify([t.model, t.pid]);
+      if (keys.has(key)) keys.get(key).duplicate = true;
+      if (!t.pid || keys.has(key)) s.duplicate = true;
+      keys.set(key,s);
+      const c = t.carry, fd = annualDay(t.filled);
+      const basis = c ? !c.missing && valid(c.d) && c.d <= prevEnd && Number.isFinite(c.r)
+        : valid(fd) && fd >= start;
+      if (!basis) s.missing++;
+      else if (c) {
+        const b = c.src === 'year-end mark' ? s.freezes : s.books;
+        b.dates.push(c.d);
+        b.r += c.r;
+      }
+      const stale = before.stale || after.stale;
+      if (stale) s.stale++;
+      const priced = Number.isFinite(before.r) && Number.isFinite(after.r) &&
+        valid(after.d) && after.d === before.d && after.d >= start && after.d <= day &&
+        (!fd || (valid(fd) && fd <= after.d));
+      if (!priced) s.unpriced++;
+      if (!basis || stale || !priced) continue;
+      s.paired++;
+      s.inception += before.r;
+      s.opening += c?.r ?? 0;
+      const b = t.status === 'open' ? s.marked : s.realised;
+      b.dates.push(after.d);
+      b.r += after.r;
+    }
+    return [...sleeves.values()].map(s => {
+      const total = s.realised.r + s.marked.r;
+      const delta = s.inception - s.opening - total;
+      // ytdView rounds each carried result to 4 decimals. Never explain away a larger error.
+      const broken = Math.abs(delta) > (s.freezes.dates.length+s.books.dates.length)*.00005 + 1e-9;
+      const complete = !s.duplicate && s.n === s.paired && !broken && !s.books.dates.length;
+      return {...s, prevEnd, broken, residual:s.paired ? delta : null, total:complete ? total : null};
+    });
+  }
+
   // `day`: the date the view is for (today, or the as-of date picked). The year is that date's year.
   // `sim` (tests only): {start: 'YYYY-MM-DD'} treats that day as 1 Jan, so a year-end can be replayed on today's book.
-  function ytdView(data, day, sim) {
+  function ytdView(data, day, sim, observe) {
     const year = Number(d10(day).slice(0, 4));
     const B = sim?.start || `${year}-01-01`;
     const prevEnd = new Date(Date.parse(B + 'T00:00:00Z') - 86400000).toISOString().slice(0, 10);
-    const trades = [], carried = [], unmarked = [];
+    const trades = [], carried = [], unmarked = [], pairs = [];
     for (const t of data.trades || []) {
       const end = annualDay(t.closed || t.last_seen);
       if (isFinal(t) && end && end < B) continue;
@@ -53,10 +104,11 @@
       // close, carries one and is rebased on it (Codex P1 on #468).
       const ye = t.meta?.[`ye${year - 1}`];
       const hasYe = !sim && validFreeze(ye, prevEnd);
-      if (!hasYe && (!fd || fd >= B || t.status === 'pending')) { trades.push(t); continue; } // a new-year trade: all of it counts
+      const keep = v => { trades.push(v); if (observe) pairs.push([t, v]); };
+      if (!hasYe && (!fd || fd >= B || t.status === 'pending')) { keep(t); continue; } // a new-year trade: all of it counts
       const c = carryOf(t, year, prevEnd);
       const itd = { result_r: t.result_r, live_r: t.live?.r ?? null, live_daily_r: t.live?.daily_r ?? null };
-      if (!c) { unmarked.push(t.pid); trades.push({ ...t, itd, carry: { missing: true } }); continue; }
+      if (!c) { unmarked.push(t.pid); keep({ ...t, itd, carry: { missing: true } }); continue; }
       const less = (x) => (num(x) == null ? x : Math.round((num(x) - c.r) * 10000) / 10000);
       const v = {
         ...t, itd, carry: c,
@@ -66,14 +118,16 @@
         marks: (t.marks || []).filter((m) => d10(m.d) >= B).map((m) => ({ ...m, r: less(m.r) })),
       };
       carried.push(v);
-      trades.push(v);
+      keep(v);
     }
     const tested = (data.tested || []).filter((x) => d10(x.d) >= B);
     const fallback = carried.filter(t => t.carry.src !== 'year-end mark').map(t => t.pid);
-    return { ...data, trades, tested, period: { kind: 'ytd', year, carried: carried.length, carriedR: carried.reduce((a, t) => a + t.carry.r, 0), fallback, unmarked } };
+    const period = { kind: 'ytd', year, carried: carried.length, carriedR: carried.reduce((a, t) => a + t.carry.r, 0), fallback, unmarked };
+    if (observe) period.bridge = reconcile(pairs, observe, d10(day), B, prevEnd);
+    return { ...data, trades, tested, period };
   }
 
-  const api = { ytdView, carryOf, annualDay };
+  const api = { ytdView, carryOf, annualDay, reconcile };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.MacroDeskYTD = api;
 })(typeof window !== 'undefined' ? window : globalThis);

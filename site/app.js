@@ -684,6 +684,8 @@
     $('#freshness').textContent = '';
     $('#tradeMeta').textContent = '';
     $('#analytics').innerHTML = '';
+    if ($('#annualBridge')) $('#annualBridge').textContent = '';
+    if ($('#periodNote')) $('#periodNote').textContent = '';
     $('#tradesBody').innerHTML = '<div class="muted">Loading…</div>';
     let full;
     try {
@@ -703,7 +705,7 @@
     $('#tradeDate').innerHTML = days.map((d, i) => `<option value="${i ? d : ''}" ${(i ? d : null) === state.asof ? 'selected' : ''}>${dayLabel(d)}${i ? '' : ' · latest'}</option>`).join('');
     const book = state.asof ? bookAsOf(full, state.asof) : full;
     // YTD (owner's ask, 14 Dec 2026): the year alone, a trade carried over from 31 Dec counting from its year-end mark.
-    const data = state.period === 'ytd' ? window.MacroDeskYTD?.ytdView?.(book, state.asof || sgtToday()) : book;
+    const data = state.period === 'ytd' ? window.MacroDeskYTD?.ytdView?.(book, state.asof || sgtToday(), null, annualValue) : book;
     if (!data) {
       syncPeriod({});
       $('#periodNote').textContent = 'YTD unavailable';
@@ -714,9 +716,56 @@
     renderAnalytics(data);
     if (state.sub === 'entered') renderEntered(data); else renderTested(data);
   }
+  function annualValue(t) {
+    const sleeve = isConvex(t) ? 'Premium' : isDurable(t) ? 'Durable' : 'Linear';
+    const live = !t.asofOpen && hasLiveR(t);
+    const d = isClosed(t) ? window.MacroDeskYTD.annualDay(t.closed || t.last_seen)
+      : live ? d10(sgtTime(t.live.as_of)) : d10(t.marks?.at(-1)?.d);
+    const mark = isClosed(t) ? t.result_r : live ? t.live.r : t.marks?.at(-1)?.r;
+    const weeklyLate = weeklyMark(t) && Date.parse(sgtToday())-Date.parse(d) > 7*86400000;
+    return {sleeve, r:markedR(mark) ? curR(t) : null, d, stale:!t.asofOpen && !!(staleTxt(t) || weeklyLate)};
+  }
+
+  function annualBridge(sleeves, day) {
+    if (!sleeves?.length) return '';
+    const when = b => {
+      if (!b.dates.length) return '';
+      const ds = [...b.dates].sort();
+      return ds[0] === ds.at(-1) ? ds[0] : ds[0] + ' to ' + ds.at(-1);
+    };
+    const line = (name, value, note='') => `<div><dt>${name}${note ? `<small>${esc(note)}</small>` : ''}</dt>
+        <dd>${value}</dd></div>`;
+    const bucket = (name, b, incomplete=false) =>
+      line(`${name} · ${b.dates.length}`, incomplete ? '—' : fmtR(b.r), when(b));
+    const cards = sleeves.map(s => {
+      const flags = [
+        s.missing && `${s.missing} missing opening basis at ${s.prevEnd}`,
+        s.stale && `${s.stale} stale`, s.unpriced && `${s.unpriced} missing or unmatched valuation`,
+        s.books.dates.length && 'provisional book basis', s.duplicate && 'duplicate or absent identifier',
+        s.broken && 'residual exceeds rounding'
+      ].filter(Boolean);
+      const amount = v => s.paired ? fmtR(v) : '—';
+      const residual = s.residual == null ? '—' : (Math.abs(s.residual) < .0000005 ? 0 : s.residual).toFixed(6) + 'R';
+      return `<article class="stat"><b>${s.name} · ${s.paired}/${s.n} paired</b>
+        <dl>${line('Inception R', amount(s.inception))}
+        ${line('Less opening R', amount(s.opening), s.prevEnd)}
+        ${bucket('Realised YTD', s.realised, !s.paired)}
+        ${bucket('Marked YTD', s.marked, !s.paired)}
+        ${line('Residual', residual)}
+        ${line('Reconciled YTD', s.total == null ? 'Withheld' : `<b>${fmtR(s.total)}</b>`)}</dl>
+        ${flags.length ? `<div class="ti-lag">${esc(flags.join(' · '))}</div>` : ''}
+        <dl>${bucket('Verified freezes', s.freezes)}${bucket('Book marks', s.books)}</dl></article>`;
+    }).join('');
+    return `<details class="annual-bridge"><summary>Inception to YTD · ${esc(day)} · ${sleeves.some(s => s.total == null) ? 'incomplete' : 'reconciled'}</summary>
+      <p class="note">One R per card, premium for convexity. Each sleeve uses the same paired cards for both periods,
+      before table filters. Residual = inception less opening, realised and marked R, before display rounding.
+      The basis counts cover all carried cards. Older marks retain their own dates.</p>
+      <div>${cards}</div></details>`;
+  }
   function syncPeriod(data) {
     document.querySelectorAll('#periodSeg button').forEach((b) => b.classList.toggle('active', b.dataset.p === state.period));
     const p = data.period;
+    if ($('#annualBridge')) $('#annualBridge').innerHTML = annualBridge(p?.bridge, data.asof || sgtToday());
     $('#periodNote').innerHTML = !p ? 'inception to date: every trade since the book began'
       : `year to date: ${p.year} only${p.carried ? ` · ${p.carried} trade${p.carried === 1 ? '' : 's'} carried in from ${p.year - 1}` : ''}`
       + (data.asof?.endsWith('-12-31') ? ' · frozen year-end marks where available. Timed fills and exits before 08:00 SGT on 1 Jan count here.' : '')
