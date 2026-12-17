@@ -2,7 +2,7 @@
 // Run: npx -y tsx --test supabase/functions/_shared/feeds.test.ts
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { feedFamily, feedSource, feedDate } from './feeds.ts';
+import { feedFamily, feedSource, feedDate, parseFeed } from './feeds.ts';
 
 test('each copy of a digest gets its own source', () => {
   assert.equal(feedSource('YouTube Digest [Fable 5.2] — 2026-11-11: Macro (40 items)'), 'fable');
@@ -38,4 +38,17 @@ test('intraday top lists are their own intraday feed family with their own sourc
   assert.equal(feedSource(ny), 'preny');
   assert.equal(feedDate(ldn), '2026-12-16');
   assert.equal(feedFamily('MACRO TOP LIST [11:00 SGT] Wed 16 Dec'), null);
+});
+
+test('deep dives are their own family, dated by the SGT send day, not the event named in the subject', () => {
+  const s = 'DEEP DIVE — BoE Thu 17 Dec: hold underpriced, long EURGBP via a call spread [Opus 5.5]';
+  assert.equal(feedFamily(s), 'deepdive');
+  assert.equal(feedSource(s), 'opus');
+  assert.equal(feedFamily('Re: DEEP DIVE — BoE'), null);
+  const f = parseFeed({ id: 'x1', subject: s, date: '2026-12-14T15:42:59Z',
+    htmlBody: '<p>Answer first</p><h2>ANSWER</h2><p><b>Lean</b> hold</p><h2>CALL LOG</h2><table><tr><td>EURGBP</td><td>OPEN</td></tr></table>' });
+  assert.equal(f?.family, 'deepdive');
+  assert.equal(f?.d, '2026-12-14'); // 23:42 SGT on the 14th
+  assert.deepEqual(f?.sections.map((x) => x.title), ['ANSWER', 'CALL LOG']);
+  assert.equal(parseFeed({ id: 'x2', subject: s, date: '2026-12-16T16:30:00Z', htmlBody: '<p>x</p>' })?.d, '2026-12-17');
 });

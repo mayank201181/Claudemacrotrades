@@ -5,7 +5,7 @@
 import { sanitize, stripTags, decodeEntities, digestDate, scrubPersonal, privacy } from './parse.ts';
 import { cleanText } from './gemini.ts';
 
-export type Family = 'youtube' | 'podcast' | 'grok' | 'substack' | 'takeaways' | 'intraday';
+export type Family = 'youtube' | 'podcast' | 'grok' | 'substack' | 'takeaways' | 'intraday' | 'deepdive';
 export interface FeedSection { title: string; html: string; }
 export interface Feed {
   family: Family; source: string; d: string; gmail_id: string; subject: string; sent_at: string;
@@ -18,6 +18,8 @@ export function feedFamily(subject: string): Family | null {
   // The intraday top lists (16 Dec 2026, his ask): Pre-London 13:00 and Pre-New York 19:00 SGT, Themes > Pre-London / Pre-NY.
   // Own family 'intraday' (migration 045) so the share RPCs, which serve only grok and takeaways, never return them.
   if (/^MACRO TOP LIST \[PRE-(LONDON|NEW YORK)/i.test(subject)) return 'intraday';
+  // The Mon/Thu deep dives (17 Dec 2026, his ask): own tab "Deep dives". Own family (migration 046), so no share RPC serves it.
+  if (/^DEEP DIVE\b/i.test(subject)) return 'deepdive';
   if (/YouTube Digest/i.test(subject)) return 'youtube';
   if (/Podcast Digest/i.test(subject)) return 'podcast';
   if (/GROK FULL CONSOLIDATED|GROK CROWDING CHECK/i.test(subject)) return 'grok';
@@ -40,6 +42,11 @@ export function feedSource(subject: string): string {
   if (/\[(Gemini|Argon)[^\]]*\]/i.test(subject)) return 'gemini'; // stored as 'claude' until 10 Nov 2026 (migration 019 relabels those rows)
   if (/ChatGPT/i.test(subject)) return 'chatgpt';
   return 'claude'; // untagged Claude copies from before the 24 Sep A/B split
+}
+
+export function sgtDay(iso: string): string | null {
+  const t = Date.parse(iso || '');
+  return Number.isFinite(t) ? new Date(t + 8 * 3600e3).toISOString().slice(0, 10) : null;
 }
 
 export function feedDate(subject: string): string | null {
@@ -93,7 +100,8 @@ function splitSections(body: string): { intro: string; parts: FeedSection[] } {
 export function parseFeed(msg: { id: string; subject: string; date: string; htmlBody?: string; html?: string }): Feed | null {
   const subject = decodeEntities(msg.subject || '');
   const family = feedFamily(subject);
-  const d = feedDate(subject);
+  // A deep dive subject names the event, not the edition ("BoE Thu 17 Dec: ..."), so its day is the send day in SGT.
+  const d = family === 'deepdive' ? sgtDay(msg.date) : feedDate(subject);
   if (!family || !d) return null;
   let body = (msg.htmlBody ?? msg.html ?? '').replace(/^[\s\S]*?<body[^>]*>/i, '').replace(/<\/body>[\s\S]*$/i, '');
   // Machine-readable STANCES block (YouTube/Podcast) is kept apart: it feeds the speaker scoreboard.
