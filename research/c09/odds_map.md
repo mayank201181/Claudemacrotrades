@@ -80,6 +80,8 @@ Growth means year over year. Hours use the difference in hours from a year earli
 
 **How independent is the base?** For Q09 the match preserves month and phase. Two of its 22 observations exhaust their comparison pools. The expected overlap is 4.03 of the original dates per matched set, including those two. Across all 20 questions, 472 of 486 observations are in pools where the number of hits can vary. [Date audit](matching.csv)
 
+US phases use the previous day's published information. For 251 onsets the source was the OECD leading indicator, 227 used IP growth and eight used the S&P. Of the 478 macro readings, 55 reverse direction and six become flat when both observations come from a single edition. The frozen match retains the original print sequence. [Vintage comparison](replication.md#which-phase-set-the-match)
+
 The actual episodes satisfy a minimum gap. The random dates can bunch together. For Q09 only 0.47% of all matched sets keep the 22 dates more than 270 days apart. For 17 questions the share is below 0.1%. This describes the comparison design. It gives no direction for the effect on the p-value. [Exact counts](spacing.csv) · [Method](replication.md#spacing-of-the-comparison-dates)
 
 ## What the state already explains
@@ -171,6 +173,8 @@ Percentile ranges use 2,000 common draws of centred block contributions. They ex
 | 2020-02-28 | bear · cutting · high | -16.36% | 15/15 | 6.1 | +5.4 | +2.7 |
 | 2022-04-29 | bear · hiking · high | -1.30% | 8/14 | 6.7 | +0.8 | +0.4 |
 | 2023-05-31 | bull · hiking · low | +5.56% | 1/15 | 7.2 | -3.7 | -1.9 |
+
+The US control for May 2023 uses a rising CLI. The March reading beat December's original print, but fell short of the revised December figure in the April edition available on the 1 May study clock. At the December 2026 cut both comparisons give a rising CLI. [Phase evidence](phase_review.csv)
 
 Expected counts sum the original matched downside probabilities on each date. The last two columns give contributions to the full sample. The pooled calculation gives each country observation equal weight. The second gives each time block the same total weight. [Date contributions for all 20 questions](transfer_dates.csv)
 

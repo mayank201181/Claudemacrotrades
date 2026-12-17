@@ -415,3 +415,26 @@ The 64 uses occur on 54 dates. Both dates matter for distinguishing a fresh onse
 ```sh
 python research/c09/slope_history.py --work "$C09_WORK" --source "$SLOPE" --check
 ```
+
+### Which phase set the match?
+
+**At the December 2026 cut both CLI readings point up.** The 1 December study date combines October's initial reading with July's original observation. Comparing October with the July value in the November edition also gives a rise. Older episodes are more sensitive. Using a single release for both months changes the direction of 55 of 478 macro phase assignments on US onsets and makes another six flat.
+
+[Date ledger](phase_review.csv) · [Reconstruction](phase_audit.py) · [OECD files](oecd_sources.csv) · [US vintage hashes](realtime_sources.csv)
+
+| US use | Total | CLI / differing | IP / differing | Equity | Missing |
+|---|---:|---:|---:|---:|---:|
+| Three original episode samples | 63 | 27 / 2 | 28 / 2 | 8 | 0 |
+| First alarms, including censored | 137 | 44 / 9 | 50 / 11 | 38 | 5 |
+| Mapped onsets | 486 | 251 / 34 | 227 / 27 | 8 | 0 |
+
+* **C08 clock.** Take the preceding calendar day. Check eligible CLI, IP and manufacturing PMI in order, preferring the latest reference in a common publication. A nonzero change from exactly three months earlier qualifies for 75 calendar days. A tie or an unavailable comparison permits fallback. The US equity fallback uses 126 closes of change within 220 days, with ten days of freshness. Policy was never needed in the reconstructed US period. Match the phase source and direction as well as the calendar month.
+* **Reconstruction.** After warming up the equity history entirely within discovery, all 20,623 daily phases from 1 July 1970 through the cut agree with the pinned C08 archive. This covers every mapped US onset. The first six 1970 month-ends, seven earlier primary events and 40 earlier alarm dates use the pinned labels directly. The reconstructed US phase uses IP on 30 September 2016 when CLI was stale and on 29 October 2021 when the CLI comparison was flat. The date ledger records each use once per date, including overlaps. A blank label is unavailable.
+* **Vintage comparison.** C08 compares each CLI reading to a separate first print. For the check use the same OECD edition for both months, retaining the original month-end-plus-one-day publication clock. For IP, C08 chains 12 initial monthly growth estimates. Compare that direction with the change in annual growth calculated from four observations in the corresponding ALFRED release. Both months and their year-earlier denominators must be present. Comparisons use no issue later than the preceding day. This audit changes neither the assigned phase nor the outcome. It measures how often standard ways of reading a publication disagree. It does not establish that a single edition is preferable.
+* **Where this matters.** The differences among the 63 primary episodes occur on 31 March 1999 and 31 August 2025 for L1, 10 November 1977 for L2 and 22 November 2024 for L3. In Q09 the affected dates are 30 April 1979 and **31 May 2023**, the latter the only miss since 2018. March's CLI was above the original December reading but below the revised December reading in the April 2023 edition available on the 1 May clock. The earlier two post-2018 cases agree on direction. A different phase could change both the control pool and its weights. No alternative control rate was fitted.
+
+The standalone check requires the C08 ledger, the staged US and OECD monthly series, the SPX observations in `cash.csv` and the underlying `oecd/raw` and `usmacro/vintages` captures in `$C09_WORK`. It verifies each input hash before reading the corresponding values.
+
+```sh
+python research/c09/phase_audit.py --work "$C09_WORK" --check
+```

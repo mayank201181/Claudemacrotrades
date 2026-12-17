@@ -336,6 +336,10 @@ def transfer_overlap(data):
         "uptrend relative to the 200-session average can coexist, as they did in that miss.",
         table(["Decision", "SPX · Fed · VIX", "SPX 21 sessions", "Held markets down", "Expected down",
                "Pooled pp", "Equal block pp"], panel),
+        "The US control for May 2023 uses a rising CLI. The March reading beat December's original "
+        "print, but fell short of the revised December figure in the April edition available on the "
+        "1 May study clock. At the December 2026 cut both comparisons give a rising CLI. "
+        "[Phase evidence](phase_review.csv)",
         "Expected counts sum the original matched downside probabilities on each date. The last two "
         "columns give contributions to the full sample. The pooled calculation gives each country "
         "observation equal weight. The second gives each time block the same total weight. "
@@ -419,6 +423,10 @@ def full(data):
         "observations exhaust their comparison pools. The expected overlap is 4.03 of the original dates "
         "per matched set, including those two. Across all 20 questions, 472 of 486 observations are in "
         "pools where the number of hits can vary. [Date audit](matching.csv)",
+        "US phases use the previous day's published information. For 251 onsets the source was the "
+        "OECD leading indicator, 227 used IP growth and eight used the S&P. Of the 478 macro readings, "
+        "55 reverse direction and six become flat when both observations come from a single edition. "
+        "The frozen match retains the original print sequence. [Vintage comparison](replication.md#which-phase-set-the-match)",
         "The actual episodes satisfy a minimum gap. The random dates can bunch together. For Q09 only "
         "0.47% of all matched sets keep the 22 dates more than 270 days apart. For 17 questions the "
         "share is below 0.1%. This describes the comparison design. It gives no direction for the effect "

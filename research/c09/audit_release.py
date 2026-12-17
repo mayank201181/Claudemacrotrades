@@ -1315,6 +1315,63 @@ def slope_replay():
     print("Daily curve support across 64 historical uses reconciled. Both dates are documented for 19.")
 
 
+def phase_replay():
+    """Reconcile each dated use of the control label against the source chronology."""
+    history = keyed("phase_review", "date")
+    states = keyed("state_review", "date")
+    need = defaultdict(lambda: defaultdict(list))
+    for name, kind, key, clock, phase, sample in (
+        ("episodes", "primary", "lead", "event", "phase", "all"),
+        ("alarm_dates", "first_alarm", "lead", "first_release", "prior_phase", None),
+        ("odds_episodes", "onsets", "id", "decision", "phase", "discovery"),
+    ):
+        for r in rows(name):
+            if sample and r["sample"] != sample:
+                continue
+            d = r[clock]
+            assert history[d]["phase"] == r[phase]
+            need[d][kind].append(r[key])
+    assert len(history) == 871 and history.keys() == set(states) | set(need)
+    checks = defaultdict(Counter)
+    flipped = defaultdict(list)
+    for stamp, r in history.items():
+        assert (date.fromisoformat(stamp)-date.fromisoformat(r["asof"])).days == 1
+        assert (r["decision"] == "1") == (stamp in states)
+        assert (r["partial"] == "1") == (stamp == str(CUT))
+        if stamp in states:
+            assert r["onsets"] == states[stamp]["onsets"]
+        which = r["phase"][:-1]
+        assert (r["reconstructed"] == "1") == (r["asof"] >= "1970-07-01")
+        if r["reconstructed"] == "1":
+            assert r["prior_reference"] < r["reference"] <= r["available"] <= r["asof"]
+            assert r["prior_reference"] <= r["prior_available"] <= r["available"]
+            assert (date.fromisoformat(r["asof"])-date.fromisoformat(r["available"])).days == int(r["age_days"])
+            assert 0 <= int(r["age_days"]) <= (10 if which == "EQ" else 75)
+        if which in ("CLI", "IP"):
+            x, y = [date.fromisoformat(r[k]) for k in ("reference", "prior_reference")]
+            assert 12*(x.year-y.year)+x.month-y.month == 3
+            assert r["same_issue_available"] <= r["asof"] and r["same_issue_direction"] in ("-1", "0", "1")
+            assert (r["same_issue_agrees"] == "1") == (r["same_issue_direction"] == ("1" if r["phase"][-1] == "+" else "-1"))
+        else:
+            assert which in ("", "EQ") and not r["same_issue_direction"]
+        for role in ("primary", "first_alarm", "onsets"):
+            names = need[stamp][role]
+            assert r[role] == "|".join(sorted(names))
+            for name in names:
+                checks[role][which] += 1
+                if r["same_issue_agrees"] == "0":
+                    checks[role][which+"_different"] += 1
+                    checks[role]["ties"] += r["same_issue_direction"] == "0"
+                    flipped[role, name].append(stamp)
+    assert checks["onsets"] == dict(CLI=251, IP=227, EQ=8, CLI_different=34, IP_different=27, ties=6)
+    assert checks["primary"]["CLI_different"] == checks["primary"]["IP_different"] == 2
+    assert checks["first_alarm"]["CLI_different"] == 9 and checks["first_alarm"]["IP_different"] == 11
+    assert flipped["onsets", "Q09"] == ["1979-04-30", "2023-05-31"]
+    assert history[str(CUT)]["phase"] == "CLI+" and history[str(CUT)]["same_issue_direction"] == "1"
+    assert all(r["prior_day_phase"] == "CLI+" for r in rows("odds_now"))
+    print("All published US phase uses reconcile. 61 of 478 macro labels are sensitive to the print convention.")
+
+
 def archive(full):
     check = read("archive_audit")
     blocks = check["bootstrap_replay"]
@@ -1393,6 +1450,7 @@ def main():
     fed_replay()
     market_replay()
     slope_replay()
+    phase_replay()
     archive(args.full)
     strict_count()
     score_range()
