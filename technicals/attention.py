@@ -11,7 +11,7 @@ from datetime import date
 import numpy as np
 import pandas as pd
 
-from attention.score import report, score, write_report
+from attention.score import expires_at, report, score, write_report
 from hybrid.audit_output import bounded_list, fields, numeric, require
 from scripts import freshness
 from scripts.trendlabels.ta_metrics import ALIASES, rank
@@ -54,37 +54,23 @@ def _h4_expiry(asset, end, meta=None):
     trade = pd.Timestamp(meta["last_trade_utc"])
     market = "equities" if asset in data.EXCHANGES else "commodities" if venue == "CMES" else "fx"
     # Recheck the underlying quote, even if the file was built just now.
-    lo, hi = int(end.timestamp()), int(expires.timestamp())
-    while hi - lo > 1:
-        mid = (lo + hi) // 2
-        if is_current(market, pd.Timestamp(mid, unit="s", tz="UTC"), trade, end, asset):
-            lo = mid
-        else:
-            hi = mid
-    return pd.Timestamp(hi, unit="s", tz="UTC")
+    return expires_at(end, expires, lambda t: is_current(market, t, trade, end, asset))
 
 
 def _expiry(asset, tf, stamp):
     """Find the next change of the native publication clock, including holidays and DST."""
     now = pd.Timestamp(stamp).floor("min")
 
-    def expected(offset):
-        day, fri = data.clock(asset, now + pd.Timedelta(minutes=offset))
+    def expected(t):
+        day, fri = data.clock(asset, t)
         if tf == "D":
             return due(asset, str(day.date()), None)
         if asset[:3] in freshness.ISO and asset[3:] in freshness.ISO:
             return freshness.technical_fx_week(fri.date())
         return fri.date()
 
-    baseline = expected(0)
-    lo, hi = 0, 32 * 24 * 60
-    while hi - lo > 1:
-        mid = (lo + hi) // 2
-        if expected(mid) == baseline:
-            lo = mid
-        else:
-            hi = mid
-    return (now + pd.Timedelta(minutes=hi)).isoformat()
+    baseline = expected(now)
+    return expires_at(now, now + pd.Timedelta(days=32), lambda t: expected(t) == baseline).isoformat()
 
 
 def _event_label(event):

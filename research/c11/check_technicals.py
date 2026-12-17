@@ -1,12 +1,12 @@
 """Public cold spot check, outside the checkout. Native archives may later be revised.
 
-python -m research.c11.check_technicals WORK --acquire --bonds --expand --out DAILY
+python -m research.c11.check_technicals WORK --acquire --out DAILY
 python -m technicals.h4 --out HOURLY --attention
 python -m research.c11.check_technicals WORK --h4 HOURLY
 
-Use an empty WORK. --expand adds the remaining native markets. To include
-the large public DTCC archive, run python -m technicals.sdr_feed --root WORK before
-acquisition. Absent archives stay unavailable. No sealed history or paid feeds.
+Use an empty WORK. For the large public DTCC archive, run
+python -m technicals.sdr_feed --root WORK before acquisition. Absent archives
+stay unavailable. Omit --acquire to replay WORK. No sealed history or paid feeds.
 """
 import argparse
 import csv
@@ -27,6 +27,17 @@ def acquire(root):
     (root / "cutoff.txt").write_text(now.isoformat())
     rows = data.run(root, now, "refresh", symbols=sorted(assets))
     fx_tail.complete(rows, root, now)
+    # Source-labelled official closes where native benchmark history is unavailable.
+    rows += [data.get(s, root, now, "replay")[0] for s in sorted(sovereign_tail.FALLBACK - set(assets))]
+    sovereign_tail.complete(rows, root, now)
+    sovereign_tail.verify_par_spreads(rows, root)
+    left = feeds.assets().keys() - {r["asset"] for r in rows}
+    public = sorted(left - sdr_feed.ASSETS.keys())
+    if public:
+        extra = data.run(root, now, "refresh", symbols=public)
+        fx_tail.complete(extra, root, now)
+        rows += extra
+    rows += [data.get(s, root, now, "replay")[0] for s in sorted(left & sdr_feed.ASSETS.keys())]
     data.atomic_csv(pd.DataFrame(rows), root / "coverage.csv")
     print(pd.DataFrame(rows).groupby(["asset_class", "status"]).size().to_string())
 
@@ -96,8 +107,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
     parser.add_argument("--acquire", action="store_true")
-    parser.add_argument("--bonds", action="store_true")
-    parser.add_argument("--expand", action="store_true")
     parser.add_argument("--out", type=Path)
     parser.add_argument("--h4", type=Path)
     args = parser.parse_args()
@@ -106,27 +115,8 @@ if __name__ == "__main__":
         parser.error("Use storage outside the checkout")
     if args.acquire:
         acquire(args.root)
-    if args.bonds or args.expand or args.out:
+    if args.out:
         cut = pd.Timestamp((args.root / "cutoff.txt").read_text())
-        if args.bonds or args.expand:
-            with (args.root / "coverage.csv").open() as stream:
-                rows = list(csv.DictReader(stream))
-        if args.bonds:
-            rows += [data.get(s, args.root, cut, "replay")[0] for s in sorted(
-                sovereign_tail.FALLBACK - {r["asset"] for r in rows})]
-            sovereign_tail.complete(rows, args.root, cut)
-            sovereign_tail.verify_par_spreads(rows, args.root)
-        if args.expand:
-            left = feeds.assets().keys() - {r["asset"] for r in rows}
-            public = sorted(left - sdr_feed.ASSETS.keys())
-            if public:
-                extra = data.run(args.root, cut, "refresh", symbols=public)
-                fx_tail.complete(extra, args.root, cut)
-                rows += extra
-            rows += [data.get(s, args.root, cut, "replay")[0] for s in sorted(left & sdr_feed.ASSETS.keys())]
-            data.atomic_csv(pd.DataFrame(rows), args.root / "coverage.csv")
-            print(pd.DataFrame(rows).groupby(["asset_class", "status"]).size().to_string())
-        if args.out:
-            daily(args.root, cut, args.out)
+        daily(args.root, cut, args.out)
     if args.h4:
         verify_h4(args.h4)

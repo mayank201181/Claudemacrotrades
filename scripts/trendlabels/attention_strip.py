@@ -12,7 +12,7 @@ import math
 import numpy as np
 import pandas as pd
 
-from attention.score import percentile, report, score
+from attention.score import expires_at, percentile, report, score
 from scripts.freshness import is_session, lag, prior_close
 from . import ratio_rows, ta_metrics, ta_summary, trendlabels as tl
 
@@ -78,17 +78,10 @@ def _expected(asset, stamp):
 
 
 def _expiry(asset, cutoff):
-    """First minute the expected session advances, including venue holidays and DST."""
+    """First second the expected session advances, including venue holidays and DST."""
     stamp = cutoff.replace(second=0, microsecond=0)
     due = _expected(asset, stamp)
-    lo, hi = 0, 32 * 24 * 60
-    while hi - lo > 1:
-        mid = (lo + hi) // 2
-        if _expected(asset, stamp + timedelta(minutes=mid)) > due:
-            hi = mid
-        else:
-            lo = mid
-    return (stamp + timedelta(minutes=hi)).isoformat()
+    return expires_at(stamp, stamp + timedelta(days=32), lambda t: _expected(asset, t) == due).isoformat()
 
 
 def _scan(row, bars, cutoff):
