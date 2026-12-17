@@ -86,7 +86,10 @@
     const thead = node('thead'); thead.append(hr); table.append(thead);
     const tbody = node('tbody');
     rows.forEach(({r, rank}, i) => {
-      const tr = node('tr', r.stale ? 'muted' : '');
+      // Published rows were current at build time; an intraday (4H) or daily row can expire before the next edition.
+      const expiry = Date.parse(r.x?.stale_after || '');
+      const stale = r.stale || (Number.isFinite(expiry) && expiry <= Date.now());
+      const tr = node('tr', stale ? 'muted' : '');
       if (!ui.all && i >= SHOWN) tr.hidden = true;
       if (rank === SHOWN && !ui.tab) tr.style.borderBottom = '2px solid var(--line)';
       const frame = r.x?.frame && r.tab === 'technicals' ? ` ${r.x.frame}` : '';
@@ -97,7 +100,7 @@
         node('td', '', r.label), node('td', 'num', fin(r.score) ? r.score.toFixed(1) : '—'),
         node('td', 'num', fin(r.pctl) ? r.pctl.toFixed(0) : '—'), node('td', 'num', sd(r.chg_1w_sd)),
         node('td', 'num', sd(r.chg_1m_sd)), node('td', 'small', r.reason),
-        node('td', 'small', r.obs_date + time + (r.stale ? ' (stale)' : '')),
+        node('td', 'small', r.obs_date + time + (stale ? ' (expired, check the tab)' : '')),
         node('td', 'small', (r.also_flagged_by || []).map(k => NAMES[k] || k).join(', ')));
       tr.children[3].style.fontWeight = '600';
       if (/^\?view=/.test(r.link || '')) {
