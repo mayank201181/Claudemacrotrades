@@ -12,6 +12,16 @@ Earlier: 2026-12-07 (RESEARCH RADAR SCREEN: daily 20:07 SGT task trig_01B654g11A
 
 ## Part 0 — entries since 10 Nov 2026 (newest first)
 
+**17 Dec 2026, 12:47 SGT — one direction across the daily book and the durable sleeve (R96).** He asked whether a new
+Fable card conflicted with a durable sleeve card on the same underlying. It did. R14 already forbade both sides inside one
+book, but R24 item 3 said R14 applied "inside each book, not across them" and R27 made a sleeve conflict "information
+only". His words: no trader holds both sides; a trader closes first, though an event-driven tactical may run a few days
+as a hedge of the durable, after which it goes or the durable closes. The card did not qualify as a hedge, so it was
+vetoed by a reply on the digest thread and its dashboard row set vetoed. R96 (both books, in force the same day) makes
+every new and pending card check the sleeve: refuse, veto, or a declared "HEDGE of Mnn" around one event within five
+business days with a fixed exit and a NET line; the Gemini rules doc got the same paragraph. Thread "Stop tactical cards
+opposing durable trades".
+
 **17 Dec 2026, 01:15 SGT — angle sweep and blind-spot check (R94).** He asked whether more tweets and Grok schedules
 would cover more macro angles (memory prices, AI earnings forecasts, rate sensitivity by economy and curves, KBWB, the
 Fed on AI inflation vs AI deflation). The coordinator's lean, which he accepted: the gap is assignment, not volume, so one
