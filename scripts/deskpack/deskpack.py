@@ -335,18 +335,24 @@ def _ages(txt, now):
     return out
 
 
-def _h4_state(txt, now):
+def _h4_edition(txt, now):
     a4, al = _ages(txt, now)
+    if any(a is not None and a < 0 for a in (a4, al)):
+        return "H4 edition withheld", f"STALE: build after cutoff {now.astimezone(dt.timezone.utc):%Y-%m-%d %H:%M:%S} UTC"
     s4 = "4H: no build stamp (STALE)" if a4 is None else f"4H built {a4:.1f} h ago ({'CURRENT' if a4 <= 3 else 'STALE: 4H rows are old'})"
     sl = ("trend stats: no labels stamp (STALE)" if al is None else
           f"trend stats from labels built {al:.1f} h ago ({'CURRENT' if al <= 26 else 'STALE: labels snapshot is old'})")
-    return s4 + "; " + sl
+    return txt, s4 + "; " + sl
+
+
+def _h4_state(txt, now):
+    return _h4_edition(txt, now)[1]
 
 
 def h4_digest(now=None):
     """4H frame + Trend statistics digest (15 Dec 2026). Ages from its own stamps at read time (4H and labels apart)."""
     txt = get("technicals-h4-data/h4_digest.txt", as_json=False)
-    return txt, _h4_state(txt, now or dt.datetime.now(dt.timezone.utc))
+    return _h4_edition(txt, now or dt.datetime.now(dt.timezone.utc))
 
 
 def main(cutoff=None):
@@ -377,7 +383,7 @@ def main(cutoff=None):
         index.append(f"trend-data/ta_summary.txt: FAILED ({type(e).__name__})")
     h4d = None
     try:
-        h4d, h4_state = h4_digest()
+        h4d, h4_state = h4_digest(cutoff)
         index.append(f"technicals-h4-data/h4_digest.txt: {h4_state}")
     except Exception as e:
         index.append(f"technicals-h4-data/h4_digest.txt: FAILED ({type(e).__name__})")
