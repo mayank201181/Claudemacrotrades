@@ -297,8 +297,12 @@
       const earlier = `${p.previous} prior ${p.prior} (${p.prior_status}, ${p.prior_date})`;
       const revision = Number.isFinite(p.revised)
         ? evidence(p.revision_link, `${p.revision_status} ${p.revised} on ${p.revision_date}`, esc) : 'revised prior —';
-      const poll = Number.isFinite(p.forecast) && p.cutoff && p.forecast_source && p.forecast_link
-        ? ' · ' + evidence(p.forecast_link, `${p.forecast_source} ${p.forecast} ${p.unit} · cutoff ${p.cutoff.replace('T', ' ')} local`, esc) : '';
+      const q = p.comparison || p;
+      const deltaUnit = String(q.unit).startsWith('%') ? 'pp' : q.unit;
+      const poll = Number.isFinite(q.forecast) && Number.isFinite(q.value) && q.unit && q.cutoff && q.forecast_source && q.forecast_link
+        ? '<br>' + (p.comparison ? esc(`Same release · ${q.value} ${q.unit} vs `) : '')
+          + evidence(q.forecast_link, `${q.forecast_source} ${q.forecast} ${q.unit} · cutoff ${q.cutoff.replace('T', ' ')}${q.cutoff.includes('T') ? ' local' : ' (date only)'}`, esc)
+          + ' · ' + esc(`actual less forecast ${signed(q.value - q.forecast)} ${deltaUnit}`) : '';
       lines.push(evidence(p.link, label, esc) + ' · ' + evidence(p.time_source, time, esc) +
         '<br>' + evidence(p.prior_link, earlier, esc) + ' → ' + revision + poll + (p.note ? ' · ' + esc(p.note) : ''));
     }

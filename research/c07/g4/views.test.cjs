@@ -69,5 +69,12 @@ test('Dated notices make the reported prior, revised prior and public forecast d
   const withPoll = await view(t, {i: 'wages', b: 'labour', notice: {...notice, forecast_source: 'Poll',
     forecast: 0, cutoff: '2025-10-07T22:00', forecast_link: 'https://test.invalid/poll'}});
   assert.match(withPoll.textContent, /Poll 0 % y\/y · cutoff 2025-10-07 22:00 local/);
+  assert.match(withPoll.textContent, /actual less forecast \+2.10 pp/);
   assert.equal(withPoll.querySelector('a').href, 'https://test.invalid/poll');
+  const comparison = {forecast_source:'Calendar', value:-1, forecast:1, unit:'% m/m SA',
+    cutoff:'2025-10-07', forecast_link:'https://test.invalid/other'};
+  const distinct = await view(t, {i:'wages', b:'labour', notice:{...notice, value:123, unit:'CAD mn SA', comparison}});
+  assert.match(distinct.textContent, /123 CAD mn SA.*Same release · -1 % m\/m SA vs Calendar 1 % m\/m SA/);
+  assert.match(distinct.textContent, /2025-10-07 \(date only\) · actual less forecast -2.00 pp/);
+  assert.doesNotMatch(distinct.textContent, /Calendar 1 CAD|122.00/);
 });

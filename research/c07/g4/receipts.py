@@ -42,7 +42,9 @@ for r in notices:
     if time:
         files[time] = r['time_source']
     if r['forecast_link']:
-        files['idPoll'] = r['forecast_link']
+        keys = {'Japan':'jpPoll', 'New Zealand':'nzPreview', 'United Kingdom':'ukPreview',
+                'South Africa':'zaPoll', 'Canada':'caPreview', 'Indonesia':'idPoll'}
+        files[keys[r['key'].split('/')[0]]] = r['forecast_link']
 files['MXschedule'] = 'http://sil.gobernacion.gob.mx/Archivos/Documentos/2026/07/asun_5109538_20260715_1784125495.pdf'
 
 parser = argparse.ArgumentParser(description=__doc__)

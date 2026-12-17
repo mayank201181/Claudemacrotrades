@@ -99,8 +99,14 @@ matched = []
 for r in events:
     n = r['notice']
     assert n['previous'] < n['period'] < n['released'] <= snap['as_of'] and n['sgt']
-    if n.get('forecast') is not None:
-        assert n['cutoff'] < n['released']+'T'+n['clock'] and n['forecast_link'].startswith('https://')
+    q = n.get('comparison', n)
+    if q.get('forecast') is not None:
+        assert q['cutoff'] < n['released']+'T'+n['clock'] and q['forecast_link'].startswith('https://')
+        assert 'T' in q['cutoff'] or q['cutoff'] < n['released']
+        if q is not n:
+            assert 'forecast' not in n and n['unit'] != q['unit']
+        print('G4-23', r['c'], q['forecast_source'], q['cutoff'], 'gap', round(q['value']-q['forecast'], 4),
+              'pp' if q['unit'].startswith('%') else q['unit'])
     if not n['note'] or r['c'] == 'Mexico':
         if r['d'] == n['period']:
             match = n['value']

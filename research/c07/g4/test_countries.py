@@ -253,6 +253,25 @@ def test_forecast_must_predate_actual_and_revised_prior_must_already_be_public()
     assert not notices.published(dict(event, revision_date='2025-03-06'), now)
     for p in [dict(event, cutoff='2025-03-05T09:00'), dict(event, forecast_source=''), dict(event, cutoff='')]:
         assert 'forecast' not in notices.published(p, now)
+    assert notices.published(dict(event, cutoff='2025-03-04'), now)['forecast'] == 0
+    for stamp in ('2025-03-05', '2025-03-06', '2025-02-29', '2025-03-05T08:59Z'):
+        assert 'forecast' not in notices.published(dict(event, cutoff=stamp), now)
+
+
+@pytest.mark.parametrize('key', ['Canada/building_permits', 'South Africa/current_account'])
+def test_notice_keeps_a_ratio_forecast_off_the_currency_level(key):
+    import notices
+    event = notices.PUBLICATIONS[key]
+    now = datetime.fromisoformat(event['released']+'T23:59:00+00:00')
+    n = notices.published(event, now)
+    q = n['comparison']
+    assert 'forecast' not in n and 'forecast_link' not in n and q['unit'].startswith('%')
+    assert q['value'] == float(event['other_actual']) and q['forecast'] == float(event['other_forecast'])
+    assert q['unit'] != n['unit'] and q['cutoff'] < n['released']+'T'+n['clock']
+    for patch in [dict(other_actual='nan'), dict(other_unit='USD'), dict(forecast='1'),
+                  dict(cutoff=n['released']), dict(other_forecast=''), dict(forecast_link='')]:
+        out = notices.published(dict(event, **patch), now)
+        assert 'forecast' not in out and 'comparison' not in out and out['value'] == n['value']
 
 
 def test_bounded_notice_lines_pass_through_bundle_without_network(monkeypatch):

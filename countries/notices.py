@@ -75,15 +75,32 @@ def published(p, now):
         result['revised'] = None
     if not all(valid(result[k]) for k in ('value', 'prior')):
         return None
-    # Poll publication is the evidence cutoff. No calendar imputation or retrospective consensus.
+    # Only use forecasts available before the release. A date without a clock
+    # must be a completed earlier day. A date alone never certifies a same-day call.
     cutoff = p.get('cutoff')
     try:
-        precedes = 'T' in cutoff and datetime.fromisoformat(cutoff) < datetime.fromisoformat(p['released']+'T'+p['clock'])
+        if 'T' in cutoff:
+            receipt = datetime.fromisoformat(cutoff)
+            precedes = len(cutoff) in (16, 19) and receipt < datetime.fromisoformat(p['released']+'T'+p['clock'])
+        else:
+            precedes = len(cutoff) == 10 and date.fromisoformat(cutoff) < date.fromisoformat(p['released'])
     except (TypeError, ValueError):
         precedes = False
-    if not (valid(result['forecast']) and p.get('forecast_source') and p.get('forecast_link', '').startswith('https://')
-            and p['clock'] and precedes):
-        for k in ('forecast', 'forecast_source', 'forecast_link', 'cutoff'):
+    fields = ('forecast_source', 'forecast_link', 'cutoff')
+    verified = precedes and p['clock'] and p.get('forecast_source') and p.get('forecast_link', '').startswith('https://')
+    # Polls sometimes name another quantity from the same release. Never
+    # convert the survey into an estimated dollar amount using revised data.
+    actual, unit, expected = (result.pop('other_'+k, '') for k in ('actual', 'unit', 'forecast'))
+    if verified and unit and not p.get('forecast'):
+        basis = {'Canada/building_permits': '% m/m SA', 'South Africa/current_account': '% GDP'}
+        try:
+            actual, expected = float(actual), float(expected)
+            if unit == basis.get(p.get('key')) and valid(actual) and valid(expected):
+                result['comparison'] = dict(value=actual, unit=unit, forecast=expected, **{k:p[k] for k in fields})
+        except (TypeError, ValueError):
+            pass
+    if not (verified and valid(result['forecast'])) or unit:
+        for k in ('forecast', *fields):
             result.pop(k, None)
     return result
 

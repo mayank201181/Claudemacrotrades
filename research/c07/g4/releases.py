@@ -1,11 +1,12 @@
 """Reproduce seven linked, definition-specific public notices. See README for inputs."""
 from calendar import monthrange
 import csv
-from datetime import date, datetime
+from datetime import date, datetime, timezone
 from pathlib import Path
 import re
 import sys
 import unicodedata
+from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[3]
 with (ROOT / 'countries/calendar.csv').open() as file:
@@ -39,19 +40,31 @@ def english_period(label):
     return end(t.year, t.month)
 
 
+def posted(name, country):
+    # Search receipt includes the ISO timestamp. The article identifies the event.
+    stamp = datetime.fromisoformat(match(r'Published: (\S+Z) ', DOC[name])[1])
+    return stamp.astimezone(ZoneInfo(TZ[country])).replace(tzinfo=None).isoformat(timespec='seconds')
+
+
 def add(key, issuer, measure, unit, current, old, *, revised=None, status='release', prior_status='release',
-        revision=None, revision_status='revised', kind='released', time_link=None, note='', forecast=None):
+        revision=None, revision_status='revised', kind='released', time_link=None, note='', forecast=None, also=None):
     src, period, day, clock, value = current
     before, previous, prior_day, _, prior = old
     last, rev_day = revision if revision else (src, day)
     assert previous < period < day and previous < prior_day <= rev_day <= day
     source, site, cutoff, estimate = forecast or ('', '', '', None)
+    if forecast:
+        assert cutoff < day.isoformat()+'T'+clock and source in LINK
+    # Keep alternative units in separate columns. A growth forecast is not a dollar forecast.
+    basis, actual = also or ('', None)
     OUT.append(dict(key=key, issuer=issuer, measure=measure, unit=unit, period=period, released=day, clock=clock,
                     tz=TZ[key.split('/')[0]], kind=kind, value=value, status=status, previous=previous, prior=prior,
                     prior_date=prior_day, prior_status=prior_status, revised=revised, revision_status=revision_status,
                     revision_date=rev_day if revised is not None else '', link=LINK[src], prior_link=LINK[before],
                     revision_link=LINK[last] if revised is not None else '', time_source=LINK[time_link or src],
-                    note=note, forecast=estimate, forecast_source=site, cutoff=cutoff, forecast_link=LINK.get(source, '')))
+                    note=note, forecast=estimate if not also else None, forecast_source=site, cutoff=cutoff,
+                    forecast_link=LINK.get(source, ''), other_actual=actual, other_unit=basis,
+                    other_forecast=estimate if also else None))
 
 
 def wage(name):
@@ -65,9 +78,15 @@ def wage(name):
 
 first, final, latest = map(wage, ['jpp', 'jpTiming', 'jp'])
 assert first[1] == final[1] and first[2] < final[2] and '速報、確報共、原則8時30分' in DOC['jpTiming']
+preview, = load('jpPoll')
+assert latest[2].strftime('%A, %-d %B %Y') in preview
+focus = re.escape(latest[1].strftime('JN Labor Cash Earnings YoY (%b)'))
+expected, prev = match(focus+r': consensus ([\d.]+)%, previous ([\d.]+)%', preview).groups()
+assert float(prev) == first[-1] and 'nominal pay to rise '+expected+'% y/y after a revised '+str(final[-1])+'%' in preview
 add('Japan/wages', 'MHLW', 'nominal cash earnings, all workers, 5+', '% y/y', latest, first,
     status='preliminary', prior_status='preliminary', revision_status='final', revised=final[-1],
-    revision=(final[0], final[2]), kind='usual', time_link=final[0])
+    revision=(final[0], final[2]), kind='usual', time_link=final[0],
+    forecast=('jpPoll', 'GGMA consensus', posted('jpPoll', 'Japan'), float(expected)))
 
 
 def sa(name, quarter, pattern):
@@ -81,8 +100,17 @@ def sa(name, quarter, pattern):
 
 latest = sa('za', 3, r'narrowed markedly to R([\d.]+) billion in the third quarter')
 old = sa('zas', 2, r'to a deficit of R([\d.]+) billion in the second quarter')
+preview, = load('zaPoll')
+assert 'third-quarter current account' in preview
+stamp = posted('zaPoll', 'South Africa')
+wire = match(r'(\w+ \d+, \d{4}, \d+:\d+ [AP]M) UTC', preview)[1]
+local = datetime.strptime(wire, '%b %d, %Y, %I:%M %p').replace(tzinfo=timezone.utc).astimezone(ZoneInfo(TZ['South Africa']))
+assert local.date() == latest[2] and local.strftime('%Y-%m-%dT%H:%M') == stamp[:16]
+expected = -float(match(r'polled by Reuters forecast a current account deficit of ([\d.]+)% of GDP', preview)[1])
+ratio = float(match(r'current account as a percentage of GDP was (-?[\d.]+)% in the third quarter', DOC['za'])[1])
 add('South Africa/current_account', 'SARB', 'current account', 'ZAR bn SAAR', latest, old, kind='embargo',
-    revised=-float(match(r'from a revised R([\d.]+) billion in the second quarter', DOC['za'])[1]))
+    revised=-float(match(r'from a revised R([\d.]+) billion in the second quarter', DOC['za'])[1]),
+    forecast=('zaPoll', 'Reuters poll via IUX24 (GDP vintage unverified)', stamp, expected), also=('% GDP', ratio))
 
 
 def local_balance(text, period):
@@ -97,9 +125,16 @@ def nz(name):
     return name, period, datetime.strptime(d, '%d %B %Y').date(), t, local_balance(text, period)
 
 
-old = nz('nzJun')
-add('New Zealand/current_account', 'Stats NZ', 'current account', 'NZD bn SA', nz('nzn'), old,
-    revised=local_balance(DOC['nzn'], old[1]), note='Separate basis from the USD row')
+old, latest = nz('nzJun'), nz('nzn')
+preview, = load('nzPreview')
+assert '| Prev Q2 | Q3 Exp |' in preview and '| ANZ | RBNZ |' in preview and latest[1].month == 9
+label = match(r'Preview: NZ GDP and BoP – Q3 '+str(latest[1].year)+r' (\d+ \w+ \d{4})', preview)[1]
+prior, forecast = match(r'Current account \(\$m, sa\) \| (-?[\d,]+) \| (-?[\d,]+) \|', preview).groups()
+assert int(prior.replace(',', ''))/1000 == old[-1]
+add('New Zealand/current_account', 'Stats NZ', 'current account', 'NZD bn SA', latest, old,
+    revised=local_balance(DOC['nzn'], old[1]), note='Separate basis from the USD row',
+    forecast=('nzPreview', 'ANZ forecast', datetime.strptime(label,'%d %B %Y').date().isoformat(),
+              int(forecast.replace(',', ''))/1000))
 
 
 def permits(name):
@@ -114,8 +149,15 @@ def permits(name):
 latest, prior = permits('Canada_building_permits')
 old, _ = permits('caPdf')
 assert old[1].strftime('%B %Y')+'r' in DOC[latest[0]]
+preview, = load('caPreview')
+label = match(r'Published: (\d{4}-\d\d-\d\d)', preview)[1]
+assert label[:4] == str(latest[1].year) and latest[2].strftime('%B %d,') in preview
+expected = float(match('Canada / Building permits, '+latest[1].strftime('%B')+r' \(m/m\) / .{1,55}?forecast: ([-\d.]+)%', preview)[1])
+change = float(match(r'total value of building permits issued in Canada increased [^(]+\(\+([\d.]+)%\)', DOC[latest[0]])[1])
+assert change == round(100 * (latest[-1] / prior - 1), 1)
 add('Canada/building_permits', 'Statistics Canada', 'building permit value', 'CAD mn SA', latest, old,
-    revised=prior, status='preliminary', prior_status='preliminary', note='Separate basis from OECD dwelling counts')
+    revised=prior, status='preliminary', prior_status='preliminary', note='Separate basis from OECD dwelling counts',
+    forecast=('caPreview','FX.co calendar forecast',label,expected), also=('% m/m SA',change))
 
 
 def construction(name):
@@ -128,8 +170,13 @@ def construction(name):
 latest, old = construction('United_Kingdom_construction_output'), construction('ukSept')
 assert latest[2].strftime('Released: %d %B %Y 7:00am') in load('onsTime')[0]
 pattern = r'revised increase of ([\d.]+)% in '+old[1].strftime('%B %Y')
+preview, = load('ukPreview')
+assert latest[2].strftime('%A %d %B %Y') in preview and '07:00 UTC' in preview
+expected, prev = match(r'Construction Output m/m \(Low\): forecast (-?[\d.]+)%, previous (-?[\d.]+)%', preview).groups()
+assert float(prev) == old[-1]
 add('United Kingdom/construction_output', 'ONS', 'GB construction volume', '% m/m SA', latest, old,
-    revised=float(match(pattern, DOC[latest[0]])[1]), time_link='onsTime', note='Separate basis from OECD y/y')
+    revised=float(match(pattern, DOC[latest[0]])[1]), time_link='onsTime', note='Separate basis from OECD y/y',
+    forecast=('ukPreview','FXNX calendar forecast',posted('ukPreview', 'United Kingdom'),float(expected)))
 
 
 def cpi(name):
