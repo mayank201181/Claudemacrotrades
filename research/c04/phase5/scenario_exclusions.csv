@@ -1,0 +1,20 @@
+lens,name,phase,rank,source_date,original_clock,ranking,source_plot,detail,reason
+DOW120,Dow · 120,2,3,1907-03-16,daily,distance,../phase2/history_paths.html#DOW_D_120D_vol,,No same or preceding SPX close within five days
+SHILLER12,Shiller · 12 months,2,1,1895-11-30,monthly,distance,../phase2/history_paths.html#US_STOCK_12M_vol,,No same or preceding SPX close within five days
+REAL12,Real equities · 12 months,2,1,1909-11-30,monthly,distance,../phase2/history_paths.html#US_REAL_12M_vol,,No same or preceding SPX close within five days
+REAL12,Real equities · 12 months,2,2,1895-11-30,monthly,distance,../phase2/history_paths.html#US_REAL_12M_vol,,No same or preceding SPX close within five days
+REAL12,Real equities · 12 months,2,5,1919-09-30,monthly,distance,../phase2/history_paths.html#US_REAL_12M_vol,,No same or preceding SPX close within five days
+EARLY,Before the production series,3,1,1899-03-31,monthly,distance,../phase3/macro_paths.html#EARLY-SHILLER,Before Fed proxy coverage | pre-ECB | US expansion,No same or preceding SPX close within five days
+EARLY,Before the production series,3,2,1902-10-31,monthly,distance,../phase3/macro_paths.html#EARLY-SHILLER,Before Fed proxy coverage | pre-ECB | US recession,No same or preceding SPX close within five days
+EARLY,Before the production series,3,3,1905-08-31,monthly,distance,../phase3/macro_paths.html#EARLY-SHILLER,Before Fed proxy coverage | pre-ECB | US expansion,No same or preceding SPX close within five days
+EARLY,Before the production series,3,4,1895-11-30,monthly,distance,../phase3/macro_paths.html#EARLY-SHILLER,Before Fed proxy coverage | pre-ECB | US expansion,No same or preceding SPX close within five days
+EARLY,Before the production series,3,5,1906-09-30,monthly,distance,../phase3/macro_paths.html#EARLY-SHILLER,Before Fed proxy coverage | pre-ECB | US expansion,No same or preceding SPX close within five days
+PRE_FEDFUNDS,Industry before effective funds,3,3,1926-03-31,monthly,distance,../phase3/macro_paths.html#PRE_FEDFUNDS-SHILLER,Fed hiking (proxy) | pre-ECB | US expansion,No same or preceding SPX close within five days
+BOOM,Investment milestones · SPX,4,5,1928-03-06,event,most recent first,../phase4/boom_sessions.html#US_POWER_AUTO-SPX-d1,US_POWER_AUTO,Less than 60 SPX changes or no valid SD
+BOOMPATH,Investment price dates · SPX,4,5,1926-05-31,monthly,most recent first,../phase4/boom_stage.html#US_POWER_AUTO,US_POWER_AUTO,No same or preceding SPX close within five days
+BOOMPATH,Investment price dates · SPX,4,6,1871-11-30,monthly,most recent first,../phase4/boom_stage.html#US_RAIL,US_RAIL,No same or preceding SPX close within five days
+BOOMPATH,Investment price dates · SPX,4,7,1847-02-28,monthly,most recent first,../phase4/boom_stage.html#UK_RAIL,UK_RAIL,No same or preceding SPX close within five days
+NIGHT,ES night vs GBP and EUR,1,1,2026-11-24,event,most recent first,../phase1/divergence_paths.html#futures-2026-11-24,Follow SPX from the US close on that date. Separate from synchronized returns.,Continuation touches current 60-session path
+NIGHT,ES night vs GBP and EUR,1,2,2026-11-20,event,most recent first,../phase1/divergence_paths.html#futures-2026-11-20,Follow SPX from the US close on that date. Separate from synchronized returns.,Continuation touches current 60-session path
+DIVERGE,SPX vs GBP and EUR,1,1,2026-11-20,event,most recent first,../phase1/divergence_paths.html#daily-2026-11-20,Follow SPX from the US close on that date. Separate from synchronized returns.,Continuation touches current 60-session path
+DIVERGE,SPX vs GBP and EUR,1,2,2026-10-16,event,most recent first,../phase1/divergence_paths.html#daily-2026-10-16,Follow SPX from the US close on that date. Separate from synchronized returns.,Continuation touches current 60-session path

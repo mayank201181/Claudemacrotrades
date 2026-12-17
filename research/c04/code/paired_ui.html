@@ -1,0 +1,155 @@
+#switches{display:flex;gap:6px;margin:10px 0 6px}
+#switches button{flex:1;padding:6px 3px;font-size:14px;font-weight:650}
+#switches button[aria-pressed=true]{background:#133948;color:white;border-color:#133948}
+#twopick:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 8px;margin:8px 0}
+#twopick label,#twodata label{font-size:12px;font-weight:650}
+#twopick label:first-child{grid-column:1/-1}
+#twopick select,#twodata select{width:100%;font-weight:500;font-size:15px;display:block;padding:5px 6px}
+#twopick label:nth-child(2),#twodata td.a{color:#0067a2}
+#twopick label:nth-child(3),#twodata td.b{color:#9c3a0f}
+#twopick button{align-self:end;padding:4px;font-size:14px;font-weight:650;color:#005865}
+#twodata table{width:100%;font-size:13px;font-variant-numeric:tabular-nums;margin:8px 0 10px}
+#twodata caption{text-align:left;font-size:14px;color:var(--ink);font-weight:650;margin-bottom:4px}
+#twodata th,#twodata td{white-space:normal;padding:6px 4px}
+#twodata small{color:#465f72;font:11.5px/1.3 system-ui,sans-serif;display:block;margin-top:3px}
+#twodata tr:last-child{background:white;font-weight:normal}
+#twodata table:not(.moves) tbody td:first-child{font-weight:650}
+#twodata tr.more td{text-align:left}
+#twodata tr.more td small{white-space:normal}
+#twodata p{margin:4px 0 8px}
+#twodata label{display:block;margin-top:12px;border-top:1px solid var(--rule);padding-top:10px}
+#twodata summary{font-weight:600;color:#075865;cursor:pointer}
+#twodata select{margin:5px 0}
+[hidden]{display:none!important}
+@media(max-width:390px){#twopick select{padding:4px;font-size:14px}#twodata th,#twodata td{padding:6px 2px}#twodata small{font-size:11px}}
+<!--next-->
+<div id="switches"><button id="normal" aria-pressed="true">All overlays</button><button id="picking" aria-pressed="false">Compare two dates</button></div>
+<div id="twopick" hidden>
+<label>SPX dates<select id="pickset"></select></label>
+<label>A · SPX match<select id="one"></select></label>
+<label>B · SPX match<select id="two"></select></label>
+<label>Shared markets<select id="shared"></select></label>
+<button id="reveal">Hide continuation</button>
+</div>
+<!--next-->
+function pairInit(fragment){
+ const db=JSON.parse($('pair').textContent),byKey=Object.fromEntries(pages.map(p=>[p.key,p]));
+ const left=$('one'),right=$('two'),asset=$('shared'),sample=$('pickset'),info=$('twodata');
+ const nav=document.querySelector('nav'),all=Object.keys(db.dates);
+ const valid = (d,s) => all.includes(d)&&db.dates[d].groups.includes(s);
+ const names={Rebound:'Flat or up',Continue:'Smaller loss',Worse:'Much worse'};
+ let covered=false;
+ const list=s=>all.filter(d=>valid(d,s));
+ for(const [k,label] of Object.entries(db.sets))if(list(k).length>=2)opt(sample,k,label+' · '+list(k).length);
+ const group=(a,b)=>Object.keys(db.sets).find(k=>valid(a,k)&&valid(b,k));
+ const defaultGroup=group(...db.active);
+ const table=(name,headers,cls)=>{
+   const t=make('table',undefined,cls),row=make('tr');
+   for(const v of headers)row.append(make('th',v));
+   t.append(make('caption',name),make('thead'),make('tbody'));t.tHead.append(row);return t
+ };
+ function metrics(a,b){
+   const keys=Object.keys(db.fields);
+   const panel=make('details'),summary=make('summary','On the SPX date · '+keys.length+' indicators');
+   panel.append(summary);
+   panel.append(make('p','Same-day readings can follow SPX. Dates below values show the observation, then its availability under the source rules. Some series include later revisions.'));
+   for(const k of keys){
+     const [title,unit,method]=db.fields[k],j=keys.indexOf(k);
+     const t=table(title+' ('+unit+')',['SPX date','Value','Observed','Available']);
+     for(const [label,dt,rec] of [['Now',db.now,db.present[j]],['A',a,db.dates[a].indicators[j]],['B',b,db.dates[b].indicators[j]]]){
+       const row=make('tr'),labelcell=make('td',label,label.toLowerCase());labelcell.append(make('small',date(dt)));
+       row.append(labelcell,make('td',rec?sign(rec[0]):'—'));
+       for(const i of [1,2])row.append(make('td',rec&&rec[i]?date(rec[i]):'—'));
+       t.tBodies[0].append(row)
+     }
+     panel.append(t,make('small',method));
+   }
+   info.append(panel);
+ }
+ function moves(a,b,m){
+   const t=table('From the local close · '+db.units[m],['US close','A · '+date(a),'B · '+date(b)],'moves');
+   const steps=[1,3,5,10,20,db.sessions],seen=new Set();
+   const js=steps.map((x,i)=>[x,i]).filter(p=>p[0]<=db.sessions).sort((x,y)=>x[0]-y[0]);
+   for(let [step,j] of js){
+     if(seen.has(step))continue;
+     seen.add(step);
+     const row=make('tr');row.append(make('td','+'+step));
+     [a,b].forEach((d,i)=>{
+       const q=db.lines[d][m][2][j],cell=make('td',q?sign(q[0]):'—',i?'b':'a');
+       if(q)cell.append(make('small',date(q[1])));
+       row.append(cell)
+     });
+     t.tBodies[0].append(row)
+   }
+   info.append(t,make('p','Rows count US sessions. Dates below the changes are the actual local closes. Dashes indicate missing or stale quotes.'));
+   const outcomes=[a,b].map((d,i)=>(i?'B':'A')+' · '+names[db.dates[d].outcome]);
+   info.append(make('p','SPX ending after '+db.sessions+' sessions. '+outcomes.join(' / ')+'.'));
+ }
+ function display(){
+   const a=left.value,b=right.value,m=asset.value,ids=[a,b];
+   const refs=ids.map(d=>db.lines[d][m]);
+   const source=byKey[refs[0][0]];
+   const history=refs.map(([key,j],i)=>{
+     const z=byKey[key].lines[j];
+     const v={...z,label:(i?'B':'A')+' · SPX '+date(ids[i]),note:covered?'':z.note};
+     if(covered)Object.assign(v,{x:z.x.slice(0,z.zero+1),y:z.y.slice(0,z.zero+1),through:z.end,pastOnly:true});
+     return v
+   });
+   const example=db.contrast&&ids.every(d=>db.active.includes(d));
+   preview={...source,lines:[source.lines[0],...history],
+       description:example?'The starting pair was chosen in hindsight. Both dates were among the first five by SPX distance, in the same year, with opposite endings.':'Selected by calendar date. The two paths can overlap in time.'};
+   focus=-1;zoom=false;
+   $('head').textContent=m.replace('HYG_LQD','HYG/LQD').replace('US2Y10Y','US 2s10s').replace('GOLD_FUT','Gold');
+   $('category').textContent='Today and two earlier paths';
+   $('sub').textContent=asset.options.length+' shared markets. Each line ends its lookback at the last available local close. Up to 60 local changes are shown.';
+   $('xlab').textContent=preview.clock;$('unit').textContent=preview.unit;
+   $('count').textContent=asset.selectedIndex+1+' / '+asset.options.length;
+   $('zoom').disabled=covered;$('zoom').textContent='Zoom forward';
+   $('reveal').textContent=covered?'Show continuation':'Hide continuation';
+   $('reveal').setAttribute('aria-pressed',String(covered));
+   $('foot').textContent='Closes can precede the US match date by up to three calendar days. The comparison covers '+db.sessions+' US sessions after the match, equivalent to '+date(db.now)+' through '+date(db.end)+'.';
+   const wasOpen=info.querySelector('details')?.open;
+   info.replaceChildren();
+   if(!covered)moves(a,b,m);
+   metrics(a,b);info.querySelector('details').open=!!wasOpen;
+   const tips=make('p','Source groups · A '+db.dates[a].sources.join(', ')+' · B '+db.dates[b].sources.join(', ')+'.');
+   info.append(tips);
+   legend();plot();
+   hash(['pair',a,b,m,covered?'past':'full',sample.value].join('/'))
+ }
+ function marketsForBoth(want){
+   const a=left.value,b=right.value;
+   const options=Object.keys(db.units).filter(m=>db.lines[a][m]&&db.lines[b][m]);
+   asset.replaceChildren();
+   for(const m of options)opt(asset,m,m.replace('HYG_LQD','HYG/LQD').replace('US2Y10Y','US 2s10s').replace('GOLD_FUT','Gold'));
+   asset.value=options.includes(want)?want:'SPX';
+   display()
+ }
+ function choose(which,a,b,m){
+   const dates=list(which);
+   if(!dates.includes(a))a=dates[0];
+   if(a===b||!dates.includes(b))b=dates.find(d=>d!==a);
+   for(const [picker,val] of [[left,a],[right,b]]){
+     picker.replaceChildren();for(const d of dates)opt(picker,d,date(d));picker.value=val;
+     for(const o of picker.options)o.disabled=o.value===(picker===left?b:a)
+   }
+   sample.value=which;marketsForBoth(m);
+ }
+ function mode(pair){
+   $('twopick').hidden=info.hidden=!pair;nav.hidden=$('stats').hidden=pair;
+   $('normal').setAttribute('aria-pressed',String(!pair));$('picking').setAttribute('aria-pressed',String(pair));
+   if(pair&&left.value)display();
+   if(!pair)show()
+ }
+ for(const p of [sample,left,right])p.onchange=()=>choose(sample.value,left.value,right.value,asset.value);
+ asset.onchange=display;
+ $('reveal').onclick=()=>{covered=!covered;display()};
+ $('normal').onclick=()=>mode(false);
+ $('picking').onclick=()=>{mode(true);if(!left.value)choose(defaultGroup,...db.active,'SPX')};
+ const [ref,a,b,m,view,s]=fragment.slice(1).split('/');
+ if(ref==='pair'){
+   mode(true);covered=view==='past';
+   if(a!==b&&all.includes(a)&&all.includes(b))choose(valid(a,s)&&valid(b,s)?s:group(a,b),a,b,m);
+   else choose(defaultGroup,...db.active,'SPX')
+ }
+}

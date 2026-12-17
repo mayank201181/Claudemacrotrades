@@ -1,0 +1,58 @@
+check,status,detail
+Marker inventory,PASS,"42 dated markers, 8 narratives. Dates and precision verified against the supplied source register."
+Daily timestamps,PASS,Checked 24
+Last traded month,PASS,24 series. 3 long-holiday months separately verified against XSHG.
+Shiller receipt,PASS,Checked 1
+Supplementary source counts,PASS,Checked 15
+BoE policy and bill clocks,PASS,M9 column C for month-end policy. G less D for the spread between monthly averages.
+Native spread units,PASS,Checked 3
+Completed reference months,PASS,Checked 34
+Market inventory,PASS,Checked 1
+Supplementary receipt digests,PASS,Checked 22
+Native official series,PASS,"BIS period-end CNY and JPY. Direct and inverted monthly-average sterling. BIS policy, OECD rates and RBA replication repo rates converted to bp."
+Supplementary source register,PASS,Checked 1
+Chart inventory,PASS,234 pages across the three chart books.
+Chart directory,PASS,Checked 915
+Marker market grid,PASS,"450 requests, 426 populated, 24 gaps."
+Monthly availability,PASS,Checked 426
+Marker precision and role,PASS,Checked 426
+Current comparator,PASS,Checked 426
+Historical separation,PASS,Checked 426
+monthly dates,PASS,Checked 508
+monthly units,PASS,Checked 508
+monthly lead and SD,PASS,Single-month sample SD. Full available lead at the marker and twelve changes for price selection.
+monthly horizons,PASS,"Checked 3,047"
+monthly forward and excursions,PASS,"3,047 monthly and 795 daily horizons. Worst error / (1 + |value|) 4.52e-12."
+Monthly link,PASS,Checked 426
+Chart dates and role,PASS,Checked 915
+Chart coordinates,PASS,"68,191 ordinates and time offsets. Maximum error 5e-06."
+Chart label,PASS,Checked 321
+Chart marker description,PASS,Checked 585
+Gap explanations,PASS,Checked 24
+Truncated continuations,PASS,Checked 1
+Shared Dow window,PASS,The two corporate stories use one shared main Dow path.
+All plotted lines reviewed,PASS,Checked 3
+Paper tenor change,PASS,Government instrument changes from 1928-04 through 1928-06. The two corporate clocks share these observations.
+Session event date,PASS,112 first strictly later closes. 47 end-of-period observations.
+Session chart link,PASS,Checked 159
+Session separation,PASS,Checked 159
+daily dates,PASS,Checked 159
+daily units,PASS,Checked 159
+Daily risk count,PASS,Checked 159
+daily lead and SD,PASS,"Sample SD using the latest sixty changes, or the entire available shorter prefix."
+daily horizons,PASS,Checked 795
+daily forward and excursions,PASS,Checked 795
+Session coverage,PASS,Checked 1
+Stage windows,PASS,Checked 1
+Every stage month,PASS,Checked 7
+Stage distance,PASS,"792 eligible of 1,008 months across 7 distinct windows. Largest absolute gap 4.45e-11."
+Nearest eligible month,PASS,Checked 7
+Documented marker comparison,PASS,"Marker rank by path distance, 1 closest. UK_RAIL 116/120, US_RAIL 28/264, US_POWER_AUTO 69/120, JP_PROPERTY 53/60, US_TELECOM 84/96, CN_INFRA outside, US_SHALE 52/72."
+Same selected month,PASS,Checked 75
+Missing stage windows,PASS,Checked 216
+Stage market coverage,PASS,"75 synchronized comparisons, 2 with abbreviated leads."
+Report file targets,PASS,Checked 136
+Reported tables,PASS,Checked 112
+Report coverage,PASS,Checked 1
+Reported equity counts,PASS,One-year counts and medians across 7 distinct equity clocks.
+PNG inventory,PASS,23 cover images. Numerical comparison uses all HTML coordinates.

@@ -1,0 +1,7 @@
+check,status,detail
+Annual coverage,PASS,139 eligible of 140 market-years
+Observed anchors and month ends,PASS,139 matched and both month ends checked
+Close arithmetic,PASS,417 forward moves and available prior returns
+Distributions,PASS,30 summary rows reconciled to year-by-year CSV
+Every chart,PASS,"72 pages, 415 lines, 19,660 date and return coordinates"
+Reader links,PASS,24 local file and overlay links

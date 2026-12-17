@@ -1,0 +1,670 @@
+check,status,detail,source
+Independent search,PASS,"1,227,997 eligible paths scored from earliest to latest separately for each window, including turns and the basket.",phase1/checks.csv
+Top five and distance,PASS,"2,085 ordered endpoints in 432 search groups matched across all distances. Absolute tolerance 3e-8 plus 2e-8 relative for independent rolling SD and reverse time summation.",phase1/checks.csv
+Separation,PASS,Each match and its full 60-observation continuation end strictly before the live path and volatility interval. Selected endpoints at least 60 apart.,phase1/checks.csv
+Outcomes,PASS,"9,840 leg-horizons checked for dates, native and scaled moves, extrema, drawdown and run-up. Tolerance 1e-9 plus 2e-9 relative for CSV rounding.",phase1/checks.csv
+analogs summaries,PASS,"1,608 groups independently checked for n, higher, median and range.",phase1/checks.csv
+basket summaries,PASS,"360 groups independently checked for n, higher, median and range.",phase1/checks.csv
+Swing timing and amplitudes,PASS,"2,958 complete lookbacks. Both extremes, observation ages, calendar spans and local change scales independently reconciled.",phase1/checks.csv
+Source receipts,PASS,"Verified instrument, hour granularity, cutoff and both hashes. ES=F 13,623 hours, ESZ26.CME 3,211 hours, EURUSD 148,869 hours, GBPUSD 149,451 hours, USA500 75,436 hours",phase1/divergence_checks.csv
+Clock availability,PASS,"4 clocks. Dates, usable counts and availability agree.",phase1/divergence_checks.csv
+Daily FX closes,PASS,"5,924 common cash dates. Both spot closes traced to the NY 16:00 hourly bar.",phase1/divergence_checks.csv
+Synchronized hours,PASS,"All scheduled stamps verified, no missing hours carried. cfd 2,619, futures 572, us_hours 584",phase1/divergence_checks.csv
+Historical rolls,PASS,"futures 1 repaired, 3 excluded, 12 breaks. us_hours 0 repaired, 4 excluded, 15 breaks",phase1/divergence_checks.csv
+Most recent ES roll,PASS,"2026-12-14 uses 15 ESZ26.CME hours. Prior windows agree at both endpoints 5/5, 73/75 hourly open-close pairs. First different NY hour on repair night 2026-12-14 05:00:00-05:00.",phase1/divergence_checks.csv
+Daylight saving and cutoff,PASS,4 transitions. Spring and fall Friday/Monday windows and exact cutoffs verified.,phase1/divergence_checks.csv
+Empty source windows,PASS,"An empty clock and missing clock files are unavailable, never fresh.",phase1/divergence_checks.csv
+Missing news or zero hours,PASS,"66 missing-leg/hour cases. Zero-volume ES range exception, empty, off-hour and invalid prints.",phase1/divergence_checks.csv
+Threshold boundaries,PASS,"All 27 exact and one-ULP threshold cases, 63 prior complete windows, zero dispersion.",phase1/divergence_checks.csv
+Roll protection,PASS,"HMUZ codes, strict roll cutoff, single delivery, missing mid-window hour, no CFD substitution and both edges with missing comparison, including after day 26.",phase1/divergence_checks.csv
+Prior-only scaling,PASS,"9,239 complete windows. Prior sample SD, shared observations, seven-day resets and trigger flags.",phase1/divergence_checks.csv
+Published episodes,PASS,"246 dated rows and 4,040 leg horizons. 45 crossed ES returns suppressed.",phase1/divergence_checks.csv
+Dated overlay transfer,PASS,"729 historical traces and current overlays. 63,562 plotted timestamps reconciled.",phase1/divergence_checks.csv
+FX eligibility,PASS,"75 pairs and 56,400 pair-window rows. Both gap limits checked from bounded date intervals.",phase1/fx_continuity_checks.csv
+FX gap flags,PASS,"All 536,524 original selections checked. 25,535 flagged ranks match by date, method, width, rank, both lookbacks and each 5/10/20/60-session crossing.",phase1/fx_continuity_checks.csv
+FX primary hourly clock,PASS,"Verified 14 primary feeds, 7,280 weekday slots and 1,456 Mondays from archived hours. No carried prices.",phase1/fx_continuity_checks.csv
+FX elapsed time on default cards,PASS,"65 dated FX cards and 315 matches. Current and prior weekday counts, calendar days to +20 and +60, and chart links independently verified.",phase1/fx_continuity_checks.csv
+USDKRW Friday templates,PASS,"11 exact Friday templates verified, 4 with no shared dates, 1 with 60-session spacing. Closest flag, dates, correlations and Friday changes checked to 1e-9 relative or 1e-10 absolute tolerance.",phase1/fx_continuity_checks.csv
+USDKRW refresh cases,PASS,"14 isolated calendar fixtures. Holidays, short or empty tapes, new Mondays, spacing capacity and selection unchanged after perturbing only a continuation.",phase1/fx_continuity_checks.csv
+Common cutoff,PASS,2026-12-14T23:53:42+00:00,phase1/wide_checks.csv
+Table hashes,PASS,18 checks,phase1/wide_checks.csv
+Scan coverage,PASS,"326 attempted, 244 matched, 82 without ranks",phase1/wide_checks.csv
+Credit set,PASS,1 checks,phase1/wide_checks.csv
+Source receipts,PASS,"621 hashes, 35 HTTP errors",phase1/wide_checks.csv
+Source list,PASS,1 checks,phase1/wide_checks.csv
+Input coverage,PASS,325 checks,phase1/wide_checks.csv
+Units,PASS,325 checks,phase1/wide_checks.csv
+Dates and closes,PASS,"1,611,737 observations before basket intersection",phase1/wide_checks.csv
+Observation cutoff,PASS,263 checks,phase1/wide_checks.csv
+Publication cutoff,PASS,"Known timestamps checked. 1,559 historical UK10Y observations lack publication time.",phase1/wide_checks.csv
+Publication order,PASS,190 checks,phase1/wide_checks.csv
+Stale labels,PASS,263 checks,phase1/wide_checks.csv
+Level link,PASS,16 checks,phase1/wide_checks.csv
+Price signs,PASS,214 checks,phase1/wide_checks.csv
+Rate scaling,PASS,49 checks,phase1/wide_checks.csv
+Scale jumps,PASS,"Within runs, no 50% jump in equity, ETF or FX. 55 moves above 40% across all non-rate instruments.",phase1/wide_checks.csv
+Unavailable series,PASS,62 checks,phase1/wide_checks.csv
+FX close clock,PASS,73 checks,phase1/wide_checks.csv
+Basket intersection,PASS,1 checks,phase1/wide_checks.csv
+Slope and fly,PASS,28 checks,phase1/wide_checks.csv
+Five-year curve screen,PASS,3 checks,phase1/wide_checks.csv
+RBA archive digest,PASS,1 checks,phase1/wide_checks.csv
+RBA source confirmation,PASS,"RBA F2 values as supplied, retained. Flagged 5Y deviations on 1995-03-17, 1995-03-21",phase1/wide_checks.csv
+Default coverage,PASS,1 checks,phase1/wide_checks.csv
+Reason without ranks,PASS,82 checks,phase1/wide_checks.csv
+Core unsupported,PASS,18 checks,phase1/wide_checks.csv
+Core rank count,PASS,29 checks,phase1/wide_checks.csv
+Partition inventory,PASS,4 checks,phase1/wide_checks.csv
+Current windows,PASS,244 checks,phase1/wide_checks.csv
+Eligible windows,PASS,"178,791 market-widths checked across all three methods",phase1/wide_checks.csv
+Latest confirmed turn,PASS,244 checks,phase1/wide_checks.csv
+Search coverage,PASS,244 checks,phase1/wide_checks.csv
+Private keys,PASS,244 checks,phase1/wide_checks.csv
+Endpoint eligibility,PASS,244 checks,phase1/wide_checks.csv
+Embargo,PASS,"2,545,345 ranks. All continuations end before current path and scale window.",phase1/wide_checks.csv
+60-change spacing,PASS,"2,031,181 adjacent selected pairs. Historical lookbacks themselves may overlap.",phase1/wide_checks.csv
+Distance order,PASS,244 checks,phase1/wide_checks.csv
+Rank support,PASS,244 checks,phase1/wide_checks.csv
+Episode legs,PASS,249 checks,phase1/wide_checks.csv
+Forward units,PASS,254 checks,phase1/wide_checks.csv
+Endpoint dated,PASS,249 checks,phase1/wide_checks.csv
+Endpoint continuity,PASS,254 checks,phase1/wide_checks.csv
+Excursion basis,PASS,1 with fixed origin. All ordered pairs tested.,phase1/wide_checks.csv
+Forward expiry,PASS,"1,016 checks",phase1/wide_checks.csv
+Private continuation,PASS,"103,969 endpoint-legs across four horizons. Max error / (1 + |value|) 5.56e-16.",phase1/wide_checks.csv
+Public support,PASS,244 checks,phase1/wide_checks.csv
+Public match keys,PASS,244 checks,phase1/wide_checks.csv
+Public keys,PASS,244 checks,phase1/wide_checks.csv
+Public distance,PASS,239 checks,phase1/wide_checks.csv
+Public continuation,PASS,239 checks,phase1/wide_checks.csv
+Default snapshot,PASS,244 checks,phase1/wide_checks.csv
+Sample eligibility,PASS,"Seed 20261215. 77 widths in 57 markets. 453,183 endpoint comparisons per metric.",phase1/wide_checks.csv
+Sample rank count,PASS,30 sampled results with one to four ranks,phase1/wide_checks.csv
+Chronological rank,PASS,Global minima after spacing. Numerical ties at 2e-10 relative and absolute tolerance = 1. BAA_AAA/5/shape,phase1/wide_checks.csv
+Chronological distance,PASS,Largest absolute distance difference 3.2e-14. Public distances additionally checked at float32 precision.,phase1/wide_checks.csv
+Sample exhausted,PASS,231 checks,phase1/wide_checks.csv
+Core support,PASS,435 searches including unsupported cases,phase1/wide_checks.csv
+Core dates,PASS,28 checks,phase1/wide_checks.csv
+Core distance,PASS,28 checks,phase1/wide_checks.csv
+Core continuation,PASS,"2,460 rows compared including basket components",phase1/wide_checks.csv
+Flag exposure,PASS,"8 ranks, risk denominator only. See wide_flags.csv.",phase1/wide_checks.csv
+Masked distance,PASS,5 checks,phase1/wide_checks.csv
+Credit hidden,PASS,10 checks,phase1/wide_checks.csv
+Credit becomes SPX,PASS,"2,189 equity-only endpoints checked separately",phase1/wide_checks.csv
+SPX continuation,PASS,Public float32. Max error / (1 + |value|) 5.58e-08.,phase1/wide_checks.csv
+Default credit masked,PASS,5 checks,phase1/wide_checks.csv
+Seven-day market,PASS,"1,096 changes for three calendar years, 16,380 ranks",phase1/wide_checks.csv
+All active markets,PASS,1 checks,phase1/wide_checks.csv
+SPX annual lookup coverage,PASS,"24,847 SPX closes through 2026-12-14. 18,063,720 eligible date and width pairs before shape exclusions. 218,082 unique window, method and end-year records.",phase1/year_checks.csv
+SPX annual lookup vol,PASS,"72,694 end-year winners across 752 widths. Counts, dates and unspaced ranks exact. Maximum absolute distance error 1.42e-14 against 1e-09 tolerance.",phase1/year_checks.csv
+SPX annual lookup shape,PASS,"72,694 end-year winners across 752 widths. Counts, dates and unspaced ranks exact. Maximum absolute distance error 1.25e-14 against 1e-09 tolerance.",phase1/year_checks.csv
+SPX annual lookup dtw,PASS,"72,694 end-year winners across 752 widths. Counts, dates and unspaced ranks exact. Maximum absolute distance error 1.42e-14 against 1e-09 tolerance.",phase1/year_checks.csv
+SPX end-year chart dates,PASS,"218,082 loaded entries and all start, match and through dates.",phase1/year_checks.csv
+SPX end-year overlay values,PASS,"2,524,125 coordinates in the union of display windows. Maximum error 0.00085844 daily SD.",phase1/year_checks.csv
+SPX end-year continuations,PASS,"6,038 distinct end dates, four horizons, scaled moves and excursions. 108 example rows.",phase1/year_checks.csv
+Common cutoff,PASS,2026-12-14T23:53:42+00:00,phase2/checks.csv
+Shiller download,PASS,1 checks,phase2/checks.csv
+Native coverage,PASS,31 checks,phase2/checks.csv
+Dow overlap,PASS,"7,028 common days. Median discrepancy 0.00022927 bp, largest 4.591%.",phase2/checks.csv
+Dow vendor link,PASS,"Unscaled archive closes before 1992-01-02, Yahoo industrial closes from 1992-01-02.",phase2/checks.csv
+Daily comparator cutoff,PASS,11 checks,phase2/checks.csv
+Lens inventory,PASS,34 comparisons and 48 source rows. Separate JST panel excluded.,phase2/checks.csv
+Receipt hash,PASS,1 checks,phase2/checks.csv
+Dow receipt,PASS,2 checks,phase2/checks.csv
+Chart inventory,PASS,"2,838 decoded pages and 17,028 dated curves.",phase2/checks.csv
+Unique rows,PASS,1 checks,phase2/checks.csv
+Chart index size,PASS,1 checks,phase2/checks.csv
+Distribution size,PASS,1 checks,phase2/checks.csv
+Libraries,PASS,34 checks,phase2/checks.csv
+Period completion,PASS,34 checks,phase2/checks.csv
+Library boundaries,PASS,48 checks,phase2/checks.csv
+Comparator dates,PASS,48 checks,phase2/checks.csv
+Basis and frequency,PASS,48 checks,phase2/checks.csv
+Requested windows,PASS,34 checks,phase2/checks.csv
+Search counts,PASS,"2,910 requests, 2,838 populated. 4,210,713 finite distances.",phase2/checks.csv
+Unpopulated cases,PASS,"2,910 checks",phase2/checks.csv
+Single-source path and continuation,PASS,No crossing between distinct libraries. Publisher composites and documented Dow handoff retained.,phase2/checks.csv
+Spacing,PASS,"14,190 checks",phase2/checks.csv
+Independent rank,PASS,"All 14,190 selected ranks. 43 alternative minima within tolerance 2e-10. Worst difference 8.88e-16.",phase2/checks.csv
+Source selection,PASS,"14,190 checks",phase2/checks.csv
+Score columns,PASS,RMS and chronological DTW. Squared standardized Euclidean distance divided by 2n checked against 1 minus correlation.,phase2/checks.csv
+Sample volatility,PASS,"14,190 checks",phase2/checks.csv
+Search exhaustion,PASS,"2,910 checks",phase2/checks.csv
+Chart coverage,PASS,"2,838 checks",phase2/checks.csv
+Chart clock,PASS,"17,028 checks",phase2/checks.csv
+Chart ordinates,PASS,"428,598 plotted points, max rounding difference 4.9999e-06.",phase2/checks.csv
+Chart period labels,PASS,"Earliest selected endpoints. annual 1259-12-31, daily 1893-05-10, monthly 1696-05-31",phase2/checks.csv
+Chart directory,PASS,"17,028 checks",phase2/checks.csv
+Current boundary,PASS,"Each present path ends at zero, with no forward line.",phase2/checks.csv
+Current reference,PASS,"14,190 checks",phase2/checks.csv
+Disjoint risk history,PASS,"14,190 checks",phase2/checks.csv
+No internal gaps,PASS,"14,190 checks",phase2/checks.csv
+Match dates,PASS,"14,190 checks",phase2/checks.csv
+Embargo,PASS,"14,190 checks",phase2/checks.csv
+Forward period labels,PASS,"42,630 checks",phase2/checks.csv
+All forward moves,PASS,Moves and all ordered pairs for excursions. Largest error relative to 1 + |value| = 4.34e-10. Compressed CSV has 10 significant digits.,phase2/checks.csv
+Chart and CSV units,PASS,"42,630 checks",phase2/checks.csv
+Native chart annotation,PASS,"42,630 checks",phase2/checks.csv
+Distribution fields,PASS,"8,526 checks",phase2/checks.csv
+Signed counts,PASS,"8,526 checks",phase2/checks.csv
+Complete gold years,PASS,22 annual means using twelve jointly observed months from 2004 to 2025.,phase2/checks.csv
+PNG coverage,PASS,Primary PNG names only. Numerical checks use all paths embedded in the HTML.,phase2/checks.csv
+Macro state / Common cutoff,PASS,2026-12-14T23:53:42+00:00,phase3/checks.csv
+Macro state / Receipt integrity,PASS,4 comparisons.,phase3/checks.csv
+Macro state / Earnings reconstruction,PASS,"1,857 comparisons.",phase3/checks.csv
+Macro state / Reference bounds,PASS,13 comparisons.,phase3/checks.csv
+Macro state / Market cutoff,PASS,"47 tapes within cutoff using reported availability or FX session closes. Additional quote-date-only bars UK10Y 1,559.",phase3/checks.csv
+Macro state / Market input clocks,PASS,"DXY, WTI and 2s10s in the TIPS era use dated bar availability. CP and TIPS have reference dates only. Historical publication by that close is unverified.",phase3/checks.csv
+Macro state / FX clocks,PASS,"27,170 dated FX bars close at 17:00 New York.",phase3/checks.csv
+Macro state / Commercial paper arithmetic,PASS,"6,770 common CP and bill observations recomputed in basis points from H.15.",phase3/checks.csv
+Macro state / Treasury slope ties,PASS,"607 month-end slopes from contemporaneous 10Y and 2Y quotes, rounded to nine decimals in bp before ranks.",phase3/checks.csv
+Macro state / Corporate spread basis,PASS,"1,296 comparisons.",phase3/checks.csv
+Macro state / Fiscal input clocks,PASS,543 comparisons.,phase3/checks.csv
+Macro state / Fiscal arithmetic,PASS,"1,596 comparisons.",phase3/checks.csv
+Macro state / Release clocks,PASS,"4,586 comparisons.",phase3/checks.csv
+Macro state / CPI reconstruction,PASS,Recovered 8 BLS first-print levels from the C01 ledger. 7 calendar endpoints use them before the correction. Both legs use the same vintage.,phase3/checks.csv
+Macro state / Effective funds interval,PASS,862 comparisons.,phase3/checks.csv
+Macro state / CPI identity,PASS,333 comparisons.,phase3/checks.csv
+Macro state / Reference ages,PASS,"Exact monthly lags for IP (2), labour, rates, CAPE and credit (1), earnings and yield (3). Current fallback used by no series. Revised data remain retrospective.",phase3/checks.csv
+Macro state / Feature list,PASS,1 comparisons.,phase3/checks.csv
+Macro state / Search inventory,PASS,3 comparisons.,phase3/checks.csv
+Macro state / Feature weights,PASS,"Equal-weight blocks. Full-history interquartile scales for older era panels, within-pool midranks and medians.",phase3/checks.csv
+Macro state / Eligible pools,PASS,"FULL 263, RANK 263, EX_VAL 263, CORPORATE 263, RELEASE 263, CYCLE 841, INDUSTRY 1203, LONG 1713, YIELDS 1849, EARLY 451, PRE_FEDFUNDS 356.",phase3/checks.csv
+Macro state / Current state,PASS,29 distinct features and 112 panel readings. Reference dates and published clocks checked against source tapes.,phase3/checks.csv
+Macro state / All calendar flags,PASS,"20,581 months by panel, including incomplete rows, era and chart cutoffs.",phase3/checks.csv
+Macro state / All distances,PASS,Full ledger replay. Largest absolute error divided by 1 + absolute value 3.9e-12. Tolerance 1e-9.,phase3/checks.csv
+Macro state / Greedy ranking,PASS,55 independent selections. Each pick removes months fewer than 12 apart. Earlier months win exact ties.,phase3/checks.csv
+Macro state / Landmark timing,PASS,5 later events are explicitly labelled with their day offsets. The independent selection uses no landmarks.,phase3/checks.csv
+Macro state / Historical feature rows,PASS,"6,720 comparisons.",phase3/checks.csv
+Macro state / Matched input dates,PASS,560 comparisons.,phase3/checks.csv
+Macro state / Market window separation,PASS,Every six-month continuation ends before the first point of the same series’ current path.,phase3/checks.csv
+Macro state / Outcome clocks,PASS,"2,258 starting, matched and last dates with 1, 3 and 6 month endpoints. Observation dates and economic reference months distinguished.",phase3/checks.csv
+Macro state / Outcome values,PASS,"6,774 horizon moves, pre-match volatility, scaled moves, extrema and all ordered pairs for reversals. Largest error divided by 1 + absolute value 4.5e-12.",phase3/checks.csv
+Macro state / Market overlay inventory,PASS,"509 HTML pages and 2,767 curves checked against input coverage.",phase3/checks.csv
+Macro state / Market overlay dates,PASS,"Start, alignment, continuation date, x offsets, display slots and original match labels. Current curves end at alignment.",phase3/checks.csv
+Macro state / Market overlay values,PASS,"49,519 plotted ordinates and 0 missing points. Largest error 5e-06 at five displayed decimals.",phase3/checks.csv
+Macro state / Forward distributions,PASS,"1,527 path groups by horizon. Recomputed sign counts, levels, quartiles and median excursions from source tapes.",phase3/checks.csv
+Macro state / Unavailable paths,PASS,"11 absent current paths by panel, 765 incomplete histories, 2 touching a current window.",phase3/checks.csv
+Macro state / US equity coverage,PASS,Each panel has a complete broad US equity comparison for every selected month.,phase3/checks.csv
+Macro state / Outcome inventory,PASS,"56 input markets, 2,258 complete paths and 1,527 distributions.",phase3/checks.csv
+Macro state / State window separation,PASS,560 comparisons.,phase3/checks.csv
+Macro state / State overlay inventory,PASS,112 HTML pages and 672 curves checked against input coverage.,phase3/checks.csv
+Macro state / State overlay dates,PASS,"Start, alignment, continuation date, x offsets, display slots and original match labels. Current curves end at alignment.",phase3/checks.csv
+Macro state / State overlay values,PASS,"12,037 plotted ordinates and 59 missing points. Largest error 4.998e-06 at five displayed decimals.",phase3/checks.csv
+Macro state / Static chart inventory,PASS,27 expected PNG files and signatures. Numeric path checks apply to embedded HTML data.,phase3/checks.csv
+Marker inventory,PASS,"42 dated markers, 8 narratives. Dates and precision verified against the supplied source register.",phase4/boom_checks.csv
+Daily timestamps,PASS,Checked 24,phase4/boom_checks.csv
+Last traded month,PASS,24 series. 3 long-holiday months separately verified against XSHG.,phase4/boom_checks.csv
+Shiller receipt,PASS,Checked 1,phase4/boom_checks.csv
+Supplementary source counts,PASS,Checked 15,phase4/boom_checks.csv
+BoE policy and bill clocks,PASS,M9 column C for month-end policy. G less D for the spread between monthly averages.,phase4/boom_checks.csv
+Native spread units,PASS,Checked 3,phase4/boom_checks.csv
+Completed reference months,PASS,Checked 34,phase4/boom_checks.csv
+Market inventory,PASS,Checked 1,phase4/boom_checks.csv
+Supplementary receipt digests,PASS,Checked 22,phase4/boom_checks.csv
+Native official series,PASS,"BIS period-end CNY and JPY. Direct and inverted monthly-average sterling. BIS policy, OECD rates and RBA replication repo rates converted to bp.",phase4/boom_checks.csv
+Supplementary source register,PASS,Checked 1,phase4/boom_checks.csv
+Chart inventory,PASS,234 pages across the three chart books.,phase4/boom_checks.csv
+Chart directory,PASS,Checked 915,phase4/boom_checks.csv
+Marker market grid,PASS,"450 requests, 426 populated, 24 gaps.",phase4/boom_checks.csv
+Monthly availability,PASS,Checked 426,phase4/boom_checks.csv
+Marker precision and role,PASS,Checked 426,phase4/boom_checks.csv
+Current comparator,PASS,Checked 426,phase4/boom_checks.csv
+Historical separation,PASS,Checked 426,phase4/boom_checks.csv
+monthly dates,PASS,Checked 508,phase4/boom_checks.csv
+monthly units,PASS,Checked 508,phase4/boom_checks.csv
+monthly lead and SD,PASS,Single-month sample SD. Full available lead at the marker and twelve changes for price selection.,phase4/boom_checks.csv
+monthly horizons,PASS,"Checked 3,047",phase4/boom_checks.csv
+monthly forward and excursions,PASS,"3,047 monthly and 795 daily horizons. Worst error / (1 + |value|) 4.52e-12.",phase4/boom_checks.csv
+Monthly link,PASS,Checked 426,phase4/boom_checks.csv
+Chart dates and role,PASS,Checked 915,phase4/boom_checks.csv
+Chart coordinates,PASS,"68,191 ordinates and time offsets. Maximum error 5e-06.",phase4/boom_checks.csv
+Chart label,PASS,Checked 321,phase4/boom_checks.csv
+Chart marker description,PASS,Checked 585,phase4/boom_checks.csv
+Gap explanations,PASS,Checked 24,phase4/boom_checks.csv
+Truncated continuations,PASS,Checked 1,phase4/boom_checks.csv
+Shared Dow window,PASS,The two corporate stories use one shared main Dow path.,phase4/boom_checks.csv
+All plotted lines reviewed,PASS,Checked 3,phase4/boom_checks.csv
+Paper tenor change,PASS,Government instrument changes from 1928-04 through 1928-06. The two corporate clocks share these observations.,phase4/boom_checks.csv
+Session event date,PASS,112 first strictly later closes. 47 end-of-period observations.,phase4/boom_checks.csv
+Session chart link,PASS,Checked 159,phase4/boom_checks.csv
+Session separation,PASS,Checked 159,phase4/boom_checks.csv
+daily dates,PASS,Checked 159,phase4/boom_checks.csv
+daily units,PASS,Checked 159,phase4/boom_checks.csv
+Daily risk count,PASS,Checked 159,phase4/boom_checks.csv
+daily lead and SD,PASS,"Sample SD using the latest sixty changes, or the entire available shorter prefix.",phase4/boom_checks.csv
+daily horizons,PASS,Checked 795,phase4/boom_checks.csv
+daily forward and excursions,PASS,Checked 795,phase4/boom_checks.csv
+Session coverage,PASS,Checked 1,phase4/boom_checks.csv
+Stage windows,PASS,Checked 1,phase4/boom_checks.csv
+Every stage month,PASS,Checked 7,phase4/boom_checks.csv
+Stage distance,PASS,"792 eligible of 1,008 months across 7 distinct windows. Largest absolute gap 4.45e-11.",phase4/boom_checks.csv
+Nearest eligible month,PASS,Checked 7,phase4/boom_checks.csv
+Documented marker comparison,PASS,"Marker rank by path distance, 1 closest. UK_RAIL 116/120, US_RAIL 28/264, US_POWER_AUTO 69/120, JP_PROPERTY 53/60, US_TELECOM 84/96, CN_INFRA outside, US_SHALE 52/72.",phase4/boom_checks.csv
+Same selected month,PASS,Checked 75,phase4/boom_checks.csv
+Missing stage windows,PASS,Checked 216,phase4/boom_checks.csv
+Stage market coverage,PASS,"75 synchronized comparisons, 2 with abbreviated leads.",phase4/boom_checks.csv
+Report file targets,PASS,Checked 136,phase4/boom_checks.csv
+Reported tables,PASS,Checked 112,phase4/boom_checks.csv
+Report coverage,PASS,Checked 1,phase4/boom_checks.csv
+Reported equity counts,PASS,One-year counts and medians across 7 distinct equity clocks.,phase4/boom_checks.csv
+PNG inventory,PASS,23 cover images. Numerical comparison uses all HTML coordinates.,phase4/boom_checks.csv
+Policy change dates,PASS,128 starts verified against policy-rate changes.,phase4/event_checks.csv
+Event outcomes,PASS,"6,367 windows and native returns across 29 series.",phase4/event_checks.csv
+Event plots,PASS,"1,684 pages reconciled to full event dates.",phase4/event_checks.csv
+Event replay,PASS,"Independent offline rebuild from public receipts, including PNG and HTML bytes.",phase4/event_checks.csv
+Cutoff and latest SPX print,PASS,1 check.,phase5/companion_checks.csv
+One SPX date per collection,PASS,4 checks.,phase5/companion_checks.csv
+SPX date union,PASS,"1 check. 170 distinct dates. CORE 22, WIDER 75, BOTH 72, DROP 80.",phase5/companion_checks.csv
+SPX labels and source paths,PASS,680 checks.,phase5/companion_checks.csv
+SPX target sessions,PASS,"1,020 checks.",phase5/companion_checks.csv
+Full companion inventory,PASS,1 check.,phase5/companion_checks.csv
+Every date and market,PASS,28 checks.,phase5/companion_checks.csv
+Date flags and outcome,PASS,"4,760 checks.",phase5/companion_checks.csv
+Three-day local anchor mapping,PASS,"4,760 checks.",phase5/companion_checks.csv
+"Horizon dates, market holidays and breaks",PASS,"28,560 checks.",phase5/companion_checks.csv
+Local moves and missing observations,PASS,"28,560 checks. Maximum absolute difference 4.995e-11.",phase5/companion_checks.csv
+Only measured histories have overlays,PASS,"4,760 checks.",phase5/companion_checks.csv
+Dated overlays and local anchors,PASS,"2,681 checks.",phase5/companion_checks.csv
+Companion plotted coordinates,PASS,"231,849 checks. Elapsed months and moves rounded to five decimal places.",phase5/companion_checks.csv
+Unique local line and correct SPX case,PASS,"2,208 checks.",phase5/companion_checks.csv
+Per-market coverage and denominators,PASS,532 checks.,phase5/companion_checks.csv
+All local charts accounted for,PASS,"1 check. 2,208 historical lines across 473 pages.",phase5/companion_checks.csv
+All summary rows including empty groups,PASS,1 check.,phase5/companion_checks.csv
+Scenario denominator,PASS,336 checks.,phase5/companion_checks.csv
+Conditional medians and available counts,PASS,"2,016 checks.",phase5/companion_checks.csv
+Terminal composition and range,PASS,336 checks.,phase5/companion_checks.csv
+Complete lookback grid,PASS,1 check.,phase5/companion_checks.csv
+Stored ranks for every length,PASS,"67,680 checks.",phase5/companion_checks.csv
+"Lookback dates, spacing and separation",PASS,"13,536 checks.",phase5/companion_checks.csv
+Reused dates across adjacent lengths,PASS,"13,536 checks.",phase5/companion_checks.csv
+Five-match medians and middle endpoint dates,PASS,"54,144 checks. Repriced from native closes and the six-way date intersection. Maximum absolute difference 5.329e-14.",phase5/companion_checks.csv
+Lookback keys and SPX basket leg,PASS,"13,536 checks.",phase5/companion_checks.csv
+Published lookback links,PASS,217 checks.,phase5/companion_checks.csv
+Source clocks and order,PASS,31 checks.,phase5/diagnostic_checks.csv
+US clock and freeze,PASS,1 checks.,phase5/diagnostic_checks.csv
+TFF eligibility and contracts,PASS,5 checks.,phase5/diagnostic_checks.csv
+Weekly publication chronology,PASS,13 checks.,phase5/diagnostic_checks.csv
+Weekly published calendar or earlier proxy,PASS,13 checks.,phase5/diagnostic_checks.csv
+CFTC report spans and net positions,PASS,13 checks.,phase5/diagnostic_checks.csv
+CFTC raw midranks,PASS,13 checks.,phase5/diagnostic_checks.csv
+Legacy and disaggregated after-close lag,PASS,8 checks.,phase5/diagnostic_checks.csv
+Flow and country order,PASS,12 checks.,phase5/diagnostic_checks.csv
+C01 lag respects release and edition,PASS,5 checks.,phase5/diagnostic_checks.csv
+Funding holidays and positive lag,PASS,"3 checks. 3 observation pairs use a different CP reference than the simple weekday clock, 3 changes differ and 2 become unavailable.",phase5/diagnostic_checks.csv
+SPX labels and sample clocks,PASS,295 checks.,phase5/diagnostic_checks.csv
+Report provenance files,PASS,2 checks.,phase5/diagnostic_checks.csv
+Current metric coverage,PASS,1 checks. 104 recomputed inputs.,phase5/diagnostic_checks.csv
+Watch series coverage,PASS,1 checks.,phase5/diagnostic_checks.csv
+Current estimates and ages,PASS,416 checks.,phase5/diagnostic_checks.csv
+First valid publication and SPX use,PASS,208 checks.,phase5/diagnostic_checks.csv
+Clock bounds and transition windows,PASS,104 checks. 50 rolling reference dates across 7 measures required a later release because an earlier input became available after the last one.,phase5/diagnostic_checks.csv
+Unique and complete diagnostic panel,PASS,"1 checks. 30,680 historical cells on 295 SPX dates in 7 overlapping groups.",phase5/diagnostic_checks.csv
+Past readings and release dates,PASS,"92,040 checks.",phase5/diagnostic_checks.csv
+"Past memberships, trend state and chart keys",PASS,"122,720 checks.",phase5/diagnostic_checks.csv
+Group diagnostics coverage,PASS,1 checks. 728 rows.,phase5/diagnostic_checks.csv
+Technical cells coverage,PASS,1 checks. 42 rows.,phase5/diagnostic_checks.csv
+"All diagnostic medians, quartiles and counts",PASS,"11,648 checks.",phase5/diagnostic_checks.csv
+Comparisons to current readings,PASS,"5,096 checks.",phase5/diagnostic_checks.csv
+Six trend and momentum states,PASS,336 checks.,phase5/diagnostic_checks.csv
+Initial change available at stated endpoints,PASS,"9,141 checks.",phase5/diagnostic_checks.csv
+Day-five trend identity,PASS,295 checks.,phase5/diagnostic_checks.csv
+Funding comparison print spacing,PASS,1 checks. Five available CP prints span 7 to 26 calendar days. 7 of 113 span more than two weeks.,phase5/diagnostic_checks.csv
+Early endpoints coverage,PASS,"1 checks. 1,180 rows.",phase5/diagnostic_checks.csv
+Dates and residual returns excluding initial change,PASS,"7,080 checks.",phase5/diagnostic_checks.csv
+Return recomposition,PASS,"1,180 checks.",phase5/diagnostic_checks.csv
+Every initial cross-market move,PASS,"22,420 checks.",phase5/diagnostic_checks.csv
+"Individual and joint flags, missing retained",PASS,"38,940 checks.",phase5/diagnostic_checks.csv
+Condition tables coverage,PASS,"1 checks. 1,386 rows.",phase5/diagnostic_checks.csv
+Move summaries coverage,PASS,1 checks. 532 rows.,phase5/diagnostic_checks.csv
+Initial group moves and units,PASS,"9,044 checks.",phase5/diagnostic_checks.csv
+Conditional counts and remaining returns,PASS,"24,948 checks.",phase5/diagnostic_checks.csv
+Scenario link to correct historical close,PASS,295 checks.,phase5/diagnostic_checks.csv
+Complete plot book,PASS,"1 checks. 480 pages with 2,294 distinct historical overlays.",phase5/diagnostic_checks.csv
+Chart index coverage,PASS,"1 checks. 2,774 rows.",phase5/diagnostic_checks.csv
+Every early observation links to its date where plottable,PASS,"22,420 checks.",phase5/diagnostic_checks.csv
+"Correct chart count, units and titles",PASS,480 checks.,phase5/diagnostic_checks.csv
+Dated live and historical overlays,PASS,"13,870 checks.",phase5/diagnostic_checks.csv
+"Chart index labels, dates and links",PASS,"24,966 checks.",phase5/diagnostic_checks.csv
+"Path lengths, zeros and break masks",PASS,"2,774 checks.",phase5/diagnostic_checks.csv
+Publication no later than plotted session,PASS,"2,774 checks.",phase5/diagnostic_checks.csv
+Every plotted path value,PASS,"2,774 checks. 239,017 finite coordinates, 509 internal gaps. Maximum deviations 4.915296e-06 and 4.999926e-06 with five-place rounding.",phase5/diagnostic_checks.csv
+PNG inventory,PASS,1 checks.,phase5/diagnostic_checks.csv
+Markdown links and diagnostic plot anchors,PASS,61 checks.,phase5/diagnostic_checks.csv
+Diagnostic lead and group sizes,PASS,8 checks.,phase5/diagnostic_checks.csv
+Every current-state markdown row,PASS,7 checks.,phase5/diagnostic_checks.csv
+All diagnostic markdown values and classifications,PASS,104 checks.,phase5/diagnostic_checks.csv
+Matched close included in five-price reference,PASS,2 checks.,phase5/diagnostic_checks.csv
+"Early report lead, denominators and return horizons",PASS,9 checks.,phase5/diagnostic_checks.csv
+Every early report table cell and linked series,PASS,108 checks. 108 printed data rows.,phase5/diagnostic_checks.csv
+Input close integrity and public cutoff,PASS,3 checks.,phase5/scenario_checks.csv
+NYSE session calendar,PASS,"9 checks. 31 forward closes, 12 through first month-end.",phase5/scenario_checks.csv
+"Current volatility, prior changes, drawdown",PASS,5 checks.,phase5/scenario_checks.csv
+Unique source keys,PASS,822 checks.,phase5/scenario_checks.csv
+Wide private and public dates,PASS,7 checks.,phase5/scenario_checks.csv
+Wide source clocks,PASS,35 checks.,phase5/scenario_checks.csv
+Macro reference month,PASS,55 checks.,phase5/scenario_checks.csv
+Policy and event clocks,PASS,138 checks.,phase5/scenario_checks.csv
+Published row counts,PASS,2 checks.,phase5/scenario_checks.csv
+No double-counted or stray source keys,PASS,822 checks.,phase5/scenario_checks.csv
+"Source rank, date and matching clock",PASS,3593 checks.,phase5/scenario_checks.csv
+Source plot path and anchor,PASS,822 checks.,phase5/scenario_checks.csv
+Complete source universe including exclusions,PASS,1 checks. 822 sources across 62 lenses.,phase5/scenario_checks.csv
+Plotted match in phase1/atlas.html,PASS,65 checks.,phase5/scenario_checks.csv
+Plotted match in phase1/wide/paths_G_N.html,PASS,5 checks.,phase5/scenario_checks.csv
+Plotted match in phase1/wide/paths_O_T.html,PASS,10 checks.,phase5/scenario_checks.csv
+Plotted match in phase1/wide/paths_A_F.html,PASS,5 checks.,phase5/scenario_checks.csv
+Plotted match in phase1/wide/paths_U_Z.html,PASS,15 checks.,phase5/scenario_checks.csv
+Credit paths expose only the SPX leg,PASS,10 checks.,phase5/scenario_checks.csv
+Plotted match in phase2/history_paths.html,PASS,20 checks.,phase5/scenario_checks.csv
+Plotted match in phase3/macro_paths.html,PASS,55 checks.,phase5/scenario_checks.csv
+Plotted match in phase4/event_paths.html,PASS,138 checks.,phase5/scenario_checks.csv
+Plotted match in phase4/boom_sessions.html,PASS,5 checks.,phase5/scenario_checks.csv
+Plotted match in phase4/boom_stage.html,PASS,7 checks.,phase5/scenario_checks.csv
+Plotted match in phase5/seasonal.html,PASS,23 checks.,phase5/scenario_checks.csv
+Plotted match in phase1/divergence_paths.html,PASS,166 checks.,phase5/scenario_checks.csv
+Plotted match in phase5/scenarios.html,PASS,308 checks.,phase5/scenario_checks.csv
+SPX anchor and terminal dates,PASS,3212 checks.,phase5/scenario_checks.csv
+"Trailing changes, screens and volatility",PASS,5621 checks.,phase5/scenario_checks.csv
+Returns across all segments,PASS,8030 checks.,phase5/scenario_checks.csv
+Excursions and dates of extremes,PASS,4818 checks.,phase5/scenario_checks.csv
+Realized categories and secondary threshold,PASS,2409 checks.,phase5/scenario_checks.csv
+Precedence and non-overlap with current path,PASS,803 checks.,phase5/scenario_checks.csv
+All and only eligible continuations,PASS,"1 checks. 803 rows, 619 distinct anchor sessions.",phase5/scenario_checks.csv
+Excluded rows and reasons,PASS,1 checks. 19 excluded across 3 reasons.,phase5/scenario_checks.csv
+Core and additional lens order,PASS,1 checks. Re-selection shares 16 dates. Core and extended results are dependent.,phase5/scenario_checks.csv
+Conditional screens spaced 60 sessions,PASS,"3 checks. Other raw collections can overlap. Adjacent pairs less than 31 apart {'DIVERGE': 95, 'ECB_CUT': 1, 'NIGHT': 10, 'TARIFF': 1}.",phase5/scenario_checks.csv
+CORE rank priority and rejection reason,PASS,803 checks.,phase5/scenario_checks.csv
+CORE separated terminal windows,PASS,"1 checks. 22 dates, minimum 68 sessions apart. 13 with both trailing moves negative.",phase5/scenario_checks.csv
+EXTENDED rank priority and rejection reason,PASS,803 checks.,phase5/scenario_checks.csv
+EXTENDED separated terminal windows,PASS,"1 checks. 75 dates, minimum 61 sessions apart. 37 with both trailing moves negative.",phase5/scenario_checks.csv
+Lens and combined summary coverage,PASS,1 checks.,phase5/scenario_checks.csv
+All summary counts and collection links,PASS,780 checks.,phase5/scenario_checks.csv
+All summary quantiles and extremes,PASS,650 checks.,phase5/scenario_checks.csv
+Mutually exclusive terminal categories,PASS,65 checks.,phase5/scenario_checks.csv
+Fixed horizon and actual calendar clock,PASS,92 checks. 18 of 23 seasonal end dates differ. Signs differ for 2 first-period and 3 total changes.,phase5/scenario_checks.csv
+Independent placement of joint severity screen,PASS,3 checks. 72 BOTH dates share 60 with spaced DROP and 31 with spaced SHOCK.,phase5/scenario_checks.csv
+Historical sample mix,PASS,"5 checks. Unique anchors before 1970-01-01 by group {'CORE': 1, 'EXTENDED': 14, 'BOTH': 36, 'DROP': 42, 'SHOCK': 71}.",phase5/scenario_checks.csv
+Longer exclusion reserve for severity screens,PASS,"1 checks. Before spacing, 0 raw or scaled hits in the extra 29 sessions reserved beyond the common horizon.",phase5/scenario_checks.csv
+Primary row figure and slot,PASS,1606 checks.,phase5/scenario_checks.csv
+All expected chart pages exactly once,PASS,1 checks.,phase5/scenario_checks.csv
+All expected chart lines exactly once,PASS,1 checks.,phase5/scenario_checks.csv
+Case plots only for retained core dates,PASS,803 checks.,phase5/scenario_checks.csv
+"Plot size, axis and units",PASS,208 checks.,phase5/scenario_checks.csv
+"Chartbook line dates, labels and zero",PASS,5900 checks.,phase5/scenario_checks.csv
+"Index dates, labels, clock and links",PASS,10620 checks.,phase5/scenario_checks.csv
+Lead-in and continuation lengths,PASS,1180 checks.,phase5/scenario_checks.csv
+Every plotted coordinate,PASS,"1180 checks. 102,112 points in 208 pages. Max axis and ordinate error 4.9153e-06 and 4.99997e-06. Figure rounding is five decimals.",phase5/scenario_checks.csv
+Realized category annotations,PASS,803 checks.,phase5/scenario_checks.csv
+All requested first pages and case images,PASS,1 checks.,phase5/scenario_checks.csv
+PNG file header,PASS,17 checks.,phase5/scenario_checks.csv
+Annual coverage,PASS,139 eligible of 140 market-years,phase5/seasonal_checks.csv
+Observed anchors and month ends,PASS,139 matched and both month ends checked,phase5/seasonal_checks.csv
+Close arithmetic,PASS,417 forward moves and available prior returns,phase5/seasonal_checks.csv
+Distributions,PASS,30 summary rows reconciled to year-by-year CSV,phase5/seasonal_checks.csv
+Every chart,PASS,"72 pages, 415 lines, 19,660 date and return coordinates",phase5/seasonal_checks.csv
+Reader links,PASS,24 local file and overlay links,phase5/seasonal_checks.csv
+Ordered source sessions through cutoff,PASS,21 checks.,phase5/synthesis_checks.csv
+"Current SPX cutoff, distances and scale",PASS,7 checks.,phase5/synthesis_checks.csv
+Raw and excluded counts,PASS,2 checks.,phase5/synthesis_checks.csv
+Every scenario terminal sign and trajectory,PASS,"19,272 checks.",phase5/synthesis_checks.csv
+All daily sample splits and cases,PASS,1 checks. 86 collections with 344 total summary rows.,phase5/synthesis_checks.csv
+"Daily counts, membership, timestamps and ranges",PASS,"6,880 checks.",phase5/synthesis_checks.csv
+Daily subgroup medians,PASS,"6,192 checks.",phase5/synthesis_checks.csv
+Spacing across pooled daily dates,PASS,7 checks.,phase5/synthesis_checks.csv
+Pre-match rank independent of outcome,PASS,1 checks.,phase5/synthesis_checks.csv
+Global case ordering and source values,PASS,"1,656 checks.",phase5/synthesis_checks.csv
+"Rank in case, page and slot",PASS,432 checks.,phase5/synthesis_checks.csv
+Complete case page and line counts,PASS,1 checks.,phase5/synthesis_checks.csv
+Chart clocks and units,PASS,30 checks.,phase5/synthesis_checks.csv
+Case line anchors and annotations,PASS,870 checks.,phase5/synthesis_checks.csv
+Case chart index links and dates,PASS,"1,566 checks.",phase5/synthesis_checks.csv
+Fixed daily SD across lead and continuation,PASS,"174 checks. 30 pages, 174 lines and 8,118 coordinate pairs.",phase5/synthesis_checks.csv
+Retrospective case notes,PASS,144 checks.,phase5/synthesis_checks.csv
+Case PNG files,PASS,4 checks.,phase5/synthesis_checks.csv
+"Backdrop timing, provenance and hindsight",PASS,72 checks. 6 later events. Recession and landmark descriptions are retrospective. Rank replication uses only prices.,phase5/synthesis_checks.csv
+One fully covered equity lane per macro group,PASS,11 checks.,phase5/synthesis_checks.csv
+No duplicate milestone windows,PASS,1 checks.,phase5/synthesis_checks.csv
+Complete monthly choices,PASS,1 checks.,phase5/synthesis_checks.csv
+Complete monthly summary,PASS,1 checks.,phase5/synthesis_checks.csv
+"Source month, series, phase and exact link",PASS,504 checks.,phase5/synthesis_checks.csv
+"Monthly coverage, no gaps and correct endpoint convention",PASS,84 checks.,phase5/synthesis_checks.csv
+"Native monthly plot coordinates, alignment and scale",PASS,"84 checks. 2,100 coordinates. Phase 2 and boom stage use SD, macro and milestone use percent.",phase5/synthesis_checks.csv
+Monthly SD from native lead-in changes,PASS,"84 checks. 84 anchors across 16 groups. Prior return counts {12: 77, 24: 7}.",phase5/synthesis_checks.csv
+Month-end signed outcome and square-root horizon threshold,PASS,504 checks.,phase5/synthesis_checks.csv
+Monthly summaries and sign denominators,PASS,528 checks.,phase5/synthesis_checks.csv
+Common denominator across monthly horizons,PASS,48 checks.,phase5/synthesis_checks.csv
+Markdown tables in monthly_evidence,PASS,25 checks.,phase5/synthesis_checks.csv
+Macro narrative grouped on one month,PASS,55 checks.,phase5/synthesis_checks.csv
+No annual missing denominator,PASS,6 checks.,phase5/synthesis_checks.csv
+Separate JST annual windows,PASS,8 checks.,phase5/synthesis_checks.csv
+Prose numbers in daily_evidence,PASS,24 checks.,phase5/synthesis_checks.csv
+Markdown tables in daily_evidence,PASS,152 checks.,phase5/synthesis_checks.csv
+"Actual seasonal clocks, endpoints and returns",PASS,60 checks.,phase5/synthesis_checks.csv
+Markdown tables in desk_balance,PASS,36 checks.,phase5/synthesis_checks.csv
+Prose numbers in synthesis,PASS,174 checks.,phase5/synthesis_checks.csv
+Daily horizon labels sorted by actual session,PASS,1 checks.,phase5/synthesis_checks.csv
+Markdown tables in synthesis,PASS,52 checks.,phase5/synthesis_checks.csv
+Selected illustrative contrast on first page,PASS,1 checks. The same-year pair is deliberately selected on opposite outcomes.,phase5/synthesis_checks.csv
+Contrast inputs dated at or before match,PASS,10 checks.,phase5/synthesis_checks.csv
+Contrast forward plots assigned to correct date,PASS,8 checks.,phase5/synthesis_checks.csv
+Contrast mentions the stronger episode's actual trough,PASS,1 checks.,phase5/synthesis_checks.csv
+Prose numbers in desk_balance,PASS,21 checks.,phase5/synthesis_checks.csv
+Dated desk branch quotes,PASS,16 checks.,phase5/synthesis_checks.csv
+Desk publication and reference bounds,PASS,16 checks.,phase5/synthesis_checks.csv
+Paired crowding needs two dated observations,PASS,1 checks.,phase5/synthesis_checks.csv
+Dollar clocks and independent yield residual,PASS,2 checks.,phase5/synthesis_checks.csv
+No missing-value tokens in reports,PASS,1 checks.,phase5/synthesis_checks.csv
+One-sided middle-half descriptions,PASS,9 checks.,phase5/synthesis_checks.csv
+Tenor references and native clock,PASS,3 checks.,phase5/synthesis_checks.csv
+Macro feature weights reproduce distance shares,PASS,1 checks. 2 of 2 valuation inputs lack a real-time publication stamp. Reference months cannot establish vintage availability.,phase5/synthesis_checks.csv
+Historical operating cash ratio,PASS,1 checks.,phase5/synthesis_checks.csv
+Operating cash and capex ratio attribution,PASS,1 checks. 2 of 2 telecom clocks precede the fiscal year-end of the quoted issuer. Retrospective comparison.,phase5/synthesis_checks.csv
+Telecom marker and price-stage continuation,PASS,2 checks.,phase5/synthesis_checks.csv
+Tariff event dates cross-linked to session windows,PASS,"1 checks. Disjoint continuations among 5 tariff matches, 3 at 60 sessions and 4 at 31.",phase5/synthesis_checks.csv
+Companion rows matched to SPX cases,PASS,45 checks.,phase5/synthesis_checks.csv
+Missing companion closes stay out,PASS,45 checks.,phase5/synthesis_checks.csv
+Individual companion close dates and return units,PASS,"1,488 checks.",phase5/synthesis_checks.csv
+Rebuilt local terminal counts and medians,PASS,225 checks.,phase5/synthesis_checks.csv
+Companion chart routing and counts,PASS,45 checks.,phase5/synthesis_checks.csv
+Internal markdown links and images,PASS,379 checks.,phase5/synthesis_checks.csv
+Every referenced chart key resolves,PASS,321 checks.,phase5/synthesis_checks.csv
+External links match source register,PASS,29 checks. Attribution and URL matching only. No claim of current remote availability.,phase5/synthesis_checks.csv
+All daily and common paths have two swings,PASS,1 comparisons.,code/check_overlay_coverage.py
+All divergence episodes covered,PASS,1 comparisons.,code/check_overlay_coverage.py
+All event outcomes covered,PASS,1 comparisons.,code/check_overlay_coverage.py
+All issuer and equipment points cited,PASS,1 comparisons.,code/check_overlay_coverage.py
+All supported menu lengths,PASS,244 comparisons.,code/check_overlay_coverage.py
+Annual country comparison dates,PASS,24 comparisons.,code/check_overlay_coverage.py
+Annual country comparison moves,PASS,72 comparisons.,code/check_overlay_coverage.py
+CSV chart links and fragments,PASS,"131,468 comparisons.",code/check_overlay_coverage.py
+CSV dates and legend slots for boom_paths,PASS,543 comparisons.,code/check_overlay_coverage.py
+CSV dates and legend slots for boom_sessions,PASS,201 comparisons.,code/check_overlay_coverage.py
+CSV dates and legend slots for boom_stage,PASS,171 comparisons.,code/check_overlay_coverage.py
+CSV dates and legend slots for brief,PASS,"1,798 comparisons.",code/check_overlay_coverage.py
+CSV dates and legend slots for case_paths,PASS,174 comparisons.,code/check_overlay_coverage.py
+CSV dates and legend slots for companions,PASS,"2,681 comparisons.",code/check_overlay_coverage.py
+CSV dates and legend slots for diagnostic_paths,PASS,"2,774 comparisons.",code/check_overlay_coverage.py
+CSV dates and legend slots for history_paths,PASS,"17,028 comparisons.",code/check_overlay_coverage.py
+CSV dates and legend slots for macro_paths,PASS,"2,767 comparisons.",code/check_overlay_coverage.py
+CSV dates and legend slots for macro_signatures,PASS,672 comparisons.,code/check_overlay_coverage.py
+CSV dates and legend slots for scenarios,PASS,"1,180 comparisons.",code/check_overlay_coverage.py
+CSV dates and legend slots for seasonal,PASS,415 comparisons.,code/check_overlay_coverage.py
+Capex observations and native values,PASS,365 comparisons.,code/check_overlay_coverage.py
+Combined cases tied to a scenario occurrence,PASS,972 comparisons.,code/check_overlay_coverage.py
+Companion date links to source SPX path,PASS,249 comparisons.,code/check_overlay_coverage.py
+Companion index snapshots and dates,PASS,"28,560 comparisons.",code/check_overlay_coverage.py
+Companion summaries point to valid overlays,PASS,"1,455 comparisons.",code/check_overlay_coverage.py
+Credit restrictions identified,PASS,244 comparisons.,code/check_overlay_coverage.py
+Daily current reference,PASS,498 comparisons.,code/check_overlay_coverage.py
+Daily historical ordinates,PASS,"9,840 comparisons.",code/check_overlay_coverage.py
+Daily map covers every selected row,PASS,1 comparisons.,code/check_overlay_coverage.py
+Daily matches and basket leg dates,PASS,"2,460 comparisons.",code/check_overlay_coverage.py
+Dated broad-universe index,PASS,244 comparisons.,code/check_overlay_coverage.py
+Diagnostic paths have dated SPX counterparts,PASS,"2,294 comparisons.",code/check_overlay_coverage.py
+"Divergence dates, rolls and truncated legs",PASS,"1,458 comparisons.",code/check_overlay_coverage.py
+Each available companion has a chart,PASS,"4,760 comparisons.",code/check_overlay_coverage.py
+Event alignment and complete date ranges,PASS,"30,505 comparisons.",code/check_overlay_coverage.py
+Event clocks reflect observed close offsets,PASS,"12,734 comparisons.",code/check_overlay_coverage.py
+Event dates and move table,PASS,"31,835 comparisons.",code/check_overlay_coverage.py
+Event page legend size,PASS,"1,684 comparisons.",code/check_overlay_coverage.py
+"Event window dates, incl. immediate paths",PASS,"6,367 comparisons.",code/check_overlay_coverage.py
+Every diagnostic date has an SPX path,PASS,1 comparisons.,code/check_overlay_coverage.py
+Every historical event has 60 later closes,PASS,"6,367 comparisons.",code/check_overlay_coverage.py
+Every historical path tied to ledger in boom_sessions,PASS,1 comparisons.,code/check_overlay_coverage.py
+Every historical path tied to ledger in companions,PASS,1 comparisons.,code/check_overlay_coverage.py
+Every historical path tied to ledger in history_paths,PASS,1 comparisons.,code/check_overlay_coverage.py
+Every historical path tied to ledger in jst_world,PASS,1 comparisons.,code/check_overlay_coverage.py
+Every historical path tied to ledger in macro_paths,PASS,1 comparisons.,code/check_overlay_coverage.py
+Every historical path tied to ledger in seasonal,PASS,1 comparisons.,code/check_overlay_coverage.py
+Every legend exported for boom_paths,PASS,1 comparisons.,code/check_overlay_coverage.py
+Every legend exported for boom_sessions,PASS,1 comparisons.,code/check_overlay_coverage.py
+Every legend exported for boom_stage,PASS,1 comparisons.,code/check_overlay_coverage.py
+Every legend exported for brief,PASS,1 comparisons.,code/check_overlay_coverage.py
+Every legend exported for case_paths,PASS,1 comparisons.,code/check_overlay_coverage.py
+Every legend exported for companions,PASS,1 comparisons.,code/check_overlay_coverage.py
+Every legend exported for diagnostic_paths,PASS,1 comparisons.,code/check_overlay_coverage.py
+Every legend exported for history_paths,PASS,1 comparisons.,code/check_overlay_coverage.py
+Every legend exported for macro_paths,PASS,1 comparisons.,code/check_overlay_coverage.py
+Every legend exported for macro_signatures,PASS,1 comparisons.,code/check_overlay_coverage.py
+Every legend exported for scenarios,PASS,1 comparisons.,code/check_overlay_coverage.py
+Every legend exported for seasonal,PASS,1 comparisons.,code/check_overlay_coverage.py
+Every tenor opens the same five dates,PASS,"13,536 comparisons.",code/check_overlay_coverage.py
+Every wide selection has its exact plotted rank,PASS,"2,545,345 comparisons.",code/check_overlay_coverage.py
+Every year selection can be opened in the SPX viewer,PASS,"218,082 comparisons.",code/check_overlay_coverage.py
+Explicit paired snapshot,PASS,2 comparisons.,code/check_overlay_coverage.py
+Individual case date in scenario panel,PASS,22 comparisons.,code/check_overlay_coverage.py
+Local-market dates and companion lines,PASS,"2,208 comparisons.",code/check_overlay_coverage.py
+Long history dates by frequency,PASS,"14,190 comparisons.",code/check_overlay_coverage.py
+Long history ordinates,PASS,"42,630 comparisons.",code/check_overlay_coverage.py
+Month axis matches both labelled endpoints,PASS,"28,803 comparisons.",code/check_overlay_coverage.py
+Native outcomes and chart heights for boom_paths,PASS,"2,555 comparisons.",code/check_overlay_coverage.py
+Native outcomes and chart heights for boom_sessions,PASS,795 comparisons.,code/check_overlay_coverage.py
+Native outcomes and chart heights for boom_stage,PASS,492 comparisons.,code/check_overlay_coverage.py
+Native outcomes and chart heights for macro_paths,PASS,"6,774 comparisons.",code/check_overlay_coverage.py
+No gap in any plotted wide segment,PASS,249 comparisons.,code/check_overlay_coverage.py
+One outcome leg per plotted wide curve,PASS,249 comparisons.,code/check_overlay_coverage.py
+Phone date picker covers the complete main sample once,PASS,1 comparisons.,code/check_overlay_coverage.py
+"Phone edition reproduces dates, clocks, values and outcomes",PASS,"1,798 comparisons.",code/check_overlay_coverage.py
+"Readable, nonempty PNG",PASS,403 comparisons.,code/check_overlay_coverage.py
+Reference and history on each page,PASS,"5,307 comparisons.",code/check_overlay_coverage.py
+Rendered Markdown files and fragments,PASS,"2,327 comparisons.",code/check_overlay_coverage.py
+SPX scenarios with dated post-match paths,PASS,803 comparisons.,code/check_overlay_coverage.py
+Scenario resolves to original source date,PASS,803 comparisons.,code/check_overlay_coverage.py
+Seasonal observations and continuations,PASS,343 comparisons.,code/check_overlay_coverage.py
+Session axes use integer lags,PASS,"1,702 comparisons.",code/check_overlay_coverage.py
+Source observations match boom_paths,PASS,426 comparisons.,code/check_overlay_coverage.py
+Source observations match boom_sessions,PASS,159 comparisons.,code/check_overlay_coverage.py
+Source observations match boom_stage,PASS,82 comparisons.,code/check_overlay_coverage.py
+Source observations match macro_paths,PASS,"2,258 comparisons.",code/check_overlay_coverage.py
+Swing panels reproduce each labelled leg,PASS,"5,916 comparisons.",code/check_overlay_coverage.py
+Symbols in each menu,PASS,4 comparisons.,code/check_overlay_coverage.py
+Tenor context current span,PASS,6 comparisons.,code/check_overlay_coverage.py
+Three legs in divergence,PASS,243 comparisons.,code/check_overlay_coverage.py
+Unique page identifiers,PASS,14 comparisons.,code/check_overlay_coverage.py
+Wide daily volatility ordinates,PASS,"415,876 comparisons.",code/check_overlay_coverage.py
+Wide dates and restricted SPX clocks,PASS,249 comparisons.,code/check_overlay_coverage.py
+Wide follow-through dates,PASS,249 comparisons.,code/check_overlay_coverage.py
+Wide index covers all searchable symbols,PASS,1 comparisons.,code/check_overlay_coverage.py
+Two-date menu and default dates,PASS,170 comparisons.,code/check_pairs.py
+"Paired market labels, membership, shared current path",PASS,"2,208 comparisons.",code/check_pairs.py
+"Paired changes, missing quotes and local close dates",PASS,"13,248 comparisons.",code/check_pairs.py
+Markets shared by two distinct dated histories,PASS,"95,459 comparisons.",code/check_pairs.py
+Selected initial indicators and actual reference and availability dates,PASS,"3,762 comparisons.",code/check_pairs.py
+Every highlighted date supplies the median in the corresponding broad overlay,PASS,"54,144 comparisons.",code/check_pairs.py
+Rendered file hashes,PASS,67 public artifacts.,phase1/manifest.json
+Rendered file hashes,PASS,235 public artifacts.,phase1/wide/manifest.json
+Replay fiscal_sources.md,PASS,"Byte-identical notes, sha256=108d0ad7f69cc732ebd12a864a5b823f0cf0c7856695f0666423fa5e281453f6",code/check_publisher_inputs.py
+Replay funding.md,PASS,"Byte-identical notes, sha256=e3617c2e6642233f18e63acf611777cfedcf90946ee6c10f97897f55342b1cc8",code/check_publisher_inputs.py
+Replayed original capture,PASS,31 output tables reproduce byte for byte.,code/check_publisher_inputs.py
+Refusal and outage guards,PASS,"4 source paths × 11 simulated failures. No alternate URL, redirect, fallback to an index, or retry after a refused receipt.",code/check_publisher_inputs.py
+Simulated publisher files (ready),PASS,24 output tables reproduce byte for byte.,code/check_publisher_inputs.py
+Simulated publisher files (direct),PASS,24 output tables reproduce byte for byte.,code/check_publisher_inputs.py
+Standalone publisher paths,PASS,16 first-party calls simulated. Both source notes and all output values verified.,code/check_publisher_inputs.py
+CPI release attribution,PASS,OECD extension cannot supply a BLS timestamp or trigger a false BLS validation error.,code/check_publisher_inputs.py
+Stage integrity,PASS,"Rejected modified bytes, cutoff changes, external C04_STAGED_HISTORY and raw index reuse. Tested in batch and in fiscal, funding, macro_extra.",code/check_publisher_inputs.py
+Incomplete or malformed capture,PASS,Fresh live inputs required even with prior. No staging on HTML or wrong publisher headers.,code/check_publisher_inputs.py
+BoE archive · Base replay matches every rates output,PASS,Offline capture. No live request.,code/check_rates_refresh.py
+BoE archive · Only the open IUDMNPY period was requested,PASS,Offline capture. No live request.,code/check_rates_refresh.py
+BoE archive · A closed-period-only cache also supports a fresh capture,PASS,Offline capture. No live request.,code/check_rates_refresh.py
+"BoE archive · HTTP 403 retains dated observations, receipts and explicit failure on replay",PASS,Offline capture. No live request.,code/check_rates_refresh.py
+BoE archive · Chained archive retains the original vintage without another live call,PASS,Offline capture. No live request.,code/check_rates_refresh.py
+BoE archive · No archive after refusal gives an actionable error and no retry,PASS,Offline capture. No live request.,code/check_rates_refresh.py
+"BoE archive · Official staged format only, self-contained replay after original removal",PASS,Offline capture. No live request.,code/check_rates_refresh.py
+BoE archive · New staged bytes take precedence without dropping an existing host refusal,PASS,Offline capture. No live request.,code/check_rates_refresh.py
+BoE archive · Damaged prior or replay bytes and future priors are rejected,PASS,Offline capture. No live request.,code/check_rates_refresh.py
+Source rollover · WTI,PASS,"10,430 original bars and 503 links byte-identical. Terminal and interior cases on 2026-12-22, 2027-01-21.",code/check_source_rollover.py
+Source rollover · NATGAS,PASS,"8,173 original bars and 395 links byte-identical. Terminal and interior cases on 2026-12-30, 2027-01-28.",code/check_source_rollover.py
+Source rollover · Clocks,PASS,13 year-end weekdays. Exchange clocks and 24-hour New York boundaries verified.,code/check_source_rollover.py
+Source rollover · Credit,PASS,6 available series round-tripped through the direct FRED CSV parser.,code/check_source_rollover.py
+CFTC reporting frequency change,PASS,"4,107 weekly records and 13 other COT series. A simulated cadence change preserves the original history.",code/check_desk_transition.py
+Calendar fixture · rising Friday · positive path disables loss-screen sets,PASS,"2026-10-09 m=15, h=35",code/check_rollover_synthesis.py
+Calendar fixture · rising Friday · independent exchange calendar,PASS,2026-10-09 h=35,code/check_rollover_synthesis.py
+"Calendar fixture · rising Friday · all scenario endpoints, groups and plots",PASS,"2026-10-09 493 histories, h=35",code/check_rollover_synthesis.py
+Calendar fixture · rising Friday · all producer branches complete,PASS,"2026-10-09 m=15, h=35",code/check_rollover_synthesis.py
+Calendar fixture · rising Friday · both synthesis timing tables,PASS,2026-10-09 2,code/check_rollover_synthesis.py
+"Calendar fixture · rising Friday · chronological horizon labels, table 1",PASS,"2026-10-09 [1, 5, 10, 20, 35]",code/check_rollover_synthesis.py
+"Calendar fixture · rising Friday · chronological horizon labels, table 2",PASS,"2026-10-09 [5, 20, 35]",code/check_rollover_synthesis.py
+Calendar fixture · rising Friday · no implied current selloff,PASS,2026-10-09 both current windows rising,code/check_rollover_synthesis.py
+Calendar fixture · rising Friday · no unsupported starting position relative to SMA5,PASS,2026-10-09 tested against the actual five-close average,code/check_rollover_synthesis.py
+Calendar fixture · rising Friday · no missing-value tokens in synthesis,PASS,2026-10-09 clean,code/check_rollover_synthesis.py
+Calendar fixture · rising Friday · no missing-value tokens in desk,PASS,2026-10-09 clean,code/check_rollover_synthesis.py
+Calendar fixture · rising Friday · loss group disabled in fixture,PASS,2026-10-09 given a positive trailing path,code/check_rollover_synthesis.py
+Calendar fixture · December closes before 31st · positive path disables loss-screen sets,PASS,"2023-12-29 m=0, h=21",code/check_rollover_synthesis.py
+Calendar fixture · December closes before 31st · independent exchange calendar,PASS,2023-12-29 h=21,code/check_rollover_synthesis.py
+"Calendar fixture · December closes before 31st · all scenario endpoints, groups and plots",PASS,"2023-12-29 430 histories, h=21",code/check_rollover_synthesis.py
+Calendar fixture · December closes before 31st · all producer branches complete,PASS,"2023-12-29 m=0, h=21",code/check_rollover_synthesis.py
+Calendar fixture · December closes before 31st · both synthesis timing tables,PASS,2023-12-29 2,code/check_rollover_synthesis.py
+"Calendar fixture · December closes before 31st · chronological horizon labels, table 1",PASS,"2023-12-29 [1, 5, 10, 20, 21]",code/check_rollover_synthesis.py
+"Calendar fixture · December closes before 31st · chronological horizon labels, table 2",PASS,"2023-12-29 [5, 20, 21]",code/check_rollover_synthesis.py
+Calendar fixture · December closes before 31st · no implied current selloff,PASS,2023-12-29 both current windows rising,code/check_rollover_synthesis.py
+Calendar fixture · December closes before 31st · no unsupported starting position relative to SMA5,PASS,2023-12-29 tested against the actual five-close average,code/check_rollover_synthesis.py
+Calendar fixture · December closes before 31st · no missing-value tokens in synthesis,PASS,2023-12-29 clean,code/check_rollover_synthesis.py
+Calendar fixture · December closes before 31st · no missing-value tokens in desk,PASS,2023-12-29 clean,code/check_rollover_synthesis.py
+Calendar fixture · December closes before 31st · loss group disabled in fixture,PASS,2023-12-29 given a positive trailing path,code/check_rollover_synthesis.py
+Calendar fixture · December closes before 31st · zero session stub,PASS,2023-12-29 each continuation starts at the first month-end,code/check_rollover_synthesis.py
+Calendar fixture · December closes before 31st · no current-date endpoint in calendar table,PASS,2023-12-29 no sessions remain in the first month,code/check_rollover_synthesis.py
+Calendar fixture · December closes before 31st · seasonal lead addresses month boundary,PASS,2023-12-29 no sessions remain in the first month,code/check_rollover_synthesis.py
+Calendar fixture · December closes before 31st · only next month in NDX all calendar row,PASS,2023-12-29 33 historical stubs excluded from these moves,code/check_rollover_synthesis.py
+Calendar fixture · December closes before 31st · only next month in NDX both calendar row,PASS,2023-12-29 6 historical stubs excluded from these moves,code/check_rollover_synthesis.py
+Calendar fixture · December closes before 31st · only next month in SPX all calendar row,PASS,2023-12-29 82 historical stubs excluded from these moves,code/check_rollover_synthesis.py
+Calendar fixture · December closes before 31st · only next month in SPX both calendar row,PASS,2023-12-29 18 historical stubs excluded from these moves,code/check_rollover_synthesis.py
+Calendar fixture · 20-session January · positive path disables loss-screen sets,PASS,"2021-12-31 m=0, h=20",code/check_rollover_synthesis.py
+Calendar fixture · 20-session January · independent exchange calendar,PASS,2021-12-31 h=20,code/check_rollover_synthesis.py
+"Calendar fixture · 20-session January · all scenario endpoints, groups and plots",PASS,"2021-12-31 384 histories, h=20",code/check_rollover_synthesis.py
+Calendar fixture · 20-session January · all producer branches complete,PASS,"2021-12-31 m=0, h=20",code/check_rollover_synthesis.py
+Calendar fixture · 20-session January · both synthesis timing tables,PASS,2021-12-31 2,code/check_rollover_synthesis.py
+"Calendar fixture · 20-session January · chronological horizon labels, table 1",PASS,"2021-12-31 [1, 5, 10, 20]",code/check_rollover_synthesis.py
+"Calendar fixture · 20-session January · chronological horizon labels, table 2",PASS,"2021-12-31 [5, 20]",code/check_rollover_synthesis.py
+Calendar fixture · 20-session January · no implied current selloff,PASS,2021-12-31 both current windows rising,code/check_rollover_synthesis.py
+Calendar fixture · 20-session January · no unsupported starting position relative to SMA5,PASS,2021-12-31 tested against the actual five-close average,code/check_rollover_synthesis.py
+Calendar fixture · 20-session January · no missing-value tokens in synthesis,PASS,2021-12-31 clean,code/check_rollover_synthesis.py
+Calendar fixture · 20-session January · no missing-value tokens in desk,PASS,2021-12-31 clean,code/check_rollover_synthesis.py
+Calendar fixture · 20-session January · loss group disabled in fixture,PASS,2021-12-31 given a positive trailing path,code/check_rollover_synthesis.py
+Calendar fixture · 20-session January · zero session stub,PASS,2021-12-31 each continuation starts at the first month-end,code/check_rollover_synthesis.py
+Calendar fixture · 20-session January · no current-date endpoint in calendar table,PASS,2021-12-31 no sessions remain in the first month,code/check_rollover_synthesis.py
+Calendar fixture · 20-session January · seasonal lead addresses month boundary,PASS,2021-12-31 no sessions remain in the first month,code/check_rollover_synthesis.py
+Calendar fixture · 20-session January · only next month in NDX all calendar row,PASS,2021-12-31 0 historical stubs excluded from these moves,code/check_rollover_synthesis.py
+Calendar fixture · 20-session January · only next month in NDX both calendar row,PASS,2021-12-31 0 historical stubs excluded from these moves,code/check_rollover_synthesis.py
+Calendar fixture · 20-session January · only next month in SPX all calendar row,PASS,2021-12-31 0 historical stubs excluded from these moves,code/check_rollover_synthesis.py
+Calendar fixture · 20-session January · only next month in SPX both calendar row,PASS,2021-12-31 0 historical stubs excluded from these moves,code/check_rollover_synthesis.py
+Calendar fixture · short January · positive path disables loss-screen sets,PASS,"2020-12-31 m=0, h=19",code/check_rollover_synthesis.py
+Calendar fixture · short January · independent exchange calendar,PASS,2020-12-31 h=19,code/check_rollover_synthesis.py
+"Calendar fixture · short January · all scenario endpoints, groups and plots",PASS,"2020-12-31 377 histories, h=19",code/check_rollover_synthesis.py
+Calendar fixture · short January · all producer branches complete,PASS,"2020-12-31 m=0, h=19",code/check_rollover_synthesis.py
+Calendar fixture · short January · both synthesis timing tables,PASS,2020-12-31 2,code/check_rollover_synthesis.py
+"Calendar fixture · short January · chronological horizon labels, table 1",PASS,"2020-12-31 [1, 5, 10, 19]",code/check_rollover_synthesis.py
+"Calendar fixture · short January · chronological horizon labels, table 2",PASS,"2020-12-31 [5, 19]",code/check_rollover_synthesis.py
+Calendar fixture · short January · no implied current selloff,PASS,2020-12-31 both current windows rising,code/check_rollover_synthesis.py
+Calendar fixture · short January · no unsupported starting position relative to SMA5,PASS,2020-12-31 tested against the actual five-close average,code/check_rollover_synthesis.py
+Calendar fixture · short January · no missing-value tokens in synthesis,PASS,2020-12-31 clean,code/check_rollover_synthesis.py
+Calendar fixture · short January · no missing-value tokens in desk,PASS,2020-12-31 clean,code/check_rollover_synthesis.py
+Calendar fixture · short January · loss group disabled in fixture,PASS,2020-12-31 given a positive trailing path,code/check_rollover_synthesis.py
+Calendar fixture · short January · zero session stub,PASS,2020-12-31 each continuation starts at the first month-end,code/check_rollover_synthesis.py
+Calendar fixture · short January · no current-date endpoint in calendar table,PASS,2020-12-31 no sessions remain in the first month,code/check_rollover_synthesis.py
+Calendar fixture · short January · seasonal lead addresses month boundary,PASS,2020-12-31 no sessions remain in the first month,code/check_rollover_synthesis.py
+Calendar fixture · short January · only next month in NDX all calendar row,PASS,2020-12-31 0 historical stubs excluded from these moves,code/check_rollover_synthesis.py
+Calendar fixture · short January · only next month in NDX both calendar row,PASS,2020-12-31 0 historical stubs excluded from these moves,code/check_rollover_synthesis.py
+Calendar fixture · short January · only next month in SPX all calendar row,PASS,2020-12-31 0 historical stubs excluded from these moves,code/check_rollover_synthesis.py
+Calendar fixture · short January · only next month in SPX both calendar row,PASS,2020-12-31 0 historical stubs excluded from these moves,code/check_rollover_synthesis.py
+Two complete builds,PASS,616 identical files across five phase folders. SHA-256 of the sorted digest map ffad0758b864ae3b5ff0882b70056ed9bcc2ebde3ce0fbab40c450216da3a0fa.,code/release.py

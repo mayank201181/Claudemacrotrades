@@ -1,0 +1,16 @@
+name,url,filename,status,detail
+GIP_NYSE_M,https://williamgoetzmann.com/new-york-stock-exchange/data/nyse_indexes.csv,nyse_indexes.csv,outside_allowlist,"NYSE price appreciation, 1815–1925. Goetzmann, Ibbotson and Peng (2001), updated file. Broad share index including rail and financial stocks. Exclude the old 2015 vintage because of transcription errors. Published indexes bridge gaps. The 2021 version also bridges thin months. Check reuse terms, inspect quote counts and flag interpolated links before use."
+GIP_NYSE_RAIL_M,https://som.yale.edu/centers/international-center-for-finance/data/historical-financial-research-data/new-york-exchange,monthly prices revised 2021 plus NYSE security names and revision note,outside_allowlist,"Canonical Yale ICF file listing. Seek unfilled quotations for consecutive months in common railroad stock. Keep gaps, exclude scrip and preferred shares. Disclosure of underlying security data not requested."
+SCHWERT_M,https://www.billschwert.com/mstock.htm,STKDATM.ZIP,license_restricted,Author restricts onward sharing and requires permission for commercial use. No download or use.
+WEBER_RAIL_Q,https://researchdatabase.minneapolisfed.org/concern/datasets/6969z0838?locale=en,1834_1845_Railroad_stock_prices_quarterly_indices.xls,outside_window_frequency,"Minneapolis Fed, Weber, Railroad Stock Prices 1834–1845. Quarterly, ends before the land grant."
+NBER_RAIL_M,https://fred.stlouisfed.org/series/M11005USM293NNBR,,outside_window_quality,NBER flags the unreliable unweighted 1855–56 splice. Existing weighted history starts January 1857.
+PV_RAIL_M,https://www.nber.org/system/files/working_papers/w11876/w11876.pdf,,http_403_reference_only,"Pástor and Veronesi, NBER working paper 11876, section 5.2.2. Rail and nonrail matched indexes constructed from the Yale data, with up to three missing months interpolated. Before 1848 no month had more than five rail stocks with valid returns. No verified standalone public monthly file."
+c0606.pdf,https://www.nber.org/system/files/chapters/c0606/c0606.pdf,,HTTP 403,Research reference only.
+h0103.pdf,https://www.nber.org/system/files/working_papers/h0103/h0103.pdf,,HTTP 403,Research reference only.
+w11876,https://www.nber.org/papers/w11876,,HTTP 403,Research reference only.
+w21856,https://www.nber.org/papers/w21856,,HTTP 403,Research reference only.
+Spot intraday list,https://api.figshare.com/v2/articles/21430539,,ProxyError,Archive manifest unavailable. Neither instruments nor hours verified.
+USDKRW,https://datafeed.dukascopy.com/datafeed/USDKRW/2026/10/BID_candles_hour_1.bi5,,HTTP 429,Hourly coverage probe. No alternative fixing replaces the NY close.
+BoE named rates,https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes&Datefrom=01%2FJan%2F1990&Dateto=14%2FDec%2F2026&SeriesCodes=IUDSNPY%2CIUDSNZC%2CIUDMNZC&CSVF=TN&UsingCodes=Y,boe_uk_named.csv,HTTP 403,Par and zero-coupon yields kept separate.
+NBER,https://data.nber.org/databases/macrohistory/rectdata/11/m11005.dat,,outside_allowlist,Optional cross-check of published tables.
+NBER,https://data.nber.org/databases/macrohistory/rectdata/13/m13019.dat,,outside_allowlist,Optional cross-check of published tables.

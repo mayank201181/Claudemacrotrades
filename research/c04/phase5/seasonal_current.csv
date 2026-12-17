@@ -1,0 +1,3 @@
+asset,data_first,as_of,available_utc,target_month,following_month,start,prior_5_pct,prior_20_pct,weekend_closes,years,rolled_back,day_clipped,n_compared_5,n_at_or_below_current_5,n_compared_20,n_at_or_below_current_20,n_at_or_below_current_both
+SPX,1927-12-30,2026-12-14,2026-12-14T21:00:00+00:00,2026-12,2027-01,2026-11-13,-3.29468524439,-7.63177776486,0,98,29,0,98,12,98,3,2
+NDX,1985-10-01,2026-12-14,2026-12-14T21:00:00+00:00,2026-12,2027-01,2026-11-13,-1.89969537541,-7.12900047843,0,41,13,0,41,16,41,1,1

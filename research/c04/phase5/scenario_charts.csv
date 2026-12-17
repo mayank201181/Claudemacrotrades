@@ -1,0 +1,1181 @@
+chart,title,category,rank,role,label,start,match,through,clock,figure
+SPX20-1,SPX · 20 · volatility,Scenario set · SPX20,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#SPX20-1
+SPX20-1,SPX · 20 · volatility,Scenario set · SPX20,1,historical,#1,1973-03-29,1973-06-25,1973-08-08,US sessions from comparison,scenarios.html#SPX20-1
+SPX20-1,SPX · 20 · volatility,Scenario set · SPX20,2,historical,#2,1995-10-17,1996-01-12,1996-02-27,US sessions from comparison,scenarios.html#SPX20-1
+SPX20-1,SPX · 20 · volatility,Scenario set · SPX20,3,historical,#3,1999-11-23,2000-02-18,2000-04-04,US sessions from comparison,scenarios.html#SPX20-1
+SPX20-1,SPX · 20 · volatility,Scenario set · SPX20,4,historical,#4,1984-12-18,1985-03-15,1985-04-30,US sessions from comparison,scenarios.html#SPX20-1
+SPX20-1,SPX · 20 · volatility,Scenario set · SPX20,5,historical,#5,1969-08-26,1969-11-19,1970-01-06,US sessions from comparison,scenarios.html#SPX20-1
+SPX60-1,SPX · 60 · volatility,Scenario set · SPX60,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#SPX60-1
+SPX60-1,SPX · 60 · volatility,Scenario set · SPX60,1,historical,#1,1937-02-02,1937-04-30,1937-06-15,US sessions from comparison,scenarios.html#SPX60-1
+SPX60-1,SPX · 60 · volatility,Scenario set · SPX60,2,historical,#2,2018-08-27,2018-11-20,2019-01-08,US sessions from comparison,scenarios.html#SPX60-1
+SPX60-1,SPX · 60 · volatility,Scenario set · SPX60,3,historical,#3,2016-08-11,2016-11-04,2016-12-20,US sessions from comparison,scenarios.html#SPX60-1
+SPX60-1,SPX · 60 · volatility,Scenario set · SPX60,4,historical,#4,2015-07-02,2015-09-28,2015-11-10,US sessions from comparison,scenarios.html#SPX60-1
+SPX60-1,SPX · 60 · volatility,Scenario set · SPX60,5,historical,#5,2001-04-27,2001-07-24,2001-09-06,US sessions from comparison,scenarios.html#SPX60-1
+SPX120-1,SPX · 120 · volatility,Scenario set · SPX120,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#SPX120-1
+SPX120-1,SPX · 120 · volatility,Scenario set · SPX120,1,historical,#1,2025-01-14,2025-04-10,2025-05-27,US sessions from comparison,scenarios.html#SPX120-1
+SPX120-1,SPX · 120 · volatility,Scenario set · SPX120,2,historical,#2,2018-08-27,2018-11-20,2019-01-08,US sessions from comparison,scenarios.html#SPX120-1
+SPX120-1,SPX · 120 · volatility,Scenario set · SPX120,3,historical,#3,2020-01-08,2020-04-03,2020-05-19,US sessions from comparison,scenarios.html#SPX120-1
+SPX120-1,SPX · 120 · volatility,Scenario set · SPX120,4,historical,#4,1937-02-19,1937-05-18,1937-07-01,US sessions from comparison,scenarios.html#SPX120-1
+SPX120-1,SPX · 120 · volatility,Scenario set · SPX120,5,historical,#5,2021-12-08,2022-03-07,2022-04-20,US sessions from comparison,scenarios.html#SPX120-1
+SHAPE-1,SPX · 120 · shape,Scenario set · SHAPE,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#SHAPE-1
+SHAPE-1,SPX · 120 · shape,Scenario set · SHAPE,1,historical,#1,1990-06-21,1990-09-17,1990-10-30,US sessions from comparison,scenarios.html#SHAPE-1
+SHAPE-1,SPX · 120 · shape,Scenario set · SHAPE,2,historical,#2,1937-02-18,1937-05-17,1937-06-30,US sessions from comparison,scenarios.html#SHAPE-1
+SHAPE-1,SPX · 120 · shape,Scenario set · SHAPE,3,historical,#3,1941-08-25,1941-11-24,1942-01-08,US sessions from comparison,scenarios.html#SHAPE-1
+SHAPE-1,SPX · 120 · shape,Scenario set · SHAPE,4,historical,#4,2020-01-09,2020-04-06,2020-05-20,US sessions from comparison,scenarios.html#SHAPE-1
+SHAPE-1,SPX · 120 · shape,Scenario set · SHAPE,5,historical,#5,1957-07-01,1957-09-25,1957-11-08,US sessions from comparison,scenarios.html#SHAPE-1
+DTW-1,SPX · 120 · time warp,Scenario set · DTW,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#DTW-1
+DTW-1,SPX · 120 · time warp,Scenario set · DTW,1,historical,#1,2025-01-14,2025-04-10,2025-05-27,US sessions from comparison,scenarios.html#DTW-1
+DTW-1,SPX · 120 · time warp,Scenario set · DTW,2,historical,#2,2018-08-27,2018-11-20,2019-01-08,US sessions from comparison,scenarios.html#DTW-1
+DTW-1,SPX · 120 · time warp,Scenario set · DTW,3,historical,#3,2019-12-31,2020-03-27,2020-05-12,US sessions from comparison,scenarios.html#DTW-1
+DTW-1,SPX · 120 · time warp,Scenario set · DTW,4,historical,#4,2000-08-18,2000-11-13,2000-12-28,US sessions from comparison,scenarios.html#DTW-1
+DTW-1,SPX · 120 · time warp,Scenario set · DTW,5,historical,#5,2021-12-08,2022-03-07,2022-04-20,US sessions from comparison,scenarios.html#DTW-1
+SPX250-1,SPX · 250 · volatility,Scenario set · SPX250,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#SPX250-1
+SPX250-1,SPX · 250 · volatility,Scenario set · SPX250,1,historical,#1,1998-07-08,1998-10-01,1998-11-13,US sessions from comparison,scenarios.html#SPX250-1
+SPX250-1,SPX · 250 · volatility,Scenario set · SPX250,2,historical,#2,2006-04-20,2006-07-17,2006-08-29,US sessions from comparison,scenarios.html#SPX250-1
+SPX250-1,SPX · 250 · volatility,Scenario set · SPX250,3,historical,#3,1994-01-07,1994-04-05,1994-05-19,US sessions from comparison,scenarios.html#SPX250-1
+SPX250-1,SPX · 250 · volatility,Scenario set · SPX250,4,historical,#4,2021-12-14,2022-03-11,2022-04-26,US sessions from comparison,scenarios.html#SPX250-1
+SPX250-1,SPX · 250 · volatility,Scenario set · SPX250,5,historical,#5,2025-01-15,2025-04-11,2025-05-28,US sessions from comparison,scenarios.html#SPX250-1
+SPXTURN-1,SPX · turn · volatility,Scenario set · SPXTURN,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#SPXTURN-1
+SPXTURN-1,SPX · turn · volatility,Scenario set · SPXTURN,1,historical,#1,1931-08-25,1931-11-20,1932-01-07,US sessions from comparison,scenarios.html#SPXTURN-1
+SPXTURN-1,SPX · turn · volatility,Scenario set · SPXTURN,2,historical,#2,1944-01-03,1944-03-28,1944-05-11,US sessions from comparison,scenarios.html#SPXTURN-1
+SPXTURN-1,SPX · turn · volatility,Scenario set · SPXTURN,3,historical,#3,1948-04-02,1948-06-28,1948-08-11,US sessions from comparison,scenarios.html#SPXTURN-1
+SPXTURN-1,SPX · turn · volatility,Scenario set · SPXTURN,4,historical,#4,1969-08-26,1969-11-19,1970-01-06,US sessions from comparison,scenarios.html#SPXTURN-1
+SPXTURN-1,SPX · turn · volatility,Scenario set · SPXTURN,5,historical,#5,1972-09-25,1972-12-20,1973-02-07,US sessions from comparison,scenarios.html#SPXTURN-1
+BASKET20-1,Six markets · 20 · volatility,Scenario set · BASKET20,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#BASKET20-1
+BASKET20-1,Six markets · 20 · volatility,Scenario set · BASKET20,1,historical,#1,2008-06-11,2008-09-05,2008-10-20,US sessions from comparison,scenarios.html#BASKET20-1
+BASKET20-1,Six markets · 20 · volatility,Scenario set · BASKET20,2,historical,#2,2011-08-31,2011-11-25,2012-01-11,US sessions from comparison,scenarios.html#BASKET20-1
+BASKET20-1,Six markets · 20 · volatility,Scenario set · BASKET20,3,historical,#3,2014-05-08,2014-08-04,2014-09-17,US sessions from comparison,scenarios.html#BASKET20-1
+BASKET20-1,Six markets · 20 · volatility,Scenario set · BASKET20,4,historical,#4,2012-02-14,2012-05-10,2012-06-25,US sessions from comparison,scenarios.html#BASKET20-1
+BASKET20-1,Six markets · 20 · volatility,Scenario set · BASKET20,5,historical,#5,2011-02-28,2011-05-24,2011-07-08,US sessions from comparison,scenarios.html#BASKET20-1
+BASKET60-1,Six markets · 60 · volatility,Scenario set · BASKET60,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#BASKET60-1
+BASKET60-1,Six markets · 60 · volatility,Scenario set · BASKET60,1,historical,#1,2012-02-29,2012-05-24,2012-07-10,US sessions from comparison,scenarios.html#BASKET60-1
+BASKET60-1,Six markets · 60 · volatility,Scenario set · BASKET60,2,historical,#2,2008-05-23,2008-08-19,2008-10-02,US sessions from comparison,scenarios.html#BASKET60-1
+BASKET60-1,Six markets · 60 · volatility,Scenario set · BASKET60,3,historical,#3,2014-07-14,2014-10-07,2014-11-19,US sessions from comparison,scenarios.html#BASKET60-1
+BASKET60-1,Six markets · 60 · volatility,Scenario set · BASKET60,4,historical,#4,2022-04-14,2022-07-13,2022-08-25,US sessions from comparison,scenarios.html#BASKET60-1
+BASKET60-1,Six markets · 60 · volatility,Scenario set · BASKET60,5,historical,#5,2009-11-09,2010-02-05,2010-03-23,US sessions from comparison,scenarios.html#BASKET60-1
+BASKET120-1,Six markets · 120 · volatility,Scenario set · BASKET120,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#BASKET120-1
+BASKET120-1,Six markets · 120 · volatility,Scenario set · BASKET120,1,historical,#1,2008-06-06,2008-09-02,2008-10-15,US sessions from comparison,scenarios.html#BASKET120-1
+BASKET120-1,Six markets · 120 · volatility,Scenario set · BASKET120,2,historical,#2,2022-04-14,2022-07-13,2022-08-25,US sessions from comparison,scenarios.html#BASKET120-1
+BASKET120-1,Six markets · 120 · volatility,Scenario set · BASKET120,3,historical,#3,2012-03-01,2012-05-25,2012-07-11,US sessions from comparison,scenarios.html#BASKET120-1
+BASKET120-1,Six markets · 120 · volatility,Scenario set · BASKET120,4,historical,#4,2018-03-29,2018-06-25,2018-08-08,US sessions from comparison,scenarios.html#BASKET120-1
+BASKET120-1,Six markets · 120 · volatility,Scenario set · BASKET120,5,historical,#5,2021-09-24,2021-12-20,2022-02-03,US sessions from comparison,scenarios.html#BASKET120-1
+BASKETSHAPE-1,Six markets · 120 · shape,Scenario set · BASKETSHAPE,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#BASKETSHAPE-1
+BASKETSHAPE-1,Six markets · 120 · shape,Scenario set · BASKETSHAPE,1,historical,#1,2023-08-03,2023-10-27,2023-12-12,US sessions from comparison,scenarios.html#BASKETSHAPE-1
+BASKETSHAPE-1,Six markets · 120 · shape,Scenario set · BASKETSHAPE,2,historical,#2,2012-03-09,2012-06-05,2012-07-19,US sessions from comparison,scenarios.html#BASKETSHAPE-1
+BASKETSHAPE-1,Six markets · 120 · shape,Scenario set · BASKETSHAPE,3,historical,#3,2022-04-13,2022-07-12,2022-08-24,US sessions from comparison,scenarios.html#BASKETSHAPE-1
+BASKETSHAPE-1,Six markets · 120 · shape,Scenario set · BASKETSHAPE,4,historical,#4,2008-05-28,2008-08-21,2008-10-06,US sessions from comparison,scenarios.html#BASKETSHAPE-1
+BASKETSHAPE-1,Six markets · 120 · shape,Scenario set · BASKETSHAPE,5,historical,#5,2018-08-27,2018-11-20,2019-01-08,US sessions from comparison,scenarios.html#BASKETSHAPE-1
+BASKETDTW-1,Six markets · 120 · time warp,Scenario set · BASKETDTW,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#BASKETDTW-1
+BASKETDTW-1,Six markets · 120 · time warp,Scenario set · BASKETDTW,1,historical,#1,2008-06-10,2008-09-04,2008-10-17,US sessions from comparison,scenarios.html#BASKETDTW-1
+BASKETDTW-1,Six markets · 120 · time warp,Scenario set · BASKETDTW,2,historical,#2,2022-04-14,2022-07-13,2022-08-25,US sessions from comparison,scenarios.html#BASKETDTW-1
+BASKETDTW-1,Six markets · 120 · time warp,Scenario set · BASKETDTW,3,historical,#3,2012-03-01,2012-05-25,2012-07-11,US sessions from comparison,scenarios.html#BASKETDTW-1
+BASKETDTW-1,Six markets · 120 · time warp,Scenario set · BASKETDTW,4,historical,#4,2018-03-29,2018-06-25,2018-08-08,US sessions from comparison,scenarios.html#BASKETDTW-1
+BASKETDTW-1,Six markets · 120 · time warp,Scenario set · BASKETDTW,5,historical,#5,2021-09-24,2021-12-20,2022-02-03,US sessions from comparison,scenarios.html#BASKETDTW-1
+BASKET250-1,Six markets · 250 · volatility,Scenario set · BASKET250,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#BASKET250-1
+BASKET250-1,Six markets · 250 · volatility,Scenario set · BASKET250,1,historical,#1,2018-08-20,2018-11-13,2018-12-31,US sessions from comparison,scenarios.html#BASKET250-1
+BASKET250-1,Six markets · 250 · volatility,Scenario set · BASKET250,2,historical,#2,2022-04-28,2022-07-26,2022-09-08,US sessions from comparison,scenarios.html#BASKET250-1
+BASKET250-1,Six markets · 250 · volatility,Scenario set · BASKET250,3,historical,#3,2015-08-28,2015-11-23,2016-01-08,US sessions from comparison,scenarios.html#BASKET250-1
+BASKET250-1,Six markets · 250 · volatility,Scenario set · BASKET250,4,historical,#4,2018-05-21,2018-08-15,2018-09-28,US sessions from comparison,scenarios.html#BASKET250-1
+BASKET250-1,Six markets · 250 · volatility,Scenario set · BASKET250,5,historical,#5,2022-08-04,2022-10-28,2022-12-13,US sessions from comparison,scenarios.html#BASKET250-1
+NDX120-1,Nasdaq 100 · 120,Scenario set · NDX120,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#NDX120-1
+NDX120-1,Nasdaq 100 · 120,Scenario set · NDX120,1,historical,#1,2018-08-24,2018-11-19,2019-01-07,US sessions from comparison,scenarios.html#NDX120-1
+NDX120-1,Nasdaq 100 · 120,Scenario set · NDX120,2,historical,#2,2015-07-06,2015-09-29,2015-11-11,US sessions from comparison,scenarios.html#NDX120-1
+NDX120-1,Nasdaq 100 · 120,Scenario set · NDX120,3,historical,#3,2025-01-24,2025-04-22,2025-06-05,US sessions from comparison,scenarios.html#NDX120-1
+NDX120-1,Nasdaq 100 · 120,Scenario set · NDX120,4,historical,#4,2000-08-22,2000-11-15,2001-01-02,US sessions from comparison,scenarios.html#NDX120-1
+NDX120-1,Nasdaq 100 · 120,Scenario set · NDX120,5,historical,#5,2021-12-06,2022-03-03,2022-04-18,US sessions from comparison,scenarios.html#NDX120-1
+SOX120-1,Semis · 120,Scenario set · SOX120,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#SOX120-1
+SOX120-1,Semis · 120,Scenario set · SOX120,1,historical,#1,2018-08-24,2018-11-19,2019-01-07,US sessions from comparison,scenarios.html#SOX120-1
+SOX120-1,Semis · 120,Scenario set · SOX120,2,historical,#2,2015-05-18,2015-08-12,2015-09-25,US sessions from comparison,scenarios.html#SOX120-1
+SOX120-1,Semis · 120,Scenario set · SOX120,3,historical,#3,2025-01-22,2025-04-17,2025-06-03,US sessions from comparison,scenarios.html#SOX120-1
+SOX120-1,Semis · 120,Scenario set · SOX120,4,historical,#4,2011-05-05,2011-08-01,2011-09-14,US sessions from comparison,scenarios.html#SOX120-1
+SOX120-1,Semis · 120,Scenario set · SOX120,5,historical,#5,2006-04-04,2006-06-29,2006-08-14,US sessions from comparison,scenarios.html#SOX120-1
+BKX120-1,Banks · 120,Scenario set · BKX120,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#BKX120-1
+BKX120-1,Banks · 120,Scenario set · BKX120,1,historical,#1,2018-09-28,2018-12-26,2019-02-11,US sessions from comparison,scenarios.html#BKX120-1
+BKX120-1,Banks · 120,Scenario set · BKX120,2,historical,#2,2011-05-16,2011-08-10,2011-09-23,US sessions from comparison,scenarios.html#BKX120-1
+BKX120-1,Banks · 120,Scenario set · BKX120,3,historical,#3,2008-10-24,2009-01-22,2009-03-09,US sessions from comparison,scenarios.html#BKX120-1
+BKX120-1,Banks · 120,Scenario set · BKX120,4,historical,#4,2008-03-28,2008-06-23,2008-08-06,US sessions from comparison,scenarios.html#BKX120-1
+BKX120-1,Banks · 120,Scenario set · BKX120,5,historical,#5,2022-03-22,2022-06-16,2022-08-02,US sessions from comparison,scenarios.html#BKX120-1
+SPXEW120-1,Equal weight · 120,Scenario set · SPXEW120,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#SPXEW120-1
+SPXEW120-1,Equal weight · 120,Scenario set · SPXEW120,1,historical,#1,2019-05-31,2019-08-26,2019-10-09,US sessions from comparison,scenarios.html#SPXEW120-1
+SPXEW120-1,Equal weight · 120,Scenario set · SPXEW120,2,historical,#2,2022-02-01,2022-04-28,2022-06-13,US sessions from comparison,scenarios.html#SPXEW120-1
+SPXEW120-1,Equal weight · 120,Scenario set · SPXEW120,3,historical,#3,2023-03-03,2023-05-30,2023-07-14,US sessions from comparison,scenarios.html#SPXEW120-1
+SPXEW120-1,Equal weight · 120,Scenario set · SPXEW120,4,historical,#4,2024-12-16,2025-03-17,2025-04-30,US sessions from comparison,scenarios.html#SPXEW120-1
+SPXEW120-1,Equal weight · 120,Scenario set · SPXEW120,5,historical,#5,2015-05-01,2015-07-28,2015-09-10,US sessions from comparison,scenarios.html#SPXEW120-1
+VIX120-1,VIX · 120,Scenario set · VIX120,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#VIX120-1
+VIX120-1,VIX · 120,Scenario set · VIX120,1,historical,#1,1990-06-18,1990-09-12,1990-10-25,US sessions from comparison,scenarios.html#VIX120-1
+VIX120-1,VIX · 120,Scenario set · VIX120,2,historical,#2,2017-11-30,2018-02-28,2018-04-13,US sessions from comparison,scenarios.html#VIX120-1
+VIX120-1,VIX · 120,Scenario set · VIX120,3,historical,#3,2006-12-28,2007-03-28,2007-05-11,US sessions from comparison,scenarios.html#VIX120-1
+VIX120-1,VIX · 120,Scenario set · VIX120,4,historical,#4,2005-02-11,2005-05-10,2005-06-23,US sessions from comparison,scenarios.html#VIX120-1
+VIX120-1,VIX · 120,Scenario set · VIX120,5,historical,#5,2000-02-09,2000-05-05,2000-06-20,US sessions from comparison,scenarios.html#VIX120-1
+USIG120-1,IG spreads · 120,Scenario set · USIG120,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#USIG120-1
+USIG120-1,IG spreads · 120,Scenario set · USIG120,1,historical,#1,2025-02-03,2025-04-30,2025-06-13,US sessions from comparison,scenarios.html#USIG120-1
+USIG120-1,IG spreads · 120,Scenario set · USIG120,2,historical,#2,2025-12-31,2026-03-30,2026-05-13,US sessions from comparison,scenarios.html#USIG120-1
+USIG120-1,IG spreads · 120,Scenario set · USIG120,3,historical,#3,2024-05-09,2024-08-06,2024-09-19,US sessions from comparison,scenarios.html#USIG120-1
+USIG120-1,IG spreads · 120,Scenario set · USIG120,4,historical,#4,2025-08-28,2025-11-21,2026-01-08,US sessions from comparison,scenarios.html#USIG120-1
+USIG120-1,IG spreads · 120,Scenario set · USIG120,5,historical,#5,2024-11-04,2025-02-03,2025-03-19,US sessions from comparison,scenarios.html#USIG120-1
+USHY120-1,HY spreads · 120,Scenario set · USHY120,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#USHY120-1
+USHY120-1,HY spreads · 120,Scenario set · USHY120,1,historical,#1,2025-01-23,2025-04-21,2025-06-04,US sessions from comparison,scenarios.html#USHY120-1
+USHY120-1,HY spreads · 120,Scenario set · USHY120,2,historical,#2,2025-12-31,2026-03-30,2026-05-13,US sessions from comparison,scenarios.html#USHY120-1
+USHY120-1,HY spreads · 120,Scenario set · USHY120,3,historical,#3,2024-05-08,2024-08-05,2024-09-18,US sessions from comparison,scenarios.html#USHY120-1
+USHY120-1,HY spreads · 120,Scenario set · USHY120,4,historical,#4,2025-08-28,2025-11-21,2026-01-08,US sessions from comparison,scenarios.html#USHY120-1
+USHY120-1,HY spreads · 120,Scenario set · USHY120,5,historical,#5,2025-05-06,2025-08-01,2025-09-16,US sessions from comparison,scenarios.html#USHY120-1
+DOW120-1,Dow · 120,Scenario set · DOW120,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#DOW120-1
+DOW120-1,Dow · 120,Scenario set · DOW120,1,historical,#1,2007-11-09,2008-02-07,2008-03-25,US sessions from comparison,scenarios.html#DOW120-1
+DOW120-1,Dow · 120,Scenario set · DOW120,2,historical,#2,2015-06-03,2015-08-27,2015-10-12,US sessions from comparison,scenarios.html#DOW120-1
+DOW120-1,Dow · 120,Scenario set · DOW120,3,historical,#4,1998-06-03,1998-08-27,1998-10-12,US sessions from comparison,scenarios.html#DOW120-1
+DOW120-1,Dow · 120,Scenario set · DOW120,4,historical,#5,2022-02-22,2022-05-18,2022-07-05,US sessions from comparison,scenarios.html#DOW120-1
+SHILLER12-1,Shiller · 12 months,Scenario set · SHILLER12,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#SHILLER12-1
+SHILLER12-1,Shiller · 12 months,Scenario set · SHILLER12,1,historical,#2,1975-06-05,1975-08-29,1975-10-14,Months from comparison,scenarios.html#SHILLER12-1
+SHILLER12-1,Shiller · 12 months,Scenario set · SHILLER12,2,historical,#3,1933-09-01,1933-11-29,1934-01-16,Months from comparison,scenarios.html#SHILLER12-1
+SHILLER12-1,Shiller · 12 months,Scenario set · SHILLER12,3,historical,#4,2006-04-05,2006-06-30,2006-08-15,Months from comparison,scenarios.html#SHILLER12-1
+SHILLER12-1,Shiller · 12 months,Scenario set · SHILLER12,4,historical,#5,2005-03-04,2005-05-31,2005-07-14,Months from comparison,scenarios.html#SHILLER12-1
+DOW12-1,Dow · 12 months,Scenario set · DOW12,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#DOW12-1
+DOW12-1,Dow · 12 months,Scenario set · DOW12,1,historical,#1,1972-05-04,1972-07-31,1972-09-13,Months from comparison,scenarios.html#DOW12-1
+DOW12-1,Dow · 12 months,Scenario set · DOW12,2,historical,#2,1994-03-03,1994-05-31,1994-07-14,Months from comparison,scenarios.html#DOW12-1
+DOW12-1,Dow · 12 months,Scenario set · DOW12,3,historical,#3,1968-12-31,1969-03-28,1969-05-14,Months from comparison,scenarios.html#DOW12-1
+DOW12-1,Dow · 12 months,Scenario set · DOW12,4,historical,#4,1951-12-03,1952-02-29,1952-04-15,Months from comparison,scenarios.html#DOW12-1
+DOW12-1,Dow · 12 months,Scenario set · DOW12,5,historical,#5,1938-11-01,1939-01-31,1939-03-17,Months from comparison,scenarios.html#DOW12-1
+REAL12-1,Real equities · 12 months,Scenario set · REAL12,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#REAL12-1
+REAL12-1,Real equities · 12 months,Scenario set · REAL12,1,historical,#3,1975-06-05,1975-08-29,1975-10-14,Months from comparison,scenarios.html#REAL12-1
+REAL12-1,Real equities · 12 months,Scenario set · REAL12,2,historical,#4,1994-01-05,1994-03-31,1994-05-17,Months from comparison,scenarios.html#REAL12-1
+FULL-1,Full macro state,Scenario set · FULL,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#FULL-1
+FULL-1,Full macro state,Scenario set · FULL,1,historical,#1,2023-08-07,2023-10-31,2023-12-14,Months from comparison,scenarios.html#FULL-1
+FULL-1,Full macro state,Scenario set · FULL,2,historical,#2,2018-07-05,2018-09-28,2018-11-12,Months from comparison,scenarios.html#FULL-1
+FULL-1,Full macro state,Scenario set · FULL,3,historical,#3,2017-05-04,2017-07-31,2017-09-13,Months from comparison,scenarios.html#FULL-1
+FULL-1,Full macro state,Scenario set · FULL,4,historical,#4,2005-11-30,2006-02-28,2006-04-12,Months from comparison,scenarios.html#FULL-1
+FULL-1,Full macro state,Scenario set · FULL,5,historical,#5,2004-06-04,2004-08-31,2004-10-14,Months from comparison,scenarios.html#FULL-1
+RANK-1,"Same inputs, percentile gaps",Scenario set · RANK,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#RANK-1
+RANK-1,"Same inputs, percentile gaps",Scenario set · RANK,1,historical,#1,2023-08-07,2023-10-31,2023-12-14,Months from comparison,scenarios.html#RANK-1
+RANK-1,"Same inputs, percentile gaps",Scenario set · RANK,2,historical,#2,2022-08-05,2022-10-31,2022-12-14,Months from comparison,scenarios.html#RANK-1
+RANK-1,"Same inputs, percentile gaps",Scenario set · RANK,3,historical,#3,2018-07-05,2018-09-28,2018-11-12,Months from comparison,scenarios.html#RANK-1
+RANK-1,"Same inputs, percentile gaps",Scenario set · RANK,4,historical,#4,2024-12-31,2025-03-31,2025-05-14,Months from comparison,scenarios.html#RANK-1
+RANK-1,"Same inputs, percentile gaps",Scenario set · RANK,5,historical,#5,2005-11-30,2006-02-28,2006-04-12,Months from comparison,scenarios.html#RANK-1
+CORPORATE-1,Corporate spread and risk premium,Scenario set · CORPORATE,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#CORPORATE-1
+CORPORATE-1,Corporate spread and risk premium,Scenario set · CORPORATE,1,historical,#1,2023-08-07,2023-10-31,2023-12-14,Months from comparison,scenarios.html#CORPORATE-1
+CORPORATE-1,Corporate spread and risk premium,Scenario set · CORPORATE,2,historical,#2,2018-07-05,2018-09-28,2018-11-12,Months from comparison,scenarios.html#CORPORATE-1
+CORPORATE-1,Corporate spread and risk premium,Scenario set · CORPORATE,3,historical,#3,2017-05-04,2017-07-31,2017-09-13,Months from comparison,scenarios.html#CORPORATE-1
+CORPORATE-1,Corporate spread and risk premium,Scenario set · CORPORATE,4,historical,#4,2005-11-30,2006-02-28,2006-04-12,Months from comparison,scenarios.html#CORPORATE-1
+CORPORATE-1,Corporate spread and risk premium,Scenario set · CORPORATE,5,historical,#5,2004-06-04,2004-08-31,2004-10-14,Months from comparison,scenarios.html#CORPORATE-1
+EX_VAL-1,Without valuation or earnings,Scenario set · EX_VAL,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#EX_VAL-1
+EX_VAL-1,Without valuation or earnings,Scenario set · EX_VAL,1,historical,#1,2023-08-07,2023-10-31,2023-12-14,Months from comparison,scenarios.html#EX_VAL-1
+EX_VAL-1,Without valuation or earnings,Scenario set · EX_VAL,2,historical,#2,2018-07-05,2018-09-28,2018-11-12,Months from comparison,scenarios.html#EX_VAL-1
+EX_VAL-1,Without valuation or earnings,Scenario set · EX_VAL,3,historical,#3,2004-06-04,2004-08-31,2004-10-14,Months from comparison,scenarios.html#EX_VAL-1
+EX_VAL-1,Without valuation or earnings,Scenario set · EX_VAL,4,historical,#4,2005-11-30,2006-02-28,2006-04-12,Months from comparison,scenarios.html#EX_VAL-1
+EX_VAL-1,Without valuation or earnings,Scenario set · EX_VAL,5,historical,#5,2017-05-04,2017-07-31,2017-09-13,Months from comparison,scenarios.html#EX_VAL-1
+RELEASE-1,First-edition activity and prices,Scenario set · RELEASE,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#RELEASE-1
+RELEASE-1,First-edition activity and prices,Scenario set · RELEASE,1,historical,#1,2018-07-05,2018-09-28,2018-11-12,Months from comparison,scenarios.html#RELEASE-1
+RELEASE-1,First-edition activity and prices,Scenario set · RELEASE,2,historical,#2,2004-06-04,2004-08-31,2004-10-14,Months from comparison,scenarios.html#RELEASE-1
+RELEASE-1,First-edition activity and prices,Scenario set · RELEASE,3,historical,#3,2006-08-07,2006-10-31,2006-12-14,Months from comparison,scenarios.html#RELEASE-1
+RELEASE-1,First-edition activity and prices,Scenario set · RELEASE,4,historical,#4,2005-08-05,2005-10-31,2005-12-14,Months from comparison,scenarios.html#RELEASE-1
+RELEASE-1,First-edition activity and prices,Scenario set · RELEASE,5,historical,#5,2024-02-02,2024-04-30,2024-06-13,Months from comparison,scenarios.html#RELEASE-1
+CYCLE-1,Postwar cycle,Scenario set · CYCLE,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#CYCLE-1
+CYCLE-1,Postwar cycle,Scenario set · CYCLE,1,historical,#1,1957-08-07,1957-10-31,1957-12-17,Months from comparison,scenarios.html#CYCLE-1
+CYCLE-1,Postwar cycle,Scenario set · CYCLE,2,historical,#2,2019-02-01,2019-04-30,2019-06-13,Months from comparison,scenarios.html#CYCLE-1
+CYCLE-1,Postwar cycle,Scenario set · CYCLE,3,historical,#3,2017-10-04,2017-12-29,2018-02-14,Months from comparison,scenarios.html#CYCLE-1
+CYCLE-1,Postwar cycle,Scenario set · CYCLE,4,historical,#4,2024-05-03,2024-07-31,2024-09-13,Months from comparison,scenarios.html#CYCLE-1
+CYCLE-1,Postwar cycle,Scenario set · CYCLE,5,historical,#5,2001-01-03,2001-03-30,2001-05-15,Months from comparison,scenarios.html#CYCLE-1
+INDUSTRY-1,"Production, prices and finance",Scenario set · INDUSTRY,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#INDUSTRY-1
+INDUSTRY-1,"Production, prices and finance",Scenario set · INDUSTRY,1,historical,#1,2000-10-04,2000-12-29,2001-02-14,Months from comparison,scenarios.html#INDUSTRY-1
+INDUSTRY-1,"Production, prices and finance",Scenario set · INDUSTRY,2,historical,#2,2024-02-02,2024-04-30,2024-06-13,Months from comparison,scenarios.html#INDUSTRY-1
+INDUSTRY-1,"Production, prices and finance",Scenario set · INDUSTRY,3,historical,#3,2018-08-07,2018-10-31,2018-12-17,Months from comparison,scenarios.html#INDUSTRY-1
+INDUSTRY-1,"Production, prices and finance",Scenario set · INDUSTRY,4,historical,#4,2025-02-03,2025-04-30,2025-06-13,Months from comparison,scenarios.html#INDUSTRY-1
+INDUSTRY-1,"Production, prices and finance",Scenario set · INDUSTRY,5,historical,#5,2003-08-07,2003-10-31,2003-12-16,Months from comparison,scenarios.html#INDUSTRY-1
+LONG-1,Inflation and valuation,Scenario set · LONG,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#LONG-1
+LONG-1,Inflation and valuation,Scenario set · LONG,1,historical,#1,2000-11-02,2001-01-31,2001-03-16,Months from comparison,scenarios.html#LONG-1
+LONG-1,Inflation and valuation,Scenario set · LONG,2,historical,#2,2024-11-01,2025-01-31,2025-03-18,Months from comparison,scenarios.html#LONG-1
+LONG-1,Inflation and valuation,Scenario set · LONG,3,historical,#3,2018-08-07,2018-10-31,2018-12-17,Months from comparison,scenarios.html#LONG-1
+LONG-1,Inflation and valuation,Scenario set · LONG,4,historical,#4,1999-09-03,1999-11-30,2000-01-13,Months from comparison,scenarios.html#LONG-1
+LONG-1,Inflation and valuation,Scenario set · LONG,5,historical,#5,2017-06-07,2017-08-31,2017-10-16,Months from comparison,scenarios.html#LONG-1
+YIELDS-1,Earnings yield and long rate,Scenario set · YIELDS,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#YIELDS-1
+YIELDS-1,Earnings yield and long rate,Scenario set · YIELDS,1,historical,#1,2001-01-03,2001-03-30,2001-05-15,Months from comparison,scenarios.html#YIELDS-1
+YIELDS-1,Earnings yield and long rate,Scenario set · YIELDS,2,historical,#2,1998-10-06,1998-12-31,1999-02-17,Months from comparison,scenarios.html#YIELDS-1
+YIELDS-1,Earnings yield and long rate,Scenario set · YIELDS,3,historical,#3,2023-09-06,2023-11-30,2024-01-17,Months from comparison,scenarios.html#YIELDS-1
+YIELDS-1,Earnings yield and long rate,Scenario set · YIELDS,4,historical,#4,2024-11-29,2025-02-28,2025-04-14,Months from comparison,scenarios.html#YIELDS-1
+YIELDS-1,Earnings yield and long rate,Scenario set · YIELDS,5,historical,#5,1993-09-03,1993-11-30,1994-01-13,Months from comparison,scenarios.html#YIELDS-1
+PRE_FEDFUNDS-1,Industry before effective funds,Scenario set · PRE_FEDFUNDS,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#PRE_FEDFUNDS-1
+PRE_FEDFUNDS-1,Industry before effective funds,Scenario set · PRE_FEDFUNDS,1,historical,#1,1936-02-04,1936-04-30,1936-06-12,Months from comparison,scenarios.html#PRE_FEDFUNDS-1
+PRE_FEDFUNDS-1,Industry before effective funds,Scenario set · PRE_FEDFUNDS,2,historical,#2,1934-06-07,1934-08-31,1934-10-17,Months from comparison,scenarios.html#PRE_FEDFUNDS-1
+PRE_FEDFUNDS-1,Industry before effective funds,Scenario set · PRE_FEDFUNDS,3,historical,#4,1928-08-06,1928-10-31,1928-12-17,Months from comparison,scenarios.html#PRE_FEDFUNDS-1
+PRE_FEDFUNDS-1,Industry before effective funds,Scenario set · PRE_FEDFUNDS,4,historical,#5,1930-03-05,1930-05-29,1930-07-15,Months from comparison,scenarios.html#PRE_FEDFUNDS-1
+FED_HIKE-1,Fed · first hike,Scenario set · FED_HIKE,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#FED_HIKE-1
+FED_HIKE-1,Fed · first hike,Scenario set · FED_HIKE,1,historical,#1,2022-03-17,2022-06-13,2022-07-28,Months from comparison,scenarios.html#FED_HIKE-1
+FED_HIKE-1,Fed · first hike,Scenario set · FED_HIKE,2,historical,#2,2017-12-12,2018-03-12,2018-04-25,Months from comparison,scenarios.html#FED_HIKE-1
+FED_HIKE-1,Fed · first hike,Scenario set · FED_HIKE,3,historical,#3,2016-12-13,2017-03-13,2017-04-26,Months from comparison,scenarios.html#FED_HIKE-1
+FED_HIKE-1,Fed · first hike,Scenario set · FED_HIKE,4,historical,#4,2015-12-15,2016-03-14,2016-04-27,Months from comparison,scenarios.html#FED_HIKE-1
+FED_HIKE-1,Fed · first hike,Scenario set · FED_HIKE,5,historical,#5,2004-06-30,2004-09-24,2004-11-08,Months from comparison,scenarios.html#FED_HIKE-1
+FED_HIKE-2,Fed · first hike,Scenario set · FED_HIKE,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#FED_HIKE-2
+FED_HIKE-2,Fed · first hike,Scenario set · FED_HIKE,1,historical,#6,1999-06-30,1999-09-24,1999-11-08,Months from comparison,scenarios.html#FED_HIKE-2
+FED_HIKE-2,Fed · first hike,Scenario set · FED_HIKE,2,historical,#7,1997-03-26,1997-06-20,1997-08-05,Months from comparison,scenarios.html#FED_HIKE-2
+FED_HIKE-2,Fed · first hike,Scenario set · FED_HIKE,3,historical,#8,1994-02-03,1994-05-03,1994-06-16,Months from comparison,scenarios.html#FED_HIKE-2
+FED_TURN-1,Fed · hawkish,Scenario set · FED_TURN,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#FED_TURN-1
+FED_TURN-1,Fed · hawkish,Scenario set · FED_TURN,1,historical,#1,2022-03-17,2022-06-13,2022-07-28,Months from comparison,scenarios.html#FED_TURN-1
+FED_TURN-1,Fed · hawkish,Scenario set · FED_TURN,2,historical,#2,2015-12-15,2016-03-14,2016-04-27,Months from comparison,scenarios.html#FED_TURN-1
+FED_TURN-1,Fed · hawkish,Scenario set · FED_TURN,3,historical,#3,2004-06-30,2004-09-24,2004-11-08,Months from comparison,scenarios.html#FED_TURN-1
+FED_TURN-1,Fed · hawkish,Scenario set · FED_TURN,4,historical,#4,1999-06-30,1999-09-24,1999-11-08,Months from comparison,scenarios.html#FED_TURN-1
+FED_TURN-1,Fed · hawkish,Scenario set · FED_TURN,5,historical,#5,1997-03-26,1997-06-20,1997-08-05,Months from comparison,scenarios.html#FED_TURN-1
+FED_TURN-2,Fed · hawkish,Scenario set · FED_TURN,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#FED_TURN-2
+FED_TURN-2,Fed · hawkish,Scenario set · FED_TURN,1,historical,#6,1994-02-03,1994-05-03,1994-06-16,Months from comparison,scenarios.html#FED_TURN-2
+FED_CUT-1,Fed · first cut,Scenario set · FED_CUT,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#FED_CUT-1
+FED_CUT-1,Fed · first cut,Scenario set · FED_CUT,1,historical,#1,2025-09-19,2025-12-15,2026-01-30,Months from comparison,scenarios.html#FED_CUT-1
+FED_CUT-1,Fed · first cut,Scenario set · FED_CUT,2,historical,#2,2020-07-31,2020-10-26,2020-12-09,Months from comparison,scenarios.html#FED_CUT-1
+FED_CUT-1,Fed · first cut,Scenario set · FED_CUT,3,historical,#3,2008-09-18,2008-12-12,2009-01-29,Months from comparison,scenarios.html#FED_CUT-1
+FED_CUT-1,Fed · first cut,Scenario set · FED_CUT,4,historical,#4,2004-06-23,2004-09-17,2004-11-01,Months from comparison,scenarios.html#FED_CUT-1
+FED_CUT-1,Fed · first cut,Scenario set · FED_CUT,5,historical,#5,2003-11-03,2004-01-30,2004-03-16,Months from comparison,scenarios.html#FED_CUT-1
+FED_CUT-2,Fed · first cut,Scenario set · FED_CUT,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#FED_CUT-2
+FED_CUT-2,Fed · first cut,Scenario set · FED_CUT,1,historical,#6,2001-12-31,2002-03-28,2002-05-13,Months from comparison,scenarios.html#FED_CUT-2
+FED_CUT-2,Fed · first cut,Scenario set · FED_CUT,2,historical,#7,1999-09-29,1999-12-23,2000-02-08,Months from comparison,scenarios.html#FED_CUT-2
+FED_CUT-2,Fed · first cut,Scenario set · FED_CUT,3,historical,#8,1996-07-05,1996-09-30,1996-11-12,Months from comparison,scenarios.html#FED_CUT-2
+ECB_CUT-1,ECB · first cut,Scenario set · ECB_CUT,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#ECB_CUT-1
+ECB_CUT-1,ECB · first cut,Scenario set · ECB_CUT,1,historical,#1,2021-12-22,2022-03-21,2022-05-04,Months from comparison,scenarios.html#ECB_CUT-1
+ECB_CUT-1,ECB · first cut,Scenario set · ECB_CUT,2,historical,#2,2018-03-15,2018-06-11,2018-07-25,Months from comparison,scenarios.html#ECB_CUT-1
+ECB_CUT-1,ECB · first cut,Scenario set · ECB_CUT,3,historical,#3,2016-09-16,2016-12-12,2017-01-27,Months from comparison,scenarios.html#ECB_CUT-1
+ECB_CUT-1,ECB · first cut,Scenario set · ECB_CUT,4,historical,#4,2014-10-15,2015-01-12,2015-02-26,Months from comparison,scenarios.html#ECB_CUT-1
+ECB_CUT-1,ECB · first cut,Scenario set · ECB_CUT,5,historical,#5,2014-02-13,2014-05-12,2014-06-25,Months from comparison,scenarios.html#ECB_CUT-1
+ECB_CUT-2,ECB · first cut,Scenario set · ECB_CUT,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#ECB_CUT-2
+ECB_CUT-2,ECB · first cut,Scenario set · ECB_CUT,1,historical,#6,2011-02-17,2011-05-16,2011-06-29,Months from comparison,scenarios.html#ECB_CUT-2
+ECB_CUT-2,ECB · first cut,Scenario set · ECB_CUT,2,historical,#7,2011-01-13,2011-04-11,2011-05-25,Months from comparison,scenarios.html#ECB_CUT-2
+ECB_CUT-2,ECB · first cut,Scenario set · ECB_CUT,3,historical,#8,2005-03-14,2005-06-08,2005-07-22,Months from comparison,scenarios.html#ECB_CUT-2
+ECB_CUT-2,ECB · first cut,Scenario set · ECB_CUT,4,historical,#9,2003-08-19,2003-11-12,2003-12-29,Months from comparison,scenarios.html#ECB_CUT-2
+ECB_CUT-2,ECB · first cut,Scenario set · ECB_CUT,5,historical,#10,2001-04-30,2001-07-25,2001-09-07,Months from comparison,scenarios.html#ECB_CUT-2
+ECB_HIKE-1,ECB · first hike,Scenario set · ECB_HIKE,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#ECB_HIKE-1
+ECB_HIKE-1,ECB · first hike,Scenario set · ECB_HIKE,1,historical,#1,2022-10-25,2023-01-23,2023-03-08,Months from comparison,scenarios.html#ECB_HIKE-1
+ECB_HIKE-1,ECB · first hike,Scenario set · ECB_HIKE,2,historical,#2,2011-07-15,2011-10-10,2011-11-22,Months from comparison,scenarios.html#ECB_HIKE-1
+ECB_HIKE-1,ECB · first hike,Scenario set · ECB_HIKE,3,historical,#3,2009-01-09,2009-04-07,2009-05-21,Months from comparison,scenarios.html#ECB_HIKE-1
+ECB_HIKE-1,ECB · first hike,Scenario set · ECB_HIKE,4,historical,#4,2008-10-08,2009-01-05,2009-02-19,Months from comparison,scenarios.html#ECB_HIKE-1
+ECB_HIKE-1,ECB · first hike,Scenario set · ECB_HIKE,5,historical,#5,2006-03-08,2006-06-02,2006-07-18,Months from comparison,scenarios.html#ECB_HIKE-1
+ECB_HIKE-2,ECB · first hike,Scenario set · ECB_HIKE,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#ECB_HIKE-2
+ECB_HIKE-2,ECB · first hike,Scenario set · ECB_HIKE,1,historical,#6,2000-02-07,2000-05-03,2000-06-16,Months from comparison,scenarios.html#ECB_HIKE-2
+ECB_TURN-1,ECB · hawkish,Scenario set · ECB_TURN,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#ECB_TURN-1
+ECB_TURN-1,ECB · hawkish,Scenario set · ECB_TURN,1,historical,#1,2022-10-25,2023-01-23,2023-03-08,Months from comparison,scenarios.html#ECB_TURN-1
+ECB_TURN-1,ECB · hawkish,Scenario set · ECB_TURN,2,historical,#2,2011-07-15,2011-10-10,2011-11-22,Months from comparison,scenarios.html#ECB_TURN-1
+ECB_TURN-1,ECB · hawkish,Scenario set · ECB_TURN,3,historical,#3,2009-01-09,2009-04-07,2009-05-21,Months from comparison,scenarios.html#ECB_TURN-1
+ECB_TURN-1,ECB · hawkish,Scenario set · ECB_TURN,4,historical,#4,2006-03-08,2006-06-02,2006-07-18,Months from comparison,scenarios.html#ECB_TURN-1
+ECB_TURN-1,ECB · hawkish,Scenario set · ECB_TURN,5,historical,#5,2000-02-07,2000-05-03,2000-06-16,Months from comparison,scenarios.html#ECB_TURN-1
+BOE_HIKE-1,BoE · first hike,Scenario set · BOE_HIKE,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#BOE_HIKE-1
+BOE_HIKE-1,BoE · first hike,Scenario set · BOE_HIKE,1,historical,#1,2021-10-27,2022-01-24,2022-03-09,Months from comparison,scenarios.html#BOE_HIKE-1
+BOE_HIKE-1,BoE · first hike,Scenario set · BOE_HIKE,2,historical,#2,2018-06-14,2018-09-10,2018-10-23,Months from comparison,scenarios.html#BOE_HIKE-1
+BOE_HIKE-1,BoE · first hike,Scenario set · BOE_HIKE,3,historical,#3,2017-09-15,2017-12-11,2018-01-26,Months from comparison,scenarios.html#BOE_HIKE-1
+BOE_HIKE-1,BoE · first hike,Scenario set · BOE_HIKE,4,historical,#4,2006-06-15,2006-09-11,2006-10-24,Months from comparison,scenarios.html#BOE_HIKE-1
+BOE_HIKE-1,BoE · first hike,Scenario set · BOE_HIKE,5,historical,#5,2003-09-19,2003-12-15,2004-01-30,Months from comparison,scenarios.html#BOE_HIKE-1
+BOE_HIKE-2,BoE · first hike,Scenario set · BOE_HIKE,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#BOE_HIKE-2
+BOE_HIKE-2,BoE · first hike,Scenario set · BOE_HIKE,1,historical,#6,1999-07-22,1999-10-15,1999-11-30,Months from comparison,scenarios.html#BOE_HIKE-2
+BOE_HIKE-2,BoE · first hike,Scenario set · BOE_HIKE,2,historical,#7,1998-04-16,1998-07-13,1998-08-25,Months from comparison,scenarios.html#BOE_HIKE-2
+BOE_CUT-1,BoE · first cut,Scenario set · BOE_CUT,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#BOE_CUT-1
+BOE_CUT-1,BoE · first cut,Scenario set · BOE_CUT,1,historical,#1,2022-04-26,2022-07-22,2022-09-06,Months from comparison,scenarios.html#BOE_CUT-1
+BOE_CUT-1,BoE · first cut,Scenario set · BOE_CUT,2,historical,#2,2018-09-20,2018-12-17,2019-02-01,Months from comparison,scenarios.html#BOE_CUT-1
+BOE_CUT-1,BoE · first cut,Scenario set · BOE_CUT,3,historical,#3,2010-11-23,2011-02-18,2011-04-05,Months from comparison,scenarios.html#BOE_CUT-1
+BOE_CUT-1,BoE · first cut,Scenario set · BOE_CUT,4,historical,#4,2010-01-21,2010-04-19,2010-06-02,Months from comparison,scenarios.html#BOE_CUT-1
+BOE_CUT-1,BoE · first cut,Scenario set · BOE_CUT,5,historical,#5,2007-09-21,2007-12-17,2008-02-01,Months from comparison,scenarios.html#BOE_CUT-1
+BOE_CUT-2,BoE · first cut,Scenario set · BOE_CUT,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#BOE_CUT-2
+BOE_CUT-2,BoE · first cut,Scenario set · BOE_CUT,1,historical,#6,2005-03-24,2005-06-20,2005-08-03,Months from comparison,scenarios.html#BOE_CUT-2
+BOE_CUT-2,BoE · first cut,Scenario set · BOE_CUT,2,historical,#7,2003-03-27,2003-06-23,2003-08-06,Months from comparison,scenarios.html#BOE_CUT-2
+BOE_CUT-2,BoE · first cut,Scenario set · BOE_CUT,3,historical,#8,2000-11-20,2001-02-16,2001-04-03,Months from comparison,scenarios.html#BOE_CUT-2
+BOE_TURN-1,BoE · hawkish,Scenario set · BOE_TURN,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#BOE_TURN-1
+BOE_TURN-1,BoE · hawkish,Scenario set · BOE_TURN,1,historical,#1,2021-12-15,2022-03-14,2022-04-27,Months from comparison,scenarios.html#BOE_TURN-1
+BOE_TURN-1,BoE · hawkish,Scenario set · BOE_TURN,2,historical,#2,2017-09-15,2017-12-11,2018-01-26,Months from comparison,scenarios.html#BOE_TURN-1
+BOE_TURN-1,BoE · hawkish,Scenario set · BOE_TURN,3,historical,#3,2006-06-15,2006-09-11,2006-10-24,Months from comparison,scenarios.html#BOE_TURN-1
+BOE_TURN-1,BoE · hawkish,Scenario set · BOE_TURN,4,historical,#4,2003-09-19,2003-12-15,2004-01-30,Months from comparison,scenarios.html#BOE_TURN-1
+BOE_TURN-1,BoE · hawkish,Scenario set · BOE_TURN,5,historical,#5,1999-07-22,1999-10-15,1999-11-30,Months from comparison,scenarios.html#BOE_TURN-1
+BOJ_HIKE-1,BoJ · first hike,Scenario set · BOJ_HIKE,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#BOJ_HIKE-1
+BOJ_HIKE-1,BoJ · first hike,Scenario set · BOJ_HIKE,1,historical,#1,2007-11-15,2008-02-13,2008-03-31,Months from comparison,scenarios.html#BOJ_HIKE-1
+RBA_CUT-1,RBA · first cut,Scenario set · RBA_CUT,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#RBA_CUT-1
+RBA_CUT-1,RBA · first cut,Scenario set · RBA_CUT,1,historical,#1,2022-06-02,2022-08-29,2022-10-12,Months from comparison,scenarios.html#RBA_CUT-1
+RBA_CUT-1,RBA · first cut,Scenario set · RBA_CUT,2,historical,#2,2020-12-30,2021-03-29,2021-05-12,Months from comparison,scenarios.html#RBA_CUT-1
+RBA_CUT-1,RBA · first cut,Scenario set · RBA_CUT,3,historical,#3,2017-11-28,2018-02-26,2018-04-11,Months from comparison,scenarios.html#RBA_CUT-1
+RBA_CUT-1,RBA · first cut,Scenario set · RBA_CUT,4,historical,#4,2016-09-01,2016-11-28,2017-01-12,Months from comparison,scenarios.html#RBA_CUT-1
+RBA_CUT-1,RBA · first cut,Scenario set · RBA_CUT,5,historical,#5,2013-05-31,2013-08-26,2013-10-09,Months from comparison,scenarios.html#RBA_CUT-1
+RBA_CUT-2,RBA · first cut,Scenario set · RBA_CUT,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#RBA_CUT-2
+RBA_CUT-2,RBA · first cut,Scenario set · RBA_CUT,1,historical,#6,2010-04-01,2010-06-28,2010-08-11,Months from comparison,scenarios.html#RBA_CUT-2
+RBA_CUT-2,RBA · first cut,Scenario set · RBA_CUT,2,historical,#7,2002-09-06,2002-12-02,2003-01-16,Months from comparison,scenarios.html#RBA_CUT-2
+RBA_CUT-2,RBA · first cut,Scenario set · RBA_CUT,3,historical,#8,2000-06-29,2000-09-25,2000-11-07,Months from comparison,scenarios.html#RBA_CUT-2
+RBA_CUT-2,RBA · first cut,Scenario set · RBA_CUT,4,historical,#9,1998-02-26,1998-05-22,1998-07-08,Months from comparison,scenarios.html#RBA_CUT-2
+RBA_CUT-2,RBA · first cut,Scenario set · RBA_CUT,5,historical,#10,1994-10-18,1995-01-13,1995-02-28,Months from comparison,scenarios.html#RBA_CUT-2
+RBA_HIKE-1,RBA · first hike,Scenario set · RBA_HIKE,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#RBA_HIKE-1
+RBA_HIKE-1,RBA · first hike,Scenario set · RBA_HIKE,1,historical,#1,2022-12-13,2023-03-13,2023-04-26,Months from comparison,scenarios.html#RBA_HIKE-1
+RBA_HIKE-1,RBA · first hike,Scenario set · RBA_HIKE,2,historical,#2,2011-06-16,2011-09-12,2011-10-25,Months from comparison,scenarios.html#RBA_HIKE-1
+RBA_HIKE-1,RBA · first hike,Scenario set · RBA_HIKE,3,historical,#3,2010-05-20,2010-08-16,2010-09-29,Months from comparison,scenarios.html#RBA_HIKE-1
+RBA_HIKE-1,RBA · first hike,Scenario set · RBA_HIKE,4,historical,#4,2008-03-20,2008-06-16,2008-07-30,Months from comparison,scenarios.html#RBA_HIKE-1
+RBA_HIKE-1,RBA · first hike,Scenario set · RBA_HIKE,5,historical,#5,2006-12-11,2007-03-12,2007-04-25,Months from comparison,scenarios.html#RBA_HIKE-1
+RBA_HIKE-2,RBA · first hike,Scenario set · RBA_HIKE,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#RBA_HIKE-2
+RBA_HIKE-2,RBA · first hike,Scenario set · RBA_HIKE,1,historical,#6,2005-10-12,2006-01-09,2006-02-23,Months from comparison,scenarios.html#RBA_HIKE-2
+RBA_HIKE-2,RBA · first hike,Scenario set · RBA_HIKE,2,historical,#7,2004-06-17,2004-09-13,2004-10-26,Months from comparison,scenarios.html#RBA_HIKE-2
+RBA_HIKE-2,RBA · first hike,Scenario set · RBA_HIKE,3,historical,#8,2002-12-17,2003-03-17,2003-04-30,Months from comparison,scenarios.html#RBA_HIKE-2
+RBA_HIKE-2,RBA · first hike,Scenario set · RBA_HIKE,4,historical,#9,2000-06-15,2000-09-11,2000-10-24,Months from comparison,scenarios.html#RBA_HIKE-2
+RBA_HIKE-2,RBA · first hike,Scenario set · RBA_HIKE,5,historical,#10,1995-03-30,1995-06-26,1995-08-09,Months from comparison,scenarios.html#RBA_HIKE-2
+RBA_TURN-1,RBA · hawkish,Scenario set · RBA_TURN,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#RBA_TURN-1
+RBA_TURN-1,RBA · hawkish,Scenario set · RBA_TURN,1,historical,#1,2022-12-13,2023-03-13,2023-04-26,Months from comparison,scenarios.html#RBA_TURN-1
+RBA_TURN-1,RBA · hawkish,Scenario set · RBA_TURN,2,historical,#2,2010-05-20,2010-08-16,2010-09-29,Months from comparison,scenarios.html#RBA_TURN-1
+RBA_TURN-1,RBA · hawkish,Scenario set · RBA_TURN,3,historical,#3,2002-12-17,2003-03-17,2003-04-30,Months from comparison,scenarios.html#RBA_TURN-1
+RBA_TURN-1,RBA · hawkish,Scenario set · RBA_TURN,4,historical,#4,2000-06-15,2000-09-11,2000-10-24,Months from comparison,scenarios.html#RBA_TURN-1
+RBA_TURN-1,RBA · hawkish,Scenario set · RBA_TURN,5,historical,#5,1995-03-30,1995-06-26,1995-08-09,Months from comparison,scenarios.html#RBA_TURN-1
+BOC_HIKE-1,BoC · first hike,Scenario set · BOC_HIKE,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#BOC_HIKE-1
+BOC_HIKE-1,BoC · first hike,Scenario set · BOC_HIKE,1,historical,#1,2022-01-20,2022-04-18,2022-06-01,Months from comparison,scenarios.html#BOC_HIKE-1
+BOC_HIKE-1,BoC · first hike,Scenario set · BOC_HIKE,2,historical,#2,2017-06-01,2017-08-25,2017-10-10,Months from comparison,scenarios.html#BOC_HIKE-1
+BOC_HIKE-1,BoC · first hike,Scenario set · BOC_HIKE,3,historical,#3,2010-04-21,2010-07-16,2010-08-30,Months from comparison,scenarios.html#BOC_HIKE-1
+BOC_HIKE-1,BoC · first hike,Scenario set · BOC_HIKE,4,historical,#4,2007-05-31,2007-08-24,2007-10-09,Months from comparison,scenarios.html#BOC_HIKE-1
+BOC_HIKE-1,BoC · first hike,Scenario set · BOC_HIKE,5,historical,#5,2005-07-28,2005-10-21,2005-12-06,Months from comparison,scenarios.html#BOC_HIKE-1
+BOC_HIKE-2,BoC · first hike,Scenario set · BOC_HIKE,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#BOC_HIKE-2
+BOC_HIKE-2,BoC · first hike,Scenario set · BOC_HIKE,1,historical,#6,2004-07-29,2004-10-22,2004-12-07,Months from comparison,scenarios.html#BOC_HIKE-2
+BOC_HIKE-2,BoC · first hike,Scenario set · BOC_HIKE,2,historical,#7,2003-01-22,2003-04-17,2003-06-03,Months from comparison,scenarios.html#BOC_HIKE-2
+BOC_HIKE-2,BoC · first hike,Scenario set · BOC_HIKE,3,historical,#8,2002-03-06,2002-05-31,2002-07-16,Months from comparison,scenarios.html#BOC_HIKE-2
+BOC_HIKE-2,BoC · first hike,Scenario set · BOC_HIKE,4,historical,#9,1999-10-06,1999-12-31,2000-02-15,Months from comparison,scenarios.html#BOC_HIKE-2
+BOC_TURN-1,BoC · hawkish,Scenario set · BOC_TURN,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#BOC_TURN-1
+BOC_TURN-1,BoC · hawkish,Scenario set · BOC_TURN,1,historical,#1,2022-01-20,2022-04-18,2022-06-01,Months from comparison,scenarios.html#BOC_TURN-1
+BOC_TURN-1,BoC · hawkish,Scenario set · BOC_TURN,2,historical,#2,2017-06-01,2017-08-25,2017-10-10,Months from comparison,scenarios.html#BOC_TURN-1
+BOC_TURN-1,BoC · hawkish,Scenario set · BOC_TURN,3,historical,#3,2010-04-21,2010-07-16,2010-08-30,Months from comparison,scenarios.html#BOC_TURN-1
+BOC_TURN-1,BoC · hawkish,Scenario set · BOC_TURN,4,historical,#4,2004-07-29,2004-10-22,2004-12-07,Months from comparison,scenarios.html#BOC_TURN-1
+BOC_TURN-1,BoC · hawkish,Scenario set · BOC_TURN,5,historical,#5,2002-03-06,2002-05-31,2002-07-16,Months from comparison,scenarios.html#BOC_TURN-1
+BOC_TURN-2,BoC · hawkish,Scenario set · BOC_TURN,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#BOC_TURN-2
+BOC_TURN-2,BoC · hawkish,Scenario set · BOC_TURN,1,historical,#6,1999-10-06,1999-12-31,2000-02-15,Months from comparison,scenarios.html#BOC_TURN-2
+BOC_CUT-1,BoC · first cut,Scenario set · BOC_CUT,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#BOC_CUT-1
+BOC_CUT-1,BoC · first cut,Scenario set · BOC_CUT,1,historical,#1,2025-06-04,2025-08-29,2025-10-14,Months from comparison,scenarios.html#BOC_CUT-1
+BOC_CUT-1,BoC · first cut,Scenario set · BOC_CUT,2,historical,#2,2021-03-04,2021-05-28,2021-07-14,Months from comparison,scenarios.html#BOC_CUT-1
+BOC_CUT-1,BoC · first cut,Scenario set · BOC_CUT,3,historical,#3,2016-01-20,2016-04-15,2016-05-31,Months from comparison,scenarios.html#BOC_CUT-1
+BOC_CUT-1,BoC · first cut,Scenario set · BOC_CUT,4,historical,#4,2008-12-01,2009-02-27,2009-04-14,Months from comparison,scenarios.html#BOC_CUT-1
+BOC_CUT-1,BoC · first cut,Scenario set · BOC_CUT,5,historical,#5,2004-07-15,2004-10-08,2004-11-22,Months from comparison,scenarios.html#BOC_CUT-1
+BOC_CUT-2,BoC · first cut,Scenario set · BOC_CUT,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#BOC_CUT-2
+BOC_CUT-2,BoC · first cut,Scenario set · BOC_CUT,1,historical,#6,2002-01-23,2002-04-19,2002-06-04,Months from comparison,scenarios.html#BOC_CUT-2
+FIRST-1,First inauguration,Scenario set · FIRST,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#FIRST-1
+FIRST-1,First inauguration,Scenario set · FIRST,1,historical,#1,2022-09-20,2022-12-14,2023-01-31,Months from comparison,scenarios.html#FIRST-1
+FIRST-1,First inauguration,Scenario set · FIRST,2,historical,#2,2018-09-19,2018-12-14,2019-01-31,Months from comparison,scenarios.html#FIRST-1
+FIRST-1,First inauguration,Scenario set · FIRST,3,historical,#3,2010-09-20,2010-12-14,2011-01-28,Months from comparison,scenarios.html#FIRST-1
+FIRST-1,First inauguration,Scenario set · FIRST,4,historical,#4,2002-09-19,2002-12-13,2003-01-30,Months from comparison,scenarios.html#FIRST-1
+FIRST-1,First inauguration,Scenario set · FIRST,5,historical,#5,1994-09-20,1994-12-14,1995-01-30,Months from comparison,scenarios.html#FIRST-1
+FIRST-2,First inauguration,Scenario set · FIRST,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#FIRST-2
+FIRST-2,First inauguration,Scenario set · FIRST,1,historical,#6,1990-09-20,1990-12-14,1991-01-30,Months from comparison,scenarios.html#FIRST-2
+FIRST-2,First inauguration,Scenario set · FIRST,2,historical,#7,1982-09-20,1982-12-14,1983-01-27,Months from comparison,scenarios.html#FIRST-2
+FIRST-2,First inauguration,Scenario set · FIRST,3,historical,#8,1978-09-20,1978-12-14,1979-01-30,Months from comparison,scenarios.html#FIRST-2
+FIRST-2,First inauguration,Scenario set · FIRST,4,historical,#9,1970-09-18,1970-12-14,1971-01-28,Months from comparison,scenarios.html#FIRST-2
+FIRST-2,First inauguration,Scenario set · FIRST,5,historical,#10,1966-09-19,1966-12-14,1967-01-30,Months from comparison,scenarios.html#FIRST-2
+FIRST-3,First inauguration,Scenario set · FIRST,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#FIRST-3
+FIRST-3,First inauguration,Scenario set · FIRST,1,historical,#11,1962-09-19,1962-12-14,1963-01-30,Months from comparison,scenarios.html#FIRST-3
+FIRST-3,First inauguration,Scenario set · FIRST,2,historical,#12,1954-09-17,1954-12-14,1955-01-27,Months from comparison,scenarios.html#FIRST-3
+FIRST-3,First inauguration,Scenario set · FIRST,3,historical,#13,1950-09-18,1950-12-14,1951-01-30,Months from comparison,scenarios.html#FIRST-3
+FIRST-3,First inauguration,Scenario set · FIRST,4,historical,#14,1930-10-28,1931-01-26,1931-03-12,Months from comparison,scenarios.html#FIRST-3
+RETURN-1,Repeat inauguration,Scenario set · RETURN,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#RETURN-1
+RETURN-1,Repeat inauguration,Scenario set · RETURN,1,historical,#1,2014-09-19,2014-12-15,2015-01-30,Months from comparison,scenarios.html#RETURN-1
+RETURN-1,Repeat inauguration,Scenario set · RETURN,2,historical,#2,2006-09-20,2006-12-14,2007-02-01,Months from comparison,scenarios.html#RETURN-1
+RETURN-1,Repeat inauguration,Scenario set · RETURN,3,historical,#3,1998-09-18,1998-12-14,1999-01-29,Months from comparison,scenarios.html#RETURN-1
+RETURN-1,Repeat inauguration,Scenario set · RETURN,4,historical,#4,1986-09-19,1986-12-15,1987-01-29,Months from comparison,scenarios.html#RETURN-1
+RETURN-1,Repeat inauguration,Scenario set · RETURN,5,historical,#5,1974-09-19,1974-12-13,1975-01-29,Months from comparison,scenarios.html#RETURN-1
+RETURN-2,Repeat inauguration,Scenario set · RETURN,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#RETURN-2
+RETURN-2,Repeat inauguration,Scenario set · RETURN,1,historical,#6,1958-09-18,1958-12-15,1959-01-30,Months from comparison,scenarios.html#RETURN-2
+RETURN-2,Repeat inauguration,Scenario set · RETURN,2,historical,#7,1946-09-17,1946-12-13,1947-01-29,Months from comparison,scenarios.html#RETURN-2
+RETURN-2,Repeat inauguration,Scenario set · RETURN,3,historical,#8,1942-09-15,1942-12-14,1943-01-28,Months from comparison,scenarios.html#RETURN-2
+RETURN-2,Repeat inauguration,Scenario set · RETURN,4,historical,#9,1938-09-15,1938-12-14,1939-01-30,Months from comparison,scenarios.html#RETURN-2
+TARIFF-1,Tariff increase,Scenario set · TARIFF,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#TARIFF-1
+TARIFF-1,Tariff increase,Scenario set · TARIFF,1,historical,#1,2021-02-09,2021-05-06,2021-06-21,Months from comparison,scenarios.html#TARIFF-1
+TARIFF-1,Tariff increase,Scenario set · TARIFF,2,historical,#2,2020-10-15,2021-01-12,2021-02-26,Months from comparison,scenarios.html#TARIFF-1
+TARIFF-1,Tariff increase,Scenario set · TARIFF,3,historical,#3,2020-03-04,2020-05-29,2020-07-14,Months from comparison,scenarios.html#TARIFF-1
+TARIFF-1,Tariff increase,Scenario set · TARIFF,4,historical,#4,2020-01-30,2020-04-27,2020-06-10,Months from comparison,scenarios.html#TARIFF-1
+TARIFF-1,Tariff increase,Scenario set · TARIFF,5,historical,#5,2019-12-11,2020-03-10,2020-04-23,Months from comparison,scenarios.html#TARIFF-1
+BOOM-1,Investment milestones · SPX,Scenario set · BOOM,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#BOOM-1
+BOOM-1,Investment milestones · SPX,Scenario set · BOOM,1,historical,#1,2014-09-04,2014-11-28,2015-01-14,Months from comparison,scenarios.html#BOOM-1
+BOOM-1,Investment milestones · SPX,Scenario set · BOOM,2,historical,#2,2008-08-15,2008-11-10,2008-12-24,Months from comparison,scenarios.html#BOOM-1
+BOOM-1,Investment milestones · SPX,Scenario set · BOOM,3,historical,#3,2000-01-05,2000-03-31,2000-05-16,Months from comparison,scenarios.html#BOOM-1
+BOOM-1,Investment milestones · SPX,Scenario set · BOOM,4,historical,#4,1989-10-05,1990-01-02,1990-02-14,Months from comparison,scenarios.html#BOOM-1
+BOOMPATH-1,Investment price dates · SPX,Scenario set · BOOMPATH,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#BOOMPATH-1
+BOOMPATH-1,Investment price dates · SPX,Scenario set · BOOMPATH,1,historical,#1,2014-07-07,2014-09-30,2014-11-12,Months from comparison,scenarios.html#BOOMPATH-1
+BOOMPATH-1,Investment price dates · SPX,Scenario set · BOOMPATH,2,historical,#2,2013-05-06,2013-07-31,2013-09-13,Months from comparison,scenarios.html#BOOMPATH-1
+BOOMPATH-1,Investment price dates · SPX,Scenario set · BOOMPATH,3,historical,#3,2000-08-07,2000-10-31,2000-12-14,Months from comparison,scenarios.html#BOOMPATH-1
+BOOMPATH-1,Investment price dates · SPX,Scenario set · BOOMPATH,4,historical,#4,1987-10-06,1987-12-31,1988-02-16,Months from comparison,scenarios.html#BOOMPATH-1
+SEASON-1,Anniversaries · 5d and 20d down,Scenario set · SEASON,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#SEASON-1
+SEASON-1,Anniversaries · 5d and 20d down,Scenario set · SEASON,1,historical,#1,2021-09-20,2021-12-14,2022-01-28,Months from comparison,scenarios.html#SEASON-1
+SEASON-1,Anniversaries · 5d and 20d down,Scenario set · SEASON,2,historical,#2,2018-09-19,2018-12-14,2019-01-31,Months from comparison,scenarios.html#SEASON-1
+SEASON-1,Anniversaries · 5d and 20d down,Scenario set · SEASON,3,historical,#3,2015-09-18,2015-12-14,2016-01-29,Months from comparison,scenarios.html#SEASON-1
+SEASON-1,Anniversaries · 5d and 20d down,Scenario set · SEASON,4,historical,#4,2014-09-18,2014-12-12,2015-01-29,Months from comparison,scenarios.html#SEASON-1
+SEASON-1,Anniversaries · 5d and 20d down,Scenario set · SEASON,5,historical,#5,2013-09-19,2013-12-13,2014-01-30,Months from comparison,scenarios.html#SEASON-1
+SEASON-2,Anniversaries · 5d and 20d down,Scenario set · SEASON,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#SEASON-2
+SEASON-2,Anniversaries · 5d and 20d down,Scenario set · SEASON,1,historical,#6,2011-09-20,2011-12-14,2012-01-31,Months from comparison,scenarios.html#SEASON-2
+SEASON-2,Anniversaries · 5d and 20d down,Scenario set · SEASON,2,historical,#7,2002-09-19,2002-12-13,2003-01-30,Months from comparison,scenarios.html#SEASON-2
+SEASON-2,Anniversaries · 5d and 20d down,Scenario set · SEASON,3,historical,#8,2001-09-20,2001-12-14,2002-01-31,Months from comparison,scenarios.html#SEASON-2
+SEASON-2,Anniversaries · 5d and 20d down,Scenario set · SEASON,4,historical,#9,2000-09-20,2000-12-14,2001-01-31,Months from comparison,scenarios.html#SEASON-2
+SEASON-2,Anniversaries · 5d and 20d down,Scenario set · SEASON,5,historical,#10,1996-09-19,1996-12-13,1997-01-29,Months from comparison,scenarios.html#SEASON-2
+SEASON-3,Anniversaries · 5d and 20d down,Scenario set · SEASON,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#SEASON-3
+SEASON-3,Anniversaries · 5d and 20d down,Scenario set · SEASON,1,historical,#11,1993-09-20,1993-12-14,1994-01-27,Months from comparison,scenarios.html#SEASON-3
+SEASON-3,Anniversaries · 5d and 20d down,Scenario set · SEASON,2,historical,#12,1983-09-20,1983-12-14,1984-01-30,Months from comparison,scenarios.html#SEASON-3
+SEASON-3,Anniversaries · 5d and 20d down,Scenario set · SEASON,3,historical,#13,1980-09-17,1980-12-12,1981-01-28,Months from comparison,scenarios.html#SEASON-3
+SEASON-3,Anniversaries · 5d and 20d down,Scenario set · SEASON,4,historical,#14,1973-09-20,1973-12-14,1974-01-30,Months from comparison,scenarios.html#SEASON-3
+SEASON-3,Anniversaries · 5d and 20d down,Scenario set · SEASON,5,historical,#15,1969-09-18,1969-12-12,1970-01-28,Months from comparison,scenarios.html#SEASON-3
+SEASON-4,Anniversaries · 5d and 20d down,Scenario set · SEASON,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#SEASON-4
+SEASON-4,Anniversaries · 5d and 20d down,Scenario set · SEASON,1,historical,#16,1964-09-17,1964-12-14,1965-01-28,Months from comparison,scenarios.html#SEASON-4
+SEASON-4,Anniversaries · 5d and 20d down,Scenario set · SEASON,2,historical,#17,1955-09-19,1955-12-14,1956-01-30,Months from comparison,scenarios.html#SEASON-4
+SEASON-4,Anniversaries · 5d and 20d down,Scenario set · SEASON,3,historical,#18,1941-09-15,1941-12-12,1942-01-28,Months from comparison,scenarios.html#SEASON-4
+SEASON-4,Anniversaries · 5d and 20d down,Scenario set · SEASON,4,historical,#19,1939-09-18,1939-12-14,1940-01-30,Months from comparison,scenarios.html#SEASON-4
+SEASON-4,Anniversaries · 5d and 20d down,Scenario set · SEASON,5,historical,#20,1937-09-15,1937-12-14,1938-01-26,Months from comparison,scenarios.html#SEASON-4
+SEASON-5,Anniversaries · 5d and 20d down,Scenario set · SEASON,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#SEASON-5
+SEASON-5,Anniversaries · 5d and 20d down,Scenario set · SEASON,1,historical,#21,1935-09-17,1935-12-13,1936-01-29,Months from comparison,scenarios.html#SEASON-5
+SEASON-5,Anniversaries · 5d and 20d down,Scenario set · SEASON,2,historical,#22,1931-09-16,1931-12-14,1932-01-28,Months from comparison,scenarios.html#SEASON-5
+SEASON-5,Anniversaries · 5d and 20d down,Scenario set · SEASON,3,historical,#23,1930-09-16,1930-12-12,1931-01-28,Months from comparison,scenarios.html#SEASON-5
+NIGHT-1,ES night vs GBP and EUR,Scenario set · NIGHT,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#NIGHT-1
+NIGHT-1,ES night vs GBP and EUR,Scenario set · NIGHT,1,historical,#3,2025-08-21,2025-11-14,2025-12-31,Months from comparison,scenarios.html#NIGHT-1
+NIGHT-1,ES night vs GBP and EUR,Scenario set · NIGHT,2,historical,#4,2025-08-14,2025-11-07,2025-12-23,Months from comparison,scenarios.html#NIGHT-1
+NIGHT-1,ES night vs GBP and EUR,Scenario set · NIGHT,3,historical,#5,2025-02-27,2025-05-23,2025-07-10,Months from comparison,scenarios.html#NIGHT-1
+NIGHT-1,ES night vs GBP and EUR,Scenario set · NIGHT,4,historical,#6,2025-01-14,2025-04-10,2025-05-27,Months from comparison,scenarios.html#NIGHT-1
+NIGHT-1,ES night vs GBP and EUR,Scenario set · NIGHT,5,historical,#7,2025-01-06,2025-04-03,2025-05-19,Months from comparison,scenarios.html#NIGHT-1
+NIGHT-2,ES night vs GBP and EUR,Scenario set · NIGHT,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#NIGHT-2
+NIGHT-2,ES night vs GBP and EUR,Scenario set · NIGHT,1,historical,#8,2024-12-09,2025-03-10,2025-04-23,Months from comparison,scenarios.html#NIGHT-2
+NIGHT-2,ES night vs GBP and EUR,Scenario set · NIGHT,2,historical,#9,2024-12-05,2025-03-06,2025-04-21,Months from comparison,scenarios.html#NIGHT-2
+NIGHT-2,ES night vs GBP and EUR,Scenario set · NIGHT,3,historical,#10,2024-12-04,2025-03-05,2025-04-17,Months from comparison,scenarios.html#NIGHT-2
+NIGHT-2,ES night vs GBP and EUR,Scenario set · NIGHT,4,historical,#11,2024-12-03,2025-03-04,2025-04-16,Months from comparison,scenarios.html#NIGHT-2
+NIGHT-2,ES night vs GBP and EUR,Scenario set · NIGHT,5,historical,#12,2024-11-05,2025-02-04,2025-03-20,Months from comparison,scenarios.html#NIGHT-2
+NIGHT-3,ES night vs GBP and EUR,Scenario set · NIGHT,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#NIGHT-3
+NIGHT-3,ES night vs GBP and EUR,Scenario set · NIGHT,1,historical,#13,2024-10-28,2025-01-27,2025-03-12,Months from comparison,scenarios.html#NIGHT-3
+NIGHT-3,ES night vs GBP and EUR,Scenario set · NIGHT,2,historical,#14,2024-09-26,2024-12-20,2025-02-07,Months from comparison,scenarios.html#NIGHT-3
+DIVERGE-1,SPX vs GBP and EUR,Scenario set · DIVERGE,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#DIVERGE-1
+DIVERGE-1,SPX vs GBP and EUR,Scenario set · DIVERGE,1,historical,#3,2026-05-01,2026-07-29,2026-09-11,Months from comparison,scenarios.html#DIVERGE-1
+DIVERGE-1,SPX vs GBP and EUR,Scenario set · DIVERGE,2,historical,#4,2026-03-16,2026-06-10,2026-07-27,Months from comparison,scenarios.html#DIVERGE-1
+DIVERGE-1,SPX vs GBP and EUR,Scenario set · DIVERGE,3,historical,#5,2025-12-08,2026-03-06,2026-04-21,Months from comparison,scenarios.html#DIVERGE-1
+DIVERGE-1,SPX vs GBP and EUR,Scenario set · DIVERGE,4,historical,#6,2025-11-14,2026-02-12,2026-03-30,Months from comparison,scenarios.html#DIVERGE-1
+DIVERGE-1,SPX vs GBP and EUR,Scenario set · DIVERGE,5,historical,#7,2025-10-22,2026-01-20,2026-03-05,Months from comparison,scenarios.html#DIVERGE-1
+DIVERGE-2,SPX vs GBP and EUR,Scenario set · DIVERGE,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#DIVERGE-2
+DIVERGE-2,SPX vs GBP and EUR,Scenario set · DIVERGE,1,historical,#8,2025-08-27,2025-11-20,2026-01-07,Months from comparison,scenarios.html#DIVERGE-2
+DIVERGE-2,SPX vs GBP and EUR,Scenario set · DIVERGE,2,historical,#9,2025-08-20,2025-11-13,2025-12-30,Months from comparison,scenarios.html#DIVERGE-2
+DIVERGE-2,SPX vs GBP and EUR,Scenario set · DIVERGE,3,historical,#10,2025-08-13,2025-11-06,2025-12-22,Months from comparison,scenarios.html#DIVERGE-2
+DIVERGE-2,SPX vs GBP and EUR,Scenario set · DIVERGE,4,historical,#11,2025-07-17,2025-10-10,2025-11-24,Months from comparison,scenarios.html#DIVERGE-2
+DIVERGE-2,SPX vs GBP and EUR,Scenario set · DIVERGE,5,historical,#12,2025-05-06,2025-08-01,2025-09-16,Months from comparison,scenarios.html#DIVERGE-2
+DIVERGE-3,SPX vs GBP and EUR,Scenario set · DIVERGE,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#DIVERGE-3
+DIVERGE-3,SPX vs GBP and EUR,Scenario set · DIVERGE,1,historical,#13,2025-01-14,2025-04-10,2025-05-27,Months from comparison,scenarios.html#DIVERGE-3
+DIVERGE-3,SPX vs GBP and EUR,Scenario set · DIVERGE,2,historical,#14,2025-01-06,2025-04-03,2025-05-19,Months from comparison,scenarios.html#DIVERGE-3
+DIVERGE-3,SPX vs GBP and EUR,Scenario set · DIVERGE,3,historical,#15,2024-12-30,2025-03-28,2025-05-13,Months from comparison,scenarios.html#DIVERGE-3
+DIVERGE-3,SPX vs GBP and EUR,Scenario set · DIVERGE,4,historical,#16,2024-12-05,2025-03-06,2025-04-21,Months from comparison,scenarios.html#DIVERGE-3
+DIVERGE-3,SPX vs GBP and EUR,Scenario set · DIVERGE,5,historical,#17,2024-12-02,2025-03-03,2025-04-15,Months from comparison,scenarios.html#DIVERGE-3
+DIVERGE-4,SPX vs GBP and EUR,Scenario set · DIVERGE,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#DIVERGE-4
+DIVERGE-4,SPX vs GBP and EUR,Scenario set · DIVERGE,1,historical,#18,2024-10-28,2025-01-27,2025-03-12,Months from comparison,scenarios.html#DIVERGE-4
+DIVERGE-4,SPX vs GBP and EUR,Scenario set · DIVERGE,2,historical,#19,2024-06-06,2024-09-03,2024-10-16,Months from comparison,scenarios.html#DIVERGE-4
+DIVERGE-4,SPX vs GBP and EUR,Scenario set · DIVERGE,3,historical,#20,2024-05-07,2024-08-02,2024-09-17,Months from comparison,scenarios.html#DIVERGE-4
+DIVERGE-4,SPX vs GBP and EUR,Scenario set · DIVERGE,4,historical,#21,2024-04-19,2024-07-17,2024-08-29,Months from comparison,scenarios.html#DIVERGE-4
+DIVERGE-4,SPX vs GBP and EUR,Scenario set · DIVERGE,5,historical,#22,2024-01-08,2024-04-04,2024-05-17,Months from comparison,scenarios.html#DIVERGE-4
+DIVERGE-5,SPX vs GBP and EUR,Scenario set · DIVERGE,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#DIVERGE-5
+DIVERGE-5,SPX vs GBP and EUR,Scenario set · DIVERGE,1,historical,#23,2023-08-02,2023-10-26,2023-12-11,Months from comparison,scenarios.html#DIVERGE-5
+DIVERGE-5,SPX vs GBP and EUR,Scenario set · DIVERGE,2,historical,#24,2023-07-27,2023-10-20,2023-12-05,Months from comparison,scenarios.html#DIVERGE-5
+DIVERGE-5,SPX vs GBP and EUR,Scenario set · DIVERGE,3,historical,#25,2023-05-18,2023-08-15,2023-09-28,Months from comparison,scenarios.html#DIVERGE-5
+DIVERGE-5,SPX vs GBP and EUR,Scenario set · DIVERGE,4,historical,#26,2022-12-22,2023-03-22,2023-05-05,Months from comparison,scenarios.html#DIVERGE-5
+DIVERGE-5,SPX vs GBP and EUR,Scenario set · DIVERGE,5,historical,#27,2022-12-09,2023-03-09,2023-04-24,Months from comparison,scenarios.html#DIVERGE-5
+DIVERGE-6,SPX vs GBP and EUR,Scenario set · DIVERGE,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#DIVERGE-6
+DIVERGE-6,SPX vs GBP and EUR,Scenario set · DIVERGE,1,historical,#28,2022-07-06,2022-09-29,2022-11-11,Months from comparison,scenarios.html#DIVERGE-6
+DIVERGE-6,SPX vs GBP and EUR,Scenario set · DIVERGE,2,historical,#29,2022-03-22,2022-06-16,2022-08-02,Months from comparison,scenarios.html#DIVERGE-6
+DIVERGE-6,SPX vs GBP and EUR,Scenario set · DIVERGE,3,historical,#30,2022-02-10,2022-05-09,2022-06-23,Months from comparison,scenarios.html#DIVERGE-6
+DIVERGE-6,SPX vs GBP and EUR,Scenario set · DIVERGE,4,historical,#31,2022-02-02,2022-04-29,2022-06-14,Months from comparison,scenarios.html#DIVERGE-6
+DIVERGE-6,SPX vs GBP and EUR,Scenario set · DIVERGE,5,historical,#32,2021-11-15,2022-02-10,2022-03-28,Months from comparison,scenarios.html#DIVERGE-6
+DIVERGE-7,SPX vs GBP and EUR,Scenario set · DIVERGE,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#DIVERGE-7
+DIVERGE-7,SPX vs GBP and EUR,Scenario set · DIVERGE,1,historical,#33,2021-11-08,2022-02-03,2022-03-21,Months from comparison,scenarios.html#DIVERGE-7
+DIVERGE-7,SPX vs GBP and EUR,Scenario set · DIVERGE,2,historical,#34,2021-10-19,2022-01-13,2022-03-01,Months from comparison,scenarios.html#DIVERGE-7
+DIVERGE-7,SPX vs GBP and EUR,Scenario set · DIVERGE,3,historical,#35,2021-10-11,2022-01-05,2022-02-18,Months from comparison,scenarios.html#DIVERGE-7
+DIVERGE-7,SPX vs GBP and EUR,Scenario set · DIVERGE,4,historical,#36,2021-09-03,2021-11-30,2022-01-13,Months from comparison,scenarios.html#DIVERGE-7
+DIVERGE-7,SPX vs GBP and EUR,Scenario set · DIVERGE,5,historical,#37,2021-09-01,2021-11-26,2022-01-11,Months from comparison,scenarios.html#DIVERGE-7
+DIVERGE-8,SPX vs GBP and EUR,Scenario set · DIVERGE,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#DIVERGE-8
+DIVERGE-8,SPX vs GBP and EUR,Scenario set · DIVERGE,1,historical,#38,2021-07-09,2021-10-04,2021-11-16,Months from comparison,scenarios.html#DIVERGE-8
+DIVERGE-8,SPX vs GBP and EUR,Scenario set · DIVERGE,2,historical,#39,2021-05-24,2021-08-18,2021-10-01,Months from comparison,scenarios.html#DIVERGE-8
+DIVERGE-8,SPX vs GBP and EUR,Scenario set · DIVERGE,3,historical,#40,2020-11-02,2021-01-29,2021-03-16,Months from comparison,scenarios.html#DIVERGE-8
+DIVERGE-8,SPX vs GBP and EUR,Scenario set · DIVERGE,4,historical,#41,2019-12-17,2020-03-16,2020-04-29,Months from comparison,scenarios.html#DIVERGE-8
+DIVERGE-8,SPX vs GBP and EUR,Scenario set · DIVERGE,5,historical,#42,2019-12-10,2020-03-09,2020-04-22,Months from comparison,scenarios.html#DIVERGE-8
+DIVERGE-9,SPX vs GBP and EUR,Scenario set · DIVERGE,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#DIVERGE-9
+DIVERGE-9,SPX vs GBP and EUR,Scenario set · DIVERGE,1,historical,#43,2019-12-06,2020-03-05,2020-04-20,Months from comparison,scenarios.html#DIVERGE-9
+DIVERGE-9,SPX vs GBP and EUR,Scenario set · DIVERGE,2,historical,#44,2019-12-04,2020-03-03,2020-04-16,Months from comparison,scenarios.html#DIVERGE-9
+DIVERGE-9,SPX vs GBP and EUR,Scenario set · DIVERGE,3,historical,#45,2019-11-29,2020-02-27,2020-04-13,Months from comparison,scenarios.html#DIVERGE-9
+DIVERGE-9,SPX vs GBP and EUR,Scenario set · DIVERGE,4,historical,#46,2019-11-26,2020-02-25,2020-04-08,Months from comparison,scenarios.html#DIVERGE-9
+DIVERGE-9,SPX vs GBP and EUR,Scenario set · DIVERGE,5,historical,#47,2019-11-22,2020-02-21,2020-04-06,Months from comparison,scenarios.html#DIVERGE-9
+DIVERGE-10,SPX vs GBP and EUR,Scenario set · DIVERGE,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#DIVERGE-10
+DIVERGE-10,SPX vs GBP and EUR,Scenario set · DIVERGE,1,historical,#48,2019-11-04,2020-01-31,2020-03-17,Months from comparison,scenarios.html#DIVERGE-10
+DIVERGE-10,SPX vs GBP and EUR,Scenario set · DIVERGE,2,historical,#49,2019-10-29,2020-01-27,2020-03-11,Months from comparison,scenarios.html#DIVERGE-10
+DIVERGE-10,SPX vs GBP and EUR,Scenario set · DIVERGE,3,historical,#50,2019-07-09,2019-10-02,2019-11-14,Months from comparison,scenarios.html#DIVERGE-10
+DIVERGE-10,SPX vs GBP and EUR,Scenario set · DIVERGE,4,historical,#51,2019-05-30,2019-08-23,2019-10-08,Months from comparison,scenarios.html#DIVERGE-10
+DIVERGE-10,SPX vs GBP and EUR,Scenario set · DIVERGE,5,historical,#52,2019-03-06,2019-05-31,2019-07-16,Months from comparison,scenarios.html#DIVERGE-10
+DIVERGE-11,SPX vs GBP and EUR,Scenario set · DIVERGE,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#DIVERGE-11
+DIVERGE-11,SPX vs GBP and EUR,Scenario set · DIVERGE,1,historical,#53,2019-02-27,2019-05-23,2019-07-09,Months from comparison,scenarios.html#DIVERGE-11
+DIVERGE-11,SPX vs GBP and EUR,Scenario set · DIVERGE,2,historical,#54,2018-10-05,2019-01-03,2019-02-19,Months from comparison,scenarios.html#DIVERGE-11
+DIVERGE-11,SPX vs GBP and EUR,Scenario set · DIVERGE,3,historical,#55,2018-09-27,2018-12-24,2019-02-08,Months from comparison,scenarios.html#DIVERGE-11
+DIVERGE-11,SPX vs GBP and EUR,Scenario set · DIVERGE,4,historical,#56,2018-09-20,2018-12-17,2019-02-01,Months from comparison,scenarios.html#DIVERGE-11
+DIVERGE-11,SPX vs GBP and EUR,Scenario set · DIVERGE,5,historical,#57,2018-09-10,2018-12-04,2019-01-22,Months from comparison,scenarios.html#DIVERGE-11
+DIVERGE-12,SPX vs GBP and EUR,Scenario set · DIVERGE,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#DIVERGE-12
+DIVERGE-12,SPX vs GBP and EUR,Scenario set · DIVERGE,1,historical,#58,2018-08-24,2018-11-19,2019-01-07,Months from comparison,scenarios.html#DIVERGE-12
+DIVERGE-12,SPX vs GBP and EUR,Scenario set · DIVERGE,2,historical,#59,2018-08-02,2018-10-26,2018-12-12,Months from comparison,scenarios.html#DIVERGE-12
+DIVERGE-12,SPX vs GBP and EUR,Scenario set · DIVERGE,3,historical,#60,2018-07-18,2018-10-11,2018-11-26,Months from comparison,scenarios.html#DIVERGE-12
+DIVERGE-12,SPX vs GBP and EUR,Scenario set · DIVERGE,4,historical,#61,2018-07-17,2018-10-10,2018-11-23,Months from comparison,scenarios.html#DIVERGE-12
+DIVERGE-12,SPX vs GBP and EUR,Scenario set · DIVERGE,5,historical,#62,2018-07-11,2018-10-04,2018-11-16,Months from comparison,scenarios.html#DIVERGE-12
+DIVERGE-13,SPX vs GBP and EUR,Scenario set · DIVERGE,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#DIVERGE-13
+DIVERGE-13,SPX vs GBP and EUR,Scenario set · DIVERGE,1,historical,#63,2018-03-29,2018-06-25,2018-08-08,Months from comparison,scenarios.html#DIVERGE-13
+DIVERGE-13,SPX vs GBP and EUR,Scenario set · DIVERGE,2,historical,#64,2018-01-09,2018-04-06,2018-05-21,Months from comparison,scenarios.html#DIVERGE-13
+DIVERGE-13,SPX vs GBP and EUR,Scenario set · DIVERGE,3,historical,#65,2018-01-03,2018-04-02,2018-05-15,Months from comparison,scenarios.html#DIVERGE-13
+DIVERGE-13,SPX vs GBP and EUR,Scenario set · DIVERGE,4,historical,#66,2017-12-26,2018-03-23,2018-05-08,Months from comparison,scenarios.html#DIVERGE-13
+DIVERGE-13,SPX vs GBP and EUR,Scenario set · DIVERGE,5,historical,#67,2017-11-01,2018-01-30,2018-03-15,Months from comparison,scenarios.html#DIVERGE-13
+DIVERGE-14,SPX vs GBP and EUR,Scenario set · DIVERGE,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#DIVERGE-14
+DIVERGE-14,SPX vs GBP and EUR,Scenario set · DIVERGE,1,historical,#68,2017-10-04,2017-12-29,2018-02-14,Months from comparison,scenarios.html#DIVERGE-14
+DIVERGE-14,SPX vs GBP and EUR,Scenario set · DIVERGE,2,historical,#69,2017-06-09,2017-09-05,2017-10-18,Months from comparison,scenarios.html#DIVERGE-14
+DIVERGE-14,SPX vs GBP and EUR,Scenario set · DIVERGE,3,historical,#70,2017-04-10,2017-07-06,2017-08-18,Months from comparison,scenarios.html#DIVERGE-14
+DIVERGE-14,SPX vs GBP and EUR,Scenario set · DIVERGE,4,historical,#71,2017-04-04,2017-06-29,2017-08-14,Months from comparison,scenarios.html#DIVERGE-14
+DIVERGE-14,SPX vs GBP and EUR,Scenario set · DIVERGE,5,historical,#72,2017-03-31,2017-06-27,2017-08-10,Months from comparison,scenarios.html#DIVERGE-14
+DIVERGE-15,SPX vs GBP and EUR,Scenario set · DIVERGE,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#DIVERGE-15
+DIVERGE-15,SPX vs GBP and EUR,Scenario set · DIVERGE,1,historical,#73,2017-02-21,2017-05-17,2017-06-30,Months from comparison,scenarios.html#DIVERGE-15
+DIVERGE-15,SPX vs GBP and EUR,Scenario set · DIVERGE,2,historical,#74,2016-12-21,2017-03-21,2017-05-04,Months from comparison,scenarios.html#DIVERGE-15
+DIVERGE-15,SPX vs GBP and EUR,Scenario set · DIVERGE,3,historical,#75,2015-10-12,2016-01-07,2016-02-23,Months from comparison,scenarios.html#DIVERGE-15
+DIVERGE-15,SPX vs GBP and EUR,Scenario set · DIVERGE,4,historical,#76,2015-09-24,2015-12-18,2016-02-04,Months from comparison,scenarios.html#DIVERGE-15
+DIVERGE-15,SPX vs GBP and EUR,Scenario set · DIVERGE,5,historical,#77,2015-09-17,2015-12-11,2016-01-28,Months from comparison,scenarios.html#DIVERGE-15
+DIVERGE-16,SPX vs GBP and EUR,Scenario set · DIVERGE,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#DIVERGE-16
+DIVERGE-16,SPX vs GBP and EUR,Scenario set · DIVERGE,1,historical,#78,2015-07-02,2015-09-28,2015-11-10,Months from comparison,scenarios.html#DIVERGE-16
+DIVERGE-16,SPX vs GBP and EUR,Scenario set · DIVERGE,2,historical,#79,2015-05-29,2015-08-24,2015-10-07,Months from comparison,scenarios.html#DIVERGE-16
+DIVERGE-16,SPX vs GBP and EUR,Scenario set · DIVERGE,3,historical,#80,2015-05-28,2015-08-21,2015-10-06,Months from comparison,scenarios.html#DIVERGE-16
+DIVERGE-16,SPX vs GBP and EUR,Scenario set · DIVERGE,4,historical,#81,2015-05-27,2015-08-20,2015-10-05,Months from comparison,scenarios.html#DIVERGE-16
+DIVERGE-16,SPX vs GBP and EUR,Scenario set · DIVERGE,5,historical,#82,2015-04-29,2015-07-24,2015-09-08,Months from comparison,scenarios.html#DIVERGE-16
+DIVERGE-17,SPX vs GBP and EUR,Scenario set · DIVERGE,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#DIVERGE-17
+DIVERGE-17,SPX vs GBP and EUR,Scenario set · DIVERGE,1,historical,#83,2015-04-02,2015-06-29,2015-08-12,Months from comparison,scenarios.html#DIVERGE-17
+DIVERGE-17,SPX vs GBP and EUR,Scenario set · DIVERGE,2,historical,#84,2015-02-06,2015-05-05,2015-06-18,Months from comparison,scenarios.html#DIVERGE-17
+DIVERGE-17,SPX vs GBP and EUR,Scenario set · DIVERGE,3,historical,#85,2014-12-26,2015-03-25,2015-05-08,Months from comparison,scenarios.html#DIVERGE-17
+DIVERGE-17,SPX vs GBP and EUR,Scenario set · DIVERGE,4,historical,#86,2014-10-29,2015-01-27,2015-03-12,Months from comparison,scenarios.html#DIVERGE-17
+DIVERGE-17,SPX vs GBP and EUR,Scenario set · DIVERGE,5,historical,#87,2014-09-18,2014-12-12,2015-01-29,Months from comparison,scenarios.html#DIVERGE-17
+DIVERGE-18,SPX vs GBP and EUR,Scenario set · DIVERGE,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#DIVERGE-18
+DIVERGE-18,SPX vs GBP and EUR,Scenario set · DIVERGE,1,historical,#88,2014-09-16,2014-12-10,2015-01-27,Months from comparison,scenarios.html#DIVERGE-18
+DIVERGE-18,SPX vs GBP and EUR,Scenario set · DIVERGE,2,historical,#89,2014-07-18,2014-10-13,2014-11-25,Months from comparison,scenarios.html#DIVERGE-18
+DIVERGE-18,SPX vs GBP and EUR,Scenario set · DIVERGE,3,historical,#90,2014-07-14,2014-10-07,2014-11-19,Months from comparison,scenarios.html#DIVERGE-18
+DIVERGE-18,SPX vs GBP and EUR,Scenario set · DIVERGE,4,historical,#91,2014-06-26,2014-09-22,2014-11-04,Months from comparison,scenarios.html#DIVERGE-18
+DIVERGE-18,SPX vs GBP and EUR,Scenario set · DIVERGE,5,historical,#92,2014-01-14,2014-04-10,2014-05-27,Months from comparison,scenarios.html#DIVERGE-18
+DIVERGE-19,SPX vs GBP and EUR,Scenario set · DIVERGE,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#DIVERGE-19
+DIVERGE-19,SPX vs GBP and EUR,Scenario set · DIVERGE,1,historical,#93,2013-10-25,2014-01-23,2014-03-10,Months from comparison,scenarios.html#DIVERGE-19
+DIVERGE-19,SPX vs GBP and EUR,Scenario set · DIVERGE,2,historical,#94,2013-07-15,2013-10-08,2013-11-20,Months from comparison,scenarios.html#DIVERGE-19
+DIVERGE-19,SPX vs GBP and EUR,Scenario set · DIVERGE,3,historical,#95,2013-05-21,2013-08-15,2013-09-30,Months from comparison,scenarios.html#DIVERGE-19
+DIVERGE-19,SPX vs GBP and EUR,Scenario set · DIVERGE,4,historical,#96,2013-03-11,2013-06-05,2013-07-19,Months from comparison,scenarios.html#DIVERGE-19
+DIVERGE-19,SPX vs GBP and EUR,Scenario set · DIVERGE,5,historical,#97,2013-01-04,2013-04-03,2013-05-16,Months from comparison,scenarios.html#DIVERGE-19
+DIVERGE-20,SPX vs GBP and EUR,Scenario set · DIVERGE,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#DIVERGE-20
+DIVERGE-20,SPX vs GBP and EUR,Scenario set · DIVERGE,1,historical,#98,2012-01-11,2012-04-09,2012-05-22,Months from comparison,scenarios.html#DIVERGE-20
+DIVERGE-20,SPX vs GBP and EUR,Scenario set · DIVERGE,2,historical,#99,2008-07-14,2008-10-07,2008-11-19,Months from comparison,scenarios.html#DIVERGE-20
+DIVERGE-20,SPX vs GBP and EUR,Scenario set · DIVERGE,3,historical,#100,2008-06-26,2008-09-22,2008-11-04,Months from comparison,scenarios.html#DIVERGE-20
+DIVERGE-20,SPX vs GBP and EUR,Scenario set · DIVERGE,4,historical,#101,2008-06-23,2008-09-17,2008-10-30,Months from comparison,scenarios.html#DIVERGE-20
+DIVERGE-20,SPX vs GBP and EUR,Scenario set · DIVERGE,5,historical,#102,2008-06-19,2008-09-15,2008-10-28,Months from comparison,scenarios.html#DIVERGE-20
+DIVERGE-21,SPX vs GBP and EUR,Scenario set · DIVERGE,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#DIVERGE-21
+DIVERGE-21,SPX vs GBP and EUR,Scenario set · DIVERGE,1,historical,#103,2008-06-13,2008-09-09,2008-10-22,Months from comparison,scenarios.html#DIVERGE-21
+DIVERGE-21,SPX vs GBP and EUR,Scenario set · DIVERGE,2,historical,#104,2008-05-01,2008-07-28,2008-09-10,Months from comparison,scenarios.html#DIVERGE-21
+DIVERGE-21,SPX vs GBP and EUR,Scenario set · DIVERGE,3,historical,#105,2008-04-14,2008-07-09,2008-08-21,Months from comparison,scenarios.html#DIVERGE-21
+DIVERGE-21,SPX vs GBP and EUR,Scenario set · DIVERGE,4,historical,#106,2008-04-08,2008-07-02,2008-08-15,Months from comparison,scenarios.html#DIVERGE-21
+DIVERGE-21,SPX vs GBP and EUR,Scenario set · DIVERGE,5,historical,#107,2008-04-02,2008-06-26,2008-08-11,Months from comparison,scenarios.html#DIVERGE-21
+DIVERGE-22,SPX vs GBP and EUR,Scenario set · DIVERGE,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#DIVERGE-22
+DIVERGE-22,SPX vs GBP and EUR,Scenario set · DIVERGE,1,historical,#108,2008-03-27,2008-06-20,2008-08-05,Months from comparison,scenarios.html#DIVERGE-22
+DIVERGE-22,SPX vs GBP and EUR,Scenario set · DIVERGE,2,historical,#109,2008-03-12,2008-06-06,2008-07-22,Months from comparison,scenarios.html#DIVERGE-22
+DIVERGE-22,SPX vs GBP and EUR,Scenario set · DIVERGE,3,historical,#110,2007-12-07,2008-03-06,2008-04-21,Months from comparison,scenarios.html#DIVERGE-22
+DIVERGE-22,SPX vs GBP and EUR,Scenario set · DIVERGE,4,historical,#111,2007-12-03,2008-02-29,2008-04-15,Months from comparison,scenarios.html#DIVERGE-22
+DIVERGE-22,SPX vs GBP and EUR,Scenario set · DIVERGE,5,historical,#112,2007-10-22,2008-01-17,2008-03-04,Months from comparison,scenarios.html#DIVERGE-22
+DIVERGE-23,SPX vs GBP and EUR,Scenario set · DIVERGE,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#DIVERGE-23
+DIVERGE-23,SPX vs GBP and EUR,Scenario set · DIVERGE,1,historical,#113,2007-10-09,2008-01-04,2008-02-20,Months from comparison,scenarios.html#DIVERGE-23
+DIVERGE-23,SPX vs GBP and EUR,Scenario set · DIVERGE,2,historical,#114,2007-08-30,2007-11-26,2008-01-10,Months from comparison,scenarios.html#DIVERGE-23
+DIVERGE-23,SPX vs GBP and EUR,Scenario set · DIVERGE,3,historical,#115,2007-08-14,2007-11-07,2007-12-21,Months from comparison,scenarios.html#DIVERGE-23
+DIVERGE-23,SPX vs GBP and EUR,Scenario set · DIVERGE,4,historical,#116,2007-07-26,2007-10-19,2007-12-04,Months from comparison,scenarios.html#DIVERGE-23
+DIVERGE-23,SPX vs GBP and EUR,Scenario set · DIVERGE,5,historical,#117,2007-05-09,2007-08-03,2007-09-18,Months from comparison,scenarios.html#DIVERGE-23
+DIVERGE-24,SPX vs GBP and EUR,Scenario set · DIVERGE,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#DIVERGE-24
+DIVERGE-24,SPX vs GBP and EUR,Scenario set · DIVERGE,1,historical,#118,2007-04-27,2007-07-24,2007-09-06,Months from comparison,scenarios.html#DIVERGE-24
+DIVERGE-24,SPX vs GBP and EUR,Scenario set · DIVERGE,2,historical,#119,2007-04-25,2007-07-20,2007-09-04,Months from comparison,scenarios.html#DIVERGE-24
+DIVERGE-24,SPX vs GBP and EUR,Scenario set · DIVERGE,3,historical,#120,2007-04-13,2007-07-10,2007-08-22,Months from comparison,scenarios.html#DIVERGE-24
+DIVERGE-24,SPX vs GBP and EUR,Scenario set · DIVERGE,4,historical,#121,2007-03-28,2007-06-22,2007-08-07,Months from comparison,scenarios.html#DIVERGE-24
+DIVERGE-24,SPX vs GBP and EUR,Scenario set · DIVERGE,5,historical,#122,2006-11-28,2007-02-27,2007-04-12,Months from comparison,scenarios.html#DIVERGE-24
+DIVERGE-25,SPX vs GBP and EUR,Scenario set · DIVERGE,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#DIVERGE-25
+DIVERGE-25,SPX vs GBP and EUR,Scenario set · DIVERGE,1,historical,#123,2006-08-31,2006-11-27,2007-01-12,Months from comparison,scenarios.html#DIVERGE-25
+DIVERGE-25,SPX vs GBP and EUR,Scenario set · DIVERGE,2,historical,#124,2006-08-08,2006-11-01,2006-12-15,Months from comparison,scenarios.html#DIVERGE-25
+DIVERGE-25,SPX vs GBP and EUR,Scenario set · DIVERGE,3,historical,#125,2006-08-03,2006-10-27,2006-12-12,Months from comparison,scenarios.html#DIVERGE-25
+DIVERGE-25,SPX vs GBP and EUR,Scenario set · DIVERGE,4,historical,#126,2006-04-18,2006-07-13,2006-08-25,Months from comparison,scenarios.html#DIVERGE-25
+DIVERGE-25,SPX vs GBP and EUR,Scenario set · DIVERGE,5,historical,#127,2006-03-03,2006-05-30,2006-07-13,Months from comparison,scenarios.html#DIVERGE-25
+DIVERGE-26,SPX vs GBP and EUR,Scenario set · DIVERGE,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#DIVERGE-26
+DIVERGE-26,SPX vs GBP and EUR,Scenario set · DIVERGE,1,historical,#128,2006-02-15,2006-05-12,2006-06-27,Months from comparison,scenarios.html#DIVERGE-26
+DIVERGE-26,SPX vs GBP and EUR,Scenario set · DIVERGE,2,historical,#129,2006-02-14,2006-05-11,2006-06-26,Months from comparison,scenarios.html#DIVERGE-26
+DIVERGE-26,SPX vs GBP and EUR,Scenario set · DIVERGE,3,historical,#130,2005-11-30,2006-02-28,2006-04-12,Months from comparison,scenarios.html#DIVERGE-26
+DIVERGE-26,SPX vs GBP and EUR,Scenario set · DIVERGE,4,historical,#131,2005-11-04,2006-02-02,2006-03-20,Months from comparison,scenarios.html#DIVERGE-26
+DIVERGE-26,SPX vs GBP and EUR,Scenario set · DIVERGE,5,historical,#132,2005-10-24,2006-01-20,2006-03-07,Months from comparison,scenarios.html#DIVERGE-26
+DIVERGE-27,SPX vs GBP and EUR,Scenario set · DIVERGE,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#DIVERGE-27
+DIVERGE-27,SPX vs GBP and EUR,Scenario set · DIVERGE,1,historical,#133,2005-08-03,2005-10-27,2005-12-12,Months from comparison,scenarios.html#DIVERGE-27
+DIVERGE-27,SPX vs GBP and EUR,Scenario set · DIVERGE,2,historical,#134,2005-07-27,2005-10-20,2005-12-05,Months from comparison,scenarios.html#DIVERGE-27
+DIVERGE-27,SPX vs GBP and EUR,Scenario set · DIVERGE,3,historical,#135,2005-07-12,2005-10-05,2005-11-17,Months from comparison,scenarios.html#DIVERGE-27
+DIVERGE-27,SPX vs GBP and EUR,Scenario set · DIVERGE,4,historical,#136,2005-07-11,2005-10-04,2005-11-16,Months from comparison,scenarios.html#DIVERGE-27
+DIVERGE-27,SPX vs GBP and EUR,Scenario set · DIVERGE,5,historical,#137,2005-06-27,2005-09-21,2005-11-03,Months from comparison,scenarios.html#DIVERGE-27
+DIVERGE-28,SPX vs GBP and EUR,Scenario set · DIVERGE,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#DIVERGE-28
+DIVERGE-28,SPX vs GBP and EUR,Scenario set · DIVERGE,1,historical,#138,2005-05-20,2005-08-16,2005-09-29,Months from comparison,scenarios.html#DIVERGE-28
+DIVERGE-28,SPX vs GBP and EUR,Scenario set · DIVERGE,2,historical,#139,2005-01-24,2005-04-20,2005-06-03,Months from comparison,scenarios.html#DIVERGE-28
+DIVERGE-28,SPX vs GBP and EUR,Scenario set · DIVERGE,3,historical,#140,2005-01-19,2005-04-15,2005-05-31,Months from comparison,scenarios.html#DIVERGE-28
+DIVERGE-28,SPX vs GBP and EUR,Scenario set · DIVERGE,4,historical,#141,2005-01-14,2005-04-13,2005-05-26,Months from comparison,scenarios.html#DIVERGE-28
+DIVERGE-28,SPX vs GBP and EUR,Scenario set · DIVERGE,5,historical,#142,2004-11-24,2005-02-22,2005-04-07,Months from comparison,scenarios.html#DIVERGE-28
+DIVERGE-29,SPX vs GBP and EUR,Scenario set · DIVERGE,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#DIVERGE-29
+DIVERGE-29,SPX vs GBP and EUR,Scenario set · DIVERGE,1,historical,#143,2004-09-13,2004-12-07,2005-01-21,Months from comparison,scenarios.html#DIVERGE-29
+DIVERGE-29,SPX vs GBP and EUR,Scenario set · DIVERGE,2,historical,#144,2004-08-26,2004-11-19,2005-01-05,Months from comparison,scenarios.html#DIVERGE-29
+DIVERGE-29,SPX vs GBP and EUR,Scenario set · DIVERGE,3,historical,#145,2004-05-11,2004-08-06,2004-09-21,Months from comparison,scenarios.html#DIVERGE-29
+DIVERGE-29,SPX vs GBP and EUR,Scenario set · DIVERGE,4,historical,#146,2004-05-10,2004-08-05,2004-09-20,Months from comparison,scenarios.html#DIVERGE-29
+DIVERGE-29,SPX vs GBP and EUR,Scenario set · DIVERGE,5,historical,#147,2003-12-23,2004-03-22,2004-05-05,Months from comparison,scenarios.html#DIVERGE-29
+DIVERGE-30,SPX vs GBP and EUR,Scenario set · DIVERGE,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#DIVERGE-30
+DIVERGE-30,SPX vs GBP and EUR,Scenario set · DIVERGE,1,historical,#148,2003-12-16,2004-03-15,2004-04-28,Months from comparison,scenarios.html#DIVERGE-30
+DIVERGE-30,SPX vs GBP and EUR,Scenario set · DIVERGE,2,historical,#149,2003-12-12,2004-03-11,2004-04-26,Months from comparison,scenarios.html#DIVERGE-30
+DIVERGE-30,SPX vs GBP and EUR,Scenario set · DIVERGE,3,historical,#150,2003-10-29,2004-01-27,2004-03-11,Months from comparison,scenarios.html#DIVERGE-30
+DIVERGE-30,SPX vs GBP and EUR,Scenario set · DIVERGE,4,historical,#151,2003-07-29,2003-10-22,2003-12-05,Months from comparison,scenarios.html#DIVERGE-30
+DIVERGE-30,SPX vs GBP and EUR,Scenario set · DIVERGE,5,historical,#152,2003-06-30,2003-09-24,2003-11-06,Months from comparison,scenarios.html#DIVERGE-30
+DROP-1,At least this large a decline,Scenario set · DROP,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#DROP-1
+DROP-1,At least this large a decline,Scenario set · DROP,1,historical,#1,1928-03-15,1928-06-11,1928-07-25,US sessions from comparison,scenarios.html#DROP-1
+DROP-1,At least this large a decline,Scenario set · DROP,2,historical,#2,1929-07-11,1929-10-04,1929-11-20,US sessions from comparison,scenarios.html#DROP-1
+DROP-1,At least this large a decline,Scenario set · DROP,3,historical,#3,1930-02-06,1930-05-05,1930-06-18,US sessions from comparison,scenarios.html#DROP-1
+DROP-1,At least this large a decline,Scenario set · DROP,4,historical,#4,1930-07-02,1930-09-26,1930-11-12,US sessions from comparison,scenarios.html#DROP-1
+DROP-1,At least this large a decline,Scenario set · DROP,5,historical,#5,1930-09-30,1930-12-29,1931-02-11,US sessions from comparison,scenarios.html#DROP-1
+DROP-2,At least this large a decline,Scenario set · DROP,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#DROP-2
+DROP-2,At least this large a decline,Scenario set · DROP,1,historical,#6,1931-01-20,1931-04-17,1931-06-01,US sessions from comparison,scenarios.html#DROP-2
+DROP-2,At least this large a decline,Scenario set · DROP,2,historical,#7,1931-05-06,1931-07-29,1931-09-11,US sessions from comparison,scenarios.html#DROP-2
+DROP-2,At least this large a decline,Scenario set · DROP,3,historical,#8,1931-08-26,1931-11-23,1932-01-08,US sessions from comparison,scenarios.html#DROP-2
+DROP-2,At least this large a decline,Scenario set · DROP,4,historical,#9,1931-12-17,1932-03-16,1932-04-29,US sessions from comparison,scenarios.html#DROP-2
+DROP-2,At least this large a decline,Scenario set · DROP,5,historical,#10,1932-03-17,1932-06-13,1932-07-27,US sessions from comparison,scenarios.html#DROP-2
+DROP-3,At least this large a decline,Scenario set · DROP,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#DROP-3
+DROP-3,At least this large a decline,Scenario set · DROP,1,historical,#11,1932-07-12,1932-10-05,1932-11-21,US sessions from comparison,scenarios.html#DROP-3
+DROP-3,At least this large a decline,Scenario set · DROP,2,historical,#12,1932-11-04,1933-02-02,1933-03-30,US sessions from comparison,scenarios.html#DROP-3
+DROP-3,At least this large a decline,Scenario set · DROP,3,historical,#13,1933-05-04,1933-07-31,1933-09-13,US sessions from comparison,scenarios.html#DROP-3
+DROP-3,At least this large a decline,Scenario set · DROP,4,historical,#14,1933-12-19,1934-03-19,1934-05-02,US sessions from comparison,scenarios.html#DROP-3
+DROP-3,At least this large a decline,Scenario set · DROP,5,historical,#15,1934-04-30,1934-07-25,1934-09-07,US sessions from comparison,scenarios.html#DROP-3
+DROP-4,At least this large a decline,Scenario set · DROP,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#DROP-4
+DROP-4,At least this large a decline,Scenario set · DROP,1,historical,#16,1934-12-12,1935-03-12,1935-04-25,US sessions from comparison,scenarios.html#DROP-4
+DROP-4,At least this large a decline,Scenario set · DROP,2,historical,#17,1936-02-03,1936-04-29,1936-06-11,US sessions from comparison,scenarios.html#DROP-4
+DROP-4,At least this large a decline,Scenario set · DROP,3,historical,#18,1937-01-08,1937-04-07,1937-05-20,US sessions from comparison,scenarios.html#DROP-4
+DROP-4,At least this large a decline,Scenario set · DROP,4,historical,#19,1937-06-08,1937-09-01,1937-10-18,US sessions from comparison,scenarios.html#DROP-4
+DROP-4,At least this large a decline,Scenario set · DROP,5,historical,#20,1937-09-14,1937-12-13,1938-01-25,US sessions from comparison,scenarios.html#DROP-4
+DROP-5,At least this large a decline,Scenario set · DROP,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#DROP-5
+DROP-5,At least this large a decline,Scenario set · DROP,1,historical,#21,1937-12-23,1938-03-18,1938-05-03,US sessions from comparison,scenarios.html#DROP-5
+DROP-5,At least this large a decline,Scenario set · DROP,2,historical,#22,1938-06-30,1938-09-26,1938-11-10,US sessions from comparison,scenarios.html#DROP-5
+DROP-5,At least this large a decline,Scenario set · DROP,3,historical,#23,1938-10-27,1939-01-26,1939-03-14,US sessions from comparison,scenarios.html#DROP-5
+DROP-5,At least this large a decline,Scenario set · DROP,4,historical,#24,1939-05-25,1939-08-21,1939-10-04,US sessions from comparison,scenarios.html#DROP-5
+DROP-5,At least this large a decline,Scenario set · DROP,5,historical,#25,1940-02-15,1940-05-13,1940-06-26,US sessions from comparison,scenarios.html#DROP-5
+DROP-6,At least this large a decline,Scenario set · DROP,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#DROP-6
+DROP-6,At least this large a decline,Scenario set · DROP,1,historical,#26,1940-11-15,1941-02-14,1941-03-31,US sessions from comparison,scenarios.html#DROP-6
+DROP-6,At least this large a decline,Scenario set · DROP,2,historical,#27,1941-07-21,1941-10-16,1941-12-03,US sessions from comparison,scenarios.html#DROP-6
+DROP-6,At least this large a decline,Scenario set · DROP,3,historical,#28,1941-12-08,1942-03-06,1942-04-21,US sessions from comparison,scenarios.html#DROP-6
+DROP-6,At least this large a decline,Scenario set · DROP,4,historical,#29,1946-06-07,1946-09-03,1946-10-16,US sessions from comparison,scenarios.html#DROP-6
+DROP-6,At least this large a decline,Scenario set · DROP,5,historical,#30,1947-11-06,1948-02-04,1948-03-22,US sessions from comparison,scenarios.html#DROP-6
+DROP-7,At least this large a decline,Scenario set · DROP,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#DROP-7
+DROP-7,At least this large a decline,Scenario set · DROP,1,historical,#31,1948-08-30,1948-11-29,1949-01-11,US sessions from comparison,scenarios.html#DROP-7
+DROP-7,At least this large a decline,Scenario set · DROP,2,historical,#32,1950-04-17,1950-07-12,1950-08-24,US sessions from comparison,scenarios.html#DROP-7
+DROP-7,At least this large a decline,Scenario set · DROP,3,historical,#33,1953-06-19,1953-09-14,1953-10-28,US sessions from comparison,scenarios.html#DROP-7
+DROP-7,At least this large a decline,Scenario set · DROP,4,historical,#34,1955-07-18,1955-10-11,1955-11-25,US sessions from comparison,scenarios.html#DROP-7
+DROP-7,At least this large a decline,Scenario set · DROP,5,historical,#35,1956-03-02,1956-05-28,1956-07-12,US sessions from comparison,scenarios.html#DROP-7
+DROP-8,At least this large a decline,Scenario set · DROP,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#DROP-8
+DROP-8,At least this large a decline,Scenario set · DROP,1,historical,#36,1957-07-17,1957-10-10,1957-11-25,US sessions from comparison,scenarios.html#DROP-8
+DROP-8,At least this large a decline,Scenario set · DROP,2,historical,#37,1960-07-05,1960-09-28,1960-11-11,US sessions from comparison,scenarios.html#DROP-8
+DROP-8,At least this large a decline,Scenario set · DROP,3,historical,#38,1962-02-14,1962-05-11,1962-06-26,US sessions from comparison,scenarios.html#DROP-8
+DROP-8,At least this large a decline,Scenario set · DROP,4,historical,#39,1965-04-01,1965-06-28,1965-08-11,US sessions from comparison,scenarios.html#DROP-8
+DROP-8,At least this large a decline,Scenario set · DROP,5,historical,#40,1966-02-18,1966-05-17,1966-06-30,US sessions from comparison,scenarios.html#DROP-8
+DROP-9,At least this large a decline,Scenario set · DROP,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#DROP-9
+DROP-9,At least this large a decline,Scenario set · DROP,1,historical,#41,1966-06-02,1966-08-26,1966-10-11,US sessions from comparison,scenarios.html#DROP-9
+DROP-9,At least this large a decline,Scenario set · DROP,2,historical,#42,1969-05-01,1969-07-29,1969-09-11,US sessions from comparison,scenarios.html#DROP-9
+DROP-9,At least this large a decline,Scenario set · DROP,3,historical,#43,1969-11-04,1970-01-30,1970-03-17,US sessions from comparison,scenarios.html#DROP-9
+DROP-9,At least this large a decline,Scenario set · DROP,4,historical,#44,1970-01-30,1970-04-28,1970-06-10,US sessions from comparison,scenarios.html#DROP-9
+DROP-9,At least this large a decline,Scenario set · DROP,5,historical,#45,1973-08-24,1973-11-19,1974-01-04,US sessions from comparison,scenarios.html#DROP-9
+DROP-10,At least this large a decline,Scenario set · DROP,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#DROP-10
+DROP-10,At least this large a decline,Scenario set · DROP,1,historical,#46,1974-01-28,1974-04-24,1974-06-07,US sessions from comparison,scenarios.html#DROP-10
+DROP-10,At least this large a decline,Scenario set · DROP,2,historical,#47,1974-05-20,1974-08-14,1974-09-27,US sessions from comparison,scenarios.html#DROP-10
+DROP-10,At least this large a decline,Scenario set · DROP,3,historical,#48,1974-09-11,1974-12-05,1975-01-21,US sessions from comparison,scenarios.html#DROP-10
+DROP-10,At least this large a decline,Scenario set · DROP,4,historical,#49,1978-08-03,1978-10-27,1978-12-12,US sessions from comparison,scenarios.html#DROP-10
+DROP-10,At least this large a decline,Scenario set · DROP,5,historical,#50,1979-07-31,1979-10-25,1979-12-10,US sessions from comparison,scenarios.html#DROP-10
+DROP-11,At least this large a decline,Scenario set · DROP,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#DROP-11
+DROP-11,At least this large a decline,Scenario set · DROP,1,historical,#51,1979-12-11,1980-03-07,1980-04-22,US sessions from comparison,scenarios.html#DROP-11
+DROP-11,At least this large a decline,Scenario set · DROP,2,historical,#52,1981-06-12,1981-09-08,1981-10-21,US sessions from comparison,scenarios.html#DROP-11
+DROP-11,At least this large a decline,Scenario set · DROP,3,historical,#53,1981-12-09,1982-03-08,1982-04-21,US sessions from comparison,scenarios.html#DROP-11
+DROP-11,At least this large a decline,Scenario set · DROP,4,historical,#54,1987-07-23,1987-10-16,1987-12-01,US sessions from comparison,scenarios.html#DROP-11
+DROP-11,At least this large a decline,Scenario set · DROP,5,historical,#55,1990-05-25,1990-08-21,1990-10-04,US sessions from comparison,scenarios.html#DROP-11
+DROP-12,At least this large a decline,Scenario set · DROP,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#DROP-12
+DROP-12,At least this large a decline,Scenario set · DROP,1,historical,#56,1997-08-01,1997-10-27,1997-12-10,US sessions from comparison,scenarios.html#DROP-12
+DROP-12,At least this large a decline,Scenario set · DROP,2,historical,#57,1998-06-03,1998-08-27,1998-10-12,US sessions from comparison,scenarios.html#DROP-12
+DROP-12,At least this large a decline,Scenario set · DROP,3,historical,#58,2000-07-18,2000-10-11,2000-11-24,US sessions from comparison,scenarios.html#DROP-12
+DROP-12,At least this large a decline,Scenario set · DROP,4,historical,#59,2000-11-22,2001-02-21,2001-04-05,US sessions from comparison,scenarios.html#DROP-12
+DROP-12,At least this large a decline,Scenario set · DROP,5,historical,#60,2001-03-23,2001-06-19,2001-08-02,US sessions from comparison,scenarios.html#DROP-12
+DROP-13,At least this large a decline,Scenario set · DROP,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#DROP-13
+DROP-13,At least this large a decline,Scenario set · DROP,1,historical,#61,2001-06-19,2001-09-19,2001-11-01,US sessions from comparison,scenarios.html#DROP-13
+DROP-13,At least this large a decline,Scenario set · DROP,2,historical,#62,2002-03-28,2002-06-24,2002-08-07,US sessions from comparison,scenarios.html#DROP-13
+DROP-13,At least this large a decline,Scenario set · DROP,3,historical,#63,2002-06-25,2002-09-19,2002-11-01,US sessions from comparison,scenarios.html#DROP-13
+DROP-13,At least this large a decline,Scenario set · DROP,4,historical,#64,2007-05-18,2007-08-14,2007-09-27,US sessions from comparison,scenarios.html#DROP-13
+DROP-13,At least this large a decline,Scenario set · DROP,5,historical,#65,2007-08-30,2007-11-26,2008-01-10,US sessions from comparison,scenarios.html#DROP-13
+DROP-14,At least this large a decline,Scenario set · DROP,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#DROP-14
+DROP-14,At least this large a decline,Scenario set · DROP,1,historical,#66,2008-04-02,2008-06-26,2008-08-11,US sessions from comparison,scenarios.html#DROP-14
+DROP-14,At least this large a decline,Scenario set · DROP,2,historical,#67,2008-07-03,2008-09-29,2008-11-11,US sessions from comparison,scenarios.html#DROP-14
+DROP-14,At least this large a decline,Scenario set · DROP,3,historical,#68,2008-10-22,2009-01-20,2009-03-05,US sessions from comparison,scenarios.html#DROP-14
+DROP-14,At least this large a decline,Scenario set · DROP,4,historical,#69,2010-02-24,2010-05-20,2010-07-06,US sessions from comparison,scenarios.html#DROP-14
+DROP-14,At least this large a decline,Scenario set · DROP,5,historical,#70,2011-05-10,2011-08-04,2011-09-19,US sessions from comparison,scenarios.html#DROP-14
+DROP-15,At least this large a decline,Scenario set · DROP,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#DROP-15
+DROP-15,At least this large a decline,Scenario set · DROP,1,historical,#71,2011-08-31,2011-11-25,2012-01-11,US sessions from comparison,scenarios.html#DROP-15
+DROP-15,At least this large a decline,Scenario set · DROP,2,historical,#72,2015-05-29,2015-08-24,2015-10-07,US sessions from comparison,scenarios.html#DROP-15
+DROP-15,At least this large a decline,Scenario set · DROP,3,historical,#73,2018-07-31,2018-10-24,2018-12-10,US sessions from comparison,scenarios.html#DROP-15
+DROP-15,At least this large a decline,Scenario set · DROP,4,historical,#74,2019-11-29,2020-02-27,2020-04-13,US sessions from comparison,scenarios.html#DROP-15
+DROP-15,At least this large a decline,Scenario set · DROP,5,historical,#75,2021-10-28,2022-01-25,2022-03-10,US sessions from comparison,scenarios.html#DROP-15
+DROP-16,At least this large a decline,Scenario set · DROP,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#DROP-16
+DROP-16,At least this large a decline,Scenario set · DROP,1,historical,#76,2022-01-28,2022-04-26,2022-06-09,US sessions from comparison,scenarios.html#DROP-16
+DROP-16,At least this large a decline,Scenario set · DROP,2,historical,#77,2022-06-22,2022-09-16,2022-10-31,US sessions from comparison,scenarios.html#DROP-16
+DROP-16,At least this large a decline,Scenario set · DROP,3,historical,#78,2024-05-10,2024-08-07,2024-09-20,US sessions from comparison,scenarios.html#DROP-16
+DROP-16,At least this large a decline,Scenario set · DROP,4,historical,#79,2024-12-10,2025-03-11,2025-04-24,US sessions from comparison,scenarios.html#DROP-16
+DROP-16,At least this large a decline,Scenario set · DROP,5,historical,#80,2025-12-31,2026-03-30,2026-05-13,US sessions from comparison,scenarios.html#DROP-16
+SHOCK-1,At least this severe in own SD,Scenario set · SHOCK,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#SHOCK-1
+SHOCK-1,At least this severe in own SD,Scenario set · SHOCK,1,historical,#1,1928-03-15,1928-06-11,1928-07-25,US sessions from comparison,scenarios.html#SHOCK-1
+SHOCK-1,At least this severe in own SD,Scenario set · SHOCK,2,historical,#2,1929-07-11,1929-10-04,1929-11-20,US sessions from comparison,scenarios.html#SHOCK-1
+SHOCK-1,At least this severe in own SD,Scenario set · SHOCK,3,historical,#3,1930-02-06,1930-05-05,1930-06-18,US sessions from comparison,scenarios.html#SHOCK-1
+SHOCK-1,At least this severe in own SD,Scenario set · SHOCK,4,historical,#4,1930-07-03,1930-09-29,1930-11-13,US sessions from comparison,scenarios.html#SHOCK-1
+SHOCK-1,At least this severe in own SD,Scenario set · SHOCK,5,historical,#5,1931-01-20,1931-04-17,1931-06-01,US sessions from comparison,scenarios.html#SHOCK-1
+SHOCK-2,At least this severe in own SD,Scenario set · SHOCK,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#SHOCK-2
+SHOCK-2,At least this severe in own SD,Scenario set · SHOCK,1,historical,#6,1931-06-19,1931-09-14,1931-10-28,US sessions from comparison,scenarios.html#SHOCK-2
+SHOCK-2,At least this severe in own SD,Scenario set · SHOCK,2,historical,#7,1931-09-16,1931-12-14,1932-01-28,US sessions from comparison,scenarios.html#SHOCK-2
+SHOCK-2,At least this severe in own SD,Scenario set · SHOCK,3,historical,#8,1932-01-04,1932-03-31,1932-05-13,US sessions from comparison,scenarios.html#SHOCK-2
+SHOCK-2,At least this severe in own SD,Scenario set · SHOCK,4,historical,#9,1932-11-18,1933-02-16,1933-04-12,US sessions from comparison,scenarios.html#SHOCK-2
+SHOCK-2,At least this severe in own SD,Scenario set · SHOCK,5,historical,#10,1933-07-24,1933-10-18,1933-12-04,US sessions from comparison,scenarios.html#SHOCK-2
+SHOCK-3,At least this severe in own SD,Scenario set · SHOCK,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#SHOCK-3
+SHOCK-3,At least this severe in own SD,Scenario set · SHOCK,1,historical,#11,1934-02-07,1934-05-07,1934-06-20,US sessions from comparison,scenarios.html#SHOCK-3
+SHOCK-3,At least this severe in own SD,Scenario set · SHOCK,2,historical,#12,1934-12-12,1935-03-12,1935-04-25,US sessions from comparison,scenarios.html#SHOCK-3
+SHOCK-3,At least this severe in own SD,Scenario set · SHOCK,3,historical,#13,1936-02-03,1936-04-29,1936-06-11,US sessions from comparison,scenarios.html#SHOCK-3
+SHOCK-3,At least this severe in own SD,Scenario set · SHOCK,4,historical,#14,1936-12-22,1937-03-22,1937-05-05,US sessions from comparison,scenarios.html#SHOCK-3
+SHOCK-3,At least this severe in own SD,Scenario set · SHOCK,5,historical,#15,1937-06-08,1937-09-01,1937-10-18,US sessions from comparison,scenarios.html#SHOCK-3
+SHOCK-4,At least this severe in own SD,Scenario set · SHOCK,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#SHOCK-4
+SHOCK-4,At least this severe in own SD,Scenario set · SHOCK,1,historical,#16,1937-12-28,1938-03-23,1938-05-06,US sessions from comparison,scenarios.html#SHOCK-4
+SHOCK-4,At least this severe in own SD,Scenario set · SHOCK,2,historical,#17,1938-10-27,1939-01-26,1939-03-14,US sessions from comparison,scenarios.html#SHOCK-4
+SHOCK-4,At least this severe in own SD,Scenario set · SHOCK,3,historical,#18,1939-05-25,1939-08-21,1939-10-04,US sessions from comparison,scenarios.html#SHOCK-4
+SHOCK-4,At least this severe in own SD,Scenario set · SHOCK,4,historical,#19,1940-02-14,1940-05-10,1940-06-25,US sessions from comparison,scenarios.html#SHOCK-4
+SHOCK-4,At least this severe in own SD,Scenario set · SHOCK,5,historical,#20,1940-11-01,1941-02-03,1941-03-19,US sessions from comparison,scenarios.html#SHOCK-4
+SHOCK-5,At least this severe in own SD,Scenario set · SHOCK,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#SHOCK-5
+SHOCK-5,At least this severe in own SD,Scenario set · SHOCK,1,historical,#21,1941-07-17,1941-10-14,1941-12-01,US sessions from comparison,scenarios.html#SHOCK-5
+SHOCK-5,At least this severe in own SD,Scenario set · SHOCK,2,historical,#22,1941-12-08,1942-03-06,1942-04-21,US sessions from comparison,scenarios.html#SHOCK-5
+SHOCK-5,At least this severe in own SD,Scenario set · SHOCK,3,historical,#23,1943-05-06,1943-08-02,1943-09-15,US sessions from comparison,scenarios.html#SHOCK-5
+SHOCK-5,At least this severe in own SD,Scenario set · SHOCK,4,historical,#24,1943-08-17,1943-11-15,1943-12-29,US sessions from comparison,scenarios.html#SHOCK-5
+SHOCK-5,At least this severe in own SD,Scenario set · SHOCK,5,historical,#25,1944-01-21,1944-04-18,1944-06-01,US sessions from comparison,scenarios.html#SHOCK-5
+SHOCK-6,At least this severe in own SD,Scenario set · SHOCK,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#SHOCK-6
+SHOCK-6,At least this severe in own SD,Scenario set · SHOCK,1,historical,#26,1944-12-27,1945-03-26,1945-05-09,US sessions from comparison,scenarios.html#SHOCK-6
+SHOCK-6,At least this severe in own SD,Scenario set · SHOCK,2,historical,#27,1945-04-25,1945-07-20,1945-09-06,US sessions from comparison,scenarios.html#SHOCK-6
+SHOCK-6,At least this severe in own SD,Scenario set · SHOCK,3,historical,#28,1946-04-17,1946-07-15,1946-08-27,US sessions from comparison,scenarios.html#SHOCK-6
+SHOCK-6,At least this severe in own SD,Scenario set · SHOCK,4,historical,#29,1946-12-11,1947-03-10,1947-04-23,US sessions from comparison,scenarios.html#SHOCK-6
+SHOCK-6,At least this severe in own SD,Scenario set · SHOCK,5,historical,#30,1947-09-08,1947-12-05,1948-01-21,US sessions from comparison,scenarios.html#SHOCK-6
+SHOCK-7,At least this severe in own SD,Scenario set · SHOCK,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#SHOCK-7
+SHOCK-7,At least this severe in own SD,Scenario set · SHOCK,1,historical,#31,1948-04-21,1948-07-16,1948-08-30,US sessions from comparison,scenarios.html#SHOCK-7
+SHOCK-7,At least this severe in own SD,Scenario set · SHOCK,2,historical,#32,1948-08-30,1948-11-29,1949-01-11,US sessions from comparison,scenarios.html#SHOCK-7
+SHOCK-7,At least this severe in own SD,Scenario set · SHOCK,3,historical,#33,1948-12-02,1949-02-25,1949-04-11,US sessions from comparison,scenarios.html#SHOCK-7
+SHOCK-7,At least this severe in own SD,Scenario set · SHOCK,4,historical,#34,1949-03-04,1949-05-31,1949-07-14,US sessions from comparison,scenarios.html#SHOCK-7
+SHOCK-7,At least this severe in own SD,Scenario set · SHOCK,5,historical,#35,1950-04-04,1950-06-29,1950-08-14,US sessions from comparison,scenarios.html#SHOCK-7
+SHOCK-8,At least this severe in own SD,Scenario set · SHOCK,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#SHOCK-8
+SHOCK-8,At least this severe in own SD,Scenario set · SHOCK,1,historical,#36,1951-02-28,1951-05-24,1951-07-10,US sessions from comparison,scenarios.html#SHOCK-8
+SHOCK-8,At least this severe in own SD,Scenario set · SHOCK,2,historical,#37,1951-08-13,1951-11-08,1951-12-26,US sessions from comparison,scenarios.html#SHOCK-8
+SHOCK-8,At least this severe in own SD,Scenario set · SHOCK,3,historical,#38,1951-11-21,1952-02-19,1952-04-03,US sessions from comparison,scenarios.html#SHOCK-8
+SHOCK-8,At least this severe in own SD,Scenario set · SHOCK,4,historical,#39,1952-06-13,1952-09-09,1952-10-23,US sessions from comparison,scenarios.html#SHOCK-8
+SHOCK-8,At least this severe in own SD,Scenario set · SHOCK,5,historical,#40,1953-01-07,1953-04-06,1953-05-19,US sessions from comparison,scenarios.html#SHOCK-8
+SHOCK-9,At least this severe in own SD,Scenario set · SHOCK,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#SHOCK-9
+SHOCK-9,At least this severe in own SD,Scenario set · SHOCK,1,historical,#41,1953-06-05,1953-08-28,1953-10-14,US sessions from comparison,scenarios.html#SHOCK-9
+SHOCK-9,At least this severe in own SD,Scenario set · SHOCK,2,historical,#42,1954-12-16,1955-03-14,1955-04-27,US sessions from comparison,scenarios.html#SHOCK-9
+SHOCK-9,At least this severe in own SD,Scenario set · SHOCK,3,historical,#43,1955-07-18,1955-10-11,1955-11-25,US sessions from comparison,scenarios.html#SHOCK-9
+SHOCK-9,At least this severe in own SD,Scenario set · SHOCK,4,historical,#44,1955-10-24,1956-01-20,1956-03-06,US sessions from comparison,scenarios.html#SHOCK-9
+SHOCK-9,At least this severe in own SD,Scenario set · SHOCK,5,historical,#45,1956-02-27,1956-05-22,1956-07-06,US sessions from comparison,scenarios.html#SHOCK-9
+SHOCK-10,At least this severe in own SD,Scenario set · SHOCK,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#SHOCK-10
+SHOCK-10,At least this severe in own SD,Scenario set · SHOCK,1,historical,#46,1956-06-06,1956-08-30,1956-10-15,US sessions from comparison,scenarios.html#SHOCK-10
+SHOCK-10,At least this severe in own SD,Scenario set · SHOCK,2,historical,#47,1956-11-05,1957-02-05,1957-03-21,US sessions from comparison,scenarios.html#SHOCK-10
+SHOCK-10,At least this severe in own SD,Scenario set · SHOCK,3,historical,#48,1957-05-09,1957-08-05,1957-09-18,US sessions from comparison,scenarios.html#SHOCK-10
+SHOCK-10,At least this severe in own SD,Scenario set · SHOCK,4,historical,#49,1958-11-11,1959-02-09,1959-03-25,US sessions from comparison,scenarios.html#SHOCK-10
+SHOCK-10,At least this severe in own SD,Scenario set · SHOCK,5,historical,#50,1959-06-16,1959-09-10,1959-10-23,US sessions from comparison,scenarios.html#SHOCK-10
+SHOCK-11,At least this severe in own SD,Scenario set · SHOCK,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#SHOCK-11
+SHOCK-11,At least this severe in own SD,Scenario set · SHOCK,1,historical,#51,1959-10-21,1960-01-19,1960-03-03,US sessions from comparison,scenarios.html#SHOCK-11
+SHOCK-11,At least this severe in own SD,Scenario set · SHOCK,2,historical,#52,1960-04-14,1960-07-12,1960-08-24,US sessions from comparison,scenarios.html#SHOCK-11
+SHOCK-11,At least this severe in own SD,Scenario set · SHOCK,3,historical,#53,1961-06-23,1961-09-19,1961-11-01,US sessions from comparison,scenarios.html#SHOCK-11
+SHOCK-11,At least this severe in own SD,Scenario set · SHOCK,4,historical,#54,1961-10-09,1962-01-05,1962-02-19,US sessions from comparison,scenarios.html#SHOCK-11
+SHOCK-11,At least this severe in own SD,Scenario set · SHOCK,5,historical,#55,1962-01-12,1962-04-09,1962-05-23,US sessions from comparison,scenarios.html#SHOCK-11
+SHOCK-12,At least this severe in own SD,Scenario set · SHOCK,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#SHOCK-12
+SHOCK-12,At least this severe in own SD,Scenario set · SHOCK,1,historical,#56,1962-06-28,1962-09-24,1962-11-07,US sessions from comparison,scenarios.html#SHOCK-12
+SHOCK-12,At least this severe in own SD,Scenario set · SHOCK,2,historical,#57,1962-12-04,1963-03-01,1963-04-16,US sessions from comparison,scenarios.html#SHOCK-12
+SHOCK-12,At least this severe in own SD,Scenario set · SHOCK,3,historical,#58,1963-04-04,1963-07-01,1963-08-14,US sessions from comparison,scenarios.html#SHOCK-12
+SHOCK-12,At least this severe in own SD,Scenario set · SHOCK,4,historical,#59,1963-08-28,1963-11-22,1964-01-10,US sessions from comparison,scenarios.html#SHOCK-12
+SHOCK-12,At least this severe in own SD,Scenario set · SHOCK,5,historical,#60,1964-03-10,1964-06-04,1964-07-20,US sessions from comparison,scenarios.html#SHOCK-12
+SHOCK-13,At least this severe in own SD,Scenario set · SHOCK,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#SHOCK-13
+SHOCK-13,At least this severe in own SD,Scenario set · SHOCK,1,historical,#61,1964-09-17,1964-12-14,1965-01-28,US sessions from comparison,scenarios.html#SHOCK-13
+SHOCK-13,At least this severe in own SD,Scenario set · SHOCK,2,historical,#62,1965-03-08,1965-06-02,1965-07-16,US sessions from comparison,scenarios.html#SHOCK-13
+SHOCK-13,At least this severe in own SD,Scenario set · SHOCK,3,historical,#63,1965-09-09,1965-12-06,1966-01-19,US sessions from comparison,scenarios.html#SHOCK-13
+SHOCK-13,At least this severe in own SD,Scenario set · SHOCK,4,historical,#64,1965-12-06,1966-03-02,1966-04-15,US sessions from comparison,scenarios.html#SHOCK-13
+SHOCK-13,At least this severe in own SD,Scenario set · SHOCK,5,historical,#65,1966-05-20,1966-08-16,1966-09-29,US sessions from comparison,scenarios.html#SHOCK-13
+SHOCK-14,At least this severe in own SD,Scenario set · SHOCK,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#SHOCK-14
+SHOCK-14,At least this severe in own SD,Scenario set · SHOCK,1,historical,#66,1967-03-06,1967-05-31,1967-07-14,US sessions from comparison,scenarios.html#SHOCK-14
+SHOCK-14,At least this severe in own SD,Scenario set · SHOCK,2,historical,#67,1967-08-07,1967-10-31,1967-12-15,US sessions from comparison,scenarios.html#SHOCK-14
+SHOCK-14,At least this severe in own SD,Scenario set · SHOCK,3,historical,#68,1967-11-06,1968-02-02,1968-03-20,US sessions from comparison,scenarios.html#SHOCK-14
+SHOCK-14,At least this severe in own SD,Scenario set · SHOCK,4,historical,#69,1968-09-16,1968-12-30,1969-02-13,US sessions from comparison,scenarios.html#SHOCK-14
+SHOCK-14,At least this severe in own SD,Scenario set · SHOCK,5,historical,#70,1969-03-11,1969-06-06,1969-07-23,US sessions from comparison,scenarios.html#SHOCK-14
+SHOCK-15,At least this severe in own SD,Scenario set · SHOCK,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#SHOCK-15
+SHOCK-15,At least this severe in own SD,Scenario set · SHOCK,1,historical,#71,1969-08-28,1969-11-21,1970-01-08,US sessions from comparison,scenarios.html#SHOCK-15
+SHOCK-15,At least this severe in own SD,Scenario set · SHOCK,2,historical,#72,1970-01-26,1970-04-22,1970-06-04,US sessions from comparison,scenarios.html#SHOCK-15
+SHOCK-15,At least this severe in own SD,Scenario set · SHOCK,3,historical,#73,1971-02-19,1971-05-17,1971-06-30,US sessions from comparison,scenarios.html#SHOCK-15
+SHOCK-15,At least this severe in own SD,Scenario set · SHOCK,4,historical,#74,1971-08-06,1971-11-01,1971-12-15,US sessions from comparison,scenarios.html#SHOCK-15
+SHOCK-15,At least this severe in own SD,Scenario set · SHOCK,5,historical,#75,1972-02-11,1972-05-09,1972-06-22,US sessions from comparison,scenarios.html#SHOCK-15
+SHOCK-16,At least this severe in own SD,Scenario set · SHOCK,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#SHOCK-16
+SHOCK-16,At least this severe in own SD,Scenario set · SHOCK,1,historical,#76,1972-06-16,1972-09-12,1972-10-25,US sessions from comparison,scenarios.html#SHOCK-16
+SHOCK-16,At least this severe in own SD,Scenario set · SHOCK,2,historical,#77,1972-11-01,1973-02-01,1973-03-19,US sessions from comparison,scenarios.html#SHOCK-16
+SHOCK-16,At least this severe in own SD,Scenario set · SHOCK,3,historical,#78,1973-02-15,1973-05-14,1973-06-27,US sessions from comparison,scenarios.html#SHOCK-16
+SHOCK-16,At least this severe in own SD,Scenario set · SHOCK,4,historical,#79,1973-05-29,1973-08-22,1973-10-05,US sessions from comparison,scenarios.html#SHOCK-16
+SHOCK-16,At least this severe in own SD,Scenario set · SHOCK,5,historical,#80,1973-08-22,1973-11-15,1974-01-02,US sessions from comparison,scenarios.html#SHOCK-16
+SHOCK-17,At least this severe in own SD,Scenario set · SHOCK,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#SHOCK-17
+SHOCK-17,At least this severe in own SD,Scenario set · SHOCK,1,historical,#81,1974-01-16,1974-04-11,1974-05-28,US sessions from comparison,scenarios.html#SHOCK-17
+SHOCK-17,At least this severe in own SD,Scenario set · SHOCK,2,historical,#82,1974-04-11,1974-07-09,1974-08-21,US sessions from comparison,scenarios.html#SHOCK-17
+SHOCK-17,At least this severe in own SD,Scenario set · SHOCK,3,historical,#83,1974-07-10,1974-10-03,1974-11-15,US sessions from comparison,scenarios.html#SHOCK-17
+SHOCK-17,At least this severe in own SD,Scenario set · SHOCK,4,historical,#84,1975-04-30,1975-07-25,1975-09-09,US sessions from comparison,scenarios.html#SHOCK-17
+SHOCK-17,At least this severe in own SD,Scenario set · SHOCK,5,historical,#85,1976-07-21,1976-10-14,1976-11-30,US sessions from comparison,scenarios.html#SHOCK-17
+SHOCK-18,At least this severe in own SD,Scenario set · SHOCK,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#SHOCK-18
+SHOCK-18,At least this severe in own SD,Scenario set · SHOCK,1,historical,#86,1976-11-17,1977-02-11,1977-03-29,US sessions from comparison,scenarios.html#SHOCK-18
+SHOCK-18,At least this severe in own SD,Scenario set · SHOCK,2,historical,#87,1977-07-20,1977-10-13,1977-11-28,US sessions from comparison,scenarios.html#SHOCK-18
+SHOCK-18,At least this severe in own SD,Scenario set · SHOCK,3,historical,#88,1977-10-14,1978-01-11,1978-02-24,US sessions from comparison,scenarios.html#SHOCK-18
+SHOCK-18,At least this severe in own SD,Scenario set · SHOCK,4,historical,#89,1978-07-31,1978-10-24,1978-12-07,US sessions from comparison,scenarios.html#SHOCK-18
+SHOCK-18,At least this severe in own SD,Scenario set · SHOCK,5,historical,#90,1978-11-30,1979-02-27,1979-04-11,US sessions from comparison,scenarios.html#SHOCK-18
+SHOCK-19,At least this severe in own SD,Scenario set · SHOCK,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#SHOCK-19
+SHOCK-19,At least this severe in own SD,Scenario set · SHOCK,1,historical,#91,1979-07-19,1979-10-15,1979-11-28,US sessions from comparison,scenarios.html#SHOCK-19
+SHOCK-19,At least this severe in own SD,Scenario set · SHOCK,2,historical,#92,1979-12-10,1980-03-06,1980-04-21,US sessions from comparison,scenarios.html#SHOCK-19
+SHOCK-19,At least this severe in own SD,Scenario set · SHOCK,3,historical,#93,1980-11-18,1981-02-13,1981-03-31,US sessions from comparison,scenarios.html#SHOCK-19
+SHOCK-19,At least this severe in own SD,Scenario set · SHOCK,4,historical,#94,1981-04-27,1981-07-22,1981-09-03,US sessions from comparison,scenarios.html#SHOCK-19
+SHOCK-19,At least this severe in own SD,Scenario set · SHOCK,5,historical,#95,1981-10-14,1982-01-11,1982-02-24,US sessions from comparison,scenarios.html#SHOCK-19
+SHOCK-20,At least this severe in own SD,Scenario set · SHOCK,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#SHOCK-20
+SHOCK-20,At least this severe in own SD,Scenario set · SHOCK,1,historical,#96,1982-03-05,1982-06-01,1982-07-15,US sessions from comparison,scenarios.html#SHOCK-20
+SHOCK-20,At least this severe in own SD,Scenario set · SHOCK,2,historical,#97,1983-11-08,1984-02-03,1984-03-20,US sessions from comparison,scenarios.html#SHOCK-20
+SHOCK-20,At least this severe in own SD,Scenario set · SHOCK,3,historical,#98,1984-02-29,1984-05-24,1984-07-10,US sessions from comparison,scenarios.html#SHOCK-20
+SHOCK-20,At least this severe in own SD,Scenario set · SHOCK,4,historical,#99,1985-06-24,1985-09-18,1985-11-01,US sessions from comparison,scenarios.html#SHOCK-20
+SHOCK-20,At least this severe in own SD,Scenario set · SHOCK,5,historical,#100,1987-06-15,1987-09-09,1987-10-22,US sessions from comparison,scenarios.html#SHOCK-20
+SHOCK-21,At least this severe in own SD,Scenario set · SHOCK,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#SHOCK-21
+SHOCK-21,At least this severe in own SD,Scenario set · SHOCK,1,historical,#101,1988-02-16,1988-05-11,1988-06-24,US sessions from comparison,scenarios.html#SHOCK-21
+SHOCK-21,At least this severe in own SD,Scenario set · SHOCK,2,historical,#102,1988-08-24,1988-11-17,1989-01-04,US sessions from comparison,scenarios.html#SHOCK-21
+SHOCK-21,At least this severe in own SD,Scenario set · SHOCK,3,historical,#103,1989-10-30,1990-01-25,1990-03-12,US sessions from comparison,scenarios.html#SHOCK-21
+SHOCK-21,At least this severe in own SD,Scenario set · SHOCK,4,historical,#104,1990-05-10,1990-08-06,1990-09-19,US sessions from comparison,scenarios.html#SHOCK-21
+SHOCK-21,At least this severe in own SD,Scenario set · SHOCK,5,historical,#105,1991-02-19,1991-05-15,1991-06-28,US sessions from comparison,scenarios.html#SHOCK-21
+SHOCK-22,At least this severe in own SD,Scenario set · SHOCK,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#SHOCK-22
+SHOCK-22,At least this severe in own SD,Scenario set · SHOCK,1,historical,#106,1992-07-16,1992-10-09,1992-11-23,US sessions from comparison,scenarios.html#SHOCK-22
+SHOCK-22,At least this severe in own SD,Scenario set · SHOCK,2,historical,#107,1993-12-03,1994-03-01,1994-04-14,US sessions from comparison,scenarios.html#SHOCK-22
+SHOCK-22,At least this severe in own SD,Scenario set · SHOCK,3,historical,#108,1994-07-11,1994-10-04,1994-11-16,US sessions from comparison,scenarios.html#SHOCK-22
+SHOCK-22,At least this severe in own SD,Scenario set · SHOCK,4,historical,#109,1996-04-18,1996-07-15,1996-08-27,US sessions from comparison,scenarios.html#SHOCK-22
+SHOCK-22,At least this severe in own SD,Scenario set · SHOCK,5,historical,#110,1997-01-06,1997-04-02,1997-05-15,US sessions from comparison,scenarios.html#SHOCK-22
+SHOCK-23,At least this severe in own SD,Scenario set · SHOCK,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#SHOCK-23
+SHOCK-23,At least this severe in own SD,Scenario set · SHOCK,1,historical,#111,1997-08-01,1997-10-27,1997-12-10,US sessions from comparison,scenarios.html#SHOCK-23
+SHOCK-23,At least this severe in own SD,Scenario set · SHOCK,2,historical,#112,1998-05-08,1998-08-04,1998-09-17,US sessions from comparison,scenarios.html#SHOCK-23
+SHOCK-23,At least this severe in own SD,Scenario set · SHOCK,3,historical,#113,1999-05-10,1999-08-04,1999-09-17,US sessions from comparison,scenarios.html#SHOCK-23
+SHOCK-23,At least this severe in own SD,Scenario set · SHOCK,4,historical,#114,1999-11-02,2000-01-28,2000-03-14,US sessions from comparison,scenarios.html#SHOCK-23
+SHOCK-23,At least this severe in own SD,Scenario set · SHOCK,5,historical,#115,2000-06-30,2000-09-26,2000-11-08,US sessions from comparison,scenarios.html#SHOCK-23
+SHOCK-24,At least this severe in own SD,Scenario set · SHOCK,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#SHOCK-24
+SHOCK-24,At least this severe in own SD,Scenario set · SHOCK,1,historical,#116,2000-12-12,2001-03-12,2001-04-25,US sessions from comparison,scenarios.html#SHOCK-24
+SHOCK-24,At least this severe in own SD,Scenario set · SHOCK,2,historical,#117,2001-04-10,2001-07-06,2001-08-20,US sessions from comparison,scenarios.html#SHOCK-24
+SHOCK-24,At least this severe in own SD,Scenario set · SHOCK,3,historical,#118,2001-11-06,2002-02-04,2002-03-20,US sessions from comparison,scenarios.html#SHOCK-24
+SHOCK-24,At least this severe in own SD,Scenario set · SHOCK,4,historical,#119,2002-03-28,2002-06-24,2002-08-07,US sessions from comparison,scenarios.html#SHOCK-24
+SHOCK-24,At least this severe in own SD,Scenario set · SHOCK,5,historical,#120,2002-06-28,2002-09-24,2002-11-06,US sessions from comparison,scenarios.html#SHOCK-24
+SHOCK-25,At least this severe in own SD,Scenario set · SHOCK,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#SHOCK-25
+SHOCK-25,At least this severe in own SD,Scenario set · SHOCK,1,historical,#121,2003-12-12,2004-03-11,2004-04-26,US sessions from comparison,scenarios.html#SHOCK-25
+SHOCK-25,At least this severe in own SD,Scenario set · SHOCK,2,historical,#122,2004-05-11,2004-08-06,2004-09-21,US sessions from comparison,scenarios.html#SHOCK-25
+SHOCK-25,At least this severe in own SD,Scenario set · SHOCK,3,historical,#123,2004-10-27,2005-01-24,2005-03-09,US sessions from comparison,scenarios.html#SHOCK-25
+SHOCK-25,At least this severe in own SD,Scenario set · SHOCK,4,historical,#124,2005-07-14,2005-10-07,2005-11-21,US sessions from comparison,scenarios.html#SHOCK-25
+SHOCK-25,At least this severe in own SD,Scenario set · SHOCK,5,historical,#125,2006-02-22,2006-05-18,2006-07-03,US sessions from comparison,scenarios.html#SHOCK-25
+SHOCK-26,At least this severe in own SD,Scenario set · SHOCK,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#SHOCK-26
+SHOCK-26,At least this severe in own SD,Scenario set · SHOCK,1,historical,#126,2006-12-01,2007-03-02,2007-04-17,US sessions from comparison,scenarios.html#SHOCK-26
+SHOCK-26,At least this severe in own SD,Scenario set · SHOCK,2,historical,#127,2007-05-18,2007-08-14,2007-09-27,US sessions from comparison,scenarios.html#SHOCK-26
+SHOCK-26,At least this severe in own SD,Scenario set · SHOCK,3,historical,#128,2007-08-16,2007-11-09,2007-12-26,US sessions from comparison,scenarios.html#SHOCK-26
+SHOCK-26,At least this severe in own SD,Scenario set · SHOCK,4,historical,#129,2008-04-02,2008-06-26,2008-08-11,US sessions from comparison,scenarios.html#SHOCK-26
+SHOCK-26,At least this severe in own SD,Scenario set · SHOCK,5,historical,#130,2008-07-03,2008-09-29,2008-11-11,US sessions from comparison,scenarios.html#SHOCK-26
+SHOCK-27,At least this severe in own SD,Scenario set · SHOCK,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#SHOCK-27
+SHOCK-27,At least this severe in own SD,Scenario set · SHOCK,1,historical,#131,2008-12-03,2009-03-03,2009-04-16,US sessions from comparison,scenarios.html#SHOCK-27
+SHOCK-27,At least this severe in own SD,Scenario set · SHOCK,2,historical,#132,2009-11-10,2010-02-08,2010-03-24,US sessions from comparison,scenarios.html#SHOCK-27
+SHOCK-27,At least this severe in own SD,Scenario set · SHOCK,3,historical,#133,2010-02-10,2010-05-07,2010-06-22,US sessions from comparison,scenarios.html#SHOCK-27
+SHOCK-27,At least this severe in own SD,Scenario set · SHOCK,4,historical,#134,2010-12-17,2011-03-16,2011-04-29,US sessions from comparison,scenarios.html#SHOCK-27
+SHOCK-27,At least this severe in own SD,Scenario set · SHOCK,5,historical,#135,2011-03-16,2011-06-10,2011-07-26,US sessions from comparison,scenarios.html#SHOCK-27
+SHOCK-28,At least this severe in own SD,Scenario set · SHOCK,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#SHOCK-28
+SHOCK-28,At least this severe in own SD,Scenario set · SHOCK,1,historical,#136,2012-02-22,2012-05-17,2012-07-02,US sessions from comparison,scenarios.html#SHOCK-28
+SHOCK-28,At least this severe in own SD,Scenario set · SHOCK,2,historical,#137,2012-08-13,2012-11-08,2012-12-24,US sessions from comparison,scenarios.html#SHOCK-28
+SHOCK-28,At least this severe in own SD,Scenario set · SHOCK,3,historical,#138,2013-11-05,2014-02-03,2014-03-19,US sessions from comparison,scenarios.html#SHOCK-28
+SHOCK-28,At least this severe in own SD,Scenario set · SHOCK,4,historical,#139,2014-05-07,2014-08-01,2014-09-16,US sessions from comparison,scenarios.html#SHOCK-28
+SHOCK-28,At least this severe in own SD,Scenario set · SHOCK,5,historical,#140,2015-05-28,2015-08-21,2015-10-06,US sessions from comparison,scenarios.html#SHOCK-28
+SHOCK-29,At least this severe in own SD,Scenario set · SHOCK,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#SHOCK-29
+SHOCK-29,At least this severe in own SD,Scenario set · SHOCK,1,historical,#141,2015-10-12,2016-01-07,2016-02-23,US sessions from comparison,scenarios.html#SHOCK-29
+SHOCK-29,At least this severe in own SD,Scenario set · SHOCK,2,historical,#142,2016-04-01,2016-06-27,2016-08-10,US sessions from comparison,scenarios.html#SHOCK-29
+SHOCK-29,At least this severe in own SD,Scenario set · SHOCK,3,historical,#143,2017-11-10,2018-02-08,2018-03-26,US sessions from comparison,scenarios.html#SHOCK-29
+SHOCK-29,At least this severe in own SD,Scenario set · SHOCK,4,historical,#144,2018-07-17,2018-10-10,2018-11-23,US sessions from comparison,scenarios.html#SHOCK-29
+SHOCK-29,At least this severe in own SD,Scenario set · SHOCK,5,historical,#145,2019-03-04,2019-05-29,2019-07-12,US sessions from comparison,scenarios.html#SHOCK-29
+SHOCK-30,At least this severe in own SD,Scenario set · SHOCK,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#SHOCK-30
+SHOCK-30,At least this severe in own SD,Scenario set · SHOCK,1,historical,#146,2019-11-29,2020-02-27,2020-04-13,US sessions from comparison,scenarios.html#SHOCK-30
+SHOCK-30,At least this severe in own SD,Scenario set · SHOCK,2,historical,#147,2020-06-30,2020-09-24,2020-11-06,US sessions from comparison,scenarios.html#SHOCK-30
+SHOCK-30,At least this severe in own SD,Scenario set · SHOCK,3,historical,#148,2021-07-07,2021-09-30,2021-11-12,US sessions from comparison,scenarios.html#SHOCK-30
+SHOCK-30,At least this severe in own SD,Scenario set · SHOCK,4,historical,#149,2021-10-26,2022-01-21,2022-03-08,US sessions from comparison,scenarios.html#SHOCK-30
+SHOCK-30,At least this severe in own SD,Scenario set · SHOCK,5,historical,#150,2022-01-28,2022-04-26,2022-06-09,US sessions from comparison,scenarios.html#SHOCK-30
+SHOCK-31,At least this severe in own SD,Scenario set · SHOCK,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#SHOCK-31
+SHOCK-31,At least this severe in own SD,Scenario set · SHOCK,1,historical,#151,2022-06-22,2022-09-16,2022-10-31,US sessions from comparison,scenarios.html#SHOCK-31
+SHOCK-31,At least this severe in own SD,Scenario set · SHOCK,2,historical,#152,2023-07-03,2023-09-27,2023-11-09,US sessions from comparison,scenarios.html#SHOCK-31
+SHOCK-31,At least this severe in own SD,Scenario set · SHOCK,3,historical,#153,2024-01-24,2024-04-19,2024-06-04,US sessions from comparison,scenarios.html#SHOCK-31
+SHOCK-31,At least this severe in own SD,Scenario set · SHOCK,4,historical,#154,2024-05-08,2024-08-05,2024-09-18,US sessions from comparison,scenarios.html#SHOCK-31
+SHOCK-31,At least this severe in own SD,Scenario set · SHOCK,5,historical,#155,2024-12-09,2025-03-10,2025-04-23,US sessions from comparison,scenarios.html#SHOCK-31
+SHOCK-32,At least this severe in own SD,Scenario set · SHOCK,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#SHOCK-32
+SHOCK-32,At least this severe in own SD,Scenario set · SHOCK,1,historical,#156,2025-12-22,2026-03-20,2026-05-05,US sessions from comparison,scenarios.html#SHOCK-32
+BOTH-1,Both raw and scaled losses,Scenario set · BOTH,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#BOTH-1
+BOTH-1,Both raw and scaled losses,Scenario set · BOTH,1,historical,#1,1928-03-15,1928-06-11,1928-07-25,US sessions from comparison,scenarios.html#BOTH-1
+BOTH-1,Both raw and scaled losses,Scenario set · BOTH,2,historical,#2,1929-07-11,1929-10-04,1929-11-20,US sessions from comparison,scenarios.html#BOTH-1
+BOTH-1,Both raw and scaled losses,Scenario set · BOTH,3,historical,#3,1930-02-06,1930-05-05,1930-06-18,US sessions from comparison,scenarios.html#BOTH-1
+BOTH-1,Both raw and scaled losses,Scenario set · BOTH,4,historical,#4,1930-07-03,1930-09-29,1930-11-13,US sessions from comparison,scenarios.html#BOTH-1
+BOTH-1,Both raw and scaled losses,Scenario set · BOTH,5,historical,#5,1931-01-20,1931-04-17,1931-06-01,US sessions from comparison,scenarios.html#BOTH-1
+BOTH-2,Both raw and scaled losses,Scenario set · BOTH,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#BOTH-2
+BOTH-2,Both raw and scaled losses,Scenario set · BOTH,1,historical,#6,1931-06-19,1931-09-14,1931-10-28,US sessions from comparison,scenarios.html#BOTH-2
+BOTH-2,Both raw and scaled losses,Scenario set · BOTH,2,historical,#7,1931-09-16,1931-12-14,1932-01-28,US sessions from comparison,scenarios.html#BOTH-2
+BOTH-2,Both raw and scaled losses,Scenario set · BOTH,3,historical,#8,1932-01-04,1932-03-31,1932-05-13,US sessions from comparison,scenarios.html#BOTH-2
+BOTH-2,Both raw and scaled losses,Scenario set · BOTH,4,historical,#9,1932-11-18,1933-02-16,1933-04-12,US sessions from comparison,scenarios.html#BOTH-2
+BOTH-2,Both raw and scaled losses,Scenario set · BOTH,5,historical,#10,1933-07-24,1933-10-18,1933-12-04,US sessions from comparison,scenarios.html#BOTH-2
+BOTH-3,Both raw and scaled losses,Scenario set · BOTH,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#BOTH-3
+BOTH-3,Both raw and scaled losses,Scenario set · BOTH,1,historical,#11,1934-02-07,1934-05-07,1934-06-20,US sessions from comparison,scenarios.html#BOTH-3
+BOTH-3,Both raw and scaled losses,Scenario set · BOTH,2,historical,#12,1934-12-12,1935-03-12,1935-04-25,US sessions from comparison,scenarios.html#BOTH-3
+BOTH-3,Both raw and scaled losses,Scenario set · BOTH,3,historical,#13,1936-02-03,1936-04-29,1936-06-11,US sessions from comparison,scenarios.html#BOTH-3
+BOTH-3,Both raw and scaled losses,Scenario set · BOTH,4,historical,#14,1937-01-08,1937-04-07,1937-05-20,US sessions from comparison,scenarios.html#BOTH-3
+BOTH-3,Both raw and scaled losses,Scenario set · BOTH,5,historical,#15,1937-06-08,1937-09-01,1937-10-18,US sessions from comparison,scenarios.html#BOTH-3
+BOTH-4,Both raw and scaled losses,Scenario set · BOTH,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#BOTH-4
+BOTH-4,Both raw and scaled losses,Scenario set · BOTH,1,historical,#16,1937-12-28,1938-03-23,1938-05-06,US sessions from comparison,scenarios.html#BOTH-4
+BOTH-4,Both raw and scaled losses,Scenario set · BOTH,2,historical,#17,1938-10-27,1939-01-26,1939-03-14,US sessions from comparison,scenarios.html#BOTH-4
+BOTH-4,Both raw and scaled losses,Scenario set · BOTH,3,historical,#18,1939-05-25,1939-08-21,1939-10-04,US sessions from comparison,scenarios.html#BOTH-4
+BOTH-4,Both raw and scaled losses,Scenario set · BOTH,4,historical,#19,1940-02-15,1940-05-13,1940-06-26,US sessions from comparison,scenarios.html#BOTH-4
+BOTH-4,Both raw and scaled losses,Scenario set · BOTH,5,historical,#20,1940-11-15,1941-02-14,1941-03-31,US sessions from comparison,scenarios.html#BOTH-4
+BOTH-5,Both raw and scaled losses,Scenario set · BOTH,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#BOTH-5
+BOTH-5,Both raw and scaled losses,Scenario set · BOTH,1,historical,#21,1941-07-21,1941-10-16,1941-12-03,US sessions from comparison,scenarios.html#BOTH-5
+BOTH-5,Both raw and scaled losses,Scenario set · BOTH,2,historical,#22,1941-12-08,1942-03-06,1942-04-21,US sessions from comparison,scenarios.html#BOTH-5
+BOTH-5,Both raw and scaled losses,Scenario set · BOTH,3,historical,#23,1946-06-07,1946-09-03,1946-10-16,US sessions from comparison,scenarios.html#BOTH-5
+BOTH-5,Both raw and scaled losses,Scenario set · BOTH,4,historical,#24,1947-11-06,1948-02-04,1948-03-22,US sessions from comparison,scenarios.html#BOTH-5
+BOTH-5,Both raw and scaled losses,Scenario set · BOTH,5,historical,#25,1948-08-30,1948-11-29,1949-01-11,US sessions from comparison,scenarios.html#BOTH-5
+BOTH-6,Both raw and scaled losses,Scenario set · BOTH,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#BOTH-6
+BOTH-6,Both raw and scaled losses,Scenario set · BOTH,1,historical,#26,1950-04-17,1950-07-12,1950-08-24,US sessions from comparison,scenarios.html#BOTH-6
+BOTH-6,Both raw and scaled losses,Scenario set · BOTH,2,historical,#27,1953-06-19,1953-09-14,1953-10-28,US sessions from comparison,scenarios.html#BOTH-6
+BOTH-6,Both raw and scaled losses,Scenario set · BOTH,3,historical,#28,1955-07-18,1955-10-11,1955-11-25,US sessions from comparison,scenarios.html#BOTH-6
+BOTH-6,Both raw and scaled losses,Scenario set · BOTH,4,historical,#29,1956-03-02,1956-05-28,1956-07-12,US sessions from comparison,scenarios.html#BOTH-6
+BOTH-6,Both raw and scaled losses,Scenario set · BOTH,5,historical,#30,1957-07-17,1957-10-10,1957-11-25,US sessions from comparison,scenarios.html#BOTH-6
+BOTH-7,Both raw and scaled losses,Scenario set · BOTH,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#BOTH-7
+BOTH-7,Both raw and scaled losses,Scenario set · BOTH,1,historical,#31,1960-07-05,1960-09-28,1960-11-11,US sessions from comparison,scenarios.html#BOTH-7
+BOTH-7,Both raw and scaled losses,Scenario set · BOTH,2,historical,#32,1962-02-14,1962-05-11,1962-06-26,US sessions from comparison,scenarios.html#BOTH-7
+BOTH-7,Both raw and scaled losses,Scenario set · BOTH,3,historical,#33,1965-04-01,1965-06-28,1965-08-11,US sessions from comparison,scenarios.html#BOTH-7
+BOTH-7,Both raw and scaled losses,Scenario set · BOTH,4,historical,#34,1966-02-18,1966-05-17,1966-06-30,US sessions from comparison,scenarios.html#BOTH-7
+BOTH-7,Both raw and scaled losses,Scenario set · BOTH,5,historical,#35,1966-06-02,1966-08-26,1966-10-11,US sessions from comparison,scenarios.html#BOTH-7
+BOTH-8,Both raw and scaled losses,Scenario set · BOTH,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#BOTH-8
+BOTH-8,Both raw and scaled losses,Scenario set · BOTH,1,historical,#36,1969-05-01,1969-07-29,1969-09-11,US sessions from comparison,scenarios.html#BOTH-8
+BOTH-8,Both raw and scaled losses,Scenario set · BOTH,2,historical,#37,1969-11-04,1970-01-30,1970-03-17,US sessions from comparison,scenarios.html#BOTH-8
+BOTH-8,Both raw and scaled losses,Scenario set · BOTH,3,historical,#38,1970-01-30,1970-04-28,1970-06-10,US sessions from comparison,scenarios.html#BOTH-8
+BOTH-8,Both raw and scaled losses,Scenario set · BOTH,4,historical,#39,1973-08-24,1973-11-19,1974-01-04,US sessions from comparison,scenarios.html#BOTH-8
+BOTH-8,Both raw and scaled losses,Scenario set · BOTH,5,historical,#40,1974-01-28,1974-04-24,1974-06-07,US sessions from comparison,scenarios.html#BOTH-8
+BOTH-9,Both raw and scaled losses,Scenario set · BOTH,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#BOTH-9
+BOTH-9,Both raw and scaled losses,Scenario set · BOTH,1,historical,#41,1974-05-20,1974-08-14,1974-09-27,US sessions from comparison,scenarios.html#BOTH-9
+BOTH-9,Both raw and scaled losses,Scenario set · BOTH,2,historical,#42,1974-09-11,1974-12-05,1975-01-21,US sessions from comparison,scenarios.html#BOTH-9
+BOTH-9,Both raw and scaled losses,Scenario set · BOTH,3,historical,#43,1978-08-03,1978-10-27,1978-12-12,US sessions from comparison,scenarios.html#BOTH-9
+BOTH-9,Both raw and scaled losses,Scenario set · BOTH,4,historical,#44,1979-07-31,1979-10-25,1979-12-10,US sessions from comparison,scenarios.html#BOTH-9
+BOTH-9,Both raw and scaled losses,Scenario set · BOTH,5,historical,#45,1979-12-11,1980-03-07,1980-04-22,US sessions from comparison,scenarios.html#BOTH-9
+BOTH-10,Both raw and scaled losses,Scenario set · BOTH,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#BOTH-10
+BOTH-10,Both raw and scaled losses,Scenario set · BOTH,1,historical,#46,1981-06-12,1981-09-08,1981-10-21,US sessions from comparison,scenarios.html#BOTH-10
+BOTH-10,Both raw and scaled losses,Scenario set · BOTH,2,historical,#47,1981-12-09,1982-03-08,1982-04-21,US sessions from comparison,scenarios.html#BOTH-10
+BOTH-10,Both raw and scaled losses,Scenario set · BOTH,3,historical,#48,1987-07-23,1987-10-16,1987-12-01,US sessions from comparison,scenarios.html#BOTH-10
+BOTH-10,Both raw and scaled losses,Scenario set · BOTH,4,historical,#49,1990-05-25,1990-08-21,1990-10-04,US sessions from comparison,scenarios.html#BOTH-10
+BOTH-10,Both raw and scaled losses,Scenario set · BOTH,5,historical,#50,1997-08-01,1997-10-27,1997-12-10,US sessions from comparison,scenarios.html#BOTH-10
+BOTH-11,Both raw and scaled losses,Scenario set · BOTH,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#BOTH-11
+BOTH-11,Both raw and scaled losses,Scenario set · BOTH,1,historical,#51,1998-06-03,1998-08-27,1998-10-12,US sessions from comparison,scenarios.html#BOTH-11
+BOTH-11,Both raw and scaled losses,Scenario set · BOTH,2,historical,#52,2000-07-18,2000-10-11,2000-11-24,US sessions from comparison,scenarios.html#BOTH-11
+BOTH-11,Both raw and scaled losses,Scenario set · BOTH,3,historical,#53,2000-12-12,2001-03-12,2001-04-25,US sessions from comparison,scenarios.html#BOTH-11
+BOTH-11,Both raw and scaled losses,Scenario set · BOTH,4,historical,#54,2001-06-13,2001-09-07,2001-10-26,US sessions from comparison,scenarios.html#BOTH-11
+BOTH-11,Both raw and scaled losses,Scenario set · BOTH,5,historical,#55,2002-03-28,2002-06-24,2002-08-07,US sessions from comparison,scenarios.html#BOTH-11
+BOTH-12,Both raw and scaled losses,Scenario set · BOTH,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#BOTH-12
+BOTH-12,Both raw and scaled losses,Scenario set · BOTH,1,historical,#56,2002-06-28,2002-09-24,2002-11-06,US sessions from comparison,scenarios.html#BOTH-12
+BOTH-12,Both raw and scaled losses,Scenario set · BOTH,2,historical,#57,2007-05-18,2007-08-14,2007-09-27,US sessions from comparison,scenarios.html#BOTH-12
+BOTH-12,Both raw and scaled losses,Scenario set · BOTH,3,historical,#58,2007-08-30,2007-11-26,2008-01-10,US sessions from comparison,scenarios.html#BOTH-12
+BOTH-12,Both raw and scaled losses,Scenario set · BOTH,4,historical,#59,2008-04-02,2008-06-26,2008-08-11,US sessions from comparison,scenarios.html#BOTH-12
+BOTH-12,Both raw and scaled losses,Scenario set · BOTH,5,historical,#60,2008-07-03,2008-09-29,2008-11-11,US sessions from comparison,scenarios.html#BOTH-12
+BOTH-13,Both raw and scaled losses,Scenario set · BOTH,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#BOTH-13
+BOTH-13,Both raw and scaled losses,Scenario set · BOTH,1,historical,#61,2008-12-03,2009-03-03,2009-04-16,US sessions from comparison,scenarios.html#BOTH-13
+BOTH-13,Both raw and scaled losses,Scenario set · BOTH,2,historical,#62,2010-02-24,2010-05-20,2010-07-06,US sessions from comparison,scenarios.html#BOTH-13
+BOTH-13,Both raw and scaled losses,Scenario set · BOTH,3,historical,#63,2011-05-10,2011-08-04,2011-09-19,US sessions from comparison,scenarios.html#BOTH-13
+BOTH-13,Both raw and scaled losses,Scenario set · BOTH,4,historical,#64,2015-05-29,2015-08-24,2015-10-07,US sessions from comparison,scenarios.html#BOTH-13
+BOTH-13,Both raw and scaled losses,Scenario set · BOTH,5,historical,#65,2018-07-31,2018-10-24,2018-12-10,US sessions from comparison,scenarios.html#BOTH-13
+BOTH-14,Both raw and scaled losses,Scenario set · BOTH,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#BOTH-14
+BOTH-14,Both raw and scaled losses,Scenario set · BOTH,1,historical,#66,2019-11-29,2020-02-27,2020-04-13,US sessions from comparison,scenarios.html#BOTH-14
+BOTH-14,Both raw and scaled losses,Scenario set · BOTH,2,historical,#67,2021-10-28,2022-01-25,2022-03-10,US sessions from comparison,scenarios.html#BOTH-14
+BOTH-14,Both raw and scaled losses,Scenario set · BOTH,3,historical,#68,2022-01-28,2022-04-26,2022-06-09,US sessions from comparison,scenarios.html#BOTH-14
+BOTH-14,Both raw and scaled losses,Scenario set · BOTH,4,historical,#69,2022-06-22,2022-09-16,2022-10-31,US sessions from comparison,scenarios.html#BOTH-14
+BOTH-14,Both raw and scaled losses,Scenario set · BOTH,5,historical,#70,2024-05-10,2024-08-07,2024-09-20,US sessions from comparison,scenarios.html#BOTH-14
+BOTH-15,Both raw and scaled losses,Scenario set · BOTH,0,current,Current,2026-09-18,2026-12-14,2026-12-14,US sessions from comparison,scenarios.html#BOTH-15
+BOTH-15,Both raw and scaled losses,Scenario set · BOTH,1,historical,#71,2024-12-10,2025-03-11,2025-04-24,US sessions from comparison,scenarios.html#BOTH-15
+BOTH-15,Both raw and scaled losses,Scenario set · BOTH,2,historical,#72,2025-12-31,2026-03-30,2026-05-13,US sessions from comparison,scenarios.html#BOTH-15
+CORE-1,Five reference comparisons,Combined · CORE,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#CORE-1
+CORE-1,Five reference comparisons,Combined · CORE,1,historical,SPX120,2025-01-14,2025-04-10,2025-05-27,Months from comparison,scenarios.html#CORE-1
+CORE-1,Five reference comparisons,Combined · CORE,2,historical,FULL,2023-08-07,2023-10-31,2023-12-14,Months from comparison,scenarios.html#CORE-1
+CORE-1,Five reference comparisons,Combined · CORE,3,historical,FED_HIKE,2022-03-17,2022-06-13,2022-07-28,Months from comparison,scenarios.html#CORE-1
+CORE-1,Five reference comparisons,Combined · CORE,4,historical,SPX120,2021-12-08,2022-03-07,2022-04-20,Months from comparison,scenarios.html#CORE-1
+CORE-1,Five reference comparisons,Combined · CORE,5,historical,SPX120,2020-01-08,2020-04-03,2020-05-19,Months from comparison,scenarios.html#CORE-1
+CORE-2,Five reference comparisons,Combined · CORE,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#CORE-2
+CORE-2,Five reference comparisons,Combined · CORE,1,historical,SPX120,2018-08-27,2018-11-20,2019-01-08,Months from comparison,scenarios.html#CORE-2
+CORE-2,Five reference comparisons,Combined · CORE,2,historical,BASKET120,2018-03-29,2018-06-25,2018-08-08,Months from comparison,scenarios.html#CORE-2
+CORE-2,Five reference comparisons,Combined · CORE,3,historical,FED_HIKE,2017-12-12,2018-03-12,2018-04-25,Months from comparison,scenarios.html#CORE-2
+CORE-2,Five reference comparisons,Combined · CORE,4,historical,FULL,2017-05-04,2017-07-31,2017-09-13,Months from comparison,scenarios.html#CORE-2
+CORE-2,Five reference comparisons,Combined · CORE,5,historical,FED_HIKE,2016-12-13,2017-03-13,2017-04-26,Months from comparison,scenarios.html#CORE-2
+CORE-3,Five reference comparisons,Combined · CORE,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#CORE-3
+CORE-3,Five reference comparisons,Combined · CORE,1,historical,FED_HIKE,2015-12-15,2016-03-14,2016-04-27,Months from comparison,scenarios.html#CORE-3
+CORE-3,Five reference comparisons,Combined · CORE,2,historical,DOW120,2015-06-03,2015-08-27,2015-10-12,Months from comparison,scenarios.html#CORE-3
+CORE-3,Five reference comparisons,Combined · CORE,3,historical,BASKET120,2012-03-01,2012-05-25,2012-07-11,Months from comparison,scenarios.html#CORE-3
+CORE-3,Five reference comparisons,Combined · CORE,4,historical,BASKET120,2008-06-06,2008-09-02,2008-10-15,Months from comparison,scenarios.html#CORE-3
+CORE-3,Five reference comparisons,Combined · CORE,5,historical,DOW120,2007-11-09,2008-02-07,2008-03-25,Months from comparison,scenarios.html#CORE-3
+CORE-4,Five reference comparisons,Combined · CORE,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#CORE-4
+CORE-4,Five reference comparisons,Combined · CORE,1,historical,FULL,2005-11-30,2006-02-28,2006-04-12,Months from comparison,scenarios.html#CORE-4
+CORE-4,Five reference comparisons,Combined · CORE,2,historical,FULL,2004-06-04,2004-08-31,2004-10-14,Months from comparison,scenarios.html#CORE-4
+CORE-4,Five reference comparisons,Combined · CORE,3,historical,FED_HIKE,1999-06-30,1999-09-24,1999-11-08,Months from comparison,scenarios.html#CORE-4
+CORE-4,Five reference comparisons,Combined · CORE,4,historical,DOW120,1998-06-03,1998-08-27,1998-10-12,Months from comparison,scenarios.html#CORE-4
+CORE-4,Five reference comparisons,Combined · CORE,5,historical,FED_HIKE,1997-03-26,1997-06-20,1997-08-05,Months from comparison,scenarios.html#CORE-4
+CORE-5,Five reference comparisons,Combined · CORE,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#CORE-5
+CORE-5,Five reference comparisons,Combined · CORE,1,historical,FED_HIKE,1994-02-03,1994-05-03,1994-06-16,Months from comparison,scenarios.html#CORE-5
+CORE-5,Five reference comparisons,Combined · CORE,2,historical,SPX120,1937-02-19,1937-05-18,1937-07-01,Months from comparison,scenarios.html#CORE-5
+CORE_WEAK-1,Core · down 5 and 20 days,Combined · CORE_WEAK,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#CORE_WEAK-1
+CORE_WEAK-1,Core · down 5 and 20 days,Combined · CORE_WEAK,1,historical,SPX120,2025-01-14,2025-04-10,2025-05-27,Months from comparison,scenarios.html#CORE_WEAK-1
+CORE_WEAK-1,Core · down 5 and 20 days,Combined · CORE_WEAK,2,historical,FULL,2023-08-07,2023-10-31,2023-12-14,Months from comparison,scenarios.html#CORE_WEAK-1
+CORE_WEAK-1,Core · down 5 and 20 days,Combined · CORE_WEAK,3,historical,FED_HIKE,2022-03-17,2022-06-13,2022-07-28,Months from comparison,scenarios.html#CORE_WEAK-1
+CORE_WEAK-1,Core · down 5 and 20 days,Combined · CORE_WEAK,4,historical,SPX120,2021-12-08,2022-03-07,2022-04-20,Months from comparison,scenarios.html#CORE_WEAK-1
+CORE_WEAK-1,Core · down 5 and 20 days,Combined · CORE_WEAK,5,historical,SPX120,2020-01-08,2020-04-03,2020-05-19,Months from comparison,scenarios.html#CORE_WEAK-1
+CORE_WEAK-2,Core · down 5 and 20 days,Combined · CORE_WEAK,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#CORE_WEAK-2
+CORE_WEAK-2,Core · down 5 and 20 days,Combined · CORE_WEAK,1,historical,SPX120,2018-08-27,2018-11-20,2019-01-08,Months from comparison,scenarios.html#CORE_WEAK-2
+CORE_WEAK-2,Core · down 5 and 20 days,Combined · CORE_WEAK,2,historical,BASKET120,2018-03-29,2018-06-25,2018-08-08,Months from comparison,scenarios.html#CORE_WEAK-2
+CORE_WEAK-2,Core · down 5 and 20 days,Combined · CORE_WEAK,3,historical,DOW120,2015-06-03,2015-08-27,2015-10-12,Months from comparison,scenarios.html#CORE_WEAK-2
+CORE_WEAK-2,Core · down 5 and 20 days,Combined · CORE_WEAK,4,historical,DOW120,2007-11-09,2008-02-07,2008-03-25,Months from comparison,scenarios.html#CORE_WEAK-2
+CORE_WEAK-2,Core · down 5 and 20 days,Combined · CORE_WEAK,5,historical,FULL,2005-11-30,2006-02-28,2006-04-12,Months from comparison,scenarios.html#CORE_WEAK-2
+CORE_WEAK-3,Core · down 5 and 20 days,Combined · CORE_WEAK,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#CORE_WEAK-3
+CORE_WEAK-3,Core · down 5 and 20 days,Combined · CORE_WEAK,1,historical,FED_HIKE,1999-06-30,1999-09-24,1999-11-08,Months from comparison,scenarios.html#CORE_WEAK-3
+CORE_WEAK-3,Core · down 5 and 20 days,Combined · CORE_WEAK,2,historical,DOW120,1998-06-03,1998-08-27,1998-10-12,Months from comparison,scenarios.html#CORE_WEAK-3
+CORE_WEAK-3,Core · down 5 and 20 days,Combined · CORE_WEAK,3,historical,SPX120,1937-02-19,1937-05-18,1937-07-01,Months from comparison,scenarios.html#CORE_WEAK-3
+EXTENDED-1,Wider comparison,Combined · EXTENDED,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#EXTENDED-1
+EXTENDED-1,Wider comparison,Combined · EXTENDED,1,historical,USIG120,2025-12-31,2026-03-30,2026-05-13,Months from comparison,scenarios.html#EXTENDED-1
+EXTENDED-1,Wider comparison,Combined · EXTENDED,2,historical,USIG120,2025-08-28,2025-11-21,2026-01-08,Months from comparison,scenarios.html#EXTENDED-1
+EXTENDED-1,Wider comparison,Combined · EXTENDED,3,historical,USHY120,2025-05-06,2025-08-01,2025-09-16,Months from comparison,scenarios.html#EXTENDED-1
+EXTENDED-1,Wider comparison,Combined · EXTENDED,4,historical,SPX120,2025-01-14,2025-04-10,2025-05-27,Months from comparison,scenarios.html#EXTENDED-1
+EXTENDED-1,Wider comparison,Combined · EXTENDED,5,historical,USIG120,2024-05-09,2024-08-06,2024-09-19,Months from comparison,scenarios.html#EXTENDED-1
+EXTENDED-2,Wider comparison,Combined · EXTENDED,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#EXTENDED-2
+EXTENDED-2,Wider comparison,Combined · EXTENDED,1,historical,INDUSTRY,2024-02-02,2024-04-30,2024-06-13,Months from comparison,scenarios.html#EXTENDED-2
+EXTENDED-2,Wider comparison,Combined · EXTENDED,2,historical,FULL,2023-08-07,2023-10-31,2023-12-14,Months from comparison,scenarios.html#EXTENDED-2
+EXTENDED-2,Wider comparison,Combined · EXTENDED,3,historical,SPXEW120,2023-03-03,2023-05-30,2023-07-14,Months from comparison,scenarios.html#EXTENDED-2
+EXTENDED-2,Wider comparison,Combined · EXTENDED,4,historical,ECB_HIKE,2022-10-25,2023-01-23,2023-03-08,Months from comparison,scenarios.html#EXTENDED-2
+EXTENDED-2,Wider comparison,Combined · EXTENDED,5,historical,FED_HIKE,2022-03-17,2022-06-13,2022-07-28,Months from comparison,scenarios.html#EXTENDED-2
+EXTENDED-3,Wider comparison,Combined · EXTENDED,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#EXTENDED-3
+EXTENDED-3,Wider comparison,Combined · EXTENDED,1,historical,SPX250,2021-12-14,2022-03-11,2022-04-26,Months from comparison,scenarios.html#EXTENDED-3
+EXTENDED-3,Wider comparison,Combined · EXTENDED,2,historical,TARIFF,2021-02-09,2021-05-06,2021-06-21,Months from comparison,scenarios.html#EXTENDED-3
+EXTENDED-3,Wider comparison,Combined · EXTENDED,3,historical,TARIFF,2020-10-15,2021-01-12,2021-02-26,Months from comparison,scenarios.html#EXTENDED-3
+EXTENDED-3,Wider comparison,Combined · EXTENDED,4,historical,SPX120,2020-01-08,2020-04-03,2020-05-19,Months from comparison,scenarios.html#EXTENDED-3
+EXTENDED-3,Wider comparison,Combined · EXTENDED,5,historical,SPXEW120,2019-05-31,2019-08-26,2019-10-09,Months from comparison,scenarios.html#EXTENDED-3
+EXTENDED-4,Wider comparison,Combined · EXTENDED,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#EXTENDED-4
+EXTENDED-4,Wider comparison,Combined · EXTENDED,1,historical,CYCLE,2019-02-01,2019-04-30,2019-06-13,Months from comparison,scenarios.html#EXTENDED-4
+EXTENDED-4,Wider comparison,Combined · EXTENDED,2,historical,BASKET250,2018-08-20,2018-11-13,2018-12-31,Months from comparison,scenarios.html#EXTENDED-4
+EXTENDED-4,Wider comparison,Combined · EXTENDED,3,historical,BASKET120,2018-03-29,2018-06-25,2018-08-08,Months from comparison,scenarios.html#EXTENDED-4
+EXTENDED-4,Wider comparison,Combined · EXTENDED,4,historical,FED_HIKE,2017-12-12,2018-03-12,2018-04-25,Months from comparison,scenarios.html#EXTENDED-4
+EXTENDED-4,Wider comparison,Combined · EXTENDED,5,historical,FULL,2017-05-04,2017-07-31,2017-09-13,Months from comparison,scenarios.html#EXTENDED-4
+EXTENDED-5,Wider comparison,Combined · EXTENDED,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#EXTENDED-5
+EXTENDED-5,Wider comparison,Combined · EXTENDED,1,historical,FED_HIKE,2016-12-13,2017-03-13,2017-04-26,Months from comparison,scenarios.html#EXTENDED-5
+EXTENDED-5,Wider comparison,Combined · EXTENDED,2,historical,SPX60,2016-08-11,2016-11-04,2016-12-20,Months from comparison,scenarios.html#EXTENDED-5
+EXTENDED-5,Wider comparison,Combined · EXTENDED,3,historical,FED_TURN,2015-12-15,2016-03-14,2016-04-27,Months from comparison,scenarios.html#EXTENDED-5
+EXTENDED-5,Wider comparison,Combined · EXTENDED,4,historical,BASKET250,2015-08-28,2015-11-23,2016-01-08,Months from comparison,scenarios.html#EXTENDED-5
+EXTENDED-5,Wider comparison,Combined · EXTENDED,5,historical,DOW120,2015-06-03,2015-08-27,2015-10-12,Months from comparison,scenarios.html#EXTENDED-5
+EXTENDED-6,Wider comparison,Combined · EXTENDED,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#EXTENDED-6
+EXTENDED-6,Wider comparison,Combined · EXTENDED,1,historical,RETURN,2014-09-19,2014-12-15,2015-01-30,Months from comparison,scenarios.html#EXTENDED-6
+EXTENDED-6,Wider comparison,Combined · EXTENDED,2,historical,BASKET20,2014-05-08,2014-08-04,2014-09-17,Months from comparison,scenarios.html#EXTENDED-6
+EXTENDED-6,Wider comparison,Combined · EXTENDED,3,historical,BASKET60,2012-02-29,2012-05-24,2012-07-10,Months from comparison,scenarios.html#EXTENDED-6
+EXTENDED-6,Wider comparison,Combined · EXTENDED,4,historical,BASKET20,2011-08-31,2011-11-25,2012-01-11,Months from comparison,scenarios.html#EXTENDED-6
+EXTENDED-6,Wider comparison,Combined · EXTENDED,5,historical,BKX120,2011-05-16,2011-08-10,2011-09-23,Months from comparison,scenarios.html#EXTENDED-6
+EXTENDED-7,Wider comparison,Combined · EXTENDED,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#EXTENDED-7
+EXTENDED-7,Wider comparison,Combined · EXTENDED,1,historical,BASKET60,2009-11-09,2010-02-05,2010-03-23,Months from comparison,scenarios.html#EXTENDED-7
+EXTENDED-7,Wider comparison,Combined · EXTENDED,2,historical,BKX120,2008-10-24,2009-01-22,2009-03-09,Months from comparison,scenarios.html#EXTENDED-7
+EXTENDED-7,Wider comparison,Combined · EXTENDED,3,historical,BASKET120,2008-06-06,2008-09-02,2008-10-15,Months from comparison,scenarios.html#EXTENDED-7
+EXTENDED-7,Wider comparison,Combined · EXTENDED,4,historical,DOW120,2007-11-09,2008-02-07,2008-03-25,Months from comparison,scenarios.html#EXTENDED-7
+EXTENDED-7,Wider comparison,Combined · EXTENDED,5,historical,VIX120,2006-12-28,2007-03-28,2007-05-11,Months from comparison,scenarios.html#EXTENDED-7
+EXTENDED-8,Wider comparison,Combined · EXTENDED,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#EXTENDED-8
+EXTENDED-8,Wider comparison,Combined · EXTENDED,1,historical,RETURN,2006-09-20,2006-12-14,2007-02-01,Months from comparison,scenarios.html#EXTENDED-8
+EXTENDED-8,Wider comparison,Combined · EXTENDED,2,historical,SPX250,2006-04-20,2006-07-17,2006-08-29,Months from comparison,scenarios.html#EXTENDED-8
+EXTENDED-8,Wider comparison,Combined · EXTENDED,3,historical,FULL,2005-11-30,2006-02-28,2006-04-12,Months from comparison,scenarios.html#EXTENDED-8
+EXTENDED-8,Wider comparison,Combined · EXTENDED,4,historical,RELEASE,2005-08-05,2005-10-31,2005-12-14,Months from comparison,scenarios.html#EXTENDED-8
+EXTENDED-8,Wider comparison,Combined · EXTENDED,5,historical,VIX120,2005-02-11,2005-05-10,2005-06-23,Months from comparison,scenarios.html#EXTENDED-8
+EXTENDED-9,Wider comparison,Combined · EXTENDED,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#EXTENDED-9
+EXTENDED-9,Wider comparison,Combined · EXTENDED,1,historical,RELEASE,2004-06-04,2004-08-31,2004-10-14,Months from comparison,scenarios.html#EXTENDED-9
+EXTENDED-9,Wider comparison,Combined · EXTENDED,2,historical,INDUSTRY,2003-08-07,2003-10-31,2003-12-16,Months from comparison,scenarios.html#EXTENDED-9
+EXTENDED-9,Wider comparison,Combined · EXTENDED,3,historical,SPX60,2001-04-27,2001-07-24,2001-09-06,Months from comparison,scenarios.html#EXTENDED-9
+EXTENDED-9,Wider comparison,Combined · EXTENDED,4,historical,YIELDS,2001-01-03,2001-03-30,2001-05-15,Months from comparison,scenarios.html#EXTENDED-9
+EXTENDED-9,Wider comparison,Combined · EXTENDED,5,historical,INDUSTRY,2000-10-04,2000-12-29,2001-02-14,Months from comparison,scenarios.html#EXTENDED-9
+EXTENDED-10,Wider comparison,Combined · EXTENDED,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#EXTENDED-10
+EXTENDED-10,Wider comparison,Combined · EXTENDED,1,historical,SPX20,1999-11-23,2000-02-18,2000-04-04,Months from comparison,scenarios.html#EXTENDED-10
+EXTENDED-10,Wider comparison,Combined · EXTENDED,2,historical,FED_TURN,1999-06-30,1999-09-24,1999-11-08,Months from comparison,scenarios.html#EXTENDED-10
+EXTENDED-10,Wider comparison,Combined · EXTENDED,3,historical,YIELDS,1998-10-06,1998-12-31,1999-02-17,Months from comparison,scenarios.html#EXTENDED-10
+EXTENDED-10,Wider comparison,Combined · EXTENDED,4,historical,SPX250,1998-07-08,1998-10-01,1998-11-13,Months from comparison,scenarios.html#EXTENDED-10
+EXTENDED-10,Wider comparison,Combined · EXTENDED,5,historical,FED_TURN,1997-03-26,1997-06-20,1997-08-05,Months from comparison,scenarios.html#EXTENDED-10
+EXTENDED-11,Wider comparison,Combined · EXTENDED,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#EXTENDED-11
+EXTENDED-11,Wider comparison,Combined · EXTENDED,1,historical,SPX20,1995-10-17,1996-01-12,1996-02-27,Months from comparison,scenarios.html#EXTENDED-11
+EXTENDED-11,Wider comparison,Combined · EXTENDED,2,historical,DOW12,1994-03-03,1994-05-31,1994-07-14,Months from comparison,scenarios.html#EXTENDED-11
+EXTENDED-11,Wider comparison,Combined · EXTENDED,3,historical,YIELDS,1993-09-03,1993-11-30,1994-01-13,Months from comparison,scenarios.html#EXTENDED-11
+EXTENDED-11,Wider comparison,Combined · EXTENDED,4,historical,SHAPE,1990-06-21,1990-09-17,1990-10-30,Months from comparison,scenarios.html#EXTENDED-11
+EXTENDED-11,Wider comparison,Combined · EXTENDED,5,historical,RETURN,1986-09-19,1986-12-15,1987-01-29,Months from comparison,scenarios.html#EXTENDED-11
+EXTENDED-12,Wider comparison,Combined · EXTENDED,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#EXTENDED-12
+EXTENDED-12,Wider comparison,Combined · EXTENDED,1,historical,SPX20,1984-12-18,1985-03-15,1985-04-30,Months from comparison,scenarios.html#EXTENDED-12
+EXTENDED-12,Wider comparison,Combined · EXTENDED,2,historical,SHILLER12,1975-06-05,1975-08-29,1975-10-14,Months from comparison,scenarios.html#EXTENDED-12
+EXTENDED-12,Wider comparison,Combined · EXTENDED,3,historical,RETURN,1974-09-19,1974-12-13,1975-01-29,Months from comparison,scenarios.html#EXTENDED-12
+EXTENDED-12,Wider comparison,Combined · EXTENDED,4,historical,SPX20,1973-03-29,1973-06-25,1973-08-08,Months from comparison,scenarios.html#EXTENDED-12
+EXTENDED-12,Wider comparison,Combined · EXTENDED,5,historical,SPXTURN,1972-09-25,1972-12-20,1973-02-07,Months from comparison,scenarios.html#EXTENDED-12
+EXTENDED-13,Wider comparison,Combined · EXTENDED,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#EXTENDED-13
+EXTENDED-13,Wider comparison,Combined · EXTENDED,1,historical,DOW12,1972-05-04,1972-07-31,1972-09-13,Months from comparison,scenarios.html#EXTENDED-13
+EXTENDED-13,Wider comparison,Combined · EXTENDED,2,historical,SPXTURN,1969-08-26,1969-11-19,1970-01-06,Months from comparison,scenarios.html#EXTENDED-13
+EXTENDED-13,Wider comparison,Combined · EXTENDED,3,historical,DOW12,1968-12-31,1969-03-28,1969-05-14,Months from comparison,scenarios.html#EXTENDED-13
+EXTENDED-13,Wider comparison,Combined · EXTENDED,4,historical,RETURN,1958-09-18,1958-12-15,1959-01-30,Months from comparison,scenarios.html#EXTENDED-13
+EXTENDED-13,Wider comparison,Combined · EXTENDED,5,historical,CYCLE,1957-08-07,1957-10-31,1957-12-17,Months from comparison,scenarios.html#EXTENDED-13
+EXTENDED-14,Wider comparison,Combined · EXTENDED,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#EXTENDED-14
+EXTENDED-14,Wider comparison,Combined · EXTENDED,1,historical,DOW12,1951-12-03,1952-02-29,1952-04-15,Months from comparison,scenarios.html#EXTENDED-14
+EXTENDED-14,Wider comparison,Combined · EXTENDED,2,historical,SPXTURN,1948-04-02,1948-06-28,1948-08-11,Months from comparison,scenarios.html#EXTENDED-14
+EXTENDED-14,Wider comparison,Combined · EXTENDED,3,historical,RETURN,1946-09-17,1946-12-13,1947-01-29,Months from comparison,scenarios.html#EXTENDED-14
+EXTENDED-14,Wider comparison,Combined · EXTENDED,4,historical,SPXTURN,1944-01-03,1944-03-28,1944-05-11,Months from comparison,scenarios.html#EXTENDED-14
+EXTENDED-14,Wider comparison,Combined · EXTENDED,5,historical,RETURN,1942-09-15,1942-12-14,1943-01-28,Months from comparison,scenarios.html#EXTENDED-14
+EXTENDED-15,Wider comparison,Combined · EXTENDED,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#EXTENDED-15
+EXTENDED-15,Wider comparison,Combined · EXTENDED,1,historical,SHAPE,1941-08-25,1941-11-24,1942-01-08,Months from comparison,scenarios.html#EXTENDED-15
+EXTENDED-15,Wider comparison,Combined · EXTENDED,2,historical,DOW12,1938-11-01,1939-01-31,1939-03-17,Months from comparison,scenarios.html#EXTENDED-15
+EXTENDED-15,Wider comparison,Combined · EXTENDED,3,historical,SPX60,1937-02-02,1937-04-30,1937-06-15,Months from comparison,scenarios.html#EXTENDED-15
+EXTENDED-15,Wider comparison,Combined · EXTENDED,4,historical,SHILLER12,1933-09-01,1933-11-29,1934-01-16,Months from comparison,scenarios.html#EXTENDED-15
+EXTENDED-15,Wider comparison,Combined · EXTENDED,5,historical,SPXTURN,1931-08-25,1931-11-20,1932-01-07,Months from comparison,scenarios.html#EXTENDED-15
+EXTENDED_WEAK-1,Wider · down 5 and 20 days,Combined · EXTENDED_WEAK,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#EXTENDED_WEAK-1
+EXTENDED_WEAK-1,Wider · down 5 and 20 days,Combined · EXTENDED_WEAK,1,historical,USIG120,2025-12-31,2026-03-30,2026-05-13,Months from comparison,scenarios.html#EXTENDED_WEAK-1
+EXTENDED_WEAK-1,Wider · down 5 and 20 days,Combined · EXTENDED_WEAK,2,historical,USIG120,2025-08-28,2025-11-21,2026-01-08,Months from comparison,scenarios.html#EXTENDED_WEAK-1
+EXTENDED_WEAK-1,Wider · down 5 and 20 days,Combined · EXTENDED_WEAK,3,historical,USHY120,2025-05-06,2025-08-01,2025-09-16,Months from comparison,scenarios.html#EXTENDED_WEAK-1
+EXTENDED_WEAK-1,Wider · down 5 and 20 days,Combined · EXTENDED_WEAK,4,historical,SPX120,2025-01-14,2025-04-10,2025-05-27,Months from comparison,scenarios.html#EXTENDED_WEAK-1
+EXTENDED_WEAK-1,Wider · down 5 and 20 days,Combined · EXTENDED_WEAK,5,historical,USIG120,2024-05-09,2024-08-06,2024-09-19,Months from comparison,scenarios.html#EXTENDED_WEAK-1
+EXTENDED_WEAK-2,Wider · down 5 and 20 days,Combined · EXTENDED_WEAK,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#EXTENDED_WEAK-2
+EXTENDED_WEAK-2,Wider · down 5 and 20 days,Combined · EXTENDED_WEAK,1,historical,INDUSTRY,2024-02-02,2024-04-30,2024-06-13,Months from comparison,scenarios.html#EXTENDED_WEAK-2
+EXTENDED_WEAK-2,Wider · down 5 and 20 days,Combined · EXTENDED_WEAK,2,historical,FULL,2023-08-07,2023-10-31,2023-12-14,Months from comparison,scenarios.html#EXTENDED_WEAK-2
+EXTENDED_WEAK-2,Wider · down 5 and 20 days,Combined · EXTENDED_WEAK,3,historical,FED_HIKE,2022-03-17,2022-06-13,2022-07-28,Months from comparison,scenarios.html#EXTENDED_WEAK-2
+EXTENDED_WEAK-2,Wider · down 5 and 20 days,Combined · EXTENDED_WEAK,4,historical,SPX250,2021-12-14,2022-03-11,2022-04-26,Months from comparison,scenarios.html#EXTENDED_WEAK-2
+EXTENDED_WEAK-2,Wider · down 5 and 20 days,Combined · EXTENDED_WEAK,5,historical,SPX120,2020-01-08,2020-04-03,2020-05-19,Months from comparison,scenarios.html#EXTENDED_WEAK-2
+EXTENDED_WEAK-3,Wider · down 5 and 20 days,Combined · EXTENDED_WEAK,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#EXTENDED_WEAK-3
+EXTENDED_WEAK-3,Wider · down 5 and 20 days,Combined · EXTENDED_WEAK,1,historical,SPXEW120,2019-05-31,2019-08-26,2019-10-09,Months from comparison,scenarios.html#EXTENDED_WEAK-3
+EXTENDED_WEAK-3,Wider · down 5 and 20 days,Combined · EXTENDED_WEAK,2,historical,BASKET250,2018-08-20,2018-11-13,2018-12-31,Months from comparison,scenarios.html#EXTENDED_WEAK-3
+EXTENDED_WEAK-3,Wider · down 5 and 20 days,Combined · EXTENDED_WEAK,3,historical,BASKET120,2018-03-29,2018-06-25,2018-08-08,Months from comparison,scenarios.html#EXTENDED_WEAK-3
+EXTENDED_WEAK-3,Wider · down 5 and 20 days,Combined · EXTENDED_WEAK,4,historical,SPX60,2016-08-11,2016-11-04,2016-12-20,Months from comparison,scenarios.html#EXTENDED_WEAK-3
+EXTENDED_WEAK-3,Wider · down 5 and 20 days,Combined · EXTENDED_WEAK,5,historical,DOW120,2015-06-03,2015-08-27,2015-10-12,Months from comparison,scenarios.html#EXTENDED_WEAK-3
+EXTENDED_WEAK-4,Wider · down 5 and 20 days,Combined · EXTENDED_WEAK,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#EXTENDED_WEAK-4
+EXTENDED_WEAK-4,Wider · down 5 and 20 days,Combined · EXTENDED_WEAK,1,historical,RETURN,2014-09-19,2014-12-15,2015-01-30,Months from comparison,scenarios.html#EXTENDED_WEAK-4
+EXTENDED_WEAK-4,Wider · down 5 and 20 days,Combined · EXTENDED_WEAK,2,historical,BASKET20,2014-05-08,2014-08-04,2014-09-17,Months from comparison,scenarios.html#EXTENDED_WEAK-4
+EXTENDED_WEAK-4,Wider · down 5 and 20 days,Combined · EXTENDED_WEAK,3,historical,BASKET20,2011-08-31,2011-11-25,2012-01-11,Months from comparison,scenarios.html#EXTENDED_WEAK-4
+EXTENDED_WEAK-4,Wider · down 5 and 20 days,Combined · EXTENDED_WEAK,4,historical,BKX120,2011-05-16,2011-08-10,2011-09-23,Months from comparison,scenarios.html#EXTENDED_WEAK-4
+EXTENDED_WEAK-4,Wider · down 5 and 20 days,Combined · EXTENDED_WEAK,5,historical,BASKET60,2009-11-09,2010-02-05,2010-03-23,Months from comparison,scenarios.html#EXTENDED_WEAK-4
+EXTENDED_WEAK-5,Wider · down 5 and 20 days,Combined · EXTENDED_WEAK,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#EXTENDED_WEAK-5
+EXTENDED_WEAK-5,Wider · down 5 and 20 days,Combined · EXTENDED_WEAK,1,historical,BKX120,2008-10-24,2009-01-22,2009-03-09,Months from comparison,scenarios.html#EXTENDED_WEAK-5
+EXTENDED_WEAK-5,Wider · down 5 and 20 days,Combined · EXTENDED_WEAK,2,historical,DOW120,2007-11-09,2008-02-07,2008-03-25,Months from comparison,scenarios.html#EXTENDED_WEAK-5
+EXTENDED_WEAK-5,Wider · down 5 and 20 days,Combined · EXTENDED_WEAK,3,historical,SPX250,2006-04-20,2006-07-17,2006-08-29,Months from comparison,scenarios.html#EXTENDED_WEAK-5
+EXTENDED_WEAK-5,Wider · down 5 and 20 days,Combined · EXTENDED_WEAK,4,historical,FULL,2005-11-30,2006-02-28,2006-04-12,Months from comparison,scenarios.html#EXTENDED_WEAK-5
+EXTENDED_WEAK-5,Wider · down 5 and 20 days,Combined · EXTENDED_WEAK,5,historical,SPX60,2001-04-27,2001-07-24,2001-09-06,Months from comparison,scenarios.html#EXTENDED_WEAK-5
+EXTENDED_WEAK-6,Wider · down 5 and 20 days,Combined · EXTENDED_WEAK,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#EXTENDED_WEAK-6
+EXTENDED_WEAK-6,Wider · down 5 and 20 days,Combined · EXTENDED_WEAK,1,historical,SPX20,1999-11-23,2000-02-18,2000-04-04,Months from comparison,scenarios.html#EXTENDED_WEAK-6
+EXTENDED_WEAK-6,Wider · down 5 and 20 days,Combined · EXTENDED_WEAK,2,historical,FED_TURN,1999-06-30,1999-09-24,1999-11-08,Months from comparison,scenarios.html#EXTENDED_WEAK-6
+EXTENDED_WEAK-6,Wider · down 5 and 20 days,Combined · EXTENDED_WEAK,3,historical,SPX250,1998-07-08,1998-10-01,1998-11-13,Months from comparison,scenarios.html#EXTENDED_WEAK-6
+EXTENDED_WEAK-6,Wider · down 5 and 20 days,Combined · EXTENDED_WEAK,4,historical,SPX20,1995-10-17,1996-01-12,1996-02-27,Months from comparison,scenarios.html#EXTENDED_WEAK-6
+EXTENDED_WEAK-6,Wider · down 5 and 20 days,Combined · EXTENDED_WEAK,5,historical,SHAPE,1990-06-21,1990-09-17,1990-10-30,Months from comparison,scenarios.html#EXTENDED_WEAK-6
+EXTENDED_WEAK-7,Wider · down 5 and 20 days,Combined · EXTENDED_WEAK,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#EXTENDED_WEAK-7
+EXTENDED_WEAK-7,Wider · down 5 and 20 days,Combined · EXTENDED_WEAK,1,historical,SPX20,1984-12-18,1985-03-15,1985-04-30,Months from comparison,scenarios.html#EXTENDED_WEAK-7
+EXTENDED_WEAK-7,Wider · down 5 and 20 days,Combined · EXTENDED_WEAK,2,historical,SPX20,1973-03-29,1973-06-25,1973-08-08,Months from comparison,scenarios.html#EXTENDED_WEAK-7
+EXTENDED_WEAK-7,Wider · down 5 and 20 days,Combined · EXTENDED_WEAK,3,historical,SPXTURN,1972-09-25,1972-12-20,1973-02-07,Months from comparison,scenarios.html#EXTENDED_WEAK-7
+EXTENDED_WEAK-7,Wider · down 5 and 20 days,Combined · EXTENDED_WEAK,4,historical,SPXTURN,1969-08-26,1969-11-19,1970-01-06,Months from comparison,scenarios.html#EXTENDED_WEAK-7
+EXTENDED_WEAK-7,Wider · down 5 and 20 days,Combined · EXTENDED_WEAK,5,historical,SPXTURN,1948-04-02,1948-06-28,1948-08-11,Months from comparison,scenarios.html#EXTENDED_WEAK-7
+EXTENDED_WEAK-8,Wider · down 5 and 20 days,Combined · EXTENDED_WEAK,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#EXTENDED_WEAK-8
+EXTENDED_WEAK-8,Wider · down 5 and 20 days,Combined · EXTENDED_WEAK,1,historical,SPX60,1937-02-02,1937-04-30,1937-06-15,Months from comparison,scenarios.html#EXTENDED_WEAK-8
+EXTENDED_WEAK-8,Wider · down 5 and 20 days,Combined · EXTENDED_WEAK,2,historical,SPXTURN,1931-08-25,1931-11-20,1932-01-07,Months from comparison,scenarios.html#EXTENDED_WEAK-8
+Core-Rebound-1,Stabilise or rebound,Scenario · core,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#Core-Rebound-1
+Core-Rebound-1,Stabilise or rebound,Scenario · core,1,historical,SPX120,2025-01-14,2025-04-10,2025-05-27,Months from comparison,scenarios.html#Core-Rebound-1
+Core-Rebound-1,Stabilise or rebound,Scenario · core,2,historical,FULL,2023-08-07,2023-10-31,2023-12-14,Months from comparison,scenarios.html#Core-Rebound-1
+Core-Rebound-1,Stabilise or rebound,Scenario · core,3,historical,FED_HIKE,2022-03-17,2022-06-13,2022-07-28,Months from comparison,scenarios.html#Core-Rebound-1
+Core-Rebound-1,Stabilise or rebound,Scenario · core,4,historical,SPX120,2021-12-08,2022-03-07,2022-04-20,Months from comparison,scenarios.html#Core-Rebound-1
+Core-Rebound-1,Stabilise or rebound,Scenario · core,5,historical,SPX120,2020-01-08,2020-04-03,2020-05-19,Months from comparison,scenarios.html#Core-Rebound-1
+Core-Rebound-2,Stabilise or rebound,Scenario · core,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#Core-Rebound-2
+Core-Rebound-2,Stabilise or rebound,Scenario · core,1,historical,BASKET120,2018-03-29,2018-06-25,2018-08-08,Months from comparison,scenarios.html#Core-Rebound-2
+Core-Rebound-2,Stabilise or rebound,Scenario · core,2,historical,FULL,2017-05-04,2017-07-31,2017-09-13,Months from comparison,scenarios.html#Core-Rebound-2
+Core-Rebound-2,Stabilise or rebound,Scenario · core,3,historical,FED_HIKE,2016-12-13,2017-03-13,2017-04-26,Months from comparison,scenarios.html#Core-Rebound-2
+Core-Rebound-2,Stabilise or rebound,Scenario · core,4,historical,FED_HIKE,2015-12-15,2016-03-14,2016-04-27,Months from comparison,scenarios.html#Core-Rebound-2
+Core-Rebound-2,Stabilise or rebound,Scenario · core,5,historical,DOW120,2015-06-03,2015-08-27,2015-10-12,Months from comparison,scenarios.html#Core-Rebound-2
+Core-Rebound-3,Stabilise or rebound,Scenario · core,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#Core-Rebound-3
+Core-Rebound-3,Stabilise or rebound,Scenario · core,1,historical,BASKET120,2012-03-01,2012-05-25,2012-07-11,Months from comparison,scenarios.html#Core-Rebound-3
+Core-Rebound-3,Stabilise or rebound,Scenario · core,2,historical,DOW120,2007-11-09,2008-02-07,2008-03-25,Months from comparison,scenarios.html#Core-Rebound-3
+Core-Rebound-3,Stabilise or rebound,Scenario · core,3,historical,FULL,2005-11-30,2006-02-28,2006-04-12,Months from comparison,scenarios.html#Core-Rebound-3
+Core-Rebound-3,Stabilise or rebound,Scenario · core,4,historical,FED_HIKE,1999-06-30,1999-09-24,1999-11-08,Months from comparison,scenarios.html#Core-Rebound-3
+Core-Rebound-3,Stabilise or rebound,Scenario · core,5,historical,FED_HIKE,1997-03-26,1997-06-20,1997-08-05,Months from comparison,scenarios.html#Core-Rebound-3
+Core-Rebound-4,Stabilise or rebound,Scenario · core,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#Core-Rebound-4
+Core-Rebound-4,Stabilise or rebound,Scenario · core,1,historical,FED_HIKE,1994-02-03,1994-05-03,1994-06-16,Months from comparison,scenarios.html#Core-Rebound-4
+Core-Continue-1,Keep falling,Scenario · core,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#Core-Continue-1
+Core-Continue-1,Keep falling,Scenario · core,1,historical,SPX120,2018-08-27,2018-11-20,2019-01-08,Months from comparison,scenarios.html#Core-Continue-1
+Core-Continue-1,Keep falling,Scenario · core,2,historical,FED_HIKE,2017-12-12,2018-03-12,2018-04-25,Months from comparison,scenarios.html#Core-Continue-1
+Core-Continue-1,Keep falling,Scenario · core,3,historical,FULL,2004-06-04,2004-08-31,2004-10-14,Months from comparison,scenarios.html#Core-Continue-1
+Core-Continue-1,Keep falling,Scenario · core,4,historical,DOW120,1998-06-03,1998-08-27,1998-10-12,Months from comparison,scenarios.html#Core-Continue-1
+Core-Continue-1,Keep falling,Scenario · core,5,historical,SPX120,1937-02-19,1937-05-18,1937-07-01,Months from comparison,scenarios.html#Core-Continue-1
+Core-Worse-1,Much worse,Scenario · core,0,current,Current,2026-09-18,2026-12-14,2026-12-14,Months from comparison,scenarios.html#Core-Worse-1
+Core-Worse-1,Much worse,Scenario · core,1,historical,BASKET120,2008-06-06,2008-09-02,2008-10-15,Months from comparison,scenarios.html#Core-Worse-1

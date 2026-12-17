@@ -1,0 +1,10 @@
+first,last,paper,sovereign,note
+1920-01-01,1921-12-01,NBER NY prime paper,Treasury notes/certificates,Mid-month week sample
+1922-01-01,1923-12-01,NBER NY prime paper,Treasury notes/certificates,Daily average
+1924-01-01,1928-03-01,NBER 4–6m paper,Treasury notes/certificates,Prime double and single names
+1928-04-01,1928-06-01,NBER 4–6m paper,Treasury certificates,6–9m government tenor
+1928-07-01,1933-12-01,NBER 4–6m paper,Treasury notes/certificates,3–6m government tenor
+1934-01-01,1941-12-01,NBER 4–6m paper,3m secondary bill,H.15 bill leg
+1942-01-01,1954-04-01,NBER 60–90d prime bills,3m secondary bill,Dealer offers
+1954-05-01,1996-12-01,3m direct finance paper,3m secondary bill,H.15 discount quotes
+1997-01-01,2026-11-01,AA financial CP 90d,3m secondary bill,H.15 fitted CP rates

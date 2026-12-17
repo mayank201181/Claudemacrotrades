@@ -1,0 +1,21 @@
+# C04 · How to read the comparisons
+
+The unit of evidence is a dated historical episode. The question is what followed a resemblance to the current observation. There is one current observation per market clock. Repeated appearances of a date across windows, markets or methods do not create independent evidence. No historical forecast simulation, test grid or performance classification is part of this version.
+
+## What belongs on an overlay
+
+- A legend gives the calendar span from the first plotted observation to the match. Zero marks the aligned point. The dark present-day line stops there. Historical lines continue at their own observed frequency. The horizontal scale is named on the panel. An event may precede zero by the age stated in the event book. For monthly paths calendar labels denote observation months, without implying knowledge at the start of that month.
+- The matched history and its subsequent moves share one clock and one denominator. Lookback data determine ranks. The subsequent path is read after selecting. A screen based on a realised ending, such as the three scenario groups, is explicitly retrospective. The event and accounting comparisons are dated by milestones and disclosure periods, and are distinct from ranked price matches.
+- A path can be selected on one variable and illustrated with another. The caption identifies the displayed asset. For restricted credit series the public overlay shows the equity reference on the same dates. A missing leg, unobserved forward period or isolated company fact is not a flat return.
+
+## Five different clocks
+
+1. **Daily paths.** See [windows, objective turns, spacing, distances and excursions](phase1/method.md). Scale the local path by the endpoint’s own trailing volatility. Rank by level separation after rebasing, correlation or constrained dynamic time warping. The reported z-scored Euclidean metric has the same ordering as correlation. Keep at most five dates at least 60 observations apart. The entire forward interval must end before the present window and its volatility estimate. The [wide inventory](phase1/wide/analogs_now.md) lists the windows with data. The [overnight screen](phase1/divergence_now.md) and [FX continuity review](phase1/fx_continuity.md) identify different trading clocks.
+2. **Long history.** Keep the native frequency in the [long series book](phase2/history.md) and [annual international comparisons](phase2/jst_world.md). Distinguish a modern benchmark from its predecessor, real from nominal prices and price changes from total returns. A monthly average is not a month-end execution price.
+3. **Economic states.** The [monthly panel definitions](phase3/macro_state.md) and [input ledger](phase3/state_now.csv) record transformations, availability and missing values. The [distance analysis](phase3/macro_contrast.md) separates coincident state variables from large mismatches. Revised series and published first observations carry different information.
+4. **Investment and event time.** Read [investment evidence](phase4/capex_comparison.md), [market paths](phase4/boom_paths.md) and [issuer measures](phase4/capex_charts.md) separately. [Event alignment](phase4/event_time.md) keeps the age of the policy or political event fixed. The [cautions](phase4/event_cautions.md) identify uncertainty in those dates. Multiple leaders in one boom can share an equity path.
+5. **Risk scenarios.** The [synthesis](phase5/synthesis.md) defines the horizon and loss thresholds. [Daily references](phase5/daily_evidence.md) count dates separately from method appearances. The loss-size samples use first qualifying dates with spacing. [Native monthly returns](phase5/monthly_evidence.md) and [calendar anniversaries](phase5/seasonal.md) keep their own horizons. [Early observations](phase5/early.md) distinguish the move up to a checkpoint from the remaining change. [Desk measures](phase5/desk_balance.md) retain observation and release lags.
+
+## Audit trail
+
+Use [coverage](coverage.csv) to trace starts and gaps to each source ledger. [Checks](checks.csv) cover the released observations and rendered paths. [Hashes](manifest.json) identify the resulting snapshot. The [refresh guide](README.md) distinguishes an update from a replay of the same responses. These records establish what was compared, without establishing a forecasting edge.

@@ -1,0 +1,137 @@
+#index{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:10px 0 6px}
+#index label{color:var(--text);font-size:12px;font-weight:650}
+#index select{width:100%;display:block;margin-top:3px;font-size:15px;min-width:0;padding:4px}
+#index .bar{grid-column:1/-1;display:grid;grid-template-columns:70px minmax(0,1fr);align-items:center;gap:8px}
+.bar input{width:100%;min-width:0;padding:4px}
+#quick{display:flex;gap:5px;margin:6px 0 12px}
+#quick button{flex:1;min-height:34px;font-size:13px;padding:0}
+#quick [aria-pressed="true"]{background:#143e4d;color:white}
+#stats caption{text-align:left;font-weight:700;color:#184357;margin:8px auto 2px}
+#stats small{color:var(--text)}
+#stats table tr:last-child{background:white;font-weight:normal}
+#stats table th,#stats table td{padding:6px 2px}
+#stats td i{width:10px;margin-right:4px}
+#stats button{min-height:28px;font-size:inherit;padding:0;border:0;text-decoration:underline;color:#005e65}
+#stats summary{color:#005e65;font-weight:660;cursor:pointer;margin-top:10px}
+#stats details table{font-size:12px}
+@media(max-width:365px){#index select{font-size:14px}#quick{gap:3px}#quick button{font-size:12px}}
+<!--next-->
+<div id="index">
+<label>Match year<select id="year"></select></label>
+<label>Distance<select id="method"><option value="vol">Volatility</option><option value="shape">Shape</option><option value="dtw">Time warp</option></select></label>
+<div class="bar"><input type="number" aria-label="Lookback sessions" id="width" min="5" max="756" step="1"><input type="range" aria-label="Lookback slider" min="5" step="1" max="756" id="slide"></div>
+</div>
+<div id="quick" aria-label="Lookback shortcuts"></div>
+<!--next-->
+let db,coord;
+const yearOf=r=>+db.leg.d[db.leg.j[r[0]]].slice(0,4);
+function selectPaths(w,method,choice){
+ const [total,rows]=db.windows[w-5][method];
+ const leader=rows.find(v=>v[1]===1);
+ const requested=choice==="examples"?db.examples:[+choice];
+ const items=rows.filter(r=>requested.includes(yearOf(r)));
+ const spaced=items.every(r=>Math.abs(db.leg.j[leader[0]]-db.leg.j[r[0]])>=60);
+ const noMatch=!items.length;
+ if(spaced)items.unshift(leader);
+ return {total,rows,items,noMatch,leader,spaced}
+}
+function series(w,row){
+ const l=db.leg,i=row?row[0]:l.j.length-1,idx=l.j[i],x=[],y=[];
+ for(let j=idx-w;j<=idx+(row?60:0);j++){
+  x.push(j-idx);
+  y.push((coord[j]-coord[idx])*l.f[i])
+ }
+ const name=row?(row[1]===1?'Overall #1':'Rank '+row[1].toLocaleString("en-GB")):'Current';
+ return {x,y,label:name,start:l.d[idx-w],end:l.d[idx],through:l.d[idx+(row?60:0)],zero:w,
+   note:row?l.backdrop[i]+' · 60-session drawdown '+sign(l.dd[i])+'%, run-up '+sign(l.runup[i])+'%.':''}
+}
+function renderTables(state){
+ const box=$('stats');box.replaceChildren();
+ const l=db.leg;
+ function table(caption,heads,parent=box){
+   const t=make('table'),head=make('tr');
+   t.append(make('caption',caption));
+   heads.forEach(v=>head.append(make('th',v)));
+   t.append(head);parent.append(t);return t
+ }
+ function label(tr,row,j){
+   const td=make('td'),i=make('i'),b=make('button',String(yearOf(row)));
+   i.style.background=colors[j+1];b.onclick=()=>{focus=focus===j+1?-1:j+1;legend();plot()};
+   td.append(i,b);tr.append(td)
+ }
+ const ranks=table('Best eligible close in each displayed year',['Year','Rank','Distance','Dates in year']);
+ const m=table('Historical changes in percent',['Year','+5','+10','+20','+60']);
+ state.items.forEach((r,j)=>{
+   const [i,rank,count,dist]=r;
+   const a=make('tr'),b=make('tr');label(a,r,j);label(b,r,j);
+   [rank.toLocaleString('en-GB'),dist.toFixed(4),count].forEach(v=>a.append(make('td',v)));
+   l.moves[i].forEach(v=>b.append(make('td',sign(v),v>0?'plus':v<0?'minus':'')));
+   ranks.append(a);m.append(b)
+ });
+ const all=make('details');all.append(make('summary','All '+state.rows.length+' years by distance'));
+ const yearly=table('Tap a date to display that comparison',['Match','Rank','Distance','+20%'],all);
+ for(const r of state.rows.slice().sort((a,b)=>a[1]-b[1])){
+   const [i,rank,count,dist]=r;
+   const tr=make('tr'),td=make('td'),b=make('button',date(l.d[l.j[i]]));
+   b.onclick=()=>{$('year').value=String(yearOf(r));show();$('index').scrollIntoView({block:'start'})};
+   td.append(b);tr.append(td);
+   tr.append(make('td',rank.toLocaleString('en-GB')),make('td',dist.toFixed(4)),make('td',sign(l.moves[i][2])));
+   yearly.append(tr)
+ }
+ box.append(all)
+}
+function show(){
+ focus=-1;zoom=false;
+ const yr=$('year').value;
+ const w=Math.max(5,Math.min(db.windows.length+4,Math.round(+$('width').value)));
+ $('width').value=$('slide').value=w;
+ const method=$('method').selectedIndex;
+ const state=selectPaths(w,method,yr);
+ const {total,items,leader,noMatch,spaced}=state;
+ const used=items.includes(leader);
+ const type=$('method').selectedOptions[0].textContent;
+ const summary=noMatch?'No eligible match in '+yr+'. Only the closest unrestricted date is shown.':
+   yr==='examples'?'One date per example year.'+(spaced?' Includes the closest unrestricted date.':''):
+   'Closest in '+yr+'. '+(items.length>1?'Also shown with the closest unrestricted date.':
+       used?'This is also the unrestricted winner.':'Overall #1 is within 60 sessions and is omitted.');
+ preview={key:[yr,w,db.methods[method]].join('/'),clock:'Sessions from match',
+          lines:[series(w,null),...items.map(r=>series(w,r))],
+          description:'Tap a dated line for the backdrop, drawdown and run-up.'};
+ hash(preview.key);
+ $('box').hidden=false;
+ $('category').textContent=type+' · '+total.toLocaleString('en-GB')+' eligible dates';
+ $('head').textContent='SPX · '+w+' sessions';
+ $('sub').textContent=summary+' Rank counts every eligible end date before spacing.';
+ $('count').textContent=(yr==='examples'?db.examples.join(' · '):yr);
+ $('unit').textContent='Daily volatility units';
+ $('xlab').textContent=preview.clock;
+ $('zoom').textContent='Zoom forward';
+ const definition=['Root mean squared distance in daily volatility units.','One minus the path correlation. Size is removed.','Constrained time warp, in daily volatility units.'][method];
+ $('foot').textContent=definition+' Every month is eligible. Nearby dates can describe one episode. The historical close and the full 60-session continuation precede the latest path and its scale estimate.';
+ for(const b of $('quick').children)b.setAttribute('aria-pressed',String(+b.value===w));
+ legend();plot();renderTables(state);
+}
+async function start(){
+ let raw=$('book').textContent;
+ const buf=Uint8Array.from(atob(raw.slice(5)),c=>c.charCodeAt(0));
+ db=JSON.parse(await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
+ let z=0;coord=db.leg.z.map(v=>z+=v);
+ document.title=$('title').textContent=db.title;
+ opt($('year'),'examples','Example years');
+ for(let y of db.years.slice().reverse())opt($('year'),y,String(y));
+ const [yr,w,m]=location.hash.slice(1).split('/');
+ if(db.years.includes(+yr))$('year').value=yr;
+ if(db.methods.includes(m))$('method').value=m;
+ $('width').value=+w||120;
+ for(const a of [20,60,120,250,504,756,'Turn']){
+   const b=make('button',a),n=a==='Turn'?db.turn:a;
+   b.disabled=!n;b.value=n;
+   b.onclick=()=>{$('width').value=n;show()};
+   $('quick').append(b)
+ }
+ $('year').onchange=$('method').onchange=$('width').onchange=show;
+ $('slide').oninput=()=>{$('width').value=$('slide').value;show()};
+ $('zoom').onclick=()=>{zoom=!zoom;$('zoom').textContent=zoom?'Full path':'Zoom forward';plot()};
+ window.addEventListener('resize',()=>requestAnimationFrame(plot));
+ show()
+}

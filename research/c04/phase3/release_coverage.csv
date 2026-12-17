@@ -1,0 +1,15 @@
+asset,source,status,detail,first,last,n,missing_values,first_reference,last_reference
+growth_us,OECD STES revisions LI_AA USA,available,"US amplitude-adjusted CLI 3m change, index points",2001-02-01,2026-12-01,303,0,2000-11-01,2026-10-01
+growth_oecd,OECD STES revisions LI_AA OECD,discontinued,"OECD total amplitude-adjusted CLI 3m change, index points. Discontinued",2001-02-01,2023-01-01,257,0,2000-11-01,2022-11-01
+inflation,BLS NSA CPI-U / ALFRED 10,available,"US CPI NSA YoY 6m change, pp. C01 ledger includes correction events",1999-02-19,2026-12-10,335,2,1999-01-01,2026-11-01
+fed,Federal Reserve FOMC statements + OMO targets,available,"FOMC target or upper bound decision change, pp. Rate in %",1999-05-18,2026-12-09,228,0,1999-05-18,2026-12-09
+funds,Federal Reserve H.15 monthly,available,"Effective fed funds, %",1954-09-01,2026-12-01,868,0,1954-07-01,2026-10-01
+curve,Federal Reserve H.15 monthly,available,"10Y Treasury CMT less 3m secondary market T-bill, pp",1953-06-01,2026-12-01,883,0,1953-04-01,2026-10-01
+nominal10,Federal Reserve H.15 monthly,available,"10Y Treasury CMT, %",1953-06-01,2026-12-01,883,0,1953-04-01,2026-10-01
+real10,Federal Reserve H.15 monthly,available,"10Y TIPS CMT, %",2003-03-01,2026-12-01,286,0,2003-01-01,2026-10-01
+credit,Federal Reserve H.15 monthly,available,"90D AA financial commercial paper less 3m secondary market T-bill, pp",1997-03-01,2026-12-01,358,1,1997-01-01,2026-10-01
+cpi_long,OECD national CPI NSA,descriptive_only,"US CPI NSA YoY, %. Latest history, descriptive only. Excluded from inference",1956-03-01,2026-12-01,850,2,1956-01-01,2026-10-01
+cpi_yoy,OECD STES revisions USA CP _Z,available,"US CPI year-on-year, %",1999-03-01,2026-12-01,323,0,1998-12-01,2026-09-01
+unemp_gap,OECD STES revisions USA UNEMP _T,available,"US unemployment less trailing 12m low, pp",1999-03-01,2026-12-01,256,8,1998-12-01,2026-10-01
+ip,OECD STES revisions USA PRVM BTE,available,"US industrial production 3m change, %",1999-03-01,2026-12-01,319,0,1998-12-01,2026-09-01
+growth_global,OECD STES revisions G7 LI_AA _T,available,"G7 amplitude-adjusted CLI 3m change, index points",2001-02-01,2026-12-01,301,0,2000-11-01,2026-10-01
