@@ -85,7 +85,9 @@ def build(countries, event_rows, type_names, now):
             start = dt.datetime.fromisoformat(f"{x['date']}T{x['time_sgt']}").replace(tzinfo=SGT)
             x['status'] = 'DUE' if start > now else 'CHECK OUTCOME'
         else:
-            x['status'] = 'CHECK OUTCOME' if x['date'] < now.date().isoformat() else 'DUE, TIME NOT HELD'
+            # the date is the issuer's local date: it has ended everywhere only once UTC-12 has passed it
+            last_day = now.astimezone(dt.timezone(dt.timedelta(hours=-12))).date().isoformat()
+            x['status'] = 'CHECK OUTCOME' if x['date'] < last_day else 'DUE, TIME NOT HELD'
 
     return items, lo, hi
 
