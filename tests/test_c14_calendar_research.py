@@ -127,3 +127,19 @@ def test_published_mixed_feeds_and_revised_clocks(schedule):
         rows = json.loads(PIN.read_text())["dates"]
         assert any(r[3] == previous and r[4] == title and r[2] <= day_before < r[6] == effective for r in rows)
         assert any(r[3] == new and r[4] == title and r[2] == effective for r in rows)
+
+
+def test_country_activity_does_not_imply_both_kinds_are_observable():
+    from research.c14.calendar_snapshots import _supported
+
+    code = {"KEYS": {
+        "ff": {("JPY", "BOJ Policy Rate"): "JP_BOJ"},
+        "investing": {("SEK", "Interest Rate Decision"): "SE_RIKS"},
+        "wallstreetcn": {("", "中国CPI同比"): "CN_CPI"},
+    }, "BANKS": {"JP_BOJ", "SE_RIKS"}}
+    covered = _supported(code)
+    assert covered["wallstreetcn"] == {("CN", "data")}
+    assert ("CN", "meeting") in covered["ff"]  # explicitly named one-year LPR
+    assert ("SE", "meeting") in covered["investing"]
+    assert ("SE", "meeting") not in covered["ff"]
+    assert ("SE", "data") in covered["investing"]  # explicitly named CPIF

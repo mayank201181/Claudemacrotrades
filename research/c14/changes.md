@@ -103,6 +103,22 @@ as well as US payrolls on 2 November. Events 1000388 and 1000389 illustrate
 two qualifying readings of one market path. Overlap makes raw counts a
 poor measure of independent evidence.
 
+For this illustration, select `id=JPY` on the C13 map and `metric` in
+`lev` and `nc` in the additional sample. Require `net_flip` and direction −1.
+Use `events_for({"instrument": "JPY"}, calendar, release_date, after=entry_date)`
+to isolate the BoJ. Take the usual C13 market-year baseline for JPYUSD over the
+years represented in those 27 readings. Each number below gives the median
+in horizon σ with up / down counts. Positive is a stronger yen.
+
+| Sessions | BoJ ahead, n 6 thin | No BoJ, n 9 thin | All flips, n 27 | Daily median, n 2,577 |
+| --- | ---: | ---: | ---: | ---: |
+| 2 | +0.14 (3/3) | +0.85 (6/3) | −0.01 (13/14) | −0.03 |
+| 5 | −0.47 (0/6) | +0.14 (7/2) | −0.12 (11/16) | −0.06 |
+| 10 | +0.02 (3/3) | +0.59 (6/3) | −0.10 (13/14) | −0.05 |
+
+The five-day pattern disappears on either side of that horizon. The six positives
+and nine negatives represent only four and seven distinct dates respectively.
+
 ## Other dashboard readings
 
 Use the C13 retained alerts, keeping their original cooldown, score and

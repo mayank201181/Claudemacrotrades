@@ -45,6 +45,11 @@ including core, HICP, CPIF and PCE, labour reports including payrolls and
 JOLTS, wages and selected GDP releases. Ordinary surveys, producer prices,
 minutes and trade balances cannot trigger these flags.
 
+All 23,700 C13 map records resolve to at least one issuer code. Of these,
+679 involve a country outside the calendar panel, mainly Hungary or Turkey.
+Eleven have no issuer in the panel. A USD/HUF observation, for example,
+can have a US event, but the unsupported Hungarian leg precludes a negative.
+
 ## Reading an absence
 
 Each of the 1,212 `monitored` spans is [issuer, kind, first, last], inclusive.
