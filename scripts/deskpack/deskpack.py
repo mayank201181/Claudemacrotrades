@@ -10,7 +10,7 @@ no second writer of anything. Every section prints its own failure line instead 
 
 Sections: 0 INDEX (data-branch freshness), 1 COUNTRIES (releases due yesterday/today with the latest value and its
 comparison, 10-year extremes, central bank and data calendar for the next 7 days), 2 VOL (IV and IV/RV extremes,
-ranges travelling more or less than usual), 3 HYBRID and CORRELATIONS (freshness only; R55, R58, R59 read them),
+ranges travelling more or less than usual), 3 HYBRID and CORRELATIONS (freshness and adjusted counts; R55, R58, R59 read them),
 4 TECHNICALS (freshness only; information only by the owner's rule, never cited), T TA SUMMARY (C05 per-asset technical state, what changed today), A ALT DATA (US high-frequency reads + ship-tracked trade for 27 economies and 7 chokepoints, HK arrivals; ALERTS first; comparisons only), S SEASONALITY (calendar context), R DESK REFERENCE (Astra base rates).
 """
 import datetime as dt
@@ -61,6 +61,57 @@ def fresh_label(iso, today):
         d += dt.timedelta(days=1)
         n += d.weekday() < 5
     return f"STALE by {n} weekday{'s' if n != 1 else ''}"
+
+
+def sample_line(doc, today, kind, label=fresh_label, now=None):
+    """Shared with bundle. A bad optional comparison must not cost the other sections."""
+    def day(stamp):
+        d = dt.date.fromisoformat(stamp)
+        if d.isoformat() != stamp:
+            raise ValueError
+        return d
+
+    def counts(row, names):
+        return all(type(row[k]) is int and 0 <= row[k] < 10**9 for k in names.split())
+
+    weekly = kind == "dtcc_compare"
+    prefix = "DTCC FX" if weekly else "20 vs prior 250 · all pairs"
+    invalid = f"{prefix} unavailable on {today} · invalid dates or counts"
+    try:
+        cut, c = day(doc["as_of"]), doc[kind]
+        if not weekly:
+            if not (counts(doc, "pairs") and counts(c, "shared nominal bh by flips flips_by")
+                    and c["by"] <= c["bh"] <= c["nominal"] <= doc["pairs"]
+                    and max(c["shared"], c["flips"]) <= doc["pairs"]
+                    and c["flips_by"] <= min(c["by"], c["flips"])
+                    and day(c["first_end"]) <= day(c["last_end"]) <= cut <= today):
+                return invalid
+            return (f"20 vs prior 250 · all {doc['pairs']} pairs ({c['shared']} sharing spread legs), "
+                    f"ends {c['first_end']} to {c['last_end']} ({label(c['first_end'], today)} oldest). "
+                    f"Below 5% · nominal {c['nominal']}, BH {c['bh']}, BY {c['by']} ({c['flips_by']}/{c['flips']} flips).")
+        stamp, due = c["report_date"], day(c["due_date"])
+        utc_day = now.astimezone(dt.timezone.utc).date() if now else today
+        if not (counts(c, "observed prior_observed checked prior_checked matched unsupported pairs")
+                and c["matched"] <= c["observed"] <= c["checked"]
+                and c["matched"] <= c["prior_observed"] <= c["prior_checked"]
+                and c["unsupported"] <= c["pairs"] and due <= cut <= today and due < min(today, utc_day)):
+            return invalid
+        routes = f"Unsupported {c['unsupported']}/{c['pairs']} pairs."
+        if stamp is None:
+            if c["prior_date"] is not None or c["checked"] or c["prior_checked"]:
+                return invalid
+            return (f"DTCC FX due {due} ({label(str(due), today)}) · report unverified, "
+                    f"weekly changes unavailable. {routes}")
+        report = day(stamp)
+        if report > due or (report - day(c["prior_date"])).days != 7:
+            return invalid
+        lag = f", report late vs {due}" if report < due else ""
+        current = f"{c['observed']}/{c['checked']}" if c['checked'] else "unverified"
+        prior = f"{c['prior_observed']}/{c['prior_checked']}" if c['prior_checked'] else "unverified"
+        return (f"DTCC FX {stamp} ({label(stamp, today)}{lag}) · {c['matched']} pair-tenors matched 1W. "
+                f"≥3 prints / verified cells {current} vs {prior} on {c['prior_date']}. {routes}")
+    except (KeyError, TypeError, ValueError):
+        return invalid
 
 
 def fmt(x, nd=2):
@@ -155,7 +206,7 @@ def countries(today, out, index):
         out.append("- none")
 
 
-def vol(today, out, index):
+def vol(today, out, index, now=None):
     try:
         v = get("vol-data/brief.json")
     except Exception as e:
@@ -163,18 +214,8 @@ def vol(today, out, index):
         index.append("vol-data/brief.json: FAILED")
         return
     index.append(f"vol-data/brief.json: as of {v.get('as_of')} ({fresh_label(v.get('as_of'), today)})")
-    c = v.get("dtcc_compare") or {}
-    if c.get("report_date"):
-        stamp = c["report_date"]
-        lag = f", report late vs {c['due_date']}" if stamp < c["due_date"] else ""
-        now = f"{c['observed']}/{c['checked']}" if c['checked'] else "unverified"
-        prior = f"{c['prior_observed']}/{c['prior_checked']}" if c['prior_checked'] else "unverified"
-        out.append(f"DTCC FX {stamp} ({fresh_label(stamp, today)}{lag}) · {c['matched']} pair-tenors matched 1W. "
-                   f"≥3 prints / verified cells {now} vs {prior} on {c['prior_date']}. "
-                   f"Unsupported {c['unsupported']}/{c['pairs']} pairs.")
-    elif c.get("due_date"):
-        out.append(f"DTCC FX due {c['due_date']} ({fresh_label(c['due_date'], today)}) · report unverified, "
-                   f"weekly changes unavailable. Unsupported {c['unsupported']}/{c['pairs']} pairs.")
+    if v.get("dtcc_compare"):
+        out.append(sample_line(v, today, "dtcc_compare", now=now))
     def observed(stamp, ratio=None):
         if ratio:
             # Older briefs put the two dates only in the reading.
@@ -204,9 +245,7 @@ def freshness(path, label, today, index, out, note):
         out.append(f"{label}: as of {d.get('as_of')}. {note}")
         a = d.get("adjustment") if path.endswith("/corr_shift.json") else None
         if a and d.get("pairs"):
-            out.append(f"20 vs prior 250 · all {d['pairs']} pairs ({a['shared']} sharing spread legs), "
-                       f"ends {a['first_end']} to {a['last_end']} ({fresh_label(a['first_end'], today)} oldest). "
-                       f"Below 5% · nominal {a['nominal']}, BH {a['bh']}, BY {a['by']} ({a['flips_by']}/{a['flips']} flips).")
+            out.append(sample_line(d, today, "adjustment"))
     except Exception as e:
         index.append(f"{path}: FAILED ({type(e).__name__})")
         out.append(f"{label}: unavailable. {note}")
@@ -310,12 +349,13 @@ def h4_digest(now=None):
     return txt, _h4_state(txt, now or dt.datetime.now(dt.timezone.utc))
 
 
-def main():
-    today = sgt_today()
+def main(cutoff=None):
+    today = (cutoff.astimezone(dt.timezone.utc) + dt.timedelta(hours=8)).date() if cutoff else sgt_today()
+    cutoff = cutoff or dt.datetime.now(dt.timezone.utc)
     index, body = [], []
     sec1, sec2, sec3, sec4 = [], [], [], []
     countries(today, sec1, index)
-    vol(today, sec2, index)
+    vol(today, sec2, index, cutoff)
     freshness("hybrid-data/brief.json", "Hybrid brief", today, index, sec3, "Read and printed under R55 and R58 once in force.")
     freshness("hybrid-data/evolving/corr_shift.json", "Correlation shifts", today, index, sec3, "Read and printed under R59 once in force.")
     freshness("technicals-data/brief.json", "Technicals", today, index, sec4,

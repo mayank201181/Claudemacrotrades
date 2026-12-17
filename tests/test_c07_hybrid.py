@@ -31,7 +31,7 @@ def family(monkeypatch):
     return json.loads(json.dumps(doc, allow_nan=False)), moves, symbols
 
 
-def test_full_family_precedes_cut_and_related_filter(family, monkeypatch):
+def test_full_family_precedes_cut_and_related_filter(family):
     doc, moves, syms = family
     assert len(doc['all']) == 50 < doc['pairs'] == 66
     assert doc['adjustment']['shared'] == 1
@@ -54,13 +54,6 @@ def test_full_family_precedes_cut_and_related_filter(family, monkeypatch):
             if tag=='unrelated': assert not r['related']
     assert len(json.dumps(doc).encode()) < ANCHOR_LIMIT
     audit_dependence.corr_shift_doc(doc,set(syms))
-    late = date.fromisoformat(doc['as_of']) + timedelta(days=8)
-    for module in (bundle,deskpack):
-        monkeypatch.setattr(module, "get", lambda path:doc)
-    output=[]
-    deskpack.freshness('hybrid-data/evolving/corr_shift.json','Check',late,[],output,'')
-    for line in (output[-1],bundle.hybrid(late)[-1]):
-        assert 'BH' in line and 'BY' in line and doc['as_of'] in line and 'STALE' in line
 
 
 def test_derived_only_guard(family):
@@ -131,3 +124,31 @@ def test_mismatched_holiday_removes_cross_gap_and_its_lag_target(family, monkeyp
     gone=evolving.scanner._iso(int(ds[-3]))
     assert all(gone not in d for d in dates)
     assert dates[-2][1] < dates[-1][0] and dates[-1][1] == row['end']
+
+
+def test_digest_keeps_one_snapshot_and_rejects_bad_samples(family, monkeypatch):
+    from types import SimpleNamespace
+    doc, _, _ = family
+    today = date.fromisoformat(doc["as_of"])
+    for module in (bundle, deskpack):
+        monkeypatch.setattr(module, "get", lambda path: doc)
+    def both(today=today):
+        lines = []
+        deskpack.freshness("hybrid-data/evolving/corr_shift.json", "Correlation shifts", today, [], lines, "")
+        return lines[-1], bundle.hybrid(today)[-1]
+    pack, direct = both(today+timedelta(days=8))
+    for line in (pack, direct):
+        assert "BH" in line and "BY" in line and doc["as_of"] in line and "STALE" in line
+    fake = SimpleNamespace(main=lambda: print(f"2 VOL\n3 HYBRID AND CORRELATIONS\n- keep me\n- {pack}\n4 TECHNICALS"))
+    monkeypatch.setattr(bundle, "_deskpack_module", lambda: fake)
+    embedded = "\n".join(bundle.deskpack())
+    assert "- keep me" in embedded and "BH " not in embedded and "4 TECHNICALS" in embedded
+    assert "unavailable" in bundle.hybrid(today)[-1]  # old embedded reader
+    monkeypatch.setattr(bundle, "_deskpack_module", lambda: deskpack)
+    sample = doc["adjustment"]
+    for changes in (dict(last_end=None), dict(first_end="undated"), dict(bh=-1),
+                    dict(first_end=str(today-timedelta(days=1)), last_end=str(today+timedelta(days=1)))):
+        doc["adjustment"] = dict(sample, **changes)
+        assert all("unavailable" in line and "BH " not in line for line in both())
+    doc.update(adjustment=sample, as_of=str(today+timedelta(days=1)))
+    assert all("unavailable" in line for line in both())

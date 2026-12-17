@@ -212,3 +212,29 @@ def test_daily_publication_audit_and_digests(tmp_path, monkeypatch):
     sample['matched']=4
     sample['sample']['deltas']=[.51,.51,.52]
     with pytest.raises(ValueError): audit.catalog(data)
+
+
+def test_optional_diagnostic_never_loses_vol_readings(monkeypatch):
+    sample = dict(due_date=str(CUT), report_date=str(CUT), prior_date=str(BEFORE),
+                  observed=1, prior_observed=1, checked=2, prior_checked=1, matched=1, unsupported=0, pairs=2)
+    brief = dict(as_of=str(CUT), iv_high=[dict(date=str(CUT), n=60, reading="keep me")])
+    for module in (bundle, deskpack):
+        monkeypatch.setattr(module, "get", lambda path: brief)
+    def both(today, now=None):
+        lines = []
+        deskpack.vol(today, lines, [], now)
+        for block in (lines, bundle.vol(today, now)):
+            assert any("keep me" in s for s in block)
+            yield next(s for s in block if s.startswith("DTCC FX"))
+    missing = {k:v for k,v in sample.items() if k != "prior_observed"}
+    for bad in (missing, ["bad"], dict(sample, prior_date=str(CUT-DAY)), dict(sample, prior_date=""),
+                dict(sample, due_date=str(BEFORE)), dict(sample, matched=2), dict(sample, observed=True)):
+        brief["dtcc_compare"] = bad
+        assert all("unavailable" in line and "matched" not in line for line in both(KNOWN))
+    brief["dtcc_compare"] = sample
+    assert all("unavailable" in line for line in both(CUT))  # UTC publication not possible yet
+    midnight = datetime.combine(KNOWN, datetime.min.time(), tzinfo=timezone.utc).astimezone(bundle.SGT)
+    assert all("unavailable" in line for line in both(KNOWN, midnight-timedelta(seconds=1)))
+    assert all("matched 1W" in line for line in both(KNOWN, midnight))
+    brief["as_of"] = str(KNOWN+DAY)
+    assert all("unavailable" in line for line in both(KNOWN))
