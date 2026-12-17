@@ -61,6 +61,22 @@ def test_weighted_strata_differ_from_bucket_change(tmp_path):
     assert cell()['move'] is None and cell()['sample'] is None
 
 
+@pytest.mark.parametrize('edge', [.4,.45,.5,.55,.6])
+def test_solved_deltas_at_the_same_band_boundary(edge):
+    from math import exp
+    from statistics import NormalDist
+    def trade(vol):
+        s = vol*sqrt(30/365)
+        z = NormalDist().inv_cdf(edge)
+        k = exp(.5*s*s-z*s)
+        premium = edge - k*NormalDist().cdf(z-s)
+        iv, delta = dtcc.tape._invert(1,k,30,premium,'CALL')
+        return [iv*100,30,0,0,delta]
+    n, change = comparable([trade(.11)]*3,[trade(.10)]*3)
+    assert n == 3 and change == pytest.approx(1,abs=1e-4)
+    assert comparable([[11,30,0,0,edge-.00001]]*3,[trade(.10)]*3) == (0,None)
+
+
 @pytest.mark.parametrize('different', [[7,31,0,1,.52],[7,30,1,1,.52],[7,30,0,0,.52],
                                        [7,30,0,1,-.52],[7,30,0,1,.55]])
 def test_strike_maturity_and_convention_are_binding(different):

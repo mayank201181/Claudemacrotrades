@@ -37,7 +37,10 @@ def comparable(now, prior):
             if len(trade) != 5 or not .35 <= abs(trade[4]) <= .65:
                 return None, None
             iv, days, ndo, forward, delta = trade
-            key = days, ndo, forward, delta > 0, min(12, int(abs(delta)*20))
+            # Keep the original ATM cut. Stabilise only the five-point
+            # strata against inversion noise at e.g. exactly 50 delta.
+            band = min(12, int(round(abs(delta), 6)*20))
+            key = days, ndo, forward, delta > 0, band
             groups[key][i].append(iv)
     changes = []
     for a, b in groups.values():
