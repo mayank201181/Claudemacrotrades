@@ -62,7 +62,7 @@ The weekly strip uses **Asset → 120 sessions → Vol-scaled → +60**. It keep
 
 The baseline repeats the search on the previous 156 weekly cutoffs using each market's latest available close within that week. The display uses at least 52 prior comparisons. Missing weeks remain empty. The histories use today's rebased chart data, with small rounding differences possible near ties. Each search limits the comparison sample to what had finished before the start of that reference path. The 1w and 4w changes use the earlier changes at the same horizon. The comparisons describe historical resemblance only.
 
-The optional job reads the verified edition and adds `attention.json` to a separate copy. Its SHA-256 is `index.attention`. A failure leaves the original edition available. To replay an edition built below and recheck the displayed rows against the original chart engine, run
+The optional job reads the verified edition and adds `attention.json` to a separate copy. Its SHA-256 is `index.attention`. The publication check reranks all eligible assets to verify the count and the exact top ten. A failure leaves the original edition available. To replay an edition built below and recheck the displayed rows against the original chart engine, run
 
 ```sh
 python -m analogs.attention --edition "$work/edition" --out "$work/with-attention"

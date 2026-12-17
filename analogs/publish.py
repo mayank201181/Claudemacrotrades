@@ -335,7 +335,7 @@ def verify(folder, previous=None):
         require("attention.json" in files, "Missing attention file")
         raw = files["attention.json"].read_bytes()
         require(sha256(raw).hexdigest() == idx["attention"], "Mixed attention build")
-        attention.check(idx, json.loads(raw), get)
+        attention.check(folder, idx, raw)
     require(allowed == files.keys(), "Unexpected output files")
     if previous is not None:
         require(stamp > pd.Timestamp(previous["cutoff"]), "Would replace a newer edition")

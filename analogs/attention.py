@@ -170,26 +170,22 @@ def build(folder, index):
     rows = []
     for item in index["universe"]:
         if item.get("packed"):
-            book = json.loads((folder / "assets" / (item["symbol"] + ".json")).read_bytes())["data"]
+            raw = (folder / "assets" / (item["symbol"] + ".json")).read_bytes()
+            publish.require(sha256(raw).hexdigest() == item["rev"], "Mixed build")
+            book = json.loads(raw)["data"]
             rows.extend(asset_rows(index, item, book))
     return report(rows, index["as_of"], built_at=index["cutoff"])
 
 
-def check(index, doc, get):
-    """Only the bounded public summary can pass, even if a file was re-hashed."""
-    assets = {r["symbol"]: r for r in index["universe"] if r.get("packed")}
-    count = doc["count"]
-    publish.require(type(count) is int and 0 <= count <= len(assets)
-                    and len(doc["rows"]) == min(count, 10), "Invalid attention count")
-    replay = []
-    for row in doc["rows"]:
-        symbol = row["id"]
-        publish.require(symbol in assets, "Unknown attention symbol")
-        meta = assets[symbol]
-        replay.extend(asset_rows(index, meta, get("assets/" + symbol, meta["rev"])))
-    expected = report(replay, index["as_of"], built_at=index["cutoff"])
-    expected["count"] = count  # Only re-run the displayed assets here.
-    publish.require(publish.encode(doc) == publish.encode(expected), "Inconsistent attention rows")
+def check(folder, index, raw):
+    """Re-rank every eligible asset to catch omissions, a wrong count or extra fields."""
+    def unique(pairs):
+        obj = dict(pairs)
+        publish.require(len(obj) == len(pairs), "Duplicate attention field")
+        return obj
+
+    doc = json.loads(raw, object_pairs_hook=unique)
+    publish.require(publish.encode(doc) == publish.encode(build(folder, index)), "Inconsistent attention rows")
 
 
 def attach(edition, out):

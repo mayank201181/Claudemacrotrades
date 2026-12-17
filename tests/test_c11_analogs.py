@@ -134,16 +134,29 @@ def test_optional_edition_is_bound_to_the_index_and_rejects_extra_data(tmp_path)
     assert len(doc["rows"]) == min(10, doc["count"]) > 0
     assert len({r["id"] for r in doc["rows"]}) == len(doc["rows"])
     assert doc["built_at"] == index["cutoff"] and doc["as_of"] == index["as_of"]
+
+    def reject(raw, why="Inconsistent attention"):
+        sidecar.write_bytes(raw)
+        index["attention"] = sha256(raw).hexdigest()
+        del index["build_id"]
+        index["build_id"] = sha256(publish.encode(index)).hexdigest()[:24]
+        index_path.write_bytes(publish.encode(index))
+        with pytest.raises(ValueError, match=why):
+            publish.verify(out)
+
+    # Correctly hashed rows from an incomplete universe must also fail.
+    top = doc["rows"][0]["id"]
+    subset = [r for r in index["universe"] if r["symbol"] != top]
+    lower = scanner.build(source, dict(index, universe=subset))
+    assert lower["count"] == doc["count"] - 1 and len(lower["rows"]) == 10
+    reject(publish.encode(dict(doc, count=lower["count"])))
+    reject(publish.encode(dict(doc, rows=lower["rows"])))
+    reject(b'{"rows":[1,2,3],' + publish.encode(doc)[1:], "Duplicate attention field")
     doc["rows"][0]["x"]["raw"] = [1, 2, 3]
     sidecar.write_bytes(publish.encode(doc))
     with pytest.raises(ValueError, match="Mixed attention"):
         publish.verify(out)
-    index["attention"] = sha256(sidecar.read_bytes()).hexdigest()
-    del index["build_id"]
-    index["build_id"] = sha256(publish.encode(index)).hexdigest()[:24]
-    index_path.write_bytes(publish.encode(index))
-    with pytest.raises(ValueError, match="Inconsistent attention"):
-        publish.verify(out)
+    reject(publish.encode(doc))
     assert publish.verify(source)
 
 
