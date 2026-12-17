@@ -26,7 +26,7 @@ w.supabase = { createClient: () => ({ auth: { onAuthStateChange() {} }, rpc: asy
   return { data: sent };
 } }) };
 w.eval(read('site/app.js').replace(/\n  boot\(\);\s*\n\}\)\(\);\s*$/,
-  '\n  window.api = { state, editions, receipts, editionStatus, questionPairs, marketGroups, voicePairs, openCoverage };\n})();'));
+  '\n  window.api = { state, editions, receipts, editionStatus, questionPairs, marketGroups, voicePairs, openCoverage, ruleTest, ruleWindow, landingSample };\n})();'));
 const app = w.api;
 
 async function main() {
@@ -97,5 +97,19 @@ async function main() {
     assert.deepEqual([x.matched, x.clusters, x.hits, x.trend], [count, count, hits('dir', h), hits('passive', h)]);
   }
   console.log('G10-16 PASS · prior 20 vs 10 and 42 observations through', flows.as_of, '· n', count, '· grouped series', groups.length);
+
+  // Read public rule JSON as text, never execute its enclosing script.
+  const json = read('supabase/rules/R83_completeness_first.sql').match(/\$j\$\s*(\{.*?\})\s*\$j\$/s)[1];
+  const [, start, clock] = status.match(/In force (\d+ Dec) (\d\d:\d\d) SGT on the owner[^\n]*R83 COMPLETENESS FIRST/);
+  const r = { ...JSON.parse(json), rid: 'R83', status: 'in_force', decided_at: date(start) + 'T' + clock + '+08:00' };
+  const check = app.ruleTest(r), window = app.ruleWindow(r, check, at);
+  assert.equal(check.timing, true);
+  assert.equal(window.after[0], d);
+  app.state.index = { digests: [sent] };
+  const result = await app.landingSample(r.scope, window.after, () => true, check);
+  assert.equal(result.n, 1);
+  assert.equal(result.incomplete, true);
+  assert.match(result.text, /0\/1 late/);
+  console.log('G10-17 PASS · public R83 activated', window.day, '·', result.text, '· too early');
 }
 main().finally(() => w.close());

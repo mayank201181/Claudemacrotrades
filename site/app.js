@@ -2037,18 +2037,320 @@
       <td class="num ${cls(x.z_now)}">${x.z_now == null ? (x.short_hist ? '<span class="muted small" title="short price history">n/a</span>' : '—') : `${zf(x.z_now)} <span class="muted">(${x.elapsed} sess${x.stale ? ', stale feed' : ''})</span>`}</td></tr>`).join('')}</tbody></table>`;
   }
 
+  // The weekly-review RPC carries prose, not a general outcome table. Recognize
+  // only declared tests with a source in dash_trades or dash_digest. Never
+  // substitute a generic book return for e.g. an accuracy or availability test.
+  const scopes = r => r.scope === 'both' ? ['fable', 'opus'] : ['fable', 'opus'].filter(k => k === r.scope);
+  const decided = r => observed(r.decided_at) ? d10(sgtTime(r.decided_at)) : null;
+  function ruleTest(r) {
+    const text = String(r.revert_if || '').replace(/\s+/g, ' ').trim();
+    if (r.status !== 'in_force' || !scopes(r).length || !decided(r)) return null;
+    switch (r.rid) {
+      case 'R09':
+        if (r.scope === 'both' && /once 20 WITH cards have closed across both books, their realised R averages 0\.5R or more above their adjusted-gate EV/.test(text))
+          return { name: 'WITH · mean booked R less adjusted EV ≥ +0.50R · both books pooled · pre EV reconstructed at R09 payoffs', need: 20, pooled: true };
+        break;
+      case 'R18':
+        if (/the scorer skips more than a third of the twins written/.test(text))
+          return { name: 'Current skipped fraction of written twins, by opening cohort · > ⅓ · historical skip times unavailable', need: 1 };
+        break;
+      case 'R30': case 'R31':
+        if (/^Revert if 5 thematic cards opened under this rule stop out in a row,/.test(text))
+          return { name: 'Longest streak of thematic stop exits in close order ≥ 5', need: 5 };
+        break;
+      case 'R60':
+        if (/^Revert if, after 15 limit fills or at 31 Jan 2027, limit-filled cards show realised R at or below -0\.3R per card\.$/.test(text))
+          return { name: 'Logged limit fills · mean booked R ≤ −0.30R', need: 15, alternative: '2027-01-31' };
+        break;
+      case 'R65':
+        if (/^After 20 closed cards under R65, the far-target cards' realised R per card is below the near-target cards' and below zero\.$/.test(text))
+          return { name: 'Tested target pairs · far mean R below near and zero · >1 ATR separation per R65 paired disclosure, ATR unavailable for independent checks', need: 20 };
+        break;
+      case 'R85':
+        if (/^Revert or trim if, after 20 closed cards under this rule or at the 31 Jan 2027 review, cards with judged p >= 55% hit below 45%, or the book's cum R under this rule is below -5R\.$/.test(text))
+          return { name: 'Stated p ≥ 55% · target rate < 45% · or all daily closes < −5.00R total', need: 20, alternative: '2027-01-31' };
+        break;
+      case 'R90':
+        if (/^Revert or trim if, over six weeks, laggard-tagged cards close below -3R in total,/.test(text))
+          return { name: 'Retained ISO-dated laggard tags · total booked R < −3.00R', days: 42 };
+        break;
+      case 'R83': case 'R84':
+        if (/^Only on the owner's word\. If the edition lands after 09:00 SGT on two days in a week,/.test(text))
+          return { name: 'Latest week · send after 09:00 SGT on ≥ 2 days · start-time check only, owner decides', days: 7, timing: true, rolling: true, deadline: '09:00', max: 2 };
+        break;
+      case 'R37': case 'R39': {
+        const heading = r.rid === 'R37' ? 'DOLLAR DRIVERS' : 'ASIA RATES';
+        if (/^Revert if the block is missing or misread on three days in two weeks,/.test(text))
+          return { name: `Parsed ${heading} heading absent on ≥ 3 days · misreads and original content unknown`,
+            days: 14, timing: true, heading, max: 3 };
+        break;
+      }
+      case 'R86':
+        if (/or if the runs cannot finish all inputs inside R83's 09:00 SGT limit\.$/.test(text))
+          return { name: 'Latest week · sends after 09:00 SGT · input completion unknown', days: 7, timing: true,
+            rolling: true, deadline: '09:00', max: 1 };
+        break;
+      case 'R89':
+        if (r.scope === 'fable' && /^Revert if, over four weeks, .*send time moves later by more than 5 minutes on average\.$/.test(text))
+          return { name: 'Mean same-day send > 5 min later · matched calendar offsets · content quality unknown',
+            days: 28, timing: true, mean: true };
+        break;
+      case 'R91': case 'R93': case 'R94': {
+        const weeks = r.rid === 'R91' ? 'two' : 'three';
+        if (text.includes(weeks + ' weeks') && /editions land later than the R83\/R84 (?:send )?target because of/.test(text))
+          return { name: 'Sends after 08:30 SGT target · timing only, cause unknown', timing: true, deadline: '08:30',
+            days: weeks === 'two' ? 14 : 21, max: 1 };
+      }
+    }
+    // Earlier schedule rules also contain causal clauses. Compare the direct
+    // observable only. A timestamp cannot attribute a delay to a particular step.
+    const late = text.match(/(?:land(?:s)? after |the |its )((?:08:15|07:45)) SGT(?: landing)? on (?:2|two)(?: or more)? days/);
+    if (late && /^R(?:19|21|22|24|25|27|48|49|75|82)$/.test(r.rid)) {
+      return { name: `First week · sends after ${late[1]} SGT vs 2 days · cause unknown, timing only`,
+        days: 7, timing: true, deadline: late[1], max: 2, fableOnly: /Fable edition/.test(text) };
+    }
+    if (/^R(?:50|55)$/.test(r.rid) && /edition lands after 08:15 SGT because of it/.test(text)) {
+      return { name: 'First week · any send after 08:15 SGT · cause unknown, timing only',
+        days: 7, timing: true, deadline: '08:15', max: 1, fableOnly: /Fable edition/.test(text) };
+    }
+    return null;
+  }
+
+  // SGT calendar windows with equal exposure, excluding the activation day
+  // (opening dates have no time) and the incomplete current day.
+  function ruleWindow(r, check, today) {
+    const day = decided(r);
+    if (!day || r.status !== 'in_force') return null;
+    const last = markDay(r.review_due) && r.review_due < today ? r.review_due : shiftDay(today, -1);
+    const days = Math.min(check?.days || Infinity, (Date.parse(last) - Date.parse(day)) / 86400000);
+    const end = check?.rolling ? last : shiftDay(day, days);
+    return days > 0 ? { day, days, before: [shiftDay(day, -days), shiftDay(day, -1)], after: [shiftDay(end, 1 - days), end] } : null;
+  }
+  const booked = cards => cards.reduce((a, t) => a + Number(t.result_r), 0);
+  const probability = t => markedR(t.p) && t.p >= 0 && t.p <= 100;
+  function targetGroup(t, ledger) {
+    if (!markedR(t.target) || !markedR(t.ref) || ![-1, 1].includes(t.direction)) return null;
+    const pair = ledger.filter(x => x.d === t.opened && x.covered_by === t.pid && x.verdict === 'carded');
+    if (pair.length !== 1) return null;
+    const fields = pair[0].reason?.match(/\bnear\s+([+-]?[\d.]+)\s+rr\b.*?\bjudged\s+([+-]?[\d.]+)\s+rr\b/i);
+    if (!fields || !markedR(fields[1]) || !markedR(fields[2])
+        || t.direction * (fields[1] - t.ref) <= 0 || t.direction * (fields[2] - fields[1]) <= 0) return null;
+    return +t.target === +fields[1] ? 'near' : +t.target === +fields[2] ? 'far' : null;
+  }
+  function ruleSample(r, books, [start, end], before) {
+    // As in scripts/weekly_review/cuts.sql, use booked unit R, outside the sleeve and premium book.
+    const linear = books.flatMap(b => b.trades).filter(t => !isDurable(t) && !isConvex(t));
+    if (r.rid === 'R18') {
+      const written = linear.filter(t => t.meta && Object.hasOwn(t.meta, 'twin'));
+      const cohort = written.filter(t => markDay(t.opened) && t.opened >= start && t.opened <= end);
+      const skipped = cohort.filter(t => /^skipped\b/.test(t.meta.twin_state)).length, n = cohort.length;
+      const unknown = cohort.filter(t => !/^(?:skipped\b|open$|touch$|expiry$|view$)/.test(t.meta.twin_state)).length;
+      const missing = written.filter(t => !markDay(t.opened)).length;
+      return { n, incomplete: !!(unknown || missing), text: `${start} – ${end} · ${skipped}/${n} skipped · gap ${n && !unknown ? points(skipped - n / 3, n) : '—'} · ${unknown} unscored · ${missing} undated` };
+    }
+    const all = linear.filter(t => isClosed(t) && t.status !== 'closed-reader');
+    const cards = all.filter(t => markDay(t.opened) && t.opened >= start && t.opened <= end &&
+      markDay(d10(t.closed)) && d10(t.closed) >= t.opened && d10(t.closed) <= end && markedR(t.result_r));
+    const invalid = all.filter(t => !markDay(t.opened) || (t.opened >= start && t.opened <= end &&
+      (!markDay(d10(t.closed)) || d10(t.closed) < t.opened || (d10(t.closed) <= end && !markedR(t.result_r))))).length;
+    const none = 'no comparable closes';
+    let n = cards.length, value = none, incomplete = invalid > 0;
+    if (r.rid === 'R85') {
+      const rated = cards.filter(probability);
+      // R71: retain booked R on indeterminate bars but exclude them from calibration.
+      const ambiguous = rated.filter(t => /indeterminate/i.test([t.status, t.exit_reason, t.review, t.title,
+        t.meta?.exit, t.meta?.exit_note, t.meta?.outcome, t.meta?.result].join(' ')));
+      const high = rated.filter(t => t.p >= 55 && !ambiguous.includes(t));
+      const hits = high.filter(t => t.status === 'closed-target').length;
+      incomplete ||= rated.length !== n || !high.length;
+      if (n) value = (high.length ? `${hits}/${high.length} targets (${pct(hits, high.length)}) · gap ${points(hits - .45 * high.length, high.length)}` : 'no eligible p')
+        + ` · ${n - rated.length} p unknown · total ${fmtR(booked(cards))} · gap ${fmtR(booked(cards) + 5)}`
+        + ` · ${ambiguous.length} indeterminate omitted from calibration only`;
+    } else if (r.rid === 'R09' || r.rid === 'R60') {
+      // Before R09, the stored EV does not use R09 payoffs. Rebuild them only for known WITH calls.
+      const withCrowd = cards.filter(t => /^with\b/i.test(t.meta?.crowd || ''));
+      const limit = cards.filter(t => (t.log || []).some(l => {
+        const tag = /^(?:(P\d+)\s+)?filled \(limit\) at\b/i.exec(l.text);
+        return tag && (!tag[1] || tag[1] === t.pid) && markDay(l.d) && l.d >= t.opened && l.d <= d10(t.closed);
+      }));
+      const crowd = r.rid === 'R09';
+      const selected = crowd ? withCrowd.filter(t => before ? probability(t) && markedR(t.rr) && t.rr > 0 : markedR(t.ev)) : limit;
+      const adj = t => before ? .75 * t.rr * t.p / 100 - 1.5 * (1 - t.p / 100) : Number(t.ev);
+      const mean = avg(selected, t => Number(t.result_r) - (crowd ? adj(t) : 0));
+      n = selected.length;
+      incomplete ||= crowd && n < withCrowd.length;
+      if (n) value = `${fmtR(mean)} per card · gap ${fmtR(mean - (crowd ? .5 : -.3))}`;
+    } else if (r.rid === 'R30' || r.rid === 'R31') {
+      const rows = cards.filter(t => t.tclass === 'thematic');
+      n = rows.length;
+      let best = 0, run = 0, ambiguous = false;
+      for (const d of [...new Set(rows.map(t => d10(t.closed)))].sort()) {
+        const group = rows.filter(t => d10(t.closed) === d);
+        const stops = group.filter(t => t.status === 'closed-stop').length;
+        if (stops && stops < group.length) ambiguous = true;
+        run = stops === group.length ? run + stops : 0;
+        best = Math.max(run, best);
+      }
+      incomplete ||= ambiguous;
+      if (n) value = ambiguous || invalid ? 'order incomplete or same-day ties' : `${best} stops · gap ${best - 5} to 5`;
+    } else if (r.rid === 'R65') {
+      const classified = cards.map(t => ({ t, kind: targetGroup(t, books[0].tested || []) }));
+      const group = k => classified.filter(x => x.kind === k).map(x => x.t);
+      const near = group('near'), far = group('far');
+      const av = group => avg(group, t => Number(t.result_r));
+      incomplete ||= !near.length || !far.length || near.length + far.length !== n;
+      if (n) value = `Far ${fmtR(av(far))} (n=${far.length}) · near ${fmtR(av(near))} (n=${near.length})`
+        + ` · gap ${fmtR(far.length && near.length ? av(far) - av(near) : null)} · ${n - near.length - far.length} unclassified`;
+    } else if (r.rid === 'R90') {
+      const tagged = cards.filter(t => [t.title, t.thesis, t.structure].some(s => {
+        const on = /\[laggard (\d{4}-\d\d-\d\d)\]/i.exec(s)?.[1];
+        return markDay(on) && on <= t.opened;
+      }));
+      n = tagged.length;
+      if (n) value = `${fmtR(booked(tagged))} · gap ${fmtR(booked(tagged) + 3)} · retained tags only`;
+    }
+    return { n, incomplete, text: `${start} – ${end} · n=${n} · ${value}${invalid ? ` · ${invalid} records with unusable dates or outcomes` : ''}` };
+  }
+
+  // Landing checks need a detail read per date. The index's build clock does
+  // not prove a send. Keep missing and operational failures separate (weekly_review.md).
+  async function landingSample(model, [start, end], active, check) {
+    const index = new Set(datesFor(model));
+    const sends = new Map();
+    let late = 0, n = 0, lost = 0, unknown = 0;
+    for (let d = start; d <= end; d = shiftDay(d, 1)) {
+      if (!active()) throw new Error();
+      // The 08:15 clock began on this date (docs/weekly_review.md).
+      if (!index.has(d) || (check.deadline === '08:15' && d < '2026-11-06')) { unknown++; continue; }
+      const row = await rpc('dash_digest', { p_model: model, p_d: d });
+      if (row?.model !== model || row.d !== d || !observed(row.sent_at) || d10(sgtTime(row.sent_at)) !== d) { unknown++; continue; }
+      if (check.heading) {
+        const sections = row.sections;
+        if (!Array.isArray(sections) || !sections.length || sections.some(s => typeof s?.title !== 'string' || !s.title.trim())) {
+          unknown++; continue;
+        }
+        const wanted = new RegExp('(?:^|[^A-Z])' + check.heading + '(?:$|[^A-Z])', 'i');
+        if (!sections.some(s => wanted.test(s.title.replace(/\s+/g, ' ')))) late++;
+        n++; continue;
+      }
+      if (check.mean) {
+        const offset = (Date.parse(d) - Date.parse(start)) / 86400000;
+        sends.set(offset, (Date.parse(row.sent_at) - Date.parse(d + 'T00:00:00+08:00')) / 60000);
+        n++; continue;
+      }
+      const delay = Date.parse(row.sent_at) - Date.parse(d + 'T' + check.deadline + ':00+08:00');
+      if (delay >= 3600000) lost++;
+      else { n++; if (delay > 0) late++; }
+    }
+    if (check.mean) return { n, sends, incomplete: !!unknown, text: `${start} – ${end} · ${n} sends · ${unknown} missing or unknown` };
+    if (check.heading) return { n, incomplete: !!unknown, text: `${start} – ${end} · ${late}/${n} missing headings · gap ${n ? late - check.max : '—'} to ${check.max} · ${unknown} unknown` };
+    return { n, incomplete: !!(lost || unknown), text: `${start} – ${end} · ${late}/${n} late · gap ${n ? late - check.max : '—'} to ${check.max}`
+      + ` · ${lost} ≥ 1h late · ${unknown} missing or unknown` };
+  }
+
+  // A comparison is explicitly requested on the gated page. No history of
+  // private cards or email content is persisted or passed into the markup.
+  function bindRuleChecks(entries) {
+    const my = seq;
+    document.querySelectorAll('#scoresBody [data-check-rule]').forEach(button => {
+      const { r, check, window } = entries[button.dataset.checkRule];
+      const out = button.nextElementSibling;
+      const active = () => seq === my && state.tab === 'review' && button.isConnected;
+      button.onclick = async () => {
+        if (button.disabled || !active()) return;
+        button.disabled = true;
+        out.textContent = 'Checking…';
+        try {
+          const models = check.fableOnly ? ['fable'] : scopes(r);
+          const results = await Promise.all((check.pooled ? [models] : models.map(m => [m])).map(async group => {
+            let a, b, sync = '';
+            if (check.timing) {
+              if (indexFailed) throw new Error();
+              [a, b] = await Promise.all([window.before, window.after].map(span => landingSample(group[0], span, active, check)));
+              if (check.mean) {
+                const offsets = [...a.sends.keys()].filter(i => b.sends.has(i));
+                sync = ` · ${offsets.length}/${window.days} paired`;
+                if (offsets.length) {
+                  const mean = x => avg(offsets, i => x.sends.get(i));
+                  const delta = mean(b) - mean(a);
+                  for (const x of [a, b]) x.text += ` · paired mean ${clockOf(Math.min(1439, Math.round(mean(x))))} SGT`;
+                  sync += ` · Δ ${delta.toFixed(2)} min · gap to +5 min ${(delta - 5).toFixed(2)} min`;
+                } else sync += ' · mean change unavailable';
+              }
+            } else {
+              const books = await Promise.all(group.map(async model => {
+                const data = await rpc('dash_trades', { p_model: model });
+                if (!Array.isArray(data?.trades) || data.trades.some(t => t.model !== model)
+                    || new Set(data.trades.map(t => t.pid)).size !== data.trades.length) throw new Error();
+                return data;
+              }));
+              const stamps = books.map(d => d.book?.ingested_at);
+              if (stamps.some(s => s && !observed(s))) throw new Error();
+              const stale = stamps.some(s => !s || d10(sgtTime(s)) < window.after[1]) ||
+                books.some(b => !markDay(d10(b.book?.updated)) || d10(b.book.updated) < window.after[1] || d10(b.book.updated) > sgtToday());
+              sync = ' · synced ' + stamps.map(s => s ? sgtTime(s) : 'unknown').join(' / ') + (stale ? ' · freshness unverified' : '');
+              a = ruleSample(r, books, window.before, true);
+              b = ruleSample(r, books, window.after, false);
+              b.incomplete ||= stale;
+            }
+            const dateReview = check.alternative && window.after[1] >= check.alternative;
+            const short = check.need ? !dateReview && b.n < check.need : window.days < check.days;
+            if (dateReview) sync += ' · review cutoff reached';
+            const status = short ? 'Too early' : !a.n || !b.n || a.incomplete || b.incomplete ? 'Incomplete comparison' : 'Sample available';
+            return `<b>${esc(group.join(' + '))} · ${status}</b>${sync}<div>Before ${a.text}</div><div>After ${b.text}</div>`;
+          }));
+          if (active()) out.innerHTML = results.join('<br>') + '<div>Descriptive only · no automatic rule judgment.</div>';
+        } catch {
+          if (active()) out.textContent = 'Before and after unavailable · retry the check.';
+        } finally { button.disabled = false; }
+      };
+    });
+  }
+
+  function rulePanel({ r, check, window }, i, rules, today) {
+    if (r.status !== 'in_force') return r.status === 'proposed' ? '<div class="small">Proposed · unscored</div>' : '';
+    const activated = decided(r), due = markDay(r.review_due) ? r.review_due : null;
+    const dates = `Activated ${activated ? sgtTime(r.decided_at) : 'unknown'} · review ${due || 'unknown'}`
+      + (due && due <= today ? (due === today ? ' · due today' : ' · review date passed') : '');
+    const others = rules.filter(x => x !== r && ['in_force', 'reverted', 'superseded'].includes(x.status)
+      && scopes(x).some(k => scopes(r).includes(k)));
+    const concurrent = window ? others.filter(x => decided(x) && ((decided(x) >= window.before[0] && decided(x) <= window.day)
+      || (decided(x) >= window.after[0] && decided(x) <= window.after[1]))) : [];
+    const changes = concurrent.map(x => `${esc(x.rid)} · ${esc(x.status)} · ${decided(x)}`).join('<br>');
+    const compare = !activated ? 'Activation unknown' : !window ? 'No complete observation window'
+      : !check ? 'No structured observations for the declared condition' : '';
+    return `<details class="rule-evidence small">
+      <summary>${dates} · ${compare ? 'unscored' : 'compare samples'}</summary>
+      <div>Declared outcome and threshold · ${esc(r.revert_if || 'unknown')}</div>
+      ${window ? `<div>Before ${window.before.join(' – ')} · after ${window.after.join(' – ')}</div>
+        <details><summary>${concurrent.length} overlapping changes · ${others.filter(x => !decided(x)).length} undated</summary>
+        Same-scope decisions inside either window or on activation day. Only the latest decision survives.<br>${changes}</details>` : ''}
+      ${compare ? `<div>Before and after unavailable · ${compare} · no judgment</div>`
+        : `<div>${esc(check.name)} · ${check.need ? check.need + ' observations' : check.days + ' complete days'}${check.alternative ? ' or ' + check.alternative : ''}</div>
+          <button class="ghost small" data-check-rule="${i}">${check.heading ? 'Check headings' : check.timing ? 'Check sends' : 'Check book records'}</button>
+          <div aria-live="polite"></div>`}
+    </details>`;
+  }
+
   // Review: what the weekly review learned, and the rule changes it proposed. A proposal goes in
   // force at its apply time unless it is opposed by email reply ("oppose Rnn").
   function renderReview(d) {
     const rules = d.rules || [], lessons = d.lessons || [], cands = d.alias_candidates || [];
+    const today = sgtToday();
+    const entries = rules.map(r => {
+      const check = ruleTest(r);
+      return { r, check, window: ruleWindow(r, check, today) };
+    });
     const rpill = (s) => `<span class="pill ${s === 'in_force' ? 'open' : s === 'proposed' ? 'missed' : 'closed'}">${esc(s.replace('_', ' '))}</span>`;
     const para = (t) => esc(t || '').split(/\n{2,}/).map((p) => `<p>${p.replace(/\n/g, '<br>')}</p>`).join('');
     $('#scoresBody').innerHTML = `
       <h2 class="sec">Rule changes</h2>
       <p class="note">Proposed by the weekly review (Saturday) and put in force on Sunday 20:00 SGT unless you reply "oppose Rnn" to the review email. Both pipelines read the rules in force at the start of every run.</p>
-      ${rules.map((r) => `<div class="card" style="margin-bottom:10px">
+      <p class="note">Before and after · read ${sgtTime(scoreCache.review?.at || Date.now())}. Equal complete days on either side of activation, through yesterday or the declared window or review date. Compare daily linear cards opened and closed inside each window, in booked unit R. Gaps are observed less threshold. Other changes can overlap. Missing evidence stays unscored.</p>
+      ${rules.map((r, i) => `<div class="card" style="margin-bottom:10px">
           <div class="row"><b class="mono">${esc(r.rid)}</b> ${rpill(r.status)} <b>${esc(r.title)}</b>
             <span class="muted small">${r.status === 'proposed' ? `applies ${esc(sgt(r.apply_after))}` : r.decided_at ? `${esc(r.status.replace('_', ' '))} ${esc(sgt(r.decided_at))}` : ''} · scope ${esc(r.scope)}</span></div>
+          ${rulePanel(entries[i], i, rules, today)}
           <div class="rich">${para(r.body)}</div>
           <details><summary>Why, evidence and revert condition</summary><div class="kv">
             <div>Why</div><div>${esc(r.rationale || '—')}</div><div>Evidence</div><div>${esc(r.evidence || '—')}</div>
@@ -2061,6 +2363,7 @@
         <td>${esc(a.name_b)}<div class="muted small">${esc(a.affiliation_b || '—')} · #${esc(a.speaker_b)}</div></td></tr>`).join('')}</tbody></table></div>` : ''}
       <h2 class="sec" style="margin-top:18px">Weekly lessons</h2>
       ${lessons.map((l) => `<div class="card" style="margin-bottom:10px"><div class="row"><b>Week of ${esc(l.wk)}</b> <span class="muted">${esc(l.title || '')}</span></div><div class="rich">${para(l.body)}</div></div>`).join('') || '<div class="card empty">The first weekly review runs on Saturday.</div>'}`;
+    bindRuleChecks(entries);
   }
 
   function bindScoreRows(d) {

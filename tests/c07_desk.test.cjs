@@ -1,7 +1,7 @@
 // C07 gated screens, offline. All clocks, service replies and identifiers are local.
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { readFileSync } = require('node:fs');
+const { readFileSync, readdirSync } = require('node:fs');
 const { JSDOM } = require('jsdom');
 const read = path => readFileSync(require.resolve('../' + path), 'utf8');
 const seed = '20261217';
@@ -26,7 +26,7 @@ function desk(t, tab, share = '') {
   w.supabase = { createClient: () => ({ auth: { onAuthStateChange() {} }, rpc }) };
   w.eval(read('site/ytd.js'));
   w.eval(read('site/app.js').replace(/\n  boot\(\);\s*\n\}\)\(\);\s*$/,
-    '\n  window.api = {state, render, refreshIndex, syncChrome, questionPairs, voicePairs};\n})();'));
+    '\n  window.api = {state, render, refreshIndex, syncChrome, questionPairs, voicePairs, ruleSample, ruleTest, ruleWindow};\n})();'));
   Object.assign(w.api.state, { tab, index: src.dash_index() });
   w.api.syncChrome();
   return { ...w.api, $, src, advance: m => { now += m * 60000; } };
@@ -334,4 +334,154 @@ test('G10-13 digest deadline and stripped share without clocks, plus bounded his
   await flush();
   assert.equal(count, 3);
   assert.doesNotMatch(owner.$('#digestMeta').textContent, /Fable/);
+});
+
+// Read public JSON declarations as text. Never execute the enclosing migration or rule script.
+function rule(rid, extra = {}) {
+  const file = readdirSync(__dirname + '/../supabase/rules').find(name => name.startsWith(rid + '_') && !name.includes('_amend'));
+  const json = read('supabase/rules/' + file).match(/\$\w+\$\s*(\{.*?\})\s*\$\w+\$/s)[1];
+  const { scope, revert_if } = JSON.parse(json);
+  return { rid, scope, revert_if, decided_at: instant(-6, 10), review_due: day(9), status: 'in_force', ...extra };
+}
+const closed = (pid, date, result_r, extra = {}) => ({ pid, opened: day(date), closed: day(date + 1),
+  tclass: 'tactical', status: 'closed-view', p: 60, result_r, ...extra });
+test('G10-17 effective declarations only, SGT activation and overlap, independent daily target and cum R cuts', async t => {
+  const { src, render, $, ruleTest } = desk(t, 'review');
+  const r = rule('R85');
+  assert.equal(ruleTest({ ...r, revert_if: r.revert_if.replace('20 closed', '10 closed') }), null);
+  const proposed = rule('R85', { status: 'proposed', apply_after: instant(1), decided_at: null });
+  const revised = { ...r, rid: 'changed', revert_if: 'owner only' };
+  const future = { ...r, rid: 'unknown', decided_at: instant(1) };
+  src.dash_review = () => ({ rules: [r, proposed, revised, future] });
+  const entered = [
+    closed('a', -10, 2, { status: 'closed-target' }), closed('b', -5, -1),
+    closed('c', -5, 1, { status: 'closed-view' }), closed('d', -4, -1, { p: 50 }),
+    closed('e', -6, 8), closed('f', -7, 8), closed('g', -1, 8),
+    closed('h', -3, 8, { tclass: 'convexity' }), closed('i', -2, 8, { tclass: 'macro' }),
+  ];
+  let reads = 0;
+  src.dash_trades = ({ p_model }) => {
+    reads++;
+    return { book: { ingested_at: instant(0) }, trades: entered.map(x => ({ ...x, model: p_model })) };
+  };
+  await render();
+  assert.equal(reads, 0);
+  assert.match($('#scoresBody').textContent, /Proposed · unscored/);
+  const panels = [...$('#scoresBody').querySelectorAll('.rule-evidence')];
+  assert.equal(panels.length, 3);
+  assert.ok(panels[0].textContent.includes('Activated ' + day(-6) + ' 00:10 SGT'));
+  assert.match(panels[0].textContent, /1 overlapping changes · 1 undated/);
+  assert.match(panels[1].textContent, /No structured observations/);
+  assert.match(panels[2].textContent, /Activation unknown/);
+  const button = $('[data-check-rule]');
+  await button.onclick();
+  assert.equal(reads, 2);
+  const out = button.nextElementSibling.textContent;
+  assert.match(out, /fable · Too early/);
+  assert.match(out, /opus · Too early/);
+  assert.match(out, /n=1 · 1\/1 targets \(100%\) · gap \+55\.0 pp · 0 p unknown · total \+2\.00R/);
+  assert.match(out, /n=3 · 0\/2 targets \(0%\) · gap -45.0 pp · 0 p unknown · total -1.00R · gap \+4.00R/);
+  assert.ok(out.includes('After ' + day(-5) + ' – ' + day(-1)));
+});
+test('G10-17 rule-specific denominators, paired tested target labels, signed gaps and tied exits', t => {
+  const { ruleSample, ruleTest } = desk(t, 'review');
+  const span = [day(-6), day(-1)];
+  const a = closed('A', -5, 1, { tclass: 'thematic', direction: 1, ref: 1, target: 4, status: 'closed-stop', title: '[laggard ' + day(-6) + ']',
+    p: 50, rr: 2, ev: .2, meta: { crowd: 'with' }, log: [{ d: day(-4), text: 'filled (limit) at x' }] });
+  const b = closed('B', -4, -1.5, { direction: 1, ref: 1, target: 2, tclass: 'thematic', status: 'closed-stop' });
+  const tested = [a, b].map(x => ({ covered_by: x.pid, d: x.opened, verdict: 'carded', reason: 'near 2 rr a · judged 4 rr b' }));
+  const book = { trades: [a, b], tested };
+  const sample = (id, before = false) => {
+    const r = rule(id);
+    assert.ok(ruleTest(r));
+    return ruleSample(r, [book], span, before).text;
+  };
+  assert.match(sample('R09', true), /n=1 · \+1.00R per card · gap \+0.50R/);
+  assert.match(sample('R09'), /n=1 · \+0.80R per card · gap \+0.30R/);
+  assert.match(sample('R60'), /n=1 · \+1.00R per card · gap \+1.30R/);
+  assert.match(sample('R65'), /Far \+1.00R \(n=1\) · near -1.50R \(n=1\) · gap \+2.50R/);
+  a.direction = -1;
+  assert.match(sample('R65'), /1 unclassified/);
+  a.direction = 1;
+  assert.match(sample('R90'), /n=1 · \+1.00R · gap \+4.00R/);
+  assert.match(sample('R30'), /2 stops · gap -3/);
+  book.trades.push({ ...b, pid: 'C', status: 'closed-target' });
+  assert.match(sample('R31'), /same-day ties/);
+  b.meta = { twin: 'terms', twin_state: 'skipped: missing' };
+  a.status = 'closed-target'; a.p = 60; b.exit_reason = 'indeterminate';
+  assert.match(sample('R85'), /2\/2 targets.*total -2.00R.*1 indeterminate/);
+  assert.match(sample('R18'), /1\/1 skipped · gap \+66.7 pp/);
+});
+test('G10-17 delivery uses sent time, excludes operations failures and keeps timing separate from reversion', async t => {
+  const { state, src, render, $, ruleTest } = desk(t, 'review');
+  for (const id of ['R19', 'R21', 'R22', 'R24', 'R25', 'R27', 'R48', 'R49', 'R50', 'R55', 'R75', 'R82']) {
+    const line = ruleTest(rule(id));
+    assert.equal(line?.deadline, ['R75', 'R82'].includes(id) ? '07:45' : '08:15', id);
+    assert.equal(line.fableOnly, ['R49', 'R50'].includes(id));
+    assert.match(line.name, /cause unknown/);
+  }
+  const r = rule('R83', { decided_at: instant(-8) });
+  src.dash_review = () => ({ rules: [r] });
+  const days = Array.from({ length: 15 }, (_, i) => -i - 1);
+  state.index.digests = days.map(i => ({ d: day(i), model: 'fable' }));
+  src.dash_digest = ({ p_d, p_model }) => {
+    assert.equal(p_model, 'fable');
+    const i = days.find(k => day(k) === p_d);
+    assert.notEqual(i, -8);
+    return { d: p_d, model: p_model, sent_at: instant(i, i < -7 ? 540 : i === -7 ? 600 : 541), built: '06:00' };
+  };
+  await render();
+  await $('[data-check-rule]').onclick();
+  const shown = $('[data-check-rule] + div').textContent;
+  assert.match(shown, /Incomplete comparison/);
+  assert.match(shown, /0\/7 late/);
+  assert.match(shown, /6\/6 late · gap 4 to 2 · 1 ≥ 1h late/);
+  assert.match($('.rule-evidence').textContent, /start-time check only/);
+});
+test('G10-17 current week, rule-specific review date, and date changes without a new declaration', t => {
+  const { ruleWindow, ruleTest, ruleSample } = desk(t, 'review');
+  const r = rule('R84', { decided_at: instant(-20) });
+  const span = ruleWindow(r, ruleTest(r), day(0));
+  assert.equal(span.after.join(','), [day(-7), day(-1)].join(','));
+  assert.equal(span.before.join(','), [day(-27), day(-21)].join(','));
+  for (const rid of ['R60', 'R85']) {
+    const actual = rule(rid);
+    assert.ok(ruleTest(actual).alternative);
+    assert.equal(ruleTest({ ...actual, revert_if: actual.revert_if.replace('31 Jan', '1 Jan') }), null);
+  }
+  const t1 = closed('P1', -4, 1, { log: [{ d: day(-2), text: 'filled (limit) at x' }] });
+  assert.equal(ruleSample(rule('R60'), [{trades: [t1]}], span.after, false).n, 0);
+  for (const [id, days] of [['R86',7],['R91',14],['R93',21],['R94',21]]) {
+    const check = ruleTest(rule(id));
+    assert.equal(check.days, days);
+    assert.equal(check.deadline, id === 'R86' ? '09:00' : '08:30');
+  }
+});
+test('G10-17 four-week SGT send differences use paired offsets only and disclose absent days', async t => {
+  const { state, src, render, $ } = desk(t, 'review');
+  const today = rule('R89', { decided_at: instant(-29) });
+  const entries = Array.from({ length: 57 }, (_, i) => -i - 1);
+  state.index.digests = entries.filter(i => i !== -1).map(i => ({ d: day(i), model: 'fable' }));
+  src.dash_review = () => ({ rules: [today] });
+  src.dash_digest = ({ p_model, p_d }) => {
+    const i = entries.find(k => day(k) === p_d);
+    return { d: p_d, model: p_model, sent_at: instant(i, i === -30 ? 700 : i < -29 ? 495 : 501) };
+  };
+  await render(); await $('[data-check-rule]').onclick();
+  const shown = $('[data-check-rule] + div').textContent;
+  assert.match(shown, /Incomplete comparison · 27\/28 paired · Δ 6.00 min · gap to \+5 min 1.00 min/);
+  assert.match(shown, /08:15 SGT.*08:21 SGT/);
+});
+test('G10-17 structured headings only, no message content, no misreading claim', async t => {
+  const { state, src, render, $, ruleTest } = desk(t, 'review');
+  const rules = [rule('R37'),rule('R39')];
+  assert.equal(ruleTest(rules[1]).heading, 'ASIA RATES');
+  state.index.digests = [-4,-3,-2,-1].map(i => ({ d: day(i), model: 'fable' }));
+  src.dash_review = () => ({ rules });
+  src.dash_digest = ({ p_model, p_d }) => ({ d: p_d, model: p_model, sent_at: p_d+'T00:10:00Z',
+    sections: p_d === day(-2) ? [] : [{ title: p_d === day(-1) ? 'DOLLAR DRIVERS' : 'Example', html: 'private-body' }] });
+  await render(); await $('[data-check-rule]').onclick();
+  const shown = $('[data-check-rule] + div').textContent;
+  assert.match(shown, /2\/3 missing headings · gap -1 to 3 · 2 unknown/);
+  assert.doesNotMatch(shown, /private-body/);
 });

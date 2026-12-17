@@ -54,6 +54,8 @@ main { max-width: 1240px; margin: 0 auto; padding: 16px; }
 .deliveries { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(235px, 100%), 1fr)); gap: 8px; margin: 5px 0; }
 .deliveries .edition { padding: 7px 10px; background: var(--panel); border-left: 2px solid var(--line); }
 .deliveries b:not(.ti-lag) { color: var(--ink); }
+.rule-evidence { margin: 6px 0; padding: 8px; border-left: 2px solid var(--line); background: var(--panel-2); overflow-wrap: anywhere; }
+.rule-evidence > * + * { margin-top: 6px; }
 select { font: inherit; padding: 5px 8px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); }
 
 /* themes */
