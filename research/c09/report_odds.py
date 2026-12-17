@@ -141,7 +141,7 @@ def front(data):
     top = rows[:15]
     assert len(top) == 15 and {r["grade"] for r in top} == {"B"}
     cautions = {
-        "Q02": "The direct AUD and yen comparisons both lost lift.",
+        "Q02": "Direct AUD and yen lost lift. [Only 6/10 recent turns](replication.md#when-the-claims-turns-disappear) survive in the decision vintage.",
         "Q03": "[10/23 hours turns](replication.md#what-was-visible-in-the-survey-and-labour-data) were absent on the scheduled date. Misses rose a median 9.57%.",
         "Q07": "Only ten held dates. [Both ISM legs](replication.md#how-much-of-the-ism-history-can-be-checked) have dated calendar support for 6/24 US cases.",
         "Q08": "The confidence history is revised and lagged.",
@@ -382,6 +382,12 @@ def release_table(data):
         "It takes precedence over an unverified second leg.",
         table(["ID", "US onsets", "Archive", "Calendar", "Market", "Unverified", "Absent"],
               entries+[["Total", *totals]]),
+        "**The claims history depends on retaining each week's first print.** The ten most recent "
+        "Q02 assignments all reproduce that way. Rebuilding the full series as known on each decision "
+        "date keeps six exact turns and one other turn in the allowed window. A "
+        "[separate calendar check](replication.md#when-the-claims-turns-disappear) supports the "
+        "February 2019 continuing-claims turn shared by Q05 and Q14. The table keeps both in the "
+        "original unverified count.",
         "**Q15 is a special case.** Only two turns have direct indicator vintages. The "
         "[underlying unemployment releases](replication.md#could-the-sahm-input-have-been-calculated) "
         "reproduce all seven inputs for all 25 turns. The earlier 23 remain unverified as publications. "

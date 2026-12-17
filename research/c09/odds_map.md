@@ -413,6 +413,8 @@ The first p-value is the exact matched tail. BH q, stepdown and selection p use 
 | [Q06](#q06) | 25 | 0 | 13 | 0 | 12 | 0 |
 | Total | 486 | 156 | 32 | 48 | 239 | 11 |
 
+**The claims history depends on retaining each week's first print.** The ten most recent Q02 assignments all reproduce that way. Rebuilding the full series as known on each decision date keeps six exact turns and one other turn in the allowed window. A [separate calendar check](replication.md#when-the-claims-turns-disappear) supports the February 2019 continuing-claims turn shared by Q05 and Q14. The table keeps both in the original unverified count.
+
 **Q15 is a special case.** Only two turns have direct indicator vintages. The [underlying unemployment releases](replication.md#could-the-sahm-input-have-been-calculated) reproduce all seven inputs for all 25 turns. The earlier 23 remain unverified as publications. For July 1998 the curve's availability is still uncertain.
 
 Q09's 18 August permit turn has dated support. Half of its historical assignments use the older revised series. For Q03, three of ten missing hours turns had a different qualifying turn in the window and seven had none. Q11's January 2022 Philadelphia Fed turn remained absent at the April decision. Q13's current new-orders turn appears in its dated issue, but only three historical cases fall within that archive. [Each input and source](release_evidence.csv) · [Survey vintages](survey_uses.csv) · [Manufacturing calendars](ism_timing.csv)

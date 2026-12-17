@@ -306,6 +306,29 @@ python research/c09/replay_releases.py --work "$C09_WORK" --inputs "$RAW" --priv
 
 The function reads source files and publication dates only. Agreement with an assumed clock cannot establish a release timestamp. The audit does not turn revised histories into first prints.
 
+### When the claims turns disappear
+
+**Q02 requires saving the weekly first prints.** All ten recent initial-claims assignments reproduce with that history. Looking up the full series on the decision date would give the same turn in six cases and a different qualifying date in one. The other three decisions were 31 May 2018, 31 August 2023 and 31 October 2024. This matters when using the odds map beside a chart that incorporates revisions.
+
+Each row below covers assignments with an ALFRED history already available at the turn. First compute all seven annual comparisons using the history as of the assigned date. Then repeat with the edition available on the decision date and, separately, on 16 December 2026. The window column counts decisions with any qualifying upturn on the existing calendar using the decision edition.
+
+| Question | Assigned uses | Exact at turn | Exact at decision | Any in window | Exact in December 2026 |
+|---|---:|---:|---:|---:|---:|
+| Q02 · initial claims | 10 | 6 | 6 | 7 | 6 |
+| Q05 · continuing claims | 8 | 7 | 7 | 7 | 5 |
+| Q14 · continuing claims | 11 | 8 | 8 | 10 | 6 |
+| Total | 29 | 21 | 21 | 24 | 17 |
+
+* The 29 uses represent 22 distinct series and turn dates. Of those 22, **15** have the same upturn in a single edition on the scheduled day. The missing December 2023 upturn accounts for both the Q14 decision in January 2024 and the Q05 decision in February 2024. The full window checks cover 224 assessments. Using each assessment's own publication date gives the same supporting dates with one unobservable assessment for Q05 on 11 January 2018.
+* For the 58 earlier uses, an issue dated 28 May 2009 for initial claims or 10 September 2009 for continuing claims permits a later comparison only. That edition and the revised history agree with all 52 revised-prefix assignments and two of the six earlier uses that rely on Labor Department documents. Later histories cannot establish what was visible at the time.
+* C08 saves the advance print for each week separately. A later edition can change both the numerator and the year-ago base. The original negative orientation means that `-1` in the [audit](claims_audit.csv) is an upturn in claims growth. Zero means no turn. A blank decision sign predates the issue archive. No date, hit, grade or cut status changes in this check.
+
+**Evidence for the missing weekly reports.** Two [archived public calendars](realtime_sources.csv) cover part of the off-list Labor Department series. Forex Factory's initial claims agree with 906 of 907 overlapping ALFRED prints. The other calendar agrees on 1,674 of 1,678 overlaps across both series. We keep the ALFRED advance observation whenever available. An impossible negative calendar count on 16 October 2008 is excluded. The two archives may share a source.
+
+These calendars fill every missing report needed for **84 of the 254** [incomplete assessment months](claims_gaps.csv). The signs agree in all 43 initial and 41 continuing assessments. Only two of the nine affected assignments gain this support. Both use 7 February 2019 and depend on the report of 11 January 2018 for a year-ago monthly average. That week's advance reading was still absent from ALFRED six days after release. The evidence remains indirect. Seven uses still rely on C08 alone and the [original evidence counts](release_evidence.csv) stand. This check cannot restore the missing 2025 comparison months.
+
+The [source check](claims_audit.py) takes the original releases in `$C09_WORK/release-audit/standard`, pinned C08 inputs, `gb_events.csv` and the 2007–26 calendar files in `$C09_WORK/usmacro`. Store the [316 ALFRED captures](claims_issues.csv.gz) as JSON dictionaries from URL to CSV text with LF and one final newline in `$C09_WORK/claim-vintages/issues/`. Run `python -I research/c09/claims_audit.py --work "$C09_WORK"`. The two tables reproduce without market returns.
+
 ### How reliable were the permits turns?
 
 **Both 2026 turns are visible in the 16 December vintage.** The July reference month produced the 18 August upturn. October produced the 18 November downturn. Recomputing the seven growth rates entirely within each publication and again with information available at the cut confirms both signs.

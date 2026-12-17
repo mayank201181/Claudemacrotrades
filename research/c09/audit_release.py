@@ -1418,6 +1418,63 @@ def phase_replay():
     print("All published US phase uses reconcile. 61 of 478 macro labels are sensitive to the print convention.")
 
 
+def claim_inputs():
+    """Tie secondary-calendar evidence and single-vintage checks to the frozen assignments."""
+    with gzip.open(ROOT / "claims_issues.csv.gz", "rt") as f:
+        issues = list(csv.DictReader(f))
+    assert len(issues) == len(set(r["url"] for r in issues)) == 316
+    for r in issues:
+        assert re.fullmatch("[0-9a-f]{64}", r["sha256"])
+        url = r["url"]
+        assert url.startswith("https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=")
+        assert url.split("id=")[1].split("&")[0] in ("ICSA", "CCSA")
+        stamp, low, high = [date.fromisoformat(q.split("=")[1]) for q in url.split("&")[1:]]
+        assert low <= high < stamp <= CUT
+    recovered = Counter()
+    uses = 0
+    for a, b in zip(rows("release_gaps"), rows("claims_gaps"), strict=True):
+        assert all(a[k] == b[k] for k in ("signal", "reference", "available"))
+        assert a["archive_issues"] == b["missing_from_alfred"] and a["selected_uses"] == b["uses"]
+        assert int(a["signed_turn"]) == abs(int(b["side"]))
+        if b["evidence"] == "calendar":
+            assert b["uncovered"] == "0" and int(b["combinations_checked"]) > 0
+            recovered[b["signal"]] += 1
+            uses += int(b["uses"])
+        else:
+            assert b["evidence"] == "original_only" and int(b["uncovered"]) > 0
+            assert b["combinations_checked"] == "0"
+    assert recovered == {"1893": 43, "1894": 41} and uses == 2
+    cases = [(r["id"], r["decision"], r["turn_1"]) for r in rows("turn_attribution")
+             if r["sample"] == "discovery" and r["signal_1"] in ("1893", "1894")]
+    audit = list(rows("claims_audit"))
+    assert len(audit) == 87 and cases == [(r["id"], r["decision"], r["turn"]) for r in audit]
+    assert Counter(r["first_print_evidence"] for r in audit) == dict(
+        alfred=26, revised_prefix=52, original_only=7, calendar=2)
+    dated = []
+    for r in audit:
+        assert r["sealed_sign"] == "-1" and r["turn"] < r["decision"]
+        if r["earliest_snapshot"] > r["turn"]:
+            assert r["earliest_snapshot"] > r["decision"]
+            assert not r["decision_sign"] and r["scheduled_checked"] == r["decision_checked"] == "0"
+            continue
+        assert r["earliest_snapshot"] == r["turn"] and r["assessments"] == r["decision_checked"]
+        unavailable = list(filter(None, r["incomplete_issues"].split("|")))
+        assert int(r["scheduled_checked"]) + len(unavailable) == int(r["assessments"])
+        for field, source in (("snapshot_sign", "scheduled_support"), ("decision_sign", "decision_support")):
+            assert (r[field] == "-1") == (r["turn"] in r[source].split("|"))
+        dated.append(r)
+    assert len(dated) == 29 and len({(r["series"], r["turn"]) for r in dated}) == 22
+    assert sum(int(r["scheduled_checked"]) for r in dated) == 223
+    assert sum(int(r["decision_checked"]) for r in dated) == 224
+    for name, totals in [("Q02", (10, 6, 7, 6)), ("Q05", (8, 7, 7, 5)), ("Q14", (11, 8, 10, 6))]:
+        sample = [r for r in dated if r["id"] == name]
+        assert all(r["snapshot_sign"] == r["decision_sign"] for r in sample)
+        assert all(r["scheduled_support"] == r["decision_support"] for r in sample)
+        assert (len(sample), sum(r["decision_sign"] == "-1" for r in sample),
+                sum(bool(r["decision_support"]) for r in sample),
+                sum(r["revised_sign"] == "-1" for r in sample)) == totals
+
+
 def permit_inputs():
     """Verify the vintage comparison against the 22 original assignments and the two recent turns."""
     docs = list(rows("permit_documents"))
@@ -1904,6 +1961,7 @@ def main():
     ism_replay()
     ip_replay()
     assigned_releases()
+    claim_inputs()
     permit_inputs()
     fed_replay()
     market_replay()
