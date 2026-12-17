@@ -4,7 +4,7 @@ from datetime import date, timedelta
 import re
 
 from hybrid.audit_output import fields, numeric, read_json, require
-from .feeds import CASH_ENERGY, assets as inventory
+from .feeds import CASH_ENERGY, YAHOO, assets as inventory
 from .indicators import CATALOG, format_reading
 from .indicator_publish import LIMIT, META_KEYS, build_token, confluence, leaders
 from .indicator_retention import date_bounds
@@ -135,9 +135,11 @@ def audit_indicator_output(root, legacy, *, allow_legacy=False):
     sizes = []
     for meta, original in zip(idx["assets"], legacy["assets"]):
         asset = original["id"]
-        require(type(meta) is dict and set(meta) - {"historyWarning", "retained", "bar_note"} == {*META_KEYS, "weeklySession", *keys}
+        require(type(meta) is dict and set(meta) - {"historyWarning", "retained", "bar_note", "underlying"} == {*META_KEYS, "weeklySession", *keys}
                 and meta.get("bar_note") == original.get("bar_note"),
                 "indicator asset metadata")
+        if not allow_legacy or "underlying" in meta:
+            require(meta.get("underlying") == YAHOO.get(asset, asset), "unrecognized underlying")
         clocks[asset] = row_clock(idx["as_of"], asset, meta["daily"], original.get("expected"))
         require(legacy_clock or clock_matches(meta, clocks[asset]), "indicator clock mismatch")
         if "historyWarning" in meta:
@@ -187,6 +189,9 @@ def audit_indicator_output(root, legacy, *, allow_legacy=False):
     coverage, current = {}, {}
     for tf in TIMEFRAMES:
         counts = {a: confluence(rows, tf) for a, rows in cells.items()}
+        if allow_legacy and all("underlying" not in a for a in idx["assets"]):
+            for row in counts.values():
+                row.pop("without_family")
         require(encoded(idx["confluence"][tf]) == encoded(counts), "invalid family tally")
         require(encoded(idx["leaders"][tf]) == encoded(leaders(idx["assets"], counts, tf)), "invalid indicator leaders")
         coverage[tf] = sum(c["available"] for c in counts.values())

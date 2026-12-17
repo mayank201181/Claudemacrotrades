@@ -46,3 +46,29 @@ test('dated 4H anniversary, missing close, stale source and expiry', async t => 
   await ui.click('[data-ovsort=abs]');
   assert.equal(ui.q(detail),null);
 });
+
+test('matched bar and source totals separate spot from futures and mask directionless scores', async t => {
+  const full={...vote,without_family:{trend:[-1,-100],momentum:[2,100],channels:[0,0]}};
+  const nil={...vote,bull_raw:0,bear_raw:0,strength:0};
+  const flat={...vote,bull_raw:2,bear_raw:2,strength:0,without_family:{trend:[2,100],momentum:[-2,-100]}};
+  const earlier=new Date(Date.parse(end)-4*3600000).toISOString();
+  const ui=await screen(t,{GOLD_FUT:{confluence:full},XAUUSD:{confluence:full},SPX:{confluence:nil},
+    N225:{confluence:flat},OTHER:{last_bar_end_utc:earlier},ALIAS:{meta:{underlying:'OTHER'},last_bar_end_utc:earlier,underlying:'OTHER'}});
+  assert.equal(ui.q('.ti-tile b').textContent,'3'); // two distinct metals and one other
+  await ui.click('[data-ovtf=H4]');
+  assert.equal(ui.q('.ti-tile b').textContent,'1');
+  assert.match(ui.q('.ti-tiles + details').textContent,/2 scored of 3 distinct markets in 4 rows/);
+  assert.match(ui.q('.ti-tiles + details').textContent,/1 positive, 0 negative, 1 tied, 1 unscored/);
+  const raw = id => ui.q('.ti-overview [data-row='+id+'] .ti-raw').textContent;
+  assert.match(raw('GOLD_FUT'),/-1 to \+2 votes · -100 to \+100 strength · reverses without trend · flat without channels/);
+  assert.match(raw('N225'),/breaks tie/);
+  assert.match(raw('SPX'),/No directional votes/);
+  assert.equal(ui.q('.ti-overview [data-row=SPX] .ti-net').textContent,'—');
+});
+
+test('two aliases with conflicting dates are excluded, not counted twice', async t => {
+  const ui=await screen(t,{GOLD_FUT:{},XAUUSD:{last_bar_end_utc:stamp},A:{}});
+  await ui.click('[data-ovtf=H4]');
+  assert.match(ui.q('.ti-tiles + details').textContent,/2 rows excluded/);
+  assert.equal(ui.q('.ti-tile b').textContent,'1');
+});

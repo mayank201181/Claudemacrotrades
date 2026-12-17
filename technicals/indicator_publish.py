@@ -6,6 +6,7 @@ import hashlib
 
 import pandas as pd
 
+from .feeds import YAHOO
 from .indicators import CATALOG, latest
 from .publish import TIMEFRAMES, encoded
 from .release_clock import row_clock
@@ -99,6 +100,7 @@ def confluence(cells, timeframe):
     windows = {n: set() for n in FRESH_WINDOWS}
     study_windows = {n: 0 for n in STUDY_WINDOWS}
     raw = {"bull": 0, "bear": 0}
+    family = {s["family"]: raw.copy() for s in CATALOG}
     available = 0
     for study in CATALOG:
         sid = study["id"]
@@ -115,17 +117,25 @@ def confluence(cells, timeframe):
                     study_windows[n] += 1
         if state in raw:
             raw[state] += 1
+            family[study["family"]][state] += 1
         sides.add(state)
         for side in groups:
             if side in sides:
                 groups[side].add(study["family"])
                 studies[side].append(sid)
+    # Leave one study family out of the raw *state* votes. The legacy
+    # study lists also include flags and cannot reconstruct these scores.
+    omitted = {}
+    for name, votes in family.items():
+        up, down = (raw[side] - votes[side] for side in ("bull", "bear"))
+        omitted[name] = [up - down, round(100 * (up - down) / (up + down), 1)] if up + down else None
     return {
         "net": len(groups["bull"]) - len(groups["bear"]),
         **{k: len(v) for k, v in groups.items()},
         **{f"fresh{n}": len(v) for n, v in windows.items()},
         **{k + "_studies": v for k, v in studies.items()},
         "available": available,
+        "without_family": omitted,
         "bull_raw": raw["bull"],
         "bear_raw": raw["bear"],
         "strength": round(100 * (raw["bull"] - raw["bear"]) / (raw["bull"] + raw["bear"]), 1) if raw["bull"] + raw["bear"] else 0.0,
@@ -168,7 +178,8 @@ def write_indicator_files(stage, legacy, assets, cards):
         "as_of": legacy["as_of"],
         "snapshot_utc": legacy["snapshot_utc"],
         "studies": CATALOG,
-        "assets": [{**a, **clocks[a["id"]], **({"bar_note": r["bar_note"]} if "bar_note" in r else {})}
+        "assets": [{**a, **clocks[a["id"]], "underlying": YAHOO.get(a["id"], a["id"]),
+                    **({"bar_note": r["bar_note"]} if "bar_note" in r else {})}
                    for a, r in zip(assets, legacy["assets"], strict=True)],
         "confluence": {},
         "leaders": {},

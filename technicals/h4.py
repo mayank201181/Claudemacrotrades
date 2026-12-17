@@ -194,7 +194,7 @@ def one(asset, now):
     # Keep this diagnostic separate from the fixed 1,512-bar vote and its rank.
     year = compare(asset["id"], sym, _finished_hours(df, last_end, sym.endswith("=X")),
                    bars, readings["momentum12"]["state"])
-    return dict(id=asset["id"], calendar_year=year, source=f"Yahoo {got} 60m -> 4h NY grid", last_bar_end_utc=last_end.isoformat(),
+    return dict(id=asset["id"], calendar_year=year, underlying=sym, source=f"Yahoo {got} 60m -> 4h NY grid", last_bar_end_utc=last_end.isoformat(),
                 last_trade_utc=last_trade.isoformat(), current=bool(is_current(cls, now, last_trade, last_end, asset["id"])), bars=len(bars),
                 confluence={k: v for k, v in conf.items() if not k.endswith("_studies")},
                 bull_studies=conf["bull_studies"], bear_studies=conf["bear_studies"],

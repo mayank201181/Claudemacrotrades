@@ -356,7 +356,7 @@ def _ages(txt, now):
 
 def _h4_state(txt, now):
     a4, al = _ages(txt, now)
-    s4 = "4H: no build stamp (STALE)" if a4 is None else f"4H built {a4:.1f} h ago ({'CURRENT' if a4 <= 3 else 'STALE: 4H rows are old'})"
+    s4 = "4H: no build stamp (STALE)" if a4 is None else f"4H built {a4:.1f} h ago ({'CURRENT' if 0 <= a4 <= 3 else 'STALE: 4H rows are old'})"
     sl = ("trend stats: no labels stamp (STALE)" if al is None else
           f"trend stats from labels built {al:.1f} h ago ({'CURRENT' if al <= 26 else 'STALE: labels snapshot is old'})")
     return s4 + "; " + sl
@@ -397,7 +397,9 @@ def deskpack():
             skip = True
             lines.append("T2 4-HOUR FRAME + TREND STATISTICS: see section 2i of this bundle")
             continue
-        if skip and ln[:2] in ("3 ", "4 ", "A ", "R "):
+        # T2 contains "A 4-HOUR FRAME". Keep the dated matched line in 2i
+        # only, and the daily/weekly family check in the embedded section 4.
+        if skip and ln.startswith(("3 HYBRID", "4 TECHNICALS", "A ALT DATA", "S SEASONALITY", "R DESK REFERENCE")):
             skip = False
         if not skip:
             lines.append(ln)

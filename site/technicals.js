@@ -339,6 +339,69 @@
     // confluence strength -100..+100 from raw study votes, bull/bear/neutral, fresh flips over 1/2/3/5 bars.
     const OV_COLS = [['name','Market'],['abs','Strength'],['raw','Raw votes'],['bull','Bull'],['bear','Bear'],
       ['neutral','Neutral'],['f1','Fresh 1'],['f2','2'],['f3','3'],['f5','5'],['avail','Studies']];
+    function familyRange(v) {
+      if (!v.without_family) return '';
+      const raw = v.bull_raw - v.bear_raw;
+      const rows = Object.entries(v.without_family).filter(([,p]) => p?.length === 2 && p.every(Number.isFinite));
+      if (!rows.length) return '';
+      const range = i => {
+        const xs = rows.map(([,p]) => p[i]);
+        return signed(Math.min(...xs)) + ' to ' + signed(Math.max(...xs));
+      };
+      const changes = rows.filter(([,p]) => p[0] * raw < 0).map(([f]) => f);
+      const flat = rows.filter(([,p]) => raw && !p[0]).map(([f]) => f);
+      const breaks = rows.filter(([,p]) => !raw && p[0]).map(([f]) => f);
+      const list = rows.map(([f,p]) => `${f} ${signed(p[0])} / ${signed(p[1])}`).join(' · ');
+      const note = (changes.length ? ' · reverses without ' + changes.join(', ') : '') +
+        (flat.length ? ' · flat without ' + flat.join(', ') : '') +
+        (breaks.length ? ' · breaks tie without ' + breaks.join(', ') : '');
+      return `<details class="ti-sensitivity"><summary>Drop one family · ${range(0)} votes · ${range(1)} strength${safe(note)}</summary>
+        Votes / strength excluding each family · ${safe(list)}</details>`;
+    }
+
+    // Compare exact bar dates. On 4H the two metals also represent the
+    // COMEX contracts, but the daily/weekly spot histories are separate.
+    function marketSample(live, frame) {
+      const unique = new Map(), byDate = new Map();
+      const metals = {GOLD_FUT:'GC=F', XAUUSD:'GC=F', SILVER_FUT:'SI=F', XAGUSD:'SI=F'};
+      for (const {asset, v, h} of live) {
+        const id = h ? h.underlying || metals[asset.id] || asset.id : asset.underlying || asset.id;
+        const date = h ? h.last_bar_end_utc : frameDate(asset, frame);
+        const cut = h ? h4doc.generated_utc : index.as_of;
+        const existing = unique.get(id);
+        if (!Number.isFinite(Date.parse(date)) || Date.parse(date) > Date.parse(cut) || existing === null ||
+            (existing && (date !== existing.date || v.bull_raw !== existing.v.bull_raw ||
+             v.bear_raw !== existing.v.bear_raw || v.fresh_s1 !== existing.v.fresh_s1))) {
+          unique.set(id, null);
+        } else unique.set(id, {date, v, count:(existing?.count || 0) + 1});
+      }
+      for (const entry of unique.values()) {
+        if (!entry) continue;
+        const {date, v, count} = entry;
+        if (!byDate.has(date)) byDate.set(date, {date, rows:0, n:0, bull:0, bear:0, fresh:0, scored:0});
+        const cohort = byDate.get(date);
+        cohort.rows += count;
+        cohort.n++;
+        if (v.fresh_s1 > 0) cohort.fresh++;
+        if (v.bull_raw + v.bear_raw > 0) {
+          cohort.scored++;
+          if (v.bull_raw > v.bear_raw) cohort.bull++;
+          if (v.bull_raw < v.bear_raw) cohort.bear++;
+        }
+      }
+      const dates = [...byDate.values()].sort((a,b) => b.n - a.n || compareId(b.date,a.date));
+      const first = dates[0];
+      if (!first) return {caption:'No matched bar dates', details:'', n:0};
+      const when = d => frame === 'H4' ? d.date.slice(0,16).replace('T',' ') + ' UTC' : d.date;
+      const caption = `Tiles · ${when(first)} · ${first.scored} scored of ${first.n} distinct markets in ${first.rows} rows`;
+      const skipped = live.length - dates.reduce((n,d) => n + d.rows, 0);
+      const before = test => live.filter(r => test(r.v)).length;
+      const details = `<details class="ti-guide"><summary>${safe(caption)}</summary>
+        <p>Largest group with the same bar end, before signal filters. Each underlying counts once. ${skipped} rows excluded for conflicting inputs or missing dates.</p>
+        <p>Before matching, across the dates below · ${live.length} current rows · ${before(v=>v.strength>0)} positive, ${before(v=>v.strength<0)} negative, ${before(v=>v.fresh_s1>0)} flagged</p>
+        ${dates.map(d => `<p>${safe(when(d))} · ${d.n} markets / ${d.rows} rows · ${d.bull} positive, ${d.bear} negative, ${d.scored-d.bull-d.bear} tied, ${d.n-d.scored} unscored · ${d.fresh} flagged</p>`).join('')}</details>`;
+      return {...first, caption, details};
+    }
     function overview() {
       const frame = ovTf || tf;
       const frameBtns = `<div class="ti-groups" role="group" aria-label="Overview timeframe">${[['D','Daily'],['W','Weekly'],['H4','4-hour']].map(([id,l]) => `<button type="button" data-ovtf="${id}" aria-pressed="${frame === id}">${l}</button>`).join('')}</div>`;
@@ -373,21 +436,22 @@
         (!flipKey || r.v[flipKey] > 0));
       const k = key[ovSort] || key.abs;
       rows.sort((a,b) => { const x = k(a), y = k(b); return (x < y ? -1 : x > y ? 1 : 0) * ovDir || compareId(a.asset.id,b.asset.id); });
-      const bull = live.filter(r => r.v.strength > 0).length, bear = live.filter(r => r.v.strength < 0).length;
-      const fresh = live.filter(r => r.v.fresh_s1 > 0).length;
+      const sample = marketSample(live,frame);
       const tile = (label, n, note, cls) => `<div class="ti-tile ${cls}"><span>${safe(label)}</span><b>${n}</b><small>${safe(note)}</small></div>`;
-      const tiles = `<div class="ti-tiles">${tile('Bullish',bull,'positive confluence strength','ti-up')}${tile('Bearish',bear,'negative confluence strength','ti-down')}${tile('Fresh signals',fresh,'flagged on the last bar','')}${tile('Coverage',live.length + ' / ' + all.length,'markets with the latest bar','')}</div>`;
+      const tiles = sample.n ? `<div class="ti-tiles">${tile('Bullish',sample.bull,'positive confluence strength','ti-up')}${tile('Bearish',sample.bear,'negative confluence strength','ti-down')}${tile('Fresh signals',sample.fresh,'flagged on the last bar','')}${tile('Coverage',sample.n + ' / ' + sample.rows,'distinct markets / matched rows','')}</div>${sample.details}`
+        : `<p class="ti-note">${sample.caption}</p>`;
       const bar = st => `<span class="ti-sbar" aria-hidden="true"><i style="${st >= 0 ? 'left:50%' : 'right:50%'};width:${Math.abs(st) / 2}%" class="${st >= 0 ? 'ti-up' : 'ti-down'}"></i></span>`;
       const fc = n => `<td class="ti-fresh${n ? ' ti-on' : ''}">${n}</td>`;
       const show = expanded.has('overview'), visible = show ? rows : rows.slice(0, 25);
       const body = visible.map(({asset,v,h}) => `<tr data-row="${safe(asset.id)}"><th scope="row">${assetLabel(asset,frame,h)}<small class="ti-class">${safe(asset.group)}</small></th>
-        <td class="ti-net ${v.strength > 0 ? 'ti-up' : v.strength < 0 ? 'ti-down' : ''}">${signed(Number(v.strength.toFixed(1)))} ${bar(v.strength)}</td><td>${signed(v.bull_raw - v.bear_raw)}</td>
+        <td class="ti-net ${v.strength > 0 ? 'ti-up' : v.strength < 0 ? 'ti-down' : ''}">${v.bull_raw + v.bear_raw ? signed(Number(v.strength.toFixed(1))) + ' ' + bar(v.strength) : DASH}</td>
+        <td class="ti-raw">${v.bull_raw + v.bear_raw ? signed(v.bull_raw - v.bear_raw) + familyRange(v) : 'No directional votes'}</td>
         <td>${v.bull_raw}</td><td>${v.bear_raw}</td><td>${neutral(v)}</td>${fc(v.fresh_s1)}${fc(v.fresh_s2)}${fc(v.fresh_s3)}${fc(v.fresh_s5)}<td>${v.available} / ${index.studies.length}</td></tr>`).join('');
       const head = `<thead><tr>${OV_COLS.map(([id,label]) => `<th scope="col"><button type="button" class="ti-sort" data-ovsort="${id}" aria-pressed="${ovSort === id}">${safe(label)}${ovSort === id ? (ovDir < 0 ? ' ↓' : ' ↑') : ''}</button></th>`).join('')}</tr></thead>`;
       const filters = `<div class="ti-groups" role="group" aria-label="Side">${[['all','All signals'],['bull','Bullish'],['bear','Bearish']].map(([id,l]) => `<button type="button" data-ovside="${id}" aria-pressed="${ovSide === id}">${l}</button>`).join('')}</div>
         <div class="ti-groups" role="group" aria-label="Flagged in">${[[0,'Any candle'],[1,'Flagged last bar'],[2,'Last 2'],[3,'Last 3'],[5,'Last 5']].map(([n,l]) => `<button type="button" data-ovflip="${n}" aria-pressed="${ovFlip === n}">${l}</button>`).join('')}</div>`;
       const more = rows.length > 25 ? `<button type="button" class="ti-more" data-more="overview" aria-expanded="${show}">${show ? 'Show 25' : 'Show all ' + rows.length}</button>` : '';
-      const note = '<details class="ti-guide"><summary>How strength is counted</summary><p>Strength = (bullish − bearish studies) ÷ (bullish + bearish studies) × 100. Neutral studies do not dilute it. Fresh counts studies flagged in the last 1, 2, 3 or 5 bars, including neutral flags. Only opposition on the latest bar suppresses an earlier directional flag. Descriptive only.</p></details>';
+      const note = '<details class="ti-guide"><summary>How strength is counted</summary><p>Strength = (bullish − bearish studies) ÷ (bullish + bearish studies) × 100. Neutral studies do not dilute it. A tie is flat. Without directional votes there is no score. Drop one family recalculates both net raw votes and strength on the same bar, omitting cases with no votes left. Fresh counts studies flagged in the last 1, 2, 3 or 5 bars, including neutral flags. Only opposition on the latest bar suppresses an earlier directional flag. Descriptive only.</p></details>';
       const h4note = frame === 'H4' ? `<p class="ti-note">4-hour bars on the New York 17:00 grid from Yahoo 60m · built ${safe(String(h4doc.generated_utc || '').slice(0,16).replace('T',' '))} UTC · ${live.length} current of ${all.length}. Rates excluded. The momentum vote uses 1,512 bars. Its calendar span varies by market and short histories omit it. The separate 1Y check compares the same completed bar with the last scheduled local close on or before its session anniversary. A missing close stays blank. XAUUSD and XAGUSD repeat the COMEX futures in GOLD_FUT and SILVER_FUT. Rows open the daily asset card.</p>${gaps}` : '';
       return tiles + block('overview', `Market overview · ${{D:'Daily',W:'Weekly',H4:'4-hour'}[frame]} · ${rows.length} of ${live.length} current`, frameBtns + h4note + filters + note +
         `<div class="ti-ov-wrap"><table class="ti-overview" aria-label="Market overview">${head}<tbody>${body}</tbody></table></div>` + more);

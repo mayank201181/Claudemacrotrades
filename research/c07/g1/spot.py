@@ -48,5 +48,46 @@ def calendar():
         print(asset_id, y["start"], y["end"], y["observed"], "/", y["scheduled"], "disagreement", y["disagrees"])
 
 
+def sensitivity():
+    # Reconstruct every dropped-family score from directional states only.
+    from scripts.deskpack import deskpack
+    from technicals import feeds, indicator_publish as pub
+    from technicals.publish import encoded
+
+    studies = INDEX["studies"]
+    shards = {s["id"]:json.loads((CACHE / "technicals/indicator-studies" / (s["id"]+".json")).read_bytes())
+              for s in studies}
+    assert all(row["build_id"] == INDEX["build_id"] for row in shards.values())
+    checks = 0
+    for a in INDEX["assets"]:
+        asset = a["id"]
+        a["underlying"] = feeds.YAHOO.get(asset, asset)
+        cells = {k:doc["rows"][asset] for k,doc in shards.items()}
+        for tf in ("D", "W"):
+            result = pub.confluence(cells, tf)
+            assert all(result[k] == value for k,value in INDEX["confluence"][tf][asset].items())
+            for name, pair in result["without_family"].items():
+                states = [cells[s["id"]][tf][1] for s in studies if s["family"] != name]
+                total = states.count("bull") + states.count("bear")
+                net = states.count("bull") - states.count("bear")
+                assert pair == ([net, round(net * 100 / total, 1)] if total else None)
+                checks += 1
+            INDEX["confluence"][tf][asset] = result
+    assert len(encoded(INDEX)) < pub.LIMIT
+    when = pd.Timestamp(INDEX["snapshot_utc"]).tz_convert("Asia/Singapore").date()
+    with patch.object(deskpack, "get", return_value=INDEX):
+        digest = deskpack.technical_checks(when)
+    assert "D " in digest and "W " in digest and len(digest) < 256
+    print("G1-13", checks, "scores verified", digest)
+    current = {k:r for k,r in H4["assets"].items() if r["current"] and k not in {"USDTRY","USDHKD"}}
+    for left, right in (("GOLD_FUT","XAUUSD"),("SILVER_FUT","XAGUSD")):
+        assert current[left]["source"] == current[right]["source"]
+        assert current[left]["confluence"] == current[right]["confluence"]
+        assert current[left]["last_bar_end_utc"] == current[right]["last_bar_end_utc"]
+        assert feeds.YAHOO.get(left, left) != feeds.YAHOO.get(right, right)
+    print(H4["generated_utc"], len(current), "rows", len({r["source"] for r in current.values()}), "distinct 4H sources")
+
+
 if __name__ == "__main__":
     calendar()
+    sensitivity()

@@ -269,6 +269,45 @@ def seasonality(today):
     return state, [note] + [line for _, _, line in sorted(hits)[:6]]
 
 
+def technical_checks(today):
+    """Largest common-close cohort before side filters. The bundle embeds section 4 once."""
+    doc = get("technicals-data/indicators.json")
+    date = dt.date.fromisoformat(doc["as_of"])
+    if date > today or fresh_label(str(date), today) != "FRESH":
+        return f"Family check unavailable · STALE or invalid build {date}"
+    out = []
+    for frame, key, flag in (("D", "daily", "status"), ("W", "weeklySession", "weeklyStatus")):
+        by_day, unique = {}, {}
+        for a in doc["assets"]:
+            if a["id"] in {"USDHKD", "USDTRY"} or a.get("retained") or a[flag] != "fresh" or not a.get(key):
+                continue
+            bar = dt.date.fromisoformat(a[key])
+            v = doc["confluence"][frame][a["id"]]
+            if bar <= date and v["available"] and v.get("without_family"):
+                key_id = a["underlying"]
+                item = (bar, v)
+                unique[key_id] = item if unique.get(key_id, item) == item else None
+        for item in unique.values():
+            if item is not None:
+                by_day.setdefault(item[0], []).append(item[1])
+        if not by_day:
+            continue
+        bar = max(by_day, key=lambda day: (len(by_day[day]), day))
+        limit = today if frame == "D" else today - dt.timedelta(days=(today.weekday()-5) % 7)
+        if fresh_label(str(bar), limit) != "FRESH":
+            out.append(f"{frame} {bar} STALE")
+            continue
+        flips = []
+        for v in by_day[bar]:
+            net = v["bull_raw"] - v["bear_raw"]
+            scores = [row[0] for row in v["without_family"].values() if row]
+            if net and scores:
+                flips.append(any(net * score < 0 for score in scores))
+        if flips:
+            out.append(f"{frame} {bar} {sum(flips)}/{len(flips)}")
+    return "Raw sign reversals excluding one family · largest same-date group, non-flat only · " + " · ".join(out) if out else ""
+
+
 def _ages(txt, now):
     """(hours since the 4H build, hours since the labels build) from the digest's own stamps, None if absent."""
     out = []
@@ -281,7 +320,7 @@ def _ages(txt, now):
 
 def _h4_state(txt, now):
     a4, al = _ages(txt, now)
-    s4 = "4H: no build stamp (STALE)" if a4 is None else f"4H built {a4:.1f} h ago ({'CURRENT' if a4 <= 3 else 'STALE: 4H rows are old'})"
+    s4 = "4H: no build stamp (STALE)" if a4 is None else f"4H built {a4:.1f} h ago ({'CURRENT' if 0 <= a4 <= 3 else 'STALE: 4H rows are old'})"
     sl = ("trend stats: no labels stamp (STALE)" if al is None else
           f"trend stats from labels built {al:.1f} h ago ({'CURRENT' if al <= 26 else 'STALE: labels snapshot is old'})")
     return s4 + "; " + sl
@@ -303,6 +342,11 @@ def main():
     freshness("hybrid-data/evolving/corr_shift.json", "Correlation shifts", today, index, sec3, "Read and printed under R59 once in force.")
     freshness("technicals-data/brief.json", "Technicals", today, index, sec4,
               "Information only (owner's rule: nothing passed out of sample, Astra A49/A50). Never cite it on a card or theme.")
+    try:
+        if checks := technical_checks(today):
+            sec4.append(checks)
+    except Exception:
+        sec4.append("Family check unavailable")
     tas = None
     try:
         tas = get("trend-data/ta_summary.txt", as_json=False)

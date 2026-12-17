@@ -50,6 +50,38 @@ def stats_line(r):
             f"(P90 {s['p90']}{u}{mx}, n {s['n']})")
 
 
+def matched(rows):
+    """The same contract can appear twice. Conflicting versions count zero."""
+    unique, dates = {}, {}
+    for aid, row in rows.items():
+        if aid in {"USDTRY", "USDHKD"} or not row.get("current") or not row.get("underlying"):
+            continue
+        key = row["underlying"]
+        reading = (row["last_bar_end_utc"], row["confluence"], row.get("calendar_year", {}).get("disagrees"))
+        unique[key] = reading if unique.get(key, reading) == reading else None
+    for item in unique.values():
+        if item is not None:
+            dates.setdefault(item[0], []).append(item)
+    if not dates:
+        return ""
+    date = max(dates, key=lambda d: (len(dates[d]), d))
+    splits, flips = [], []
+    for _, vote, differs in dates[date]:
+        if differs is not None:
+            splits.append(differs)
+        net = vote["bull_raw"] - vote["bear_raw"]
+        scores = [p[0] for p in vote.get("without_family", {}).values() if p]
+        if net and scores:
+            flips.append(any(net * score < 0 for score in scores))
+
+    def count(values):
+        return f"{sum(values)}/{len(values)}" if values else "unavailable"
+
+    return (f"4H matched {date[:16].replace('T', ' ')} UTC · largest same-bar group, {len(dates[date])} distinct "
+            f"markets excluding USDHKD/TRY · calendar year vs 1,512 bars differ {count(splits)} · "
+            f"non-flat raw sign reverses excluding one family {count(flips)}")
+
+
 def render(h4, labels):
     built = str(h4.get("generated_utc", ""))[:16].replace("T", " ")
     rows = h4.get("assets") or {}
@@ -61,6 +93,8 @@ def render(h4, labels):
            "TL1 on 4h bars primary/short+bars (! short flipped on the last bar, ^ momentum turned) bar end UTC. "
            "XAUUSD/XAGUSD use the same COMEX futures as GOLD_FUT/SILVER_FUT. Sorted by |strength|."]
     out += [h4_line(a, rows[a]) for a in cur]
+    if diagnostic := matched(rows):
+        out.append(diagnostic)
     stale = sorted(a for a, r in rows.items() if not r.get("current"))
     if stale:
         out.append("4H not current: " + ", ".join(stale))
