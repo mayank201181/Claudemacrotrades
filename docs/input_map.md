@@ -29,6 +29,7 @@ Times are SGT. "Both" = the Fable and Opus Takeaways (every rule in force is sco
 | Astra study base rates | `scripts/deskpack/build_reference.py` from `astra_results/VERIFICATION_*.md` (re-run when a new Astra result is verified) | static | `scripts/deskpack/desk_reference.md` on `main` | both | R62 desk pack, section R |
 | Prediction markets | Claude feeder `trig_019jXUYg…` | 06:20 | Drive `predmkt_latest` | both | R12 |
 | MSD brief | Claude task `trig_01RrYqBa…` | 06:30 | email | both | spec 1.11 |
+| Desk attention top 10 | GitHub workflow `attention.yml` after the morning marker | before 06:40 | `attention-data/desk_attention.json` and `desk_attention.txt` | all five Takeaways | desk pack B and bundle 2g, one dated edition |
 | Market pack | Claude feeder `trig_01TLpx3Z…` | 06:38 | Drive `market_pack_latest` | both | spec 2.1, R53 last look |
 | Morning input bundle (read list of every input + dashboard tabs + small Claude scans; same facts for all five) | Claude feeder (feeder thread, `feeder.py bundle`) | 06:46 | Drive `input_bundle_latest` | all five Takeaways | Fable and Opus rule, Gemini prompts, Pipeline Neon; `docs/bundle.md` |
 | Closes snapshot (market pack A + self-check + K: the desk's one set of closes) | Claude feeder (feeder thread, `feeder.py closes`) | 06:04 | Drive `closes_latest` | Gemini Marker, Carbon, Neon, Gemini digests and USD pulses, Pipeline Neon (from 15 Dec, side by side to 21 Dec) | their prompts; `docs/closes.md` |
@@ -53,7 +54,7 @@ Times are SGT. "Both" = the Fable and Opus Takeaways (every rule in force is sco
 file), reads the public derived files above and prints: 0 INDEX (data-branch freshness), 1 COUNTRIES (releases due
 yesterday or today with the page's latest value, 10-year macro extremes, central bank and data calendar), 2 VOL (IV,
 IV/RV and range extremes with at least 60 prior observations), 3 HYBRID and CORRELATIONS (freshness), 4 TECHNICALS
-(freshness, never cited), T and T2, A ALT DATA, S SEASONALITY, R DESK REFERENCE. Because the run itself builds it, nothing is written twice and nothing
+(freshness, never cited), T and T2, A ALT DATA, B DESK ATTENTION, S SEASONALITY, R DESK REFERENCE. Because the run itself builds it, nothing is written twice and nothing
 waits on a clock. Test locally with `python3 -I scripts/deskpack/deskpack.py`.
 
 S uses only confirmed rows through the stated file date and checks the Upcoming file against its published hash.

@@ -1,0 +1,192 @@
+"""Desk selection and cross-reader checks using generated, dated inputs only."""
+from collections import Counter
+from datetime import UTC, datetime, timedelta
+import json
+import random
+import sys
+
+import pytest
+
+from attention import desk
+from attention.score import write_report
+from scripts.deskpack import deskpack
+
+NOW = datetime(2026, 12, 17, 6, 23, tzinfo=desk.SGT)
+DAY = "2026-12-16"
+H4 = desk.H4
+SEED = 20261217
+
+
+def row(tab, i="A", score=90.0, **kwargs):
+    extra = dict(instrument=str(i), n=400, stale_after=(NOW + timedelta(days=1)).isoformat())
+    obs = DAY
+    if tab == H4:
+        tab = "technicals"
+        extra.update(frame="H4", bar_end_utc="2026-12-16T22:00:00Z")
+    elif tab == "technicals":
+        extra["frame"] = "D"
+    elif tab == "cftc":
+        obs = "2026-12-14"
+    item = dict(tab=tab, id=str(i), label=f"{i} · sample", reason="p99 vs 400 earlier readings",
+                signal="EXTREME HIGH", score=score, obs_date=obs, stale=False, age=0, pctl=99,
+                z=3.1, chg_1w_sd=None, chg_1m_sd=-0.3, x=extra)
+    return {**item, **kwargs}
+
+
+def source(*rows, built=NOW, **kw):
+    return dict(rows=list(rows), count=len(rows), built_at=built.isoformat(),
+                as_of=str(built.astimezone(desk.SGT).date()), **kw)
+
+
+def hybrid():
+    a = dict(a="A", b="B", adir="up", bdir="down", cohort="1Y", end=DAY, tenor=21,
+             score=95.1, signal="joint_surge", why="Joint +10 pp", pj=99, px=89,
+             win=126, neff=12, zj=3, zx=2)
+    return dict(cohort="1Y", rows=[a], as_of=DAY)
+
+
+def test_normalization_aliases_contracts_and_unrelated_proxies():
+    for a, b in (("N225", "NKY"), ("TAIEX", "TWSE"), ("HenryHub", "NATGAS"),
+                 ("BOND", "US30Y"), ("US 2s10s", "US2Y10Y"), ("ASX200", "AS51"),
+                 ("HeatOil", "ULSD"), ("IBOV", "BOVESPA"), ("Gasoline", "RBOB"),
+                 ("UST2 fut", "UST2Y"), ("MEXBOL", "MXX"), ("DJIA", "DJI"),
+                 ("US2Y__N225", "NKY__UST2Y")):
+        assert desk.canonical(a) == desk.canonical(b)
+    distinct = ("XAU", "GOLD", "GLD", "US2Y", "US2Y__NKY", "US2Y10Y", "XX|trade", "XX|cpi")
+    assert len({desk.canonical(s) for s in distinct}) == len(distinct)
+    docs = {"scanner": source(row("scanner", "B__A"), row("scanner", "N225", 75)),
+            "trend": source(row("trend", "NKY", 85)), "hybrid": hybrid(),
+            "moves": source(row("moves", "N225", 82), row("moves", "A"))}
+    pair, single, nky = desk.build(docs, NOW)["rows"]
+    assert pair["id"] == "A__B" and pair["also_flagged_by"] == ["scanner"] and pair["pctl"] == 99
+    assert single["id"] == "A" and nky["id"] == "NKY" and nky["also_flagged_by"] == ["moves", "scanner"]
+
+
+def test_one_technicals_strip_and_cap_after_dedup():
+    docs = {
+        "technicals": source(*(row("technicals", i, 100-i) for i in range(10))),
+        H4: source(row(H4, 2, 99.5), row(H4, 10, 50)),
+        "trend": source(row("trend", 4, 95), row("trend", 10, 48)),
+        "scanner": source(*(row("scanner", i, 94-i) for i in range(11, 21))),
+        "moves": source(*(row("moves", i, 69.5-i) for i in range(21, 29))),
+    }
+    result = desk.build(docs, NOW)
+    assert [r["id"] for r in result["rows"]] == "0 2 1 3 11 12 13 14 21 10".split()
+    assert result["rows"][1]["x"]["frame"] == "H4"
+    # H4 #10 misses Technicals' combined shortlist, so it cannot defeat Trend #10.
+    assert result["rows"][-1]["tab"] == "trend"
+    assert result["count"] == 10
+    assert max(Counter(r["tab"] for r in result["rows"]).values()) == 4
+
+
+def test_cutoffs_expiry_delayed_report_and_h4_weekend():
+    cftc = source(row("cftc"))
+    next_release = datetime(2026, 12, 18, 20, 30, tzinfo=UTC)
+    assert desk.build({"cftc": cftc}, next_release - timedelta(seconds=1))["count"] == 1
+    with pytest.raises(ValueError):
+        desk.build({"cftc": cftc}, next_release)
+    for tab in ("countries", "technicals", H4, "trend", "analogs"):
+        alert = row(tab)
+        alert["x"]["stale_after"] = (NOW + timedelta(seconds=30)).isoformat()
+        assert desk.build({tab: source(alert)}, NOW)["count"] == 1
+        with pytest.raises(ValueError):
+            desk.build({tab: source(alert)}, NOW + timedelta(seconds=30))
+    intraday = source(row(H4))
+    assert desk.build({H4: intraday}, NOW + timedelta(hours=3))["count"] == 1
+    with pytest.raises(ValueError):
+        desk.build({H4: intraday}, NOW + timedelta(hours=3, seconds=1))
+    fri = datetime(2026, 12, 18, 23, tzinfo=UTC)
+    last = row(H4, obs_date="2026-12-18")
+    last["x"].update(bar_end_utc="2026-12-18T22:00:00Z", stale_after="2026-12-21T02:00:00Z")
+    assert desk.build({H4: source(last, built=fri)}, fri + timedelta(hours=24))["count"] == 1
+    for tab in ("scanner", "moves"):
+        with pytest.raises(ValueError):
+            desk.build({tab: source(row(tab))}, NOW + timedelta(hours=21))
+    with pytest.raises(ValueError):
+        desk.build({"hybrid": hybrid()}, NOW + timedelta(hours=24))
+    with pytest.raises(ValueError):
+        desk.build({"countries": source(row("countries"), built=NOW - timedelta(hours=31))}, NOW)
+
+
+def test_invalid_or_missing_inputs_are_isolated_and_reported(monkeypatch):
+    bar = row(H4)
+    bar["x"]["bar_end_utc"] = (NOW + timedelta(minutes=1)).isoformat()
+    bad = [row("trend", i, **kw) for i, kw in enumerate((
+        {"label": "bad\nline"}, {"obs_date": "2030-01-01"}, {"score": True}, {"score": float("nan")},
+        {"pctl": 120}, {"stale": "False"}, {"z": float("inf")}, {"x": None}))]
+    clean = row("trend", "ok", link="javascript:bad")
+    clean["x"]["history"] = [123]
+    docs = {"trend": source(*bad, row("trend", "stale", stale=True), clean),
+            "scanner": source(row("scanner"), built=NOW + timedelta(seconds=1)),
+            "countries": source(row("cftc")), "cftc": {}, H4: source(bar),
+            "moves": source(row("moves"), built=NOW.replace(tzinfo=UTC)), "hybrid": hybrid()}
+    d = desk.build(docs, NOW)
+    assert d["sources"]["trend"]["invalid"] == len(bad)
+    assert d["sources"][H4]["state"] == "invalid"
+    assert d["sources"]["analogs"]["state"] == "missing"
+    assert {r["id"] for r in d["rows"]} == {"ok", "A__B"}
+    text = desk.render(d)
+    assert "omitted" in text and "analogs" in text and "joint p99" in text
+    assert "javascript" not in json.dumps(d) and "history" not in json.dumps(d)
+    monkeypatch.setattr(deskpack, "get", lambda *a, **k: text)
+    section = deskpack.attention_section(NOW)
+    assert "omitted" in section and text.splitlines()[1:] == section.splitlines()[1:]
+    with pytest.raises(ValueError):
+        desk.build({}, NOW)
+    assert desk.build({"trend": source()}, NOW)["rows"] == []
+
+
+def test_cli_offline_and_deterministic_ties(tmp_path, monkeypatch):
+    mirror, out = tmp_path / "in", tmp_path / "out"
+    write_report(mirror / "moves/attention.json", source(row("moves")))
+    write_report(mirror / "trend/attention.json", source(row("trend")))
+    write_report(mirror / "hybrid/evolving/attention/1Y.json", hybrid())
+    write_report(mirror / "countries/attention.json", {"bad": "x" * desk.MAX_BYTES})
+    monkeypatch.setattr(desk, "urlopen", lambda *a, **kw: pytest.fail("offline only"))
+    monkeypatch.setattr(sys, "argv", ["desk", "--root", str(mirror), "--out", str(out), "--now", NOW.isoformat()])
+    desk.main()
+    d = json.loads((out / "desk_attention.json").read_text())
+    assert [r["tab"] for r in d["rows"]] == ["hybrid", "moves"]
+    assert "also flagged by Trend" in (out / "desk_attention.txt").read_text()
+    assert sorted(p.suffix for p in out.iterdir()) == [".json", ".txt"]
+
+
+def test_bounded_text_and_ranking_on_shuffled_long_inputs(monkeypatch):
+    rng = random.Random(SEED)
+    for _ in range(100):
+        docs = {}
+        for tab in desk.SOURCES:
+            if tab == "hybrid":
+                continue
+            sample = rng.sample(range(20), 10)
+            docs[tab] = source(*(row(tab, i, rng.randint(1, 100), label="x"*480, reason="σ"*500) for i in sample))
+        d = desk.build(docs, NOW)
+        rows = d["rows"]
+        assert len({r["id"] for r in rows}) == len(rows) <= 10
+        assert max(Counter(r["tab"] for r in rows).values()) <= 4
+        assert rows == sorted(rows, key=lambda r: -r["score"])
+        text = desk.render(d)
+        assert len(text) <= 2500 and len(text.splitlines()) == len(rows) + 1
+        monkeypatch.setattr(deskpack, "get", lambda *a, **kw: text)
+        assert deskpack.attention_section(NOW).splitlines()[1:] == text.splitlines()[1:]
+        for doc in docs.values():
+            rng.shuffle(doc["rows"])
+        assert desk.build(docs, NOW) == d
+
+
+def test_partial_http_read_does_not_abort_other_feeds(monkeypatch):
+    from http.client import IncompleteRead
+
+    def fetch(source, root, feeds):
+        if source == "countries":
+            raise IncompleteRead(b"interrupted")
+        if source == "trend":
+            return source_report
+        return None
+
+    source_report = source(row("trend"))
+    monkeypatch.setattr(desk, "read", fetch)
+    monkeypatch.setattr(desk.time, "sleep", lambda seconds: None)
+    collected = desk.collect()
+    assert collected["trend"] == source_report and collected["countries"] is None
+    assert desk.build(collected, NOW)["rows"][0]["tab"] == "trend"

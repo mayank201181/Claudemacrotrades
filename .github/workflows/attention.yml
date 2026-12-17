@@ -1,0 +1,76 @@
+name: Desk attention
+on:
+  workflow_dispatch:
+    inputs:
+      started:
+        description: 'Marker start (UTC). Leave blank for a direct refresh.'
+        type: string
+        required: false
+        default: ''
+permissions:
+  contents: read
+concurrency:
+  group: attention-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main' && github.repository == 'mayank201181/Claudemacrotrades'
+    runs-on: ubuntu-latest
+    timeout-minutes: 34
+    permissions:
+      contents: write
+      actions: read
+    env:
+      STARTED: ${{ inputs.started }}
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.12'
+      - name: Record publication lease before reading any inputs
+        id: prior
+        run: |
+          ref=refs/heads/attention-data
+          previous=$(git ls-remote --refs origin "$ref")
+          printf 'oid=%s\n' "${previous%%[[:space:]]*}" >> "$GITHUB_OUTPUT"
+      - name: Collect optional public scanner and moves while the tab jobs run
+        continue-on-error: true
+        timeout-minutes: 9
+        run: python -m attention.morning --started "$STARTED" --prepare "$RUNNER_TEMP/feeds"
+      - name: Wait for this morning's Hybrid, Technicals and Trend workflows
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m attention.morning --started "$STARTED"
+      - name: Rank only current alerts and identify omitted inputs
+        run: python -m attention.desk --feeds "$RUNNER_TEMP/feeds" --out "$RUNNER_TEMP/edition"
+      - name: Publish the two derived files only
+        env:
+          PUBLISH_TOKEN: ${{ github.token }}
+          PREVIOUS: ${{ steps.prior.outputs.oid }}
+          GIT_TERMINAL_PROMPT: '0'
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/edition"
+          mkdir -p site
+          echo '{"git":{"deploymentEnabled":false}}' > site/vercel.json
+          git init -q -b attention-data
+          git add -- desk_attention.json desk_attention.txt site/vercel.json
+          git -c user.name='attention-data bot' -c user.email='actions@users.noreply.github.com' \
+            commit -qm "Desk attention $(date -u +%FT%TZ)"
+          export GIT_ASKPASS="$RUNNER_TEMP/attention-askpass"
+          cat > "$GIT_ASKPASS" <<'SH'
+          #!/bin/sh
+          case "$1" in
+            *Username*) printf '%s\n' x-access-token ;;
+            *Password*) printf '%s\n' "$PUBLISH_TOKEN" ;;
+            *) exit 1 ;;
+          esac
+          SH
+          chmod 700 "$GIT_ASKPASS"
+          git -c http.followRedirects=false push -q --force-with-lease="refs/heads/attention-data:$PREVIOUS" \
+            "https://github.com/$GITHUB_REPOSITORY.git" HEAD:refs/heads/attention-data

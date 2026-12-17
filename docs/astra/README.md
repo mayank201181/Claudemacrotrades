@@ -8,18 +8,22 @@ plain `curl`/Python client (no browser): every URL below returned 200.
 Base: `https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/<branch>/<path>`.
 List any branch's files: `https://api.github.com/repos/mayank201181/Claudemacrotrades/git/trees/<branch>?recursive=1`.
 Each branch is rewritten by its GitHub job (most after the 06:07 SGT dispatch); `freshness.json` or `meta` fields give
-the as-of date. Ignore `site/vercel.json` on every branch.
+the as-of date. Ignore `site/vercel.json` on every branch. C11 files become available on the first
+successful run of each updated job. Each tab's `attention.json` is optional.
 
 | Tab | Branch | Main files |
 |---|---|---|
-| Countries (20 economies) | `countries-data` | `countries.json`, `snapshot.json`, `freshness.json`, `hist/<country>.json` |
-| CFTC positioning | `cftc-data` | `cftc.json`, `hist.json` |
+| Countries (20 economies) | `countries-data` | `countries.json`, `snapshot.json`, `freshness.json`, `hist/<country>.json`, `attention.json` |
+| CFTC positioning | `cftc-data` | `cftc.json`, `hist.json`, `attention.json` |
 | Drivers (dollar + 15 markets vs 5y) | `drivers-data` | `drivers.json`, `freshness.json` |
-| Trend labels (TL1) | `trend-data` | `labels.json`, `report.txt` |
+| Trend labels (TL1) | `trend-data` | `labels.json`, `report.txt`, `attention.json` |
 | Desk health | `health-data` | `health.json` |
 | Hybrid (dual digitals, correlations) | `hybrid-data` | `hybrid.json`, `brief.json`, `evolving.json`, `implied.json`, `implied/`, `anchors/`, `pairs/`, `evolving/` (~12,700 files) |
 | Vol | `vol-data` | `vol.json`, `brief.json`, `assets/<id>.json`, `ranks/`, `snap/`, `swap/`, `term/` |
-| Technicals | `technicals-data` | `index.json`, `indicators.json`, `brief.json`, `assets/<id>.json`, `indicator-assets/`, `indicator-studies/` |
+| Technicals | `technicals-data` | `index.json`, `indicators.json`, `brief.json`, `assets/<id>.json`, `indicator-assets/`, `indicator-studies/`, `attention.json` |
+| Technicals 4H | `technicals-h4-data` | `h4.json`, `h4_digest.txt`, `attention.json` |
+| Analogs | `analogs-data` | `index.json`, `assets/`, `attention.json` |
+| Desk attention (digest input) | `attention-data` | `desk_attention.json`, `desk_attention.txt` |
 
 ## 2. Private tabs: the whole-dashboard share link's read function (key + approved device)
 

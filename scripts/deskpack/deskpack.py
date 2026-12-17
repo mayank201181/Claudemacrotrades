@@ -11,7 +11,7 @@ no second writer of anything. Every section prints its own failure line instead 
 Sections: 0 INDEX (data-branch freshness), 1 COUNTRIES (releases due yesterday/today with the latest value and its
 comparison, 10-year extremes, central bank and data calendar for the next 7 days), 2 VOL (IV and IV/RV extremes,
 ranges travelling more or less than usual), 3 HYBRID and CORRELATIONS (freshness and adjusted counts; R55, R58, R59 read them),
-4 TECHNICALS (freshness only; information only by the owner's rule, never cited), T TA SUMMARY (C05 per-asset technical state, what changed today), A ALT DATA (US high-frequency reads + ship-tracked trade for 27 economies and 7 chokepoints, HK arrivals; ALERTS first; comparisons only), S SEASONALITY (calendar context), R DESK REFERENCE (Astra base rates).
+4 TECHNICALS (freshness only; information only by the owner's rule, never cited), T TA SUMMARY (C05 per-asset technical state, what changed today), A ALT DATA (US high-frequency reads + ship-tracked trade for 27 economies and 7 chokepoints, HK arrivals; ALERTS first; comparisons only), B DESK ATTENTION (unusual vs own history), S SEASONALITY (calendar context), R DESK REFERENCE (Astra base rates).
 """
 import datetime as dt
 import hashlib
@@ -22,6 +22,8 @@ import urllib.request
 
 RAW = "https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/"
 UA = {"User-Agent": "MacroDesk/DeskPack"}
+ATTENTION_PATH = "attention-data/desk_attention.txt"
+ATTENTION_LIMIT = 2500
 # Daily market series are already in the market pack; the Countries section keeps the macro releases.
 MARKET_BLOCKS = {"markets", "fx_detail", "rates_curve", "energy_commodities", "financial_conditions"}
 SLOW = ("annual", "semiannual", "fiscal monitor", "triennial", "budget", "event", "on change", "schedule")
@@ -29,7 +31,8 @@ SLOW = ("annual", "semiannual", "fiscal monitor", "triennial", "budget", "event"
 
 def get(path, as_json=True, timeout=60):
     with urllib.request.urlopen(urllib.request.Request(RAW + path, headers=UA), timeout=timeout) as r:
-        b = r.read()
+        # Bound the new text feed before decoding (up to four UTF-8 bytes per character).
+        b = r.read(4 * ATTENTION_LIMIT + 1) if path == ATTENTION_PATH else r.read()
     return json.loads(b) if as_json else b.decode("utf-8")
 
 
@@ -230,6 +233,42 @@ def cftc_line(now):
                 "on 156 common weeks, categories overlap")
     except Exception:
         return f"C CFTC · unavailable as of {now.date()} UTC"
+
+
+ATTENTION_MAX_AGE_H = 20
+
+
+def attention_section(now):
+    """Use one published ranking unchanged in this pack and in bundle section 2g."""
+    title = "B DESK ATTENTION"
+    try:
+        text = get(ATTENTION_PATH, as_json=False, timeout=12)
+        if len(text) > ATTENTION_LIMIT:
+            raise ValueError("Oversized edition")
+        header, *rows = text.splitlines()
+        match = re.fullmatch(r"DESK ATTENTION \| (\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\+08:00) \| (10|\d) items?"
+                             r"(?: \| omitted ([a-z4,-]{1,100}))?", header)
+        if not match or len(rows) != int(match[2]):
+            raise ValueError("Incomplete edition")
+        built = dt.datetime.fromisoformat(match[1])
+        age = (now - built).total_seconds() / 3600
+        if age < 0:
+            return f"{title} · STALE · built after cutoff, rows withheld"
+        heading = f"{title} · {built:%Y-%m-%d %H:%M} SGT · {age:.1f}h old"
+        # The edition is rebuilt every morning before 06:40 SGT. Anything older than 20 h means this
+        # morning's publish failed, and yesterday's rows (daily closes, 4H bars) are no longer current.
+        if age > ATTENTION_MAX_AGE_H:
+            return heading + f" · STALE (>{ATTENTION_MAX_AGE_H}h, this morning's edition missing), rows withheld"
+        if match[3]:
+            heading += " · omitted " + match[3]
+        for i, row in enumerate(rows, 1):
+            item = re.fullmatch(r"(\d+)\. (\d{4}-\d\d-\d\d) \S.*", row)
+            if (not item or item[1] != str(i) or not row.isprintable()
+                    or dt.date.fromisoformat(item[2]) > built.date()):
+                raise ValueError("Invalid rank or observation")
+        return "\n".join([heading, *rows]) if rows else heading + " · 0 items"
+    except Exception:
+        return f"{title} · unavailable at {now.astimezone(dt.timezone.utc):%Y-%m-%d %H:%M} UTC"
 
 
 def countries(today, out, index):
@@ -693,6 +732,8 @@ def main(cutoff=None):
             print(cash)
     except Exception:
         print(f"- Asia turnover comparison unavailable on {today}")
+    print()
+    print(attention_section(cutoff))
     print()
     print("S SEASONALITY (historical context only) — " + seasonal_state)
     print("\n".join(seasonal_rows))

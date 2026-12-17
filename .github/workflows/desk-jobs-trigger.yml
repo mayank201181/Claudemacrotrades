@@ -18,6 +18,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
+      - name: Record start of this dispatch for the attention ranking
+        id: morning
+        run: echo "started=$(date -u +%FT%TZ)" >> "$GITHUB_OUTPUT"
       - name: Start hybrid, drivers, technicals, trend labels and history on main (Vol follows Hybrid)
         env:
           GH_TOKEN: ${{ github.token }}
@@ -28,7 +31,7 @@ jobs:
             extra=()
             if [ "$w" = history.yml ]; then extra=(-f 'inputs[mode]=append'); fi
             ok=0
-            for i in 1 2 3 4; do
+            for _ in 1 2 3 4; do
               if gh api -X POST "repos/$REPO/actions/workflows/$w/dispatches" -f ref=main "${extra[@]}"; then
                 echo "$w dispatched"; ok=1; break
               fi
@@ -38,13 +41,28 @@ jobs:
           done
           exit $fail
       # Keep this independent so a failed dispatch cannot skip an existing job.
+      - name: Start the desk attention collector on main
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          STARTED: ${{ steps.morning.outputs.started }}
+        run: |
+          for _ in 1 2 3; do
+            if gh api -X POST "repos/$REPO/actions/workflows/attention.yml/dispatches" \
+                -f ref=main -f "inputs[started]=$STARTED"; then
+              echo "attention.yml dispatched"; exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::attention.yml failed to dispatch"; exit 1
       - name: Start foreign equity flows on main
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
         run: |
-          for i in 1 2 3 4; do
+          for _ in 1 2 3 4; do
             if gh api -X POST "repos/$REPO/actions/workflows/flows.yml/dispatches" -f ref=main; then
               echo "flows.yml dispatched"; exit 0
             fi
@@ -60,7 +78,7 @@ jobs:
           REPO: ${{ github.repository }}
         run: |
           sleep 30
-          for i in $(seq 1 60); do
+          for _ in $(seq 1 60); do
             st=$(gh api "repos/$REPO/actions/workflows/hybrid.yml/runs?per_page=1&event=workflow_dispatch" --jq '.workflow_runs[0].status + " " + (.workflow_runs[0].conclusion // "")')
             echo "hybrid: $st"
             case "$st" in completed*) break;; esac
