@@ -204,6 +204,37 @@ def check_blocks(z):
                     all(b-a >= 12 for a,b in zip(ordered,ordered[1:])), "Block spacing")
 
 
+def check_state_clocks(pages, stamp):
+    """Reject an unreleased observation or a chart contradicting its state."""
+    from . import macro
+    limits = macro.daily_limits(stamp)
+    panels = {}
+    for p in pages:
+        if "state_blocks" in p:
+            z = p["state_blocks"]
+            panel = p["id"].split("-")[1]
+            require(panel not in panels, "Repeated block panel")
+            panels[panel] = z
+            used = {f for block in z["fields"] for f in block if f in limits}
+            observed = z["observed"]
+            require(used == observed.keys() and all(observed[f] and
+                    date.fromisoformat(observed[f]) <= limits[f].date() for f in used), "Daily state clock")
+    for p in pages:
+        prefix, sep, field = p["id"].partition("-input-")
+        if sep and field in limits:
+            ref = p["lines"][0]
+            d = ref.get("observation")
+            z = panels.get(prefix.removeprefix("macro-"))
+            # Legacy overlays can omit their own stamp. When available, the
+            # panel observation is authoritative across all the overlays.
+            if z:
+                require(field in z["observed"] and ref["end"] == z["as_of"] and
+                        (d is None or d == z["observed"][field]), "Inconsistent input chart")
+            if d is not None:
+                require(d[:7] == ref["end"][:7] and d <= ref["end"] and
+                        date.fromisoformat(d) <= limits[field].date(), "Daily chart clock")
+
+
 def check_page(page):
     if "state_blocks" in page:
         check_blocks(page["state_blocks"])
@@ -279,8 +310,10 @@ def verify(folder, previous=None):
     page_ids = {}
     for kind, section in idx["sections"].items():
         pages = get(kind, section["rev"])
-        if kind == "macro" and "analog_context" in idx:
-            require(context(basket,pages) == idx["analog_context"],"Mismatched digest context")
+        if kind == "macro":
+            check_state_clocks(pages, stamp)
+            if "analog_context" in idx:
+                require(context(basket,pages) == idx["analog_context"],"Mismatched digest context")
         require(len(pages) == section["pages"] > 0, "Missing chart pages")
         for page in pages:
             check_page(page)

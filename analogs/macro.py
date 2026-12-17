@@ -20,6 +20,7 @@ from zipfile import BadZipFile, ZipFile
 
 import numpy as np
 import pandas as pd
+from pandas.tseries.holiday import USFederalHolidayCalendar
 import requests
 
 
@@ -46,6 +47,8 @@ MARKETS = ("SPX", "NDX", "US10Y", "US2Y", "US2Y10Y", "DXY", "WTI", "BRENT", "GOL
 UNITS = {"US10Y": "bp", "US2Y": "bp", "US2Y10Y": "bp", "JP10Y": "bp", "UK10Y": "bp", "VIX": "vol points",
          "CAPE": "turns", "Long yield": "bp"}
 LOG = logging.getLogger(__name__)
+FED_DAY = pd.offsets.CustomBusinessDay(calendar=USFederalHolidayCalendar())
+DAILY_MARKETS = {"2s10s": "US2Y10Y", "DXY": "DXY", "Oil": "WTI"}
 
 
 def _get(name, root, offline, blocked):
@@ -209,6 +212,19 @@ def _sources(cache, as_of, offline):
 
 def _day(now):
     return pd.to_datetime(now, utc=True).tz_localize(None).normalize()
+
+
+def daily_limits(now):
+    """Latest eligible daily state observations, even when replaying a newer cache."""
+    from . import markets, rates
+    at = pd.to_datetime(now, utc=True)
+    # H.15 posts at 16:15 ET on Board business days. Allow observations
+    # through the prior Treasury session only. A delayed print stays missing.
+    local = at.tz_convert("America/New_York").tz_localize(None)
+    release = FED_DAY.rollback((local-pd.Timedelta(hours=16, minutes=15)).normalize())
+    last = pd.Timestamp(rates.expected("US", release.tz_localize("America/New_York")))
+    return {"TIPS": last, "CP": last, "2s10s": pd.Timestamp(rates._published("US", at)),
+            "DXY": pd.Timestamp(markets.expected("DXY", at)), "Oil": pd.Timestamp(markets.expected("WTI", at))}
 
 
 def paper_bill(now, cache, *, offline=False):
@@ -417,7 +433,7 @@ def _panel(x, prices, day, design, rank=False, *, due=None):
     detail.update(as_of=min(day,anchor.to_timestamp("M")).date().isoformat(),excluded=excluded,
                   absent=[list(g) for g in design if not set(g).intersection(fields)],
                   observed={f:x.attrs.get("daily_observations",{}).get(f,{}).get(str(anchor))
-                            for f in fields if f in ("TIPS","CP","2s10s","DXY","Oil")})
+                            for f in fields if f in DAILY_MARKETS or f in ("TIPS","CP")})
     method = "midrank" if rank else "IQR/1.349"
     subtitle = (f"{anchor} · {len(fields)} fields · {len(pool)} complete months from {pool.index[0]}. "
                 f"Equal-block RMS, {method}. Matches ≥12 months apart.")
@@ -500,6 +516,15 @@ def pages(series: dict[str, pd.Series], now: pd.Timestamp, cache: Path, *, offli
     """Return dated market and input overlays. Cache is outside the checkout."""
     src = _sources(Path(cache), pd.Timestamp(now), offline)
     day = _day(now)
+    limits = daily_limits(now)
+    # Do not mutate the capture shared by other panels or advance the state
+    # with same-day data that had yet to close or be released at the cutoff.
+    src = {**src, "H15": {k: s[s.index <= limits[k]] for k, s in src.get("H15", {}).items() if k in limits}}
+    series = dict(series)
+    for field, symbol in DAILY_MARKETS.items():
+        if symbol in series:
+            tape = series[symbol]
+            series[symbol] = tape[tape.index <= limits[field]]
     x, prices = _features(series, src, day)
     if x.empty:
         return []

@@ -116,6 +116,14 @@ def states(folder, cache, index, series, refresh, preview):
     at = pd.Timestamp(index["cutoff"])
     day = macro._day(at)
     src = macro._sources(cache,at,not refresh)
+    # Replay the unfiltered cache through the production admission rules too.
+    # At the archived morning cutoff even the preceding close awaited H.15.
+    live = macro.pages(series,at,cache,offline=not refresh)
+    publish.check_state_clocks(live,at)
+    observed = next(p["state_blocks"]["observed"] for p in live if p["id"].startswith("macro-broad-")
+                    and "state_blocks" in p)
+    print("Production replay daily dates", observed)
+    limits = macro.daily_limits(at)
     # Older public editions omit daily H.15 stamps. Restrict each replay to
     # the unique compatible date using the prior-month change in that input
     # alone, never the selected dates. Revised releases are not vintage data.
@@ -123,7 +131,7 @@ def states(folder, cache, index, series, refresh, preview):
     for key in ("CP","TIPS"):
         row = old["macro-broad-input-"+key]["lines"][0]
         stop = pd.Timestamp(row["end"])
-        values = rates[key].loc[:stop]
+        values = rates[key].loc[:min(stop,limits[key])]
         base = values.loc[:stop.to_period("M").start_time-pd.Timedelta(days=1)].iloc[-1]
         candidates = values.loc[stop-pd.Timedelta(days=7):]
         compatible = candidates[(base-candidates-row["y"][-2]).abs()<5.1e-6]
@@ -134,6 +142,7 @@ def states(folder, cache, index, series, refresh, preview):
             assert len(compatible)==1, "No unique compatible H.15 date"
             stamp = compatible.index[0]
         rates[key] = values.loc[:stamp]
+        assert observed[key] == stamp.date().isoformat()
         print("H.15 compatible date",key,stamp.date())
     # The dated US IP seed precedes the revision in the newer Countries tape.
     # Use it for the reference month only, when both stamps and units agree.
