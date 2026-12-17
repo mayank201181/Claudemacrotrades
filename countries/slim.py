@@ -7,6 +7,8 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 import derive
 import comparisons
+import decisions
+import notices
 snap = json.loads(Path(sys.argv[1]).read_text())
 _all = list(csv.DictReader((ROOT / 'source_map.csv').open(encoding='utf-8')))
 pub_ag = {(r['country'], r['splice_into']): r['agency'] for r in _all if r.get('splice_into') and r['status'] == 'PASS'}
@@ -353,6 +355,8 @@ for row in rows:
         else:
             row.update(v=None, d=None, age=None, st='unavailable', note='Next decision not confirmed.')
 comparisons.attach(rows, snap, meta)
+decisions.attach(rows, snap, derive.EURO, decided, untimed_today)
+notices.attach(rows, snap)
 out = {'as_of': snap.get('as_of'), 'cal': cal, 'fetch_utc': snap.get('fetch_utc'), 'rows': rows,
        'ok': sum(r['st'] == 'ok' for r in rows), 'total': len(rows)}
 out['sessions'] = sessions

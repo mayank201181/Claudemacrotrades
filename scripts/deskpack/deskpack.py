@@ -154,6 +154,40 @@ def countries(today, out, index):
     if not k:
         out.append("- none")
 
+    # Section 2g of the bundle carries this verbatim. A later observation is
+    # not evidence that an earlier, differently defined press notice was wrong.
+    if a is not None and 0 <= a <= 1:
+        out.extend(country_evidence(today, rows))
+
+
+def country_evidence(today, rows):
+    decisions, releases, alerts = [], [], []
+    for row in rows:
+        c = row.get("c")
+        if not c or c == "India" or not any(row.get(k) for k in ("decision", "notice", "survey")):
+            continue
+        p = row.get("decision") or {}
+        age = age_days(p.get("sgt") or p.get("date"), today)
+        if (row.get("i") == "policy_rate" and age is not None and 0 <= age <= 10
+                and isinstance(p.get("bp"), (float, int)) and p["bp"] and not p.get("review") and not p.get("retained")
+                and all(p.get(k) is not None for k in ("date", "instrument", "rate", "previous", "fixing", "observed"))):
+            line = (f"- {c} {p['date']} {p['instrument']} decision {p['rate']}% ({p['bp']:+g} bp vs {p['previous']}), "
+                    f"effective {p.get('effective') or 'unverified'}, observed {p['fixing']}% on {p['observed']}")
+            decisions.append((p["fixing"] != p["rate"], p["date"], line))
+        n = row.get("notice") or {}
+        age = age_days(n.get("sgt") or n.get("released"), today)
+        if (age is not None and 0 <= age <= 10 and not n.get("archived") and all(n.get(k) is not None for k in
+                ("released", "issuer", "period", "measure", "status", "value", "unit", "previous", "prior"))):
+            revised = f" → {n.get('revision_status', 'revised')} {n['revised']}" if n.get("revised") is not None else ""
+            releases.append((n["released"], f"- {n['released']} {n['issuer']} {n['period']} {n['measure']} "
+                             f"{n['status']} {n['value']} {n['unit']} vs {n['previous']} {n['prior']}{revised}"))
+        survey = row.get("survey") or {}
+        if survey.get("concept_warning") or (survey.get("due") and survey["due"] < today.isoformat()):
+            alerts.append(f"- BoE survey: verify definition and publication, last verified "
+                          f"{survey.get('published') or 'unknown'}, due {survey.get('due') or 'unknown'}")
+    lines = [r[-1][:210] for r in sorted(decisions, reverse=True)[:2] + sorted(releases, reverse=True)[:1]] + alerts[:1]
+    return ["", "1d PUBLISHED NOTICES (separate from feed observations)", *lines] if lines else []
+
 
 def vol(today, out, index):
     try:

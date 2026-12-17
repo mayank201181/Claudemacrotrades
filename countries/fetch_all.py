@@ -34,6 +34,8 @@ sys.path.insert(0, str(ROOT / 'mod'))
 sys.path.insert(0, str(ROOT))
 import derive
 import comparisons
+import decisions
+import notices
 # FRED times out when sixteen of its CSVs are asked for at once (28 Nov 2026, 39 rows lost): at most two at a time.
 from threading import BoundedSemaphore
 HOST_LIMIT = {host: BoundedSemaphore(limit) for host, limit in {
@@ -547,6 +549,7 @@ def refresh(rows,previous,cutoff,workers,raw,requested_on):
                        last_attempt_utc=requested_on,http=None,source_url='',meta=dict(block=block,agency='Desk calculation',notes=note))
             output[code]=out
     comparisons.capture(output, HIST, row_by_key, prior)
+    notices.capture(output, HIST, row_by_key, prior)
     if raw:
         atomic_write(raw/'requests.json',[{'method':k[0],'request_url':k[1],'headers':json.loads(k[2]),'payload':json.loads(k[3]),**m} for k,(_,m) in known.items()])
     return dict(as_of=cutoff,fetch_utc=requested_on,requests=len(known),series=output),len(known)+sum(len(m.get('previous_attempts',[])) for _,m in known.values())
@@ -570,6 +573,10 @@ def main():
         snapshot,attempts=refresh(read_map(a.map),old,a.as_of,a.workers,a.capture,utc())
         if not any(r.get('state') == 'ok' for r in snapshot['series'].values()):
             raise SystemExit('Countries refresh: zero successful series. Keeping prior snapshot and history.')
+        if a.map.resolve() == (ROOT / 'source_map.csv').resolve():
+            extra = decisions.update(snapshot, old, lambda url: request_body(('GET', url, '{}', 'null'), a.capture))
+            attempts += extra
+            snapshot['requests'] += extra
         atomic_write(a.out,snapshot)
         if a.hist_dir: write_history(snapshot,a.hist_dir,a.prev_hist_dir)
         from collections import Counter

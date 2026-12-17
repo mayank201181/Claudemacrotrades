@@ -1,0 +1,161 @@
+"""Regenerate the reviewed statement pairs. See README for the public-text input format."""
+import csv
+from datetime import datetime, timedelta
+from pathlib import Path
+import re
+import sys
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / 'countries'))
+from decisions import FED, BOE, RBA, fed_rate
+
+# Anchor the clause to the steering instrument. The other facilities, dissents,
+# forecasts and other percentages in a decision are not policy observations.
+RULES = {
+    RBA: ('Cash rate target', r'cash rate target (?:unchanged at|by \d+ basis points to) @ per cent'),
+    'Brazil': ('Selic target', r'maintains the Selic rate at @%'),
+    'Canada': ('Overnight target', r'target for the overnight rate by \d+ basis points to @%'),
+    'Euro area': ('ECB deposit facility', r'interest rates on the deposit facility.{1,120}?(?:unchanged at|increased to) @%'),
+    'Indonesia': ('BI-Rate', r'BI-Rate Raised \d+ bps to @%'),
+    'Japan': ('Uncollateralised overnight call target ≈', r'overnight call rate to remain at around @ percent'),
+    'Malaysia': ('Overnight policy rate', r'Overnight Policy Rate \(OPR\) at @%'),
+    'Mexico': ('Overnight interbank target', r'overnight interbank interest rate (?:by \d+ basis points to|at) @%'),
+    'New Zealand': ('Official Cash Rate', r'(?:Official Cash Rate \(OCR\) by \d+ basis points to|hold the OCR at) @ percent'),
+    'Philippines': ('Target reverse repo', r'Target Reverse Repurchase \(RRP\) Rate by \d+ basis points to @ percent'),
+    'South Africa': ('SARB policy rate', r'policy rate (?:unchanged, at|by \d+ basis points, to) @%'),
+    'South Korea': ('Base Rate', r'Base Rate (?:by \d+ basis points from [\d.]+% to|unchanged at) @%'),
+    'Switzerland': ('SNB policy rate', r'SNB policy rate unchanged at @%'),
+    'Taiwan': ('Discount rate', r'discount rate,.{1,105}?temporary accommodations unchanged at @%'),
+    'Thailand': ('Policy rate', r'maintain the policy rate at @ percent'),
+    BOE: ('Bank Rate', r'Bank rate (?:increased to|maintained at) @%'),
+    FED: ('Fed funds target midpoint', None),
+}
+SHORT = {FED: 'US', BOE: 'UK', 'Euro area': 'Euro', 'New Zealand': 'NZ'}
+US_DATE = r'([A-Z][a-z]+ \d+, \d{4})'
+YMD = r'(\d{4}-\d\d-\d\d)'
+
+
+def source(name):
+    path = Path(sys.argv[1]) / ('exa' + name.replace(' ', '_') + '.txt')
+    url, body = path.read_text().split('\n', 1)
+    assert url.startswith('URL: https://')
+    return url[5:], ' '.join(body.split())
+
+
+def get(pattern, statement):
+    m = re.search(pattern, statement, re.I)
+    if not m:
+        raise ValueError(pattern + ' missing from ' + statement[:100])
+    return m[1]
+
+
+def parse(c, old=False):
+    name = SHORT.get(c, c.replace(' ', ''))+'Prior' if old else ('CAmeeting' if c == 'Canada' else c)
+    if c == 'Philippines':
+        name = c
+    url, text = source(name)
+    if c == 'Philippines':
+        text = re.split(r'(?=\| \d{4}-\d\d-\d\d \| The Monetary Board)', text)[1+int(old)]
+        d = get(YMD, text)
+    elif c == 'Brazil':
+        d = get(r'(?:Published |Publication date: )(\d+/\d+/\d{4})', text)
+    elif c in ('Japan', 'Mexico'):
+        d = get(US_DATE, text)
+    elif c == 'South Africa' or old and c == BOE:
+        d = get(r'(?:DELIVERY ## |Published on )(\d+ [A-Za-z]+ \d{4})', text)
+    else:
+        d = get('Published: '+YMD, text)
+    pattern = RULES[c][1]
+    rate = fed_rate(text)[0] if c == FED else float(get(pattern.replace('@', r'([\d.]+)'), text))
+    return url, text, day(d), rate
+
+
+def day(value):
+    fmt = '%m/%d/%Y' if '/' in value else '%B %d, %Y' if ',' in value else (
+        '%Y-%m-%d' if '-' in value else '%d %B %Y')
+    return datetime.strptime(value, fmt).date()
+
+
+def pair(c):
+    url, text, d, rate = parse(c)
+    old, before, prior, v = parse(c, True)
+    assert prior < d
+    bp = round((rate-v)*100, 4)
+    tz = schedule[c]['tz']
+    effective, evidence, clock, kind, clock_link = None, '', '', '', ''
+    if c == FED:
+        evidence, note = source('USimpl')
+        effective = day(get('Effective '+US_DATE+', the Federal Open Market Committee directs', note))
+        assert 'target range of '+fed_rate(text)[1]+' percent' in note and 'For release at 2:00 p.m.' in text
+        clock, kind, clock_link = '14:00', 'release', url
+    elif c == BOE:
+        evidence, table = source('UKhistory')
+        assert float(get(d.strftime(r'%d %b %y')+r' \| ([\d.]+)', table)) == rate
+        effective, clock, kind, clock_link = d, '12:00', 'usual', checked('GBtime', '12 noon')
+    elif c == RBA:
+        evidence, table = source('RBAhistory')
+        effective = d + timedelta(days=1)
+        assert float(get(effective.strftime('%-d %b %Y')+r' \| [\d.]+ \| ([\d.]+)', table)) == rate
+        clock, kind, clock_link = '14:30', 'usual', checked('RBAhistory', '2.30 pm')
+    elif c == 'Canada':
+        evidence = checked('CAhistory', 'a change takes effect the day after its announcement')
+        effective = d + timedelta(days=1)
+        clock, kind, clock_link = '09:45', 'scheduled', checked('CanadaNow', '09:45 (ET)')
+    elif c == 'Brazil':
+        evidence, table = source('BRstatus')
+        effective = day(get(d.strftime('%m/%d/%Y')+r' \| n/a \| ([\d/]+) - \|', table))
+        clock, kind, clock_link = '18:30', 'earliest', checked('BRtime', 'a partir das 18h30')
+    elif c == 'Euro area':
+        effective, evidence = day(get(r'with effect from (\d+ \w+ \d{4})', before)), old
+        clock, kind, clock_link = '14:15', 'usual', checked('EAclock', '14:15 CET')
+    elif c == 'Japan':
+        effective, evidence = day(get('effective from '+US_DATE, before)), old
+    elif c == 'Indonesia':
+        clock = datetime.strptime(get(d.strftime('%m/%d/%Y')+r' (\d+:\d+ [AP]M)', text), '%I:%M %p').strftime('%H:%M')
+        kind, clock_link = 'posted', url
+    elif c == 'South Africa':
+        effective, evidence = day(get(r'effective from (\d+ \w+)', before)+prior.strftime(' %Y')), old
+        clock, kind, clock_link = '15:00', 'webcast', checked('ZAclock', d.strftime('%Y/%m/%d - 15:00'))
+    elif c == 'Mexico':
+        effective, evidence = day(get('effective '+US_DATE, text)), url
+        clock, kind, clock_link = '13:00', 'scheduled', checked('MXtime', '13:00')
+    elif c == 'New Zealand':
+        clock, kind, clock_link = '14:00', 'scheduled', checked('NZeffective', 'At 2pm NZT')
+    elif c == 'Malaysia':
+        assert 'before 1500' in text
+        clock, kind, clock_link = '15:00', 'embargo', url
+    elif c == 'South Korea':
+        evidence, table = source('KReffective')
+        assert float(get(d.strftime('%Y%m%d')+r' StatisticSearch.row\[\d+\].DATA_VALUE: ([\d.]+)', table)) == rate
+        effective = d
+    elif c == 'Philippines':
+        evidence, table = source('PHpolicy')
+        effective = day(get(r'MB-approved interest rates effective (\d+ \w+ \d{4})', table))
+    elif c == 'Switzerland':
+        clock, kind, clock_link = schedule[c]['decision_time_local'], 'scheduled', schedule[c]['source_url']
+    elif c == 'Thailand':
+        clock, kind, clock_link = '14:00', 'usual', checked('THtime', '14.00 (GMT+7)')
+    # An explicit statement move is displayable without knowing its implementation date.
+    # Never infer one from two levels when that date is unknown.
+    quoted = bool(not effective and bp)
+    if quoted:
+        assert int(get(r'(?:Raised |increased by )(\d+) (?:bps|basis points)', text)) == bp
+    if effective:
+        assert (prior if bp == 0 else d) <= effective <= d + timedelta(days=7)
+    return dict(country=c, instrument=RULES[c][0], date=d, rate=rate, previous=prior, prior=v,
+                bp=bp, quoted='yes' if quoted else '', effective=effective, clock=clock, kind=kind, tz=tz, link=url, prior_link=old,
+                evidence=evidence, time_source=clock_link)
+
+
+def checked(name, token):
+    url, text = source(name)
+    assert token in text
+    return url
+
+
+with (ROOT / 'countries/cb_meetings.csv').open() as file:
+    schedule = {r['country']: r for r in csv.DictReader(file) if r['event_type'] == 'policy decision'}
+rows = [pair(c) for c in RULES]
+writer = csv.DictWriter(sys.stdout, rows[0].keys(), lineterminator='\n')
+writer.writeheader()
+writer.writerows(rows)

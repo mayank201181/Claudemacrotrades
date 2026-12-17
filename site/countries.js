@@ -290,6 +290,37 @@
     const precise = x => Number.isFinite(x)
       ? x.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:4}) : '—';
     const signed = x => (x > 0 ? '+' : '') + precise(x);
+    if (r.notice) {
+      const p = r.notice;
+      const label = `${p.archived ? 'Archived · ' : ''}${p.issuer} · ${p.measure} · ${p.period} ${p.status} ${p.value} ${p.unit}`;
+      const time = p.local ? `${p.released} ${p.kind} ${p.local} / ${p.sgt} SGT` : `${p.released} · time unverified`;
+      const earlier = `${p.previous} prior ${p.prior} (${p.prior_status}, ${p.prior_date})`;
+      const revision = Number.isFinite(p.revised)
+        ? evidence(p.revision_link, `${p.revision_status} ${p.revised} on ${p.revision_date}`, esc) : 'revised prior —';
+      const poll = Number.isFinite(p.forecast) && p.cutoff && p.forecast_source && p.forecast_link
+        ? ' · ' + evidence(p.forecast_link, `${p.forecast_source} ${p.forecast} ${p.unit} · cutoff ${p.cutoff.replace('T', ' ')} local`, esc) : '';
+      lines.push(evidence(p.link, label, esc) + ' · ' + evidence(p.time_source, time, esc) +
+        '<br>' + evidence(p.prior_link, earlier, esc) + ' → ' + revision + poll + (p.note ? ' · ' + esc(p.note) : ''));
+    }
+    if (r.vintage) {
+      const v = r.vintage;
+      const first = `${r.ag} · feed first seen ${v.first} on ${v.first_seen.slice(0, 10)} UTC`;
+      const prior = v.previous ? ` · ${v.previous} first seen ${v.prior} on ${v.prior_seen.slice(0, 10)} UTC` : '';
+      const revised = Number.isFinite(v.revised) ? ` → ${v.revised} on ${v.revised_seen.slice(0, 10)} UTC` : '';
+      lines.push(esc(`${first} · latest ${r.v} on ${v.observed.slice(0, 10)} UTC${prior}${revised}`));
+    }
+    if (r.decision) {
+      const p = r.decision;
+      const move = Number.isFinite(p.bp) ? ` · ${p.bp > 0 ? '+' : ''}${p.bp} bp` : '';
+      const clock = p.local ? evidence(p.time_source, `${p.kind} ${p.local} / ${p.sgt} SGT`, esc) : 'time unverified';
+      const effect = p.effective ? evidence(p.evidence, 'effective ' + p.effective, esc)
+        : p.bp === 0 ? 'held' : 'effective date unverified';
+      const release = evidence(p.link, `${p.instrument} · ${p.date} decision ${p.rate}%${move}`, esc);
+      const fixing = esc(`${p.basis} observation ${p.fixing}% on ${p.observed}${p.retained ? ' (retained)' : ''}`);
+      const review = p.review ? '<span class="lagtag">Historical · verify later decision</span>' : '';
+      const prior = evidence(p.prior_link, `previous ${p.prior}% on ${p.previous}`, esc);
+      lines.push((r.i === 'policy_rate' ? `${release} · ${prior}<br>${clock} · ${effect} · ` : `${release} · `) + fixing + review);
+    }
     if (r.rate_context) {
       const {basis, bp, date, meeting} = r.rate_context;
       lines.push(esc(`${basis}${meeting ? ' · ' + meeting : ''} · ${Number.isFinite(bp) && date < r.d
@@ -332,6 +363,8 @@
     const arrow = r.dir === 'up' ? '▲' : r.dir === 'down' ? '▼' : r.dir === 'flat' ? '■' : '';
     const previous = r.chg == null && r.prev && Number.isFinite(r.prev.change) && r.prev.date < r.d;
     const rate = r.i === 'policy_rate';
+    const value = rate && r.decision && r.c !== 'India' && Number.isFinite(r.v) && +r.v.toFixed(2) !== r.v
+      ? String(r.v) : fmt(r.v);
     const delta = previous ? r.prev.change * (rate ? 100 : 1) : r.chg;
     const suffix = !previous ? '' : rate ? ' bp' : /%|percent/i.test(r.u) ? ' pp' : '';
     const chg = delta == null ? '' : `${arrow} ${delta > 0 ? '+' : ''}${fmt(delta)}${suffix}`;
@@ -355,7 +388,7 @@
     }
     return `<div class="cty-row${kept ? ' kept' : ''}${stale || r.pending || sessionWarning(r) ? ' stale' : ''}" data-k="${esc(r.c + '|' + r.i)}">
       <div>${name}${sessionBadge(r, esc)}</div>
-      <div class="v">${esc(fmt(r.v))}<span class="u">${esc(r.u)}</span></div>
+      <div class="v">${esc(value)}<span class="u">${esc(r.u)}</span></div>
       <div class="d">${esc(ddate(r.d))}</div>
       <div class="chg ${noBase ? 'no-base' : r.chg != null ? 'three' : ''} ${r.dir === 'up' ? 'pos' : r.dir === 'down' ? 'neg' : ''}">${noBase ? 'No 3m change' : esc(chg)}${previous ? `<small>vs ${esc(ddate(r.prev.date))}</small>` : ''}</div>
       <div class="pc">${pc}</div>${contextHtml(r, esc)}</div>`;

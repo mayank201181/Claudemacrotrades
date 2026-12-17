@@ -63,3 +63,70 @@ if args.live:
     prior = s['rate_context']['date']
     assert abs(s['rate_context']['bp'] - (value - dict(data)[prior])*100) < 1e-5
     print('G4-24', end, s['rate_context'])
+
+import decisions as d
+d.attach(visible, snap, feeds.derive.EURO, {}, {})
+pairs = [r for r in visible if r['i'] == 'policy_rate' and 'decision' in r]
+for r in pairs:
+    p = r['decision']
+    assert r['c'] != 'India' and p['previous'] < p['date'] <= snap['as_of']
+    assert p['observed'] == r['d'] and abs(p['fixing'] - r['v']) < .0001
+    assert abs((p['rate'] - p['prior'])*100 - p['bp']) < .0001
+print('G4-22', len(pairs), 'decision pairs, earlier fixings',
+      [(r['c'],r['d']) for r in pairs if r['d'] < r['decision']['date'] and r['decision']['rate'] != r['v']])
+assert pairs
+if args.live:
+    def download(url):
+        body, info = feeds.request_body(('GET', url, '{}', 'null'))
+        assert info['http'] == 200, url
+        return body.decode('utf-8', 'replace')
+    ledger = d.archive({})
+    for c in (d.BOE, d.RBA, d.FED):
+        p = ledger[c]
+        prior = dict(p, date=p['previous'], rate=p['prior'], link=p['prior_link'])
+        assert d.current(c, p['date'], prior, download) == p
+        print('G4-22', c, p['date'], 'effective', p['effective'], p['bp'], 'bp')
+
+import notices
+notices.attach(visible, snap)
+events = [r for r in visible if 'notice' in r]
+matched = []
+for r in events:
+    n = r['notice']
+    assert n['previous'] < n['period'] < n['released'] <= snap['as_of'] and n['sgt']
+    if n.get('forecast') is not None:
+        assert n['cutoff'] < n['released']+'T'+n['clock'] and n['forecast_link'].startswith('https://')
+    if not n['note'] or r['c'] == 'Mexico':
+        if r['d'] == n['period']:
+            match = n['value']
+        elif r['d'] == n['previous']:
+            match = n['revised'] if r['c'] == 'Japan' else n['prior']
+        else:
+            continue
+        assert abs(r['v'] - match) < (0.05 if r['c'] == 'South Africa' else 0.005)
+        matched.append(r['c'])
+assert len(events) == len(notices.PUBLICATIONS) and matched
+print('G4-23', len(events), 'linked notices, matched feed readings', matched)
+
+# Rebuild the pinned publication from its unmodified public input. No publisher,
+# object-store or authenticated history endpoint is called by this check.
+if (args.public / 'hist').is_dir():
+    import market_history
+    import shutil
+    import subprocess
+    import tempfile
+    old = json.loads((args.public / 'countries.json').read_bytes())
+    with tempfile.TemporaryDirectory() as temp:
+        out = Path(temp)
+        shutil.copytree(args.public / 'hist', out / 'hist')
+        shutil.copyfile(args.public / 'snapshot.json', out / 'snapshot.json')
+        subprocess.run([sys.executable, ROOT / 'countries/slim.py', out / 'snapshot.json',
+                        out / 'countries.json'], check=True)
+        market_history.audit(out)
+        rebuilt = json.loads((out / 'countries.json').read_bytes())
+        assert old['cal'] == rebuilt['cal']
+        for prior, current in zip(old['rows'], rebuilt['rows'], strict=True):
+            assert all(current[k] == v for k, v in prior.items()), (prior['c'], prior['i'])
+            if prior['c'] == 'India':
+                assert prior == current
+        print('Public history audit and legacy fields verified on', len(rebuilt['rows']), 'rows')
