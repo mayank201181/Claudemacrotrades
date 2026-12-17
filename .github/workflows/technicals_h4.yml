@@ -1,10 +1,12 @@
 # 4-hour frame for the Technicals and Trend tabs (owner's ask, 15 Dec 2026). Publishes h4.json (price-free:
-# confluence tallies, TL1 states on 4-hour bars, clocks) to the branch `technicals-h4-data`. Hourly at :12 so a
+# confluence tallies, TL1 states on 4-hour bars, clocks) to the branch `technicals-h4-data`. At :12 and :42 so a
 # completed 4-hour bar on the New York 17:00 grid is picked up within about an hour; GitHub schedules can fire late.
+# 17 Dec 2026: the :12 slot alone fired five times in 24 h and the edition expired; a second slot was added and
+# Desk health (scripts/desk_health.py) re-runs this job once its edition is 75 minutes old.
 name: Technicals 4H
 on:
   schedule:
-    - cron: '12 * * * 0-5'
+    - cron: '12,42 * * * 0-5'
   push:
     branches: [main]
     paths: ['technicals/h4.py', 'technicals/h4_digest.py', '.github/workflows/technicals_h4.yml']

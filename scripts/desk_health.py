@@ -41,6 +41,12 @@ TAB = dict(technicals="Technicals", hybrid="Hybrid", vol="Vol", drivers="Drivers
 # session counts as due. Before that the previous session is the bar.
 DUE_SGT = (7, 15)
 MAX_DISPATCH = 3
+# 17 Dec 2026: the hourly Technicals 4H schedule fired only five times in 24 h (23:01 then 03:12 UTC), so its
+# publication passed the 3 h expiry and both the Technicals and Trend buttons showed the warning from 10:01 to
+# 11:13 SGT. The watchdog now re-runs it once the edition is H4_REFRESH old, well before it expires, with a cap
+# sized for an hourly job.
+H4_REFRESH = timedelta(minutes=75)
+DISPATCH_CAP = {"technicals_h4.yml": 20}
 # 15 Dec 2026: the 06:07 SGT jobs start minutes after the 17:00 New York close, before many sources carry it, so a
 # current tab can still hold dozens of lines one session behind (Hybrid 63 stale at 06:20 SGT; Technicals 90 -> 33
 # on a 07:50 SGT re-run). A tab with at least REFRESH_MIN such lines is re-run once per Singapore day, from
@@ -230,7 +236,7 @@ def series_build(doc, now):
 
 
 def publication_tab(branch, doc, now):
-    """Monitor these public editions only. No dispatch or retry policy for them."""
+    """Monitor these public editions. Only the hourly 4H edition is re-run by the watchdog."""
     now = now.astimezone(UTC)
     if branch == "seasonality":
         # The derived artifact follows History. Match the site's 20:00 NY grace.
@@ -260,9 +266,12 @@ def publication_tab(branch, doc, now):
         rows = len(doc["assets"])
     if not rows or built > now + timedelta(minutes=5):
         raise ValueError("Empty or future publication")
+    repair = None
+    if branch == "technicals-h4" and (observed < due or (not weekend and now - built > H4_REFRESH)):
+        repair = WORKFLOW[branch]
     return dict(tab=TAB[branch], branch=branch, status="fail" if observed < due else "ok",
                 as_of=observed.isoformat(), expected=due.isoformat(), generated_utc=built.isoformat(),
-                rows=rows, repair=None)
+                rows=rows, repair=repair)
 
 
 def trend_tab(doc, expected):
@@ -419,7 +428,7 @@ def repair(tabs, now, token, previous):
         entry = dict(sgt_date=today, utc=now.isoformat(timespec="seconds"), workflow=wf)
         if wf in refresh:
             entry["why"] = "refresh"
-        if sum(x["workflow"] == wf and x.get("result") == "dispatched" for x in log) >= MAX_DISPATCH:
+        if sum(x["workflow"] == wf and x.get("result") == "dispatched" for x in log) >= DISPATCH_CAP.get(wf, MAX_DISPATCH):
             entry["result"] = "cap reached"
         else:
             try:
