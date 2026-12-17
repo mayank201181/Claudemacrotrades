@@ -10,7 +10,6 @@ from urllib.request import urlopen
 import numpy as np
 import pandas as pd
 from drivers_live import build as d
-from technicals import feeds
 
 RAW = "https://raw.githubusercontent.com/"
 # Both market archive revisions are documented in flows/methods.md.
@@ -34,6 +33,7 @@ def market(file, cut):
 
 def hourly(key, now):
     # Dukascopy BID is a public independent session check, not the producer's Yahoo mark.
+    from technicals import feeds
     with TemporaryDirectory() as folder:
         feeds.duka_request(key, Path(folder), int(now.timestamp()) - 1, 6500)
         q = feeds.duka_frame(key, Path(folder)).dropna().tz_convert(d.NY)
@@ -84,30 +84,30 @@ def tokyo(levels, now):
           "correlations", 2*len(keys), "model contributions", 2*len(names))
 
 
-def frozen(levels, now):
-    # Compare the actual publisher with a separate centred least-squares solution.
+def publisher(levels, now):
+    """Use the same calendar filtering and audited writer for real and synthetic replays."""
     from unittest.mock import patch
     from contextlib import redirect_stderr
     from drivers_live.audit import audit
 
-    # The archives can carry Treasury yields over bond holidays. Match
-    # completed_daily_series before replacing the production fetcher.
+    # Archives can carry Treasury yields over bond holidays.
     symbols = {}
     for k, series in levels.items():
         if k in d.YAHOO:
             cal, due = d.symbol_calendar(k, "drivers"), d.completed_day(k, now)
             symbols[d.YAHOO[k][1]] = series[[day <= due and d.is_session(cal, day) for day in series.index]]
 
-    def unavailable(*_):
-        raise ValueError("Outside replay universe")
-
-    def fetch(sym):
-        return symbols[sym]
-
-    with TemporaryDirectory() as folder, patch.multiple(d, NOW=now, yahoo=fetch, ust2y=unavailable,
-            cftc_usd=unavailable), patch.object(d.time, "sleep", lambda _: None), redirect_stderr(io.StringIO()):
+    with TemporaryDirectory() as folder, redirect_stderr(io.StringIO()), patch.multiple(
+            d, NOW=now, yahoo=symbols.__getitem__, ust2y=lambda: levels["US2Y"],
+            ecb2y=lambda: levels["DIFF_EUR"], jgb2y=lambda: levels["DIFF_JPY"],
+            cftc_usd=lambda *_: {}), patch.object(d.time, "sleep", lambda _: None):
         doc = d.build(folder)
         audit(Path(folder) / "drivers.json")
+        return doc
+
+
+def frozen(levels, now):
+    doc = publisher(levels, now)
     target = next(t for t in doc["targets"] if t["key"] == "SPX")
     out, model = target["freeze"], target["model"]
     assert "reason" not in out, out.get("reason")
