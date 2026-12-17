@@ -511,6 +511,29 @@ To reproduce, keep the two source series from `realtime_sources.csv` in `$C09_WO
 python research/c09/survey_vintages.py --issues "$SCHEDULED" --decisions "$DECISIONS" --check
 ```
 
+### When did the missing turns appear?
+
+**Eight of 23 Q03 downturns stayed absent from the scheduled date through the end of the market window.** These eight account for 16.0 of the 35.4 points of US lift. The chart keeps the original weights. It asks when the same historical assessment could be reproduced. It does not rescore the market.
+
+![Q03 release history for every original US case, including the eight cases still missing at the end.](revision_path.svg)
+
+| First appearance from the scheduled assessment onward | Q03 cases | Contribution to full lift, pp |
+|---|---:|---:|
+| On schedule | 13 | +13.95 |
+| Later, by the decision | 1 | +2.90 |
+| After the decision, by session 63 | 1 | +2.56 |
+| After session 63 | 8 | +16.04 |
+
+* **Q03.** Seven of those eight downturns first appear after the window. The other one, November 2002, shows why the clock matters. The up-to-date history on 6 September showed the downturn. The 4 October issue removed it one day before the scheduled assessment. It returned on 6 June 2003. Among all 23 assignments only four show the same sign on every complete check through the cut. All 23 are present in the final vintage.
+* **If the desk saves one reading per month.** Keeping each month's first observation on the Employment Situation calendar reproduces only six of the 23 assignments. Nine of the 23 decision windows contain any qualifying downturn this way, compared with 16 using single complete histories on the scheduled dates. Across the [676 assessments](hours_reports.csv), both methods have 674 complete histories. September and October 2025 arrived after their respective deadlines. On the complete histories, 48 of 101 original nonzero signs agree using separately saved observations, against 60 using the scheduled vintage. A different turn in a window could also change the onset.
+* **Q11 and Q01.** The activity upturn assigned to Q11 in January 2022 was absent through the 1 June endpoint. The [11 January 2023 vintage](https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=GACDFSA066MSFRBPHI&vintage_date=2023-01-11&cosd=2021-06-01&coed=2021-12-01) has no turn. The [12 January vintage](https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=GACDFSA066MSFRBPHI&vintage_date=2023-01-12&cosd=2021-06-01&coed=2021-12-01) does, 370 days after the scheduled date. The 2023 case agrees throughout. All six covered Q01 assignments agree at the decision and endpoint. The March 2020 case later disappeared on 11 January 2024 and returned on 9 January 2025.
+
+**Method.** The [31 assignments](revision_path.csv) cover all available US cases for these three inputs. Each [dated sign](revision_signs.csv.gz) keeps the reference month fixed. The initial sign uses the earliest complete history checked, including earlier months as then revised. The saved sign instead keeps one early observation per month. The scheduled and decision histories are the originals from the survey check. A blank sign means that a required month had yet to appear. A zero means no turn. The end date is the original terminal session, including the wait for the first session after the decision.
+
+The [additional requests](revision_editions.csv.gz) include 630 histories on employment or Philadelphia release dates, endpoints and the cut. Each of the 62 observed changes was narrowed to consecutive days with 75 additional requests. A further 232 shorter hours histories complete the 702-date payroll calendar. These are daily ALFRED comparisons, with no intraday timestamp. A change that reversed between two equal observations could go undetected. The first complete and last uninterrupted dates refer only to the editions checked.
+
+**Replay.** Use the Employment Situation dates in `$C09_WORK/release-audit/standard/dates/50.txt`. Keep the survey files above in `$C09_WORK/survey-audit/issues` and `$C09_WORK/survey-audit/decision-captures`. Store the additional URL-to-CSV JSON dictionaries under `$C09_WORK/hours-revisions/`. Use `initial/issues` for role `initial`, `refine/issues` for `trace` and `issues` for the rest. Run `python research/c09/revision_path.py --check`. The chart alone uses only the public case contributions and signed records.
+
 ### What changes when reports are saved separately?
 
 **Q13 depends on the treatment of revisions.** Both ALFRED histories available on 7 November and 16 December 2026 support the assigned downturn in the annual change in Philadelphia Fed new orders. A record built from one early observation per month has no qualifying downturn on any of the eight assessments in the window. The market filter already held Q13 off on 16 December. This distinction matters if SPX finishes the month above its 200-session average.

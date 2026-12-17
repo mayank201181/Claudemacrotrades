@@ -33,6 +33,7 @@
 | [Publication cutoffs](prefix_check.csv), [each signal](prefix_clocks.csv.gz), [receipt](prefix_receipt.json) | [Rebuilding at every release](replication.md#rebuilding-at-every-release) for the 5,763 constructed discovery histories. The 175 inherited C08 histories are identified separately |
 | [Inherited records](inherited_check.csv), [additional inputs](inherited_inputs.csv.gz) | [Source coverage for all 175 C08 histories](replication.md#inherited-discovery-records). Three mutually exclusive counts separate full input reconstruction, timing only and signed calendar only |
 | [Survey and labour vintages](survey_vintages.csv), [dated uses](survey_uses.csv), [input hashes](survey_inputs.csv.gz) | [Dated signs](replication.md#what-was-visible-in-the-survey-and-labour-data) of six monthly inputs, on their original schedules and again for the exact assigned reference month at each available decision. A blank sign means unverified. A zero means no turn |
+| [Factory hours chart](revision_path.svg), [31 assignments](revision_path.csv), [changes](revision_signs.csv.gz), [monthly records](hours_reports.csv), [hashes](revision_editions.csv.gz) | [When the turns appeared](replication.md#when-did-the-missing-turns-appear) in employment and Philadelphia Fed releases. Eight Q03 assignments stayed absent from the scheduled day through the end of the 63 sessions |
 | [Saved monthly reports](survey_history.csv.gz), [additional hashes](survey_reports.csv.gz) | [The Q13 turn depends on how historical revisions are handled](replication.md#what-changes-when-reports-are-saved-separately). Two full monthly histories, two calendars, individual issues and an earlier OECD version check the original assessments |
 | [Claims dates](claims_audit.csv), [gaps](claims_gaps.csv), [input hashes](claims_issues.csv.gz) | [First prints and revisions](replication.md#when-the-claims-turns-disappear) on 87 Q02, Q05 and Q14 assignments and 254 incomplete histories |
 | [Sahm inputs](sahm_history.csv.gz) | [Dated unemployment histories](replication.md#could-the-sahm-input-have-been-calculated) and checks on each of the 25 assignments, including dates before publication of the indicator |
@@ -115,6 +116,7 @@ python -I research/c09/release_evidence.py
 python -I research/c09/control_dates.py
 python research/c09/evidence.py
 python research/c09/lift_breakdown.py
+python research/c09/revision_path.py --chart
 python research/c09/horizon_paths.py
 python research/c09/month_end.py
 python -I research/c09/odds_chart.py

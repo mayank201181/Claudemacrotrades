@@ -144,12 +144,12 @@ def front(data):
     assert len(top) == 15 and {r["grade"] for r in top} == {"B"}
     cautions = {
         "Q02": "Direct AUD and yen lost lift. [Only 6/10 recent turns](replication.md#when-the-claims-turns-disappear) survive in the decision vintage.",
-        "Q03": "[10/23 hours turns](replication.md#what-was-visible-in-the-survey-and-labour-data) were absent on schedule. They account for [21.5 pp](lift_breakdown.svg) of lift. Misses rose a median 9.57%.",
+        "Q03": "Ten turns were absent on schedule. [Eight stayed absent through session 63](revision_path.svg), accounting for 16.0 pp of lift. Misses rose a median 9.57%.",
         "Q07": "Only ten held dates. [Both ISM legs](replication.md#how-much-of-the-ism-history-can-be-checked) have dated calendar support for 6/24 US cases.",
         "Q08": "The confidence history is revised and lagged.",
         "Q09": "Lift falls from 32.2 pp to 11.1 at 63 sessions and 4.0 at 126.",
         "Q10": "Only six of 14 held markets beat their base.",
-        "Q11": "One extra day takes 13/13 to 8/12. The calendar lacks a qualifying Philly turn in January 2008 and April 2022.",
+        "Q11": "One extra day takes 13/13 to 8/12. The April 2022 Philly input first appears in the [January 2023 archive](replication.md#when-did-the-missing-turns-appear).",
         "Q12": "Eight misses rose a median 18.53%. The full sample averaged +0.14%.",
         "Q13": "Only 3/23 turns have dated ALFRED support. A 30-day delay cuts lift to 6.9 pp.",
         "Q14": "Eight onsets came from the state changing with no new qualifying turn.",
@@ -430,9 +430,10 @@ def release_table(data):
         "For July 1998 the curve's availability is still uncertain.",
         "Q09's 18 August permit turn has dated support. Half of its historical assignments use the "
         "older revised series. For Q03, three of ten missing hours turns had a different qualifying "
-        "turn in the window and seven had none. For Q11 a separate "
+        "turn in the window and seven had none. [Eight stayed missing through the end](revision_path.svg), "
+        "accounting for 16.0 pp of the original lift. For Q11 a separate "
         "[survey calendar](replication.md#what-changes-when-reports-are-saved-separately) lacks any qualifying "
-        "activity upturn for January 2008 or April 2022. ALFRED covers the latter and also shows no turn. "
+        "activity upturn for January 2008 or April 2022. ALFRED covers the latter. The turn [appears in January 2023](replication.md#when-did-the-missing-turns-appear). "
         "The additional calendar check leaves the evidence counts above unchanged. "
         "[Each input and source](release_evidence.csv) · [Survey vintages](survey_uses.csv) · "
         "[Manufacturing calendars](ism_timing.csv)",

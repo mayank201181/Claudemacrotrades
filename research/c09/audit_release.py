@@ -1082,6 +1082,139 @@ def survey_replay():
     print("Six vintage checks cover 4,023 assessments, 138 historical assignments and three at the cut.")
 
 
+def revision_checks():
+    """Reconstruct the switch dates and timing from the signed release ledger."""
+    paths = keyed("revision_path", "id", "decision")
+    uses = {
+        (r["id"], r["decision"]): r
+        for r in rows("survey_uses")
+        if r["id"] in {"Q01", "Q03", "Q11"} and r["status"] != "prior" and r["sample"] == "discovery"
+    }
+    assert paths.keys() == uses.keys() and len(paths) == 31
+    with gzip.open(ROOT / "flag_history.csv.gz", "rt") as f:
+        ends = {(r["id"], r["decision"]): r["end"] for r in csv.DictReader(f) if r["status"] == "fresh"}
+    with gzip.open(ROOT / "revision_editions.csv.gz", "rt") as f:
+        issues = list(csv.DictReader(f))
+    assert len(issues) == len({x["url"] for x in issues})
+    main, trace, initial = set(), set(), set()
+    for x in issues:
+        assert re.fullmatch(r"[a-f0-9]{64}", x["sha256"])
+        assert x["url"].startswith(
+            "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id="
+            + x["series"]
+            + "&vintage_date="
+            + x["asof"]
+            + "&cosd="
+        )
+        assert x["last"] <= x["asof"] <= str(CUT)
+        if x["role"] == "trace":
+            trace.add((x["series"], x["asof"], x["last"]))
+        elif x["role"] == "initial":
+            assert x["series"] == "AWHMAN"
+            initial.add(x["asof"])
+        else:
+            main.add((x["series"], x["asof"]))
+    assert (len(main), len(trace), len(initial), len(issues)) == (630, 75, 232, 937)
+    hours_reports = keyed("hours_reports", "reference")
+    originals = {r["reference"]:r for r in rows("survey_vintages") if r["id"] == "Q03"}
+    assert len(hours_reports) == 676 and originals.keys() == hours_reports.keys()
+    for ref, r in hours_reports.items():
+        original = originals[ref]
+        assert r["scheduled"] == original["scheduled"] and r["decisions"] == original["decision_dates"]
+        assert r["sealed"] == original["sealed_sign"] and r["on_schedule"] == original["asof_sign"]
+        assert (r["retained"] != "") == (r["available"] == "19")
+        if r["first_record"]:
+            assert r["first_record"] in initial or ("AWHMAN", r["first_record"]) in main
+            if r["retained"]:
+                assert r["first_record"] <= r["scheduled"]
+        if r["decisions"]:
+            assert paths["Q03", r["decisions"]]["initial_date"] == r["first_record"]
+    assert {ref for ref,r in hours_reports.items() if not r["retained"]} == {"2025-09-01","2025-10-01"}
+    for kind, wanted in (("retained",(48,6,9)),("on_schedule",(60,13,16))):
+        same = sum(r[kind] == r["sealed"] != "0" for r in hours_reports.values())
+        assigned = sum(r[kind] == "-1" for r in hours_reports.values() if r["decisions"])
+        within = sum(any(r[kind] == "-1" and u["earliest"] <= r["scheduled"] <= u["latest"]
+                         for r in hours_reports.values()) for u in uses.values() if u["id"]=="Q03")
+        assert (same,assigned,within) == wanted
+    with gzip.open(ROOT / "revision_signs.csv.gz", "rt") as f:
+        by_key = defaultdict(dict)
+        covered = set()
+        for r in csv.DictReader(f):
+            key = r["id"], r["decision"]
+            use, d = uses[key], r["asof"]
+            assert d not in by_key[key] and use["reference"] <= d <= str(CUT)
+            assert r["sign"] in ("", "-1", "0", "1")
+            by_key[key][d] = r["sign"]
+            if d in (use["scheduled"], use["decision"]):
+                assert use[r["source"]] == d and r["source"] in ("scheduled", "decision")
+            elif r["source"] == "trace":
+                covered.add((use["series"], d, use["reference"]))
+            else:
+                assert r["source"] == "calendar" and (use["series"], d) in main
+    assert covered == trace and by_key.keys() == paths.keys()
+    for key, p in paths.items():
+        use, signs = uses[key], by_key[key]
+        assert (
+            p["reference"] == use["reference"] and p["scheduled"] == use["scheduled"] and p["end"] == ends[key]
+        )
+        assert p["assigned"] == use["sealed_sign"] and p["same_side_dates"] == use["same_side_dates"]
+        assert p["on_schedule"] == signs[p["scheduled"]] == use["asof_sign"]
+        assert p["at_decision"] == signs[p["decision"]] == use["decision_vintage_sign"]
+        assert p["at_end"] == signs[p["end"]] and p["at_cut"] == signs[str(CUT)] == p["assigned"]
+        assert all(d in signs for s, d in main if s == use["series"] and d >= p["reference"])
+        valid = sorted(d for d in signs if signs[d])
+        assert len(valid) == int(p["observations"]) and p["initial_date"] == valid[0]
+        assert p["initial"] == signs[valid[0]]
+        assert all(d < valid[0] for d in signs if not signs[d])
+        changed = []
+        for a, b in zip(valid, valid[1:]):
+            if signs[a] != signs[b]:
+                assert (date.fromisoformat(b) - date.fromisoformat(a)).days == 1
+                changed.append(b)
+        assert "|".join(changed) == p["switch_dates"] and int(p["switches"]) == len(changed)
+        assert p["seen_through_cut_from"] == (changed[-1] if changed else valid[0])
+        seen = [d for d in valid if signs[d] == p["assigned"]]
+        first = min(d for d in seen if d >= p["scheduled"])
+        assert p["first_seen"] == seen[0] and first == p["first_from_schedule"]
+        assert (
+            int(p["days_from_schedule"])
+            == (date.fromisoformat(first) - date.fromisoformat(p["scheduled"])).days
+        )
+        expect = next(
+            s
+            for s, d in (
+                ("scheduled", p["scheduled"]),
+                ("by_decision", p["decision"]),
+                ("by_end", p["end"]),
+                ("later", str(CUT)),
+            )
+            if first <= d
+        )
+        assert p["first_stage"] == expect
+    hours = [p for p in paths.values() if p["id"] == "Q03"]
+    assert Counter(p["first_stage"] for p in hours) == {
+        "scheduled": 13,
+        "by_decision": 1,
+        "by_end": 1,
+        "later": 8,
+    }
+    assert sum(p["first_seen"] > p["end"] for p in hours) == 7
+    assert paths["Q11","2022-04-29"]["first_seen"] == "2023-01-12"
+    assert paths["Q03","2002-11-29"]["first_seen"] == "2002-09-06"
+    assert sum(int(r["switches"]) for r in paths.values()) == 62
+    assert sum(p["switches"] == "0" for p in hours) == 4
+    with gzip.open(ROOT / "lift_by_date.csv.gz", "rt") as f:
+        late = sum(
+            float(r["total_pp"])
+            for r in csv.DictReader(f)
+            if r["id"] == "Q03" and r["pool"] == "all" and paths["Q03", r["date"]]["first_stage"] == "later"
+        )
+    assert round(late, 1) == 16.0
+    print(
+        "Reconciled all 31 factory and survey turns. Eight hours assignments stayed absent through the endpoint."
+    )
+
+
 def survey_history():
     """One report per month and complete as-of histories can yield different signs."""
     with gzip.open(ROOT/"survey_reports.csv.gz", "rt") as f:
@@ -2503,6 +2636,7 @@ def main():
     curve_replay()
     spread_history()
     survey_replay()
+    revision_checks()
     survey_history()
     ism_replay()
     pmi_replay()
