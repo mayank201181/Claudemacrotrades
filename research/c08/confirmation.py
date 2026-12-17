@@ -25,8 +25,8 @@ ERAS = {
 TL_NAMES = ("TL1_P", "TL1_S", "TL1_M")
 MKT_NAMES = ("MA5", "M1_HL", "M1_C", "M2_HL", "M2_C")
 TL_SYMBOL = {"US2Y": "UST2Y", "ASX200": "AS51", "TAIEX": "TWSE"}
-# Do not substitute a series with observations accruing between infrequent publications.
-BATCH_OR_LATE = {"AU2Y", "CH2Y", "IN2Y"}
+# Do not substitute a series with observations accruing between infrequent publications or a sub-year yield archive.
+BATCH_OR_LATE = {"AU2Y", "CH2Y", "IN2Y", "KR2Y"}
 
 
 def dayno(index):

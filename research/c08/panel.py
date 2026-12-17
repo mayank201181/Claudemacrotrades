@@ -16,7 +16,7 @@ LOCAL = {
     "JPN": ("USDJPY", "NKY", "JP2Y"), "CAN": ("USDCAD", "TSX", "CA2Y"),
     "CHE": ("USDCHF", "SMI", "CH2Y"), "AUS": ("AUDUSD", "ASX200", "AU2Y"),
     "NZL": ("NZDUSD", "NZX50", "NZ2Y"), "NOR": ("USDNOK", "OSEBX", ""),
-    "SWE": ("USDSEK", "OMX30", ""), "KOR": ("USDKRW", "KOSPI", ""),
+    "SWE": ("USDSEK", "OMX30", ""), "KOR": ("USDKRW", "KOSPI", "KR2Y"),
     "TWN": ("USDTWD", "TAIEX", ""), "CHN": ("USDCNH", "CSI300", "CN2Y"),
     "HKG": ("USDHKD", "HSI", ""), "IND": ("USDINR", "NIFTY", "IN2Y"),
     "SGP": ("USDSGD", "STI", "SG2Y"), "IDN": ("USDIDR", "JKSE", "ID2Y"),

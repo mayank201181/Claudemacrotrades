@@ -131,13 +131,21 @@ def indicators(q):
     segments = (q.week_end.diff() != 7 * D).cumsum()
     w = q.net.groupby(segments).rolling(WINDOW)
     q["percentile"] = (w.rank(method="average").to_numpy() - 1) / (WINDOW - 1)
-    sd = w.std(ddof=1).to_numpy()
+    q["sigma"] = w.std(ddof=1).to_numpy()
+    # Historical records in a launch or delayed release can inform today's
+    # percentile. Only the newest record in a timely batch changes state.
+    q = q[(q.release_date - q.report_date <= 14 * D) & (q.available <= END)].copy()
+    q = q.drop_duplicates("available",keep="last").copy()
+    sd = q.sigma.to_numpy()
+    restart = q.week_end.diff().ne(7*D).to_numpy()
     # First move of half a prior-window SD from the most recent running extreme.
     # An alert is rearmed only by a fresh entry into the zone.
     state = 0
     unwind = np.zeros(len(q), dtype=int)
     prev = np.nan
     for i, (pct, net) in enumerate(zip(q.percentile, q.net)):
+        if restart[i]:
+            state, prev = 0, np.nan
         if not np.isfinite(pct) or not sd[i] > 0:
             state, prev = 0, np.nan
             continue
@@ -153,9 +161,7 @@ def indicators(q):
             unwind[i], state = state, 0
         prev = zone
     q["unwind"] = unwind
-    # We cannot observe a historical extreme before the input was published.
-    q = q[(q.release_date - q.report_date <= 14 * D) & (q.available <= END)].copy()
-    return q.drop_duplicates("available", keep="last")
+    return q
 
 
 def mapped():
