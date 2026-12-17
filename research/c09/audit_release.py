@@ -1372,6 +1372,53 @@ def phase_replay():
     print("All published US phase uses reconcile. 61 of 478 macro labels are sensitive to the print convention.")
 
 
+def publication_prefixes():
+    """Connect all repeated as-of calculations to the two original inventories."""
+    proof = read("prefix_receipt")
+    assert not proof["sample"] and proof["clocks"] == 5938 and proof["inherited"] == 175
+    assert proof["code"] == sha(ROOT/"audit_prefix.py")
+    assert proof["summary_sha256"] == sha(ROOT/"prefix_check.csv")
+    raw = gzip.decompress((ROOT/"prefix_clocks.csv.gz").read_bytes())
+    assert hashlib.sha256(raw).hexdigest() == proof["clocks_sha256"]
+    assert datetime.fromisoformat(proof["start"]) < datetime.fromisoformat(proof["end"])
+    catalog = {(r["signal"], r["discovery_start"][:4]): r
+               for name in ("signals", "common_signals") for r in rows(name)}
+    groups, total = defaultdict(Counter), Counter()
+    assert len(catalog) == proof["clocks"]
+    for r in csv.DictReader(raw.decode().splitlines()):
+        s = catalog.pop((r["signal"], r["start"]))
+        assert [r[k] for k in ("series", "source", "transform", "rule", "assessments")] == [
+            s[k] for k in ("series", "origin", "transform", "rule", "n")]
+        assert s["economy"] == "USA" or hashlib.sha256(("C09|"+s["economy"]).encode()).digest()[0] % 2 == 0
+        values = {k: int(r[k]) for k in proof["totals"]}
+        assert not r["first_difference"] and values["changed_prefixes"] == values["missing_dates"] == 0
+        if r["inherited"] == "1":
+            assert not any(values.values()) and r["rule"] == "C08"
+            total["inherited"] += 1
+            total["original"] += int(r["assessments"])
+        else:
+            assert r["inherited"] == "0" and values["issues"] > 0
+            assert int(r["assessments"]) == values["with_assessment"] <= values["issues"]
+            n = int(r["assessments"])
+            assert n*(n+1)//2 <= values["prior_and_new"] <= n*values["issues"]
+            if values["reordered"]:
+                assert values["reordered"] == values["issues"] == 83
+                assert r["series"] in {"EMPLOYMENT_USA", "INVENTORIES_USA", "ORDERS_USA",
+                                       "PRODUCTION_USA", "SUPPLIERS_USA"}
+        total.update(values)
+        key = r["inherited"], r["source"], r["start"], r["rule"]
+        groups[key].update(dict(values, clocks=1, assessments=int(r["assessments"])))
+    assert not catalog and total["inherited"] == proof["inherited"] and total["original"] == 44547
+    assert {k: total[k] for k in proof["totals"]} == proof["totals"] == dict(
+        issues=2495312, with_assessment=2315264, prior_and_new=587451060, reordered=30710,
+        changed_prefixes=0, missing_dates=0)
+    for r in rows("prefix_check"):
+        summary = groups.pop((r["inherited"], r["source"], r["start"], r["rule"]))
+        assert all(int(r[k]) == v for k, v in summary.items())
+    assert not groups
+    print("Every earlier assessment agreed across 2,495,312 as-of calculations on 5,763 constructed clocks.")
+
+
 def archive(full):
     check = read("archive_audit")
     blocks = check["bootstrap_replay"]
@@ -1451,6 +1498,7 @@ def main():
     market_replay()
     slope_replay()
     phase_replay()
+    publication_prefixes()
     archive(args.full)
     strict_count()
     score_range()

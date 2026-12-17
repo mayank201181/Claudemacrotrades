@@ -438,3 +438,29 @@ The standalone check requires the C08 ledger, the staged US and OECD monthly ser
 ```sh
 python research/c09/phase_audit.py --work "$C09_WORK" --check
 ```
+
+### Rebuilding at every release
+
+**All 2,315,264 assessments derived by C09 appeared on their assigned dates. No later input changed an earlier result.** The [cutoff replay](audit_prefix.py) made 2,495,312 calculations, including 180,048 release cutoffs with no new assessment. Each calculation compared the complete history then available with the same portion of the original ledger. This yielded 587,451,060 repeated row comparisons, each covering the reference month, availability, direction including zero and eligibility flag. The count is computational work, with no additional market trials.
+
+| Histories constructed by C09 | Clocks | Release cutoffs | Rows compared |
+|---|---:|---:|---:|
+| US macro | 944 | 298,233 | 65,171,841 |
+| Additional US macro | 368 | 163,510 | 35,826,788 |
+| OECD business confidence | 792 | 390,276 | 96,458,430 |
+| OECD CLI and production | 1,610 | 783,545 | 200,340,801 |
+| Yields and spreads | 897 | 349,892 | 70,204,336 |
+| Joint inputs | 1,152 | 509,856 | 119,448,864 |
+| Total | 5,763 | 2,495,312 | 587,451,060 |
+
+[Results by family](prefix_check.csv) · [Per clock](prefix_clocks.csv.gz) · [Execution hashes](prefix_receipt.json)
+
+The script takes one release day at a time, preserving every missing reference month. For monotonically released data it truncates the monthly grid after the last available month. For out-of-order observations it rebuilds from the records available on that date. The `reordered` count covers all 30,710 cutoffs in 370 histories of the five ISM component series with non-monotone publication order. It is a count of full grid reconstructions. The reference information is unchanged.
+
+This uses the frozen production transformations. The [independent final-history reconstruction](#from-the-captured-sources-to-the-signed-panels) addresses implementation errors separately. Neither can detect revisions already embedded in the staged inputs or certify a publisher's actual release date. The other 175 clocks (44,547 assessments) are inherited C08 calendars. They are listed with `inherited=1` and no recalculations here. The [US publication checks](#rechecking-archived-us-publications) report their individual source limitations.
+
+To reproduce, set `C09_WORK` to the private root containing the captured monthly inputs, including the 1976 joint panels, and the pinned C08 checkout. Use a new destination outside Git. The run took about 129 minutes with three workers. The public read-only audit checks the receipt and links every clock to the sealed registries without rerunning the job.
+
+```sh
+python research/c09/audit_prefix.py --private "$C09_WORK/chronology" --threads 3
+```

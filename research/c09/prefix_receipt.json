@@ -1,0 +1,18 @@
+{
+  "start": "2026-12-17T09:57:33+00:00",
+  "code": "e303cb978808da52ca9120cd72173002eb78ae0d8a2113f9a80bff6d1b5ca3a4",
+  "sample": false,
+  "clocks": 5938,
+  "inherited": 175,
+  "end": "2026-12-17T12:07:00+00:00",
+  "totals": {
+    "issues": 2495312,
+    "with_assessment": 2315264,
+    "prior_and_new": 587451060,
+    "reordered": 30710,
+    "changed_prefixes": 0,
+    "missing_dates": 0
+  },
+  "clocks_sha256": "b474b51e83d9bc635a210d08db6b866d96749ca553a70f4e254b06a797ce36f2",
+  "summary_sha256": "f0478fe0a30d25e4c89c8b002ec73dfdb35f6b1015dc5979ef8ea4eab8110f67"
+}
