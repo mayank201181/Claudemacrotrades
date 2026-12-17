@@ -88,6 +88,7 @@
   const hasTarget = (r) => Number.isInteger(r.weo_year) && r.weo_year >= 1900 && r.weo_year <= 9999;
   const weoTarget = (r) => hasTarget(r) ? 'WEO ' + r.weo_year : 'WEO target year unverified';
   const rowLabel = (r) => {
+    if (r.i === 'interbank_3m' && /^monthly\b/i.test(r.f)) return lbl(r.i) + ' (monthly avg)';
     if (weo(r)) return lbl(r.i.replace(/_(this|next)_year$/, '')) + ' · ' + weoTarget(r);
     if (r.i === 'main_commodity_export' && r.c !== 'India') return 'Commodity in top five exports';
     return r.i === 'core_cpi_mom' ? (/^quarter/i.test(r.f) ? 'Core CPI q/q' : 'Core CPI m/m') : lbl(r.i);
