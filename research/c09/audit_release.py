@@ -1502,6 +1502,40 @@ def market_paths():
     print("All 486 US paths have comparison marks. No terminal sign changes. Three first dates differ.")
 
 
+def miss_accounts(losses):
+    """Check the explanatory notes independently of all endpoint calculations."""
+    cites = keyed("failure_context", "id", "decision")
+    assert cites.keys() == losses.keys()
+    sections = dict(re.findall(r"^### (Q\d\d)\n(.*?)(?=^### |\Z)", (ROOT/"odds_map.md").read_text(), re.M | re.S))
+    sources, windows = {}, {}
+    assert sum(s.count("[Fed · ") for s in sections.values()) == 105
+    for key, r in cites.items():
+        original = losses[key]
+        assert all(original[k] == r[k] for k in ("entry", "end", "market"))
+        stamp = r["archive_date"]
+        assert r["entry"] <= stamp <= str(CUT)
+        assert (date.fromisoformat(stamp)-date.fromisoformat(r["end"])).days <= 30
+        token = stamp.replace("-", "")
+        url = r["url"]
+        assert url.startswith("https://www.federalreserve.gov/")
+        assert url.removeprefix("https://www.federalreserve.gov/") in {
+            f"monetarypolicy/files/fomcropa{token}.pdf", f"fomc/MINUTES/{token[:4]}/{token}min.htm",
+            f"fomc/minutes/{token}.htm", f"monetarypolicy/fomcminutes{token}.htm",
+        }
+        assert r["account"] == ("Record of Policy Actions" if url.endswith(".pdf") else "FOMC minutes")
+        assert re.fullmatch(r"[a-f0-9]{64}", r["sha256"])
+        assert sources.setdefault(url, r["sha256"]) == r["sha256"]
+        note = r["context"]
+        assert 3 <= len(r["locator"].split()) <= 12 and note.endswith(".") and len(note.split()) <= 22
+        text = f"{note} [Fed · {stamp[:7]}]({url})"
+        assert windows.setdefault((r["entry"], r["end"]), text) == text
+        line = f"| {r['decision']} | {r['end']} | {original['description']} | {text} |"
+        assert sections[r["id"]].count(line) == 1
+    assert len(sources) == len(set(sources.values())) == 89 and len(windows) == 99
+    assert sum(url.endswith(".pdf") for url in sources) == 18
+    assert sum(r["archive_date"] > r["end"] for r in cites.values()) == 30
+
+
 def reversals(cases, checks):
     """Reconcile the path chronology to the public US release, including the final-day reversals."""
     review = {r["date"]: ("bull" if r["spx_bull"] == "1" else "bear") for r in rows("state_review")
@@ -1509,6 +1543,7 @@ def reversals(cases, checks):
     policy = {r["published"]: ("hike" if r["direction"] == "1" else "cut") for r in rows("fed_statements")}
     losses = {(r["id"], r["decision"]): r for r in rows("failure_paths") if r["sample"] == "discovery"}
     assert len(losses) == 105
+    miss_accounts(losses)
     paths, duration_changes, best_changes = {}, set(), set()
     for r in checks:
         key = r["id"], r["decision"]

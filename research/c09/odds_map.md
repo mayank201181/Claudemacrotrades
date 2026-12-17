@@ -437,76 +437,78 @@ The evidence is especially sensitive to onset timing and release quality. Read t
 
 **89 of 105 US misses closed in the indicated direction at least once.** Only 15 did so for most of the window. Nine reversed on the final close. The tables give the best move from entry, number of favourable closes and last such close. A dated SPX change is the first different month-end trend. [Fed actions](fed_statements.csv) are announcement dates from February 1994. Both cover dates after entry through the end and establish sequence only. SPX is the comparison for DXY, NDX and RUT. DXY accompanies SPX. US2Y shows the yield direction. Comparisons use the same session count and omit end dates later than the miss or over seven days earlier. [All 3,920 misses](failure_paths.csv) include every held, even, early and spot case, with comparison dates. [All 8,906 paths](odds_episodes.csv) include the release and entry dates.
 
+**Market context is retrospective.** The 105 US rows span 99 distinct windows. The Fed links date each account by meeting month. They cover overlapping periods, sometimes beyond the final close, and often describe broader equity or dollar baskets. These accounts suggest explanations without identifying causes. None entered the tests or the grades. [Passage locators and hashes](failure_context.csv) · [Scope](replication.md#reading-the-fed-accounts)
+
 ### Q02
 
 **DXY up · 21 sessions** · US initial claims growth turned up 30–270 days earlier, with DXY above its 200-session average at the decision.
 
-| Decision | End | Regime and path |
-| --- | --- | --- |
-| 1976-07-30 | 1976-08-31 | SPX bull, Fed unknown, VIX unknown. DXY reached +0.46% before finishing -0.24%. 10/21 closes above entry, last on 1976-08-16. SPX fell, US2Y fell. |
-| 1989-05-31 | 1989-06-30 | SPX bull, Fed unknown, VIX unknown. DXY reached +2.72% before finishing -0.77%. 9/21 closes above entry, last on 1989-06-20. SPX fell, US2Y fell. |
-| 1995-08-31 | 1995-10-02 | SPX bull, Fed cutting, VIX low. DXY reached +1.85% before finishing -1.38%. 13/21 closes above entry, last on 1995-09-20. |
-| 1996-11-29 | 1996-12-31 | SPX bull, Fed pause, VIX low. DXY reached +0.29% before finishing -0.47%. 13/21 closes above entry, last on 1996-12-30. |
-| 2011-09-30 | 2011-11-01 | SPX bear, Fed pause, VIX high. DXY reached +0.19% before finishing -2.76%. 1/21 closes above entry, last on 2011-10-04. SPX rose. |
-| 2021-06-30 | 2021-08-02 | SPX bull, Fed pause, VIX low. DXY reached +0.40% before finishing -0.59%. 10/21 closes above entry, last on 2021-07-26. SPX rose, US2Y fell. |
+| Decision | End | Regime and path | Market context |
+| --- | --- | --- | --- |
+| 1976-07-30 | 1976-08-31 | SPX bull, Fed unknown, VIX unknown. DXY reached +0.46% before finishing -0.24%. 10/21 closes above entry, last on 1976-08-16. SPX fell, US2Y fell. | Disappointing US activity data coincided with a further fall in domestic interest rates. [Fed · 1976-08](https://www.federalreserve.gov/monetarypolicy/files/fomcropa19760817.pdf) |
+| 1989-05-31 | 1989-06-30 | SPX bull, Fed unknown, VIX unknown. DXY reached +2.72% before finishing -0.77%. 9/21 closes above entry, last on 1989-06-20. SPX fell, US2Y fell. | The dollar gave back its G10 rally after mid-June. The Fed identified no clear new catalyst. [Fed · 1989-07](https://www.federalreserve.gov/monetarypolicy/files/fomcropa19890706.pdf) |
+| 1995-08-31 | 1995-10-02 | SPX bull, Fed cutting, VIX low. DXY reached +1.85% before finishing -1.38%. 13/21 closes above entry, last on 1995-09-20. | The dollar reversed in September amid Japanese fiscal news and doubts over European monetary union. [Fed · 1995-09](https://www.federalreserve.gov/fomc/MINUTES/1995/19950926min.htm) |
+| 1996-11-29 | 1996-12-31 | SPX bull, Fed pause, VIX low. DXY reached +0.29% before finishing -0.47%. 13/21 closes above entry, last on 1996-12-30. | Euro concerns had supported the dollar against the mark. DXY slipped back below entry on the final day. [Fed · 1996-12](https://www.federalreserve.gov/fomc/minutes/19961217.htm) |
+| 2011-09-30 | 2011-11-01 | SPX bear, Fed pause, VIX high. DXY reached +0.19% before finishing -2.76%. 1/21 closes above entry, last on 2011-10-04. SPX rose. | October’s retreat from safe havens unwound much of the dollar’s late-September rally. [Fed · 2011-11](https://www.federalreserve.gov/monetarypolicy/fomcminutes20111102.htm) |
+| 2021-06-30 | 2021-08-02 | SPX bull, Fed pause, VIX low. DXY reached +0.40% before finishing -0.59%. 10/21 closes above entry, last on 2021-07-26. SPX rose, US2Y fell. | Delta fears hurt risk appetite. The dollar strengthened across a broader set of currencies between meetings. [Fed · 2021-07](https://www.federalreserve.gov/monetarypolicy/fomcminutes20210728.htm) |
 
 ### Q03
 
 **NDX down · 63 sessions** · The 12-month change in US factory hours turned down 30–270 days earlier.
 
-| Decision | End | Regime and path |
-| --- | --- | --- |
-| 1986-07-31 | 1986-10-30 | SPX bull, Fed unknown, VIX unknown. NDX reached -6.42% before finishing +0.41%. 40/63 closes below entry, last on 1986-10-29. SPX bear by 1986-09-30. SPX rose. |
-| 1992-10-30 | 1993-02-02 | SPX bull, Fed unknown, VIX low. NDX reached -1.32% before finishing +14.26%. 2/63 closes below entry, last on 1992-11-04. SPX rose. |
-| 1993-07-30 | 1993-10-29 | SPX bull, Fed unknown, VIX low. NDX never closed in the indicated direction and finished +10.06%. SPX rose. |
-| 2010-10-29 | 2011-02-01 | SPX bull, Fed pause, VIX low. NDX reached -1.63% before finishing +9.23%. 4/63 closes below entry, last on 2010-11-30. SPX rose. |
-| 2012-01-31 | 2012-05-02 | SPX bull, Fed pause, VIX low. NDX never closed in the indicated direction and finished +9.91%. SPX rose, US2Y rose. |
-| 2014-04-30 | 2014-07-31 | SPX bull, Fed pause, VIX low. NDX reached -1.50% before finishing +8.29%. 8/63 closes below entry, last on 2014-05-16. SPX rose, US2Y rose. |
-| 2017-11-30 | 2018-03-06 | SPX bull, Fed hiking, VIX low. NDX reached -1.17% before finishing +9.07%. 5/63 closes below entry, last on 2018-02-08. Fed hike on 2017-12-13. SPX rose, US2Y rose. |
-| 2023-03-31 | 2023-07-05 | SPX bull, Fed hiking, VIX low. NDX reached -3.22% before finishing +15.63%. 19/63 closes below entry, last on 2023-05-04. Fed hike on 2023-05-03. SPX rose, US2Y rose. |
+| Decision | End | Regime and path | Market context |
+| --- | --- | --- | --- |
+| 1986-07-31 | 1986-10-30 | SPX bull, Fed unknown, VIX unknown. NDX reached -6.42% before finishing +0.41%. 40/63 closes below entry, last on 1986-10-29. SPX bear by 1986-09-30. SPX rose. | The Fed cut its discount rate in August. US money market rates eased despite rising long yields. [Fed · 1986-09](https://www.federalreserve.gov/monetarypolicy/files/fomcropa19860923.pdf) |
+| 1992-10-30 | 1993-02-02 | SPX bull, Fed unknown, VIX low. NDX reached -1.32% before finishing +14.26%. 2/63 closes below entry, last on 1992-11-04. SPX rose. | Broad equities hit records as growth expectations improved and bond yields fell. [Fed · 1992-12](https://www.federalreserve.gov/monetarypolicy/files/fomcropa19921222.pdf) |
+| 1993-07-30 | 1993-10-29 | SPX bull, Fed unknown, VIX low. NDX never closed in the indicated direction and finished +10.06%. SPX rose. | The Fed cited lower bond yields and inflows to equity funds as support for stocks. [Fed · 1993-09](https://www.federalreserve.gov/fomc/MINUTES/1993/19930921min.htm) |
+| 2010-10-29 | 2011-02-01 | SPX bull, Fed pause, VIX low. NDX reached -1.63% before finishing +9.23%. 4/63 closes below entry, last on 2010-11-30. SPX rose. | A firmer recovery and encouraging early earnings reports extended the rally into January. [Fed · 2011-01](https://www.federalreserve.gov/monetarypolicy/fomcminutes20110126.htm) |
+| 2012-01-31 | 2012-05-02 | SPX bull, Fed pause, VIX low. NDX never closed in the indicated direction and finished +9.91%. SPX rose, US2Y rose. | Better global data and receding fears about Europe eased financial stress by March. [Fed · 2012-03](https://www.federalreserve.gov/monetarypolicy/fomcminutes20120313.htm) |
+| 2014-04-30 | 2014-07-31 | SPX bull, Fed pause, VIX low. NDX reached -1.50% before finishing +8.29%. 8/63 closes below entry, last on 2014-05-16. SPX rose, US2Y rose. | A decline in long yields and tighter corporate spreads accompanied the equity rally into June. [Fed · 2014-06](https://www.federalreserve.gov/monetarypolicy/fomcminutes20140618.htm) |
+| 2017-11-30 | 2018-03-06 | SPX bull, Fed hiking, VIX low. NDX reached -1.17% before finishing +9.07%. 5/63 closes below entry, last on 2018-02-08. Fed hike on 2017-12-13. SPX rose, US2Y rose. | New tax legislation and a brighter global outlook bolstered shares through January. [Fed · 2018-01](https://www.federalreserve.gov/monetarypolicy/fomcminutes20180131.htm) |
+| 2023-03-31 | 2023-07-05 | SPX bull, Fed hiking, VIX low. NDX reached -3.22% before finishing +15.63%. 19/63 closes below entry, last on 2023-05-04. Fed hike on 2023-05-03. SPX rose, US2Y rose. | A few large companies led the rally into June despite rising real yields. [Fed · 2023-06](https://www.federalreserve.gov/monetarypolicy/fomcminutes20230614.htm) |
 
 ### Q07
 
 **DXY down · 21 sessions** · ISM employment turned up and ISM new orders turned up, both 90–450 days earlier, with SPX above its 200-session average at the decision.
 
-| Decision | End | Regime and path |
-| --- | --- | --- |
-| 1972-06-30 | 1972-08-02 | SPX bull, Fed unknown, VIX unknown. DXY reached -0.14% before finishing +0.19%. 9/21 closes below entry, last on 1972-07-18. SPX rose. |
-| 1982-08-31 | 1982-10-01 | SPX bull, Fed unknown, VIX unknown. DXY reached -1.04% before finishing +1.76%. 4/21 closes below entry, last on 1982-09-09. SPX rose, US2Y fell. |
-| 2019-02-28 | 2019-04-01 | SPX bull, Fed hiking, VIX low. DXY reached -0.80% before finishing +0.75%. 4/21 closes below entry, last on 2019-03-21. SPX rose, US2Y fell. |
-| 2020-12-31 | 2021-02-03 | SPX bull, Fed pause, VIX low. DXY reached -0.49% before finishing +1.38%. 3/21 closes below entry, last on 2021-01-07. SPX rose, US2Y flat. |
+| Decision | End | Regime and path | Market context |
+| --- | --- | --- | --- |
+| 1972-06-30 | 1972-08-02 | SPX bull, Fed unknown, VIX unknown. DXY reached -0.14% before finishing +0.19%. 9/21 closes below entry, last on 1972-07-18. SPX rose. | The Fed resumed FX operations as European ministers reaffirmed the Smithsonian parities in July. [Fed · 1972-08](https://www.federalreserve.gov/monetarypolicy/files/fomcropa19720815.pdf) |
+| 1982-08-31 | 1982-10-01 | SPX bull, Fed unknown, VIX unknown. DXY reached -1.04% before finishing +1.76%. 4/21 closes below entry, last on 1982-09-09. SPX rose, US2Y fell. | Worries about foreign financial stress coincided with a partial recovery in the US rate advantage. [Fed · 1982-10](https://www.federalreserve.gov/monetarypolicy/files/fomcropa19821005.pdf) |
+| 2019-02-28 | 2019-04-01 | SPX bull, Fed hiking, VIX low. DXY reached -0.80% before finishing +0.75%. 4/21 closes below entry, last on 2019-03-21. SPX rose, US2Y fell. | More accommodative guidance from foreign central banks weighed on other developed-market currencies. [Fed · 2019-03](https://www.federalreserve.gov/monetarypolicy/fomcminutes20190320.htm) |
+| 2020-12-31 | 2021-02-03 | SPX bull, Fed pause, VIX low. DXY reached -0.49% before finishing +1.38%. 3/21 closes below entry, last on 2021-01-07. SPX rose, US2Y flat. | US growth forecasts rose on hopes of fiscal expansion as the nominal Treasury curve steepened. [Fed · 2021-01](https://www.federalreserve.gov/monetarypolicy/fomcminutes20210127.htm) |
 
 ### Q08
 
 **NDX up · 21 sessions** · OECD US business confidence turned up 30–270 days earlier, with NDX above its 200-session average at the decision.
 
-| Decision | End | Regime and path |
-| --- | --- | --- |
-| 2006-01-31 | 2006-03-03 | SPX bull, Fed hiking, VIX low. NDX never closed in the indicated direction and finished -1.68%. SPX rose, US2Y rose. |
-| 2013-05-31 | 2013-07-02 | SPX bull, Fed pause, VIX low. NDX reached +0.18% before finishing -2.04%. 2/21 closes above entry, last on 2013-06-18. SPX fell, US2Y rose. |
+| Decision | End | Regime and path | Market context |
+| --- | --- | --- | --- |
+| 2006-01-31 | 2006-03-03 | SPX bull, Fed hiking, VIX low. NDX never closed in the indicated direction and finished -1.68%. SPX rose, US2Y rose. | Treasury yields and policy rate expectations rose on strong US data. Broad shares fared better than NDX. [Fed · 2006-03](https://www.federalreserve.gov/fomc/minutes/20060328.htm) |
+| 2013-05-31 | 2013-07-02 | SPX bull, Fed pause, VIX low. NDX reached +0.18% before finishing -2.04%. 2/21 closes above entry, last on 2013-06-18. SPX fell, US2Y rose. | Rates jumped after the June meeting as investors anticipated less Fed accommodation. [Fed · 2013-07](https://www.federalreserve.gov/monetarypolicy/fomcminutes20130731.htm) |
 
 ### Q09
 
 **SPX down · 21 sessions** · Growth in US building permits turned up 30–270 days earlier, with SPX at least 10% below its running high at the decision.
 
-| Decision | End | Regime and path |
-| --- | --- | --- |
-| 1971-11-30 | 1971-12-31 | SPX bear, Fed unknown, VIX unknown. SPX never closed in the indicated direction and finished +6.97%. SPX bull by 1971-12-31. |
-| 1980-03-31 | 1980-05-01 | SPX bear, Fed unknown, VIX unknown. SPX reached -2.33% before finishing +3.21%. 7/21 closes below entry, last on 1980-04-21. DXY fell, US2Y fell. |
-| 2000-11-30 | 2001-01-03 | SPX bear, Fed pause, VIX high. SPX reached -3.84% before finishing +2.46%. 7/21 closes below entry, last on 2001-01-02. Fed cut on 2001-01-03. DXY fell, US2Y fell. |
-| 2004-05-28 | 2004-07-01 | SPX bull, Fed pause, VIX low. SPX reached -0.41% before finishing +0.69%. 1/21 closes below entry, last on 2004-06-03. Fed hike on 2004-06-30. DXY fell, US2Y rose. |
-| 2023-05-31 | 2023-07-03 | SPX bull, Fed hiking, VIX low. SPX never closed in the indicated direction and finished +5.56%. DXY fell, US2Y rose. |
+| Decision | End | Regime and path | Market context |
+| --- | --- | --- | --- |
+| 1971-11-30 | 1971-12-31 | SPX bear, Fed unknown, VIX unknown. SPX never closed in the indicated direction and finished +6.97%. SPX bull by 1971-12-31. | The G10 agreed on currency realignment and wider trading bands at the Smithsonian on 18 December. [Fed · 1972-01](https://www.federalreserve.gov/monetarypolicy/files/fomcropa19720111.pdf) |
+| 1980-03-31 | 1980-05-01 | SPX bear, Fed unknown, VIX unknown. SPX reached -2.33% before finishing +3.21%. 7/21 closes below entry, last on 1980-04-21. DXY fell, US2Y fell. | Market rates fell sharply in April as evidence of a slowdown accumulated. [Fed · 1980-04](https://www.federalreserve.gov/monetarypolicy/files/fomcropa19800422.pdf) |
+| 2000-11-30 | 2001-01-03 | SPX bear, Fed pause, VIX high. SPX reached -3.84% before finishing +2.46%. 7/21 closes below entry, last on 2001-01-02. Fed cut on 2001-01-03. DXY fell, US2Y fell. | The Fed cut rates between meetings on 3 January, the day SPX reversed the signal. [Fed · 2001-01](https://www.federalreserve.gov/fomc/minutes/20010131.htm) |
+| 2004-05-28 | 2004-07-01 | SPX bull, Fed pause, VIX low. SPX reached -0.41% before finishing +0.69%. 1/21 closes below entry, last on 2004-06-03. Fed hike on 2004-06-30. DXY fell, US2Y rose. | The Fed judged firmer data and earnings expectations sufficient to offset higher rates. [Fed · 2004-06](https://www.federalreserve.gov/fomc/minutes/20040630.htm) |
+| 2023-05-31 | 2023-07-03 | SPX bull, Fed hiking, VIX low. SPX never closed in the indicated direction and finished +5.56%. DXY fell, US2Y rose. | Resilient activity and narrower credit spreads accompanied the rally despite higher expected Fed rates. [Fed · 2023-06](https://www.federalreserve.gov/monetarypolicy/fomcminutes20230614.htm) |
 
 ### Q10
 
 **DXY up · 21 sessions** · The three-month change in US industrial production growth crossed below its prior 36-month mean 30–270 days earlier, with DXY above its 200-session average at the decision.
 
-| Decision | End | Regime and path |
-| --- | --- | --- |
-| 1979-05-31 | 1979-07-02 | SPX bear, Fed unknown, VIX unknown. DXY never closed in the indicated direction and finished -3.23%. SPX bull by 1979-06-29. SPX rose, US2Y fell. |
-| 1983-01-31 | 1983-03-03 | SPX bull, Fed unknown, VIX unknown. DXY reached +1.07% before finishing -0.83%. 3/21 closes above entry, last on 1983-02-04. SPX rose, US2Y fell. |
-| 1999-11-30 | 1999-12-30 | SPX bull, Fed hiking, VIX low. DXY reached +0.42% before finishing -0.26%. 5/21 closes above entry, last on 1999-12-17. |
-| 2021-09-30 | 2021-11-01 | SPX bull, Fed pause, VIX low. DXY reached +0.51% before finishing -0.17%. 7/21 closes above entry, last on 2021-10-29. SPX rose. |
+| Decision | End | Regime and path | Market context |
+| --- | --- | --- | --- |
+| 1979-05-31 | 1979-07-02 | SPX bear, Fed unknown, VIX unknown. DXY never closed in the indicated direction and finished -3.23%. SPX bull by 1979-06-29. SPX rose, US2Y fell. | The Fed cited expectations of US easing amid tighter conditions abroad and surging oil prices. [Fed · 1979-07](https://www.federalreserve.gov/monetarypolicy/files/fomcropa19790711.pdf) |
+| 1983-01-31 | 1983-03-03 | SPX bull, Fed unknown, VIX unknown. DXY reached +1.07% before finishing -0.83%. 3/21 closes above entry, last on 1983-02-04. SPX rose, US2Y fell. | US retail sales fell again in February. The dollar rose over the Fed’s longer interval to late March. [Fed · 1983-03](https://www.federalreserve.gov/monetarypolicy/files/fomcropa19830329.pdf) |
+| 1999-11-30 | 1999-12-30 | SPX bull, Fed hiking, VIX low. DXY reached +0.42% before finishing -0.26%. 5/21 closes above entry, last on 1999-12-17. | Gains against the euro coincided with losses against the yen in a mixed month for the dollar. [Fed · 1999-12](https://www.federalreserve.gov/fomc/minutes/19991221.htm) |
+| 2021-09-30 | 2021-11-01 | SPX bull, Fed pause, VIX low. DXY reached +0.51% before finishing -0.17%. 7/21 closes above entry, last on 2021-10-29. SPX rose. | Rate expectations rose abroad as well as in the US. The Fed’s broader dollar basket edged up. [Fed · 2021-11](https://www.federalreserve.gov/monetarypolicy/fomcminutes20211103.htm) |
 
 ### Q11
 
@@ -518,165 +520,165 @@ No US misses observed. The cost of a miss is unknown.
 
 **NDX down · 126 sessions** · US industrial production growth turned down 60–365 days earlier, with US 10-year yield above the 2-year at the decision.
 
-| Decision | End | Regime and path |
-| --- | --- | --- |
-| 1990-12-31 | 1991-07-02 | SPX bear, Fed unknown, VIX low. NDX reached -4.04% before finishing +28.20%. 9/126 closes below entry, last on 1991-01-15. SPX bull by 1991-01-31. SPX rose. |
-| 1992-10-30 | 1993-05-04 | SPX bull, Fed unknown, VIX low. NDX reached -1.32% before finishing +6.95%. 3/126 closes below entry, last on 1993-04-26. SPX rose. |
-| 1995-03-31 | 1995-10-02 | SPX bull, Fed hiking, VIX low. NDX reached -1.91% before finishing +27.96%. 5/126 closes below entry, last on 1995-04-19. Fed cut on 1995-07-06. SPX rose, US2Y fell. |
-| 1998-07-31 | 1999-02-02 | SPX bull, Fed pause, VIX low. NDX reached -17.51% before finishing +51.90%. 48/126 closes below entry, last on 1998-10-27. SPX bear by 1998-08-31. 3 Fed cuts from 1998-09-29 to 1998-11-17. SPX rose. |
-| 2003-07-31 | 2004-02-02 | SPX bull, Fed cutting, VIX low. NDX reached -4.51% before finishing +17.68%. 9/126 closes below entry, last on 2003-08-15. SPX rose. |
-| 2007-03-30 | 2007-10-01 | SPX bull, Fed pause, VIX low. NDX never closed in the indicated direction and finished +19.38%. Fed cut on 2007-09-18. SPX rose, US2Y fell. |
-| 2015-04-30 | 2015-10-29 | SPX bull, Fed pause, VIX low. NDX reached -10.33% before finishing +4.28%. 68/126 closes below entry, last on 2015-10-21. SPX bear by 2015-08-31. SPX fell. |
-| 2017-11-30 | 2018-06-05 | SPX bull, Fed hiking, VIX low. NDX reached -1.17% before finishing +13.08%. 5/126 closes below entry, last on 2018-02-08. 2 Fed hikes from 2017-12-13 to 2018-03-21. SPX rose, US2Y rose. |
+| Decision | End | Regime and path | Market context |
+| --- | --- | --- | --- |
+| 1990-12-31 | 1991-07-02 | SPX bear, Fed unknown, VIX low. NDX reached -4.04% before finishing +28.20%. 9/126 closes below entry, last on 1991-01-15. SPX bull by 1991-01-31. SPX rose. | Credit spreads narrowed sharply as investors anticipated a recovery in US activity and earnings. [Fed · 1991-03](https://www.federalreserve.gov/monetarypolicy/files/fomcropa19910326.pdf) |
+| 1992-10-30 | 1993-05-04 | SPX bull, Fed unknown, VIX low. NDX reached -1.32% before finishing +6.95%. 3/126 closes below entry, last on 1993-04-26. SPX rose. | Lower long rates supported equities through March despite policy concerns in health care. [Fed · 1993-03](https://www.federalreserve.gov/fomc/MINUTES/1993/19930323min.htm) |
+| 1995-03-31 | 1995-10-02 | SPX bull, Fed hiking, VIX low. NDX reached -1.91% before finishing +27.96%. 5/126 closes below entry, last on 1995-04-19. Fed cut on 1995-07-06. SPX rose, US2Y fell. | The Fed cited lower rates, earnings optimism, mergers and buybacks behind September’s equity strength. [Fed · 1995-09](https://www.federalreserve.gov/fomc/MINUTES/1995/19950926min.htm) |
+| 1998-07-31 | 1999-02-02 | SPX bull, Fed pause, VIX low. NDX reached -17.51% before finishing +51.90%. 48/126 closes below entry, last on 1998-10-27. SPX bear by 1998-08-31. 3 Fed cuts from 1998-09-29 to 1998-11-17. SPX rose. | Stocks rallied after the October Fed easing as primary credit markets reopened. [Fed · 1998-11](https://www.federalreserve.gov/fomc/minutes/19981117.htm) |
+| 2003-07-31 | 2004-02-02 | SPX bull, Fed cutting, VIX low. NDX reached -4.51% before finishing +17.68%. 9/126 closes below entry, last on 2003-08-15. SPX rose. | Improving profit expectations and lower yields lifted stocks into January. [Fed · 2004-01](https://www.federalreserve.gov/fomc/minutes/20040128.htm) |
+| 2007-03-30 | 2007-10-01 | SPX bull, Fed pause, VIX low. NDX never closed in the indicated direction and finished +19.38%. Fed cut on 2007-09-18. SPX rose, US2Y fell. | Strong earnings and improved sentiment helped erase the earlier stock market losses in April. [Fed · 2007-05](https://www.federalreserve.gov/fomc/minutes/20070509.htm) |
+| 2015-04-30 | 2015-10-29 | SPX bull, Fed pause, VIX low. NDX reached -10.33% before finishing +4.28%. 68/126 closes below entry, last on 2015-10-21. SPX bear by 2015-08-31. SPX fell. | A rebound in risk appetite reversed the broad selloff after the September Fed meeting. [Fed · 2015-10](https://www.federalreserve.gov/monetarypolicy/fomcminutes20151028.htm) |
+| 2017-11-30 | 2018-06-05 | SPX bull, Fed hiking, VIX low. NDX reached -1.17% before finishing +13.08%. 5/126 closes below entry, last on 2018-02-08. 2 Fed hikes from 2017-12-13 to 2018-03-21. SPX rose, US2Y rose. | Earnings beat forecasts, especially in technology, and May’s jobs report exceeded expectations. [Fed · 2018-06](https://www.federalreserve.gov/monetarypolicy/fomcminutes20180613.htm) |
 
 ### Q13
 
 **SPX up · 21 sessions** · The 12-month change in Philly Fed new orders turned down with four months of confirmation 30–270 days earlier, with SPX above its 200-session average at the decision.
 
-| Decision | End | Regime and path |
-| --- | --- | --- |
-| 1997-09-30 | 1997-10-30 | SPX bull, Fed pause, VIX high. SPX reached +2.90% before finishing -5.41%. 13/21 closes above entry, last on 1997-10-22. DXY fell. |
+| Decision | End | Regime and path | Market context |
+| --- | --- | --- | --- |
+| 1997-09-30 | 1997-10-30 | SPX bull, Fed pause, VIX high. SPX reached +2.90% before finishing -5.41%. 13/21 closes above entry, last on 1997-10-22. DXY fell. | US stocks sold off as turmoil in Asian equity markets intensified in October. [Fed · 1997-11](https://www.federalreserve.gov/fomc/minutes/19971112.htm) |
 
 ### Q14
 
 **SPX up · 63 sessions** · US continuing claims growth turned up 30–270 days earlier, with SPX above its 200-session average at the decision.
 
-| Decision | End | Regime and path |
-| --- | --- | --- |
-| 1984-08-31 | 1984-12-03 | SPX bull, Fed unknown, VIX unknown. SPX reached +3.35% before finishing -1.25%. 38/63 closes above entry, last on 1984-11-28. |
-| 2015-06-30 | 2015-09-30 | SPX bull, Fed pause, VIX high. SPX reached +2.45% before finishing -7.58%. 28/63 closes above entry, last on 2015-08-19. SPX bear by 2015-08-31. DXY rose, US2Y fell. |
-| 2021-11-30 | 2022-03-03 | SPX bull, Fed pause, VIX high. SPX reached +6.28% before finishing -3.31%. 38/63 closes above entry, last on 2022-02-09. SPX bear by 2022-02-28. DXY rose, US2Y rose. |
+| Decision | End | Regime and path | Market context |
+| --- | --- | --- | --- |
+| 1984-08-31 | 1984-12-03 | SPX bull, Fed unknown, VIX unknown. SPX reached +3.35% before finishing -1.25%. 38/63 closes above entry, last on 1984-11-28. | A strike and parts shortages hit US auto output during September’s production slump. [Fed · 1984-11](https://www.federalreserve.gov/monetarypolicy/files/fomcropa19841107.pdf) |
+| 2015-06-30 | 2015-09-30 | SPX bull, Fed pause, VIX high. SPX reached +2.45% before finishing -7.58%. 28/63 closes above entry, last on 2015-08-19. SPX bear by 2015-08-31. DXY rose, US2Y fell. | Worries about growth in China triggered higher volatility and tighter US financial conditions. [Fed · 2015-09](https://www.federalreserve.gov/monetarypolicy/fomcminutes20150917.htm) |
+| 2021-11-30 | 2022-03-03 | SPX bull, Fed pause, VIX high. SPX reached +6.28% before finishing -3.31%. 38/63 closes above entry, last on 2022-02-09. SPX bear by 2022-02-28. DXY rose, US2Y rose. | Russia’s invasion of Ukraine triggered a further spike in volatility near the end of the window. [Fed · 2022-03](https://www.federalreserve.gov/monetarypolicy/fomcminutes20220316.htm) |
 
 ### Q15
 
 **NDX down · 126 sessions** · The real-time Sahm measure turned down 30–270 days earlier, with US 10-year yield above the 2-year at the decision.
 
-| Decision | End | Regime and path |
-| --- | --- | --- |
-| 1986-10-31 | 1987-05-05 | SPX bull, Fed unknown, VIX unknown. NDX reached -3.64% before finishing +31.02%. 22/126 closes below entry, last on 1987-01-02. SPX rose. |
-| 1991-11-29 | 1992-06-02 | SPX bear, Fed unknown, VIX low. NDX never closed in the indicated direction and finished +7.93%. SPX bull by 1991-12-31. SPX rose. |
-| 1994-07-29 | 1995-01-30 | SPX bear, Fed hiking, VIX low. NDX reached -1.72% before finishing +7.53%. 6/126 closes below entry, last on 1994-08-09. SPX bull by 1994-08-31. 2 Fed hikes from 1994-08-16 to 1994-11-15. SPX rose. |
-| 1995-11-30 | 1996-06-03 | SPX bull, Fed cutting, VIX low. NDX reached -8.96% before finishing +17.42%. 33/126 closes below entry, last on 1996-01-30. 2 Fed cuts from 1995-12-19 to 1996-01-31. SPX rose, US2Y rose. |
-| 1998-07-31 | 1999-02-02 | SPX bull, Fed pause, VIX low. NDX reached -17.51% before finishing +51.90%. 48/126 closes below entry, last on 1998-10-27. SPX bear by 1998-08-31. 3 Fed cuts from 1998-09-29 to 1998-11-17. SPX rose. |
-| 2004-09-30 | 2005-04-04 | SPX bear, Fed hiking, VIX low. NDX reached -1.91% before finishing +1.64%. 11/126 closes below entry, last on 2004-10-26. SPX bull by 2004-10-29. 4 Fed hikes from 2004-11-10 to 2005-03-22. SPX rose. |
-| 2007-03-30 | 2007-10-01 | SPX bull, Fed pause, VIX low. NDX never closed in the indicated direction and finished +19.38%. Fed cut on 2007-09-18. SPX rose, US2Y fell. |
-| 2009-11-30 | 2010-06-03 | SPX bull, Fed pause, VIX low. NDX reached -3.06% before finishing +6.04%. 16/126 closes below entry, last on 2010-02-12. SPX bear by 2010-05-28. SPX fell, US2Y rose. |
-| 2012-12-31 | 2013-07-03 | SPX bull, Fed pause, VIX low. NDX reached -1.66% before finishing +7.10%. 27/126 closes below entry, last on 2013-04-18. SPX rose, US2Y rose. |
-| 2014-08-29 | 2015-03-04 | SPX bull, Fed pause, VIX low. NDX reached -8.07% before finishing +8.53%. 40/126 closes below entry, last on 2015-01-15. SPX rose. |
-| 2017-02-28 | 2017-08-29 | SPX bull, Fed hiking, VIX low. NDX reached -1.08% before finishing +8.74%. 15/126 closes below entry, last on 2017-04-13. 2 Fed hikes from 2017-03-15 to 2017-06-14. SPX rose, US2Y rose. |
-| 2020-11-30 | 2021-06-03 | SPX bull, Fed pause, VIX low. NDX reached -1.25% before finishing +8.63%. 4/126 closes below entry, last on 2021-03-08. SPX rose, US2Y fell. |
+| Decision | End | Regime and path | Market context |
+| --- | --- | --- | --- |
+| 1986-10-31 | 1987-05-05 | SPX bull, Fed unknown, VIX unknown. NDX reached -3.64% before finishing +31.02%. 22/126 closes below entry, last on 1987-01-02. SPX rose. | Broad equities hit new highs as corporate borrowing costs fell despite rising Treasury yields. [Fed · 1987-02](https://www.federalreserve.gov/monetarypolicy/files/fomcropa19870211.pdf) |
+| 1991-11-29 | 1992-06-02 | SPX bear, Fed unknown, VIX low. NDX never closed in the indicated direction and finished +7.93%. SPX bull by 1991-12-31. SPX rose. | The Fed cut its discount rate on 20 December and banks lowered prime rates. [Fed · 1992-02](https://www.federalreserve.gov/monetarypolicy/files/fomcropa19920205.pdf) |
+| 1994-07-29 | 1995-01-30 | SPX bear, Fed hiking, VIX low. NDX reached -1.72% before finishing +7.53%. 6/126 closes below entry, last on 1994-08-09. SPX bull by 1994-08-31. 2 Fed hikes from 1994-08-16 to 1994-11-15. SPX rose. | Strong fourth-quarter earnings reports supported broad equities late in the window. [Fed · 1995-02](https://www.federalreserve.gov/fomc/MINUTES/1995/19950201min.htm) |
+| 1995-11-30 | 1996-06-03 | SPX bull, Fed cutting, VIX low. NDX reached -8.96% before finishing +17.42%. 33/126 closes below entry, last on 1996-01-30. 2 Fed cuts from 1995-12-19 to 1996-01-31. SPX rose, US2Y rose. | First-quarter earnings and a firmer growth outlook supported equities despite rising bond yields. [Fed · 1996-05](https://www.federalreserve.gov/fomc/minutes/19960521.htm) |
+| 1998-07-31 | 1999-02-02 | SPX bull, Fed pause, VIX low. NDX reached -17.51% before finishing +51.90%. 48/126 closes below entry, last on 1998-10-27. SPX bear by 1998-08-31. 3 Fed cuts from 1998-09-29 to 1998-11-17. SPX rose. | Stocks rallied after the October Fed easing as primary credit markets reopened. [Fed · 1998-11](https://www.federalreserve.gov/fomc/minutes/19981117.htm) |
+| 2004-09-30 | 2005-04-04 | SPX bear, Fed hiking, VIX low. NDX reached -1.91% before finishing +1.64%. 11/126 closes below entry, last on 2004-10-26. SPX bull by 2004-10-29. 4 Fed hikes from 2004-11-10 to 2005-03-22. SPX rose. | Equities rallied early in the window as speculative-grade bond yields edged lower and hiring accelerated. [Fed · 2004-11](https://www.federalreserve.gov/fomc/minutes/20041110.htm) |
+| 2007-03-30 | 2007-10-01 | SPX bull, Fed pause, VIX low. NDX never closed in the indicated direction and finished +19.38%. Fed cut on 2007-09-18. SPX rose, US2Y fell. | Strong earnings and improved sentiment helped erase the earlier stock market losses in April. [Fed · 2007-05](https://www.federalreserve.gov/fomc/minutes/20070509.htm) |
+| 2009-11-30 | 2010-06-03 | SPX bull, Fed pause, VIX low. NDX reached -3.06% before finishing +6.04%. 16/126 closes below entry, last on 2010-02-12. SPX bear by 2010-05-28. SPX fell, US2Y rose. | US data beat forecasts and investors welcomed early first-quarter results, especially at banks. [Fed · 2010-04](https://www.federalreserve.gov/monetarypolicy/fomcminutes20100428.htm) |
+| 2012-12-31 | 2013-07-03 | SPX bull, Fed pause, VIX low. NDX reached -1.66% before finishing +7.10%. 27/126 closes below entry, last on 2013-04-18. SPX rose, US2Y rose. | Solid quarterly results and lower rates supported equities heading into May. [Fed · 2013-05](https://www.federalreserve.gov/monetarypolicy/fomcminutes20130501.htm) |
+| 2014-08-29 | 2015-03-04 | SPX bull, Fed pause, VIX low. NDX reached -8.07% before finishing +8.53%. 40/126 closes below entry, last on 2015-01-15. SPX rose. | US jobs and inflation data surprised on the upside as the global outlook improved. [Fed · 2015-03](https://www.federalreserve.gov/monetarypolicy/fomcminutes20150318.htm) |
+| 2017-02-28 | 2017-08-29 | SPX bull, Fed hiking, VIX low. NDX reached -1.08% before finishing +8.74%. 15/126 closes below entry, last on 2017-04-13. 2 Fed hikes from 2017-03-15 to 2017-06-14. SPX rose, US2Y rose. | Financial conditions stayed loose through July as the dollar weakened despite June’s Fed hike. [Fed · 2017-07](https://www.federalreserve.gov/monetarypolicy/fomcminutes20170726.htm) |
+| 2020-11-30 | 2021-06-03 | SPX bull, Fed pause, VIX low. NDX reached -1.25% before finishing +8.63%. 4/126 closes below entry, last on 2021-03-08. SPX rose, US2Y fell. | Reopening prospects and policy support coincided with lower yields and a broad April rally. [Fed · 2021-04](https://www.federalreserve.gov/monetarypolicy/fomcminutes20210428.htm) |
 
 ### Q16
 
 **NDX down · 126 sessions** · ISM prices paid turned down and growth in US petroleum products supplied turned up, both 30–270 days earlier.
 
-| Decision | End | Regime and path |
-| --- | --- | --- |
-| 1995-05-31 | 1995-11-29 | SPX bull, Fed hiking, VIX low. NDX never closed in the indicated direction and finished +22.12%. Fed cut on 1995-07-06. SPX rose. |
-| 1996-12-31 | 1997-07-02 | SPX bull, Fed pause, VIX high. NDX reached -3.88% before finishing +19.66%. 15/126 closes below entry, last on 1997-04-21. Fed hike on 1997-03-25. SPX rose. |
-| 2011-11-30 | 2012-06-04 | SPX bear, Fed pause, VIX low. NDX reached -4.07% before finishing +7.32%. 16/126 closes below entry, last on 2011-12-30. SPX bull by 2012-01-31. SPX rose, US2Y fell. |
-| 2012-08-31 | 2013-03-08 | SPX bull, Fed pause, VIX low. NDX reached -8.93% before finishing +1.16%. 93/126 closes below entry, last on 2013-03-04. SPX rose. |
-| 2013-10-31 | 2014-05-06 | SPX bull, Fed pause, VIX low. NDX reached -1.73% before finishing +5.23%. 6/126 closes below entry, last on 2013-11-20. SPX rose. |
-| 2014-08-29 | 2015-03-04 | SPX bull, Fed pause, VIX low. NDX reached -8.07% before finishing +8.53%. 40/126 closes below entry, last on 2015-01-15. SPX rose. |
-| 2016-10-31 | 2017-05-04 | SPX bull, Fed pause, VIX low. NDX reached -2.23% before finishing +18.03%. 9/126 closes below entry, last on 2016-12-02. 2 Fed hikes from 2016-12-14 to 2017-03-15. SPX rose. |
-| 2017-07-31 | 2018-01-31 | SPX bull, Fed hiking, VIX low. NDX reached -1.84% before finishing +17.89%. 14/126 closes below entry, last on 2017-09-26. Fed hike on 2017-12-13. SPX rose. |
-| 2020-10-30 | 2021-05-05 | SPX bull, Fed pause, VIX high. NDX never closed in the indicated direction and finished +21.82%. SPX rose, US2Y flat. |
-| 2023-01-31 | 2023-08-03 | SPX bull, Fed hiking, VIX low. NDX reached -4.31% before finishing +24.19%. 19/126 closes below entry, last on 2023-03-15. 3 Fed hikes from 2023-03-22 to 2023-07-26. SPX rose, US2Y rose. |
-| 2025-10-31 | 2026-05-06 | SPX bull, Fed cutting, VIX low. NDX reached -11.63% before finishing +10.11%. 109/126 closes below entry, last on 2026-04-14. SPX bear by 2026-03-31. Fed cut on 2025-12-10. SPX rose, US2Y rose. |
+| Decision | End | Regime and path | Market context |
+| --- | --- | --- | --- |
+| 1995-05-31 | 1995-11-29 | SPX bull, Fed hiking, VIX low. NDX never closed in the indicated direction and finished +22.12%. Fed cut on 1995-07-06. SPX rose. | Strong earnings and lower long rates lifted broad equities to records in the autumn. [Fed · 1995-11](https://www.federalreserve.gov/fomc/MINUTES/1995/19951115min.htm) |
+| 1996-12-31 | 1997-07-02 | SPX bull, Fed pause, VIX high. NDX reached -3.88% before finishing +19.66%. 15/126 closes below entry, last on 1997-04-21. Fed hike on 1997-03-25. SPX rose. | US yields gave back earlier increases as inflation stayed subdued and a budget deal emerged. [Fed · 1997-05](https://www.federalreserve.gov/fomc/minutes/19970520.htm) |
+| 2011-11-30 | 2012-06-04 | SPX bear, Fed pause, VIX low. NDX reached -4.07% before finishing +7.32%. 16/126 closes below entry, last on 2011-12-30. SPX bull by 2012-01-31. SPX rose, US2Y fell. | Better global data and receding fears about Europe eased financial stress by March. [Fed · 2012-03](https://www.federalreserve.gov/monetarypolicy/fomcminutes20120313.htm) |
+| 2012-08-31 | 2013-03-08 | SPX bull, Fed pause, VIX low. NDX reached -8.93% before finishing +1.16%. 93/126 closes below entry, last on 2013-03-04. SPX rose. | A partial US fiscal deal and upbeat earnings reports lifted markets around the turn of the year. [Fed · 2013-01](https://www.federalreserve.gov/monetarypolicy/fomcminutes20130130.htm) |
+| 2013-10-31 | 2014-05-06 | SPX bull, Fed pause, VIX low. NDX reached -1.73% before finishing +5.23%. 6/126 closes below entry, last on 2013-11-20. SPX rose. | Investors looked through soft US data as weather-related while emerging market worries eased. [Fed · 2014-03](https://www.federalreserve.gov/monetarypolicy/fomcminutes20140319.htm) |
+| 2014-08-29 | 2015-03-04 | SPX bull, Fed pause, VIX low. NDX reached -8.07% before finishing +8.53%. 40/126 closes below entry, last on 2015-01-15. SPX rose. | US jobs and inflation data surprised on the upside as the global outlook improved. [Fed · 2015-03](https://www.federalreserve.gov/monetarypolicy/fomcminutes20150318.htm) |
+| 2016-10-31 | 2017-05-04 | SPX bull, Fed pause, VIX low. NDX reached -2.23% before finishing +18.03%. 9/126 closes below entry, last on 2016-12-02. 2 Fed hikes from 2016-12-14 to 2017-03-15. SPX rose. | Investors expected changes in US fiscal policy to lift earnings, sustaining the post-election rally. [Fed · 2017-02](https://www.federalreserve.gov/monetarypolicy/fomcminutes20170201.htm) |
+| 2017-07-31 | 2018-01-31 | SPX bull, Fed hiking, VIX low. NDX reached -1.84% before finishing +17.89%. 14/126 closes below entry, last on 2017-09-26. Fed hike on 2017-12-13. SPX rose. | Investors cited the prospect of US tax reform as a driver of the year-end rally. [Fed · 2017-12](https://www.federalreserve.gov/monetarypolicy/fomcminutes20171213.htm) |
+| 2020-10-30 | 2021-05-05 | SPX bull, Fed pause, VIX high. NDX never closed in the indicated direction and finished +21.82%. SPX rose, US2Y flat. | Vaccine breakthroughs and reduced election uncertainty spurred broad equity gains despite rising Covid cases. [Fed · 2020-12](https://www.federalreserve.gov/monetarypolicy/fomcminutes20201216.htm) |
+| 2023-01-31 | 2023-08-03 | SPX bull, Fed hiking, VIX low. NDX reached -4.31% before finishing +24.19%. 19/126 closes below entry, last on 2023-03-15. 3 Fed hikes from 2023-03-22 to 2023-07-26. SPX rose, US2Y rose. | A few large companies led the rally into June despite rising real yields. [Fed · 2023-06](https://www.federalreserve.gov/monetarypolicy/fomcminutes20230614.htm) |
+| 2025-10-31 | 2026-05-06 | SPX bull, Fed cutting, VIX low. NDX reached -11.63% before finishing +10.11%. 109/126 closes below entry, last on 2026-04-14. SPX bear by 2026-03-31. Fed cut on 2025-12-10. SPX rose, US2Y rose. | Tech led the April rebound amid strong earnings expectations and signs of de-escalation in the Middle East. [Fed · 2026-04](https://www.federalreserve.gov/monetarypolicy/fomcminutes20260429.htm) |
 
 ### Q17
 
 **SPX down · 126 sessions** · The frequency of joint 63-session SPX and DXY upside hits turned down over 756 matured pairs 60–365 days earlier.
 
-| Decision | End | Regime and path |
-| --- | --- | --- |
-| 1976-03-31 | 1976-09-30 | SPX bull, Fed unknown, VIX unknown. SPX reached -3.53% before finishing +2.93%. 47/126 closes below entry, last on 1976-08-30. DXY rose. |
-| 1985-09-30 | 1986-04-02 | SPX bear, Fed unknown, VIX unknown. SPX reached -1.73% before finishing +27.36%. 8/126 closes below entry, last on 1985-10-11. SPX bull by 1985-10-31. DXY fell. |
-| 1996-04-30 | 1996-10-29 | SPX bull, Fed cutting, VIX high. SPX reached -4.27% before finishing +7.17%. 26/126 closes below entry, last on 1996-09-05. DXY fell. |
-| 1997-10-31 | 1998-05-06 | SPX bull, Fed pause, VIX high. SPX reached -3.52% before finishing +17.67%. 11/126 closes below entry, last on 1998-01-09. |
-| 2000-01-31 | 2000-08-01 | SPX bull, Fed hiking, VIX low. SPX reached -5.39% before finishing +2.05%. 34/126 closes below entry, last on 2000-05-26. 3 Fed hikes from 2000-02-02 to 2000-05-16. DXY rose, US2Y fell. |
-| 2006-03-31 | 2006-10-02 | SPX bull, Fed hiking, VIX low. SPX reached -5.71% before finishing +2.58%. 79/126 closes below entry, last on 2006-09-07. 2 Fed hikes from 2006-05-10 to 2006-06-29. DXY fell, US2Y fell. |
-| 2016-06-30 | 2016-12-30 | SPX bull, Fed pause, VIX low. SPX reached -0.85% before finishing +6.46%. 6/126 closes below entry, last on 2016-11-04. Fed hike on 2016-12-14. |
+| Decision | End | Regime and path | Market context |
+| --- | --- | --- | --- |
+| 1976-03-31 | 1976-09-30 | SPX bull, Fed unknown, VIX unknown. SPX reached -3.53% before finishing +2.93%. 47/126 closes below entry, last on 1976-08-30. DXY rose. | By August, corporate profits had rebounded and US market rates had eased. [Fed · 1976-08](https://www.federalreserve.gov/monetarypolicy/files/fomcropa19760817.pdf) |
+| 1985-09-30 | 1986-04-02 | SPX bear, Fed unknown, VIX unknown. SPX reached -1.73% before finishing +27.36%. 8/126 closes below entry, last on 1985-10-11. SPX bull by 1985-10-31. DXY fell. | The Fed saw falling oil prices, lower rates and dollar depreciation supporting activity. [Fed · 1986-04](https://www.federalreserve.gov/monetarypolicy/files/fomcropa19860401.pdf) |
+| 1996-04-30 | 1996-10-29 | SPX bull, Fed cutting, VIX high. SPX reached -4.27% before finishing +7.17%. 26/126 closes below entry, last on 1996-09-05. DXY fell. | Good earnings and a bond rally accompanied the rebound from July’s equity selloff. [Fed · 1996-08](https://www.federalreserve.gov/fomc/minutes/19960820.htm) |
+| 1997-10-31 | 1998-05-06 | SPX bull, Fed pause, VIX high. SPX reached -3.52% before finishing +17.67%. 11/126 closes below entry, last on 1998-01-09. | US equities drew support from a bond rally as Asian markets remained unsettled. [Fed · 1998-02](https://www.federalreserve.gov/fomc/minutes/19980203.htm) |
+| 2000-01-31 | 2000-08-01 | SPX bull, Fed hiking, VIX low. SPX reached -5.39% before finishing +2.05%. 34/126 closes below entry, last on 2000-05-26. 3 Fed hikes from 2000-02-02 to 2000-05-16. DXY rose, US2Y fell. | Equities rebounded as slowing demand and limited cost pressure reduced expectations of further tightening. [Fed · 2000-06](https://www.federalreserve.gov/fomc/minutes/20000628.htm) |
+| 2006-03-31 | 2006-10-02 | SPX bull, Fed hiking, VIX low. SPX reached -5.71% before finishing +2.58%. 79/126 closes below entry, last on 2006-09-07. 2 Fed hikes from 2006-05-10 to 2006-06-29. DXY fell, US2Y fell. | Falling oil prices and soft inflation data helped pull down expectations for future Fed rates. [Fed · 2006-09](https://www.federalreserve.gov/fomc/minutes/20060920.htm) |
+| 2016-06-30 | 2016-12-30 | SPX bull, Fed pause, VIX low. SPX reached -0.85% before finishing +6.46%. 6/126 closes below entry, last on 2016-11-04. Fed hike on 2016-12-14. | Equity prices and Treasury yields rose as markets anticipated fiscal expansion after the US election. [Fed · 2016-12](https://www.federalreserve.gov/monetarypolicy/fomcminutes20161214.htm) |
 
 ### Q18
 
 **SPX up · 21 sessions** · US 3m10y turned flatter 90–450 days earlier, with 20-session SPX realised volatility above its trailing 80th percentile at the decision.
 
-| Decision | End | Regime and path |
-| --- | --- | --- |
-| 1998-08-31 | 1998-10-01 | SPX bear, Fed pause, VIX high. SPX reached +7.22% before finishing -0.79%. 16/21 closes above entry, last on 1998-09-30. Fed cut on 1998-09-29. DXY fell, US2Y fell. |
-| 2000-10-31 | 2000-12-01 | SPX bear, Fed hiking, VIX low. SPX reached +0.77% before finishing -7.46%. 4/21 closes above entry, last on 2000-11-07. DXY fell, US2Y fell. |
-| 2010-05-28 | 2010-06-30 | SPX bear, Fed pause, VIX high. SPX reached +4.37% before finishing -3.74%. 15/21 closes above entry, last on 2010-06-28. DXY fell, US2Y fell. |
-| 2011-08-31 | 2011-10-03 | SPX bear, Fed pause, VIX high. SPX reached +0.96% before finishing -8.73%. 2/21 closes above entry, last on 2011-09-16. DXY rose, US2Y rose. |
-| 2021-12-31 | 2022-02-02 | SPX bull, Fed pause, VIX low. SPX never closed in the indicated direction and finished -4.32%. DXY fell, US2Y rose. |
+| Decision | End | Regime and path | Market context |
+| --- | --- | --- | --- |
+| 1998-08-31 | 1998-10-01 | SPX bear, Fed pause, VIX high. SPX reached +7.22% before finishing -0.79%. 16/21 closes above entry, last on 1998-09-30. Fed cut on 1998-09-29. DXY fell, US2Y fell. | The Russian crisis aggravated US market stress as banks tightened credit terms. [Fed · 1998-09](https://www.federalreserve.gov/fomc/minutes/19980929.htm) |
+| 2000-10-31 | 2000-12-01 | SPX bear, Fed hiking, VIX low. SPX reached +0.77% before finishing -7.46%. 4/21 closes above entry, last on 2000-11-07. DXY fell, US2Y fell. | Disappointing earnings reports and slowing growth hit equities and widened credit spreads. [Fed · 2000-12](https://www.federalreserve.gov/fomc/minutes/20001219.htm) |
+| 2010-05-28 | 2010-06-30 | SPX bear, Fed pause, VIX high. SPX reached +4.37% before finishing -3.74%. 15/21 closes above entry, last on 2010-06-28. DXY fell, US2Y fell. | Fears of spillovers from Europe’s fiscal crisis hit US equities. [Fed · 2010-06](https://www.federalreserve.gov/monetarypolicy/fomcminutes20100623.htm) |
+| 2011-08-31 | 2011-10-03 | SPX bear, Fed pause, VIX high. SPX reached +0.96% before finishing -8.73%. 2/21 closes above entry, last on 2011-09-16. DXY rose, US2Y rose. | European sovereign and banking stress dominated trading as demand for safety rose in late September. [Fed · 2011-11](https://www.federalreserve.gov/monetarypolicy/fomcminutes20111102.htm) |
+| 2021-12-31 | 2022-02-02 | SPX bull, Fed pause, VIX low. SPX never closed in the indicated direction and finished -4.32%. DXY fell, US2Y rose. | Faster expected tightening and escalating Russia–Ukraine tensions hit stocks in January. [Fed · 2022-01](https://www.federalreserve.gov/monetarypolicy/fomcminutes20220126.htm) |
 
 ### Q19
 
 **RUT up · 63 sessions** · The product of separate SPX and NDX 63-session upside hit rates turned down over 252 matured pairs 30–270 days earlier.
 
-| Decision | End | Regime and path |
-| --- | --- | --- |
-| 1994-10-31 | 1995-02-01 | SPX bull, Fed hiking, VIX low. RUT reached +0.26% before finishing -2.36%. 2/63 closes above entry, last on 1994-11-03. SPX bear by 1994-11-30. 2 Fed hikes from 1994-11-15 to 1995-02-01. SPX rose. |
-| 2008-10-31 | 2009-02-04 | SPX bear, Fed cutting, VIX high. RUT reached +1.39% before finishing -16.72%. 1/63 closes above entry, last on 2008-11-04. Fed cut on 2008-12-16. SPX fell. |
+| Decision | End | Regime and path | Market context |
+| --- | --- | --- | --- |
+| 1994-10-31 | 1995-02-01 | SPX bull, Fed hiking, VIX low. RUT reached +0.26% before finishing -2.36%. 2/63 closes above entry, last on 1994-11-03. SPX bear by 1994-11-30. 2 Fed hikes from 1994-11-15 to 1995-02-01. SPX rose. | November’s Fed tightening preceded a broad equity pullback through mid-December. [Fed · 1994-12](https://www.federalreserve.gov/fomc/MINUTES/1994/19941220min.htm) |
+| 2008-10-31 | 2009-02-04 | SPX bear, Fed cutting, VIX high. RUT reached +1.39% before finishing -16.72%. 1/63 closes above entry, last on 2008-11-04. Fed cut on 2008-12-16. SPX fell. | Bank credit spreads surged in January and bank shares fell below their November lows. [Fed · 2009-01](https://www.federalreserve.gov/monetarypolicy/fomcminutes20090128.htm) |
 
 ### Q20
 
 **RUT down · 126 sessions** · ISM employment turned down 30–270 days earlier, with US 10-year yield above the 2-year at the decision.
 
-| Decision | End | Regime and path |
-| --- | --- | --- |
-| 1992-12-31 | 1993-07-02 | SPX bull, Fed unknown, VIX low. RUT reached -1.01% before finishing +6.58%. 6/126 closes below entry, last on 1993-04-27. SPX rose. |
-| 1995-01-31 | 1995-08-02 | SPX bull, Fed hiking, VIX low. RUT never closed in the indicated direction and finished +20.34%. Fed cut on 1995-07-06. SPX rose, US2Y fell. |
-| 1996-01-31 | 1996-08-01 | SPX bull, Fed cutting, VIX low. RUT reached -3.01% before finishing +0.66%. 9/126 closes below entry, last on 1996-07-31. SPX rose, US2Y rose. |
-| 2011-08-31 | 2012-03-05 | SPX bear, Fed pause, VIX high. RUT reached -14.03% before finishing +13.36%. 37/126 closes below entry, last on 2011-12-19. SPX bull by 2012-01-31. SPX rose. |
-| 2012-10-31 | 2013-05-06 | SPX bull, Fed pause, VIX low. RUT reached -7.05% before finishing +15.94%. 28/126 closes below entry, last on 2012-12-14. SPX rose. |
-| 2016-11-30 | 2017-06-05 | SPX bull, Fed pause, VIX low. RUT never closed in the indicated direction and finished +6.29%. 2 Fed hikes from 2016-12-14 to 2017-03-15. SPX rose, US2Y rose. |
+| Decision | End | Regime and path | Market context |
+| --- | --- | --- | --- |
+| 1992-12-31 | 1993-07-02 | SPX bull, Fed unknown, VIX low. RUT reached -1.01% before finishing +6.58%. 6/126 closes below entry, last on 1993-04-27. SPX rose. | Small companies led the early rally while large-cap indices barely moved. [Fed · 1993-02](https://www.federalreserve.gov/fomc/MINUTES/1993/19930203min.htm) |
+| 1995-01-31 | 1995-08-02 | SPX bull, Fed hiking, VIX low. RUT never closed in the indicated direction and finished +20.34%. Fed cut on 1995-07-06. SPX rose, US2Y fell. | Declining Treasury yields helped lift equities into early July even as credit spreads widened. [Fed · 1995-07](https://www.federalreserve.gov/fomc/MINUTES/1995/19950706min.htm) |
+| 1996-01-31 | 1996-08-01 | SPX bull, Fed cutting, VIX low. RUT reached -3.01% before finishing +0.66%. 9/126 closes below entry, last on 1996-07-31. SPX rose, US2Y rose. | July’s broad selloff erased the Russell’s gain before a final-day reversal. [Fed · 1996-08](https://www.federalreserve.gov/fomc/minutes/19960820.htm) |
+| 2011-08-31 | 2012-03-05 | SPX bear, Fed pause, VIX high. RUT reached -14.03% before finishing +13.36%. 37/126 closes below entry, last on 2011-12-19. SPX bull by 2012-01-31. SPX rose. | Sentiment towards Europe improved and US releases beat expectations as equities rebounded into January. [Fed · 2012-01](https://www.federalreserve.gov/monetarypolicy/fomcminutes20120125.htm) |
+| 2012-10-31 | 2013-05-06 | SPX bull, Fed pause, VIX low. RUT reached -7.05% before finishing +15.94%. 28/126 closes below entry, last on 2012-12-14. SPX rose. | Positive US data supported the rally through March despite renewed concerns about Europe. [Fed · 2013-03](https://www.federalreserve.gov/monetarypolicy/fomcminutes20130320.htm) |
+| 2016-11-30 | 2017-06-05 | SPX bull, Fed pause, VIX low. RUT never closed in the indicated direction and finished +6.29%. 2 Fed hikes from 2016-12-14 to 2017-03-15. SPX rose, US2Y rose. | The broad rally extended into March as valuations rose and the equity risk premium compressed. [Fed · 2017-03](https://www.federalreserve.gov/monetarypolicy/fomcminutes20170315.htm) |
 
 ### Q01
 
 **DXY down · 63 sessions** · The 12-month change in Philly Fed activity turned up 30–180 days earlier, with SPX at or below its 200-session average at the decision.
 
-| Decision | End | Regime and path |
-| --- | --- | --- |
-| 1978-10-31 | 1979-02-02 | SPX bear, Fed unknown, VIX unknown. DXY reached -0.21% before finishing +2.96%. 3/63 closes below entry, last on 1979-01-02. SPX bull by 1979-01-31. SPX rose, US2Y rose. |
-| 1982-04-30 | 1982-08-02 | SPX bear, Fed unknown, VIX unknown. DXY reached -1.62% before finishing +5.64%. 13/63 closes below entry, last on 1982-05-25. SPX fell, US2Y fell. |
-| 2022-02-28 | 2022-05-31 | SPX bear, Fed pause, VIX high. DXY reached -0.02% before finishing +4.46%. 1/63 closes below entry, last on 2022-03-02. SPX bull by 2022-03-31. 2 Fed hikes from 2022-03-16 to 2022-05-04. SPX fell, US2Y rose. |
+| Decision | End | Regime and path | Market context |
+| --- | --- | --- | --- |
+| 1978-10-31 | 1979-02-02 | SPX bear, Fed unknown, VIX unknown. DXY reached -0.21% before finishing +2.96%. 3/63 closes below entry, last on 1979-01-02. SPX bull by 1979-01-31. SPX rose, US2Y rose. | Washington announced a coordinated defence of the dollar on 1 November, the entry day. [Fed · 1978-11](https://www.federalreserve.gov/monetarypolicy/files/fomcropa19781121.pdf) |
+| 1982-04-30 | 1982-08-02 | SPX bear, Fed unknown, VIX unknown. DXY reached -1.62% before finishing +5.64%. 13/63 closes below entry, last on 1982-05-25. SPX fell, US2Y fell. | The Fed linked dollar strength to widening rate differentials and Middle East hostilities. [Fed · 1982-07](https://www.federalreserve.gov/monetarypolicy/files/fomcropa19820701.pdf) |
+| 2022-02-28 | 2022-05-31 | SPX bear, Fed pause, VIX high. DXY reached -0.02% before finishing +4.46%. 1/63 closes below entry, last on 2022-03-02. SPX bull by 2022-03-31. 2 Fed hikes from 2022-03-16 to 2022-05-04. SPX fell, US2Y rose. | Fed tightening expectations rose while Japan retained its easing stance and the yen weakened sharply. [Fed · 2022-05](https://www.federalreserve.gov/monetarypolicy/fomcminutes20220504.htm) |
 
 ### Q04
 
 **RUT down · 21 sessions** · The US Baa spread over 10-year Treasuries turned narrower 30–180 days earlier, with RUT above its 200-session average at the decision.
 
-| Decision | End | Regime and path |
-| --- | --- | --- |
-| 1994-12-30 | 1995-02-01 | SPX bull, Fed hiking, VIX low. RUT reached -0.28% before finishing +0.11%. 2/21 closes below entry, last on 1995-01-31. Fed hike on 1995-02-01. SPX rose. |
-| 1997-05-30 | 1997-07-01 | SPX bull, Fed hiking, VIX low. RUT reached -0.22% before finishing +2.77%. 2/21 closes below entry, last on 1997-06-04. SPX rose, US2Y fell. |
-| 1998-12-31 | 1999-02-03 | SPX bull, Fed cutting, VIX low. RUT reached -0.28% before finishing +0.59%. 2/21 closes below entry, last on 1999-01-27. SPX rose, US2Y rose. |
-| 2003-04-30 | 2003-06-02 | SPX bull, Fed cutting, VIX low. RUT never closed in the indicated direction and finished +10.98%. SPX rose, US2Y fell. |
-| 2005-01-31 | 2005-03-03 | SPX bull, Fed hiking, VIX low. RUT reached -1.63% before finishing +1.62%. 5/21 closes below entry, last on 2005-02-24. Fed hike on 2005-02-02. SPX rose, US2Y rose. |
-| 2009-06-30 | 2009-07-31 | SPX bull, Fed pause, VIX low. RUT reached -7.38% before finishing +7.59%. 9/21 closes below entry, last on 2009-07-15. SPX rose, US2Y rose. |
-| 2016-07-29 | 2016-08-30 | SPX bull, Fed pause, VIX low. RUT reached -1.38% before finishing +2.21%. 3/21 closes below entry, last on 2016-08-04. SPX rose, US2Y rose. |
-| 2020-09-30 | 2020-10-30 | SPX bull, Fed pause, VIX low. RUT never closed in the indicated direction and finished +0.48%. SPX fell. |
-| 2025-10-31 | 2025-12-03 | SPX bull, Fed cutting, VIX low. RUT reached -6.72% before finishing +1.66%. 18/21 closes below entry, last on 2025-12-02. SPX fell. |
+| Decision | End | Regime and path | Market context |
+| --- | --- | --- | --- |
+| 1994-12-30 | 1995-02-01 | SPX bull, Fed hiking, VIX low. RUT reached -0.28% before finishing +0.11%. 2/21 closes below entry, last on 1995-01-31. Fed hike on 1995-02-01. SPX rose. | The Fed attributed broad equity gains to strong fourth-quarter earnings reports. [Fed · 1995-02](https://www.federalreserve.gov/fomc/MINUTES/1995/19950201min.htm) |
+| 1997-05-30 | 1997-07-01 | SPX bull, Fed hiking, VIX low. RUT reached -0.22% before finishing +2.77%. 2/21 closes below entry, last on 1997-06-04. SPX rose, US2Y fell. | Expectations of further Fed tightening receded on weaker demand growth and subdued inflation. [Fed · 1997-07](https://www.federalreserve.gov/fomc/minutes/19970701.htm) |
+| 1998-12-31 | 1999-02-03 | SPX bull, Fed cutting, VIX low. RUT reached -0.28% before finishing +0.59%. 2/21 closes below entry, last on 1999-01-27. SPX rose, US2Y rose. | Early 1999 surveys showed optimism on jobs and household finances as short rates eased. [Fed · 1999-02](https://www.federalreserve.gov/fomc/minutes/19990202.htm) |
+| 2003-04-30 | 2003-06-02 | SPX bull, Fed cutting, VIX low. RUT never closed in the indicated direction and finished +10.98%. SPX rose, US2Y fell. | Falling bond yields and a better growth outlook supported the broad equity rally. [Fed · 2003-06](https://www.federalreserve.gov/fomc/minutes/20030625.htm) |
+| 2005-01-31 | 2005-03-03 | SPX bull, Fed hiking, VIX low. RUT reached -1.63% before finishing +1.62%. 5/21 closes below entry, last on 2005-02-24. Fed hike on 2005-02-02. SPX rose, US2Y rose. | Stocks edged higher amid solid corporate balance sheets and renewed inflows to equity funds. [Fed · 2005-03](https://www.federalreserve.gov/fomc/minutes/20050322.htm) |
+| 2009-06-30 | 2009-07-31 | SPX bull, Fed pause, VIX low. RUT reached -7.38% before finishing +7.59%. 9/21 closes below entry, last on 2009-07-15. SPX rose, US2Y rose. | Second-quarter earnings and signs of economic stabilisation supported the equity rebound. [Fed · 2009-08](https://www.federalreserve.gov/monetarypolicy/fomcminutes20090812.htm) |
+| 2016-07-29 | 2016-08-30 | SPX bull, Fed pause, VIX low. RUT reached -1.38% before finishing +2.21%. 3/21 closes below entry, last on 2016-08-04. SPX rose, US2Y rose. | Corporate spreads narrowed and volatility stayed low for much of the period following July’s Fed meeting. [Fed · 2016-09](https://www.federalreserve.gov/monetarypolicy/fomcminutes20160921.htm) |
+| 2020-09-30 | 2020-10-30 | SPX bull, Fed pause, VIX low. RUT never closed in the indicated direction and finished +0.48%. SPX fell. | Stronger data and earnings lifted stocks before rising Covid cases eroded part of the gain. [Fed · 2020-11](https://www.federalreserve.gov/monetarypolicy/fomcminutes20201105.htm) |
+| 2025-10-31 | 2025-12-03 | SPX bull, Fed cutting, VIX low. RUT reached -6.72% before finishing +1.66%. 18/21 closes below entry, last on 2025-12-02. SPX fell. | Small caps reversed on the last close while SPX lagged. The Fed cited AI volatility in large tech stocks. [Fed · 2025-12](https://www.federalreserve.gov/monetarypolicy/fomcminutes20251210.htm) |
 
 ### Q05
 
 **DXY up · 21 sessions** · US continuing claims growth turned up 30–270 days earlier, with DXY above its 200-session average at the decision.
 
-| Decision | End | Regime and path |
-| --- | --- | --- |
-| 1989-05-31 | 1989-06-30 | SPX bull, Fed unknown, VIX unknown. DXY reached +2.72% before finishing -0.77%. 9/21 closes above entry, last on 1989-06-20. SPX fell, US2Y fell. |
-| 1993-07-30 | 1993-08-31 | SPX bull, Fed unknown, VIX low. DXY reached +0.68% before finishing -0.72%. 4/21 closes above entry, last on 1993-08-13. SPX rose, US2Y fell. |
-| 1995-08-31 | 1995-10-02 | SPX bull, Fed cutting, VIX low. DXY reached +1.85% before finishing -1.38%. 13/21 closes above entry, last on 1995-09-20. |
-| 2011-09-30 | 2011-11-01 | SPX bear, Fed pause, VIX high. DXY reached +0.19% before finishing -2.76%. 1/21 closes above entry, last on 2011-10-04. SPX rose. |
-| 2021-11-30 | 2021-12-31 | SPX bull, Fed pause, VIX high. DXY reached +0.54% before finishing -0.40%. 14/21 closes above entry, last on 2021-12-28. SPX rose, US2Y rose. |
+| Decision | End | Regime and path | Market context |
+| --- | --- | --- | --- |
+| 1989-05-31 | 1989-06-30 | SPX bull, Fed unknown, VIX unknown. DXY reached +2.72% before finishing -0.77%. 9/21 closes above entry, last on 1989-06-20. SPX fell, US2Y fell. | The dollar gave back its G10 rally after mid-June. The Fed identified no clear new catalyst. [Fed · 1989-07](https://www.federalreserve.gov/monetarypolicy/files/fomcropa19890706.pdf) |
+| 1993-07-30 | 1993-08-31 | SPX bull, Fed unknown, VIX low. DXY reached +0.68% before finishing -0.72%. 4/21 closes above entry, last on 1993-08-13. SPX rose, US2Y fell. | Slower than expected easing in Germany and elsewhere in Europe supported the mark and its peers. [Fed · 1993-09](https://www.federalreserve.gov/fomc/MINUTES/1993/19930921min.htm) |
+| 1995-08-31 | 1995-10-02 | SPX bull, Fed cutting, VIX low. DXY reached +1.85% before finishing -1.38%. 13/21 closes above entry, last on 1995-09-20. | The dollar reversed in September amid Japanese fiscal news and doubts over European monetary union. [Fed · 1995-09](https://www.federalreserve.gov/fomc/MINUTES/1995/19950926min.htm) |
+| 2011-09-30 | 2011-11-01 | SPX bear, Fed pause, VIX high. DXY reached +0.19% before finishing -2.76%. 1/21 closes above entry, last on 2011-10-04. SPX rose. | October’s retreat from safe havens unwound much of the dollar’s late-September rally. [Fed · 2011-11](https://www.federalreserve.gov/monetarypolicy/fomcminutes20111102.htm) |
+| 2021-11-30 | 2021-12-31 | SPX bull, Fed pause, VIX high. DXY reached +0.54% before finishing -0.40%. 14/21 closes above entry, last on 2021-12-28. SPX rose, US2Y rose. | As Omicron concerns eased, expectations of faster tightening lifted yields abroad from mid-December into January. [Fed · 2022-01](https://www.federalreserve.gov/monetarypolicy/fomcminutes20220126.htm) |
 
 ### Q06
 
 **DXY down · 126 sessions** · ISM prices paid turned up and US 2s10s turned steeper, both 30–270 days earlier.
 
-| Decision | End | Regime and path |
-| --- | --- | --- |
-| 1984-05-31 | 1984-12-04 | SPX bear, Fed unknown, VIX unknown. DXY reached -0.38% before finishing +11.72%. 2/126 closes below entry, last on 1984-06-06. SPX bull by 1984-08-31. SPX rose, US2Y fell. |
-| 2013-09-30 | 2014-04-02 | SPX bull, Fed pause, VIX low. DXY reached -1.15% before finishing +0.15%. 37/126 closes below entry, last on 2014-04-01. SPX rose. |
-| 2015-07-31 | 2016-02-01 | SPX bull, Fed pause, VIX low. DXY reached -4.29% before finishing +1.55%. 61/126 closes below entry, last on 2015-12-09. SPX bear by 2015-08-31. Fed hike on 2015-12-16. |
-| 2018-05-31 | 2018-11-29 | SPX bull, Fed hiking, VIX low. DXY reached -0.84% before finishing +2.75%. 13/126 closes below entry, last on 2018-09-25. SPX bear by 2018-10-31. 2 Fed hikes from 2018-06-13 to 2018-09-26. SPX rose. |
+| Decision | End | Regime and path | Market context |
+| --- | --- | --- | --- |
+| 1984-05-31 | 1984-12-04 | SPX bear, Fed unknown, VIX unknown. DXY reached -0.38% before finishing +11.72%. 2/126 closes below entry, last on 1984-06-06. SPX bull by 1984-08-31. SPX rose, US2Y fell. | Positive US growth surprises and rising short rates helped the dollar shake off bank credit concerns. [Fed · 1984-07](https://www.federalreserve.gov/monetarypolicy/files/fomcropa19840717.pdf) |
+| 2013-09-30 | 2014-04-02 | SPX bull, Fed pause, VIX low. DXY reached -1.15% before finishing +0.15%. 37/126 closes below entry, last on 2014-04-01. SPX rose. | The dollar strengthened broadly over December and January amid firm US data and emerging market volatility. [Fed · 2014-01](https://www.federalreserve.gov/monetarypolicy/fomcminutes20140129.htm) |
+| 2015-07-31 | 2016-02-01 | SPX bull, Fed pause, VIX low. DXY reached -4.29% before finishing +1.55%. 61/126 closes below entry, last on 2015-12-09. SPX bear by 2015-08-31. Fed hike on 2015-12-16. | Markets raised the probability of a December Fed hike as the dollar rallied and commodities weakened. [Fed · 2015-12](https://www.federalreserve.gov/monetarypolicy/fomcminutes20151216.htm) |
+| 2018-05-31 | 2018-11-29 | SPX bull, Fed hiking, VIX low. DXY reached -0.84% before finishing +2.75%. 13/126 closes below entry, last on 2018-09-25. SPX bear by 2018-10-31. 2 Fed hikes from 2018-06-13 to 2018-09-26. SPX rose. | The dollar gained broadly in the summer as trade tensions hurt the renminbi and overseas equities. [Fed · 2018-08](https://www.federalreserve.gov/monetarypolicy/fomcminutes20180801.htm) |

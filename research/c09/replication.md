@@ -687,6 +687,18 @@ The Cboe historical price request redirected to an off-list host. This check use
 * **All 709 complete comparisons agree on the last favourable date, final reversal date and whether a majority of closes favoured the specified direction.** Counts differ in at least one archive on 16 paths including four misses. The only disagreement on best date concerns Q06 in September 2013. The DXY archives place it on 24 October against 25 October in the study. All five Q09 miss counts and dates agree.
 * The last seven [miss ledger](failure_paths.csv) fields apply to the 105 US cases. The [monthly trend](state_review.csv) first differs from the initial classification on a subsequent month-end in 23 cases. The [Fed ledger](fed_statements.csv) records at least one change in 33. Both use dates strictly after entry and through the final session. The latter begins on 4 February 1994. Blank fields before that date mean missing policy coverage. These are retrospective descriptions and never enter a condition, ranking or grade.
 
+### Reading the Fed accounts
+
+**The [105 US misses](odds_map.md#misses) cover 99 distinct windows.** Six pairs cover the same dates and share an explanation. For example, Q12 and Q15 both caught the initial selloff after July 1998. The Fed [reported](https://www.federalreserve.gov/fomc/minutes/19981117.htm) a sharp recovery after mid-October as credit markets reopened. For the Q02 and Q05 dollar misses in June 1989, officials [saw no clear catalyst](https://www.federalreserve.gov/monetarypolicy/files/fomcropa19890706.pdf) for the reversal.
+
+* The [ledger](failure_context.csv) links each US decision, entry, end and market to one passage from 18 Records of Policy Actions and 71 sets of FOMC minutes. Each note describes a development during or overlapping the interval, selected retrospectively. The accounts often discuss a broader stock or currency basket over a different period. These are possible explanations. A narrative selected after a miss cannot establish what caused it or how often the same news occurred on hits.
+* `archive_date` is the date in the Fed filename, which can refer to the start or end of a meeting. It is **not a publication date**. In 30 rows it falls after the final close, by at most 30 calendar days. None of the accounts enters the estimates, classifications, timing checks or grades. Outside US discovery, the [path ledger](failure_paths.csv) gives dated regime and market evidence only.
+* `sha256` covers the original response body. `locator` is a short unique passage in the document, with spaces normalised and soft hyphens removed. To verify the passages, save each distinct URL under its original filename in `$ACCOUNTS`. The [checker](context_check.py) uses Poppler's `pdftotext -layout` for PDFs and visible text with scripts, styles and tags removed for HTML. A changed page, including a change to navigation, requires a fresh comparison.
+
+```sh
+python -I research/c09/context_check.py "$ACCOUNTS"
+```
+
 ### Daily curve availability
 
 **Q12 and Q15 share two timing risks.** The 31 July 1998 case accounts for the same large rally in both questions. The 31 January 2006 case relies on the curve having switched sign from the previous decision. Neither episode has documentation of both scheduled closes on time in the dated sources below. These are checks on the daily state, separate from L2's monthly turn.

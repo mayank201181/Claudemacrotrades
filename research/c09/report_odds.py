@@ -667,6 +667,11 @@ def full(data):
         "Comparisons use the same session count and omit end dates later than the miss or over seven days "
         "earlier. [All 3,920 misses](failure_paths.csv) include every held, even, early and spot case, "
         "with comparison dates. [All 8,906 paths](odds_episodes.csv) include the release and entry dates.",
+        "**Market context is retrospective.** The 105 US rows span 99 distinct windows. The Fed links "
+        "date each account by meeting month. They cover overlapping periods, sometimes beyond the final "
+        "close, and often describe broader equity or dollar baskets. These accounts suggest explanations "
+        "without identifying causes. None entered the tests or the grades. "
+        "[Passage locators and hashes](failure_context.csv) · [Scope](replication.md#reading-the-fed-accounts)",
     ]
     for r in rows:
         q = r["id"]
@@ -674,8 +679,10 @@ def full(data):
         assert len(misses) == r["n_false"]
         lines += [f"### {q}", f"**{target(r)} sessions** · {r['condition']}."]
         if len(misses):
-            lines.append(table(["Decision", "End", "Regime and path"],
-                               [[x.decision, x.end, x.description] for x in misses.itertuples()]))
+            lines.append(table(["Decision", "End", "Regime and path", "Market context"],
+                               [[x.decision, x.end, x.description,
+                                 f"{x.context} [Fed · {x.archive_date[:7]}]({x.url})"]
+                                for x in misses.itertuples()]))
         else:
             lines.append("No US misses observed. The cost of a miss is unknown.")
     return "\n\n".join(lines) + "\n"
@@ -685,6 +692,10 @@ def data_for_report():
     rows = load("odds_map").to_dict(orient="records")
     assert [r["rank"] for r in rows] == list(range(1, 21))
     by_id = {r["id"]: r for r in rows}
+    failed = load("failure_paths").query("sample == 'discovery'")
+    notes = load("failure_context")
+    failed = failed.merge(notes, on=["id", "decision", "entry", "end", "market"], validate="one_to_one")
+    assert len(failed) == len(notes) == 105
     spot = []
     comparison = load("odds_comparisons").set_index(["id", "sample"])
     for r in rows:
@@ -701,7 +712,7 @@ def data_for_report():
                 transfer_dates=load("transfer_dates"), matching=load("matching").set_index("id"),
                 support=load("neighbour_support").set_index("id"), members=load("neighbour_cells"),
                 timing=load("turn_attribution"), challenges=load("redteam_b").set_index("id"),
-                episodes=load("odds_episodes"), failures=load("failure_paths").query("sample == 'discovery'"))
+                episodes=load("odds_episodes"), failures=failed)
 
 
 if __name__ == "__main__":
