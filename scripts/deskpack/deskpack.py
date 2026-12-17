@@ -355,7 +355,7 @@ def main():
     alt = None
     try:
         alt, alt_stale, alt_head = alt_data(today)
-        index.append(f"alt-data/alt_summary.txt: built {alt_head}, {len(alt)} series, {alt_stale} past their publication lag")
+        index.append(f"alt-data/alt_summary.txt: built {alt_head}, {len(alt)} summary lines, {alt_stale} dated lines past their publication lag")
     except Exception as e:
         index.append(f"alt-data/alt_summary.txt: FAILED ({type(e).__name__})")
     try:
