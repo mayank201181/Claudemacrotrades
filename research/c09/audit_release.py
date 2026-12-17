@@ -1418,6 +1418,47 @@ def phase_replay():
     print("All published US phase uses reconcile. 61 of 478 macro labels are sensitive to the print convention.")
 
 
+def shift_support():
+    """Check the two signed calendar inventories and the actual leader uses."""
+    series = {(r["signal"], r["discovery_start"][:4]): r
+              for name in ("signals", "common_signals") for r in rows(name)}
+    stats, covered = defaultdict(Counter), Counter()
+    with gzip.open(ROOT/"shift_audit.csv.gz", "rt", newline="") as f:
+        for r in csv.DictReader(f):
+            stage = r["stage"]
+            n = int(r["n"])
+            t = stats[stage]
+            if stage == "B":
+                s = series.pop((r["signal"], r["start"]))
+                assert r["series"] == s["series"] and r["n"] == s["n"]
+                assert int(r["turns"]) == int(s["up"]) + int(s["down"])
+                if n < 48:
+                    assert r["rankable"] == r["ever_rankable_shifted"] == "0"
+                if r["turns"] == "0":
+                    t["empty_rankable"] += int(r["rankable"])
+            else:
+                assert stage == "A1"
+            if n < 48:
+                assert not r["questions"] and r["leaders"] == "0"
+                t["short"] += 1
+            else:
+                assert int(r["min_reference"]) >= int(r["min_gap"]) >= 24
+                assert int(r["min_publication"]) >= 23
+                assert 1 <= int(r["patterns"]) <= int(r["offsets"]) <= n-47
+                for name in ("n", "turns", "sub24_months", "sub24_turns", "leaders", "leaders_sub24"):
+                    t[name] += int(r[name])
+                t["long"] += 1
+                if r["questions"]:
+                    covered.update(r["questions"].split("|"))
+    assert not series and covered == Counter(["L1", "L2", "L3"] + [f"Q{i:02d}" for i in range(1, 21)]
+                                            + ["Q06", "Q07", "Q11", "Q16"])
+    assert stats["A1"] == dict(short=63, long=91, n=39491, turns=6974, sub24_months=988, sub24_turns=227,
+                               leaders=3000, leaders_sub24=2)
+    assert stats["B"] == dict(short=296, long=5642, n=2351685, turns=232946, sub24_months=8860, sub24_turns=1196,
+                              leaders=4026, leaders_sub24=0, empty_rankable=12502)
+    print("All 6,092 release histories reconcile. No short history entered a top three.")
+
+
 def publication_prefixes():
     """Connect all repeated as-of calculations to the two original inventories."""
     proof = read("prefix_receipt")
@@ -1754,6 +1795,7 @@ def main():
     market_replay()
     slope_replay()
     phase_replay()
+    shift_support()
     publication_prefixes()
     inherited_replay()
     unemployment_replay()

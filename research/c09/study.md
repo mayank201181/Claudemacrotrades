@@ -110,6 +110,8 @@ The split uses only matched cases. [All 15 comparisons](alarm_support.csv) recon
 
 The [ledger](grid.md) fixed 16 batches, 525,424 exposures and 786 target definitions. It includes 3,151 release clocks for 796 distinct series identifiers, of which 672 are joint histories. Every attempted variant counts. Opposite directions, transformed releases, alternative markets and adjacent horizons are dependent. Treat the total as a search count.
 
+Both searches used [1,000 distinct joint calendars](replication.md#how-far-did-the-dates-move). Of 964,664 wider-search cells with at least one history too short for a 24-slot shift in both directions, none qualified for ranking in the observations or any rotation. They remain in the totals.
+
 | Question | Attempted | Any episodes | Measurable | Rankable | Positive among rankable | Rankable lift pp, median (IQR) |
 |---|---:|---:|---:|---:|---:|---|
 | Event | 2,046,512 | 1,968,782 | 1,857,852 | 867,580 | 406,024 · 46.8% | −0.10 (−6.21 to +5.74) |

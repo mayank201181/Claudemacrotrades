@@ -10,6 +10,7 @@
 | [primary.csv](primary.csv), [episodes.csv](episodes.csv) | Full C08 US event test and the representative dates with their assigned publications |
 | [null_top3.csv](null_top3.csv), [selection.json](selection.json) | C08 screen on each of 1,000 rotations and the observed ranking probabilities |
 | [rotation_check.csv](rotation_check.csv), [digests](rotation_check.json) | [Independent comparison](replay_selection.md#every-shifted-comparison) of all C08 shifted period rows and assigned dates, including questions outside the ranking |
+| [Shift counts](shift_audit.csv.gz) | [Actual circular displacements](replication.md#how-far-did-the-dates-move) on all 154 original and 5,938 wider-search histories, including both legs of paired conditions |
 | [untouched.csv](untouched.csv), [crosscountry.csv](crosscountry.csv) | Each separate US measurement, national result and fixed pool. The label_test flag binds the assigned comparison |
 | [forward.csv](forward.csv) | One market and horizon after a fresh US publication. The matched columns describe cases, control columns describe weighted comparison dates |
 | [alarm_dates.csv](alarm_dates.csv) | Each first publication, observation status and first following target. The A2 fields locate that target in the original event episodes. The last two columns pair each retrospective release in the chain with its assigned event in the same order |
@@ -131,6 +132,8 @@ python research/c09/audit_order.py --work "$C09_WORK"
 python research/c09/selection_support.py --work "$C09_WORK"
 python research/c09/sample_reuse.py --work "$C09_WORK"
 python research/c09/record_identity.py --work "$C09_WORK" --private "$C09_WORK/identity"
+git show 8846f188b0bd13b90871bacee41f002330182bb3:research/c08/lead_calendar.csv.gz > "$C09_WORK/research/c08/lead_calendar.csv.gz"
+python research/c09/shift_audit.py --work "$C09_WORK"
 ```
 
 After the public replay, `python research/c09/neighbour_support.py --work "$C09_WORK"` rebuilds the two neighbourhood tables from the fixed discovery ledgers. Dates are compared as sets. The Jaccard fraction is the size of the intersection divided by the size of the union with the anchor. The calendar hash covers ascending day offsets from 1900-01-01 encoded as unsigned little-endian 16-bit integers. The event anchors use the B partition, including the shorter US PMI sample.
