@@ -190,8 +190,9 @@ export function parseGeminiTrades(sectionHtml: string, editionDate?: string | nu
     // The symbol may sit in parentheses straight after the name ("WTI Crude (CL=F) (0.5R)"), which the name capture stops at.
     const parens = seg.slice(m[0].length, m[0].length + 80).match(/^(?:\s*\([^()]{1,40}\)){1,2}/)?.[0] ?? '';
     // The name match stops at a parenthesis or decimal, before a possible second leg or option strike.
-    const header = seg.slice(pid.length).replace(/^\s*[:·|—–-]?/, '')
-      .split(/\b(?:Entry|Mark|Stop|wStop|Target|Tgt|WHY|THESIS|RATIONALE|KILL|INVALIDATION|SIGNPOSTS|Size)\b/i, 1)[0];
+    const beforeLevels = seg.slice(pid.length).replace(/^\s*[:·|—–-]?/, '')
+      .split(/\b(?:Entry|Mark|Stop|wStop|Target|Tgt|WHY|THESIS|RATIONALE|KILL|INVALIDATION|SIGNPOSTS)\b/i, 1)[0];
+    const header = beforeLevels.split(/\bSize\b/i, 1)[0];
     const { proxy, asset_class, unmapped } = unsupportedStructure(header)
       ? { proxy: null, asset_class: null, unmapped: true } : geminiProxy(`${instrument}${parens}`, entry);
     // A forward or NDF entry is marked on spot: shift entry, stop and target by the card's own spot-minus-forward basis.
@@ -209,6 +210,10 @@ export function parseGeminiTrades(sectionHtml: string, editionDate?: string | nu
       structure: `${instrument}${size != null ? ` · ${size}R` : ''}${basis ? ` · Gemini levels ${entry} / ${stop} / ${target} are on the forward, shifted by its spot ref ${spotRef} to mark on spot` : ''} · levels as printed by Gemini; R in the app is marked with our prices`,
       thesis, invalidation,
       meta: { source: 'gemini', size_r: size, gemini_entry: entry, gemini_stop: stop, gemini_target: target, spot_ref: spotRef,
+        // A qualifier after a ticker, separator or size can disappear from the displayed name.
+        // Keep the pre-level FX header signal separate from the original pricing convention.
+        ...(fwd || (/=X$/.test(proxy ?? '') && /\b(?:NDF|Fwd|Forward)\b/i.test(beforeLevels.slice(0, 160)))
+          ? { gemini_forward: true } : {}),
         gemini_mark: num(seg.match(new RegExp(String.raw`\bMark:?\s*` + N, 'i'))?.[1]),
         // null keys are stripped on write, so these appear only when they apply.
         filled_basis: filled && !printed && editionDate ? 'edition date' : null,

@@ -1,0 +1,337 @@
+// C07 gated screens, offline. All clocks, service replies and identifiers are local.
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const { readFileSync } = require('node:fs');
+const { JSDOM } = require('jsdom');
+const read = path => readFileSync(require.resolve('../' + path), 'utf8');
+const seed = '20261217';
+const epoch = Date.UTC(+seed.slice(0, 4), +seed.slice(4, 6) - 1, +seed.slice(6));
+const instant = (day, minute = 480) => new Date(epoch + (day * 1440 + minute - 480) * 60000).toISOString();
+const day = offset => instant(offset).slice(0, 10);
+const flush = () => new Promise(done => setImmediate(done));
+function desk(t, tab, share = '') {
+  const { window: w } = new JSDOM(read('site/index.html'), {
+    url: 'https://example.invalid/?view=' + share, runScripts: 'outside-only', pretendToBeVisual: true,
+  });
+  t.after(() => w.close());
+  const $ = s => w.document.querySelector(s);
+  let now = epoch;
+  w.Date.now = () => now;
+  w.setInterval = () => {};
+  w.matchMedia = () => ({});
+  w.HTMLCanvasElement.prototype.getContext = () => ({});
+  w.DASH_CONFIG = {};
+  const src = { dash_index: () => ({ digests: [] }) };
+  const rpc = async (name, args) => ({ data: await src[name](args) });
+  w.supabase = { createClient: () => ({ auth: { onAuthStateChange() {} }, rpc }) };
+  w.eval(read('site/ytd.js'));
+  w.eval(read('site/app.js').replace(/\n  boot\(\);\s*\n\}\)\(\);\s*$/,
+    '\n  window.api = {state, render, refreshIndex, syncChrome, questionPairs, voicePairs};\n})();'));
+  Object.assign(w.api.state, { tab, index: src.dash_index() });
+  w.api.syncChrome();
+  return { ...w.api, $, src, advance: m => { now += m * 60000; } };
+}
+
+test('G10-14 paired directions reconcile each horizon independently and isolate the selected model', async t => {
+  const { render, src, $, state } = desk(t, 'questions');
+  const common = { model: 'fable', status: 'resolved', outcome: 'NO', closed: day(-1), opened: day(-8),
+    first_arrow: day(-7), resolves: day(-1), verdict: 'HIT', verdict_lead2: 'MISS', verdict_early: 'FLAT' };
+  const questions = [{}, { outcome: 'YES', verdict: 'MISS', verdict_lead2: 'HIT', verdict_early: 'HIT' },
+    { verdict: 'FLAT', verdict_lead2: null, verdict_early: null }, { status: 'open' }, { status: 'retired' },
+    { status: 'awaiting' }, { model: 'opus', verdict: 'MISS' }].map((x, id) => ({ ...common, ...x, qid: 'X' + id }));
+  src.dash_questions = () => ({ questions });
+  await render();
+  const rows = () => [...$('#scoresBody .dgrid').children].map(e => e.textContent);
+  const [opening, lead, final] = rows();
+  assert.match(opening, /Opening \+2d · \+100\.0 pp · sparse/);
+  assert.match(opening, /5 eligible · 3 resolved · 1 scored \(33% of resolved\)/);
+  assert.match(opening, /1 flat · 1 no lean · 0 withheld/);
+  assert.match(lead, /Calls 1\/2 \(50%\) · always-NO 1\/2 \(50%\)/);
+  assert.match(final, /Final · 0\.0 pp/);
+  assert.ok(final.includes(day(-1)));
+  state.model = 'opus';
+  await render();
+  assert.match(rows()[2], /Final · -100\.0 pp/);
+  state.model = 'gemini';
+  src.dash_feed_index = () => [{ d: day(0), sources: ['carbon'] }];
+  src.dash_feed = () => [{ d: day(0), source: 'carbon', sections: [{ title: 'Questions', html: '' }] }];
+  await render();
+  assert.match($('#feedBody').textContent, /not scored here/);
+});
+
+test('G10-14 withholds wrong windows, future closes and unresolved outcomes', t => {
+  const { questionPairs } = desk(t, 'questions');
+  const good = { closed: day(-1), first_arrow: day(-4), opened: day(-4), resolves: day(-1),
+    verdict_early: 'HIT', verdict_lead2: 'HIT', status: 'resolved', outcome: 'NO' };
+  const qs = [good, { ...good, closed: day(1) }, { ...good, closed: null }, { ...good, outcome: '?' },
+    { ...good, first_arrow: day(-1) }, { ...good, opened: day(-3), resolves: day(3) }];
+  for (const grade of ['verdict_early', 'verdict_lead2']) {
+    const pair = questionPairs(qs, grade, day(0));
+    assert.equal(pair.scored, 1);
+    assert.equal(pair.withheld, 5);
+  }
+  const final = { ...good, verdict: 'HIT', state_as_of: day(0), last_move: null };
+  for (const field of ['days', 'state_days']) {
+    const q = [day(-2), day(0), '?'].map(d => ({ ...final, [field]: [{ d }] }));
+    const x = questionPairs(q, 'verdict', day(0));
+    assert.deepEqual([x.scored, x.withheld], [1, 2]);
+    assert.equal(questionPairs(q, 'verdict_early', day(0)).scored, 3);
+  }
+  const early = questionPairs([{ ...good, resolves: day(-2) }], 'verdict_early', day(0));
+  assert.equal(early.withheld, 1);
+  const lead = questionPairs([{ ...good, resolves: null, verdict_lead2: null }], 'verdict_lead2', day(0));
+  assert.equal(lead.withheld, 1);
+});
+
+const call = { tier: 'market', d: day(-90), ref_d: day(-89), dir: -1, counted10: true, counted42: true,
+  series: 'RT_UST2.CLOSE', z10: 1, z42: -1, contrarian: false, retro: false };
+test('G10-16 matched gains keep pre-signed z, cluster curve legs and skip unavailable trends', t => {
+  const { voicePairs } = desk(t, 'voices');
+  const calls = [call, { ...call, series: 'RT_UST10.CLOSE', contrarian: true },
+    { ...call, series: 'EUR', contrarian: null }, { ...call, series: 'JPY', retro: true },
+    { ...call, series: 'GBP', counted10: false, counted42: false },
+    { ...call, tier: 'forecast' }, { ...call, cond: true }, { ...call, conflicted: true }];
+  const v = { n10: 3, clusters10: 2, hit10: 3, trend_n10: 2, trend_hit10: 1, n42: 3, clusters42: 2 };
+  const latest = day(-1);
+  for (const h of [10, 42]) {
+    const x = voicePairs(calls, v, 'live', latest, h);
+    assert.deepEqual([x.matched, x.hits, x.trend, x.clusters, x.count], [2, h === 10 ? 2 : 0, 1, 1, 3]);
+    assert.equal(voicePairs(calls, v, 'all', latest, h), null);
+    assert.equal(voicePairs(calls, v, 'live', day(1), h), null);
+  }
+  const flatPossible = { ...v, trend_n10: 1, trend_hit10: 0 };
+  assert.equal(voicePairs(calls, flatPossible, 'live', latest, 10).matched, 1);
+  calls[1].z42 = 0; // no sign identifiable in this rounded detail
+  assert.equal(voicePairs(calls, flatPossible, 'live', latest, 42).matched, 0);
+  calls[1].ref_d = call.d;
+  assert.equal(voicePairs(calls, flatPossible, 'live', latest, 42), null);
+});
+test('G10-16 non-flat counts and opposite calls certify only identifiable 42-session matches', t => {
+  const { voicePairs } = desk(t, 'voices');
+  const rows = ['A','B','C'].map((series, i) => ({ ...call, series, z10: i ? -1 : 1, z42: i ? 1 : -1 }));
+  const v = { n10: 3, clusters10: 3, trend_n10: 2, trend_hit10: 1, hit10: 1, n42: 3, clusters42: 3, hit42: 2 };
+  const result = (calls, leader) => voicePairs(calls, leader, 'live', day(-1), 42);
+  const x = result(rows, v);
+  assert.deepEqual([x.matched, x.hits, x.trend], [1, 0, 0]);
+  assert.equal(result([{ ...rows[0], z10: 0 }, { ...rows[1], z10: 0 }, rows[2]], v).matched, 0);
+  assert.equal(result(rows, { ...v, trend_hit10: 2 }), null);
+  const dual = [{ ...call, counted10: false }, { ...call, counted42: false, dir: 1, z10: -1, contrarian: true }];
+  const one = { n10: 1, clusters10: 1, trend_n10: 1, trend_hit10: 1, hit10: 0, n42: 1, clusters42: 1, hit42: 0 };
+  assert.equal(result(dual, one).matched, 1);
+  assert.equal(result([{ ...dual[0], series: 'foreign' }, dual[1]], one).matched, 0);
+  assert.equal(result([dual[0], { ...dual[1], ref_d: call.d }], one), null);
+  for (const hit42 of [0, 1]) {
+    const y = result([{ ...call, z42: 0 }], { ...one, hit42, hit10: 1 });
+    assert.deepEqual([y.matched, y.hits, y.trend], [1, hit42, hit42]);
+  }
+});
+test('G10-16 thin evidence stays alphabetical and the drawer checks the selected scope', async t => {
+  const { render, src, $ } = desk(t, 'voices');
+  const calls = Array.from({ length: 3 }, (_, i) => ({ ...call, d: day(-90+i*7), ref_d: day(-89+i*7), contrarian: true }));
+  const v = { voice: 'b', name: 'B', n10: 3, clusters10: 3, hit10: 3, trend_n10: 3, trend_hit10: 0,
+    n42: 3, clusters42: 3, calls: 3 };
+  src.dash_voices = () => ({ scope: 'all', coverage: { last_bar: day(-1) },
+    leaders: [v, { ...v, name: 'A', voice: 'a', hit10: 0 }] });
+  src.dash_voice = ({ p_scope }) => { assert.equal(p_scope, 'all'); return calls; };
+  await render();
+  assert.equal($('#scoresBody [data-voice]').dataset.voice, 'a');
+  assert.match($('#scoresBody [data-voice=b]').textContent, /unranked/);
+  $('#scoresBody [data-voice=b]').click();
+  await flush();
+  assert.match($('#vd-b').textContent, /10 sessions · \+100\.0 pp/);
+  assert.match($('#vd-b').textContent, /42 sessions · -100\.0 pp/);
+  $('#vscopeSeg [data-s=live]').click();
+  await flush();
+  assert.ok($('#scoresBody [role=alert]')); // RPC replied with a different scope
+});
+test('G10-16 unknown, flat, aligned and opposing trends preserve exact aggregate signs and market-week bounds', t => {
+  const { voicePairs } = desk(t, 'voices');
+  const signs = [null, 0, 1, -1];
+  for (let mask = 0; mask < 512; mask++) {
+    const series = ['RT_UST2.CLOSE', 'RT_UST10.CLOSE', 'EUR'];
+    const rows = series.map((id, i) => {
+      const relative = signs[(mask >> (2 * i)) & 3];
+      return { ...call, series: id, z10: mask & (64 << i) ? 1 : -1, retro: i === 2,
+        contrarian: relative === null ? null : relative < 0, relative };
+    });
+    const actual = rows.filter(x => x.relative);
+    const v = { n10: 3, hit10: rows.filter(x => x.z10 > 0).length, clusters10: 2, trend_n10: actual.length,
+      trend_hit10: actual.filter(x => x.z10 * x.relative > 0).length };
+    const x = voicePairs(rows, v, 'all', day(-1), 10);
+    assert.equal(x.matched, actual.length);
+    assert.equal(x.hits, actual.filter(r => r.z10 > 0).length);
+    assert.equal(x.trend, v.trend_hit10);
+    const independent = new Set(actual.map(r => r.retro ? 'fx' : 'rates')).size;
+    assert.ok(x.clusters <= independent && independent <= (x.max ?? x.clusters));
+    assert.deepEqual(Array.from(x.origins, o => o.n), [2, 1]);
+  }
+});
+
+const card = (pid, extra = {}) => ({ pid, status: 'open', tclass: 'tactical', proxy: 'X',
+  opened: day(-14), filled: day(-12), marks: [], log: [], meta: {}, ...extra });
+const live = (r, daily_r = 0, minute = 450) => ({ as_of: instant(0, minute), r, daily_r, daily_close_d: day(-1) });
+test('G10-15 contribution split excludes lag and unpriced, dates the weekly sleeve and isolates premium', async t => {
+  const { src, render, $ } = desk(t, 'trades');
+  src.dash_trades = () => ({ trades: [
+    card('A', { live: live(1, -1), meta: { size: 0.5 } }),
+    card('B', { live: live(3, 8), filled: day(0) }),
+    card('C', { live: live(-2, 8, 300) }),
+    card('D', { live: live(1, 8, 500) }),
+    card('E', { proxy: null, meta: { proxy_unmapped: true } }),
+    card('F', { closed: day(0), status: 'closed-stop', result_r: -1 }),
+    card('G', { tclass: 'macro', marks: [{ d: day(-9), r: 1 }, { d: day(-2), r: -1 }] }),
+    card('H', { tclass: 'structural', live: live(2, 1) }),
+    card('I', { tclass: 'convexity', live: { ...live(3, 3, 200), touched_at: instant(0, 180) } }),
+    card('J', { tclass: 'convexity', live: live(-1, -0.5) }),
+  ] });
+  await render();
+  const [linear, model, durable] = [...$('#analytics').querySelectorAll('.open-coverage')].map(e => e.textContent);
+  assert.match(linear, /2\/5 included/);
+  assert.match(linear, /Hourly · 2 · \+4.00R · sized \+3.50R/);
+  assert.match(linear, /1 matched · Δ \+2.00R · sized \+1.00R/);
+  assert.match(linear, /1 excluded for lag · 2 unpriced/);
+  assert.match(linear, /1 unmapped/);
+  assert.match(linear, /Lag · C/);
+  assert.match(linear, /Unpriced or invalid · D, E/);
+  assert.match(linear, /Unmapped · E/);
+  assert.match(linear, /1 new · 1 left/);
+  assert.match(model, /Modeled · 2 · \+2.00R/);
+  assert.match(model, /1 frozen/);
+  assert.match(model, /1 matched · Δ -0.50R/);
+  assert.match(durable, /Hourly · 1 · \+2.00R/);
+  assert.match(durable, /Weekly · 1 · -1.00R/);
+  assert.ok(durable.includes('oldest ' + day(-2)));
+  assert.match(durable, /vs prior book · 1 matched · Δ -2.00R/);
+});
+
+test('G10-15 settlement, pre-fill clocks and the retained spot basis govern the split', async t => {
+  const { src, render, $ } = desk(t, 'trades');
+  const settled = { tclass: 'convexity', proxy: 'AAABBB=X', live: { ...live(1), settled_px: 1 } };
+  const forward = { model: 'gemini', title: 'AAA 1M NDF', entry: 2, live: live(1), proxy: 'AAA=X' };
+  src.dash_trades = () => ({ trades: [
+    card('F', { live: live(1), filled: day(0) + ' 09:30 SGT' }),
+    card('G', { live: live(1), filled: day(0) + ' 07:31 SGT' }),
+    card('X', { ...settled, meta: { cut: day(-2) + ' 23:00 SGT' } }), card('Y', settled),
+    card('P', { ...forward, title: 'AAA', meta: { gemini_forward: true } }), card('Q', { ...forward, meta: { spot_ref: 1 } }),
+    card('R', { ...forward, meta: { spot_ref: 2, proxy_unmapped: true } }),
+  ] });
+  await render();
+  const [linear, model] = [...$('#analytics').querySelectorAll('.open-coverage')].map(el => el.textContent);
+  assert.match(linear, /1\/5 included.*1 matched.*2 missing or inconsistent forward spot basis · P, Q/s);
+  assert.match(linear, /Unpriced or invalid · F, G/);
+  assert.match(model, /1\/2 included/);
+  assert.ok(model.includes('oldest ' + day(-2) + ' 23:00 SGT'));
+  assert.match(model, /Settlement time unavailable · Y/);
+});
+
+test('G10-15 YTD split leaves out unknown basis, future marks and book changes across a roll', async t => {
+  const { src, render, $, state } = desk(t, 'trades');
+  state.period = 'ytd';
+  src.dash_trades = () => ({ trades: [
+    card('A', { opened: day(-400), filled: day(-370), live: live(8) }),
+    card('B', { live: live(1), marks: [{ d: day(-3), r: 0 }, { d: day(-2), r: -1 }, { d: day(-1), r: 2 }],
+      log: [{ d: day(-2), text: 'rolled' }] }),
+    card('C', { live: { ...live(2), daily_close_d: day(1) } }),
+  ] });
+  await render();
+  assert.match($('.open-coverage').textContent, /Hourly · 2 · \+3.00R/);
+  assert.match($('.open-coverage').textContent, /1 missing period basis/);
+  assert.match($('.open-coverage').textContent, /1 matched/);
+  state.asof = day(-2);
+  await render();
+  assert.match($('.open-coverage').textContent, /Book · 1 · -1.00R/);
+  assert.doesNotMatch($('.open-coverage').textContent, /Hourly|Δ/);
+});
+
+test('G10-13 SGT cadence uses only preceding same-source editions and survives date browsing privately', async t => {
+  const { src, render, $ } = desk(t, 'podcast');
+  const data = [0, -1, -2, -3, -4];
+  src.dash_feed_index = () => data.map(i => ({ d: day(i), sources: ['opus', 'chatgpt', 'fable', ...(i < -1 ? ['gemini'] : [])] }));
+  src.dash_feed = ({ p_d }) => {
+    const i = data.find(k => day(k) === p_d);
+    return ['opus', ...(i < -1 ? ['gemini'] : [])].map(source => ({
+      source, d: p_d, family: 'podcast', subject: 'private subject', sent_at: instant(i, 350),
+      parsed_at: instant(i, !i ? 450 : source === 'gemini' ? 360 : i === -4 ? 390 : 380),
+      sections: [{ title: 'OK', html: '<p>private body</p>' }],
+    }));
+  };
+  await render();
+  await flush();
+  const at = source => $('[data-edition=' + source + ']').textContent;
+  assert.match(at('opus'), /accepted/);
+  assert.match(at('opus'), /07:30 SGT/);
+  assert.match(at('opus'), /usual parse 06:20 · \+70 min · median n=4/);
+  assert.match(at('gemini'), /delayed/);
+  assert.match(at('gemini'), /skipped .*in index/);
+  assert.match(at('gemini'), /now \+120 min/);
+  assert.doesNotMatch($('#feedMeta').textContent, /private|ChatGPT|Fable/);
+  $('#feedPrev').click();
+  await flush();
+  assert.equal($('#feedDate').value, day(-1));
+  assert.ok(at('opus').includes('Expected ' + day(0)));
+  assert.match(at('opus'), /\+70 min/);
+});
+
+test('G10-13 replayed parses cannot donate a clock or content to a newer empty message', async t => {
+  const { src, render, $ } = desk(t, 'podcast');
+  const row = { d: day(0), source: 'opus', sent_at: instant(0, 360), parsed_at: instant(0, 420), sections: [{ html: 'body' }] };
+  src.dash_feed_index = () => [{ d: day(0), sources: ['opus'] }];
+  src.dash_feed = () => [row, { ...row, sent_at: instant(0, 380), parsed_at: instant(0, 390), sections: [{ html: '<p></p>' }] }];
+  await render();
+  const text = $('[data-edition=opus]').textContent;
+  assert.match(text, /unreadable/);
+  assert.ok(text.includes('06:30 SGT') && text.includes('06:20 SGT') && !text.includes('07:00 SGT'));
+});
+
+test('G10-13 intraday weekends and failed or filtered editions are different delivery states', async t => {
+  const { src, state, render, $, advance } = desk(t, 'themes');
+  state.model = 'intraday';
+  src.dash_feed_index = () => [];
+  advance(2 * 1440 + 400); // Saturday afternoon
+  await render();
+  assert.ok($('[data-edition=preny]').textContent.includes('Expected ' + day(4)));
+  assert.match($('[data-edition=preny]').textContent, /not due/);
+  assert.match($('[data-edition=prelondon]').textContent, /delayed/);
+  state.tab = 'substack';
+  src.dash_feed_index = () => [{ d: day(2), sources: ['gemini', 'chatgpt'] }];
+  src.dash_feed = () => [{ source: 'gemini', d: day(2), intro: '', sections: [] },
+    { source: 'chatgpt', d: day(2), parsed_at: instant(3), sections: [{ title: 'None', html: '' }] }];
+  await render();
+  assert.match($('[data-edition=gemini]').textContent, /filtered/);
+  assert.match($('[data-edition=chatgpt]').textContent, /unreadable/);
+  src.dash_feed_index = () => { throw Error('private detail'); };
+  advance(12);
+  await render();
+  assert.match($('#feedMeta').textContent, /unreadable index/);
+  assert.doesNotMatch($('#feedMeta').textContent, /private detail|filtered/);
+});
+
+test('G10-13 digest deadline and stripped share without clocks, plus bounded history and late responses', async t => {
+  const { src, state, render, $, advance } = desk(t, 'themes', 'themes');
+  state.index.digests = [-1, -2, -3, -4].map(i => ({ model: 'fable', d: day(i) }));
+  let reads = 0;
+  src.dash_share_digest = ({ p_d }) => { reads++; return { d: p_d, model: 'fable', built: '07:20' }; };
+  await render();
+  assert.match($('#digestMeta').textContent, /not due/);
+  assert.match($('#digestMeta').textContent, /Last accepted \(parse\) unknown/);
+  advance(61);
+  await render();
+  assert.match($('#digestMeta').textContent, /delayed/);
+  assert.equal(reads, 2);
+  const owner = desk(t, 'themes'), later = Promise.withResolvers();
+  const ds = Array.from({ length: 20 }, (_, i) => ({ d: day(-i), model: 'fable' }));
+  owner.state.index.digests = ds;
+  let count = 0;
+  owner.src.dash_digest = ({ p_d }) => {
+    count++;
+    return p_d === day(0) ? { d: p_d, model: 'fable', built: '07:20', sixty: ['item'] } : later.promise;
+  };
+  await owner.render();
+  assert.equal(count, 3); // one viewed, at most two past days reading concurrently
+  owner.state.model = 'opus';
+  await owner.render();
+  later.resolve({ d: day(-1), model: 'fable', sent_at: instant(-1), sixty: ['old'] });
+  await flush();
+  assert.equal(count, 3);
+  assert.doesNotMatch(owner.$('#digestMeta').textContent, /Fable/);
+});
