@@ -8,6 +8,7 @@
 |---|---|
 | [results.csv](results.csv) | One of three retrospective event questions with the assigned separate sample, original label and retrospective grade |
 | [primary.csv](primary.csv), [episodes.csv](episodes.csv) | Full C08 US event test and the representative dates with their assigned publications |
+| [Exact A2 counts](primary_counts.csv) | [How often the placebo tail counts a publication twice](replication.md#how-much-of-each-placebo-tail-repeats-a-release). For each possible hit count, the final three columns partition the total into sets reusing a release, sets with distinct releases but close dates, and sets with every gap over 270 days. Read the counts as text or arbitrary-precision integers |
 | [Market event checks](event_marks.csv) | [Archived closes on the original dates](replication.md#do-other-archives-support-the-event-dates) for each of the 42 eligible SPX recoveries and 29 DXY peaks. A row is one event in one comparison archive |
 | [null_top3.csv](null_top3.csv), [selection.json](selection.json) | C08 screen on each of 1,000 rotations and the observed ranking probabilities |
 | [rotation_check.csv](rotation_check.csv), [digests](rotation_check.json) | [Independent comparison](replay_selection.md#every-shifted-comparison) of all C08 shifted period rows and assigned dates, including questions outside the ranking |
@@ -165,6 +166,7 @@ export C09_WORK="$(mktemp -d)"
 mkdir -p "$C09_WORK/discovery"
 git archive 8846f188b0bd13b90871bacee41f002330182bb3 research/c08 | tar -x -C "$C09_WORK"
 python -m pytest -q -W error research/c09 -k 'not test_c08_detector_equality and not test_future_endpoints_and_censor'
+python research/c09/replay_primary.py
 python research/c09/run_history.py --check
 python research/c09/alarm_dates.py --check
 ```

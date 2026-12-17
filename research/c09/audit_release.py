@@ -1303,6 +1303,32 @@ def fed_replay():
     print("All 93 Fed notices have dated times, including nine month-ends with 17 onsets.")
 
 
+def primary_counts():
+    """Recombine the three disjoint types of sets into the registered exact law."""
+    tables = keyed("primary_counts", "lead", "hits")
+    spacing = keyed("spacing", "id")
+    shares = {"L1": (75.31, 94.68, .0548), "L2": (70.38, 95.29, .1784), "L3": (43.86, 82.36, 1.8873)}
+    for r in rows("primary"):
+        lead, n, hits = r["lead"], int(r["n_episodes"]), int(r["hits"])
+        cells = [tables.pop((lead, str(j))) for j in range(n + 1)]
+        for j, row in enumerate(cells):
+            parts = [int(row[s]) for s in ("repeats_release", "distinct_close", "spaced")]
+            assert min(parts) >= 0 and sum(parts) == int(row["total"])
+            assert j >= 2 or parts[0] == 0
+        total = sum(int(x["total"]) for x in cells)
+        tail = sum(int(x["total"]) for x in cells[hits:])
+        assert total == int(spacing[lead]["total_sets"])
+        assert sum(int(x["spaced"]) for x in cells) == int(spacing[lead]["sets_spaced"])
+        assert int(cells[hits]["spaced"]) >= 1
+        equal(tail/total, r["placebo_p"])
+        equal(sum(j*int(x["total"]) for j,x in enumerate(cells))/(n*total), r["matched"])
+        assert (round(100*sum(int(x["repeats_release"]) for x in cells)/total, 2),
+                round(100*sum(int(x["repeats_release"]) for x in cells[hits:])/tail, 2),
+                round(100*sum(int(x["spaced"]) for x in cells[hits:])/tail, 4)) == shares[lead]
+    assert not tables
+    print("All 66 exact placebo counts reconcile to the original three matched rates and tails.")
+
+
 def event_marks():
     """Link comparisons back to all eligible L2/L3 dates and their locked representatives."""
     files = {Path(r["file"]).stem: r["file"][:3] for r in rows("path_files")}
@@ -2206,6 +2232,7 @@ def main():
     check_seals(args.git)
     allocation()
     original_three()
+    primary_counts()
     assess()
     known_dates()
     run_history()

@@ -22,6 +22,22 @@ The independent [A2 estimates](replication.csv) were sealed on 17 December 2026 
 * The exact marginal tail comes from multiplying integer polynomials that count subsets of dates within each month and phase. Their first two moments equal the algebraic hypergeometric moments in exact rational arithmetic.
 * For Romano–Wolf, the replay assigns each centred episode residual to its calendar block and shares the same 2,000 multinomial draws across leads. In descending t order, L3, L1, L2, the remaining maxima reached the observed t on 4, 4 and 3 draws. The plus-one adjustment and monotonicity give 5/2,001 throughout. Centred episode errors varied less than draws from matched dates here. This explains why these stepdown probabilities can be below the separate matched probabilities. Neither calculation adjusts for the C08 search.
 
+### How much of each placebo tail repeats a release?
+
+**In 82–95% of matched sets at least as successful as the observed US episodes, the same publication counts more than once.** The actual episodes never reuse a publication. Reuse is already common before looking at the hit count, as the second column shows.
+
+| Original question | Reuse among all sets | At least as many hits | Reuse in that tail | Distinct releases but close dates in tail | Full gap in tail |
+|---|---:|---:|---:|---:|---:|
+| L1 · PMI upturn | 75.31% | ≥22 of 27 | 94.68% | 5.27% | 0.0548% |
+| L2 · steeper curve | 70.38% | ≥16 of 20 | 95.29% | 4.53% | 0.1784% |
+| L3 · weaker IP | 43.86% | ≥13 of 16 | 82.36% | 15.75% | 1.8873% |
+
+For example, a steepening report can put several matched SPX dates in the hit column. It could only contribute one US episode. The last three columns partition the existing tail. The final column requires **every** pair of dates to be more than 270 days apart. The [whole comparison pool](#spacing-of-the-comparison-dates) seldom meets this condition either. A large reuse share cannot establish the size or direction of any bias in the original p.
+
+The [exact counts](primary_counts.csv) cover every attainable and unattainable hit total. First count all matched subsets with integer hypergeometric coefficients. Then count subsets with distinct releases and those respecting the full gap. For each date either skip it or take it and jump back before the first use of that release, or before the 270-day gap, respectively. A miss has no release to exclude. Keep the same quota by calendar month and phase at each step. The state records the number of ways to obtain each hit count. A release can only cover a consecutive run of dates spanning at most 240 days, so all sets respecting the gap have distinct releases.
+
+The [public A2 replay](replay_primary.py) uses the [pinned C08 directory](README.md#test-suite), signed calendars and original support masks. It compares the two implementations, all fields in the primary and independent results, 63 episode rows, 63,000 sampled comparison dates and 6,000 centred bootstrap scores. It needs no price or yield data. Summing the exact counts recovers the three registered matched rates and tail probabilities. No grade changes.
+
 ### Do other archives support the event dates?
 
 **At least one complete archive supports each of the 20 SPX and 16 DXY dates counted in A2.** Two DXY dates deserve a caveat. The [comparison by date](event_marks.csv) covers all 42 eligible SPX stabilisations and 29 eligible DXY peaks, including the later events within each episode. The archives can share upstream data.
