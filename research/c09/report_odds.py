@@ -542,7 +542,8 @@ def full(data):
         "The US median lift of +31.4 pp fell to +5.4 pp abroad and +0.2 pp across other active US months. "
         "These selected conditional frequencies would overstate the evidence if used as forecast probabilities.",
         "[First 15](leads_for_pm.md) · [Full CSV](odds_map.csv) · [Snapshot](odds_now.csv) · "
-        "[Transfers](holdout.csv) · [All paths](odds_episodes.csv) · [Failures](#misses) · [Study](study.md)",
+        "[Offline lookup](README.md#look-up-a-condition) · [Transfers](holdout.csv) · [All paths](odds_episodes.csv) · "
+        "[Failures](#misses) · [Study](study.md)",
         *at_cut(data),
         *calendar_conditions(data),
         "## The 20 locked questions",

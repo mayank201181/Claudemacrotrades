@@ -14,7 +14,7 @@ SPX was below its 200-session average, the Fed phase was hiking and VIX was high
 
 **16 B, four C, no A or D.** All 20 passed the three-era and neighbourhood checks. Sixteen transferred with positive lift to the sealed economies. None cleared the full search. The US median lift of +31.4 pp fell to +5.4 pp abroad and +0.2 pp across other active US months. These selected conditional frequencies would overstate the evidence if used as forecast probabilities.
 
-[First 15](leads_for_pm.md) · [Full CSV](odds_map.csv) · [Snapshot](odds_now.csv) · [Transfers](holdout.csv) · [All paths](odds_episodes.csv) · [Failures](#misses) · [Study](study.md)
+[First 15](leads_for_pm.md) · [Full CSV](odds_map.csv) · [Snapshot](odds_now.csv) · [Offline lookup](README.md#look-up-a-condition) · [Transfers](holdout.csv) · [All paths](odds_episodes.csv) · [Failures](#misses) · [Study](study.md)
 
 ## Flags at the cut
 

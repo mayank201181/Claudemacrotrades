@@ -2,6 +2,20 @@
 
 **Start with the [16 December snapshot](odds_now.svg), [the three original leads](primary_readout.svg), [the study](study.md) or [the first 15 conditions](leads_for_pm.md) for the prospective questions.** The [odds map](odds_map.md) includes all 20 locked questions, era and regime cuts, miss costs and dated reversals. Its [CSV](odds_map.csv) carries the same order and joins to the [16 December 2026 observations](odds_now.csv) on ID.
 
+## Look up a condition
+
+The [offline reader](lookup_odds.py) needs only Python and the original [map](odds_map.csv) and [snapshot](odds_now.csv) beside the script. It verifies both hashes, joins the two tables by question ID and reads the historical cut without a network connection. It does not require a C08 checkout or market files.
+
+```sh
+python -I research/c09/lookup_odds.py --status active
+python -I research/c09/lookup_odds.py Q09 --misses
+python -I research/c09/lookup_odds.py --market SPX --json
+```
+
+* **Table.** With no ID the reader follows snapshot order. `active` includes fresh, continuing and cooldown observations. The displayed frequency uses earlier observations of the same status. Continuing and cooldown months may overlap. Inactive and unknown readings have no current comparison.
+* **One question.** An ID shows its coverage, qualifying and latest turns, timing, fresh-episode history, diagnostics and separate era and regime matches. The grade always belongs to the fresh condition. `--misses` adds the US accounts. For example, Q10 shows 81/156 for continuing months and 19/23 for fresh onsets.
+* **Structured output.** `--json` returns `questions` with the full original `snapshot` and `map` for each ID. Empty fields are null. In particular, a null `switched_on` means unknown. Use `snapshot.analogue_share` and `snapshot.analogue_matched` together. The fresh US comparison is `map.hit_rate` against `map.matched`. Probabilities are fractions, lift is in percentage points and moves are in percent. `--market` accepts SPX, NDX, RUT or DXY. A valid filter with no match returns an empty array.
+
 ## What each file counts
 
 | File | Unit of observation |
