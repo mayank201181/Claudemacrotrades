@@ -2349,7 +2349,10 @@ a compliance view). Details in `docs/history.md`.
     after Forbes-Rigobon; requiring a prior lead turn adds nothing to MA5/TL1 turns; AUDUSD-USDJPY corr flips sign by Fed
     phase (Claude's check agrees on sign). Joint hit rate addendum DONE 12:15 SGT (same PR, verified): joint rises after big FX
     moves are legs not correl (vol-matched gap -0.08pp); Fed-phase AUDUSD/USDJPY joint split thin (5/3 hits); lead list
-    unchanged. OPEN: owner's pick on card (2s10s only / top 3 / none) for a confirmatory test.
+    unchanged. Owner picked "Top 3" (14:16 SGT) and asked for a wide sweep as an odds map for discretionary p:
+    C09 (astra_tasks/C09_*.md, PRs #658/#659; Codex draft PR #660, branch astra/c09-confirm-leads). Result 20:00 SGT: the top 3
+    grade C (selection p .87); odds map 16 B + 4 C, no A; fresh onsets carry the lift, continuing states ~0; odds_now has one
+    fresh B (Q09). OPEN: Codex final audit (runs to ~02:20 SGT 18 Dec); his seen ack; whether odds_now feeds the Takeaways.
     R59 email: every evolving line now "joint x% to y% (d) = legs + correl", new section 5 Attention Scanner (PR #642,
     `hybrid/`); R59 body updated in place 17 Dec 11:40 SGT (5-line Takeaways block incl. joint hit rate, legs- vs
     correl-driven read), `supabase/rules/R59_evolving_correlations.sql` notes it. CHECK 18 Dec email + both editions.
