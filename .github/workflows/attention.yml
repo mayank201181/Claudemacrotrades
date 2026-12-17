@@ -47,7 +47,7 @@ jobs:
         run: python -m attention.morning --started "$STARTED"
       - name: Rank only current alerts and identify omitted inputs
         run: python -m attention.desk --feeds "$RUNNER_TEMP/feeds" --out "$RUNNER_TEMP/edition"
-      - name: Publish the two derived files only
+      - name: Publish the two desk files and retain the monthly table
         env:
           PUBLISH_TOKEN: ${{ github.token }}
           PREVIOUS: ${{ steps.prior.outputs.oid }}
@@ -60,6 +60,15 @@ jobs:
           echo '{"git":{"deploymentEnabled":false}}' > site/vercel.json
           git init -q -b attention-data
           git add -- desk_attention.json desk_attention.txt site/vercel.json
+          # The daily edition is an orphan. Carry only the monthly aggregate
+          # from the leased parent. A failed fetch must leave the branch intact.
+          if [[ -n "$PREVIOUS" ]]; then
+            git fetch -q --no-tags --depth=1 "https://github.com/$GITHUB_REPOSITORY.git" "$PREVIOUS"
+            if [[ -n "$(git ls-tree --name-only "$PREVIOUS" -- forward_table.json)" ]]; then
+              git show "$PREVIOUS:forward_table.json" > forward_table.json
+              git add -- forward_table.json
+            fi
+          fi
           git -c user.name='attention-data bot' -c user.email='actions@users.noreply.github.com' \
             commit -qm "Desk attention $(date -u +%FT%TZ)"
           export GIT_ASKPASS="$RUNNER_TEMP/attention-askpass"

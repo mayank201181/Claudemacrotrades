@@ -21,6 +21,172 @@
   };
   const names = {cftc:'Market', trend:'Market', technicals:'Market', countries:'Indicator', analogs:'Market'};
 
+  // The desk and tab strips share one horizon and one disclosure. Keep
+  // navigation and disclosure as distinct buttons even on a narrow screen.
+  const horizons = [2,5,10], preference = 'macrodesk.attention.horizon';
+  let selected = 5, panelId = 0;
+  try {
+    const saved = Number(localStorage.getItem(preference));
+    if (horizons.includes(saved)) selected = saved;
+  } catch {} // Private mode can forbid storage.
+  const signed = (n, precision=1) => {
+    const v = Number(n.toFixed(precision));
+    return (v > 0 ? '+' : '') + v.toFixed(precision);
+  };
+  const outcomeName = (o,r) => ({
+    own:'Own market', fx:'FX vs USD', equity:'Equity index', yield:'10y yield', commodity:'Agriculture',
+    joint:'Joint move', leg_a:r.x?.a || 'Leg 1', leg_b:r.x?.b || 'Leg 2',
+  })[o.role] || 'Own market';
+  const count = v => Number.isSafeInteger(v) && v >= 0;
+  const measures = ['mean','median','mfe','mae'];
+  const band = score => ['<60','60-75','75-90','90-95','95-99','99-100'][
+    [60,75,90,95,99,101].findIndex(upper => score < upper)];
+  const validOutcome = f => f && day(f.as_of) && f.as_of <= today() && [-1,0,1].includes(f.direction) &&
+    ['own','fx','equity','yield','commodity','joint','leg_a','leg_b'].includes(f.role) &&
+    ['%','bp','% strike'].includes(f.unit) && (f.role === 'joint') === (f.unit === '% strike') &&
+    horizons.every(d => {
+      const h = f['h'+d];
+      return h && [h.n,h.up,h.down].every(count) && h.up+h.down <= h.n &&
+        (!h.n || (h.mfe >= 0 && h.mae <= 0 && h.mfe_raw >= 0 && h.mae_raw <= 0 &&
+          measures.every(k => Number.isFinite(h[k]) && Number.isFinite(h[k+'_raw']) &&
+            Math.abs(h[k]) < 1e6 && Math.abs(h[k+'_raw']) < 1e9)));
+    });
+  function details(panel, r, outcomes) {
+    const top = node('div','af-meta');
+    let pick;
+    if (outcomes.length > 1) {
+      pick = node('select','af-pick');
+      pick.setAttribute('aria-label','Outcome market');
+      outcomes.forEach((o,i) => {
+        const option = node('option','',outcomeName(o,r));
+        option.value = String(i);
+        pick.append(option);
+      });
+      top.append(pick);
+    }
+    const label = node('span',''), content = node('div','af-grid');
+    top.append(label);
+    content.setAttribute('role','table');
+    content.setAttribute('aria-label','After similar readings');
+    const line = (name, role, value) => {
+      const el = node('span',name,value);
+      el.setAttribute('role',role);
+      return el;
+    };
+    const note = node('div','af-note');
+    panel.append(top, content, note);
+    function show(o) {
+      label.textContent = ['Score ' + o.band, 'through ' + o.as_of].join(' · ');
+      const labels = node('div','af-labels');
+      labels.setAttribute('role','row');
+      ['','Mean','Median','Up/Down','MFE','MAE','n'].forEach(k => labels.append(line('','columnheader',k)));
+      content.replaceChildren(labels);
+      for (const d of horizons) {
+        const h = o['h'+d], row = node('div','af-period' + (h.n < 20 ? ' af-thin' : ''));
+        row.setAttribute('role','row');
+        row.dataset.days = String(d);
+        row.classList.toggle('af-chosen', d === selected);
+        row.append(line('','rowheader',d+'d'));
+        for (const k of ['mean','median','counts','mfe','mae','n']) {
+          let value = '—', title = '';
+          if (k === 'n') value = String(h.n);
+          else if (k === 'counts') {
+            value = h.up + '↑ ' + h.down + '↓';
+            title = (h.n-h.up-h.down) + ' unchanged';
+            if (o.role === 'joint' && count(h.hits)) title += ' · ' + h.hits + ' both strikes hit';
+          } else if (h.n) {
+            value = signed(h[k]) + 'σ';
+            title = signed(h[k+'_raw'],2) + (o.unit === 'bp' ? ' bp' : o.unit);
+          }
+          const cell = line(k === 'median' ? 'af-median' : '', 'cell', value);
+          if (title) {
+            cell.title = title;
+            cell.setAttribute('aria-label',value + ' · ' + title);
+          }
+          row.append(cell);
+        }
+        content.append(row);
+      }
+      const side = o.direction === 0 ? 'Direction-free, up counts as favourable.' :
+        (o.direction < 0 ? 'Down' : 'Up') + ' counts as favourable.';
+      const joint = o.role === 'joint' ? ' Weaker signed leg in % of strike. Both hit at 100%.' : '';
+      const quote = o.role === 'fx' ? ' Local currency vs USD, DXY for US readings.' :
+        r.tab === 'cftc' ? ' Long the CFTC currency or underlying price proxy.' : '';
+      note.textContent = 'Pooled by row type and band.' + quote + ' ' + side +
+        ' Median excursions use daily closes. σ = 60d SD × √h. Grey below 20.' + joint;
+    }
+    if (pick) pick.onchange = () => show(outcomes[pick.selectedIndex]);
+    show(outcomes[0]);
+  }
+
+  function forward() {
+    const controls = node('div','af-switch');
+    controls.setAttribute('role','group');
+    controls.setAttribute('aria-label','After similar horizon');
+    const redraw = [];
+    const buttons = horizons.map(d => {
+      const b = node('button','',d+'d');
+      b.setAttribute('aria-pressed',String(d === selected));
+      b.onclick = () => {
+        selected = d;
+        try { localStorage.setItem(preference,String(d)); } catch {}
+        buttons.forEach((btn,i) => btn.setAttribute('aria-pressed',String(horizons[i] === d)));
+        redraw.forEach(update => update());
+      };
+      controls.append(b);
+      return b;
+    });
+
+    function cell(r, panel, stale=false, edition) {
+      const f = r.fwd;
+      if (!validOutcome(f) || !scale(r.score) || f.band !== band(r.score) || (edition && f.as_of > edition))
+        return node('span','af-empty','—');
+      const outcomes = [f, ...(Array.isArray(f.others) ? f.others.filter(o => validOutcome(o) && o.as_of === f.as_of && o.band === f.band).slice(0,2) : [])];
+      const b = node('button','af-value');
+      panel.id = 'af-panel-' + (++panelId);
+      b.setAttribute('aria-controls',panel.id);
+      b.setAttribute('aria-expanded','false');
+      function update() {
+        const h = f['h'+selected];
+        const summary = h.n ? signed(h.median) + 'σ med · ' + h.up + '↑ ' + h.down + '↓' : 'No matches';
+        b.classList.toggle('af-thin',stale || h.n < 20);
+        const initial = [outcomeName(f,r), selected+'d', 'n '+h.n, f.as_of];
+        if (h.n && ['continuation','reversal','nothing','thin'].includes(h.read)) initial.push(h.read);
+        if (Number.isFinite(h.first_med) && Number.isFinite(h.second_med)) {
+          const sizes = count(h.first_n) && h.first_n <= h.n ? ' (n ' + h.first_n + ' / ' + (h.n-h.first_n) + ')' : '';
+          initial.push('Halves ' + signed(h.first_med) + 'σ / ' + signed(h.second_med) + 'σ' + sizes);
+        }
+        b.title = initial.join(' · ');
+        b.textContent = summary;
+        b.setAttribute('aria-label',r.label + ' · After similar ' + selected+'d · ' + summary + ' · n ' + h.n);
+        panel.querySelectorAll('.af-period').forEach(el => el.classList.toggle('af-chosen',+el.dataset.days === selected));
+      }
+      b.onclick = event => {
+        event.stopPropagation();
+        if (!panel.childNodes.length) details(panel, r, outcomes);
+        panel.hidden = !panel.hidden;
+        const detail = panel.closest('tr.af-detail');
+        if (detail) detail.hidden = panel.hidden;
+        b.setAttribute('aria-expanded',String(!panel.hidden));
+        update();
+      };
+      b.onkeydown = event => event.stopPropagation();
+      redraw.push(update);
+      update();
+      return b;
+    }
+    function tableCell(td, r, panel, stale=false, edition) {
+      td.classList.add('af-cell');
+      const value = cell(r,panel,stale,edition);
+      td.append(value);
+      td.onclick = e => {
+        e.stopPropagation();
+        if (e.target === td && value.tagName === 'BUTTON') value.click();
+      };
+    }
+    return {controls, cell, tableCell};
+  }
+
   // Ignore propagation races. An older feed can never borrow the tab's new date.
   async function read(tab, source) {
     if (source.read) return source.read(); // Analogs checks a SHA-256 from its index
@@ -65,7 +231,8 @@
       if (!matches(doc,source)) continue;
       const rows = [];
       for (const r of doc.rows) {
-        if (valid(r,tab,doc,source) && source.match(r,doc)) rows.push({r, note:warning(r,source,doc)});
+        if (valid(r,tab,doc,source) && source.match(r,doc))
+          rows.push({r, note:warning(r,source,doc), edition:doc.as_of});
       }
       if (doc.count && !rows.length) continue;
       list.push(...rows);
@@ -98,12 +265,16 @@
     head.append(title, info);
     box.append(head);
     if (!rows.length) return;
+    const after = forward();
+    head.append(after.controls);
     const labels = node('div','at-grid at-keys');
     labels.setAttribute('aria-hidden','true');
     ['Signal',names[tab],'Score','Pctl','Why it stands out','Observed'].forEach((label,i) =>
       labels.append(node('span',['at-chip','at-label','at-score','at-pctl','at-why','at-date'][i],label)));
-    box.append(labels);
-    for (const {r,note} of rows) {
+    const columns = node('div','at-item at-columns');
+    columns.append(labels, node('span','af-heading','After similar'));
+    box.append(columns);
+    for (const {r,note,edition} of rows) {
       const button = node('button','at-grid at-row' + (note ? ' at-stale' : ''));
       const chip = node('span','at-chip hy-pill',r.signal);
       const score = r.score.toFixed(1), pctl = r.pctl == null ? '—' : r.pctl.toFixed(1);
@@ -119,14 +290,18 @@
       button.append(chip, node('strong','at-label',r.label), node('strong','at-score',score),
         node('span','at-pctl',pctl), node('span','at-why',reason), date);
       button.onclick = () => jump(r);
-      box.append(button);
+      const item = node('div','at-item');
+      const panel = node('div','af-panel');
+      panel.hidden = true;
+      item.append(button, after.cell(r, panel, Boolean(note), edition), panel);
+      box.append(item);
     }
     if (rows.length <= SHOWN) return;
     const more = node('button','at-more');
     const set = () => {
       more.textContent = expanded.on ? 'Top ' + SHOWN + ' ▴' : 'Show all ' + rows.length + ' ▾';
       more.setAttribute('aria-expanded',String(expanded.on));
-      box.querySelectorAll('.at-row').forEach((b,i) => { b.hidden = !expanded.on && i >= SHOWN; });
+      box.querySelectorAll('.at-row').forEach((b,i) => { b.parentElement.hidden = b.hidden = !expanded.on && i >= SHOWN; });
     };
     more.onclick = () => { expanded.on = !expanded.on; set(); };
     head.append(more);
@@ -204,5 +379,5 @@
     const delta = el.getBoundingClientRect().top - top - 6;
     if (top > 0 && delta < 0) window.scrollBy?.({top:delta,behavior:'instant'});
   }
-  window.MacroDeskAttention = {create,reveal};
+  window.MacroDeskAttention = {create,reveal,forward};
 })();

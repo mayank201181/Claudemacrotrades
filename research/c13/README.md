@@ -213,5 +213,7 @@ npm ci --prefix tests
 npm install --prefix tests --no-save --package-lock=false playwright@1.62.1
 tests/node_modules/.bin/playwright install chromium
 node tests/c11_attention.test.cjs
+node tests/c13_attention.test.cjs
 node tests/c11_attention_browser.cjs "$PUBLIC" "$WORK/editions" "$WORK/c11"
+node tests/c13_attention_browser.cjs "$WORK/editions" "$WORK/c13"
 ```
