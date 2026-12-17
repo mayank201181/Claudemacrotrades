@@ -121,6 +121,13 @@
       data:{id,d,c,o:missing,h:missing,l:missing,rolls:[]},
     };
   }
+  function curveRanks({data,meta,lookup},columns) {
+    // Rank only a quote on the selected common session, using the complete
+    // tenor history before the dated snapshot columns are projected.
+    const day = columns[0]?.day;
+    return window.MacroDeskHistory?.rankNotes?.(data,meta,lookup?.has(day) ? day : null)
+      || ['Unavailable','Unavailable'];
+  }
   function workbookItems(legs, columns) {
     const dates = [...new Set(columns.map(c => c.day).filter(Boolean))].sort();
     return legs.map(({meta,data,lookup}) => {
@@ -129,7 +136,7 @@
       for (const key of 'dohlc') subset[key] = indices.map(i => data[key][i]);
       const note = data ? 'Blank cells mean no observed quote.' :
         meta.rows ? 'Load failed. No quotes exported for this tenor.' : 'No stored quotes for this tenor.';
-      return {meta:{...meta, convention:[meta.convention,'Dated curve snapshots.',note,
+      return {rankNotes:curveRanks({meta,data,lookup},columns),meta:{...meta, convention:[meta.convention,'Dated curve snapshots.',note,
         columns.map(c => c.label + ' ' + (c.day || 'unavailable')).join(' · ')].filter(Boolean).join(' ')},data:subset};
     });
   }
@@ -408,11 +415,12 @@
     };
     $('[data-curve-csv]').onclick = () => {
       const records = [['Tenor','Instrument',...columns.map(c => c.label + ' ' + (c.day || 'unavailable') + ' (%)'),'Source','Unit','Splice','Roll','As of','Source URL',
-        'Source locator','Second source','Second URL','Earlier source','Earlier URL','Earlier through','Primary since','Freshness']];
+        'Source locator','Second source','Second URL','Earlier source','Earlier URL','Earlier through','Primary since','Freshness',
+        'Full percentile','End percentile']];
       legs.forEach(({tenor,meta:m},i) => records.push([tenor,m.id,...columns.map(c =>
         c.values[i] == null ? '' : c.values[i]/100),m.source,'%',m.splice,m.roll_note,m.last,m.source_url,
         m.source_note,m.second,m.second_source_url,m.prefix,m.prefix_url,m.prefix_last,m.primary_first,
-        $('[data-observed="' + i + '"]').textContent]));
+        $('[data-observed="' + i + '"]').textContent,...curveRanks(legs[i],columns)]));
       const cell = v => typeof v === 'number' ? String(v) : '"' +
         String(v ?? '').replace(/[\r\n\t]+/g,' ').replace(/^\s*[=+@-]/, "'$&").replace(/"/g,'""') + '"';
       const csv = records.map(row => row.map(cell).join(',')).join('\r\n');

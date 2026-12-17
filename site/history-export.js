@@ -104,7 +104,7 @@
     'Check source','Check URL','Convention','Unit','Splice','Roll','As of'];
   const join = (...values) => values.filter(Boolean).join(' · ') || 'None';
 
-  function selected({meta,data,from,to,lagText}) {
+  function selected({meta,data,from,to,lagText,rankNotes}, ranked) {
     if (!meta.id || meta.id !== data.id) throw Error('Mismatched series.');
     const forward = meta.id.startsWith('FWD_');
     if (forward && (meta.sub_class !== 'TRADED' || !/_[TBO]$/.test(meta.id) ||
@@ -154,15 +154,19 @@
       meta.unit, meta.splice ? prefix + ' before ' + meta.splice : 'None', meta.roll_note || 'None',
       join(clock?.note || join(last,lag,warning),extract)
     ];
+    if (ranked) notes.push(...(rankNotes || ['Unavailable','Unavailable']));
     if (events.length) notes.push(...(window.MacroDeskHistory?.quarantineRows?.(meta)
       || events.map(e => [e.date,e.source,e.reason,e.action].join(' · '))));
     return {meta,notes,headers,rows};
   }
 
-  const fieldNames = count => labels.concat(Array(count-labels.length).fill('Quarantine review'));
-  function sheet(headers,notes,rows,aligned) {
+  function fieldNames(count,ranked) {
+    const fields = ranked ? labels.concat('Full percentile','End percentile') : labels;
+    return fields.concat(Array(count-fields.length).fill('Quarantine review'));
+  }
+  function sheet(headers,notes,rows,aligned,ranked) {
     const cols = headers.map((_,i) => column(i+1)), end = cols.at(-1);
-    const fields = fieldNames(Math.max(...notes.map(n => n.length)));
+    const fields = fieldNames(Math.max(...notes.map(n => n.length)),ranked);
     const top = fields.length + 1;
     const width = aligned ? 36 : headers.length > 5 ? 30 : 19;
     // Group the provenance rows for easy collapse. Keeping them outside the
@@ -210,12 +214,13 @@
     if (!items.length) throw Error('Select at least one series.');
     const out = zip(), used = new Set(['closes','history']);
     const names = [], notes = [], headers = ['Date'], byDay = new Map();
+    const ranked = items.some(item => item.rankNotes);
     items.forEach((item,j) => {
-      const s = selected(item);
+      const s = selected(item,ranked);
       names.push(sheetName(s.meta.id,used));
       notes.push(s.notes);
       headers.push(s.meta.id + ' (' + s.meta.unit + ')');
-      out.add('xl/worksheets/sheet' + names.length + '.xml',sheet(s.headers,[s.notes],s.rows,false));
+      out.add('xl/worksheets/sheet' + names.length + '.xml',sheet(s.headers,[s.notes],s.rows,false,ranked));
       for (const row of s.rows) {
         if (!byDay.has(row[0])) byDay.set(row[0],[row[0]]);
         byDay.get(row[0])[j+1] = row[4];
@@ -223,7 +228,7 @@
     });
     names.push('Closes');
     const aligned = Array.from(byDay.keys()).sort().map(day => byDay.get(day));
-    out.add('xl/worksheets/sheet' + names.length + '.xml',sheet(headers,notes,aligned,true));
+    out.add('xl/worksheets/sheet' + names.length + '.xml',sheet(headers,notes,aligned,true,ranked));
     const relationships = entries => '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
       entries.map(([type,path],i) => `<Relationship Id="rId${i+1}" Type="${REL}/${type}" Target="${path}"/>`).join('') + '</Relationships>';
     out.add('_rels/.rels',relationships([['officeDocument','xl/workbook.xml']]));
@@ -242,14 +247,14 @@
   }
 
   function csvFile(item) {
-    const {headers,notes,rows} = selected(item);
+    const {headers,notes,rows} = selected(item,!!item.rankNotes);
     // CSV fields can be evaluated as formulas even when quoted. Neutralise
     // untrusted text only, retaining genuine negative numbers in observations.
     const text = value => {
       const v = String(value).replace(/[\r\n\t]+/g,' ');
       return '"' + (/^\s*[=+@-]/.test(v) ? "'" : '') + v.replace(/"/g,'""') + '"';
     };
-    const details = fieldNames(notes.length).map((label,i) => [label,notes[i],...Array(headers.length-2).fill('')]);
+    const details = fieldNames(notes.length,!!item.rankNotes).map((label,i) => [label,notes[i],...Array(headers.length-2).fill('')]);
     const header = [...details,headers].map(row => row.map(text).join(',')+'\r\n').join('');
     return new Blob(['\uFEFF',header,rows.map(row => row.join(',')+'\r\n').join('')],{type:'text/csv;charset=utf-8'});
   }

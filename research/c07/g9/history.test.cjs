@@ -1,0 +1,94 @@
+const {test} = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const {JSDOM} = require('../../../tests/node_modules/jsdom');
+const seed = 20261217;
+const date = i => new Date(Date.UTC(Math.floor(seed/10000),11,i)).toISOString().slice(0,10);
+function setup(t) {
+  const {window:w} = new JSDOM('<main></main>',{runScripts:'outside-only',url:'https://example.invalid/'});
+  t.after(()=>w.close());
+  Object.assign(w,{TextEncoder,Blob,matchMedia:()=>({matches:true})});
+  for (const f of ['history','history-export','history-curves']) w.eval(fs.readFileSync('site/'+f+'.js','utf8'));
+  return w;
+}
+function fixture(pairs) {
+  const d = pairs.map(p=>p[0]), c = pairs.map(p=>p[1]), blank = d.map(()=>null);
+  const meta = {id:'UNIT',name:'Generated',asset_class:'Rates',aliases:'UNIT',region:'Test',source:'Fixture',
+    first:d[0],last:d.at(-1),rows:d.length,unit:'bp',bar_type:'close',status:'ok',sha256:'a'.repeat(64),stale:0,next:[]};
+  return {meta,data:{id:meta.id,d,c,o:blank,h:blank,l:blank,rolls:[]},lookup:new Map(d.map((stamp,i)=>[stamp,i]))};
+}
+test('same observed endpoint, all ties, signed values, quarantines, and future perturbations',t=>{
+  const {closeRanks}=setup(t).MacroDeskHistory;
+  const {data,meta}=fixture([0,1,2,3,4,5].map(i=>[date(i),[-5,-7,1,-5,2,3][i]]));
+  meta.quarantine=[{date:date(1),action:'quarantine'}];
+  const {full,cut}=closeRanks(data,meta,date(3));
+  assert.equal(full.n,5);
+  assert.equal(full.pct,40);
+  assert.equal(cut.pct,200/3);
+  assert.equal(cut.n,3);
+  assert.equal(cut.to,date(3));
+  assert.equal(cut.from,date(0));
+  data.c[5]=-10;
+  const revised=closeRanks(data,meta,date(3));
+  assert.equal(revised.full.pct,60);
+  assert.deepEqual(revised.cut,cut);
+  assert.equal(closeRanks(data,meta,date(1)),null);
+  data.d[4]=data.d[3];
+  assert.equal(closeRanks(data,meta,date(3)),null);
+});
+test('range and both export formats carry the actual date, pre-range prefix and revision warning',async t=>{
+  const w=setup(t), el=w.document.querySelector('main');
+  const $=s=>el.querySelector(s);
+  const {data,meta}=fixture([1,2,3,5,6].map((d,i)=>[date(d),[8,2,4,9,6][i]]));
+  w.fetch=async url=>({ok:true,json:async()=>url.includes('?')?data:{series:[meta],asof:meta.last,version:1}});
+  const exp=w.MacroDeskHistoryExport, files=[];
+  exp.xlsx=items=>files.push(exp.workbook(items));
+  exp.csv=item=>files.push(exp.csvFile(item));
+  const tick=()=>new Promise(setImmediate);
+  await w.MacroDeskHistory.render(el,{esc:String,active:()=>true,session:async()=>({user:{id:'fixture'},access_token:'test'})});
+  $('[data-add]').click();
+  $('[data-table]').click(); await tick();
+  for (const [sel,d] of [['from',2],['to',4]]) {
+    const field=$('[data-'+sel+']');
+    field.value=date(d);
+    field.dispatchEvent(new w.Event('change',{bubbles:true}));
+  }
+  const note=$('.hist-ranks').textContent;
+  assert.match(note,/Truncated current history 66.7% vs full 40.0%/);
+  assert.ok(note.includes(date(3)) && note.includes(date(4)));
+  for (const id of ['csv','xlsx','workbook']) { $('[data-'+id+']').click(); await tick(); }
+  assert.equal(files.length,3);
+  for (const [i,f] of files.entries()) {
+    const text=await f.text();
+    assert.ok(text.includes(date(3)+' · full current history · 40.0% · n=5 · '+date(1)+' to '+date(6)));
+    assert.ok(text.includes(date(3)+' · truncated current history · 66.7% · n=3 · '+date(1)+' to '+date(3)));
+    assert.equal(text.split('No archived vintage.').length-1,i?2:1); // individual and aligned XLSX sheets
+    assert.doesNotMatch(text,/NaN|undefined/);
+  }
+});
+test('curve workbook uses complete tenor samples, no substitution when selected quote missing',t=>{
+  const w=setup(t);
+  const leg=fixture([1,2,3,4].map(d=>[date(d),d]));
+  const short=fixture([1,2].map(d=>[date(d),d]));
+  const [a,b]=w.MacroDeskCurves.workbookItems([leg,short],[{day:date(3)},{day:date(1)}]);
+  assert.equal(a.data.d.length,2);
+  assert.match(a.rankNotes[0],/75.0% · n=4/);
+  assert.match(a.rankNotes[1],/100.0% · n=3/);
+  assert.equal(b.rankNotes[0],'Unavailable');
+});
+test('real two-year Treasury sample, 4 tenors × 3 historical endpoints',
+  {skip:!process.env.C07_TREASURY_DIR},t=>{
+  const api=setup(t).MacroDeskHistory;
+  for (const tenor of ['2 Yr','5 Yr','10 Yr','30 Yr']) {
+    const points=require('./treasury.cjs').closes(tenor);
+    const {meta,data}=fixture(points);
+    for (const [d,x] of [-126,-63,-21].map(j=>points.at(j))) {
+      const r=api.closeRanks(data,meta,d);
+      for (const [sample,p] of [[points,r.full],[points.filter(([day])=>day<=d),r.cut]]) {
+        assert.equal(p.n,sample.length);
+        assert.equal(p.pct,100*sample.filter(([,v])=>v<=x).length/sample.length);
+        assert.equal(p.to,sample.at(-1)[0]);
+      }
+    }
+  }
+});
