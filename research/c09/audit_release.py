@@ -847,6 +847,48 @@ def curve_replay():
     print("The 2,149 ALFRED captures and 238 Board issues reconcile to all three spread ledgers.")
 
 
+def survey_replay():
+    with gzip.open(ROOT/"survey_inputs.csv.gz", "rt") as f:
+        files = list(csv.DictReader(f))
+    assert Counter(r["stage"] for r in files) == {"scheduled": 1136, "decision": 47}
+    assert len(files) == len({r["url"] for r in files})
+    for r in files:
+        assert r["url"].startswith("https://alfred.stlouisfed.org/graph/alfredgraph.csv?id="+
+                                   r["series"]+"&vintage_date="+r["asof"]+"&cosd=")
+        assert r["url"].endswith("&coed="+r["reference"])
+        assert r["last_in_file"] <= r["reference"] < r["asof"] <= CUT.isoformat()
+        assert re.fullmatch(r"[a-f0-9]{64}", r["sha256"])
+    checks = keyed("survey_vintages", "id", "scheduled")
+    assert len(checks) == 4023
+    assert Counter(r["status"] for r in checks.values()) == {
+        "prior": 2747, "incomplete": 43, "same": 1131, "absent": 51, "additional": 51}
+    for rec in checks.values():
+        if rec["status"] in ("prior", "incomplete"):
+            assert rec["asof_sign"] == ""
+        else:
+            assert (rec["asof_sign"] == rec["sealed_sign"]) == (rec["status"] == "same")
+    uses = keyed("survey_uses", "id", "decision")
+    assert len(uses) == 141
+    original = keyed("turn_attribution", "id", "decision")
+    for key, r in uses.items():
+        assigned = original[key]
+        assert assigned["turn_1"] == r["scheduled"] and assigned["side_1"] == r["sealed_sign"]
+        assert checks[r["id"], r["scheduled"]]["asof_sign"] == r["asof_sign"]
+        group = [x for (q, d), x in checks.items() if q == r["id"] and r["earliest"] <= d <= r["latest"]]
+        assert len(group) == int(r["assessments"]) == int(assigned["reports_1"])
+        seen = sorted(x["scheduled"] for x in group if x["asof_sign"] == r["sealed_sign"])
+        assert "|".join(seen) == r["same_side_dates"]
+        assert sum(bool(x["asof_sign"]) for x in group) == int(r["checks"])
+        assert r["none_in_complete_window"] == (str(int(not seen)) if len(group) == int(r["checks"]) else "")
+    hours = [r for (q, _), r in uses.items() if q == "Q03"]
+    assert len(hours) == 23 and sum(r["asof_sign"] == "-1" for r in hours) == 13
+    assert sum(r["decision_vintage_sign"] == "-1" for r in hours) == 14
+    assert sum(int(r["none_in_complete_window"]) for r in hours) == 7
+    assert uses["Q11", "2022-04-29"]["none_in_complete_window"] == "1"
+    assert uses["Q13", "2026-12-16"]["asof_sign"] == "-1"
+    print("Six vintage checks cover 4,023 assessments, 138 historical assignments and three at the cut.")
+
+
 def archive(full):
     check = read("archive_audit")
     blocks = check["bootstrap_replay"]
@@ -916,6 +958,7 @@ def main():
     dated_replay()
     release_replay()
     curve_replay()
+    survey_replay()
     archive(args.full)
     strict_count()
     score_range()

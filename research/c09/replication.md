@@ -257,3 +257,31 @@ The [as-of replay](curve_vintages.py) takes the three normalized original monthl
 ```sh
 python research/c09/curve_vintages.py --archive "$ARCHIVE" --fred "$RAW/fred" --check
 ```
+
+### What was visible in the survey and labour data?
+
+**Q03 has the clearest revision problem.** The study assigned 23 downturns in the annual change in US manufacturing hours. Thirteen were present on their scheduled dates. Of the other ten, three had a different downturn within the same lookback. Seven windows lacked any downturn when each assessment used the information available on its own scheduled day. Only one of those ten assigned turns had appeared by the decision date, in June 1998. These are checks on the original inputs. They do not estimate a new hit rate.
+
+| Question and input | Archived assessments with full history | Nonzero original turns reproduced | Assigned dates reproduced / checked | US onset count |
+|---|---:|---:|---:|---:|
+| Q01 · Annual change in Philadelphia Fed activity | 139 | 27/28 | 6/6 | 29 |
+| Q03 · Annual change in factory hours | 674 | 60/101 | 13/23 | 23 |
+| Q08 · US business confidence, OECD mirror | 123 | 14/16 | 5/5 | 25 |
+| Q11 · Philadelphia Fed activity | 139 | 26/33 | 1/2 | 13 |
+| Q13 · Annual change in Philadelphia Fed orders | 77 | 8/8 | 3/3 | 23 |
+| Q15 · Real-time Sahm measure | 81 | 10/10 | 2/2 | 25 |
+
+* **Q03.** Among the 674 complete comparisons, 41 frozen turns disappeared and 38 others appeared in the contemporaneous version. The seven windows with no qualifying scheduled turn ended at decisions on 29 April 1994, 31 July 1997, 30 June 1998, 28 February and 29 November 2002, 30 April 2014 and 31 December 2019. For the three windows with another downturn, that print may imply a different onset. The original study used a fixed 35-day lag on the revised series. Independently comparing sums of three annual changes in integer tenths confirmed the 13/23 result.
+* **Q11.** The revised activity turn assigned to 7 January 2022 does not appear in the release history available that day or on 29 April 2022, the decision. No other scheduled Philadelphia activity upturn qualified within this window. The July 2023 turn for the September 2023 case agrees. This check concerns one leg. The ISM confirmation has its own clock. Eleven earlier assignments precede the archived Philadelphia series.
+* **At the cut.** The dated versions confirm the Philadelphia turns assigned to Q01, Q11 and Q13, including the Q13 orders downturn scheduled on 7 November 2026. Its market filter was off. Q11 remained unknown because the required ISM window was short of reports. The 2020 start of the available new-orders vintages leaves 20 of Q13’s 23 onsets unchecked.
+* **Q08.** The OECD US amplitude-adjusted business confidence series in ALFRED serves as a mirror. Differences can reflect series maintenance as well as revisions. Its history stops too early for some windows. A response entirely outside the requested months counts as zero months of coverage. The original OECD series and its three-full-month delay remain in the study.
+
+[All 4,023 assessments](survey_vintages.csv) · [138 historical assignments and three at the cut](survey_uses.csv) · [1,183 dated requests with hashes](survey_inputs.csv.gz) · [Calculation](survey_vintages.py)
+
+The calculation first reproduces the signed discovery file from its own source downloads. For each scheduled date with a vintage, it then uses a single ALFRED snapshot ending at the original reference month. Annual changes use both observations from that snapshot. Q13 rebuilds the entire four-month turning-point rule from January 1970 to preserve alternation and spacing. A second snapshot on the decision date checks the **same** reference month against any intervening revisions. The limit on later observations stays in force. A prior or incomplete record is missing evidence. A zero is a measured neutral sign. These are as-of snapshots under the study’s publication lags. They need not equal the first issue of each component.
+
+To reproduce, keep the two source series from `realtime_sources.csv` in `$C09_WORK/usmacro/`, the FRED factory hours and Sahm files in `$C09_WORK/release-audit/standard/fred/` and the published OECD source in `$C09_WORK/sources/bci.csv`. Store each scheduled or decision CSV in the corresponding directory as a JSON mapping of URL to CSV text with LF endings. Preserve the stamped header and any returned history outside the requested period.
+
+```sh
+python research/c09/survey_vintages.py --issues "$SCHEDULED" --decisions "$DECISIONS" --check
+```

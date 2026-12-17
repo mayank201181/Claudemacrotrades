@@ -131,14 +131,14 @@ def front(data):
     assert len(top) == 15 and {r["grade"] for r in top} == {"B"}
     cautions = {
         "Q02": "The direct AUD and yen comparisons both lost lift.",
-        "Q03": "Factory hours are revised. The eight misses rose a median 9.57%.",
+        "Q03": "[10/23 hours turns](replication.md#what-was-visible-in-the-survey-and-labour-data) were absent on the scheduled date. Misses rose a median 9.57%.",
         "Q07": "Only ten held dates. Since 2018 the US lift was 3.3 pp.",
         "Q08": "The confidence history is revised and lagged.",
         "Q09": "Lift falls from 32.2 pp to 11.1 at 63 sessions and 4.0 at 126.",
         "Q10": "Only six of 14 held markets beat their base.",
-        "Q11": "A one-day publication delay takes 13/13 to 8/12.",
+        "Q11": "One extra day takes 13/13 to 8/12. The April 2022 case relies on a revised Philly signal.",
         "Q12": "Eight misses rose a median 18.53%. The full sample averaged +0.14%.",
-        "Q13": "Revised survey. A 30-day delay cuts lift to 6.9 pp.",
+        "Q13": "Only 3/23 turns have vintage support. A 30-day delay cuts lift to 6.9 pp.",
         "Q14": "Eight onsets came from the state changing with no new qualifying turn.",
         "Q15": "Only 52% fell in the US and 49% abroad.",
         "Q16": "The US hit rate was even. Eleven misses rose a median 17.89%.",
@@ -473,6 +473,13 @@ def full(data):
         "Two more, Q09 and Q20, would require more hits than their comparison pools contain in the "
         "relevant strata. This limits what a high selection p can tell us about a small effect. "
         "[Score limits](study.md#could-these-samples-clear-the-search-threshold)",
+        "**The grade does not establish that every signal was visible then.** For Q03, only 13 of 23 "
+        "assigned factory-hours downturns appear on their scheduled dates in ALFRED. Three others have "
+        "a different qualifying downturn in the window. Seven have none. Q11’s April 2022 case relies on "
+        "a January Philadelphia Fed upturn absent even at the April decision. Q13’s current "
+        "new-orders turn is visible in its dated issue, but only three of the 23 historical onsets "
+        "fall within that archive. [Release evidence](replication.md#what-was-visible-in-the-survey-and-labour-data) "
+        "· [Assignments](survey_uses.csv)",
         "The evidence is especially sensitive to onset timing and release quality. Read the "
         "[clock, cycle and horizon checks](redteam_b.md) alongside the [replication record](replication.md).",
         "## Misses",

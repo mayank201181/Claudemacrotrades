@@ -347,6 +347,8 @@ The first p-value is the exact matched tail. BH q, stepdown and selection p use 
 
 **How demanding is the search?** With the observed counts and matched rates fixed, nine of 20 questions could never clear it, even with all hits. Q11 would need 15 hits from 13 episodes. Two more, Q09 and Q20, would require more hits than their comparison pools contain in the relevant strata. This limits what a high selection p can tell us about a small effect. [Score limits](study.md#could-these-samples-clear-the-search-threshold)
 
+**The grade does not establish that every signal was visible then.** For Q03, only 13 of 23 assigned factory-hours downturns appear on their scheduled dates in ALFRED. Three others have a different qualifying downturn in the window. Seven have none. Q11’s April 2022 case relies on a January Philadelphia Fed upturn absent even at the April decision. Q13’s current new-orders turn is visible in its dated issue, but only three of the 23 historical onsets fall within that archive. [Release evidence](replication.md#what-was-visible-in-the-survey-and-labour-data) · [Assignments](survey_uses.csv)
+
 The evidence is especially sensitive to onset timing and release quality. Read the [clock, cycle and horizon checks](redteam_b.md) alongside the [replication record](replication.md).
 
 ## Misses

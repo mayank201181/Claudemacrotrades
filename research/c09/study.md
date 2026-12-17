@@ -158,6 +158,8 @@ The geographic grade tests a sign on at least ten episodes with five multiyear a
 
 Seven of the 16 positive lifts have common-block 90% ranges spanning zero. Q11 goes from 13/13 to 8/12 after a one-day clock delay. Its 82 held episodes occupy exactly the 13 original dates. Q20 flips sign under equal-country and equal-block weights. [Concentration review](redteam_transfer.md) · [Per-market coverage](transfer_markets.csv) · [Pooled comparisons](odds_comparisons.csv)
 
+**A geographic repeat can share a revision error.** Only 13 of 23 Q03 factory-hours downturns were visible in ALFRED on their assigned dates. In seven cases the entire lookback lacked a qualifying downturn on the original schedule. The Philadelphia Fed trigger for Q11’s April 2022 case was absent in both its scheduled and decision-date vintages. The [dated archive check](replication.md#what-was-visible-in-the-survey-and-labour-data) leaves all cases in their original samples.
+
 The other **11,350,956** questions could contribute only to predeclared family summaries. The first two columns count mappings and actual observations. The last columns condition on a positive, rankable discovery comparison and adequate transfer support. The rows overlap and must not be added.
 
 | Projection | Mapped | At least one episode | Supported positive discovery cases | Still positive | Share |
