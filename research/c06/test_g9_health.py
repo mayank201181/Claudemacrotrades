@@ -18,13 +18,15 @@ def source(branch, at):
     return dict(asof=at.date().isoformat(), generated=at.isoformat(), series=[{}])
 
 
-def publication(branch, built, at):
+def publication(branch, built, at, *, h4_repair=False):
     row = health.publication_tab(branch, source(branch, built), at)
-    assert row["repair"] is None and not row.get("refresh")
+    # Main #643 added the H4 watchdog after the C07 base. Check both contracts.
+    expected = "technicals_h4.yml" if h4_repair and hasattr(health, "H4_REFRESH") else None
+    assert row["repair"] == expected and not row.get("refresh")
     return row["status"]
 
 
-def test_publication_clocks_are_independent_and_never_dispatch():
+def test_publication_clocks_are_independent_and_only_h4_can_request_repair():
     sunday = YEAR_END + timedelta(days=(6 - YEAR_END.weekday()) % 7)
     start = sunday.replace(hour=2, minute=37)
     due = start + timedelta(minutes=75)
@@ -33,8 +35,8 @@ def test_publication_clocks_are_independent_and_never_dispatch():
     assert publication("analogs", start, due) == "ok"
     for current, hours in [(sunday - UTC_DAY, 30), (sunday, 30), (sunday.replace(hour=23), 3)]:
         limit = current - timedelta(hours=hours)
-        assert publication("technicals-h4", limit, current) == "ok"
-        assert publication("technicals-h4", limit - timedelta(seconds=1), current) == "fail"
+        assert publication("technicals-h4", limit, current, h4_repair=hours == 3) == "ok"
+        assert publication("technicals-h4", limit - timedelta(seconds=1), current, h4_repair=True) == "fail"
         with pytest.raises(ValueError, match="Future 4H"):
             publication("technicals-h4", current + timedelta(seconds=1), current)
     # The new year includes a desk holiday and a weekend. Only the pending release matters.

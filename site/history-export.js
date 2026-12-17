@@ -104,7 +104,7 @@
     'Check source','Check URL','Convention','Unit','Splice','Roll','As of'];
   const join = (...values) => values.filter(Boolean).join(' · ') || 'None';
 
-  function selected({meta,data,from,to,lagText}) {
+  function selected({meta,data,from,to,lagText,rankNotes}, separator = '\n') {
     if (!meta.id || meta.id !== data.id) throw Error('Mismatched series.');
     const forward = meta.id.startsWith('FWD_');
     if (forward && (meta.sub_class !== 'TRADED' || !/_[TBO]$/.test(meta.id) ||
@@ -154,6 +154,12 @@
       meta.unit, meta.splice ? prefix + ' before ' + meta.splice : 'None', meta.roll_note || 'None',
       join(clock?.note || join(last,lag,warning),extract)
     ];
+    // Keep the original sheet, CSV and quarantine offsets. Add the dated
+    // comparisons to each series' own As of cell, including aligned sheets.
+    if (rankNotes) {
+      const i = labels.indexOf('As of');
+      notes[i] = [notes[i], 'Full percentile · '+rankNotes[0], 'End percentile · '+rankNotes[1]].join(separator);
+    }
     if (events.length) notes.push(...(window.MacroDeskHistory?.quarantineRows?.(meta)
       || events.map(e => [e.date,e.source,e.reason,e.action].join(' · '))));
     return {meta,notes,headers,rows};
@@ -179,7 +185,8 @@
     fields.forEach((label,i) => {
       const values = notes.map(fields => fields[i] || '');
       const chars = aligned ? width - 4 : width*(cols.length-1) - 6;
-      const height = Math.min(300,Math.max(...values.map(v => Math.ceil(v.length/chars))) * 17 + 4);
+      const lines = v => String(v).split('\n').reduce((n,s) => n + Math.max(1,Math.ceil(s.length/chars)),0);
+      const height = Math.min(300,Math.max(...values.map(lines)) * 17 + 4);
       xml.push(`<row r="${i+1}" ht="${height}" customHeight="1" outlineLevel="${i ? 1 : 0}">`,inline('A'+(i+1),label,3));
       values.forEach((v,j) => xml.push(inline(cols[j+1]+(i+1),v,4)));
       xml.push('</row>');
@@ -242,7 +249,7 @@
   }
 
   function csvFile(item) {
-    const {headers,notes,rows} = selected(item);
+    const {headers,notes,rows} = selected(item,' | ');
     // CSV fields can be evaluated as formulas even when quoted. Neutralise
     // untrusted text only, retaining genuine negative numbers in observations.
     const text = value => {

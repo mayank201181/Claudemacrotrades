@@ -567,6 +567,45 @@
     m.id.endsWith('_O') ? 'Traded · CFETS official' : 'Traded · DTCC';
   const forwardTag = m => !forward(m) ? '' :
     '<span class="hist-fwd-tag">' + forwardLabel(m) + '</span>';
+  // The displayed observation is identical in both samples. The selected start
+  // restricts the extract only. Ties count in full, as in the original rank.
+  function closeRanks(data, meta, day) {
+    const held = heldDays(meta);
+    const valid = d => typeof d === 'string' && /^\d{4}-\d\d-\d\d$/.test(d) && Number.isFinite(Date.parse(d))
+      && new Date(d).toISOString().slice(0,10) === d;
+    // Use completed sessions on every leg, independent of the selected end.
+    let latest = new Date(Date.now() + 8*3600000).toISOString().slice(0,10);
+    for (const {expected} of [meta,...(meta.checkInputs || [])]) {
+      if (expected == null) continue;
+      if (!valid(expected)) return null;
+      if (expected < latest) latest = expected;
+    }
+    if (!day || day > latest || held.has(day) || data.d.length !== data.c.length) return null;
+    const j = data.d.indexOf(day), target = data.c[j];
+    if (j < 0 || !Number.isFinite(target)) return null;
+    let count = 0, below = 0, first, last, cut, previous;
+    const sample = () => ({n:count, from:first, to:last, pct:100*below/count});
+    for (let i=0; i<data.d.length; i++) {
+      const d = data.d[i], x = data.c[i];
+      if (held.has(d)) continue;
+      if (!valid(d) || (previous && d <= previous) || !Number.isFinite(x)) return null;
+      previous = d;
+      if (d > latest) continue;
+      first ||= d;
+      last = d;
+      count++;
+      if (x <= target) below++;
+      if (i === j) cut = sample();
+    }
+    return {day, full:sample(), cut};
+  }
+  const rankSample = s => `${s.pct.toFixed(1)}% · n=${s.n} · ${s.from} to ${s.to}`;
+  function rankNotes(data, meta, day) {
+    const r = data && closeRanks(data,meta,day);
+    if (!r) return ['Unavailable','Unavailable'];
+    return [`${day} · full current history · ${rankSample(r.full)}`,
+      `${day} · truncated current history · ${rankSample(r.cut)} · Later revisions may be included. No archived vintage.`];
+  }
   function stats(data, meta, indexes) {
     const yieldSeries = meta.asset_class === 'Rates' && meta.unit !== 'price';
     const absolute = yieldSeries || forward(meta);
@@ -599,8 +638,8 @@
       deltas.push(absolute ? (x - prev) * factor : x > 0 && prev > 0 ? Math.log(x / prev) * 100 : NaN);
     }
     const move = absolute ? (end - start) * factor : start > 0 ? (end / start - 1) * 100 : null;
-    const rank = 100 * data.c.reduce((n, x) => n + (x <= end), 0) / data.c.length;
-    return { move, rank, high, low, highDay, lowDay, vol: sampleVol(deltas), volPairs:deltas.length, printGaps,
+    const ranks = closeRanks(data,meta,data.d[indexes.at(-1)]);
+    return { move, rank:ranks?.full.pct ?? null, ranks, high, low, highDay, lowDay, vol: sampleVol(deltas), volPairs:deltas.length, printGaps,
       unit: forward(meta) ? ' pips' : yieldSeries ? ' bp' : '%' };
   }
 
@@ -996,7 +1035,11 @@
           items.push({...selected});
         }
         const writer = await exportModule();
-        for (const item of items) item.lagText = timing(item.meta).lagText;
+        for (const item of items) {
+          item.lagText = timing(item.meta).lagText;
+          const day = item.data.d.findLast(d => d <= item.to && d >= item.from);
+          item.rankNotes = rankNotes(item.data,item.meta,day);
+        }
         if (!alive()) return;
         if (type === 'csv') writer.csv(items[0]);
         else writer.xlsx(items);
@@ -1009,16 +1052,24 @@
     }
     function summary() {
       const x = stats(selected.data, selected.meta, rows);
+      const r = x.ranks;
+      const sample = (label,s) => `<p>${label} · ${s.pct.toFixed(1)}% · n=${s.n}<br>${esc(s.from)} to ${esc(s.to)}</p>`;
+      const comparison = !r ? '<p class="note">Percentiles unavailable. Check the close dates and values.</p>' :
+        `<details class="hist-ranks"><summary>${esc(r.day)} · Truncated current history ${r.cut.pct.toFixed(1)}% vs full ${r.full.pct.toFixed(1)}%</summary>
+          ${sample('Full current history',r.full)}
+          ${sample('Truncated current history',r.cut)}
+          <p>Share of closes at or below the ${esc(r.day)} close. Both samples start at the first available close.
+          Revisions after ${esc(selected.to)} may be included. No archived vintage.</p></details>`;
       const change = x.move == null ? '—' : (x.move > 0 ? '+' : '') + x.move.toFixed(2) + x.unit;
       const vol = x.vol == null ? '—' : x.vol.toFixed(2) + x.unit;
       const gaps = x.printGaps ? ` <small>${x.volPairs} daily move${x.volPairs === 1 ? '' : 's'} · ${x.printGaps} gap${x.printGaps === 1 ? '' : 's'} skipped</small>` : '';
       return `<dl class="hist-summary">
         <div><dt>Change</dt><dd class="${x.move > 0 ? 'pos' : x.move < 0 ? 'neg' : ''}">${change}</dd></div>
         <div title="Annualised standard deviation at 252 sessions, using log returns, yield changes in bp or forward-point changes in pips"><dt>Vol · ann.</dt><dd>${vol}${gaps}</dd></div>
-        <div title="Percentage of all closes at or below the selected range’s final close"><dt>Percentile</dt><dd>${x.rank.toFixed(1)}%</dd></div>
+        <div title="Percentage of all closes at or below the selected range’s final close"><dt>Full percentile</dt><dd>${r ? x.rank.toFixed(1)+'%' : '—'}</dd></div>
         <div><dt>High</dt><dd>${num(x.high)} <small>${esc(x.highDay)}</small></dd></div>
         <div><dt>Low</dt><dd>${num(x.low)} <small>${esc(x.lowDay)}</small></dd></div>
-      </dl>`;
+      </dl>${comparison}`;
     }
     function table() {
       const {data, meta} = selected;
@@ -1297,5 +1348,5 @@
     drawBasket();
     timer = setInterval(freshness, 60000);
   }
-  window.MacroDeskHistory = { render, unmount, clear, timing, quarantineRows };
+  window.MacroDeskHistory = { render, unmount, clear, timing, quarantineRows, closeRanks, rankNotes };
 })();

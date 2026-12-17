@@ -15,6 +15,8 @@
   const MAX_AGE = 2 * 3600000; // Four missed half-hourly checks. Unknown does not mean the feed is late.
   const SOURCES = {
     asianbondsonline: 'AsianBondsOnline', asx_rba: 'ASX / RBA', bcb: 'BCB', bnm: 'Bank Negara Malaysia',
+    bdi: 'Bank of Italy', hkgb: 'HKGB', tpex: 'Taipei Exchange', yahoo_japan: 'Yahoo Finance Japan',
+    csi: 'China Securities Index', source_blocked: 'No active feed',
     boc: 'Bank of Canada', boe: 'Bank of England', bot: 'Bank of Thailand', bundesbank: 'Bundesbank',
     cboe: 'Cboe', cfets: 'CFETS', chinabond: 'ChinaBond', dtcc_forwards: 'DTCC forwards',
     dtcc_swaps: 'DTCC swaps', dtcc_vol: 'DTCC FX volatility', dukascopy: 'Dukascopy', ecb: 'ECB',
@@ -39,6 +41,95 @@
     const title = (label === details ? details : label + ' · ' + details)
       + (sources.length ? '. Top sources · ' + sources.join(', ') : '');
     return {label, title};
+  }
+
+  // Match history.engine.schedule("FX", True, ...) and the desk FX holidays.
+  function nySession(ms) {
+    if (!Number.isFinite(ms)) return '';
+    const fmt = new Intl.DateTimeFormat('en-GB', {timeZone:'America/New_York', hourCycle:'h23',
+      year:'numeric', month:'numeric', day:'numeric', hour:'numeric'});
+    const p = Object.fromEntries(fmt.formatToParts(ms).map(x => [x.type, Number(x.value)]));
+    const d = new Date(Date.UTC(p.year, p.month-1, p.day - (p.hour < 17)));
+    while ([0,6].includes(d.getUTCDay()) || ['01-01','12-25'].includes(d.toISOString().slice(5,10)))
+      d.setUTCDate(d.getUTCDate()-1);
+    return d.toISOString().slice(0,10);
+  }
+  function historyWindow(t, blocked, checked) {
+    const utc = s => typeof s === 'string' && Number.isFinite(Date.parse(s))
+      && new Date(s).toISOString().replace('.000Z', 'Z') === s && Date.parse(s) <= Math.min(Date.now(),checked);
+    const when = s => s.slice(0,16).replace('T', ' ');
+    const receipt = (blocked && !t.as_of && t.last_accepted) || t;
+    const accepted = utc(receipt.accepted_utc);
+    const date = /^\d{4}-\d{2}-\d{2}$/.test(receipt.as_of) && utc(receipt.as_of + 'T00:00:00Z')
+      && receipt.as_of <= nySession(accepted ? Date.parse(receipt.accepted_utc) : checked) ? receipt.as_of : '';
+    const header = '\nLast accepted edition · ' + (date || 'unknown')
+      + (date && accepted ? ' · received ' + when(receipt.accepted_utc) + ' UTC' : '');
+    const unknown = header + '\nCoverage change unknown';
+    const c = t.coverage;
+    const count = n => Number.isSafeInteger(n) && n >= 0 && n <= t.rows;
+    if (blocked || !date || !accepted || !utc(c?.at) || c.at > t.accepted_utc || c.asof !== date
+        || nySession(Date.parse(c.at)) !== date || (t.expected && date < t.expected) || c.n !== t.rows || !count(t.rows)
+        || !t.rows || !count(t.affected) || c.affected !== t.affected || !count(t.stale) || !count(t.failed)
+        || Math.max(t.stale, t.failed) > c.affected || t.stale + t.failed < c.affected) return unknown;
+    if (c.state === 'window') return unknown + ' · release window changed';
+    if (c.state === 'universe') return unknown + ' · series universe changed';
+    if (c.state !== 'matched' || !utc(c.prior) || c.prior >= c.at || nySession(Date.parse(c.prior)) !== date
+        || !count(c.before) || !c.sources || typeof c.sources !== 'object' || Array.isArray(c.sources)) return unknown;
+    let old = 0, current = 0, union = 0;
+    const lines = [], totals = {};
+    for (const [key, row] of Object.entries(c.sources)) {
+      if (!Object.hasOwn(SOURCES, key) || !Array.isArray(row) || row.length !== 3) return unknown;
+      const [a, b, both] = row;
+      if (!count(a) || !count(b) || (both !== null && (!count(both) || both > Math.min(a,b)))) return unknown;
+      old += a;
+      current += b;
+      union += both === null ? Math.max(a,b) : a + b - both;
+      if (b) totals[key] = b;
+      lines.push(SOURCES[key] + ' · ' + (both === null ? 'unknown (window changed)'
+        : [b - both, a - both, both].join(' / ')));
+    }
+    const top = Object.keys(totals).sort((a,b) => totals[b] - totals[a] || a.localeCompare(b)).slice(0,3);
+    if (old !== c.before || current !== c.affected || union > t.rows || top.length !== Object.keys(t.top_sources || {}).length
+        || top.some(k => totals[k] !== t.top_sources[k])) return unknown;
+    return header + '\nScans · ' + when(c.prior) + ' → ' + when(c.at) + ' UTC'
+      + '\nNewly late / recovered / still missing'
+      + '\n' + (lines.join('\n') || 'All sources · 0 / 0 / 0');
+  }
+
+  // Native title covers mouse users. A second tap on the active tab or
+  // keyboard focus opens the same text without changing the tab label.
+  function historyTip() {
+    const b = document.querySelector('#mainTabs button[data-tab="history"]');
+    if (!b) return;
+    const tip = document.createElement('div');
+    tip.id = 'historyHealthTip';
+    tip.setAttribute('role', 'tooltip');
+    function hide() {
+      tip.remove();
+      b.removeAttribute('aria-describedby');
+    }
+    function show() {
+      if (!b.title) return;
+      tip.textContent = b.title;
+      tip.style.top = Math.min(innerHeight * .45, b.getBoundingClientRect().bottom + 6) + 'px';
+      document.body.append(tip);
+      b.setAttribute('aria-describedby', tip.id);
+    }
+    let activeTouch = false;
+    b.addEventListener('pointerdown', e => { activeTouch = e.pointerType === 'touch' && b.classList.contains('active'); });
+    b.addEventListener('pointercancel', () => { activeTouch = false; });
+    b.addEventListener('click', e => {
+      // Do not discard the user's selected range to read its health.
+      if (activeTouch && b.title && e.detail > 0) {
+        e.stopImmediatePropagation();
+        tip.isConnected ? hide() : show();
+      }
+      activeTouch = false;
+    }, true);
+    b.addEventListener('focus', () => { if (!activeTouch && b.matches(':focus-visible')) show(); });
+    b.addEventListener('blur', hide);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
+    document.addEventListener('pointerdown', e => { if (!b.contains(e.target) && !tip.contains(e.target)) hide(); });
   }
 
   // Narrow History and Analogs use a horizontal scroller. Late style or
@@ -91,8 +182,11 @@
       b.title = issues.length ? issues.join(' ') + stamp : '';
       if (key === 'history') {
         // Series counts belong in the tooltip only.
-        const t = tabs.find(row => row?.tab === 'History');
-        if (t) b.title += (issues.length ? ' Last count: ' : '') + historyCounts(t).title;
+        const rows = tabs.filter(row => row?.tab === 'History');
+        if (rows.length === 1) b.title += (issues.length ? ' Last count: ' : '') + historyCounts(rows[0]).title
+          + historyWindow(rows[0], issues.length, checked);
+        const tip = document.getElementById('historyHealthTip');
+        if (tip) tip.textContent = b.title;
       }
     }
     if (changed) revealTab();
@@ -110,6 +204,7 @@
     }
   }
   const boot = () => {
+    historyTip();
     load();
     setInterval(load, 15 * 60e3);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
