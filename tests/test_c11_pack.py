@@ -53,12 +53,12 @@ def test_same_edition_once_in_each_consumer(monkeypatch, capsys, tmp_path, n):
 
 def test_exact_age_limit_and_future_edition(monkeypatch):
     monkeypatch.setattr(dp, "get", lambda *a, **kw: edition(1))
-    end = BUILT + dt.timedelta(hours=30)
+    end = BUILT + dt.timedelta(hours=dp.ATTENTION_MAX_AGE_H)
     assert "Sample 1" in dp.attention_section(end)
     for cut in (end + dt.timedelta(seconds=1), BUILT - dt.timedelta(seconds=1)):
         output = dp.attention_section(cut)
         assert "STALE" in output and "Sample 1" not in output
-    assert "31.0h old" in dp.attention_section(end + dt.timedelta(hours=1))
+    assert f"{dp.ATTENTION_MAX_AGE_H + 1}.0h old" in dp.attention_section(end + dt.timedelta(hours=1))
 
 
 @pytest.mark.parametrize("text", [
@@ -95,3 +95,11 @@ def test_wire_and_character_bounds_and_outage(monkeypatch):
     monkeypatch.setattr(dp.urllib.request, "urlopen", fail)
     out = dp.attention_section(CUT)
     assert "unavailable" in out and "detail" not in out
+
+
+def test_yesterdays_edition_is_stale_next_morning(monkeypatch):
+    """Codex P1 on #670: a failed morning publish must not pass yesterday's rows to the next Takeaways."""
+    monkeypatch.setattr(dp, "get", lambda *a, **kw: edition(3))
+    next_bundle = BUILT + dt.timedelta(days=1, minutes=33)  # 06:46 SGT the next day
+    out = dp.attention_section(next_bundle)
+    assert "STALE" in out and "Sample 1" not in out

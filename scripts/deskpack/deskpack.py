@@ -235,6 +235,9 @@ def cftc_line(now):
         return f"C CFTC · unavailable as of {now.date()} UTC"
 
 
+ATTENTION_MAX_AGE_H = 20
+
+
 def attention_section(now):
     """Use one published ranking unchanged in this pack and in bundle section 2g."""
     title = "B DESK ATTENTION"
@@ -252,8 +255,10 @@ def attention_section(now):
         if age < 0:
             return f"{title} · STALE · built after cutoff, rows withheld"
         heading = f"{title} · {built:%Y-%m-%d %H:%M} SGT · {age:.1f}h old"
-        if age > 30:
-            return heading + " · STALE (>30h), rows withheld"
+        # The edition is rebuilt every morning before 06:40 SGT. Anything older than 20 h means this
+        # morning's publish failed, and yesterday's rows (daily closes, 4H bars) are no longer current.
+        if age > ATTENTION_MAX_AGE_H:
+            return heading + f" · STALE (>{ATTENTION_MAX_AGE_H}h, this morning's edition missing), rows withheld"
         if match[3]:
             heading += " · omitted " + match[3]
         for i, row in enumerate(rows, 1):

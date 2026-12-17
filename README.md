@@ -90,7 +90,7 @@ The workflow writes `desk_attention.json` and `desk_attention.txt` on `attention
 Only current observations qualify. The strongest score per instrument wins, with other tabs named
 on the same row. Each tab gets at most four rows. Missing or expired sources are listed in the heading.
 If all sources fail, the previous edition retains its original date. Desk pack B and bundle section 2g
-read the same text and withhold it when over 30 hours old. Sync the project-folder copies of
+read the same text and withhold it when over 20 hours old (so a failed morning publish never passes yesterday's rows on). Sync the project-folder copies of
 `scripts/deskpack/deskpack.py` and `scripts/bundle/bundle.py` together after review and merge.
 See the [offline replay](research/c11/desk.md) for checks and coverage rules.
 
