@@ -8,6 +8,7 @@ function setup(t) {
   const {window:w} = new JSDOM('<main></main>',{runScripts:'outside-only',url:'https://example.invalid/'});
   t.after(()=>w.close());
   Object.assign(w,{TextEncoder,Blob,matchMedia:()=>({matches:true})});
+  w.Date.now=()=>Date.parse(date(17));
   for (const f of ['history','history-export','history-curves']) w.eval(fs.readFileSync('site/'+f+'.js','utf8'));
   return w;
 }
@@ -35,6 +36,19 @@ test('same observed endpoint, all ties, signed values, quarantines, and future p
   assert.equal(closeRanks(data,meta,date(1)),null);
   data.d[4]=data.d[3];
   assert.equal(closeRanks(data,meta,date(3)),null);
+});
+test('a premature close cannot be the target or enter a full rank in a table, spread or export',async t=>{
+  const w=setup(t), {closeRanks,rankNotes}=w.MacroDeskHistory, exp=w.MacroDeskHistoryExport;
+  const {data,meta}=fixture([[date(15),7],[date(16),2],[date(17),6],[date(18),-4]]);
+  assert.equal(closeRanks(data,meta,date(16)).full.n,3);
+  assert.equal(closeRanks(data,meta,date(18)),null);
+  for (const m of [{...meta,expected:date(16)},{...meta,checkInputs:[{expected:date(17)},{expected:date(16)}]}]) {
+    assert.equal(closeRanks(data,m,date(17)),null);
+    const notes=rankNotes(data,m,date(16));
+    const item={meta:m,data,from:date(15),to:date(16),rankNotes:notes};
+    for (const f of [exp.csvFile(item),exp.workbook([item])])
+      assert.ok((await f.text()).includes('full current history · 50.0% · n=2 · '+date(15)+' to '+date(16)));
+  }
 });
 test('range and both export formats carry the actual date, pre-range prefix and revision warning',async t=>{
   const w=setup(t), el=w.document.querySelector('main');

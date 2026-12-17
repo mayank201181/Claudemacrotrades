@@ -571,16 +571,26 @@
   // restricts the extract only. Ties count in full, as in the original rank.
   function closeRanks(data, meta, day) {
     const held = heldDays(meta);
-    if (!day || held.has(day) || data.d.length !== data.c.length) return null;
+    const valid = d => typeof d === 'string' && /^\d{4}-\d\d-\d\d$/.test(d) && Number.isFinite(Date.parse(d))
+      && new Date(d).toISOString().slice(0,10) === d;
+    // Use completed sessions on every leg, independent of the selected end.
+    let latest = new Date(Date.now() + 8*3600000).toISOString().slice(0,10);
+    for (const {expected} of [meta,...(meta.checkInputs || [])]) {
+      if (expected == null) continue;
+      if (!valid(expected)) return null;
+      if (expected < latest) latest = expected;
+    }
+    if (!day || day > latest || held.has(day) || data.d.length !== data.c.length) return null;
     const j = data.d.indexOf(day), target = data.c[j];
     if (j < 0 || !Number.isFinite(target)) return null;
-    let count = 0, below = 0, first, last, cut;
+    let count = 0, below = 0, first, last, cut, previous;
     const sample = () => ({n:count, from:first, to:last, pct:100*below/count});
     for (let i=0; i<data.d.length; i++) {
       const d = data.d[i], x = data.c[i];
       if (held.has(d)) continue;
-      if (!/^\d{4}-\d\d-\d\d$/.test(d) || (last && d <= last) || !Number.isFinite(x)
-          || !Number.isFinite(Date.parse(d)) || new Date(d).toISOString().slice(0,10) !== d) return null;
+      if (!valid(d) || (previous && d <= previous) || !Number.isFinite(x)) return null;
+      previous = d;
+      if (d > latest) continue;
       first ||= d;
       last = d;
       count++;
