@@ -264,7 +264,14 @@
 
   function render(el, deps) {
     stopClock?.();
-    const { esc, store, active } = deps;
+    const { esc, store:persist, active } = deps;
+    // A jump must select the requested group even on read-only browser storage.
+    const selected = new Map();
+    function store(key, value) {
+      if (value === undefined) return selected.has(key) ? selected.get(key) : persist(key);
+      selected.set(key,value);
+      persist(key,value);
+    }
     const my = ++gen; const live = () => gen === my && active();
     const attention = window.MacroDeskAttention?.create('cftc',live);
     let pending = false, historyError = false, shown;

@@ -164,6 +164,22 @@ test('CFTC matches the release, reveals the correct group and ages at the next r
   assert.match(query('.at-stale').textContent,/5d old/);
 });
 
+test('CFTC jump changes both filters even when the browser ignores writes',async t=>{
+  const d = date(-3), market={key:'TEST',d,report:'tff',asset:'FX',g:{am:{net:1}},spark:[]};
+  const {render,query,store} = setup(t,{
+    'cftc.json':{meta:{report_date:d,generated:stamp(),expected_report:d},rows:[market]},
+    'attention.json':report([row('cftc',market.key,{group:'am'},{obs_date:d,age:3})],{report_date:d}),
+  });
+  store.set('cftcAsset','Rates');
+  store.set=()=>null; // app.js catches failed localStorage writes
+  await render('cftc');
+  query('.at-row').click();
+  await settle();
+  assert.equal(query('#cfA button.active').dataset.v,'FX');
+  assert.equal(query('#cfS button.active').dataset.v,'inst');
+  assert.equal(query('tr.at-target').dataset.id,market.key);
+});
+
 test('Trend clears filters that hide the matched label and keeps live data off archived TM1 runs',async t=>{
   const asset='EURUSD', labels={generated_utc:stamp(),run_date:date(),rows:[{
     asset,cls:'fx',primary:'Up',short:'Trend up',momentum:'Momentum up',read:'Trend intact',

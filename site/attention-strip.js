@@ -197,6 +197,10 @@
     el.addEventListener('blur',() => el.classList.remove('at-target'),{once:true});
     el.focus({preventScroll:true});
     el.scrollIntoView?.({block:'center',inline:'nearest'});
+    // The dashboard's sticky controls can wrap taller than half a phone screen.
+    const top = document.querySelector('.topbar')?.getBoundingClientRect().bottom || 0;
+    const delta = el.getBoundingClientRect().top - top - 6;
+    if (top > 0 && delta < 0) window.scrollBy?.({top:delta,behavior:'instant'});
   }
   window.MacroDeskAttention = {create,reveal};
 })();

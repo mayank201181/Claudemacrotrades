@@ -23,7 +23,8 @@ const rows = tab => JSON.parse(readFileSync(file(tab,'attention.json'))).rows;
 
 async function run(browser, tab, width) {
   const phone = width <= 680;
-  const p = await browser.newPage({viewport:{width,height:phone?844:960},isMobile:phone,hasTouch:phone,
+  const short = tab==='trend' && width===320;
+  const p = await browser.newPage({viewport:{width,height:short?568:phone?844:960},isMobile:phone,hasTouch:phone,
     colorScheme:width===320?'dark':'light',timezoneId:'Asia/Singapore'});
   p.setDefaultTimeout(8000);
   const errors = [], reads = new Set();
@@ -119,13 +120,18 @@ async function run(browser, tab, width) {
     const frame = r.x.frame || tab;
     if (width!==390 && jumps.has(frame)) continue;
     jumps.add(frame);
-    await item.click();
+    if (short) await item.press('Enter');
+    else await item.click();
     if (tab==='cftc') {
       await p.locator('tr.at-target').waitFor();
       assert.equal(await p.locator('tr.at-target').getAttribute('data-id'),r.id);
       assert.ok(await p.locator('tr.at-target + tr.detail').count());
     } else if (tab==='trend') {
       assert.equal(await p.locator('tr.at-target .tl-name').getAttribute('data-full'),r.id);
+      assert.ok(await p.locator('tr.at-target').evaluate(el=>{
+        const y = el.getBoundingClientRect().top;
+        return el === document.activeElement && y >= document.querySelector('.topbar').getBoundingClientRect().bottom && y < innerHeight;
+      }), 'Focused market must be visible below the sticky controls');
     } else if (tab==='countries') {
       assert.equal(await p.locator('.cty-row.at-target').getAttribute('data-k'),r.id);
     } else if (tab==='analogs') {
