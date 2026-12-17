@@ -171,3 +171,45 @@ python research/c09/replay_joint.py --work "$C09_WORK" --private "$C09_WORK/join
 | clocks.csv | `e662d86a06f91a96490a060fd142fa9758b2140cb197cbcbc2cb5040354ee9a9` |
 | panels.csv | `40352802e4aaae2a650429bac0bd8a66298314d7ceea2fc01dbfec48c04a99ee` |
 | joint.csv | `8a826a7ca4307857588f1c99a0144eb391ec7a2575375d2b49dbfa538f0b3ace` |
+
+## Every matching assignment and simulation score
+
+**The two implementations agree on all 25,467,329,132 defined scores.** Every missing score also agreed. No additional random data, tests or holdout observations enter this comparison. [Batch results](vector_check.csv) · [Run times and code digests](draw_check.json) · [Reproduction](README.md#reproduce-discovery-without-quotes)
+
+| Discovery calculation | Defined scores | Largest absolute difference |
+|---|---:|---:|
+| Circular releases | 4,276,146,204 | 5.00 × 10⁻¹⁶ |
+| State permutations | 2,208,632,928 | 0 |
+| Common-block bootstrap | 18,982,550,000 | 4.45 × 10⁻¹⁵ or less |
+
+The [public reconstruction](replay_binary.py) recovered both original input streams, including all 2,000 block weight vectors. Both were byte-identical to the files hashed in the [staging record](engine_inputs.json) at 07:14:21 UTC. That record was published with this later check. The [driver](replay_vectors.py) extracts the two existing implementations without changing their scoring logic. The [comparison](replay_vectors.cpp) retains their shift and state vectors for one menu at a time. For the bootstrap it checks independently reconstructed calendar block IDs and centred coefficients, then applies the same weights to both sets. The [separate sparse calculation](replay_blocks.py) also checks the joint maxima and stepdown at each observed rank.
+
+### Where the comparison dates come from
+
+The [date reconstruction](replay_dates.cpp) materialised **97,547,904,000 date assignments** in 10,693,082,000 matched subsets. It reconstructed each candidate pool from the dated releases and the target panel. It drew ranks from the same integer stream as the count simulation and mapped them to explicit calendar dates, skipping all dates already used within a stratum and draw. Every matched hit total, exceedance count and set of assigned episode dates agreed. A date can reappear in another draw or question. The public archive uses the exact matched tail.
+
+| Contribution to the matched hit count | All discovery episodes across questions | Locked US episodes |
+|---|---:|---:|
+| Cases take every date in the stratum | 1,465,010 | 8 |
+| Spare dates, all have the same outcome | 4,533,603 | 6 |
+| Spare dates with variation in the outcome | 91,549,291 | 472 |
+| Total | 97,547,904 | 486 |
+
+The [matching file](matching.csv) gives these counts by batch and locked ID. A stratum of size N with k cases contributes k²/N expected case dates to its k matched draws, because each of the k original cases has selection probability k/N. Q09 has two exhausted strata, including one case with a positive return and one with a negative return. The expected overlap was 4.03 case dates per 22-date draw. The observed average in the 1,000 simulations was 3.968. Overlap is part of the fixed comparator. Neither a separate out-of-sample test nor a fresh historical era can be inferred from it.
+
+## Rechecking archived US publications
+
+**13,294 of 13,802 US assessment records could be independently reconstructed for 19 inherited series. All 13,294 agreed on reference month, issue date, sign and quality.** The total covers 33 clocks, including later sample starts. The remaining 508 records correspond to 254 unique assessment months by series. Each appears under two starts. The primary grid continues to use the original C08 assessment throughout.
+
+* **Building permits.** The construction calendar returned 643 stamped ALFRED tables from 17 August 1999 through 25 November 2026. Earlier requests from January 1995 through July 1999 did not yield a table. Of the 643, 319 added no new month, 320 added one and four added two. The replay used 328 first prints, starting with July 1999, each against the year-earlier observation in the same vintage. The revised prefix has C08’s 60-day publication allowance. All 671 assessments on the 1970 clock matched, including the upturn released 18 August 2026 and the reversal on 18 November. Eleven of the 22 US Q09 turns lack the seven-month first-print flag.
+* **Other monthly inputs.** The employment calendars returned 762 tables and 756 new payroll months. The 9 January 1970 table was unavailable. The comparison recovers the payroll and Sahm assessment dates on both B starts. Sahm is a retrospective reconstruction. Hours are revised. The public quality flag on a spread can mean a fixed publication convention.
+* **Claims.** The Labor Department document host was off the permitted list. The ALFRED mirror reproduced the original hashes for 173 claim files and 44 weekly economic index files. Release-week alignment yielded 908 first readings for initial claims, 890 for continuing claims and 348 for the weekly economic index. For claims, [the replay](replay_releases.py) excludes any monthly assessment requiring a Labor Department report absent from ALFRED, both in the seven-month path and its year-earlier denominators. That includes four isolated report dates after 2009. The [254 dates](release_gaps.csv) use the [pinned C08 calendar](https://github.com/mayank201181/Claudemacrotrades/blob/8846f188b0bd13b90871bacee41f002330182bb3/research/c08/lead_calendar.csv.gz) with SHA-256 `b8ba3be4f4f504c90fd1aab38e1183a766ad458a120299bb44545eb5f56c78b9`. Of 262 selected turn uses within this source review, 253 had direct reconstruction. One Q02, three Q05 and five Q14 uses depend on the archive. All original cases remain in the results.
+* **Fuel.** All 801 EIA issue PDFs matched their C08 hashes. Poppler and pypdf agreed on the reference Friday and both columns for petroleum, gasoline and jet fuel on all 801 pages. Of 798 consecutive issue pairs, next week’s prior-week column differed twice for petroleum and once for gasoline. The reconstruction keeps the first issue. The earlier history uses the EIA workbook and C08’s 14-day allowance.
+
+[Source requests and hashes](release_inputs.csv.gz) · [Clock totals](release_check.csv). To replicate, stage the named files outside the checkout under `$RAW` using the listed public URLs. For CSV LF retain the CSV header and dated rows, with LF after each line. For dates LF use distinct ISO release dates through 16 December 2026 in ascending order with LF. Preserve binary responses exactly. The text-reader captures use the same FRED and ALFRED URLs as the original data requests. With pandas, xlrd, Poppler and the pinned C08 archive available, run the following.
+
+```sh
+python research/c09/replay_releases.py --work "$C09_WORK" --inputs "$RAW" --private "$C09_WORK/issue_check"
+```
+
+The function reads source files and publication dates only. Agreement with an assumed clock cannot establish a release timestamp. The audit does not turn revised histories into first prints.

@@ -13,6 +13,9 @@
 | [forward.csv](forward.csv) | One market and horizon after a fresh US publication. The matched columns describe cases, control columns describe weighted comparison dates |
 | [sweep_log.csv](sweep_log.csv), [distributions.csv](distributions.csv) | Discovery batch and mode, including nonestimable variants. Batch zero is the overall distribution |
 | [matched_exact.csv](matched_exact.csv), [matched_boundary.csv](matched_boundary.csv) | Corrected strict 5% counts, attainable tests and the 453 exact ties. The sealed log includes 140 of these ties from binary rounding. See the [reconciliation](replication.md#the-five-percent-boundary) |
+| [matching.csv](matching.csv) | Whether the comparison pools can change the number of hits, with overlap and assignment counts for all 16 batches and the 20 questions. Selected rows also appear in batch totals |
+| [vector_check.csv](vector_check.csv), [run digests](draw_check.json) | Defined and missing scores and the largest discrepancy for every batch across the three discovery simulations |
+| [Release inputs](release_inputs.csv.gz), [checks](release_check.csv), [coverage gaps](release_gaps.csv) | Dated issues and hashes for 19 US series, results by clock and the individual months that still rely on the C08 archive |
 | [selection_support.csv](selection_support.csv), [selection_limits.csv](selection_limits.csv) | Attainable score ranges with the observed matching margins fixed, across B and for the three B anchors and 20 forward questions |
 | [anchor_neighbours.csv](anchor_neighbours.csv), [surface.csv](surface.csv) | Original event neighbourhood cuts and grouped substitute distributions |
 | [neighbour_support.csv](neighbour_support.csv), [neighbour_cells.csv](neighbour_cells.csv) | Breadth and shared dates of the three B event neighbourhoods and 20 locked US forward questions. Each summary excludes its selected cell. The constituent file also marks the selected cell |
@@ -73,6 +76,9 @@ git show 8846f188b0bd13b90871bacee41f002330182bb3:research/c08/phase_changes.csv
 python research/c09/replay_full.py --work "$C09_WORK" --private "$C09_WORK/observed"
 python research/c09/replay_null.py --work "$C09_WORK" --private "$C09_WORK/null"
 python research/c09/replay_blocks.py --work "$C09_WORK" --private "$C09_WORK/blocks"
+python research/c09/replay_binary.py --work "$C09_WORK" --private "$C09_WORK/binary"
+python research/c09/replay_dates.py --work "$C09_WORK" --private "$C09_WORK/dates"
+python research/c09/replay_vectors.py --work "$C09_WORK" --private "$C09_WORK/vectors" --threads 3
 python research/c09/audit_archive.py --work "$C09_WORK" --out "$C09_WORK/checked.json"
 python research/c09/match_precision.py --work "$C09_WORK" --private "$C09_WORK/exact"
 python research/c09/audit_order.py --work "$C09_WORK"
@@ -85,6 +91,8 @@ After the public replay, `python research/c09/neighbour_support.py --work "$C09_
 The [reuse audit](sample_reuse.py) compares clocks within the same series and effective start using the signed ledger hash, fixing sides, any second leg, window, state and target. The matched comparison uses complete bytes for the target ID and all observed days, hits and within-stratum counts. Those counts are population, positives and anchors. Different conditions can have the same observed record and differ under rotation. For neighbourhoods, remove every copy of the selected observation under each grouping before counting alternatives once. Calendar and matched counts omit empty records. For each forward sign pair, the sum of the lifts equals the matched flat rate less the observed flat rate. Neither the number of calendars nor the number of distinct records estimates an independent trial count.
 
 From replay_blocks onward, install pandas and SciPy as well. The checks rebuild the calendar bootstrap, compare all 18 columns per cell against the compressed files, reconstruct strict 5% counts with integer arithmetic and verify the locked order. The full sequence uses about 3 GB of scratch space. It does not need the original production binaries or private inputs. The [comparison record](archive_audit.json) includes the actual release run's file digests and times. Numerical tolerances and ties are covered in the [replication note](replication.md#rebuilding-the-public-archives).
+
+The [binary reconstruction](replay_binary.py) restores the original discovery input and weight files byte for byte from the public ledgers. [Input hashes](engine_inputs.json) are from the staging record saved at 07:14:21 UTC. The [date check](replay_dates.py) replays the same 1,000 matched draws using individual dates. Its [results](matching.csv) distinguish exhausted pools from pools where all dates had the same hit outcome. The expected overlap is in dates per matched set summed over questions. Divide the observed sum by 1,000 for comparable units. The [vector check](replay_vectors.py) also requires OpenMP support. It compares [all defined scores and missing masks](replication.md#every-matching-assignment-and-simulation-score).
 
 The independent [observed replay](replay_full.md) and [rotation replay](replay_null.md) record the private binary stream hashes and tolerances. These reruns reconstruct discovery only. The [replication report](replication.md) covers the deeper staged source checks, numerical differences and diversity limits. [Original red team](redteam.md) · [Forward timing](redteam_b.md) · [Transfer concentration](redteam_transfer.md)
 
@@ -100,6 +108,8 @@ python -m pytest -q -W error research/c09 -k 'not test_c08_detector_equality and
 ```
 
 ## Source history and limits
+
+The [issue-by-issue check](replication.md#rechecking-archived-us-publications) goes back one step further than the signed panels for 19 US sources. It covers every Q09 permit assessment, including both current turns. The Labor Department host was off-list. ALFRED and the pinned C08 calendar cover that history. The [coverage file](release_gaps.csv) identifies every monthly window with an unavailable primary document, including nine uses by Q02, Q05 and Q14.
 
 * **Event dates.** C08 commit 8846f188b0bd13b90871bacee41f002330182bb3 supplies the dated events, confirmation flags, signed lead ledger and prior-day phases. [manifest.json](manifest.json) binds every file and each primary calendar. [calendars.py](calendars.py) wraps the original candidate and alarm functions. [c08_support.json.gz](c08_support.json.gz) contains bit masks, with no market quotes.
 * **US macro.** [Release files and hashes](realtime_sources.csv) include ALFRED INDPRO issues, Fed G.17, dated survey captures and regional surveys. [Reconstruction](realtime_inputs.py) retains the first new reference month in each release, allowing two months in a catch-up issue. It skips 28 revision-only vintages and recovers 1,200 first monthly observations. Direct FRED and ALFRED CSV requests returned HTTP 503. The public text reader fetched those same URLs. Receipts hash the parsed CSV with LF endings. ISM and PR Newswire were off the permitted list. The C08 archive, dated source titles and pinned public mirrors supply the headline and survey components. An assumed publication lag cannot establish a first print.

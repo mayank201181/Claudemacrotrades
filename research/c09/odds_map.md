@@ -63,6 +63,8 @@ Rank preserves the [discovery order](shortlist.csv) within grade. **US hits** co
 
 Growth means year over year. Hours use the difference in hours from a year earlier. The surveys refer to US manufacturing. Dates refer to confirmation prints, including the publication allowances. Q10 can trigger while annual growth remains positive. SPX, NDX, RUT and DXY denote the S&P 500, Nasdaq-100, Russell 2000 and dollar index. Trend includes the current close. High realised volatility uses the previous 252 observations as its reference. Q17 counts joint upside hits and Q19 multiplies separate hit rates on the same matured pairs. Both use a 5% SPX move and the other market's expanding, lagged, frequency-matched threshold. See [joint clocks](joint_inputs.py).
 
+**How independent is the base?** For Q09 the match preserves month and phase. Two of its 22 observations exhaust their comparison pools. The expected overlap is 4.03 of the original dates per matched set, including those two. Across all 20 questions, 472 of 486 observations are in pools where the number of hits can vary. [Date audit](matching.csv)
+
 ## What the state already explains
 
 Of 368 fresh observations with a state filter, 149 came when the state changed with no new qualifying release. **State base** restricts all covered dates to the required state. **Same state** reweights these dates to the case month and phase. **Same switch** also matches the prior month's state. **Free** counts anchors with an alternative in that last comparison. These descriptive cuts leave the primary base and order unchanged.

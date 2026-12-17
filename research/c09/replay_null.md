@@ -39,6 +39,8 @@ The [draw comparison](replay_null_draws.csv) separates observed draw zero from t
 
 ### Reproducing the comparison
 
+The [full vector comparison](replication.md#every-matching-assignment-and-simulation-score) additionally checks every shifted score and every state-permutation score, including the full pattern of missing values. It uses the common signed panels and the same draws.
+
 Run the following on the completed discovery files. Use a fresh directory for the private binary stream. GNU C++17, zlib, Python and NumPy are required. Add `--sample` to the first command to check only the prespecified IDs. For a sample comparison the output directory in the second command can be omitted.
 
 ```sh

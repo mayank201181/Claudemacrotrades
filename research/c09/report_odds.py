@@ -102,6 +102,9 @@ def topline(data):
                 & (x.fed == "hiking") & (x.vix == "high")]
     assert similar.decision.to_list() == ["2022-04-29"]
     assert r["n_episodes"] == 22 and r["hits"] == 17 and r["2018plus_n_episodes"] == 3
+    controls = data["matching"].loc["Q09"]
+    assert controls.variable == 20 and controls.whole_pool == 2
+    assert round(controls.expected_case_overlap, 2) == 4.03
     history = data["timing"]
     clocks = history[(history.id == "Q09") & (history["sample"] == "discovery")]
     too_soon = clocks[clocks.recent_only]
@@ -328,6 +331,10 @@ def full(data):
         "as its reference. Q17 counts joint upside hits and Q19 multiplies separate hit rates on the same "
         "matured pairs. Both use a 5% SPX move and the other market's expanding, lagged, frequency-matched "
         "threshold. See [joint clocks](joint_inputs.py).",
+        "**How independent is the base?** For Q09 the match preserves month and phase. Two of its 22 "
+        "observations exhaust their comparison pools. The expected overlap is 4.03 of the original dates "
+        "per matched set, including those two. Across all 20 questions, 472 of 486 observations are in "
+        "pools where the number of hits can vary. [Date audit](matching.csv)",
         "## What the state already explains",
         "Of 368 fresh observations with a state filter, 149 came when the state changed with no new "
         "qualifying release. **State base** restricts all covered dates to the required state. **Same state** "
@@ -448,7 +455,7 @@ def data_for_report():
                 cells.extend(["up" if c.quote_sign == 1 else "down", picture(c), pts(c.lift_pp)])
             spot.append(cells)
     return dict(rows=rows, by_id=by_id, spot=spot, now=load("odds_now"),
-                transfer_dates=load("transfer_dates"),
+                transfer_dates=load("transfer_dates"), matching=load("matching").set_index("id"),
                 support=load("neighbour_support").set_index("id"), members=load("neighbour_cells"),
                 timing=load("turn_attribution"), challenges=load("redteam_b").set_index("id"),
                 episodes=load("odds_episodes"), failures=load("failure_paths").query("sample == 'discovery'"))

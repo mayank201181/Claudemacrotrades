@@ -563,6 +563,82 @@ def score_range():
     print("The 50th largest shifted maximum and all fixed-count bounds reconcile.")
 
 
+def dated_replay():
+    """Tie the full date and vector audits to the fixed discovery batches."""
+    stage = read("engine_inputs")
+    assert stage["grid_receipt"] == sha(ROOT/"grid_receipt.json")
+    assert stage["blocks"] == 172 and stage["draws"] == 2000
+    for key in ("input_sha256", "weights_sha256"):
+        assert stage[key] in (ROOT/"replay_binary.py").read_text()
+    for subset, filename in (("dates", "matching.csv"), ("vectors", "vector_check.csv")):
+        proof = read("draw_check")[subset]
+        assert proof["start"] < proof["end"] and sha(ROOT/filename) == proof["sha256"]
+        check_map(proof["code"])
+    counts = {r["batch"]: r for r in rows("replay_null_counts")}
+    vectors = list(rows("vector_check"))
+    batches, selected = [], []
+    for r in rows("matching"):
+        n = int(r["episodes"])
+        assert n == sum(int(r[k]) for k in ("whole_pool", "same_sign", "variable"))
+        assert int(r["date_assignments"]) == 1000*n
+        assert int(r["sets"]) == 1000*int(r["nonempty"])
+        assert 0 <= int(r["tail_count"]) <= int(r["sets"])
+        assert 0 <= int(r["simulated_hits"]) <= 1000*n
+        assert int(r["whole_pool"]) <= float(r["expected_case_overlap"]) <= n
+        assert 0 <= int(r["observed_case_overlap_sum"]) <= 1000*n
+        (batches if r["id"] == "batch" else selected).append(r)
+    for r, v, s in zip(batches, vectors, rows("sweep_log"), strict=True):
+        key = r["batch"]
+        assert key == v["batch"] == s["batch"]
+        assert r["cells"] == s["cells"] == v["cells"]
+        assert r["nonempty"] == s["nonempty"] and v["rankable"] == s["rankable"]
+        assert r["episodes"] == v["episode_records"]
+        assert v["rotation_defined"] == counts[key]["rotations"]
+        assert v["state_defined"] == counts[key]["states"]
+        for name, factor in (("rotation", 1000), ("state", 1000), ("bootstrap", 2000)):
+            assert int(v[name+"_defined"]) + int(v[name+"_missing"]) == factor*int(s["cells"])
+            assert 0 <= float(v[name+"_max_gap"]) < 1e-12
+    assert sum(int(r["date_assignments"]) for r in batches) == 97_547_904_000
+    assert sum(int(r["sets"]) for r in batches) == 10_693_082_000
+    boots = read("archive_audit")["bootstrap_replay"]["bootstrap_statistics"]
+    assert sum(int(v["bootstrap_defined"]) for v in vectors) == boots
+    for r, q in zip(selected, rows("shortlist"), strict=True):
+        assert (r["id"], r["cell"], r["episodes"]) == (q["id"], q["cell"], q["n_episodes"])
+        assert int(r["whole_pool"]) == int(q["n_episodes"])-int(q["free"])
+        assert int(r["release_uses"]) == int(r["episodes"])*(1 + int(q["confirm"] != "-1"))
+    assert [sum(int(r[k]) for r in selected) for k in ("whole_pool", "same_sign", "variable")] == [8, 6, 472]
+    print("Dated assignments and all three full simulation comparisons agree by batch.")
+
+
+def release_replay():
+    from urllib.parse import urlsplit
+    with gzip.open(ROOT/"release_inputs.csv.gz", "rt") as f:
+        issues = list(csv.DictReader(f))
+    assert len(issues) == len({r["file"] for r in issues}) == 2445
+    allowed = {"alfred.stlouisfed.org", "fred.stlouisfed.org", "www.eia.gov", "raw.githubusercontent.com"}
+    assert all(urlsplit(r["url"]).hostname in allowed and r["url"].startswith("https://")
+               and re.fullmatch(r"[a-f0-9]{64}", r["sha256"]) for r in issues)
+    clocks = {(r["signal"], r["discovery_start"][:4]): r
+              for name in ("signals", "common_signals") for r in rows(name)}
+    checks = list(rows("release_check"))
+    assert len(checks) == 33 and len({r["series"] for r in checks}) == 19
+    for r in checks:
+        source = clocks[r["signal"], r["start"]]
+        assert source["series"] == r["series"] and r["assessments"] == source["n"]
+        assert int(r["checked"]) + int(r["original_only"]) == int(r["assessments"])
+        assert int(r["differences"]) == 0
+    assert sum(int(r["checked"]) for r in checks) == 13294
+    gaps = {(r["signal"], r["available"]): r for r in rows("release_gaps")}
+    assert len(gaps) == 254 and {r["series"] for r in gaps.values()} == {"claims", "continuing"}
+    assigned = Counter((r["signal_"+s], r["turn_"+s]) for r in rows("turn_attribution")
+                       if r["sample"] == "discovery" for s in ("1", "2") if r["turn_"+s])
+    for key, r in gaps.items():
+        assert int(r["selected_uses"]) == assigned[key]
+    assert sum(assigned[key] for key in gaps) == 9
+    assert sum(int(r["selected_turn_uses_checked"]) for r in checks) == 253
+    print("Original release coverage and the nine claims uses needing the C08 archive reconcile.")
+
+
 def archive(full):
     check = read("archive_audit")
     blocks = check["bootstrap_replay"]
@@ -627,6 +703,8 @@ def main():
     publication_dates()
     paths()
     timing()
+    dated_replay()
+    release_replay()
     archive(args.full)
     strict_count()
     score_range()
