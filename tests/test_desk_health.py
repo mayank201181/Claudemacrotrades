@@ -122,3 +122,26 @@ def test_download_sends_token_to_the_api_only(monkeypatch):
     f.download("https://raw.githubusercontent.com/x/y/abc/file.json")
     assert seen[0].get_header("Authorization") == "Bearer tok"
     assert seen[1].get_header("Authorization") is None
+
+
+def test_h4_rerun_before_it_expires(monkeypatch):
+    # 17 Dec 2026: the 23:01 UTC edition expired at 02:01 UTC and the next scheduled run came at 03:12 UTC.
+    doc = lambda built: {"generated_utc": built, "assets": [{"id": "EURUSD"}]}
+    now = datetime(2026, 12, 17, 0, 30, tzinfo=UTC)
+    t = h.publication_tab("technicals-h4", doc("2026-12-16T23:01:50+00:00"), now)
+    assert t["status"] == "ok" and t["repair"] == "technicals_h4.yml"
+    t = h.publication_tab("technicals-h4", doc("2026-12-17T00:01:00+00:00"), now)
+    assert t["status"] == "ok" and t["repair"] is None
+    t = h.publication_tab("technicals-h4", doc("2026-12-16T23:01:50+00:00"), datetime(2026, 12, 17, 2, 30, tzinfo=UTC))
+    assert t["status"] == "fail" and t["repair"] == "technicals_h4.yml"
+    # Saturday: no new 4-hour bars, an older edition is not re-run.
+    t = h.publication_tab("technicals-h4", doc("2026-12-18T22:00:00+00:00"), datetime(2026, 12, 19, 6, 0, tzinfo=UTC))
+    assert t["status"] == "ok" and t["repair"] is None
+    # The hourly job gets a larger daily cap than the daily jobs.
+    monkeypatch.setattr(h, "runs", lambda wf, token: [])
+    monkeypatch.setattr(h, "post", lambda *a: 204)
+    prev = {"repairs": [dict(sgt_date="2026-12-17", workflow="technicals_h4.yml", result="dispatched")] * 5}
+    log = h.repair([dict(branch="technicals-h4", repair="technicals_h4.yml")], now, "t", prev)
+    assert log[-1]["result"] == "dispatched"
+    prev = {"repairs": [dict(sgt_date="2026-12-17", workflow="technicals_h4.yml", result="dispatched")] * 20}
+    assert h.repair([dict(branch="technicals-h4", repair="technicals_h4.yml")], now, "t", prev)[-1]["result"] == "cap reached"
