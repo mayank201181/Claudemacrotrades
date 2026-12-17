@@ -12,6 +12,7 @@
 | [untouched.csv](untouched.csv), [crosscountry.csv](crosscountry.csv) | Each separate US measurement, national result and fixed pool. The label_test flag binds the assigned comparison |
 | [forward.csv](forward.csv) | One market and horizon after a fresh US publication. The matched columns describe cases, control columns describe weighted comparison dates |
 | [sweep_log.csv](sweep_log.csv), [distributions.csv](distributions.csv) | Discovery batch and mode, including nonestimable variants. Batch zero is the overall distribution |
+| [matched_exact.csv](matched_exact.csv), [matched_boundary.csv](matched_boundary.csv) | Corrected strict 5% counts, attainable tests and the 453 exact ties. The sealed log includes 140 of these ties from binary rounding. See the [reconciliation](replication.md#the-five-percent-boundary) |
 | [anchor_neighbours.csv](anchor_neighbours.csv), [surface.csv](surface.csv) | Original event neighbourhood cuts and grouped substitute distributions |
 | [neighbour_support.csv](neighbour_support.csv), [neighbour_cells.csv](neighbour_cells.csv) | Breadth and shared dates of the three B event neighbourhoods and 20 locked US forward questions. Each summary excludes its selected cell. The constituent file also marks the selected cell |
 | [shortlist.csv](shortlist.csv), [holdout.csv](holdout.csv) | The exact discovery lock, then each question's separate comparison. Map rank only changes the display order by grade |
@@ -59,7 +60,7 @@ python research/c09/report_odds.py
 
 ### Reproduce discovery without quotes
 
-The independent implementations require only the signed ledgers in this directory and the C08 phase history. They take a filesystem path to a new scratch directory outside Git, use GNU C++17 with zlib and require Python and NumPy. Each reconstruction verifies the phase digest. The following uses the full pinned C08 commit already fetched into Git. Use the exact commit from [the C08 draft](https://github.com/mayank201181/Claudemacrotrades/pull/640). For a shorter check, use the sample flag on replay_full and replay_null for 195 prespecified IDs and omit the final two commands.
+The independent implementations require only the signed ledgers in this directory and the C08 phase history. They take a filesystem path to a new scratch directory outside Git, use GNU C++17 with zlib and require Python and NumPy. Each reconstruction verifies the phase digest. The following uses the full pinned C08 commit already fetched into Git. Use the exact commit from [the C08 draft](https://github.com/mayank201181/Claudemacrotrades/pull/640). For a shorter check, add `--sample` to replay_full and replay_null for 195 prespecified IDs and stop there.
 
 ```sh
 export C09_WORK="$(mktemp -d)"
@@ -69,11 +70,13 @@ python research/c09/replay_full.py --work "$C09_WORK" --private "$C09_WORK/obser
 python research/c09/replay_null.py --work "$C09_WORK" --private "$C09_WORK/null"
 python research/c09/replay_blocks.py --work "$C09_WORK" --private "$C09_WORK/blocks"
 python research/c09/audit_archive.py --work "$C09_WORK" --out "$C09_WORK/checked.json"
+python research/c09/match_precision.py --work "$C09_WORK" --private "$C09_WORK/exact"
+python research/c09/audit_order.py --work "$C09_WORK"
 ```
 
 After the public replay, `python research/c09/neighbour_support.py --work "$C09_WORK"` rebuilds the two neighbourhood tables from the fixed discovery ledgers. Dates are compared as sets. The Jaccard fraction is the size of the intersection divided by the size of the union with the anchor. The calendar hash covers ascending day offsets from 1900-01-01 encoded as unsigned little-endian 16-bit integers. The event anchors use the B partition, including the shorter US PMI sample.
 
-The last two commands need pandas and SciPy as well. They rebuild the calendar bootstrap and compare all 18 columns per cell against the compressed files. The full sequence uses about 3 GB of scratch space. It does not need the original production binaries or private inputs. The [comparison record](archive_audit.json) includes the actual release run's file digests and times. Numerical tolerances and ties are covered in the [replication note](replication.md#rebuilding-the-public-archives).
+From replay_blocks onward, install pandas and SciPy as well. The checks rebuild the calendar bootstrap, compare all 18 columns per cell against the compressed files, reconstruct strict 5% counts with integer arithmetic and verify the locked order. The full sequence uses about 3 GB of scratch space. It does not need the original production binaries or private inputs. The [comparison record](archive_audit.json) includes the actual release run's file digests and times. Numerical tolerances and ties are covered in the [replication note](replication.md#rebuilding-the-public-archives).
 
 The independent [observed replay](replay_full.md) and [rotation replay](replay_null.md) record the private binary stream hashes and tolerances. These reruns reconstruct discovery only. The [replication report](replication.md) covers the deeper staged source checks, numerical differences and diversity limits. [Original red team](redteam.md) · [Forward timing](redteam_b.md) · [Transfer concentration](redteam_transfer.md)
 

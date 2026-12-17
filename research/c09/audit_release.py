@@ -408,6 +408,43 @@ def body_hash(path):
     return h.hexdigest(), lines
 
 
+def strict_count():
+    counts = keyed("matched_exact", "batch", "scope")
+    ties = keyed("matched_boundary", "cell")
+    log = keyed("sweep_log", "batch")
+    assert len(ties) == 453
+    assert Counter(int(r["binary64_ulp"]) for r in ties.values()) == {-2: 5, -1: 135, 0: 304, 1: 8, 2: 1}
+    lower = [r for r in ties.values() if int(r["binary64_ulp"]) < 0]
+    assert Counter(r["mode"] for r in lower) == {"event": 2, "forward": 138}
+    assert all(2 <= int(r["n"]) <= 9 and r["rankable"] == "0" for r in lower)
+    for cell, r in ties.items():
+        b = log[r["batch"]]
+        assert int(b["first_cell"]) <= int(cell) < int(b["cumulative_cells"])
+        assert r["exact_p"] == "1/20"
+        assert (r["rankable"] == "1") == (int(r["n"]) >= 10 and int(r["multiyear"]) >= 5)
+    for (batch, scope), r in counts.items():
+        sample = [v for v in ties.values() if batch in ("0", v["batch"])
+                  and (scope in ("all", v["mode"]) or scope == "rankable" and v["rankable"] == "1")]
+        assert int(r["exactly_05"]) == len(sample)
+        if scope == "all":
+            assert int(r["sealed_minus_strict"]) == sum(int(x["binary64_ulp"]) < 0 for x in sample)
+            assert int(r["strict_below_05"]) + int(r["sealed_minus_strict"]) == int(r["sealed_float_below_05"])
+            if batch != "0":
+                assert r["sealed_float_below_05"] == log[batch]["matched_05"]
+        if batch != "0":
+            assert log[batch]["cells" if scope == "all" else scope] == r["cells"]
+        else:
+            parts = [row for (b, s), row in counts.items() if s == scope and b != "0"]
+            for name in ("cells", "strict_below_05", "exactly_05", "possible_below_05", "bh_10_first_cut_possible"):
+                assert int(r[name]) == sum(int(x[name]) for x in parts)
+            assert abs(float(r["expected_below_05"])-math.fsum(float(x["expected_below_05"]) for x in parts)) < 1e-7
+    total = counts["0", "all"]
+    assert int(total["cells"]) == ROWS and int(total["strict_below_05"]) == 158_498
+    assert int(total["sealed_float_below_05"]) == read("corrections_b")["matched_05"]
+    assert int(counts["0", "rankable"]["strict_below_05"]) == 96_231
+    print("158,498 strict matched tails, 453 exact ties, 140 original nominal overcounts, none rankable.")
+
+
 def archive(full):
     check = read("archive_audit")
     blocks = check["bootstrap_replay"]
@@ -471,6 +508,7 @@ def main():
     publication_dates()
     paths()
     archive(args.full)
+    strict_count()
     print("All public checks passed, without opening or computing any holdout outcomes.")
 
 

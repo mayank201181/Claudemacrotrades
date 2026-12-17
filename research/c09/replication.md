@@ -120,6 +120,27 @@ python research/c09/replay_order_check.py --work "$C09_WORK" --order "$C09_WORK/
 
 The [machine-readable comparison](archive_audit.json) includes digests, maximum errors, missing counts and the number outside each tolerance. This exercise verifies the transformation from public clocks and outcomes to the reported discovery evidence. It cannot establish first-release status for a revised input or validate use in a future regime.
 
+### The five percent boundary
+
+**Use 158,498 for the strict unadjusted count.** The sealed [batch log](sweep_log.csv) and [summary](corrections_b.json) preserve the original 158,638. They used the analytic law in double precision. On all 11,350,976 cells the [integer audit](match_precision.py) rebuilt the within-stratum weights as products of binomial coefficients. It convolved them as integers, then compared 20 times the upper-tail numerator with the denominator before any division. Empty cells have p = 1.
+
+| Population | Cells | Strictly below 5% | Exactly 5% | Could reach below 5% | Expected below 5% under each cell's matched null |
+|---|---:|---:|---:|---:|---:|
+| Event | 2,046,512 | 22,931 | 36 | 1,450,114 | 35,722 |
+| Forward | 9,304,464 | 135,567 | 417 | 5,731,815 | 148,053 |
+| All | 11,350,976 | 158,498 | 453 | 7,181,929 | 183,774 |
+| Of which rankable | 4,308,964 | 96,231 | 2 | 4,217,593 | 116,140 |
+
+The [453 tied IDs](matched_boundary.csv) include the distance from .05 measured in adjacent binary64 steps, using the operations of [the original kernel](c09_core.hpp) in the same order. These distances agreed with the original unrounded records at every ID. Of the 453, 304 compared equal, nine rounded one or two steps up, and **140 rounded one or two steps down**. All 140 are outside the rank set. Two are event cells and 138 are forward cells. The largest has nine episodes. The nearest non-tie was more than 7.8 × 10⁻⁸ from .05. The BH step-up scan of the integer-derived tails still has zero rejections. No other correction, shortlist position, grade or transfer result changes.
+
+The [batch details](matched_exact.csv) sum the null probability mass of **attainable** outcomes whose tail is strictly below .05. A cell with no such outcome contributes zero. Additivity of expectations needs no independence assumption. The totals are rounded separately. This is a diagnostic of the finite comparison sets. It cannot supply a p-value for a count of related cells. The last column counts cells for which even the first BH threshold of 0.10 / 11,350,976 is attainable. The full step-up check covers all ranks.
+
+### Order reconstructed with public inputs
+
+The [public order check](audit_order.py) replaces even the original unrounded counts, expectations, corrections and era masks with their independent reconstructions. It verifies every selected ID, its uncapped and locked ranks, its onset month hash, its neighbour counts and all cap exclusions. The largest utility difference from the locked CSV was less than 5 × 10⁻¹⁶. The 1,717,424 eligible IDs in this order have SHA-256 `45ebab2f8e58dab30c6c171537b4e1b8a54e02915f065ec008baf76573b1fb34`.
+
+With `--original` pointing at the original private work directory, the same check compares that order with the earlier independent replay that used the production numerical inputs. The candidate sets coincide. Rounding changed 2,857 positions, the first at 17,952. The maximum utility gap between IDs exchanging a position was less than 7.64 × 10⁻¹⁷. All 308 positions consulted in filling the shortlist agree. These differences are separate from the 42 positions in the production-versus-replay comparison [above](#independent-selection-order).
+
 ## From the captured sources to the signed panels
 
 **The complete discovery input replay found no differing signs or dates.** The [original 195 checks](replication_b.csv) used prespecified examples. The checks below extend the same reconstruction to every public discovery clock and target, with no ranking or transfer input. They also verify how the partial-month reading handles publisher age and release order. Neither C09 calibration nor any score uses a hypothetical release after 16 December.

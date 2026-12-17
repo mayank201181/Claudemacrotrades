@@ -1,0 +1,59 @@
+"""Small finite populations with and without an exact p = 1/20 atom."""
+from fractions import Fraction
+from itertools import combinations, product
+
+import numpy as np
+import pytest
+
+from match_precision import EPISODE, float_tie, law, tail
+
+
+def labels(*groups):
+    rows = [(200+i, int(i < good), k, good, size)
+            for size, good, k in groups for i in range(k)]
+    return (np.asarray(rows, dtype=EPISODE).view("<u8") >> 24).tolist()
+
+
+def test_ties_at_the_nominal_cut_and_rare_outcomes():
+    assert tail(labels((20, 1, 1)), 1) == (.05, 0., .05, 0)
+    assert tail(labels((4, 1, 1), (5, 1, 1)), 2) == (.05, 0., .05, 0)
+    assert tail(labels((21, 1, 1)), 1) == (1/21, 1/21, 1/21, -1)
+    assert tail(labels((21, 1, 1)), 0) == (1., 1/21, 1/21, 1)
+    assert tail([], 0) == (1., 0., 1., 1)
+
+
+def test_binary64_reconstruction_does_not_decide_the_integer_boundary():
+    cases = [
+        (labels((10, 3, 1), (8, 2, 1), (3, 2, 1)), 3, -1),
+        (labels((10, 4, 2), (16, 6, 1)), 3, 0),
+        (labels((5, 1, 1), (5, 2, 1), (4, 2, 1), (5, 1, 1), (6, 3, 1),
+                (1, 1, 1), (2, 2, 1)), 6, 2),
+        (labels((9, 3, 1), (16, 7, 1), (10, 5, 1), (10, 4, 2), (14, 7, 1)), 5, -2),
+    ]
+    for codes, hits, steps in cases:
+        assert tail(codes, hits)[3] == 0
+        assert float_tie(codes, hits) == steps
+    with pytest.raises(AssertionError):
+        float_tie(labels((10, 4, 2), (10, 4, 2)), 3)
+
+
+@pytest.mark.parametrize("groups", [
+    [(4, 0, 3), (4, 4, 2)], [(5, 2, 3), (5, 2, 3)], [(5, 2, 5), (4, 1, 2)],
+    [(4, 2, 2), (5, 3, 1), (4, 2, 2)], [(5, 2, 3), (4, 2, 1), (7, 2, 3)],
+])
+def test_exact_law_against_every_distinct_matched_set(groups):
+    sets = [[sum(i < good for i in sample) for sample in combinations(range(n), k)]
+            for n, good, k in groups]
+    observed = list(map(sum, product(*sets)))
+    weights, denom = law(labels(*groups))
+    assert len(weights) == 1 + sum(k for n, good, k in groups)
+    probabilities = {h: Fraction(observed.count(h), len(observed)) for h in set(observed)}
+    tails = {h: sum(p for i, p in probabilities.items() if i >= h) for h in probabilities}
+    nominal = sum(p for i, p in probabilities.items() if tails[i] < Fraction(1, 20))
+    for hit, weight in enumerate(weights):
+        assert Fraction(weight, denom) == probabilities.get(hit, 0)
+        if weight:
+            p, mass, minimum, _ = tail(labels(*groups), hit)
+            assert p == float(tails[hit])
+            assert mass == float(nominal)
+            assert minimum == float(min(tails.values()))
