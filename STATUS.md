@@ -134,7 +134,7 @@ YouTube `trig_01X6SstZSnanyjyrfyhirx85`, Fable Podcast `trig_011qkFh4EkgsNgQbxm5
 digest whatever note goes with them (the Email one did on 13 Nov), so leave them alone (Open items 1). Seven tasks
 were deleted on 10 Nov (`docs/history.md`).
 
-Outside Claude: the five Gemini maker feeds (GFEED tasks 03:00-04:00 SGT, `docs/gemini_feeds.md`) and the Gemini AI feed (GFEED AI 05:00 SGT, Open items 45); Grok Bot console (06:50) and crowding check; the ChatGPT and Gemini copies of the YouTube, Podcast and
+Outside Claude: the two Gemini research desk tasks (GRES 02:00 and 03:00 SGT, trial, Open items 102); the five Gemini maker feeds (GFEED tasks 03:00-04:00 SGT, `docs/gemini_feeds.md`) and the Gemini AI feed (GFEED AI 05:00 SGT, Open items 45); Grok Bot console (06:50) and crowding check; the ChatGPT and Gemini copies of the YouTube, Podcast and
 Email digests; ChatGPT and Gemini Macro Takeaways (second reads); "DESK INPUT" emails from Grok, ChatGPT and Gemini;
 EconVitals briefings. Prompts for those are in project files `notes/`.
 
@@ -2398,6 +2398,14 @@ a compliance view). Details in `docs/history.md`.
     (`meta.gemini_forward`) at 13:38 SGT on the owner's card yes, boots (empty-body probe answers its own JSON error);
     rollback stub f414d1d. OPEN: (b) source gaps listed in the run's UNFINISHED section (403 publishers, DTCC raw 403, CFTC publish times,
     PortWatch India break) stay labelled on the tabs.
+
+102. **Gemini research desk trial (17 Dec 2026 SGT; owner's ask, thread "Give Gemini daily macro research work").**
+    Two Gemini app scheduled tasks use spare Ultra capacity for research the desk did not cover: "GRES top-down macro
+    research" 02:00 SGT and "GRES bottom-up component research" 03:00 SGT, each a 7-topic weekday rotation (funding
+    plumbing, China, Japan, fiscal supply, trade/geopolitics, commodities, regime map; US inflation and labour
+    components, Asia exports, corporate read-through, housing/credit, Europe, EM Asia). New dated Doc per run in Drive
+    folder "Gemini research desk"; listed in the input bundle read list as optional; no rule. `docs/gemini_research.md`.
+    OPEN: review Thu 24 Dec (keep and propose a rule, or pause).
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
