@@ -364,7 +364,7 @@ def release_table(data):
     assert totals == [486, 156, 32, 48, 239, 11]
     return [
         "## Could the desk have seen the turn?",
-        "**Eleven assignments disagree with a dated issue. Another 239 have incomplete evidence.** "
+        "**Eleven assignments disagree with a dated issue. Another 239 lack direct publication evidence.** "
         "All 486 onsets remain in the reported odds. The check applies to the exact signal inputs, "
         "including both releases for a pair. It says nothing about the accuracy of the terminal market move.",
         "**Archive** requires support for every leg from dated issues or report captures. "
@@ -375,6 +375,10 @@ def release_table(data):
         "It takes precedence over an unverified second leg.",
         table(["ID", "US onsets", "Archive", "Calendar", "Market", "Unverified", "Absent"],
               entries+[["Total", *totals]]),
+        "**Q15 is a special case.** Only two turns have direct indicator vintages. The "
+        "[underlying unemployment releases](replication.md#could-the-sahm-input-have-been-calculated) "
+        "reproduce all seven inputs for all 25 turns. The earlier 23 remain unverified as publications. "
+        "For July 1998 the curve's availability is still uncertain.",
         "Q09's 18 August permit turn has dated support. Half of its historical assignments use the "
         "older revised series. For Q03, three of ten missing hours turns had a different qualifying "
         "turn in the window and seven had none. Q11's January 2022 Philadelphia Fed turn remained "

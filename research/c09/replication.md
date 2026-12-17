@@ -343,6 +343,18 @@ To reproduce, keep the two source series from `realtime_sources.csv` in `$C09_WO
 python research/c09/survey_vintages.py --issues "$SCHEDULED" --decisions "$DECISIONS" --check
 ```
 
+### Could the Sahm input have been calculated?
+
+**The unemployment data support all 25 Q15 assignments, including the 31 July 1998 miss.** The indicator's own vintage archive covers just two of them. For the other 23, the historical calculation uses data available by the relevant release, without evidence that anyone used this particular measure then. They retain their original publication flags.
+
+The [input reconstruction](sahm_inputs.py) follows the [source definition](https://fred.stlouisfed.org/series/SAHMREALTIME). On each scheduled payroll date take unemployment in the latest three reference months and compare the average with the lowest of the preceding 12 three-month averages in that same issue. Compute the difference before rounding to two decimals. Build the seven-month turn from successive real-time readings, with the direction sign reversed as in C08. This avoids using a later annual revision to fill a prior decision.
+
+* [683 monthly UNRATE snapshots](sahm_history.csv.gz) cover January 1970 through November 2026. The complete 15-month windows reproduce 663 of 669 input readings exactly. Five differences concern December in 1970, 1972, 1976, 1977 and 1981. The sixth concerns March 2021. The direct published series agrees with its scheduled vintage in all 81 available checks, including March 2021.
+* None of the six differences changes a turn sign. All 663 checkable assessments from the 1970 start agree, as do 591 from the 1976 restart. Every input in each assigned seven-month window agrees exactly. The July 1998 case uses the 5 June publication for May. Its [separate curve timing issue](#daily-curve-availability) remains.
+* October 2025 is missing. The 14 affected unemployment histories through the cut remain incomplete. This prevents the component check of the final seven assessments on each clock. The dated indicator series remains the study input.
+
+Use the original payroll and indicator files in `$C09_WORK/release-audit/standard` and the dated indicator files in `$C09_WORK/survey-audit/issues`. Store the listed unemployment issues as URL-to-CSV JSON dictionaries with LF line endings. Run `python research/c09/sahm_inputs.py --work "$C09_WORK" --issues "$UNEMPLOYMENT" --check`. The script verifies the input hashes and compares the decoded output, including each normalized response digest.
+
 ### How much of the ISM history can be checked?
 
 **Only six of the 22 assigned L1 turns have a second calendar covering all seven prints.** The Forex Factory archive sign agrees in all six. Its last issue falls 0, 2, 10, 31, 31 or 33 days before the C08 date. Two comparisons concern the historical proxy and four concern the dated portion of C08. Archived actuals can incorporate corrections. Only four assignments retain the original first-print quality flag.

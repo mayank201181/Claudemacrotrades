@@ -1505,6 +1505,54 @@ def inherited_replay():
     print("Of 44,547 inherited records, 39,673 agree with underlying inputs, 1,024 have timing checks only.")
 
 
+def unemployment_replay():
+    """Keep derivable Sahm inputs separate from publication of the indicator."""
+    with gzip.open(ROOT/"sahm_history.csv.gz", "rt") as f:
+        series = list(csv.DictReader(f))
+    assert len(series) == len({r["url"] for r in series}) == 683
+    direct = {r["reference"]: r for r in rows("survey_vintages") if r["id"] == "Q15"}
+    uses = keyed("survey_uses", "id", "decision")
+    questions = {(r["decision"], r["turn"]): r["status"] for r in rows("release_evidence")
+                 if r["id"] == "Q15" and r["sample"] == "discovery"}
+    assert len(direct) == 670 and len(questions) == 25
+    assert Counter(r["agrees"] for r in series) == {"": 14, "0": 6, "1": 663}
+    gaps = [r["reference"] for r in series if r["agrees"] == "0"]
+    assert gaps == ["1970-12-01", "1972-12-01", "1976-12-01", "1977-12-01", "1981-12-01", "2021-03-01"]
+    for i, r in enumerate(series):
+        t = date(1970+i//12, i%12+1, 1)
+        a = date(1970+(i-14)//12, (i-14)%12+1, 1)
+        assert str(t) == r["reference"] < r["scheduled"] <= str(CUT)
+        assert r["url"] == ("https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=UNRATE"
+                             f"&vintage_date={r['scheduled']}&cosd={a}&coed={t}")
+        assert re.fullmatch("[a-f0-9]{64}", r["sha256"])
+        assert r["source_present"] == str(int(str(t) != "2025-10-01"))
+        assert r["missing"] == ("" if r["agrees"] else "2025-10-01")
+        assert r["observations"] == ("15" if r["agrees"] else "14")
+        if r["clock_1970"] == "1":
+            v = direct.pop(str(t))
+            assert r["scheduled"] == v["scheduled"] and r["original_direction"] == v["sealed_sign"]
+            assert r["decision"] == v["decision_dates"]
+            assert r["official_issue"] == str(int(bool(v["asof_sign"])))
+            if r["reconstructed_direction"]:
+                assert r["reconstructed_direction"] == v["sealed_sign"]
+                assert int(r["equal_inputs"]) == sum(int(s["agrees"]) for s in series[i-6:i+1])
+            else:
+                assert not r["equal_inputs"] and str(t) >= "2026-05-01"
+        else:
+            assert not r["reconstructed_direction"] and not r["decision"]
+        if r["decision"]:
+            v = uses["Q15", r["decision"]]
+            assert v["scheduled"] == r["scheduled"] and v["reference"] == str(t)
+            assert r["equal_inputs"] == "7" and r["reconstructed_direction"] == "1"
+            method = questions.pop((r["decision"], r["scheduled"]))
+            assert method == ("archive" if r["official_issue"] == "1" else "unverified")
+    assert not questions and not direct
+    assert sum(int(r["official_issue"]) for r in series) == 81
+    assert sum(bool(r["reconstructed_direction"]) for r in series) == 663
+    assert sum(r["clock_1976"] == "1" and bool(r["reconstructed_direction"]) for r in series) == 591
+    print("All seven inputs and turn signs reconcile at each of the 25 Q15 assignments.")
+
+
 def alarm_replay():
     """Only C08 signs, observed market dates and the already published A4 shares."""
     subprocess.run([sys.executable, "-I", "-W", "error", str(ROOT/"alarm_windows.py"), "--check"],
@@ -1677,6 +1725,7 @@ def main():
     phase_replay()
     publication_prefixes()
     inherited_replay()
+    unemployment_replay()
     alarm_replay()
     control_replay()
     archive(args.full)
