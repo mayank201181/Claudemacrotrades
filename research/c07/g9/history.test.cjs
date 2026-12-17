@@ -59,6 +59,9 @@ test('range and both export formats carry the actual date, pre-range prefix and 
   for (const id of ['csv','xlsx','workbook']) { $('[data-'+id+']').click(); await tick(); }
   assert.equal(files.length,3);
   for (const [i,f] of files.entries()) {
+    if (process.env.C07_EXPORT_DIR) fs.writeFileSync(
+      require('node:path').join(process.env.C07_EXPORT_DIR,['single.csv','single.xlsx','basket.xlsx'][i]),
+      Buffer.from(await f.arrayBuffer()));
     const text=await f.text();
     assert.ok(text.includes(date(3)+' · full current history · 40.0% · n=5 · '+date(1)+' to '+date(6)));
     assert.ok(text.includes(date(3)+' · truncated current history · 66.7% · n=3 · '+date(1)+' to '+date(3)));

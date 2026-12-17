@@ -1043,10 +1043,11 @@
     function summary() {
       const x = stats(selected.data, selected.meta, rows);
       const r = x.ranks;
+      const sample = (label,s) => `<p>${label} · ${s.pct.toFixed(1)}% · n=${s.n}<br>${esc(s.from)} to ${esc(s.to)}</p>`;
       const comparison = !r ? '<p class="note">Percentiles unavailable. Check the close dates and values.</p>' :
         `<details class="hist-ranks"><summary>${esc(r.day)} · Truncated current history ${r.cut.pct.toFixed(1)}% vs full ${r.full.pct.toFixed(1)}%</summary>
-          <p>Full current history · ${esc(rankSample(r.full))}</p>
-          <p>Truncated current history · ${esc(rankSample(r.cut))}</p>
+          ${sample('Full current history',r.full)}
+          ${sample('Truncated current history',r.cut)}
           <p>Share of closes at or below the ${esc(r.day)} close. Both samples start at the first available close.
           Revisions after ${esc(selected.to)} may be included. No archived vintage.</p></details>`;
       const change = x.move == null ? '—' : (x.move > 0 ? '+' : '') + x.move.toFixed(2) + x.unit;
