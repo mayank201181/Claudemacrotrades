@@ -428,6 +428,47 @@ def neighbours():
     print("All 23 discovery neighbourhoods reconcile with their 2,932 constituent rows.")
 
 
+def horizon_overlap():
+    counts = keyed("horizon_counts", "id")
+    dated = keyed("horizon_paths", "id", "decision")
+    cells = keyed("neighbour_cells", "cell")
+    original = keyed("shortlist", "id")
+    endpoints = ("21", "63", "126")
+    assert counts.keys() == original.keys() and len(dated) == 488
+    missing = set()
+    totals = Counter()
+    for q, row in counts.items():
+        h = row["selected"]
+        assert h == original[q]["horizon"] and row["cell_"+h] == original[q]["cell"]
+        cases = [v for (i, _), v in dated.items() if q == i]
+        assert len(cases) == int(row["any_n"])
+        assert h == max(endpoints, key=lambda t: float(row["lift_pp_"+t]))
+        for t in endpoints:
+            cell = cells[row["cell_"+t]]
+            assert cell["id"] == q and cell["horizon"] == t
+            for k in ("n", "hits", "matched", "lift_pp"):
+                assert cell[k] == row[k+"_"+t]
+            events = [r for r in cases if r["end_"+t]]
+            assert len(events) == int(cell["n"])
+            assert sum(int(r["hit_"+t]) for r in events) == int(cell["hits"])
+            for r in events:
+                assert r["sign_"+t] in ("-1", "1")
+                assert r["hit_"+t] == str(int(r["sign_"+t] == original[q]["target_sign"]))
+                assert r["decision"] < r["end_"+t] <= CUT.isoformat()
+        common = [r for r in cases if all(r["end_"+t] for t in endpoints)]
+        missing.update((q, r["decision"]) for r in cases if r not in common)
+        assert len(common) == int(row["complete_n"])
+        chosen = [r for r in common if r["hit_"+h] == "1"]
+        assert len(chosen) == int(row["selected_hits_complete"])
+        wins = Counter(sum(int(r["hit_"+t]) for t in endpoints) for r in chosen)
+        assert [wins[j] for j in (1, 2, 3)] == [int(row[col]) for col in
+                                             ("hit_selected_only", "hit_selected_and_one", "hit_all")]
+        totals.update(wins)
+    assert totals == {1: 61, 2: 103, 3: 216}
+    assert missing == {("Q07", "1971-06-30"), ("Q16", "2026-09-30"), ("Q20", "2026-07-31")}
+    print("The 60 original horizon cells share 485 fully observed question-date pairs.")
+
+
 def reuse():
     groups = keyed("neighbour_support", "id")
     distributions = keyed("distributions", "batch", "mode")
@@ -1129,6 +1170,7 @@ def main():
     known_dates()
     run_history()
     neighbours()
+    horizon_overlap()
     reuse()
     publication_dates()
     paths()

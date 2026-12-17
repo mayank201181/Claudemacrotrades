@@ -210,6 +210,84 @@ def regimes(rows, splits):
     return "\n".join(out)+"\n"
 
 
+def horizon_chart(order, counts):
+    """Show the original horizon denominators and the common-date breakdown side by side."""
+    out = ['<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1038" '
+           'viewBox="0 0 1200 1038" role="img" aria-labelledby="title desc">',
+           '<title id="title">US hits at the three original horizons, in map order</title>',
+           '<desc id="desc">A blue box marks the selected horizon. The right side divides those hits '
+           'with complete data by whether they held at all three closes, two closes or just one. '
+           'Q09 has 17 selected hits, five at all three closes and eight only at 21 sessions.</desc>',
+           '<rect width="1200" height="1038" fill="white"/>',
+           '<g font-family="Arial, Liberation Sans, sans-serif">']
+
+    def text(x0, y, s, size=17, color=INK, weight=400, anchor="start"):
+        out.append(f'<text x="{x0}" y="{y}" font-size="{size}" font-weight="{weight}" '
+                   f'fill="{color}" text-anchor="{anchor}">{escape(str(s))}</text>')
+
+    def box(x0, y, w, h, color, radius=0):
+        out.append(f'<rect x="{x0}" y="{y}" width="{w}" height="{h}" rx="{radius}" fill="{color}"/>')
+
+    assert [int(r["rank"]) for r in order] == list(range(1, 21))
+    assert set(counts) == set(LABEL) == {r["id"] for r in order}
+    parts = ["hit_all", "hit_selected_and_one", "hit_selected_only"]
+    colors = [POS, "#a0b6c5", NEG]
+    total = sum(int(c["selected_hits_complete"]) for c in counts.values())
+    all_three = sum(int(c["hit_all"]) for c in counts.values())
+    text(25, 33, "C09    /    HORIZON SENSITIVITY", 15, POS, 700)
+    text(1175, 33, "16 DEC 2026     •     US DISCOVERY", 15, MUTED, 700, "end")
+    text(25, 78, f"{all_three} of {total} selected hits held at all three closes", 35, INK, 700)
+    text(25, 111, "Each episode has one entry close. The selected horizon had the highest lift in all 20 questions.",
+         20, MUTED)
+    box(25, 133, 18, 18, US, 3)
+    text(52, 148, "Selected horizon", 17, US, 700)
+    for u, label, color in zip((437, 673, 937), ("All three hits", "Selected plus one", "Selected only"), colors):
+        box(u, 134, 17, 17, color, 2)
+        text(u+25, 148, label, 17, INK)
+    box(20, 169, 1160, 1, RULE)
+    text(25, 194, "FRESH US CONDITIONS", 14, MUTED, 700)
+    text(565, 194, "HITS / TOTAL BY SESSION", 14, MUTED, 700, "middle")
+    text(957, 194, "SELECTED HITS WITH THREE OBSERVED CLOSES", 14, MUTED, 700, "middle")
+    for loc, name in [(25, "ID"), (80, "Input"), (323, "Move")]:
+        text(loc, 224, name, 16, INK, 700)
+    for u, s in [(469, "21"), (565, "63"), (661, "126"), (764, "All"), (825, "Two"), (886, "One")]:
+        text(u, 224, s, 16, INK, 700, "middle")
+    text(1049, 224, "Share of these hits", 16, INK, 700, "middle")
+    for i, row in enumerate(order):
+        q = row["id"]
+        c = counts[q]
+        y = 252+i*34
+        if i % 2 or q == "Q09":
+            box(19, y-17, 1162, 34, "#fff2cd" if q == "Q09" else "#f3f7f9")
+        text(25, y+6, q, 17, INK, 700)
+        text(80, y+6, LABEL[q], 17)
+        text(323, y+6, row["market"]+(" ↑" if row["direction"] == "up" else " ↓"), 17)
+        assert c["selected"] == row["horizon_sessions"] and c["market"] == row["market"]
+        for u, h in ((469, "21"), (565, "63"), (661, "126")):
+            selected = c["selected"] == h
+            if selected:
+                box(u-36, y-13, 72, 26, US, 4)
+            text(u, y+6, c["hits_"+h]+"/"+c["n_"+h], 17,
+                 "white" if selected else INK, 700 if selected else 400, "middle")
+        mass = int(c["selected_hits_complete"])
+        left, cumulative = 929, 0
+        for col, kind, color in zip((764, 825, 886), parts, colors):
+            n = int(c[kind])
+            text(col, y+6, n, 17, color if kind != parts[1] else MUTED, 700, "middle")
+            cumulative += n
+            right = 929+round(240*cumulative/mass)
+            box(left, y-8, right-left, 16, color)
+            left = right
+        assert cumulative == mass
+    box(715, 205, 1, 710, RULE)
+    box(20, 915, 1160, 1, RULE)
+    text(25, 946, "The left counts include every usable episode. The right counts require a measured move at all three horizons.", 18)
+    text(25, 976, "A gap in DXY removes one Q07 hit from the right. One Q16 and one Q20 episode lack longer closes at the cut.", 17, MUTED)
+    text(25, 1005, "All 485 complete observations are question–date pairs. Several conditions can describe the same move.", 17, MUTED)
+    out.append("</g></svg>")
+    return "\n".join(out)+"\n"
+
+
 if __name__ == "__main__":
     with (ROOT / "odds_map.csv").open() as source:
         order = list(csv.DictReader(source))
@@ -217,3 +295,6 @@ if __name__ == "__main__":
         parts = {(r["id"], r["sample"]): r for r in csv.DictReader(source)}
     (ROOT / "odds_chart.svg").write_text(render(order))
     (ROOT / "regime_chart.svg").write_text(regimes(order, parts))
+    with (ROOT / "horizon_counts.csv").open() as source:
+        counts = {r["id"]: r for r in csv.DictReader(source)}
+    (ROOT / "horizon_chart.svg").write_text(horizon_chart(order, counts))

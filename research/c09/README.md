@@ -27,6 +27,7 @@
 | [selection_support.csv](selection_support.csv), [selection_limits.csv](selection_limits.csv) | Attainable score ranges with the observed matching margins fixed, across B and for the three B anchors and 20 forward questions |
 | [anchor_neighbours.csv](anchor_neighbours.csv), [surface.csv](surface.csv) | Original event neighbourhood cuts and grouped substitute distributions |
 | [neighbour_support.csv](neighbour_support.csv), [neighbour_cells.csv](neighbour_cells.csv) | Breadth and shared dates of the three B event neighbourhoods and 20 locked US forward questions. Each summary excludes its selected cell. The constituent file also marks the selected cell |
+| [horizon_counts.csv](horizon_counts.csv), [horizon_paths.csv](horizon_paths.csv) | [Observed directions at each horizon](horizon_chart.svg). The 60 original cells keep their own bases and dates. Reversals count only the 485 question–date pairs with three endpoints. Dates without an observed close stay blank |
 | [sample_reuse.csv](sample_reuse.csv) | Repeated clocks, episode dates and exact comparison records for the whole grid, each batch and all 23 neighbourhoods |
 | [shortlist.csv](shortlist.csv), [holdout.csv](holdout.csv) | The exact discovery lock, then each question's separate comparison. Map rank only changes the display order by grade |
 | [holdout_surface.csv](holdout_surface.csv) | Aggregate comparisons for every other cell by family, mode and projection. No unshortlisted individual validation result is released |
@@ -79,6 +80,7 @@ python research/c09/failure_paths.py
 python -I research/c09/turn_attribution.py
 python -I research/c09/release_evidence.py
 python research/c09/evidence.py
+python research/c09/horizon_paths.py
 python research/c09/month_end.py
 python -I research/c09/odds_chart.py
 python research/c09/equity_paths.py

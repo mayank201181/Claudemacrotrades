@@ -1,0 +1,308 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1038" viewBox="0 0 1200 1038" role="img" aria-labelledby="title desc">
+<title id="title">US hits at the three original horizons, in map order</title>
+<desc id="desc">A blue box marks the selected horizon. The right side divides those hits with complete data by whether they held at all three closes, two closes or just one. Q09 has 17 selected hits, five at all three closes and eight only at 21 sessions.</desc>
+<rect width="1200" height="1038" fill="white"/>
+<g font-family="Arial, Liberation Sans, sans-serif">
+<text x="25" y="33" font-size="15" font-weight="700" fill="#006c68" text-anchor="start">C09    /    HORIZON SENSITIVITY</text>
+<text x="1175" y="33" font-size="15" font-weight="700" fill="#4c6675" text-anchor="end">16 DEC 2026     •     US DISCOVERY</text>
+<text x="25" y="78" font-size="35" font-weight="700" fill="#132f42" text-anchor="start">216 of 380 selected hits held at all three closes</text>
+<text x="25" y="111" font-size="20" font-weight="400" fill="#4c6675" text-anchor="start">Each episode has one entry close. The selected horizon had the highest lift in all 20 questions.</text>
+<rect x="25" y="133" width="18" height="18" rx="3" fill="#324b76"/>
+<text x="52" y="148" font-size="17" font-weight="700" fill="#324b76" text-anchor="start">Selected horizon</text>
+<rect x="437" y="134" width="17" height="17" rx="2" fill="#006c68"/>
+<text x="462" y="148" font-size="17" font-weight="400" fill="#132f42" text-anchor="start">All three hits</text>
+<rect x="673" y="134" width="17" height="17" rx="2" fill="#a0b6c5"/>
+<text x="698" y="148" font-size="17" font-weight="400" fill="#132f42" text-anchor="start">Selected plus one</text>
+<rect x="937" y="134" width="17" height="17" rx="2" fill="#a3451a"/>
+<text x="962" y="148" font-size="17" font-weight="400" fill="#132f42" text-anchor="start">Selected only</text>
+<rect x="20" y="169" width="1160" height="1" rx="0" fill="#d9e3e6"/>
+<text x="25" y="194" font-size="14" font-weight="700" fill="#4c6675" text-anchor="start">FRESH US CONDITIONS</text>
+<text x="565" y="194" font-size="14" font-weight="700" fill="#4c6675" text-anchor="middle">HITS / TOTAL BY SESSION</text>
+<text x="957" y="194" font-size="14" font-weight="700" fill="#4c6675" text-anchor="middle">SELECTED HITS WITH THREE OBSERVED CLOSES</text>
+<text x="25" y="224" font-size="16" font-weight="700" fill="#132f42" text-anchor="start">ID</text>
+<text x="80" y="224" font-size="16" font-weight="700" fill="#132f42" text-anchor="start">Input</text>
+<text x="323" y="224" font-size="16" font-weight="700" fill="#132f42" text-anchor="start">Move</text>
+<text x="469" y="224" font-size="16" font-weight="700" fill="#132f42" text-anchor="middle">21</text>
+<text x="565" y="224" font-size="16" font-weight="700" fill="#132f42" text-anchor="middle">63</text>
+<text x="661" y="224" font-size="16" font-weight="700" fill="#132f42" text-anchor="middle">126</text>
+<text x="764" y="224" font-size="16" font-weight="700" fill="#132f42" text-anchor="middle">All</text>
+<text x="825" y="224" font-size="16" font-weight="700" fill="#132f42" text-anchor="middle">Two</text>
+<text x="886" y="224" font-size="16" font-weight="700" fill="#132f42" text-anchor="middle">One</text>
+<text x="1049" y="224" font-size="16" font-weight="700" fill="#132f42" text-anchor="middle">Share of these hits</text>
+<text x="25" y="258" font-size="17" font-weight="700" fill="#132f42" text-anchor="start">Q02</text>
+<text x="80" y="258" font-size="17" font-weight="400" fill="#132f42" text-anchor="start">Initial claims growth</text>
+<text x="323" y="258" font-size="17" font-weight="400" fill="#132f42" text-anchor="start">DXY ↑</text>
+<rect x="433" y="239" width="72" height="26" rx="4" fill="#324b76"/>
+<text x="469" y="258" font-size="17" font-weight="700" fill="white" text-anchor="middle">24/30</text>
+<text x="565" y="258" font-size="17" font-weight="400" fill="#132f42" text-anchor="middle">23/30</text>
+<text x="661" y="258" font-size="17" font-weight="400" fill="#132f42" text-anchor="middle">14/30</text>
+<text x="764" y="258" font-size="17" font-weight="700" fill="#006c68" text-anchor="middle">11</text>
+<rect x="929" y="244" width="110" height="16" rx="0" fill="#006c68"/>
+<text x="825" y="258" font-size="17" font-weight="700" fill="#4c6675" text-anchor="middle">9</text>
+<rect x="1039" y="244" width="90" height="16" rx="0" fill="#a0b6c5"/>
+<text x="886" y="258" font-size="17" font-weight="700" fill="#a3451a" text-anchor="middle">4</text>
+<rect x="1129" y="244" width="40" height="16" rx="0" fill="#a3451a"/>
+<rect x="19" y="269" width="1162" height="34" rx="0" fill="#f3f7f9"/>
+<text x="25" y="292" font-size="17" font-weight="700" fill="#132f42" text-anchor="start">Q03</text>
+<text x="80" y="292" font-size="17" font-weight="400" fill="#132f42" text-anchor="start">Factory hours change</text>
+<text x="323" y="292" font-size="17" font-weight="400" fill="#132f42" text-anchor="start">NDX ↓</text>
+<text x="469" y="292" font-size="17" font-weight="400" fill="#132f42" text-anchor="middle">11/23</text>
+<rect x="529" y="273" width="72" height="26" rx="4" fill="#324b76"/>
+<text x="565" y="292" font-size="17" font-weight="700" fill="white" text-anchor="middle">15/23</text>
+<text x="661" y="292" font-size="17" font-weight="400" fill="#132f42" text-anchor="middle">9/23</text>
+<text x="764" y="292" font-size="17" font-weight="700" fill="#006c68" text-anchor="middle">7</text>
+<rect x="929" y="278" width="112" height="16" rx="0" fill="#006c68"/>
+<text x="825" y="292" font-size="17" font-weight="700" fill="#4c6675" text-anchor="middle">5</text>
+<rect x="1041" y="278" width="80" height="16" rx="0" fill="#a0b6c5"/>
+<text x="886" y="292" font-size="17" font-weight="700" fill="#a3451a" text-anchor="middle">3</text>
+<rect x="1121" y="278" width="48" height="16" rx="0" fill="#a3451a"/>
+<text x="25" y="326" font-size="17" font-weight="700" fill="#132f42" text-anchor="start">Q07</text>
+<text x="80" y="326" font-size="17" font-weight="400" fill="#132f42" text-anchor="start">ISM employment and orders</text>
+<text x="323" y="326" font-size="17" font-weight="400" fill="#132f42" text-anchor="start">DXY ↓</text>
+<rect x="433" y="307" width="72" height="26" rx="4" fill="#324b76"/>
+<text x="469" y="326" font-size="17" font-weight="700" fill="white" text-anchor="middle">20/24</text>
+<text x="565" y="326" font-size="17" font-weight="400" fill="#132f42" text-anchor="middle">15/23</text>
+<text x="661" y="326" font-size="17" font-weight="400" fill="#132f42" text-anchor="middle">12/23</text>
+<text x="764" y="326" font-size="17" font-weight="700" fill="#006c68" text-anchor="middle">10</text>
+<rect x="929" y="312" width="126" height="16" rx="0" fill="#006c68"/>
+<text x="825" y="326" font-size="17" font-weight="700" fill="#4c6675" text-anchor="middle">5</text>
+<rect x="1055" y="312" width="63" height="16" rx="0" fill="#a0b6c5"/>
+<text x="886" y="326" font-size="17" font-weight="700" fill="#a3451a" text-anchor="middle">4</text>
+<rect x="1118" y="312" width="51" height="16" rx="0" fill="#a3451a"/>
+<rect x="19" y="337" width="1162" height="34" rx="0" fill="#f3f7f9"/>
+<text x="25" y="360" font-size="17" font-weight="700" fill="#132f42" text-anchor="start">Q08</text>
+<text x="80" y="360" font-size="17" font-weight="400" fill="#132f42" text-anchor="start">Business confidence</text>
+<text x="323" y="360" font-size="17" font-weight="400" fill="#132f42" text-anchor="start">NDX ↑</text>
+<rect x="433" y="341" width="72" height="26" rx="4" fill="#324b76"/>
+<text x="469" y="360" font-size="17" font-weight="700" fill="white" text-anchor="middle">23/25</text>
+<text x="565" y="360" font-size="17" font-weight="400" fill="#132f42" text-anchor="middle">20/25</text>
+<text x="661" y="360" font-size="17" font-weight="400" fill="#132f42" text-anchor="middle">21/25</text>
+<text x="764" y="360" font-size="17" font-weight="700" fill="#006c68" text-anchor="middle">17</text>
+<rect x="929" y="346" width="177" height="16" rx="0" fill="#006c68"/>
+<text x="825" y="360" font-size="17" font-weight="700" fill="#4c6675" text-anchor="middle">5</text>
+<rect x="1106" y="346" width="53" height="16" rx="0" fill="#a0b6c5"/>
+<text x="886" y="360" font-size="17" font-weight="700" fill="#a3451a" text-anchor="middle">1</text>
+<rect x="1159" y="346" width="10" height="16" rx="0" fill="#a3451a"/>
+<rect x="19" y="371" width="1162" height="34" rx="0" fill="#fff2cd"/>
+<text x="25" y="394" font-size="17" font-weight="700" fill="#132f42" text-anchor="start">Q09</text>
+<text x="80" y="394" font-size="17" font-weight="400" fill="#132f42" text-anchor="start">Permits growth</text>
+<text x="323" y="394" font-size="17" font-weight="400" fill="#132f42" text-anchor="start">SPX ↓</text>
+<rect x="433" y="375" width="72" height="26" rx="4" fill="#324b76"/>
+<text x="469" y="394" font-size="17" font-weight="700" fill="white" text-anchor="middle">17/22</text>
+<text x="565" y="394" font-size="17" font-weight="400" fill="#132f42" text-anchor="middle">10/22</text>
+<text x="661" y="394" font-size="17" font-weight="400" fill="#132f42" text-anchor="middle">7/22</text>
+<text x="764" y="394" font-size="17" font-weight="700" fill="#006c68" text-anchor="middle">5</text>
+<rect x="929" y="380" width="71" height="16" rx="0" fill="#006c68"/>
+<text x="825" y="394" font-size="17" font-weight="700" fill="#4c6675" text-anchor="middle">4</text>
+<rect x="1000" y="380" width="56" height="16" rx="0" fill="#a0b6c5"/>
+<text x="886" y="394" font-size="17" font-weight="700" fill="#a3451a" text-anchor="middle">8</text>
+<rect x="1056" y="380" width="113" height="16" rx="0" fill="#a3451a"/>
+<rect x="19" y="405" width="1162" height="34" rx="0" fill="#f3f7f9"/>
+<text x="25" y="428" font-size="17" font-weight="700" fill="#132f42" text-anchor="start">Q10</text>
+<text x="80" y="428" font-size="17" font-weight="400" fill="#132f42" text-anchor="start">Change in IP growth</text>
+<text x="323" y="428" font-size="17" font-weight="400" fill="#132f42" text-anchor="start">DXY ↑</text>
+<rect x="433" y="409" width="72" height="26" rx="4" fill="#324b76"/>
+<text x="469" y="428" font-size="17" font-weight="700" fill="white" text-anchor="middle">19/23</text>
+<text x="565" y="428" font-size="17" font-weight="400" fill="#132f42" text-anchor="middle">20/23</text>
+<text x="661" y="428" font-size="17" font-weight="400" fill="#132f42" text-anchor="middle">16/23</text>
+<text x="764" y="428" font-size="17" font-weight="700" fill="#006c68" text-anchor="middle">12</text>
+<rect x="929" y="414" width="152" height="16" rx="0" fill="#006c68"/>
+<text x="825" y="428" font-size="17" font-weight="700" fill="#4c6675" text-anchor="middle">6</text>
+<rect x="1081" y="414" width="75" height="16" rx="0" fill="#a0b6c5"/>
+<text x="886" y="428" font-size="17" font-weight="700" fill="#a3451a" text-anchor="middle">1</text>
+<rect x="1156" y="414" width="13" height="16" rx="0" fill="#a3451a"/>
+<text x="25" y="462" font-size="17" font-weight="700" fill="#132f42" text-anchor="start">Q11</text>
+<text x="80" y="462" font-size="17" font-weight="400" fill="#132f42" text-anchor="start">Philly Fed and ISM orders</text>
+<text x="323" y="462" font-size="17" font-weight="400" fill="#132f42" text-anchor="start">SPX ↓</text>
+<rect x="433" y="443" width="72" height="26" rx="4" fill="#324b76"/>
+<text x="469" y="462" font-size="17" font-weight="700" fill="white" text-anchor="middle">13/13</text>
+<text x="565" y="462" font-size="17" font-weight="400" fill="#132f42" text-anchor="middle">6/13</text>
+<text x="661" y="462" font-size="17" font-weight="400" fill="#132f42" text-anchor="middle">8/13</text>
+<text x="764" y="462" font-size="17" font-weight="700" fill="#006c68" text-anchor="middle">6</text>
+<rect x="929" y="448" width="111" height="16" rx="0" fill="#006c68"/>
+<text x="825" y="462" font-size="17" font-weight="700" fill="#4c6675" text-anchor="middle">2</text>
+<rect x="1040" y="448" width="37" height="16" rx="0" fill="#a0b6c5"/>
+<text x="886" y="462" font-size="17" font-weight="700" fill="#a3451a" text-anchor="middle">5</text>
+<rect x="1077" y="448" width="92" height="16" rx="0" fill="#a3451a"/>
+<rect x="19" y="473" width="1162" height="34" rx="0" fill="#f3f7f9"/>
+<text x="25" y="496" font-size="17" font-weight="700" fill="#132f42" text-anchor="start">Q12</text>
+<text x="80" y="496" font-size="17" font-weight="400" fill="#132f42" text-anchor="start">IP growth</text>
+<text x="323" y="496" font-size="17" font-weight="400" fill="#132f42" text-anchor="start">NDX ↓</text>
+<text x="469" y="496" font-size="17" font-weight="400" fill="#132f42" text-anchor="middle">6/22</text>
+<text x="565" y="496" font-size="17" font-weight="400" fill="#132f42" text-anchor="middle">9/22</text>
+<rect x="625" y="477" width="72" height="26" rx="4" fill="#324b76"/>
+<text x="661" y="496" font-size="17" font-weight="700" fill="white" text-anchor="middle">14/22</text>
+<text x="764" y="496" font-size="17" font-weight="700" fill="#006c68" text-anchor="middle">4</text>
+<rect x="929" y="482" width="69" height="16" rx="0" fill="#006c68"/>
+<text x="825" y="496" font-size="17" font-weight="700" fill="#4c6675" text-anchor="middle">6</text>
+<rect x="998" y="482" width="102" height="16" rx="0" fill="#a0b6c5"/>
+<text x="886" y="496" font-size="17" font-weight="700" fill="#a3451a" text-anchor="middle">4</text>
+<rect x="1100" y="482" width="69" height="16" rx="0" fill="#a3451a"/>
+<text x="25" y="530" font-size="17" font-weight="700" fill="#132f42" text-anchor="start">Q13</text>
+<text x="80" y="530" font-size="17" font-weight="400" fill="#132f42" text-anchor="start">Philly Fed orders change</text>
+<text x="323" y="530" font-size="17" font-weight="400" fill="#132f42" text-anchor="start">SPX ↑</text>
+<rect x="433" y="511" width="72" height="26" rx="4" fill="#324b76"/>
+<text x="469" y="530" font-size="17" font-weight="700" fill="white" text-anchor="middle">22/23</text>
+<text x="565" y="530" font-size="17" font-weight="400" fill="#132f42" text-anchor="middle">20/23</text>
+<text x="661" y="530" font-size="17" font-weight="400" fill="#132f42" text-anchor="middle">20/23</text>
+<text x="764" y="530" font-size="17" font-weight="700" fill="#006c68" text-anchor="middle">17</text>
+<rect x="929" y="516" width="185" height="16" rx="0" fill="#006c68"/>
+<text x="825" y="530" font-size="17" font-weight="700" fill="#4c6675" text-anchor="middle">4</text>
+<rect x="1114" y="516" width="44" height="16" rx="0" fill="#a0b6c5"/>
+<text x="886" y="530" font-size="17" font-weight="700" fill="#a3451a" text-anchor="middle">1</text>
+<rect x="1158" y="516" width="11" height="16" rx="0" fill="#a3451a"/>
+<rect x="19" y="541" width="1162" height="34" rx="0" fill="#f3f7f9"/>
+<text x="25" y="564" font-size="17" font-weight="700" fill="#132f42" text-anchor="start">Q14</text>
+<text x="80" y="564" font-size="17" font-weight="400" fill="#132f42" text-anchor="start">Continuing claims growth</text>
+<text x="323" y="564" font-size="17" font-weight="400" fill="#132f42" text-anchor="start">SPX ↑</text>
+<text x="469" y="564" font-size="17" font-weight="400" fill="#132f42" text-anchor="middle">21/30</text>
+<rect x="529" y="545" width="72" height="26" rx="4" fill="#324b76"/>
+<text x="565" y="564" font-size="17" font-weight="700" fill="white" text-anchor="middle">27/30</text>
+<text x="661" y="564" font-size="17" font-weight="400" fill="#132f42" text-anchor="middle">25/30</text>
+<text x="764" y="564" font-size="17" font-weight="700" fill="#006c68" text-anchor="middle">18</text>
+<rect x="929" y="550" width="160" height="16" rx="0" fill="#006c68"/>
+<text x="825" y="564" font-size="17" font-weight="700" fill="#4c6675" text-anchor="middle">7</text>
+<rect x="1089" y="550" width="62" height="16" rx="0" fill="#a0b6c5"/>
+<text x="886" y="564" font-size="17" font-weight="700" fill="#a3451a" text-anchor="middle">2</text>
+<rect x="1151" y="550" width="18" height="16" rx="0" fill="#a3451a"/>
+<text x="25" y="598" font-size="17" font-weight="700" fill="#132f42" text-anchor="start">Q15</text>
+<text x="80" y="598" font-size="17" font-weight="400" fill="#132f42" text-anchor="start">Sahm measure</text>
+<text x="323" y="598" font-size="17" font-weight="400" fill="#132f42" text-anchor="start">NDX ↓</text>
+<text x="469" y="598" font-size="17" font-weight="400" fill="#132f42" text-anchor="middle">12/25</text>
+<text x="565" y="598" font-size="17" font-weight="400" fill="#132f42" text-anchor="middle">8/25</text>
+<rect x="625" y="579" width="72" height="26" rx="4" fill="#324b76"/>
+<text x="661" y="598" font-size="17" font-weight="700" fill="white" text-anchor="middle">13/25</text>
+<text x="764" y="598" font-size="17" font-weight="700" fill="#006c68" text-anchor="middle">7</text>
+<rect x="929" y="584" width="129" height="16" rx="0" fill="#006c68"/>
+<text x="825" y="598" font-size="17" font-weight="700" fill="#4c6675" text-anchor="middle">3</text>
+<rect x="1058" y="584" width="56" height="16" rx="0" fill="#a0b6c5"/>
+<text x="886" y="598" font-size="17" font-weight="700" fill="#a3451a" text-anchor="middle">3</text>
+<rect x="1114" y="584" width="55" height="16" rx="0" fill="#a3451a"/>
+<rect x="19" y="609" width="1162" height="34" rx="0" fill="#f3f7f9"/>
+<text x="25" y="632" font-size="17" font-weight="700" fill="#132f42" text-anchor="start">Q16</text>
+<text x="80" y="632" font-size="17" font-weight="400" fill="#132f42" text-anchor="start">ISM prices and oil products</text>
+<text x="323" y="632" font-size="17" font-weight="400" fill="#132f42" text-anchor="start">NDX ↓</text>
+<text x="469" y="632" font-size="17" font-weight="400" fill="#132f42" text-anchor="middle">9/23</text>
+<text x="565" y="632" font-size="17" font-weight="400" fill="#132f42" text-anchor="middle">10/22</text>
+<rect x="625" y="613" width="72" height="26" rx="4" fill="#324b76"/>
+<text x="661" y="632" font-size="17" font-weight="700" fill="white" text-anchor="middle">11/22</text>
+<text x="764" y="632" font-size="17" font-weight="700" fill="#006c68" text-anchor="middle">4</text>
+<rect x="929" y="618" width="87" height="16" rx="0" fill="#006c68"/>
+<text x="825" y="632" font-size="17" font-weight="700" fill="#4c6675" text-anchor="middle">3</text>
+<rect x="1016" y="618" width="66" height="16" rx="0" fill="#a0b6c5"/>
+<text x="886" y="632" font-size="17" font-weight="700" fill="#a3451a" text-anchor="middle">4</text>
+<rect x="1082" y="618" width="87" height="16" rx="0" fill="#a3451a"/>
+<text x="25" y="666" font-size="17" font-weight="700" fill="#132f42" text-anchor="start">Q17</text>
+<text x="80" y="666" font-size="17" font-weight="400" fill="#132f42" text-anchor="start">SPX and DXY joint hits</text>
+<text x="323" y="666" font-size="17" font-weight="400" fill="#132f42" text-anchor="start">SPX ↓</text>
+<text x="469" y="666" font-size="17" font-weight="400" fill="#132f42" text-anchor="middle">10/21</text>
+<text x="565" y="666" font-size="17" font-weight="400" fill="#132f42" text-anchor="middle">11/21</text>
+<rect x="625" y="647" width="72" height="26" rx="4" fill="#324b76"/>
+<text x="661" y="666" font-size="17" font-weight="700" fill="white" text-anchor="middle">14/21</text>
+<text x="764" y="666" font-size="17" font-weight="700" fill="#006c68" text-anchor="middle">7</text>
+<rect x="929" y="652" width="120" height="16" rx="0" fill="#006c68"/>
+<text x="825" y="666" font-size="17" font-weight="700" fill="#4c6675" text-anchor="middle">3</text>
+<rect x="1049" y="652" width="51" height="16" rx="0" fill="#a0b6c5"/>
+<text x="886" y="666" font-size="17" font-weight="700" fill="#a3451a" text-anchor="middle">4</text>
+<rect x="1100" y="652" width="69" height="16" rx="0" fill="#a3451a"/>
+<rect x="19" y="677" width="1162" height="34" rx="0" fill="#f3f7f9"/>
+<text x="25" y="700" font-size="17" font-weight="700" fill="#132f42" text-anchor="start">Q18</text>
+<text x="80" y="700" font-size="17" font-weight="400" fill="#132f42" text-anchor="start">3m10y curve</text>
+<text x="323" y="700" font-size="17" font-weight="400" fill="#132f42" text-anchor="start">SPX ↑</text>
+<rect x="433" y="681" width="72" height="26" rx="4" fill="#324b76"/>
+<text x="469" y="700" font-size="17" font-weight="700" fill="white" text-anchor="middle">23/28</text>
+<text x="565" y="700" font-size="17" font-weight="400" fill="#132f42" text-anchor="middle">21/28</text>
+<text x="661" y="700" font-size="17" font-weight="400" fill="#132f42" text-anchor="middle">24/28</text>
+<text x="764" y="700" font-size="17" font-weight="700" fill="#006c68" text-anchor="middle">18</text>
+<rect x="929" y="686" width="188" height="16" rx="0" fill="#006c68"/>
+<text x="825" y="700" font-size="17" font-weight="700" fill="#4c6675" text-anchor="middle">4</text>
+<rect x="1117" y="686" width="42" height="16" rx="0" fill="#a0b6c5"/>
+<text x="886" y="700" font-size="17" font-weight="700" fill="#a3451a" text-anchor="middle">1</text>
+<rect x="1159" y="686" width="10" height="16" rx="0" fill="#a3451a"/>
+<text x="25" y="734" font-size="17" font-weight="700" fill="#132f42" text-anchor="start">Q19</text>
+<text x="80" y="734" font-size="17" font-weight="400" fill="#132f42" text-anchor="start">SPX and NDX hit product</text>
+<text x="323" y="734" font-size="17" font-weight="400" fill="#132f42" text-anchor="start">RUT ↑</text>
+<text x="469" y="734" font-size="17" font-weight="400" fill="#132f42" text-anchor="middle">19/27</text>
+<rect x="529" y="715" width="72" height="26" rx="4" fill="#324b76"/>
+<text x="565" y="734" font-size="17" font-weight="700" fill="white" text-anchor="middle">25/27</text>
+<text x="661" y="734" font-size="17" font-weight="400" fill="#132f42" text-anchor="middle">20/27</text>
+<text x="764" y="734" font-size="17" font-weight="700" fill="#006c68" text-anchor="middle">14</text>
+<rect x="929" y="720" width="134" height="16" rx="0" fill="#006c68"/>
+<text x="825" y="734" font-size="17" font-weight="700" fill="#4c6675" text-anchor="middle">10</text>
+<rect x="1063" y="720" width="96" height="16" rx="0" fill="#a0b6c5"/>
+<text x="886" y="734" font-size="17" font-weight="700" fill="#a3451a" text-anchor="middle">1</text>
+<rect x="1159" y="720" width="10" height="16" rx="0" fill="#a3451a"/>
+<rect x="19" y="745" width="1162" height="34" rx="0" fill="#f3f7f9"/>
+<text x="25" y="768" font-size="17" font-weight="700" fill="#132f42" text-anchor="start">Q20</text>
+<text x="80" y="768" font-size="17" font-weight="400" fill="#132f42" text-anchor="start">ISM employment</text>
+<text x="323" y="768" font-size="17" font-weight="400" fill="#132f42" text-anchor="start">RUT ↓</text>
+<text x="469" y="768" font-size="17" font-weight="400" fill="#132f42" text-anchor="middle">9/18</text>
+<text x="565" y="768" font-size="17" font-weight="400" fill="#132f42" text-anchor="middle">10/18</text>
+<rect x="625" y="749" width="72" height="26" rx="4" fill="#324b76"/>
+<text x="661" y="768" font-size="17" font-weight="700" fill="white" text-anchor="middle">11/17</text>
+<text x="764" y="768" font-size="17" font-weight="700" fill="#006c68" text-anchor="middle">6</text>
+<rect x="929" y="754" width="131" height="16" rx="0" fill="#006c68"/>
+<text x="825" y="768" font-size="17" font-weight="700" fill="#4c6675" text-anchor="middle">3</text>
+<rect x="1060" y="754" width="65" height="16" rx="0" fill="#a0b6c5"/>
+<text x="886" y="768" font-size="17" font-weight="700" fill="#a3451a" text-anchor="middle">2</text>
+<rect x="1125" y="754" width="44" height="16" rx="0" fill="#a3451a"/>
+<text x="25" y="802" font-size="17" font-weight="700" fill="#132f42" text-anchor="start">Q01</text>
+<text x="80" y="802" font-size="17" font-weight="400" fill="#132f42" text-anchor="start">Philly Fed activity change</text>
+<text x="323" y="802" font-size="17" font-weight="400" fill="#132f42" text-anchor="start">DXY ↓</text>
+<text x="469" y="802" font-size="17" font-weight="400" fill="#132f42" text-anchor="middle">21/29</text>
+<rect x="529" y="783" width="72" height="26" rx="4" fill="#324b76"/>
+<text x="565" y="802" font-size="17" font-weight="700" fill="white" text-anchor="middle">26/29</text>
+<text x="661" y="802" font-size="17" font-weight="400" fill="#132f42" text-anchor="middle">22/29</text>
+<text x="764" y="802" font-size="17" font-weight="700" fill="#006c68" text-anchor="middle">18</text>
+<rect x="929" y="788" width="166" height="16" rx="0" fill="#006c68"/>
+<text x="825" y="802" font-size="17" font-weight="700" fill="#4c6675" text-anchor="middle">7</text>
+<rect x="1095" y="788" width="65" height="16" rx="0" fill="#a0b6c5"/>
+<text x="886" y="802" font-size="17" font-weight="700" fill="#a3451a" text-anchor="middle">1</text>
+<rect x="1160" y="788" width="9" height="16" rx="0" fill="#a3451a"/>
+<rect x="19" y="813" width="1162" height="34" rx="0" fill="#f3f7f9"/>
+<text x="25" y="836" font-size="17" font-weight="700" fill="#132f42" text-anchor="start">Q04</text>
+<text x="80" y="836" font-size="17" font-weight="400" fill="#132f42" text-anchor="start">Baa spread</text>
+<text x="323" y="836" font-size="17" font-weight="400" fill="#132f42" text-anchor="start">RUT ↓</text>
+<rect x="433" y="817" width="72" height="26" rx="4" fill="#324b76"/>
+<text x="469" y="836" font-size="17" font-weight="700" fill="white" text-anchor="middle">21/30</text>
+<text x="565" y="836" font-size="17" font-weight="400" fill="#132f42" text-anchor="middle">16/30</text>
+<text x="661" y="836" font-size="17" font-weight="400" fill="#132f42" text-anchor="middle">11/30</text>
+<text x="764" y="836" font-size="17" font-weight="700" fill="#006c68" text-anchor="middle">9</text>
+<rect x="929" y="822" width="103" height="16" rx="0" fill="#006c68"/>
+<text x="825" y="836" font-size="17" font-weight="700" fill="#4c6675" text-anchor="middle">6</text>
+<rect x="1032" y="822" width="68" height="16" rx="0" fill="#a0b6c5"/>
+<text x="886" y="836" font-size="17" font-weight="700" fill="#a3451a" text-anchor="middle">6</text>
+<rect x="1100" y="822" width="69" height="16" rx="0" fill="#a3451a"/>
+<text x="25" y="870" font-size="17" font-weight="700" fill="#132f42" text-anchor="start">Q05</text>
+<text x="80" y="870" font-size="17" font-weight="400" fill="#132f42" text-anchor="start">Continuing claims growth</text>
+<text x="323" y="870" font-size="17" font-weight="400" fill="#132f42" text-anchor="start">DXY ↑</text>
+<rect x="433" y="851" width="72" height="26" rx="4" fill="#324b76"/>
+<text x="469" y="870" font-size="17" font-weight="700" fill="white" text-anchor="middle">22/27</text>
+<text x="565" y="870" font-size="17" font-weight="400" fill="#132f42" text-anchor="middle">20/27</text>
+<text x="661" y="870" font-size="17" font-weight="400" fill="#132f42" text-anchor="middle">17/27</text>
+<text x="764" y="870" font-size="17" font-weight="700" fill="#006c68" text-anchor="middle">13</text>
+<rect x="929" y="856" width="142" height="16" rx="0" fill="#006c68"/>
+<text x="825" y="870" font-size="17" font-weight="700" fill="#4c6675" text-anchor="middle">6</text>
+<rect x="1071" y="856" width="65" height="16" rx="0" fill="#a0b6c5"/>
+<text x="886" y="870" font-size="17" font-weight="700" fill="#a3451a" text-anchor="middle">3</text>
+<rect x="1136" y="856" width="33" height="16" rx="0" fill="#a3451a"/>
+<rect x="19" y="881" width="1162" height="34" rx="0" fill="#f3f7f9"/>
+<text x="25" y="904" font-size="17" font-weight="700" fill="#132f42" text-anchor="start">Q06</text>
+<text x="80" y="904" font-size="17" font-weight="400" fill="#132f42" text-anchor="start">ISM prices and 2s10s</text>
+<text x="323" y="904" font-size="17" font-weight="400" fill="#132f42" text-anchor="start">DXY ↓</text>
+<text x="469" y="904" font-size="17" font-weight="400" fill="#132f42" text-anchor="middle">16/25</text>
+<text x="565" y="904" font-size="17" font-weight="400" fill="#132f42" text-anchor="middle">19/25</text>
+<rect x="625" y="885" width="72" height="26" rx="4" fill="#324b76"/>
+<text x="661" y="904" font-size="17" font-weight="700" fill="white" text-anchor="middle">21/25</text>
+<text x="764" y="904" font-size="17" font-weight="700" fill="#006c68" text-anchor="middle">13</text>
+<rect x="929" y="890" width="149" height="16" rx="0" fill="#006c68"/>
+<text x="825" y="904" font-size="17" font-weight="700" fill="#4c6675" text-anchor="middle">5</text>
+<rect x="1078" y="890" width="57" height="16" rx="0" fill="#a0b6c5"/>
+<text x="886" y="904" font-size="17" font-weight="700" fill="#a3451a" text-anchor="middle">3</text>
+<rect x="1135" y="890" width="34" height="16" rx="0" fill="#a3451a"/>
+<rect x="715" y="205" width="1" height="710" rx="0" fill="#d9e3e6"/>
+<rect x="20" y="915" width="1160" height="1" rx="0" fill="#d9e3e6"/>
+<text x="25" y="946" font-size="18" font-weight="400" fill="#132f42" text-anchor="start">The left counts include every usable episode. The right counts require a measured move at all three horizons.</text>
+<text x="25" y="976" font-size="17" font-weight="400" fill="#4c6675" text-anchor="start">A gap in DXY removes one Q07 hit from the right. One Q16 and one Q20 episode lack longer closes at the cut.</text>
+<text x="25" y="1005" font-size="17" font-weight="400" fill="#4c6675" text-anchor="start">All 485 complete observations are question–date pairs. Several conditions can describe the same move.</text>
+</g></svg>

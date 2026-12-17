@@ -318,6 +318,14 @@ Of the 17 declines at 21 sessions, nine were gains at 63 and 11 were gains at 12
 
 ![SPX history after Q09 with the trigger, latest permits turn and direction at each horizon](permit_history.svg)
 
+### How long did the direction hold?
+
+**All 20 questions had their highest lift at the chosen horizon.** Seventeen use exactly the same dates at 21, 63 and 126 sessions. A gap in DXY affects one Q07 episode and the cutoff affects one each in Q16 and Q20. Of 380 selected hits with complete endpoints, 216 were hits at all three closes, 103 at two closes and 61 only at the selected close. Each count is a question and date. The same move can enter multiple questions.
+
+In Q09, eight of the 17 initial SPX declines were gains at both later closes. In Q12, nine of the 14 Nasdaq declines at 126 sessions started with a gain at 21 sessions. **The base also moves.** In Q18 SPX rose in 23/28 at 21 sessions and 24/28 at 126. The matched share rose from 61.3% to 76.6%, reducing lift from 20.9 to 9.1 pp. [All 60 cell estimates](horizon_counts.csv) · [Dated endpoints](horizon_paths.csv)
+
+![Hits at three horizons and persistence of the selected hits](horizon_chart.svg)
+
 ## How strong is the evidence?
 
 The first p-value is the exact matched tail. BH q, stepdown and selection p use the entire 11,350,976-cell family. The state permutation is a separate twelve-month block placebo. Neighbour counts exclude the question itself and require a measurable alternative. The final column gives the held matched tail. It conditions on country counts and can overstate precision when markets share dates. Use the common-block ranges above to read dispersion.
