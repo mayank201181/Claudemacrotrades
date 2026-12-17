@@ -58,8 +58,24 @@ def audit(path):
     fields(dollar['regime'], 'tag bits', ('bits',), ('bits',))
     labels(dollar['regime']['bits'], 12)
     for target in bounded_list(doc['targets'], 100):
-        fields(target, 'key name group unit last_date moves drivers model', ('key', 'drivers', 'moves'),
-               ('moves', 'drivers', 'model'))
+        fields(target, 'key name group unit last_date moves drivers model tokyo', ('key', 'drivers', 'moves'),
+               ('moves', 'drivers', 'model', 'tokyo'))
+        if 'tokyo' in target:
+            tokyo = target['tokyo']
+            fields(tokyo, 'n first to start missing rows model reason', ('rows', 'n', 'missing'), ('rows', 'missing', 'model'))
+            labels(tokyo['missing'], 15)
+            for row in bounded_list(tokyo['rows'], 15):
+                fields(row, 'key known later rank_known rank_later shift prior_first prior_last')
+                require(tokyo['n'] == 60 and row['prior_first'] < tokyo['first'] <= tokyo['start'] <= tokyo['to']
+                        and row['prior_last'] < tokyo['to'] <= target['last_date']
+                        and row['shift'] == row['rank_later'] - row['rank_known'], 'bad Tokyo comparison')
+            if tokyo.get('model'):
+                m = tokyo['model']
+                fields(m, 'actual known later', ('actual', 'known', 'later'), ('known', 'later'))
+                for cut in ('known', 'later'):
+                    fields(m[cut], 'USDJPY SPX SOX residual')
+                    require(len(m[cut]) == 4 and all(map(numeric, m[cut].values()))
+                            and abs(sum(m[cut].values()) - m['actual']) < .0003, 'unlinked Tokyo comparison')
         fields(target['moves'], '1d 1w 1m 3m')
         for driver in bounded_list(target['drivers'], 100):
             fields(driver, 'key name unit corr20 corr60 corr60_1m_ago corr60_med5y corr60_pct5y strength_pct5y '

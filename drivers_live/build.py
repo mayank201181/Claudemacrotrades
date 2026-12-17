@@ -446,6 +446,76 @@ def weekly_spark(series, n_weeks=52):
     return [rnd(v, 2) for v in pts.values]
 
 
+def session_moves(key, levels, kind, now):
+    """A one-session return requires the actual preceding close on that venue's calendar."""
+    calendar = symbol_calendar(key, "drivers")
+    cut = completed_day(key, now)
+    if isinstance(levels.index, pd.DatetimeIndex):
+        levels = levels.set_axis(levels.index.date)
+    s = levels.loc[:cut].tail(2 * LONG + 20)
+    if YAHOO.get(key, ("", ""))[1].endswith("=X"):
+        s = s.loc[FX_NATIVE_FROM:]
+    s = s[[is_session(calendar, d) for d in s.index]]
+    previous = [prior_close(d, calendar, "daily") for d in s.index]
+    # Insert a gap before differencing when a scheduled close is missing.
+    # Never shift rows of a panel already intersected with Tokyo.
+    daily = changes(s.reindex(sorted(set(s.index) | set(previous))), kind).reindex(s.index)
+    return daily.replace([np.inf, -np.inf], np.nan)
+
+
+def tokyo_pairs(target, levels, kinds, keys, now):
+    """Use the same Tokyo sessions in both rankings and in both linked decompositions."""
+    y = session_moves(target, levels[target], kinds[target], now)
+    known, later, missing = {}, {}, []
+    for k in keys:
+        if k not in levels:
+            missing.append(k)
+            continue
+        calendar = symbol_calendar(k, "drivers")
+        r = session_moves(k, levels[k], kinds[k], now)
+        prior = [prior_close(d, calendar, "daily") for d in y.index]
+        # A same-date observation is later than Tokyo. The last session
+        # already completed in NY is strictly earlier, even across US holidays.
+        p, q = r.reindex(prior).set_axis(y.index), r.reindex(y.index)
+        if (p.notna() & q.notna() & y.notna()).sum() < LONG:
+            missing.append(k)
+            continue
+        known[k], later[k] = p, q
+    a, b = pd.DataFrame(known, index=y.index), pd.DataFrame(later, index=y.index)
+    sample = y[y.notna() & a.notna().all(axis=1) & b.notna().all(axis=1)].tail(LONG)
+    out = dict(n=len(sample) if known else 0, missing=missing, rows=[])
+    if out["n"] < LONG or not sample.std() > 0:
+        return dict(out, reason="Insufficient matched changes or no Tokyo variation")
+    idx = sample.index
+    a, b = a.loc[idx], b.loc[idx]
+    ra, rb = a.corrwith(sample), b.corrwith(sample)
+    valid = np.isfinite(ra) & np.isfinite(rb)
+    pa, pb = [r[valid].abs().rank(ascending=False, method="min") for r in (ra, rb)]
+    out.update(first=str(idx[0]), to=str(idx[-1]), start=str(idx[-21]))
+    out["missing"].extend(ra.index[~valid])
+    for k in pa.sort_values().index:
+        calendar = symbol_calendar(k, "drivers")
+        out["rows"].append(dict(key=k, known=rnd(ra[k], 4), later=rnd(rb[k], 4),
+                                rank_known=int(pa[k]), rank_later=int(pb[k]), shift=int(pb[k]-pa[k]),
+                                prior_first=str(prior_close(idx[0], calendar, "daily")),
+                                prior_last=str(prior_close(idx[-1], calendar, "daily"))))
+    factors = MODEL[target]
+    if set(factors) - set(pa.index):
+        return dict(out, reason="Missing model factor " + ", ".join(sorted(set(factors) - set(pa.index))))
+    w = linked_weights(sample.iloc[-21:])
+    actual = w.dot(sample.iloc[-21:])
+    for side, panel in (("known", a), ("later", b)):
+        x = panel[factors]
+        beta, _, full = fit_model(sample.to_numpy(), x.to_numpy())
+        if not full or not np.isfinite(beta).all():
+            return dict(out, reason="Singular factor fit", model=None)
+        # Both panels use the same linked target returns, excluding unpaired days.
+        pp = beta[1:] * w.dot(x.iloc[-21:]).to_numpy()
+        out.setdefault("model", dict(actual=rnd(actual, 4)))[side] = dict(
+            **{k: rnd(v, 4) for k, v in zip(factors, pp)}, residual=rnd(actual - pp.sum(), 4))
+    return out
+
+
 # ------------------------------------------------------------------ build
 def build(out_dir):
     levels, kinds, names, failures = {}, {}, {}, []
@@ -559,6 +629,8 @@ def build(out_dir):
                          "fit_first": ch.index[-LONG-1].isoformat()}
         targets_out.append({"key": tkey, "name": tname, "group": group, "unit": DRIVER_UNIT[kinds[tkey]],
                             "last_date": levels[tkey].index[-1].isoformat(), "moves": tmoves, "drivers": rows, "model": model})
+        if venue_close(tkey)[0].key == "Asia/Tokyo":
+            targets_out[-1]["tokyo"] = tokyo_pairs(tkey, levels, kinds, BASE_DRIVERS + EXTRA[tkey], NOW)
 
     dollar = dollar_block(levels, kinds, rates_note, hist_start)
     try:

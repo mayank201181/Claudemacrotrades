@@ -43,6 +43,12 @@
       .dv-detail table.grid { font-size: 12.5px; } .dv-detail table.grid th { position: static; }
       .dv-bar { display: inline-block; height: 9px; vertical-align: middle; border-radius: 2px; }
       .dv-spark { vertical-align: middle; }
+      .dv-check { position:sticky; left:8px; margin:12px 0 4px; width:min(680px, calc(100vw - 56px));
+        font-size:13px; line-height:1.45; white-space:normal; overflow-wrap:anywhere; }
+      .dv-check p { margin:6px 0; }
+      .dv-check table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+      table.grid .dv-check :is(th,td) { padding:4px 2px; text-align:right; white-space:normal; font-size:12px; }
+      table.grid .dv-check th:first-child { text-align:left; }
       .dv-sec { margin: 18px 0 6px; }`;
     document.head.appendChild(st);
   }
@@ -93,6 +99,30 @@
     return `<span class="dv-cell"><b>${esc(r.name)}</b> ${through(r.last_common, esc, target, r.key)} <span class="${tone(r.corr60)}">${s(r.corr60)}</span></span><span class="dv-cell">${usual(r.strength_pct5y)} <span class="muted">5y med ${s(r.corr60_med5y)}</span></span>`;
   }
 
+  function tokyoView(t, esc) {
+    const q = t.tokyo;
+    if (!q) return '';
+    const missing = q.missing?.length ? ` · omitted ${esc(q.missing.join(', '))}` : '';
+    const warning = q.reason ? `<p class="note">${esc(q.reason)}</p>` : '';
+    const title = `<b>Tokyo close · paired US sessions</b> · ${q.n | 0} common changes${missing}`;
+    if (!q.rows?.length) return `<section class="dv-check">${title}${warning}</section>`;
+    const m = q.model;
+    const parts = m ? `<p><b>Factor contributions · percentage points</b><br>
+       Last 21 paired Tokyo changes, ${esc(q.start)} to ${esc(q.to)} · linked move ${mv(m.actual, '%', 3)}</p>
+       <table><thead><tr><th>Factor</th><th>Prior US</th><th>Later US</th></tr></thead>
+       <tbody>${Object.keys(m.known).map(k => `<tr><th>${esc(k)}</th><td>${s(m.known[k], 3)}</td><td>${s(m.later[k], 3)}</td></tr>`).join('')}</tbody></table>` : '';
+    return `<section class="dv-check">${title}<br>${esc(q.first)} ${through(q.to, esc, t.key, ...q.rows.map(r => r.key))}
+      <p>One-session moves on each venue. Prior US had closed before Tokyo.
+      Later US closed on Tokyo’s date. Both fits use the same Tokyo days, skipping unmatched changes.
+      Associations only. Rank by |ρ|, positive Δ means a lower rank on the later cut.</p>
+      <table><thead><tr><th>Driver</th><th>Prior ρ</th><th>Later ρ</th><th>Rank (Δ)</th></tr></thead>
+      <tbody>${q.rows.map(r => `<tr><th>${esc(r.key)}</th><td>${s(r.known,3)}</td><td>${s(r.later,3)}</td>
+        <td>${f(r.rank_known,0)}→${f(r.rank_later,0)} (${s(r.shift,0)})</td></tr>`).join('')}</tbody></table>
+      <details><summary>Prior US session dates</summary>${q.rows.map(r =>
+        `${esc(r.key)} · ${esc(r.prior_first)} to ${esc(r.prior_last)}`).join('<br>')}</details>
+      ${parts}${warning}</section>`;
+  }
+
   function detail(t, esc, dates) {
     const rows = t.drivers.map((r) => `<tr><td><b>${esc(r.name)}</b> ${through(r.last_common, esc, t.key, r.key)}</td>
       <td class="num ${tone(r.corr20)}">${s(r.corr20)}</td><td class="num ${tone(r.corr60)}"><b>${s(r.corr60)}</b></td>
@@ -114,7 +144,7 @@
     }
     return `<tr class="dv-detail"><td colspan="6">
       <div class="tablewrap"><table class="grid"><thead><tr><th>Driver</th><th class="num" title="correlation of daily changes, last 20 sessions">Corr 20d</th><th class="num" title="last 60 sessions">Corr 60d</th><th class="num" title="the 60d correlation a month ago">1m ago</th><th class="num" title="median 60d correlation over five years">5y median</th><th class="num" title="where today's strength (corr²) sits in its five-year history">Strength vs 5y</th><th class="num" title="60d beta: % (or bp) move of the market per unit move of the driver">Beta 60d</th><th class="num">Driver 1m</th><th title="60d correlation, weekly, last year">1y path</th></tr></thead><tbody>${rows}</tbody></table></div>
-      ${model}</td></tr>`;
+      ${model}${tokyoView(t, esc)}</td></tr>`;
   }
 
   // Markets that have not followed a broad move: residual z against a beta-weighted peer basket, the catch-up
