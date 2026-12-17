@@ -355,6 +355,34 @@ def freshness(path, label, today, index, out, note):
         out.append(f"{label}: unavailable. {note}")
 
 
+def asia_cash(today, now=None):
+    """One line in A and bundle 2g. All denominators are local, one-sided and session-matched."""
+    doc = get("asiaflows-data/asiaflows.json", timeout=10)
+    stamp = dt.datetime.fromisoformat(doc["built_at"])
+    now = now or dt.datetime.now(dt.timezone.utc)
+    hours = (now - stamp).total_seconds() / 3600
+    if not 0 <= hours < 12:
+        return f"- Asia turnover snapshot {stamp:%Y-%m-%d %H:%M %z} stale or future. Ratios withheld."
+    boards = {"kr_foreign_kospi": "KOSPI", "kr_foreign_kosdaq": "KOSDAQ", "tw_foreign": "TWSE", "ph_foreign":"PSE"}
+    lines = []
+    for p in doc["series"]:
+        groups = p.get("cash_share")
+        if not groups or p.get("id") not in boards or p.get("overdue") != 0 or p.get("warning"):
+            continue
+        if not p.get("cash_expires_at") or now >= dt.datetime.fromisoformat(p["cash_expires_at"]):
+            continue
+        group = groups[-1]
+        d = dt.date.fromisoformat(group["end"])
+        if d > today or p.get("as_of") != str(d) or p.get("expected") != str(d):
+            continue
+        w = next((x for x in group["windows"] if x["days"] == 5), {})
+        if (w.get("share") is not None and w.get("pct") is not None and 2 <= w["valid"] <= w["possible"]
+                and -1 <= w["share"] <= 1 and 0 <= w["pct"] <= 100):
+            lines.append(f"{boards[p['id']]} {d} {w['share']:+.3%} (pct {w['pct']:.1f}, n={w['valid']})")
+    return ("- 5-session foreign net / cash turnover (same venues, local currency, settlement unknown) · "
+            + " · ".join(lines[:4])) if lines else ""
+
+
 def alt_data(today):
     """Alt data tab summary (altdata/build.py). Each line carries 'as of' and the series' own 'max lag'; the state is
     recomputed here against today's Singapore date, never taken from the build."""
@@ -659,6 +687,12 @@ def main(cutoff=None):
     print("  seven chokepoints; each against a year earlier, its own history or a base; descriptive, none tested as a signal;")
     print("  ALERTS first = extremes and turns; 'touches' = markets each bears on; use under R93)")
     print("\n".join(alt) if alt else "unavailable this run")
+    try:
+        cash = asia_cash(today)
+        if cash:
+            print(cash)
+    except Exception:
+        print(f"- Asia turnover comparison unavailable on {today}")
     print()
     print("S SEASONALITY (historical context only) — " + seasonal_state)
     print("\n".join(seasonal_rows))

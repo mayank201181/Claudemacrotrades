@@ -19,7 +19,11 @@
   // exchange holidays and observed closed days); the file itself is stale when the job has not run for 12 hours.
   function fresh(p, builtAt) {
     if (!p.as_of) return { ok: false, txt: 'no data' };
-    if (Date.now() - Date.parse(builtAt) > 12 * 3600 * 1000) return { ok: false, txt: `${p.as_of} (job not run for 12h)` };
+    const age = Date.now() - Date.parse(builtAt);
+    if (!(age >= 0 && age < 12 * 3600 * 1000)) return { ok: false, txt: `${p.as_of} (build outside last 12h)` };
+    if (p.cash_share && !(Date.now() < Date.parse(p.cash_expires_at))) {
+      return { ok: false, txt: `${p.as_of} (new print due, refresh)` };
+    }
     return p.overdue ? { ok: false, txt: `${p.as_of}, ${p.overdue} behind` } : { ok: true, txt: p.as_of };
   }
 
@@ -47,6 +51,24 @@
     </svg><div class="small"><span style="color:var(--pos)">■</span>/<span style="color:var(--neg)">■</span> ${p.freq === 'daily' ? 'daily' : 'weekly'} net (left scale) &nbsp; <span style="color:var(--accent)">■</span> ${lab} (right scale)</div>`;
   }
 
+  function cashShares(p, esc, f) {
+    if (!p.cash_share?.length) return '';
+    const basis = p.ccy === 'PHP'
+      ? 'PSE daily net in PHP thousands ÷ total market value in the same units, including blocks and odd lots. Daily rows from up to 14 weekly reports. Activity percentages cross-checked.'
+      : p.ccy === 'TWD'
+      ? 'BFI82U incl. foreign dealers ÷ FMTQIK trade value. Regular, odd-lot, after-hours fixed and block trades. No auctions or tenders.'
+      : 'All 12 investor groups’ gross purchases on this board. KRX alone before Nextrade, both venues required thereafter.';
+    return `<div class="small" style="max-width:min(38rem,78vw);white-space:normal">
+      <b>Foreign net / cash turnover · ${esc(p.ccy)}</b> · ${f.ok ? esc(f.txt) : `<span class="pill missed">STALE ${esc(f.txt)}</span>`}
+      <p>${basis} Ratios use local sums, with no FX or hedge adjustment. They do not measure spot settlement.
+      Percentiles use complete windows within each venue regime. Gaps and single-window samples have no comparison.</p>
+      ${p.cash_share.map((g) => `<b>${esc(g.venue)} · ${esc(g.first)} to ${esc(g.end)}${g.end !== p.as_of ? ' · historical' : ''}</b>
+        ${g.windows.map(w => `<div>${esc(w.days)}d${w.start ? ' from ' + esc(w.start) : ''} ·
+          ${f.ok && fin(w.share) && fin(w.pct) ? `<b>${w.share > 0 ? '+' : ''}${(100 * w.share).toFixed(3)}%</b> · pct ${esc(w.pct)}` : 'unavailable'}
+          · ${esc(w.valid)}/${esc(w.possible)} windows</div>`).join('')}`).join('')}
+    </div>`;
+  }
+
   function row(p, esc, builtAt) {
     const f = fresh(p, builtAt); const isOpen = open.has(p.id);
     if (p.error) return `<tr><td><b>${esc(p.name)}</b></td><td colspan="8" class="muted small">Unavailable this run: ${esc(p.error)}</td></tr>`;
@@ -70,10 +92,16 @@
       <td class="small"${p.expected ? ` title="latest print expected: ${esc(p.expected)}"` : ''}>${f.ok ? esc(f.txt) : `<span class="pill missed">${esc(f.txt)}</span>`}</td>
       ${ranked(p.last, p.pct_last)}${ranked(p.sum_short, shortPct, previous)}${vcell(p.sum_mid)}${pcell(p.pct_mid)}${vcell(p.sum_long)}${pcell(p.pct_long)}${fxs}</tr>
       <tr><td colspan="9" class="small muted" style="border-top:0;padding-top:0">${esc(read || '')}${p.backlog ? ` · still filling history (${p.backlog} ${p.id === 'ph_foreign' ? 'weeks' : 'days'} to go)` : ''}${p.warning ? ` · <span class="pill missed">${esc(p.warning)}</span>` : ''}</td></tr>
-      ${isOpen ? `<tr class="detail"><td colspan="9">${chart(p)}<p class="note">${timing}${esc(p.why)} History since ${esc(p.hist_start)} (${p.n_obs} ${unit === 'd' ? 'days' : 'weeks'}${p.missing ? `, ${p.missing} missing` : ''}). Percentiles rank rolling sums against complete windows of the same length. ${ytd}. <span class="muted">Source <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.source)}</a>.</span></p></td></tr>` : ''}`;
+      ${isOpen ? `<tr class="detail"><td colspan="9">${cashShares(p, esc, f)}${chart(p)}<p class="note">${timing}${esc(p.why)} History since ${esc(p.hist_start)} (${p.n_obs} ${unit === 'd' ? 'days' : 'weeks'}${p.missing ? `, ${p.missing} missing` : ''}). Percentiles rank rolling sums against complete windows of the same length. ${ytd}. <span class="muted">Source <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.source)}</a>.</span></p></td></tr>` : ''}`;
   }
 
+  let expiry, resume;
   function render(el, deps) {
+    clearTimeout(expiry);
+    if (resume) {
+      document.removeEventListener('visibilitychange', resume);
+      window.removeEventListener('pageshow', resume);
+    }
     const { esc, active } = deps;
     const my = ++gen; const live = () => gen === my && active();
     const draw = () => {
@@ -82,14 +110,22 @@
       const countries = [...new Set(data.series.map((p) => p.country))];
       const head = (fq) => `<th>Flow</th><th>As of</th><th>Latest ${fq === 'daily' ? 'day' : 'week'}</th><th>${fq === 'daily' ? '5d' : '1w'}</th><th>${fq === 'daily' ? '20d' : '4w'}</th><th title="percentile of the rolling sum against its own history">Pct</th><th>${fq === 'daily' ? '60d' : '13w'}</th><th>Pct</th><th title="Local currency per USD, using completed closes at or before the middle window endpoints">FX change</th>`;
       el.innerHTML = `
-        <p class="note">USD mn. Positive means net buying. Percentiles compare rolling sums with each series’ history. FX measures local currency per USD, so a positive change means a weaker local currency. The 20-session or 4-week comparison uses completed New York closes on or before each endpoint, up to five calendar days earlier. Older conversions use next-day opens before hourly history starts. Investor flows describe transactions and may be hedged. Domestic Korean flows have no FX comparison. Tap a row for scope and dates.</p>
+        <p class="note">USD mn. Positive means net buying. Percentiles compare rolling sums with each series’ history. FX measures local currency per USD, so a positive change means a weaker local currency. The 20-session or 4-week comparison uses completed New York closes on or before each endpoint, up to five calendar days earlier. Older conversions use next-day opens before hourly history starts. Investor flows describe transactions and may be hedged. Domestic Korean flows have no FX comparison. Tap a row for scope, dates and matched cash turnover where available.</p>
         <div class="toolbar" style="margin-top:6px"><span class="muted small">${data.series.length} flows · built ${esc(built)} SGT${data.errors && data.errors.length ? ` · <span class="pill missed">failed this run: ${esc(data.errors.join(', '))}</span>` : ''}</span> <button id="afRefresh" class="ghost small">Refresh</button></div>
         ${countries.map((c) => { const ps = data.series.filter((p) => p.country === c); const fq = ps[0].freq;
           return `<h3 style="margin:14px 0 4px">${esc(c)}</h3><div class="tablewrap"><table class="grid"><thead><tr>${head(fq)}</tr></thead><tbody>${ps.map((p) => row(p, esc, data.built_at)).join('')}</tbody></table></div>`; }).join('')}
         ${(data.gaps || []).map((g) => `<p class="note muted small">Not shown: ${esc(g)}</p>`).join('')}`;
       el.querySelector('#afRefresh').onclick = () => { data = null; render(el, deps); };
       el.querySelectorAll('tr.click[data-id]').forEach((tr) => (tr.onclick = () => { const id = tr.dataset.id; open.has(id) ? open.delete(id) : open.add(id); draw(); }));
+      clearTimeout(expiry);
+      const now = Date.now();
+      const due = [Date.parse(data.built_at) + 12 * 3600000, ...data.series.map(p => Date.parse(p.cash_expires_at))];
+      const next = Math.min(...due.filter(t => t > now));
+      if (Number.isFinite(next)) expiry = setTimeout(draw, next - now);
     };
+    resume = () => { if (!document.hidden) draw(); };
+    document.addEventListener('visibilitychange', resume);
+    window.addEventListener('pageshow', resume);
     if (data && Date.now() - dataAt < 30 * 60 * 1000) return draw();
     el.innerHTML = '<div class="muted">Loading Asia flows…</div>';
     fetch(URL_ + '?t=' + Math.floor(Date.now() / 600000), { credentials: 'omit', cache: 'no-cache' })
