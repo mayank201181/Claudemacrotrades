@@ -82,6 +82,22 @@ def test_lag_does_not_bridge_a_holiday():
     assert corr_shift._lag(days[:7],days[:7]+1,np.column_stack([x,y])[:7])['a_leads'] is None
 
 
+def test_both_tapes_skip_the_same_open_day():
+    # A shared weekend is continuous, unlike a missing weekday on both sides.
+    from scripts.freshness import _sessions
+    end = date.fromisoformat(str(SEED))
+    sessions = sorted(d for d in _sessions('XNYS',end.year) if d<=end)[-22:]
+    del sessions[10]
+    days = np.array([evolving._day(d) for d in sessions])
+    x = np.random.default_rng(SEED).normal(size=(20,2))
+    x[9] = (1e5,-1e5)
+    lag = corr_shift._lag(days[:-1],days[1:],x,('XNYS','XNYS'))
+    assert lag['gaps']==[9] and lag['n']==17
+    targets = np.array([j for j in range(1,20) if j not in (9,10)])
+    assert lag['b_leads']==round(np.corrcoef(x[targets,0],x[targets-1,1])[0,1],4)
+    assert lag['a_leads']==round(np.corrcoef(x[targets-1,0],x[targets,1])[0,1],4)
+
+
 def test_synchronous_blocks():
     x = np.random.default_rng(SEED).normal(size=(312,7))
     for size in (5,10):

@@ -464,16 +464,17 @@
         if(dates.length!==270||dates.some(x=>x?.length!==2)||!r.lag250||!r.lag20)
           return meta('Exact dates and lag sensitivity unavailable in this edition.');
         const sections=[['Prior 250',dates.slice(0,250),r.lag250],['Last 20',dates.slice(250),r.lag20]];
+        const targetAt=(ds,x,i)=>i && ds[i-1][1]===ds[i][0] && !x.gaps?.includes(i) && !x.gaps?.includes(i-1);
         return table('Adjacent paired intervals in each window',
           ['Window','n','Same date',text(r.a)+' earlier',text(r.b)+' earlier'],
           sections.map(([label,ds,x])=>{
-            const target=ds.filter(([a],i)=>i&&ds[i-1][1]===a);
+            const target=ds.filter((_,i)=>targetAt(ds,x,i));
             return [label+(target.length?'<br>'+meta('Through '+text(target.at(-1)[1])):''),fmt(x.n,0),signed(x.same),signed(x.a_leads),signed(x.b_leads)];
           }))+
           '<p class="hy-meta">Earlier means t−1 against the other leg at t. All three columns use the same t dates. Skipped intervals and window boundaries break adjacency. At least eight pairs and variation required.</p>'+
-          sections.map(([label,ds])=>'<details class="hy-history"><summary>'+label+' · '+text(ds[0][0])+' to '+text(ds.at(-1)[1])+'</summary>'+
-            table('Paired one-session dates',['Start','End','Lag target'],
-              ds.map(([a,b],i)=>[text(a),text(b),i&&ds[i-1][1]===a?'Yes':'—']))+'</details>').join('');
+          sections.map(([label,ds,x])=>'<details class="hy-history"><summary>'+label+' · '+text(ds[0][0])+' to '+text(ds.at(-1)[1])+'</summary>'+
+            table('Paired intervals',['Start','End','Lag target'],
+              ds.map(([a,b],i)=>[text(a),text(b),targetAt(ds,x,i)?'Yes':x.gaps?.includes(i)?'Gap':'—']))+'</details>').join('');
       };
       const selected=before.filter(keepSpread);
       const row=(r,i)=>'<details class="hy-row" data-shift="'+i+'"><summary><span class="hy-name">'+text(r.a)+' / '+text(r.b)+'</span> '+through(r)+

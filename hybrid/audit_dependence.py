@@ -174,9 +174,11 @@ def corr_shift_doc(doc,assets):
         require(all(type(family[k]) is int and 0 <= family[k] <= doc['pairs'] for k in counts)
                 and family['flips_by'] <= family['by'] <= family['bh'] <= family['nominal']
                 and family['flips_by'] <= family['flips'], 'invalid family counts')
+        require(family['shared'] <= len(shared_components(assets)), 'impossible shared pair count')
         if doc['pairs']:
-            require(date.fromisoformat(family['first_end']) <= date.fromisoformat(family['last_end'])
-                    <= date.fromisoformat(doc['as_of']), 'invalid family endpoints')
+            first, last = family['first_end'], family['last_end']
+            require(all(type(d) is str and date.fromisoformat(d).isoformat()==d for d in (first,last,doc['as_of']))
+                    and first <= last <= doc['as_of'], 'invalid family endpoints')
         calendar = bounded_list(doc['calendar'], 27000)
         for interval in calendar:
             require(len(bounded_list(interval, 2)) == 2 and
@@ -193,6 +195,9 @@ def corr_shift_doc(doc,assets):
             require(type(r['flip']) is bool and numeric(r['bh']) and numeric(r['by'])
                     and 0 <= r['bh'] <= r['by'] <= 1 and 0 <= r['p'] <= r['bh']+5.1e-7,
                     'invalid adjusted probabilities')
+            product = r['r250'] * r['r20']
+            require((not product or r['flip'] == (product<0))
+                    and abs(r['r20']-r['r250']-r['delta']) < .00016, 'invalid shift sign or change')
             slots = bounded_list(r['intervals'], 270)
             require(len(slots) == 270 and (r['n250'], r['n20']) == (250, 20)
                     and all(type(x) is int and 0 <= x < len(calendar) for x in slots), 'invalid interval index')
@@ -202,8 +207,13 @@ def corr_shift_doc(doc,assets):
             for label, block in [('lag250', days[:250]), ('lag20', days[250:])]:
                 lag = r[label]
                 rho = ['same', 'a_leads', 'b_leads']
-                fields(lag, ['n', *rho], ['n', *rho])
-                require(type(lag['n']) is int and lag['n'] == sum(a[1] == b[0] for a, b in zip(block, block[1:]))
+                fields(lag, ['n', 'gaps', *rho], ['n', 'gaps', *rho], ['gaps'])
+                gaps = bounded_list(lag['gaps'], len(block))
+                require(all(type(j) is int and 0 <= j < len(block) for j in gaps)
+                        and sorted(set(gaps)) == gaps, 'invalid gap index')
+                adjacent = sum(a[1] == b[0] and i not in gaps and i+1 not in gaps
+                               for i, (a, b) in enumerate(zip(block, block[1:])))
+                require(type(lag['n']) is int and lag['n'] == adjacent
                         and all(lag[k] is None or (lag['n'] >= 8 and numeric(lag[k]) and abs(lag[k]) <= 1)
                                 for k in rho), 'invalid lag comparison')
 

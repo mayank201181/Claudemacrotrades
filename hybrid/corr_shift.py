@@ -47,9 +47,29 @@ def _intervals(left, right):
                                  left[2], right[2], ia, ib)
 
 
-def _lag(start, end, moves):
+def _calendars(symbols):
+    from scripts.freshness import symbol_calendar
+    try:
+        meta = (evolving.CTX['meta'][s] for s in symbols)
+        return tuple(symbol_calendar(m['symbol'], 'hybrid',
+                     '' if m.get('fx_history') == 'ny17-v1' else m.get('fixing') or '') for m in meta)
+    except (KeyError, ValueError):
+        return ()
+
+
+def _lag(start, end, moves, calendars=()):
     """Same targets for both shifts. Never bridge a skipped interval or a window boundary."""
-    i = np.flatnonzero(end[:-1] == start[1:]) + 1
+    from datetime import date, timedelta
+    from scripts.freshness import is_session
+    epoch = date(1970, 1, 1)
+    # Two tapes can both omit the same trading day. A weekend or joint
+    # holiday is harmless, any intervening session invalidates both uses.
+    gaps = [int(j) for j in np.flatnonzero(end-start > 1)
+            if not calendars or any(is_session(cal, epoch + timedelta(days=t))
+                                    for t in range(int(start[j])+1, int(end[j])) for cal in calendars)]
+    valid = np.ones(len(end), dtype=bool)
+    valid[gaps] = False
+    i = np.flatnonzero((end[:-1] == start[1:]) & valid[:-1] & valid[1:]) + 1
     a, b = moves.T
 
     def rho(x, y):
@@ -57,7 +77,7 @@ def _lag(start, end, moves):
             return None
         return round(float(np.corrcoef(x, y)[0, 1]), 4)
 
-    return dict(n=len(i), same=rho(a[i], b[i]), a_leads=rho(a[i-1], b[i]), b_leads=rho(a[i], b[i-1]))
+    return dict(n=len(i), gaps=gaps, same=rho(a[i], b[i]), a_leads=rho(a[i-1], b[i]), b_leads=rho(a[i], b[i-1]))
 
 
 def _adjust(rows, probabilities):
@@ -85,8 +105,9 @@ def _details(books, selected):
         start, end = start[-BASE-RECENT:], end[-BASE-RECENT:]
         moves = np.diff(prefix[-BASE-RECENT-1:, :2], axis=0)
         r['intervals'] = [calendar.setdefault((s, e), len(calendar)) for s, e in zip(start, end)]
-        r['lag250'] = _lag(start[:BASE], end[:BASE], moves[:BASE])
-        r['lag20'] = _lag(start[BASE:], end[BASE:], moves[BASE:])
+        calendars = _calendars((r['a'], r['b']))
+        r['lag250'] = _lag(start[:BASE], end[:BASE], moves[:BASE], calendars)
+        r['lag20'] = _lag(start[BASE:], end[BASE:], moves[BASE:], calendars)
     return [[evolving.scanner._iso(int(s)), evolving.scanner._iso(int(e))] for s, e in calendar]
 
 

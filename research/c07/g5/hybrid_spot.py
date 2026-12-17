@@ -60,6 +60,7 @@ def load(cut):
 
 
 def check_lags(scan, r, moves, stop):
+    from scripts.freshness import _sessions, VENUE
     a, b = r['a'], r['b']
     dates = sorted(i for i in moves[a].keys() & moves[b].keys() if i[1]<=stop)[-270:]
     assert [scan['calendar'][i] for i in r['intervals']] == [
@@ -67,10 +68,22 @@ def check_lags(scan, r, moves, stop):
     for sample, suffix in ((dates[-20:], '20'), (dates[:-20], '250')):
         x, y = (np.array([moves[s][i] for i in sample]) for s in (a, b))
         assert round(np.corrcoef(x, y)[0, 1], 4) == r['r'+suffix]
-        j = [i for i in range(1, len(sample)) if sample[i-1][1] == sample[i][0]]
+        # Build each leg's session calendar independently. Break a lag on
+        # either side of a missing open session, including a gap in both tapes.
+        def expected(sym):
+            first = date.fromisoformat(evolving.scanner._iso(int(sample[0][0])))
+            last = date.fromisoformat(evolving.scanner._iso(int(sample[-1][1])))
+            cal = 'XSIF' if sym.startswith('US') else VENUE[sym]
+            return {evolving._day(d) for y in range(first.year,last.year+1) for d in _sessions(cal,y)}
+        open_days = expected(a) | expected(b)
+        gaps = [k for k,(start,end) in enumerate(sample) if not open_days.isdisjoint(range(start+1,end))]
+        assert gaps == r['lag'+suffix]['gaps']
+        j = [i for i in range(1, len(sample)) if sample[i-1][1] == sample[i][0] and i not in gaps and i-1 not in gaps]
+        assert len(j) == r['lag'+suffix]['n']
         for key, left, right in [('same',x[j],y[j]), ('a_leads',x[np.array(j)-1],y[j]),
                                  ('b_leads',x[j],y[np.array(j)-1])]:
-            assert round(np.corrcoef(left, right)[0, 1], 4) == r['lag'+suffix][key]
+            rho = round(np.corrcoef(left, right)[0, 1], 4) if len(j) >= 8 else None
+            assert rho == r['lag'+suffix][key]
 
 
 def main():
