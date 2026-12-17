@@ -81,6 +81,7 @@ python -m pytest -q --import-mode=importlib research/c07/g3 scripts/bundle/test_
 node --test research/c07/g3/*.test.cjs
 work=$(mktemp -d)
 git archive 4866f55022cd7a2a725ebf8080a0cc8ec16080cc | tar -x -C "$work" --one-top-level=edition
+node research/c07/g3/books.cjs "$work/edition"
 python -m research.c07.g3.spot --edition "$work/edition" --macro-cache "$work/src" --refresh --preview "$work/check"
 node research/c07/g3/phone.cjs "$work/check" "$work/screens"
 ```
