@@ -40,7 +40,7 @@ REQUIRED_SECTIONS = [
 ]
 
 # Footer lines both books must print: one per rule input read (R40 Exa, R61 Bloomberg,
-# R62 desk pack, R63 AI feed, R64 aids, R77 Asia radar, R88 papers radar, R94 angle sweep, R81 study leads, R12 odds, R04 attention).
+# R62 desk pack, R63 AI feed, R64 aids, R77 Asia radar, R88 papers radar, R94 angle sweep, R93 alt data, R81 study leads, R12 odds, R04 attention).
 COMMON_FOOTER = [
     "Completeness:",          # R83/R84's own footer line
     "Must run:",
@@ -53,6 +53,7 @@ COMMON_FOOTER = [
     "Asia radar:",
     "Papers radar:",
     "Angle sweep:",           # R94 (in force 17 Dec 2026)
+    "Alt data:",              # R93 (in force 16 Dec 2026; Opus left it out on 17 Dec)
     "Exa:",
     "Bloomberg:",
     "Desk pack:",
