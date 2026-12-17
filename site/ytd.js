@@ -43,38 +43,48 @@
   function reconcile(pairs, observe, day, start, prevEnd) {
     const valid = d => typeof d === 'string' && /^\d{4}-\d\d-\d\d$/.test(d) &&
       Number.isFinite(Date.parse(d)) && new Date(d).toISOString().slice(0,10) === d;
+    const amount = x => (typeof x === 'number' || (typeof x === 'string' && x.trim() !== '')) && num(x) != null;
     const bucket = () => ({dates:[], r:0});
     const sleeves = new Map(), keys = new Map();
-    for (const [raw, t] of pairs) {
-      if (t.status !== 'open' && !/^closed/.test(t.status)) continue;
+    const id = t => JSON.stringify([t.model,t.pid]);
+    const cards = pairs.filter(([,t]) => t.status === 'open' || /^closed/.test(t.status));
+    for (const [,t] of cards) keys.set(id(t),(keys.get(id(t)) || 0) + 1);
+    for (const [raw, t] of cards) {
       const before = observe(raw), after = observe(t), name = after.sleeve;
       if (!sleeves.has(name)) sleeves.set(name, {name, n:0, paired:0, missing:0, stale:0, unpriced:0,
         inception:0, opening:0, realised:bucket(), marked:bucket(), freezes:bucket(), books:bucket()});
       const s = sleeves.get(name);
       s.n++;
-      const key = JSON.stringify([t.model, t.pid]);
-      if (keys.has(key)) keys.get(key).duplicate = true;
-      if (!t.pid || keys.has(key)) s.duplicate = true;
-      keys.set(key,s);
+      if (!t.pid || keys.get(id(t)) > 1) { s.duplicate = true; continue; }
       const c = t.carry, fd = annualDay(t.filled);
-      const basis = c ? !c.missing && valid(c.d) && c.d <= prevEnd && Number.isFinite(c.r)
+      const freeze = c?.src === 'year-end mark';
+      const opening = !c || c.missing ? null : freeze ? raw.meta?.['ye'+prevEnd.slice(0,4)]
+        : raw.marks?.findLast(m => d10(m?.d) === c.d && usable(m,prevEnd));
+      // A fill after the final session may carry the writer's zero-at-entry basis.
+      const basis = c ? valid(fd) && fd <= prevEnd && !c.missing && valid(c.d) && c.d <= prevEnd &&
+        (c.d >= fd || (freeze && c.r === 0)) && amount(opening?.r) && Number(opening.r) === c.r
         : valid(fd) && fd >= start;
       if (!basis) s.missing++;
       else if (c) {
-        const b = c.src === 'year-end mark' ? s.freezes : s.books;
+        const b = freeze ? s.freezes : s.books;
         b.dates.push(c.d);
         b.r += c.r;
       }
-      const stale = before.stale || after.stale;
+      const older = t.asofOpen && valid(after.d) && after.d < day;
+      const end = raw.meta?.['ye'+day.slice(0,4)];
+      const yearClose = day.endsWith('-12-31') && validFreeze(end,day) && d10(end.d) === after.d;
+      const stale = before.stale || after.stale || (older && !yearClose &&
+        (t.tclass !== 'macro' || Date.parse(day)-Date.parse(after.d) > 7*86400000));
       if (stale) s.stale++;
       const priced = Number.isFinite(before.r) && Number.isFinite(after.r) &&
         valid(after.d) && after.d === before.d && after.d >= start && after.d <= day &&
-        (!fd || (valid(fd) && fd <= after.d));
+        (!fd || (valid(fd) && fd <= after.d)) && before.sleeve === name;
       if (!priced) s.unpriced++;
       if (!basis || stale || !priced) continue;
       s.paired++;
       s.inception += before.r;
       s.opening += c?.r ?? 0;
+      if (Math.abs(before.r - (c?.r ?? 0) - after.r) > (c ? .00005 : 0) + 1e-9) s.broken = true;
       const b = t.status === 'open' ? s.marked : s.realised;
       b.dates.push(after.d);
       b.r += after.r;
@@ -83,9 +93,10 @@
       const total = s.realised.r + s.marked.r;
       const delta = s.inception - s.opening - total;
       // ytdView rounds each carried result to 4 decimals. Never explain away a larger error.
-      const broken = Math.abs(delta) > (s.freezes.dates.length+s.books.dates.length)*.00005 + 1e-9;
+      const broken = !!s.broken || !Number.isFinite(delta) ||
+        Math.abs(delta) > (s.freezes.dates.length+s.books.dates.length)*.00005 + 1e-9;
       const complete = !s.duplicate && s.n === s.paired && !broken && !s.books.dates.length;
-      return {...s, prevEnd, broken, residual:s.paired ? delta : null, total:complete ? total : null};
+      return {...s, prevEnd, broken, residual:s.paired && Number.isFinite(delta) ? delta : null, total:complete ? total : null};
     });
   }
 

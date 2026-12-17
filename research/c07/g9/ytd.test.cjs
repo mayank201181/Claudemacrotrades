@@ -79,6 +79,27 @@ test('annual replay reads matching historical marks, catches a rebased amount th
   assert.equal(broken.total,null);
 });
 
+test('rejects a nonzero pre-fill freeze, duplicate amounts, stale replay and cancelling residual errors',async t=>{
+  const {view,bookAsOf,annualValue}=await app(t,[]);
+  const raw=base('X');
+  const early=r=>({...raw,meta:{['ye'+year]:{r,d:d(-4)}}});
+  for (const bad of [early(.5),early(' '),early(true),{...raw,filled:d(2)},{...raw,filled:null}])
+    assert.equal(view([bad])[0].missing,1);
+  assert.equal(view([early(0)])[0].total,1.25);
+  const [dup]=view([raw,raw]);
+  assert.equal(dup.paired,0);
+  assert.equal(dup.freezes.r,0);
+  const old=bookAsOf({trades:[{...raw,marks:[{d:d(1),r:.75}]}]},d(4));
+  assert.equal(view(old.trades,d(4))[0].stale,1);
+  const trades=[base('A'),base('B')];
+  const shifted=ytd.ytdView({trades},d(6)).trades;
+  shifted[0].live.r+=.01;
+  shifted[1].live.r-=.01;
+  const [s]=ytd.reconcile(trades.map((t,i)=>[t,shifted[i]]),annualValue,d(6),d(1),d(0));
+  assert.equal(s.residual,0);
+  assert.equal(s.total,null);
+});
+
 test('real CMT year boundary, one-bp normalization, long and short writer/reader',
   {skip:!process.env.C07_TREASURY_DIR},async t=>{
   const {year,closes}=require('./treasury.cjs');
