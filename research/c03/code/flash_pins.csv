@@ -1,0 +1,5 @@
+file,url,sha256,agency_url,snapshot_date,capture_utc
+eurostat_prc_hicp_fp.tsv.gz,https://raw.githubusercontent.com/agardelakos/traceconomics/f2e02c9cafdd3f341d5ee5fdce41ad9a2fcd869c/tests/fixtures/eurostat_prc_hicp_fp.tsv.gz,044c8b1037bd8b523bc3efa3081d2c97a4d982046b0f6ca23a7a463e52ee0d33,https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/PRC_HICP_FP/?format=TSV&compressed=true,2026-10-14,2026-12-15T00:49:05Z
+eurostat_prc_hicp_fpd.tsv.gz,https://raw.githubusercontent.com/agardelakos/traceconomics/f2e02c9cafdd3f341d5ee5fdce41ad9a2fcd869c/tests/fixtures/eurostat_prc_hicp_fpd.tsv.gz,3674e6947693ded6cc290bf3671fb99016db0134dde8814b30ed6c32f7c200c1,https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/PRC_HICP_FPD/?format=TSV&compressed=true,2026-10-18,2026-12-15T00:49:05Z
+flash_notices.csv,https://ec.europa.eu/eurostat/web/euro-indicators/publications,4affd7448c8fb4fffbef43c87e39be1f51104a2680e64e587177c01035ebffd8,,,
+flash_ecb.csv,https://www.ecb.europa.eu/press/press_conference/html/index.en.html,484bb99a9ab99005c50af5423bc0e90ba1b842d7a294598c90fcd020916790ae,,,

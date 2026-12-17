@@ -1,0 +1,17 @@
+# Euro area HICP flash checks
+
+`flash.py --cache DIR` uses two monthly extracts, a table of dated Eurostat announcements and a second table of ECB citations. Add `--offline` to require local copies of the extracts. The command verifies the inputs independently of the event ledger. Once `g10_events.csv` exists, `first_prints(DIR)` reads only local files and checks every matched date and number. Changes or duplicate matches fail verification.
+
+## Source trail
+
+- [Eurostat HICP publication sequence](https://ec.europa.eu/eurostat/web/hicp/information-data) distinguishes the month-end estimate and the following mid-month publication. The calendar in this build has one flash per reference month. Days 25 through month end map to that month. Days 1 through 7 map to the previous month. Other days fail validation.
+- [Archived Eurostat tables and retrieval dates](https://github.com/agardelakos/traceconomics/blob/f2e02c9cafdd3f341d5ee5fdce41ad9a2fcd869c/tests/fixtures/README.md) cover August 2017 through September 2026. These are third-party extracts of PRC_HICP_FP and PRC_HICP_FPD. Each hash in `flash_pins.csv` covers the compressed extract downloaded from the pinned commit. The original Eurostat endpoint and the archivist’s snapshot date are separate from the research capture. Use only the euro area changing composition (EA), all items (CP00, then TOTAL), annual percentage change (RCH_A), flash series (FLS) and estimate flag (e). These monthly files supply no issue day or time.
+- `flash_notices.csv` records official facts from 52 flash announcements, 18 later Eurostat releases explicitly dating and quoting the flash, and 15 previously announced schedules. Each schedule supports the date only. For a later release, only its explicit flash footnote supplies the value. January 2015 release 21/2015 flags a correction to two exclusion aggregates. This study uses the all-items headline.
+- `flash_ecb.csv` records 34 ECB statements and two Monthly Bulletins that explicitly cite Eurostat’s flash estimate. A statement’s date and the bulletin’s publication month identify the source. Both leave the Eurostat release time and day to the event calendar.
+- Both CSVs contain facts transcribed from public agency documents indexed by Exa. Their hashes cover the checked-in CSVs. The source for each record is the row URL. Capture timestamps record when the indexed evidence was retrieved. A blank publication time means unknown. Later collection of this historical evidence cannot qualify a survey as a pre-release quote.
+
+## Reconciliation
+
+Of the 110 FLS observations, 109 agree with the first-release calendar. The September 2019 extract shows 0.8%. The [1 October announcement](https://ec.europa.eu/eurostat/documents/2995521/10064259/2-01102019-AP-EN.pdf/be3ca391-cb47-9809-e56c-a5e28beb201e) reports 0.9%. The [16 October release](https://ec.europa.eu/eurostat/documents/2995521/10064334/2-16102019-AP-EN.pdf/e8ba482f-f143-dbc2-b724-bd7f78a79153) confirms the 0.9% initial figure in a footnote and publishes 0.8% as final. Both notices were checked on 15 December 2026 at 00:35:35 UTC. The event uses 0.9%.
+
+The additional evidence matches 215 of 216 releases from January 2009 through 1 December 2026, including the warm-up. The archived Eurostat Atom feed in the G10 data independently confirms eight recent releases including the remaining 4 November 2026 release. The table checks actuals across the full period. An official release date or exact time is available for a smaller subset.

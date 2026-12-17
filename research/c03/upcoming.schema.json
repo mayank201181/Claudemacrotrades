@@ -1,0 +1,1766 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "C03 daily release calendar",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "through_utc_exclusive": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "study_cutoff_utc": {
+      "const": "2026-12-14T23:51:24Z"
+    },
+    "scale_start_utc": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "scale_input_cutoff_utc": {
+      "const": "2026-12-14T23:51:24Z"
+    },
+    "scale_as_of": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "window": {
+      "const": "D0"
+    },
+    "shock_sd": {
+      "const": 1
+    },
+    "fx_quote": {
+      "const": "USD_per_local_unit"
+    },
+    "label": {
+      "const": "DESCRIPTIVE"
+    },
+    "calendar_days": {
+      "const": 14
+    },
+    "calendar_seed_last_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "feed_status": {
+      "type": "object"
+    },
+    "event_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/event"
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "as_of",
+    "through_utc_exclusive",
+    "study_cutoff_utc",
+    "scale_start_utc",
+    "scale_input_cutoff_utc",
+    "scale_as_of",
+    "window",
+    "shock_sd",
+    "fx_quote",
+    "label",
+    "calendar_days",
+    "calendar_seed_last_date",
+    "feed_status",
+    "event_count",
+    "events"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "event": {
+      "type": "object",
+      "properties": {
+        "event": {
+          "enum": [
+            "US_CPI",
+            "US_CORE_CPI",
+            "US_NFP",
+            "US_CORE_PCE",
+            "US_RETAIL",
+            "US_ISM",
+            "EA_HICP",
+            "GB_CPI",
+            "GB_SERVICES",
+            "GB_PAY",
+            "GB_UNEMP",
+            "JP_TOKYO_CPI",
+            "JP_CPI",
+            "AU_CPI_M",
+            "AU_CPI_Q",
+            "AU_EMP",
+            "AU_UNEMP",
+            "NZ_CPI",
+            "NZ_UNEMP",
+            "CA_CPI",
+            "CA_EMP",
+            "KR_CPI",
+            "KR_EXPORTS",
+            "CN_CPI",
+            "CN_PPI",
+            "CN_PMI",
+            "CN_TRADE",
+            "IN_CPI",
+            "ID_CPI",
+            "PH_CPI",
+            "TH_CPI",
+            "TW_EXPORTS",
+            "US_FED",
+            "EA_ECB",
+            "GB_BOE",
+            "JP_BOJ",
+            "AU_RBA",
+            "NZ_RBNZ",
+            "CA_BOC",
+            "CH_SNB",
+            "NO_NORGES",
+            "SE_RIKS",
+            "KR_BOK",
+            "IN_RBI",
+            "ID_BI",
+            "PH_BSP",
+            "TH_BOT"
+          ]
+        },
+        "event_name": {
+          "type": "string"
+        },
+        "country": {
+          "enum": [
+            "US",
+            "EA",
+            "GB",
+            "JP",
+            "AU",
+            "NZ",
+            "CA",
+            "KR",
+            "CN",
+            "IN",
+            "ID",
+            "PH",
+            "TH",
+            "TW",
+            "CH",
+            "NO",
+            "SE"
+          ]
+        },
+        "local_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "release_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "release_utc": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "Z$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "type": "string"
+        },
+        "clock_basis": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "press_conference_utc": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "Z$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "conference_source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "previous_release_utc": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "Z$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "indicative_utc": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "Z$"
+          }
+        },
+        "date_only": {
+          "type": "boolean"
+        },
+        "schedule_archive": {
+          "type": "string"
+        },
+        "schedule_commit_utc": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "schedule_sha256": {
+          "type": "string"
+        },
+        "clock_source": {
+          "type": "string"
+        },
+        "clock_commit_utc": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "Z$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "clock_capture_utc": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "Z$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "clock_sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "clock_alternatives": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "consensus": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "capture_utc": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "Z$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "consensus_timing": {
+          "enum": [
+            "pre_release",
+            "date_only",
+            "long_lead",
+            "unavailable",
+            "secondary_majority",
+            "reported_poll",
+            "long_lead_calendar"
+          ]
+        },
+        "capture_basis": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "consensus_commit_utc": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "Z$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "consensus_provider": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "consensus_source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "consensus_locator": {
+          "type": [
+            "string",
+            "integer",
+            "null"
+          ]
+        },
+        "consensus_sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "consensus_event_utc": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "Z$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "consensus_repo_created_utc": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "Z$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "consensus_period": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "consensus_alternatives": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/quote"
+          }
+        },
+        "poll_history": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "reported_market_pricing": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "issuer_confirmation": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "reported_polls": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "as_of": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "study_cutoff_utc": {
+          "const": "2026-12-14T23:51:24Z"
+        },
+        "scale_start_utc": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "quote_age_hours": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "simultaneous": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "US_CPI",
+              "US_CORE_CPI",
+              "US_NFP",
+              "US_CORE_PCE",
+              "US_RETAIL",
+              "US_ISM",
+              "EA_HICP",
+              "GB_CPI",
+              "GB_SERVICES",
+              "GB_PAY",
+              "GB_UNEMP",
+              "JP_TOKYO_CPI",
+              "JP_CPI",
+              "AU_CPI_M",
+              "AU_CPI_Q",
+              "AU_EMP",
+              "AU_UNEMP",
+              "NZ_CPI",
+              "NZ_UNEMP",
+              "CA_CPI",
+              "CA_EMP",
+              "KR_CPI",
+              "KR_EXPORTS",
+              "CN_CPI",
+              "CN_PPI",
+              "CN_PMI",
+              "CN_TRADE",
+              "IN_CPI",
+              "ID_CPI",
+              "PH_CPI",
+              "TH_CPI",
+              "TW_EXPORTS",
+              "US_FED",
+              "EA_ECB",
+              "GB_BOE",
+              "JP_BOJ",
+              "AU_RBA",
+              "NZ_RBNZ",
+              "CA_BOC",
+              "CH_SNB",
+              "NO_NORGES",
+              "SE_RIKS",
+              "KR_BOK",
+              "IN_RBI",
+              "ID_BI",
+              "PH_BSP",
+              "TH_BOT"
+            ]
+          }
+        },
+        "consensus_unit": {
+          "enum": [
+            "percent",
+            "index_pt",
+            "USD_bn",
+            "k_jobs"
+          ]
+        },
+        "surprise_unit": {
+          "enum": [
+            "pp",
+            "bp",
+            "index_pt",
+            "USD_bn",
+            "k_jobs"
+          ]
+        },
+        "step": {
+          "type": "number"
+        },
+        "surprise_1sd": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scale_n": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "scale_nonzero": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "scale_last_pair_utc": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "Z$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "last_release_utc": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "Z$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "strict_scale": {
+          "$ref": "#/$defs/scale"
+        },
+        "current_regime": {
+          "$ref": "#/$defs/regime"
+        },
+        "eligible_joint": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "assets": {
+          "type": "object",
+          "minProperties": 6,
+          "propertyNames": {
+            "enum": [
+              "AU_10Y",
+              "AU_2Y",
+              "AU_EQ",
+              "AU_FX",
+              "BRENT",
+              "CA_10Y",
+              "CA_2Y",
+              "CA_EQ",
+              "CA_FX",
+              "CH_10Y",
+              "CH_2Y",
+              "CH_EQ",
+              "CH_FX",
+              "CN_10Y",
+              "CN_2Y",
+              "CN_EQ",
+              "CN_FX",
+              "DXY",
+              "EA_10Y",
+              "EA_2Y",
+              "EA_EQ",
+              "EA_FX",
+              "GB_10Y",
+              "GB_2Y",
+              "GB_EQ",
+              "GB_FX",
+              "ID_10Y",
+              "ID_2Y",
+              "ID_EQ",
+              "ID_FX",
+              "IN_10Y",
+              "IN_2Y",
+              "IN_EQ",
+              "IN_FX",
+              "JP_10Y",
+              "JP_2Y",
+              "JP_EQ",
+              "JP_FX",
+              "KR_10Y",
+              "KR_2Y",
+              "KR_EQ",
+              "KR_FX",
+              "NO_10Y",
+              "NO_2Y",
+              "NO_EQ",
+              "NO_FX",
+              "NZ_10Y",
+              "NZ_2Y",
+              "NZ_EQ",
+              "NZ_FX",
+              "PH_10Y",
+              "PH_2Y",
+              "PH_EQ",
+              "PH_FX",
+              "SE_10Y",
+              "SE_2Y",
+              "SE_EQ",
+              "SE_FX",
+              "TH_10Y",
+              "TH_2Y",
+              "TH_EQ",
+              "TH_FX",
+              "TW_10Y",
+              "TW_2Y",
+              "TW_EQ",
+              "TW_FX",
+              "US_10Y",
+              "US_2Y",
+              "US_EQ",
+              "VIX"
+            ]
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/asset"
+          }
+        },
+        "tradable_drift": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/drift"
+          }
+        }
+      },
+      "required": [
+        "event",
+        "event_name",
+        "country",
+        "local_date",
+        "release_date",
+        "release_utc",
+        "status",
+        "clock_basis",
+        "source",
+        "press_conference_utc",
+        "conference_source",
+        "previous_release_utc",
+        "indicative_utc",
+        "date_only",
+        "schedule_archive",
+        "schedule_commit_utc",
+        "schedule_sha256",
+        "clock_source",
+        "clock_commit_utc",
+        "clock_capture_utc",
+        "clock_sha256",
+        "clock_alternatives",
+        "consensus",
+        "capture_utc",
+        "consensus_timing",
+        "capture_basis",
+        "consensus_commit_utc",
+        "consensus_provider",
+        "consensus_source",
+        "consensus_locator",
+        "consensus_sha256",
+        "consensus_event_utc",
+        "consensus_repo_created_utc",
+        "consensus_period",
+        "consensus_alternatives",
+        "poll_history",
+        "reported_market_pricing",
+        "issuer_confirmation",
+        "reported_polls",
+        "as_of",
+        "study_cutoff_utc",
+        "scale_start_utc",
+        "quote_age_hours",
+        "simultaneous",
+        "consensus_unit",
+        "surprise_unit",
+        "step",
+        "surprise_1sd",
+        "scale_n",
+        "scale_nonzero",
+        "scale_last_pair_utc",
+        "last_release_utc",
+        "strict_scale",
+        "current_regime",
+        "eligible_joint",
+        "assets",
+        "tradable_drift"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "date_only": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "release_utc": {
+                "const": null
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "release_utc": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "Z$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "consensus_timing": {
+                "const": "pre_release"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "consensus": {
+                "type": "number"
+              },
+              "capture_utc": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "Z$"
+              },
+              "release_utc": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "Z$"
+              },
+              "consensus_commit_utc": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "Z$"
+              },
+              "consensus_event_utc": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "Z$"
+              },
+              "consensus_repo_created_utc": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "Z$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "consensus_timing": {
+                "const": "unavailable"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "consensus": {
+                "const": null
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "consensus": {
+                "type": "number"
+              },
+              "capture_utc": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "Z$"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "quote": {
+      "type": "object",
+      "properties": {
+        "consensus": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "capture_utc": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "Z$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "consensus_timing": {
+          "enum": [
+            "pre_release",
+            "date_only",
+            "long_lead",
+            "unavailable",
+            "secondary_majority",
+            "reported_poll",
+            "long_lead_calendar"
+          ]
+        },
+        "capture_basis": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "consensus_commit_utc": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "Z$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "consensus_provider": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "consensus_source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "consensus_locator": {
+          "type": [
+            "string",
+            "integer",
+            "null"
+          ]
+        },
+        "consensus_sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "consensus_event_utc": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "Z$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "consensus_repo_created_utc": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "Z$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "consensus_period": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "consensus",
+        "capture_utc",
+        "consensus_timing",
+        "capture_basis",
+        "consensus_commit_utc",
+        "consensus_provider",
+        "consensus_source",
+        "consensus_locator",
+        "consensus_sha256",
+        "consensus_event_utc",
+        "consensus_repo_created_utc",
+        "consensus_period"
+      ],
+      "additionalProperties": false
+    },
+    "asset": {
+      "type": "object",
+      "properties": {
+        "unit": {
+          "enum": [
+            "bp",
+            "vol_pt",
+            "log_pct"
+          ]
+        },
+        "tenor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "history_last_utc": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "Z$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "expected_move_1sd": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "working_move_1sd": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "working_regime": {
+          "anyOf": [
+            {
+              "enum": [
+                "all",
+                "hiking",
+                "hold",
+                "cutting",
+                "vix_high",
+                "vix_low",
+                "2012_2019",
+                "2020_2026",
+                "last_3y",
+                "prior_3y",
+                "hiking_vix_high",
+                "hiking_vix_low",
+                "hold_vix_high",
+                "hold_vix_low",
+                "cutting_vix_high",
+                "cutting_vix_low",
+                "pre_only/all",
+                "pre_only/hiking",
+                "pre_only/hold",
+                "pre_only/cutting",
+                "pre_only/vix_high",
+                "pre_only/vix_low",
+                "pre_only/2012_2019",
+                "pre_only/2020_2026",
+                "pre_only/last_3y",
+                "pre_only/prior_3y",
+                "pre_only/hiking_vix_high",
+                "pre_only/hiking_vix_low",
+                "pre_only/hold_vix_high",
+                "pre_only/hold_vix_low",
+                "pre_only/cutting_vix_high",
+                "pre_only/cutting_vix_low"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "working_n": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "working_nonzero": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "working_max_x_weight": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "working_t_hac": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "working_r2": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "working_hit_rate": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "working_residual_sd": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "unavailable_reason": {
+          "enum": [
+            null,
+            "insufficient_support",
+            "missing_sd",
+            "zero_sd"
+          ]
+        },
+        "joint": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/summary"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "policy": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/summary"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "vix": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/summary"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pooled": {
+          "$ref": "#/$defs/summary"
+        },
+        "strict_joint": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/summary"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "strict_pooled": {
+          "$ref": "#/$defs/summary"
+        },
+        "last_3y": {
+          "$ref": "#/$defs/summary"
+        },
+        "prior_3y": {
+          "$ref": "#/$defs/summary"
+        },
+        "pooled_n_raw": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pooled_nonzero_raw": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pooled_move_per_step": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pooled_event_n": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pooled_mean_abs_event": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "n_at_consensus": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "mean_abs_at_consensus": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "unit",
+        "tenor",
+        "history_last_utc",
+        "expected_move_1sd",
+        "working_move_1sd",
+        "working_regime",
+        "working_n",
+        "working_nonzero",
+        "working_max_x_weight",
+        "working_t_hac",
+        "working_r2",
+        "working_hit_rate",
+        "working_residual_sd",
+        "unavailable_reason",
+        "joint",
+        "policy",
+        "vix",
+        "pooled",
+        "strict_joint",
+        "strict_pooled",
+        "last_3y",
+        "prior_3y",
+        "pooled_n_raw",
+        "pooled_nonzero_raw",
+        "pooled_move_per_step",
+        "pooled_event_n",
+        "pooled_mean_abs_event",
+        "n_at_consensus",
+        "mean_abs_at_consensus"
+      ],
+      "additionalProperties": false
+    },
+    "summary": {
+      "type": "object",
+      "properties": {
+        "regime": {
+          "enum": [
+            "all",
+            "hiking",
+            "hold",
+            "cutting",
+            "vix_high",
+            "vix_low",
+            "2012_2019",
+            "2020_2026",
+            "last_3y",
+            "prior_3y",
+            "hiking_vix_high",
+            "hiking_vix_low",
+            "hold_vix_high",
+            "hold_vix_low",
+            "cutting_vix_high",
+            "cutting_vix_low",
+            "pre_only/all",
+            "pre_only/hiking",
+            "pre_only/hold",
+            "pre_only/cutting",
+            "pre_only/vix_high",
+            "pre_only/vix_low",
+            "pre_only/2012_2019",
+            "pre_only/2020_2026",
+            "pre_only/last_3y",
+            "pre_only/prior_3y",
+            "pre_only/hiking_vix_high",
+            "pre_only/hiking_vix_low",
+            "pre_only/hold_vix_high",
+            "pre_only/hold_vix_low",
+            "pre_only/cutting_vix_high",
+            "pre_only/cutting_vix_low"
+          ]
+        },
+        "n": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "nonzero": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "slope_1sd": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "t_hac": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "r2": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "max_x_weight": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "n_raw": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "n_raw_nonzero": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "slope_step": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "t_step_hac": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "n_at_consensus": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "mean_abs_at_consensus": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "regime",
+        "n",
+        "nonzero",
+        "slope_1sd",
+        "t_hac",
+        "r2",
+        "max_x_weight",
+        "n_raw",
+        "n_raw_nonzero",
+        "slope_step",
+        "t_step_hac",
+        "n_at_consensus",
+        "mean_abs_at_consensus"
+      ],
+      "additionalProperties": false
+    },
+    "regime": {
+      "type": "object",
+      "properties": {
+        "policy": {
+          "enum": [
+            null,
+            "hiking",
+            "cutting",
+            "hold"
+          ]
+        },
+        "policy_as_of": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "Z$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "policy_base_as_of": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "Z$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "policy_change_bp": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "vix_regime": {
+          "enum": [
+            null,
+            "vix_high",
+            "vix_low"
+          ]
+        },
+        "vix_as_of": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "vix": {
+          "type": "number"
+        },
+        "vix_median_252": {
+          "type": "number"
+        },
+        "vix_source": {
+          "enum": [
+            "daily",
+            "study_snapshot"
+          ]
+        },
+        "vix_stale_days": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "vix_expected_as_of": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "policy_source": {
+          "enum": [
+            "daily",
+            "study_snapshot"
+          ]
+        },
+        "policy_stale_days": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "joint": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "policy",
+        "policy_as_of",
+        "policy_base_as_of",
+        "policy_change_bp",
+        "vix_regime",
+        "vix_as_of",
+        "vix",
+        "vix_median_252",
+        "vix_source",
+        "vix_stale_days",
+        "vix_expected_as_of",
+        "policy_source",
+        "policy_stale_days",
+        "joint"
+      ],
+      "additionalProperties": false
+    },
+    "scale": {
+      "type": "object",
+      "properties": {
+        "sd_3y": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "n": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "nonzero": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "last_pair_utc": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "Z$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "sd_3y",
+        "n",
+        "nonzero",
+        "last_pair_utc"
+      ],
+      "additionalProperties": false
+    },
+    "drift": {
+      "type": "object",
+      "properties": {
+        "asset": {
+          "type": "string"
+        },
+        "regime": {
+          "enum": [
+            "all",
+            "hiking",
+            "hold",
+            "cutting",
+            "vix_high",
+            "vix_low",
+            "2012_2019",
+            "2020_2026",
+            "last_3y",
+            "prior_3y",
+            "hiking_vix_high",
+            "hiking_vix_low",
+            "hold_vix_high",
+            "hold_vix_low",
+            "cutting_vix_high",
+            "cutting_vix_low",
+            "pre_only/all",
+            "pre_only/hiking",
+            "pre_only/hold",
+            "pre_only/cutting",
+            "pre_only/vix_high",
+            "pre_only/vix_low",
+            "pre_only/2012_2019",
+            "pre_only/2020_2026",
+            "pre_only/last_3y",
+            "pre_only/prior_3y",
+            "pre_only/hiking_vix_high",
+            "pre_only/hiking_vix_low",
+            "pre_only/hold_vix_high",
+            "pre_only/hold_vix_low",
+            "pre_only/cutting_vix_high",
+            "pre_only/cutting_vix_low"
+          ]
+        },
+        "panel": {
+          "enum": [
+            "primary",
+            "pre_only"
+          ]
+        },
+        "stratum": {
+          "enum": [
+            "all",
+            "hiking",
+            "hold",
+            "cutting",
+            "vix_high",
+            "vix_low",
+            "2012_2019",
+            "2020_2026",
+            "last_3y",
+            "prior_3y",
+            "hiking_vix_high",
+            "hiking_vix_low",
+            "hold_vix_high",
+            "hold_vix_low",
+            "cutting_vix_high",
+            "cutting_vix_low"
+          ]
+        },
+        "label": {
+          "const": "TRADABLE DRIFT"
+        },
+        "window": {
+          "const": "DRIFT_1_5"
+        },
+        "direction": {
+          "enum": [
+            "extend",
+            "fade"
+          ]
+        },
+        "unit": {
+          "enum": [
+            "bp",
+            "vol_pt",
+            "log_pct"
+          ]
+        },
+        "is_n": {
+          "type": "integer",
+          "minimum": 8
+        },
+        "oos_n": {
+          "type": "integer",
+          "minimum": 8
+        },
+        "is_mean": {
+          "type": "number"
+        },
+        "oos_mean": {
+          "type": "number"
+        },
+        "oos_q": {
+          "type": "number",
+          "minimum": 0,
+          "exclusiveMaximum": 0.1
+        },
+        "oos_placebo_p": {
+          "type": "number",
+          "minimum": 0,
+          "exclusiveMaximum": 0.05
+        },
+        "matches_state": {
+          "type": "boolean"
+        },
+        "strict_quote_available": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "asset",
+        "regime",
+        "panel",
+        "stratum",
+        "label",
+        "window",
+        "direction",
+        "unit",
+        "is_n",
+        "oos_n",
+        "is_mean",
+        "oos_mean",
+        "oos_q",
+        "oos_placebo_p",
+        "matches_state",
+        "strict_quote_available"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

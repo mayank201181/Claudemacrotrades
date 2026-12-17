@@ -1,0 +1,7 @@
+{
+  "started_utc": "2026-12-15T01:36:09Z",
+  "git_head": "905b905c99764cb05b0eba8a227c3248bfc7c660",
+  "seal_sha256": "4809d99d44a732ab31a19dfba6a386b894137a9d6ed79a2f893ad19c5cd1847d",
+  "run_type": "study",
+  "first_holdout_utc": "2022-01-01T00:00:00Z"
+}
