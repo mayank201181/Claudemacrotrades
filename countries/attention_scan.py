@@ -40,6 +40,11 @@ def identity(r):
         title = title.replace(" GDP", "/GDP")
     if i == "fx_reserves":
         title = "FX reserves, 3m % change"
+    if r["f"].lower().startswith("monthly"):
+        if i == "interbank_3m":
+            title = "3m interbank rate (monthly avg)"
+        elif i.startswith("yield_"):
+            title = i.split("_")[1] + " yield (monthly avg)"
     if i == "core_cpi_mom" and r["f"].lower().startswith("quarter"):
         title = "core CPI q/q"
     # "Policy less CPI y/y" is a spread, not y/y growth of the spread.
@@ -64,8 +69,9 @@ def identity(r):
 def freshness(r, doc, obs):
     """Mirror the tab's source warnings, including decision and release lags."""
     f = r["f"].lower()
+    daily = any(period in f for period in ("daily", "business", "trading"))
     days = (300 if r["b"] == "credit" else 21 if "week" in f else
-            7 if "daily" in f else 75 if "month" in f else 200 if "quarter" in f else 500)
+            7 if daily else 75 if "month" in f else 200 if "quarter" in f else 500)
     expiry = datetime.combine(obs + (days + 1) * DAY, time(), SGT)
     stale = r["st"] != "ok" or any(r.get(k) for k in ("pending", "policy_check", "lag"))
     stale |= (date.fromisoformat(doc["as_of"]) - obs).days > days
@@ -77,7 +83,7 @@ def freshness(r, doc, obs):
             stale = True
         else:
             expiry = min(expiry, datetime.combine(date.fromisoformat(next_day) + DAY, time(), SGT))
-    elif f.startswith("daily") and r["b"] in MARKETS:
+    elif daily and r["b"] in MARKETS:
         stale = True  # calendar check unavailable
     survey = r.get("survey") or {}
     if survey.get("due"):
@@ -168,6 +174,11 @@ def candidates(r, source, hist, doc):
 
     def rank(series, metric):
         grid, lags = slots(series, freq)
+        # Respect the tab's check for a comparable prior, including breaks in
+        # OECD monthly rates. An unavailable comparison is never a zero move.
+        context = r.get("rate_context")
+        if context is not None and (not valid(context.get("bp")) or not context.get("date")):
+            lags = (None, None) if freq == "monthly" else (None, lags[1])
         return score(series[-1][1], grid[:-1], lags=lags, obs_date=obs, as_of=doc["as_of"],
                      tab="countries", item_id=f"{r['c']}|{r['i']}", label=label,
                      stale=stale, x=dict(extra, metric=metric), lookback=f"prior {years}y")

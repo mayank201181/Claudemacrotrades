@@ -1,5 +1,6 @@
 """Synthetic country releases only, including mixed-cadence and revision hazards."""
 from datetime import UTC, date, datetime, time, timedelta
+from hashlib import sha256
 import json
 import math
 import random
@@ -10,6 +11,7 @@ import pytest
 from countries import attention_scan as scan
 from countries.fetch_all import metrics, shift_months
 from countries.market_history import slug
+from research.c11 import check_countries
 
 
 def edition(*, name="cpi_yoy", country="India", freq="monthly", count=125, missing=(),
@@ -149,6 +151,38 @@ def test_semimonthly_no_cross_half_shift():
     grid, lags = scan.slots(inputs, "semimonthly")
     assert lags == (None, 2)
     assert [v for _, v in grid] == [0, 1, 2, 3, 4, None, 6, 7]
+
+
+def test_monthly_rate_comparison_unavailable_after_series_break():
+    r, s, h, doc = fixture = edition(country="Japan", name="interbank_3m", unit="% p.a.")
+    r["rate_context"] = {"basis": "monthly mean"}
+    row = next(scan.candidates(*fixture))
+    assert "monthly avg" in row["label"] and row["chg_1m_sd"] is None
+    stamp, prior = h["p"][-2]
+    r["rate_context"].update(date=stamp, bp=round((s["value"] - prior) * 100, 4))
+    assert next(scan.candidates(*fixture))["chg_1m_sd"] > 0
+
+
+def test_public_recheck_rejects_revised_history_and_drifted_transforms(tmp_path, monkeypatch):
+    r, s, h, doc = edition(country="Japan", name="interbank_3m", unit="% p.a.")
+    spec = dict(country=r["c"], indicator=r["i"], frequency=r["f"], unit=r["u"], module="markets",
+                url="https://sdmx.oecd.org/synthetic", method="GET", discover=False, discover_second=False,
+                params={"kind": "sdmx"})
+    monkeypatch.setattr(check_countries.feeds, "get_batches", lambda *_: pytest.fail("offline replay"))
+    body = b"TIME_PERIOD,OBS_VALUE\r\n" + b"".join(f"{d},{v}\r\n".encode() for d, v in h["p"])
+    digest = sha256(body).hexdigest()
+    s.update(source_url=spec["url"], module=spec["module"], evidence_sha256=digest)
+    key = r["c"], r["i"]
+    path = tmp_path / (digest + ".body")
+    args = ([spec], {key: s}, doc["as_of"], tmp_path)
+    appended = body + (doc["as_of"] + ",1234.5\r\n").encode()
+    path.write_bytes(appended)
+    assert check_countries.direct(*args)[key] == list(map(tuple, h["p"]))
+    path.write_bytes(appended.replace(b"\r\n", b"\n"))
+    assert check_countries.direct(*args) == {}
+    path.write_bytes(body)
+    s["three_month_change"] += .1
+    assert check_countries.direct(*args) == {}
 
 
 def test_unverified_survey_and_mixed_identity():
