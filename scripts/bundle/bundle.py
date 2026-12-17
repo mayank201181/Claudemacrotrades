@@ -280,6 +280,11 @@ def hybrid(today):
     c = get("hybrid-data/evolving/corr_shift.json")
     out.append(f"### 2e CORRELATION SHIFTS (20 sessions vs 250) as of {c.get('as_of')} ({fresh(c.get('as_of'), today)}) · "
                f"{c.get('pairs')} total tested, including related pairs · {c.get('significant')} unrelated pairs with nominal p < 0.05")
+    a = c.get("adjustment")
+    if a and c.get("pairs"):
+        out.append(f"All pairs ({a['shared']} sharing spread legs), ends {a['first_end']} to {a['last_end']} "
+                   f"({fresh(a['first_end'], today)} oldest). Below 5%: nominal {a['nominal']}, "
+                   f"BH {a['bh']}, BY {a['by']} ({a['flips_by']}/{a['flips']} flips).")
     for blk in (c.get("email") or [])[:2]:
         out.append(blk.get("title", ""))
         out += [f"- {x}" for x in (blk.get("lines") or [])[:12]]

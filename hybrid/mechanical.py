@@ -32,6 +32,18 @@ def key(a,b):
     return "__".join(sorted((a,b)))
 
 
+def shared_components(symbols):
+    """Separate from existing exclusions. Compare actual spread legs, never name prefixes."""
+    from .market_sources import SLOPES
+
+    shared = {}
+    for a, b in combinations(sorted(symbols), 2):
+        common = set(SLOPES.get(a, (a,))).intersection(SLOPES.get(b, (b,)))
+        if common:
+            shared[key(a, b)] = sorted(common)
+    return shared
+
+
 def _fx(symbol):
     return (symbol[:3],symbol[3:]) if len(symbol)==6 and {symbol[:3],symbol[3:]}<=CURRENCIES else ()
 

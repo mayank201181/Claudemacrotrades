@@ -160,7 +160,8 @@ def run(cache, previous, out, as_of, workers, fetch_budget, timing=None, *, publ
         t3=time.monotonic()
         from . import mechanical, evolving
         related=mechanical.build(raw,meta,as_of,previous=before.get('related',{}).get('pairs'))
-        relation={'pairs':related,'reasons':mechanical.REASONS}
+        relation={'pairs':related,'reasons':mechanical.REASONS,
+                  'shared':mechanical.shared_components(r['symbol'] for r in meta)}
         ranked=mechanical.rerank_monitor(stage,meta,related)
         evolution=evolving.build(raw,meta,as_of,stage,related,workers=workers,previous=previous)
         from . import corr_shift
