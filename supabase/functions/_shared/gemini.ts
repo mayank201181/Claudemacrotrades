@@ -209,6 +209,8 @@ export function parseGeminiTrades(sectionHtml: string, editionDate?: string | nu
       structure: `${instrument}${size != null ? ` · ${size}R` : ''}${basis ? ` · Gemini levels ${entry} / ${stop} / ${target} are on the forward, shifted by its spot ref ${spotRef} to mark on spot` : ''} · levels as printed by Gemini; R in the app is marked with our prices`,
       thesis, invalidation,
       meta: { source: 'gemini', size_r: size, gemini_entry: entry, gemini_stop: stop, gemini_target: target, spot_ref: spotRef,
+        // The displayed instrument drops parentheses. Retain the forward qualifier for basis checks.
+        ...(fwd ? { gemini_forward: true } : {}),
         gemini_mark: num(seg.match(new RegExp(String.raw`\bMark:?\s*` + N, 'i'))?.[1]),
         // null keys are stripped on write, so these appear only when they apply.
         filled_basis: filled && !printed && editionDate ? 'edition date' : null,

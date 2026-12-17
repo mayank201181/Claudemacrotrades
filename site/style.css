@@ -49,6 +49,11 @@ button.icon { padding: 4px 8px; }
 .seg button.active { background: var(--panel); color: var(--ink); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
 main { max-width: 1240px; margin: 0 auto; padding: 16px; }
 .toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+#sourceSeg { flex-wrap: wrap; max-width: 100%; }
+#digestMeta, #feedMeta { flex: 1 1 100%; min-width: 0; overflow-wrap: anywhere; }
+.deliveries { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(235px, 100%), 1fr)); gap: 8px; margin: 5px 0; }
+.deliveries .edition { padding: 7px 10px; background: var(--panel); border-left: 2px solid var(--line); }
+.deliveries b:not(.ti-lag) { color: var(--ink); }
 select { font: inherit; padding: 5px 8px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); }
 
 /* themes */
@@ -106,6 +111,8 @@ tr.detail td { background: var(--panel-2); }
 .bar > i { position: absolute; top: 0; bottom: 0; border-radius: 3px; }
 
 @media (max-width: 640px) {
+  #analytics > .stat:has(.open-coverage[open]) { grid-column: 1 / -1; }
+  [id^="vd-"] > .small:first-child { position: sticky; left: 8px; }
   .topbar { gap: 8px; padding: 8px 12px; }
   main { padding: 12px; }
   .hide-sm { display: none; }

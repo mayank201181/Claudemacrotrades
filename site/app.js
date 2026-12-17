@@ -308,7 +308,7 @@
     return `No ${missing.map(([, name]) => name).join(' or ')} Macro Takeaways for ${dayLabel(today)} in the dashboard (checked ${sgt.toISOString().slice(11, 16)} SGT). Latest: ${latest}.`;
   }
   const refreshAfter = 10 * 60000;
-  let indexAt = 0, refreshing = false, shareReady = false;
+  let indexAt = 0, refreshing = false, shareReady = false, indexFailed = false;
   async function refreshIndex(resume = false) {
     // Standalone Trades and Grok shares have no dash_index. Wait for their own gate.
     if (document.hidden || refreshing || (!state.index && !shareReady)) return;
@@ -321,11 +321,13 @@
           if (!Array.isArray(next?.digests)) throw new Error();
           if (state.date === datesFor(state.model)[0]) state.date = null;
           state.index = next;
+          indexFailed = false;
           syncChrome();
         } catch {
+          indexFailed = true;
           // A failed index must not suppress independent book and feed refreshes.
           if (state.tab === 'themes' && !feedTab()) {
-            $('#digestMeta').textContent = 'Edition list unavailable · showing previous view';
+            delivery('digest', null, null, [], () => false, 'Edition list unavailable · showing previous view');
             return;
           }
         }
@@ -498,6 +500,140 @@
     carbon: 'Carbon', neon: 'Neon', pipeline_neon: 'Pipeline Neon', prelondon: 'Pre-London 13:00', preny: 'Pre-New York 19:00' };
   const feedState = {};
 
+  // Active editions only. STATUS.md schedule, items 32/50/72, docs/input_map.md
+  // and docs/history.md (Grok crowding moved to daily on 1 Nov). A start isn't a deadline.
+  const editions = {
+    digest: { fable: { target: '08:30', limit: '09:00' }, opus: { target: '08:30', limit: '09:00' } },
+    youtube: { opus: { start: '05:00' }, gemini: {} },
+    podcast: { opus: { start: '06:00' }, gemini: { start: '05:15' } },
+    grok: { chatgpt: {}, grokbot: { start: '06:50' }, crowding: { start: '06:20' } },
+    substack: { gemini: {}, chatgpt: {} },
+    takeaways: { carbon: { start: '07:05' }, neon: { start: '07:20' }, pipeline_neon: { start: '06:45', approximate: true } },
+    intraday: { prelondon: { target: '13:00' }, preny: { target: '19:00', weekdays: true } },
+  };
+  const scheduled = (d, plan) => !plan.weekdays || ![0, 6].includes(new Date(d).getUTCDay());
+  const mins = hm => Number(hm.slice(0, 2)) * 60 + Number(hm.slice(3, 5));
+  const clockOf = minute => String(Math.floor(minute / 60)).padStart(2, '0') + ':' + String(minute % 60).padStart(2, '0');
+  // The last successful parse can be a replay. A share may expose only the send time.
+  // Never keep sections, subjects or IDs in the comparison sample.
+  function receipts(family, d, rows) {
+    const by = new Map();
+    for (const x of rows || []) {
+      const src = family === 'digest' ? x?.model : x?.source;
+      if (!Object.hasOwn(editions[family], src) || x.d !== d || (x.family && x.family !== family)) continue;
+      const sent = observed(x.sent_at) ? Date.parse(x.sent_at) : null;
+      const parsed = observed(x.parsed_at) ? Date.parse(x.parsed_at) : null;
+      const invalid = !!((x.sent_at && sent == null) || (x.parsed_at && parsed == null) || (sent && parsed && sent > parsed));
+      const readable = s => typeof s === 'string' && !!s.replace(/<[^>]*>|&nbsp;|&#160;/gi, '').trim();
+      const content = !!((Array.isArray(x.sections) && x.sections.some(s => readable(s?.html)))
+        || readable(x.intro) || x.themes?.length || x.sixty?.length);
+      const prior = by.get(src);
+      // A replay of an older message can parse after a newer email. Keep
+      // one message intact. Ties with conflicting evidence are unreadable.
+      const order = prior && ((sent ?? parsed ?? 0) - (prior.sent ?? prior.parsed ?? 0)
+        || (parsed ?? 0) - (prior.parsed ?? 0));
+      if (!prior || order > 0) by.set(src, { sent, parsed, content, invalid });
+      else if (!order && (invalid || content !== prior.content || sent !== prior.sent)) prior.invalid = true;
+    }
+    for (const [src, item] of by) if (item.invalid) by.delete(src);
+    return by;
+  }
+
+  function editionStatus(family, src, indexed, history, asAt) {
+    const plan = editions[family][src], today = d10(sgtTime(asAt)), now = mins(sgtTime(asAt).slice(11, 16));
+    let due = today;
+    while (!scheduled(due, plan)) due = shiftDay(due, 1);
+    let prev = shiftDay(due, -1);
+    while (!scheduled(prev, plan)) prev = shiftDay(prev, -1);
+    const days = indexed?.filter(d => scheduled(d, plan));
+    const latest = days?.[0], last = history.get(latest)?.get(src);
+    const received = latest === due;
+    const sample = field => (days || []).filter(d => d < due && d >= shiftDay(today, -14))
+      .map(d => [d, history.get(d)?.get(src)?.[field]])
+      .filter(([d, stamp]) => stamp && d10(sgtTime(stamp)) === d)
+      .slice(0, 5).map(([d, stamp]) => ({ d, m: mins(sgtTime(stamp).slice(11, 16)) }));
+    // Don't mix last parses and sent times. Three earlier editions are the minimum for a median.
+    const parsed = sample('parsed');
+    const field = parsed.length >= 3 && (!received || last?.parsed) ? 'parsed' : 'sent';
+    const prior = field === 'parsed' ? parsed : sample('sent');
+    const times = prior.map(x => x.m).sort((a, b) => a - b), n = prior.length;
+    const usual = n < 3 ? null : Math.round((times[Math.floor((n - 1) / 2)] + times[Math.floor(n / 2)]) / 2);
+    const clock = plan.target ? `target ${plan.target}${plan.limit ? ' · latest ' + plan.limit : ''}`
+      : plan.start ? `starts ${plan.approximate ? '~' : ''}${plan.start}` : 'run time unknown';
+    const deadline = plan.target ? mins(plan.target) : usual == null ? null : Math.max(usual, plan.start ? mins(plan.start) : 0);
+    const missing = !days || (latest && history.has(latest) && !last);
+    let status = 'timing unknown';
+    if (!days) status = 'unreadable index';
+    else if (received) {
+      status = !history.has(latest) ? 'indexed' : missing ? 'unreadable'
+        : last.content ? 'accepted' : ['substack', 'takeaways'].includes(family) ? 'filtered' : 'unreadable';
+    } else if (today < due || (deadline != null && now < deadline) || (plan.start && now < mins(plan.start))) status = 'not due';
+    else if (deadline != null && now > deadline) status = 'delayed';
+    else if (deadline != null) status = 'due';
+    const gap = days?.some(d => d < prev) && !days.includes(prev) ? ` · skipped ${prev} in index (cause unknown)` : '';
+    const mark = received ? last?.[field] : null;
+    const observedMinute = !received ? (due === today && days ? now : null)
+      : mark && d10(sgtTime(mark)) === due ? mins(sgtTime(mark).slice(11, 16)) : null;
+    const delta = observedMinute == null || usual == null ? null : observedMinute - usual;
+    const timing = usual == null ? 'usual time and delay unknown'
+      : `usual ${field === 'parsed' ? 'parse' : 'send'} ${clockOf(usual)} · ${delta == null ? 'delay unknown'
+        : (received ? '' : 'now ') + (delta > 0 ? '+' : '') + delta + ' min'} · median n=${n} (${prior.at(-1).d} to ${prior[0].d})`;
+    return `<span class="edition" data-edition="${src}"><b class="${/delayed|unreadable/.test(status) ? 'ti-lag' : ''}">${esc(SOURCE_NAME[src])} · ${status}</b>
+      <br>Expected ${due} · ${clock}${gap}
+      <br>Last accepted (parse) ${last?.parsed ? sgtTime(last.parsed) : 'unknown'}${last?.sent ? ' · sent ' + sgtTime(last.sent) : ''}
+      ${latest ? ' · edition ' + latest + (missing && !received ? ' unreadable' : '') : ' · no verified edition'}
+      <br>${timing}</span>`;
+  }
+
+  // Show today's delivery even when browsing an archive. Limit comparisons to the selected
+  // family/model, on its existing gated RPC, after the selected edition is on screen.
+  const receiptCache = new WeakMap();
+  function delivery(family, index, date, rows, active, title = '') {
+    const digest = family === 'digest', model = state.model, at = Date.now(), today = sgtToday();
+    if (digest && indexFailed) index = null;
+    const checked = index && (digest ? indexAt : feedState[family]?.at) || at;
+    const box = digest ? $('#digestMeta') : $('#feedMeta');
+    const sources = Object.keys(editions[family]).filter(src => !digest || model === src);
+    const history = receiptCache.get(index) || new Map();
+    if (index) receiptCache.set(index, history);
+    const prefix = digest ? model + '/' : '';
+    const entry = d => prefix + d;
+    if (date) history.set(entry(date), receipts(family, date, rows));
+    const wanted = new Set(), days = {};
+    for (const src of sources) {
+      const dates = (index || []).filter(x => x && markDay(x.d) && x.d <= today &&
+        (digest ? x.model === src : Array.isArray(x.sources) && x.sources.includes(src))).map(x => x.d);
+      if (date && date <= today && history.get(entry(date))?.has(src)) dates.push(date);
+      const incomplete = !digest && index?.some(x => !Array.isArray(x.sources));
+      days[src] = !index || (incomplete && !dates.includes(today)) ? null
+        : [...new Set(dates)].filter(d => scheduled(d, editions[family][src])).sort().reverse();
+      if (days[src]?.length) wanted.add(days[src][0]);
+    }
+    for (const src of sources) for (const d of days[src]?.slice(0, 6) || []) if (d >= shiftDay(today, -14)) wanted.add(d);
+    const paint = () => {
+      const records = new Map([...wanted].filter(d => history.has(entry(d))).map(d => [d, history.get(entry(d))]));
+      box.innerHTML = esc(title) + `<span class="deliveries">${sources.map(src =>
+        editionStatus(family, src, days[src], records, at)).join('')}</span>SGT · checked ${sgtTime(checked)} · last parse may include replays.`;
+    };
+    paint();
+    if (digest && SHARE && !ALL) return; // stripped digest RPC omits both clocks
+    async function load(d) {
+      try {
+        const detail = digest ? [await rpc('dash_digest', { p_model: model, p_d: d })]
+          : await rpc('dash_feed', { p_family: family, p_d: d });
+        if (active()) history.set(entry(d), receipts(family, d, detail));
+      } catch { if (active()) history.set(entry(d), null); }
+    }
+    const work = [...wanted].filter(d => !history.has(entry(d))).slice(0, 8);
+    async function gather() {
+      while (active() && work.length && !(digest && indexFailed)) {
+        await Promise.all(work.splice(0, 2).map(load));
+        if (active() && !(digest && indexFailed)) paint();
+      }
+    }
+    if (work.length) gather();
+  }
+
   async function renderFeed(family, force = false) {
     if (feedTab() !== family) return; // a previous family's date control may still be settling
     const my = ++seq;
@@ -514,19 +650,20 @@
         if (!active()) return;
         if (!Array.isArray(next)) throw new Error();
         if (fs.date === fs.index?.[0]?.d) fs.date = null;
-        fs.index = next;
+        fs.index = next.filter(x => markDay(x?.d) && x.d <= sgtToday());
         fs.at = Date.now();
         fs.rows = {};
       } catch {
         if (active()) {
           fs.at = 0;
+          delivery(family, null, null, [], active);
           failedRead('feed', () => renderFeed(family, true));
         }
         return;
       }
     }
     const ds = fs.index.map((x) => x.d);
-    if (!ds.length) { $('#feedBody').innerHTML = `<div class="card empty">No ${esc(FEEDS[family].name)} emails ingested yet.</div>`; $('#feedDate').innerHTML = ''; $('#sourceSeg').innerHTML = ''; return; }
+    if (!ds.length) { delivery(family, fs.index, null, [], active); $('#feedBody').innerHTML = `<div class="card empty">No ${esc(FEEDS[family].name)} emails ingested yet.</div>`; $('#feedDate').innerHTML = ''; $('#sourceSeg').innerHTML = ''; return; }
     if (!fs.date || !ds.includes(fs.date)) fs.date = ds[0];
     $('#feedDate').innerHTML = ds.map((d) => `<option value="${d}" ${d === fs.date ? 'selected' : ''}>${dayLabel(d)}${d === ds[0] ? ' · latest' : ''}</option>`).join('');
     $('#feedDate').onchange = (e) => { fs.date = e.target.value; renderFeed(family); };
@@ -540,13 +677,17 @@
       const next = fs.rows[key] || await rpc('dash_feed', { p_family: family, p_d: key });
       if (!active()) return;
       if (!Array.isArray(next)) throw new Error();
-      fs.rows[key] = next;
+      fs.rows[key] = next.filter(x => x?.source && (!x.d || x.d === key) && (!x.family || x.family === family));
     } catch {
-      if (active()) failedRead('feed', () => renderFeed(family, true));
+      if (active()) {
+        delivery(family, fs.index, key, [], active, 'Selected edition unreadable');
+        failedRead('feed', () => renderFeed(family, true));
+      }
       return;
     }
     const rows = fs.rows[key] || [];
     if (!rows.length) {
+      delivery(family, fs.index, key, [], active, 'Selected edition unreadable');
       $('#feedBody').innerHTML = '<div class="card empty">Nothing for this date.</div>';
       return;
     }
@@ -554,11 +695,12 @@
     const pref = [fs.source, state.model, 'preny', 'prelondon', 'carbon', 'opus', 'fable', 'chatgpt', 'grokbot', 'gemini', 'claude'];
     const src = pref.find((s) => s && sources.includes(s)) || sources[0];
     // Only a click pins a source. An automatic Pre-London choice should advance when Pre-NY arrives.
-    $('#sourceSeg').innerHTML = sources.length > 1 ? sources.map((s) => `<button data-src="${s}" class="${s === src ? 'active' : ''}">${esc(SOURCE_NAME[s] || s)}</button>`).join('') : '';
+    $('#sourceSeg').innerHTML = sources.length > 1 ? sources.map((s) => `<button data-src="${esc(s)}" class="${s === src ? 'active' : ''}">${esc(SOURCE_NAME[s] || s)}</button>`).join('') : '';
     $('#sourceSeg').hidden = sources.length < 2;
     document.querySelectorAll('#sourceSeg button').forEach((b) => (b.onclick = () => { fs.source = b.dataset.src; renderFeed(family); }));
     const parts = rows.filter((r) => r.source === src);
-    $('#feedMeta').textContent = `${SOURCE_NAME[src] || src} · ${parts.length > 1 ? parts.length + ' emails' : (parts[0]?.subject || '').replace(/^.*?—\s*/, '').slice(0, 80)}`;
+    const listed = Object.hasOwn(editions[family], src) ? '' : ' · outside active list, timing unknown';
+    delivery(family, fs.index, key, rows, active, `Viewing ${SOURCE_NAME[src] || src} · ${key}${listed}`);
     const qOnly = family === 'takeaways' && state.tab === 'questions';
     const openRe = qOnly ? /question|qxx/i : FEEDS[family].open;
     const included = s => !qOnly || /question|qxx|brier|scorecard/i.test(s.title);
@@ -631,7 +773,7 @@
   }
 
   // ---------- themes ----------
-  const datesFor = (m) => (state.index?.digests || []).filter((x) => x.model === m).map((x) => x.d);
+  const datesFor = (m) => (state.index?.digests || []).filter((x) => x?.model === m && markDay(x.d) && x.d <= sgtToday()).map((x) => x.d);
   $('#dateSel').onchange = (e) => { state.date = e.target.value; renderThemes(); };
   $('#prevDay').onclick = () => step(1);
   $('#nextDay').onclick = () => step(-1);
@@ -639,23 +781,28 @@
 
   async function renderThemes() {
     const my = ++seq;
+    const active = () => my === seq && state.tab === 'themes' && !feedTab();
+    const status = (g, title) => delivery('digest', state.index?.digests, g || title ? state.date : null, g ? [g] : [], active, title);
     $('#digestMeta').textContent = '';
     const ds = datesFor(state.model);
-    if (!ds.length) { $('#themesBody').innerHTML = '<div class="card empty">No digests ingested for this model yet.</div>'; $('#dateSel').innerHTML = ''; return; }
+    if (!ds.length) { status(); $('#themesBody').innerHTML = '<div class="card empty">No digests ingested for this model yet.</div>'; $('#dateSel').innerHTML = ''; return; }
     if (!state.date || !ds.includes(state.date)) state.date = ds[0];
     $('#dateSel').innerHTML = ds.map((d) => `<option value="${d}" ${d === state.date ? 'selected' : ''}>${dayLabel(d)}${d === ds[0] ? ' · latest' : ''}</option>`).join('');
     $('#themesBody').innerHTML = '<div class="muted">Loading…</div>';
-    const active = () => my === seq && state.tab === 'themes' && !feedTab();
     let g;
     try {
       g = await rpc('dash_digest', { p_model: state.model, p_d: state.date });
+      if ((g?.model && g.model !== state.model) || (g?.d && g.d !== state.date)) throw new Error();
     } catch {
-      if (active()) failedRead('themes', renderThemes);
+      if (active()) {
+        status(null, 'Selected edition unreadable');
+        failedRead('themes', renderThemes);
+      }
       return;
     }
     if (!active()) return;
-    if (!g) { $('#themesBody').innerHTML = '<div class="card empty">Not found.</div>'; return; }
-    $('#digestMeta').textContent = `built ${g.built || '—'} SGT`;
+    if (!g) { status(null, 'Selected edition unreadable'); $('#themesBody').innerHTML = '<div class="card empty">Not found.</div>'; return; }
+    status(g, `Viewing ${state.date} · built ${g.built || '—'} SGT`);
     const sub = (g.subject || '').split('|').slice(1).join('|').trim();
     const secs = (g.sections || []).filter((s) => s.key !== 'themes_intro' &&
       (['radar', 'tape', 'ledger', 'synthesis', 'stances', 'odds'].includes(s.key) || /ODDS BOARD/i.test(s.title || '')));
@@ -944,6 +1091,116 @@
       + (weekly.length ? ` · ${weekly.length > 1 ? 'oldest ' : ''}weekly mark ${esc(weekly[0])}` : '');
     return { fresh, unmarked, total, note };
   }
+
+  function cardInstant(value) {
+    if (observed(value)) return Date.parse(value);
+    const m = /^(\d{4}-\d\d-\d\d)\s+([01]?\d|2[0-3]):([0-5]\d)\s*SGT\b/.exec(value);
+    return m && markDay(m[1]) ? Date.parse(m[1]) + ((+m[2] - 8) * 60 + +m[3]) * 60000 : NaN;
+  }
+  // Break down one sleeve at a time. dash_trades has just one live row per card.
+  // Its previous complete daily R uses the same risk (or premium) as the hourly R.
+  // A frozen payoff overwrites daily_r too, so it cannot supply a preceding value.
+  function openCoverage(sleeve, data) {
+    const open = sleeve.filter(t => t.status === 'open');
+    if (!open.length) return '';
+    const date = data.asof || sgtToday(), start = data.period ? data.period.year + '-01-01' : '';
+    const groups = new Map(), priorDates = new Set();
+    const totals = (cards, f) => cards.length
+      ? fmtR(cards.reduce((sum, t) => sum + f(t), 0)) + sizedSum(cards, f) : '—';
+    let included = 0;
+    const missing = [], excluded = [], unpriced = [], noCut = [];
+    const ids = cards => cards.map(t => esc(t.pid || '?')).join(', ');
+    const unmapped = t => !t.proxy && !!t.meta?.proxy_unmapped;
+    const badBasis = open.filter(t => (t.model === 'gemini' || t.meta?.source === 'gemini')
+      && (t.meta?.gemini_forward || /NDF|Forward|Fwd/i.test([t.title, t.structure].join(' ')))
+      && (!markedR(t.meta?.spot_ref) || t.meta.spot_ref <= 0 || !markedR(t.entry)
+        || +t.entry !== Math.round(+t.meta.spot_ref * 1e6) / 1e6));
+    for (const t of open) {
+      const live = !data.asof && hasLiveR(t) && t.live;
+      const m = t.marks?.at(-1);
+      const frozen = live && (live.touched_at != null || live.settled_px != null);
+      const fx = /^(?:[A-Z]{3}){1,2}=X$/i.test(t.proxy?.trim());
+      let ms = live && Date.parse(live.touched_at || live.as_of);
+      if (live && live.settled_px != null) {
+        // The mark timestamp keeps rolling after settlement. Only a direct FX
+        // cut certifies a settlement instant. A daily fallback has no such clock.
+        ms = fx ? cardInstant(t.meta?.cut) : NaN;
+        if (!Number.isFinite(ms) || ms > Date.now() || ms > Date.parse(live.as_of) + 3600000 || live.touched_at) {
+          noCut.push(t); unpriced.push(t); continue;
+        }
+      }
+      const stamp = live && sgtTime(ms);
+      const on = live ? d10(stamp) : m?.d;
+      if (!data.asof && staleTxt(t)) { excluded.push(t); continue; }
+      if (badBasis.includes(t)) continue;
+      const fill = d10(t.filled), stampFill = cardInstant(t.filled);
+      if (unmapped(t) || !Number.isFinite(curR(t)) || !markDay(on) || on > date || !markDay(fill)
+          || (t.filled !== fill && !Number.isFinite(stampFill)) || stampFill > Date.now() ||
+          (live ? fill > on || stampFill > ms : !weeklyDate(t, m) || !markedR(m.r))) {
+        unpriced.push(t); continue;
+      }
+      // Keep the original total and its explicit full-R fallback intact. No ITD in YTD components.
+      if (t.carry?.missing || on < start || (start && !markDay(fill) && !t.carry)) { missing.push(t); continue; }
+      const basis = isConvex(t) ? (live ? 'Modeled' : 'Modeled book') : live ? 'Hourly'
+        : t.tclass === 'macro' ? 'Weekly' : 'Book';
+      if (!groups.has(basis)) groups.set(basis, []);
+      const row = { t, at: stamp || on, frozen };
+      groups.get(basis).push(row);
+      included++;
+      // Require a unique identity, an earlier session after the fill, and no intervening roll.
+      const prev = live ? { d: live.daily_close_d, r: live.daily_r } : t.marks.at(-2);
+      if (markDay(prev?.d) && prev.d >= start && prev.d < on) priorDates.add(prev.d);
+      if (frozen || !t.pid || open.filter(c => c.pid === t.pid).length !== 1
+          || !markDay(fill) || !markDay(prev?.d) || !markedR(prev.r) || prev.d <= fill || prev.d < start
+          || prev.d >= on || (!live && /^year-end mark/.test(m.note))
+          || (live && fx && sessionTime(ms, true) < Date.parse(prev.d) + 86400000)
+          || (t.log || []).some(x => x.d >= prev.d && x.d <= on && /\broll(?:ed|ing)?\b/i.test(x.text))) continue;
+      row.prev = prev;
+    }
+    const lines = [];
+    for (const [basis, rows] of groups) {
+      const oldest = rows.map(x => x.at).sort()[0];
+      const frozen = rows.filter(x => x.frozen).length;
+      const lag = (Date.parse(date) - Date.parse(d10(oldest))) / 86400000;
+      lines.push(`<b>${basis}</b> · ${rows.length} · ${totals(rows.map(x => x.t), curR)} · oldest ${oldest}`
+        + (lag ? ` (${lag}d old)` : '') + (frozen ? ` · ${frozen} frozen` : ''));
+      const matched = rows.filter(x => x.prev);
+      const windows = new Set(matched.map(x => x.prev.d + ' → ' + d10(x.at)));
+      for (const window of windows) {
+        const pair = new Map(matched.filter(x => x.prev.d + ' → ' + d10(x.at) === window).map(x => [x.t, Number(x.prev.r)]));
+        const change = totals([...pair.keys()], t => curR(t) - pair.get(t));
+        lines.push(`${window} vs ${rows[0].at.includes('SGT') ? 'daily close' : 'prior book'} · ${pair.size} matched · Δ ${change}`);
+      }
+      if (matched.length < rows.length) lines.push(`${rows.length - matched.length} without a comparable prior · ${ids(rows.filter(x => !x.prev).map(x => x.t))}`);
+    }
+    const noBase = open.filter(t => t.carry?.missing || missing.includes(t));
+    const noMap = open.filter(unmapped), noProxy = open.filter(t => !t.proxy && !unmapped(t));
+    if (badBasis.length) lines.push(`${badBasis.length} missing or inconsistent forward spot basis · ${ids(badBasis)} · excluded from split and change only, headline may include them`);
+    if (open.some(t => t.model === 'gemini')) lines.push('Forward checks use the stored qualifier or instrument label. Older records can lack both.');
+    lines.push(`${excluded.length} excluded for lag · ${unpriced.length} unpriced or invalid · ${noBase.length} missing period basis`);
+    lines.push(`Flags can overlap · ${noMap.length} unmapped (excluded) · ${noProxy.length} without proxy`);
+    for (const [label, cards] of [['Lag', excluded], ['Unpriced or invalid', unpriced], ['Settlement time unavailable', noCut], ['Missing period basis', noBase],
+      ['Unmapped', noMap], ['No proxy', noProxy]]) if (cards.length) lines.push(`${label} · ${ids(cards)}`);
+    // Membership is a book-date comparison, not an inference about intraday fill or exit order.
+    for (const d of [...priorDates].sort()) {
+      let entered = 0, left = 0, unknown = 0;
+      for (const t of sleeve) {
+        const fill = d10(t.filled), end = endOf(t);
+        if (t.status === 'open') {
+          if (!markDay(fill) || fill > date || cardInstant(t.filled) > Date.now()) unknown++;
+          else if (fill > d) entered++;
+        } else if (isClosed(t)) {
+          if (!markDay(end) || !markDay(fill) || end < fill || end > date) unknown++;
+          else if (fill <= d && end > d && end <= date) left++;
+        }
+      }
+      lines.push(`Whole sleeve vs ${d} by book date · ${entered} new · ${left} left · ${unknown} unknown`);
+    }
+    if (!priorDates.size) lines.push('No matched change · prior membership unknown');
+    return `<details class="small open-coverage" style="margin-top:6px;overflow-wrap:anywhere">
+      <summary>Valuation · ${included}/${open.length} included · ${esc(date)}</summary>
+      ${lines.map(s => `<div style="margin-top:5px">${s}</div>`).join('')}</details>`;
+  }
   function convexityStat(trades, asof) {
     const cx = trades.filter(isConvex);
     if (!cx.length) return null;
@@ -1024,7 +1281,7 @@
     const ideaDays = dayset.size;
     const proposed = all.filter((t) => !isDurable(t) && t.opened && dayset.has(String(t.opened).slice(0, 10))).length;
     const passRate = proposed + notCarded.length ? (100 * proposed) / (proposed + notCarded.length) : null;
-    const stat = (k, v, s, c = '') => `<div class="stat"><div class="k">${k}</div><div class="v ${c}">${v}</div><div class="s">${s}</div></div>`;
+    const stat = (k, v, s, c = '', detail = '') => `<div class="stat"><div class="k">${k}</div><div class="v ${c}">${v}</div><div class="s">${s}</div>${detail}</div>`;
     $('#analytics').innerHTML = [
       staleBanner(data),
       stat('Closed', `${scored.length}`, `${wins} win${wins === 1 ? '' : 's'}${flats ? ` · ${flats} flat` : ''} · ${missed} missed${voided ? ` · ${voided} void` : ''}${vetoed ? ` · ${vetoed} vetoed` : ''}${noRes ? ` · ${noRes} no result, not counted` : ''}`),
@@ -1036,16 +1293,16 @@
         const inner = [dOpen ? `${dOpen} durable` : '', cOpen ? `${cOpen} convexity` : ''].filter(Boolean).join(', ');
         const v = `${open.length + dOpen + cOpen}${inner ? ` <span class="small">(${inner})</span>` : ''}${pending.length ? ` +${pending.length}p` : ''}`;
         const what = inner ? `the other ${open.length}` : '';
-        return stat('Open', v, !open.length ? (inner ? 'no daily trade open' : 'none open') : unmarked ? `${unmarked} of ${open.length} not marked yet` : `${what ? what + ' ' : ''}marked ${fmtR(openR)} ${data.asof ? 'at that day\'s marks' : 'now'}${note}${sizedSum(fresh, curR)}`, cls(openR));
+        return stat('Open', v, !open.length ? (inner ? 'no daily trade open' : 'none open') : unmarked ? `${unmarked} of ${open.length} not marked yet` : `${what ? what + ' ' : ''}marked ${fmtR(openR)} ${data.asof ? 'at that day\'s marks' : 'now'}${note}${sizedSum(fresh, curR)}`, cls(openR), openCoverage(trades, data));
       })(),
-      cx ? stat('Convexity', fmtR(cx.cum), `${cx.html} · 1R = premium, never summed with linear R`, cls(cx.cum)) : '',
+      cx ? stat('Convexity', fmtR(cx.cum), `${cx.html} · 1R = premium, never summed with linear R`, cls(cx.cum), openCoverage(all.filter(isConvex), data)) : '',
       tw ? stat('FX option twins', tw.n ? `${fmtR(tw.twin)} vs ${fmtR(tw.card)}` : '—', `average R since inception of the option against its card, ${tw.n} finished pair${tw.n === 1 ? '' : 's'} · ${tw.running} running · R18 trial, outside the book`) : '',
       dur.length ? (() => {
         const dc = dur.filter(isClosed), dop = dur.filter((t) => t.status === 'open'), dpe = dur.filter((t) => t.status === 'pending');
         const ds = dc.filter((t) => !noResult(t)), dno = dc.length - ds.length;
         const dcum = ds.reduce((a, t) => a + n(t.result_r), 0);
         const marks = openMarks(dop, data.asof);
-        return stat('Durable (3-month)', fmtR(dcum), `${ds.length} closed, ${ds.filter((t) => n(t.result_r) > 0).length} won${dno ? ` · ${dno} no result, not counted` : ''}${sizedSum(ds, (t) => t.result_r) && sizedSum(ds, (t) => t.result_r) + ' realised'} · ${dop.length} open${dpe.length ? ` +${dpe.length}p` : ''}${dop.length ? `, marked ${fmtR(marks.total)}${marks.note}` : ''} · not in the figures beside it`, cls(dcum));
+        return stat('Durable (3-month)', fmtR(dcum), `${ds.length} closed, ${ds.filter((t) => n(t.result_r) > 0).length} won${dno ? ` · ${dno} no result, not counted` : ''}${sizedSum(ds, (t) => t.result_r) && sizedSum(ds, (t) => t.result_r) + ' realised'} · ${dop.length} open${dpe.length ? ` +${dpe.length}p` : ''}${dop.length ? `, marked ${fmtR(marks.total)}${marks.note}` : ''} · not in the figures beside it`, cls(dcum), openCoverage(dur, data));
       })() : '',
       stat('Gate pass rate', passRate == null ? '—' : `${passRate.toFixed(0)}%`, `${proposed} carded vs ${notCarded.length} rejected (${ideaDays} days)`),
       stat('Rejected ideas, +5d', avg(priced, (x) => n(x.outcome.ret5)) == null ? '—' : `${fmt(avg(priced, (x) => n(x.outcome.ret5)))} ATR`, `n=${priced.length} · ${priced.filter((x) => n(x.outcome.ret5) > 0).length} moved their way`),
@@ -1337,6 +1594,13 @@
   const arrowOf = (v) => ({ 2: '↑↑', 1: '↑', 0: '↔', '-1': '↓', '-2': '↓↓' }[String(v)] ?? '');
   const verdictPill = (v) => (v ? `<span class="pill ${v === 'HIT' ? 'open' : v === 'MISS' ? 'missed' : 'closed'}">${esc(v)}</span>` : '<span class="muted">—</span>');
   const statBox = (k, v, s, c = '') => `<div class="stat"><div class="k">${k}</div><div class="v ${c}">${v}</div><div class="s">${s}</div></div>`;
+  const points = (difference, count) => Number.isFinite(difference) && count > 0
+    ? `${difference > 0 ? '+' : ''}${(100 * difference / count).toFixed(1)} pp` : '—';
+  const dateSpan = days => {
+    const valid = days.filter(markDay).sort();
+    return !valid.length ? 'dates unknown' : valid[0] === valid.at(-1) ? valid[0] : `${valid[0]} – ${valid.at(-1)}`;
+  };
+  const shiftDay = (day, n) => new Date(Date.parse(day) + n * 86400000).toISOString().slice(0, 10);
 
   async function renderScores(tab, force = false) {
     const body = $('#scoresBody');
@@ -1348,6 +1612,7 @@
         const data = await rpc(SCORES[tab], tab === 'voices' ? { p_scope: vscope() } : undefined);
         if (!active()) return; // guard the cache as well as the visible panel
         if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error();
+        if (tab === 'voices' && (data.scope || 'all') !== vscope()) throw new Error();
         scoreCache[key] = { at: Date.now(), data };
       } catch {
         if (active()) {
@@ -1361,6 +1626,54 @@
     if (tab === 'questions') renderQuestions(d); else if (tab === 'voices') renderVoices(d); else renderReview(d);
   }
 
+  // The RPC grades opening +2 and scheduled resolution −2 independently. Do not
+  // call an opening grade early when its window includes the actual resolution.
+  function questionPairs(qs, field, today) {
+    const eligible = qs.filter(q => ['open', 'awaiting', 'resolved'].includes(q.status));
+    const resolved = eligible.filter(q => q.status === 'resolved');
+    let hits = 0, no = 0, flat = 0, absent = 0, withheld = 0;
+    const dates = [];
+    for (const q of resolved) {
+      const verdict = q[field];
+      if (!markDay(q.closed) || q.closed > today || !['YES', 'NO'].includes(q.outcome)
+          || (q.opened && (!markDay(q.opened) || q.opened > q.closed))
+          || (q.first_arrow && (!markDay(q.first_arrow) || q.first_arrow > q.closed || (q.opened && q.first_arrow < q.opened)))
+          || (field === 'verdict' && !q.printed_verdict && (
+            (q.last_move != null && (!markDay(q.last_move) || q.last_move > q.closed))
+            || [q.days, q.state_days].some(rows => rows != null && (!Array.isArray(rows)
+              || rows.some(x => !markDay(x?.d) || x.d > q.closed || (q.opened && x.d < q.opened))))))) { withheld++; continue; }
+      if (field !== 'verdict') {
+        const early = field === 'verdict_early', day = early ? q.opened : q.resolves;
+        if (!markDay(day) || (q.resolves && !markDay(q.resolves))) { withheld++; continue; }
+        const cutoff = shiftDay(day, early ? 2 : -2);
+        if (cutoff >= q.closed || (early && q.resolves && cutoff >= q.resolves)
+            || (!early && cutoff > shiftDay(q.closed, -2))) { withheld++; continue; }
+        if (verdict != null && (!markDay(q.first_arrow) || q.first_arrow > cutoff)) { withheld++; continue; }
+      }
+      if (verdict == null) { absent++; continue; }
+      if (verdict === 'FLAT') { flat++; continue; }
+      if (verdict !== 'HIT' && verdict !== 'MISS') { withheld++; continue; }
+      dates.push(q.closed);
+      if (verdict === 'HIT') hits++;
+      if (q.outcome === 'NO') no++;
+    }
+    return { eligible: eligible.length, resolved: resolved.length, hits, no, flat, absent, withheld, scored: dates.length, dates: dateSpan(dates) };
+  }
+
+  function matchedQuestions(qs, model) {
+    const readAt = scoreCache.questions?.at || Date.now();
+    return `<h2 class="sec" style="margin-top:16px">${esc(SOURCE_NAME[model] || model)} · matched directions</h2>
+      <div class="dgrid">${[['Opening +2d', 'verdict_early'], ['≥2d out', 'verdict_lead2'], ['Final', 'verdict']].map(([label, field]) => {
+        const x = questionPairs(qs, field, sgtTime(readAt).slice(0, 10));
+        return `<div class="card small"><b>${label} · ${points(x.hits - x.no, x.scored)}</b>${x.scored < 10 ? ' · sparse' : ''}
+          <div>Calls ${x.hits}/${x.scored} (${pct(x.hits, x.scored)}) · always-NO ${x.no}/${x.scored} (${pct(x.no, x.scored)})</div>
+          <div>${x.eligible} eligible · ${x.resolved} resolved · ${x.scored} scored (${pct(x.scored, x.resolved)} of resolved)</div>
+          <div>${x.flat} flat · ${x.absent} no lean · ${x.withheld} withheld</div>
+          <div class="muted">Paired closes ${x.dates}</div></div>`;
+      }).join('')}</div>
+      <p class="note">Read ${sgtTime(readAt)}. Eligible excludes retired questions. Only dated YES/NO outcomes with a directional verdict enter both rates. Unverified outcomes, dates and early windows reaching the close are withheld. Sparse below 10 pairs.</p>`;
+  }
+
   // Questions: the odds engine's yes/no questions, scored three ways — as printed (sign of all arrows),
   // on arrows written at least two days before the resolve date (late arrows often just watch the
   // outcome arrive), and against an "always NO" baseline (most level questions resolve NO).
@@ -1371,6 +1684,7 @@
     const hit = cnt(res, 'HIT'), miss = cnt(res, 'MISS'), flat = cnt(res, 'FLAT');
     const noBase = res.filter((q) => q.outcome === 'NO').length;
     const lead = res.filter((q) => q.verdict_lead2);
+    const early = questionPairs(qs, 'verdict_lead2', sgtTime(scoreCache.questions?.at || Date.now()).slice(0, 10));
     const lh = cnt(lead, 'HIT', 'verdict_lead2'), lm = cnt(lead, 'MISS', 'verdict_lead2');
     const arrowsAll = res.reduce((a, q) => a + (q.arrows_all || 0), 0), arrowsLate = res.reduce((a, q) => a + (q.arrows_late || 0), 0);
     const am = res.filter((q) => q.against_market), amh = am.filter((q) => q.verdict === 'HIT').length;
@@ -1394,13 +1708,14 @@
     $('#scoresBody').innerHTML = `
       <div class="analytics">
         ${statBox('Resolved', res.length, `${hit} hit · ${miss} miss · ${flat} flat`)}
-        ${statBox('Hit rate', pct(hit, res.length), `always-NO baseline ${pct(noBase, res.length)}`)}
-        ${statBox('Early lean (≥2 days out)', lead.length ? pct(lh, lead.length) : '—', `${lh} hit · ${lm} miss of ${lead.length}`)}
+        ${statBox('Hit rate · all outcomes', pct(hit, res.length), `always-NO baseline ${pct(noBase, res.length)}`)}
+        ${statBox('Early lean (≥2 days out)', lead.length ? pct(lh, lead.length) : '—', `${lh} hit · ${lm} miss of ${lead.length} incl flats · matched vs always-NO ${points(early.hits - early.no, early.scored)} (n=${early.scored})`)}
         ${statBox('Arrows in the last 2 days', pct(arrowsLate, arrowsAll), 'share of all arrows on resolved questions')}
         ${statBox('Against the market', am.length ? `${amh}/${am.length}` : '0', 'calls leaning away from the implied odds')}
         ${statBox('Open', open.length, sc ? `routine scorecard: ${sc.hit}/${sc.resolved} hit` : '')}
       </div>
       <p class="note">${esc(read)} Every arrow is the routine's own, lifted from the digests and the brief-state file; nothing is re-judged here.</p>
+      ${matchedQuestions(qs, state.model)}
       <h2 class="sec" style="margin-top:16px">Open questions</h2>
       <div class="tablewrap"><table class="grid"><thead><tr><th>Q</th><th>Question</th><th>Resolves</th><th>Net</th><th>Last implied</th><th>Last arrow</th></tr></thead>
         <tbody>${open.map((q) => qrow(q, false)).join('') || '<tr><td colspan="6" class="muted">none</td></tr>'}</tbody></table></div>
@@ -1432,6 +1747,159 @@
       ${days ? `<table class="grid"><thead><tr><th>Day</th><th>Net</th><th>Implied</th><th>Evidence</th></tr></thead><tbody>${days}</tbody></table>` : '<div class="muted small">No tagged days in the ingested digests.</div>'}`;
   }
 
+  // Same independent clusters as the scorer (007, series_meta). Directions
+  // stay in the quoted market's convention, including VIX and yields.
+  const marketGroups = new Map(Object.entries({
+    OIL: 'CM_BRENT.CLOSE CM_DUBAI.CLOSE CM_WTI.CLOSE', PM: 'CM_GOLD.CLOSE CM_SILVER.CLOSE',
+    CNEQ: 'EQ_CSI300.CLOSE EQ_HSI.CLOSE', JPEQ: 'EQ_N225.CLOSE EQ_TOPIX.CLOSE',
+    USEQ: 'EQ_NDX.CLOSE EQ_SPX.CLOSE EQ_SPX.SOX EQ_SPX.VIX', CNH: 'FX_USDCNH.CLOSE FX_USDCNH.USDCNY',
+    ACGB: 'RT_ACGB10.CLOSE RT_ACGB3.CLOSE', BUND: 'RT_BUND10.CLOSE RT_BUND2.CLOSE',
+    CAN: 'RT_CAN10.CLOSE RT_CAN2.CLOSE', GILT: 'RT_GILT10.CLOSE RT_GILT2.CLOSE',
+    JGB: 'RT_JGB10.CLOSE RT_JGB2.CLOSE RT_JGB30.CLOSE', KTB: 'RT_KTB10.CLOSE RT_KTB3.CLOSE',
+    SWED: 'RT_SWED10.CLOSE RT_SWED2.CLOSE',
+    UST: 'RT_UST10.CLOSE RT_UST10.REAL10 RT_UST2.CLOSE RT_UST2.FF_STRIP RT_UST30.CLOSE RT_UST5.CLOSE',
+  }).flatMap(([group, list]) => list.split(' ').map(id => [id, group])));
+  const marketWeek = x => [marketGroups.get(x.series) || x.series,
+    shiftDay(x.ref_d, -((new Date(x.ref_d).getUTCDay() + 6) % 7))].join('|');
+  const rankFloor = 30;
+  const voiceAge = date => markDay(date) ? (Date.parse(sgtToday()) - Date.parse(date)) / 86400000 : NaN;
+  function latestWeekday() {
+    // FX roll at 17:00 New York. No holiday assumptions for this mixed universe.
+    let d = new Date(sessionTime(Date.now(), true) - 86400000);
+    while ([0, 6].includes(d.getUTCDay())) d = new Date(+d - 86400000);
+    return d.toISOString().slice(0, 10);
+  }
+  const completeTrend = v => Number.isInteger(v.n10) && v.n10 > 0 && v.n10 === v.trend_n10
+    && [v.hit10, v.trend_hit10, v.clusters10].every(n => Number.isInteger(n) && n >= 0 && n <= v.n10);
+  // A flat trend and an agreeing trend both have contrarian=false. Even if
+  // some identities are lost, all aligned pairs contribute zero advantage.
+  // The opposing calls therefore recover the exact aggregate 10-day difference
+  // when none rounds to zero. Bound the cluster count if membership is ambiguous.
+  function aggregatePairs(ten, v) {
+    const opposed = ten.filter(x => x.contrarian === true);
+    const candidates = ten.filter(x => typeof x.contrarian === 'boolean');
+    const matched = v.trend_n10, trend = v.trend_hit10;
+    const aligned = matched - opposed.length;
+    if (!matched || candidates.length === matched || opposed.some(x => x.z10 === 0)) return null;
+    const won = opposed.filter(x => x.z10 > 0).length;
+    const agreeingHits = trend - (opposed.length - won), hits = won + agreeingHits;
+    if (aligned < 0 || agreeingHits < 0 || agreeingHits > aligned || hits > v.hit10 || v.hit10 - hits > ten.length - matched
+        || (v.contra_hit != null && won !== v.contra_hit)) return null;
+    const weeks = new Set(candidates.map(marketWeek)).size, fixed = new Set(opposed.map(marketWeek)).size;
+    const min = Math.max(1, fixed, weeks - (candidates.length - matched)), max = Math.min(weeks, fixed + aligned);
+    return { hits, trend, count: ten.length, matched, clusters: min, max,
+      dates: dateSpan(candidates.map(x => x.ref_d)), stale: candidates.filter(x => x.stale).length };
+  }
+  // A non-flat trend is common to a series and stance date. In a mixed
+  // aligned/flat cohort, the hit count may exhaust one sign of the aligned
+  // set. Count rounded zeros on both sides as possibilities, never as proof.
+  function alignedCalls(ten, all, v) {
+    const key = x => JSON.stringify([x.series, x.d, x.ref_d]);
+    const opposite = new Map(), known = new Set();
+    for (const x of new Set([...ten, ...all])) if (x.contrarian === true) {
+      if (opposite.has(key(x)) && opposite.get(key(x)) !== x.dir) return null;
+      opposite.set(key(x), x.dir);
+    }
+    for (const x of new Set([...ten, ...all])) if (x.contrarian !== true && opposite.has(key(x))) {
+      if (x.contrarian !== false || x.dir !== -opposite.get(key(x))) return null;
+      known.add(x);
+    }
+    const against = ten.filter(x => x.contrarian === true), maybe = ten.filter(x => x.contrarian === false);
+    const aligned = v.trend_n10 - against.length;
+    const won = against.filter(x => x.z10 > 0).length, lost = against.filter(x => x.z10 < 0).length;
+    if (v.contra_hit != null && (!Number.isInteger(v.contra_hit) || v.contra_hit < won
+        || v.contra_hit > against.length - lost)) return null;
+    const minWins = Math.max(0, v.trend_hit10 - (against.length - (v.contra_hit ?? won)));
+    const maxWins = Math.min(aligned, v.trend_hit10 - lost);
+    if (minWins > maxWins) return null;
+    for (const [sign, required] of [[1, minWins], [-1, aligned - maxWins]]) {
+      const pool = maybe.filter(x => sign * x.z10 >= 0);
+      if (pool.length < required) return null;
+      if (pool.length === required) for (const x of pool) known.add(x);
+    }
+    if (maybe.length === aligned) for (const x of maybe) known.add(x);
+    const fixed = maybe.filter(x => known.has(x));
+    if (fixed.length > aligned || fixed.filter(x => x.z10 > 0).length > maxWins
+        || fixed.filter(x => x.z10 < 0).length > aligned - minWins) return null;
+    return known;
+  }
+  function voicePairs(calls, leader, scope, lastBar, h) {
+    const graded = horizon => calls.filter(x => x.tier === 'market' && x['counted' + horizon] === true
+      && !x.cond && !x.conflicted && (scope !== 'live' || x.retro === false) && Number.isFinite(x['z' + horizon]));
+    const ten = graded(10), all = h === 10 ? ten : graded(h);
+    const count = leader['n' + h], clusterCount = leader['clusters' + h];
+    const valid = (rows, horizon, clusters) => !rows.some(x => !x.series || ![-1, 1].includes(x.dir)
+        || !markDay(x.d) || !markDay(x.ref_d) || x.d >= x.ref_d || x.ref_d > shiftDay(x.d, 14)
+        || x.ref_d > shiftDay(lastBar, -horizon) || x.short_hist || (x.elapsed != null && x.elapsed < horizon))
+      && new Set(rows.map(marketWeek)).size === clusters
+      && new Set(rows.map(x => JSON.stringify([x.series, x.d, x.dir]))).size === rows.length;
+    if (!markDay(lastBar) || lastBar > sgtToday() || count !== all.length || !valid(all, h, clusterCount)
+        || (h !== 10 && !valid(ten, 10, leader.clusters10))) return null;
+    const possible = ten.filter(x => typeof x.contrarian === 'boolean').length;
+    const opposed = ten.filter(x => x.contrarian === true).length;
+    if (ten.length !== leader.n10 || leader.trend_n10 > possible || opposed > leader.trend_n10
+        || (leader.contra_n != null && opposed !== leader.contra_n)
+        || ![leader.trend_n10, leader.trend_hit10, leader.hit10].every(v => Number.isInteger(v) && v >= 0 && v <= ten.length)
+        || leader.trend_hit10 > leader.trend_n10) return null;
+    const certain = possible === leader.trend_n10;
+    const known = alignedCalls(ten, all, leader);
+    if (!known || ten.filter(x => x.z10 > 0).length > leader.hit10
+        || ten.filter(x => x.z10 >= 0).length < leader.hit10) return null;
+    // Only assign rounded results when the exact count exhausts a group.
+    // A non-positive opposing call could be exactly flat or a trend win.
+    const called = all.filter(x => x['z' + h] > 0).length;
+    const zeros = all.filter(x => x['z' + h] === 0).length;
+    const official = leader['hit' + h];
+    if (official != null && (!Number.isInteger(official) || called > official || called + zeros < official)) return null;
+    const roundedHits = official === called + zeros, roundedMisses = official === called;
+    const won = x => x['z' + h] > 0 || (x['z' + h] === 0 && roundedHits);
+    const passiveHit = x => x.contrarian ? x['z' + h] < 0 : won(x);
+    const full = h === 10 && certain && completeTrend(leader);
+    const identified = all.filter(x => (x.contrarian === true || known.has(x))
+      && (x['z' + h] !== 0 || roundedHits || (!x.contrarian && roundedMisses)));
+    // The combined view uses its own episode clocks. Split identifiable calls
+    // by original logging status without assigning rounded or anonymous hits.
+    const origins = scope !== 'all' ? [] : [false, true].map(retro => {
+      const rows = identified.filter(x => x.retro === retro);
+      return { retro, n: all.filter(x => x.retro === retro).length, paired: rows.length,
+        hits: rows.filter(won).length, trend: rows.filter(passiveHit).length,
+        clusters: new Set(rows.map(marketWeek)).size, dates: dateSpan(rows.map(x => x.ref_d)) };
+    }).filter(x => x.n);
+    const pairs = full ? all : identified;
+    const hits = full ? leader.hit10 : pairs.filter(won).length;
+    const trend = full ? leader.trend_hit10 : pairs.filter(passiveHit).length;
+    if (h === 10) {
+      const passive = pairs.filter(x => (x.contrarian ? -1 : 1) * x.z10 > 0).length;
+      if (pairs.length > leader.trend_n10
+          || passive > leader.trend_hit10 || passive + zeros + leader.trend_n10 - pairs.length < leader.trend_hit10) return null;
+      if (pairs.length < leader.trend_n10) {
+        const aggregate = aggregatePairs(ten, leader);
+        if (aggregate) return { ...aggregate, origins };
+      }
+    }
+    if (![hits, trend].every(v => Number.isInteger(v) && v >= 0 && v <= pairs.length)) return null;
+    return { hits, trend, count, origins, matched: pairs.length, clusters: new Set(pairs.map(marketWeek)).size,
+      dates: dateSpan(pairs.map(x => x.ref_d)), stale: pairs.filter(x => x.stale).length };
+  }
+  function pairedVoice(calls, leader, scope, lastBar) {
+    return `<div class="small" style="max-width:min(640px,calc(100vw - 70px))">
+      <b>Paired with prior trend · ${scope === 'live' ? 'logged live' : 'all, including backfills'}</b>
+      ${[10, 42].map(h => {
+        const x = voicePairs(calls, leader, scope, lastBar, h);
+        if (!x) return `<p>${h} sessions · dates or counts unverified, comparison withheld</p>`;
+        const origins = x.origins.some(o => o.retro) ? x.origins.map(o =>
+          `<br>${o.retro ? 'Reconstructed' : 'Logged live'} · ${o.paired ? `${points(o.hits - o.trend, o.paired)} · speaker ${o.hits}/${o.paired} vs trend ${o.trend}/${o.paired} · ${o.clusters} market-weeks · ${o.dates}` : '0 paired'} · ${o.n - o.paired} unmatched`).join('') : '';
+        if (!x.matched) return `<p>${h} sessions · 0 paired · ${x.count} unmatched · no identifiable comparison${origins}</p>`;
+        return `<p><b>${h} sessions · ${points(x.hits - x.trend, x.matched)}</b>
+          · speaker ${x.hits}/${x.matched} (${pct(x.hits, x.matched)}) · trend ${x.trend}/${x.matched} (${pct(x.trend, x.matched)})
+          · ${x.count - x.matched} unmatched of ${x.count} · ${x.clusters}${x.max > x.clusters ? '–' + x.max : ''} paired market-weeks${x.clusters < rankFloor ? ' · sparse, unranked' : ''}
+          <br>${x.max ? 'Aggregate only · possible' : 'Reference'} closes ${x.dates} · prices through ${lastBar}${x.stale ? ` · ${x.stale} ${x.max ? 'possible calls' : 'pairs'} on now-stale feeds` : ''}${origins}</p>`;
+      }).join('')}
+      <p class="muted">Same series, call date and horizon. Opposite trends are explicit. Aligned pairs have identical results, so opposing calls can identify the full 10-session difference even when some aligned dates are unknown. Market-weeks then show bounds. Other ambiguous directions or rounding stay unmatched. Partial samples can overrepresent contrarian views.</p>
+      ${scope === 'all' ? '<p class="muted">Origin splits use identifiable pairs in the combined sample. The logged-live filter rebuilds episodes on live entries alone.</p>' : ''}
+    </div>`;
+  }
+
   // Voices: each speaker's own directional views, mapped to one market (or to a group of markets that are the
   // same bet) and graded 10 and 42 sessions after the view as z = move / (daily vol x sqrt(sessions)). Market
   // calls (conviction 2-3) are ranked; forecasts (a central-bank action scored on the 2y yield, or a move implied
@@ -1441,18 +1909,24 @@
     const c = d.coverage || {};
     const minN = Number(store('vmin') || 3);
     const scope = d.scope === 'live' ? 'live' : 'all';
+    const age = voiceAge(c.last_bar);
+    const fresh = age >= 0 && c.last_bar >= latestWeekday();
+    const ranked = v => v.clusters10 >= rankFloor && completeTrend(v) && fresh;
     // the 2-week hit rate shrunk toward 50%, weighted by independent clusters rather than by graded calls
     const rows = (d.leaders || []).map((v) => ({ ...v, shr10: v.clusters10 ? ((v.hit10 * v.clusters10) / v.n10 + 5) / (v.clusters10 + 10) : null }))
       .filter((v) => (v.clusters10 || 0) >= minN || (minN === 0 && (v.calls > 0 || v.f_n10 > 0)))
-      .sort((a, b) => (b.shr10 ?? -1) - (a.shr10 ?? -1) || b.calls - a.calls);
+      .sort((a, b) => Number(ranked(b)) - Number(ranked(a))
+        || (ranked(a) && b.shr10 - a.shr10) || String(a.name).localeCompare(String(b.name)));
     const vrow = (v) => {
       const id = `v-${v.voice}`; const isOpen = state.open.has(id);
       return `<tr class="click" data-id="${esc(id)}" data-voice="${esc(v.voice)}">
-        <td><b>${esc(v.name)}</b><div class="muted small">${esc(v.affiliation || '')}${v.retro ? ` · ${v.retro} backfilled call${v.retro === 1 ? '' : 's'}` : ''}</div></td>
+        <td><b>${esc(v.name)}</b><div class="muted small">${esc(v.affiliation || '')}${v.retro ? ` · ${v.retro} backfilled call${v.retro === 1 ? '' : 's'}` : ''}${ranked(v) ? '' : ' · unranked'}</div></td>
         <td class="num">${v.calls}${v.ungradable ? ` <span class="muted small" title="short price history: the market cannot be scaled yet">(${v.ungradable} n/a)</span>` : ''}</td>
         <td class="num">${v.n10}${v.n10 ? ` <span class="muted small" title="independent clusters: distinct market group and week">(${v.clusters10})</span>` : ''}</td>
         <td class="num">${pct(v.hit10, v.n10)}</td><td class="num"><b>${v.shr10 == null ? '—' : Math.round(v.shr10 * 100) + '%'}</b></td>
-        <td class="num ${cls(v.avg_z10)}">${zf(v.avg_z10)}</td><td class="num">${pct(v.trend_hit10, v.trend_n10)}</td>
+        <td class="num ${cls(v.avg_z10)}">${zf(v.avg_z10)}</td><td class="num">${pct(v.trend_hit10, v.trend_n10)} · n=${esc(v.trend_n10 ?? '—')}
+          <div class="muted small">${completeTrend(v) && age >= 0
+            ? `paired Δ ${points(v.hit10 - v.trend_hit10, v.n10)}` : 'see pairs'}</div></td>
         <td class="num">${v.n42}${v.n42 ? ` <span class="muted small" title="independent clusters: distinct market group and week">(${v.clusters42})</span>` : ''}</td>
         <td class="num">${pct(v.hit42, v.n42)}</td><td class="num ${cls(v.avg_z42)}">${zf(v.avg_z42)}</td>
         <td class="num">${v.contra_n ? `${v.contra_hit}/${v.contra_n}` : '—'}</td>
@@ -1475,8 +1949,8 @@
     const flags = d.flags || [];
     const done = flags.filter((x) => x.fwd10_z != null);
     const paid = done.filter((x) => x.fwd10_z > 0).length;
-    const few = (c.clusters10 ?? 0) < 30;
-    const regime = c.graded10 ? `Market calls were right ${pct(Math.round(c.hit10 * c.graded10), c.graded10)} of the time at 2 weeks (${c.graded10} graded, ${c.clusters10 ?? 0} independent market-weeks); simply following each market's prior 20-session trend on the same calls would have been right ${c.trend_hit10 == null ? '—' : Math.round(c.trend_hit10 * 100) + '%'}${few ? ' — too few independent market-weeks yet to tell skill from trend' : ''}. Forecasts, ranked nowhere: ${c.f_graded10 ? `${Math.round(c.f_hit10 * 100)}% of ${c.f_graded10}` : 'none graded yet'}.` : 'No market call has reached its 2-week grade yet.';
+    const few = (c.clusters10 ?? 0) < rankFloor;
+    const regime = c.graded10 ? `Market calls were right ${pct(Math.round(c.hit10 * c.graded10), c.graded10)} of the time at 2 weeks (${c.graded10} graded, ${c.clusters10 ?? 0} independent market-weeks); the prior 20-session trend on ${c.trend_n10 ?? '—'} directional benchmarks was right ${c.trend_hit10 == null ? '—' : Math.round(c.trend_hit10 * 100) + '%'}${few ? ' — too few independent market-weeks yet to tell skill from trend' : ''}. Forecasts, ranked nowhere: ${c.f_graded10 ? `${Math.round(c.f_hit10 * 100)}% of ${c.f_graded10}` : 'none graded yet'}.` : 'No market call has reached its 2-week grade yet.';
     const ids = (a) => a.map((s) => String(s).replace(/\.CLOSE$/, '')).join(', ');
     const feeds = [(c.stale || []).length ? `stale feed: ${ids(c.stale)}` : '', (c.short_hist || []).length ? `short price history: ${ids(c.short_hist)}` : ''].filter(Boolean).join(' · ');
     $('#scoresBody').innerHTML = `
@@ -1485,15 +1959,15 @@
         ${statBox('Market calls', c.episodes ?? 0, `from ${c.market ?? 0} priced market mentions · ${c.f_episodes ?? 0} forecasts kept apart${c.ungradable ? ` · ${c.ungradable} n/a: short price history` : ''}`)}
         ${statBox('Graded at 2 weeks', c.graded10 ?? 0, `10 sessions after the view · ${c.clusters10 ?? 0} independent market-weeks`)}
         ${statBox('Graded at 2 months', c.graded42 ?? 0, '42 sessions after the view')}
-        ${statBox('Prices to', esc(c.last_bar || '—'), feeds ? esc(feeds) : 'msd daily closes')}
+        ${statBox('Prices to', esc(c.last_bar || '—'), (fresh ? '' : age > 0 ? `stale by ${age} days · ` : 'clock unverified · ') + (feeds ? esc(feeds) : 'msd daily closes'))}
       </div>
       <p class="note"><b>${esc(regime)}</b></p>
-      <p class="note">A call is the speaker's own directional view on one market, or on a group of markets that are the same bet (yields along one curve with the Fed-funds strip; one market's equity indices, with the VIX counted the other way; the oil benchmarks; gold with silver; offshore with onshore yuan): restating it on any of them continues the same call. A call is graded at 2 weeks when it is first seen, when its direction changes, and again only once 15 days have passed since its last 2-week grade in that direction; at 2 months the same way, once 60 days have passed. A day that holds both directions inside a group (a curve or relative-value view) keeps those clocks: a direction the speaker also held the time before continues its call, and a direction they did not hold starts one. Days/weeks views are graded at 2 weeks only, months/long views at 2 months only, unstated views at both, and one view on several markets of a group the same day counts once, on a market that has a price and enough history when one does. z = move ÷ (daily vol × √sessions) from the first close after the view: |z| ≈ 1 is a one-sigma move over that horizon; a market with fewer than 20 daily moves before the view cannot be scaled yet (n/a). "Trend" = how often following the market's prior 20-session trend (up to the day before the view) would have been right on the same calls. The ranking shrinks each 2-week hit rate toward 50% by its independent clusters (distinct market group and week), and the filter counts clusters. Forecasts (conviction 1: a central-bank action scored on the 2y yield, or a move implied by a stated mechanism), conditional views (${c.conditional ?? 0}) and two-sided views, both directions on one market the same day on overlapping horizons (${c.conflicted ?? 0}), are not ranked${c.unrated ? `; nor are ${c.unrated} views with no conviction recorded` : ''}.</p>
+      <p class="note">A call is the speaker's own directional view on one market, or on a group of markets that are the same bet (yields along one curve with the Fed-funds strip; one market's equity indices, with the VIX counted the other way; the oil benchmarks; gold with silver; offshore with onshore yuan): restating it on any of them continues the same call. A call is graded at 2 weeks when it is first seen, when its direction changes, and again only once 15 days have passed since its last 2-week grade in that direction; at 2 months the same way, once 60 days have passed. A day that holds both directions inside a group (a curve or relative-value view) keeps those clocks: a direction the speaker also held the time before continues its call, and a direction they did not hold starts one. Days/weeks views are graded at 2 weeks only, months/long views at 2 months only, unstated views at both, and one view on several markets of a group the same day counts once, on a market that has a price and enough history when one does. z = move ÷ (daily vol × √sessions) from the first close after the view: |z| ≈ 1 is a one-sigma move over that horizon; a market with fewer than 20 daily moves before the view cannot be scaled yet (n/a). "Trend" = how often following the market's prior 20-session trend (up to the day before the view) would have been right where a non-flat trend exists. Expand a voice to compare matched calls at both horizons. Only complete 2-week comparisons with at least ${rankFloor} independent market-weeks rank by shrunk hit rate. Others follow alphabetically. Forecasts (conviction 1: a central-bank action scored on the 2y yield, or a move implied by a stated mechanism), conditional views (${c.conditional ?? 0}) and two-sided views, both directions on one market the same day on overlapping horizons (${c.conflicted ?? 0}), are not ranked${c.unrated ? `; nor are ${c.unrated} views with no conviction recorded` : ''}.</p>
       <div class="toolbar" style="margin-top:12px"><h2 class="sec" style="margin:0">Scoreboard — market calls</h2>
         <div class="seg" id="vminSeg" title="minimum independent clusters graded at 2 weeks">${[0, 3, 5, 10].map((k) => `<button data-k="${k}" class="${k === minN ? 'active' : ''}">${k ? `${k}+ clusters` : 'all'}</button>`).join('')}</div>
         <div class="seg" id="vscopeSeg"><button data-s="all" class="${scope === 'all' ? 'active' : ''}" title="every entry">all entries</button><button data-s="live" class="${scope === 'live' ? 'active' : ''}" title="only entries from 16 Sep 2026 on that were logged within 3 days of the view (entries carried over in the 28 Sep migration count as live): ${c.retro ?? 0} backfilled mentions from ${c.retro_entries ?? 0} entries left out of every figure except attention">logged live</button></div></div>
       <div class="tablewrap"><table class="grid"><thead><tr>
-        <th>Voice</th><th title="market calls: a view counts again only on a change of direction or 15+ days after it was last counted">Calls</th><th title="graded at 2 weeks (independent clusters: distinct market group and week)">2w n</th><th>2w hit</th><th title="hit rate shrunk toward 50% by the independent clusters k: (hit rate × k + 5) / (k + 10)">2w shrunk</th><th title="average z at 2 weeks, in 10-session sigmas">2w avg z</th><th title="hit rate of following the prior 20-session trend on the same calls">Trend</th>
+        <th>Voice</th><th title="market calls: a view counts again only on a change of direction or 15+ days after it was last counted">Calls</th><th title="graded at 2 weeks (independent clusters: distinct market group and week)">2w n</th><th>2w hit</th><th title="hit rate shrunk toward 50% by the independent clusters k: (hit rate × k + 5) / (k + 10)">2w shrunk</th><th title="average z at 2 weeks, in 10-session sigmas">2w avg z</th><th title="2-week grades with a non-flat trend. Expand a voice for matched comparisons.">Trend</th>
         <th title="graded at 2 months (independent clusters)">2m n</th><th>2m hit</th><th title="average z at 2 months, in 42-session sigmas">2m avg z</th><th title="calls against the prior trend: hits / graded">Contrarian</th><th title="conviction-1 forecasts graded at 2 weeks: right / graded (not ranked)">Forecasts</th><th title="2-week calls still inside their first 10 sessions: count · z so far">Live</th>
       </tr></thead><tbody>${rows.map(vrow).join('') || `<tr><td colspan="13" class="muted">No voice has ${minN} independent graded market calls yet. Grades accrue as views reach 10 and 42 sessions; the live ledger began on 16 Sep 2026.</td></tr>`}</tbody></table></div>
       <h2 class="sec" style="margin-top:18px">Crowding — distinct voices per market, last 7 days</h2>
@@ -1513,8 +1987,13 @@
     document.querySelectorAll('#scoresBody tr.click[data-voice]').forEach(async (tr) => {
       if (!state.open.has(tr.dataset.id)) return;
       const cell = document.getElementById(`vd-${tr.dataset.voice}`);
-      try { const calls = await rpc('dash_voice', { p_voice: tr.dataset.voice, p_scope: scope }); if (cell) cell.innerHTML = voiceDetail(calls, scope); }
-      catch (e) { if (cell) cell.textContent = String(e.message || e); }
+      try {
+        const calls = await rpc('dash_voice', { p_voice: tr.dataset.voice, p_scope: scope });
+        const leader = rows.find(v => v.voice === tr.dataset.voice);
+        if (cell?.isConnected && leader && Array.isArray(calls)) cell.innerHTML = pairedVoice(calls, leader, scope, c.last_bar) + voiceDetail(calls, scope);
+        else if (cell) cell.textContent = 'Calls unavailable';
+      }
+      catch { if (cell) cell.textContent = 'Calls unavailable'; }
     });
   }
 
