@@ -62,12 +62,14 @@ def weighted(magnitude, significance, rarity, depth):
 
 
 def _mean_sd(values):
+    if min(values) == max(values):
+        return values[0], 0.0
     mean = math.fsum(values) / len(values)
-    sd = math.sqrt(math.fsum((v - mean) ** 2 for v in values) / (len(values) - 1))
+    sd = math.hypot(*(v - mean for v in values)) / math.sqrt(len(values) - 1)
     return mean, sd
 
 
-def _change(slots, lag, value, deltas, index):
+def _change(slots, lag, value, deltas, index, resolution):
     """Return Δ / sample SD of prior same-horizon changes, and its centered z."""
     if not lag or lag < 1 or lag >= len(slots):
         return None, None
@@ -83,7 +85,7 @@ def _change(slots, lag, value, deltas, index):
     if len(changes) < 10:
         return None, None
     mean, sd = _mean_sd(changes)
-    if not sd:
+    if sd <= resolution:
         return None, None
     return _number(delta / sd), _number((delta - mean) / sd)
 
@@ -127,19 +129,22 @@ def score(value, history, *, tab, item_id, label, obs_date, as_of, x=None,
 
     pc = percentile(values, current)
     center = median(values)
+    # Subtraction can turn a perfectly constant step into a tiny, nonzero
+    # variance. Use the precision of the underlying levels for both changes.
+    resolution = 4 * math.ulp(median(abs(v) for v in values))
     mad = median(abs(v - center) for v in values)
-    z = _number((current - center) / (1.4826 * mad)) if mad else None
+    z = _number((current - center) / (1.4826 * mad)) if mad > resolution else None
     mean, sd = _mean_sd(values)
-    plain = _number((current - mean) / sd) if sd else None
-    week, zw = _change(slots, lags[0], current, deltas, 0)
-    month, zm = _change(slots, lags[1], current, deltas, 1)
+    plain = _number((current - mean) / sd) if sd > resolution else None
+    week, zw = _change(slots, lags[0], current, deltas, 0, resolution)
+    month, zm = _change(slots, lags[1], current, deltas, 1, resolution)
     move, period = max(((week, '1w'), (month, '1m')), key=lambda pair: abs(pair[0] or 0))
     if not signal:
         if new:
             signal = "NEW"
         elif flip:
             signal = "FLIP"
-        elif pc >= 98 or pc <= 2:
+        elif (pc >= 98 or pc <= 2) and max(max(values), current) - min(min(values), current) > resolution:
             signal = "EXTREME HIGH" if pc >= 98 else "EXTREME LOW"
         elif abs(move or 0) >= 2:
             signal = "SURGE" if move > 0 else "DROP"

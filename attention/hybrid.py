@@ -38,7 +38,8 @@ def top_rows(doc):
         if r["end"] > doc["as_of"]:
             continue
         age = session_age(r["end"], doc["as_of"])
-        pc = r["px"] if r["signal"] in ("correl_rise", "correl_fall", "rho_flip") else r["pj"]
+        excess = r["signal"] in ("correl_rise", "correl_fall", "rho_flip")
+        pc = r["px"] if excess else r["pj"]
         signal = {"joint_surge": "SURGE", "joint_drop": "DROP", "rho_flip": "FLIP",
                   "correl_rise": "FLIP", "correl_fall": "FLIP",
                   "extreme": "EXTREME HIGH" if (pc or 0) >= 98 else "EXTREME LOW"}[r["signal"]]
@@ -48,6 +49,7 @@ def top_rows(doc):
         out.append(dict(tab="hybrid", id=pair, label=label, signal=signal, score=r["score"],
                         pctl=pc, z=None, chg_1w_sd=None, chg_1m_sd=None, obs_date=r["end"],
                         age=age, stale=age > 0, reason=r["why"], link="?view=hybrid",
-                        x=dict(instrument=pair, n=r["win"], n_eff=r["neff"], z_joint=r["zj"],
+                        x=dict(instrument=pair, pctl_metric="excess" if excess else "joint",
+                               n=r["win"], n_eff=r["neff"], z_joint=r["zj"],
                                z_excess=r["zx"], original_signal=r["signal"])))
     return out

@@ -56,6 +56,12 @@ def test_zero_variance_and_nonfinite_never_fabricate_z():
     flat = row(.1, [.1]*21)
     assert flat["z"] is flat["x"]["z_plain"] is flat["signal"] is None
     assert flat["chg_1w_sd"] is None
+    assert row(.2, [.1]*24)["x"]["z_plain"] is None
+    noise = row(math.nextafter(.1, 1), [.1]*24)
+    assert noise["pctl"] == 100 and noise["signal"] is None
+    for step in (.1, 1):
+        drift = row(step*120, [step*i for i in range(120)])
+        assert drift["chg_1w_sd"] is drift["chg_1m_sd"] is None
     discontinuous = row(9, [0]*30+[1])
     assert discontinuous["z"] is None and discontinuous["x"]["z_plain"] > 0
     json.dumps(discontinuous, allow_nan=False)

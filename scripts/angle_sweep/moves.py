@@ -5,6 +5,7 @@ Step 1  python3 -I moves.py rank --closes <closes_latest.txt> --out moves.json
         standard deviation of the previous 60 daily changes). Rows come from the desk's closes snapshot (the one set
         of closes) plus the angle tickers below (bank equities, memory and AI names, credit ETFs), fetched from Yahoo.
         Writes moves.json and prints the coverage SQL to run against the desk database.
+        Optional --attention-out FILE in the repository exports comparisons without any coverage or quotes.
 Step 2  run the printed SQL (Supabase, project macro-state-db) and save its JSON rows to coverage.json
 Step 3  python3 -I moves.py report --moves moves.json --coverage coverage.json
         Prints the BIGGEST MOVES table: each big move is ON DESK (a Takeaways edition, Grok console, digest feed or
@@ -157,6 +158,8 @@ def closes_rows(path):
 
 def rank(a):
     built, rows = closes_rows(a.closes)
+    attention_out = getattr(a, "attention_out", None)
+    samples = {}
     try:
         age_h = (dt.datetime.now(SGT) - dt.datetime.fromisoformat(built)).total_seconds() / 3600
     except Exception:  # noqa: BLE001
@@ -181,7 +184,8 @@ def rank(a):
                 r["chg"] = (bars[-1][1] / bars[-2][1] - 1) * 100
                 r["session"] = bars[-1][0]
                 r["close"] = bars[-1][1]
-                hist = changes(bars[:-1], False)
+                prior = bars[:-1]
+                hist = changes(prior, False)
             else:  # closes row: volatility from bars before the row's session
                 # an exchange-traded row (not FX, whose 17:00 New York day Yahoo's periods do not describe) whose
                 # session is older than its exchange's latest completed session is stale, never ranked
@@ -190,6 +194,9 @@ def rank(a):
                     r["stale"] = f"session {r['session']}, expected {expected}"
                 prior = [b for b in bars if b[0] < (r["session"] or "9999")]
                 hist = changes(prior, r["yld"])
+            if attention_out:
+                dates = [y[0] for x, y in zip(prior, prior[1:]) if x[1]]
+                samples[r["label"]] = list(zip(dates[-WINDOW:], hist[-WINDOW:]))
             s = sd(hist[-WINDOW:])
             r["sd"] = s
             r["z"] = r["chg"] / s if s and not math.isnan(s) else None
@@ -210,6 +217,13 @@ def rank(a):
            "errors": [f"{r['label']} ({r['sym']}): {r['err']}" for r in rows if r.get("err")],
            "not_citable": [r["label"] + (f" (STALE: {r['stale']})" if r.get("stale") else "") for r in rows if not r["citable"]]}
     json.dump(out, open(a.out, "w"), indent=1)
+    if attention_out:
+        if not __package__:
+            from pathlib import Path
+            sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+        from attention.feeds import moves
+        from attention.score import write_report
+        write_report(attention_out, moves(big, samples, dt.datetime.now(SGT), built, Z_BIG))
     print(coverage_sql(big))
     return 0
 
@@ -282,6 +296,7 @@ def main():
     p = sub.add_parser("rank")
     p.add_argument("--closes", default="/mnt/project-files/closes/closes_latest.txt")
     p.add_argument("--out", default="moves.json")
+    p.add_argument("--attention-out", metavar="FILE", help="Optional public comparison JSON (repository copy)")
     p = sub.add_parser("report")
     p.add_argument("--moves", default="moves.json")
     p.add_argument("--coverage")
