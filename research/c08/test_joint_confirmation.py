@@ -280,6 +280,7 @@ def audit():
     report = dict(cells=len(ledger), decisions=sum(x[3] for x in ledger), filtered=sum(x[4] for x in ledger),
                   sha256=hashlib.sha256(json.dumps(ledger).encode()).hexdigest())
     print("PASS", report)
+    return report
 
 
 if __name__ == "__main__":

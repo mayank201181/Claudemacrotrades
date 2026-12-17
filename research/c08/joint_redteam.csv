@@ -1,0 +1,45 @@
+status,check,result,n,units
+DESCRIPTIVE,opening,PASS,1,sealed protocols
+DESCRIPTIVE,attack_exact_ties,PASS,700,fraction-based classifications
+DESCRIPTIVE,attack_future_close,PASS,4,publication cutoffs
+DESCRIPTIVE,attack_volatility_ties,PASS,15,equal-volatility subsets
+DESCRIPTIVE,attack_shifts_and_boundaries,PASS,1000,literal rolls plus empty and fixed masks
+DESCRIPTIVE,desk_v1,PASS,65004,rows
+DESCRIPTIVE,desk_identity,PASS,65004,rows
+DESCRIPTIVE,desk_counts,PASS,130008,cohorts
+DESCRIPTIVE,desk_prior_only,PASS,2410065,eligible fires counted once per twin
+DESCRIPTIVE,desk_timing_ledger,PASS,43180,nonstructural rows
+DESCRIPTIVE,desk_asof,PASS,37404,as-of diagnostics
+DESCRIPTIVE,desk_matched_controls,PASS,45091,matched precision means
+DESCRIPTIVE,paths_identity,PASS,21584,rows
+DESCRIPTIVE,path_keys_and_support,PASS,21584,rows
+DESCRIPTIVE,path_event_clock,PASS,5396,event groups
+DESCRIPTIVE,path_13_points,PASS,427076,dated observations across four signs
+DESCRIPTIVE,path_overlap,PASS,7760,supported endpoints across four signs
+DESCRIPTIVE,recovery_identity,PASS,702,rows
+DESCRIPTIVE,recovery_counts,PASS,1404,cohorts
+DESCRIPTIVE,recovery_keys,PASS,702,USD-linked comparisons
+DESCRIPTIVE,recovery_clock,PASS,702,case pools
+DESCRIPTIVE,recovery_matches,PASS,373000,draws checked for disjointness and attribution
+DESCRIPTIVE,tail_identity,PASS,123840,rows
+DESCRIPTIVE,tail_counts,PASS,247680,cohorts
+DESCRIPTIVE,tail_reference_and_support,PASS,123840,rows
+DESCRIPTIVE,tail_keys,PASS,123840,turn and quantile rows
+DESCRIPTIVE,tail_print_and_event_clock,PASS,123840,entry masks with distinct release dates
+DESCRIPTIVE,tail_overlap,PASS,371520,"full, inside and outside effective counts"
+DESCRIPTIVE,tail_shifts,PASS,101472,placebo means from shift inclusion weights
+DESCRIPTIVE,regime_identity,PASS,349472,rows
+DESCRIPTIVE,regime_counts,PASS,698944,cohorts
+DESCRIPTIVE,regime_reference_and_support,PASS,349472,rows
+DESCRIPTIVE,regime_keys,PASS,349472,v1 expansions
+DESCRIPTIVE,regime_v1_support,PASS,43684,v1 paired masks
+DESCRIPTIVE,regime_entry_clock,PASS,349472,observed state and terminal masks
+DESCRIPTIVE,regime_strikes,PASS,349472,native targets and mirror strikes
+DESCRIPTIVE,regime_counts_by_sign,PASS,349472,paired daily contracts including weekly starts
+DESCRIPTIVE,regime_overlap,PASS,698944,selected and full effective counts
+DESCRIPTIVE,regime_strata,PASS,271768,nonempty selections with both volatility ranks
+DESCRIPTIVE,regime_control_expectation,PASS,543536,draw means within eight simulation standard errors or bounds
+DESCRIPTIVE,path_month_phase,PASS,3880,complete event and control pools
+DESCRIPTIVE,path_control_expectation,PASS,31040,matched changes in J and X
+DESCRIPTIVE,combined_BH,PASS,1121205,original and new slots including unsupported
+DESCRIPTIVE,all_selected,PASS,5204,fixed regime rows with p at one and midranks at fifty
