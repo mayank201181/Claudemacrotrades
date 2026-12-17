@@ -93,6 +93,11 @@ class Marks(NamedTuple):
     worst: float
     first: date | None
     sessions: int | None
+    favourable_count: int
+    best_date: date | None
+    last: date | None
+    last_session: int | None
+    reversal: date | None
 
 
 def marks(days, series, sign):
@@ -100,8 +105,25 @@ def marks(days, series, sign):
         return None
     start = series[days[0]]
     moves = [sign * 100 * (series[t] / start - 1) for t in days]
-    first = next((i for i, v in enumerate(moves) if v > 0), None)
-    return Marks(sign * moves[-1], max(moves), min(moves), days[first] if first else None, first)
+    positive = [i for i, v in enumerate(moves) if v > 0]
+    if not positive:
+        return Marks(sign * moves[-1], 0, min(moves), None, None, 0, None, None, None, None)
+    first, last = positive[0], positive[-1]
+    # Keep the first observation of a tied extreme. A final reversal is the next
+    # session after the last favourable close, even when it closes exactly flat.
+    best = max(moves)
+    return Marks(
+        sign * moves[-1],
+        best,
+        min(moves),
+        days[first],
+        first,
+        len(positive),
+        days[moves.index(best)],
+        days[last],
+        last,
+        days[last + 1] if last + 1 < len(days) else None,
+    )
 
 
 def check_row(r, main, days):
@@ -170,6 +192,16 @@ def audit(work):
                     best_gap_pp=round(abs(main.best - other.best), 10),
                     worst_gap_pp=round(abs(main.worst - other.worst), 10),
                     entry_gap_bp=round(10000 * (alt[days[0]] / base[days[0]] - 1), 8),
+                    favourable_count=main.favourable_count,
+                    best_date=main.best_date,
+                    last=main.last,
+                    last_session=main.last_session,
+                    reversal=main.reversal,
+                    other_favourable_count=other.favourable_count,
+                    other_best_date=other.best_date,
+                    other_last=other.last,
+                    other_last_session=other.last_session,
+                    other_reversal=other.reversal,
                 )
             )
         assert seen, (r["id"], day)

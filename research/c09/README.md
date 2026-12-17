@@ -61,7 +61,7 @@
 | [odds_episodes.csv](odds_episodes.csv) | Each original or transferred onset with decision, release, entry and terminal dates, gross move, control probability and path summary |
 | [turn_attribution.csv](turn_attribution.csv) | The prior month, state switch, release age window, qualifying turns and subsequent reversals known at each US decision and at the cut |
 | [permit_history.csv](permit_history.csv), [chart](permit_history.svg) | The 22 shared Q09 dates in cells 6663717, 6663719 and 6663721. The three signs compare terminal SPX with the same next-session close. Only the 21-session change is a return in percent |
-| [failures.csv](failures.csv), [failure_paths.csv](failure_paths.csv) | Each recorded miss, then the same misses with maximum excursion and available concurrent US market directions |
+| [failures.csv](failures.csv), [failure_paths.csv](failure_paths.csv) | Each recorded miss, then the same misses with maximum excursion and concurrent US directions. The 105 US misses also show the [last favourable date, policy changes and trend shifts](replication.md#what-happened-before-a-miss) |
 
 * **Formulas.** Shares and p-values use 0–1. Fields ending in pp are percentage points. The movement unit is a simple percentage change, a basis-point change or volatility points as printed. A positive raw change always means a higher quote. For the direct yen check the quote is USDJPY and the tested direction is inverted. For foreign comparisons the market column of the pooled record identifies the original question. Consult the national table for the actual local instrument.
 * **Size and path.** In the map, hit and miss contributions each divide the sum of the corresponding US index changes by the total number of episodes. They add to `move_mean`, the unweighted arithmetic mean. The median opposite excursion on hits and median favourable excursion on misses retain the sign of the raw index move. Both include the starting close, so a path that stayed entirely on the terminal side contributes zero. The two count fields require a strict move across the starting close. No time ordering between extremes is inferred.
@@ -86,7 +86,7 @@ The first four `n_vix_` columns count US onsets with a wholly prelaunch, mixed, 
 
 ## Read-only verification
 
-The first two commands require only Python 3.12 and a checkout of this draft. Both read published files only. The third also verifies the historic Git objects named by the seals and decompresses every archive entry. A shallow snapshot without those commits can use the full archive option alone.
+Run these commands from the root of this draft's checkout. The first two use only Python 3.12 and published files. The audit verifies both source briefs, so a sparse checkout needs `astra_tasks/C09_confirm_top3_turning_point_leads.md` and `astra_tasks/C09_addendum_odds_map.md` alongside `research/c09`. The third command also verifies the historic Git objects named by the seals and decompresses every archive entry. A shallow snapshot without those commits can use the full archive option alone.
 
 ```sh
 python -I research/c09/audit_release.py
@@ -154,7 +154,7 @@ The independent [observed replay](replay_full.md) and [rotation replay](replay_n
 
 ### Test suite
 
-For tests requiring only public code and ledgers, the original C08 modules and Pytest, run the following in a separate scratch directory. The two omitted integration checks use the exact original daily DXY, SPX and NDX captures. With those staged, use the full suite without the filter. Neither command invokes the opening.
+For the public suite keep the existing `hybrid/` package beside `research/` in this checkout. The joint-input tests import its scanner and evolving contract code. The scratch folder below is for the original C08 modules. The two omitted integration checks use the exact original daily DXY, SPX and NDX captures. With those staged, use the full suite without the filter. Neither command invokes the opening.
 
 ```sh
 export C09_WORK="$(mktemp -d)"

@@ -1282,7 +1282,61 @@ def market_paths():
     misses = [v for k, v in maximum.items() if cases[k]["hit"] == "False"]
     assert len(misses) == 105 and sum(v > .10 for v in misses) == 3
     assert round(max(misses), 3) == .368 and round(max(maximum.values()), 3) == 1.634
+    reversals(cases, checks)
     print("All 486 US paths have comparison marks. No terminal sign changes. Three first dates differ.")
+
+
+def reversals(cases, checks):
+    """Reconcile the path chronology to the public US release, including the final-day reversals."""
+    review = {r["date"]: ("bull" if r["spx_bull"] == "1" else "bear") for r in rows("state_review")
+              if r["partial"] == "0" and r["spx_bull"]}
+    policy = {r["published"]: ("hike" if r["direction"] == "1" else "cut") for r in rows("fed_statements")}
+    losses = {(r["id"], r["decision"]): r for r in rows("failure_paths") if r["sample"] == "discovery"}
+    assert len(losses) == 105
+    paths, duration_changes, best_changes = {}, set(), set()
+    for r in checks:
+        key = r["id"], r["decision"]
+        won = cases[key]["hit"] == "True"
+        horizon = int(cases[key]["horizon"])
+        for prefix in ("", "other_"):
+            n = int(r[prefix+"favourable_count"])
+            begin, best, last, final = (r[prefix+f] for f in ("first", "best_date", "last", "reversal"))
+            assert (n > 0) == bool(begin) == bool(best) == bool(last) == bool(r[prefix+"last_session"])
+            assert won == (last == r["end"]) and bool(final) == (not won and n > 0)
+            if begin:
+                first_n, last_n = (int(r[prefix+f]) for f in ("session", "last_session"))
+                assert r["entry"] < begin <= best <= last <= r["end"]
+                assert 0 < n <= last_n-first_n+1 and first_n <= last_n <= horizon
+                assert (last_n == horizon) == won and (last_n == horizon-1) == (final == r["end"])
+                assert not final or last < final <= r["end"]
+        assert r["last"] == r["other_last"] and r["reversal"] == r["other_reversal"]
+        n = int(r["favourable_count"])
+        assert (2*n > horizon) == (2*int(r["other_favourable_count"]) > horizon)
+        if r["favourable_count"] != r["other_favourable_count"]:
+            duration_changes.add(key)
+        if r["best_date"] != r["other_best_date"]:
+            best_changes.add(key)
+        summary = (2*n > horizon, n, r["best_date"], r["last"], r["reversal"])
+        assert paths.setdefault(key, summary) == summary
+    assert best_changes == {("Q06", "2013-09-30")}
+    assert len(duration_changes) == 16 and len(duration_changes & losses.keys()) == 4
+    assert sum(v[0] for k,v in paths.items() if k not in losses) == 302
+    assert sum(paths[k][0] for k in losses) == 15
+    for k, r in losses.items():
+        _, count, best, last, reversal = paths[k]
+        assert (count, best, last, reversal) == (int(r["favourable_closes"]), r["best_date"],
+                                                 r["last_favourable"], r["final_reversal"])
+        a, b = r["entry"], r["end"]
+        dates = [d for d in review if a < d <= b and review[d] != cases[k]["trend"]]
+        assert r["spx_other_month_end"] == min(dates, default="")
+        assert r["spx_other_trend"] == review.get(r["spx_other_month_end"], "")
+        assert r["fed_changes"] == "|".join(f"{d} {policy[d]}" for d in sorted(policy) if a < d <= b)
+    assert sum(r["final_reversal"] == r["end"] for r in losses.values()) == 9
+    assert sum(bool(r["fed_changes"]) for r in losses.values()) == 33
+    assert sum(bool(r["spx_other_trend"]) for r in losses.values()) == 23
+    assert sorted(v[1] for k,v in paths.items() if k[0] == "Q09" and k in losses) == [0, 0, 1, 7, 7]
+    assert sum(v[0] for k,v in paths.items() if k[0] == "Q09" and k not in losses) == 15
+    assert losses["Q09","2000-11-30"]["fed_changes"] == "2001-01-03 cut"
 
 
 def market_replay():

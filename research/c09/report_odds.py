@@ -614,7 +614,10 @@ def full(data):
         "**A correct endpoint can hide a move in the other direction.** Of 381 US hits, 295 had at least one "
         "close on the opposite side of the starting close. For Q09, 13 of the 17 declines had an interim "
         "gain. The median of the 17 peak gains was 0.96%, counting zero when SPX never rose above its "
-        "starting close. SPX also closed below its starting value during three of the five misses. "
+        "starting close. In 15 of the 17 declines, SPX spent more than half the window below entry. "
+        "In the five misses it closed below entry on 0, 7, 7, 1 and 0 of the 21 days in date order. "
+        "The November 2000 case turned positive on the last day, 3 January 2001, when the Fed cut rates. "
+        "[Five dated paths](#q09) · "
         "[Individual endpoints and extremes](odds_episodes.csv)",
         "**The terminal signs are easier to reproduce than the first favourable dates.** "
         "[Other public files](replication.md#how-much-do-the-paths-depend-on-the-price-source) "
@@ -643,9 +646,11 @@ def full(data):
         "The evidence is especially sensitive to onset timing and release quality. Read the "
         "[clock, cycle and horizon checks](redteam_b.md) alongside the [replication record](replication.md).",
         "## Misses",
-        "**89 of 105 US misses first moved in the indicated direction.** The entries below describe each "
-        "US miss by decision date and terminal date. Each shows the best intervening close in the indicated "
-        "direction where one occurred. This identifies reversals without assigning a news cause. "
+        "**89 of 105 US misses closed in the indicated direction at least once.** Only 15 did so for "
+        "most of the window. Nine reversed on the final close. The tables give the best move from entry, "
+        "number of favourable closes and last such close. A dated SPX change is the first different "
+        "month-end trend. [Fed actions](fed_statements.csv) are announcement dates from February 1994. "
+        "Both cover dates after entry through the end and establish sequence only. "
         "SPX is the comparison for DXY, NDX and RUT. DXY accompanies SPX. US2Y shows the yield direction. "
         "Comparisons use the same session count and omit end dates later than the miss or over seven days "
         "earlier. [All 3,920 misses](failure_paths.csv) include every held, even, early and spot case, "

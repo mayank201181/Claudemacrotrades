@@ -572,6 +572,22 @@ On Q12 the FRED entry is 67.9 bp above the original. The day after entry was alm
 
 The Cboe historical price request redirected to an off-list host. This check uses the [hashed FRED files](market_inputs.csv) and [seven public GitHub mirrors](path_files.csv). In [the comparison table](path_checks.csv.gz) `sign` is the raw direction of the index, `session` counts closes after entry and `entry_gap_bp` is 10,000 times the alternate entry divided by the original entry less one. The three absolute gaps compare the changes measured from each file's own entry. Store the raw GitHub files under the listed names in `$C09_WORK/market-mirrors/bytes`, the existing FRED observations in `$C09_WORK/state-audit` and the original hash-checked cash and FX files in `$C09_WORK/inputs`. Run `python -I research/c09/path_check.py --work "$C09_WORK"`.
 
+### What happened before a miss?
+
+**An early move in the right direction was common even on misses.** In 89 of 105 US misses, at least one close favoured the indicated side. Only 15 of those 105 paths spent more than half their sessions there, against 302 of 381 terminal hits. Nine misses reversed on the final session. Q09's November 2000 miss and Q04's December 1994 miss reversed on Fed announcement dates. The observations establish timing only.
+
+| Q09 decision | Closes below entry out of 21 | Last below | First close back at or above entry after that | End move | Events during the window |
+|---|---:|---|---|---:|---|
+| 30 Nov 1971 | 0 | — | — | +6.97% | SPX back above its 200-session mean by 31 December |
+| 31 Mar 1980 | 7 | 21 Apr | 22 Apr | +3.21% | SPX still below its mean at April month-end, US 2y yield down over the window |
+| 30 Nov 2000 | 7 | 2 Jan 2001 | 3 Jan 2001 | +2.46% | [Fed cut](https://www.federalreserve.gov/boarddocs/press/general/2001/20010103/) on the final day |
+| 28 May 2004 | 1 | 3 Jun | 4 Jun | +0.69% | [Fed hike](https://www.federalreserve.gov/boarddocs/pressreleases/monetary2004/20040630/default.htm) on 30 June came well after the reversal |
+| 31 May 2023 | 0 | — | — | +5.56% | SPX remained above its mean at June month-end and the US 2y yield rose |
+
+* Each US path uses the original session grid and counts strictly favourable closes after entry. A flat close misses. `best_date` takes the first occurrence of the best strictly favourable close. `last` takes the last favourable close and `reversal` the session immediately after it if one remains. A return to flat qualifies as a reversal. The `other_` columns use the comparison archive.
+* **All 709 complete comparisons agree on the last favourable date, final reversal date and whether a majority of closes favoured the specified direction.** Counts differ in at least one archive on 16 paths including four misses. The only disagreement on best date concerns Q06 in September 2013. The DXY archives place it on 24 October against 25 October in the study. All five Q09 miss counts and dates agree.
+* The last seven [miss ledger](failure_paths.csv) fields apply to the 105 US cases. The [monthly trend](state_review.csv) first differs from the initial classification on a subsequent month-end in 23 cases. The [Fed ledger](fed_statements.csv) records at least one change in 33. Both use dates strictly after entry and through the final session. The latter begins on 4 February 1994. Blank fields before that date mean missing policy coverage. These are retrospective descriptions and never enter a condition, ranking or grade.
+
 ### Daily curve availability
 
 **Q12 and Q15 share two timing risks.** The 31 July 1998 case accounts for the same large rally in both questions. The 31 January 2006 case relies on the curve having switched sign from the previous decision. Neither episode has documentation of both scheduled closes on time in the dated sources below. These are checks on the daily state, separate from L2's monthly turn.
