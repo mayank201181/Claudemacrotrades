@@ -1,0 +1,2 @@
+source,url,start,end,rows,notes,date_mismatches,price_mismatches,max_abs_error
+FRED DEXJPUS,https://fred.stlouisfed.org/data/DEXJPUS.txt,1990-01-02,2026-12-11,9271,Noon New York. FRED table via Exa. Overlap with official Board RXI_N.B.JA checked in Python,0,0,0.0

@@ -1,0 +1,3 @@
+source,url,start,end,rows,notes
+MINKABU PRESS USD/JPY option indications,https://fx.minkabu.jp/news/,2017-08-24,2026-12-16,476,"Irregular public snapshots via Exa, 77 before 2025. Last retrieved qualifying Tokyo quote per day. 1W, 1M, 3M in vol points. Article URLs and quote and publication times in iv.csv. No assumed strike, delta or daily close. No gap filling. Context only."
+MINKABU PRESS USD/JPY post-bar snapshot,https://fx.minkabu.jp/news/387447,2026-12-17,2026-12-17,1,"Tokyo reference 16:38 JST, published 17:27 JST. After the last completed spot bar and before the research cut. Excluded from estimation and scenarios."

@@ -1,0 +1,89 @@
+source,url,start,end,rows,notes
+Dukascopy H1 and M15 mirror,https://github.com/dalakrue/fx-data/releases/download/fxdata-10y-backup/FXDATA_10Y_3TF.zip,2015-01-01,2026-11-13,74024,All hourly closes match M15. M15 supplies 360 missing-volume hours. SHA256 fc1366b11a0f8be2adcbb045b408622b30114afeec5f7498bd339fe123316bdd. 2860 of 2863 overlapping active hourly closes match direct bid exactly. All 119 overlapping 17 NY closes match
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2021/11/BID_candles_hour_1.bi5,2021-12-01,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2022/00/BID_candles_hour_1.bi5,2022-01-01,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2022/01/BID_candles_hour_1.bi5,2022-02-01,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2022/02/BID_candles_hour_1.bi5,2022-03-01,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2022/03/BID_candles_hour_1.bi5,2022-04-01,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2022/04/BID_candles_hour_1.bi5,2022-05-01,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2022/05/BID_candles_hour_1.bi5,2022-06-01,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2022/06/BID_candles_hour_1.bi5,2022-07-01,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2022/07/BID_candles_hour_1.bi5,2022-08-01,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2022/08/BID_candles_hour_1.bi5,2022-09-01,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2022/09/BID_candles_hour_1.bi5,2022-10-01,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2022/10/BID_candles_hour_1.bi5,2022-11-01,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2022/11/BID_candles_hour_1.bi5,2022-12-01,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2023/00/BID_candles_hour_1.bi5,2023-01-01,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2023/01/BID_candles_hour_1.bi5,2023-02-01,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2023/02/BID_candles_hour_1.bi5,2023-03-01,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2023/03/BID_candles_hour_1.bi5,2023-04-01,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2023/04/BID_candles_hour_1.bi5,2023-05-01,2023-05-31,552,"3600-second candles, active UTC hours, sha256=7376256b66259961b4f7d759b3d7a8ccd287e49bfe920d5500de0edc4fb9d9b8"
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2023/05/BID_candles_hour_1.bi5,2023-06-01,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2023/06/BID_candles_hour_1.bi5,2023-07-01,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2023/07/BID_candles_hour_1.bi5,2023-08-01,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2023/08/BID_candles_hour_1.bi5,2023-09-01,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2023/09/BID_candles_hour_1.bi5,2023-10-01,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2023/10/BID_candles_hour_1.bi5,2023-11-01,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2023/11/BID_candles_hour_1.bi5,2023-12-01,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2024/00/BID_candles_hour_1.bi5,2024-01-01,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2024/01/BID_candles_hour_1.bi5,2024-02-01,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2024/02/BID_candles_hour_1.bi5,2024-03-01,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2024/03/BID_candles_hour_1.bi5,2024-04-01,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2024/04/BID_candles_hour_1.bi5,2024-05-01,2024-05-31,549,"3600-second candles, active UTC hours, sha256=d7f4f46f455dcb1c788d58e1e53d6d4e623c0e59d8c92ef78a3be5f7f8ebabe3"
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2024/05/BID_candles_hour_1.bi5,2024-06-01,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2024/06/BID_candles_hour_1.bi5,2024-07-01,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2024/07/BID_candles_hour_1.bi5,2024-08-01,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2024/08/BID_candles_hour_1.bi5,2024-09-01,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2024/09/BID_candles_hour_1.bi5,2024-10-01,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2024/10/BID_candles_hour_1.bi5,2024-11-01,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2024/11/BID_candles_hour_1.bi5,2024-12-01,2024-12-31,514,"3600-second candles, active UTC hours, sha256=1f3fa35e36e85d75d5ebfb46a9e51e917781bbe7fb99000408a6ec0b501643f0"
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2025/00/BID_candles_hour_1.bi5,2025-01-01,2025-01-31,528,"3600-second candles, active UTC hours, sha256=1c77e3ab095383797a6fe762460f642769d514719c5d21e3a822842d3360c48c"
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2025/01/BID_candles_hour_1.bi5,2025-02-01,2025-02-28,480,"3600-second candles, active UTC hours, sha256=a21797dd4eaae29cb5f291623d2e0e159d837eac86856e6eb54e0f03b7e2c2ba"
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2025/02/BID_candles_hour_1.bi5,2025-03-01,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2025/03/BID_candles_hour_1.bi5,2025-04-01,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2025/04/BID_candles_hour_1.bi5,2025-05-01,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2025/05/BID_candles_hour_1.bi5,2025-06-01,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2025/06/BID_candles_hour_1.bi5,2025-07-01,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2025/07/BID_candles_hour_1.bi5,2025-08-01,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2025/08/BID_candles_hour_1.bi5,2025-09-01,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2025/09/BID_candles_hour_1.bi5,2025-10-01,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2025/10/BID_candles_hour_1.bi5,2025-11-01,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2025/11/BID_candles_hour_1.bi5,2025-12-01,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2026/00/BID_candles_hour_1.bi5,2026-01-01,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2026/01/BID_candles_hour_1.bi5,2026-02-01,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2026/02/BID_candles_hour_1.bi5,2026-03-01,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2026/03/BID_candles_hour_1.bi5,2026-04-01,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2026/04/BID_candles_hour_1.bi5,2026-05-01,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2026/05/BID_candles_hour_1.bi5,2026-06-01,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2026/06/BID_candles_hour_1.bi5,2026-07-01,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2026/07/BID_candles_hour_1.bi5,2026-08-01,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2026/08/BID_candles_hour_1.bi5,2026-09-01,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2026/09/BID_candles_hour_1.bi5,2026-10-01,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2026/10/BID_candles_hour_1.bi5,2026-11-01,2026-11-30,506,"3600-second candles, active UTC hours, sha256=e72555b8bd212f129af6db993fd481acacf777d6e822b18e1b0b74034d9f67f0"
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2026/11/01/BID_candles_min_1.bi5,2026-12-01,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2026/11/02/BID_candles_min_1.bi5,2026-12-02,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2026/11/03/BID_candles_min_1.bi5,2026-12-03,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2026/11/04/BID_candles_min_1.bi5,2026-12-04,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2026/11/05/BID_candles_min_1.bi5,2026-12-05,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2026/11/06/BID_candles_min_1.bi5,2026-12-06,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2026/11/07/BID_candles_min_1.bi5,2026-12-07,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2026/11/08/BID_candles_min_1.bi5,2026-12-08,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2026/11/09/BID_candles_min_1.bi5,2026-12-09,2026-12-09,24,"60-second candles, active UTC hours, sha256=5a40fc52b0d7dc01af5599c088d94986f284a39940b15abf0897c07b1711887e"
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2026/11/10/BID_candles_min_1.bi5,2026-12-10,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2026/11/11/BID_candles_min_1.bi5,2026-12-11,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2026/11/12/BID_candles_min_1.bi5,2026-12-12,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2026/11/13/BID_candles_min_1.bi5,2026-12-13,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2026/11/14/BID_candles_min_1.bi5,2026-12-14,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2026/11/15/BID_candles_min_1.bi5,2026-12-15,,0,unavailable
+Dukascopy bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2026/11/16/BID_candles_min_1.bi5,2026-12-16,2026-12-16,24,"60-second candles, active UTC hours, sha256=d5afa5847131a0d3201966f0c6ebc682e8501e1bb2aa8a11e37cad34c69fb86c"
+Yahoo hourly fallback,https://query1.finance.yahoo.com/v8/finance/chart/JPY=X?period1=1794906000&period2=1797465600&interval=1h,2026-12-01,2026-12-15,10,NY 17 gaps only. Dukascopy bid minutes and 16 NY ticks unavailable on those days
+Dukascopy 16 NY tick probe,https://datafeed.dukascopy.com/datafeed/USDJPY/2026/11/01/21h_ticks.bi5,2026-12-01,2026-12-01,0,Unavailable during the original download. Used pinned Yahoo hourly instead
+Dukascopy 16 NY tick probe,https://datafeed.dukascopy.com/datafeed/USDJPY/2026/11/02/21h_ticks.bi5,2026-12-02,2026-12-02,0,Unavailable during the original download. Used pinned Yahoo hourly instead
+Dukascopy 16 NY tick probe,https://datafeed.dukascopy.com/datafeed/USDJPY/2026/11/03/21h_ticks.bi5,2026-12-03,2026-12-03,0,Unavailable during the original download. Used pinned Yahoo hourly instead
+Dukascopy 16 NY tick probe,https://datafeed.dukascopy.com/datafeed/USDJPY/2026/11/04/21h_ticks.bi5,2026-12-04,2026-12-04,0,Unavailable during the original download. Used pinned Yahoo hourly instead
+Dukascopy 16 NY tick probe,https://datafeed.dukascopy.com/datafeed/USDJPY/2026/11/07/21h_ticks.bi5,2026-12-07,2026-12-07,0,Unavailable during the original download. Used pinned Yahoo hourly instead
+Dukascopy 16 NY tick probe,https://datafeed.dukascopy.com/datafeed/USDJPY/2026/11/08/21h_ticks.bi5,2026-12-08,2026-12-08,0,Unavailable during the original download. Used pinned Yahoo hourly instead
+Dukascopy 16 NY tick probe,https://datafeed.dukascopy.com/datafeed/USDJPY/2026/11/10/21h_ticks.bi5,2026-12-10,2026-12-10,0,Unavailable during the original download. Used pinned Yahoo hourly instead
+Dukascopy 16 NY tick probe,https://datafeed.dukascopy.com/datafeed/USDJPY/2026/11/11/21h_ticks.bi5,2026-12-11,2026-12-11,0,Unavailable during the original download. Used pinned Yahoo hourly instead
+Dukascopy 16 NY tick probe,https://datafeed.dukascopy.com/datafeed/USDJPY/2026/11/14/21h_ticks.bi5,2026-12-14,2026-12-14,0,Unavailable during the original download. Used pinned Yahoo hourly instead
+Dukascopy 16 NY tick probe,https://datafeed.dukascopy.com/datafeed/USDJPY/2026/11/15/21h_ticks.bi5,2026-12-15,2026-12-15,0,Unavailable during the original download. Used pinned Yahoo hourly instead
