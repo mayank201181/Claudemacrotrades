@@ -1,11 +1,12 @@
-/* Render only inside an already open tab. No page-level listeners, share parameters or navigation URLs. */
+/* Render only inside an already open tab. Never read share parameters or follow feed URLs. */
 (() => {
   'use strict';
   const BASE = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/';
-  const day = s => /^\d{4}-\d\d-\d\d$/.test(s) && Number.isFinite(Date.parse(s)) &&
+  const day = s => typeof s === 'string' && /^\d{4}-\d\d-\d\d$/.test(s) && Number.isFinite(Date.parse(s)) &&
     new Date(s).toISOString().slice(0,10) === s;
-  const stamp = s => typeof s === 'string' && day(s.slice(0,10)) && /(?:Z|[+-]\d\d:\d\d)$/.test(s) &&
-    Date.parse(s) <= Date.now();
+  const instant = s => typeof s === 'string' && day(s.slice(0,10)) &&
+    /^T\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)$/.test(s.slice(10)) && Number.isFinite(Date.parse(s));
+  const stamp = s => instant(s) && Date.parse(s) <= Date.now();
   const today = () => new Date(Date.now() + 8*3600000).toISOString().slice(0,10);
   const scale = n => Number.isFinite(n) && n >= 0 && n <= 100;
   const text = s => typeof s === 'string' && s.trim().length > 0;
@@ -35,11 +36,13 @@
       stamp(d.built_at) && d.built_at === s.built && (!s.build || s.build === d.build_id) &&
       Number.isSafeInteger(d.count) && Array.isArray(d.rows) && d.count >= d.rows.length && d.rows.length <= 10;
   }
-  function valid(r,tab,d) {
+  function valid(r,tab,d,source) {
     return r?.tab === tab && [r.id,r.label,r.reason,r.signal].every(text) &&
       day(r.obs_date) && r.obs_date <= d.as_of && scale(r.score) && (r.pctl === null || scale(r.pctl)) &&
       Number.isSafeInteger(r.age) && r.age >= 0 && typeof r.stale === 'boolean' &&
-      r.x && typeof r.x === 'object' && !Array.isArray(r.x);
+      r.x && typeof r.x === 'object' && !Array.isArray(r.x) &&
+      (source.h4 ? stamp(r.x.bar_end_utc) && r.obs_date === r.x.bar_end_utc.slice(0,10) &&
+        Date.parse(r.x.bar_end_utc) <= Date.parse(d.built_at) : !r.x.bar_end_utc);
   }
 
   // Publisher lags and overdue session counts differ by market. A current
@@ -47,30 +50,34 @@
   function warning(r, source, doc) {
     const lag = source.lag(r);
     if (typeof lag === 'string' && lag.startsWith('stale by ')) return lag;
-    if (!r.stale && !lag && (!r.x.stale_after || Date.parse(r.x.stale_after) > Date.now())) return '';
+    if (!r.stale && !lag && (!r.x.stale_after || instant(r.x.stale_after) && Date.parse(r.x.stale_after) > Date.now())) return '';
     if (source.h4) return 'stale · ' + Math.floor((Date.now()-Date.parse(r.x.bar_end_utc))/36e5) + 'h old';
     if (Number.isInteger(lag) && lag > 0) return 'stale by ' + lag + ' trading day' + (lag === 1 ? '' : 's');
     if (r.age && doc.as_of === today()) return 'stale · ' + r.age + ' session' + (r.age === 1 ? '' : 's') + ' old';
     return 'stale · ' + Math.round((Date.parse(today()) - Date.parse(r.obs_date))/86400000) + 'd old';
   }
+  const compare = (a,b) => a < b ? -1 : a > b ? 1 : 0;
   function rank(tab, feeds) {
     const list = [], notes = [];
     for (const {doc, source} of feeds) {
       if (!matches(doc,source)) continue;
       const rows = [];
       for (const r of doc.rows) {
-        if (valid(r,tab,doc) && source.match(r,doc)) rows.push({r, note:warning(r,source,doc)});
+        if (valid(r,tab,doc,source) && source.match(r,doc)) rows.push({r, note:warning(r,source,doc)});
       }
       if (doc.count && !rows.length) continue;
       list.push(...rows);
       const count = source.name ? source.name + ' ' + doc.count : doc.count + ' flagged';
-      notes.push(doc.as_of + ' · ' + count);
+      if (!notes.includes(doc.as_of)) notes.push(doc.as_of);
+      notes.push(count);
       if (tab === 'trend' && doc.class_counts) {
         const classes = Object.entries(doc.class_counts).filter(([,v])=>Number.isInteger(v) && v>0);
         notes.push(...classes.map(([k,v])=>k.toUpperCase() + ' ' + v));
       }
     }
-    list.sort((a,b) => Boolean(a.note) - Boolean(b.note) || b.r.score - a.r.score);
+    // Same ordering and per-id cutoff as attention.score.report, across both Technicals clocks.
+    list.sort((a,b) => Boolean(a.note) - Boolean(b.note) || b.r.score - a.r.score ||
+      compare(a.r.id,b.r.id) || compare(a.r.label,b.r.label) || compare(a.r.signal,b.r.signal));
     const seen = new Set();
     const rows = list.filter(({r}) => !seen.has(r.id) && seen.add(r.id)).slice(0,10);
     return {rows, notes};
@@ -84,7 +91,7 @@
     const title = node('h2','', 'Attention Scanner');
     title.title = 'Unusual vs own history · 35% magnitude, 30% significance, 20% rarity, 15% depth';
     const head = node('div','at-head');
-    head.append(title, node('span','at-info',notes.join(' · ')));
+    head.append(title, node('span','at-info','Unusual vs own history · ' + notes.join(' · ')));
     box.append(head);
     if (!rows.length) return;
     const labels = node('div','at-grid at-keys');
@@ -96,14 +103,17 @@
       const button = node('button','at-grid at-row' + (note ? ' at-stale' : ''));
       const chip = node('span','at-chip hy-pill',r.signal);
       const score = r.score.toFixed(1), pctl = r.pctl == null ? '—' : r.pctl.toFixed(1);
-      const date = node('time','at-date',r.x.bar_end_utc ? r.x.bar_end_utc.slice(0,16).replace('T',' ') + ' UTC' : r.obs_date);
+      const time = r.x.bar_end_utc?.slice(11,16) + ' UTC';
+      const observed = r.x.bar_end_utc ? r.obs_date + ' ' + time : r.obs_date;
+      const reason = r.x.bar_end_utc && r.reason.startsWith(time + ' · ') ? r.reason.slice(time.length+3) : r.reason;
+      const date = node('time','at-date',observed);
       date.dateTime = r.x.bar_end_utc || r.obs_date;
       if (note) date.append(node('span','',note));
       chip.dataset.signal = r.signal;
       button.setAttribute('aria-label', [r.label,r.signal,'Score ' + score + ' of 100','Percentile ' + pctl,
-        r.reason,r.obs_date,note].filter(Boolean).join(' · '));
+        reason,observed,note].filter(Boolean).join(' · '));
       button.append(chip, node('strong','at-label',r.label), node('strong','at-score',score),
-        node('span','at-pctl',pctl), node('span','at-why',r.reason), date);
+        node('span','at-pctl',pctl), node('span','at-why',reason), date);
       button.onclick = () => jump(r);
       box.append(button);
     }
@@ -126,9 +136,10 @@
     box.setAttribute('aria-label','Attention Scanner');
     box.hidden = true;
     const expanded = {on:window.innerWidth > 680}, pending = new Map();
-    let generation = 0, timer;
+    let generation = 0, stop;
     return (slot, sources, jump) => {
-      if (!slot || !active()) return;
+      if (!slot?.isConnected || !active()) return;
+      stop?.();
       const ticket = ++generation;
       const live = () => ticket === generation && active() && box.isConnected;
       const feeds = [];
@@ -145,11 +156,15 @@
         } catch { box.hidden = true; }
       }
       function tick() {
-        if (!live()) return;
-        paint();
+        if (!live()) return stop();
+        if (!document.hidden) paint();
         timer = window.setTimeout(tick, 60000 - Date.now() % 60000);
       }
-      window.clearTimeout(timer);
+      let timer;
+      stop = () => {
+        window.clearTimeout(timer);
+        document.removeEventListener('visibilitychange',paint);
+      };
       for (const source of sources) {
         if (!source || !stamp(source.built)) continue;
         const name = source.name || tab;
@@ -163,7 +178,10 @@
         feeds.push({source, get doc() { return record.doc; }});
         record.request.then(paint);
       }
-      tick();
+      if (feeds.length) {
+        document.addEventListener('visibilitychange',paint);
+        tick();
+      } else box.hidden = true;
     };
   }
 

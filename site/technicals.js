@@ -243,15 +243,14 @@
       const four = r => h4doc.assets[r.id];
       attention(host.querySelector('[data-attention]'), [
         validBuild() && {
-          name:'D/W', built:index.snapshot_utc, build:index.build_id,
+          name:'D/W', built:index.snapshot_utc, day:index.as_of, build:index.build_id,
           match:r => assets.has(r.id) && Object.hasOwn(FRAMES,r.x.frame) &&
             frameDate(assets.get(r.id),r.x.frame) === r.obs_date,
           lag:r => sessionLag(assets.get(r.id),r.x.frame) || status(assets.get(r.id),r.x.frame) !== 'fresh',
         },
         h4doc && {
-          name:'4H', built:h4doc.generated_utc, h4:true,
-          match:r => r.x.frame === 'H4' && assets.has(r.id) && typeof r.x.bar_end_utc === 'string' &&
-            four(r)?.last_bar_end_utc === r.x.bar_end_utc && Date.parse(r.x.bar_end_utc) <= Date.parse(h4doc.generated_utc),
+          name:'4H', built:h4doc.generated_utc, day:String(h4doc.generated_utc).slice(0,10), h4:true,
+          match:r => r.x.frame === 'H4' && assets.has(r.id) && four(r)?.last_bar_end_utc === r.x.bar_end_utc,
           lag:r => h4Expire(h4doc).expired || !currentH4(four(r)),
         },
       ], async ({id,x}) => {
