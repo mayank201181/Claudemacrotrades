@@ -2290,8 +2290,10 @@ a compliance view). Details in `docs/history.md`.
     `dash.digests`/`dash.feeds`: ON DESK, FEEDS ONLY, OFF DESK), task `trig_01BLxeMZw7XNYkcHjuDN7dee` 06:11 SGT (Exa for
     X posts via mirror sites and wires; up to 5 `AS-` leads), Drive `angle_sweep_latest`, bundle 3l (all five Takeaways),
     R94 in force, completeness gate + Drive copy `fable_completeness_check.py` (1V2GfLh2...) require "Angle sweep:". No
-    Grok routine: those need his hands in the xAI app; Exa reaches X from the cloud. OPEN: check 17 Dec 06:11 run, bundle
-    3l and both footers; review 15 Jan 2027.
+    Grok routine: those need his hands in the xAI app; Exa reaches X from the cloud. 17 Dec CHECK PASSED: 06:11 run built on time (9/9
+    angles, blind spots HeatOil +4.1% z +1.8 and Sandisk +11.9% z +1.7, 5 leads, only JSE stale), bundle 3l carried it,
+    Opus 07:31 and Fable 08:01 SGT both print "Angle sweep:" with 5 leads tested, 0 carded. Fable's tested lines sit in
+    the attached full edition, not the condensed body, so dash.tested_ideas misses them (same gap as R81). Review 15 Jan 2027.
 
 94. **Stale India lines on Countries (17 Dec 2026 SGT; owner's friend, thread "Fix stale India lines on Countries").**
     Checked against rbi.org.in 16 Dec: policy repo 6.00% since the 4 Dec MPC (+50 bp), page showed 5.50 (BIS WS_CBPOL
