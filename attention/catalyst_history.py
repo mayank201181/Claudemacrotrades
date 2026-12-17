@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from . import forward
+from .score import big_change
 
 TABLE = Path(__file__).with_name("catalyst_history.json")
 FIELDS = ("n", "median_sd", "up", "down", "read", "without_n", "without_median_sd",
@@ -60,7 +61,14 @@ def lookup(row, number, day):
         item = forward.resolve(row, catalog)
         role, unit = next(forward._roles(item, catalog))
         parts = forward.group(item, role, unit)
-        if item["x"].get("change_only") or (parts[-1] == "<60" and item["tab"] != "cftc"):
+        change = item["x"].get("change_only")
+        if parts[-1] == "<60" and not change:
+            # Low-score desk seats can have a calendar hit without being
+            # part of the reading-change replay. CFTC has its own cohort.
+            if not big_change(item):
+                return None
+            change = True
+        if change:
             parts = (*parts[:-1], "change")
         bucket = table["cells"].get(forward.key(parts))
         if not bucket:

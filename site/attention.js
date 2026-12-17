@@ -197,6 +197,8 @@
     if (h.role === 'joint') return 'Weaker signed leg vs strike';
     if (h.role === 'fx') return r.x?.country === 'United States' ? 'DXY' : 'Local currency vs USD';
     if (h.role === 'commodity') return 'DBA agriculture ETF';
+    if (['analogs','scanner','moves','cftc'].includes(r.tab) && ['WTI','HenryHub','NATGAS'].includes(r.id))
+      return 'Expiry-linked futures';
     if (r.tab === 'cftc') return cftcTarget.get(r.id) ||
       ([r.id+'USD','USD'+r.id].includes(r.x?.instrument) ? r.id+' vs USD' : 'Underlying price');
     if (r.tab === 'scanner' && r.x?.study === 'PAIR_DIV') return 'First named leg';

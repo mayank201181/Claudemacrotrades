@@ -7,7 +7,12 @@ about what the market will do.
 The daily [Attention workflow](../.github/workflows/attention.yml) builds both
 lists at one Singapore cutoff before 06:40. It checks the desk's 50 seats and
 additional big changes from the valid published tab lists and the public CFTC
-chart. A change can appear even if its own score is low. A row needs at least
+chart. An optional `extra_changes` field in each new tab edition preserves
+fresh changes among the remaining C11 winners below its 50-row cutoff.
+Hybrid checks the rest of the published one-year correlation list with
+the usual asset and related-pair filters. CFTC separately checks every
+eligible participant. Older tab files supply only their published shortlists.
+A change can appear even if its own score is low. A row needs at least
 one catalyst. Rank by **distinct kinds**, then nearest announcement, then score.
 Multiple releases add dates but count as one kind.
 
@@ -27,7 +32,7 @@ Multiple releases add dates but count as one kind.
 | Data | Inflation, jobs, wages or other selected policy inputs for the same bank. [Calendar mappings](../attention/calendar_markets.py) cover both currencies and both Hybrid legs. FOMC also applies to US and global risk assets. |
 | Seasonality | The five- or ten-session forecast changes sign or strength against the prior one or two completed ISO weeks, or points against the reading. Each window needs five usable observations in the last ten years. A direction needs at least 70% agreement. Two weeks use the sum of paired moves. The year rolls across December and January, with missing ISO week 53 left blank. |
 | Momentum | Latest close crosses its five-session average against the indicated side. An explicit same-day TL1 momentum turn can fill in when the MA comparison is unavailable. |
-| Leader | The focus has yet to turn today. A same-direction extreme scoring at least 60 made the opposite MA cross within the last five sessions. Require return correlation ≥0.5 on the latest 60 common dates. Name the most correlated qualifying peer from the same tab, the relevant equity index, a Hybrid leg or a current Drivers laggard's largest contributor. |
+| Leader | The focus remains on its original side of the five-session average, on both legs for a Hybrid row. A same-direction extreme scoring at least 60 made the opposite MA cross within the last five sessions. Require return correlation ≥0.5 on the latest 60 common dates. Name the most correlated qualifying peer from the same tab, the relevant equity index, a Hybrid leg or a current Drivers laggard's largest contributor. |
 | Change | A flip, surge, drop or ≥2σ weekly reading change ahead of a relevant event. CFTC uses an actual change of net sign since the last report or week, or a 1–3 week change ≥2σ against prior changes over the same span. Every participant group with 156 consecutive weekly chart points is eligible. |
 | Run-up | The last five sessions moved at least 1.5σ in the indicated direction before an event. Divide the move by the sample volatility of the last 20 daily changes through the close, times √5. For Hybrid the move and event must concern the same leg. |
 
@@ -55,7 +60,9 @@ DIA and IWM respectively. VIX uses the VIXY short-term futures ETF. Nikkei
 contracts use futures settlements. Three-month SOFR uses Fed funds futures.
 A live index or SOFR turn can differ from the proxy's turn, so those price
 chips carry no historical comparison. Calendar and reading-change histories
-still use the C13 proxy.
+still use the C13 proxy. The same restriction applies to WTI and natural gas
+from Analogs, Scanner, Moves and CFTC. Their C13 histories link futures at
+expiry. Trend uses the front contract, where a roll can look like a turn.
 
 The [history reader](../attention/catalyst_history.py) matches the row type,
 direction, score band or change sample, outcome role and unit. Each comparison

@@ -41,7 +41,7 @@ def summary():
 def test_exact_reciprocal_cross_and_60_date_peers_no_public_levels():
     doc, frames = summary()
     values = doc["catalyst_metrics"]
-    assert values["USDJPY"]["turn"] == values["USDJPY"]["recent"] == -1
+    assert values["USDJPY"]["turn"] == values["USDJPY"]["recent"] == values["USDJPY"]["ma_side"] == -1
     assert values["JPYUSD"]["turn"] == 1
     joined = pd.concat([frames[k].close.pct_change() for k in ("USDJPY", "USDCHF")], axis=1).dropna().tail(60)
     expected = joined.iloc[:, 0].corr(joined.iloc[:, 1])
@@ -50,7 +50,7 @@ def test_exact_reciprocal_cross_and_60_date_peers_no_public_levels():
     assert "JPYUSD" not in values["USDJPY"]["peers"]
     assert inputs.momentum(doc, CUT)["JPYUSD"]["turn"] == 1
     ta_summary.guard(values)
-    assert all(set(v) == {"asset", "turn", "recent", "run5_sd", "peers"} for v in values.values())
+    assert all(set(v) == {"asset", "turn", "recent", "ma_side", "run5_sd", "peers"} for v in values.values())
 
 
 @pytest.mark.parametrize("bp", [False, True])

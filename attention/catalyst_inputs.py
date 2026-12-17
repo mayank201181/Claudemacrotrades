@@ -85,12 +85,12 @@ def momentum(summary, now):
         parent = m["asset"]
         if parent not in fresh or symbol not in (parent, _inverse(parent)):
             continue
-        turn, recent, run = m["turn"], m["recent"], m["run5_sd"]
-        if (any(type(v) is not int or abs(v) > 1 for v in (turn, recent))
-                or turn and turn != recent or run is not None and not number(run)):
+        turn, recent, side, run = m["turn"], m["recent"], m["ma_side"], m["run5_sd"]
+        if (any(type(v) is not int or abs(v) > 1 for v in (turn, recent, side))
+                or turn and (turn != recent or turn != side) or run is not None and not number(run)):
             continue
         peers = {market(k): v for k, v in m["peers"].items() if number(v) and .5 <= v <= 1}
-        out[market(symbol)] = dict(turn=turn, recent=recent, run5_sd=run, peers=peers)
+        out[market(symbol)] = dict(turn=turn, recent=recent, ma_side=side, run5_sd=run, peers=peers)
     # On older Trend editions use an explicit, dated TL1 momentum turn only.
     for change in summary.get("changes", []):
         r = fresh.get(change["asset"])

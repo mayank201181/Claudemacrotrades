@@ -101,9 +101,22 @@ def test_cash_index_turn_is_not_a_historical_turn_in_the_cftc_etf_proxy():
     assert [bool(t["hist"]) for t in focus["catalysts"]] == [True, False, False, False]
     focus["catalysts"][0]["hist"]["median_sd"] = -.25
     assert "5d VIXY med with meeting -0.3σ" in c._comparison(focus)
-    trend["DXY"] = dict(turn=0, peers={"VIX": .7})
+    trend["DXY"] = dict(turn=0, recent=0, ma_side=1, peers={"VIX": .7})
     other, = c.tag([row("DXY", tab="cftc")], [], {}, trend, [item], now=NOW, history=history)
     assert kinds(other) == ["leader"] and other["catalysts"][0]["hist"] is None
+
+
+@pytest.mark.parametrize("symbol,tab", [("WTI", "cftc"), ("HenryHub", "moves"), ("NATGAS", "scanner")])
+def test_roll_sensitive_proxy_uses_calendar_history_only(symbol, tab):
+    name = c.market(symbol)
+    events = [event("US", what="FOMC")]
+    trend = {name: dict(turn=-1, recent=-1, run5_sd=1.6)}
+    focus, = c.tag([row(symbol, tab=tab)], events, {}, trend, now=NOW, history=history)
+    assert kinds(focus) == ["meeting", "momentum", "runup"]
+    assert [bool(t["hist"]) for t in focus["catalysts"]] == [True, False, False]
+    assert name + " linked" in c._comparison(focus)
+    native, = c.tag([row(name, tab="trend")], events, {}, trend, now=NOW, history=history)
+    assert all(t["hist"] for t in native["catalysts"])
 
 
 def test_hybrid_leg_directions_and_same_leg_event():
@@ -126,7 +139,7 @@ def test_leader_requires_unturned_focus_same_side_extreme_and_correlated_turn():
     target = row("USDJPY")
     peers = [row("EURUSD", score=99), row("USDCHF", -1), row("USDKRW", score=59),
              row("USDCAD"), row("USDNOK"), row("NKY", tab="technicals")]
-    metrics = {"USDJPY": dict(turn=0, peers=dict(EURUSD=.5, USDCHF=.9, USDKRW=.95,
+    metrics = {"USDJPY": dict(turn=0, recent=0, ma_side=1, peers=dict(EURUSD=.5, USDCHF=.9, USDKRW=.95,
                                                USDCAD=.49, USDNOK=.95, NKY=.7))}
     metrics.update({r["id"]: dict(recent=-1) for r in peers})
     metrics["USDNOK"] = dict(recent=1)
@@ -135,6 +148,10 @@ def test_leader_requires_unturned_focus_same_side_extreme_and_correlated_turn():
     assert chips()[0]["lead"] == "NKY"  # strongest eligible, including local equity
     metrics["NKY"]["recent"] = 0
     assert chips()[0]["lead"] == "EURUSD"
+    metrics["USDJPY"]["recent"] = -1
+    assert not chips()  # already turned on a prior close
+    metrics["USDJPY"].update(recent=0, ma_side=-1)
+    assert not chips()  # across the MA for longer than five sessions
     metrics["USDJPY"]["turn"] = -1
     assert [t["kind"] for t in chips()] == ["momentum"]
     del metrics["USDJPY"]["turn"]
@@ -149,7 +166,7 @@ def test_drivers_leader_is_only_a_candidate_not_proof_of_a_turn():
              h={"1w": dict(date=DAY, panel_date=DAY, flag="laggard", carried_sessions=0, largest="USDMXN")})])
     leaders = inputs.laggards(lag, NOW)
     target, peer = row("USDJPY"), row("USDMXN", tab="moves")
-    metrics = {"USDJPY": dict(turn=0, peers={"USDMXN": .6})}
+    metrics = {"USDJPY": dict(turn=0, recent=0, ma_side=1, peers={"USDMXN": .6})}
     def chips():
         return c.tag([target], [], {}, metrics, [peer], drivers=leaders, now=NOW, history=history)[0]["catalysts"]
     assert not chips()

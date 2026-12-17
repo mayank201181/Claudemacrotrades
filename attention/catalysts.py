@@ -14,7 +14,7 @@ from .catalyst_history import lookup
 from .catalyst_inputs import load, market
 from .desk import DIGEST, NAMES, SGT, _short
 from .forward import direction
-from .score import write_report
+from .score import big_change, write_report
 
 KINDS = ("meeting", "data", "seasonality", "momentum", "leader", "change", "runup")
 BUDGET = 3000
@@ -30,7 +30,14 @@ COT_PROXIES = dict(SPX="SPY", NDX="QQQ", DJIA="DIA", RTY="IWM", VIX="VIXY",
 
 
 def _proxy(row):
-    return COT_PROXIES.get(row["id"]) if row["tab"] == "cftc" else None
+    if row["tab"] == "cftc" and row["id"] in COT_PROXIES:
+        return COT_PROXIES[row["id"]]
+    if row["tab"] in ("analogs", "scanner", "moves", "cftc"):
+        # The historical contract links the first two expiries around rolls.
+        # A fresh front-future cross or large move is not comparable.
+        for name, _ in _legs(row):
+            if name in ("WTI", "NATGAS"):
+                return name + " linked"
 
 
 def _legs(row):
@@ -79,6 +86,8 @@ def _change(row, cot):
         # C11 rounds to three places. Only the chart calculation above
         # can distinguish 1.9998 from a genuine 2.0000.
         return f"CFTC 1w {delta:+.1f}σ" if abs(delta or 0) > 2 else None
+    if not big_change(row):
+        return None
     if row["signal"] == "FLIP":
         return "reading flip"
     if row["signal"] in ("SURGE", "DROP"):
@@ -134,9 +143,12 @@ def _equities(symbol):
 
 def _leader(row, legs, trend, peers, laggards):
     options = []
+    if row["tab"] == "hybrid" and len(legs) != 2:
+        return None, False
     for name, side in legs:
         own = trend.get(name, {})
-        if not side or own.get("tl1") or own.get("turn") in (None, -side):
+        if (not side or own.get("tl1") or own.get("turn") in (None, -side)
+                or own.get("recent") in (None, -side) or own.get("ma_side") != side):
             return None, False  # lack of a measurement cannot establish an unturned leg
         equities = _equities(name)
         for tab, symbol, other, proxy in peers:
@@ -172,7 +184,7 @@ def tag(rows, calendar, seasonality, trend, peer_rows=(), *, now, drivers=None, 
 
     Calendar entries are dated public announcements. Seasonality contains
     {5: (prior, upcoming), 10: (...)} per market. Trend uses the published
-    C14 fields turn, recent, run5_sd and peers. A missing market is unknown.
+    C14 fields turn, recent, ma_side, run5_sd and peers. A missing market is unknown.
     """
     if not now.tzinfo:
         raise ValueError("A zoned observation time is required")
@@ -267,7 +279,7 @@ def _comparison(row):
         quote = ""
         if row["tab"] == "hybrid":
             quote = " weaker signed leg"
-        elif row["tab"] in ("cftc", "countries") or row["x"].get("study") == "PAIR_DIV":
+        elif _proxy(row) or row["tab"] in ("cftc", "countries") or row["x"].get("study") == "PAIR_DIV":
             legs = _legs(row)
             if legs:
                 quote = " " + (_proxy(row) or legs[0][0])

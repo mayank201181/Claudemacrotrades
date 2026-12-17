@@ -173,6 +173,7 @@ def catalyst_metrics(frames, rows):
             sd = daily.tail(20).std(ddof=1, skipna=False)
             z = move / (sd * math.sqrt(5)) if sd > 1e-12 else np.nan
             signals[symbol] = dict(asset=asset, turn=int(turns[-1]), recent=recent,
+                                   ma_side=int(np.sign(distance[-1])),
                                    run5_sd=scalar(z, 6) if abs(z) >= 1.5 else None, peers={})
             returns[symbol] = daily
     # Exactly the last 60 overlapping observations. Different holidays

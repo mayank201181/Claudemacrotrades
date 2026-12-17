@@ -24,7 +24,7 @@ RELEASES = (
     ("HICP", r"\bhicp\b"),
     ("CPI", r"\bcpi\b|consumers? price (?:indices|index|inflation)|consumer prices"),
     ("payrolls", r"employment situation|non[- ]?farm payrolls"),
-    ("wages", r"wages?|earnings|compensation per employee"),
+    ("wages", r"\b(?:wages?|earnings|compensation per employee)\b"),
     ("jobs", r"labou?r (?:force|market)|\b(?:un)?employment\b"),
     ("GDP", r"\bgdp\b|gross domestic product|national accounts"),
 )
@@ -47,7 +47,9 @@ def _library(now):
                 continue
             code, key = match[2].split("_", 1)
             country = {"EZ": "EA", "UK": "GB"}.get(code, code)
-            if match[2] in MEETINGS:
+            if match[2] == "CN_LPR":
+                kind, label = "meeting", "LPR"
+            elif match[2] in MEETINGS:
                 kind, label = "meeting", BANK[country]
             elif key in DATA:
                 kind, label = "data", _label(country, DATA[key])
@@ -64,19 +66,34 @@ def _published(event):
     country = COUNTRY.get(event.get("c") or event.get("country"))
     kind = event.get("k") or event.get("kind")
     title = event.get("ev") or event.get("event") or ""
-    if country not in BANK or event.get("status") == "CHECK OUTCOME" or event.get("proxy"):
+    if country not in BANK or event.get("proxy"):
         return
-    if re.search(r"strategy meeting|minutes|rule-derived|cancelled|postponed", title, re.I):
+    if re.search(r"strategy meeting|minutes|rule-derived", title, re.I):
         return
-    if kind in {"speech", "cb", "other"} and re.search(r"speech|speaks?|testif", title, re.I):
-        if not re.search(r"\b(chair(?:man|woman)?|governor|president)\b", title, re.I):
+    inactive = re.search(r"\b(?:cancell?ed|postponed|check outcome)\b",
+                         f"{title} {event.get('status', '')}", re.I)
+    speech = re.search(r"\b(?:speech|speaks?|testif\w+|testimony|remarks|address|keynote)\b", title, re.I)
+    if kind == "speech" or (kind in {"cb", "other"} and speech):
+        if not re.search(r"\b(chair(?:man|woman)?|gov(?:ernor)?|president|managing director)\b", title, re.I):
             return
-        if re.search(r"deputy|vice|assistant|regional|member", title, re.I):
+        if re.search(r"\b(?:deputy|vice|assistant|regional|member|former|designate)\b", title, re.I):
             return
         if country == "US" and not re.search(r"\bchair(?:man|woman)?\b", title, re.I):
             return  # regional Fed presidents and other Board members
         kind, label = "meeting", f"{BANK[country]} speech"
+    elif country == "CN" and kind in {"data", "cb"} and re.search(r"\b(?:loan prime rate|LPR)\b", title, re.I):
+        if re.search(r"\b(?:5|five)[ -]?y", title, re.I):
+            return
+        # The event library groups the China one-year fixing with policy
+        # dates. Name the fixing explicitly. A rule-based date is excluded.
+        kind, label = "meeting", "LPR"
     elif kind == "cb":
+        bank = re.escape(BANK[country])
+        decision = re.search(rf"\b(?:policy|rate|board|mpc|monetary|{bank})\b.*"
+                             r"\b(?:decision|meeting|announcement|assessment|review)\b", title, re.I)
+        named = title.casefold() == BANK[country].casefold() or (inactive and re.search(rf"\b{bank}\b", title, re.I))
+        if not (named or decision):
+            return
         kind, label = "meeting", BANK[country]
     elif kind == "data":
         if re.search(r"second (estimate|preliminary)|third estimate|revision|quarterly national accounts", title, re.I):
@@ -87,7 +104,8 @@ def _published(event):
         label = _label(country, key)
     else:
         return
-    return dict(country=country, kind=kind, what=label, when=event.get("d") or event.get("date"),
+    return dict(country=country, kind=kind, what=label, inactive=bool(inactive),
+                when=event.get("d") or event.get("date"),
                 time_sgt=event.get("t") or event.get("time_sgt") or None)
 
 
@@ -120,6 +138,7 @@ def load(root, now):
     """Read fresh Countries and Events editions plus issuer-checked 2027 SQL dates."""
     now = now.astimezone(SGT)
     rows = list(_library(now))
+    withdrawn = set()
     for source, filename in (("countries", "countries.json"), ("events", "next48h.json")):
         try:
             events = _source(root, source, filename, now)
@@ -129,8 +148,15 @@ def load(root, now):
             try:
                 item = _published(raw)
                 if item:
+                    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", item["when"]):
+                        continue
                     date.fromisoformat(item["when"])
+                    if item.pop("inactive"):
+                        withdrawn.add((item["country"], item["what"], item["when"]))
+                        continue
                     if item["time_sgt"]:
+                        if not re.fullmatch(r"\d{2}:\d{2}", item["time_sgt"]):
+                            continue
                         time.fromisoformat(item["time_sgt"])
                     rows.append(item)
             except (ValueError, TypeError, AttributeError):
@@ -139,6 +165,8 @@ def load(root, now):
     merged = {}
     for r in rows:
         key = (r["country"], r["what"], r["when"])
+        if key in withdrawn:
+            continue  # A fresh withdrawal also supersedes a standing SQL date.
         if key not in merged or r["time_sgt"]:
             merged[key] = r
     return sorted((r for r in merged.values() if _upcoming(r, now)),

@@ -79,4 +79,53 @@ def test_verified_2027_calendar_and_singapore_dates(tmp_path):
     assert dates["FOMC"] == "2027-01-28"  # issuer date Jan 27
     assert dates["AU CPI"] == "2027-01-27"
     assert dates["AU jobs"] == "2027-01-21"
-    assert "PBoC" not in {x["what"] for x in events}  # rule-derived LPR
+    assert not {"PBoC", "LPR"} & {x["what"] for x in events}  # rule-derived LPR
+
+
+def test_china_one_year_fixing_requires_a_published_date(tmp_path):
+    _write(tmp_path, [
+        {"c": "China", "d": "2026-12-21", "k": "cb", "ev": "China loan prime rate (date rule-derived)"},
+        {"c": "China", "d": "2026-12-22", "k": "data", "ev": "5-y Loan Prime Rate"},
+        {"c": "China", "d": "2026-12-23", "k": "data", "ev": "1-y Loan Prime Rate"},
+    ])
+    assert events_for({"id": "CSI300"}, load(tmp_path, NOW), NOW) == [
+        {"kind": "meeting", "what": "LPR", "when": "2026-12-23"}]
+
+
+def test_explicit_roles_and_published_decisions_only(tmp_path):
+    def event(kind, title, **extra):
+        return {"c": "United States", "d": "2026-12-22", "k": kind, "ev": title, **extra}
+
+    _write(tmp_path, [
+        event("speech", "Fed Vice Chair Speaks", t="07:00"),
+        event("cb", "Fed Governor Remarks", t="09:00"),
+        event("other", "Boston Fed President Speech", t="10:00"),
+        event("speech", "Fed Chair Powell Testifies", t="11:00"),
+        event("cb", "FOMC meeting", t="12:00"),
+        event("cb", "FOMC meeting minutes", t="13:00"),
+        event("cb", "Federal Reserve survey", t="14:00"),
+        event("cb", "FOMC", status="POSTPONED", d="2026-12-23", t="15:00"),
+        event("data", "GDP", proxy=True),
+        event("data", "CPI", t="01:00-05:00"),
+        event("data", "CPI", d="20261221"),
+        event("data", "CPI", status="CHECK OUTCOME"),
+        {"c": "United Kingdom", "d": "2026-12-22", "k": "speech", "ev": "BOE Gov Bailey Speaks"},
+    ])
+    events = load(tmp_path, NOW)
+    assert [(e["what"], e["time_sgt"]) for e in events] == [
+        ("FOMC speech", "11:00"), ("FOMC", "12:00"), ("BoE speech", None)]
+
+
+def test_withdrawal_supersedes_other_fresh_and_standing_sources(tmp_path):
+    _write(tmp_path, [{"c": "Japan", "d": "2026-12-18", "k": "data", "ev": "CPI"}])
+    (tmp_path / "events").mkdir()
+    path = tmp_path / "events/next48h.json"
+    path.write_text(json.dumps({
+        "built_sgt": NOW.isoformat(), "events": [
+            {"country": "Japan", "date": "2026-12-18", "time_sgt": "05:30", "kind": "data", "event": "CPI",
+             "status": "CHECK OUTCOME"}]}))
+    assert not events_for({"id": "JGB10Y"}, load(tmp_path, NOW), NOW)
+    now = datetime.fromisoformat("2027-01-20T06:30+08:00")
+    _write(tmp_path, [{"c": "United States", "d": "2027-01-28", "k": "cb",
+                       "ev": "FOMC", "status": "POSTPONED"}], now)
+    assert not any(e["what"] == "FOMC" for e in load(tmp_path, now))
