@@ -220,7 +220,35 @@ def original_three():
         equal(float(row["matched_median"]) - float(row["control_median"]), row["median_delta"])
         equal(100 * (float(row["matched_directional_share"]) - float(row["control_directional_share"])),
               row["directional_delta_pp"])
-    print("All three event-grade records and 15 forward rows reconcile.")
+    traces = keyed("alarm_dates", "lead", "first_release")
+    for k in results:
+        alarms = [r for (lead, _), r in traces.items() if lead == k]
+        sample = next(r for r in forwards.values() if r["lead"] == k)
+        totals = Counter(a["alarm"] for a in alarms)
+        assert len(alarms) == int(sample["n_fresh"])
+        assert sum(int(a["turns"]) for a in alarms) == int(sample["n_turns"])
+        assert totals["no_phase"] == int(sample["n_no_phase"])
+        assert totals["incomplete"] == int(sample["n_no_support_after_phase"])
+        assert totals["hit"] == int(sample["n_alarm_hits"])
+        assert totals["false"] == int(sample["n_false_alarms"])
+        pairs = [(e["release"], e["event"]) for e in rows("episodes") if e["lead"] == k and e["release"]]
+        rebuilt = [(d, t) for a in alarms if a["a2_assigned_releases"] for d, t in
+                   zip(a["a2_assigned_releases"].split("|"), a["a2_assigned_events"].split("|"), strict=True)]
+        assert sorted(pairs) == sorted(rebuilt)
+        direct = [(a["first_release"], a["first_target"]) for a in alarms if a["alarm"] == "hit"]
+        exact = set(direct) & set(pairs)
+        assert len(exact) == sum(int(a["a2_identical_pair"]) for a in alarms)
+        assert len(exact) == {"L1": 20, "L2": 11, "L3": 10}[k]
+        assert sum(a["a2_role"] == "anchor" for a in alarms) == len(
+            {t for _, t in direct} & {t for _, t in pairs})
+        for a in alarms:
+            if a["alarm"] == "hit":
+                lag = (date.fromisoformat(a["first_target"])-date.fromisoformat(a["first_release"])).days
+                assert lag == int(a["lag_days"]) and 30 <= lag <= 270
+                assert a["first_target"] <= a["known"] <= CUT.isoformat()
+            else:
+                assert not a["first_target"] and not a["lag_days"] and not a["known"]
+    print("All three event-grade records, 137 first alarms and 15 forward rows reconcile.")
 
 
 def assess():

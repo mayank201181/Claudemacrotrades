@@ -12,6 +12,7 @@
 | [rotation_check.csv](rotation_check.csv), [digests](rotation_check.json) | [Independent comparison](replay_selection.md#every-shifted-comparison) of all C08 shifted period rows and assigned dates, including questions outside the ranking |
 | [untouched.csv](untouched.csv), [crosscountry.csv](crosscountry.csv) | Each separate US measurement, national result and fixed pool. The label_test flag binds the assigned comparison |
 | [forward.csv](forward.csv) | One market and horizon after a fresh US publication. The matched columns describe cases, control columns describe weighted comparison dates |
+| [alarm_dates.csv](alarm_dates.csv) | Each first publication, observation status and first following target. The A2 fields locate that target in the original event episodes. The last two columns pair each retrospective release in the chain with its assigned event in the same order |
 | [sweep_log.csv](sweep_log.csv), [distributions.csv](distributions.csv) | Discovery batch and mode, including nonestimable variants. Batch zero is the overall distribution |
 | [matched_exact.csv](matched_exact.csv), [matched_boundary.csv](matched_boundary.csv) | Corrected strict 5% counts, attainable tests and the 453 exact ties. The sealed log includes 140 of these ties from binary rounding. See the [reconciliation](replication.md#the-five-percent-boundary) |
 | [matching.csv](matching.csv) | Whether the comparison pools can change the number of hits, with overlap and assignment counts for all 16 batches and the 20 questions. Selected rows also appear in batch totals |
@@ -117,7 +118,10 @@ mkdir -p "$C09_WORK/discovery"
 git archive 8846f188b0bd13b90871bacee41f002330182bb3 research/c08 | tar -x -C "$C09_WORK"
 python -m pytest -q -W error research/c09 -k 'not test_c08_detector_equality and not test_future_endpoints_and_censor'
 python research/c09/run_history.py --check
+python research/c09/alarm_dates.py --check
 ```
+
+The [first-release reconciliation](alarm_dates.py) uses C08 issue dates, target dates and prior-day phases together with the published support mask and the two original results tables. First group same-sign turns, then check phase and continuous coverage of days 30 through 270. The eligible field is the C08 quality flag for the first publication. A missing target outside support is unscored. Repeated alarms inside a chain cannot start a new clock even if they explain a subsequent event.
 
 The [monthly reconstruction](run_history.py) needs only the pinned phase ledger and this draft's signed discovery files. It reproduces all 3,952 measured historical flags, including the comparison pool for each. It forms the runs before checking the future horizon, so an unmeasured month still consumes its spacing. A row of `run_support.csv` counts each measured run once within its status. The same run can contain a fresh observation and several continuations.
 

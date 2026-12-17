@@ -58,6 +58,16 @@ The [country table](crosscountry.csv) weights each episode equally within its as
 
 The first publication in a chain starts the alarm clock. Consecutive correct-sign publications up to 270 days apart form one chain. The event must follow in days 30–270. Among fully observable alarms, **24/46 L1, 13/29 L2 and 19/33 L3** lacked the event. From the first fire to the first following event, median days and interquartile ranges were 151.5 (91–204), 170 (93.25–203.25) and 168 (122–199). These differ from the event-to-latest-publication lags above.
 
+**The same hit count can hide different dates.** The [137 first releases](alarm_dates.csv) show how the two questions overlap. For L2, four first alarms caught later stabilisations in an existing episode. One more caught the same stabilisation from an earlier release. Conversely the chain starting 7 April 2018 missed its 270-day window. Two later turns in that chain received retrospective credit for January 2019 and April 2020.
+
+| Lead | Event hits / episodes | Alarm hits / observable | Same target date | Same release and target |
+|---|---:|---:|---:|---:|
+| L1 | 22/27 | 22/46 | 22 | 20 |
+| L2 | 16/20 | 16/29 | 12 | 11 |
+| L3 | 13/16 | 14/33 | 11 | 10 |
+
+Two of the three additional L3 targets were later peaks in an existing episode. The January 1974 peak had just five assessments in the lookback, below the seven required for the retrospective test.
+
 Gross changes begin at the first later close. Each pair below is **case / matched control**. The direction column is the share higher for yields, slope and total return, lower for volatility and DXY. The final column gives the median move after a calendar false alarm, which can still be a favourable market move.
 
 | ID · market | Sessions | Cases | Median change | Direction | False alarms · median |
