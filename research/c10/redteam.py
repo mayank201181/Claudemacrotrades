@@ -218,6 +218,23 @@ def audit(record,primary_marks):
     return pd.DataFrame(rows)
 
 
+def curve_check():
+    """Check whether the displayed turning point survives episode deletion."""
+    from redteam_curve import run as independent_fit
+    curve=independent_fit()
+    five=curve[curve.horizon==5]
+    peak=five.loc[five.five_session_peak].iloc[0]
+    upper=five.loc[five.close.idxmax()]
+    rest=upper.log_odds_from_peak-upper.delta_rv20
+    deleted=pd.read_csv(ROOT/'redteam_curve_loo.csv').query('horizon==5')
+    assert deleted.first_above_25.isna().all()
+    return f"""## The apparent ceiling comes from recomputing volatility
+
+An [independent Newton fit](redteam_curve.csv) reproduces the headline curve. Moving only the last close from {peak.close:.2f} to {upper.close:.2f} raises annualized realized volatility from {peak.rv20:.2f}% to {upper.rv20:.2f}%. The direct volatility term cuts five-session log odds by {abs(upper.delta_rv20):.3f}, outweighing {rest:+.3f} from both gap and both speed terms combined. The partial effect of level remains positive at {upper.close:.2f} with speeds and volatility fixed. **Do not infer that officials tolerate higher levels.**
+
+[Refitting without each episode block](redteam_curve_loo.csv) puts current five-session estimates at {deleted.current_p.min():.2%}–{deleted.current_p.max():.2%}. The fitted peaks span {deleted.peak_close.min():.2f}–{deleted.peak_close.max():.2f} and {deleted.peak_p.min():.2%}–{deleted.peak_p.max():.2%}. No deletion reaches 25% within the scan. These sensitivity ranges hold later signal history fixed and omit model-selection uncertainty."""
+
+
 def render(table):
     """Source every figure from the audit run and the recorded clock checks."""
     s=table[table.horizon==5]
@@ -226,6 +243,7 @@ def render(table):
     base=current.loc['instant']
     public=current.loc['public']
     broad=current.loc['B_public_with_line']
+    allbase=current.loc['B_instant_with_line']
     early_ack=current.loc['confirmed']
     launch=current.loc['instant_first_only']
     no_buy=current.loc['excluding_buy_close']
@@ -273,9 +291,11 @@ def render(table):
     body='\n'.join(row(label,case) for label,case in shown)
     return f"""# Red team | A useful ranking needs a visible line
 
-**The near-line advantage survives changing clocks, but its size depends on when traders recognize an operation.** In 2022–26, the five-session gap falls from {base.spread_pp:.2f} percentage points with immediate recognition in A to {broad.spread_pp:.2f} across all B dates with a published two-year reference. With no public reference, {broad.no_line_hits}/{broad.no_line_days} windows hit ({broad.no_line_hits/broad.no_line_days:.1%}, {broad.no_line_hit_episodes} episodes), slightly above the {broad.near_rate:.1%} near-line rate in B. A missing line offers no reassurance.
+**The near-line advantage survives changing clocks, but its size depends on when traders recognize an operation.** In 2022–26, the five-session gap is {base.spread_pp:.2f} percentage points in regime A. Across all B dates with a two-year reference, it falls from {allbase.spread_pp:.2f} points with immediate recognition to {broad.spread_pp:.2f} using quarterly disclosures. With no public reference, {broad.no_line_hits}/{broad.no_line_days} windows hit ({broad.no_line_hits/broad.no_line_days:.1%}, {broad.no_line_hit_episodes} episodes), slightly above the {broad.near_rate:.1%} near-line rate in B. A missing line offers no reassurance.
 
 **The 365-day filter is the main failure.** Requiring quarterly disclosure to enter A leaves {count(public)} eligible five-session windows and removes every hit. This holds at all three horizons, so quarterly-only A cannot establish a hazard rate. Adding [two earlier confirmations](redteam_announcements.txt) restores {early_ack.near_hits+early_ack.far_hits} positive windows, all from {confirmed_dates}. The one- and five-session lags below assume perfect recognition after a delay.
+
+{curve_check()}
 
 ## Five-session tests, 2022–26
 
@@ -285,7 +305,7 @@ Hits over eligible closes are descriptive. Inference uses **episode blocks**. Th
 |---|---:|---:|---:|---:|---:|
 {body}
 
-- **Overlap.** The {launch.near_hits} near first-day hits represent {launch.near_hit_episodes} starts. Removing purchase closes gives {no_buy.near_hits+no_buy.far_hits} total hits in {count(no_buy)} windows. That explains how the desk’s numerator can arise while leaving different denominators. The 20-session quiet filter is retrospective. [Episode contributions](redteam_attribution.csv)
+- **Overlap.** The {launch.near_hits} near first-day hits represent {launch.near_hit_episodes} starts. Removing purchase closes gives {no_buy.near_hits+no_buy.far_hits} total hits in {count(no_buy)} windows. Only the aggregate hit count matches the desk note under that exclusion. The quiet filter excludes origins with a buy in the last 20 sessions, including today. [Episode contributions](redteam_attribution.csv)
 - **Hindsight.** An intentionally invalid line looking ahead five sessions gives {current.loc['future_trigger_invalid'].spread_pp:.2f} pp. Restricting reference updates to first days gives {current.loc['first_trigger'].spread_pp:.2f} pp. The pre-2001 immediate gap is {pre.spread_pp:.2f} pp on {count(pre)} origins, with {count(early.loc['public'])} meeting the public filter. [Takagi, introductory note 1](https://doi.org/10.6000/1929-7092.2014.03.07) dates the backfill to July 2001. [Publication windows](redteam_disclosures.csv)
 - **Date labels.** On {count(common)} common dates, the immediate gap is {common.spread_pp:.2f} pp at 17 NY, {clocks.loc['H10_noon'].spread_pp:.2f} pp at noon and {clocks.loc['Yahoo_D'].spread_pp:.2f} pp using Yahoo labels. The same-label Yahoo return correlates {dx.return_corr:.2f} with Dukascopy’s NY close versus {dy.return_corr:.2f} one weekday forward. The latter uses hindsight. The same-label range contains {int(n0.inside):,}/{int(n0.valid_ranges):,} noon marks versus {n1.inside_rate:.1%} one weekday forward, so keep the original range date. [Clock checks](redteam_alignment.csv) and [last quote](redteam_close_check.csv)
 

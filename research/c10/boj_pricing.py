@@ -65,4 +65,3 @@ if __name__ == "__main__":
     if parser.parse_args().extract:
         extract()
     generate()
-

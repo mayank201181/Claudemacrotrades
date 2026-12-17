@@ -1,8 +1,6 @@
-# Japan | Yen purchase risk into the BoJ
+# Yen intervention risk | 17 Dec 2026, 17:54 Singapore
 
-**2.38% / 12.25% / 22.55%** over the next **1 / 5 / 10 sessions**. Regime A, full refit without warnings. Treat as conditional model estimates. The 2026-12-16 17:00 New York bid was **162.171**. The first session is already under way. The BoJ decision falls in the five-session window.
-
-Last two years’ highest pre-purchase mark **163.384**. Current gap -0.74%. Annualised 20-day realised vol 4.51%.
+**2.38% / 12.25% / 22.55%** for **1 / 5 / 10 sessions** from **162.171** on 16 Dec, 17:00 New York (Dukascopy bid). Windows end **17 / 23 / 31 Dec**. The first is already underway. The 18 Dec BoJ decision falls inside the five- and ten-session windows.
 
 | USDJPY close | 1 session | 5 sessions | 10 sessions |
 |---:|---:|---:|---:|
@@ -14,8 +12,8 @@ Last two years’ highest pre-purchase mark **163.384**. Current gap -0.74%. Ann
 | 164.5 | 2.36% | 15.39% | 25.31% |
 | 165.0 | 2.11% | 13.28% | 21.67% |
 
-Only the final mark changes. BoJ on, volatility and moves recomputed. Five-session peak **17.75% at 163.490** from current through 178.39. First above 25% — not reached through 178.39. First above 50% — not reached through 178.39.
+**Peak 17.75% at 163.49**. Neither 25% nor 50% is reached from here through 178.39. The two-year reference is 163.384. Closes above 163.84 exceed the observed range. Only the final close changes, BoJ on. The calculated speed and volatility change too. Higher volatility pulls the curve down above the peak. That decline says little about MoF tolerance.
 
-All-day B gives **3.68% / 15.98% / 25.45%**. A level alone gives **3.88% / 12.25% / 20.00%**.
+**Use as a risk zone.** The regime fit spans 12 episodes (11 with positive five-session windows). Leaving one out gives 9.34%–13.83% now. Out of sample it averaged 7.67% against 3.36% realised, with just 5 hit episodes. All-day B gives 3.68% / 15.98% / 25.45%. Using disclosed operations only gives B 7.63% at five sessions and leaves A without positive examples.
 
-As of 17 Dec 2026, 17:54 Singapore. MoF outcomes certified through 2026-11-26. Assumes no later undisclosed purchase. A uses historical purchases immediately, before quarterly publication. The published-only A fit has 0 positive five-session rows. **n = 11 purchase episodes** behind the five-session fit, never the overlapping days. GDELT unavailable. [Checks and data](study.md) · [All curves and inputs](today.json)
+Assumes no undisclosed purchase after 2026-11-26. No GDELT observations. [Official transcript tier 3](https://www.mof.go.jp/public_relations/conference/my20261211.html) is a separate check. [Study](study.md) · [Inputs and scenario fits](today.json) · [Red team](redteam.md)

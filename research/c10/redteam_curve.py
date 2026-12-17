@@ -76,6 +76,35 @@ def scenarios(d,levels,h):
     return scenario[VARS],sd
 
 
+def block_labels(d,origins,y):
+    """Nearest actual start for misses, next purchase's episode for hits."""
+    pos=d.index.get_indexer(origins.index)
+    start=np.flatnonzero(d.episode.values)
+    buy=np.flatnonzero(d.buy.values)
+    block=np.searchsorted((start[1:]+start[:-1])//2,pos,side='left')
+    which=np.searchsorted(buy,pos[y==1],side='right')
+    block[y==1]=np.searchsorted(start,buy[which],side='right')-1
+    return d.index[start[block]]
+
+
+def deletion_runs(d,origins,y,inputs,levels,request_count,h):
+    """Leave out one block of fit origins. Retain subsequent trigger history."""
+    block=block_labels(d,origins,y)
+    for label in np.unique(block):
+        keep=block!=label
+        coef,_,mu,sd=estimate(origins.loc[keep,VARS],y[keep])
+        probability=expit(coef[0]+((inputs-mu)/sd).to_numpy()@coef[1:])
+        ids=np.r_[0,np.arange(request_count,len(levels))]
+        top=ids[np.argmax(probability[ids])]
+        above=ids[probability[ids]>.25]
+        yield dict(horizon=h,dropped_episode=pd.Timestamp(label).date(),current_p=probability[0],
+                   upper_tested=levels[-1],peak_close=levels[top],peak_p=probability[top],
+                   peak_at_boundary=top in (0,len(levels)-1),
+                   first_above_25=levels[above[0]] if len(above) else np.nan,
+                   dropped_hits=int(y[~keep].sum()),hit_episodes_retained=len(np.unique(block[keep & (y==1)])),
+                   inference='delete one episode block and refit, subsequent signals fixed. Range is not a confidence interval')
+
+
 def run():
     digest = sha256((ROOT/'definitions.md').read_bytes()).hexdigest()
     assert digest == json.loads((ROOT/'manifest.json').read_text())['definitions_sha256']
@@ -89,6 +118,7 @@ def run():
     assert abs(levels[peak]-primary['peak_close']) < 1e-10
     selected = np.r_[np.arange(len(requests)),peak]
     rows=[]
+    deletions=[]
     for h in (1,5,10):
         x,y = fit_table(d,h)
         b,slopes,mu,scale = estimate(x[VARS],y)
@@ -97,6 +127,7 @@ def run():
         check = np.r_[fit['intercept'],[fit['coefficients'][k] for k in VARS]]
         np.testing.assert_allclose(b,check,rtol=0,atol=1e-5)
         inputs,sd = scenarios(d,levels,h)
+        deletions.extend(deletion_runs(d,x,y,inputs,levels,len(requests),h))
         scaled = (inputs-mu)/scale
         pred = expit(b[0]+scaled.to_numpy()@b[1:])
         supplied = np.array([r[f'p{h}'] for r in primary['scenarios']])
@@ -123,6 +154,7 @@ def run():
                              **{f'delta_{v}':pieces.at[i,v] for v in VARS},
                              outside_training_margins=','.join(extrap),hit_episodes=fit['episodes'],
                              inference='deterministic refit. Support in episodes, no independent-day inference'))
+    pd.DataFrame(deletions).to_csv(ROOT/'redteam_curve_loo.csv',index=False,float_format='%.10g')
     result = pd.DataFrame(rows)
     result.to_csv(ROOT/'redteam_curve.csv',index=False,float_format='%.10g')
     return result

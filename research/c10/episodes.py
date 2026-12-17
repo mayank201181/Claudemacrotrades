@@ -73,6 +73,26 @@ def event_path(d, k, ref):
     return fields
 
 
+def supplemental_lows(d, e):
+    """Separate, post-protocol OHLC check. Never change the primary path."""
+    extra = frame("early_lows.csv").set_index("date")
+    assert extra.index.is_unique and extra.low.gt(0).all() and extra.low_source.notna().all()
+    alternate = d.copy()
+    mask = alternate.low.isna() & alternate.date.isin(extra.index)
+    for field in ("low", "low_source"):
+        alternate.loc[mask, field] = alternate.loc[mask, "date"].map(extra[field])
+    for row, k in enumerate(starts(d.buy)):
+        if not mask.iloc[k:k+10].any():
+            continue
+        path = event_path(alternate, k, e.prior_close.iat[row])
+        for key, value in path.items():
+            if key.startswith("low") or key == "retained_low1_at10_pct":
+                label = "supplemental_" + key
+                if label not in e and key.endswith(("_date", "_source")):
+                    e[label] = pd.Series(index=e.index, dtype=object)
+                e.at[row, label] = text_date(value) if isinstance(value, pd.Timestamp) else value
+
+
 def boj_fields(date, k, meetings):
     near = meetings[(meetings.session - k).abs() <= 2].copy()
     status = UNKNOWN if date.year < 1998 else "Y" if len(near) else "N"
@@ -226,6 +246,8 @@ def main():
     e = buy_episodes(d)
     splits = split_table(e)
     sales = sales_table(d)
+    if (ROOT / "early_lows.csv").is_file():
+        supplemental_lows(d, e)
     save(e, "episodes.csv")
     save(splits, "episode_splits.csv")
     save(sales, "yen_selling.csv")
@@ -237,4 +259,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
