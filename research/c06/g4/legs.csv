@@ -1,0 +1,27 @@
+key,observation,source,method,calculation,result
+Australia/broad_money_3m_ann,2026-10-31,Australia/a46_input_broad_money_mom_sa,independent,seasonal_3m_annualized,derived_match
+Australia/cb_assets_3m_ann,2026-12-09,Australia/a46_input_cb_assets,independent,seasonal_3m_annualized,derived_match
+Australia/credit_nfc_3m_ann,2026-10-31,Australia/a46_input_credit_nfc_mom_sa,independent,seasonal_3m_annualized,derived_match
+Australia/m1_3m_ann,2026-10-31,Australia/a46_input_m1,independent,seasonal_3m_annualized,derived_match
+Australia/m3_3m_ann,2026-10-31,Australia/a46_input_m3_mom_sa,independent,seasonal_3m_annualized,derived_match
+Australia/private_credit_3m_ann,2026-10-31,Australia/a46_input_private_credit_mom_sa,independent,seasonal_3m_annualized,derived_match
+Australia/spread_10y_ust,2026-11-30,Fed H.15,independent,monthly_mean,derived_match
+Euro area/cb_assets_3m_ann,2026-12-11,Euro area/a46_input_cb_assets,independent,seasonal_3m_annualized,derived_match
+Euro area/monetary_base_3m_ann,2026-12-11,Euro area/a46_input_monetary_base,independent,seasonal_3m_annualized,derived_match
+France/spread_10y_ust,2026-11-30,Fed H.15,independent,monthly_mean,derived_match
+Italy/spread_10y_ust,2026-10-31,Fed H.15,independent,monthly_mean,derived_match
+Mexico/spread_10y_ust,2026-11-30,Fed H.15,independent,monthly_mean,derived_match
+New Zealand/cb_assets_3m_ann,2026-10-31,New Zealand/a46_input_cb_assets,independent,seasonal_3m_annualized,derived_match
+South Africa/spread_10y_ust,2026-11-30,Fed H.15,independent,monthly_mean,derived_match
+South Korea/spread_10y_ust,2026-11-30,Fed H.15,independent,monthly_mean,derived_match
+Spain/spread_10y_ust,2026-11-30,Fed H.15,independent,monthly_mean,derived_match
+Switzerland/spread_10y_ust,2026-11-30,Fed H.15,independent,same_day,derived_match
+United Kingdom/credit_households_3m_ann,2026-10-31,United Kingdom/a46_input_credit_households,independent,seasonal_3m_annualized,derived_match
+United Kingdom/credit_nfc_3m_ann,2026-10-31,United Kingdom/a46_input_credit_nfc,independent,seasonal_3m_annualized,derived_match
+United Kingdom/monetary_base_3m_ann,2026-12-09,United Kingdom/a46_input_monetary_base,independent,seasonal_3m_annualized,derived_match
+United States/broad_money_3m_ann,2026-10-31,United States/a46_input_broad_money,independent,seasonal_3m_annualized,derived_match
+United States/cb_assets_3m_ann,2026-12-09,United States/a46_input_cb_assets,independent,seasonal_3m_annualized,derived_match
+United States/m1_3m_ann,2026-10-31,United States/a46_input_m1,independent,seasonal_3m_annualized,derived_match
+United States/monetary_base_3m_ann,2026-10-31,United States/a46_input_monetary_base,independent,seasonal_3m_annualized,derived_match
+United States/private_credit_3m_ann,2026-11-30,United States/a46_input_private_credit_sa,independent,seasonal_3m_annualized,derived_match
+United States/y2_less_policy,2026-12-10,Fed H.15,independent,same_day,derived_match

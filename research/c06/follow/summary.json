@@ -1,0 +1,52 @@
+{
+  "branches": 14,
+  "changed_peer_z": 11,
+  "checks": 1101,
+  "confluence": {
+    "match": 121,
+    "withheld": 20
+  },
+  "cot_156_report_spans_weeks": {
+    "156": 25,
+    "271": 1
+  },
+  "cot_distinct_contracts": 26,
+  "cot_mappings": 28,
+  "health_utc": "2026-12-16T20:04:06+00:00",
+  "job_failures": [
+    "technicals.yml"
+  ],
+  "max_abs_peer_difference": 0.03,
+  "over_three_calendar_years": [
+    "NKY"
+  ],
+  "peer_rows": 21,
+  "tab_states": {
+    "alt": "ok",
+    "asiaflows": "ok",
+    "cftc": "ok",
+    "countries": "warn",
+    "drivers": "warn",
+    "flows": "ok",
+    "history": "warn",
+    "hybrid": "warn",
+    "technicals": "warn",
+    "trend": "ok",
+    "vol": "warn"
+  },
+  "updated": 5,
+  "utc": "2026-12-16T20:09:03+00:00",
+  "verdicts": {
+    "different_basis": 39,
+    "different_build": 11,
+    "different_cut": 64,
+    "match": 690,
+    "newer_decision": 2,
+    "no_counterpart": 4,
+    "private_unverified": 16,
+    "same_at_precision": 1,
+    "same_cut": 227,
+    "value_match": 16,
+    "withheld": 31
+  }
+}

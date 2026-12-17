@@ -1,0 +1,53 @@
+health-data commit e393838fb7d2485a4649c09a6a510720df346413 checked 2026-12-16T15:46:32+00:00
+Failed publication checks ['Flows']
+Job failures ['technicals.yml: last run failure at 2026-12-16T12:52:25Z']
+History {'status': 'warn', 'as_of': '2026-12-15', 'stale': 13, 'failed': 36, 'affected': 49, 'rows': 933}
+Flows generated in receipt vs pinned branch 2026-12-16T06:06:47+00:00 2026-12-16T15:44:46+00:00
+Latest recheck 19dcff1be58a255697f6d40cce57e145fcb2e6e6 2026-12-16T17:38:12+00:00 failed tabs [] jobs ['technicals.yml: last run failure at 2026-12-16T12:52:25Z']
+technicals FX rows with date 68 latest 2026-12-15
+hybrid FX rows with date 57 latest 2026-12-15
+vol FX rows with date 85 latest 2026-12-15
+drivers FX rows with date 7 latest 2026-12-15
+countries FX rows with date 0 latest None
+seasonality history through 2026-12-15 NY clock 2026-12-16T10:46:32-05:00
+seasonality receipt present False replayed ok after 8d fail repair None
+analogs index cutoff 2026-12-15T12:44:22+00:00 age hours 27.04
+analogs receipt present False replayed ok after 8d fail repair None
+technicals-h4 generated UTC 2026-12-16T15:19:20.099598+00:00 age minutes 27.2
+technicals-h4 receipt present False replayed ok after 8d fail repair None
+History public catalogue 933 print-driven 449
+Curves with registered alternate prefix ['CRV_US_GOV_1Y', 'CRV_US_GOV_2Y', 'CRV_US_GOV_3Y', 'CRV_US_GOV_5Y', 'CRV_US_GOV_7Y', 'CRV_US_GOV_10Y', 'CRV_US_GOV_20Y', 'CRV_US_GOV_30Y', 'CRV_HK_GOV_10Y']
+BoE last due close 2026-12-17 during pause 2026-12-24T12:00:00+00:00 next release 2027-01-04T12:00:00+00:00
+NY close boundary checks 740 mismatches 0
+base spreadsheet rows verified 245 including 45 aligned dates
+checkout spreadsheet rows verified 245 including 45 aligned dates
+Case | base | checkout
+realJobs | {"drivers": true, "history": false, "technicals": false} | {"drivers": true, "history": false, "technicals": true}
+recheck | {"drivers": false, "history": false, "technicals": false} | {"drivers": false, "history": false, "technicals": true}
+missingHistoryFlag | false | true
+expiredHistoryFlag | false | true
+httpErrorFlag | false | true
+claimedRetryAtCap | true | false
+asOfLeaksYearEnd | true | false
+earlyExitCountAcrossYears | 0 | 1
+yearEndUsesFreeze | false | true
+earlyFillWithoutBasisFlag | false | true
+earlyFillUsesBookMark | false | true
+eightAmNewYear | true | true
+latestFallback | false | true
+twinSummaryAndDetailSameBasis | false | true
+reconciles | true | true
+signedWriterReaderCases | {"errors": 0, "trials": 30} | {"errors": 0, "trials": 30}
+ytdMissingScriptShowsITD | true | false
+pause | {"input": 0, "spread": 3} | {"input": 0, "spread": 0}
+resume | {"input": 8, "spread": 7} | {"input": 8, "spread": 8}
+retainFailedTenor | false | true
+prefixStartMatchesIndex | false | true
+extractEndLabelled | false | true
+sparseAnnualisesTwoMonthlyPrints | true | false
+base equity-only Drivers and Trend, four empty publications {'drivers': 'ok', 'countries': 'ok', 'cftc': 'ok', 'trend': 'ok', 'alt': 'ok', 'asiaflows': 'ok'} repair requests 0
+checkout equity-only Drivers and Trend, four empty publications {'drivers': 'fail', 'countries': 'fail', 'cftc': 'fail', 'trend': 'fail', 'alt': 'fail', 'asiaflows': 'fail'} repair requests 0
+CFTC report date 2026-12-08 matching rows 37
+alt series 57 dated 57 with failure report 0
+asiaflows series 14 dated 14 with failure report 0
+Countries rows 2832 fetch UTC 2026-12-16T15:30:16+00:00

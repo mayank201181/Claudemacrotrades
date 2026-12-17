@@ -1,0 +1,117 @@
+host,shown,reason,notice_rows,possible_public_crosscheck
+api.imf.org,481,outside approved direct hosts,0,"IMF Data and WEO tables, national central bank and fiscal releases"
+api.worldbank.org,256,outside approved direct hosts,0,"World Bank DataBank, WDI or national statistics office annual tables"
+wits.worldbank.org,107,outside approved direct hosts,0,UN Comtrade and national customs trade reports
+ec.europa.eu,85,outside approved direct hosts,0,Eurostat Data Browser and national statistical offices
+ticdata.treasury.gov,72,outside approved direct hosts,0,US Treasury TIC release tables and historical releases
+fred.stlouisfed.org,45,HTTP 503,0,"Fed H.15 for US yields, OECD Data Explorer and named national series elsewhere"
+tablebuilder.singstat.gov.sg,35,outside approved direct hosts,0,SingStat release archive or Singapore data.gov.sg
+storage.dosm.gov.my,27,outside approved direct hosts,0,OpenDOSM and DOSM releases
+data.bnm.gov.my,22,outside approved direct hosts,0,Bank Negara Malaysia Monthly Highlights and Statistics
+www.inegi.org.mx,21,outside approved direct hosts,1,INEGI Sala de Prensa and BIE tables
+www150.statcan.gc.ca,21,outside approved direct hosts,0,Statistics Canada The Daily and StatCan data tables
+asianbondsonline.adb.org,20,outside approved direct hosts,0,National debt management office and central bank yield tables
+www.bi.go.id,20,outside approved direct hosts,0,Bank Indonesia SEKI and monetary statements
+www.fao.org,20,outside approved direct hosts,0,FAOSTAT and national agriculture ministries
+www.stats.gov.cn,19,outside approved direct hosts,0,China National Bureau of Statistics monthly releases
+economy-finance.ec.europa.eu,18,outside approved direct hosts,0,European Commission economic forecasts and national budgets
+www.imf.org,18,outside approved direct hosts,0,IMF WEO release archive and national fiscal statements
+services9.arcgis.com,17,outside approved direct hosts,0,Named fallback in source_map.csv for selected rows (portwatch.imf.org)
+sdmx.ilo.org,16,outside approved direct hosts,0,ILOSTAT explorer and national labour surveys
+www.bankofcanada.ca,16,outside approved direct hosts,0,Bank of Canada decisions and statistical tables
+www.ons.gov.uk,16,outside approved direct hosts,0,ONS release archive and OECD Data Explorer
+api.bcb.gov.br,15,outside approved direct hosts,0,"Named fallback in source_map.csv for selected rows (dadosabertos.bcb.gov.br, www.bcb.gov.br)"
+custom.resbank.co.za,15,outside approved direct hosts,1,SARB Quarterly Bulletin and current account annex
+eng.stat.gov.tw,15,outside approved direct hosts,0,Named fallback in source_map.csv for selected rows (api.imf.org)
+english.customs.gov.cn,13,outside approved direct hosts,0,No verified equivalent. Review original agency release archive for China
+www.stat-search.boj.or.jp,13,outside approved direct hosts,0,No verified equivalent. Review original agency release archive for Japan
+www.jodidata.org,12,outside approved direct hosts,0,"No verified equivalent. Review original agency release archive for Australia, Canada, India"
+app.bot.or.th,11,outside approved direct hosts,0,No verified equivalent. Review original agency release archive for Thailand
+www.stats.govt.nz,11,outside approved direct hosts,1,Stats NZ releases and Infoshare
+openstat.psa.gov.ph,10,outside approved direct hosts,0,"Named fallback in source_map.csv for selected rows (api.imf.org, psa.gov.ph)"
+www.banxico.org.mx,10,outside approved direct hosts,0,No verified equivalent. Review original agency release archive for Mexico
+www.bsp.gov.ph,10,outside approved direct hosts,0,Named fallback in source_map.csv for selected rows (psa.gov.ph)
+www.pbc.gov.cn,10,outside approved direct hosts,0,No verified equivalent. Review original agency release archive for China
+www.rbi.org.in,10,outside approved direct hosts,0,"RBI releases or DBIE, FBIL for reference fixings"
+data.snb.ch,9,outside approved direct hosts,0,Named fallback in source_map.csv for selected rows (www.nsdp.admin.ch)
+psa.gov.ph,9,outside approved direct hosts,0,No verified equivalent. Review original agency release archive for Philippines
+www.abs.gov.au,9,outside approved direct hosts,0,No verified equivalent. Review original agency release archive for Australia
+www.mof.gov.tw,9,outside approved direct hosts,0,No verified equivalent. Review original agency release archive for Taiwan
+servicodados.ibge.gov.br,8,outside approved direct hosts,0,Named fallback in source_map.csv for selected rows (www.bcb.gov.br)
+www.e-stat.go.jp,8,outside approved direct hosts,1,MHLW Monthly Labour Survey or Cabinet Office release archive
+www.ndc.gov.tw,8,outside approved direct hosts,0,No verified equivalent. Review original agency release archive for Taiwan
+api.mospi.gov.in,7,outside approved direct hosts,0,No verified equivalent. Review original agency release archive for India
+dam-api.bfs.admin.ch,7,outside approved direct hosts,0,Named fallback in source_map.csv for selected rows (www.nsdp.admin.ch)
+storage.data.gov.my,7,outside approved direct hosts,0,Named fallback in source_map.csv for selected rows (open.dosm.gov.my)
+www.cbc.gov.tw,7,outside approved direct hosts,0,No verified equivalent. Review original agency release archive for Taiwan
+a2a.bancaditalia.it,6,outside approved direct hosts,0,No verified equivalent. Review original agency release archive for Italy
+snapshot.bok.or.kr,6,outside approved direct hosts,0,No verified equivalent. Review original agency release archive for South Korea
+www.chinamoney.org.cn,6,outside approved direct hosts,0,"No verified equivalent. Review original agency release archive for Australia, China, Euro area"
+data.gov.sg,5,outside approved direct hosts,0,Named fallback in source_map.csv for selected rows (www.singstat.gov.sg)
+www.bot.or.th,5,outside approved direct hosts,0,Named fallback in source_map.csv for selected rows (api.imf.org)
+api.statistiken.bundesbank.de,4,outside approved direct hosts,0,No verified equivalent. Review original agency release archive for Germany
+eservices.mas.gov.sg,4,outside approved direct hosts,0,Named fallback in source_map.csv for selected rows (www.singstat.gov.sg)
+rbnz.govt.nz,4,outside approved direct hosts,0,No verified equivalent. Review original agency release archive for New Zealand
+www.index.go.kr,4,outside approved direct hosts,0,No verified equivalent. Review original agency release archive for South Korea
+www.rba.gov.au,4,unreachable or missing secondary response,0,Reserve Bank of Australia statistical tables and archives
+www.rbnz.govt.nz,4,outside approved direct hosts,0,No verified equivalent. Review original agency release archive for New Zealand
+yield.chinabond.com.cn,4,outside approved direct hosts,0,No verified equivalent. Review original agency release archive for China
+rbi.org.in,3,outside approved direct hosts,0,No verified equivalent. Review original agency release archive for India
+scheduler.swissdatas.ch,3,outside approved direct hosts,0,Named fallback in source_map.csv for selected rows (www.seco.admin.ch)
+static.ons.gov.uk,3,outside approved direct hosts,0,No verified equivalent. Review original agency release archive for United Kingdom
+www.bde.es,3,outside approved direct hosts,0,No verified equivalent. Review original agency release archive for Spain
+www.census.gov,3,outside approved direct hosts,0,No verified equivalent. Review original agency release archive for United States
+www.customs.go.jp,3,outside approved direct hosts,0,No verified equivalent. Review original agency release archive for Japan
+www.niftyindices.com,3,outside approved direct hosts,0,No verified equivalent. Review original agency release archive for India
+bdm.insee.fr,2,outside approved direct hosts,0,No verified equivalent. Review original agency release archive for France
+cpx.cbc.gov.tw,2,outside approved direct hosts,0,Named fallback in source_map.csv for selected rows (stats.bis.org)
+dashboard.e-stat.go.jp,2,outside approved direct hosts,0,No verified equivalent. Review original agency release archive for Japan
+data.mofcom.gov.cn,2,outside approved direct hosts,0,No verified equivalent. Review original agency release archive for China
+index.tpso.go.th,2,outside approved direct hosts,0,Named fallback in source_map.csv for selected rows (www.bot.or.th)
+nesdc.gdcatalog.go.th,2,outside approved direct hosts,0,No verified equivalent. Review original agency release archive for Thailand
+olinda.bcb.gov.br,2,outside approved direct hosts,0,No verified equivalent. Review original agency release archive for Brazil
+pib.gov.in,2,outside approved direct hosts,0,No verified equivalent. Review original agency release archive for India
+ppac.gov.in,2,outside approved direct hosts,0,No verified equivalent. Review original agency release archive for India
+servicios.ine.es,2,outside approved direct hosts,0,No verified equivalent. Review original agency release archive for Spain
+vipmbr.cpc.com.tw,2,outside approved direct hosts,0,No verified equivalent. Review original agency release archive for Taiwan
+www.banque-france.fr,2,outside approved direct hosts,0,No verified equivalent. Review original agency release archive for France
+www.canada.ca,2,outside approved direct hosts,0,Named fallback in source_map.csv for selected rows (budget.canada.ca)
+www.dashboard-konjunktur.de,2,outside approved direct hosts,0,No verified equivalent. Review original agency release archive for Germany
+www.data.finance.admin.ch,2,outside approved direct hosts,0,"Named fallback in source_map.csv for selected rows (www.efd.admin.ch, www.efv.admin.ch)"
+www.insee.fr,2,outside approved direct hosts,0,No verified equivalent. Review original agency release archive for France
+www.safe.gov.cn,2,outside approved direct hosts,0,Named fallback in source_map.csv for selected rows (www.stats.gov.cn)
+www.sars.gov.za,2,outside approved direct hosts,0,No verified equivalent. Review original agency release archive for South Africa
+api.beta.ons.gov.uk,1,outside approved direct hosts,0,Named fallback in source_map.csv for selected rows (www.ons.gov.uk)
+api.so-gov.cn,1,outside approved direct hosts,0,No verified equivalent. Review original agency release archive for China
+apps.bea.gov,1,outside approved direct hosts,0,No verified equivalent. Review original agency release archive for United States
+catalogapi.nso.go.th,1,outside approved direct hosts,0,No verified equivalent. Review original agency release archive for Thailand
+cdn.cboe.com,1,unreachable or missing secondary response,0,Cboe historical indices page
+customs.go.kr,1,outside approved direct hosts,0,Named fallback in source_map.csv for selected rows (kostat.go.kr)
+data.krx.co.kr,1,outside approved direct hosts,0,No verified equivalent. Review original agency release archive for South Korea
+data.stats.gov.cn,1,outside approved direct hosts,0,No verified equivalent. Review original agency release archive for China
+debtmanagement.treasury.govt.nz,1,outside approved direct hosts,0,No verified equivalent. Review original agency release archive for New Zealand
+english.motir.go.kr,1,outside approved direct hosts,0,No verified equivalent. Review original agency release archive for South Korea
+ir.eia.gov,1,outside approved direct hosts,0,No verified equivalent. Review original agency release archive for United States
+markets.newyorkfed.org,1,outside approved direct hosts,0,No verified equivalent. Review original agency release archive for United States
+open.dosm.gov.my,1,outside approved direct hosts,0,No verified equivalent. Review original agency release archive for Malaysia
+www.aft.gouv.fr,1,outside approved direct hosts,0,No verified equivalent. Review original agency release archive for France
+www.anz.co.nz,1,outside approved direct hosts,0,No verified equivalent. Review original agency release archive for New Zealand
+www.atlantafed.org,1,outside approved direct hosts,0,Named fallback in source_map.csv for selected rows (fred.stlouisfed.org)
+www.boj.or.jp,1,outside approved direct hosts,0,No verified equivalent. Review original agency release archive for Japan
+www.bok.or.kr,1,outside approved direct hosts,0,Named fallback in source_map.csv for selected rows (kostat.go.kr)
+www.bps.go.id,1,outside approved direct hosts,1,Bank Indonesia national CPI releases and BPS publications
+www.cbo.gov,1,outside approved direct hosts,0,No verified equivalent. Review original agency release archive for United States
+www.dbm.gov.ph,1,outside approved direct hosts,0,No verified equivalent. Review original agency release archive for Philippines
+www.deutsche-finanzagentur.de,1,outside approved direct hosts,0,No verified equivalent. Review original agency release archive for Germany
+www.gov.br,1,outside approved direct hosts,0,No verified equivalent. Review original agency release archive for Brazil
+www.gov.uk,1,outside approved direct hosts,0,Named fallback in source_map.csv for selected rows (obr.uk)
+www.indiabudget.gov.in,1,outside approved direct hosts,0,Named fallback in source_map.csv for selected rows (indiabudget.gov.in)
+www.istat.it,1,outside approved direct hosts,0,No verified equivalent. Review original agency release archive for Italy
+www.newyorkfed.org,1,outside approved direct hosts,0,No verified equivalent. Review original agency release archive for United States
+www.nseindia.in,1,outside approved direct hosts,0,Named fallback in source_map.csv for selected rows (www.fpi.nsdl.co.in)
+www.nso.go.th,1,outside approved direct hosts,0,No verified equivalent. Review original agency release archive for Thailand
+www.resbank.co.za,1,outside approved direct hosts,0,Named fallback in source_map.csv for selected rows (tradingeconomics.com)
+www.sca.isr.umich.edu,1,outside approved direct hosts,0,No verified equivalent. Review original agency release archive for United States
+www.singaporebudget.gov.sg,1,outside approved direct hosts,0,Named fallback in source_map.csv for selected rows (www.mof.gov.sg)
+www.tesoro.es,1,outside approved direct hosts,0,No verified equivalent. Review original agency release archive for Spain
+www.treasury.govt.nz,1,outside approved direct hosts,0,No verified equivalent. Review original agency release archive for New Zealand

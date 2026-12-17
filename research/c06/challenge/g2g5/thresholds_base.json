@@ -1,0 +1,136 @@
+{
+  "comparisons": {
+    "full_outright": {
+      "a44_wrong": 42,
+      "cells": 54,
+      "published_joint_wrong": 14,
+      "published_wrong": 42,
+      "scanner_wrong": 42,
+      "verifier_wrong": 42
+    },
+    "full_spread": {
+      "a44_wrong": 43,
+      "cells": 54,
+      "published_joint_wrong": 16,
+      "published_wrong": 43,
+      "scanner_wrong": 43,
+      "verifier_wrong": 43
+    },
+    "recent_outright": {
+      "a44_wrong": 9,
+      "cells": 144,
+      "published_joint_wrong": 1,
+      "published_wrong": 9,
+      "scanner_wrong": 9,
+      "verifier_wrong": 9
+    },
+    "recent_spread": {
+      "a44_wrong": 11,
+      "cells": 144,
+      "published_joint_wrong": 0,
+      "published_wrong": 11,
+      "scanner_wrong": 11,
+      "verifier_wrong": 11
+    }
+  },
+  "fixed_strike_examples": {
+    "full_outright": {
+      "contract": [
+        "US2Y",
+        "up",
+        "US10Y",
+        21,
+        "full"
+      ],
+      "exact_n_a_c_j": [
+        5471,
+        563,
+        623,
+        321
+      ],
+      "published_n_a_c_j": [
+        5471,
+        560,
+        623,
+        319
+      ]
+    },
+    "full_spread": {
+      "contract": [
+        "US30Y",
+        "down",
+        "US5Y30Y",
+        63,
+        "full"
+      ],
+      "exact_n_a_c_j": [
+        5141,
+        1297,
+        1346,
+        387
+      ],
+      "published_n_a_c_j": [
+        5141,
+        1297,
+        1313,
+        379
+      ]
+    },
+    "recent_outright": {
+      "contract": [
+        "US10Y",
+        "up",
+        "US30Y",
+        63,
+        "2Y"
+      ],
+      "exact_n_a_c_j": [
+        436,
+        109,
+        195,
+        102
+      ],
+      "published_n_a_c_j": [
+        436,
+        108,
+        195,
+        101
+      ]
+    },
+    "recent_spread": {
+      "contract": [
+        "US2Y",
+        "up",
+        "US2Y10Y",
+        63,
+        "2Y"
+      ],
+      "exact_n_a_c_j": [
+        436,
+        161,
+        39,
+        37
+      ],
+      "published_n_a_c_j": [
+        436,
+        160,
+        39,
+        37
+      ]
+    }
+  },
+  "regime": {
+    "exact_50bp": 35,
+    "scanner_wrong": 2,
+    "verifier_wrong": 2
+  },
+  "through": "2026-12-15",
+  "totals": {
+    "a44_wrong": 105,
+    "cells": 396,
+    "published_joint_wrong": 31,
+    "published_wrong": 105,
+    "scanner_wrong": 105,
+    "verifier_wrong": 105
+  }
+}

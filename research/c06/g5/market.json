@@ -1,0 +1,345 @@
+{
+  "checked_at": "2026-12-16T17:49:45.354458+00:00",
+  "delivered": {
+    "NDX": {
+      "differences": [],
+      "matches": {
+        "classic_rv": 7,
+        "classic_rv_1Y_p": 7,
+        "range": 7,
+        "range_1Y_p": 7
+      },
+      "max_abs_current_error": 1.18e-05,
+      "rank_errors": {},
+      "terminal_hit_errors": {},
+      "through": "2026-12-15"
+    },
+    "SPX": {
+      "differences": [],
+      "matches": {
+        "classic_rv": 7,
+        "classic_rv_1Y_p": 7,
+        "range": 7,
+        "range_1Y_p": 7
+      },
+      "max_abs_current_error": 0.0,
+      "rank_errors": {},
+      "terminal_hit_errors": {},
+      "through": "2026-12-15"
+    },
+    "US10Y": {
+      "differences": [
+        [
+          5,
+          "classic_rv_1Y_p"
+        ],
+        [
+          10,
+          "classic_rv_1Y_p"
+        ],
+        [
+          10,
+          "terminal_abs_1Y_p"
+        ],
+        [
+          21,
+          "classic_rv_1Y_p"
+        ],
+        [
+          21,
+          "terminal_abs_1Y_p"
+        ],
+        [
+          42,
+          "terminal_abs_1Y_p"
+        ],
+        [
+          63,
+          "classic_rv_1Y_p"
+        ],
+        [
+          63,
+          "terminal_abs_1Y_p"
+        ],
+        [
+          126,
+          "terminal_abs_1Y_p"
+        ]
+      ],
+      "matches": {
+        "classic_rv": 7,
+        "classic_rv_1Y_p": 3,
+        "terminal_abs": 7,
+        "terminal_abs_1Y_p": 2
+      },
+      "max_abs_current_error": 0.0,
+      "rank_errors": {
+        "10/classic_rv": {
+          "published_minus_exact_pp": -0.2,
+          "ties": 3
+        },
+        "10/terminal_abs": {
+          "published_minus_exact_pp": -0.2,
+          "ties": 6
+        },
+        "126/terminal_abs": {
+          "published_minus_exact_pp": -0.6,
+          "ties": 4
+        },
+        "21/classic_rv": {
+          "published_minus_exact_pp": 0.2,
+          "ties": 1
+        },
+        "21/terminal_abs": {
+          "published_minus_exact_pp": 0.2,
+          "ties": 1
+        },
+        "42/terminal_abs": {
+          "published_minus_exact_pp": 0.2,
+          "ties": 1
+        },
+        "5/classic_rv": {
+          "published_minus_exact_pp": 0.4,
+          "ties": 4
+        },
+        "63/classic_rv": {
+          "published_minus_exact_pp": -0.2,
+          "ties": 1
+        },
+        "63/terminal_abs": {
+          "published_minus_exact_pp": -0.2,
+          "ties": 4
+        }
+      },
+      "terminal_hit_errors": {
+        "5": {
+          "exact": 71,
+          "n": 246,
+          "on_threshold": 12,
+          "published": 76
+        },
+        "63": {
+          "exact": 45,
+          "n": 188,
+          "on_threshold": 2,
+          "published": 47
+        },
+        "126": {
+          "exact": 54,
+          "n": 125,
+          "on_threshold": 1,
+          "published": 55
+        }
+      },
+      "through": "2026-12-15"
+    },
+    "US2Y": {
+      "differences": [
+        [
+          5,
+          "classic_rv_1Y_p"
+        ],
+        [
+          10,
+          "terminal_abs_1Y_p"
+        ],
+        [
+          21,
+          "classic_rv_1Y_p"
+        ],
+        [
+          42,
+          "classic_rv_1Y_p"
+        ],
+        [
+          42,
+          "terminal_abs_1Y_p"
+        ],
+        [
+          63,
+          "terminal_abs_1Y_p"
+        ],
+        [
+          126,
+          "terminal_abs_1Y_p"
+        ],
+        [
+          252,
+          "terminal_abs_1Y_p"
+        ]
+      ],
+      "matches": {
+        "classic_rv": 7,
+        "classic_rv_1Y_p": 4,
+        "terminal_abs": 7,
+        "terminal_abs_1Y_p": 2
+      },
+      "max_abs_current_error": 0.0,
+      "rank_errors": {
+        "10/terminal_abs": {
+          "published_minus_exact_pp": -0.4,
+          "ties": 8
+        },
+        "126/terminal_abs": {
+          "published_minus_exact_pp": 0.2,
+          "ties": 2
+        },
+        "21/classic_rv": {
+          "published_minus_exact_pp": -0.2,
+          "ties": 1
+        },
+        "252/terminal_abs": {
+          "published_minus_exact_pp": -0.2,
+          "ties": 3
+        },
+        "42/classic_rv": {
+          "published_minus_exact_pp": 0.2,
+          "ties": 1
+        },
+        "42/terminal_abs": {
+          "published_minus_exact_pp": 0.6,
+          "ties": 5
+        },
+        "5/classic_rv": {
+          "published_minus_exact_pp": -0.2,
+          "ties": 1
+        },
+        "63/terminal_abs": {
+          "published_minus_exact_pp": -0.4,
+          "ties": 3
+        }
+      },
+      "terminal_hit_errors": {
+        "5": {
+          "exact": 66,
+          "n": 246,
+          "on_threshold": 15,
+          "published": 75
+        },
+        "63": {
+          "exact": 86,
+          "n": 188,
+          "on_threshold": 9,
+          "published": 90
+        },
+        "126": {
+          "exact": 115,
+          "n": 125,
+          "on_threshold": 3,
+          "published": 118
+        }
+      },
+      "through": "2026-12-15"
+    },
+    "USDBRL": {
+      "differences": [],
+      "matches": {
+        "classic_rv": 3
+      },
+      "max_abs_current_error": 0.0,
+      "rank_errors": {},
+      "terminal_hit_errors": {},
+      "through": "2026-12-15"
+    }
+  },
+  "shifts": {
+    "ASX200/NIFTY": {
+      "max_abs_rho_error": 0.008397,
+      "same_correlations": false,
+      "same_dates": true,
+      "same_flag": true,
+      "same_p": false,
+      "through": "2026-12-15"
+    },
+    "DAX/NIFTY": {
+      "max_abs_rho_error": 0.009745,
+      "same_correlations": false,
+      "same_dates": true,
+      "same_flag": true,
+      "same_p": false,
+      "through": "2026-12-15"
+    },
+    "DAX/US5Y": {
+      "max_abs_rho_error": 2.2e-05,
+      "same_correlations": true,
+      "same_dates": true,
+      "same_flag": true,
+      "same_p": true,
+      "through": "2026-12-15"
+    },
+    "NDX/US5Y": {
+      "max_abs_rho_error": 4.4e-05,
+      "same_correlations": true,
+      "same_dates": true,
+      "same_flag": true,
+      "same_p": true,
+      "through": "2026-12-15"
+    },
+    "NIFTY/SX5E": {
+      "max_abs_rho_error": 0.032704,
+      "same_correlations": false,
+      "same_dates": true,
+      "same_flag": true,
+      "same_p": false,
+      "through": "2026-12-15"
+    },
+    "SPX/US10Y": {
+      "max_abs_rho_error": 3.1e-05,
+      "same_correlations": true,
+      "same_dates": true,
+      "same_flag": true,
+      "same_p": true,
+      "through": "2026-12-15"
+    },
+    "SPX/US2Y": {
+      "max_abs_rho_error": 4.8e-05,
+      "same_correlations": true,
+      "same_dates": true,
+      "same_flag": true,
+      "same_p": true,
+      "through": "2026-12-15"
+    },
+    "SPX/US5Y": {
+      "max_abs_rho_error": 1.5e-05,
+      "same_correlations": true,
+      "same_dates": true,
+      "same_flag": true,
+      "same_p": true,
+      "through": "2026-12-15"
+    },
+    "SX5E/US5Y": {
+      "max_abs_rho_error": 0.032157,
+      "same_correlations": false,
+      "same_dates": true,
+      "same_flag": true,
+      "same_p": false,
+      "through": "2026-12-15"
+    }
+  },
+  "through": "2026-12-15",
+  "usd_curve": {
+    "21": {
+      "joint_counts_match": true,
+      "matured": 230,
+      "return_days": 250,
+      "rho_match": true
+    },
+    "63": {
+      "joint_counts_match": true,
+      "matured": 188,
+      "return_days": 250,
+      "rho_match": true
+    },
+    "126": {
+      "joint_counts_match": true,
+      "matured": 125,
+      "return_days": 250,
+      "rho_match": true
+    }
+  },
+  "vix_vendor_cross_check": {
+    "cboe_prior": 258,
+    "same_last": true,
+    "yahoo_prior": 254
+  }
+}

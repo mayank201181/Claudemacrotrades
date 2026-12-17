@@ -1,0 +1,4 @@
+UTC 2026-12-16T17:59:34.153801+00:00 pinned 2026-12-16T09:29:59Z 2019-06-04 2026-12-08
+codes {'legacy': 37, 'tff': 27, 'disagg': 10}
+comparisons 3441 {'calendar': 74, 'OI history': 74, 'OI': 74, 'OI Δ last': 74, 'Δ wk date': 72, 'OI Δ wk': 72, 'OI pct': 222, 'long': 185, 'short': 185, 'net': 185, 'weekly net history': 185, 'net/OI': 185, 'net/OI pct': 185, 'pct': 555, 'z': 555, 'Δ wk': 185, 'Δ last': 185, 'flow z': 185, 'Δ wk date absent': 2, 'OI Δ wk absent': 2}
+mismatches 0 {}

@@ -1,0 +1,68 @@
+{
+  "bundle": {
+    "both_dates_visible": 7,
+    "different_cut_undated": 0,
+    "not_file_cut": 14,
+    "older_iv": 7,
+    "older_iv_by_week": 2,
+    "older_iv_without_warning": 0,
+    "older_without_warning": 0,
+    "own_date_visible": 60,
+    "ranges": 20,
+    "ratios": 20,
+    "selected": 60,
+    "tested_row_cap": 10,
+    "unit_on_both_sides": 20,
+    "unit_visible": 20
+  },
+  "correlation_denominator": {
+    "all_pairs": 5671,
+    "explicit_unrelated": true,
+    "mixed_denominator": false,
+    "unrelated_significant": 607
+  },
+  "deskpack": {
+    "both_dates_visible": 2,
+    "different_cut_undated": 0,
+    "not_file_cut": 6,
+    "older_iv": 2,
+    "older_iv_by_week": 0,
+    "older_iv_without_warning": 0,
+    "older_without_warning": 0,
+    "own_date_visible": 24,
+    "ranges": 8,
+    "ratios": 8,
+    "selected": 24,
+    "tested_row_cap": 4,
+    "unit_on_both_sides": 8,
+    "unit_visible": 8
+  },
+  "seasonality": {
+    "calendar": [
+      {
+        "eligible": 227,
+        "printed": 4,
+        "qualifying": 4,
+        "weekday_lag": 0
+      },
+      {
+        "eligible": 227,
+        "printed": 6,
+        "qualifying": 9,
+        "weekday_lag": 1
+      }
+    ],
+    "duplicate_vol_suppressed": true,
+    "percent_in_rates_group": 8,
+    "point_hits_3y_5d_at_02": 1,
+    "points_in_commodities": 2,
+    "section_2g_once": true,
+    "units": {
+      "%": 189,
+      "bp": 143,
+      "pips": 4,
+      "pts": 17
+    },
+    "withheld_after_one_weekday": true
+  }
+}

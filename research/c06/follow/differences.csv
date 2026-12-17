@@ -1,0 +1,53 @@
+quantity,series,left,right,left_date,right_date,result,difference,units,explanation,prior_result
+Edition,daily studies,Technicals,Trend summary,2026-12-16T12:52:54.686399+00:00,2026-12-16T19:55:42+00:00,match,,,"Indicator build matches summary input. The separate chart index shares the snapshot timestamp, not its build ID.",match
+Daily state,SX5E,Trend TL1,Technicals summary,2026-12-16,2026-12-16,match,0,fields different,"Compared primary, short, momentum, read and last observation.",match
+State and sample,DAX,Technicals summary,Trend context,2026-12-16,2026-12-16,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.,match
+Daily confluence,DAX,Technicals DAX,Trend summary,2026-12-15,2026-12-16,withheld,,,Reader explicitly marks the confluence join unmatched. No numeric equality asserted.,match
+State and sample,DE10Y,Technicals summary,Trend context,2026-12-03,,withheld,,,"No panel bars. Summary dates the unmatched external study, context has no dated sample.",withheld
+State and sample,DE2Y,Technicals summary,Trend context,2026-12-03,,withheld,,,"No panel bars. Summary dates the unmatched external study, context has no dated sample.",withheld
+Daily confluence,EU2Y,Technicals EU2Y,Trend summary,2026-12-15,2026-12-15,withheld,,,Reader explicitly marks the confluence join unmatched. No numeric equality asserted.,match
+Daily confluence,EUR10Y_AAA,Technicals EU10Y,Trend summary,2026-12-15,2026-12-15,withheld,,,Reader explicitly marks the confluence join unmatched. No numeric equality asserted.,match
+State and sample,FTSE,Technicals summary,Trend context,2026-12-16,2026-12-16,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.,match
+Daily confluence,FTSE,Technicals FTSE,Trend summary,2026-12-15,2026-12-16,withheld,,,Reader explicitly marks the confluence join unmatched. No numeric equality asserted.,match
+State and sample,MYR5YKLIBOR3M,Technicals summary,Trend context,,,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.,match
+State and sample,SX5E,Technicals summary,Trend context,2026-12-16,2026-12-16,match,,,Short label compared to signed encoding on the same date. Nulls mean no usable observation.,match
+Daily confluence,SX5E,Technicals SX5E,Trend summary,2026-12-14,2026-12-16,withheld,,,Reader explicitly marks the confluence join unmatched. No numeric equality asserted.,withheld
+Residual z 3m,AUDUSD,Laggards,Trend summary,2026-12-15,2026-12-15,different_build,-0.01,z,"Trend agrees with the exact earlier scan used. Same observation, revised z. Flags unchanged.",match
+Residual z 3m,NZDUSD,Laggards,Trend summary,2026-12-15,2026-12-15,different_build,-0.03,z,"Trend agrees with the exact earlier scan used. Same observation, revised z. Flags unchanged.",match
+Residual z 3m,USDBRL,Laggards,Trend summary,2026-12-15,2026-12-15,different_build,0.01,z,"Trend agrees with the exact earlier scan used. Same observation, revised z. Flags unchanged.",match
+Residual z 3m,USDIDR,Laggards,Trend summary,2026-12-15,2026-12-15,different_build,0.01,z,"Trend agrees with the exact earlier scan used. Same observation, revised z. Flags unchanged.",match
+Residual z 3m,USDINR,Laggards,Trend summary,2026-12-15,2026-12-15,different_build,0.01,z,"Trend agrees with the exact earlier scan used. Same observation, revised z. Flags unchanged.",match
+Residual z 3m,USDKRW,Laggards,Trend summary,2026-12-15,2026-12-15,different_build,0.01,z,"Trend agrees with the exact earlier scan used. Same observation, revised z. Flags unchanged.",match
+Residual z 3m,USDMXN,Laggards,Trend summary,2026-12-15,2026-12-15,different_build,-0.01,z,"Trend agrees with the exact earlier scan used. Same observation, revised z. Flags unchanged.",match
+Residual z 3m,USDMYR,Laggards,Trend summary,2026-12-15,2026-12-15,different_build,-0.02,z,"Trend agrees with the exact earlier scan used. Same observation, revised z. Flags unchanged.",match
+Residual z 1w,USDPHP,Laggards,Trend summary,2026-12-14,2026-12-14,different_build,-0.01,z,"Trend agrees with the exact earlier scan used. Same observation, revised z. Flags unchanged.",match
+Residual z 3m,USDSGD,Laggards,Trend summary,2026-12-15,2026-12-15,different_build,-0.01,z,"Trend agrees with the exact earlier scan used. Same observation, revised z. Flags unchanged.",match
+Residual z 3m,USDZAR,Laggards,Trend summary,2026-12-15,2026-12-15,different_build,0.01,z,"Trend agrees with the exact earlier scan used. Same observation, revised z. Flags unchanged.",match
+policy_rate,Australia,Countries main,Countries rates curve,2026-12-15,2026-12-15,match,0.0,bp,Same annual percentage basis. Difference in bp. Agreement does not establish timeliness.,match
+Policy decision,Australia,Official announcement,Countries,2026-12-08,2026-12-15,value_match,0.0,bp,Official decision against later compact edition. The announcement can precede effectiveness.,value_match
+policy_rate,Brazil,Countries main,Countries rates curve,2026-12-17,2026-12-17,match,0.0,bp,Same annual percentage basis. Difference in bp. Agreement does not establish timeliness.,match
+Policy decision,Brazil,Official announcement,Countries,2026-12-09,2026-12-17,value_match,0.0,bp,Official decision against later compact edition. The announcement can precede effectiveness.,value_match
+policy_rate,Canada,Countries main,Countries rates curve,2026-12-15,2026-12-15,match,0.0,bp,Same annual percentage basis. Difference in bp. Agreement does not establish timeliness.,match
+Policy decision,Canada,Official announcement,Countries,2026-12-09,2026-12-15,value_match,0.0,bp,Official decision against later compact edition. The announcement can precede effectiveness.,newer_decision
+policy_rate,Euro area,Countries main,Countries rates curve,2026-12-16,2026-12-16,match,0.0,bp,Same annual percentage basis. Difference in bp. Agreement does not establish timeliness.,match
+Policy decision,Euro area,Official announcement,Countries,2026-10-29,2026-12-16,value_match,0.0,bp,Official decision against later compact edition. The announcement can precede effectiveness.,value_match
+policy_rate,India,Countries main,Countries rates curve,2026-12-16,2026-12-16,match,0.0,bp,Same annual percentage basis. Difference in bp. Agreement does not establish timeliness.,match
+Policy decision,India,Official announcement,Countries,2026-12-04,2026-12-16,value_match,0.0,bp,Official decision against later compact edition. The announcement can precede effectiveness.,newer_decision
+Yield differential,EUR,Drivers component yields,Drivers spread,2026-12-15,2026-12-15,match,0.0,bp,"US minus other, both two-year yields at the last common date.",match
+Two-year input,EUR/United States,Drivers,Countries,2026-12-15,2026-12-14,different_cut,-5.0,bp,Common-date leg compared to the latest single-country release. Delta spans different sessions.,match
+Two-year input,EUR/Euro area,Drivers,Countries,2026-12-15,2026-12-15,same_at_precision,-0.04,bp,"Same ECB AAA zero-coupon observation. Drivers prints three decimal places, Countries four.",different_cut
+FX sessions,USDIDR,Trend,Analogs,2026-12-15,,withheld,,,No usable comparison book in the weekly edition.,withheld
+Watchdog,Alt data,Health,Alt data,2026-12-17,2026-12-17,same_cut,,,"2026-12-16T20:04:06+00:00 ok. Build day in Singapore, not the latest individual observation.",same_cut
+Watchdog,Asia flows,Health,Asia flows,2026-12-16,2026-12-16,same_cut,,,"2026-12-16T20:04:06+00:00 ok. Build day in Singapore, not the latest individual observation.",same_cut
+Watchdog,CFTC,Health,CFTC,2026-12-08,2026-12-08,same_cut,,,"2026-12-16T20:04:06+00:00 ok. Position date, not release day.",same_cut
+Watchdog,Countries,Health,Countries,2026-12-17,2026-12-17,same_cut,,,2026-12-16T20:04:06+00:00 warn. Countries publication day. Age of a single release must be checked separately.,same_cut
+Watchdog,Drivers,Health,Drivers,2026-12-15,2026-12-15,same_cut,,,"2026-12-16T20:04:06+00:00 warn. Newest FX spot in the freshness ledger, not the build time.",same_cut
+Watchdog,Flows,Health,Flows,2026-12-15,2026-12-15,same_cut,,,Watchdog and report dates compared separately from the study's collection cadence.,same_cut
+Watchdog,History,Health,History,2026-12-15,,private_unverified,,,2026-12-16T20:04:06+00:00 warn. Private History unavailable. Receipt dates and counts only.,private_unverified
+Watchdog,Hybrid,Health,Hybrid,2026-12-15,2026-12-15,same_cut,,,"2026-12-16T20:04:06+00:00 warn. Newest FX spot in the freshness ledger, not the build time.",same_cut
+Watchdog,Technicals,Health,Technicals,2026-12-15,2026-12-15,same_cut,,,"2026-12-16T20:04:06+00:00 warn. Newest FX spot in the freshness ledger, not the build time.",same_cut
+Watchdog,Trend,Health,Trend,2026-12-15,2026-12-15,same_cut,,,2026-12-16T20:04:06+00:00 ok. Oldest FX label by design.,same_cut
+Watchdog,Vol,Health,Vol,2026-12-15,2026-12-15,same_cut,,,"2026-12-16T20:04:06+00:00 warn. Newest FX spot in the freshness ledger, not the build time.",same_cut
+Watchdog,Seasonality,Health,Seasonality,,2026-12-15,no_counterpart,,,Absent in the pinned receipt. See G9 publication-clock tests.,no_counterpart
+Watchdog,Technicals 4H,Health,Technicals 4H,,2026-12-16T15:19:20.099598+00:00,no_counterpart,,,Absent in the pinned receipt. See G9 publication-clock tests.,no_counterpart
+Watchdog,Analogs,Health,Analogs,,2026-12-15T12:44:22+00:00,no_counterpart,,,Absent in the pinned receipt. See G9 publication-clock tests.,no_counterpart

@@ -1,0 +1,96 @@
+{
+  "drivers_build": "2026-12-16T09:57:43+00:00",
+  "scan_build": "2026-12-16T09:58:21+00:00",
+  "assets": {
+    "USDINR": {
+      "observed_tail": [
+        "2026-12-04",
+        "2026-12-07",
+        "2026-12-08",
+        "2026-12-09",
+        "2026-12-11",
+        "2026-12-15"
+      ],
+      "target_gaps_and_factor_witnesses": {
+        "2026-12-10": {
+          "DXY": "USDSGD",
+          "BRENT": "USDCAD",
+          "SPX": "USDSGD"
+        },
+        "2026-12-14": {
+          "DXY": "USDSGD",
+          "BRENT": "USDCAD",
+          "SPX": "USDSGD"
+        }
+      },
+      "moves": {
+        "1w": {
+          "driver_base": "2026-12-04",
+          "scan_grid_date": "2026-12-08",
+          "scan_base_no_earlier_than": "2026-12-07",
+          "residual_pp_after_log_conversion": 0.469594,
+          "within_rounding": false
+        },
+        "1m": {
+          "driver_base_no_later_than": "2026-11-12",
+          "scan_grid_date": "2026-11-16",
+          "scan_base_no_earlier_than": "2026-11-13",
+          "residual_pp_after_log_conversion": 0.004577,
+          "within_rounding": true
+        },
+        "3m": {
+          "driver_base_no_later_than": "2026-09-15",
+          "scan_grid_date": "2026-09-17",
+          "scan_base_no_earlier_than": "2026-09-16",
+          "residual_pp_after_log_conversion": 0.66392,
+          "within_rounding": false
+        }
+      }
+    },
+    "USDIDR": {
+      "observed_tail": [
+        "2026-12-04",
+        "2026-12-07",
+        "2026-12-08",
+        "2026-12-09",
+        "2026-12-11",
+        "2026-12-15"
+      ],
+      "target_gaps_and_factor_witnesses": {
+        "2026-12-10": {
+          "DXY": "USDSGD",
+          "USDCNY": "USDSGD",
+          "SPX": "USDSGD"
+        },
+        "2026-12-14": {
+          "DXY": "USDSGD",
+          "USDCNY": "USDSGD",
+          "SPX": "USDSGD"
+        }
+      },
+      "moves": {
+        "1w": {
+          "driver_base": "2026-12-04",
+          "scan_grid_date": "2026-12-08",
+          "scan_base_no_earlier_than": "2026-12-07",
+          "residual_pp_after_log_conversion": 0.563117,
+          "within_rounding": false
+        },
+        "1m": {
+          "driver_base_no_later_than": "2026-11-12",
+          "scan_grid_date": "2026-11-16",
+          "scan_base_no_earlier_than": "2026-11-13",
+          "residual_pp_after_log_conversion": -0.675956,
+          "within_rounding": false
+        },
+        "3m": {
+          "driver_base_no_later_than": "2026-09-15",
+          "scan_grid_date": "2026-09-17",
+          "scan_base_no_earlier_than": "2026-09-16",
+          "residual_pp_after_log_conversion": 0.885464,
+          "within_rounding": false
+        }
+      }
+    }
+  }
+}

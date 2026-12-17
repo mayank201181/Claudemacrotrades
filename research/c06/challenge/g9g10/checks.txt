@@ -1,0 +1,9 @@
+baseParser 28 cases, failed linkVoid,pendingMissed,missedDash,missedColon,seq,badName,badSide,badSideCell,noSide,badSidePipe,spread,dual,pair,ratio,hedged,riskReversal,touch,volatility,variance,calendar,postPipe,alias
+baseMarks 10 cases, failed futureWeeklyExcluded,missingWeeklyExcluded,malformedWeeklyExcluded,preFillWeeklyExcluded,futureHourlyExcluded
+baseYear 18 cases, failed validPriorMatchesNext,futurePriorMatchesNext,futureValidated,emptyPriorMatchesNext,emptyValidated,missingPriorMatchesNext,missingValidated,malformedPriorMatchesNext,malformedValidated,expiredPriorMatchesNext,expiredValidated,nullPriorMatchesNext,earlyMissedOnce,earlyOnce,historicalFreezeHidden,earlyDateSelectable
+g10Parser 28 cases, failed none
+g10Marks 10 cases, failed none
+g9Year 18 cases, failed none
+combinedMarks 10 cases, failed none
+combinedYear 19 cases, failed none
+{"h4": 1008, "weekly": 6, "ny": 1480, "dispatch": 1, "run_order": 14}

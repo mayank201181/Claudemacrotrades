@@ -1,0 +1,29 @@
+{
+  "normalD": {
+    "state": "ready",
+    "last_valid_date": true,
+    "lag_disclosed": true,
+    "prior_comparison": true
+  },
+  "printsD": {
+    "state": "ready",
+    "last_valid_date": true,
+    "lag_disclosed": true,
+    "prior_comparison": true
+  },
+  "printsW": {
+    "state": "ready",
+    "last_valid_date": true,
+    "lag_disclosed": true,
+    "prior_comparison": true
+  },
+  "mismatchD": {
+    "state": "error"
+  },
+  "oldD": {
+    "state": "error"
+  },
+  "bond_direction": true,
+  "proxy": true,
+  "relative_range": true
+}

@@ -1,0 +1,77 @@
+{
+  "daily": {
+    "current_week_retained": false,
+    "duplicate_year_labels": 1,
+    "overlay_seasons": [
+      "2026",
+      "2025",
+      "2023",
+      "2022",
+      "2020"
+    ],
+    "samples": [
+      1365,
+      null,
+      null
+    ],
+    "zero_base_drops_entire_panel": true
+  },
+  "flows": {
+    "carried_derived_panels": 0,
+    "changed_metrics": {},
+    "dated_fx_pairs": 0,
+    "exported_fx_observations": 32634,
+    "mof": {
+      "missing_from_parser": 17,
+      "read": 1127
+    },
+    "panels": 14,
+    "prior_ytd_unavailable": [
+      "ph_foreign"
+    ],
+    "short_rank_matches": 0,
+    "twse_full_record_match": true
+  },
+  "fuel": {
+    "gasoline": {
+      "date": "2026-12-04",
+      "pct_n": 723,
+      "pct_n_13": null,
+      "pct_yoy13": 49.7,
+      "pct_yoy4": 74.6
+    },
+    "jet": {
+      "date": "2026-12-04",
+      "pct_n": 723,
+      "pct_n_13": null,
+      "pct_yoy13": 42.0,
+      "pct_yoy4": 25.7
+    }
+  },
+  "nsdl": {
+    "malformed_equity_reads_zero": true,
+    "omitted_date_counts_as_gap": false,
+    "valid_equity_parses": true
+  },
+  "postings": {
+    "changed_ranks": 0,
+    "indexes": 10,
+    "sample_sizes": [
+      1738
+    ]
+  },
+  "synthetic": {
+    "empty_prior_ytd_treated_as_zero": true,
+    "empty_terminal_session_hidden": true,
+    "first_saturday_missing_ytd_reported": true,
+    "hourly_1630_to_1730_accepted": true,
+    "incomplete_mtd": true,
+    "missing_mid_alignment_claim": true,
+    "missing_prior_drops_level_panel": true,
+    "sign_flip_from_zero": true,
+    "twse_ex_dealer_only_accepted": true,
+    "twse_wrong_date_accepted": true,
+    "weekly_gap_shifted_prior_base": true,
+    "weekly_gap_treated_as_complete": true
+  }
+}

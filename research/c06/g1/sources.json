@@ -1,0 +1,74 @@
+{
+  "reference": "2026-12-16T13:37:06+00:00",
+  "Treasury": {
+    "years": [
+      {
+        "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2023/all?type=daily_treasury_yield_curve&field_tdr_date_value=2023&page&_format=csv",
+        "checked_utc": "2026-12-16T17:35:32+00:00",
+        "status": 200
+      },
+      {
+        "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2024/all?type=daily_treasury_yield_curve&field_tdr_date_value=2024&page&_format=csv",
+        "checked_utc": "2026-12-16T17:35:33+00:00",
+        "status": 200
+      },
+      {
+        "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2025/all?type=daily_treasury_yield_curve&field_tdr_date_value=2025&page&_format=csv",
+        "checked_utc": "2026-12-16T17:35:33+00:00",
+        "status": 200
+      },
+      {
+        "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
+        "checked_utc": "2026-12-16T17:35:34+00:00",
+        "status": 200
+      }
+    ],
+    "last": "2026-12-15",
+    "UST2Y": {
+      "n_checks": 10,
+      "fields_differ": [],
+      "own_observations": 988,
+      "last": "2026-12-15"
+    },
+    "UST5Y": {
+      "n_checks": 9,
+      "fields_differ": [],
+      "own_observations": 988,
+      "last": "2026-12-15"
+    },
+    "UST10Y": {
+      "n_checks": 9,
+      "fields_differ": [],
+      "own_observations": 988,
+      "last": "2026-12-15"
+    },
+    "UST30Y": {
+      "n_checks": 9,
+      "fields_differ": [],
+      "own_observations": 988,
+      "last": "2026-12-15"
+    }
+  },
+  "MOF": {
+    "url": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv",
+    "checked_utc": "2026-12-16T17:35:34+00:00",
+    "status": 200,
+    "last": "2026-12-15",
+    "n": 11
+  },
+  "ECB": {
+    "url": "https://data-api.ecb.europa.eu/service/data/YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_10Y?format=csvdata&startPeriod=2026-01-01",
+    "checked_utc": "2026-12-16T17:35:35+00:00",
+    "status": 200,
+    "last": "2026-12-15",
+    "n": 245
+  },
+  "Yahoo": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/EURUSD%3DX?interval=60m&range=1mo&includePrePost=false",
+    "checked_utc": "2026-12-16T17:35:38+00:00",
+    "status": 200,
+    "n_hours": 526,
+    "last": "2026-12-16T12:34:45-05:00",
+    "closed_weekend_rows": 4
+  }
+}

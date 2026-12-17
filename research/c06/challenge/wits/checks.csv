@@ -1,0 +1,108 @@
+country,iso,indicator,date,year_latest_text,items,labels,values_and_shares,export_rank,check
+Australia,AUS,exports_top5_partners,2023-12-31,2023,5,5,5,,agrees
+Australia,AUS,exports_top5_products,2023-12-31,2023,5,5,5,,agrees
+Australia,AUS,imports_top5_partners,2023-12-31,2023,5,5,5,,agrees
+Australia,AUS,imports_top5_products,2023-12-31,2023,5,5,5,,agrees
+Australia,AUS,main_commodity_export,2023-12-31,2023,1,1,1,1,agrees
+Brazil,BRA,exports_top5_partners,2023-12-31,2023,5,5,5,,agrees
+Brazil,BRA,exports_top5_products,2023-12-31,2023,5,5,5,,agrees
+Brazil,BRA,imports_top5_partners,2023-12-31,2023,5,5,5,,agrees
+Brazil,BRA,imports_top5_products,2023-12-31,2023,5,5,5,,agrees
+Brazil,BRA,main_commodity_export,2023-12-31,2023,1,1,1,1,agrees
+Canada,CAN,exports_top5_partners,2023-12-31,2023,5,5,5,,agrees
+Canada,CAN,exports_top5_products,2023-12-31,2023,5,5,5,,agrees
+Canada,CAN,imports_top5_partners,2023-12-31,2023,5,5,5,,agrees
+Canada,CAN,imports_top5_products,2023-12-31,2023,5,5,5,,agrees
+Canada,CAN,main_commodity_export,2023-12-31,2023,1,1,1,1,agrees
+China,CHN,exports_top5_partners,2023-12-31,2023,5,5,5,,agrees
+China,CHN,exports_top5_products,2023-12-31,2023,5,5,5,,agrees
+China,CHN,imports_top5_partners,2023-12-31,2023,5,5,5,,agrees
+China,CHN,imports_top5_products,2023-12-31,2023,5,5,5,,agrees
+France,FRA,exports_top5_partners,2023-12-31,2023,5,5,5,,agrees
+France,FRA,exports_top5_products,2023-12-31,2023,5,5,5,,agrees
+France,FRA,imports_top5_partners,2023-12-31,2023,5,5,5,,agrees
+France,FRA,imports_top5_products,2023-12-31,2023,5,5,5,,agrees
+France,FRA,main_commodity_export,2023-12-31,2023,1,1,1,3,agrees
+Germany,DEU,exports_top5_partners,2023-12-31,2023,5,5,5,,agrees
+Germany,DEU,exports_top5_products,2023-12-31,2023,5,5,5,,agrees
+Germany,DEU,imports_top5_partners,2023-12-31,2023,5,5,5,,agrees
+Germany,DEU,imports_top5_products,2023-12-31,2023,5,5,5,,agrees
+India,IND,exports_top5_partners,2023-12-31,2023,5,5,5,,agrees
+India,IND,exports_top5_products,2023-12-31,2023,5,5,5,,agrees
+India,IND,imports_top5_partners,2023-12-31,2023,5,5,5,,agrees
+India,IND,imports_top5_products,2023-12-31,2023,5,5,5,,agrees
+India,IND,main_commodity_export,2023-12-31,2023,1,1,1,1,agrees
+Indonesia,IDN,exports_top5_partners,2023-12-31,2023,5,5,5,,agrees
+Indonesia,IDN,exports_top5_products,2023-12-31,2023,5,5,5,,agrees
+Indonesia,IDN,imports_top5_partners,2023-12-31,2023,5,5,5,,agrees
+Indonesia,IDN,imports_top5_products,2023-12-31,2023,5,5,5,,agrees
+Indonesia,IDN,main_commodity_export,2023-12-31,2023,1,1,1,1,agrees
+Italy,ITA,exports_top5_partners,2023-12-31,2023,5,5,5,,agrees
+Italy,ITA,exports_top5_products,2023-12-31,2023,5,5,5,,agrees
+Italy,ITA,imports_top5_partners,2023-12-31,2023,5,5,5,,agrees
+Italy,ITA,imports_top5_products,2023-12-31,2023,5,5,5,,agrees
+Italy,ITA,main_commodity_export,2023-12-31,2023,1,1,1,2,agrees
+Japan,JPN,exports_top5_partners,2023-12-31,2023,5,5,5,,agrees
+Japan,JPN,exports_top5_products,2023-12-31,2023,5,5,5,,agrees
+Japan,JPN,imports_top5_partners,2023-12-31,2023,5,5,5,,agrees
+Japan,JPN,imports_top5_products,2023-12-31,2023,5,5,5,,agrees
+Malaysia,MYS,exports_top5_partners,2023-12-31,2023,5,5,5,,agrees
+Malaysia,MYS,exports_top5_products,2023-12-31,2023,5,5,5,,agrees
+Malaysia,MYS,imports_top5_partners,2023-12-31,2023,5,5,5,,agrees
+Malaysia,MYS,imports_top5_products,2023-12-31,2023,5,5,5,,agrees
+Malaysia,MYS,main_commodity_export,2023-12-31,2023,1,1,1,2,agrees
+Mexico,MEX,exports_top5_partners,2023-12-31,2023,5,5,5,,agrees
+Mexico,MEX,exports_top5_products,2023-12-31,2023,5,5,5,,agrees
+Mexico,MEX,imports_top5_partners,2023-12-31,2023,5,5,5,,agrees
+Mexico,MEX,imports_top5_products,2023-12-31,2023,5,5,5,,agrees
+Mexico,MEX,main_commodity_export,2023-12-31,2023,1,1,1,2,agrees
+New Zealand,NZL,exports_top5_partners,2023-12-31,2023,5,5,5,,agrees
+New Zealand,NZL,exports_top5_products,2023-12-31,2023,5,5,5,,agrees
+New Zealand,NZL,imports_top5_partners,2023-12-31,2023,5,5,5,,agrees
+New Zealand,NZL,imports_top5_products,2023-12-31,2023,5,5,5,,agrees
+New Zealand,NZL,main_commodity_export,2023-12-31,2023,1,1,1,1,agrees
+Philippines,PHL,exports_top5_partners,2023-12-31,2023,5,5,5,,agrees
+Philippines,PHL,exports_top5_products,2023-12-31,2023,5,5,5,,agrees
+Philippines,PHL,imports_top5_partners,2023-12-31,2023,5,5,5,,agrees
+Philippines,PHL,imports_top5_products,2023-12-31,2023,5,5,5,,agrees
+Philippines,PHL,main_commodity_export,2023-12-31,2023,1,1,1,5,agrees
+Singapore,SGP,exports_top5_partners,2023-12-31,2023,5,5,5,,agrees
+Singapore,SGP,exports_top5_products,2023-12-31,2023,5,5,5,,agrees
+Singapore,SGP,imports_top5_partners,2023-12-31,2023,5,5,5,,agrees
+Singapore,SGP,imports_top5_products,2023-12-31,2023,5,5,5,,agrees
+Singapore,SGP,main_commodity_export,2023-12-31,2023,1,1,1,2,agrees
+South Africa,ZAF,exports_top5_partners,2023-12-31,2023,5,5,5,,agrees
+South Africa,ZAF,exports_top5_products,2023-12-31,2023,5,5,5,,agrees
+South Africa,ZAF,imports_top5_partners,2023-12-31,2023,5,5,5,,agrees
+South Africa,ZAF,imports_top5_products,2023-12-31,2023,5,5,5,,agrees
+South Africa,ZAF,main_commodity_export,2023-12-31,2023,1,1,1,1,agrees
+South Korea,KOR,exports_top5_partners,2023-12-31,2023,5,5,5,,agrees
+South Korea,KOR,exports_top5_products,2023-12-31,2023,5,5,5,,agrees
+South Korea,KOR,imports_top5_partners,2023-12-31,2023,5,5,5,,agrees
+South Korea,KOR,imports_top5_products,2023-12-31,2023,5,5,5,,agrees
+South Korea,KOR,main_commodity_export,2023-12-31,2023,1,1,1,2,agrees
+Spain,ESP,exports_top5_partners,2023-12-31,2023,5,5,5,,agrees
+Spain,ESP,exports_top5_products,2023-12-31,2023,5,5,5,,agrees
+Spain,ESP,imports_top5_partners,2023-12-31,2023,5,5,5,,agrees
+Spain,ESP,imports_top5_products,2023-12-31,2023,5,5,5,,agrees
+Spain,ESP,main_commodity_export,2023-12-31,2023,1,1,1,1,agrees
+Switzerland,CHE,exports_top5_partners,2023-12-31,2023,5,5,5,,agrees
+Switzerland,CHE,exports_top5_products,2023-12-31,2023,5,5,5,,agrees
+Switzerland,CHE,imports_top5_partners,2023-12-31,2023,5,5,5,,agrees
+Switzerland,CHE,imports_top5_products,2023-12-31,2023,5,5,5,,agrees
+Switzerland,CHE,main_commodity_export,2023-12-31,2023,1,1,1,1,agrees
+Thailand,THA,exports_top5_partners,2023-12-31,2023,5,5,5,,agrees
+Thailand,THA,exports_top5_products,2023-12-31,2023,5,5,5,,agrees
+Thailand,THA,imports_top5_partners,2023-12-31,2023,5,5,5,,agrees
+Thailand,THA,imports_top5_products,2023-12-31,2023,5,5,5,,agrees
+Thailand,THA,main_commodity_export,2023-12-31,2023,1,1,1,3,agrees
+United Kingdom,GBR,exports_top5_partners,2023-12-31,2023,5,5,5,,agrees
+United Kingdom,GBR,exports_top5_products,2023-12-31,2023,5,5,5,,agrees
+United Kingdom,GBR,imports_top5_partners,2023-12-31,2023,5,5,5,,agrees
+United Kingdom,GBR,imports_top5_products,2023-12-31,2023,5,5,5,,agrees
+United Kingdom,GBR,main_commodity_export,2023-12-31,2023,1,1,1,1,agrees
+United States,USA,exports_top5_partners,2023-12-31,2023,5,5,5,,agrees
+United States,USA,exports_top5_products,2023-12-31,2023,5,5,5,,agrees
+United States,USA,imports_top5_partners,2023-12-31,2023,5,5,5,,agrees
+United States,USA,imports_top5_products,2023-12-31,2023,5,5,5,,agrees
+United States,USA,main_commodity_export,2023-12-31,2023,1,1,1,1,agrees

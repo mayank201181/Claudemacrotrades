@@ -1,0 +1,99 @@
+{
+  "public_revision": "9742687756e78a780244b64f7981a57579996d8b",
+  "sha256": "a634c41d491b88df71b781b3dc774cd049034b189e45e56b4ed79d6e04efb24a",
+  "built_at": "2026-12-16T18:41:40+00:00",
+  "count": 67,
+  "common": 57,
+  "missing_from_new": [],
+  "missing_tags": [
+    "gasoline",
+    "indeed_au",
+    "indeed_ca",
+    "indeed_de",
+    "indeed_es",
+    "indeed_fr",
+    "indeed_gb",
+    "indeed_ie",
+    "indeed_it",
+    "indeed_nl",
+    "indeed_us",
+    "jet"
+  ],
+  "kinds": {
+    "daily": 45,
+    "weekly": 6,
+    "level": 16
+  },
+  "added": [
+    {
+      "id": "au_nsw_demand",
+      "kind": "daily",
+      "unit": "MW (daily mean)",
+      "as_of": "2026-12-16",
+      "failed": false
+    },
+    {
+      "id": "cn_mot_parcels",
+      "kind": "weekly",
+      "unit": "pieces / week",
+      "as_of": "2026-12-13",
+      "failed": false
+    },
+    {
+      "id": "cn_mot_teu",
+      "kind": "weekly",
+      "unit": "TEU / week",
+      "as_of": "2026-12-13",
+      "failed": false
+    },
+    {
+      "id": "de_truck",
+      "kind": "daily",
+      "unit": "index (2021 = 100, calendar and seasonally adjusted)",
+      "as_of": "2026-12-05",
+      "failed": false
+    },
+    {
+      "id": "kr_exp10",
+      "kind": "level",
+      "unit": "US$ million",
+      "as_of": "2026-12-10",
+      "failed": false
+    },
+    {
+      "id": "kr_exp20",
+      "kind": "level",
+      "unit": "US$ million",
+      "as_of": "2026-11-20",
+      "failed": false
+    },
+    {
+      "id": "kr_imp10",
+      "kind": "level",
+      "unit": "US$ million",
+      "as_of": "2026-12-10",
+      "failed": false
+    },
+    {
+      "id": "kr_imp20",
+      "kind": "level",
+      "unit": "US$ million",
+      "as_of": "2026-11-20",
+      "failed": false
+    },
+    {
+      "id": "tw_orders",
+      "kind": "level",
+      "unit": "US$ million",
+      "as_of": "2026-10-31",
+      "failed": false
+    },
+    {
+      "id": "tw_peak",
+      "kind": "daily",
+      "unit": "MW",
+      "as_of": "2026-12-15",
+      "failed": false
+    }
+  ]
+}

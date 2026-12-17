@@ -1,0 +1,16 @@
+6ca027b baseline code
+independent category-vintage checks 110 cutover 2026-12-14 through 2027-01-13
+missing legacy nets 4 old stats still shown 28
+missing lev nets 1 old stats still shown 7
+missing mm nets 1 old stats still shown 7
+prior Legacy gap: missing Δ last 2 valid Δ wk 2 reported span None
+missing OI shown as zero 2 OI percentile shown 2 old %OI ranks shown 10
+sparse synthetic market week change missing True spans None 3y rank retained True
+G7 fix
+independent category-vintage checks 110 cutover 2026-12-14 through 2027-01-13
+missing legacy nets 4 old stats still shown 0
+missing lev nets 1 old stats still shown 0
+missing mm nets 1 old stats still shown 0
+prior Legacy gap: missing Δ last 2 valid Δ wk 2 reported span {'reports': 156, 'weeks': 157}
+missing OI shown as zero 0 OI percentile shown 0 old %OI ranks shown 0
+sparse synthetic market week change missing True spans {'1y': {'reports': 52, 'weeks': 91}, '3y': {'reports': 156, 'weeks': 195}, '5y': {'reports': 221, 'weeks': 260}} 3y rank retained True

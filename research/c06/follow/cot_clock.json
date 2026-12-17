@@ -1,0 +1,138 @@
+{
+  "release": "2026-12-16T20:30:00+00:00",
+  "report": "2026-12-14",
+  "results": [
+    {
+      "tree": "pin",
+      "edition": "primary",
+      "mode": "timer",
+      "details": 28,
+      "delayed": 0,
+      "expiredBit": true,
+      "otherBits": true,
+      "flagged": 0,
+      "width": 390
+    },
+    {
+      "tree": "pin",
+      "edition": "primary",
+      "mode": "resume",
+      "details": 28,
+      "delayed": 0,
+      "expiredBit": true,
+      "otherBits": true,
+      "flagged": 0,
+      "width": 390
+    },
+    {
+      "tree": "pin",
+      "edition": "primary",
+      "mode": "new",
+      "details": 28,
+      "delayed": 0,
+      "expiredBit": true,
+      "otherBits": true,
+      "flagged": 0,
+      "width": 390
+    },
+    {
+      "tree": "pin",
+      "edition": "second",
+      "mode": "timer",
+      "details": 28,
+      "delayed": 0,
+      "expiredBit": true,
+      "otherBits": true,
+      "flagged": 0,
+      "width": 390
+    },
+    {
+      "tree": "pin",
+      "edition": "second",
+      "mode": "resume",
+      "details": 28,
+      "delayed": 0,
+      "expiredBit": true,
+      "otherBits": true,
+      "flagged": 0,
+      "width": 390
+    },
+    {
+      "tree": "pin",
+      "edition": "second",
+      "mode": "new",
+      "details": 28,
+      "delayed": 0,
+      "expiredBit": true,
+      "otherBits": true,
+      "flagged": 0,
+      "width": 390
+    },
+    {
+      "tree": "combined",
+      "edition": "primary",
+      "mode": "timer",
+      "details": 28,
+      "delayed": 28,
+      "expiredBit": false,
+      "otherBits": true,
+      "flagged": 2,
+      "width": 390
+    },
+    {
+      "tree": "combined",
+      "edition": "primary",
+      "mode": "resume",
+      "details": 28,
+      "delayed": 28,
+      "expiredBit": false,
+      "otherBits": true,
+      "flagged": 2,
+      "width": 390
+    },
+    {
+      "tree": "combined",
+      "edition": "primary",
+      "mode": "new",
+      "details": 28,
+      "delayed": 28,
+      "expiredBit": false,
+      "otherBits": true,
+      "flagged": 2,
+      "width": 390
+    },
+    {
+      "tree": "combined",
+      "edition": "second",
+      "mode": "timer",
+      "details": 28,
+      "delayed": 28,
+      "expiredBit": false,
+      "otherBits": true,
+      "flagged": 2,
+      "width": 390
+    },
+    {
+      "tree": "combined",
+      "edition": "second",
+      "mode": "resume",
+      "details": 28,
+      "delayed": 28,
+      "expiredBit": false,
+      "otherBits": true,
+      "flagged": 2,
+      "width": 390
+    },
+    {
+      "tree": "combined",
+      "edition": "second",
+      "mode": "new",
+      "details": 28,
+      "delayed": 28,
+      "expiredBit": false,
+      "otherBits": true,
+      "flagged": 2,
+      "width": 390
+    }
+  ]
+}

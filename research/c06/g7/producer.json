@@ -1,0 +1,35 @@
+{
+  "commit": null,
+  "mode": "local build",
+  "generated": "2026-12-16T20:45:25Z",
+  "checked_utc": "2026-12-16T20:45:25+00:00",
+  "sha256": {
+    "cftc": "dfce20f3c602ff037843310909499b91d656109d3b1f8211343a759215b6e929",
+    "hist": "2e87b5cbcfd5903ce4e1960e07a685b0946e063e59c413b748f26b121e949d88"
+  },
+  "report": "2026-12-14",
+  "cadence": "semiweekly",
+  "expected": "2026-12-14",
+  "lagging": [
+    "NKY"
+  ],
+  "checks": 3441,
+  "mismatches": {},
+  "weekly_histories": 37,
+  "current": 36,
+  "current_groups": 180,
+  "same_prior_and_week": 36,
+  "all_original_row_fields_identical": true,
+  "phone": {
+    "themes": 2,
+    "per_theme": {
+      "groups": 5,
+      "dated": 180,
+      "older": 5,
+      "missingDates": 0,
+      "sparse": 5,
+      "bad": 0,
+      "width": 390
+    }
+  }
+}

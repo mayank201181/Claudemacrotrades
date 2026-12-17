@@ -1,0 +1,62 @@
+country,indicator,table,edition_year,last_year,scope,check,abs_pp,rounded_inputs_halfwidth_pp
+Australia,net_fdi_inflows_gdp,6.8,2025,2025,current,agrees,0.0184,0.05
+Brazil,net_fdi_inflows_gdp,6.8,2025,2025,current,agrees,0.007,0.05
+Canada,net_fdi_inflows_gdp,6.8,2025,2025,current,agrees,0.0232,0.05
+China,net_fdi_inflows_gdp,6.8,2025,2025,current,agrees,0.0102,0.05
+Euro area,net_fdi_inflows_gdp,6.8,2025,2025,current,no_table_counterpart,,0.05
+India,net_fdi_inflows_gdp,6.8,2025,2025,current,agrees,0.0311,0.05
+Indonesia,net_fdi_inflows_gdp,6.8,2025,2025,current,agrees,0.0299,0.05
+Japan,net_fdi_inflows_gdp,6.8,2025,2025,current,agrees,0.0328,0.05
+Malaysia,net_fdi_inflows_gdp,6.8,2025,2025,current,agrees,0.0216,0.05
+Mexico,net_fdi_inflows_gdp,6.8,2025,2025,current,agrees,0.0327,0.05
+New Zealand,net_fdi_inflows_gdp,6.8,2025,2025,current,agrees,0.0149,0.05
+Philippines,net_fdi_inflows_gdp,6.8,2025,2025,current,agrees,0.0325,0.05
+Singapore,net_fdi_inflows_gdp,6.8,2025,2025,current,agrees,0.04,0.05
+South Africa,net_fdi_inflows_gdp,6.8,2025,2025,current,agrees,0.0058,0.05
+South Korea,net_fdi_inflows_gdp,6.8,2025,2025,current,agrees,0.0441,0.05
+Switzerland,net_fdi_inflows_gdp,6.8,2025,2025,current,agrees,0.0015,0.05
+Thailand,net_fdi_inflows_gdp,6.8,2025,2025,current,agrees,0.0106,0.05
+United Kingdom,net_fdi_inflows_gdp,6.8,2025,2025,current,agrees,0.0391,0.05
+United States,net_fdi_inflows_gdp,6.8,2025,2025,current,agrees,0.0022,0.05
+Australia,trade_openness_gdp,4.8,2024,2025,historical,agrees,0.0453811065195,0.10
+Brazil,trade_openness_gdp,4.8,2024,2025,historical,agrees,0.0845239386244,0.10
+Canada,trade_openness_gdp,4.8,2024,2025,historical,agrees,0.0785012695626,0.10
+China,trade_openness_gdp,4.8,2024,2025,historical,agrees,0.0560601372544,0.10
+Euro area,trade_openness_gdp,4.8,2024,2025,historical,no_table_counterpart,,0.10
+France,trade_openness_gdp,4.8,2024,2025,historical,agrees,0.0081875443744,0.10
+Germany,trade_openness_gdp,4.8,2024,2025,historical,agrees,0.0092694105064,0.10
+India,trade_openness_gdp,4.8,2024,2025,historical,agrees,0.0833092321252,0.10
+Indonesia,trade_openness_gdp,4.8,2024,2025,historical,agrees,0.009937870822,0.10
+Italy,trade_openness_gdp,4.8,2024,2025,historical,agrees,0.0073855084342,0.10
+Japan,trade_openness_gdp,4.8,2024,2024,current,agrees,0.05,0.10
+Malaysia,trade_openness_gdp,4.8,2024,2025,historical,agrees,0.062571161559,0.10
+Mexico,trade_openness_gdp,4.8,2024,2025,historical,agrees,0.0259015415068,0.10
+New Zealand,trade_openness_gdp,4.8,2024,2024,current,agrees,0.04,0.10
+Philippines,trade_openness_gdp,4.8,2024,2025,historical,agrees,0.0637883882752,0.10
+Singapore,trade_openness_gdp,4.8,2024,2025,historical,agrees,0.000622797592,0.10
+South Africa,trade_openness_gdp,4.8,2024,2025,historical,agrees,0.053229526975,0.10
+South Korea,trade_openness_gdp,4.8,2024,2025,historical,agrees,0.0575048807962,0.10
+Spain,trade_openness_gdp,4.8,2024,2025,historical,agrees,0.0497387617369,0.10
+Switzerland,trade_openness_gdp,4.8,2024,2025,historical,agrees,0.045483958422,0.10
+Thailand,trade_openness_gdp,4.8,2024,2025,historical,agrees,0.075064162234,0.10
+United Kingdom,trade_openness_gdp,4.8,2024,2025,historical,agrees,0.060947955416,0.10
+United States,trade_openness_gdp,4.8,2024,2024,current,agrees,0.02,0.10
+Australia,commodity_export_share,4.4,2023,2025,historical,agrees,0.00846258816469,0.20
+Brazil,commodity_export_share,4.4,2023,2025,historical,agrees,0.0228478211266,0.20
+Canada,commodity_export_share,4.4,2023,2025,historical,agrees,0.05381781280603,0.20
+China,commodity_export_share,4.4,2023,2025,historical,agrees,0.052185786638736,0.20
+Euro area,commodity_export_share,4.4,2023,2025,historical,no_table_counterpart,,0.20
+India,commodity_export_share,4.4,2023,2025,historical,agrees,0.027369397335525,0.20
+Indonesia,commodity_export_share,4.4,2023,2025,historical,agrees,0.04888476236294,0.20
+Japan,commodity_export_share,4.4,2023,2025,historical,agrees,0.032299002673164,0.20
+Malaysia,commodity_export_share,4.4,2023,2025,historical,agrees,0.02258788070735,0.20
+Mexico,commodity_export_share,4.4,2023,2025,historical,agrees,0.042020579528254,0.20
+New Zealand,commodity_export_share,4.4,2023,2025,historical,agrees,0.12119956476464,0.20
+Philippines,commodity_export_share,4.4,2023,2025,historical,agrees,0.051861000076462,0.20
+Singapore,commodity_export_share,4.4,2023,2025,historical,agrees,0.060211854711177,0.20
+South Africa,commodity_export_share,4.4,2023,2025,historical,agrees,0.020156862901366,0.20
+South Korea,commodity_export_share,4.4,2023,2025,historical,agrees,0.038134040827873,0.20
+Switzerland,commodity_export_share,4.4,2023,2025,historical,agrees,0.0868176556131905,0.20
+Thailand,commodity_export_share,4.4,2023,2025,historical,agrees,0.00724562312275,0.20
+United Kingdom,commodity_export_share,4.4,2023,2025,historical,agrees,0.014689071444565,0.20
+United States,commodity_export_share,4.4,2023,2025,historical,agrees,0.00335222588858,0.20

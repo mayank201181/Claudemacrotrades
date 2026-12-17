@@ -1,0 +1,287 @@
+country,indicator,published_date,year,source,check,difference_at_one_decimal
+Australia,budget_balance_gdp,2025-12-31,2025,FM A1,agrees,0.0
+Australia,government_debt_gdp,2025-12-31,2025,FM A7,agrees,0.0
+Australia,government_revenue_gdp,2025-12-31,2025,FM A5,agrees,0.0
+Australia,government_spending_gdp,2025-12-31,2025,FM A6,agrees,0.0
+Australia,imf_budget_balance_next_year,2026-10-13,2027,FM A1,agrees,0.0
+Australia,imf_budget_balance_this_year,2026-10-13,2026,FM A1,agrees,0.0
+Australia,imf_government_debt_next_year,2026-10-13,2027,FM A7,agrees,0.0
+Australia,imf_government_debt_this_year,2026-10-13,2026,FM A7,agrees,0.0
+Australia,imf_growth_next_year,2026-10-13,2027,WEO A2,agrees,0.0
+Australia,imf_growth_next_year,2026-10-13,2027,Asia REO,agrees,0.0
+Australia,imf_growth_this_year,2026-10-13,2026,WEO A2,agrees,0.0
+Australia,imf_growth_this_year,2026-10-13,2026,Asia REO,agrees,0.0
+Australia,imf_inflation_next_year,2026-10-13,2027,WEO A6,agrees,0.0
+Australia,imf_inflation_this_year,2026-10-13,2026,WEO A6,agrees,0.0
+Brazil,budget_balance_gdp,2025-12-31,2025,FM A9,agrees,0.0
+Brazil,government_debt_gdp,2025-12-31,2025,FM A15,agrees,0.0
+Brazil,government_revenue_gdp,2025-12-31,2025,FM A13,agrees,0.0
+Brazil,government_spending_gdp,2025-12-31,2025,FM A14,agrees,0.0
+Brazil,imf_budget_balance_next_year,2026-10-13,2027,FM A9,agrees,0.0
+Brazil,imf_budget_balance_this_year,2026-10-13,2026,FM A9,agrees,0.0
+Brazil,imf_government_debt_next_year,2026-10-13,2027,FM A15,agrees,0.0
+Brazil,imf_government_debt_this_year,2026-10-13,2026,FM A15,agrees,0.0
+Brazil,imf_growth_next_year,2026-10-13,2027,WEO A4,agrees,0.0
+Brazil,imf_growth_this_year,2026-10-13,2026,WEO A4,agrees,0.0
+Brazil,imf_inflation_next_year,2026-10-13,2027,WEO A7,agrees,0.0
+Brazil,imf_inflation_this_year,2026-10-13,2026,WEO A7,agrees,0.0
+Canada,budget_balance_gdp,2025-12-31,2025,WEO A8,agrees,0.0
+Canada,budget_balance_gdp,2025-12-31,2025,FM A1,agrees,0.0
+Canada,government_debt_gdp,2025-12-31,2025,WEO A8,agrees,0.0
+Canada,government_debt_gdp,2025-12-31,2025,FM A7,agrees,0.0
+Canada,government_revenue_gdp,2025-12-31,2025,FM A5,agrees,0.0
+Canada,government_spending_gdp,2025-12-31,2025,FM A6,agrees,0.0
+Canada,imf_budget_balance_next_year,2026-10-13,2027,WEO A8,agrees,0.0
+Canada,imf_budget_balance_next_year,2026-10-13,2027,FM A1,agrees,0.0
+Canada,imf_budget_balance_this_year,2026-10-13,2026,WEO A8,agrees,0.0
+Canada,imf_budget_balance_this_year,2026-10-13,2026,FM A1,agrees,0.0
+Canada,imf_government_debt_next_year,2026-10-13,2027,WEO A8,agrees,0.0
+Canada,imf_government_debt_next_year,2026-10-13,2027,FM A7,agrees,0.0
+Canada,imf_government_debt_this_year,2026-10-13,2026,WEO A8,agrees,0.0
+Canada,imf_government_debt_this_year,2026-10-13,2026,FM A7,agrees,0.0
+Canada,imf_growth_next_year,2026-10-13,2027,WEO A2,agrees,0.0
+Canada,imf_growth_this_year,2026-10-13,2026,WEO A2,agrees,0.0
+Canada,imf_inflation_next_year,2026-10-13,2027,WEO A6,agrees,0.0
+Canada,imf_inflation_this_year,2026-10-13,2026,WEO A6,agrees,0.0
+China,budget_balance_gdp,2025-12-31,2025,FM A9,agrees,0.0
+China,government_debt_gdp,2025-12-31,2025,FM A15,agrees,0.0
+China,government_revenue_gdp,2025-12-31,2025,FM A13,agrees,0.0
+China,government_spending_gdp,2025-12-31,2025,FM A14,agrees,0.0
+China,imf_budget_balance_next_year,2026-10-13,2027,FM A9,agrees,0.0
+China,imf_budget_balance_this_year,2026-10-13,2026,FM A9,agrees,0.0
+China,imf_government_debt_next_year,2026-10-13,2027,FM A15,agrees,0.0
+China,imf_government_debt_this_year,2026-10-13,2026,FM A15,agrees,0.0
+China,imf_growth_next_year,2026-10-13,2027,WEO A4,agrees,0.0
+China,imf_growth_next_year,2026-10-13,2027,Asia REO,agrees,0.0
+China,imf_growth_this_year,2026-10-13,2026,WEO A4,agrees,0.0
+China,imf_growth_this_year,2026-10-13,2026,Asia REO,agrees,0.0
+China,imf_inflation_next_year,2026-10-13,2027,WEO A7,agrees,0.0
+China,imf_inflation_this_year,2026-10-13,2026,WEO A7,agrees,0.0
+Euro area,government_revenue_gdp,2025-12-31,2025,FM A5,agrees,0.1
+Euro area,government_spending_gdp,2025-12-31,2025,FM A6,agrees,0.0
+Euro area,imf_budget_balance_next_year,2026-10-13,2027,WEO A8,agrees,0.0
+Euro area,imf_budget_balance_next_year,2026-10-13,2027,FM A1,agrees,0.0
+Euro area,imf_budget_balance_this_year,2026-10-13,2026,WEO A8,agrees,0.0
+Euro area,imf_budget_balance_this_year,2026-10-13,2026,FM A1,agrees,0.0
+Euro area,imf_government_debt_next_year,2026-10-13,2027,WEO A8,agrees,0.0
+Euro area,imf_government_debt_next_year,2026-10-13,2027,FM A7,agrees,0.0
+Euro area,imf_government_debt_this_year,2026-10-13,2026,WEO A8,agrees,0.0
+Euro area,imf_government_debt_this_year,2026-10-13,2026,FM A7,agrees,0.0
+Euro area,imf_growth_next_year,2026-10-13,2027,WEO A2,agrees,0.0
+Euro area,imf_growth_this_year,2026-10-13,2026,WEO A2,agrees,0.0
+Euro area,imf_inflation_next_year,2026-10-13,2027,WEO A6,agrees,0.0
+Euro area,imf_inflation_this_year,2026-10-13,2026,WEO A6,agrees,0.0
+India,budget_balance_gdp,2025-03-31,2024,FM A9,agrees,0.0
+India,government_debt_gdp,2025-03-31,2024,FM A15,agrees,0.0
+India,government_revenue_gdp,2025-03-31,2024,FM A13,agrees,0.0
+India,government_spending_gdp,2025-03-31,2024,FM A14,agrees,0.0
+India,imf_budget_balance_next_year,2026-10-13,2027,FM A9,agrees,0.0
+India,imf_budget_balance_this_year,2026-10-13,2026,FM A9,agrees,0.0
+India,imf_government_debt_next_year,2026-10-13,2027,FM A15,agrees,0.0
+India,imf_government_debt_this_year,2026-10-13,2026,FM A15,agrees,0.0
+India,imf_growth_next_year,2026-10-13,2027,WEO A4,agrees,0.0
+India,imf_growth_next_year,2026-10-13,2027,Asia REO,agrees,0.0
+India,imf_growth_this_year,2026-10-13,2026,WEO A4,agrees,0.0
+India,imf_growth_this_year,2026-10-13,2026,Asia REO,agrees,0.0
+India,imf_inflation_next_year,2026-10-13,2027,WEO A7,agrees,0.0
+India,imf_inflation_this_year,2026-10-13,2026,WEO A7,agrees,0.0
+Indonesia,budget_balance_gdp,2025-12-31,2025,FM A9,agrees,0.0
+Indonesia,government_debt_gdp,2025-12-31,2025,FM A15,agrees,0.0
+Indonesia,government_revenue_gdp,2025-12-31,2025,FM A13,agrees,0.0
+Indonesia,government_spending_gdp,2025-12-31,2025,FM A14,agrees,0.0
+Indonesia,imf_budget_balance_next_year,2026-10-13,2027,FM A9,agrees,0.0
+Indonesia,imf_budget_balance_this_year,2026-10-13,2026,FM A9,agrees,0.0
+Indonesia,imf_government_debt_next_year,2026-10-13,2027,FM A15,agrees,0.0
+Indonesia,imf_government_debt_this_year,2026-10-13,2026,FM A15,agrees,0.0
+Indonesia,imf_growth_next_year,2026-10-13,2027,WEO A4,agrees,0.0
+Indonesia,imf_growth_next_year,2026-10-13,2027,Asia REO,agrees,0.0
+Indonesia,imf_growth_this_year,2026-10-13,2026,WEO A4,agrees,0.0
+Indonesia,imf_growth_this_year,2026-10-13,2026,Asia REO,agrees,0.0
+Indonesia,imf_inflation_next_year,2026-10-13,2027,WEO A7,agrees,0.0
+Indonesia,imf_inflation_this_year,2026-10-13,2026,WEO A7,agrees,0.0
+Japan,budget_balance_gdp,2024-12-31,2024,WEO A8,agrees,0.0
+Japan,budget_balance_gdp,2024-12-31,2024,FM A1,agrees,0.0
+Japan,government_debt_gdp,2024-12-31,2024,WEO A8,agrees,0.0
+Japan,government_debt_gdp,2024-12-31,2024,FM A7,agrees,0.0
+Japan,government_revenue_gdp,2024-12-31,2024,FM A5,agrees,0.0
+Japan,government_spending_gdp,2024-12-31,2024,FM A6,agrees,0.0
+Japan,imf_budget_balance_next_year,2026-10-13,2027,WEO A8,agrees,0.0
+Japan,imf_budget_balance_next_year,2026-10-13,2027,FM A1,agrees,0.0
+Japan,imf_budget_balance_this_year,2026-10-13,2026,WEO A8,agrees,0.0
+Japan,imf_budget_balance_this_year,2026-10-13,2026,FM A1,agrees,0.0
+Japan,imf_government_debt_next_year,2026-10-13,2027,WEO A8,agrees,0.0
+Japan,imf_government_debt_next_year,2026-10-13,2027,FM A7,agrees,0.0
+Japan,imf_government_debt_this_year,2026-10-13,2026,WEO A8,agrees,0.0
+Japan,imf_government_debt_this_year,2026-10-13,2026,FM A7,agrees,0.0
+Japan,imf_growth_next_year,2026-10-13,2027,WEO A2,agrees,0.0
+Japan,imf_growth_next_year,2026-10-13,2027,Asia REO,agrees,0.0
+Japan,imf_growth_this_year,2026-10-13,2026,WEO A2,agrees,0.0
+Japan,imf_growth_this_year,2026-10-13,2026,Asia REO,agrees,0.0
+Japan,imf_inflation_next_year,2026-10-13,2027,WEO A6,agrees,0.0
+Japan,imf_inflation_this_year,2026-10-13,2026,WEO A6,agrees,0.0
+Malaysia,budget_balance_gdp,2025-12-31,2025,FM A9,agrees,0.0
+Malaysia,government_debt_gdp,2025-12-31,2025,FM A15,agrees,0.0
+Malaysia,government_revenue_gdp,2025-12-31,2025,FM A13,agrees,0.0
+Malaysia,government_spending_gdp,2025-12-31,2025,FM A14,agrees,0.0
+Malaysia,imf_budget_balance_next_year,2026-10-13,2027,FM A9,agrees,0.0
+Malaysia,imf_budget_balance_this_year,2026-10-13,2026,FM A9,agrees,0.0
+Malaysia,imf_government_debt_next_year,2026-10-13,2027,FM A15,agrees,0.0
+Malaysia,imf_government_debt_this_year,2026-10-13,2026,FM A15,agrees,0.0
+Malaysia,imf_growth_next_year,2026-10-13,2027,WEO A4,agrees,0.0
+Malaysia,imf_growth_next_year,2026-10-13,2027,Asia REO,agrees,0.0
+Malaysia,imf_growth_this_year,2026-10-13,2026,WEO A4,agrees,0.0
+Malaysia,imf_growth_this_year,2026-10-13,2026,Asia REO,agrees,0.0
+Malaysia,imf_inflation_next_year,2026-10-13,2027,WEO A7,agrees,0.0
+Malaysia,imf_inflation_this_year,2026-10-13,2026,WEO A7,agrees,0.0
+Mexico,budget_balance_gdp,2025-12-31,2025,FM A9,agrees,0.0
+Mexico,government_debt_gdp,2025-12-31,2025,FM A15,agrees,0.0
+Mexico,government_revenue_gdp,2025-12-31,2025,FM A13,agrees,0.0
+Mexico,government_spending_gdp,2025-12-31,2025,FM A14,agrees,0.0
+Mexico,imf_budget_balance_next_year,2026-10-13,2027,FM A9,agrees,0.0
+Mexico,imf_budget_balance_this_year,2026-10-13,2026,FM A9,agrees,0.0
+Mexico,imf_government_debt_next_year,2026-10-13,2027,FM A15,agrees,0.0
+Mexico,imf_government_debt_this_year,2026-10-13,2026,FM A15,agrees,0.0
+Mexico,imf_growth_next_year,2026-10-13,2027,WEO A4,agrees,0.0
+Mexico,imf_growth_this_year,2026-10-13,2026,WEO A4,agrees,0.0
+Mexico,imf_inflation_next_year,2026-10-13,2027,WEO A7,agrees,0.0
+Mexico,imf_inflation_this_year,2026-10-13,2026,WEO A7,agrees,0.0
+New Zealand,budget_balance_gdp,2025-12-31,2025,FM A1,fiscal_vs_calendar,0.0
+New Zealand,government_debt_gdp,2025-12-31,2025,FM A7,fiscal_vs_calendar,0.0
+New Zealand,government_revenue_gdp,2025-12-31,2025,FM A5,fiscal_vs_calendar,0.0
+New Zealand,government_spending_gdp,2025-12-31,2025,FM A6,fiscal_vs_calendar,0.1
+New Zealand,imf_budget_balance_next_year,2026-10-13,2027,FM A1,fiscal_vs_calendar,0.0
+New Zealand,imf_budget_balance_this_year,2026-10-13,2026,FM A1,fiscal_vs_calendar,0.0
+New Zealand,imf_government_debt_next_year,2026-10-13,2027,FM A7,fiscal_vs_calendar,0.0
+New Zealand,imf_government_debt_this_year,2026-10-13,2026,FM A7,fiscal_vs_calendar,0.0
+New Zealand,imf_growth_next_year,2026-10-13,2027,WEO A2,agrees,0.0
+New Zealand,imf_growth_next_year,2026-10-13,2027,Asia REO,agrees,0.0
+New Zealand,imf_growth_this_year,2026-10-13,2026,WEO A2,agrees,0.0
+New Zealand,imf_growth_this_year,2026-10-13,2026,Asia REO,agrees,0.0
+New Zealand,imf_inflation_next_year,2026-10-13,2027,WEO A6,agrees,0.0
+New Zealand,imf_inflation_this_year,2026-10-13,2026,WEO A6,agrees,0.0
+Philippines,budget_balance_gdp,2025-12-31,2025,FM A9,agrees,0.0
+Philippines,government_debt_gdp,2025-12-31,2025,FM A15,agrees,0.0
+Philippines,government_revenue_gdp,2025-12-31,2025,FM A13,agrees,0.0
+Philippines,government_spending_gdp,2025-12-31,2025,FM A14,agrees,0.0
+Philippines,imf_budget_balance_next_year,2026-10-13,2027,FM A9,agrees,0.0
+Philippines,imf_budget_balance_this_year,2026-10-13,2026,FM A9,agrees,0.0
+Philippines,imf_government_debt_next_year,2026-10-13,2027,FM A15,agrees,0.0
+Philippines,imf_government_debt_this_year,2026-10-13,2026,FM A15,agrees,0.0
+Philippines,imf_growth_next_year,2026-10-13,2027,WEO A4,agrees,0.0
+Philippines,imf_growth_next_year,2026-10-13,2027,Asia REO,agrees,0.0
+Philippines,imf_growth_this_year,2026-10-13,2026,WEO A4,agrees,0.0
+Philippines,imf_growth_this_year,2026-10-13,2026,Asia REO,agrees,0.0
+Philippines,imf_inflation_next_year,2026-10-13,2027,WEO A7,agrees,0.0
+Philippines,imf_inflation_this_year,2026-10-13,2026,WEO A7,agrees,0.0
+Singapore,budget_balance_gdp,2024-12-31,2024,FM A1,fiscal_vs_calendar,0.0
+Singapore,government_debt_gdp,2024-12-31,2024,FM A7,fiscal_vs_calendar,0.0
+Singapore,government_revenue_gdp,2024-12-31,2024,FM A5,fiscal_vs_calendar,0.0
+Singapore,government_spending_gdp,2024-12-31,2024,FM A6,fiscal_vs_calendar,0.0
+Singapore,imf_budget_balance_next_year,2026-10-13,2027,FM A1,fiscal_vs_calendar,0.0
+Singapore,imf_budget_balance_this_year,2026-10-13,2026,FM A1,fiscal_vs_calendar,0.0
+Singapore,imf_government_debt_next_year,2026-10-13,2027,FM A7,fiscal_vs_calendar,0.0
+Singapore,imf_government_debt_this_year,2026-10-13,2026,FM A7,fiscal_vs_calendar,0.0
+Singapore,imf_growth_next_year,2026-10-13,2027,WEO A2,agrees,0.0
+Singapore,imf_growth_next_year,2026-10-13,2027,Asia REO,agrees,0.0
+Singapore,imf_growth_this_year,2026-10-13,2026,WEO A2,agrees,0.0
+Singapore,imf_growth_this_year,2026-10-13,2026,Asia REO,agrees,0.0
+Singapore,imf_inflation_next_year,2026-10-13,2027,WEO A6,agrees,0.0
+Singapore,imf_inflation_this_year,2026-10-13,2026,WEO A6,agrees,0.0
+South Africa,budget_balance_gdp,2024-12-31,2024,FM A9,agrees,0.0
+South Africa,government_debt_gdp,2024-12-31,2024,FM A15,agrees,0.0
+South Africa,government_revenue_gdp,2024-12-31,2024,FM A13,agrees,0.0
+South Africa,government_spending_gdp,2024-12-31,2024,FM A14,agrees,0.0
+South Africa,imf_budget_balance_next_year,2026-10-13,2027,FM A9,agrees,0.0
+South Africa,imf_budget_balance_this_year,2026-10-13,2026,FM A9,agrees,0.0
+South Africa,imf_government_debt_next_year,2026-10-13,2027,FM A15,agrees,0.0
+South Africa,imf_government_debt_this_year,2026-10-13,2026,FM A15,agrees,0.0
+South Africa,imf_growth_next_year,2026-10-13,2027,WEO A4,agrees,0.0
+South Africa,imf_growth_this_year,2026-10-13,2026,WEO A4,agrees,0.0
+South Africa,imf_inflation_next_year,2026-10-13,2027,WEO A7,agrees,0.0
+South Africa,imf_inflation_this_year,2026-10-13,2026,WEO A7,agrees,0.0
+South Korea,budget_balance_gdp,2024-12-31,2024,FM A1,agrees,0.0
+South Korea,government_debt_gdp,2024-12-31,2024,FM A7,agrees,0.0
+South Korea,government_revenue_gdp,2024-12-31,2024,FM A5,agrees,0.0
+South Korea,government_spending_gdp,2024-12-31,2024,FM A6,agrees,0.0
+South Korea,imf_budget_balance_next_year,2026-10-13,2027,FM A1,agrees,0.0
+South Korea,imf_budget_balance_this_year,2026-10-13,2026,FM A1,agrees,0.0
+South Korea,imf_government_debt_next_year,2026-10-13,2027,FM A7,agrees,0.0
+South Korea,imf_government_debt_this_year,2026-10-13,2026,FM A7,agrees,0.0
+South Korea,imf_growth_next_year,2026-10-13,2027,WEO A2,agrees,0.0
+South Korea,imf_growth_next_year,2026-10-13,2027,Asia REO,agrees,0.0
+South Korea,imf_growth_this_year,2026-10-13,2026,WEO A2,agrees,0.0
+South Korea,imf_growth_this_year,2026-10-13,2026,Asia REO,agrees,0.0
+South Korea,imf_inflation_next_year,2026-10-13,2027,WEO A6,agrees,0.0
+South Korea,imf_inflation_this_year,2026-10-13,2026,WEO A6,agrees,0.0
+Switzerland,budget_balance_gdp,2025-12-31,2025,FM A1,agrees,0.0
+Switzerland,government_debt_gdp,2025-12-31,2025,FM A7,agrees,0.0
+Switzerland,government_revenue_gdp,2025-12-31,2025,FM A5,agrees,0.0
+Switzerland,government_spending_gdp,2025-12-31,2025,FM A6,agrees,0.0
+Switzerland,imf_budget_balance_next_year,2026-10-13,2027,FM A1,agrees,0.0
+Switzerland,imf_budget_balance_this_year,2026-10-13,2026,FM A1,agrees,0.0
+Switzerland,imf_government_debt_next_year,2026-10-13,2027,FM A7,agrees,0.0
+Switzerland,imf_government_debt_this_year,2026-10-13,2026,FM A7,agrees,-0.1
+Switzerland,imf_growth_next_year,2026-10-13,2027,WEO A2,agrees,0.0
+Switzerland,imf_growth_this_year,2026-10-13,2026,WEO A2,agrees,0.0
+Switzerland,imf_inflation_next_year,2026-10-13,2027,WEO A6,agrees,0.0
+Switzerland,imf_inflation_this_year,2026-10-13,2026,WEO A6,agrees,0.0
+Taiwan,budget_balance_gdp,2025-12-31,2025,unavailable,no_print_table,
+Taiwan,government_debt_gdp,2025-12-31,2025,unavailable,no_print_table,
+Taiwan,government_revenue_gdp,2025-12-31,2025,unavailable,no_print_table,
+Taiwan,government_spending_gdp,2025-12-31,2025,unavailable,no_print_table,
+Taiwan,imf_government_debt_next_year,2026-10-13,2027,unavailable,no_print_table,
+Taiwan,imf_government_debt_this_year,2026-10-13,2026,unavailable,no_print_table,
+Taiwan,imf_growth_next_year,2026-10-13,2027,WEO A2,agrees,0.0
+Taiwan,imf_growth_this_year,2026-10-13,2026,WEO A2,agrees,0.0
+Taiwan,imf_inflation_next_year,2026-10-13,2027,WEO A6,agrees,0.0
+Taiwan,imf_inflation_this_year,2026-10-13,2026,WEO A6,agrees,0.0
+Thailand,budget_balance_gdp,2025-09-30,2024,FM A9,agrees,0.0
+Thailand,government_debt_gdp,2025-09-30,2024,FM A15,agrees,0.0
+Thailand,government_revenue_gdp,2025-09-30,2024,FM A13,agrees,0.0
+Thailand,government_spending_gdp,2025-09-30,2024,FM A14,agrees,0.0
+Thailand,imf_budget_balance_next_year,2026-10-13,2027,FM A9,agrees,0.0
+Thailand,imf_budget_balance_this_year,2026-10-13,2026,FM A9,agrees,0.0
+Thailand,imf_government_debt_next_year,2026-10-13,2027,FM A15,agrees,0.0
+Thailand,imf_government_debt_this_year,2026-10-13,2026,FM A15,agrees,0.0
+Thailand,imf_growth_next_year,2026-10-13,2027,WEO A4,agrees,0.0
+Thailand,imf_growth_next_year,2026-10-13,2027,Asia REO,agrees,0.0
+Thailand,imf_growth_this_year,2026-10-13,2026,WEO A4,agrees,0.0
+Thailand,imf_growth_this_year,2026-10-13,2026,Asia REO,agrees,0.0
+Thailand,imf_inflation_next_year,2026-10-13,2027,WEO A7,agrees,0.0
+Thailand,imf_inflation_this_year,2026-10-13,2026,WEO A7,agrees,0.0
+United Kingdom,budget_balance_gdp,2025-12-31,2025,WEO A8,agrees,0.0
+United Kingdom,budget_balance_gdp,2025-12-31,2025,FM A1,agrees,0.0
+United Kingdom,government_debt_gdp,2025-12-31,2025,WEO A8,agrees,0.0
+United Kingdom,government_debt_gdp,2025-12-31,2025,FM A7,agrees,0.0
+United Kingdom,government_revenue_gdp,2025-12-31,2025,FM A5,agrees,0.0
+United Kingdom,government_spending_gdp,2025-12-31,2025,FM A6,agrees,0.0
+United Kingdom,imf_budget_balance_next_year,2026-10-13,2027,WEO A8,agrees,0.0
+United Kingdom,imf_budget_balance_next_year,2026-10-13,2027,FM A1,agrees,0.0
+United Kingdom,imf_budget_balance_this_year,2026-10-13,2026,WEO A8,agrees,0.0
+United Kingdom,imf_budget_balance_this_year,2026-10-13,2026,FM A1,agrees,0.0
+United Kingdom,imf_government_debt_next_year,2026-10-13,2027,WEO A8,agrees,0.0
+United Kingdom,imf_government_debt_next_year,2026-10-13,2027,FM A7,agrees,0.0
+United Kingdom,imf_government_debt_this_year,2026-10-13,2026,WEO A8,agrees,0.0
+United Kingdom,imf_government_debt_this_year,2026-10-13,2026,FM A7,agrees,0.0
+United Kingdom,imf_growth_next_year,2026-10-13,2027,WEO A2,agrees,0.0
+United Kingdom,imf_growth_this_year,2026-10-13,2026,WEO A2,agrees,0.0
+United Kingdom,imf_inflation_next_year,2026-10-13,2027,WEO A6,agrees,0.0
+United Kingdom,imf_inflation_this_year,2026-10-13,2026,WEO A6,agrees,0.0
+United States,budget_balance_gdp,2025-12-31,2025,WEO A8,agrees,0.0
+United States,budget_balance_gdp,2025-12-31,2025,FM A1,agrees,0.0
+United States,government_debt_gdp,2025-12-31,2025,WEO A8,agrees,0.0
+United States,government_debt_gdp,2025-12-31,2025,FM A7,agrees,0.0
+United States,government_revenue_gdp,2025-12-31,2025,FM A5,agrees,0.0
+United States,government_spending_gdp,2025-12-31,2025,FM A6,agrees,0.0
+United States,imf_budget_balance_next_year,2026-10-13,2027,WEO A8,agrees,0.0
+United States,imf_budget_balance_next_year,2026-10-13,2027,FM A1,agrees,0.0
+United States,imf_budget_balance_this_year,2026-10-13,2026,WEO A8,agrees,0.0
+United States,imf_budget_balance_this_year,2026-10-13,2026,FM A1,agrees,0.0
+United States,imf_government_debt_next_year,2026-10-13,2027,WEO A8,agrees,0.0
+United States,imf_government_debt_next_year,2026-10-13,2027,FM A7,agrees,0.0
+United States,imf_government_debt_this_year,2026-10-13,2026,WEO A8,agrees,0.0
+United States,imf_government_debt_this_year,2026-10-13,2026,FM A7,agrees,0.0
+United States,imf_growth_next_year,2026-10-13,2027,WEO A2,agrees,0.0
+United States,imf_growth_this_year,2026-10-13,2026,WEO A2,agrees,0.0
+United States,imf_inflation_next_year,2026-10-13,2027,WEO A6,agrees,0.0
+United States,imf_inflation_this_year,2026-10-13,2026,WEO A6,agrees,0.0

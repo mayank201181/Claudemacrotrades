@@ -1,0 +1,157 @@
+tree,screen,field,count,economies
+base,inspect,breakeven_10y,1,UK
+base,inspect,budget_forecast_gdp,9,CA CH EA IN NZ PH SG UK US
+base,inspect,consumer_confidence,1,IN
+base,inspect,current_account,3,ID PH TH
+base,inspect,equity_dividend_yield,1,IN
+base,inspect,equity_pe,1,IN
+base,inspect,equity_volatility,1,IN
+base,inspect,exports_share_china_monthly,1,PH
+base,inspect,exports_to_china_share,1,ZA
+base,inspect,exports_top5_partners_share_monthly,1,PH
+base,inspect,exports_top5_products_share_monthly,1,PH
+base,inspect,foreign_equity_flow,3,IN KR TW
+base,inspect,fx_forward_points_3m,5,AU CN EA JP UK
+base,inspect,fx_intervention,1,JP
+base,inspect,fx_turnover,19,AU BR CA CH CN ID IN JP KR MX MY NZ PH SG TH TW UK US ZA
+base,inspect,government_debt_average_maturity,22,AU BR CA CH CN DE ES FR ID IN IT JP KR MX MY NZ PH SG TH UK US ZA
+base,inspect,gross_financing_need_gdp,19,AU BR CA CH DE ES FR ID IN IT JP KR MX NZ PH SG UK US ZA
+base,inspect,imf_budget_balance_next_year,19,AU BR CA CH CN EA ID IN JP KR MX MY NZ PH SG TH UK US ZA
+base,inspect,imf_budget_balance_this_year,19,AU BR CA CH CN EA ID IN JP KR MX MY NZ PH SG TH UK US ZA
+base,inspect,imf_government_debt_next_year,20,AU BR CA CH CN EA ID IN JP KR MX MY NZ PH SG TH TW UK US ZA
+base,inspect,imf_government_debt_this_year,20,AU BR CA CH CN EA ID IN JP KR MX MY NZ PH SG TH TW UK US ZA
+base,inspect,imports_top5_partners_share_monthly,1,PH
+base,inspect,imports_top5_products_share_monthly,1,PH
+base,inspect,loan_to_deposit,2,IT JP
+base,inspect,monthly_fiscal,4,ID PH TH TW
+base,inspect,nonresident_government_debt_share,21,AU BR CA CH CN DE ES FR ID IN IT JP KR MX MY NZ PH SG TH UK ZA
+base,inspect,npl_ratio,2,IT JP
+base,inspect,ois_meeting_1,2,AU UK
+base,inspect,ois_meeting_2,2,AU UK
+base,inspect,ois_meeting_3,2,AU UK
+base,inspect,ois_meeting_4,2,AU UK
+base,inspect,overnight_fix,3,BR NZ TH
+base,inspect,pmi_services,1,CN
+base,inspect,pmi_services_input_prices,1,CN
+base,inspect,pmi_services_new_orders,1,CN
+base,inspect,pmi_services_output_prices,1,CN
+base,inspect,policy_rate,3,KR MY TW
+base,inspect,real_yield_10y,1,UK
+base,inspect,trade_balance,3,ID PH TH
+base,inspect,unemployment,2,ID TH
+base,inspect,yield_10y,8,CN ID JP NZ PH SG TH UK
+base,inspect,yield_2y,9,CN ID JP KR NZ PH SG TH UK
+base,inspect,yield_30y,6,CN ID JP KR SG UK
+base,inspect,yield_5y,8,CN ID JP KR PH SG TH UK
+base,other percentile window,terms_of_trade,18,AU BR CA CH CN ID IN JP KR MX MY NZ PH SG TH UK US ZA
+base,transformed unit,advance_monthly_gdp,1,CA
+base,transformed unit,bank_credit_commercial_sector_yoy,1,IN
+base,transformed unit,bank_loans_all_sectors_yoy,1,CN
+base,transformed unit,capex,1,CN
+base,transformed unit,core_cpi_mom,1,CN
+base,transformed unit,core_cpi_yoy,2,CN TH
+base,transformed unit,cpi_mom,2,CN ID
+base,transformed unit,cpi_yoy,1,CN
+base,transformed unit,curve_2s10s,8,CN ID JP KR PH SG TH UK
+base,transformed unit,deposits_yoy,3,CN IN TW
+base,transformed unit,employment,1,MX
+base,transformed unit,gas_storage,1,US
+base,transformed unit,imf_growth_next_year,20,AU BR CA CH CN EA ID IN JP KR MX MY NZ PH SG TH TW UK US ZA
+base,transformed unit,imf_growth_this_year,20,AU BR CA CH CN EA ID IN JP KR MX MY NZ PH SG TH TW UK US ZA
+base,transformed unit,imf_inflation_next_year,20,AU BR CA CH CN EA ID IN JP KR MX MY NZ PH SG TH TW UK US ZA
+base,transformed unit,imf_inflation_this_year,20,AU BR CA CH CN EA ID IN JP KR MX MY NZ PH SG TH TW UK US ZA
+base,transformed unit,industrial_production,1,CN
+base,transformed unit,inflation_expectations,3,IN NZ UK
+base,transformed unit,loans_and_investments_yoy,1,TW
+base,transformed unit,m1_yoy,1,IN
+base,transformed unit,machinery_investment,1,CN
+base,transformed unit,nowcast,3,MX NZ US
+base,transformed unit,nyfed_nowcast,1,US
+base,transformed unit,ppi,2,CN MX
+base,transformed unit,real_policy_rate,1,TH
+base,transformed unit,retail_subsidised_petrol_price,1,MY
+base,transformed unit,rmb_deposits_yoy,1,CN
+base,transformed unit,rmb_loans_yoy,1,CN
+base,transformed unit,semiconductor_exports_yoy,1,KR
+base,transformed unit,services_output,1,CN
+base,transformed unit,spread_10y_ust,7,CN ID JP PH SG TH UK
+base,transformed unit,total_social_financing_stock_yoy,1,CN
+base,transformed unit,y2_less_policy,3,JP KR UK
+review,inspect,breakeven_10y,1,UK
+review,inspect,budget_forecast_gdp,9,CA CH EA IN NZ PH SG UK US
+review,inspect,consumer_confidence,1,IN
+review,inspect,current_account,3,ID PH TH
+review,inspect,equity_dividend_yield,1,IN
+review,inspect,equity_pe,1,IN
+review,inspect,equity_volatility,1,IN
+review,inspect,exports_share_china_monthly,1,PH
+review,inspect,exports_to_china_share,1,ZA
+review,inspect,exports_top5_partners_share_monthly,1,PH
+review,inspect,exports_top5_products_share_monthly,1,PH
+review,inspect,foreign_equity_flow,3,IN KR TW
+review,inspect,fx_forward_points_3m,5,AU CN EA JP UK
+review,inspect,fx_intervention,1,JP
+review,inspect,fx_turnover,19,AU BR CA CH CN ID IN JP KR MX MY NZ PH SG TH TW UK US ZA
+review,inspect,government_debt_average_maturity,22,AU BR CA CH CN DE ES FR ID IN IT JP KR MX MY NZ PH SG TH UK US ZA
+review,inspect,gross_financing_need_gdp,19,AU BR CA CH DE ES FR ID IN IT JP KR MX NZ PH SG UK US ZA
+review,inspect,imf_budget_balance_next_year,19,AU BR CA CH CN EA ID IN JP KR MX MY NZ PH SG TH UK US ZA
+review,inspect,imf_budget_balance_this_year,19,AU BR CA CH CN EA ID IN JP KR MX MY NZ PH SG TH UK US ZA
+review,inspect,imf_government_debt_next_year,20,AU BR CA CH CN EA ID IN JP KR MX MY NZ PH SG TH TW UK US ZA
+review,inspect,imf_government_debt_this_year,20,AU BR CA CH CN EA ID IN JP KR MX MY NZ PH SG TH TW UK US ZA
+review,inspect,imports_top5_partners_share_monthly,1,PH
+review,inspect,imports_top5_products_share_monthly,1,PH
+review,inspect,loan_to_deposit,2,IT JP
+review,inspect,monthly_fiscal,4,ID PH TH TW
+review,inspect,nonresident_government_debt_share,21,AU BR CA CH CN DE ES FR ID IN IT JP KR MX MY NZ PH SG TH UK ZA
+review,inspect,npl_ratio,2,IT JP
+review,inspect,ois_meeting_1,2,AU UK
+review,inspect,ois_meeting_2,2,AU UK
+review,inspect,ois_meeting_3,2,AU UK
+review,inspect,ois_meeting_4,2,AU UK
+review,inspect,overnight_fix,3,BR NZ TH
+review,inspect,pmi_services,1,CN
+review,inspect,pmi_services_input_prices,1,CN
+review,inspect,pmi_services_new_orders,1,CN
+review,inspect,pmi_services_output_prices,1,CN
+review,inspect,policy_rate,3,KR MY TW
+review,inspect,real_yield_10y,1,UK
+review,inspect,trade_balance,3,ID PH TH
+review,inspect,unemployment,2,ID TH
+review,inspect,yield_10y,8,CN ID JP NZ PH SG TH UK
+review,inspect,yield_2y,9,CN ID JP KR NZ PH SG TH UK
+review,inspect,yield_30y,6,CN ID JP KR SG UK
+review,inspect,yield_5y,8,CN ID JP KR PH SG TH UK
+review,other percentile window,terms_of_trade,18,AU BR CA CH CN ID IN JP KR MX MY NZ PH SG TH UK US ZA
+review,transformed unit,advance_monthly_gdp,1,CA
+review,transformed unit,bank_credit_commercial_sector_yoy,1,IN
+review,transformed unit,bank_loans_all_sectors_yoy,1,CN
+review,transformed unit,capex,1,CN
+review,transformed unit,core_cpi_mom,1,CN
+review,transformed unit,core_cpi_yoy,2,CN TH
+review,transformed unit,cpi_mom,2,CN ID
+review,transformed unit,cpi_yoy,1,CN
+review,transformed unit,curve_2s10s,8,CN ID JP KR PH SG TH UK
+review,transformed unit,deposits_yoy,3,CN IN TW
+review,transformed unit,employment,1,MX
+review,transformed unit,gas_storage,1,US
+review,transformed unit,imf_growth_next_year,20,AU BR CA CH CN EA ID IN JP KR MX MY NZ PH SG TH TW UK US ZA
+review,transformed unit,imf_growth_this_year,20,AU BR CA CH CN EA ID IN JP KR MX MY NZ PH SG TH TW UK US ZA
+review,transformed unit,imf_inflation_next_year,20,AU BR CA CH CN EA ID IN JP KR MX MY NZ PH SG TH TW UK US ZA
+review,transformed unit,imf_inflation_this_year,20,AU BR CA CH CN EA ID IN JP KR MX MY NZ PH SG TH TW UK US ZA
+review,transformed unit,industrial_production,1,CN
+review,transformed unit,inflation_expectations,3,IN NZ UK
+review,transformed unit,loans_and_investments_yoy,1,TW
+review,transformed unit,m1_yoy,1,IN
+review,transformed unit,machinery_investment,1,CN
+review,transformed unit,nowcast,3,MX NZ US
+review,transformed unit,nyfed_nowcast,1,US
+review,transformed unit,ppi,2,CN MX
+review,transformed unit,real_policy_rate,1,TH
+review,transformed unit,retail_subsidised_petrol_price,1,MY
+review,transformed unit,rmb_deposits_yoy,1,CN
+review,transformed unit,rmb_loans_yoy,1,CN
+review,transformed unit,semiconductor_exports_yoy,1,KR
+review,transformed unit,services_output,1,CN
+review,transformed unit,spread_10y_ust,7,CN ID JP PH SG TH UK
+review,transformed unit,total_social_financing_stock_yoy,1,CN
+review,transformed unit,y2_less_policy,3,JP KR UK

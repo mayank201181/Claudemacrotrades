@@ -1,0 +1,31 @@
+{
+  "counts": {
+    "five_full": 339,
+    "full_prior_block": 7,
+    "input_ok": 227,
+    "magnitude_and_nonzero": 246,
+    "observed": 9,
+    "observed_best_of_eleven": 121,
+    "observed_current": 4,
+    "observed_current_upcoming_one": 9,
+    "same_sign_prior_majority": 4
+  },
+  "observed_by_group": {
+    "FX": 1,
+    "Rates": 8
+  },
+  "synchronized_brief": {
+    "high": 53,
+    "low": 3,
+    "mean": 15.375,
+    "median": 9.5,
+    "permutations": 32
+  },
+  "synchronized_upcoming": {
+    "high": 130,
+    "low": 55,
+    "mean": 89.375,
+    "median": 89.5,
+    "permutations": 32
+  }
+}

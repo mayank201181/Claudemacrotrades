@@ -1,0 +1,96 @@
+{
+  "driver_6ca027b": {
+    "initial_flags": 5,
+    "before_NY_close": [
+      {
+        "utc": "2026-12-16T17:00:00.000Z",
+        "VIX": true,
+        "VIX_and_Tokyo": true,
+        "FX": true,
+        "SPX": true,
+        "Tokyo": true
+      },
+      {
+        "utc": "2026-06-17T17:00:00.000Z",
+        "VIX": true,
+        "VIX_and_Tokyo": true,
+        "FX": true,
+        "SPX": true,
+        "Tokyo": true
+      }
+    ],
+    "after_idle_resume": 5,
+    "after_click": 5
+  },
+  "driver_fe49020": {
+    "initial_flags": 5,
+    "before_NY_close": [
+      {
+        "utc": "2026-12-16T17:00:00.000Z",
+        "VIX": false,
+        "VIX_and_Tokyo": false,
+        "FX": false,
+        "SPX": false,
+        "Tokyo": true
+      },
+      {
+        "utc": "2026-06-17T17:00:00.000Z",
+        "VIX": false,
+        "VIX_and_Tokyo": false,
+        "FX": false,
+        "SPX": false,
+        "Tokyo": true
+      }
+    ],
+    "after_idle_resume": 0,
+    "after_click": 0
+  },
+  "trend_6ca027b": {
+    "reported_changes": 0,
+    "displayed": 20,
+    "agreement_selection": [
+      "SYN0"
+    ],
+    "h4_controls_after_idle_resume": 3
+  },
+  "trend_af533bb": {
+    "reported_changes": 24,
+    "displayed": 20,
+    "agreement_selection": [
+      "GOLD"
+    ],
+    "h4_controls_after_idle_resume": 0
+  },
+  "neutral_6ca027b": {
+    "notices": 2,
+    "deltas": {
+      "DOWN_TO_FLAT": "",
+      "UP_TO_FLAT": "",
+      "STILL_FLAT": ""
+    }
+  },
+  "neutral_af533bb": {
+    "notices": 2,
+    "deltas": {
+      "DOWN_TO_FLAT": "Flat",
+      "UP_TO_FLAT": "Flat",
+      "STILL_FLAT": ""
+    }
+  },
+  "technicals_6ca027b": {
+    "weekly": 122,
+    "wrong_date": 122,
+    "intraday": 97,
+    "missing_utc": 97,
+    "eligible": "97 / 140",
+    "on_resume": 97
+  },
+  "technicals_af533bb": {
+    "weekly": 122,
+    "wrong_date": 0,
+    "intraday": 97,
+    "missing_utc": 0,
+    "eligible": "97 / 109",
+    "on_resume": 0
+  }
+}

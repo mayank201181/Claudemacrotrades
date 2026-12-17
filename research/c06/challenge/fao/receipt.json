@@ -1,0 +1,10 @@
+{
+  "url": "https://www.fao.org/newsroom/detail/fao-food-price-index-declines-in-november--led-by-maize-and-sugar-prices/en",
+  "sha256": "8a194be84d3146c16282865a20568175c8587a7071d4f8706fa520c2fc840b7d",
+  "release_date": "2026-12-04",
+  "period": "2026-11-30",
+  "rows": 20,
+  "independent_observations": 1,
+  "opposite_monthly_and_annual_signs": true,
+  "annual_at_precision": 20
+}

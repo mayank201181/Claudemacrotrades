@@ -1,0 +1,125 @@
+{
+  "analog_arrays": 1056,
+  "annual_response_sha256": {
+    "2004": "0f0561773c7a3220fe1eded9a7ba0645790e9239fd3cf569158171fedf2dc969",
+    "2005": "ecf2ab3d1ca1b6ee8e916fee90474028c2d1221b8d236131621ad58020db0552",
+    "2006": "cdbdcd8b32735caa453e00280232ff70c7012c055b7daf7b8cf1d9aaa8c66bfe",
+    "2007": "297f6be4059a605b1ec0f266eb7b8467c3d40504a0dd53341746223276e6e6d8",
+    "2008": "686db01584dd45f67addc243ee0c42339d491171a0e947c8f88ecac78ee0e9ea",
+    "2009": "3c9294cfa71136e1d5330b09a00bf996ecf86c865d593d7ee954d11984a5bdb1",
+    "2010": "f973bd3988989d3e408655cbc7fed89faefbaa8a1c111ec313241fb47fc75e2d",
+    "2011": "224eaf29d6fe7cbccc746c7a8c845f189cf91424bab43f46ca386a74e98d81f7",
+    "2012": "9c889b6e3cb87f40f3760bddb69f05f7525800ac480ef5712b2cf318765fa184",
+    "2013": "1e1a98426d9274afcc68467962f9238104db775b8765e48f45ac7488b33ff338",
+    "2014": "8d560698e03e4c0d8d22ff8be7f5f7c5c0d472b1e33a22b6a75373a57e84aa0f",
+    "2015": "b7665d1ce46d6ed6d08fbda34aae1831de38e274e3c7caed81904042aac9b5bc",
+    "2016": "b4d0a8d86e2734bc64d84d9a9824434d841737621582daeac58f13c7129f325c",
+    "2017": "56074da7c32103a28cf4ba2bdf5eaa12f98fd49852047aef1a6eb16e64bd6e83",
+    "2018": "e8375524a7a8d3e8091bbe7690d0378b9365be09efff5b18b8eefddc25f718d3",
+    "2019": "83fc47c17325e222c45fd3a1eb26c69ae01f62d33b793030b4b8b350ca0a290b",
+    "2020": "edcf1c8be9622f3cd92eb7de1847aefc3977e2118e2ff9af67f46614a5c306a7",
+    "2021": "1be57e49c63a99f6002431a1030c8fbe539b71066c3eaf14f9f58ddc34492cea",
+    "2022": "c33cb2758e5e34c2c23b7ab759d18681091860f3f9e5960112859f64f31cd814",
+    "2023": "edb7f3904e11dcaa502cdcc03ad9b1b16c893802d166ce9bc5fa1118251249d4",
+    "2024": "6775840b76cd7fd41121f61d6f6c60184eca6b2ba49954ec7372c463cbeef34d",
+    "2025": "cf2fa3da7f160384b63d2ead698532b1d76cd9f789ce4911e2304db85b14e6d5",
+    "2026": "d69d0e462a5e7754cacc3be2222af14090a8e1e9cdf893835f49238fd4acf48e"
+  },
+  "as_of": "2026-12-15",
+  "calendar_missing": {
+    "no_week_53": 8
+  },
+  "generated": "2026-12-16T01:17:40+00:00",
+  "index": {
+    "built": 353,
+    "error": 0,
+    "index": 933,
+    "loaded": 896,
+    "short": 543
+  },
+  "lagging_rows": 95,
+  "short_example": {
+    "id": "HSTECH",
+    "prior_paths": 4
+  },
+  "status": {
+    "mismatch": 27,
+    "ok": 326
+  },
+  "summary_denominator": 353,
+  "summary_sign_expectation": 21.19,
+  "treasury": {
+    "CRV_US_GOV_10Y": {
+      "cells": 880,
+      "last": "2026-12-15",
+      "mismatch": 0,
+      "observed": 880,
+      "walk_mismatches": 64,
+      "walk_triples": 320
+    },
+    "CRV_US_GOV_1Y": {
+      "cells": 880,
+      "last": "2026-12-15",
+      "mismatch": 0,
+      "observed": 880,
+      "walk_mismatches": 69,
+      "walk_triples": 320
+    },
+    "CRV_US_GOV_20Y": {
+      "cells": 880,
+      "last": "2026-12-15",
+      "mismatch": 0,
+      "observed": 880,
+      "walk_mismatches": 67,
+      "walk_triples": 320
+    },
+    "CRV_US_GOV_2Y": {
+      "cells": 880,
+      "last": "2026-12-15",
+      "mismatch": 0,
+      "observed": 880,
+      "walk_mismatches": 74,
+      "walk_triples": 320
+    },
+    "CRV_US_GOV_30Y": {
+      "cells": 880,
+      "last": "2026-12-15",
+      "mismatch": 0,
+      "observed": 880,
+      "walk_mismatches": 64,
+      "walk_triples": 320
+    },
+    "CRV_US_GOV_3Y": {
+      "cells": 880,
+      "last": "2026-12-15",
+      "mismatch": 0,
+      "observed": 880,
+      "walk_mismatches": 55,
+      "walk_triples": 320
+    },
+    "CRV_US_GOV_5Y": {
+      "cells": 880,
+      "last": "2026-12-15",
+      "mismatch": 0,
+      "observed": 880,
+      "walk_mismatches": 80,
+      "walk_triples": 320
+    },
+    "CRV_US_GOV_7Y": {
+      "cells": 880,
+      "last": "2026-12-15",
+      "mismatch": 0,
+      "observed": 880,
+      "walk_mismatches": 63,
+      "walk_triples": 320
+    }
+  },
+  "walk_triples": 112960,
+  "wide_filter": {
+    "eligible": 339,
+    "older_passes": 5,
+    "passes_both": 9,
+    "same_sign": 17,
+    "unconfirmed_passes": 1
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "meta_reads_on_two_visits": 1,
+  "luck_reported_if_all_flat_20": 0.0000019073486328125,
+  "fx_mismatch_symbols": 5,
+  "badges_on_two_fx_tables": 0,
+  "month_only": {
+    "id": "HSTECH",
+    "month": 10,
+    "unselected_week": 53,
+    "row": false,
+    "error": "Cannot read properties of null (reading 'med')"
+  },
+  "analogs": {
+    "id": "TW30Y",
+    "total_available": 4,
+    "denominator": 5
+  },
+  "chart_years": [
+    "5Y average",
+    "10Y average",
+    "20Y average"
+  ]
+}

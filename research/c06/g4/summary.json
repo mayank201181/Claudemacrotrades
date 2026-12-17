@@ -1,0 +1,135 @@
+{
+  "basis": {
+    "calendar": 18,
+    "decision": 18,
+    "desk": 342,
+    "intermediary": 329,
+    "mapped": 1670,
+    "publisher": 367,
+    "spliced": 22
+  },
+  "blocked_hosts": 116,
+  "blocked_reasons": {
+    "HTTP 503": 45,
+    "outside approved direct hosts": 1692,
+    "unreachable or missing secondary response": 5
+  },
+  "calendar_vs_local_schedule": 18,
+  "chart_checks": 2165,
+  "compact": 2832,
+  "comparison": {
+    "3m": 1784,
+    "inspect": 254,
+    "percentile": 383,
+    "transformed": 133
+  },
+  "countries": 24,
+  "daily_with_older_ust": [
+    "Canada",
+    "China",
+    "Euro area",
+    "Germany",
+    "Indonesia",
+    "Japan",
+    "Malaysia",
+    "Philippines",
+    "Singapore",
+    "Thailand",
+    "United Kingdom"
+  ],
+  "default_comparison": {
+    "alternate_window": 18,
+    "india_alternate_window": 1,
+    "india_no_public": 5,
+    "india_one": 14,
+    "india_prior": 3,
+    "no_public": 145,
+    "numeric": 2554,
+    "one": 210,
+    "policy_rate": 3,
+    "prior": 32,
+    "prior_eligible": 27,
+    "without_default": 405,
+    "yield_2y": 9
+  },
+  "due_flags": 35,
+  "evaluation_method": {
+    "independent": 672,
+    "reader_replay": 19
+  },
+  "fetch_utc": "2026-12-16T15:30:16+00:00",
+  "formula": {
+    "derived_match": 186,
+    "internal_inputs": 147,
+    "matched_publisher_slope": 2,
+    "missing_leg": 5,
+    "monthly_private_benchmark": 3
+  },
+  "hidden": 66,
+  "history_issues": 0,
+  "mapped_pass": 2915,
+  "match_basis": {
+    "intermediary": 284,
+    "publisher": 353
+  },
+  "monthly_spreads": {
+    "off_calendar": 2,
+    "stale": 8
+  },
+  "neer_source_match": 20,
+  "not_in_compact": 132,
+  "notice_check": {
+    "newer_preliminary": 1,
+    "newer_release": 2,
+    "period_only": 4
+  },
+  "one_session": [
+    "United Kingdom/overnight_fix",
+    "United States/curve_2s10s",
+    "United States/real_yield_10y",
+    "United States/yield_10y",
+    "United States/yield_2y",
+    "United States/yield_30y",
+    "United States/yield_5y"
+  ],
+  "percentile_checks": 7636,
+  "raw": 2964,
+  "retained_at_least_14d": 118,
+  "session": {
+    "fresh": 140,
+    "off_calendar": 3,
+    "stale": 62
+  },
+  "shown": 2766,
+  "source_rows": {
+    "different": 1,
+    "feed_newer": 3,
+    "feed_older": 10,
+    "internal_input": 36,
+    "match": 691,
+    "source_blocked": 74,
+    "unresolved": 3
+  },
+  "source_status": {
+    "derived_match": 185,
+    "feed_newer": 9,
+    "internal_inputs": 147,
+    "match": 637,
+    "match_value": 14,
+    "matched_publisher_slope": 2,
+    "missing_leg": 5,
+    "monthly_private_benchmark": 3,
+    "scheduled_local_or_sgt": 18,
+    "source_blocked": 1742,
+    "wrong_value": 4
+  },
+  "specific_balance_index_labels": 7,
+  "state": {
+    "calendar": 18,
+    "ok": 2592,
+    "retained": 146,
+    "unavailable": 10
+  },
+  "three_month_checks": 1562,
+  "unit_description_differences": 225
+}

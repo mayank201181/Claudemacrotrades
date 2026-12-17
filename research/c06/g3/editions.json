@@ -1,0 +1,81 @@
+{
+  "archive": {
+    "source_commit": "08c2989f3e15f18dacade5fdb538ee58a260e86b",
+    "clock_fields": 6,
+    "summary_fields": 12,
+    "fifth_close_fields": 24,
+    "line_triplets_and_values": 87
+  },
+  "weekly": {
+    "reference": "2026-12-14",
+    "through": "2027-01-29",
+    "sessions": 31,
+    "weekly_cases": 72,
+    "classification_mismatches": 0,
+    "maximum_path_difference": 7.321467540677418e-06,
+    "post_checkpoint_medians": 4,
+    "calendar_gaps": 0
+  },
+  "charts": {
+    "counts": {
+      "dated_lines": 811,
+      "missing_points": 16,
+      "calendar_triplets": 901,
+      "boundary_dates_only": 90,
+      "market_overlay_points": 8807,
+      "vix_sign_checks": 324
+    },
+    "macro_clock_exceptions": {
+      "macro-broad-US-equity-average": [
+        "2026-12",
+        "2026-11"
+      ],
+      "macro-broad-Long-yield": [
+        "2026-12",
+        "2026-11"
+      ],
+      "macro-broad-CAPE": [
+        "2026-12",
+        "2026-11"
+      ],
+      "macro-percentiles-US-equity-average": [
+        "2026-12",
+        "2026-11"
+      ],
+      "macro-percentiles-Long-yield": [
+        "2026-12",
+        "2026-11"
+      ],
+      "macro-percentiles-CAPE": [
+        "2026-12",
+        "2026-11"
+      ],
+      "macro-long-US-equity-average": [
+        "2026-12",
+        "2026-11"
+      ],
+      "macro-long-Long-yield": [
+        "2026-12",
+        "2026-11"
+      ],
+      "macro-long-CAPE": [
+        "2026-12",
+        "2026-11"
+      ]
+    },
+    "nonpacked_market_overlays": [
+      "macro-broad-US-equity-average",
+      "macro-broad-Long-yield",
+      "macro-broad-CAPE",
+      "macro-percentiles-US-equity-average",
+      "macro-percentiles-Long-yield",
+      "macro-percentiles-CAPE",
+      "macro-long-US-equity-average",
+      "macro-long-Long-yield",
+      "macro-long-CAPE"
+    ],
+    "capex_distances": 12,
+    "maximum_market_error": 5.914450124322457e-06,
+    "market_errors": []
+  }
+}

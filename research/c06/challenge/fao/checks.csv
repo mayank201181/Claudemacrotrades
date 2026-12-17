@@ -1,0 +1,21 @@
+country,indicator,observation,check,source_precision
+Australia,fao_food_price_index,2026-11-30,agrees,1
+Brazil,fao_food_price_index,2026-11-30,agrees,1
+Canada,fao_food_price_index,2026-11-30,agrees,1
+China,fao_food_price_index,2026-11-30,agrees,1
+Euro area,fao_food_price_index,2026-11-30,agrees,1
+India,fao_food_price_index,2026-11-30,agrees,1
+Indonesia,fao_food_price_index,2026-11-30,agrees,1
+Japan,fao_food_price_index,2026-11-30,agrees,1
+Malaysia,fao_food_price_index,2026-11-30,agrees,1
+Mexico,fao_food_price_index,2026-11-30,agrees,1
+New Zealand,fao_food_price_index,2026-11-30,agrees,1
+Philippines,fao_food_price_index,2026-11-30,agrees,1
+Singapore,fao_food_price_index,2026-11-30,agrees,1
+South Africa,fao_food_price_index,2026-11-30,agrees,1
+South Korea,fao_food_price_index,2026-11-30,agrees,1
+Switzerland,fao_food_price_index,2026-11-30,agrees,1
+Taiwan,fao_food_price_index,2026-11-30,agrees,1
+Thailand,fao_food_price_index,2026-11-30,agrees,1
+United Kingdom,fao_food_price_index,2026-11-30,agrees,1
+United States,fao_food_price_index,2026-11-30,agrees,1

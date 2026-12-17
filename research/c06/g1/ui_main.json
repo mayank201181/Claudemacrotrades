@@ -1,0 +1,45 @@
+{
+  "asof": "2026-12-16T15:19:20.099598+00:00",
+  "comparison_warning": false,
+  "daily_visible": 123,
+  "neutral_only_contraction": 14,
+  "flag_described_as_flip": true,
+  "weekly_rows": 122,
+  "wrong_weekly_date": 122,
+  "h4_rows": 97,
+  "missing_h4_close": 97,
+  "h4_marked_daily_stale": 4,
+  "coverage_text": "97 / 140",
+  "expired_h4_rows": 97,
+  "h4_fetches_on_one_failure": 3,
+  "current_h4_available": 35,
+  "missing_h4_joins": [
+    "AS51",
+    "GOLD",
+    "NKY",
+    "SILVER",
+    "TWSE"
+  ],
+  "trend_missing_close": 35,
+  "trend_labels_with_date": 54,
+  "trend_change_scope": [
+    {
+      "n": 1,
+      "stated": 4,
+      "scored": 6
+    },
+    {
+      "n": 2,
+      "stated": 4,
+      "scored": 13
+    },
+    {
+      "n": 3,
+      "stated": 4,
+      "scored": 18
+    }
+  ],
+  "trend_aged_h4_cells": 30,
+  "h4_requests_after_refresh": 1,
+  "trend_expired_h4_cells": 30
+}
