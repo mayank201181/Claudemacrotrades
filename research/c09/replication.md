@@ -119,3 +119,34 @@ python research/c09/replay_order_check.py --work "$C09_WORK" --order "$C09_WORK/
 4. **85 matched rates** round in opposite directions at the millionth. With rational arithmetic from the original stratum margins, all 85 lie exactly at a half-integer in millionths. Either display differs from the exact rate by 0.00005 percentage points. The raw counts, test statistics and ranking use unrounded inputs.
 
 The [machine-readable comparison](archive_audit.json) includes digests, maximum errors, missing counts and the number outside each tolerance. This exercise verifies the transformation from public clocks and outcomes to the reported discovery evidence. It cannot establish first-release status for a revised input or validate use in a future regime.
+
+## From the captured sources to the signed panels
+
+**The complete discovery input replay found no differing signs or dates.** The [original 195 checks](replication_b.csv) used prespecified examples. The checks below extend the same reconstruction to every public discovery clock and target, with no ranking or transfer input. They also verify how the partial-month reading handles publisher age and release order. Neither C09 calibration nor any score uses a hypothetical release after 16 December.
+
+| Panel | Units | Rows compared | Differences |
+|---|---:|---:|---:|
+| Dated assessments, original and common starts | 3,151 + 2,787 | 2,359,811 | 0 |
+| Event opportunity and occurrence flags | 498 | 3,532,320 | 0 |
+| Forward dates, terminal dates and directions | 144 | 153,864 | 0 |
+| Regime and availability states | 106 | 68,222 | 0 |
+| Joint input histories, native boundaries | 672 | 313,320 | 0 |
+| Joint input histories, common 1976 boundary | 672 | 308,280 | 0 |
+
+* [Assessment reconstruction](replay_sources.py) takes the pinned C08 reference history when the protocol requires it. It reconstructs other signs from complete runs of monthly inputs, including each transformation, smoothing, confirmation, the last dependency's publication date and the local quality flag. There were 992,107 positive quality flags. Repeated transforms share data. The total is a count of records. All 24 legs in the snapshot also agreed on reference months, publication dates, ages and stale flags. Seven stale legs affect six questions. Q15 separately lacks the minimum report count.
+* [Market reconstruction](replay_panels.py) recovers fixed C08 calendars, independently dates additional drawdowns and impulse reversals, checks recognition by the cut and applies the exact prior-day phase. It reconstructs the forward clock and signs on each available ticker and horizon. One calendar supplies both directions, including flat or missing outcomes. It reproduces all market state panels and verifies the 20 cut records against the dated closes and slope publications.
+* [Joint history reconstruction](replay_joint.py) independently implements the Hybrid calibration with direct counts on the already known sample. It builds weekday windows on each anchor and common calendar, tests gaps, observes rate lags and breaks the trailing sample at gaps over a week. For both starts it reproduces the expanding calibration's implied input series, all availability dates and all 621,600 monthly J, I and X values exactly. It imports no production pricing or calibration routines. Repeated and overlapping observations are expected.
+
+Run the following with the pinned C08 checkout and the matching private captures already staged. These optional checks reach further upstream than the public archive replay. Changes to a source archive, vintage convention or input capture are outside that replay.
+
+```sh
+python research/c09/replay_sources.py --work "$C09_WORK" --private "$C09_WORK/clock_check"
+python research/c09/replay_panels.py --work "$C09_WORK" --private "$C09_WORK/panel_check"
+python research/c09/replay_joint.py --work "$C09_WORK" --private "$C09_WORK/joint_check"
+```
+
+| Private comparison file | SHA-256 in both runs |
+|---|---|
+| clocks.csv | `e662d86a06f91a96490a060fd142fa9758b2140cb197cbcbc2cb5040354ee9a9` |
+| panels.csv | `40352802e4aaae2a650429bac0bd8a66298314d7ceea2fc01dbfec48c04a99ee` |
+| joint.csv | `8a826a7ca4307857588f1c99a0144eb391ec7a2575375d2b49dbfa538f0b3ace` |
