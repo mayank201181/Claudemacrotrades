@@ -8,6 +8,7 @@ after SOURCES (no -data suffix). Never read a cache of raw market series here.
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, date, datetime, timedelta
+from decimal import Decimal, ROUND_HALF_UP
 from http.client import HTTPException
 import argparse
 import json
@@ -19,6 +20,7 @@ from zoneinfo import ZoneInfo
 
 from cftc_live.schedule import expected_report
 from .feeds import last_close
+from .forward import attach, direction
 from .hybrid import top_rows
 from .score import TOP, report, session_age, write_report
 
@@ -43,6 +45,7 @@ ALIASES = {
 }
 FIELDS = "tab id label signal score pctl z chg_1w_sd chg_1m_sd obs_date age stale reason".split()
 EXTRAS = "instrument n z_plain depth rarity magnitude significance frame study metric group bar_end_utc stale_after original_signal pctl_metric".split()
+EXTRAS += "indicator country block flip direction event lead_pctl a b adir bdir tenor".split()
 MAX_BYTES = 2_000_000
 DIGEST = 20          # rows printed for the Takeaways (desk_attention.txt); the JSON keeps TOP
 BUDGET = 5000        # characters for those rows
@@ -113,6 +116,8 @@ def _row(r, source, day, built, now):
     tab = "technicals" if source == H4 else source
     item = {k: r[k] for k in FIELDS}
     extra = {k: r["x"][k] for k in EXTRAS if k in r["x"]}
+    if tab == "trend" and extra.get("metric") == "tm1" and r.get("signal") == "FLIP" and "tm1" in r["x"]:
+        extra["direction"] = direction(r)
     obs = _date(item["obs_date"])
     if (r["tab"] != tab or obs > day or type(r["age"]) is not int or r["age"] < 0
             or type(r["stale"]) is not bool or not _text(extra["instrument"])
@@ -243,11 +248,22 @@ def build(docs, now):
         if size == DIGEST:
             result.sort(key=lambda r: order[canonical(r["x"]["instrument"])])
     return dict(as_of=str(now.date()), built_at=now.isoformat(timespec="seconds"),
-                sources=sources, count=len(result), rows=result)
+                sources=sources, count=len(result), rows=attach(result, now.date()))
 
 
 def _short(s, k):
     return s if len(s) <= k else s[:k-1].rstrip() + "…"
+
+
+def _similar(row):
+    h = row.get("fwd", {}).get("h5")
+    if not h or not h["n"]:
+        return ""
+    # Match the browser's Number.toFixed(1), including ties at ±0.25σ.
+    med = Decimal.from_float(h["median"]).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP)
+    if not med:
+        med = abs(med)
+    return f" · 5d after similar {med:+.1f}σ med {h['up']}↑{h['down']}↓"
 
 
 def render(doc):
@@ -271,9 +287,16 @@ def render(doc):
         other = ", ".join(NAMES[k] for k in r["also_flagged_by"])
         parts.append((s + " · ", r["reason"], " · also flagged by " + other if other else ""))
     space = BUDGET - len(head) - 1 - sum(len(a) + len(c) + 1 for a, _, c in parts)
+    # Never truncate a comparison or lose a row to fit the optional suffix.
+    suffixes = [_similar(r) for r in rows]
+    for i, suffix in enumerate(suffixes):
+        if space - len(suffix) < 24 * n:
+            suffixes[i] = ""
+        else:
+            space -= len(suffix)
     for i, (a, b, c) in enumerate(parts):
         why = _short(b, space // (n-i))
-        lines.append(a + why + c)
+        lines.append(a + why + c + suffixes[i])
         space -= len(why)
     text = "\n".join(lines) + "\n"
     if len(text) > BUDGET:

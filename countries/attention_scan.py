@@ -141,6 +141,23 @@ def moves(points, freq):
             yield end, value - values[start], start
 
 
+def rank(r, series, metric, *, as_of, years, stale, expires):
+    """Rank a verified print or change window, also used by the historical replay."""
+    label, instrument = identity(r)
+    extra = dict(country=r["c"], indicator=r["i"], block=r["b"], years=years,
+                 instrument=instrument, stale_after=expires, metric=metric)
+    freq = r["f"].lower().split(";")[0]
+    grid, lags = slots(series, freq)
+    # Respect the tab's check for a comparable prior, including breaks in
+    # OECD monthly rates. An unavailable comparison is never a zero move.
+    context = r.get("rate_context")
+    if context is not None and (not valid(context.get("bp")) or not context.get("date")):
+        lags = (None, None) if freq == "monthly" else (None, lags[1])
+    return score(series[-1][1], grid[:-1], lags=lags, obs_date=series[-1][0], as_of=as_of,
+                 tab="countries", item_id=f"{r['c']}|{r['i']}", label=label,
+                 stale=stale, x=extra, lookback=f"prior {years}y")
+
+
 def candidates(r, source, hist, doc):
     """Only exact snapshot/history pairs qualify. Keep the stronger comparison."""
     if (r["i"] in HIDDEN or r["st"] not in ("ok", "retained") or not valid(r["v"]) or
@@ -167,23 +184,9 @@ def candidates(r, source, hist, doc):
             or any(a[0] >= b[0] for a, b in zip(tape, tape[1:]))):
         return
     freq = r["f"].lower().split(";")[0]
-    label, instrument = identity(r)
     stale, expires = freshness(r, doc, obs)
-    extra = dict(country=r["c"], indicator=r["i"], block=r["b"], years=years,
-                 instrument=instrument, stale_after=expires)
-
-    def rank(series, metric):
-        grid, lags = slots(series, freq)
-        # Respect the tab's check for a comparable prior, including breaks in
-        # OECD monthly rates. An unavailable comparison is never a zero move.
-        context = r.get("rate_context")
-        if context is not None and (not valid(context.get("bp")) or not context.get("date")):
-            lags = (None, None) if freq == "monthly" else (None, lags[1])
-        return score(series[-1][1], grid[:-1], lags=lags, obs_date=obs, as_of=doc["as_of"],
-                     tab="countries", item_id=f"{r['c']}|{r['i']}", label=label,
-                     stale=stale, x=dict(extra, metric=metric), lookback=f"prior {years}y")
-
-    row = rank(points, "print")
+    context = dict(as_of=doc["as_of"], years=years, stale=stale, expires=expires)
+    row = rank(r, points, "print", **context)
     if not row:
         return
     # The table counts today's observation as a half-tie. Reconcile its rank
@@ -200,7 +203,7 @@ def candidates(r, source, hist, doc):
     if (not deltas or deltas[-1][0] != obs or deltas[-1][2].isoformat() != source.get("comparison_date")
             or not math.isclose(deltas[-1][1], source["three_month_change"], abs_tol=1e-10)):
         return
-    change = rank([(end, delta) for end, delta, _ in deltas], "change_3m")
+    change = rank(r, [(end, delta) for end, delta, _ in deltas], "change_3m", **context)
     if change:
         change["x"]["comparison_date"] = source["comparison_date"]
         change["label"] += " · 3m change"

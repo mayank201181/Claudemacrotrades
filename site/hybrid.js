@@ -444,6 +444,8 @@
         {label:'Pctl',num:true,title:'Latest rolling 1Y joint HR (excess joint for correl and ρ signals) as a percentile of its own monthly history',cell:r=>{const v=['correl_rise','correl_fall','rho_flip'].includes(r.signal)?r.px:r.pj;return Number.isFinite(v)?fmt(v,0):'—';}},
         {label:'Hits / windows',num:true,cell:r=>fmt(r.hits,0)+' / '+fmt(r.win,0)},
         {label:'Through',cell:through}];
+      const after=state.atSpan==='1Y'&&list.some(r=>r.fwd)&&window.MacroDeskAttention?.forward?.();
+      if(after)cols.splice(6,0,{label:'After similar',cell:()=>''});
       const total=(doc.totals?.unrelated||0)+(state.related==='show'?doc.totals?.related||0:0);
       const kept=(doc.rows?.length||0)+(state.related==='show'?doc.related_rows?.length||0:0);
       const tenor=state.atTenor!=='all'?evTenorLabel(+state.atTenor):['3M','6M'].includes(state.atSpan)?'1M':'1M / 3M / 6M';
@@ -452,6 +454,23 @@
         '<p class="hy-meta">'+fmt(total,0)+' qualifying pair-tenor combinations before filters, '+fmt(kept,0)+' kept by score. Signal counts include secondary flags before balancing. Balanced lists cap each asset at two rows. Score = 35% size of change, 30% significance, 20% rarity versus its own history, 15% sample depth.</p>'+
         sharedControl(before.filter(selected))+evTableView(list,cols,null,0);
       attachRows(body,list,current,version,cols.length+1);
+      // The native shortlist has its own table and row detail. Reuse only
+      // the disclosure so the pair chart and its keyboard action stay intact.
+      if(after){
+        body.querySelector('.hy-evtable').before(after.controls);
+        body.querySelectorAll('tr[data-evrow]').forEach((tr,i)=>{
+          const r=list[i], detail=document.createElement('tr'), panel=document.createElement('div');
+          detail.className='af-detail';
+          detail.hidden=true;
+          panel.className='af-panel';
+          panel.hidden=true;
+          const td=detail.insertCell();
+          td.colSpan=cols.length+1;
+          td.append(panel);
+          tr.after(detail);
+          after.tableCell(tr.cells[7],{label:r.a+' / '+r.b,score:r.score,x:r,fwd:r.fwd},panel,r.stale,doc.as_of);
+        });
+      }
     }
     async function shiftView(body,current,version) {
       const d=await aggregate('evolving/corr_shift.json',version);

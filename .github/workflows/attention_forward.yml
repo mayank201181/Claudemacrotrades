@@ -1,0 +1,103 @@
+name: Monthly attention forward returns
+on:
+  workflow_dispatch:
+  schedule:
+    # cron combines day-of-month and day-of-week with OR. Check the week below.
+    - cron: '17 4 * * 0'
+permissions:
+  contents: read
+
+jobs:
+  calendar:
+    if: github.ref == 'refs/heads/main' && github.repository == 'mayank201181/Claudemacrotrades'
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.week.outputs.run }}
+    steps:
+      - id: week
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]] || ((10#$(date -u +%d) <= 7)); then
+            echo 'run=true' >> "$GITHUB_OUTPUT"
+          fi
+
+  rebuild:
+    needs: calendar
+    if: needs.calendar.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      NUMBA_NUM_THREADS: '1'
+      PYTHONUNBUFFERED: '1'
+      GIT_TERMINAL_PROMPT: '0'
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r research/c13/requirements.txt
+      - run: python -m research.c13.build --work "$RUNNER_TEMP/c13"
+      - name: Reconcile statistics with the measured paths
+        run: python -m research.c13.verify "$RUNNER_TEMP/c13/results"
+      - name: Pass only the compact aggregate to the publisher
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: forward-table
+          path: ${{ runner.temp }}/c13/results/forward_table.json
+          retention-days: 1
+          if-no-files-found: error
+
+  publish:
+    needs: rebuild
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    # Share the daily job's lock just for the short publication step.
+    concurrency:
+      group: attention-data
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: forward-table
+          path: ${{ runner.temp }}/candidate
+      - name: Validate publication and preserve the latest desk edition
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 --no-tags origin refs/heads/attention-data
+          git worktree add --detach "$RUNNER_TEMP/edition" FETCH_HEAD
+          python -c 'from attention.forward import check_refresh; import sys; check_refresh(*sys.argv[1:])' \
+            "$RUNNER_TEMP/candidate/forward_table.json" "$RUNNER_TEMP/edition/forward_table.json"
+          cd "$RUNNER_TEMP/edition"
+          cp "$RUNNER_TEMP/candidate/forward_table.json" forward_table.json
+          git add -- forward_table.json
+          if ! git diff --cached --quiet; then
+            git -c user.name='attention-data bot' -c user.email='actions@users.noreply.github.com' \
+              commit -qm "Forward returns $(date -u +%FT%TZ)"
+          fi
+      - name: Advance attention-data only by fast-forward
+        env:
+          PUBLISH_TOKEN: ${{ github.token }}
+          GIT_TERMINAL_PROMPT: '0'
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/edition"
+          export GIT_ASKPASS="$RUNNER_TEMP/attention-askpass"
+          cat > "$GIT_ASKPASS" <<'SH'
+          #!/bin/sh
+          case "$1" in
+            *Username*) printf '%s\n' x-access-token ;;
+            *Password*) printf '%s\n' "$PUBLISH_TOKEN" ;;
+            *) exit 1 ;;
+          esac
+          SH
+          chmod 700 "$GIT_ASKPASS"
+          git -c http.followRedirects=false push -q origin HEAD:refs/heads/attention-data

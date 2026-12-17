@@ -2,6 +2,7 @@
 from collections import Counter
 import math
 
+from .forward import attach
 from .score import session_age
 
 
@@ -39,6 +40,31 @@ def correl_driven(r):
     return abs(dex) >= 0.5 * abs(dj)
 
 
+def signal_fields(r):
+    """Direction in joint-hit space. Opposite signed legs invert a rho move."""
+    head = r["signal"]
+    if head == "rho_flip":
+        rho_sign = (r.get("drho") or 0)
+        polarity = 1 if r["adir"] == r["bdir"] else -1
+        return "FLIP", polarity * ((rho_sign > 0) - (rho_sign < 0))
+    if head == "extreme":
+        return ("EXTREME HIGH", 1) if (r["pj"] or 0) >= 98 else ("EXTREME LOW", -1)
+    return {"joint_surge": ("SURGE", 1), "joint_drop": ("DROP", -1),
+            "correl_rise": ("FLIP", 1), "correl_fall": ("FLIP", -1)}[head]
+
+
+def normalized(r):
+    """One identity for the historical replay, native shortlist and desk."""
+    pair = "__".join(sorted((r["a"], r["b"])))
+    signal, direction = signal_fields(r)
+    excess = r["signal"] in ("correl_rise", "correl_fall", "rho_flip")
+    return dict(tab="hybrid", id=pair, signal=signal, score=r["score"], obs_date=r["end"],
+                x=dict(instrument=pair, pctl_metric="excess" if excess else "joint",
+                       original_signal=r["signal"], direction=direction, tenor=r["tenor"],
+                       a=r["a"], b=r["b"], adir=1 if r["adir"] == "up" else -1,
+                       bdir=1 if r["bdir"] == "up" else -1))
+
+
 def top_rows(doc, correl_only=False):
     """Same default as hybrid.daily. Preserve the contract, not just one leg.
 
@@ -54,16 +80,11 @@ def top_rows(doc, correl_only=False):
         age = session_age(r["end"], doc["as_of"])
         excess = r["signal"] in ("correl_rise", "correl_fall", "rho_flip")
         pc = r["px"] if excess else r["pj"]
-        signal = {"joint_surge": "SURGE", "joint_drop": "DROP", "rho_flip": "FLIP",
-                  "correl_rise": "FLIP", "correl_fall": "FLIP",
-                  "extreme": "EXTREME HIGH" if (pc or 0) >= 98 else "EXTREME LOW"}[r["signal"]]
-        pair = "__".join(sorted((r["a"], r["b"])))
+        row = normalized(r)
         tenor = {21: "1M", 63: "3M", 126: "6M"}[r["tenor"]]
         label = f"{r['a']} {r['adir']} / {r['b']} {r['bdir']} · {tenor} ({r['cohort']})"
-        out.append(dict(tab="hybrid", id=pair, label=label, signal=signal, score=r["score"],
-                        pctl=pc, z=None, chg_1w_sd=None, chg_1m_sd=None, obs_date=r["end"],
-                        age=age, stale=age > 0, reason=r["why"], link="?view=hybrid",
-                        x=dict(instrument=pair, pctl_metric="excess" if excess else "joint",
-                               n=r["win"], n_eff=r["neff"], z_joint=r["zj"],
-                               z_excess=r["zx"], original_signal=r["signal"])))
-    return out
+        row.update(label=label, pctl=pc, z=None, chg_1w_sd=None, chg_1m_sd=None,
+                   age=age, stale=age > 0, reason=r["why"], link="?view=hybrid")
+        row["x"].update(n=r["win"], n_eff=r["neff"], z_joint=r["zj"], z_excess=r["zx"])
+        out.append(row)
+    return attach(out, doc["as_of"])

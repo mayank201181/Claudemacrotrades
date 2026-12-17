@@ -75,13 +75,18 @@
       b.onclick = () => { ui.tab = k; draw(el, d); };
       chips.append(b);
     }
-    box.append(chips);
+    // A cached pre-C13 strip must not take down the desk during rollout.
+    const after = window.MacroDeskAttention?.forward?.();
+    const filters = node('div','att-filters');
+    filters.append(chips);
+    if (after) filters.append(after.controls);
+    box.append(filters);
 
     const rows = d.rows.map((r, i) => ({r, rank: i + 1})).filter(({r}) => !ui.tab || r.tab === ui.tab);
     const wrap = node('div', 'tablewrap');
     const table = node('table', 'att-table');
     const hr = node('tr');
-    for (const h of ['#', 'Tab', 'Signal', 'Item', 'Score', 'Pctl', '1w σ', '1m σ', 'Why it stands out', 'Observed', 'Also flagged by'])
+    for (const h of ['#', 'Tab', 'Signal', 'Item', 'Score', 'Pctl', '1w σ', '1m σ', 'After similar', 'Why it stands out', 'Observed', 'Also flagged by'])
       hr.append(node('th', /Score|Pctl|σ|#/.test(h) ? 'num' : '', h));
     const thead = node('thead'); thead.append(hr); table.append(thead);
     const tbody = node('tbody');
@@ -97,10 +102,18 @@
       const sig = node('td'); sig.append(pill);
       if (r.floor === true) { const f = node('span', 'pill', 'tab seat'); f.title = 'Held for this tab: ranks below 20th on score alone'; f.style.marginLeft = '.25rem'; f.style.color = 'var(--muted)'; sig.append(f); }
       const time = r.x?.bar_end_utc ? ' ' + r.x.bar_end_utc.slice(11, 16) + ' UTC' : '';
+      const detail = node('tr','af-detail'), panel = node('td','af-panel');
+      panel.colSpan = hr.children.length;
+      panel.hidden = true;
+      detail.append(panel);
+      detail.hidden = true;
+      const similar = node('td');
+      if (after) after.tableCell(similar, r, panel, stale, d.as_of);
+      else similar.textContent = '—';
       tr.append(node('td', 'num', rank), node('td', '', (NAMES[r.tab] || r.tab) + frame), sig,
         node('td', '', r.label), node('td', 'num', fin(r.score) ? r.score.toFixed(1) : '—'),
         node('td', 'num', fin(r.pctl) ? r.pctl.toFixed(0) : '—'), node('td', 'num', sd(r.chg_1w_sd)),
-        node('td', 'num', sd(r.chg_1m_sd)), node('td', 'small', r.reason),
+        node('td', 'num', sd(r.chg_1m_sd)), similar, node('td', 'small', r.reason),
         node('td', 'small', r.obs_date + time + (stale ? ' (expired, check the tab)' : '')),
         node('td', 'small', (r.also_flagged_by || []).map(k => NAMES[k] || k).join(', ')));
       tr.children[3].style.fontWeight = '600';
@@ -108,8 +121,16 @@
         tr.style.cursor = 'pointer';
         tr.title = 'Open ' + (NAMES[r.tab] || r.tab);
         tr.onclick = () => open(r);
+        tr.tabIndex = 0;
+        tr.onkeydown = event => {
+          if (event.target === tr && (event.key === 'Enter' || event.key === ' ')) {
+            event.preventDefault();
+            open(r);
+          }
+        };
       }
-      tbody.append(tr);
+      Array.from(tr.children).forEach((td,j) => { td.dataset.column = hr.children[j].textContent; });
+      tbody.append(tr, detail);
     });
     table.append(tbody); wrap.append(table); box.append(wrap);
     if (!rows.length) box.append(node('p', 'muted', 'No rows in this edition.'));

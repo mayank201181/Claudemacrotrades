@@ -1,0 +1,1090 @@
+source,rank,id,obs_date,score,cell,tab,metric,signal,direction,role,unit,band,n2,n5,n10
+cftc,1,AUD,2026-12-14,81.0,10956,cftc,am,SURGE,1,own,%,75-90,28,28,28
+cftc,2,NATGAS,2026-12-14,74.9,11037,cftc,mm,EXTREME LOW,-1,own,%,60-75,63,63,63
+cftc,3,VIX,2026-12-14,74.5,10972,cftc,dealer,DROP,-1,own,%,60-75,30,29,29
+cftc,4,JPY,2026-12-14,73.4,10967,cftc,am,DROP,-1,own,%,60-75,73,73,73
+cftc,5,PLAT,2026-12-14,72.6,10976,cftc,cm,EXTREME HIGH,1,own,%,60-75,131,130,130
+cftc,6,SPX,2026-12-14,69.4,10946,cftc,lev,EXTREME HIGH,1,own,%,60-75,120,118,118
+cftc,7,BOND,2026-12-14,69.3,10946,cftc,lev,EXTREME HIGH,1,own,%,60-75,120,118,118
+cftc,8,GBP,2026-12-14,68.5,11000,cftc,lev,FLIP,-1,own,%,60-75,64,64,64
+cftc,9,EUR,2026-12-14,68.3,10957,cftc,lev,EXTREME LOW,-1,own,%,60-75,157,157,157
+cftc,10,ULTRA,2026-12-14,64.9,10985,cftc,nc,EXTREME LOW,-1,own,%,60-75,126,126,126
+cftc,11,ULTRA10,2026-12-14,63.8,10980,cftc,dealer,EXTREME LOW,-1,own,%,60-75,131,131,131
+cftc,12,GOLD,2026-12-14,62.0,11057,cftc,pm,FLIP,-1,own,%,60-75,13,13,13
+cftc,13,WTI,2026-12-14,60.9,10976,cftc,cm,EXTREME HIGH,1,own,%,60-75,131,130,130
+cftc,14,ZAR,2026-12-14,60.7,10946,cftc,lev,EXTREME HIGH,1,own,%,60-75,120,118,118
+cftc,15,SILVER,2026-12-14,60.2,11014,cftc,pm,EXTREME HIGH,1,own,%,60-75,102,102,101
+cftc,16,UST10,2026-12-14,60.0,10977,cftc,cm,DROP,-1,own,%,60-75,26,26,26
+cftc,17,DXY,2026-12-14,59.8,10949,cftc,cm,FLIP,-1,own,%,<60,204,204,204
+cftc,18,MXN,2026-12-14,59.2,10962,cftc,dealer,EXTREME HIGH,1,own,%,<60,34,34,34
+cftc,19,PALL,2026-12-14,58.2,11059,cftc,mm,EXTREME LOW,-1,own,%,<60,25,24,24
+cftc,20,COPPER,2026-12-14,53.4,11068,cftc,pm,EXTREME HIGH,1,own,%,<60,56,56,56
+cftc,21,FF,2026-12-14,53.1,10965,cftc,am,SURGE,1,own,%,<60,78,78,78
+cftc,22,UST5,2026-12-14,52.3,10941,cftc,dealer,FLIP,-1,own,%,<60,220,220,220
+cftc,23,BRL,2026-12-14,51.4,10970,cftc,lev,DROP,-1,own,%,<60,62,62,62
+cftc,24,CHF,2026-12-14,50.9,10964,cftc,am,DROP,-1,own,%,<60,78,78,78
+cftc,25,NZD,2026-12-14,50.4,10929,cftc,lev,FLIP,-1,own,%,<60,256,255,255
+cftc,26,CAD,2026-12-14,48.0,10964,cftc,am,DROP,-1,own,%,<60,78,78,78
+cftc,27,MSEAFE,2026-12-14,47.7,10960,cftc,cm,FLIP,1,own,%,<60,223,223,223
+cftc,28,NKY_JPY,2026-12-14,46.7,10921,cftc,nc,FLIP,1,own,%,<60,253,253,253
+cftc,29,RTY,2026-12-14,43.5,10931,cftc,am,FLIP,-1,own,%,<60,249,249,248
+cftc,30,NDX,2026-12-14,43.1,10924,cftc,dealer,FLIP,1,own,%,<60,222,221,220
+trend,1,AUDUSD,2026-12-16,74.0,12708,trend,primary,EXTREME LOW,-1,own,%,60-75,352,352,350
+trend,2,USDZAR,2026-12-16,73.2,12710,trend,primary,EXTREME HIGH,1,own,%,60-75,359,358,357
+trend,3,USDKRW,2026-12-16,70.6,12711,trend,momentum,EXTREME HIGH,1,own,%,60-75,392,391,391
+trend,4,USDCNH,2026-12-16,65.2,12711,trend,momentum,EXTREME HIGH,1,own,%,60-75,392,391,391
+trend,5,USDMXN,2026-12-16,64.4,12710,trend,primary,EXTREME HIGH,1,own,%,60-75,359,358,357
+trend,6,EURUSD,2026-12-16,64.0,12708,trend,primary,EXTREME LOW,-1,own,%,60-75,352,352,350
+trend,7,USDSGD,2026-12-16,64.0,12711,trend,momentum,EXTREME HIGH,1,own,%,60-75,392,391,391
+trend,8,USDCHF,2026-12-16,63.7,12717,trend,short,EXTREME HIGH,1,own,%,60-75,345,345,345
+trend,9,GBPUSD,2026-12-16,62.0,12707,trend,short,EXTREME LOW,-1,own,%,60-75,292,292,292
+trend,10,US2Y10Y,2026-12-16,60.7,12764,trend,momentum,FLIP,1,own,bp,60-75,90,90,90
+trend,11,AS51,2026-12-17,60.4,12715,trend,short,DROP,-1,own,%,60-75,258,258,257
+trend,12,AUDJPY,2026-12-16,57.2,12712,trend,primary,EXTREME LOW,-1,own,%,<60,141,141,140
+trend,13,GOLD_SILVER,2026-12-16,57.0,12720,trend,primary,EXTREME HIGH,1,own,%,<60,212,212,211
+trend,14,WTI,2026-12-16,55.1,12702,trend,short,EXTREME LOW,-1,own,%,<60,76,76,76
+trend,15,US_DE_10Y,2026-12-16,54.1,12762,trend,momentum,FLIP,1,own,bp,<60,1604,1603,1601
+trend,16,EURJPY,2026-12-16,51.7,12698,trend,momentum,FLIP,-1,own,%,<60,4742,4739,4737
+trend,17,USDTWD,2026-12-16,51.5,12720,trend,primary,EXTREME HIGH,1,own,%,<60,212,212,211
+trend,18,NKY,2026-12-17,45.0,12700,trend,momentum,FLIP,1,own,%,<60,4384,4381,4380
+trend,19,TWSE,2026-12-17,41.9,12700,trend,momentum,FLIP,1,own,%,<60,4384,4381,4380
+trend,20,US_JP_2Y,2026-12-16,41.4,12762,trend,momentum,FLIP,1,own,bp,<60,1604,1603,1601
+trend,21,UST30Y,2026-12-16,40.4,12762,trend,momentum,FLIP,1,own,bp,<60,1604,1603,1601
+trend,22,US5Y30Y,2026-12-16,35.3,12763,trend,momentum,FLIP,-1,own,bp,<60,1491,1489,1486
+trend,23,UST10Y,2026-12-16,34.5,12762,trend,momentum,FLIP,1,own,bp,<60,1604,1603,1601
+trend,24,HSI_SPX,2026-12-16,32.2,12698,trend,momentum,FLIP,-1,own,%,<60,4742,4739,4737
+trend,25,NDX,2026-12-16,32.2,12700,trend,momentum,FLIP,1,own,%,<60,4384,4381,4380
+trend,26,US_JP_10Y,2026-12-16,31.5,12762,trend,momentum,FLIP,1,own,bp,<60,1604,1603,1601
+trend,27,UST2Y,2026-12-16,30.1,12762,trend,momentum,FLIP,1,own,bp,<60,1604,1603,1601
+trend,28,KOSPI,2026-12-17,24.9,12700,trend,momentum,FLIP,1,own,%,<60,4384,4381,4380
+trend,29,JGB10Y,2026-12-16,58.2,12785,trend,primary,EXTREME LOW,-1,own,bp,<60,56,56,56
+technicals,1,AUDJPY,2026-12-16,100.0,12381,technicals,D.ichimoku,CONFLUENCE,-1,own,%,99-100,1,1,1
+technicals,2,USDSEK,2026-12-16,100.0,12530,technicals,D.ichimoku,CONFLUENCE,1,own,%,99-100,4,4,4
+technicals,3,AUDUSD,2026-12-16,99.9,12036,technicals,D.adx,CONFLUENCE,0,own,%,99-100,7,7,7
+technicals,4,CHFJPY,2026-12-16,99.3,11482,technicals,D.highlow52,RARE EVENT,-1,own,%,99-100,5,5,5
+technicals,5,EURUSD,2026-12-16,96.3,12353,technicals,D.adx,CONFLUENCE,0,own,%,95-99,2,2,2
+technicals,6,AUDSGD,2026-12-16,96.1,11523,technicals,D.adx,EXTREME HIGH,0,own,%,95-99,18,18,18
+technicals,7,SILVER_FUT,2026-12-16,96.0,11480,technicals,D.highlow52,EXTREME LOW,-1,own,%,95-99,46,46,46
+technicals,8,CADNOK,2026-12-11,95.7,12149,technicals,W.supertrend,EXTREME HIGH,1,own,%,95-99,2,2,2
+technicals,9,USDCNH,2026-12-11,95.7,11978,technicals,W.sma50200,EXTREME LOW,-1,own,%,95-99,20,20,20
+technicals,10,DXY,2026-12-16,95.4,12353,technicals,D.adx,CONFLUENCE,0,own,%,95-99,2,2,2
+technicals,11,XAGUSD,2026-12-16,94.5,11483,technicals,D.highlow52,EXTREME LOW,-1,own,%,90-95,55,55,54
+technicals,12,EURINR,2026-12-16,93.7,12387,technicals,D.sma50200,EXTREME LOW,-1,own,%,90-95,9,9,9
+technicals,13,GBPSEK,2026-12-11,93.3,11400,technicals,W.outside,RARE EVENT,1,own,%,90-95,29,29,29
+technicals,14,USDNOK,2026-12-16,93.3,12159,technicals,D.ichimoku,CONFLUENCE,1,own,%,90-95,8,8,8
+technicals,15,USDINR,2026-12-11,92.4,23339,technicals,W.sma535,EXTREME LOW,-1,own,%,90-95,0,0,0
+technicals,16,AUDCAD,2026-12-16,92.0,12032,technicals,D.ichimoku,CONFLUENCE,-1,own,%,90-95,2,2,2
+technicals,17,NZDSEK,2026-12-11,92.0,11400,technicals,W.outside,RARE EVENT,1,own,%,90-95,29,29,29
+technicals,18,NATGAS,2026-12-11,91.5,11963,technicals,W.supertrend,RARE EVENT,1,own,%,90-95,16,16,16
+technicals,19,OVX,2026-12-16,91.2,11483,technicals,D.highlow52,EXTREME LOW,-1,own,%,90-95,55,55,54
+technicals,20,USDCNY,2026-12-16,90.5,21787,technicals,D.donchian55,RARE EVENT,1,own,%,90-95,0,0,0
+technicals,21,NZDJPY,2026-12-11,89.6,11578,technicals,W.momentum12,RARE EVENT,-1,own,%,75-90,17,17,17
+technicals,22,AUDCNH,2026-12-16,89.5,11395,technicals,D.ichimoku,EXTREME LOW,-1,own,%,75-90,12,12,12
+technicals,23,EURSGD,2026-12-16,88.6,11522,technicals,D.adx,CONFLUENCE,0,own,%,75-90,5,5,5
+technicals,24,SEKJPY,2026-12-16,88.5,11410,technicals,D.highlow52,RARE EVENT,-1,own,%,75-90,7,7,7
+technicals,25,EURJPY,2026-12-16,88.3,11410,technicals,D.highlow52,RARE EVENT,-1,own,%,75-90,7,7,7
+technicals,26,USDSGD,2026-12-16,88.2,12132,technicals,D.rsi,CONFLUENCE,1,own,%,75-90,6,6,6
+technicals,27,USDCHF,2026-12-16,87.6,12047,technicals,D.ichimoku,CONFLUENCE,1,own,%,75-90,24,24,24
+technicals,28,CPER,2026-12-11,87.5,11415,technicals,W.td,NEW,-1,own,%,75-90,3,3,3
+technicals,29,HUF5YIRS,2026-12-11,87.5,11627,technicals,W.sma535,RARE EVENT,1,own,bp,75-90,36,36,36
+technicals,30,USO,2026-12-11,86.7,11453,technicals,W.supertrend,RARE EVENT,-1,own,%,75-90,37,37,37
+technicals,31,STI,2026-12-11,86.2,12482,technicals,W.macd,EXTREME LOW,-1,own,%,75-90,6,6,6
+technicals,32,AUDNZD,2026-12-11,84.9,12007,technicals,W.sma50200,EXTREME HIGH,1,own,%,75-90,86,86,86
+technicals,33,MXN5YFTIIE,2026-12-15,83.7,11646,technicals,D.sma50200,RARE EVENT,-1,own,bp,75-90,42,42,42
+technicals,34,CADCHF,2026-12-11,83.5,12055,technicals,W.supertrend,EXTREME HIGH,1,own,%,75-90,13,13,13
+technicals,35,GBPSGD,2026-12-16,83.0,11395,technicals,D.ichimoku,EXTREME LOW,-1,own,%,75-90,12,12,12
+technicals,36,USDMXN,2026-12-11,82.8,12444,technicals,W.macd,CONFLUENCE,1,own,%,75-90,1,1,1
+technicals,37,FTXIN9,2026-12-17,82.0,11479,technicals,D.sma50200,EXTREME LOW,-1,own,%,75-90,85,85,85
+technicals,38,USDZAR,2026-12-16,80.8,11408,technicals,D.adx,EXTREME HIGH,0,own,%,75-90,154,154,154
+technicals,39,GBPCHF,2026-12-11,80.2,12467,technicals,W.cci,CONFLUENCE,1,own,%,75-90,1,1,1
+technicals,40,COPPER,2026-12-11,79.6,23115,technicals,W.macd,CONFLUENCE,-1,own,%,75-90,0,0,0
+technicals,41,USDKRW,2026-12-11,78.4,11487,technicals,W.ema2050,EXTREME LOW,-1,own,%,75-90,18,18,18
+technicals,42,EURKRW,2026-12-11,77.9,12557,technicals,W.sma535,EXTREME LOW,-1,own,%,75-90,1,1,1
+technicals,43,GBPUSD,2026-12-16,77.3,11408,technicals,D.adx,EXTREME HIGH,0,own,%,75-90,154,154,154
+technicals,44,NOKJPY,2026-12-16,76.8,11395,technicals,D.ichimoku,EXTREME LOW,-1,own,%,75-90,12,12,12
+technicals,45,TWD5YTAIBOR3M,2026-12-11,75.6,22834,technicals,W.bollinger,NEW,-1,own,bp,75-90,0,0,0
+technicals,46,USDBRL,2026-12-11,74.8,11426,technicals,W.sma535,EXTREME HIGH,1,own,%,60-75,18,18,18
+technicals,47,USD5YSOFR,2026-12-15,74.6,11662,technicals,D.ema2050,RARE EVENT,-1,own,bp,60-75,125,123,123
+technicals,48,EURGBP,2026-12-11,74.3,11416,technicals,W.adx,EXTREME HIGH,0,own,%,60-75,103,103,103
+technicals,49,TAIEX,2026-12-11,74.0,12335,technicals,W.supertrend,EXTREME LOW,-1,own,%,60-75,8,8,8
+technicals,50,USDHUF,2026-12-11,73.2,11426,technicals,W.sma535,EXTREME HIGH,1,own,%,60-75,18,18,18
+technicals-h4,1,STI,2026-12-17,100.0,11862,technicals,H4.highlow52,EXTREME LOW,-1,own,%,99-100,30,29,29
+technicals-h4,2,EURINR,2026-12-17,99.9,11862,technicals,H4.highlow52,EXTREME LOW,-1,own,%,99-100,30,29,29
+technicals-h4,3,AUDCHF,2026-12-17,99.7,11895,technicals,H4.outside,RARE EVENT,-1,own,%,99-100,116,116,116
+technicals-h4,4,AUDCNH,2026-12-17,92.6,11718,technicals,H4.outside,RARE EVENT,1,own,%,90-95,59,58,58
+technicals-h4,5,BOVESPA,2026-12-16,92.2,11877,technicals,H4.highlow52,EXTREME LOW,-1,own,%,90-95,74,74,73
+technicals-h4,6,SEKJPY,2026-12-17,89.1,11741,technicals,H4.highlow52,EXTREME LOW,-1,own,%,75-90,443,442,438
+technicals-h4,7,SILVER_FUT,2026-12-17,86.1,11741,technicals,H4.highlow52,EXTREME LOW,-1,own,%,75-90,443,442,438
+technicals-h4,8,HSI,2026-12-17,86.0,11741,technicals,H4.highlow52,EXTREME LOW,-1,own,%,75-90,443,442,438
+technicals-h4,9,CPER,2026-12-16,82.9,11843,technicals,H4.stretch200,EXTREME LOW,-1,own,%,75-90,15,13,13
+technicals-h4,10,EURJPY,2026-12-17,81.6,11741,technicals,H4.highlow52,EXTREME LOW,-1,own,%,75-90,443,442,438
+technicals-h4,11,GBPSGD,2026-12-17,81.6,11741,technicals,H4.highlow52,EXTREME LOW,-1,own,%,75-90,443,442,438
+technicals-h4,12,SPX,2026-12-16,81.4,11741,technicals,H4.highlow52,EXTREME LOW,-1,own,%,75-90,443,442,438
+technicals-h4,13,EURUSD,2026-12-17,79.6,11741,technicals,H4.highlow52,EXTREME LOW,-1,own,%,75-90,443,442,438
+technicals-h4,14,NZDUSD,2026-12-17,79.4,11845,technicals,H4.highlow52,RARE EVENT,-1,own,%,75-90,17,17,16
+technicals-h4,15,HSCEI,2026-12-17,79.0,11741,technicals,H4.highlow52,EXTREME LOW,-1,own,%,75-90,443,442,438
+technicals-h4,16,AUDCAD,2026-12-17,78.9,11741,technicals,H4.highlow52,EXTREME LOW,-1,own,%,75-90,443,442,438
+technicals-h4,17,USDINR,2026-12-17,78.8,11741,technicals,H4.highlow52,EXTREME LOW,-1,own,%,75-90,443,442,438
+technicals-h4,18,USDCNY,2026-12-17,78.7,11805,technicals,H4.adx,EXTREME HIGH,0,own,%,75-90,213,212,212
+technicals-h4,19,CHFJPY,2026-12-17,77.4,11741,technicals,H4.highlow52,EXTREME LOW,-1,own,%,75-90,443,442,438
+technicals-h4,20,FTSE,2026-12-17,77.1,11757,technicals,H4.sma535,EXTREME LOW,-1,own,%,75-90,30,30,30
+technicals-h4,21,KOSPI,2026-12-17,77.0,11741,technicals,H4.highlow52,EXTREME LOW,-1,own,%,75-90,443,442,438
+technicals-h4,22,USDSEK,2026-12-17,76.7,11749,technicals,H4.contraction,EXTREME HIGH,0,own,%,75-90,536,535,533
+technicals-h4,23,GBPUSD,2026-12-17,75.4,11741,technicals,H4.highlow52,EXTREME LOW,-1,own,%,75-90,443,442,438
+technicals-h4,24,GOLD_FUT,2026-12-17,75.4,11741,technicals,H4.highlow52,EXTREME LOW,-1,own,%,75-90,443,442,438
+technicals-h4,25,USDCNH,2026-12-17,75.4,11805,technicals,H4.adx,EXTREME HIGH,0,own,%,75-90,213,212,212
+technicals-h4,26,GBPCHF,2026-12-17,75.2,11949,technicals,H4.bollinger,EXTREME LOW,-1,own,%,75-90,2,2,2
+technicals-h4,27,EURCAD,2026-12-17,75.1,11741,technicals,H4.highlow52,EXTREME LOW,-1,own,%,75-90,443,442,438
+technicals-h4,28,AUDUSD,2026-12-17,74.4,11740,technicals,H4.highlow52,EXTREME LOW,-1,own,%,60-75,679,678,674
+technicals-h4,29,AUDSGD,2026-12-17,73.4,11801,technicals,H4.stretch200,EXTREME LOW,-1,own,%,60-75,160,160,160
+technicals-h4,30,USDSGD,2026-12-17,73.0,11856,technicals,H4.ichimoku,CONFLUENCE,1,own,%,60-75,7,7,7
+technicals-h4,31,AUDNOK,2026-12-17,72.8,11850,technicals,H4.bollinger,EXTREME LOW,-1,own,%,60-75,110,110,110
+technicals-h4,32,NDX,2026-12-16,71.7,11740,technicals,H4.highlow52,EXTREME LOW,-1,own,%,60-75,679,678,674
+technicals-h4,33,OVX,2026-12-16,70.5,11603,technicals,H4.ichimoku,EXTREME LOW,-1,own,%,60-75,191,191,191
+technicals-h4,34,CSI300,2026-12-17,70.1,11745,technicals,H4.sma50200,EXTREME LOW,-1,own,%,60-75,316,316,316
+technicals-h4,35,NZDNOK,2026-12-17,69.6,11724,technicals,H4.contraction,EXTREME HIGH,0,own,%,60-75,147,147,147
+technicals-h4,36,CADNOK,2026-12-17,68.8,11724,technicals,H4.contraction,EXTREME HIGH,0,own,%,60-75,147,147,147
+technicals-h4,37,NZDCAD,2026-12-17,68.8,11740,technicals,H4.highlow52,EXTREME LOW,-1,own,%,60-75,679,678,674
+technicals-h4,38,BRENT,2026-12-17,68.2,11720,technicals,H4.macd,EXTREME HIGH,1,own,%,60-75,282,282,282
+technicals-h4,39,CADCHF,2026-12-17,67.6,11773,technicals,H4.sma50200,EXTREME HIGH,1,own,%,60-75,349,349,347
+technicals-h4,40,CADSEK,2026-12-17,67.3,11773,technicals,H4.sma50200,EXTREME HIGH,1,own,%,60-75,349,349,347
+technicals-h4,41,TAIEX,2026-12-17,66.7,11766,technicals,H4.contraction,EXTREME LOW,0,own,%,60-75,216,216,215
+technicals-h4,42,HSTECH,2026-12-17,66.3,11745,technicals,H4.sma50200,EXTREME LOW,-1,own,%,60-75,316,316,316
+technicals-h4,43,USDNOK,2026-12-17,65.8,11782,technicals,H4.highlow52,EXTREME HIGH,1,own,%,60-75,229,228,228
+technicals-h4,44,WTI,2026-12-17,65.4,11720,technicals,H4.macd,EXTREME HIGH,1,own,%,60-75,282,282,282
+technicals-h4,45,ASX200,2026-12-17,64.6,11612,technicals,H4.macd,EXTREME LOW,-1,own,%,60-75,253,253,253
+technicals-h4,46,USDCHF,2026-12-17,64.6,11816,technicals,H4.stretch200,EXTREME HIGH,1,own,%,60-75,165,165,163
+technicals-h4,47,NZDCHF,2026-12-17,63.6,11850,technicals,H4.bollinger,EXTREME LOW,-1,own,%,60-75,110,110,110
+technicals-h4,48,EURHUF,2026-12-17,63.4,11618,technicals,H4.willr,EXTREME LOW,-1,own,%,60-75,178,176,176
+technicals-h4,49,AUDJPY,2026-12-17,63.1,11801,technicals,H4.stretch200,EXTREME LOW,-1,own,%,60-75,160,160,160
+technicals-h4,50,N225,2026-12-17,61.8,11615,technicals,H4.willr,EXTREME HIGH,1,own,%,60-75,187,187,187
+countries,1,France|spread_10y_bund,2026-11-30,99.9,20651,countries,spread_10y_bund.change_3m,EXTREME HIGH,1,fx,%,99-100,0,0,0
+countries,1,France|spread_10y_bund,2026-11-30,99.9,20645,countries,spread_10y_bund.change_3m,EXTREME HIGH,1,equity,%,99-100,0,0,0
+countries,1,France|spread_10y_bund,2026-11-30,99.9,20657,countries,spread_10y_bund.change_3m,EXTREME HIGH,1,yield,bp,99-100,0,0,0
+countries,2,South Korea|trade_balance,2026-11-30,99.5,8802,countries,trade_balance.print,EXTREME HIGH,1,fx,%,99-100,14,14,14
+countries,2,South Korea|trade_balance,2026-11-30,99.5,8801,countries,trade_balance.print,EXTREME HIGH,1,equity,%,99-100,16,15,15
+countries,3,Taiwan|monetary_base_gdp_chg12m,2026-10-31,98.2,9381,countries,monetary_base_gdp_chg12m.print,EXTREME LOW,-1,fx,%,95-99,3,3,2
+countries,3,Taiwan|monetary_base_gdp_chg12m,2026-10-31,98.2,9379,countries,monetary_base_gdp_chg12m.print,EXTREME LOW,-1,equity,%,95-99,3,3,3
+countries,3,Taiwan|monetary_base_gdp_chg12m,2026-10-31,98.2,18261,countries,monetary_base_gdp_chg12m.print,EXTREME LOW,-1,yield,bp,95-99,0,0,0
+countries,4,Japan|interbank_3m,2026-11-30,97.6,4300,countries,interbank_3m.print,EXTREME HIGH,1,fx,%,95-99,25,24,24
+countries,4,Japan|interbank_3m,2026-11-30,97.6,4288,countries,interbank_3m.print,EXTREME HIGH,1,equity,%,95-99,25,24,24
+countries,4,Japan|interbank_3m,2026-11-30,97.6,5737,countries,interbank_3m.print,EXTREME HIGH,1,yield,bp,95-99,15,14,14
+countries,5,Singapore|ppi,2026-10-31,97.0,6316,countries,ppi.print,EXTREME HIGH,1,fx,%,95-99,9,8,8
+countries,5,Singapore|ppi,2026-10-31,97.0,6303,countries,ppi.print,EXTREME HIGH,1,equity,%,95-99,9,8,8
+countries,6,South Korea|broad_money_gdp_chg12m,2026-10-31,96.4,9276,countries,broad_money_gdp_chg12m.print,EXTREME LOW,-1,fx,%,95-99,1,1,1
+countries,6,South Korea|broad_money_gdp_chg12m,2026-10-31,96.4,9273,countries,broad_money_gdp_chg12m.print,EXTREME LOW,-1,equity,%,95-99,1,1,1
+countries,6,South Korea|broad_money_gdp_chg12m,2026-10-31,96.4,13676,countries,broad_money_gdp_chg12m.print,EXTREME LOW,-1,yield,bp,95-99,0,0,0
+countries,7,Taiwan|broad_money_gdp_chg12m,2026-10-31,95.2,9276,countries,broad_money_gdp_chg12m.print,EXTREME LOW,-1,fx,%,95-99,1,1,1
+countries,7,Taiwan|broad_money_gdp_chg12m,2026-10-31,95.2,9273,countries,broad_money_gdp_chg12m.print,EXTREME LOW,-1,equity,%,95-99,1,1,1
+countries,7,Taiwan|broad_money_gdp_chg12m,2026-10-31,95.2,13676,countries,broad_money_gdp_chg12m.print,EXTREME LOW,-1,yield,bp,95-99,0,0,0
+countries,8,South Korea|broad_money_gdp,2026-10-31,93.1,8820,countries,broad_money_gdp.change_3m,EXTREME LOW,-1,fx,%,90-95,2,2,2
+countries,8,South Korea|broad_money_gdp,2026-10-31,93.1,8819,countries,broad_money_gdp.change_3m,EXTREME LOW,-1,equity,%,90-95,2,2,2
+countries,8,South Korea|broad_money_gdp,2026-10-31,93.1,13621,countries,broad_money_gdp.change_3m,EXTREME LOW,-1,yield,bp,90-95,0,0,0
+countries,9,Taiwan|trade_balance,2026-11-30,92.7,8357,countries,trade_balance.change_3m,EXTREME LOW,-1,fx,%,90-95,2,2,2
+countries,9,Taiwan|trade_balance,2026-11-30,92.7,8354,countries,trade_balance.change_3m,EXTREME LOW,-1,equity,%,90-95,2,2,2
+countries,10,Malaysia|retail_petrol_price,2026-12-17,92.0,20295,countries,retail_petrol_price.change_3m,EXTREME LOW,-1,fx,%,90-95,0,0,0
+countries,10,Malaysia|retail_petrol_price,2026-12-17,92.0,20289,countries,retail_petrol_price.change_3m,EXTREME LOW,-1,equity,%,90-95,0,0,0
+countries,11,India|trade_balance,2026-11-30,90.9,4927,countries,trade_balance.print,EXTREME LOW,-1,fx,%,90-95,8,8,8
+countries,11,India|trade_balance,2026-11-30,90.9,4926,countries,trade_balance.print,EXTREME LOW,-1,equity,%,90-95,8,8,8
+countries,12,South Korea|current_account,2026-06-30,89.9,952,countries,current_account.print,EXTREME HIGH,1,fx,%,75-90,11,11,11
+countries,12,South Korea|current_account,2026-06-30,89.9,945,countries,current_account.print,EXTREME HIGH,1,equity,%,75-90,11,11,11
+countries,13,South Korea|current_account_gdp,2026-09-30,89.9,963,countries,current_account_gdp.print,EXTREME HIGH,1,fx,%,75-90,5,5,5
+countries,13,South Korea|current_account_gdp,2026-09-30,89.9,959,countries,current_account_gdp.print,EXTREME HIGH,1,equity,%,75-90,5,5,5
+countries,14,South Korea|excess_money_growth,2026-09-30,89.9,8608,countries,excess_money_growth.print,EXTREME LOW,-1,fx,%,75-90,4,4,4
+countries,14,South Korea|excess_money_growth,2026-09-30,89.9,8606,countries,excess_money_growth.print,EXTREME LOW,-1,equity,%,75-90,4,4,4
+countries,14,South Korea|excess_money_growth,2026-09-30,89.9,15596,countries,excess_money_growth.print,EXTREME LOW,-1,yield,bp,75-90,0,0,0
+countries,15,South Korea|private_credit_gdp,2026-06-30,89.9,4530,countries,private_credit_gdp.change_3m,EXTREME LOW,-1,fx,%,75-90,6,6,6
+countries,15,South Korea|private_credit_gdp,2026-06-30,89.9,4528,countries,private_credit_gdp.change_3m,EXTREME LOW,-1,equity,%,75-90,6,6,6
+countries,15,South Korea|private_credit_gdp,2026-06-30,89.9,19710,countries,private_credit_gdp.change_3m,EXTREME LOW,-1,yield,bp,75-90,0,0,0
+countries,16,Switzerland|capacity_utilisation,2026-09-30,89.9,6752,countries,capacity_utilisation.change_3m,EXTREME HIGH,1,fx,%,75-90,12,12,12
+countries,16,Switzerland|capacity_utilisation,2026-09-30,89.9,6751,countries,capacity_utilisation.change_3m,EXTREME HIGH,1,equity,%,75-90,12,12,12
+countries,17,Thailand|private_credit_yoy,2026-06-30,89.9,7910,countries,private_credit_yoy.change_3m,EXTREME HIGH,1,fx,%,75-90,4,4,4
+countries,17,Thailand|private_credit_yoy,2026-06-30,89.9,7907,countries,private_credit_yoy.change_3m,EXTREME HIGH,1,equity,%,75-90,3,3,3
+countries,17,Thailand|private_credit_yoy,2026-06-30,89.9,7913,countries,private_credit_yoy.change_3m,EXTREME HIGH,1,yield,bp,75-90,2,2,2
+countries,18,Taiwan|private_credit_gdp_chg12m,2026-10-31,89.1,4539,countries,private_credit_gdp_chg12m.print,EXTREME LOW,-1,fx,%,75-90,20,20,19
+countries,18,Taiwan|private_credit_gdp_chg12m,2026-10-31,89.1,4531,countries,private_credit_gdp_chg12m.print,EXTREME LOW,-1,equity,%,75-90,20,20,20
+countries,18,Taiwan|private_credit_gdp_chg12m,2026-10-31,89.1,9832,countries,private_credit_gdp_chg12m.print,EXTREME LOW,-1,yield,bp,75-90,3,3,3
+countries,19,Taiwan|excess_money_growth,2026-09-30,86.6,8608,countries,excess_money_growth.print,EXTREME LOW,-1,fx,%,75-90,4,4,4
+countries,19,Taiwan|excess_money_growth,2026-09-30,86.6,8606,countries,excess_money_growth.print,EXTREME LOW,-1,equity,%,75-90,4,4,4
+countries,19,Taiwan|excess_money_growth,2026-09-30,86.6,15596,countries,excess_money_growth.print,EXTREME LOW,-1,yield,bp,75-90,0,0,0
+countries,20,Taiwan|broad_money_gdp,2026-10-31,83.7,7084,countries,broad_money_gdp.print,EXTREME LOW,-1,fx,%,75-90,7,7,7
+countries,20,Taiwan|broad_money_gdp,2026-10-31,83.7,7082,countries,broad_money_gdp.print,EXTREME LOW,-1,equity,%,75-90,7,7,7
+countries,20,Taiwan|broad_money_gdp,2026-10-31,83.7,13640,countries,broad_money_gdp.print,EXTREME LOW,-1,yield,bp,75-90,0,0,0
+countries,21,South Korea|monetary_base_gdp_chg12m,2026-11-30,83.6,3169,countries,monetary_base_gdp_chg12m.print,EXTREME LOW,-1,fx,%,75-90,38,38,38
+countries,21,South Korea|monetary_base_gdp_chg12m,2026-11-30,83.6,3154,countries,monetary_base_gdp_chg12m.print,EXTREME LOW,-1,equity,%,75-90,39,39,39
+countries,21,South Korea|monetary_base_gdp_chg12m,2026-11-30,83.6,6005,countries,monetary_base_gdp_chg12m.print,EXTREME LOW,-1,yield,bp,75-90,4,4,4
+countries,22,Japan|fx_reserves,2026-11-30,83.3,4190,countries,fx_reserves.print,SURGE,1,fx,%,75-90,8,8,8
+countries,22,Japan|fx_reserves,2026-11-30,83.3,4188,countries,fx_reserves.print,SURGE,1,equity,%,75-90,7,7,7
+countries,23,South Korea|credit_gap,2026-06-30,82.2,4021,countries,credit_gap.change_3m,EXTREME LOW,-1,fx,%,75-90,6,6,6
+countries,23,South Korea|credit_gap,2026-06-30,82.2,4016,countries,credit_gap.change_3m,EXTREME LOW,-1,equity,%,75-90,6,6,6
+countries,23,South Korea|credit_gap,2026-06-30,82.2,14557,countries,credit_gap.change_3m,EXTREME LOW,-1,yield,bp,75-90,0,0,0
+countries,24,Malaysia|trade_balance,2026-10-31,82.0,2024,countries,trade_balance.print,EXTREME HIGH,1,fx,%,75-90,41,41,41
+countries,24,Malaysia|trade_balance,2026-10-31,82.0,2005,countries,trade_balance.print,EXTREME HIGH,1,equity,%,75-90,44,44,44
+countries,25,Malaysia|exports,2026-10-31,81.7,1180,countries,exports.print,EXTREME HIGH,1,fx,%,75-90,31,30,30
+countries,25,Malaysia|exports,2026-10-31,81.7,1163,countries,exports.print,EXTREME HIGH,1,equity,%,75-90,34,32,32
+countries,26,Philippines|neer_monthly,2026-11-30,81.5,1490,countries,neer_monthly.print,EXTREME LOW,-1,fx,%,75-90,33,31,31
+countries,26,Philippines|neer_monthly,2026-11-30,81.5,1481,countries,neer_monthly.print,EXTREME LOW,-1,equity,%,75-90,36,35,35
+countries,27,Taiwan|fx_reserves,2026-11-30,81.4,2743,countries,fx_reserves.print,EXTREME LOW,-1,fx,%,75-90,25,25,25
+countries,27,Taiwan|fx_reserves,2026-11-30,81.4,2729,countries,fx_reserves.print,EXTREME LOW,-1,equity,%,75-90,24,24,24
+countries,28,Japan|policy_rate,2026-12-15,80.9,1715,countries,policy_rate.print,EXTREME HIGH,1,fx,%,75-90,132,132,131
+countries,28,Japan|policy_rate,2026-12-15,80.9,1685,countries,policy_rate.print,EXTREME HIGH,1,equity,%,75-90,108,108,107
+countries,28,Japan|policy_rate,2026-12-15,80.9,1746,countries,policy_rate.print,EXTREME HIGH,1,yield,bp,75-90,47,47,46
+countries,29,Singapore|trade_balance,2026-11-30,80.6,3808,countries,trade_balance.print,DROP,-1,fx,%,75-90,12,12,12
+countries,29,Singapore|trade_balance,2026-11-30,80.6,3803,countries,trade_balance.print,DROP,-1,equity,%,75-90,13,13,13
+countries,30,South Korea|debt_service_ratio,2026-06-30,80.6,8017,countries,debt_service_ratio.change_3m,EXTREME LOW,-1,fx,%,75-90,3,3,3
+countries,30,South Korea|debt_service_ratio,2026-06-30,80.6,8016,countries,debt_service_ratio.change_3m,EXTREME LOW,-1,equity,%,75-90,3,3,3
+countries,30,South Korea|debt_service_ratio,2026-06-30,80.6,9665,countries,debt_service_ratio.change_3m,EXTREME LOW,-1,yield,bp,75-90,1,1,1
+countries,31,South Korea|household_credit_gdp,2026-06-30,80.5,8139,countries,household_credit_gdp.change_3m,EXTREME LOW,-1,fx,%,75-90,8,8,8
+countries,31,South Korea|household_credit_gdp,2026-06-30,80.5,8138,countries,household_credit_gdp.change_3m,EXTREME LOW,-1,equity,%,75-90,8,8,8
+countries,31,South Korea|household_credit_gdp,2026-06-30,80.5,9721,countries,household_credit_gdp.change_3m,EXTREME LOW,-1,yield,bp,75-90,2,2,2
+countries,32,India|base_less_broad,2026-11-30,80.0,3840,countries,base_less_broad.change_3m,EXTREME HIGH,1,fx,%,75-90,9,9,9
+countries,32,India|base_less_broad,2026-11-30,80.0,3835,countries,base_less_broad.change_3m,EXTREME HIGH,1,equity,%,75-90,9,9,9
+countries,32,India|base_less_broad,2026-11-30,80.0,7458,countries,base_less_broad.change_3m,EXTREME HIGH,1,yield,bp,75-90,3,3,3
+countries,33,Indonesia|neer_monthly,2026-11-30,79.9,1490,countries,neer_monthly.print,EXTREME LOW,-1,fx,%,75-90,33,31,31
+countries,33,Indonesia|neer_monthly,2026-11-30,79.9,1481,countries,neer_monthly.print,EXTREME LOW,-1,equity,%,75-90,36,35,35
+countries,34,Australia|portfolio_bop,2026-06-30,79.7,4917,countries,portfolio_bop.change_3m,EXTREME HIGH,1,fx,%,75-90,3,3,3
+countries,34,Australia|portfolio_bop,2026-06-30,79.7,4915,countries,portfolio_bop.change_3m,EXTREME HIGH,1,equity,%,75-90,3,3,3
+countries,35,Indonesia|reer_monthly,2026-11-30,79.7,1918,countries,reer_monthly.print,EXTREME LOW,-1,fx,%,75-90,43,42,42
+countries,35,Indonesia|reer_monthly,2026-11-30,79.7,1907,countries,reer_monthly.print,EXTREME LOW,-1,equity,%,75-90,45,44,44
+countries,36,Euro area|overnight_less_policy,2026-12-16,78.3,6266,countries,overnight_less_policy.print,EXTREME HIGH,1,fx,%,75-90,30,30,29
+countries,36,Euro area|overnight_less_policy,2026-12-16,78.3,6254,countries,overnight_less_policy.print,EXTREME HIGH,1,equity,%,75-90,29,29,28
+countries,36,Euro area|overnight_less_policy,2026-12-16,78.3,6278,countries,overnight_less_policy.print,EXTREME HIGH,1,yield,bp,75-90,28,28,27
+countries,37,Germany|tic_net_us_equities,2026-10-31,76.3,3786,countries,tic_net_us_equities.change_3m,EXTREME HIGH,1,fx,%,75-90,3,3,3
+countries,37,Germany|tic_net_us_equities,2026-10-31,76.3,3782,countries,tic_net_us_equities.change_3m,EXTREME HIGH,1,equity,%,75-90,2,2,2
+countries,38,Brazil|npl_ratio,2026-10-31,76.0,3351,countries,npl_ratio.print,EXTREME HIGH,1,fx,%,75-90,4,4,4
+countries,38,Brazil|npl_ratio,2026-10-31,76.0,3338,countries,npl_ratio.print,EXTREME HIGH,1,equity,%,75-90,2,2,2
+countries,38,Brazil|npl_ratio,2026-10-31,76.0,18968,countries,npl_ratio.print,EXTREME HIGH,1,yield,bp,75-90,0,0,0
+countries,39,India|tic_net_us_treasuries,2026-10-31,75.6,20848,countries,tic_net_us_treasuries.change_3m,EXTREME LOW,-1,fx,%,75-90,0,0,0
+countries,39,India|tic_net_us_treasuries,2026-10-31,75.6,20844,countries,tic_net_us_treasuries.change_3m,EXTREME LOW,-1,equity,%,75-90,0,0,0
+countries,40,Taiwan|port_cargo_yoy,2026-12-11,75.5,19468,countries,port_cargo_yoy.print,DROP,-1,fx,%,75-90,0,0,0
+countries,40,Taiwan|port_cargo_yoy,2026-12-11,75.5,19464,countries,port_cargo_yoy.print,DROP,-1,equity,%,75-90,0,0,0
+countries,41,India|tic_net_us_securities,2026-10-31,75.0,20790,countries,tic_net_us_securities.change_3m,EXTREME LOW,-1,fx,%,75-90,0,0,0
+countries,41,India|tic_net_us_securities,2026-10-31,75.0,20786,countries,tic_net_us_securities.change_3m,EXTREME LOW,-1,equity,%,75-90,0,0,0
+countries,42,Indonesia|fx_fix,2026-12-16,74.1,287,countries,fx_fix.print,EXTREME HIGH,1,fx,%,60-75,419,418,416
+countries,42,Indonesia|fx_fix,2026-12-16,74.1,261,countries,fx_fix.print,EXTREME HIGH,1,equity,%,60-75,320,319,318
+countries,43,New Zealand|neer_monthly,2026-11-30,73.8,1492,countries,neer_monthly.print,EXTREME LOW,-1,fx,%,60-75,149,148,148
+countries,43,New Zealand|neer_monthly,2026-11-30,73.8,1483,countries,neer_monthly.print,EXTREME LOW,-1,equity,%,60-75,143,141,141
+countries,44,Singapore|exports,2026-11-30,73.8,1179,countries,exports.print,EXTREME HIGH,1,fx,%,60-75,18,18,18
+countries,44,Singapore|exports,2026-11-30,73.8,1162,countries,exports.print,EXTREME HIGH,1,equity,%,60-75,21,20,20
+countries,45,China|imports_top5_products_share_monthly,2026-10-31,72.9,4851,countries,imports_top5_products_share_monthly.print,EXTREME HIGH,1,fx,%,60-75,6,6,6
+countries,45,China|imports_top5_products_share_monthly,2026-10-31,72.9,4846,countries,imports_top5_products_share_monthly.print,EXTREME HIGH,1,equity,%,60-75,7,6,6
+countries,46,Indonesia|current_account_gdp,2026-09-30,72.8,4088,countries,current_account_gdp.change_3m,EXTREME HIGH,1,fx,%,60-75,4,4,4
+countries,46,Indonesia|current_account_gdp,2026-09-30,72.8,4085,countries,current_account_gdp.change_3m,EXTREME HIGH,1,equity,%,60-75,4,4,4
+countries,47,Taiwan|private_credit_stock_gdp,2026-10-31,72.2,3489,countries,private_credit_stock_gdp.change_3m,EXTREME LOW,-1,fx,%,60-75,19,19,19
+countries,47,Taiwan|private_credit_stock_gdp,2026-10-31,72.2,3474,countries,private_credit_stock_gdp.change_3m,EXTREME LOW,-1,equity,%,60-75,22,22,22
+countries,47,Taiwan|private_credit_stock_gdp,2026-10-31,72.2,6387,countries,private_credit_stock_gdp.change_3m,EXTREME LOW,-1,yield,bp,60-75,4,4,4
+countries,48,China|private_credit_yoy_monthly,2026-11-30,72.0,1864,countries,private_credit_yoy_monthly.print,EXTREME LOW,-1,fx,%,60-75,78,78,78
+countries,48,China|private_credit_yoy_monthly,2026-11-30,72.0,1849,countries,private_credit_yoy_monthly.print,EXTREME LOW,-1,equity,%,60-75,88,87,87
+countries,48,China|private_credit_yoy_monthly,2026-11-30,72.0,1879,countries,private_credit_yoy_monthly.print,EXTREME LOW,-1,yield,bp,60-75,24,24,24
+countries,49,South Korea|reer_monthly,2026-11-30,72.0,3692,countries,reer_monthly.change_3m,DROP,-1,fx,%,60-75,16,16,16
+countries,49,South Korea|reer_monthly,2026-11-30,72.0,3687,countries,reer_monthly.change_3m,DROP,-1,equity,%,60-75,12,12,12
+countries,50,China|exports_top5_products_share_monthly,2026-10-31,71.8,4805,countries,exports_top5_products_share_monthly.print,EXTREME HIGH,1,fx,%,60-75,5,5,5
+countries,50,China|exports_top5_products_share_monthly,2026-10-31,71.8,4796,countries,exports_top5_products_share_monthly.print,EXTREME HIGH,1,equity,%,60-75,6,5,5
+analogs,1,NZDUSD,2026-12-16,98.4,21,analogs,distance,EXTREME HIGH,0,own,%,95-99,230,230,230
+analogs,2,USDTRY,2026-12-16,94.7,47,analogs,dispersion,EXTREME LOW,0,own,%,90-95,49,49,49
+analogs,3,EURSEK,2026-12-16,94.6,32,analogs,dispersion,EXTREME HIGH,0,own,%,90-95,358,358,357
+analogs,4,USDJPY,2026-12-16,94.2,25,analogs,distance,EXTREME HIGH,0,own,%,90-95,335,335,335
+analogs,5,XOP,2026-12-16,93.6,25,analogs,distance,EXTREME HIGH,0,own,%,90-95,335,335,335
+analogs,6,DJU,2026-12-16,91.0,25,analogs,distance,EXTREME HIGH,0,own,%,90-95,335,335,335
+analogs,7,USDNOK,2026-12-16,90.7,32,analogs,dispersion,EXTREME HIGH,0,own,%,90-95,358,358,357
+analogs,8,EWJ,2026-12-16,90.6,32,analogs,dispersion,EXTREME HIGH,0,own,%,90-95,358,358,357
+analogs,9,OVX,2026-12-16,90.5,39,analogs,dispersion,SURGE,0,own,%,90-95,78,78,78
+analogs,10,XOI,2026-12-16,90.4,25,analogs,distance,EXTREME HIGH,0,own,%,90-95,335,335,335
+analogs,11,XLE,2026-12-16,88.1,7,analogs,distance,SURGE,0,own,%,75-90,450,448,446
+analogs,12,WTI,2026-12-16,87.6,17,analogs,dispersion,EXTREME HIGH,0,own,%,75-90,1428,1428,1426
+analogs,13,CHFJPY,2026-12-16,84.2,22,analogs,distance,EXTREME HIGH,0,own,%,75-90,1123,1122,1122
+analogs,14,USDCAD,2026-12-16,83.0,17,analogs,dispersion,EXTREME HIGH,0,own,%,75-90,1428,1428,1426
+analogs,15,EWY,2026-12-16,80.1,29,analogs,dispersion,SURGE,0,own,%,75-90,759,759,759
+analogs,16,AUDUSD,2026-12-16,79.6,22,analogs,distance,EXTREME HIGH,0,own,%,75-90,1123,1122,1122
+analogs,17,XLI,2026-12-16,79.6,29,analogs,dispersion,SURGE,0,own,%,75-90,759,759,759
+analogs,18,SILVER_FUT,2026-12-16,78.8,24,analogs,distance,DROP,0,own,%,75-90,588,588,587
+analogs,19,GBPJPY,2026-12-16,77.4,22,analogs,distance,EXTREME HIGH,0,own,%,75-90,1123,1122,1122
+analogs,20,KRE,2026-12-16,75.9,22,analogs,distance,EXTREME HIGH,0,own,%,75-90,1123,1122,1122
+analogs,21,STI,2026-12-17,75.3,7,analogs,distance,SURGE,0,own,%,75-90,450,448,446
+analogs,22,SPXEW,2026-12-16,74.1,16,analogs,turnover,EXTREME HIGH,0,own,%,60-75,3323,3321,3320
+analogs,23,OMXH25,2026-12-16,73.4,8,analogs,distance,SURGE,0,own,%,60-75,2559,2558,2558
+analogs,24,CADJPY,2026-12-16,73.1,35,analogs,distance,EXTREME HIGH,0,own,%,60-75,1394,1392,1389
+analogs,25,BKX,2026-12-16,72.3,8,analogs,distance,SURGE,0,own,%,60-75,2559,2558,2558
+analogs,26,OSX,2026-12-16,72.3,16,analogs,turnover,EXTREME HIGH,0,own,%,60-75,3323,3321,3320
+analogs,27,XLP,2026-12-16,72.2,16,analogs,turnover,EXTREME HIGH,0,own,%,60-75,3323,3321,3320
+analogs,28,USDCHF,2026-12-16,71.8,3,analogs,dispersion,SURGE,0,own,%,60-75,3595,3593,3588
+analogs,29,IXB,2026-12-16,71.3,10,analogs,turnover,SURGE,0,own,%,60-75,6156,6154,6151
+analogs,30,RSP,2026-12-16,70.8,16,analogs,turnover,EXTREME HIGH,0,own,%,60-75,3323,3321,3320
+analogs,31,CHINEXTF,2026-12-17,70.2,11,analogs,dispersion,EXTREME HIGH,0,own,%,60-75,2071,2068,2067
+analogs,32,BIST100,2026-12-16,69.8,8,analogs,distance,SURGE,0,own,%,60-75,2559,2558,2558
+analogs,33,NZDCAD,2026-12-16,69.0,8,analogs,distance,SURGE,0,own,%,60-75,2559,2558,2558
+analogs,34,XLF,2026-12-16,68.8,16,analogs,turnover,EXTREME HIGH,0,own,%,60-75,3323,3321,3320
+analogs,35,BANK,2026-12-16,68.5,8,analogs,distance,SURGE,0,own,%,60-75,2559,2558,2558
+analogs,36,EEM,2026-12-16,67.5,3,analogs,dispersion,SURGE,0,own,%,60-75,3595,3593,3588
+analogs,37,TDEX,2026-12-17,67.5,3,analogs,dispersion,SURGE,0,own,%,60-75,3595,3593,3588
+analogs,38,NATGAS,2026-12-16,67.3,3,analogs,dispersion,SURGE,0,own,%,60-75,3595,3593,3588
+analogs,39,DJT,2026-12-16,67.2,8,analogs,distance,SURGE,0,own,%,60-75,2559,2558,2558
+analogs,40,KOSPI,2026-12-17,66.7,18,analogs,distance,DROP,0,own,%,60-75,2041,2040,2039
+analogs,41,NYA,2026-12-16,66.7,16,analogs,turnover,EXTREME HIGH,0,own,%,60-75,3323,3321,3320
+analogs,42,USDSGD,2026-12-16,66.5,18,analogs,distance,DROP,0,own,%,60-75,2041,2040,2039
+analogs,43,AUDCHF,2026-12-16,66.1,3,analogs,dispersion,SURGE,0,own,%,60-75,3595,3593,3588
+analogs,44,USDMXN,2026-12-16,65.7,8,analogs,distance,SURGE,0,own,%,60-75,2559,2558,2558
+analogs,45,EURCAD,2026-12-16,65.4,8,analogs,distance,SURGE,0,own,%,60-75,2559,2558,2558
+analogs,46,XRT,2026-12-16,65.4,19,analogs,distance,EXTREME LOW,0,own,%,60-75,1588,1587,1580
+analogs,47,STOXX600,2026-12-16,65.3,10,analogs,turnover,SURGE,0,own,%,60-75,6156,6154,6151
+analogs,48,KLSE,2026-12-17,65.2,11,analogs,dispersion,EXTREME HIGH,0,own,%,60-75,2071,2068,2067
+analogs,49,IBEX,2026-12-16,65.0,19,analogs,distance,EXTREME LOW,0,own,%,60-75,1588,1587,1580
+analogs,50,KRX,2026-12-16,64.9,35,analogs,distance,EXTREME HIGH,0,own,%,60-75,1394,1392,1389
+hybrid,1,US2Y__XAGUSD,2026-12-16,99.2,11289,hybrid,joint,SURGE,1,joint,% strike,99-100,880,880,880
+hybrid,1,US2Y__XAGUSD,2026-12-16,99.2,11290,hybrid,joint,SURGE,-1,leg_a,%,99-100,150,150,150
+hybrid,1,US2Y__XAGUSD,2026-12-16,99.2,11338,hybrid,joint,SURGE,1,leg_b,bp,99-100,85,85,85
+hybrid,2,HSTECH__US5Y,2026-12-16,98.8,11202,hybrid,joint,SURGE,1,joint,% strike,95-99,1634,1631,1630
+hybrid,2,HSTECH__US5Y,2026-12-16,98.8,11326,hybrid,joint,SURGE,-1,leg_a,%,95-99,342,342,342
+hybrid,2,HSTECH__US5Y,2026-12-16,98.8,11339,hybrid,joint,SURGE,1,leg_b,bp,95-99,104,104,103
+hybrid,3,US5Y__US5Y30Y,2026-12-16,98.8,11202,hybrid,joint,SURGE,1,joint,% strike,95-99,1634,1631,1630
+hybrid,3,US5Y__US5Y30Y,2026-12-16,98.8,11310,hybrid,joint,SURGE,1,leg_a,bp,95-99,180,178,177
+hybrid,3,US5Y__US5Y30Y,2026-12-16,98.8,11306,hybrid,joint,SURGE,-1,leg_b,bp,95-99,148,146,146
+hybrid,4,DE2Y__US5Y,2026-12-16,98.6,11202,hybrid,joint,SURGE,1,joint,% strike,95-99,1634,1631,1630
+hybrid,4,DE2Y__US5Y,2026-12-16,98.6,11310,hybrid,joint,SURGE,1,leg_a,bp,95-99,180,178,177
+hybrid,4,DE2Y__US5Y,2026-12-16,98.6,11339,hybrid,joint,SURGE,1,leg_b,bp,95-99,104,104,103
+hybrid,5,US2Y__US5Y30Y,2026-12-16,98.0,11202,hybrid,joint,SURGE,1,joint,% strike,95-99,1634,1631,1630
+hybrid,5,US2Y__US5Y30Y,2026-12-16,98.0,11310,hybrid,joint,SURGE,1,leg_a,bp,95-99,180,178,177
+hybrid,5,US2Y__US5Y30Y,2026-12-16,98.0,11306,hybrid,joint,SURGE,-1,leg_b,bp,95-99,148,146,146
+hybrid,6,DE2Y__US2Y,2026-12-16,97.8,11202,hybrid,joint,SURGE,1,joint,% strike,95-99,1634,1631,1630
+hybrid,6,DE2Y__US2Y,2026-12-16,97.8,11310,hybrid,joint,SURGE,1,leg_a,bp,95-99,180,178,177
+hybrid,6,DE2Y__US2Y,2026-12-16,97.8,11339,hybrid,joint,SURGE,1,leg_b,bp,95-99,104,104,103
+hybrid,7,FTXIN9__USDINR,2026-12-16,97.1,11231,hybrid,excess,FLIP,-1,joint,% strike,95-99,285,285,284
+hybrid,7,FTXIN9__USDINR,2026-12-16,97.1,11330,hybrid,excess,FLIP,-1,leg_a,%,95-99,52,52,51
+hybrid,7,FTXIN9__USDINR,2026-12-16,97.1,11241,hybrid,excess,FLIP,1,leg_b,%,95-99,197,197,196
+hybrid,8,DE2Y__XAGUSD,2026-12-16,97.1,11202,hybrid,joint,SURGE,1,joint,% strike,95-99,1634,1631,1630
+hybrid,8,DE2Y__XAGUSD,2026-12-16,97.1,11326,hybrid,joint,SURGE,-1,leg_a,%,95-99,342,342,342
+hybrid,8,DE2Y__XAGUSD,2026-12-16,97.1,11339,hybrid,joint,SURGE,1,leg_b,bp,95-99,104,104,103
+hybrid,9,EURCNH__US2Y,2026-12-16,96.6,11202,hybrid,joint,SURGE,1,joint,% strike,95-99,1634,1631,1630
+hybrid,9,EURCNH__US2Y,2026-12-16,96.6,11310,hybrid,joint,SURGE,1,leg_a,bp,95-99,180,178,177
+hybrid,9,EURCNH__US2Y,2026-12-16,96.6,11291,hybrid,joint,SURGE,-1,leg_b,%,95-99,502,501,501
+hybrid,10,BRENT_FUT__OVX,2026-12-16,96.2,11231,hybrid,excess,FLIP,-1,joint,% strike,95-99,285,285,284
+hybrid,10,BRENT_FUT__OVX,2026-12-16,96.2,11330,hybrid,excess,FLIP,-1,leg_a,%,95-99,52,52,51
+hybrid,10,BRENT_FUT__OVX,2026-12-16,96.2,11241,hybrid,excess,FLIP,1,leg_b,%,95-99,197,197,196
+hybrid,11,DE2Y__HSTECH,2026-12-16,95.0,11202,hybrid,joint,SURGE,1,joint,% strike,95-99,1634,1631,1630
+hybrid,11,DE2Y__HSTECH,2026-12-16,95.0,11326,hybrid,joint,SURGE,-1,leg_a,%,95-99,342,342,342
+hybrid,11,DE2Y__HSTECH,2026-12-16,95.0,11339,hybrid,joint,SURGE,1,leg_b,bp,95-99,104,104,103
+hybrid,12,OVX__WTI_FUT,2026-12-16,94.9,11230,hybrid,excess,FLIP,-1,joint,% strike,90-95,1439,1437,1434
+hybrid,12,OVX__WTI_FUT,2026-12-16,94.9,11317,hybrid,excess,FLIP,-1,leg_a,%,90-95,332,332,330
+hybrid,12,OVX__WTI_FUT,2026-12-16,94.9,11240,hybrid,excess,FLIP,1,leg_b,%,90-95,967,966,964
+hybrid,13,HSTECH__US2Y,2026-12-16,94.5,11201,hybrid,joint,SURGE,1,joint,% strike,90-95,4842,4834,4828
+hybrid,13,HSTECH__US2Y,2026-12-16,94.5,11264,hybrid,joint,SURGE,-1,leg_a,%,90-95,1070,1068,1066
+hybrid,13,HSTECH__US2Y,2026-12-16,94.5,11337,hybrid,joint,SURGE,1,leg_b,bp,90-95,356,355,353
+hybrid,14,OVX__USO,2026-12-16,94.2,11230,hybrid,excess,FLIP,-1,joint,% strike,90-95,1439,1437,1434
+hybrid,14,OVX__USO,2026-12-16,94.2,11317,hybrid,excess,FLIP,-1,leg_a,%,90-95,332,332,330
+hybrid,14,OVX__USO,2026-12-16,94.2,11240,hybrid,excess,FLIP,1,leg_b,%,90-95,967,966,964
+hybrid,15,EURCNH__US5Y,2026-12-16,94.2,11201,hybrid,joint,SURGE,1,joint,% strike,90-95,4842,4834,4828
+hybrid,15,EURCNH__US5Y,2026-12-16,94.2,11303,hybrid,joint,SURGE,1,leg_a,bp,90-95,579,578,575
+hybrid,15,EURCNH__US5Y,2026-12-16,94.2,11248,hybrid,joint,SURGE,-1,leg_b,%,90-95,1347,1344,1342
+hybrid,16,HSTECH__JP10Y,2026-12-16,93.7,11201,hybrid,joint,SURGE,1,joint,% strike,90-95,4842,4834,4828
+hybrid,16,HSTECH__JP10Y,2026-12-16,93.7,11264,hybrid,joint,SURGE,-1,leg_a,%,90-95,1070,1068,1066
+hybrid,16,HSTECH__JP10Y,2026-12-16,93.7,11337,hybrid,joint,SURGE,1,leg_b,bp,90-95,356,355,353
+hybrid,17,EU2Y__HSTECH,2026-12-16,93.6,11201,hybrid,joint,SURGE,1,joint,% strike,90-95,4842,4834,4828
+hybrid,17,EU2Y__HSTECH,2026-12-16,93.6,11264,hybrid,joint,SURGE,-1,leg_a,%,90-95,1070,1068,1066
+hybrid,17,EU2Y__HSTECH,2026-12-16,93.6,11337,hybrid,joint,SURGE,1,leg_b,bp,90-95,356,355,353
+hybrid,18,US2Y__US2Y30Y,2026-12-16,93.1,11201,hybrid,joint,SURGE,1,joint,% strike,90-95,4842,4834,4828
+hybrid,18,US2Y__US2Y30Y,2026-12-16,93.1,11303,hybrid,joint,SURGE,1,leg_a,bp,90-95,579,578,575
+hybrid,18,US2Y__US2Y30Y,2026-12-16,93.1,11282,hybrid,joint,SURGE,-1,leg_b,bp,90-95,492,491,490
+hybrid,19,US5Y__XAGUSD,2026-12-16,92.9,11201,hybrid,joint,SURGE,1,joint,% strike,90-95,4842,4834,4828
+hybrid,19,US5Y__XAGUSD,2026-12-16,92.9,11264,hybrid,joint,SURGE,-1,leg_a,%,90-95,1070,1068,1066
+hybrid,19,US5Y__XAGUSD,2026-12-16,92.9,11337,hybrid,joint,SURGE,1,leg_b,bp,90-95,356,355,353
+hybrid,20,BRENT_FUT__OVX,2026-12-16,92.8,11230,hybrid,excess,FLIP,-1,joint,% strike,90-95,1439,1437,1434
+hybrid,20,BRENT_FUT__OVX,2026-12-16,92.8,11317,hybrid,excess,FLIP,-1,leg_a,%,90-95,332,332,330
+hybrid,20,BRENT_FUT__OVX,2026-12-16,92.8,11240,hybrid,excess,FLIP,1,leg_b,%,90-95,967,966,964
+hybrid,21,OVX__WTI_FUT,2026-12-16,92.5,11230,hybrid,excess,FLIP,-1,joint,% strike,90-95,1439,1437,1434
+hybrid,21,OVX__WTI_FUT,2026-12-16,92.5,11235,hybrid,excess,FLIP,1,leg_a,%,90-95,953,952,951
+hybrid,21,OVX__WTI_FUT,2026-12-16,92.5,11314,hybrid,excess,FLIP,-1,leg_b,%,90-95,356,355,355
+hybrid,22,HSTECH__USDCNY,2026-12-16,92.1,11201,hybrid,joint,SURGE,1,joint,% strike,90-95,4842,4834,4828
+hybrid,22,HSTECH__USDCNY,2026-12-16,92.1,11264,hybrid,joint,SURGE,-1,leg_a,%,90-95,1070,1068,1066
+hybrid,22,HSTECH__USDCNY,2026-12-16,92.1,11248,hybrid,joint,SURGE,-1,leg_b,%,90-95,1347,1344,1342
+hybrid,23,DE2Y__MOVE,2026-12-16,91.5,11201,hybrid,joint,SURGE,1,joint,% strike,90-95,4842,4834,4828
+hybrid,23,DE2Y__MOVE,2026-12-16,91.5,11206,hybrid,joint,SURGE,1,leg_a,%,90-95,2933,2933,2933
+hybrid,23,DE2Y__MOVE,2026-12-16,91.5,11337,hybrid,joint,SURGE,1,leg_b,bp,90-95,356,355,353
+hybrid,24,EU2Y__US2Y,2026-12-16,91.0,11201,hybrid,joint,SURGE,1,joint,% strike,90-95,4842,4834,4828
+hybrid,24,EU2Y__US2Y,2026-12-16,91.0,11303,hybrid,joint,SURGE,1,leg_a,bp,90-95,579,578,575
+hybrid,24,EU2Y__US2Y,2026-12-16,91.0,11337,hybrid,joint,SURGE,1,leg_b,bp,90-95,356,355,353
+hybrid,25,MOVE__TLT,2026-12-16,91.0,11201,hybrid,joint,SURGE,1,joint,% strike,90-95,4842,4834,4828
+hybrid,25,MOVE__TLT,2026-12-16,91.0,11206,hybrid,joint,SURGE,1,leg_a,%,90-95,2933,2933,2933
+hybrid,25,MOVE__TLT,2026-12-16,91.0,11248,hybrid,joint,SURGE,-1,leg_b,%,90-95,1347,1344,1342
+hybrid,26,BRENT_FUT__SX5E,2026-12-16,90.5,11230,hybrid,excess,FLIP,-1,joint,% strike,90-95,1439,1437,1434
+hybrid,26,BRENT_FUT__SX5E,2026-12-16,90.5,11235,hybrid,excess,FLIP,1,leg_a,%,90-95,953,952,951
+hybrid,26,BRENT_FUT__SX5E,2026-12-16,90.5,11240,hybrid,excess,FLIP,1,leg_b,%,90-95,967,966,964
+hybrid,27,US2Y30Y__US5Y,2026-12-16,90.5,11201,hybrid,joint,SURGE,1,joint,% strike,90-95,4842,4834,4828
+hybrid,27,US2Y30Y__US5Y,2026-12-16,90.5,11303,hybrid,joint,SURGE,1,leg_a,bp,90-95,579,578,575
+hybrid,27,US2Y30Y__US5Y,2026-12-16,90.5,11282,hybrid,joint,SURGE,-1,leg_b,bp,90-95,492,491,490
+hybrid,28,MOVE__USDCNH,2026-12-16,90.0,11201,hybrid,joint,SURGE,1,joint,% strike,90-95,4842,4834,4828
+hybrid,28,MOVE__USDCNH,2026-12-16,90.0,11206,hybrid,joint,SURGE,1,leg_a,%,90-95,2933,2933,2933
+hybrid,28,MOVE__USDCNH,2026-12-16,90.0,11248,hybrid,joint,SURGE,-1,leg_b,%,90-95,1347,1344,1342
+hybrid,29,BRENT_FUT__DAX,2026-12-16,89.9,11160,hybrid,rho,FLIP,-1,joint,% strike,75-90,382,379,377
+hybrid,29,BRENT_FUT__DAX,2026-12-16,89.9,11325,hybrid,rho,FLIP,1,leg_a,%,75-90,401,399,394
+hybrid,29,BRENT_FUT__DAX,2026-12-16,89.9,11323,hybrid,rho,FLIP,1,leg_b,%,75-90,397,393,390
+hybrid,30,MOVE__US2Y,2026-12-16,89.9,11155,hybrid,joint,SURGE,1,joint,% strike,75-90,19385,19337,19283
+hybrid,30,MOVE__US2Y,2026-12-16,89.9,11165,hybrid,joint,SURGE,1,leg_a,%,75-90,11202,11196,11184
+hybrid,30,MOVE__US2Y,2026-12-16,89.9,11179,hybrid,joint,SURGE,1,leg_b,bp,75-90,975,970,957
+hybrid,31,USDTRY__WTI_FUT,2026-12-16,89.8,11159,hybrid,excess,FLIP,-1,joint,% strike,75-90,26840,26825,26777
+hybrid,31,USDTRY__WTI_FUT,2026-12-16,89.8,11218,hybrid,excess,FLIP,1,leg_a,%,75-90,19129,19119,19096
+hybrid,31,USDTRY__WTI_FUT,2026-12-16,89.8,11184,hybrid,excess,FLIP,1,leg_b,%,75-90,20321,20309,20277
+hybrid,32,HSTECH__US5Y30Y,2026-12-16,89.7,11155,hybrid,joint,SURGE,1,joint,% strike,75-90,19385,19337,19283
+hybrid,32,HSTECH__US5Y30Y,2026-12-16,89.7,11167,hybrid,joint,SURGE,-1,leg_a,%,75-90,5512,5492,5478
+hybrid,32,HSTECH__US5Y30Y,2026-12-16,89.7,11181,hybrid,joint,SURGE,-1,leg_b,bp,75-90,1842,1837,1833
+hybrid,33,HSTECH__US10Y,2026-12-16,89.3,11155,hybrid,joint,SURGE,1,joint,% strike,75-90,19385,19337,19283
+hybrid,33,HSTECH__US10Y,2026-12-16,89.3,11167,hybrid,joint,SURGE,-1,leg_a,%,75-90,5512,5492,5478
+hybrid,33,HSTECH__US10Y,2026-12-16,89.3,11179,hybrid,joint,SURGE,1,leg_b,bp,75-90,975,970,957
+hybrid,34,DE2Y__US10Y,2026-12-16,89.0,11155,hybrid,joint,SURGE,1,joint,% strike,75-90,19385,19337,19283
+hybrid,34,DE2Y__US10Y,2026-12-16,89.0,11300,hybrid,joint,SURGE,1,leg_a,bp,75-90,1590,1583,1563
+hybrid,34,DE2Y__US10Y,2026-12-16,89.0,11179,hybrid,joint,SURGE,1,leg_b,bp,75-90,975,970,957
+hybrid,35,US5Y__USDCNY,2026-12-16,88.3,11155,hybrid,joint,SURGE,1,joint,% strike,75-90,19385,19337,19283
+hybrid,35,US5Y__USDCNY,2026-12-16,88.3,11300,hybrid,joint,SURGE,1,leg_a,bp,75-90,1590,1583,1563
+hybrid,35,US5Y__USDCNY,2026-12-16,88.3,11221,hybrid,joint,SURGE,-1,leg_b,%,75-90,6015,5999,5989
+hybrid,36,ASX200__BRENT_FUT,2026-12-16,88.2,11159,hybrid,excess,FLIP,-1,joint,% strike,75-90,26840,26825,26777
+hybrid,36,ASX200__BRENT_FUT,2026-12-16,88.2,11218,hybrid,excess,FLIP,1,leg_a,%,75-90,19129,19119,19096
+hybrid,36,ASX200__BRENT_FUT,2026-12-16,88.2,11184,hybrid,excess,FLIP,1,leg_b,%,75-90,20321,20309,20277
+hybrid,37,HSTECH__USDSEK,2026-12-16,88.2,11155,hybrid,joint,SURGE,1,joint,% strike,75-90,19385,19337,19283
+hybrid,37,HSTECH__USDSEK,2026-12-16,88.2,11167,hybrid,joint,SURGE,-1,leg_a,%,75-90,5512,5492,5478
+hybrid,37,HSTECH__USDSEK,2026-12-16,88.2,11210,hybrid,joint,SURGE,1,leg_b,%,75-90,10583,10568,10547
+hybrid,38,DE2Y__NOKSEK,2026-12-16,88.1,11155,hybrid,joint,SURGE,1,joint,% strike,75-90,19385,19337,19283
+hybrid,38,DE2Y__NOKSEK,2026-12-16,88.1,11300,hybrid,joint,SURGE,1,leg_a,bp,75-90,1590,1583,1563
+hybrid,38,DE2Y__NOKSEK,2026-12-16,88.1,11210,hybrid,joint,SURGE,1,leg_b,%,75-90,10583,10568,10547
+hybrid,39,AUDCNH__NATGAS_FUT,2026-12-16,88.0,11159,hybrid,excess,FLIP,-1,joint,% strike,75-90,26840,26825,26777
+hybrid,39,AUDCNH__NATGAS_FUT,2026-12-16,88.0,11171,hybrid,excess,FLIP,-1,leg_a,%,75-90,9772,9766,9740
+hybrid,39,AUDCNH__NATGAS_FUT,2026-12-16,88.0,11222,hybrid,excess,FLIP,-1,leg_b,%,75-90,9099,9097,9082
+hybrid,40,EURCNH__HSTECH,2026-12-16,87.9,11155,hybrid,joint,SURGE,1,joint,% strike,75-90,19385,19337,19283
+hybrid,40,EURCNH__HSTECH,2026-12-16,87.9,11167,hybrid,joint,SURGE,-1,leg_a,%,75-90,5512,5492,5478
+hybrid,40,EURCNH__HSTECH,2026-12-16,87.9,11221,hybrid,joint,SURGE,-1,leg_b,%,75-90,6015,5999,5989
+hybrid,41,SX5E__WTI_FUT,2026-12-16,87.9,11159,hybrid,excess,FLIP,-1,joint,% strike,75-90,26840,26825,26777
+hybrid,41,SX5E__WTI_FUT,2026-12-16,87.9,11218,hybrid,excess,FLIP,1,leg_a,%,75-90,19129,19119,19096
+hybrid,41,SX5E__WTI_FUT,2026-12-16,87.9,11184,hybrid,excess,FLIP,1,leg_b,%,75-90,20321,20309,20277
+hybrid,42,EURCNH__XAGUSD,2026-12-16,87.5,11155,hybrid,joint,SURGE,1,joint,% strike,75-90,19385,19337,19283
+hybrid,42,EURCNH__XAGUSD,2026-12-16,87.5,11167,hybrid,joint,SURGE,-1,leg_a,%,75-90,5512,5492,5478
+hybrid,42,EURCNH__XAGUSD,2026-12-16,87.5,11221,hybrid,joint,SURGE,-1,leg_b,%,75-90,6015,5999,5989
+hybrid,43,US10Y__US5Y30Y,2026-12-16,87.4,11155,hybrid,joint,SURGE,1,joint,% strike,75-90,19385,19337,19283
+hybrid,43,US10Y__US5Y30Y,2026-12-16,87.4,11300,hybrid,joint,SURGE,1,leg_a,bp,75-90,1590,1583,1563
+hybrid,43,US10Y__US5Y30Y,2026-12-16,87.4,11181,hybrid,joint,SURGE,-1,leg_b,bp,75-90,1842,1837,1833
+hybrid,44,EWZ__RTY,2026-12-16,87.3,11159,hybrid,excess,FLIP,-1,joint,% strike,75-90,26840,26825,26777
+hybrid,44,EWZ__RTY,2026-12-16,87.3,11218,hybrid,excess,FLIP,1,leg_a,%,75-90,19129,19119,19096
+hybrid,44,EWZ__RTY,2026-12-16,87.3,11184,hybrid,excess,FLIP,1,leg_b,%,75-90,20321,20309,20277
+hybrid,45,OVX__USO,2026-12-16,87.3,11159,hybrid,excess,FLIP,-1,joint,% strike,75-90,26840,26825,26777
+hybrid,45,OVX__USO,2026-12-16,87.3,11218,hybrid,excess,FLIP,1,leg_a,%,75-90,19129,19119,19096
+hybrid,45,OVX__USO,2026-12-16,87.3,11222,hybrid,excess,FLIP,-1,leg_b,%,75-90,9099,9097,9082
+hybrid,46,USDCNY__USO,2026-12-16,87.1,11155,hybrid,joint,SURGE,1,joint,% strike,75-90,19385,19337,19283
+hybrid,46,USDCNY__USO,2026-12-16,87.1,11165,hybrid,joint,SURGE,1,leg_a,%,75-90,11202,11196,11184
+hybrid,46,USDCNY__USO,2026-12-16,87.1,11221,hybrid,joint,SURGE,-1,leg_b,%,75-90,6015,5999,5989
+hybrid,47,BRENT_FUT__DAX,2026-12-16,87.0,11159,hybrid,excess,FLIP,-1,joint,% strike,75-90,26840,26825,26777
+hybrid,47,BRENT_FUT__DAX,2026-12-16,87.0,11218,hybrid,excess,FLIP,1,leg_a,%,75-90,19129,19119,19096
+hybrid,47,BRENT_FUT__DAX,2026-12-16,87.0,11184,hybrid,excess,FLIP,1,leg_b,%,75-90,20321,20309,20277
+hybrid,48,DE2Y__EU2Y,2026-12-16,87.0,11155,hybrid,joint,SURGE,1,joint,% strike,75-90,19385,19337,19283
+hybrid,48,DE2Y__EU2Y,2026-12-16,87.0,11300,hybrid,joint,SURGE,1,leg_a,bp,75-90,1590,1583,1563
+hybrid,48,DE2Y__EU2Y,2026-12-16,87.0,11179,hybrid,joint,SURGE,1,leg_b,bp,75-90,975,970,957
+hybrid,49,DE2Y__JP10Y,2026-12-16,86.6,11155,hybrid,joint,SURGE,1,joint,% strike,75-90,19385,19337,19283
+hybrid,49,DE2Y__JP10Y,2026-12-16,86.6,11300,hybrid,joint,SURGE,1,leg_a,bp,75-90,1590,1583,1563
+hybrid,49,DE2Y__JP10Y,2026-12-16,86.6,11179,hybrid,joint,SURGE,1,leg_b,bp,75-90,975,970,957
+hybrid,50,DAX__WTI_FUT,2026-12-16,86.5,11160,hybrid,rho,FLIP,-1,joint,% strike,75-90,382,379,377
+hybrid,50,DAX__WTI_FUT,2026-12-16,86.5,11325,hybrid,rho,FLIP,1,leg_a,%,75-90,401,399,394
+hybrid,50,DAX__WTI_FUT,2026-12-16,86.5,11323,hybrid,rho,FLIP,1,leg_b,%,75-90,397,393,390
+hybrid,51,FTXIN9__USDKRW,2026-12-16,86.3,11159,hybrid,excess,FLIP,-1,joint,% strike,75-90,26840,26825,26777
+hybrid,51,FTXIN9__USDKRW,2026-12-16,86.3,11171,hybrid,excess,FLIP,-1,leg_a,%,75-90,9772,9766,9740
+hybrid,51,FTXIN9__USDKRW,2026-12-16,86.3,11184,hybrid,excess,FLIP,1,leg_b,%,75-90,20321,20309,20277
+hybrid,52,MOVE__US5Y,2026-12-16,86.3,11155,hybrid,joint,SURGE,1,joint,% strike,75-90,19385,19337,19283
+hybrid,52,MOVE__US5Y,2026-12-16,86.3,11165,hybrid,joint,SURGE,1,leg_a,%,75-90,11202,11196,11184
+hybrid,52,MOVE__US5Y,2026-12-16,86.3,11179,hybrid,joint,SURGE,1,leg_b,bp,75-90,975,970,957
+hybrid,53,EURNOK__SX5E,2026-12-16,86.3,11159,hybrid,excess,FLIP,-1,joint,% strike,75-90,26840,26825,26777
+hybrid,53,EURNOK__SX5E,2026-12-16,86.3,11218,hybrid,excess,FLIP,1,leg_a,%,75-90,19129,19119,19096
+hybrid,53,EURNOK__SX5E,2026-12-16,86.3,11222,hybrid,excess,FLIP,-1,leg_b,%,75-90,9099,9097,9082
+hybrid,54,HSTECH__USDCNH,2026-12-16,86.2,11155,hybrid,joint,SURGE,1,joint,% strike,75-90,19385,19337,19283
+hybrid,54,HSTECH__USDCNH,2026-12-16,86.2,11167,hybrid,joint,SURGE,-1,leg_a,%,75-90,5512,5492,5478
+hybrid,54,HSTECH__USDCNH,2026-12-16,86.2,11221,hybrid,joint,SURGE,-1,leg_b,%,75-90,6015,5999,5989
+hybrid,55,EURNOK__US2Y,2026-12-16,86.0,11155,hybrid,joint,SURGE,1,joint,% strike,75-90,19385,19337,19283
+hybrid,55,EURNOK__US2Y,2026-12-16,86.0,11300,hybrid,joint,SURGE,1,leg_a,bp,75-90,1590,1583,1563
+hybrid,55,EURNOK__US2Y,2026-12-16,86.0,11221,hybrid,joint,SURGE,-1,leg_b,%,75-90,6015,5999,5989
+hybrid,56,DE10Y__HSTECH,2026-12-16,85.8,11155,hybrid,joint,SURGE,1,joint,% strike,75-90,19385,19337,19283
+hybrid,56,DE10Y__HSTECH,2026-12-16,85.8,11167,hybrid,joint,SURGE,-1,leg_a,%,75-90,5512,5492,5478
+hybrid,56,DE10Y__HSTECH,2026-12-16,85.8,11179,hybrid,joint,SURGE,1,leg_b,bp,75-90,975,970,957
+hybrid,57,HSTECH__NDX,2026-12-16,85.6,11216,hybrid,joint,DROP,-1,joint,% strike,75-90,19083,19078,19052
+hybrid,57,HSTECH__NDX,2026-12-16,85.6,11217,hybrid,joint,DROP,1,leg_a,%,75-90,15232,15228,15213
+hybrid,57,HSTECH__NDX,2026-12-16,85.6,11220,hybrid,joint,DROP,1,leg_b,%,75-90,12240,12236,12216
+hybrid,58,EURAUD__OVX,2026-12-16,85.4,11159,hybrid,excess,FLIP,-1,joint,% strike,75-90,26840,26825,26777
+hybrid,58,EURAUD__OVX,2026-12-16,85.4,11171,hybrid,excess,FLIP,-1,leg_a,%,75-90,9772,9766,9740
+hybrid,58,EURAUD__OVX,2026-12-16,85.4,11222,hybrid,excess,FLIP,-1,leg_b,%,75-90,9099,9097,9082
+hybrid,59,EU10Y__HSTECH,2026-12-16,85.3,11155,hybrid,joint,SURGE,1,joint,% strike,75-90,19385,19337,19283
+hybrid,59,EU10Y__HSTECH,2026-12-16,85.3,11167,hybrid,joint,SURGE,-1,leg_a,%,75-90,5512,5492,5478
+hybrid,59,EU10Y__HSTECH,2026-12-16,85.3,11179,hybrid,joint,SURGE,1,leg_b,bp,75-90,975,970,957
+hybrid,60,EU2Y__EURNOK,2026-12-16,85.1,11155,hybrid,joint,SURGE,1,joint,% strike,75-90,19385,19337,19283
+hybrid,60,EU2Y__EURNOK,2026-12-16,85.1,11300,hybrid,joint,SURGE,1,leg_a,bp,75-90,1590,1583,1563
+hybrid,60,EU2Y__EURNOK,2026-12-16,85.1,11221,hybrid,joint,SURGE,-1,leg_b,%,75-90,6015,5999,5989
+hybrid,61,HSI__NDX,2026-12-16,85.0,11216,hybrid,joint,DROP,-1,joint,% strike,75-90,19083,19078,19052
+hybrid,61,HSI__NDX,2026-12-16,85.0,11217,hybrid,joint,DROP,1,leg_a,%,75-90,15232,15228,15213
+hybrid,61,HSI__NDX,2026-12-16,85.0,11220,hybrid,joint,DROP,1,leg_b,%,75-90,12240,12236,12216
+hybrid,62,OVX__USDCAD,2026-12-16,84.9,11159,hybrid,excess,FLIP,-1,joint,% strike,75-90,26840,26825,26777
+hybrid,62,OVX__USDCAD,2026-12-16,84.9,11218,hybrid,excess,FLIP,1,leg_a,%,75-90,19129,19119,19096
+hybrid,62,OVX__USDCAD,2026-12-16,84.9,11184,hybrid,excess,FLIP,1,leg_b,%,75-90,20321,20309,20277
+hybrid,63,BOVESPA__RTY,2026-12-16,84.9,11159,hybrid,excess,FLIP,-1,joint,% strike,75-90,26840,26825,26777
+hybrid,63,BOVESPA__RTY,2026-12-16,84.9,11218,hybrid,excess,FLIP,1,leg_a,%,75-90,19129,19119,19096
+hybrid,63,BOVESPA__RTY,2026-12-16,84.9,11184,hybrid,excess,FLIP,1,leg_b,%,75-90,20321,20309,20277
+hybrid,64,DE2Y__USO,2026-12-16,84.8,11155,hybrid,joint,SURGE,1,joint,% strike,75-90,19385,19337,19283
+hybrid,64,DE2Y__USO,2026-12-16,84.8,11300,hybrid,joint,SURGE,1,leg_a,bp,75-90,1590,1583,1563
+hybrid,64,DE2Y__USO,2026-12-16,84.8,11210,hybrid,joint,SURGE,1,leg_b,%,75-90,10583,10568,10547
+hybrid,65,AUDCNH__OVX,2026-12-16,84.5,11159,hybrid,excess,FLIP,-1,joint,% strike,75-90,26840,26825,26777
+hybrid,65,AUDCNH__OVX,2026-12-16,84.5,11218,hybrid,excess,FLIP,1,leg_a,%,75-90,19129,19119,19096
+hybrid,65,AUDCNH__OVX,2026-12-16,84.5,11222,hybrid,excess,FLIP,-1,leg_b,%,75-90,9099,9097,9082
+hybrid,66,KOSPI__VXN,2026-12-16,84.3,11159,hybrid,excess,FLIP,-1,joint,% strike,75-90,26840,26825,26777
+hybrid,66,KOSPI__VXN,2026-12-16,84.3,11171,hybrid,excess,FLIP,-1,leg_a,%,75-90,9772,9766,9740
+hybrid,66,KOSPI__VXN,2026-12-16,84.3,11184,hybrid,excess,FLIP,1,leg_b,%,75-90,20321,20309,20277
+hybrid,67,EURKRW__TAIEX,2026-12-16,84.2,11159,hybrid,excess,FLIP,-1,joint,% strike,75-90,26840,26825,26777
+hybrid,67,EURKRW__TAIEX,2026-12-16,84.2,11171,hybrid,excess,FLIP,-1,leg_a,%,75-90,9772,9766,9740
+hybrid,67,EURKRW__TAIEX,2026-12-16,84.2,11184,hybrid,excess,FLIP,1,leg_b,%,75-90,20321,20309,20277
+hybrid,68,NDX__SEKJPY,2026-12-16,84.0,11216,hybrid,joint,DROP,-1,joint,% strike,75-90,19083,19078,19052
+hybrid,68,NDX__SEKJPY,2026-12-16,84.0,11217,hybrid,joint,DROP,1,leg_a,%,75-90,15232,15228,15213
+hybrid,68,NDX__SEKJPY,2026-12-16,84.0,11220,hybrid,joint,DROP,1,leg_b,%,75-90,12240,12236,12216
+hybrid,69,AUDNZD__OVX,2026-12-16,84.0,11159,hybrid,excess,FLIP,-1,joint,% strike,75-90,26840,26825,26777
+hybrid,69,AUDNZD__OVX,2026-12-16,84.0,11171,hybrid,excess,FLIP,-1,leg_a,%,75-90,9772,9766,9740
+hybrid,69,AUDNZD__OVX,2026-12-16,84.0,11184,hybrid,excess,FLIP,1,leg_b,%,75-90,20321,20309,20277
+hybrid,70,EURNOK__USO,2026-12-16,83.9,11155,hybrid,joint,SURGE,1,joint,% strike,75-90,19385,19337,19283
+hybrid,70,EURNOK__USO,2026-12-16,83.9,11165,hybrid,joint,SURGE,1,leg_a,%,75-90,11202,11196,11184
+hybrid,70,EURNOK__USO,2026-12-16,83.9,11221,hybrid,joint,SURGE,-1,leg_b,%,75-90,6015,5999,5989
+hybrid,71,US10Y__US2Y,2026-12-16,83.8,11155,hybrid,joint,SURGE,1,joint,% strike,75-90,19385,19337,19283
+hybrid,71,US10Y__US2Y,2026-12-16,83.8,11300,hybrid,joint,SURGE,1,leg_a,bp,75-90,1590,1583,1563
+hybrid,71,US10Y__US2Y,2026-12-16,83.8,11179,hybrid,joint,SURGE,1,leg_b,bp,75-90,975,970,957
+hybrid,72,HSCEI__NDX,2026-12-16,83.7,11216,hybrid,joint,DROP,-1,joint,% strike,75-90,19083,19078,19052
+hybrid,72,HSCEI__NDX,2026-12-16,83.7,11217,hybrid,joint,DROP,1,leg_a,%,75-90,15232,15228,15213
+hybrid,72,HSCEI__NDX,2026-12-16,83.7,11220,hybrid,joint,DROP,1,leg_b,%,75-90,12240,12236,12216
+hybrid,73,NOKSEK__USO,2026-12-16,83.7,11155,hybrid,joint,SURGE,1,joint,% strike,75-90,19385,19337,19283
+hybrid,73,NOKSEK__USO,2026-12-16,83.7,11165,hybrid,joint,SURGE,1,leg_a,%,75-90,11202,11196,11184
+hybrid,73,NOKSEK__USO,2026-12-16,83.7,11210,hybrid,joint,SURGE,1,leg_b,%,75-90,10583,10568,10547
+hybrid,74,SX5E__USO,2026-12-16,83.7,11159,hybrid,excess,FLIP,-1,joint,% strike,75-90,26840,26825,26777
+hybrid,74,SX5E__USO,2026-12-16,83.7,11218,hybrid,excess,FLIP,1,leg_a,%,75-90,19129,19119,19096
+hybrid,74,SX5E__USO,2026-12-16,83.7,11184,hybrid,excess,FLIP,1,leg_b,%,75-90,20321,20309,20277
+hybrid,75,NOKJPY__OVX,2026-12-16,83.6,11159,hybrid,excess,FLIP,-1,joint,% strike,75-90,26840,26825,26777
+hybrid,75,NOKJPY__OVX,2026-12-16,83.6,11171,hybrid,excess,FLIP,-1,leg_a,%,75-90,9772,9766,9740
+hybrid,75,NOKJPY__OVX,2026-12-16,83.6,11184,hybrid,excess,FLIP,1,leg_b,%,75-90,20321,20309,20277
+hybrid,76,DAX__WTI_FUT,2026-12-16,83.3,11159,hybrid,excess,FLIP,-1,joint,% strike,75-90,26840,26825,26777
+hybrid,76,DAX__WTI_FUT,2026-12-16,83.3,11218,hybrid,excess,FLIP,1,leg_a,%,75-90,19129,19119,19096
+hybrid,76,DAX__WTI_FUT,2026-12-16,83.3,11184,hybrid,excess,FLIP,1,leg_b,%,75-90,20321,20309,20277
+hybrid,77,MOVE__US5Y30Y,2026-12-16,83.3,11155,hybrid,joint,SURGE,1,joint,% strike,75-90,19385,19337,19283
+hybrid,77,MOVE__US5Y30Y,2026-12-16,83.3,11165,hybrid,joint,SURGE,1,leg_a,%,75-90,11202,11196,11184
+hybrid,77,MOVE__US5Y30Y,2026-12-16,83.3,11181,hybrid,joint,SURGE,-1,leg_b,bp,75-90,1842,1837,1833
+hybrid,78,DE2Y__EWZ,2026-12-16,83.2,11155,hybrid,joint,SURGE,1,joint,% strike,75-90,19385,19337,19283
+hybrid,78,DE2Y__EWZ,2026-12-16,83.2,11167,hybrid,joint,SURGE,-1,leg_a,%,75-90,5512,5492,5478
+hybrid,78,DE2Y__EWZ,2026-12-16,83.2,11179,hybrid,joint,SURGE,1,leg_b,bp,75-90,975,970,957
+hybrid,79,US2Y__USO,2026-12-16,82.8,11155,hybrid,joint,SURGE,1,joint,% strike,75-90,19385,19337,19283
+hybrid,79,US2Y__USO,2026-12-16,82.8,11300,hybrid,joint,SURGE,1,leg_a,bp,75-90,1590,1583,1563
+hybrid,79,US2Y__USO,2026-12-16,82.8,11210,hybrid,joint,SURGE,1,leg_b,%,75-90,10583,10568,10547
+hybrid,80,HSTECH__VIX,2026-12-16,82.8,11216,hybrid,joint,DROP,-1,joint,% strike,75-90,19083,19078,19052
+hybrid,80,HSTECH__VIX,2026-12-16,82.8,11280,hybrid,joint,DROP,-1,leg_a,%,75-90,3584,3583,3573
+hybrid,80,HSTECH__VIX,2026-12-16,82.8,11220,hybrid,joint,DROP,1,leg_b,%,75-90,12240,12236,12216
+hybrid,81,SGDCNH__US5Y,2026-12-16,82.6,11155,hybrid,joint,SURGE,1,joint,% strike,75-90,19385,19337,19283
+hybrid,81,SGDCNH__US5Y,2026-12-16,82.6,11300,hybrid,joint,SURGE,1,leg_a,bp,75-90,1590,1583,1563
+hybrid,81,SGDCNH__US5Y,2026-12-16,82.6,11221,hybrid,joint,SURGE,-1,leg_b,%,75-90,6015,5999,5989
+hybrid,82,SEKJPY__VIX,2026-12-16,82.6,11216,hybrid,joint,DROP,-1,joint,% strike,75-90,19083,19078,19052
+hybrid,82,SEKJPY__VIX,2026-12-16,82.6,11280,hybrid,joint,DROP,-1,leg_a,%,75-90,3584,3583,3573
+hybrid,82,SEKJPY__VIX,2026-12-16,82.6,11220,hybrid,joint,DROP,1,leg_b,%,75-90,12240,12236,12216
+hybrid,83,TAIEX__US5Y,2026-12-16,82.4,11155,hybrid,joint,SURGE,1,joint,% strike,75-90,19385,19337,19283
+hybrid,83,TAIEX__US5Y,2026-12-16,82.4,11300,hybrid,joint,SURGE,1,leg_a,bp,75-90,1590,1583,1563
+hybrid,83,TAIEX__US5Y,2026-12-16,82.4,11210,hybrid,joint,SURGE,1,leg_b,%,75-90,10583,10568,10547
+hybrid,84,SGDCNH__XAGUSD,2026-12-16,82.4,11155,hybrid,joint,SURGE,1,joint,% strike,75-90,19385,19337,19283
+hybrid,84,SGDCNH__XAGUSD,2026-12-16,82.4,11167,hybrid,joint,SURGE,-1,leg_a,%,75-90,5512,5492,5478
+hybrid,84,SGDCNH__XAGUSD,2026-12-16,82.4,11221,hybrid,joint,SURGE,-1,leg_b,%,75-90,6015,5999,5989
+hybrid,85,EURSEK__MOVE,2026-12-16,82.0,11155,hybrid,joint,SURGE,1,joint,% strike,75-90,19385,19337,19283
+hybrid,85,EURSEK__MOVE,2026-12-16,82.0,11165,hybrid,joint,SURGE,1,leg_a,%,75-90,11202,11196,11184
+hybrid,85,EURSEK__MOVE,2026-12-16,82.0,11210,hybrid,joint,SURGE,1,leg_b,%,75-90,10583,10568,10547
+hybrid,86,MOVE__USDSEK,2026-12-16,82.0,11155,hybrid,joint,SURGE,1,joint,% strike,75-90,19385,19337,19283
+hybrid,86,MOVE__USDSEK,2026-12-16,82.0,11165,hybrid,joint,SURGE,1,leg_a,%,75-90,11202,11196,11184
+hybrid,86,MOVE__USDSEK,2026-12-16,82.0,11210,hybrid,joint,SURGE,1,leg_b,%,75-90,10583,10568,10547
+hybrid,87,EWZ__OVX,2026-12-16,82.0,11159,hybrid,excess,FLIP,-1,joint,% strike,75-90,26840,26825,26777
+hybrid,87,EWZ__OVX,2026-12-16,82.0,11171,hybrid,excess,FLIP,-1,leg_a,%,75-90,9772,9766,9740
+hybrid,87,EWZ__OVX,2026-12-16,82.0,11184,hybrid,excess,FLIP,1,leg_b,%,75-90,20321,20309,20277
+hybrid,88,DE2Y__TAIEX,2026-12-16,81.9,11155,hybrid,joint,SURGE,1,joint,% strike,75-90,19385,19337,19283
+hybrid,88,DE2Y__TAIEX,2026-12-16,81.9,11165,hybrid,joint,SURGE,1,leg_a,%,75-90,11202,11196,11184
+hybrid,88,DE2Y__TAIEX,2026-12-16,81.9,11179,hybrid,joint,SURGE,1,leg_b,bp,75-90,975,970,957
+hybrid,89,USDHUF__XAGUSD,2026-12-16,81.8,11216,hybrid,joint,DROP,-1,joint,% strike,75-90,19083,19078,19052
+hybrid,89,USDHUF__XAGUSD,2026-12-16,81.8,11217,hybrid,joint,DROP,1,leg_a,%,75-90,15232,15228,15213
+hybrid,89,USDHUF__XAGUSD,2026-12-16,81.8,11281,hybrid,joint,DROP,-1,leg_b,%,75-90,5558,5557,5553
+hybrid,90,GLD__XAGUSD,2026-12-16,81.6,11216,hybrid,joint,DROP,-1,joint,% strike,75-90,19083,19078,19052
+hybrid,90,GLD__XAGUSD,2026-12-16,81.6,11217,hybrid,joint,DROP,1,leg_a,%,75-90,15232,15228,15213
+hybrid,90,GLD__XAGUSD,2026-12-16,81.6,11220,hybrid,joint,DROP,1,leg_b,%,75-90,12240,12236,12216
+hybrid,91,NDX__USDTHB,2026-12-16,81.5,11216,hybrid,joint,DROP,-1,joint,% strike,75-90,19083,19078,19052
+hybrid,91,NDX__USDTHB,2026-12-16,81.5,11217,hybrid,joint,DROP,1,leg_a,%,75-90,15232,15228,15213
+hybrid,91,NDX__USDTHB,2026-12-16,81.5,11281,hybrid,joint,DROP,-1,leg_b,%,75-90,5558,5557,5553
+hybrid,92,EU2Y__USO,2026-12-16,81.4,11155,hybrid,joint,SURGE,1,joint,% strike,75-90,19385,19337,19283
+hybrid,92,EU2Y__USO,2026-12-16,81.4,11300,hybrid,joint,SURGE,1,leg_a,bp,75-90,1590,1583,1563
+hybrid,92,EU2Y__USO,2026-12-16,81.4,11210,hybrid,joint,SURGE,1,leg_b,%,75-90,10583,10568,10547
+hybrid,93,MOVE__US2Y30Y,2026-12-16,81.4,11155,hybrid,joint,SURGE,1,joint,% strike,75-90,19385,19337,19283
+hybrid,93,MOVE__US2Y30Y,2026-12-16,81.4,11165,hybrid,joint,SURGE,1,leg_a,%,75-90,11202,11196,11184
+hybrid,93,MOVE__US2Y30Y,2026-12-16,81.4,11181,hybrid,joint,SURGE,-1,leg_b,bp,75-90,1842,1837,1833
+hybrid,94,EURCAD__RTY,2026-12-16,81.4,11159,hybrid,excess,FLIP,-1,joint,% strike,75-90,26840,26825,26777
+hybrid,94,EURCAD__RTY,2026-12-16,81.4,11218,hybrid,excess,FLIP,1,leg_a,%,75-90,19129,19119,19096
+hybrid,94,EURCAD__RTY,2026-12-16,81.4,11222,hybrid,excess,FLIP,-1,leg_b,%,75-90,9099,9097,9082
+hybrid,95,EURCNH__US10Y,2026-12-16,81.4,11155,hybrid,joint,SURGE,1,joint,% strike,75-90,19385,19337,19283
+hybrid,95,EURCNH__US10Y,2026-12-16,81.4,11300,hybrid,joint,SURGE,1,leg_a,bp,75-90,1590,1583,1563
+hybrid,95,EURCNH__US10Y,2026-12-16,81.4,11221,hybrid,joint,SURGE,-1,leg_b,%,75-90,6015,5999,5989
+hybrid,96,US10Y__XAGUSD,2026-12-16,81.4,11155,hybrid,joint,SURGE,1,joint,% strike,75-90,19385,19337,19283
+hybrid,96,US10Y__XAGUSD,2026-12-16,81.4,11167,hybrid,joint,SURGE,-1,leg_a,%,75-90,5512,5492,5478
+hybrid,96,US10Y__XAGUSD,2026-12-16,81.4,11179,hybrid,joint,SURGE,1,leg_b,bp,75-90,975,970,957
+hybrid,97,DAX__EURNOK,2026-12-16,81.3,11159,hybrid,excess,FLIP,-1,joint,% strike,75-90,26840,26825,26777
+hybrid,97,DAX__EURNOK,2026-12-16,81.3,11218,hybrid,excess,FLIP,1,leg_a,%,75-90,19129,19119,19096
+hybrid,97,DAX__EURNOK,2026-12-16,81.3,11222,hybrid,excess,FLIP,-1,leg_b,%,75-90,9099,9097,9082
+hybrid,98,ASX200__USO,2026-12-16,81.3,11159,hybrid,excess,FLIP,-1,joint,% strike,75-90,26840,26825,26777
+hybrid,98,ASX200__USO,2026-12-16,81.3,11218,hybrid,excess,FLIP,1,leg_a,%,75-90,19129,19119,19096
+hybrid,98,ASX200__USO,2026-12-16,81.3,11184,hybrid,excess,FLIP,1,leg_b,%,75-90,20321,20309,20277
+hybrid,99,HSCEI__US2Y,2026-12-16,81.2,11155,hybrid,joint,SURGE,1,joint,% strike,75-90,19385,19337,19283
+hybrid,99,HSCEI__US2Y,2026-12-16,81.2,11167,hybrid,joint,SURGE,-1,leg_a,%,75-90,5512,5492,5478
+hybrid,99,HSCEI__US2Y,2026-12-16,81.2,11179,hybrid,joint,SURGE,1,leg_b,bp,75-90,975,970,957
+hybrid,100,KOSPI__USDKRW,2026-12-16,81.1,11158,hybrid,excess,FLIP,1,joint,% strike,75-90,6279,6273,6265
+hybrid,100,KOSPI__USDKRW,2026-12-16,81.1,11218,hybrid,excess,FLIP,1,leg_a,%,75-90,19129,19119,19096
+hybrid,100,KOSPI__USDKRW,2026-12-16,81.1,11184,hybrid,excess,FLIP,1,leg_b,%,75-90,20321,20309,20277
+hybrid,101,BOVESPA__SX5E,2026-12-16,81.1,11159,hybrid,excess,FLIP,-1,joint,% strike,75-90,26840,26825,26777
+hybrid,101,BOVESPA__SX5E,2026-12-16,81.1,11218,hybrid,excess,FLIP,1,leg_a,%,75-90,19129,19119,19096
+hybrid,101,BOVESPA__SX5E,2026-12-16,81.1,11184,hybrid,excess,FLIP,1,leg_b,%,75-90,20321,20309,20277
+hybrid,102,CADJPY__VXN,2026-12-16,81.1,11216,hybrid,joint,DROP,-1,joint,% strike,75-90,19083,19078,19052
+hybrid,102,CADJPY__VXN,2026-12-16,81.1,11280,hybrid,joint,DROP,-1,leg_a,%,75-90,3584,3583,3573
+hybrid,102,CADJPY__VXN,2026-12-16,81.1,11220,hybrid,joint,DROP,1,leg_b,%,75-90,12240,12236,12216
+hybrid,103,MOVE__US10Y,2026-12-16,80.9,11155,hybrid,joint,SURGE,1,joint,% strike,75-90,19385,19337,19283
+hybrid,103,MOVE__US10Y,2026-12-16,80.9,11165,hybrid,joint,SURGE,1,leg_a,%,75-90,11202,11196,11184
+hybrid,103,MOVE__US10Y,2026-12-16,80.9,11179,hybrid,joint,SURGE,1,leg_b,bp,75-90,975,970,957
+hybrid,104,NDX__USDCHF,2026-12-16,80.9,11216,hybrid,joint,DROP,-1,joint,% strike,75-90,19083,19078,19052
+hybrid,104,NDX__USDCHF,2026-12-16,80.9,11217,hybrid,joint,DROP,1,leg_a,%,75-90,15232,15228,15213
+hybrid,104,NDX__USDCHF,2026-12-16,80.9,11281,hybrid,joint,DROP,-1,leg_b,%,75-90,5558,5557,5553
+hybrid,105,CADJPY__VIX,2026-12-16,80.8,11216,hybrid,joint,DROP,-1,joint,% strike,75-90,19083,19078,19052
+hybrid,105,CADJPY__VIX,2026-12-16,80.8,11280,hybrid,joint,DROP,-1,leg_a,%,75-90,3584,3583,3573
+hybrid,105,CADJPY__VIX,2026-12-16,80.8,11220,hybrid,joint,DROP,1,leg_b,%,75-90,12240,12236,12216
+hybrid,106,TAIEX__US5Y30Y,2026-12-16,80.6,11155,hybrid,joint,SURGE,1,joint,% strike,75-90,19385,19337,19283
+hybrid,106,TAIEX__US5Y30Y,2026-12-16,80.6,11165,hybrid,joint,SURGE,1,leg_a,%,75-90,11202,11196,11184
+hybrid,106,TAIEX__US5Y30Y,2026-12-16,80.6,11181,hybrid,joint,SURGE,-1,leg_b,bp,75-90,1842,1837,1833
+hybrid,107,EURNOK__US5Y,2026-12-16,80.6,11155,hybrid,joint,SURGE,1,joint,% strike,75-90,19385,19337,19283
+hybrid,107,EURNOK__US5Y,2026-12-16,80.6,11300,hybrid,joint,SURGE,1,leg_a,bp,75-90,1590,1583,1563
+hybrid,107,EURNOK__US5Y,2026-12-16,80.6,11221,hybrid,joint,SURGE,-1,leg_b,%,75-90,6015,5999,5989
+hybrid,108,BRENT_FUT__DE2Y,2026-12-16,80.4,11155,hybrid,joint,SURGE,1,joint,% strike,75-90,19385,19337,19283
+hybrid,108,BRENT_FUT__DE2Y,2026-12-16,80.4,11300,hybrid,joint,SURGE,1,leg_a,bp,75-90,1590,1583,1563
+hybrid,108,BRENT_FUT__DE2Y,2026-12-16,80.4,11210,hybrid,joint,SURGE,1,leg_b,%,75-90,10583,10568,10547
+hybrid,109,BRENT_FUT__MOVE,2026-12-16,80.3,11216,hybrid,joint,DROP,-1,joint,% strike,75-90,19083,19078,19052
+hybrid,109,BRENT_FUT__MOVE,2026-12-16,80.3,11280,hybrid,joint,DROP,-1,leg_a,%,75-90,3584,3583,3573
+hybrid,109,BRENT_FUT__MOVE,2026-12-16,80.3,11220,hybrid,joint,DROP,1,leg_b,%,75-90,12240,12236,12216
+hybrid,110,EWZ__NDX,2026-12-16,80.2,11159,hybrid,excess,FLIP,-1,joint,% strike,75-90,26840,26825,26777
+hybrid,110,EWZ__NDX,2026-12-16,80.2,11218,hybrid,excess,FLIP,1,leg_a,%,75-90,19129,19119,19096
+hybrid,110,EWZ__NDX,2026-12-16,80.2,11184,hybrid,excess,FLIP,1,leg_b,%,75-90,20321,20309,20277
+hybrid,111,SPX__VXN,2026-12-16,80.0,11159,hybrid,excess,FLIP,-1,joint,% strike,75-90,26840,26825,26777
+hybrid,111,SPX__VXN,2026-12-16,80.0,11218,hybrid,excess,FLIP,1,leg_a,%,75-90,19129,19119,19096
+hybrid,111,SPX__VXN,2026-12-16,80.0,11222,hybrid,excess,FLIP,-1,leg_b,%,75-90,9099,9097,9082
+hybrid,112,BRENT_FUT__VIX,2026-12-16,79.9,11159,hybrid,excess,FLIP,-1,joint,% strike,75-90,26840,26825,26777
+hybrid,112,BRENT_FUT__VIX,2026-12-16,79.9,11218,hybrid,excess,FLIP,1,leg_a,%,75-90,19129,19119,19096
+hybrid,112,BRENT_FUT__VIX,2026-12-16,79.9,11222,hybrid,excess,FLIP,-1,leg_b,%,75-90,9099,9097,9082
+hybrid,113,N225__USDCNY,2026-12-16,79.9,11158,hybrid,excess,FLIP,1,joint,% strike,75-90,6279,6273,6265
+hybrid,113,N225__USDCNY,2026-12-16,79.9,11218,hybrid,excess,FLIP,1,leg_a,%,75-90,19129,19119,19096
+hybrid,113,N225__USDCNY,2026-12-16,79.9,11222,hybrid,excess,FLIP,-1,leg_b,%,75-90,9099,9097,9082
+hybrid,114,MOVE__VXN,2026-12-16,79.9,11216,hybrid,joint,DROP,-1,joint,% strike,75-90,19083,19078,19052
+hybrid,114,MOVE__VXN,2026-12-16,79.9,11280,hybrid,joint,DROP,-1,leg_a,%,75-90,3584,3583,3573
+hybrid,114,MOVE__VXN,2026-12-16,79.9,11281,hybrid,joint,DROP,-1,leg_b,%,75-90,5558,5557,5553
+hybrid,115,BOVESPA__NIFTY,2026-12-16,79.8,11159,hybrid,excess,FLIP,-1,joint,% strike,75-90,26840,26825,26777
+hybrid,115,BOVESPA__NIFTY,2026-12-16,79.8,11218,hybrid,excess,FLIP,1,leg_a,%,75-90,19129,19119,19096
+hybrid,115,BOVESPA__NIFTY,2026-12-16,79.8,11184,hybrid,excess,FLIP,1,leg_b,%,75-90,20321,20309,20277
+hybrid,116,EURSEK__HSTECH,2026-12-16,79.8,11155,hybrid,joint,SURGE,1,joint,% strike,75-90,19385,19337,19283
+hybrid,116,EURSEK__HSTECH,2026-12-16,79.8,11167,hybrid,joint,SURGE,-1,leg_a,%,75-90,5512,5492,5478
+hybrid,116,EURSEK__HSTECH,2026-12-16,79.8,11210,hybrid,joint,SURGE,1,leg_b,%,75-90,10583,10568,10547
+hybrid,117,CADJPY__OVX,2026-12-16,79.7,11158,hybrid,excess,FLIP,1,joint,% strike,75-90,6279,6273,6265
+hybrid,117,CADJPY__OVX,2026-12-16,79.7,11218,hybrid,excess,FLIP,1,leg_a,%,75-90,19129,19119,19096
+hybrid,117,CADJPY__OVX,2026-12-16,79.7,11184,hybrid,excess,FLIP,1,leg_b,%,75-90,20321,20309,20277
+hybrid,118,EWZ__SX5E,2026-12-16,79.7,11159,hybrid,excess,FLIP,-1,joint,% strike,75-90,26840,26825,26777
+hybrid,118,EWZ__SX5E,2026-12-16,79.7,11218,hybrid,excess,FLIP,1,leg_a,%,75-90,19129,19119,19096
+hybrid,118,EWZ__SX5E,2026-12-16,79.7,11184,hybrid,excess,FLIP,1,leg_b,%,75-90,20321,20309,20277
+hybrid,119,USDCHF__VIX,2026-12-16,79.7,11216,hybrid,joint,DROP,-1,joint,% strike,75-90,19083,19078,19052
+hybrid,119,USDCHF__VIX,2026-12-16,79.7,11280,hybrid,joint,DROP,-1,leg_a,%,75-90,3584,3583,3573
+hybrid,119,USDCHF__VIX,2026-12-16,79.7,11281,hybrid,joint,DROP,-1,leg_b,%,75-90,5558,5557,5553
+hybrid,120,SGDCNH__US2Y,2026-12-16,79.6,11155,hybrid,joint,SURGE,1,joint,% strike,75-90,19385,19337,19283
+hybrid,120,SGDCNH__US2Y,2026-12-16,79.6,11300,hybrid,joint,SURGE,1,leg_a,bp,75-90,1590,1583,1563
+hybrid,120,SGDCNH__US2Y,2026-12-16,79.6,11221,hybrid,joint,SURGE,-1,leg_b,%,75-90,6015,5999,5989
+hybrid,121,BOVESPA__USDTHB,2026-12-16,79.5,11216,hybrid,joint,DROP,-1,joint,% strike,75-90,19083,19078,19052
+hybrid,121,BOVESPA__USDTHB,2026-12-16,79.5,11217,hybrid,joint,DROP,1,leg_a,%,75-90,15232,15228,15213
+hybrid,121,BOVESPA__USDTHB,2026-12-16,79.5,11281,hybrid,joint,DROP,-1,leg_b,%,75-90,5558,5557,5553
+hybrid,122,VIX__WTI_FUT,2026-12-16,79.5,11159,hybrid,excess,FLIP,-1,joint,% strike,75-90,26840,26825,26777
+hybrid,122,VIX__WTI_FUT,2026-12-16,79.5,11218,hybrid,excess,FLIP,1,leg_a,%,75-90,19129,19119,19096
+hybrid,122,VIX__WTI_FUT,2026-12-16,79.5,11222,hybrid,excess,FLIP,-1,leg_b,%,75-90,9099,9097,9082
+hybrid,123,BRENT_FUT__EU2Y,2026-12-16,79.4,11155,hybrid,joint,SURGE,1,joint,% strike,75-90,19385,19337,19283
+hybrid,123,BRENT_FUT__EU2Y,2026-12-16,79.4,11300,hybrid,joint,SURGE,1,leg_a,bp,75-90,1590,1583,1563
+hybrid,123,BRENT_FUT__EU2Y,2026-12-16,79.4,11210,hybrid,joint,SURGE,1,leg_b,%,75-90,10583,10568,10547
+hybrid,124,FTXIN9__HSCEI,2026-12-16,79.4,11158,hybrid,excess,FLIP,1,joint,% strike,75-90,6279,6273,6265
+hybrid,124,FTXIN9__HSCEI,2026-12-16,79.4,11171,hybrid,excess,FLIP,-1,leg_a,%,75-90,9772,9766,9740
+hybrid,124,FTXIN9__HSCEI,2026-12-16,79.4,11184,hybrid,excess,FLIP,1,leg_b,%,75-90,20321,20309,20277
+hybrid,125,EURCNH__TAIEX,2026-12-16,79.4,11155,hybrid,joint,SURGE,1,joint,% strike,75-90,19385,19337,19283
+hybrid,125,EURCNH__TAIEX,2026-12-16,79.4,11165,hybrid,joint,SURGE,1,leg_a,%,75-90,11202,11196,11184
+hybrid,125,EURCNH__TAIEX,2026-12-16,79.4,11221,hybrid,joint,SURGE,-1,leg_b,%,75-90,6015,5999,5989
+hybrid,126,USDSEK__USO,2026-12-16,79.4,11155,hybrid,joint,SURGE,1,joint,% strike,75-90,19385,19337,19283
+hybrid,126,USDSEK__USO,2026-12-16,79.4,11165,hybrid,joint,SURGE,1,leg_a,%,75-90,11202,11196,11184
+hybrid,126,USDSEK__USO,2026-12-16,79.4,11210,hybrid,joint,SURGE,1,leg_b,%,75-90,10583,10568,10547
+hybrid,127,BRENT_FUT__VIX,2026-12-16,79.4,11159,hybrid,excess,FLIP,-1,joint,% strike,75-90,26840,26825,26777
+hybrid,127,BRENT_FUT__VIX,2026-12-16,79.4,11171,hybrid,excess,FLIP,-1,leg_a,%,75-90,9772,9766,9740
+hybrid,127,BRENT_FUT__VIX,2026-12-16,79.4,11184,hybrid,excess,FLIP,1,leg_b,%,75-90,20321,20309,20277
+hybrid,128,DE2Y__XAUUSD,2026-12-16,79.4,11155,hybrid,joint,SURGE,1,joint,% strike,75-90,19385,19337,19283
+hybrid,128,DE2Y__XAUUSD,2026-12-16,79.4,11167,hybrid,joint,SURGE,-1,leg_a,%,75-90,5512,5492,5478
+hybrid,128,DE2Y__XAUUSD,2026-12-16,79.4,11179,hybrid,joint,SURGE,1,leg_b,bp,75-90,975,970,957
+hybrid,129,DAX__USO,2026-12-16,79.3,11159,hybrid,excess,FLIP,-1,joint,% strike,75-90,26840,26825,26777
+hybrid,129,DAX__USO,2026-12-16,79.3,11218,hybrid,excess,FLIP,1,leg_a,%,75-90,19129,19119,19096
+hybrid,129,DAX__USO,2026-12-16,79.3,11184,hybrid,excess,FLIP,1,leg_b,%,75-90,20321,20309,20277
+hybrid,130,USDTHB__VXN,2026-12-16,79.2,11216,hybrid,joint,DROP,-1,joint,% strike,75-90,19083,19078,19052
+hybrid,130,USDTHB__VXN,2026-12-16,79.2,11280,hybrid,joint,DROP,-1,leg_a,%,75-90,3584,3583,3573
+hybrid,130,USDTHB__VXN,2026-12-16,79.2,11281,hybrid,joint,DROP,-1,leg_b,%,75-90,5558,5557,5553
+hybrid,131,US5Y30Y__XAGUSD,2026-12-16,79.2,11155,hybrid,joint,SURGE,1,joint,% strike,75-90,19385,19337,19283
+hybrid,131,US5Y30Y__XAGUSD,2026-12-16,79.2,11167,hybrid,joint,SURGE,-1,leg_a,%,75-90,5512,5492,5478
+hybrid,131,US5Y30Y__XAGUSD,2026-12-16,79.2,11181,hybrid,joint,SURGE,-1,leg_b,bp,75-90,1842,1837,1833
+hybrid,132,BRENT_FUT__US2Y,2026-12-16,79.1,11155,hybrid,joint,SURGE,1,joint,% strike,75-90,19385,19337,19283
+hybrid,132,BRENT_FUT__US2Y,2026-12-16,79.1,11300,hybrid,joint,SURGE,1,leg_a,bp,75-90,1590,1583,1563
+hybrid,132,BRENT_FUT__US2Y,2026-12-16,79.1,11210,hybrid,joint,SURGE,1,leg_b,%,75-90,10583,10568,10547
+hybrid,133,FTXIN9__HSI,2026-12-16,79.0,11158,hybrid,excess,FLIP,1,joint,% strike,75-90,6279,6273,6265
+hybrid,133,FTXIN9__HSI,2026-12-16,79.0,11171,hybrid,excess,FLIP,-1,leg_a,%,75-90,9772,9766,9740
+hybrid,133,FTXIN9__HSI,2026-12-16,79.0,11184,hybrid,excess,FLIP,1,leg_b,%,75-90,20321,20309,20277
+hybrid,134,XAGUSD__XAUUSD,2026-12-16,79.0,11216,hybrid,joint,DROP,-1,joint,% strike,75-90,19083,19078,19052
+hybrid,134,XAGUSD__XAUUSD,2026-12-16,79.0,11217,hybrid,joint,DROP,1,leg_a,%,75-90,15232,15228,15213
+hybrid,134,XAGUSD__XAUUSD,2026-12-16,79.0,11220,hybrid,joint,DROP,1,leg_b,%,75-90,12240,12236,12216
+hybrid,135,BRENT_FUT__NIFTY,2026-12-16,78.9,11159,hybrid,excess,FLIP,-1,joint,% strike,75-90,26840,26825,26777
+hybrid,135,BRENT_FUT__NIFTY,2026-12-16,78.9,11218,hybrid,excess,FLIP,1,leg_a,%,75-90,19129,19119,19096
+hybrid,135,BRENT_FUT__NIFTY,2026-12-16,78.9,11184,hybrid,excess,FLIP,1,leg_b,%,75-90,20321,20309,20277
+hybrid,136,AUDJPY__OVX,2026-12-16,78.9,11159,hybrid,excess,FLIP,-1,joint,% strike,75-90,26840,26825,26777
+hybrid,136,AUDJPY__OVX,2026-12-16,78.9,11171,hybrid,excess,FLIP,-1,leg_a,%,75-90,9772,9766,9740
+hybrid,136,AUDJPY__OVX,2026-12-16,78.9,11184,hybrid,excess,FLIP,1,leg_b,%,75-90,20321,20309,20277
+hybrid,137,TAIEX__TLT,2026-12-16,78.9,11155,hybrid,joint,SURGE,1,joint,% strike,75-90,19385,19337,19283
+hybrid,137,TAIEX__TLT,2026-12-16,78.9,11165,hybrid,joint,SURGE,1,leg_a,%,75-90,11202,11196,11184
+hybrid,137,TAIEX__TLT,2026-12-16,78.9,11221,hybrid,joint,SURGE,-1,leg_b,%,75-90,6015,5999,5989
+hybrid,138,EURCNH__HSTECH,2026-12-16,78.8,11155,hybrid,joint,SURGE,1,joint,% strike,75-90,19385,19337,19283
+hybrid,138,EURCNH__HSTECH,2026-12-16,78.8,11167,hybrid,joint,SURGE,-1,leg_a,%,75-90,5512,5492,5478
+hybrid,138,EURCNH__HSTECH,2026-12-16,78.8,11221,hybrid,joint,SURGE,-1,leg_b,%,75-90,6015,5999,5989
+hybrid,139,HSTECH__OVX,2026-12-16,78.8,11155,hybrid,joint,SURGE,1,joint,% strike,75-90,19385,19337,19283
+hybrid,139,HSTECH__OVX,2026-12-16,78.8,11167,hybrid,joint,SURGE,-1,leg_a,%,75-90,5512,5492,5478
+hybrid,139,HSTECH__OVX,2026-12-16,78.8,11221,hybrid,joint,SURGE,-1,leg_b,%,75-90,6015,5999,5989
+hybrid,140,CADJPY__OVX,2026-12-16,78.8,11216,hybrid,joint,DROP,-1,joint,% strike,75-90,19083,19078,19052
+hybrid,140,CADJPY__OVX,2026-12-16,78.8,11280,hybrid,joint,DROP,-1,leg_a,%,75-90,3584,3583,3573
+hybrid,140,CADJPY__OVX,2026-12-16,78.8,11220,hybrid,joint,DROP,1,leg_b,%,75-90,12240,12236,12216
+hybrid,141,GBPUSD__XAGUSD,2026-12-16,78.8,11216,hybrid,joint,DROP,-1,joint,% strike,75-90,19083,19078,19052
+hybrid,141,GBPUSD__XAGUSD,2026-12-16,78.8,11217,hybrid,joint,DROP,1,leg_a,%,75-90,15232,15228,15213
+hybrid,141,GBPUSD__XAGUSD,2026-12-16,78.8,11220,hybrid,joint,DROP,1,leg_b,%,75-90,12240,12236,12216
+hybrid,142,CSI300__HSI,2026-12-16,78.7,11158,hybrid,excess,FLIP,1,joint,% strike,75-90,6279,6273,6265
+hybrid,142,CSI300__HSI,2026-12-16,78.7,11171,hybrid,excess,FLIP,-1,leg_a,%,75-90,9772,9766,9740
+hybrid,142,CSI300__HSI,2026-12-16,78.7,11184,hybrid,excess,FLIP,1,leg_b,%,75-90,20321,20309,20277
+hybrid,143,CSI300__HSCEI,2026-12-16,78.7,11158,hybrid,excess,FLIP,1,joint,% strike,75-90,6279,6273,6265
+hybrid,143,CSI300__HSCEI,2026-12-16,78.7,11171,hybrid,excess,FLIP,-1,leg_a,%,75-90,9772,9766,9740
+hybrid,143,CSI300__HSCEI,2026-12-16,78.7,11184,hybrid,excess,FLIP,1,leg_b,%,75-90,20321,20309,20277
+hybrid,144,SGDJPY__VXN,2026-12-16,78.7,11216,hybrid,joint,DROP,-1,joint,% strike,75-90,19083,19078,19052
+hybrid,144,SGDJPY__VXN,2026-12-16,78.7,11280,hybrid,joint,DROP,-1,leg_a,%,75-90,3584,3583,3573
+hybrid,144,SGDJPY__VXN,2026-12-16,78.7,11220,hybrid,joint,DROP,1,leg_b,%,75-90,12240,12236,12216
+hybrid,145,BOVESPA__OVX,2026-12-16,78.6,11159,hybrid,excess,FLIP,-1,joint,% strike,75-90,26840,26825,26777
+hybrid,145,BOVESPA__OVX,2026-12-16,78.6,11171,hybrid,excess,FLIP,-1,leg_a,%,75-90,9772,9766,9740
+hybrid,145,BOVESPA__OVX,2026-12-16,78.6,11184,hybrid,excess,FLIP,1,leg_b,%,75-90,20321,20309,20277
+hybrid,146,NZDJPY__VXN,2026-12-16,78.6,11216,hybrid,joint,DROP,-1,joint,% strike,75-90,19083,19078,19052
+hybrid,146,NZDJPY__VXN,2026-12-16,78.6,11280,hybrid,joint,DROP,-1,leg_a,%,75-90,3584,3583,3573
+hybrid,146,NZDJPY__VXN,2026-12-16,78.6,11220,hybrid,joint,DROP,1,leg_b,%,75-90,12240,12236,12216
+hybrid,147,BOVESPA__NIFTY,2026-12-16,78.5,11216,hybrid,joint,DROP,-1,joint,% strike,75-90,19083,19078,19052
+hybrid,147,BOVESPA__NIFTY,2026-12-16,78.5,11217,hybrid,joint,DROP,1,leg_a,%,75-90,15232,15228,15213
+hybrid,147,BOVESPA__NIFTY,2026-12-16,78.5,11220,hybrid,joint,DROP,1,leg_b,%,75-90,12240,12236,12216
+hybrid,148,NATGAS_FUT__NOKJPY,2026-12-16,78.5,11158,hybrid,excess,FLIP,1,joint,% strike,75-90,6279,6273,6265
+hybrid,148,NATGAS_FUT__NOKJPY,2026-12-16,78.5,11171,hybrid,excess,FLIP,-1,leg_a,%,75-90,9772,9766,9740
+hybrid,148,NATGAS_FUT__NOKJPY,2026-12-16,78.5,11184,hybrid,excess,FLIP,1,leg_b,%,75-90,20321,20309,20277
+hybrid,149,OVX__XAGUSD,2026-12-16,78.5,11216,hybrid,joint,DROP,-1,joint,% strike,75-90,19083,19078,19052
+hybrid,149,OVX__XAGUSD,2026-12-16,78.5,11280,hybrid,joint,DROP,-1,leg_a,%,75-90,3584,3583,3573
+hybrid,149,OVX__XAGUSD,2026-12-16,78.5,11220,hybrid,joint,DROP,1,leg_b,%,75-90,12240,12236,12216
+hybrid,150,AUDUSD__NIFTY,2026-12-16,78.4,11216,hybrid,joint,DROP,-1,joint,% strike,75-90,19083,19078,19052
+hybrid,150,AUDUSD__NIFTY,2026-12-16,78.4,11217,hybrid,joint,DROP,1,leg_a,%,75-90,15232,15228,15213
+hybrid,150,AUDUSD__NIFTY,2026-12-16,78.4,11220,hybrid,joint,DROP,1,leg_b,%,75-90,12240,12236,12216
+hybrid,151,OVX__USDTHB,2026-12-16,78.2,11216,hybrid,joint,DROP,-1,joint,% strike,75-90,19083,19078,19052
+hybrid,151,OVX__USDTHB,2026-12-16,78.2,11280,hybrid,joint,DROP,-1,leg_a,%,75-90,3584,3583,3573
+hybrid,151,OVX__USDTHB,2026-12-16,78.2,11281,hybrid,joint,DROP,-1,leg_b,%,75-90,5558,5557,5553
+hybrid,152,NDX__USDINR,2026-12-16,78.1,11158,hybrid,excess,FLIP,1,joint,% strike,75-90,6279,6273,6265
+hybrid,152,NDX__USDINR,2026-12-16,78.1,11218,hybrid,excess,FLIP,1,leg_a,%,75-90,19129,19119,19096
+hybrid,152,NDX__USDINR,2026-12-16,78.1,11184,hybrid,excess,FLIP,1,leg_b,%,75-90,20321,20309,20277
+hybrid,153,GBPAUD__OVX,2026-12-16,78.1,11159,hybrid,excess,FLIP,-1,joint,% strike,75-90,26840,26825,26777
+hybrid,153,GBPAUD__OVX,2026-12-16,78.1,11171,hybrid,excess,FLIP,-1,leg_a,%,75-90,9772,9766,9740
+hybrid,153,GBPAUD__OVX,2026-12-16,78.1,11222,hybrid,excess,FLIP,-1,leg_b,%,75-90,9099,9097,9082
+hybrid,154,NIFTY__VXN,2026-12-16,78.1,11216,hybrid,joint,DROP,-1,joint,% strike,75-90,19083,19078,19052
+hybrid,154,NIFTY__VXN,2026-12-16,78.1,11280,hybrid,joint,DROP,-1,leg_a,%,75-90,3584,3583,3573
+hybrid,154,NIFTY__VXN,2026-12-16,78.1,11220,hybrid,joint,DROP,1,leg_b,%,75-90,12240,12236,12216
+hybrid,155,ASX200__WTI_FUT,2026-12-16,78.1,11216,hybrid,joint,DROP,-1,joint,% strike,75-90,19083,19078,19052
+hybrid,155,ASX200__WTI_FUT,2026-12-16,78.1,11217,hybrid,joint,DROP,1,leg_a,%,75-90,15232,15228,15213
+hybrid,155,ASX200__WTI_FUT,2026-12-16,78.1,11220,hybrid,joint,DROP,1,leg_b,%,75-90,12240,12236,12216
+hybrid,156,HSTECH__STI,2026-12-16,78.0,11155,hybrid,joint,SURGE,1,joint,% strike,75-90,19385,19337,19283
+hybrid,156,HSTECH__STI,2026-12-16,78.0,11167,hybrid,joint,SURGE,-1,leg_a,%,75-90,5512,5492,5478
+hybrid,156,HSTECH__STI,2026-12-16,78.0,11210,hybrid,joint,SURGE,1,leg_b,%,75-90,10583,10568,10547
+hybrid,157,EURJPY__MOVE,2026-12-16,78.0,11216,hybrid,joint,DROP,-1,joint,% strike,75-90,19083,19078,19052
+hybrid,157,EURJPY__MOVE,2026-12-16,78.0,11280,hybrid,joint,DROP,-1,leg_a,%,75-90,3584,3583,3573
+hybrid,157,EURJPY__MOVE,2026-12-16,78.0,11220,hybrid,joint,DROP,1,leg_b,%,75-90,12240,12236,12216
+hybrid,158,CHFJPY__VIX,2026-12-16,78.0,11216,hybrid,joint,DROP,-1,joint,% strike,75-90,19083,19078,19052
+hybrid,158,CHFJPY__VIX,2026-12-16,78.0,11280,hybrid,joint,DROP,-1,leg_a,%,75-90,3584,3583,3573
+hybrid,158,CHFJPY__VIX,2026-12-16,78.0,11220,hybrid,joint,DROP,1,leg_b,%,75-90,12240,12236,12216
+hybrid,159,AUDJPY__STI,2026-12-16,77.9,11159,hybrid,excess,FLIP,-1,joint,% strike,75-90,26840,26825,26777
+hybrid,159,AUDJPY__STI,2026-12-16,77.9,11218,hybrid,excess,FLIP,1,leg_a,%,75-90,19129,19119,19096
+hybrid,159,AUDJPY__STI,2026-12-16,77.9,11184,hybrid,excess,FLIP,1,leg_b,%,75-90,20321,20309,20277
+hybrid,160,MOVE__USDSGD,2026-12-16,77.9,11216,hybrid,joint,DROP,-1,joint,% strike,75-90,19083,19078,19052
+hybrid,160,MOVE__USDSGD,2026-12-16,77.9,11280,hybrid,joint,DROP,-1,leg_a,%,75-90,3584,3583,3573
+hybrid,160,MOVE__USDSGD,2026-12-16,77.9,11281,hybrid,joint,DROP,-1,leg_b,%,75-90,5558,5557,5553
+hybrid,161,N225__SEKJPY,2026-12-16,77.8,11216,hybrid,joint,DROP,-1,joint,% strike,75-90,19083,19078,19052
+hybrid,161,N225__SEKJPY,2026-12-16,77.8,11217,hybrid,joint,DROP,1,leg_a,%,75-90,15232,15228,15213
+hybrid,161,N225__SEKJPY,2026-12-16,77.8,11220,hybrid,joint,DROP,1,leg_b,%,75-90,12240,12236,12216
+hybrid,162,FTSE__NDX,2026-12-16,77.8,11216,hybrid,joint,DROP,-1,joint,% strike,75-90,19083,19078,19052
+hybrid,162,FTSE__NDX,2026-12-16,77.8,11217,hybrid,joint,DROP,1,leg_a,%,75-90,15232,15228,15213
+hybrid,162,FTSE__NDX,2026-12-16,77.8,11220,hybrid,joint,DROP,1,leg_b,%,75-90,12240,12236,12216
+hybrid,163,NDX__NIFTY,2026-12-16,77.8,11216,hybrid,joint,DROP,-1,joint,% strike,75-90,19083,19078,19052
+hybrid,163,NDX__NIFTY,2026-12-16,77.8,11217,hybrid,joint,DROP,1,leg_a,%,75-90,15232,15228,15213
+hybrid,163,NDX__NIFTY,2026-12-16,77.8,11220,hybrid,joint,DROP,1,leg_b,%,75-90,12240,12236,12216
+hybrid,164,HSCEI__VIX,2026-12-16,77.8,11216,hybrid,joint,DROP,-1,joint,% strike,75-90,19083,19078,19052
+hybrid,164,HSCEI__VIX,2026-12-16,77.8,11280,hybrid,joint,DROP,-1,leg_a,%,75-90,3584,3583,3573
+hybrid,164,HSCEI__VIX,2026-12-16,77.8,11220,hybrid,joint,DROP,1,leg_b,%,75-90,12240,12236,12216
+hybrid,165,EU2Y__OVX,2026-12-16,77.7,11160,hybrid,rho,FLIP,-1,joint,% strike,75-90,382,379,377
+hybrid,165,EU2Y__OVX,2026-12-16,77.7,11321,hybrid,rho,FLIP,1,leg_a,bp,75-90,46,46,46
+hybrid,165,EU2Y__OVX,2026-12-16,77.7,11361,hybrid,rho,FLIP,-1,leg_b,%,75-90,119,115,115
+hybrid,166,EU2Y__WTI_FUT,2026-12-16,77.7,11155,hybrid,joint,SURGE,1,joint,% strike,75-90,19385,19337,19283
+hybrid,166,EU2Y__WTI_FUT,2026-12-16,77.7,11300,hybrid,joint,SURGE,1,leg_a,bp,75-90,1590,1583,1563
+hybrid,166,EU2Y__WTI_FUT,2026-12-16,77.7,11210,hybrid,joint,SURGE,1,leg_b,%,75-90,10583,10568,10547
+hybrid,167,MOVE__SGDJPY,2026-12-16,77.7,11216,hybrid,joint,DROP,-1,joint,% strike,75-90,19083,19078,19052
+hybrid,167,MOVE__SGDJPY,2026-12-16,77.7,11280,hybrid,joint,DROP,-1,leg_a,%,75-90,3584,3583,3573
+hybrid,167,MOVE__SGDJPY,2026-12-16,77.7,11220,hybrid,joint,DROP,1,leg_b,%,75-90,12240,12236,12216
+hybrid,168,EURSEK__US10Y,2026-12-16,77.7,11155,hybrid,joint,SURGE,1,joint,% strike,75-90,19385,19337,19283
+hybrid,168,EURSEK__US10Y,2026-12-16,77.7,11300,hybrid,joint,SURGE,1,leg_a,bp,75-90,1590,1583,1563
+hybrid,168,EURSEK__US10Y,2026-12-16,77.7,11210,hybrid,joint,SURGE,1,leg_b,%,75-90,10583,10568,10547
+hybrid,169,EWZ__NIFTY,2026-12-16,77.6,11158,hybrid,excess,FLIP,1,joint,% strike,75-90,6279,6273,6265
+hybrid,169,EWZ__NIFTY,2026-12-16,77.6,11171,hybrid,excess,FLIP,-1,leg_a,%,75-90,9772,9766,9740
+hybrid,169,EWZ__NIFTY,2026-12-16,77.6,11184,hybrid,excess,FLIP,1,leg_b,%,75-90,20321,20309,20277
+hybrid,170,FTSE__NIFTY,2026-12-16,77.6,11216,hybrid,joint,DROP,-1,joint,% strike,75-90,19083,19078,19052
+hybrid,170,FTSE__NIFTY,2026-12-16,77.6,11217,hybrid,joint,DROP,1,leg_a,%,75-90,15232,15228,15213
+hybrid,170,FTSE__NIFTY,2026-12-16,77.6,11220,hybrid,joint,DROP,1,leg_b,%,75-90,12240,12236,12216
+hybrid,171,NDX__NOKSEK,2026-12-16,77.5,11216,hybrid,joint,DROP,-1,joint,% strike,75-90,19083,19078,19052
+hybrid,171,NDX__NOKSEK,2026-12-16,77.5,11217,hybrid,joint,DROP,1,leg_a,%,75-90,15232,15228,15213
+hybrid,171,NDX__NOKSEK,2026-12-16,77.5,11281,hybrid,joint,DROP,-1,leg_b,%,75-90,5558,5557,5553
+hybrid,172,HSTECH__TAIEX,2026-12-16,77.4,11155,hybrid,joint,SURGE,1,joint,% strike,75-90,19385,19337,19283
+hybrid,172,HSTECH__TAIEX,2026-12-16,77.4,11167,hybrid,joint,SURGE,-1,leg_a,%,75-90,5512,5492,5478
+hybrid,172,HSTECH__TAIEX,2026-12-16,77.4,11210,hybrid,joint,SURGE,1,leg_b,%,75-90,10583,10568,10547
+hybrid,173,CHFJPY__VXN,2026-12-16,77.4,11216,hybrid,joint,DROP,-1,joint,% strike,75-90,19083,19078,19052
+hybrid,173,CHFJPY__VXN,2026-12-16,77.4,11280,hybrid,joint,DROP,-1,leg_a,%,75-90,3584,3583,3573
+hybrid,173,CHFJPY__VXN,2026-12-16,77.4,11220,hybrid,joint,DROP,1,leg_b,%,75-90,12240,12236,12216
+hybrid,174,EURCAD__N225,2026-12-16,77.3,11159,hybrid,excess,FLIP,-1,joint,% strike,75-90,26840,26825,26777
+hybrid,174,EURCAD__N225,2026-12-16,77.3,11218,hybrid,excess,FLIP,1,leg_a,%,75-90,19129,19119,19096
+hybrid,174,EURCAD__N225,2026-12-16,77.3,11222,hybrid,excess,FLIP,-1,leg_b,%,75-90,9099,9097,9082
+hybrid,175,US2Y__WTI_FUT,2026-12-16,77.3,11155,hybrid,joint,SURGE,1,joint,% strike,75-90,19385,19337,19283
+hybrid,175,US2Y__WTI_FUT,2026-12-16,77.3,11300,hybrid,joint,SURGE,1,leg_a,bp,75-90,1590,1583,1563
+hybrid,175,US2Y__WTI_FUT,2026-12-16,77.3,11210,hybrid,joint,SURGE,1,leg_b,%,75-90,10583,10568,10547
+hybrid,176,EWZ__US2Y,2026-12-16,77.2,11155,hybrid,joint,SURGE,1,joint,% strike,75-90,19385,19337,19283
+hybrid,176,EWZ__US2Y,2026-12-16,77.2,11167,hybrid,joint,SURGE,-1,leg_a,%,75-90,5512,5492,5478
+hybrid,176,EWZ__US2Y,2026-12-16,77.2,11179,hybrid,joint,SURGE,1,leg_b,bp,75-90,975,970,957
+hybrid,177,NIFTY__USDBRL,2026-12-16,77.2,11216,hybrid,joint,DROP,-1,joint,% strike,75-90,19083,19078,19052
+hybrid,177,NIFTY__USDBRL,2026-12-16,77.2,11217,hybrid,joint,DROP,1,leg_a,%,75-90,15232,15228,15213
+hybrid,177,NIFTY__USDBRL,2026-12-16,77.2,11281,hybrid,joint,DROP,-1,leg_b,%,75-90,5558,5557,5553
+hybrid,178,USDTHB__VIX,2026-12-16,77.2,11216,hybrid,joint,DROP,-1,joint,% strike,75-90,19083,19078,19052
+hybrid,178,USDTHB__VIX,2026-12-16,77.2,11280,hybrid,joint,DROP,-1,leg_a,%,75-90,3584,3583,3573
+hybrid,178,USDTHB__VIX,2026-12-16,77.2,11281,hybrid,joint,DROP,-1,leg_b,%,75-90,5558,5557,5553
+hybrid,179,DE2Y__WTI_FUT,2026-12-16,77.1,11155,hybrid,joint,SURGE,1,joint,% strike,75-90,19385,19337,19283
+hybrid,179,DE2Y__WTI_FUT,2026-12-16,77.1,11300,hybrid,joint,SURGE,1,leg_a,bp,75-90,1590,1583,1563
+hybrid,179,DE2Y__WTI_FUT,2026-12-16,77.1,11210,hybrid,joint,SURGE,1,leg_b,%,75-90,10583,10568,10547
+hybrid,180,SPX__USDINR,2026-12-16,77.1,11158,hybrid,excess,FLIP,1,joint,% strike,75-90,6279,6273,6265
+hybrid,180,SPX__USDINR,2026-12-16,77.1,11218,hybrid,excess,FLIP,1,leg_a,%,75-90,19129,19119,19096
+hybrid,180,SPX__USDINR,2026-12-16,77.1,11184,hybrid,excess,FLIP,1,leg_b,%,75-90,20321,20309,20277
+hybrid,181,NIFTY__VIX,2026-12-16,77.1,11216,hybrid,joint,DROP,-1,joint,% strike,75-90,19083,19078,19052
+hybrid,181,NIFTY__VIX,2026-12-16,77.1,11280,hybrid,joint,DROP,-1,leg_a,%,75-90,3584,3583,3573
+hybrid,181,NIFTY__VIX,2026-12-16,77.1,11220,hybrid,joint,DROP,1,leg_b,%,75-90,12240,12236,12216
+hybrid,182,AUDJPY__VXN,2026-12-16,77.1,11216,hybrid,joint,DROP,-1,joint,% strike,75-90,19083,19078,19052
+hybrid,182,AUDJPY__VXN,2026-12-16,77.1,11280,hybrid,joint,DROP,-1,leg_a,%,75-90,3584,3583,3573
+hybrid,182,AUDJPY__VXN,2026-12-16,77.1,11220,hybrid,joint,DROP,1,leg_b,%,75-90,12240,12236,12216
+hybrid,183,EWZ__NIFTY,2026-12-16,77.0,11159,hybrid,excess,FLIP,-1,joint,% strike,75-90,26840,26825,26777
+hybrid,183,EWZ__NIFTY,2026-12-16,77.0,11218,hybrid,excess,FLIP,1,leg_a,%,75-90,19129,19119,19096
+hybrid,183,EWZ__NIFTY,2026-12-16,77.0,11184,hybrid,excess,FLIP,1,leg_b,%,75-90,20321,20309,20277
+hybrid,184,AUDCNH__NATGAS_FUT,2026-12-16,77.0,11159,hybrid,excess,FLIP,-1,joint,% strike,75-90,26840,26825,26777
+hybrid,184,AUDCNH__NATGAS_FUT,2026-12-16,77.0,11171,hybrid,excess,FLIP,-1,leg_a,%,75-90,9772,9766,9740
+hybrid,184,AUDCNH__NATGAS_FUT,2026-12-16,77.0,11222,hybrid,excess,FLIP,-1,leg_b,%,75-90,9099,9097,9082
+hybrid,185,CADJPY__NATGAS_FUT,2026-12-16,77.0,11216,hybrid,joint,DROP,-1,joint,% strike,75-90,19083,19078,19052
+hybrid,185,CADJPY__NATGAS_FUT,2026-12-16,77.0,11217,hybrid,joint,DROP,1,leg_a,%,75-90,15232,15228,15213
+hybrid,185,CADJPY__NATGAS_FUT,2026-12-16,77.0,11220,hybrid,joint,DROP,1,leg_b,%,75-90,12240,12236,12216
+hybrid,186,NATGAS_FUT__USDNOK,2026-12-16,77.0,11159,hybrid,excess,FLIP,-1,joint,% strike,75-90,26840,26825,26777
+hybrid,186,NATGAS_FUT__USDNOK,2026-12-16,77.0,11171,hybrid,excess,FLIP,-1,leg_a,%,75-90,9772,9766,9740
+hybrid,186,NATGAS_FUT__USDNOK,2026-12-16,77.0,11184,hybrid,excess,FLIP,1,leg_b,%,75-90,20321,20309,20277
+hybrid,187,NDX__STI,2026-12-16,77.0,11159,hybrid,excess,FLIP,-1,joint,% strike,75-90,26840,26825,26777
+hybrid,187,NDX__STI,2026-12-16,77.0,11218,hybrid,excess,FLIP,1,leg_a,%,75-90,19129,19119,19096
+hybrid,187,NDX__STI,2026-12-16,77.0,11184,hybrid,excess,FLIP,1,leg_b,%,75-90,20321,20309,20277
+hybrid,188,OVX__SEKJPY,2026-12-16,77.0,11216,hybrid,joint,DROP,-1,joint,% strike,75-90,19083,19078,19052
+hybrid,188,OVX__SEKJPY,2026-12-16,77.0,11280,hybrid,joint,DROP,-1,leg_a,%,75-90,3584,3583,3573
+hybrid,188,OVX__SEKJPY,2026-12-16,77.0,11220,hybrid,joint,DROP,1,leg_b,%,75-90,12240,12236,12216
+hybrid,189,EURUSD__XAGUSD,2026-12-16,77.0,11216,hybrid,joint,DROP,-1,joint,% strike,75-90,19083,19078,19052
+hybrid,189,EURUSD__XAGUSD,2026-12-16,77.0,11217,hybrid,joint,DROP,1,leg_a,%,75-90,15232,15228,15213
+hybrid,189,EURUSD__XAGUSD,2026-12-16,77.0,11220,hybrid,joint,DROP,1,leg_b,%,75-90,12240,12236,12216
+hybrid,190,BOVESPA__DAX,2026-12-16,76.9,11159,hybrid,excess,FLIP,-1,joint,% strike,75-90,26840,26825,26777
+hybrid,190,BOVESPA__DAX,2026-12-16,76.9,11218,hybrid,excess,FLIP,1,leg_a,%,75-90,19129,19119,19096
+hybrid,190,BOVESPA__DAX,2026-12-16,76.9,11184,hybrid,excess,FLIP,1,leg_b,%,75-90,20321,20309,20277
+hybrid,191,NIFTY__SPX,2026-12-16,76.9,11216,hybrid,joint,DROP,-1,joint,% strike,75-90,19083,19078,19052
+hybrid,191,NIFTY__SPX,2026-12-16,76.9,11217,hybrid,joint,DROP,1,leg_a,%,75-90,15232,15228,15213
+hybrid,191,NIFTY__SPX,2026-12-16,76.9,11220,hybrid,joint,DROP,1,leg_b,%,75-90,12240,12236,12216
+hybrid,192,EWZ__NATGAS_FUT,2026-12-16,76.8,11159,hybrid,excess,FLIP,-1,joint,% strike,75-90,26840,26825,26777
+hybrid,192,EWZ__NATGAS_FUT,2026-12-16,76.8,11218,hybrid,excess,FLIP,1,leg_a,%,75-90,19129,19119,19096
+hybrid,192,EWZ__NATGAS_FUT,2026-12-16,76.8,11184,hybrid,excess,FLIP,1,leg_b,%,75-90,20321,20309,20277
+hybrid,193,DE2Y__GLD,2026-12-16,76.8,11155,hybrid,joint,SURGE,1,joint,% strike,75-90,19385,19337,19283
+hybrid,193,DE2Y__GLD,2026-12-16,76.8,11167,hybrid,joint,SURGE,-1,leg_a,%,75-90,5512,5492,5478
+hybrid,193,DE2Y__GLD,2026-12-16,76.8,11179,hybrid,joint,SURGE,1,leg_b,bp,75-90,975,970,957
+hybrid,194,EURJPY__NATGAS_FUT,2026-12-16,76.8,11216,hybrid,joint,DROP,-1,joint,% strike,75-90,19083,19078,19052
+hybrid,194,EURJPY__NATGAS_FUT,2026-12-16,76.8,11217,hybrid,joint,DROP,1,leg_a,%,75-90,15232,15228,15213
+hybrid,194,EURJPY__NATGAS_FUT,2026-12-16,76.8,11220,hybrid,joint,DROP,1,leg_b,%,75-90,12240,12236,12216
+hybrid,195,BOVESPA__NDX,2026-12-16,76.8,11216,hybrid,joint,DROP,-1,joint,% strike,75-90,19083,19078,19052
+hybrid,195,BOVESPA__NDX,2026-12-16,76.8,11217,hybrid,joint,DROP,1,leg_a,%,75-90,15232,15228,15213
+hybrid,195,BOVESPA__NDX,2026-12-16,76.8,11220,hybrid,joint,DROP,1,leg_b,%,75-90,12240,12236,12216
+hybrid,196,BOVESPA__SEKJPY,2026-12-16,76.7,11216,hybrid,joint,DROP,-1,joint,% strike,75-90,19083,19078,19052
+hybrid,196,BOVESPA__SEKJPY,2026-12-16,76.7,11217,hybrid,joint,DROP,1,leg_a,%,75-90,15232,15228,15213
+hybrid,196,BOVESPA__SEKJPY,2026-12-16,76.7,11220,hybrid,joint,DROP,1,leg_b,%,75-90,12240,12236,12216
+hybrid,197,EURMXN__FTXIN9,2026-12-16,76.7,11159,hybrid,excess,FLIP,-1,joint,% strike,75-90,26840,26825,26777
+hybrid,197,EURMXN__FTXIN9,2026-12-16,76.7,11171,hybrid,excess,FLIP,-1,leg_a,%,75-90,9772,9766,9740
+hybrid,197,EURMXN__FTXIN9,2026-12-16,76.7,11222,hybrid,excess,FLIP,-1,leg_b,%,75-90,9099,9097,9082
+hybrid,198,NATGAS_FUT__USO,2026-12-16,76.7,11158,hybrid,excess,FLIP,1,joint,% strike,75-90,6279,6273,6265
+hybrid,198,NATGAS_FUT__USO,2026-12-16,76.7,11218,hybrid,excess,FLIP,1,leg_a,%,75-90,19129,19119,19096
+hybrid,198,NATGAS_FUT__USO,2026-12-16,76.7,11222,hybrid,excess,FLIP,-1,leg_b,%,75-90,9099,9097,9082
+hybrid,199,KOSPI__XAGUSD,2026-12-16,76.7,11216,hybrid,joint,DROP,-1,joint,% strike,75-90,19083,19078,19052
+hybrid,199,KOSPI__XAGUSD,2026-12-16,76.7,11217,hybrid,joint,DROP,1,leg_a,%,75-90,15232,15228,15213
+hybrid,199,KOSPI__XAGUSD,2026-12-16,76.7,11220,hybrid,joint,DROP,1,leg_b,%,75-90,12240,12236,12216
+hybrid,200,EU2Y__US5Y,2026-12-16,76.6,11155,hybrid,joint,SURGE,1,joint,% strike,75-90,19385,19337,19283
+hybrid,200,EU2Y__US5Y,2026-12-16,76.6,11300,hybrid,joint,SURGE,1,leg_a,bp,75-90,1590,1583,1563
+hybrid,200,EU2Y__US5Y,2026-12-16,76.6,11179,hybrid,joint,SURGE,1,leg_b,bp,75-90,975,970,957
+hybrid,201,US2Y__US5Y,2026-12-16,98.7,11202,hybrid,joint,SURGE,1,joint,% strike,95-99,1634,1631,1630
+hybrid,201,US2Y__US5Y,2026-12-16,98.7,11310,hybrid,joint,SURGE,1,leg_a,bp,95-99,180,178,177
+hybrid,201,US2Y__US5Y,2026-12-16,98.7,11339,hybrid,joint,SURGE,1,leg_b,bp,95-99,104,104,103
+hybrid,202,US10Y__US5Y,2026-12-16,84.9,11155,hybrid,joint,SURGE,1,joint,% strike,75-90,19385,19337,19283
+hybrid,202,US10Y__US5Y,2026-12-16,84.9,11300,hybrid,joint,SURGE,1,leg_a,bp,75-90,1590,1583,1563
+hybrid,202,US10Y__US5Y,2026-12-16,84.9,11179,hybrid,joint,SURGE,1,leg_b,bp,75-90,975,970,957
+hybrid,203,GLD__XAUUSD,2026-12-16,81.3,11216,hybrid,joint,DROP,-1,joint,% strike,75-90,19083,19078,19052
+hybrid,203,GLD__XAUUSD,2026-12-16,81.3,11217,hybrid,joint,DROP,1,leg_a,%,75-90,15232,15228,15213
+hybrid,203,GLD__XAUUSD,2026-12-16,81.3,11220,hybrid,joint,DROP,1,leg_b,%,75-90,12240,12236,12216
+hybrid,204,USDKRW__USDTRY,2026-12-16,75.0,11159,hybrid,excess,FLIP,-1,joint,% strike,75-90,26840,26825,26777
+hybrid,204,USDKRW__USDTRY,2026-12-16,75.0,11218,hybrid,excess,FLIP,1,leg_a,%,75-90,19129,19119,19096
+hybrid,204,USDKRW__USDTRY,2026-12-16,75.0,11184,hybrid,excess,FLIP,1,leg_b,%,75-90,20321,20309,20277
+hybrid,205,USDINR__USDZAR,2026-12-16,74.4,11157,hybrid,excess,FLIP,-1,joint,% strike,60-75,27746,27736,27722
+hybrid,205,USDINR__USDZAR,2026-12-16,74.4,11166,hybrid,excess,FLIP,1,leg_a,%,60-75,23599,23597,23587
+hybrid,205,USDINR__USDZAR,2026-12-16,74.4,11183,hybrid,excess,FLIP,1,leg_b,%,60-75,23381,23373,23365
+hybrid,206,USDKRW__USDZAR,2026-12-16,74.3,11157,hybrid,excess,FLIP,-1,joint,% strike,60-75,27746,27736,27722
+hybrid,206,USDKRW__USDZAR,2026-12-16,74.3,11166,hybrid,excess,FLIP,1,leg_a,%,60-75,23599,23597,23587
+hybrid,206,USDKRW__USDZAR,2026-12-16,74.3,11183,hybrid,excess,FLIP,1,leg_b,%,60-75,23381,23373,23365
+hybrid,207,EURBRL__EURINR,2026-12-16,72.0,11156,hybrid,excess,FLIP,1,joint,% strike,60-75,14866,14864,14854
+hybrid,207,EURBRL__EURINR,2026-12-16,72.0,11172,hybrid,excess,FLIP,-1,leg_a,%,60-75,13546,13545,13541
+hybrid,207,EURBRL__EURINR,2026-12-16,72.0,11183,hybrid,excess,FLIP,1,leg_b,%,60-75,23381,23373,23365
+hybrid,208,USDINR__USDTRY,2026-12-16,70.5,11157,hybrid,excess,FLIP,-1,joint,% strike,60-75,27746,27736,27722
+hybrid,208,USDINR__USDTRY,2026-12-16,70.5,11166,hybrid,excess,FLIP,1,leg_a,%,60-75,23599,23597,23587
+hybrid,208,USDINR__USDTRY,2026-12-16,70.5,11183,hybrid,excess,FLIP,1,leg_b,%,60-75,23381,23373,23365
+hybrid,209,USDBRL__USDINR,2026-12-16,70.2,11156,hybrid,excess,FLIP,1,joint,% strike,60-75,14866,14864,14854
+hybrid,209,USDBRL__USDINR,2026-12-16,70.2,11172,hybrid,excess,FLIP,-1,leg_a,%,60-75,13546,13545,13541
+hybrid,209,USDBRL__USDINR,2026-12-16,70.2,11183,hybrid,excess,FLIP,1,leg_b,%,60-75,23381,23373,23365
+hybrid,210,CSI300__FTXIN9,2026-12-16,68.2,11200,hybrid,joint,DROP,-1,joint,% strike,60-75,8376,8374,8367
+hybrid,210,CSI300__FTXIN9,2026-12-16,68.2,11205,hybrid,joint,DROP,1,leg_a,%,60-75,6890,6888,6883
+hybrid,210,CSI300__FTXIN9,2026-12-16,68.2,11209,hybrid,joint,DROP,1,leg_b,%,60-75,4643,4642,4638
+hybrid,211,EURMXN__EURSGD,2026-12-16,67.4,11156,hybrid,excess,FLIP,1,joint,% strike,60-75,14866,14864,14854
+hybrid,211,EURMXN__EURSGD,2026-12-16,67.4,11166,hybrid,excess,FLIP,1,leg_a,%,60-75,23599,23597,23587
+hybrid,211,EURMXN__EURSGD,2026-12-16,67.4,11196,hybrid,excess,FLIP,-1,leg_b,%,60-75,14152,14150,14145
+hybrid,212,USDHUF__USDKRW,2026-12-16,65.7,11156,hybrid,excess,FLIP,1,joint,% strike,60-75,14866,14864,14854
+hybrid,212,USDHUF__USDKRW,2026-12-16,65.7,11166,hybrid,excess,FLIP,1,leg_a,%,60-75,23599,23597,23587
+hybrid,212,USDHUF__USDKRW,2026-12-16,65.7,11196,hybrid,excess,FLIP,-1,leg_b,%,60-75,14152,14150,14145
+hybrid,213,US2Y30Y__US5Y30Y,2026-12-16,65.4,11154,hybrid,joint,SURGE,1,joint,% strike,60-75,12273,12251,12240
+hybrid,213,US2Y30Y__US5Y30Y,2026-12-16,65.4,11252,hybrid,joint,SURGE,-1,leg_a,bp,60-75,837,835,835
+hybrid,213,US2Y30Y__US5Y30Y,2026-12-16,65.4,11182,hybrid,joint,SURGE,-1,leg_b,bp,60-75,1027,1026,1026
+hybrid,214,EURCNH__EURMXN,2026-12-16,64.3,11156,hybrid,excess,FLIP,1,joint,% strike,60-75,14866,14864,14854
+hybrid,214,EURCNH__EURMXN,2026-12-16,64.3,11166,hybrid,excess,FLIP,1,leg_a,%,60-75,23599,23597,23587
+hybrid,214,EURCNH__EURMXN,2026-12-16,64.3,11196,hybrid,excess,FLIP,-1,leg_b,%,60-75,14152,14150,14145
+hybrid,215,BRENT_FUT__USO,2026-12-16,64.0,11154,hybrid,joint,SURGE,1,joint,% strike,60-75,12273,12251,12240
+hybrid,215,BRENT_FUT__USO,2026-12-16,64.0,11164,hybrid,joint,SURGE,1,leg_a,%,60-75,7343,7339,7337
+hybrid,215,BRENT_FUT__USO,2026-12-16,64.0,11215,hybrid,joint,SURGE,1,leg_b,%,60-75,6487,6477,6472
+hybrid,216,EURGBP__EURMXN,2026-12-16,63.3,11156,hybrid,excess,FLIP,1,joint,% strike,60-75,14866,14864,14854
+hybrid,216,EURGBP__EURMXN,2026-12-16,63.3,11166,hybrid,excess,FLIP,1,leg_a,%,60-75,23599,23597,23587
+hybrid,216,EURGBP__EURMXN,2026-12-16,63.3,11196,hybrid,excess,FLIP,-1,leg_b,%,60-75,14152,14150,14145
+hybrid,217,EURCAD__EURMXN,2026-12-16,63.1,11156,hybrid,excess,FLIP,1,joint,% strike,60-75,14866,14864,14854
+hybrid,217,EURCAD__EURMXN,2026-12-16,63.1,11166,hybrid,excess,FLIP,1,leg_a,%,60-75,23599,23597,23587
+hybrid,217,EURCAD__EURMXN,2026-12-16,63.1,11196,hybrid,excess,FLIP,-1,leg_b,%,60-75,14152,14150,14145
+hybrid,218,US10Y__US30Y,2026-12-16,62.6,11154,hybrid,joint,SURGE,1,joint,% strike,60-75,12273,12251,12240
+hybrid,218,US10Y__US30Y,2026-12-16,62.6,11288,hybrid,joint,SURGE,1,leg_a,bp,60-75,537,534,533
+hybrid,218,US10Y__US30Y,2026-12-16,62.6,11178,hybrid,joint,SURGE,1,leg_b,bp,60-75,485,484,482
+hybrid,219,USDINR__USDSEK,2026-12-16,61.9,11157,hybrid,excess,FLIP,-1,joint,% strike,60-75,27746,27736,27722
+hybrid,219,USDINR__USDSEK,2026-12-16,61.9,11166,hybrid,excess,FLIP,1,leg_a,%,60-75,23599,23597,23587
+hybrid,219,USDINR__USDSEK,2026-12-16,61.9,11183,hybrid,excess,FLIP,1,leg_b,%,60-75,23381,23373,23365
+hybrid,220,USDINR__USDNOK,2026-12-16,60.0,11156,hybrid,excess,FLIP,1,joint,% strike,60-75,14866,14864,14854
+hybrid,220,USDINR__USDNOK,2026-12-16,60.0,11172,hybrid,excess,FLIP,-1,leg_a,%,60-75,13546,13545,13541
+hybrid,220,USDINR__USDNOK,2026-12-16,60.0,11183,hybrid,excess,FLIP,1,leg_b,%,60-75,23381,23373,23365
+hybrid,221,USDBRL__USDCNH,2026-12-16,57.5,11191,hybrid,excess,FLIP,1,joint,% strike,<60,3770,3769,3765
+hybrid,221,USDBRL__USDCNH,2026-12-16,57.5,11223,hybrid,excess,FLIP,-1,leg_a,%,<60,2325,2323,2323
+hybrid,221,USDBRL__USDCNH,2026-12-16,57.5,11195,hybrid,excess,FLIP,-1,leg_b,%,<60,2827,2827,2823
+hybrid,222,USDHUF__USDINR,2026-12-16,57.2,11191,hybrid,excess,FLIP,1,joint,% strike,<60,3770,3769,3765
+hybrid,222,USDHUF__USDINR,2026-12-16,57.2,11223,hybrid,excess,FLIP,-1,leg_a,%,<60,2325,2323,2323
+hybrid,222,USDHUF__USDINR,2026-12-16,57.2,11213,hybrid,excess,FLIP,1,leg_b,%,<60,3943,3942,3941
+hybrid,223,EURBRL__EURSGD,2026-12-16,55.2,11203,hybrid,excess,FLIP,-1,joint,% strike,<60,3508,3505,3504
+hybrid,223,EURBRL__EURSGD,2026-12-16,55.2,11223,hybrid,excess,FLIP,-1,leg_a,%,<60,2325,2323,2323
+hybrid,223,EURBRL__EURSGD,2026-12-16,55.2,11195,hybrid,excess,FLIP,-1,leg_b,%,<60,2827,2827,2823
+hybrid,224,USDJPY__USDMXN,2026-12-16,47.4,11250,hybrid,rho,FLIP,1,joint,% strike,<60,545,545,543
+hybrid,224,USDJPY__USDMXN,2026-12-16,47.4,11328,hybrid,rho,FLIP,1,leg_a,%,<60,364,364,363
+hybrid,224,USDJPY__USDMXN,2026-12-16,47.4,11189,hybrid,rho,FLIP,1,leg_b,%,<60,411,411,410
+attention,1,STI,2026-12-17,100.0,11862,technicals,H4.highlow52,EXTREME LOW,-1,own,%,99-100,30,29,29
+attention,2,USDSEK,2026-12-16,100.0,12530,technicals,D.ichimoku,CONFLUENCE,1,own,%,99-100,4,4,4
+attention,3,AUDJPY,2026-12-16,100.0,12381,technicals,D.ichimoku,CONFLUENCE,-1,own,%,99-100,1,1,1
+attention,4,France|spread_10y_bund,2026-11-30,99.9,20651,countries,spread_10y_bund.change_3m,EXTREME HIGH,1,fx,%,99-100,0,0,0
+attention,4,France|spread_10y_bund,2026-11-30,99.9,20645,countries,spread_10y_bund.change_3m,EXTREME HIGH,1,equity,%,99-100,0,0,0
+attention,4,France|spread_10y_bund,2026-11-30,99.9,20657,countries,spread_10y_bund.change_3m,EXTREME HIGH,1,yield,bp,99-100,0,0,0
+attention,5,AUDUSD,2026-12-16,99.9,12036,technicals,D.adx,CONFLUENCE,0,own,%,99-100,7,7,7
+attention,6,EURINR,2026-12-17,99.9,11862,technicals,H4.highlow52,EXTREME LOW,-1,own,%,99-100,30,29,29
+attention,7,AUDCHF,2026-12-17,99.7,11895,technicals,H4.outside,RARE EVENT,-1,own,%,99-100,116,116,116
+attention,8,South Korea|trade_balance,2026-11-30,99.5,8802,countries,trade_balance.print,EXTREME HIGH,1,fx,%,99-100,14,14,14
+attention,8,South Korea|trade_balance,2026-11-30,99.5,8801,countries,trade_balance.print,EXTREME HIGH,1,equity,%,99-100,16,15,15
+attention,9,CHFJPY,2026-12-16,99.3,11482,technicals,D.highlow52,RARE EVENT,-1,own,%,99-100,5,5,5
+attention,10,NZDUSD,2026-12-16,98.4,21,analogs,distance,EXTREME HIGH,0,own,%,95-99,230,230,230
+attention,11,Taiwan|monetary_base_gdp_chg12m,2026-10-31,98.2,9381,countries,monetary_base_gdp_chg12m.print,EXTREME LOW,-1,fx,%,95-99,3,3,2
+attention,11,Taiwan|monetary_base_gdp_chg12m,2026-10-31,98.2,9379,countries,monetary_base_gdp_chg12m.print,EXTREME LOW,-1,equity,%,95-99,3,3,3
+attention,11,Taiwan|monetary_base_gdp_chg12m,2026-10-31,98.2,18261,countries,monetary_base_gdp_chg12m.print,EXTREME LOW,-1,yield,bp,95-99,0,0,0
+attention,12,Japan|interbank_3m,2026-11-30,97.6,4300,countries,interbank_3m.print,EXTREME HIGH,1,fx,%,95-99,25,24,24
+attention,12,Japan|interbank_3m,2026-11-30,97.6,4288,countries,interbank_3m.print,EXTREME HIGH,1,equity,%,95-99,25,24,24
+attention,12,Japan|interbank_3m,2026-11-30,97.6,5737,countries,interbank_3m.print,EXTREME HIGH,1,yield,bp,95-99,15,14,14
+attention,13,FTXIN9__USDINR,2026-12-16,97.1,11231,hybrid,excess,FLIP,-1,joint,% strike,95-99,285,285,284
+attention,13,FTXIN9__USDINR,2026-12-16,97.1,11330,hybrid,excess,FLIP,-1,leg_a,%,95-99,52,52,51
+attention,13,FTXIN9__USDINR,2026-12-16,97.1,11241,hybrid,excess,FLIP,1,leg_b,%,95-99,197,197,196
+attention,14,Singapore|ppi,2026-10-31,97.0,6316,countries,ppi.print,EXTREME HIGH,1,fx,%,95-99,9,8,8
+attention,14,Singapore|ppi,2026-10-31,97.0,6303,countries,ppi.print,EXTREME HIGH,1,equity,%,95-99,9,8,8
+attention,15,South Korea|broad_money_gdp_chg12m,2026-10-31,96.4,9276,countries,broad_money_gdp_chg12m.print,EXTREME LOW,-1,fx,%,95-99,1,1,1
+attention,15,South Korea|broad_money_gdp_chg12m,2026-10-31,96.4,9273,countries,broad_money_gdp_chg12m.print,EXTREME LOW,-1,equity,%,95-99,1,1,1
+attention,15,South Korea|broad_money_gdp_chg12m,2026-10-31,96.4,13676,countries,broad_money_gdp_chg12m.print,EXTREME LOW,-1,yield,bp,95-99,0,0,0
+attention,16,EURUSD,2026-12-16,96.3,12353,technicals,D.adx,CONFLUENCE,0,own,%,95-99,2,2,2
+attention,17,Taiwan|broad_money_gdp_chg12m,2026-10-31,95.2,9276,countries,broad_money_gdp_chg12m.print,EXTREME LOW,-1,fx,%,95-99,1,1,1
+attention,17,Taiwan|broad_money_gdp_chg12m,2026-10-31,95.2,9273,countries,broad_money_gdp_chg12m.print,EXTREME LOW,-1,equity,%,95-99,1,1,1
+attention,17,Taiwan|broad_money_gdp_chg12m,2026-10-31,95.2,13676,countries,broad_money_gdp_chg12m.print,EXTREME LOW,-1,yield,bp,95-99,0,0,0
+attention,18,USDTRY,2026-12-16,94.7,47,analogs,dispersion,EXTREME LOW,0,own,%,90-95,49,49,49
+attention,19,EURSEK,2026-12-16,94.6,32,analogs,dispersion,EXTREME HIGH,0,own,%,90-95,358,358,357
+attention,20,USDJPY,2026-12-16,94.2,25,analogs,distance,EXTREME HIGH,0,own,%,90-95,335,335,335
+attention,21,AUDSGD,2026-12-16,96.1,11523,technicals,D.adx,EXTREME HIGH,0,own,%,95-99,18,18,18
+attention,22,SILVER_FUT,2026-12-16,96.0,11480,technicals,D.highlow52,EXTREME LOW,-1,own,%,95-99,46,46,46
+attention,23,CADNOK,2026-12-11,95.7,12149,technicals,W.supertrend,EXTREME HIGH,1,own,%,95-99,2,2,2
+attention,24,USDCNH,2026-12-11,95.7,11978,technicals,W.sma50200,EXTREME LOW,-1,own,%,95-99,20,20,20
+attention,25,DXY,2026-12-16,95.4,12353,technicals,D.adx,CONFLUENCE,0,own,%,95-99,2,2,2
+attention,26,XAGUSD,2026-12-16,94.5,11483,technicals,D.highlow52,EXTREME LOW,-1,own,%,90-95,55,55,54
+attention,27,XOP,2026-12-16,93.6,25,analogs,distance,EXTREME HIGH,0,own,%,90-95,335,335,335
+attention,28,GBPSEK,2026-12-11,93.3,11400,technicals,W.outside,RARE EVENT,1,own,%,90-95,29,29,29
+attention,29,USDNOK,2026-12-16,93.3,12159,technicals,D.ichimoku,CONFLUENCE,1,own,%,90-95,8,8,8
+attention,30,South Korea|broad_money_gdp,2026-10-31,93.1,8820,countries,broad_money_gdp.change_3m,EXTREME LOW,-1,fx,%,90-95,2,2,2
+attention,30,South Korea|broad_money_gdp,2026-10-31,93.1,8819,countries,broad_money_gdp.change_3m,EXTREME LOW,-1,equity,%,90-95,2,2,2
+attention,30,South Korea|broad_money_gdp,2026-10-31,93.1,13621,countries,broad_money_gdp.change_3m,EXTREME LOW,-1,yield,bp,90-95,0,0,0
+attention,31,Taiwan|trade_balance,2026-11-30,92.7,8357,countries,trade_balance.change_3m,EXTREME LOW,-1,fx,%,90-95,2,2,2
+attention,31,Taiwan|trade_balance,2026-11-30,92.7,8354,countries,trade_balance.change_3m,EXTREME LOW,-1,equity,%,90-95,2,2,2
+attention,32,AUDCNH,2026-12-17,92.6,11718,technicals,H4.outside,RARE EVENT,1,own,%,90-95,59,58,58
+attention,33,USDINR,2026-12-11,92.4,23339,technicals,W.sma535,EXTREME LOW,-1,own,%,90-95,0,0,0
+attention,34,BOVESPA,2026-12-16,92.2,11877,technicals,H4.highlow52,EXTREME LOW,-1,own,%,90-95,74,74,73
+attention,35,NZDSEK,2026-12-11,92.0,11400,technicals,W.outside,RARE EVENT,1,own,%,90-95,29,29,29
+attention,36,Malaysia|retail_petrol_price,2026-12-17,92.0,20295,countries,retail_petrol_price.change_3m,EXTREME LOW,-1,fx,%,90-95,0,0,0
+attention,36,Malaysia|retail_petrol_price,2026-12-17,92.0,20289,countries,retail_petrol_price.change_3m,EXTREME LOW,-1,equity,%,90-95,0,0,0
+attention,37,DJU,2026-12-16,91.0,25,analogs,distance,EXTREME HIGH,0,own,%,90-95,335,335,335
+attention,38,India|trade_balance,2026-11-30,90.9,4927,countries,trade_balance.print,EXTREME LOW,-1,fx,%,90-95,8,8,8
+attention,38,India|trade_balance,2026-11-30,90.9,4926,countries,trade_balance.print,EXTREME LOW,-1,equity,%,90-95,8,8,8
+attention,39,EWJ,2026-12-16,90.6,32,analogs,dispersion,EXTREME HIGH,0,own,%,90-95,358,358,357
+attention,40,BRENT_FUT__SX5E,2026-12-16,90.5,11230,hybrid,excess,FLIP,-1,joint,% strike,90-95,1439,1437,1434
+attention,40,BRENT_FUT__SX5E,2026-12-16,90.5,11235,hybrid,excess,FLIP,1,leg_a,%,90-95,953,952,951
+attention,40,BRENT_FUT__SX5E,2026-12-16,90.5,11240,hybrid,excess,FLIP,1,leg_b,%,90-95,967,966,964
+attention,41,XOI,2026-12-16,90.4,25,analogs,distance,EXTREME HIGH,0,own,%,90-95,335,335,335
+attention,42,South Korea|current_account_gdp,2026-09-30,89.9,963,countries,current_account_gdp.print,EXTREME HIGH,1,fx,%,75-90,5,5,5
+attention,42,South Korea|current_account_gdp,2026-09-30,89.9,959,countries,current_account_gdp.print,EXTREME HIGH,1,equity,%,75-90,5,5,5
+attention,43,South Korea|current_account,2026-06-30,89.9,952,countries,current_account.print,EXTREME HIGH,1,fx,%,75-90,11,11,11
+attention,43,South Korea|current_account,2026-06-30,89.9,945,countries,current_account.print,EXTREME HIGH,1,equity,%,75-90,11,11,11
+attention,44,Switzerland|capacity_utilisation,2026-09-30,89.9,6752,countries,capacity_utilisation.change_3m,EXTREME HIGH,1,fx,%,75-90,12,12,12
+attention,44,Switzerland|capacity_utilisation,2026-09-30,89.9,6751,countries,capacity_utilisation.change_3m,EXTREME HIGH,1,equity,%,75-90,12,12,12
+attention,45,South Korea|excess_money_growth,2026-09-30,89.9,8608,countries,excess_money_growth.print,EXTREME LOW,-1,fx,%,75-90,4,4,4
+attention,45,South Korea|excess_money_growth,2026-09-30,89.9,8606,countries,excess_money_growth.print,EXTREME LOW,-1,equity,%,75-90,4,4,4
+attention,45,South Korea|excess_money_growth,2026-09-30,89.9,15596,countries,excess_money_growth.print,EXTREME LOW,-1,yield,bp,75-90,0,0,0
+attention,46,Thailand|private_credit_yoy,2026-06-30,89.9,7910,countries,private_credit_yoy.change_3m,EXTREME HIGH,1,fx,%,75-90,4,4,4
+attention,46,Thailand|private_credit_yoy,2026-06-30,89.9,7907,countries,private_credit_yoy.change_3m,EXTREME HIGH,1,equity,%,75-90,3,3,3
+attention,46,Thailand|private_credit_yoy,2026-06-30,89.9,7913,countries,private_credit_yoy.change_3m,EXTREME HIGH,1,yield,bp,75-90,2,2,2
+attention,47,South Korea|private_credit_gdp,2026-06-30,89.9,4530,countries,private_credit_gdp.change_3m,EXTREME LOW,-1,fx,%,75-90,6,6,6
+attention,47,South Korea|private_credit_gdp,2026-06-30,89.9,4528,countries,private_credit_gdp.change_3m,EXTREME LOW,-1,equity,%,75-90,6,6,6
+attention,47,South Korea|private_credit_gdp,2026-06-30,89.9,19710,countries,private_credit_gdp.change_3m,EXTREME LOW,-1,yield,bp,75-90,0,0,0
+attention,48,BRENT_FUT__DAX,2026-12-16,89.9,11160,hybrid,rho,FLIP,-1,joint,% strike,75-90,382,379,377
+attention,48,BRENT_FUT__DAX,2026-12-16,89.9,11325,hybrid,rho,FLIP,1,leg_a,%,75-90,401,399,394
+attention,48,BRENT_FUT__DAX,2026-12-16,89.9,11323,hybrid,rho,FLIP,1,leg_b,%,75-90,397,393,390
+attention,49,USDTRY__WTI_FUT,2026-12-16,89.8,11159,hybrid,excess,FLIP,-1,joint,% strike,75-90,26840,26825,26777
+attention,49,USDTRY__WTI_FUT,2026-12-16,89.8,11218,hybrid,excess,FLIP,1,leg_a,%,75-90,19129,19119,19096
+attention,49,USDTRY__WTI_FUT,2026-12-16,89.8,11184,hybrid,excess,FLIP,1,leg_b,%,75-90,20321,20309,20277
+attention,50,Taiwan|private_credit_gdp_chg12m,2026-10-31,89.1,4539,countries,private_credit_gdp_chg12m.print,EXTREME LOW,-1,fx,%,75-90,20,20,19
+attention,50,Taiwan|private_credit_gdp_chg12m,2026-10-31,89.1,4531,countries,private_credit_gdp_chg12m.print,EXTREME LOW,-1,equity,%,75-90,20,20,20
+attention,50,Taiwan|private_credit_gdp_chg12m,2026-10-31,89.1,9832,countries,private_credit_gdp_chg12m.print,EXTREME LOW,-1,yield,bp,75-90,3,3,3

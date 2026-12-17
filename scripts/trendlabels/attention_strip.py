@@ -50,6 +50,15 @@ def _strength(h):
     return h["short"] * abs(h["spread_atr"]) if h["spread_atr"] is not None else None
 
 
+# C13 screens these same native distances before replaying the measurement.
+DISTANCES = {
+    "short": _strength,
+    "primary": lambda h: (h["ma20"] - h["ma100"]) / h["atr"] if h["atr"] and h["ma100"] is not None else None,
+    "momentum": lambda h: (h["level"] - h["ma5"]) / h["atr"] if h["atr"] else None,
+    "vix": lambda h: h["level"],
+}
+
+
 def _turn(a, b):
     return a is not None and b is not None and b["mom"] == -2 * b["short"] and a["mom"] != b["mom"]
 
@@ -115,15 +124,27 @@ def _scan(row, bars, cutoff):
             or DIR[last["primary"]].title() != row["primary"] or "Trend " + DIR[last["short"]] != row["short"]):
         return None
     age = max(row["sessions_behind"], lag(cal, day, due))
+    tm = tm1_ensemble(bars, cls == "rates") if asset in TM1 and prev else {}
+    return _measurements(row, dates, slots, tm, cutoff.date(), age, due)
+
+
+def _measurements(row, dates, slots, tm, as_of, age, due, eligible=None):
+    """Score a completed TL1 prefix. Explicit transitions always qualify for scoring."""
+    asset, cls = row["asset"], row["cls"]
+    day = dates[-1]
+    prev, last = slots[-2:]
     extra = dict(instrument=asset, cls=cls, expected=due.isoformat())
     events, candidates = [], []
 
-    def measure(metric, label, function, event=""):
+    def measure(metric, label, event=""):
+        if not event and eligible is not None and metric not in eligible:
+            return
+        function = DISTANCES[metric] if metric != "tm1" else lambda h: tm.get(h["date"])
         name = asset + (" yield" if cls == "rates" and metric != "tm1" else "")
         series = [(d, function(h) if h else None) for d, h in zip(dates, slots)]
         value = series[-1][1]
         candidate = score(value, series[:-1], tab="trend", item_id=asset, label=f"{name} · {label}",
-                          obs_date=day, as_of=cutoff.date(), age=age, stale=bool(age or row["stale"]),
+                          obs_date=day, as_of=as_of, age=age, stale=bool(age or row["stale"]),
                           x={"metric": metric}, min_n=60 if event and metric != "vix" else 252, flip=bool(event))
         if candidate and candidate["signal"]:
             if metric in {"primary", "short", "momentum"}:
@@ -147,31 +168,38 @@ def _scan(row, bars, cutoff):
             flips["mom"] = row["momentum"]
 
     if asset == "VIX":  # This row is percentile only. No VIX level or ATR distance.
-        measure("vix", "close rank", lambda h: h["level"], ", ".join(flips.values()))
+        measure("vix", "close rank", ", ".join(flips.values()))
     else:
-        measure("short", "5/35 strength", _strength, flips.get("short"))
-        measure("primary", "MA20−MA100",
-                lambda h: (h["ma20"] - h["ma100"]) / h["atr"] if h["atr"] and h["ma100"] is not None else None,
-                flips.get("primary"))
-        measure("momentum", "momentum vs MA5",
-                lambda h: (h["level"] - h["ma5"]) / h["atr"] if h["atr"] else None, flips.get("mom"))
+        measure("short", "5/35 strength", flips.get("short"))
+        measure("primary", "MA20−MA100", flips.get("primary"))
+        measure("momentum", "momentum vs MA5", flips.get("mom"))
         combo = _rare_turn(slots)
         if combo:
             extra["rare_turn"] = combo
             events.append(f'{combo["hits"]}/{combo["n"]} prior sessions with a turn against trends this strong')
 
     if asset in TM1 and prev:
-        tm = tm1_ensemble(bars, cls == "rates")
         if dates[-2] in tm and day in tm:
             old, new = _state(tm[dates[-2]]), _state(tm[day])
             basis = {"commodities": "futures", "rates": "yields, bond direction", "fx": "NY roll"}.get(cls, "index")
             extra["tm1"] = dict(previous=old, state=new, basis="TL1 " + basis)
             if old != new:
-                measure("tm1", "TM1 ensemble", lambda h: tm.get(h["date"]),
+                measure("tm1", "TM1 ensemble",
                         f"TM1 replay (TL1 {basis}) {old} → {new}")
     if not candidates:
         return None
     best = max(candidates, key=lambda r: r["score"])
+    if best["signal"] == "FLIP":
+        # Sign the transition in the outcome quote. A TM1 bond upgrade
+        # points to a lower yield. VIX bundles potentially conflicting flips.
+        metric = best["x"]["metric"]
+        if metric == "tm1":
+            extra["direction"] = tl.sign(tm[day] - tm[dates[-2]]) * (-1 if cls == "rates" else 1)
+        elif metric == "vix":
+            extra["direction"] = 0
+        else:
+            field = "mom" if metric == "momentum" else metric
+            extra["direction"] = tl.sign(last[field] - prev[field])
     if row.get("note") == tl.PROVISIONAL:
         events.append("Provisional hourly close")
     best["reason"] = ". ".join([*events, best["reason"]])

@@ -25,7 +25,8 @@ from collections import Counter, defaultdict
 import math
 from pathlib import Path
 
-from attention.hybrid import balanced as balanced
+from attention.forward import attach
+from attention.hybrid import balanced as balanced, normalized
 from attention.score import percentile, weighted
 from . import scanner
 from .monitor import dump
@@ -214,6 +215,12 @@ def build(stage, meta, related, as_of):
         doc = dict(v=1, as_of=str(as_of)[:10], cohort=cohort, signals=list(SIGNALS), labels=LABELS,
                    counts=counts, totals={"unrelated": len(unrelated), "related": len(linked)},
                    rows=unrelated[:TOP], related_rows=linked[:TOP_RELATED])
+        if cohort == "1Y":
+            for rows in (doc["rows"], doc["related_rows"]):
+                derived = attach([normalized(r) for r in rows], doc["as_of"])
+                for original, row in zip(rows, derived):
+                    if "fwd" in row:
+                        original["fwd"] = row["fwd"]
         dump(stage / "evolving" / "attention" / f"{cohort}.json", doc)
         summary[cohort] = len(unrelated)
     return summary
