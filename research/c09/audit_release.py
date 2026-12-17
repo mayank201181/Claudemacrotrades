@@ -499,6 +499,51 @@ def reuse():
     print("Clock and matched-record reuse checks preserve all 23 neighbourhood majorities.")
 
 
+def record_identity():
+    """Validate equality counts and the composition of each recorded discovery trio."""
+    labels = ("counts", "members", "complete", "design")
+    base = keyed("sample_reuse", "batch", "question", "mode", "scope")
+    details = keyed("record_identity", "batch", "question", "mode", "scope")
+    sizes = keyed("distributions", "batch", "mode")
+    for (batch, q, mode, scope), d in details.items():
+        old = base.pop((batch, q, mode, "attempted" if scope == "nonempty" else scope))
+        assert old["matched_unique"] == d["counts"] and old["matched_positive"] == d["counts_positive"]
+        assert d["positive"] == old["positive"]
+        assert d["cells"] == (sizes[batch, mode]["with_episodes"] if scope == "nonempty" else old["cells"])
+        if q:
+            assert all(int(d[k+"_positive"])*2 > int(d[k]) >= 5 for k in labels)
+            assert old["matched_same_as_anchor"] == d["counts_anchor_copies"]
+        for tag in ("", "_positive"):
+            vals = [int(d[k+tag]) for k in labels]
+            assert vals == sorted(vals) and vals[-1] <= int(d["cells" if not tag else "positive"])
+    assert not base
+    assert [int(details["0", "", "both", "rankable"][k]) for k in labels] == [3778695, 3779016, 3864108, 3907311]
+    shifts = keyed("null_top3_b", "draw")
+    ties = keyed("replay_null_draws", "draw")
+    groups = keyed("leader_identity", "draw")
+    assert groups.keys() == shifts.keys() == ties.keys() and len(groups) == 1001
+    for i, v in groups.items():
+        assert v["with_ties"] == ties[i]["cells_at_or_above_third"]
+        n = []
+        for j in range(1, 4):
+            assert v[f"cell_{j}"] == shifts[i][f"cell_{j}"]
+            n.append(int(v[f"n{j}"]))
+        assert 0 <= int(v["intersection"]) <= min(n) and max(n) <= int(v["union"]) <= sum(n)
+        for prefix, limit in (("", 3), ("ties_", int(v["with_ties"]))):
+            counts = [int(v[prefix+k]) for k in ("target", *labels)]
+            assert counts == sorted(counts) and 1 <= counts[0] <= counts[-1] <= limit
+        assert all(int(v[k]) <= int(v["ties_"+k]) for k in ("target", *labels))
+    x = groups.pop("0")
+    assert [int(x[k]) for k in ("n1", "n2", "n3", "union", "intersection", "design", "ties_design",
+                               "with_ties", "target", "ties_target")] == [18, 18, 15, 18, 15, 2, 2, 4, 1, 1]
+    assert sum(int(v["design"]) < 3 for v in groups.values()) == 246
+    assert sum(int(v["members"]) < 3 for v in groups.values()) == 261
+    assert sum(int(v["target"]) == 1 for v in groups.values()) == 68
+    successes = [i for i in groups if float(shifts[i]["sum3"]) >= float(shifts["0"]["sum3"])-1e-12]
+    assert len(successes) == 311 and sum(int(groups[i]["design"]) < 3 for i in successes) == 105
+    print("All 1,001 ranked trios reconcile. The observed three use 18 distinct dates and two designs.")
+
+
 def publication_dates():
     dates = keyed("turn_attribution", "id", "decision")
     now = keyed("odds_now", "id")
@@ -1614,6 +1659,7 @@ def main():
     neighbours()
     horizon_overlap()
     reuse()
+    record_identity()
     publication_dates()
     paths()
     timing()

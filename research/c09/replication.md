@@ -130,6 +130,24 @@ python research/c09/replay_order_check.py --work "$C09_WORK" --order "$C09_WORK/
 
 The [machine-readable comparison](archive_audit.json) includes digests, maximum errors, missing counts and the number outside each tolerance. This exercise verifies the transformation from public clocks and outcomes to the reported discovery evidence. It cannot establish first-release status for a revised input or validate use in a future regime.
 
+### How many comparisons were identical?
+
+**The observed Part B trio covered 18 different peak dates, with 15 appearing in all three entries.** Two cells (55,894 and 88,758) tested a US PMI downturn before the same IP growth peak using algebraically equivalent filters. Each had 15 hits in 18 episodes. The third (4,532,327) added a 10y minus 3m steepening requirement and used 15 of those 18 dates, with 11 hits. The fourth cell tied at the cutoff (4,845,991) was a second copy of the third. These are descriptive features of the discovery search. The [original C08 ranking](replay_selection.md) uses its own filters and counts.
+
+Across the [1,000 shifted trios](leader_identity.csv), 246 reused at least one identical design, 261 repeated a matched date comparison and 68 used one target for all three positions. The 311 trios that reached the observed sum include 105 with an identical design repeated and 206 with three distinct designs. The registered statistic sums positions. Its observed and null values keep the same duplication. No rank is replaced. The first row is observed. The columns prefixed `ties_` also include every cell within 10⁻¹² of third place or above it. The union and intersection count dates across the original three positions only.
+
+| Basis for equality, within a single target and direction | Cells with an episode, counted once per group | Rankable, once per group |
+|---|---:|---:|
+| Same episode dates, hits and pool counts | 7,611,818 | 3,778,695 |
+| Also the same dates and responses in every pool with positive weight | 7,629,156 | 3,779,016 |
+| Also the same eligible dates, responses and activation flags in the full base | 8,743,014 | 3,864,108 |
+| Same release and state design including all fixed rotation inputs | 9,916,685 | 3,907,311 |
+| Original cells | 10,693,082 | 4,308,964 |
+
+The [full counts](record_identity.csv) retain the 16 batches and the 23 local comparisons. All 23 majorities persist under each grouping. For neighbours, copies of the anchor are removed first. Grouping the inputs of a one-sided test can combine clocks that have different signed histories. For example, an opposite and a neutral report both fail to meet the required sign. The stricter signed-clock grouping in [sample_reuse.csv](sample_reuse.csv) distinguishes them. These counts do not measure the number of independent trials.
+
+The [reader](record_identity.py) uses only the signed discovery replays. The [equality check](record_identity.cpp) compares full byte strings, with no loss from hash collisions. A target fixes the ordered opportunities and phase of every date. We record which dates carry positive matching weight, which are cases and their binary responses. The wider record includes every eligible date even when the stratum has no cases. The design holds start year, window, target, state and the unordered pair of release legs fixed. For each leg it compares release dates, required-sign indicators and the complete vector of registered circular offsets. Thus identical designs remain equal under the discovery rotations and state permutations. Different designs may still give the same realised results. The reconstruction checks the six observed counts and matched expectation on every cell and the scores on all 3,138 positions including ties.
+
 ### The five percent boundary
 
 **Use 158,498 for the strict unadjusted count.** The sealed [batch log](sweep_log.csv) and [summary](corrections_b.json) preserve the original 158,638. They used the analytic law in double precision. On all 11,350,976 cells the [integer audit](match_precision.py) rebuilt the within-stratum weights as products of binomial coefficients. It convolved them as integers, then compared 20 times the upper-tail numerator with the denominator before any division. Empty cells have p = 1.
