@@ -2171,6 +2171,9 @@
     return days > 0 ? { day, days, before: [shiftDay(day, -days), shiftDay(day, -1)], after: [shiftDay(end, 1 - days), end] } : null;
   }
   const booked = cards => cards.reduce((a, t) => a + Number(t.result_r), 0);
+  // A sub-cent gap still has a side. Only suppress floating-point residue.
+  const ruleR = x => !Number.isFinite(x) || Math.abs(x) >= .005 ? fmtR(x) :
+    Math.abs(x) < 1e-12 ? fmtR(0) : (x > 0 ? '+' : '') + Number(x.toPrecision(2)) + 'R';
   const probability = t => markedR(t.p) && t.p >= 0 && t.p <= 100;
   const indeterminate = t => /indeterminate/i.test([t.status, t.exit_reason, t.review, t.title,
     t.meta?.exit, t.meta?.exit_note, t.meta?.outcome, t.meta?.result].join(' '));
@@ -2180,7 +2183,9 @@
     if (!markedR(t.target) || !markedR(t.ref) || ![-1, 1].includes(t.direction)) return null;
     const pair = ledger.filter(x => x.d === t.opened && x.covered_by === t.pid && x.verdict === 'carded');
     if (pair.length !== 1 || !sameIdea(pair[0], t)) return null;
-    const fields = pair[0].reason?.match(/\bnear\s+([+-]?[\d.]+)\s+rr\b.*?\bjudged\s+([+-]?[\d.]+)\s+rr\b/i);
+    const reason = pair[0].reason;
+    if (typeof reason !== 'string' || reason.match(/\b(?:near|judged)\s+[+-]?[\d.]+\s+rr\b/gi)?.length !== 2) return null;
+    const fields = reason.match(/\bnear\s+([+-]?[\d.]+)\s+rr\b.*?\bjudged\s+([+-]?[\d.]+)\s+rr\b/i);
     if (!fields || !markedR(fields[1]) || !markedR(fields[2])
         || t.direction * (fields[1] - t.ref) <= 0 || t.direction * (fields[2] - fields[1]) <= 0) return null;
     return +t.target === +fields[1] ? 'near' : +t.target === +fields[2] ? 'far' : null;
@@ -2234,7 +2239,7 @@
       });
       n = selected.length;
       const mean = avg(selected, t => +t.result_r - (cftc ? t.p / 100 * (+t.rr + 1) - 1 : 0));
-      value = (n ? `${fmtR(mean)} per card · gap ${fmtR(mean + (cftc ? .5 : .3))}` : 'no verified tags')
+      value = (n ? `${ruleR(mean)} per card · gap ${ruleR(mean + (cftc ? .5 : .3))}` : 'no verified tags')
         + ` · ${n}/${eligible.length} tagged and usable · subset only`;
       incomplete = true;
       return { n, incomplete, text: `${start} – ${end} · ${value}${invalid ? ` · ${invalid} invalid records` : ''}` };
@@ -2246,11 +2251,11 @@
       const hits = high.filter(t => t.status === 'closed-target').length;
       incomplete ||= rated.length !== n || !high.length;
       if (n) value = (high.length ? `${hits}/${high.length} targets (${pct(hits, high.length)}) · gap ${points(hits - .45 * high.length, high.length)}` : 'no eligible p')
-        + ` · ${n - rated.length} p unknown · total ${fmtR(booked(cards))} · gap ${fmtR(booked(cards) + 5)}`
+        + ` · ${n - rated.length} p unknown · total ${ruleR(booked(cards))} · gap ${ruleR(booked(cards) + 5)}`
         + ` · ${ambiguous.length} indeterminate omitted from calibration only`;
     } else if (r.rid === 'R60') {
       // A logged fill starts the trial clock even if the realised outcome is still unknown.
-      const fills = linear.filter(t => (t.status === 'open' || all.includes(t)) &&
+      const fills = linear.filter(t => (t.status === 'open' || isClosed(t)) &&
         markDay(t.opened) && t.opened >= start && t.opened <= end && (t.log || []).some(l => {
           const tag = /^(?:(P\d+)\s+)?filled \(limit\) at\b/i.exec(l.text);
           const fill = t.filled == null ? l.d : d10(t.filled);
@@ -2263,8 +2268,10 @@
       n = realised.length;
       incomplete ||= n !== sample;
       const mean = avg(realised, t => +t.result_r);
-      value = (n ? `${fmtR(mean)} per card · gap ${fmtR(mean + .3)}` : none)
-        + ` · ${sample} limit fills · ${sample - n} without a booked close in the window`;
+      const readers = fills.filter(t => t.status === 'closed-reader' && d10(t.closed) <= end).length;
+      value = (n ? `${ruleR(mean)} per card · gap ${ruleR(mean + .3)}` : none)
+        + ` · ${sample} limit fills · ${sample - n} without a scorable close in the window`
+        + (readers ? ` · reader exits excluded from realised R ${readers}` : '');
     } else if (r.rid === 'R09') {
       // Before R09, the stored EV does not use R09 payoffs. Rebuild them only for known WITH calls.
       const withCrowd = cards.filter(t => /^with\b/i.test(t.meta?.crowd || ''));
@@ -2273,7 +2280,7 @@
       const mean = avg(selected, t => Number(t.result_r) - adj(t));
       n = selected.length;
       incomplete ||= n < withCrowd.length;
-      if (n) value = `${fmtR(mean)} per card · gap ${fmtR(mean - .5)}`;
+      if (n) value = `${ruleR(mean)} per card · gap ${ruleR(mean - .5)}`;
     } else if (r.rid === 'R30' || r.rid === 'R31') {
       const rows = cards.filter(t => t.tclass === 'thematic');
       n = rows.length;
@@ -2293,15 +2300,15 @@
       const near = group('near'), far = group('far');
       const av = group => avg(group, t => Number(t.result_r));
       incomplete ||= !near.length || !far.length || near.length + far.length !== n;
-      if (n) value = `Far ${fmtR(av(far))} (n=${far.length}) · near ${fmtR(av(near))} (n=${near.length})`
-        + ` · gap ${fmtR(far.length && near.length ? av(far) - av(near) : null)} · ${n - near.length - far.length} unclassified`;
+      if (n) value = `Far ${ruleR(av(far))} (n=${far.length}) · near ${ruleR(av(near))} (n=${near.length})`
+        + ` · gap ${ruleR(far.length && near.length ? av(far) - av(near) : null)} · ${n - near.length - far.length} unclassified`;
     } else if (r.rid === 'R90') {
       const tagged = cards.filter(t => [t.title, t.thesis, t.structure].some(s => {
         const on = /\[laggard (\d{4}-\d\d-\d\d)\]/i.exec(s)?.[1];
         return markDay(on) && on <= t.opened;
       }));
       n = tagged.length;
-      if (n) value = `${fmtR(booked(tagged))} · gap ${fmtR(booked(tagged) + 3)} · retained tags only`;
+      if (n) value = `${ruleR(booked(tagged))} · gap ${ruleR(booked(tagged) + 3)} · retained tags only`;
     }
     return { n, sample, incomplete, text: `${start} – ${end} · n=${n} · ${value}${invalid ? ` · ${invalid} records with unusable dates or outcomes` : ''}` };
   }
@@ -2358,7 +2365,8 @@
       const lines = row.themes.flatMap(t => evidenceText(t.html).split('\n')).filter(s => /\bPBOC fix\b/i.test(s));
       const line = lines[0] || '';
       const d = /\bPBOC fix (\d{4}-\d\d-\d\d):\s*\d+(?:\.\d+)?\s+vs est\s+\d+(?:\.\d+)?\s*=/i.exec(line)?.[1];
-      if (lines.length !== 1 || !markDay(d) || d >= row.d || (line.match(/\bprior\b/gi) || []).length !== 1) return null;
+      if (lines.length !== 1 || !markDay(d) || d >= row.d || d < shiftDay(row.d, -10)
+          || (line.match(/\bprior\b/gi) || []).length !== 1) return null;
       if (/\|\s*prior estimate n\/a\s*(?:\||$)/i.test(line)) return true;
       return /\|\s*prior [+\-−]?\d+(?:\.\d+)?(?: pips)?\s*(?:\||$)/i.test(line) ? false : null;
     }
@@ -2367,8 +2375,12 @@
     if (kind === 'reversals') {
       if (sections.some(s => typeof s.title !== 'string' || !s.title.trim())) return null;
       const blocks = sections.filter(s => /^REVERSALS TODAY(?:$| *[·:|—–(-])/i.test(s.title.trim()));
-      if (!blocks.length) return sections.some(s => /\bREVERSALS TODAY\b/i.test(evidenceText(s.html))) ||
-        !sections.some(s => evidenceText(s.html)) ? null : true;
+      const lines = sections.flatMap(s => evidenceText(s.html).split('\n')).filter(Boolean);
+      const mentions = lines.filter(s => /\bREVERSALS TODAY\b/i.test(s));
+      if (!blocks.length && mentions.length) return mentions.length === 1 &&
+        /^REVERSALS TODAY:\s*trend labels unavailable\s*\(.+\)\s*\.?$/i.test(mentions[0].trim()) ? true : null;
+      if (blocks.length && mentions.some(s => /^\s*REVERSALS TODAY:/i.test(s))) return null;
+      if (!blocks.length) return lines.length ? true : null;
       if (blocks.length !== 1) return null;
       const body = evidenceText(blocks[0].html);
       const text = blocks[0].title + ' ' + body;
@@ -2445,9 +2457,9 @@
   // Count only retained section types and explicit NET tags (questions.ts).
   // Read each authorized edition on demand. Never store or display its body.
   function evidenceText(html) {
-    const arrows = { uarr: '↑', darr: '↓', harr: '↔', nbsp: ' ' };
+    const arrows = { uarr: '↑', darr: '↓', harr: '↔', nbsp: ' ', middot: '·' };
     return html.replace(/<br\s*\/?>|<\/(?:p|li|div|tr|h[1-6])>/gi, '\n').replace(/<[^>]+>/g, '')
-      .replace(/&(nbsp|[udh]arr);/g, (_, name) => arrows[name])
+      .replace(/&(nbsp|middot|[udh]arr);/g, (_, name) => arrows[name])
       .replace(/&#([xX][\da-fA-F]+|\d+);/g, (entity, name) => {
         const n = Number(/^[xX]/.test(name) ? '0' + name : name);
         return n <= 0x10ffff ? String.fromCodePoint(n) : entity;

@@ -401,7 +401,8 @@ test('G10-17 rule-specific denominators, paired tested target labels, signed gap
   assert.match(sample('R60'), /n=1 · \+1.00R per card · gap \+1.30R/);
   assert.match(sample('R65'), /Far \+1.00R \(n=1\) · near -1.50R \(n=1\) · gap \+2.50R/);
   Object.assign(a, {model:'fable', proxy:'X'});
-  for (const mismatch of [{direction:-1}, {model:'opus'}, {proxy:'Y'}]) {
+  for (const mismatch of [{direction:-1}, {model:'opus'}, {proxy:'Y'},
+      {reason:tested[0].reason + ' · revised near 4 rr a · judged 6 rr b'}]) {
     book.tested = [{...tested[0], ...mismatch}, tested[1]];
     assert.match(sample('R65'), /1 unclassified/);
   }
@@ -430,8 +431,22 @@ test('G10-17 R60 fill clock includes a still-open trial and excludes future and 
     }))});
   await render(); await $('[data-check-rule]').onclick();
   const out = $('[data-check-rule] + div').textContent;
-  assert.match(out,/Incomplete comparison.*After .*n=14 · \+1.00R.*15 limit fills · 1 without a booked close/);
+  assert.match(out,/Incomplete comparison.*After .*n=14 · \+1.00R.*15 limit fills · 1 without a scorable close/);
   assert.doesNotMatch(out,/Too early|Sample available/);
+});
+test('G10-17 R60 preserves signed gaps below 0.005R and the fill of a reader exit', t => {
+  const {ruleSample} = desk(t,'review');
+  const trades = Array.from({length:15},(_,i)=>closed('P'+i,-4,-.30,{log:[{d:day(-4),text:'filled (limit) at x'}]}));
+  const read = () => ruleSample(rule('R60'),[{trades}],[day(-5),day(-1)],false);
+  assert.match(read().text,/gap \+0.00R/);
+  trades[0].result_r = -.29;
+  assert.match(read().text,/gap \+0.00067R/);
+  trades[0].result_r = -.31;
+  assert.match(read().text,/gap -0.00067R/);
+  trades[0].status = 'closed-reader';
+  const result = read();
+  assert.ok(result.incomplete && result.sample === 15 && result.n === 14);
+  assert.match(result.text,/reader exits excluded from realised R 1/);
 });
 test('G10-17 R23 cumulative decision clock and comparable target Briers are separate', t => {
   const {ruleSample, ruleTest} = desk(t,'review'), r = rule('R23');
@@ -588,18 +603,19 @@ test('G10-17 prior fix, reversals, Bundle and Angle sweep evidence require legib
     reads++;
     const i = days.indexOf(p_d)-11;
     const prior = i === -1 ? 'prior estimate n/a' : 'prior +7';
-    const t = day(i === -2 ? i : i-1);
+    const t = day(i === -2 ? i : i === -3 ? i-11 : i-1);
     const fix = 'PBOC fix '+t+': 1.0020 vs est 1.0000 = +20 pips | '+prior;
     const lead = i === -3 ? 3 : +(i === -2);
     const sweep = 'Angle sweep: 06:11 SGT · angles 1/3 · blind spots 1 (explained 1) · leads 2 tested 1 carded '+lead;
     const footer = {key:'footer',title:'FOOTER',html:'<p>private</p>'+(i === -1 ? '' : '<p>Bundle: stale</p>')+
-      '<p>'+(i === -4 ? 'Angle sweep: stale' : sweep)+'</p>'};
+      '<p>'+(i === -4 ? 'Angle sweep: stale' : sweep.replaceAll('·','&middot;'))+'</p>'};
     const block = {key:'other',title:'REVERSALS TODAY',html:i === -2 ? 'Trend labels unavailable' : 'No reversals today.'};
+    const fallback = {key:'other',title:'DOLLAR DRIVERS',html:'<p>private</p><p>REVERSALS TODAY: trend labels unavailable (feed)</p>'};
     return {model:p_model,d:p_d,sent_at:instant(i,494), themes:[{html:fix}],
-      sections:i === -1 ? [footer] : i === -5 ? [block] : [block,footer]};
+      sections:i === -1 ? [footer] : i === -5 ? [block] : [i === -3 ? fallback : block,footer]};
   };
-  const expected = [/1\/4 prior estimates unavailable · gap -2 to 3 · 1 unknown/,
-    /2\/5 reversals absent or flagged/,/5\/5 past former target/,/1\/4 Bundle lines absent · gap -25.0 pp to 50% · 1 unknown/,
+  const expected = [/1\/3 prior estimates unavailable · gap -2 to 3 · 2 unknown/,
+    /3\/5 reversals absent or flagged/,/5\/5 past former target/,/1\/4 Bundle lines absent · gap -25.0 pp to 50% · 1 unknown/,
     /1\/2 days reporting a carded lead vs 0 · 3 unknown/];
   await render();
   assert.equal(reads,0);
