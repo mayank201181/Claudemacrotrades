@@ -25,6 +25,8 @@ from collections import Counter, defaultdict
 import math
 from pathlib import Path
 
+from attention.hybrid import balanced as balanced
+from attention.score import percentile, weighted
 from . import scanner
 from .monitor import dump
 
@@ -50,12 +52,7 @@ def _round(v, places=6):
 
 def _percentile(values, current):
     """Share of monthly values at or below the current one (ties count half), in percent."""
-    vals = [v for v in values if v is not None]
-    if len(vals) < 24 or current is None:
-        return None
-    below = sum(v < current for v in vals)
-    equal = sum(v == current for v in vals)
-    return 100.0 * (below + 0.5 * equal) / len(vals)
+    return percentile(values, current, min_n=24)
 
 
 class Charts:
@@ -148,8 +145,8 @@ def evaluate(anchor, adir, partner, ti, full, recent, pctl_j=None, pctl_x=None, 
     significance = min((z or 0) / 4, 1)
     rarity = abs(pc - 50) / 50 if pc is not None else .5
     depth = min(min(recent["effJ"], full["effJ"]) / 30, 1)
-    score = 100 * (.35 * magnitude + .30 * significance + .20 * rarity + .15 * depth)
-    return dict(signal=head, signals=signals, score=round(score, 1), tenor=TENORS[ti],
+    score = weighted(magnitude, significance, rarity, depth)
+    return dict(signal=head, signals=signals, score=score, tenor=TENORS[ti],
                 jf=_round(jf), jr=_round(jr), dj=_round(dj), dleg=_round(dleg), exf=_round(exf),
                 exr=_round(exr), dex=_round(dex), rf=_round(rf, 4), rr=_round(rr, 4), drho=_round(drho, 4),
                 pj=_round(pctl_j, 1), px=_round(pctl_x, 1), hits=int(recent["j"]), win=int(nr),
@@ -220,24 +217,3 @@ def build(stage, meta, related, as_of):
         dump(stage / "evolving" / "attention" / f"{cohort}.json", doc)
         summary[cohort] = len(unrelated)
     return summary
-
-
-def balanced(rows, n=20, per_asset=2):
-    """Shortlist by score with at most per_asset rows per symbol and a fair share per signal (site mirrors this)."""
-    present = {r["signal"] for r in rows}
-    share = max(3, math.ceil(n / max(len(present), 1)) + 1)
-    picked, assets, signals = [], Counter(), Counter()
-    for r in rows:
-        if len(picked) >= n:
-            break
-        if assets[r["a"]] >= per_asset or assets[r["b"]] >= per_asset or signals[r["signal"]] >= share:
-            continue
-        picked.append(r)
-        assets[r["a"]] += 1; assets[r["b"]] += 1; signals[r["signal"]] += 1
-    for r in rows:
-        if len(picked) >= n:
-            break
-        if r not in picked and assets[r["a"]] < per_asset and assets[r["b"]] < per_asset:
-            picked.append(r)
-            assets[r["a"]] += 1; assets[r["b"]] += 1
-    return picked
