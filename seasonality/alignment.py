@@ -7,6 +7,7 @@ from datetime import date
 from functools import lru_cache
 from statistics import median
 
+from history.publication import policy
 from scripts.freshness import is_session
 from . import core
 
@@ -35,7 +36,7 @@ def month_end(s: core.Series, entries, asof: date, years=core.YEARS):
     calendar = s.meta.get("calendar")
     if not calendar or not isinstance(calendar, str):
         return {"unavailable": "Unknown session calendar"}
-    if s.meta.get("cadence") in {"print", "archive"}:
+    if (s.meta.get("cadence") or policy(s.meta)[0]) != "daily":
         return {"unavailable": "No continuous daily schedule", "calendar": calendar}
 
     day_index = {day: i for i,day in enumerate(s.d.astype(object)) if day <= asof}

@@ -35,7 +35,9 @@ def fixture(missing=(), **meta):
 def test_offsets_unknown_calendar_and_missing_anchors():
     for cal in ("", None, "NO_CALENDAR"):
         assert "unavailable" in alignment.month_end(fixture(calendar=cal),[CUT],CUT)
-    assert "unavailable" in alignment.month_end(fixture(cadence="print"),[CUT],CUT)
+    for cadence in ("print","archive","monthly","weekly","unknown"):
+        assert "unavailable" in alignment.month_end(fixture(cadence=cadence),[CUT],CUT)
+    assert "unavailable" in alignment.month_end(fixture(source="EIA"),[CUT],CUT)
     row, first = alignment.month_end(fixture(), [CUT.replace(day=25), CUT.replace(month=1, day=1)],CUT)["entries"]
     assert row["reference"] == str(CUT.replace(day=24)) and first is None
     assert row["left"] == sum(CUT.replace(day=i).weekday()<5 for i in range(26,32))
