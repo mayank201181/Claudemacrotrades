@@ -80,13 +80,23 @@
     const start = Date.parse(`${reportDate}T00:00:00Z`);
     if (!exp || !Number.isFinite(start) || start > now || new Date(start).toISOString().slice(0, 10) !== reportDate)
       return { state: 'unverified', exp };
-    if (reportDate >= exp) return { state: 'ok', exp };
+    if (reportDate > exp || (reportDate >= SEMI && !releaseOf(new Date(start))))
+      return { state: 'unverified', exp };
+    if (reportDate === exp) return { state: 'ok', exp };
     for (let step = 1; step <= 14; step++) {
       const missed = releaseOf(new Date(start + step * 86400000));
       if (missed && missed < rel) rel = missed;
     }
     const days = Math.floor((now - rel) / 86400000);
     return { state: (now - rel) / 86400000 > 3.5 ? 'stale' : 'late', exp, days };
+  }
+
+  function edition(m) {
+    const f = freshness(m.report_date);
+    if (f.state === 'unverified' || !(m.expected_report || m.nikkei)) return f;
+    const generated = Date.parse(m.generated), due = releaseOf(new Date(m.report_date));
+    return !due || !Number.isFinite(generated) || generated < due || generated > Date.now() + 60000
+      ? {state:'unverified',exp:f.exp} : f;
   }
 
   // Both boards can stay open across a release, including the standalone CFTC view.
@@ -237,6 +247,7 @@
   }
 
   function comparisons(rows, slot, m, f, esc, expanded) {
+    if (f.state === 'unverified') return '';
     const date = m.report_date, tff = rows.filter(r => r.report === 'tff');
     if (!m.nikkei && !rows.some(r => r.joint)) return ''; // pre-upgrade publication
     const panel = (id, name, html) => `<details class="cf-compare" id="${id}" ${expanded.has(id) ? 'open' : ''}>
@@ -261,7 +272,7 @@
       const asset = ASSETS.includes(store('cftcAsset')) ? store('cftcAsset') : 'All';
       const slot = SLOTS[store('cftcSlot')] ? store('cftcSlot') : 'spec';
       const sort = ['mkt', 'ext', 'flow'].includes(store('cftcSort')) ? store('cftcSort') : 'mkt';
-      const m = data.meta; const f = freshness(m.report_date);
+      const m = data.meta; const f = edition(m);
       shown = f;
       let rows = data.rows.filter((r) => asset === 'All' || r.asset === asset);
       const g = (r) => group(r, gk(r, slot));
@@ -338,7 +349,7 @@
     function display() {
       draw();
       stopClock = watch(live, dataAt, () => { dataAt = 0; render(el, deps); }, () => {
-        const f = freshness(data.meta.report_date);
+        const f = edition(data.meta);
         if (shown.state !== f.state || shown.days !== f.days) draw();
       });
     }

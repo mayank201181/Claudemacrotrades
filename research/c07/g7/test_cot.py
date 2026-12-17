@@ -1,6 +1,7 @@
 """Synthetic controls for G7-17/18/20. No network."""
 import datetime as dt
 
+import pandas as pd
 import pytest
 
 from cftc_live import build as b
@@ -45,6 +46,26 @@ def synthetic():
                 "lev": {s: j/1000 for j,s in enumerate(d)}, "am": dict.fromkeys(d, .2),
                 "nc": {s: -j/1000 for j,s in enumerate(d)}}
             for i,k in enumerate(["NKY", "NKY_JPY"])}
+
+
+def test_same_week_separate_reports_count_independently():
+    h = synthetic()
+    for key, d in zip(h, ["2026-12-14", "2026-12-16"]):
+        h[key]["dates"].append(d)
+        h[key]["lev"][d] = .25
+    pair = b.compare_markets([],h,d)
+    assert pair["n"] == 155
+    assert all(c["n"] == c["reports"] == 156 and "oi_p" not in c
+               for c in pair["contracts"].values())
+
+
+def test_cannot_choose_between_revisions_or_round_oi_to_force_a_match():
+    row = {b.CODE:"A", b.DATE:dates()[-1], "oi":100}
+    assert len(b.checked(pd.DataFrame([row,row]))) == 1
+    with pytest.raises(ValueError, match="conflicting"):
+        b.checked(pd.DataFrame([row,dict(row,oi=101)]))
+    assert b.eligible_oi(b.counts([100.1,100,100,100]), [100]*4,
+                         [10,101,80,1], [10,2,2,80], [1,0,21,20]) == [None,None,None,100]
 
 
 def test_coverage_uses_exact_dates_and_four_week_window():

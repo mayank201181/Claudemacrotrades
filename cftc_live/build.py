@@ -227,6 +227,21 @@ def counts(values):
             for v in values]
 
 
+def checked(df):
+    """A page overlap is harmless. Conflicting revisions have no reliable precedence."""
+    df = df.drop_duplicates()
+    if df.duplicated([CODE, DATE]).any():
+        raise ValueError("conflicting COT reports for the same contract and date")
+    return df
+
+
+def eligible_oi(primary, own, longs, shorts, spreads):
+    # Compare original denominators before casting legacy output fields to integers.
+    return [a if a and a == b and l is not None and s is not None and sp is not None
+            and max(l, s) + sp <= a else None
+            for a, b, l, s, sp in zip(primary, own, longs, shorts, spreads or [0]*len(primary))]
+
+
 def decompose(dates, wi, wa, oi, longs, shorts, spreads):
     """Two baselines. Explain the numerator at old OI, then revalue today's net at new OI."""
     def valid(i):
@@ -303,11 +318,12 @@ def compare_markets(rows, history, report_date):
     common = set(dates)
     for key in keys:
         h = history.get(key, {})
-        obs = [d for d in dates if d in h.get("lev", {})]
+        own = [d for d in h.get("dates", []) if end-155 <= week(d) <= end]
+        obs = [d for d in own if d in h.get("lev", {})]
         common.intersection_update(obs)
         pair["contracts"][key] = {
             "d": max(h.get("dates", []), default=None),
-            "reports": len(set(dates).intersection(h.get("dates", []))), "n": len(obs),
+            "reports": len(own), "n": len(obs),
             "covered": len(obs) >= 125 and report_date in obs,
         }
     common = sorted(common)
@@ -329,13 +345,13 @@ def build(out_dir):
     for m in MARKETS:
         by_report[m[5]].add(m[2])
         by_report["legacy"].add(m[2])
-    data = {r: fetch(r, codes) for r, codes in by_report.items()}
+    data = {r: checked(fetch(r, codes)) for r, codes in by_report.items()}
 
     rows, hist, latest_all, history = [], {}, [], {}
     for key, name, code, asset, grp, report, note in MARKETS:
         frames = {}
         for r in ("legacy", report):
-            df = data[r][data[r][CODE] == code].drop_duplicates(DATE).set_index(DATE).sort_index()
+            df = data[r][data[r][CODE] == code].set_index(DATE).sort_index()
             frames[r] = df
         base = frames[report]
         if base.empty:
@@ -347,6 +363,7 @@ def build(out_dir):
         wa = week_ago(dates)            # report about one week back, for the one-week change
         wdates = [dates[i] for i in wi]
         oi_all = [int(v) if pd.notna(v) else None for v in base["open_interest_all"]]
+        primary = counts(base["open_interest_all"])
         oi = [oi_all[i] for i in wi]
         oi_present = [v for v in oi if v is not None] if oi[-1] is not None else []
 
@@ -408,9 +425,9 @@ def build(out_dir):
                     g["poi_span"] = ratio["3y"]
             # A missing release or conflicting Legacy denominator cannot explain a TFF change.
             own_oi = counts(df["open_interest_all"])
-            clean = [v if v == x and v else None for v, x in zip(own_oi, oi_all)]
             ls, ss = counts(lng), counts(sht)
             spread = counts(df[SPREAD[gk]]) if SPREAD.get(gk) in df else []
+            clean = eligible_oi(primary, own_oi, ls, ss, spread)
             g["attribution"] = decompose(dates, wi, wa, clean, ls, ss, spread)
             if gk in ("lev", "am", "nc"):
                 matched[gk] = {dates[i]: (ls[i] - ss[i]) / clean[i] for i in wi
@@ -453,6 +470,17 @@ def build(out_dir):
         "series": "statistics and charts use one report per week (the last of each Monday-Sunday week); "
                   "chg = one-week change, chg_last = change since the previous report",
     }
+    # Preserve the existing fields even if an unscheduled edition arrives.
+    # New comparisons require a release known at generation time.
+    pos = dt.date.fromisoformat(report_date)
+    release = release_utc(pos)
+    if not exp or report_date > exp or (pos >= SEMIWEEKLY_FROM and (not release or release > now)):
+        meta.pop("nikkei")
+        for row in rows:
+            if "joint" in row:
+                row["joint"] = {}
+            for g in row["g"].values():
+                g["attribution"] = {}
     import os
     os.makedirs(out_dir, exist_ok=True)
     with open(f"{out_dir}/cftc.json", "w") as f:

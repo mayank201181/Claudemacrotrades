@@ -11,15 +11,15 @@ const row = (key, gap, grp='US') => ({
   g:{lev:{net:8,attribution:{n:150,last:{...change},week:{...change}}},am:{net:null}}
 });
 const fixture = () => ({
-  meta:{report_date:date,generated:date+'T21:00Z',source:'fixture',
+  meta:{report_date:date,generated:'2026-12-16T21:00Z',source:'fixture',
     nikkei:{d:date,last:prev,n:12,contracts:{
       NKY:{d:prev,n:12,reports:12,oi:200,median_oi:250,lev_p:33},
       NKY_JPY:{d:date,n:156,reports:156,covered:true,lev_p:88}}}},
   rows:[row('AAA',30),row('BBB',60),row('BOND',98,'UST')]
 });
-async function run(data) {
+async function run(data, now=Date.parse(data.meta.generated) + 1000) {
   const {window:w} = new JSDOM('<main></main>',{runScripts:'outside-only'});
-  w.Date.now = () => Date.parse(data.meta.generated) + 1000;
+  w.Date.now = () => now;
   w.fetch = async () => ({ok:true,json:() => data});
   w.eval(fs.readFileSync('site/cftc.js','utf8'));
   const el = w.document.querySelector('main'), prefs = new Map();
@@ -27,6 +27,16 @@ async function run(data) {
   await new Promise(resolve => setImmediate(resolve));
   return {el,w};
 }
+test('a premature edition stays unverified even after the scheduled release', async () => {
+  const data = fixture();
+  data.meta.generated = '2026-12-16T20:29Z';
+  for (const minutes of [0,2]) {
+    const {el,w} = await run(data,Date.parse(data.meta.generated)+minutes*60000);
+    assert.equal(el.querySelector('.cf-compare'),null);
+    assert.match(el.textContent,/unverified/i);
+    w.close();
+  }
+});
 test('reported signs, separate spreads, missing legs and changed participant', async () => {
   const data = fixture();
   data.rows[0].g.lev.attribution.last.short = null;

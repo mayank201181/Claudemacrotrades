@@ -255,10 +255,12 @@
     const fail = why => [...lines,why];
     if (release > now) return fail('Scheduled release pending');
     if (!h) return fail('Checking closes…');
-    if (!Number.isFinite(receipt) || receipt < release || receipt > now)
+    if (!Number.isFinite(receipt) || receipt < release || receipt > now ||
+        Date.parse(board?.asof) < release || Date.parse(board?.asof) > now + 60000)
       return fail('Refresh required after scheduled release');
-    const last = points(h).at(-1);
+    const series = points(h), last = series.at(-1);
     if (h.id !== r.id || !r.px_lbl || h.px_lbl !== r.px_lbl || h.rates !== r.rates || typeof r.rates !== 'boolean' ||
+        series.some(([t],i)=>i && t <= series[i-1][0]) ||
         Boolean(r.rates) !== (clock[0] === 'XSIF') || !last || last[0] !== start || last[1] !== readingValue(r))
       return fail('Missing or unmatched series · moves withheld');
     let first, latest;
@@ -274,18 +276,24 @@
     const obs = new Map();
     for (const pair of Array.isArray(h.px) ? h.px : []) {
       if (!Array.isArray(pair)) continue;
-      const [d,v] = pair, x = num(v);
+      const [d,x] = pair;
       // Reject duplicate dates. A running observation cached before its cutoff must not age into a close.
-      obs.set(d, obs.has(d) || x == null || (!r.rates && x <= 0) ? null : x);
+      obs.set(d, obs.has(d) || !Number.isFinite(x) || (!r.rates && x <= 0) ? null : x);
     }
     if (r.px_d && r.px != null && obs.get(r.px_d) !== num(r.px))
       return fail('Quote differs from the board · refresh required');
     const d1 = isoDay(first), d2 = isoDay(latest);
+    const move = (a,b) => r.rates ? 100*(b-a) : 100*(b/a-1);
     const moveText = (a,b) => {
-      const x = r.rates ? 100*(b-a) : 100*(b/a-1);
+      const x = move(a,b);
       return (x > 0 ? '+' : '') + x.toFixed(r.rates ? 1 : 2) + (r.rates ? ' bp' : '%');
     };
     if (obs.get(r.d) == null) return fail(`Missing position close · ${r.d}`);
+    // The board rounds move_since to two decimals. A revised start can
+    // change that move even when the most recent quote is unchanged.
+    if (r.px_d > r.d && obs.get(r.px_d) != null && Number.isFinite(r.move_since) &&
+        Math.abs(move(obs.get(r.d),obs.get(r.px_d)) - r.move_since) > .0050001)
+      return fail('Position close differs from the board · refresh required');
     if (obs.get(d1) == null || closeAt(first,clock) > receipt)
       return fail(`Missing first completed close · ${d1}`);
     lines.push(`Position → first close · ${r.d} → ${d1} · ${moveText(obs.get(r.d),obs.get(d1))}`);

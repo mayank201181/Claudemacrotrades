@@ -7,7 +7,7 @@ const d = '2026-12-08', release = '2026-12-11', monday = '2026-12-14', tuesday =
 const sample = [[d,100],[release,110],[monday,105],[tuesday,84]];
 
 async function render({market='FX_USDJPY',label='USDJPY',date=d,px=sample,now=tuesday+'T22:00Z',
-                       row={},hist={},value=1,recheck}={}) {
+                       row={},hist={},value=1,recheck,asof=now}={}) {
   const {window:w} = new JSDOM('<main></main>',{runScripts:'outside-only', pretendToBeVisual:true});
   w.Date.now = () => Date.parse(now);
   w.eval(fs.readFileSync('site/cftc.js','utf8'));
@@ -18,7 +18,7 @@ async function render({market='FX_USDJPY',label='USDJPY',date=d,px=sample,now=tu
     move_win:1,move_since:2,...row};
   const h = {...common,px,pts:[[date,value]],...hist};
   w.MacroDeskPositioning.render(el,{active:()=>true,esc:String,store:()=>null,
-    rpc:async fn=>fn==='dash_positioning'? {asof:now,rows:[r]} : h});
+    rpc:async fn=>fn==='dash_positioning'? {asof,rows:[r]} : h});
   await flush();
   el.querySelector('tr[data-series]').click();
   await flush();
@@ -69,6 +69,16 @@ test('no backfills for missing or duplicate first close, missing latest or mixed
   assert.match((await render({px:sample.slice(0,-1)})).text,/Missing latest/);
   assert.match((await render({hist:{px_lbl:'JPYUSD'}})).text,/unmatched series/);
   assert.match((await render({row:{px_d:monday,px:99}})).text,/differs/);
+});
+test('a revised starting close, duplicate position or premature board cannot be spliced in',async () => {
+  const row = {px_d:tuesday,px:84,move_since:-16};
+  assert.match((await render({row})).text,/First → latest/);
+  assert.match((await render({row,px:[[d,105],...sample.slice(1)]})).text,/differs/);
+  assert.match((await render({row,hist:{pts:[[d,2],[d,1]]}})).text,/unmatched/);
+  assert.match((await render({row,asof:release+'T20:29Z'})).text,/Refresh required/);
+  const bond = {market:'RT_UST2',label:'2y yield',row:{...row,px:4.2,move_since:20}};
+  assert.match((await render({...bond,px:[[d,4.5],[monday,4.1],[tuesday,4.2]]})).text,/differs/);
+  assert.match((await render({...bond,px:[[d,4],[monday,' '],[tuesday,4.2]]})).text,/Missing first/);
 });
 test('DST, Monday→Wednesday release, no premature close or unverified date',async () => {
   const px = [['2027-03-15',100],['2027-03-17',105]];
