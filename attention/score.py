@@ -7,7 +7,7 @@ availability in the supplied vintage. A revised series cannot recover past vinta
 from __future__ import annotations
 
 from collections.abc import Mapping
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 import json
 import math
 from pathlib import Path
@@ -29,6 +29,26 @@ def session_age(obs_date, as_of):
     start, end = _date(obs_date), _date(as_of)
     weeks, days = divmod(max((end - start).days, 0), 7)
     return weeks * 5 + sum((start.weekday() + i + 1) % 7 < 5 for i in range(days))
+
+
+def expires_at(start, stop, current):
+    """First whole second a monotone venue check fails, capped at stop.
+
+    Callers supply timezone-aware UTC timestamps at whole seconds and the
+    native session calendar. A maximum horizon bounds calendar work.
+    """
+    if start.tzinfo is None or stop.tzinfo is None or start > stop:
+        raise ValueError("Invalid venue clock")
+    if not current(start):
+        return start
+    low, high = 0, int((stop - start).total_seconds())
+    while high - low > 1:
+        mid = (low + high) // 2
+        if current(start + timedelta(seconds=mid)):
+            low = mid
+        else:
+            high = mid
+    return start + timedelta(seconds=high)
 
 
 def _number(v):

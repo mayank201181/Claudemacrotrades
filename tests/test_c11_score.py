@@ -7,10 +7,20 @@ from statistics import mean, median, stdev
 
 import pytest
 
-from attention.score import percentile, report, score, session_age, weighted, write_report
+from attention.score import expires_at, percentile, report, score, session_age, weighted, write_report
 from attention.hybrid import top_rows
 
 DAY = dt.date(2024, 1, 5)
+
+
+def test_next_session_clock_is_bounded_to_the_first_expired_second():
+    start = dt.datetime.combine(DAY, dt.time(17), tzinfo=dt.timezone.utc)
+    stop = start + dt.timedelta(days=32)
+    for seconds in (0, 1, 321, 3601, 86400*3, 86400*33):
+        end = start + dt.timedelta(seconds=seconds)
+        assert expires_at(start, stop, lambda t: t < end) == min(stop, end)
+    with pytest.raises(ValueError):
+        expires_at(stop, start, lambda t: True)
 
 
 def series(values):
