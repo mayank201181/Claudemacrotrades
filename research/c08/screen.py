@@ -87,6 +87,10 @@ def printable(name,df):
     # same-coverage and entire-history comparisons in the FX table.
     if name=="fx_regime_corr":
         df = df.drop(columns=["p_boot","diff_all"])
+    if name=="tail_corr":
+        # Tiny negative estimates from subtraction in the Gaussian probability
+        # when the true joint mass is effectively zero. Display-only correction.
+        df = df.assign(gauss_n=df.gauss_n.clip(lower=0))
     keys = {"turning_point_table":["status",*TKEY,"period","direction","n_events","n_hit","hit_rate",
                                   "null_hit","null_pct","lead_median","lead_min","lead_max","n_turns",
                                   "n_false","false_alarm","null_false","p","q","bh10"],
@@ -113,7 +117,7 @@ def public_csv(df,path,digits):
     d.to_csv(path,index=False,lineterminator="\n",quoting=csv.QUOTE_MINIMAL)
 
 
-def publish(digits=5):
+def publish(digits=4):
     verify()
     tables=grids()
     summary=[]
@@ -135,5 +139,5 @@ def publish(digits=5):
 
 if __name__=="__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("--digits",type=int,choices=[4,5,6],default=5)
+    p.add_argument("--digits",type=int,choices=[4,5,6],default=4)
     publish(p.parse_args().digits)
