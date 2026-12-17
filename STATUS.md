@@ -2455,8 +2455,10 @@ a compliance view). Details in `docs/history.md`.
     pack section B and bundle 2g read it, withheld if over 20 h old. PRs #666-#670 (Codex clear; one P1 fixed: stale
     edition) merged ~19:45 SGT; jobs re-run, first desk edition 20:11 SGT checked; project copies of deskpack, bundle,
     scanner, moves synced. Tuned on his card (PR #681, 20:30 SGT): desk top 10 takes Hybrid rows only when the
-    correlation itself moved; ties at 100 break on move size. OPEN: check the 06:40 SGT edition lands Fri 18 Dec and the
-    Takeaways print section B.
+    correlation itself moved; ties at 100 break on move size. Top 50 on his ask (PR #683, Codex clear, 20:45 SGT): each
+    tab edition and the desk list keep 50, strips show 20 with "Show all 50"; tab cap 8 of the top 20 and 20 of 50; the
+    desk text and so all five Takeaways read the top 20 (5,000 chars). OPEN: check the 06:40 SGT edition lands Fri 18
+    Dec and the Takeaways print section B.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
