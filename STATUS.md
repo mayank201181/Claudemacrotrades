@@ -2385,7 +2385,9 @@ a compliance view). Details in `docs/history.md`.
     the run's 17 Dec edition). OPEN: (a) check the Fri 18 Dec Fable and Opus editions: no pointer outside THEMES, footer
     "themes in attachment:"; (b) DONE 17 Dec 13:08 SGT on his card yes: Code.gs `bodyOf_` now ingests a `*_full.html` attachment when
     present (no inline copy mailed), so the Themes page keeps full themes; edited in "Macro Desk Spec Edits" through the
-    built-in browser, read back; PR #651 (Codex clear) merged; (c) the non-theme sections alone were ~97 KB on 17 Dec, so R33 3(b)-(d) may still trim some lines.
+    built-in browser, read back; PR #651 (Codex clear) merged; the 17 Dec Fable row re-ingested from its full attachment
+    13:27 SGT (no "in the attachment" pointers left on the dashboard); R97 item 6 added the same day on his ask: the attached
+    full edition is always complete, nothing moved to the Drive overflow file instead, no pointers in it; (c) the non-theme sections alone were ~97 KB on 17 Dec, so R33 3(b)-(d) may still trim some lines.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
