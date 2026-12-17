@@ -806,6 +806,33 @@ def release_replay():
     print("Original release coverage and the nine claims uses needing the C08 archive reconcile.")
 
 
+def joint_prefixes():
+    data = list(rows("joint_prefix"))
+    stamp = read("joint_prefix")
+    assert stamp["code"] == sha(ROOT/"joint_prefix.py")
+    assert stamp["sha256"] == sha(ROOT/"joint_prefix.csv")
+    assert not stamp["pilot"] and stamp["start"] < stamp["end"]
+    keys = {(r["anchor"], r["driver"], r["tenor"], r["start"]) for r in data}
+    assert len(keys) == len(data) == 48
+    assert Counter(r["sources"] for r in data) == {"1": 40, "2": 8}
+    for r in data:
+        rates = r["driver"] in ("US2Y", "US10Y")
+        assert (r["sources"] == "2") == rates and (not rates or r["start"] == "1976")
+        assert int(r["differences"]) == 0 and r["first_difference"] == ""
+        assert r["first"] <= r["last"] <= CUT.isoformat()
+        assert 12*int(r["releases"]) <= int(r["monthly_rows"]) <= 24*int(r["releases"])
+        assert rates or (r["lag_over_one_day"] == "0" and r["withheld"] == "0")
+    for field, n in (("releases", 21796), ("monthly_rows", 509856),
+                     ("rows_compared", 122490720), ("differences", 0)):
+        assert sum(int(r[field]) for r in data) == stamp[field] == n
+    count = sum(int(r["monthly_rows"])*int(r["sources"]) for r in data)
+    assert count == stamp["ledger_rows"] == sum(int(r["n"]) for k in ("joint_sources", "joint_1976_sources")
+                                               for r in rows(k)) == 621600
+    assert sum(int(r["lag_over_one_day"]) for r in data) == 1204
+    assert sum(int(r["withheld"]) for r in data) == 4
+    print("All 21,796 joint-market cutoffs reconcile to both source summaries.")
+
+
 def curve_replay():
     """Check release provenance and the dated coverage of actual US inputs."""
     with gzip.open(ROOT/"curve_inputs.csv.gz", "rt") as f:
@@ -957,6 +984,7 @@ def main():
     timing()
     dated_replay()
     release_replay()
+    joint_prefixes()
     curve_replay()
     survey_replay()
     archive(args.full)

@@ -172,6 +172,18 @@ python research/c09/replay_joint.py --work "$C09_WORK" --private "$C09_WORK/join
 | panels.csv | `40352802e4aaae2a650429bac0bd8a66298314d7ceea2fc01dbfec48c04a99ee` |
 | joint.csv | `8a826a7ca4307857588f1c99a0144eb391ec7a2575375d2b49dbfa538f0b3ace` |
 
+### Could later market data change an earlier joint input?
+
+The [truncation check](joint_prefix.py) removed every later observation at each of 21,796 scheduled releases across 48 pair, tenor and starting-year combinations. It rebuilt the full history to that point and compared each month, publication date, value and eligibility flag. **All 122,490,720 comparisons agreed**, including the 624 monthly SPX–DXY inputs for Q17 and 479 SPX–NDX inputs for Q19 at their native 63-session horizon. Many schedules publish on the same day.
+
+This covers 509,856 monthly records before duplicating the eight Treasury schedules that are identical under both starting rules. Counting both copies gives 621,600 records in the two input tables. Treasury publication lags pushed 1,204 scheduled releases beyond the first day after month-end. Four individual rate observations on or before a reference month-end were still unpublished at the corresponding cutoff and were removed from the truncated histories. The exercise tests whether the calculation uses later data. Source revisions remain a separate concern.
+
+[Schedule counts](joint_prefix.csv) · [Run times and hashes](joint_prefix.json)
+
+```sh
+python research/c09/joint_prefix.py --threads 3 --private "$C09_WORK/joint_prefix"
+```
+
 ## Every matching assignment and simulation score
 
 **The two implementations agree on all 25,467,329,132 defined scores.** Every missing score also agreed. No additional random data, tests or holdout observations enter this comparison. [Batch results](vector_check.csv) · [Run times and code digests](draw_check.json) · [Reproduction](README.md#reproduce-discovery-without-quotes)
