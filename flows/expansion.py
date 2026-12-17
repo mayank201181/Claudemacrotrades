@@ -148,6 +148,8 @@ def relay(get=None):
             q = pd.DataFrame(rows, columns=['date', 'flow', 'assets'])
             q.index = pd.to_datetime(q.pop('date'), format='%Y-%m-%d')
             q = q.astype(float)
+            # Freshness comes from the frame's last row: never let null padding count as a report.
+            q = q.loc[:q.flow.last_valid_index()]
             if (not q.index.is_unique or not q.index.is_monotonic_increasing
                     or (q.index.weekday > 4).any() or (q.assets.dropna() < 0).any()
                     or not q.flow.dropna().map(math.isfinite).all()):

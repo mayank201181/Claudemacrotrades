@@ -94,3 +94,12 @@ def test_full_build_uses_relay_when_mufg_refuses(vault, tmp_path, monkeypatch):
 def vault(tmp_path_factory):
     from tests.test_a68_first_run import make_vault
     return make_vault(tmp_path_factory.mktemp('vault'))
+
+
+def test_trailing_null_rows_do_not_advance_freshness():
+    d = doc()
+    for b in d['buckets'].values():
+        b['rows'][-1][1] = None
+    out = expansion.relay(get=lambda url: json.dumps(d).encode())
+    last = d['buckets']['us']['rows'][-2][0]
+    assert all(str(q.index[-1].date()) == last for _, q in out)

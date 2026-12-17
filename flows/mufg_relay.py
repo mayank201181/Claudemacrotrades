@@ -64,7 +64,9 @@ def build(get=download, now=None):
                                for f in members}).sum(axis=1, min_count=1)
         first = flow.first_valid_index()
         series = []
-        for d in days[days >= first]:
+        # Trailing nulls (a lagging class) are not new reports: stop at the last complete day.
+        last = flow.last_valid_index()
+        for d in days[(days >= first) & (days <= last)]:
             v, a = flow.get(d), assets.get(d)
             series.append([d.date().isoformat(),
                            round(float(v), 9) if pd.notna(v) and math.isfinite(v) else None,
