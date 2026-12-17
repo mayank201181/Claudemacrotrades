@@ -6,7 +6,7 @@ The bridge checks explicit Singapore timestamps against the clock and each other
 
 **G9-14.** In a Historical data table, choose an end and expand the percentile comparison. The target is the last observed close in the extract. Both samples begin with the first visible close and exclude quarantined dates. The full rank uses all current observations, the truncated rank only those through the target. Both count ties in full. A holiday can put the target before the requested end. Later revisions can enter both samples. CSV, individual and aligned XLSX sheets carry both coverage spans, target dates and counts. Curve snapshots require the actual common date for each tenor.
 
-Neither sample includes a date beyond today in Singapore or beyond the completed session supplied by any contributing instrument. A target beyond either cutoff has no percentile.
+Neither sample includes a date beyond today in Singapore or beyond the completed session supplied by any contributing instrument. A target beyond either cutoff has no percentile. Both labelled samples follow the existing timestamp in each series’ **As of** cell. The date header stays in row 13 plus any existing quarantine rows.
 
 **G9-15.** Hover over the Historical data tab, focus it with the keyboard or tap the active tab again. Each source shows newly late / recovered / still missing. A late or failed series counts once. Sparse prints age separately and a publication pause keeps its effective due date. The publisher compares series membership and deadlines inside the existing History process, only after index acceptance. It exports dates, counts and fixed labels. It never exports member sets.
 

@@ -83,6 +83,25 @@ test('range and both export formats carry the actual date, pre-range prefix and 
     assert.doesNotMatch(text,/NaN|undefined/);
   }
 });
+test('rank metadata preserves the CSV and workbook offsets with and without quarantines',async t=>{
+  const w=setup(t), exp=w.MacroDeskHistoryExport;
+  const item=fixture([[date(14),4],[date(15),5],[date(16),6]]);
+  for (const n of [0,1]) {
+    item.meta.quarantine=n?[{date:date(15),source:'Fixture',reason:'hold',action:'quarantine'}]:[];
+    const ranked={...item,rankNotes:w.MacroDeskHistory.rankNotes(item.data,item.meta,date(16))};
+    const lines=async x=>(await exp.csvFile(x).text()).trimEnd().split('\r\n');
+    const original=await lines(item), updated=await lines(ranked);
+    assert.match(updated[11],/As of.* \| Full percentile · .* \| End percentile · /);
+    assert.equal(updated[11].split('","')[1].split(' | ')[0],original[11].split('","')[1]);
+    assert.deepEqual(updated.slice(0,11),original.slice(0,11));
+    assert.deepEqual(updated.slice(12),original.slice(12));
+    assert.match(updated[12+n],/^"Date"/);
+    const xml=await exp.workbook([ranked]).text();
+    assert.equal(xml.split('<c r="A'+(13+n)+'" t="inlineStr" s="2"><is><t>Date</t>').length-1,2);
+    assert.equal(xml.split('\nFull percentile · ').length-1,2);
+    assert.equal(xml.split('\nEnd percentile · ').length-1,2);
+  }
+});
 test('curve workbook uses complete tenor samples, no substitution when selected quote missing',t=>{
   const w=setup(t);
   const leg=fixture([1,2,3,4].map(d=>[date(d),d]));

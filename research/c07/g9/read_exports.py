@@ -14,10 +14,11 @@ def check_xlsx(file, expected):
         assert book.sheetnames == ["UNIT", "Closes"]
         for sheet in book:
             rows = list(sheet.values)
-            assert [list(r[:2]) for r in rows[12:14]] == [r[:2] for r in expected[12:14]]
-            assert rows[14][0] == "Date"
-            assert [r[0].date().isoformat() for r in rows[15:]] == [r[0] for r in expected[15:]]
-            assert [r[-1] for r in rows[15:]] == [float(r[-1]) for r in expected[15:]]
+            assert [r[0] for r in rows[:13]] == [r[0] for r in expected[:13]]
+            assert rows[11][1].splitlines() == expected[11][1].split(" | ")
+            assert rows[12][0] == "Date"
+            assert [r[0].date().isoformat() for r in rows[13:]] == [r[0] for r in expected[13:]]
+            assert [r[-1] for r in rows[13:]] == [float(r[-1]) for r in expected[13:]]
     finally:
         book.close()
 
@@ -29,9 +30,10 @@ if __name__ == "__main__":
                        env=dict(os.environ, C07_EXPORT_DIR=tmp), check=True)
         with (root / "single.csv").open(encoding="utf-8-sig", newline="") as stream:
             data = list(csv.reader(stream))
-        assert len(data) == 17
-        assert [r[0] for r in data[12:15]] == ["Full percentile", "End percentile", "Date"]
-        assert "n=5" in data[12][1] and "n=3" in data[13][1] and "No archived vintage" in data[13][1]
+        assert len(data) == 15 and [r[0] for r in data[11:13]] == ["As of", "Date"]
+        clock, full, end = data[11][1].split(" | ")
+        assert clock and full.startswith("Full percentile · ") and "n=5" in full
+        assert end.startswith("End percentile · ") and "n=3" in end and "No archived vintage" in end
         out = root / "roundtrip"
         out.mkdir()
         # This basket has one member with exactly the same selected dates.
@@ -41,4 +43,4 @@ if __name__ == "__main__":
         subprocess.run(["soffice", "-env:UserInstallation=" + (root / "profile").as_uri(), "--headless",
                         "--convert-to", "xlsx", "--outdir", str(out), str(single)], check=True, timeout=300)
         check_xlsx(out / single.name, data)
-        print("CSV, single and basket XLSX · both rank rows, labels, aligned closes and dates survived")
+        print("CSV, single and basket XLSX · both ranks, original header offsets, aligned closes and dates survived")
