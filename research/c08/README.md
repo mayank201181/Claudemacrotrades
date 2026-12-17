@@ -25,6 +25,13 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 python research/c08/freeze.py public
 python research/c08/run_current.py
 python research/c08/check_public.py
+```
+
+The synthetic tests also import the repository's `technicals/` and `scripts/trendlabels/` packages, plus the pinned C01 methods. In a shallow clone, fetch that one object if absent. No observation cache is needed.
+
+```bash
+c01=$(python -c 'import json; print(json.load(open("research/c08/revisions.json"))["astra/c01-regime-signals"])')
+git cat-file -e "$c01:research/c01/features.py" 2>/dev/null || git fetch --no-tags --depth=1 origin "$c01"
 python -m pytest -p no:cacheprovider -q -W error research/c08/test_scan.py research/c08/test_confirmation.py research/c08/test_stabilisation.py
 ```
 
