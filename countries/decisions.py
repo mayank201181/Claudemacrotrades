@@ -201,8 +201,15 @@ def attach(rows, snap, euro, decided, untimed):
             seen = datetime.fromisoformat(p['news_utc'])
             local = seen.astimezone(ZoneInfo(p['tz']))
             if seen <= now and local.date().isoformat() == p['date']:
-                stamp.update(news_local=local.strftime('%H:%M:%S %Z'),
+                city = p['tz'].split('/')[-1].replace('_', ' ')
+                stamp.update(news_local=local.strftime('%H:%M:%S ')+city,
                              news_sgt=seen.astimezone(SGT).strftime('%Y-%m-%d %H:%M:%S'))
+                # Supplementary timing cannot lift the completed-local-day gate.
+                if (re.fullmatch(r'(?:[01]\d|2[0-3]):[0-5]\d', p.get('reference') or '')
+                        and p.get('reference_kind') and p.get('reference_url')):
+                    guide = release_clock(p['date'], p['reference'], p['tz'], seen)
+                    if guide:
+                        stamp.update(reference_local=p['reference']+' '+city, reference_sgt=guide['sgt'])
         s = snap['series'].get(c + '/policy_rate', {})
         day = s.get('observation_date')
         if (not day or day > snap['as_of'] or s.get('unit') != '% p.a.' or not all(

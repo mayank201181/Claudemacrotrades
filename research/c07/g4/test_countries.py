@@ -166,6 +166,29 @@ def test_decision_sgt_rollover_ambiguity_and_unconfirmed_moves(monkeypatch):
     assert not attached('2025-01-23T05:00:00+00:00')
 
 
+def test_reported_time_cannot_open_the_release_gate_or_pass_a_conflicting_wire(monkeypatch):
+    import decisions as d
+    record = dict(date='2025-03-06', clock='', tz='Asia/Seoul', previous='2025-01-09',
+                  instrument='Test', prior=3, bp=0, rate=3, effective='', news_link='wire',
+                  reference='09:30', reference_kind='usual release ≈', reference_url='context',
+                  news_utc='2025-03-06T00:31:04+00:00')
+    monkeypatch.setattr(d, 'archive', lambda _: {'Test': record})
+    daily = dict(unit='% p.a.', value=3, observation_date=record['date'], state='ok', frequency='daily')
+    def read(stamp):
+        row = dict(c='Test', i='policy_rate')
+        snap = dict(series={'Test/policy_rate':daily}, as_of='2025-03-07', fetch_utc=stamp)
+        d.attach([row], snap, set(), {}, {})
+        return row.get('decision')
+    assert read('2025-03-06T14:59:59+00:00') is None
+    p = read('2025-03-06T15:00:00+00:00')
+    assert 'local' not in p and 'sgt' not in p
+    assert p['reference_local'] == '09:30 Seoul' and p['reference_sgt'] == '2025-03-06 08:30'
+    assert p['news_sgt'] == '2025-03-06 08:31:04'
+    for value in ('09:32', '25:00', 'TBC', ''):
+        record['reference'] = value
+        assert 'reference_sgt' not in read('2025-03-06T15:00:00+00:00')
+
+
 def test_implementation_note_must_confirm_fed_range():
     import decisions as d
     statement = ('February 19, 2025 For release at 2:00 p.m. EST '

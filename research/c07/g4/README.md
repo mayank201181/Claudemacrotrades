@@ -24,6 +24,9 @@ The supplementary Mexican Senate calendar uses its published HTTP URL and suppor
 For G4-24, `fiscal_prints.py` specifies the two IMF text ranges and requires the exact C06 hashes.
 For `PHnews`, `KRnews` and `TWnews` use the public article's Exa search record with URL, ISO publication timestamp and text.
 These are timestamps of independent reports of the decision. They do not determine release eligibility or fill the official time.
+Three other articles supply timing context. Reuters via Business Recorder describes the BSP statement schedule.
+EToDay reports the usual approximate time for the Korean result, and CM Media reports the Taipei briefing time.
+The publisher keeps all three separate from the later news timestamps and requires the completed local day.
 Japan's statement gives its own release time in the final section.
 
 For `jpPoll`, `ukPreview` and `zaPoll` retain the matching search receipt's full ISO `Published` timestamp

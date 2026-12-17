@@ -75,6 +75,10 @@ for r in pairs:
     if p.get('news_link'):
         assert 'local' not in p and 'sgt' not in p
         assert p['news_local'] and p['news_sgt'] and p['news_utc']
+        assert p['reference_url'] != p['news_link'] and p['reference_kind'] and p['reference_local']
+        local = datetime.fromisoformat(p['date']+'T'+p['reference']).replace(tzinfo=ZoneInfo(p['tz']))
+        assert local.astimezone(d.SGT).strftime('%Y-%m-%d %H:%M') == p['reference_sgt']
+        assert local <= datetime.fromisoformat(p['news_utc'])
     if r['c'] == 'Japan':
         assert p['kind'] == 'release' and p['time_source'] == p['link']
 print('G4-22', len(pairs), 'decision pairs, earlier fixings',

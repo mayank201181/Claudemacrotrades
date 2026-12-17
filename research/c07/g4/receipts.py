@@ -29,6 +29,7 @@ for c, p in policy.items():
         files[effective[c]] = p['evidence']
     if p.get('news_link'):
         files[{'South Korea':'KRnews', 'Taiwan':'TWnews', 'Philippines':'PHnews'}[c]] = p['news_link']
+        files[{'South Korea':'KRschedule', 'Taiwan':'TWbriefing', 'Philippines':'PHschedule'}[c]] = p['reference_url']
 
 names = {'Japan': ('jp', 'jpp', 'jpTiming'), 'South Africa': ('za', 'zas', ''),
          'Canada': ('Canada building permits', 'caPdf', ''), 'New Zealand': ('nzn', 'nzJun', ''),

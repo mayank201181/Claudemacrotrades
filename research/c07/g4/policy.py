@@ -177,7 +177,7 @@ def pair(c):
     wires = {'South Korea': ('KRnews', r'기준금리 연 ([\d.]+)%로'),
              'Taiwan': ('TWnews', r'分別維持年息([\d.]+)%'),
              'Philippines': ('PHnews', r'to ([\d.]+) per cent on Thursday')}
-    news_utc, news_link = '', ''
+    news_utc, news_link, reference, reference_kind, reference_url = ('',)*5
     if c in wires and not clock:
         name, pattern = wires[c]
         news_link, news = source(name)
@@ -185,10 +185,28 @@ def pair(c):
         evidence_time = datetime.fromisoformat(get(r'Published: (\d{4}-\d\d-\d\dT[\d:.]+Z)', news))
         assert evidence_time.astimezone(ZoneInfo(tz)).date() == d
         news_utc = evidence_time.isoformat()
+        # These sources describe the event, independently of when the wire
+        # carried the result. None proves the time of the bank's posting.
+        if c == 'Philippines':
+            reference_url, report = source('PHschedule')
+            assert 'Published: 2025-08-27' in report and 'Author: Reuters' in report
+            hhmm = get(r'stance statement will be published at (\d+:\d+) p.m. Manila time \(0630 GMT\)', report)
+            reference, reference_kind = datetime.strptime(hhmm+' PM', '%I:%M %p').strftime('%H:%M'), 'statement schedule'
+        if c == 'South Korea':
+            reference_url, report = source('KRschedule')
+            assert '입력 '+str(d)+' 05:00' in report and '오전 9시' in report
+            hhmm = get(r'통상 (\d+시 \d+분)을 전후해 회의 결과가 공개된다', report)
+            reference, reference_kind = datetime.strptime(hhmm, '%H시 %M분').strftime('%H:%M'), 'usual release ≈'
+        if c == 'Taiwan':
+            reference_url, report = source('TWbriefing')
+            assert 'Published: '+str(d) in report and str(d)+' 17:09' in report
+            hour = get(r'下午(\d+)點央行總裁楊金龍正式開記者會，宣布利率維持不變', report)
+            reference, reference_kind = datetime.strptime(hour+' PM', '%I %p').strftime('%H:%M'), 'reported briefing'
+        assert reference and reference <= evidence_time.astimezone(ZoneInfo(tz)).strftime('%H:%M')
     return dict(country=c, instrument=RULES[c][0], date=d, rate=rate, previous=prior, prior=v,
                 bp=bp, quoted='yes' if quoted else '', effective=effective, clock=clock, kind=kind, tz=tz, link=url, prior_link=old,
                 evidence=evidence, time_source=clock_link, news_utc=news_utc, news_link=news_link,
-                evidence_after=evidence_after)
+                evidence_after=evidence_after, reference=reference, reference_kind=reference_kind, reference_url=reference_url)
 
 
 def checked(name, token):

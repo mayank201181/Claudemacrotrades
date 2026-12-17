@@ -58,6 +58,17 @@ test('Decision and previous release are separate from the dated fixing', async t
   assert.equal(panel.querySelector('b'), null);
 });
 
+test('A reported schedule, actual news time and unknown official time remain distinct', async t => {
+  const decision = {instrument:'Test',date:'2025-03-06',rate:3,prior:3,previous:'2025-01-09',bp:0,
+    basis:'daily',observed:'2025-03-06',fixing:3,reference_kind:'usual release ≈',reference_local:'09:30 Seoul',
+    reference_sgt:'2025-03-06 08:30',reference_url:'https://test.invalid/schedule',
+    news_local:'09:31:04 KST',news_sgt:'2025-03-06 08:31:04',news_link:'https://test.invalid/wire'};
+  const panel = await view(t, {i:'policy_rate',b:'policy',decision});
+  assert.match(panel.textContent,/Official time unverified.*usual release ≈ 09:30 Seoul.*08:30 SGT.*news report.*08:31:04 SGT/);
+  assert.equal(panel.querySelector('a[href$="/schedule"]').textContent,'usual release ≈ 09:30 Seoul / 2025-03-06 08:30 SGT');
+  assert.match(panel.querySelector('a[href$="/wire"]').textContent,/^news report/);
+});
+
 test('Dated notices make the reported prior, revised prior and public forecast distinct', async t => {
   const notice = {issuer: 'Public office', measure: 'cash earnings', unit: '% y/y', period: '2025-08-31',
     released: '2025-10-08', kind: 'posted', local: '09:00 JST', sgt: '2025-10-08 08:00', value: 2.1,
