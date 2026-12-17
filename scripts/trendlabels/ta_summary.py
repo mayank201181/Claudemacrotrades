@@ -193,6 +193,7 @@ def build(panel):
         elif gap["last_bar_date"] != row["last_bar_date"]:
             gap.update(status="clock_mismatch", flag=None, **{"1d": None, "5d": None})
     doc["changes"] = build_changes(doc, panel.states)
+    doc["catalyst_metrics"] = m.catalyst_metrics(panel.frames, rows)
     return doc
 
 

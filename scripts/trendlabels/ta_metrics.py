@@ -130,6 +130,72 @@ def measurements(frame, bp=False):
                 rv20=dict(pct=vp, n=vn, basis="bp" if bp else "return"))
 
 
+def catalyst_metrics(frames, rows):
+    """Publish C14 turns, exceptional moves and peer correlations. No levels or paths.
+
+    Countries and CFTC quote the currency long vs USD, so calculate the
+    reciprocal crosses and volatility separately where the screen quotes USD first.
+    """
+    from itertools import combinations
+
+    signals, returns = {}, {}
+    for row in rows:
+        asset = row["asset"]
+        if row["status"] != "fresh" or row["sessions_behind"] or row.get("bar_note"):
+            continue
+        closes = frames[asset].close.tail(91)
+        if len(closes) < 21 or closes.index[-1].date().isoformat() != row["last_bar_date"]:
+            continue
+        # Keep the uninterrupted tail, including holiday gaps but never a long outage.
+        gaps = np.flatnonzero(np.diff(closes.index) > np.timedelta64(14, "D"))
+        if len(gaps):
+            closes = closes.iloc[gaps[-1] + 1:]
+        if len(closes) < 21:
+            continue
+        bp = row["rv20"]["basis"] == "bp"
+        series = {asset: closes}
+        if row["cls"] in FX and asset.startswith("USD") and len(asset) == 6 and (closes > 0).all():
+            series[asset[3:] + "USD"] = 1 / closes
+        for symbol, x in series.items():
+            subset = x.tail(10).to_numpy(dtype=float)
+            distance = subset[4:] - np.lib.stride_tricks.sliding_window_view(subset, 5).mean(axis=1)
+            # Match the C13 rate-book tolerance for an exact tie.
+            distance[np.abs(distance) <= 1e-12] = 0
+            a, b = distance[:-1], distance[1:]
+            turns = np.select([(a <= 0) & (b > 0), (a >= 0) & (b < 0)], [1, -1], 0)
+            recent = next((int(v) for v in turns[::-1] if v), 0)
+            daily = x.diff().round(10) if bp else 100 * x.diff() / x.shift().abs().replace(0, np.nan)
+            move = x.iloc[-1] - x.iloc[-6]
+            if bp:
+                move = round(move, 10)
+            else:
+                move = 100 * move / abs(x.iloc[-6]) if x.iloc[-6] else np.nan
+            sd = daily.tail(20).std(ddof=1, skipna=False)
+            z = move / (sd * math.sqrt(5)) if sd > 1e-12 else np.nan
+            signals[symbol] = dict(asset=asset, turn=int(turns[-1]), recent=recent,
+                                   ma_side=int(np.sign(distance[-1])),
+                                   run5_sd=scalar(z, 6) if abs(z) >= 1.5 else None, peers={})
+            returns[symbol] = daily
+    # Exactly the last 60 overlapping observations. Different holidays
+    # cannot be filled with zero returns or aligned by row number.
+    panel = pd.DataFrame(returns).sort_index()
+    values = {name: panel[name].to_numpy() for name in panel}
+    for left, right in combinations(sorted(values), 2):
+        a, b = values[left], values[right]
+        common = np.flatnonzero(np.isfinite(a) & np.isfinite(b))[-60:]
+        if (len(common) < 60 or np.diff(panel.index[common]).max() > np.timedelta64(14, "D")
+                or (panel.index[-1] - panel.index[common[-1]]).days > 7):
+            continue
+        x, y = a[common], b[common]
+        x, y = x - x.mean(), y - y.mean()
+        scale = math.sqrt((x @ x) * (y @ y))
+        if scale and x @ y >= .5 * scale:
+            rho = scalar((x @ y) / scale, 6)
+            signals[left]["peers"][right] = rho
+            signals[right]["peers"][left] = rho
+    return signals
+
+
 def year_range(x):
     """52 calendar weeks including the current session, most recent ties win."""
     start = x.index[-1] - pd.Timedelta(weeks=52)

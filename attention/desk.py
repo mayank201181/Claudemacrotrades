@@ -2,8 +2,9 @@
 
     python -m attention.desk --out OUT [--root LOCAL_MIRROR | --feeds TEMP]
 
-Each branch contributes one file. A local mirror uses subdirectories named
-after SOURCES (no -data suffix). Never read a cache of raw market series here.
+The C11 ranking takes one alert file per branch. C14 reads additional public
+statistics and calendar files only after selection. A local mirror uses
+subdirectories named after each branch without the -data suffix.
 """
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
@@ -22,7 +23,7 @@ from cftc_live.schedule import expected_report
 from .feeds import last_close
 from .forward import attach, direction
 from .hybrid import top_rows
-from .score import TOP, report, session_age, write_report
+from .score import TOP, big_change, report, session_age, write_report
 
 SGT = ZoneInfo("Asia/Singapore")
 RAW = "https://raw.githubusercontent.com/mayank201181/Claudemacrotrades"
@@ -152,7 +153,31 @@ def _row(r, source, day, built, now):
     return item
 
 
-def _source(source, doc, now):
+def _changes(source, doc, rows, day, built, now):
+    """Recheck below-cutoff changes without adding any to the C11 competition."""
+    if source == "hybrid":
+        # The public 1Y file already contains the full pool behind the
+        # balanced twenty. Preserve the desk correlation and asset filters.
+        try:
+            changes = top_rows(doc, correl_only=True, shortlist=False)
+        except (TypeError, KeyError, ValueError, OverflowError, IndexError, AttributeError):
+            return
+    else:
+        changes = doc.get("extra_changes", [])
+        if not isinstance(changes, list) or len(changes) > doc["count"] - len(rows):
+            return
+    seen = {r["id"] for r in rows if isinstance(r, dict) and isinstance(r.get("id"), str)}
+    for candidate in changes:
+        try:
+            row = _row(candidate, source, day, built, now)
+            if row and big_change(row) and row["id"] not in seen:
+                seen.add(row["id"])
+                yield row
+        except (TypeError, KeyError, ValueError, OverflowError, IndexError, AttributeError):
+            continue
+
+
+def _source(source, doc, now, *, peer_rows=None):
     day = _date(doc["as_of"])
     if day > now.date():
         raise ValueError("Future edition")
@@ -185,6 +210,9 @@ def _source(source, doc, now):
             continue
         if row:
             valid.append(row)
+    if peer_rows is not None:
+        peer_rows.extend(valid)
+        peer_rows.extend(_changes(source, doc, rows, day, built, now))
     meta["eligible"] = len(valid)
     if rows and not valid:
         meta["state"] = "invalid" if meta["invalid"] else "expired"
@@ -197,7 +225,7 @@ def _size(r):
     return max((abs(v) for v in vals if _number(v)), default=0.0)
 
 
-def build(docs, now):
+def build(docs, now, *, peer_rows=None):
     if not now.tzinfo:
         raise ValueError("Require a dated cutoff with zone")
     now = now.astimezone(SGT)
@@ -205,7 +233,7 @@ def build(docs, now):
     for source in SOURCES:
         doc = docs.get(source)
         try:
-            rows, sources[source] = _source(source, doc, now)
+            rows, sources[source] = _source(source, doc, now, peer_rows=peer_rows)
         except (KeyError, TypeError, ValueError, IndexError, AttributeError, OverflowError):
             sources[source] = {"state": "missing" if doc is None else "invalid"}
             continue
@@ -315,11 +343,20 @@ def main():
     if args.now and not args.root:
         p.error("--now requires --root")
     docs = collect(args.root, args.feeds)
-    doc = build(docs, _time(args.now) if args.now else datetime.now(SGT))
+    peers = []
+    doc = build(docs, _time(args.now) if args.now else datetime.now(SGT), peer_rows=peers)
     text = render(doc)
     write_report(args.out / "desk_attention.json", doc)
     (args.out / "desk_attention.txt").write_text(text, encoding="utf-8")
     print(text.splitlines()[0])
+    # C14 must never cost the C11 edition: report and carry on without it.
+    try:
+        from .catalysts import publish
+        publish(doc, peers, args.root, args.out)
+    except Exception as exc:  # noqa: BLE001
+        for name in ("potential_trades.json", "potential_trades.txt"):
+            (args.out / name).unlink(missing_ok=True)
+        print(f"POTENTIAL TRADES skipped: {type(exc).__name__}: {exc}")
 
 
 if __name__ == "__main__":

@@ -8,6 +8,7 @@ from zoneinfo import ZoneInfo
 
 SEMIWEEKLY_FROM = dt.date(2026, 12, 14)  # first Monday report, released Wed 16 Dec 2026
 NY = ZoneInfo("America/New_York")
+WIN = {"1y": 52, "3y": 156, "5y": 260}  # one chart point per Monday–Sunday week
 # CFTC tentative dates, through 2027. Mirror in site/cftc.js.
 # https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm
 RELEASE_SHIFT = {
@@ -15,6 +16,11 @@ RELEASE_SHIFT = {
     dt.date(2027, 6, 16): dt.date(2027, 6, 21), dt.date(2027, 11, 10): dt.date(2027, 11, 15),
     dt.date(2027, 11, 24): dt.date(2027, 11, 29), dt.date(2027, 12, 22): dt.date(2027, 12, 27),
 }
+
+
+def week(d):
+    day = dt.date.fromisoformat(d)
+    return (day.toordinal() - 1) // 7  # Monday = day 1
 
 
 def release_utc(pos):

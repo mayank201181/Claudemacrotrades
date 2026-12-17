@@ -152,7 +152,9 @@ def test_cli_offline_and_deterministic_ties(tmp_path, monkeypatch):
     d = json.loads((out / "desk_attention.json").read_text())
     assert [r["tab"] for r in d["rows"]] == ["hybrid", "moves"]
     assert "also flagged by Trend" in (out / "desk_attention.txt").read_text()
-    assert sorted(p.suffix for p in out.iterdir()) == [".json", ".txt"]
+    assert {p.name for p in out.iterdir()} == {
+        "desk_attention.json", "desk_attention.txt", "potential_trades.json", "potential_trades.txt"}
+    assert json.loads((out / "potential_trades.json").read_text())["built_at"] == d["built_at"]
 
 
 def test_bounded_text_and_ranking_on_shuffled_long_inputs(monkeypatch):

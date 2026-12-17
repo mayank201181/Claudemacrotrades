@@ -8,11 +8,11 @@ import datetime as dt
 import json
 import math
 from pathlib import Path
+from statistics import stdev
 from zoneinfo import ZoneInfo
 
 from attention.score import percentile, report, score, write_report
-from .build import WIN, week
-from .schedule import expected_report, release_utc
+from .schedule import WIN, expected_report, release_utc, week
 
 LABEL = {"lev": "Leveraged funds", "am": "Asset managers", "dealer": "Dealers",
          "mm": "Managed money", "pm": "Producers", "sd": "Swap dealers",
@@ -55,7 +55,35 @@ def _flip(m, g, dates, nets, rank):
     return None, None
 
 
-def _candidate(m, h, group, g, as_of, expected):
+def net_change(m, h, group, g):
+    """C14 sign change or largest 1–3w change, before any winner or score filter."""
+    dates, values = h["d"], h.get(group, [])
+    day, net = m["d"], g["net"]
+    if not _complete(dates, values, N) or dates[-1] != day or net != values[-1]:
+        return None
+    # Wednesday replaces Monday on the chart. A decile transition alone
+    # does not qualify, and must not mask a genuine change since last week.
+    for prior, delta in ((m["prev"], g["chg_last"]), (m["wk_ago"], g["chg"])):
+        if (prior and prior < day and week(day) - week(prior) <= 1
+                and delta is not None and math.isfinite(delta) and net * (net - delta) < 0):
+            return "FLIP", 1 if net > 0 else -1, "CFTC flip"
+    history, largest, weeks = values[-N:-1], 0, None
+    for lag in (1, 2, 3):
+        move = net - values[-lag-1]
+        if lag == 1:
+            if not m["wk_ago"] or week(day) - week(m["wk_ago"]) != 1 or g["chg"] is None:
+                continue
+            move = g["chg"]
+        sd = stdev(b - a for a, b in zip(history, history[lag:]))
+        if sd and math.isfinite(move) and abs(move / sd) > abs(largest):
+            largest, weeks = move / sd, lag
+    if abs(largest) >= 2:
+        signal, side = ("SURGE", 1) if largest > 0 else ("DROP", -1)
+        return signal, side, f"CFTC {weeks}w {largest:+.1f}σ"
+    return None
+
+
+def _candidate(m, h, group, g, as_of, expected, *, include_quiet=False):
     dates, nets = h["d"], h.get(group, [])
     net, obs, key = g["net"], m["d"], m["key"]
     if not _complete(dates, nets, N) or dates[-1] != obs or net != nets[-1]:
@@ -79,7 +107,7 @@ def _candidate(m, h, group, g, as_of, expected):
                 deltas=(change, net - nets[-5]), lookback="3y",
                 x=dict(instrument=MARKET.get(key, key), group=group, flip=flip,
                        flip_from=flip_from, week_from=prior, month_from=dates[-5], **ranks))
-    if not row or not row["signal"]:
+    if not row or (not row["signal"] and not include_quiet):
         return None
     side = "long" if net > 0 else "short" if net < 0 else "flat"
     parts = [f"3y net p{ranks['p3y']:g} (net {side})"]

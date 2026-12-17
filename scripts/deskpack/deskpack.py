@@ -11,7 +11,7 @@ no second writer of anything. Every section prints its own failure line instead 
 Sections: 0 INDEX (data-branch freshness), 1 COUNTRIES (releases due yesterday/today with the latest value and its
 comparison, 10-year extremes, central bank and data calendar for the next 7 days), 2 VOL (IV and IV/RV extremes,
 ranges travelling more or less than usual), 3 HYBRID and CORRELATIONS (freshness and adjusted counts; R55, R58, R59 read them),
-4 TECHNICALS (freshness only; information only by the owner's rule, never cited), T TA SUMMARY (C05 per-asset technical state, what changed today), A ALT DATA (US high-frequency reads + ship-tracked trade for 27 economies and 7 chokepoints, HK arrivals; ALERTS first; comparisons only), B DESK ATTENTION (unusual vs own history), S SEASONALITY (calendar context), R DESK REFERENCE (Astra base rates).
+4 TECHNICALS (freshness only; information only by the owner's rule, never cited), T TA SUMMARY (C05 per-asset technical state, what changed today), A ALT DATA (US high-frequency reads + ship-tracked trade for 27 economies and 7 chokepoints, HK arrivals; ALERTS first; comparisons only), B DESK ATTENTION (unusual vs own history), B2 POTENTIAL TRADES (extreme + catalyst), S SEASONALITY (calendar context), R DESK REFERENCE (Astra base rates).
 """
 import datetime as dt
 import hashlib
@@ -24,6 +24,8 @@ RAW = "https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/"
 UA = {"User-Agent": "MacroDesk/DeskPack"}
 ATTENTION_PATH = "attention-data/desk_attention.txt"
 ATTENTION_LIMIT = 5000
+POTENTIAL_PATH = "attention-data/potential_trades.txt"
+EDITION_LIMITS = {ATTENTION_PATH: ATTENTION_LIMIT, POTENTIAL_PATH: 3000}
 # Daily market series are already in the market pack; the Countries section keeps the macro releases.
 MARKET_BLOCKS = {"markets", "fx_detail", "rates_curve", "energy_commodities", "financial_conditions"}
 SLOW = ("annual", "semiannual", "fiscal monitor", "triennial", "budget", "event", "on change", "schedule")
@@ -31,8 +33,8 @@ SLOW = ("annual", "semiannual", "fiscal monitor", "triennial", "budget", "event"
 
 def get(path, as_json=True, timeout=60):
     with urllib.request.urlopen(urllib.request.Request(RAW + path, headers=UA), timeout=timeout) as r:
-        # Bound the new text feed before decoding (up to four UTF-8 bytes per character).
-        b = r.read(4 * ATTENTION_LIMIT + 1) if path == ATTENTION_PATH else r.read()
+        # Bound both ranked feeds before decoding (up to four UTF-8 bytes per character).
+        b = r.read(4 * EDITION_LIMITS[path] + 1) if path in EDITION_LIMITS else r.read()
     return json.loads(b) if as_json else b.decode("utf-8")
 
 
@@ -239,14 +241,23 @@ ATTENTION_MAX_AGE_H = 20
 
 
 def attention_section(now):
-    """Use one published ranking unchanged in this pack and in bundle section 2g."""
-    title = "B DESK ATTENTION"
+    return _ranked_section(now, ATTENTION_PATH, "DESK ATTENTION", "B DESK ATTENTION",
+                           "INPUT ONLY: use for commentary and ideas, do not reprint the list (Attention tab has it)")
+
+
+def potential_section(now):
+    return _ranked_section(now, POTENTIAL_PATH, "POTENTIAL TRADES", "B2 POTENTIAL TRADES (extreme + catalyst)",
+                           "INPUT: judge, may card as a run-up or event trade with the catalyst named, do not reprint the list")
+
+
+def _ranked_section(now, path, label, title, usage):
+    """Use each publication's own clock and ranked rows in both the pack and bundle section 2g."""
     try:
-        text = get(ATTENTION_PATH, as_json=False, timeout=12)
-        if len(text) > ATTENTION_LIMIT:
+        text = get(path, as_json=False, timeout=12)
+        if len(text) > EDITION_LIMITS[path]:
             raise ValueError("Oversized edition")
         header, *rows = text.splitlines()
-        match = re.fullmatch(r"DESK ATTENTION \| (\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\+08:00) \| (20|1?\d) items?"
+        match = re.fullmatch(re.escape(label) + r" \| (\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\+08:00) \| (20|1?\d) items?"
                              r"(?: \| omitted ([a-z4,-]{1,100}))?", header)
         if not match or len(rows) != int(match[2]):
             raise ValueError("Incomplete edition")
@@ -254,16 +265,15 @@ def attention_section(now):
         age = (now - built).total_seconds() / 3600
         if age < 0:
             return f"{title} · STALE · built after cutoff, rows withheld"
-        heading = f"{title} · {built:%Y-%m-%d %H:%M} SGT · {age:.1f}h old"
+        stamp = f"{built:%Y-%m-%d %H:%M} SGT · {age:.1f}h old"
         # The edition is rebuilt every morning before 06:40 SGT. Anything older than 20 h means this
         # morning's publish failed, and yesterday's rows (daily closes, 4H bars) are no longer current.
         if age > ATTENTION_MAX_AGE_H:
-            return heading + f" · STALE (>{ATTENTION_MAX_AGE_H}h, this morning's edition missing), rows withheld"
+            return f"{title} · {stamp} · STALE (>{ATTENTION_MAX_AGE_H}h, this morning's edition missing), rows withheld"
         if match[3]:
-            heading += " · omitted " + match[3]
-        # Owner 17 Dec 2026: the full list lives in the dashboard's Attention tab. Use it for commentary and trade
-        # ideas; do not reprint it in the digest.
-        heading += " · INPUT ONLY: use for commentary and ideas, do not reprint the list (Attention tab has it)"
+            stamp += " · omitted " + match[3]
+        heading = (f"{title} · {stamp} · {usage}" if path == ATTENTION_PATH
+                   else f"{title} · {usage} · {stamp}")
         for i, row in enumerate(rows, 1):
             item = re.fullmatch(r"(\d+)\. (\d{4}-\d\d-\d\d) \S.*", row)
             if (not item or item[1] != str(i) or not row.isprintable()
@@ -737,6 +747,8 @@ def main(cutoff=None):
         print(f"- Asia turnover comparison unavailable on {today}")
     print()
     print(attention_section(cutoff))
+    print()
+    print(potential_section(cutoff))
     print()
     print("S SEASONALITY (historical context only) — " + seasonal_state)
     print("\n".join(seasonal_rows))

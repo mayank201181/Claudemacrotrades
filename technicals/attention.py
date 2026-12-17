@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 
 from attention.score import expires_at, report, score, write_report
-from attention.score import TOP, validate_forward
+from attention.score import TOP, big_change, validate_forward
 from hybrid.audit_output import bounded_list, fields, numeric, require
 from scripts import freshness
 from scripts.trendlabels.ta_metrics import ALIASES, rank
@@ -263,7 +263,7 @@ def audit(doc, source):
     """No tapes, OHLC, unknown strings or mixed releases in the optional file."""
     intraday = source.get("frame") == "H4"
     keys = "as_of built_at count rows" + ("" if intraday else " build_id")
-    fields(doc, keys, keys.split(), ("rows",))
+    fields(doc, keys + " extra_changes", keys.split(), ("rows", "extra_changes"))
     stamp = source["generated_utc" if intraday else "snapshot_utc"]
     require(doc["built_at"] == stamp and doc["as_of"] == stamp[:10] and
             doc.get("build_id") == source.get("build_id"), "Wrong study edition")
@@ -271,7 +271,10 @@ def audit(doc, source):
     rows = bounded_list(doc["rows"], TOP)
     require(len(rows) == len({r["id"] for r in rows}) == min(TOP, doc["count"])
             and doc["count"] <= len(assets), "Wrong shortlist count")
-    for row in rows:
+    changes = bounded_list(doc.get("extra_changes", []), doc["count"] - len(rows))
+    require(len({r["id"] for r in rows + changes}) == len(rows) + len(changes)
+            and all(big_change(r) and "fwd" not in r for r in changes), "Invalid supplementary changes")
+    for row in rows + changes:
         keys = "tab id label signal score pctl z chg_1w_sd chg_1m_sd obs_date age stale reason link x"
         fields(row, keys + " fwd", keys.split(), ("x", "fwd"))
         validate_forward(row, doc["as_of"])
@@ -337,7 +340,7 @@ class Scanner:
             doc = report(self.rows, stamp[:10], built_at=stamp)
             if "build_id" in source:
                 doc["build_id"] = source["build_id"]
-                for item in doc["rows"]:
+                for item in doc["rows"] + doc.get("extra_changes", []):
                     item["x"]["stale_after"] = _expiry(item["id"], item["x"]["frame"], stamp)
             audit(doc, source)
             write_report(public / "attention.json", doc)
