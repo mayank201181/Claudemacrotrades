@@ -655,6 +655,22 @@ def publication_dates():
     print("Publication assignments and reversals agree on 486 US onsets and 20 snapshot rows.")
 
 
+def check_quartiles(mapped, group, prefix, field, *, empirical):
+    """Read back the two published quartile conventions from individual US rows."""
+    ordered = sorted(float(r[field]) for r in group)
+    n = len(ordered)
+    if not n:
+        assert prefix == "false_move" and mapped["id"] == "Q11"
+        values = [""] * 3
+    elif empirical:
+        # The two indices coincide except at an exact multiple of one quarter.
+        values = [(ordered[(n*k-1)//4] + ordered[n*k//4])/2 for k in (1, 2, 3)]
+    else:
+        values = quantiles(ordered, method="inclusive")
+    for suffix, value in zip(("p25", "median", "p75"), values, strict=True):
+        equal(value, mapped[prefix+"_"+suffix])
+
+
 def paths():
     roster = keyed("shortlist", "id")
     pooled = keyed("odds_comparisons", "id", "sample")
@@ -720,9 +736,14 @@ def paths():
             contribution = math.fsum(float(r["change"]) for r in group)/len(records)
             equal(contribution, mapped[label+"_contribution_pct"])
         equal(math.fsum(float(r["change"]) for r in records)/len(records), mapped["move_mean"])
-        for k, value in zip(("p25", "median", "p75"),
-                            quantiles([float(r["change"]) for r in hit], method="inclusive"), strict=True):
-            equal(value, mapped["hit_move_"+k])
+        assert int(mapped["n_false"]) == len(miss)
+        equal(len(miss)/len(records), mapped["false_share"])
+        check_quartiles(mapped, records, "move", "change", empirical=True)
+        check_quartiles(mapped, miss, "false_move", "change", empirical=True)
+        check_quartiles(mapped, hit, "hit_move", "change", empirical=False)
+        check_quartiles(mapped, records, "turn_age_days", "age_days", empirical=False)
+        check_quartiles(mapped, hit, "decision_to_first_days", "days_to_first", empirical=False)
+        check_quartiles(mapped, hit, "turn_to_first_days", "release_to_first", empirical=False)
         adverse = [float(r["adverse_extreme"])*int(r["sign"]) for r in hit]
         positive = [float(r["favourable_extreme"])*int(r["sign"]) for r in miss]
         equal(median(adverse), mapped["hit_opposite_move_median"])
