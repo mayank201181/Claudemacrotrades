@@ -2460,7 +2460,11 @@ a compliance view). Details in `docs/history.md`.
     scanner, moves synced. Tuned on his card (PR #681, 20:30 SGT): desk top 10 takes Hybrid rows only when the
     correlation itself moved; ties at 100 break on move size. Top 50 on his ask (PR #683, Codex clear, 20:45 SGT): each
     tab edition and the desk list keep 50, strips show 20 with "Show all 50"; tab cap 8 of the top 20 and 20 of 50; the
-    desk text and so all five Takeaways read the top 20 (5,000 chars). OPEN: check the 06:40 SGT edition lands Fri 18
+    desk text and so all five Takeaways read the top 20 (5,000 chars). Attention TAB on his ask (PR #686, Codex P1 fixed,
+    21:15 SGT): the combined list now has its own dashboard tab (after Trades; 20 shown, Show all 50, filter by source,
+    row opens the tab, expired rows greyed); desk pack B is marked INPUT ONLY (use for commentary/ideas, don't reprint).
+    Known: CFTC/Trend/scanner/moves scores (max ~81) sit below Technicals/Countries (50th row 89), so they rarely enter
+    the 50; a per-tab floor is offered, not built. OPEN: check the 06:40 SGT edition lands Fri 18
     Dec and the Takeaways print section B.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
