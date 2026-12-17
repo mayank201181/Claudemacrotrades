@@ -353,8 +353,9 @@ def h4_digest(now=None):
     return txt, _h4_state(txt, now or dt.datetime.now(dt.timezone.utc))
 
 
-def main():
-    today = sgt_today()
+def main(cutoff=None):
+    today = (cutoff.astimezone(dt.timezone.utc) + dt.timedelta(hours=8)).date() if cutoff else sgt_today()
+    cutoff = cutoff or dt.datetime.now(dt.timezone.utc)
     index, body = [], []
     sec1, sec2, sec3, sec4 = [], [], [], []
     countries(today, sec1, index)
@@ -364,7 +365,7 @@ def main():
     freshness("technicals-data/brief.json", "Technicals", today, index, sec4,
               "Information only (owner's rule: nothing passed out of sample, Astra A49/A50). Never cite it on a card or theme.")
     try:
-        if checks := technical_checks(today):
+        if checks := technical_checks(today, cutoff):
             sec4.append(checks)
     except Exception:
         sec4.append("Family check unavailable")

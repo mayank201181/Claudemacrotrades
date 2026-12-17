@@ -67,7 +67,7 @@ def test_matched_contracts_and_digest_once(monkeypatch):
     monkeypatch.setattr(deskpack, "get", get)
     monkeypatch.setattr(deskpack, "sgt_today", lambda: STAMP.date())
     monkeypatch.setattr(bundle, "get_text", get)
-    assert "4/4" in deskpack.technical_checks(STAMP.date())
+    assert "4/4" in deskpack.technical_checks(STAMP.date(), STAMP)
     index["snapshot_utc"] = (STAMP + timedelta(hours=1)).isoformat()
     assert "STALE" in deskpack.technical_checks(STAMP.date(), STAMP)
     index["snapshot_utc"] = STAMP.isoformat()
@@ -76,8 +76,9 @@ def test_matched_contracts_and_digest_once(monkeypatch):
     monkeypatch.setattr(bundle.importlib.util,"spec_from_file_location",lambda *args:spec)
     monkeypatch.setattr(bundle.importlib.util,"module_from_spec",lambda spec:deskpack)
     monkeypatch.setattr("builtins.open",mock_open())
-    body = "\n".join(bundle.deskpack() + bundle.h4_digest(now=STAMP))
+    body = "\n".join(bundle.deskpack(STAMP) + bundle.h4_digest(now=STAMP))
     assert body.count(diag) == 1 and body.count("Raw sign reversals") == 1
+    assert "Raw sign reversals" not in "\n".join(bundle.deskpack(STAMP - timedelta(seconds=1)))
     for state in (bundle._h4_state, deskpack._h4_state):
         assert "STALE" in state(text, STAMP + timedelta(hours=4)).split(";")[0]
         assert "STALE" in state(text, STAMP - timedelta(hours=1)).split(";")[0]
