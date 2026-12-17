@@ -49,6 +49,6 @@ def combine(archive, current, today):
 
 
 def fetch():
-    old = parse(get(ARCHIVE, timeout=15, tries=2).content)
-    new = parse(get(CURRENT, timeout=15, tries=2).content)
+    old = parse(get(ARCHIVE, timeout=40, tries=3).content)
+    new = parse(get(CURRENT, timeout=40, tries=3).content)
     return combine(old, new, dt.datetime.now(ZONE).date())
