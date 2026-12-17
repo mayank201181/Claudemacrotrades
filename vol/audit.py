@@ -16,6 +16,8 @@ from . import views
 from .cboe import HISTORY, INDICES
 from .engine import CHART_COLS, E_METRICS, HITS, PERCENT_FIELDS, TENORS
 from .publish import META, TRAVEL
+from .dtcc import BUCKETS
+from .print_mix import coverage_counts
 
 DAY=re.compile(r"\d{4}-\d{2}-\d{2}\Z")
 HEADER="v as_of build_id"
@@ -170,8 +172,80 @@ def asset(doc):
     return monthly(doc['chart'],doc['as_of'])
 
 
+def check_mix(mix, tenor, stamp):
+    exact_keys(mix, 'date n dte expiry_min expiry_max dates forward_share mad'.split())
+    require(mix['date'] == stamp and stamp, 'wrong mark date')
+    lo, hi = BUCKETS[tenor]
+    dates = bounded_list(mix['dates'], 5)
+    for d in dates:
+        valid_date(d)
+        require(d and date.fromisoformat(d).weekday() < 5, 'invalid report day')
+    require(dates and dates == sorted(set(dates)) and dates[-1] == stamp and
+            (date.fromisoformat(stamp)-date.fromisoformat(dates[0])).days <= 6, 'invalid DTCC pool')
+    require(type(mix['n']) is int and mix['n'] >= max(3, len(dates)), 'short DTCC pool')
+    for k, low, high in [('dte', lo, hi), ('forward_share', 0, 1), ('mad', 0, 150)]:
+        require(numeric(mix[k]) and low <= mix[k] <= high, 'invalid DTCC sample statistic')
+    for k in ('expiry_min','expiry_max'): valid_date(mix[k])
+    first, last = date.fromisoformat(mix['expiry_min']), date.fromisoformat(mix['expiry_max'])
+    require(date.fromisoformat(dates[0])+timedelta(days=lo) <= first <= last <=
+            date.fromisoformat(stamp)+timedelta(days=hi), 'invalid expiry span')
+
+
+def check_samples(row, compare):
+    require(row.get('asset_class') == 'fx' and compare, 'missing DTCC report context')
+    exact_keys(row['dtcc_samples'], map(str, TENORS))
+    for tenor, x in row['dtcc_samples'].items():
+        stamp = row.get('dtcc_last_print', {}).get(tenor)
+        if x.get('state') == 'unsupported':
+            exact_keys(x, ['state'])
+            require(not stamp, 'unsupported mark')
+            continue
+        exact_keys(x, 'state stale n prior_n sample reference matched move'.split())
+        require(x['state'] in ('unverified','none','thin','pooled','observed') and
+                type(x['stale']) is bool, 'invalid print state')
+        for k in ('n','prior_n','matched'): number(x[k], 0, integer=True)
+        number(x['move'], -150, 150)
+        if x['state'] != 'unverified':
+            require(compare.get('report_date') and x['n'] is not None, 'missing checked report')
+            n = x['n']
+            require((n == 0 and x['state'] == 'none') or
+                    (0 < n < 3 and x['state'] in ('thin','pooled')) or
+                    (n >= 3 and x['state'] == 'observed'), 'incorrect activity')
+            if x['state'] in ('observed','pooled'):
+                require(x['sample'] and stamp == compare['report_date'], 'missing current mark')
+        if x['sample'] is not None:
+            check_mix(x['sample'], int(tenor), stamp)
+        if x['reference'] is not None:
+            require(x['sample'], 'orphan reference mark')
+            check_mix(x['reference'], int(tenor), (date.fromisoformat(stamp)-timedelta(days=7)).isoformat())
+        require((x['move'] is not None) == ((x['matched'] or 0) >= 3), 'bad comparable support')
+        if x['matched'] is not None:
+            require(not row['stale'] and not x['stale'] and x['state']=='observed' and x['sample'] and x['reference'] and
+                    stamp == compare['report_date'] and x['sample']['dates'] == [stamp] and
+                    x['reference']['dates'] == [compare['prior_date']] and
+                    x['n'] == x['sample']['n'] and x['prior_n'] == x['reference']['n'] and
+                    x['matched'] <= min(x['n'], x['prior_n']), 'invalid weekly match')
+
+
 def brief(doc,universe,stamped):
-    record(doc,'as_of build_id '+' '.join(BRIEFS),BRIEFS,BRIEFS)
+    record(doc,'as_of build_id dtcc_compare '+' '.join(BRIEFS),BRIEFS,[*BRIEFS,'dtcc_compare'])
+    if 'dtcc_compare' in doc:
+        c = doc['dtcc_compare']
+        counts = 'pairs unsupported checked prior_checked observed prior_observed matched unverified'.split()
+        exact_keys(c, ['due_date','report_date','prior_date',*counts])
+        for k in counts:
+            require(type(c[k]) is int and 0 <= c[k] <= len(universe)*len(TENORS), 'invalid DTCC count')
+        require(c['matched'] <= min(c['observed'], c['prior_observed']) and
+                c['observed'] <= c['checked'] and c['prior_observed'] <= c['prior_checked'] and
+                c['unsupported'] <= c['pairs'] <= len(universe), 'invalid coverage comparison')
+        valid_date(c['due_date'])
+        require(c['due_date'] <= doc['as_of'], 'future DTCC cutoff')
+        if c['report_date']:
+            valid_date(c['report_date'])
+            require(c['report_date'] <= c['due_date'] and c['prior_date'] ==
+                    (date.fromisoformat(c['report_date'])-timedelta(days=7)).isoformat(), 'invalid DTCC week')
+        else:
+            require(c['prior_date'] is None and not c['checked'] and not c['prior_checked'], 'missing report')
     if stamped:require('build_id' in doc,'unstamped brief')
     for key in BRIEFS:
         for row in bounded_list(doc[key],10):
@@ -192,7 +266,8 @@ def catalog(index):
     require(index['schema']==1,'unknown index version')
     symbols=set()
     for row in bounded_list(index['universe'],2000):
-        record(row,[*META,'dtcc_last_print'],('symbol','unit','stale','status'),('aliases','chips','groups','bridge_dates','bridge_sources','fx_coverage','dtcc_last_print'))
+        record(row,[*META,'dtcc_last_print','dtcc_samples'],('symbol','unit','stale','status'),('aliases','chips','groups','bridge_dates','bridge_sources','fx_coverage','dtcc_last_print','dtcc_samples'))
+        if 'dtcc_samples' in row: check_samples(row, index['brief'].get('dtcc_compare'))
         if 'dtcc_last_print' in row:
             marks = row['dtcc_last_print']
             require(row.get('asset_class') == 'fx' and isinstance(marks, dict)
@@ -236,6 +311,9 @@ def catalog(index):
         elif name=='complete':require(type(v) is bool,'invalid DTCC completion status')
         else:number(v,0,integer=True)
     brief(index['brief'],symbols,False)
+    if 'dtcc_compare' in index['brief']:
+        actual = coverage_counts(index['universe'])
+        require(all(index['brief']['dtcc_compare'][k] == v for k,v in actual.items()), 'wrong DTCC coverage')
     v=index['views'];exact_keys(v,('tenors','histories','snapshot_fields','evolving_metrics','paths'))
     for k,ref in [('tenors',TENORS),('histories',views.HIST),('snapshot_fields',views.FIELDS),('evolving_metrics',views.METRICS)]:
         require(v[k]==list(ref),'inconsistent public view metadata')

@@ -18,7 +18,7 @@ META = ('symbol name unit asset_class provider source fixing first_date last_dat
 TRAVEL = ('symbol tenor cohort full recent delta change_pct lo hi sig n neff end unit reading').split()
 
 
-def brief_and_coverage(out, metadata, result, as_of, previous=None):
+def brief_and_coverage(out, metadata, result, as_of, previous=None, *, samples=None):
     by_symbol = {m['symbol']: m for m in metadata}
     prior = {}
     if previous and (previous/'vol.json').is_file():
@@ -52,6 +52,8 @@ def brief_and_coverage(out, metadata, result, as_of, previous=None):
                 if last_print:
                     row.setdefault('dtcc_last_print', {})[tenor] = last_print
             cur=d['current']
+            if samples and row.get('asset_class') == 'fx':
+                row.setdefault('dtcc_samples', {})[tenor] = samples.cell(symbol, t, iv_info, cur, asset['stale'])
             realised=cur.get('terminal_abs') is not None
             iv=cur.get('iv') is not None
             coverage.update(series_tenors=1, with_outcome=int(realised), with_range=int(cur['range'] is not None),
@@ -78,6 +80,7 @@ def brief_and_coverage(out, metadata, result, as_of, previous=None):
                 extremes[field].append(dict(symbol=symbol,tenor=t,metric=field,value=cur[field],p=p,n=n,
                                             date=close_date,iv_date=cur['iv_date'],reading=base))
     brief=dict(as_of=as_of)
+    if samples: brief["dtcc_compare"] = samples.brief(universe)
     for field,rows in extremes.items():
         # Wide historical support breaks percentile ties; symbol then tenor keeps the feed stable.
         for side,sign in [('high',-1),('low',1)]:

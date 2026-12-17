@@ -163,6 +163,18 @@ def vol(today, out, index):
         index.append("vol-data/brief.json: FAILED")
         return
     index.append(f"vol-data/brief.json: as of {v.get('as_of')} ({fresh_label(v.get('as_of'), today)})")
+    c = v.get("dtcc_compare") or {}
+    if c.get("report_date"):
+        stamp = c["report_date"]
+        lag = f", report late vs {c['due_date']}" if stamp < c["due_date"] else ""
+        now = f"{c['observed']}/{c['checked']}" if c['checked'] else "unverified"
+        prior = f"{c['prior_observed']}/{c['prior_checked']}" if c['prior_checked'] else "unverified"
+        out.append(f"DTCC FX {stamp} ({fresh_label(stamp, today)}{lag}) · {c['matched']} pair-tenors matched 1W. "
+                   f"≥3 prints / verified cells {now} vs {prior} on {c['prior_date']}. "
+                   f"Unsupported {c['unsupported']}/{c['pairs']} pairs.")
+    elif c.get("due_date"):
+        out.append(f"DTCC FX due {c['due_date']} ({fresh_label(c['due_date'], today)}) · report unverified, "
+                   f"weekly changes unavailable. Unsupported {c['unsupported']}/{c['pairs']} pairs.")
     def observed(stamp, ratio=None):
         if ratio:
             # Older briefs put the two dates only in the reading.
