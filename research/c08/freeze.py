@@ -24,7 +24,7 @@ PANELS = ("alt c01_regimes china_orders classic fx fx_high fx_low fx_other fx_st
 PUBLIC = ("revisions.json lead_calendar.csv.gz phase_changes.csv.gz lead_coverage.csv "
           "policy_moves.csv policy_coverage.csv alt_map.csv classic_map.csv macro_map.csv "
           "markets_coverage.csv fx_coverage.csv iv_coverage.csv cot_coverage.csv cot_overlap.csv "
-          "market_map.csv").split()
+          "market_map.csv macro_dates.csv.gz alt_inputs.csv.gz").split()
 
 
 def utc():
