@@ -15,7 +15,6 @@ import subprocess
 
 import numpy as np
 import pandas as pd
-import requests
 
 NY = 'America/New_York'
 AS_OF = '2026-12-17T11:42:03Z'
@@ -58,6 +57,8 @@ def sources():
 
 
 def fetch(offline=False):
+    import requests
+
     CACHE.mkdir(exist_ok=True, parents=True)
     receipts = []
     pins = pd.read_csv('code/fx_sources.csv').set_index('input')

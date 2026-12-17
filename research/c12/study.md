@@ -36,7 +36,7 @@
 
 **Volatility ranked first** on both pooled gaps at every horizon. Above-median RV meant fewer +1 falls in all seven banks, but the worst move was −8.01% in AUD, 6 to 8 Oct 2008. The weekly direction ranked 16th of 20 by +1 hit gap. Ranks require ≥10 per side and omit missing states.
 
-**[In-sample logistic](code/fit.csv), +1, n=1,816.** Adding 5/21/63-close returns and z-scores to bank and pricing reduced Brier error from 0.24914 to 0.24860. With all other states present, 0.24604 fell to 0.24555. Small descriptive gains. Overlap, regime changes and noisy proxies limit attribution.
+**[In-sample logistic](code/fit.csv), +1, n=1,816.** Adding 5/21/63-close returns and z-scores to bank and pricing reduced Brier error from 0.24914 to 0.24860, a 0.22% improvement. With all other states present, 0.24603 fell to 0.24555. Overlap, regime changes and noisy proxies limit attribution.
 
 <div style="break-after:page"></div>
 
@@ -67,7 +67,9 @@
 | [RBA 9 Feb](similar.md#rba-2027-02-09) | +1.0 | 0 | 5 · 6 · 4 | −0.34 | −1.06 / +2.37 |
 | [RBNZ 10 Feb](similar.md#rbnz-2027-02-10) | +7.0 | 3 | 4 · 6 · 5 | −0.23 | −2.30 / +1.51 |
 
-**Weak UK and euro matches.** All ten December matches for each were holds with at most +8.0 / +7.0 bp priced. ECB and BoJ polls were unanimous for +25 (73/73 and 70/70). JPY fell by +1 in all three BoJ hike neighbours. Japan CPI shares D0. The BoJ clock is unfixed. [Dates and scenario signs](similar.md) · [Dispersion](charts/nearest.png)
+**Weak UK and euro matches.** All ten December matches for each were holds with at most +8.0 / +7.0 bp priced. Six UK matches lack TFF data. ECB and BoJ polls were unanimous for +25 (73/73 and 70/70).
+
+**BoJ.** JPY fell by +1 in all three hike neighbours. A quarter point would beat the repo proxy by only 3.6 bp. Leveraged funds were net short 20,884 contracts, yet at their 72nd percentile. A yen squeeze would likely require a steeper forward path. Japan CPI shares D0. The decision time is unfixed. [Dates and scenario signs](similar.md) · [Dispersion](charts/nearest.png)
 
 BoC and RBNZ prices are stale by one day. Their bills and Australian bills span multiple meetings. Australian 2y is missing. February UK and euro prices are incremental estimates. [Pricing](code/rates_sources.md) · [Definitions](definitions.md)
 

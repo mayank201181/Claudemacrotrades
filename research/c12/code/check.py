@@ -7,7 +7,9 @@ from __future__ import annotations
 
 import argparse
 from hashlib import sha256
+from itertools import groupby
 from pathlib import Path
+import re
 
 import numpy as np
 import pandas as pd
@@ -195,6 +197,50 @@ def report_checks(e, targets):
     print('Report denominators and rare-state claims checked.')
 
 
+def printed_tables():
+    """Verify the three compact tables directly against their unrounded ledgers."""
+    note = Path('study.md').read_text()
+    def numbers(cell):
+        return [float(x) for x in re.findall(r'[+-]?\d+(?:\.\d+)?', cell.replace('−', '-'))]
+
+    def parse(lines):
+        return [[s.strip() for s in row.strip('|').split('|')] for row in list(lines)[2:]]
+
+    week, rank, similar = [parse(lines) for table, lines in
+                           groupby(note.splitlines(), lambda s: s.startswith('|')) if table]
+    s = read('splits.csv')
+    base = s[s.feature.eq('fx_5d_pct')].set_index(['group', 'sample', 'horizon'])
+    cases = [('All', 'scheduled'), ('All', 'hike'), ('All', 'd03_70'), ('BoE', 'd03_ois_zq_70')]
+    for i, (line, key) in enumerate(zip(week, cases, strict=True)):
+        for cell, h in zip(line[1:4], WINDOWS, strict=True):
+            r = base.loc[(*key, h)]
+            assert numbers(cell) == [r.yes_down, r.yes_n, r.no_down, r.no_n]
+        r = base.loc[(*key, 1)]
+        assert numbers(line[-1]) == [round(x, 3 if i == 0 else 2) for x in (r.yes_median_pct, r.no_median_pct)]
+    assert [row[0] for row in rank] == ['All', *BANKS]
+    for line in rank:
+        r, = s[s['sample'].eq('scheduled') & s.group.eq(line[0]) & s.horizon.eq(1) & s.hit_rank.eq(1)].itertuples()
+        for idx, side in [(2, 'yes'), (3, 'no')]:
+            assert numbers(line[idx]) == [round(getattr(r, side+'_'+k), 2)
+                                          for k in ('down', 'n', 'median_pct', 'min_pct')]
+        assert numbers(line[-1]) == [round(r.hit_gap_pp, 1)]
+    n = read('nearest.csv')
+    ten = n[n.scenario.eq('unknown')].groupby(['event', 'date'], sort=False)
+    for line, ((event, date), g) in zip(similar, ten, strict=True):
+        assert f'#{event.lower()}-{date}' in line[0]
+        assert numbers(line[1]) == [round(g.target_priced_bp.iloc[0], 1)]
+        assert numbers(line[2]) == [g.action.eq('hike').sum()]
+        assert numbers(line[3]) == [g[f'fx_{h}_pct'].lt(0).sum() for h in WINDOWS]
+        assert numbers(line[4]) == [round(g.fx_1_pct.median(), 2)]
+        assert numbers(line[5]) == [round(x, 2) for x in (g.fx_1_pct.min(), g.fx_1_pct.max())]
+    fit = read('code/fit.csv')
+    r = fit[fit.group.eq('All') & fit.horizon.eq(1)].iloc[0]
+    for name in ('price', 'price_run', 'other_states', 'all_states'):
+        assert f'{r[name]:.5f}' in note
+    assert f'{100 * r.run_gain / r.price:.2f}%' in note
+    print('Printed tables, model scores and relative gain match the full-precision ledgers.')
+
+
 def check_history(e, targets):
     """Use index positions and NumPy slices instead of the rolling pandas estimator."""
     from panel import load_panels
@@ -274,6 +320,7 @@ def main():
     publication(e, targets)
     ledger(e)
     report_checks(e, targets)
+    printed_tables()
     if args.cache:
         check_history(e, targets)
 
