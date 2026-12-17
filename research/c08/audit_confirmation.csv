@@ -1,0 +1,6 @@
+status,check,n,unit,result,evidence
+DESCRIPTIVE,Event ledger,102120,event and desk rows,PASS,"All calendar events and proxy variants, including missing histories."
+DESCRIPTIVE,Timing offsets,204240,offset lists,PASS,"Ordering, window limits, counts and nearest dates around each reference and recognition."
+DESCRIPTIVE,Comparison arithmetic,16251,rows,PASS,"Unique keys, denominators, nested counts, precision, false alarms and event coverage."
+DESCRIPTIVE,Placebo arithmetic,9713,tests,PASS,"Feasible randomization ranks, fixed strata and complementary false alarms."
+DESCRIPTIVE,Backward reconstruction,9945,cells with desk fires,PASS,"Both success counts in each arm from eligible recognitions, dated fires, prior releases and phase."
