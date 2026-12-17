@@ -65,7 +65,7 @@ def normalized(r):
                        bdir=1 if r["bdir"] == "up" else -1))
 
 
-def top_rows(doc, correl_only=False):
+def top_rows(doc, correl_only=False, *, shortlist=True):
     """Same default as hybrid.daily. Preserve the contract, not just one leg.
 
     No level z or same-horizon changes can be inferred from block intervals.
@@ -74,7 +74,7 @@ def top_rows(doc, correl_only=False):
     rows = [r for r in doc["rows"] if not r.get("related") and "vol" not in (r.get("ac"), r.get("bc"))
             and (not correl_only or correl_driven(r))]
     out = []
-    for r in balanced(rows, 20):
+    for r in (balanced(rows, 20) if shortlist else rows):
         if r["end"] > doc["as_of"]:
             continue
         age = session_age(r["end"], doc["as_of"])
@@ -87,4 +87,4 @@ def top_rows(doc, correl_only=False):
                    age=age, stale=age > 0, reason=r["why"], link="?view=hybrid")
         row["x"].update(n=r["win"], n_eff=r["neff"], z_joint=r["zj"], z_excess=r["zx"])
         out.append(row)
-    return attach(out, doc["as_of"])
+    return attach(out, doc["as_of"]) if shortlist else out

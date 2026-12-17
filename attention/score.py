@@ -215,6 +215,14 @@ def _score_slots(current, slots, *, tab, item_id, label, obs, cutoff, x=None,
 TOP = 50     # rows kept per tab edition (owner, 17 Dec 2026: top 50, 20 shown)
 
 
+def big_change(row):
+    """Published C11 reading changes. CFTC instead checks each participant chart."""
+    delta = row.get("chg_1w_sd")
+    return (row["tab"] != "cftc" and not row.get("stale", False)
+            and (row["signal"] in ("FLIP", "SURGE", "DROP")
+                 or type(delta) in (int, float) and math.isfinite(delta) and abs(delta) >= 2))
+
+
 def report(rows, as_of, *, limit=TOP, **extra):
     """Prefer a current alert to an old one. Count distinct flagged items."""
     ranked = sorted((r for r in rows if r and r["signal"]),
@@ -222,12 +230,18 @@ def report(rows, as_of, *, limit=TOP, **extra):
     best = {}
     for r in ranked:
         best.setdefault(r["id"], r)
-    selected = list(best.values())[:limit]
+    winners = list(best.values())
+    selected = winners[:limit]
     day = _date(as_of).isoformat()
     if "built_at" in extra:
         # Attach only to a finished publication, after all ranking and caps.
         from .forward import attach
         selected = attach(selected, day)
+        # C14 needs changes below the tab cutoff. Keep the same winner
+        # per item and avoid duplicating the optional forward table.
+        more = [r for r in winners[limit:] if big_change(r)]
+        if more:
+            extra["extra_changes"] = more
     return dict(as_of=day, count=len(best), rows=selected, **extra)
 
 

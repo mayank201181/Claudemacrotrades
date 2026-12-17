@@ -23,7 +23,7 @@ from cftc_live.schedule import expected_report
 from .feeds import last_close
 from .forward import attach, direction
 from .hybrid import top_rows
-from .score import TOP, report, session_age, write_report
+from .score import TOP, big_change, report, session_age, write_report
 
 SGT = ZoneInfo("Asia/Singapore")
 RAW = "https://raw.githubusercontent.com/mayank201181/Claudemacrotrades"
@@ -153,7 +153,31 @@ def _row(r, source, day, built, now):
     return item
 
 
-def _source(source, doc, now):
+def _changes(source, doc, rows, day, built, now):
+    """Recheck below-cutoff changes without adding any to the C11 competition."""
+    if source == "hybrid":
+        # The public 1Y file already contains the full pool behind the
+        # balanced twenty. Preserve the desk correlation and asset filters.
+        try:
+            changes = top_rows(doc, correl_only=True, shortlist=False)
+        except (TypeError, KeyError, ValueError, OverflowError, IndexError, AttributeError):
+            return
+    else:
+        changes = doc.get("extra_changes", [])
+        if not isinstance(changes, list) or len(changes) > doc["count"] - len(rows):
+            return
+    seen = {r["id"] for r in rows if isinstance(r, dict) and isinstance(r.get("id"), str)}
+    for candidate in changes:
+        try:
+            row = _row(candidate, source, day, built, now)
+            if row and big_change(row) and row["id"] not in seen:
+                seen.add(row["id"])
+                yield row
+        except (TypeError, KeyError, ValueError, OverflowError, IndexError, AttributeError):
+            continue
+
+
+def _source(source, doc, now, *, peer_rows=None):
     day = _date(doc["as_of"])
     if day > now.date():
         raise ValueError("Future edition")
@@ -186,6 +210,9 @@ def _source(source, doc, now):
             continue
         if row:
             valid.append(row)
+    if peer_rows is not None:
+        peer_rows.extend(valid)
+        peer_rows.extend(_changes(source, doc, rows, day, built, now))
     meta["eligible"] = len(valid)
     if rows and not valid:
         meta["state"] = "invalid" if meta["invalid"] else "expired"
@@ -206,12 +233,10 @@ def build(docs, now, *, peer_rows=None):
     for source in SOURCES:
         doc = docs.get(source)
         try:
-            rows, sources[source] = _source(source, doc, now)
+            rows, sources[source] = _source(source, doc, now, peer_rows=peer_rows)
         except (KeyError, TypeError, ValueError, IndexError, AttributeError, OverflowError):
             sources[source] = {"state": "missing" if doc is None else "invalid"}
             continue
-        if peer_rows is not None:
-            peer_rows.extend(rows)  # C14 also checks changes outside the desk's 50 seats.
         (technicals if source in ("technicals", H4) else candidates).extend(rows)
     if not any(s["state"] == "ok" for s in sources.values()):
         raise ValueError("No current input. Preserve the previous edition and its timestamp.")

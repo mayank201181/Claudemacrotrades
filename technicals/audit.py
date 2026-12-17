@@ -310,8 +310,8 @@ def audit_output(root, *, allow_legacy=False):
             expected_paths.add("ta_comparisons.json")
         if "attention.json" in paths:
             from .attention import audit
-            # Fifty C11 rows can each carry a three-horizon aggregate.
-            audit(read_json(root / "attention.json", 128_000), read_json(root / "indicators.json", 500_000))
+            # Fifty C11 aggregates plus validated below-cutoff changes.
+            audit(read_json(root / "attention.json", 512_000), read_json(root / "indicators.json", 500_000))
             expected_paths.add("attention.json")
         require(paths == expected_paths, "unexpected or missing publication file")
         indicator_report = audit_indicator_output(root, idx, allow_legacy=allow_legacy)

@@ -223,7 +223,7 @@ def build(labels, native, panel=None):
     classes = Counter(r["x"]["cls"] for r in rows)
     doc = report(rows, labels["run_date"], built_at=labels["generated_utc"],
                  class_counts=dict(classes), n_stale=sum(r["stale"] for r in rows))
-    for row in doc["rows"]:
+    for row in doc["rows"] + doc.get("extra_changes", []):
         row["x"]["stale_after"] = _expiry(row["id"], cutoff)
     ta_summary.guard(doc)
     return doc

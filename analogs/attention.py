@@ -217,6 +217,8 @@ def check(folder, index, raw):
     # A newer monthly table must not invalidate a previous verified edition.
     # Recompute the C11 fields independently and validate any aggregate payload.
     expected = build(folder, index)
+    if "extra_changes" not in doc:  # Pre-C14 releases have only the C11 shortlist.
+        expected.pop("extra_changes", None)
     for edition in (doc, expected):
         for row in edition["rows"]:
             validate_forward(row, edition["as_of"])
