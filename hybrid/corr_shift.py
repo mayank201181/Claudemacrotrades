@@ -119,7 +119,38 @@ def _one_per_pair(rows):
     return out
 
 
-def email(stage, shift):
+def _split(r):
+    """Joint hit rate full -> recent, its change, and that change split into legs (both legs trending) and the
+    correlation component (excess joint). His ask 17 Dec 2026: every evolving line shows all three, as the Hybrid
+    tab's Rankings and Attention Scanner do. Empty when the rank row predates the jf/jr/exf/exr fields."""
+    if any(r.get(k) is None for k in ("jf", "jr", "exf", "exr")):
+        return ""
+    dj, dex = r["jr"] - r["jf"], r["exr"] - r["exf"]
+    return f"joint {_pct(r['jf'])} to {_pct(r['jr'])} ({_pp(dj)}) = legs {_pp(dj - dex)} + correl {_pp(dex)}"
+
+
+def _attention_lines(stage, n=EMAIL_TOP):
+    """Section 5: the Hybrid tab's Attention Scanner (1Y cohort), balanced shortlist, vol indices left out as on the tab."""
+    import json
+    from pathlib import Path
+    from .attention import balanced
+    p = Path(stage) / "evolving" / "attention" / "1Y.json"
+    if not p.exists():
+        return []
+    rows = [r for r in json.loads(p.read_text()).get("rows", []) if "vol" not in (r.get("ac"), r.get("bc"))
+            and not excluded(r["a"]) and not excluded(r["b"])]
+    labels = {"joint_surge": "Joint surge", "joint_drop": "Joint drop", "correl_rise": "Correl rise",
+              "correl_fall": "Correl fall", "rho_flip": "Return rho flip", "extreme": "Extreme"}
+    out = []
+    for r in balanced(rows, n):
+        move = f"{r['a']} {r['adir']} {r['amove']:g} with {r['b']} {r['bdir']} {r['bmove']:g}"
+        sigs = " + ".join(labels.get(x, x) for x in (r.get("signals") or [r["signal"]]))
+        out.append(f"{sigs}, score {r['score']:.0f}, {r['tenor']}d tenor: {move}: {_split(r) or r.get('why', '')}, "
+                   f"rho {r['rf']:+.2f} to {r['rr']:+.2f} through {r['end']}")
+    return out
+
+
+def email(stage, shift, attention=True):
     """Ready-to-send plain lines for the daily EVOLVING CORRELATIONS email (copied verbatim by the sender)."""
     sig = lambda r: "significant" if r["sig"] else "not significant"
     s1 = [f"{r['a']} / {r['b']}: rho {r['r250']:+.2f} (250d) to {r['r20']:+.2f} (last 20d), change {r['delta']:+.2f}, p {r['p']:.3f} through {r['end']}"
@@ -130,14 +161,22 @@ def email(stage, shift):
         out = []
         for r in rows[:EMAIL_TOP]:
             move = f"{r['a']} {r['adir']} {r['amove']:g} with {r['b']} {r['bdir']} {r['bmove']:g}"
-            if metric == "joint":
+            split = _split(r)
+            if split:
+                out.append(f"{move}: {split}, {sig(r)} through {r['end']}")
+            elif metric == "joint":
                 out.append(f"{move}: joint HR {_pct(r['full'])} full to {_pct(r['recent'])} recent ({_pp(r['delta'])}), {sig(r)} through {r['end']}")
             else:
                 out.append(f"{move}: excess joint {_pp(r['full'])} full to {_pp(r['recent'])} recent ({_pp(r['delta'])}), {sig(r)} through {r['end']}")
         return out
-    return [
+    sections = [
         dict(title="1. Daily correlation, last 20 sessions vs the 250 before (significant shifts, largest first, at most 3 lines per asset)", lines=s1),
-        dict(title="2. Correlation component (excess joint = joint HR minus independence), 1M tenor, last 3M vs full history, one line per pair", lines=evo("21_3M_excess", "excess", True)),
-        dict(title="3. Joint hit rate, 1M tenor, last 3M vs full history (a trending leg inflates these; section 2 corrects for it)", lines=evo("21_3M_joint", "joint", False)),
-        dict(title="4. Correlation component, 1M tenor, last 1Y vs full history (slower regime shifts), one line per pair", lines=evo("21_1Y_excess", "excess", True)),
+        dict(title="2. Correlation component, 1M tenor, last 3M vs full history, ranked by the correl change, one line per pair (joint hit rate full to recent, its change = legs (both legs trending) + correl (excess joint))", lines=evo("21_3M_excess", "excess", True)),
+        dict(title="3. Joint hit rate, 1M tenor, last 3M vs full history, ranked by the joint change (same split: a large legs part means trending legs, not co-movement)", lines=evo("21_3M_joint", "joint", False)),
+        dict(title="4. Correlation component, 1M tenor, last 1Y vs full history (slower regime shifts), one line per pair, same split", lines=evo("21_1Y_excess", "excess", True)),
     ]
+    if attention:
+        lines = _attention_lines(stage)
+        if lines:
+            sections.append(dict(title="5. Attention scanner, 1Y cohort, balanced shortlist (joint surge/drop, correl rise/fall, return rho flip; as on the Hybrid tab)", lines=lines))
+    return sections

@@ -164,8 +164,7 @@ def run(cache, previous, out, as_of, workers, fetch_budget, timing=None, *, publ
         ranked=mechanical.rerank_monitor(stage,meta,related)
         evolution=evolving.build(raw,meta,as_of,stage,related,workers=workers,previous=previous)
         from . import corr_shift
-        shift=corr_shift.build(related);shift["email"]=corr_shift.email(stage,shift)
-        monitor.dump(stage/"evolving"/"corr_shift.json",shift)
+        shift=corr_shift.build(related)
         from . import attention
         try:
             attention_summary=attention.build(stage,evolving.CTX["meta"],related,as_of)
@@ -174,6 +173,9 @@ def run(cache, previous, out, as_of, workers, fetch_budget, timing=None, *, publ
             import shutil;shutil.rmtree(stage/"evolving"/"attention",ignore_errors=True)
             attention_summary=None
         evolution["attention"]=attention_summary
+        # Email built after the Attention Scanner so its section 5 can read attention/1Y.json (17 Dec 2026).
+        shift["email"]=corr_shift.email(stage,shift)
+        monitor.dump(stage/"evolving"/"corr_shift.json",shift)
         t4=time.monotonic()
         print(f"Built related filter and Evolving in {t4-t3:.1f}s.",flush=True)
         from . import implied

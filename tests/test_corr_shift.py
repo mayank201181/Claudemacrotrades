@@ -24,3 +24,27 @@ def test_pegged_and_managed_fx_excluded():
         assert not c.excluded(s), s
     rows = [dict(a="USDTRY", b="KOSPI"), dict(a="USDKRW", b="KOSPI")]
     assert [r["a"] for r in c._spread(rows, False)] == ["USDKRW"]
+
+
+def test_split_joint_into_legs_and_correl():
+    r = dict(jf=0.10, jr=0.65, exf=0.01, exr=-0.02)
+    assert corr_shift._split(r) == "joint 10% to 65% (+55.0pp) = legs +58.0pp + correl -3.0pp"
+    assert corr_shift._split(dict(full=0.1, recent=0.2)) == ""
+
+
+def test_email_lines_carry_split_and_attention_section(tmp_path):
+    import json
+    ranks = tmp_path / "evolving" / "ranks"; ranks.mkdir(parents=True)
+    row = dict(a="XAGUSD", adir="down", amove=5, b="US2Y", bdir="up", bmove=16.4, full=0.1, recent=0.65, delta=0.55,
+               sig=True, end="2026-12-16", jf=0.10, jr=0.65, exf=0.01, exr=-0.02)
+    for name in ("21_3M_excess", "21_3M_joint", "21_1Y_excess"):
+        (ranks / f"{name}.json").write_text(json.dumps({"unrelated": {"strengthening": [row], "breaking_down": []}}))
+    att = tmp_path / "evolving" / "attention"; att.mkdir()
+    arow = dict(row, signal="joint_surge", signals=["joint_surge", "extreme"], score=99.2, tenor=63, rf=-0.10, rr=-0.15,
+                ac="commodities", bc="rates")
+    (att / "1Y.json").write_text(json.dumps({"rows": [arow, dict(arow, a="OVX", ac="vol")]}))
+    out = corr_shift.email(str(tmp_path), {"unrelated": []})
+    assert [s["title"][:2] for s in out] == ["1.", "2.", "3.", "4.", "5."]
+    assert "legs +58.0pp + correl -3.0pp" in out[2]["lines"][0]
+    assert len(out[4]["lines"]) == 1 and out[4]["lines"][0].startswith("Joint surge + Extreme, score 99, 63d tenor: XAGUSD")
+    assert len(corr_shift.email(str(tmp_path), {"unrelated": []}, attention=False)) == 4
