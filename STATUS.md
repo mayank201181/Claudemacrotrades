@@ -2345,7 +2345,9 @@ a compliance view). Details in `docs/history.md`.
     Verdict DESCRIPTIVE: 0 BH-10% flags in 87,291 rows; 15 follow-up leads (best: US 2s10s steepening before SPX 10%
     stabilisation 30/42 vs 53% matched; Claude's own rebuild 29/43 vs 55%, p 0.06); big-move FX correlation jump gone
     after Forbes-Rigobon; requiring a prior lead turn adds nothing to MA5/TL1 turns; AUDUSD-USDJPY corr flips sign by Fed
-    phase (Claude's check agrees on sign). OPEN: addendum results; owner's pick of leads for a confirmatory test.
+    phase (Claude's check agrees on sign). Joint hit rate addendum DONE 12:15 SGT (same PR, verified): joint rises after big FX
+    moves are legs not correl (vol-matched gap -0.08pp); Fed-phase AUDUSD/USDJPY joint split thin (5/3 hits); lead list
+    unchanged. OPEN: owner's pick on card (2s10s only / top 3 / none) for a confirmatory test.
     R59 email: every evolving line now "joint x% to y% (d) = legs + correl", new section 5 Attention Scanner (PR #642,
     `hybrid/`); R59 body updated in place 17 Dec 11:40 SGT (5-line Takeaways block incl. joint hit rate, legs- vs
     correl-driven read), `supabase/rules/R59_evolving_correlations.sql` notes it. CHECK 18 Dec email + both editions.
