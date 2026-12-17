@@ -37,7 +37,7 @@ function setup(t,files={}) {
     const file = u.pathname.split('-data/').pop();
     const key = (u.pathname.includes('technicals-h4-data')?'h4/':'')+file;
     hits.push(key);
-    if (file==='attention.json') {
+    if (['attention.json','desk_attention.json','potential_trades.json'].includes(file)) {
       if (u.origin!=='https://raw.githubusercontent.com' || u.searchParams.has('k') ||
           options.credentials!=='omit' || options.referrerPolicy!=='no-referrer' ||
           options.redirect!=='error' || options.headers) errors.push('unsafe request');
@@ -45,7 +45,8 @@ function setup(t,files={}) {
     return {ok:key in files,json:()=>files[key],arrayBuffer:()=>new TextEncoder().encode(JSON.stringify(files[key]))};
   };
   const script = id=>w.eval(readFileSync(path.join(__dirname,'../site/'+id+'.js'),'utf8'));
-  for (const id of ['lag','attention-strip']) script(id);
+  for (const id of ['lag','attention-strip','attention']) script(id);
+  const desk = ()=>w.MacroDeskAttentionTab.render(el,{active:()=>active});
   const render = async id=>{
     script(id);
     await w['MacroDesk'+id[0].toUpperCase()+id.slice(1)].render(el,{
@@ -61,8 +62,101 @@ function setup(t,files={}) {
   const create = tab=>w.MacroDeskAttention.create(tab,()=>active);
   const query = s=>el.querySelector(s), all = s=>[...el.querySelectorAll(s)];
   t.after(()=>{w.close(); assert.deepEqual(errors,[]);});
-  return {w,el,hits,store,render,advance,create,query,all,leave:()=>{active=false;}};
+  return {w,el,hits,store,render,advance,create,query,all,desk,leave:()=>{active=false;}};
 }
+
+const tagged = (hist=null,fields={}) => row('trend','Example',{},{
+  watch:'A second close',catalysts:[{kind:'meeting',what:'BoE',when:date(2),hist}],...fields,
+});
+
+test('Potential trades retries separately and withholds invalid or future editions',async t=>{
+  const files = {'desk_attention.json':report([row('trend')])};
+  const {desk,query,el,hits} = setup(t,files);
+  await desk();
+  assert.deepEqual(hits,['desk_attention.json']);
+  const choose = async()=>{ query('[data-view=potential_trades]').click(); await settle(); };
+  for (const bad of [undefined,report([tagged()],{built_at:stamp(1)}),report([tagged()],{count:2}),
+    report([tagged(null,{obs_date:date(2)})]),report([tagged(null,{catalysts:[]})])]) {
+    files['potential_trades.json'] = bad;
+    await choose();
+    assert.match(el.textContent,/Potential trades unavailable/);
+    assert.equal(query('.att-potential'),null);
+  }
+  files['potential_trades.json'] = report([],{inputs:{calendar:'missing'}});
+  await choose();
+  assert.match(el.textContent,/Missing catalyst inputs include calendar.*No readings/);
+  query('[data-view=desk_attention]').click();
+  await settle();
+  assert.ok(query('.att-table'));
+  assert.equal(hits.filter(f=>f==='desk_attention.json').length,1);
+});
+
+test('Potential trades isolates unsafe history and expires prompts on an open page',async t=>{
+  const h={n:20,median_sd:.3,up:7,down:13,read:'nothing',base_n:400,base_median_sd:0,without_n:0};
+  const files={'desk_attention.json':report([]),'potential_trades.json':report([
+    tagged(h),tagged({...h,up:21}),tagged({...h,as_of:date(1)}),
+    tagged({...h,n:0,up:0,down:0},{watch:'<img src=no>',x:{stale_after:stamp(1)}}),
+  ])};
+  const {desk,el,all,query,advance,w} = setup(t,files);
+  await desk();
+  let timer;
+  w.setTimeout=(fn,ms)=>{ timer={fn,ms}; };
+  query('[data-view=potential_trades]').click();
+  await settle();
+  const summaries=all('.att-history').map(td=>td.textContent);
+  assert.match(summaries[0],/5d median \+0\.3σ.*Without thin \(n 0\).*Baseline 0.0σ \(n 400\)/);
+  assert.deepEqual(summaries.slice(1,3),['History unavailable','History unavailable']);
+  assert.match(summaries[3],/^thin · n 0/);
+  assert.match(el.textContent,/<img src=no>/);
+  assert.equal(query('img'),null);
+  assert.equal(timer.ms,1);
+  advance(timer.ms);
+  timer.fn();
+  assert.equal(all('.att-watch .warn').length,1);
+  assert.equal(timer.ms,20*hour);
+  advance(timer.ms);
+  timer.fn();
+  assert.match(el.textContent,/STALE/);
+  assert.doesNotMatch(el.textContent,/A second close/);
+});
+
+test('a late catalyst response cannot repaint or replace a newer cached edition',async t=>{
+  let release;
+  const files={'desk_attention.json':report([]),'potential_trades.json':new Promise(resolve=>{release=resolve;})};
+  const {desk,query,el} = setup(t,files);
+  await desk();
+  query('[data-view=potential_trades]').click();
+  await settle();
+  files['potential_trades.json']=report([]);
+  await desk();
+  release(report([tagged()]));
+  await settle();
+  assert.match(el.textContent,/No readings/);
+  await desk();
+  assert.match(el.textContent,/No readings/);
+});
+
+test('Potential trades keeps the published ordering through expansion and source filters',async t=>{
+  const hist={n:30,median_sd:.2,up:16,down:10,read:'nothing',role:'fx',unit:'%'};
+  const rows=Array.from({length:25},(_,i)=>tagged(hist,{label:'Example '+i,desk_rank:i+1,tab:'countries',
+    x:{country:i?'Japan':'United States'}}));
+  rows[24]=tagged({...hist,role:'joint',unit:'% strike'},{tab:'hybrid',label:'Joint'});
+  const {desk,query,all,w} = setup(t,{'desk_attention.json':report([]),'potential_trades.json':report(rows)});
+  await desk();
+  query('[data-view=potential_trades]').click();
+  await settle();
+  const visible = ()=>all('.att-potential tbody:not([hidden])');
+  assert.equal(visible().length,20);
+  assert.match(visible()[0].textContent,/History · DXY/);
+  assert.match(visible()[1].textContent,/History · Local currency vs USD/);
+  query('.att-refine button').click();
+  assert.equal(visible().length,25);
+  const source=query('[aria-label="All sources"]');
+  source.value='hybrid';
+  source.dispatchEvent(new w.Event('change'));
+  assert.equal(visible().length,1);
+  assert.match(visible()[0].textContent,/#25.*Joint.*Weaker signed leg vs strike/);
+});
 
 test('strip starts at twenty, all values are text, stale rows follow current and expand survives filtering',async t=>{
   const {el,create,query,all,advance} = setup(t);

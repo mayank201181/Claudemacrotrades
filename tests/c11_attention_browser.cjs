@@ -8,7 +8,7 @@ const { existsSync, mkdirSync, readFileSync } = require('node:fs');
 const path = require('node:path');
 const [base, editions, out, ...tabs] = process.argv.slice(2);
 const site = path.join(__dirname,'..','site');
-const modules = {cftc:'Cftc', trend:'Trend', technicals:'Technicals', countries:'Countries', analogs:'Analogs'};
+const modules = {cftc:'Cftc', trend:'Trend', technicals:'Technicals', countries:'Countries', analogs:'Analogs', attention:'Attention'};
 const stub = `window.supabase={createClient:()=>({
   auth:{getSession:async()=>({data:{session:null}}),onAuthStateChange(){},signOut:async()=>({})},
   rpc:async fn=>fn==='dash_all_access'||fn==='dash_scan_access'
@@ -21,6 +21,82 @@ const file = (tab, name) => {
 };
 const rows = tab => JSON.parse(readFileSync(file(tab,'attention.json'))).rows;
 
+// Fixed, synthetic editions for the full dashboard. No private session or live calendar needed.
+const stamp = {built_at:'2026-12-18T06:15:00+08:00',as_of:'2026-12-18'};
+const reading = {tab:'trend',id:'SAMPLE',label:'Example FX',signal:'EXTREME HIGH',score:96.5,obs_date:'2026-12-17',
+  reason:'Sample',x:{},stale:false};
+const hist = {n:22,median_sd:-.4,up:7,down:15,read:'nothing',role:'own',unit:'%',base_n:690,base_median_sd:.08,
+  without_n:146,without_median_sd:-.03,as_of:'2026-12-15'};
+const reports = {
+  'desk_attention.json':{...stamp,count:1,rows:[reading]},
+  'potential_trades.json':{...stamp,count:3,desk_checked:2,additional_changes:2,rows:[
+    {...reading,desk_rank:2,watch:'A second close below the five-day average.',catalysts:[
+      {kind:'meeting',what:'BoE',when:'2026-12-24',hist},
+      {kind:'data',what:'AU CPI',when:'2026-12-23',hist:{...hist,n:19,up:5,down:14}},
+      {kind:'data',what:'AU wages',when:'2026-12-24',hist:{...hist,n:19,up:5,down:14}},
+      {kind:'momentum',what:'5d MA turned',hist:null},
+      {kind:'runup',what:'Run-up 1.8σ',hist},
+    ]},
+    {...reading,tab:'cftc',id:'JPY',x:{instrument:'USDJPY'},signal:'FLIP',label:'Example change',
+      score:53.4,watch:'A follow-through reading.',catalysts:[
+      {kind:'data',what:'AU CPI',when:'2026-12-23',hist},
+      {kind:'change',what:'CFTC flip',hist:null},
+    ]},
+    {...reading,tab:'technicals',label:'<img src=x>'+'X'.repeat(70),watch:'Expired prompt',catalysts:[
+      {kind:'leader',what:'SPX turned first',lead:'SPX',hist:null},
+      {kind:'seasonality',what:'Seasonal flips',hist:null},
+    ],x:{frame:'H4',stale_after:'2026-12-17T23:59:59Z'}},
+  ]},
+};
+
+async function checkPotential(p,width,reads,errors) {
+  const box = p.locator('#scoresBody'), views = box.locator('.att-views button');
+  await box.locator('.att-table').waitFor();
+  assert.deepEqual([...reads],['desk_attention.json']);
+  assert.equal(await p.locator('#mainTabs button').filter({hasText:'Potential trades'}).count(),0);
+  assert.deepEqual(await views.allTextContents(),['Attention','Potential trades']);
+  if (width===320) await views.last().press('Enter');
+  else await views.last().click();
+  const table = box.locator('.att-potential');
+  await table.waitFor();
+  assert.deepEqual([...reads],Object.keys(reports));
+  assert.match(await box.textContent(),/Checked 2 desk rows and 2 other changes/);
+  assert.equal(await views.last().getAttribute('aria-pressed'),'true');
+  assert.equal(await table.locator('tbody').count(),3);
+  const first = table.locator('tbody').first();
+  assert.match(await first.locator('.att-reading').textContent(),/Example FX.*EXTREME HIGH.*96\.5/);
+  assert.match(await first.locator('.att-tag').first().textContent(),/BoE Thu 24 Dec/);
+  assert.match(await first.locator('.att-history').first().textContent(),/5d median -0\.4σ · 7↑ 15↓ · n 22.*Without.*146.*Baseline.*690/);
+  assert.equal(await first.locator('.att-tag').nth(1).locator('.pill').count(),2);
+  assert.match(await first.locator('.att-history').nth(1).textContent(),/thin · n 19 · 5↑ 14↓/);
+  assert.match(await first.locator('.att-history').nth(2).textContent(),/History unavailable/);
+  assert.match(await first.locator('.att-watch').textContent(),/second close/);
+  assert.equal(await table.locator('img').count(),0);
+  assert.equal(await table.locator('tbody').last().locator('.att-history').count(),1);
+  assert.match(await table.locator('tbody').last().textContent(),/Expired.*<img src=x>.*Check the source/);
+  assert.doesNotMatch(await table.textContent(),/Expired prompt/);
+  assert.deepEqual(await box.evaluate(el=>[el,...el.querySelectorAll('*')].filter(e=>{
+    const r=e.getBoundingClientRect();
+    return e.clientWidth && (e.scrollWidth>e.clientWidth+1 || r.left < -1 || r.right > innerWidth+1);
+  }).map(e=>e.className||e.tagName)),[],'Potential trades '+width+'px');
+  await p.screenshot({fullPage:true,path:path.join(out,'potential-'+width+'.png')});
+  const source = box.getByLabel('All sources'), kind = box.getByLabel('All catalysts');
+  await kind.selectOption('data');
+  assert.equal(await table.locator('tbody:visible').count(),2);
+  await source.selectOption('cftc');
+  assert.match(await table.locator('tbody:visible').textContent(),/#2 .*JPY vs USD/);
+  await box.getByLabel('Desk list only').check();
+  assert.equal(await table.isVisible(),false);
+  await source.selectOption('');
+  assert.equal(await table.locator('tbody:visible').count(),1);
+  await views.first().click();
+  await box.locator('.att-table').waitFor();
+  assert.equal(await table.count(),0);
+  assert.deepEqual(errors,[]);
+  console.log('attention',width+'px · potential trades, gate, dates, comparisons and width passed');
+  await p.close();
+}
+
 async function run(browser, tab, width) {
   const phone = width <= 680;
   const short = tab==='trend' && width===320;
@@ -28,6 +104,10 @@ async function run(browser, tab, width) {
     colorScheme:width===320?'dark':'light',timezoneId:'Asia/Singapore'});
   p.setDefaultTimeout(8000);
   const errors = [], reads = new Set();
+  if (tab==='attention') {
+    await p.clock.setFixedTime(new Date('2026-12-18T00:00:00Z'));
+    if (width===320) await p.addInitScript(()=>localStorage.setItem('theme2','dark'));
+  }
   p.on('pageerror',e=>errors.push(e.message));
   await p.route('**/*', route => {
     const req = route.request(), url = new URL(req.url()), h = req.headers();
@@ -47,6 +127,11 @@ async function run(browser, tab, width) {
       errors.push('unexpected request');
       return route.abort();
     }
+    if (tab==='attention' && Object.hasOwn(reports,m[2])) {
+      if (h.referer || h.authorization || h.cookie || url.searchParams.has('k')) errors.push('non-public request');
+      reads.add(m[2]);
+      return route.fulfill({json:reports[m[2]],headers:{'access-control-allow-origin':'*'}});
+    }
     if (m[2] === 'attention.json') {
       if (h.referer || h.authorization || h.cookie || url.searchParams.has('k')) errors.push('non-public request');
       reads.add(m[1]);
@@ -55,9 +140,9 @@ async function run(browser, tab, width) {
     return existsSync(target) ? route.fulfill({path:target,headers:{'access-control-allow-origin':'*'}}) : route.abort();
   });
   // Trend is available via the full dashboard. Technicals also has a scan-only gate.
-  const view = tab==='trend' ? 'all' : tab==='technicals' && width===320 ? 'scan' : tab;
+  const view = ['trend','attention'].includes(tab) ? 'all' : tab==='technicals' && width===320 ? 'scan' : tab;
   const keyed = ['all','scan','analogs'].includes(view);
-  if (view==='all') await p.addInitScript(()=>localStorage.setItem('tab','trend'));
+  if (view==='all') await p.addInitScript(t=>localStorage.setItem('tab',t),tab);
   await p.goto('https://desk.invalid/?view='+view+(keyed?'&k=offline':''));
   if (keyed) await p.waitForFunction(()=>window.approve);
   else await p.locator('#visitorName').waitFor();
@@ -68,6 +153,7 @@ async function run(browser, tab, width) {
     await p.fill('#visitorName','Synthetic visitor');
     await p.click('#nameForm button');
   }
+  if (tab==='attention') return checkPotential(p,width,reads,errors);
   const strip = p.locator('.at-strip');
   const docs = tab==='technicals' ? [tab,'technicals-h4'] : [tab];
   const inputs = docs.flatMap(rows);
@@ -162,6 +248,6 @@ async function run(browser, tab, width) {
   const browser = await chromium.launch({headless:true});
   try {
     for (const tab of tabs.length ? tabs : Object.keys(modules))
-      for (const width of [390,1280,320]) await run(browser,tab,width);
+      for (const width of tab==='attention'?[320,390,540,541,860,861,1280]:[390,1280,320]) await run(browser,tab,width);
   } finally { await browser.close(); }
 })().catch(err=>{ console.error(err); process.exitCode=1; });

@@ -838,6 +838,44 @@ button.link { background: none; border: 0; padding: 0; color: var(--accent, #256
 .att-table tr:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .att-table tr[tabindex]:hover { background: var(--panel-2); }
 
+/* The Attention sub-tab pairs every catalyst with its own observation count and comparison. */
+.att-views { flex-wrap: wrap; max-width: 100%; }
+.att-refine { display: flex; flex-wrap: wrap; gap: .5rem .75rem; align-items: center; margin-bottom: .75rem; }
+.att-refine label { display: inline-flex; align-items: center; gap: .2rem; }
+.att-refine select { max-width: 100%; padding: .4rem; font-size: .9rem; }
+.att-potential { width: 100%; border-collapse: collapse; table-layout: fixed;
+  text-align: left; font-size: .92rem; font-variant-numeric: tabular-nums; }
+.att-potential :is(td,th) { padding: .55rem .7rem; vertical-align: top; overflow-wrap: anywhere; }
+.att-potential thead { background: var(--panel-2); color: var(--muted); font-size: .85rem; }
+.att-potential thead th:first-child { width: 22%; }
+.att-potential thead th:nth-child(2) { width: 21%; }
+.att-potential thead th:nth-child(3) { width: 34%; }
+.att-potential tbody { border-top: 1px solid var(--line); }
+.att-potential .pill { max-width: 100%; white-space: normal; }
+.att-reading { font-weight: 400; }
+.att-reading strong { display: block; font-size: 1rem; margin: .2rem 0; }
+.att-tag .pill { max-width: calc(100% - .25rem); margin: 0 .25rem .2rem 0;
+  background: var(--accent-soft); border-color: transparent; color: var(--accent);
+  font-size: .87rem; font-weight: 500; }
+.att-potential .muted .att-tag .pill { background: var(--panel-2); color: var(--muted); }
+.att-prompt { display: none; }
+@media (max-width: 860px) {
+  .att-potential { display: block; }
+  .att-potential thead { display: none; }
+  .att-potential tbody { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,2fr);
+    gap: .65rem .8rem; padding: .8rem; }
+  .att-potential tbody:first-of-type { border-top: 0; }
+  .att-potential tr { display: contents; }
+  .att-potential :is(td,th) { padding: 0; }
+  .att-reading, .att-watch { grid-column: 1 / -1; }
+  .att-watch { order: 1; }
+  .att-prompt { display: block; color: var(--muted); font-weight: 600; font-size: .85rem; }
+}
+@media (max-width: 540px) {
+  .att-potential tbody { grid-template-columns: minmax(0,1fr); row-gap: .28rem; }
+  .att-tag, .att-watch { margin-top: .35rem; }
+}
+
 @media (max-width: 980px) {
   .at-head { grid-template-columns: minmax(0,1fr) auto; }
   .at-head .at-more { grid-area: 1 / 2; }
