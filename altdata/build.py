@@ -12,7 +12,7 @@ import pathlib
 import sys
 import traceback
 
-from . import core
+from . import core, corridor, edition, holidays, releases
 from .registry import SERIES
 
 SGT = dt.timezone(dt.timedelta(hours=8))
@@ -80,10 +80,21 @@ def read(spec, res):
             f"{ordinal_pct(L['pct'])} since {L['pct_start'][:4]} (pandemic excluded)")
 
 
-def one(spec, today):
+def one(spec, today, inputs=None, now=None):
     s = spec["fetch"]()
-    k = spec["kind"]
+    k, key = spec["kind"], spec.get("id", "")
+    note = ""
     if k == "daily":
+        if key == "tsa" or key.startswith("pw_"):
+            zone = releases.NY if key == "tsa" else dt.timezone.utc
+            cutoff = min(today, (now or dt.datetime.now(dt.timezone.utc)).astimezone(zone).date())
+            s = s[s.index < cutoff]
+        last = s.index.max()
+        s = core.unambiguous(s)
+        if s.empty:
+            raise ValueError("No complete, unambiguous days")
+        if s.index.max() != last:
+            note = f" Duplicate {last} excluded. Calendar comparisons withheld."
         res = core.daily(s, **spec.get("params", {}))
     elif k == "weekly":
         res = core.weekly(s, **spec.get("params", {}))
@@ -95,7 +106,12 @@ def one(spec, today):
     else:
         res = core.level(s, **spec.get("params", {}))
     st, age = state(res["latest"]["date"], spec["max_lag"], today)
-    return dict(res, state=st, age_days=age, read=read(spec, res))
+    if age < 0 or note:
+        res["latest"].pop("alignment", None)
+    if inputs is not None and key in ("tsa", "indeed_us"):
+        inputs[key] = s
+    return dict(res, state=st, age_days=age, read=read(spec, res)+note,
+                calendar=holidays.calendar_note(spec, dt.date.fromisoformat(res["latest"]["date"])))
 
 
 def summary_line(p):
@@ -138,22 +154,71 @@ def alerts(panels):
     return out
 
 
-def build(today=None):
+def calendar_lines(panels):
+    """Highlight at most two affected current rows, reserving the full detail for the tab."""
+    notes = []
+    for p in panels:
+        w = p.get("latest", {}).get("alignment", {}).get("28d")
+        if p.get("state") != "current" or not w or (w["distinct"] == 28 and w["anchor"]):
+            continue
+        notes.append(f"calendar_{p['id']} | {p['name']} calendar | as of {p['as_of']} | max lag {p['max_lag']}d | "
+                     f"current | {w['distinct']}/28 distinct prior days, YoY per day {pc(w['mapped'])}, "
+                     f"weekday {pc(w['weekday'])}, contiguous ({w['anchor'] or 'anchor missing'}) {pc(w['aligned'])}")
+    return notes[:2]
+
+
+def corridor_line(c, today):
+    caveat = "India coverage break unresolved. No route attribution."
+    if c.get("regressed_to"):
+        return (f"PortWatch comparison unavailable on {today}. Joint cutoff fell from {c['as_of']} "
+                f"to {c['regressed_to']}. {caveat}")
+    if c.get("unavailable") or not c.get("rows"):
+        return f"PortWatch route comparison unavailable on {today}. {caveat}"
+    st, _ = state(c["as_of"], c["max_lag"], today)
+    row = c["rows"]["all vessels"]
+    return (f"corridor | PortWatch | as of {c['as_of']} | max lag {c['max_lag']}d | {st} | "
+            "28d vs prior 28d, transits " + ", ".join(f"{k} {pc(v['relative'])}" for k,v in row.items() if k != "World")
+            + f", world export tonnes {pc(row['World']['relative'])}. {caveat}")
+
+
+def release_line(data, today):
+    counts = []
+    for r in data["rows"][:3]:
+        pair = [data["archive"][k] for k in (r["source"], r["target"])]
+        if r.get("unavailable") or any(not 0 <= state(s["as_of"], s["max_lag"], today)[1] <= s["max_lag"] for s in pair):
+            counts.append(f"{r['target']} stale or unavailable")
+        elif r["matched"]:
+            counts.append(f"{r['target']} through {r['last']} {r['earlier']}/{r['matched']} months")
+        else:
+            counts.append(f"{r['target']} collecting")
+    # The next Singapore day can change the status of any constituent.
+    return (f"vintages | US release checks | as of {today} | max lag 0d | current | "
+            "Source first by desk capture (TSA/BTS, postings/JOLTS, withholding/payrolls) · " +
+            ", ".join(counts) + ". No forecast inference. WEI shares labour and fuel inputs.")
+
+
+def build(today=None, previous=None):
     now = dt.datetime.now(dt.timezone.utc)
     today = today or now.astimezone(SGT).date()
-    panels, errors = [], []
+    panels, errors, inputs = [], [], {}
     for spec in SERIES:
         meta = {k: spec[k] for k in ("id", "name", "group", "country", "kind", "unit", "better", "max_lag", "source", "url", "why")}
         meta["touches"] = spec.get("touches", "")
         meta["alert"] = bool(spec.get("alert"))
         try:
-            res = one(spec, today)
+            res = one(spec, today, inputs, now)
             panels.append(dict(meta, as_of=res["latest"]["date"], **res))
         except Exception as e:  # noqa: BLE001
             traceback.print_exc()
             errors.append(spec["id"])
             panels.append(dict(meta, error=f"{type(e).__name__}: {str(e)[:160]}"))
     doc = dict(built_at=now.isoformat(timespec="seconds"), today_sgt=today.isoformat(), series=panels, errors=errors)
+    samples = releases.collect(inputs, panels, min(today, now.astimezone(releases.NY).date()))
+    seen = dt.datetime.now(dt.timezone.utc)
+    route = corridor.compare({p["id"] for p in panels if not p.get("error")}, (previous or {}).get("route", {}), seen)
+    versions = releases.update((previous or {}).get("releases", {}), samples, seen)
+    doc["comparisons"] = dict(version=1, checked_at=seen.isoformat(), route=route, releases=versions)
+    doc["comparison_sha256"] = edition.checksum(doc["comparisons"])
     lines = [f"ALT DATA {now:%Y-%m-%dT%H:%MZ} (built {today.isoformat()} SGT) | one line per series: id | name | as of | "
              "max lag | state at build | comparison read. Descriptive context, no tested edge; recompute STALE from "
              "'as of' + 'max lag' against your own date."]
@@ -163,6 +228,9 @@ def build(today=None):
                  "(91-day on the same side) or turning sign; weekly series with the 4-week YoY at the 90th/10th. Check each against the theme and any card on "
                  "the markets it touches (R93).")
     lines += al or ["! none today"]
+    lines.append(corridor_line(route, today))
+    lines.append(release_line(versions, today))
+    lines += calendar_lines(panels)
     lines += [summary_line(p) for p in panels]
     return doc, "\n".join(lines) + "\n"
 
@@ -173,7 +241,7 @@ def main():
     a = ap.parse_args()
     out = pathlib.Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    doc, txt = build()
+    doc, txt = build(previous=edition.previous())
     (out / "alt.json").write_text(json.dumps(doc, separators=(",", ":")) + "\n")
     (out / "alt_summary.txt").write_text(txt)
     print(txt)

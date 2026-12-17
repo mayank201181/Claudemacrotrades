@@ -24,6 +24,7 @@
     const today = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Singapore' }));
     const t0 = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
     const age = Math.round((t0 - Date.parse(p.as_of + 'T00:00:00Z')) / 86400000);
+    if (!Number.isFinite(age) || age < 0) return {ok:false, txt:'invalid or future observation'};
     return age <= p.max_lag ? { ok: true, txt: `as of ${p.as_of}` } : { ok: false, txt: `STALE by ${age - p.max_lag} days (as of ${p.as_of})` };
   }
 
@@ -82,6 +83,20 @@
       `<td class="small">${isIdx ? `vs Feb 2020 ${pc(L.vs_base)}` : `${fin(L.value) ? L.value.toFixed(2) : '—'} now`}</td>`];
   }
 
+  function calendar(p, esc) {
+    if (!p.calendar) return '';
+    const rows = p.latest?.alignment;
+    return `<div class="small" style="max-width:min(41rem,78vw);white-space:normal">
+      <b>Calendar · ${esc(p.calendar)}</b> · ${esc(fresh(p).txt)}
+      ${rows ? `<p>YoY on the same current dates. Per-day shifts may reuse dates. Contiguous blocks follow the
+        most frequent holiday in the window (latest in a tie). The headline 91d remains weekday-aligned.</p>
+        ${Object.entries(rows).map(([key, w]) => `<p><b>${esc(key)}</b> from ${esc(w.start)} ·
+          <b${w.distinct < w.days ? ' style="color:var(--warn)"' : ''}>${esc(w.distinct)}/${esc(w.days)} distinct prior days</b>
+          · per day ${pc(w.mapped)} · weekday ${pc(w.weekday)} to ${esc(w.weekday_end)}
+          · contiguous ${w.anchor ? esc(w.anchor) + ' ' + pc(w.aligned) + ' to ' + esc(w.aligned_end) : 'unavailable, missing anchor'}</p>`).join('')}` : ''}
+    </div>`;
+  }
+
   function detail(p, esc) {
     const L = p.latest || {};
     let chart = '';
@@ -100,7 +115,7 @@
       chart = `<div class="small" style="margin:4px 0">${esc(L.date)}: ${fin(L.value) ? L.value.toFixed(2) : '—'} ${esc(p.unit)}; a year earlier (${esc(L.yoy_date || '—')}) ${fin(L.value) && fin(L.yoy_diff) ? (L.value - L.yoy_diff).toFixed(2) : '—'}; percentile since ${esc(L.pct_start)} (pandemic left out, n=${L.pct_n}).</div>`
         + lines(p.hist, ['v'], [esc(p.unit)], {});
     }
-    return `${chart}<p class="note">${esc(p.why)}${p.touches ? ` <b>Touches:</b> ${esc(p.touches)}.` : ''} <span class="muted">Source: <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.source)}</a>.</span></p>`;
+    return `${calendar(p, esc)}${chart}<p class="note">${esc(p.why)}${p.touches ? ` <b>Touches:</b> ${esc(p.touches)}.` : ''} <span class="muted">Source: <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.source)}</a>.</span></p>`;
   }
 
 
@@ -323,7 +338,86 @@
       ${grid(keys.slice(0, 12), false)}${grid(keys.slice(12), true)}</details>`;
   }
 
+  function releases(c, esc) {
+    if (!c?.releases || (focus && focus !== 'US')) return '';
+    const {rows, archive} = c.releases;
+    const stale = r => !r.unavailable && [r.source, r.target].some(k => !fresh(archive[k]).ok);
+    const utc = stamp => esc(stamp.slice(0, 19).replace('T', ' ')) + ' UTC';
+    const rho = x => fin(x) ? x.toFixed(2) : '—';
+    function latest(key) {
+      const s = archive[key];
+      const name = {tsa_month:'TSA', tsa_week:'TSA 28d holiday-aligned', indeed_month:'US postings', indeed_week:'US postings (Fri)',
+        ENPLANED:'BTS domestic enplanements', JTSJOL:'BLS openings', jet:'EIA jet 4w', gasoline:'EIA gasoline 4w',
+        claims:'Initial claims 4w', dts_withheld:'Treasury withholding 4w', CES0500000017:'BLS private payroll index'}[key];
+      if (!s.points) return `${esc(name)} unavailable`;
+      const d = Object.keys(s.points).sort().at(-1), v = s.points[d].versions;
+      const label = d === s.baseline ? 'baseline' : 'first seen';
+      const gap = s.complete_through && s.complete_through < s.expected_period;
+      const status = gap ? `incomplete through ${esc(s.expected_period)}, last complete ${esc(s.complete_through)}`
+        : s.unavailable ? 'unavailable, prior observations retained' : esc(fresh(s).txt);
+      const change = v.at(-1)[1] == null ? 'withdrawn ' + utc(v.at(-1)[0])
+        : v.length > 1 ? `revised ${utc(v.at(-1)[0])} ${pc(v.at(-1)[1], 2)}` : 'no revision observed at published precision';
+      return `<b>${esc(name)}</b> · ${status} · period to ${esc(d)}
+        · ${label} ${utc(v[0][0])} ${pc(v[0][1], 2)}
+        · ${change}${s.missing?.length ? ' · missing ' + esc(s.missing.join(', ')) : ''}`;
+    }
+    return `<details class="card" style="margin:8px 0;padding:8px 10px;overflow-wrap:anywhere">
+      <summary><b>US release order</b> · checked ${utc(c.checked_at)}
+        ${Date.now() - Date.parse(c.checked_at) >= 30*3600000 || rows.some(stale) ? ' · STALE' : ''}
+        ${rows.some(r => r.unavailable) ? ' · incomplete coverage' : ''}</summary>
+      <p class="small">Desk captures in UTC. Official release times may differ. Baselines and missing periods excluded. Compare
+      full-month TSA totals against BTS domestic scheduled boardings (coverage differs), and mean US postings against
+      BLS vacancies. Compare withholding over four weeks to the last Friday of the month against BLS
+      private aggregate weekly payrolls (scope differs). Targets via FRED, reviewed after 125, 65 and 45 days respectively. Weekly checks match Friday
+      readings to Friday fuel or Saturday claims. WEI shares claims, fuel and tax inputs and cannot confirm them independently.</p>
+      <p class="small">All values are YoY. A lead requires the source by the last successful check before the target
+      appeared. Withdrawals make the timing uncertain. Correlations use those frozen readings and
+      the same periods after revisions, retaining the last capture for dates outside the publisher’s archive.
+      The reversal check compares first captures against earlier and later activity periods on identical dates.
+      Dashes indicate fewer than 12 pairs or no dispersion. Weekly windows overlap. No forecast inference.</p>
+      ${rows.map(r => {
+        const m = r.latest;
+        return `<details class="small"><summary><b>${esc(r.title)}</b> · ${r.unavailable ? 'unavailable' :
+          r.matched ? `${esc(r.earlier)}/${esc(r.matched)} source first` : 'collecting releases'}${stale(r) ? ' · STALE' : ''}</summary>
+          <p>${latest(r.source)}</p><p>${latest(r.target)}</p>
+          ${r.matched ? `<p>${esc(r.first)} – ${esc(r.last)} · ${esc(r.reversed)} target first · ${esc(r.tied)} tied or uncertain</p>
+          ${m ? `<p>${esc(m.period)} source ${pc(m.x,2)} at ${utc(m.source_seen)} · ${esc(m.target_period)} target ${pc(m.y,2)}
+            at ${utc(m.target_seen)} · latest versions ${pc(m.revised_x,2)} at ${utc(m.x_updated)}
+            / ${pc(m.revised_y,2)} at ${utc(m.y_updated)}<br>
+            From ${esc(r.start)} to ${esc(m.period)} · r as observed ${rho(r.as_observed)} vs revised ${rho(r.revised)} (n=${esc(r.earlier)})</p>` : ''}
+          <p>Target ±${r.frequency === 'month' ? '1 month' : '4 weeks'} · earlier r ${rho(r.prior)} vs later ${rho(r.later)}
+            (n=${esc(r.shifted)}) ${r.shifted ? esc(r.shifted_start) + ' to ' + esc(r.shifted_end) : ''}</p>` : ''}</details>`;
+      }).join('')}</details>`;
+  }
+
+  function corridor(c, esc) {
+    if (!c || (focus && focus !== 'World')) return '';
+    const caveat = 'India coverage break unresolved. No rerouting inference. Serial gates can capture the same ship.';
+    if (c.regressed_to) return `<p class="note">PortWatch comparison withheld. Joint cutoff fell from ${esc(c.as_of)} to ${esc(c.regressed_to)}. ${caveat}</p>`;
+    if (c.unavailable) return `<p class="note">PortWatch comparison unavailable this run. ${caveat}</p>`;
+    const stamp = fresh(c);
+    const signed = x => (x > 0 ? '+' : '') + Number(x).toLocaleString('en-US');
+    return `<details class="card" style="margin:8px 0;padding:8px 10px">
+      <summary><b>PortWatch · Red Sea and Cape</b> · ${esc(stamp.txt)} · ${esc(c.matched)}/56 joint days · coverage break unresolved</summary>
+      <p class="small">${caveat} Each transit count stands alone. World port exports in metric tonnes measure
+      all routes. Changes from ${esc(c.prior_start)} – ${esc(c.prior_end)} to ${esc(c.start)} – ${esc(c.as_of)} (UTC).</p>
+      ${c.rows ? Object.entries(c.rows).map(([kind, values]) => `<p class="small"><b>${esc(kind)}</b><br>
+        ${Object.entries(values).map(([route, v]) => `${esc(route)} ${signed(v.change)} ${route === 'World' ? 't' : 'transits'} (${pc(v.relative)})`).join(' · ')}</p>`).join('')
+        : '<p class="small">Incomplete daily coverage or unbalanced vessel groups. Changes withheld.</p>'}
+      <p class="small">Coverage · ${Object.entries(c.coverage).map(([k,v]) => `${esc(k)} through ${esc(v.through)} (${esc(v.days)}/56)`).join(' · ')}</p>
+      <p class="small">${c.events.length ? c.events.slice().reverse().map(e =>
+        `${esc(e.seen.slice(0,10))} · ${esc(e.overlap)} overlapping days · revised ${esc(e.revised.length)} · lost ${esc(e.lost.length)} · restored ${esc(e.gained.length)}`
+      ).join('<br>') : 'No changes to overlapping dates recorded since monitoring began.'}</p></details>`;
+  }
+
+  let expiry, resume;
   function render(el, deps) {
+    if (resume) {
+      clearTimeout(expiry);
+      document.removeEventListener('visibilitychange', resume);
+      window.removeEventListener('pageshow', resume);
+      resume = null;
+    }
     const { esc, active } = deps;
     const my = ++gen; const live = () => gen === my && active();
     const draw = () => {
@@ -349,7 +443,10 @@
           ${all.map((g) => `<option value="${esc(g)}" ${focus === g ? 'selected' : ''}>${esc(g)}</option>`).join('')}</select></label>
           <span class="muted small">${selected.length} of ${data.series.length} series</span></div>
         <p class="note">Daily 7d and 28d YoY align by weekday and adjust for the series’ holiday calendar where applicable. The 91d comparison uses weekdays. Weekly series use 52 weeks or the nearest holiday-aligned week for China MoT. Percentiles rank YoY for daily and weekly series, and the level for indexes, customs and orders. Ranks exclude comparisons touching Mar 2020 to Mar 2022. Green indicates stronger activity and red weaker. Amber marks the highest and lowest deciles. Tap a row for charts and definitions.</p>
+        ${focus === 'India' ? '<p class="note">The break in PortWatch tonnage remains unexplained. Withhold interpretation of India comparisons.</p>' : ''}
         ${heat(byId, focus, esc)}
+        ${corridor(data.comparisons?.route, esc)}
+        ${releases(data.comparisons, esc)}
         ${alerts.length ? `<div class="card" style="margin:8px 0;padding:8px 10px;border-left:3px solid var(--warn)"><b>Alerts today (${alerts.length})</b> <span class="muted small">Daily 28d YoY reaches the top or bottom 5% with 91d in the corresponding 20%, or changes sign in 14 days to at least 2% from zero. Weekly 4w YoY and the WEI level use the outer deciles. Descriptive only (R93).</span><ul class="small" style="margin:4px 0 0 16px;padding:0">${alerts.map((a) => { const f = a.replace(/^! /, '').split(' | '); return `<li><b>${esc(f[1] || '')}</b> (${esc((f[2] || '').replace('as of ', 'as of '))}): ${esc(f[3] || '')}${f[4] ? ` <span class="muted">${esc(f[4])}</span>` : ''}</li>`; }).join('')}</ul></div>` : ''}
         <div class="toolbar" style="margin-top:6px"><span class="muted small">${data.series.length} series · built ${esc(built)} SGT${data.errors && data.errors.length ? ` · <span class="pill missed">failed: ${esc(data.errors.join(', '))}</span>` : ''}</span> <button id="altRefresh" class="ghost small">Refresh</button></div>
         ${groups.map((g) => `<h3 style="margin:14px 0 4px">${esc(g)}</h3>${tables(g)}`).join('')}`;
@@ -379,7 +476,25 @@
       }
       el.querySelector('#altRefresh').onclick = () => { data = null; render(el, deps); };
       el.querySelectorAll('tr.click[data-id]').forEach((tr) => (tr.onclick = () => { const id = tr.dataset.id; open.has(id) ? open.delete(id) : open.add(id); draw(); }));
+      if (data.comparisons) {
+        if (!resume) {
+          resume = () => {
+            if (!live() || Date.now() < due) return;
+            const expanded = [...el.querySelectorAll('details')].map(d => d.open);
+            draw();
+            el.querySelectorAll('details').forEach((d,i) => { d.open = expanded[i]; });
+          };
+          document.addEventListener('visibilitychange', resume);
+          window.addEventListener('pageshow', resume);
+        }
+        const now = Date.now(), ageLimit = Date.parse(data.comparisons.checked_at) + 30*3600000;
+        const midnight = now + 86400000 - (now + 8*3600000) % 86400000;
+        due = ageLimit > now ? Math.min(ageLimit, midnight) : midnight;
+        clearTimeout(expiry);
+        expiry = setTimeout(resume, due - now);
+      }
     };
+    let due;
     if (data && Date.now() - dataAt < 30 * 60 * 1000) return draw();
     el.innerHTML = '<div class="muted">Loading alternative data…</div>';
     fetch(URL_ + '?t=' + Math.floor(Date.now() / 600000), { credentials: 'omit', cache: 'no-cache' })
