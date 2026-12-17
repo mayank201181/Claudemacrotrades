@@ -1,0 +1,71 @@
+source,url,start,end,rows,notes
+GDELT DOC,https://api.gdeltproject.org/api/v2/doc/doc,,,0,See verbal_queries.csv for every request. Blank days are unavailable. Direct and escalated GDELT access denied at CONNECT. Exa DOC calls timed out.
+GDELT DOC articles in tier >= 1,https://api.gdeltproject.org/api/v2/doc/doc?query=yen+%28Asakawa+OR+Aso+OR+Kanda+OR+Katayama+OR+Kato+OR+Mimura+OR+Okamura+OR+Suzuki+OR+Takeuchi+OR+Yamasaki%29+%28%22watching%22+OR+%22monitoring%22+OR+%22vigilant%22+OR+%22watch+closely%22+OR+%22closely+watch%22+OR+%22excessive%22+OR+%22one-sided%22+OR+%22rapid+moves%22+OR+%22speculative+moves%22+OR+%22decisive%22+OR+%22all+options%22+OR+%22will+not+rule+out%22+OR+%22bold+action%22+OR+%22rate+check%22+OR+%22rate+checks%22+OR+%22without+ruling+out%22+OR+%22decisive+steps%22%29&mode=timelinevolraw&format=json&startdatetime=20260101000000&enddatetime=20261216235959,2026-01-01,2026-12-16,0,<urlopen error Tunnel connection failed: 403 Forbidden>
+GDELT timeline history,https://blog.gdeltproject.org/doc-2-0-updates-1-5-year-searching-and-updated-mobile-interface/,,,0,Published DOC timeline starts 2017-01-01.
+GDELT 1.0,https://data.gdeltproject.org/events/index.html,,,0,Endpoint denied by proxy. Static file index only via Exa. Coded events and URLs alone do not establish a full-text match.
+GDELT Japan mirror,https://huggingface.co/datasets/Toshi33/azsh-uk-data,,,0,Read description only. Parquet downloads unavailable. No mirror observations used.
+MoF minister and FX deputy roster,https://www.mof.go.jp/public_relations/statement/fiscal_policy_speech/index.html,2015-01-01,2026-12-16,10,Fiscal speeches and personnel announcements. All appointment URLs and matching excerpts in verbal_officials.csv.
+MoF press conference proxy,https://www.mof.go.jp/public_relations/conference/index.html,2023-04-04,2026-12-15,400,Japanese spoken Q&A dates. Speech day may predate transcript posting. Individual URLs and short evidence in verbal_evidence.csv.
+MoF monthly archive,https://www.mof.go.jp/public_relations/conference/201010.html,2023-10-03,2023-10-31,9,Direct MoF index. Month taken from page heading.
+MoF monthly archive,https://www.mof.go.jp/public_relations/conference/201011.html,2023-11-02,2023-11-28,8,Direct MoF index. Month taken from page heading.
+MoF monthly archive,https://www.mof.go.jp/public_relations/conference/201012.html,2023-12-01,2023-12-26,10,Direct MoF index. Month taken from page heading.
+MoF monthly archive,https://www.mof.go.jp/public_relations/conference/202304.html,2023-04-04,2023-04-28,8,Direct MoF index. Month taken from page heading.
+MoF monthly archive,https://www.mof.go.jp/public_relations/conference/202305.html,2023-05-02,2023-05-30,7,Direct MoF index. Month taken from page heading.
+MoF monthly archive,https://www.mof.go.jp/public_relations/conference/202306.html,2023-06-02,2023-06-30,10,Direct MoF index. Month taken from page heading.
+MoF monthly archive,https://www.mof.go.jp/public_relations/conference/202307.html,2023-07-04,2023-07-28,8,Direct MoF index. Month taken from page heading.
+MoF monthly archive,https://www.mof.go.jp/public_relations/conference/202308.html,2023-08-01,2023-08-29,6,Direct MoF index. Month taken from page heading.
+MoF monthly archive,https://www.mof.go.jp/public_relations/conference/202309.html,2023-09-01,2023-09-29,10,Direct MoF index. Month taken from page heading.
+MoF monthly archive,https://www.mof.go.jp/public_relations/conference/202401.html,2024-01-09,2024-01-30,6,Direct MoF index. Month taken from page heading.
+MoF monthly archive,https://www.mof.go.jp/public_relations/conference/202402.html,2024-02-02,2024-02-29,10,Direct MoF index. Month taken from page heading.
+MoF monthly archive,https://www.mof.go.jp/public_relations/conference/202403.html,2024-03-01,2024-03-31,11,Direct MoF index. Month taken from page heading.
+MoF monthly archive,https://www.mof.go.jp/public_relations/conference/202404.html,2024-04-02,2024-04-26,9,Direct MoF index. Month taken from page heading.
+MoF monthly archive,https://www.mof.go.jp/public_relations/conference/202405.html,2024-05-03,2024-05-31,8,Direct MoF index. Month taken from page heading.
+MoF monthly archive,https://www.mof.go.jp/public_relations/conference/202406.html,2024-06-04,2024-06-28,8,Direct MoF index. Month taken from page heading.
+MoF monthly archive,https://www.mof.go.jp/public_relations/conference/202407.html,2024-07-02,2024-07-29,8,Direct MoF index. Month taken from page heading.
+MoF monthly archive,https://www.mof.go.jp/public_relations/conference/202408.html,2024-08-02,2024-08-30,5,Direct MoF index. Month taken from page heading.
+MoF monthly archive,https://www.mof.go.jp/public_relations/conference/202409.html,2024-09-03,2024-09-27,8,Direct MoF index. Month taken from page heading.
+MoF monthly archive,https://www.mof.go.jp/public_relations/conference/202410.html,2024-10-01,2024-10-29,10,Direct MoF index. Month taken from page heading.
+MoF monthly archive,https://www.mof.go.jp/public_relations/conference/202411.html,2024-11-01,2024-11-29,9,Direct MoF index. Month taken from page heading.
+MoF monthly archive,https://www.mof.go.jp/public_relations/conference/202412.html,2024-12-03,2024-12-27,8,Direct MoF index. Month taken from page heading.
+MoF monthly archive,https://www.mof.go.jp/public_relations/conference/202501.html,2025-01-07,2025-01-31,8,Direct MoF index. Month taken from page heading.
+MoF monthly archive,https://www.mof.go.jp/public_relations/conference/202502.html,2025-02-04,2025-02-28,8,Direct MoF index. Month taken from page heading.
+MoF monthly archive,https://www.mof.go.jp/public_relations/conference/202503.html,2025-03-04,2025-03-31,10,Direct MoF index. Month taken from page heading.
+MoF monthly archive,https://www.mof.go.jp/public_relations/conference/202504.html,2025-04-01,2025-04-24,10,Direct MoF index. Month taken from page heading.
+MoF monthly archive,https://www.mof.go.jp/public_relations/conference/202505.html,2025-05-04,2025-05-30,10,Direct MoF index. Month taken from page heading.
+MoF monthly archive,https://www.mof.go.jp/public_relations/conference/202506.html,2025-06-03,2025-06-27,9,Direct MoF index. Month taken from page heading.
+MoF monthly archive,https://www.mof.go.jp/public_relations/conference/202507.html,2025-07-01,2025-07-29,6,Direct MoF index. Month taken from page heading.
+MoF monthly archive,https://www.mof.go.jp/public_relations/conference/202508.html,2025-08-01,2025-08-29,6,Direct MoF index. Month taken from page heading.
+MoF monthly archive,https://www.mof.go.jp/public_relations/conference/202509.html,2025-09-02,2025-09-30,11,Direct MoF index. Month taken from page heading.
+MoF monthly archive,https://www.mof.go.jp/public_relations/conference/202510.html,2025-10-01,2025-10-31,15,Direct MoF index. Month taken from page heading.
+MoF monthly archive,https://www.mof.go.jp/public_relations/conference/202511.html,2025-11-04,2025-11-28,10,Direct MoF index. Month taken from page heading.
+MoF monthly archive,https://www.mof.go.jp/public_relations/conference/202512.html,2025-12-02,2025-12-26,12,Direct MoF index. Month taken from page heading.
+MoF monthly archive,https://www.mof.go.jp/public_relations/conference/202605.html,2026-05-04,2026-05-29,9,Direct MoF index. Month taken from page heading.
+MoF monthly archive,https://www.mof.go.jp/public_relations/conference/202606.html,2026-06-02,2026-06-30,12,Direct MoF index. Month taken from page heading.
+MoF monthly archive,https://www.mof.go.jp/public_relations/conference/202607.html,2026-07-03,2026-07-31,10,Direct MoF index. Month taken from page heading.
+MoF monthly archive,https://www.mof.go.jp/public_relations/conference/202608.html,2026-08-04,2026-08-31,5,Direct MoF index. Month taken from page heading.
+MoF monthly archive,https://www.mof.go.jp/public_relations/conference/202609.html,2026-09-01,2026-09-29,9,Direct MoF index. Month taken from page heading.
+MoF monthly archive,https://www.mof.go.jp/public_relations/conference/20261.html,2026-01-09,2026-01-27,5,Direct MoF index. Month taken from page heading.
+MoF monthly archive,https://www.mof.go.jp/public_relations/conference/202610.html,2026-10-02,2026-10-30,11,Direct MoF index. Month taken from page heading.
+MoF monthly archive,https://www.mof.go.jp/public_relations/conference/202611.html,2026-11-02,2026-11-27,8,Direct MoF index. Month taken from page heading.
+MoF monthly archive,https://www.mof.go.jp/public_relations/conference/202612.html,2026-12-01,2026-12-15,5,Direct MoF index. Month taken from page heading.
+MoF monthly archive,https://www.mof.go.jp/public_relations/conference/20262.html,2026-02-03,2026-02-27,7,Direct MoF index. Month taken from page heading.
+MoF monthly archive,https://www.mof.go.jp/public_relations/conference/20263.html,2026-03-03,2026-03-31,13,Direct MoF index. Month taken from page heading.
+MoF monthly archive,https://www.mof.go.jp/public_relations/conference/20264.html,2026-04-03,2026-04-28,15,Direct MoF index. Month taken from page heading.
+FSA minister archive,https://www.fsa.go.jp/common/conference/2015a.html,2015-01-06,2015-06-30,48,Official FSA mirror via Exa. Half-year index supplemented by site-restricted URL search.
+FSA minister archive,https://www.fsa.go.jp/common/conference/2015b.html,2015-07-03,2015-12-25,44,Official FSA mirror via Exa. Half-year index supplemented by site-restricted URL search.
+FSA minister archive,https://www.fsa.go.jp/common/conference/2016a.html,2016-01-08,2016-06-28,43,Official FSA mirror via Exa. Half-year index supplemented by site-restricted URL search.
+FSA minister archive,https://www.fsa.go.jp/common/conference/2016b.html,2016-07-12,2016-12-22,39,Official FSA mirror via Exa. Half-year index supplemented by site-restricted URL search.
+FSA minister archive,https://www.fsa.go.jp/common/conference/2017a.html,2017-01-06,2017-06-30,43,Official FSA mirror via Exa. Half-year index supplemented by site-restricted URL search.
+FSA minister archive,https://www.fsa.go.jp/common/conference/2017b.html,2017-07-04,2017-12-26,45,Official FSA mirror via Exa. Half-year index supplemented by site-restricted URL search.
+FSA minister archive,https://www.fsa.go.jp/common/conference/2018a.html,2018-01-05,2018-06-29,47,Official FSA mirror via Exa. Half-year index supplemented by site-restricted URL search.
+FSA minister archive,https://www.fsa.go.jp/common/conference/2018b.html,2018-07-03,2018-12-28,43,Official FSA mirror via Exa. Half-year index supplemented by site-restricted URL search.
+FSA minister archive,https://www.fsa.go.jp/common/conference/2019a.html,2019-01-08,2019-06-25,46,Official FSA mirror via Exa. Half-year index supplemented by site-restricted URL search.
+FSA minister archive,https://www.fsa.go.jp/common/conference/2019b.html,2019-07-02,2019-12-27,43,Official FSA mirror via Exa. Half-year index supplemented by site-restricted URL search.
+FSA minister archive,https://www.fsa.go.jp/common/conference/2020a.html,2020-01-07,2020-06-30,63,Official FSA mirror via Exa. Index text unavailable. Search only. No imputed zeros on days without a verified transcript.
+FSA minister archive,https://www.fsa.go.jp/common/conference/2020b.html,2020-07-03,2020-12-25,53,Official FSA mirror via Exa. Half-year index supplemented by site-restricted URL search.
+FSA minister archive,https://www.fsa.go.jp/common/conference/2021a.html,2021-01-08,2021-06-29,57,Official FSA mirror via Exa. Half-year index supplemented by site-restricted URL search.
+FSA minister archive,https://www.fsa.go.jp/common/conference/2021b.html,2021-07-02,2021-12-28,53,Official FSA mirror via Exa. Index text unavailable. Search only. No imputed zeros on days without a verified transcript.
+FSA minister archive,https://www.fsa.go.jp/common/conference/2022a.html,2022-01-07,2022-06-28,50,Official FSA mirror via Exa. Half-year index supplemented by site-restricted URL search.
+FSA minister archive,https://www.fsa.go.jp/common/conference/2022b.html,2022-07-05,2022-12-27,59,Official FSA mirror via Exa. Half-year index supplemented by site-restricted URL search.
+FSA minister archive,https://www.fsa.go.jp/common/conference/2023a.html,2023-01-06,2023-03-31,24,Official FSA mirror via Exa. Index text unavailable. Search only. No imputed zeros on days without a verified transcript.
+MoF/FSA verbal proxy,https://www.mof.go.jp/public_relations/conference/index.html,2015-01-01,2026-12-16,4008,"Calendar days scored. Counts qualifying transcripts, never a GDELT observation. Blank if incomplete. A zero refers only to this indexed official corpus."
