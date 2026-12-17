@@ -2472,8 +2472,14 @@ a compliance view). Details in `docs/history.md`.
     astra/c13-forward-research): every row carries fwd 2/5/10d n, up/down, mean, median, MFE, MAE (sigma); "After
     similar" column with a 2d/5d/10d toggle. Result: 98% of 1,422 comparisons (score 60+) show no directional
     follow-through; seen card posted 00:25 SGT 18 Dec. Monthly table job attention_forward.yml (first run failed on a
-    new unmapped row, fixed #693, re-run). OPEN: check the 06:40 SGT edition lands Fri 18
-    Dec and the Takeaways print section B.
+    new unmapped row, fixed #693, re-run 17 Dec OK; attention-data/forward_table.json published). He tapped "Seen".
+    C14 Potential trades (his ask 18 Dec 01:33 SGT; brief #696 + addendum #697; he launched Codex from his phone):
+    research #698 (study research/c14/study.md; big grids on astra/c14-catalyst-data) and live #699 (Attention ->
+    "Potential trades" sub-tab, attention-data/potential_trades.json/.txt, desk pack B2 INPUT) merged 18 Dec ~05:00 SGT,
+    Codex review clear; Claude added a guard so a C14 failure never blocks the C11 edition. Result: catalysts don't make
+    extremes directional (1 consistent split in 4,192, date-clustered); CB-meeting run-ups 1.5 sigma+ reversed 187/397
+    at 5d vs 1,276/2,614 smaller (recomputed, match). Seen card posted. OPEN: check the 06:40 SGT edition lands Fri 18
+    Dec with both desk files and the Takeaways treat sections B/B2 as input.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
