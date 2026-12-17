@@ -97,7 +97,7 @@ def test_paired_ranks_require_both_current_and_independently_covered(missing):
     assert all("lev_p" not in p and "oi_p" not in p for p in pair["contracts"].values())
 
 
-def test_digest_expires_at_next_release_and_excludes_basis(monkeypatch):
+def test_digest_expires_at_next_release_and_excludes_basis(monkeypatch, capsys):
     d = dates()
     rows = [{"key":k,"d":d[-1],"report":"tff","grp":"US"} for k in synthetic()]
     b.compare_markets(rows, synthetic(), d[-1])
@@ -105,8 +105,16 @@ def test_digest_expires_at_next_release_and_excludes_basis(monkeypatch):
     rows[0]["key"] = "UST2"
     meta = dict(report_date=d[-1],expected_report=d[-1],expected_release_utc="2026-12-11T20:30:00+00:00",
                 generated="2026-12-11T21:20:00Z",next_release_utc="2026-12-16T20:30:00+00:00")
-    monkeypatch.setattr(deskpack,"get",lambda *a,**kw: {"meta":meta,"rows":rows})
+    def get(path, **kwargs):
+        if path != "cftc-data/cftc.json":
+            raise OSError("offline")
+        return {"meta":meta,"rows":rows}
+    monkeypatch.setattr(deskpack, "get", get)
     boundary = dt.datetime.fromisoformat(meta["next_release_utc"])
     line = deskpack.cftc_line(boundary-dt.timedelta(seconds=1))
     assert "NKY_JPY" in line and "UST2" not in line and len(line) <= 240
     assert "withheld" in deskpack.cftc_line(boundary)
+    deskpack.main(boundary - dt.timedelta(seconds=1))
+    assert line in capsys.readouterr().out
+    deskpack.main(boundary)
+    assert "stale or unverified release, comparisons withheld" in capsys.readouterr().out

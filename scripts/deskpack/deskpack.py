@@ -279,20 +279,6 @@ def _ages(txt, now):
     return out
 
 
-def _h4_state(txt, now):
-    a4, al = _ages(txt, now)
-    s4 = "4H: no build stamp (STALE)" if a4 is None else f"4H built {a4:.1f} h ago ({'CURRENT' if a4 <= 3 else 'STALE: 4H rows are old'})"
-    sl = ("trend stats: no labels stamp (STALE)" if al is None else
-          f"trend stats from labels built {al:.1f} h ago ({'CURRENT' if al <= 26 else 'STALE: labels snapshot is old'})")
-    return s4 + "; " + sl
-
-
-def h4_digest(now=None):
-    """4H frame + Trend statistics digest (15 Dec 2026). Ages from its own stamps at read time (4H and labels apart)."""
-    txt = get("technicals-h4-data/h4_digest.txt", as_json=False)
-    return txt, _h4_state(txt, now or dt.datetime.now(dt.timezone.utc))
-
-
 def cftc_line(now):
     """One non-Treasury gap. Print matched ranks only before the next scheduled release."""
     try:
@@ -324,8 +310,23 @@ def cftc_line(now):
         return f"C CFTC · unavailable as of {now.date()} UTC"
 
 
-def main():
-    today = sgt_today()
+def _h4_state(txt, now):
+    a4, al = _ages(txt, now)
+    s4 = "4H: no build stamp (STALE)" if a4 is None else f"4H built {a4:.1f} h ago ({'CURRENT' if a4 <= 3 else 'STALE: 4H rows are old'})"
+    sl = ("trend stats: no labels stamp (STALE)" if al is None else
+          f"trend stats from labels built {al:.1f} h ago ({'CURRENT' if al <= 26 else 'STALE: labels snapshot is old'})")
+    return s4 + "; " + sl
+
+
+def h4_digest(now=None):
+    """4H frame + Trend statistics digest (15 Dec 2026). Ages from its own stamps at read time (4H and labels apart)."""
+    txt = get("technicals-h4-data/h4_digest.txt", as_json=False)
+    return txt, _h4_state(txt, now or dt.datetime.now(dt.timezone.utc))
+
+
+def main(cutoff=None):
+    today = (cutoff.astimezone(dt.timezone.utc) + dt.timedelta(hours=8)).date() if cutoff else sgt_today()
+    cutoff = cutoff or dt.datetime.now(dt.timezone.utc)
     index, body = [], []
     sec1, sec2, sec3, sec4 = [], [], [], []
     countries(today, sec1, index)
@@ -378,7 +379,7 @@ def main():
     print()
     print("0 INDEX (data branches; the Drive and email inputs are checked by the run's own searches)")
     print("\n".join("- " + x for x in index))
-    print(cftc_line(dt.datetime.now(dt.timezone.utc)))
+    print(cftc_line(cutoff.astimezone(dt.timezone.utc)))
     print()
     print("1 COUNTRIES (20-country page, Astra A29-A46)")
     print("\n".join(sec1))
