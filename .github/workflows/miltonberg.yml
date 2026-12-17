@@ -1,0 +1,48 @@
+name: Milton Berg
+# Independent project tab (owner's ask 17 Dec 2026): a public-data rebuild of Milton Berg's MB Edge S&P 500 model
+# (miltonberg/build.py). Mines rare conjunctions of price, volume, breadth and volatility extremes, tests them
+# in-sample and walk-forward, and publishes derived signals and statistics to the milton-data branch, which only
+# site/miltonberg.js reads (not the Takeaways or the desk pack). It also keeps breadth_live.csv there: NYSE breadth from
+# the WSJ markets diary, one row per session from 16 Dec 2026, because the free history (Unicorn) stops in Feb 2020.
+# 22:30 UTC is 06:30 SGT, after the 17:00 New York close; the 23:30 UTC run is a retry.
+on:
+  schedule:
+    - cron: '30 22 * * 1-5'
+    - cron: '30 23 * * 1-5'
+  push:
+    branches: [main]
+    paths: ['miltonberg/**', '.github/workflows/miltonberg.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: milton-data
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PYTHONUNBUFFERED: 1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pandas==2.2.3 numpy==2.3.5 requests==2.32.3
+      - name: Build mb.json (derived signals and backtest statistics, public sources)
+        run: python -m miltonberg.build --out out
+      - name: Publish to milton-data
+        env:
+          PUBLISH_TOKEN: ${{ github.token }}
+        run: |
+          cd out
+          # Data-only branch: turn Vercel deployments off for it (root directory is site/).
+          mkdir -p site && echo '{"git":{"deploymentEnabled":false}}' > site/vercel.json
+          git init -q -b milton-data
+          git add mb.json breadth_live.csv site/vercel.json
+          git -c user.name='milton-data bot' -c user.email='actions@users.noreply.github.com' commit -q -m "Milton Berg $(date -u +%FT%TZ)"
+          git push -q --force "https://x-access-token:${PUBLISH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/milton-data
