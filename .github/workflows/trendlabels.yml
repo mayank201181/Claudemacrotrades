@@ -89,6 +89,9 @@ jobs:
           cd out
           mkdir -p site && echo '{"git":{"deploymentEnabled":false}}' > site/vercel.json
           git init -q -b trend-data
-          git add -- labels.json report.txt site/vercel.json $(ls ta_summary.json ta_summary.txt ta_context.json 2>/dev/null)
+          git add -- labels.json report.txt site/vercel.json
+          for optional in ta_summary.json ta_summary.txt ta_context.json attention.json; do
+            if test -s "$optional"; then git add -- "$optional"; fi
+          done
           git -c user.name='trend-data bot' -c user.email='actions@users.noreply.github.com' commit -q -m "Trend labels $(date -u +%FT%TZ)"
           git push -q --force "https://x-access-token:${PUBLISH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/trend-data

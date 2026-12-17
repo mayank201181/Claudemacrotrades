@@ -56,6 +56,17 @@ def publish(out, panel):
     print("TA summary", len(summary["rows"]), "rows,", len(digest.encode()), "bytes of text")
 
 
+def publish_attention(out, labels, bars, panel):
+    path = out / "attention.json"
+    try:
+        from attention.score import write_report
+        from .attention_strip import build
+        write_report(path, build(labels, bars, panel))
+    except Exception as exc:
+        path.unlink(missing_ok=True)
+        print("Trend attention skipped:", type(exc).__name__)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, required=True)
@@ -68,6 +79,7 @@ def main():
     if doc["n_rows"] < 30:
         raise RuntimeError("Insufficient TL1 coverage")
     args.out.mkdir(parents=True, exist_ok=True)
+    panel = None
     try:
         as_of = doc["generated_utc"]
         inputs = ta_sources.overlays(as_of)
@@ -82,6 +94,7 @@ def main():
             (args.out / name).unlink(missing_ok=True)
         publish_labels(args.out, doc)
         print("TA summary skipped:", type(exc).__name__)  # type only: messages may carry values
+    publish_attention(args.out, doc, bars, panel)
 
 
 if __name__ == "__main__":

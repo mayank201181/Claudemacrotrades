@@ -5,6 +5,8 @@ on:
     paths:
       - 'technicals/indicators.py'
       - 'technicals/comparisons.py'
+      - 'technicals/attention.py'
+      - 'attention/score.py'
       - 'scripts/trendlabels/ta_metrics.py'
       - 'technicals/indicators.md'
       - 'technicals/indicator_publish.py'
@@ -112,7 +114,7 @@ jobs:
           python -m technicals.chart_archive prepare --root "$PRIVATE_ROOT" --public out --out "$RUNNER_TEMP/chart-upload"
           PYTHONPATH=. python tests/technicals/a53_chart_parity.py --release "$RUNNER_TEMP/chart-upload" --public out
       - name: Build price-free A51 comparisons for Trend and Technicals
-        run: python -m technicals.comparisons --root "$PRIVATE_ROOT" --public out
+        run: python -m technicals.comparisons --root "$PRIVATE_ROOT" --public out --attention
       - name: Seal updated history
         id: seal
         if: steps.vault.outputs.enabled == 'true'
@@ -143,6 +145,7 @@ jobs:
           cd out
           git init -q -b technicals-data
           git add -- ta_comparisons.json freshness.json index.json brief.json assets indicators.json indicator-assets indicator-studies site/vercel.json
+          if test -s attention.json; then git add -- attention.json; fi
           git -c user.name='technicals-data bot' -c user.email='actions@users.noreply.github.com' commit -q -m "Technicals statistics $(date -u +%FT%TZ)"
           git push -q --force "https://x-access-token:${PUBLISH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/technicals-data
       - name: Verify published market-session freshness

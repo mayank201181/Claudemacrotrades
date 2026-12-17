@@ -34,6 +34,10 @@ jobs:
       - run: python -m pip install pandas==2.2.3 requests==2.32.3
       - name: Build cftc.json and hist.json (derived statistics only)
         run: python -m cftc_live.build --out out
+      - name: Rank changes in crowding from this edition
+        continue-on-error: true
+        timeout-minutes: 1
+        run: python -m cftc_live.attention --source out
       - name: Publish to cftc-data
         env:
           PUBLISH_TOKEN: ${{ github.token }}
@@ -43,5 +47,6 @@ jobs:
           mkdir -p site && echo '{"git":{"deploymentEnabled":false}}' > site/vercel.json
           git init -q -b cftc-data
           git add cftc.json hist.json site/vercel.json
+          if test -s attention.json; then git add -- attention.json; fi
           git -c user.name='cftc-data bot' -c user.email='actions@users.noreply.github.com' commit -q -m "CFTC positioning $(date -u +%FT%TZ)"
           git push -q --force "https://x-access-token:${PUBLISH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/cftc-data
