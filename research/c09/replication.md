@@ -322,3 +322,19 @@ The official ISM and newswire sites were outside the allowed list. Use the archi
 ```sh
 python research/c09/ism_timing.py --historical "$HISTORICAL" --check
 ```
+
+### Two archives of initial monthly industrial production growth
+
+**All 13 L3 releases assigned to a dollar peak agree on their date and sign.** So do all 32 of the 61 first alarms with a complete first-print history. The other 29 predate the common history. The archives also agree on all 23 Q10 and 22 Q12 historical assignments and both of their 16 December readings. This checks the input to those cases. The matching dates and forward results stay fixed.
+
+[Section III of the Board's revision guide](https://www.federalreserve.gov/Releases/g17/revhist.htm) calculates the initial monthly change with the current initial observation and the preceding month's first revision. The [check](ip_vintages.py) divides the same two months on the **first ALFRED issue containing the new observation**. It chains twelve monthly ratios from twelve reference months, retaining the double release on 23 December 2025. Only the last usable assessment per day enters the ledger. This is separate from A3's annual rate, which takes both endpoints twelve months apart from a single issue.
+
+* [Monthly inputs](ip_months.csv) span February 1972 to November 2026. In 488/658 comparisons the two inputs agree exactly. In 638/658, growth agrees to a tenth of a percentage point. The Board archive has one decimal of source precision before 1992 and four thereafter. Allowing half the final digit on each input, the ratio ranges intersect in 656 cases. October 1994 and October 1995 remain about 0.098 pp apart. These ranges describe rounding alone. The only date difference is the November 1985 observation, dated 13 December by the Board and 14 December by ALFRED.
+* [Signed assessments](ip_signs.csv) agree for 639/640 published L3 and Q12 readings and 604/606 Q10 readings. On 15 March and 16 May 1994 the ALFRED chain gave a downward and an upward crossing respectively for Q10. On 17 October 1995 it gave an upturn for L3 and Q12. The original readings were all neutral. The two October **reference months** with non-intersecting rounding intervals are distinct from those three **release dates**.
+* Both archives report the same underlying economic series. Agreement supports timing and transcription. It adds no independent observations to the evidence on the market response.
+
+[Input hashes](realtime_sources.csv) include the Board calendar and revision file, the two delayed-release notices and the 1,227 ALFRED issue tables. The explanatory Board page had SHA-256 `3aa10cbc971dda1a426505b60e6eb84ca79e730d0ca4ee40e3973c7714b33ff4` when read. With the pinned C08 files and US macro source captures, verify the result with
+
+```sh
+python research/c09/ip_vintages.py --check
+```

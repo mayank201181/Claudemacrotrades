@@ -955,6 +955,50 @@ def ism_replay():
     print("The 2,739 manufacturing assessments reconcile to the L1 calendars and 125 map uses.")
 
 
+def ip_replay():
+    """Tie both G.17 and ALFRED issue dates back to the unchanged IP assessments."""
+    files = keyed("realtime_sources", "file")
+    vintages = {Path(k).stem for k in files if k.startswith("vintages/")}
+    assert len(vintages) == 1227
+    months = keyed("ip_months", "reference")
+    assert len(months) == 658 and len({x["board"] for x in months.values()}) == 657
+    for k, (ref, r) in enumerate(sorted(months.items()), 1972*12+1):
+        assert ref == date(k//12, k%12+1, 1).isoformat()
+        assert ref < r["board"] <= CUT.isoformat() and r["alfred"] in vintages
+        assert int(r["stamp_gap"]) == (date.fromisoformat(r["alfred"])-date.fromisoformat(r["board"])).days
+        assert int(r["stamp_gap"]) == int(ref == "1985-11-01")
+        if r["same_pair"] == "1":
+            assert float(r["absolute_change_gap_pp"]) == 0
+        assert 0 <= float(r["absolute_change_gap_pp"]) < 0.1
+    assert sum(int(r["same_pair"]) for r in months.values()) == 488
+    assert sum(int(r["same_change_tenth_pp"]) for r in months.values()) == 638
+    assert {d for d, r in months.items() if r["overlaps_at_printed_precision"] == "0"} == {
+        "1994-10-01", "1995-10-01"}
+    signs = keyed("ip_signs", "id", "scheduled")
+    assert Counter(q for q, _ in signs) == {"Q10": 606, "Q12": 640}
+    assert {(q, d, r["mirror_direction"]) for (q, d), r in signs.items() if r["same"] == "0"} == {
+        ("Q10", "1994-03-15", "-1"), ("Q10", "1994-05-16", "1"), ("Q12", "1995-10-17", "1")}
+    for (q, d), r in signs.items():
+        src = months[r["reference"]]
+        assert (src["board"], src["alfred"]) == (d, r["alfred"])
+        assert (r["direction"] == r["mirror_direction"]) == (r["same"] == "1")
+        if r["same"] == "0":
+            assert r["direction"] == "0"
+        if r["map_use"] or r["l3_assigned"] == "1" or r["l3_first"] == "1":
+            assert d == r["alfred"] and r["direction"] == r["mirror_direction"] == "-1"
+    expected = {(r["id"], r["turn_1"]): r["sample"] for r in rows("turn_attribution")
+                if r["id"] in ("Q10", "Q12") and r["turn_1"]}
+    assert {k: r["map_use"] for k, r in signs.items() if r["map_use"]} == expected
+    assert Counter(expected.values()) == {"discovery": 45, "snapshot": 2}
+    q12 = {d for q, d in signs if q == "Q12"}
+    anchors = {r["release"] for r in rows("episodes") if r["lead"] == "L3" and r["release"]}
+    first = {r["first_release"] for r in rows("alarm_dates") if r["lead"] == "L3"}
+    assert {d for d in q12 if signs["Q12", d]["l3_assigned"] == "1"} == anchors and len(anchors) == 13
+    assert {d for d in q12 if signs["Q12", d]["l3_first"] == "1"} == first & q12
+    assert len(first & q12) == 32 and len(first) == 61
+    print("Two IP archives agree on 1,243 of 1,246 assessments, including every assigned monthly turn.")
+
+
 def archive(full):
     check = read("archive_audit")
     blocks = check["bootstrap_replay"]
@@ -1027,6 +1071,7 @@ def main():
     curve_replay()
     survey_replay()
     ism_replay()
+    ip_replay()
     archive(args.full)
     strict_count()
     score_range()
