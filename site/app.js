@@ -2044,13 +2044,29 @@
     const text = String(r.revert_if || '').replace(/\s+/g, ' ').trim();
     if (r.status !== 'in_force' || !scopes(r).length || !decided(r)) return null;
     switch (r.rid) {
+      case 'R06':
+        if (/the estimate unavailable on 3 or more runs in a week\.$/.test(text) && r.body?.includes('prior estimate n/a'))
+          return { name: 'Latest week · explicit prior estimate n/a on ≥ 3 runs · dated PBOC theme lines only, arithmetic and weekly review unknown',
+            days: 7, timing: true, rolling: true, prior: true, max: 3 };
+        break;
       case 'R09':
         if (r.scope === 'both' && /once 20 WITH cards have closed across both books, their realised R averages 0\.5R or more above their adjusted-gate EV/.test(text))
           return { name: 'WITH · mean booked R less adjusted EV ≥ +0.50R · both books pooled · pre EV reconstructed at R09 payoffs', need: 20, pooled: true };
         break;
+      case 'R10':
+        if (r.scope === 'both' && /, the forecast block missing on 3 or more runs in a week,/.test(text))
+          return { name: 'Latest week · forecast block missing on ≥ 3 retained Trend runs · Tue–Sat SGT · sign and option checks unavailable',
+            days: 7, rolling: true, forecasts: true, max: 3 };
+        break;
       case 'R18':
         if (/the scorer skips more than a third of the twins written/.test(text))
           return { name: 'Current skipped fraction of written twins, by opening cohort · > ⅓ · historical skip times unavailable', need: 1 };
+        break;
+      case 'R23':
+        if (r.scope === 'both' && /^Revert if the calibration block fails to run on 2 consecutive reviews, or when the decision of item 4 has been taken and recorded \(the cut stays in the review's query either way\)\.$/.test(text)
+            && r.body?.includes('At 40 closed cards with a p, or at the weekly review of Sat 30 Jan 2027, whichever comes first'))
+          return { name: 'Fable weekly calibration · target Brier vs the cohort rate by close date · cumulative progress to 40 or 30 Jan 2027 · review failures and decision unknown',
+            fableOnly: true, subset: true, cutoff: '2027-01-30' };
         break;
       case 'R30': case 'R31':
         if (/^Revert if 5 thematic cards opened under this rule stop out in a row,/.test(text))
@@ -2078,11 +2094,11 @@
         break;
       case 'R60':
         if (/^Revert if, after 15 limit fills or at 31 Jan 2027, limit-filled cards show realised R at or below -0\.3R per card\.$/.test(text))
-          return { name: 'Logged limit fills · mean booked R ≤ −0.30R', need: 15, alternative: '2027-01-31' };
+          return { name: 'Logged limit fills · mean booked R on closes ≤ −0.30R', need: 15, unit: 'limit fills', alternative: '2027-01-31' };
         break;
       case 'R65':
         if (/^After 20 closed cards under R65, the far-target cards' realised R per card is below the near-target cards' and below zero\.$/.test(text))
-          return { name: 'Tested target pairs · far mean R below near and zero · >1 ATR separation per R65 paired disclosure, ATR unavailable for independent checks', need: 20 };
+          return { name: 'Tested target pairs · far mean R below near and zero · >1 ATR separation per R65 paired disclosure, original ATR unavailable for independent checks', need: 20 };
         break;
       case 'R85':
         if (/^Revert or trim if, after 20 closed cards under this rule or at the 31 Jan 2027 review, cards with judged p >= 55% hit below 45%, or the book's cum R under this rule is below -5R\.$/.test(text))
@@ -2116,8 +2132,12 @@
       case 'R91': case 'R93': case 'R94': {
         const weeks = r.rid === 'R91' ? 'two' : 'three';
         const start = r.rid === 'R93' ? 'Revert if after three weeks ' : `Revert if, over ${weeks} weeks, `;
+        const marker = r.rid === 'R91' && text.endsWith('or the footer line is missing in more than half the editions.') ? 'bundle'
+          : r.rid === 'R94' && text.includes('no lead from the sweep is carded') ? 'sweep' : '';
+        const extra = marker === 'bundle' ? ' · Bundle line absent in > 50% of readable footers'
+          : marker === 'sweep' ? ' · zero days reporting a carded sweep lead, theme changes unknown' : '';
         if (text.startsWith(start) && /editions land later than the R83\/R84 (?:send )?target because of/.test(text))
-          return { name: 'Sends after 08:30 SGT target · timing only, cause unknown', timing: true, deadline: '08:30',
+          return { name: 'Sends after 08:30 SGT target · cause unknown' + extra, timing: true, deadline: '08:30', marker,
             days: weeks === 'two' ? 14 : 21, max: 1 };
       }
     }
@@ -2125,8 +2145,13 @@
     // observable only. A timestamp cannot attribute a delay to a particular step.
     const late = text.match(/(?:land(?:s)? after |the |its )((?:08:15|07:45)) SGT(?: landing)? on (?:2|two)(?: or more)? days/);
     if (late && /^R(?:19|21|22|24|25|27|48|49|75|82)$/.test(r.rid)) {
-      return { name: `First week · sends after ${late[1]} SGT vs 2 days · cause unknown, timing only`,
-        days: 7, timing: true, deadline: late[1], max: 2, fableOnly: /Fable edition/.test(text) };
+      const marker = r.rid === 'R75' && text.startsWith('Revert if the block is missing or stale on 3 runs in a week,') ? 'reversals' : '';
+      const rolling = !!marker || ['R48','R49'].includes(r.rid);
+      const former = late[1] === '07:45';
+      const extra = (former ? ' · former target withdrawn 14 Dec 2026 by R83/R84' : '')
+        + (marker ? ' · reversals absent or explicitly stale on ≥ 3 runs, unreported staleness unknown' : '');
+      return { name: `${rolling ? 'Latest' : 'First'} week · sends after ${late[1]} SGT vs 2 days · cause unknown${extra}`,
+        days: 7, timing: true, deadline: late[1], max: 2, fableOnly: /Fable edition/.test(text), rolling, former, marker };
     }
     if (/^R(?:50|55)$/.test(r.rid) && /edition lands after 08:15 SGT because of it/.test(text)) {
       return { name: 'First week · any send after 08:15 SGT · cause unknown, timing only',
@@ -2147,10 +2172,14 @@
   }
   const booked = cards => cards.reduce((a, t) => a + Number(t.result_r), 0);
   const probability = t => markedR(t.p) && t.p >= 0 && t.p <= 100;
+  const indeterminate = t => /indeterminate/i.test([t.status, t.exit_reason, t.review, t.title,
+    t.meta?.exit, t.meta?.exit_note, t.meta?.outcome, t.meta?.result].join(' '));
+  const sameIdea = (x, t) => (!x.model || x.model === t.model) && (!x.proxy || !t.proxy || x.proxy === t.proxy)
+    && (x.direction == null || t.direction == null || +x.direction === +t.direction);
   function targetGroup(t, ledger) {
     if (!markedR(t.target) || !markedR(t.ref) || ![-1, 1].includes(t.direction)) return null;
     const pair = ledger.filter(x => x.d === t.opened && x.covered_by === t.pid && x.verdict === 'carded');
-    if (pair.length !== 1) return null;
+    if (pair.length !== 1 || !sameIdea(pair[0], t)) return null;
     const fields = pair[0].reason?.match(/\bnear\s+([+-]?[\d.]+)\s+rr\b.*?\bjudged\s+([+-]?[\d.]+)\s+rr\b/i);
     if (!fields || !markedR(fields[1]) || !markedR(fields[2])
         || t.direction * (fields[1] - t.ref) <= 0 || t.direction * (fields[2] - fields[1]) <= 0) return null;
@@ -2158,6 +2187,19 @@
   }
   function ruleSample(r, books, [start, end], before) {
     // As in scripts/weekly_review/cuts.sql, use booked unit R, outside the sleeve and premium book.
+    if (r.rid === 'R23') {
+      // The standing sample is cumulative. Compare equal close-date windows separately.
+      const rows = books.flatMap(b => b.trades).filter(t => t.model === 'fable' && !['macro','convexity'].includes(t.tclass)
+        && isClosed(t) && probability(t) && markedR(t.result_r) && !indeterminate(t));
+      const dated = rows.filter(t => markDay(d10(t.closed)) && (!t.opened || (markDay(t.opened) && t.opened <= d10(t.closed))));
+      const eligible = dated.filter(t => d10(t.closed) <= end);
+      const cohort = eligible.filter(t => d10(t.closed) >= start), n = cohort.length;
+      const y = t => +(t.status === 'closed-target');
+      const rate = avg(cohort, y);
+      const brier = n ? avg(cohort, t => (t.p / 100 - y(t)) ** 2) : null;
+      const score = n ? `p less target rate ${points(avg(cohort, t => t.p / 100) - rate, 1)} · Brier ${brier.toFixed(3)} vs ${(rate * (1 - rate)).toFixed(3)}` : 'no rated closes';
+      return { n, incomplete: true, text: `${start} – ${end} · n=${n} · ${score} · ${eligible.length}/40 cumulative by ${end} · ${rows.length - dated.length} undated` };
+    }
     const linear = books.flatMap(b => b.trades).filter(t => !isDurable(t) && !isConvex(t));
     if (r.rid === 'R18') {
       const written = linear.filter(t => t.meta && Object.hasOwn(t.meta, 'twin'));
@@ -2176,7 +2218,7 @@
     const invalid = all.filter(t => !markDay(t.opened) || (t.opened >= start && t.opened <= end &&
       (!markDay(d10(t.closed)) || d10(t.closed) < t.opened || (d10(t.closed) <= end && (!validFill(t) || !markedR(t.result_r)))))).length;
     const none = 'no comparable closes';
-    let n = cards.length, value = none, incomplete = invalid > 0;
+    let n = cards.length, sample, value = none, incomplete = invalid > 0;
     if (r.rid === 'R52' || r.rid === 'R68') {
       const cftc = r.rid === 'R68', eligible = cftc ? cards.filter(t => /^with\b/i.test(t.meta?.crowd || '')) : cards;
       const selected = eligible.filter(t => {
@@ -2185,8 +2227,7 @@
           && (!x.model || x.model === t.model));
         if (tags.length !== 1 || typeof tags[0].reason !== 'string') return false;
         const tag = tags[0];
-        if (tag.proxy && t.proxy && tag.proxy !== t.proxy) return false;
-        if (['direction', 'p', 'rr'].some(key => tag[key] != null && t[key] != null && +tag[key] !== +t[key])) return false;
+        if (!sameIdea(tag, t) || ['p', 'rr'].some(key => tag[key] != null && t[key] != null && +tag[key] !== +t[key])) return false;
         if (!cftc) return /(?:^|[·,;]\s*)cal-negative(?:\s*[·,;]|$)/i.test(tags[0].reason);
         return /(?:^|[·,;]\s*)crowd with \(CFTC, no haircut, R68\)(?:\s*[·,;]|$)/i.test(tag.reason)
           && probability(t) && markedR(t.rr) && t.rr > 0;
@@ -2200,28 +2241,39 @@
     } else if (r.rid === 'R85') {
       const rated = cards.filter(probability);
       // R71: retain booked R on indeterminate bars but exclude them from calibration.
-      const ambiguous = rated.filter(t => /indeterminate/i.test([t.status, t.exit_reason, t.review, t.title,
-        t.meta?.exit, t.meta?.exit_note, t.meta?.outcome, t.meta?.result].join(' ')));
+      const ambiguous = rated.filter(indeterminate);
       const high = rated.filter(t => t.p >= 55 && !ambiguous.includes(t));
       const hits = high.filter(t => t.status === 'closed-target').length;
       incomplete ||= rated.length !== n || !high.length;
       if (n) value = (high.length ? `${hits}/${high.length} targets (${pct(hits, high.length)}) · gap ${points(hits - .45 * high.length, high.length)}` : 'no eligible p')
         + ` · ${n - rated.length} p unknown · total ${fmtR(booked(cards))} · gap ${fmtR(booked(cards) + 5)}`
         + ` · ${ambiguous.length} indeterminate omitted from calibration only`;
-    } else if (r.rid === 'R09' || r.rid === 'R60') {
+    } else if (r.rid === 'R60') {
+      // A logged fill starts the trial clock even if the realised outcome is still unknown.
+      const fills = linear.filter(t => (t.status === 'open' || all.includes(t)) &&
+        markDay(t.opened) && t.opened >= start && t.opened <= end && (t.log || []).some(l => {
+          const tag = /^(?:(P\d+)\s+)?filled \(limit\) at\b/i.exec(l.text);
+          const fill = t.filled == null ? l.d : d10(t.filled);
+          return tag && (!tag[1] || tag[1] === t.pid) && markDay(l.d) && markDay(fill)
+            && fill >= t.opened && fill <= l.d && l.d <= end
+            && (!isClosed(t) || (markDay(d10(t.closed)) && l.d <= d10(t.closed)));
+        }));
+      const realised = fills.filter(t => cards.includes(t));
+      sample = fills.length;
+      n = realised.length;
+      incomplete ||= n !== sample;
+      const mean = avg(realised, t => +t.result_r);
+      value = (n ? `${fmtR(mean)} per card · gap ${fmtR(mean + .3)}` : none)
+        + ` · ${sample} limit fills · ${sample - n} without a booked close in the window`;
+    } else if (r.rid === 'R09') {
       // Before R09, the stored EV does not use R09 payoffs. Rebuild them only for known WITH calls.
       const withCrowd = cards.filter(t => /^with\b/i.test(t.meta?.crowd || ''));
-      const limit = cards.filter(t => (t.log || []).some(l => {
-        const tag = /^(?:(P\d+)\s+)?filled \(limit\) at\b/i.exec(l.text);
-        return tag && (!tag[1] || tag[1] === t.pid) && markDay(l.d) && l.d >= t.opened && l.d <= d10(t.closed);
-      }));
-      const crowd = r.rid === 'R09';
-      const selected = crowd ? withCrowd.filter(t => before ? probability(t) && markedR(t.rr) && t.rr > 0 : markedR(t.ev)) : limit;
+      const selected = withCrowd.filter(t => before ? probability(t) && markedR(t.rr) && t.rr > 0 : markedR(t.ev));
       const adj = t => before ? .75 * t.rr * t.p / 100 - 1.5 * (1 - t.p / 100) : Number(t.ev);
-      const mean = avg(selected, t => Number(t.result_r) - (crowd ? adj(t) : 0));
+      const mean = avg(selected, t => Number(t.result_r) - adj(t));
       n = selected.length;
-      incomplete ||= crowd && n < withCrowd.length;
-      if (n) value = `${fmtR(mean)} per card · gap ${fmtR(mean - (crowd ? .5 : -.3))}`;
+      incomplete ||= n < withCrowd.length;
+      if (n) value = `${fmtR(mean)} per card · gap ${fmtR(mean - .5)}`;
     } else if (r.rid === 'R30' || r.rid === 'R31') {
       const rows = cards.filter(t => t.tclass === 'thematic');
       n = rows.length;
@@ -2251,7 +2303,92 @@
       n = tagged.length;
       if (n) value = `${fmtR(booked(tagged))} · gap ${fmtR(booked(tagged) + 3)} · retained tags only`;
     }
-    return { n, incomplete, text: `${start} – ${end} · n=${n} · ${value}${invalid ? ` · ${invalid} records with unusable dates or outcomes` : ''}` };
+    return { n, sample, incomplete, text: `${start} – ${end} · n=${n} · ${value}${invalid ? ` · ${invalid} records with unusable dates or outcomes` : ''}` };
+  }
+
+  // R10. One retained report per scheduled SGT date, shared by both books.
+  // Late backfills can replace a missing run. Never count one as contemporary.
+  function forecastBlock(payload, d) {
+    const r = payload?.run;
+    if (d < '2026-10-27' || r?.run_date !== d || !['OK','PARTIAL'].includes(r.status) || r.data_path !== 'server'
+        || typeof r.report !== 'string' || ![r.run_utc, r.computed_at].every(s => observed(s) && d10(sgtTime(s)) === d)
+        || Date.parse(r.computed_at) < Date.parse(r.run_utc) || !Number.isInteger(r.n_assets) || r.n_assets < 1) return null;
+    const lines = r.report.trim().split(/\r?\n/);
+    const first = lines.indexOf('BEGIN_TREND_MONITOR|v2'), last = lines.indexOf('END_TREND_MONITOR');
+    const meta = lines[first + 1]?.split('|');
+    if (first < 0 || last <= first || lines.lastIndexOf(lines[first]) !== first || lines.lastIndexOf(lines[last]) !== last
+        || meta?.[0] !== 'META' || meta[1] !== d || !observed(meta[2])
+        || Date.parse(meta[2]) !== Date.parse(r.run_utc) || +meta[4] !== r.n_assets || meta.at(-1) !== r.data_path) return null;
+    const rows = lines.slice(first + 2, last).filter(s => s.startsWith('STATE|')).map(s => s.split('|'));
+    const ids = new Set(rows.map(s => s[2]));
+    if (ids.size !== r.n_assets || rows.length !== ids.size || rows.some(s => s[1] !== d || !s[2])) return null;
+    const tail = lines.slice(last + 1);
+    if (!tail.length) return false;
+    const start = tail.indexOf('BEGIN_FORECASTS|v1');
+    if (start < 1 || !tail.slice(0, start).some(s => /^CARVER FORECASTS\b/.test(s))
+        || tail.at(-1) !== 'END_FORECASTS' || tail.length - start - 2 !== ids.size) return null;
+    for (const line of tail.slice(start + 1, -1)) {
+      const f = line.split('|');
+      if (f.length !== 11 || f[0] !== 'FORECAST' || f[1] !== d || !ids.delete(f[2])
+          || (f[3] !== 'NA' && (!markDay(f[3]) || f[3] > d))) return null;
+    }
+    return true;
+  }
+
+  async function forecastSample([start, end], active, check) {
+    let n = 0, missing = 0, unknown = 0;
+    for (let d = start; d <= end; d = shiftDay(d, 1)) {
+      if (!active()) throw new Error();
+      if (new Date(d).getUTCDay() < 2) continue;
+      // First scheduled run with the block, per docs/history.md.
+      if (d < '2026-10-27') { unknown++; continue; }
+      const present = forecastBlock(await rpc('dash_trend', { p_run_date: d }), d);
+      if (present == null) { unknown++; continue; }
+      n++;
+      if (!present) missing++;
+    }
+    return { n, incomplete: !!unknown, text: `${start} – ${end} · ${missing}/${n} missing blocks · gap ${n ? missing - check.max : '—'} to ${check.max} · ${unknown} unavailable or replayed` };
+  }
+
+  // Only unambiguous, retained lines count. Unavailable source material is
+  // different from an absent line in a readable edition.
+  function retainedMarker(row, kind) {
+    if (kind === 'prior') {
+      if (!Array.isArray(row.themes) || row.themes.some(t => typeof t?.html !== 'string')) return null;
+      const lines = row.themes.flatMap(t => evidenceText(t.html).split('\n')).filter(s => /\bPBOC fix\b/i.test(s));
+      const line = lines[0] || '';
+      const d = /\bPBOC fix (\d{4}-\d\d-\d\d):\s*\d+(?:\.\d+)?\s+vs est\s+\d+(?:\.\d+)?\s*=/i.exec(line)?.[1];
+      if (lines.length !== 1 || !markDay(d) || d >= row.d || (line.match(/\bprior\b/gi) || []).length !== 1) return null;
+      if (/\|\s*prior estimate n\/a\s*(?:\||$)/i.test(line)) return true;
+      return /\|\s*prior [+\-−]?\d+(?:\.\d+)?(?: pips)?\s*(?:\||$)/i.test(line) ? false : null;
+    }
+    const sections = row.sections;
+    if (!Array.isArray(sections) || !sections.length || sections.some(s => typeof s?.html !== 'string')) return null;
+    if (kind === 'reversals') {
+      if (sections.some(s => typeof s.title !== 'string' || !s.title.trim())) return null;
+      const blocks = sections.filter(s => /^REVERSALS TODAY(?:$| *[·:|—–(-])/i.test(s.title.trim()));
+      if (!blocks.length) return sections.some(s => /\bREVERSALS TODAY\b/i.test(evidenceText(s.html))) ||
+        !sections.some(s => evidenceText(s.html)) ? null : true;
+      if (blocks.length !== 1) return null;
+      const body = evidenceText(blocks[0].html);
+      const text = blocks[0].title + ' ' + body;
+      if (/\b(?:trend labels|reversals(?: today)?)\s*:?\s*(?:unavailable|stale)\b|^\s*stale\b/i.test(text) || /^stale\b/i.test(body)) return true;
+      return body ? false : null;
+    }
+    const footer = sections.filter(s => s.key === 'footer');
+    if (footer.length !== 1) return null;
+    const text = evidenceText(footer[0].html);
+    if (!text) return null;
+    if (kind === 'bundle') return !/(?:^|[·|;])\s*Bundle:\s*\S/im.test(text);
+    const lines = text.split('\n').filter(s => /Angle sweep:/i.test(s));
+    if (lines.length !== 1 || (lines[0].match(/Angle sweep:/gi) || []).length !== 1) return null;
+    const m = /(?:^|[·|;])\s*Angle sweep:\s*([^·]+)·\s*angles (\d+)\/(\d+)\s*·\s*blind spots (\d+) \(explained (\d+)\)\s*·\s*leads (\d+) tested (\d+) carded (\d+)(?=\s*(?:$|[·|;]))/i.exec(lines[0]);
+    if (!m || !/\b(?:[01]?\d|2[0-3]):[0-5]\d\b/.test(m[1]) || /\bstale\b/i.test(m[1])
+        || (m[1].match(/\d{4}-\d\d-\d\d/g) || []).some(d => d !== row.d)) return null;
+    const counts = m.slice(2).map(Number);
+    const [used, total, spots, explained, leads, tested, carded] = counts;
+    if (!counts.every(Number.isSafeInteger) || used > total || explained > spots || tested > leads || carded > tested) return null;
+    return carded > 0;
   }
 
   // Landing checks need a detail read per date. The index's build clock does
@@ -2260,12 +2397,18 @@
     const index = new Set(datesFor(model));
     const sends = new Map();
     let late = 0, n = 0, lost = 0, unknown = 0;
+    let seen = 0, found = 0;
     for (let d = start; d <= end; d = shiftDay(d, 1)) {
       if (!active()) throw new Error();
       // The 08:15 clock began on this date (docs/weekly_review.md).
       if (!index.has(d) || (check.deadline === '08:15' && d < '2026-11-06')) { unknown++; continue; }
       const row = await rpc('dash_digest', { p_model: model, p_d: d });
       if (row?.model !== model || row.d !== d || !observed(row.sent_at) || d10(sgtTime(row.sent_at)) !== d) { unknown++; continue; }
+      if (check.marker || check.prior) {
+        const hit = retainedMarker(row, check.prior ? 'prior' : check.marker);
+        if (hit !== null) { seen++; if (hit) found++; }
+        if (check.prior) { if (hit === null) unknown++; continue; }
+      }
       if (check.heading) {
         const sections = row.sections;
         if (!Array.isArray(sections) || !sections.length || sections.some(s => typeof s?.title !== 'string' || !s.title.trim())) {
@@ -2284,10 +2427,19 @@
       }
       n++; if (delay > 0) late++;
     }
+    if (check.prior) return { n: seen, incomplete: !!unknown, text: `${start} – ${end} · ${found}/${seen} prior estimates unavailable · gap ${seen ? found - check.max : '—'} to ${check.max} · ${unknown} unknown` };
     if (check.mean) return { n, sends, incomplete: !!(unknown || lost), text: `${start} – ${end} · ${n} sends · ${lost} ≥ 1h late · ${unknown} missing or unknown` };
     if (check.heading) return { n, incomplete: !!unknown, text: `${start} – ${end} · ${late}/${n} missing headings · gap ${n ? late - check.max : '—'} to ${check.max} · ${unknown} unknown` };
-    return { n, incomplete: !!(lost || unknown), text: `${start} – ${end} · ${late}/${n} late · gap ${n ? late - check.max : '—'} to ${check.max}`
-      + ` · ${lost} ≥ 1h late · ${unknown} missing or unknown` };
+    let extra = '';
+    if (check.marker) {
+      const unread = n + lost + unknown - seen;
+      const label = check.marker === 'bundle' ? `Bundle lines absent · gap ${seen ? points(found - seen / 2, seen) : '—'} to 50%`
+        : check.marker === 'sweep' ? 'days reporting a carded lead vs 0' : `reversals absent or flagged · gap ${seen ? found - 3 : '—'} to 3`;
+      extra = ` · ${found}/${seen} ${label} · ${unread} unknown${unread ? ' (partial)' : ''}`;
+    }
+    const clock = check.former ? 'past former target' : 'late';
+    return { n, incomplete: !!(lost || unknown || (check.marker && seen < n)), text: `${start} – ${end} · ${late}/${n} ${clock} · gap ${n ? late - check.max : '—'} to ${check.max}`
+      + ` · ${lost} ≥ 1h ${clock} · ${unknown} missing or unknown${extra}` };
   }
 
   // Count only retained section types and explicit NET tags (questions.ts).
@@ -2319,7 +2471,7 @@
         tags.set(qid, net);
       }
     }
-    return keys.size || tags.size ? { keys, tags, d: row.d } : null;
+    return keys.size || tags.size || sections.some(Boolean) ? { keys, tags, d: row.d } : null;
   }
 
   async function contentComparison(model, window, active, check) {
@@ -2397,9 +2549,12 @@
         out.textContent = 'Checking…';
         try {
           const models = check.fableOnly ? ['fable'] : scopes(r);
-          const results = await Promise.all((check.pooled ? [models] : models.map(m => [m])).map(async group => {
+          const groups = check.forecasts ? [['Trend']] : check.pooled ? [models] : models.map(m => [m]);
+          const results = await Promise.all(groups.map(async group => {
             let a, b, sync = '';
-            if (check.content) {
+            if (check.forecasts) {
+              [a, b] = await Promise.all([window.before, window.after].map(span => forecastSample(span, active, check)));
+            } else if (check.content) {
               if (indexFailed) throw new Error();
               [a, b, sync] = await contentComparison(group[0], window, active, check);
             } else if (check.timing) {
@@ -2434,7 +2589,7 @@
               b.incomplete ||= stale;
             }
             const dateReview = check.alternative && window.after[1] >= check.alternative;
-            const short = check.need ? !dateReview && b.n < check.need : !check.excerpt && !check.subset && window.days < check.days;
+            const short = check.need ? !dateReview && (b.sample ?? b.n) < check.need : !check.excerpt && !check.subset && window.days < check.days;
             if (dateReview) sync += ' · review cutoff reached';
             const status = short ? 'Too early' : !a.n || !b.n || a.incomplete || b.incomplete ? 'Incomplete comparison' : 'Sample available';
             return `<b>${esc(group.join(' + '))} · ${status}</b>${sync}<div>Before ${a.text}</div><div>After ${b.text}</div>`;
@@ -2471,8 +2626,8 @@
         <details><summary>${concurrent.length} overlapping changes · ${others.filter(x => !decided(x)).length} undated</summary>
         Same-scope decisions from the first baseline day through the final comparison day, including intervening dates. Only the latest decision survives.<br>${changes}</details>` : ''}
       ${compare ? `<div>Before and after unavailable · ${compare} · no judgment</div>`
-        : `<div>${esc(check.name)} · ${check.excerpt ? 'first 14-day sample' : check.subset ? 'subset only' : check.need ? check.need + ' observations' : check.days + ' complete days'}${check.alternative ? ' or ' + check.alternative : ''}</div>
-          <button class="ghost small" data-check-rule="${i}">${check.content ? 'Check parsed coverage' : check.heading ? 'Check headings' : check.timing ? 'Check sends' : 'Check book records'}</button>
+        : `<div>${esc(check.name)} · ${check.excerpt ? 'first 14-day sample' : check.subset ? 'subset only' : check.need ? check.need + ' ' + (check.unit || 'observations') : check.days + ' complete days'}${check.alternative ? ' or ' + check.alternative : ''}</div>
+          <button class="ghost small" data-check-rule="${i}">${check.forecasts ? 'Check forecast runs' : check.content ? 'Check parsed coverage' : check.heading ? 'Check headings' : check.prior ? 'Check prior estimates' : check.marker ? 'Check sends and content' : check.timing ? 'Check sends' : 'Check book records'}</button>
           <div aria-live="polite"></div>`}
     </details>`;
   }
