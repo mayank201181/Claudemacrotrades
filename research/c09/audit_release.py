@@ -398,6 +398,58 @@ def paths():
     print(f"{len(seen):,} episode records and {len(missed):,} misses reconcile with no reused release per leg.")
 
 
+def timing():
+    tape = keyed("transfer_dates", "id", "decision")
+    table = keyed("odds_map", "id")
+    us, held, blocks = defaultdict(dict), defaultdict(list), Counter()
+    for episode in rows("odds_episodes"):
+        q, day = episode["id"], episode["decision"]
+        if episode["sample"] == "discovery":
+            us[q][day] = episode
+        if episode["sample"] == "odd":
+            held[q, day].append(episode)
+            blocks[q, episode["time_block"]] += 1
+    assert len(tape) == 933 and set(tape) == set(held)
+    counts = defaultdict(Counter)
+    parts = defaultdict(list)
+    for (q, day), r in tape.items():
+        group = held[q, day]
+        assert len(group) == int(r["held_n"])
+        assert int(r["block_n"]) == blocks[q, r["time_block"]]
+        assert all(all(x[k] == r[k] for k in ("cell", "turn_1", "turn_2", "time_block")) for x in group)
+        gap, closest = min((abs((date.fromisoformat(t)-date.fromisoformat(day)).days), t) for t in us[q])
+        same = [t for t, a in us[q].items() if (a["turn_1"], a["turn_2"]) == (r["turn_1"], r["turn_2"])]
+        assert len(same) <= 1 and r["same_turns_us"] == (same[0] if same else "")
+        assert int(r["gap_days"]) == gap and r["closest_us"] == closest
+        spacing = max(270, int(table[q]["to_days"]) - int(table[q]["from_days"]))
+        assert int(r["spacing_days"]) == spacing and r["within_spacing"] == str(gap <= spacing)
+        assert r["same_us_date"] == str(day in us[q])
+        if day in us[q]:
+            assert same == [day] and r["us_hit"] == us[q][day]["hit"]
+            equal(r["us_matched"], us[q][day]["matched"])
+            equal(r["us_change_pct"], us[q][day]["change"])
+        else:
+            assert not (r["us_matched"] or r["us_change_pct"] or r["us_hit"])
+        n = len(group)
+        counts[q].update(odd_same_us_date_n=n*int(gap == 0), odd_same_turns_n=n*len(same),
+                         odd_within_spacing_n=n*int(gap <= spacing), odd_outside_spacing_n=n*int(gap > spacing))
+        hits, expectation = sum(x["hit"] == "True" for x in group), math.fsum(float(x["matched"]) for x in group)
+        assert hits == int(r["held_hits"])
+        equal(expectation, r["held_expected"])
+        equal(100*(hits-expectation)/int(table[q]["odd_n_episodes"]), r["pooled_contribution_pp"])
+        equal(100*(hits-expectation)/(int(table[q]["odd_n_time_blocks"])*int(r["block_n"])),
+              r["equal_block_contribution_pp"])
+        parts[q].append(r)
+    for q, m in table.items():
+        for key, count in counts[q].items():
+            assert count == int(m[key])
+        equal(math.fsum(float(r["pooled_contribution_pp"]) for r in parts[q]), m["odd_lift_pp"])
+        equal(math.fsum(float(r["equal_block_contribution_pp"]) for r in parts[q]), m["odd_equal_time_lift_pp"])
+    assert sum(x["odd_same_turns_n"] for x in counts.values()) == 3780
+    assert sum(x["odd_outside_spacing_n"] for x in counts.values()) == 327
+    print("All 933 question-date totals, release links and both geographic weights reconcile.")
+
+
 def body_hash(path):
     h = hashlib.sha256()
     lines = -1
@@ -507,6 +559,7 @@ def main():
     neighbours()
     publication_dates()
     paths()
+    timing()
     archive(args.full)
     strict_count()
     print("All public checks passed, without opening or computing any holdout outcomes.")

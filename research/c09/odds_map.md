@@ -51,7 +51,7 @@ Rank preserves the [discovery order](shortlist.csv) within grade. **US hits** co
 | 9 · [Q13](#q13) | B | The 12-month change in Philly Fed new orders turned down with four months of confirmation 30–270 days earlier, with SPX above its 200-session average at the decision | SPX up · 21 | 149 | 59.8% | 22/23 · 95.7% vs 61.1% | +34.5 |
 | 10 · [Q14](#q14) | B | US continuing claims growth turned up 30–270 days earlier, with SPX above its 200-session average at the decision | SPX up · 63 | 238 | 65.4% | 27/30 · 90.0% vs 67.9% | +22.1 |
 | 11 · [Q15](#q15) | B | The real-time Sahm measure turned down 30–270 days earlier, with US 10-year yield above the 2-year at the decision | NDX down · 126 | 253 | 25.9% | 13/25 · 52.0% vs 25.8% | +26.2 |
-| 12 · [Q16](#q16) | B | ISM prices paid turned down and Growth in US petroleum products supplied turned up, both 30–270 days earlier | NDX down · 126 | 180 | 22.3% | 11/22 · 50.0% vs 20.0% | +30.0 |
+| 12 · [Q16](#q16) | B | ISM prices paid turned down and growth in US petroleum products supplied turned up, both 30–270 days earlier | NDX down · 126 | 180 | 22.3% | 11/22 · 50.0% vs 20.0% | +30.0 |
 | 13 · [Q17](#q17) | B | The frequency of joint 63-session SPX and DXY upside hits turned down over 756 matured pairs 60–365 days earlier | SPX down · 126 | 342 | 27.5% | 14/21 · 66.7% vs 29.7% | +37.0 |
 | 14 · [Q18](#q18) | B | US 3m10y turned flatter 90–450 days earlier, with 20-session SPX realised volatility above its trailing 80th percentile at the decision | SPX up · 21 | 78 | 62.5% | 23/28 · 82.1% vs 61.3% | +20.9 |
 | 15 · [Q19](#q19) | B | The product of separate SPX and NDX 63-session upside hit rates turned down over 252 matured pairs 30–270 days earlier | RUT up · 63 | 307 | 62.6% | 25/27 · 92.6% vs 64.5% | +28.0 |
@@ -140,6 +140,20 @@ Even and odd refer to the [hash split](manifest_b.json). The even countries give
 | [Q06](#q06) | 90/181 · 49.7% vs 50.4% | 83/194 · 42.8% vs 48.5% | -5.7 | -11.9 to +0.9 | 4/14 | 14/14 | 14 | -5.3 |
 
 Percentile ranges use 2,000 common draws of centred block contributions. They exclude selection uncertainty. Seven of the sixteen positive intervals include zero. The 4,338 held observations occupy just 76 common blocks across all questions. Q20 flips sign under equal country or equal time weights. The early US comparison produced five cases in total. [National coverage](transfer_markets.csv) · [Pooled comparisons](odds_comparisons.csv) · [Concentration checks](redteam_transfer.md)
+
+### How much timing evidence is new?
+
+**Only 327 of 4,338 country observations fell outside the US episode windows.** They cover 108 distinct dates. Of the rest, 3,213 shared the decision day, 567 more used the same release or pair on another day, and 231 used different releases within the spacing window. This comparison uses the nearest US onset of the same question in either direction and its original 270, 305 or 360 day spacing. More distant observations can still share shocks.
+
+**Q09 has no new dates abroad.** These are all three US cases since 2018. The first accounts for 5.4 pp of the full +12.7 pp held lift. The 2023 miss offset 3.7 pp. A 10% drawdown and an uptrend relative to the 200-session average can coexist, as they did in that miss.
+
+| Decision | SPX · Fed · VIX | SPX 21 sessions | Held markets down | Expected down | Pooled pp | Equal block pp |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2020-02-28 | bear · cutting · high | -16.36% | 15/15 | 6.1 | +5.4 | +2.7 |
+| 2022-04-29 | bear · hiking · high | -1.30% | 8/14 | 6.7 | +0.8 | +0.4 |
+| 2023-05-31 | bull · hiking · low | +5.56% | 1/15 | 7.2 | -3.7 | -1.9 |
+
+Expected counts sum the original matched downside probabilities on each date. The last two columns give contributions to the full sample. The pooled calculation gives each country observation equal weight. The second gives each time block the same total weight. [Date contributions for all 20 questions](transfer_dates.csv)
 
 ### Direct currency checks
 
@@ -437,7 +451,7 @@ No US misses observed. The cost of a miss is unknown.
 
 ### Q16
 
-**NDX down · 126 sessions** · ISM prices paid turned down and Growth in US petroleum products supplied turned up, both 30–270 days earlier.
+**NDX down · 126 sessions** · ISM prices paid turned down and growth in US petroleum products supplied turned up, both 30–270 days earlier.
 
 | Decision | End | Regime and path |
 | --- | --- | --- |

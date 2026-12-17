@@ -1,6 +1,7 @@
 """Build C09's two grade tables from the published summaries, without fitting or reopening data."""
 from __future__ import annotations
 
+from datetime import date
 from hashlib import sha256
 from pathlib import Path
 import json
@@ -41,7 +42,7 @@ DESCRIPTION = {
         "The 12-month change in Philly Fed new orders turned down with four months of confirmation",
     ("sahm", "level", "C08", 1): "The real-time Sahm measure turned down",
     ("ISM_PRICES_USA", "level", "C08", -1): "ISM prices paid turned down",
-    ("petroleum", "level", "C08", 1): "Growth in US petroleum products supplied turned up",
+    ("petroleum", "level", "C08", 1): "growth in US petroleum products supplied turned up",
     ("joint_SPX_up_DXY_up_t63_n756_J", "level", "C08", -1):
         "The frequency of joint 63-session SPX and DXY upside hits turned down over 756 matured pairs",
     ("curve3m", "level", "C08", -1): "US 3m10y turned flatter",
@@ -149,6 +150,43 @@ def retrospective():
     return pd.DataFrame(rows)
 
 
+def transfer_dates(roster, episodes):
+    """Account for the locked geographic lift by date without rematching or rescoring."""
+    result = []
+    for q in roster.itertuples(index=False):
+        rows = episodes[episodes.id == q.id].fillna({"turn_2": ""})
+        domestic = rows[rows["sample"] == "discovery"]
+        held = rows[rows["sample"] == "odd"]
+        spacing = max(270, q.to_days - q.from_days)
+        us = {date.fromisoformat(x.decision): x for x in domestic.itertuples()}
+        assignments = {(x.turn_1, x.turn_2): day for day, x in us.items()}
+        assert len(assignments) == len(us) == q.n_episodes
+        block_counts = held.groupby("time_block").size()
+        for decision, group in held.groupby("decision"):
+            day = date.fromisoformat(decision)
+            gap, closest = min((abs((day-d).days), d) for d in us)
+            signs = group[["turn_1", "turn_2", "time_block"]].drop_duplicates()
+            assert len(signs) == 1 and group.economy.is_unique
+            a, b, block = signs.iloc[0]
+            reused = assignments.get((a, b))
+            if gap == 0:
+                assert reused == day
+            if reused is not None:
+                assert abs((day-reused).days) <= spacing
+            hits, expected = int(group.hit.sum()), group.matched.sum()
+            result.append(dict(id=q.id, cell=q.cell, decision=decision, turn_1=a, turn_2=b,
+                time_block=block, spacing_days=spacing, closest_us=closest.isoformat(), gap_days=gap,
+                same_turns_us=reused.isoformat() if reused else "", same_us_date=gap == 0,
+                within_spacing=gap <= spacing, held_n=len(group), block_n=block_counts[block],
+                held_hits=hits, held_expected=expected,
+                pooled_contribution_pp=100*(hits-expected)/len(held),
+                equal_block_contribution_pp=100*(hits-expected)/(len(block_counts)*block_counts[block]),
+                us_hit=us[day].hit if day in us else None,
+                us_matched=us[day].matched if day in us else None,
+                us_change_pct=us[day].change if day in us else None))
+    return pd.DataFrame(result)
+
+
 def summary():
     roster = load("shortlist")
     comp = load("odds_comparisons").set_index(["id", "sample"], verify_integrity=True)
@@ -156,6 +194,7 @@ def summary():
     moves = load("odds_moves").set_index("id", verify_integrity=True)
     red = load("redteam_b").set_index("id", verify_integrity=True)
     episodes = load("odds_episodes")
+    timeline = transfer_dates(roster, episodes)
     failed = load("failure_paths").query("sample == 'discovery'")
     rows, refs = [], []
     for row in roster.itertuples(index=False):
@@ -179,6 +218,10 @@ def summary():
         common = set(focus.loc[focus["sample"] == "discovery", "decision"])
         overlap = len(common & set(focus.loc[focus["sample"] == "odd", "decision"]))
         assert len(common) == row.n_episodes
+        dated = timeline[timeline.id == key]
+        assert dated.same_us_date.sum() == overlap and dated.held_n.sum() == odd.n_episodes
+        assert abs(dated.pooled_contribution_pp.sum() - odd.lift_pp) < 1e-9
+        assert abs(dated.equal_block_contribution_pp.sum() - odd.equal_time_lift_pp) < 1e-9
         refs.append(dict(**info, **take(us, "hits n_episodes base hit_rate matched lift_pp", "us_"),
                          placebo_p=row.placebo_p, bh_q=row.bh_q, rw_p=row.rw_p, selection_p=row.selection_p,
                          selection_pass=sel, all_eras_positive=stable, neighbours=row.neighbours,
@@ -209,7 +252,12 @@ def summary():
                     **take(odd, "hits n_episodes hit_rate matched lift_pp n_dates n_time_blocks "
                            "positive_markets n_markets_used lo90_pp hi90_pp placebo_p "
                            "equal_time_lift_pp equal_country_lift_pp drop_best_block_lift_pp", "odd_"),
-                    odd_shared_us_dates=overlap, **take(early, "hits n_episodes hit_rate matched lift_pp", "early_"))
+                    odd_shared_us_dates=overlap,
+                    odd_same_us_date_n=dated.loc[dated.same_us_date, "held_n"].sum(),
+                    odd_same_turns_n=dated.loc[dated.same_turns_us.ne(""), "held_n"].sum(),
+                    odd_within_spacing_n=dated.loc[dated.within_spacing, "held_n"].sum(),
+                    odd_outside_spacing_n=dated.loc[~dated.within_spacing, "held_n"].sum(),
+                    **take(early, "hits n_episodes hit_rate matched lift_pp", "early_"))
         for split in ERAS + REGIMES:
             line.update(take(splits.loc[key, split], "hits n_episodes hit_rate matched lift_pp", split + "_"))
         if row.state != "all":
@@ -230,7 +278,7 @@ def summary():
     table.insert(0, "rank", np.arange(1, len(table) + 1))
     held = pd.DataFrame(refs)
     held.insert(0, "map_rank", held.id.map(table.set_index("id")["rank"]).astype("Int64"))
-    return table.reset_index(drop=True), held
+    return table.reset_index(drop=True), held, timeline
 
 
 def save(df, name):
@@ -240,7 +288,8 @@ def save(df, name):
 if __name__ == "__main__":
     check_inputs()
     save(retrospective(), "results")
-    odds, held = summary()
+    odds, held, dates = summary()
     save(held, "holdout")
     save(odds, "odds_map")
+    save(dates, "transfer_dates")
     print(odds.groupby("grade").size().to_dict())

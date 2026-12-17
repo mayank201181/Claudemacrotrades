@@ -244,6 +244,45 @@ def local_support(data):
     ]
 
 
+def transfer_overlap(data):
+    tape = data["transfer_dates"]
+    us = data["episodes"].query("id == 'Q09' and sample == 'discovery'").set_index("decision")
+    date_count = tape.loc[~tape.within_spacing, "decision"].nunique()
+    n = tape.held_n.sum()
+    shared = tape.loc[tape.same_us_date, "held_n"].sum()
+    same = tape.loc[tape.same_turns_us.notna(), "held_n"].sum()
+    nearby = tape.loc[tape.within_spacing, "held_n"].sum()
+    assert (n, shared, same, nearby, date_count) == (4338, 3213, 3780, 4011, 108)
+    all_cases = tape.query("id == 'Q09'")
+    assert len(all_cases) == 22 and all_cases.same_us_date.all()
+    recent = all_cases.loc[all_cases.decision >= "2018-01-01"]
+    assert recent.decision.tolist() == ["2020-02-28", "2022-04-29", "2023-05-31"]
+    panel = []
+    for d in recent.itertuples():
+        r = us.loc[d.decision]
+        panel.append([d.decision, f"{r.trend} · {r.fed} · {r.vix}", move(d.us_change_pct),
+                      count(d.held_hits, d.held_n), f"{d.held_expected:.1f}",
+                      pts(d.pooled_contribution_pp), pts(d.equal_block_contribution_pp)])
+    return [
+        "### How much timing evidence is new?",
+        f"**Only {n-nearby:,} of {n:,} country observations fell outside the US episode windows.** "
+        f"They cover {date_count} distinct dates. Of the rest, "
+        f"{shared:,} shared the decision day, {same-shared:,} more used the same release or pair on another "
+        f"day, and {nearby-same:,} used different releases within the spacing window. This comparison "
+        "uses the nearest US onset of the same question in either direction and its original "
+        "270, 305 or 360 day spacing. More distant observations can still share shocks.",
+        "**Q09 has no new dates abroad.** These are all three US cases since 2018. The first accounts for "
+        "5.4 pp of the full +12.7 pp held lift. The 2023 miss offset 3.7 pp. A 10% drawdown and an "
+        "uptrend relative to the 200-session average can coexist, as they did in that miss.",
+        table(["Decision", "SPX · Fed · VIX", "SPX 21 sessions", "Held markets down", "Expected down",
+               "Pooled pp", "Equal block pp"], panel),
+        "Expected counts sum the original matched downside probabilities on each date. The last two "
+        "columns give contributions to the full sample. The pooled calculation gives each country "
+        "observation equal weight. The second gives each time block the same total weight. "
+        "[Date contributions for all 20 questions](transfer_dates.csv)",
+    ]
+
+
 def full(data):
     rows = data["rows"]
     failed = data["failures"]
@@ -319,6 +358,7 @@ def full(data):
         "or equal time weights. The early US comparison produced five cases in total. "
         "[National coverage](transfer_markets.csv) · [Pooled comparisons](odds_comparisons.csv) · "
         "[Concentration checks](redteam_transfer.md)",
+        *transfer_overlap(data),
         "### Direct currency checks",
         "Each test carries the domestic appreciation direction to AUD and JPY. A DXY rise corresponds to "
         "AUDUSD up and USDJPY down in this comparison. A falling DXY reverses both. These diagnostics "
@@ -399,6 +439,7 @@ def data_for_report():
                 cells.extend(["up" if c.quote_sign == 1 else "down", picture(c), pts(c.lift_pp)])
             spot.append(cells)
     return dict(rows=rows, by_id=by_id, spot=spot, now=load("odds_now"),
+                transfer_dates=load("transfer_dates"),
                 support=load("neighbour_support").set_index("id"), members=load("neighbour_cells"),
                 timing=load("turn_attribution"), challenges=load("redteam_b").set_index("id"),
                 episodes=load("odds_episodes"), failures=load("failure_paths").query("sample == 'discovery'"))

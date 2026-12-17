@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from evidence import ERAS, condition, eras_support, grade, transfer
+from evidence import ERAS, condition, eras_support, grade, transfer, transfer_dates
 from snapshot import (category, daily_stamp, first_entries, historical_sample, leg,
                       monthly_stale)
 
@@ -33,6 +33,31 @@ def test_transfer():
     for k in fields:
         assert not transfer(SimpleNamespace(**{**fields, k: fields[k] - 1}))
     assert not transfer(SimpleNamespace(**{**fields, "lift_pp": np.nan}))
+
+
+def test_geographic_attribution_uses_published_weights_and_both_sides_of_spacing():
+    roster = pd.DataFrame([dict(id="test", cell=7, from_days=30, to_days=270, n_episodes=1)])
+
+    def row(sample, country, delta, turn, block, hit, matched):
+        return dict(id="test", sample=sample, economy=country, decision=(DATE+delta*DAY).date().isoformat(),
+                    turn_1=(DATE+turn*DAY).date().isoformat(), turn_2="", time_block=block,
+                    hit=hit, matched=matched, change=1. if hit else -1.)
+    episodes = pd.DataFrame([
+        row("discovery", "US", 0, -70, 5, True, .5),
+        row("odd", "A", -270, -320, 4, False, .5),
+        row("odd", "B", 0, -70, 5, True, .25),
+        row("odd", "C", 0, -70, 5, False, .75),
+        row("odd", "D", 30, -70, 5, True, .5),
+        row("odd", "E", 271, 200, 6, False, .25),
+        row("even", "F", 280, 200, 6, True, .25),
+    ])
+    t = transfer_dates(roster, episodes)
+    assert t.held_n.to_list() == [1, 2, 1, 1] and t.block_n.to_list() == [1, 3, 3, 1]
+    assert t.within_spacing.to_list() == [True, True, True, False]
+    assert t.same_turns_us.ne("").tolist() == [False, True, True, False]
+    assert t.same_us_date.to_list() == [False, True, False, False]
+    assert t.pooled_contribution_pp.sum() == pytest.approx(-5.)
+    assert t.equal_block_contribution_pp.sum() == pytest.approx(100*(-.5+.5/3-.25)/3)
 
 
 def test_missing_or_fixed_era():
