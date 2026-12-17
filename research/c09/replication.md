@@ -520,6 +520,25 @@ The standalone check requires the C08 ledger, the staged US and OECD monthly ser
 python research/c09/phase_audit.py --work "$C09_WORK" --check
 ```
 
+### Matching outside the US
+
+**The choice of vintage matters more for leading indicators than for production.** At 448 of 2,550 overseas month-ends using a composite leading indicator, the signal would reverse or tie if both months came from the same published edition. For industrial production this happened at 24 of 453. The comparison uses only the issue already available when the match was made. The C08 labels and all scores stay fixed.
+
+| Prior-day source on the common schedule | Economy-months | Same edition agreed | Direction reversed | Tied |
+|---|---:|---:|---:|---:|
+| OECD composite leading indicator | 2,550 | 2,102 | 434 | 14 |
+| OECD industrial production, annual growth | 453 | 429 | 24 | 0 |
+| Local equity fallback | 1,857 | | | |
+| Policy fallback | 1,804 | | | |
+| Higher-priority input could not be checked | 244 | | | |
+| No label available | 8,523 | | | |
+
+* **Scope.** Each of the 13 overseas discovery countries has 1,187 scheduled dates from January 1928 through November 2026. These are possible matching dates before indicator and target eligibility. The [intervals](international_phase.csv.gz) also include WLD, the OECD aggregate, which has only retrospective targets. Neither the transfer sample nor any forward outcomes enter this audit.
+* **Clock.** For each scheduled date inspect the previous calendar day. Rebuild the three-month change from the separate first editions of the current and earlier months. For IP compute annual growth within each reporting edition, keeping both denominators contemporaneous with their own numerators. Use the most recent reference for a multi-month issue. The sensitivity column uses that issue for both comparisons. A tie in the original inputs permits fallback. After the macro inputs, check local equity direction, then the last eligible published policy change and the six-calendar-month pause. No euro-area policy input was needed.
+* **Evidence.** The [reconstruction](international_phase.py) matched 202,886 of 210,337 nonempty national daily labels and every blank. The remaining 7,451 days depend on unavailable source readings. On the month-end schedule this leaves 244 of 6,908 nonempty labels unresolved, including 140 for Malaysia, 100 for Taiwan, three for the Netherlands and one for India. Publisher hosts for these series are outside the permitted list. Their dates come from the [pinned C08 calendar](manifest.json). On three dates the recorded equity fallback agrees but the missing higher-priority reading cannot be checked.
+
+Run `python research/c09/international_phase.py --work "$C09_WORK"` with the pinned C08 calendars, original `cash.csv` and `oecd.csv` inputs and the [OECD editions](oecd_sources.csv) under `oecd/raw`. The script checks the input hashes and compares the decoded interval file. The portable audit verifies the interval coverage against every date in the public discovery schedule.
+
 ### Rebuilding at every release
 
 **All 2,315,264 assessments derived by C09 appeared on their assigned dates. No later input changed an earlier result.** The [cutoff replay](audit_prefix.py) made 2,495,312 calculations, including 180,048 release cutoffs with no new assessment. Each calculation compared the complete history then available with the same portion of the original ledger. This yielded 587,451,060 repeated row comparisons, each covering the reference month, availability, direction including zero and eligibility flag. The count is computational work, with no additional market trials.

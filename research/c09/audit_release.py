@@ -1418,6 +1418,52 @@ def phase_replay():
     print("All published US phase uses reconcile. 61 of 478 macro labels are sensitive to the print convention.")
 
 
+def overseas_phase_replay():
+    """Use the public schedule to cross-check prior-day counts on every interval."""
+    from bisect import bisect_left, bisect_right
+    from datetime import timedelta
+    scope = set(read("grid")["discovery"])-{"USA"}
+    assert len(scope) == 14 and "WLD" in scope
+    day = timedelta(days=1)
+    with gzip.open(ROOT/"market_signs.csv.gz", "rt") as f:
+        next(f)
+        dates = sorted(date.fromisoformat(d)-day for d in {s.split(",", 2)[1] for s in f})
+    assert len(dates) == 1187
+    start = {cc: date(1900, 1, 1) for cc in scope}
+    uses, days, missing, activity = (Counter() for _ in range(4))
+    with gzip.open(ROOT/"international_phase.csv.gz", "rt", newline="") as f:
+        for r in csv.DictReader(f):
+            first, last = (date.fromisoformat(r[k]) for k in ("start", "end"))
+            cc, state, label = r["economy"], r["evidence"], r["phase"]
+            assert start[cc] == first <= last and int(r["days"]) == (last-first).days+1
+            start[cc] = last+day
+            assert (state == "blank") == (not label)
+            assert (state == "unverified") == bool(r["unverified"])
+            if state in ("agree", "reverse", "tie", "unverified"):
+                assert date.fromisoformat(r["publication"]) <= first
+                assert (last-date.fromisoformat(r["publication"])).days <= 75
+            else:
+                assert not r["publication"] and state in ("market", "policy", "blank")
+            n = int(r["schedule_dates"])
+            if cc == "WLD":
+                assert n == 0
+                continue
+            assert n == bisect_right(dates, last)-bisect_left(dates, first)
+            uses[state] += n
+            days[state] += int(r["days"])
+            if state == "unverified":
+                missing[r["unverified"]] += n
+            elif state in ("agree", "reverse", "tie"):
+                assert label[:-1] in ("CLI", "IP") and label[-1] in ("+", "-")
+                activity[label[:-1], state] += n
+    assert set(start.values()) == {CUT+day}
+    assert uses == dict(blank=8523, market=1857, policy=1804, unverified=244, agree=2531, reverse=458, tie=14)
+    assert sum(days.values())-days["blank"] == 210337 and days["unverified"] == 7451
+    assert missing == dict(IP_MYS=140, PMI_IND=1, PMI_NLD=3, PMI_TWN=100)
+    assert (activity["CLI", "agree"], activity["CLI", "reverse"], activity["CLI", "tie"]) == (2102, 434, 14)
+    print("Overseas discovery phases agree with the schedule. 244 of 6,908 dated labels have incomplete evidence.")
+
+
 def shift_support():
     """Check the two signed calendar inventories and the actual leader uses."""
     series = {(r["signal"], r["discovery_start"][:4]): r
@@ -1795,6 +1841,7 @@ def main():
     market_replay()
     slope_replay()
     phase_replay()
+    overseas_phase_replay()
     shift_support()
     publication_prefixes()
     inherited_replay()
