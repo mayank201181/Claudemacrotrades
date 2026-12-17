@@ -62,7 +62,7 @@
     const src = Object.entries(d.sources || {});
     const down = src.filter(([, v]) => v?.state !== 'ok').map(([k, v]) => `${SOURCE[k] || k} ${v?.state || 'missing'}`);
     const line = node('p', 'muted small', 'Score 0-100: 35% magnitude, 30% significance, 20% rarity, 15% depth. ' +
-      'Top 20 holds at most 8 from one tab; ranks 21-50 follow. Rows also flagged elsewhere name those sources.' +
+      'Top 20: the best 2 from each tab are always in (marked "tab seat" when the score alone would not have made it), the rest by score, at most 8 from one tab; ranks 21-50 follow by score.' +
       (down.length ? ' Not in this edition: ' + down.join(', ') + '.' : ''));
     box.append(line);
 
@@ -95,6 +95,7 @@
       const frame = r.x?.frame && r.tab === 'technicals' ? ` ${r.x.frame}` : '';
       const pill = node('span', 'pill', r.signal);
       const sig = node('td'); sig.append(pill);
+      if (r.floor === true) { const f = node('span', 'pill', 'tab seat'); f.title = 'Held for this tab: ranks below 20th on score alone'; f.style.marginLeft = '.25rem'; f.style.color = 'var(--muted)'; sig.append(f); }
       const time = r.x?.bar_end_utc ? ' ' + r.x.bar_end_utc.slice(11, 16) + ' UTC' : '';
       tr.append(node('td', 'num', rank), node('td', '', (NAMES[r.tab] || r.tab) + frame), sig,
         node('td', '', r.label), node('td', 'num', fin(r.score) ? r.score.toFixed(1) : '—'),
