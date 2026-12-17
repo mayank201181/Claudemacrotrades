@@ -16,6 +16,7 @@ from hybrid.audit_output import bounded_list, fields, numeric, require
 from scripts import freshness
 from scripts.trendlabels.ta_metrics import ALIASES, rank
 from . import data, indicators
+from .h4_calendar import HOUR, NY
 from .release_clock import due
 
 # Prior bars, minimum valid observations, change horizons in sampled bars.
@@ -29,6 +30,38 @@ NAMES = {
     "keltner": "Keltner gap / ATR10", "adx": "ADX (14)",
 }
 PEGGED = {"USDTRY", "USDHKD"}  # Same exclusions as site/technicals.js.
+
+
+def _h4_expiry(asset, end, meta=None):
+    """Earlier of the next due NY grid slot and the native quiet limit."""
+    from .h4 import is_current
+    wall = end.tz_convert(NY).tz_localize(None)
+    venue = data.WEEK_CALENDARS.get(asset)
+    if venue:
+        try:
+            sessions = data.exchange_calendar(venue, end.year).schedule
+            opening = sessions.loc[sessions.close > end, "open"].iloc[0]
+            wall = max(wall, opening.tz_convert(NY).tz_localize(None))
+        except (ValueError, KeyError, IndexError):
+            pass  # Unknown future closures expire conservatively at the next grid.
+    grid = wall.ceil("4h") + HOUR
+    # As in h4_calendar, NY 17:00 belongs to today but 21:00 to tomorrow.
+    while not venue and not freshness.is_session("FX", (grid + 6*HOUR).date()):
+        grid += 4*HOUR
+    expires = grid.tz_localize(NY, ambiguous=False).tz_convert("UTC")
+    if not meta or not meta["current"] or not meta.get("last_trade_utc"):
+        return expires
+    trade = pd.Timestamp(meta["last_trade_utc"])
+    market = "equities" if asset in data.EXCHANGES else "commodities" if venue == "CMES" else "fx"
+    # Recheck the underlying quote, even if the file was built just now.
+    lo, hi = int(end.timestamp()), int(expires.timestamp())
+    while hi - lo > 1:
+        mid = (lo + hi) // 2
+        if is_current(market, pd.Timestamp(mid, unit="s", tz="UTC"), trade, end, asset):
+            lo = mid
+        else:
+            hi = mid
+    return pd.Timestamp(hi, unit="s", tz="UTC")
 
 
 def _expiry(asset, tf, stamp):
@@ -116,8 +149,10 @@ def scan(meta, tf, frame, tapes, stamp):
         require(end == pd.Timestamp(meta["last_bar_end_utc"]), "4H bar mismatch")
         hour = frame.index.tz_convert("America/New_York").hour
         sample = np.flatnonzero(hour == hour[-1])
-        obs, age, stale = end.date(), freshness.lag(calendar, end.date(), as_of), not meta["current"]
-        x.update(bar_end_utc=end.isoformat())
+        expires = _h4_expiry(asset, end, meta)
+        obs, age = end.date(), freshness.lag(calendar, end.date(), as_of)
+        stale = not meta["current"] or now >= expires
+        x.update(bar_end_utc=end.isoformat(), stale_after=expires.isoformat())
     else:
         weekly = tf == "W"
         require(str(end.date()) == meta["weekly" if weekly else "daily"], "Study date mismatch")
@@ -226,7 +261,7 @@ def audit(doc, source):
         keys = "instrument study frame n z_plain magnitude significance rarity depth tails families eligible event hits state_only"
         if row["signal"] == "CONFLUENCE":
             keys += " lead_pctl"
-        keys += " bar_end_utc" if intraday else " stale_after"
+        keys += " stale_after bar_end_utc" if intraday else " stale_after"
         fields(extra, keys, keys.split())
         tf, meta = extra["frame"], assets[asset]
         require(extra["instrument"] == ALIASES.get(asset, asset) and extra["study"] in STUDIES
@@ -235,7 +270,9 @@ def audit(doc, source):
             require(extra["bar_end_utc"] == meta["last_bar_end_utc"] and
                     pd.Timestamp(extra["bar_end_utc"]) <= pd.Timestamp(stamp), "Wrong intraday clock")
             obs = extra["bar_end_utc"][:10]
-            stale = not meta["current"]
+            expires = _h4_expiry(asset, pd.Timestamp(extra["bar_end_utc"]), meta)
+            require(extra["stale_after"] == expires.isoformat(), "Wrong next grid")
+            stale = not meta["current"] or pd.Timestamp(stamp) >= expires
         else:
             require(pd.Timestamp(extra["stale_after"]) > pd.Timestamp(stamp), "Invalid cutoff")
             obs = meta["weeklySession" if tf == "W" else "daily"]

@@ -105,6 +105,22 @@ def test_causal_breadth_with_tied_readings():
             assert counts.iat[i] == 2 * (rank <= 2 or rank >= 98)
 
 
+def test_confluence_scores_the_count_only_across_distinct_study_families():
+    frame = history(700)
+    meta = dict(id="EURUSD", daily=str(frame.index[-1].date()), status="fresh", sessions_behind=0)
+    rng = np.random.default_rng(SEED)
+    tapes = {}
+    for sid in ("rsi", "stochastic", "macd"):
+        v = pd.Series(rng.uniform(1., 98., len(frame)), index=frame.index)
+        v.iat[-1] = 99.
+        tapes[sid] = indicators.Tape(v, v * 0, {})
+    assert attention.scan(meta, "D", frame, tapes, NOW)["signal"] == "EXTREME HIGH"
+    tapes["adx"] = tapes.pop("macd")
+    row = attention.scan(meta, "D", frame, tapes, NOW)
+    assert row["signal"] == "CONFLUENCE" and row["x"]["families"] == 2
+    assert row["x"]["n"] == len(frame)-253 and row["x"]["tails"] == 3
+
+
 def test_h4_same_wall_hour_across_dst_and_verified_bar_only():
     days = pd.bdate_range(end=NOW.tz_localize(None).normalize(), periods=220)
     ends = days.union(days + pd.Timedelta(hours=4)) + pd.Timedelta(hours=1)
@@ -120,6 +136,11 @@ def test_h4_same_wall_hour_across_dst_and_verified_bar_only():
     row = run()
     assert row["pctl"] == 0 and row["x"]["n"] == len(days)-1
     assert row["x"]["bar_end_utc"] == meta["last_bar_end_utc"] and not row["stale"]
+    due = ix[-1] + pd.Timedelta(hours=4)
+    assert row["x"]["stale_after"] == due.isoformat()
+    assert attention.scan(meta, "H4", frame, {"rsi": tape}, due)["stale"]
+    thin = dict(meta, last_trade_utc=(ix[-1] - pd.Timedelta(hours=1)).isoformat())
+    assert attention._h4_expiry("EURUSD", ix[-1], thin) == ix[-1] + pd.Timedelta(hours=2, seconds=1)
     assert row["chg_1w_sd"] is not None
     gap = values.drop(ix[-11])  # No same-hour bar a week ago.
     missing = attention.scan(meta, "H4", frame.loc[gap.index],
@@ -132,6 +153,14 @@ def test_h4_same_wall_hour_across_dst_and_verified_bar_only():
     assert run() is None
     meta.update(current=True, id="XAUUSD", calendar_year={})
     assert run() is None
+
+
+def test_h4_grid_expiry_skips_weekend_and_handles_ny_clock_change():
+    friday = pd.Timestamp("2026-03-06 17:00", tz=NY)
+    for asset, next_slot in (("EURUSD", "2026-03-08 21:00"), ("SPX", "2026-03-09 13:00")):
+        assert attention._h4_expiry(asset, friday) == pd.Timestamp(next_slot, tz=NY)
+    holiday = pd.Timestamp("2026-12-24 17:00", tz=NY)
+    assert attention._h4_expiry("EURUSD", holiday) == pd.Timestamp("2026-12-27 21:00", tz=NY)
 
 
 def test_h4_fault_is_optional_and_does_not_change_study_output(monkeypatch, tmp_path):
