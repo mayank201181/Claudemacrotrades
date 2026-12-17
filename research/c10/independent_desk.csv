@@ -1,0 +1,109 @@
+prices,through,regime_includes_t,line_includes_t,scaling,cluster_unit,pad_partial,label_status,all_days,all_hits,near_days,near_hits,near_fast_days,near_fast_hits,near_slow_days,near_slow_hits,fast_not_near_days,fast_not_near_hits
+Yahoo,2026-12-16,1,1,simple_daily,episode,0,uncertified tail assumed clear,756,25,130,21,63,16,67,5,161,0
+Yahoo,2026-12-16,1,1,simple_sqrt5,episode,0,uncertified tail assumed clear,756,25,130,21,19,6,111,15,39,0
+Yahoo,2026-12-16,1,1,log_sqrt5,episode,0,uncertified tail assumed clear,756,25,130,21,19,6,111,15,38,0
+Yahoo,2026-12-16,0,0,simple_daily,episode,0,uncertified tail assumed clear,753,23,127,19,61,14,66,5,161,0
+Yahoo,2026-12-16,0,0,simple_sqrt5,episode,0,uncertified tail assumed clear,753,23,127,19,18,5,109,14,39,0
+Yahoo,2026-12-16,0,0,log_sqrt5,episode,0,uncertified tail assumed clear,753,23,127,19,18,5,109,14,38,0
+Yahoo,2026-12-16,0,1,simple_daily,episode,0,uncertified tail assumed clear,753,23,127,19,61,14,66,5,161,0
+Yahoo,2026-12-16,0,1,simple_sqrt5,episode,0,uncertified tail assumed clear,753,23,127,19,18,5,109,14,39,0
+Yahoo,2026-12-16,0,1,log_sqrt5,episode,0,uncertified tail assumed clear,753,23,127,19,18,5,109,14,38,0
+Yahoo,2026-12-16,1,0,simple_daily,episode,0,uncertified tail assumed clear,756,25,129,21,63,16,66,5,161,0
+Yahoo,2026-12-16,1,0,simple_sqrt5,episode,0,uncertified tail assumed clear,756,25,129,21,19,6,110,15,39,0
+Yahoo,2026-12-16,1,0,log_sqrt5,episode,0,uncertified tail assumed clear,756,25,129,21,19,6,110,15,38,0
+Yahoo,2026-11-26,1,1,simple_daily,episode,0,certified,742,25,130,21,63,16,67,5,156,0
+Yahoo,2026-11-26,1,1,simple_sqrt5,episode,0,certified,742,25,130,21,19,6,111,15,38,0
+Yahoo,2026-11-26,1,1,log_sqrt5,episode,0,certified,742,25,130,21,19,6,111,15,37,0
+Yahoo,2026-11-26,0,0,simple_daily,episode,0,certified,739,23,127,19,61,14,66,5,156,0
+Yahoo,2026-11-26,0,0,simple_sqrt5,episode,0,certified,739,23,127,19,18,5,109,14,38,0
+Yahoo,2026-11-26,0,0,log_sqrt5,episode,0,certified,739,23,127,19,18,5,109,14,37,0
+Yahoo,2026-11-26,0,1,simple_daily,episode,0,certified,739,23,127,19,61,14,66,5,156,0
+Yahoo,2026-11-26,0,1,simple_sqrt5,episode,0,certified,739,23,127,19,18,5,109,14,38,0
+Yahoo,2026-11-26,0,1,log_sqrt5,episode,0,certified,739,23,127,19,18,5,109,14,37,0
+Yahoo,2026-11-26,1,0,simple_daily,episode,0,certified,742,25,129,21,63,16,66,5,156,0
+Yahoo,2026-11-26,1,0,simple_sqrt5,episode,0,certified,742,25,129,21,19,6,110,15,38,0
+Yahoo,2026-11-26,1,0,log_sqrt5,episode,0,certified,742,25,129,21,19,6,110,15,37,0
+Yahoo,2026-12-16,1,1,simple_daily,episode,1,uncertified tail assumed clear,761,25,130,21,63,16,67,5,165,0
+Yahoo,2026-12-16,1,1,simple_sqrt5,episode,1,uncertified tail assumed clear,761,25,130,21,19,6,111,15,40,0
+Yahoo,2026-12-16,1,1,log_sqrt5,episode,1,uncertified tail assumed clear,761,25,130,21,19,6,111,15,39,0
+Yahoo,2026-12-16,0,0,simple_daily,episode,1,uncertified tail assumed clear,758,23,127,19,61,14,66,5,165,0
+Yahoo,2026-12-16,0,0,simple_sqrt5,episode,1,uncertified tail assumed clear,758,23,127,19,18,5,109,14,40,0
+Yahoo,2026-12-16,0,0,log_sqrt5,episode,1,uncertified tail assumed clear,758,23,127,19,18,5,109,14,39,0
+Yahoo,2026-12-16,0,1,simple_daily,episode,1,uncertified tail assumed clear,758,23,127,19,61,14,66,5,165,0
+Yahoo,2026-12-16,0,1,simple_sqrt5,episode,1,uncertified tail assumed clear,758,23,127,19,18,5,109,14,40,0
+Yahoo,2026-12-16,0,1,log_sqrt5,episode,1,uncertified tail assumed clear,758,23,127,19,18,5,109,14,39,0
+Yahoo,2026-12-16,1,0,simple_daily,episode,1,uncertified tail assumed clear,761,25,129,21,63,16,66,5,165,0
+Yahoo,2026-12-16,1,0,simple_sqrt5,episode,1,uncertified tail assumed clear,761,25,129,21,19,6,110,15,40,0
+Yahoo,2026-12-16,1,0,log_sqrt5,episode,1,uncertified tail assumed clear,761,25,129,21,19,6,110,15,39,0
+H10,2026-12-16,1,1,simple_daily,episode,0,uncertified tail assumed clear,723,25,115,17,50,10,65,7,153,0
+H10,2026-12-16,1,1,simple_sqrt5,episode,0,uncertified tail assumed clear,723,25,115,17,18,6,97,11,36,0
+H10,2026-12-16,1,1,log_sqrt5,episode,0,uncertified tail assumed clear,723,25,115,17,16,6,99,11,36,0
+H10,2026-12-16,0,0,simple_daily,episode,0,uncertified tail assumed clear,720,23,117,19,49,9,68,10,153,0
+H10,2026-12-16,0,0,simple_sqrt5,episode,0,uncertified tail assumed clear,720,23,117,19,18,6,99,13,36,0
+H10,2026-12-16,0,0,log_sqrt5,episode,0,uncertified tail assumed clear,720,23,117,19,16,6,101,13,36,0
+H10,2026-12-16,0,1,simple_daily,episode,0,uncertified tail assumed clear,720,23,114,16,49,9,65,7,153,0
+H10,2026-12-16,0,1,simple_sqrt5,episode,0,uncertified tail assumed clear,720,23,114,16,18,6,96,10,36,0
+H10,2026-12-16,0,1,log_sqrt5,episode,0,uncertified tail assumed clear,720,23,114,16,16,6,98,10,36,0
+H10,2026-12-16,1,0,simple_daily,episode,0,uncertified tail assumed clear,723,25,118,20,50,10,68,10,153,0
+H10,2026-12-16,1,0,simple_sqrt5,episode,0,uncertified tail assumed clear,723,25,118,20,18,6,100,14,36,0
+H10,2026-12-16,1,0,log_sqrt5,episode,0,uncertified tail assumed clear,723,25,118,20,16,6,102,14,36,0
+H10,2026-11-26,1,1,simple_daily,episode,0,certified,712,25,115,17,50,10,65,7,148,0
+H10,2026-11-26,1,1,simple_sqrt5,episode,0,certified,712,25,115,17,18,6,97,11,35,0
+H10,2026-11-26,1,1,log_sqrt5,episode,0,certified,712,25,115,17,16,6,99,11,35,0
+H10,2026-11-26,0,0,simple_daily,episode,0,certified,709,23,117,19,49,9,68,10,148,0
+H10,2026-11-26,0,0,simple_sqrt5,episode,0,certified,709,23,117,19,18,6,99,13,35,0
+H10,2026-11-26,0,0,log_sqrt5,episode,0,certified,709,23,117,19,16,6,101,13,35,0
+H10,2026-11-26,0,1,simple_daily,episode,0,certified,709,23,114,16,49,9,65,7,148,0
+H10,2026-11-26,0,1,simple_sqrt5,episode,0,certified,709,23,114,16,18,6,96,10,35,0
+H10,2026-11-26,0,1,log_sqrt5,episode,0,certified,709,23,114,16,16,6,98,10,35,0
+H10,2026-11-26,1,0,simple_daily,episode,0,certified,712,25,118,20,50,10,68,10,148,0
+H10,2026-11-26,1,0,simple_sqrt5,episode,0,certified,712,25,118,20,18,6,100,14,35,0
+H10,2026-11-26,1,0,log_sqrt5,episode,0,certified,712,25,118,20,16,6,102,14,35,0
+H10,2026-12-16,1,1,simple_daily,episode,1,uncertified tail assumed clear,728,25,115,17,50,10,65,7,154,0
+H10,2026-12-16,1,1,simple_sqrt5,episode,1,uncertified tail assumed clear,728,25,115,17,18,6,97,11,36,0
+H10,2026-12-16,1,1,log_sqrt5,episode,1,uncertified tail assumed clear,728,25,115,17,16,6,99,11,36,0
+H10,2026-12-16,0,0,simple_daily,episode,1,uncertified tail assumed clear,725,23,117,19,49,9,68,10,154,0
+H10,2026-12-16,0,0,simple_sqrt5,episode,1,uncertified tail assumed clear,725,23,117,19,18,6,99,13,36,0
+H10,2026-12-16,0,0,log_sqrt5,episode,1,uncertified tail assumed clear,725,23,117,19,16,6,101,13,36,0
+H10,2026-12-16,0,1,simple_daily,episode,1,uncertified tail assumed clear,725,23,114,16,49,9,65,7,154,0
+H10,2026-12-16,0,1,simple_sqrt5,episode,1,uncertified tail assumed clear,725,23,114,16,18,6,96,10,36,0
+H10,2026-12-16,0,1,log_sqrt5,episode,1,uncertified tail assumed clear,725,23,114,16,16,6,98,10,36,0
+H10,2026-12-16,1,0,simple_daily,episode,1,uncertified tail assumed clear,728,25,118,20,50,10,68,10,154,0
+H10,2026-12-16,1,0,simple_sqrt5,episode,1,uncertified tail assumed clear,728,25,118,20,18,6,100,14,36,0
+H10,2026-12-16,1,0,log_sqrt5,episode,1,uncertified tail assumed clear,728,25,118,20,16,6,102,14,36,0
+NY,2026-12-16,1,1,simple_daily,episode,0,uncertified tail assumed clear,757,25,111,16,52,9,59,7,154,1
+NY,2026-12-16,1,1,simple_sqrt5,episode,0,uncertified tail assumed clear,757,25,111,16,15,5,96,11,37,0
+NY,2026-12-16,1,1,log_sqrt5,episode,0,uncertified tail assumed clear,757,25,111,16,15,5,96,11,37,0
+NY,2026-12-16,0,0,simple_daily,episode,0,uncertified tail assumed clear,754,23,114,19,52,9,62,10,153,0
+NY,2026-12-16,0,0,simple_sqrt5,episode,0,uncertified tail assumed clear,754,23,114,19,15,5,99,14,37,0
+NY,2026-12-16,0,0,log_sqrt5,episode,0,uncertified tail assumed clear,754,23,114,19,15,5,99,14,37,0
+NY,2026-12-16,0,1,simple_daily,episode,0,uncertified tail assumed clear,754,23,111,16,52,9,59,7,153,0
+NY,2026-12-16,0,1,simple_sqrt5,episode,0,uncertified tail assumed clear,754,23,111,16,15,5,96,11,37,0
+NY,2026-12-16,0,1,log_sqrt5,episode,0,uncertified tail assumed clear,754,23,111,16,15,5,96,11,37,0
+NY,2026-12-16,1,0,simple_daily,episode,0,uncertified tail assumed clear,757,25,115,20,53,10,62,10,153,0
+NY,2026-12-16,1,0,simple_sqrt5,episode,0,uncertified tail assumed clear,757,25,115,20,15,5,100,15,37,0
+NY,2026-12-16,1,0,log_sqrt5,episode,0,uncertified tail assumed clear,757,25,115,20,15,5,100,15,37,0
+NY,2026-11-26,1,1,simple_daily,episode,0,certified,743,25,111,16,52,9,59,7,149,1
+NY,2026-11-26,1,1,simple_sqrt5,episode,0,certified,743,25,111,16,15,5,96,11,37,0
+NY,2026-11-26,1,1,log_sqrt5,episode,0,certified,743,25,111,16,15,5,96,11,37,0
+NY,2026-11-26,0,0,simple_daily,episode,0,certified,740,23,114,19,52,9,62,10,148,0
+NY,2026-11-26,0,0,simple_sqrt5,episode,0,certified,740,23,114,19,15,5,99,14,37,0
+NY,2026-11-26,0,0,log_sqrt5,episode,0,certified,740,23,114,19,15,5,99,14,37,0
+NY,2026-11-26,0,1,simple_daily,episode,0,certified,740,23,111,16,52,9,59,7,148,0
+NY,2026-11-26,0,1,simple_sqrt5,episode,0,certified,740,23,111,16,15,5,96,11,37,0
+NY,2026-11-26,0,1,log_sqrt5,episode,0,certified,740,23,111,16,15,5,96,11,37,0
+NY,2026-11-26,1,0,simple_daily,episode,0,certified,743,25,115,20,53,10,62,10,148,0
+NY,2026-11-26,1,0,simple_sqrt5,episode,0,certified,743,25,115,20,15,5,100,15,37,0
+NY,2026-11-26,1,0,log_sqrt5,episode,0,certified,743,25,115,20,15,5,100,15,37,0
+NY,2026-12-16,1,1,simple_daily,episode,1,uncertified tail assumed clear,762,25,114,16,55,9,59,7,155,1
+NY,2026-12-16,1,1,simple_sqrt5,episode,1,uncertified tail assumed clear,762,25,114,16,15,5,99,11,37,0
+NY,2026-12-16,1,1,log_sqrt5,episode,1,uncertified tail assumed clear,762,25,114,16,15,5,99,11,37,0
+NY,2026-12-16,0,0,simple_daily,episode,1,uncertified tail assumed clear,759,23,117,19,55,9,62,10,154,0
+NY,2026-12-16,0,0,simple_sqrt5,episode,1,uncertified tail assumed clear,759,23,117,19,15,5,102,14,37,0
+NY,2026-12-16,0,0,log_sqrt5,episode,1,uncertified tail assumed clear,759,23,117,19,15,5,102,14,37,0
+NY,2026-12-16,0,1,simple_daily,episode,1,uncertified tail assumed clear,759,23,114,16,55,9,59,7,154,0
+NY,2026-12-16,0,1,simple_sqrt5,episode,1,uncertified tail assumed clear,759,23,114,16,15,5,99,11,37,0
+NY,2026-12-16,0,1,log_sqrt5,episode,1,uncertified tail assumed clear,759,23,114,16,15,5,99,11,37,0
+NY,2026-12-16,1,0,simple_daily,episode,1,uncertified tail assumed clear,762,25,118,20,56,10,62,10,154,0
+NY,2026-12-16,1,0,simple_sqrt5,episode,1,uncertified tail assumed clear,762,25,118,20,15,5,103,15,37,0
+NY,2026-12-16,1,0,log_sqrt5,episode,1,uncertified tail assumed clear,762,25,118,20,15,5,103,15,37,0

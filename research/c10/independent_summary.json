@@ -1,0 +1,26 @@
+{
+  "definitions_sha256": "c5e4a4a585cc15c2bcf614ee8968b2057d374659203e1727c39b9b695da62ebd",
+  "sha256": {
+    "mof.csv": "5d3483e2ebcb339c6a3c5a1c0ff9205fcd2c12d6b96d25feef5dc3a5e8f7748f",
+    "h10.zip": "779c16bcb3f552ade3dee03e82209fba3d724d6d4ae320242ca9b4e2fb5f47e8",
+    "yahoo.json": "88a7da28b83637de941e0659aba63a1affc6217d83cdc69ca2f545e69e4e3090",
+    "ny.csv": "305a3821cd7e5422709731c9049d0c228f9cde38af22435bbb372608ce513e1a"
+  },
+  "operation_date_fills": {
+    "1992-02-17": "carry",
+    "1993-05-31": "carry",
+    "1994-02-21": "carry",
+    "1995-02-20": "carry",
+    "1999-07-05": "Yahoo",
+    "2003-01-20": "Yahoo",
+    "2003-10-13": "Yahoo",
+    "2003-11-11": "Yahoo",
+    "2004-02-16": "Yahoo"
+  },
+  "buy_days": 45,
+  "sell_days": 321,
+  "episode_count": 12,
+  "n_sessions": 9086,
+  "n_with_line": 2554,
+  "line_file_sha256": "c01e3a8621c5958106db0bd77ded5e8b8e2407a3606eb50c337c2ad0e3105c9b"
+}

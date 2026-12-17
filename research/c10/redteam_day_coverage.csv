@@ -1,0 +1,25 @@
+source,url,start,end,rows,notes
+Dukascopy daily bid,https://datafeed.dukascopy.com/datafeed/USDJPY/1991/BID_candles_day_1.bi5,1991-01-01,1991-12-31,258,"Active weekday bid bars, UTC day label. No weekend carry. H.10 noon inside range 248/250, same-day change correlation 0.787"
+Dukascopy daily bid,https://datafeed.dukascopy.com/datafeed/USDJPY/1992/BID_candles_day_1.bi5,1992-01-01,1992-12-31,0,unavailable
+Dukascopy daily bid,https://datafeed.dukascopy.com/datafeed/USDJPY/1993/BID_candles_day_1.bi5,1993-01-01,1993-12-31,0,unavailable
+Dukascopy daily bid,https://datafeed.dukascopy.com/datafeed/USDJPY/1994/BID_candles_day_1.bi5,1994-01-01,1994-12-31,0,unavailable
+Dukascopy daily bid,https://datafeed.dukascopy.com/datafeed/USDJPY/1995/BID_candles_day_1.bi5,1995-01-01,1995-12-31,0,unavailable
+Dukascopy daily bid,https://datafeed.dukascopy.com/datafeed/USDJPY/1996/BID_candles_day_1.bi5,1996-01-01,1996-12-31,0,unavailable
+Dukascopy daily bid,https://datafeed.dukascopy.com/datafeed/USDJPY/1997/BID_candles_day_1.bi5,1997-01-01,1997-12-31,0,unavailable
+Dukascopy daily bid,https://datafeed.dukascopy.com/datafeed/USDJPY/1998/BID_candles_day_1.bi5,1998-01-01,1998-12-31,0,unavailable
+Dukascopy daily bid,https://datafeed.dukascopy.com/datafeed/USDJPY/1999/BID_candles_day_1.bi5,1999-01-01,1999-12-31,0,unavailable
+Dukascopy daily bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2000/BID_candles_day_1.bi5,2000-01-01,2000-12-31,0,unavailable
+Dukascopy daily bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2001/BID_candles_day_1.bi5,2001-01-01,2001-12-31,0,unavailable
+Dukascopy daily bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2002/BID_candles_day_1.bi5,2002-01-01,2002-12-31,0,unavailable
+Dukascopy daily bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2003/BID_candles_day_1.bi5,2003-01-01,2003-12-31,0,unavailable
+Dukascopy daily bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2004/BID_candles_day_1.bi5,2004-01-01,2004-12-31,0,unavailable
+Dukascopy daily bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2005/BID_candles_day_1.bi5,2005-01-01,2005-12-31,0,unavailable
+Dukascopy daily bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2006/BID_candles_day_1.bi5,2006-01-01,2006-12-31,0,unavailable
+Dukascopy daily bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2007/BID_candles_day_1.bi5,2007-01-01,2007-12-31,0,unavailable
+Dukascopy daily bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2008/BID_candles_day_1.bi5,2008-01-01,2008-12-31,0,unavailable
+Dukascopy daily bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2009/BID_candles_day_1.bi5,2009-01-01,2009-12-31,0,unavailable
+Dukascopy daily bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2010/BID_candles_day_1.bi5,2010-01-01,2010-12-31,0,unavailable
+Dukascopy daily bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2011/BID_candles_day_1.bi5,2011-01-01,2011-12-31,0,unavailable
+Dukascopy daily bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2012/BID_candles_day_1.bi5,2012-01-01,2012-12-31,0,unavailable
+Dukascopy daily bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2013/BID_candles_day_1.bi5,2013-01-01,2013-12-31,0,unavailable
+Dukascopy daily bid,https://datafeed.dukascopy.com/datafeed/USDJPY/2014/BID_candles_day_1.bi5,2014-01-01,2014-12-31,0,unavailable
