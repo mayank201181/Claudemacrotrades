@@ -194,6 +194,9 @@ def at_cut(data):
     active = now[now.status.isin(["fresh", "continuing", "cooldown"])]
     assert Counter(now.status) == dict(fresh=1, continuing=5, cooldown=1, unknown=7, inactive=6)
     benchmark = active.set_index("id").loc["Q12"]
+    opposing = active.set_index("id").loc["Q18"]
+    assert (opposing.leg1_qualifying_turn, opposing.leg1_opposite_since) == ("2025-10-07", "2025-11-07")
+    assert data["calendar"].loc["Q18", "earliest"] == opposing.leg1_qualifying_turn
     pairs = data["pairs"]
     assert pairs.loc[("Q09", "Q18"), "cut_pair_dates"] == "2022-04-29"
     assert pairs.loc[("Q12", "Q16"), "cut_pair_same_window"] == 5
@@ -244,7 +247,10 @@ def at_cut(data):
         "used only at the cut. [All 190 pairs](question_overlap.csv)",
         "* **SPX.** A fresh Q09 and a continuing Q18 pointed in opposite directions over 21 sessions "
         "only once, in April 2022. That is also the lone case matching the three market regimes above. "
-        "Q18 had just +2.0 pp of lift across 25 continuing months.\n"
+        "Q18 had just +2.0 pp of lift across 25 continuing months. Its [3m10y flattening]"
+        "(replication.md#how-much-does-rounding-matter-for-the-curve) cleared the turn by one third of a basis "
+        "point. The curve turned steeper a month later. On 31 December the original flattening will be "
+        "450 days old, the last day it can qualify.\n"
         "* **NDX.** Five of Q16’s six early restarts shared the same 126-session window with a "
         "continuing Q12. Counting both would double count those moves.\n"
         "* **DXY.** Q10 and Q01 were both continuing on 11 dates. Their directions differ across "

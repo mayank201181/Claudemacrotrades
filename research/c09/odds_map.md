@@ -40,7 +40,7 @@ The grade belongs to the fresh condition. For continuations the counts are activ
 
 **The seven active flags do not provide seven independent readings.** All seven appeared together in two earlier month-ends, 28 November 2008 and 29 April 2022. Neither had the same combination of fresh, continuing and early repeat signals. The dates come from the original monthly history through November 2026, without applying the extra freshness check used only at the cut. [All 190 pairs](question_overlap.csv)
 
-* **SPX.** A fresh Q09 and a continuing Q18 pointed in opposite directions over 21 sessions only once, in April 2022. That is also the lone case matching the three market regimes above. Q18 had just +2.0 pp of lift across 25 continuing months.
+* **SPX.** A fresh Q09 and a continuing Q18 pointed in opposite directions over 21 sessions only once, in April 2022. That is also the lone case matching the three market regimes above. Q18 had just +2.0 pp of lift across 25 continuing months. Its [3m10y flattening](replication.md#how-much-does-rounding-matter-for-the-curve) cleared the turn by one third of a basis point. The curve turned steeper a month later. On 31 December the original flattening will be 450 days old, the last day it can qualify.
 * **NDX.** Five of Q16’s six early restarts shared the same 126-session window with a continuing Q12. Counting both would double count those moves.
 * **DXY.** Q10 and Q01 were both continuing on 11 dates. Their directions differ across 21 and 63 sessions. They can both be right.
 

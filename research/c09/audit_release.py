@@ -965,6 +965,53 @@ def curve_replay():
     print("The 2,149 ALFRED captures and 238 Board issues reconcile to all three spread ledgers.")
 
 
+def spread_history():
+    data = keyed("spread_history", "signal", "available")
+    assert len(data) == 1738
+    for r in rows("curve_vintages"):
+        x = data[r["signal"], r["available"]]
+        assert all(x[k] == r[k] for k in r.keys() & x.keys())
+        assert (int(x["margin_sum_bp"]) > 0) == (x["direction"] != "0")
+        if r["available"] < "1996-12-07":
+            assert x["export_2004_equal"] == "7" and x["export_2004"] == r["direction"]
+    cols = ("export_2004", "h15_month", "h15_daily_legs", "treasury_daily_legs", "h15_daily_spread")
+    for name, coverage, matches in (
+        ("curve2", (332,600,600,437,600), (332,600,600,437,590)),
+        ("curve3m", (265,533,533,437,533), (265,533,533,437,527)),
+        ("baa", (337,483,363,0,363), (337,483,362,0,361))
+    ):
+        part = [v for v in data.values() if v["series"] == name]
+        for col, n, hits in zip(cols, coverage, matches, strict=True):
+            present = [v for v in part if v[col]]
+            assert len(present) == n and sum(v[col] == v["direction"] for v in present) == hits
+            assert all(v[col] in ("-1","0","1") and 0 <= int(v[col+"_equal"]) <= 7 for v in present)
+            assert all(bool(v[col]) == bool(v[col+"_equal"]) for v in part)
+    early = [r for (_, t), r in data.items() if t < "1996-12-07"]
+    assert len(early) == 655 and sum(int(r["onset_uses"]) for r in early) == 29
+    assert [sum(int(r[k]) for r in early) for k in ("l2_first","l2_assigned")] == [13,6]
+    tight = {t for (k,t),r in data.items() if k == "1932" and r["l2_assigned"] == r["margin_sum_bp"] == "1"}
+    assert len(tight) == 6
+    tied = {t for t in tight if data["1932",t]["h15_daily_spread"] == "0"}
+    assert tied == {"1977-06-07","1979-05-07","2002-07-07"}
+    assert all(data["1932",t]["l2_first"] == "1" for t in tied)
+    q06 = {t for (k,t),r in data.items() if k == "1932" and r["onset_uses"] == "1" and r["h15_daily_spread"] == "0"}
+    assert q06 == {"1977-06-07","1979-05-07","2019-05-07"}
+    q18 = keyed("odds_now", "id")["Q18"]
+    x, y = [data["1968",q18[key]] for key in ("leg1_qualifying_turn","leg1_opposite_since")]
+    assert x["margin_sum_bp"] == x["cut_uses"] == "1" and x["direction"] == "-1" and y["direction"] == "1"
+    assert all(x[field] == "-1" and y[field] == "1" for field in cols[1:])
+    end = date.fromisoformat(keyed("month_end", "id")["Q18"]["calendar_end"])
+    assert (end-date.fromisoformat(q18["leg1_qualifying_turn"])).days == 450
+    docs = keyed("spread_documents", "source", "issue")
+    assert len(docs) == 5 and all(re.fullmatch("[a-f0-9]{64}", r["sha256"]) for r in docs.values())
+    for name in ("GS10","GS3M"):
+        for t in ("1996-12-03","1997-08-29"):
+            assert docs[name,t]["url"] == ("https://alfred.stlouisfed.org/graph/alfredgraph.csv?"
+                                           f"id={name}&vintage_date={t}&cosd=1996-03-01&coed=1996-09-01")
+    assert docs["h15-19961007.html","1996-10-07"]["url"] == "https://www.federalreserve.gov/releases/h15/19961007/"
+    print("All 655 early monthly spread assessments agree with the 2004 export. Their issue dates remain open.")
+
+
 def survey_replay():
     with gzip.open(ROOT/"survey_inputs.csv.gz", "rt") as f:
         files = list(csv.DictReader(f))
@@ -2248,6 +2295,7 @@ def main():
     release_replay()
     joint_prefixes()
     curve_replay()
+    spread_history()
     survey_replay()
     survey_history()
     ism_replay()

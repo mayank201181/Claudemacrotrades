@@ -411,6 +411,27 @@ The [as-of replay](curve_vintages.py) takes the three normalized original monthl
 python research/c09/curve_vintages.py --archive "$ARCHIVE" --fred "$RAW/fred" --check
 ```
 
+### How much does rounding matter for the curve?
+
+**The earlier monthly values check out. Their release dates remain uncertain.** A [St Louis Fed export saved in September 2004](pmi_documents.csv) contains all four component histories. Before December 1996 it reproduces all seven monthly inputs and signs on 239 curve, 172 bill-curve and 244 credit assessments. These include 13 early L2 alarms, six early assignments and all 29 early spread uses on the map. A later export cannot establish availability on the seventh.
+
+**Order of operations matters.** Compute the mean of each daily H.15 series over its own business days, round each to the nearest basis point with halves up, then subtract. This reconstructs every monthly Treasury component. The resulting spread agrees in direction on all 1,133 curve assessments, even though four monthly values per curve differ from the respective FRED spread by one basis point. FRED describes a change to direct Treasury sourcing on 21 June 2019 for [2s10s](https://fred.stlouisfed.org/series/T10Y2YM) and [3m10y](https://fred.stlouisfed.org/series/T10Y3MM). All eight differences occur after that change.
+
+| Input | 2004 export | H.15 monthly components | Daily H.15 legs averaged separately | Treasury daily legs averaged separately | Average of daily H.15 spreads |
+|---|---:|---:|---:|---:|---:|
+| 2s10s | 332/332 | 600/600 | 600/600 | 437/437 | 590/600 |
+| 3m10y | 265/265 | 533/533 | 533/533 | 437/437 | 527/533 |
+| Baa less 10y | 337/337 | 483/483 | 362/363 | — | 361/363 |
+
+The entries count agreeing signs, including zeros, over complete seven-month windows. The final column averages on dates common to both legs and rounds the result once. It explains a replication risk. Every date, market observation and assigned score remains fixed.
+
+* **L2.** Six of 16 assigned steepenings clear the nearest competing three-month mean by just one third of a basis point. If rounded only after taking the daily spread, 7 June 1977, 7 May 1979 and 7 July 2002 would be ties. These three dates were also first alarms. Q06 uses the first two dates and has another such tie on 7 May 2019.
+* **Q18.** The current 3m10y input from 7 October 2025 has the same narrow margin. The May–July average exceeded July–September by one third of a basis point. H.15, Treasury and the dated monthly records agree on the flattening and on a reversal on 7 November. The original turn reaches its 450-day limit on 31 December 2026.
+* **Earlier Q18.** The 7 October 1996 window covers March through September. Five [Board issues](slope_inputs.csv.gz), including the [October issue](https://www.federalreserve.gov/releases/h15/19961007/), verify May through September by the scheduled date. The [3 December 1996 and 29 August 1997 vintages](spread_documents.csv) both verify all seven months. The latter is the decision date. March and April remain unverified on the original clock.
+* **Q04.** Monthly H.15 Baa data end in September 2016. Seven Baa monthly values differ from an average of daily values. One assessment, 7 December 1997, loses its turn on separately averaged daily data. Q04 never used it for a mapped onset.
+
+In the [date ledger](spread_history.csv), `margin_sum_bp` measures the distance between the central three-month sum and the closest competing sum for a strict turn, zero otherwise. Divide by three for the margin in the moving average. The [source replay](spread_history.py) uses `$C09_WORK/yields/h15.zip` from the [yield register](yield_sources.csv), the [FRED inputs](release_inputs.csv.gz) in `release-audit/standard/fred`, the two 2004 files in `ism-audit/pmi-test/2004-09-03` and [Treasury and Board files](slope_inputs.csv.gz) under `curve-state` and `curve-state/board`. Save the [additional Board file](spread_documents.csv) in `old-curve` and the four normalized ALFRED URL-to-CSV responses as JSON dictionaries in `old-curve/issues`. Run `python research/c09/spread_history.py --work "$C09_WORK"`.
+
 ### What was visible in the survey and labour data?
 
 **Q03 has the clearest revision problem.** The study assigned 23 downturns in the annual change in US manufacturing hours. Thirteen were present on their scheduled dates. Of the other ten, three had a different downturn within the same lookback. Seven windows lacked any downturn when each assessment used the information available on its own scheduled day. Only one of those ten assigned turns had appeared by the decision date, in June 1998. These are checks on the original inputs. They do not estimate a new hit rate.
