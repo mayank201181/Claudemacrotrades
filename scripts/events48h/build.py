@@ -87,7 +87,7 @@ def build(countries, event_rows, type_names, now):
         else:
             # the date is the issuer's local date: it has ended everywhere only once UTC-12 has passed it
             last_day = now.astimezone(dt.timezone(dt.timedelta(hours=-12))).date().isoformat()
-            x['status'] = 'CHECK OUTCOME' if x['date'] < last_day else 'DUE, TIME NOT HELD'
+            x['status'] = 'CHECK OUTCOME' if x['date'] < last_day else 'TIME NOT HELD, CHECK IF OUT'
 
     return items, lo, hi
 
@@ -100,7 +100,7 @@ def render(items, now, lo, hi, as_of):
         f'{len(items)} events. CB = central bank decision (tier 1, always report). Prior and consensus are not held here:',
         'take both from the publisher release and consensus sources at release time.',
         'Status: DUE = not out yet; CHECK OUTCOME = scheduled time has passed, report actual vs consensus and prior;',
-        'DUE, TIME NOT HELD = due that day (local date) at a time this calendar does not hold: look up the time and track it.',
+        'TIME NOT HELD, CHECK IF OUT = due that day (issuer local date) at a time this calendar does not hold: look up the time, report it if already out, else track it.',
         '',
     ]
     day = None
