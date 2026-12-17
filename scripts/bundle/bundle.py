@@ -39,6 +39,7 @@ DRIVE = "Daily Digest Handoff (1LLeuELL8CLpWmtcywt2DiCpJVopNgyqm)"
 GFEED = "Gemini feeds folder (102hrT7IaDxVZMwDaEbzHK37qP49TydWa)"
 GAID = "Gemini trade aids folder (1mJfyA8RCWI_kw-2Dy7Pj9Z9OiZLLn_RF)"
 GSTATE = "Gemini Macro Desk folder (1tFW4Xiob4FaifiVSEWRqz-NcfoSe3_rq)"
+GRES = "Gemini research desk folder (1Szoy9ZOd4RurY0Wwp-ZGfps8ACeUFwgw)"
 
 # (input, writer, lands SGT, where, local file under root for an as-of date or None)
 READ_LIST = [
@@ -81,6 +82,8 @@ READ_LIST = [
     ("Gemini AI insights and theme log", "Gemini task", "by ~05:45", f"Doc ai_insights_latest in {GFEED}", None),
     ("Gemini trade aids: ANALOGS, SCENARIOS, REDTEAM, INTRADAY", "Gemini tasks", "04:00-05:00 (INTRADAY 15:00, 17:00, 23:00)",
      f"Docs gaid_analogs_current, gaid_scenarios_current, gaid_redteam_current, gaid_intraday_current in {GAID}", None),
+    ("Gemini research desk (TRIAL to 24 Dec): top-down and bottom-up topic of the day", "Gemini tasks 'GRES ...'",
+     "02:00 and 03:00 start", f"newest Docs gres_topdown_<yyyymmdd> and gres_bottomup_<yyyymmdd> in {GRES}; optional reading, research leads only, never a signal", None),
     ("Gemini macro scout (FX and macro research scan)", "Gemini task", "overnight",
      f"Doc macro_scout_scratchpad_current in {GSTATE}", None),
     ("Gemini book and tape state (brief state, tactical and structural books)", "Gemini task 'Mark macro book and tape'",
