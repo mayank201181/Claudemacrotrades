@@ -86,6 +86,23 @@ def test_observed_constituents_need_both_volatility_samples():
     assert run(raw, observed=clean)["M0"]["h"]["1m"]["observed"]["peers"] == 4
 
 
+def test_without_largest_withholds_if_another_contributor_is_sparse():
+    raw = panel(6)
+    thin = raw.copy()
+    thin.iloc[:, -2:] = np.nan
+    thin.iloc[::-5, -2:] = raw.iloc[::-5, -2:]  # full weeks, just two monthly moves
+    thin.iloc[[-22, -27], -2:] = raw.iloc[[-1, -6], -2:].to_numpy() - [[1.02, 1.01], [1, 1]]
+    v = run(thin, observed=thin)["M0"]["h"]["1m"]
+    assert v["largest"] == "M5" and v["without"]["n"] == lag.FIT
+    assert "z" not in v["without"] and "M4" in v["without"]["reason"]
+    assert "z" in v["observed"] and v["z"] == run(thin)["M0"]["h"]["1m"]["z"]
+    thin.iloc[-150:, -2] = raw.iloc[-150:, -2]
+    thin.iloc[:-150, -2] = np.nan  # 29 weeks
+    assert "z" not in run(thin, observed=thin)["M0"]["h"]["1m"]["without"]
+    thin.iloc[-151, -2] = raw.iloc[-151, -2]
+    assert "z" in run(thin, observed=thin)["M0"]["h"]["1m"]["without"]
+
+
 def test_observed_print_filter_propagates_through_publisher(monkeypatch, tmp_path):
     raw = panel(6)
     held = {}

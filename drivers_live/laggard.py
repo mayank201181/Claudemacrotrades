@@ -259,6 +259,12 @@ def refit(weeks, moves, col, peers, flag):
         return dict(out, reason="missing own endpoint" if pd.isna(m.iloc[-1]) else "under 3 peers")
     if out["weeks"] < 30 or out["n"] < 30:
         return dict(out, reason="under 30 paired weeks or moves")
+    # The omit-one check must not silently remove a second thin contributor.
+    # Weekly beta uses paired rows, but basket dispersion uses all valid peer moves.
+    for key in peers:
+        if (min(weeks[key].count(), moves[key].count()) < 30 and
+                (weeks.loc[paired, key].notna().any() or moves.loc[p.notna(), key].notna().any())):
+            return dict(out, reason=f"under 30 weeks or moves for {key}")
     if not x[paired].var() > 0 or not p.std() > 0:
         return dict(out, reason="flat basket")
     beta = float(np.clip(y[paired].cov(x[paired]) / x[paired].var(), 0, 3))
