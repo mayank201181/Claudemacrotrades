@@ -1,0 +1,82 @@
+// Feed seeded synthetic publisher output to the real site clients. No remote requests.
+const {test} = require('node:test');
+const assert = require('node:assert/strict');
+const {execFileSync} = require('node:child_process');
+const {readFileSync} = require('node:fs');
+const {JSDOM} = require('../../../tests/node_modules/jsdom');
+const source = JSON.parse(execFileSync(process.env.PYTHON || 'python', ['-m', 'research.c07.g6.test_digest']));
+const scripts = ['lag', 'drivers', 'flows'].map(n => readFileSync(`site/${n}.js`, 'utf8'));
+const now = Date.parse(source.drivers.built_at);
+const nk = docs => docs.drivers.targets.find(q => q.key === 'NKY');
+
+function start(w, {docs, at}) {
+  w.Date.now = () => at;
+  w.fetch = async url => ({ok:true, json: async () => url.includes('laggards') ? docs.laggards :
+      url.includes('flows-data') ? docs.flows : docs.drivers});
+  w.MacroDeskDrivers.render(w.document.querySelector('main'),
+    {esc:s=>String(s).replaceAll('<','&lt;'), active:()=>true, store:()=>null});
+}
+async function replay(t, docs=source, at=now) {
+  const w = new JSDOM('<main></main>', {runScripts:'outside-only'}).window;
+  t.after(() => w.close());
+  for (const script of scripts) w.eval(script);
+  start(w, {docs, at});
+  await new Promise(resolve=>setImmediate(resolve));
+  w.document.querySelector('[data-k="NKY"]').click();
+  await new Promise(resolve=>setImmediate(resolve));
+  return w.document;
+}
+
+test('Tokyo windows, both residuals, peer counts, flips and the matched cash bridge render', async t => {
+  const el = await replay(t);
+  const [tokyo, frozen] = el.querySelectorAll('.dv-check');
+  assert.equal(tokyo.querySelectorAll(':scope table tbody > tr').length, 9 + 4);
+  assert.match(tokyo.textContent, /60 common changes.*\d{4}-\d\d-\d\d/);
+  assert.ok(tokyo.textContent.includes(nk(source).tokyo.start));
+  assert.match(frozen.textContent, /Rolling minus frozen.*pp/);
+  assert.ok(frozen.textContent.includes(nk(source).freeze.base));
+  assert.match(el.querySelector('#dvLaggards').textContent, /classification changed/);
+  assert.equal(el.querySelectorAll('.dv-peer p').length, 3 * source.laggards.rates['1Y'].length);
+  const flows = el.querySelector('.eqf-more');
+  assert.match(flows.textContent, /Cash Δ.*entrants.*excluded/);
+  assert.match(flows.textContent, /1\/3 classes/);
+  assert.doesNotMatch(flows.textContent, /EU Core|JP Core|NaN|undefined/);
+});
+
+test('age, mismatched factor order and invalid samples fail visibly', async t => {
+  const docs = structuredClone(source);
+  nk(docs).freeze.parts.reverse();
+  docs.flows.matched_4w.origins.Europe.matched += 1;
+  const el = await replay(t, docs, now+10*86400000);
+  assert.match(el.querySelector('.dv-check').textContent, /stale by/);
+  assert.match(el.querySelector('.dv-detail').textContent, /Comparison withheld/);
+  assert.match(el.querySelector('#dvFlows').textContent, /Matched 4w comparison unavailable/);
+  assert.match(el.querySelector('#dvLaggards').textContent, /Stale scan/);
+  assert.equal(el.querySelector('.dv-peer'), null);
+});
+
+if (process.env.C07_PHONE) test('expanded comparisons fit at 390 px in each theme', async t => {
+  const browser = await require('playwright').chromium.launch();
+  t.after(() => browser.close());
+  for (const theme of ['light','dark']) {
+    const page = await browser.newPage({viewport:{width:390,height:844}});
+    await page.setContent(`<html data-theme="${theme}"><body><main></main></body></html>`);
+    for (const name of ['style','flows']) await page.addStyleTag({path:`site/${name}.css`});
+    for (const content of scripts) await page.addScriptTag({content});
+    await page.evaluate(`(${start})(window, ${JSON.stringify({docs:source,at:now})})`);
+    await page.locator('[data-k="NKY"]').click();
+    await page.locator('.eqf-more').first().waitFor();
+    const results = await page.evaluate(() => {
+      document.querySelectorAll('details').forEach(n => n.open = true);
+      const checks = document.querySelectorAll('.dv-check, .dv-peer, .eqf-more');
+      return {width:document.body.scrollWidth, n:checks.length, failed:[...checks].filter(n => {
+        const r=n.getBoundingClientRect();
+        return !r.width || r.left < 0 || r.right > 390 || n.scrollWidth > n.clientWidth+1;
+      }).map(n => n.className)};
+    });
+    assert.equal(results.width,390);
+    assert.ok(results.n >= 11);
+    assert.deepEqual(results.failed,[]);
+    await page.close();
+  }
+});

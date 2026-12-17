@@ -42,9 +42,9 @@ def hourly(key, now):
 
 
 def tokyo(levels, now):
-    keys = ["SPX", "SOX", "USDJPY", "UST10", "BRENT", "VIX"]
+    keys = d.BASE_DRIVERS + d.EXTRA["NKY"]
     keys_and_target = ["NKY"] + keys
-    kinds = {k: d.YAHOO[k][2] for k in keys_and_target}
+    kinds = {k: "yld" if k == "US2Y" else d.YAHOO[k][2] for k in keys_and_target}
     result = d.tokyo_pairs("NKY", levels, kinds, keys, now)
     assert result["n"] == d.LONG and not result["missing"]
     # Separately compute returns by direct lookup of each required session.
@@ -64,8 +64,11 @@ def tokyo(levels, now):
                          index=days).dropna().tail(60)
     assert [str(table.index[i]) for i in (0, -1)] == [result["first"], result["to"]]
     y = table["NKY", False].to_numpy()
+    shifts = {}
     for side, prior in [("known", True), ("later", False)]:
+        corr = {k: abs(np.corrcoef(y, table[k, prior])[0, 1]) for k in keys}
         for r in result["rows"]:
+            assert r["rank_" + side] == 1 + sum(z > corr[r["key"]] for z in corr.values())
             assert abs(r[side] - np.corrcoef(y, table[r["key"], prior])[0, 1]) < .000051
         names = d.MODEL["NKY"]
         x = np.array([table[k, prior] for k in names]).T
@@ -73,6 +76,10 @@ def tokyo(levels, now):
         b = np.linalg.solve(z.T @ z, z.T @ (y - y.mean()))
         pp = np.cumprod(np.r_[1, 1 + y[-21:-1]/100]) @ x[-21:] * b
         np.testing.assert_allclose(pp, [result["model"][side][k] for k in names], atol=.000051)
+        for k, value in zip(names, pp):
+            rank = 1 + sum(abs(p) > abs(value) for p in pp)
+            shifts[k] = shifts.get(k, 0) + (-rank if prior else rank)
+    assert result["model"]["rank_change"] == shifts
     print("G6-16", result["first"], result["to"], "paired sessions", len(table),
           "correlations", 2*len(keys), "model contributions", 2*len(names))
 
@@ -83,7 +90,7 @@ def frozen(levels, now):
     from contextlib import redirect_stderr
     from drivers_live.audit import audit
 
-    symbols = {d.YAHOO[k][1]: v for k, v in levels.items()}
+    symbols = {d.YAHOO[k][1]: v for k, v in levels.items() if k in d.YAHOO}
 
     def unavailable(*_):
         raise ValueError("Outside replay universe")
@@ -172,7 +179,7 @@ def origins(flow):
         assert abs(change(weekly) - (daily.iloc[20:].sum() - daily.iloc[:20].sum())) < 3e-8
     # Two published snapshots also permit a real one-day denominator check.
     # No assumption that every class qualified for all eight weeks.
-    first = json.loads(read(FLOW.format( "67979a819e21ef16b4828fadf3b6c7fc9232db6e")))
+    first = json.loads(read(FLOW.format("67979a819e21ef16b4828fadf3b6c7fc9232db6e")))
     validate(first)
     c = first["coverage"]
     assert c["classes"] == flow["coverage"]["classes"] and c["as_of"] == flow["daily"][-2]["date"]
@@ -191,11 +198,13 @@ def main():
     levels = {key: market(file, cut) for key, file in {
         "SPX": A + "S_P500 标普500___GSPC", "NKY": A + "Nikkei225 日本日经225___N225",
         "UST10": A + "美债10年期收益率___TNX", "BRENT": A + "Brent原油__BZ_F",
+        "US2Y": B + "DGS2", "GOLD": B + "Y_GOLD", "COPPER": B + "Y_COPPER",
         "SOX": B + "Y_SOX", "VIX": B + "VIXCLS"}.items()}
     levels["USDJPY"] = hourly("USDJPY", now)
     tokyo(levels, now)
     frozen(levels, now)
     peers(levels, now)
+    origins(flow)
 
 
 if __name__ == "__main__":

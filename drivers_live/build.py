@@ -498,12 +498,14 @@ def tokyo_pairs(target, levels, kinds, keys, now):
         out["rows"].append(dict(key=k, known=rnd(ra[k], 4), later=rnd(rb[k], 4),
                                 rank_known=int(pa[k]), rank_later=int(pb[k]), shift=int(pb[k]-pa[k]),
                                 prior_first=str(prior_close(idx[0], calendar, "daily")),
+                                prior_start=str(prior_close(idx[-21], calendar, "daily")),
                                 prior_last=str(prior_close(idx[-1], calendar, "daily"))))
     factors = MODEL[target]
     if set(factors) - set(pa.index):
         return dict(out, reason="Missing model factor " + ", ".join(sorted(set(factors) - set(pa.index))))
     w = linked_weights(sample.iloc[-21:])
     actual = w.dot(sample.iloc[-21:])
+    ranks = []
     for side, panel in (("known", a), ("later", b)):
         x = panel[factors]
         beta, _, full = fit_model(sample.to_numpy(), x.to_numpy())
@@ -511,8 +513,10 @@ def tokyo_pairs(target, levels, kinds, keys, now):
             return dict(out, reason="Singular factor fit", model=None)
         # Both panels use the same linked target returns, excluding unpaired days.
         pp = beta[1:] * w.dot(x.iloc[-21:]).to_numpy()
+        ranks.append(pd.Series(abs(pp), index=factors).rank(ascending=False, method="min"))
         out.setdefault("model", dict(actual=rnd(actual, 4)))[side] = dict(
             **{k: rnd(v, 4) for k, v in zip(factors, pp)}, residual=rnd(actual - pp.sum(), 4))
+    out["model"]["rank_change"] = (ranks[1] - ranks[0]).astype(int).to_dict()
     return out
 
 
@@ -559,7 +563,8 @@ def freeze_comparison(target, levels, ch, model, now):
     residual = rnd(weights.dot(ch[target].tail(21)) - predicted)
     return dict(first=str(first), base=str(base), to=str(end), parts=parts, fit=rnd(predicted),
                 residual=residual, delta=rnd(model["resid_1m"] - residual),
-                largest=max(parts, key=lambda p: abs(p["scaled"]))["key"])
+                largest=max(parts, key=lambda p: abs(p["shift"]))["key"],
+                largest_scaled=max(parts, key=lambda p: abs(p["scaled"]))["key"])
 
 
 # ------------------------------------------------------------------ build

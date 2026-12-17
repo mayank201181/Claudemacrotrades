@@ -47,9 +47,11 @@
       .dv-spark { vertical-align: middle; }
       .dv-check { position:sticky; left:8px; margin:12px 0 4px; width:min(680px, calc(100vw - 56px));
         font-size:13px; line-height:1.45; white-space:normal; overflow-wrap:anywhere; }
+      .dv-check time { white-space:nowrap; }
       .dv-check p { margin:6px 0; }
       .dv-check table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
       table.grid .dv-check :is(th,td) { padding:4px 2px; text-align:right; white-space:normal; font-size:12px; }
+      table.grid .dv-check th { position:static; }
       table.grid .dv-check th:first-child { text-align:left; }
       .dv-sec { margin: 18px 0 6px; }`;
     document.head.appendChild(st);
@@ -101,6 +103,8 @@
     return `<span class="dv-cell"><b>${esc(r.name)}</b> ${through(r.last_common, esc, target, r.key)} <span class="${tone(r.corr60)}">${s(r.corr60)}</span></span><span class="dv-cell">${usual(r.strength_pct5y)} <span class="muted">5y med ${s(r.corr60_med5y)}</span></span>`;
   }
 
+  const dayLabel = (d, esc) => `<time>${esc(d)}</time>`;
+
   function tokyoView(t, esc) {
     const q = t.tokyo;
     if (!q) return '';
@@ -108,20 +112,29 @@
     const warning = q.reason ? `<p class="note">${esc(q.reason)}</p>` : '';
     const title = `<b>Tokyo close · paired US sessions</b> · ${q.n | 0} common changes${missing}`;
     if (!q.rows?.length) return `<section class="dv-check">${title}${warning}</section>`;
+    if (q.n !== 60 || q.to > t.last_date || q.rows.some(r => !(r.prior_first < q.first && r.prior_start < q.start &&
+        r.prior_last < q.to && r.shift === r.rank_later - r.rank_known && ok(r.known) && ok(r.later))))
+      return '<section class="dv-check">Tokyo comparison withheld · inconsistent dates or coverage</section>';
+    const spans = new Map();
+    for (const r of q.rows) {
+      const label = `${dayLabel(r.prior_first,esc)} to ${dayLabel(r.prior_last,esc)} · last 21 from ${dayLabel(r.prior_start,esc)}`;
+      if (!spans.has(label)) spans.set(label, []);
+      spans.get(label).push(esc(r.key));
+    }
     const m = q.model;
     const parts = m ? `<p><b>Factor contributions · percentage points</b><br>
-       Last 21 paired Tokyo changes, ${esc(q.start)} to ${esc(q.to)} · linked move ${mv(m.actual, '%', 3)}</p>
-       <table><thead><tr><th>Factor</th><th>Prior US</th><th>Later US</th></tr></thead>
-       <tbody>${Object.keys(m.known).map(k => `<tr><th>${esc(k)}</th><td>${s(m.known[k], 3)}</td><td>${s(m.later[k], 3)}</td></tr>`).join('')}</tbody></table>` : '';
-    return `<section class="dv-check">${title}<br>${esc(q.first)} ${through(q.to, esc, t.key, ...q.rows.map(r => r.key))}
+       Last 21 paired Tokyo changes, ${dayLabel(q.start,esc)} to ${dayLabel(q.to,esc)} · linked move ${mv(m.actual, '%', 3)}. Rank by absolute contribution, excluding the residual.</p>
+       <table><thead><tr><th>Factor</th><th>Prior US</th><th>Later US</th><th>Rank Δ</th></tr></thead>
+       <tbody>${Object.keys(m.known).map(k => `<tr><th>${esc(k)}</th><td>${s(m.known[k], 3)}</td><td>${s(m.later[k], 3)}</td><td>${s(m.rank_change?.[k],0)}</td></tr>`).join('')}</tbody></table>` : '';
+    return `<section class="dv-check">${title}<br>${dayLabel(q.first,esc)} ${through(q.to, esc, t.key, ...q.rows.map(r => r.key))}
       <p>One-session moves on each venue. Prior US had closed before Tokyo.
       Later US closed on Tokyo’s date. Both fits use the same Tokyo days, skipping unmatched changes.
       Associations only. Rank by |ρ|, positive Δ means a lower rank on the later cut.</p>
       <table><thead><tr><th>Driver</th><th>Prior ρ</th><th>Later ρ</th><th>Rank (Δ)</th></tr></thead>
       <tbody>${q.rows.map(r => `<tr><th>${esc(r.key)}</th><td>${s(r.known,3)}</td><td>${s(r.later,3)}</td>
         <td>${f(r.rank_known,0)}→${f(r.rank_later,0)} (${s(r.shift,0)})</td></tr>`).join('')}</tbody></table>
-      <details><summary>Prior US session dates</summary>${q.rows.map(r =>
-        `${esc(r.key)} · ${esc(r.prior_first)} to ${esc(r.prior_last)}`).join('<br>')}</details>
+      <details><summary>Prior US session dates</summary>${[...spans].map(([span, keys]) =>
+        `<p>${keys.join(', ')}<br>${span}</p>`).join('')}</details>
       ${parts}${warning}</section>`;
   }
 
@@ -129,18 +142,22 @@
     const q = t.freeze, m = t.model;
     if (!q) return '';
     const heading = '<b>Rolling vs frozen · same 21 changes</b>';
-    if (q.reason || !m || q.to !== m.to || q.parts?.length !== m.parts.length)
+    if (q.reason || !m || q.to !== m.to || q.parts?.length !== m.parts.length ||
+        !(q.first < m.fit_first && m.fit_first < q.base && q.base < q.to) ||
+        q.parts.some((p,i) => p.key !== m.parts[i].key || !ok(p.contrib)))
       return `<section class="dv-check">${heading}<br>Comparison withheld · ${esc(q.reason || 'inconsistent dates or coverage')}</section>`;
     const largest = q.parts.find(p => p.key === q.largest);
+    const scaled = q.parts.find(p => p.key === q.largest_scaled);
     const row = (name, c, p) => `<tr><th>${esc(name)}</th><td>${s(c, 3)}</td><td>${s(p, 3)}</td></tr>`;
-    return `<section class="dv-check">${heading}<br>${esc(q.base)} ${through(q.to, esc, t.key, ...m.drivers)} · actual ${mv(m.act_1m, '%', 3)}
-      <p>60-change fits · rolling from ${esc(m.fit_first)} through ${esc(q.to)}.
-      Frozen from ${esc(q.first)} through ${esc(q.base)}, before the measured period. Current data vintage.</p>
+    return `<section class="dv-check">${heading}<br>${dayLabel(q.base,esc)} ${through(q.to, esc, t.key, ...m.drivers)} · actual ${mv(m.act_1m, '%', 3)}
+      <p>60-change fits · rolling from ${dayLabel(m.fit_first,esc)} through ${dayLabel(q.to,esc)}.
+      Frozen from ${dayLabel(q.first,esc)} through ${dayLabel(q.base,esc)}, before the measured period. Current data vintage.</p>
       <table><thead><tr><th>Contribution (pp)</th><th>Rolling</th><th>Frozen</th></tr></thead>
         <tbody>${m.parts.map((p,i) => row(p.key, p.contrib, q.parts[i].contrib)).join('')}
           ${row('Fitted', m.fit_1m, q.fit)}${row('Residual', m.resid_1m, q.residual)}</tbody></table>
       <p>Rolling minus frozen · residual <b>${s(q.delta, 3)} pp</b>.
-      Largest absolute β shift, scaled by one prior driver SD · <b>${esc(q.largest)} ${s(largest?.scaled, 3)} pp</b>.</p>
+      Largest absolute β shift in reported units · <b>${esc(q.largest)} ${s(largest?.shift,4)} %/${esc(m.parts.find(p => p.key === q.largest)?.unit)}</b>.
+      Largest after scaling by one prior driver SD · <b>${esc(q.largest_scaled)} ${s(scaled?.scaled, 3)} pp</b>.</p>
       <details><summary>Slopes per driver unit</summary><table>
         <thead><tr><th>β</th><th>Rolling</th><th>Frozen</th><th>Δ</th></tr></thead>
         <tbody>${m.parts.map((p,i) => `<tr><th>${esc(p.key)} %/${esc(p.unit)}</th><td>${s(p.beta,4)}</td>
@@ -174,7 +191,7 @@
   function peerView(rows, expired, esc) {
     const detail = (q) => {
       const sample = ok(q?.n) ? ` · ${q.peers | 0} peers · ${q.weeks | 0} weeks / ${q.n | 0} moves` : '';
-      if (!ok(q?.z)) return `— ${esc(q?.reason || 'unavailable')}${sample}`;
+      if (!ok(q?.z) || !(q.peers >= 3 && q.weeks >= 30 && q.n >= 30)) return `— ${esc(q?.reason || 'unavailable')}${sample}`;
       const label = `${s(q.z)}σ · ${esc(q.flag || 'none')}`;
       return (q.changed ? `<b class="dv-hi">changed · ${label}</b>` : label) + sample;
     };

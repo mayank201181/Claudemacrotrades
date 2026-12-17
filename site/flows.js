@@ -154,41 +154,44 @@
     const m = d.matched_4w;
     if (!m) return '';
     const unavailable = '<p class="eqf-alert">Matched 4w comparison unavailable.</p>';
-    if (m.end !== d.week_end || !day(m.prior_end) || !day(m.base) ||
+    if (m.end !== d.week_end || Date.parse(m.end) > Date.now() || !day(m.prior_end) || !day(m.base) ||
         Date.parse(m.end) - Date.parse(m.prior_end) !== 4*WEEK ||
         Date.parse(m.prior_end) - Date.parse(m.base) !== 4*WEEK) return unavailable;
     const rows = [], notes = [];
     const old = ['Japan','Europe'].every(key => Date.parse(d.origins[key]?.due) >= Date.parse(m.end) + WEEK);
     const cash = v => signed(v, 3);
     const cell = v => `<td>${signed(v.pct)}%<small>${cash(v.cash)} bn</small></td>`;
+    const classes = n => n + (n === 1 ? ' class' : ' classes');
     const opening = v => {
       const first = date(v.first), span = v.first === v.last ? first : first + '–' + date(v.last);
       return (num(v.coverage) ? v.coverage.toFixed(1)+'%' : 'unknown') + ' (' + span + ', ' +
-        v.open_classes + ' classes, ' + v.missing + ' missing)';
+        classes(v.open_classes) + ', ' + v.missing + ' missing)';
     };
     for (const key of ['Japan', 'Europe']) {
       const r = m.origins?.[key], a = r?.prior, b = r?.latest;
       if (!a || !b || ![r.eligible,r.matched,r.entries,r.excluded,r.hedged,r.global_count,
           a.open_classes,b.open_classes,a.missing,b.missing].every(v => Number.isInteger(v) && v >= 0) ||
           r.matched + r.entries + r.excluded !== r.eligible) return unavailable;
-      const label = `<th scope="row">${key}<small>${r.matched}/${r.eligible} classes</small>
+      const label = `<th scope="row">${key}<small>${r.matched}/${classes(r.eligible)}</small>
         ${ages[key] ? `<small class="eqf-alert">${ages[key]}</small>` : ''}</th>`;
+      let delta = 0, share = 'No matched denominator.';
       if (!r.matched) {
         rows.push(`<tr>${label}<td colspan="3">No complete class</td></tr>`);
-        continue;
+      } else {
+        if (![a.cash,b.cash,a.pct,b.pct].every(num) || ![a.first,a.last,b.first,b.last].every(day) ||
+            ![a,b].every(v => v.open_classes <= r.eligible && v.open_classes >= r.matched + v.missing &&
+              (v.missing ? v.coverage === null : num(v.coverage) && v.coverage > 0 && v.coverage <= 100)) ||
+            !(a.first <= a.last && a.last <= m.base && b.first <= b.last && b.last <= m.prior_end)) return unavailable;
+        delta = b.cash - a.cash;
+        share = `Share of unhedged opening assets · ${opening(a)} then ${opening(b)}.`;
+        rows.push(`<tr>${label}${cell(a)}${cell(b)}<td>${signed(b.pct-a.pct)} pp<small>${cash(delta)} bn</small></td></tr>`);
       }
-      if (![a.cash,b.cash,a.pct,b.pct].every(num) || ![a.first,a.last,b.first,b.last].every(day) ||
-          ![a,b].every(v => v.open_classes <= r.eligible && v.open_classes >= r.matched + v.missing &&
-            (v.missing ? v.coverage === null : num(v.coverage) && v.coverage > 0 && v.coverage <= 100)) ||
-          !(a.first <= a.last && a.last <= m.base && b.first <= b.last && b.last <= m.prior_end)) return unavailable;
-      const delta = b.cash - a.cash;
-      rows.push(`<tr>${label}${cell(a)}${cell(b)}<td>${signed(b.pct-a.pct)} pp<small>${cash(delta)} bn</small></td></tr>`);
       const bridge = [r.reported_delta,r.entry_delta,r.exclusion_delta].every(num) &&
         Math.abs(r.reported_delta-delta-r.entry_delta-r.exclusion_delta) < 1e-7
-        ? `Cash Δ ${cash(r.reported_delta)} = matched ${cash(delta)} + entrants (${r.entries}) ${cash(r.entry_delta)} + excluded (${r.excluded}) ${cash(r.exclusion_delta)}. `
-        : 'Reported cash bridge unavailable. ';
-      notes.push(`<p><b>${key}</b> · ${bridge}Share of unhedged opening assets · ${opening(a)} then ${opening(b)}.
-        Outside this basket · ${r.hedged} hedged and ${r.global_count} global classes.</p>`);
+        ? `Cash Δ ${cash(r.reported_delta)} · matched ${cash(delta)} · entrants (${r.entries}) ${cash(r.entry_delta)} · excluded (${r.excluded}) ${cash(r.exclusion_delta)}.`
+        : `Cash bridge unavailable. Entrants ${r.entries} · excluded ${r.excluded}.`;
+      notes.push(`<p><b>${key}</b> · ${bridge} ${share}
+        Outside this basket · ${r.hedged} hedged · ${r.global_count} global.</p>`);
     }
     return `<div class="eqf-more"><b>Unhedged US mandates · same classes over both periods</b>
       ${old ? '<small class="eqf-alert">Stale week</small>' : ''}
