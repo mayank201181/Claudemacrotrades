@@ -1,13 +1,13 @@
 # C14 data archive
 
 **Study through 16 December 2026.** This branch holds the output tables outside the two code reviews.
-Read the [findings](https://github.com/mayank201181/Claudemacrotrades/blob/astra/c14-catalyst-research/research/c14/study.md),
+Read the [two-page PDF](C14-study.pdf), [findings](https://github.com/mayank201181/Claudemacrotrades/blob/astra/c14-catalyst-research/research/c14/study.md),
 [29 comparisons](https://github.com/mayank201181/Claudemacrotrades/blob/astra/c14-catalyst-research/research/c14/comparisons.md)
 and [methods](https://github.com/mayank201181/Claudemacrotrades/blob/astra/c14-catalyst-research/research/c14/README.md)
 in [the research draft](https://github.com/mayank201181/Claudemacrotrades/pull/698).
 
 **[Download the offline reader](https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/astra/c14-catalyst-data/research/c14/results/explorer.html)**
-and open the saved HTML in a current browser. Select a cell, choose a catalyst, compare the three horizons
+by saving the link as `explorer.html` (48.2 MiB). Open that file in a current browser. Select a cell, choose a catalyst, compare the three horizons
 and switch between the whole sample and the two halves. Save that cell's 87 rows as a smaller CSV.
 All calculations use public sources. The reader needs no network connection.
 
