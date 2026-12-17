@@ -295,7 +295,7 @@ def hybrid(today):
     a = c.get("adjustment")
     if a and c.get("pairs"):
         out.append(f"All pairs ({a['shared']} sharing spread legs), ends {a['first_end']} to {a['last_end']} "
-                   f"({fresh(a['first_end'], today)} oldest). Below 5%: nominal {a['nominal']}, "
+                   f"({fresh(a['first_end'], today)} oldest). Below 5% · nominal {a['nominal']}, "
                    f"BH {a['bh']}, BY {a['by']} ({a['flips_by']}/{a['flips']} flips).")
     for blk in (c.get("email") or [])[:2]:
         out.append(blk.get("title", ""))

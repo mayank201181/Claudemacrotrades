@@ -59,6 +59,20 @@ def load(cut):
     return values
 
 
+def check_lags(scan, r, moves, stop):
+    a, b = r['a'], r['b']
+    dates = sorted(i for i in moves[a].keys() & moves[b].keys() if i[1]<=stop)[-270:]
+    assert [scan['calendar'][i] for i in r['intervals']] == [
+        [evolving.scanner._iso(int(d)) for d in pair] for pair in dates]
+    for sample, suffix in ((dates[-20:], '20'), (dates[:-20], '250')):
+        x, y = (np.array([moves[s][i] for i in sample]) for s in (a, b))
+        assert round(np.corrcoef(x, y)[0, 1], 4) == r['r'+suffix]
+        j = [i for i in range(1, len(sample)) if sample[i-1][1] == sample[i][0]]
+        for key, left, right in [('same',x[j],y[j]), ('a_leads',x[np.array(j)-1],y[j]),
+                                 ('b_leads',x[j],y[np.array(j)-1])]:
+            assert round(np.corrcoef(left, right)[0, 1], 4) == r['lag'+suffix][key]
+
+
 def main():
     root = Path(os.environ['C07_CACHE']) / 'hybrid'
     index = json.loads((root/'hybrid.json').read_bytes())
@@ -102,14 +116,7 @@ def main():
     checked = matched = 0
     for r in scan['all']:
         a, b = r['a'], r['b']
-        dates = sorted(moves[a].keys() & moves[b].keys())[-270:]
-        assert [scan['calendar'][i] for i in r['intervals']] == [
-            [evolving.scanner._iso(int(d)) for d in pair] for pair in dates]
-        for sample, suffix in ((dates[-20:], '20'), (dates[:-20], '250')):
-            x, y = (np.array([moves[s][i] for i in sample]) for s in (a, b))
-            assert round(np.corrcoef(x, y)[0, 1], 4) == r['r'+suffix]
-            j = [i for i in range(1, len(sample)) if sample[i-1][1] == sample[i][0]]
-            assert round(np.corrcoef(x[np.array(j)-1], y[j])[0, 1], 4) == r['lag'+suffix]['a_leads']
+        check_lags(scan, r, moves, evolving._day(cut))
         if (a, b) in old:
             checked += 1
             differs = [k for k in ('r20', 'r250', 'p', 'end') if old[a, b][k] != r[k]]
@@ -119,6 +126,21 @@ def main():
             matched += not differs
     assert scan['pairs'] and matched
     common = sorted(set.intersection(*(set(m) for m in moves.values())))
+    # Explicitly truncate to a common endpoint for the cross-venue lag check.
+    # Never restore an overdue pair to the more recent production family.
+    stop = int(common[-1][1])
+    cut2 = evolving.scanner._iso(stop)
+    venues = {}
+    for sym in ('ASX200', 'DAX', 'SPX'):
+        days, x, rate, _, _, gaps = books[sym]
+        keep = days <= stop
+        venues[sym] = (days[keep], x[keep], rate, None, None, gaps[keep])
+    with patch.dict(evolving.CTX, assets=venues, meta=catalog, as_of=cut2, endday=stop):
+        earlier = corr_shift.build(index['related']['pairs'])
+    assert earlier['pairs']==3
+    for r in earlier['all']:
+        check_lags(earlier, r, moves, stop)
+    print('G5-11 ASX200, DAX and SPX, three timing conventions checked on both windows through', cut2)
     panel = [[m[d] for m in moves.values()] for d in common]
     print('G5-11', cut, scan['pairs'], 'reconstructed pairs, same published top rows', matched, '/', checked)
     print('Synchronous null sensitivity only, common dates', len(common), 'seed', SEED)

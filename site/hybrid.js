@@ -457,17 +457,18 @@
       const d=await aggregate('evolving/corr_shift.json',version);
       if(!current())return;
       const family=d.adjustment, before=state.related==='show'?d.all:d.unrelated;
-      const prob=v=>!Number.isFinite(v)?'—':v<.000001?'&lt;0.000001':v<.05&&+v.toPrecision(4)>=.05?'&lt;0.05':v.toPrecision(4);
+      const signed=v=>Number.isFinite(v)?(v>0?'+':'')+fmt(v,4):'—';
+      const prob=(v,sig=v<.05)=>!Number.isFinite(v)?'—':v<.000001?'&lt;0.000001':sig&&+v.toPrecision(4)>=.05?'&lt;0.05':v.toPrecision(4);
       const detail=r=>{
         const dates=(r.intervals||[]).map(i=>d.calendar?.[i]);
         if(dates.length!==270||dates.some(x=>x?.length!==2)||!r.lag250||!r.lag20)
           return meta('Exact dates and lag sensitivity unavailable in this edition.');
         const sections=[['Prior 250',dates.slice(0,250),r.lag250],['Last 20',dates.slice(250),r.lag20]];
         return table('Adjacent paired intervals in each window',
-          ['Window','n','Same date',r.a+' earlier',r.b+' earlier'],
+          ['Window','n','Same date',text(r.a)+' earlier',text(r.b)+' earlier'],
           sections.map(([label,ds,x])=>{
             const target=ds.filter(([a],i)=>i&&ds[i-1][1]===a);
-            return [label+(target.length?'<br>'+meta('Through '+text(target.at(-1)[1])):''),fmt(x.n,0),rho(x.same),rho(x.a_leads),rho(x.b_leads)];
+            return [label+(target.length?'<br>'+meta('Through '+text(target.at(-1)[1])):''),fmt(x.n,0),signed(x.same),signed(x.a_leads),signed(x.b_leads)];
           }))+
           '<p class="hy-meta">Earlier means t−1 against the other leg at t. All three columns use the same t dates. Skipped intervals and window boundaries break adjacency. At least eight pairs and variation required.</p>'+
           sections.map(([label,ds])=>'<details class="hy-history"><summary>'+label+' · '+text(ds[0][0])+' to '+text(ds.at(-1)[1])+'</summary>'+
@@ -476,8 +477,8 @@
       };
       const selected=before.filter(keepSpread);
       const row=(r,i)=>'<details class="hy-row" data-shift="'+i+'"><summary><span class="hy-name">'+text(r.a)+' / '+text(r.b)+'</span> '+through(r)+
-        '<div>ρ '+rho(r.r250)+' → '+rho(r.r20)+' · Δ '+rho(r.delta)+(r.flip?' · sign flip':'')+'</div>'+
-        '<div class="hy-meta">p '+prob(r.p)+' · BH '+prob(r.bh)+' · BY '+prob(r.by)+'</div>'+badge(r)+'</summary>'+
+        '<div>ρ '+signed(r.r250)+' → '+signed(r.r20)+' · Δ '+signed(r.delta)+(r.flip?' · sign flip':'')+'</div>'+
+        '<div class="hy-meta">p '+prob(r.p,r.sig)+' · BH '+prob(r.bh)+' · BY '+prob(r.by)+'</div>'+badge(r)+'</summary>'+
         reasonNote(r.a,r.b)+'<div data-lag></div></details>';
       body.innerHTML=evModeBar()+'<h2>Daily return correlation · prior 250 → last 20</h2>'+
         '<p class="hy-meta">Same dated intervals on both native calendars. Local closes can differ in time. Ordered by absolute change. Tap a pair for dates and a one-session timing check.</p>'+

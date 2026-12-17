@@ -10,7 +10,7 @@ no second writer of anything. Every section prints its own failure line instead 
 
 Sections: 0 INDEX (data-branch freshness), 1 COUNTRIES (releases due yesterday/today with the latest value and its
 comparison, 10-year extremes, central bank and data calendar for the next 7 days), 2 VOL (IV and IV/RV extremes,
-ranges travelling more or less than usual), 3 HYBRID and CORRELATIONS (freshness and family counts; R55, R58, R59 read them),
+ranges travelling more or less than usual), 3 HYBRID and CORRELATIONS (freshness only; R55, R58, R59 read them),
 4 TECHNICALS (freshness only; information only by the owner's rule, never cited), T TA SUMMARY (C05 per-asset technical state, what changed today), A ALT DATA (US high-frequency reads + ship-tracked trade for 27 economies and 7 chokepoints, HK arrivals; ALERTS first; comparisons only), S SEASONALITY (calendar context), R DESK REFERENCE (Astra base rates).
 """
 import datetime as dt
@@ -206,7 +206,7 @@ def freshness(path, label, today, index, out, note):
         if a and d.get("pairs"):
             out.append(f"20 vs prior 250 · all {d['pairs']} pairs ({a['shared']} sharing spread legs), "
                        f"ends {a['first_end']} to {a['last_end']} ({fresh_label(a['first_end'], today)} oldest). "
-                       f"Below 5%: nominal {a['nominal']}, BH {a['bh']}, BY {a['by']} ({a['flips_by']}/{a['flips']} flips).")
+                       f"Below 5% · nominal {a['nominal']}, BH {a['bh']}, BY {a['by']} ({a['flips_by']}/{a['flips']} flips).")
     except Exception as e:
         index.append(f"{path}: FAILED ({type(e).__name__})")
         out.append(f"{label}: unavailable. {note}")
