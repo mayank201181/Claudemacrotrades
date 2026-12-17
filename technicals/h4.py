@@ -25,7 +25,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from .indicator_publish import confluence, pack_cell
+from .indicator_publish import attention_scanner, confluence, pack_cell
 import numpy as np
 
 from .indicators import CATALOG, Tape, _down, _latest_cell, _up, evaluate
@@ -159,7 +159,7 @@ def trend_states(bars, cls):
                 flipped=r["short"] != prev["short"], turned=r["mom"] == -2 * r["short"] and prev["mom"] != r["mom"])
 
 
-def h4_readings(bars):
+def h4_readings(bars, *, keep=None):
     """Daily-frame studies on 4-hour bars, leaving technicals/indicators.py (and its proof hash) untouched.
 
     Every study is bar-count based except two: the prior-year range is already time based ("364D"), and the
@@ -168,10 +168,12 @@ def h4_readings(bars):
     change = bars.close - bars.close.shift(1512)
     signed = np.sign(change)
     tapes["momentum12"] = Tape(signed, signed, dict(positive=_up(change), negative=_down(change)))
+    if keep is not None:
+        keep.update(tapes)
     return {info["id"]: _latest_cell(info, tapes.get(info["id"])) for info in CATALOG}
 
 
-def one(asset, now):
+def one(asset, now, *, scanner=None):
     from .h4_calendar import compare
 
     sym = ticker(asset["id"])
@@ -180,7 +182,8 @@ def one(asset, now):
     if len(bars) < 60:
         raise RuntimeError(f"only {len(bars)} 4-hour bars")
     cells = {}
-    readings = h4_readings(bars)
+    keep = {} if scanner else None
+    readings = h4_readings(bars, keep=keep)
     for study in CATALOG:
         cells.setdefault(study["id"], {})["H4"] = pack_cell(study, readings[study["id"]])
     conf = confluence(cells, "H4")
@@ -196,14 +199,17 @@ def one(asset, now):
                    bars, readings["momentum12"]["state"], now)
     if year.get("blocked"):
         conf["without_family"] = {}
-    return dict(id=asset["id"], calendar_year=year, underlying=sym, source=f"Yahoo {got} 60m -> 4h NY grid", last_bar_end_utc=last_end.isoformat(),
+    row = dict(id=asset["id"], calendar_year=year, underlying=sym, source=f"Yahoo {got} 60m -> 4h NY grid", last_bar_end_utc=last_end.isoformat(),
                 last_trade_utc=last_trade.isoformat(), current=bool(is_current(cls, now, last_trade, last_end, asset["id"])), bars=len(bars),
                 confluence={k: v for k, v in conf.items() if not k.endswith("_studies")},
                 bull_studies=conf["bull_studies"], bear_studies=conf["bear_studies"],
                 fresh_studies=conf["fresh_studies"], trend=trend)
+    if scanner:
+        scanner.observe(row, "H4", bars, keep, now.isoformat())
+    return row
 
 
-def build(now=None, assets=None, workers=6):
+def build(now=None, assets=None, workers=6, *, scanner=None):
     now = pd.Timestamp(now or dt.datetime.now(dt.timezone.utc))
     if assets is None:
         idx = get_json(RAW)
@@ -212,7 +218,7 @@ def build(now=None, assets=None, workers=6):
 
     def run(a):
         try:
-            return a["id"], one(a, now), None
+            return a["id"], one(a, now, scanner=scanner), None
         except Exception as e:  # noqa: BLE001
             return a["id"], None, "source_blocked" if _refused(e) else type(e).__name__
 
@@ -230,10 +236,14 @@ def build(now=None, assets=None, workers=6):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=".")
+    ap.add_argument("--attention", action="store_true")
     a = ap.parse_args(argv)
-    doc = build()
+    tracker = attention_scanner() if a.attention else None
+    doc = build(scanner=tracker)
     Path(a.out).mkdir(parents=True, exist_ok=True)
     Path(a.out, "h4.json").write_text(json.dumps(doc, separators=(",", ":")), encoding="utf-8")
+    if tracker:
+        tracker.publish(Path(a.out), doc)
     print(f"h4: {doc['n_rows']}/{doc['n_assets']} rows, {doc['n_current']} current, {len(doc['errors'])} errors")
     return 0 if doc["n_rows"] else 1
 

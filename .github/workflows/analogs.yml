@@ -63,17 +63,31 @@ jobs:
           fi
           python -m analogs.daily --out "$RUNNER_TEMP/analog-public" \
             --cache "$RUNNER_TEMP/analog-input" "${extra[@]}"
+      - name: Rank match quality in a separate verified copy
+        id: attention
+        timeout-minutes: 3
+        continue-on-error: true
+        run: |
+          python -m pytest -q --import-mode=importlib tests/test_c11_analogs.py
+          python -m analogs.attention --edition "$RUNNER_TEMP/analog-public" \
+            --out "$RUNNER_TEMP/analog-with-attention"
       - name: Publish only the audited edition to analogs-data
         env:
           PUBLISH_TOKEN: ${{ github.token }}
           PREVIOUS: ${{ steps.prior.outputs.oid }}
+          ATTENTION: ${{ steps.attention.outcome }}
           GIT_TERMINAL_PROMPT: '0'
         shell: bash
         run: |
           set -euo pipefail
-          cd "$RUNNER_TEMP/analog-public"
+          if [[ "$ATTENTION" == success ]]; then
+            cd "$RUNNER_TEMP/analog-with-attention"
+          else
+            cd "$RUNNER_TEMP/analog-public"
+          fi
           git init -q -b analogs-data
           git add -- index.json macro.json capex.json cases.json assets site/vercel.json
+          if [[ "$ATTENTION" == success ]]; then git add -- attention.json; fi
           git -c user.name='analogs-data bot' -c user.email='actions@users.noreply.github.com' \
             commit -qm "Analogs $(date -u +%FT%TZ)"
           # Keep the ephemeral credential out of remotes, command arguments and logs.

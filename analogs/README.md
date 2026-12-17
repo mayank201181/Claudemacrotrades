@@ -52,6 +52,23 @@ Each candidate ends at an observed close in any calendar month. Gaps over 14 day
 
 Take the five smallest distances with 60 observations between match dates, breaking ties chronologically. The next 60 closes must end strictly before both the reference lookback and the reference volatility sample. Changing the forward window preserves these ranks. The continuation stops before a data break or overlap with the reference. Partial lines have no full-horizon move. **Require full** uses the same distances and selects only episodes with enough dates for the longer horizon. Longer continuations can overlap one another. No future return enters matching.
 
+### Attention on Asset matches
+
+The weekly strip uses **Asset → 120 sessions → Vol-scaled → +60**. It keeps each unrestricted market's strongest unusual comparison. The five matches are the ones on the chart.
+
+- **Match distance** measures the gap to the closest path. A smaller value means a closer historical match.
+- **Episode turnover** counts new episodes among the five versus one calendar week earlier. To allow a match to move forward with the reference, dates less than 30 sessions apart count as one episode. Half of the 60-session spacing keeps this pairing unique. The file also gives the number of exact date changes and the new episode dates.
+- **Path disagreement** takes the root mean square of the cross-sectional standard deviation of the five historical paths from +1 through +60, in each path's daily volatility units. It catches differences along the way even if the paths end together. A wider spread means less agreement.
+
+The baseline repeats the search on the previous 156 weekly cutoffs using each market's latest available close within that week. The display uses at least 52 prior comparisons. Missing weeks remain empty. The histories use today's rebased chart data, with small rounding differences possible near ties. Each search limits the comparison sample to what had finished before the start of that reference path. The 1w and 4w changes use the earlier changes at the same horizon. The comparisons describe historical resemblance only.
+
+The optional job reads the verified edition and adds `attention.json` to a separate copy. Its SHA-256 is `index.attention`. The publication check reranks all eligible assets to verify the count and the exact top ten. A failure leaves the original edition available. To replay an edition built below and recheck the displayed rows against the original chart engine, run
+
+```sh
+python -m analogs.attention --edition "$work/edition" --out "$work/with-attention"
+python -m research.c11.check_analogs --edition "$work/with-attention" --full
+```
+
 ## Inputs and limitations
 
 - `markets.py` lists each public ticker, instrument type and market clock. US equities include predecessor history where labelled. ETF returns are price changes. NYMEX crude and gas use linked EIA curves, then omit roll gaps when linking the later history. Other futures retain front-series rolls. Early Nikkei weekday quotes conflict with the Saturday-inclusive source. The daily tab starts after that transition. No change to the original research history.

@@ -561,11 +561,12 @@
       return;
     }
     if (my !== gen || !active()) return;
+    const attention = window.MacroDeskAttention?.create('countries',() => my === gen && active());
     let view = 'country', sel = 'United States', ind = 'cpi_yoy';
     try { view = localStorage.getItem('md.cty.view') || view; sel = localStorage.getItem('md.cty.sel') || sel; ind = localStorage.getItem('md.cty.ind') || ind; } catch (_) {}
     const indicators = [...new Set(d.rows.map((r) => r.i))];
     const draw = () => {
-      const head = `<div class="toolbar"><div class="seg" id="ctyView"><button data-v="country" class="${view === 'country' ? 'active' : ''}">By country</button>
+      const head = `<div data-attention></div><div class="toolbar"><div class="seg" id="ctyView"><button data-v="country" class="${view === 'country' ? 'active' : ''}">By country</button>
         <button data-v="indicator" class="${view === 'indicator' ? 'active' : ''}">By indicator</button>
         <button data-v="calendar" class="${view === 'calendar' ? 'active' : ''}">Calendar</button></div>
         ${view === 'indicator' ? `<select id="ctyInd">${BLOCKS.map(([b, n]) => `<optgroup label="${esc(n)}">${indicators.filter((i) => !HIDE.has(i) && d.rows.some((r) => r.i === i && r.b === b))
@@ -619,6 +620,19 @@
         const box = row.nextElementSibling.querySelector('.hist');
         if (box) histPanel(box, r, esc);
       }));
+      const item = row => d.rows.find(r => r.c + '|' + r.i === row.id && r.d === row.obs_date && !HIDE.has(r.i));
+      attention?.(el.querySelector('[data-attention]'), [{
+        built:d.fetch_utc, day:d.as_of, match:item,
+        lag:row => failed || Date.now() - Date.parse(d.fetch_utc) > 30*36e5 || sessionWarning(item(row)),
+      }], row => {
+        const r = item(row);
+        view = 'country';
+        sel = r.c;
+        if (WINS.includes(String(row.x.years))) win = String(row.x.years);
+        openBlocks.add(r.b);
+        draw();
+        window.MacroDeskAttention.reveal([...el.querySelectorAll('.cty-row')].find(x => x.dataset.k === row.id));
+      });
     };
     draw();
     if (window.setInterval) {

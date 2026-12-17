@@ -308,6 +308,10 @@ def audit_output(root, *, allow_legacy=False):
         expected_paths.update(output_paths(assets))
         if "ta_comparisons.json" in paths:
             expected_paths.add("ta_comparisons.json")
+        if "attention.json" in paths:
+            from .attention import audit
+            audit(read_json(root / "attention.json", 32_000), read_json(root / "indicators.json", 500_000))
+            expected_paths.add("attention.json")
         require(paths == expected_paths, "unexpected or missing publication file")
         indicator_report = audit_indicator_output(root, idx, allow_legacy=allow_legacy)
     else:

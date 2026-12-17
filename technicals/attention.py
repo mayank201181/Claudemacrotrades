@@ -1,0 +1,310 @@
+"""C11. Reuse the completed A51 study tapes before the jobs discard them.
+
+Compare daily and weekly readings over the same windows as ta_comparisons.
+For 4H, compare only prior bars closing at this New York grid hour. A routine
+opening gap should not be exceptional against quieter intraday slots.
+"""
+from __future__ import annotations
+
+from datetime import date
+
+import numpy as np
+import pandas as pd
+
+from attention.score import expires_at, report, score, write_report
+from hybrid.audit_output import bounded_list, fields, numeric, require
+from scripts import freshness
+from scripts.trendlabels.ta_metrics import ALIASES, rank
+from . import data, indicators
+from .h4_calendar import HOUR, NY
+from .release_clock import due
+
+# Prior bars, minimum valid observations, change horizons in sampled bars.
+WINDOWS = {"D": (1260, 252, (5, 21)), "W": (260, 52, (1, 4)), "H4": (504, 126, (5, 21))}
+STUDIES = {s["id"]: s for s in indicators.CATALOG}
+NAMES = {
+    "bollinger": "Bollinger %B", "highlow52": "Gap to prior 52w high / ATR",
+    "macd": "MACD histogram / ATR", "stretch200": "SMA200 gap / ATR",
+    "ichimoku": "Cloud gap / ATR", "contraction": "Range / ATR",
+    "sar": "SAR gap / ATR", "supertrend": "Supertrend gap / ATR",
+    "keltner": "Keltner gap / ATR10", "adx": "ADX (14)",
+}
+PEGGED = {"USDTRY", "USDHKD"}  # Same exclusions as site/technicals.js.
+
+
+def _h4_expiry(asset, end, meta=None):
+    """Earlier of the next due NY grid slot and the native quiet limit."""
+    from .h4 import is_current
+    wall = end.tz_convert(NY).tz_localize(None)
+    venue = data.WEEK_CALENDARS.get(asset)
+    if venue:
+        try:
+            sessions = data.exchange_calendar(venue, end.year).schedule
+            opening = sessions.loc[sessions.close > end, "open"].iloc[0]
+            wall = max(wall, opening.tz_convert(NY).tz_localize(None))
+        except (ValueError, KeyError, IndexError):
+            pass  # Unknown future closures expire conservatively at the next grid.
+    grid = wall.ceil("4h") + HOUR
+    # As in h4_calendar, NY 17:00 belongs to today but 21:00 to tomorrow.
+    while not venue and not freshness.is_session("FX", (grid + 6*HOUR).date()):
+        grid += 4*HOUR
+    expires = grid.tz_localize(NY, ambiguous=False).tz_convert("UTC")
+    if not meta or not meta["current"] or not meta.get("last_trade_utc"):
+        return expires
+    trade = pd.Timestamp(meta["last_trade_utc"])
+    # h4.one uses the commodity quiet limit for these three exchange-traded funds.
+    commodity = venue == "CMES" or asset in {"CPER", "GLD", "USO"}
+    market = "commodities" if commodity else "equities" if asset in data.EXCHANGES else "fx"
+    # Recheck the underlying quote, even if the file was built just now.
+    return expires_at(end, expires, lambda t: is_current(market, t, trade, end, asset))
+
+
+def _expiry(asset, tf, stamp):
+    """Find the next change of the native publication clock, including holidays and DST."""
+    now = pd.Timestamp(stamp).floor("min")
+
+    def expected(t):
+        day, fri = data.clock(asset, t)
+        if tf == "D":
+            return due(asset, str(day.date()), None)
+        if asset[:3] in freshness.ISO and asset[3:] in freshness.ISO:
+            return freshness.technical_fx_week(fri.date())
+        return fri.date()
+
+    baseline = expected(now)
+    return expires_at(now, now + pd.Timedelta(days=32), lambda t: expected(t) == baseline).isoformat()
+
+
+def _event_label(event):
+    # Use the same neutral description as the Technicals asset card for TD.
+    return event["label"].replace("Buy ", "Downside ").replace("Sell ", "Upside ")
+
+
+def _explain(row):
+    x = row["x"]
+    frame, study = x["frame"], STUDIES[x["study"]]
+    prefix = {"D": "Daily", "W": "Weekly", "H4": "4H"}[frame]
+    name = NAMES.get(x["study"], study["name"])
+    title = "Extreme count" if row["signal"] == "CONFLUENCE" else name
+    if x["state_only"]:
+        title = study["name"] + " state"
+    label = f"{row['id']} · {prefix} {title}"
+    window = f"{x['n']} prior " + ("same-hour bars" if frame == "H4" else "bars")
+    reasons = []
+    if frame == "H4":
+        reasons.append(x["bar_end_utc"][11:16] + " UTC")
+    if x["event"]:
+        reasons.append(f"{x['event']} ({x['hits']} in {window})")
+    else:
+        reasons.append(f"p{row['pctl']:g} vs {window}")
+        moves = [(row["chg_1w_sd"], "1w"), (row["chg_1m_sd"], "1m")]
+        move, horizon = max(moves, key=lambda pair: abs(pair[0] or 0))
+        if move is not None:
+            reasons.append(f"{move:+.1f} sd in {horizon}")
+    if x["tails"] >= 2:
+        unit = "family" if x["families"] == 1 else "families"
+        reasons.append(f"{x['tails']}/{x['eligible']} studies in the outer 2% across {x['families']} {unit}")
+    if row["signal"] == "CONFLUENCE":
+        reasons.append(f"{name} p{x['lead_pctl']:g}")
+    return label, " · ".join(reasons)
+
+
+def _breadth(values, window, minimum):
+    """Point-in-time tail count. Compare an identical set of studies at every eligible date."""
+    panel = pd.DataFrame(values)
+    rolling = panel.rolling(window + 1, min_periods=minimum + 1)
+    # Average rank counts the current observation. Subtract it from numerator
+    # and denominator for the prior-only midrank even with clipped channel ties.
+    pct = 100 * (rolling.rank(method="average") - 1) / (rolling.count() - 1)
+    return ((pct <= 2) | (pct >= 98)).sum(axis=1).where(pct.notna().all(axis=1))
+
+
+def scan(meta, tf, frame, tapes, stamp):
+    """Return the strongest unusual reading, rare fresh event or cluster for one asset/frame."""
+    asset = meta["id"]
+    if asset in PEGGED or meta.get("retained") or meta.get("historyWarning"):
+        return None
+    window, minimum, lags = WINDOWS[tf]
+    end = frame.index[-1]
+    now = pd.Timestamp(stamp)
+    as_of = now.date()
+    calendar = freshness.symbol_calendar(asset, "technicals")
+    x = dict(instrument=ALIASES.get(asset, asset), frame=tf)
+    if tf == "H4":
+        # Both metal spot stand-ins repeat the same COMEX contract.
+        if asset in {"XAUUSD", "XAGUSD"} or end > now or meta["calendar_year"].get("blocked"):
+            return None
+        require(end == pd.Timestamp(meta["last_bar_end_utc"]), "4H bar mismatch")
+        hour = frame.index.tz_convert("America/New_York").hour
+        sample = np.flatnonzero(hour == hour[-1])
+        expires = _h4_expiry(asset, end, meta)
+        obs, age = end.date(), freshness.lag(calendar, end.date(), as_of)
+        stale = not meta["current"] or now >= expires
+        x.update(bar_end_utc=end.isoformat(), stale_after=expires.isoformat())
+    else:
+        weekly = tf == "W"
+        require(str(end.date()) == meta["weekly" if weekly else "daily"], "Study date mismatch")
+        obs = date.fromisoformat(meta["weeklySession" if weekly else "daily"])
+        sample = np.arange(len(frame))
+        stale = meta["weeklyStatus" if weekly else "status"] != "fresh" or bool(meta["sessions_behind"])
+        age = (meta["sessions_behind"] or 0) + freshness.lag(calendar, obs, date.fromisoformat(meta["daily"]))
+    if len(sample) <= minimum or obs > as_of:
+        return None
+    sample = sample[-2*window-1:]
+    dates = frame.index[sample].date
+    dates[-1] = obs  # Actual observed Thursday on a Friday exchange holiday.
+    require(all(a < b for a, b in zip(dates, dates[1:])), "Non-increasing study dates")
+    # Keep the A51 rank denominator. Insert empty periods for changes only.
+    # A NY slot can disappear for months when local trading hours shift.
+    prior = dates[-window-1:-1]
+    missing = {}
+    d = prior[0]
+    observed = set(prior)
+    while d < obs:
+        if d not in observed and (d.weekday() == 4 if tf == "W" else freshness.is_session(calendar, d)):
+            missing[d] = None
+        d += freshness.DAY
+    settings = dict(tab="technicals", item_id=asset, label=asset, obs_date=obs, as_of=as_of,
+                    stale=stale, age=age, min_n=minimum, lags=lags)
+
+    def scored(series, sid, event=None, hits=None, state_only=False):
+        values = series.to_numpy()[-window-1:]
+        return score(values[-1], missing | dict(zip(prior, values[:-1])),
+                     x=dict(x, study=sid, event=event, hits=hits, state_only=state_only),
+                     signal=("NEW" if not hits else "RARE EVENT") if event else None, **settings)
+
+    candidates, continuous, extremes = [], {}, []
+    for sid, tape in tapes.items():
+        study = STUDIES[sid]
+        values = tape.reading.where(tape.reading.abs() <= 1e6)
+        if sid == "bollinger":
+            from .comparisons import band_order
+            ordered = band_order(frame, values)
+            if ordered is not values:  # Undo signed squaring after resolving whole-bp ties.
+                values = .5 + np.sign(ordered) * np.sqrt(ordered.abs()) / 4
+        values = values.iloc[sample]
+        pc, n = rank(values, window, minimum)
+        # Close-only curves can cross moving averages without supplying the
+        # range needed to normalize a spread. Compare the actual state there.
+        state_only = not np.isfinite(values.iat[-1]) and any(f.iat[-1] for f in tape.flags.values())
+        if state_only:
+            values = tape.state.iloc[sample]
+            pc, n = rank(values, window, minimum)
+        if pc is None:
+            continue
+        tail = False
+        if not state_only and study["unit"] not in {"Pattern", "Direction", "Count"}:
+            continuous[sid] = values
+            tail = pc <= 2 or pc >= 98
+            if tail:
+                extremes.append(sid)
+        # A cross fires on this completed bar only. Rank the associated study,
+        # not a sparse 0/1 series for which all rare flags would score alike.
+        events = []
+        for key, flags in tape.flags.items():
+            if flags.iat[-1]:
+                hits = int((flags.iloc[sample[-window-1:-1]] & values.iloc[-window-1:-1].notna()).sum())
+                if hits / n <= .02:
+                    events.append((hits, _event_label(study["flags"][key])))
+        if events or tail:
+            hits, event = min(events) if events else (None, None)
+            item = scored(values, sid, event, hits, state_only)
+            if item and item["signal"]:
+                candidates.append(item)
+    if not candidates:
+        return None
+    families = len({STUDIES[sid]["family"] for sid in extremes})
+    if len(extremes) >= 3 and families >= 2:
+        breadth = _breadth(continuous, window, minimum)
+        leader = max((r for r in candidates if r["x"]["study"] in extremes), key=lambda r: r["score"])
+        item = scored(breadth, leader["x"]["study"])
+        if item and item["signal"] in {"EXTREME HIGH", "SURGE"}:
+            item["signal"] = "CONFLUENCE"
+            item["x"]["lead_pctl"] = leader["pctl"]
+            candidates.append(item)
+    best = max(candidates, key=lambda row: (row["score"], row["signal"] == "CONFLUENCE"))
+    best["x"].update(tails=len(extremes), families=families, eligible=len(continuous))
+    best["label"], best["reason"] = _explain(best)
+    return best
+
+
+def audit(doc, source):
+    """No tapes, OHLC, unknown strings or mixed releases in the optional file."""
+    intraday = source.get("frame") == "H4"
+    keys = "as_of built_at count rows" + ("" if intraday else " build_id")
+    fields(doc, keys, keys.split(), ("rows",))
+    stamp = source["generated_utc" if intraday else "snapshot_utc"]
+    require(doc["built_at"] == stamp and doc["as_of"] == stamp[:10] and
+            doc.get("build_id") == source.get("build_id"), "Wrong study edition")
+    assets = source["assets"] if intraday else {m["id"]: m for m in source["assets"]}
+    rows = bounded_list(doc["rows"], 10)
+    require(len(rows) == len({r["id"] for r in rows}) == min(10, doc["count"])
+            and doc["count"] <= len(assets), "Wrong shortlist count")
+    for row in rows:
+        keys = "tab id label signal score pctl z chg_1w_sd chg_1m_sd obs_date age stale reason link x"
+        fields(row, keys, keys.split(), ("x",))
+        asset, extra = row["id"], row["x"]
+        require(asset in assets and asset not in PEGGED and row["tab"] == "technicals"
+                and row["link"] == "?view=technicals", "Invalid Technicals link")
+        keys = "instrument study frame n z_plain magnitude significance rarity depth tails families eligible event hits state_only"
+        if row["signal"] == "CONFLUENCE":
+            keys += " lead_pctl"
+        keys += " stale_after bar_end_utc" if intraday else " stale_after"
+        fields(extra, keys, keys.split())
+        tf, meta = extra["frame"], assets[asset]
+        require(extra["instrument"] == ALIASES.get(asset, asset) and extra["study"] in STUDIES
+                and tf in (("H4",) if intraday else ("D", "W")), "Unknown study")
+        if intraday:
+            require(extra["bar_end_utc"] == meta["last_bar_end_utc"] and
+                    pd.Timestamp(extra["bar_end_utc"]) <= pd.Timestamp(stamp), "Wrong intraday clock")
+            obs = extra["bar_end_utc"][:10]
+            expires = _h4_expiry(asset, pd.Timestamp(extra["bar_end_utc"]), meta)
+            require(extra["stale_after"] == expires.isoformat(), "Wrong next grid")
+            stale = not meta["current"] or pd.Timestamp(stamp) >= expires
+        else:
+            require(pd.Timestamp(extra["stale_after"]) > pd.Timestamp(stamp), "Invalid cutoff")
+            obs = meta["weeklySession" if tf == "W" else "daily"]
+            stale = meta["weeklyStatus" if tf == "W" else "status"] != "fresh" or bool(meta["sessions_behind"])
+        require(row["obs_date"] == obs <= doc["as_of"] and 0 <= row["score"] <= 100
+                and 0 <= row["pctl"] <= 100 and row["stale"] is stale and type(extra["state_only"]) is bool
+                and type(row["age"]) is int and row["age"] >= 0
+                and all(row[k] is None or numeric(row[k]) for k in ("z", "chg_1w_sd", "chg_1m_sd")),
+                "Invalid study statistics")
+        require(all(v is None or numeric(v) for k, v in extra.items()
+                    if k not in {"instrument", "frame", "study", "event", "stale_after", "bar_end_utc", "state_only"}),
+                "Unexpected public statistic")
+        flags = STUDIES[extra["study"]]["flags"]
+        require(extra["event"] in {None, *map(_event_label, flags.values())}
+                and row["signal"] in {"NEW", "RARE EVENT", "EXTREME LOW", "EXTREME HIGH", "CONFLUENCE"}
+                and (row["label"], row["reason"]) == _explain(row), "Unexpected public text")
+
+
+class Scanner:
+    """A partial optional scan must never withhold the regular publication."""
+    def __init__(self):
+        self.rows = []
+        self.failed = False
+
+    def observe(self, *args):
+        if self.failed:
+            return
+        try:
+            self.rows.append(scan(*args))
+        except Exception as exc:
+            self.failed = True
+            print("::warning::Technicals attention skipped", type(exc).__name__)
+
+    def publish(self, public, source):
+        if self.failed:
+            return
+        try:
+            stamp = source.get("generated_utc") or source["snapshot_utc"]
+            doc = report(self.rows, stamp[:10], built_at=stamp)
+            if "build_id" in source:
+                doc["build_id"] = source["build_id"]
+                for item in doc["rows"]:
+                    item["x"]["stale_after"] = _expiry(item["id"], item["x"]["frame"], stamp)
+            audit(doc, source)
+            write_report(public / "attention.json", doc)
+        except Exception as exc:
+            print("::warning::Technicals attention skipped", type(exc).__name__)

@@ -13,7 +13,7 @@ from pathlib import Path
 
 from scripts.trendlabels.ta_metrics import extension, rank
 from . import indicators
-from .indicator_publish import confluence, pack_cell
+from .indicator_publish import attention_scanner, confluence, pack_cell
 from .publish import encoded, load_frames
 
 
@@ -57,7 +57,7 @@ def band_order(frame, reading):
     return exact.fillna(z * z.abs()).where(reading.notna())
 
 
-def study_comparison(frame, tf, card=None):
+def study_comparison(frame, tf, card=None, *, keep=None):
     """Rebuild the closing cell and require parity before reporting a comparison."""
     if frame is None or frame.empty:
         return None
@@ -78,6 +78,8 @@ def study_comparison(frame, tf, card=None):
             if key == "bollinger":
                 values = band_order(frame, values)
             ranks[key] = rank(values, window, minimum)
+    if keep is not None:
+        keep.update(tapes)
     votes = confluence(cells, tf)
     net = votes["net"] if votes["available"] else None
     if net is not None and net != _votes(tapes, 0):
@@ -92,7 +94,7 @@ def study_comparison(frame, tf, card=None):
                 ranks=ranks, extension20=rank(extension(frame), window, minimum))
 
 
-def build(root, public):
+def build(root, public, *, scanner=None):
     index = json.loads((public / "indicators.json").read_text())
     with (root / "coverage.csv").open() as f:
         manifest = {row["asset"]: row for row in csv.DictReader(f)}
@@ -113,7 +115,10 @@ def build(root, public):
                 row[tf] = dict(net=votes["net"] if votes["available"] else None, change_1=None,
                                change_5=None, new=[], ranks={}, extension20=(None, 0))
             else:
-                row[tf] = study_comparison(frames[tf], tf, card["rows"])
+                keep = {} if scanner else None
+                row[tf] = study_comparison(frames[tf], tf, card["rows"], keep=keep)
+                if keep:
+                    scanner.observe(meta, tf, frames[tf], keep, index["snapshot_utc"])
             item = row[tf]
             if item is not None:
                 if not set(item["new"]) <= set(card["rows"]):
@@ -131,8 +136,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--public", type=Path, required=True)
+    parser.add_argument("--attention", action="store_true")
     args = parser.parse_args()
-    payload = build(args.root, args.public)
+    tracker = attention_scanner() if args.attention else None
+    payload = build(args.root, args.public, scanner=tracker)
     (args.public / "ta_comparisons.json").write_bytes(encoded(payload))
     from .audit import audit_output
     audit_output(args.public)
+    if tracker:
+        tracker.publish(args.public, json.loads((args.public / "indicators.json").read_bytes()))

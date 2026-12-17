@@ -1,0 +1,309 @@
+// npm ci --prefix tests && node --test tests/c11_attention.test.cjs
+'use strict';
+const {test} = require('node:test');
+const assert = require('node:assert/strict');
+const {readFileSync} = require('node:fs');
+const {createHash, webcrypto} = require('node:crypto');
+const path = require('node:path');
+const {JSDOM} = require('jsdom');
+
+const seed = String(20261217);
+const zero = Date.UTC(+seed.slice(0,4),+seed.slice(4,6)-1,+seed.slice(6),8);
+const hour = 3600000;
+const stamp = (ms=0) => new Date(zero+ms).toISOString();
+const date = (days=0) => stamp(days*24*hour).slice(0,10);
+const row = (tab,id='TEST',x={},fields={}) => ({
+  tab,id,x,label:id,obs_date:date(-1),age:0,signal:'FLIP',score:73.4,pctl:1.2,
+  stale:false,reason:'Changed sign vs the prior session',...fields,
+});
+const report = (rows,extra={}) => ({built_at:stamp(),as_of:date(),count:rows.length,rows,...extra});
+const source = (rows,extra={}) => ({built:stamp(),read:()=>report(rows),lag:()=>0,match:()=>true,...extra});
+const settle = () => new Promise(resolve=>setImmediate(resolve));
+
+function setup(t,files={}) {
+  const dom = new JSDOM('<main></main>',{
+    url:'https://desk.test/',runScripts:'outside-only',pretendToBeVisual:true,
+  });
+  const w = dom.window, el = w.document.querySelector('main');
+  const hits = [], errors = [], store = new Map();
+  let now = zero, active = true;
+  Object.defineProperties(w,{innerWidth:{value:390},crypto:{value:webcrypto}});
+  w.TextDecoder = TextDecoder;
+  w.Date.now = ()=>now;
+  w.scrollBy = w.scrollTo = ()=>{};
+  w.addEventListener('error',e=>errors.push(e.message));
+  w.fetch = async (url, options) => {
+    const u = new URL(url);
+    const file = u.pathname.split('-data/').pop();
+    const key = (u.pathname.includes('technicals-h4-data')?'h4/':'')+file;
+    hits.push(key);
+    if (file==='attention.json') {
+      if (u.origin!=='https://raw.githubusercontent.com' || u.searchParams.has('k') ||
+          options.credentials!=='omit' || options.referrerPolicy!=='no-referrer' ||
+          options.redirect!=='error' || options.headers) errors.push('unsafe request');
+    }
+    return {ok:key in files,json:()=>files[key],arrayBuffer:()=>new TextEncoder().encode(JSON.stringify(files[key]))};
+  };
+  const script = id=>w.eval(readFileSync(path.join(__dirname,'../site/'+id+'.js'),'utf8'));
+  for (const id of ['lag','attention-strip']) script(id);
+  const render = async id=>{
+    script(id);
+    await w['MacroDesk'+id[0].toUpperCase()+id.slice(1)].render(el,{
+      active:()=>active, esc:x=>String(x??'').replace(/[&<>"]/g,''),
+      rpc:async()=>({}), store:(k,v)=>v===undefined ? store.get(k) : store.set(k,v),
+    });
+    await settle();
+  };
+  const advance = ms => {
+    now += ms;
+    w.document.dispatchEvent(new w.Event('visibilitychange'));
+  };
+  const create = tab=>w.MacroDeskAttention.create(tab,()=>active);
+  const query = s=>el.querySelector(s), all = s=>[...el.querySelectorAll(s)];
+  t.after(()=>{w.close(); assert.deepEqual(errors,[]);});
+  return {w,el,hits,store,render,advance,create,query,all,leave:()=>{active=false;}};
+}
+
+test('phone starts at five, all values are text, stale rows follow current and expand survives filtering',async t=>{
+  const {el,create,query,all,advance} = setup(t);
+  const rows = Array.from({length:10},(_,i)=>row('trend','A'+i,{},{
+    score:i===0?100:99-i,stale:i===0,age:i===0?1:0,
+  }));
+  rows[1].label = '<img onerror="failure">';
+  rows[1].link = 'javascript:failure()';
+  rows[1].reason = '<a href="//example.invalid">Compared</a>';
+  rows[2].x.stale_after = stamp(hour);
+  let jumped;
+  const mount = create('trend'), show=()=>mount(el,[source(rows)],r=>{jumped=r.id;});
+  show();
+  await settle();
+  assert.equal(all('.at-row:not([hidden])').length,5);
+  assert.equal(query('.at-more').getAttribute('aria-expanded'),'false');
+  assert.equal(query('.at-row .at-label').textContent,rows[1].label);
+  assert.equal(query('img,a'),null);
+  assert.equal(query('.at-row').type,'button');
+  assert.match(query('.at-row').getAttribute('aria-label'),/Score 98.0 of 100/);
+  query('.at-row').click();
+  assert.equal(jumped,'A1');
+  query('.at-more').click();
+  assert.equal(all('.at-row:not([hidden])').length,10);
+  assert.equal(query('.at-more').getAttribute('aria-expanded'),'true');
+  assert.match(query('.at-stale').textContent,/A0.*stale.*1 session old/);
+  show();
+  advance(hour);
+  assert.equal(all('.at-row:not([hidden])').length,10);
+  assert.equal(all('.at-stale').length,2);
+  query('.at-more').click();
+  assert.equal(all('.at-row:not([hidden])').length,5);
+});
+
+test('no reads before activation, late requests cannot paint another edition or run a jump',async t=>{
+  const {el,create,query,hits,leave,w} = setup(t);
+  assert.deepEqual(hits,[]);
+  const mount = create('trend');
+  const good = source([row('trend')]);
+  let resolve;
+  const deferred = new Promise(ok=>{resolve=ok;});
+  const older = source([],{built:stamp(-hour),read:()=>deferred});
+  mount(el,[older],assert.fail);
+  let jumps = 0;
+  mount(el,[good],()=>jumps++);
+  await settle();
+  resolve(report([row('trend','OLD')],{built_at:older.built}));
+  await settle();
+  assert.equal(query('.at-row .at-label').textContent,'TEST');
+  leave();
+  query('.at-row').click();
+  assert.equal(jumps,0);
+  create('cftc')(el,[{built:stamp()}],assert.fail);
+  w.MacroDeskAttention.create('cftc',()=>true)(w.document.createElement('div'),[{built:stamp()}],assert.fail);
+  assert.deepEqual(hits,[]);
+});
+
+test('empty, malformed, mismatched and future publications are optional',async t=>{
+  const {el,create,query} = setup(t), valid=row('trend');
+  const render = async doc=>{
+    create('trend')(el,[source([],{build:'release',read:()=>doc})],assert.fail);
+    await settle();
+  };
+  const good = report([valid],{build_id:'release'});
+  for (const broken of [null,{}, {...good,built_at:stamp(-1)}, {...good,build_id:'old'},
+      {...good,as_of:date(1)}, {...good,count:0}, {...good,rows:'wrong'},new Error('failed')]) {
+    await render(broken);
+    assert.equal(query('.at-strip').hidden,true);
+  }
+  for (const error of [{score:NaN},{score:101},{pctl:-1},{tab:'analogs'},{x:null},{obs_date:date(1)},
+    {obs_date:date().slice(0,8)+'32'},{stale:null},{age:-1},{signal:''}]) {
+    await render({...good,rows:[{...valid,...error}]});
+    assert.equal(query('.at-strip').hidden,true);
+  }
+  await render({...good,rows:[],count:0});
+  assert.match(query('.at-info').textContent,/0 flagged/);
+  assert.equal(query('.at-row'),null);
+});
+
+test('CFTC matches the release, reveals the correct group and ages at the next report',async t=>{
+  const d = date(-3), market={key:'TEST',d,report:'tff',asset:'FX',g:{am:{net:1}},spark:[]};
+  const files = {
+    'cftc.json':{meta:{report_date:d,generated:stamp(),expected_report:d},rows:[market]},
+    'attention.json':report([row('cftc',market.key,{group:'am'},{obs_date:d,age:3})],{report_date:d}),
+  };
+  const {render,query,store,advance,hits} = setup(t,files);
+  store.set('cftcAsset','Rates');
+  await render('cftc');
+  assert.equal(query('.at-stale'),null);
+  query('.at-row').click();
+  await settle();
+  assert.equal(store.get('cftcSlot'),'inst');
+  assert.equal(store.get('cftcAsset'),'FX');
+  assert.equal(query('tr.at-target').dataset.id,market.key);
+  assert.ok(query('tr.detail'));
+  assert.equal(hits.filter(x=>x==='attention.json').length,1);
+  advance(2*24*hour);
+  await settle();
+  assert.match(query('.at-stale').textContent,/5d old/);
+});
+
+test('CFTC jump changes both filters even when the browser ignores writes',async t=>{
+  const d = date(-3), market={key:'TEST',d,report:'tff',asset:'FX',g:{am:{net:1}},spark:[]};
+  const {render,query,store} = setup(t,{
+    'cftc.json':{meta:{report_date:d,generated:stamp(),expected_report:d},rows:[market]},
+    'attention.json':report([row('cftc',market.key,{group:'am'},{obs_date:d,age:3})],{report_date:d}),
+  });
+  store.set('cftcAsset','Rates');
+  store.set=()=>null; // app.js catches failed localStorage writes
+  await render('cftc');
+  query('.at-row').click();
+  await settle();
+  assert.equal(query('#cfA button.active').dataset.v,'FX');
+  assert.equal(query('#cfS button.active').dataset.v,'inst');
+  assert.equal(query('tr.at-target').dataset.id,market.key);
+});
+
+test('Trend clears filters that hide the matched label and keeps live data off archived TM1 runs',async t=>{
+  const asset='EURUSD', labels={generated_utc:stamp(),run_date:date(),rows:[{
+    asset,cls:'fx',primary:'Up',short:'Trend up',momentum:'Momentum up',read:'Trend intact',
+    last_date:date(-1),short_days:2,history:[],stale:false,sessions_behind:0,
+  }]};
+  const files = {'labels.json':labels,'attention.json':report([row('trend',asset)],{class_counts:{fx:1}})};
+  const {render,query,store,hits,advance} = setup(t,files);
+  await render('trend');
+  assert.match(query('.at-info').textContent,/FX 1/);
+  query('#tlBox [data-c=rates]').click();
+  assert.equal(query('.tl-name'),null);
+  query('.at-row').click();
+  assert.equal(query('.at-target .tl-name').dataset.full,asset);
+  advance(24*hour);
+  await settle();
+  assert.match(query('.at-stale').textContent,/1 trading day/);
+  store.set('trenddate',date(-1));
+  hits.length=0;
+  await render('trend');
+  assert.deepEqual(hits,[]);
+  assert.equal(query('.at-strip'),null);
+});
+
+test('Countries matches print date, opens collapsed blocks and uses the published comparison window',async t=>{
+  const d = date(-30), id='Japan|unemployment';
+  const files = {
+    'countries.json':{as_of:date(),fetch_utc:stamp(),ok:1,total:1,rows:[{
+      c:'Japan',i:'unemployment',b:'labour',st:'ok',d,f:'monthly',u:'%',v:1,pcts:{5:1},
+    }]},
+    'attention.json':report([row('countries',id,{years:5},{obs_date:d,age:22})]),
+  };
+  const {render,query,advance} = setup(t,files);
+  await render('countries');
+  assert.equal(query('.at-stale'),null);
+  query('.at-row').click();
+  assert.equal(query('details[open] .at-target').dataset.k,id);
+  assert.equal(query('#ctyWin .active').dataset.w,'5');
+  advance(31*hour);
+  assert.match(query('.at-stale').textContent,/31d old/);
+});
+
+test('an unavailable Countries sidecar leaves the original table usable',async t=>{
+  const {render,query,hits} = setup(t,{'countries.json':{as_of:date(),fetch_utc:stamp(),rows:[
+    {c:'United States',i:'cpi_yoy',b:'inflation',d:date(-20),st:'ok',f:'monthly',chg:1},
+  ]}});
+  await render('countries');
+  assert.ok(hits.includes('attention.json'));
+  assert.ok(query('.cty-row'));
+  assert.ok(query('.at-strip').hidden);
+});
+
+for (const valid of [true,false]) test('Analogs validates its optional digest and preserves the chart · '+(valid?'matched':'mixed'),async t=>{
+  const summary={n:0,sessions:0,cases:[],tells:[],as_of:date()};
+  const market={group:'Equities',clock:'ny',expected:date(-1),last:date(-1)};
+  const target={...market,symbol:'NDX',name:'Example',rev:'b'.repeat(64)};
+  const doc=report([row('analogs',target.symbol,{win:'120',method:'vol',forward:'60'})]);
+  const digest=createHash('sha256').update(JSON.stringify(doc)).digest('hex');
+  const index={schema:1,build_id:'synthetic',cutoff:stamp(),as_of:date(),attention:valid?digest:'c'.repeat(64),
+    summary:{...summary,archive:{...summary,as_of:date(-7)}},sections:{},
+    clocks:{ny:[[(zero+hour)/1000,date()]]},universe:[{...market,symbol:'SPX',name:'Main'},target]};
+  const {render,query,hits,advance} = setup(t,{'index.json':index,'attention.json':doc});
+  await render('analogs');
+  for (let i=0; i<20 && query('.at-strip')?.hidden; i++) await new Promise(resolve=>setTimeout(resolve,5));
+  assert.ok(query('.ag-stage'));
+  assert.deepEqual(hits,['index.json','attention.json']);
+  assert.equal(query('.at-strip').hidden,!valid);
+  if (!valid) return;
+  assert.equal(query('.at-stale'),null);
+  advance(hour);
+  assert.match(query('.at-stale').textContent,/stale by 1 day/);
+  query('[data-set=edition][data-value=archive]').click();
+  assert.equal(query('[data-attention]').hidden,true);
+  query('[data-set=edition][data-value=weekly]').click();
+  assert.equal(query('[data-attention]').hidden,false);
+  query('.at-row').click();
+  assert.equal(query('.ag-picker > select').value,target.symbol);
+});
+
+test('Technicals combines two independently stamped feeds and jumps to the right frame and study',async t=>{
+  const ids=['SPX','NDX','RTY'];
+  const assets=ids.map(id=>({id,name:'Test '+id,group:'Indices',status:'fresh',weeklyStatus:'fresh',
+    daily:date(-1),weekly:date(-6),weeklySession:date(-6)}));
+  const study={id:'rsi',name:'RSI (14)',unit:'Test',help:'Test',family:'rsi',flags:{}};
+  const confluence={bull_studies:[],bear_studies:[],fresh_studies:[],bull:0,bear:0,fresh:0,net:0,available:1,
+    bull_raw:0,bear_raw:0,fresh_s1:0,fresh_s2:0,fresh_s3:0,fresh_s5:0,strength:0};
+  const votes=Object.fromEntries(ids.map(id=>[id,confluence]));
+  const idx={schema:1,build_id:'daily',as_of:date(),snapshot_utc:stamp(-hour),studies:[study],assets,
+    confluence:{D:votes,W:votes}};
+  const cell=[42,'neutral',[],[],'Test reading',1];
+  const file={schema:1,build_id:idx.build_id,asset:'SPX',rows:{rsi:{D:cell,W:cell}}};
+  const daily=id=>row('technicals',id,{frame:'D',study:'rsi'},{label:id+' daily',score:80});
+  const h4=id=>row('technicals',id,{frame:'H4',bar_end_utc:stamp(),study:'rsi'},{
+    label:id+' 4H',obs_date:date(),score:80,reason:'08:00 UTC · Momentum changed sign',
+  });
+  const four={generated_utc:stamp(),assets:Object.fromEntries(ids.map(id=>[id,{
+    id,confluence,current:true,last_bar_end_utc:stamp(),
+  }]))};
+  const files={
+    'indicators.json':idx,'indicator-assets/SPX.json':file,'h4/h4.json':four,
+    'indicator-assets/NDX.json':{...file,asset:'NDX'},
+    'attention.json':report([daily('SPX'),daily('RTY')],{built_at:idx.snapshot_utc,build_id:idx.build_id}),
+    'h4/attention.json':report([h4('NDX'),h4('RTY')]),
+  };
+  const {render,query,all,hits,advance} = setup(t,files);
+  await render('technicals');
+  const labels=()=>all('.at-row .at-label').map(b=>b.textContent);
+  assert.deepEqual(labels(),['NDX 4H','RTY 4H','SPX daily']);
+  assert.match(query('.at-row .at-date').textContent,/08:00 UTC/);
+  assert.doesNotMatch(query('.at-row .at-why').textContent,/UTC/);
+  assert.match(query('.at-info').textContent,/D\/W 2 · 4H 2/);
+  all('.at-row')[2].click();
+  await settle();
+  assert.equal(query('[data-picker]').value,'SPX');
+  assert.equal(query('.at-target').dataset.cardStudy,'rsi');
+  query('.at-row').click();
+  await settle();
+  assert.equal(query('[data-ovtf=H4]').getAttribute('aria-pressed'),'true');
+  assert.equal(query('.at-target').dataset.row,'NDX');
+  advance(4*hour);
+  assert.deepEqual(labels(),['RTY daily','SPX daily','NDX 4H']);
+  assert.match(query('.at-stale').textContent,/stale · 4h old/);
+  query('.at-stale').click();
+  await settle();
+  assert.equal(query('[data-picker]').value,'NDX');
+  assert.match(query('.ti-warning').textContent,/4-hour overview unavailable/);
+  assert.equal(hits.filter(x=>x.endsWith('attention.json')).length,2);
+});

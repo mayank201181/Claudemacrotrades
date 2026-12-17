@@ -16,6 +16,7 @@ const key=randomUUID();
 const app='https://desk.test/?view=analogs';
 const branch='/mayank201181/Claudemacrotrades/analogs-data/';
 const file=name=>JSON.parse(readFileSync(path.join(dir,name)));
+const initial=()=>file('index.json').attention ? ['index.json','attention.json'] : ['index.json'];
 let browser;
 async function open(url, {gate='approved', signed=false, deny=false, mixed=false, width=390}={}) {
   const p=await browser.newPage({viewport:{width,height:850},hasTouch:width<600,isMobile:width<600});
@@ -93,7 +94,7 @@ async function gateChecks(){
     assert.equal(await p.locator('.ag-svg').isVisible(),true);
     await p.reload();
     assert.equal(await p.locator('#login').isVisible(),true);
-    assert.deepEqual(downloads,['index.json','assets/SPX.json']);
+    assert.deepEqual(downloads,[...initial(),'assets/SPX.json']);
     await close();
   }
   {
@@ -316,7 +317,7 @@ async function multiCharts() {
   {
     const {p,downloads,close}=await open(app+'&legs=SPX:L,SPX:S',{signed:true});
     await p.waitForSelector('.ag-stage [role=alert]');
-    assert.deepEqual(downloads,['index.json']);
+    assert.deepEqual(downloads,initial());
     assert.equal(await p.locator('[data-ma=copy]').isDisabled(),true);
     await close();
   }
@@ -343,7 +344,7 @@ async function multiCharts() {
       return stamps;
     };
     const original=await ready();
-    assert.deepEqual([...downloads].sort(),['assets/DXY.json','assets/SPX.json','assets/US10Y.json','index.json']);
+    assert.deepEqual([...downloads].sort(),[...initial(),'assets/DXY.json','assets/SPX.json','assets/US10Y.json'].sort());
     assert.equal(await p.locator('[data-table=pairs] tr:first-child td').count(),3);
     const marketRho=await p.locator('[data-table=pairs] tbody').innerText();
     await cmd('leg',1);
@@ -391,7 +392,7 @@ async function multiCharts() {
       if (cells.includes('—')) assert.ok(cells.every(v=>v==='—'));
       else assert.ok(Math.abs(cells.slice(0,-1).reduce((a,v)=>a+Number(v),0)-Number(cells.at(-1)))<.021);
     }
-    assert.equal(downloads.length,4);
+    assert.equal(downloads.length,initial().length+3);
     await p.context().grantPermissions(['clipboard-write','clipboard-read']);
     await cmd('copy');
     const shared=await p.evaluate(()=>navigator.clipboard.readText());
