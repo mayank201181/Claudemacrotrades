@@ -30,3 +30,17 @@ The independent rankings were sealed on 17 December 2026 at 08:21:03 UTC before 
 python research/c09/replay_selection.py --work "$C09_WORK" --private "$PRIVATE_AUDIT"
 python research/c09/replay_selection_compare.py --private "$PRIVATE_AUDIT"
 ~~~
+
+## Every shifted comparison
+
+The public [pairwise check](audit_rotations.py) compares both programs even when a result cannot enter the ranking. It uses the exact calendar masks verified in the earlier source reconstruction, so it needs only this draft and the pinned C08 directory. It reads integer arrays at function return, leaving the frozen programs unchanged.
+
+* **14,840,000 shifted period rows** and 14,840 identity rows agreed on the eligible opportunities, cases, complete alarm windows and direction. For every roll, we compared the actual and total matched hit counts, alarm and miss counts, total matched misses and false-alarm decision. The matching calendar does not depend on the roll. All 69,920,000 individual dates across the 1,000 matched sets agreed, including their order within a set.
+* The [period table](rotation_check.csv) counts shifted rows only in the five fields from draws_with_events onward. A row with positive lift can fail other filters. A false-filter pass requires an alarm and a false-alarm rate no higher than the matched mean within tolerance. The screen applies this restriction to the full-period row. The sets reuse dates across phases and questions.
+* The [receipt](rotation_check.json) matches both original independent digests for the hit shares, matched means and false-alarm decisions, and for the ordered leaders. Its additional integer digest processes each key and period in the same order. It covers matched dates as unsigned little-endian 16-bit days since 1900-01-01, then the five count vectors listed above, each including the identity first, as unsigned little-endian 32-bit integers.
+
+With the full C08 archive extracted as in the [test instructions](README.md#test-suite), use a new output directory. A short check can append `--sample`.
+
+~~~sh
+python research/c09/audit_rotations.py --private "$C09_WORK/rotation-check"
+~~~

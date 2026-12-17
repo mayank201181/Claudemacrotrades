@@ -4,7 +4,7 @@
 
 ## Repeating the original search
 
-The [A1 replication](replay_selection.md) matched all 14,840 rows on 25 fields, the 15 original selections in order and all 3,000 shifted leaders. The sum of the top three reached the observed sum on 871 draws. The [sealed record](replay_selection_seal.json) precedes the replicator's comparison with the production null. Two runs yielded identical files.
+The [A1 replication](replay_selection.md) matched all 14,840 rows on 25 fields, the 15 original selections in order and all 3,000 shifted leaders. The sum of the top three reached the observed sum on 871 draws. The [sealed record](replay_selection_seal.json) precedes the replicator's comparison with the production null. The [portable replay](replay_selection.md#every-shifted-comparison) also matched all 14,840,000 displaced rows and 69,920,000 individual control dates, including the false-alarm decisions below the ranking cut.
 
 ## Three original US comparisons
 

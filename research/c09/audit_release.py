@@ -166,6 +166,25 @@ def original_three():
     assert [int(r["draw"]) for r in shifted] == list(range(1, 1001))
     selected = read("selection")
     equal(plus_one([r["sum3"] for r in shifted], selected["sum3"]), selected["joint_p"])
+    proof, check = read("replay_selection_seal"), read("rotation_check")
+    assert not check["pilot"] and check["differences"] == 0
+    assert check["audit_sha256"] == sha(ROOT/"audit_rotations.py")
+    assert check["selected_rows_sha256"] == proof["private_sha256"]["top.csv"]
+    assert check["shifted_inputs_sha256"] == proof["shifted_inputs_sha256"]
+    assert check["displacement_count"] == proof["draws"] == len(shifted)
+    checks = keyed("rotation_check", "period")
+    assert set(checks) == set(proof["matched_events_by_period"])
+    for period, r in checks.items():
+        assert int(r["period_rows"]) == selected["candidates"]
+        assert int(r["cases"]) == proof["matched_events_by_period"][period]
+        assert int(r["assignments"]) == len(shifted)*int(r["cases"])
+        assert int(r["shifts"]) == len(shifted)*int(r["period_rows"])
+        assert 0 <= int(r["positive_lifts"]) <= int(r["draws_with_events"]) <= int(r["shifts"])
+        assert 0 <= int(r["false_filter_passes"]) <= int(r["draws_with_alarms"]) <= int(r["shifts"])
+    assert sum(int(r["assignments"]) for r in checks.values()) == check["dated_assignments"] == 69_920_000
+    assert sum(int(r["shifts"]) for r in checks.values()) == check["shifts"] == 14_840_000
+    assert check["all_rows_with_identity"] == check["shifts"]+proof["period_rows"]
+    print("Full C08 shift and assignment counts reconcile to the sealed replay digests.")
     assigned = [r for t in ("untouched", "crosscountry") for r in rows(t) if r["label_test"] == "True"]
     assert sorted(r["lead"] for r in assigned) == sorted(results)
     for k, r in results.items():

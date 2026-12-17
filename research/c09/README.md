@@ -9,6 +9,7 @@
 | [results.csv](results.csv) | One of three retrospective event questions with the assigned separate sample, original label and retrospective grade |
 | [primary.csv](primary.csv), [episodes.csv](episodes.csv) | Full C08 US event test and the representative dates with their assigned publications |
 | [null_top3.csv](null_top3.csv), [selection.json](selection.json) | C08 screen on each of 1,000 rotations and the observed ranking probabilities |
+| [rotation_check.csv](rotation_check.csv), [digests](rotation_check.json) | [Independent comparison](replay_selection.md#every-shifted-comparison) of all C08 shifted period rows and assigned dates, including questions outside the ranking |
 | [untouched.csv](untouched.csv), [crosscountry.csv](crosscountry.csv) | Each separate US measurement, national result and fixed pool. The label_test flag binds the assigned comparison |
 | [forward.csv](forward.csv) | One market and horizon after a fresh US publication. The matched columns describe cases, control columns describe weighted comparison dates |
 | [sweep_log.csv](sweep_log.csv), [distributions.csv](distributions.csv) | Discovery batch and mode, including nonestimable variants. Batch zero is the overall distribution |
