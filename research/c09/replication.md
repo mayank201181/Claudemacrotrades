@@ -235,3 +235,25 @@ python research/c09/replay_releases.py --work "$C09_WORK" --inputs "$RAW" --priv
 ```
 
 The function reads source files and publication dates only. Agreement with an assumed clock cannot establish a release timestamp. The audit does not turn revised histories into first prints.
+
+### When the US monthly spreads were available
+
+**All 16 L2 first alarms from December 1996 on could have been identified by day seven from the archived monthly components.** Ten of the 16 retrospective L2 assignments fall in that period and all ten agree too. Thirteen earlier first alarms and six earlier assignments predate the verification. Nine first alarms fall on weekends. The day-seven date is a convention and the market-change calculation starts at the next available close.
+
+The [date audit](curve_vintages.csv) follows the original 600 US 2s10s assessments, 533 US 3m10y assessments and 605 Baa assessments. The three inputs also supplied 25, 28 and 30 US onsets in Q06, Q18 and Q04. Of those, 14, 17 and 23 were inside the common archive and all were supported. The remaining 29 uses predate it. The Baa direction in the file is reversed to match the C08 economic orientation.
+
+| Spread | Scheduled dates from Dec 1996 | ALFRED component pairs complete | Also using dated H.15 | Supported nonzero turns / turns | Direct spread complete from June 2014 |
+|---|---:|---:|---:|---:|---:|
+| 2s10s | 361 | 343 | 358 | 47/47 | 150/151 |
+| 3m10y | 361 | 343 | 358 | 55/55 | 150/151 |
+| Baa less 10y | 361 | 334 | 349 | 60/61 | 141/151 |
+
+* Query ALFRED **as of the seventh** for the seven reference months behind each turn. [1,897 as-of captures](curve_inputs.csv.gz) cover the components from December 1996 and published spreads from June 2014. Another 252 captures trace the first complete table on days eight through fourteen for late records. A blank ready date means outside the archive or still incomplete at the end of that check. These later values never fill a scheduled assessment.
+* Read the prior-month column of [238 weekly Federal Reserve releases](h15_issues.csv) from December 1996 through September 2016. Use only issues dated by day seven and only to fill a missing component. Where both archives showed the latest month by that day, every value agreed. The release filed under 7 March 2005 is dated the eighth on its web page. For 7 August 2013 the ALFRED pair was complete on the twelfth, while the [5 August Board edition](https://www.federalreserve.gov/releases/h15/20130805/) already printed the July values. This verifies the L2 alarm and Q06 input without relying on a later snapshot.
+* The combined evidence restores 45 seven-month windows. Of 1,065 complete component windows, 997 reproduced all seven published spreads exactly. Subtracting separately rounded yields can change the last digit. **All 1,065 signs including zeros agreed**, as did all seven values of every one of the 441 directly archived complete windows. These checks overlap. The remaining three Treasury gaps are 7 September in 1998, 2009 and 2015. All have neutral signs in the frozen ledger. The unverified Baa turn on 7 June 2017 was in the opposite direction to Q04. Neutral assessments still matter for report coverage. No clock, score or grade was changed.
+
+The [as-of replay](curve_vintages.py) takes the three normalized original monthly spread files in `$RAW/fred` from the prior check. Store each listed ALFRED CSV as a JSON mapping from URL to CSV text, using LF throughout. Group URLs into files under `$ARCHIVE/issue/` for the seventh and `$ARCHIVE/late/` for later checks. Save each Board response by its listed filename under `$ARCHIVE/raw/`. The [table reader](h15_issues.py) hashes the whole response and the printed preformatted block or HTML statistics table separately. The latter normalizes CRLF and strips surrounding whitespace before a final LF.
+
+```sh
+python research/c09/curve_vintages.py --archive "$ARCHIVE" --fred "$RAW/fred" --check
+```

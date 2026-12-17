@@ -68,6 +68,8 @@ The first publication in a chain starts the alarm clock. Consecutive correct-sig
 
 Two of the three additional L3 targets were later peaks in an existing episode. The January 1974 peak had just five assessments in the lookback, below the seven required for the retrospective test.
 
+The [dated US yield archives](replication.md#when-the-us-monthly-spreads-were-available) confirm all 16 L2 first alarms from December 1996 onwards by the scheduled seventh day. The other 13 predate this check.
+
 Gross changes begin at the first later close. Each pair below is **case / matched control**. The direction column is the share higher for yields, slope and total return, lower for volatility and DXY. The final column gives the median move after a calendar false alarm, which can still be a favourable market move.
 
 | ID · market | Sessions | Cases | Median change | Direction | False alarms · median |

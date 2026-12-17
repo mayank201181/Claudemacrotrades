@@ -806,6 +806,47 @@ def release_replay():
     print("Original release coverage and the nine claims uses needing the C08 archive reconcile.")
 
 
+def curve_replay():
+    """Check release provenance and the dated coverage of actual US inputs."""
+    with gzip.open(ROOT/"curve_inputs.csv.gz", "rt") as f:
+        source = list(csv.DictReader(f))
+    assert len(source) == len({r["url"] for r in source}) == 1897+252
+    assert sum(r["asof"].endswith("-07") for r in source) == 1897
+    for r in source:
+        assert r["url"].startswith("https://alfred.stlouisfed.org/graph/alfredgraph.csv?id="+
+                                   r["series"]+"&vintage_date="+r["asof"]+"&cosd=")
+        assert re.fullmatch(r"[a-f0-9]{64}", r["sha256"])
+        assert 7 <= date.fromisoformat(r["asof"]).day <= 14 and 0 <= int(r["months"]) <= 7
+    board = keyed("h15_issues", "scheduled")
+    assert len(board) == 238
+    for d, r in board.items():
+        assert r["url"] == "https://www.federalreserve.gov/releases/h15/"+r["file"][4:12]+"/"
+        assert (r["by_day_7"] == "1") == (r["published"] <= d)
+        assert all(re.fullmatch(r"[a-f0-9]{64}", r[k]) for k in ("raw_sha256", "table_sha256"))
+    data = list(rows("curve_vintages"))
+    assert len(data) == len({(r["signal"], r["available"]) for r in data}) == 1738
+    for key, count, equal_count in (("spread", 441, 441), ("paired", 1020, 952), ("with_board", 1065, 997)):
+        assert sum(r[key+"_months"] == "7" for r in data) == count
+        assert sum(r[key+"_equal"] == "7" for r in data) == equal_count
+        assert all(r[key+"_sign"] == ("1" if r[key+"_months"] == "7" else "") for r in data)
+    for r in data:
+        if r["paired_months"] != r["with_board_months"]:
+            assert r["paired_months"] == "6" and r["with_board_months"] == "7"
+            assert board[r["available"]]["by_day_7"] == "1"
+        if r["onset_uses"] != "0" or r["cut_uses"] != "0":
+            assert r["with_board_months"] in ("7", "")
+    l2 = [r for r in data if r["series"] == "curve2"]
+    for key, expected, n in (
+        ("l2_assigned", {e["release"] for e in rows("episodes") if e["lead"] == "L2" and e["release"]}, 10),
+        ("l2_first", {e["first_release"] for e in rows("alarm_dates") if e["lead"] == "L2"}, 16),
+    ):
+        found = [r for r in l2 if r[key] == "1"]
+        assert {r["available"] for r in found} == expected
+        assert sum(r["with_board_sign"] == "1" for r in found) == n
+    assert all(r["direction"] == "0" for r in l2 if r["with_board_months"] == "6")
+    print("The 2,149 ALFRED captures and 238 Board issues reconcile to all three spread ledgers.")
+
+
 def archive(full):
     check = read("archive_audit")
     blocks = check["bootstrap_replay"]
@@ -874,6 +915,7 @@ def main():
     timing()
     dated_replay()
     release_replay()
+    curve_replay()
     archive(args.full)
     strict_count()
     score_range()
