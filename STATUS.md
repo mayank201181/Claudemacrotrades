@@ -2383,9 +2383,9 @@ a compliance view). Details in `docs/history.md`.
     · themes in attachment: <numbers or none>". 17 Dec re-sent in that layout as two emails in one thread (part 1 + full
     attachment, part 2), subject prefixed "Re-sent in the new layout" so Code.gs does not ingest them (the dashboard keeps
     the run's 17 Dec edition). OPEN: (a) check the Fri 18 Dec Fable and Opus editions: no pointer outside THEMES, footer
-    "themes in attachment:"; (b) on days themes move, dash-ingest gets titles + leans only, so the Themes page loses detail;
-    fix = Code.gs `bodyOf_` reads a `*_full.html` attachment for MACRO TAKEAWAYS when present (needs his Apps Script paste,
-    not done); (c) the non-theme sections alone were ~97 KB on 17 Dec, so R33 3(b)-(d) may still trim some lines.
+    "themes in attachment:"; (b) DONE 17 Dec 13:08 SGT on his card yes: Code.gs `bodyOf_` now ingests a `*_full.html` attachment when
+    present (no inline copy mailed), so the Themes page keeps full themes; edited in "Macro Desk Spec Edits" through the
+    built-in browser, read back; PR #651 (Codex clear) merged; (c) the non-theme sections alone were ~97 KB on 17 Dec, so R33 3(b)-(d) may still trim some lines.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
