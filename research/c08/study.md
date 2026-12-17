@@ -12,6 +12,8 @@
 
 ## What stands out
 
+**[Joint hit rates](#joint-hit-rate-vs-rho-where-they-disagree)** · After a large move, higher individual hit rates explain most of the three-month increase. The Fed split in AUDUSD and USDJPY depends on direction. The opening figures below retain the original screen. The [combined family](joint_screen.csv) includes the new tests.
+
 **DESCRIPTIVE · 2026-12-16 · 87,291 comparisons, 54,961 testable, 0 BH flags at 10%.** The smallest adjusted q was 0.152. US 2s10s merits a closer look. The evidence for a broad lead requirement is weak. The [research list](leads_for_pm.md) contains 15 hypotheses. None of the 67 alternative series made the list. The shortlist uses both periods and has no independent validation.
 
 - **The cleanest timing result is US 2s10s before equity recovery.** A confirmed steepening came before 30/42 (71.4%) S&P 500 stabilisations after 10% declines, against 53.1% for matched dates. The median lead was 158.5 days. It also preceded 17/23 (73.9%) after 15% declines, versus 54.7%. But 20/43 mature turns were false alarms, and 30 hits used only 22 distinct latest releases.
@@ -30,11 +32,11 @@
 
 | Comparison | Rows | Testable | Raw p < 5% | BH 10% |
 |---|---:|---:|---:|---:|
-| [Lead turns](turning_point_table.csv) | 14,840 | 8,623 | 42 | 0 |
-| [Tails and windows](tail_corr.csv) | 10,836 | 5,487 | 244 | 0 |
-| [FX regimes](fx_regime_corr.csv) | 43,684 | 30,080 | 2,653 | 0 |
-| [Desk comparisons](confirmation.csv) | 16,251 | 9,713 | 671 | 0 |
-| [After stabilisation](stabilisation.csv) | 1,680 | 1,058 | 111 | 0 |
+| [Lead turns](https://github.com/mayank201181/Claudemacrotrades/blob/7c3de0b6c46bb976bfeaf8e756c1f8fcdc164cfe/research/c08/turning_point_table.csv) | 14,840 | 8,623 | 42 | 0 |
+| [Tails and windows](https://github.com/mayank201181/Claudemacrotrades/blob/7c3de0b6c46bb976bfeaf8e756c1f8fcdc164cfe/research/c08/tail_corr.csv) | 10,836 | 5,487 | 244 | 0 |
+| [FX regimes](https://github.com/mayank201181/Claudemacrotrades/blob/7c3de0b6c46bb976bfeaf8e756c1f8fcdc164cfe/research/c08/fx_regime_corr.csv) | 43,684 | 30,080 | 2,653 | 0 |
+| [Desk comparisons](https://github.com/mayank201181/Claudemacrotrades/blob/7c3de0b6c46bb976bfeaf8e756c1f8fcdc164cfe/research/c08/confirmation.csv) | 16,251 | 9,713 | 671 | 0 |
+| [After stabilisation](https://github.com/mayank201181/Claudemacrotrades/blob/7c3de0b6c46bb976bfeaf8e756c1f8fcdc164cfe/research/c08/stabilisation.csv) | 1,680 | 1,058 | 111 | 0 |
 | **Total** | **87,291** | **54,961** | **3,721** | **0** |
 
 All five grids enter **one** Benjamini–Hochberg calculation. An unavailable p contributes one to the adjustment. The 32,330 blanks include explicit gaps and estimates with weak support. Period variants count, chart summaries and duplicate metrics do not. The tests are dependent. There was no locked period, Romano–Wolf stepdown or SPA in this scan.
@@ -64,7 +66,7 @@ The [lead ledger](lead_coverage.csv) has 154 series, comprising 67 alternative, 
 
 ## Part 1 · What turned first
 
-**DESCRIPTIVE** · [Full comparison](turning_point_table.csv) · [Published assessments](lead_calendar.csv.gz) · [Matched phase](phase_changes.csv.gz)
+**DESCRIPTIVE** · [Full comparison](https://github.com/mayank201181/Claudemacrotrades/blob/7c3de0b6c46bb976bfeaf8e756c1f8fcdc164cfe/research/c08/turning_point_table.csv) · [Published assessments](lead_calendar.csv.gz) · [Matched phase](phase_changes.csv.gz)
 
 A lead turns when its trailing three-month mean makes a strict local extreme with two months on either side. The latest input release determines when that assessment counts. The sign is oriented toward activity. For each event, look back **30–270 calendar days** for a release in the expected direction, requiring at least seven assessment dates and a known prior-day phase. The most recent qualifying turn determines the reported lead.
 
@@ -154,7 +156,7 @@ Economies are kept separate throughout. In particular, several countries' CLI co
 
 ### Tail dependence and event windows
 
-**DESCRIPTIVE** · [All coefficients, 90% intervals, likelihood fits and controls](tail_corr.csv). Each numerator counts paired months or quarters, each denominator the entire paired sample. Use the unsmoothed, activity-oriented transform for the reference month. The unemployment comparison reverses its sign. Rates are changes in basis points and markets use log returns.
+**DESCRIPTIVE** · [All coefficients, 90% intervals, likelihood fits and controls](https://github.com/mayank201181/Claudemacrotrades/blob/7c3de0b6c46bb976bfeaf8e756c1f8fcdc164cfe/research/c08/tail_corr.csv). Each numerator counts paired months or quarters, each denominator the entire paired sample. Use the unsmoothed, activity-oriented transform for the reference month. The unemployment comparison reverses its sign. Rates are changes in basis points and markets use log returns.
 
 Forbes–Rigobon (FR) rescales the conditional coefficient to the lead's base variance. The same correction applies to every FX comparison below, using the focal quote. The adjustment can increase the magnitude when the selected variance is smaller. Simultaneous selection on both variables can still distort it.
 
@@ -177,7 +179,7 @@ Of 3,096 same-side tail comparisons, 555 allowed a test and 163 also supported t
 
 ## Part 2 · FX correlations by regime
 
-**DESCRIPTIVE** · [All 43,684 cells](fx_regime_corr.csv) · [FX-only medians](fx_summary.csv) · [Heat maps](charts/README.md) · [Return clocks](definitions.md#returns-and-state-dates)
+**DESCRIPTIVE** · [All 43,684 cells](https://github.com/mayank201181/Claudemacrotrades/blob/7c3de0b6c46bb976bfeaf8e756c1f8fcdc164cfe/research/c08/fx_regime_corr.csv) · [FX-only medians](fx_summary.csv) · [Heat maps](charts/README.md) · [Return clocks](definitions.md#returns-and-state-dates)
 
 Use the same observed weekday endpoints for both legs and Friday to Friday for weekly returns. The base includes every paired observation with that regime observable. The separate whole-history columns retain earlier dates before state coverage. The unconditional coefficient can consequently vary across state families for the same pair. Weekly calendar windows count a week containing a qualifying day. Other weekly states use Friday status.
 
@@ -241,7 +243,7 @@ The table deliberately highlights large moves and potential false positives. Arr
 
 ### Does the dollar fall after a crowded recovery?
 
-**DESCRIPTIVE · Insufficient overlap.** [Every currency, index and horizon](stabilisation.csv). Take a 10% decline lasting 21–42 equity sessions to the low and the first 20-session breakout afterwards. The joint case requires the latest publicly usable leveraged USD basket above its trailing 80th percentile. 23 qualifying index observations fall on 20 dates. Chaining dates within 40 weekdays gives 8 clusters across all indices. SPX contributes 0 observations. The estimates keep indices separate.
+**DESCRIPTIVE · Insufficient overlap.** [Every currency, index and horizon](https://github.com/mayank201181/Claudemacrotrades/blob/7c3de0b6c46bb976bfeaf8e756c1f8fcdc164cfe/research/c08/stabilisation.csv). Take a 10% decline lasting 21–42 equity sessions to the low and the first 20-session breakout afterwards. The joint case requires the latest publicly usable leveraged USD basket above its trailing 80th percentile. 23 qualifying index observations fall on 20 dates. Chaining dates within 40 weekdays gives 8 clusters across all indices. SPX contributes 0 observations. The estimates keep indices separate.
 
 Match the equity index's calendar month and previous-day phase, require valid CFTC coverage and remove overlapping case windows. The table gives **n · mean / placebo** in quoted log percent from the recovery close, using actual subsequent FX sessions. Different horizons can retain different cases after matching.
 
@@ -258,7 +260,7 @@ The broad SPX comparison produced a conspicuous −4.61 log % for DXY against +1
 
 ## Part 3 · What a prior release adds to a desk turn
 
-**DESCRIPTIVE** · [Paired results](confirmation.csv) · [Every offset to the event and to recognition](confirmation_timing.csv.gz) · [Economy breakdown](confirmation_by_economy.csv)
+**DESCRIPTIVE** · [Paired results](https://github.com/mayank201181/Claudemacrotrades/blob/7c3de0b6c46bb976bfeaf8e756c1f8fcdc164cfe/research/c08/confirmation.csv) · [Every offset to the event and to recognition](confirmation_timing.csv.gz) · [Economy breakdown](confirmation_by_economy.csv)
 
 Take the first fresh transition at the five-day average or the specified A58 M1 or M2 change. High/low and closing-only versions are kept separate. An eligible lead must already have turned in the same economic direction 30–270 days earlier. Both arms have the same phase, price, target and release support. A success requires a recognised event **one to 63 calendar days after the desk turn**. There is no same-day credit. This measures proximity to recognition and does not measure subsequent returns.
 
@@ -288,6 +290,148 @@ Both examples use the 10% equity chronology. Hits count successful desk turns di
 
 - **Euro-area IP** removed misses while preserving the count of equity peaks reached in both periods. The target is the later threshold breach that confirms a peak. Repeated five-day crossings during one decline can support the entire comparison. A fresh test would count the first crossing per decline and use dated releases.
 - **2s10s** increased precision on both samples but missed recoveries that the unfiltered desk turn had reached. Trough and stabilisation share the same recognition date. Treat those labels as one episode for any follow-up. A broad improvement over matched thinning is absent.
+
+## Joint hit rate vs rho: where they disagree
+
+**DESCRIPTIVE · same observation cut, events, quotes and seed.** The Fed split survives for AUDUSD up with USDJPY down, but the actual payout frequency and the excess over independence tell different stories after cuts. A large currency move gives little broad evidence of stronger subsequent dependence after matching volatility. There is still no general case for requiring more confirmation before a desk turn.
+
+[All eight tables](C08_tables.zip) · [Field guide and export](README.md#joint-tables) · [Methods fixed before measurement](definitions_v2.md) · [Screen counts](joint_screen.csv) · [Event paths](charts/joint/paths.html)
+
+**Start with joint incidence.** J is the proportion hitting both signed strikes at expiry. I multiplies the two separate hit rates on those very same windows. X = J − I. Every change in J is the sum of a change in I (legs) and a change in X (correl). Tables here show changes in percentage points. X can rise because an initially negative association disappears. Neither a higher X nor a higher correlation guarantees more joint hits.
+
+The rho columns concern contemporaneous returns or reference months. The FX contracts start on an observable state date and expire after 21 or 63 shared sessions. Weekly means Friday entry, with the same daily expiry clock. The state can end before expiry. A is the quoted FX rate with a 5% move. Hybrid fits B to A's native hit frequency, with one magnitude for both B signs at a given A direction. The strike can change when A changes direction. Market contracts are fitted once using history through the cut. The walk-forward desk comparison instead uses fixed market thresholds.
+
+**How often do the signs conflict?** Of 82,233 FX cells with nonzero changes, both effective counts at least eight, estimable block intervals and a defined comparison, 41,622 (50.6%) have opposing signs for ΔX and the corrected rho change after orienting by both contract directions. These are dependent cells. This subset selects for nonconstant joint hits. The broader stress comparison below includes zero-hit cells. Changes in horizon, selection, variance and the marginal distributions all matter.
+
+**Read the screen cautiously.** The [larger BH family](joint_screen.csv) has 1,121,205 slots, including 653,596 numeric p values and 467,609 missing values entered at one. It gives 50,180 flags at 10%, comprising 49,181 new results and 999 [old comparisons reranked](joint_v1_screen.csv.xz). The original screen stays at zero. The cluster of new small p values moves the BH cutoff for the entire family. It adds no observations to the old estimates. Both J and X count for FX and activity. Each path, recovery and desk arm contributes one slot. The 5,204 all-selected FX rows have both p values set to one.
+
+Of 29,798 FX flags on excess dependence, **12,538 have zero selected hits**. Then X is just minus the product of the individual hit rates and the joint effective count is undefined. Among the 16,917 X flags with both effective counts at least eight and both intervals, 5,898 have a 95% ΔX interval excluding zero. The 1,000 controls match the cross of both realised-volatility quintiles, using future path volatility solely to construct the reference. They do not keep runs of adjacent starts together. The separate Hybrid block intervals address that overlap approximately. Neither procedure creates more independent episodes. No lockbox or confirmatory test was run.
+
+### A shock in the return series need not persist to expiry
+
+The [FX-only comparison](joint_fx_summary.csv) takes the same minimum v1 return counts and uses every ordered pair with a nonempty selected and unselected cohort. Each pair contributes four direction combinations with equal weight. These are means of cell differences, with no pooling of observations. The last two columns subtract the average of the volatility-matched draws from the selected level. The summary also gives medians, Friday starts and every supported regime.
+
+| Daily entries · T | Pairs | Zero hits | ΔJ | Legs | Correl | J vs matched | X vs matched |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Focal move >2σ · 21 | 156 | 323/624 | +0.43 | +0.21 | +0.21 | +0.07 | +0.03 |
+| Focal move >2σ · 63 | 156 | 198/624 | +0.67 | +0.57 | +0.10 | −0.08 | −0.05 |
+| High VIX · 21 | 236 | 560/944 | +0.43 | +0.22 | +0.21 | +0.18 | +0.11 |
+| High VIX · 63 | 236 | 444/944 | +1.17 | +0.84 | +0.33 | +0.29 | +0.10 |
+| High realised vol · 21 | 163 | 305/652 | +0.49 | +0.22 | +0.27 | +0.15 | +0.11 |
+| High realised vol · 63 | 163 | 214/652 | +0.83 | +0.71 | +0.12 | −0.01 | 0.00 |
+| SPX drawdown · 21 | 156 | 257/624 | +0.51 | +0.25 | +0.26 | +0.15 | +0.08 |
+| SPX drawdown · 63 | 156 | 173/624 | +1.19 | +0.91 | +0.27 | +0.21 | +0.09 |
+| Month-end · 21 | 156 | 311/624 | +0.08 | +0.02 | +0.06 | +0.08 | +0.06 |
+| Month-end · 63 | 156 | 172/624 | +0.16 | +0.08 | +0.08 | +0.15 | +0.08 |
+| Leveraged long unwind · 21 | 156 | 476/624 | +0.09 | +0.04 | +0.05 | +0.07 | +0.04 |
+| Leveraged long unwind · 63 | 156 | 380/624 | −0.42 | −0.18 | −0.24 | −0.45 | −0.23 |
+
+After a large move, the mean 63-session gain is +0.673 points. The legs account for +0.575, leaving +0.098 from X. Relative to volatility-matched controls, the average J gap is −0.08 and X is −0.05. The median raw ΔJ is only +0.04. This supports the earlier caution about extrapolating a same-day correlation spike.
+
+### The direction and strike matter
+
+Each row below is for daily starts, A at 5% and the displayed absolute B strike. The rho column preserves market quote signs. Ranks are percentiles against the matched samples. Disjoint hits count the largest set of successful windows with no shared return interval. Effective n measures variation in the entire binary series. The two counts answer different questions. [Both frequencies and all directions](joint_fx_examples.csv) include hit vintages by entry year.
+
+| 63 sessions · B strike | ρ full → FR | Hits / n · effective | J full → state | ΔJ | Legs | Correl | 95% ΔX | J / X rank | Disjoint hits |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| AUDUSD ↑ / USDJPY ↓ · hike · 4.2% | −0.12 → −0.51 | 101/1,192 · 51.4 | 4.69% → 8.47% | +3.79 | −0.48 | +4.27 | [−0.51, +8.56] | 100.0 / 100.0 | 5 |
+| AUDUSD ↑ / USDJPY ↓ · cut · 4.2% | −0.12 → +0.19 | 28/570 · 49.0 | 4.69% → 4.91% | +0.23 | +3.13 | −2.91 | [−5.91, +1.04] | 28.0 / 0.0 | 3 |
+| AUDUSD ↑ / USDJPY ↑ · cut · 4.2% | −0.12 → +0.19 | 18/570 · 86.2 | 0.82% → 3.16% | +2.34 | +2.62 | −0.28 | [−4.39, +3.21] | 100.0 / 11.9 | 4 |
+| USDJPY ↑ / SPX ↓ · hike · 8.7% | +0.27 → −0.03 | 33/1,112 · 64.9 | 1.20% → 2.97% | +1.77 | −0.29 | +2.07 | [+0.23, +5.18] | 100.0 / 100.0 | 3 |
+| USDSGD ↑ / STI ↓ · late Dec · 7.5% | −0.18 → +0.17 | 8/172 · 36.5 | 2.17% → 4.65% | +2.49 | +0.06 | +2.43 | [−3.08, +9.37] | 98.2 / 99.1 | 1 |
+| USDCHF ↑ / USDCAD ↑ · short unwind · 4.2% | +0.36 → +0.18 | 87/425 · 17.3 | 4.03% → 20.47% | +16.44 | +5.13 | +11.31 | [+2.36, +16.49] | 100.0 / 100.0 | 4 |
+
+- **Latest Fed move.** For AUDUSD up and USDJPY down, ΔX is +4.27 after a hike versus −2.91 after a cut. Friday starts give +4.07 and −3.16. The hike and cut conditional J rates both exceed their daily baseline. Under cuts, higher individual hit rates more than offset weaker excess dependence. The two daily block intervals include zero. Only 5 and 3 disjoint successful windows underpin the apparent separation. For both quotes up after cuts, the J increase also comes entirely from the legs.
+- **Selection can dominate the largest disagreement.** Among 1,240 daily conflicts with at least 100 selected starts, both effective counts ≥8 and both FR-change and ΔX intervals excluding zero, the largest positive ΔX occurs in the USDCHF short unwind. This was chosen after inspection. Direct non-commercial positioning is oriented to USDCHF. In the first six weeks after retreat from a short extreme, adjusted daily rho with USDCAD weakens, yet the two upside strikes hit much more often. Of 87 successes, 61 began in 2008. Both quotes contain USD. A small number of dollar shocks can explain the discrepancy.
+- **Calendar risk.** All 8 late-December USDSGD up and STI down successes started in 2019. The expiry window extends into the following year. Likewise, 31 of 33 USDJPY up and SPX down hits in the hike state started in 2022. Do not read adjacent starts as repeated confirmation.
+
+### A released activity turn and a market hit
+
+Across 24,994 lead–market rows with a defined shift comparison and both effective counts ≥8, J rose inside the event band in 14,908. The legs contributed more in 9,787 of those increases. In 5,002, the change in X was zero or negative. Both bands and many dates overlap. Counts describe rows, never independent events.
+
+[Selected rows with both placebo ranks](joint_tail_examples.csv) use the original rho series. J measures a released turn or extreme during the contract and a terminal move of at least 5% or 25 bp. The official comparisons use released extremes instead of a market leg. The change here is inside minus **outside**. The old adjusted rho still compares with the full sample. A shifted event mask gives the two-sided p. The block interval measures a different source of uncertainty.
+
+| Inside ±3 months · T | ρ full → FR | Starts in / out | Effective in / out | J out → in | ΔJ | Legs | Correl | 95% ΔX | p on ΔX |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Japan · CLI and IP both below p10 · macro · 21 | +0.57 → +0.82 | 6,527 / 8,995 | 352.0 / 455.4 | 6.48% → 6.88% | +0.40 | −0.12 | +0.51 | [−2.49, +3.02] | 0.805 |
+| Japan · same tails · equity 15% · 21 | +0.57 → +0.82 | 8,545 / 6,977 | 440.4 / 385.3 | 1.48% → 10.87% | +9.40 | +2.42 | +6.98 | [+4.51, +9.25] | 0.040 |
+| US · 2s10s turns up / SPX down · equity 15% · 63 | 0.00 → −0.02 | 6,471 / 6,096 | 254.7 / 807.1 | 0.52% → 6.24% | +5.72 | +3.43 | +2.28 | [+0.42, +4.54] | 0.070 |
+| Korea · 20-day exports turn up / KOSPI up · equity 15% · 63 | −0.15 → −0.11 | 1,102 / 569 | 37.5 / 31.1 | 14.06% → 13.34% | −0.72 | −18.28 | +17.56 | [+8.16, +24.95] | 0.040 |
+| Germany · PMI turns up / DE2Y up · FX · 63 | +0.09 → +0.15 | 609 / 327 | 53.3 / 9.6 | 17.13% → 4.76% | −12.36 | +7.14 | −19.50 | [−30.15, −3.87] | 0.004 |
+
+- **Japan.** The striking bottom-decile rho does not imply higher joint incidence around domestic macro turns. Changing only the event band to domestic equity turns matters more. Only 5,408 of 15,522 starts have eligible clocks throughout. Revised histories remain a limitation.
+- **US.** A steepening turn can coincide with equity downside despite a near-zero linear relationship. More than half of the higher J comes from the legs. The X rank is 97.9%, yet the two-sided outside comparison gives p = 0.070. The result does not date a recovery.
+- **Korea.** The product of individual hit rates falls by more than the rise in X. The actual chance of both upside hits therefore declines. The archive underlying 1,671 rolling windows contains just 86 usable monthly assessments and 18 turns. 1,335 windows pass both recorded clock tests.
+- **Germany.** Daily expiry windows amplify a short history. The PMI comparison uses 46 monthly assessments and 8 turns since 2020-01-02. Despite the more positive corrected rho, ΔX is strongly negative. The effective outside count is only 9.6. This is a selected conflict, with thin support.
+
+### Stretched USD at equity stabilisation
+
+**The extra basis cannot resolve the sample problem.** Measure equity up 5% and USD down at the calibrated strike from the actual stabilisation close. Among 586 direct-dollar comparisons, 258 have no matched start, 289 have one and [only 39 have two](joint_recoveries.csv). With one start X is identically zero. SPX has no qualifying episode. DXY covers every index. Crosses with no USD leg are excluded from this comparison.
+
+| Index group · T | Cells | No match or data | Single case | Two cases | Maximum n |
+|---|---:|---:|---:|---:|---:|
+| local · 21 | 14 | 10 | 4 | 0 | 1 |
+| local · 63 | 14 | 12 | 2 | 0 | 1 |
+| other · 21 | 264 | 88 | 147 | 29 | 2 |
+| other · 63 | 264 | 118 | 136 | 10 | 2 |
+| SPX · 21 | 15 | 15 | 0 | 0 | 0 |
+| SPX · 63 | 15 | 15 | 0 | 0 | 0 |
+
+None of the 58 comparisons against unstretched recoveries has a valid match. The 2 numeric p values in the recovery screen come from 58 broader comparisons covering all positioning levels. They do not answer the stretched-USD question. No country, index or tenor is combined into an estimated hit rate.
+
+### Does an earlier rise in excess dependence improve confirmation?
+
+**No broad improvement.** A desk turn remains necessary. At each fire only already matured contracts released strictly earlier enter the trailing-year versus expanding comparison. An excess rise requires ΔX > |ΔI|. A legs rise requires ΔI > |ΔX|. The outcome is subsequent recognition from day +1 to +63. No fitted FX strike enters this test. The J and X columns here are a diagnostic at the last retained fire, or last eligible fire if none was retained.
+
+[Median within-cell changes in percentage points](joint_desk_summary.csv) use rows with an eligible event, a numeric comparison and at least one free match. Each arm is compared with retaining the same number of actual desk fires in the same calendar months and phases. Median counts are shown separately. The two periods are a stability comparison.
+
+| Period · T · prior rise | Cells | Median fires | Precision vs desk | Precision vs matched | False alarms vs desk | Coverage vs desk | BH flags |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 2000-17 · 21 · excess | 2,788 | 168 → 23 | −1.99 | 0.00 | +1.99 | −77.8 | 122 |
+| 2000-17 · 21 · legs | 2,415 | 172 → 11 | −2.51 | 0.00 | +2.51 | −88.2 | 114 |
+| 2000-17 · 63 · excess | 2,684 | 171 → 20 | −1.75 | 0.00 | +1.75 | −80.0 | 107 |
+| 2000-17 · 63 · legs | 2,689 | 171 → 24 | −2.48 | −0.29 | +2.48 | −76.0 | 150 |
+| 2018+ · 21 · excess | 3,144 | 97 → 14 | −2.52 | 0.00 | +2.52 | −75.0 | 123 |
+| 2018+ · 21 · legs | 2,906 | 98 → 11 | −3.85 | 0.00 | +3.85 | −85.7 | 65 |
+| 2018+ · 63 · excess | 3,315 | 102 → 12 | −2.88 | 0.00 | +2.88 | −80.0 | 93 |
+| 2018+ · 63 · legs | 3,380 | 98 → 19 | −2.86 | 0.00 | +2.86 | −71.4 | 99 |
+
+- Comparing like for like on 10,614 common rows, the median difference between excess and legs gains over their respective controls rounds to zero in each tenor and period.
+- Of 4,227 excess comparisons active in both periods, 396 improved precision versus both the desk and the matched subset twice. Only 12 did so without losing any event coverage. Multiple fires can earn credit for one recognition.
+- The original US 2s10s / SPX 10% stabilisation illustration is informative. At 63 sessions the prior excess rise with M1_HL retained 16/33 (48.5% versus 41.3% matched) covering 3/19 events in 2000-17 and 9/13 (69.2% versus 45.2% matched) covering 4/8 events in 2018+. This is a narrow subset of the original recoveries. The short TL1 archive still has no complete scoring window.
+
+### Joint hit paths into the dated turn
+
+[Offline viewer](charts/joint/paths.html) · [Counts by event and tenor](joint_path_summary.csv) · [Illustrated events and recognition dates](joint_path_events.csv)
+
+Across 21,584 calendar and contract combinations, 15,520 have all thirteen monthly points, 8,396 meet the comparison minimum and 3,544 show rising J into the event. Of these rises, 1,471 are led by X, 1,078 are led by the legs with a smaller positive X contribution and 995 have no positive X contribution. Each row is a separate quote, driver, sign, tenor and dated event group. A label, episode or window can recur.
+
+| Family | Testable | J up | Correl led | Legs led, X up | Legs only | X up, J down |
+|---|---:|---:|---:|---:|---:|---:|
+| equity10 | 3128 | 1346 | 564 | 416 | 366 | 230 |
+| equity15 | 2832 | 1195 | 482 | 389 | 324 | 187 |
+| fx | 844 | 397 | 172 | 111 | 114 | 35 |
+| policy | 1592 | 606 | 253 | 162 | 191 | 111 |
+
+The offline viewer shows each individual event, its recognition date and the monthly counts used to compute J and X. It can export every dated path for the chosen contract without an input cache. The default view averages trailing-year rates across the same events. Every contributing window has expired by the plotted date. The horizontal axis runs from six months before the dated turn to six months after. Month zero can precede recognition. Matching uses calendar month and prior-day economic phase. The two examples are the extremes specified in the frozen selection method. They are especially vulnerable to selection.
+
+**Excess rose into SPX stabilisations after 15% declines.** USDJPY down 5% and NKY down 22.5% over 63 sessions, path 2731. J moved from 1.87% to 9.86%. The +7.99 point change decomposes into +3.21 legs and +4.78 correl. Matched ΔX was +0.96 points. The block interval for ΔX is [−0.47, +7.65], with unadjusted rank p = 0.012. The comparison uses 7 complete events. At the turn there are 1,271 window appearances, 844 unique and effective n of 27.4. 4 of the 7 dates were in 2008–2009. The average ΔX in the remaining 3 was +0.11 points. This clustering dominates the extreme.
+
+![Excess rose into SPX stabilisations after 15% declines](charts/joint/correl.png)
+
+[Individual events and median](charts/joint/events_2731.png)
+
+**Individual hit rates explain the rise into second RBA hikes.** AUDJPY up 5% and GOLD up 8.4% over 63 sessions, path 20324. J moved from 5.56% to 17.13%. The +11.57 point change decomposes into +13.01 legs and −1.44 correl. Matched ΔX was −0.30 points. The block interval for ΔX is [−4.45, +3.04], with unadjusted rank p = 0.595. The comparison uses 5 complete events. At the turn there are 946 window appearances, 946 unique and effective n of 38.1. The 2026-03-17 case alone had ΔJ of +44.44 points and ΔX of +9.32. The group result hides substantial variation.
+
+![Individual hit rates explain the rise into second RBA hikes](charts/joint/legs.png)
+
+[Individual events and median](charts/joint/events_20324.png)
+
+### Addendum checks
+
+- **Freeze · PASS.** [Methods sealed](manifest_v2.json) at 2026-12-17T03:33:52 UTC. [Opened](analysis_start_v2.json) at 03:33:53 UTC against commit `3b5dfada3927`. The earliest completed [joint outcome](first_run_v2.json) was written at 03:36:10 UTC. The original input and event hashes still match.
+- **Replication and clocks · PASS.** [Independent reproduction](joint_replication.md) matched 25 of 25 sampled joint rows. The [separate publication test](test_joint_confirmation.py) checked 25 sampled desk cells, 5,096 eligible fire dates and 744 retained dates, using strictly earlier published observations. Full recognition and timing checks are in the challenge log.
+- **Controls and attribution · PASS.** [Byte comparisons](joint_replays.csv) matched all 6 raw results including the chart data. The [red team](joint_redteam.md) passed all 44 checks, including denominators, zero hits, reused windows, hindsight, matched volatility and the full BH adjustment. [Clean-checkout checks](check_joint.py) also test every table against its [export receipt](joint_tables.json).
 
 ## Scope of follow-up
 

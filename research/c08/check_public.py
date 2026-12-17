@@ -154,7 +154,7 @@ def gallery(f):
     assert not g.duplicated(["series","economy","family"]).any() and g.n_months.ge(5).all()
     assert g.status.eq(STUDY).all() and g.file.nunique()==len(g)
     charts={ROOT/p for p in g.file}|{ROOT/"charts"/"regimes"/(r+".png") for r in set(f.regime)}
-    assert set((ROOT/"charts").rglob("*.png"))==charts
+    assert {p for p in (ROOT/"charts").rglob("*.png") if p.parent.name!="joint"}==charts
     doc=(ROOT/"charts"/"README.md").read_text()
     for path in sorted(charts):
         assert str(path.relative_to(ROOT/"charts")) in doc
@@ -175,6 +175,8 @@ def gallery(f):
 def main():
     if not __debug__:
         raise RuntimeError("Run without Python -O so all verification assertions execute")
+    from export_joint import restore
+    restore(legacy_only=True)
     receipts()
     check_calendar()
     z=common()

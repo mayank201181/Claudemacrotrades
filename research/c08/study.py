@@ -556,6 +556,8 @@ def generate():
            fx_section(f,s),crowded(j),desk_section(c,cs,counts),"## Self-checks","\n".join(checks),
            "The [clean-checkout verifier](check_public.py) checks public hashes, counts, calendar order, control support, the common adjustment and the chart index. [Replay instructions](README.md) distinguish the public checks from the calculations requiring the original ignored cache."]
     out="\n\n".join(u.strip() for u in parts)+"\n"
+    from joint_study import include
+    out=include(out)
     (ROOT/"study.md").write_text(out)
     assert all(" · PASS" in line for line in checks)
     print("Study bytes",len(out.encode()),"sections",out.count("## "),"checks",len(checks))

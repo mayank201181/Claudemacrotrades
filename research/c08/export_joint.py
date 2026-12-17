@@ -89,7 +89,9 @@ def columns(name, meta, read):
 
 def layout(name, meta):
     keys = list(meta["fields"])
-    for k in [*RATES, "n_ref","neff_ref"]:
+    if name=="recovery":
+        keys.extend(["fx_economy","sessions",*[f"v1_id_{s}" for s in (5,10,20,40)]])
+    for k in [*RATES, "n_ref","neff_ref","strike_a","strike_b","unit_a","unit_b"]:
         if k not in keys:
             keys.append(k)
     mapping = {}
@@ -108,6 +110,14 @@ def rows(name, meta, read):
         _, mapping = layout(name,meta)
         with (ROOT/(TWINS[name]+".csv")).open(newline="") as f:
             twins = [{mapping[k]:v for k,v in row.items()} for row in csv.DictReader(f)]
+    if name=="recovery":
+        # v1 measured return over different tenors. Carry all four row numbers,
+        # without treating, for instance, a 20-session history as 21 sessions.
+        lookup = {}
+        with (ROOT/"stabilisation.csv").open(newline="") as f:
+            for i,old in enumerate(csv.DictReader(f)):
+                key = old["pair"],old["equity"],old["comparison"]
+                lookup.setdefault(key,{"fx_economy":old["fx_economy"]})["v1_id_"+old["sessions"]] = str(i)
     for r in columns(name,meta,read):
         r["group"] = name
         if name in TWINS:
@@ -116,12 +126,27 @@ def rows(name, meta, read):
             if any(r[k]!=rho[k] for k in rho.keys() & r.keys()):
                 raise ValueError("v1 identity mismatch at "+str(r["rho_id"]))
             r.update(rho)
+        if name=="tail":
+            extreme = r["window"] in ("lo10","lo20","hi80","hi90")
+            r["unit_a"] = "percentile" if extreme else "turn"
+            r["strike_a"] = r["window"][2:] if extreme else ""
+            if r["kind"]=="official":
+                r["unit_b"] = "percentile"
+                r["strike_b"] = r["strike_a"] if extreme else ("20" if r["dir_b"]=="-1" else "80")
+            else:
+                r["unit_b"],r["strike_b"] = ("bp","25") if r["kind"]=="yield" else ("%","5")
+        elif name=="desk":
+            r["unit_b"] = "turn"
+        else:
+            r["unit_a"] = "%"
         if name in ("paths","desk"):
             for k in ("J","I","X","neff","n"):
                 r[k+"_ref"] = r[k+"_full"]
         if name=="recovery":
             # The reference is a mean of draws of exactly this many cases.
             r["n_ref"] = r["n_windows"]
+            r["sessions"] = r["tenor"]
+            r.update(lookup[r["pair"],r["equity"],r["comparison"]])
         yield r
 
 

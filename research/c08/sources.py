@@ -34,7 +34,7 @@ def document():
     source=ROOT/"data_notes.md"
     lines=[f"""# C08 · Input coverage and exceptions
 
-**DESCRIPTIVE** · Cut {END.date()}. Observation dates, release dates and the end of usable histories differ. [Definitions](definitions.md) give the exact timing tests. [Release coverage](lead_coverage.csv) reports the first and last observation and release, number of monthly assessments, eligibility and turn counts. [Turning rows](turning_point_table.csv) give the event counts after matching.
+**DESCRIPTIVE** · Cut {END.date()}. Observation dates, release dates and the end of usable histories differ. [Definitions](definitions.md) give the exact timing tests. [Release coverage](lead_coverage.csv) reports the first and last observation and release, number of monthly assessments, eligibility and turn counts. [Turning rows](https://github.com/mayank201181/Claudemacrotrades/blob/7c3de0b6c46bb976bfeaf8e756c1f8fcdc164cfe/research/c08/turning_point_table.csv) give the event counts after matching.
 
 ## Source decisions
 

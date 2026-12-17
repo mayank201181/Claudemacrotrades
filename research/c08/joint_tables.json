@@ -278,19 +278,19 @@
   "status": "DESCRIPTIVE",
   "tables": {
     "joint_regime": {
-      "bytes": 177760528,
+      "bytes": 178459479,
       "rows": 349472,
-      "sha256": "fc53bbcf12e894cb204d79aa55dd8eba470f7efce8b11c6f65b6b7ce882df93f"
+      "sha256": "f3c2b1e2e14c0d0e63cc393af16900775d036c680373d7cd3ef59f49c3eb2452"
     },
     "joint_tail": {
-      "bytes": 61865852,
+      "bytes": 64085404,
       "rows": 123840,
-      "sha256": "7ff8ec8a795e46b4979fecbb2fa327e22c81f1cd904f5d5617b1674dab41b3d0"
+      "sha256": "bc0e65109ec1169498a9028b917e90e63cc73a630d95ae1af95c99806c044ff9"
     },
     "joint_turns": {
-      "bytes": 39356943,
+      "bytes": 40176318,
       "rows": 87290,
-      "sha256": "9d7335acd1bb9da0640025921ebccf83e3c77f1eb50098882eb5e94dac3efd9a"
+      "sha256": "bea2e653448ac77a1fd3a2d7d1286fc4c9adea24ec4221140b2bea687e6c20ca"
     }
   },
   "v1_screen": "e298327b36ee3ecb43cf8de82db623c7578f45632b427cbb33b5f1dad79131bd"

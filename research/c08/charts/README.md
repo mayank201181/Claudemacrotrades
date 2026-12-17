@@ -1,6 +1,17 @@
 # C08 chart index
 
-**DESCRIPTIVE** · [Definitions](../definitions.md) · [Counts and matches](event_index.csv) · [FX grid](../fx_regime_corr.csv)
+**DESCRIPTIVE** · [Definitions](../definitions.md) · [Counts and matches](event_index.csv) · [FX grid](https://github.com/mayank201181/Claudemacrotrades/blob/7c3de0b6c46bb976bfeaf8e756c1f8fcdc164cfe/research/c08/fx_regime_corr.csv)
+
+## Joint hit rates
+
+[Offline viewer](joint/paths.html) · [Study](../study.md#joint-hit-rate-vs-rho-where-they-disagree) · [Table guide](../README.md#joint-tables)
+
+Download the HTML file and open it in a browser. Choose a quote and turn, enter a path ID, inspect the group mean or select a dated event. The event CSV contains monthly counts and recognition dates. Each matched path refers to the full group.
+
+| Selected example | Mean and placebo | Individual paths and median |
+|---|---|---|
+| USDJPY down with NKY down into SPX stabilisations | [Excess led](joint/correl.png) | [Dated turns](joint/events_2731.png) |
+| AUDJPY up with gold up into second RBA hikes | [Legs only](joint/legs.png) | [Dated turns](joint/events_20324.png) |
 
 ## FX regimes
 

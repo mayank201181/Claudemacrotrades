@@ -611,12 +611,31 @@ def category(dj, dx):
     return "Correl-led" if dx > dj - dx + EPS else "Legs-led"
 
 
+def dated_counts(table,history):
+    """Each contract × calendar cutoff once. Encode exact counts by first differences."""
+    contract = table.iloc[::4].groupby(["pair","driver","tenor"],sort=False).ngroup().to_numpy()
+    group,day = history["events"].T
+    keys = contract[group,None]*len(CALENDAR)+anniversaries()[day]
+    _,first,ids = np.unique(keys.ravel(),return_index=True,return_inverse=True)
+    all_points = history["counts"].reshape(-1,13)
+    compact = all_points[first]
+    np.testing.assert_array_equal(compact[ids],all_points)
+    # A's event indicator repeats for the mirror strike on B.
+    np.testing.assert_array_equal(compact[:,[1,7]],compact[:,[4,10]])
+    keep = np.delete(compact,[4,10],axis=1)
+    if keep.max()>255 or keep[:,0].min()<1:
+        raise ValueError("Update count width for longer cohorts")
+    delta = np.diff(keep.astype(np.int32),axis=0,prepend=0).astype(np.uint8)
+    return len(first),delta.T.tobytes()
+
+
 def payload(table, history, paths):
     """gzip one small JSON header and a flat binary sequence of plotted points."""
     dates = [[] for _ in range(len(table) // len(SIDES))]
     for group, i in history["events"]:
         dates[group].append(int(i))
     labels = []
+    choices = {key:frame.set_index("date").known for key,frame in event_choices().items()}
     sizes = {}
     for n, r in enumerate(table.iloc[::len(SIDES)].itertuples(index=False)):
         date_list = dates[n]
@@ -625,11 +644,15 @@ def payload(table, history, paths):
         label = (r.pair, r.driver, r.tenor)
         if label not in sizes:
             sizes[label] = strikes(*label)
+        recorded = choices[(r.economy,r.family,r.instrument,r.event)]
+        known = [int((recorded.loc[CALENDAR[i]]-CALENDAR[0]).days) for i in date_list]
+        if any(x<y for x,y in zip(known,date_list)):
+            raise ValueError("Recognition precedes event")
         labels.append([r.pair, driver_name(r.pair, r.driver), r.tenor,
                        event_name(r.economy, r.family, r.instrument, r.event),
                        sizes[label], date_list, r.n_calendar, r.n_free, r.n_years,
                        r.n_windows_full, r.n_windows, r.n_unique_full, r.n_unique,
-                       r.reason if isinstance(r.reason, str) else ""])
+                       r.reason if isinstance(r.reason, str) else "",known])
     # Deltas and ranks are calculated from full precision, not from chart points.
     t = table.loc[table.J_cond.notna()]
     def depth_value(x):
@@ -643,11 +666,12 @@ def payload(table, history, paths):
     keys = [tuple(group[:4]) for group in labels]
     assert len(set(keys)) == len(labels)
     units = 2000
-    header = dict(labels=labels, examples=example_ids(table), meta=meta, units=units,
+    points,counts = dated_counts(table,history)
+    header = dict(labels=labels, examples=example_ids(table), meta=meta, units=units, points=points,
                   origin=CALENDAR[0].date().isoformat(), end=END.date().isoformat())
     line = json.dumps(header, separators=(",", ":"), ensure_ascii=False, allow_nan=False)
-    binary = line.encode("utf-8") + b"\n" + stream(paths, units)
-    return base64.b64encode(gzip.compress(binary, 6, mtime=0)).decode("ascii")
+    binary = line.encode("utf-8") + b"\n" + stream(paths[:,:,2:], units) + counts
+    return base64.b64encode(gzip.compress(binary, 9, mtime=0)).decode("ascii")
 
 
 VIEWER = """<!doctype html>
@@ -666,6 +690,9 @@ button,select,input{background:white;border:1px solid #a3b2be;border-radius:5px;
 button{font-size:13px;font-weight:600;cursor:pointer}button:hover,select:hover{background:#ecf7f6}
 label{display:block;color:var(--muted);font-size:13px}select{display:block;width:100%;color:#142d43;margin-top:4px}
 .filters{display:grid;grid-template-columns:1fr 1fr 1.1fr 1.2fr 2.8fr;gap:12px}
+.inspect{margin-top:12px;padding-top:12px;border-top:1px solid var(--rule);align-items:end}
+.inspect select{min-width:min(280px,100%)}.inspect label{max-width:100%}
+.inspect input{accent-color:var(--j);vertical-align:middle}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
 svg{display:block;width:100%;overflow:visible}figure{margin:0}figcaption{font-weight:650}
 .result{border-top:1px solid var(--rule);padding:14px 0 3px;margin-top:12px}
@@ -683,7 +710,7 @@ strong{font-size:15px}h1{font-size:21px}section{padding:14px}.scroll{overflow-x:
 </style></head><body>
 <header><p class="mark" id="stamp">C08 · DESCRIPTIVE</p>
 <h1>Joint hits around turning points</h1>
-<p class="sub">Same events at every cutoff. Each point averages trailing-year contracts that had already matured.</p></header>
+<p class="sub">Choose a turn or inspect the same set of events at every cutoff. All trailing-year contracts have matured by that point.</p></header>
 <p id="notice" role="status">Opening the offline chart…</p>
 <main hidden id="main">
 <nav><div id="examples">Selected extremes &nbsp;</div>
@@ -699,27 +726,32 @@ strong{font-size:15px}h1{font-size:21px}section{padding:14px}.scroll{overflow-x:
 <div class="line"><h2 id="title"></h2><b class="smallcaps" id="tag"></b></div>
 <p id="subtitle"></p><p class="flag" id="warn"></p>
 <div id="plot">
+<div class="line inspect">
+<label>Observation<select id="observation" aria-label="Observation"></select></label>
+<label><input id="traces" type="checkbox"> Show individual paths</label>
+<button type="button" id="download">Download event CSV</button>
+</div>
 <div class="split">
 <figure><figcaption style="color:var(--j)">J &nbsp; Joint hit rate (%)</figcaption><div id="j"></div></figure>
 <figure><figcaption style="color:var(--x)">X &nbsp; Excess over independence (pp)</figcaption><div id="x"></div></figure>
 </div>
-<p class="sub">Months from the dated turn. Solid lines show event means. Dashes show 1,000 date sets matched by calendar month and prior-day phase.</p>
+<p class="sub">Months from the dated turn. Solid lines show the chosen observation. Dashes always show the group average for 1,000 date sets matched by calendar month and prior-day phase.</p>
 <div class="result"><div class="line"><b id="verdict"></b><small id="ranking"></small></div>
 <div class="numbers"><div>ΔJ · Joint<strong id="dj"></strong></div>
 <div>ΔI · Legs<strong id="di"></strong></div><div>ΔX · Correl<strong id="dx"></strong></div></div>
 <p id="support" class="sub"></p><p id="sizes" class="sub"></p>
-<details><summary>All months and matched paths</summary><div class="scroll"><table>
+<details><summary>Monthly rates and group controls</summary><div class="scroll"><table>
 <thead><tr><th>Month</th><th>J (%)</th><th>X (pp)</th><th>Matched J (%)</th><th>Matched X (pp)</th></tr></thead>
 <tbody id="months"></tbody></table></div></details>
 <details><summary>Included event dates</summary><p class="sub" id="dates"></p>
-<p class="sub">For dated paths, recognition dates and counts, use <code id="command"></code> with the frozen inputs.</p></details>
+<p class="sub">The CSV gives entry counts, dates of recognition and exact hit frequencies for all included events. For a cache replay use <code id="command"></code>.</p></details>
 </div></div></section>
 <footer class="sub">
 <p>Each contract requires both directional moves to reach at least the displayed thresholds.
 X = J − I, where I is the product of the two hit rates within each event. ΔJ = ΔI + ΔX before rounding.</p>
 <p>Event recognition can lag the dated turn. Full trajectories select on later coverage. Events may cluster or recur.
 Effective n uses unique windows and may be undefined for constant joint outcomes.</p>
-<p>Plotted levels round to 0.05 pp. Attribution and ranks use unrounded data. See <b>joint_turns.csv</b> by path ID for estimates, block intervals and BH flags.</p>
+<p>Individual rates and event means use exact hit counts. Group controls are plotted to 0.05 pp. Ranks use unrounded data. See <b>joint_turns.csv</b> by path ID for estimates, block intervals and BH flags.</p>
 </footer></main>
 <script>
 "use strict";
@@ -732,9 +764,9 @@ const unsupported = {no_event:'No dated event in the source calendar.',
  no_contract:'No eligible paired contract.',no_complete_path:'No complete path across all 13 cutoffs.',
  thin:'Thin support. Fewer than five complete events or insufficient multiyear matches.'};
 
-function graph(data,kind){
+function graph(data,kind,traces=[]){
   const c = kind?'#99441e':'#007566';
-  const vals=data.flatMap(row=>[row[kind],row[kind+2]]);
+  const vals=data.flatMap(row=>[row[kind],row[kind+2]]).concat(traces.flatMap(t=>t.map(row=>row[kind])));
   const high=Math.max(...vals,0), low=Math.min(...vals,0);
   const step=[.05,.1,.2,.5,1,2,5,10,15,20,25,50].find(v=>(high-low)/v<=4);
   const b=Math.floor(low/step)*step, a=Math.max(b+step,Math.ceil(high/step)*step);
@@ -749,6 +781,10 @@ function graph(data,kind){
   for(let i=0;i<13;i+=3){
     out+='<text x="'+x(i)+'" y="197" font-size="12" text-anchor="middle" fill="#345066">'+
       (i==6?'Turn':(i>6?'+':'')+(i-6))+'</text>';
+  }
+  for(const trace of traces){
+    const points=trace.map((r,i)=>x(i)+','+y(r[kind])).join(' ');
+    out+='<polyline points="'+points+'" fill="none" stroke="#8a9baa" stroke-opacity=".52" stroke-width="1"/>';
   }
   for(const match of [2,0]){
     const points=data.map((r,i)=>x(i)+','+y(r[kind+match])).join(' ');
@@ -768,12 +804,48 @@ async function unpack(){
   const bytes=new Uint8Array(await new Response(reader).arrayBuffer());
   const split=bytes.indexOf(10);
   const header=JSON.parse(new TextDecoder().decode(bytes.subarray(0,split)));
-  const N=header.meta.length, plane=N*13*4;
+  const N=header.meta.length, plane=N*13*2, M=header.points;
   const raw=bytes.subarray(split+1);
-  if(raw.length!==plane*2) throw Error('Incomplete chart data');
+  if(raw.length!==plane*2+M*11) throw Error('Incomplete chart data');
+  const counts=raw.subarray(plane*2);
+  for(let c=0;c<11;c++) for(let i=1;i<M;i++) counts[c*M+i]+=counts[c*M+i-1];
+  const keyMap=new Map(), months=new Map(), groups=[], ids=[];
+  const origin=Date.parse(header.origin);
+  function cutoffs(d){
+    if(!months.has(d)){
+      const day=new Date(origin+d*86400000), yr=day.getUTCFullYear(), m=day.getUTCMonth();
+      months.set(d,Array.from({length:13},(_,i)=>{
+        const last=new Date(Date.UTC(yr,m+i-5,0)).getUTCDate();
+        return (Date.UTC(yr,m+i-6,Math.min(last,day.getUTCDate()))-origin)/86400000;
+      }));
+    }
+    return months.get(d);
+  }
+  header.labels.forEach((row,g)=>{
+    const key=JSON.stringify(row.slice(0,3));
+    if(!keyMap.has(key))keyMap.set(key,new Map());
+    const byDate=keyMap.get(key);
+    row[5].forEach(day=>cutoffs(day).forEach(c=>byDate.set(c,0)));
+    groups.push(byDate);
+    if(row[5].length) ids.push(g,g,g,g);
+  });
+  let at=0;
+  for(const mapping of keyMap.values()){
+    for(const key of Array.from(mapping.keys()).sort((a,b)=>a-b)) mapping.set(key,at++);
+  }
+  if(at!==M||ids.length!==N)throw Error('Mismatched contract calendar');
+  const trace=(group,side,day)=>cutoffs(day).map(cutoff=>{
+    const ix=groups[group].get(cutoff), m=counts[ix], a=counts[(side<2?1:6)*M+ix];
+    const k=[2,4,7,9][side], b=counts[k*M+ix], j=counts[(k+1)*M+ix];
+    return [100*j/m,100*(j*m-a*b)/(m*m),m,a,b,j,cutoff];
+  });
   const path=n=>{
-    const result=Array.from({length:13},()=>[]);
-    for(let k=0;k<4;k++){
+    const group=ids[n], dates=header.labels[group][5];
+    const result=Array.from({length:13},()=>[0,0]);
+    dates.forEach(day=>trace(group,n%4,day).forEach((r,i)=>{
+      for(let k=0;k<2;k++) result[i][k]+=r[k]/dates.length;
+    }));
+    for(let k=0;k<2;k++){
       let value=0;
       for(let i=0;i<13;i++){
         const pos=(k*N+n)*13+i;
@@ -784,10 +856,10 @@ async function unpack(){
     }
     return result;
   };
-  return {...header,path};
+  return {...header,path,trace};
 }
 
-function start({labels,examples,meta,path,origin,end}){
+function start({labels,examples,meta,path,trace,origin,end}){
   const total=labels.length*4;
   put('stamp','C08   /   DESCRIPTIVE   /   THROUGH '+end);
   let ctr=0;
@@ -820,22 +892,55 @@ function start({labels,examples,meta,path,origin,end}){
     put('warn',unsupported[reason]||'');
     el('plot').hidden=!dates.length;
     if(!dates.length) return;
-    const n=offsets[group]+side, data=path(n);
+    const n=offsets[group]+side, mean=path(n), known=selected[14];
+    const traces=dates.map(d=>trace(group,side,d));
     const [e0,e1,dj,di,dx,pj,px,caption]=meta[n];
-    el('j').innerHTML=graph(data,0);
-    el('x').innerHTML=graph(data,1);
-    put('verdict',caption+'   ·   −6 months to turn');
-    put('ranking','Matched percentiles    ΔJ '+(pj/10).toFixed(1)+'   /   ΔX '+(px/10).toFixed(1));
-    put('dj',signed(dj/100));put('di',signed(di/100));put('dx',signed(dx/100));
-    const eff=x=>x===null?'undefined':(x/10).toFixed(1);
-    put('support','At −6 months and the turn, respectively, '+integer(n0)+' → '+integer(n1)+
-      ' window appearances, '+integer(u0)+' → '+integer(u1)+' unique, effective n '+eff(e0)+' → '+eff(e1)+'.');
-    put('sizes',free+' events had alternative dates in their strata. '+years+
-      ' had strata spanning multiple years. Matched draws may include actual turns.');
+    const events=['Mean of '+dates.length+' events',...dates.map((day,i)=>
+      date(day)+'  ·  known '+date(known[i]))];
+    set('observation',events,events[0]);
     put('dates',dates.map(date).join('   ·   '));
     put('command','python research/c08/joint_paths.py --event '+id);
-    el('months').innerHTML=data.map((row,i)=>'<tr><td>'+(i-6)+'</td>'+
-      row.map(v=>'<td>'+v.toFixed(2)+'</td>').join('')+'</tr>').join('');
+    function render(){
+      const ix=el('observation').selectedIndex-1;
+      const data=ix<0?mean:traces[ix].map((r,i)=>[r[0],r[1],mean[i][2],mean[i][3]]);
+      const extra=el('traces').checked?traces:[];
+      el('j').innerHTML=graph(data,0,extra);
+      el('x').innerHTML=graph(data,1,extra);
+      if(ix<0){
+        put('verdict',caption+'   ·   −6 months to turn');
+        put('ranking','Matched percentiles    ΔJ '+(pj/10).toFixed(1)+'   /   ΔX '+(px/10).toFixed(1));
+        put('dj',signed(dj/100));put('di',signed(di/100));put('dx',signed(dx/100));
+        const eff=x=>x===null?'undefined':(x/10).toFixed(1);
+        put('support','At −6 months and the turn, respectively, '+integer(n0)+' → '+integer(n1)+
+          ' window appearances, '+integer(u0)+' → '+integer(u1)+' unique, effective n '+eff(e0)+' → '+eff(e1)+'.');
+        put('sizes',free+' events had alternative dates in their strata. '+years+
+          ' had strata spanning multiple years. Matched draws may include actual turns.');
+      }else{
+        const change=data[6][0]-data[0][0],excess=data[6][1]-data[0][1];
+        put('verdict',date(dates[ix])+'   ·   −6 months to turn');
+        put('ranking','Recognised '+date(known[ix]));
+        put('dj',signed(change));put('di',signed(change-excess));put('dx',signed(excess));
+        const describe=r=>r[5]+' of '+r[2]+' windows';
+        put('support','Both legs hit in '+describe(traces[ix][0])+' at −6 months and '+describe(traces[ix][6])+' at the turn.');
+        put('sizes','Single episode. The dashed comparison belongs to the full group.');
+      }
+      el('months').innerHTML=data.map((row,i)=>'<tr><td>'+(i-6)+'</td>'+
+        row.map(v=>'<td>'+v.toFixed(2)+'</td>').join('')+'</tr>').join('');
+    }
+    el('observation').onchange=render;
+    el('traces').onchange=render;
+    el('download').onclick=()=>{
+      const lines=['status,path_id,pair,driver,tenor,dir_a,dir_b,date,known,offset_month,cutoff,n_windows,a_hits,b_hits,joint_hits,J,I,X,group_matched_J,group_matched_X'];
+      traces.forEach((rows,z)=>rows.forEach(([_,__,m,a,b,j,cut],i)=>{
+        lines.push(['DESCRIPTIVE',id,pair,driver,t,side<2?1:-1,side%2?-1:1,date(dates[z]),date(known[z]),i-6,date(cut),
+          m,a,b,j,j/m,a*b/(m*m),(j*m-a*b)/(m*m),mean[i][2]/100,mean[i][3]/100].join(','));
+      }));
+      const url=URL.createObjectURL(new Blob([lines.join('\\n')+'\\n'],{type:'text/csv;charset=utf-8'}));
+      const anchor=document.createElement('a');
+      anchor.href=url;anchor.download='C08_events_'+id+'.csv';anchor.click();
+      setTimeout(()=>URL.revokeObjectURL(url),1000);
+    };
+    render();
   }
   const fromHash=()=>show(location.hash?Number(location.hash.slice(1)):-1);
   for(const [title,id] of examples){

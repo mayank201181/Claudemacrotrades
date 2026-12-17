@@ -127,6 +127,10 @@ def build():
     verify_v2()
     facts = {k:write_fact(k) for k in SOURCES}
     legacy()
+    flatten(facts)
+
+
+def flatten(facts):
     flat = {}
     for name, sections in TARGETS.items():
         path = ROOT/(name+".csv")
