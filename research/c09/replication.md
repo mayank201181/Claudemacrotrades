@@ -386,3 +386,32 @@ The 42 FRED captures in `$MARKETS` use the listed observation ranges. They are p
 ```sh
 python research/c09/market_checks.py --work "$C09_WORK" --source "$MARKETS" --check
 ```
+
+### Daily curve availability
+
+**Q12 and Q15 share two timing risks.** The 31 July 1998 case accounts for the same large rally in both questions. The 31 January 2006 case relies on the curve having switched sign from the previous decision. Neither episode has documentation of both scheduled closes on time in the dated sources below. These are checks on the daily state, separate from L2's monthly turn.
+
+| Daily 2s10s condition | US onsets | Exact dated support at onset | Both that month and previous month |
+|---|---:|---:|---:|
+| Q12 | 22 | 8 | 6 |
+| Q15 | 25 | 9 | 8 |
+| Q20 | 17 | 6 | 5 |
+| Total | 64 | 23 | 19 |
+
+The 64 uses occur on 54 dates. Both dates matter for distinguishing a fresh onset from an existing run. On 16 December 2026 the latest scheduled close and the previous month's observation are documented for all three questions. The direct spread and both component series support the sign. This is a date check. It cannot certify availability before the same day's equity close. The measured move starts at the first strictly later close.
+
+* On **31 July 1998**, the latest available weekly issue in this archive was dated 27 July. Its closing pair for 24 July still gave a nonpositive spread. The [3 August issue](https://www.federalreserve.gov/releases/h15/19980803/) shows the required positive 30 July spread. That issue is dated the entry day. The daily update could have appeared earlier. This question is material to the size of false alarms, since both series count the same +51.90% Nasdaq move.
+* On **30 December 2005**, both the weekly issue and the latest ALFRED pair ended on 23 December and showed a positive spread. The original state used 29 December and was nonpositive. The [3 January issue](https://www.federalreserve.gov/releases/h15/20060103/) documents the latter. The component pair appears in ALFRED on 4 January. By the next decision on 31 January both the latest available and the scheduled signs were positive. The earlier gap therefore bears on whether this was a switch.
+* Three other latest ALFRED pairs disagree with the scheduled sign, in March, June and July 2006. None coincides with a mapped slope onset or its previous month. The 31 July weekly issue confirms the scheduled July close by that decision. The October 2012 case uses a scheduled date during the [Board closure](https://www.federalreserve.gov/feeds/h15.html). ALFRED records the exact pair on 1 November. The last available pair as of 31 October gives the same sign.
+
+**How to read [slope_review.csv](slope_review.csv).** Each row names the original close and its modelled availability. The `uses` and `prior_for` fields link the date to each affected question. The partial cut has its own row and is excluded from the table above. A dated weekly bulletin, both ALFRED components or the direct ALFRED spread must show the exact scheduled observation by the decision date to enter `exact_sources`. A blank means no such verification. Matching an older sign or a later publication does not qualify. These checks do not change any dates, states or grades.
+
+1. [Treasury](https://home.treasury.gov/system/files/276/yield-curve-rates-1990-2021.csv) and five annual files cover 9,245 common days from 1990. Both components match the staged final history throughout, including 444 scheduled closes. The [current methodology](https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics/treasury-yield-curve-methodology) describes usual availability by 6 pm Eastern time and allows delays. A retrospective download gives no individual historical release timestamp.
+2. The 451 dated weekly Board issues span June 1996 to September 2016. Both components agree with Treasury on 2,147 of 2,148 printed days. The 2-year figure differs on 28 May 2008, with no sign difference. All 243 scheduled observations found there match exactly, but only 35 issues were in hand by the decision. A blank weekly field can mean the following issue fell beyond coverage. The prior-week columns use a bulletin published that week by the decision. Bulletin dates come from the document, including replacements. The 28 April 2014 folder contains a 1 May issue. This check has no historical copies of the web-only daily updates.
+3. ALFRED's daily component history of vintages begins on 28 June 2005 for [DGS2](https://alfred.stlouisfed.org/series?seid=DGS2) and [DGS10](https://alfred.stlouisfed.org/series?seid=DGS10). On 175 of 259 decisions the exact pair is present. For the other 84 the replay checks each following calendar day until both appear, a delay of one to seven days. Both components agree with the final history on first observation in this search. All 31 uses in range have the same sign on the latest available pair, even though 12 lack the intended close in those two tables. The [direct spread](https://alfred.stlouisfed.org/series?seid=T10Y2Y) starts on 27 January 2014 and agrees at all 156 decisions in range. It covers one additional date, 31 December 2021.
+
+[Source hashes and URLs](slope_inputs.csv.gz) · [Replay](slope_history.py). Put Treasury CSVs and timing pages in `$SLOPE`, Board HTML under `board/`, and ALFRED snapshots under `raw/` for decision dates or `late/` for subsequent checks. Group the latter in JSON dictionaries keyed by complete URL with CSV text values, including the header and one final LF. Repeat the Treasury comparison from the staged file used for [US market states](#checking-us-market-states-and-endpoints). Hash changes in raw pages can reflect navigation changes. The Board table hashes isolate the printed portion.
+
+```sh
+python research/c09/slope_history.py --work "$C09_WORK" --source "$SLOPE" --check
+```

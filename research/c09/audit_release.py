@@ -1228,6 +1228,93 @@ def market_replay():
     print("All 684 US state dates reconciled. On original endpoints, 142/142 comparable mapped uses agree.")
 
 
+def slope_replay():
+    """Check observation dates, dated evidence and previous-state coverage in the signed panel."""
+    with gzip.open(ROOT/"slope_inputs.csv.gz", "rt") as f:
+        source = list(csv.DictReader(f))
+    assert len(source) == len({r["url"] for r in source}) == len({r["name"] for r in source})
+    assert Counter(r["source"] for r in source) == {
+        "Board": 451, "ALFRED DGS10": 450, "ALFRED DGS2": 450, "ALFRED T10Y2Y": 156,
+        "Treasury": 6, "timing": 2}
+    board = {}
+    snapshots = set()
+    for item in source:
+        assert re.fullmatch("[a-f0-9]{64}", item["sha256"])
+        url = item["url"]
+        if item["source"] == "Board":
+            assert url == "https://www.federalreserve.gov/releases/h15/"+item["name"][4:12]+"/"
+            assert re.fullmatch("[a-f0-9]{64}", item["table_sha256"])
+            assert item["last"] < item["issue"] and item["issue"] not in board
+            board[item["issue"]] = item
+        elif item["source"].startswith("ALFRED"):
+            code = item["source"].split()[1]
+            assert url.startswith(f"https://alfred.stlouisfed.org/graph/alfredgraph.csv?id={code}&vintage_date="
+                                  +item["issue"]+"&cosd=")
+            assert item["last"] <= item["issue"]
+            snapshots.add((code, item["issue"]))
+        else:
+            assert url.startswith(("https://home.treasury.gov/", "https://www.federalreserve.gov/"))
+    assert sum(int(r["observations"]) for r in board.values()) == 2148
+    assert sum(int(r["observations"]) for r in source if r["source"] == "Treasury") == 9245
+    states = keyed("state_review", "date")
+    data = keyed("slope_review", "date")
+    assert len(data) == 607 and list(data) == [k for k, r in states.items() if r["slope_pos"]]
+    uses, prior = defaultdict(list), defaultdict(list)
+    for r in rows("turn_attribution"):
+        if r["state"] == "slope_pos":
+            uses[r["decision"]].append(r["id"])
+            prior[r["prior"]].append(r["id"])
+    last = False
+    need, mismatches = set(), set()
+    counts = Counter()
+    for d, r in data.items():
+        assert r["close"] == states[d]["slope_close"] < r["scheduled"] == states[d]["slope_available"] <= d
+        assert r["positive"] == states[d]["slope_pos"] and r["partial"] == states[d]["partial"]
+        assert r["uses"] == "|".join(sorted(uses[d])) and r["prior_for"] == "|".join(sorted(prior[d]))
+        assert r["treasury_equal"] == ("1" if r["close"] >= "1990" else "")
+        support = []
+        if r["weekly_issue"]:
+            issue = board[r["weekly_issue"]]
+            assert issue["first"] <= r["close"] <= issue["last"] and r["weekly_equal"] == "1"
+            assert (r["weekly_at_decision"] == "1") == (r["weekly_issue"] <= d)
+            if r["weekly_issue"] <= d:
+                support.append("weekly")
+        if r["prior_week_issue"]:
+            assert board[r["prior_week_issue"]]["last"] == r["prior_week_last"] < r["prior_week_issue"] <= d
+        if d >= "2005-06-28":
+            delay = (date.fromisoformat(r["pair_close_seen"])-date.fromisoformat(d)).days
+            assert delay == int(r["pair_wait_days"]) and 0 <= delay <= 7 and r["pair_equal_when_seen"] == "1"
+            assert (r["pair_at_decision"] == "1") == (delay == 0) == (r["pair_last"] == r["close"])
+            for code in ("DGS2", "DGS10"):
+                for add in range(delay+1):
+                    need.add((code, date.fromordinal(date.fromisoformat(d).toordinal()+add).isoformat()))
+            if delay == 0:
+                support.append("components")
+            if r["pair_last_positive"] != r["positive"]:
+                assert delay > 0 and not uses[d]
+                mismatches.add(d)
+        if d >= "2014-01-27":
+            assert r["spread_at_decision"] == r["spread_equal"] == "1" and r["spread_positive"] == r["positive"]
+            need.add(("T10Y2Y", d))
+            support.append("spread")
+        assert r["exact_sources"] == "|".join(support)
+        assert r["exact_this_and_prior"] == (str(int(last and bool(support))) if uses[d] else "")
+        if d != str(CUT):
+            for q in uses[d]:
+                counts[q] += 1
+                counts[q+"_this"] += bool(support)
+                counts[q+"_both"] += int(r["exact_this_and_prior"])
+        last = bool(support)
+    assert need == snapshots
+    assert mismatches == {"2005-12-30", "2006-03-31", "2006-06-30", "2006-07-31"}
+    assert counts == dict(Q12=22, Q12_this=8, Q12_both=6, Q15=25, Q15_this=9, Q15_both=8,
+                          Q20=17, Q20_this=6, Q20_both=5)
+    assert data["1998-07-31"]["prior_week_positive"] == "0" and data["1998-07-31"]["weekly_issue"] == "1998-08-03"
+    assert data["2005-12-30"]["prior_for"] == "Q12|Q15"
+    assert data[str(CUT)]["exact_sources"] == "components|spread" and data[str(CUT)]["exact_this_and_prior"] == "1"
+    print("Daily curve support across 64 historical uses reconciled. Both dates are documented for 19.")
+
+
 def archive(full):
     check = read("archive_audit")
     blocks = check["bootstrap_replay"]
@@ -1305,6 +1392,7 @@ def main():
     assigned_releases()
     fed_replay()
     market_replay()
+    slope_replay()
     archive(args.full)
     strict_count()
     score_range()

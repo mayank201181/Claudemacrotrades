@@ -274,6 +274,8 @@ For Q11 the US miss cost is unobserved. The held sample has 19 misses. A one-day
 
 **Four of five six-month equity downside conditions had a positive average change.** For Q12, NDX fell a median 6.73% on 14 hits and rose 18.53% on eight misses. The declines contributed −7.56 percentage points and the rallies +7.70 to the average of +0.14%. The single rally after 31 July 1998 contributed +2.36 points. It also appears in Q15.
 
+**That shared miss depends on a late curve move.** The latest weekly issue by 31 July still showed a nonpositive spread. The 3 August issue confirms the positive 30 July close used here. Earlier daily publication is possible. For Q12, Q15 and Q20 only 19 of 64 onsets have dated support in these archives for both the current and previous curve observations at the respective decisions. [Timing evidence](replication.md#daily-curve-availability) · [All decision dates](slope_review.csv)
+
 ![All 107 observations for the five 126-session equity questions. Only Q20 had a negative mean.](equity_paths.svg)
 
 **A correct endpoint can hide a move in the other direction.** Of 381 US hits, 295 had at least one close on the opposite side of the starting close. For Q09, 13 of the 17 declines had an interim gain. The median of the 17 peak gains was 0.96%, counting zero when SPX never rose above its starting close. SPX also closed below its starting value during three of the five misses. [Individual endpoints and extremes](odds_episodes.csv)
