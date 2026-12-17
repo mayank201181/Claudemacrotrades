@@ -609,6 +609,28 @@ The `fed_YYYYMM` columns name the archived Git snapshots. `bbe` uses the ECB wor
 python research/c09/pmi_formula.py --historical "$HISTORICAL" --check
 ```
 
+### What the Fed plotted
+
+**Two older PMI histories put the upturn one month earlier in 1985 and two earlier in 2001.** On the C08 schedule that moves the first case from 1 March to 1 February, 241 days before the IP trough. The second moves from 1 September to 1 July, 183 days before the trough. Both still fall in the original window. The figures come from the [November 2002](https://www.federalreserve.gov/monetarypolicy/files/FOMC20021106gbsup20021101.pdf#page=21) and [May 2003](https://www.federalreserve.gov/monetarypolicy/files/FOMC20030506gbsup20030502.pdf#page=17) Greenbook supplements. They show histories as staff plotted them later. They cannot verify contemporaneous release dates.
+
+| History | L1 assigned upturn on same schedule | L1 first alarm on same schedule | Main difference |
+|---|---:|---:|---|
+| ECB replication workbook | 10/11 | 24/26 | 1997 and 2001 first alarms |
+| November 2002 charts | 3/5 | 9/12 | 1985, 1997 and 2001 first alarms |
+| May 2003 charts | 3/5 | 10/13 | 1985, 2001 and 2003 first alarms |
+| [August 2008 charts](https://www.federalreserve.gov/monetarypolicy/files/FOMC20080805gbsup20080801.pdf#page=15) | 3/3 | 4/4 | All covered headline assignments agree |
+
+Each denominator counts original assessments covered by that history. The same event can appear in several rows. For the first alarm scheduled on 1 March 2003, the May 2003 figure places the upturn in the preceding assessment. The August 2008 figure and the nine 2004–08 exports agree with C08. These are checks on the assigned months only. No episode or alarm was reselected.
+
+* The August 2008 chart puts Q11's new-orders downturn on the October 2007 schedule, a month earlier but still in range. For Q16 the November 2002 prices-paid chart supports both the July 2000 and May 2001 assessments. The May 2003 chart shows neither downturn on the assigned date. It still shows an earlier one in the first window. The second window has no downturn in that chart. The May 2003 chart explicitly labels prices paid as unadjusted. The earlier figure has a general seasonal-adjustment heading. Comparability of these two histories is uncertain.
+* The [chart index](pmi_charts.csv) gives the PDF page, series, plotted range, omissions and correlation with the 2014 archive. Read the original vector coordinates with pypdf and compare them with Poppler's SVG paths. All 1,635 vertices retained by both parsers agree on month and relative height within the plotting grid. Poppler omits one of 1,636 points. A missing PDF vertex anywhere in a seven-month assessment gives `gap`. No interpolation.
+* The turn test compares three-month means, so the chart's vertical offset and positive scale cancel. Cancel shared months before bounding each difference. Allow one plotting increment (0.24 PDF points) either way per remaining ordinate. If the sign is ambiguous, report `unclear`. There are 1,293 comparisons across four series and three documents. Of those, 46 cross gaps and 41 are ambiguous. The sign agrees on 1,168 of 1,206 resolved comparisons, including neutral assessments.
+* [The signs](pmi_chart_signs.csv) use the same date keys and convention as the formula table. `bbe` extends the headline check back through the available ECB workbook. Blanks mean no comparison. The [calculation](pmi_charts.py) needs the same folder as the formula check, pypdf and `pdftocairo`. The documents and their hashes are in the [existing inventory](pmi_documents.csv).
+
+```sh
+python research/c09/pmi_charts.py --historical "$HISTORICAL" --check
+```
+
 ### Two archives of initial monthly industrial production growth
 
 **All 13 L3 releases assigned to a dollar peak agree on their date and sign.** So do all 32 of the 61 first alarms with a complete first-print history. The other 29 predate the common history. The archives also agree on all 23 Q10 and 22 Q12 historical assignments and both of their 16 December readings. This checks the input to those cases. The matching dates and forward results stay fixed.

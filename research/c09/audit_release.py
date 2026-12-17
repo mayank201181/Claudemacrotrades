@@ -1225,7 +1225,48 @@ def pmi_replay():
         assert r["fed_200806"] == r["fed_200811"] == "1"
     assert all(panel["2003-01-01"][k] == "1" for k in editions)
     assert [k for k in editions if panel["2003-07-01"][k] == "1"] == ["fed_200509", "fed_200511"]
+    manufacturing_charts(documents, panel)
     print("Four L1 assignments checked against nine archived manufacturing histories and two weight schedules.")
+
+
+def manufacturing_charts(documents, panel):
+    """Reconcile the vintage chart comparisons, including omitted and indeterminate points."""
+    release = keyed("ism_timing", "signal", "reference")
+    tape = keyed("pmi_chart_signs", "signal", "reference")
+    charts = keyed("pmi_charts", "issue", "signal")
+    assert len(tape) == 996 and len(charts) == 12
+    for key, r in tape.items():
+        assert all(r[k] == release[key][k] for k in r.keys() & release[key].keys())
+        if key[0] == "L1" and key[1] in panel:
+            assert r["bbe"] == panel[key[1]]["bbe"]
+    for (issue, signal), src in charts.items():
+        assert documents[src["file"]]["role"] == "method" and src["file"].endswith(".pdf")
+        assert .98 < float(src["correlation_2014"]) <= 1
+        assert int(src["vertices"])-int(src["poppler_vertices"]) in (0, 1)
+        values = [r for (s, _), r in tape.items() if s == signal and r[issue]]
+        counts = Counter(r[issue] for r in values)
+        assert counts.keys() <= {"-1", "0", "1", "gap", "unclear"}
+        assert all(src["first"] <= r["reference"][:7] <= src["last"] for r in values)
+        assert int(src["assessments"]) == len(values)
+        assert int(src["gaps"]) == counts["gap"] and int(src["unclear"]) == counts["unclear"]
+        assert int(src["resolved"]) == len(values)-counts["gap"]-counts["unclear"]
+        assert int(src["agree"]) == sum(r[issue] == r["direction"] for r in values)
+    assert [sum(int(v[k]) for v in charts.values()) for k in
+            ("vertices", "poppler_vertices", "assessments", "gaps", "unclear", "resolved", "agree")] == [
+                1636, 1635, 1293, 46, 41, 1206, 1168]
+    for issue, hits, first in (("nov02", (3,5), (9,12)), ("may03", (3,5), (10,13)),
+                               ("aug08", (3,3), (4,4)), ("bbe", (10,11), (24,26))):
+        for flag, counts in (("l1_hit", hits), ("l1_first", first)):
+            spans = [r[issue] for r in tape.values() if r[flag] == "1" and r[issue]]
+            assert (spans.count("1"), len(spans)) == counts
+    for issue in ("nov02", "may03"):
+        for earlier, original in (("1984-12", "1985-01"), ("2001-05", "2001-07")):
+            assert tape["L1", earlier+"-01"][issue] == "1" and tape["L1", original+"-01"][issue] == "0"
+    assert tape["L1", "2002-12-01"]["may03"] == "1" and tape["L1", "2003-01-01"]["may03"] == "0"
+    assert (tape["1554", "2007-08-01"]["aug08"], tape["1554", "2007-09-01"]["aug08"]) == ("-1", "0")
+    for ref in ("2000-05-01", "2001-03-01"):
+        obs = tape["1445", ref]
+        assert obs["onset_uses"] == "Q16" and obs["nov02"] == obs["direction"] == "-1" and obs["may03"] == "0"
 
 
 def ip_replay():
