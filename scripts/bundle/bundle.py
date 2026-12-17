@@ -449,6 +449,9 @@ def deskpack(now=None):
         mod.main() if now is None else mod.main(now)
     lines, skip = [], False
     for ln in buf.getvalue().splitlines():
+        if ln.startswith("C CFTC · "):
+            lines.append(ln if len(ln) <= 240 else "C CFTC · malformed line withheld")
+            continue
         # The desk pack's own "2 VOL" section dates rows by the file's as_of only; section 2c above carries the same
         # readings with each observation's date, so the duplicate is dropped here (Codex P1, PR #494).
         if ln.startswith("2 VOL"):

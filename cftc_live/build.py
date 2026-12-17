@@ -68,6 +68,7 @@ MARKETS = [
     ("DJIA", "Dow consolidated", "12460+", "Equities", "US", "tff", "E-mini equivalents"),
     ("RTY", "Russell 2000 E-mini", "239742", "Equities", "US", "tff", ""),
     ("NKY", "Nikkei 225 (USD, CME)", "240741", "Equities", "Asia", "tff", ""),
+    ("NKY_JPY", "Nikkei 225 (JPY, CME)", "240743", "Equities", "Asia", "tff", "yen-denominated CME contract"),
     ("MSEM", "MSCI EM (ICE)", "244042", "Equities", "Global", "tff", ""),
     ("MSEAFE", "MSCI EAFE (ICE)", "244041", "Equities", "Global", "tff", ""),
     ("VIX", "VIX futures", "1170E1", "Equities", "Vol", "tff", "long = long vol"),
@@ -95,6 +96,12 @@ GROUPS = {
     "cm": ("legacy", "comm_positions_long_all", "comm_positions_short_all", "Commercial (legacy)"),
 }
 
+# Socrata field spellings are literal (including "postions" and the double underscore).
+# Spreading is reported separately, never added to either outright leg.
+SPREAD = {"lev": "lev_money_positions_spread", "am": "asset_mgr_positions_spread",
+          "dealer": "dealer_positions_spread_all", "nc": "noncomm_postions_spread_all",
+          "mm": "m_money_positions_spread", "sd": "swap__positions_spread_all"}
+
 S = requests.Session()
 S.headers["User-Agent"] = "macro-desk-cftc-tab/1.0"
 
@@ -114,9 +121,11 @@ def get_csv(ds, params, tries=6):
 
 def fetch(report, codes):
     cols = {DATE, CODE, "open_interest_all"}
-    for g in GROUPS.values():
+    for k, g in GROUPS.items():
         if g[0] == report:
             cols |= {g[1], g[2]}
+            if k in SPREAD:
+                cols.add(SPREAD[k])
     where = f"{CODE} in({','.join(repr(c) for c in sorted(codes))}) AND {DATE} >= '{SINCE}T00:00:00.000'"
     frames, off = [], 0
     while True:
@@ -208,19 +217,141 @@ def week_ago(dates):
     return best[0] if best else None
 
 
+def week(d):
+    day = dt.date.fromisoformat(d)
+    return (day.toordinal() - 1) // 7  # Monday = day 1
+
+
+def counts(values):
+    return [int(v) if pd.notna(v) and math.isfinite(v) and v >= 0 and int(v) == v else None
+            for v in values]
+
+
+def checked(df):
+    """A page overlap is harmless. Conflicting revisions have no reliable precedence."""
+    df = df.drop_duplicates()
+    if df.duplicated([CODE, DATE]).any():
+        raise ValueError("conflicting COT reports for the same contract and date")
+    return df
+
+
+def eligible_oi(primary, own, longs, shorts, spreads):
+    # Compare original denominators before casting legacy output fields to integers.
+    return [a if a and a == b and l is not None and s is not None and sp is not None
+            and max(l, s) + sp <= a else None
+            for a, b, l, s, sp in zip(primary, own, longs, shorts, spreads or [0]*len(primary))]
+
+
+def decompose(dates, wi, wa, oi, longs, shorts, spreads):
+    """Two baselines. Explain the numerator at old OI, then revalue today's net at new OI."""
+    def valid(i):
+        return i is not None and oi[i] and longs[i] is not None and shorts[i] is not None
+
+    if not valid(-1):
+        return {}
+    # Only prior weeks enter the reference sample. Same nearest-week rule at each historical date.
+    weekly = []
+    for i in wi[:-1][-156:]:
+        if week(dates[-1]) - week(dates[i]) > 156:
+            continue
+        # A bounded slice suffices since there is at most one report per date.
+        start = max(0, i - 10)
+        j = week_ago(dates[start:i+1])
+        if j is not None:
+            j += start
+            if valid(i) and valid(j) and week(dates[i]) == week(dates[j]) + 1:
+                weekly.append((longs[i] - longs[j], shorts[i] - shorts[j]))
+    out = {"n": len(weekly)}
+    for label, j in (("last", len(dates)-2 if len(dates) > 1 else None), ("week", wa)):
+        if not valid(j):
+            continue
+        dl, ds = longs[-1] - longs[j], shorts[-1] - shorts[j]
+        legs = 100 * (dl - ds) / oi[j]
+        denominator = 100 * (longs[-1] - shorts[-1]) * (1/oi[-1] - 1/oi[j])
+        out[label] = {
+            "from": dates[j], "long": dl, "short": ds, "oi": oi[-1] - oi[j],
+            "spread": (spreads[-1] - spreads[j] if spreads and
+                       spreads[-1] is not None and spreads[j] is not None else None),
+            "net_pp": round(legs + denominator, 4), "legs_pp": round(legs, 4),
+            "oi_pp": round(denominator, 4),
+            "long_p": pct_rank([l for l, _ in weekly] + [dl]) if len(weekly) >= 125 else None,
+            "short_p": pct_rank([s for _, s in weekly] + [ds]) if len(weekly) >= 125 else None,
+        }
+    return out
+
+
+def joint_ranks(h, calendar, end):
+    """Use the same 156 weekly closes for all three taxonomies. No fallback to an earlier release."""
+    keys = ("lev", "am", "nc")
+    window = [calendar.get(i) for i in range(end-155, end+1)]
+    dates = [d for d in window if d and all(d in h.get(k, {}) for k in keys)]
+    out = {"n": len(dates), "missing": 156-len(dates), "d": window[-1]}
+    if len(dates) == 156:
+        # Compute spread before rounding, and roll the whole reference window back for Δ4w.
+        ranks = {}
+        for k in keys:
+            values = [h[k][d] for d in dates]
+            ranks[k] = 100 * sum((v < values[-1]) + 0.5*(v == values[-1]) for v in values[:-1]) / 155
+        out["p"] = {k: round(v, 1) for k, v in ranks.items()}
+        out["gap"] = round(max(ranks.values()) - min(ranks.values()), 4)
+    return out
+
+
+def compare_markets(rows, history, report_date):
+    from statistics import median
+    end = week(report_date)
+    calendar = {week(d): d for d in sorted({d for h in history.values() for d in h["dates"]})}
+    for r in rows:
+        if r["report"] != "tff":
+            continue
+        h = history[r["key"]]
+        now, prev = (joint_ranks(h, calendar, i) for i in (end, end-4))
+        now.update(prev_d=prev["d"], prev_n=prev["n"])
+        if "gap" in now and "gap" in prev:
+            now["chg4"] = round(now["gap"] - prev["gap"], 4)
+        r["joint"] = now
+
+    # Same exact dates and same category (leveraged funds). Never sum or splice contract counts.
+    keys = ("NKY", "NKY_JPY")
+    dates = [calendar[i] for i in range(end-155, end+1) if i in calendar]
+    pair = {"d": report_date, "contracts": {}}
+    common = set(dates)
+    for key in keys:
+        h = history.get(key, {})
+        own = [d for d in h.get("dates", []) if end-155 <= week(d) <= end]
+        obs = [d for d in own if d in h.get("lev", {})]
+        common.intersection_update(obs)
+        pair["contracts"][key] = {
+            "d": max(h.get("dates", []), default=None),
+            "reports": len(own), "n": len(obs),
+            "covered": len(obs) >= 125 and report_date in obs,
+        }
+    common = sorted(common)
+    pair.update(n=len(common), last=common[-1] if common else None)
+    for key, c in pair["contracts"].items():
+        if not common:
+            continue
+        h = history[key]
+        oi = [h["oi"][d] for d in common]
+        c.update(oi=oi[-1], median_oi=median(oi))
+        if len(common) >= 125 and all(x["covered"] for x in pair["contracts"].values()):
+            c.update(oi_p=pct_rank(oi), lev_p=pct_rank([h["lev"][d] for d in common]))
+    return pair
+
+
 def build(out_dir):
     now = dt.datetime.now(dt.timezone.utc)
     by_report = {"tff": set(), "legacy": set(), "disagg": set()}
     for m in MARKETS:
         by_report[m[5]].add(m[2])
         by_report["legacy"].add(m[2])
-    data = {r: fetch(r, codes) for r, codes in by_report.items()}
+    data = {r: checked(fetch(r, codes)) for r, codes in by_report.items()}
 
-    rows, hist, latest_all = [], {}, []
+    rows, hist, latest_all, history = [], {}, [], {}
     for key, name, code, asset, grp, report, note in MARKETS:
         frames = {}
         for r in ("legacy", report):
-            df = data[r][data[r][CODE] == code].drop_duplicates(DATE).set_index(DATE).sort_index()
+            df = data[r][data[r][CODE] == code].set_index(DATE).sort_index()
             frames[r] = df
         base = frames[report]
         if base.empty:
@@ -232,6 +363,7 @@ def build(out_dir):
         wa = week_ago(dates)            # report about one week back, for the one-week change
         wdates = [dates[i] for i in wi]
         oi_all = [int(v) if pd.notna(v) else None for v in base["open_interest_all"]]
+        primary = counts(base["open_interest_all"])
         oi = [oi_all[i] for i in wi]
         oi_present = [v for v in oi if v is not None] if oi[-1] is not None else []
 
@@ -240,6 +372,7 @@ def build(out_dir):
 
         g_keys = (["lev", "am", "dealer"] if report == "tff" else ["mm", "pm", "sd"]) + ["nc", "cm"]
         groups, h = {}, {"d": wdates[-260:], "oi": oi[-260:]}
+        matched = history[key] = {"dates": wdates, "oi": dict(zip(wdates, oi))}
         for gk in g_keys:
             rep, lc, sc, _ = GROUPS[gk]
             df = frames[rep].reindex(dates)
@@ -290,6 +423,15 @@ def build(out_dir):
                 ratio = report_spans(poi_dates, {"3y": WIN["3y"]})
                 if ratio and ratio["3y"] != g["spans"].get("3y"):
                     g["poi_span"] = ratio["3y"]
+            # A missing release or conflicting Legacy denominator cannot explain a TFF change.
+            own_oi = counts(df["open_interest_all"])
+            ls, ss = counts(lng), counts(sht)
+            spread = counts(df[SPREAD[gk]]) if SPREAD.get(gk) in df else []
+            clean = eligible_oi(primary, own_oi, ls, ss, spread)
+            g["attribution"] = decompose(dates, wi, wa, clean, ls, ss, spread)
+            if gk in ("lev", "am", "nc"):
+                matched[gk] = {dates[i]: (ls[i] - ss[i]) / clean[i] for i in wi
+                               if clean[i] and ls[i] is not None and ss[i] is not None}
             groups[gk] = g
             h[gk] = [None if pd.isna(v) else int(v) for v in net.iloc[-260:]]
         rows.append({
@@ -310,7 +452,11 @@ def build(out_dir):
 
     report_date = max(latest_all)
     exp, rel = expected_report(now)
+    upcoming = [release_utc(dt.date.fromisoformat(report_date) + dt.timedelta(days=i)) for i in range(1, 15)]
+    next_release = min((t for t in upcoming if t), default=None)
     meta = {
+        "nikkei": compare_markets(rows, history, report_date),
+        "next_release_utc": next_release.isoformat() if next_release else None,
         "generated": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "report_date": report_date,
         "expected_report": exp, "expected_release_utc": rel,
         "lagging": sorted(r["key"] for r in rows if r["d"] < report_date),
@@ -324,6 +470,17 @@ def build(out_dir):
         "series": "statistics and charts use one report per week (the last of each Monday-Sunday week); "
                   "chg = one-week change, chg_last = change since the previous report",
     }
+    # Preserve the existing fields even if an unscheduled edition arrives.
+    # New comparisons require a release known at generation time.
+    pos = dt.date.fromisoformat(report_date)
+    release = release_utc(pos)
+    if not exp or report_date > exp or (pos >= SEMIWEEKLY_FROM and (not release or release > now)):
+        meta.pop("nikkei")
+        for row in rows:
+            if "joint" in row:
+                row["joint"] = {}
+            for g in row["g"].values():
+                g["attribution"] = {}
     import os
     os.makedirs(out_dir, exist_ok=True)
     with open(f"{out_dir}/cftc.json", "w") as f:

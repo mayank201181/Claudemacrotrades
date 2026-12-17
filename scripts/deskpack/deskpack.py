@@ -201,6 +201,37 @@ def pct10(row):
     return row.get("pct") if p is None else p
 
 
+def cftc_line(now):
+    """One non-Treasury gap. Print matched ranks only before the next scheduled release."""
+    try:
+        data = get("cftc-data/cftc.json", timeout=12)
+        m = data["meta"]
+        date = dt.date.fromisoformat(m["report_date"]).isoformat()
+        title = f"C CFTC · {date}"
+        if (m.get("expected_report") != date or not m.get("next_release_utc") or
+                not dt.datetime.fromisoformat(m["expected_release_utc"]) <=
+                dt.datetime.fromisoformat(m["generated"].replace("Z", "+00:00")) <= now <
+                dt.datetime.fromisoformat(m["next_release_utc"])):
+            return title + " · stale or unverified release, comparisons withheld"
+        eligible = []
+        for r in data["rows"]:
+            j = r.get("joint", {})
+            if (r.get("grp") == "UST" or r["d"] != date or j.get("d") != date or
+                    j.get("n") != 156 or j.get("prev_n") != 156 or not re.fullmatch("[A-Z0-9_]{1,16}", r["key"])):
+                continue
+            p = [j["p"][k] for k in ("lev", "am", "nc")]
+            if all(0 <= x <= 100 for x in p + [j["gap"]]) and -100 <= j["chg4"] <= 100:
+                eligible.append((j["gap"], r["key"], p, j["chg4"], dt.date.fromisoformat(j["prev_d"])))
+        if not eligible:
+            return title + " · no complete joint comparison"
+        gap, key, p, delta, prev = max(eligible)
+        return (f"{title} · widest non-Treasury net/OI rank gap with Δ4w · {key} {gap:.1f} pts "
+                f"({delta:+.1f} vs {prev}) · lev/AM/Legacy NC {'/'.join(f'{v:.1f}' for v in p)} "
+                "on 156 common weeks, categories overlap")
+    except Exception:
+        return f"C CFTC · unavailable as of {now.date()} UTC"
+
+
 def countries(today, out, index):
     try:
         d = get("countries-data/countries.json", timeout=120)
@@ -584,6 +615,7 @@ def main(cutoff=None):
     print()
     print("0 INDEX (data branches; the Drive and email inputs are checked by the run's own searches)")
     print("\n".join("- " + x for x in index))
+    print(cftc_line(cutoff.astimezone(dt.timezone.utc)))
     print()
     print("1 COUNTRIES (20-country page, Astra A29-A46)")
     print("\n".join(sec1))
