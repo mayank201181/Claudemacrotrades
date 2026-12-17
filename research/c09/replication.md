@@ -2,6 +2,10 @@
 
 **All three primary episode estimates and all 195 prespecified discovery rows agreed.** The two implementations also agreed on which of 780,000 simulated values were defined. The largest absolute difference on a defined draw was 2.23 × 10⁻¹⁵ or less. This comparison covers the audit run of the discovery calculation on the specified menus. Full-family selection, transfer and grading are separate questions.
 
+## Repeating the original search
+
+The [A1 replication](replay_selection.md) matched all 14,840 rows on 25 fields, the 15 original selections in order and all 3,000 shifted leaders. The sum of the top three reached the observed sum on 871 draws. The [sealed record](replay_selection_seal.json) precedes the replicator's comparison with the production null. Two runs yielded identical files.
+
 ## Three original US comparisons
 
 The independent [A2 estimates](replication.csv) were sealed on 17 December 2026 at 06:40:30 UTC, before the replicator read the study's estimates or analysis implementation. Against [the three primaries](primary.csv), all counts and lag quartiles matched exactly. Rates, lift and standard errors expressed as fractions, matched p, t and stepdown p all agreed within 10⁻¹². The small differences reflect CSV precision.
@@ -76,6 +80,8 @@ The replays import no analysis functions from the production run. They do share 
 ## Checks against the completed discovery run
 
 The completed sweep produced the same statistics as the earlier audit menus on all 195 rows. Only the internal storage offsets changed. The production and audit draw files have the same SHA-256, `db3855ef47b6f875ecaf37aa18f782c59281407f9a5b4bfd7592c722334aafcb`. Comparing the independent estimates and draws against the completed sweep regenerated [the original comparison table](replication_b.csv) byte for byte. The separate [full-grid audit](replay_full.md) covers all 11,350,976 cells and records the small precision differences in thin-sample moment estimates.
+
+The [independent rotation and state replay](replay_null.md) also covers every discovery row. All 3,003 leader IDs agreed on the real data and 1,000 shifts. The cell-by-cell counts of valid and exceeding rotations and state shuffles all agreed.
 
 ### Independent selection order
 

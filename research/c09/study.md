@@ -22,7 +22,7 @@ The inferred trough or peak belongs to its economic date. Confirmation came a me
 
 ## A1 and A2 | How often would the scan do this by chance?
 
-The pinned [C08 screen](https://github.com/mayank201181/Claudemacrotrades/tree/8846f188b0bd13b90871bacee41f002330182bb3/research/c08) ranked 3,710 combinations on four samples, 14,840 rows, within an original 87,291-test family. The subsequent joint supplement raised the full count to 1,121,205 without reranking the 15. The [reconstruction](replay_checks.csv) matched all 252,280 reported fields. Its 37 qualifying rows yielded 25 distinct series and economy pairs.
+The pinned [C08 screen](https://github.com/mayank201181/Claudemacrotrades/tree/8846f188b0bd13b90871bacee41f002330182bb3/research/c08) ranked 3,710 combinations on four samples, 14,840 rows, within an original 87,291-test family. The subsequent joint supplement raised the full count to 1,121,205 without reranking the 15. The [reconstruction](replay_checks.csv) matched all 252,280 checked fields. Its 37 qualifying rows yielded 25 distinct series and economy pairs. A separate [independent replication](replay_selection.md) matched 25 fields per row, all 15 selected IDs and all 3,000 shifted leaders.
 
 | ID | Original ranking score | Rank p | Max p | Exact episode p | Simulated episode p | Three-way RW p | Assigned transfer pp | Grade · old label |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
