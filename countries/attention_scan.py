@@ -217,16 +217,25 @@ def build(root):
     by_country = {}
     for r in doc["rows"]:
         by_country.setdefault(slug(r["c"]), []).append(r)
-    found = []
+    found, aliases = [], {}
     for path, data in histories(root):
         for r in by_country.get(path.stem, ()):
             source = snap["series"].get(f"{r['c']}/{r['i']}")
             found.extend(candidates(r, source, data.get(r["i"]), doc))
-    # The global FAO line is repeated across the dashboard. Keep one jump.
+            # Markets and FX detail can repeat one fixing. Distinct fixes,
+            # differently transformed histories and unverified copies stay separate.
+            if r["i"] == "fx_usd" and source and data.get("fx_usd") == data.get("fx_fix"):
+                fix = snap["series"].get(f"{r['c']}/fx_fix", {})
+                digest = source.get("evidence_sha256")
+                if (isinstance(digest, str) and re.fullmatch("[0-9a-f]{64}", digest)
+                        and digest == fix.get("evidence_sha256") and source.get("source_url")
+                        and source["source_url"] == fix.get("source_url")):
+                    aliases[f"{r['c']}|fx_usd"] = f"{r['c']}|fx_fix"
+    # Preserve the current row's native jump. The global FAO line also repeats.
     ranked = report(found, doc["as_of"], limit=len(found))
     unique = {}
     for row in ranked["rows"]:
-        key = "FAO_FOOD" if row["x"]["instrument"] == "FAO_FOOD" else row["id"]
+        key = "FAO_FOOD" if row["x"]["instrument"] == "FAO_FOOD" else aliases.get(row["id"], row["id"])
         unique.setdefault(key, row)
     return report(unique.values(), doc["as_of"], built_at=doc["fetch_utc"])
 

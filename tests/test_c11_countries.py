@@ -210,3 +210,36 @@ def test_count_one_global_line_and_limit_to_ten_current(tmp_path):
     doc = scan.build(tmp_path)
     assert doc["count"] == 13
     assert len(doc["rows"]) == 10 and not any(r["stale"] for r in doc["rows"])
+
+
+def test_one_jump_for_identical_publisher_fix_only(tmp_path):
+    rows, series, histories = [], {}, {}
+    for name in ("fx_fix", "fx_usd"):
+        r, s, h, doc = edition(country="Australia", name=name, freq="daily", count=400,
+                               block="markets", unit="AUD per USD", age=1)
+        r.update(session="XECB", lag_sessions=0, session_status="fresh")
+        s.update(source_url="https://example.invalid/fixing", evidence_sha256="b"*64)
+        rows.append(r)
+        series["Australia/" + name] = s
+        histories[name] = h
+    doc.update(rows=rows, sessions={"XECB": [doc["as_of"]]})
+    (tmp_path / "hist").mkdir()
+
+    def scan_ids():
+        snapshot = {k: doc[k] for k in ("as_of", "fetch_utc")}
+        (tmp_path / "countries.json").write_text(json.dumps(doc))
+        (tmp_path / "snapshot.json").write_text(json.dumps(dict(snapshot, series=series)))
+        (tmp_path / "hist/australia.json").write_text(json.dumps(histories))
+        return [item["id"] for item in scan.build(tmp_path)["rows"]]
+
+    assert scan_ids() == ["Australia|fx_fix"]
+    rows[0]["lag_sessions"] = 1
+    assert scan_ids() == ["Australia|fx_usd"]  # prefer the current alert
+    s["evidence_sha256"] = "a"*64
+    assert len(scan_ids()) == 2
+    s["evidence_sha256"] = "b"*64
+    s["source_url"] += "/other"
+    assert len(scan_ids()) == 2
+    s["source_url"] = series["Australia/fx_fix"]["source_url"]
+    histories["fx_fix"]["p"][0][1] += .01
+    assert len(scan_ids()) == 2
