@@ -3,7 +3,7 @@ import json
 import math
 from .expansion import catalogue, ROOT
 import sys
-from datetime import datetime, date, timezone
+from datetime import datetime, date, timezone, timedelta
 from pathlib import Path
 from .build import scope, FINDING, LABEL
 from . import diagnostics as diag
@@ -26,6 +26,8 @@ def validate(doc):
     fields = 'version generated_utc as_of week_end verdict scope finding origins daily weekly thresholds coverage'
     if 'issuer_http' in doc or 'excluded_issuers' in doc:
         fields += ' issuer_http excluded_issuers'
+    if 'matched_4w' in doc:
+        fields += ' matched_4w'
     keys(doc, fields)
     with diag.stage('audit_http'):
         excluded = doc.get('excluded_issuers', [])
@@ -43,6 +45,52 @@ def validate(doc):
         check_origins(doc, t)
     with diag.stage('audit_series'):
         check_series(doc, t)
+        if 'matched_4w' in doc:
+            check_matched(doc)
+
+
+def check_matched(doc):
+    m = doc["matched_4w"]
+    keys(m, "base prior_end end origins")
+    end = date.fromisoformat(doc["week_end"])
+    require(m["end"] == str(end) and m["prior_end"] == str(end - timedelta(weeks=4))
+            and m["base"] == str(end - timedelta(weeks=8)))
+    require(set(m["origins"]) == set(CLOCKS))
+
+    def count(n):
+        return type(n) is int and 0 <= n <= 5000
+
+    def amount(n):
+        return type(n) in (float, int) and math.isfinite(n)
+
+    for origin, q in m["origins"].items():
+        totals = "eligible matched entries excluded hedged global_count"
+        keys(q, totals + " prior latest reported_delta entry_delta exclusion_delta")
+        require(all(count(q[k]) for k in totals.split()))
+        require(q["matched"] + q["entries"] + q["excluded"] == q["eligible"])
+        for k, stop in (("prior", "base"), ("latest", "prior_end")):
+            v = q[k]
+            keys(v, "missing open_classes" + (" first last cash pct coverage" if q["matched"] else ""))
+            require(count(v["missing"]) and count(v["open_classes"]) and
+                    q["matched"] + v["missing"] <= v["open_classes"] <= q["eligible"])
+            if q["matched"]:
+                first, last = (date.fromisoformat(v[u]) for u in ("first", "last"))
+                cut = date.fromisoformat(m[stop])
+                require(cut - timedelta(days=14) <= first <= last <= cut and amount(v["cash"]) and amount(v["pct"]))
+                require(v["cash"] * v["pct"] >= 0)  # positive assets, either amount can round to zero
+                require(v["coverage"] is None if v["missing"] else amount(v["coverage"]) and 0 < v["coverage"] <= 100)
+        require(q["prior"]["open_classes"] + q["entries"] == q["eligible"])
+        require(q["latest"]["open_classes"] >= q["prior"]["open_classes"])
+        diff = (q["reported_delta"], q["entry_delta"], q["exclusion_delta"])
+        obs = [r["series"][origin]["value"] for r in doc["weekly"][-8:]]
+        if len(obs) != 8 or None in obs:
+            require(diff == (None, None, None))
+        else:
+            require(all(map(amount, diff)))
+            require((q["entries"] or diff[1] == 0) and (q["excluded"] or diff[2] == 0))
+            require(abs(sum(obs[4:]) - sum(obs[:4]) - diff[0]) < 1e-7)
+            fixed = q["latest"].get("cash", 0.) - q["prior"].get("cash", 0.)
+            require(abs(diff[0] - fixed - diff[1] - diff[2]) < 1e-7)
 
 
 def unique(items):

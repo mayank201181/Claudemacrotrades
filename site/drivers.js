@@ -38,11 +38,21 @@
       .dv-chips button { font: inherit; font-size: 12.5px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
       .dv-chips button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
       .dv-cell { display: block; white-space: nowrap; }
+      .dv-peer { border-bottom:1px solid var(--line); padding:6px 0; font-size:13px; line-height:1.5; }
+      .dv-peer p { margin:8px 0; }
       .dv-cell .muted { font-size: 11.5px; }
       .dv-detail td { background: var(--panel-2); }
       .dv-detail table.grid { font-size: 12.5px; } .dv-detail table.grid th { position: static; }
       .dv-bar { display: inline-block; height: 9px; vertical-align: middle; border-radius: 2px; }
       .dv-spark { vertical-align: middle; }
+      .dv-check { position:sticky; left:8px; margin:12px 0 4px; width:min(680px, calc(100vw - 56px));
+        font-size:13px; line-height:1.45; white-space:normal; overflow-wrap:anywhere; }
+      .dv-check time { white-space:nowrap; }
+      .dv-check p { margin:6px 0; }
+      .dv-check table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+      table.grid .dv-check :is(th,td) { padding:4px 2px; text-align:right; white-space:normal; font-size:12px; }
+      table.grid .dv-check th { position:static; }
+      table.grid .dv-check th:first-child { text-align:left; }
       .dv-sec { margin: 18px 0 6px; }`;
     document.head.appendChild(st);
   }
@@ -57,17 +67,22 @@
     return `<svg class="dv-spark" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true">${zero}<polyline fill="none" stroke="var(--accent)" stroke-width="1.4" points="${v.map((y, i) => `${X(i).toFixed(1)},${Y(y).toFixed(1)}`).join(' ')}"/><circle cx="${X(v.length - 1)}" cy="${Y(v[v.length - 1])}" r="2" fill="var(--accent)"/></svg>`;
   }
 
+  function ageBadge(date, ...symbols) {
+    const keys = [date, ...symbols].map(encodeURIComponent).join(' ');
+    return `<span data-dv-age="${keys}">${window.MacroDeskLagLabel?.(date, ...symbols) || ''}</span>`;
+  }
+
   function through(date, esc, ...symbols) {
-    return date ? `<span class="muted small">to ${esc(date)}</span> ${window.MacroDeskLagLabel?.(date, ...symbols) || ''}` : '';
+    return date ? `<span class="muted small">to ${esc(date)}</span> ${ageBadge(date, ...symbols)}` : '';
   }
 
   function dollarBox(d, t, esc) {
     const D = d.dollar || {}, R = D.regime || {}, L = [];
     const dxy = (d.targets || []).find((x) => x.key === 'DXY');
-    if (dxy) L.push(`<b>DXY</b> 1d ${mv(dxy.moves['1d'], '%')} · 1w ${mv(dxy.moves['1w'], '%')} · 1m ${mv(dxy.moves['1m'], '%')} · 3m ${mv(dxy.moves['3m'], '%')} <span class="muted small">to ${esc(dxy.last_date)}</span> ${window.MacroDeskLagLabel?.(dxy.last_date, dxy.key) || ''}`);
+    if (dxy) L.push(`<b>DXY</b> 1d ${mv(dxy.moves['1d'], '%')} · 1w ${mv(dxy.moves['1w'], '%')} · 1m ${mv(dxy.moves['1m'], '%')} · 3m ${mv(dxy.moves['3m'], '%')} <span class="muted small">to ${esc(dxy.last_date)}</span> ${ageBadge(dxy.last_date, dxy.key)}`);
     for (const r of D.rates || []) {
       L.push(`<b>2y USD−${esc(r.ccy)}</b> ${f(r.diff_bp, 0)}bp <span class="muted small">(US ${f(r.us_2y)}%, ${esc(r.ccy)} ${f(r.other_2y)}% ${esc(r.source || '')})</span> ${through(r.as_of, esc, 'DIFF_' + r.ccy)}
-        <span class="small">Separate releases · US through ${esc(r.us_last)} ${window.MacroDeskLagLabel?.(r.us_last, 'US2Y') || ''} · ${esc(r.ccy)} through ${esc(r.other_last)} ${window.MacroDeskLagLabel?.(r.other_last, r.ccy === 'EUR' ? 'XECB' : 'JPY') || ''}</span> · 1d ${s(r.chg_1d, 0)} · 1w ${s(r.chg_1w, 0)} · 1m ${s(r.chg_1m, 0)}bp ${through(r.fit_to, esc, 'DIFF_' + r.ccy, 'FX')} · ${ord(r.pct_1y)} of 1y <span title="Spread percentile in its trailing year">${spark(r.spread_pct_spark, 70, 18)}</span>`
+        <span class="small">Separate releases · US through ${esc(r.us_last)} ${ageBadge(r.us_last, 'US2Y')} · ${esc(r.ccy)} through ${esc(r.other_last)} ${ageBadge(r.other_last, r.ccy === 'EUR' ? 'XECB' : 'JPY')}</span> · 1d ${s(r.chg_1d, 0)} · 1w ${s(r.chg_1w, 0)} · 1m ${s(r.chg_1m, 0)}bp ${through(r.fit_to, esc, 'DIFF_' + r.ccy, 'FX')} · ${ord(r.pct_1y)} of 1y <span title="Spread percentile in its trailing year">${spark(r.spread_pct_spark, 70, 18)}</span>`
         + `<br><span class="small">USD vs ${esc(r.ccy)} 1m ${mv(r.usd_1m, '%')}, of which the rate model explains ${mv(r.rate_model_1m, '%')} <span class="muted">(daily fit over 120 sessions, corr ${f(r.corr120)})</span>${ok(r.usd_1m) && ok(r.rate_model_1m) && Math.abs(r.usd_1m) >= 0.3 ? (Math.sign(r.usd_1m) === Math.sign(r.rate_model_1m) && Math.abs(r.rate_model_1m) >= Math.abs(r.usd_1m) / 2 ? ' · <b>rates explain most of it</b>' : ' · <b>most of the move is not rates</b>') : ''}</span>`);
     }
     const rk = D.risk || {};
@@ -93,7 +108,70 @@
     return `<span class="dv-cell"><b>${esc(r.name)}</b> ${through(r.last_common, esc, target, r.key)} <span class="${tone(r.corr60)}">${s(r.corr60)}</span></span><span class="dv-cell">${usual(r.strength_pct5y)} <span class="muted">5y med ${s(r.corr60_med5y)}</span></span>`;
   }
 
-  function detail(t, esc, dates) {
+  const dayLabel = (d, esc) => `<time>${esc(d)}</time>`;
+
+  function tokyoView(t, esc, built) {
+    const q = t.tokyo;
+    if (!q) return '';
+    const missing = q.missing?.length ? ` · omitted ${esc(q.missing.join(', '))}` : '';
+    const warning = q.reason ? `<p class="note">${esc(q.reason)}</p>` : '';
+    const title = `<b>Tokyo close · paired US sessions</b> · ${q.n | 0} common changes${missing}`;
+    if (!q.rows?.length) return `<section class="dv-check">${title}${warning}</section>`;
+    if (!window.MacroDeskLag?.published?.(built, q.to) || q.n !== 60 || q.to > t.last_date ||
+        q.rows.some(r => !(r.prior_first < q.first && r.prior_start < q.start &&
+        r.prior_last < q.to && r.shift === r.rank_later - r.rank_known && ok(r.known) && ok(r.later))))
+      return '<section class="dv-check">Tokyo comparison withheld · inconsistent dates or coverage</section>';
+    const spans = new Map();
+    for (const r of q.rows) {
+      const label = `${dayLabel(r.prior_first,esc)} to ${dayLabel(r.prior_last,esc)} · last 21 from ${dayLabel(r.prior_start,esc)}`;
+      if (!spans.has(label)) spans.set(label, []);
+      spans.get(label).push(esc(r.key));
+    }
+    const m = q.model;
+    const parts = m ? `<p><b>Factor contributions · percentage points</b><br>
+       Last 21 paired Tokyo changes, ${dayLabel(q.start,esc)} to ${dayLabel(q.to,esc)} · linked move ${mv(m.actual, '%', 3)}. Rank by absolute contribution, excluding the residual.</p>
+       <table><thead><tr><th>Factor</th><th>Prior US</th><th>Later US</th><th>Rank Δ</th></tr></thead>
+       <tbody>${Object.keys(m.known).map(k => `<tr><th>${esc(k)}</th><td>${s(m.known[k], 3)}</td><td>${s(m.later[k], 3)}</td><td>${s(m.rank_change?.[k],0)}</td></tr>`).join('')}</tbody></table>` : '';
+    return `<section class="dv-check">${title}<br>${dayLabel(q.first,esc)} ${through(q.to, esc, t.key, ...q.rows.map(r => r.key))}
+      <p>One-session moves on each venue. Prior US had closed before Tokyo.
+      Later US closed on Tokyo’s date. Both fits use the same Tokyo days, skipping unmatched changes.
+      Associations only. Rank by |ρ|, positive Δ means a lower rank on the later cut.</p>
+      <table><thead><tr><th>Driver</th><th>Prior ρ</th><th>Later ρ</th><th>Rank (Δ)</th></tr></thead>
+      <tbody>${q.rows.map(r => `<tr><th>${esc(r.key)}</th><td>${s(r.known,3)}</td><td>${s(r.later,3)}</td>
+        <td>${f(r.rank_known,0)}→${f(r.rank_later,0)} (${s(r.shift,0)})</td></tr>`).join('')}</tbody></table>
+      <details><summary>Prior US session dates</summary>${[...spans].map(([span, keys]) =>
+        `<p>${keys.join(', ')}<br>${span}</p>`).join('')}</details>
+      ${parts}${warning}</section>`;
+  }
+
+  function freezeView(t, esc, built) {
+    const q = t.freeze, m = t.model;
+    if (!q) return '';
+    const heading = '<b>Rolling vs frozen · same 21 changes</b>';
+    if (q.reason || !m || !window.MacroDeskLag?.published?.(built, q.to) || q.to !== m.to || q.parts?.length !== m.parts.length ||
+        !(q.first < m.fit_first && m.fit_first < q.base && q.base < q.to) ||
+        q.parts.some((p,i) => p.key !== m.parts[i].key || !ok(p.contrib)))
+      return `<section class="dv-check">${heading}<br>Comparison withheld · ${esc(q.reason || 'inconsistent dates or coverage')}</section>`;
+    const largest = q.parts.find(p => p.key === q.largest);
+    const scaled = q.parts.find(p => p.key === q.largest_scaled);
+    const row = (name, c, p) => `<tr><th>${esc(name)}</th><td>${s(c, 3)}</td><td>${s(p, 3)}</td></tr>`;
+    return `<section class="dv-check">${heading}<br>${dayLabel(q.base,esc)} ${through(q.to, esc, t.key, ...m.drivers)} · actual ${mv(m.act_1m, '%', 3)}
+      <p>60-change fits · rolling from ${dayLabel(m.fit_first,esc)} through ${dayLabel(q.to,esc)}.
+      Frozen from ${dayLabel(q.first,esc)} through ${dayLabel(q.base,esc)}, before the measured period. Current data vintage.</p>
+      <table><thead><tr><th>Contribution (pp)</th><th>Rolling</th><th>Frozen</th></tr></thead>
+        <tbody>${m.parts.map((p,i) => row(p.key, p.contrib, q.parts[i].contrib)).join('')}
+          ${row('Fitted', m.fit_1m, q.fit)}${row('Residual', m.resid_1m, q.residual)}</tbody></table>
+      <p>Rolling minus frozen · residual <b>${s(q.delta, 3)} pp</b>.
+      Largest absolute β shift in reported units · <b>${esc(q.largest)} ${s(largest?.shift,4)} %/${esc(m.parts.find(p => p.key === q.largest)?.unit)}</b>.
+      Largest after scaling by one prior driver SD · <b>${esc(q.largest_scaled)} ${s(scaled?.scaled, 3)} pp</b>.</p>
+      <details><summary>Slopes per driver unit</summary><table>
+        <thead><tr><th>β</th><th>Rolling</th><th>Frozen</th><th>Δ</th></tr></thead>
+        <tbody>${m.parts.map((p,i) => `<tr><th>${esc(p.key)} %/${esc(p.unit)}</th><td>${s(p.beta,4)}</td>
+          <td>${s(q.parts[i].beta,4)}</td><td>${s(q.parts[i].shift,4)}</td></tr>`).join('')}</tbody></table></details></section>`;
+  }
+
+  function detail(t, esc, report) {
+    const dates = report.input_dates;
     const rows = t.drivers.map((r) => `<tr><td><b>${esc(r.name)}</b> ${through(r.last_common, esc, t.key, r.key)}</td>
       <td class="num ${tone(r.corr20)}">${s(r.corr20)}</td><td class="num ${tone(r.corr60)}"><b>${s(r.corr60)}</b></td>
       <td class="num">${s(r.corr60_1m_ago)}</td><td class="num">${s(r.corr60_med5y)}</td>
@@ -114,7 +192,40 @@
     }
     return `<tr class="dv-detail"><td colspan="6">
       <div class="tablewrap"><table class="grid"><thead><tr><th>Driver</th><th class="num" title="correlation of daily changes, last 20 sessions">Corr 20d</th><th class="num" title="last 60 sessions">Corr 60d</th><th class="num" title="the 60d correlation a month ago">1m ago</th><th class="num" title="median 60d correlation over five years">5y median</th><th class="num" title="where today's strength (corr²) sits in its five-year history">Strength vs 5y</th><th class="num" title="60d beta: % (or bp) move of the market per unit move of the driver">Beta 60d</th><th class="num">Driver 1m</th><th title="60d correlation, weekly, last year">1y path</th></tr></thead><tbody>${rows}</tbody></table></div>
-      ${model}</td></tr>`;
+      ${model}${tokyoView(t, esc, report.built_at)}${freezeView(t, esc, report.built_at)}</td></tr>`;
+  }
+
+  function peerView(rows, expired, esc, built) {
+    const usable = q => ok(q?.z) && q.peers >= 3 && q.weeks >= 30 && q.n >= 30 && !q.reason;
+    const detail = (q) => {
+      const sample = ok(q?.n) ? ` · ${q.peers | 0} peers · ${q.weeks | 0} weeks / ${q.n | 0} moves` : '';
+      if (!usable(q)) return `— ${esc(q?.reason || 'unavailable')}${sample}`;
+      const label = `${s(q.z)}σ · ${esc(q.flag || 'none')}`;
+      return (q.changed ? `<b class="dv-hi">changed · ${label}</b>` : label) + sample;
+    };
+    const markets = [];
+    for (const r of rows) {
+      if (expired(r) || r.flag === 'stale' || r.trigger?.status === 'STALE') continue;
+      const tests = Object.entries(r.h || {}).filter(([, v]) => v?.observed && v.without &&
+        v.current > 0 && v.current <= v.eligible && v.date === r.obs_date &&
+        v.date <= v.panel_date && window.MacroDeskLag?.published?.(built, v.panel_date));
+      if (!tests.length) continue;
+      const changed = tests.some(([,v]) => [v.without,v.observed].some(q => usable(q) && q.changed));
+      markets.push(`<details class="dv-peer"><summary><b>${esc(r.label || r.key)}</b> ${through(r.obs_date, esc)}
+        ${changed ? '<b class="dv-hi">classification changed</b>' : ''}</summary>
+        ${tests.map(([h,v]) => `<p><b>${esc(h)} · ${s(v.z)}σ · ${esc(v.flag || 'none')}</b>
+          · ${v.current | 0}/${v.eligible | 0} peers at ${esc(v.panel_date)}
+          ${v.carried_sessions ? ' · own mark carried' : ''}<br>
+          Without ${esc(v.largest)} · ${detail(v.without)}<br>
+          Observed only · ${detail(v.observed)}</p>`).join('')}</details>`);
+    }
+    return markets.length ? `<details class="dv-sec"><summary>Peer sensitivity · ${markets.length} markets</summary>
+      <p class="note">Each horizon shows peers contributing now / peers with usable volatility.
+      Primary moves may include carry. Refit excluding the largest absolute move in own σ, then separately
+      using only unpooled, observed endpoints without FX proxies. Each refit needs 3 peers per date,
+      30 paired non-overlapping weeks and 30 paired horizon moves. Each contributing peer needs
+      30 weeks and 30 horizon moves in that refit. Classifications precede liquidity and trigger checks.</p>
+      ${markets.join('')}</details>` : '';
   }
 
   // Markets that have not followed a broad move: residual z against a beta-weighted peer basket, the catch-up
@@ -139,7 +250,8 @@
       }
       return false;
     }
-    const all = [...Object.values(L.rates || {}).flat(), ...(L.fx || [])].filter(r => r.flag);
+    const markets = [...Object.values(L.rates || {}).flat(), ...(L.fx || [])];
+    const all = markets.filter(r => r.flag);
     const current = all.filter(r => r.flag !== 'stale' && r.trigger?.status !== 'STALE' && !expired(r));
     const dated = r => `${r.key} (${stamp(r) || 'undated'})`;
     const lvl = (x, kind) => (ok(x) ? (kind === 'bp' ? x.toFixed(3) + '%' : x.toFixed(x >= 100 ? 2 : 4)) : '—');
@@ -170,7 +282,7 @@
       ${stale.length ? `<p class="ti-lag">Stale · flags withheld for ${esc(stale.join(', '))}.</p>` : ''}
       ${L.notes?.length ? `<p class="note small">History · ${esc(L.notes.join('. '))}.</p>` : ''}
       ${thin.length ? `<p class="note small">Thin DTCC tape (under ${L.thresholds?.min_prints_5d ?? 10} prints in 5 days), would flag but not shown as one: ${esc(thin.join(', '))}.</p>` : ''}
-      ${leaders.length ? `<p class="note small">Leaders (ran ahead of their peers): ${esc(leaders.join(', '))}.</p>` : ''}${fails}`;
+      ${leaders.length ? `<p class="note small">Leaders (ran ahead of their peers): ${esc(leaders.join(', '))}.</p>` : ''}${fails}${peerView(markets, expired, esc, L.built_at)}`;
   }
 
   // Recheck the rows at UTC midnight and the file at the first millisecond
@@ -182,12 +294,18 @@
     function stop() {
       window.clearTimeout(timer);
       document.removeEventListener('visibilitychange', check);
+      window.removeEventListener('focus', check);
       if (stopLagClock === stop) stopLagClock = null;
     }
     function check() {
       if (!box.isConnected || !active()) return stop();
       const now = Date.now(), markup = laggardBox(scan, esc, now);
-      if (markup !== shown) box.innerHTML = shown = markup;
+      if (markup !== shown) {
+        const market = d => d.querySelector(':scope > summary b')?.textContent;
+        const expanded = new Set(Array.from(box.querySelectorAll('details[open]'), market));
+        box.innerHTML = shown = markup;
+        for (const d of box.querySelectorAll('details')) d.open = expanded.has(market(d));
+      }
       if (!ok(expires) || now >= expires) return stop();
       window.clearTimeout(timer);
       const midnight = (Math.floor(now / DAY) + 1) * DAY;
@@ -196,25 +314,32 @@
     if (!box?.isConnected) return;
     stopLagClock = stop;
     document.addEventListener('visibilitychange', check);
+    window.addEventListener('focus', check);
     check();
   }
 
-  // This edition can stay open through a COT release. Update just the two
-  // report badges and the COT part of the headline, leaving other drivers intact.
-  function mountReportClock(box, dollar, active) {
+  // Session rolls and COT releases can arrive while a detail is open.
+  function mountReportClock(el, dollar, active) {
     stopReportClock?.();
+    const box = el.querySelector('.dv-box');
     const cf = dollar?.cftc || {}, tag = dollar?.regime?.tag || '—';
     const bits = tag.split('; '), isCot = bit => bit.startsWith('CFTC ');
-    if (!box?.isConnected || (!cf.lev && !cf.am && !bits.some(isCot))) return;
+    if (!box?.isConnected || (!el.querySelector('[data-dv-age]') && !cf.lev && !cf.am && !bits.some(isCot))) return;
     let timer;
     function stop() {
       window.clearTimeout(timer);
       document.removeEventListener('visibilitychange', check);
+      window.removeEventListener('focus', check);
       if (stopReportClock === stop) stopReportClock = null;
     }
     function check() {
       if (!box.isConnected || !active()) return stop();
       const now = Date.now();
+      for (const node of el.querySelectorAll('[data-dv-age]')) {
+        const keys = node.dataset.dvAge.split(' ').map(decodeURIComponent);
+        const badge = window.MacroDeskLagLabel?.(...keys) || '';
+        if (node.innerHTML !== badge) node.innerHTML = badge;
+      }
       const warning = k => {
         const day = cf[k]?.as_of;
         const f = window.MacroDeskCftc?.freshness?.(day, new Date(now));
@@ -233,6 +358,7 @@
     }
     stopReportClock = stop;
     document.addEventListener('visibilitychange', check);
+    window.addEventListener('focus', check);
     check();
   }
 
@@ -244,11 +370,11 @@
     const rows = ts.map((t) => {
       const on = openKey === t.key, m = t.model;
       return `<tr class="click${on ? ' on' : ''}" data-k="${esc(t.key)}" title="tap for every driver and the 1m attribution">
-        <td><b>${esc(t.name)}</b><div class="muted small">to ${esc(t.last_date)} ${window.MacroDeskLagLabel?.(t.last_date, t.key) || ''}</div></td>
+        <td><b>${esc(t.name)}</b><div class="muted small">to ${esc(t.last_date)} ${ageBadge(t.last_date, t.key)}</div></td>
         <td class="num">${mv(t.moves['1m'], t.unit)}<div class="muted small">1w ${mv(t.moves['1w'], t.unit)}</div></td>
         <td>${cell(t.drivers[0], esc, t.key)}</td><td>${cell(t.drivers[1], esc, t.key)}</td>
         <td class="hide-sm">${cell(t.drivers[2], esc, t.key)}</td>
-        <td class="num">${m ? `${f(m.r2_60)}<div>${through(m.to, esc, t.key, ...m.drivers)}</div><div class="muted small">5y med ${f(m.r2_med5y)}</div>` : '—'}</td></tr>${on ? detail(t, esc, d.input_dates) : ''}`;
+        <td class="num">${m ? `${f(m.r2_60)}<div>${through(m.to, esc, t.key, ...m.drivers)}</div><div class="muted small">5y med ${f(m.r2_med5y)}</div>` : '—'}</td></tr>${on ? detail(t, esc, d) : ''}`;
     }).join('');
     const fails = (d.failures || []).length ? `<p class="note" style="color:var(--warn)">Not loaded this run: ${esc(d.failures.join('; '))}. Rows that need it are left out.</p>` : '';
     el.innerHTML = `<div class="toolbar"><h2 class="sec" style="margin:0">Drivers</h2><button id="dvRefresh" class="ghost small">Refresh</button></div>
@@ -273,7 +399,7 @@
       </ul></details>`;
     el.querySelectorAll('tr.click[data-k]').forEach((tr) => (tr.onclick = () => { openKey = openKey === tr.dataset.k ? null : tr.dataset.k; draw(el, d, deps); }));
     el.querySelectorAll('.dv-chips button').forEach((b) => (b.onclick = () => { store('drivers.group', b.dataset.g); draw(el, d, deps); }));
-    mountReportClock(el.querySelector('.dv-box'), d.dollar, deps.active);
+    mountReportClock(el, d.dollar, deps.active);
     mountLaggards(el.querySelector('#dvLaggards'), lagCache, deps);
     window.MacroDeskFlows?.mount(el.querySelector('#dvFlows'), deps);
     el.querySelector('#dvRefresh').onclick = () => { cache = null; window.MacroDeskFlows?.reset(); render(el, deps); };

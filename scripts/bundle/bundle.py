@@ -300,10 +300,16 @@ def hybrid(today):
 def laggards(today, now=None):
     d = get("drivers-data/laggards.json")
     try:
-        built = dt.datetime.fromisoformat(str(d.get("built_at")).replace("Z", "+00:00")).astimezone(SGT).date()
-        bstate = "built today" if built >= today else f"STALE: built {built.isoformat()} SGT, not today"
+        stamp = d["built_at"]
+        if not re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,6})?(?:Z|\+00:00)", stamp):
+            raise ValueError
+        issued = dt.datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+        built = issued.astimezone(SGT).date()
+        if issued > (now or sgt_now()) or built > today:
+            raise ValueError
+        bstate = "built today" if built == today else f"STALE: built {built.isoformat()} SGT, not today"
     except Exception:  # noqa: BLE001
-        bstate = "STALE (no build time)"
+        bstate = "STALE (invalid or future build time)"
     out = [f"### 2f LAGGARDS (who has not followed a broad move; Drivers tab, R90) built {str(d.get('built_at'))[:16]}Z ({bstate}), "
            f"expected session {d.get('expected_session')}",
            "market | flag | horizon | direction to catch up | residual z (1w/1m/3m) | trigger (a STALE tag = the row's last print is older than the expected session)"]
@@ -321,7 +327,45 @@ def laggards(today, now=None):
         n += 1
     if not n:
         out.append("none flagged")
+    peer = peer_comparison(rows, today, issued.date()) if bstate == "built today" else None
+    if peer:
+        out.append(peer)
     return out
+
+
+def peer_comparison(rows, today, issued=None):
+    """One current comparison, preferring classification changes then largest absolute residual."""
+    def score(value):
+        return type(value) in (int, float) and abs(value) < 100
+
+    def refit(q):
+        if (q.get("reason") or q.get("peers", 0) < 3 or
+                min(q.get("weeks", 0), q.get("n", 0)) < 30 or not score(q.get("z"))):
+            return "withheld", False
+        changed = q.get("changed") is True
+        return f2(q["z"]) + (" (class changed)" if changed else ""), changed
+
+    candidates = []
+    for r in rows:
+        for h, v in (r.get("h") or {}).items():
+            try:
+                key, largest, day = r["key"], v["largest"], v["panel_date"]
+                current, eligible = v["current"], v["eligible"]
+                if (h not in ("1w", "1m", "3m") or r.get("flag") == "stale" or
+                        (r.get("trigger") or {}).get("status") == "STALE" or
+                        not all(re.fullmatch(r"[A-Za-z0-9 ]{1,18}", k) for k in (key, largest)) or
+                        not (type(current) is type(eligible) is int and 0 < current <= eligible <= 100) or
+                        day != r["obs_date"] or not re.fullmatch(r"\d{4}-\d\d-\d\d", day) or
+                        dt.date.fromisoformat(day) > (issued or today) or fresh(day, today) != "current"
+                        or not score(v["z"])):
+                    continue
+                (a, changed_a), (b, changed_b) = refit(v["without"]), refit(v["observed"])
+                text = (f"Peer check {key} {h} through {day}, {current}/{eligible} peers, residual z {f2(v['z'])}, "
+                        f"without {largest} {a}, observed only {b}")
+                candidates.append((changed_a or changed_b, abs(v["z"]), text))
+            except (KeyError, ValueError, TypeError, AttributeError):
+                continue
+    return max(candidates)[-1] if candidates else None
 
 
 def ta_summary(today):

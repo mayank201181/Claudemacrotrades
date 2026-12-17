@@ -10,7 +10,7 @@
   const venues = { Japan: 'XJPX', Europe: 'XLON', Korea: 'XKRX', Taiwan: 'XTAI', Canada: 'CAD', Australia: 'XASX', Other: 'FX' };
   const origins = Object.keys(venues);
   const ranges = { '6M': 26, '1Y': 52, '2Y': 104, Max: Infinity };
-  let request, range = '1Y';
+  let request, stopClock, range = '1Y';
 
   const num = Number.isFinite;
   const day = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) &&
@@ -132,7 +132,7 @@
       const pair = /^[A-Z]{6}$/.test(o?.pair || '') ? o.pair : '';
       if (age === 'unavailable' && !num(s.value) && !num(s.avg4)) return '';
       return `<tr><th scope="row">${title}<small>Latest report ${date(o?.as_of)}</small>
-        ${age ? '<small class="eqf-alert">' + age + '</small>' : ''}</th>
+        <small data-eqf-age="${key}"></small></th>
         <td>${val(s.value, s.pct, s.z)}</td><td>${val(s.avg4, s.pct4, s.z4)}</td>
         <td>${pair && num(s.fx_pct) ? signed(s.fx_pct) + '%<small>' + esc(pair) + ' ' +
           (rank(s.fx_rank) || 'no baseline') + '</small>' : '—'}</td></tr>`;
@@ -148,6 +148,58 @@
       <tbody>${body}${other}</tbody></table>
       <p class="eqf-sub">USD bn. Each number ranks against its own history (p = percentile, σ = z-score). FX follows the quoted pair. Hedged and US-weighted global funds are separate.</p>
       ${absent.length ? '<p class="eqf-sub">Unavailable · ' + absent.join(', ') + '.</p>' : ''}</div>`;
+  }
+
+  function matched(d) {
+    const m = d.matched_4w;
+    if (!m) return '';
+    const unavailable = '<p class="eqf-alert">Matched 4w comparison unavailable.</p>';
+    if (m.end !== d.week_end || !window.MacroDeskLag?.published?.(d.generated_utc, m.end) || !day(m.prior_end) || !day(m.base) ||
+        Date.parse(m.end) - Date.parse(m.prior_end) !== 4*WEEK ||
+        Date.parse(m.prior_end) - Date.parse(m.base) !== 4*WEEK) return unavailable;
+    const rows = [], notes = [];
+    const old = ['Japan','Europe'].every(key => Date.parse(d.origins[key]?.due) >= Date.parse(m.end) + WEEK);
+    const cash = v => signed(v, 3);
+    const cell = v => `<td>${signed(v.pct)}%<small>${cash(v.cash)} bn</small></td>`;
+    const classes = n => n + (n === 1 ? ' class' : ' classes');
+    const opening = v => {
+      const first = date(v.first), span = v.first === v.last ? first : first + '–' + date(v.last);
+      return (num(v.coverage) ? v.coverage.toFixed(1)+'%' : 'unknown') + ' (' + span + ', ' +
+        classes(v.open_classes) + ', ' + v.missing + ' missing)';
+    };
+    for (const key of ['Japan', 'Europe']) {
+      const r = m.origins?.[key], a = r?.prior, b = r?.latest;
+      if (!a || !b || ![r.eligible,r.matched,r.entries,r.excluded,r.hedged,r.global_count,
+          a.open_classes,b.open_classes,a.missing,b.missing].every(v => Number.isInteger(v) && v >= 0) ||
+          r.matched + r.entries + r.excluded !== r.eligible) return unavailable;
+      const label = `<th scope="row">${key}<small>${r.matched}/${classes(r.eligible)}</small>
+        <small data-eqf-age="${key}"></small></th>`;
+      let delta = 0, share = 'No matched denominator.';
+      if (!r.matched) {
+        rows.push(`<tr>${label}<td colspan="3">No complete class</td></tr>`);
+      } else {
+        if (![a.cash,b.cash,a.pct,b.pct].every(num) || ![a.first,a.last,b.first,b.last].every(day) ||
+            ![a,b].every(v => v.cash * v.pct >= 0 && v.open_classes <= r.eligible && v.open_classes >= r.matched + v.missing &&
+              (v.missing ? v.coverage === null : num(v.coverage) && v.coverage > 0 && v.coverage <= 100)) ||
+            !(a.first <= a.last && a.last <= m.base && b.first <= b.last && b.last <= m.prior_end)) return unavailable;
+        delta = b.cash - a.cash;
+        share = `Share of unhedged opening assets · ${opening(a)} then ${opening(b)}.`;
+        rows.push(`<tr>${label}${cell(a)}${cell(b)}<td>${signed(b.pct-a.pct)} pp<small>${cash(delta)} bn</small></td></tr>`);
+      }
+      const bridge = [r.reported_delta,r.entry_delta,r.exclusion_delta].every(num) &&
+        Math.abs(r.reported_delta-delta-r.entry_delta-r.exclusion_delta) < 1e-7
+        ? `Cash Δ ${cash(r.reported_delta)} · matched ${cash(delta)} · entrants (${r.entries}) ${cash(r.entry_delta)} · excluded (${r.excluded}) ${cash(r.exclusion_delta)}.`
+        : `Cash bridge unavailable. Entrants ${r.entries} · excluded ${r.excluded}.`;
+      notes.push(`<p><b>${key}</b> · ${bridge} ${share}
+        Outside this basket · ${r.hedged} hedged · ${r.global_count} global.</p>`);
+    }
+    return `<div class="eqf-more"><b>Unhedged US mandates · same classes over both periods</b>
+      ${old ? '<small class="eqf-alert">Stale week</small>' : ''}
+      <p class="eqf-sub">Prior 4w to ${date(m.prior_end)} · latest 4w to ${date(m.end)}.
+      Net cash (USD bn) as % of each period’s opening assets.</p>
+      <table><thead><tr><th>Origin</th><th>Prior</th><th>Latest</th><th>Change</th></tr></thead>
+        <tbody>${rows.join('')}</tbody></table><details><summary>Cash and coverage reconciliation · USD bn</summary>
+      ${notes.join('')}<p>Entrants begin after ${date(m.base)}. Other exclusions lack a complete eight weeks or an eligible opening valuation and FX close. Only reported contributions enter the bridge.</p></details></div>`;
   }
 
   function detail(d) {
@@ -274,10 +326,9 @@
       throw new Error('Invalid aggregate snapshot');
     }
     const ages = Object.fromEntries(origins.map(k => [k, late(d.origins[k], k)]));
-    const overdue = origins.filter(k => ages[k] && ages[k] !== 'unavailable');
     const last = rows.at(-1);
     el.innerHTML = `<div class="eqf-head">${HEADING}<span class="eqf-sub">Week ended ${date(last.date)}</span></div>
-      ${overdue.length ? '<p class="eqf-alert">' + overdue.map(k => k + ' ' + ages[k]).join(' · ') + '</p>' : ''}
+      <p data-eqf-age="summary"></p>
       <p class="eqf-main">${summary(rows)}</p>
       ${coverage(d)}
       <p class="eqf-sub">${esc(d.scope)}</p>
@@ -291,13 +342,42 @@
         <div class="eqf-chart"></div>
         <div class="eqf-verdict"><b>DESCRIPTIVE ONLY</b> · Frozen study sample · ${esc(d.finding || 'No validated lead.')} ${LINK}</div>
       </div>${breakdown(d, last, ages, esc)}</div>
-      ${detail(d)}`;
+      ${matched(d)}${detail(d)}`;
     plot(el, rows);
+  }
+
+  function mountClock(el, d, active) {
+    let timer;
+    function stop() {
+      window.clearTimeout(timer);
+      document.removeEventListener('visibilitychange', check);
+      window.removeEventListener('focus', check);
+      if (stopClock === stop) stopClock = null;
+    }
+    function check() {
+      if (!el.isConnected || !active()) return stop();
+      const ages = Object.fromEntries(origins.map(k => [k, late(d.origins[k], k)]));
+      ages.summary = origins.filter(k => ages[k] && ages[k] !== 'unavailable').map(k => k + ' ' + ages[k]).join(' · ');
+      for (const node of el.querySelectorAll('[data-eqf-age]')) {
+        const text = ages[node.dataset.eqfAge];
+        if (node.textContent !== text) node.textContent = text;
+        node.hidden = !text;
+        node.classList.toggle('eqf-alert', !!text);
+      }
+      window.clearTimeout(timer);
+      if (d.matched_4w) timer = window.setTimeout(check, 60000 - Date.now() % 60000);
+    }
+    stopClock?.();
+    stopClock = stop;
+    document.addEventListener('visibilitychange', check);
+    window.addEventListener('focus', check);
+    check();
   }
 
   // Each draw receives a new parent. A late response cannot overwrite a newer
   // render or another tab. The optional request never blocks the Drivers fetch.
   async function mount(el, {esc, active}) {
+    stopClock?.();
     el.className = 'eqf';
     el.innerHTML = HEADING + '<p class="eqf-sub">Loading flows…</p>';
     let current;
@@ -310,7 +390,10 @@
       }
       current = request;
       const d = await current.result;
-      if (el.isConnected && active() && current === request) show(el, d, esc);
+      if (el.isConnected && active() && current === request) {
+        show(el, d, esc);
+        mountClock(el, d, active);
+      }
     } catch {
       if (el.isConnected && active() && (!current || current === request)) {
         request = null;
@@ -319,5 +402,5 @@
       }
     }
   }
-  window.MacroDeskFlows = { mount, reset: () => { request = null; } };
+  window.MacroDeskFlows = { mount, reset: () => { stopClock?.(); request = null; } };
 })();

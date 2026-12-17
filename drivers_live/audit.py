@@ -58,8 +58,44 @@ def audit(path):
     fields(dollar['regime'], 'tag bits', ('bits',), ('bits',))
     labels(dollar['regime']['bits'], 12)
     for target in bounded_list(doc['targets'], 100):
-        fields(target, 'key name group unit last_date moves drivers model', ('key', 'drivers', 'moves'),
-               ('moves', 'drivers', 'model'))
+        fields(target, 'key name group unit last_date moves drivers model tokyo freeze', ('key', 'drivers', 'moves'),
+               ('moves', 'drivers', 'model', 'tokyo', 'freeze'))
+        if 'freeze' in target:
+            q = target['freeze']
+            if 'reason' in q:
+                fields(q, 'reason')
+            else:
+                fields(q, 'first base to parts fit residual delta largest largest_scaled', ('parts',), ('parts',))
+                m = target['model']
+                for part in bounded_list(q['parts'], 15):
+                    fields(part, 'key beta contrib shift scaled')
+                    require(all(numeric(part[k]) for k in ('beta', 'contrib', 'shift', 'scaled')), 'invalid frozen slope')
+                require(q['first'] < m['fit_first'] < q['base'] < q['to'] == m['to']
+                        and [p['key'] for p in q['parts']] == m['drivers'] and q['largest'] == max(q['parts'], key=lambda p: abs(p['shift']))['key']
+                        and q['largest_scaled'] == max(q['parts'], key=lambda p: abs(p['scaled']))['key']
+                        and abs(sum(p['contrib'] for p in q['parts']) - q['fit']) < .0001
+                        and abs(m['act_1m'] - q['fit'] - q['residual']) < .00101
+                        and abs(m['resid_1m'] - q['residual'] - q['delta']) < .0001, 'bad frozen comparison')
+        if 'tokyo' in target:
+            tokyo = target['tokyo']
+            fields(tokyo, 'n first to start missing rows model reason', ('rows', 'n', 'missing'), ('rows', 'missing', 'model'))
+            labels(tokyo['missing'], 15)
+            for row in bounded_list(tokyo['rows'], 15):
+                fields(row, 'key known later rank_known rank_later shift prior_first prior_start prior_last')
+                require(tokyo['n'] == 60 and row['prior_first'] < tokyo['first'] <= tokyo['start'] <= tokyo['to']
+                        and row['prior_first'] <= row['prior_start'] < tokyo['start']
+                        and all(numeric(row[k]) and abs(row[k]) <= 1 for k in ('known','later'))
+                        and row['prior_last'] < tokyo['to'] <= target['last_date']
+                        and row['shift'] == row['rank_later'] - row['rank_known'], 'bad Tokyo comparison')
+            if tokyo.get('model'):
+                m = tokyo['model']
+                fields(m, 'actual known later rank_change', ('actual', 'known', 'later', 'rank_change'), ('known', 'later', 'rank_change'))
+                fields(m['rank_change'], 'USDJPY SPX SOX', ('USDJPY', 'SPX', 'SOX'))
+                require(all(type(v) is int and abs(v) <= 2 for v in m['rank_change'].values()), 'bad contribution ranks')
+                for cut in ('known', 'later'):
+                    fields(m[cut], 'USDJPY SPX SOX residual')
+                    require(len(m[cut]) == 4 and all(map(numeric, m[cut].values()))
+                            and abs(sum(m[cut].values()) - m['actual']) < .0003, 'unlinked Tokyo comparison')
         fields(target['moves'], '1d 1w 1m 3m')
         for driver in bounded_list(target['drivers'], 100):
             fields(driver, 'key name unit corr20 corr60 corr60_1m_ago corr60_med5y corr60_pct5y strength_pct5y '
