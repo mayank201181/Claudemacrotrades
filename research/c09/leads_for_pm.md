@@ -1,8 +1,10 @@
 # C09 | The first 15 conditions
 
-**Only Q09 was newly active at the 16 December 2026 close.** It suggests a small, short-lived tilt towards a lower S&P 500. SPX crossed into a 10% drawdown with an earlier upturn in permits growth still in the window. SPX fell over 21 sessions in 17/22 fresh episodes (77.3%) against 45.1% matched. The median move was -2.48%, versus +0.52% matched. Its five misses had a median +3.21%.
+**Only Q09 was newly active at the 16 December 2026 close.** It suggests a small, short-lived tilt towards a lower S&P 500. SPX crossed into a 10% drawdown with an earlier upturn in permits growth still in the window. SPX fell over 21 sessions in 17/22 fresh episodes (77.3%) against 45.1% matched or 51.5% when the match also requires the drawdown. The median move was -2.48%, versus +0.52% matched. Its five misses had a median +3.21%.
 
-**Why only a small tilt?** The upturn was published on 18 August. Permits turned down again on 18 November, 28 days before the cut and just outside the 30-day minimum. A later reversal does not erase a qualifying print. The drawdown switched on the condition. Since 2018 the lift was +2.2 pp in just three cases. Across held markets it was +12.7 pp on the same 22 dates and +4.4 pp giving each time block equal weight. The search-adjusted p is 1.00.
+**Why only a small tilt?** The upturn was published on 18 August. Permits turned down again on 18 November, 28 days before the cut and just outside the 30-day minimum. A later reversal does not erase a qualifying print. In 10 of 22 cases the drawdown activated an unchanged release. Only two cases had an opposing turn exclusively inside the most recent 30 days. Both used assumed dates (1971 and 1979) and neither had that drawdown switch. [Publication dates](turn_attribution.csv)
+
+Since 2018 the lift was +2.2 pp in just three cases. Across held markets it was +12.7 pp on the same 22 dates and +4.4 pp giving each time block equal weight. The search-adjusted p is 1.00.
 
 SPX was below its 200-session average, the Fed phase was hiking and VIX was high. Of the 22 cases, only 29 April 2022 had all three readings recorded together. SPX ended -1.30% over that horizon. A recovery inside the drawdown threshold or lost release coverage by month-end would remove this provisional reading. A completed month-end is required for historical comparability.
 

@@ -181,10 +181,14 @@ def observe(row, challenged):
         "cooldown": "new run too close to previous retained onset",
     }[status]
     reversal = any(value for k, value in details.items() if k.endswith("_opposite_since"))
+    still_opposite = any(details[f"leg{i}_in_window"] and details[f"leg{i}_latest_side"] == -side
+                         for i, (_, side) in enumerate(d.legs, start=1))
+    assert not still_opposite or reversal
     return dict(as_of=iso(asof), partial_month=True, id=row.id, rank=row.rank, grade=row.grade,
                 status=status, switched_on=bool(active[-1]) if not problems else None, reason=reason,
                 market=row.market, direction=row.direction, horizon_sessions=row.horizon_sessions,
-                condition=row.condition, later_opposite_turn=reversal, **historical_sample(status, challenged),
+                condition=row.condition, later_opposite_turn=reversal, latest_turn_still_opposite=still_opposite,
+                **historical_sample(status, challenged),
                 **context(asof),
                 cell=row.cell, prior_month_end=iso(past[-1]), prior_active=bool(active[-2]),
                 prior_releases_met=bool(triggers[-2]), releases_met=bool(triggers[-1]),
@@ -202,7 +206,7 @@ def snapshot(odds, red):
     table = pd.DataFrame(rows)
     order = ["fresh", "continuing", "cooldown", "unknown", "inactive"]
     first = ("id rank grade as_of partial_month switched_on status market direction horizon_sessions "
-             "condition reason later_opposite_turn analogue analogue_n analogue_hits analogue_share "
+             "condition reason later_opposite_turn latest_turn_still_opposite analogue analogue_n analogue_hits analogue_share "
              "analogue_matched analogue_lift_pp").split()
     table = table.reindex(columns=first + [k for k in table if k not in first])
     return (table.assign(idx=table.status.map(order.index))

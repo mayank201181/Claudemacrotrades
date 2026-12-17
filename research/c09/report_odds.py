@@ -83,15 +83,27 @@ def topline(data):
                 & (x.fed == "hiking") & (x.vix == "high")]
     assert similar.decision.to_list() == ["2022-04-29"]
     assert r["n_episodes"] == 22 and r["hits"] == 17 and r["2018plus_n_episodes"] == 3
+    history = data["timing"]
+    clocks = history[(history.id == "Q09") & (history["sample"] == "discovery")]
+    too_soon = clocks[clocks.recent_only]
+    assert too_soon.decision.tolist() == ["1971-11-30", "1979-04-30"]
+    assert not too_soon.quality_1.any() and not too_soon.unchanged.any()
+    assert today.latest_turn_still_opposite and int(clocks.unchanged.sum()) == 10
+    assert int(clocks.last_sign_opposite.sum()) == 9
+    comparison = data["challenges"].loc["Q09"]
     return (
         "**Only Q09 was newly active at the 16 December 2026 close.** It suggests a small, short-lived "
         "tilt towards a lower S&P 500. SPX crossed into a 10% drawdown with an earlier upturn in permits growth "
         f"still in the window. SPX fell over 21 sessions in 17/22 fresh episodes ({pct(r['hit_rate'])}) "
-        f"against {pct(r['matched'])} matched. The median move was {move(r['move_median'])}, "
+        f"against {pct(r['matched'])} matched or {pct(comparison.in_state_matched)} when the match also "
+        f"requires the drawdown. The median move was {move(r['move_median'])}, "
         f"versus {move(r['matched_move_median'])} matched. Its five misses had a median {move(r['false_move_median'])}.",
         "**Why only a small tilt?** The upturn was published on 18 August. Permits turned down again on "
         "18 November, 28 days before the cut and just outside the 30-day minimum. A later reversal does "
-        "not erase a qualifying print. The drawdown switched on the condition. Since 2018 the lift was "
+        "not erase a qualifying print. In 10 of 22 cases the drawdown activated an unchanged release. "
+        "Only two cases had an opposing turn exclusively inside the most recent 30 days. Both used "
+        "assumed dates (1971 and 1979) and neither had that drawdown switch. "
+        "[Publication dates](turn_attribution.csv)\n\nSince 2018 the lift was "
         f"{pts(r['2018plus_lift_pp'])} pp in just three cases. Across held markets it was "
         f"{pts(r['odd_lift_pp'])} pp on the same 22 dates and {pts(r['odd_equal_time_lift_pp'])} pp "
         "giving each time block equal weight. The search-adjusted p is 1.00.",
@@ -156,6 +168,8 @@ def at_cut(data):
     rows = []
     for r in active.itertuples():
         dates = ", ".join(t for t in (r.leg1_opposite_since, r.leg2_opposite_since) if pd.notna(t)) or "—"
+        if r.later_opposite_turn and not r.latest_turn_still_opposite:
+            dates += " · since reversed"
         rows.append([anchor(r.id), r.grade, r.status, f"{r.market} {r.direction} · {r.horizon_sessions}",
                      r.run_start, dates, f"{count(r.analogue_hits, r.analogue_n)} · {pct(r.analogue_share)} "
                      f"vs {pct(r.analogue_matched)}", pts(r.analogue_lift_pp)])
@@ -167,6 +181,10 @@ def at_cut(data):
         "All market and publication dates, quality flags and the inactive or unknown reasons appear in "
         "[odds_now.csv](odds_now.csv). DXY ends on 15 December, one US session behind.",
         table(["ID", "Grade", "Flag", "Market · sessions", "Run since", "Later opposite print", "Like-for-like history", "Lift pp"], rows),
+        "Of 486 US onsets, 81 had a later opposing turn inside the lookback. Another 44 already had "
+        "one by the decision, too recent to enter the lookback. The last known turn still opposed at "
+        "least one required leg in 112 cases. For Q09 this was 9/22. For Q10 at the cut an October "
+        "reversal had itself reversed by 17 November. [Trace every decision](turn_attribution.csv).",
         "The grade belongs to the fresh condition. For continuations the counts are active months following "
         "another active month. Cooldown counts restarts too close to the previous retained onset. "
         "Both sets of months may overlap. For example, the opposing SPX reading in Q18 is continuing, "
@@ -323,6 +341,7 @@ def data_for_report():
                 cells.extend(["up" if c.quote_sign == 1 else "down", picture(c), pts(c.lift_pp)])
             spot.append(cells)
     return dict(rows=rows, by_id=by_id, spot=spot, now=load("odds_now"),
+                timing=load("turn_attribution"), challenges=load("redteam_b").set_index("id"),
                 episodes=load("odds_episodes"), failures=load("failure_paths").query("sample == 'discovery'"))
 
 

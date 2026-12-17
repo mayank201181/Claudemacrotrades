@@ -268,6 +268,46 @@ def assess():
     assert displayed == list(table)[:15]
     print("Grade and rank, all era and regime comparisons, snapshot and top 15 agree.")
 
+def publication_dates():
+    dates = keyed("turn_attribution", "id", "decision")
+    now = keyed("odds_now", "id")
+    expected = {(x["id"], x["decision"]): x for x in rows("odds_episodes") if x["sample"] == "discovery"}
+    assert len(expected) == 486 and set(dates) == set(expected) | {(k, str(CUT)) for k in now}
+    totals = Counter()
+    for (key, day), r in dates.items():
+        is_cut = day == str(CUT)
+        flags = now[key]
+        code = "snapshot" if is_cut else "discovery"
+        assert r["sample"] == code and r["status"] == (flags["status"] if is_cut else "fresh")
+        inside = recent = opposed = False
+        for leg in ("1", "2"):
+            turn = r["turn_" + leg]
+            reference = flags["leg" + leg + "_qualifying_turn"] if is_cut else expected[key, day]["turn_" + leg]
+            assert turn == reference
+            if not turn:
+                continue
+            assert r["earliest"] <= turn <= r["latest"] < day
+            admissible = r["opposite_in_window_" + leg]
+            new = r["opposite_too_recent_" + leg]
+            if admissible:
+                assert turn < admissible <= r["latest"]
+                inside = True
+            if new:
+                assert r["latest"] < new <= day
+                recent = True
+            assert turn <= r["last_nonzero_" + leg] <= day
+            opposed |= int(r["side_" + leg]) != int(r["last_side_" + leg])
+        assert r["opposite_inside"] == str(inside) and r["recent_only"] == str(recent and not inside)
+        assert r["last_sign_opposite"] == str(opposed)
+        if is_cut:
+            assert str(inside or recent) == flags["later_opposite_turn"]
+            assert str(opposed) == flags["latest_turn_still_opposite"]
+        else:
+            totals.update(dict(inside=int(inside), recent_only=int(recent and not inside), last=int(opposed)))
+    assert totals == dict(inside=81, recent_only=44, last=112)
+    print("Publication assignments and reversals agree on 486 US onsets and 20 snapshot rows.")
+
+
 def paths():
     roster = keyed("shortlist", "id")
     pooled = keyed("odds_comparisons", "id", "sample")
@@ -381,6 +421,7 @@ def main():
     allocation()
     original_three()
     assess()
+    publication_dates()
     paths()
     archive(args.full)
     print("All public checks passed, without opening or computing any holdout outcomes.")

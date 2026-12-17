@@ -1,8 +1,10 @@
 # C09 | Which conditions changed the odds?
 
-**Only Q09 was newly active at the 16 December 2026 close.** It suggests a small, short-lived tilt towards a lower S&P 500. SPX crossed into a 10% drawdown with an earlier upturn in permits growth still in the window. SPX fell over 21 sessions in 17/22 fresh episodes (77.3%) against 45.1% matched. The median move was -2.48%, versus +0.52% matched. Its five misses had a median +3.21%.
+**Only Q09 was newly active at the 16 December 2026 close.** It suggests a small, short-lived tilt towards a lower S&P 500. SPX crossed into a 10% drawdown with an earlier upturn in permits growth still in the window. SPX fell over 21 sessions in 17/22 fresh episodes (77.3%) against 45.1% matched or 51.5% when the match also requires the drawdown. The median move was -2.48%, versus +0.52% matched. Its five misses had a median +3.21%.
 
-**Why only a small tilt?** The upturn was published on 18 August. Permits turned down again on 18 November, 28 days before the cut and just outside the 30-day minimum. A later reversal does not erase a qualifying print. The drawdown switched on the condition. Since 2018 the lift was +2.2 pp in just three cases. Across held markets it was +12.7 pp on the same 22 dates and +4.4 pp giving each time block equal weight. The search-adjusted p is 1.00.
+**Why only a small tilt?** The upturn was published on 18 August. Permits turned down again on 18 November, 28 days before the cut and just outside the 30-day minimum. A later reversal does not erase a qualifying print. In 10 of 22 cases the drawdown activated an unchanged release. Only two cases had an opposing turn exclusively inside the most recent 30 days. Both used assumed dates (1971 and 1979) and neither had that drawdown switch. [Publication dates](turn_attribution.csv)
+
+Since 2018 the lift was +2.2 pp in just three cases. Across held markets it was +12.7 pp on the same 22 dates and +4.4 pp giving each time block equal weight. The search-adjusted p is 1.00.
 
 SPX was below its 200-session average, the Fed phase was hiking and VIX was high. Of the 22 cases, only 29 April 2022 had all three readings recorded together. SPX ended -1.30% over that horizon. A recovery inside the drawdown threshold or lost release coverage by month-end would remove this provisional reading. A completed month-end is required for historical comparability.
 
@@ -17,12 +19,14 @@ The December observation is provisional. One fresh onset, five continuations and
 | ID | Grade | Flag | Market · sessions | Run since | Later opposite print | Like-for-like history | Lift pp |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | [Q09](#q09) | B | fresh | SPX down · 21 | 2026-12-16 | 2026-11-18 | 17/22 · 77.3% vs 45.1% | +32.2 |
-| [Q10](#q10) | B | continuing | DXY up · 21 | 2026-05-29 | 2026-10-16 | 81/156 · 51.9% vs 46.4% | +5.5 |
+| [Q10](#q10) | B | continuing | DXY up · 21 | 2026-05-29 | 2026-10-16 · since reversed | 81/156 · 51.9% vs 46.4% | +5.5 |
 | [Q12](#q12) | B | continuing | NDX down · 126 | 2024-09-30 | 2026-07-17 | 64/259 · 24.7% vs 25.3% | -0.6 |
 | [Q18](#q18) | B | continuing | SPX up · 21 | 2026-11-30 | 2025-11-07 | 16/25 · 64.0% vs 62.0% | +2.0 |
 | [Q19](#q19) | B | continuing | RUT up · 63 | 2026-11-30 | — | 162/278 · 58.3% vs 62.4% | -4.1 |
 | [Q01](#q01) | C | continuing | DXY down · 63 | 2026-11-30 | — | 35/59 · 59.3% vs 50.4% | +8.9 |
 | [Q16](#q16) | B | cooldown | NDX down · 126 | 2026-12-16 | 2026-11-02 | 0/6 · 0.0% vs 21.4% | -21.4 |
+
+Of 486 US onsets, 81 had a later opposing turn inside the lookback. Another 44 already had one by the decision, too recent to enter the lookback. The last known turn still opposed at least one required leg in 112 cases. For Q09 this was 9/22. For Q10 at the cut an October reversal had itself reversed by 17 November. [Trace every decision](turn_attribution.csv).
 
 The grade belongs to the fresh condition. For continuations the counts are active months following another active month. Cooldown counts restarts too close to the previous retained onset. Both sets of months may overlap. For example, the opposing SPX reading in Q18 is continuing, with only +2.0 pp of lift over 25 continuing months. Q16 restarted too soon and has six historical recurrences. These rows cannot be combined into a single probability.
 

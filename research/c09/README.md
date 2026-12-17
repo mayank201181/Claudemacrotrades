@@ -19,11 +19,13 @@
 | [odds_splits.csv](odds_splits.csv), [odds_moves.csv](odds_moves.csv) | The US samples rematched within era or regime, and raw forward changes by ID |
 | [odds_comparisons.csv](odds_comparisons.csv), [transfer_markets.csv](transfer_markets.csv) | Pooled comparisons then their country components, including unavailable markets |
 | [odds_episodes.csv](odds_episodes.csv) | Each original or transferred onset with decision, release, entry and terminal dates, gross move, control probability and path summary |
+| [turn_attribution.csv](turn_attribution.csv) | The prior month, state switch, release age window, qualifying turns and subsequent reversals known at each US decision and at the cut |
 | [failures.csv](failures.csv), [failure_paths.csv](failure_paths.csv) | Each recorded miss, then the same misses with maximum excursion and available concurrent US market directions |
 
 * **Formulas.** Shares and p-values use 0–1. Fields ending in pp are percentage points. The movement unit is a simple percentage change, a basis-point change or volatility points as printed. A positive raw change always means a higher quote. For the direct yen check the quote is USDJPY and the tested direction is inverted. For foreign comparisons the market column of the pooled record identifies the original question. Consult the national table for the actual local instrument.
 * **Independent episodes.** In the forward files n_events counts active eligible month-ends. n_episodes counts retained onsets with coverage, phase and the entire outcome. At the cut the analogue fields use fresh episodes only for fresh readings. Continuing and cooldown rows instead use overlapping months of that same type. Grade always describes the original fresh question. prior_day_phase is the matching label. It is separate from the Fed policy state. A positive quality flag refers to that assessment's constituent clocks and can reflect a publication convention.
 * **Aging.** Monthly signals older than 62 days from availability or 125 days from the end of the reference month are stale. Insufficient assessments, missing states and stale required inputs leave the reading unknown. Daily markets can be at most one completed US session behind. Both date and session ages appear in the snapshot. The side fields refer to oriented series. A later opposite turn can be outside the eligible lookback. The separate opposite_in_window field identifies that distinction.
+* **Timing.** The [publication trace](turn_attribution.py) reads signed ledgers and prior month-end states. It takes the market state and staleness flags at the partial month from the snapshot. State codes are 1 for present, 0 absent and −1 unavailable. The unfiltered state is always present. A prior turn still fits if it was already in the window one month earlier and has yet to expire when a market condition switches on. Unchanged means there is no newer qualifying turn on either leg. Since then an opposing print can fall inside the window or be too recent. The snapshot's latest_turn_still_opposite also checks whether a subsequent turn restored the required sign. These flags explain the original onsets and leave the samples and grades fixed.
 * **Choice of sample.** Each US market question uses the sign of its own quoted close change. Transfer to other economies is separate from transfer across history. Even countries are the discovery comparison, odd countries determine the grade for all 20 tickers and conditions on this list. Distinct dates and common blocks expose reuse across countries. One-sided exact tails condition on the within-country matching law. The reported 90% ranges use common time blocks and exclude selection uncertainty.
 
 ## Read-only verification
@@ -41,6 +43,7 @@ The example IDs are the three retrospective anchors and Q09. To rebuild the map 
 ```sh
 python research/c09/failure_paths.py
 python research/c09/evidence.py
+python -I research/c09/turn_attribution.py
 python research/c09/report_odds.py
 ```
 
