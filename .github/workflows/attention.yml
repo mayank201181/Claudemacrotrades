@@ -60,7 +60,7 @@ jobs:
           echo '{"git":{"deploymentEnabled":false}}' > site/vercel.json
           git init -q -b attention-data
           git add -- desk_attention.json desk_attention.txt site/vercel.json
-          git add -- potential_trades.json potential_trades.txt
+          if [[ -f potential_trades.json && -f potential_trades.txt ]]; then git add -- potential_trades.json potential_trades.txt; fi
           # The daily edition is an orphan. Carry only the monthly aggregate
           # from the leased parent. A failed fetch must leave the branch intact.
           if [[ -n "$PREVIOUS" ]]; then

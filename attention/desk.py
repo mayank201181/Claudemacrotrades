@@ -349,8 +349,14 @@ def main():
     write_report(args.out / "desk_attention.json", doc)
     (args.out / "desk_attention.txt").write_text(text, encoding="utf-8")
     print(text.splitlines()[0])
-    from .catalysts import publish
-    publish(doc, peers, args.root, args.out)
+    # C14 must never cost the C11 edition: report and carry on without it.
+    try:
+        from .catalysts import publish
+        publish(doc, peers, args.root, args.out)
+    except Exception as exc:  # noqa: BLE001
+        for name in ("potential_trades.json", "potential_trades.txt"):
+            (args.out / name).unlink(missing_ok=True)
+        print(f"POTENTIAL TRADES skipped: {type(exc).__name__}: {exc}")
 
 
 if __name__ == "__main__":
