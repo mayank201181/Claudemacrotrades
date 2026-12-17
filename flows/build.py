@@ -13,6 +13,7 @@ from drivers_live.build import completed_day
 from hybrid.ny_fx import _canonical_rows, DUKA, YAHOO
 from scripts.freshness import prior_close
 from .engine import PAIRS, CLOCKS, aggregate, deadline
+from .matched import matched
 from . import expansion, diagnostics as diag
 from .desk_clock import completed_dxy, ice_weekly_close
 
@@ -180,7 +181,7 @@ def document(funds, frames, quotes, now, previous=None, *, optional=None, booked
             last = min(last, rates[currency].index[-1])
         origins[origin] = dict(**deadline(*CLOCKS[origin],last.date(),now), pair=pair)
     start = calendar_start(quotes)
-    daily, weekly, _, _ = aggregate(funds,frames,rates,cutoff,start)
+    daily, weekly, events, frame = aggregate(funds,frames,rates,cutoff,start)
     # Later-inception Japanese coverage can leave long Europe-only prefixes.
     # They are not valid observations for the two-origin rank or z-score.
     for panel in (daily, weekly):
@@ -200,6 +201,7 @@ def document(funds, frames, quotes, now, previous=None, *, optional=None, booked
                as_of=str(daily.index[-1].date()), week_end=str(weekly.index[-1].date()),
                verdict=LABEL, scope=scope(excluded), finding=FINDING, origins=origins,
                issuer_http=diag.counts, excluded_issuers=list(excluded),
+               matched_4w=matched(funds, frames, rates, events, frame, weekly),
                thresholds={'low':None,'high':None}, daily=statistics(daily),
                weekly=statistics(weekly, quotes, (previous or {}).get('weekly', ())))
     if previous:

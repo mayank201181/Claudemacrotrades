@@ -16,7 +16,7 @@ RAW = "https://raw.githubusercontent.com/"
 # Both market archive revisions are documented in flows/methods.md.
 A = "zid036116-ship-it/-/db14202d8ffb2d7642d8e4e6e55d4cb7eaf88115/market_data/"
 B = "achl0902-web/back-testing/b9d5215e664e3c321fc88c7ca92423ba27ceac9a/qld/data/macro/"
-FLOW = "mayank201181/Claudemacrotrades/37558dd7f471d0a14d110c57810a7044052e6bc5/flows.json"
+FLOW = "mayank201181/Claudemacrotrades/{}/flows.json"
 
 
 def read(path):
@@ -155,8 +155,37 @@ def peers(levels, now):
     print("G6-18 Dukascopy through", df.index[-1].date(), "FX refit checks", checked)
 
 
+def origins(flow):
+    from flows.audit import validate
+    from flows.matched import flow_pct, change
+
+    validate(flow)
+    # The public tape has aggregate amounts only. Check the eight-week
+    # bridge independently against 40 weekdays, including both origins.
+    end = pd.Timestamp(flow["week_end"])
+    for key in ("Japan", "Europe"):
+        def history(freq):
+            return pd.Series({pd.Timestamp(r["date"]): r["series"][key]["value"] for r in flow[freq]})
+        weekly = history("weekly").tail(8)
+        daily = history("daily").loc[:end].tail(40)
+        assert daily.index.equals(pd.bdate_range(end=end, periods=40)) and daily.notna().all()
+        assert abs(change(weekly) - (daily.iloc[20:].sum() - daily.iloc[:20].sum())) < 3e-8
+    # Two published snapshots also permit a real one-day denominator check.
+    # No assumption that every class qualified for all eight weeks.
+    first = json.loads(read(FLOW.format( "67979a819e21ef16b4828fadf3b6c7fc9232db6e")))
+    validate(first)
+    c = first["coverage"]
+    assert c["classes"] == flow["coverage"]["classes"] and c["as_of"] == flow["daily"][-2]["date"]
+    daily = flow["daily"][-1]["series"]
+    share = flow_pct([daily[k]["value"] for k in ("Japan", "Europe")], [c["unhedged"]])
+    expected = daily["total"]["value"] * 100 / (c["Japan"] + c["Europe"] - c["hedged"])
+    assert abs(share - expected) < 1e-7
+    print("G6-19 through", flow["week_end"], "two aggregate cash bridges, opening ratio",
+          c["as_of"], flow["as_of"], "classes reported", c["classes"])
+
+
 def main():
-    flow = json.loads(read(FLOW))
+    flow = json.loads(read(FLOW.format("37558dd7f471d0a14d110c57810a7044052e6bc5")))
     cut = datetime.fromisoformat(flow["week_end"]).date()
     now = datetime.combine(cut, datetime.min.time(), tzinfo=UTC).replace(hour=23)
     levels = {key: market(file, cut) for key, file in {
