@@ -48,3 +48,14 @@ def test_email_lines_carry_split_and_attention_section(tmp_path):
     assert "legs +58.0pp + correl -3.0pp" in out[2]["lines"][0]
     assert len(out[4]["lines"]) == 1 and out[4]["lines"][0].startswith("Joint surge + Extreme, score 99, 63d tenor: XAGUSD")
     assert len(corr_shift.email(str(tmp_path), {"unrelated": []}, attention=False)) == 4
+
+
+def test_attention_line_with_unavailable_rho(tmp_path):
+    import json
+    att = tmp_path / "evolving" / "attention"; att.mkdir(parents=True)
+    row = dict(a="XAGUSD", adir="down", amove=5, b="US2Y", bdir="up", bmove=16.4, end="2026-12-16", jf=0.1, jr=0.65,
+               exf=0.01, exr=-0.02, signal="joint_surge", signals=["joint_surge"], score=90.0, tenor=63, rf=None, rr=0.2,
+               ac="commodities", bc="rates")
+    (att / "1Y.json").write_text(json.dumps({"rows": [row]}))
+    lines = corr_shift._attention_lines(str(tmp_path))
+    assert lines and lines[0].endswith("rho n/a through 2026-12-16")

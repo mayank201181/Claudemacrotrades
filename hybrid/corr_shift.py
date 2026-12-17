@@ -145,8 +145,10 @@ def _attention_lines(stage, n=EMAIL_TOP):
     for r in balanced(rows, n):
         move = f"{r['a']} {r['adir']} {r['amove']:g} with {r['b']} {r['bdir']} {r['bmove']:g}"
         sigs = " + ".join(labels.get(x, x) for x in (r.get("signals") or [r["signal"]]))
-        out.append(f"{sigs}, score {r['score']:.0f}, {r['tenor']}d tenor: {move}: {_split(r) or r.get('why', '')}, "
-                   f"rho {r['rf']:+.2f} to {r['rr']:+.2f} through {r['end']}")
+        rf, rr = r.get("rf"), r.get("rr")
+        rho = f"rho {rf:+.2f} to {rr:+.2f}" if rf is not None and rr is not None else "rho n/a"
+        score = f"score {r['score']:.0f}, " if r.get("score") is not None else ""
+        out.append(f"{sigs}, {score}{r['tenor']}d tenor: {move}: {_split(r) or r.get('why', '')}, {rho} through {r['end']}")
     return out
 
 
@@ -176,7 +178,11 @@ def email(stage, shift, attention=True):
         dict(title="4. Correlation component, 1M tenor, last 1Y vs full history (slower regime shifts), one line per pair, same split", lines=evo("21_1Y_excess", "excess", True)),
     ]
     if attention:
-        lines = _attention_lines(stage)
+        try:
+            lines = _attention_lines(stage)
+        except Exception as exc:  # optional section: never block the Hybrid publication (Codex P1, PR #642)
+            print(f"Attention email section skipped: {type(exc).__name__}: {exc}", flush=True)
+            lines = []
         if lines:
             sections.append(dict(title="5. Attention scanner, 1Y cohort, balanced shortlist (joint surge/drop, correl rise/fall, return rho flip; as on the Hybrid tab)", lines=lines))
     return sections
