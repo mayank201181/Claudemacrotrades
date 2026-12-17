@@ -58,6 +58,12 @@ def strip(q, fund, rates, events=None):
     """An identified structural day is a new anchor. Quarantine unexplained resets."""
     events = events or {}
     d = q.index
+    if 'flow' in q:
+        # MUFG relay bucket: yen flows already stripped by this engine in the cloud.
+        fx = rates.reindex(d)
+        reason = pd.Series('', index=d)
+        reason[~(fx.gt(0) & np.isfinite(fx))] = 'missing_fx'
+        return (q.flow / fx).where(reason.eq('')), reason, q.flow * 1e9
     if 'shares' in q:
         flow = etf_flow(q.shares.shift(), q.shares, q.nav)
     else:

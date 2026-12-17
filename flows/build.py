@@ -207,10 +207,12 @@ def document(funds, frames, quotes, now, previous=None, *, optional=None, booked
     if previous:
         old_mu = previous['coverage']['mufg']
         mu = cov['mufg']
+        # MUFG joining for the first time revises Japan history once (coverage gained).
+        joined = old_mu['registered'] and old_mu['failed'] == old_mu['registered'] and mu['failed'] == 0
         if (old_mu['registered'] - old_mu['failed'] > mu['registered'] - mu['failed']
                 or previous['coverage']['classes'] > cov['classes']):
             raise diag.Fault('coverage_lost')
-        for name in ['daily','weekly']:
+        for name in ([] if joined else ['daily','weekly']):
             rows = {r['date']: r for r in doc[name]}
             for old in previous[name]:
                 row = rows.get(old['date'])
