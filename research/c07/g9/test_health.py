@@ -69,6 +69,18 @@ def test_announced_pause_and_intraday_deadline():
     assert now["sources"] == {"treasury": [1, 0, 0], "boe": [0, 0, None]}
 
 
+def test_scan_cannot_claim_the_next_ny_close():
+    doc = c.compare(index(row(1)), index(row(1), m=1))
+    for weeks, hour in [(0, 22), (26, 21)]:
+        close = (T - timedelta(weeks=weeks)).replace(hour=hour)
+        def at(m):
+            return (close + timedelta(minutes=m)).isoformat().replace("+00:00", "Z")
+        pair = dict(doc, asof=close.date().isoformat(), prior=at(0), at=at(1))
+        assert c.valid(pair, T)
+        assert not c.valid(dict(pair, prior=at(-1)), T)
+        assert not c.valid(dict(pair, prior=at(-2), at=at(-1)), T)
+
+
 def test_short_history_deduplicates_and_excludes_untrusted_documents():
     prev = {}
     for i in range(1, 9):

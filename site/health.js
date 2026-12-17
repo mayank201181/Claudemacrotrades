@@ -43,25 +43,37 @@
     return {label, title};
   }
 
+  // Match history.engine.schedule("FX", True, ...) and the desk FX holidays.
+  function nySession(ms) {
+    if (!Number.isFinite(ms)) return '';
+    const fmt = new Intl.DateTimeFormat('en-GB', {timeZone:'America/New_York', hourCycle:'h23',
+      year:'numeric', month:'numeric', day:'numeric', hour:'numeric'});
+    const p = Object.fromEntries(fmt.formatToParts(ms).map(x => [x.type, Number(x.value)]));
+    const d = new Date(Date.UTC(p.year, p.month-1, p.day - (p.hour < 17)));
+    while ([0,6].includes(d.getUTCDay()) || ['01-01','12-25'].includes(d.toISOString().slice(5,10)))
+      d.setUTCDate(d.getUTCDate()-1);
+    return d.toISOString().slice(0,10);
+  }
   function historyWindow(t, blocked, checked) {
     const utc = s => typeof s === 'string' && Number.isFinite(Date.parse(s))
-      && new Date(s).toISOString().replace('.000Z', 'Z') === s && Date.parse(s) <= checked;
+      && new Date(s).toISOString().replace('.000Z', 'Z') === s && Date.parse(s) <= Math.min(Date.now(),checked);
     const when = s => s.slice(0,16).replace('T', ' ');
     const receipt = (blocked && !t.as_of && t.last_accepted) || t;
-    const date = /^\d{4}-\d{2}-\d{2}$/.test(receipt.as_of) && utc(receipt.as_of + 'T00:00:00Z') ? receipt.as_of : '';
-    const accepted = utc(receipt.accepted_utc) && date <= receipt.accepted_utc.slice(0,10);
+    const accepted = utc(receipt.accepted_utc);
+    const date = /^\d{4}-\d{2}-\d{2}$/.test(receipt.as_of) && utc(receipt.as_of + 'T00:00:00Z')
+      && receipt.as_of <= nySession(accepted ? Date.parse(receipt.accepted_utc) : checked) ? receipt.as_of : '';
     const header = '\nLast accepted edition · ' + (date || 'unknown')
-      + (accepted ? ' · received ' + when(receipt.accepted_utc) + ' UTC' : '');
+      + (date && accepted ? ' · received ' + when(receipt.accepted_utc) + ' UTC' : '');
     const unknown = header + '\nCoverage change unknown';
     const c = t.coverage;
     const count = n => Number.isSafeInteger(n) && n >= 0 && n <= t.rows;
     if (blocked || !date || !accepted || !utc(c?.at) || c.at > t.accepted_utc || c.asof !== date
-        || c.at.slice(0,10) < date || (t.expected && date < t.expected) || c.n !== t.rows || !count(t.rows)
+        || nySession(Date.parse(c.at)) !== date || (t.expected && date < t.expected) || c.n !== t.rows || !count(t.rows)
         || !t.rows || !count(t.affected) || c.affected !== t.affected || !count(t.stale) || !count(t.failed)
         || Math.max(t.stale, t.failed) > c.affected || t.stale + t.failed < c.affected) return unknown;
     if (c.state === 'window') return unknown + ' · release window changed';
     if (c.state === 'universe') return unknown + ' · series universe changed';
-    if (c.state !== 'matched' || !utc(c.prior) || c.prior >= c.at || c.prior.slice(0,10) < date
+    if (c.state !== 'matched' || !utc(c.prior) || c.prior >= c.at || nySession(Date.parse(c.prior)) !== date
         || !count(c.before) || !c.sources || typeof c.sources !== 'object' || Array.isArray(c.sources)) return unknown;
     let old = 0, current = 0, union = 0;
     const lines = [], totals = {};

@@ -6,7 +6,7 @@ const {JSDOM} = require('../../../tests/node_modules/jsdom');
 const seed = String(20261217);
 const stamp = mins => new Date(Date.UTC(+seed.slice(0,4),+seed.slice(4,6)-1,+seed.slice(6),0,mins))
   .toISOString().replace('.000Z','Z');
-const asof = stamp(0).slice(0,10);
+const asof = stamp(-1).slice(0,10);
 const coverage = {asof,at:stamp(20),n:6,affected:3,state:'matched',prior:stamp(0),before:3,
   sources:{treasury:[2,2,1],boe:[1,0,0],rba:[0,1,null]}};
 const row = {tab:'History',status:'warn',as_of:asof,accepted_utc:stamp(28),rows:6,stale:2,failed:2,
@@ -59,5 +59,18 @@ test('changed universes, invalid stamps, expired watchdogs and forged counts sho
     const title=show(patch);
     assert.match(title,/change unknown/);
     assert.doesNotMatch(title,/Newly late|secret/);
+  }
+});
+
+test('both scans must follow the 17:00 NY close, including DST',async t=>{
+  const {show,w}=await fixture(t);
+  for (const [offset,hour] of [[0,22],[-26*7*1440,21]]) {
+    const at=m=>stamp(offset-(24-hour)*60+m), day=at(0).slice(0,10);
+    w.Date.now=()=>Date.parse(at(30));
+    const replay=(a,b)=>show({as_of:day,accepted_utc:at(28),
+      coverage:{...coverage,asof:day,prior:at(a),at:at(b)}},at(30));
+    assert.match(replay(0,1),/Newly late/);
+    assert.match(replay(-1,1),/change unknown/);
+    assert.match(replay(-2,-1),/change unknown/);
   }
 });

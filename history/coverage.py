@@ -22,6 +22,12 @@ def _stamp(value):
     return stamp.astimezone(UTC).isoformat(timespec="seconds").replace("+00:00", "Z")
 
 
+def _session(stamp):
+    # Use the writer's completed NY close, including holidays and DST.
+    from .engine import schedule
+    return schedule("FX", True, datetime.fromisoformat(stamp))[0]
+
+
 def _due(row):
     # A scheduled pause may hold the effective close through several raw
     # sessions. The index records the publisher's clock at each edition.
@@ -88,14 +94,13 @@ def valid(doc, now):
             return type(x) is int and 0 <= x <= n
 
         if not (count(n) and 0 < n < 10**6 and count(doc["affected"])
-                and date.fromisoformat(day).isoformat() == day <= at[:10]
-                and _stamp(at) == at and datetime.fromisoformat(at) <= now):
+                and _stamp(at) == at and datetime.fromisoformat(at) <= now and _session(at) == day):
             return False
         if doc["state"] != "matched":
             return set(doc) == keys and doc["state"] in ("universe", "window", "baseline")
         prior, sources = doc["prior"], doc["sources"]
         if not (set(doc) == keys | {"prior", "before", "sources"} and count(doc["before"])
-                and _stamp(prior) == prior and day <= prior[:10] and prior < at
+                and _stamp(prior) == prior and prior < at and _session(prior) == day
                 and type(sources) is dict and sources.keys() <= SOURCES):
             return False
         old = new = union = 0
@@ -148,7 +153,7 @@ def accept(tab, run, job, step, meta, now):
             return
         start = _stamp(run["run_started_at"])
         end = _stamp(step["completed_at"])
-        if not start <= end <= _stamp(run["updated_at"]) <= _stamp(now.isoformat()):
+        if not start <= end <= _stamp(run["updated_at"]) <= _stamp(now.isoformat()) or _session(end) < tab["as_of"]:
             return
         tab["accepted_utc"] = end
         doc = meta["history_coverage"]
@@ -186,7 +191,7 @@ def remember(tab, previous, now):
             last = old if old.get("as_of") else old.get("last_accepted", {})
             day, at = last.get("as_of"), last.get("accepted_utc")
             if (at and _stamp(at) == at and datetime.fromisoformat(at) <= checked
-                    and date.fromisoformat(day).isoformat() == day <= at[:10]):
+                    and date.fromisoformat(day).isoformat() == day <= _session(at)):
                 tab["last_accepted"] = dict(as_of=day, accepted_utc=at)
     except (TypeError, AttributeError, ValueError, KeyError, OverflowError):
         return
