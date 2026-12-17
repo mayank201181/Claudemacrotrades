@@ -85,6 +85,8 @@ Of 368 fresh observations with a state filter, 149 came when the state changed w
 
 ## Across eras and economies
 
+![US and geographic lift with 90% common-block ranges and equal-block estimates](odds_chart.svg)
+
 Each cell gives hits/episodes, the resulting rate and its own matched control. Era controls are rebuilt within each era, dropping any outcome that crosses the end. Missing evidence is shown as a dash. Thin groups can coincide with their own controls. [All denominators](odds_splits.csv) include the number of cases with a free multiyear alternative.
 
 | ID | Before 2000 | 2000–17 | 2018 onward |
@@ -151,6 +153,10 @@ Each test carries the domestic appreciation direction to AUD and JPY. A DXY rise
 | [Q06](#q06) | down | down | 5/13 · 38.5% vs 53.5% | -15.1 | up | 5/12 · 41.7% vs 53.5% | -11.8 |
 
 ## US regimes
+
+![Lift by era and regime with the count of episodes that have a free match](regime_chart.svg)
+
+**Read the small denominators first.** Only four of 20 high-VIX splits have at least five episodes with a spare comparison year. Q09 has five high-VIX observations, but only three have that freedom. The figures in the chart count available comparisons. The tables below count hits.
 
 Each cell gives hits/episodes, the resulting rate and a control matched again within the regime. Bull means SPX above its 200-session average. Bear includes equality. High VIX is above the 80th percentile of the prior 252 closes. A drawdown can coexist with a bull reading. The policy and VIX histories start later than several of the return histories. Missing observations stay missing.
 

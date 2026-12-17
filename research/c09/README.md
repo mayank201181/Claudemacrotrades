@@ -44,6 +44,7 @@ The example IDs are the three retrospective anchors and Q09. To rebuild the map 
 python research/c09/failure_paths.py
 python research/c09/evidence.py
 python -I research/c09/turn_attribution.py
+python -I research/c09/odds_chart.py
 python research/c09/report_odds.py
 ```
 
@@ -57,7 +58,7 @@ python research/c09/report_odds.py
 
 ### Reproduce discovery without quotes
 
-The independent implementations require only the signed ledgers in this directory and the C08 phase history. They take a filesystem path to a new scratch directory outside Git, use GNU C++17 with zlib and require Python and NumPy. Both check the phase digest before use. The following uses the full pinned C08 commit already fetched into Git. Use the exact commit from [the C08 draft](https://github.com/mayank201181/Claudemacrotrades/pull/640). The sample flag on each replay restricts computation to 195 prespecified IDs.
+The independent implementations require only the signed ledgers in this directory and the C08 phase history. They take a filesystem path to a new scratch directory outside Git, use GNU C++17 with zlib and require Python and NumPy. Each reconstruction verifies the phase digest. The following uses the full pinned C08 commit already fetched into Git. Use the exact commit from [the C08 draft](https://github.com/mayank201181/Claudemacrotrades/pull/640). For a shorter check, use the sample flag on replay_full and replay_null for 195 prespecified IDs and omit the final two commands.
 
 ```sh
 export C09_WORK="$(mktemp -d)"
@@ -65,7 +66,11 @@ mkdir -p "$C09_WORK/research/c08"
 git show 8846f188b0bd13b90871bacee41f002330182bb3:research/c08/phase_changes.csv.gz > "$C09_WORK/research/c08/phase_changes.csv.gz"
 python research/c09/replay_full.py --work "$C09_WORK" --private "$C09_WORK/observed"
 python research/c09/replay_null.py --work "$C09_WORK" --private "$C09_WORK/null"
+python research/c09/replay_blocks.py --work "$C09_WORK" --private "$C09_WORK/blocks"
+python research/c09/audit_archive.py --work "$C09_WORK" --out "$C09_WORK/checked.json"
 ```
+
+The last two commands need pandas and SciPy as well. They rebuild the calendar bootstrap and compare all 18 columns per cell against the compressed files. The full sequence uses about 3 GB of scratch space. It does not need the original production binaries or private inputs. The [comparison record](archive_audit.json) includes the actual release run's file digests and times. Numerical tolerances and ties are covered in the [replication note](replication.md#rebuilding-the-public-archives).
 
 The independent [observed replay](replay_full.md) and [rotation replay](replay_null.md) record the private binary stream hashes and tolerances. These reruns reconstruct discovery only. The [replication report](replication.md) covers the deeper staged source checks, numerical differences and diversity limits. [Original red team](redteam.md) · [Forward timing](redteam_b.md) · [Transfer concentration](redteam_transfer.md)
 

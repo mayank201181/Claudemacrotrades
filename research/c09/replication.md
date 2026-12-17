@@ -108,3 +108,14 @@ python research/c09/replay_order.py --work "$C09_WORK" --private "$C09_WORK/repl
 python research/c09/replay_order_check.py --work "$C09_WORK" --order "$C09_WORK/replica/order" \
   --recheck "$C09_WORK/replica/ordered_source_check"
 ```
+
+## Rebuilding the public archives
+
+**All 204,317,568 checked fields agreed at published precision.** The clean directory contained only the public C08 phase history in addition to the code and signed C09 ledgers in this checkout. The [commands](README.md#reproduce-discovery-without-quotes) reconstruct discovery. They require no national validation data or private production outputs.
+
+1. Repeating the independent observed and null programs reproduced the sealed binary hashes. The four null files agreed byte for byte, including the leaders, ties and sampled vectors.
+2. The [block reconstruction](replay_blocks.py) uses the independent parser to emit dates, outcomes and integer matching margins for 97,547,904 episode records. It rebuilds residuals, finite population variances and calendar block weights. The largest absolute difference in the resulting t-statistics was 2.23 × 10⁻¹⁵ or less. Common 270-day blocks gave 18,982,550,000 studentised bootstrap scores across 9,491,275 estimable rows. The largest difference in either sequence of 2,000 maxima was below 6.3 × 10⁻¹⁵.
+3. The [reader](audit_archive.py) streams the main file and all eight aligned shards, checking 18 fields for every ID. Counts, masks, stepdown and selection exceedances all match exactly. It independently rebuilds the BH adjustment and the deflated score probabilities. Floating columns are printed to seven significant digits and compared within half of one final digit plus 10⁻¹² for numerical order. Missing values agree.
+4. **85 matched rates** round in opposite directions at the millionth. With rational arithmetic from the original stratum margins, all 85 lie exactly at a half-integer in millionths. Either display differs from the exact rate by 0.00005 percentage points. The raw counts, test statistics and ranking use unrounded inputs.
+
+The [machine-readable comparison](archive_audit.json) includes digests, maximum errors, missing counts and the number outside each tolerance. This exercise verifies the transformation from public clocks and outcomes to the reported discovery evidence. It cannot establish first-release status for a revised input or validate use in a future regime.

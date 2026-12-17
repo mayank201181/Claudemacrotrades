@@ -111,6 +111,8 @@ Each family has majority support, but the typical variant is much weaker than it
 
 ### Sealed transfer
 
+![For all 20 locked questions the US lift was larger than the foreign comparison. Sixteen remained positive abroad.](odds_chart.svg)
+
 All 20 US questions had geographic counterparts. **13/14 equity questions** kept a positive sign, with median lift +10.6 pp. **3/6 currency questions** did, with median +0.15 pp. The equity test substitutes local indices for US styles. The currency test substitutes each country's own nominal effective exchange rate for DXY. Only two of 12 direct AUD and yen checks were positive. The earlier US histories produced a combined five cases across four questions. These cannot validate a US cycle independently.
 
 The geographic grade tests a sign on at least ten episodes with five multiyear alternatives and five time blocks. **3,213/4,338 held observations** share a decision date with the corresponding US episode. Seven of the 16 positive lifts have common-block 90% ranges spanning zero. Q11 goes from 13/13 to 8/12 after a one-day clock delay. Its 82 held episodes occupy exactly the 13 original dates. Q20 flips sign under equal-country and equal-block weights. [Concentration review](redteam_transfer.md) · [Per-market coverage](transfer_markets.csv) · [Pooled comparisons](odds_comparisons.csv)
@@ -127,6 +129,8 @@ The other **11,350,956** questions could contribute only to predeclared family s
 [Family and mode distributions](holdout_surface.csv) separate missing counterparts from insufficient evidence. Competing US tickers can map to an identical foreign exposure. No projection supplied an extra candidate. The [plan](validation_plan.md) fixes country substitutions and signs.
 
 ## Evidence trail
+
+The [public replay](replication.md#rebuilding-the-public-archives) checked 204,317,568 fields across all 11,350,976 cells. Every field agrees at the stated precision. The [audit](archive_audit.json) records 85 exact half-unit rounding ties in the compact matched probabilities. No test or grade uses those rounded numbers.
 
 * The [original](../../astra_tasks/C09_confirm_top3_turning_point_leads.md) and [addendum](../../astra_tasks/C09_addendum_odds_map.md) matched the requested SHA-256 values before reading. The baseline design was committed at 06:34:20 UTC and the odds amendment at 06:36:55 on 17 December 2026. The [first](analysis_start.json) and [second](analysis_start_v2.json) receipts contain both full hashes. The [prior research increment](prior_research.csv) adds four inference references to the pinned C08 register.
 * [A1–2](primary_receipt.json) were committed before [B](grid_receipt.json). The [assignment](manifest_b.json) uses first-byte SHA-256 parity for every non-US economy and withholds US history before 1970 or 1976. WLD and EMU do not duplicate countries in the grades. A1 necessarily replays old C08 geographies. Inherited phase labels, annual comparisons and release clocks may embed earlier observations.

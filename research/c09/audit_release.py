@@ -376,6 +376,19 @@ def body_hash(path):
 
 
 def archive(full):
+    check = read("archive_audit")
+    blocks = check["bootstrap_replay"]
+    assert check["cells"] == ROWS and check["comparisons"] == 18*ROWS
+    assert len(check["outside_precision"]) == 18 and not any(check["outside_precision"].values())
+    assert check["audit_script_sha256"] == sha(ROOT / "audit_archive.py")
+    assert blocks["script"] == sha(ROOT / "replay_blocks.py")
+    assert blocks["bootstrap_statistics"] == blocks["t_defined"]*2000
+    assert check["tie_rounding_ppm"] == 85 and blocks["draws"] == 2000
+    correction = read("corrections_b")
+    equal(check["min_q"], correction["minimum_bh"])
+    equal(check["above_95"], correction["deflated_95"])
+    for field in ("minimum_rw_p", "spa_p"):
+        equal(blocks[field], correction["common_bootstrap"][field])
     index = list(rows("archive"))
     assert index[0]["file"] == "sweep.csv.gz" and int(index[0]["rows"]) == ROWS
     end = 0
