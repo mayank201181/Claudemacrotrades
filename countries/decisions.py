@@ -192,6 +192,8 @@ def attach(rows, snap, euro, decided, untimed):
         if c not in decisions:
             continue
         p = decisions[c]
+        if p.get('evidence_after') and datetime.fromisoformat(p['evidence_after']) > now:
+            p = dict(p, effective='', evidence='', evidence_after='')
         stamp = release_clock(p['date'], p['clock'], p['tz'], now)
         if stamp is None or p['previous'] >= p['date']:
             continue

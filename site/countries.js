@@ -315,7 +315,8 @@
       const clock = p.local ? evidence(p.time_source, `${p.kind} ${p.local} / ${p.sgt} SGT`, esc)
         : 'Official time unverified' + (p.news_local ? ' · ' +
           evidence(p.news_link, `news report ${p.news_local} / ${p.news_sgt} SGT`, esc) : '');
-      const effect = p.effective ? evidence(p.evidence, 'effective ' + p.effective, esc)
+      const effect = p.effective ? evidence(p.evidence,
+        (p.instrument === 'BI-Rate' ? '7-day reverse repo settled ' : 'effective ') + p.effective, esc)
         : p.bp === 0 ? 'held' : 'effective date unverified';
       const release = evidence(p.link, `${p.instrument} · ${p.date} decision ${p.rate}%${move}`, esc);
       const fixing = esc(`${p.basis} observation ${p.fixing}% on ${p.observed}${p.retained ? ' (retained)' : ''}`);

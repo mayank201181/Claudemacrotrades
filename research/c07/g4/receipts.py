@@ -13,7 +13,11 @@ short = {FED: 'US', BOE: 'UK', 'Euro area': 'Euro', 'New Zealand': 'NZ'}
 times = {BOE: 'GBtime', 'Brazil': 'BRtime', 'Canada': 'CanadaNow', 'Euro area': 'EAclock', 'Mexico': 'MXtime',
          'New Zealand': 'NZeffective', 'South Africa': 'ZAclock', 'Thailand': 'THtime'}
 effective = {FED: 'USimpl', BOE: 'UKhistory', RBA: 'RBAhistory', 'Brazil': 'BRstatus', 'Canada': 'CAhistory',
-             'Philippines': 'PHpolicy', 'South Korea': 'KReffective'}
+             'Philippines': 'PHpolicy', 'South Korea': 'KReffective', 'Indonesia': 'IDsettle', 'New Zealand': 'NZb2'}
+files['NZimplementation'] = ('https://www.rbnz.govt.nz/financial-markets/domestic-markets/domestic-markets-media-releases-listing-page/'
+                             '2026/reserve-bank-financial-markets-statement-december-2026')
+files['IDdefinition'] = 'https://www.bi.go.id/en/fungsi-utama/moneter/bi-rate/default.aspx'
+files['IDpriorsettle'] = 'https://www.bi.go.id/id/publikasi/lelang/operasi-moneter/Pages/Hasil-Lelang-RR-SBN-9-Desember-2026.aspx'
 policy = archive({})
 for c, p in policy.items():
     files['CAmeeting' if c == 'Canada' else c] = p['link']

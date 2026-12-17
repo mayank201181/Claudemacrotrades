@@ -84,6 +84,7 @@ def pair(c):
     bp = round((rate-v)*100, 4)
     tz = schedule[c]['tz']
     effective, evidence, clock, kind, clock_link = None, '', '', '', ''
+    evidence_after = ''
     if c == FED:
         verify_move(c, text, rate, v)
         evidence, note = source('USimpl')
@@ -119,6 +120,21 @@ def pair(c):
     elif c == 'Indonesia':
         clock = datetime.strptime(get(d.strftime('%m/%d/%Y')+r' (\d+:\d+ [AP]M)', text), '%I:%M %p').strftime('%H:%M')
         kind, clock_link = 'posted', url
+        checked('IDdefinition', 'operationalisation still referring to Bank Indonesia reverse repo transactions with a tenor of 7 (seven) days')
+        evidence, auction = source('IDsettle')
+        _, earlier = source('IDpriorsettle')
+        for report, expected in ((auction, rate), (earlier, v)):
+            assert 'Lelang Reverse Repo SBN' in report and 'Jangka Waktu | 7 Hari' in report
+            assert float(get(r'Rate yang dimenangkan \(%\) \| ([\d,]+)', report).replace(',', '.')) == expected
+        effective = day(get(r'Published: '+YMD, auction))
+        label = effective.strftime('%-d Desember %Y')
+        assert effective == d and 'Tanggal Transaksi | '+label in auction
+        assert 'Tanggal Setelmen | '+label+' (sameday settlement)' in auction
+        assert 'Tanggal Jatuh Waktu | '+label in earlier
+        printed = get(r'(\d+/\d+/\d{4} \d+:\d+ [AP]M)', auction)
+        at = datetime.strptime(printed, '%m/%d/%Y %I:%M %p').replace(tzinfo=ZoneInfo(tz))
+        assert at.date() == effective
+        evidence_after = at.isoformat()
     elif c == 'South Africa':
         effective, evidence = day(get(r'effective from (\d+ \w+)', before)+prior.strftime(' %Y')), old
         clock, kind, clock_link = '15:00', 'webcast', checked('ZAclock', d.strftime('%Y/%m/%d - 15:00'))
@@ -127,6 +143,15 @@ def pair(c):
         clock, kind, clock_link = '13:00', 'scheduled', checked('MXtime', '13:00')
     elif c == 'New Zealand':
         clock, kind, clock_link = '14:00', 'scheduled', checked('NZeffective', 'At 2pm NZT')
+        evidence, table = source('NZb2')
+        _, note = source('NZimplementation')
+        effective = day(get(r'pricing is as follows \(effective (\d+ \w+ \d{4})\)', note))
+        assert 'Date | Official Cash Rate (OCR) |' in table and effective == d + timedelta(days=1)
+        for session, expected in ((d, v), (effective, rate)):
+            assert float(get(session.strftime(r'%d %b %Y')+r' \| ([\d.]+)', table)) == expected
+        # The OCR column settles identity. No inference from an overnight deposit quote.
+        issue = day(get(r'Released: (\d+ \w+ \d{4})', table))
+        evidence_after = datetime.combine(issue + timedelta(days=1), datetime.min.time(), ZoneInfo(tz)).isoformat()
     elif c == 'Malaysia':
         assert 'before 1500' in text
         clock, kind, clock_link = '15:00', 'embargo', url
@@ -143,7 +168,7 @@ def pair(c):
         clock, kind, clock_link = '14:00', 'usual', checked('THtime', '14.00 (GMT+7)')
     # An explicit statement move is displayable without knowing its implementation date.
     # Never infer one from two levels when that date is unknown.
-    quoted = bool(not effective and bp)
+    quoted = bool((not effective or evidence_after) and bp)
     if quoted:
         assert int(get(r'(?:Raised |increased by )(\d+) (?:bps|basis points)', text)) == bp
     if effective:
@@ -162,7 +187,8 @@ def pair(c):
         news_utc = evidence_time.isoformat()
     return dict(country=c, instrument=RULES[c][0], date=d, rate=rate, previous=prior, prior=v,
                 bp=bp, quoted='yes' if quoted else '', effective=effective, clock=clock, kind=kind, tz=tz, link=url, prior_link=old,
-                evidence=evidence, time_source=clock_link, news_utc=news_utc, news_link=news_link)
+                evidence=evidence, time_source=clock_link, news_utc=news_utc, news_link=news_link,
+                evidence_after=evidence_after)
 
 
 def checked(name, token):

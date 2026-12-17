@@ -152,6 +152,13 @@ def test_decision_sgt_rollover_ambiguity_and_unconfirmed_moves(monkeypatch):
     assert p['sgt'] == '2025-01-23 03:00' and p['bp'] is None
     record['quoted'] = 'yes'
     assert attached('2025-01-22T19:00:00+00:00')['bp'] == 25
+    timed = dict(record)
+    record.update(evidence_after='2025-01-22T14:50:00-05:00', effective=record['date'], evidence='proof')
+    p = attached('2025-01-22T19:49:59+00:00')
+    assert p['bp'] == 25 and not p['effective'] and not p['evidence']
+    assert attached('2025-01-22T19:50:00+00:00')['effective'] == record['date']
+    record.clear()
+    record.update(timed)
     record['clock'] = ''
     assert not attached('2025-01-23T04:59:59+00:00')
     assert attached('2025-01-23T05:00:00+00:00')['fixing'] == 4.125
