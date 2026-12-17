@@ -4,6 +4,8 @@
   python3 -I scanner.py --out <folder>            build <folder>/extremes_latest.md (and caches under <folder>)
   python3 -I scanner.py --out <folder> --no-fetch  rebuild from the cached history only (tests)
 
+  Add --attention-out FILE in the repository to write a public, derived attention edition.
+
 What it does, every morning, over the market pack's price universe (Yahoo daily bars, up to 16 years, cached) and the
 CFTC Traders in Financial Futures / Disaggregated reports (public Socrata API, weekly since 2006):
 
@@ -371,7 +373,7 @@ def merge(old, new):
     return [r for r in rows if r[0] < today or (r[0] == today and today_seen)]
 
 
-def load_fx(outdir, label, syms, fetch, now):
+def load_fx(outdir, label, syms, fetch, now, confirmed=None):
     """An FX series on the 17:00 New York session from its own cache file (history/<label>.ny17.csv). A missing or
     short file is built whole (15 years); otherwise the last 3 months of hourly sessions are merged in. Rows from
     the old London-dated cache (history/<label>.csv) are never read, so the two bases cannot meet in one series."""
@@ -407,6 +409,9 @@ def load_fx(outdir, label, syms, fetch, now):
     if got:
         rows = merge(rows, got)
         write_cache(path, rows)
+        if (confirmed is not None and basis == "fx60" and rows and rows[-1][0] == got[-1][0]
+                and rows[-1][0] <= expected_fx_session(now).isoformat()):
+            confirmed.add(label)
     time.sleep(0.7)
     return rows
 
@@ -416,20 +421,25 @@ VENUE_DATES_MARK = "venue_dates_v1"  # A16 PY02: caches written before venue-dat
 
 def load_history(outdir, fetch=True):
     series = {}
+    confirmed = set()
     mark = os.path.join(outdir, "history", VENUE_DATES_MARK)
     rebuild = fetch and not os.path.exists(mark)
     rebuild_failed = False
     now = now_ts()
     for label, syms, kind, group in ASSETS:
         if is_fx(syms):
-            rows = load_fx(outdir, label, syms, fetch, now)
+            rows = load_fx(outdir, label, syms, fetch, now, confirmed)
             if len(rows) >= 300:
-                series[label] = {"kind": kind, "group": group, "rows": rows, "fx": True}
+                series[label] = {"kind": kind, "group": group, "rows": rows, "fx": True,
+                                 "attention_ok": label in confirmed}
             else:
                 note(f"{label}: only {len(rows)} bars, skipped")
             continue
         path = cache_path(outdir, label)
         rows = [] if rebuild else read_cache(path)
+        # Legacy multi-symbol caches have no record of which index supplied a
+        # bar. Only a clean, primary-symbol capture proves the series identity.
+        exact = "|" not in syms
         if fetch:
             rng = "15y" if len(rows) < 500 else "3mo"   # "max" serves sparse bars for some indices
             got = []
@@ -437,6 +447,7 @@ def load_history(outdir, fetch=True):
                 try:
                     got = fred_bars(sym[5:], rng) if sym.startswith("FRED:") else yahoo_bars(sym, rng)
                     if len(got) > (200 if rng == "15y" else 20):
+                        exact |= not rows and sym == syms.split("|")[0]
                         break
                 except Exception as e:      # noqa
                     note(f"{label}: {sym} {type(e).__name__}")
@@ -450,7 +461,7 @@ def load_history(outdir, fetch=True):
                 note(f"{label}: no bars fetched, cache of {len(rows)} used")
             time.sleep(0.7)
         if len(rows) >= 300:
-            series[label] = {"kind": kind, "group": group, "rows": rows}
+            series[label] = {"kind": kind, "group": group, "rows": rows, "attention_ok": exact}
         else:
             note(f"{label}: only {len(rows)} bars, skipped")
     if rebuild and not rebuild_failed:
@@ -519,7 +530,7 @@ def rsi_series(closes, n=14):
     return out
 
 
-def conditions(label, s):
+def conditions(label, s, readings=None):
     """Per session: dict of signal -> direction (+1 extreme on the upside, -1 downside, 0 none) and a reading."""
     rows, kind = s["rows"], s["kind"]
     closes = [r[1] for r in rows]
@@ -529,6 +540,9 @@ def conditions(label, s):
     rsi = rsi_series(closes)
     sig = {k: [0] * n for k in ("BB_STREAK", "STRETCH", "RSI", "Z20")}
     read = {k: [""] * n for k in sig}
+    if readings is not None:
+        readings.update({k: [None] * n for k in sig})
+        readings["RSI"] = rsi
     streak = 0
     # trailing sums for the 20-day mean and sd
     for i in range(20, n):
@@ -543,11 +557,15 @@ def conditions(label, s):
             streak += side
         else:
             streak = side
+        if readings is not None:
+            readings["BB_STREAK"][i] = streak
         if abs(streak) >= 4:
             sig["BB_STREAK"][i] = 1 if streak > 0 else -1
             read["BB_STREAK"][i] = f"{abs(streak)} closes {'above upper' if streak > 0 else 'below lower'} 20d 2-sigma band"
         if atr[i]:
             ext = (c - m) / atr[i] if kind != "yld" else (c - m) * 100 / atr[i]
+            if readings is not None:
+                readings["STRETCH"][i] = ext
             if abs(ext) >= 2.5:
                 sig["STRETCH"][i] = 1 if ext > 0 else -1
                 read["STRETCH"][i] = f"ext {ext:+.1f} ATR from the 20d mean"
@@ -560,6 +578,8 @@ def conditions(label, s):
             sdev = sd(hist)
             if sdev > 0 and len(hist) > 60:
                 z = r20 / sdev
+                if readings is not None:
+                    readings["Z20"][i] = z
                 if abs(z) >= 2:
                     sig["Z20"][i] = 1 if z > 0 else -1
                     unit = "bp" if kind == "yld" else "%"
@@ -652,7 +672,7 @@ def fmt_br(br, kind):
 
 
 # ---------------------------------------------------------------- cross-asset divergence
-def pair_scan(series):
+def pair_scan(series, samples=None):
     """For each pair: the gap between the legs' 20-session moves (each over its own 60-session sigma, leg b signed by
     the pair's normal relation). A gap of PAIR_Z or more while the 60-session correlation still has its normal sign is
     a divergence; the base rate is leg a's own record after past divergences of the same side."""
@@ -688,6 +708,8 @@ def pair_scan(series):
         last = n - 1
         if flags[last]:
             d = flags[last]
+            if samples is not None:
+                samples[f"{a} vs {b}", "PAIR_DIV"] = dates, gaps
             br = base_rate(sa["kind"], ca, None, events(flags), d, dates=dates)
             out.append({"asset": f"{a} vs {b}", "group": "Pairs", "signal": "PAIR_DIV", "dir": d,
                         "read": (f"{a} is {'rich' if d > 0 else 'cheap'} to {b}: 20d gap {gaps[last]:+.1f} sigma, 60d corr {corrs[last]:+.2f} "
@@ -875,7 +897,7 @@ def cftc_release(report_date):
     return rel
 
 
-def cftc_scan(cache, series):
+def cftc_scan(cache, series, samples=None):
     out = []
     for label, ds, code, grp, px, sign in CFTC:
         d = cache.get(f"{ds}:{code}:{grp}")
@@ -906,6 +928,10 @@ def cftc_scan(cache, series):
                 if i - last_true > 8:
                     evs.append((i, fl))
                 last_true = i
+        if samples is not None and flags[-1]:
+            # Prior Mondays disappear from the weekly chart once Wednesdays land.
+            # Keep the original reports for the optional strip's nearest-week move.
+            samples[label, "CFTC"] = dates, net, d
         s = series.get(px)
         res = {"label": label, "px": px, "asof": dates[-1], "net": net[-1], "oi": d[dates[-1]][1], "pct": pcts[-1],
                "chg4": net[-1] - net[-5] if len(net) > 5 else None, "flag": flags[-1], "evs": 0}
@@ -967,27 +993,30 @@ def fmt_level(x):
     return f"{x:,.0f}" if a >= 1000 else f"{x:,.1f}" if a >= 100 else f"{x:,.2f}" if a >= 10 else f"{x:,.4f}"
 
 
-def build(outdir, fetch):
+def build(outdir, fetch, attention_out=None):
     now = dt.datetime.fromtimestamp(now_ts(), SGT)
     today = now.date()
     series = load_history(outdir, fetch)
     fx_labels = {label for label, s in series.items() if s.get("fx")}
     flags, tests = [], 0
-    per_asset_lines = []
+    samples = {} if attention_out else None
     for label, s in series.items():
-        closes, mv, atr, sig, read = conditions(label, s)
+        readings = {} if attention_out else None
+        closes, mv, atr, sig, read = conditions(label, s, readings)
         last = len(closes) - 1
         for name in ("BB_STREAK", "STRETCH", "RSI", "Z20"):
             evs = events(sig[name])
             tests += 2 * len(HORIZONS)
             d = sig[name][last]
             if d:
+                if samples is not None:
+                    samples[label, name] = [r[0] for r in s["rows"]], readings[name]
                 # the current event itself is excluded from its own base rate (no forward data anyway)
                 br = base_rate(s["kind"], closes, atr, evs, d, dates=[r[0] for r in s["rows"]])
                 flags.append({"asset": label, "group": s["group"], "signal": name, "dir": d, "read": read[name][last],
                               "date": s["rows"][last][0], "close": closes[last], "br": br, "kind": s["kind"],
                               "verdict": verdict(br), "evs": sum(1 for _, x in evs if x == d)})
-    pair_flags, pair_tests = pair_scan(series)
+    pair_flags, pair_tests = pair_scan(series, samples)
     flags += pair_flags
     tests += pair_tests
     seas = []
@@ -995,7 +1024,7 @@ def build(outdir, fetch):
         r = seasonal(label, s, today)
         if r and r["hit"] >= SEAS_HIT:
             seas.append(dict(r, asset=label, group=s["group"], kind=s["kind"]))
-    cftc = cftc_scan(cftc_fetch(outdir) if fetch else cftc_fetch_cached(outdir), series)
+    cftc = cftc_scan(cftc_fetch(outdir) if fetch else cftc_fetch_cached(outdir), series, samples)
 
     order = {"REVERTS": 0, "CONTINUES": 1, "NO EDGE": 2, "THIN": 3}
     flags.sort(key=lambda f: (order[f["verdict"]], f["br"][20]["p"]))
@@ -1129,6 +1158,16 @@ def build(outdir, fetch):
                 w.writerow([today.isoformat(), c["px"], "CFTC " + c["label"], c["flag"], f"pct {c['pct']:.2f} net {c['net']:.0f}", c["asof"], "",
                             br.get("n", ""), f"{br['hit']:.3f}" if br.get("hit") is not None else "", f"{br.get('base', 0):.3f}",
                             f"{br['med']:.3f}" if br.get("med") is not None else "", f"{br.get('p', 1):.3f}", verdict(c["br"][c["flag"]]) if c.get("br") else ""])
+    if attention_out:
+        # The default standalone -I copy keeps no package dependency.
+        if not __package__:
+            from pathlib import Path
+            sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+        from attention.feeds import extremes
+        from attention.score import write_report
+        public_flags = [f for f in flags if all(series[leg].get("attention_ok", True)
+                                               for leg in f["asset"].split(" vs "))]
+        write_report(attention_out, extremes(public_flags, cftc, samples, now))
     print(f"ok: {os.path.join(outdir, 'extremes_latest.md')} {len(text.encode())} bytes · {len(series)} series · {len(flags)} flags · "
           f"{len(seas)} seasonal · {sum(1 for c in cftc if c.get('flag'))} positioning extremes")
     return 0
@@ -1146,9 +1185,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
     ap.add_argument("--no-fetch", action="store_true")
+    ap.add_argument("--attention-out", metavar="FILE", help="Optional public comparison JSON (repository copy)")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
-    return build(a.out.rstrip("/"), not a.no_fetch)
+    return build(a.out.rstrip("/"), not a.no_fetch, a.attention_out)
 
 
 if __name__ == "__main__":
