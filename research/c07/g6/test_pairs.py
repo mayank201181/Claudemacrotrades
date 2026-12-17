@@ -10,9 +10,9 @@ SEED = 20261217
 NOW = datetime.strptime(str(SEED), "%Y%m%d").replace(hour=23, tzinfo=UTC)
 
 
-def inputs(keys):
+def inputs(keys, periods=135):
     rng = np.random.default_rng(SEED)
-    days = pd.bdate_range(end=NOW.date(), periods=135).date
+    days = pd.bdate_range(end=NOW.date(), periods=periods).date
     return {k: pd.Series(np.exp(rng.normal(0, .01, len(days)).cumsum()), index=days) for k in keys}
 
 

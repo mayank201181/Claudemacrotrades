@@ -286,6 +286,37 @@ def hybrid(today):
     return out
 
 
+def peer_comparison(rows, today):
+    """One current comparison, preferring classification changes then largest absolute residual."""
+    def score(value):
+        return type(value) in (int, float) and abs(value) < 100
+
+    def refit(q):
+        if q.get("peers", 0) < 3 or min(q.get("weeks", 0), q.get("n", 0)) < 30 or not score(q.get("z")):
+            return "withheld"
+        return f2(q["z"]) + (" (class changed)" if q.get("changed") else "")
+
+    candidates = []
+    for r in rows:
+        for h, v in (r.get("h") or {}).items():
+            try:
+                key, largest, day = r["key"], v["largest"], v["panel_date"]
+                current, eligible = v["current"], v["eligible"]
+                if (h not in ("1w", "1m", "3m") or r.get("flag") == "stale" or
+                        not all(re.fullmatch(r"[A-Z0-9 ]{1,18}", k) for k in (key, largest)) or
+                        not (type(current) is type(eligible) is int and 0 < current <= eligible <= 100) or
+                        day != r["obs_date"] or dt.date.fromisoformat(day) > today or fresh(day, today) != "current"
+                        or not score(v["z"])):
+                    continue
+                a, b = refit(v["without"]), refit(v["observed"])
+                text = (f"Peer check {key} {h} through {day}, {current}/{eligible} peers, residual z {f2(v['z'])}, "
+                        f"without {largest} {a}, observed only {b}")
+                candidates.append(("class changed" in text, abs(v["z"]), text))
+            except (KeyError, ValueError, TypeError, AttributeError):
+                continue
+    return max(candidates)[-1] if candidates else None
+
+
 def laggards(today):
     d = get("drivers-data/laggards.json")
     try:
@@ -310,6 +341,9 @@ def laggards(today):
         n += 1
     if not n:
         out.append("none flagged")
+    peer = peer_comparison(rows, today) if bstate == "built today" else None
+    if peer:
+        out.append(peer)
     return out
 
 
