@@ -47,7 +47,9 @@ The grade belongs to the fresh condition. For continuations the counts are activ
 
 The 18 August upturn in permits growth and the 7 November downturn in the annual change in Philly Fed new orders both fit. Q13’s 22/23 history relies on a revised survey, an assumed publication lag and selection from the full search. The two conditions have separate estimates. No joint probability was tested. For the Russell 2000, Q04 (C) could be fresh if the index is above its own 200-session mean. Its 7 July Baa narrowing still fits the 180-day limit. Its geographic lift was negative.
 
-On the archived ledger, aging the prints alone changes no question’s release qualification. Q10's qualifying turn would move from 18 September to 17 November, still a continuation if the state holds. Q03, Q06, Q08 and Q17 lack a required turn. Q02, Q05 and Q14 have stale claims data, Q07, Q11 and Q20 have stale survey histories and Q15 has six of seven required assessments. Keep those seven unresolved. [All 20 release windows](month_end.csv)
+On the archived ledger, aging the prints alone changes no question’s release qualification. Q10's qualifying turn would move from 18 September to 17 November, still a continuation if the state holds. Q03, Q06, Q08 and Q17 lack a required turn. [All 20 release windows](month_end.csv)
+
+**Why seven readings are unknown.** Q02, Q05 and Q14 have recent weekly claims releases. September and October 2025 lack enough coverage for the annual comparisons. That leaves only four usable assessments. Without backfills, the next complete seven-month growth path can end no earlier than May 2027. Q07, Q11 and Q20 use survey subindices last dated 8 October. For Q15, the seventh assessment published on 4 December reaches the 30-day minimum on 3 January. These are coverage constraints. No later status is assumed. [Dates and missing periods](replication.md#the-seven-unknown-readings)
 
 ## The 20 locked questions
 

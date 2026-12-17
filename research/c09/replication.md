@@ -355,6 +355,17 @@ The [input reconstruction](sahm_inputs.py) follows the [source definition](https
 
 Use the original payroll and indicator files in `$C09_WORK/release-audit/standard` and the dated indicator files in `$C09_WORK/survey-audit/issues`. Store the listed unemployment issues as URL-to-CSV JSON dictionaries with LF line endings. Run `python research/c09/sahm_inputs.py --work "$C09_WORK" --issues "$UNEMPLOYMENT" --check`. The script verifies the input hashes and compares the decoded output, including each normalized response digest.
 
+### The seven unknown readings
+
+**The three claims cases are missing a comparison base, despite recent releases.** The [input calendar](cut_coverage.csv) reconstructs 52 assessments on each starting clock from July 2025. It uses the first weekly reports and the original dated subindex and Sahm records. Only dates and availability are used. The [snapshot](odds_now.csv) retains a blank switch for every unknown.
+
+* **Q02, Q05 and Q14.** A month needs three weekly records and its last reference week must be within seven days of month-end. In September 2025 initial claims had three but the last ended on the 20th. Continuing claims had two. Neither series has October coverage in the first-print archive. Missing those two months breaks seven-month windows through April 2026. The same months are also the year-ago bases for September and October 2026. The November 2026 observations became available on 3 and 10 December respectively, but neither completes the growth path.
+* **What a repair would require.** Without filling those historical gaps, seven consecutive monthly growth readings can next run from November 2026 through May 2027 at the earliest. The old assessments expire before that window can mature. Even assuming complete data thereafter, the seventh new assessment would need the November 2027 reference month, a publication after month-end and a 30-day wait. That sets a lower bound of 31 December 2027 for full coverage under the frozen 30–270 day rule. This calculation assumes no future sign or state.
+* **Q07, Q11 and Q20.** The manufacturing employment and orders records end in September 2026 with an 8 October availability date. At 69 days old the latest assessments breach the 62-day freshness limit. Other subindices cannot substitute. Q11 also has only four of the required five orders assessments.
+* **Q15.** The October 2025 Sahm gap leaves the first complete new seven-month reading in May 2026. At the cut, six published assessments qualify. The 4 December observation is inside the 30-day exclusion period through 2 January 2027. Passing the coverage floor alone cannot supply a required turn.
+
+Run `python -I research/c09/cut_coverage.py --check` to check the public dates, or add `--work "$C09_WORK"` to compare with the original pinned captures as well. The check does not apply any post-cut releases.
+
 ### How much of the ISM history can be checked?
 
 **Only six of the 22 assigned L1 turns have a second calendar covering all seven prints.** The Forex Factory archive sign agrees in all six. Its last issue falls 0, 2, 10, 31, 31 or 33 days before the C08 date. Two comparisons concern the historical proxy and four concern the dated portion of C08. Archived actuals can incorporate corrections. Only four assignments retain the original first-print quality flag.

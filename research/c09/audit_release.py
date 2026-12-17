@@ -1505,6 +1505,37 @@ def inherited_replay():
     print("Of 44,547 inherited records, 39,673 agree with underlying inputs, 1,024 have timing checks only.")
 
 
+def cut_availability():
+    """Trace each blank status to its missing publication or assessment dates."""
+    subprocess.run([sys.executable, "-I", "-W", "error", str(ROOT/"cut_coverage.py"), "--check"],
+                   check=True, stdout=subprocess.PIPE)
+    calendar = keyed("cut_coverage", "signal", "month")
+    assert len(calendar) == 175 and sum(bool(r["assessment"]) for r in calendar.values()) == 52
+    now = keyed("odds_now", "id")
+    missing = {q for q in now if now[q]["coverage_detail"]}
+    assert missing == {q for q in now if now[q]["status"] == "unknown"} == {
+        "Q02", "Q05", "Q07", "Q11", "Q14", "Q15", "Q20"}
+    for q in missing:
+        r = now[q]
+        assert not r["switched_on"]
+        for code, name in (("leg1", r["leg1_signal_id"]), ("leg2", r["leg2_signal_id"].split(".")[0])):
+            if not name or (name, "2026-11") not in calendar:
+                continue
+            stamps = [r["assessment"] for (s, m), r in calendar.items() if s == name and r["assessment"]]
+            assert max(stamps) == r[code+"_latest_assessment"]
+            n = sum(r["earliest_release"] <= t <= r["latest_release"] for t in stamps)
+            assert n == int(float(r[code+"_reports"]))
+            if name in ("1893", "1894"):
+                assert n == 4 and "2025 bases" in r["coverage_detail"]
+                assert calendar[name, "2026-11"]["year_ago_gap"] == "2025-09|2025-10"
+            elif name == "2474":
+                assert n == 6 and "4 December" in r["coverage_detail"]
+            else:
+                assert "8 October" in r["coverage_detail"]
+                assert max(stamps) == "2026-10-08" and r[code+"_stale"] == "True"
+    print("Seven unknown readings traced to claims, survey or Sahm calendars. No missing release filled.")
+
+
 def unemployment_replay():
     """Keep derivable Sahm inputs separate from publication of the indicator."""
     with gzip.open(ROOT/"sahm_history.csv.gz", "rt") as f:
@@ -1726,6 +1757,7 @@ def main():
     publication_prefixes()
     inherited_replay()
     unemployment_replay()
+    cut_availability()
     alarm_replay()
     control_replay()
     archive(args.full)

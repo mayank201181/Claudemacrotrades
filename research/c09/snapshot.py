@@ -11,6 +11,7 @@ from signals import FIRST, WINDOWS
 from evidence import load, save
 from run_history import HERE, at_cut, read_histories
 from release_evidence import cut_notes, rows as release_rows
+from cut_coverage import explain
 
 
 def iso(value):
@@ -211,12 +212,13 @@ def snapshot(odds, red):
     assert set(histories) == {r["id"] for r in rows}
     releases = list(release_rows("release_evidence"))
     for r in rows:
+        r["coverage_detail"] = explain(r)
         r.update(at_cut(r, histories[r["id"]]))
         r.update(cut_notes(releases, r))
     table = pd.DataFrame(rows)
     order = ["fresh", "continuing", "cooldown", "unknown", "inactive"]
     first = ("id rank grade as_of partial_month switched_on status market direction horizon_sessions "
-             "condition reason later_opposite_turn latest_turn_still_opposite analogue analogue_n analogue_hits analogue_share "
+             "condition reason coverage_detail later_opposite_turn latest_turn_still_opposite analogue analogue_n analogue_hits analogue_share "
              "analogue_matched analogue_lift_pp run_month_number analogue_runs analogue_runs_reaching_age "
              "analogue_prior_open analogue_current_run").split()
     notes = [k for k in table if k.endswith(("_release_status", "_release_method"))]
