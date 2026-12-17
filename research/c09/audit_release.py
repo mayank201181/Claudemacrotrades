@@ -2761,6 +2761,82 @@ def alarm_changes(actual, measured):
         assert len(known) == n and sum(int(x["in_direction"]) for x in known) == wins
 
 
+def regime_checks():
+    """Check support and weights for every published trend, policy and volatility split."""
+    cases = keyed("regime_cases", "id", "regime", "decision")
+    support = keyed("regime_support", "id", "regime")
+    totals = keyed("regime_weights", "id", "axis")
+    splits = keyed("odds_splits", "id", "sample")
+    tables = defaultdict(dict)
+    with gzip.open(ROOT/"control_dates.csv.gz", "rt") as src:
+        for r in csv.DictReader(src):
+            tables[r["id"]][r["date"]] = r
+    assert len(cases) == 1178 and len(support) == 140 and len(totals) == 60
+    fields = ("neither_pp", "turn_only_pp", "state_only_pp", "repeat_pp")
+    axes = dict(trend=("bull", "bear"), fed=("hiking", "cutting", "pause"), vix=("high_vix", "low_vix"))
+    for name, table in tables.items():
+        all_cases = [r for r in table.values() if r["status"] == "fresh"]
+        n = len(all_cases)
+        for axis, regimes in axes.items():
+            check = totals[name, axis]
+            unknown = [r for r in all_cases if r[axis] == "unknown"]
+            assert int(check["n"]) == n and int(check["known"]) == n-len(unknown)
+            missing = sum(int(r["hit"])-int(r["all_hits"])/int(r["all_n"]) for r in unknown)
+            equal(100*missing/n, check["unknown_pp"])
+            full = splits[name, "all"]["lift_pp"]
+            equal(full, check["original_pp"])
+            equal(full, sum(float(check[k]) for k in ("within_pp", "mix_pp", "unknown_pp")))
+            weighted = 0
+            for kind in regimes:
+                s, b = support[name, kind], splits[name, kind]
+                assert s["axis"] == axis and int(s["all_cases"]) == n
+                assert (s["episodes"], s["hits"], s["spare"]) == (b["n_episodes"], b["hits"], b["free"])
+                members = [r for r in all_cases if r[axis] == kind]
+                m = len(members)
+                assert m == int(b["n_episodes"])
+                original = sum(int(r["hit"])-int(r["all_hits"])/int(r["all_n"]) for r in members)
+                equal(s["original_weighted_pp"], 100*original/n)
+                equal(s["original_weighted_pp"], float(s["within_weighted_pp"])+float(s["mix_weighted_pp"]))
+                equal(s["within_weighted_pp"], m*float(b["lift_pp"] or 0)/n)
+                weighted += float(s["within_weighted_pp"])
+                if not m:
+                    assert not any(s[k] for k in (*fields, "opposite_trend_pp", "lift_pp"))
+                    continue
+                equal(s["lift_pp"], b["lift_pp"])
+                parts = Counter()
+                for a in members:
+                    t = a["date"]
+                    row = cases[name, kind, t]
+                    assert all(row[k] == a[k] for k in ("hit", "trend", "fed", "vix", "phase"))
+                    group = [r for d, r in table.items() if d[5:7] == t[5:7] and r["phase"] == a["phase"]
+                             and r[axis] == kind]
+                    outside = [r for r in group if r["status"] != "fresh"]
+                    assert row["other_dates"] == "|".join(r["date"] for r in outside)
+                    assert row["different_dates"] == "|".join(r["date"] for r in outside if r["hit"] != a["hit"])
+                    for chunk, count, hits in ((group, "pool_n", "pool_hits"),
+                                               ([r for r in group if r["status"] == "fresh"], "cases", "case_hits")):
+                        assert (len(chunk), sum(int(r["hit"]) for r in chunk)) == (int(row[count]), int(row[hits]))
+                    assert len(outside) == int(row["spare"])
+                    assert int(row["variable"]) == bool(outside and len({r["hit"] for r in group}) == 2)
+                    assert int(row["both_spare_signs"]) == (len({r["hit"] for r in outside}) == 2)
+                    values = Counter()
+                    for r in outside:
+                        gap = 100*(int(a["hit"])-int(r["hit"]))/(len(group)*m)
+                        values[fields[int(r["releases"])+2*int(r["state"])]] += gap
+                        if r["trend"] != a["trend"]:
+                            values["opposite_trend_pp"] += gap
+                    equal(row["contribution_pp"], sum(values[key] for key in fields))
+                    for key in (*fields, "opposite_trend_pp"):
+                        equal(values[key], row[key])
+                        parts[key] += values[key]
+                    parts.update({k: int(row[k]) for k in ("variable", "both_spare_signs")})
+                for key in (*fields, "opposite_trend_pp", "variable", "both_spare_signs"):
+                    equal(parts[key], s[key])
+                equal(sum(parts[k] for k in fields), b["lift_pp"])
+            equal(weighted, check["within_pp"])
+    print("Every weight and comparison date agrees across 140 US regime splits and 1,178 case uses.")
+
+
 def timing_checks():
     """Check exact multiplicities and original hit-date reuse without the calendar recurrence."""
     data = defaultdict(lambda: defaultdict(list))
@@ -2969,6 +3045,7 @@ def main():
     alarm_replay()
     control_replay()
     timing_checks()
+    regime_checks()
     archive(args.full)
     strict_count()
     score_range()

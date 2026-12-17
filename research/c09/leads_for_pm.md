@@ -8,7 +8,7 @@ Two [permits upturns](replication.md#the-permits-window-at-the-cut) qualify, on 
 
 Since 2018 the lift was +2.2 pp in just three cases. Across held markets it was +12.7 pp on the same 22 dates and +4.4 pp giving each time block equal weight. The search-adjusted p is 1.00.
 
-SPX was below its 200-session average, the Fed phase was hiking and VIX was high. Of the 22 cases, only 29 April 2022 had all three readings recorded together. SPX ended -1.30% over that horizon. Only [five of the 22 cases](permit_history.svg) finished lower at all three horizons.
+SPX was below its 200-session average, the Fed phase was hiking and VIX was high. Of the 22 cases, only 29 April 2022 had all three readings recorded together. SPX ended -1.30% over that horizon. The [high-VIX lift](regime_q09.svg) came entirely from two Fed pauses. Only [five of the 22 cases](permit_history.svg) finished lower at all three horizons.
 
 **What would change the reading?** The November reversal reaches 30 days on 18 December. It leaves both upturns eligible on 31 December. A month-end drawdown smaller than 10% would switch Q09 off. Above the 200-session average, Q13 could point the other way. Its survey turn is present in the full history available at the cut and disappears when [each monthly report is saved separately](replication.md#what-changes-when-reports-are-saved-separately). Only a completed month-end matches the historical decisions. [Month-end conditions](odds_map.md#month-end-conditions)
 

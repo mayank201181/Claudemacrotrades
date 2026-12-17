@@ -69,6 +69,7 @@
 | [flag_history.csv.gz](flag_history.csv.gz), [run_support.csv](run_support.csv) | All 4,192 active US month-ends through November, including 240 without measurable outcomes. The summary separates onsets, continuations and early restarts |
 | [question_overlap.csv](question_overlap.csv) | [All 190 pairs](odds_map.md#which-flags-share-the-same-evidence) by joint dates, market windows and shared turn dates. The last four columns concern the exact pair of current statuses when both conditions are active |
 | [odds_splits.csv](odds_splits.csv), [odds_moves.csv](odds_moves.csv) | The US samples rematched within era or regime, and raw forward changes by ID |
+| [Q09 high VIX](regime_q09.svg), [regime support](regime_support.csv), [cases](regime_cases.csv), [weights](regime_weights.csv) | [Date-level contributions](replication.md#which-regimes-supplied-the-lift) for all 140 existing US regime splits and how their baselines relate to the original match |
 | [Equity distributions](equity_paths.svg) | All 107 US question-date pairs for equity downside over 126 sessions. Horizontal position shows the signed move. Vertical offsets only prevent dots from covering one another |
 | [odds_comparisons.csv](odds_comparisons.csv), [transfer_markets.csv](transfer_markets.csv) | Pooled comparisons then their country components, including unavailable markets |
 | [Timing chart](transfer_timing.svg), [components](transfer_components.csv) | How much of the original geographic lift came from [the same US dates and dated releases](replication.md#where-the-geographic-lift-came-from). Each partition adds to the same total |
@@ -121,6 +122,8 @@ python -I research/c09/release_evidence.py
 python -I research/c09/control_dates.py
 python research/c09/evidence.py
 python research/c09/lift_breakdown.py
+python research/c09/regime_support.py --write
+python research/c09/regime_picture.py --write
 python research/c09/revision_path.py --chart
 python research/c09/selection_chart.py
 python research/c09/primary_picture.py

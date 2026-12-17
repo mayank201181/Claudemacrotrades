@@ -352,6 +352,34 @@ Q09's 658 covered dates include 229 with positive weight. The match already assi
 
 The [date ledger](lift_by_date.csv.gz) retains each of the three previously published comparisons per onset. Run `python research/c09/lift_breakdown.py --check` to reconcile every case, prior state, question and pool from the public files. The three matches overlap and cannot be added together.
 
+### Which regimes supplied the lift?
+
+**Q09 was more likely to hit in bear months but added less to the matched odds there.** Its 12 declines in 15 bear episodes beat a 64.4% base by 15.6 percentage points. In bull months five of seven beat a 37.9% base by 33.5 points. The 10% drawdown requirement can hold in either trend. The earlier market high and the 200-session average measure different things.
+
+![Q09 lift in each reported US regime and every comparison behind the high-VIX estimate](regime_q09.svg)
+
+* **High VIX.** The entire +20 pp comes from two pairs. August 1998 and August 2011 were bear months in a Fed pause. Their respective August 1997 and August 2007 controls had the permits upturn, SPX above its moving average and a drawdown under 10%. So these two comparisons contain no difference in the permits condition. August 1998 uses backfilled VIX. The assigned permits upturn for August 2011 was still in the decision vintage but [disappeared the following May](permit_changes.csv). In February 2020 both other eligible years also saw declines. November 2000 and April 2022 had only themselves as matches.
+* **SPX trend.** On the full 22-case denominator, the bull and bear comparisons contribute +10.65 and +10.61 points respectively. The shift in matched base when controls from both trends enter adds another +10.93, reconciling to the original +32.19 pp. For Q01, which always requires a bear reading, this shift accounts for +22.11 of +39.11 points. Across all questions it is positive in 17/20 and exceeds half the original lift only for Q01.
+* **Fed phase.** Q09 has 12 dates with policy coverage. The three published phase comparisons contribute +3.03 pp together on the full denominator. Differences between the full and same-phase bases add +13.39. The ten cases without phase information contribute +15.76. The phase splits cannot be applied to those ten dates. These separate attributions use the same 22 decisions. They cannot be added across trend, policy and VIX.
+
+| Regime | Case uses | Have a spare year | Count can change | Both signs among spare dates | Questions with ≥5 cases where count can change |
+|---|---:|---:|---:|---:|---:|
+| Bull | 350 | 345 | 333 | 310 | 18 |
+| Bear | 136 | 120 | 101 | 75 | 10 |
+| Hiking | 116 | 98 | 79 | 52 | 7 |
+| Cutting | 90 | 79 | 64 | 43 | 4 |
+| Pause | 123 | 106 | 95 | 85 | 12 |
+| High VIX | 72 | 53 | 37 | 19 | 2 |
+| Low VIX | 291 | 288 | 272 | 237 | 19 |
+
+The rows count case uses across the 20 questions. A case can enter one row in each of the three families. Matched sets preserve the number of onsets in each calendar month and prior-day phase, within the reported regime. A spare year means the group includes dates outside its onsets. A variable count additionally requires both outcomes somewhere in the group. The fourth numeric column requires both outcomes outside its onsets. The final column is a count for reading sample size and has no role in grading.
+
+[140 splits](regime_support.csv) · [1,178 dated case uses](regime_cases.csv) · [Attribution of the original lift](regime_weights.csv)
+
+* **Regime denominator.** Within one split with n cases, compare each case to every date in its group of size N, including itself. A differing outcome contributes +100/(n × N) points for a hit and the negative of this for a miss. Comparisons between two cases cancel in pairs. The dated ledger lists only non-case dates as `other_dates` and identifies those with a different outcome in `different_dates`. The four parts of lift compare with dates meeting neither condition, only the turn requirement, only the market state, or both on a repeat. A condition with no state restriction always meets its market state. The separate `opposite_trend_pp` column cuts across those parts.
+* **Full denominator.** For every covered onset write the original difference as the case sign less its regime baseline, plus that baseline less the original baseline. Dividing each sum by the total number of fresh cases, including those with unknown regimes, gives `within_pp` and `mix_pp` after conversion to points. Uncovered cases retain their original contributions in `unknown_pp`. A missing split has no lift estimate. Every row reconstructs a previously published comparison.
+* **Reproduction.** Run `python research/c09/regime_support.py` and `python research/c09/regime_picture.py` against the public files. Each command verifies the existing outputs. Use `--write` to recreate them.
+
 ### Where the geographic lift came from
 
 **For 14 of 16 grade B questions, more than half the net pooled lift came on the very dates used for the US comparison.** The exceptions are Q02 and Q08. A new country can add evidence about a market response even when the release and global shock repeat. A high grade from geographic transfer gives less evidence on timing a new cycle.

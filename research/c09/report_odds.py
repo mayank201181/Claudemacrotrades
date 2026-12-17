@@ -133,6 +133,7 @@ def topline(data):
         "SPX was below its 200-session average, the Fed phase was hiking and VIX was high. Of the 22 cases, "
         "only 29 April 2022 had all three readings recorded together. "
         f"SPX ended {move(similar.change.iloc[0])} over that horizon. "
+        "The [high-VIX lift](regime_q09.svg) came entirely from two Fed pauses. "
         "Only [five of the 22 cases](permit_history.svg) finished lower at all three horizons.",
         "**What would change the reading?** The November reversal reaches 30 days on 18 December. "
         "It leaves both upturns eligible on 31 December. A month-end drawdown smaller than 10% would "
@@ -618,10 +619,16 @@ def full(data):
               data["spot"]),
         "## US regimes",
         "![Lift by era and regime with the count of episodes that have a free match](regime_chart.svg)",
-        "**Read the small denominators first.** Only four of 20 high-VIX splits have at least five episodes "
-        "with a spare comparison year. Q09 has five high-VIX observations. Only three have that freedom. "
-        "Two of the five, August 1998 and November 2000, predate the current VIX. "
-        "The figures in the chart count available comparisons. The tables below count hits.",
+        "**Q09 hit more often in bear months, but added less to the odds.** Its 12 declines in 15 bear "
+        "cases beat a 64.4% base by 15.6 pp. In bull months, five of seven beat a 37.9% base by 33.5 pp. "
+        "The trend and drawdown measures can disagree. [Contributions by regime](replication.md#which-regimes-supplied-the-lift)",
+        "**Read the small denominators first.** Four high-VIX splits have five or more cases with an "
+        "alternative year. Only Q01 and Q18 have five where picking a different year could change the total. "
+        "The chart counts cases with an alternative. The tables below count hits.",
+        "**Two August comparisons account for Q09’s entire high-VIX lift.** Both were in Fed pauses. "
+        "Both comparison months had the permits upturn but no 10% drawdown. "
+        "April 2022, the only case matching all three current readings, had no alternative year in the "
+        "high-VIX match. [See the five dates](regime_q09.svg)",
         "Each cell gives hits/episodes, the resulting rate and a control matched again within the regime. "
         "Bull means SPX above its 200-session average. Bear includes equality. High VIX is above the 80th "
         "percentile of the prior 252 closes. A drawdown can coexist with a bull reading. The policy and "
