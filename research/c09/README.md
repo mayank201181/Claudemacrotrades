@@ -28,6 +28,7 @@
 | [transfer_dates.csv](transfer_dates.csv) | Every odd-country decision date per locked question, its US timing overlap and its contributions to the two published geographic weights |
 | [odds_episodes.csv](odds_episodes.csv) | Each original or transferred onset with decision, release, entry and terminal dates, gross move, control probability and path summary |
 | [turn_attribution.csv](turn_attribution.csv) | The prior month, state switch, release age window, qualifying turns and subsequent reversals known at each US decision and at the cut |
+| [permit_history.csv](permit_history.csv), [chart](permit_history.svg) | The 22 shared Q09 dates in cells 6663717, 6663719 and 6663721. The three signs compare terminal SPX with the same next-session close. Only the 21-session change is a return in percent |
 | [failures.csv](failures.csv), [failure_paths.csv](failure_paths.csv) | Each recorded miss, then the same misses with maximum excursion and available concurrent US market directions |
 
 * **Formulas.** Shares and p-values use 0–1. Fields ending in pp are percentage points. The movement unit is a simple percentage change, a basis-point change or volatility points as printed. A positive raw change always means a higher quote. For the direct yen check the quote is USDJPY and the tested direction is inverted. For foreign comparisons the market column of the pooled record identifies the original question. Consult the national table for the actual local instrument.
@@ -54,6 +55,7 @@ python research/c09/failure_paths.py
 python research/c09/evidence.py
 python -I research/c09/turn_attribution.py
 python -I research/c09/odds_chart.py
+python research/c09/permit_history.py
 python research/c09/report_odds.py
 ```
 

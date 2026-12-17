@@ -6,7 +6,7 @@
 
 Since 2018 the lift was +2.2 pp in just three cases. Across held markets it was +12.7 pp on the same 22 dates and +4.4 pp giving each time block equal weight. The search-adjusted p is 1.00.
 
-SPX was below its 200-session average, the Fed phase was hiking and VIX was high. Of the 22 cases, only 29 April 2022 had all three readings recorded together. SPX ended -1.30% over that horizon.
+SPX was below its 200-session average, the Fed phase was hiking and VIX was high. Of the 22 cases, only 29 April 2022 had all three readings recorded together. SPX ended -1.30% over that horizon. Only [five of the 22 cases](permit_history.svg) finished lower at all three horizons.
 
 **What would change the reading?** The reversal reaches 30 days on 18 December. Both turns would be inside the 31 December window, which already has eight known reports. The August upturn remains eligible. A month-end drawdown smaller than 10% would switch Q09 off. Only a completed month-end matches the historical decisions.
 

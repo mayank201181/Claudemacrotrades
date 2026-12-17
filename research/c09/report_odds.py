@@ -132,7 +132,8 @@ def topline(data):
         "giving each time block equal weight. The search-adjusted p is 1.00.",
         "SPX was below its 200-session average, the Fed phase was hiking and VIX was high. Of the 22 cases, "
         "only 29 April 2022 had all three readings recorded together. "
-        f"SPX ended {move(similar.change.iloc[0])} over that horizon.",
+        f"SPX ended {move(similar.change.iloc[0])} over that horizon. "
+        "Only [five of the 22 cases](permit_history.svg) finished lower at all three horizons.",
         "**What would change the reading?** The reversal reaches 30 days on 18 December. "
         "Both turns would be inside the 31 December window, which already has eight known reports. "
         "The August upturn remains eligible. A month-end drawdown smaller than 10% would switch Q09 off. "
@@ -248,6 +249,11 @@ def local_support(data):
         "Cells show downside hits / episodes and lift in pp. Shared counts measure overlap with the "
         "30–270 day sample.",
         table(["Lookback days", "Shared dates", "21 sessions", "63 sessions", "126 sessions"], by_window),
+        "Of the 17 declines at 21 sessions, nine were gains at 63 and 11 were gains at 126. "
+        "Only five of 22 ended below the starting close at all three dates. These are endpoints. "
+        "They say nothing about an uninterrupted decline. The first 11 cases use revised data and "
+        "an assumed publication lag. [Dated returns, signs and windows](permit_history.csv)",
+        "![SPX history after Q09 with the trigger, latest permits turn and direction at each horizon](permit_history.svg)",
     ]
 
 
