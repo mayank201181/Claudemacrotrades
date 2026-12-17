@@ -87,3 +87,87 @@ test('G2-12 · exact public 5Y breadth across the whole universe and full Upcomi
     console.log(meta.asof, K, 'dates', b.observed, '/', b.eligible, 'range', b.counts[0], b.counts.at(-1));
   }
 });
+
+test('G2-13 · missing slots stay in their own block and a flat year is not a vote', () => {
+  const y = cut.getUTCFullYear();
+  const d=api.disjoint([10,20,30,100,5000,null,10,0,-30,5,80,-60],y,5);
+  assert.deepEqual(d.blocks.map(b=>b.loss).join(','),'0,1,8');
+  assert.equal(d.blocks[1].same,2);
+  assert.equal(d.blocks[1].x.med,2.5);
+  assert.equal(d.blocks[2].from,y-20);
+  assert.equal(d.blocks[2].to,y-11);
+  assert.equal(d.range.min,25);
+  assert.equal(d.range.max,65);
+  assert.equal(d.extreme.change,35);
+  assert.equal(api.disjoint([null,null,null,null,null,3],y,5).blocks[1].same,null);
+  assert.equal(api.disjoint([-10,0,20],y,3).blocks[0].same,null);
+  assert.equal(api.disjoint([10,20,null],y,3).range,undefined);
+});
+
+test('G2-13 · independently omit each year of every published 5Y window', {skip:!cache}, () => {
+  const [meta,ups] = publicFiles();
+  let n=0;
+  for(const row of meta.series) for(const [k,day] of meta.entries.entries()) {
+    const v = ups[row.id][k][meta.horizons.indexOf(5)];
+    const d = api.disjoint(v, +day.slice(0,4),5);
+    for(const [i,[a,b]] of [[0,5],[5,10],[10,20]].entries()){
+      const u = v.slice(a,b).filter(Number.isFinite);
+      assert.equal(d.blocks[i].loss,b-a-u.length);
+      if(d.blocks[0].x?.sign) assert.equal(d.blocks[i].same,u.filter(x=>x*d.blocks[0].x.med>0).length);
+    }
+    if(v.slice(0,5).some(x=>x===null)) continue;
+    const a=v.slice(0,5).sort((a,b)=>a-b);
+    assert.equal(d.range.min,(a[1]+a[2])/2);
+    assert.equal(d.range.max,(a[2]+a[3])/2);
+    n++;
+  }
+  assert.ok(n>0);
+  console.log(meta.asof,n,'leave-one-year-out ranges');
+});
+
+async function fixture(t,files) {
+  const page = new JSDOM('<main></main>', {runScripts:'outside-only'});
+  t.after(()=>page.window.close());
+  const w = page.window, main=w.document.querySelector('main');
+  w.TextDecoder = TextDecoder;
+  Object.defineProperty(w.crypto,'subtle',{value:webcrypto.subtle});
+  w.fetch = async url => {
+    const key=new URL(url).pathname.split('/seasonality-data/')[1];
+    return new Response(JSON.stringify(files[key]),{status:files[key]?200:404});
+  };
+  w.eval(script);
+  const until=async text=>{
+    for (let i=0; i<100; i++){
+      if (main.textContent.includes(text)) return;
+      await new Promise(resolve=>setTimeout(resolve,10));
+    }
+    assert.fail(main.textContent.slice(-900));
+  };
+  w.MacroDeskSeasonality.render(main,{active:()=>true,esc:s=>String(s).replaceAll('<','&lt;')});
+  await until('no fires');
+  return {main, until, click:selector=>main.querySelector(selector).click()};
+}
+
+function book(){
+  const meta={asof:fx.last, entries:[fx.last,iso(new Date(+cut+20*86400000))], series:[fx],
+    generated:cut.toISOString(), groups:[{name:'FX',count:1}], horizons:[5],lookbacks:[3],hits:[100],meds:[.2]};
+  return {'meta.json':meta,'bt.json':{[id]:[0,0,0]},'upcoming.json':{[id]:[[[20,20,20]],[[50,40,30]]]}};
+}
+
+test('G2-13 · drawer follows the selected date into the next year and preserves nested agreement', async t=>{
+  const files=book();
+  const {main,click} = await fixture(t,files);
+  assert.match(main.textContent,/Agree/);
+  assert.match(main.textContent,/annual sign flips/);
+  click('[data-compare]');
+  assert.match(main.querySelector('.ss-drawer').textContent,/5 missing/);
+  click('[data-compare]');
+  assert.equal(main.querySelector('.ss-drawer'),null);
+  click('[data-view=upcoming]');
+  click('[data-compare]');
+  const panel = main.querySelector('.ss-drawer').textContent;
+  assert.ok(panel.includes(files['meta.json'].entries[1]));
+  assert.match(panel,/\+0\.40%/);
+  assert.ok(panel.includes((cut.getUTCFullYear()-4)+'–'+cut.getUTCFullYear()));
+  assert.match(main.textContent,/16 sign patterns/);
+});

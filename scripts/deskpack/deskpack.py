@@ -256,7 +256,7 @@ def seasonality(today):
         if (row["last"] != meta["asof"] or row["status"] != "ok" or row.get("stale")
                 or unit not in ("%", "bp", "pts", "pips") or not re.fullmatch(r"[A-Z0-9_.+-]{1,40}", ident)):
             continue
-        sample = data[ident][idx][h][:10]
+        sample = data[ident][idx][h][:20]
         if len(sample) < 5 or not all(type(x) is int for x in sample[:5]):
             continue
         eligible += 1
@@ -269,9 +269,14 @@ def seasonality(today):
         mid = median(recent)
         if abs(mid) < floor or any(v*mid <= 0 for v in recent):
             continue
-        older = [x for x in sample[5:] if type(x) is int]
+        older = [x for x in sample[5:10] if type(x) is int]
+        early = [x for x in sample[10:] if type(x) is int]
         same = f"{sum(v*mid > 0 for v in older)}/{len(older)}" if older else "n/a"
-        hits.append((-len(older), ident, f"- {ident} through {cut} | median {mid/scale:+.2f} {unit} | earlier five same sign {same}"))
+        prior = f"{sum(v*mid > 0 for v in early)}/{len(early)}" if early else "n/a"
+        leave = [median(recent[:i]+recent[i+1:])/scale for i in range(5)]
+        hits.append((-len(older), ident, f"- {ident} through {cut} | median {mid/scale:+.2f} {unit}"
+                     f" | drop one {min(leave):+.3f} to {max(leave):+.3f} {unit}"
+                     f" | earlier five same sign {same}, years 11–20 {prior}"))
     note = (f"Calendar {target}, next 5 local sessions. {len(hits)}/{eligible} eligible with 5/5 same sign and "
             f"|median| ≥0.4 units (4 bp for yields and spreads). "
             f"32 shared annual sign flips incl. size, median {median(flips):g} names ({min(flips)}–{max(flips)}). "

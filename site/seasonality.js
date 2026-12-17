@@ -103,6 +103,12 @@
     .ss .ss-heat td.cur,.ss .ss-heat th.cur{outline:2px solid var(--accent);outline-offset:-2px}
     .ss .ss-faded{opacity:.45}
     .ss .ss-lead{font-size:13px;margin:6px 0 8px;padding:8px 10px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:6px}
+    .ss .ss-breadth,.ss .ss-drawer{font-size:13px;line-height:1.5;margin:6px 0 10px}
+    .ss .ss-breadth summary,.ss .ss-drawer summary{cursor:pointer;color:var(--accent)}
+    .ss .ss-drawer{position:sticky;left:8px;width:min(710px,80vw);white-space:normal;overflow-wrap:anywhere}
+    .ss .ss-blocks{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin:8px 0}
+    .ss .ss-blocks>div{border:1px solid var(--line);padding:6px 10px;border-radius:6px}
+    .ss [data-compare]{display:block;font-size:12px;margin-top:5px;padding:4px 7px;white-space:nowrap}
     .ss .ss-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:12px}
     .ss select,.ss input{font:inherit;font-size:13px;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)}
   </style>`;
@@ -242,6 +248,61 @@
       Assumes annual sign symmetry. The same hit and size filters apply, zeros count against both signs, and one date per name survives by largest absolute median, earliest on ties.
       ${older} eligible names have an older or unconfirmed input. Descriptive only.</div></details>`;
   }
+  // Slice before removing missing observations. A short block must never
+  // borrow years from an older one. A zero is observed but confirms neither sign.
+  function disjoint(values, year, lb) {
+    const blocks = [[0,5],[5,10],[10,20]].map(([a,b]) => {
+      const vals = values.slice(a,b).filter(fin);
+      return {from:year-b, to:year-1-a, label:(a+1)+'–'+b, vals, loss:b-a-vals.length, x:stats(vals)};
+    });
+    const sign = blocks[0].x?.sign;
+    for (const block of blocks) block.same = sign ? block.vals.filter(v=>v*sign>0).length : null;
+    const current = values.slice(0,lb);
+    const base = stats(current);
+    if (!base || base.n !== lb) return {blocks};
+    const omitted = current.map((_,i) => {
+      const med = stats(current.filter((_,j)=>j!==i)).med;
+      return {year:year-i-1, med, change:med-base.med};
+    });
+    const extreme = omitted.reduce((a,b) => Math.abs(a.change) >= Math.abs(b.change) ? a : b);
+    const range = stats(omitted.map(x=>x.med));
+    return {blocks, base, extreme, range};
+  }
+  function samples(s, values, entry, lb, esc) {
+    const {blocks, base, extreme, range} = disjoint(values, Number(entry.slice(0,4)), lb);
+    const move = m => esc(fmt(m, s, (s.unit === 'bp' ? 1 : 2) + Number(!Number.isInteger(m))));
+    const parts = blocks.map(b => `<div>Years ${b.label} · ${b.from}–${b.to}
+      <br><b>${b.x ? move(b.x.med) : '—'}</b> median
+      <br>${b.same == null || !b.vals.length ? 'No sign comparison' : b.same+'/'+b.vals.length+' match years 1–5'}
+      <br><span class="muted">${b.vals.length} usable · ${b.loss} missing</span></div>`);
+    return `<div class="ss-blocks">${parts.join('')}</div>
+      ${!base ? 'Incomplete selected lookback.' : `${lb}Y median <b>${move(base.med)}</b> · omit one year at a time
+      <b>${move(range.min)} to ${move(range.max)}</b>.
+      ${extreme.change ? `Largest shift ${move(extreme.change)} without ${extreme.year}.` : 'The median never changes.'}
+      ${range.min <= 0 && range.max >= 0 ? 'Includes a flat median or a switch in sign.' : ''}`}
+      <p class="note">Windows end ${st.h} local sessions after each historical entry. Blocks use the sign of the first five years’ available median. Flat years count in the denominator only. Agree uses nested lookbacks.</p>`;
+  }
+  const compareButton = (s,k,esc) => `<button type="button" class="ghost" data-compare="${esc(s.id)}" data-entry="${k}" aria-expanded="false">Compare years</button>`;
+  function toggleComparison(btn, meta, ups, esc) {
+    const tr = btn.closest('tr');
+    if (btn.getAttribute('aria-expanded') === 'true') {
+      tr.nextElementSibling.remove();
+      btn.setAttribute('aria-expanded','false');
+      return;
+    }
+    const s = meta.series.find(row => row.id === btn.dataset.compare);
+    const k = Number(btn.dataset.entry), entry = meta.entries[k];
+    const values = ups[s.id][k][hIdx(meta,st.h)];
+    const detail = document.createElement('tr');
+    const td = detail.insertCell();
+    td.colSpan = tr.cells.length;
+    td.innerHTML = `<section class="ss-drawer">
+      <b>${esc(s.id)} · ${esc(entry)} · ${st.h} sessions</b> · through${behind(s,meta,esc)}
+      ${samples(s,values,entry,st.lb,esc)}
+      </section>`;
+    tr.after(detail);
+    btn.setAttribute('aria-expanded','true');
+  }
   function btCell(meta, bt, sid) {
     const f = bt && bt[sid]; if (!f) return bt === null ? '<span class="muted">…</span>' : 'Unavailable';
     const L = meta.lookbacks.indexOf(st.lb), H = hIdx(meta, st.h), K = meta.hits.indexOf(st.hit), M = meta.meds.indexOf(st.med);
@@ -288,7 +349,7 @@
       <th class="num">${st.lb}Y median</th><th class="num">${st.lb}Y avg</th><th class="num" title="best and worst year in the lookback">Best / worst</th>
       <th class="num" title="chance a coin gives at least this hit rate in either direction">Luck</th>
       <th class="num" title="last ${meta.bt_sessions} sessions: every close where this exact rule fired, traded ${st.h} sessions in its direction, non-overlapping, before costs; won/completed">1Y walk-fwd</th></tr></thead><tbody>
-      ${rows.map((o, i) => `<tr><td class="muted">${i + 1}</td><td><span class="ss-id" data-sid="${esc(o.s.id)}">${esc(o.s.id)}</span> <span class="small muted">${esc(o.s.name === o.s.id ? o.s.sub : o.s.name)}</span>${behind(o.s, meta, esc)}</td>
+      ${rows.map((o, i) => `<tr><td class="muted">${i + 1}</td><td><span class="ss-id" data-sid="${esc(o.s.id)}">${esc(o.s.id)}</span> <span class="small muted">${esc(o.s.name === o.s.id ? o.s.sub : o.s.name)}</span>${behind(o.s, meta, esc)}${compareButton(o.s,0,esc)}</td>
         <td class="num">${o.agree}/4</td>${o.all.map((y, j) => `<td class="num">${hitCell(y, y && y.n >= meta.lookbacks[j])}</td>`).join('')}
         <td class="num ${tone(o.x.med)}">${fmt(o.x.med, o.s)}</td><td class="num ${tone(o.x.avg)}">${fmt(o.x.avg, o.s)}</td>
         <td class="num small">${fmt(o.x.max, o.s)} / ${fmt(o.x.min, o.s)}</td><td class="num">${pctTxt(o.luck)}</td><td class="num">${btCell(meta, bt, o.s.id)}</td></tr>`).join('') || `<tr><td colspan="12" class="muted">Nothing passes this filter.</td></tr>`}
@@ -314,7 +375,7 @@
       Fair signs alone imply about <b>${L.exp.toFixed(0)}</b> of ${L.tested} instrument-days before the median filter and selection of a single date per instrument.</div>
       ${breadthPanel(meta, ups, K, rows.length, esc)}
       <div class="tablewrap"><table class="grid"><thead><tr><th>Instrument</th><th>Entry (close)</th><th>Exit ≈</th><th class="num">Hit</th><th class="num">Average</th><th class="num">Median</th><th class="num">Years</th><th class="num">Luck</th></tr></thead><tbody>
-      ${rows.map((o) => `<tr><td><span class="ss-id" data-sid="${esc(o.s.id)}">${esc(o.s.id)}</span> <span class="small muted">${esc(o.s.group)}</span>${behind(o.s, meta, esc)}</td>
+      ${rows.map((o) => `<tr><td><span class="ss-id" data-sid="${esc(o.s.id)}">${esc(o.s.id)}</span> <span class="small muted">${esc(o.s.group)}</span>${behind(o.s, meta, esc)}${compareButton(o.s,o.k,esc)}</td>
         <td>${esc(meta.entries[o.k])}</td><td>${esc(addWeekdays(meta.entries[o.k], st.h))}</td><td class="num">${hitCell(o.x, true)}</td>
         <td class="num ${tone(o.x.avg)}">${fmt(o.x.avg, o.s)}</td><td class="num ${tone(o.x.med)}">${fmt(o.x.med, o.s)}</td><td class="num">${o.x.n}/${st.lb}</td><td class="num">${pctTxt(luck(o.x.hit, o.x.n))}</td></tr>`).join('') || '<tr><td colspan="8" class="muted">Nothing passes this filter.</td></tr>'}
       </tbody></table></div><p class="note">Entry dates are weekdays from the latest close; a market holiday moves that year's entry to the close before. Exit is ${st.h} sessions later.</p>`;
@@ -508,11 +569,17 @@
         el.querySelectorAll('[data-view]').forEach((b) => (b.onclick = () => { st.view = b.dataset.view; draw(); }));
         if (st.view === 'briefing') {
           briefing(body, meta, ups, null, esc);
-          read('bt.json').then(bt => {
-            if (live() && body.isConnected) briefing(body, meta, ups, bt, esc);
-          }).catch(e => {
+          const complete = bt => {
             if (!live() || !body.isConnected) return;
-            briefing(body, meta, ups, {}, esc);
+            const open = new Set([...body.querySelectorAll('[data-compare][aria-expanded=true]')].map(x=>x.dataset.compare));
+            briefing(body, meta, ups, bt, esc);
+            for (const b of body.querySelectorAll('[data-compare]')) {
+              if (open.has(b.dataset.compare)) toggleComparison(b, meta, ups, esc);
+            }
+          };
+          read('bt.json').then(complete).catch(e => {
+            if (!live() || !body.isConnected) return;
+            complete({});
             body.insertAdjacentHTML('afterbegin', `<div class="pill missed">Walk-forward unavailable · ${esc(e.message)}</div>`);
           });
         }
@@ -536,6 +603,7 @@
         }));
         body.querySelectorAll('[data-sel]').forEach((x) => (x.onchange = () => { const k = x.dataset.sel; st[k] = k === 'sid' ? x.value.trim() : +x.value; draw(); }));
         body.querySelectorAll('.ss-id[data-sid]').forEach((x) => (x.onclick = () => { st.sid = x.dataset.sid; st.view = 'deep'; st.dh = st.h; draw(); }));
+        body.querySelectorAll('[data-compare]').forEach(b => b.onclick = () => toggleComparison(b,meta,ups,esc));
         body.querySelectorAll('.ss-id[data-pick]').forEach((x) => (x.onclick = () => { st.sort = st.sort === x.dataset.pick ? null : x.dataset.pick; draw(); }));
       };
       draw();
@@ -546,5 +614,5 @@
     });
   }
 
-  window.MacroDeskSeasonality = { render, _test: { stats, luck, passLuck, dueClose, breadth, signMasks } };
+  window.MacroDeskSeasonality = { render, _test: { stats, luck, passLuck, dueClose, breadth, signMasks, disjoint } };
 })();
