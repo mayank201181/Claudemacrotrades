@@ -183,13 +183,13 @@
     return chosen;
   }
 
-  function match({legs, win, method, minimum = 60, penalty = 0.5}, progress, inspect) {
+  function match({legs, win, method, minimum = 60, penalty = 0.5}, progress, inspect, tape) {
     if (!['vol', 'shape', 'dtw', 'comove'].includes(method) ||
         !Number.isFinite(penalty) || penalty<0 ||
         ![60, 120, 250].includes(minimum) || !(win === 'turn' || [20, 60, 120, 250].includes(+win)))
       throw Error('Invalid comparison settings.');
     progress?.(0);
-    const {dates, series} = common(legs);
+    const {dates, series} = tape || common(legs);
     const t = dates.length-1;
     if (t < 0) throw Error('No common session dates for these markets.');
     let start = t;
@@ -254,16 +254,42 @@
         }
         return values;
       });
-      return {distance: j === t ? null : costs[j], dates: labels, moves, sigma, correlations};
+      const riskDates = dates.slice(j-RISK,j+1);
+      return {distance: j === t ? null : costs[j], dates: labels, moves, sigma, correlations, riskDates};
     });
     progress?.(100);
     return {width, kind, first: dates[0], n, lines};
   }
 
-  if (typeof module !== 'undefined' && module.exports) module.exports = {match};
+  // Run the exact same searches only on request. Keep the original joint
+  // calendar, the selected forward horizon and each match's own cutoff.
+  function episodes(query, progress) {
+    const tape = common(query.legs), groups = [], widths = new Set();
+    if (![20,60,120,250].includes(query.horizon)) throw Error('Invalid continuation.');
+    let n=0;
+    for (const win of [20,60,120,250,'turn']) {
+      for (const method of ['vol','shape','dtw','comove']) {
+        progress?.(5*n++);
+        let result;
+        try { result = match({...query,win,method}, null, null, tape); }
+        catch (err) {
+          if (/^(Too few common|No confirmed turn|No eligible joint paths)/.test(err.message)) continue;
+          throw err;
+        }
+        const {width,lines} = result;
+        if (win==='turn' && widths.has(width)) break; // alias of a fixed search
+        if (win!=='turn') widths.add(width);
+        const refs = lines.slice(1).map(({dates})=>[dates[width], dates[Math.min(dates.length-1,width+query.horizon)]]);
+        groups.push({win:String(win),method,width,refs});
+      }
+    }
+    return groups;
+  }
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = {match,episodes};
   else self.onmessage = ({data}) => {
     try {
-      const result = match(data, progress => self.postMessage({progress}));
+      const result = (data.episodes?episodes:match)(data, progress => self.postMessage({progress}));
       self.postMessage({result});
     } catch (err) {
       self.postMessage({error: err.message || 'Joint matching failed.'});

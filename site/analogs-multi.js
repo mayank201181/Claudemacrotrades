@@ -76,7 +76,8 @@
     else q.set('target',s.target);
     if (s.legs.some(l=>l.duration!=null)) q.set('dur',s.legs.map(l=>l.duration??'').join(','));
     q.set('win',s.win); q.set('method',s.method); q.set('fwd',s.fwd);
-    if (s.method==='comove') q.set('penalty',s.penalty);
+    // Compare uses this weight even when a different method is selected.
+    if (s.method==='comove' || s.penalty!==0.5) q.set('penalty',s.penalty);
     if (s.full) q.set('full','1');
     q.set('plot',s.book?'portfolio':s.legs[s.active].symbol);
     if (s.rescale) q.set('scale','rescaled');
@@ -85,7 +86,8 @@
     return url;
   }
 
-  function create({e,day,isoDay,signed,ageTag,updateAges,plot,read,historyLeg,windows,methods,horizons,scrollToSection,refresh}) {
+  function create({e,day,isoDay,signed,ageTag,updateAges,plot,read,historyLeg,windows,methods,horizons,
+                   scrollToSection,episodeList,focusRank,refresh}) {
     const math=window.AnalogsPortfolio;
     const menus={win:windows,method:{...methods,comove:'Path + co-movement'},fwd:horizons};
     const defaults=()=>({...preset(0),win:'120',method:'vol',penalty:0.5,fwd:'60',native:false,book:false,rescale:false,full:false});
@@ -112,7 +114,8 @@
       Object.assign(s,defaults());
       badLink=!fromLink(s,new URLSearchParams(location.hash.slice(1)),menus);
     }
-    const results=new Map();
+    const results=new Map(), scans=new Map();
+    let jump;
     function stop() {
       cancel?.();
       chartStop?.();
@@ -248,7 +251,10 @@
     function pairs(result,lines) {
       const legs=s.legs;
       const header=legs.map((l,i)=>legs.slice(i+1).map(b=>pairCell(l,b)).join('')).join('');
-      const values=result.lines.map(l=>math.correlations(l,legs));
+      const values=result.lines.map(l=>{
+        try { return math.correlations(l,legs); }
+        catch { return Array(legs.length*(legs.length-1)/2).fill(null); }
+      });
       const rows=values.map((row,i)=>`<tr class="${i?'':'ag-current'}">${dateCell(lines[i],i)}${
         row.map((v,j)=>`<td class="${v*values[0][j]<0?'ag-flip':''}">${signed(v,'',2)}</td>`).join('')}</tr>`);
       return table('60-session correlations',header,rows,
@@ -276,6 +282,26 @@
       return panes.join('');
     }
 
+    function covarianceRisk(book,lines) {
+      if (!book.comparisons) return '';
+      const rows = book.comparisons.map((v,i)=>{
+        const title = `<b class="ag-line${i+1}">${e(day(lines[i+1].end))}</b>`;
+        if (!v) return `<div>${title} · withheld, incomplete, singular or zero risk</div>`;
+        const {i:a,j:b,pp} = v.largest;
+        const pair = pp===0 ? 'No pair contribution' :
+          `${e(s.legs[a].symbol)} × ${e(s.legs[b].symbol)} ${signed(pp,' pp',3)}`;
+        return `<div>${title} · gap ${signed(v.rescaled-v.reference,' pp',3)}
+          <div class="ag-risk-levels">${[v.historical,v.rescaled,v.reference].map((x,j)=>
+            `<span>${['Historical','Leg-rescaled','Reference'][j]}<b>${asPct(x)}</b></span>`).join('')}</div>
+          <span>Largest pair · ${pair}</span></div>`;
+      });
+      return `<details data-table="covariance" class="ag-ma-table" open>
+        <summary>Ex-ante volatility · vs ${e(day(lines[0].end))}</summary>
+        <p>Same reference notionals and durations. Annualised over 252 sessions using 60 common returns ending on each date.
+        The gap is leg-rescaled less reference. The largest pair shows its signed contribution in volatility points.</p>
+        <div class="ag-risk-cards">${rows.join('')}</div></details>`;
+    }
+
     function page(result,book) {
       const w=result.width, h=+s.fwd, k=s.active, l=s.legs[k], bond=l.type==='bond';
       const factor=l.direction*(bond?-l.duration/100:1);
@@ -298,7 +324,7 @@
       const source=book?'Fixed notionals · no carry, fees or rebalancing':'Signed move · '+(unit==='bp'?'bp':'%');
       return {daily:true,method:s.method,title,unit:mode,native:unit,
         clock:'Common sessions from match',w,h,n:result.n,lines,source,band:book?.band,
-        extra:pairs(result,lines)+(book?contributions(book,lines,h):jointMoves(result,lines,h))};
+        extra:(book?covarianceRisk(book,lines):'')+pairs(result,lines)+(book?contributions(book,lines,h):jointMoves(result,lines,h))};
     }
 
     const field=(name,value,label,index='')=>`<input data-field="${name}" data-num="${index}"
@@ -332,6 +358,8 @@
     }
 
     async function open(assets,slot,box,active) {
+      const selected=jump;
+      jump=null;
       const $=q=>slot.querySelector(q);
       const bind=l=>{ l.type=type(l,assets.get(l.symbol)); };
       s.legs.forEach(bind);
@@ -536,6 +564,40 @@
       $('.ag-match-info').innerHTML=info(result,assets);
       updateAges();
       display();
+      if (selected) focusRank(box,selected);
+      if (!episodeList) return;
+      const holder=document.createElement('div');
+      holder.className='ag-episode-slot';
+      panel.before(holder);
+      const signature=[...metas.map(m=>m.rev),minimum,s.fwd,s.penalty].join('/');
+      const renderScan=(groups,expanded)=>episodeList(holder,groups,result.lines[0].dates.at(-1),+s.fwd,
+        `Common sessions. Co-movement weight ${s.penalty}.${s.penalty!==.5 && s.method!=='comove'?' Includes the last weight used.':''}`,e,
+        ({win,method,rank})=>{
+          if (draft) return panel.querySelector('[aria-invalid=true]')?.focus();
+          s.win=win;
+          s.method=method;
+          jump=rank;
+          refresh();
+        },expanded);
+      if (scans.has(signature)) return renderScan(scans.get(signature),false);
+      holder.innerHTML='<button type="button">Compare dates across searches</button>';
+      const scan=holder.firstElementChild;
+      scan.onclick=async ()=>{
+        scan.disabled=true;
+        try {
+          const legs=await Promise.all(metas.map(async m=>historyLeg(await read('assets/'+m.symbol,m.rev),m)));
+          if (!active()) return;
+          const found=await search({legs,minimum,episodes:true,horizon:+s.fwd,penalty:s.penalty},scan);
+          if (!active() || !found) return;
+          if (!Array.isArray(found.result)) throw Error('No comparison');
+          if (scans.size>=4) scans.delete(scans.keys().next().value);
+          scans.set(signature,found.result);
+          renderScan(found.result,true);
+        } catch {
+          scan.textContent='Date comparison unavailable · retry';
+          scan.disabled=false;
+        }
+      };
     }
     return {linked,open,stop,clearLink,follow};
   }

@@ -20,6 +20,7 @@ from zipfile import BadZipFile, ZipFile
 
 import numpy as np
 import pandas as pd
+from pandas.tseries.holiday import USFederalHolidayCalendar
 import requests
 
 
@@ -46,6 +47,8 @@ MARKETS = ("SPX", "NDX", "US10Y", "US2Y", "US2Y10Y", "DXY", "WTI", "BRENT", "GOL
 UNITS = {"US10Y": "bp", "US2Y": "bp", "US2Y10Y": "bp", "JP10Y": "bp", "UK10Y": "bp", "VIX": "vol points",
          "CAPE": "turns", "Long yield": "bp"}
 LOG = logging.getLogger(__name__)
+FED_DAY = pd.offsets.CustomBusinessDay(calendar=USFederalHolidayCalendar())
+DAILY_MARKETS = {"2s10s": "US2Y10Y", "DXY": "DXY", "Oil": "WTI"}
 
 
 def _get(name, root, offline, blocked):
@@ -211,6 +214,19 @@ def _day(now):
     return pd.to_datetime(now, utc=True).tz_localize(None).normalize()
 
 
+def daily_limits(now):
+    """Latest eligible daily state observations, even when replaying a newer cache."""
+    from . import markets, rates
+    at = pd.to_datetime(now, utc=True)
+    # H.15 posts at 16:15 ET on Board business days. Allow observations
+    # through the prior Treasury session only. A delayed print stays missing.
+    local = at.tz_convert("America/New_York").tz_localize(None)
+    release = FED_DAY.rollback((local-pd.Timedelta(hours=16, minutes=15)).normalize())
+    last = pd.Timestamp(rates.expected("US", release.tz_localize("America/New_York")))
+    return {"TIPS": last, "CP": last, "2s10s": pd.Timestamp(rates._published("US", at)),
+            "DXY": pd.Timestamp(markets.expected("DXY", at)), "Oil": pd.Timestamp(markets.expected("WTI", at))}
+
+
 def paper_bill(now, cache, *, offline=False):
     """H.15 CP less bill, in bp, matched observation dates. No publication lag or fill."""
     src = _sources(Path(cache), pd.Timestamp(now), offline)
@@ -308,12 +324,11 @@ def _features(series, src, day):
     return frame, prices
 
 
-def _nearest(pool, query, blocks, rank=False):
-    """No market follow-through enters ranking. Stable ties go to the earlier date."""
+def _squared(pool, query, rank):
     width = (pool.quantile(.75)-pool.quantile(.25))/1.349
     width = width.where(width > 1e-12, pool.std(ddof=0))
     if (width <= 0).any() or width.isna().any():
-        return []
+        return None
     z = (pool-query)/width
     if rank:
         for col in pool:
@@ -321,8 +336,16 @@ def _nearest(pool, query, blocks, rank=False):
             def mid(a):
                 return (values.searchsorted(a, "left")+values.searchsorted(a, "right"))/(2*len(values))
             z[col] = mid(pool[col])-mid(query[col])
+    return z.pow(2)
+
+
+def _distance(squared, blocks):
     w = pd.Series({c: 1/(len(blocks)*len(block)) for block in blocks for c in block})
-    distance = np.sqrt((z.pow(2)*w).sum(axis=1, skipna=False))
+    return np.sqrt((squared[w.index]*w).sum(axis=1, skipna=False))
+
+
+def _select(distance):
+    """No market follow-through enters ranking. Stable ties go to the earlier date."""
     chosen = []
     for month, d in distance.sort_values(kind="stable").items():
         if all(abs(month.ordinal-old.ordinal) >= SPACING for old, _ in chosen):
@@ -330,6 +353,40 @@ def _nearest(pool, query, blocks, rank=False):
             if len(chosen) == COUNT:
                 break
     return chosen
+
+
+def _nearest(pool, query, blocks, rank=False):
+    squared = _squared(pool, query, rank)
+    return _select(_distance(squared, blocks)) if squared is not None else []
+
+
+def _diagnostics(pool, query, blocks, rank, picked):
+    """Hold months, field scales, ties and spacing fixed across block omissions."""
+    sq = _squared(pool, query, rank)
+    dates = [m for m,_ in picked]
+    order = _distance(sq, blocks).rank(method="first").astype(int)
+    matches = []
+    for m,d in picked:
+        parts = [float(sq.loc[m,list(b)].mean())/len(blocks) for b in blocks]
+        matches.append(dict(month=str(m), rank=int(order[m]), distance2=d*d, parts=parts))
+    omissions = []
+    for i in range(len(blocks)):
+        dist = _distance(sq, blocks[:i]+blocks[i+1:])
+        after = dist.rank(method="first").astype(int)
+        revised = [m for m,d in _select(dist)]
+        retained = [m for m in dates if m in revised]
+        # An endpoint can fall out on spacing alone. Show the unconditional
+        # pool-rank movement as well as any reorder within the retained list.
+        def biggest(months, old, new):
+            if not months:
+                return None
+            m = max(months, key=lambda t: abs(new(t)-old(t)))
+            return dict(month=str(m), before=int(old(m)), after=int(new(m)))
+        omissions.append(dict(months=list(map(str,revised)), retained=len(retained),
+                              pool_shift=biggest(dates,order.get,after.get),
+                              list_shift=biggest(retained,lambda m: dates.index(m)+1,lambda m: revised.index(m)+1)))
+    return dict(anchor=str(query.name),pool=len(pool),first=str(pool.index[0]),last=str(pool.index[-1]),
+                fields=blocks,matches=matches,omissions=omissions)
 
 
 def _line(table, target, unit, label, note, historical=False, gaps=False):
@@ -362,7 +419,7 @@ def _panel(x, prices, day, design, rank=False, *, due=None):
         return []
     fields = [f for g in blocks for f in g]
     excluded = [f for g in design for f in g if f not in fields]
-    complete = x[fields].dropna()
+    complete = x.loc[:target,fields].dropna()
     if complete.empty or complete.index[-1] < target-2:
         return []
     anchor = complete.index[-1]
@@ -372,13 +429,18 @@ def _panel(x, prices, day, design, rank=False, *, due=None):
     picked = _nearest(pool, complete.iloc[-1], blocks, rank)
     if not picked:
         return []
+    detail = _diagnostics(pool,complete.iloc[-1],blocks,rank,picked)
+    detail.update(as_of=min(day,anchor.to_timestamp("M")).date().isoformat(),excluded=excluded,
+                  absent=[list(g) for g in design if not set(g).intersection(fields)],
+                  observed={f:x.attrs.get("daily_observations",{}).get(f,{}).get(str(anchor))
+                            for f in fields if f in DAILY_MARKETS or f in ("TIPS","CP")})
     method = "midrank" if rank else "IQR/1.349"
     subtitle = (f"{anchor} · {len(fields)} fields · {len(pool)} complete months from {pool.index[0]}. "
                 f"Equal-block RMS, {method}. Matches ≥12 months apart.")
     if excluded:
         subtitle += " Excludes "+", ".join(excluded)+"."
     if anchor != target:
-        subtitle += f" State stale by {(day-anchor.to_timestamp('M')).days} days."
+        subtitle += f" State stale by {(day-anchor.to_timestamp('M')).days} days at build."
     else:
         subtitle += " Partial market month."
     source = ("Shiller and Countries. Earlier CPI from Shiller." if design == LONG else
@@ -443,6 +505,10 @@ def _panel(x, prices, day, design, rank=False, *, due=None):
             name = "CAPE, lagged" if field == "CAPE" else names.get(field, field)
             observed = x.attrs.get("daily_observations", {}).get(field, {}).get(str(anchor))
             add("input-"+key, name, tape, units.get(field, "pp"), anchor, note, True, observation=observed)
+    # The selector filters this file by panel before choosing a market.
+    # One copy per design covers all its overlays, including incomplete ones.
+    if out:
+        out[0]["state_blocks"] = detail
     return out
 
 
@@ -450,6 +516,15 @@ def pages(series: dict[str, pd.Series], now: pd.Timestamp, cache: Path, *, offli
     """Return dated market and input overlays. Cache is outside the checkout."""
     src = _sources(Path(cache), pd.Timestamp(now), offline)
     day = _day(now)
+    limits = daily_limits(now)
+    # Do not mutate the capture shared by other panels or advance the state
+    # with same-day data that had yet to close or be released at the cutoff.
+    src = {**src, "H15": {k: s[s.index <= limits[k]] for k, s in src.get("H15", {}).items() if k in limits}}
+    series = dict(series)
+    for field, symbol in DAILY_MARKETS.items():
+        if symbol in series:
+            tape = series[symbol]
+            series[symbol] = tape[tape.index <= limits[field]]
     x, prices = _features(series, src, day)
     if x.empty:
         return []

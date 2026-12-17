@@ -286,15 +286,23 @@ def daily(frame, units, *, spx=None):
             selections = {}
             for minimum in HORIZONS[1:]:
                 eligible = np.where(room >= minimum, metric, np.inf)
-                refs = []
+                refs, selected = [], []
                 for j in best(eligible, SPACING, 5).tolist():
                     tail = min(HORIZONS[-1], int(room[j]))
                     i = int(display_at[j])
                     refs.append([i, round(float(metric[j]), 10) if spx is None else None, tail])
+                    if spx is not None:
+                        # A projected SPX close can precede the date actually
+                        # selected. Publish only endpoint and continuation dates
+                        # on the source clock, one row per existing rank.
+                        selected.append([tape.dates[j+min(h, tail)].date().isoformat()
+                                         for h in (0, *HORIZONS)])
                     reserve(i, w, tail)
                 if not refs and minimum == LOOK:
                     break
                 selections[str(minimum)] = dict(n=int(np.isfinite(eligible).sum()), refs=refs)
+                if spx is not None:
+                    selections[str(minimum)]["selected_dates"] = selected
             if selections:
                 page[method] = selections
         if page:

@@ -33,6 +33,23 @@ def encode(data):
                        separators=(",", ":"))+"\n").encode()
 
 
+def context(basket, pages):
+    """Small, public comparison for the shared digest. No client portfolio state."""
+    ends = [j for group in basket["groups"].values() for method in group.values()
+            for j,_,_ in method["60"]["refs"]]
+    dates = sorted(set(ends))
+    out = dict(appearances=len(ends), distinct=len(dates),
+               adjacent=sum(b-a < 60 for a,b in zip(dates,dates[1:])))
+    z = next((p["state_blocks"] for p in pages
+              if p["id"].startswith("macro-broad-") and p.get("state_blocks")),None)
+    if z:
+        counts = [r["retained"] for r in z["omissions"]]
+        inputs = list(z["observed"].values())
+        out["broad"] = dict(day=z["as_of"],blocks=len(counts),base=len(z["matches"]),
+                            low=min(counts),high=max(counts),oldest=min(inputs) if inputs and all(inputs) else None)
+    return out
+
+
 def build(now, universe, books, clocks, report, sections):
     """Load the small index first. Phone clients then fetch one chart book at a time."""
     files = {"site/vercel.json": encode(DISABLED)}
@@ -58,6 +75,8 @@ def build(now, universe, books, clocks, report, sections):
     tabs = {s: dict(rev=pack(s, v), pages=len(v)) for s, v in sections.items()}
     idx = dict(schema=SCHEMA, cutoff=cutoff, as_of=now.tz_convert("Asia/Singapore").date().isoformat(),
                universe=items, clocks=clocks, sections=tabs, summary=report)
+    if "BASKET" in books:
+        idx["analog_context"] = context(books["BASKET"],sections["macro"])
     idx["build_id"] = sha256(encode(idx)).hexdigest()[:24]
     files["index.json"] = encode(idx)
     return files
@@ -130,6 +149,16 @@ def check_book(item, book):
             for minimum, choice in selections.items():
                 refs = choice["refs"]
                 require(len(refs) <= min(5, choice["n"]), "Too many matches")
+                if "selected_dates" in choice:
+                    rows = choice["selected_dates"]
+                    require(limited and len(rows) == len(refs), "Projection date count")
+                    for row, (pos, _, tail) in zip(rows, refs):
+                        stamps = [date.fromisoformat(d) for d in row]
+                        require(len(stamps) == len(HORIZONS)+1 and
+                                0 <= (stamps[0]-ix[pos].item()).days <= 5 and
+                                stamps[-1] < date.fromisoformat(item["last"]), "Projection dates")
+                        for a, b, h in zip(stamps, stamps[1:], (0, *HORIZONS)):
+                            require(a < b if tail > h else a == b, "Projection order")
                 for i, metric, length in refs:
                     require(length >= int(minimum) and i+length < t-max(w, RISK), "Overlapping path")
                     require(bounds[i][0] >= w and bounds[i][1] >= length, "Insufficient continuation")
@@ -141,7 +170,74 @@ def check_book(item, book):
     require(used == set(bounds), "Unreferenced traces")
 
 
+def check_blocks(z):
+    n = len(z["fields"])
+    fields = [f for block in z["fields"] for f in block]
+    require(n >= 3 and all(z["fields"]) and len(z["omissions"]) == n and z["pool"] >= 60 and
+            len(fields) == len(set(fields)) and set(fields).isdisjoint(z["excluded"]), "Block coverage")
+    anchor = pd.Period(z["anchor"], freq="M")
+    require(pd.Period(date.fromisoformat(z["as_of"]),freq="M") == anchor and
+            pd.Period(z["last"],freq="M") < anchor-19 and
+            all(d is None or (d[:7] == z["anchor"] and date.fromisoformat(d).isoformat() <= z["as_of"])
+                for d in z["observed"].values()), "Block dates")
+    months = [r["month"] for r in z["matches"]]
+    ranks = {r["month"]:r["rank"] for r in z["matches"]}
+    for r in z["matches"]:
+        require(len(r["parts"]) == n and min(r["parts"]) >= 0 and 1 <= r["rank"] <= z["pool"] and
+                math.isclose(sum(r["parts"]),r["distance2"],rel_tol=1e-10), "Block contribution")
+    for omit in z["omissions"]:
+        selected = omit["months"]
+        require(omit["retained"] == len(set(selected).intersection(months)), "Block retention")
+        move = omit["pool_shift"]
+        require(move["month"] in ranks and move["before"] == ranks[move["month"]] and
+                1 <= move["after"] <= z["pool"], "Pool rank shift")
+        move = omit["list_shift"]
+        shared = [m for m in months if m in selected]
+        if shared:
+            m = max(shared,key=lambda t: abs(months.index(t)-selected.index(t)))
+            require(move == dict(month=m,before=months.index(m)+1,after=selected.index(m)+1), "List rank shift")
+        else:
+            require(move is None, "Spurious rank shift")
+        for dates in (months,selected):
+            ordered = sorted(pd.Period(m,freq="M").ordinal for m in dates)
+            require(1 <= len(dates) <= 5 and min(dates)>=z["first"] and max(dates)<=z["last"] and
+                    all(b-a >= 12 for a,b in zip(ordered,ordered[1:])), "Block spacing")
+
+
+def check_state_clocks(pages, stamp):
+    """Reject an unreleased observation or a chart contradicting its state."""
+    from . import macro
+    limits = macro.daily_limits(stamp)
+    panels = {}
+    for p in pages:
+        if "state_blocks" in p:
+            z = p["state_blocks"]
+            panel = p["id"].split("-")[1]
+            require(panel not in panels, "Repeated block panel")
+            panels[panel] = z
+            used = {f for block in z["fields"] for f in block if f in limits}
+            observed = z["observed"]
+            require(used == observed.keys() and all(observed[f] and
+                    date.fromisoformat(observed[f]) <= limits[f].date() for f in used), "Daily state clock")
+    for p in pages:
+        prefix, sep, field = p["id"].partition("-input-")
+        if sep and field in limits:
+            ref = p["lines"][0]
+            d = ref.get("observation")
+            z = panels.get(prefix.removeprefix("macro-"))
+            # Legacy overlays can omit their own stamp. When available, the
+            # panel observation is authoritative across all the overlays.
+            if z:
+                require(field in z["observed"] and ref["end"] == z["as_of"] and
+                        (d is None or d == z["observed"][field]), "Inconsistent input chart")
+            if d is not None:
+                require(d[:7] == ref["end"][:7] and d <= ref["end"] and
+                        date.fromisoformat(d) <= limits[field].date(), "Daily chart clock")
+
+
 def check_page(page):
+    if "state_blocks" in page:
+        check_blocks(page["state_blocks"])
     require(2 <= len(page["lines"]) <= 8, "Missing comparison or unreadable legend")
     for i, line in enumerate(page["lines"]):
         x, y, zero = line["x"], line["y"], line["zero"]
@@ -197,7 +293,10 @@ def verify(folder, previous=None):
         if "rev" not in item:
             require(item.get("issue") and "packed" not in item, "Missing reason or false availability")
             continue
-        check_book(item, get("assets/"+sym, item["rev"]))
+        book = get("assets/"+sym, item["rev"])
+        check_book(item, book)
+        if sym == "BASKET":
+            basket = book
         ready[sym] = item["last"]
 
     require(set(BASKET) | {"BASKET", "EURUSD", "GBPUSD", "USDJPY"} <= ready.keys(), "Core input missing")
@@ -211,9 +310,17 @@ def verify(folder, previous=None):
     page_ids = {}
     for kind, section in idx["sections"].items():
         pages = get(kind, section["rev"])
+        if kind == "macro":
+            check_state_clocks(pages, stamp)
+            if "analog_context" in idx:
+                require(context(basket,pages) == idx["analog_context"],"Mismatched digest context")
         require(len(pages) == section["pages"] > 0, "Missing chart pages")
         for page in pages:
             check_page(page)
+            if "state_blocks" in page:
+                z = page["state_blocks"]
+                require(kind == "macro" and z["anchor"] == page["subtitle"][:7] and
+                        date.fromisoformat(z["as_of"]) <= stamp.date(), "Mismatched block anchor")
             require(page["id"] not in page_ids, "Repeated chart ID")
             page_ids[page["id"]] = len(page["lines"])-1
     report = idx["summary"]

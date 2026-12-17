@@ -103,6 +103,94 @@
       source:meta.source+' · history from '+day(meta.first)};
   }
 
+  // Count appearances without editing the selections. Continuations are
+  // (match, last displayed session]. Touching intervals share no return.
+  function dailyEpisodes(book, projected, h, minimum) {
+    const labels=sessionDates(book.dates), searches=[];
+    for (const [key,methods] of Object.entries(book.groups)) {
+      const width=+key, win=Object.hasOwn(W,key)?key:'turn';
+      for (const [method,choices] of Object.entries(methods)) {
+        const choice=choices[minimum];
+        if (!choice?.refs.length) continue;
+        if (projected && choice.selected_dates?.length!==choice.refs.length) return [];
+        const refs=choice.refs.map(([j,,tail],i)=>{
+          if (!projected) return [labels[j],labels[j+Math.min(tail,h)]];
+          const dates=choice.selected_dates[i];
+          return [Date.parse(dates[0]),Date.parse(dates[1+[20,60,120,250].indexOf(h)])];
+        });
+        searches.push({win,method,width,refs});
+      }
+    }
+    return searches;
+  }
+
+  function episodeGroups(searches) {
+    const dates=new Map(), methods=new Set();
+    let n=0, adjacent=0, overlaps=0;
+    for (const {win,width,method,refs} of searches) {
+      methods.add(method);
+      for (const [i,[end,through]] of refs.entries()) {
+        if (!finite(end) || !finite(through) || end>=through) throw Error('Invalid continuation');
+        if (!dates.has(end)) dates.set(end,{end,links:[],methods:new Set(),others:new Set()});
+        const row=dates.get(end);
+        row.methods.add(method);
+        row.links.push({win,width,method,rank:i+1,through});
+        n++;
+      }
+    }
+    const rows=[...dates.values()].sort((a,b)=>a.end-b.end);
+    for (let i=0;i<rows.length;i++) {
+      const a=rows[i];
+      for (let j=i+1;j<rows.length;j++) {
+        const b=rows[j], hit=a.links.filter(l=>l.through>b.end);
+        if (!hit.length) break;
+        hit.forEach(l=>l.overlap=true);
+        b.links.forEach(l=>l.overlap=true);
+        a.others.add(b.end);
+        b.others.add(a.end);
+        if (j===i+1) adjacent++;
+        overlaps++;
+      }
+    }
+    rows.sort((a,b)=>b.links.length-a.links.length || a.end-b.end);
+    return {rows,adjacent,overlaps,n,methods:methods.size};
+  }
+
+  const allMethods={...METHODS,comove:'Path + co-movement'};
+  function episodeList(slot,searches,date,h,note,e,inspect,open=false) {
+    if (!searches.length) {
+      slot.innerHTML='<p>Original match dates unavailable for this selection.</p>';
+      return;
+    }
+    const {rows,adjacent,overlaps,n,methods}=episodeGroups(searches);
+    const links=[];
+    slot.innerHTML=`<details class="ag-episodes" ${open?'open':''}>
+      <summary>${rows.length} dates from ${n} appearances · ${overlaps} overlapping pairs</summary>
+      <p>Reference ${e(day(date))} · ${searches.length} searches · up to +${h} sessions. ${e(note)}
+        Repeats share one endpoint. ${adjacent} of ${Math.max(0,rows.length-1)} adjacent dates share continuation returns.
+        A * marks a continuation overlapping another date. Select a rank to inspect the original chart.</p>
+      <div class="ag-episode-list">${rows.map(r=>`<section>
+        <b>${e(day(r.end))}</b> · ${r.methods.size}/${methods} methods · ${r.links.length}/${searches.length} searches
+        ${r.others.size?`<small>Overlaps · ${[...r.others].map(d=>e(day(d))).join(', ')}</small>`:''}
+        <div>${r.links.map(l=>{
+          const index=links.push(l)-1;
+          return `<button data-episode="${index}">${l.win==='turn'?'Turn ':''}${l.width} · ${allMethods[l.method]} #${l.rank}${l.overlap?' *':''}
+            <small>Through ${e(day(l.through))}</small></button>`;
+        }).join('')}</div></section>`).join('')}</div></details>`;
+    slot.onclick=ev=>{
+      const b=ev.target.closest('[data-episode]');
+      if (b) inspect(links[+b.dataset.episode]);
+    };
+  }
+
+  function focusRank(box,rank) {
+    const button=box.querySelector(`.ag-entry[data-line="${rank}"]`);
+    if (!button) return;
+    button.classList.add('ag-selected');
+    button.focus({preventScroll:true});
+    scrollToSection(box);
+  }
+
   function validSummary(s) {
     const count = n=>Number.isSafeInteger(n) && n>=0;
     return s && count(s.n) && count(s.sessions) && Array.isArray(s.cases) && s.cases.length<=3 &&
@@ -156,9 +244,14 @@
       if (!alive() || !index) return;
       for (const tag of root.querySelectorAll('[data-age]')) {
         const m=assets.get(tag.dataset.age);
-        const text=m?.last ? age(index,{...m,last:tag.dataset.close||m.last},Date.now()) : '';
+        const last=tag.dataset.close || m?.last;
+        const text=m && last ? age(index,{...m,last},Date.now()) : '';
         tag.textContent=text;
         tag.hidden=!text;
+      }
+      for (const tag of root.querySelectorAll('[data-state-day]')) {
+        const age=Math.floor((Date.now()-Date.parse(tag.dataset.stateDay))/86400000);
+        tag.textContent=age>0?` · state ${age}d old`:'';
       }
     };
     const timer=setInterval(updateAges, 60000);
@@ -225,7 +318,7 @@
         `<button data-set="${key}" data-value="${e(k)}" aria-pressed="${k===selection}">${e(text)}</button>`).join('')}</div>`;
     const retry = msg=>`<div class="ag-empty" role="alert">${e(msg)} <button data-action="retry">Retry</button></div>`;
     const multi = window.AnalogsPortfolio && window.AnalogsMulti?.create({e,day,isoDay,signed,ageTag,updateAges,plot,read,
-      historyLeg,windows:W,methods:METHODS,horizons:H,scrollToSection,refresh:()=>show()});
+      historyLeg,windows:W,methods:METHODS,horizons:H,scrollToSection,episodeList,focusRank,refresh:()=>show()});
     if (multi?.linked || location.hash.startsWith('#legs=')) state.view='multi';
     // Opening a second copied view may only change the fragment. Supersede
     // the old Worker and rendering ticket, even during a slow first fetch.
@@ -328,8 +421,56 @@
         <div><span>Forward</span>${seg('forward',H,state.forward,'Subsequent sessions')}</div>
         </div>${switches}${turn}
         ${m.projected?'<p>Credit selects the dates. Lines and moves show SPX at the last US close on or before each match.</p>':''}
-        ${+state.forward>60 && state.complete?'<p>Reranked by available history. A shorter episode may be replaced.</p>':''}`;
+        ${+state.forward>60 && state.complete?'<p>Reranked by available history. A shorter episode may be replaced.</p>':''}
+        <div class="ag-episode-slot"></div>`;
+      const h=+state.forward, minimum=state.complete?Math.max(60,h):60;
+      episodeList($('.ag-episode-slot'),dailyEpisodes(book,m.projected,h,minimum),m.last,h,
+        m.projected?'Dates use the original credit calendar. The chart shows SPX.':'',e,
+        async ({win,method,rank})=>{
+          state.win=win;
+          state.method=method;
+          store('analogs.win',win);
+          store('analogs.method',method);
+          const current=epoch+1;
+          await show();
+          if (alive() && epoch===current) focusRank($('.ag-stage'),rank);
+        });
       updateAges();
+    }
+
+    function stateBlocks(z,p) {
+      if (!z || z.anchor!==p.subtitle.slice(0,7)) return '<p>Block detail unavailable in this edition.</p>';
+      const names=z.fields.map(a=>e(a.join(' / '))), base=z.matches.length;
+      const clocks=Object.entries(z.observed).map(([k,d])=>{
+        const asset=({DXY:'DXY',Oil:'WTI','2s10s':'US2Y10Y'})[k]||'US10Y';
+        return e(k)+' · '+(d?e(day(d))+(assets.has(asset)?' '+ageTag(asset,d):' · clock unavailable'):'date unavailable');
+      });
+      const shift=x=>x?`${e(x.month)} · #${e(x.before)} → #${e(x.after)}`:'none retained';
+      const matches=z.matches.map((r,i)=>{
+        const plotted=p.lines.some(l=>l.label===`#${i+1} · ${r.month}`);
+        return `<details><summary>#${i+1} · ${e(r.month)} · d² ${e(r.distance2.toPrecision(4))}
+          ${plotted?'':' · no overlay'}</summary>
+          ${names.map((name,j)=>`<div><span>${name}</span><b>${e(r.parts[j].toPrecision(3))}
+            ${r.distance2?' · '+(100*r.parts[j]/r.distance2).toFixed(1)+'%':''}</b></div>`).join('')}</details>`;
+      }).join('');
+      const omissions=z.omissions.map((r,j)=>`<details>
+        <summary>− ${names[j]} · ${e(r.retained)}/${base} retained</summary>
+        <p>Selected · ${e(r.months.join(' · '))}</p>
+        <p>Largest pool rank move · ${shift(r.pool_shift)}</p>
+        <p>Largest retained rank move · ${shift(r.list_shift)}</p></details>`).join('');
+      return `<details class="ag-blocks"><summary>What drove the match · ${names.length} blocks</summary>
+        <p>State through ${e(day(z.as_of))}<span data-state-day="${e(z.as_of)}"></span>.
+        Revised inputs with assumed publication lags. ${z.absent.length?'Missing blocks · '+e(z.absent.map(g=>g.join(' / ')).join(', '))+'.':''}</p>
+        <p>Lag in months where used · IP 2, CPI and unemployment 1, OECD prior edition, CAPE 1, earnings 3,
+        Shiller long yield 1, fiscal balance 1 and quarterly GDP 3. Fed target applies from its dated change.</p>
+        ${clocks.length?`<p>Daily inputs · ${clocks.join(' · ')}. H.15 uses the previous session at each
+          scheduled 16:15 New York release on federal business days. H.15 age uses the latest Treasury close.</p>`:''}
+        <h4>Contributions to squared distance</h4>
+        <p>Each block has equal weight (${(100/names.length).toFixed(1)}%). Shares show how much of each gap it explains.</p>
+        ${matches}<h4>Omit one block</h4>
+        <p>The same ${e(z.pool)} complete months (${e(z.first)} to ${e(z.last)}) enter each search.
+          Pool rank is before spacing. Retained rank is the position after spacing, among the selected dates.
+          Original chart dates stay fixed.</p>${omissions}</details>`;
     }
 
     function otherPage(pages) {
@@ -358,18 +499,23 @@
       const ref=p.lines[0], input=symbol.startsWith('input-');
       const field={'input-DXY':'DXY','input-Oil':'WTI','input-2s10s':'US2Y10Y'}[symbol];
       const h15=['input-TIPS','input-CP'].includes(symbol);
+      const blocks=v==='macro' && pages.find(q=>q.state_blocks)?.state_blocks;
       // Older editions lack the input clock. The matching book is usable only
       // when its final observation falls in the same month by the state date.
       const last=field && assets.get(field)?.last;
-      const observed=ref.observation || (last && last<=ref.end && last.slice(0,7)===ref.end.slice(0,7) ? last : null);
+      const observed=ref.observation || (input && blocks?.as_of===ref.end && blocks.observed[symbol.slice(6)]) ||
+        (!blocks && last && last<=ref.end && last.slice(0,7)===ref.end.slice(0,7) ? last : null);
       const ageKey=field || (h15?'US10Y':symbol);
       const close=input?observed:ref.end;
       const age=!isFixed && close && assets.has(ageKey)?ageTag(ageKey,close):'';
       const clock=field||h15 ? (observed?` · ${field||'H.15'} through ${e(day(observed))}`:' · daily input date unavailable') : '';
       const older=v==='macro' && !input && ref.end.slice(0,7)<p.subtitle.slice(0,7);
+      // Earlier editions embedded an unqualified, static age in the subtitle.
+      const subtitle=v==='macro'?p.subtitle.replace(/(State stale by \d+ days?)\./,'$1 at build.'):p.subtitle;
       $('.ag-local').innerHTML=html+`<select aria-label="${label}" data-input="${key}">${sel}</select>
         <div class="ag-ref">${isFixed?'Fixed comparison':input?'State':'Reference'} · ${e(day(ref.end))}${clock} ${age}</div>
-        <p>${e(p.subtitle)}${older?' The reference ends a month before the state. Historical lines end their lead-in in the matched month.':''}${h15 && observed?' Lag uses the US Treasury close. H.15 publication can follow it.':''}</p>`;
+        <p>${e(subtitle)}${older?' The reference ends a month before the state. Historical lines end their lead-in in the matched month.':''}${h15 && observed?' Lag uses the US Treasury close. H.15 publication can follow it.':''}</p>`;
+      if (v==='macro') $('.ag-local').insertAdjacentHTML('beforeend',stateBlocks(blocks,p));
       updateAges();
       return p;
     }
@@ -822,5 +968,6 @@
     watch.observe(svg);
     return ()=>{ watch.disconnect(); box.removeEventListener('click',click); };
   }
-  window.MacroDeskAnalogs={render,unmount};
+  if (typeof module !== 'undefined' && module.exports) module.exports={dailyEpisodes,episodeGroups};
+  else window.MacroDeskAnalogs={render,unmount};
 })();

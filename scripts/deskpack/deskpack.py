@@ -507,7 +507,44 @@ def main(cutoff=None):
     except Exception:
         pass
     print()
+    print(analog_line(dt.datetime.now(dt.timezone.utc)))
     print("END OF DESK PACK")
+
+
+def analog_line(now):
+    """Use the publication's own close calendar. The weekly file can lag the daily clock."""
+    heading = "P ANALOGS · perception only"
+    try:
+        idx = get("analogs-data/index.json", timeout=12)
+        cutoff = dt.datetime.fromisoformat(idx["cutoff"])
+        if not dt.timedelta(0) <= now-cutoff < dt.timedelta(days=35):
+            raise ValueError("expired or future edition")
+        row = next(r for r in idx["universe"] if r["symbol"] == "BASKET")
+        day = dt.date.fromisoformat(row["last"])
+        due = max(dt.date.fromisoformat(d) for stamp,d in idx["clocks"][row["clock"]] if stamp <= now.timestamp())
+        lag = (due-day).days
+        ctx = idx["analog_context"]
+        n,k,a = (ctx[key] for key in ("appearances","distinct","adjacent"))
+        if not (day <= due <= now.date() and all(type(x) is int for x in (n,k,a))
+                and 0 <= a < k <= n <= 75):
+            raise ValueError("invalid coverage")
+        stale = f" (stale by {lag}d)" if lag else ""
+        text = f"{heading} · Basket +60 {day}{stale} · {k} dates from {n} appearances"
+        if k > 1:
+            text += f", {a}/{k-1} adjacent tails overlap"
+        z = ctx.get("broad")
+        if z:
+            state = dt.date.fromisoformat(z["day"])
+            oldest = dt.date.fromisoformat(z["oldest"]) if z["oldest"] else None
+            lo,hi,base,b = (z[key] for key in ("low","high","base","blocks"))
+            if not (state <= cutoff.date() and (not oldest or oldest <= state)
+                    and all(type(x) is int for x in (lo,hi,base,b)) and 0<=lo<=hi<=base<=5 and base and 5<=b<=9):
+                raise ValueError("invalid block comparison")
+            text += (f" · Broad {state} ({(now.date()-state).days}d old, revised, oldest daily {oldest or 'unknown'})"
+                     f" · {lo}–{hi}/{base} dates retained dropping one of {b} blocks")
+        return text if len(text)<=280 else heading + " · comparison withheld"
+    except Exception:
+        return f"{heading} · unavailable as of {now.date()} UTC"
 
 
 if __name__ == "__main__":
