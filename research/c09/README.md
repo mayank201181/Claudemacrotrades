@@ -31,6 +31,7 @@
 | [shortlist.csv](shortlist.csv), [holdout.csv](holdout.csv) | The exact discovery lock, then each question's separate comparison. Map rank only changes the display order by grade |
 | [holdout_surface.csv](holdout_surface.csv) | Aggregate comparisons for every other cell by family, mode and projection. No unshortlisted individual validation result is released |
 | [odds_map.csv](odds_map.csv), [odds_now.csv](odds_now.csv) | A graded question, then its distinct reading at the cut. A blank switched_on is unknown |
+| [release_evidence.csv](release_evidence.csv) | [Evidence for each assigned turn](odds_map.md#could-the-desk-have-seen-the-turn) on the 486 US onsets and 20 cut observations. The source column points to the underlying check |
 | [month_end.csv](month_end.csv) | The same 20 release windows aged to 31 December, using only information available at the cut. Category is conditional on observing the required market state, current data and a valid phase. No later market observation enters |
 | [flag_history.csv.gz](flag_history.csv.gz), [run_support.csv](run_support.csv) | All 4,192 active US month-ends through November, including 240 without measurable outcomes. The summary separates onsets, continuations and early restarts |
 | [odds_splits.csv](odds_splits.csv), [odds_moves.csv](odds_moves.csv) | The US samples rematched within era or regime, and raw forward changes by ID |
@@ -51,6 +52,16 @@
 * **Choice of sample.** Each US market question uses the sign of its own quoted close change. Transfer to other economies is separate from transfer across history. Even countries are the discovery comparison, odd countries determine the grade for all 20 tickers and conditions on this list. Distinct dates and common blocks expose reuse across countries. One-sided exact tails condition on the within-country matching law. The reported 90% ranges use common time blocks and exclude selection uncertainty.
 * **Transfer dates.** `odd_shared_us_dates` in the map counts dates. The fields `odd_same_us_date_n`, `odd_same_turns_n`, `odd_within_spacing_n` and `odd_outside_spacing_n` count country observations. The first three are nested. The second uses the same assigned release or exact pair on any US decision for that question. The third considers both earlier and later US decisions, including equality at the prescribed spacing. The final two sum to the full held count. The overlap calculation uses only recorded episodes. It never changes the sample. For one date, divide hits minus summed matched probabilities by the total country count across all dates and multiply by 100 to get the pooled contribution in pp. For the equal-block contribution, replace the denominator by that block's country observation count times the number of blocks. US moves appear only on shared dates.
 
+### Publication fields
+
+The [release check](release_evidence.py) adds seven columns to the historical map **after** grading. The first five `n_release_` counts sum to `n_episodes`. Each US onset counts once, using both legs where required.
+
+* `archive` requires dated support for every turn. This can be an initial issue, a historical vintage as of the scheduled date, a spread reconstructed from available components or a dated report capture. It does not certify a first print for every component.
+* `calendar` relies on at least one dated ISM calendar with seven non-placeholder dates and a matching turn. The other leg must also have support. `market` covers Q17 and Q19, whose underlying histories were rebuilt at each publication cutoff.
+* `unverified` means at least one leg has incomplete evidence. `absent` takes priority if a dated vintage lacks the required sign. Of eleven such onsets, eight lack that direction anywhere in the fully observed lookback. The `none_in_complete_window` count identifies these. The `older_export_conflict` count records a separate check against a later ISM snapshot. These two extra fields are subsets.
+
+At the cut, `leg1_release_status` and `leg2_release_status` use the same categories, with methods alongside. `no_turn` means the assigned lookback has no qualifying turn on that leg. A blank second leg is inapplicable. The checks describe only the turn, so the date of the latest assessment, staleness, reversals and market state still matter. A dated turn can coexist with an unknown or inactive reading. The original quality flags retain their original meaning.
+
 ## Read-only verification
 
 The first two commands require only Python 3.12 and a checkout of this draft. Both read published files only. The third also verifies the historic Git objects named by the seals and decompresses every archive entry. A shallow snapshot without those commits can use the full archive option alone.
@@ -65,8 +76,9 @@ The example IDs are the three retrospective anchors and Q09. To rebuild the map 
 
 ```sh
 python research/c09/failure_paths.py
-python research/c09/evidence.py
 python -I research/c09/turn_attribution.py
+python -I research/c09/release_evidence.py
+python research/c09/evidence.py
 python research/c09/month_end.py
 python -I research/c09/odds_chart.py
 python research/c09/equity_paths.py

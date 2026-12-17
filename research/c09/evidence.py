@@ -9,6 +9,8 @@ import json
 import numpy as np
 import pandas as pd
 
+from release_evidence import STATUSES, history_notes, rows as release_rows
+
 HERE = Path(__file__).resolve().parent
 ERAS = ["pre2000", "2000_17", "2018plus"]
 REGIMES = ["bull", "bear", "hiking", "cutting", "pause", "high_vix", "low_vix"]
@@ -216,6 +218,7 @@ def summary():
     episodes = load("odds_episodes")
     timeline = transfer_dates(roster, episodes)
     failed = load("failure_paths").query("sample == 'discovery'")
+    notes = history_notes(release_rows("release_evidence"))
     rows, refs = [], []
     for row in roster.itertuples(index=False):
         key = row.id
@@ -294,6 +297,8 @@ def summary():
         line["failed_episodes"] = " | ".join(
             f"{r.decision} to {r.end}. {r.description}" for r in misses.itertuples())
         line["failure_file"] = "failure_paths.csv"
+        assert sum(notes[key]["n_release_"+status] for status in STATUSES) == row.n_episodes
+        line.update(notes[key])
         rows.append(line)
     table = pd.DataFrame(rows).sort_values(["grade", "discovery_rank"])
     table.insert(0, "rank", np.arange(1, len(table) + 1))

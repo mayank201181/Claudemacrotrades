@@ -999,6 +999,74 @@ def ip_replay():
     print("Two IP archives agree on 1,243 of 1,246 assessments, including every assigned monthly turn.")
 
 
+def assigned_releases():
+    data = keyed("release_evidence", "id", "decision", "leg")
+    trace = keyed("turn_attribution", "id", "decision")
+    now = keyed("odds_now", "id")
+    questions = keyed("odds_map", "id")
+    assert len(data) == 594 and len(trace) == 506
+    counts = defaultdict(Counter)
+    surveys = keyed("survey_uses", "id", "decision")
+    gaps = keyed("release_gaps", "signal", "available")
+    ism = keyed("ism_timing", "signal", "scheduled")
+    spread = keyed("curve_vintages", "signal", "available")
+    ip = keyed("ip_signs", "signal", "scheduled")
+    priority = ["absent", "unverified", "market", "calendar", "archive"]
+    for (q, d), r in trace.items():
+        checks = []
+        for i in "12":
+            if not r["signal_"+i]:
+                continue
+            leg = data.pop((q, d, i))
+            for k in ("signal", "turn", "side"):
+                assert leg[k] == r[k+"_"+i]
+            assert leg["original_quality"] == r["quality_"+i] and r["sample"] == leg["sample"]
+            status, src, code = leg["status"], leg["source"], leg["signal"]
+            key = code, leg["turn"]
+            checks.append(leg)
+            if r["sample"] == "snapshot":
+                for k in ("status", "method"):
+                    assert leg[k] == now[q]["leg"+i+"_release_"+k]
+            if not leg["turn"]:
+                assert r["sample"] == "snapshot" and status == "no_turn" and not leg["method"]
+            elif src == "survey_uses.csv":
+                s = surveys[q, d]
+                assert s["scheduled"] == leg["turn"] and code == s["signal"]
+                assert status == ("archive" if s["asof_sign"] == leg["side"] else
+                                  "absent" if s["asof_sign"] else "unverified")
+                for k in ("none_in_complete_window", "decision_vintage_sign"):
+                    assert leg[k] == s[k]
+            elif src == "ip_signs.csv":
+                assert status == "archive" and ip[key]["mirror_direction"] == leg["side"]
+            elif src == "curve_vintages.csv":
+                assert status == ("archive" if spread[key]["with_board_sign"] == "1" else "unverified")
+            elif src == "ism_timing.csv":
+                s = ism[key]
+                assert status == ("archive" if s["archived_months"] == "7" else
+                                  "calendar" if s["calendar_dated"] == "7" else "unverified")
+                assert (leg["older_export_conflict"] == "1") == (s["snapshot_agreement"] == "0")
+            elif src == "joint_prefix.csv":
+                assert status == "market" and code in ("3029", "3073")
+            else:
+                assert code in ("1893", "1894", "2378", "2379")
+                assert (src == "release_gaps.csv") == (key in gaps)
+                expected = leg["original_quality"] == "True" and key not in gaps
+                assert status == ("archive" if expected else "unverified")
+        if r["sample"] == "discovery":
+            status = min((x["status"] for x in checks), key=priority.index)
+            counts[q][status] += 1
+            for k in ("none_in_complete_window", "older_export_conflict"):
+                counts[q][k] += int(any(x[k] == "1" for x in checks))
+    assert not data and counts.keys() == questions.keys()
+    assert sum(counts.values(), Counter()) == dict(archive=156, calendar=32, market=48, unverified=239,
+                                                   absent=11, none_in_complete_window=8, older_export_conflict=2)
+    for q, rec in questions.items():
+        assert sum(counts[q][k] for k in priority) == int(rec["n_episodes"])
+        for k in priority+["none_in_complete_window", "older_export_conflict"]:
+            assert int(rec["n_release_"+k]) == counts[q][k]
+    print("Release evidence covers every required input to 486 US onsets and 20 readings at the cut.")
+
+
 def archive(full):
     check = read("archive_audit")
     blocks = check["bootstrap_replay"]
@@ -1072,6 +1140,7 @@ def main():
     survey_replay()
     ism_replay()
     ip_replay()
+    assigned_releases()
     archive(args.full)
     strict_count()
     score_range()

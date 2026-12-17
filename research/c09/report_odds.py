@@ -83,6 +83,7 @@ def topline(data):
                 & (x.fed == "hiking") & (x.vix == "high")]
     assert similar.decision.to_list() == ["2022-04-29"]
     assert r["n_episodes"] == 22 and r["hits"] == 17 and r["2018plus_n_episodes"] == 3
+    assert today.leg1_release_method == "alfred_permits" and r["n_release_archive"] == 11
     controls = data["matching"].loc["Q09"]
     assert controls.variable == 20 and controls.whole_pool == 2
     assert round(controls.expected_case_overlap, 2) == 4.03
@@ -158,6 +159,8 @@ def front(data):
         "a negative median over 126 sessions. Two of the largest misses describe the same Nasdaq rally. "
         "[All five six-month equity distributions](equity_paths.svg)",
         "The outcome counts sessions from the first close after the decision. Growth means year over year. "
+        "The [release checks](odds_map.md#could-the-desk-have-seen-the-turn) separate dated inputs "
+        "from revised history. For Q09 the dated permits archive covers the current turn and 11/22 US cases. "
         "The right comparison for a repeated flag is in the [as-of table](odds_now.csv). "
         "The table below always describes fresh US episodes. The held column is the change against "
         "the matched rate in other markets, in percentage points.",
@@ -328,6 +331,36 @@ def transfer_overlap(data):
     ]
 
 
+def release_table(data):
+    rows = data["rows"]
+    fields = ("archive", "calendar", "market", "unverified", "absent")
+    entries = [[anchor(r["id"]), r["n_episodes"], *[r["n_release_"+k] for k in fields]] for r in rows]
+    assert all(sum(x[2:]) == x[1] for x in entries)
+    totals = [sum(x[i] for x in entries) for i in range(1, 7)]
+    assert totals == [486, 156, 32, 48, 239, 11]
+    return [
+        "## Could the desk have seen the turn?",
+        "**Eleven assignments disagree with a dated issue. Another 239 have incomplete evidence.** "
+        "All 486 onsets remain in the reported odds. The check applies to the exact signal inputs, "
+        "including both releases for a pair. It says nothing about the accuracy of the terminal market move.",
+        "**Archive** requires support for every leg from dated issues or report captures. "
+        "**Calendar** includes at least one leg supported only by a dated calendar. "
+        "**Market** uses the joint history rebuilt through each issue date. "
+        "**Unverified** includes lagged revisions, incomplete archives and missing dates. "
+        "**Absent** means a required turn was missing from the scheduled vintage. "
+        "It takes precedence over an unverified second leg.",
+        table(["ID", "US onsets", "Archive", "Calendar", "Market", "Unverified", "Absent"],
+              entries+[["Total", *totals]]),
+        "Q09's 18 August permit turn has dated support. Half of its historical assignments use the "
+        "older revised series. For Q03, three of ten missing hours turns had a different qualifying "
+        "turn in the window and seven had none. Q11's January 2022 Philadelphia Fed turn remained "
+        "absent at the April decision. Q13's current new-orders turn appears in its dated issue, but "
+        "only three historical cases fall within that archive. "
+        "[Each input and source](release_evidence.csv) · [Survey vintages](survey_uses.csv) · "
+        "[Manufacturing calendars](ism_timing.csv)",
+    ]
+
+
 def full(data):
     rows = data["rows"]
     failed = data["failures"]
@@ -473,13 +506,7 @@ def full(data):
         "Two more, Q09 and Q20, would require more hits than their comparison pools contain in the "
         "relevant strata. This limits what a high selection p can tell us about a small effect. "
         "[Score limits](study.md#could-these-samples-clear-the-search-threshold)",
-        "**The grade does not establish that every signal was visible then.** For Q03, only 13 of 23 "
-        "assigned factory-hours downturns appear on their scheduled dates in ALFRED. Three others have "
-        "a different qualifying downturn in the window. Seven have none. Q11’s April 2022 case relies on "
-        "a January Philadelphia Fed upturn absent even at the April decision. Q13’s current "
-        "new-orders turn is visible in its dated issue, but only three of the 23 historical onsets "
-        "fall within that archive. [Release evidence](replication.md#what-was-visible-in-the-survey-and-labour-data) "
-        "· [Assignments](survey_uses.csv)",
+        *release_table(data),
         "The evidence is especially sensitive to onset timing and release quality. Read the "
         "[clock, cycle and horizon checks](redteam_b.md) alongside the [replication record](replication.md).",
         "## Misses",

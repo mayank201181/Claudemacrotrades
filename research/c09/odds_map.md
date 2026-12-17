@@ -347,7 +347,37 @@ The first p-value is the exact matched tail. BH q, stepdown and selection p use 
 
 **How demanding is the search?** With the observed counts and matched rates fixed, nine of 20 questions could never clear it, even with all hits. Q11 would need 15 hits from 13 episodes. Two more, Q09 and Q20, would require more hits than their comparison pools contain in the relevant strata. This limits what a high selection p can tell us about a small effect. [Score limits](study.md#could-these-samples-clear-the-search-threshold)
 
-**The grade does not establish that every signal was visible then.** For Q03, only 13 of 23 assigned factory-hours downturns appear on their scheduled dates in ALFRED. Three others have a different qualifying downturn in the window. Seven have none. Q11’s April 2022 case relies on a January Philadelphia Fed upturn absent even at the April decision. Q13’s current new-orders turn is visible in its dated issue, but only three of the 23 historical onsets fall within that archive. [Release evidence](replication.md#what-was-visible-in-the-survey-and-labour-data) · [Assignments](survey_uses.csv)
+## Could the desk have seen the turn?
+
+**Eleven assignments disagree with a dated issue. Another 239 have incomplete evidence.** All 486 onsets remain in the reported odds. The check applies to the exact signal inputs, including both releases for a pair. It says nothing about the accuracy of the terminal market move.
+
+**Archive** requires support for every leg from dated issues or report captures. **Calendar** includes at least one leg supported only by a dated calendar. **Market** uses the joint history rebuilt through each issue date. **Unverified** includes lagged revisions, incomplete archives and missing dates. **Absent** means a required turn was missing from the scheduled vintage. It takes precedence over an unverified second leg.
+
+| ID | US onsets | Archive | Calendar | Market | Unverified | Absent |
+| --- | --- | --- | --- | --- | --- | --- |
+| [Q02](#q02) | 30 | 10 | 0 | 0 | 20 | 0 |
+| [Q03](#q03) | 23 | 13 | 0 | 0 | 0 | 10 |
+| [Q07](#q07) | 24 | 2 | 4 | 0 | 18 | 0 |
+| [Q08](#q08) | 25 | 5 | 0 | 0 | 20 | 0 |
+| [Q09](#q09) | 22 | 11 | 0 | 0 | 11 | 0 |
+| [Q10](#q10) | 23 | 23 | 0 | 0 | 0 | 0 |
+| [Q11](#q11) | 13 | 1 | 0 | 0 | 11 | 1 |
+| [Q12](#q12) | 22 | 22 | 0 | 0 | 0 | 0 |
+| [Q13](#q13) | 23 | 3 | 0 | 0 | 20 | 0 |
+| [Q14](#q14) | 30 | 9 | 0 | 0 | 21 | 0 |
+| [Q15](#q15) | 25 | 2 | 0 | 0 | 23 | 0 |
+| [Q16](#q16) | 22 | 0 | 12 | 0 | 10 | 0 |
+| [Q17](#q17) | 21 | 0 | 0 | 21 | 0 | 0 |
+| [Q18](#q18) | 28 | 17 | 0 | 0 | 11 | 0 |
+| [Q19](#q19) | 27 | 0 | 0 | 27 | 0 | 0 |
+| [Q20](#q20) | 17 | 2 | 3 | 0 | 12 | 0 |
+| [Q01](#q01) | 29 | 6 | 0 | 0 | 23 | 0 |
+| [Q04](#q04) | 30 | 23 | 0 | 0 | 7 | 0 |
+| [Q05](#q05) | 27 | 7 | 0 | 0 | 20 | 0 |
+| [Q06](#q06) | 25 | 0 | 13 | 0 | 12 | 0 |
+| Total | 486 | 156 | 32 | 48 | 239 | 11 |
+
+Q09's 18 August permit turn has dated support. Half of its historical assignments use the older revised series. For Q03, three of ten missing hours turns had a different qualifying turn in the window and seven had none. Q11's January 2022 Philadelphia Fed turn remained absent at the April decision. Q13's current new-orders turn appears in its dated issue, but only three historical cases fall within that archive. [Each input and source](release_evidence.csv) · [Survey vintages](survey_uses.csv) · [Manufacturing calendars](ism_timing.csv)
 
 The evidence is especially sensitive to onset timing and release quality. Read the [clock, cycle and horizon checks](redteam_b.md) alongside the [replication record](replication.md).
 
