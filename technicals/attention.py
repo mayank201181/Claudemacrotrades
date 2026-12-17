@@ -52,7 +52,9 @@ def _h4_expiry(asset, end, meta=None):
     if not meta or not meta["current"] or not meta.get("last_trade_utc"):
         return expires
     trade = pd.Timestamp(meta["last_trade_utc"])
-    market = "equities" if asset in data.EXCHANGES else "commodities" if venue == "CMES" else "fx"
+    # h4.one uses the commodity quiet limit for these three exchange-traded funds.
+    commodity = venue == "CMES" or asset in {"CPER", "GLD", "USO"}
+    market = "commodities" if commodity else "equities" if asset in data.EXCHANGES else "fx"
     # Recheck the underlying quote, even if the file was built just now.
     return expires_at(end, expires, lambda t: is_current(market, t, trade, end, asset))
 

@@ -161,6 +161,9 @@ def test_h4_grid_expiry_skips_weekend_and_handles_ny_clock_change():
         assert attention._h4_expiry(asset, friday) == pd.Timestamp(next_slot, tz=NY)
     holiday = pd.Timestamp("2026-12-24 17:00", tz=NY)
     assert attention._h4_expiry("EURUSD", holiday) == pd.Timestamp("2026-12-27 21:00", tz=NY)
+    bell = NOW.tz_convert(NY).replace(hour=16)
+    etf = dict(current=True, last_trade_utc=bell.isoformat())
+    assert attention._h4_expiry("CPER", bell + pd.Timedelta(hours=1), etf) == bell + pd.Timedelta(hours=20, seconds=1)
 
 
 def test_h4_fault_is_optional_and_does_not_change_study_output(monkeypatch, tmp_path):
