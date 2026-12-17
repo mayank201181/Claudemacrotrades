@@ -2464,7 +2464,12 @@ a compliance view). Details in `docs/history.md`.
     21:15 SGT): the combined list now has its own dashboard tab (after Trades; 20 shown, Show all 50, filter by source,
     row opens the tab, expired rows greyed); desk pack B is marked INPUT ONLY (use for commentary/ideas, don't reprint).
     Known: CFTC/Trend/scanner/moves scores (max ~81) sit below Technicals/Countries (50th row 89), so they rarely enter
-    the 50; a per-tab floor is offered, not built. OPEN: check the 06:40 SGT edition lands Fri 18
+    the 50; his yes 21:22 SGT: each dashboard tab keeps its best 2 rows in the top 20 (PR #688, floor=true / "tab seat").
+    C13 forward returns (his ask; Codex run 21:35-23:35 SGT; merged squash #692 without ~150 MB CSVs, which stay on
+    astra/c13-forward-research): every row carries fwd 2/5/10d n, up/down, mean, median, MFE, MAE (sigma); "After
+    similar" column with a 2d/5d/10d toggle. Result: 98% of 1,422 comparisons (score 60+) show no directional
+    follow-through; seen card posted 00:25 SGT 18 Dec. Monthly table job attention_forward.yml (first run failed on a
+    new unmapped row, fixed #693, re-run). OPEN: check the 06:40 SGT edition lands Fri 18
     Dec and the Takeaways print section B.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
