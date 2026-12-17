@@ -170,6 +170,8 @@ def build(index, rows, out: Path):
     files.extend(g["file"] for g in meta["groups"])
     files.extend(f"deep/{slug(s['id'])}.json" for s in series_meta)
     meta["sha256"] = {p: hashlib.sha256((out / p).read_bytes()).hexdigest() for p in files}
+    from history.coverage import attach
+    attach(meta, index)
     write(out / "meta.json", meta)
     summary(out, meta, upcoming)
     return meta

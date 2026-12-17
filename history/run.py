@@ -322,6 +322,8 @@ def refresh(store, specs, provider, mode, run_id, now, *, health=False, remote_c
                 stream.write(body)
         raise
     if health:
+        from .coverage import stage
+        stage(index, latest)
         summary["issues"] = issue_marker(specs, series, results)
     return summary
 

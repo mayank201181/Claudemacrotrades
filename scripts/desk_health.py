@@ -23,6 +23,7 @@ from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from history import coverage
 from history.diagnostics import PUBLISHERS
 from scripts.freshness import BRANCHES, build, prior_close, remote  # noqa: F401  (remote used by --all style fetch)
 
@@ -360,7 +361,7 @@ def _history_issues(steps, total, stale, failed):
     return dict(affected=affected, top_sources=sources)
 
 
-def history_tab(token, expected, now):
+def history_tab(token, expected, now, meta=None):
     """Read only the date and counts from the last successful main run.
 
     A failed or missed run is red even when yesterday's stale count was zero.
@@ -379,16 +380,17 @@ def history_tab(token, expected, now):
     # No arbitrary run names, URLs or log text flow into the public health file.
     doc = get(f"{API}/actions/runs/{int(success['id'])}/jobs?filter=latest", token)
     pattern = r"History (\d{4}-\d{2}-\d{2}) total=([1-9]\d*) stale=(\d+) failed=(\d+)"
-    counts = [(m.groups(), j["steps"]) for j in doc["jobs"] if j["conclusion"] == "success"
+    counts = [(m.groups(), j, s) for j in doc["jobs"] if j["conclusion"] == "success"
               for s in j["steps"] if s["conclusion"] == "success" and (m := re.fullmatch(pattern, s["name"]))]
     if len(counts) != 1:
         return dict(tab, error="History receipt missing or ambiguous", repair=None)
-    (as_of, total, stale, failed), steps = counts[0]
+    (as_of, total, stale, failed), job, step = counts[0]
     total, stale, failed = int(total), int(stale), int(failed)
     if max(stale, failed) > total or iso(as_of) > now.astimezone(ZoneInfo("America/New_York")).date():
         return dict(tab, error="History receipt inconsistent", repair=None)
     tab.update(as_of=as_of, rows=total, stale=stale, failed=failed,
-               **_history_issues(steps, total, stale, failed))
+               **_history_issues(job["steps"], total, stale, failed))
+    coverage.accept(tab, success, job, step, meta, now)
     if completed[0]["conclusion"] != "success":
         return dict(tab, error="Last History run failed")
     if failed == total:
@@ -491,9 +493,13 @@ def check(now, token=None, previous=None, do_repair=False, work=None):
         except Exception as e:  # noqa: BLE001
             tabs.append(dict(tab=TAB[branch], branch=branch, status="fail", as_of=None, expected=None,
                              error=f"Check unavailable ({type(e).__name__})", repair=None))
+    meta = None
     for branch, name in (("seasonality", "meta.json"), ("analogs", "index.json"), ("technicals-h4", "h4.json")):
         try:
-            tabs.append(publication_tab(branch, get(f"{RAW}/{branch}-data/{name}"), now))
+            doc = get(f"{RAW}/{branch}-data/{name}")
+            tabs.append(publication_tab(branch, doc, now))
+            if branch == "seasonality":
+                meta = doc
         except Exception:
             tabs.append(dict(tab=TAB[branch], branch=branch, status="fail", as_of=None, expected=None,
                              error="Publication missing or invalid", repair=None))
@@ -505,11 +511,12 @@ def check(now, token=None, previous=None, do_repair=False, work=None):
                              expected=flow_run_due(now).isoformat(timespec="minutes"),
                              error="Flows receipt missing or invalid", repair=WORKFLOW["flows"]))
     try:
-        tabs.append(history_tab(token, expected, now))
+        tabs.append(history_tab(token, expected, now, meta))
     except Exception as e:  # noqa: BLE001  keep checking other jobs even during a GitHub API outage
         tabs.append(dict(tab=TAB["history"], branch="history", status="fail", as_of=None, expected=expected.isoformat(),
                          stale=None, failed=None, rows=None, repair=None,
                          error=f"History receipt unavailable ({type(e).__name__})"))
+    coverage.remember(tabs[-1], previous, now)
     repairs = repair(tabs, now, token, previous) if do_repair and token else (previous or {}).get("repairs", [])
     jobs = failing_runs(token) if token else []
     worst = "fail" if any(t["status"] == "fail" for t in tabs) or jobs else (
