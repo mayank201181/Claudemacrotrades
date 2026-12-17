@@ -540,6 +540,7 @@ def build(root, now):
                                 ("codex/c03/upcoming.json", "3i REACTION TABLE: UPCOMING RELEASES (C03)", 24 * 8),
                                 ("codex/c03/reaction_table.csv", "3j REACTION TABLE: HOW FAR MARKETS MOVE ON EACH RELEASE (C03)", 24 * 8),
                                 ("analogs_c04/phase*/synthesis.md", "3k CODEX C04 ANALOGS: SYNTHESIS (full Doc: analogs_latest)", 24 * 8),
+                                ("codex/c09/odds_now.md", "3m CODEX C09 ODDS NOW: CONDITIONS TILTING THE ODDS (fresh = cite holdout lift; R98)", 24 * 10),
                                 ("angle_sweep/sweeps/angle_sweep_*.txt", "3l ANGLE SWEEP: MACRO ANGLES + MOVES NOBODY EXPLAINED (R94 leads)", 30)):
         out += inline(root, pattern, title, now, age) + [""]
     failed = [k for k, v in status.items() if v != "ok"]
