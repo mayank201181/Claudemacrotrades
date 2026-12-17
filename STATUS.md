@@ -2389,6 +2389,16 @@ a compliance view). Details in `docs/history.md`.
     13:27 SGT (no "in the attachment" pointers left on the dashboard); R97 item 6 added the same day on his ask: the attached
     full edition is always complete, nothing moved to the Drive overflow file instead, no pointers in it; (c) the non-theme sections alone were ~97 KB on 17 Dec, so R33 3(b)-(d) may still trim some lines.
 
+101. **Dashboard upgrades C07 (17 Dec 2026 SGT; owner's card "Build all 37", thread "Audit every dashboard tab with
+    Codex").** Codex 6.3 Persistent built the 37 remaining C06 upgrades (brief `astra_tasks/C07_build_dashboard_upgrades.md`,
+    run 09:23-13:09 SGT): 34 built, 3 partly built (G4-22 non-India policy decisions: exact posting times for PH/KR/TW
+    unverified; G10-16 passive-trend pairs: ambiguous outcomes withheld; G10-17 rule pre/post: 38 of 68 declarations
+    measurable). 13 PRs #628-#639, #646, all Codex clear, combined-tested on main (1,613 Python, 71 JS, 123/123 TS;
+    India rows untouched), squash-merged ~13:40 SGT (last 0920e68). OPEN: (a) dash-ingest re-pin for #639
+    (`meta.gemini_forward`, keeps a forward/NDF qualifier on re-parse) waits on the owner's deploy yes; live stub still
+    f414d1d; (b) source gaps listed in the run's UNFINISHED section (403 publishers, DTCC raw 403, CFTC publish times,
+    PortWatch India break) stay labelled on the tabs.
+
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
 - 17 Dec: email over budget: theme detail goes to the attachment first, every other section stays whole in the body (R97, owner's ask); the condensed whole-edition copy is never sent again.
