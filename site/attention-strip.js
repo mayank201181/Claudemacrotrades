@@ -91,7 +91,9 @@
     const title = node('h2','', 'Attention Scanner');
     title.title = 'Unusual vs own history · 35% magnitude, 30% significance, 20% rarity, 15% depth';
     const head = node('div','at-head');
-    head.append(title, node('span','at-info','Unusual vs own history · ' + notes.join(' · ')));
+    const info = node('span','at-info','Unusual vs own history');
+    for (const note of notes) info.append(' · ',node('span','',note));
+    head.append(title, info);
     box.append(head);
     if (!rows.length) return;
     const labels = node('div','at-grid at-keys');
@@ -103,9 +105,9 @@
       const button = node('button','at-grid at-row' + (note ? ' at-stale' : ''));
       const chip = node('span','at-chip hy-pill',r.signal);
       const score = r.score.toFixed(1), pctl = r.pctl == null ? '—' : r.pctl.toFixed(1);
-      const time = r.x.bar_end_utc?.slice(11,16) + ' UTC';
-      const observed = r.x.bar_end_utc ? r.obs_date + ' ' + time : r.obs_date;
-      const reason = r.x.bar_end_utc && r.reason.startsWith(time + ' · ') ? r.reason.slice(time.length+3) : r.reason;
+      const time = r.x.bar_end_utc ? r.x.bar_end_utc.slice(11,16) + ' UTC' : '';
+      const observed = time ? r.obs_date + ' ' + time : r.obs_date;
+      const reason = time && r.reason.startsWith(time + ' · ') ? r.reason.slice(time.length+3) : r.reason;
       const date = node('time','at-date',observed);
       date.dateTime = r.x.bar_end_utc || r.obs_date;
       if (note) date.append(node('span','',note));
@@ -120,7 +122,7 @@
     if (rows.length <= 5) return;
     const more = node('button','at-more');
     const set = () => {
-      more.textContent = expanded.on ? 'Show 5 −' : 'Show ' + rows.length + ' +';
+      more.textContent = expanded.on ? 'Top 5 ▴' : 'Show ' + rows.length + ' ▾';
       more.setAttribute('aria-expanded',String(expanded.on));
       box.querySelectorAll('.at-row').forEach((b,i) => { b.hidden = !expanded.on && i >= 5; });
     };
@@ -143,7 +145,7 @@
       const ticket = ++generation;
       const live = () => ticket === generation && active() && box.isConnected;
       const feeds = [];
-      let previous;
+      let previous, timer;
       slot.replaceChildren(box);
       function paint() {
         if (!live()) return;
@@ -156,15 +158,15 @@
         } catch { box.hidden = true; }
       }
       function tick() {
-        if (!live()) return stop();
+        if (!live()) return cleanup();
         if (!document.hidden) paint();
         timer = window.setTimeout(tick, 60000 - Date.now() % 60000);
       }
-      let timer;
-      stop = () => {
+      function cleanup() {
         window.clearTimeout(timer);
         document.removeEventListener('visibilitychange',paint);
-      };
+      }
+      stop = cleanup;
       for (const source of sources) {
         if (!source || !stamp(source.built)) continue;
         const name = source.name || tab;
@@ -188,6 +190,8 @@
   // Move to a row even inside a horizontal table or a sticky-header layout.
   function reveal(el) {
     if (!el) return;
+    const scroller = el.closest('.tablewrap,.ti-ov-wrap');
+    if (scroller) scroller.scrollLeft = 0;
     el.tabIndex = -1;
     el.classList.add('at-target');
     el.addEventListener('blur',() => el.classList.remove('at-target'),{once:true});

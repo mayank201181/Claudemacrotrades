@@ -741,14 +741,17 @@ button.link { background: none; border: 0; padding: 0; color: var(--accent, #256
 .at-strip { margin: 0 0 1rem; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); font-variant-numeric: tabular-nums; }
 .at-head { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .35rem 1rem; padding: .5rem .7rem; }
 .at-head h2 { margin: 0; font-size: 1.1rem; letter-spacing: -.02em; }
-.at-strip .at-more { padding: .2rem .55rem; font-size: .86rem; font-weight: 600; color: var(--accent); min-height: 32px; }
+.at-strip .at-more { padding: .2rem .55rem; font-size: .86rem; font-weight: 600; color: var(--accent); min-height: 36px; }
 .at-grid { display: grid; width: 100%; align-items: center; grid-template-columns: 8.2rem minmax(9rem,1fr) 3.5rem 3.3rem minmax(12rem,2.4fr) 7.6rem .6rem; gap: .25rem .75rem; padding: .42rem .7rem; overflow-wrap: anywhere; }
 .at-info, .at-date, .at-keys { color: var(--muted); font-size: .82rem; }
+.at-info span { display: inline-block; }
+.at-info, .at-label, .at-date { text-wrap: balance; overflow-wrap: anywhere; }
+.at-why { text-wrap: pretty; }
 .at-keys { background: var(--panel-2); font-weight: 550; }
 .at-strip .at-row { border: none; border-top: 1px solid var(--line); border-radius: 0; font-size: .9rem; line-height: 1.36; text-align: left; min-height: 38px; }
 .at-strip .at-row:last-child { border-radius: 0 0 8px 8px; }
 .at-row::after { content: '›'; font-size: 1.15rem; text-align: right; color: var(--muted); }
-.at-row:hover { background: var(--accent-soft); }
+@media (hover:hover) { .at-row:hover { background: var(--accent-soft); } }
 .at-strip button:focus-visible, .at-target:focus { outline: 2px solid var(--accent); outline-offset: -2px; }
 .at-target:focus { background: var(--accent-soft); }
 .at-strip .at-chip { justify-self: start; white-space: normal; }

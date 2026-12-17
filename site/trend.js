@@ -235,7 +235,9 @@
       const a = h4?.assets?.[h4ids[x.r.asset] || x.r.asset];
       return a?.current && a.trend && !h4.expired ? a : null;
     };
+    const market = id => [...box.querySelectorAll('.tl-name')].find(el => el.dataset.full === id);
     const draw = () => {
+      const selected = box.querySelector('.at-target .tl-name')?.dataset.full;
       const liveH4 = !!h4 && !h4Expire(h4).expired;
       if (h4 !== undefined && !liveH4) tl.x4 = 'any';
       const seen = reviewed();
@@ -321,6 +323,7 @@
         try { localStorage.setItem(REV_KEY, JSON.stringify(m)); } catch {}
         tl.unrev = false; draw();
       };
+      if (selected) window.MacroDeskAttention.reveal(market(selected)?.closest('tr'));
     };
     draw();
     loadH4().then(d => {
@@ -335,12 +338,11 @@
       }
     });
     return row => {
-      const find = () => [...box.querySelectorAll('.tl-name')].find(el => el.dataset.full === row.id);
-      if (!find()) {
+      if (!market(row.id)) {
         Object.assign(tl,{cls:'all',unrev:false,x4:'any'});
         draw();
       }
-      window.MacroDeskAttention.reveal(find()?.closest('tr'));
+      window.MacroDeskAttention.reveal(market(row.id)?.closest('tr'));
     };
   }
 

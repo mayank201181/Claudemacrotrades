@@ -255,7 +255,7 @@
         },
       ], async ({id,x}) => {
         const reveal = window.MacroDeskAttention.reveal;
-        if (x.frame === 'H4') {
+        if (x.frame === 'H4' && !h4Expire(h4doc).expired) {
           assetId = currentStudy = sort = '';
           group = 'All'; ovTf = 'H4'; ovSide = 'all'; ovFlip = 0;
           expanded.add('overview');
@@ -265,13 +265,21 @@
           const button = [...overview.querySelectorAll('[data-open]')].find(b => b.dataset.open === id);
           const gaps = button?.closest('details.ti-coverage');
           if (gaps) gaps.open = true;
-          reveal(button?.closest('tr,li') || overview.querySelector('h3'));
-        } else {
-          await openCard(id,id);
-          if (!here() || assetId !== id) return;
-          const study = [...host.querySelectorAll('[data-card-study]')].find(tr => tr.dataset.cardStudy === x.study);
-          reveal(study || host.querySelector('[data-card-title],.ti-error'));
+          if (button) return reveal(button.closest('tr,li'));
         }
+        await openCard(id,id);
+        if (!here() || assetId !== id) return;
+        const title = host.querySelector('[data-card-title]');
+        if (title && x.frame === 'H4') {
+          // The overview withholds expired 4H rows. Keep the destination explicit.
+          const message = document.createElement('p');
+          message.className = 'ti-warning';
+          message.textContent = '4-hour overview unavailable for this market. Showing daily and weekly studies.';
+          title.closest('.ti-intro').after(message);
+          return reveal(title);
+        }
+        const study = [...host.querySelectorAll('[data-card-study]')].find(tr => tr.dataset.cardStudy === x.study);
+        reveal(study || title || host.querySelector('.ti-error'));
       });
       loadH4();
     }

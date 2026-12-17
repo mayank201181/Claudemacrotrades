@@ -263,6 +263,7 @@ test('Technicals combines two independently stamped feeds and jumps to the right
   }]))};
   const files={
     'indicators.json':idx,'indicator-assets/SPX.json':file,'h4/h4.json':four,
+    'indicator-assets/NDX.json':{...file,asset:'NDX'},
     'attention.json':report([daily('SPX'),daily('RTY')],{built_at:idx.snapshot_utc,build_id:idx.build_id}),
     'h4/attention.json':report([h4('NDX'),h4('RTY')]),
   };
@@ -284,5 +285,9 @@ test('Technicals combines two independently stamped feeds and jumps to the right
   advance(4*hour);
   assert.deepEqual(labels(),['RTY daily','SPX daily','NDX 4H']);
   assert.match(query('.at-stale').textContent,/stale · 4h old/);
+  query('.at-stale').click();
+  await settle();
+  assert.equal(query('[data-picker]').value,'NDX');
+  assert.match(query('.ti-warning').textContent,/4-hour overview unavailable/);
   assert.equal(hits.filter(x=>x.endsWith('attention.json')).length,2);
 });
