@@ -45,6 +45,7 @@
 | [shortlist.csv](shortlist.csv), [holdout.csv](holdout.csv) | The exact discovery lock, then each question's separate comparison. Map rank only changes the display order by grade |
 | [holdout_surface.csv](holdout_surface.csv) | Aggregate comparisons for every other cell by family, mode and projection. No unshortlisted individual validation result is released |
 | [odds_map.csv](odds_map.csv), [odds_now.csv](odds_now.csv) | A graded question, then its distinct reading at the cut. A blank switched_on is unknown |
+| [Permit vintages](permit_audit.csv), [documents](permit_documents.csv) | [Timing and revision checks](replication.md#how-reliable-were-the-permits-turns) for 22 Q09 onsets, the current upturn and subsequent reversal |
 | [Cut coverage](cut_coverage.csv) | [Why seven readings are unknown](replication.md#the-seven-unknown-readings). The same explanation appears under coverage_detail in the snapshot |
 | [release_evidence.csv](release_evidence.csv) | [Evidence for each assigned turn](odds_map.md#could-the-desk-have-seen-the-turn) on the 486 US onsets and 20 cut observations. The source column points to the underlying check |
 | [month_end.csv](month_end.csv) | The same 20 release windows aged to 31 December, using only information available at the cut. Category is conditional on observing the required market state, current data and a valid phase. No later market observation enters |

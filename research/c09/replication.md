@@ -306,6 +306,28 @@ python research/c09/replay_releases.py --work "$C09_WORK" --inputs "$RAW" --priv
 
 The function reads source files and publication dates only. Agreement with an assumed clock cannot establish a release timestamp. The audit does not turn revised histories into first prints.
 
+### How reliable were the permits turns?
+
+**Both 2026 turns are visible in the 16 December vintage.** The July reference month produced the 18 August upturn. October produced the 18 November downturn. Recomputing the seven growth rates entirely within each publication and again with information available at the cut confirms both signs.
+
+The August 1981 and August 1990 cases supplied the entire positive contribution from [entering a drawdown](odds_map.md#entering-a-drawdown) under the closest match. Their earlier inputs are less secure.
+
+| US decision | Evidence on the assigned upturn |
+|---|---|
+| August 1981 | The staff tables cover six of seven annual growth comparisons by the scheduled date and all seven by the decision. Allowing for vintages and rounding, the earliest flank could be 3.30 points below or 1.01 points above the candidate trough. |
+| August 1990 | A November 1989 trough requires the December moving average to be higher. The tables put December **0.65–3.64 points lower**. The archived 1999 history later shows the upturn. |
+| May 1984 and October 1987 | Two other successful entries used permits aged 245 and 243 days. The corresponding construction calendar dates imply 289 and 282 days, beyond 270. The [August 1983](https://www.federalreserve.gov/monetarypolicy/files/fomc19830823gbpt219830817.pdf) and [February 1987](https://www.federalreserve.gov/monetarypolicy/files/fomc19870211gbpt219870204.pdf) staff reports explicitly date the housing starts releases and separately publish the permits observations. This supports the timing concern without establishing the precise permits timestamp. |
+| May 2004 | The 16 April upturn appears in the release vintage. Recomputing all inputs from the 28 May edition no longer gives a trough. The original rule retains earlier prints. |
+
+[Every check](permit_audit.csv) · [335 documents, dates and hashes](permit_documents.csv) · [Calculation](permit_audit.py)
+
+* **Dated portion.** The 11 more recent historical assignments all reproduce when the seven growth rates use only the assessment-day ALFRED vintage. Ten reproduce in a single vintage at the decision. Rewriting all seven growth rates with the final study history would lose four of the 11. The study keeps its original first-issue inputs.
+* **Earlier portion.** All 11 proxy turns reproduce in the earliest complete ALFRED snapshot used here, dated 17 August 1999, the older St Louis Fed export and the study history. Those snapshots postdate the decisions. The original proxy adds 60 days to reference month-end. The alternative age column uses the sole release of the next month on ALFRED's [construction calendar](https://alfred.stlouisfed.org/release?rid=27). The calendar was called Construction Review until February 1973 and C20 Housing Starts through May 2001. It provides timing evidence for the existing assignment only.
+* **Contemporary records.** Reviewed 152 Federal Reserve Greenbooks and 156 supplements from the [historical archive](https://www.federalreserve.gov/monetarypolicy/fomc_historical.htm). For each required month, the search starts with that next-month release and extends through the fourth following calendar month. The inventory identifies 296 legible monthly observations from 139 documents, covering 139 of 145 distinct months required. Use only the all-units, seasonally adjusted annual rate in monthly columns. Exclude quarterly figures, charts, illegible figures and undated columns. The staff reports were internal at the time. A table documents an estimate prepared by its cover date. It cannot establish publication to the market.
+* **Bounds.** At each cutoff, bracket each month by its smallest and largest captured estimates, allowing half a displayed unit either way. For each of the seven annual changes divide the low numerator by the high year-ago denominator and vice versa. Different months can come from different editions. Cancel shared terms in the centre and flank averages before taking differences. The final eight columns give low and high differences in percentage points for each flank less the centre, at the decision. A trough needs all four strictly positive. At the 11 decisions two sets of bounds support it throughout, one contradicts it, five are unresolved and three lack full coverage. No assignment, grade or hit count changed.
+
+For the source replay, retain the Fed PDFs by basename in `$C09_WORK/fed-books`, the 27 ALFRED issues as URL-to-CSV JSON dictionaries with LF line endings in `$C09_WORK/permit-vintages/issues` and the [older export](ism_inputs.csv) in `$C09_WORK/ism-audit`. Also use the dated construction calendar and full PERMIT series from the US release replay above. PDF pages count from one, including the cover. For horizontal tables the column counts numeric entries from one, including any annual and quarterly columns to the left. For vertical tables use the named month and rightmost field. Run `python research/c09/permit_audit.py --work "$C09_WORK"`.
+
 ### When the US monthly spreads were available
 
 **All 16 L2 first alarms from December 1996 on could have been identified by day seven from the archived monthly components.** Ten of the 16 retrospective L2 assignments fall in that period and all ten agree too. Thirteen earlier first alarms and six earlier assignments predate the verification. Nine first alarms fall on weekends. The day-seven date is a convention and the market-change calculation starts at the next available close.

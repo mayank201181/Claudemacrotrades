@@ -1418,6 +1418,73 @@ def phase_replay():
     print("All published US phase uses reconcile. 61 of 478 macro labels are sensitive to the print convention.")
 
 
+def permit_inputs():
+    """Verify the vintage comparison against the 22 original assignments and the two recent turns."""
+    docs = list(rows("permit_documents"))
+    assert Counter(r["source"] for r in docs) == dict(Greenbook=152, Supplement=156, ALFRED=27)
+    assert len(set(r["url"] for r in docs)) == 335
+    staff = defaultdict(list)
+    total = 0
+    for r in docs:
+        assert re.fullmatch("[0-9a-f]{64}", r["sha256"])
+        if r["source"] == "ALFRED":
+            assert r["url"].startswith("https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=PERMIT&")
+            assert f"vintage_date={r['issue']}" in r["url"]
+            continue
+        assert r["url"].startswith("https://www.federalreserve.gov/monetarypolicy/files/")
+        if not r["months"]:
+            assert not any(r[k] for k in ("columns", "page", "layout"))
+            continue
+        total += 1
+        assert int(r["page"]) > 0 and r["layout"] in ("vertical", "thousands", "millions")
+        for m, c in zip(r["months"].split("|"), r["columns"].split("|"), strict=True):
+            t = date.fromisoformat(m+"-01")
+            assert c and str(t) < r["issue"]
+            staff[t.year*12+t.month].append(r["issue"])
+    assert (total, len(staff), sum(map(len, staff.values()))) == (139, 139, 296)
+    cases = [r for r in rows("odds_episodes") if r["id"] == "Q09" and r["sample"] == "discovery"]
+    check = list(rows("permit_audit"))
+    assert len(check) == 24 and len(cases) == 22
+    assert [(r["decision"], r["scheduled"]) for r in check[:22]] == [(r["decision"], r["turn_1"]) for r in cases]
+    current = keyed("odds_now", "id")["Q09"]
+    assert [r["scheduled"] for r in check[-2:]] == [current["leg1_qualifying_turn"], current["leg1_latest_turn"]]
+    need, distant, revised, uncertain = set(), [], [], Counter()
+    for r in check:
+        d = date.fromisoformat(r["decision"])
+        for k, a in (("scheduled", "age_days"), ("calendar_date", "calendar_age_days")):
+            assert (d-date.fromisoformat(r[k])).days == int(r[a])
+        if r["original_first_print"] == "1":
+            assert r["scheduled"] == r["calendar_date"] and r["assigned_sign"] == r["same_issue_sign"]
+            if r["assigned_sign"] != r["decision_issue_sign"]:
+                revised.append(d)
+            continue
+        assert r["aug1999_snapshot_sign"] == r["gretl_snapshot_sign"] == r["cut_history_sign"] == "1"
+        if int(r["calendar_age_days"]) > 270:
+            distant.append(d)
+        ref = date.fromisoformat(r["reference"]+"-01")
+        k = ref.year*12+ref.month
+        need.update(j for gap in (0, 12) for j in range(k-6-gap, k+1-gap))
+        for name, cutoff in (("schedule", r["scheduled"]), ("decision", r["decision"])):
+            count = sum(all(any(t <= cutoff for t in staff.get(i, [])) for i in (j, j-12))
+                        for j in range(k-6, k+1))
+            assert count == int(r["staff_pairs_by_"+name])
+            assert (count < 7) == (r["staff_range_by_"+name] == "incomplete")
+        status = r["staff_range_by_decision"]
+        uncertain[status] += 1
+        if status != "incomplete":
+            low, high = [[float(r[f"staff_{i}_{s}_pp"]) for i in ("minus2", "minus1", "plus1", "plus2")]
+                         for s in ("low", "high")]
+            assert all(a <= b for a, b in zip(low, high))
+            assert status == ("supports_trough" if min(low) > 0 else "inconsistent" if min(high) < 0 else "unresolved")
+            if status == "inconsistent":
+                assert str(d) == "1990-08-31" and (round(low[2], 2), round(high[2], 2)) == (-3.64, -.65)
+    assert len(need) == 145 and set(staff) <= need
+    assert distant == [date(1984, 5, 31), date(1987, 10, 30)] and revised == [date(2004, 5, 28)]
+    assert uncertain == dict(supports_trough=2, unresolved=5, inconsistent=1, incomplete=3)
+    assert sum(r["cut_history_sign"] != r["assigned_sign"] for r in check) == 4
+    print("All 22 permit assignments, the current reversal and upturn agree with the coverage and date ledger.")
+
+
 def overseas_phase_replay():
     """Use the public schedule to cross-check prior-day counts on every interval."""
     from bisect import bisect_left, bisect_right
@@ -1837,6 +1904,7 @@ def main():
     ism_replay()
     ip_replay()
     assigned_releases()
+    permit_inputs()
     fed_replay()
     market_replay()
     slope_replay()
