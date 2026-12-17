@@ -631,6 +631,21 @@ Each denominator counts original assessments covered by that history. The same e
 python research/c09/pmi_charts.py --historical "$HISTORICAL" --check
 ```
 
+### When the PMI could have arrived
+
+**The March 1999 miss sits on a publication boundary.** C08 dates the February PMI upturn to 1 April, one day after the 31 March IP trough. The first US session of March was the 1st, exactly 30 days beforehand. The [2–3 March MPC minutes](https://www.bankofengland.co.uk/-/media/boe/files/minutes/1900-2000/1999/minutes-march-1999.pdf#page=15) confirm the February rise was known at that meeting. The annex includes updates since the 26 February briefing. Two later plots, [August 2000](https://www.bankofengland.co.uk/-/media/boe/files/quarterly-bulletin/2000/the-international-environment-qb-2000-q3.pdf#page=3) and [February 2001](https://www.bankofengland.co.uk/-/media/boe/files/inflation-report/2001/february-2001.pdf#page=24), reproduce the seven-month upturn. None of these sources proves that the full path was available on 1 March. The miss stands.
+
+* **How late was the proxy?** [Huang, Table 2 and note 2](https://www.federalreserve.gov/econresdata/feds/2015/files/2015097pap.pdf#page=34) reports a first-business-day schedule with exceptions, January 1993 through January 2015. Using the first S&P session of the following month as an approximation, C08 dates the seven assigned turns in that period 29–31 days later, median 31. Across the 15 first alarms the difference is 26–31 days, median 30. These are scheduling gaps. No price or event is measured again.
+* **Check against dated observations.** The [timeline](pmi_timeline.csv) shows all 97 overlapping Forex Factory dates coincide with the first session. Of the 143 later dates, nine come later, each in January from 2018 through 2026. The calendar dates only the last release. It cannot verify a turn unless all seven required reports can be checked. June and November 2020 share their C08 capture date with the next reference month. Both appear with a blank direction and `retained=0`, preserving the one-update convention.
+* **What the earlier histories change.** The August 1997 and November 1998 plots show no June 1997 upturn, the reference used for the 1 August 1997 first alarm. The [February 2002 chart](https://www.bankofengland.co.uk/-/media/boe/files/inflation-report/2002/february-2002.pdf#page=23) puts the 2001 upturn in the May assessment, two months earlier than C08. The May–August 2001 MPC minutes cover only five consecutive readings from March through July. The last four monthly changes alternate up, down, up and down. Those single-month directions are separate from the seven-month call.
+* **How to read the plots.** The [six chart records](pmi_uk_charts.csv) cover 680 plotted months including repeat histories. Use the labelled axis, count the monthly steps between adjacent vertices and leave skipped months blank. The August 2000 article mentions June, but its 65 monthly chart points run from the January 1995 tick through May 2000. All six histories correlate above .98 with the dated 2014 export. Two PDF readers place every retained point within .003 PDF points of each other. Allow a full PDF point either way per unshared ordinate. Of 662 assessments, 112 lack a vertex, 163 are unresolved and 379 of the 387 resolved signs agree with C08. These comparisons include neutral months and overlapping charts.
+
+For the [replay](pmi_calendar.py), save the [twelve PDFs](pmi_issue_files.csv) by the listed file names in `$C09_WORK/pmi-issues`. Keep the same Gretl export in `$C09_WORK/ism-audit` and the original release inputs in `inputs` and `usmacro` beneath that work directory. Use pypdf and Poppler.
+
+```sh
+python research/c09/pmi_calendar.py --work "$C09_WORK" --check
+```
+
 ### Two archives of initial monthly industrial production growth
 
 **All 13 L3 releases assigned to a dollar peak agree on their date and sign.** So do all 32 of the 61 first alarms with a complete first-print history. The other 29 predate the common history. The archives also agree on all 23 Q10 and 22 Q12 historical assignments and both of their 16 December readings. This checks the input to those cases. The matching dates and forward results stay fixed.
