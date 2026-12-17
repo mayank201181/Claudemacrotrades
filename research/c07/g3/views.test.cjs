@@ -7,7 +7,7 @@ const {match,episodes}=require('../../../site/analogs-worker.js');
 const seed=20261217, at=Date.parse('2026-12-17T12:00Z'), cutoff=new Date(at).toISOString();
 const day=i=>new Date(at-(800-i)*86400000).toISOString().slice(0,10);
 
-function edition() {
+function edition(setup) {
   const files=new Map();
   function store(id,data) {
     const body=JSON.stringify({schema:1,id,cutoff,data});
@@ -36,16 +36,17 @@ function edition() {
     omissions:Array.from({length:3},()=>({months:['2025-01'],retained:1,pool_shift:shift,list_shift:shift}))};
   const chart={id:'macro-broad-SPX',title:'Generated',unit:'%',clock:'Months from match',
     subtitle:'2026-12 · Excludes CP',source:'Generated',lines:[ref,old],state_blocks};
+  setup?.(chart,universe);
   const rev=store('macro',[chart,{...chart,id:'macro-broad-DXY',state_blocks:undefined}]);
   const summary={n:0,sessions:0,as_of:day(799),cases:[],tells:[],note:''};
   files.set('index.json',JSON.stringify({schema:1,build_id:'test',cutoff,summary:{...summary,archive:summary},
     sections:{macro:{rev}},clocks:{US:[[at/1000,day(800)]]},universe}));
   return files;
 }
-async function view(t) {
+async function view(t,setup) {
   const {window:w}=new JSDOM('<main></main>',{url:'https://fixture.invalid/',runScripts:'outside-only',pretendToBeVisual:true});
   t.after(()=>w.close());
-  const files=edition(), q=s=>w.document.querySelector(s);
+  const files=edition(setup), q=s=>w.document.querySelector(s);
   w.TextDecoder=TextDecoder;
   w.Date.now=()=>at;
   w.ResizeObserver=class {observe(){} disconnect(){}};
@@ -108,4 +109,26 @@ test('same block analysis across overlays, omitted block and dated inputs visibl
   select.selectedIndex=1;
   select.dispatchEvent(new w.Event('change',{bubbles:true}));
   assert.equal((await wait('.ag-blocks')).textContent,panel.textContent);
+});
+
+test('older and updated editions separate the live state age from the age at build',async t=>{
+  for (const legacy of [true,false]) {
+    const {q,wait,w}=await view(t,(chart,universe)=>{
+      chart.id='macro-broad-input-DXY';
+      chart.subtitle='2026-11 · State stale by 17 days'+(legacy?'':' at build')+'.';
+      chart.lines[0].end=chart.lines[0].through=day(783);
+      chart.state_blocks.anchor='2026-11';
+      chart.state_blocks.as_of=day(783);
+      chart.state_blocks.observed={DXY:day(780),CP:null};
+      delete universe.find(m=>m.symbol==='DXY').last;
+    });
+    w.Date.now=()=>at+4*86400000;
+    q('[data-value=macro]').click();
+    const panel=await wait('.ag-blocks');
+    assert.equal(q('.ag-local>p').textContent,'2026-11 · State stale by 17 days at build.');
+    assert.match(panel.textContent,/state 21d old/);
+    assert.match(panel.textContent,/CP · date unavailable/);
+    assert.equal(q('.ag-local .ag-ref [data-age]').dataset.close,day(780));
+    assert.match(q('.ag-local .ag-ref').textContent,/stale by 20 days/);
+  }
 });

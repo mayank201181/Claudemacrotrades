@@ -440,7 +440,7 @@ def _panel(x, prices, day, design, rank=False, *, due=None):
     if excluded:
         subtitle += " Excludes "+", ".join(excluded)+"."
     if anchor != target:
-        subtitle += f" State stale by {(day-anchor.to_timestamp('M')).days} days."
+        subtitle += f" State stale by {(day-anchor.to_timestamp('M')).days} days at build."
     else:
         subtitle += " Partial market month."
     source = ("Shiller and Countries. Earlier CPI from Shiller." if design == LONG else

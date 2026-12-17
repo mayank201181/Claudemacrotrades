@@ -57,7 +57,9 @@ def test_asof_state_input_charts_and_missing_releases(monkeypatch, tmp_path):
     with pytest.raises(ValueError, match="Inconsistent input chart"):
         publish.check_state_clocks(pages, now)
     h15["CP"] = h15["CP"].loc[:"2026-11-30"]
-    state = build()[0]["state_blocks"]
+    stale = build()[0]
+    assert "State stale by 15 days at build." in stale["subtitle"]
+    state = stale["state_blocks"]
     assert state["as_of"] == state["observed"]["CP"] == "2026-11-30"
     del h15["CP"]
     state = build()[0]["state_blocks"]

@@ -244,7 +244,8 @@
       if (!alive() || !index) return;
       for (const tag of root.querySelectorAll('[data-age]')) {
         const m=assets.get(tag.dataset.age);
-        const text=m?.last ? age(index,{...m,last:tag.dataset.close||m.last},Date.now()) : '';
+        const last=tag.dataset.close || m?.last;
+        const text=m && last ? age(index,{...m,last},Date.now()) : '';
         tag.textContent=text;
         tag.hidden=!text;
       }
@@ -442,7 +443,7 @@
       const names=z.fields.map(a=>e(a.join(' / '))), base=z.matches.length;
       const clocks=Object.entries(z.observed).map(([k,d])=>{
         const asset=({DXY:'DXY',Oil:'WTI','2s10s':'US2Y10Y'})[k]||'US10Y';
-        return e(k)+' · '+(d?e(day(d))+(assets.has(asset)?' '+ageTag(asset,d):''):'date unavailable');
+        return e(k)+' · '+(d?e(day(d))+(assets.has(asset)?' '+ageTag(asset,d):' · clock unavailable'):'date unavailable');
       });
       const shift=x=>x?`${e(x.month)} · #${e(x.before)} → #${e(x.after)}`:'none retained';
       const matches=z.matches.map((r,i)=>{
@@ -462,7 +463,8 @@
         Revised inputs with assumed publication lags. ${z.absent.length?'Missing blocks · '+e(z.absent.map(g=>g.join(' / ')).join(', '))+'.':''}</p>
         <p>Lag in months where used · IP 2, CPI and unemployment 1, OECD prior edition, CAPE 1, earnings 3,
         Shiller long yield 1, fiscal balance 1 and quarterly GDP 3. Fed target applies from its dated change.</p>
-        ${clocks.length?`<p>Daily inputs · ${clocks.join(' · ')}. H.15 dates use the Treasury session clock for age.</p>`:''}
+        ${clocks.length?`<p>Daily inputs · ${clocks.join(' · ')}. H.15 uses the previous session at each
+          scheduled 16:15 New York release on federal business days. H.15 age uses the latest Treasury close.</p>`:''}
         <h4>Contributions to squared distance</h4>
         <p>Each block has equal weight (${(100/names.length).toFixed(1)}%). Shares show how much of each gap it explains.</p>
         ${matches}<h4>Omit one block</h4>
@@ -497,19 +499,23 @@
       const ref=p.lines[0], input=symbol.startsWith('input-');
       const field={'input-DXY':'DXY','input-Oil':'WTI','input-2s10s':'US2Y10Y'}[symbol];
       const h15=['input-TIPS','input-CP'].includes(symbol);
+      const blocks=v==='macro' && pages.find(q=>q.state_blocks)?.state_blocks;
       // Older editions lack the input clock. The matching book is usable only
       // when its final observation falls in the same month by the state date.
       const last=field && assets.get(field)?.last;
-      const observed=ref.observation || (last && last<=ref.end && last.slice(0,7)===ref.end.slice(0,7) ? last : null);
+      const observed=ref.observation || (input && blocks?.as_of===ref.end && blocks.observed[symbol.slice(6)]) ||
+        (!blocks && last && last<=ref.end && last.slice(0,7)===ref.end.slice(0,7) ? last : null);
       const ageKey=field || (h15?'US10Y':symbol);
       const close=input?observed:ref.end;
       const age=!isFixed && close && assets.has(ageKey)?ageTag(ageKey,close):'';
       const clock=field||h15 ? (observed?` · ${field||'H.15'} through ${e(day(observed))}`:' · daily input date unavailable') : '';
       const older=v==='macro' && !input && ref.end.slice(0,7)<p.subtitle.slice(0,7);
+      // Earlier editions embedded an unqualified, static age in the subtitle.
+      const subtitle=v==='macro'?p.subtitle.replace(/(State stale by \d+ days?)\./,'$1 at build.'):p.subtitle;
       $('.ag-local').innerHTML=html+`<select aria-label="${label}" data-input="${key}">${sel}</select>
         <div class="ag-ref">${isFixed?'Fixed comparison':input?'State':'Reference'} · ${e(day(ref.end))}${clock} ${age}</div>
-        <p>${e(p.subtitle)}${older?' The reference ends a month before the state. Historical lines end their lead-in in the matched month.':''}${h15 && observed?' Lag uses the US Treasury close. H.15 publication can follow it.':''}</p>`;
-      if (v==='macro') $('.ag-local').insertAdjacentHTML('beforeend',stateBlocks(pages.find(q=>q.state_blocks)?.state_blocks,p));
+        <p>${e(subtitle)}${older?' The reference ends a month before the state. Historical lines end their lead-in in the matched month.':''}${h15 && observed?' Lag uses the US Treasury close. H.15 publication can follow it.':''}</p>`;
+      if (v==='macro') $('.ag-local').insertAdjacentHTML('beforeend',stateBlocks(blocks,p));
       updateAges();
       return p;
     }
