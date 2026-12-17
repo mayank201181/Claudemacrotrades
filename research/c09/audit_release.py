@@ -1108,6 +1108,44 @@ def assigned_releases():
     print("Release evidence covers every required input to 486 US onsets and 20 readings at the cut.")
 
 
+def fed_replay():
+    statements = keyed("fed_statements", "published")
+    assert len(statements) == 93 and list(statements) == sorted(statements)
+    assert Counter(r["direction"] for r in statements.values()) == {"1": 53, "-1": 40}
+    assert next(iter(statements)) == "1994-02-04" and max(statements) == "2026-12-09"
+    entries = [r for r in rows("odds_episodes") if r["sample"] == "discovery"]
+    timing = Counter()
+    for stamp, r in statements.items():
+        gap = (date.fromisoformat(r["effective"])-date.fromisoformat(stamp)).days
+        assert gap in (0, 1)
+        timing["next"] += gap
+        for k in ("statement", "board_table"):
+            assert r[k].startswith("https://www.federalreserve.gov/")
+        for k in ("statement_sha256", "board_sha256"):
+            assert re.fullmatch("[0-9a-f]{64}", r[k])
+        assert stamp.replace("-", "") in r["statement"]
+        assert r["phase"] == ("hiking" if r["direction"] == "1" else "cutting")
+        times = [r[k] for k in ("explicit_time_et", "feds_table_et", "jk_et") if r[k]]
+        assert times and all(re.fullmatch(r"\d\d:\d\d", t) for t in times)
+        timing["differences"] += len(set(times)) > 1
+        timing["overlap"] += len(times) > 1
+        uses = [e for e in entries if e["decision"] == stamp]
+        assert int(r["us_onsets"]) == len(uses)
+        if r["month_end"] == "1":
+            assert all(t <= "14:15" for t in times) and len(set(times)) == 1
+            assert all(e["fed"] == r["phase"] for e in uses)
+            timing["coincide"] += 1
+            timing["onsets"] += len(uses)
+            if r["prior_day"] != r["phase"]:
+                timing["changed"] += len(uses)
+        else:
+            assert not uses
+    assert timing == dict(next=33, differences=4, overlap=64, coincide=9, onsets=17, changed=5)
+    assert Counter(r["fed"] for r in entries) == dict(unknown=157, hiking=116, cutting=90, pause=123)
+    assert all(r["fed_phase"] == "hiking" for r in rows("odds_now"))
+    print("All 93 Fed notices have dated times, including nine month-ends with 17 onsets.")
+
+
 def archive(full):
     check = read("archive_audit")
     blocks = check["bootstrap_replay"]
@@ -1183,6 +1221,7 @@ def main():
     ism_replay()
     ip_replay()
     assigned_releases()
+    fed_replay()
     archive(args.full)
     strict_count()
     score_range()

@@ -338,3 +338,18 @@ python research/c09/ism_timing.py --historical "$HISTORICAL" --check
 ```sh
 python research/c09/ip_vintages.py --check
 ```
+
+### When the US policy state changed
+
+**All nine month-end rate changes were announced by 14:15 New York time.** The 17 onsets on those days include five where the change moved the Fed from pause to hiking or cutting. Two were on 30 June 1999 and three on 31 July 2019. The other month-end change of phase, 30 June 2004, had no mapped onset. Published policy at the decision close and the previous day's matching phase have different roles.
+
+* The [93 dated statements](fed_statements.csv) cover the first public move on 4 February 1994 through 9 December 2026. Every notice date agrees with C08. The [historical](https://www.federalreserve.gov/monetarypolicy/openmarket_archive.htm) and [recent](https://www.federalreserve.gov/monetarypolicy/openmarket.htm) Board tables give the same direction and implementation date in every case. Implementation was the same day for 60 and the next day for 33. The 16 December 2008 statement established a range. Its sign comes from the Board table. The earlier 208 retrospective estimates supply no US policy phase.
+* Thirty-three notices give a time. For additional timing evidence, [Table A1 in Gürkaynak, Sack and Swanson](https://www.federalreserve.gov/pubs/feds/2004/200466/200466pap.pdf) covers 33 decisions and the [Jarociński and Karadi release calendar](https://github.com/marekjarocinski/jkshocks_update_fed/tree/f788aef7d573f87f28b70ffc3763e73c4886a53f) covers 91. The latter supplies the date and time of rate decisions alone. It excludes a separate correction to the 3 May 2005 statement. The public academic calendar is the permitted mirror for the authors' underlying timestamp sources. [Both hashes](fed_inputs.csv) identify the versions.
+* Of 64 notices with two time sources, four differ by one or two minutes. These are 3 January, 18 April and 11 December 2001 and 6 November 2002. None was a monthly decision close. The 17:00 notice on 15 March 2020 was on a Sunday. The latest move in the sample was announced on 9 December 2026 at 14:00, before implementation the following day.
+* The [calendar replay](fed_timing.py) takes the last announced direction, switching to pause at the six-calendar-month anniversary unless a new decision intervenes. It matches all 3,882 monthly indicators across the two discovery starts. Of 486 mapped US onsets, 116 are hiking, 90 cutting and 123 paused. The other 157 predate observable Fed policy under this definition.
+
+For a fresh audit use the C08 ledger under `$C09_WORK/research/c08`. In `$FED`, put each notice under its ISO publication date plus `.html`, the two Board tables in `older.html` and `board.html`, and the two time sources under the names in `fed_inputs.csv`. The statement links use the final HTTPS destinations. Board pages include dynamic navigation, so raw-page hash changes require checking the body. The calculation uses `pdftotext -layout` for the paper.
+
+```sh
+python research/c09/fed_timing.py --work "$C09_WORK" --source "$FED" --check
+```
