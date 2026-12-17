@@ -76,7 +76,8 @@
     else q.set('target',s.target);
     if (s.legs.some(l=>l.duration!=null)) q.set('dur',s.legs.map(l=>l.duration??'').join(','));
     q.set('win',s.win); q.set('method',s.method); q.set('fwd',s.fwd);
-    if (s.method==='comove') q.set('penalty',s.penalty);
+    // Compare uses this weight even when a different method is selected.
+    if (s.method==='comove' || s.penalty!==0.5) q.set('penalty',s.penalty);
     if (s.full) q.set('full','1');
     q.set('plot',s.book?'portfolio':s.legs[s.active].symbol);
     if (s.rescale) q.set('scale','rescaled');

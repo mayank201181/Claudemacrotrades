@@ -423,6 +423,10 @@ async function multiCharts() {
     await find('penalty').selectOption('1');
     await ready();
     assert.match(p.url(),/penalty=1/);
+    await cmd('method','vol'); await ready();
+    assert.match(p.url(),/penalty=1/);
+    await cmd('method','comove'); await ready();
+    assert.equal(await find('penalty').inputValue(),'1');
     await find('penalty').selectOption('0.5');
     await ready();
     await cmd('win',250); await ready();
