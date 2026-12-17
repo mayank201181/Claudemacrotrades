@@ -38,12 +38,52 @@
     return null;
   }
 
+  const valid = d => typeof d === 'string' && /^\d{4}-\d\d-\d\d$/.test(d) &&
+    Number.isFinite(Date.parse(d)) && new Date(d).toISOString().slice(0,10) === d;
+  const amount = x => (typeof x === 'number' || (typeof x === 'string' && x.trim() !== '')) && num(x) != null;
+  function tradeTime(value) {
+    if (!value || valid(value)) return null; // Do not infer an hour for a date-only record.
+    const m = String(value).match(/^(\d{4}-\d\d-\d\d)\s+([01]?\d|2[0-3]):([0-5]\d)\s*SGT\b/);
+    return m && valid(m[1]) ? Date.parse(m[1]) + ((+m[2]-8)*60 + +m[3])*60000 : NaN;
+  }
+
+  // Check the same writer evidence on both sides of the year. Older records
+  // may omit the audit tags. A contradiction must still withhold the total.
+  function verified(t, m, end, fill, now) {
+    const capture = Date.parse(end) + 86400000;
+    if (!validFreeze(m,end) || !valid(m.d) || !amount(m.r) || now < capture ||
+        ((m.basis || 'mark' in m || 'at' in m) && !amount(m.mark))) return false;
+    if ('at' in m) {
+      const at = Date.parse(m.at);
+      if (!valid(d10(m.at)) || !/T(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(Z|[+-]\d\d:\d\d)$/.test(m.at) ||
+          !(at >= capture && at < capture + 10*86400000 && at <= now)) return false;
+    }
+    // Every eligible session falls in late December, when NY 17:00 is 22:00 UTC.
+    const cut = Date.parse(m.d + 'T22:00:00Z');
+    if (t.tclass === 'convexity') return (!m.basis || m.basis === 'model value at the 22:00 UTC close')
+      && m.d === end && (fill == null || fill < cut);
+    const entry = m.basis === 'filled after the last close of the year: entry';
+    if (m.basis && !entry && m.basis !== 'daily close') return false;
+    if (t.direction != null && (!amount(t.direction) || Math.abs(+t.direction) !== 1)) return false;
+    const fx = /=X$/i.test(t.proxy) || /\bFX\b/i.test(t.asset_class);
+    const late = fx && fill != null ? fill >= cut : m.d < annualDay(t.filled);
+    if (entry || late) {
+      if ((fx && fill != null && !late) || m.d > d10(t.filled) || (!entry && m.basis)) return false;
+      return +m.r === 0 && (m.mark == null || t.entry == null || (amount(t.entry) && +m.mark === +t.entry));
+    }
+    if (t.entry == null || t.direction == null || !amount(m.mark)) return true;
+    if (!amount(t.entry)) return false;
+    // Match marks.ts oneR, including planned risk after a gapped fill.
+    const plan = String(t.meta?.risk ?? '').replace(/[−–]/g,'-').replace(/,/g,'').match(/[+-]?(?:\d+(?:\.\d*)?|\.\d+)/);
+    const risk = plan && +plan[0] > 0 ? +plan[0] : amount(t.stop) ? Math.abs(t.entry - t.stop) : null;
+    const move = t.direction * (m.mark - t.entry);
+    if (risk == null) return +m.r === 0 || move * m.r > 0;
+    return risk > 0 && Number.isFinite(risk) && Math.round(10000 * (move / risk)) / 10000 === +m.r;
+  }
+
   // Same card on each side, before and after rebasing. Re-read both valuations
   // independently so the residual can expose drift, including rounding.
   function reconcile(pairs, observe, day, start, prevEnd) {
-    const valid = d => typeof d === 'string' && /^\d{4}-\d\d-\d\d$/.test(d) &&
-      Number.isFinite(Date.parse(d)) && new Date(d).toISOString().slice(0,10) === d;
-    const amount = x => (typeof x === 'number' || (typeof x === 'string' && x.trim() !== '')) && num(x) != null;
     const bucket = () => ({dates:[], r:0});
     const sleeves = new Map(), keys = new Map();
     const id = t => JSON.stringify([t.model,t.pid]);
@@ -52,17 +92,25 @@
     for (const [raw, t] of cards) {
       const before = observe(raw), after = observe(t), name = after.sleeve;
       if (!sleeves.has(name)) sleeves.set(name, {name, n:0, paired:0, missing:0, stale:0, unpriced:0,
-        inception:0, opening:0, realised:bucket(), marked:bucket(), freezes:bucket(), books:bucket()});
+        inception:0, opening:0, realised:bucket(), marked:bucket(), freezes:bucket(), books:bucket(), closingBooks:bucket()});
       const s = sleeves.get(name);
       s.n++;
       if (!t.pid || keys.get(id(t)) > 1) { s.duplicate = true; continue; }
       const c = t.carry, fd = annualDay(t.filled);
+      const fill = tradeTime(t.filled), now = before.now ?? Date.now();
+      const exit = isFinal(t) ? tradeTime(t.closed || t.last_seen) : null;
+      // The hourly bar is stamped at its start. A fill inside the bar counts.
+      const ordered = (fill == null || fill <= now) && (exit == null || (exit <= now && (fill == null || fill <= exit)))
+        && (before.bar == null || fill == null || before.bar + 3600000 > fill);
       const freeze = c?.src === 'year-end mark';
+      const duplicate = d => raw.marks?.filter(m => d10(m?.d) === d).length > 1;
+      if (raw.duplicateBookClose || (!freeze && c?.d && duplicate(c.d)) ||
+          (t.status === 'open' && before.bar == null && duplicate(before.d))) { s.duplicate = true; continue; }
       const opening = !c || c.missing ? null : freeze ? raw.meta?.['ye'+prevEnd.slice(0,4)]
         : raw.marks?.findLast(m => d10(m?.d) === c.d && usable(m,prevEnd));
-      // A fill after the final session may carry the writer's zero-at-entry basis.
       const basis = c ? valid(fd) && fd <= prevEnd && !c.missing && valid(c.d) && c.d <= prevEnd &&
-        (c.d >= fd || (freeze && c.r === 0)) && amount(opening?.r) && Number(opening.r) === c.r
+        amount(opening?.r) && Number(opening.r) === c.r &&
+        (freeze ? verified(raw,opening,prevEnd,fill,now) : c.d >= fd)
         : valid(fd) && fd >= start;
       if (!basis) s.missing++;
       else if (c) {
@@ -72,13 +120,19 @@
       }
       const older = t.asofOpen && valid(after.d) && after.d < day;
       const end = raw.meta?.['ye'+day.slice(0,4)];
-      const yearClose = day.endsWith('-12-31') && validFreeze(end,day) && d10(end.d) === after.d;
+      const closing = t.asofOpen && day.endsWith('-12-31');
+      const yearClose = closing && validFreeze(end,day);
+      if (closing && !yearClose && Number.isFinite(before.r) && valid(before.d)) {
+        s.closingBooks.dates.push(before.d);
+        s.closingBooks.r += before.r;
+      }
       const stale = before.stale || after.stale || (older && !yearClose &&
         (t.tclass !== 'macro' || Date.parse(day)-Date.parse(after.d) > 7*86400000));
       if (stale) s.stale++;
-      const priced = Number.isFinite(before.r) && Number.isFinite(after.r) &&
+      const priced = ordered && Number.isFinite(before.r) && Number.isFinite(after.r) &&
         valid(after.d) && after.d === before.d && after.d >= start && after.d <= day &&
-        (!fd || (valid(fd) && fd <= after.d)) && before.sleeve === name;
+        (yearClose ? end.d === before.d && +end.r === before.r && verified(raw,end,day,fill,now)
+          : valid(fd) && fd <= after.d) && before.sleeve === name;
       if (!priced) s.unpriced++;
       if (!basis || stale || !priced) continue;
       s.paired++;
@@ -95,7 +149,7 @@
       // ytdView rounds each carried result to 4 decimals. Never explain away a larger error.
       const broken = !!s.broken || !Number.isFinite(delta) ||
         Math.abs(delta) > (s.freezes.dates.length+s.books.dates.length)*.00005 + 1e-9;
-      const complete = !s.duplicate && s.n === s.paired && !broken && !s.books.dates.length;
+      const complete = !s.duplicate && s.n === s.paired && !broken && !s.books.dates.length && !s.closingBooks.dates.length;
       return {...s, prevEnd, broken, residual:s.paired && Number.isFinite(delta) ? delta : null, total:complete ? total : null};
     });
   }

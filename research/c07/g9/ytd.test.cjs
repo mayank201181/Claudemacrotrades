@@ -11,11 +11,11 @@ const base = (pid,kind='tactical') => ({pid,tclass:kind,status:'open',model:'fix
   opened:d(-4),filled:d(-3),live:{as_of:now,r:1.25},meta:{['ye'+year]:{d:d(0),r:0.25,mark:1}}});
 const close = (pid,kind='tactical') => ({...base(pid,kind),status:'closed',closed:d(2),result_r:-.25});
 const source = name => fs.readFileSync('site/'+name,'utf8');
-async function app(t, trades) {
+async function app(t, trades, clock=now) {
   const {window:w} = new JSDOM(source('index.html'), {runScripts:'outside-only',url:'https://example.invalid/'});
   t.after(()=>w.close());
   w.matchMedia=()=>({});
-  w.Date.now=()=>Date.parse(now);
+  w.Date.now=()=>Date.parse(clock);
   w.HTMLCanvasElement.prototype.getContext=()=>({});
   w.DASH_CONFIG={};
   w.supabase={createClient:()=>({auth:{onAuthStateChange(){}},rpc:async()=>({data:{trades}})})};
@@ -100,6 +100,68 @@ test('rejects a nonzero pre-fill freeze, duplicate amounts, stale replay and can
   assert.equal(s.total,null);
 });
 
+test('honours stamped SGT events, the hourly bar start and date-only trades',async t=>{
+  const {view}=await app(t,[]);
+  const at=h=>d(6)+' '+h+' SGT';
+  const ticket={...base('A'),meta:{},filled:at('11:15'),live:{as_of:d(6)+'T03:00:00Z',r:1}};
+  const done={...ticket,status:'closed',closed:at('11:42'),result_r:1};
+  for (const card of [ticket,done,{...done,closed:d(6)},{...ticket,filled:d(6)}])
+    assert.equal(view([card])[0].total,1);
+  for (const card of [{...ticket,filled:at('12:01')},{...done,closed:at('12:01')},
+      {...done,closed:at('11:14')},{...ticket,live:{as_of:d(6)+'T02:15:00Z',r:1}}])
+    assert.equal(view([card])[0].total,null);
+  const replay=await app(t,[],d(0)+'T23:40:00Z');
+  const prior=time=>replay.bookAsOf({trades:[{...close('A'),closed:d(1)+' '+time+' SGT'}]},d(0));
+  assert.equal(replay.view(prior('07:40').trades,d(0))[0].total,-.25);
+  assert.equal(replay.view(prior('07:41').trades,d(0))[0].total,null);
+});
+
+test('provisional closing basis is dated and separate, ambiguous book marks cannot reconcile',async t=>{
+  const card={...base('A'),meta:{},marks:[{d:d(0),r:1}]};
+  const {state,renderTrades,el,view,bookAsOf}=await app(t,[card]);
+  state.asof=d(0);
+  await renderTrades();
+  assert.match(el.textContent,/Withheld[\s\S]*provisional book close/);
+  assert.ok(el.textContent.includes('Book close (ITD) · 1'+d(0)));
+  for (const day of [0,5]) {
+    const dup={...base('X'),marks:[{d:d(day),r:1},{d:d(day),r:2}]};
+    if (!day) {
+      dup.meta={};
+      assert.equal(view([dup])[0].duplicate,true);
+    }
+    const [s]=view(bookAsOf({trades:[dup]},d(day)).trades,d(day));
+    assert.equal(s.duplicate,true);
+    assert.equal(s.total,null);
+  }
+});
+
+test('match the writer on both sides of a late FX session, signed planned risk and zero-at-entry',async t=>{
+  const {dueDate}=require('../../../supabase/functions/_shared/mark_session.ts');
+  const {sessionClose,oneR}=require('../../../supabase/functions/_shared/marks.ts');
+  const {yearEndLinear,yeCaptureFrom}=require('../../../supabase/functions/_shared/yearend.ts');
+  const {view,bookAsOf}=await app(t,[]);
+  const proxy='IDR=X', end=d(0), capture=yeCaptureFrom(end);
+  const sd=dueDate([proxy],capture), ce=sessionClose(sd,'America/New_York',proxy);
+  assert.ok(sd<end);
+  const totals=card=>[view(bookAsOf({trades:[card]},end).trades,end)[0].total,view([card])[0].total];
+  for (const dir of [1,-1]) for (const minutes of [-60,-1,0,1]) {
+    const fillTs=ce+minutes*60000, entry=10, stop=entry-dir, risk='.75';
+    const filled=new Date(fillTs+8*3600000).toISOString().slice(0,16).replace('T',' ')+' SGT';
+    const freeze=yearEndLinear([{sd,ce,c:11}],{dir,entry,oneR:oneR(entry,stop,risk),fillTs},end,sd);
+    const raw={...base('A'),proxy,entry,stop,direction:dir,filled};
+    const card=patch=>({...raw,meta:{risk,['ye'+year]:{...freeze,at:new Date(capture).toISOString(),...patch}}});
+    assert.deepEqual(totals(card()),[freeze.r,Math.round(1e4*(1.25-freeze.r))/1e4]);
+    for (const bad of [{r:freeze.r ? -freeze.r : 1},{mark:null},{at:d(7)+'T00:00:00Z'},
+        {basis:'model value at the 22:00 UTC close'}, {basis:minutes<0 ? 'filled after the last close of the year: entry' : 'daily close'}])
+      assert.deepEqual(totals(card(bad)),[null,null]);
+    if (minutes<0) {
+      assert.deepEqual(totals({...card(),direction:-dir}),[null,null]);
+      assert.deepEqual(totals(card({r:dir})),[null,null]);
+      assert.deepEqual(totals({...card(),tclass:'convexity'}),[null,null]);
+    }
+  }
+});
+
 test('real CMT year boundary, one-bp normalization, long and short writer/reader',
   {skip:!process.env.C07_TREASURY_DIR},async t=>{
   const {year,closes}=require('./treasury.cjs');
@@ -112,7 +174,7 @@ test('real CMT year boundary, one-bp normalization, long and short writer/reader
     const [entryDay,entry]=series[at-20], [prev,freeze]=series[at-1], [end,exit]=series[at+10];
     for (const dir of [1,-1]) {
       const base=yearEndLinear(series.map(([sd,c])=>({sd,c})),{dir,entry,oneR:1,fillTs:null},prev,prev);
-      const input={pid:'fixture',filled:entryDay,closed:end,status:'closed',result_r:dir*(exit-entry),
+      const input={pid:'fixture',filled:entryDay,closed:end,entry,direction:dir,stop:entry-dir,status:'closed',result_r:dir*(exit-entry),
         meta:{['ye'+(year-1)]:base}};
       const [s]=view([input],end);
       assert.equal(s.opening,dir*(freeze-entry));
