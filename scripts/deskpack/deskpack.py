@@ -261,6 +261,9 @@ def attention_section(now):
             return heading + f" · STALE (>{ATTENTION_MAX_AGE_H}h, this morning's edition missing), rows withheld"
         if match[3]:
             heading += " · omitted " + match[3]
+        # Owner 17 Dec 2026: the full list lives in the dashboard's Attention tab. Use it for commentary and trade
+        # ideas; do not reprint it in the digest.
+        heading += " · INPUT ONLY: use for commentary and ideas, do not reprint the list (Attention tab has it)"
         for i, row in enumerate(rows, 1):
             item = re.fullmatch(r"(\d+)\. (\d{4}-\d\d-\d\d) \S.*", row)
             if (not item or item[1] != str(i) or not row.isprintable()
