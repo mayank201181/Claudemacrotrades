@@ -32,7 +32,7 @@ test('signed covariance gap uses reference exposures, yield sign and edited dura
 test('singular or incomplete samples withhold the new estimates without removing the paths',()=>{
   for(const change of [r=>r.lines[0].correlations=[1,0,0], r=>r.lines[1].correlations=[0,1,0],
     r=>r.lines[1].riskDates.shift(),r=>r.lines[1].riskDates[4]=r.lines[1].riskDates[3],
-    r=>r.lines[1].riskDates[60]+=day,r=>delete r.lines[1].correlations]) {
+    r=>r.lines[1].riskDates[60]+=day,r=>r.lines[1].dates[0]-=day,r=>delete r.lines[1].correlations]) {
     const r=fixture();change(r);
     const b=calculate(r,legs,{mode:'custom'});
     assert.equal(b.comparisons[0],null);

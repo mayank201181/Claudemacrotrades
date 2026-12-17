@@ -79,6 +79,10 @@ def test_fixed_pool_missing_blocks_future_data_and_incomplete_overlay(design,ran
     bad["matches"][0]["parts"][0] += 1
     with pytest.raises(ValueError,match="Block contribution"):
         publish.check_blocks(bad)
+    bad = deepcopy(z)
+    bad["omissions"][0]["pool_shift"]["after"] = z["pool"]+1
+    with pytest.raises(ValueError,match="Pool rank shift"):
+        publish.check_blocks(bad)
 
 
 def test_zero_gap_ties_keep_the_earliest_month():

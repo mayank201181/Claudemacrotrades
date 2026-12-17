@@ -58,8 +58,9 @@
   // if a particular set of portfolio weights would conceal a singularity.
   function covariance(line, legs, width) {
     const t = line.riskDates;
-    if (t?.length!==61 || t[60]!==line.dates[width] ||
+    if (t?.length!==61 ||
         !t.every((d,i)=>Number.isSafeInteger(d) && d%86400000===0 &&
+          (i+width<60 || d===line.dates[i+width-60]) &&
           (!i || (d>t[i-1] && d-t[i-1]<=14*86400000)))) return null;
     let pairs;
     try { pairs = correlations(line, legs); }

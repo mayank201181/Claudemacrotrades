@@ -172,19 +172,32 @@ def check_book(item, book):
 
 def check_blocks(z):
     n = len(z["fields"])
-    require(n >= 3 and len(z["omissions"]) == n and z["pool"] >= 60, "Block coverage")
+    fields = [f for block in z["fields"] for f in block]
+    require(n >= 3 and all(z["fields"]) and len(z["omissions"]) == n and z["pool"] >= 60 and
+            len(fields) == len(set(fields)) and set(fields).isdisjoint(z["excluded"]), "Block coverage")
     anchor = pd.Period(z["anchor"], freq="M")
-    require(pd.Period(z["as_of"],freq="M") == anchor and
+    require(pd.Period(date.fromisoformat(z["as_of"]),freq="M") == anchor and
             pd.Period(z["last"],freq="M") < anchor-19 and
-            all(d is None or (d[:7] == z["anchor"] and d <= z["as_of"])
+            all(d is None or (d[:7] == z["anchor"] and date.fromisoformat(d).isoformat() <= z["as_of"])
                 for d in z["observed"].values()), "Block dates")
     months = [r["month"] for r in z["matches"]]
+    ranks = {r["month"]:r["rank"] for r in z["matches"]}
     for r in z["matches"]:
         require(len(r["parts"]) == n and min(r["parts"]) >= 0 and 1 <= r["rank"] <= z["pool"] and
                 math.isclose(sum(r["parts"]),r["distance2"],rel_tol=1e-10), "Block contribution")
     for omit in z["omissions"]:
         selected = omit["months"]
         require(omit["retained"] == len(set(selected).intersection(months)), "Block retention")
+        move = omit["pool_shift"]
+        require(move["month"] in ranks and move["before"] == ranks[move["month"]] and
+                1 <= move["after"] <= z["pool"], "Pool rank shift")
+        move = omit["list_shift"]
+        shared = [m for m in months if m in selected]
+        if shared:
+            m = max(shared,key=lambda t: abs(months.index(t)-selected.index(t)))
+            require(move == dict(month=m,before=months.index(m)+1,after=selected.index(m)+1), "List rank shift")
+        else:
+            require(move is None, "Spurious rank shift")
         for dates in (months,selected):
             ordered = sorted(pd.Period(m,freq="M").ordinal for m in dates)
             require(1 <= len(dates) <= 5 and min(dates)>=z["first"] and max(dates)<=z["last"] and
@@ -271,6 +284,10 @@ def verify(folder, previous=None):
         require(len(pages) == section["pages"] > 0, "Missing chart pages")
         for page in pages:
             check_page(page)
+            if "state_blocks" in page:
+                z = page["state_blocks"]
+                require(kind == "macro" and z["anchor"] == page["subtitle"][:7] and
+                        date.fromisoformat(z["as_of"]) <= stamp.date(), "Mismatched block anchor")
             require(page["id"] not in page_ids, "Repeated chart ID")
             page_ids[page["id"]] = len(page["lines"])-1
     report = idx["summary"]

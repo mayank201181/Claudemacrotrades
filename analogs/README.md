@@ -28,6 +28,14 @@ Choose **Multi**, then a preset or two or three different daily markets. Tap a t
 
 **Copy view** creates a signed-in link to the same settings on the latest edition. The URL fragment includes the selected legs, directions, sizing and edited durations. Anyone holding the link can read those inputs. No access key is copied. The app stores no weights in local storage and sends no weights to the data branch. It also accepts a simple query such as `?view=analogs&legs=SPX:L,US10Y:L,DXY:L&w=eqvol`. Use the generated fragment form for custom sizing so the weights stay out of HTTP requests.
 
+## Reading repeated dates, volatility and block effects
+
+- **G3-08 · Asset, Basket and Multi.** Open the date count above the chart. In Multi, first choose **Compare dates across searches** to run the other searches locally. Each date counts once across the available methods and lookbacks at the selected horizon and completeness setting. A turn equal to a fixed lookback is one search. A star marks shared close-to-close returns on the original calendar. Two continuations that meet only at a close share no return. The summary counts distinct overlapping date pairs and also gives the adjacent count. Each rank links to its own original path. Credit uses date-only additions to future weekly books, since the displayed SPX date can be earlier.
+- **G3-09 · Multi → Portfolio → Ex-ante volatility.** Hold signed notionals and edited durations fixed. Compare annualised volatility from the 60 common returns ending at the match, the same sample with leg volatilities reset to the reference, and the reference sample itself. With signed reference leg risks `u`, each pair contributes `2 uᵢ uⱼ (ρᵢⱼ,match − ρᵢⱼ,ref) / (σrescaled + σref)` percentage points to the rescaled gap. The largest absolute term can exceed the net gap. Incomplete, singular or zero-risk comparisons are withheld. Changing the plotted path scale leaves these three readings unchanged.
+- **G3-10 · Macro → What drove the match.** A block contributes its mean squared field gap divided by the block count. Removing one block keeps the eligible months, transforms, chronological tie break and 12-month spacing fixed. The panel shows the largest move in pool rank among original matches and the largest selected-list move among retained dates. The selected chart and missing-overlay flags remain tied to the original ranking. The currently available releases include revisions and use the stated publication lags.
+
+The weekly index adds `analog_context` for a single dated line in the desk pack and bundle. It compares Basket +60 appearances and overlaps, plus the range of retained Broad dates across omissions when available. Portfolio inputs and results stay in the browser.
+
 ## Daily comparison rules
 
 Each candidate ends at an observed close in any calendar month. Gaps over 14 days break the tape. A price path is the signed change from its match close divided by the absolute match quote, in percent. Yields and curve moves are differences in bp. Divide each path by its own trailing 60-change sample standard deviation at the match. These are daily volatility units, with no horizon adjustment on the plotted line.
@@ -65,6 +73,19 @@ node tests/analogs_render.cjs
 ```
 
 The worker test compares every eligible distance, rank, date and path to Python on generated histories with different calendars. The absolute tolerance is 1e−9 for floating-point summation order. The portfolio tests include hand-calculated examples. The render test uses a real browser worker and mocked access checks at 320, 390 and 1,280 px. Set `PYTHON` or `CHROMIUM` to select another interpreter or installed browser.
+
+The C07 fixtures use the same dependencies plus jsdom from `tests/`. The optional public replay below reads the 15 Dec 2026 edition. Keep its files and source cache outside the checkout.
+
+```sh
+python -m pytest -q --import-mode=importlib research/c07/g3 scripts/bundle/test_analogs.py
+node --test research/c07/g3/*.test.cjs
+work=$(mktemp -d)
+git archive 4866f55022cd7a2a725ebf8080a0cc8ec16080cc | tar -x -C "$work" --one-top-level=edition
+python -m research.c07.g3.spot --edition "$work/edition" --macro-cache "$work/src" --refresh --preview "$work/check"
+node research/c07/g3/phone.cjs "$work/check" "$work/screens"
+```
+
+Fetch `analogs-data` first if the edition commit is missing locally. Omit `--refresh` to use a captured macro cache. Omit all options after `--edition` and its directory for the offline Basket and Multi checks alone. The macro replay checks published dates and displayed distances, then independently recomputes contributions and omissions. For this older edition the H.15 dates are inferred only when a single observation matches each published monthly change. October US IP comes from the dated public Countries seed. The sources can revise again, and complete vintages are unavailable. The phone check uses a local derived copy with the replayed macro panels and updated hashes.
 
 For a local public capture, keep the private cache and the new output in separate paths outside the checkout.
 

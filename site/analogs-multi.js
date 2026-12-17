@@ -250,7 +250,10 @@
     function pairs(result,lines) {
       const legs=s.legs;
       const header=legs.map((l,i)=>legs.slice(i+1).map(b=>pairCell(l,b)).join('')).join('');
-      const values=result.lines.map(l=>math.correlations(l,legs));
+      const values=result.lines.map(l=>{
+        try { return math.correlations(l,legs); }
+        catch { return Array(legs.length*(legs.length-1)/2).fill(null); }
+      });
       const rows=values.map((row,i)=>`<tr class="${i?'':'ag-current'}">${dateCell(lines[i],i)}${
         row.map((v,j)=>`<td class="${v*values[0][j]<0?'ag-flip':''}">${signed(v,'',2)}</td>`).join('')}</tr>`);
       return table('60-session correlations',header,rows,
@@ -284,7 +287,7 @@
         const title = `<b class="ag-line${i+1}">${e(day(lines[i+1].end))}</b>`;
         if (!v) return `<div>${title} · withheld, incomplete, singular or zero risk</div>`;
         const {i:a,j:b,pp} = v.largest;
-        const pair = pp===0 ? 'No covariance change' :
+        const pair = pp===0 ? 'No pair contribution' :
           `${e(s.legs[a].symbol)} × ${e(s.legs[b].symbol)} ${signed(pp,' pp',3)}`;
         return `<div>${title} · gap ${signed(v.rescaled-v.reference,' pp',3)}
           <div class="ag-risk-levels">${[v.historical,v.rescaled,v.reference].map((x,j)=>
