@@ -66,14 +66,17 @@ def wsj_diary():
 
 
 def live_breadth():
-    try:
-        r = requests.get(LIVE_BREADTH, headers=UA, timeout=30)
-        if r.status_code == 200 and r.text.strip():
-            b = pd.read_csv(io.StringIO(r.text), parse_dates=['date']).set_index('date')
-            return b
-    except Exception:
-        pass
-    return pd.DataFrame(columns=['adv', 'dec', 'upv', 'dnv', 'unchv'], index=pd.DatetimeIndex([], name='date'), dtype=float)
+    """Breadth collected by earlier runs. Only a 404 (data branch not created yet) starts an empty history; any other
+    failure raises, so a transient read error can never publish a truncated file over the stored one (Codex P1)."""
+    empty = pd.DataFrame(columns=['adv', 'dec', 'upv', 'dnv', 'unchv'], index=pd.DatetimeIndex([], name='date'), dtype=float)
+    r = requests.get(LIVE_BREADTH, headers=UA, timeout=30)
+    if r.status_code == 404:
+        return empty
+    r.raise_for_status()
+    b = pd.read_csv(io.StringIO(r.text), parse_dates=['date']).set_index('date')
+    if not {'adv', 'dec', 'upv', 'dnv'} <= set(b.columns):
+        raise ValueError('breadth_live.csv has unexpected columns')
+    return b
 
 
 def tbill():
