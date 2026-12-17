@@ -25,10 +25,16 @@ function post_(url, body) {
 const INLINE = ' | inline copy';
 function bodyOf_(m) {
   const body = m.getBody();
-  if (body.replace(/<[^>]*>/g, '').length > 2000) return { html: body, fromAttachment: false };
-  const att = m.getAttachments().filter(function (a) {
+  const atts = m.getAttachments().filter(function (a) {
     return /html/i.test(a.getContentType()) || /\.html?$/i.test(a.getName());
-  })[0];
+  });
+  // R97 (17 Dec 2026): an oversize Takeaways keeps only theme titles + leans in the body and attaches the complete
+  // edition as macro_takeaways_<book>_<date>_full.html. Ingest that file so the Themes page keeps the detail.
+  // fromAttachment stays false: the body is already readable, so no inline copy is mailed.
+  const full = atts.filter(function (a) { return /_full\.html?$/i.test(a.getName()); })[0];
+  if (full) return { html: full.getDataAsString('UTF-8'), fromAttachment: false };
+  if (body.replace(/<[^>]*>/g, '').length > 2000) return { html: body, fromAttachment: false };
+  const att = atts[0];
   return att ? { html: att.getDataAsString('UTF-8'), fromAttachment: true } : { html: body, fromAttachment: false };
 }
 
