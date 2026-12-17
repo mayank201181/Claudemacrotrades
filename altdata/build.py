@@ -98,6 +98,9 @@ def one(spec, today, inputs=None, now=None):
         res = core.daily(s, **spec.get("params", {}))
     elif k == "weekly":
         res = core.weekly(s, **spec.get("params", {}))
+        # Keep the legacy chart. Row order cannot establish a release vintage.
+        if s.index.has_duplicates or s.attrs.get("duplicate"):
+            res["ambiguous_weeks"] = True
         if spec["id"] == "claims" and res["latest"]["avg4"] is not None:
             s4 = s.sort_index().rolling(4).mean().dropna()
             s4 = s4[[all(d - dt.timedelta(weeks=k) in s.index for k in (1, 2, 3)) for d in s4.index]]
@@ -219,7 +222,8 @@ def build(today=None, previous=None):
     versions = releases.update((previous or {}).get("releases", {}), samples, seen)
     doc["comparisons"] = dict(version=1, checked_at=seen.isoformat(), route=route, releases=versions)
     doc["comparison_sha256"] = edition.checksum(doc["comparisons"])
-    lines = [f"ALT DATA {now:%Y-%m-%dT%H:%MZ} (built {today.isoformat()} SGT) | one line per series: id | name | as of | "
+    lines = [f"ALT DATA {now:%Y-%m-%dT%H:%MZ} (built {today.isoformat()} SGT) | checked {seen.isoformat()} | "
+             "one line per series: id | name | as of | "
              "max lag | state at build | comparison read. Descriptive context, no tested edge; recompute STALE from "
              "'as of' + 'max lag' against your own date."]
     al = alerts(panels)

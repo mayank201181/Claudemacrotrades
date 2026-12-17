@@ -24,6 +24,24 @@ def test_monthly_complete_calendar_and_yoy():
         r.monthly(x, "ENPLANED", first+31*D)
 
 
+@pytest.mark.parametrize("key", ["claims", "jet", "gasoline", "dts_withheld"])
+def test_weekly_conflict_never_becomes_a_release(monkeypatch, key):
+    monkeypatch.setattr(r.fred, "fetch", lambda sid: pd.Series(dtype=float))
+    spec = next(s for s in build.SERIES if s["id"] == key)
+    end = NOW.date()-((NOW.weekday()-(5 if key == "claims" else 4)) % 7)*D
+    days = [end-i*7*D for i in reversed(range(120))]
+    def poll(extra):
+        s = pd.Series([100]*119+extra, index=days+[end]*(len(extra)-1))
+        panel = build.one(dict(spec, fetch=lambda: s), NOW.date(), {}, NOW)
+        assert panel["latest"]["date"] == str(end) and panel["state"] == "current"
+        return r.collect({}, [dict(id=key, as_of=str(end), max_lag=spec["max_lag"], **panel)], NOW.date())
+    baseline = r.update({}, poll([100]), NOW)
+    assert baseline["archive"][key]["points"]
+    for order in ([90, 110], [110, 90]):
+        state = r.update(baseline, poll(order), NOW+D)["archive"][key]
+        assert state["unavailable"] and state["points"] == baseline["archive"][key]["points"]
+
+
 def test_as_known_before_target_and_no_history_backfill():
     rng = random.Random(SEED)
     start = NOW.date().replace(year=NOW.year-2, month=1, day=31)

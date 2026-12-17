@@ -63,7 +63,7 @@ def collect(inputs, panels, cutoff):
         k = p["id"]
         if p.get("error") or k not in ("tsa", "indeed_us", "jet", "gasoline", "claims", "dts_withheld"):
             continue
-        if p["as_of"] >= str(cutoff):
+        if p["as_of"] >= str(cutoff) or p.get("ambiguous_weeks"):
             continue
         if k in inputs:
             s = inputs[k]

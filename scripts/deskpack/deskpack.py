@@ -223,20 +223,30 @@ def asia_cash(today, now=None):
             + " · ".join(lines[:4])) if lines else ""
 
 
-def alt_data(today):
+def alt_data(today, cutoff=None):
     """Alt data tab summary (altdata/build.py). Each line carries 'as of' and the series' own 'max lag'; the state is
     recomputed here against today's Singapore date, never taken from the build."""
-    txt = get("alt-data/alt_summary.txt", as_json=False)
+    header, *lines = get("alt-data/alt_summary.txt", as_json=False).splitlines()
+    head = header.split()[2]
+    built = dt.datetime.fromisoformat(head.replace("Z", "+00:00"))
+    # Legacy headers have only a start minute. New editions also date the last capture.
+    checked = dt.datetime.fromisoformat(header.split("| checked ")[1].split()[0]) if "| checked " in header else built
+    if (not built.tzinfo or checked < built or checked.astimezone(dt.timezone(dt.timedelta(hours=8))).date() > today
+            or cutoff and checked > cutoff):
+        return [f"- Alt data unavailable on {today} (capture after cutoff)"], 0, head
     out, n_stale = [], 0
     pat = r"^(\S+) \| (.+?) \| as of (\S+) \| max lag (\d+)d \| (?:current|STALE by \d+ days) \| (.*)$"
     stale_ids = set()
-    for ln in txt.splitlines()[1:]:
+    for ln in lines:
         m = re.match(pat, ln)
         if m:
             age = age_days(m.group(3), today)
             if age is None or age > int(m.group(4)):
                 stale_ids.add(m.group(1))
-    for ln in txt.splitlines()[1:]:
+    for ln in lines:
+        date = re.search(r" \| as of (\S+) \| ", ln)
+        if date and (age_days(date.group(1), today) or 0) < 0:
+            continue
         m = re.match(pat, ln)
         if not m:
             if ln.startswith("! ") and ln[2:].split(" | ")[0] in stale_ids:
@@ -247,8 +257,7 @@ def alt_data(today):
         st = "current" if age is not None and age <= int(m.group(4)) else f"STALE by {age - int(m.group(4)) if age is not None else '?'} days"
         n_stale += st != "current"
         out.append(f"- {m.group(2)}, as of {m.group(3)} ({st}): {m.group(5)}")
-    head = txt.splitlines()[0].split()
-    return out, n_stale, head[2] if len(head) > 2 else "?"
+    return out, n_stale, head
 
 
 def seasonality(today):
@@ -355,7 +364,7 @@ def main(cutoff=None):
         index.append(f"technicals-h4-data/h4_digest.txt: FAILED ({type(e).__name__})")
     alt = None
     try:
-        alt, alt_stale, alt_head = alt_data(today)
+        alt, alt_stale, alt_head = alt_data(today, cutoff)
         index.append(f"alt-data/alt_summary.txt: built {alt_head}, {len(alt)} summary lines, {alt_stale} dated lines past their publication lag")
     except Exception as e:
         index.append(f"alt-data/alt_summary.txt: FAILED ({type(e).__name__})")
