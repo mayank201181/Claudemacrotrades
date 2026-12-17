@@ -8,6 +8,7 @@ after SOURCES (no -data suffix). Never read a cache of raw market series here.
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, date, datetime, timedelta
+from http.client import HTTPException
 import argparse
 import json
 import math
@@ -32,7 +33,8 @@ NAMES = dict(cftc="CFTC", trend="Trend", technicals="Technicals", countries="Cou
 # a curve with its long leg, or two different statistics from one country.
 ALIASES = {
     "ASX200": "AS51", "N225": "NKY", "TAIEX": "TWSE", "IBOV": "BOVESPA",
-    "RTY": "RUT", "JP10Y": "JGB10Y", "EU10Y": "EUR10Y_AAA", "BOND": "UST30Y",
+    "RTY": "RUT", "MEXBOL": "MXX", "DJIA": "DJI", "JP10Y": "JGB10Y", "EU10Y": "EUR10Y_AAA",
+    "BOND": "UST30Y", "UST2 FUT": "UST2Y",
     "UST10 FUT": "UST10Y", "US 2S10S": "US2Y10Y", "US 5S30S": "US5Y30Y",
     "HENRYHUB": "NATGAS", "HEATOIL": "ULSD", "GASOLINE": "RBOB",
     **{f"US{n}Y": f"UST{n}Y" for n in (2, 5, 10, 30)},
@@ -73,7 +75,7 @@ def collect(root=None, feeds=None):
         for attempt in range(2):
             try:
                 return source, read(source, root, feeds)
-            except (OSError, ValueError, RecursionError):
+            except (HTTPException, OSError, ValueError, RecursionError):
                 if root or source in FEEDS or attempt:
                     return source, None
                 time.sleep(1)
@@ -126,7 +128,7 @@ def _row(r, source, day, built, now):
         end = _time(extra["bar_end_utc"]).astimezone(UTC)
         if extra["frame"] != "H4" or end.date() != obs or end > built:
             raise ValueError("Bar not complete")
-        if extra.get("stale_after") and _time(extra["stale_after"]) <= now:
+        if _time(extra["stale_after"]) <= now:
             return None
     elif tab in ("trend", "technicals", "countries", "analogs"):
         if source == "technicals" and extra["frame"] not in ("D", "W"):

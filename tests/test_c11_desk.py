@@ -49,6 +49,7 @@ def test_normalization_aliases_contracts_and_unrelated_proxies():
     for a, b in (("N225", "NKY"), ("TAIEX", "TWSE"), ("HenryHub", "NATGAS"),
                  ("BOND", "US30Y"), ("US 2s10s", "US2Y10Y"), ("ASX200", "AS51"),
                  ("HeatOil", "ULSD"), ("IBOV", "BOVESPA"), ("Gasoline", "RBOB"),
+                 ("UST2 fut", "UST2Y"), ("MEXBOL", "MXX"), ("DJIA", "DJI"),
                  ("US2Y__N225", "NKY__UST2Y")):
         assert desk.canonical(a) == desk.canonical(b)
     distinct = ("XAU", "GOLD", "GLD", "US2Y", "US2Y__NKY", "US2Y10Y", "XX|trade", "XX|cpi")
@@ -171,3 +172,21 @@ def test_bounded_text_and_ranking_on_shuffled_long_inputs(monkeypatch):
         for doc in docs.values():
             rng.shuffle(doc["rows"])
         assert desk.build(docs, NOW) == d
+
+
+def test_partial_http_read_does_not_abort_other_feeds(monkeypatch):
+    from http.client import IncompleteRead
+
+    def fetch(source, root, feeds):
+        if source == "countries":
+            raise IncompleteRead(b"interrupted")
+        if source == "trend":
+            return source_report
+        return None
+
+    source_report = source(row("trend"))
+    monkeypatch.setattr(desk, "read", fetch)
+    monkeypatch.setattr(desk.time, "sleep", lambda seconds: None)
+    collected = desk.collect()
+    assert collected["trend"] == source_report and collected["countries"] is None
+    assert desk.build(collected, NOW)["rows"][0]["tab"] == "trend"
