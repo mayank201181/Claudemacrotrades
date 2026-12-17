@@ -312,7 +312,9 @@
     if (r.decision) {
       const p = r.decision;
       const move = Number.isFinite(p.bp) ? ` · ${p.bp > 0 ? '+' : ''}${p.bp} bp` : '';
-      const clock = p.local ? evidence(p.time_source, `${p.kind} ${p.local} / ${p.sgt} SGT`, esc) : 'time unverified';
+      const clock = p.local ? evidence(p.time_source, `${p.kind} ${p.local} / ${p.sgt} SGT`, esc)
+        : 'Official time unverified' + (p.news_local ? ' · ' +
+          evidence(p.news_link, `news report ${p.news_local} / ${p.news_sgt} SGT`, esc) : '');
       const effect = p.effective ? evidence(p.evidence, 'effective ' + p.effective, esc)
         : p.bp === 0 ? 'held' : 'effective date unverified';
       const release = evidence(p.link, `${p.instrument} · ${p.date} decision ${p.rate}%${move}`, esc);

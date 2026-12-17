@@ -577,6 +577,7 @@ def main():
             extra = decisions.update(snapshot, old, lambda url: request_body(('GET', url, '{}', 'null'), a.capture))
             attempts += extra
             snapshot['requests'] += extra
+            snapshot['fetch_complete_utc'] = utc()
         atomic_write(a.out,snapshot)
         if a.hist_dir: write_history(snapshot,a.hist_dir,a.prev_hist_dir)
         from collections import Counter

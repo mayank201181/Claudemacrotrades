@@ -162,7 +162,7 @@ def test_decision_sgt_rollover_ambiguity_and_unconfirmed_moves(monkeypatch):
 def test_implementation_note_must_confirm_fed_range():
     import decisions as d
     statement = ('February 19, 2025 For release at 2:00 p.m. EST '
-                 'target range for the federal funds rate by 1/4 percentage point to 3-3/4 to 4 percent')
+                 'The Committee decided to lower the target range for the federal funds rate by 1/4 percentage point to 3-3/4 to 4 percent')
     note = ('Effective February 20, 2025, the Federal Open Market Committee directs the Desk to: '
             'conduct operations with a target range of 3-3/4 to 4 percent')
     last = dict(rate=4.125, date='2025-01-15', link='', evidence='', time_source='')
@@ -175,6 +175,19 @@ def test_implementation_note_must_confirm_fed_range():
         verify(note.replace('3-3/4', '3-1/4'))
     with pytest.raises(ValueError, match='date'):
         verify(note.replace('20, 2025', '18, 2025'))
+    last['rate'] = 3.625
+    with pytest.raises(ValueError, match='prior decision'):
+        verify(note)
+
+
+def test_boe_agrees_with_majority_amount_and_not_dissenter():
+    import decisions as d
+    statement = ('The Monetary Policy Committee (MPC) voted by a majority of 8–1 to increase Bank Rate '
+                 'by 0.25 percentage points, to 4%. One member voted to increase Bank Rate by 0.5 percentage points, to 4.25%.')
+    d.verify_move(d.BOE, statement, 4, 3.75)
+    with pytest.raises(ValueError, match='prior decision'):
+        d.verify_move(d.BOE, statement, 4, 3.5)
+    d.verify_move(d.FED, 'The Committee decided to maintain the target range for the federal funds rate at 4 to 4-1/4 percent', 4.125, 4.125)
 
 
 def test_first_observation_survives_revisions_but_never_crosses_an_identity_change(monkeypatch):
@@ -197,6 +210,23 @@ def test_first_observation_survives_revisions_but_never_crosses_an_identity_chan
     v = d['vintage']
     assert (v['prior'], v['revised'], v['first'], d['value']) == (1, 3, 0, 4)
     assert v['prior_seen'] == a['last_success_utc'] and v['first_seen'] == c['last_success_utc']
+    start = '2025-03-18T01:59:59Z'
+    snapshot = dict(series={code:d}, fetch_utc=start, as_of='2025-03-18')
+    def panel(**extra):
+        row = dict(c=key[0], i=key[1], d=d['observation_date'])
+        notices.attach([row], dict(snapshot, **extra))
+        return row.get('vintage')
+    assert panel() is None
+    assert panel(fetch_complete_utc=d['last_success_utc'])['prior'] == 1
+    assert not panel(as_of='2025-03-17',fetch_complete_utc=d['last_success_utc'])
+    for field in ['first_seen', 'prior_seen', 'revised_seen']:
+        wrong = dict(d, vintage=dict(v, **{field:'2025-03-19T01:00:00Z'}))
+        assert not panel(fetch_complete_utc=d['last_success_utc'], series={code:wrong})
+    monkeypatch.setattr(notices, 'published', lambda *_: dict(period='2025-01-31'))
+    row = dict(c=key[0], i=key[1], d=d['observation_date'], scheduled=True)
+    current = dict(c, vintage=dict(c['vintage'],revised=1))
+    notices.attach([row], dict(snapshot, series={code:current}))
+    assert row['notice']['archived'] and row['vintage']['period'] == row['d']
     for changed in (run([('2025-03-31', 7)], '2025-04-05T02:00:00Z', d, unit='% m/m'),
                     run([('2025-04-30', 8)], '2025-05-05T02:00:00Z', d)):
         assert 'prior' not in changed['vintage']
@@ -259,7 +289,8 @@ def test_policy_refresh_waits_for_release_and_keeps_independent_banks(monkeypatc
             return b'', {'http': 503}
         if 'history' in url:
             return b'06 Mar 25 4.25', {'http': 200}
-        return b'Bank Rate increased to 4.25% Published on 06 March 2025', {'http': 200}
+        return (b'Bank Rate increased to 4.25% Published on 06 March 2025 '
+                b'The MPC voted unanimously to increase Bank Rate by 0.25 percentage points, to 4.25%'), {'http': 200}
 
     snap = dict(as_of='2025-03-06', fetch_utc='2025-03-06T11:59:59Z')
     assert d.update(snap, {}, request) == 1 and snap['decisions'] == old

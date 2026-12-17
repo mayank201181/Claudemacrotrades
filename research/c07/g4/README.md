@@ -22,6 +22,9 @@ Keep the entire document outside Git, following the returned offset for long doc
 The supplementary Mexican Senate calendar uses its published HTTP URL and supports the usual hour only.
 `receipts.py --transport` checks direct HTTPS for the current releases without storing bodies.
 For G4-24, `fiscal_prints.py` specifies the two IMF text ranges and requires the exact C06 hashes.
+For `PHnews`, `KRnews` and `TWnews` use the public article's Exa search record with URL, ISO publication timestamp and text.
+These are timestamps of independent reports of the decision. They do not determine release eligibility or fill the official time.
+Japan's statement gives its own release time in the final section.
 
 ```sh
 python research/c07/g4/policy.py "$RECEIPTS" | diff - countries/policy_decisions.csv
@@ -33,3 +36,8 @@ python research/c07/g4/fiscal_prints.py "$RECEIPTS" | diff - countries/fm_oct_mi
 - **Notices.** The seven dated publications cover the seven linked C06 examples. Permit values, GB monthly volume and NZD seasonally adjusted balances remain distinct from the source rows. The Indonesia poll cutoff is the published pre-release article time. The INEGI final has no restated prior. Subsequent successful calendar-linked macro feeds preserve the first value observed and its timestamp for the current and immediately preceding periods, subject to a matching definition and cadence. Observing a feed does not certify a publication stage. Section 2g in the input bundle passes the bounded desk-pack lines through.
 - **Comparisons.** The IMF checks are separate from retained rows. The edition convention is month-end for October. Medians exclude the economy being compared and require three other observations from the same table and issue. The April Australian financing cell is ambiguous. OECD [long](https://www.oecd.org/en/data/indicators/long-term-interest-rates.html) and [short](https://www.oecd.org/en/data/indicators/short-term-interest-rates.html) monthly benchmarks generally average daily rates. Daily comparisons use a week with up to three preceding calendar days of tolerance. A single-date ASX publication instead uses the immediately preceding accepted close on the same meeting, up to one week old.
 - **Survey.** The BoE sitemap, dated release and workbook are checked separately. A successful file transfer cannot clear a concept warning. The expected release date comes from the validated edition.
+
+The CNY Ministry and ADB benchmark curves also have only one date. An accepted prior must match the
+same source, module, market, tenor and unit within seven days. A same-day revision keeps the original
+baseline. OECD monthly interbank changes require comparable unit multipliers and definitions across
+both dates, without conflicting duplicates or a break at the new month.

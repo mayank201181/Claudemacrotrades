@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 
 from comparisons import valid
-from decisions import instant, release_clock
+from decisions import SGT, instant, release_clock
 
 ROOT = Path(__file__).resolve().parent
 with (ROOT / 'calendar.csv').open() as f:
@@ -88,6 +88,24 @@ def published(p, now):
     return result
 
 
+def known(v, s, snap):
+    """The refresh timestamp is its start. Still require every input by completion and desk cutoff."""
+    try:
+        end = datetime.fromisoformat(snap.get('fetch_complete_utc') or snap['fetch_utc'])
+        latest = datetime.fromisoformat(s['last_success_utc'])
+        first = datetime.fromisoformat(v['first_seen'])
+        if not first <= latest <= end or latest.astimezone(SGT).date().isoformat() > snap['as_of']:
+            return False
+        if v.get('previous') and not (v['previous'] < v['period'] and
+                                      datetime.fromisoformat(v['prior_seen']) <= first):
+            return False
+        if 'revised' in v and not first <= datetime.fromisoformat(v['revised_seen']) <= latest:
+            return False
+        return all(t.tzinfo for t in (end, first, latest))
+    except (ValueError, TypeError, KeyError):
+        return False
+
+
 def attach(rows, snap):
     now = instant(snap)
     if not now:
@@ -102,9 +120,9 @@ def attach(rows, snap):
         s = snap['series'].get(code, {})
         v = s.get('vintage')
         if (v and r.get('d') and v['period'] == r['d'] <= snap['as_of'] and s.get('last_success_utc')
-                and (v['first'] != s['value'] or v.get('previous'))):
+                and known(v, s, snap) and (v['first'] != s['value'] or v.get('previous'))):
             # Display on changed or recently scheduled lines without claiming a release stage.
             changed = v['first'] != s['value'] or ('revised' in v and v['revised'] != v.get('prior'))
-            if changed or r.get('scheduled') and not p:
+            if changed or r.get('scheduled') and (not p or p['period'] < r['d']):
                 r['vintage'] = {k: x for k, x in v.items() if k != 'identity'}
                 r['vintage']['observed'] = s['last_success_utc']

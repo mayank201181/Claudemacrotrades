@@ -23,6 +23,8 @@ for c, p in policy.items():
         files[times[c]] = p['time_source']
     if c in effective:
         files[effective[c]] = p['evidence']
+    if p.get('news_link'):
+        files[{'South Korea':'KRnews', 'Taiwan':'TWnews', 'Philippines':'PHnews'}[c]] = p['news_link']
 
 names = {'Japan': ('jp', 'jpp', 'jpTiming'), 'South Africa': ('za', 'zas', ''),
          'Canada': ('Canada building permits', 'caPdf', ''), 'New Zealand': ('nzn', 'nzJun', ''),

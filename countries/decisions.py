@@ -63,6 +63,26 @@ def fed_rate(statement):
     return float((as_rate(lo) + as_rate(hi)) / 2), lo + ' to ' + hi
 
 
+def verify_move(bank, statement, rate, previous):
+    """Midpoints and level histories alone can miss an intervening decision."""
+    if bank == FED:
+        vote = re.search(r'Committee decided to (raise|lower|maintain) the target range for the '
+                         r'federal funds rate (?:at |by ([\d./-]+) percentage points? to )', statement, re.I)
+    else:
+        vote = re.search(r'(?:Committee \(MPC\)|the MPC) voted (?:unanimously |by a majority of [\d –-]+)?'
+                         r'to (increase|raise|reduce|cut|maintain) Bank Rate '
+                         r'(?:at |by ([\d.]+) percentage points?,? to )([\d.]+)%', statement, re.I)
+    if not vote or (bank == BOE and float(vote[3]) != rate):
+        raise ValueError('Unverified majority decision')
+    action = vote[1].lower()
+    if (action == 'maintain') != (vote[2] is None):
+        raise ValueError('Decision size missing or contradictory')
+    magnitude = float(sum(Fraction(x) for x in (vote[2] or '0').split('-')))
+    change = magnitude if action in ('raise','increase') else -magnitude
+    if abs(rate-previous-change) > 1e-6:
+        raise ValueError('Announced move inconsistent with prior decision')
+
+
 def current(c, day, last, read):
     """Strict release templates for the three direct publishers with reachable archives."""
     when = date.fromisoformat(day)
@@ -76,6 +96,7 @@ def current(c, day, last, read):
         if when.strftime('%B %-d, %Y') not in stmt or 'For release at 2:00 p.m.' not in stmt:
             raise ValueError('Unverified Fed date or statement time')
         rate, span = fed_rate(stmt)
+        verify_move(c, stmt, rate, last['rate'])
         match = re.search(r'Effective ([A-Z][a-z]+ \d+, \d{4}), the Federal Open Market Committee directs '
                           r'the Desk to:.{1,190}?target range of ([\d/-]+ to [\d/-]+) percent', text(read(evidence)))
         if not match or span != match[2]:
@@ -88,6 +109,7 @@ def current(c, day, last, read):
             raise ValueError('Unverified publication')
         title = re.search(r'Bank rate (maintained at|(?:increased|reduced|cut) to) ([\d.]+)%', stmt, re.I)
         rate = float(title[2])
+        verify_move(c, stmt, rate, last['rate'])
         direction = title[1].lower().split()[0]
         expected = 'maintained' if rate == last['rate'] else 'increased' if rate > last['rate'] else 'reduced'
         if ('reduced' if direction == 'cut' else direction) != expected:
@@ -173,6 +195,12 @@ def attach(rows, snap, euro, decided, untimed):
         stamp = release_clock(p['date'], p['clock'], p['tz'], now)
         if stamp is None or p['previous'] >= p['date']:
             continue
+        if not p['clock'] and p.get('news_utc') and p.get('news_link'):
+            seen = datetime.fromisoformat(p['news_utc'])
+            local = seen.astimezone(ZoneInfo(p['tz']))
+            if seen <= now and local.date().isoformat() == p['date']:
+                stamp.update(news_local=local.strftime('%H:%M:%S %Z'),
+                             news_sgt=seen.astimezone(SGT).strftime('%Y-%m-%d %H:%M:%S'))
         s = snap['series'].get(c + '/policy_rate', {})
         day = s.get('observation_date')
         if (not day or day > snap['as_of'] or s.get('unit') != '% p.a.' or not all(

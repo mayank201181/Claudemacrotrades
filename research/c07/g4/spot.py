@@ -72,6 +72,11 @@ for r in pairs:
     assert r['c'] != 'India' and p['previous'] < p['date'] <= snap['as_of']
     assert p['observed'] == r['d'] and abs(p['fixing'] - r['v']) < .0001
     assert abs((p['rate'] - p['prior'])*100 - p['bp']) < .0001
+    if p.get('news_link'):
+        assert 'local' not in p and 'sgt' not in p
+        assert p['news_local'] and p['news_sgt'] and p['news_utc']
+    if r['c'] == 'Japan':
+        assert p['kind'] == 'release' and p['time_source'] == p['link']
 print('G4-22', len(pairs), 'decision pairs, earlier fixings',
       [(r['c'],r['d']) for r in pairs if r['d'] < r['decision']['date'] and r['decision']['rate'] != r['v']])
 assert pairs

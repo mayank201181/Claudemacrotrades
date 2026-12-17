@@ -4,10 +4,11 @@ from datetime import datetime, timedelta
 from pathlib import Path
 import re
 import sys
+from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / 'countries'))
-from decisions import FED, BOE, RBA, fed_rate
+from decisions import FED, BOE, RBA, fed_rate, verify_move
 
 # Anchor the clause to the steering instrument. The other facilities, dissents,
 # forecasts and other percentages in a decision are not policy observations.
@@ -84,11 +85,13 @@ def pair(c):
     tz = schedule[c]['tz']
     effective, evidence, clock, kind, clock_link = None, '', '', '', ''
     if c == FED:
+        verify_move(c, text, rate, v)
         evidence, note = source('USimpl')
         effective = day(get('Effective '+US_DATE+', the Federal Open Market Committee directs', note))
         assert 'target range of '+fed_rate(text)[1]+' percent' in note and 'For release at 2:00 p.m.' in text
         clock, kind, clock_link = '14:00', 'release', url
     elif c == BOE:
+        verify_move(c, text, rate, v)
         evidence, table = source('UKhistory')
         assert float(get(d.strftime(r'%d %b %y')+r' \| ([\d.]+)', table)) == rate
         effective, clock, kind, clock_link = d, '12:00', 'usual', checked('GBtime', '12 noon')
@@ -110,6 +113,9 @@ def pair(c):
         clock, kind, clock_link = '14:15', 'usual', checked('EAclock', '14:15 CET')
     elif c == 'Japan':
         effective, evidence = day(get('effective from '+US_DATE, before)), old
+        clock = get('Release dates and times: Statement on Monetary Policy -- ' +
+                    d.strftime('%A, %B %-d') + r' at (\d{1,2}:\d\d)', text).zfill(5)
+        kind, clock_link = 'release', url
     elif c == 'Indonesia':
         clock = datetime.strptime(get(d.strftime('%m/%d/%Y')+r' (\d+:\d+ [AP]M)', text), '%I:%M %p').strftime('%H:%M')
         kind, clock_link = 'posted', url
@@ -142,9 +148,21 @@ def pair(c):
         assert int(get(r'(?:Raised |increased by )(\d+) (?:bps|basis points)', text)) == bp
     if effective:
         assert (prior if bp == 0 else d) <= effective <= d + timedelta(days=7)
+    # An independently timestamped public report is a bound, never the bank's release clock.
+    wires = {'South Korea': ('KRnews', r'기준금리 연 ([\d.]+)%로'),
+             'Taiwan': ('TWnews', r'分別維持年息([\d.]+)%'),
+             'Philippines': ('PHnews', r'to ([\d.]+) per cent on Thursday')}
+    news_utc, news_link = '', ''
+    if c in wires and not clock:
+        name, pattern = wires[c]
+        news_link, news = source(name)
+        assert float(get(pattern, news)) == rate
+        evidence_time = datetime.fromisoformat(get(r'Published: (\d{4}-\d\d-\d\dT[\d:.]+Z)', news))
+        assert evidence_time.astimezone(ZoneInfo(tz)).date() == d
+        news_utc = evidence_time.isoformat()
     return dict(country=c, instrument=RULES[c][0], date=d, rate=rate, previous=prior, prior=v,
                 bp=bp, quoted='yes' if quoted else '', effective=effective, clock=clock, kind=kind, tz=tz, link=url, prior_link=old,
-                evidence=evidence, time_source=clock_link)
+                evidence=evidence, time_source=clock_link, news_utc=news_utc, news_link=news_link)
 
 
 def checked(name, token):
