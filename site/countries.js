@@ -376,8 +376,16 @@
     const soon = cal.filter((e) => e.k === 'data' && daysTo(e.d) <= 14).slice(0, 6);
     const ahead = (cb ? `<div class="gl-new"><b>Next policy decision:</b> ${esc(dayName(cb.d))}${cb.t ? ` ${esc(cb.t)} SGT${cb.standard ? ' (usual time)' : ''}` : ''} (in ${daysTo(cb.d)} days)</div>` : '')
       + (soon.length ? `<div class="gl-new"><b>Due in the next 14 days:</b> ${soon.map((e) => `${esc(dayName(e.d))} ${esc(shortEv(e))}`).join(' · ')}</div>` : '');
-    if (!items && !fresh.length && !ahead) return '';
-    return `<div class="card cty-glance">${items}${ahead}
+    const fiscal = c !== 'India' && rows.some(r => r.fiscal_pair || r.profile);
+    const missing = fiscal ? [
+      ['imf_budget_balance_this_year', 'WEO balance'], ['imf_government_debt_this_year', 'WEO debt'],
+      ['government_debt_average_maturity', 'maturity'], ['gross_financing_need_gdp', 'financing need'],
+      ['nonresident_government_debt_share', 'nonresident share']
+    ].filter(([id]) => !rows.some(r => r.i === id && (r.fiscal_pair || r.profile) && !(r.fiscal_pair || r.profile).missing))
+      .map(([, label]) => label) : [];
+    const coverage = missing.length ? `<div class="gl-new">IMF comparisons unavailable · ${missing.join(' · ')}</div>` : '';
+    if (!items && !fresh.length && !ahead && !coverage) return '';
+    return `<div class="card cty-glance">${items}${ahead}${coverage}
       ${fresh.length ? `<div class="gl-new"><b>Past 7 days · periods matched to scheduled releases:</b> ${fresh.map((r) => `${esc(dayName(r.scheduled))} ${esc(rowLabel(r))} ${esc(fmt(r.v))}`).join(' · ')}</div>` : ''}</div>`;
   }
   const shortUnit = (r) => {

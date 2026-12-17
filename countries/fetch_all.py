@@ -437,7 +437,10 @@ def refresh(rows,previous,cutoff,workers,raw,requested_on):
             if k in finals and meta['http'] == 200:
                 transport = meta['fetch_utc']
             receipt = r['_survey'] if out['state'] == 'ok' else previous_check
-            out['survey'] = dict(receipt, transport=transport, concept_warning=out.get('error') == modules[r['module']].CONCEPT)
+            warning = out.get('error') == modules[r['module']].CONCEPT
+            if out['state'] != 'ok':
+                warning = warning or previous_check.get('concept_warning', False)
+            out['survey'] = dict(receipt, transport=transport, concept_warning=warning)
             if out['survey'].get('link'):
                 out['source_url'] = out['survey']['link']
         output[code]=out

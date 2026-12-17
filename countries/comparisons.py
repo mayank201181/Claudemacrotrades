@@ -20,22 +20,31 @@ def valid(v):
 def rate_context(s, points, spec, last):
     """Compute in the private fetch process. Only a dated difference leaves it."""
     i = s['indicator']
-    monthly = s['frequency'].lower() == 'monthly'
+    freq = s.get('frequency', '').lower().split(';')[0]
+    monthly = freq == 'monthly'
     ois = i.startswith('ois_meeting_')
     if not (i.startswith(('yield_', 'real_yield_', 'breakeven_')) or i in ('overnight_fix', 'interbank_3m') or ois):
         return
+    if not (monthly or freq.startswith('daily')):
+        return
     basis = ('monthly mean' if monthly else 'daily fixing' if i == 'overnight_fix' else
-             'daily implied rate' if ois else 'daily curve / close')
+             'daily implied rate' if ois else 'daily transaction' if i == 'interbank_3m' else
+             'daily close' if 'closing' in spec.get('notes', '').lower() else 'daily curve / benchmark')
     s['rate_context'] = result = {'basis': basis}
-    if not (s['unit'].startswith('%') and (monthly or s['frequency'].lower().startswith('daily'))
-            and points and points[-1] == (s['observation_date'], s['value']) and valid(s['value'])):
+    if not (s.get('unit') in ('%', '% p.a.', '% per annum', '% p.a., 252-day basis')
+            and points and tuple(points[-1]) == (s['observation_date'], s['value']) and valid(s['value'])):
         return
     end = date.fromisoformat(s['observation_date'])
     if ois:
         # A constant slot number changes its economic exposure on a meeting day.
-        p = spec['params']
+        p = spec.get('params') or {}
+        if (not isinstance(p, dict) or p.get('kind') not in ('ukpath', 'asx')
+                or not isinstance(p.get('meeting'), int) or p['meeting'] < 1):
+            return
         n = p['meeting'] - 1
         meetings = p.get('_meeting_dates', [])
+        if not meetings or any(type(day) is not date for day in meetings) or meetings != sorted(set(meetings)):
+            return
         def window(at):
             count = 2 if p['kind'] == 'ukpath' else 1
             dates = [day.isoformat() for day in meetings if day > at][n:n+count]
@@ -46,12 +55,13 @@ def rate_context(s, points, spec, last):
         # ASX publishes one date. Compare only the identical meeting on the prior accepted run.
         if p['kind'] == 'asx':
             prior = last.get('rate_context', {})
-            if (last.get('unit') != s['unit'] or last.get('source_url') != s['source_url']
+            if (not last.get('observation_date') or last.get('unit') != s['unit'] or not s.get('source_url')
+                    or last.get('source_url') != s['source_url']
                     or result['meeting'] != prior.get('meeting') or not valid(last.get('value'))):
                 return
             start = date.fromisoformat(last['observation_date'])
             bp = (s['value'] - last['value']) * 100
-            if start == end and valid(prior.get('bp')):
+            if start == end and prior.get('date') and valid(prior.get('bp')):
                 start = date.fromisoformat(prior['date'])
                 bp += prior['bp']
             if 0 < (end-start).days <= 7:
@@ -106,7 +116,8 @@ def fiscal_pair(s, following, cutoff):
             and s['observation_date'] <= cutoff and s.get('weo_year') == year and following.get('weo_year') == year+1
             and valid(s.get('value')) and valid(following.get('value'))):
         return {'missing': True}
-    basis = {'Thailand': 'WEO fiscal year', 'Singapore': 'WEO calendar mapping of fiscal years',
+    basis = {'United States': 'WEO calendar year', 'United Kingdom': 'WEO calendar year',
+             'Thailand': 'WEO fiscal year', 'Singapore': 'WEO calendar mapping of fiscal years',
              'South Africa': 'WEO calendar mapping of fiscal years', 'New Zealand': 'WEO calendar conversion',
              'Australia': 'WEO calendar conversion'}.get(s['country'], 'WEO reference year')
     return dict(year=year, basis=basis, following=round(following['value'], 3),
@@ -119,8 +130,12 @@ def attach(rows, snap, meta):
     profiles = {}
     for (c, i), row in lookup.items():
         s = series[c + '/' + i]
-        if 'rate_context' in s:
-            row['rate_context'] = s['rate_context']
+        # A retained pre-upgrade row has a verifiable frequency but no accepted comparison.
+        context = s.copy()
+        if not context.get('rate_context') and context.get('indicator') and context.get('frequency'):
+            rate_context(context, [], meta.get((c, i), {}), {})
+        if context.get('rate_context'):
+            row['rate_context'] = context['rate_context']
         if i in ('imf_budget_balance_this_year', 'imf_government_debt_this_year'):
             other = i.replace('this_year', 'next_year')
             pair = series[c+'/'+other] if (c, other) in lookup else {}
@@ -134,14 +149,16 @@ def attach(rows, snap, meta):
         issue = s.get('observation_date') or ''
         prior = s.get('fm_prior', {})
         if (diff and cutoff >= '2026-10-31' and issue <= '2026-10-31' and anchor.get('obs_date') == '2026-04-15'
-                and anchor.get('unit') == PROFILE[i] and anchor.get('module') == 'fd_fm_pdf'):
+                and anchor.get('unit') == PROFILE[i] and anchor.get('module') == 'fd_fm_pdf'
+                and s.get('module') in (None, 'fd_fm_pdf')):
             before = float(anchor['value'])
             after = round(before + float(diff), 3)
             if (issue == anchor['obs_date'] and before == s['value']) or (issue == '2026-10-31' and after == s['value']):
                 profiles[c, i] = dict(issue='2026-10-31', current=after, prior=before, previous=anchor['obs_date'],
                                       link=FM_SOURCE, table=FM[c]['table'], archive=True)
         elif (issue > '2026-10-31' and issue <= cutoff and s.get('module') == 'fd_fm_pdf'
-              and s['state'] == 'ok' and prior and valid(prior.get('value'))):
+              and s['state'] == 'ok' and prior and valid(prior.get('value')) and prior.get('date')
+              and 150 <= (date.fromisoformat(issue)-date.fromisoformat(prior['date'])).days <= 210):
             profiles[c, i] = dict(issue=issue, current=s['value'], prior=prior['value'], previous=prior['date'],
                                   link=s['source_url'], table=FM[c]['table'])
     for (c, i), p in profiles.items():

@@ -30,6 +30,7 @@ test('Fiscal definitions and sparse samples remain visible', async t => {
   const fiscal = await view(t, {b: 'fiscal_detail', i: 'imf_budget_balance_this_year', v: -5,
     fiscal_pair: {year: 2025, following: -4, pp: 1, basis: 'WEO reference year'}});
   assert.match(fiscal.textContent, /2025 → 2026.*-5.00 → -4.00% GDP.*\+1.00 pp/);
+  assert.match(fiscal.ownerDocument.body.textContent, /IMF comparisons unavailable · WEO debt/);
   const debt = await view(t, {i: 'government_debt_average_maturity', u: 'years',
     profile: {issue: '2025-04-30', previous: '2024-10-31', prior: 8, current: 7, peer: null, table: 'A23', n: 2}});
   assert.match(debt.textContent, /-1.00 years.*median —, n=2/);

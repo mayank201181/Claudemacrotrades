@@ -19,7 +19,7 @@ def test_boe_archive_keeps_verified_edition_when_definition_changes(monkeypatch)
     link = survey.ROOT + '/-/media/boe/files/credit-conditions-survey/2026/ccs-2026-q3-annex.xlsx'
     page = ('Credit Conditions Survey - 2026 Q3 Published on 20 October 2026 '
             'Next publication date: 15 January 2027 ' + link).encode()
-    cells = [{'A': 'Positive balances indicate test credit availability/defaults to be higher'},
+    cells = [{'A': survey.DIRECTION},
              {'C': '2026'}, {'C': 'Q2', 'D': 'Q3'},
              {'A': row['params']['label'], 'B': 'Past three months', 'C': '5', 'D': '-7'}]
     monkeypatch.setattr(survey, 'sheet_rows', lambda body, sheet: cells)
@@ -49,7 +49,7 @@ def test_boe_archive_keeps_verified_edition_when_definition_changes(monkeypatch)
     assert old['survey']['transport'] == later and old['survey']['concept_warning']
     lost = run(bad, '2026-11-04T02:00:00+00:00', True)['series'][key]
     assert lost['source_url'] == link and lost['survey']['transport'] == later
-    assert lost['survey']['published'] == check['published']
+    assert lost['survey']['published'] == check['published'] and lost['survey']['concept_warning']
     assert run({}, '2026-10-19T15:00:00+00:00')['series'][key]['state'] == 'unavailable'
 
 
@@ -99,9 +99,14 @@ def test_rate_uses_dated_change_not_prior_level_and_masks_a_meeting_roll():
         cmp.rate_context(s, points, {'params': params}, {})
         return s['rate_context']
     points = [('2026-09-30', 4), ('2026-10-23', 3.5), ('2026-10-30', 3)]
-    assert compare(points) == {'date': '2026-10-23', 'bp': -50, 'basis': 'daily curve / close'}
+    assert compare(points) == {'date': '2026-10-23', 'bp': -50, 'basis': 'daily curve / benchmark'}
     assert compare(points, 'monthly') == {'date': '2026-09-30', 'bp': -100, 'basis': 'monthly mean'}
     assert 'bp' not in compare(points, unit='bp')
+    assert 'bp' not in compare(points, unit='% y/y')
+    assert 'bp' not in compare(points, ind='ois_meeting_1')
+    assert compare(points, 'monthly; delayed')['bp'] == -100
     assert 'bp' not in compare(points[::2])
     dates = [datetime.fromisoformat('2026-'+x).date() for x in ['10-26','11-21','12-14']]
     assert 'bp' not in compare(points, ind='ois_meeting_1', params=dict(kind='ukpath', meeting=1, _meeting_dates=dates))
+    assert 'bp' not in compare(points, ind='ois_meeting_1', params=dict(kind='asx', meeting=1, _meeting_dates=dates))
+    assert compare(points, ind='ois_meeting_1', params=dict(kind='ukpath', meeting=1, _meeting_dates=dates[1:]))['bp'] == -50

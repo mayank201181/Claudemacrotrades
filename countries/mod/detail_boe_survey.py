@@ -9,6 +9,8 @@ from us_peers import sheet_rows, text
 ROOT = 'https://www.bankofengland.co.uk'
 ANNEX = r'/-/media/boe/files/credit-conditions-survey/(20\d\d)/ccs-\1-q([1-4])-annex\.xlsx'
 CONCEPT = 'BoE survey concept changed or unverified'
+DIRECTION = ('Positive balances indicate that lenders, on balance, reported/expected '
+             'demand/credit availability/defaults to be higher')
 
 
 def discover(body, row):
@@ -48,20 +50,24 @@ def parse(body, row):
         rows = list(sheet_rows(body, p['sheet']))
         header = next(i for i, x in enumerate(rows) if x.get('C') == 'Q2' and x.get('D') == 'Q3')
         data, = [x for x in rows if x.get('A') == p['label'] and x.get('B') == 'Past three months']
-        if not any('Positive balances indicate' in x.get('A', '') and 'credit availability/defaults to be higher' in x['A']
-                   for x in rows[:header]):
+        if not any(x.get('A', '').startswith(DIRECTION) for x in rows[:header]):
             raise ValueError(CONCEPT)
     except (StopIteration, ValueError, RuntimeError) as error:
         raise ValueError(CONCEPT) from error
 
-    year = None
+    year = previous_quarter = None
     out = []
     for col, q in rows[header].items():
+        q = q.strip()
         if not re.fullmatch('Q[1-4]', q):
             continue
         year = rows[header-1].get(col, year)
         if not year:
             raise ValueError('Survey year missing')
+        index = 4*int(year) + int(q[-1])
+        if previous_quarter is not None and index != previous_quarter + 1:
+            raise ValueError('Non-consecutive survey quarter headings')
+        previous_quarter = index
         stamp = period(year + '-' + q)
         try:
             value = float(data.get(col, ''))
