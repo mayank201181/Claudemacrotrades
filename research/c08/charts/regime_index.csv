@@ -1,0 +1,52 @@
+status,regime,label,file
+DESCRIPTIVE,am_long90,Asset managers · above the 90th percentile,charts/regimes/am_long90.png
+DESCRIPTIVE,am_long_exit,Asset managers · six weeks after long unwind starts,charts/regimes/am_long_exit.png
+DESCRIPTIVE,am_short10,Asset managers · below the 10th percentile,charts/regimes/am_short10.png
+DESCRIPTIVE,am_short_exit,Asset managers · six weeks after short unwind starts,charts/regimes/am_short_exit.png
+DESCRIPTIVE,big_move,Absolute FX move greater than two standard deviations,charts/regimes/big_move.png
+DESCRIPTIVE,dec_last14,December · final two weeks,charts/regimes/dec_last14.png
+DESCRIPTIVE,dollar_down,Dollar · down,charts/regimes/dollar_down.png
+DESCRIPTIVE,dollar_up,Dollar · up,charts/regimes/dollar_up.png
+DESCRIPTIVE,fed_cutting,Fed · cutting,charts/regimes/fed_cutting.png
+DESCRIPTIVE,fed_hiking,Fed · hiking,charts/regimes/fed_hiking.png
+DESCRIPTIVE,fed_hold,Fed · latest meeting unchanged,charts/regimes/fed_hold.png
+DESCRIPTIVE,growth_oecd_down,OECD growth · down,charts/regimes/growth_oecd_down.png
+DESCRIPTIVE,growth_oecd_up,OECD growth · up,charts/regimes/growth_oecd_up.png
+DESCRIPTIVE,growth_us_down,US growth · down,charts/regimes/growth_us_down.png
+DESCRIPTIVE,growth_us_up,US growth · up,charts/regimes/growth_us_up.png
+DESCRIPTIVE,inflation_down,Inflation · down,charts/regimes/inflation_down.png
+DESCRIPTIVE,inflation_up,Inflation · up,charts/regimes/inflation_up.png
+DESCRIPTIVE,iv_hi,DTCC implied volatility above its 80th percentile,charts/regimes/iv_hi.png
+DESCRIPTIVE,iv_lo,DTCC implied volatility at or below its 80th percentile,charts/regimes/iv_lo.png
+DESCRIPTIVE,jan_first7,January · first week,charts/regimes/jan_first7.png
+DESCRIPTIVE,lev_long90,Leveraged funds · above the 90th percentile,charts/regimes/lev_long90.png
+DESCRIPTIVE,lev_long_exit,Leveraged funds · six weeks after long unwind starts,charts/regimes/lev_long_exit.png
+DESCRIPTIVE,lev_short10,Leveraged funds · below the 10th percentile,charts/regimes/lev_short10.png
+DESCRIPTIVE,lev_short_exit,Leveraged funds · six weeks after short unwind starts,charts/regimes/lev_short_exit.png
+DESCRIPTIVE,local_cutting,Local central bank · cutting,charts/regimes/local_cutting.png
+DESCRIPTIVE,local_dd,Local equity index · at least 10% below the high,charts/regimes/local_dd.png
+DESCRIPTIVE,local_hiking,Local central bank · hiking,charts/regimes/local_hiking.png
+DESCRIPTIVE,local_joint,Local equity index · after stabilisation with crowded USD,charts/regimes/local_joint.png
+DESCRIPTIVE,local_pause,Local central bank · pause,charts/regimes/local_pause.png
+DESCRIPTIVE,local_stab1,Local equity index · first month after stabilisation,charts/regimes/local_stab1.png
+DESCRIPTIVE,local_stab2,Local equity index · second month after stabilisation,charts/regimes/local_stab2.png
+DESCRIPTIVE,march,March,charts/regimes/march.png
+DESCRIPTIVE,march_last3,March · final three sessions,charts/regimes/march_last3.png
+DESCRIPTIVE,month_first2,First two sessions of the month,charts/regimes/month_first2.png
+DESCRIPTIVE,month_last3,Last three sessions of the month,charts/regimes/month_last3.png
+DESCRIPTIVE,nc_long90,Non-commercial · above the 90th percentile,charts/regimes/nc_long90.png
+DESCRIPTIVE,nc_long_exit,Non-commercial · six weeks after long unwind starts,charts/regimes/nc_long_exit.png
+DESCRIPTIVE,nc_short10,Non-commercial · below the 10th percentile,charts/regimes/nc_short10.png
+DESCRIPTIVE,nc_short_exit,Non-commercial · six weeks after short unwind starts,charts/regimes/nc_short_exit.png
+DESCRIPTIVE,quarter_last3,Last three sessions of the quarter,charts/regimes/quarter_last3.png
+DESCRIPTIVE,rv_hi,Realized FX volatility above its 80th percentile,charts/regimes/rv_hi.png
+DESCRIPTIVE,rv_lo,Realized FX volatility at or below its 80th percentile,charts/regimes/rv_lo.png
+DESCRIPTIVE,sp_dd,S&P 500 · at least 10% below the high,charts/regimes/sp_dd.png
+DESCRIPTIVE,sp_joint,S&P 500 · after stabilisation with crowded USD,charts/regimes/sp_joint.png
+DESCRIPTIVE,sp_stab1,S&P 500 · first month after stabilisation,charts/regimes/sp_stab1.png
+DESCRIPTIVE,sp_stab2,S&P 500 · second month after stabilisation,charts/regimes/sp_stab2.png
+DESCRIPTIVE,us_tax,US tax deadline,charts/regimes/us_tax.png
+DESCRIPTIVE,vix_above,VIX above its one-year median,charts/regimes/vix_above.png
+DESCRIPTIVE,vix_below,VIX below its one-year median,charts/regimes/vix_below.png
+DESCRIPTIVE,vix_hi,VIX above its trailing 80th percentile,charts/regimes/vix_hi.png
+DESCRIPTIVE,vix_lo,VIX at or below its trailing 80th percentile,charts/regimes/vix_lo.png

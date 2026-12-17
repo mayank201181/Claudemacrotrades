@@ -266,7 +266,7 @@ def make_heat():
 def build(colors):
     from freeze import verify
     verify()
-    q=make_profiles(colors)
+    q=make_profiles(colors) if colors else pd.read_csv(HERE/"event_index.csv")
     q.to_csv(HERE/"event_index.csv",index=False)
     h=make_heat()
     h.to_csv(HERE/"regime_index.csv",index=False)
@@ -293,5 +293,5 @@ def build(colors):
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser()
-    parser.add_argument("--colors",type=int,default=16)
+    parser.add_argument("--colors",type=int,default=8)
     build(parser.parse_args().colors)
