@@ -47,10 +47,11 @@
     const utc = s => typeof s === 'string' && Number.isFinite(Date.parse(s))
       && new Date(s).toISOString().replace('.000Z', 'Z') === s && Date.parse(s) <= checked;
     const when = s => s.slice(0,16).replace('T', ' ');
-    const accepted = utc(t.accepted_utc);
-    const date = /^\d{4}-\d{2}-\d{2}$/.test(t.as_of) && utc(t.as_of + 'T00:00:00Z') ? t.as_of : '';
+    const receipt = (blocked && !t.as_of && t.last_accepted) || t;
+    const date = /^\d{4}-\d{2}-\d{2}$/.test(receipt.as_of) && utc(receipt.as_of + 'T00:00:00Z') ? receipt.as_of : '';
+    const accepted = utc(receipt.accepted_utc) && date <= receipt.accepted_utc.slice(0,10);
     const header = '\nLast accepted edition · ' + (date || 'unknown')
-      + (accepted ? ' · received ' + when(t.accepted_utc) + ' UTC' : '');
+      + (accepted ? ' · received ' + when(receipt.accepted_utc) + ' UTC' : '');
     const unknown = header + '\nCoverage change unknown';
     const c = t.coverage;
     const count = n => Number.isSafeInteger(n) && n >= 0 && n <= t.rows;

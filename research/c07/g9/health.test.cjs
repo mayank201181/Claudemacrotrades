@@ -48,6 +48,9 @@ test('changed universes, invalid stamps, expired watchdogs and forged counts sho
   const {show}=await fixture(t);
   assert.match(show({coverage:{...coverage,state:'universe'}}),/universe changed/);
   assert.match(show({coverage:{...coverage,state:'window'}}),/window changed/);
+  const outage=show({status:'fail',as_of:null,accepted_utc:null,last_accepted:{as_of:asof,accepted_utc:stamp(28)}});
+  assert.match(outage,/received .*00:28 UTC/);
+  assert.doesNotMatch(outage,/Newly late/);
   assert.doesNotMatch(show({},stamp(-150)),/Newly late/);
   for (const patch of [{status:'fail'},{coverage:null},{expected:stamp(1440).slice(0,10)},
       {accepted_utc:stamp(32)},{rows:5},{top_sources:{treasury:3}},

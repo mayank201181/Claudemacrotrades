@@ -181,5 +181,12 @@ def remember(tab, previous, now):
                  and (not latest or r["at"] < latest)}
         if pairs:
             tab["previous_windows"] = [pairs[t] for t in sorted(pairs, reverse=True)[:3]]
+        # An API outage must not turn the previous date into a current receipt.
+        if not tab.get("as_of"):
+            last = old if old.get("as_of") else old.get("last_accepted", {})
+            day, at = last.get("as_of"), last.get("accepted_utc")
+            if (at and _stamp(at) == at and datetime.fromisoformat(at) <= checked
+                    and date.fromisoformat(day).isoformat() == day <= at[:10]):
+                tab["last_accepted"] = dict(as_of=day, accepted_utc=at)
     except (TypeError, AttributeError, ValueError, KeyError, OverflowError):
         return

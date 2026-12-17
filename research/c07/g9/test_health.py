@@ -148,6 +148,10 @@ def test_acceptance_to_watchdog_exact_attempt_and_optional_failure(monkeypatch, 
     tab = next(r for r in report["tabs"] if r["branch"] == "history")
     assert tab["coverage"] == receipt and tab["accepted_utc"] == stamp(15)
     assert tab["status"] == "warn" and tab["repair"] is None
+    outage = dict(as_of=None)
+    c.remember(outage, report, now)
+    assert outage["last_accepted"] == dict(as_of=DAY, accepted_utc=stamp(15))
+    assert outage["as_of"] is None and "coverage" not in outage
     for wrong in [dict(meta, history_run="3-2"), dict(meta, generated=stamp(11)),
                   dict(meta, history_coverage=dict(receipt, sources={"ecb": [2, 2, 1]})),
                   dict(meta, history_coverage=dict(receipt, affected=1)), None]:
