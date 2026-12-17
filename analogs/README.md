@@ -66,7 +66,7 @@ The optional job reads the verified edition and adds `attention.json` to a separ
 
 ```sh
 python -m analogs.attention --edition "$work/edition" --out "$work/with-attention"
-python -m research.c11.check_analogs --edition "$work/with-attention"
+python -m research.c11.check_analogs --edition "$work/with-attention" --full
 ```
 
 ## Inputs and limitations
