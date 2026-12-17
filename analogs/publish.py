@@ -130,6 +130,16 @@ def check_book(item, book):
             for minimum, choice in selections.items():
                 refs = choice["refs"]
                 require(len(refs) <= min(5, choice["n"]), "Too many matches")
+                if "selected_dates" in choice:
+                    rows = choice["selected_dates"]
+                    require(limited and len(rows) == len(refs), "Projection date count")
+                    for row, (pos, _, tail) in zip(rows, refs):
+                        stamps = [date.fromisoformat(d) for d in row]
+                        require(len(stamps) == len(HORIZONS)+1 and
+                                0 <= (stamps[0]-ix[pos].item()).days <= 5 and
+                                stamps[-1] < date.fromisoformat(item["last"]), "Projection dates")
+                        for a, b, h in zip(stamps, stamps[1:], (0, *HORIZONS)):
+                            require(a < b if tail > h else a == b, "Projection order")
                 for i, metric, length in refs:
                     require(length >= int(minimum) and i+length < t-max(w, RISK), "Overlapping path")
                     require(bounds[i][0] >= w and bounds[i][1] >= length, "Insufficient continuation")

@@ -85,7 +85,8 @@
     return url;
   }
 
-  function create({e,day,isoDay,signed,ageTag,updateAges,plot,read,historyLeg,windows,methods,horizons,scrollToSection,refresh}) {
+  function create({e,day,isoDay,signed,ageTag,updateAges,plot,read,historyLeg,windows,methods,horizons,
+                   scrollToSection,episodeList,focusRank,refresh}) {
     const math=window.AnalogsPortfolio;
     const menus={win:windows,method:{...methods,comove:'Path + co-movement'},fwd:horizons};
     const defaults=()=>({...preset(0),win:'120',method:'vol',penalty:0.5,fwd:'60',native:false,book:false,rescale:false,full:false});
@@ -112,7 +113,8 @@
       Object.assign(s,defaults());
       badLink=!fromLink(s,new URLSearchParams(location.hash.slice(1)),menus);
     }
-    const results=new Map();
+    const results=new Map(), scans=new Map();
+    let jump;
     function stop() {
       cancel?.();
       chartStop?.();
@@ -352,6 +354,8 @@
     }
 
     async function open(assets,slot,box,active) {
+      const selected=jump;
+      jump=null;
       const $=q=>slot.querySelector(q);
       const bind=l=>{ l.type=type(l,assets.get(l.symbol)); };
       s.legs.forEach(bind);
@@ -556,6 +560,40 @@
       $('.ag-match-info').innerHTML=info(result,assets);
       updateAges();
       display();
+      if (selected) focusRank(box,selected);
+      if (!episodeList) return;
+      const holder=document.createElement('div');
+      holder.className='ag-episode-slot';
+      panel.before(holder);
+      const signature=[...metas.map(m=>m.rev),minimum,s.fwd,s.penalty].join('/');
+      const renderScan=(groups,expanded)=>episodeList(holder,groups,result.lines[0].dates.at(-1),+s.fwd,
+        `Common sessions. Co-movement weight ${s.penalty}.${s.penalty!==.5 && s.method!=='comove'?' Includes the last weight used.':''}`,e,
+        ({win,method,rank})=>{
+          if (draft) return panel.querySelector('[aria-invalid=true]')?.focus();
+          s.win=win;
+          s.method=method;
+          jump=rank;
+          refresh();
+        },expanded);
+      if (scans.has(signature)) return renderScan(scans.get(signature),false);
+      holder.innerHTML='<button type="button">Compare dates across searches</button>';
+      const scan=holder.firstElementChild;
+      scan.onclick=async ()=>{
+        scan.disabled=true;
+        try {
+          const legs=await Promise.all(metas.map(async m=>historyLeg(await read('assets/'+m.symbol,m.rev),m)));
+          if (!active()) return;
+          const found=await search({legs,minimum,episodes:true,horizon:+s.fwd,penalty:s.penalty},scan);
+          if (!active() || !found) return;
+          if (!Array.isArray(found.result)) throw Error('No comparison');
+          if (scans.size>=4) scans.delete(scans.keys().next().value);
+          scans.set(signature,found.result);
+          renderScan(found.result,true);
+        } catch {
+          scan.textContent='Date comparison unavailable · retry';
+          scan.disabled=false;
+        }
+      };
     }
     return {linked,open,stop,clearLink,follow};
   }

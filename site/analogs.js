@@ -103,6 +103,94 @@
       source:meta.source+' · history from '+day(meta.first)};
   }
 
+  // Count appearances without editing the selections. Continuations are
+  // (match, last displayed session]. Touching intervals share no return.
+  function dailyEpisodes(book, projected, h, minimum) {
+    const labels=sessionDates(book.dates), searches=[];
+    for (const [key,methods] of Object.entries(book.groups)) {
+      const width=+key, win=Object.hasOwn(W,key)?key:'turn';
+      for (const [method,choices] of Object.entries(methods)) {
+        const choice=choices[minimum];
+        if (!choice?.refs.length) continue;
+        if (projected && choice.selected_dates?.length!==choice.refs.length) return [];
+        const refs=choice.refs.map(([j,,tail],i)=>{
+          if (!projected) return [labels[j],labels[j+Math.min(tail,h)]];
+          const dates=choice.selected_dates[i];
+          return [Date.parse(dates[0]),Date.parse(dates[1+[20,60,120,250].indexOf(h)])];
+        });
+        searches.push({win,method,width,refs});
+      }
+    }
+    return searches;
+  }
+
+  function episodeGroups(searches) {
+    const dates=new Map(), methods=new Set();
+    let n=0, adjacent=0, overlaps=0;
+    for (const {win,width,method,refs} of searches) {
+      methods.add(method);
+      for (const [i,[end,through]] of refs.entries()) {
+        if (!finite(end) || !finite(through) || end>=through) throw Error('Invalid continuation');
+        if (!dates.has(end)) dates.set(end,{end,links:[],methods:new Set(),others:new Set()});
+        const row=dates.get(end);
+        row.methods.add(method);
+        row.links.push({win,width,method,rank:i+1,through});
+        n++;
+      }
+    }
+    const rows=[...dates.values()].sort((a,b)=>a.end-b.end);
+    for (let i=0;i<rows.length;i++) {
+      const a=rows[i];
+      for (let j=i+1;j<rows.length;j++) {
+        const b=rows[j], hit=a.links.filter(l=>l.through>b.end);
+        if (!hit.length) break;
+        hit.forEach(l=>l.overlap=true);
+        b.links.forEach(l=>l.overlap=true);
+        a.others.add(b.end);
+        b.others.add(a.end);
+        if (j===i+1) adjacent++;
+        overlaps++;
+      }
+    }
+    rows.sort((a,b)=>b.links.length-a.links.length || a.end-b.end);
+    return {rows,adjacent,overlaps,n,methods:methods.size};
+  }
+
+  const allMethods={...METHODS,comove:'Path + co-movement'};
+  function episodeList(slot,searches,date,h,note,e,inspect,open=false) {
+    if (!searches.length) {
+      slot.innerHTML='<p>Original match dates unavailable for this selection.</p>';
+      return;
+    }
+    const {rows,adjacent,overlaps,n,methods}=episodeGroups(searches);
+    const links=[];
+    slot.innerHTML=`<details class="ag-episodes" ${open?'open':''}>
+      <summary>${rows.length} dates from ${n} appearances · ${overlaps} overlapping pairs</summary>
+      <p>Reference ${e(day(date))} · ${searches.length} searches · up to +${h} sessions. ${e(note)}
+        Repeats share one endpoint. ${adjacent} of ${Math.max(0,rows.length-1)} adjacent dates share continuation returns.
+        A * marks a continuation overlapping another date. Select a rank to inspect the original chart.</p>
+      <div class="ag-episode-list">${rows.map(r=>`<section>
+        <b>${e(day(r.end))}</b> · ${r.methods.size}/${methods} methods · ${r.links.length}/${searches.length} searches
+        ${r.others.size?`<small>Overlaps · ${[...r.others].map(d=>e(day(d))).join(', ')}</small>`:''}
+        <div>${r.links.map(l=>{
+          const index=links.push(l)-1;
+          return `<button data-episode="${index}">${l.win==='turn'?'Turn ':''}${l.width} · ${allMethods[l.method]} #${l.rank}${l.overlap?' *':''}
+            <small>Through ${e(day(l.through))}</small></button>`;
+        }).join('')}</div></section>`).join('')}</div></details>`;
+    slot.onclick=ev=>{
+      const b=ev.target.closest('[data-episode]');
+      if (b) inspect(links[+b.dataset.episode]);
+    };
+  }
+
+  function focusRank(box,rank) {
+    const button=box.querySelector(`.ag-entry[data-line="${rank}"]`);
+    if (!button) return;
+    button.classList.add('ag-selected');
+    button.focus({preventScroll:true});
+    scrollToSection(box);
+  }
+
   function validSummary(s) {
     const count = n=>Number.isSafeInteger(n) && n>=0;
     return s && count(s.n) && count(s.sessions) && Array.isArray(s.cases) && s.cases.length<=3 &&
@@ -225,7 +313,7 @@
         `<button data-set="${key}" data-value="${e(k)}" aria-pressed="${k===selection}">${e(text)}</button>`).join('')}</div>`;
     const retry = msg=>`<div class="ag-empty" role="alert">${e(msg)} <button data-action="retry">Retry</button></div>`;
     const multi = window.AnalogsPortfolio && window.AnalogsMulti?.create({e,day,isoDay,signed,ageTag,updateAges,plot,read,
-      historyLeg,windows:W,methods:METHODS,horizons:H,scrollToSection,refresh:()=>show()});
+      historyLeg,windows:W,methods:METHODS,horizons:H,scrollToSection,episodeList,focusRank,refresh:()=>show()});
     if (multi?.linked || location.hash.startsWith('#legs=')) state.view='multi';
     // Opening a second copied view may only change the fragment. Supersede
     // the old Worker and rendering ticket, even during a slow first fetch.
@@ -328,7 +416,20 @@
         <div><span>Forward</span>${seg('forward',H,state.forward,'Subsequent sessions')}</div>
         </div>${switches}${turn}
         ${m.projected?'<p>Credit selects the dates. Lines and moves show SPX at the last US close on or before each match.</p>':''}
-        ${+state.forward>60 && state.complete?'<p>Reranked by available history. A shorter episode may be replaced.</p>':''}`;
+        ${+state.forward>60 && state.complete?'<p>Reranked by available history. A shorter episode may be replaced.</p>':''}
+        <div class="ag-episode-slot"></div>`;
+      const h=+state.forward, minimum=state.complete?Math.max(60,h):60;
+      episodeList($('.ag-episode-slot'),dailyEpisodes(book,m.projected,h,minimum),m.last,h,
+        m.projected?'Dates use the original credit calendar. The chart shows SPX.':'',e,
+        async ({win,method,rank})=>{
+          state.win=win;
+          state.method=method;
+          store('analogs.win',win);
+          store('analogs.method',method);
+          const current=epoch+1;
+          await show();
+          if (alive() && epoch===current) focusRank($('.ag-stage'),rank);
+        });
       updateAges();
     }
 
@@ -822,5 +923,6 @@
     watch.observe(svg);
     return ()=>{ watch.disconnect(); box.removeEventListener('click',click); };
   }
-  window.MacroDeskAnalogs={render,unmount};
+  if (typeof module !== 'undefined' && module.exports) module.exports={dailyEpisodes,episodeGroups};
+  else window.MacroDeskAnalogs={render,unmount};
 })();

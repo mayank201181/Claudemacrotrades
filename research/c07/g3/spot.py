@@ -31,7 +31,15 @@ def books(folder):
     return index, assets, series
 
 
-def joint(series):
+def verify_intervals(result, refs):
+    dates = sorted(set(i for i,_ in refs))
+    assert result["n"] == len(refs) and len(result["counts"]) == len(dates)
+    through = {i:max(t for j,t in refs if i==j) for i in dates}
+    assert result["adjacent"] == sum(through[i]>j for i,j in zip(dates,dates[1:]))
+    assert result["overlaps"] == sum(i<j<through[i] for i in dates for j in dates)
+
+
+def joint(series,basket):
     keys = ("SPX", "US10Y", "DXY")
     prices = pd.DataFrame({s: series[s] for s in keys}).dropna()
     changes = prices.pct_change()*100
@@ -49,7 +57,22 @@ def joint(series):
                  for l,w in zip(legs,weights)]
         edits.append(dict(mode=mode,sizes=sizes))
     reply = json.loads(subprocess.check_output(["node",str(Path(__file__).with_name("joint.cjs"))],
-        input=json.dumps(dict(legs=legs,edits=edits)).encode()))
+        input=json.dumps(dict(legs=legs,edits=edits,basket=basket)).encode()))
+    sessions = publish.dates(basket["dates"]).astype("datetime64[ms]").astype(int)
+    for r in reply["daily"]:
+        refs = [(sessions[i],sessions[i+min(tail,r["h"])],method) for w in basket["groups"].values()
+                for method,opts in w.items() for i,_,tail in opts[str(r["m"])]["refs"]]
+        verify_intervals(r,[(i,t) for i,t,k in refs])
+        for end,n,nmethods in r["counts"]:
+            methods = [m for i,_,m in refs if i==end]
+            assert n == len(methods) and nmethods == len(set(methods))
+        print("Basket",r["h"],r["m"],"appearances/dates/adjacent",r["n"],len(r["counts"]),r["adjacent"])
+    local = reply["multi"]
+    verify_intervals(local,local["refs"])
+    for start,end in local["refs"]:
+        i,j = prices.index.get_indexer(pd.to_datetime([start,end],unit="ms"))
+        assert i>=0 and j-i==60
+    print("Multi appearances/dates/adjacent",local["n"],len(local["counts"]),local["adjacent"])
     dates = pd.to_datetime(reply["dates"],unit="ms")
     assert dates[0] == prices.index[-1] and len(dates) == 6
     for config,run in zip(edits,reply["risk"]):
@@ -88,4 +111,4 @@ if __name__ == "__main__":
     args = parser.parse_args()
     index,assets,series = books(args.edition)
     print(index["cutoff"],index["build_id"])
-    joint(series)
+    joint(series,assets["BASKET"])
