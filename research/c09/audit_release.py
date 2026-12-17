@@ -641,6 +641,10 @@ def paths():
         records = stats[q, "discovery"]
         hit = [r for r in records if r["hit"] == "True"]
         miss = [r for r in records if r["hit"] == "False"]
+        descriptions = [missed[q, "discovery", "USA", r["decision"]] for r in miss]
+        assert mapped["failure_file"] == "failure_paths.csv"
+        assert mapped["failed_episodes"] == " | ".join(
+            f"{r['decision']} to {r['end']}. {r['description']}" for r in descriptions)
         for label, group in (("hit", hit), ("miss", miss)):
             contribution = math.fsum(float(r["change"]) for r in group)/len(records)
             equal(contribution, mapped[label+"_contribution_pct"])
