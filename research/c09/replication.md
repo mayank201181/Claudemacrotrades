@@ -409,6 +409,25 @@ The 3,952 measured active observations, including continuations and early restar
 
 Run `python -I research/c09/calendar_overlap.py` to compare all 190 pairs with the published table.
 
+### What changed between active months?
+
+**Four in five continuations reused the same qualifying dates while the previous outcome was still open.** Of 3,327 measured continuing months, 3,109 reused the previous turns, 2,820 had an open preceding window and 2,646 did both. Of 139 early restarts, 73 reused the same turns and 31 overlapped the previous window. A new monthly report can arrive without supplying a new qualifying turn.
+
+| Flag on 16 December 2026 | Previous active date and status | Change in qualifying date | Earlier months of this status | Same turns | Previous outcome pending | Total lift, pp |
+|---|---|---|---:|---:|---:|---:|
+| Q10 continuing | 30 Nov continuing | None | 156 | 136 | 86 | +5.55 |
+| Q12 continuing | 30 Nov continuing | None | 259 | 244 | 259 | −0.57 |
+| Q18 continuing | 30 Nov early restart | None | 25 | 25 | 17 | +2.01 |
+| Q19 continuing | 30 Nov early restart | None | 278 | 265 | 278 | −4.13 |
+| Q01 continuing | 30 Nov fresh | None | 59 | 58 | 59 | +8.91 |
+| Q16 early restart | 30 Oct continuing | Petroleum moved from 4 Mar to 4 Nov | 6 | 0 | 6 | −21.40 |
+
+For Q18, the five continuations after a fresh signal contributed +4.04 pp, the eleven after another continuation +0.93 pp and the nine after an early restart like November −2.96 pp. For Q01, twenty continuations after a fresh signal contributed +8.31 pp. These contributions use **all** 25 or 59 months in the denominator. They split the published lift without estimating new odds. The six December rows have no outcomes.
+
+The [date ledger](repeat_history.csv.gz) looks back to the immediately preceding **active** observation, including unmeasured dates. A window ending on the decision date counts as closed. Two preceding windows lack an endpoint in the history, August 1985 for Q15 and August 1987 for Q20. The earlier [run counts](run_support.csv) instead compare with the last measured date of the **same status**. That explains Q12’s 259 open preceding active windows versus 244 open preceding continuations.
+
+Run `python research/c09/repeat_support.py` to check the ledger and [three separate breakdowns](repeat_support.csv) for all 20 questions. Within each question and status, each breakdown sums to the same original lift. Adding one breakdown to another would count the same months twice.
+
 ### Spacing of the comparison dates
 
 The historical episodes keep a strict minimum gap. The registered placebo draws dates without replacement within month and prior-day phase. It does not apply that gap. The [red team](redteam.md) observed at least one close pair in 998, 995 and 969 of 1,000 sampled sets for L1, L2 and L3. The [exact calculation](spacing.csv) counts every possible set under the same design. No market direction, test threshold or return is needed.

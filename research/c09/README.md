@@ -81,6 +81,7 @@ python -I research/c09/lookup_odds.py --market SPX --json
 | [release_evidence.csv](release_evidence.csv) | [Evidence for each assigned turn](odds_map.md#could-the-desk-have-seen-the-turn) on the 486 US onsets and 20 cut observations. The source column points to the underlying check |
 | [month_end.csv](month_end.csv) | The same 20 release windows aged to 31 December, using only information available at the cut. Category is conditional on observing the required market state, current data and a valid phase. No later market observation enters |
 | [flag_history.csv.gz](flag_history.csv.gz), [run_support.csv](run_support.csv) | All 4,192 active US month-ends through November, including 240 without measurable outcomes. The summary separates onsets, continuations and early restarts |
+| [repeat_history.csv.gz](repeat_history.csv.gz), [repeat_support.csv](repeat_support.csv) | Which qualifying turns changed since the previous active date, which windows overlapped and how each month contributed to the original lift |
 | [question_overlap.csv](question_overlap.csv) | [All 190 pairs](odds_map.md#which-flags-share-the-same-evidence) by joint dates, market windows and shared turn dates. The last four columns concern the exact pair of current statuses when both conditions are active |
 | [odds_splits.csv](odds_splits.csv), [odds_moves.csv](odds_moves.csv) | The US samples rematched within era or regime, and raw forward changes by ID |
 | [Q09 high VIX](regime_q09.svg), [regime support](regime_support.csv), [cases](regime_cases.csv), [weights](regime_weights.csv) | [Date-level contributions](replication.md#which-regimes-supplied-the-lift) for all 140 existing US regime splits and how their baselines relate to the original match |
@@ -138,6 +139,7 @@ python research/c09/evidence.py
 python research/c09/lift_breakdown.py
 python research/c09/regime_support.py --write
 python research/c09/regime_picture.py --write
+python research/c09/repeat_support.py --write
 python research/c09/revision_path.py --chart
 python research/c09/selection_chart.py
 python research/c09/primary_picture.py

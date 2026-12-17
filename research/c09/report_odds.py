@@ -242,6 +242,10 @@ def at_cut(data):
         "Q10 is in month eight, a duration reached in 12 of 26 runs with measured continuations. "
         "These counts describe dependence. They leave the original frequencies unchanged. "
         "[Run counts](run_support.csv) · [Monthly dates and comparison pools](flag_history.csv.gz)",
+        "**What changed since November?** All five continuing flags reuse their previous qualifying turns. "
+        "Historically 2,646 of 3,327 continuing months reused the same turns while the previous active "
+        "month’s outcome was still pending. Q16 restarted with a newer petroleum turn. "
+        "[Compare each repeat with its previous active date](replication.md#what-changed-between-active-months).",
         "Of 486 US onsets, 81 had a later opposing turn inside the lookback. Another 44 already had "
         "one by the decision, too recent to enter the lookback. The last known turn still opposed at "
         "least one required leg in 112 cases. For Q09 this was 9/22. For Q10 at the cut an October "
@@ -257,7 +261,7 @@ def at_cut(data):
         "used only at the cut. [All 190 pairs](question_overlap.csv)",
         "* **SPX.** A fresh Q09 and a continuing Q18 pointed in opposite directions over 21 sessions "
         "only once, in April 2022. That is also the lone case matching the three market regimes above. "
-        "Q18 had just +2.0 pp of lift across 25 continuing months. Its [3m10y flattening]"
+        "Q18 had +2.0 pp of lift across 25 continuing months. All 25 reused the preceding turn. Its [3m10y flattening]"
         "(replication.md#how-much-does-rounding-matter-for-the-curve) cleared the turn by one third of a basis "
         "point. The curve turned steeper a month later. On 31 December the original flattening will be "
         "450 days old, the last day it can qualify.\n"

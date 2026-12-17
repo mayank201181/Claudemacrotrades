@@ -397,6 +397,76 @@ def run_history():
     print("Active US samples, run ages and open horizons reconcile on all 4,192 historical flags.")
 
 
+def repeat_checks():
+    ledger = defaultdict(dict)
+    with gzip.open(ROOT/"flag_history.csv.gz", "rt") as f:
+        for r in csv.DictReader(f):
+            assert r["decision"] not in ledger[r["id"]]
+            ledger[r["id"]][r["decision"]] = r
+    for s in rows("odds_now"):
+        if s["status"] in ("continuing", "cooldown"):
+            assert s["as_of"] == CUT.isoformat()
+            ledger[s["id"]][s["as_of"]] = dict(
+                decision=s["as_of"], status=s["status"], run_start=s["run_start"],
+                turn_1=s["leg1_qualifying_turn"], turn_2=s["leg2_qualifying_turn"],
+                measured="False", hit="", match_n="", match_hits="")
+    with gzip.open(ROOT/"repeat_history.csv.gz", "rt") as f:
+        records = list(csv.DictReader(f))
+    detail = {(r["id"], r["decision"]): r for r in records}
+    assert len(detail) == len(records) == 3472
+    totals = keyed("repeat_support", "id", "status")
+    reference = keyed("run_support", "id", "status")
+    lifts = keyed("redteam_b", "id")
+    labels = ("same_turns", "new_turn", "pending", "ended", "unknown",
+              "after_fresh", "after_continuing", "after_cooldown")
+    assert set(totals) == {k for k in reference if k[1] in ("continuing", "cooldown")}
+    groups = defaultdict(list)
+    for q, observations in ledger.items():
+        days = sorted(observations)
+        for i, d in enumerate(days):
+            current = observations[d]
+            sample = "snapshot" if d == CUT.isoformat() else "history"
+            status = current["status"]
+            if status == "fresh" or (sample == "history" and current["measured"] != "True"):
+                continue
+            assert i > 0
+            previous = observations[days[i-1]]
+            check = detail.pop((q, d))
+            assert check["sample"] == sample and check["previous"] == days[i-1]
+            for key in ("status", "run_start", "turn_1", "turn_2", "hit", "match_n", "match_hits"):
+                assert check[key] == current[key]
+            for key in ("status", "turn_1", "turn_2", "end"):
+                assert check["previous_"+key] == previous[key]
+            changed = [k for k in ("1", "2") if current["turn_"+k] != previous["turn_"+k]]
+            assert check["changed_legs"] == "|".join(changed)
+            assert check["turns"] == ("new_turn" if changed else "same_turns")
+            what = "unknown" if not previous["end"] else "ended" if d >= previous["end"] else "pending"
+            assert check["prior_result"] == what
+            if sample == "snapshot":
+                assert not check["contribution_pp"]
+                continue
+            groups[q, status].append(check)
+    assert not detail and sum(map(len, groups.values())) == 3466
+    for key, t in totals.items():
+        q, status = key
+        n = len(groups[key])
+        assert n == int(t["n"]) == int(reference[key]["measured"])
+        assert t["runs"] == reference[key]["runs"]
+        pieces = defaultdict(list)
+        for r in groups[key]:
+            delta = 100*(int(r["hit"])-int(r["match_hits"])/int(r["match_n"]))/n
+            equal(delta, r["contribution_pp"])
+            for tag in (r["turns"], r["prior_result"], "after_"+r["previous_status"]):
+                pieces[tag].append(delta)
+        for tag in labels:
+            assert len(pieces[tag]) == int(t[tag])
+            equal(math.fsum(pieces[tag]) if n else "", t[tag+"_pp"])
+        equal(math.fsum(float(r["contribution_pp"]) for r in groups[key]) if n else "", t["lift_pp"])
+        if n:
+            equal(t["lift_pp"], lifts[q][status+"_lift_pp"])
+    print("Previous active turns, endpoints and contributions agree for 3,466 repeats and six current flags.")
+
+
 def neighbours():
     from statistics import median
     groups = defaultdict(list)
@@ -3006,6 +3076,7 @@ def main():
     assess()
     known_dates()
     run_history()
+    repeat_checks()
     subprocess.run([sys.executable, "-I", "-W", "error", str(ROOT/"calendar_overlap.py")], check=True)
     neighbours()
     horizon_overlap()
