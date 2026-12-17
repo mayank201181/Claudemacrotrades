@@ -18,6 +18,15 @@ MEETINGS = set("""US_FOMC_DECISION EZ_ECB UK_BOE JP_BOJ CH_SNB SE_RIKSBANK NO_NO
                    AU_RBA NZ_RBNZ KR_BOK TW_CBC IN_RBI ID_BI MY_BNM PH_BSP TH_BOT SG_MAS""".split())
 DATA = dict(CPI="CPI", HICP_FLASH="HICP", NFP="payrolls", EMPLOYMENT="jobs", LFS="jobs",
             PCE="PCE", JOLTS="JOLTS", GDP_ADV="GDP", GDP="GDP")
+INSTITUTION = {
+    "US": "Fed|Federal Reserve", "EA": "European Central Bank", "GB": "Bank of England",
+    "AU": "Reserve Bank of Australia", "NZ": "Reserve Bank of New Zealand", "CA": "Bank of Canada",
+    "JP": "Bank of Japan", "CH": "Swiss National Bank", "NO": "Norges Bank", "SE": "Riksbank",
+    "CN": "People['’]s Bank of China", "IN": "Reserve Bank of India", "ID": "Bank Indonesia",
+    "KR": "Bank of Korea", "MY": "Bank Negara Malaysia", "PH": "Bangko Sentral ng Pilipinas",
+    "SG": "Monetary Authority of Singapore", "TH": "Bank of Thailand", "TW": "Central Bank of Taiwan",
+    "MX": "Banco de M[eé]xico", "BR": "Banco Central do Brasil", "ZA": "South African Reserve Bank",
+}
 RELEASES = (
     ("PCE", r"personal income and outlays|\bpce\b"),
     ("JOLTS", r"job openings and labor turnover|\bjolts\b"),
@@ -74,6 +83,11 @@ def _published(event):
                          f"{title} {event.get('status', '')}", re.I)
     speech = re.search(r"\b(?:speech|speaks?|testif\w+|testimony|remarks|address|keynote)\b", title, re.I)
     if kind == "speech" or (kind in {"cb", "other"} and speech):
+        # A president or committee chair in the same country can be a
+        # politician. Outside an expressly central-bank item require the
+        # mapped institution in the announcement.
+        if kind != "cb" and not re.search(rf"\b(?:{BANK[country]}|{INSTITUTION[country]})\b", title, re.I):
+            return
         if not re.search(r"\b(chair(?:man|woman)?|gov(?:ernor)?|president|managing director)\b", title, re.I):
             return
         if re.search(r"\b(?:deputy|vice|assistant|regional|member|former|designate)\b", title, re.I):

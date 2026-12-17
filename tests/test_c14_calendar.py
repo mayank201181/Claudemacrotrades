@@ -92,6 +92,18 @@ def test_china_one_year_fixing_requires_a_published_date(tmp_path):
         {"kind": "meeting", "what": "LPR", "when": "2026-12-23"}]
 
 
+def test_non_bank_officials_do_not_create_a_policy_event(tmp_path):
+    _write(tmp_path, [
+        {"c": "France", "d": "2026-12-22", "k": "other", "ev": "President delivers speech"},
+        {"c": "China", "d": "2026-12-22", "k": "speech", "ev": "Chinese President Speech"},
+        {"c": "United States", "d": "2026-12-22", "k": "other", "ev": "Senate Banking Committee Chair Remarks"},
+        {"c": "Euro area", "d": "2026-12-23", "k": "other", "ev": "European Central Bank President Speaks"},
+    ])
+    assert events_for({"id": "EURUSD"}, load(tmp_path, NOW), NOW) == [
+        {"kind": "meeting", "what": "ECB speech", "when": "2026-12-23"}]
+    assert not events_for({"id": "CSI300"}, load(tmp_path, NOW), NOW)
+
+
 def test_explicit_roles_and_published_decisions_only(tmp_path):
     def event(kind, title, **extra):
         return {"c": "United States", "d": "2026-12-22", "k": kind, "ev": title, **extra}
