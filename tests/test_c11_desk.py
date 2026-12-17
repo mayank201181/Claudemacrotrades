@@ -84,7 +84,7 @@ def test_cutoffs_expiry_delayed_report_and_h4_weekend():
     assert desk.build({"cftc": cftc}, next_release - timedelta(seconds=1))["count"] == 1
     with pytest.raises(ValueError):
         desk.build({"cftc": cftc}, next_release)
-    for tab in ("countries", "technicals", "trend", "analogs"):
+    for tab in ("countries", "technicals", H4, "trend", "analogs"):
         alert = row(tab)
         alert["x"]["stale_after"] = (NOW + timedelta(seconds=30)).isoformat()
         assert desk.build({tab: source(alert)}, NOW)["count"] == 1
@@ -95,7 +95,9 @@ def test_cutoffs_expiry_delayed_report_and_h4_weekend():
     with pytest.raises(ValueError):
         desk.build({H4: intraday}, NOW + timedelta(hours=3, seconds=1))
     fri = datetime(2026, 12, 18, 23, tzinfo=UTC)
-    assert desk.build({H4: source(row(H4), built=fri)}, fri + timedelta(hours=24))["count"] == 1
+    last = row(H4, obs_date="2026-12-18")
+    last["x"].update(bar_end_utc="2026-12-18T22:00:00Z", stale_after="2026-12-21T02:00:00Z")
+    assert desk.build({H4: source(last, built=fri)}, fri + timedelta(hours=24))["count"] == 1
     for tab in ("scanner", "moves"):
         with pytest.raises(ValueError):
             desk.build({tab: source(row(tab))}, NOW + timedelta(hours=21))

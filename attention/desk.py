@@ -126,6 +126,8 @@ def _row(r, source, day, built, now):
         end = _time(extra["bar_end_utc"]).astimezone(UTC)
         if extra["frame"] != "H4" or end.date() != obs or end > built:
             raise ValueError("Bar not complete")
+        if extra.get("stale_after") and _time(extra["stale_after"]) <= now:
+            return None
     elif tab in ("trend", "technicals", "countries", "analogs"):
         if source == "technicals" and extra["frame"] not in ("D", "W"):
             raise ValueError("Wrong technical frame")
