@@ -151,7 +151,30 @@ def check_book(item, book):
     require(used == set(bounds), "Unreferenced traces")
 
 
+def check_blocks(z):
+    n = len(z["fields"])
+    require(n >= 3 and len(z["omissions"]) == n and z["pool"] >= 60, "Block coverage")
+    anchor = pd.Period(z["anchor"], freq="M")
+    require(pd.Period(z["as_of"],freq="M") == anchor and
+            pd.Period(z["last"],freq="M") < anchor-19 and
+            all(d is None or (d[:7] == z["anchor"] and d <= z["as_of"])
+                for d in z["observed"].values()), "Block dates")
+    months = [r["month"] for r in z["matches"]]
+    for r in z["matches"]:
+        require(len(r["parts"]) == n and min(r["parts"]) >= 0 and 1 <= r["rank"] <= z["pool"] and
+                math.isclose(sum(r["parts"]),r["distance2"],rel_tol=1e-10), "Block contribution")
+    for omit in z["omissions"]:
+        selected = omit["months"]
+        require(omit["retained"] == len(set(selected).intersection(months)), "Block retention")
+        for dates in (months,selected):
+            ordered = sorted(pd.Period(m,freq="M").ordinal for m in dates)
+            require(1 <= len(dates) <= 5 and min(dates)>=z["first"] and max(dates)<=z["last"] and
+                    all(b-a >= 12 for a,b in zip(ordered,ordered[1:])), "Block spacing")
+
+
 def check_page(page):
+    if "state_blocks" in page:
+        check_blocks(page["state_blocks"])
     require(2 <= len(page["lines"]) <= 8, "Missing comparison or unreadable legend")
     for i, line in enumerate(page["lines"]):
         x, y, zero = line["x"], line["y"], line["zero"]

@@ -272,6 +272,12 @@
 .ag-episode-list button { text-align:left; padding:5px 8px; font-size:12px; }
 .ag-episode-list small { font-size:11px; }
 .ag .ag-legend .ag-selected { background:var(--accent-soft); box-shadow:inset 3px 0 var(--trace); }
+.ag-blocks { margin-top:8px; }
+.ag-blocks h4 { font-size:13px; margin:12px 0 4px; }
+.ag-blocks details { border-top:1px solid var(--line); padding:4px 0; }
+.ag-blocks details summary { padding:5px 0; }
+.ag-blocks details > div { display:flex; justify-content:space-between; gap:8px; font-size:12px; padding:4px 0; }
+.ag-blocks details > div b { flex-shrink:0; font-weight:500; }
 .ag-svg path.ag-envelope { stroke: none; fill: var(--accent); opacity: .12; }
 .ag-svg path.ag-median { stroke: var(--ink); stroke-width: 2.4; stroke-dasharray: 5 4; }
 .ag-band-key { display: flex; align-items: center; gap: 4px; font-size: 12px; color: var(--muted); }

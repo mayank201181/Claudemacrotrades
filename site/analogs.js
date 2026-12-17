@@ -248,6 +248,10 @@
         tag.textContent=text;
         tag.hidden=!text;
       }
+      for (const tag of root.querySelectorAll('[data-state-day]')) {
+        const age=Math.floor((Date.now()-Date.parse(tag.dataset.stateDay))/86400000);
+        tag.textContent=age>0?` · state ${age}d old`:'';
+      }
     };
     const timer=setInterval(updateAges, 60000);
     const resume=()=>{
@@ -433,6 +437,40 @@
       updateAges();
     }
 
+    function stateBlocks(z,p) {
+      if (!z || z.anchor!==p.subtitle.slice(0,7)) return '<p>Block detail unavailable in this edition.</p>';
+      const names=z.fields.map(a=>e(a.join(' / '))), base=z.matches.length;
+      const clocks=Object.entries(z.observed).map(([k,d])=>{
+        const asset=({DXY:'DXY',Oil:'WTI','2s10s':'US2Y10Y'})[k]||'US10Y';
+        return e(k)+' · '+(d?e(day(d))+(assets.has(asset)?' '+ageTag(asset,d):''):'date unavailable');
+      });
+      const shift=x=>x?`${e(x.month)} · #${e(x.before)} → #${e(x.after)}`:'none retained';
+      const matches=z.matches.map((r,i)=>{
+        const plotted=p.lines.some(l=>l.label===`#${i+1} · ${r.month}`);
+        return `<details><summary>#${i+1} · ${e(r.month)} · d² ${e(r.distance2.toPrecision(4))}
+          ${plotted?'':' · no overlay'}</summary>
+          ${names.map((name,j)=>`<div><span>${name}</span><b>${e(r.parts[j].toPrecision(3))}
+            ${r.distance2?' · '+(100*r.parts[j]/r.distance2).toFixed(1)+'%':''}</b></div>`).join('')}</details>`;
+      }).join('');
+      const omissions=z.omissions.map((r,j)=>`<details>
+        <summary>− ${names[j]} · ${e(r.retained)}/${base} retained</summary>
+        <p>Selected · ${e(r.months.join(' · '))}</p>
+        <p>Largest pool rank move · ${shift(r.pool_shift)}</p>
+        <p>Largest retained rank move · ${shift(r.list_shift)}</p></details>`).join('');
+      return `<details class="ag-blocks"><summary>What drove the match · ${names.length} blocks</summary>
+        <p>State through ${e(day(z.as_of))}<span data-state-day="${e(z.as_of)}"></span>.
+        Revised inputs with assumed publication lags. ${z.absent.length?'Missing blocks · '+e(z.absent.map(g=>g.join(' / ')).join(', '))+'.':''}</p>
+        <p>Lag in months where used · IP 2, CPI and unemployment 1, OECD prior edition, CAPE 1, earnings 3,
+        Shiller long yield 1, fiscal balance 1 and quarterly GDP 3. Fed target applies from its dated change.</p>
+        ${clocks.length?`<p>Daily inputs · ${clocks.join(' · ')}. H.15 dates use the Treasury session clock for age.</p>`:''}
+        <h4>Contributions to squared distance</h4>
+        <p>Each block has equal weight (${(100/names.length).toFixed(1)}%). Shares show how much of each gap it explains.</p>
+        ${matches}<h4>Omit one block</h4>
+        <p>The same ${e(z.pool)} complete months (${e(z.first)} to ${e(z.last)}) enter each search.
+          Pool rank is before spacing. Retained rank is the position after spacing, among the selected dates.
+          Original chart dates stay fixed.</p>${omissions}</details>`;
+    }
+
     function otherPage(pages) {
       const v=state.view;
       let html='';
@@ -471,6 +509,7 @@
       $('.ag-local').innerHTML=html+`<select aria-label="${label}" data-input="${key}">${sel}</select>
         <div class="ag-ref">${isFixed?'Fixed comparison':input?'State':'Reference'} · ${e(day(ref.end))}${clock} ${age}</div>
         <p>${e(p.subtitle)}${older?' The reference ends a month before the state. Historical lines end their lead-in in the matched month.':''}${h15 && observed?' Lag uses the US Treasury close. H.15 publication can follow it.':''}</p>`;
+      if (v==='macro') $('.ag-local').insertAdjacentHTML('beforeend',stateBlocks(pages.find(q=>q.state_blocks)?.state_blocks,p));
       updateAges();
       return p;
     }

@@ -3,12 +3,13 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import shutil
 import subprocess
 
 import numpy as np
 import pandas as pd
 
-from analogs import packed, publish
+from analogs import macro, packed, publish
 
 
 def books(folder):
@@ -105,10 +106,78 @@ def joint(series,basket):
               "rescaled minus reference, pp",np.round(gaps,4).tolist())
 
 
+def states(folder, cache, index, series, refresh, preview):
+    from .test_blocks import reconcile
+    body = (folder/"macro.json").read_bytes()
+    assert hashlib.sha256(body).hexdigest() == index["sections"]["macro"]["rev"]
+    doc = json.loads(body)
+    assert doc["cutoff"] == index["cutoff"]
+    old = {p["id"]:p for p in doc["data"]}
+    at = pd.Timestamp(index["cutoff"])
+    day = macro._day(at)
+    src = macro._sources(cache,at,not refresh)
+    # Older public editions omit daily H.15 stamps. Restrict each replay to
+    # the unique compatible date using the prior-month change in that input
+    # alone, never the selected dates. Revised releases are not vintage data.
+    rates = dict(src["H15"])
+    for key in ("CP","TIPS"):
+        row = old["macro-broad-input-"+key]["lines"][0]
+        stop = pd.Timestamp(row["end"])
+        values = rates[key].loc[:stop]
+        base = values.loc[:stop.to_period("M").start_time-pd.Timedelta(days=1)].iloc[-1]
+        candidates = values.loc[stop-pd.Timedelta(days=7):]
+        compatible = candidates[(base-candidates-row["y"][-2]).abs()<5.1e-6]
+        if row.get("observation"):
+            stamp = pd.Timestamp(row["observation"])
+            assert stamp in compatible.index
+        else:
+            assert len(compatible)==1, "No unique compatible H.15 date"
+            stamp = compatible.index[0]
+        rates[key] = values.loc[:stamp]
+        print("H.15 compatible date",key,stamp.date())
+    # The dated US IP seed precedes the revision in the newer Countries tape.
+    # Use it for the reference month only, when both stamps and units agree.
+    country = dict(src["country"])
+    ip = json.loads(Path("countries/seed_snapshot.json").read_text())["series"]["United States/industrial_production"]
+    month = pd.Period(ip["observation_date"],freq="M")
+    if month+2 == day.to_period("M") and pd.Timestamp(ip["last_success_utc"]) <= at:
+        assert ip["unit"].startswith("% y/y") and ip["state"]=="ok"
+        country["IP"] = country["IP"].copy()
+        country["IP"].loc[month] = ip["value"]
+        print("IP seed for",month,"as of",ip["last_success_utc"])
+    x,prices = macro._features(series,{**src,"country":country,"H15":rates},day)
+    pages = []
+    for design,rank in ((macro.BROAD,False),(macro.BROAD,True),(macro.LONG,False)):
+        group = macro._panel(x,prices,day,design,rank)
+        page = group[0]
+        z = page["state_blocks"]
+        reconcile(x,z,rank)
+        recorded = old[page["id"]]
+        assert [r["label"] for r in recorded["lines"]] == [r["label"] for r in page["lines"]]
+        assert [r["note"] for r in recorded["lines"][1:]] == [r["note"] for r in page["lines"][1:]]
+        print(page["id"],"matched months",len(z["matches"]),"pool",z["pool"],"retained",
+              [r["retained"] for r in z["omissions"]])
+        pages.extend(group)
+    if preview:
+        shutil.copytree(folder,preview)
+        blob = publish.encode({**doc,"data":pages})
+        (preview/"macro.json").write_bytes(blob)
+        index["sections"]["macro"].update(rev=hashlib.sha256(blob).hexdigest(),pages=len(pages))
+        del index["build_id"]
+        index["build_id"] = hashlib.sha256(publish.encode(index)).hexdigest()[:24]
+        (preview/"index.json").write_bytes(publish.encode(index))
+        publish.verify(preview)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--edition", type=Path, required=True)
+    parser.add_argument("--macro-cache", type=Path)
+    parser.add_argument("--refresh",action="store_true")
+    parser.add_argument("--preview",type=Path,help="optional fresh local directory for renderer checks")
     args = parser.parse_args()
     index,assets,series = books(args.edition)
     print(index["cutoff"],index["build_id"])
     joint(series,assets["BASKET"])
+    if args.macro_cache:
+        states(args.edition,args.macro_cache,index,series,args.refresh,args.preview)
