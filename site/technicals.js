@@ -224,12 +224,24 @@
     function chartButton(asset) {
       return `<button type="button" class="ti-chart-button" data-chart="${safe(asset.id)}" aria-label="Open ${safe(asset.id)} chart" title="Open chart"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 3v4m0 6v5m7-13v6m0 5v5m7-19v5m0 5v6"/><path d="M3 7h4v6H3zM10 11h4v5h-4zM17 7h4v5h-4z"/></svg></button>`;
     }
+    function calendarYear(y) {
+      if (!y) return '';
+      const direction = state => ({bull:'Up',bear:'Down',neutral:'Flat'})[state] || DASH;
+      const vs = y.disagrees == null ? '' : y.disagrees ? ' · split' : ' · agree';
+      const anchor = y.start ? `${y.start} → ${y.end} · ${y.days} days` :
+        `${y.expected_start || y.anniversary || ''} ${y.missing || 'no valid match'}`;
+      const coverage = Number.isInteger(y.scheduled) ? ` · ${y.observed}/${y.scheduled} scheduled closes observed` : '';
+      const limit = y.venue ? ` · ${y.venue} · ≤${y.tolerance}d back from ${y.anniversary}` : '';
+      const fixed = y.fixed_start_utc ? '1,512 bars from ' + y.fixed_start_utc.slice(0,16).replace('T',' ') + ' UTC' : '1,512 bars unavailable';
+      return `<details class="ti-sensitivity"><summary>1Y ${direction(y.direction)} · 1,512 ${direction(y.fixed)}${vs}</summary>
+        ${safe(anchor + coverage + limit)}<br>${safe(fixed)}</details>`;
+    }
     function assetLabel(a, timeframe, h4row) {
       if (timeframe === 'H4') {
         const end = h4row?.last_bar_end_utc;
         const stamp = end ? safe(end.slice(0,16).replace('T',' ')) + ' UTC' : 'Bar time unavailable';
         return `<button type="button" class="ti-open" data-open="${safe(a.id)}" aria-label="Open ${safe(a.id)} daily asset card">${safe(a.id)}</button>
-          <small class="ti-stamp"><time>${stamp}</time></small>`;
+          <small class="ti-stamp"><time>${stamp}</time></small>${h4row?.current ? calendarYear(h4row.calendar_year) : ''}`;
       }
       const note = historyNote(a,timeframe);
       const warning = note ? '<small class="ti-warning" title="' + safe(note) + '">History caution</small>' : '';
@@ -376,7 +388,7 @@
         <div class="ti-groups" role="group" aria-label="Flagged in">${[[0,'Any candle'],[1,'Flagged last bar'],[2,'Last 2'],[3,'Last 3'],[5,'Last 5']].map(([n,l]) => `<button type="button" data-ovflip="${n}" aria-pressed="${ovFlip === n}">${l}</button>`).join('')}</div>`;
       const more = rows.length > 25 ? `<button type="button" class="ti-more" data-more="overview" aria-expanded="${show}">${show ? 'Show 25' : 'Show all ' + rows.length}</button>` : '';
       const note = '<details class="ti-guide"><summary>How strength is counted</summary><p>Strength = (bullish − bearish studies) ÷ (bullish + bearish studies) × 100. Neutral studies do not dilute it. Fresh counts studies flagged in the last 1, 2, 3 or 5 bars, including neutral flags. Only opposition on the latest bar suppresses an earlier directional flag. Descriptive only.</p></details>';
-      const h4note = frame === 'H4' ? `<p class="ti-note">4-hour bars on the New York 17:00 grid from Yahoo 60m · built ${safe(String(h4doc.generated_utc || '').slice(0,16).replace('T',' '))} UTC · ${live.length} current of ${all.length}. Rates excluded. The momentum vote uses 1,512 bars. Its calendar span varies by market and short histories omit it. XAUUSD and XAGUSD repeat the COMEX futures in GOLD_FUT and SILVER_FUT. Rows open the daily asset card.</p>${gaps}` : '';
+      const h4note = frame === 'H4' ? `<p class="ti-note">4-hour bars on the New York 17:00 grid from Yahoo 60m · built ${safe(String(h4doc.generated_utc || '').slice(0,16).replace('T',' '))} UTC · ${live.length} current of ${all.length}. Rates excluded. The momentum vote uses 1,512 bars. Its calendar span varies by market and short histories omit it. The separate 1Y check compares the same completed bar with the last scheduled local close on or before its session anniversary. A missing close stays blank. XAUUSD and XAGUSD repeat the COMEX futures in GOLD_FUT and SILVER_FUT. Rows open the daily asset card.</p>${gaps}` : '';
       return tiles + block('overview', `Market overview · ${{D:'Daily',W:'Weekly',H4:'4-hour'}[frame]} · ${rows.length} of ${live.length} current`, frameBtns + h4note + filters + note +
         `<div class="ti-ov-wrap"><table class="ti-overview" aria-label="Market overview">${head}<tbody>${body}</tbody></table></div>` + more);
     }
@@ -578,6 +590,7 @@
     host.addEventListener('click', async event => {
       const button = event.target.closest('button');
       if (!button) {
+        if (event.target.closest('.ti-sensitivity')) return;
         const row = event.target.closest('tr[data-row]');
         if (row) await openCard(row.dataset.row,row.dataset.row);
         return;

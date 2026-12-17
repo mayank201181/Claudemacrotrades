@@ -80,12 +80,7 @@ def hourly(sym):
     return df, last_trade, meta.get("symbol", sym)
 
 
-def four_hour(df, now, *, fx=False):
-    """Group hourly candles into completed 4-hour bars on the New York 17:00 grid.
-
-    Each source candle is placed by its END (start + 1 hour), so an offset candle such as a US index's 12:30-13:30
-    goes to the 13:00-17:00 bar, never into the 09:00-13:00 bar it would overrun (Codex P1 on #543). Candles not yet
-    closed are dropped, and a bar is kept only once its grid end has passed, so every candle in it has closed."""
+def _finished_hours(df, now, fx):
     if df.empty:
         return df
     ends = df.index + pd.Timedelta(hours=1)
@@ -98,8 +93,19 @@ def four_hour(df, now, *, fx=False):
         # post-close quotes and irregular ticks outside the hourly tape.
         local = df.index.tz_convert(zone).tz_localize(None)
         df = df[((local + pd.Timedelta(hours=7)).weekday < 5) & (local == local.floor("h"))]
-        if df.empty:
-            return df
+    return df
+
+
+def four_hour(df, now, *, fx=False):
+    """Group hourly candles into completed 4-hour bars on the New York 17:00 grid.
+
+    Each source candle is placed by its END (start + 1 hour), so an offset candle such as a US index's 12:30-13:30
+    goes to the 13:00-17:00 bar, never into the 09:00-13:00 bar it would overrun (Codex P1 on #543). Candles not yet
+    closed are dropped, and a bar is kept only once its grid end has passed, so every candle in it has closed."""
+    df = _finished_hours(df, now, fx)
+    if df.empty:
+        return df
+    zone = "America/New_York"
     hour = pd.Timedelta(hours=1)
     # Only hour duration is elapsed time. Build the 01/05/.../21 grid in
     # New York wall time so Sunday's DST switch cannot shift Monday's bars.
@@ -166,6 +172,8 @@ def h4_readings(bars):
 
 
 def one(asset, now):
+    from .h4_calendar import compare
+
     sym = ticker(asset["id"])
     df, last_trade, got = hourly(sym)
     bars = four_hour(df, now, fx=sym.endswith("=X"))
@@ -183,7 +191,10 @@ def one(asset, now):
         trend = trend_states(bars, cls)
     except Exception:  # noqa: BLE001
         trend = None
-    return dict(id=asset["id"], source=f"Yahoo {got} 60m -> 4h NY grid", last_bar_end_utc=last_end.isoformat(),
+    # Keep this diagnostic separate from the fixed 1,512-bar vote and its rank.
+    year = compare(asset["id"], sym, _finished_hours(df, last_end, sym.endswith("=X")),
+                   bars, readings["momentum12"]["state"])
+    return dict(id=asset["id"], calendar_year=year, source=f"Yahoo {got} 60m -> 4h NY grid", last_bar_end_utc=last_end.isoformat(),
                 last_trade_utc=last_trade.isoformat(), current=bool(is_current(cls, now, last_trade, last_end, asset["id"])), bars=len(bars),
                 confluence={k: v for k, v in conf.items() if not k.endswith("_studies")},
                 bull_studies=conf["bull_studies"], bear_studies=conf["bear_studies"],
