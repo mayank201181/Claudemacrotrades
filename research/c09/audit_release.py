@@ -301,6 +301,35 @@ def neighbours():
     print("All 23 discovery neighbourhoods reconcile with their 2,932 constituent rows.")
 
 
+def reuse():
+    groups = keyed("neighbour_support", "id")
+    distributions = keyed("distributions", "batch", "mode")
+    table = keyed("sample_reuse", "batch", "question", "mode", "scope")
+    assert len(table) == 74
+    for (batch, q, mode, scope), r in table.items():
+        count, hits = int(r["cells"]), int(r["positive"])
+        assert int(r["calendars"]) <= count
+        for name in ("clock", "matched"):
+            unique, k = int(r[name+"_unique"]), int(r[name+"_positive"])
+            assert 0 < unique <= count and k <= min(hits, unique)
+            if q:
+                assert 2*k > unique >= 5
+                assert count-unique >= int(r[name+"_same_as_anchor"])
+        if q:
+            assert r["cells"] == groups[q]["neighbours"] and r["positive"] == groups[q]["positive"]
+            assert r["calendars"] == groups[q]["distinct_neighbour_calendars"]
+        else:
+            dist = distributions[batch, mode]
+            n, tag = ("cells", "all_n") if scope == "attempted" else (scope, scope)
+            assert r["cells"] == dist[n] and r["positive"] == dist[tag+"_n_positive"]
+            if mode == "forward":
+                assert count == 2*int(r["pairs"])
+                assert int(r["pairs"]) == sum(int(r[x]) for x in ("one", "neither", "both"))
+                assert hits == int(r["one"]) + 2*int(r["both"])
+    assert int(table["0", "", "both", "rankable"]["matched_unique"]) == 3_778_695
+    print("Clock and matched-record reuse checks preserve all 23 neighbourhood majorities.")
+
+
 def publication_dates():
     dates = keyed("turn_attribution", "id", "decision")
     now = keyed("odds_now", "id")
@@ -594,6 +623,7 @@ def main():
     original_three()
     assess()
     neighbours()
+    reuse()
     publication_dates()
     paths()
     timing()

@@ -93,6 +93,8 @@ The [ledger](grid.md) fixed 16 batches, 525,424 exposures and 786 target definit
 
 Measurable requires two episodes and one free multiyear alternative. Rankable requires ten and five. Of all measurable variants 48.2% beat their controls. [Batch log and survivors](sweep_log.csv) · [Distributions](distributions.csv) · [Every cell](sweep.csv.gz) · [Aligned inference files](archive.csv) · [Cell reader](lookup_cell.py)
 
+**The 49.9% forward share is largely mechanical.** The grid includes both directions for each market. Of 1,720,692 rankable pairs, exactly one side beat its control in 1,687,136. Both were positive in 15,144 and neither in 18,412. Flat outcomes miss both sides, so the two lifts need not be exact opposites. The useful comparison holds the market direction fixed.
+
 ### How local were the three US effects?
 
 | Event family | Positive neighbours | Positive rankable neighbours | Median lift pp (IQR), including anchor | Median pp by 30–180 / 30–270 / 60–365 / 90–450 days |
@@ -104,6 +106,8 @@ Measurable requires two episodes and one free multiyear alternative. Rankable re
 Each family has majority support, but the typical variant is much weaker than its hand-picked predecessor. The longer L1 window loses even the sign. The [anchor surface](anchor_neighbours.csv) splits by filter, turn, window and depth. [Substitutes](surface.csv) include regional Fed surveys, ISM subindices, confidence, 3m10y, 5s30s, real yields and Baa against alternative assets. The [US market menu](targets.csv) includes Nasdaq-100, Russell, equal weight, yields, multiple dollar series and metals. AUD and JPY remain in the sealed diagnostic.
 
 The [date overlap audit](neighbour_support.csv) found only five distinct episode calendars across L1's 147 neighbours. Of those neighbours, 104 use precisely the same anchors as the B definition. The lead filters can still assign different hits on those dates. The L2 and L3 neighbourhoods use 38 and 23 distinct calendars respectively. The [cell table](neighbour_cells.csv) identifies all alternatives.
+
+**One filter repeats another exactly.** The first difference of a three-month moving average equals one third of the three-month change. All 335 paired turn histories matched, as did all 310 pairs with a later start. Giving identical histories one vote leaves **69/127** positive for L1, **254/371** for L2 and **246/371** for L3. The majority survives for all 20 forward questions too. Q10 even has a duplicate of the selected clock, excluded from this count. The [reuse audit](sample_reuse.csv) also groups identical target, episode, hit and matching records. Among rankable cells there were 3,778,695 distinct such records on 307,389 distinct calendars. The full original count remains in every correction.
 
 For 16 of the 20 forward questions the neighbourhood varies only the time window and horizon. The median of the 20 neighbour medians is +12.0 pp, against +31.4 pp on the selected definitions. Q09's 11 alternatives all have positive lift, but they use just four calendars. On its 22 original dates SPX was down 17 times at 21 sessions, 10 at 63 and seven at 126. [Horizon comparison](odds_map.md#how-broad-is-the-support)
 

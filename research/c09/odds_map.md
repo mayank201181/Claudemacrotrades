@@ -278,6 +278,8 @@ For Q11 the US miss cost is unobserved. The held sample has 19 misses. A one-day
 
 Median US lift is +31.4 pp on the selected definitions and +12.0 pp taking each question’s median across its other measurable definitions. Sixteen questions vary only the window and horizon. Q01, Q10, Q12 and Q13 also vary the transformation or turn rule. Even distinct definitions often share their onset dates. [All 23 neighbourhoods](neighbour_support.csv) · [Constituent discovery cells](neighbour_cells.csv)
 
+All 20 retain a majority when identical signed histories count once. Q10’s three-month change and the change in a three-month moving average give the same turns. Removing the duplicate of Q10 and counting each other clock definition once leaves 330/371 positive neighbours. [Repeated histories](sample_reuse.csv)
+
 **Q09’s eleven positive neighbours use just four date sets and one permits filter.** The 21-session result is the strongest in each window. On the same 22 dates, fewer than half the outcomes were down by 63 sessions, even though that share still beat the matched rate. Cells show downside hits / episodes and lift in pp. Shared counts measure overlap with the 30–270 day sample.
 
 | Lookback days | Shared dates | 21 sessions | 63 sessions | 126 sessions |

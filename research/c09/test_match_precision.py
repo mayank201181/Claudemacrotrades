@@ -6,6 +6,8 @@ import numpy as np
 import pytest
 
 from match_precision import EPISODE, float_tie, law, tail
+from replay_full import FORMAT
+from sample_reuse import dated, paired
 from selection_support import hit_limits, required
 
 
@@ -70,3 +72,24 @@ def test_strict_maximum_threshold():
     matched = np.array([2., 2.-1.e-12, 2.-3.e-11])
     assert required(n, matched, scores).tolist() == [7, 7, 6]
     assert required(n, matched, np.repeat([.1, .2, .3], [951, 1, 48])).tolist() == [5, 5, 4]
+
+
+def test_full_dates_and_matching_margins_determine_duplicates():
+    x = np.zeros(7, dtype=FORMAT)
+    x["n"] = [1, 2, 2, 2, 2, 2, 0]
+    a, b = (101, 1, 1, 1, 4), (500, 0, 1, 2, 4)
+    tape = np.array([a, a, b, a, b, a, b, a, (500, 0, 1, 2, 5), a, (501, 0, 1, 2, 4)], dtype=EPISODE)
+    dates, groups = dated(x, tape, np.array([1, 1, 1, 2, 1, 1, 1]))
+    assert len(set(dates[:6])) == 3 and dates[1] == dates[4]
+    assert len(set(groups[:6])) == 5 and groups[1] == groups[2]
+    assert dates[-1] == groups[-1] == -1
+
+
+def test_two_directions_can_both_beat_a_base_containing_flats():
+    x = np.zeros(6, dtype=FORMAT)
+    x["forward"], x["n"] = 1, 2
+    x["hits"] = [1, 1, 1, 0, 2, 0]
+    x["expected"] = [.8, .9, 1., .8, 1., 1.]
+    _, flags, complement, _ = paired(x, np.array([1, 1, 2, 2, 3, 3]))
+    assert flags.tolist() == [2, 0, 1]
+    assert complement.tolist() == [False, False, True]

@@ -16,6 +16,7 @@
 | [selection_support.csv](selection_support.csv), [selection_limits.csv](selection_limits.csv) | Attainable score ranges with the observed matching margins fixed, across B and for the three B anchors and 20 forward questions |
 | [anchor_neighbours.csv](anchor_neighbours.csv), [surface.csv](surface.csv) | Original event neighbourhood cuts and grouped substitute distributions |
 | [neighbour_support.csv](neighbour_support.csv), [neighbour_cells.csv](neighbour_cells.csv) | Breadth and shared dates of the three B event neighbourhoods and 20 locked US forward questions. Each summary excludes its selected cell. The constituent file also marks the selected cell |
+| [sample_reuse.csv](sample_reuse.csv) | Repeated clocks, episode dates and exact comparison records for the whole grid, each batch and all 23 neighbourhoods |
 | [shortlist.csv](shortlist.csv), [holdout.csv](holdout.csv) | The exact discovery lock, then each question's separate comparison. Map rank only changes the display order by grade |
 | [holdout_surface.csv](holdout_surface.csv) | Aggregate comparisons for every other cell by family, mode and projection. No unshortlisted individual validation result is released |
 | [odds_map.csv](odds_map.csv), [odds_now.csv](odds_now.csv) | A graded question, then its distinct reading at the cut. A blank switched_on is unknown |
@@ -76,13 +77,27 @@ python research/c09/audit_archive.py --work "$C09_WORK" --out "$C09_WORK/checked
 python research/c09/match_precision.py --work "$C09_WORK" --private "$C09_WORK/exact"
 python research/c09/audit_order.py --work "$C09_WORK"
 python research/c09/selection_support.py --work "$C09_WORK"
+python research/c09/sample_reuse.py --work "$C09_WORK"
 ```
 
 After the public replay, `python research/c09/neighbour_support.py --work "$C09_WORK"` rebuilds the two neighbourhood tables from the fixed discovery ledgers. Dates are compared as sets. The Jaccard fraction is the size of the intersection divided by the size of the union with the anchor. The calendar hash covers ascending day offsets from 1900-01-01 encoded as unsigned little-endian 16-bit integers. The event anchors use the B partition, including the shorter US PMI sample.
 
+The [reuse audit](sample_reuse.py) compares clocks within the same series and effective start using the signed ledger hash, fixing sides, any second leg, window, state and target. The matched comparison uses complete bytes for the target ID and all observed days, hits and within-stratum counts. Those counts are population, positives and anchors. Different conditions can have the same observed record and differ under rotation. For neighbourhoods, remove every copy of the selected observation under each grouping before counting alternatives once. Calendar and matched counts omit empty records. For each forward sign pair, the sum of the lifts equals the matched flat rate less the observed flat rate. Neither the number of calendars nor the number of distinct records estimates an independent trial count.
+
 From replay_blocks onward, install pandas and SciPy as well. The checks rebuild the calendar bootstrap, compare all 18 columns per cell against the compressed files, reconstruct strict 5% counts with integer arithmetic and verify the locked order. The full sequence uses about 3 GB of scratch space. It does not need the original production binaries or private inputs. The [comparison record](archive_audit.json) includes the actual release run's file digests and times. Numerical tolerances and ties are covered in the [replication note](replication.md#rebuilding-the-public-archives).
 
 The independent [observed replay](replay_full.md) and [rotation replay](replay_null.md) record the private binary stream hashes and tolerances. These reruns reconstruct discovery only. The [replication report](replication.md) covers the deeper staged source checks, numerical differences and diversity limits. [Original red team](redteam.md) · [Forward timing](redteam_b.md) · [Transfer concentration](redteam_transfer.md)
+
+### Test suite
+
+For tests requiring only public code and ledgers, the original C08 modules and Pytest, run the following in a separate scratch directory. The two omitted integration checks use the exact original daily DXY, SPX and NDX captures. With those staged, use the full suite without the filter. Neither command invokes the opening.
+
+```sh
+export C09_WORK="$(mktemp -d)"
+mkdir -p "$C09_WORK/discovery"
+git archive 8846f188b0bd13b90871bacee41f002330182bb3 research/c08 | tar -x -C "$C09_WORK"
+python -m pytest -q -W error research/c09 -k 'not test_c08_detector_equality and not test_future_endpoints_and_censor'
+```
 
 ## Source history and limits
 
