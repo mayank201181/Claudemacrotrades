@@ -276,6 +276,26 @@
       return panes.join('');
     }
 
+    function covarianceRisk(book,lines) {
+      if (!book.comparisons) return '';
+      const rows = book.comparisons.map((v,i)=>{
+        const title = `<b class="ag-line${i+1}">${e(day(lines[i+1].end))}</b>`;
+        if (!v) return `<div>${title} · withheld, incomplete, singular or zero risk</div>`;
+        const {i:a,j:b,pp} = v.largest;
+        const pair = pp===0 ? 'No covariance change' :
+          `${e(s.legs[a].symbol)} × ${e(s.legs[b].symbol)} ${signed(pp,' pp',3)}`;
+        return `<div>${title} · gap ${signed(v.rescaled-v.reference,' pp',3)}
+          <div class="ag-risk-levels">${[v.historical,v.rescaled,v.reference].map((x,j)=>
+            `<span>${['Historical','Leg-rescaled','Reference'][j]}<b>${asPct(x)}</b></span>`).join('')}</div>
+          <span>Largest pair · ${pair}</span></div>`;
+      });
+      return `<details data-table="covariance" class="ag-ma-table" open>
+        <summary>Ex-ante volatility · vs ${e(day(lines[0].end))}</summary>
+        <p>Same reference notionals and durations. Annualised over 252 sessions using 60 common returns ending on each date.
+        The gap is leg-rescaled less reference. The largest pair shows its signed contribution in volatility points.</p>
+        <div class="ag-risk-cards">${rows.join('')}</div></details>`;
+    }
+
     function page(result,book) {
       const w=result.width, h=+s.fwd, k=s.active, l=s.legs[k], bond=l.type==='bond';
       const factor=l.direction*(bond?-l.duration/100:1);
@@ -298,7 +318,7 @@
       const source=book?'Fixed notionals · no carry, fees or rebalancing':'Signed move · '+(unit==='bp'?'bp':'%');
       return {daily:true,method:s.method,title,unit:mode,native:unit,
         clock:'Common sessions from match',w,h,n:result.n,lines,source,band:book?.band,
-        extra:pairs(result,lines)+(book?contributions(book,lines,h):jointMoves(result,lines,h))};
+        extra:(book?covarianceRisk(book,lines):'')+pairs(result,lines)+(book?contributions(book,lines,h):jointMoves(result,lines,h))};
     }
 
     const field=(name,value,label,index='')=>`<input data-field="${name}" data-num="${index}"

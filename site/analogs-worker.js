@@ -254,7 +254,8 @@
         }
         return values;
       });
-      return {distance: j === t ? null : costs[j], dates: labels, moves, sigma, correlations};
+      const riskDates = dates.slice(j-RISK,j+1);
+      return {distance: j === t ? null : costs[j], dates: labels, moves, sigma, correlations, riskDates};
     });
     progress?.(100);
     return {width, kind, first: dates[0], n, lines};

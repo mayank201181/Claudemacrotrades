@@ -53,6 +53,48 @@
     return {weights, vol, shares, vols};
   }
 
+  // Only the worker's trailing 60-return moments enter these comparisons.
+  // Require positive definite correlation matrices on both clocks, even
+  // if a particular set of portfolio weights would conceal a singularity.
+  function covariance(line, legs, width) {
+    const t = line.riskDates;
+    if (t?.length!==61 || t[60]!==line.dates[width] ||
+        !t.every((d,i)=>Number.isSafeInteger(d) && d%86400000===0 &&
+          (!i || (d>t[i-1] && d-t[i-1]<=14*86400000)))) return null;
+    let pairs;
+    try { pairs = correlations(line, legs); }
+    catch { return null; }
+    const [a,b=0,c=0] = pairs;
+    if (1-a*a-b*b-c*c+2*a*b*c<=1e-12) return null;
+    return pairs;
+  }
+
+  function comparisons({lines,width}, legs, book) {
+    const ref = covariance(lines[0], legs, width);
+    const u = book.vols.map((vol,i)=>vol*book.weights[i]/100);
+    return lines.slice(1).map(line=>{
+      const rho = covariance(line, legs, width);
+      if (!ref || !rho || !positive(book.vol)) return null;
+      const x = u.map((v,i)=>v*line.sigma[i]/lines[0].sigma[i]);
+      let historical = x.reduce((s,v)=>s+v*v,0), scaled = u.reduce((s,v)=>s+v*v,0);
+      const changes = [];
+      for (let i=0; i<u.length; i++) for (let j=i+1; j<u.length; j++) {
+        const k = changes.length;
+        historical += 2*x[i]*x[j]*rho[k];
+        scaled += 2*u[i]*u[j]*rho[k];
+        changes.push({i,j,variance:2*u[i]*u[j]*(rho[k]-ref[k])});
+      }
+      if (!positive(historical) || !positive(scaled)) return null;
+      const rescaled = Math.sqrt(scaled);
+      // Convert signed covariance terms to vol points. They sum to
+      // rescaled vol minus reference vol by the difference of squares.
+      const pairs = changes.map(({i,j,variance})=>({i,j,pp:variance/(rescaled+book.vol)}));
+      if (!pairs.every(p=>finite(p.pp))) return null;
+      const largest = pairs.reduce((a,b)=>Math.abs(a.pp)>=Math.abs(b.pp)?a:b);
+      return {historical:Math.sqrt(historical),rescaled,reference:book.vol,largest,pairs};
+    });
+  }
+
   function overlay(line, reference, width, horizon, exposure, rescale) {
     const isRef = line===reference;
     const length = line.moves[0].length;
@@ -118,7 +160,7 @@
     const book = risk(lines[0], legs, factors, mode, target);
     const exposure = factors.map((f,i) => f * (book.weights[i]/100));
     const paths = lines.map(l => overlay(l, lines[0], width, horizon, exposure, rescale));
-    return {...book, paths, band:envelope(paths.slice(1), width, horizon)};
+    return {...book, paths, band:envelope(paths.slice(1), width, horizon), comparisons:comparisons(result,legs,book)};
   }
 
   const api = {calculate, correlations};
