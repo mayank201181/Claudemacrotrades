@@ -39,6 +39,14 @@ def test_refits_match_direct_omission_and_no_new_primary_classifications():
     rows = lag.rows_out(res, raw, "bp", None, {})
     lag.audit({"rates": {"1Y": rows}})
     json.dumps(rows, allow_nan=False)
+    altered = rows[0]["h"]["1w"]["without"]
+    altered["quotes"] = [1.]
+    with pytest.raises(AssertionError):
+        lag.audit({"rates": {"1Y": rows}})
+    del altered["quotes"]
+    altered["peers"] = 2
+    with pytest.raises(AssertionError):
+        lag.audit({"rates": {"1Y": rows}})
 
 
 def test_observed_endpoints_and_insufficient_coverage():

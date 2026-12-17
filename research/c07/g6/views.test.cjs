@@ -55,6 +55,23 @@ test('age, mismatched factor order and invalid samples fail visibly', async t =>
   assert.equal(el.querySelector('.dv-peer'), null);
 });
 
+test('zero complete classes, sparse peers and mixed session pairs leave the rest visible', async t => {
+  const docs = structuredClone(source);
+  const eu = docs.flows.matched_4w.origins.Europe;
+  eu.matched = 0;
+  ++eu.excluded;
+  eu.reported_delta = null;
+  for (const h of Object.values(docs.laggards.rates['1Y'][0].h)) {
+    h.observed = {peers:2, weeks:30, n:50, z:999, changed:true};
+    h.without = {reason:'under 3 peers'};
+  }
+  nk(docs).tokyo.rows[0].prior_last = nk(docs).tokyo.to;
+  const el = await replay(t, docs);
+  assert.match(el.querySelector('.eqf-more').textContent, /No complete class/);
+  assert.match(el.querySelector('.dv-detail').textContent, /Tokyo comparison withheld.*Rolling vs frozen/s);
+  assert.doesNotMatch(el.querySelector('.dv-peer').textContent, /999|classification changed/);
+});
+
 if (process.env.C07_PHONE) test('expanded comparisons fit at 390 px in each theme', async t => {
   const browser = await require('playwright').chromium.launch();
   t.after(() => browser.close());

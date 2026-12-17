@@ -534,6 +534,21 @@ def audit(doc):
         elif isinstance(x, float):
             assert math.isfinite(x), "non-finite number"
     walk(doc)
+    for batch in [doc.get("fx", []), *doc.get("rates", {}).values()]:
+        for row in batch:
+            for v in row.get("h", {}).values():
+                if not ("without" in v or "observed" in v):
+                    continue
+                assert 0 < v["current"] <= v["eligible"] < 80
+                assert v["largest"] != row["key"] and v["date"] <= v["panel_date"]
+                for q in (v["without"], v["observed"]):
+                    samples = {"n", "peers", "weeks"}
+                    if "reason" in q:
+                        assert set(q) <= samples | {"reason"}
+                    else:
+                        assert set(q) == samples | {"z", "flag", "changed"}
+                        assert q["peers"] >= 3 and min(q["weeks"], q["n"]) >= 30
+                        assert q["changed"] == (q["flag"] != v["flag"])
     assert len(json.dumps(doc)) < 300_000, "laggards.json too large"
 
 

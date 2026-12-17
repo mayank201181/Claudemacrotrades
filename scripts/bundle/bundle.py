@@ -292,9 +292,11 @@ def peer_comparison(rows, today):
         return type(value) in (int, float) and abs(value) < 100
 
     def refit(q):
-        if q.get("peers", 0) < 3 or min(q.get("weeks", 0), q.get("n", 0)) < 30 or not score(q.get("z")):
-            return "withheld"
-        return f2(q["z"]) + (" (class changed)" if q.get("changed") else "")
+        if (q.get("reason") or q.get("peers", 0) < 3 or
+                min(q.get("weeks", 0), q.get("n", 0)) < 30 or not score(q.get("z"))):
+            return "withheld", False
+        changed = q.get("changed") is True
+        return f2(q["z"]) + (" (class changed)" if changed else ""), changed
 
     candidates = []
     for r in rows:
@@ -303,15 +305,16 @@ def peer_comparison(rows, today):
                 key, largest, day = r["key"], v["largest"], v["panel_date"]
                 current, eligible = v["current"], v["eligible"]
                 if (h not in ("1w", "1m", "3m") or r.get("flag") == "stale" or
+                        (r.get("trigger") or {}).get("status") == "STALE" or
                         not all(re.fullmatch(r"[A-Z0-9 ]{1,18}", k) for k in (key, largest)) or
                         not (type(current) is type(eligible) is int and 0 < current <= eligible <= 100) or
                         day != r["obs_date"] or dt.date.fromisoformat(day) > today or fresh(day, today) != "current"
                         or not score(v["z"])):
                     continue
-                a, b = refit(v["without"]), refit(v["observed"])
+                (a, changed_a), (b, changed_b) = refit(v["without"]), refit(v["observed"])
                 text = (f"Peer check {key} {h} through {day}, {current}/{eligible} peers, residual z {f2(v['z'])}, "
                         f"without {largest} {a}, observed only {b}")
-                candidates.append(("class changed" in text, abs(v["z"]), text))
+                candidates.append((changed_a or changed_b, abs(v["z"]), text))
             except (KeyError, ValueError, TypeError, AttributeError):
                 continue
     return max(candidates)[-1] if candidates else None

@@ -189,18 +189,21 @@
   }
 
   function peerView(rows, expired, esc) {
+    const usable = q => ok(q?.z) && q.peers >= 3 && q.weeks >= 30 && q.n >= 30 && !q.reason;
     const detail = (q) => {
       const sample = ok(q?.n) ? ` · ${q.peers | 0} peers · ${q.weeks | 0} weeks / ${q.n | 0} moves` : '';
-      if (!ok(q?.z) || !(q.peers >= 3 && q.weeks >= 30 && q.n >= 30)) return `— ${esc(q?.reason || 'unavailable')}${sample}`;
+      if (!usable(q)) return `— ${esc(q?.reason || 'unavailable')}${sample}`;
       const label = `${s(q.z)}σ · ${esc(q.flag || 'none')}`;
       return (q.changed ? `<b class="dv-hi">changed · ${label}</b>` : label) + sample;
     };
     const markets = [];
     for (const r of rows) {
       if (expired(r) || r.flag === 'stale' || r.trigger?.status === 'STALE') continue;
-      const tests = Object.entries(r.h || {}).filter(([, v]) => v?.observed && v.without);
+      const tests = Object.entries(r.h || {}).filter(([, v]) => v?.observed && v.without &&
+        v.current > 0 && v.current <= v.eligible && v.date === r.obs_date &&
+        v.date <= v.panel_date && Date.parse(v.panel_date) <= Date.now());
       if (!tests.length) continue;
-      const changed = tests.some(([,v]) => v.without.changed || v.observed.changed);
+      const changed = tests.some(([,v]) => [v.without,v.observed].some(q => usable(q) && q.changed));
       markets.push(`<details class="dv-peer"><summary><b>${esc(r.label || r.key)}</b> ${through(r.obs_date, esc)}
         ${changed ? '<b class="dv-hi">classification changed</b>' : ''}</summary>
         ${tests.map(([h,v]) => `<p><b>${esc(h)} · ${s(v.z)}σ · ${esc(v.flag || 'none')}</b>

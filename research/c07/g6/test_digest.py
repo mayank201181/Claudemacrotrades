@@ -1,5 +1,6 @@
 """Offline publisher → digest replay. Executable as the synthetic site fixture too."""
 from contextlib import redirect_stderr
+from datetime import timedelta
 from io import StringIO
 import json
 from pathlib import Path
@@ -45,9 +46,9 @@ def test_digest_comparisons(monkeypatch):
     assert all(str(now.date()) in s for s in lines[:2])
     assert all(docs["flows"]["week_end"] in s for s in lines[2:])
     assert any("Peer check" in s and "class changed" in s for s in bundle.laggards(today))
-    old = today + d.timedelta(days=10)
+    old = today + timedelta(days=10)
     assert not any("Peer check" in s for s in bundle.laggards(old))
-    assert all("STALE" in s for s in deskpack.driver_comparisons(old, now + d.timedelta(days=10)))
+    assert all("STALE" in s for s in deskpack.driver_comparisons(old, now + timedelta(days=10)))
     docs.clear()
     assert all("unavailable" in s for s in deskpack.driver_comparisons(today, now))
 
