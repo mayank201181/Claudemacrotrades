@@ -106,8 +106,8 @@ def test_one_row_per_market_and_full_counts_before_truncation():
     result = strip.build(labels, native)
     assert result["class_counts"] == {"fx": 9, "rates": 1, "equities": 1}
     assert result["count"] == 11 and result["n_stale"] == 1
-    assert len({r["id"] for r in result["rows"]}) == 10
-    assert all(not r["stale"] for r in result["rows"])
+    assert len({r["id"] for r in result["rows"]}) == 11
+    assert [r["stale"] for r in result["rows"]].count(True) == 1
 
 
 def test_price_free_and_optional_publication(tmp_path, monkeypatch, capsys):

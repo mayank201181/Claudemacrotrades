@@ -29,7 +29,7 @@ Times are SGT. "Both" = the Fable and Opus Takeaways (every rule in force is sco
 | Astra study base rates | `scripts/deskpack/build_reference.py` from `astra_results/VERIFICATION_*.md` (re-run when a new Astra result is verified) | static | `scripts/deskpack/desk_reference.md` on `main` | both | R62 desk pack, section R |
 | Prediction markets | Claude feeder `trig_019jXUYg…` | 06:20 | Drive `predmkt_latest` | both | R12 |
 | MSD brief | Claude task `trig_01RrYqBa…` | 06:30 | email | both | spec 1.11 |
-| Desk attention top 10 | GitHub workflow `attention.yml` after the morning marker | before 06:40 | `attention-data/desk_attention.json` and `desk_attention.txt` | all five Takeaways | desk pack B and bundle 2g, one dated edition |
+| Desk attention top 50 (digest prints 20) | GitHub workflow `attention.yml` after the morning marker | before 06:40 | `attention-data/desk_attention.json` and `desk_attention.txt` | all five Takeaways | desk pack B and bundle 2g, one dated edition |
 | Market pack | Claude feeder `trig_01TLpx3Z…` | 06:38 | Drive `market_pack_latest` | both | spec 2.1, R53 last look |
 | Morning input bundle (read list of every input + dashboard tabs + small Claude scans; same facts for all five) | Claude feeder (feeder thread, `feeder.py bundle`) | 06:46 | Drive `input_bundle_latest` | all five Takeaways | Fable and Opus rule, Gemini prompts, Pipeline Neon; `docs/bundle.md` |
 | Closes snapshot (market pack A + self-check + K: the desk's one set of closes) | Claude feeder (feeder thread, `feeder.py closes`) | 06:04 | Drive `closes_latest` | Gemini Marker, Carbon, Neon, Gemini digests and USD pulses, Pipeline Neon (from 15 Dec, side by side to 21 Dec) | their prompts; `docs/closes.md` |

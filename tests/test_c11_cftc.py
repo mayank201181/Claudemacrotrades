@@ -63,13 +63,13 @@ def test_surge_below_extreme_threshold():
     assert row["signal"] == "SURGE"
 
 
-def test_identical_group_flags_count_one_contract_and_cap_at_ten():
+def test_identical_group_flags_count_one_contract_and_cap_at_fifty():
     table, hist = edition()
     market, series = table["rows"][0], hist["JPY"]
     market["g"]["am"], series["am"] = market["g"]["lev"], series["lev"]
-    table["rows"] = [dict(market, key=f"M{i}") for i in range(12)]
+    table["rows"] = [dict(market, key=f"M{i}") for i in range(52)]
     doc = build(table, {m["key"]: series for m in table["rows"]})
-    assert doc["count"] == 12 and len({r["id"] for r in doc["rows"]}) == 10
+    assert doc["count"] == 52 and len({r["id"] for r in doc["rows"]}) == 50
 
 
 def test_release_boundary_and_missed_release():

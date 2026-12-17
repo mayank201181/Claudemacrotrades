@@ -65,7 +65,7 @@ READ_LIST = [
      "predmkt/predmkt_latest.md"),
     ("Study leads (desk studies, scanner, seasonals, CFTC, analogs)", "Claude task", "06:31",
      f"Drive study_leads_latest in {DRIVE}; inline in section 3", "study_leads/leads/study_leads_*.txt"),
-    ("Desk attention top 10 (unusual vs own history)", "GitHub attention.yml", "before 06:40",
+    ("Desk attention top 20 of 50 (unusual vs own history)", "GitHub attention.yml", "before 06:40",
      "attention-data/desk_attention.txt, inline in section 2g B", None),
     ("Market pack (price action A-L incl. futures, DTCC vol, dollar drivers, Asia rates, laggards, facts block)",
      "Claude feeder", "06:38", f"Drive market_pack_latest in {DRIVE}", "marketpack/market_pack_latest.md"),

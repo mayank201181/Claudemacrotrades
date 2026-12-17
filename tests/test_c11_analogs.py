@@ -156,7 +156,7 @@ def test_optional_edition_is_bound_to_the_index_and_rejects_extra_data(tmp_path,
     sidecar = out / "attention.json"
     index = json.loads(index_path.read_bytes())
     doc = json.loads(sidecar.read_bytes())
-    assert len(doc["rows"]) == min(10, doc["count"]) > 0
+    assert len(doc["rows"]) == min(50, doc["count"]) > 0
     assert len({r["id"] for r in doc["rows"]}) == len(doc["rows"])
     assert doc["built_at"] == index["cutoff"] and doc["as_of"] == index["as_of"]
 
@@ -173,7 +173,7 @@ def test_optional_edition_is_bound_to_the_index_and_rejects_extra_data(tmp_path,
     top = doc["rows"][0]["id"]
     subset = [r for r in index["universe"] if r["symbol"] != top]
     lower = scanner.build(source, dict(index, universe=subset))
-    assert lower["count"] == doc["count"] - 1 and len(lower["rows"]) == 10
+    assert lower["count"] == doc["count"] - 1 and len(lower["rows"]) == min(50, lower["count"])
     reject(publish.encode(dict(doc, count=lower["count"])))
     reject(publish.encode(dict(doc, rows=lower["rows"])))
     reject(b'{"rows":[1,2,3],' + publish.encode(doc)[1:], "Duplicate attention field")

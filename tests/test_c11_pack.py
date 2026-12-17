@@ -20,7 +20,7 @@ def edition(n):
     return "\n".join([f"DESK ATTENTION | {BUILT.isoformat()} | {n} item{'s' if n != 1 else ''}", *rows])
 
 
-@pytest.mark.parametrize("n", [0, 1, 10])
+@pytest.mark.parametrize("n", [0, 1, 20])
 def test_same_edition_once_in_each_consumer(monkeypatch, capsys, tmp_path, n):
     text = edition(n) + "\n"
     reads = []
@@ -62,11 +62,11 @@ def test_exact_age_limit_and_future_edition(monkeypatch):
 
 
 @pytest.mark.parametrize("text", [
-    "", "error", edition(11), edition(2).splitlines()[0],
+    "", "error", edition(21), edition(2).splitlines()[0],
     edition(1).replace("+08:00", ""), edition(1).replace("1. ", "2. "),
     edition(1).replace("1. 2024-01-04", "1. 2024-01-05"),
     edition(1).replace("1. 2024-01-04", "1. 2023-02-29"),
-    edition(1) + "\nextra line", edition(1) + "\x00", edition(1).ljust(2501)
+    edition(1) + "\nextra line", edition(1) + "\x00", edition(1).ljust(5001)
 ])
 def test_refuse_malformed_editions(monkeypatch, text):
     monkeypatch.setattr(dp, "get", lambda *a, **kw: text)
@@ -81,13 +81,13 @@ def test_wire_and_character_bounds_and_outage(monkeypatch):
             sizes.append(size)
             return super().read(size)
 
-    good = edition(1).ljust(2500, "𝛔")
+    good = edition(1).ljust(5000, "𝛔")
     monkeypatch.setattr(dp.urllib.request, "urlopen", lambda *a, **kw: Stream(good.encode()))
     result = dp.attention_section(CUT)
-    assert len(result) <= 2500 and result.endswith(good.splitlines()[1])
-    monkeypatch.setattr(dp.urllib.request, "urlopen", lambda *a, **kw: Stream(b"x" * 20000))
+    assert len(result) <= 5000 and result.endswith(good.splitlines()[1])
+    monkeypatch.setattr(dp.urllib.request, "urlopen", lambda *a, **kw: Stream(b"x" * 40000))
     assert "unavailable" in dp.attention_section(CUT)
-    assert sizes == [10001, 10001]
+    assert sizes == [20001, 20001]
 
     def fail(*a, **kw):
         raise TimeoutError("Never echo this detail")

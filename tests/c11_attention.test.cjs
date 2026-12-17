@@ -64,9 +64,9 @@ function setup(t,files={}) {
   return {w,el,hits,store,render,advance,create,query,all,leave:()=>{active=false;}};
 }
 
-test('phone starts at five, all values are text, stale rows follow current and expand survives filtering',async t=>{
+test('strip starts at twenty, all values are text, stale rows follow current and expand survives filtering',async t=>{
   const {el,create,query,all,advance} = setup(t);
-  const rows = Array.from({length:10},(_,i)=>row('trend','A'+i,{},{
+  const rows = Array.from({length:30},(_,i)=>row('trend','A'+i,{},{
     score:i===0?100:99-i,stale:i===0,age:i===0?1:0,
   }));
   rows[1].label = '<img onerror="failure">';
@@ -77,7 +77,7 @@ test('phone starts at five, all values are text, stale rows follow current and e
   const mount = create('trend'), show=()=>mount(el,[source(rows)],r=>{jumped=r.id;});
   show();
   await settle();
-  assert.equal(all('.at-row:not([hidden])').length,5);
+  assert.equal(all('.at-row:not([hidden])').length,20);
   assert.equal(query('.at-more').getAttribute('aria-expanded'),'false');
   assert.equal(query('.at-row .at-label').textContent,rows[1].label);
   assert.equal(query('img,a'),null);
@@ -86,15 +86,15 @@ test('phone starts at five, all values are text, stale rows follow current and e
   query('.at-row').click();
   assert.equal(jumped,'A1');
   query('.at-more').click();
-  assert.equal(all('.at-row:not([hidden])').length,10);
+  assert.equal(all('.at-row:not([hidden])').length,30);
   assert.equal(query('.at-more').getAttribute('aria-expanded'),'true');
   assert.match(query('.at-stale').textContent,/A0.*stale.*1 session old/);
   show();
   advance(hour);
-  assert.equal(all('.at-row:not([hidden])').length,10);
+  assert.equal(all('.at-row:not([hidden])').length,30);
   assert.equal(all('.at-stale').length,2);
   query('.at-more').click();
-  assert.equal(all('.at-row:not([hidden])').length,5);
+  assert.equal(all('.at-row:not([hidden])').length,20);
 });
 
 test('no reads before activation, late requests cannot paint another edition or run a jump',async t=>{

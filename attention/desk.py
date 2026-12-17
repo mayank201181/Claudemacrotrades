@@ -20,7 +20,7 @@ from zoneinfo import ZoneInfo
 from cftc_live.schedule import expected_report
 from .feeds import last_close
 from .hybrid import top_rows
-from .score import report, session_age, write_report
+from .score import TOP, report, session_age, write_report
 
 SGT = ZoneInfo("Asia/Singapore")
 RAW = "https://raw.githubusercontent.com/mayank201181/Claudemacrotrades"
@@ -43,6 +43,8 @@ ALIASES = {
 FIELDS = "tab id label signal score pctl z chg_1w_sd chg_1m_sd obs_date age stale reason".split()
 EXTRAS = "instrument n z_plain depth rarity magnitude significance frame study metric group bar_end_utc stale_after original_signal pctl_metric".split()
 MAX_BYTES = 2_000_000
+DIGEST = 20          # rows printed for the Takeaways (desk_attention.txt); the JSON keeps TOP
+BUDGET = 5000        # characters for those rows
 
 
 def canonical(key):
@@ -156,7 +158,7 @@ def _source(source, doc, now):
     else:
         built, count, rows = _time(doc["built_at"]), doc["count"], doc["rows"]
         if (not isinstance(rows, list) or type(count) is not int or count < 0
-                or len(rows) != min(count, 10) or built > now or day > built.astimezone(SGT).date()):
+                or len(rows) != min(count, TOP) or built > now or day > built.astimezone(SGT).date()):
             raise ValueError("Invalid source envelope")
         # CFTC releases follow their own holiday calendar. Weekly Analogs has
         # per-market expiry. Mirror the site's weekend rule for the hourly feed.
@@ -212,15 +214,20 @@ def build(docs, now):
         flags[key].add(row["tab"])
         best.setdefault(key, row)
     # Fix the winner *before* applying the cap: no lower-ranked duplicate can
-    # reintroduce an item crowded out of the winning tab's four slots.
-    for key, row in best.items():
-        tab = row["tab"]
-        if counts[tab] == 4:
-            continue
-        counts[tab] += 1
-        result.append(dict(row, also_flagged_by=sorted(flags[key] - {tab})))
-        if len(result) == 10:
-            break
+    # reintroduce an item crowded out of the winning tab's slots. Any one tab holds at most
+    # 40% of the digest top 20 (8) and of the full list of 50 (20); rows held back in the
+    # first pass compete again for ranks 21-50.
+    taken = set()
+    for size, cap in ((DIGEST, DIGEST * 2 // 5), (TOP, TOP * 2 // 5)):
+        for key, row in best.items():
+            tab = row["tab"]
+            if key in taken or counts[tab] >= cap:
+                continue
+            taken.add(key)
+            counts[tab] += 1
+            result.append(dict(row, also_flagged_by=sorted(flags[key] - {tab})))
+            if len(result) == size:
+                break
     return dict(as_of=str(now.date()), built_at=now.isoformat(timespec="seconds"),
                 sources=sources, count=len(result), rows=result)
 
@@ -230,7 +237,8 @@ def _short(s, k):
 
 
 def render(doc):
-    n = len(doc["rows"])
+    rows = doc["rows"][:DIGEST]
+    n = len(rows)
     head = f"DESK ATTENTION | {doc['built_at']} | {n} item{'s' if n != 1 else ''}"
     omitted = [k for k, v in doc["sources"].items() if v["state"] != "ok"]
     if omitted:
@@ -238,7 +246,7 @@ def render(doc):
     lines = [head]
     # Reserve all dates, ranks, labels, scores and corroborating sources first.
     parts = []
-    for i, r in enumerate(doc["rows"], 1):
+    for i, r in enumerate(rows, 1):
         s = f"{i}. {r['obs_date']} {NAMES[r['tab']]} · {_short(r['label'], 62)} · {r['signal']} {r['score']:.1f}/100"
         # Most tab reasons already include the percentile. Hybrid's reason
         # describes the change in probabilities, not its historical percentile.
@@ -246,13 +254,13 @@ def render(doc):
             s += f" · {r['x']['pctl_metric']} p{r['pctl']:.1f}"
         other = ", ".join(NAMES[k] for k in r["also_flagged_by"])
         parts.append((s + " · ", r["reason"], " · also flagged by " + other if other else ""))
-    space = 2500 - len(head) - 1 - sum(len(a) + len(c) + 1 for a, _, c in parts)
+    space = BUDGET - len(head) - 1 - sum(len(a) + len(c) + 1 for a, _, c in parts)
     for i, (a, b, c) in enumerate(parts):
         why = _short(b, space // (n-i))
         lines.append(a + why + c)
         space -= len(why)
     text = "\n".join(lines) + "\n"
-    if len(text) > 2500:
+    if len(text) > BUDGET:
         raise ValueError("Desk edition exceeds the digest budget")
     return text
 

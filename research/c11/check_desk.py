@@ -19,7 +19,7 @@ def check(root, out):
     cut = datetime.fromisoformat(actual["built_at"])
     docs = desk.collect(root)
     assert desk.build(docs, cut) == actual
-    assert len(text) <= 2500 and text == desk.render(actual)
+    assert len(text) <= desk.BUDGET and text == desk.render(actual)
     def local(path, *a, **kw):
         if path == deskpack.ATTENTION_PATH:
             return text
