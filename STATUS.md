@@ -2054,6 +2054,14 @@ a compliance view). Details in `docs/history.md`.
     4.7 (4.54/4.6), regular pay 3.4 (3.43): consensus beat the model on CPI, as C02b said.
     D03 17 Dec (PR #671, 8 topics) and C10 MoF intervention odds (launched 17:53 SGT, for the BoJ deep dive). Owner
     lifted the 30-point usage stop on 17 Dec ("don't worry about usage").
+    17 Dec 2026 evening: D03 acked "Seen" (no test). C10 MoF intervention odds done 19:54 SGT (draft PR #673, kept
+    unmerged; definitions committed before outcomes, scope research/c10): 2.4%/12.3%/22.6% in 1/5/10 sessions from
+    162.17, 5-session peak ~17.8% near 163.5; model over-forecasts out of sample (7.7% vs 3.4%), use as a risk ranking;
+    he allowed Codex to add GDELT, BoJ, BLS and the NDL archive to the environment's allowed hosts (card yes 19:34 SGT).
+    His ask 19:40 SGT: split event reactions by PRE-EVENT price action (1w/1m move, trend, 2y, CFTC) plus nearest past
+    setups; now a standard step of the daily batch. Quick BoE check: priced hikes after GBPUSD rose the prior week fell
+    10/11, after it fell 5/9. C12 study launched 19:42 SGT (brief astra_tasks/C12_preevent_price_action_conditioning.md,
+    PR #674; output branch astra/c12-preevent, draft PR #676). Open: verify C12; C10 refresh after BoJ if he picks it.
 
 79. **Deep dive: AMFX-style forward-looking analysis from the desk (14 Dec 2026; owner's ask, thread "Make Fable write
     AMFX-style analysis").** Gap found in the 14 Dec Fable edition: breadth without one argued setup; the week's biggest
