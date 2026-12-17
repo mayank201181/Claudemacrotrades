@@ -1946,6 +1946,7 @@ def main():
     assess()
     known_dates()
     run_history()
+    subprocess.run([sys.executable, "-I", "-W", "error", str(ROOT/"calendar_overlap.py")], check=True)
     neighbours()
     horizon_overlap()
     reuse()

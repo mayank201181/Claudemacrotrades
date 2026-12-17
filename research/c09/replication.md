@@ -267,6 +267,14 @@ These [case counts](control_support.csv) correspond to N > K, then also 0 < H < 
 
 Q09's 658 covered dates include 229 with positive weight. The match already assigns 51.9% to drawdowns and 39.6% to dates with the full condition active. Only 39.1% match the respective transitions. After requiring those transitions, the ten new drawdowns have nine groups. Seven have no spare dates. Both 30 November 2000 and 30 November 1973 missed. In August with rising IP, the 1981 and 1990 cases both hit and the sole spare date in 1973 missed. That leaves 100 × (2 − 4/3)/22 = **3.03 points** from the ten entries. The remaining **17.25 points** come from the twelve cases in which SPX was already in drawdown. Low variation limits what we can learn about the current setup.
 
+### Repeated dates within the map
+
+The [overlap counts](question_overlap.csv) use only the dates, direction labels, run status and availability of a terminal date in the existing US records. The 486 measured fresh onsets land on 318 dates. At least two questions turned on together on 115 of those dates. Treating the same market, decision and terminal date as one window leaves 442 windows. Of those, 37 appear more than once, covering 81 onsets. Two have opposite directions, Q09 and Q18 in August 1998 and August 2011. Even the 442 distinct windows can overlap in time.
+
+The 3,952 measured active observations, including continuations and early restarts, reduce to 3,135 windows. The `both_active` column includes dates without endpoints. `both_measured` requires both endpoints. `same_window` also requires the same market and end date. `common_fresh_turns` counts distinct identical input IDs, sides and release dates among measured onsets, even if the two decision dates differ. `cut_pair_dates` gives every date in the [recorded history](flag_history.csv.gz) with the two statuses present at the cut, provided both were on. It does not match the ages of the runs. None of these counts evaluates a new combination of signals.
+
+Run `python -I research/c09/calendar_overlap.py` to compare all 190 pairs with the published table.
+
 ### Spacing of the comparison dates
 
 The historical episodes keep a strict minimum gap. The registered placebo draws dates without replacement within month and prior-day phase. It does not apply that gap. The [red team](redteam.md) observed at least one close pair in 998, 995 and 969 of 1,000 sampled sets for L1, L2 and L3. The [exact calculation](spacing.csv) counts every possible set under the same design. No market direction, test threshold or return is needed.

@@ -192,6 +192,14 @@ def at_cut(data):
     active = now[now.status.isin(["fresh", "continuing", "cooldown"])]
     assert Counter(now.status) == dict(fresh=1, continuing=5, cooldown=1, unknown=7, inactive=6)
     benchmark = active.set_index("id").loc["Q12"]
+    pairs = data["pairs"]
+    assert pairs.loc[("Q09", "Q18"), "cut_pair_dates"] == "2022-04-29"
+    assert pairs.loc[("Q12", "Q16"), "cut_pair_same_window"] == 5
+    assert pairs.loc[("Q01", "Q10"), "cut_pair_measured"] == 11
+    assert pairs.loc[("Q09", "Q13"), "both_fresh_measured"] == 0
+    assert pairs.loc[("Q09", "Q13"), "same_window"] == 23
+    assert pairs.loc[("Q02", "Q05"), "same_fresh_window"] == 16
+    assert pairs.loc[("Q05", "Q14"), "common_fresh_turns"] == 18
     assert (benchmark.analogue_n, benchmark.analogue_runs, benchmark.analogue_runs_reaching_age,
             benchmark.run_month_number, benchmark.analogue_current_run, benchmark.analogue_prior_open
             ) == (259, 23, 2, 28, 20, 244)
@@ -225,9 +233,24 @@ def at_cut(data):
         "reversal had itself reversed by 17 November. [Trace every decision](turn_attribution.csv).",
         "The grade belongs to the fresh condition. For continuations the counts are active months following "
         "another active month. Cooldown counts restarts too close to the previous retained onset. "
-        "Both sets of months may overlap. For example, the opposing SPX reading in Q18 is continuing, "
-        "with only +2.0 pp of lift over 25 continuing months. Q16 restarted too soon and has six "
-        "historical recurrences. These rows cannot be combined into a single probability.",
+        "Both sets of months may overlap.",
+        "### Which flags share the same evidence?",
+        "**The seven active flags do not provide seven independent readings.** All seven appeared "
+        "together in two earlier month-ends, 28 November 2008 and 29 April 2022. Neither had the "
+        "same combination of fresh, continuing and early repeat signals. The dates come from the "
+        "original monthly history through November 2026, without applying the extra freshness check "
+        "used only at the cut. [All 190 pairs](question_overlap.csv)",
+        "* **SPX.** A fresh Q09 and a continuing Q18 pointed in opposite directions over 21 sessions "
+        "only once, in April 2022. That is also the lone case matching the three market regimes above. "
+        "Q18 had just +2.0 pp of lift across 25 continuing months.\n"
+        "* **NDX.** Five of Q16’s six early restarts shared the same 126-session window with a "
+        "continuing Q12. Counting both would double count those moves.\n"
+        "* **DXY.** Q10 and Q01 were both continuing on 11 dates. Their directions differ across "
+        "21 and 63 sessions. They can both be right.",
+        "The 486 measured US onsets span 318 dates and 442 distinct market windows. "
+        "For example, 16 of Q05’s 27 onsets share a 21-session dollar window with Q02. "
+        "Q05 and Q14 also draw on 18 of the same continuing-claims turns, despite forecasting "
+        "different markets. These counts describe dependence only.",
     ]
 
 def calendar_conditions(data):
@@ -252,7 +275,8 @@ def calendar_conditions(data):
         "The 18 August upturn in permits growth and the 7 November downturn in the annual change in "
         "Philly Fed new orders both fit. Q13’s 22/23 history relies on a revised survey, an assumed "
         "publication lag and selection from the full search. "
-        "The two conditions have separate estimates. No joint probability was tested. "
+        "Q09 and Q13 were both active on 23 prior month-ends. They were never fresh together. "
+        "No joint probability was tested. "
         "For the Russell 2000, Q04 (C) could be fresh if the index is above its own 200-session mean. "
         "Its 7 July Baa narrowing still fits the 180-day limit. Its geographic lift was negative.",
         "On the archived ledger, aging the prints alone changes no question’s release qualification. "
@@ -649,6 +673,7 @@ def data_for_report():
                 cells.extend(["up" if c.quote_sign == 1 else "down", picture(c), pts(c.lift_pp)])
             spot.append(cells)
     return dict(rows=rows, by_id=by_id, spot=spot, now=load("odds_now"),
+                pairs=load("question_overlap").set_index(["first", "second"]),
                 transitions=load("transition_support").set_index(["id", "prior_state"]),
                 calendar=load("month_end").set_index("id"),
                 transfer_dates=load("transfer_dates"), matching=load("matching").set_index("id"),

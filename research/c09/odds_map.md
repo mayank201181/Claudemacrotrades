@@ -34,7 +34,17 @@ The December observation is provisional. One fresh onset, five continuations and
 
 Of 486 US onsets, 81 had a later opposing turn inside the lookback. Another 44 already had one by the decision, too recent to enter the lookback. The last known turn still opposed at least one required leg in 112 cases. For Q09 this was 9/22. For Q10 at the cut an October reversal had itself reversed by 17 November. [Trace every decision](turn_attribution.csv).
 
-The grade belongs to the fresh condition. For continuations the counts are active months following another active month. Cooldown counts restarts too close to the previous retained onset. Both sets of months may overlap. For example, the opposing SPX reading in Q18 is continuing, with only +2.0 pp of lift over 25 continuing months. Q16 restarted too soon and has six historical recurrences. These rows cannot be combined into a single probability.
+The grade belongs to the fresh condition. For continuations the counts are active months following another active month. Cooldown counts restarts too close to the previous retained onset. Both sets of months may overlap.
+
+### Which flags share the same evidence?
+
+**The seven active flags do not provide seven independent readings.** All seven appeared together in two earlier month-ends, 28 November 2008 and 29 April 2022. Neither had the same combination of fresh, continuing and early repeat signals. The dates come from the original monthly history through November 2026, without applying the extra freshness check used only at the cut. [All 190 pairs](question_overlap.csv)
+
+* **SPX.** A fresh Q09 and a continuing Q18 pointed in opposite directions over 21 sessions only once, in April 2022. That is also the lone case matching the three market regimes above. Q18 had just +2.0 pp of lift across 25 continuing months.
+* **NDX.** Five of Q16’s six early restarts shared the same 126-session window with a continuing Q12. Counting both would double count those moves.
+* **DXY.** Q10 and Q01 were both continuing on 11 dates. Their directions differ across 21 and 63 sessions. They can both be right.
+
+The 486 measured US onsets span 318 dates and 442 distinct market windows. For example, 16 of Q05’s 27 onsets share a 21-session dollar window with Q02. Q05 and Q14 also draw on 18 of the same continuing-claims turns, despite forecasting different markets. These counts describe dependence only.
 
 ## Month-end conditions
 
@@ -45,7 +55,7 @@ The grade belongs to the fresh condition. For continuations the counts are activ
 | At or below its 200-session mean | Q09 down | Neither |
 | Above its 200-session mean | Q09 down and Q13 up | Q13 up |
 
-The 18 August upturn in permits growth and the 7 November downturn in the annual change in Philly Fed new orders both fit. Q13’s 22/23 history relies on a revised survey, an assumed publication lag and selection from the full search. The two conditions have separate estimates. No joint probability was tested. For the Russell 2000, Q04 (C) could be fresh if the index is above its own 200-session mean. Its 7 July Baa narrowing still fits the 180-day limit. Its geographic lift was negative.
+The 18 August upturn in permits growth and the 7 November downturn in the annual change in Philly Fed new orders both fit. Q13’s 22/23 history relies on a revised survey, an assumed publication lag and selection from the full search. Q09 and Q13 were both active on 23 prior month-ends. They were never fresh together. No joint probability was tested. For the Russell 2000, Q04 (C) could be fresh if the index is above its own 200-session mean. Its 7 July Baa narrowing still fits the 180-day limit. Its geographic lift was negative.
 
 On the archived ledger, aging the prints alone changes no question’s release qualification. Q10's qualifying turn would move from 18 September to 17 November, still a continuation if the state holds. Q03, Q06, Q08 and Q17 lack a required turn. [All 20 release windows](month_end.csv)
 

@@ -51,6 +51,7 @@
 | [release_evidence.csv](release_evidence.csv) | [Evidence for each assigned turn](odds_map.md#could-the-desk-have-seen-the-turn) on the 486 US onsets and 20 cut observations. The source column points to the underlying check |
 | [month_end.csv](month_end.csv) | The same 20 release windows aged to 31 December, using only information available at the cut. Category is conditional on observing the required market state, current data and a valid phase. No later market observation enters |
 | [flag_history.csv.gz](flag_history.csv.gz), [run_support.csv](run_support.csv) | All 4,192 active US month-ends through November, including 240 without measurable outcomes. The summary separates onsets, continuations and early restarts |
+| [question_overlap.csv](question_overlap.csv) | [All 190 pairs](odds_map.md#which-flags-share-the-same-evidence) by joint dates, market windows and shared turn dates. The last four columns concern the exact pair of current statuses when both conditions are active |
 | [odds_splits.csv](odds_splits.csv), [odds_moves.csv](odds_moves.csv) | The US samples rematched within era or regime, and raw forward changes by ID |
 | [Equity distributions](equity_paths.svg) | All 107 US question-date pairs for equity downside over 126 sessions. Horizontal position shows the signed move. Vertical offsets only prevent dots from covering one another |
 | [odds_comparisons.csv](odds_comparisons.csv), [transfer_markets.csv](transfer_markets.csv) | Pooled comparisons then their country components, including unavailable markets |
