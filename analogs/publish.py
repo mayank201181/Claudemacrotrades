@@ -329,6 +329,13 @@ def verify(folder, previous=None):
         require(sum(c["n"] for c in snapshot["cases"]) == snapshot["n"], "Case count mismatch")
         for case in snapshot["cases"]:
             require(sum(page_ids[i] for i in case["pages"]) == case["n"], "Missing scenario chart")
+    if "attention" in idx:
+        from . import attention
+        allowed.add("attention.json")
+        require("attention.json" in files, "Missing attention file")
+        raw = files["attention.json"].read_bytes()
+        require(sha256(raw).hexdigest() == idx["attention"], "Mixed attention build")
+        attention.check(folder, idx, raw)
     require(allowed == files.keys(), "Unexpected output files")
     if previous is not None:
         require(stamp > pd.Timestamp(previous["cutoff"]), "Would replace a newer edition")
