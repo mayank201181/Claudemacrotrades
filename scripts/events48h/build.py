@@ -49,7 +49,7 @@ def build(countries, event_rows, type_names, now):
     ts_by = {}
     for r in event_rows:
         name, cc, kind = type_names.get(r['type'], (r['type'], 'XX', 'other'))
-        if r['ts'] is not None:
+        if r['ts'] is not None and kind == 'cb':
             ts_by[(CODE.get(cc, cc), r['date'], kind)] = r['ts'].astimezone(SGT)
     items = []
     for e in countries.get('cal', []):
@@ -60,7 +60,9 @@ def build(countries, event_rows, type_names, now):
         when = None
         if t:
             when = dt.datetime.fromisoformat(f'{d}T{t}').replace(tzinfo=SGT)
-        elif (e['c'], d, e['k']) in ts_by:
+        elif e['k'] == 'cb' and (e['c'], d, 'cb') in ts_by:
+            # one policy decision per country per day, so the event_cal decision time is the same event;
+            # data releases share country/date/kind with other releases and are never time-filled
             when = ts_by[(e['c'], d, e['k'])]
         if when is not None and not lo <= when <= hi:
             continue
