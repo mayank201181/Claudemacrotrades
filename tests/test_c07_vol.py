@@ -1,5 +1,6 @@
 """End-to-end deterministic synthetic checks for G5-10 and G5-13."""
 import csv
+import io
 from datetime import date, datetime, timedelta, timezone
 import json
 from math import erf, sqrt
@@ -129,6 +130,24 @@ def test_wrong_report_member_fails_closed(tmp_path):
         z.writestr(dtcc.raw_name(str(BEFORE))[:-4]+'.csv','')
     dest=tmp_path/'report.json.gz'
     assert 'identity' in dtcc.reprocess((src,str(CUT),dest))[-1] and not dest.exists()
+
+
+@pytest.mark.parametrize('fault', ['valid','premium_ccy','call_currency','bad_row','wrong_utc'])
+def test_zero_activity_requires_a_verifiable_utc_file(tmp_path, fault):
+    path, dest = tmp_path/dtcc.raw_name(str(CUT)), tmp_path/'day.json.gz'
+    fields = [k for k in dtcc.tape.FIELDS if k != fault]
+    f = io.StringIO()
+    w = csv.writer(f)
+    w.writerow([dtcc.tape.FIELDS[k][0] for k in fields])
+    row = dict(id='1',action='NEWT',event='TRAD',product='FX Option Vanilla',expiry=str(CUT+30*DAY),
+               exec=str(CUT)+('T20:00:00-08:00' if fault=='wrong_utc' else 'T14:00:00Z'))
+    w.writerow([row.get(k,'') for k in fields])
+    if fault == 'bad_row':
+        w.writerow(['2','NEWT'])
+    with zipfile.ZipFile(path,'w') as z:
+        z.writestr(path.stem+'.csv',f.getvalue())
+    assert not dtcc.reprocess((path,str(CUT),dest))[-1]
+    assert dtcc.read_json(dest)['spot_gaps'] == ([] if fault=='valid' else None)
 
 
 def test_daily_publication_audit_and_digests(tmp_path, monkeypatch):

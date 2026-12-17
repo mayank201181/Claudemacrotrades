@@ -15,6 +15,7 @@ from datetime import date, datetime, timedelta, timezone
 from functools import lru_cache
 import gzip
 import hashlib
+import io
 import itertools
 import json
 import math
@@ -66,7 +67,8 @@ def parse_row(r,day,lookup,gaps=None):
     if r is None:raise tape.Rejected('malformed')
     if r['action'].upper() not in ('NEWT','NEW') or r['event'].upper() not in ('TRAD','TRADE'):
         raise tape.Rejected('not_original')
-    if r['exec'][:10]!=day or not r['id']:raise tape.Rejected('other_session_or_no_id')
+    ts=tape._ts(r['exec'])
+    if ts.date().isoformat()!=day or r['id'].upper() in tape.MISSING:raise tape.Rejected('other_session_or_no_id')
     if (r['package'].upper() not in ('','N','NO','FALSE','0') or r['package_id'].upper() not in tape.MISSING
         or tape._package_value(r['pkg_price'],r['pkg_price_notation'])
         or tape._package_value(r['pkg_spread'],r['pkg_spread_notation'],spread=True)):
@@ -83,7 +85,6 @@ def parse_row(r,day,lookup,gaps=None):
     sym=_inverse_symbols().get(sym,sym)
     try:expiry=date.fromisoformat(r['expiry'][:10])
     except ValueError:raise tape.Rejected('expiry')
-    ts=tape._ts(r['exec'])
     days=(expiry-ts.date()).days
     is_forward=typ=='Forward'
     if is_forward and not 0<=days<=415:raise tape.Rejected('forward_tenor')
@@ -115,9 +116,15 @@ def parse_row(r,day,lookup,gaps=None):
 def extract_day(path,day,lookup):
     """Private [IV %, DTE, NDO, forward, signed delta]. Older days lack the final field."""
     fwds=defaultdict(list);options=[];seen=set();raw=0;gaps=set()
+    dated=malformed=False
     for r in tape.report_rows(path):
         raw+=1
         try:
+            if r is None:
+                malformed=True
+                continue
+            if not dated and r['id'].upper() not in tape.MISSING and r['action'].upper() not in tape.MISSING:
+                dated=tape._ts(r['exec']).date().isoformat()==day
             if r is not None and r['id'] in seen:continue
             typ,sym,e,ts,v=parse_row(r,day,lookup,gaps)
             seen.add(r['id'])
@@ -140,7 +147,8 @@ def extract_day(path,day,lookup):
         except tape.Rejected:continue
         if .35<=abs(delta)<=.65:
             accepted[sym].append([iv*100,days,int(typ=='NDO'),int(use_forward),delta])
-    return dict(version=VERSION,date=day,raw=raw,atm=dict(accepted),spot_gaps=sorted(gaps))
+    return dict(version=VERSION,date=day,raw=raw,atm=dict(accepted),
+                spot_gaps=sorted(gaps) if dated and not malformed else None)
 
 
 def gzip_json(path,doc):
@@ -227,7 +235,18 @@ def reprocess(args):
         with zipfile.ZipFile(path) as report:
             if report.namelist()!=[raw_name(day)[:-4]+'.csv']:
                 raise ValueError('Unexpected DTCC report date or identity')
+            # Keep the older IV parser's aliases and fallback paths. A zero
+            # activity claim, however, requires an intact option schema.
+            with report.open(report.namelist()[0]) as f, io.TextIOWrapper(f, encoding='utf-8-sig',newline='') as stream:
+                header=Counter(map(tape._key,next(tape._strict_records(stream),None) or []))
+                def has(k):
+                    return sum(header[tape._key(a)] for a in tape.FIELDS[k])==1
+                verified=(all(has(k) for k in ('id','action','exec','event','expiry','package','premium',
+                                               'strike','premium_ccy','call_currency','put_currency','ex_rate')) and
+                          (has('style') or has('exercise')) and (has('strike_pair') or has('basis')) and
+                          (has('n1') and has('ccy1') or has('call_amount') and has('put_amount')))
         result=extract_day(path,day,_WORKER_LOOKUP)
+        if not verified:result['spot_gaps']=None
         result['source_sha256']=hashlib.sha256(Path(path).read_bytes()).hexdigest()
         gzip_json(Path(dest),result)
         return day,result['raw'],sum(map(len,result['atm'].values())),None
