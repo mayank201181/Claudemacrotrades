@@ -306,7 +306,7 @@ def peer_comparison(rows, today):
                 current, eligible = v["current"], v["eligible"]
                 if (h not in ("1w", "1m", "3m") or r.get("flag") == "stale" or
                         (r.get("trigger") or {}).get("status") == "STALE" or
-                        not all(re.fullmatch(r"[A-Z0-9 ]{1,18}", k) for k in (key, largest)) or
+                        not all(re.fullmatch(r"[A-Za-z0-9 ]{1,18}", k) for k in (key, largest)) or
                         not (type(current) is type(eligible) is int and 0 < current <= eligible <= 100) or
                         day != r["obs_date"] or dt.date.fromisoformat(day) > today or fresh(day, today) != "current"
                         or not score(v["z"])):

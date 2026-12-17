@@ -274,9 +274,12 @@ def sensitivity(col, peers, weeks, moves, observed_weeks, observed_moves, flag, 
     live = moves[peers].iloc[-1].dropna()
     largest = live.abs().idxmax()
     others = [k for k in peers if k != largest]
+    # A full basket can hide a constituent scaled on just two direct moves.
+    # Require independent support for both of each observed peer's volatilities.
+    direct = [k for k in peers if min(observed_weeks[k].count(), observed_moves[k].count()) >= 30]
     return dict(eligible=int(moves[peers].notna().any().sum()), current=len(live), largest=largest,
                 without=dict(reason="own mark carried") if carried else refit(weeks, moves, col, others, flag),
-                observed=refit(observed_weeks, observed_moves, col, peers, flag))
+                observed=refit(observed_weeks, observed_moves, col, direct, flag))
 
 
 def analyse(df, kind, groups, sign=None, asof=None, raw=None, observed=None):
@@ -539,14 +542,18 @@ def audit(doc):
             for v in row.get("h", {}).values():
                 if not ("without" in v or "observed" in v):
                     continue
+                assert all(not isinstance(x, (dict, list)) for k, x in v.items() if k not in ("without", "observed"))
                 assert 0 < v["current"] <= v["eligible"] < 80
-                assert v["largest"] != row["key"] and v["date"] <= v["panel_date"]
+                assert isinstance(v["largest"], str) and v["largest"] != row["key"] and v["date"] <= v["panel_date"]
                 for q in (v["without"], v["observed"]):
                     samples = {"n", "peers", "weeks"}
+                    assert all(type(q[k]) is int and q[k] >= 0 for k in samples.intersection(q))
                     if "reason" in q:
-                        assert set(q) <= samples | {"reason"}
+                        assert set(q) <= samples | {"reason"} and isinstance(q["reason"], str)
                     else:
                         assert set(q) == samples | {"z", "flag", "changed"}
+                        assert type(q["z"]) in (int, float) and q["flag"] in ("", "near", "leader", "laggard")
+                        assert type(q["changed"]) is bool
                         assert q["peers"] >= 3 and min(q["weeks"], q["n"]) >= 30
                         assert q["changed"] == (q["flag"] != v["flag"])
     assert len(json.dumps(doc)) < 300_000, "laggards.json too large"

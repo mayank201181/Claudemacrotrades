@@ -39,7 +39,11 @@ def test_refits_match_direct_omission_and_no_new_primary_classifications():
     rows = lag.rows_out(res, raw, "bp", None, {})
     lag.audit({"rates": {"1Y": rows}})
     json.dumps(rows, allow_nan=False)
-    altered = rows[0]["h"]["1w"]["without"]
+    v = rows[0]["h"]["1w"]
+    for bad in ({"largest": [1.]}, {"unknown": [1.]}, {"observed": {"reason": [1.]}}):
+        with pytest.raises(AssertionError):
+            lag.audit({"fx": [dict(rows[0], h={"1w": {**v, **bad}})]})
+    altered = v["without"]
     altered["quotes"] = [1.]
     with pytest.raises(AssertionError):
         lag.audit({"rates": {"1Y": rows}})
@@ -66,6 +70,20 @@ def test_observed_endpoints_and_insufficient_coverage():
     prefix = run(raw, raw=raw, observed=raw, asof=raw.index[-21])
     raw.iloc[-20:] *= 100
     assert run(raw, raw=raw, observed=raw, asof=raw.index[-21]) == prefix
+
+
+def test_observed_constituents_need_both_volatility_samples():
+    raw = panel(6)
+    clean = raw.copy()
+    clean.iloc[:-150, -1] = np.nan  # 29 weeks despite >30 overlapping moves
+    clean.iloc[:, -2] = np.nan
+    clean.iloc[::-5, -2] = raw.iloc[::-5, -2]  # 101 weeks, few monthly observations
+    clean.iloc[[-22, -27], -2] = raw.iloc[[-22, -27], -2]
+    base = run(raw, observed=clean.iloc[:, :-2])["M0"]["h"]["1m"]
+    actual = run(raw, observed=clean)["M0"]["h"]["1m"]
+    assert actual == base and actual["observed"]["peers"] == 3 and "z" in actual["observed"]
+    clean.iloc[-151, -1] = raw.iloc[-151, -1]
+    assert run(raw, observed=clean)["M0"]["h"]["1m"]["observed"]["peers"] == 4
 
 
 def test_observed_print_filter_propagates_through_publisher(monkeypatch, tmp_path):

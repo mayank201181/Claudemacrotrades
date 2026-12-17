@@ -46,6 +46,9 @@ def test_digest_comparisons(monkeypatch):
     assert all(str(now.date()) in s for s in lines[:2])
     assert all(docs["flows"]["week_end"] in s for s in lines[2:])
     assert any("Peer check" in s and "class changed" in s for s in bundle.laggards(today))
+    row = dict(docs["laggards"]["rates"]["1Y"][0], key="CNY repo 1Y")
+    assert "CNY repo 1Y" in bundle.peer_comparison([row], today)
+    assert bundle.peer_comparison([dict(row, key="Bad\nname")], today) is None
     old = today + timedelta(days=10)
     assert not any("Peer check" in s for s in bundle.laggards(old))
     assert all("STALE" in s for s in deskpack.driver_comparisons(old, now + timedelta(days=10)))

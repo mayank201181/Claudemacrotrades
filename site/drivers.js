@@ -216,7 +216,8 @@
       <p class="note">Each horizon shows peers contributing now / peers with usable volatility.
       Primary moves may include carry. Refit excluding the largest absolute move in own σ, then separately
       using only unpooled, observed endpoints without FX proxies. Each refit needs 3 peers per date,
-      30 paired non-overlapping weeks and 30 paired horizon moves. Classifications precede liquidity and trigger checks.</p>
+      30 paired non-overlapping weeks and 30 paired horizon moves. Each observed peer also needs
+      30 direct weeks and 30 direct horizon moves. Classifications precede liquidity and trigger checks.</p>
       ${markets.join('')}</details>` : '';
   }
 
