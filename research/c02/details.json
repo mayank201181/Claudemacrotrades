@@ -1,0 +1,344 @@
+{
+  "awe_whole": {
+    "forecast_1m": 3.3979259205605183,
+    "forecast_3m": 3.4321046751460225,
+    "pay_carry": 3.365936739659368,
+    "previous_3m": 3.5,
+    "drop_yoy": 3.8,
+    "lag_2_yoy": 3.7,
+    "lag_1_yoy": 3.2,
+    "incoming_weight": 0.3343065693430657,
+    "projected_level": 710.3437510742507,
+    "previous_level": 708.0,
+    "base_level": 687.0,
+    "forecast_mom": 0.33103828732354845,
+    "base_mom": 0.1457725947521915,
+    "drift_log_pct": 0.2770969256992759,
+    "sector_log_pct": 0.29908712507322494,
+    "private_log_pct": 0.2614409186257914,
+    "public_log_pct": 0.3397209539932138
+  },
+  "awe_private": {
+    "forecast_1m": 2.9864278314514214,
+    "forecast_3m": 3.061932298156334,
+    "pay_carry": 3.0664697193500734,
+    "previous_3m": 3.1,
+    "drop_yoy": 3.1,
+    "lag_2_yoy": 3.2,
+    "lag_1_yoy": 3.0,
+    "incoming_weight": 0.33431806991629737,
+    "projected_level": 699.2778449755551,
+    "previous_level": 697.0,
+    "base_level": 679.0,
+    "forecast_mom": 0.326807026621978,
+    "base_mom": 0.2954209748892156,
+    "drift_log_pct": 0.2614409186257914,
+    "sector_log_pct": 0.29908712507322494,
+    "private_log_pct": 0.2614409186257914,
+    "public_log_pct": 0.3397209539932138
+  },
+  "unemployment": {
+    "forecast": 4.539576875675545,
+    "previous": 4.6,
+    "u": 1684.0,
+    "e": 34625.0,
+    "du": -21.398247849654542,
+    "de": 33.21209809667229,
+    "vacancy_3m": -21.0,
+    "stock_effect_pp": -0.060423124324454625,
+    "n_u": 180,
+    "n_e": 180,
+    "u_parts": {
+      "intercept": -6.48078736552679,
+      "lag_1": -2.831967662042122,
+      "lag_2": -8.578470185700205,
+      "lag_3": -0.2337521128407662,
+      "lag_6": -2.5565764093149452,
+      "lag_9": -0.042408073307809144,
+      "lag_12": -4.574482387718069,
+      "vacancy_3m": 3.9001963467961636
+    },
+    "e_parts": {
+      "intercept": 30.54772286512889,
+      "lag_1": 3.8303191266194125,
+      "lag_2": -0.05558180362647909,
+      "lag_3": -0.8247620902725679,
+      "lag_6": -0.10402101870652382,
+      "lag_9": 0.2276970129941619,
+      "lag_12": 0.7852467387463876,
+      "vacancy_3m": -1.1945227342109859
+    }
+  },
+  "claimant_change": {
+    "forecast": 12.880426389876877,
+    "previous": 33.2,
+    "n_fit": 180,
+    "parts": {
+      "intercept": 2.811943161435617,
+      "lag_1": 5.6285599204673495,
+      "lag_2_3": 5.558174044586774,
+      "vacancy_3m": 3.631737299745444,
+      "u_3m": -4.573975973265906,
+      "e_3m": -0.17601206309240097
+    },
+    "lag_1": 33.2,
+    "lag_2_3": 29.05,
+    "vacancy_3m": -21.0,
+    "u_3m": -88.0,
+    "e_3m": 156.0
+  },
+  "payroll": {
+    "components_k": {
+      "East": -0.511,
+      "East Midlands": -0.08900000000000001,
+      "London": -2.5055,
+      "North East": -0.4135,
+      "North West": -1.8455,
+      "South East": -0.1935,
+      "South West": -0.3245,
+      "West Midlands": -0.8625,
+      "Yorkshire and The Humber": -0.861,
+      "Rest of UK and reconciliation": -0.05649999999999977
+    },
+    "recent_revision_count": 6,
+    "flash_available": 45,
+    "revisions_available": 23,
+    "last_flash": -34.226,
+    "previous_revision": 7.105999999999998,
+    "bias_k": 8.27775,
+    "proxy_width": 25.751500000000007,
+    "variance": 472.96649873437514,
+    "flash_width": 34.572056104984156
+  },
+  "cpi": {
+    "fuel": {
+      "tuesday": "2026-11-17",
+      "prior_tuesday": "2026-10-13",
+      "quote": "2026-11-16",
+      "prior_quote": "2026-10-12",
+      "petrol_diesel_pence": [
+        167.07,
+        196.77
+      ],
+      "prior_petrol_diesel_pence": [
+        175.28,
+        200.04
+      ],
+      "petrol_diesel_lube_shares": [
+        0.6010110395200406,
+        0.3838119906404893,
+        0.015176969839469982
+      ],
+      "lube_mom": 0.17907689503582536,
+      "petrol_diesel_mom": [
+        -4.683934276586044,
+        -1.6346730653869157
+      ],
+      "class_mom": -3.4397854872521654,
+      "current_date_stress": {
+        "tuesday": "2026-11-10",
+        "quote": "2026-11-09",
+        "class_mom": -1.9192274716885012,
+        "class_delta_pp": 1.5205580155636642
+      },
+      "prior_date_stress": {
+        "tuesday": "2026-10-20",
+        "quote": "2026-10-19",
+        "class_mom": -3.0723190228682378,
+        "class_delta_pp": 0.3674664643839276
+      }
+    },
+    "travel": {
+      "easter_half_days": [
+        0,
+        1
+      ],
+      "prior_easter_half_days": [
+        0,
+        8
+      ]
+    },
+    "rents": {
+      "private_nonprivate_shares": [
+        0.6800019854072566,
+        0.31999801459274335
+      ],
+      "private_nonprivate_mom": [
+        0.44616192033125984,
+        0.0
+      ]
+    },
+    "alcohol": {
+      "spirits_wine_beer_impulse_pp": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "tobacco": {
+      "last_effective": "2026-10-01",
+      "first_collection": "2026-10",
+      "base_mom": 0.23696682464453556,
+      "first_excess_pp": 5.020987269300825,
+      "total_impulse_pp": 6.896569046112728,
+      "current_impulse_pp": 1.8755817768119032
+    },
+    "energy": {
+      "reset_new_prior_gbp": null,
+      "class_mom": 0.0
+    },
+    "aggregation": {
+      "classes": 85,
+      "weight_year": 2026,
+      "weight_total": 1000.0000000000001,
+      "weight_max_gap": 0.0002000000000066393,
+      "factors": {
+        "cpi": 1.038709677419355,
+        "core": 1.0300807043286866,
+        "services": 1.0394736842105263,
+        "goods": 1.036649214659686
+      },
+      "override_cdids": [
+        "D7CB",
+        "D7CE",
+        "D7DT",
+        "D7DU",
+        "D7EC",
+        "D7EH",
+        "D7FN"
+      ]
+    },
+    "reconciliation": {
+      "chain_gap_pp": 0.002398398344955217,
+      "rounding_pp": 0.048068669527892904
+    },
+    "anchors": {
+      "cpi": {
+        "prior_index": 144.9,
+        "base_index": 139.5,
+        "prior_base_index": 139.8,
+        "prior_yoy": 3.6,
+        "prior_mom": 0.5,
+        "base_mom": -0.2
+      },
+      "core": {
+        "prior_index": 140.4,
+        "base_index": 136.3,
+        "prior_base_index": 136.6,
+        "prior_yoy": 2.8,
+        "prior_mom": 0.3,
+        "base_mom": -0.2
+      },
+      "services": {
+        "prior_index": 150.1,
+        "base_index": 144.4,
+        "prior_base_index": 144.7,
+        "prior_yoy": 3.7,
+        "prior_mom": 0.2,
+        "base_mom": -0.2
+      },
+      "goods": {
+        "prior_index": 138.6,
+        "base_index": 133.7,
+        "prior_base_index": 133.9,
+        "prior_yoy": 3.5,
+        "prior_mom": 0.8,
+        "base_mom": -0.2
+      }
+    }
+  },
+  "vintage": {
+    "awe_whole": {
+      "first_archive": "2013-04",
+      "n_archive": 161,
+      "n_crosscheck": 37,
+      "n_different": 11,
+      "difference_months": [
+        "2022-11",
+        "2023-01",
+        "2023-02",
+        "2023-03",
+        "2023-04",
+        "2023-05",
+        "2023-08",
+        "2023-09",
+        "2023-10",
+        "2023-11",
+        "2024-05"
+      ],
+      "test_n": 33,
+      "latest_minus_first_bias": 0.02727272727272727,
+      "latest_minus_first_rms": 0.10588730430094631,
+      "latest_minus_first_mae": 0.06363636363636362,
+      "first_months": [
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12",
+        "2026-01",
+        "2026-02",
+        "2026-03",
+        "2026-04",
+        "2026-05",
+        "2026-06",
+        "2026-07",
+        "2026-08",
+        "2026-09"
+      ]
+    },
+    "awe_private": {
+      "first_archive": "2018-08",
+      "n_archive": 42,
+      "n_crosscheck": 3,
+      "n_different": 0,
+      "difference_months": [],
+      "test_n": 21,
+      "latest_minus_first_bias": 0.02857142857142862,
+      "latest_minus_first_rms": 0.12344267996967334,
+      "latest_minus_first_mae": 0.07619047619047607,
+      "first_months": [
+        "2024-01",
+        "2024-02",
+        "2024-04",
+        "2024-05",
+        "2024-07",
+        "2024-08",
+        "2024-10",
+        "2024-11",
+        "2025-01",
+        "2025-02",
+        "2025-05",
+        "2025-08",
+        "2025-11",
+        "2026-01",
+        "2026-02",
+        "2026-04",
+        "2026-05",
+        "2026-06",
+        "2026-07",
+        "2026-08",
+        "2026-09"
+      ]
+    }
+  }
+}

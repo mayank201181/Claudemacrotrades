@@ -1,0 +1,52 @@
+{
+  "study": "C02b",
+  "registered_utc": "2026-12-14T17:31:37.795677Z",
+  "branch": "astra/c02-uk-nowcast",
+  "c02_commit": "d239ba22788619bbd2d19a2a5ec557833eed74af",
+  "cutoff_utc": "2026-12-14T16:06:00Z",
+  "definitions_sha256": "a8eda04ce09109e8034879cc4eb02de62dfe4dace9ec1794b84176b47369ba7c",
+  "registered_files": {
+    "definitions.md": "a8eda04ce09109e8034879cc4eb02de62dfe4dace9ec1794b84176b47369ba7c",
+    "sources.csv": "f9e6f65c2ca94513f783fe7e3913ca20a0d61702134da7b9cf237982df738b0b",
+    "events.csv": "33f9e775c6eca5b430f7e4b57569be3ca11a1182e123d8e833d31558881ee29f",
+    "observations.csv": "394369dd1cb08d226484c835c1445b5f2e0d2473bde9a28e8f7a39039d31d42c",
+    "code/common.py": "8a66a1511f3fce7a6128a9bf0656b1ba1d8e501967d629f80f313490d8bb0a00",
+    "code/downloads.py": "57c400d5a658d324556d44d99cc976f50c2b518568f4b0a49a1c2c0d25d5cb2a",
+    "code/extract.py": "46adc45249438bbce3a75cb21309dfe7b3955d5f7161511d7bbaad655ef98771"
+  },
+  "receipt_sha256": "0cf5ec8259dd36005755130e4266bbdf83c04d06020a8e02f6cb5735bead403f",
+  "candidates_sha256": "133ea8dba3d02e199e577c383aecbd17f1e5ce086addbb01bc31799a098dffd5",
+  "nowcast_sha256": "76cbb4afcea1c91ef2e76497bb6a73f08389d46826e9de950a1ec8889821beff",
+  "ledger_sha256": {
+    "development.csv": "ccff0e83979cacbde5986e72277fd6782382ca784ab3b2d941f069727286e9fa",
+    "holdout.csv": "242e359031bb592dc36331a11bea93635cbe02dcdd0c2765a2c4f004728c85c3"
+  },
+  "model_id": {
+    "cpi_yoy": "drivers",
+    "core_yoy": "drivers",
+    "services_yoy": "drivers",
+    "awe_whole_3m": "pay_bridge",
+    "unemployment": "lf_flows",
+    "claimant_change": "claim_flows"
+  },
+  "projection_fields": [
+    "month",
+    "target",
+    "actual",
+    "model",
+    "model_id",
+    "split"
+  ],
+  "projection_sha256": "6455c15de9a1da2d20284103f80b14eb8c365752211ad65e751dffb87a6d2a8b",
+  "projection_n": 1066,
+  "file_count": 250,
+  "repository_count": 19,
+  "quote_count": 2196,
+  "matched_n": 904,
+  "first": "2012-01",
+  "holdout_from": "2024-01",
+  "exclude": [
+    "2020-05",
+    "2021-12"
+  ]
+}
