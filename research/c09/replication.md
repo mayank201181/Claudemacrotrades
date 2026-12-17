@@ -297,3 +297,28 @@ To reproduce, keep the two source series from `realtime_sources.csv` in `$C09_WO
 ```sh
 python research/c09/survey_vintages.py --issues "$SCHEDULED" --decisions "$DECISIONS" --check
 ```
+
+### How much of the ISM history can be checked?
+
+**Only six of the 22 assigned L1 turns have a second calendar covering all seven prints.** The Forex Factory archive sign agrees in all six. Its last issue falls 0, 2, 10, 31, 31 or 33 days before the C08 date. Two comparisons concern the historical proxy and four concern the dated portion of C08. Archived actuals can incorporate corrections. Only four assignments retain the original first-print quality flag.
+
+An older St Louis Fed export bundled with Gretl supplies an additional check on values. It ends in January 2014 and gives no issue dates. It agrees on 17 of 18 assigned L1 turns covered. The exception is the November 2010 reference month, scheduled by C08 on 1 January 2011. The calendar mirror agrees with C08 and carries a 1 December 2010 date. Of 12 first alarms with calendar coverage, one differs in sign, the alarm dated 1 March 2012. These comparisons concern the assigned reference month alone. They neither redetermine the first fire nor rescore an event.
+
+| Input | Scheduled assessments | Sign agrees with older export / covered | Sign agrees with fully dated calendar / covered |
+|---|---:|---:|---:|
+| L1 · Manufacturing PMI | 939 | 780/787 | 226/232 |
+| Employment | 588 | 446/450 | 135/135 |
+| Prices paid | 608 | 454/454 | 234/234 |
+| New orders | 604 | 448/454 | 134/134 |
+
+The counts include neutral assessments. Agreement on the subindices partly reflects shared inputs. The same calendar files supplied parts of the original history, so agreement checks extraction and timing there. The older export disagrees with both constituent turns in the 31 July 2012 Q07 case and the employment turn in the 31 August 2011 Q20 case. The precise first prints cannot be resolved from these snapshots.
+
+Among the 24 Q07 decisions, **six** have all seven dates on both ISM legs in the calendar mirror. Two have all seven months on both legs in the original report captures. For the ISM component of Q06, Q11, Q16 and Q20 respectively, fully dated calendar coverage is 13/25, 2/13, 17/22 and 5/17. The source flags deliberately retain the earlier publication uncertainty.
+
+[Every assessment](ism_timing.csv) · [Calculation](ism_timing.py) · [Fed export and index hashes](ism_inputs.csv) · [Report and calendar hashes](realtime_sources.csv)
+
+The official ISM and newswire sites were outside the allowed list. Use the archived captures and calendars in `$C09_WORK/usmacro`, both original panel files in `$C09_WORK/inputs` and the pinned C08 checkout. Download the two files in `ism_inputs.csv` to `$HISTORICAL`. The calculation checks each file against its SHA-256 and uses the Fed index offsets to select just the four survey series. The two calendar mirrors agree on all 171 overlapping dated PMI records and 170 prices paid records. For orders and employment the Investing archive can contain backfilled dates with dummy times. These contribute to value checks only. Printed dates are in New York time.
+
+```sh
+python research/c09/ism_timing.py --historical "$HISTORICAL" --check
+```

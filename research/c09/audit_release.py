@@ -916,6 +916,45 @@ def survey_replay():
     print("Six vintage checks cover 4,023 assessments, 138 historical assignments and three at the cut.")
 
 
+def ism_replay():
+    manifest = keyed("ism_inputs", "file")
+    assert set(manifest) == {"fedstl.dat", "fedstl.idx"}
+    for filename, source in manifest.items():
+        assert source["url"].startswith("https://raw.githubusercontent.com/progtologist/gretl/")
+        assert source["url"].endswith("/bcih/"+filename) and re.fullmatch(r"[a-f0-9]{64}", source["sha256"])
+    tape = keyed("ism_timing", "signal", "scheduled")
+    assert len(tape) == 2739
+    totals = {"L1": (939, 787, 780, 232, 226), "864": (588, 450, 446, 135, 135),
+              "1445": (608, 454, 454, 234, 234), "1554": (604, 454, 448, 134, 134)}
+    for name, expected in totals.items():
+        check = [r for (s, _), r in tape.items() if s == name]
+        old = [r for r in check if r["snapshot_months"] == "7"]
+        dated = [r for r in check if r["calendar_dated"] == "7"]
+        assert (len(check), len(old), sum(int(r["snapshot_agreement"]) for r in old),
+                len(dated), sum(int(r["calendar_agreement"]) for r in dated)) == expected
+        for r in dated:
+            gap = (date.fromisoformat(r["scheduled"])-date.fromisoformat(r["calendar_publication"])).days
+            assert gap == int(r["extra_days"]) >= 0
+    for label, table, k in (("l1_first", "alarm_dates", "first_release"), ("l1_hit", "episodes", "release")):
+        assert {d for (s, d), r in tape.items() if r[label] == "1"} == {
+            r[k] for r in rows(table) if r["lead"] == "L1" and r[k]}
+    hits = [r for r in tape.values() if r["l1_hit"] == "1" and r["calendar_dated"] == "7"]
+    assert len(hits) == 6 and all(r["calendar_agreement"] == "1" for r in hits)
+    assert sorted(int(r["extra_days"]) for r in hits) == [0, 2, 10, 31, 31, 33]
+    observed = Counter()
+    for r in rows("turn_attribution"):
+        for j in ("1", "2"):
+            key = (r["signal_"+j], r["turn_"+j])
+            if key[0] in totals and key[1]:
+                src = tape[key]
+                assert r["side_"+j] == src["direction"]
+                label = "onset_uses" if r["sample"] == "discovery" else "cut_uses"
+                assert r["id"] in src[label].split("|")
+                observed[label] += 1
+    assert observed == {"onset_uses": 125, "cut_uses": 6}
+    print("The 2,739 manufacturing assessments reconcile to the L1 calendars and 125 map uses.")
+
+
 def archive(full):
     check = read("archive_audit")
     blocks = check["bootstrap_replay"]
@@ -987,6 +1026,7 @@ def main():
     joint_prefixes()
     curve_replay()
     survey_replay()
+    ism_replay()
     archive(args.full)
     strict_count()
     score_range()

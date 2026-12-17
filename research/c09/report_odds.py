@@ -132,7 +132,7 @@ def front(data):
     cautions = {
         "Q02": "The direct AUD and yen comparisons both lost lift.",
         "Q03": "[10/23 hours turns](replication.md#what-was-visible-in-the-survey-and-labour-data) were absent on the scheduled date. Misses rose a median 9.57%.",
-        "Q07": "Only ten held dates. Since 2018 the US lift was 3.3 pp.",
+        "Q07": "Only ten held dates. [Both ISM legs](replication.md#how-much-of-the-ism-history-can-be-checked) have dated calendar support for 6/24 US cases.",
         "Q08": "The confidence history is revised and lagged.",
         "Q09": "Lift falls from 32.2 pp to 11.1 at 63 sessions and 4.0 at 126.",
         "Q10": "Only six of 14 held markets beat their base.",
