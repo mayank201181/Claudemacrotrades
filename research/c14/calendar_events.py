@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 from attention.score import session_age
-from .calendar_markets import banks_for
+from .calendar_markets import BANK, banks_for
 
 PIN = Path(__file__).with_name("calendar.json")
 
@@ -21,11 +21,14 @@ def load(path=PIN):
     monitored = set()
     index = {}
     for bank, kind, first, last in data["monitored"]:
+        if bank not in BANK or kind not in {"meeting", "data"} or first > last:
+            raise ValueError(f"Bad monitoring window for {bank} {first}..{last}")
         for day in _range(date.fromisoformat(first), date.fromisoformat(last)):
             monitored.add((bank, kind, day))
     for bank, kind, known, when, label, source, retired in data["dates"]:
         at = date.fromisoformat(when)
-        if not (source and known < when and kind in {"meeting", "data"}):
+        if not (source and label and bank in BANK and known < when and kind in {"meeting", "data"}
+                and (not retired or known < retired <= when)):
             raise ValueError(f"Bad as-of record for {bank} {when}")
         start = max(date.fromisoformat(known), at - timedelta(days=16))
         stop = min(at, date.fromisoformat(retired) if retired else at)
