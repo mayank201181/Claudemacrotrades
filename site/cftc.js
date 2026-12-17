@@ -231,7 +231,7 @@
         const x = c[k] || {};
         return `<article><b>${i ? 'JPY' : 'USD'} · ${k}</b> · ${esc(x.d || 'missing')}${x.d !== pair.d ? ' · late' : ''}
           <div>${esc(String(x.reports ?? 0))}/156 reports · ${esc(String(x.n ?? 0))} usable</div>
-          <div>OI ${fmt(x.oi)} vs ${fmt(x.median_oi)} · ${rank(ok ? x.oi_p : null)}</div>
+          <div>OI ${esc(pair.last || '—')} · ${fmt(x.oi)} vs ${fmt(x.median_oi)} · ${rank(ok ? x.oi_p : null)}</div>
           <div>Lev funds net/OI · ${rank(ok ? x.lev_p : null)}</div></article>`;
       }).join(''));
   }
@@ -350,5 +350,5 @@
       .catch((e) => { if (live()) el.innerHTML = `<div class="card empty">Could not load the CFTC data: ${esc(e.message || e)}</div>`; });
   }
 
-  window.MacroDeskCftc = { render, freshness, watch };
+  window.MacroDeskCftc = { render, freshness, watch, releaseOf };
 })();

@@ -102,6 +102,9 @@ tr.detail td { background: var(--panel-2); }
 .cf-cards article { padding:12px; border-radius:8px; background:var(--panel-2); font-size:12.5px;
   font-variant-numeric:tabular-nums; line-height:1.65; overflow-wrap:anywhere; }
 .cf-cards .muted { margin-top:5px; }
+.cf-timing { width:min(100%, 390px, calc(100vw - 80px)); padding:10px; margin-bottom:10px;
+  border-left:3px solid var(--accent); font-size:13px; line-height:1.65; white-space:normal; overflow-wrap:anywhere; }
+.cf-move { margin-top:8px; font-variant-numeric:tabular-nums; }
 .dgrid { display: grid; gap: 10px 18px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
 .dgrid h4 { margin: 0 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: .5px; color: var(--muted); }
 .kv { display: grid; grid-template-columns: max-content 1fr; gap: 2px 10px; font-size: 12.5px; }

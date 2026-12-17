@@ -1,7 +1,7 @@
 /* Macro Desk — Positioning tab. Reads public.dash_positioning (one row per positioning, flow,
    sentiment or implied-vol series in the market database) and dash_positioning_series (3-year
-   history for the chart). Every number is computed in SQL from the latest data; nothing here
-   re-derives a percentile or a signal. app.js calls MacroDeskPositioning.render(el, deps). */
+   history for the chart). The CFTC close bridge uses daily chart points. Percentiles and signals
+   come from the board. app.js calls MacroDeskPositioning.render(el, deps). */
 (() => {
   const GROUPS = ['All', 'FX', 'Rates', 'Equities', 'Commodities', 'Vol'];
   const KIND = { spec: 'futures positioning', retail: 'retail', flow: 'flow', sentiment: 'sentiment', skew: 'skew', leverage: 'leverage',
@@ -27,6 +27,13 @@
   };
   const years = [2026, 2027];
   // end calendar
+  // python -m research.c07.g7.clocks
+  const equityEarly = '261127 261224 271126';
+  const cutHolidays = {
+    XFED: '260101 260119 260216 260525 260619 260907 261012 261111 261126 261225 270101 270118 270215 270531 270705 270906 271011 271111 271125',
+    XCME: '260101 260403 261126 261225 270101 270326 270705 271125 271224',
+  };
+  // end close calendars
 
   function market(r) {
     if (/SGX/.test(r.id)) return 'XSES';
@@ -215,9 +222,88 @@
     <div class="muted small">Coloured: ${esc(h.basis === 'change' ? `the ${periods(r)[1]} change` : 'the reading')}, with today's 10th, 50th and 90th percentiles of its last 3 years. Grey: ${esc(h.px_lbl || 'price')}${h.rates ? ' (yield, %)' : ''} on its own scale.</div>`;
   }
 
+  // New York market conventions. See the source notes in research/c07/g7.
+  function cut(m) {
+    if (/^FX_(USD|EURUSD|AUDUSD|USDJPY)$/.test(m)) return ['XFED',720,'H.10 noon'];
+    if (/^RT_UST(2|5|10|30)$/.test(m)) return ['XSIF',930,'CMT 15:30'];
+    if (/^EQ_(SPX|NDX)$/.test(m)) return ['XNYS',960,'cash 16:00 (13:00 short days)'];
+    if (m === 'CM_GOLD') return ['XCME',810,'gold settlement 13:30'];
+    if (m === 'CM_COPPER') return ['XCME',780,'copper futures clock assumed 13:00'];
+    if (m === 'CM_WTI' || m === 'CM_HH') return ['XCME',870,'energy futures clock assumed 14:30'];
+    return null;
+  }
+
+  const isoDay = t => new Date(t).toISOString().slice(0,10);
+  function closeAt(t, [venue,minutes]) {
+    const d = new Date(t), code = isoDay(t).slice(2).replaceAll('-','');
+    if (d.getUTCFullYear() < years[0] || d.getUTCFullYear() > years[1]) return NaN;
+    if (!d.getUTCDay() || d.getUTCDay() === 6 || (closures[venue] || cutHolidays[venue]).includes(code)) return null;
+    if (venue === 'XNYS' && equityEarly.includes(code)) minutes = 780;
+    // All observations are after the NY DST changeover. Work from UTC midnight of the trading date.
+    return t + (17 - Number(ny.format(t + 17*3600000)))*3600000 + minutes*60000;
+  }
+
+  function bridge(r, h, now, receipt) {
+    const start = Date.parse(r.d), clock = cut(r.market);
+    if (!clock || !Number.isFinite(start) || isoDay(start) !== r.d || !closeAt(start, clock))
+      return ['Missing position close or local calendar · ' + (r.d || 'undated')];
+    const release = window.MacroDeskCftc?.releaseOf?.(new Date(start));
+    if (!release) return ['CFTC schedule unavailable · ' + r.d];
+    const lines = [`${r.px_lbl} · ${clock[2]} NY · ${r.d} positions${r.stale ? ' · stale' : ''}`,
+      `Scheduled ${isoDay(release)} 15:30 NY · publication time unconfirmed`];
+    const fail = why => [...lines,why];
+    if (release > now) return fail('Scheduled release pending');
+    if (!h) return fail('Checking closes…');
+    if (!Number.isFinite(receipt) || receipt < release || receipt > now)
+      return fail('Refresh required after scheduled release');
+    const last = points(h).at(-1);
+    if (h.id !== r.id || !r.px_lbl || h.px_lbl !== r.px_lbl || h.rates !== r.rates || typeof r.rates !== 'boolean' ||
+        Boolean(r.rates) !== (clock[0] === 'XSIF') || !last || last[0] !== start || last[1] !== readingValue(r))
+      return fail('Missing or unmatched series · moves withheld');
+    let first, latest;
+    for (let t = start + day; t <= now; t += day) {
+      const stamp = closeAt(t,clock);
+      if (Number.isNaN(stamp)) return fail('Local calendar unavailable');
+      if (stamp > release) {
+        if (!first) first = t;
+        if (stamp <= now) latest = t;
+      }
+    }
+    if (!latest) return fail('Awaiting first completed close after scheduled release');
+    const obs = new Map();
+    for (const pair of Array.isArray(h.px) ? h.px : []) {
+      if (!Array.isArray(pair)) continue;
+      const [d,v] = pair, x = num(v);
+      // Reject duplicate dates. A running observation cached before its cutoff must not age into a close.
+      obs.set(d, obs.has(d) || x == null || (!r.rates && x <= 0) ? null : x);
+    }
+    if (r.px_d && r.px != null && obs.get(r.px_d) !== num(r.px))
+      return fail('Quote differs from the board · refresh required');
+    const d1 = isoDay(first), d2 = isoDay(latest);
+    const moveText = (a,b) => {
+      const x = r.rates ? 100*(b-a) : 100*(b/a-1);
+      return (x > 0 ? '+' : '') + x.toFixed(r.rates ? 1 : 2) + (r.rates ? ' bp' : '%');
+    };
+    if (obs.get(r.d) == null) return fail(`Missing position close · ${r.d}`);
+    if (obs.get(d1) == null || closeAt(first,clock) > receipt)
+      return fail(`Missing first completed close · ${d1}`);
+    lines.push(`Position → first close · ${r.d} → ${d1} · ${moveText(obs.get(r.d),obs.get(d1))}`);
+    if (latest === first) return fail('Awaiting a subsequent close');
+    if (obs.get(d2) == null || closeAt(latest,clock) > receipt)
+      return fail(`Missing latest completed close · ${d2}`);
+    lines.push(`First → latest close · ${d1} → ${d2} · ${moveText(obs.get(d1),obs.get(d2))}`);
+    return lines;
+  }
+
   function detail(r, h, esc) {
     const kv = (k, v) => `<div>${esc(k)}</div><div>${v}</div>`;
-    return `<div class="dgrid"><div>${h ? chart(h, r, esc) : '<span class="muted">Loading chart…</span>'}</div>
+    const timing = isCftc(r) ? `<div class="cf-timing"><b>CFTC release bridge</b>
+      ${bridge(r,h,Date.now(),h?.receivedAt).map(line => {
+        const parts = line.split(' · ');
+        if (parts.length !== 3 || !parts[0].includes(' → ')) return `<div>${esc(line)}</div>`;
+        return `<div class="cf-move"><div class="muted">${esc(parts[0])}</div>${esc(parts[1])} · <b>${esc(parts[2])}</b></div>`;
+      }).join('')}</div>` : '';
+    return `${timing}<div class="dgrid"><div>${h ? chart(h, r, esc) : '<span class="muted">Loading chart…</span>'}</div>
       <div><h4>How to read it</h4><div class="kv">
         ${kv('Direction', esc(leanTxt(r)))}
         ${r.sign_note ? kv('Source note', esc(r.sign_note)) : ''}
@@ -239,7 +325,7 @@
     const pending = new Set();
     const clock = now => {
       const hour = Number(ny.format(now)), age = now - Date.parse(board.asof);
-      return [Math.floor((now + 8 * 3600000) / day), hour >= 16, hour >= 17,
+      return [Math.floor((now + 8 * 3600000) / day), hour >= 16, hour >= 17, Math.floor(now/1800000),
         age < -60000, age > 90 * 60000].join('/');
     };
     const draw = () => {
@@ -319,11 +405,12 @@
         if (hist[r.id] || pending.has(r.id)) return;
         pending.add(r.id);
         let result;
+        const receivedAt = Date.now(); // conservative lower bound, before the history request
         try { result = await rpc('dash_positioning_series', { p_series: r.id }); }
         catch { result = null; }
         pending.delete(r.id);
         if (!live()) return;
-        hist[r.id] = result || { unavailable: true };
+        hist[r.id] = result ? {...result, receivedAt} : { unavailable: true, receivedAt };
         // A gap can offset a duplicate week in the total count. Once the
         // matching detail confirms it, also withdraw the cached table signal.
         if (isCftc(r) && result && (!result.id || result.id === r.id)) {
