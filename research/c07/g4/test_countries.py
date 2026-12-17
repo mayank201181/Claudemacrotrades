@@ -1,7 +1,9 @@
 """Offline adversarial controls around Countries' public snapshot."""
 from datetime import datetime
+import io
 from pathlib import Path
 import sys
+import zipfile
 
 import pytest
 
@@ -23,12 +25,17 @@ def test_boe_archive_keeps_verified_edition_when_definition_changes(monkeypatch)
              {'C': '2026'}, {'C': 'Q2', 'D': 'Q3'},
              {'A': row['params']['label'], 'B': 'Past three months', 'C': '5', 'D': '-7'}]
     monkeypatch.setattr(survey, 'sheet_rows', lambda body, sheet: cells)
+    book = io.BytesIO()
+    with zipfile.ZipFile(book, 'w') as file:
+        file.writestr('xl/workbook.xml', '<workbook/>')
 
     def run(previous, stamp, failure=False):
         def batches(specs, *_):
             def get(url):
                 failed = failure and url == link
                 body = link.encode() if url == row['url'] else page
+                if url == link:
+                    body = book.getvalue()
                 return body, dict(http=503 if failed else 200, error='offline' if failed else None, fetch_utc=stamp)
             return {spec: get(spec[1]) for spec in specs}
         monkeypatch.setattr(feeds, 'get_batches', batches)
@@ -51,12 +58,26 @@ def test_boe_archive_keeps_verified_edition_when_definition_changes(monkeypatch)
     assert lost['source_url'] == link and lost['survey']['transport'] == later
     assert lost['survey']['published'] == check['published'] and lost['survey']['concept_warning']
     assert run({}, '2026-10-19T15:00:00+00:00')['series'][key]['state'] == 'unavailable'
+    book = io.BytesIO(b'<html>Access denied</html>')
+    assert run(good, later)['series'][key]['survey']['transport'] == STAMP
 
 
 def test_boe_requires_release_and_workbook_to_match():
     wrong = b'Credit Conditions Survey - 2026 Q2 /-/media/boe/files/credit-conditions-survey/2026/ccs-2026-q1-annex.xlsx'
     with pytest.raises(ValueError, match='disagree'):
         survey.discover_second(wrong, {'_quarter': '2026-Q2'})
+    for issue in ['Published on 14 January 2026', '(to be published at 9.30am) Published on 14 January 2027']:
+        page = 'Credit Conditions Survey - 2026 Q4 ' + issue + ' /-/media/boe/files/credit-conditions-survey/2026/ccs-2026-q4-annex.xlsx'
+        with pytest.raises(ValueError):
+            survey.discover_second(page.encode(), {'_quarter': '2026-Q4'})
+
+
+def test_publication_gate_uses_calendar_when_available():
+    row = {'quarter': '2026-Q4', 'published': '2027-01-14'}
+    for time, passed in [('09:29:59',False), ('09:30:00',True)]:
+        at = datetime.fromisoformat(row['published'] + 'T' + time)
+        assert survey.released(row, row['published'], at) is passed
+        assert not survey.released(row, '2027-01-13', at)
 
 
 def test_pair_requires_same_vintage_unit_definition_and_reference_year():

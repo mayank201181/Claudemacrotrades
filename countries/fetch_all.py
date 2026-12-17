@@ -379,12 +379,16 @@ def refresh(rows,previous,cutoff,workers,raw,requested_on):
         try:
             if k in errors or meta.get('error'):raise ValueError(errors.get(k) or meta['error'])
             parsed_row = {**r, 'indicator': r.get('parser_indicator') or r['indicator']}
+            if (r['country'] != 'India' and r['indicator'] == 'interbank_3m'
+                    and urlsplit(r['url']).netloc == 'sdmx.oecd.org'):
+                # Ephemeral comparison metadata. Do not alter the existing level or history fields.
+                parsed_row['_oecd'] = r['_oecd'] = {}
             if r['module'] == 'official_rates':
                 parsed_row['_fetched_utc'] = meta['fetch_utc']
             if r['module'] == 'detail_boe_survey':
                 local = datetime.fromisoformat(meta['fetch_utc']).astimezone(ZoneInfo('Europe/London'))
-                if r['_survey']['published'] > min(cutoff, local.date().isoformat()):
-                    raise ValueError('Survey release dated in the future')
+                if not modules[r['module']].released(r['_survey'], cutoff, local):
+                    raise ValueError('Survey publication not yet due')
             data=modules[r['module']].parse(body, parsed_row)
             previous_hash = None
             if spec(r) in prior_year and data:
@@ -434,7 +438,7 @@ def refresh(rows,previous,cutoff,workers,raw,requested_on):
             # A delivered but incompatible workbook is a transport success only.
             previous_check = last.get('survey', {})
             transport = previous_check.get('transport', last.get('last_success_utc'))
-            if k in finals and meta['http'] == 200:
+            if k in finals and meta['http'] == 200 and modules[r['module']].workbook(body):
                 transport = meta['fetch_utc']
             receipt = r['_survey'] if out['state'] == 'ok' else previous_check
             warning = out.get('error') == modules[r['module']].CONCEPT

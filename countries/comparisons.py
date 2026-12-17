@@ -17,6 +17,40 @@ def valid(v):
     return type(v) in (int, float) and math.isfinite(v)
 
 
+def same_oecd(bars, day, end):
+    pair = []
+    for stamp in (day, end):
+        rows = bars.get(stamp, set())
+        if len(rows) != 1:
+            return False
+        (_, freq, measure, unit, multiplier, method, status), = rows
+        if (freq, measure, unit, multiplier) != ('M', 'IR3TIB', 'PA', '0') or not method:
+            return False
+        # Break status belongs to the first month of the new methodology.
+        if status != 'A' and not (stamp == day and status == 'B'):
+            return False
+        pair.append(method)
+    return pair[0] == pair[1]
+
+
+def prior_snapshot(s, last, end, result):
+    """One-observation feeds. A same-day revision retains the last different date."""
+    prior = last.get('rate_context', {})
+    if (last.get('state') != 'ok' or not valid(last.get('value')) or not last.get('observation_date')
+            or result.get('meeting') != prior.get('meeting') or result['basis'] != prior.get('basis')
+            or any(not s.get(k) or s[k] != last.get(k) for k in
+                   ('source_url', 'module', 'indicator', 'country', 'unit', 'rate_instrument'))
+            or s.get('source_agency') != last.get('source_agency')):
+        return
+    start = date.fromisoformat(last['observation_date'])
+    bp = (s['value'] - last['value']) * 100
+    if start == end and prior.get('date') and valid(prior.get('bp')):
+        start = date.fromisoformat(prior['date'])
+        bp += prior['bp']
+    if 0 < (end-start).days <= 7:
+        result.update(date=start.isoformat(), bp=round(bp, 4))
+
+
 def rate_context(s, points, spec, last):
     """Compute in the private fetch process. Only a dated difference leaves it."""
     i = s['indicator']
@@ -35,10 +69,18 @@ def rate_context(s, points, spec, last):
             and points and tuple(points[-1]) == (s['observation_date'], s['value']) and valid(s['value'])):
         return
     end = date.fromisoformat(s['observation_date'])
+    p = spec.get('params') or {}
+    if not isinstance(p, dict):
+        return
+    if len(points) == 1 and i.startswith('yield_') and p.get('kind') in ('cncurve','adbcurve'):
+        tenor = p.get('col' if p['kind'] == 'cncurve' else 'tenor')
+        if tenor and not monthly:
+            s['rate_instrument'] = p['kind'] + '/' + tenor
+            prior_snapshot(s, last, end, result)
+        return
     if ois:
         # A constant slot number changes its economic exposure on a meeting day.
-        p = spec.get('params') or {}
-        if (not isinstance(p, dict) or p.get('kind') not in ('ukpath', 'asx')
+        if (p.get('kind') not in ('ukpath', 'asx')
                 or not isinstance(p.get('meeting'), int) or p['meeting'] < 1):
             return
         n = p['meeting'] - 1
@@ -54,18 +96,8 @@ def rate_context(s, points, spec, last):
             return
         # ASX publishes one date. Compare only the identical meeting on the prior accepted run.
         if p['kind'] == 'asx':
-            prior = last.get('rate_context', {})
-            if (not last.get('observation_date') or last.get('unit') != s['unit'] or not s.get('source_url')
-                    or last.get('source_url') != s['source_url']
-                    or result['meeting'] != prior.get('meeting') or not valid(last.get('value'))):
-                return
-            start = date.fromisoformat(last['observation_date'])
-            bp = (s['value'] - last['value']) * 100
-            if start == end and prior.get('date') and valid(prior.get('bp')):
-                start = date.fromisoformat(prior['date'])
-                bp += prior['bp']
-            if 0 < (end-start).days <= 7:
-                result.update(date=start.isoformat(), bp=round(bp, 4))
+            s['rate_instrument'] = 'asx/' + str(n+1)
+            prior_snapshot(s, last, end, result)
             return
     if monthly:
         target = end.replace(day=1) - timedelta(days=1)
@@ -78,6 +110,8 @@ def rate_context(s, points, spec, last):
         if (target-start).days > (0 if monthly else 3) or not valid(value):
             return
         if ois and window(start) != result['meeting']:
+            return
+        if '_oecd' in spec and not same_oecd(spec['_oecd'], day, s['observation_date']):
             return
         result.update(date=day, bp=round((s['value'] - value)*100, 4))
         return

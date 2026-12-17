@@ -1,7 +1,12 @@
 """Bank of England Credit Conditions Survey. Use the archive even after the RSS item expires."""
+import csv
 from datetime import datetime
+import io
 import math
+from pathlib import Path
 import re
+import xml.etree.ElementTree as ET
+import zipfile
 
 from detail_micro import period
 from us_peers import sheet_rows, text
@@ -27,6 +32,9 @@ def discover_second(body, row):
     edition = row['_quarter']
     if 'Credit Conditions Survey - ' + edition.replace('-', ' ') not in text(page):
         raise ValueError('Survey release heading mismatch')
+    name = edition.replace('-', ' ')
+    if re.search(rf'{name} \((?:to be|will be) published|{name} (?:Credit Conditions Survey )?will be published', text(page), re.I):
+        raise ValueError('Survey announcement only')
     annex = re.search(ANNEX, page)
     if not annex or '-Q'.join(annex.groups()) != edition:
         raise ValueError('Survey release and annex disagree')
@@ -37,11 +45,32 @@ def discover_second(body, row):
 
     issue = read_date('Published on')
     due = read_date('Next publication date:')
-    if not issue:
-        raise ValueError('Undated survey release')
+    if not issue or issue < period(edition):
+        raise ValueError('Missing or premature survey publication date')
     row['_survey'] = dict(published=issue, due=due if due and due > issue else None, quarter=edition,
                           link=ROOT + annex[0])
     return row['_survey']['link']
+
+
+def released(survey, cutoff, london):
+    issue = survey['published']
+    if issue != london.date().isoformat() or issue > cutoff:
+        return issue < london.date().isoformat() and issue <= cutoff
+    with (Path(__file__).resolve().parents[1] / 'calendar.csv').open(encoding='utf-8-sig') as f:
+        clocks = [r['release_time_local'] for r in csv.DictReader(f)
+                  if r['country'] == 'United Kingdom' and r['publisher_event'] == 'Credit Conditions Survey'
+                  and r['period_covered'] == survey['quarter'].replace('-', ' ') and r['release_date'] == issue
+                  and r['tz'] == 'Europe/London' and r['release_time_local']]
+    return not clocks or london.strftime('%H:%M') >= max(clocks)
+
+
+def workbook(body):
+    # A 200 HTML block page cannot advance the file-receipt clock.
+    try:
+        with zipfile.ZipFile(io.BytesIO(body)) as book:
+            return ET.fromstring(book.read('xl/workbook.xml')).tag.rsplit('}', 1)[-1] == 'workbook'
+    except (zipfile.BadZipFile, KeyError, ET.ParseError, RuntimeError, OSError, ValueError):
+        return False
 
 
 def parse(body, row):

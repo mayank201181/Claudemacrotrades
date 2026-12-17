@@ -37,3 +37,12 @@ test('Fiscal definitions and sparse samples remain visible', async t => {
   const rate = await view(t, {rate_context: {basis: 'monthly mean', date: '2025-05-31', bp: -35}});
   assert.match(rate.textContent, /monthly mean.*-35.00 bp vs 2025-05-31/);
 });
+
+test('daily interbank labels and small fiscal changes retain their definitions', async t => {
+  const rate = await view(t, {i:'interbank_3m', c:'Malaysia', f:'daily', rate_context:{basis:'daily transaction'}});
+  assert.match(rate.textContent,/daily transaction/);
+  assert.doesNotMatch(rate.ownerDocument.body.textContent,/Interbank 3m \(monthly avg\)/);
+  const pair = await view(t, {i:'imf_government_debt_this_year', v:101.202,
+    fiscal_pair:{year:2025, following:101.2, pp:-.002, basis:'WEO reference year'}});
+  assert.match(pair.textContent,/101.202 → 101.20% GDP · -0.002 pp/);
+});
