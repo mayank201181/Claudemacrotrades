@@ -1,11 +1,12 @@
 """Public cold spot check, outside the checkout. Native archives may later be revised.
 
-python -m research.c11.check_technicals WORK --acquire --bonds --out DAILY
+python -m research.c11.check_technicals WORK --acquire --bonds --expand --out DAILY
 python -m technicals.h4 --out HOURLY --attention
 python -m research.c11.check_technicals WORK --h4 HOURLY
 
-Use an empty WORK. Daily covers public FX, Yahoo, ECB, Treasury slopes and
-official sovereign fallbacks. No sealed history, paid feeds or DTCC backfill.
+Use an empty WORK. --expand adds the remaining native markets. To include
+the large public DTCC archive, run python -m technicals.sdr_feed --root WORK before
+acquisition. Absent archives stay unavailable. No sealed history or paid feeds.
 """
 import argparse
 import csv
@@ -14,7 +15,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from technicals import attention, audit, comparisons, data, feeds, fx_tail, h4, publish, sovereign_tail
+from technicals import attention, audit, comparisons, data, feeds, fx_tail, h4, indicators, publish, sdr_feed, sovereign_tail
 
 
 def acquire(root):
@@ -28,6 +29,30 @@ def acquire(root):
     fx_tail.complete(rows, root, now)
     data.atomic_csv(pd.DataFrame(rows), root / "coverage.csv")
     print(pd.DataFrame(rows).groupby(["asset_class", "status"]).size().to_string())
+
+
+def verify_breadth(root, row, ranks):
+    """Brute-force each historical prefix, independent of the scanner's rolling ranks."""
+    asset, tf = row["id"], row["x"]["frame"]
+    with (root / "coverage.csv").open() as stream:
+        source = next(r for r in csv.DictReader(stream) if r["asset"] == asset)
+    frame = publish.load_frames(root, source)[tf]
+    tapes = indicators.evaluate(frame, tf)[1]
+    readings = []
+    for sid, (pct, _) in ranks.items():
+        if pct is not None:
+            raw = tapes[sid].reading
+            v = raw.where(raw.abs() <= 1e6)
+            readings.append((comparisons.band_order(frame, v) if sid == "bollinger" else v).to_numpy())
+    window, minimum = (1260, 252) if tf == "D" else (260, 52)
+    counts = []
+    for i in range(max(1, len(frame)-window), len(frame)+1):
+        ps = [comparisons.rank(x[:i], window, minimum)[0] for x in readings]
+        if None not in ps:
+            counts.append(sum(p <= 2 or p >= 98 for p in ps))
+    pct, n = comparisons.rank(counts, window, minimum)
+    assert counts[-1] == row["x"]["tails"] and abs(pct-row["pctl"]) < .0051 and n == row["x"]["n"]
+    print(asset, tf, "matched", counts[-1], "tails at p", pct, "vs", n, "prior counts")
 
 
 def daily(root, now, out):
@@ -45,6 +70,8 @@ def daily(root, now, out):
         if row["signal"].startswith("EXTREME"):
             p, n = ranks[x["study"]]
             assert abs(p-row["pctl"]) <= .0051 and n == x["n"]
+        if row["signal"] == "CONFLUENCE":
+            verify_breadth(root, row, ranks)
     print(doc["built_at"], "D/W comparisons checked", len(doc["rows"]), "of", doc["count"], "flags")
 
 
@@ -70,6 +97,7 @@ if __name__ == "__main__":
     parser.add_argument("root", type=Path)
     parser.add_argument("--acquire", action="store_true")
     parser.add_argument("--bonds", action="store_true")
+    parser.add_argument("--expand", action="store_true")
     parser.add_argument("--out", type=Path)
     parser.add_argument("--h4", type=Path)
     args = parser.parse_args()
@@ -78,15 +106,26 @@ if __name__ == "__main__":
         parser.error("Use storage outside the checkout")
     if args.acquire:
         acquire(args.root)
-    if args.bonds or args.out:
+    if args.bonds or args.expand or args.out:
         cut = pd.Timestamp((args.root / "cutoff.txt").read_text())
-        if args.bonds:
+        if args.bonds or args.expand:
             with (args.root / "coverage.csv").open() as stream:
                 rows = list(csv.DictReader(stream))
+        if args.bonds:
             rows += [data.get(s, args.root, cut, "replay")[0] for s in sorted(
                 sovereign_tail.FALLBACK - {r["asset"] for r in rows})]
             sovereign_tail.complete(rows, args.root, cut)
             sovereign_tail.verify_par_spreads(rows, args.root)
+        if args.expand:
+            left = feeds.assets().keys() - {r["asset"] for r in rows}
+            public = sorted(left - sdr_feed.ASSETS.keys())
+            if public:
+                extra = data.run(args.root, cut, "refresh", symbols=public)
+                fx_tail.complete(extra, args.root, cut)
+                rows += extra
+            rows += [data.get(s, args.root, cut, "replay")[0] for s in sorted(left & sdr_feed.ASSETS.keys())]
+            data.atomic_csv(pd.DataFrame(rows), args.root / "coverage.csv")
+            print(pd.DataFrame(rows).groupby(["asset_class", "status"]).size().to_string())
         if args.out:
             daily(args.root, cut, args.out)
     if args.h4:
