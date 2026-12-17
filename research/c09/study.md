@@ -94,6 +94,8 @@ Gross changes begin at the first later close. Each pair below is **case / matche
 
 Only two of the fifteen directional shares beat their controls. The strongest difference was steeper 2s10s over 21 sessions after PMI turned up. The advantage disappeared by 63 sessions. A 63-session rise in S&P total return after steepening was bigger in median size but less frequent. DXY downside was less frequent at all three horizons.
 
+**A recovery from the low can leave the index below its starting point.** In three matched L2 cases, SPX had already met the stabilisation condition by session 63. S&P total return was down 9.84%, 17.72% and 6.91% from the respective starting closes. Realised volatility rose in each case. By session 126, only one of the five cases with an observed stabilisation had a positive total return. [Dates and changes](replication.md#which-moves-followed-the-first-publication)
+
 **A correctly anticipated peak can still leave the dollar higher.** The [session calendars](replication.md#when-the-market-window-ended) put 13 of 14 qualifying dollar peaks after the 63-session endpoint. Of 14 occasions when DXY finished lower at 63 sessions, 11 came from false alarms. Even at 126 sessions only three of the 14 eventual peak cases finished lower. For L1, the IP trough had occurred in 12 of 17 cases by session 126, but none had been confirmed.
 
 | Original comparison | Target occurred by end | Confirmed by end | Indicated move on eventual hits | Same move on false alarms |

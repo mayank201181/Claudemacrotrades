@@ -62,6 +62,33 @@ Across [13,035 windows](alarm_windows.csv.gz), the first session must be later t
 * **Dates.** `target_by_end` counts calendar hits whose economic dates had passed by the terminal session. `known_by_end` requires the confirmation date as well. In the 63-session dollar comparison only the 15 July 2022 release had reached its peak by the endpoint. The peak was dated 27 September, confirmed on 3 October and the window ended on 14 October. The October 1973 release missed the 63-session endpoint by two days despite qualifying for the full 30–270 day alarm.
 * **Direction.** Multiply the [published](forward.csv) matched direction share by its case count and do the same for the matched false alarms. Both products must be integers to rounding precision. Their difference gives the number of calendar hits that also moved in the indicated direction. Apply the same subtraction to case counts times weighted control shares to recover the matched expectation. The false-alarm controls use the number of false alarms in each pool, without selecting on control returns. Both contributions use the full matched count as denominator and sum to the original percentage-point difference. The calendar split is retrospective. These are identities for the published data, with no new predictor, p-value or change to the grades.
 
+### Which moves followed the first publication?
+
+**All three early L2 recoveries in the total-return sample still left losses at session 63.** These are the five matched cases where SPX met the definition by session 126. The recovery requires a close above the previous 20 closes. A return to the starting close can take much longer.
+
+| L2 release | Stabilisation | Known by 63? | S&P total return at 63 | Volatility change at 63, points | Total return at 126 | Volatility change at 126, points |
+|---|---|---|---:|---:|---:|---:|
+| 7 Sep 2000 | 6 Nov 2000 | Yes | −9.84% | +8.13 | −20.56% | +9.42 |
+| 7 Jul 2002 | 14 Aug 2002 | Yes | −17.72% | +13.83 | −4.08% | +4.12 |
+| 7 Oct 2008 | 16 Dec 2008 | Yes | −6.91% | +27.66 | −11.69% | +3.09 |
+| 7 Jun 2015 | 7 Oct 2015 | No | −7.13% | +8.42 | +1.66% | +4.63 |
+| 7 Dec 2021 | 18 Mar 2022 | No | −9.06% | +6.34 | −13.89% | +12.09 |
+
+All five windows show losses and higher realised volatility at session 63, including the two where the recovery still lay ahead. The volatility series starts earlier. One additional recovery, in April 1980, was observable by session 63. Volatility rose then too. [All dates and moves](alarm_moves.csv)
+
+**Only one of seven dollar peaks confirmed by session 126 left DXY lower at that horizon.** In that case, following the 15 July 2022 IP release, DXY rose 5.53% by session 63 despite confirmation of the September peak. It ended 4.64% lower by session 126. These descriptions use knowledge of the later event. None of those confirmations was known at the initial release.
+
+* **Coverage.** Each of the 137 alarms has three horizons for each required market leg. Of 639 observations, 207 have no market window. Another five have a change but insufficient controls, leaving 427 matched. The `move` column is the raw change in the stated units. In each matched row, `controls_in_direction` divided by `matched_controls` is that case's expected share. Averaging those fractions gives the full control share. Restricting to false alarms gives the corresponding false-alarm control.
+* **Reconciliation.** The [calculation](alarm_moves.py) uses integer basis points, scalar log returns, sample standard deviations and exact rational control weights. At a quartile boundary take the midpoint of adjacent observations. All 1,020 fields in [the 15 original rows](forward.csv) reconcile to the first-release dates and archived marks within rounding. The two unusual January 1990 total-return days enter no measured cases or controls. No new window, outcome definition or test enters the family.
+* **Price checks.** Every measured alarm and control has at least one complete comparison on the original sessions, including the entire volatility lookback. All 565 checks on 432 alarm windows agree on direction. Across the [2,337 control uses](alarm_control_signs.csv.gz) there are 3,120 checks and two sign differences, both on the **same** control. The [archives](alarm_archives.csv) can share data providers. Agreement verifies the marks independently of the calculation, with no additional statistical observations.
+* **The exception.** For the 16 March 2012 control, DXY rose 0.101% from 19 March to 18 April in the original. The other two copies show declines of 0.311% and 0.313%. Both mark the starting close over 0.42% higher. Its weight is 1/13 across 32 matched alarms and zero for false alarms. Counting it as a decline would raise the 21-session control share by 0.24 pp, widening L3's shortfall. The original marks stand.
+
+To reproduce, use the original `inputs/cash.csv` and `inputs/fx.csv` in `$C09_WORK` with their [signed hashes](grid.json). Place the [FRED extracts](market_inputs.csv) in `state-audit`, the [market mirrors](path_files.csv) and the [two total-return copies](alarm_tr.csv) in `market-mirrors/bytes`, each under its recorded filename. The calculation reads only the registered US windows. The portable release audit also checks first-publication quantiles and all directional shares without market files.
+
+```sh
+python research/c09/alarm_moves.py --work "$C09_WORK" --check
+```
+
 ## Prespecified discovery comparison
 
 The [195 cell IDs](audit_cells.csv) were selected from menu metadata before any B outcomes and frozen with [the execution ledger](grid.md). Every batch supplied twelve rows. Batches 1–10 contributed six dated-event and six forward rows apiece. The remaining six batches supplied forward rows only. Ten selections per batch favoured signal histories of at least 120 assessments where possible. Two had no length screen. The three original lead and target combinations were added on discovery dates. This covers all 12 target families, 19 state labels including the unconditional case, seven transforms and six turn rules. Of the 132 forward rows, 72 have a state condition.

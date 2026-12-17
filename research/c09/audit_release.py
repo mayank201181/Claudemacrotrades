@@ -5,6 +5,7 @@ from argparse import ArgumentParser
 from collections import Counter, defaultdict
 import csv
 from datetime import date, datetime
+from fractions import Fraction
 from functools import lru_cache
 import gzip
 import hashlib
@@ -2194,18 +2195,23 @@ def unemployment_replay():
 
 
 def alarm_replay():
-    """Only C08 signs, observed market dates and the already published A4 shares."""
+    """Compare the published A4 samples, per-alarm changes and control directions."""
     subprocess.run([sys.executable, "-I", "-W", "error", str(ROOT/"alarm_windows.py"), "--check"],
                    check=True, stdout=subprocess.PIPE)
     dates = keyed("alarm_dates", "lead", "first_release")
     summary = keyed("alarm_support", "leg", "sessions")
     actual = keyed("forward", "leg", "sessions")
     counts = Counter()
+    measured = {}
     dropped = []
     assert actual.keys() == summary.keys() and len(summary) == 15
     with gzip.open(ROOT/"alarm_windows.csv.gz", "rt") as f:
         for r in csv.DictReader(f):
             counts[r["role"]] += 1
+            if r["role"] == "control" or r["fresh"] == "1":
+                k = (r["leg"], r["sessions"], r["release"])
+                assert k not in measured
+                measured[k] = r
             pair = r["lead"], r["release"]
             assert (pair in dates) == (r["fresh"] == "1")
             if pair in dates:
@@ -2234,7 +2240,103 @@ def alarm_replay():
         r = summary[leg, horizon]
         assert [int(r[k]) for k in ("matched_hits", "target_by_end", "known_by_end",
                                     "hits_in_direction", "false_in_direction")] == expected
+    alarm_changes(actual, measured)
     print("13,035 release windows, 427 matched case uses and 2,337 control uses reconcile to A4.")
+
+
+def alarm_changes(actual, measured):
+    """Reproduce directional rates and first-fire quartiles without raw quotes."""
+    tr = keyed("alarm_tr", "file")
+    assert len(tr) == 2
+    for name, r in tr.items():
+        assert re.fullmatch(r"https://raw\.githubusercontent\.com/[^/]+/[^/]+/[0-9a-f]{40}/.+\.csv", r["url"])
+        assert re.fullmatch("[0-9a-f]{64}", r["sha256"])
+        assert name == "TR-"+hashlib.sha256(r["url"].encode()).hexdigest()[:12]+".csv"
+        assert r["first"] == "1988-01-04" and r["last"] <= str(CUT) and int(r["days"]) >= 9341
+    fires = keyed("alarm_moves", "leg", "sessions", "release")
+    with gzip.open(ROOT/"alarm_control_signs.csv.gz", "rt") as f:
+        controls = {(r["leg"], r["sessions"], r["release"]): r for r in csv.DictReader(f)}
+    assert len(fires) == 639 and len(controls) == 2337 and set(measured) == fires.keys() | controls.keys()
+    pools, samples = defaultdict(list), defaultdict(list)
+    comparisons, aligned = Counter(), Counter()
+    disputes = []
+    for key, row in measured.items():
+        leg, horizon, release = key
+        base = actual[leg, horizon]
+        is_control = row["role"] == "control"
+        x = (controls if is_control else fires)[key]
+        assert all(row[k] == x[k] for k in x.keys() & row.keys())
+        assert x["unit"] == base["unit"]
+        sign = 1 if base["expected_direction"] == "up" else -1
+        if not row["first"]:
+            assert not is_control and not any(x[k] for k in ("move", "comparisons", "agree", "in_direction"))
+            continue
+        sample = "control" if is_control else "alarm"
+        ck = leg, horizon, sample
+        assert 1 <= int(x["comparisons"]) <= 3 and float(x["max_difference"]) >= 0
+        comparisons[ck] += int(x["comparisons"])
+        aligned[ck] += int(x["agree"])
+        if is_control:
+            assert x["move_sign"] in ("-1", "0", "1")
+            pools[leg, horizon, release[5:7], row["phase"]].append(sign*int(x["move_sign"]) > 0)
+            for group in ("", "false_"):
+                weight = Fraction(row[group+"weight"])
+                if weight:
+                    samples[leg, horizon, group+"control"].append((int(x["move_sign"]), weight))
+            if x["agree"] != x["comparisons"]:
+                disputes.append(key)
+                assert x["move_sign"] == "1" and x["agree"] == "0" and x["comparisons"] == "2"
+                assert row["weight"] == "1/13" and row["false_weight"] == "0"
+                equal(x["disputed_move"], .1006945678)
+                assert sorted(round(float(t.split()[-1]), 3) for t in x["alternatives"].split(" | ")) == [-.313, -.311]
+            else:
+                assert not x["disputed_move"] and not x["alternatives"]
+        else:
+            assert x["agree"] == x["comparisons"] and x["direction"] == base["expected_direction"]
+            value = float(x["move"])
+            assert int(x["in_direction"]) == int(value*sign > 0)
+            for group in ("all", "eligible", "matched", "false", "false_matched"):
+                if "matched" in group and row["role"] != "case":
+                    continue
+                if "false" in group and row["alarm"] != "false":
+                    continue
+                assert row["eligible"] == "1"
+                samples[leg, horizon, group].append((value, 1))
+    assert disputes == [("DXY", "21", "2012-03-16")]
+    for (leg, horizon, release), x in fires.items():
+        if x["role"] == "case":
+            days = pools[leg, horizon, release[5:7], x["phase"]]
+            assert len(days) == int(x["matched_controls"]) and sum(days) == int(x["controls_in_direction"])
+        else:
+            assert not x["matched_controls"] and not x["controls_in_direction"]
+    assert len(samples) == 7*15
+    for (leg, horizon, group), sample in samples.items():
+        base = actual[leg, horizon]
+        sign = 1 if base["expected_direction"] == "up" else -1
+        assert len(sample) == int(base["n_"+group])
+        mass = sum(w for x, w in sample)
+        for k, s in (("positive", 1), ("directional", sign)):
+            equal(sum(w for x, w in sample if s*x > 0)/mass, base[group+"_"+k+"_share"])
+        if "control" not in group:
+            ordered = sorted(x for x, _ in sample)
+            for i, name in enumerate(("p25", "median", "p75"), 1):
+                a, rem = divmod(len(ordered)*i, 4)
+                q = ordered[a] if rem else (ordered[a]+ordered[a-1])/2
+                equal(q, base[group+"_"+name])
+    assert comparisons.total() == 3685 and aligned.total() == 3683
+    for r in rows("alarm_archives"):
+        key = r["leg"], r["sessions"], r["sample"]
+        base = actual[key[:2]]
+        assert r["total"] == base["n_control" if key[-1] == "control" else "n_all"]
+        assert 0 <= int(r["agree"]) <= int(r["covered"]) <= int(r["total"])
+        comparisons[key] -= int(r["covered"])
+        aligned[key] -= int(r["agree"])
+    assert not any(comparisons.values()) and not any(aligned.values())
+    for leg, horizon, n, wins in [("SP500TR", "63", 3, 0), ("SP500TR", "126", 5, 1),
+                                   ("SPX_RV63", "63", 4, 0), ("DXY", "126", 7, 1)]:
+        known = [x for (g, h, _), x in fires.items() if (g, h) == (leg, horizon) and x["role"] == "case"
+                 and x["known"] and x["known"] <= x["end"]]
+        assert len(known) == n and sum(int(x["in_direction"]) for x in known) == wins
 
 
 def control_replay():
