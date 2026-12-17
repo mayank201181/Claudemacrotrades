@@ -414,7 +414,7 @@ def deskpack(now=None):
             skip = False
         if not skip:
             lines.append(ln)
-    return ["### 2g DESK PACK (Countries releases and extremes, alt data, seasonality, Astra base-rate index)"] + lines
+    return ["### 2g DESK PACK (Countries releases and extremes, alt data, seasonality with matched breadth, Astra base-rate index)"] + lines
 
 
 # ---------- section 3 ----------

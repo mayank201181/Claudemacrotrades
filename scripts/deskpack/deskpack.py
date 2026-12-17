@@ -248,23 +248,59 @@ def seasonality(today):
     data = json.loads(text)
     h = meta["horizons"].index(5)
     hits, eligible = [], 0
+    # At 5/5 a qualifying sample has the median absolute magnitude. Reuse
+    # a single bit for observations rolled into the same calendar year.
+    universe, candidates = set(), []
     for row in meta["series"]:
         ident, unit, scale = row["id"], row["unit"], row["scale"]
         if (row["last"] != meta["asof"] or row["status"] != "ok" or row.get("stale")
                 or unit not in ("%", "bp", "pts", "pips") or not re.fullmatch(r"[A-Z0-9_.+-]{1,40}", ident)):
             continue
-        sample = data[ident][idx][h][:10]
+        sample = data[ident][idx][h][:20]
         if len(sample) < 5 or not all(type(x) is int for x in sample[:5]):
             continue
         eligible += 1
-        mid = median(sample[:5])
-        if abs(mid) < (4 if unit == "bp" else 0.4) * scale or any(v*mid <= 0 for v in sample[:5]):
+        recent = sample[:5]
+        rolls = (row.get("year_rolls") or {}).get(str(idx)) if target.month == 1 and target.day <= 6 else 0
+        if type(rolls) is not int or not 0 <= rolls < 2**20:
+            return state + " (entry years unverified, rows withheld)", []
+        years = [i + ((rolls >> i) & 1) for i in range(5)]
+        universe.update(years)
+        floor = (4 if unit == "bp" else 0.4) * scale
+        if 0 not in recent and median(map(abs, recent)) >= floor:
+            candidates.append((years, recent))
+        mid = median(recent)
+        if abs(mid) < floor or any(v*mid <= 0 for v in recent):
             continue
-        older = [x for x in sample[5:] if type(x) is int]
+        older = [x for x in sample[5:10] if type(x) is int]
+        early = [x for x in sample[10:] if type(x) is int]
         same = f"{sum(v*mid > 0 for v in older)}/{len(older)}" if older else "n/a"
-        hits.append((-len(older), ident, f"- {ident} through {cut} | median {mid/scale:+.2f} {unit} | earlier five same sign {same}"))
+        prior = f"{sum(v*mid > 0 for v in early)}/{len(early)}" if early else "n/a"
+        leave = [median(recent[:i]+recent[i+1:])/scale for i in range(5)]
+        control = row.get("month_end_5d") or []
+        match = control[idx] if isinstance(control, list) and idx < len(control) else None
+        context = ""
+        if (isinstance(match, dict) and match.get("entry") == entries[idx] and
+                type(match.get("left")) is int and 0 <= match["left"] < 31 and match.get("n") == 5):
+            values = match.get("medians")
+            if (isinstance(values, list) and len(values) == 2 and values[0] == mid
+                    and type(values[1]) is int):
+                context = (f" | {match['left']} session{'' if match['left']==1 else 's'} to month-end"
+                           f" matched median {values[1]/scale:+.2f} {unit} (5 paired years)")
+        hits.append((-len(older), ident, f"- {ident} through {cut} | median {mid/scale:+.2f} {unit}"
+                     f" | drop one {min(leave):+.3f} to {max(leave):+.3f} {unit}"
+                     f" | earlier five same sign {same}, years 11–20 {prior}{context}"))
+    if not eligible:
+        return state + " (no eligible observations)", []
+    bits = {y: 1 << i for i,y in enumerate(sorted(universe))}
+    flips = [0] * 2**len(bits)
+    for years, recent in candidates:
+        for mask in range(len(flips)):
+            if len({(x > 0) ^ bool(mask & bits[y]) for x,y in zip(recent,years)}) == 1:
+                flips[mask] += 1
     note = (f"Calendar {target}, next 5 local sessions. {len(hits)}/{eligible} eligible with 5/5 same sign and "
-            f"|median| ≥0.4 units (4 bp for yields and spreads). Fair signs imply ~{eligible/16:.1f} before the size filter. "
+            f"|median| ≥0.4 units (4 bp for yields and spreads). "
+            f"{len(flips)} shared annual sign flips incl. size, median {median(flips):g} names ({min(flips)}–{max(flips)}). "
             "Up to six by earlier sample depth then ID. Only confirmed inputs current at the stated cut.")
     return state, [note] + [line for _, _, line in sorted(hits)[:6]]
 
