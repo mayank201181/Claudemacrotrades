@@ -1,6 +1,6 @@
 # C13 forward-return research
 
-[Study](study.md) · [Current rows](coverage.csv) · [Statistics](forward_table.csv) · [Markets](mapping.csv) · [Events](events.csv) · [Excursions](excursions.csv) · [Joint events](joint_events.csv)
+[Study](study.md) · [Current rows](coverage.csv) · [Statistics](https://github.com/mayank201181/Claudemacrotrades/blob/astra/c13-forward-research/research/c13/forward_table.csv) · [Markets](https://github.com/mayank201181/Claudemacrotrades/blob/astra/c13-forward-research/research/c13/mapping.csv) · [Events](https://github.com/mayank201181/Claudemacrotrades/blob/astra/c13-forward-research/research/c13/events.csv) · [Excursions](https://github.com/mayank201181/Claudemacrotrades/blob/astra/c13-forward-research/research/c13/excursions.csv) · [Joint events](https://github.com/mayank201181/Claudemacrotrades/blob/astra/c13-forward-research/research/c13/joint_events.csv)
 
 ## Reading one row
 
@@ -217,3 +217,5 @@ node tests/c13_attention.test.cjs
 node tests/c11_attention_browser.cjs "$PUBLIC" "$WORK/editions" "$WORK/c11"
 node tests/c13_attention_browser.cjs "$WORK/editions" "$WORK/c13"
 ```
+
+> The large CSVs (events, excursions, joint events, forward table, mapping; ~150 MB) stay on branch `astra/c13-forward-research` and are not merged to main. The site and jobs read `attention-data/forward_table.json`.

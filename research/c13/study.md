@@ -10,7 +10,7 @@
 | 5 | 7 | 12 | 1,403 |
 | 10 | 4 | 6 | 1,412 |
 
-A comparison pools a row type, direction, outcome, unit and score band. **Nothing** means the median fell inside the interquartile range of same-horizon returns for the same markets and years. Outside it, agreement with the signal means **continuation** and disagreement **reversal**. The [research CSV](forward_table.csv) holds the unconditional figures. Below 20 observations the sample is **thin**.
+A comparison pools a row type, direction, outcome, unit and score band. **Nothing** means the median fell inside the interquartile range of same-horizon returns for the same markets and years. Outside it, agreement with the signal means **continuation** and disagreement **reversal**. The [research CSV](https://github.com/mayank201181/Claudemacrotrades/blob/astra/c13-forward-research/research/c13/forward_table.csv) holds the unconditional figures. Below 20 observations the sample is **thin**.
 
 Of 3,939 types and outcomes, 945 qualified in at least one of the five bands from 60 to 100. The 99 direction-free comparisons are excluded from the table above. Up is favourable for their excursions. Of 1,055 additional qualifying comparisons below 60, 1,049 read nothing throughout and six were mixed.
 
@@ -65,4 +65,4 @@ Triples run 2d / 5d / 10d. A single n covers all three. Dates are distinct 5d en
 
 - Through **16 December 2026**, 855,968 / 855,251 / 854,406 measured outcomes include separate legs and country markets. The ten-session spacing rule leaves common dates and correlated exposures. The halves are descriptive. Each σ uses the instrument’s prior 60 daily changes scaled by √h.
 - The public histories include revisions, proxy prices, asynchronous closes and assumed publication delays. A print measures an unusual reading in the available vintage. It does not measure a consensus surprise. Returns exclude carry, fees and execution slippage.
-- At 5d, 408 of 483 [tab rows](coverage.csv) had n ≥ 20, 66 were thin and nine had no matches. The biggest gaps were daily sovereign yields (5 of 24 economies available), swaps and first-release histories. See [Sources wanted](README.md#sources-wanted), [mapping](mapping.csv) and [methods](README.md).
+- At 5d, 408 of 483 [tab rows](coverage.csv) had n ≥ 20, 66 were thin and nine had no matches. The biggest gaps were daily sovereign yields (5 of 24 economies available), swaps and first-release histories. See [Sources wanted](README.md#sources-wanted), [mapping](https://github.com/mayank201181/Claudemacrotrades/blob/astra/c13-forward-research/research/c13/mapping.csv) and [methods](README.md).
