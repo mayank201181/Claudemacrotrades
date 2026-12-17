@@ -2,7 +2,7 @@
 import datetime as dt
 import json
 import math
-from pathlib import Path
+from statistics import stdev
 from types import SimpleNamespace
 
 import pytest
@@ -54,14 +54,32 @@ def test_pair_and_unreleased_or_stale_cot():
     label = "A vs B"
     samples = {(label, "PAIR_DIV"): (dates(251), list(range(251)))}
     flags = [dict(asset=label, signal="PAIR_DIV", dir=1, verdict="THIN")]
-    reports = [dict(label="group", px="C", asof="2026-12-14", net=121, flag=1)]
-    samples["group", "CFTC"] = dates(122, dt.date(2026, 12, 14), 7), list(range(122))
+    reports = [dict(label="group", px="C", asof="2026-12-14", net=159, flag=1)]
+    days = dates(159, dt.date(2026, 12, 8), 7) + ["2026-12-14"]
+    samples["group", "CFTC"] = days, list(range(160)), {d: [i, 200] for i, d in enumerate(days)}
     before = dt.datetime(2026, 12, 16, 20, 29, tzinfo=dt.timezone.utc)
     assert extremes([], reports, samples, before)["rows"] == []
     by_id = {r["id"]: r for r in extremes(flags, reports, samples, NOW)["rows"]}
     assert set(by_id) == {"A__B", "C"}
     assert not by_id["C"]["stale"] and by_id["C"]["age"] == 3
     assert all(r["stale"] for r in extremes(flags, reports, samples, NOW+dt.timedelta(days=4))["rows"])
+
+
+def test_cot_matches_weekly_tab_and_preserves_default_event_filter(monkeypatch):
+    days = dates(159, dt.date(2026, 12, 8), 7) + ["2026-12-14", "2026-12-16", "2026-12-21"]
+    nets = [i * 31 % 83 for i in range(159)] + [35, 15, 100]
+    raw = {d: [v, 200] for d, v in zip(days, nets)}
+    monkeypatch.setattr(scanner, "CFTC", [("group", "test", "code", "kind", "C", 1)])
+    cache, samples = {"test:code:kind": raw}, {}
+    reports = scanner.cftc_scan(cache, {}, samples)
+    assert reports == scanner.cftc_scan(cache, {})
+    row, = extremes([], reports, samples, NOW + dt.timedelta(days=7))["rows"]
+    prior = nets[:-3][-154:] + [15]  # Wednesdays for prior dispersion, Monday for this delta.
+    assert row["x"]["n"] == len(prior) and row["x"]["week_from"] == days[-3]
+    assert row["chg_1w_sd"] == round(65 / stdev(b - a for a, b in zip(prior, prior[1:])), 3)
+    assert row["chg_1m_sd"] == round((100 - prior[-4]) / stdev(b - a for a, b in zip(prior, prior[4:])), 3)
+    del raw[days[-10]]
+    assert not extremes([], scanner.cftc_scan(cache, {}, samples), samples, NOW + dt.timedelta(days=7))["rows"]
 
 
 def test_moves_preserves_legacy_output_and_skips_unverified_rows(tmp_path, monkeypatch, capsys):

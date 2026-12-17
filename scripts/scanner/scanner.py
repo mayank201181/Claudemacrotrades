@@ -920,7 +920,9 @@ def cftc_scan(cache, series, samples=None):
                     evs.append((i, fl))
                 last_true = i
         if samples is not None and flags[-1]:
-            samples[label, "CFTC"] = dates, net
+            # Prior Mondays disappear from the weekly chart once Wednesdays land.
+            # Keep the original reports for the optional strip's nearest-week move.
+            samples[label, "CFTC"] = dates, net, d
         s = series.get(px)
         res = {"label": label, "px": px, "asof": dates[-1], "net": net[-1], "oi": d[dates[-1]][1], "pct": pcts[-1],
                "chg4": net[-1] - net[-5] if len(net) > 5 else None, "flag": flags[-1], "evs": 0}

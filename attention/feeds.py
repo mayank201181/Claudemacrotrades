@@ -48,11 +48,23 @@ def extremes(flags, positioning, samples, now):
         released = release_utc(obs)
         if not cot or not released or released > now:
             continue
-        dates, values = samples[c["label"], "CFTC"]
-        r = score(c["net"], zip(dates[-157:-1], values[-157:-1]),
+        # Keep the scanner's 5/95 event filter. Score that event on the CFTC
+        # tab's 156 consecutive weeks, including today only as the target.
+        dates, values, raw = samples[c["label"], "CFTC"]
+        dates, values = dates[-156:], values[-156:]
+        weeks = [(dt.date.fromisoformat(d).toordinal() - 1) // 7 for d in dates]
+        if len(weeks) != 156 or dates[-1] != c["asof"] or weeks != list(range(weeks[-1] - 155, weeks[-1] + 1)):
+            continue
+        # At this cadence the nearest prior report is the same weekday if
+        # available, otherwise the last observation of the preceding week.
+        prior = (obs - dt.timedelta(days=7)).isoformat()
+        week_from = prior if prior in raw else dates[-2]
+        change = c["net"] - raw[week_from][0]
+        r = score(c["net"], zip(dates[:-1], values[:-1]),
                   tab="scanner", item_id=c["px"], label=f"{c['label']} · CFTC net",
                   obs_date=obs, as_of=now.date(), lags=(1, 4), stale=c["asof"] < cot,
-                  x=dict(instrument=c["px"], study="CFTC"))
+                  deltas=(change, c["net"] - values[-5]), lookback="3y", min_n=155,
+                  x=dict(instrument=c["px"], study="CFTC", week_from=week_from, month_from=dates[-5]))
         if r:
             r["signal"] = r["signal"] or ("HIGH" if c["flag"] > 0 else "LOW")
             rows.append(r)
