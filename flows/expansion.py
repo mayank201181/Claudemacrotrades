@@ -107,7 +107,56 @@ def add_optional(funds, frames, optional, get):
         except Exception:
             # Never echo a provider response, class, or valuation to a log.
             failed += 1
+    if refused and not any(f['id'] in frames for f in optional):
+        relayed = relay()
+        if relayed:
+            for fund, frame in relayed:
+                frames[fund['id']] = frame
+                funds.append(fund)
+            return funds, frames, {'registered':len(optional),'failed':0,'refused':False}
     return funds, frames, {'registered':len(optional),'failed':failed,'refused':refused}
+
+
+RELAY = 'https://raw.githubusercontent.com/mayank201181/Claudemacrotrades/flows-mufg/mufg.json'
+RELAY_BUCKETS = {'us': ('us', 'no'), 'hedged': ('us', 'yes'), 'global': ('global', 'no')}
+
+
+def relay(get=None):
+    """MUFG bucket totals written by the cloud relay (flows/mufg_relay.py).
+
+    Missing or malformed relay keeps MUFG refused, as before. Validation is strict.
+    """
+    try:
+        if get is None:
+            r = requests.get(RELAY, timeout=30, allow_redirects=False)
+            if r.status_code != 200:
+                return None
+            raw = r.content
+        else:
+            raw = get(RELAY)
+        doc = json.loads(raw)
+        if doc.get('version') != 1 or set(doc['buckets']) != set(RELAY_BUCKETS):
+            return None
+        out = []
+        for key, (bucket, hedge) in RELAY_BUCKETS.items():
+            b = doc['buckets'][key]
+            rows = b['rows']
+            if not (type(b['classes']) is int and 0 < b['classes'] <= 100 and len(rows) > 250):
+                return None
+            q = pd.DataFrame(rows, columns=['date', 'flow', 'assets'])
+            q.index = pd.to_datetime(q.pop('date'), format='%Y-%m-%d')
+            q = q.astype(float)
+            if (not q.index.is_unique or not q.index.is_monotonic_increasing
+                    or (q.index.weekday > 4).any() or (q.assets.dropna() < 0).any()
+                    or not q.flow.dropna().map(math.isfinite).all()):
+                return None
+            fund = dict(id='mufg_relay_' + key, origin='Japan', name='MUFG AM ' + key,
+                        issuer='mufg', currency='JPY', hedge=hedge, bucket=bucket,
+                        url=RELAY, members=b['classes'], relay=True)
+            out.append((fund, q))
+        return out
+    except Exception:
+        return None
 
 
 def append(book, fund, row, today):
@@ -214,7 +263,7 @@ def coverage(funds, frames, rates, stamp, optional=None, booked=None, ready=Fals
         by_origin[f['origin']] += dollars
         if f['hedge']=='yes':
             hedged += dollars
-        n += 1
+        n += int(f.get('members', 1))
     total = sum(by_origin.values())
     amounts = dict(**by_origin, total=total, hedged=hedged, unhedged=total-hedged,
                    pct=total/16.)
