@@ -1,0 +1,4 @@
+split,conditional_measured,singleton,n_below_30,rw_below_10pct,rw_below_10pct_n_below_30,q_below_10pct,q_below_10pct_n_below_30,positive_spa_max_groups,sparse_spa_max_groups,significant_spa_groups,sparse_significant_spa_groups,deflation_sharpe_count,dispersion_share_n_eff_below_30
+is,25314,0,432,13,1,0,0,17,2,11,2,26550,0.9977496641432861
+validation,26037,0,850,21,11,0,0,17,4,10,4,27285,0.7765831372493656
+holdout,24759,5,1455,83,36,0,0,17,9,17,9,26197,0.6878665547808888
