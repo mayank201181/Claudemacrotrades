@@ -6,6 +6,7 @@ import numpy as np
 import pytest
 
 from match_precision import EPISODE, float_tie, law, tail
+from selection_support import hit_limits, required
 
 
 def labels(*groups):
@@ -45,6 +46,9 @@ def test_exact_law_against_every_distinct_matched_set(groups):
     sets = [[sum(i < good for i in sample) for sample in combinations(range(n), k)]
             for n, good, k in groups]
     observed = list(map(sum, product(*sets)))
+    tape = (np.asarray(labels(*groups), dtype="<u8") << 24).view(EPISODE)
+    lo, hi = hit_limits(tape, np.array([0, len(tape), 0]))
+    assert lo.tolist() == [0, min(observed), 0] and hi.tolist() == [0, max(observed), 0]
     weights, denom = law(labels(*groups))
     assert len(weights) == 1 + sum(k for n, good, k in groups)
     probabilities = {h: Fraction(observed.count(h), len(observed)) for h in set(observed)}
@@ -57,3 +61,12 @@ def test_exact_law_against_every_distinct_matched_set(groups):
             assert p == float(tails[hit])
             assert mass == float(nominal)
             assert minimum == float(min(tails.values()))
+
+
+def test_strict_maximum_threshold():
+    # If the score ties the 50th largest maximum, the plus-one p is 51/1001.
+    scores = np.repeat([.1, .2, .3], [950, 1, 49])
+    n = np.repeat(10, 3)
+    matched = np.array([2., 2.-1.e-12, 2.-3.e-11])
+    assert required(n, matched, scores).tolist() == [7, 7, 6]
+    assert required(n, matched, np.repeat([.1, .2, .3], [951, 1, 48])).tolist() == [5, 5, 4]

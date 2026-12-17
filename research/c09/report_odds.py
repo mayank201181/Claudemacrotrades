@@ -401,6 +401,11 @@ def full(data):
         table(["ID", "Matched p", "BH q", "Stepdown p", "Selection p", "State p", "Neighbours positive", "Held p"],
               [[anchor(r["id"]), *[prob(r[k]) for k in ("placebo_p", "bh_q", "rw_p", "selection_p", "state_perm_p")],
                 count(r["agree"], r["neighbours"]), prob(r["odd_placebo_p"])] for r in rows]),
+        "**How demanding is the search?** With the observed counts and matched rates fixed, nine of "
+        "20 questions could never clear it, even with all hits. Q11 would need 15 hits from 13 episodes. "
+        "Two more, Q09 and Q20, would require more hits than their comparison pools contain in the "
+        "relevant strata. This limits what a high selection p can tell us about a small effect. "
+        "[Score limits](study.md#could-these-samples-clear-the-search-threshold)",
         "The evidence is especially sensitive to onset timing and release quality. Read the "
         "[clock, cycle and horizon checks](redteam_b.md) alongside the [replication record](replication.md).",
         "## Misses",

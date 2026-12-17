@@ -497,6 +497,43 @@ def strict_count():
     print("158,498 strict matched tails, 453 exact ties, 140 original nominal overcounts, none rankable.")
 
 
+def score_range():
+    limits = keyed("selection_limits", "id")
+    totals = keyed("selection_support", "batch", "scope")
+    maxima = sorted(float(r["rank_1"]) for r in rows("null_top3_b") if r["kind"] == "shifted")
+    assert len(maxima) == 1000
+    boundary = maxima[-50]
+    data = {r["id"]: r for r in rows("neighbour_cells") if r["anchor"] == "True"}
+    assert len(limits) == 23 and set(limits) == set(data)
+    for k, r in limits.items():
+        n, hits = int(r["n"]), int(r["hits"])
+        lo, hi = int(r["smallest_matched_count"]), int(r["largest_matched_count"])
+        expect = float(r["expected"])
+        assert 0 <= lo <= hits <= hi <= n
+        for field in ("cell", "n", "hits"):
+            assert r[field] == data[k][field]
+        equal(boundary, r["threshold_maximum"])
+        equal(expect / n, data[k]["matched"])
+        for h, field in [(hits, "score"), (n, "all_hits_ceiling"), (hi, "matched_ceiling")]:
+            equal((h-expect)/(n+10), r[field])
+        need = int(r["necessary_hits"])
+        assert (need-1-expect)/(n+10) <= boundary + 1e-12 < (need-expect)/(n+10)
+        assert r["within_n"] == str(need <= n) and r["within_matched"] == str(need <= hi)
+    categories = ("above_all_hits", "within_n_but_beyond_matched", "within_matched")
+    for (batch, scope), r in totals.items():
+        assert int(r["rankable"]) == sum(int(r[k]) for k in categories)
+        equal(r["threshold_maximum"], boundary)
+        if batch == "0" and scope != "locked":
+            for k in ("rankable", *categories):
+                assert int(r[k]) == sum(int(x[k]) for (b, s), x in totals.items() if b != "0" and s == scope)
+    assert int(totals["0", "all"]["rankable"]) == read("corrections_b")["rankable"]
+    mapped = [r for q, r in limits.items() if q.startswith("Q")]
+    assert sum(r["within_n"] == "False" for r in mapped) == 9
+    assert sum(r["within_matched"] == "True" for r in mapped) == 9
+    assert [int(totals["0", "locked"][k]) for k in categories] == [9, 2, 9]
+    print("The 50th largest shifted maximum and all fixed-count bounds reconcile.")
+
+
 def archive(full):
     check = read("archive_audit")
     blocks = check["bootstrap_replay"]
@@ -562,6 +599,7 @@ def main():
     timing()
     archive(args.full)
     strict_count()
+    score_range()
     print("All public checks passed, without opening or computing any holdout outcomes.")
 
 

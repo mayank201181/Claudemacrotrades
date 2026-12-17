@@ -13,6 +13,7 @@
 | [forward.csv](forward.csv) | One market and horizon after a fresh US publication. The matched columns describe cases, control columns describe weighted comparison dates |
 | [sweep_log.csv](sweep_log.csv), [distributions.csv](distributions.csv) | Discovery batch and mode, including nonestimable variants. Batch zero is the overall distribution |
 | [matched_exact.csv](matched_exact.csv), [matched_boundary.csv](matched_boundary.csv) | Corrected strict 5% counts, attainable tests and the 453 exact ties. The sealed log includes 140 of these ties from binary rounding. See the [reconciliation](replication.md#the-five-percent-boundary) |
+| [selection_support.csv](selection_support.csv), [selection_limits.csv](selection_limits.csv) | Attainable score ranges with the observed matching margins fixed, across B and for the three B anchors and 20 forward questions |
 | [anchor_neighbours.csv](anchor_neighbours.csv), [surface.csv](surface.csv) | Original event neighbourhood cuts and grouped substitute distributions |
 | [neighbour_support.csv](neighbour_support.csv), [neighbour_cells.csv](neighbour_cells.csv) | Breadth and shared dates of the three B event neighbourhoods and 20 locked US forward questions. Each summary excludes its selected cell. The constituent file also marks the selected cell |
 | [shortlist.csv](shortlist.csv), [holdout.csv](holdout.csv) | The exact discovery lock, then each question's separate comparison. Map rank only changes the display order by grade |
@@ -74,6 +75,7 @@ python research/c09/replay_blocks.py --work "$C09_WORK" --private "$C09_WORK/blo
 python research/c09/audit_archive.py --work "$C09_WORK" --out "$C09_WORK/checked.json"
 python research/c09/match_precision.py --work "$C09_WORK" --private "$C09_WORK/exact"
 python research/c09/audit_order.py --work "$C09_WORK"
+python research/c09/selection_support.py --work "$C09_WORK"
 ```
 
 After the public replay, `python research/c09/neighbour_support.py --work "$C09_WORK"` rebuilds the two neighbourhood tables from the fixed discovery ledgers. Dates are compared as sets. The Jaccard fraction is the size of the intersection divided by the size of the union with the anchor. The calendar hash covers ascending day offsets from 1900-01-01 encoded as unsigned little-endian 16-bit integers. The event anchors use the B partition, including the shorter US PMI sample.

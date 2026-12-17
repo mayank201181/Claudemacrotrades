@@ -314,6 +314,8 @@ The first p-value is the exact matched tail. BH q, stepdown and selection p use 
 | [Q05](#q05) | 0.000999 | 1 | 1 | 1 | 0.000999 | 11/11 | 0.704 |
 | [Q06](#q06) | 0.000352 | 1 | 0.99 | 1 | — | 11/11 | 0.969 |
 
+**How demanding is the search?** With the observed counts and matched rates fixed, nine of 20 questions could never clear it, even with all hits. Q11 would need 15 hits from 13 episodes. Two more, Q09 and Q20, would require more hits than their comparison pools contain in the relevant strata. This limits what a high selection p can tell us about a small effect. [Score limits](study.md#could-these-samples-clear-the-search-threshold)
+
 The evidence is especially sensitive to onset timing and release quality. Read the [clock, cycle and horizon checks](redteam_b.md) alongside the [replication record](replication.md).
 
 ## Misses

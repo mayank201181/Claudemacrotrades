@@ -114,6 +114,21 @@ For 16 of the 20 forward questions the neighbourhood varies only the time window
 * **9,491,275** studentised comparisons entered the common 2,000-draw stepdown. Hansen SPA p = .2059. Of 9,443,046 estimable deflation checks, 1,058 exceeded 95%. Every one had fewer than ten episodes, 1,056 had no more than four. Nearly constant binary scores make that ratio unstable. This is a score diagnostic with all 11,350,976 trials, with no portfolio return interpretation. [Independent maxima audit](global_audit.json)
 * **1,717,424** positive, rankable forward candidates entered the locked usefulness order. It took 308 ranks to fill 20 slots after the fixed caps and overlap constraint. The [hash](shortlist.sha256) precedes the single opening. Each filtered question also has a 1,000-draw, twelve-month-block state placebo. Small conditional p-values cannot correct the selection of the state itself. [Locked questions](shortlist.csv) · [Timing and recession challenges](redteam_b.md)
 
+### Could these samples clear the search threshold?
+
+**Nine of 20 could not, even with every episode right at a fixed matched rate.** Q11 illustrates why. Its observed 13/13 is the highest possible count. The matched expectation was 5.92, so its score was (13 − 5.92) / 23 = .308. The observed 5% selection threshold required a score above .35445. A question this small with that base would have needed 15 hits in 13 cases.
+
+Q09 and Q20 face an additional constraint. A stratum can supply no more hits than the smaller of its case count and the number of successes anywhere in its pool. Q09 needed 22 hits. Its fixed comparison sets permit at most 21. The November 1971 stratum contains no downside observation. Only nine questions could reach the threshold within their observed matching sets. None did.
+
+| B population | Rankable | Required hits exceed n | Within n but exceed pool capacity | Within both limits |
+|---|---:|---:|---:|---:|
+| Event | 867,580 | 305,410 | 134,677 | 427,493 |
+| Forward | 3,441,384 | 2,589,096 | 178,541 | 673,747 |
+| All | 4,308,964 | 2,894,506 | 313,218 | 1,101,240 |
+| Locked | 20 | 9 | 2 | 9 |
+
+The cutoff is the 50th largest full-grid maximum with ties counted against the claim. With 49 exceedances, the plus-one p is 50/1,001. The [calculation](selection_support.py) holds n, the pool and the stratum counts fixed. Actual rotations can change onsets and the matched mix. The table describes how restrictive the search was on these samples. It gives no power estimate and changes no grade. The [23 rows](selection_limits.csv) use B definitions throughout. A1 used the original C08 ranking. [Batch detail](selection_support.csv)
+
 ### Sealed transfer
 
 ![For all 20 locked questions the US lift was larger than the foreign comparison. Sixteen remained positive abroad.](odds_chart.svg)
