@@ -78,6 +78,8 @@ def history(get=download, *, previous=None):
         raise diag.Fault(next(iter(omitted.values()), 'source_required'))
     # Preserve the frozen summation order even though requests are grouped by host.
     active = [r for r in baseline + optional if r['id'] in frames]
+    # Relay buckets stand in for the refused MUFG classes, in the same position.
+    active += [f for f in funds if f.get('relay')]
     return active, frames, status, sorted(omitted)
 
 

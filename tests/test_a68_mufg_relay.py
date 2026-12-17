@@ -1,6 +1,7 @@
 import json
 
 import pandas as pd
+import pytest
 
 from flows import engine, expansion
 
@@ -43,3 +44,53 @@ def test_refused_mufg_falls_back_to_relay(monkeypatch):
     funds, frames, status = expansion.add_optional([], {}, optional, refuse)
     assert status == {'registered': 41, 'failed': 0, 'refused': False}
     assert [f['id'] for f in funds] == ['mufg_relay_us']
+
+
+
+def test_full_build_uses_relay_when_mufg_refuses(vault, tmp_path, monkeypatch):
+    import sys
+    from types import SimpleNamespace
+    import numpy as np
+    from flows import audit, build, sources, diagnostics as diag
+    from tests.test_a68_first_run import NOW
+    registry = sources.register()
+    keep = {'IE00B6YX5C33','IE000XZSV718'}
+    for vendor,bucket,hedge in [('amova','us','no'),('ssga','us','yes'),('ssga','global','no')]:
+        keep.add(next(f['id'] for f in registry if (f['issuer'],f['bucket'],f['hedge']) ==
+                      (vendor,bucket,hedge) and f['currency'] in ('USD','JPY','EUR')))
+    monkeypatch.setattr(expansion,'register',lambda:[r for r in registry if r['id'] in keep])
+    monkeypatch.setattr(sources.time,'sleep',lambda _:None)
+    monkeypatch.setattr(diag,'counts',diag.empty())
+    days = pd.bdate_range('2016-07-11','2026-12-14')
+    relay_doc = dict(version=1, buckets={k: dict(classes=c, rows=[[d.date().isoformat(), 0.5, 2e12] for d in days])
+                                         for k, c in (('us',16),('hedged',8),('global',14))})
+    def fake(url, **kw):
+        if url == expansion.RELAY:
+            return SimpleNamespace(status_code=200, content=json.dumps(relay_doc).encode())
+        name = diag.issuer(url)
+        status = 404 if url.endswith('/robots.txt') else (403 if name=='mufg' else 200)
+        return SimpleNamespace(status_code=status,content=b'x', text='x')
+    monkeypatch.setattr(sources.requests,'get',fake)
+    monkeypatch.setattr(expansion.requests,'get',fake)
+    idx=pd.bdate_range('2016-07-08','2026-12-14')
+    qty=np.arange(len(idx),dtype=float)+10000.
+    frame=pd.DataFrame(index=idx,data={'nav':1.,'shares':qty,'assets':qty})
+    monkeypatch.setattr(expansion,'parse',lambda raw,row: frame.copy())
+    monkeypatch.setattr(build,'datetime',SimpleNamespace(now=lambda tz:NOW))
+    monkeypatch.delenv('A68_PRIVATE_STATE', raising=False)
+    monkeypatch.setenv('NY17_TECHNICALS_ROOT',str(vault))
+    monkeypatch.setattr(sys,'argv',['flows.build','--out',str(tmp_path/'out')])
+    diag.guarded(build.main,'startup')
+    snap = tmp_path/'out/flows.json'
+    audit.audit(snap)
+    d = json.loads(snap.read_bytes())
+    assert d['coverage']['mufg'] == {'registered':41,'failed':0,'refused':False}
+    # 2e12 yen of US assets in each of two US buckets at the desk USDJPY.
+    assert d['coverage']['classes'] >= 24 and d['coverage']['Japan'] > 10
+    assert d['origins']['Japan']['as_of'] == '2026-12-14'
+
+
+@pytest.fixture
+def vault(tmp_path_factory):
+    from tests.test_a68_first_run import make_vault
+    return make_vault(tmp_path_factory.mktemp('vault'))
