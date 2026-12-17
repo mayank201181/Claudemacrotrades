@@ -351,6 +351,27 @@ Q09's 658 covered dates include 229 with positive weight. The match already assi
 
 The [date ledger](lift_by_date.csv.gz) retains each of the three previously published comparisons per onset. Run `python research/c09/lift_breakdown.py --check` to reconcile every case, prior state, question and pool from the public files. The three matches overlap and cannot be added together.
 
+### Where the geographic lift came from
+
+**For 14 of 16 grade B questions, more than half the net pooled lift came on the very dates used for the US comparison.** The exceptions are Q02 and Q08. A new country can add evidence about a market response even when the release and global shock repeat. A high grade from geographic transfer gives less evidence on timing a new cycle.
+
+The [component table](transfer_components.csv) adds up the two existing contributions in [the 933 dates](transfer_dates.csv). There are three alternative ways to divide the same 4,338 country observations. Each split preserves the weights and denominator for each of the 20 questions. The US result is known only at the end of the window. These are accounts of the published estimate, with no new estimates fitted to subsets.
+
+| US status on the overseas decision date | All observations | Outside US episode spacing |
+|---|---:|---:|
+| Same measured US onset | 3,213 | 0 |
+| Continuing | 354 | 47 |
+| Inside the spacing limit on a restart | 90 | 0 |
+| US market filter off while the local filter was on | 619 | 221 |
+| Fresh US flag with no measured US result | 36 | 36 |
+| No active US flag or comparison record | 26 | 23 |
+| Total | 4,338 | 327 |
+
+* **Timing.** Of the 3,213 overlapping observations, 2,429 shared dates with a US hit and 784 with a miss. On other dates distinguish an identical release or pair, then the nearest measured US onset of the same question within the prescribed spacing, then dates outside that spacing. A separate US status check uses the [active months](flag_history.csv.gz) and [comparison dates](control_dates.csv.gz). For 221 of the 327 more distant observations, the US release condition held but a local trend or realised-volatility filter differed. An observation outside the US spacing is not necessarily a new macro shock.
+* **Dated evidence.** The same US assignment appears in 3,780 observations, including 567 on another date. Link each to the [US release evidence](release_evidence.csv) for the original assignment. Leave the 558 without a matching release or pair separate. This classification checks US inputs only. It cannot certify local coverage or data quality.
+* **Q03.** The ten dates with missing hours turns supply 101 country observations and +10.2 points of the total +13.8 overseas. Eight [missing through the US endpoint](revision_path.svg) contribute +6.2 points from 78 observations. The 13 dated turns account for +3.4 points and the 12 country observations on other dates add +0.2. Q11’s missing Philadelphia turn accounts for +2.3 points of +27.8.
+* **Q09.** With all 22 dates shared, the 17 US hits contribute +18.0 points and the five misses −5.3. Under equal time weights, they contribute +10.5 and −6.1. The 11 permits turns with dated support account for 138 overseas observations and +12.5 points on pooled weights. The 11 early dates with uncertain timing account for 27 observations and +0.2 points. Under equal time weights these two contributions are +7.7 and −3.3. Much of the evidence for a common equity response therefore comes from the better documented releases, despite the weak evidence for [a new drawdown like this one](odds_map.md#entering-a-drawdown).
+
 ### Repeated dates within the map
 
 The [overlap counts](question_overlap.csv) use only the dates, direction labels, run status and availability of a terminal date in the existing US records. The 486 measured fresh onsets land on 318 dates. At least two questions turned on together on 115 of those dates. Treating the same market, decision and terminal date as one window leaves 442 windows. Of those, 37 appear more than once, covering 81 onsets. Two have opposite directions, Q09 and Q18 in August 1998 and August 2011. Even the 442 distinct windows can overlap in time.

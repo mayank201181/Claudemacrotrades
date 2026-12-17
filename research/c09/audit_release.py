@@ -666,6 +666,69 @@ def paths():
     print(f"{len(seen):,} episode records and {len(missed):,} misses reconcile with no reused release per leg.")
 
 
+def verify_components(tape, table):
+    pieces = keyed("transfer_components", "id", "partition", "group")
+    assert len(pieces) == 20 * (5 + 6 + 6)
+    timed = defaultdict(list)
+    for (q, d), r in tape.items():
+        if r["same_us_date"] == "True":
+            bucket = "same_hit" if r["us_hit"] == "True" else "same_miss"
+        elif r["same_turns_us"]:
+            bucket = "same_turn"
+        else:
+            bucket = "near" if int(r["gap_days"]) <= int(r["spacing_days"]) else "far"
+        timed[q, bucket].append(r)
+    total = Counter()
+    major = []
+    for q, m in table.items():
+        for partition in ("timing", "us_status", "us_evidence"):
+            group = [p for (key, axis, _), p in pieces.items() if key == q and axis == partition]
+            assert all(p["grade"] == m["grade"] for p in group)
+            for attr, field in (
+                ("dates", "odd_n_dates"),
+                ("observations", "odd_n_episodes"),
+                ("pooled_pp", "odd_lift_pp"),
+                ("equal_block_pp", "odd_equal_time_lift_pp"),
+            ):
+                equal(math.fsum(float(p[attr]) for p in group), m[field])
+            for p in group:
+                total[p["group"]] += int(p["observations"])
+                if partition != "timing":
+                    continue
+                dates = timed[q, p["group"]]
+                assert len(dates) == int(p["dates"]) and sum(int(r["held_n"]) for r in dates) == int(
+                    p["observations"]
+                )
+                for k in ("pooled", "equal_block"):
+                    equal(math.fsum(float(r[k + "_contribution_pp"]) for r in dates), p[k + "_pp"])
+        shared = pieces[q, "us_status", "shared"]
+        assert int(shared["observations"]) == int(m["odd_same_us_date_n"])
+        for field in ("pooled_pp", "equal_block_pp"):
+            equal(
+                sum(float(pieces[q, "timing", side][field]) for side in ("same_hit", "same_miss")),
+                shared[field],
+            )
+        if m["grade"] == "B" and float(shared["pooled_pp"]) <= float(m["odd_lift_pp"]) / 2:
+            major.append(q)
+    assert sorted(major) == ["Q02", "Q08"]
+    assert [total[k] for k in ("shared", "off", "continuing", "cooldown", "unmeasured", "no_record")] == [
+        3213,
+        619,
+        354,
+        90,
+        36,
+        26,
+    ]
+    assert total["absent"] == 115
+    for q, reason, n, pp in (
+        ("Q03", "absent", 101, 10.2),
+        ("Q11", "absent", 14, 2.3),
+        ("Q09", "archive", 138, 12.5),
+    ):
+        r = pieces[q, "us_evidence", reason]
+        assert int(r["observations"]) == n and round(float(r["pooled_pp"]), 1) == pp
+
+
 def timing():
     tape = keyed("transfer_dates", "id", "decision")
     table = keyed("odds_map", "id")
@@ -715,6 +778,7 @@ def timing():
         equal(math.fsum(float(r["equal_block_contribution_pp"]) for r in parts[q]), m["odd_equal_time_lift_pp"])
     assert sum(x["odd_same_turns_n"] for x in counts.values()) == 3780
     assert sum(x["odd_outside_spacing_n"] for x in counts.values()) == 327
+    verify_components(tape, table)
     print("All 933 question-date totals, release links and both geographic weights reconcile.")
 
 

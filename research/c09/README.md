@@ -68,6 +68,7 @@
 | [odds_splits.csv](odds_splits.csv), [odds_moves.csv](odds_moves.csv) | The US samples rematched within era or regime, and raw forward changes by ID |
 | [Equity distributions](equity_paths.svg) | All 107 US question-date pairs for equity downside over 126 sessions. Horizontal position shows the signed move. Vertical offsets only prevent dots from covering one another |
 | [odds_comparisons.csv](odds_comparisons.csv), [transfer_markets.csv](transfer_markets.csv) | Pooled comparisons then their country components, including unavailable markets |
+| [Timing chart](transfer_timing.svg), [components](transfer_components.csv) | How much of the original geographic lift came from [the same US dates and dated releases](replication.md#where-the-geographic-lift-came-from). Each partition adds to the same total |
 | [transfer_dates.csv](transfer_dates.csv) | Every odd-country decision date per locked question, its US timing overlap and its contributions to the two published geographic weights |
 | [odds_episodes.csv](odds_episodes.csv) | Each original or transferred onset with decision, release, entry and terminal dates, gross move, control probability and path summary |
 | [turn_attribution.csv](turn_attribution.csv) | The prior month, state switch, release age window, qualifying turns and subsequent reversals known at each US decision and at the cut |
@@ -119,6 +120,7 @@ python research/c09/evidence.py
 python research/c09/lift_breakdown.py
 python research/c09/revision_path.py --chart
 python research/c09/selection_chart.py
+python research/c09/transfer_attribution.py
 python research/c09/horizon_paths.py
 python research/c09/month_end.py
 python -I research/c09/odds_chart.py

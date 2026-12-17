@@ -200,6 +200,10 @@ Percentile ranges use 2,000 common draws of centred block contributions. They ex
 
 **Only 327 of 4,338 country observations fell outside the US episode windows.** They cover 108 distinct dates. Of the rest, 3,213 shared the decision day, 567 more used the same release or pair on another day, and 231 used different releases within the spacing window. This comparison uses the nearest US onset of the same question in either direction and its original 270, 305 or 360 day spacing. More distant observations can still share shocks.
 
+![The original US dates supply most of the pooled overseas lift for 14 of 16 grade B questions.](transfer_timing.svg)
+
+The ten missing Q03 hours turns account for +10.2 points of +13.8 abroad. Q09 has stronger dated support. Its 11 documented turns account for +12.5 of +12.7 points. All 22 dates coincide with the US, so this is mainly evidence of a shared market response. [Weights and dates](replication.md#where-the-geographic-lift-came-from)
+
 **Q09 has no new dates abroad.** These are all three US cases since 2018. The first accounts for 5.4 pp of the full +12.7 pp held lift. The 2023 miss offset 3.7 pp. A 10% drawdown and an uptrend relative to the 200-session average can coexist, as they did in that miss.
 
 | Decision | SPX · Fed · VIX | SPX 21 sessions | Held markets down | Expected down | Pooled pp | Equal block pp |
