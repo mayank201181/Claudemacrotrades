@@ -314,6 +314,8 @@ For Q11 the US miss cost is unobserved. The held sample has 19 misses. A one-day
 
 **A correct endpoint can hide a move in the other direction.** Of 381 US hits, 295 had at least one close on the opposite side of the starting close. For Q09, 13 of the 17 declines had an interim gain. The median of the 17 peak gains was 0.96%, counting zero when SPX never rose above its starting close. SPX also closed below its starting value during three of the five misses. [Individual endpoints and extremes](odds_episodes.csv)
 
+**The terminal signs are easier to reproduce than the first favourable dates.** [Other public files](replication.md#how-much-do-the-paths-depend-on-the-price-source) give the same direction on all 486 US paths. Three Nasdaq dates differ. For Q12 in July 1989 the first decline came after 97 sessions in the study and one in FRED. The Q12 median across 14 hits moves from 3.5 to 3 calendar days, the upper quartile from 14.75 to 5.
+
 | ID | Release age at decision | Decision to first favourable | Release to first favourable |
 | --- | --- | --- | --- |
 | [Q02](#q02) | 86 (50.75 to 145.5) | 5.5 (4 to 7) | 92 (55.75 to 158.75) |

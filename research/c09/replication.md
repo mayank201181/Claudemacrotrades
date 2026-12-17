@@ -521,6 +521,31 @@ The 42 FRED captures in `$MARKETS` use the listed observation ranges. They are p
 python research/c09/market_checks.py --work "$C09_WORK" --source "$MARKETS" --check
 ```
 
+### How much do the paths depend on the price source?
+
+**All 486 US onsets have at least one public comparison covering every close. All terminal signs agree.** This additional check uses 29,130 observations including entries and repeated dates. It keeps the original sessions and checks each complete comparison archive separately. No missing dates are filled or combined across sources. The 709 complete comparisons include overlapping requests for the same path. Several files appear to carry the same vendor history. Agreement verifies the recorded moves, without adding independent observations.
+
+| Market | Onsets | Complete comparisons | Largest terminal move gap, pp | Largest favourable gap, pp | Largest adverse gap, pp |
+|---|---:|---:|---:|---:|---:|
+| DXY | 158 | 265 | 0.333 | 0.058 | 0.256 |
+| NDX | 117 | 210 | 1.634 | 1.190 | 0.753 |
+| RUT | 74 | 93 | 0.000 | 0.000 | 0.000 |
+| SPX | 137 | 141 | <0.001 | <0.001 | <0.001 |
+
+Twelve cases show a terminal move difference above 0.10 pp in at least one file. Three are among the 105 misses. The largest miss discrepancy is 0.368 pp on Q15 in September 2004. RUT matches exactly on these dates. The two RUT files appear to be copies of the same price history. The long DXY archive alone covers 151 cases. There is no independent verification of its fixing time relative to the equity close.
+
+The **first favourable close** differs on three NDX hits. All three have a second archived copy agreeing with the original. FRED's NASDAQ100 series is the differing source. The data do not identify which timestamp or observation convention drove these differences.
+
+| Decision | Question | Original first favourable close | FRED | Sessions after entry |
+|---|---|---|---|---:|
+| 31 July 1989 | Q12 down | 18 December 1989 | 2 August 1989 | 97 vs 1 |
+| 31 December 2003 | Q15 down | 4 February 2004 | 23 February 2004 | 22 vs 34 |
+| 28 May 2004 | Q08 up | 7 June 2004 | 2 June 2004 | 4 vs 1 |
+
+On Q12 the FRED entry is 67.9 bp above the original. The day after entry was almost flat in the original archive and lower in FRED. Using FRED for the same 14 Q12 hits changes the median time from decision to first decline from 3.5 to 3 days and the upper quartile from 14.75 to 5. From the qualifying publication the median moves from 81.5 to 80.5 days. For Q08 the upper quartile from decision changes from eight days to six. The Q08 and Q15 medians do not move. These are checks of reported timing on fixed dates. The original [map](odds_map.md#typical-moves-timing-and-cost-of-a-miss) retains the original source and comparison calendar.
+
+The Cboe historical price request redirected to an off-list host. This check uses the [hashed FRED files](market_inputs.csv) and [seven public GitHub mirrors](path_files.csv). In [the comparison table](path_checks.csv.gz) `sign` is the raw direction of the index, `session` counts closes after entry and `entry_gap_bp` is 10,000 times the alternate entry divided by the original entry less one. The three absolute gaps compare the changes measured from each file's own entry. Store the raw GitHub files under the listed names in `$C09_WORK/market-mirrors/bytes`, the existing FRED observations in `$C09_WORK/state-audit` and the original hash-checked cash and FX files in `$C09_WORK/inputs`. Run `python -I research/c09/path_check.py --work "$C09_WORK"`.
+
 ### Daily curve availability
 
 **Q12 and Q15 share two timing risks.** The 31 July 1998 case accounts for the same large rally in both questions. The 31 January 2006 case relies on the curve having switched sign from the previous decision. Neither episode has documentation of both scheduled closes on time in the dated sources below. These are checks on the daily state, separate from L2's monthly turn.

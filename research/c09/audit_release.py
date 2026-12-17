@@ -1192,6 +1192,52 @@ def fed_replay():
     print("All 93 Fed notices have dated times, including nine month-ends with 17 onsets.")
 
 
+def market_paths():
+    """Reconcile every fixed US entry, horizon, sign, first mark and comparison receipt."""
+    files = list(rows("path_files"))
+    assert len({f["url"] for f in files}) == len(files) == 7
+    for f in files:
+        assert re.fullmatch(r"https://raw\.githubusercontent\.com/[^/]+/[^/]+/[a-f0-9]{40}/.+\.csv", f["url"])
+        assert re.fullmatch("[0-9a-f]{64}", f["sha256"])
+    codes = {Path(f["file"]).stem: f["file"][:3] for f in files}
+    codes.update(SP500="SPX", NASDAQ100="NDX")
+    cases = {(r["id"], r["decision"]): r for r in rows("odds_episodes") if r["sample"] == "discovery"}
+    with gzip.open(ROOT / "path_checks.csv.gz", "rt") as f:
+        checks = list(csv.DictReader(f))
+    assert len(checks) == 709 and sum(int(r["marks"]) for r in checks) == 44389
+    assert {r["source"] for r in checks} == set(codes)
+    seen, maximum, changes = defaultdict(set), defaultdict(float), {}
+    for r in checks:
+        key = (r["id"], r["decision"])
+        old = cases[key]
+        assert r["market"] == codes[r["source"]] == old["market"]
+        assert old["entry"] == r["entry"] and old["end"] == r["end"]
+        assert int(r["marks"]) == int(old["horizon"]) + 1
+        assert r["sign"] == r["other_sign"]
+        assert int(r["sign"]) == int(float(old["change"]) > 0) - int(float(old["change"]) < 0)
+        assert r["first"] == old["first_favourable"]
+        for d, n in (("first", "session"), ("other_first", "other_session")):
+            assert bool(r[d]) == bool(r[n])
+            if r[d]:
+                assert r["entry"] < r[d] <= r["end"] and 0 < int(r[n]) < int(r["marks"])
+        if r["first"] != r["other_first"]:
+            assert r["source"] == "NASDAQ100" and old["hit"] == "True"
+            changes[key] = (int(r["session"]), int(r["other_session"]))
+        assert r["source"] not in seen[key]
+        seen[key].add(r["source"])
+        assert all(0 <= float(r[col]) < 2 for col in ("change_gap_pp", "best_gap_pp", "worst_gap_pp"))
+        maximum[key] = max(maximum[key], float(r["change_gap_pp"]))
+    assert len(cases) == 486 and seen.keys() == cases.keys()
+    assert sum(int(old["horizon"])+1 for old in cases.values()) == 29130
+    assert changes == {("Q08", "2004-05-28"): (4, 1), ("Q12", "1989-07-31"): (97, 1),
+                       ("Q15", "2003-12-31"): (22, 34)}
+    assert len([v for v in maximum.values() if v > .10]) == 12
+    misses = [v for k, v in maximum.items() if cases[k]["hit"] == "False"]
+    assert len(misses) == 105 and sum(v > .10 for v in misses) == 3
+    assert round(max(misses), 3) == .368 and round(max(maximum.values()), 3) == 1.634
+    print("All 486 US paths have comparison marks. No terminal sign changes. Three first dates differ.")
+
+
 def market_replay():
     sources = keyed("market_inputs", "file")
     assert len(sources) == 43 and "methodology.pdf" in sources
@@ -1966,6 +2012,7 @@ def main():
     permit_inputs()
     fed_replay()
     market_replay()
+    market_paths()
     slope_replay()
     phase_replay()
     overseas_phase_replay()
