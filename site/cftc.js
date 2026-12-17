@@ -177,6 +177,80 @@
       ${h ? chart(h, r, order) : historyError || hist ? '<span class="muted">Chart unavailable. Refresh to retry.</span>' : '<span class="muted">Loading chart…</span>'}`;
   }
 
+  const signed = (v, digits=0) => Number.isFinite(v) ?
+    (v > 0 ? '+' : '') + v.toLocaleString('en-US', {minimumFractionDigits:digits,maximumFractionDigits:digits}) : '—';
+  const rank = v => Number.isFinite(v) ? 'p' + v.toFixed(1) : '—';
+  const cards = html => `<div class="cf-cards">${html}</div>`;
+
+  function legCard(r, slot, date, esc) {
+    const k = gk(r, slot), a = group(r, k).attribution;
+    const change = (x, title, baseline) => {
+      const head = `<div class="muted">${title} · vs ${esc(baseline || '—')}</div>`;
+      if (!x || x.from !== baseline || ![x.long,x.short,x.oi,x.net_pp,x.legs_pp,x.oi_pp].every(Number.isFinite))
+        return head + 'Incomplete legs, OI or baseline';
+      return head + `<div>Long ${signed(x.long)} ${rank(x.long_p)} · Short ${signed(x.short)} ${rank(x.short_p)}</div>
+        <div>OI ${signed(x.oi)} · Spreading ${signed(x.spread)}</div>
+        <div><b>Net/OI ${signed(x.net_pp,2)} pp</b> · legs ${signed(x.legs_pp,2)} · OI effect ${signed(x.oi_pp,2)}</div>`;
+    };
+    const same = r.prev && r.prev === r.wk_ago && a?.week && a?.last;
+    return `<article><b>${esc(r.key)}</b> · ${SHORT[k]} · ${esc(r.d)} ${r.d !== date ? ' · late' : ''}
+      ${change(a?.last, same ? 'Last report & week' : 'Last report', r.prev)}
+      ${same ? '' : change(a?.week, 'Nearest week', r.wk_ago)}
+      <div class="muted">Prior weekly changes · ${Number.isInteger(a?.n) ? a.n : '—'}/156</div></article>`;
+  }
+
+  function divergence(rows, date, esc) {
+    const block = basis => {
+      const list = rows.filter(r => (r.grp === 'UST') === basis);
+      if (!list.length) return '';
+      const eligible = r => r.d === date && r.joint?.d === date && r.joint?.n === 156 &&
+        Number.isFinite(r.joint.gap) && ['lev','am','nc'].every(k => Number.isFinite(r.joint.p?.[k]));
+      const score = r => eligible(r) ? r.joint.gap : -1;
+      return `<h4>${basis ? 'Treasuries · includes cash–futures basis exposure' : 'Other financial futures'}</h4>` +
+        cards(list.sort((a,b) => score(b) - score(a)).map(r => {
+          const j = r.joint;
+          const head = `<b>${esc(r.key)}</b> · ${esc(r.d)}${r.d !== date ? ' · late' : ''}`;
+          const n = `<div class="muted">${Number.isInteger(j?.n) ? j.n : '—'}/156 joint · ${Number.isInteger(j?.missing) ? j.missing : '—'} missing</div>`;
+          if (!eligible(r)) return `<article>${head} · withheld${n}</article>`;
+          return `<article>${head}<div>Lev ${rank(j.p.lev)} · AM ${rank(j.p.am)} · NC ${rank(j.p.nc)}</div>
+            <b>${j.gap.toFixed(1)} pt spread</b> · ${signed(j.prev_n === 156 ? j.chg4 : null,1)} vs ${esc(j.prev_d || '4w ago')}
+            ${n}</article>`;
+        }).join(''));
+    };
+    return `<p class="note">Net/OI ranks on the same 156 weekly dates, ordered by highest minus lowest rank.
+      Leveraged funds and asset managers overlap Legacy non-commercial (NC). Never add them.
+      Four-week change compares each window with its own earlier ranks.</p>` + block(false) + block(true);
+  }
+
+  function nikkei(pair, esc) {
+    const keys = ['NKY','NKY_JPY'], c = pair.contracts;
+    const ok = pair.n >= 125 && pair.last === pair.d && keys.every(k => c[k]?.covered && c[k].n >= 125 && c[k].d === pair.d);
+    return `<p class="note">${esc(String(pair.n))}/156 common weeks through ${esc(pair.d)}. OI in each contract’s own units on
+      ${esc(pair.last || '—')} vs its common-week median. ${ok ? '' : 'Paired ranks withheld. Both need the latest report and 125 common weeks.'}</p>` +
+      cards(keys.map((k,i) => {
+        const x = c[k] || {};
+        return `<article><b>${i ? 'JPY' : 'USD'} · ${k}</b> · ${esc(x.d || 'missing')}${x.d !== pair.d ? ' · late' : ''}
+          <div>${esc(String(x.reports ?? 0))}/156 reports · ${esc(String(x.n ?? 0))} usable</div>
+          <div>OI ${fmt(x.oi)} vs ${fmt(x.median_oi)} · ${rank(ok ? x.oi_p : null)}</div>
+          <div>Lev funds net/OI · ${rank(ok ? x.lev_p : null)}</div></article>`;
+      }).join(''));
+  }
+
+  function comparisons(rows, slot, m, f, esc, expanded) {
+    const date = m.report_date, tff = rows.filter(r => r.report === 'tff');
+    if (!m.nikkei && !rows.some(r => r.joint)) return ''; // pre-upgrade publication
+    const panel = (id, name, html) => `<details class="cf-compare" id="${id}" ${expanded.has(id) ? 'open' : ''}>
+      <summary>${name} · ${esc(date)}${f.state === 'ok' ? '' : ' · ' + f.state.toUpperCase()}</summary>${html}</details>`;
+    return panel('cf-legs', 'Long, short & OI changes',
+      `<p class="note">Contracts. Long additions and short reductions lift net. Spreading stays separate.
+        Leg percentiles use 125–156 prior weekly changes, even for a shorter report interval.
+        Net/OI change in percentage points splits into the change in net at old OI and the effect of new OI on today’s net.</p>` +
+      cards(rows.map(r => legCard(r, slot, date, esc)).join(''))) +
+      (tff.length ? panel('cf-ranks','Participant divergence',divergence(tff, date, esc)) : '') +
+      (m.nikkei?.contracts && m.nikkei.d === date && rows.some(r => r.asset === 'Equities')
+        ? panel('cf-pair','CME Nikkei · USD & JPY',nikkei(m.nikkei, esc)) : '');
+  }
+
   function render(el, deps) {
     stopClock?.();
     const { esc, store, active } = deps;
@@ -213,6 +287,7 @@
       const names = (list) => esc(list.slice(0, 6).map((r) => r.key).join(', ')) + (list.length > 6 ? '…' : '');
       const summary = (title, list) => f.state === 'ok' ? stat(title, list.length, names(list) || 'none in eligible rows')
         : stat(title, '—', 'awaiting current report');
+      const expanded = new Set(Array.from(el.querySelectorAll('details.cf-compare[open]'), p => p.id));
       el.innerHTML = `
         <div class="analytics">
           ${stat('COT report date', esc(m.report_date), fresh)}
@@ -232,6 +307,7 @@
           <span class="muted small">${rows.length} markets · ${esc(SLOTS[slot].lbl)} · built ${esc(new Date(m.generated).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Singapore' }))} SGT</span>
           <button id="cfRefresh" class="ghost small">Refresh</button>
         </div>
+        ${comparisons(rows, slot, m, f, esc, expanded)}
         <div class="tablewrap"><table class="grid"><thead><tr>
           <th>Market</th><th title="net contracts, this group">Net</th><th title="change over about one week">Δ wk</th><th>Net % OI</th><th>Pct 1y</th><th>Pct 3y</th><th>Pct 5y</th><th>z 3y</th><th title="one-week change minus mean, divided by sample SD of up to 156 successive weekly-report changes">Flow z</th>
           <th>Open interest</th><th>OI Δ wk</th><th title="open interest percentile, 3 years">OI pct 3y</th><th title="spec net (lev funds / managed money), last 52 weekly observations">52 obs spec</th></tr></thead><tbody>
