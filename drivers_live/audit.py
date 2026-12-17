@@ -58,8 +58,23 @@ def audit(path):
     fields(dollar['regime'], 'tag bits', ('bits',), ('bits',))
     labels(dollar['regime']['bits'], 12)
     for target in bounded_list(doc['targets'], 100):
-        fields(target, 'key name group unit last_date moves drivers model tokyo', ('key', 'drivers', 'moves'),
-               ('moves', 'drivers', 'model', 'tokyo'))
+        fields(target, 'key name group unit last_date moves drivers model tokyo freeze', ('key', 'drivers', 'moves'),
+               ('moves', 'drivers', 'model', 'tokyo', 'freeze'))
+        if 'freeze' in target:
+            q = target['freeze']
+            if 'reason' in q:
+                fields(q, 'reason')
+            else:
+                fields(q, 'first base to parts fit residual delta largest', ('parts',), ('parts',))
+                m = target['model']
+                for part in bounded_list(q['parts'], 15):
+                    fields(part, 'key beta contrib shift scaled')
+                    require(all(numeric(part[k]) for k in ('beta', 'contrib', 'shift', 'scaled')), 'invalid frozen slope')
+                require(q['first'] < m['fit_first'] < q['base'] < q['to'] == m['to']
+                        and [p['key'] for p in q['parts']] == m['drivers'] and q['largest'] in m['drivers']
+                        and abs(sum(p['contrib'] for p in q['parts']) - q['fit']) < .0001
+                        and abs(m['act_1m'] - q['fit'] - q['residual']) < .00101
+                        and abs(m['resid_1m'] - q['residual'] - q['delta']) < .0001, 'bad frozen comparison')
         if 'tokyo' in target:
             tokyo = target['tokyo']
             fields(tokyo, 'n first to start missing rows model reason', ('rows', 'n', 'missing'), ('rows', 'missing', 'model'))

@@ -516,6 +516,52 @@ def tokyo_pairs(target, levels, kinds, keys, now):
     return out
 
 
+def freeze_comparison(target, levels, ch, model, now):
+    """Hold the prior 60-change fit fixed throughout the same linked 21 changes."""
+    expected = [choice.split("|")[0] for choice in MODEL[target]]
+    for k in expected:
+        if k not in levels or (model and k not in model["drivers"]):
+            return dict(reason=f"Missing {k} or changed driver selection")
+    if not model or model["drivers"] != expected or len(ch) < LONG + 22:
+        shortest = min([target] + expected, key=lambda k: levels[k].count())
+        return dict(reason=f"Insufficient joint history (shortest series: {shortest})")
+    keys = [target] + expected
+    first, base, end = ch.index[-LONG-22], ch.index[-22], ch.index[-1]
+    calendars = [symbol_calendar(k, "drivers") for k in keys]
+    limit = min(completed_day(k, now) for k in keys)
+    if end > limit:
+        return dict(reason="Unfinished joint session")
+    # Calendar holidays do not indicate lost coverage. A missed scheduled
+    # observation inside either window does, even if the joint history resumes.
+    for k in keys:
+        if YAHOO.get(k, ("", ""))[1].endswith("=X") and first < FX_NATIVE_FROM:
+            return dict(reason=f"{k} uses proxy history before {FX_NATIVE_FROM}")
+    for day in reversed(pd.date_range(first, limit).date):
+        if all(is_session(c, day) for c in calendars):
+            for k in keys:
+                if not np.isfinite(levels[k].get(day, np.nan)):
+                    return dict(reason=f"Missing {k} on {day}")
+    previous, rolling = ch.iloc[-LONG-21:-21], ch.tail(LONG)
+    weights = linked_weights(ch[target].tail(21))
+    exposure = weights.dot(ch[expected].tail(21))
+    slopes = []
+    for fit in (previous, rolling):
+        b, _, full = fit_model(fit[target].to_numpy(), fit[expected].to_numpy())
+        if not full or not np.isfinite(b).all() or not fit[target].std() > 0:
+            return dict(reason="Singular fit or flat target")
+        slopes.append(b[1:])
+    parts = []
+    for k, frozen, current in zip(expected, *slopes):
+        parts.append(dict(key=k, beta=rnd(frozen, 6), contrib=rnd(frozen * exposure[k]),
+                          shift=rnd(current - frozen, 6),
+                          scaled=rnd((current - frozen) * previous[k].std(), 6)))
+    predicted = sum(p["contrib"] for p in parts)
+    residual = rnd(weights.dot(ch[target].tail(21)) - predicted)
+    return dict(first=str(first), base=str(base), to=str(end), parts=parts, fit=rnd(predicted),
+                residual=residual, delta=rnd(model["resid_1m"] - residual),
+                largest=max(parts, key=lambda p: abs(p["scaled"]))["key"])
+
+
 # ------------------------------------------------------------------ build
 def build(out_dir):
     levels, kinds, names, failures = {}, {}, {}, []
@@ -586,7 +632,7 @@ def build(out_dir):
             })
         rows.sort(key=lambda r: -(abs(r["corr60"] or 0)))
         # multivariate 60d model and 1m attribution
-        model = None
+        model = ch = None
         mk = []
         for alt in MODEL.get(tkey, []):
             k = next((a for a in alt.split("|") if a in levels and a != tkey), None)
@@ -629,6 +675,7 @@ def build(out_dir):
                          "fit_first": ch.index[-LONG-1].isoformat()}
         targets_out.append({"key": tkey, "name": tname, "group": group, "unit": DRIVER_UNIT[kinds[tkey]],
                             "last_date": levels[tkey].index[-1].isoformat(), "moves": tmoves, "drivers": rows, "model": model})
+        targets_out[-1]["freeze"] = freeze_comparison(tkey, levels, ch, model, NOW)
         if venue_close(tkey)[0].key == "Asia/Tokyo":
             targets_out[-1]["tokyo"] = tokyo_pairs(tkey, levels, kinds, BASE_DRIVERS + EXTRA[tkey], NOW)
 

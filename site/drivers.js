@@ -123,6 +123,28 @@
       ${parts}${warning}</section>`;
   }
 
+  function freezeView(t, esc) {
+    const q = t.freeze, m = t.model;
+    if (!q) return '';
+    const heading = '<b>Rolling vs frozen · same 21 changes</b>';
+    if (q.reason || !m || q.to !== m.to || q.parts?.length !== m.parts.length)
+      return `<section class="dv-check">${heading}<br>Comparison withheld · ${esc(q.reason || 'inconsistent dates or coverage')}</section>`;
+    const largest = q.parts.find(p => p.key === q.largest);
+    const row = (name, c, p) => `<tr><th>${esc(name)}</th><td>${s(c, 3)}</td><td>${s(p, 3)}</td></tr>`;
+    return `<section class="dv-check">${heading}<br>${esc(q.base)} ${through(q.to, esc, t.key, ...m.drivers)} · actual ${mv(m.act_1m, '%', 3)}
+      <p>60-change fits · rolling from ${esc(m.fit_first)} through ${esc(q.to)}.
+      Frozen from ${esc(q.first)} through ${esc(q.base)}, before the measured period. Current data vintage.</p>
+      <table><thead><tr><th>Contribution (pp)</th><th>Rolling</th><th>Frozen</th></tr></thead>
+        <tbody>${m.parts.map((p,i) => row(p.key, p.contrib, q.parts[i].contrib)).join('')}
+          ${row('Fitted', m.fit_1m, q.fit)}${row('Residual', m.resid_1m, q.residual)}</tbody></table>
+      <p>Rolling minus frozen · residual <b>${s(q.delta, 3)} pp</b>.
+      Largest absolute β shift, scaled by one prior driver SD · <b>${esc(q.largest)} ${s(largest?.scaled, 3)} pp</b>.</p>
+      <details><summary>Slopes per driver unit</summary><table>
+        <thead><tr><th>β</th><th>Rolling</th><th>Frozen</th><th>Δ</th></tr></thead>
+        <tbody>${m.parts.map((p,i) => `<tr><th>${esc(p.key)} %/${esc(p.unit)}</th><td>${s(p.beta,4)}</td>
+          <td>${s(q.parts[i].beta,4)}</td><td>${s(q.parts[i].shift,4)}</td></tr>`).join('')}</tbody></table></details></section>`;
+  }
+
   function detail(t, esc, dates) {
     const rows = t.drivers.map((r) => `<tr><td><b>${esc(r.name)}</b> ${through(r.last_common, esc, t.key, r.key)}</td>
       <td class="num ${tone(r.corr20)}">${s(r.corr20)}</td><td class="num ${tone(r.corr60)}"><b>${s(r.corr60)}</b></td>
@@ -144,7 +166,7 @@
     }
     return `<tr class="dv-detail"><td colspan="6">
       <div class="tablewrap"><table class="grid"><thead><tr><th>Driver</th><th class="num" title="correlation of daily changes, last 20 sessions">Corr 20d</th><th class="num" title="last 60 sessions">Corr 60d</th><th class="num" title="the 60d correlation a month ago">1m ago</th><th class="num" title="median 60d correlation over five years">5y median</th><th class="num" title="where today's strength (corr²) sits in its five-year history">Strength vs 5y</th><th class="num" title="60d beta: % (or bp) move of the market per unit move of the driver">Beta 60d</th><th class="num">Driver 1m</th><th title="60d correlation, weekly, last year">1y path</th></tr></thead><tbody>${rows}</tbody></table></div>
-      ${model}${tokyoView(t, esc)}</td></tr>`;
+      ${model}${tokyoView(t, esc)}${freezeView(t, esc)}</td></tr>`;
   }
 
   // Markets that have not followed a broad move: residual z against a beta-weighted peer basket, the catch-up

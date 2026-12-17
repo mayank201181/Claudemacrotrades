@@ -77,6 +77,43 @@ def tokyo(levels, now):
           "correlations", 2*len(keys), "model contributions", 2*len(names))
 
 
+def frozen(levels, now):
+    # Compare the actual publisher with a separate centred least-squares solution.
+    from unittest.mock import patch
+    from contextlib import redirect_stderr
+    from drivers_live.audit import audit
+
+    symbols = {d.YAHOO[k][1]: v for k, v in levels.items()}
+
+    def unavailable(*_):
+        raise ValueError("Outside replay universe")
+
+    def fetch(sym):
+        return symbols[sym]
+
+    with TemporaryDirectory() as folder, patch.multiple(d, NOW=now, yahoo=fetch, ust2y=unavailable,
+            cftc_usd=unavailable), patch.object(d.time, "sleep", lambda _: None), redirect_stderr(io.StringIO()):
+        doc = d.build(folder)
+        audit(Path(folder) / "drivers.json")
+    target = next(t for t in doc["targets"] if t["key"] == "SPX")
+    out, model = target["freeze"], target["model"]
+    assert "reason" not in out, out.get("reason")
+    table = pd.DataFrame({k: levels[k] for k in ["SPX", *model["drivers"]]}).dropna().tail(82)
+    assert str(table.index[0]) == out["first"] and str(table.index[-22]) == out["base"]
+    z = table.diff()
+    z["UST10"] *= 100
+    z[["SPX", "BRENT"]] = table[["SPX", "BRENT"]].pct_change() * 100
+    prior = z.iloc[1:-21]
+    x = (prior - prior.mean()).to_numpy()
+    beta = np.linalg.solve(x[:, 1:].T @ x[:, 1:], x[:, 1:].T @ x[:, 0])
+    w = table.SPX.iloc[-22:-1].to_numpy() / table.SPX.iloc[-22]
+    pp = w @ z[model["drivers"]].tail(21).to_numpy() * beta
+    np.testing.assert_allclose(beta, [p["beta"] for p in out["parts"]], atol=.00000051)
+    np.testing.assert_allclose(pp, [p["contrib"] for p in out["parts"]], atol=.00051)
+    assert abs(model["resid_1m"] - out["residual"] - out["delta"]) < .0001
+    print("G6-17 SPX", out["first"], out["base"], out["to"], "frozen slopes and contributions", len(pp))
+
+
 def main():
     flow = json.loads(read(FLOW))
     cut = datetime.fromisoformat(flow["week_end"]).date()
@@ -87,6 +124,7 @@ def main():
         "SOX": B + "Y_SOX", "VIX": B + "VIXCLS"}.items()}
     levels["USDJPY"] = hourly("USDJPY", now)
     tokyo(levels, now)
+    frozen(levels, now)
 
 
 if __name__ == "__main__":
