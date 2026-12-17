@@ -72,6 +72,79 @@ def fmt(x, nd=2):
         return str(x)
 
 
+def driver_comparisons(today, now=None):
+    """At most four dated comparisons. Embedded once by bundle 2g."""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    out = []
+
+    def published(value):
+        if not re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,6})?(?:Z|\+00:00)", value):
+            raise ValueError
+        issued = dt.datetime.fromisoformat(value.replace("Z", "+00:00"))
+        if issued > now:
+            raise ValueError
+        return issued.date()
+
+    def stamp(value):
+        day = dt.date.fromisoformat(value)
+        if day > today or day.isoformat() != value:
+            raise ValueError
+        return day
+
+    def pair(a, b, maximum):
+        if not all(type(v) in (int, float) and abs(v) <= maximum for v in (a, b)):
+            raise ValueError
+        return f"{a:+.3f} / {b:+.3f}"
+
+    try:
+        d = get("drivers-data/drivers.json", timeout=10)
+        issued = published(d["built_at"])
+        targets = {t["key"]: t for t in d["targets"]}
+    except Exception:
+        targets = {}
+    try:
+        p = targets["NKY"]["tokyo"]
+        r = next(k for k in p["rows"] if k["key"] == "SPX")
+        start, end = stamp(p["first"]), stamp(p["to"])
+        if p["n"] != 60 or not start < end <= issued or stamp(r["prior_last"]) >= end:
+            raise ValueError
+        out.append(f"NKY vs SPX, 60 common changes {start} to {end} ({fresh_label(end, today)}), "
+                   f"prior US / later same-date correlation {pair(r['known'], r['later'], 1)}")
+    except Exception:
+        out.append("NKY vs SPX comparison unavailable")
+    try:
+        q, m = targets["SPX"]["freeze"], targets["SPX"]["model"]
+        base, end = stamp(q["base"]), stamp(q["to"])
+        if not base < end <= issued or q["to"] != m["to"] or [x["key"] for x in q["parts"]] != m["drivers"]:
+            raise ValueError
+        out.append(f"SPX 21-change residual {base} to {end} ({fresh_label(end, today)}), "
+                   f"rolling / frozen {pair(m['resid_1m'], q['residual'], 1000)} pp")
+    except Exception:
+        out.append("SPX refit comparison unavailable")
+    try:
+        d = get("flows-data/flows.json", timeout=10)
+        m = d["matched_4w"]
+        prior, end = stamp(m["prior_end"]), stamp(m["end"])
+        if (end > published(d["generated_utc"]) or end - prior != dt.timedelta(weeks=4)
+                or m["end"] != d["week_end"] or end.weekday() != 4):
+            raise ValueError
+        for origin in ("Japan", "Europe"):
+            q, status = m["origins"][origin], d["origins"][origin]
+            n, total = q["matched"], q["eligible"]
+            if not (type(n) is type(total) is int and 0 < n <= total <= 5000 and
+                    all(q[p]["cash"] * q[p]["pct"] >= 0 for p in ("prior", "latest"))):
+                out.append(f"{origin} matched flow unavailable")
+                continue
+            current = (status["status"] == "ok" and dt.datetime.fromisoformat(status["next_due_utc"]) > now
+                       and stamp(status["due"]) < end + dt.timedelta(weeks=1))
+            out.append(f"{origin} unhedged flow, matched {n}/{total} classes, 4w to {prior} / {end} "
+                       f"({'current' if current else 'STALE'}) "
+                       f"{pair(q['prior']['pct'], q['latest']['pct'], 10000)} % of opening assets")
+    except Exception:
+        out.append("Matched flows unavailable or incomplete")
+    return out
+
+
 def pct10(row):
     p = (row.get("pcts") or {}).get("10")
     return row.get("pct") if p is None else p
@@ -291,79 +364,6 @@ def _h4_edition(txt, now):
 
 def _h4_state(txt, now):
     return _h4_edition(txt, now)[1]
-
-
-def driver_comparisons(today, now=None):
-    """At most four dated comparisons. Embedded once by bundle 2g."""
-    now = now or dt.datetime.now(dt.timezone.utc)
-    out = []
-
-    def published(value):
-        if not re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,6})?(?:Z|\+00:00)", value):
-            raise ValueError
-        issued = dt.datetime.fromisoformat(value.replace("Z", "+00:00"))
-        if issued > now:
-            raise ValueError
-        return issued.date()
-
-    def stamp(value):
-        day = dt.date.fromisoformat(value)
-        if day > today or day.isoformat() != value:
-            raise ValueError
-        return day
-
-    def pair(a, b, maximum):
-        if not all(type(v) in (int, float) and abs(v) <= maximum for v in (a, b)):
-            raise ValueError
-        return f"{a:+.3f} / {b:+.3f}"
-
-    try:
-        d = get("drivers-data/drivers.json", timeout=10)
-        issued = published(d["built_at"])
-        targets = {t["key"]: t for t in d["targets"]}
-    except Exception:
-        targets = {}
-    try:
-        p = targets["NKY"]["tokyo"]
-        r = next(k for k in p["rows"] if k["key"] == "SPX")
-        start, end = stamp(p["first"]), stamp(p["to"])
-        if p["n"] != 60 or not start < end <= issued or stamp(r["prior_last"]) >= end:
-            raise ValueError
-        out.append(f"NKY vs SPX, 60 common changes {start} to {end} ({fresh_label(end, today)}), "
-                   f"prior US / later same-date correlation {pair(r['known'], r['later'], 1)}")
-    except Exception:
-        out.append("NKY vs SPX comparison unavailable")
-    try:
-        q, m = targets["SPX"]["freeze"], targets["SPX"]["model"]
-        base, end = stamp(q["base"]), stamp(q["to"])
-        if not base < end <= issued or q["to"] != m["to"] or [x["key"] for x in q["parts"]] != m["drivers"]:
-            raise ValueError
-        out.append(f"SPX 21-change residual {base} to {end} ({fresh_label(end, today)}), "
-                   f"rolling / frozen {pair(m['resid_1m'], q['residual'], 1000)} pp")
-    except Exception:
-        out.append("SPX refit comparison unavailable")
-    try:
-        d = get("flows-data/flows.json", timeout=10)
-        m = d["matched_4w"]
-        prior, end = stamp(m["prior_end"]), stamp(m["end"])
-        if (end > published(d["generated_utc"]) or end - prior != dt.timedelta(weeks=4)
-                or m["end"] != d["week_end"] or end.weekday() != 4):
-            raise ValueError
-        for origin in ("Japan", "Europe"):
-            q, status = m["origins"][origin], d["origins"][origin]
-            n, total = q["matched"], q["eligible"]
-            if not (type(n) is type(total) is int and 0 < n <= total <= 5000 and
-                    all(q[p]["cash"] * q[p]["pct"] >= 0 for p in ("prior", "latest"))):
-                out.append(f"{origin} matched flow unavailable")
-                continue
-            current = (status["status"] == "ok" and dt.datetime.fromisoformat(status["next_due_utc"]) > now
-                       and stamp(status["due"]) < end + dt.timedelta(weeks=1))
-            out.append(f"{origin} unhedged flow, matched {n}/{total} classes, 4w to {prior} / {end} "
-                       f"({'current' if current else 'STALE'}) "
-                       f"{pair(q['prior']['pct'], q['latest']['pct'], 10000)} % of opening assets")
-    except Exception:
-        out.append("Matched flows unavailable or incomplete")
-    return out
 
 
 def h4_digest(now=None):
