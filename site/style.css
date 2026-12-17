@@ -725,7 +725,7 @@ button.link { background: none; border: 0; padding: 0; color: var(--accent, #256
 .hy tr.hy-click:hover, .hy tr.hy-click.open { background: var(--accent-soft); }
 .hy tr.hy-detailrow > td { background: var(--panel); padding: .4rem .6rem .8rem; }
 .hy .hy-leg { white-space: nowrap; font-weight: 600; }
-.hy .hy-pill { display: inline-block; padding: .1rem .45rem; border-radius: 5px; font-size: .78rem; font-weight: 650; white-space: nowrap; background: var(--accent-soft); color: var(--accent); }
+.hy .hy-pill, .at-strip .hy-pill { display: inline-block; padding: .1rem .45rem; border-radius: 5px; font-size: .78rem; font-weight: 650; white-space: nowrap; background: var(--accent-soft); color: var(--accent); }
 .hy .hy-pill-joint_surge, .hy .hy-pill-correl_rise { background: #1f8a4c22; color: #1f8a4c; }
 .hy .hy-pill-joint_drop, .hy .hy-pill-correl_fall { background: #c2410c22; color: #c2410c; }
 .hy .hy-pill-rho_flip { background: #7c3aed22; color: #7c3aed; }
@@ -736,3 +736,45 @@ button.link { background: none; border: 0; padding: 0; color: var(--accent, #256
   .hy .hy-evtable thead th:last-child, .hy .hy-evtable tr[data-evrow] td:last-child { display: none; }
 }
 .hy tr.hy-detailrow > td > div { position: sticky; left: 0; max-width: min(1040px, calc(100vw - 3rem)); }
+
+/* Own-history shortlist. Match the Hybrid signal chips and compact grid. */
+.at-strip { margin: 0 0 1rem; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); font-variant-numeric: tabular-nums; }
+.at-head { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .35rem 1rem; padding: .5rem .7rem; }
+.at-head h2 { margin: 0; font-size: 1.1rem; letter-spacing: -.02em; }
+.at-strip .at-more { padding: .2rem .55rem; font-size: .86rem; font-weight: 600; color: var(--accent); min-height: 36px; }
+.at-grid { display: grid; width: 100%; align-items: center; grid-template-columns: 8.2rem minmax(9rem,1fr) 3.5rem 3.3rem minmax(12rem,2.4fr) 7.6rem .6rem; gap: .25rem .75rem; padding: .42rem .7rem; overflow-wrap: anywhere; }
+.at-info, .at-date, .at-keys { color: var(--muted); font-size: .82rem; }
+.at-info span { display: inline-block; }
+.at-info, .at-label, .at-date { text-wrap: balance; overflow-wrap: anywhere; }
+.at-why { text-wrap: pretty; }
+.at-keys { background: var(--panel-2); font-weight: 550; }
+.at-strip .at-row { border: none; border-top: 1px solid var(--line); border-radius: 0; font-size: .9rem; line-height: 1.36; text-align: left; min-height: 38px; }
+.at-strip .at-row:last-child { border-radius: 0 0 8px 8px; }
+.at-row::after { content: '›'; font-size: 1.15rem; text-align: right; color: var(--muted); }
+@media (hover:hover) { .at-row:hover { background: var(--accent-soft); } }
+.at-strip button:focus-visible, .at-target:focus { outline: 2px solid var(--accent); outline-offset: -2px; }
+.at-target:focus { background: var(--accent-soft); }
+.at-strip .at-chip { justify-self: start; white-space: normal; }
+.at-chip[data-signal=SURGE] { color: var(--pos); background: #1f8a4c22; }
+.at-chip[data-signal=DROP] { color: var(--neg); background: #c2410c22; }
+.at-chip[data-signal=FLIP] { background: #7c3aed22; color: color-mix(in srgb,#7c3aed 60%,var(--ink)); }
+.at-score, .at-pctl { text-align: right; }
+.at-row .at-score { font-size: 1rem; }
+.at-date span { display: block; font-weight: 600; }
+.at-strip .at-stale, .at-stale .at-chip { color: var(--muted); }
+.at-stale .at-chip { background: var(--panel-2); }
+@media (max-width: 780px) {
+  .at-head { grid-template-columns: 1fr auto; gap: 0 .25rem; }
+  .at-info { grid-column: 1 / -1; }
+  .at-head .at-more { grid-area: 1 / 2; }
+  .at-grid { grid-template-columns: auto minmax(0,1fr) 3rem 2.8rem .5rem; gap: .22rem .45rem; }
+  .at-label { grid-column: 1 / 3; grid-row: 1; }
+  .at-score { grid-column: 3; grid-row: 1; }
+  .at-pctl { grid-column: 4; grid-row: 1; }
+  .at-row::after { grid-area: 1 / 5; }
+  .at-chip { grid-area: 2 / 1; max-width: 8.3rem; }
+  .at-date { grid-area: 2 / 2 / 3 / -1; }
+  .at-date span { display: inline; margin-left: .45rem; }
+  .at-why { grid-area: 3 / 1 / 4 / -1; }
+  .at-keys :is(.at-chip,.at-date,.at-why) { display: none; }
+}

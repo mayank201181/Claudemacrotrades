@@ -264,8 +264,16 @@
 
   function render(el, deps) {
     stopClock?.();
-    const { esc, store, active } = deps;
+    const { esc, store:persist, active } = deps;
+    // A jump must select the requested group even on read-only browser storage.
+    const selected = new Map();
+    function store(key, value) {
+      if (value === undefined) return selected.has(key) ? selected.get(key) : persist(key);
+      selected.set(key,value);
+      persist(key,value);
+    }
     const my = ++gen; const live = () => gen === my && active();
+    const attention = window.MacroDeskAttention?.create('cftc',live);
     let pending = false, historyError = false, shown;
     const draw = () => {
       if (!live() || !data) return;
@@ -299,7 +307,9 @@
       const summary = (title, list) => f.state === 'ok' ? stat(title, list.length, names(list) || 'none in eligible rows')
         : stat(title, '—', 'awaiting current report');
       const expanded = new Set(Array.from(el.querySelectorAll('details.cf-compare[open]'), p => p.id));
+      const focused = el.querySelector('tr.at-target')?.dataset?.id;
       el.innerHTML = `
+        <div data-attention></div>
         <div class="analytics">
           ${stat('COT report date', esc(m.report_date), fresh)}
           ${summary('Spec extremes (3y)', specExt)}
@@ -338,6 +348,24 @@
       el.querySelectorAll('tr.click[data-id]').forEach((tr) => (tr.onclick = () => {
         const id = tr.dataset.id; open.has(id) ? open.delete(id) : open.add(id); draw();
       }));
+      const market = row => data.rows.find(r => r.key === row.id && r.d === row.obs_date);
+      const show = id => window.MacroDeskAttention.reveal(
+        [...el.querySelectorAll('tr.click[data-id]')].find(tr => tr.dataset.id === id));
+      attention?.(el.querySelector('[data-attention]'), [f.state !== 'unverified' && {
+        built:m.generated,
+        match:(row,doc) => doc.report_date === m.report_date && Object.hasOwn(SHORT,row.x.group) &&
+          fin(market(row)?.g[row.x.group]?.net),
+        lag:row => edition(m).state !== 'ok' || row.obs_date !== m.report_date,
+      }], row => {
+        const r = market(row), k = Object.keys(SLOTS).find(key => gk(r,key) === row.x.group);
+        if (!k) return;
+        store('cftcSlot',k);
+        if (asset !== 'All' && asset !== r.asset) store('cftcAsset',r.asset);
+        open.add(r.key);
+        draw();
+        show(r.key);
+      });
+      if (focused) show(focused); // a chart can arrive after the jump
       if (!pending && !hist && !historyError && rows.some(r => open.has(r.key))) {
         pending = true;
         fetch(BASE + 'hist.json?v=' + encodeURIComponent(data.meta.generated), { credentials: 'omit' })

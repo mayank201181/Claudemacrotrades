@@ -240,6 +240,7 @@
       forward:saved('forward',H,'60'),complete:false,native:false,
       macro:'',panel:'broad',capex:'',caseId:'',archive:false};
     const alive = ()=>live && active() && root.isConnected;
+    const attention = window.MacroDeskAttention?.create('analogs',alive);
     const updateAges = () => {
       if (!alive() || !index) return;
       for (const tag of root.querySelectorAll('[data-age]')) {
@@ -293,6 +294,7 @@
           if (hex !== rev) throw new Mixed();
         }
         const doc=JSON.parse(new TextDecoder().decode(data));
+        if (part==='attention' && rev) return doc; // hash checked above, common scanner schema
         if (doc.schema!==1) throw Error('Unsupported edition');
         if (!rev) return doc;
         if (doc.id!==part || doc.cutoff!==index.cutoff) throw new Mixed();
@@ -347,6 +349,7 @@
     };
 
     function brief() {
+      $('[data-attention]').hidden=state.archive;
       const s=edition(), archive=index.summary.archive;
       const cards=s.cases.map((c,i)=>{
         const labels = s.sample === 'BOTH' ? ['Rebound','Keep falling','Much worse'] : ['Flat or up','Down','Large loss'];
@@ -610,6 +613,7 @@
         root.innerHTML=`<div class="ag-bar ag-row"><div><h1>Analogs</h1>
           <span>${e(stamp)} SGT · ${count} charts</span></div>
           <div class="ag-tools"><button data-action="chart">Chart ↓</button><button data-action="retry">Refresh</button></div></div>
+          <div data-attention></div>
           <section class="ag-brief" aria-label="SPX summary"></section>
           <section class="ag-explore" aria-label="Overlay explorer">
             <div class="ag-choose"></div><div class="ag-stage"></div></section>
@@ -621,6 +625,18 @@
             <p>Macro panels use revised public releases with timing allowances. Fixed reports keep their original dates. Outcomes describe historical episodes. No forecast accuracy has been measured.</p>
           </details>`;
         brief();
+        if (next.attention) attention?.($('[data-attention]'), [{
+          built:next.cutoff, day:next.as_of, buildKey:next.attention,
+          read:()=>read('attention',next.attention),
+          match:r=>assets.get(r.id)?.rev && assets.get(r.id).last===r.obs_date && r.id!=='BASKET' &&
+            Object.hasOwn(W,r.x.win) && Object.hasOwn(METHODS,r.x.method) && Object.hasOwn(H,r.x.forward),
+          lag:r=>age(next,assets.get(r.id),Date.now()),
+        }], ({id,x})=>{
+          Object.assign(state,{symbol:id,win:String(x.win),method:x.method,forward:String(x.forward),complete:false,native:false});
+          change('view','asset');
+          $('.ag-picker > select')?.focus({preventScroll:true});
+          scrollToChart();
+        });
         await show(mayReload);
       } catch {
         if (alive() && ticket===epoch) root.innerHTML=retry('The weekly Analogs file is unavailable. The first publication may still be pending.');
