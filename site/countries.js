@@ -286,6 +286,27 @@
   function contextHtml(r, esc) {
     if (r.c === 'India') return '';
     const lines = [];
+    const signed = x => (x > 0 ? '+' : '') + fmt(x);
+    if (r.rate_context) {
+      const {basis, bp, date, meeting} = r.rate_context;
+      lines.push(esc(`${basis}${meeting ? ' · ' + meeting : ''} · ${Number.isFinite(bp) && date < r.d
+        ? signed(bp) + ' bp vs ' + date : 'comparable prior unavailable'}`));
+    }
+    if (r.fiscal_pair) {
+      const {year, basis, pp, following, missing} = r.fiscal_pair;
+      lines.push(missing ? 'No matching current / next-year WEO pair' : esc(
+        `${basis} ${year} → ${year + 1}: ${fmt(r.v)} → ${fmt(following)}% GDP · ${signed(pp)} pp · issued ${r.d}`));
+    }
+    if (r.profile) {
+      const p = r.profile;
+      const units = r.i === 'government_debt_average_maturity' ? 'years' : 'pp';
+      const timing = p.archive && r.i === 'nonresident_government_debt_share' ? ' · 2025 heading, Q4 2024 or latest available' : '';
+      const peers = Number.isFinite(p.peer) ? fmt(p.peer) : '—';
+      lines.push(p.missing ? 'Matched IMF editions unavailable' :
+        evidence(p.link, `IMF ${p.table} · ${p.issue.slice(0, 7)}${p.archive ? ' print' : ' edition'}`, esc) +
+        esc(` · ${fmt(p.current)} vs ${fmt(p.prior)} on ${p.previous} (${signed(p.current - p.prior)} ${units})` +
+          ` · same-table peer median ${peers}, n=${p.n} · ${r.u}${timing}`));
+    }
     if (r.survey) {
       const s = r.survey;
       const late = s.due && s.due < auctionDay('United Kingdom');

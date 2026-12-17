@@ -33,6 +33,7 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / 'mod'))
 sys.path.insert(0, str(ROOT))
 import derive
+import comparisons
 # FRED times out when sixteen of its CSVs are asked for at once (28 Nov 2026, 39 rows lost): at most two at a time.
 from threading import BoundedSemaphore
 HOST_LIMIT = {host: BoundedSemaphore(limit) for host, limit in {
@@ -538,6 +539,7 @@ def refresh(rows,previous,cutoff,workers,raw,requested_on):
                        observation_age_days=(date.fromisoformat(cutoff)-date.fromisoformat(out['observation_date'])).days,
                        last_attempt_utc=requested_on,http=None,source_url='',meta=dict(block=block,agency='Desk calculation',notes=note))
             output[code]=out
+    comparisons.capture(output, HIST, row_by_key, prior)
     if raw:
         atomic_write(raw/'requests.json',[{'method':k[0],'request_url':k[1],'headers':json.loads(k[2]),'payload':json.loads(k[3]),**m} for k,(_,m) in known.items()])
     return dict(as_of=cutoff,fetch_utc=requested_on,requests=len(known),series=output),len(known)+sum(len(m.get('previous_attempts',[])) for _,m in known.values())

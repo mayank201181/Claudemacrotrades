@@ -25,3 +25,14 @@ test('BoE evidence, transport and publication clocks stay separate', async t => 
   assert.match(panel.textContent, /overdue.*concept changed/);
   assert.equal(panel.querySelector('a').href, 'https://test.invalid/archive.xlsx');
 });
+
+test('Fiscal definitions and sparse samples remain visible', async t => {
+  const fiscal = await view(t, {b: 'fiscal_detail', i: 'imf_budget_balance_this_year', v: -5,
+    fiscal_pair: {year: 2025, following: -4, pp: 1, basis: 'WEO reference year'}});
+  assert.match(fiscal.textContent, /2025 → 2026.*-5.00 → -4.00% GDP.*\+1.00 pp/);
+  const debt = await view(t, {i: 'government_debt_average_maturity', u: 'years',
+    profile: {issue: '2025-04-30', previous: '2024-10-31', prior: 8, current: 7, peer: null, table: 'A23', n: 2}});
+  assert.match(debt.textContent, /-1.00 years.*median —, n=2/);
+  const rate = await view(t, {rate_context: {basis: 'monthly mean', date: '2025-05-31', bp: -35}});
+  assert.match(rate.textContent, /monthly mean.*-35.00 bp vs 2025-05-31/);
+});
