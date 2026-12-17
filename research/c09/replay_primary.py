@@ -44,6 +44,13 @@ def histogram(dates, labels, quota, spaced):
     assert all(a <= b for a, b in zip(distinct, distinct[1:]))
     assert np.all(far <= distinct)
     jumps = far if spaced else distinct
+    return count_sets(dates, [v is not None for v in labels], quota, lo, hi, jumps)
+
+
+def count_sets(dates, hits, quota, lo, hi, jumps):
+    """Enumerate hit counts. Taking date i permits predecessors in dates[:jumps[i]]."""
+    assert all(0 <= j <= i for i, j in enumerate(jumps))
+    assert all(a <= b for a, b in zip(jumps, jumps[1:]))
     # Coefficient h occupies a digit at position h. All intermediate counts
     # are bounded by the number of subsets up to every stratum's quota.
     sizes = Counter(g for _, g in dates)
@@ -52,7 +59,7 @@ def histogram(dates, labels, quota, spaced):
     live = {0: np.ones((1,) * len(quota), dtype=object)}
     uses = Counter(jumps)
     unit = np.eye(len(quota), dtype=np.int64)
-    for i, ((_, g), label, prev) in enumerate(zip(dates, labels, jumps, strict=True), 1):
+    for i, ((_, g), hit, prev) in enumerate(zip(dates, hits, jumps, strict=True), 1):
         values = np.zeros(tuple(hi[i] - lo[i] + 1), dtype=object)
         for src, increment, taken in [(i - 1, 0, False), (prev, unit[g], True)]:
             lower = lo[src] + increment
@@ -61,7 +68,7 @@ def histogram(dates, labels, quota, spaced):
                 target = tuple(map(slice, a - lo[i], b - lo[i] + 1))
                 origin = tuple(map(slice, a - lower, b - lower + 1))
                 x = live[src][origin]
-                values[target] += np.left_shift(x, bits) if taken and label is not None else x
+                values[target] += np.left_shift(x, bits) if taken and hit else x
         live[i] = values
         uses[prev] -= 1
         for key in {prev, i - 1}:

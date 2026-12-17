@@ -403,6 +403,26 @@ python research/c09/spacing.py --work "$C09_WORK" --out "$C09_WORK/spacing.csv"
 cmp "$C09_WORK/spacing.csv" research/c09/spacing.csv
 ```
 
+### Which comparison dates were still open?
+
+**Q09 is less exposed to overlapping horizons than the six-month readings.** In 28.3% of matched sets with at least 17 declines, another decision came before an earlier 21-session outcome was known. That compares with 25.3% across all sets. A different form of dependence is unavoidable. November 1971, a miss, and April 1973, a hit, each have no other year in their matching group. Every draw includes both. They add nothing to lift.
+
+The table shows medians across questions. Each share is the fraction of matched sets with at least one earlier result still pending. The tail contains **all sets with as many hits as the observed onsets or more**, including ties. The last two columns count reused hit dates, excluding any original misses also drawn.
+
+| Horizon | Questions | Pending, all sets | Pending, tail | Mean original hits, all sets | Mean original hits, tail |
+|---|---:|---:|---:|---:|---:|
+| 21 sessions | 10 | 44.51% | 46.72% | 3.02 | 4.45 |
+| 63 sessions | 4 | 96.07% | 97.37% | 3.98 | 5.85 |
+| 126 sessions | 6 | 99.90% | 99.98% | 2.00 | 4.39 |
+
+* **Q09.** Among the sets with 17 or more declines, 28.28% have a pending result, 71.25% have every result in hand but at least one gap of at most 270 days, and 0.47% respect the full gap. This last share is close to 0.47% across all sets. The tail reuses 4.01 of the original 17 decline dates on average, compared with 2.66 over all sets.
+* **Q11.** All 66,679,200 sets matching the perfect 13/13 use 29 September 2023. Of four eligible Septembers with a positive leading indicator phase, 2019, 2021 and 2024 missed. No other year could supply the thirteenth decline. Across the 20 questions, seven tails always reuse at least one original hit. All 20 give the original hit dates more weight in the tail than in a draw from the full matched distribution.
+* **Interpretation.** Longer horizons naturally overlap more. These shares describe whole sets containing at least one such pair. They describe the existing placebo distribution. They do not establish a direction of bias or justify changing a p-value.
+
+[By question](timing_summary.csv) · [Every hit count](timing_counts.csv) · [Exact calculation](timing_counts.py)
+
+Use `python research/c09/timing_counts.py` to reconstruct the 506 bins from [US dates](control_dates.csv.gz), the [shortlist](shortlist.csv) and [spacing counts](spacing.csv). The gap recursion above carries a polynomial in hits. For a completed window, permit predecessors whose terminal date is on or before the next decision. For full spacing require a strictly larger gap than the question's minimum. Count in both time orders. The three disjoint columns are `pending`, `completed_close` and `spaced`. Separately, the same hypergeometric counts distinguish hits on original onset dates, hits elsewhere and misses. The `no_original_hit` column counts sets without an original hit and `original_hit_uses` sums the number of original hits across sets. The public audit recomputes the latter two with direct binomial coefficients. All 20 tail fractions reproduce the published probabilities.
+
 ## Rechecking archived US publications
 
 **13,294 of 13,802 US assessment records could be independently reconstructed for 19 inherited series. All 13,294 agreed on reference month, issue date, sign and quality.** The total covers 33 clocks, including later sample starts. The remaining 508 records correspond to 254 unique assessment months by series. Each appears under two starts. The primary grid continues to use the original C08 assessment throughout.

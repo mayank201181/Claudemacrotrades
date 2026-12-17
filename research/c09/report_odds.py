@@ -508,6 +508,9 @@ def drawdown(data):
         "publication dates. November 2000 and its November 1973 comparison both missed. Seven entries, "
         "including February 2020 and April 2022, match only themselves. "
         "[Date ledger and calculation](replication.md#which-dates-contributed-to-the-lift)",
+        "Even the original month-and-phase match always includes the November 1971 miss and April 1973 hit. "
+        "Both lack an alternative year. [Matched sets with at least 17 declines](replication.md#which-comparison-dates-were-still-open) "
+        "reuse 4.01 of Q09's original 17 decline dates on average.",
         "**The two contributing entries also depend on revised data.** The Fed's staff tables leave the "
         "1981 turn unresolved. In 1990 those tables imply the smoothed growth rate fell again in December 1989, "
         "contradicting a November trough. They were internal at the time and cannot establish the public "

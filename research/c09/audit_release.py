@@ -2761,6 +2761,67 @@ def alarm_changes(actual, measured):
         assert len(known) == n and sum(int(x["in_direction"]) for x in known) == wins
 
 
+def timing_checks():
+    """Check exact multiplicities and original hit-date reuse without the calendar recurrence."""
+    data = defaultdict(lambda: defaultdict(list))
+    with gzip.open(ROOT/"control_dates.csv.gz", "rt") as source:
+        for r in csv.DictReader(source):
+            if int(r["all_cases"]):
+                data[r["id"]][r["phase"], r["date"][5:7]].append(r)
+    counts = keyed("timing_counts", "id", "hits")
+    summary = keyed("timing_summary", "id")
+    spacing = keyed("spacing", "id")
+    questions = keyed("shortlist", "id")
+    assert data.keys() == summary.keys() == questions.keys() and len(data) == 20
+    assert len(counts) == sum(1+int(r["n_episodes"]) for r in questions.values()) == 506
+    for name, q in questions.items():
+        # Three coefficients per bin count all sets, sets using no observed
+        # winning dates, and the total uses of the observed winning dates.
+        law = [(1, 1, 0)]
+        fixed = []
+        for group in data[name].values():
+            k = sum(r["status"] == "fresh" for r in group)
+            winners = sum(int(r["hit"]) for r in group)
+            misses = len(group)-winners
+            observed = sum(int(r["hit"]) for r in group if r["status"] == "fresh")
+            if k == len(group):
+                fixed.extend(r["date"] for r in group)
+            update = [[0, 0, 0] for _ in range(len(law)+k)]
+            for h in range(k+1):
+                ways = math.comb(winners, h)*math.comb(misses, k-h)
+                none = math.comb(winners-observed, h)*math.comb(misses, k-h)
+                use = (observed*math.comb(winners-1, h-1)*math.comb(misses, k-h)
+                       if observed and h else 0)
+                for i, (total, clear, previous) in enumerate(law):
+                    update[i+h][0] += total*ways
+                    update[i+h][1] += clear*none
+                    update[i+h][2] += previous*ways+total*use
+            law = update
+        if name == "Q09":
+            assert sorted(fixed) == ["1971-11-30", "1973-04-30"]
+        result = summary[name]
+        assert (result["market"], result["sessions"], result["episodes"], result["observed_hits"]) == (
+            q["market"], q["horizon"], q["n_episodes"], q["hits"])
+        assert len(law) == int(q["n_episodes"])+1
+        hist = [counts[name, str(i)] for i in range(len(law))]
+        for row, expected in zip(hist, law, strict=True):
+            assert [int(row[k]) for k in ("total", "no_original_hit", "original_hit_uses")] == expected
+            parts = [int(row[k]) for k in ("pending", "completed_close", "spaced")]
+            assert min(parts) >= 0 and sum(parts) == expected[0]
+        assert sum(int(r["spaced"]) for r in hist) == int(spacing[name]["sets_spaced"])
+        assert int(hist[int(q["hits"])]["spaced"]) >= 1
+        for prefix, group in (("all", hist), ("tail", hist[int(q["hits"]):])):
+            n = sum(int(r["total"]) for r in group)
+            assert n > 0 and n == int(result[prefix+"_sets"])
+            for key in ("pending", "completed_close", "spaced", "no_original_hit"):
+                equal(100*sum(int(r[key]) for r in group)/n, result[prefix+"_"+key+"_pct"])
+            equal(sum(int(r["original_hit_uses"]) for r in group)/n, result[prefix+"_original_hits_mean"])
+        assert result["all_sets"] == spacing[name]["total_sets"]
+        assert math.isclose(int(result["tail_sets"])/int(result["all_sets"]), float(q["placebo_p"]),
+                            abs_tol=1e-15, rel_tol=1e-11)
+    print("Reconciled all 506 bins to the original US placebo probabilities and dates reused.")
+
+
 def control_replay():
     """Check published US match pools, including dates outside the original cases."""
     subprocess.run([sys.executable, "-I", "-W", "error", str(ROOT/"control_dates.py"), "--check"],
@@ -2907,6 +2968,7 @@ def main():
     cut_availability()
     alarm_replay()
     control_replay()
+    timing_checks()
     archive(args.full)
     strict_count()
     score_range()

@@ -25,6 +25,7 @@
 | [Control dates](control_dates.csv.gz), [support](control_support.csv), [by previous state](transition_support.csv) | [What contributes to each matched comparison](replication.md#which-dates-contributed-to-the-lift), including the ten Q09 drawdown entries |
 | [Lift by comparison](lift_breakdown.svg), [totals](lift_breakdown.csv), [by date](lift_by_date.csv.gz) | [Contributions to the same 60 US lifts](replication.md#what-was-different-on-the-comparison-dates) from state, turn and repeat status. A separate breakdown uses the onset publication evidence |
 | [spacing.csv](spacing.csv) | [Exact counts](replication.md#spacing-of-the-comparison-dates) of matched sets respecting the episode gap and, separately, of sets avoiding the original case dates. The large integers require a text or arbitrary-precision reader |
+| [Timing by question](timing_summary.csv), [exact counts](timing_counts.csv) | [Pending results and reuse of original hit dates](replication.md#which-comparison-dates-were-still-open) in the same US placebo sets. Counts use arbitrary-precision integers |
 | [vector_check.csv](vector_check.csv), [run digests](draw_check.json) | Defined and missing scores and the largest discrepancy for every batch across the three discovery simulations |
 | [Release inputs](release_inputs.csv.gz), [checks](release_check.csv), [coverage gaps](release_gaps.csv) | Dated issues and hashes for 19 US series, results by clock and the individual months that still rely on the C08 archive |
 | [Fuel histories](fuel_history.csv) | [First issue, contemporaneous reprints and later workbook](replication.md#q16-and-the-eia-reprints) on the original 415 petroleum assessments. A blank as-of sign indicates incomplete dated coverage |
@@ -184,6 +185,7 @@ mkdir -p "$C09_WORK/discovery"
 git archive 8846f188b0bd13b90871bacee41f002330182bb3 research/c08 | tar -x -C "$C09_WORK"
 python -m pytest -q -W error research/c09 -k 'not test_c08_detector_equality and not test_future_endpoints_and_censor'
 python research/c09/replay_primary.py
+python research/c09/timing_counts.py
 python research/c09/run_history.py --check
 python research/c09/alarm_dates.py --check
 ```
