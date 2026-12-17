@@ -74,6 +74,26 @@ proposed and in force, weekly lessons).
 
 No trade or theme data lives in this repository (it is public); it all sits in Supabase behind the login.
 
+### Attention Scanner
+
+[The shared score](research/c11/README.md) ranks each observation against its own prior history. The five
+strips read optional `attention.json` files from `cftc-data`, `trend-data`, `technicals-data`,
+`technicals-h4-data`, `countries-data` and `analogs-data`. The two Technicals clocks feed one list.
+Hybrid keeps its default 1Y shortlist. Expired rows remain visible on the tabs with their age.
+
+The 06:07 Singapore marker also dispatches `attention.yml` on main. It collects the public extremes
+and moves comparisons in temporary storage while the morning jobs run. It waits for the Hybrid,
+Technicals and Trend dispatches until 06:35 at the latest, leaving time for publication before 06:40.
+A direct dispatch with a blank start time refreshes immediately from available tab editions.
+
+The workflow writes `desk_attention.json` and `desk_attention.txt` on `attention-data`.
+Only current observations qualify. The strongest score per instrument wins, with other tabs named
+on the same row. Each tab gets at most four rows. Missing or expired sources are listed in the heading.
+If all sources fail, the previous edition retains its original date. Desk pack B and bundle section 2g
+read the same text and withhold it when over 30 hours old. Sync the project-folder copies of
+`scripts/deskpack/deskpack.py` and `scripts/bundle/bundle.py` together after review and merge.
+See the [offline replay](research/c11/desk.md) for checks and coverage rules.
+
 ### Technicals asset charts
 
 The chart uses the vendored TradingView Lightweight Charts 5.3.0 (Apache-2.0, 62,346 bytes gzipped) for candlesticks, touch zoom and drag. Apache ECharts also supported both gestures at 368,202 bytes. uPlot needs extra candle and gesture code, and Plotly Finance panned without scaling in the pinch test.
