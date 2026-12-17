@@ -46,3 +46,46 @@ test('daily interbank labels and small fiscal changes retain their definitions',
     fiscal_pair:{year:2025, following:101.2, pp:-.002, basis:'WEO reference year'}});
   assert.match(pair.textContent,/101.202 → 101.20% GDP · -0.002 pp/);
 });
+
+test('Decision and previous release are separate from the dated fixing', async t => {
+  const decision = {instrument: '<b>Target midpoint</b>', date: '2025-06-04', link: 'https://test.invalid/fed',
+    local: '14:00 EDT', kind: 'release', sgt: '2025-06-05 02:00', basis: 'daily', observed: '2025-06-03',
+    prior_link: 'javascript:alert(1)', previous: '2025-05-07', prior: 4.125, rate: 3.875, bp: -25, fixing: 4.125};
+  const panel = await view(t, {i: 'policy_rate', b: 'policy', decision});
+  assert.match(panel.textContent, /3.875% · -25 bp.*previous 4.125%.*14:00 EDT.*05 02:00 SGT/);
+  assert.match(panel.textContent, /effective date unverified.*daily observation 4.125% on 2025-06-03/);
+  assert.equal(panel.querySelectorAll('a').length, 1);
+  assert.equal(panel.querySelector('b'), null);
+});
+
+test('A reported schedule, actual news time and unknown official time remain distinct', async t => {
+  const decision = {instrument:'Test',date:'2025-03-06',rate:3,prior:3,previous:'2025-01-09',bp:0,
+    basis:'daily',observed:'2025-03-06',fixing:3,reference_kind:'usual release ≈',reference_local:'09:30 Seoul',
+    reference_sgt:'2025-03-06 08:30',reference_url:'https://test.invalid/schedule',
+    news_local:'09:31:04 KST',news_sgt:'2025-03-06 08:31:04',news_link:'https://test.invalid/wire'};
+  const panel = await view(t, {i:'policy_rate',b:'policy',decision});
+  assert.match(panel.textContent,/Official time unverified.*usual release ≈ 09:30 Seoul.*08:30 SGT.*news report.*08:31:04 SGT/);
+  assert.equal(panel.querySelector('a[href$="/schedule"]').textContent,'usual release ≈ 09:30 Seoul / 2025-03-06 08:30 SGT');
+  assert.match(panel.querySelector('a[href$="/wire"]').textContent,/^news report/);
+});
+
+test('Dated notices make the reported prior, revised prior and public forecast distinct', async t => {
+  const notice = {issuer: 'Public office', measure: 'cash earnings', unit: '% y/y', period: '2025-08-31',
+    released: '2025-10-08', kind: 'posted', local: '09:00 JST', sgt: '2025-10-08 08:00', value: 2.1,
+    status: 'preliminary', previous: '2025-07-31', prior: 3, prior_date: '2025-09-08', prior_status: 'preliminary',
+    revision_date: '2025-09-24', revision_status: 'final', revised: 2.8};
+  const plain = await view(t, {i: 'wages', b: 'labour', notice});
+  assert.match(plain.textContent, /2025-08-31 preliminary 2.1.*09:00 JST.*prior 3 .*final 2.8 on 2025-09-24/);
+  assert.doesNotMatch(plain.textContent, /forecast|cutoff|consensus/);
+  const withPoll = await view(t, {i: 'wages', b: 'labour', notice: {...notice, forecast_source: 'Poll',
+    forecast: 0, cutoff: '2025-10-07T22:00', forecast_link: 'https://test.invalid/poll'}});
+  assert.match(withPoll.textContent, /Poll 0 % y\/y · cutoff 2025-10-07 22:00 local/);
+  assert.match(withPoll.textContent, /actual less forecast \+2.10 pp/);
+  assert.equal(withPoll.querySelector('a').href, 'https://test.invalid/poll');
+  const comparison = {forecast_source:'Calendar', value:-1, forecast:1, unit:'% m/m SA',
+    cutoff:'2025-10-07', forecast_link:'https://test.invalid/other'};
+  const distinct = await view(t, {i:'wages', b:'labour', notice:{...notice, value:123, unit:'CAD mn SA', comparison}});
+  assert.match(distinct.textContent, /123 CAD mn SA.*Same release · -1 % m\/m SA vs Calendar 1 % m\/m SA/);
+  assert.match(distinct.textContent, /2025-10-07 \(date only\) · actual less forecast -2.00 pp/);
+  assert.doesNotMatch(distinct.textContent, /Calendar 1 CAD|122.00/);
+});
