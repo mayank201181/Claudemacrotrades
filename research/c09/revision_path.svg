@@ -1,0 +1,288 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1060" viewBox="0 0 1200 1060" role="img" aria-labelledby="title desc">
+<title id="title">Q03 and the timing of factory hours revisions</title>
+<desc id="desc">Thirteen downturns were on record on schedule. Eight of the ten missing turns stayed absent through the end of the market window. Only six of 23 appear with separately saved monthly observations.</desc>
+<rect width="1200" height="1060" fill="white"/>
+<g font-family="Arial, Liberation Sans, sans-serif">
+<text x="24" y="32" text-anchor="start" fill="#006c68" font-size="15" font-weight="700">C09    /    Q03    /    NASDAQ-100 DOWNSIDE OVER 63 SESSIONS</text>
+<text x="1175" y="32" text-anchor="end" fill="#4c6675" font-size="15" font-weight="700">ALFRED    •    THROUGH 16 DEC 2026</text>
+<text x="24" y="75" text-anchor="start" fill="#132f42" font-size="33" font-weight="700">When could the desk see the downturn in factory hours?</text>
+<text x="24" y="110" text-anchor="start" fill="#4c6675" font-size="21" font-weight="400">Only 13 of 23 turns appeared on schedule. Eight stayed absent from then through the end of the window.</text>
+<text x="24" y="142" text-anchor="start" fill="#132f42" font-size="17" font-weight="700">Those eight contributed 16.0 of the original 35.4 points of lift. Both the case dates and the control weights are unchanged.</text>
+<rect x="17" y="160" width="1166" height="64" fill="#ebf2f6"/>
+<text x="27" y="201" text-anchor="start" fill="#132f42" font-size="16" font-weight="700">Decision</text>
+<text x="155" y="201" text-anchor="start" fill="#132f42" font-size="16" font-weight="700">Scheduled</text>
+<text x="488" y="181" text-anchor="middle" fill="#324b76" font-size="14" font-weight="700">FULL HISTORY AS OF EACH DATE</text>
+<text x="310" y="211" text-anchor="middle" fill="#132f42" font-size="15" font-weight="700">Initial</text>
+<text x="398" y="211" text-anchor="middle" fill="#132f42" font-size="15" font-weight="700">Schedule</text>
+<text x="490" y="211" text-anchor="middle" fill="#132f42" font-size="15" font-weight="700">Decision</text>
+<text x="583" y="211" text-anchor="middle" fill="#132f42" font-size="15" font-weight="700">End</text>
+<text x="668" y="211" text-anchor="middle" fill="#132f42" font-size="15" font-weight="700">Cut</text>
+<text x="779" y="211" text-anchor="middle" fill="#132f42" font-size="15" font-weight="700">Saved</text>
+<text x="779" y="181" text-anchor="middle" fill="#324b76" font-size="14" font-weight="700">BY MONTH</text>
+<text x="864" y="183" text-anchor="start" fill="#132f42" font-size="15" font-weight="700">First seen from</text>
+<text x="864" y="207" text-anchor="start" fill="#132f42" font-size="15" font-weight="700">schedule onward</text>
+<text x="1168" y="183" text-anchor="end" fill="#132f42" font-size="15" font-weight="700">Lift share</text>
+<text x="1168" y="207" text-anchor="end" fill="#132f42" font-size="15" font-weight="700">(pp)</text>
+<text x="27" y="246" text-anchor="start" fill="#132f42" font-size="16" font-weight="700">1986-07-31</text>
+<text x="155" y="246" text-anchor="start" fill="#4c6675" font-size="16" font-weight="400">1986-06-04</text>
+<circle cx="310" cy="240" r="7" fill="#006c68"/>
+<circle cx="398" cy="240" r="7" fill="#006c68"/>
+<circle cx="490" cy="240" r="7" fill="#006c68"/>
+<circle cx="583" cy="240" r="7" fill="#006c68"/>
+<circle cx="668" cy="240" r="7" fill="#006c68"/>
+<rect x="773" y="239" width="12" height="2" fill="#8599a4"/>
+<text x="864" y="246" text-anchor="start" fill="#4c6675" font-size="16" font-weight="400">On schedule</text>
+<text x="1168" y="246" text-anchor="end" fill="#132f42" font-size="16" font-weight="700">−0.62</text>
+<rect x="17" y="254" width="1166" height="27" fill="#fff1e6"/>
+<text x="27" y="274" text-anchor="start" fill="#132f42" font-size="16" font-weight="700">1987-09-30</text>
+<text x="155" y="274" text-anchor="start" fill="#4c6675" font-size="16" font-weight="400">1987-08-04</text>
+<rect x="304" y="267" width="12" height="2" fill="#8599a4"/>
+<rect x="392" y="267" width="12" height="2" fill="#8599a4"/>
+<rect x="484" y="267" width="12" height="2" fill="#8599a4"/>
+<rect x="577" y="267" width="12" height="2" fill="#8599a4"/>
+<circle cx="668" cy="268" r="7" fill="#006c68"/>
+<rect x="773" y="267" width="12" height="2" fill="#8599a4"/>
+<text x="864" y="274" text-anchor="start" fill="#a3451a" font-size="16" font-weight="700">1991-06-07</text>
+<text x="1168" y="274" text-anchor="end" fill="#132f42" font-size="16" font-weight="700">+2.72</text>
+<text x="27" y="302" text-anchor="start" fill="#132f42" font-size="16" font-weight="700">1989-09-29</text>
+<text x="155" y="302" text-anchor="start" fill="#4c6675" font-size="16" font-weight="400">1989-08-04</text>
+<circle cx="310" cy="296" r="7" fill="#006c68"/>
+<circle cx="398" cy="296" r="7" fill="#006c68"/>
+<circle cx="490" cy="296" r="7" fill="#006c68"/>
+<circle cx="583" cy="296" r="7" fill="#006c68"/>
+<circle cx="668" cy="296" r="7" fill="#006c68"/>
+<circle cx="779" cy="296" r="7" fill="#006c68"/>
+<text x="864" y="302" text-anchor="start" fill="#4c6675" font-size="16" font-weight="400">On schedule</text>
+<text x="1168" y="302" text-anchor="end" fill="#132f42" font-size="16" font-weight="700">+3.38</text>
+<rect x="17" y="310" width="1166" height="27" fill="#f5f8fa"/>
+<text x="27" y="330" text-anchor="start" fill="#132f42" font-size="16" font-weight="700">1992-10-30</text>
+<text x="155" y="330" text-anchor="start" fill="#4c6675" font-size="16" font-weight="400">1992-09-04</text>
+<circle cx="310" cy="324" r="7" fill="#006c68"/>
+<circle cx="398" cy="324" r="7" fill="#006c68"/>
+<circle cx="490" cy="324" r="7" fill="#006c68"/>
+<circle cx="583" cy="324" r="7" fill="#006c68"/>
+<circle cx="668" cy="324" r="7" fill="#006c68"/>
+<rect x="773" y="323" width="12" height="2" fill="#8599a4"/>
+<text x="864" y="330" text-anchor="start" fill="#4c6675" font-size="16" font-weight="400">On schedule</text>
+<text x="1168" y="330" text-anchor="end" fill="#132f42" font-size="16" font-weight="700">−0.87</text>
+<text x="27" y="358" text-anchor="start" fill="#132f42" font-size="16" font-weight="700">1993-07-30</text>
+<text x="155" y="358" text-anchor="start" fill="#4c6675" font-size="16" font-weight="400">1993-06-04</text>
+<circle cx="310" cy="352" r="7" fill="#006c68"/>
+<circle cx="398" cy="352" r="7" fill="#006c68"/>
+<circle cx="490" cy="352" r="7" fill="#006c68"/>
+<circle cx="583" cy="352" r="7" fill="#006c68"/>
+<circle cx="668" cy="352" r="7" fill="#006c68"/>
+<rect x="773" y="351" width="12" height="2" fill="#8599a4"/>
+<text x="864" y="358" text-anchor="start" fill="#4c6675" font-size="16" font-weight="400">On schedule</text>
+<text x="1168" y="358" text-anchor="end" fill="#132f42" font-size="16" font-weight="700">−0.62</text>
+<rect x="17" y="366" width="1166" height="27" fill="#fff1e6"/>
+<text x="27" y="386" text-anchor="start" fill="#132f42" font-size="16" font-weight="700">1994-04-29</text>
+<text x="155" y="386" text-anchor="start" fill="#4c6675" font-size="16" font-weight="400">1994-03-07</text>
+<rect x="304" y="379" width="12" height="2" fill="#8599a4"/>
+<rect x="392" y="379" width="12" height="2" fill="#8599a4"/>
+<rect x="484" y="379" width="12" height="2" fill="#8599a4"/>
+<rect x="577" y="379" width="12" height="2" fill="#8599a4"/>
+<circle cx="668" cy="380" r="7" fill="#006c68"/>
+<rect x="773" y="379" width="12" height="2" fill="#8599a4"/>
+<text x="864" y="386" text-anchor="start" fill="#a3451a" font-size="16" font-weight="700">1996-06-07</text>
+<text x="1168" y="386" text-anchor="end" fill="#132f42" font-size="16" font-weight="700">+2.90</text>
+<rect x="17" y="394" width="1166" height="27" fill="#fff1e6"/>
+<text x="27" y="414" text-anchor="start" fill="#132f42" font-size="16" font-weight="700">1997-07-31</text>
+<text x="155" y="414" text-anchor="start" fill="#4c6675" font-size="16" font-weight="400">1997-06-04</text>
+<rect x="304" y="407" width="12" height="2" fill="#8599a4"/>
+<rect x="392" y="407" width="12" height="2" fill="#8599a4"/>
+<rect x="484" y="407" width="12" height="2" fill="#8599a4"/>
+<rect x="577" y="407" width="12" height="2" fill="#8599a4"/>
+<circle cx="668" cy="408" r="7" fill="#006c68"/>
+<rect x="773" y="407" width="12" height="2" fill="#8599a4"/>
+<text x="864" y="414" text-anchor="start" fill="#a3451a" font-size="16" font-weight="700">2003-06-06</text>
+<text x="1168" y="414" text-anchor="end" fill="#132f42" font-size="16" font-weight="700">+3.73</text>
+<rect x="17" y="422" width="1166" height="27" fill="#f5f8fa"/>
+<text x="27" y="442" text-anchor="start" fill="#132f42" font-size="16" font-weight="700">1998-06-30</text>
+<text x="155" y="442" text-anchor="start" fill="#4c6675" font-size="16" font-weight="400">1998-05-05</text>
+<rect x="304" y="435" width="12" height="2" fill="#8599a4"/>
+<rect x="392" y="435" width="12" height="2" fill="#8599a4"/>
+<circle cx="490" cy="436" r="7" fill="#006c68"/>
+<circle cx="583" cy="436" r="7" fill="#006c68"/>
+<circle cx="668" cy="436" r="7" fill="#006c68"/>
+<rect x="773" y="435" width="12" height="2" fill="#8599a4"/>
+<text x="864" y="442" text-anchor="start" fill="#4c6675" font-size="16" font-weight="400">1998-06-05</text>
+<text x="1168" y="442" text-anchor="end" fill="#132f42" font-size="16" font-weight="700">+2.90</text>
+<text x="27" y="470" text-anchor="start" fill="#132f42" font-size="16" font-weight="700">2000-09-29</text>
+<text x="155" y="470" text-anchor="start" fill="#4c6675" font-size="16" font-weight="400">2000-08-04</text>
+<circle cx="310" cy="464" r="7" fill="#006c68"/>
+<circle cx="398" cy="464" r="7" fill="#006c68"/>
+<circle cx="490" cy="464" r="7" fill="#006c68"/>
+<circle cx="583" cy="464" r="7" fill="#006c68"/>
+<circle cx="668" cy="464" r="7" fill="#006c68"/>
+<circle cx="779" cy="464" r="7" fill="#006c68"/>
+<text x="864" y="470" text-anchor="start" fill="#4c6675" font-size="16" font-weight="400">On schedule</text>
+<text x="1168" y="470" text-anchor="end" fill="#132f42" font-size="16" font-weight="700">+3.38</text>
+<rect x="17" y="478" width="1166" height="27" fill="#fff1e6"/>
+<text x="27" y="498" text-anchor="start" fill="#132f42" font-size="16" font-weight="700">2002-02-28</text>
+<text x="155" y="498" text-anchor="start" fill="#4c6675" font-size="16" font-weight="400">2002-01-04</text>
+<rect x="304" y="491" width="12" height="2" fill="#8599a4"/>
+<rect x="392" y="491" width="12" height="2" fill="#8599a4"/>
+<rect x="484" y="491" width="12" height="2" fill="#8599a4"/>
+<rect x="577" y="491" width="12" height="2" fill="#8599a4"/>
+<circle cx="668" cy="492" r="7" fill="#006c68"/>
+<rect x="773" y="491" width="12" height="2" fill="#8599a4"/>
+<text x="864" y="498" text-anchor="start" fill="#a3451a" font-size="16" font-weight="700">2003-06-06</text>
+<text x="1168" y="498" text-anchor="end" fill="#132f42" font-size="16" font-weight="700">+3.01</text>
+<rect x="17" y="506" width="1166" height="27" fill="#fff1e6"/>
+<text x="27" y="526" text-anchor="start" fill="#132f42" font-size="16" font-weight="700">2002-11-29</text>
+<text x="155" y="526" text-anchor="start" fill="#4c6675" font-size="16" font-weight="400">2002-10-05</text>
+<circle cx="310" cy="520" r="7" fill="#006c68"/>
+<rect x="392" y="519" width="12" height="2" fill="#8599a4"/>
+<rect x="484" y="519" width="12" height="2" fill="#8599a4"/>
+<rect x="577" y="519" width="12" height="2" fill="#8599a4"/>
+<circle cx="668" cy="520" r="7" fill="#006c68"/>
+<rect x="773" y="519" width="12" height="2" fill="#8599a4"/>
+<text x="864" y="526" text-anchor="start" fill="#a3451a" font-size="16" font-weight="700">2003-06-06</text>
+<text x="1168" y="526" text-anchor="end" fill="#132f42" font-size="16" font-weight="700">+2.06</text>
+<rect x="17" y="534" width="1166" height="27" fill="#f5f8fa"/>
+<text x="27" y="554" text-anchor="start" fill="#132f42" font-size="16" font-weight="700">2004-12-31</text>
+<text x="155" y="554" text-anchor="start" fill="#4c6675" font-size="16" font-weight="400">2004-11-04</text>
+<circle cx="310" cy="548" r="7" fill="#006c68"/>
+<circle cx="398" cy="548" r="7" fill="#006c68"/>
+<circle cx="490" cy="548" r="7" fill="#006c68"/>
+<rect x="577" y="547" width="12" height="2" fill="#8599a4"/>
+<circle cx="668" cy="548" r="7" fill="#006c68"/>
+<circle cx="779" cy="548" r="7" fill="#006c68"/>
+<text x="864" y="554" text-anchor="start" fill="#4c6675" font-size="16" font-weight="400">On schedule</text>
+<text x="1168" y="554" text-anchor="end" fill="#132f42" font-size="16" font-weight="700">+2.56</text>
+<text x="27" y="582" text-anchor="start" fill="#132f42" font-size="16" font-weight="700">2006-05-31</text>
+<text x="155" y="582" text-anchor="start" fill="#4c6675" font-size="16" font-weight="400">2006-04-04</text>
+<circle cx="310" cy="576" r="7" fill="#006c68"/>
+<circle cx="398" cy="576" r="7" fill="#006c68"/>
+<circle cx="490" cy="576" r="7" fill="#006c68"/>
+<circle cx="583" cy="576" r="7" fill="#006c68"/>
+<circle cx="668" cy="576" r="7" fill="#006c68"/>
+<rect x="773" y="575" width="12" height="2" fill="#8599a4"/>
+<text x="864" y="582" text-anchor="start" fill="#4c6675" font-size="16" font-weight="400">On schedule</text>
+<text x="1168" y="582" text-anchor="end" fill="#132f42" font-size="16" font-weight="700">+2.42</text>
+<rect x="17" y="590" width="1166" height="27" fill="#f5f8fa"/>
+<text x="27" y="610" text-anchor="start" fill="#132f42" font-size="16" font-weight="700">2008-04-30</text>
+<text x="155" y="610" text-anchor="start" fill="#4c6675" font-size="16" font-weight="400">2008-03-06</text>
+<circle cx="310" cy="604" r="7" fill="#006c68"/>
+<circle cx="398" cy="604" r="7" fill="#006c68"/>
+<circle cx="490" cy="604" r="7" fill="#006c68"/>
+<circle cx="583" cy="604" r="7" fill="#006c68"/>
+<circle cx="668" cy="604" r="7" fill="#006c68"/>
+<rect x="773" y="603" width="12" height="2" fill="#8599a4"/>
+<text x="864" y="610" text-anchor="start" fill="#4c6675" font-size="16" font-weight="400">On schedule</text>
+<text x="1168" y="610" text-anchor="end" fill="#132f42" font-size="16" font-weight="700">+3.11</text>
+<text x="27" y="638" text-anchor="start" fill="#132f42" font-size="16" font-weight="700">2010-10-29</text>
+<text x="155" y="638" text-anchor="start" fill="#4c6675" font-size="16" font-weight="400">2010-09-04</text>
+<circle cx="310" cy="632" r="7" fill="#006c68"/>
+<circle cx="398" cy="632" r="7" fill="#006c68"/>
+<circle cx="490" cy="632" r="7" fill="#006c68"/>
+<circle cx="583" cy="632" r="7" fill="#006c68"/>
+<circle cx="668" cy="632" r="7" fill="#006c68"/>
+<circle cx="779" cy="632" r="7" fill="#006c68"/>
+<text x="864" y="638" text-anchor="start" fill="#4c6675" font-size="16" font-weight="400">On schedule</text>
+<text x="1168" y="638" text-anchor="end" fill="#132f42" font-size="16" font-weight="700">−1.24</text>
+<rect x="17" y="646" width="1166" height="27" fill="#f5f8fa"/>
+<text x="27" y="666" text-anchor="start" fill="#132f42" font-size="16" font-weight="700">2012-01-31</text>
+<text x="155" y="666" text-anchor="start" fill="#4c6675" font-size="16" font-weight="400">2011-12-05</text>
+<circle cx="310" cy="660" r="7" fill="#006c68"/>
+<circle cx="398" cy="660" r="7" fill="#006c68"/>
+<circle cx="490" cy="660" r="7" fill="#006c68"/>
+<rect x="577" y="659" width="12" height="2" fill="#8599a4"/>
+<circle cx="668" cy="660" r="7" fill="#006c68"/>
+<circle cx="779" cy="660" r="7" fill="#006c68"/>
+<text x="864" y="666" text-anchor="start" fill="#4c6675" font-size="16" font-weight="400">On schedule</text>
+<text x="1168" y="666" text-anchor="end" fill="#132f42" font-size="16" font-weight="700">−1.16</text>
+<rect x="17" y="674" width="1166" height="27" fill="#fff1e6"/>
+<text x="27" y="694" text-anchor="start" fill="#132f42" font-size="16" font-weight="700">2014-04-30</text>
+<text x="155" y="694" text-anchor="start" fill="#4c6675" font-size="16" font-weight="400">2014-03-07</text>
+<rect x="304" y="687" width="12" height="2" fill="#8599a4"/>
+<rect x="392" y="687" width="12" height="2" fill="#8599a4"/>
+<rect x="484" y="687" width="12" height="2" fill="#8599a4"/>
+<rect x="577" y="687" width="12" height="2" fill="#8599a4"/>
+<circle cx="668" cy="688" r="7" fill="#006c68"/>
+<rect x="773" y="687" width="12" height="2" fill="#8599a4"/>
+<text x="864" y="694" text-anchor="start" fill="#a3451a" font-size="16" font-weight="700">2015-02-06</text>
+<text x="1168" y="694" text-anchor="end" fill="#132f42" font-size="16" font-weight="700">−1.45</text>
+<rect x="17" y="702" width="1166" height="27" fill="#fff1e6"/>
+<text x="27" y="722" text-anchor="start" fill="#132f42" font-size="16" font-weight="700">2017-11-30</text>
+<text x="155" y="722" text-anchor="start" fill="#4c6675" font-size="16" font-weight="400">2017-10-05</text>
+<rect x="304" y="715" width="12" height="2" fill="#8599a4"/>
+<rect x="392" y="715" width="12" height="2" fill="#8599a4"/>
+<rect x="484" y="715" width="12" height="2" fill="#8599a4"/>
+<rect x="577" y="715" width="12" height="2" fill="#8599a4"/>
+<circle cx="668" cy="716" r="7" fill="#006c68"/>
+<rect x="773" y="715" width="12" height="2" fill="#8599a4"/>
+<text x="864" y="722" text-anchor="start" fill="#a3451a" font-size="16" font-weight="700">2023-02-03</text>
+<text x="1168" y="722" text-anchor="end" fill="#132f42" font-size="16" font-weight="700">−0.72</text>
+<text x="27" y="750" text-anchor="start" fill="#132f42" font-size="16" font-weight="700">2018-09-28</text>
+<text x="155" y="750" text-anchor="start" fill="#4c6675" font-size="16" font-weight="400">2018-08-04</text>
+<circle cx="310" cy="744" r="7" fill="#006c68"/>
+<circle cx="398" cy="744" r="7" fill="#006c68"/>
+<circle cx="490" cy="744" r="7" fill="#006c68"/>
+<circle cx="583" cy="744" r="7" fill="#006c68"/>
+<circle cx="668" cy="744" r="7" fill="#006c68"/>
+<rect x="773" y="743" width="12" height="2" fill="#8599a4"/>
+<text x="864" y="750" text-anchor="start" fill="#4c6675" font-size="16" font-weight="400">On schedule</text>
+<text x="1168" y="750" text-anchor="end" fill="#132f42" font-size="16" font-weight="700">+3.01</text>
+<rect x="17" y="758" width="1166" height="27" fill="#f5f8fa"/>
+<text x="27" y="778" text-anchor="start" fill="#132f42" font-size="16" font-weight="700">2019-12-31</text>
+<text x="155" y="778" text-anchor="start" fill="#4c6675" font-size="16" font-weight="400">2019-11-04</text>
+<rect x="304" y="771" width="12" height="2" fill="#8599a4"/>
+<rect x="392" y="771" width="12" height="2" fill="#8599a4"/>
+<rect x="484" y="771" width="12" height="2" fill="#8599a4"/>
+<circle cx="583" cy="772" r="7" fill="#006c68"/>
+<circle cx="668" cy="772" r="7" fill="#006c68"/>
+<rect x="773" y="771" width="12" height="2" fill="#8599a4"/>
+<text x="864" y="778" text-anchor="start" fill="#4c6675" font-size="16" font-weight="400">2020-02-07</text>
+<text x="1168" y="778" text-anchor="end" fill="#132f42" font-size="16" font-weight="700">+2.56</text>
+<text x="27" y="806" text-anchor="start" fill="#132f42" font-size="16" font-weight="700">2021-11-30</text>
+<text x="155" y="806" text-anchor="start" fill="#4c6675" font-size="16" font-weight="400">2021-10-05</text>
+<circle cx="310" cy="800" r="7" fill="#006c68"/>
+<circle cx="398" cy="800" r="7" fill="#006c68"/>
+<circle cx="490" cy="800" r="7" fill="#006c68"/>
+<circle cx="583" cy="800" r="7" fill="#006c68"/>
+<circle cx="668" cy="800" r="7" fill="#006c68"/>
+<circle cx="779" cy="800" r="7" fill="#006c68"/>
+<text x="864" y="806" text-anchor="start" fill="#4c6675" font-size="16" font-weight="400">On schedule</text>
+<text x="1168" y="806" text-anchor="end" fill="#132f42" font-size="16" font-weight="700">+2.06</text>
+<rect x="17" y="814" width="1166" height="27" fill="#f5f8fa"/>
+<text x="27" y="834" text-anchor="start" fill="#132f42" font-size="16" font-weight="700">2023-03-31</text>
+<text x="155" y="834" text-anchor="start" fill="#4c6675" font-size="16" font-weight="400">2023-02-04</text>
+<circle cx="310" cy="828" r="7" fill="#006c68"/>
+<circle cx="398" cy="828" r="7" fill="#006c68"/>
+<circle cx="490" cy="828" r="7" fill="#006c68"/>
+<circle cx="583" cy="828" r="7" fill="#006c68"/>
+<circle cx="668" cy="828" r="7" fill="#006c68"/>
+<rect x="773" y="827" width="12" height="2" fill="#8599a4"/>
+<text x="864" y="834" text-anchor="start" fill="#4c6675" font-size="16" font-weight="400">On schedule</text>
+<text x="1168" y="834" text-anchor="end" fill="#132f42" font-size="16" font-weight="700">−1.45</text>
+<rect x="17" y="842" width="1166" height="27" fill="#fff1e6"/>
+<text x="27" y="862" text-anchor="start" fill="#132f42" font-size="16" font-weight="700">2024-12-31</text>
+<text x="155" y="862" text-anchor="start" fill="#4c6675" font-size="16" font-weight="400">2024-11-04</text>
+<rect x="304" y="855" width="12" height="2" fill="#8599a4"/>
+<rect x="392" y="855" width="12" height="2" fill="#8599a4"/>
+<rect x="484" y="855" width="12" height="2" fill="#8599a4"/>
+<rect x="577" y="855" width="12" height="2" fill="#8599a4"/>
+<circle cx="668" cy="856" r="7" fill="#006c68"/>
+<rect x="773" y="855" width="12" height="2" fill="#8599a4"/>
+<text x="864" y="862" text-anchor="start" fill="#a3451a" font-size="16" font-weight="700">2026-02-11</text>
+<text x="1168" y="862" text-anchor="end" fill="#132f42" font-size="16" font-weight="700">+3.80</text>
+<rect x="725" y="164" width="1" height="706" fill="#d9e3e6"/>
+<rect x="838" y="164" width="1" height="706" fill="#d9e3e6"/>
+<rect x="1041" y="164" width="1" height="706" fill="#d9e3e6"/>
+<rect x="17" y="877" width="1166" height="37" fill="#e3eff1"/>
+<text x="27" y="902" text-anchor="start" fill="#132f42" font-size="17" font-weight="700">Confirmed out of 23</text>
+<text x="310" y="902" text-anchor="middle" fill="#006c68" font-size="18" font-weight="700">14</text>
+<text x="398" y="902" text-anchor="middle" fill="#006c68" font-size="18" font-weight="700">13</text>
+<text x="490" y="902" text-anchor="middle" fill="#006c68" font-size="18" font-weight="700">14</text>
+<text x="583" y="902" text-anchor="middle" fill="#006c68" font-size="18" font-weight="700">13</text>
+<text x="668" y="902" text-anchor="middle" fill="#006c68" font-size="18" font-weight="700">23</text>
+<text x="779" y="902" text-anchor="middle" fill="#006c68" font-size="18" font-weight="700">6</text>
+<text x="1168" y="902" text-anchor="end" fill="#132f42" font-size="17" font-weight="700">+35.45</text>
+<text x="24" y="946" text-anchor="start" fill="#132f42" font-size="17" font-weight="700">A dot marks the assigned downturn in the annual change. A dash means no turn. Shading marks the eight late confirmations.</text>
+<text x="24" y="976" text-anchor="start" fill="#4c6675" font-size="16" font-weight="400">Initial uses the first complete release in the archive. End is the last session measured. Saved keeps one early reading per month.</text>
+<text x="24" y="1004" text-anchor="start" fill="#4c6675" font-size="16" font-weight="400">For November 2002 the downturn appeared in September, vanished before the scheduled assessment and returned the following June.</text>
+<text x="24" y="1031" text-anchor="start" fill="#4c6675" font-size="16" font-weight="400">Each row contributes to the same matched comparison. The release checks leave all 23 observations in place.</text>
+</g>
+</svg>

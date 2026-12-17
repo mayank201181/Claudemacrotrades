@@ -1,0 +1,11 @@
+{
+  "forward_candidates": 1717424,
+  "skipped": {
+    "overlap": 5,
+    "source": 99,
+    "source_asset": 94,
+    "ticker": 90
+  },
+  "taken": 20,
+  "through_rank": 308
+}

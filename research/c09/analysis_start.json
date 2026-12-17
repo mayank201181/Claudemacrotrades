@@ -1,0 +1,10 @@
+{
+  "commit": "ddccbd0a358aac0cb0df1f59b3843139e7710f7b",
+  "committed_utc": "2026-12-17T06:34:20+00:00",
+  "sha256": {
+    "definitions.md": "a4ca1a9a922360f6afbe15e6f0d39993abfaca9dae15921c04c61594f7b6f1bd",
+    "manifest.json": "7a1df69410dbe988fdb5face91304b52db357e8522b9e684ea663e4d5a4427ca",
+    "prior_research.csv": "279525b7acd21bfb1366e81613e4ef222bc1036c060e6a209f7db06b2d1bfe28"
+  },
+  "utc": "2026-12-17T06:34:20Z"
+}

@@ -1,0 +1,143 @@
+{
+  "assignment": "SHA-256 of C09|ISO3, first byte even discovery, odd holdout",
+  "cut": "2026-12-16",
+  "draws": 1000,
+  "earlier_US": "HOLDOUT",
+  "economies": {
+    "AUS": {
+      "first_byte": 13,
+      "sample": "HOLDOUT"
+    },
+    "BRA": {
+      "first_byte": 164,
+      "sample": "DISCOVERY"
+    },
+    "CAN": {
+      "first_byte": 237,
+      "sample": "HOLDOUT"
+    },
+    "CHE": {
+      "first_byte": 228,
+      "sample": "DISCOVERY"
+    },
+    "CHL": {
+      "first_byte": 74,
+      "sample": "DISCOVERY"
+    },
+    "CHN": {
+      "first_byte": 45,
+      "sample": "HOLDOUT"
+    },
+    "DEU": {
+      "first_byte": 135,
+      "sample": "HOLDOUT"
+    },
+    "EMU": {
+      "first_byte": 211,
+      "sample": "HOLDOUT"
+    },
+    "ESP": {
+      "first_byte": 97,
+      "sample": "HOLDOUT"
+    },
+    "FRA": {
+      "first_byte": 188,
+      "sample": "DISCOVERY"
+    },
+    "GBR": {
+      "first_byte": 152,
+      "sample": "DISCOVERY"
+    },
+    "HKG": {
+      "first_byte": 206,
+      "sample": "DISCOVERY"
+    },
+    "IDN": {
+      "first_byte": 85,
+      "sample": "HOLDOUT"
+    },
+    "IND": {
+      "first_byte": 76,
+      "sample": "DISCOVERY"
+    },
+    "IRL": {
+      "first_byte": 119,
+      "sample": "HOLDOUT"
+    },
+    "ITA": {
+      "first_byte": 61,
+      "sample": "HOLDOUT"
+    },
+    "JPN": {
+      "first_byte": 99,
+      "sample": "HOLDOUT"
+    },
+    "KOR": {
+      "first_byte": 205,
+      "sample": "HOLDOUT"
+    },
+    "MEX": {
+      "first_byte": 70,
+      "sample": "DISCOVERY"
+    },
+    "MYS": {
+      "first_byte": 246,
+      "sample": "DISCOVERY"
+    },
+    "NLD": {
+      "first_byte": 186,
+      "sample": "DISCOVERY"
+    },
+    "NOR": {
+      "first_byte": 114,
+      "sample": "DISCOVERY"
+    },
+    "NZL": {
+      "first_byte": 13,
+      "sample": "HOLDOUT"
+    },
+    "PHL": {
+      "first_byte": 129,
+      "sample": "HOLDOUT"
+    },
+    "SGP": {
+      "first_byte": 149,
+      "sample": "HOLDOUT"
+    },
+    "SWE": {
+      "first_byte": 244,
+      "sample": "DISCOVERY"
+    },
+    "THA": {
+      "first_byte": 119,
+      "sample": "HOLDOUT"
+    },
+    "TWN": {
+      "first_byte": 2,
+      "sample": "DISCOVERY"
+    },
+    "VNM": {
+      "first_byte": 179,
+      "sample": "HOLDOUT"
+    },
+    "WLD": {
+      "first_byte": 178,
+      "sample": "DISCOVERY"
+    },
+    "ZAF": {
+      "first_byte": 77,
+      "sample": "HOLDOUT"
+    }
+  },
+  "input_map_sha256": "3d66bea7af048dd1726be8b2720b4f030f92ad5dd56d80b2aa62c6cf8f2c4d92",
+  "max_shortlist": 20,
+  "protocol_sha256": {
+    "definitions.md": "a4ca1a9a922360f6afbe15e6f0d39993abfaca9dae15921c04c61594f7b6f1bd",
+    "definitions_v2.md": "c114c1b42748a6edb9b6dc6d49bb32df3079c8124412b792dd9a06f34c8a5783"
+  },
+  "stepdown_draws": 2000,
+  "us_discovery_from": {
+    "other_including_IP_PMI": "1970-01-01",
+    "rates_and_curves": "1976-01-01"
+  }
+}
