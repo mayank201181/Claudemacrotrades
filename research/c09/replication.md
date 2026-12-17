@@ -209,6 +209,23 @@ The [date reconstruction](replay_dates.cpp) materialised **97,547,904,000 date a
 
 The [matching file](matching.csv) gives these counts by batch and locked ID. A stratum of size N with k cases contributes k²/N expected case dates to its k matched draws, because each of the k original cases has selection probability k/N. Q09 has two exhausted strata, including one case with a positive return and one with a negative return. The expected overlap was 4.03 case dates per 22-date draw. The observed average in the 1,000 simulations was 3.968. Overlap is part of the fixed comparator. Neither a separate out-of-sample test nor a fresh historical era can be inferred from it.
 
+### Which dates contributed to the lift?
+
+The [US date ledger](control_dates.csv.gz) rebuilds 10,734 question–date rows on 669 decision dates from signed public discovery inputs. [Code](control_dates.py) first constructs the runs and applies the episode gap, then looks up endpoint coverage. It recovers all 486 fresh decisions, matches all 235 [split records](odds_splits.csv) and recovers the [red team's](redteam_b.csv) same-state and same-transition estimates. Five questions have no state restriction. Their same-state comparison duplicates the primary match. No new test or validation outcome enters.
+
+Within each question and pool, N dates share the same month of year and prior-day phase. K are fresh cases. H dates and J cases have the indicated sign. In the main match the required state must be observable, whether on or off. The second pool requires it on and the third also matches its prior-month value (0 off, 1 on, −1 unknown). For a question with n episodes the expected weight of each date is K/(N × n). For each case, 100 × (hit − H/N)/n is its contribution to total lift in percentage points. The K cases are part of the pool. Even an exhausted pool can show opposite case contributions that cancel in aggregate. The [contributions by prior state](transition_support.csv) retain the same n in every column. They are not subgroup hit rates.
+
+| Pool | Cases with a spare date | Hit count can vary | Both outcomes among spare dates |
+|---|---:|---:|---:|
+| Month and phase | 478 | 472 | 448 |
+| Also in the required state | 462 | 442 | 398 |
+| Also same previous state | 365 | 312 | 254 |
+| Of those, entering the state (178 cases) | 68 | 36 | 7 |
+
+These [case counts](control_support.csv) correspond to N > K, then also 0 < H < N, then 0 < H − J < N − K. A spare date is outside the fresh cases and may itself be active. Several cases can use one spare date. The stratum counts remove that duplication within a question. Questions can share dates. State, release, active, case and phase-conflict weights describe the primary match. A release requires the indicated turns in the window on every leg. Active requires both the state and the turns. Transition weight is the average share of a case's original pool with the same current and previous state. Phase conflict refers to the [same-edition check](#which-phase-set-the-match).
+
+Q09's 658 covered dates include 229 with positive weight. The match already assigns 51.9% to drawdowns and 39.6% to dates with the full condition active. Only 39.1% match the respective transitions. After requiring those transitions, the ten new drawdowns have nine groups. Seven have no spare dates. Both 30 November 2000 and 30 November 1973 missed. In August with rising IP, the 1981 and 1990 cases both hit and the sole spare date in 1973 missed. That leaves 100 × (2 − 4/3)/22 = **3.03 points** from the ten entries. The remaining **17.25 points** come from the twelve cases in which SPX was already in drawdown. Low variation limits what we can learn about the current setup.
+
 ### Spacing of the comparison dates
 
 The historical episodes keep a strict minimum gap. The registered placebo draws dates without replacement within month and prior-day phase. It does not apply that gap. The [red team](redteam.md) observed at least one close pair in 998, 995 and 969 of 1,000 sampled sets for L1, L2 and L3. The [exact calculation](spacing.csv) counts every possible set under the same design. No market direction, test threshold or return is needed.

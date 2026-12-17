@@ -16,6 +16,7 @@
 | [sweep_log.csv](sweep_log.csv), [distributions.csv](distributions.csv) | Discovery batch and mode, including nonestimable variants. Batch zero is the overall distribution |
 | [matched_exact.csv](matched_exact.csv), [matched_boundary.csv](matched_boundary.csv) | Corrected strict 5% counts, attainable tests and the 453 exact ties. The sealed log includes 140 of these ties from binary rounding. See the [reconciliation](replication.md#the-five-percent-boundary) |
 | [matching.csv](matching.csv) | Whether the comparison pools can change the number of hits, with overlap and assignment counts for all 16 batches and the 20 questions. Selected rows also appear in batch totals |
+| [Control dates](control_dates.csv.gz), [support](control_support.csv), [by previous state](transition_support.csv) | [What contributes to each matched comparison](replication.md#which-dates-contributed-to-the-lift), including the ten Q09 drawdown entries |
 | [spacing.csv](spacing.csv) | [Exact counts](replication.md#spacing-of-the-comparison-dates) of matched sets respecting the episode gap and, separately, of sets avoiding the original case dates. The large integers require a text or arbitrary-precision reader |
 | [vector_check.csv](vector_check.csv), [run digests](draw_check.json) | Defined and missing scores and the largest discrepancy for every batch across the three discovery simulations |
 | [Release inputs](release_inputs.csv.gz), [checks](release_check.csv), [coverage gaps](release_gaps.csv) | Dated issues and hashes for 19 US series, results by clock and the individual months that still rely on the C08 archive |
@@ -88,6 +89,7 @@ The example IDs are the three retrospective anchors and Q09. To rebuild the map 
 python research/c09/failure_paths.py
 python -I research/c09/turn_attribution.py
 python -I research/c09/release_evidence.py
+python -I research/c09/control_dates.py
 python research/c09/evidence.py
 python research/c09/horizon_paths.py
 python research/c09/month_end.py

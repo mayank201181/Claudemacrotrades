@@ -14,6 +14,7 @@ from pathlib import Path
 import re
 from statistics import median, quantiles
 import subprocess
+import sys
 
 ROOT = Path(__file__).resolve().parent
 REPO = ROOT.parents[1]
@@ -1459,6 +1460,52 @@ def inherited_replay():
     print("Of 44,547 inherited records, 39,673 agree with underlying inputs, 1,024 have timing checks only.")
 
 
+def control_replay():
+    """Check published US match pools, including dates outside the original cases."""
+    subprocess.run([sys.executable, "-I", "-W", "error", str(ROOT/"control_dates.py"), "--check"],
+                   check=True, stdout=subprocess.PIPE)
+    support = keyed("control_support", "id")
+    parts = keyed("transition_support", "id", "prior_state")
+    original = keyed("redteam_b", "id")
+    assert len(support) == 20 and len(parts) == 37 and support.keys() == original.keys()
+    for pool, total in (("all", [478, 472, 448]), ("same_state", [462, 442, 398]),
+                        ("same_transition", [365, 312, 254])):
+        assert [sum(int(r[pool+"_"+k]) for r in support.values())
+                for k in ("free", "variable", "both_outside_cases")] == total
+    for i, r in original.items():
+        subset = [v for (q, p), v in parts.items() if q == i]
+        assert sum(int(x["cases"]) for x in subset) == int(r["n"])
+        for pool, k in (("all", "lift_pp"), ("same_state", "in_state_lift_pp"),
+                        ("same_transition", "same_transition_lift_pp")):
+            equal(math.fsum(float(x[pool+"_contribution_pp"]) for x in subset), r[k])
+    assert [sum(int(r[k]) for (q, p), r in parts.items() if p == "0")
+            for k in ("cases", "free", "variable", "both_outside_cases")] == [178, 68, 36, 7]
+    timing = {(r["id"], r["decision"]): r for r in rows("turn_attribution") if r["sample"] == "discovery"}
+    with gzip.open(ROOT/"control_dates.csv.gz", "rt") as f:
+        panel = list(csv.DictReader(f))
+    assert len(panel) == len({(r["id"], r["date"]) for r in panel}) == 10734
+    assert len({r["date"] for r in panel}) == 669
+    alt, active, varied = [], [], []
+    for r in panel:
+        if r["status"] == "fresh":
+            a = timing.pop((r["id"], r["date"]))
+            assert r["prior_state"] == a["prior_state_code"] and r["state"] == r["releases"] == "1"
+        if r["id"] == "Q09" and r["prior_state"] == "0" and r["state"] == "1" and int(r["same_transition_cases"]):
+            if r["status"] != "fresh":
+                alt.append((r["date"], r["hit"]))
+                continue
+            assert a["unchanged"] == "True" and a["recent_only"] == "False"
+            if int(r["same_transition_n"]) > int(r["same_transition_cases"]):
+                active.append(r["date"])
+            if float(r["same_transition_contribution_pp"]) != 0:
+                assert a["quality_1"] == "False"
+                varied.append(r["date"])
+    assert not timing and alt == [("1973-08-31", "0"), ("1973-11-30", "0")]
+    assert varied == ["1981-08-31", "1990-08-31"] and active == varied + ["2000-11-30"]
+    equal(parts["Q09", "0"]["same_transition_contribution_pp"], 100/33)
+    print("Recovered all 235 split comparisons and 486 onsets. Only 36 of 178 state entries can vary in the tighter match.")
+
+
 def archive(full):
     check = read("archive_audit")
     blocks = check["bootstrap_replay"]
@@ -1540,6 +1587,7 @@ def main():
     phase_replay()
     publication_prefixes()
     inherited_replay()
+    control_replay()
     archive(args.full)
     strict_count()
     score_range()

@@ -2,7 +2,9 @@
 
 **Only Q09 was newly active at the 16 December 2026 close.** It suggests a small, short-lived tilt towards a lower S&P 500. SPX crossed into a 10% drawdown with an earlier upturn in permits growth still in the window. SPX fell over 21 sessions in 17/22 fresh episodes (77.3%) against 45.1% matched or 51.5% when the match also requires the drawdown. The median move was -2.48%, versus +0.52% matched. Its five misses had a median +3.21%.
 
-**Why only a small tilt?** The upturn was published on 18 August. Permits turned down again on 18 November, 28 days before the cut and just outside the 30-day minimum. A later reversal does not erase a qualifying print. In 10 of 22 cases the drawdown activated an unchanged release. In just two cases the only reversal was too recent to count. Both used assumed dates (1971 and 1979) and neither had that drawdown switch. [Publication dates](turn_attribution.csv)
+**The drawdown triggered the flag.** Adding the prior month's drawdown status to the match leaves +20.3 pp of lift. Of that, +17.3 pp came from 12 cases already in drawdown. Seven of the ten entries like this one had no other matching year. The only two entries that moved the comparison both rely on a single alternative in August 1973. [How the lift breaks down](odds_map.md#entering-a-drawdown)
+
+The permits upturn dates to 18 August. Permits turned down again on 18 November, 28 days before the cut and just outside the 30-day minimum. A reversal leaves the earlier print in the window. None of the ten entries had its only reversal in those last 30 days. [Publication dates](turn_attribution.csv)
 
 Since 2018 the lift was +2.2 pp in just three cases. Across held markets it was +12.7 pp on the same 22 dates and +4.4 pp giving each time block equal weight. The search-adjusted p is 1.00.
 
@@ -105,6 +107,20 @@ Of 368 fresh observations with a state filter, 149 came when the state changed w
 | [Q01](#q01) | 56.8% | 72.7% | +17.0 | +6.4 | 11/29 | +8.9 |
 | [Q04](#q04) | 41.5% | 43.9% | +26.1 | +18.5 | 22/30 | +3.4 |
 | [Q05](#q05) | 52.6% | 59.3% | +22.2 | +9.6 | 19/27 | +4.6 |
+
+**A change in state is hard to match.** In 178 of the 368 cases the required state had just switched on. In the same-switch comparison, 110 of these 178 had no date outside the selected cases. Another 32 had spare dates but only one outcome in the pool. Just 36 could change the matched hit count. Thin comparisons can force zero lift even if the effect is real. [Counts by question](transition_support.csv)
+
+### Entering a drawdown
+
+Q09's 17 declines in 22 episodes are fixed. The comparison changes as the match gets tighter. The last two columns contribute to the total in percentage points. Both use all 22 episodes as the denominator. The 12 existing drawdowns were fresh signals because the permits condition became eligible.
+
+| Match | Baseline | Total pp | 10 entries | 12 existing drawdowns |
+| --- | --- | --- | --- | --- |
+| Month and phase | 45.1% | +32.2 | +13.5 | +18.7 |
+| Also in drawdown | 51.5% | +25.8 | +8.5 | +17.3 |
+| Also same prior drawdown status | 57.0% | +20.3 | +3.0 | +17.3 |
+
+The ten entries have just two outside dates after matching the switch. The August 1981 and August 1990 declines share August 1973 as their sole alternative. All three use assumed publication dates. November 2000 and its November 1973 comparison both missed. Seven entries, including February 2020 and April 2022, match only themselves. [Date ledger and calculation](replication.md#which-dates-contributed-to-the-lift)
 
 ## Across eras and economies
 

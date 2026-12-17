@@ -98,6 +98,10 @@ def topline(data):
     assert today.leg1_signal_id == 2378 and aging.leg1_reports_at_end == 8
     assert aging.leg1_turn_at_end == "2026-08-18" and aging.leg1_later_opposite_at_end == "2026-11-18"
     comparison = data["challenges"].loc["Q09"]
+    entry = data["transitions"].loc[("Q09", 0)]
+    existing = data["transitions"].loc[("Q09", 1)]
+    assert (entry.cases, entry.free, entry.variable, entry.outside_dates) == (10, 3, 2, 2)
+    assert (existing.cases, existing.variable) == (12, 11)
     return (
         "**Only Q09 was newly active at the 16 December 2026 close.** It suggests a small, short-lived "
         "tilt towards a lower S&P 500. SPX crossed into a 10% drawdown with an earlier upturn in permits growth "
@@ -105,11 +109,15 @@ def topline(data):
         f"against {pct(r['matched'])} matched or {pct(comparison.in_state_matched)} when the match also "
         f"requires the drawdown. The median move was {move(r['move_median'])}, "
         f"versus {move(r['matched_move_median'])} matched. Its five misses had a median {move(r['false_move_median'])}.",
-        "**Why only a small tilt?** The upturn was published on 18 August. Permits turned down again on "
-        "18 November, 28 days before the cut and just outside the 30-day minimum. A later reversal does "
-        "not erase a qualifying print. In 10 of 22 cases the drawdown activated an unchanged release. "
-        "In just two cases the only reversal was too recent to count. Both used assumed dates "
-        "(1971 and 1979) and neither had that drawdown switch. "
+        "**The drawdown triggered the flag.** Adding the prior month's drawdown status to the match leaves "
+        f"{pts(comparison.same_transition_lift_pp)} pp of lift. Of that, "
+        f"{pts(existing.same_transition_contribution_pp)} pp came from 12 cases already in drawdown. "
+        "Seven of the ten entries like this one had no other matching year. The only two entries "
+        "that moved the comparison both rely on a single alternative in August 1973. "
+        "[How the lift breaks down](odds_map.md#entering-a-drawdown)",
+        "The permits upturn dates to 18 August. Permits turned down again on 18 November, "
+        "28 days before the cut and just outside the 30-day minimum. A reversal leaves the earlier "
+        "print in the window. None of the ten entries had its only reversal in those last 30 days. "
         "[Publication dates](turn_attribution.csv)\n\nSince 2018 the lift was "
         f"{pts(r['2018plus_lift_pp'])} pp in just three cases. Across held markets it was "
         f"{pts(r['odd_lift_pp'])} pp on the same 22 dates and {pts(r['odd_equal_time_lift_pp'])} pp "
@@ -377,6 +385,47 @@ def release_table(data):
     ]
 
 
+def drawdown(data):
+    rows = data["transitions"]
+    entries = rows.xs(0, level="prior_state")
+    assert tuple(entries[["cases", "free", "variable", "both_outside_cases"]].sum()) == (178, 68, 36, 7)
+    q = rows.loc["Q09"]
+    assert set(q.index) == {0, 1}
+    comparison = data["challenges"].loc["Q09"]
+    cases = data["timing"].query("id == 'Q09' and sample == 'discovery' and prior_state_code == 0")
+    assert len(cases) == 10 and cases.unchanged.all() and not cases.recent_only.any()
+    existing = data["timing"].query("id == 'Q09' and sample == 'discovery' and prior_state_code == 1")
+    assert len(existing) == 12 and existing.prior_covered.all() and not existing.prior_fit.any()
+    breakdown = []
+    for field, label, expected in (
+        ("all", "Month and phase", comparison.lift_pp),
+        ("same_state", "Also in drawdown", comparison.in_state_lift_pp),
+        ("same_transition", "Also same prior drawdown status", comparison.same_transition_lift_pp),
+    ):
+        parts = q[field+"_contribution_pp"]
+        assert abs(parts.sum() - expected) < 1e-8
+        breakdown.append([label, pct(comparison.fresh_share - expected/100), pts(expected),
+                          pts(parts.loc[0]), pts(parts.loc[1])])
+    return [
+        "**A change in state is hard to match.** In 178 of the 368 cases the required state had "
+        "just switched on. In the same-switch comparison, 110 of these 178 had no date outside the "
+        "selected cases. Another 32 had spare dates but only one outcome in the pool. Just 36 could "
+        "change the matched hit count. Thin comparisons can force zero lift even if the effect is real. "
+        "[Counts by question](transition_support.csv)",
+        "### Entering a drawdown",
+        "Q09's 17 declines in 22 episodes are fixed. The comparison changes as the match gets tighter. "
+        "The last two columns contribute to the total in percentage points. Both use all 22 episodes "
+        "as the denominator. The 12 existing drawdowns were fresh signals because the permits condition "
+        "became eligible.",
+        table(["Match", "Baseline", "Total pp", "10 entries", "12 existing drawdowns"], breakdown),
+        "The ten entries have just two outside dates after matching the switch. The August 1981 and "
+        "August 1990 declines share August 1973 as their sole alternative. All three use assumed "
+        "publication dates. November 2000 and its November 1973 comparison both missed. Seven entries, "
+        "including February 2020 and April 2022, match only themselves. "
+        "[Date ledger and calculation](replication.md#which-dates-contributed-to-the-lift)",
+    ]
+
+
 def full(data):
     rows = data["rows"]
     failed = data["failures"]
@@ -441,6 +490,7 @@ def full(data):
             [[anchor(r["id"]), pct(r["state_base"]), pct(r["state_matched"]), pts(r["state_lift_pp"]),
               pts(r["same_transition_lift_pp"]), f"{int(r['same_transition_free'])}/{int(r['n_episodes'])}",
               pts(r["continuing_lift_pp"])] for r in rows if r["state"] != "all"]),
+        *drawdown(data),
         "## Across eras and economies",
         "![US and geographic lift with 90% common-block ranges and equal-block estimates](odds_chart.svg)",
         "Each cell gives hits/episodes, the resulting rate and its own matched control. Era controls "
@@ -576,6 +626,7 @@ def data_for_report():
                 cells.extend(["up" if c.quote_sign == 1 else "down", picture(c), pts(c.lift_pp)])
             spot.append(cells)
     return dict(rows=rows, by_id=by_id, spot=spot, now=load("odds_now"),
+                transitions=load("transition_support").set_index(["id", "prior_state"]),
                 calendar=load("month_end").set_index("id"),
                 transfer_dates=load("transfer_dates"), matching=load("matching").set_index("id"),
                 support=load("neighbour_support").set_index("id"), members=load("neighbour_cells"),

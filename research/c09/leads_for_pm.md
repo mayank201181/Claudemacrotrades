@@ -2,7 +2,9 @@
 
 **Only Q09 was newly active at the 16 December 2026 close.** It suggests a small, short-lived tilt towards a lower S&P 500. SPX crossed into a 10% drawdown with an earlier upturn in permits growth still in the window. SPX fell over 21 sessions in 17/22 fresh episodes (77.3%) against 45.1% matched or 51.5% when the match also requires the drawdown. The median move was -2.48%, versus +0.52% matched. Its five misses had a median +3.21%.
 
-**Why only a small tilt?** The upturn was published on 18 August. Permits turned down again on 18 November, 28 days before the cut and just outside the 30-day minimum. A later reversal does not erase a qualifying print. In 10 of 22 cases the drawdown activated an unchanged release. In just two cases the only reversal was too recent to count. Both used assumed dates (1971 and 1979) and neither had that drawdown switch. [Publication dates](turn_attribution.csv)
+**The drawdown triggered the flag.** Adding the prior month's drawdown status to the match leaves +20.3 pp of lift. Of that, +17.3 pp came from 12 cases already in drawdown. Seven of the ten entries like this one had no other matching year. The only two entries that moved the comparison both rely on a single alternative in August 1973. [How the lift breaks down](odds_map.md#entering-a-drawdown)
+
+The permits upturn dates to 18 August. Permits turned down again on 18 November, 28 days before the cut and just outside the 30-day minimum. A reversal leaves the earlier print in the window. None of the ten entries had its only reversal in those last 30 days. [Publication dates](turn_attribution.csv)
 
 Since 2018 the lift was +2.2 pp in just three cases. Across held markets it was +12.7 pp on the same 22 dates and +4.4 pp giving each time block equal weight. The search-adjusted p is 1.00.
 
