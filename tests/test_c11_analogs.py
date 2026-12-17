@@ -34,7 +34,8 @@ def test_history_equals_original_reranked_prefix_no_lookahead(symbol, unit):
             frame.iloc[cutoff + 1:] *= 3
         tape = paths.Tape.make(frame, units)
         eligible = tape.headroom(120) >= 60
-        refs, gap = scanner._search(scanner._leads(tape), eligible, cutoff)
+        leads = scanner._leads(tape)
+        refs, gap = scanner._search(leads, eligible, cutoff, scanner._means(leads))
         np.testing.assert_array_equal(refs, [r[0] for r in ranked])
         assert gap == pytest.approx(ranked[0][1], abs=1e-9)
         for j in refs:
@@ -49,6 +50,19 @@ def test_history_equals_original_reranked_prefix_no_lookahead(symbol, unit):
             expected.append(path / book["traces"][str(j)]["legs"][0]["sigma"])
         match = scanner._match(tape, refs, gap)
         assert match.dispersion == pytest.approx(np.sqrt(np.mean(np.var(expected, axis=0))))
+
+
+def test_exact_pruning_preserves_spaced_ties_and_falls_back_for_too_few_seeds():
+    x = np.full((2001, scanner.WINDOW + 1), 1e12)
+    x[:, 0] = 0
+    x[::2, 5] += .0005
+    means = scanner._means(x)
+    for last in (2000, 241):
+        eligible = np.arange(len(x)) <= last
+        refs, distance = scanner._search(x, eligible, 2000, means)
+        full, expected = scanner._search(x, eligible, 2000)
+        np.testing.assert_array_equal(refs, full)
+        assert distance == expected == 0
 
 
 def test_continuation_spread_captures_different_paths_with_identical_endpoints():
@@ -120,7 +134,18 @@ def test_missed_sessions_follow_the_venue_across_a_weekend():
         assert scanner._age(item, str(friday.date()), cutoff) == sessions
 
 
-def test_optional_edition_is_bound_to_the_index_and_rejects_extra_data(tmp_path):
+def test_optional_edition_is_bound_to_the_index_and_rejects_extra_data(tmp_path, monkeypatch):
+    # The atlas fixture repeats one generated book 141 times. Share only
+    # identical path searches while still scoring and verifying every asset.
+    weekly, cached = scanner._weekly, {}
+
+    def reuse(tape, current):
+        key = (tape.dates.asi8.tobytes(), tape.rates, tape.values.tobytes(), tuple(map(tuple, current)))
+        if key not in cached:
+            cached[key] = weekly(tape, current)
+        return cached[key]
+
+    monkeypatch.setattr(scanner, "_weekly", reuse)
     source, out = tmp_path / "normal", tmp_path / "optional"
     files = make_edition()
     write(source, files)

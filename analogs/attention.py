@@ -27,6 +27,7 @@ FORWARD = paths.LOOK
 TOP = 5
 WEEKS = 156
 MIN_PRIOR = 52
+BLOCK = 10
 
 
 @dataclass(frozen=True)
@@ -47,13 +48,40 @@ def _leads(tape):
     return x
 
 
-def _search(leads, eligible, t):
+def _means(leads):
+    return leads[:, 1:].reshape(len(leads), WINDOW // BLOCK, BLOCK).mean(axis=2)
+
+
+def _candidates(leads, means, eligible, t, stop):
+    """Keep every possible winner, including ties. Only exact distances decide ranks."""
+    # Sum of squared differences >= block size times squared difference of means.
+    lower = BLOCK * cdist(means[t:t + 1], means[:stop], "sqeuclidean")[0]
+    lower[~eligible[:stop]] = np.inf
+    # Each chosen endpoint can block at most one of these double-spaced
+    # seeds. At least one seed is still available before choosing rank five.
+    seeds = paths.best(lower, 2 * paths.SPACING, TOP)
+    if len(seeds) < TOP:
+        return None
+    radius = np.sqrt(cdist(leads[t:t + 1], leads[seeds], "sqeuclidean").max())
+    # Any contender's coordinates are within radius of the query. Allow for
+    # rounding even when large, nearly identical paths have a tiny distance.
+    margin = 1e-10 * max(1., np.max(np.abs(leads[t])), radius)
+    return np.flatnonzero(lower <= (radius + margin) ** 2)
+
+
+def _search(leads, eligible, t, means=None):
     """Exact RMS search for a prior reference t. All tails end before t - WINDOW."""
     stop = t - WINDOW - FORWARD
     if stop <= WINDOW or not np.isfinite(leads[t, 0]):
         return None
-    squared = cdist(leads[t:t + 1], leads[:stop], "sqeuclidean")[0]
-    squared[~eligible[:stop]] = np.inf
+    # For short histories, a full search costs less than the lower-bound pass.
+    keep = _candidates(leads, means, eligible, t, stop) if means is not None and stop >= 1500 else None
+    if keep is None:
+        squared = cdist(leads[t:t + 1], leads[:stop], "sqeuclidean")[0]
+        squared[~eligible[:stop]] = np.inf
+    else:
+        squared = np.full(stop, np.inf)
+        squared[keep] = cdist(leads[t:t + 1], leads[keep], "sqeuclidean")[0]
     refs = paths.best(squared, paths.SPACING, TOP)
     if len(refs) == TOP:
         return refs, float(np.sqrt(squared[refs[0]] / (WINDOW + 1)))
@@ -71,6 +99,7 @@ def _match(tape, refs, distance):
 def _weekly(tape, current):
     """Calendar weeks ending on the latest observation's weekday. Never fill a missing week."""
     leads = _leads(tape)
+    means = _means(leads)
     eligible = tape.headroom(WINDOW) >= FORWARD
     dates = tape.dates.to_numpy(dtype="datetime64[D]")
     # The extra comparison one week before the history supplies its first turnover.
@@ -80,7 +109,7 @@ def _weekly(tape, current):
         if t < 0 or dates[t] <= target - 7:
             points.append((str(target), None))
             continue
-        selection = _search(leads, eligible, t)
+        selection = _search(leads, eligible, t, means)
         points.append((str(dates[t]), _match(tape, *selection) if selection else None))
     refs = np.array([i for i, _, _ in current])
     points.append((str(dates[-1]), _match(tape, refs, current[0][1])))
