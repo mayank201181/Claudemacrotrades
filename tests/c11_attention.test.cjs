@@ -136,6 +136,19 @@ test('a late catalyst response cannot repaint or replace a newer cached edition'
   assert.match(el.textContent,/No readings/);
 });
 
+test('Potential trades names the CFTC historical target, including price proxies',async t=>{
+  const hist={n:20,median_sd:.2,up:11,down:9,read:'nothing',role:'own',unit:'%'};
+  const rows=['SPX','VIX','NKY_JPY','SOFR3','JPY'].map(id=>tagged(hist,{tab:'cftc',id,
+    x:{instrument:id==='JPY'?'USDJPY':id}}));
+  const {desk,query,all} = setup(t,{'desk_attention.json':report([]),'potential_trades.json':report(rows)});
+  await desk();
+  query('[data-view=potential_trades]').click();
+  await settle();
+  const labels=all('.att-reading').map(cell=>cell.textContent.split('History · ')[1]);
+  assert.deepEqual(labels,['SPY ETF proxy','VIXY short-term VIX futures ETF','Nikkei futures (JPY)',
+    'Fed funds futures proxy','JPY vs USD']);
+});
+
 test('Potential trades keeps the published ordering through expansion and source filters',async t=>{
   const hist={n:30,median_sd:.2,up:16,down:10,read:'nothing',role:'fx',unit:'%'};
   const rows=Array.from({length:25},(_,i)=>tagged(hist,{label:'Example '+i,desk_rank:i+1,tab:'countries',

@@ -184,13 +184,21 @@
     return cell;
   }
 
+  // Historical CFTC outcomes follow C13's price targets, including fund proxies.
+  const cftcTarget = new Map(Object.entries({
+    SPX:'SPY ETF proxy', NDX:'QQQ ETF proxy', DJIA:'DIA ETF proxy', RTY:'IWM ETF proxy',
+    MSEM:'EEM ETF proxy', MSEAFE:'EFA ETF proxy', VIX:'VIXY short-term VIX futures ETF',
+    NKY:'Nikkei futures (USD)', NKY_JPY:'Nikkei futures (JPY)', SOFR3:'Fed funds futures proxy',
+  }));
+
   function quote(r) {
     const h = r.catalysts.find(c => c.hist?.role)?.hist;
     if (!h) return '';
     if (h.role === 'joint') return 'Weaker signed leg vs strike';
     if (h.role === 'fx') return r.x?.country === 'United States' ? 'DXY' : 'Local currency vs USD';
     if (h.role === 'commodity') return 'DBA agriculture ETF';
-    if (r.tab === 'cftc') return [r.id+'USD','USD'+r.id].includes(r.x?.instrument) ? r.id+' vs USD' : 'Underlying price';
+    if (r.tab === 'cftc') return cftcTarget.get(r.id) ||
+      ([r.id+'USD','USD'+r.id].includes(r.x?.instrument) ? r.id+' vs USD' : 'Underlying price');
     if (r.tab === 'scanner' && r.x?.study === 'PAIR_DIV') return 'First named leg';
     return h.unit === 'bp' ? 'Yield or spread' : '';
   }

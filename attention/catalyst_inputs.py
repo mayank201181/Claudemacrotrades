@@ -6,6 +6,7 @@ from http.client import HTTPException
 import json
 from pathlib import Path
 import re
+import time
 from urllib.request import Request, urlopen
 
 from cftc_live.attention import LABEL, _candidate, net_change
@@ -41,7 +42,8 @@ def _read(root, path):
         if root is not None:
             stream = (Path(root) / path).open("rb")
         else:
-            url = f"{RAW}/{source}-data/{filename}"
+            # Use the same cache policy as the desk after waiting for the tab jobs.
+            url = f"{RAW}/{source}-data/{filename}?edition={int(time.time())}"
             stream = urlopen(Request(url, headers={"Cache-Control": "no-cache"}), timeout=8)
         with stream:
             raw = stream.read(MAX_BYTES + 1)
@@ -126,15 +128,18 @@ def changes(table, history, now):
     due = expected_report(now)[0]
     if not due or due != expected_report(built)[0] or meta["report_date"] != due:
         raise ValueError("Wrong CFTC release")
-    out = []
+    out, matched = [], False
     for contract in table["rows"]:
         key = contract["key"]
         if contract["d"] != due or key not in history or not re.fullmatch("[A-Z0-9_]{1,24}", key):
             continue
+        chart = history[key]
+        if not chart.get("d") or chart["d"][-1] != due:
+            continue
+        matched = True
         for group, values in contract["g"].items():
             if group not in LABEL:
                 continue
-            chart = history[key]
             change = net_change(contract, chart, group, values)
             if not change:
                 continue
@@ -147,6 +152,8 @@ def changes(table, history, now):
                 out.append(dict(row, signal=signal, reason=label,
                                 x=dict(instrument=x["instrument"], group=group, n=x["n"],
                                        direction=side, change_only=True)))
+    if not matched:
+        raise ValueError("No matching CFTC chart")
     return out
 
 
@@ -169,7 +176,8 @@ def _season(meta, upcoming, weekly, day):
     result = {}
     for item in meta["series"]:
         sid = item["id"]
-        if (item["status"] != "ok" or item["stale"] or item["last"] < meta["asof"]
+        if (item["status"] != "ok" or item["stale"] or not item["last"]
+                or not meta["asof"] <= item["last"] <= day.isoformat()
                 or sid not in upcoming or sid.startswith("FWD_")):
             continue
         forecast = upcoming[sid][start]
@@ -196,12 +204,12 @@ def _season(meta, upcoming, weekly, day):
 
 def seasonality(files, now):
     meta = files["seasonality/meta.json"][0]
-    _clock(meta["generated"], now, hours=72)
+    built = _clock(meta["generated"], now, hours=72)
     # The morning build can precede the new seasonality publication. Use
     # only its explicitly dated forecast for the latest completed close.
     day = last_close(now)
     asof = date.fromisoformat(meta["asof"])
-    if asof > day or session_age(asof, day) > 1:
+    if asof > min(day, built.astimezone(SGT).date()) or session_age(asof, day) > 1:
         raise ValueError("No current forecast")
 
     def matched(name):
@@ -234,6 +242,9 @@ def load(root, now):
             data[name], states[name] = adapter(*args), "ok"
         except BAD_INPUT:
             data[name], states[name] = fallback, "missing"
-    if not data["calendar"]:
-        states["calendar"] = "missing"
+    for name in ("calendar", "seasonality"):
+        if not data[name]:
+            states[name] = "missing"
+    if states["trend"] == "ok" and not any("peers" in r for r in data["trend"].values()):
+        states["turns"] = "missing"  # legacy TA edition can supply only explicit TL1 changes
     return data, states

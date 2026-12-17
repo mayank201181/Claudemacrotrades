@@ -23,6 +23,10 @@ def test_bank_mapping():
     }.items():
         assert banks_for({"x": {"instrument": name}}) == expected
     assert banks_for({"tab": "cftc", "id": "JPY"}) == {"US", "JP"}
+    country = {"tab": "countries", "id": "Australia|wages"}
+    assert banks_for(country) == {"AU", "US"}
+    assert banks_for({**country, "fwd": {"role": "yield"}}) == {"AU"}
+    assert banks_for({**country, "role": "equity", "id": "Australia|fx_fix"}) == {"AU", "US"}
 
 
 def test_speeches_decisions_and_eligible_releases(tmp_path):

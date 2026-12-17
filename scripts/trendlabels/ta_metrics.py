@@ -157,16 +157,21 @@ def catalyst_metrics(frames, rows):
         if row["cls"] in FX and asset.startswith("USD") and len(asset) == 6 and (closes > 0).all():
             series[asset[3:] + "USD"] = 1 / closes
         for symbol, x in series.items():
-            distance = (x - x.rolling(5).mean()).tail(6).to_numpy()
+            subset = x.tail(10).to_numpy(dtype=float)
+            distance = subset[4:] - np.lib.stride_tricks.sliding_window_view(subset, 5).mean(axis=1)
+            # Match the C13 rate-book tolerance for an exact tie.
+            distance[np.abs(distance) <= 1e-12] = 0
             a, b = distance[:-1], distance[1:]
             turns = np.select([(a <= 0) & (b > 0), (a >= 0) & (b < 0)], [1, -1], 0)
             recent = next((int(v) for v in turns[::-1] if v), 0)
-            daily = x.diff() if bp else x.diff() / x.shift().abs().replace(0, np.nan)
+            daily = x.diff().round(10) if bp else 100 * x.diff() / x.shift().abs().replace(0, np.nan)
             move = x.iloc[-1] - x.iloc[-6]
-            if not bp:
-                move = move / abs(x.iloc[-6]) if x.iloc[-6] else np.nan
+            if bp:
+                move = round(move, 10)
+            else:
+                move = 100 * move / abs(x.iloc[-6]) if x.iloc[-6] else np.nan
             sd = daily.tail(20).std(ddof=1, skipna=False)
-            z = move / (sd * math.sqrt(5)) if sd > 0 else np.nan
+            z = move / (sd * math.sqrt(5)) if sd > 1e-12 else np.nan
             signals[symbol] = dict(asset=asset, turn=int(turns[-1]), recent=recent,
                                    run5_sd=scalar(z, 6) if abs(z) >= 1.5 else None, peers={})
             returns[symbol] = daily
@@ -177,7 +182,8 @@ def catalyst_metrics(frames, rows):
     for left, right in combinations(sorted(values), 2):
         a, b = values[left], values[right]
         common = np.flatnonzero(np.isfinite(a) & np.isfinite(b))[-60:]
-        if len(common) < 60 or np.diff(panel.index[common]).max() > np.timedelta64(14, "D"):
+        if (len(common) < 60 or np.diff(panel.index[common]).max() > np.timedelta64(14, "D")
+                or (panel.index[-1] - panel.index[common[-1]]).days > 7):
             continue
         x, y = a[common], b[common]
         x, y = x - x.mean(), y - y.mean()

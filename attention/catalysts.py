@@ -5,6 +5,7 @@ retain the native C11/C13 definitions. Price-based flags need an observed turn
 or move in the relevant outcome quote, including both legs of a Hybrid row.
 """
 from datetime import date, datetime
+from decimal import Decimal, ROUND_HALF_UP
 import re
 
 from .calendar_events import events_for
@@ -22,6 +23,14 @@ INDEX = dict(US="SPX", EA="SX5E", JP="NKY", AU="AS51", GB="FTSE", CA="TSX", CH="
              CN="CSI300", IN="NIFTY", TW="TWSE", KR="KOSPI", SG="STI", TH="SET", BR="BOVESPA",
              MY="KLSE", MX="MXX", ZA="JSE40", PH="PSEI", ID="JKSE", NZ="NZX50")
 COT = {"MSEM": "EEM", "MSEAFE": "EFA", **{f"UST{n}": f"UST{n}_FUT" for n in (2, 5, 10)}}
+# C13 measures these positions on ETFs or futures. A live turn in the
+# published instrument need not imply the same turn in its historical proxy.
+COT_PROXIES = dict(SPX="SPY", NDX="QQQ", DJIA="DIA", RTY="IWM", VIX="VIXY",
+                   NKY="Nikkei futures", NKY_JPY="Nikkei futures", SOFR3="Fed funds futures")
+
+
+def _proxy(row):
+    return COT_PROXIES.get(row["id"]) if row["tab"] == "cftc" else None
 
 
 def _legs(row):
@@ -59,6 +68,7 @@ def _identity(row):
 
 
 def _change(row, cot):
+    delta = row.get("chg_1w_sd")
     if row["tab"] == "cftc":
         # A change in decile alone need not change the sign of the net.
         match = cot.get(_identity(row))
@@ -66,9 +76,19 @@ def _change(row, cot):
             return match["reason"]
         if row["x"].get("flip") in ("short to long", "long to short"):
             return "CFTC flip"
-    elif row["signal"] in ("FLIP", "SURGE", "DROP"):
-        return "reading " + row["signal"].lower()
-    delta = row.get("chg_1w_sd")
+        # C11 rounds to three places. Only the chart calculation above
+        # can distinguish 1.9998 from a genuine 2.0000.
+        return f"CFTC 1w {delta:+.1f}σ" if abs(delta or 0) > 2 else None
+    if row["signal"] == "FLIP":
+        return "reading flip"
+    if row["signal"] in ("SURGE", "DROP"):
+        if row["tab"] == "moves":
+            return "1d move " + row["signal"].lower()
+        month = row.get("chg_1m_sd")
+        if month is not None and abs(month) >= 2 and abs(month) > abs(delta or 0):
+            return f"1m {month:+.1f}σ"
+        if delta is None or abs(delta) < 2:
+            return "reading " + row["signal"].lower()
     if delta is not None and abs(delta) >= 2:
         return f"1w {delta:+.1f}σ"
     return None
@@ -97,7 +117,7 @@ def _seasonal(shifts, side):
         if after is None:
             continue
         if before is not None and after != before:
-            kind = "flips" if before and after else "firms" if after else "weakens"
+            kind = "flips" if before and after else "strengthens" if after else "weakens"
         elif after and after == -side:
             kind = "opposes"
         else:
@@ -115,11 +135,11 @@ def _equities(symbol):
 def _leader(row, legs, trend, peers, laggards):
     options = []
     for name, side in legs:
-        own = trend.get(name)
-        if not side or not own or own.get("tl1") or own["turn"] == -side:
+        own = trend.get(name, {})
+        if not side or own.get("tl1") or own.get("turn") in (None, -side):
             return None, False  # lack of a measurement cannot establish an unturned leg
         equities = _equities(name)
-        for tab, symbol, other in peers:
+        for tab, symbol, other, proxy in peers:
             rho = own.get("peers", {}).get(symbol)
             if symbol == name or other != side or rho is None or rho < .5:
                 continue
@@ -127,7 +147,7 @@ def _leader(row, legs, trend, peers, laggards):
                 continue
             comparable = tab == row["tab"] or symbol in equities
             if comparable or tab == "hybrid" or symbol == laggards.get(name):
-                options.append((-rho, symbol, not comparable))
+                options.append((-rho, symbol, bool(proxy) or not comparable))
     if not options:
         return None, False
     _, symbol, extra = min(options)
@@ -144,7 +164,7 @@ def _watch(chips, run_event):
         return f"whether the run-up holds after {run_event['what']}"
     if chips[0]["when"]:
         return f"the first close after {chips[0]['what']} versus the 5d average"
-    return "the next week's closes to confirm the seasonal shift"
+    return "next week's closes to confirm the seasonal shift"
 
 
 def tag(rows, calendar, seasonality, trend, peer_rows=(), *, now, drivers=None, changes=(), history=lookup):
@@ -159,14 +179,15 @@ def tag(rows, calendar, seasonality, trend, peer_rows=(), *, now, drivers=None, 
     now = now.astimezone(SGT)
     ranks = {_identity(r): i for i, r in enumerate(rows, 1)}
     candidates, cot = _candidates(rows, peer_rows, changes)
-    peers = {(p["tab"], symbol, side) for p in [*rows, *peer_rows] if p["score"] >= 60
+    peers = {(p["tab"], symbol, side, _proxy(p)) for p in [*rows, *peer_rows] if p["score"] >= 60
              for symbol, side in _legs(p) if side}
     out = []
     for row in candidates:
         chips, stats = [], {}
 
         def add(kind, what, when=None, lead=None, *, comparable=True):
-            if comparable and kind not in stats:
+            price_match = not _proxy(row) or kind in ("meeting", "data", "change")
+            if comparable and price_match and kind not in stats:
                 stats[kind] = history(row, KINDS.index(kind) + 1, now.date()) if history else None
             chips.append(dict(kind=kind, what=what, when=when, lead=lead, hist=stats.get(kind)))
 
@@ -226,26 +247,41 @@ def build(edition, inputs, peers=(), states=None, *, history=lookup):
                 count=len(rows), rows=rows)
 
 
-def _comparison(chips):
-    for chip in chips:
+def _comparison(row):
+    def sample(h, arm=""):
+        n = h.get(arm + "n")
+        if not n:
+            return "unavailable"
+        if n < 20:
+            return f"thin n {n}"
+        # Match the browser's toFixed(1), including exact half-tenths.
+        median = Decimal.from_float(h[arm + "median_sd"]).quantize(Decimal(".1"), rounding=ROUND_HALF_UP)
+        value = f"{median:+.1f}" if median else "0.0"
+        counts = "" if arm else f" {h['up']}↑ {h['down']}↓"
+        return f"{value}σ{counts} n {n}"
+
+    for chip in row["catalysts"]:
         h = chip["hist"]
         if not h or not h["n"]:
             continue
-        prefix = f" · 5d with {chip['kind']}"
-        if h["n"] < 20:
-            return prefix + f" thin n {h['n']}"
-        if h.get("base_n") and h.get("base_median_sd") is not None:
-            return (prefix + f" med {h['median_sd']:+.1f}σ n {h['n']}"
-                    f" vs base {h['base_median_sd']:+.1f}σ n {h['base_n']}")
+        quote = ""
+        if row["tab"] == "hybrid":
+            quote = " weaker signed leg"
+        elif row["tab"] in ("cftc", "countries") or row["x"].get("study") == "PAIR_DIV":
+            legs = _legs(row)
+            if legs:
+                quote = " " + (_proxy(row) or legs[0][0])
+        return (f" · 5d{quote} med with {chip['kind']} {sample(h)}"
+                f" vs without {sample(h, 'without_')} vs base {sample(h, 'base_')}")
     return ""
 
 
 def render(doc):
     """Bounded B2 input. Keep only whole prompts, in the JSON ranking order."""
-    missing = [k for k, v in doc["inputs"].items() if v != "ok"]
-    if any(v["state"] != "ok" for v in doc["sources"].values()):
-        missing.append("desk")
-    tail = (" | omitted " + ",".join(missing)) if missing else ""
+    missing = {k for k, v in doc["inputs"].items() if v != "ok"}
+    short = {"technicals-h4": "h4", "technicals": "ta"}
+    missing.update(short.get(k, k) for k, v in doc["sources"].items() if v["state"] != "ok")
+    tail = (" | omitted " + ",".join(sorted(missing))) if missing else ""
 
     def heading(n):
         return f"POTENTIAL TRADES | {doc['built_at']} | {n} item{'s' if n != 1 else ''}{tail}\n"
@@ -260,7 +296,7 @@ def render(doc):
             brief.setdefault(chip["kind"], label)
         line = (f"{i}. {r['obs_date']} {NAMES[r['tab']]} · {_short(r['label'], 48)} · "
                 f"{r['signal']} {r['score']:.1f}/100 · {', '.join(brief.values())}"
-                f"{_comparison(r['catalysts'])} · Watch for {r['watch']}\n")
+                f"{_comparison(r)} · Watch for {r['watch']}\n")
         if len(heading(i) + body + line) > BUDGET:
             break
         body += line

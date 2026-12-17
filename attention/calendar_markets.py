@@ -66,10 +66,16 @@ def banks_for(row):
         return _banks(row["outcome"])
     instrument = x.get("instrument") or row.get("instrument") or row.get("id", "")
     result = _banks(instrument)
-    if "|" in instrument or x.get("country") in COUNTRY:
-        country = COUNTRY.get(x.get("country") or instrument.split("|")[0])
-        if country and instrument != "FAO_FOOD":
-            result.add(country)
+    country = COUNTRY.get(x.get("country") or instrument.split("|")[0])
+    if country and instrument != "FAO_FOOD":
+        result.add(country)
+    if row.get("tab") == "countries":
+        # C13's primary outcome for local macro indicators is the local
+        # currency versus USD (or DXY). Keep alternate local outcomes local.
+        role = row.get("role") or (row.get("fwd") or {}).get("role") or "fx"
+        indicator = x.get("indicator") or row.get("id", "").split("|")[-1]
+        if role == "fx" or indicator in {"fx_usd", "fx_fix"}:
+            result.add("US")
     if row.get("tab") == "cftc" and instrument in CCY:
         result.add("US")
     for leg in (x.get("a"), x.get("b")):
