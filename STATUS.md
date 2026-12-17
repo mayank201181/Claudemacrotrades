@@ -2416,8 +2416,9 @@ a compliance view). Details in `docs/history.md`.
     spec `deepdive`; a new key backfills the 14 and 17 Dec emails). Prompt STEP 6a (project files + repo copy): `<h2>`
     sections, yellow READ FIRST box, about a third bold (R92 band), blue lean/expression, purple pain trade and
     disagreement, green/red/amber status, grey mechanics, and a CALL LOG of every call with status and signed score;
-    first run in the new layout Mon 21 Dec 16:37 SGT. OPEN: migration 046 apply and dash-ingest re-pin to the merge
-    commit wait on the owner's card yes; check the 21 Dec email for the layout and the call log.
+    first run in the new layout Mon 21 Dec 16:37 SGT. PR #661 (Codex clear) merged 54f1bfd 17 Dec 17:47 SGT on the
+    owner's card yes; dash-ingest v24 = stub at 54f1bfd (boots; rollback stub 0920e68); migration 046 applied 17:48 SGT
+    and read back. OPEN: check the 21 Dec email for the layout and the call log.
 
 ## Decisions on record (one line each; detail in `docs/history.md` and the pull request named there)
 
