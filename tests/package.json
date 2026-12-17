@@ -2,7 +2,18 @@
   "name": "macro-desk-hybrid-render-tests",
   "version": "1.0.0",
   "private": true,
-  "engines": {"node": ">=18"},
-  "scripts": {"test": "node hybrid_render.mjs"},
-  "devDependencies": {"jsdom": "26.1.0"}
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node hybrid_render.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0"
+  },
+  "description": "",
+  "main": "altdata_ui.js",
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
 }
