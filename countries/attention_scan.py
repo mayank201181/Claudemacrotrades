@@ -1,8 +1,9 @@
 """Rank the same transformed prints and three-month changes as Countries.
 
-Run after slim, while histories are still together. Read only the lines on the
-page and the current vintage. No history, price, source text or release payload
-is part of the result. The Countries publisher (including India) is unchanged.
+Run after slim, while histories are still together. Use the current vintage of
+each page metric (including its y/y or m/m transform). There is no consensus
+history to infer a release surprise from. No history, price, source text or
+release payload leaves this step. The India publisher is untouched.
 """
 import argparse
 from bisect import bisect_right
@@ -93,11 +94,15 @@ def month(d):
 def slots(points, freq):
     """Preserve missing releases, e.g. September to November is not one month."""
     end = points[-1][0]
-    if freq == "monthly":
-        by_month = {month(d): (d, v) for d, v in points}
-        if len(by_month) == len(points):
-            return [by_month.get(m, (date(m // 12, m % 12 + 1, 1), None))
-                    for m in range(month(points[0][0]), month(end) + 1)], (None, 1)
+    if freq in ("monthly", "semimonthly"):
+        per_month = 1 if freq == "monthly" else 2
+        periods = {month(d) * per_month + (per_month == 2 and d.day > 15): (d, v) for d, v in points}
+        if len(periods) == len(points):
+            grid = []
+            for index in range(min(periods), max(periods) + 1):
+                m, half = divmod(index, per_month)
+                grid.append(periods.get(index, (date(m // 12, m % 12 + 1, 1 + 15 * half), None)))
+            return grid, (None, per_month)
     if freq == "weekly":
         weeks = {((end - d).days + 3) // 7: (d, v) for d, v in points}
         if len(weeks) == len(points):
@@ -134,6 +139,7 @@ def candidates(r, source, hist, doc):
     """Only exact snapshot/history pairs qualify. Keep the stronger comparison."""
     if (r["i"] in HIDDEN or r["st"] not in ("ok", "retained") or not valid(r["v"]) or
             not hist or not hist.get("p") or not source or not valid(source.get("value")) or
+            source["country"] != r["c"] or source["indicator"] != r["i"] or
             source["observation_date"] != r["d"] or source["state"] != r["st"] or
             hist["u"] != source["unit"] or hist["f"] != r["f"] or source["frequency"] != r["f"] or
             hist["p"][-1] != [r["d"], source["value"]]):
@@ -175,7 +181,9 @@ def candidates(r, source, hist, doc):
     if abs((row["pctl"] * n + 50) / (n + 1) - r["pcts"][str(years)]) > .011:
         return
     yield row
-    if not valid(source.get("three_month_change")):
+    # The tab's monthly anchor can be the other half of a semimonthly
+    # release. Keep its same-half 1m comparison above and avoid mixing cuts.
+    if freq == "semimonthly" or not valid(source.get("three_month_change")):
         return
     deltas = [triple for triple in moves(tape, freq) if triple[0] > start]
     if (not deltas or deltas[-1][0] != obs or deltas[-1][2].isoformat() != source.get("comparison_date")

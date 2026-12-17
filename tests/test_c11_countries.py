@@ -141,3 +141,38 @@ def test_future_hidden_and_mismatched_editions(tmp_path):
     (tmp_path / "countries.json").write_text(json.dumps(doc))
     with pytest.raises(ValueError, match="edition mismatch"):
         scan.build(tmp_path)
+
+
+def test_semimonthly_no_cross_half_shift():
+    days = [date(2015, m, d) for m in range(1, 5) for d in (15, 28)]
+    inputs = [(d, i) for i, d in enumerate(days) if i != 5]
+    grid, lags = scan.slots(inputs, "semimonthly")
+    assert lags == (None, 2)
+    assert [v for _, v in grid] == [0, 1, 2, 3, 4, None, 6, 7]
+
+
+def test_unverified_survey_and_mixed_identity():
+    r, s, h, doc = fixture = edition(name="bank_lending_survey", country="United Kingdom")
+    r["survey"] = {"concept_warning": True}
+    assert next(scan.candidates(*fixture))["stale"]
+    s["indicator"] = "other_survey"
+    assert not list(scan.candidates(*fixture))
+
+
+def test_count_one_global_line_and_limit_to_ten_current(tmp_path):
+    records = [edition(name=f"synthetic_{i}") for i in range(11)]
+    records += [edition(name="carried", state="retained")]
+    records += [edition(name="fao_food_price_index", country=c) for c in ("India", "Canada")]
+    header = {k: records[0][3][k] for k in ("as_of", "fetch_utc")}
+    series, histories = {}, {}
+    for r, s, h, _ in records:
+        series[r["c"] + "/" + r["i"]] = s
+        histories.setdefault(slug(r["c"]), {})[r["i"]] = h
+    (tmp_path / "hist").mkdir()
+    for country, data in histories.items():
+        (tmp_path / "hist" / f"{country}.json").write_text(json.dumps(data))
+    (tmp_path / "countries.json").write_text(json.dumps(dict(header, rows=[x[0] for x in records])))
+    (tmp_path / "snapshot.json").write_text(json.dumps(dict(header, series=series)))
+    doc = scan.build(tmp_path)
+    assert doc["count"] == 13
+    assert len(doc["rows"]) == 10 and not any(r["stale"] for r in doc["rows"])
