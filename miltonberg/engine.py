@@ -28,12 +28,17 @@ def events(mask, refractory=10):
     return ev
 
 
-def mine(comp, close, max_raw=40, log=print):
+def mine(comp, close, max_raw=40, upto=None, log=print):
+    """Pairs and triples of components that fired together on 3 to max_raw raw days inside the drawdown context.
+    upto: only rows before this position count towards the 3..max_raw rarity test, so a walk-forward library built
+    at a cutoff never uses later data to decide which models exist (Codex P1, PR #647); event days still cover the
+    whole history, since a model once defined is just applied going forward."""
     t0 = time.time()
     ctx = context_mask(close).values
     M = comp.values & ctx[:, None]
-    keep = np.flatnonzero(M.sum(0) >= 3)
-    P = np.packbits(M[:, keep], axis=0).T
+    n = len(close); cut = n if upto is None else int(upto)
+    keep = np.flatnonzero(M[:cut].sum(0) >= 3)
+    P = np.packbits(M[:cut, keep], axis=0).T
     pc = np.array([bin(i).count('1') for i in range(256)], dtype=np.uint16)
     combos, K = {}, len(keep)
     for a in range(K):
@@ -41,7 +46,7 @@ def mine(comp, close, max_raw=40, log=print):
         k = pc[W].sum(1)
         for j in np.flatnonzero((k >= 3) & (k <= max_raw)):
             combos[(a, a + 1 + j)] = W[j]
-    log(f'pairs {len(combos)} ({time.time()-t0:.0f}s)')
+    pairs = len(combos)
     trip = {}
     for (a, b), v in list(combos.items()):
         W = v & P[b + 1:]
@@ -49,11 +54,15 @@ def mine(comp, close, max_raw=40, log=print):
         for j in np.flatnonzero(k >= 3):
             trip[(a, b, b + 1 + j)] = W[j]
     combos.update(trip)
-    log(f'combos {len(combos)} ({time.time()-t0:.0f}s)')
-    n = len(close)
+    log(f'combos {len(combos)} (pairs {pairs}, rarity on {cut} of {n} rows, {time.time()-t0:.0f}s)')
+    F = np.packbits(M[:, keep], axis=0).T if cut < n else None
     keys, cid, day = [], [], []
     for i, (key, v) in enumerate(combos.items()):
         keys.append(tuple(int(keep[x]) for x in key))
+        if F is not None:
+            v = F[key[0]] & F[key[1]]
+            if len(key) == 3:
+                v = v & F[key[2]]
         for d in events(np.unpackbits(v)[:n].astype(bool)):
             cid.append(i); day.append(d)
     return keys, np.array(cid), np.array(day)
@@ -86,15 +95,21 @@ def select(ev, T, min_n=3, min_good=0.05, min_med=0.10):
     return st[(st.n >= min_n) & (st.bad == 0) & (st.med >= min_med)]
 
 
-def walk_forward(ev, cal, start_year):
+def walk_forward(comp, close, cal, start_year, step=5, log=print):
+    """Every `step` years the library is mined again using only data before that 1 January; each year inside the
+    block, models are chosen from trades already closed by that year's 1 January (select) and applied that year."""
     rows = []
-    for y in range(start_year, cal[-1].year + 1):
-        T = cal.searchsorted(pd.Timestamp(f'{y}-01-01')); T2 = cal.searchsorted(pd.Timestamp(f'{y+1}-01-01'))
-        act = select(ev, T)
-        f = ev[ev.cid.isin(act.index) & (ev.day >= T) & (ev.day < T2)]
-        rows.append(f.groupby('day').cid.nunique())
-    s = pd.concat(rows) if rows else pd.Series(dtype=int)
-    return s
+    for y0 in range(start_year, cal[-1].year + 1, step):
+        T0 = cal.searchsorted(pd.Timestamp(f'{y0}-01-01'))
+        keys, cid, day = mine(comp, close, upto=T0, log=log)
+        ev = event_table(close, cid, day)
+        for y in range(y0, min(y0 + step, cal[-1].year + 1)):
+            T = cal.searchsorted(pd.Timestamp(f'{y}-01-01')); T2 = cal.searchsorted(pd.Timestamp(f'{y+1}-01-01'))
+            act = select(ev, T)
+            f = ev[ev.cid.isin(act.index) & (ev.day >= T) & (ev.day < T2)]
+            rows.append(f.groupby('day').cid.nunique())
+        del keys, cid, day, ev
+    return pd.concat(rows) if rows else pd.Series(dtype=int)
 
 
 def simulate(close, buy_days, tbill=None, stop=STOP):
@@ -113,7 +128,7 @@ def simulate(close, buy_days, tbill=None, stop=STOP):
         elif buy[i]:
             long = True; hi = c[i]; entry = i
         pos[i] = long
-    open_trade = (entry, n - 1, c[n - 1] / c[entry] - 1) if long else None
+    open_trade = (entry, n - 1, c[n - 1] / c[entry] - 1, hi) if long else None   # hi = trailing high the stop uses
     r = close.pct_change().fillna(0).values
     cash = tbill.reindex(close.index, method='ffill').fillna(0).values / 100 / 252 if tbill is not None else np.zeros(n)
     held = np.r_[False, pos[:-1]]

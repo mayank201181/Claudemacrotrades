@@ -1,6 +1,7 @@
 """Public inputs for the Milton Berg-style model: Yahoo daily bars, NYSE breadth (Unicorn 1965 to Feb 2020, then the
 WSJ markets diary collected daily from the first run), FRED 3-month T-bill rate for the cash leg."""
 import io, json, datetime as dt
+from zoneinfo import ZoneInfo
 import pandas as pd, requests
 
 UA = {'User-Agent': 'Mozilla/5.0'}
@@ -20,6 +21,15 @@ def yahoo(sym):
     idx = pd.to_datetime(d['timestamp'], unit='s').normalize()
     df = pd.DataFrame({k: q[k] for k in ['open', 'high', 'low', 'close', 'volume']}, index=idx, dtype=float)
     df = df[~df.index.duplicated(keep='last')].dropna(subset=['close'])
+    return completed(df)
+
+
+def completed(df, now=None):
+    """Drop today's bar while the New York session is still open (before 16:15 ET): the model trades on closes, so
+    an intraday quote must never be published as a close (Codex P1, PR #647)."""
+    now = now or dt.datetime.now(ZoneInfo('America/New_York'))
+    if len(df) and df.index[-1].date() >= now.date() and (now.hour, now.minute) < (16, 15):
+        df = df.iloc[:-1]
     return df
 
 

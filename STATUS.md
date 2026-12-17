@@ -2353,7 +2353,7 @@ a compliance view). Details in `docs/history.md`.
     mining, 8% trailing exit, in-sample vs walk-forward, event study), job `.github/workflows/miltonberg.yml` weekdays
     22:30/23:30 UTC publishing `mb.json` + `breadth_live.csv` to branch `milton-data`. Data: Yahoo indices, Unicorn NYSE
     breadth 1965 to Feb 2020, WSJ markets diary for live NYSE breadth (logged daily from 16 Dec), FRED TB3MS. Result:
-    in-sample 16.6% CAGR / -17.9% DD; walk-forward 6.7% / -55.8% vs S&P price 9.3% / -56.8%; signal clusters no better
+    in-sample 16.6% CAGR / -17.9% DD; walk-forward (library re-mined every 5 years on data before each cutoff) 8.5% / -54.4% vs S&P price 9.3% / -56.8%; signal clusters no better
     than "7% off the 60d high". Subscriber reports and trade list stay in project files `milton_berg/`, never the repo.
     PRINCIPLE (owner, 17 Dec): independent project tabs may sit on the dashboard without feeding Takeaways; wire in only
     if they prove useful. OPEN: not in the Desk health watchdog yet (the tab has its own stale banner); re-test a breadth

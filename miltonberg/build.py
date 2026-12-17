@@ -77,7 +77,7 @@ def main(out):
     tb = data.tbill()
 
     # Walk-forward signals and the in-sample library
-    wf = engine.walk_forward(ev, cal, WF_START)
+    wf = engine.walk_forward(comp, close, cal, WF_START, log=log)
     live_lib = engine.select(ev, n + 1)
     is_fire = ev[ev.cid.isin(live_lib.index)].groupby('day').cid.nunique()
     T0 = cal.searchsorted(pd.Timestamp(f'{WF_START}-01-01'))
@@ -114,7 +114,7 @@ def main(out):
              'low60': float(c[low60_i]), 'low60_date': str(cal[low60_i].date()), 'days_since_low': int(n - 1 - low60_i),
              'from_low': float(c[-1] / c[low60_i] - 1), 'in_context': bool(ctx[-1]),
              'replica': 'LONG' if wf_pos[-1] else 'OUT',
-             'replica_stop': float(rr.values[wf_open[0]:].max() * (1 - engine.STOP)) if wf_open else None,
+             'replica_stop': float(wf_open[3] * (1 - engine.STOP)) if wf_open else None,
              'replica_since': str(cal[T0 + (wf_open[0] if wf_open else (wf_tr[-1][1] if wf_tr else 0))].date()),
              'breadth_live_from': str(live.index.min().date()) if len(live) else None,
              'breadth_last': str(breadth.index.max().date())}

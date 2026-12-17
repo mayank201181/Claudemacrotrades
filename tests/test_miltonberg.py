@@ -28,3 +28,19 @@ def test_select_needs_every_past_trade_good():
 def test_labels():
     assert label('SP500_10DayROC_350DayMin') == 'S&P 500 10-day decline greatest in 350 days'
     assert label('NDX100_DECLINE_19_HeldLow_5_5DaysAgo').startswith('5 days ago, NASDAQ 100 fell 19%+')
+
+
+def test_open_trade_reports_trailing_high_after_override():
+    close = pd.Series([100.0, 110.0, 101.0, 98.0], index=pd.bdate_range('2020-01-01', periods=4))
+    r, pos, trades, open_trade = engine.simulate(close, [0, 2])
+    assert open_trade is not None and open_trade[3] == 101.0   # override reset the high to 101, stop 92.92 not 101.2
+
+
+def test_intraday_bar_dropped_until_close():
+    from zoneinfo import ZoneInfo
+    import datetime as dt
+    from miltonberg import data
+    df = pd.DataFrame({'close': [1.0, 2.0]}, index=pd.to_datetime(['2026-12-16', '2026-12-17']))
+    ny = ZoneInfo('America/New_York')
+    assert len(data.completed(df, dt.datetime(2026, 12, 17, 11, 0, tzinfo=ny))) == 1
+    assert len(data.completed(df, dt.datetime(2026, 12, 17, 16, 30, tzinfo=ny))) == 2
