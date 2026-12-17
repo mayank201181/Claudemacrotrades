@@ -457,6 +457,32 @@ The official ISM and newswire sites were outside the allowed list. Use the archi
 python research/c09/ism_timing.py --historical "$HISTORICAL" --check
 ```
 
+### The 2001-07 PMI history
+
+**The September 2001 signal depends on which vintage of manufacturing history you read.** All seven usable St Louis Fed exports archived in 2004–07 place the upturn in May's assessment, two reference months earlier than the July assessment used by C08. The ECB's replication of Bernanke, Boivin and Eliasz ends in August 2001 and also gives May. Applying the unchanged C08 publication convention puts those assessments on 1 July and 1 September respectively. Both dates lie inside the lookback for the December 2001 IP trough. Neither date identifies when the survey first reached the market.
+
+| C08 scheduled upturn | Days to assigned IP trough | Same assessment up in pre-2008 exports | Same assessment up in 2008 exports | Earlier weighting on the 2014 components, allowing rounding |
+|---|---:|---:|---:|---|
+| 1 Sep 2001 | 121 | 0/7 | 2/2 | Neutral |
+| 1 Aug 2003 | 30 | 5/7 | 2/2 | Neutral or up |
+| 1 Oct 2005 | 60 | 6/6 | 2/2 | Up |
+| 1 May 2007 | 91 | 1/1 | 2/2 | Up |
+
+The September and November 2005 archives shift the August 2003 signal to the next assessment. That puts it after the 31 August IP trough. All nine archives still show [the first alarm](alarm_dates.csv) on the March 2003 schedule, 183 days before the trough. The two other assigned turns in this period agree wherever covered. The counts measure vintage coverage. Repeated copies share the same data lineage. We preserved the four assignments, the episode counts and the first-print exclusions.
+
+**A change in component weights helps explain the break.** The September 2007 and June 2008 exports agree in all 636 months before 2001. They differ in **78 of the next 79** overlapping months. The Fed's November 2002 and May 2003 Greenbook supplements describe unequal weights. The August 2008 supplement describes equal weights. The historical series provider dates the change to January 2008 and gives prior weights of 30%, 25%, 20%, 15% and 10% for orders, production, employment, supplier deliveries and inventories in that order. The detailed schedule comes from this secondary account. The archived calculations give an independent consistency check.
+
+* In the 2014 export, 629 of 636 monthly headlines through December 2000 are consistent with the prior weights and 21 with equal weights. All 84 in 2001–07 fit equal weights and none fit the prior weights. All 720 headlines match C08. The ECB file has the opposite pattern for January–August 2001, with all eight matching the prior weights alone.
+* Each component and headline can round by half a tenth. For each possible rounded monthly headline within one tenth of the reconstructed composite, retain the same reading in each overlapping three-month average. Enumerate the feasible seven-month paths, including ties. With the earlier weights, the May upturn and the absence of a July upturn hold throughout this range on both component panels. Seasonal revisions, including differences in component adjustment, can also change the timing. Neither panel recovers the original seven releases.
+
+[Monthly signs and rounding bounds](pmi_formula.csv) · [Archive and method references with hashes and page numbers](pmi_documents.csv) · [Calculation](pmi_formula.py)
+
+The `fed_YYYYMM` columns name the archived Git snapshots. `bbe` uses the ECB workbook. Signs are +1 for a turn up, −1 for down, 0 for neither and blank for missing. The `*_fits` flags refer to the last month. The `*_signs` sets apply a single formula to all seven inputs, even across January 2001. `same_0709_0806` compares the September 2007 and June 2008 headlines. The February 2006 index overstates its data file by 242 rows, so both files are pinned and excluded. As above, the original ISM site was outside the allowlist. Save the mirrors from `pmi_documents.csv` under the listed paths in the same folder as the two files in `ism_inputs.csv`.
+
+```sh
+python research/c09/pmi_formula.py --historical "$HISTORICAL" --check
+```
+
 ### Two archives of initial monthly industrial production growth
 
 **All 13 L3 releases assigned to a dollar peak agree on their date and sign.** So do all 32 of the 61 first alarms with a complete first-print history. The other 29 predate the common history. The archives also agree on all 23 Q10 and 22 Q12 historical assignments and both of their 16 December readings. This checks the input to those cases. The matching dates and forward results stay fixed.

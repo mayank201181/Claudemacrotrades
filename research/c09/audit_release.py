@@ -1042,6 +1042,53 @@ def ism_replay():
     print("The 2,739 manufacturing assessments reconcile to the L1 calendars and 125 map uses.")
 
 
+def pmi_replay():
+    """Check the pre-2008 survey splice against the frozen dates and published archive signs."""
+    documents = keyed("pmi_documents", "file")
+    assert Counter(v["role"] for v in documents.values()) == {
+        "method": 4, "components": 1, "headline": 18, "exclude": 2}
+    editions = []
+    for name, r in documents.items():
+        assert re.fullmatch("[0-9a-f]{64}", r["sha256"])
+        if name.endswith(".idx"):
+            pair = documents[name[:-3]+"dat"]
+            assert pair["role"] == r["role"] and pair["url"] == r["url"][:-3]+"dat"
+            if r["role"] == "headline":
+                editions.append("fed_"+date.fromisoformat(name[:10]).strftime("%Y%m"))
+    assert len(set(editions)) == 9 and editions == sorted(editions)
+    original = {r["reference"]: r for r in rows("ism_timing")
+                if r["signal"] == "L1" and "2001" <= r["reference"] < "2008"}
+    panel = keyed("pmi_formula", "reference")
+    assert len(panel) == 84 and panel.keys() == original.keys()
+    for d, r in panel.items():
+        assert all(r[k] == original[d][k] for k in ("direction", "scheduled", "l1_first", "l1_hit"))
+        assert (r["fed2014_prior_fits"], r["fed2014_equal_fits"]) == ("0", "1")
+        assert r["direction"] in r["fed2014_equal_signs"].split("|") or d < "2001-07"
+        if d <= "2001-08-01":
+            assert (r["bbe_prior_fits"], r["bbe_equal_fits"]) == ("1", "0")
+            assert r["bbe"] in r["bbe_prior_signs"].split("|")
+        else:
+            assert all(not v for name, v in r.items() if name.startswith("bbe"))
+    assert Counter(r["same_0709_0806"] for r in panel.values()) == {"": 5, "0": 78, "1": 1}
+    assert [sum(bool(r[k]) for r in panel.values()) for k in editions] == [44,56,58,63,66,70,79,84,84]
+    assert [sum(r[k] != r["direction"] for r in panel.values() if r[k]) for k in editions] == [5,6,6,5,7,7,9,2,2]
+    assert {d for d, r in panel.items() if r["l1_hit"] == "1"} == {
+        "2001-07-01", "2003-06-01", "2005-08-01", "2007-03-01"}
+    for month, old, new in (("05", "1", "0"), ("07", "0", "1")):
+        r = panel["2001-"+month+"-01"]
+        assert r["direction"] == new and r["bbe"] == old
+        assert [r[k] for k in editions] == [old]*7+[new]*2
+        assert r["bbe_prior_signs"] == r["fed2014_prior_signs"] == old
+    for d, n, hits in (("2003-06-01", 7, 5), ("2005-08-01", 6, 6), ("2007-03-01", 1, 1)):
+        r = panel[d]
+        signs = [r[k] for k in editions[:7] if r[k]]
+        assert (len(signs), signs.count("1"), signs.count("0")) == (n, hits, n-hits)
+        assert r["fed_200806"] == r["fed_200811"] == "1"
+    assert all(panel["2003-01-01"][k] == "1" for k in editions)
+    assert [k for k in editions if panel["2003-07-01"][k] == "1"] == ["fed_200509", "fed_200511"]
+    print("Four L1 assignments checked against nine archived manufacturing histories and two weight schedules.")
+
+
 def ip_replay():
     """Tie both G.17 and ALFRED issue dates back to the unchanged IP assessments."""
     files = keyed("realtime_sources", "file")
@@ -2006,6 +2053,7 @@ def main():
     curve_replay()
     survey_replay()
     ism_replay()
+    pmi_replay()
     ip_replay()
     assigned_releases()
     claim_inputs()

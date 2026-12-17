@@ -33,8 +33,10 @@ PINS = {"fedstl.idx": "9a63432ed75f943c6ab565c4f49a2c37c412e89d7ef9cf10ad2d8f883
         "fedstl.dat": "3f62fe6c4936bbfb5a6f67e2e44d40412bf08320ffba3967759a4b53e8eacd6a"}
 
 
-def snapshot(root):
-    """Use the index lengths for all 2,111 series. Read only the four ISM columns."""
+def snapshot(root, names=None):
+    """Use the index lengths for all 2,111 series. Read only requested ISM columns."""
+    if names is None:
+        names = {x[1] for x in CODES.values()}
     for filename, expected in PINS.items():
         assert digest(root/filename) == expected
     info = (root/"fedstl.idx").read_text().splitlines()[1:]
@@ -44,14 +46,14 @@ def snapshot(root):
     offset = 0
     for desc, period in zip(info[::2], info[1::2], strict=True):
         name, n = desc.split()[0], int(period.split()[-1])
-        if name in {x[1] for x in CODES.values()}:
+        if name in names:
             assert "ISM Manufacturing" in desc and period.split()[:4] == ["M", "1948.01", "-", "2014.01"]
             assert n == 793 and name not in found
             x = [Decimal(k) for k in values[offset:offset+n]]
             assert all(0 <= k <= 100 for k in x)
             found[name] = {1948*12+i: k for i, k in enumerate(x)}
         offset += n
-    assert offset == len(values) and len(found) == 4
+    assert offset == len(values) and set(found) == set(names)
     return found
 
 
