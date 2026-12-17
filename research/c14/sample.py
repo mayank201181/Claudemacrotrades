@@ -9,7 +9,13 @@ from research.c13.aggregate import IDENTITY
 
 
 def read(root, filename, key):
-    return pd.read_csv(Path(root) / filename, low_memory=False, index_col=key).rename_axis(key)
+    path = Path(root) / filename
+    if not path.exists() and path.with_suffix(".csv.gz").exists():
+        path = path.with_suffix(".csv.gz")
+    df = pd.read_csv(path, low_memory=False, index_col=key)
+    if not df.index.is_unique:
+        raise ValueError(f"Duplicate key in {filename}")
+    return df
 
 
 def reference(c13):
@@ -79,7 +85,9 @@ def cutoffs(frame, maps):
     """
     import re
     from functools import lru_cache
+    from datetime import date
     from research.c13.countries import available
+    from .prices import _released
 
     @lru_cache(maxsize=100000)
     def published(stamp, note):
@@ -94,7 +102,18 @@ def cutoffs(frame, maps):
     if "release_date" in frame:
         release = frame.release_date.replace("", np.nan).dropna()
         cut.loc[release.index] = release
-    countries = frame["map"].map(maps.tab).eq("countries")
+    tabs = frame["map"].map(maps.tab)
+    # Delayed curves can become public during a settlement holiday. Stop
+    # on that release date even when C13 rolls entry to the following day.
+    delayed = frame.loc[tabs.isin(["analogs", "technicals", "trend"]) & (frame.obs_date < frame.entry_date)]
+    if not delayed.empty:
+        def curve_day(stamp, outcome):
+            code = outcome.split(":")[-1]
+            region = "JP" if code.startswith("US_JP_") else code[:2]
+            return _released(region, date.fromisoformat(stamp)).isoformat()
+        cut.loc[delayed.index] = [curve_day(stamp, outcome) for stamp, outcome in
+                                  zip(delayed.obs_date, delayed["map"].map(maps.outcome))]
+    countries = tabs.eq("countries")
     x = frame.loc[countries]
     cut.loc[countries] = [published(obs, note) for obs, note in zip(x.obs_date, x["map"].map(maps.note))]
     if cut.isna().any() or (cut > frame.entry_date).any():

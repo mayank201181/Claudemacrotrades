@@ -6,6 +6,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from attention.score import session_age
 from . import peers, prices, sample
 
 NUMBERS = tuple(range(1, 8))
@@ -45,7 +46,10 @@ def tests(indicators, exact=False):
     count = np.sum(f == 1, axis=0)
     missing = np.sum(f == -1, axis=0)
     possible = count + missing - ((f[3] != 0) & (f[4] != 0)).astype(int)
-    triples = np.where(count >= 3, 1, np.where(possible < 3, 0, -1))
+    # Without an event 6 and 7 cannot fire. At most a seasonal shift
+    # plus one of 4 and 5 can remain, even if other inputs are unavailable.
+    no_event = (f[0] == 0) & (f[1] == 0)
+    triples = np.where(count >= 3, 1, np.where((possible < 3) | no_event, 0, -1))
     single = list(f)
     pairs = [both(f[a-1], f[b-1]) for a, b in PAIRS]
     if exact:
@@ -79,8 +83,8 @@ def schedule(frame, maps, joint):
                     fields.extend((-1 if hit is None else 0, None, None))
                 else:
                     when, label = hit
-                    if str(when) <= entry:
-                        raise ValueError("Calendar event is not in the future")
+                    if str(when) <= entry or session_age(day, str(when)) > 10:
+                        raise ValueError("Calendar event outside the pre-announced window")
                     fields.extend((1, str(when), label))
             records.append(fields)
         columns = [key + suffix for key in ("meeting", "meeting_date", "meeting_name",
@@ -109,9 +113,24 @@ def flags(features):
 
 
 def build(c13, work, tapes, stage):
-    df, _ = sample.events(c13, work)
     maps = sample.read(c13, "mapping.csv", "map")
     joint = sample.read(c13, "joint_events.csv", "event")
+    if stage in ("peers", "all"):
+        # Precompute on the same universe as price_features. Only C13 scores
+        # of at least 60 can be leaders, regardless of any later change tag.
+        raw, _, _ = prices.read_events(c13, work / "changes_overlay.csv", work / "changes.csv")
+        raw = raw.set_index("event", verify_integrity=True)
+        for field in ("tab", "role"):
+            raw[field] = raw["map"].map(maps[field])
+        bands = sample.reference(c13).xs(2, level="h").band
+        raw["band"] = raw.cell.map(bands).fillna("change")
+        raw["turn"] = sample.read(work, "price_features.csv", "event").loc[raw.index, "turn"]
+        peer = peers.scan(raw, maps, joint, prices.load(tapes))
+        peer.to_csv(work / "peers.csv", float_format="%.8g")
+        if stage == "peers":
+            return
+        del peer, raw
+    df, _ = sample.events(c13, work)
     df["known_date"] = sample.cutoffs(df, maps)
     info = df[["known_date", "map", "role", "direction", "tab", "band", "entry_date", "bar_utc", "changed"]]
     if stage in ("calendar", "all"):
@@ -120,16 +139,11 @@ def build(c13, work, tapes, stage):
         return
     px = sample.read(work, "price_features.csv", "event").loc[info.index]
     info = info.join(px, validate="1:1")
-    if stage in ("peers", "all"):
-        peer = peers.scan(info, maps, joint, prices.load(tapes))
-        peer.to_csv(work / "peers.csv", float_format="%.8g")
-    if stage == "peers":
-        return
-    for file in ("peers.csv", "schedule.csv"):
-        more = sample.read(work, file, "event")
-        if not more.index.sort_values().equals(info.index.sort_values()):
-            raise ValueError(f"Different event population in {file}")
-        info = info.join(more, validate="1:1")
+    info = info.join(sample.read(work, "peers.csv", "event").loc[info.index], validate="1:1")
+    dates = sample.read(work, "schedule.csv", "event")
+    if not dates.index.sort_values().equals(info.index.sort_values()):
+        raise ValueError("Different event population in schedule.csv")
+    info = info.join(dates, validate="1:1")
     tags = flags(info)
     tests(tags.to_numpy())
     audit = df[["cell", "map", "entry_date", "known_date", "band", "change_kind", "changed"]].join(tags)

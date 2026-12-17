@@ -38,6 +38,7 @@ def test_missing_schedule_and_triple_bounds():
     assert result[:, conditions.TESTS.index("1+2")].tolist() == [-1, -1, 0]
     assert result[:, conditions.TESTS.index("2+3")].tolist() == [-1, -1, 0]
     assert conditions.tests(matrix_in, exact=True).max() == -1
+    assert conditions.tests(np.array([[0, 0, 1, -1, -1, -1, -1]]))[0, -1] == 0
 
 
 def test_joint_alignment_and_change_gating():
@@ -105,6 +106,11 @@ def test_leader_future_prices_and_future_alerts_cannot_change_history():
     def result():
         return peers.scan(frame, maps, joint, ctx).loc[101]
     assert result().lead == "BBB" and result().peer == 1
+    # An earlier opposing cross in the focus disqualifies the would-be
+    # leader even though the focus did not cross again on the signal day.
+    ctx.prices["AAA"].iloc[79:81] -= 5
+    assert result().peer == 0
+    ctx.prices["AAA"].iloc[79:81] += 5
     ctx.prices["BBB"].iloc[81:] = 2500
     assert result().lead == "BBB"
     frame.loc[101, "bar_utc"] = day + "T02:00:00+00:00"
@@ -112,3 +118,23 @@ def test_leader_future_prices_and_future_alerts_cannot_change_history():
     frame.loc[101, "bar_utc"] = None
     frame.loc[102, "entry_date"] = str(dates[81].date())
     assert result().peer == 0
+
+
+def test_pre_roll_dates_are_locked_before_market_holidays():
+    from research.c14.sample import cutoffs
+    frame = pd.DataFrame({"map": [1, 2, 3], "obs_date": ["2025-01-01", "2025-04-15", "2025-04-21"],
+                          "entry_date": ["2025-04-21"] * 3, "release_date": [None, "2025-04-18", None]})
+    maps = pd.DataFrame(dict(tab=["countries", "cftc", "moves"],
+                             note=["Local FX vs USD, month end + 75d (assumed)", "", ""]), index=[1, 2, 3])
+    assert cutoffs(frame, maps).tolist() == ["2025-04-16", "2025-04-18", "2025-04-21"]
+    frame.loc[1, "release_date"] = "2025-04-22"
+    with pytest.raises(ValueError, match="available"):
+        cutoffs(frame, maps)
+
+
+
+def test_delayed_curve_public_on_settlement_holiday():
+    from research.c14.sample import cutoffs
+    frame = pd.DataFrame({"map": [1], "obs_date": ["2026-09-04"], "entry_date": ["2026-09-08"]})
+    maps = pd.DataFrame({"tab": ["trend"], "note": [""], "outcome": ["trend:US_JP_10Y"]}, index=[1])
+    assert cutoffs(frame, maps).tolist() == ["2026-09-07"]

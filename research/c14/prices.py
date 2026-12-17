@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 from datetime import date, timedelta
 from functools import lru_cache
+from hashlib import sha256
 import json
 import os
 from pathlib import Path
@@ -296,11 +297,12 @@ def features(ctx, events, maps, joints):
     if set(ids) != set(joint.index):
         raise ValueError("Missing or extra joint definitions")
     single = events.drop(index=ids)
-    work = pd.concat([
+    parts = [
         single[["map", "direction"]].assign(leg=""),
         *(pd.DataFrame({"map": joint["map_" + leg], "direction": joint["side_" + leg],
                         "leg": "_" + leg}) for leg in ("a", "b"))
-    ])
+    ]
+    work = pd.concat([p for p in parts if not p.empty])
     if not work.direction.isin([-1, 0, 1]).all():
         raise ValueError("Missing or invalid direction")
     group = work["map"].map(mapping.outcome)
@@ -377,18 +379,60 @@ def coverage(ctx, c13):
     return pd.DataFrame(rows)
 
 
+def joint_coverage(ctx, c13):
+    """Recheck C13's signed, strike-normalized minimum at the original joint entries."""
+    from research.c13.outcomes import Outcomes, RISK
+
+    book = Outcomes(ctx)
+    maps = pd.read_csv(c13 / "mapping.csv", usecols=["map", "outcome"], index_col="map")
+    terms = pd.read_csv(c13 / "joint_events.csv", index_col="event")
+    entries = pd.read_csv(c13 / "events.csv", usecols=["event", "entry_date", "sd60"], index_col="event")
+    joint = terms.join(entries, validate="1:1")
+    joint["day"] = pd.to_datetime(joint.entry_date).to_numpy("datetime64[D]").astype(int)
+    dates_matched = risk_matched = 0
+    for (a, b), part in joint.groupby([joint.map_a.map(maps.outcome), joint.map_b.map(maps.outcome)]):
+        if a not in ctx.prices or b not in ctx.prices:
+            continue
+        days, quotes = book.pair(a, b)
+        if len(days) <= RISK:
+            continue
+        i = days.searchsorted(part.day.to_numpy())
+        ok = (i >= RISK) & (i < len(days))
+        i = np.clip(i, RISK, len(days) - 1)
+        ok &= days[i] == part.day.to_numpy()
+        dates_matched += int(ok.sum())
+        history = i[:, None] - np.arange(RISK, 0, -1)
+        paths = []
+        for symbol, leg, x in zip((a, b), ("a", "b"), quotes):
+            daily = change(x[:-1], x[1:], ctx.units[symbol])
+            factors = 100 * part["side_" + leg].to_numpy() / part["strike_" + leg].to_numpy()
+            paths.append(daily[history] * factors[:, None])
+        weak = np.minimum(*paths)
+        weak[np.abs(weak - 100) < 1e-9] = 100
+        risk = weak.std(axis=1, ddof=1)
+        risk_matched += int((ok & np.isclose(risk, part.sd60, rtol=1e-7, atol=1e-10)).sum())
+    return dict(n=len(joint), date_matched=dates_matched, risk_matched=risk_matched)
+
+
 def digest_check(ctx, c13, seasonality):
     """Compare same-cut public and replay states. Only direct, exact-name mappings."""
     meta = json.loads((seasonality / "meta.json").read_bytes())
     if meta["asof"] != ctx.as_of or meta["entries"][0] != ctx.as_of:
         raise ValueError("Seasonality check needs the same public edition date")
-    upcoming = json.loads((seasonality / "upcoming.json").read_bytes())
+
+    def matched(name):
+        raw = (seasonality / name).read_bytes()
+        if sha256(raw).hexdigest() != meta["sha256"][name]:
+            raise ValueError("Mixed Seasonality editions")
+        return json.loads(raw)
+
+    upcoming = matched("upcoming.json")
     weekly = {}
     for group in meta["groups"]:
         file = Path(group["file"])
         if file.name != str(file) or not file.name.startswith("calendar_") or file.suffix != ".json":
             raise ValueError("Unexpected calendar file")
-        weekly.update(json.loads((seasonality / file).read_bytes()))
+        weekly.update(matched(file.name))
     day = date.fromisoformat(ctx.as_of)
     sunday = day - timedelta(days=(day.weekday() + 1) % 7)
 
@@ -441,7 +485,10 @@ def main():
     if args.out:
         _write(features(ctx, *read_events(args.c13, args.overlay, args.changes)), args.out)
     if args.coverage:
-        _write(coverage(ctx, args.c13), args.coverage)
+        counts = coverage(ctx, args.c13)
+        _write(counts, args.coverage)
+        print("Non-joint", counts[["n", "date_matched", "risk_matched"]].sum().to_dict())
+        print("Joint", joint_coverage(ctx, args.c13))
     if args.seasonality:
         print(digest_check(ctx, args.c13, args.seasonality))
 

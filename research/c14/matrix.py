@@ -2,6 +2,7 @@
 import argparse
 import csv
 import gzip
+import io
 import json
 import math
 from pathlib import Path
@@ -81,7 +82,8 @@ def build(c13, work, exact=False, tabs=None):
         if tabs and tab not in tabs:
             continue
         print(tab, len(types), flush=True)
-        with gzip.open(output / f"{tab}.csv.gz", "wt", compresslevel=5, newline="") as out:
+        with (gzip.GzipFile(output / f"{tab}.csv.gz", "wb", compresslevel=5, mtime=0) as zipped,
+              io.TextIOWrapper(zipped, encoding="utf-8", newline="") as out):
             writer = csv.writer(out, lineterminator="\n")
             writer.writerow(COLUMNS)
             for row in types.sort_index().itertuples():

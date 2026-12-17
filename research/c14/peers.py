@@ -12,8 +12,9 @@ from .sample import days
 
 EQUITY = dict(US="SPX", EA="SX5E", JP="NKY", AU="ASX200", CA="TSX", GB="FTSE",
               IN="NIFTY", CN="CSI300", KR="KOSPI", BR="BOVESPA", TW="TAIEX",
-              SG="STI", MX="MXX", CH="SMI")
-ALIASES = dict(N225="NKY", AS51="ASX200", GOLD_FUT="GOLD", SILVER_FUT="SILVER")
+              SG="STI", MX="MXX", CH="SMI", TH="SET", MY="KLSE", ZA="JSE40",
+              PH="PSEI", ID="JKSE", NZ="NZX50")
+ALIASES = dict(N225="NKY", AS51="ASX200", GOLD_FUT="GOLD", SILVER_FUT="SILVER", TWSE="TAIEX")
 
 
 def ticker(name):
@@ -48,6 +49,7 @@ class Scan:
         self.data = {}
         self.common = lru_cache(maxsize=512)(self._common)
         self.leader = lru_cache(maxsize=10000)(self._leader)
+        self.waiting = lru_cache(maxsize=10000)(self._waiting)
 
     def series(self, symbol):
         if symbol not in self.data:
@@ -66,6 +68,16 @@ class Scan:
         if j >= 0 and sign[j] == -side:
             return d[j]
         return None
+
+    def _waiting(self, symbol, day, side):
+        """A leader requires the focus still on its original side of MA5."""
+        d, p, release, last, sign = self.series(symbol)
+        i = release.searchsorted(day, side="right") - 1
+        if i < 9 or day - d[i] > 7 or d[i] - d[i-9] > 21:
+            return None
+        if last[i] >= 0 and sign[last[i]] == -side:
+            return False
+        return bool(side * (p[i] - p[i-4:i+1].mean()) > 1e-12)
 
     def _common(self, a, b):
         da, va, ra, *_ = self.series(a)
@@ -112,7 +124,7 @@ def scan(frame, maps, joint, ctx):
     active = defaultdict(set)
     equity = defaultdict(set)
     index_names = set(EQUITY.values())
-    for r in rows.loc[rows.band.ne("change"), ["day", "tab", "direction", "symbol"]].drop_duplicates().itertuples():
+    for r in rows.loc[~rows.band.isin(["change", "<60"]), ["day", "tab", "direction", "symbol"]].drop_duplicates().itertuples():
         if r.symbol in ctx.prices:
             active[r.day, r.tab, r.direction].add(r.symbol)
             if ticker(r.symbol) in index_names:
@@ -143,10 +155,18 @@ def scan(frame, maps, joint, ctx):
 
     # A turn on either focal leg precludes catalyst 5 on the joint.
     values = {}
+    blocked, missing = set(), set()
     eligible = rows[rows.index.isin(frame.index[frame.turn.eq(0)])]
     fields = ["symbol", "tab", "direction", "cut"]
     for event, symbol, tab, side, cut in eligible.sort_values(["symbol", "cut"])[fields].itertuples(name=None):
-        if symbol not in ctx.prices:
+        if event in blocked:
+            continue
+        waiting = engine.waiting(symbol, cut, side) if symbol in ctx.prices else None
+        if not waiting:
+            (missing if waiting is None else blocked).add(event)
+            values.pop(event, None)
+            continue
+        if event in missing:
             continue
         found = best(symbol, tab, side, cut)
         if found and (event not in values or found[0] > values[event][0]):
@@ -154,4 +174,5 @@ def scan(frame, maps, joint, ctx):
     out = pd.DataFrame.from_dict(values, orient="index", columns=["rho", "lead", "cross_date", "focal"])
     out = out.reindex(frame.index)
     out["peer"] = np.where(frame.turn.isin([0, 1]), out.lead.notna().astype(int), -1)
+    out.loc[list(missing - blocked), "peer"] = -1
     return out

@@ -8,6 +8,7 @@ import pandas as pd
 
 from attention.forward import HORIZONS
 from research.c13.aggregate import IDENTITY
+from research.c13.verify import near
 from . import conditions, matrix, sample
 
 ORD = ["cell", "test", "h"]
@@ -17,14 +18,14 @@ ARMS = ("with", "without", "all")
 COLS = list(matrix.HEAD) + [a + "_" + x for a in matrix.ARMS for x in DETAIL]
 
 
-def check(tab, path, catalog, events, tags, exact):
+def check(tab, path, catalog, events, tags, exact, original):
     """Recount every included, excluded and missing event from labels, independently of paths."""
     types = catalog[catalog.tab.eq(tab)].sort_index()
     sub = events[events.tab.eq(tab)]
     mask = conditions.tests(tags.loc[sub.index, conditions.FLAGS].to_numpy(), exact=exact)
     location = types.index.get_indexer(sub.cell)
     assert (location >= 0).all()
-    data = pd.read_csv(path, usecols=COLS, dtype={"test": str}, low_memory=False)
+    data = pd.read_csv(path, usecols=COLS, dtype={"test": str, "metric": str}, low_memory=True)
     target = pd.MultiIndex.from_product([types.index, HORIZONS, conditions.TESTS], names=["cell", "h", "test"])
     assert target.equals(pd.MultiIndex.from_frame(data[["cell", "h", "test"]]))
     assert data.tab.eq(tab).all()
@@ -38,6 +39,13 @@ def check(tab, path, catalog, events, tags, exact):
         for name, state in (("with", 1), ("without", 0), ("unknown", -1)):
             counts = [np.bincount(location[kept & (col == state)], minlength=len(types)) for col in mask.T]
             assert np.array_equal(by_h[name + "_n"].to_numpy(), np.array(counts).T.ravel())
+    # The unsplit extreme must still reproduce the C13 publication. Its
+    # baseline has a separate attribution check in baseline.py.
+    all_rows = data[(data.test == "1") & data.band.ne("change") & data.all_n.gt(0)]
+    reference = original.loc[pd.MultiIndex.from_frame(all_rows[["cell", "h"]])]
+    for field in DETAIL:
+        col = {"dates": "entry_dates", "first_median": "first_med", "second_median": "second_med"}.get(field, field)
+        near(all_rows["all_" + field].to_numpy(), reference[col].to_numpy(), field)
     assert (data.with_n + data.without_n + data.unknown_n == data.all_n).all()
     assert not data.loc[data.test.eq("4+5"), "with_n"].any()
     for arm in matrix.ARMS:
@@ -86,7 +94,14 @@ def summarize(data):
             z = t[t.enough_without]
             changed = z[z.all_read.eq("nothing") & z.without_read.eq("nothing")]
             d = changed[changed.with_read.isin(["continuation", "reversal"])]
-            yield dict(population="change" if change else "extreme", test=label,
+            # Each eligible comparison has one vote. Do not pool Hybrid
+            # legs with ordinary markets, or overweight repeated dates.
+            def oriented(arm):
+                return (z[arm + "_median5"] * z.direction).median()
+            delta = (z.with_median5 - z.without_median5) * z.direction
+            yield dict(with_signal_5=oriented("with"), without_signal_5=oriented("without"),
+                       base_signal_5=oriented("base"), all_signal_5=oriented("all"),
+                       shift_5=delta.median(), population="change" if change else "extreme", test=label,
                        with_20=len(t), both_20=len(z), nothing=(z.with_read == "nothing").sum(),
                        mixed=(z.with_read == "mixed").sum(),
                        continuation=(z.with_read == "continuation").sum(),
@@ -99,11 +114,12 @@ def summarize(data):
 def audit(c13, work, exact=False, tabs=None):
     df, catalog = sample.events(c13, work)
     tags = sample.read(work, "tags.csv", "event")
+    original = sample.reference(c13)
     root = work / ("exact" if exact else "inclusive")
     qualified, coverage = [], []
     for tab in sorted(tabs or catalog.tab.unique()):
         print("Checking", tab, flush=True)
-        data = check(tab, root / f"{tab}.csv.gz", catalog, df, tags, exact)
+        data = check(tab, root / f"{tab}.csv.gz", catalog, df, tags, exact, original)
         coverage.append(data.groupby(["tab", "band", "test", "h"])[
             ["with_n", "without_n", "unknown_n", "all_n"]].sum().reset_index())
         q = data[(data.with_n >= 20) & (data.direction != 0)]
@@ -112,7 +128,8 @@ def audit(c13, work, exact=False, tabs=None):
         del data
     q = pd.concat(qualified, ignore_index=True)
     pd.concat(coverage, ignore_index=True).to_csv(root / "coverage.csv", index=False)
-    pd.DataFrame(summarize(q)).to_csv(root / "summary.csv", index=False)
+    summary = pd.DataFrame(summarize(q))
+    summary.to_csv(root / "summary.csv", index=False)
     q.to_csv(root / "directional.csv", index=False)
     for mode, g in q.groupby(q.band == "change"):
         z = g[g.enough_without]
