@@ -39,6 +39,7 @@ def test_turn_is_counted_once_with_prior_only_combination_evidence():
     assert result["signal"] == "FLIP" and "turned down" in result["reason"]
     assert result["x"]["rare_turn"] == {"hits": 0, "n": 500}
     assert result["x"]["n"] == 565 and result["x"]["metric"] == "momentum"
+    assert result["x"]["atr_units"] < 0 and "ATR" in result["reason"]
     assert result["id"] == result["x"]["instrument"] == "EURUSD"
     assert result["obs_date"] == labels["rows"][0]["last_date"] and not result["stale"]
     # An unseen subsequent bar must not change a TL1 state or a TM1 vote.
@@ -84,6 +85,26 @@ def test_gaps_cannot_fake_transitions_or_slide_horizon_endpoints():
     assert strip.build(labels, native)["count"] == 0
 
 
+def test_early_window_and_missing_marks_are_not_signals():
+    labels, native = sample()
+    assert not strip.build(labels, {"EURUSD": native["EURUSD"][-99:]})["count"]
+    native["EURUSD"][-1] = (native["EURUSD"][-1][0], float("nan"), None, None)
+    assert not strip.build(labels, native)["count"]
+
+
+def test_one_row_per_market_and_full_counts_before_truncation():
+    labels, native = sample("SPX", "drop", behind=2)
+    for name in ("USDJPY", "EURUSD", "AUDUSD", "GBPUSD", "USDCAD", "USDCHF", "NZDUSD", "AUDJPY", "EURJPY", "UST2Y"):
+        doc, series = sample(name, "turn")
+        labels["rows"].extend(doc["rows"])
+        native.update(series)
+    result = strip.build(labels, native)
+    assert result["class_counts"] == {"fx": 9, "rates": 1, "equities": 1}
+    assert result["count"] == 11 and result["n_stale"] == 1
+    assert len({r["id"] for r in result["rows"]}) == 10
+    assert all(not r["stale"] for r in result["rows"])
+
+
 def test_price_free_and_optional_publication(tmp_path, monkeypatch, capsys):
     labels, native = sample()
     desk.publish_attention(tmp_path, labels, native, None)
@@ -93,8 +114,10 @@ def test_price_free_and_optional_publication(tmp_path, monkeypatch, capsys):
     assert str(native["EURUSD"][-1][1]) not in text
     labels["rows"][0]["unexpected"] = "do not copy"
     assert "do not copy" not in json.dumps(strip.build(labels, native))
+
     def failure(*args):
         raise ValueError("sensitive input")
+
     monkeypatch.setattr(strip, "build", failure)
     desk.publish_attention(tmp_path, labels, native, None)
     assert not path.exists() and "sensitive" not in capsys.readouterr().out

@@ -51,7 +51,7 @@ def _strength(h):
 
 
 def _turn(a, b):
-    return a and b and b["mom"] == -2 * b["short"] and a["mom"] != b["mom"]
+    return a is not None and b is not None and b["mom"] == -2 * b["short"] and a["mom"] != b["mom"]
 
 
 def _rare_turn(slots):
@@ -111,10 +111,14 @@ def _scan(row, bars, cutoff):
     def measure(metric, label, function, event=""):
         name = asset + (" yield" if cls == "rates" and metric != "tm1" else "")
         series = [(d, function(h) if h else None) for d, h in zip(dates, slots)]
-        candidate = score(series[-1][1], series[:-1], tab="trend", item_id=asset, label=f"{name} · {label}",
+        value = series[-1][1]
+        candidate = score(value, series[:-1], tab="trend", item_id=asset, label=f"{name} · {label}",
                           obs_date=day, as_of=cutoff.date(), age=age, stale=bool(age or row["stale"]),
-                          x={"metric": metric}, min_n=60 if event else 252, flip=bool(event))
+                          x={"metric": metric}, min_n=60 if event and metric != "vix" else 252, flip=bool(event))
         if candidate and candidate["signal"]:
+            if metric in {"primary", "short", "momentum"}:
+                candidate["x"]["atr_units"] = round(value, 3)
+                candidate["reason"] = f'{value:+.2f} ATR, {candidate["reason"]}'
             candidates.append(candidate)
             if event:
                 events.append(event)
@@ -129,15 +133,17 @@ def _scan(row, bars, cutoff):
             flips["mom"] = f'Momentum turned {DIR[-last["short"]]} against the short trend'
         elif prev["mom"] * last["mom"] < 0:
             flips["mom"] = f'Momentum flipped {DIR[tl.sign(last["mom"])]}'
+        elif prev["mom"] != last["mom"] and tl.mom_label(prev["short"], prev["mom"]) != row["momentum"]:
+            flips["mom"] = row["momentum"]
 
     if asset == "VIX":  # This row is percentile only. No VIX level or ATR distance.
         measure("vix", "close rank", lambda h: h["level"], ", ".join(flips.values()))
     else:
-        measure("short", "5/35 strength in ATR", _strength, flips.get("short"))
-        measure("primary", "MA20−MA100 in ATR",
+        measure("short", "5/35 strength", _strength, flips.get("short"))
+        measure("primary", "MA20−MA100",
                 lambda h: (h["ma20"] - h["ma100"]) / h["atr"] if h["atr"] and h["ma100"] is not None else None,
                 flips.get("primary"))
-        measure("momentum", "momentum vs MA5 in ATR",
+        measure("momentum", "momentum vs MA5",
                 lambda h: (h["level"] - h["ma5"]) / h["atr"] if h["atr"] else None, flips.get("mom"))
         combo = _rare_turn(slots)
         if combo:
@@ -151,7 +157,7 @@ def _scan(row, bars, cutoff):
             basis = {"commodities": "futures", "rates": "yields, bond direction", "fx": "NY roll"}.get(cls, "index")
             extra["tm1"] = dict(previous=old, state=new, basis="TL1 " + basis)
             if old != new:
-                measure("tm1", "slow ensemble", lambda h: tm.get(h["date"]),
+                measure("tm1", "TM1 ensemble", lambda h: tm.get(h["date"]),
                         f"TM1 replay (TL1 {basis}) {old} → {new}")
     if not candidates:
         return None
