@@ -8,6 +8,7 @@ from datetime import UTC, datetime
 from hashlib import sha256
 from pathlib import Path
 from typing import NamedTuple
+import argparse
 import json
 import re
 import subprocess
@@ -50,17 +51,23 @@ def sources():
         start, interval = (946684800, '1d') if symbol == 'DXY' else (1796169600, '1h')
         yield (f'{symbol}.json', f'https://query1.finance.yahoo.com/v8/finance/chart/{ticker}'
                f'?period1={start}&period2=1797465600&interval={interval}')
+    yield ('DXYwarm.json', 'https://query1.finance.yahoo.com/v8/finance/chart/DX-Y.NYB'
+           '?period1=883612800&period2=954547200&interval=1d')
     for cc in H10.values():
         yield f'h10_{cc}.htm', f'https://www.federalreserve.gov/releases/h10/hist/dat00_{cc}.htm'
 
 
-def fetch():
+def fetch(offline=False):
     CACHE.mkdir(exist_ok=True, parents=True)
     receipts = []
+    pins = pd.read_csv('code/fx_sources.csv').set_index('input')
     for key, url in sources():
         path = CACHE / key
         meta = path.with_suffix('.meta')
+        assert pins.loc[key, 'url'] == url
         if not path.exists():
+            if offline:
+                raise FileNotFoundError(f'Missing offline input {key}')
             r = requests.get(url, timeout=90, allow_redirects=False,
                              headers={'User-Agent': 'C12-public-markets-research/1.0'})
             if r.status_code != 200:
@@ -70,6 +77,8 @@ def fetch():
                                             sha256=sha256(r.content).hexdigest())))
         receipt = json.loads(meta.read_text())
         assert receipt['sha256'] == sha256(path.read_bytes()).hexdigest() and receipt['url'] == url
+        if key.endswith('.parquet'):
+            assert receipt['sha256'] == pins.loc[key, 'sha256'], key
         receipts.append(dict(input=key, **receipt))
     ledger = subprocess.check_output(['git', 'show', D03 + ':research/d03/code/t1_events.csv'])
     assert sha256(ledger).hexdigest() == D03_LEDGER
@@ -77,8 +86,8 @@ def fetch():
     pd.DataFrame(receipts).to_csv('work/fx_sources.csv', index=False)
 
 
-def yahoo(sym):
-    obj, = json.loads((CACHE / f'{sym}.json').read_text())['chart']['result']
+def yahoo(sym, file=None):
+    obj, = json.loads((CACHE / (file or f'{sym}.json')).read_text())['chart']['result']
     assert obj['meta']['symbol'] == YAHOO[sym]
     t = pd.to_datetime(obj['timestamp'], unit='s', utc=True).tz_convert(NY)
     x = pd.Series(obj['indicators']['quote'][0]['close'], index=t).dropna()
@@ -94,7 +103,10 @@ def check_prices(x):
 
 
 def prices():
-    out, checks = {'Fed': yahoo('DXY')}, []
+    dxy, warm = yahoo('DXY'), yahoo('DXY', 'DXYwarm.json')
+    overlap = warm.index.intersection(dxy.index)
+    assert len(overlap) >= 60 and np.allclose(warm[overlap], dxy[overlap], atol=.0001)
+    out, checks = {'Fed': pd.concat([warm[warm.index < dxy.index.min()], dxy])}, []
     for bank, symbol in BANKS.items():
         if symbol == 'DXY':
             continue
@@ -197,9 +209,26 @@ def response(x, clock):
     return out
 
 
+def verify_marks():
+    """Pin dated values separately from rolling source metadata."""
+    series = prices()
+    for bank in H10:
+        series['H10_' + bank] = noon_history(bank)
+        assert len(series['H10_' + bank]) > 750
+    rows = []
+    for name, x in series.items():
+        data = x.to_csv(header=False, date_format='%Y-%m-%d', float_format='%.12g',
+                        lineterminator='\n').encode()
+        rows.append(dict(series=name, start=x.index[0].date(), end=x.index[-1].date(),
+                         n=len(x), sha256=sha256(data).hexdigest()))
+    pd.DataFrame(rows).to_csv('work/fx_series.csv', index=False)
+    for name in ('fx_overlap.csv', 'fx_series.csv'):
+        assert (Path('work') / name).read_bytes() == (Path('code') / name).read_bytes(), name
+    print('Reconciled dated FX inputs, December overlap and D03 ledger.')
+
+
 if __name__ == '__main__':
-    fetch()
-    for bank, series in prices().items():
-        print(bank, series.index[0].date(), series.index[-1].date(), len(series))
-        if bank != 'Fed':
-            assert len(noon_history(bank)) > 750
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--offline', action='store_true')
+    fetch(parser.parse_args().offline)
+    verify_marks()

@@ -159,10 +159,12 @@ def build():
     return sorted(rows, key=lambda r: r["release_utc"])
 
 
-def public_file(name, url, digest):
+def public_file(name, url, digest, offline):
     import requests
     p = WORK / "asia" / name
     if not p.exists():
+        if offline:
+            raise FileNotFoundError(p)
         p.parent.mkdir(parents=True, exist_ok=True)
         response = requests.get(url, timeout=90, allow_redirects=False)
         if response.status_code != 200:
@@ -175,7 +177,7 @@ def public_file(name, url, digest):
     return p
 
 
-def verify_early_boj(base, wcb, bis):
+def verify_early_boj(base, wcb, bis, offline):
     prior = 0  # 1999 zero-rate stance, confirmed in the 11 Aug 2000 minutes.
     scans = {"2007-04-27": "14:03", "2008-03-07": "12:48"}  # image-only p. 1, transcribed
     for r in read_table(CODE / "asia_early.csv"):
@@ -193,7 +195,7 @@ def verify_early_boj(base, wcb, bis):
         if d == "2008-10-31":  # archived bytes duplicate 14 Oct. IRD clock checked separately.
             continue
         url = f"{base}/{d[:4]}/{wcb[d]['original_document_name']}"
-        p = public_file("jp" + d + ".txt", url, r["minutes_sha256"])
+        p = public_file("jp" + d + ".txt", url, r["minutes_sha256"], offline)
         if d in scans:
             assert r["time_jst"] == scans[d]
             continue
@@ -211,10 +213,10 @@ def verify_early_boj(base, wcb, bis):
         assert hhmm == r["time_jst"], d
 
 
-def check_public(rows):
+def check_public(rows, offline):
     """Verify all calendar keys, signed moves, published clocks and source hashes."""
     pins = {r["file"]: r for r in read_table(CODE / "asia_sources.csv")}
-    docs = {n: public_file(n, pin["url"], pin["sha256"]) for n, pin in pins.items()}
+    docs = {n: public_file(n, pin["url"], pin["sha256"], offline) for n, pin in pins.items()}
     moves = {(r["bank"], r["date"]): r["delivered_bp"] for r in rows}
     rba = {}
     for row in re.findall(r"<tr[^>]*>(.*?)</tr>", docs["rba.html"].read_text(), re.S):
@@ -257,18 +259,19 @@ def check_public(rows):
     excluded = EARLY_SKIP["BoJ"] | LATE_SKIP["BoJ"] | {"2011-11-30"}
     assert set(wcb) - excluded == {d for k, d in moves if k == "BoJ" and d <= max(wcb)}
     base = pins["boj.json"]["url"].rsplit("/", 1)[0]
-    verify_early_boj(base, wcb, bis)
+    verify_early_boj(base, wcb, bis, offline)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check-public", action="store_true")
+    parser.add_argument("--offline", action="store_true")
     args = parser.parse_args()
     if not __debug__:
         raise RuntimeError("Run without -O to retain the calendar checks")
     rows = build()
     if args.check_public:
-        check_public(rows)
+        check_public(rows, args.offline)
     WORK.mkdir(exist_ok=True)
     output = StringIO()
     writer = csv.DictWriter(output, fieldnames=FIELDS, lineterminator="\n")

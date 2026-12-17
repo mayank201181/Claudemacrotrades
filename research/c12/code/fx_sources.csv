@@ -24,6 +24,7 @@ NZDUSD.json,https://query1.finance.yahoo.com/v8/finance/chart/NZDUSD=X?period1=1
 USDJPY.json,https://query1.finance.yahoo.com/v8/finance/chart/JPY=X?period1=1796169600&period2=1797465600&interval=1h,2026-12-17T11:46:29+00:00,2e1a51ced72558447fac5064b78bff44f419f9b851fc792488c8f8171efa1fa2
 USDCAD.json,https://query1.finance.yahoo.com/v8/finance/chart/CAD=X?period1=1796169600&period2=1797465600&interval=1h,2026-12-17T11:46:01+00:00,c7f346da29f3feaa1363a535548bbd5a696319d80c26b31023b871c004d92b4b
 DXY.json,https://query1.finance.yahoo.com/v8/finance/chart/DX-Y.NYB?period1=946684800&period2=1797465600&interval=1d,2026-12-17T11:46:01+00:00,ac74680f46058c35f832e1ec6d7d23bd654bba79002a32878026952d850e5338
+DXYwarm.json,https://query1.finance.yahoo.com/v8/finance/chart/DX-Y.NYB?period1=883612800&period2=954547200&interval=1d,2026-12-17T12:00:05+00:00,f859f209bee60f1c4ad03876f2ca0bb1f0fd331daee8c3dedbe97549a8e24177
 h10_uk.htm,https://www.federalreserve.gov/releases/h10/hist/dat00_uk.htm,2026-12-17T11:51:37+00:00,268c778409b79213707da6a25fc8734b33407deee998321fc6ef6e355d724126
 h10_eu.htm,https://www.federalreserve.gov/releases/h10/hist/dat00_eu.htm,2026-12-17T11:51:37+00:00,1e7fc7bcbc986c6202e12b0f7c78c0c20c5943c5b35f78e6a070035c8ffd4ed0
 h10_ja.htm,https://www.federalreserve.gov/releases/h10/hist/dat00_ja.htm,2026-12-17T11:51:37+00:00,5803f973ecd433e5b9593175de09d75d86268bd87217bb43f219d3f92ae9be10
