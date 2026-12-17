@@ -2281,7 +2281,7 @@ a compliance view). Details in `docs/history.md`.
     Study: 0 of 427 market tests passed the 5% gate (alerts stay descriptive); Korea 20-day imports beat AR(1) as a
     nowcast; truck toll vs German IP r 0.85 replicated (coincident, early print). Verification: project files
     `astra_results/VERIFICATION_A69_alt_data_17dec2026.md`. Korea Customs refused cloud-container connections; the
-    Actions run decides. OPEN: check the R93 footer line in the 17 Dec editions; Korea rows on the first Actions build.
+    Actions run decides. 17 Dec CHECK: Fable complied (footer 15 alerts / 2 cited / 3 cards with Alt clause; Alt clauses on all 3 new cards); Opus cited alt lines in prose but printed no footer and its new card P30 had no Alt clause, so the completeness gate now requires "Alt data:" in both books (PR #618, Codex clear; project copy + Drive fable_completeness_check.py 1ad6QPNb... updated). Korea Customs builds fine from Actions; Taipower timed out once (timeout raised, same PR). OPEN: check the Opus footer on 18 Dec.
 93. **Angle sweep and blind-spot check (17 Dec 2026; owner's ask, thread "Add macro angle sweep and blind-spot check": more
     tweets and Grok schedules to cover angles like memory prices, AI earnings forecasts, rate sensitivity by economy,
     KBWB, the Fed on AI inflation).** His "Yes" to one targeted sweep, not more general digests. LIVE: angle list in
