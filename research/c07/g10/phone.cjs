@@ -18,10 +18,12 @@ const calls = Array.from({ length: 4 }, (_, i) => ({ d: day(-120 + i * 8), ref_d
   counted42: true, dir: 1, series: 'X', tier: 'market', z10: 1, z42: -1, contrarian: true, retro: i === 1 }));
 const leaders = [{ voice: 'voice', name: 'Example', calls: 4, n10: 4, n42: 4, hit10: 4, hit42: 0, trend_n10: 4,
   trend_hit10: 0, clusters10: 4, clusters42: 4, retro: 1 }];
+const rules = [{ rid: 'R85', title: 'Example rule', scope: 'both', decided_at: stamp(-5), status: 'in_force',
+  revert_if: JSON.parse(fs.readFileSync('supabase/rules/R85_judgment_trading.sql', 'utf8').match(/\$j\$(\{.*?\})\$j\$/s)[1]).revert_if }];
 const records = { dash_index: { digests: ['fable', 'opus'].map(model => ({ model, d: day(0) })) },
   dash_digest: { model: 'fable', d: day(0), parsed_at: stamp(0), sixty: ['Example'] }, dash_questions: { questions },
   dash_trades: { trades }, dash_voice: calls, dash_voices: { leaders, coverage: { last_bar: day(-1) }, scope: 'all' },
-  dash_review: { rules: [] } };
+  dash_review: { rules } };
 async function exercise(browser) {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   const errors = [];
@@ -45,12 +47,13 @@ async function exercise(browser) {
     return route.fulfill({ path: 'site/' + name });
   });
   await page.goto('https://offline.invalid/');
-  for (const tab of ['themes', ...Object.keys(sources), 'questions', 'trades', 'voices']) {
+  for (const tab of ['themes', ...Object.keys(sources), 'questions', 'trades', 'voices', 'review']) {
     await page.locator('[data-tab="' + tab + '"]').click();
     let selector = ({ themes: '#digestMeta .edition', questions: '#scoresBody .dgrid .card', trades: '.open-coverage',
-      voices: '#vd-voice > .small' })[tab] || '#feedMeta .edition';
+      voices: '#vd-voice > .small', review: '.rule-evidence' })[tab] || '#feedMeta .edition';
     if (tab === 'voices') await page.locator('[data-voice=voice]').click();
-    if (tab === 'trades') await page.locator(selector + ' > summary').click();
+    if (tab === 'trades' || tab === 'review') await page.locator(selector + ' > summary').click();
+    if (tab === 'review') await page.locator('[data-check-rule]').click();
     await page.locator(selector).first().waitFor();
     await page.locator(selector).first().scrollIntoViewIfNeeded();
     if (tab === 'voices') {

@@ -26,7 +26,7 @@ w.supabase = { createClient: () => ({ auth: { onAuthStateChange() {} }, rpc: asy
   return { data: sent };
 } }) };
 w.eval(read('site/app.js').replace(/\n  boot\(\);\s*\n\}\)\(\);\s*$/,
-  '\n  window.api = { state, editions, receipts, editionStatus, questionPairs, marketGroups, voicePairs, openCoverage };\n})();'));
+  '\n  window.api = { state, editions, receipts, editionStatus, questionPairs, marketGroups, voicePairs, openCoverage, ruleTest, ruleWindow, landingSample, forecastBlock };\n})();'));
 const app = w.api;
 
 async function main() {
@@ -97,5 +97,37 @@ async function main() {
     assert.deepEqual([x.matched, x.clusters, x.hits, x.trend], [count, count, hits('dir', h), hits('passive', h)]);
   }
   console.log('G10-16 PASS · prior 20 vs 10 and 42 observations through', flows.as_of, '· n', count, '· grouped series', groups.length);
+
+  // Read public rule JSON as text, never execute its enclosing script.
+  const json = read('supabase/rules/R83_completeness_first.sql').match(/\$j\$\s*(\{.*?\})\s*\$j\$/s)[1];
+  const [, start, clock] = status.match(/In force (\d+ Dec) (\d\d:\d\d) SGT on the owner[^\n]*R83 COMPLETENESS FIRST/);
+  const r = { ...JSON.parse(json), rid: 'R83', status: 'in_force', decided_at: date(start) + 'T' + clock + '+08:00' };
+  const check = app.ruleTest(r), window = app.ruleWindow(r, check, at);
+  assert.equal(check.timing, true);
+  assert.equal(window.after[0], d);
+  app.state.index = { digests: [sent] };
+  const result = await app.landingSample(r.scope, window.after, () => true, check);
+  assert.equal(result.n, 1);
+  assert.equal(result.incomplete, true);
+  assert.match(result.text, /0\/1 late/);
+  console.log('G10-17 PASS · public R83 activated', window.day, '·', result.text, '· too early');
+
+  // Recorded first R10 date, clock and row count. Reconstruct the format with
+  // blank forecasts, never imply that these fixtures are the archived report.
+  const { TM1_ASSETS } = require('../../../supabase/functions/_shared/trend.ts');
+  const { computeForecasts } = require('../../../supabase/functions/_shared/forecast.ts');
+  const [, launch, utc, verified, countText] = read('docs/history.md').match(
+    /CARVER block Tue (\d+ Oct) (\d\d:\d\d) UTC[^]*?Checked \1 (\d\d:\d\d)Z:[^]*?block \((\d+) FORECAST lines/);
+  const then = date(launch), run_utc = then + 'T' + utc + ':00Z', n_assets = Number(countText);
+  assert.equal(TM1_ASSETS.length, n_assets);
+  const header = ['BEGIN_TREND_MONITOR|v2','META|'+then+'|'+run_utc+'|TM1|'+n_assets+'|'+n_assets+'|0|0|0|NA|server',
+    ...TM1_ASSETS.map(a=>'STATE|'+then+'|'+a.asset_id+'|data'),'END_TREND_MONITOR'].join('\n');
+  const text = computeForecasts(TM1_ASSETS, [], [], {}, then).text;
+  const run = {run_utc, status:'OK', run_date:then, n_assets, computed_at:then+'T'+verified+':00Z',
+    data_path:'server', report:header+'\n'+text};
+  assert.equal(app.forecastBlock({run},then),true);
+  assert.equal(app.forecastBlock({run:{...run,report:header}},then),false);
+  assert.equal(app.forecastBlock({run:{...run,computed_at:sent.sent_at}},then),null);
+  console.log('G10-17 PASS · R10 format replay ·',then,utc,'UTC ·',n_assets,'rows, later replay excluded');
 }
 main().finally(() => w.close());
