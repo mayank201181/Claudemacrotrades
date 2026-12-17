@@ -166,7 +166,10 @@ def build_token(index, cards):
     return digest.hexdigest()[:20]
 
 
-def write_indicator_files(stage, legacy, assets, cards):
+def write_indicator_files(stage, legacy, assets, cards, reports=None):
+    from .lineage import identifier
+
+    reports = reports or {}
     # A retained card may have a different last bar. Add build-specific
     # clocks to public copies only, keeping the private proof stable.
     clocks = {
@@ -188,14 +191,18 @@ def write_indicator_files(stage, legacy, assets, cards):
         counts = {a: confluence(rows, timeframe) for a, rows in cards.items()}
         idx["confluence"][timeframe] = counts
         idx["leaders"][timeframe] = leaders(assets, counts, timeframe)
+    for item in idx["assets"]:
+        if item["id"] in reports:
+            item["lineage_id"] = identifier(reports[item["id"]])
     idx["build_id"] = build_token(idx, cards)
     header = {"schema": 1, "build_id": idx["build_id"]}
     (stage / "indicator-assets").mkdir()
     (stage / "indicator-studies").mkdir()
     for asset, rows in cards.items():
-        (stage / "indicator-assets" / f"{asset}.json").write_bytes(
-            encoded({**header, "asset": asset, **clocks[asset], "rows": rows})
-        )
+        shard = {**header, "asset": asset, **clocks[asset], "rows": rows}
+        if asset in reports:
+            shard["lineage"] = reports[asset]
+        (stage / "indicator-assets" / f"{asset}.json").write_bytes(encoded(shard))
     for study in CATALOG:
         sid = study["id"]
         rows = {asset: cells[sid] for asset, cells in cards.items()}

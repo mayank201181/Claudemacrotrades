@@ -516,6 +516,34 @@
         ranking(usable,study,'high',-1) + ranking(usable,study,'low',1) + block('flags',latest,directions);
     }
 
+    function inputHistory(asset, report) {
+      if (!report) return '';
+      const stamp = text => text?.includes('T') ? text.slice(0,19).replace('T',' ') + ' UTC' : text;
+      const names = ids => ids.map(id => studies.get(id)?.name || id).join(', ');
+      const stats = row => `${row.first} → ${row.last}${row.session && row.session !== row.last ? ' (session '+row.session+')' : ''}` +
+        ` · ${row.full} full / ${row.close_only} close-only · ${row.sources.join(' + ')} · ${row.vintage}`;
+      function windowRow([label,w]) {
+        const check = w.effect;
+        const changed = check ? (check.matched ? `${check.changed.length}/${check.matched} matched states changed${check.changed.length ? ' · '+names(check.changed) : ''}` : 'No matched states') +
+          (check.availability.length ? ' · availability changed for ' + names(check.availability) : '') : 'State effect unverified';
+        const revision = w.first_change ? 'First change ' + w.first_change + ' · ' + changed :
+          w.prior ? 'No changes through the prior endpoint' : 'No previous comparison';
+        const summary = `${label === 'ALL' ? 'Full history' : label} · ${revision}`;
+        return `<details ${label === 'ALL' ? 'open' : ''}><summary>${safe(summary)}</summary>
+          <p>Input · ${safe(stats(w.now))}</p>${w.prior ? `<p>Prior · ${safe(stats(w.prior))}</p>` : ''}</details>`;
+      }
+      const frames = Object.entries(report.windows).map(([tf,windows]) =>
+        `<section><strong>${safe(FRAMES[tf])}</strong> ${barStamp(asset,tf)}
+        ${Object.entries(windows).map(windowRow).join('')}</section>`).join('');
+      const kind = asset.retained ? 'Retained vintage' : 'Input edition';
+      return `<details class="ti-guide ti-lineage"><summary>Sovereign inputs · ${kind} ${safe(stamp(report.stamp))}</summary>
+        <p>Dashboard build ${safe(stamp(index.snapshot_utc || index.as_of))} · study version ${safe(report.kernel)}</p>
+        ${report.previous ? `<p>Prior input ${safe(stamp(report.previous))} · study version ${safe(report.previous_kernel)}</p>` : ''}
+        ${report.previous_kernel && report.previous_kernel !== report.kernel ? '<p class="ti-warning">Study version changed. State attribution withheld.</p>' : ''}
+        ${frames || '<p>Matching source history unavailable. Coverage withheld.</p>'}
+        ${frames ? '<p>Each window counts the inputs available from the same start. Weekly dates are Friday labels. The first change includes source switches, corrections, removals and backfills. The state check applies only changes inside the window at the prior endpoint. It excludes later bars.</p>' : ''}
+        </details>`;
+    }
     function assetCard(shard) {
       const asset = assets.get(assetId), note = historyNote(asset);
       const printMedian = (asset.name || '').includes('DTCC 5Y print median');
@@ -543,6 +571,7 @@
         <h2 tabindex="-1" data-card-title>${safe(asset.id)}${asset.name && asset.name !== asset.id ? ' · ' + safe(asset.name) : ''}</h2>${chartButton(asset)}<p>${safe(asset.group)}</p>${dataNote ? '<p>' + safe(dataNote) + '</p>' : ''}${note ? '<p class="ti-warning" role="note"><strong>History caution.</strong> ' + safe(note) + '</p>' : ''}</div>
         ${asset.bar_note ? `<p class="ti-warning">${safe(asset.bar_note)}</p>` : ''}
         ${asset.retained ? '<p class="ti-warning">Retained readings. Source history unavailable.</p>' : ''}
+        ${inputHistory(asset,shard.lineage)}
         <div data-asset-chart></div><div class="ti-tallies">${totals}</div>${guide(true)}
         ${makeTable('ti-card-table',asset.id + ' studies',['Study','Daily','Weekly'],rows)}`;
     }

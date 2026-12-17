@@ -17,7 +17,7 @@ async function screen(t, inputs, shard) {
   const assets = Object.keys(inputs).map(id => ({id, daily:day, weekly:day, status:'fresh',
     weeklyStatus:'fresh', group:'Indices', ...inputs[id].meta}));
   const votes = Object.fromEntries(assets.map(a => [a.id, inputs[a.id].confluence || vote]));
-  const files = {'indicators.json':{schema:1, build_id:'test', assets, studies:[], confluence:{D:votes, W:votes}},
+  const files = {'indicators.json':{schema:1, build_id:'test', snapshot_utc:stamp, as_of:day, assets, studies:[], confluence:{D:votes, W:votes}},
     'h4.json':{generated_utc:stamp, assets:Object.fromEntries(assets.map(({id}) =>
       [id,{id,current:true,last_bar_end_utc:end,confluence:vote,...inputs[id]}]))},
     ...shard};
@@ -71,4 +71,25 @@ test('two aliases with conflicting dates are excluded, not counted twice', async
   await ui.click('[data-ovtf=H4]');
   assert.match(ui.q('.ti-tiles + details').textContent,/2 rows excluded/);
   assert.equal(ui.q('.ti-tile b').textContent,'1');
+});
+
+test('retained inputs use their own clock and revision labels are escaped', async t => {
+  const row = {first:end.slice(0,10),last:end.slice(0,10),full:1,close_only:0,
+    sources:['<img src=unknown>'],vintage:'1958af0338664c30dbc1'};
+  const all = {now:row,prior:{...row,full:0,close_only:1},first_change:row.first,
+    effect:{changed:['rsi'],matched:2,availability:['ichimoku']}};
+  const lineage = {stamp:end,kernel:row.vintage,windows:{D:{ALL:all}}};
+  const ui = await screen(t,{US10Y:{meta:{group:'Rates',retained:true,status:'stale',daily:row.last}}},
+    {'US10Y.json':{schema:1,build_id:'test',asset:'US10Y',rows:{},lineage}});
+  const picker = ui.q('[data-picker]');
+  picker.value = 'US10Y';
+  picker.dispatchEvent(new ui.w.Event('change',{bubbles:true}));
+  await wait();
+  const panel = ui.q('.ti-lineage');
+  assert.ok(panel);
+  assert.match(panel.textContent,/Retained vintage 2026-12-16 22:00:00 UTC/);
+  assert.match(panel.textContent,/Dashboard build 2026-12-17 01:00:00 UTC/);
+  assert.match(panel.textContent,/1\/2 matched states changed · rsi · availability changed for ichimoku/);
+  assert.match(panel.textContent,/0 full \/ 1 close-only/);
+  assert.equal(panel.querySelector('img'),null);
 });

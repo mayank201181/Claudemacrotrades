@@ -88,6 +88,41 @@ def sensitivity():
     print(H4["generated_utc"], len(current), "rows", len({r["source"] for r in current.values()}), "distinct 4H sources")
 
 
+def treasury():
+    # A rolling replay of two cuts of one current official archive. These are
+    # not archived editions and say nothing about historical revisions.
+    from io import BytesIO
+    from tempfile import TemporaryDirectory
+    from urllib.request import Request, urlopen
+    from hybrid.market_sources import TREASURY
+    from hybrid.official_yields import TREASURY_PROVIDER
+    from .test_lineage import release
+
+    cut = pd.Timestamp(INDEX["snapshot_utc"]).tz_convert("UTC").tz_localize(None)
+    day = next(a["daily"] for a in INDEX["assets"] if a["id"] == "US10Y")
+    url = TREASURY + f"par-yield-curve-rates-{day[:4]}.csv"
+    with urlopen(Request(url, headers={"User-Agent":"MacroDesk/C07 technicals check"}), timeout=35) as r:
+        official = pd.read_csv(BytesIO(r.read()), encoding="utf-8-sig")
+    frame = pd.DataFrame({"close":pd.to_numeric(official["10 Yr"], errors="coerce") * 100,
+                          "source":TREASURY_PROVIDER}, index=official.index)
+    frame.index = pd.to_datetime(official["Date"], format="%m/%d/%Y").rename("date")
+    frame = frame.dropna().sort_index().loc[:day]
+    assert str(frame.index[-1].date()) == day and frame.index.is_unique
+    with TemporaryDirectory() as tmp:
+        before, _ = release(Path(tmp), frame.iloc[:-1], frame.index[-2] + (cut - cut.normalize()))
+        report, _ = release(Path(tmp), frame, cut)
+    w = report["windows"]["D"]["ALL"]
+    assert w["prior"] == before["windows"]["D"]["ALL"]["now"]
+    assert w["now"]["vintage"] != w["prior"]["vintage"] and w["first_change"] is None
+    assert w["now"]["sources"] == ["US Treasury par curve"] and w["now"]["full"] == 0
+    assert w["now"]["close_only"] == len(frame) and w["prior"]["close_only"] == len(frame) - 1
+    month = frame.index >= frame.index[-1] - pd.DateOffset(months=1)
+    assert report["windows"]["D"]["1M"]["now"]["close_only"] == sum(month)
+    print("G1-14 US10Y rolling cuts of one Treasury archive", w["now"]["first"], day,
+          len(frame), "vs", len(frame)-1, "closes through", w["prior"]["last"], "no historical change")
+
+
 if __name__ == "__main__":
     calendar()
     sensitivity()
+    treasury()
