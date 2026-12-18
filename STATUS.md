@@ -2379,8 +2379,12 @@ a compliance view). Details in `docs/history.md`.
     grade C (selection p .87); odds map 16 B + 4 C, no A; fresh onsets carry the lift, continuing states ~0; odds_now has one
     fresh B (Q09). Codex ended 02:14 SGT 18 Dec. His card 19:59 SGT "Seen, feed odds_now to both books": PR #700
     (scripts/c09_odds/compact.py + bundle section 3m, Codex clear) merged; R98 IN FORCE 18 Dec 02:45 SGT (both books). Snapshot
-    is the 16 Dec cut (10-day bundle limit). OPEN: C10 daily recompute brief (astra_tasks/C10_daily_odds_now_refresh.md) waits
-    for a browser launch; then Claude adds the GitHub job. CHECK 18 Dec editions for the "C09 odds:" footer.
+    is the 16 Dec cut (10-day bundle limit). DAILY RECOMPUTE LIVE 18 Dec 09:50 SGT: Codex C10 evaluator (draft #707, verified:
+    16 Dec replay byte-exact) ported in PR #711 + #713 (FRED/ALFRED plain agent), job `.github/workflows/c09odds.yml` 22:15
+    UTC weekdays (+23:15 retry) publishes `c09/odds_now.{csv,md}` + signed cache to branch `c09-data`; bundle 3m reads it
+    (project file fallback). First runs: 17 Dec close, Q09 now INACTIVE (SPX back to -8% from high), 0 fresh, 7 unknown
+    (stale claims/ISM legs, same as C09's own cut; ISM prices-paid leg goes stale 2 Feb 2027). 18 Dec Opus left out the
+    "C09 odds:" footer: gate requires it (PR #710; Drive gate copy 1OVkP31i2Ov6ybJrofUowLgJSva8GxFLi). CHECK 19 Dec footers.
     R59 email: every evolving line now "joint x% to y% (d) = legs + correl", new section 5 Attention Scanner (PR #642,
     `hybrid/`); R59 body updated in place 17 Dec 11:40 SGT (5-line Takeaways block incl. joint hit rate, legs- vs
     correl-driven read), `supabase/rules/R59_evolving_correlations.sql` notes it. CHECK 18 Dec email + both editions.
