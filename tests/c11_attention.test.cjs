@@ -572,6 +572,12 @@ test('Vol lazily filters within independently ranked top 50s, ages IV and reveal
   assert.equal(visible().length,25);
   await change('tenor','5');
   assert.equal(visible().length,13);
+  assert.ok(query('.at-attention .vd-chips').hidden);
+  await change('scope','cross');
+  assert.equal(visible().length,0);
+  await change('scope','fx');
+  assert.equal(visible().length,13);
+  assert.ok(!query('.at-attention .vd-chips').hidden);
   const chip=async k=>{query('.at-attention [data-chip='+k+']').click();await settle();};
   await chip('usd');await chip('asia');
   assert.equal(visible().length,5);

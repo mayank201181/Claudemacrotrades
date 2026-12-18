@@ -236,8 +236,13 @@
       const s=scope?'Cross-asset snapshot':'FX & metals snapshot';
       return controls(tenorControl(),lookControl(),markControl())+(scope?'':groups())+preferences()+'<div class="vd-title"><h2>'+s+'</h2><span>'+num(rows.length,0)+' instruments</span></div>'+note('Ratio = estimated ATM straddle cost at current IV (IV·√(T/252)·0.8) ÷ high-low range over the same tenor just past. The driftless ratio of expected cost to expected range is about 0.5. RV is annualised close-to-close RMS. IV/RV uses current IV. '+(scope?'IV uses Cboe option-strip indices. ':proxyNote+' ')+(state.mark==='provisional'?'Provisional marks use the latest observed partial session. ':'')+'Green marks lower historical percentiles and red marks higher ones. Tap an instrument for dates, both ratio bases and hit rates.')+(scope?'':sampleGuide())+table(scope?'cross':'snap',s,columns,rows,p);
     }
-    const scopeControl=()=>select('scope','Universe',[['all','All assets'],['fx','FX & metals'],['cross','Cross-asset']]);
-    function scoped(r){const c=assets.get(r.symbol)?.asset_class;return state.scope==='all'||(state.scope==='cross'?c!=='fx':(['fx','metals'].includes(c)&&groupMatch(r.symbol)));}
+    const scopeControl=filters=>select('scope','Universe',[['all','All assets'],['fx','FX & metals'],['cross','Cross-asset']],filters);
+    function inScope(symbol,filters){
+      const c=assets.get(symbol)?.asset_class;
+      return filters.scope==='all'||(filters.scope==='cross'?c!=='fx':
+        ['fx','metals'].includes(c)&&groupMatch(symbol,filters.groups));
+    }
+    const scoped=r=>inScope(r.symbol,state);
     function term(d){
       const hi=d.histories.indexOf(state.look),rs=d.rows.filter(scoped),names={short:'Short-dated',gamma:'Gamma',vega:'Vega'};
       const cols=[assetCol()];d.tenors.forEach((t,i)=>{['IV','RV','IV/RV'].forEach((name,j)=>{
@@ -305,7 +310,7 @@
     }
     // The scanner has its own filters. Only a jump changes the monitor, and
     // it always opens the completed distribution behind the selected rank.
-    const scanner={kind:'all',tenor:'all',look:'full',groups:[]};
+    const scanner={kind:'all',tenor:'all',scope:'all',look:'full',groups:[]};
     const attention=window.MacroDeskAttention;
     const list=attention?.create?.('vol',alive);
     let panes,scanSerial=0;
@@ -319,7 +324,7 @@
         if(doc.v!==1||!doc.lookbacks)throw Error('Missing rankings');
         pane.innerHTML='<div class="vd vd-scan">'+controls(
           select('kind','Kind',[['all','All'],['Vega','Vega'],['Gamma','Gamma']],scanner),
-          select('tenor','Tenor',[['all','All'],...tenors()],scanner),lookControl(scanner))+
+          select('tenor','Tenor',[['all','All'],...tenors()],scanner),scopeControl(scanner),lookControl(scanner))+
           groups(scanner.groups)+note('Completed windows · Vega uses IV. Gamma compares ATM straddle cost with delivered range. A driftless path implies about 0.5. Filters apply to the top 50 in each history.')+
           '</div><div data-vol-list></div>';
         const slot=pane.querySelector('[data-vol-list]');
@@ -334,6 +339,7 @@
             attention.reveal(root.querySelector('[data-table="dist"] [data-metric="'+x.metric+'"]'));
         }
         function refresh(){
+          pane.querySelector('.vd-chips').hidden=scanner.scope!=='fx';
           const look=scanner.look,part=look==='full'?doc:doc.lookbacks[look];
           const source={
             built:doc.built_at,day:idx.as_of,buildKey:version+'/'+look,
@@ -345,7 +351,7 @@
               (x.kind==='Vega'&&x.metric==='iv'||x.kind==='Gamma'&&x.metric==='ratio'&&
                [5,21].includes(x.tenor)&&valid(x.straddle)&&x.straddle>0&&valid(x.range)&&x.range>0),
             filter:({x})=>(scanner.kind==='all'||scanner.kind===x.kind)&&
-              (scanner.tenor==='all'||scanner.tenor===String(x.tenor))&&groupMatch(x.instrument,scanner.groups),
+              (scanner.tenor==='all'||scanner.tenor===String(x.tenor))&&inScope(x.instrument,scanner),
             lag:({x,obs_date,age})=>{
               const first=x.iv_date<obs_date?x.iv_date:obs_date;
               const label=window.MacroDeskLagLabel?.(first,x.instrument);
@@ -358,7 +364,7 @@
         }
         pane.onchange=event=>{
           const key=event.target.dataset.field;
-          if(!live()||!['kind','tenor','look'].includes(key))return;
+          if(!live()||!['kind','tenor','scope','look'].includes(key))return;
           scanner[key]=event.target.value;
           refresh();
         };

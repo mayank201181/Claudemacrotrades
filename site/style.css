@@ -750,9 +750,6 @@ button.link { background: none; border: 0; padding: 0; color: var(--accent, #256
 .at-why { text-wrap: pretty; }
 .at-why .at-detail { display: block; color: var(--muted); font-size: .83rem; margin-top: .16rem; }
 .vd.vd-scan { display: grid; grid-template-columns: minmax(0,1fr); gap: .6rem; margin-bottom: .75rem; }
-@media (max-width: 560px) {
-  .vd.vd-scan .vd-controls { grid-template-columns: 1fr .8fr 1.32fr; }
-}
 .at-keys { background: var(--panel-2); font-weight: 550; }
 .at-strip .at-row { border: none; border-top: 1px solid var(--line); border-radius: 0; font-size: .9rem; line-height: 1.36; text-align: left; min-height: 38px; }
 .at-strip .at-row:last-child { border-radius: 0 0 8px 8px; }

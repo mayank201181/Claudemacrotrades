@@ -64,6 +64,18 @@ async function run(browser, width) {
     await p.screenshot({path:path.join(out,'vol-attention-'+width+'.png')});
     if(report.rows.length>20)await scan.locator('.at-more').click();
     const select=async(k,v)=>scan.locator('select[data-field='+k+']').selectOption(v);
+    await select('scope','fx');
+    assert.ok(await scan.locator('.vd-chips').isVisible());
+    await scan.locator('[data-chip=usd]').click();
+    await scan.locator('[data-chip=asia]').click();
+    await widthCheck();
+    await scan.locator('[data-chip=all]').click();
+    await select('scope','cross');
+    assert.ok(await scan.locator('.vd-chips').isHidden());
+    const index=JSON.parse(readFileSync(path.join(root,'vol.json')));
+    const fx=new Set(index.universe.filter(r=>r.asset_class==='fx').map(r=>r.symbol));
+    assert.equal(await visible.count(),report.rows.filter(r=>!fx.has(r.x.instrument)).length);
+    await select('scope','all');
     for (const k of ['Gamma','Vega','all']) {
       await select('kind',k);
       assert.equal(await visible.count(),report.rows.filter(r=>k==='all'||r.x.kind===k).length);
