@@ -1818,8 +1818,8 @@ a compliance view). Details in `docs/history.md`.
     text/plain file (always a Doc before); `Code.gs` opens books with DocumentApp, which throws, so every feeder run died
     in step 1 from 07:29 SGT and no email reached `dash-ingest`. A Doc copy of the same file was added to the Opus folder
     09:41 SGT (lines checked identical); both editions ingested 09:50. OPEN: PR #712 (Codex clear) makes `Code.gs` read a
-    non-Doc book as text and skip an unreadable one; it stays open until pasted into the owner's Apps Script project.
-    Opus may write text/plain again tomorrow: check the folder in the 09:37 run until #712 is live. (2) R97 split
+    non-Doc book as text and skip an unreadable one; pasted into "Macro Desk Spec Edits" through his Mac Chrome 10:41 SGT
+    (Monaco edit of that one line, saved, read back; token untouched) and merged 01aa814. A plain-text book is now fine. (2) R97 split
     editions: "part 2 of 2" is sent 1 s after part 1 and replaced the complete edition (Fable Themes a 1.7 KB stub; 17 Dec
     was fixed by hand). PR #715 (Codex clear) merged: part N>1 is not a digest, and a part-2 row can be replaced by an
     older copy; `dash-ingest` v25 stub at d5274aa (rollback the stub at 54f1bfd); part 1 replayed from `dash.raw`, Fable
