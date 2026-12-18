@@ -350,7 +350,7 @@
   const names = { all:'All', g10_fx:'G10 FX', asia_fx:'Asia FX', em_fx:'EM FX', rates:'Rates',
     equities:'Indices', commodities:'Commodities', ratio:'Ratios', volatility:'Vol', other:'Other' };
   const views = { read:'Desk read', breadth:'Breadth', strength:'FX strength', divergence:'Divergence' };
-  const ui = { view:'read', group:'all', search:'', order:'change', desc:true, more:false };
+  const ui = { view:'read', group:'all', search:'', order:'score', desc:true, more:false };
   const readFile = name => fetch(TL_URL.replace('labels.json',name),{cache:'no-cache',credentials:'omit'})
     .then(r=>{ if (!r.ok) throw Error(name); return r.json(); });
   const signed = (x,d=1) => Number.isFinite(x) ? sgn(x,d) : '—';
@@ -508,6 +508,84 @@
       <summary class="${gap?'dr-gap':''}">${gap?top+gapHtml(d,esc):main}</summary>
       <div class="dr-expand"></div></details>`;
   }
+  // Trend grid (owner's layout, 18 Dec 2026): one sortable row per market. Column 1 = market coloured by the
+  // 20/100 trend with the 5/35 arrow and days; column 2 = the raw momentum ladder (amber when it opposes 5/35).
+  const MOM = {2:'⇈',1:'↑',0:'•','-1':'↓','-2':'⇊'};
+  const GRID_LEGEND = 'Market colour = 20/100 trend; small arrow = 5/35 trend and its days. Mom: ↑/↓ close above/below MA5, ⇈/⇊ also broke the prior 5-day high/low, amber = against the 5/35. Gaps in ATR20 with their percentile vs own history (size, either sign). Revert % = past counter moves this deep that realigned with the 20/100 (n episodes). Flips: how far price must move, and hold for 5 sessions (5/35) or 20 sessions (20/100), to flip that trend; "now" = holding here flips it. Grey rows are behind the latest session. Tap a header to sort, a row for details. Rates are yields.';
+  const GRID_COLS = [
+    ['asset','Market','Ticker coloured by the 20/100 trend (MA20 vs MA100); small arrow = 5/35 trend (MA5 vs MA35) and days in it'],
+    ['mom','Mom','Last close vs MA5 (↑ above, ↓ below); doubled when it also broke the prior 5-day high (⇈) or low (⇊). Amber = against the 5/35 arrow'],
+    ['score','Score','Attention score: 6 short flip, 5 momentum turned, 4 long flip, 3/2 stretch at p95/p90, 2 high revert rate on 10+ episodes, + |MA5−MA35| ATR up to 3'],
+    ['g20','20/100|ATR','MA20 − MA100 in ATR20 (sorted by size, either sign)'],
+    ['g20p','20/100|pctl','Percentile of today’s |MA20 − MA100| gap vs this market’s own history (up to 5 years)'],
+    ['g5','5/35|ATR','MA5 − MA35 in ATR20 (sorted by size, either sign)'],
+    ['g5p','5/35|pctl','Percentile of today’s |MA5 − MA35| gap vs own history'],
+    ['rev','Revert|% (n)','Counter-trend rows only: share of past counter moves at least this deep where the 5/35 realigned with the 20/100 before the 20/100 flipped; n = episodes'],
+    ['f5','Flip|5/35','Move that flips the 5/35 trend (with its ATR band) if price holds there for 5 sessions, in ATR20 (today) and % (bp for yields). "now" = holding today\'s close flips it'],
+    ['f20','Flip|20/100','Move that flips the 20/100 trend if price holds there for 20 sessions, in ATR20 (today) and % (bp for yields). "now" = holding today\'s close flips it'],
+  ];
+  const gridKey = {
+    asset:r=>r.asset, mom:r=>r.grid?.mom, score:r=>r.grid?.score,
+    g20:r=>abs(r.grid?.gaps?.['20_100']?.atr), g20p:r=>r.grid?.gaps?.['20_100']?.pct,
+    g5:r=>abs(r.grid?.gaps?.['5_35']?.atr), g5p:r=>r.grid?.gaps?.['5_35']?.pct,
+    rev:r=>r.grid?.revert?.pct, f5:r=>abs(r.grid?.flips?.['5_35']?.atr), f20:r=>abs(r.grid?.flips?.['20_100']?.atr),
+  };
+  function abs(x) { return Number.isFinite(x) ? Math.abs(x) : null; }
+  const sideOf = r => r.primary==='Up'?1:r.primary==='Down'?-1:0;
+  const shortOf = r => r.short==='Trend up'?1:r.short==='Trend down'?-1:0;
+  function gridRow(r, esc, live) {
+    const g=r.grid||{}, p=sideOf(r), s=shortOf(r), mom=g.mom, days=r.ages?.short?.days;
+    const cls=x=>x>0?'pos':x<0?'neg':'';
+    const gap=k=>{const x=g.gaps?.[k];return [`<td class="num ${cls(x?.atr)}">${signed(x?.atr,1)}</td>`,
+      `<td class="num${x?.pct>=90?' tg-hot':''}">${rank(x?.pct)}</td>`];};
+    const flip=k=>{
+      const f=g.flips?.[k];
+      if (!f) return '<td class="num">—</td>';
+      const unit=f.bp!=null?signed(f.bp,0)+' bp':f.pct!=null?signed(f.pct,2)+'%':'';
+      return `<td class="num ${cls(f.to)}">${f.to>0?'↑':'↓'} ${f.now?'now':num(Math.abs(f.atr),1)}<small>${f.now?'':esc(unit)}</small></td>`;
+    };
+    const against = mom && s && Math.sign(mom)===-s;
+    const rv=g.revert;
+    const name=`<b class="${cls(p)}">${esc(r.asset)}</b>${r.bar_note?'<span class="warn">~</span>':''}`+
+      (s?` <span class="tg-s ${cls(s)}">${s>0?'↑':'↓'}${days!=null?num(days)+'d':''}</span>`:'');
+    return `<tr class="tg-row${live?'':' tg-stale'}" data-desk-asset="${esc(r.asset)}" tabindex="0" title="${esc(r.line||'')}">
+      <td class="tg-c1">${name}${live?'':`<small class="warn">${esc(r.last_bar_date||'no bar')} · ${r.lag>0?num(r.lag)+' behind':esc(r.status)}</small>`}</td>
+      <td class="tg-c2 ${against?'tg-amber':cls(mom)}">${mom==null?'—':MOM[mom]}</td>
+      <td class="num"><b>${g.score!=null?num(g.score,1):'—'}</b></td>
+      ${gap('20_100').join('')}${gap('5_35').join('')}
+      <td class="num">${rv?.pct!=null?pct(rv.pct)+` <small>(${num(rv.n)})</small>`:rv?`— <small>(0)</small>`:'—'}</td>
+      ${flip('5_35')}${flip('20_100')}</tr>`;
+  }
+  function gridHtml(list, esc, active) {
+    const head=GRID_COLS.map(([k,label,tip],i)=>`<th class="tl-th${i<2?' tg-c'+(i+1):''}${ui.order===k?' tl-on':''}" data-gk="${k}" title="${esc(tip)}">${label.split('|').join('<br>')}${ui.order===k?(label.includes('|')?' ':'<br>')+(ui.desc?'↓':'↑'):''}</th>`).join('');
+    return `<div class="tg-wrap"><table class="grid tg"><thead><tr>${head}</tr></thead><tbody>${
+      list.map(r=>gridRow(r,esc,active(r))).join('')||'<tr><td colspan="10">No matching markets in this view.</td></tr>'}</tbody></table></div>`;
+  }
+  function gridStyle() {
+    if (document.getElementById('tg-css')) return;
+    const s=document.createElement('style'); s.id='tg-css';
+    s.textContent=`
+      .tg-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; margin-top:6px; }
+      table.tg { font-size:12.5px; border-collapse:separate; border-spacing:0; width:100%; }
+      table.tg th, table.tg td { padding:4px 5px; white-space:nowrap; border-bottom:1px solid var(--line); background:var(--panel); }
+      table.tg th { font-size:11px; line-height:1.25; vertical-align:bottom; text-align:center; cursor:pointer; user-select:none; position:sticky; top:0; z-index:2; }
+      table.tg td small { display:block; font-size:10.5px; color:var(--muted); }
+      table.tg .tg-c1 { position:sticky; left:0; z-index:1; width:108px; min-width:108px; max-width:108px; white-space:normal; overflow-wrap:anywhere; }
+      table.tg .tg-c2 { position:sticky; left:108px; z-index:1; min-width:36px; text-align:center; font-size:15px; font-weight:700; border-right:1px solid var(--line); }
+      table.tg th.tg-c1, table.tg th.tg-c2 { z-index:3; font-size:11px; font-weight:600; }
+      table.tg td.num { text-align:right; }
+      table.tg .tg-s { font-size:11px; font-weight:600; }
+      table.tg td.tg-amber { color:var(--warn); background:color-mix(in srgb, var(--warn) 16%, var(--panel)); }
+      table.tg .tg-hot { color:var(--warn); font-weight:700; }
+      table.tg tr.tg-row { cursor:pointer; }
+      table.tg tr.tg-stale td { color:var(--muted); background:var(--panel-2, var(--panel)); }
+      table.tg tr.tg-stale td b, table.tg tr.tg-stale td .tg-s { color:var(--muted); }
+      table.tg tr.tg-open td { background:var(--accent-soft); }
+      table.tg td.tg-detail { white-space:normal; padding:8px 10px; background:var(--panel-2, var(--panel)); }
+      table.tg td.tg-detail > div { position:sticky; left:8px; max-width:min(92vw, 900px); }`;
+    document.head.appendChild(s);
+  }
+
   function mountDesk(box,data,esc) {
     if (!box) return;
     const doc=data.summary;
@@ -534,7 +612,9 @@
       net:['Net / 5',r=>r.confluence?.matched?r.confluence.net:null],
       residual:['Residual |z|',r=>greatest(['1d','5d'].map(w=>r.divergence?.[w]?.z),Math.max)],
       mtf:['Agreement',r=>r.agreement?.score],lag:['Sessions behind',r=>r.lag],
+      ...Object.fromEntries(GRID_COLS.filter(([k])=>k!=='asset').map(([k,label])=>[k,[label.replace('|',' '),gridKey[k]]])),
     };
+    gridStyle();
     const showEvents=()=>{
       box.querySelector('ol').innerHTML=eventHtml();
       const b=box.querySelector('[data-more]');
@@ -580,8 +660,34 @@
       box.querySelector('.dr-tools span').textContent=list.length+' / '+rows.length;
       const legend=ui.view==='read'?'↑ = quote or yield up. Flips are price proxies. Actual CTA positions are unknown. ~ marks a bar note. Tap a row for details.':
         'Actual vs implied · signed residual in ATR. A flag requires more than 2σ vs prior residuals. The fit ends before the measured move.';
+      if (ui.view==='read') {
+        pane.innerHTML=`<p class="dr-guide">${GRID_LEGEND}</p>`+gridHtml(list,esc,active);
+        pane.querySelectorAll('th[data-gk]').forEach(th=>th.onclick=()=>{
+          const k=th.dataset.gk;
+          if (ui.order===k) ui.desc=!ui.desc; else { ui.order=k; ui.desc=k!=='asset'; }
+          draw();
+        });
+        return;
+      }
       pane.innerHTML=`<p class="dr-guide">${legend}</p>`+(list.map(r=>stripHtml(r,doc,esc)).join('')||'<p>No matching markets in this view.</p>');
     }
+    // Tap a grid row to open the full statistics below it.
+    function toggleRow(tr) {
+      const next=tr.nextElementSibling;
+      if (next?.classList.contains('tg-more')) { next.remove(); tr.classList.remove('tg-open'); return; }
+      const row=index.get(tr.dataset.deskAsset);
+      const more=document.createElement('tr'); more.className='tg-more';
+      more.innerHTML=`<td class="tg-detail" colspan="${tr.cells.length}"><div class="dr-expand">${deskDetails(row,doc,esc)}</div></td>`;
+      tr.after(more); tr.classList.add('tg-open');
+    }
+    pane.addEventListener('click',e=>{
+      const tr=e.target.closest('tr.tg-row');
+      if (tr && !e.target.closest('a,button,summary')) toggleRow(tr);
+    });
+    pane.addEventListener('keydown',e=>{
+      const tr=e.target.closest?.('tr.tg-row');
+      if (tr && (e.key==='Enter'||e.key===' ')) { e.preventDefault(); toggleRow(tr); }
+    });
     pane.addEventListener('toggle',async e=>{
       const el=e.target;
       if (!el.open) return;
@@ -590,7 +696,8 @@
         if (!detail.innerHTML) detail.innerHTML=deskDetails(index.get(el.dataset.deskAsset),doc,esc);
         else updateCot(detail);
       } else if (el.matches('[data-context]')) {
-        const root=el.querySelector('div'),row=index.get(el.closest('[data-desk-asset]').dataset.deskAsset);
+        const host=el.closest('[data-desk-asset]')||el.closest('tr.tg-more')?.previousElementSibling;
+        const root=el.querySelector('div'),row=index.get(host.dataset.deskAsset);
         root.textContent='Loading context…';
         try {
           context ||= readFile('ta_context.json');
