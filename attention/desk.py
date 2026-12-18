@@ -227,6 +227,13 @@ def _source(source, doc, now, *, peer_rows=None):
     return valid, meta
 
 
+def _key(row):
+    """Desk dedup key. Implied vol is a different statistic from the spot-based tabs' readings on the same
+    instrument, so a Vol row never folds into (and loses its tab seat to) a Trend/Technicals row."""
+    key = canonical(row["x"]["instrument"])
+    return "VOL:" + key if row["tab"] == "vol" else key
+
+
 def _size(r):
     """Largest absolute own-history z or standardized change on the row (0 when none is published)."""
     vals = [r.get(k) for k in ("z", "chg_1w_sd", "chg_1m_sd")] + [r["x"].get("z_plain")]
@@ -252,7 +259,7 @@ def build(docs, now, *, peer_rows=None):
     flags, best, counts, result = defaultdict(set), {}, Counter(), []
     # Ties (Technicals confluence often caps at 100) break on the size of the move, not on the id.
     for row in sorted(candidates, key=lambda r: (-r["score"], -_size(r), r["tab"], r["id"], r["label"])):
-        key = canonical(row["x"]["instrument"])
+        key = _key(row)
         flags[key].add(row["tab"])
         best.setdefault(key, row)
     # Fix the winner *before* applying the cap: no lower-ranked duplicate can
@@ -282,7 +289,7 @@ def build(docs, now, *, peer_rows=None):
                 continue
             take(key, row)
         if size == DIGEST:
-            result.sort(key=lambda r: order[canonical(r["x"]["instrument"])])
+            result.sort(key=lambda r: order[_key(r)])
     return dict(as_of=str(now.date()), built_at=now.isoformat(timespec="seconds"),
                 sources=sources, count=len(result), rows=attach(result, now.date()))
 

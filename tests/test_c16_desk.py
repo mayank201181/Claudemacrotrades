@@ -124,3 +124,10 @@ def test_vol_follows_successful_hybrid_inside_the_original_budget(monkeypatch, s
     monkeypatch.setattr(morning.time,"sleep",lambda seconds: clock.__setitem__(0,clock[0]-seconds))
     morning.wait(NOW)
     assert checks.count("vol") == polls and clock[0] >= 0
+
+
+def test_vol_rows_keep_their_own_desk_key():
+    from attention.desk import _key
+    spot = {"tab": "technicals", "x": {"instrument": "USDCHF"}}
+    vol = {"tab": "vol", "x": {"instrument": "USDCHF"}}
+    assert _key(spot) != _key(vol) and _key(vol).startswith("VOL:")
